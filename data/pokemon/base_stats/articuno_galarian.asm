@@ -5,7 +5,7 @@
 	db 3 ; catch rate
 	db 215 ; base exp
 	db ALWAYS_ITEM_2, LUM_BERRY ; held items
-	dn GENDER_UNKNOWN, HATCH_UNKNOWN ; gender ratio, step cycles to hatch
+	dn GENDER_UNKNOWN, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 	abilities_for ARTICUNO_GALARIAN, COMPETITIVE, COMPETITIVE, COMPETITIVE
 	db GROWTH_SLOW ; growth rate

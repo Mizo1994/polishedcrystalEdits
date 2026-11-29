@@ -10,7 +10,7 @@ endc
 	db 190 ; catch rate
 	db 103 ; base exp
 	db NO_ITEM, NO_ITEM ; held items
-	dn GENDER_UNKNOWN, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
+	dn GENDER_UNKNOWN, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 	abilities_for VOLTORB, SOUNDPROOF, STATIC, AFTERMATH
 	db GROWTH_MEDIUM_FAST ; growth rate

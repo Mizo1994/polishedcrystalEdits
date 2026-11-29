@@ -5,7 +5,7 @@
 	db 60 ; catch rate
 	db 192 ; base exp
 	db NO_ITEM, MARANGABERRY ; held items
-	dn GENDER_F50, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
+	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 	abilities_for RAPIDASH, RUN_AWAY, FLASH_FIRE, FLAME_BODY
 	db GROWTH_MEDIUM_FAST ; growth rate

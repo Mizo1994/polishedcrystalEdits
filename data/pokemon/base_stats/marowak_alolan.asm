@@ -14,7 +14,7 @@ else
 	db 140 ; base exp
 endc
 	db NO_ITEM, THICK_CLUB ; held items
-	dn GENDER_F50, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
+	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 	abilities_for MAROWAK_ALOLAN, CURSED_BODY, LIGHTNING_ROD, ROCK_HEAD
 	db GROWTH_MEDIUM_FAST ; growth rate

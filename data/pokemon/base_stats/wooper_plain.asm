@@ -10,7 +10,7 @@ endc
 	db 255 ; catch rate
 	db 52 ; base exp
 	db NO_ITEM, CHESTO_BERRY ; held items
-	dn GENDER_F50, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
+	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 	abilities_for WOOPER, DAMP, WATER_ABSORB, UNAWARE
 	db GROWTH_MEDIUM_FAST ; growth rate

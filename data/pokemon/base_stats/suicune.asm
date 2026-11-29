@@ -5,7 +5,7 @@
 	db 3 ; catch rate
 	db 215 ; base exp
 	db ALWAYS_ITEM_2, MYSTIC_WATER ; held items
-	dn GENDER_UNKNOWN, HATCH_UNKNOWN ; gender ratio, step cycles to hatch
+	dn GENDER_UNKNOWN, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 if DEF(FAITHFUL)
 	abilities_for SUICUNE, PRESSURE, PRESSURE, INNER_FOCUS

@@ -5,7 +5,7 @@
 	db 120 ; catch rate
 	db 132 ; base exp
 	db SILVER_LEAF, NO_ITEM ; held items
-	dn GENDER_F50, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
+	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 	abilities_for GLOOM, CHLOROPHYLL, CHLOROPHYLL, STENCH
 	db GROWTH_MEDIUM_SLOW ; growth rate

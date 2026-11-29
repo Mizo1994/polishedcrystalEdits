@@ -10,7 +10,7 @@ endc
 	db 255 ; catch rate
 	db 74 ; base exp
 	db NO_ITEM, NO_ITEM ; held items
-	dn GENDER_F50, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
+	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 if DEF(FAITHFUL)
 	abilities_for HOPPIP, CHLOROPHYLL, LEAF_GUARD, INFILTRATOR

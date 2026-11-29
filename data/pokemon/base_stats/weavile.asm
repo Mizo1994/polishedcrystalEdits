@@ -5,7 +5,7 @@
 	db 45 ; catch rate
 	db 199 ; base exp
 	db GRIP_CLAW, QUICK_CLAW ; held items
-	dn GENDER_F50, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
+	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 if DEF(FAITHFUL)
 	abilities_for WEAVILE, PRESSURE, PRESSURE, PICKPOCKET

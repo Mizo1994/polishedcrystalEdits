@@ -5,7 +5,7 @@
 	db 225 ; catch rate
 	db 106 ; base exp
 	db STARDUST, STAR_PIECE ; held items
-	dn GENDER_UNKNOWN, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
+	dn GENDER_UNKNOWN, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 	abilities_for STARYU, ILLUMINATE, NATURAL_CURE, ANALYTIC
 	db GROWTH_SLOW ; growth rate

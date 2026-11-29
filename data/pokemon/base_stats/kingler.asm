@@ -5,7 +5,7 @@
 	db 60 ; catch rate
 	db 206 ; base exp
 	db NO_ITEM, NO_ITEM ; held items
-	dn GENDER_F50, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
+	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 	abilities_for KINGLER, HYPER_CUTTER, SHELL_ARMOR, SHEER_FORCE
 	db GROWTH_MEDIUM_FAST ; growth rate

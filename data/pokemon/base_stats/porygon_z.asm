@@ -5,7 +5,7 @@
 	db 30 ; catch rate
 	db 185 ; base exp
 	db NO_ITEM, DUBIOUS_DISC ; held items
-	dn GENDER_UNKNOWN, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
+	dn GENDER_UNKNOWN, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 	abilities_for PORYGON_Z, ADAPTABILITY, DOWNLOAD, ANALYTIC
 	db GROWTH_MEDIUM_FAST ; growth rate

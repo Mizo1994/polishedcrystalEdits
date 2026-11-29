@@ -5,7 +5,7 @@
 	db 225 ; catch rate
 	db 115 ; base exp
 	db NO_ITEM, NO_ITEM ; held items
-	dn GENDER_F50, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
+	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 	abilities_for KRABBY, HYPER_CUTTER, SHELL_ARMOR, SHEER_FORCE
 	db GROWTH_MEDIUM_FAST ; growth rate

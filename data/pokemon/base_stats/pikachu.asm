@@ -14,7 +14,7 @@ else
 	db 92 ; base exp
 endc
 	db ORAN_BERRY, LIGHT_BALL ; held items
-	dn GENDER_F50, HATCH_FASTER ; gender ratio, step cycles to hatch
+	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 	abilities_for PIKACHU, STATIC, STATIC, LIGHTNING_ROD
 	db GROWTH_MEDIUM_FAST ; growth rate

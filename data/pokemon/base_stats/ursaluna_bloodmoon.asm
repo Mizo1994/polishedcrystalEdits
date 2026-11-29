@@ -5,7 +5,7 @@
 	db 20 ; catch rate
 	db 239 ; base exp
 	db ALWAYS_ITEM_2, LUM_BERRY ; held items
-	dn GENDER_F0, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
+	dn GENDER_F0, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 	abilities_for URSALUNA_BLOODMOON, MINDS_EYE, MINDS_EYE, MINDS_EYE
 	db GROWTH_MEDIUM_FAST ; growth rate

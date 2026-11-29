@@ -5,7 +5,7 @@
 	db 45 ; catch rate
 	db 138 ; base exp
 	db NO_ITEM, NO_ITEM ; held items
-	dn GENDER_F0, HATCH_MEDIUM_SLOW ; gender ratio, step cycles to hatch
+	dn GENDER_F0, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 	abilities_for HITMONTOP, INTIMIDATE, TECHNICIAN, STEADFAST
 	db GROWTH_MEDIUM_FAST ; growth rate

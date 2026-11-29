@@ -10,7 +10,7 @@ endc
 	db 50 ; catch rate
 	db 186 ; base exp
 	db NO_ITEM, TWISTEDSPOON ; held items
-	dn GENDER_F25, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
+	dn GENDER_F25, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 	abilities_for ALAKAZAM, SYNCHRONIZE, MAGIC_GUARD, TRACE
 	db GROWTH_MEDIUM_SLOW ; growth rate

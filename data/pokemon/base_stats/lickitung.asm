@@ -5,7 +5,7 @@
 	db 45 ; catch rate
 	db 127 ; base exp
 	db NO_ITEM, LAGGING_TAIL ; held items
-	dn GENDER_F50, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
+	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 	abilities_for LICKITUNG, OWN_TEMPO, OBLIVIOUS, CLOUD_NINE
 	db GROWTH_MEDIUM_FAST ; growth rate

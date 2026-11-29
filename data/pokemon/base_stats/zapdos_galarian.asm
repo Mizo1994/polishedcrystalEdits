@@ -5,7 +5,7 @@
 	db 3 ; catch rate
 	db 216 ; base exp
 	db ALWAYS_ITEM_2, LUM_BERRY ; held items
-	dn GENDER_UNKNOWN, HATCH_UNKNOWN ; gender ratio, step cycles to hatch
+	dn GENDER_UNKNOWN, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 	abilities_for ZAPDOS_GALARIAN, DEFIANT, DEFIANT, DEFIANT
 	db GROWTH_SLOW ; growth rate

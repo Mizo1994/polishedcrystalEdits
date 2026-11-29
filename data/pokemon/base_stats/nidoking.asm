@@ -10,7 +10,7 @@ endc
 	db 45 ; catch rate
 	db 195 ; base exp
 	db NO_ITEM, NO_ITEM ; held items
-	dn GENDER_F0, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
+	dn GENDER_F0, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 	abilities_for NIDOKING, POISON_POINT, RIVALRY, SHEER_FORCE
 	db GROWTH_MEDIUM_SLOW ; growth rate
