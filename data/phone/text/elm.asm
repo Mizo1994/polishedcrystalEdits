@@ -550,6 +550,19 @@ ElmPhoneEvoText_DunsparceSegments:
 	para "It's just in their"
 	line "genes."
 	prompt
+	
+ElmPhoneEvoText_Quilava:
+    text_ram wStringBuffer3
+    line "evolves into"
+    cont "Typhlosion at"
+    cont "level 36."
+
+    para "But it can also"
+    line "evolve into"
+    cont "Hisuian Typhlosion"
+    cont "when exposed to"
+    line "a Dusk Stone!"
+    prompt
 
 ElmPhoneEvolutionRefusedText:
 	text "Sorry to bug you"

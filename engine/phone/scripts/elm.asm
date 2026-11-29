@@ -104,6 +104,7 @@ ElmPhoneScript_EvolutionMethodsTable:
 	dw .EvolveUrsaring
 	dw .EvolveStantler
 	dw .EvolveDunsparce
+	dw .EvolveQuilava
 	assert_table_length NUM_EVOLVE_METHODS
 .EvolveNone:
 	farwritetext ElmPhoneEvoText_None
@@ -214,6 +215,9 @@ ElmPhoneScript_EvolutionMethodsTable:
 	farwritetext ElmPhoneEvoText_Level
 	farwritetext ElmPhoneEvoText_DunsparceSegments
 	end
+.EvolveQuilava:
+    farwritetext ElmPhoneEvoText_Quilava
+    end
 
 ElmPhone_GetFirstMonEvolutionData:
 	; wStringBuffer3 = species name
