@@ -335,7 +335,7 @@ endc
 	jr z, .thaw
 
 	; Check for defrosting
-	ld a, 5
+	ld a, 10
 	call BattleRandomRange
 	and a
 	jr z, .thaw
@@ -381,8 +381,8 @@ endc
 	ld de, ANIM_CONFUSED
 	call FarPlayBattleAnimation
 
-	; 33% chance of hitting itself (updated from 50% in Gen VII)
-	ld a, 3
+	; 50% chance of hitting itself (updated from 50% in Gen VII)
+	ld a, 2
 	call BattleRandomRange
 	and a
 	jr nz, .not_confused
@@ -4903,7 +4903,7 @@ BattleCommand_sleep:
 
 	; 1-3 turns of sleep, rnd(0-2) + 2 since Pokémon wake up once it ticks to 0.
 	push hl
-	ld a, 3
+	ld a, 7
 	call BattleRandomRange
 	add 2
 	pop hl

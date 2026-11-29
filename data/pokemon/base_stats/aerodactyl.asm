@@ -1,4 +1,4 @@
-	bst 515,  80, 105,  65,  60,  75, 130
+	bst 535,  80, 105,  75,  60,  85, 130
 	;   bst   hp  atk  def  sat  sdf  spe
 
 	db ROCK, FLYING ; type

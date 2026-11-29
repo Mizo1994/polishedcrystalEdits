@@ -357,7 +357,6 @@ IronHeadDescription:
 ZenHeadbuttDescription:
 ExtrasensoryDescription:
 DarkPulseDescription:
-AstonishDescription:
 IcicleCrashDescription:
 	text "An attack that may"
 	next "cause flinching."
@@ -431,6 +430,8 @@ FlameChargeDescription:
 	done
 
 AncientpowerDescription:
+RageDescription:
+StrengthDescription:
 	text "An attack that may"
 	next "raise all stats."
 	done
@@ -835,6 +836,7 @@ ToxicSpikesDescription:
 	done
 
 QuickAttackDescription:
+AstonishDescription:
 	text "Lets the user get"
 	next "in the first hit."
 	done
@@ -966,10 +968,6 @@ DrillPeckDescription:
 	next "ning-peck attack."
 	done
 
-StrengthDescription:
-	text "A powerful physi-"
-	next "cal attack."
-	done
 
 LeechSeedDescription:
 	text "Steals HP from the"
@@ -986,10 +984,6 @@ EarthquakeDescription:
 	next "vs. flying foes."
 	done
 
-RageDescription:
-	text "Raises Attack if"
-	next "the user is hit."
-	done
 
 TeleportDescription:
 	text "A move for fleeing"
