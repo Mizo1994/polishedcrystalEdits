@@ -4347,6 +4347,26 @@ BattleCommand_damagecalc:
 	call nz, ApplyPhysicalAttackDamageMod
 
 .burn_done
+	; Freeze halves damage from special-category moves.
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVar
+	cp SPECIAL
+	jr nz, .freeze_done
+	call GetFutureSightUser
+	jr z, .not_external_freeze
+	ld a, MON_STATUS
+	call TrueUserPartyAttr
+	jr .check_freeze
+.not_external_freeze
+	ld a, BATTLE_VARS_STATUS
+	call GetBattleVar
+.check_freeze
+	bit FRZ, a
+	jr z, .freeze_done
+	ln a, 1, 2 ; 1/2 = 50%
+	call ApplyPhysicalAttackDamageMod
+
+.freeze_done
 	; Flash Fire
 	call GetFutureSightUser
 	jr nz, .no_flash_fire
