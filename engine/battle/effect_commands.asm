@@ -3234,7 +3234,7 @@ BattleCommand_posthiteffects:
 
 	farcall RunHitAbilities
 
-		; Burst air balloons
+	; Burst air balloons
 	call HasOpponentFainted
 	jr z, .air_balloon_done
 	call CheckAirBalloon
