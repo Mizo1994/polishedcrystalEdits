@@ -605,7 +605,7 @@ WokeUpText:
 
 WasFrozenText:
 	text "<TARGET>"
-	line "was frozen solid!"
+	line "was frozen!"
 	prompt
 
  FlinchedText:
