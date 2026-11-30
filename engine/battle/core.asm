@@ -626,7 +626,7 @@ EnemyCanFlee:
 
 .skip_traps
 	ld a, [wEnemyMonStatus]
-	and 1 << FRZ | SLP_MASK
+	and SLP_MASK
 	ret
 
 CompareMovePriority:
@@ -3011,9 +3011,9 @@ Function_SetEnemyPkmnAndSendOutAnimation:
 
 	call ResetVariableBattleMusicCondition
 
-	ld bc, wTempMonSpecies
-	farcall CheckFaintedFrzSlp
-	call nc, BattleAnimateFrontpic
+	ld a, [wTempMonStatus]
+	and SLP_MASK
+	call z, BattleAnimateFrontpic
 	call UpdateEnemyHUD
 	ld a, TRANSFER_TILEMAP
 	ldh [hBGMapMode], a
@@ -3218,12 +3218,11 @@ SendOutPlayerMon:
 
 	call ResetVariableBattleMusicCondition
 
-	ld a, MON_SPECIES
+	ld a, MON_STATUS
 	call GetPartyParamLocationAndValue
-	ld b, h
-	ld c, l
-	farcall CheckFaintedFrzSlp
-	jr c, .statused
+	ld a, [hl]
+	and SLP_MASK
+	jr nz, .statused
 	ld a, $f0
 	ld [wCryTracks], a
 	ld a, [wCurPartySpecies]

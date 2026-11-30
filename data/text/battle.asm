@@ -95,6 +95,11 @@ HurtByBurnText:
 	line "hurt by its burn!"
 	done
 
+HurtByFreezeText:
+	text "<USER> is"
+	line "hurt by the freeze!"
+	done
+
 LeechSeedSapsText:
 	text "Leech Seed saps"
 	line "<USER>!"
@@ -600,13 +605,8 @@ WokeUpText:
 
 WasFrozenText:
 	text "<TARGET>"
-	line "was frozen solid!"
+	line "was frozen!"
 	prompt
-
-FrozenSolidText:
-	text "<USER>"
-	line "is frozen solid!"
-	done
 
 FlinchedText:
 	text "<USER>"
@@ -1286,11 +1286,6 @@ KnockedOffItemText:
 CantEscapeNowText:
 	text "<TARGET>"
 	line "can't escape now!"
-	prompt
-
-WasDefrostedText:
-	text "<USER>"
-	line "was defrosted!"
 	prompt
 
 PutACurseText:
