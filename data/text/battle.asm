@@ -608,7 +608,7 @@ WasFrozenText:
 	line "was frozen!"
 	prompt
 
- FlinchedText:
+FlinchedText:
 	text "<USER>"
 	line "flinched!"
 	prompt
