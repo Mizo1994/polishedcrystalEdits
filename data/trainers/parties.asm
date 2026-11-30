@@ -63,7 +63,7 @@ JackyGroup:
 
 	def_trainer_class JACKY
 	def_trainer 1, "Jacky"
-	ttr_mon LEVEL_FROM_BADGES + 10, FERALIGATR @ LUM_BERRY
+	tr_mon LEVEL_FROM_BADGES + 10, FERALIGATR @ LUM_BERRY
 		tr_moves SURF, CRUNCH, ICE_PUNCH, ROCK_SLIDE
 	tr_mon LEVEL_FROM_BADGES + 10, MEGANIUM @ SITRUS_BERRY
 		tr_moves GIGA_DRAIN, PROTECT, LEECH_SEED, TOXIC
@@ -85,7 +85,7 @@ EunaGroup:
 	def_trainer 1, "Euna"
 	tr_mon LEVEL_FROM_BADGES + 10, MEGANIUM @ SITRUS_BERRY
 		tr_moves GIGA_DRAIN, PROTECT, LEECH_SEED, TOXIC
-	tr_mon LEVEL_FROM_BADGES + 10 TYPHLOSION @ QUICK_CLAW
+	tr_mon LEVEL_FROM_BADGES + 10, TYPHLOSION @ QUICK_CLAW
 		tr_moves SUNNY_DAY, THUNDERPUNCH, FLAMETHROWER, SUBSTITUTE
 	tr_mon LEVEL_FROM_BADGES + 10, FERALIGATR @ LUM_BERRY
 		tr_moves SURF, CRUNCH, ICE_PUNCH, ROCK_SLIDE
@@ -134,30 +134,25 @@ endc
 		tr_extra TANGLED_FEET, ATK_UP_SATK_DOWN
 		tr_evs 4 HP, 252 Atk, 252 Spe
 		tr_moves THRASH, HI_JUMP_KICK, PURSUIT, BRAVE_BIRD
-	tr_mon LEVEL_FROM_BADGES + 10, TOGEKISS @ LEFTOVERS, MALE
-		tr_extra SERENE_GRACE, DEF_UP_ATK_DOWN
-		tr_evs 252 HP, 252 Def, 4 SDf
-		tr_moves ANCIENTPOWER, AIR_SLASH, THUNDER_WAVE, ROOST
+	tr_mon LEVEL_FROM_BADGES + 10, ARTICUNO @ NEVERMELTICE
+		tr_extra PRESSURE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 4 Def, 252 SAt
+		tr_moves ICE_BEAM, AIR_SLASH, WATER_PULSE, EXTRASENSORY
 	tr_mon LEVEL_FROM_BADGES + 7, HONCHKROW @ LIFE_ORB, MALE
 		tr_extra MOXIE, ATK_UP_SATK_DOWN
 		tr_evs 4 HP, 252 Atk, 252 Spe
 		tr_moves BRAVE_BIRD, NIGHT_SLASH, SUCKER_PUNCH, ROOST
-	tr_mon LEVEL_FROM_BADGES + 12, PIDGEOT @ FOCUS_SASH, MALE
+	tr_mon LEVEL_FROM_BADGES + 10, PIDGEOT @ FOCUS_SASH, MALE
 		tr_extra NO_GUARD, SPE_UP_ATK_DOWN
 		tr_evs 4 HP, 252 SAt, 252 Spe
 		tr_moves HURRICANE, HYPER_BEAM, FOCUS_BLAST, ROOST
 	end_trainer
-
 
 SECTION "BugsyGroup", ROMX
 BugsyGroup:
 
 	def_trainer_class BUGSY
 	def_trainer 1, "Bugsy"
-	tr_mon 17, SCYTHER, FEMALE
-		tr_extra SWARM
-		tr_evs 64 Atk
-		tr_moves QUICK_ATTACK, LEER, PURSUIT, U_TURN
 	tr_mon 14, BUTTERFREE, MALE
 		tr_evs 32 SAt, 32 Spe
 		tr_moves TACKLE, POISONPOWDER, SLEEP_POWDER, CONFUSION
@@ -169,17 +164,21 @@ BugsyGroup:
 		tr_extra SPEED_BOOST
 		tr_evs 64 Atk
 		tr_moves FORESIGHT, QUICK_ATTACK, DOUBLE_TEAM, SONIC_BOOM
+	tr_mon 17, SCYTHER, FEMALE
+		tr_extra SWARM
+		tr_evs 64 Atk
+		tr_moves QUICK_ATTACK, LEER, PURSUIT, U_TURN
 	end_trainer
 
 	def_trainer 2, "Bugsy"
-	tr_mon LEVEL_FROM_BADGES + 8, LEDIAN @ LIGHT_CLAY, FEMALE
-		tr_extra IRON_FIST, DEF_UP_SATK_DOWN
-		tr_evs 252 HP, 252 Def, 4 SDf
-		tr_moves REFLECT, LIGHT_SCREEN, U_TURN, DRAIN_PUNCH
 	tr_mon LEVEL_FROM_BADGES + 8, HERACROSS @ CHOICE_SCARF, MALE
 		tr_extra SKILL_LINK, ATK_UP_SATK_DOWN
 		tr_evs 4 HP, 252 Atk, 252 Spe
 		tr_moves PIN_MISSILE, CLOSE_COMBAT, EARTHQUAKE, ROCK_BLAST
+	tr_mon LEVEL_FROM_BADGES + 5, LEDIAN @ LIGHT_CLAY, FEMALE
+		tr_extra IRON_FIST, DEF_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Def, 4 SDf
+		tr_moves REFLECT, LIGHT_SCREEN, U_TURN, DRAIN_PUNCH
 	tr_mon LEVEL_FROM_BADGES + 7, YANMEGA @ LIFE_ORB, FEMALE
 		tr_extra SPEED_BOOST, SATK_UP_ATK_DOWN
 		tr_evs 4 HP, 252 SAt, 252 Spe
@@ -351,7 +350,7 @@ endc
 	end_trainer
 
 	def_trainer 2, "Chuck"
-	r_mon LEVEL_FROM_BADGES + 6, ANNIHILAPE @ CHOICE_SCARF, MALE
+	tr_mon LEVEL_FROM_BADGES + 6, ANNIHILAPE @ CHOICE_SCARF, MALE
 if DEF(FAITHFUL)
 		tr_extra DEFIANT, ATK_UP_SATK_DOWN
 else
@@ -380,7 +379,6 @@ endc
 		tr_evs 252 HP, 4 Def, 252 SDf
 		tr_moves WATERFALL, BULK_UP, BULLDOZE, DRAIN_PUNCH
 	end_trainer
-
 
 SECTION "JasmineGroup", ROMX
 JasmineGroup:
@@ -564,7 +562,7 @@ else
 		tr_evs 252 HP, 4 Def, 252 SAt
 		tr_moves VOLT_SWITCH, POWER_GEM, THUNDERBOLT, DRAGON_PULSE
 endc
-	ttr_mon LEVEL_FROM_BADGES + 9, DRAGONAIR @ EVIOLITE, FEMALE
+	tr_mon LEVEL_FROM_BADGES + 9, DRAGONAIR @ EVIOLITE, FEMALE
 		tr_extra MARVEL_SCALE
 		tr_evs 252 HP, 4 Def, 252 Atk
 		tr_moves DRAGON_DANCE, EXTREMESPEED, OUTRAGE, AQUA_TAIL
@@ -1337,7 +1335,7 @@ else
 		tr_evs 252 HP, 4 SAt, 252 Atk
 		tr_moves SOLAR_BEAM, FLARE_BLITZ, DOUBLE_EDGE, ZAP_CANNON
 endc
-	ttr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHOICE_SPECS, MALE
+	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHOICE_SPECS, MALE
 		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 4 Def, 252 Spe
 		tr_moves FIRE_BLAST, EARTH_POWER, FOCUS_BLAST, HP_ICE
@@ -2412,8 +2410,8 @@ BugCatcherGroup:
 	tr_mon LEVEL_FROM_BADGES + 3, VENONAT
 	end_trainer
 
-	def_trainer ARNIE1, "Arnie"
-	tr_mon LEVEL_FROM_BADGES + 3, VENONAT
+	def_trainer ARNIE2, "Arnie"
+	tr_mon LEVEL_FROM_BADGES + 3, VENOMOTH
 	end_trainer
 
 	def_trainer ARNIE3, "Arnie"
@@ -2649,10 +2647,10 @@ PicnickerGroup:
 	tr_mon LEVEL_FROM_BADGES + 9, IVYSAUR
 	end_trainer
 
-	def_trainer GINA3, "Gina"
-	tr_mon LEVEL_FROM_BADGES + 5, SUNFLORA
-	tr_mon LEVEL_FROM_BADGES + 7, SKIPLOOM
-	tr_mon LEVEL_FROM_BADGES + 9, IVYSAUR
+	def_trainer GINA4, "Gina"
+	tr_mon LEVEL_FROM_BADGES + 7, SUNFLORA
+	tr_mon LEVEL_FROM_BADGES + 9, SKIPLOOM
+	tr_mon LEVEL_FROM_BADGES + 11, IVYSAUR
 	end_trainer
 
 	def_trainer GINA5, "Gina"
@@ -2692,9 +2690,9 @@ endc
 		tr_moves ENCORE, SING, TRI_ATTACK, MINIMIZE
 	end_trainer
 
-	def_trainer TIFFANY1, "Tiffany"
-	tr_mon LEVEL_FROM_BADGES + 3, CLEFAIRY
-		tr_moves ENCORE, SING, TRI_ATTACK, MINIMIZE
+	def_trainer TIFFANY2, "Tiffany"
+	tr_mon LEVEL_FROM_BADGES + 4, CLEFAIRY
+		tr_moves REFLECT, TRI_ATTACK, MINIMIZE, METRONOME
 	end_trainer
 
 	def_trainer TIFFANY3, "Tiffany"
@@ -2702,8 +2700,8 @@ endc
 		tr_moves METRONOME, ENCORE, HEALINGLIGHT, MINIMIZE
 	end_trainer
 
-	def_trainer TIFFANY3, "Tiffany"
-	tr_mon LEVEL_FROM_BADGES + 6, CLEFABLE
+	def_trainer TIFFANY4, "Tiffany"
+	tr_mon LEVEL_FROM_BADGES + 8, CLEFABLE
 		tr_moves METRONOME, ENCORE, HEALINGLIGHT, MINIMIZE
 	end_trainer
 
@@ -2914,10 +2912,10 @@ FisherGroup:
 	tr_mon LEVEL_FROM_BADGES + 4, SEAKING
 	end_trainer
 
-	def_trainer WILTON1, "Wilton"
-	tr_mon LEVEL_FROM_BADGES + 2, GOLDEEN
-	tr_mon LEVEL_FROM_BADGES + 4, REMORAID
-	tr_mon LEVEL_FROM_BADGES + 4, SEAKING
+	def_trainer WILTON2, "Wilton"
+	tr_mon LEVEL_FROM_BADGES + 4, GOLDEEN
+	tr_mon LEVEL_FROM_BADGES + 5, REMORAID
+	tr_mon LEVEL_FROM_BADGES + 7, SEAKING
 	end_trainer
 
 	def_trainer WILTON3, "Wilton"
@@ -3106,8 +3104,8 @@ BirdKeeperGroup:
 	tr_mon LEVEL_FROM_BADGES + 8, FARFETCH_D
 	end_trainer
 
-	def_trainer JOSE1, "Jose"
-	tr_mon LEVEL_FROM_BADGES + 8, FARFETCH_D
+	def_trainer JOSE2, "Jose"
+	tr_mon LEVEL_FROM_BADGES + 12, FARFETCH_D
 	end_trainer
 
 	def_trainer JOSE3, "Jose"
@@ -3879,7 +3877,7 @@ PokemaniacGroup:
 	end_trainer
 
 	def_trainer BRENT2, "Brent"
-	ttr_mon LEVEL_FROM_BADGES + 6, KANGASKHAN
+	tr_mon LEVEL_FROM_BADGES + 6, KANGASKHAN
 	end_trainer
 
 	def_trainer BRENT3, "Brent"
@@ -6550,7 +6548,7 @@ TamerGroup:
 
 	def_trainer JORDAN, "Jordan"
 	tr_mon LEVEL_FROM_BADGES + 18, SKARMORY
-	tr_mon LEVEL_FROM_BADGES + 18, URSARING, MALE
+	tr_mon LEVEL_FROM_BADGES + 18, URSARING
 	tr_mon LEVEL_FROM_BADGES + 19, ARBOK, ARBOK_JOHTO_FORM
 	tr_mon LEVEL_FROM_BADGES + 20, ARBOK, ARBOK_KANTO_FORM
 	end_trainer
@@ -6606,7 +6604,7 @@ AromaLadyGroup:
 		tr_moves SOLAR_BEAM, SUNNY_DAY, LEECH_SEED, SEED_BOMB
 	tr_mon LEVEL_FROM_BADGES + 21, VICTREEBEL
 		tr_moves GIGA_DRAIN, POISONPOWDER, GROWTH, WRAP
-	end_train
+	end_trainer
 
 	def_trainer HEATHER, "Heather"
 	tr_mon LEVEL_FROM_BADGES + 5, CHIKORITA
@@ -7004,10 +7002,10 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 2, STARMIE
 	end_trainer
 
-	def_trainer REENA1, "Reena"
-	tr_mon LEVEL_FROM_BADGES + 1, ARCANINE
-	tr_mon LEVEL_FROM_BADGES + 4, NIDOQUEEN
-	tr_mon LEVEL_FROM_BADGES + 2, STARMIE
+	def_trainer REENA2, "Reena"
+	tr_mon LEVEL_FROM_BADGES + 4, ARCANINE
+	tr_mon LEVEL_FROM_BADGES + 6, NIDOQUEEN
+	tr_mon LEVEL_FROM_BADGES + 8, STARMIE
 	end_trainer
 
 	def_trainer REENA3, "Reena"
