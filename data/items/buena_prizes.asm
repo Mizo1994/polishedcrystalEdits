@@ -1,5 +1,5 @@
 BlueCardMartData:
-	db 28
+	db 15
 	db PEARL_STRING, 1
 	db STAR_PIECE,   1
 	db BIG_NUGGET,   1
@@ -15,17 +15,4 @@ BlueCardMartData:
 	db DUSK_STONE,   2
 	db SHINY_STONE,  2
 	db EVERSTONE,    2
-	db ODD_SOUVENIR, 2
-	db LINKING_CORD, 2
-	db ABILITY_CAP,  2
-	db METAL_COAT,   2
-	db PROTECTOR,    2
-	db ELECTIRIZER,  2
-	db MAGMARIZER,   2
-	db RAZOR_FANG,   2
-	db RAZOR_CLAW,   2
-	db UPGRADE,      2
-	db DUBIOUS_DISC, 2
-	db ABILITYPATCH, 3
-	db SACRED_ASH,   3
 	db -1
