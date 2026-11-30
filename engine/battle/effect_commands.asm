@@ -324,35 +324,8 @@ endc
 	bit FRZ, [hl]
 	jr z, .not_frozen
 
-	; Sacred Fire, Scald, and Flare Blitz thaw the user.
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	cp SACRED_FIRE
-	jr z, .thaw
-	cp SCALD
-	jr z, .thaw
-	cp FLARE_BLITZ
-	jr z, .thaw
-
-	; Check for defrosting
-	ld a, 8
-	call BattleRandomRange
-	and a
-	jr z, .thaw
-	ld hl, FrozenSolidText
-	call StdBattleTextbox
-	xor a
-	ld [wNumHits], a
-	ld de, ANIM_FRZ
-	call FarPlayBattleAnimation
-
-	call CantMove
-	jmp EndTurn
-
-.thaw
-	call DefrostUser
-
-.not_frozen
+	; Freeze no longer prevents the user from acting or switching.
+	ld a, BATTLE_VARS_SUBSTATUS3
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVar
 	add a ; bit SUBSTATUS_CONFUSED, a
@@ -3267,18 +3240,7 @@ BattleCommand_posthiteffects:
 
 	farcall RunHitAbilities
 
-	; Defrost target if move is Fire-type.
-	call HasOpponentFainted
-	jr z, .defrost_done
-	call CheckSubHit
-	jr nz, .defrost_done
-	ld a, BATTLE_VARS_MOVE_TYPE
-	call GetBattleVar
-	cp FIRE
-	call z, DefrostOpponent
-
-.defrost_done
-	; Burst air balloons
+		; Burst air balloons
 	call HasOpponentFainted
 	jr z, .air_balloon_done
 	call CheckAirBalloon
@@ -4347,11 +4309,16 @@ BattleCommand_damagecalc:
 	call nz, ApplyPhysicalAttackDamageMod
 
 .burn_done
-	; Freeze halves damage from special-category moves.
+	; Freeze halves damage calculated from Special Attack, including Psystrike.
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_PSYSTRIKE
+	jr z, .special_attack_freeze
 	ld a, BATTLE_VARS_MOVE_CATEGORY
 	call GetBattleVar
 	cp SPECIAL
 	jr nz, .freeze_done
+.special_attack_freeze
 	call GetFutureSightUser
 	jr z, .not_external_freeze
 	ld a, MON_STATUS
@@ -4975,10 +4942,6 @@ CanSleepTarget:
 	ld h, SLP_MASK
 	jr CanStatusTarget
 CanFreezeTarget:
-	; Harsh sunlight prevents freeze.
-	call GetWeatherAfterOpponentUmbrella
-	cp WEATHER_SUN
-	ret z
 	ld a, b
 	lb bc, ICE, ICE
 	lb de, MAGMA_ARMOR, HELD_PREVENT_FREEZE
@@ -5218,19 +5181,6 @@ HandleBigRoot:
 	ret
 
 BattleCommand_burntarget:
-	; Needs to be checked here too, because it should prevent defrosting
-	call CheckSubHit
-	ret nz
-	ld a, BATTLE_VARS_STATUS_OPP
-	call GetBattleVar
-	and a
-	jr z, BurnTarget
-
-	; Defrost from Fire-type moves is handled elsewhere.
-	call CheckSheerForceNegation
-	ret z
-	jr DefrostOpponent
-
 BurnTarget:
 	ld b, 0
 	call CanBurnTarget
@@ -5274,20 +5224,7 @@ DisplayAndSetStatusProblem:
 	call RefreshBattleHuds
 	jmp PostStatusWithSynchronize
 
-DefrostOpponent:
-	call StackCallOpponentTurn
-DefrostUser:
-	ld a, BATTLE_VARS_STATUS
-	call GetBattleVarAddr
-	bit FRZ, [hl]
-	ret z
-	res FRZ, [hl]
-
-	call UpdateUserInParty
-	ld hl, WasDefrostedText
-	jmp StdBattleTextbox
-
-CheckAlreadyExecuted:
+ CheckAlreadyExecuted:
 	ld a, [wAlreadyExecuted]
 	and a
 	ret nz
@@ -5739,7 +5676,7 @@ BattleCommand_flinchtarget:
 
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVar
-	and 1 << FRZ | SLP_MASK
+	and SLP_MASK
 	ret nz
 
 	call CheckOpponentWentFirst
