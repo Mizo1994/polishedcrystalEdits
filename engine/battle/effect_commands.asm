@@ -4325,7 +4325,7 @@ BattleCommand_damagecalc:
 	bit FRZ, a
 	jr z, .freeze_done
 	ln a, 1, 2 ; 1/2 = 50%
-	call ApplyPhysicalAttackDamageMod
+	call ApplySpecialAttackDamageMod
 
 .freeze_done
 	; Flash Fire
