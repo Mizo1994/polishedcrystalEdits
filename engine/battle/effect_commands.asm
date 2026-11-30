@@ -5218,7 +5218,7 @@ DisplayAndSetStatusProblem:
 	call RefreshBattleHuds
 	jmp PostStatusWithSynchronize
 
- CheckAlreadyExecuted:
+CheckAlreadyExecuted:
 	ld a, [wAlreadyExecuted]
 	and a
 	ret nz
