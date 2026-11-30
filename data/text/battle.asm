@@ -1288,7 +1288,7 @@ CantEscapeNowText:
 	line "can't escape now!"
 	prompt
 
- PutACurseText:
+PutACurseText:
 	text "<USER>"
 	line "cut its own HP and"
 
