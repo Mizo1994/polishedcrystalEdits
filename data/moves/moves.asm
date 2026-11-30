@@ -19,7 +19,7 @@ Moves::
 	move AERIAL_ACE,      EFFECT_ALWAYS_HIT,         60, FLYING,     -1, 20,   0, PHYSICAL
 	move DRAGON_CLAW,     EFFECT_NORMAL_HIT,         80, DRAGON,    100, 15,   0, PHYSICAL
 	move PAY_DAY,         EFFECT_PAY_DAY,            60, NORMAL,    100, 20,   0, PHYSICAL
-	move FIRE_PUNCH,      EFFECT_BURN_HIT,           10, FIRE,      100, 15, 100, PHYSICAL
+	move FIRE_PUNCH,      EFFECT_BURN_HIT,           75, FIRE,      100, 15,  15, PHYSICAL
 	move ICE_PUNCH,       EFFECT_FREEZE_HIT,         75, ICE,       100, 15,  10, PHYSICAL
 	move THUNDERPUNCH,    EFFECT_PARALYZE_HIT,       75, ELECTRIC,  100, 15,  15, PHYSICAL
 	move SCRATCH,         EFFECT_NORMAL_HIT,         40, NORMAL,    100, 35,   0, PHYSICAL
@@ -139,7 +139,7 @@ endc
 	move HYPNOSIS,        EFFECT_SLEEP,               0, PSYCHIC,    70, 10,   0, STATUS
 	move HONE_CLAWS,      EFFECT_HONE_CLAWS,          0, DARK,       -1, 30,   0, STATUS
 	move AGILITY,         EFFECT_SPEED_UP_2,          0, PSYCHIC,    -1, 25,   0, STATUS
-	move QUICK_ATTACK,    EFFECT_FREEZE_HIT,          10, NORMAL,    100, 30, 100, PHYSICAL
+	move QUICK_ATTACK,    EFFECT_PRIORITY_HIT,       50, NORMAL,    100, 30,   0, PHYSICAL
 	move RAGE,            EFFECT_ALL_UP_HIT,         70, NORMAL,    100,  5,  15, PHYSICAL
 	move TELEPORT,        EFFECT_TELEPORT,            0, PSYCHIC,    -1, 20,   0, STATUS
 	move NIGHT_SHADE,     EFFECT_LEVEL_DAMAGE,        1, GHOST,     100, 15,   0, SPECIAL
