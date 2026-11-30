@@ -3,4 +3,8 @@ LauncherMoves:
 	db DARK_PULSE
 	db DRAGON_PULSE
 	db WATER_PULSE
+	db FLASH_CANNON
+	db HYDRO_PUMP
+	db OCTAZOOKA
+	db ZAP_CANNON
 	db -1

@@ -335,7 +335,7 @@ endc
 	jr z, .thaw
 
 	; Check for defrosting
-	ld a, 10
+	ld a, 8
 	call BattleRandomRange
 	and a
 	jr z, .thaw
@@ -4903,7 +4903,7 @@ BattleCommand_sleep:
 
 	; 1-3 turns of sleep, rnd(0-2) + 2 since Pokémon wake up once it ticks to 0.
 	push hl
-	ld a, 7
+	ld a, 6
 	call BattleRandomRange
 	add 2
 	pop hl

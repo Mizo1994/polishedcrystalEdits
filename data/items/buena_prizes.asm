@@ -1,12 +1,31 @@
 BlueCardMartData:
-	db 9
-	db ULTRA_BALL,   2
-	db FULL_RESTORE, 2
-	db ELIXIR,       2
-	db MAX_ELIXIR,   3
-	db NUGGET,       3
-	db RARE_CANDY,   4
-	db EVIOLITE,     5
-	db PP_UP,        6
-	db ABILITY_CAP,  7
+	db 28
+	db PEARL_STRING, 1
+	db STAR_PIECE,   1
+	db BIG_NUGGET,   1
+	db PP_MAX,       1
+	db LUCKY_EGG,    1
+	db LEAF_STONE,   2
+	db FIRE_STONE,   2
+	db WATER_STONE,  2
+	db THUNDERSTONE, 2
+	db ICE_STONE,    2
+	db MOON_STONE,   2
+	db SUN_STONE,    2
+	db DUSK_STONE,   2
+	db SHINY_STONE,  2
+	db EVERSTONE,    2
+	db ODD_SOUVENIR, 2
+	db LINKING_CORD, 2
+	db ABILITY_CAP,  2
+	db METAL_COAT,   2
+	db PROTECTOR,    2
+	db ELECTIRIZER,  2
+	db MAGMARIZER,   2
+	db RAZOR_FANG,   2
+	db RAZOR_CLAW,   2
+	db UPGRADE,      2
+	db DUBIOUS_DISC, 2
+	db ABILITYPATCH, 3
+	db SACRED_ASH,   3
 	db -1

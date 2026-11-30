@@ -275,6 +275,7 @@ CrabhammerDescription:
 SlashDescription:
 AeroblastDescription:
 CrossChopDescription:
+CutDescription:
 NightSlashDescription:
 ShadowClawDescription:
 StoneEdgeDescription:
@@ -357,6 +358,7 @@ IronHeadDescription:
 ZenHeadbuttDescription:
 ExtrasensoryDescription:
 DarkPulseDescription:
+WhirlpoolDescription:
 IcicleCrashDescription:
 	text "An attack that may"
 	next "cause flinching."
@@ -711,7 +713,6 @@ OutrageDescription:
 	done
 
 FireSpinDescription:
-WhirlpoolDescription:
 WrapDescription:
 	text "Traps the foe for"
 	next "2-5 turns."
@@ -884,11 +885,6 @@ VineWhipDescription:
 DragonClawDescription:
 	text "Slashes the foe"
 	next "with sharp claws."
-	done
-
-CutDescription:
-	text "Cuts using claws,"
-	next "scythes, etc."
 	done
 
 if DEF(FAITHFUL)
