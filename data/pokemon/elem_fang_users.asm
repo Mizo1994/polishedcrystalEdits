@@ -13,7 +13,7 @@ ElemFangUsers:
 	dp JOLTEON
 	dp GLACEON
 	dp CYNDAQUIL
-;	dp QUILAVA
+	dp QUILAVA
 	dp TOTODILE
 	dp CROCONAW
 	dp FERALIGATR
