@@ -172,7 +172,7 @@ Goldenrod5FTMMart:
 	db -1
 
 GoldenrodHarborMart:
-	db 13 ; # items
+	db 14 ; # items
 	db ETHER
 	db ELIXIR
 	db DESTINY_KNOT
@@ -185,6 +185,7 @@ GoldenrodHarborMart:
 	db MIRROR_HERB
 	db SILVER_LEAF
 	db GOLD_LEAF
+	db ODD_SOUVENIR
 	db SURF_MAIL
 	db -1
 
@@ -231,6 +232,9 @@ CianwoodMart:
 	db SUPER_POTION
 	db HYPER_POTION
 	db FULL_HEAL
+	db REVIVE
+	db REVIVE
+	db REVIVE
 	db REVIVE
 	db -1
 
@@ -498,7 +502,7 @@ BattleTowerMart1:
 	db -1
 
 BattleTowerMart2:
-	db 9 ; # items
+	db 10 ; # items
 	db RARE_CANDY,   8
 	db PP_MAX,       32
 	db ABILITY_CAP,  16
@@ -508,6 +512,7 @@ BattleTowerMart2:
 	db WIDE_LENS,    8
 	db ZOOM_LENS,    8
 	db BRIGHTPOWDER, 12
+ db SACRED_ASH, 12
 	db -1
 
 BattleTowerMart3:
