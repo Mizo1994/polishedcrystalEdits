@@ -227,15 +227,15 @@ OlivineMart:
 	db -1
 
 CianwoodMart:
-	db 5 ; # items
+	db 8 ; # items
 	db POTION
 	db SUPER_POTION
 	db HYPER_POTION
 	db FULL_HEAL
 	db REVIVE
-	db REVIVE
-	db REVIVE
-	db REVIVE
+	db RAZOR_CLAW
+	db RAZOR_FANG
+	db DRAGON_SCALE
 	db -1
 
 YellowForestMart:
@@ -255,17 +255,21 @@ MahoganyMart1:
 	db -1
 
 MahoganyMart2:
-	db 10 ; # items
+	db 14 ; # items
 	db RAGECANDYBAR
 	db AIR_BALLOON
 	db QUICK_CLAW
 	db KINGS_ROCK
 	db GREAT_BALL
-	db SUPER_POTION
 	db HYPER_POTION
 	db SUPER_REPEL
 	db REVIVE
 	db FLOWER_MAIL
+	db MAGMARIZER
+	db ELECTIRIZER
+	db PROTECTOR
+	db DUBIOUS_DISC
+	db UPGRADE
 	db -1
 
 BlackthornMart:
