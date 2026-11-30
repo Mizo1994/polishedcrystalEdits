@@ -594,6 +594,7 @@ HandleBurn:
 	ld hl, HurtByBurnText
 	ld de, ANIM_BRN
 	ret z
+	jr DoPoisonBurnDamage
 
 HandleFreeze:
 	call SetFastestTurn
