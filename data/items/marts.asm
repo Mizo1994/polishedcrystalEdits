@@ -508,7 +508,7 @@ BattleTowerMart1:
 BattleTowerMart2:
 	db 10 ; # items
 	db RARE_CANDY,   8
-	db PP_MAX,       32
+	db PP_MAX,       16
 	db ABILITY_CAP,  16
 	db WEAK_POLICY,  24
 	db BLUNDRPOLICY, 24
