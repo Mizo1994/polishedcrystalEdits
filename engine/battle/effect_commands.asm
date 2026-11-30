@@ -319,7 +319,7 @@ endc
 	jmp EndTurn
 
 .not_asleep
-	; Freeze no longer prevents the user from acting or switching.
+	; Freeze no longer prevents the user from acting.
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVar
 	add a ; bit SUBSTATUS_CONFUSED, a
