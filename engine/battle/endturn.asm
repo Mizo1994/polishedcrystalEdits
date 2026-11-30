@@ -27,6 +27,9 @@ HandleBetweenTurnEffects:
 	call HandleBurn
 	call CheckFaint
 	ret c
+	call HandleFreeze
+	call CheckFaint
+	ret c
 	; nightmare
 	call HandleCurse
 	call CheckFaint
@@ -591,6 +594,21 @@ HandleBurn:
 	ld hl, HurtByBurnText
 	ld de, ANIM_BRN
 	ret z
+
+HandleFreeze:
+	call SetFastestTurn
+	call .do_it
+	call SwitchTurn
+
+.do_it
+	ld a, BATTLE_VARS_STATUS
+	call GetBattleVar
+	and 1 << FRZ
+	ld hl, HurtByFreezeText
+	ld de, ANIM_FRZ
+	ret z
+	jr DoPoisonBurnDamage
+
 DoPoisonBurnDamage:
 	push hl
 	push de
@@ -602,8 +620,8 @@ DoPoisonBurnDamage:
 	call DoPoisonBurnDamageAnim
 	ld a, BATTLE_VARS_STATUS
 	call GetBattleVar
-	and 1 << BRN | 1 << TOX
-	; Burn and Toxic does (or starts at) 1/16 damage as of Gen VII
+	and 1 << BRN | 1 << TOX | 1 << FRZ
+	; Burn, Freeze, and Toxic do (or start at) 1/16 damage as of Gen VII
 	call nz, GetSixteenthMaxHP
 
 	call IncrementToxic
