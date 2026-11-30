@@ -1,9 +1,9 @@
 DEF CELADONGAMECORNERPRIZEROOM_TM32_COINS EQU 3500
 DEF CELADONGAMECORNERPRIZEROOM_TM06_COINS EQU 5500
 DEF CELADONGAMECORNERPRIZEROOM_TM68_COINS EQU 7500
-DEF CELADONGAMECORNERPRIZEROOM_MR__MIME_COINS EQU 3333
-DEF CELADONGAMECORNERPRIZEROOM_EEVEE_COINS    EQU 6666
-DEF CELADONGAMECORNERPRIZEROOM_PORYGON_COINS  EQU 9999
+DEF CELADONGAMECORNERPRIZEROOM_EEVEE_COINS   EQU 2500
+DEF CELADONGAMECORNERPRIZEROOM_PIKACHU_COINS EQU 2500
+DEF CELADONGAMECORNERPRIZEROOM_PORYGON_COINS EQU 7500
 
 CeladonGameCornerPrizeRoom_MapScriptHeader:
 	def_scene_scripts
@@ -134,27 +134,10 @@ CeladonGameCornerPokemonVendor:
 	loadmenu .MenuDataHeader
 	verticalmenu
 	closewindow
-	ifequalfwd $1, .mr__mime
-	ifequalfwd $2, .eevee
+	ifequalfwd $1, .eevee
+	ifequalfwd $2, .pikachu
 	ifequalfwd $3, .porygon
 	jumpopenedtext CeladonPrizeRoom_ComeAgainText
-
-.mr__mime
-	checkcoins CELADONGAMECORNERPRIZEROOM_MR__MIME_COINS
-	ifequal HAVE_LESS, CeladonPrizeRoom_notenoughcoins
-	getmonname MR__MIME, STRING_BUFFER_3
-	scall CeladonPrizeRoom_askbuy
-	iffalse_jumpopenedtext CeladonPrizeRoom_ComeAgainText
-	waitsfx
-	playsound SFX_TRANSACTION
-	writetext CeladonPrizeRoom_HereYouGoText
-	waitbutton
-	givepoke MR__MIME, 10
-	iffalse_jumpopenedtext CeladonPrizeRoom_NotEnoughRoomText
-	setmonval MR__MIME
-	special Special_GameCornerPrizeMonCheckDex
-	takecoins CELADONGAMECORNERPRIZEROOM_MR__MIME_COINS
-	sjump .loop
 
 .eevee
 	checkcoins CELADONGAMECORNERPRIZEROOM_EEVEE_COINS
@@ -171,6 +154,23 @@ CeladonGameCornerPokemonVendor:
 	setmonval EEVEE
 	special Special_GameCornerPrizeMonCheckDex
 	takecoins CELADONGAMECORNERPRIZEROOM_EEVEE_COINS
+	sjump .loop
+
+.pikachu
+	checkcoins CELADONGAMECORNERPRIZEROOM_PIKACHU_COINS
+	ifequal HAVE_LESS, CeladonPrizeRoom_notenoughcoins
+	getmonname PIKACHU, STRING_BUFFER_3
+	scall CeladonPrizeRoom_askbuy
+	iffalse_jumpopenedtext CeladonPrizeRoom_ComeAgainText
+	waitsfx
+	playsound SFX_TRANSACTION
+	writetext CeladonPrizeRoom_HereYouGoText
+	waitbutton
+	givepoke PIKACHU, PIKACHU_YELLOW_FORM, 20
+	iffalse_jumpopenedtext CeladonPrizeRoom_NotEnoughRoomText
+	setmonval PIKACHU
+	special Special_GameCornerPrizeMonCheckDex
+	takecoins CELADONGAMECORNERPRIZEROOM_PIKACHU_COINS
 	sjump .loop
 
 .porygon
@@ -199,8 +199,8 @@ CeladonGameCornerPokemonVendor:
 .MenuData2:
 	db $80 ; flags
 	db 4 ; items
-	db "Mr.Mime    {d:CELADONGAMECORNERPRIZEROOM_MR__MIME_COINS}@"
 	db "Eevee      {d:CELADONGAMECORNERPRIZEROOM_EEVEE_COINS}@"
+	db "Pikachu    {d:CELADONGAMECORNERPRIZEROOM_PIKACHU_COINS}@"
 	db "Porygon    {d:CELADONGAMECORNERPRIZEROOM_PORYGON_COINS}@"
 	db "Cancel@"
 
