@@ -5217,7 +5217,7 @@ endc
 	learnset 4, PURSUIT ; Howl → egg move
 	learnset 8, SMOKESCREEN ; Smog → new move
 	learnset 13, ROAR
-	learnset 16, BITE
+	learnset 9, BITE ; moved from level 16
 	learnset 20, FORESIGHT ; Odor Sleuth → similar move
 	learnset 25, SUPER_FANG ; Beat Up → HGSS tutor move
 	learnset 28, FIRE_SPIN ; Fire Fang → egg move
@@ -5236,7 +5236,7 @@ endc
 	learnset 4, PURSUIT ; Howl → egg move
 	learnset 8, SMOKESCREEN ; Smog → new move
 	learnset 13, ROAR
-	learnset 16, BITE
+	learnset 9, BITE ; moved from level 16
 	learnset 20, FORESIGHT ; Odor Sleuth → similar move
 	learnset 26, SUPER_FANG ; Beat Up → HGSS tutor move
 	learnset 29, FIRE_PUNCH ; Fire Fang
@@ -5247,7 +5247,7 @@ endc
 	learnset 50, FLAMETHROWER
 	learnset 56, CRUNCH
 	learnset 60, NASTY_PLOT
-	learnset 65, DARK_PULSE ; Inferno → TM move
+	learnset 64, DARK_PULSE ; Inferno → TM move
 
 	evos_attacks Kingdra
 	learnset 1, DRAGONBREATH ; evolution move
