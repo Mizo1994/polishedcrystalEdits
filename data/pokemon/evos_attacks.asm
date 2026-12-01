@@ -2836,8 +2836,6 @@ endc
 	learnset 9, LEER
 	learnset 13, BUBBLE_BEAM ; Water Gun → Bubble Beam
 	learnset 15, TWISTER
-	learnset 15, TWISTER
-	learnset 15, TWISTER
 	learnset 17, AQUA_JET ; Twister → new move
 	learnset 21, WATER_PULSE ; Bubble Beam → TM move
 	learnset 26, FOCUS_ENERGY
@@ -2854,6 +2852,7 @@ endc
 	learnset 5, SMOKESCREEN
 	learnset 9, LEER
 	learnset 13, BUBBLE_BEAM ; Water Gun → Bubble Beam
+	learnset 15, TWISTER
 	learnset 17, AQUA_JET ; Twister → new move
 	learnset 21, WATER_PULSE ; Bubble Beam → TM move
 	learnset 26, FOCUS_ENERGY
@@ -5260,6 +5259,7 @@ endc
 	learnset 5, SMOKESCREEN
 	learnset 9, LEER
 	learnset 13, BUBBLE_BEAM ; Water Gun → Bubble Beam
+	learnset 15, TWISTER
 	learnset 17, AQUA_JET ; Twister → new move
 	learnset 21, WATER_PULSE ; Bubble Beam → TM move
 	learnset 26, FOCUS_ENERGY
