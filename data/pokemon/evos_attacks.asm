@@ -5010,6 +5010,7 @@ endc
 	learnset 43, RECOVER
 	learnset 48, FLAMETHROWER
 	learnset 50, EARTH_POWER
+	learnset 49, POWER_GEM
 
 	evos_attacks Magcargo
 	learnset 1, SHELL_SMASH ; evolution move
@@ -5028,6 +5029,7 @@ endc
 	learnset 47, RECOVER
 	learnset 54, FLAMETHROWER
 	learnset 58, EARTH_POWER
+	learnset 56, POWER_GEM
 
 	evos_attacks Swinub
 	evo_data EVOLVE_LEVEL, 33, PILOSWINE
