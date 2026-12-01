@@ -338,7 +338,8 @@ endc
 
 	evos_attacks Pidgey
 	evo_data EVOLVE_LEVEL, 18, PIDGEOTTO
-	learnset 1, GUST
+	learnset 1, TACKLE
+	learnset 3, GUST
 	learnset 5, MUD_SLAP ; Gust → GSC TM move
 	learnset 7, QUICK_ATTACK ; Sand Attack → Gust
 	learnset 9, CHARM
@@ -360,6 +361,7 @@ endc
 	evos_attacks Pidgeotto
 	evo_data EVOLVE_LEVEL, 36, PIDGEOT
 	learnset 1, GUST
+	learnset 1, TACKLE
 	learnset 5, MUD_SLAP ; Gust → GSC TM move
 	learnset 7, QUICK_ATTACK ; Sand Attack → Gust
 	learnset 9, CHARM
@@ -380,6 +382,7 @@ endc
 
 	evos_attacks Pidgeot
 	learnset 1, GUST
+	learnset 1, TACKLE
 	learnset 5, MUD_SLAP ; Gust → GSC TM move
 	learnset 7, QUICK_ATTACK ; Sand Attack → Gust
 	learnset 9, CHARM
@@ -909,6 +912,7 @@ endc
 	learnset 7, ASTONISH
 	learnset 11, BITE
 	learnset 13, CONFUSE_RAY ; Wing Attack → egg move
+	learnset 15, POISON_STING
 	learnset 17, WING_ATTACK
 	learnset 19, HYPNOSIS ; Air Cutter → Wing Attack
 	learnset 23, SWIFT
@@ -933,6 +937,7 @@ endc
 	learnset 7, ASTONISH
 	learnset 11, BITE
 	learnset 13, CONFUSE_RAY ; Wing Attack → egg move
+	learnset 15, POISON_STING
 	learnset 17, WING_ATTACK
 	learnset 19, HYPNOSIS ; Air Cutter → Wing Attack
 	learnset 23, SWIFT
@@ -3819,11 +3824,12 @@ endc
 
 	evos_attacks Sentret
 	evo_data EVOLVE_LEVEL, 15, FURRET
-	learnset 1, DIZZY_PUNCH
+	learnset 1, TACKLE
 	learnset 1, FORESIGHT
 	learnset 4, DEFENSE_CURL
 	learnset 7, QUICK_ATTACK
-	learnset 13, FURY_STRIKES ; Fury Swipes → similar move
+	learnset 11, FURY_STRIKES ; Fury Swipes → similar move
+	learnset 13, DIZZY_PUNCH
 	learnset 16, HEADBUTT ; Helping Hand → event move
 	learnset 19, SUPER_FANG ; Follow Me → HGSS tutor move
 	learnset 25, HEADBUTT ; Slam → tutor move
@@ -3837,11 +3843,13 @@ endc
 
 	evos_attacks Furret
 	learnset 1, DIZZY_PUNCH
+	learnset 1, TACKLE
 	learnset 1, FORESIGHT
 	learnset 1, AGILITY ; evolution move
 	learnset 4, DEFENSE_CURL
 	learnset 7, QUICK_ATTACK
 	learnset 13, FURY_STRIKES ; Fury Swipes → similar move
+	learnset 15, DIZZY_PUNCH
 	learnset 17, HEADBUTT ; Helping Hand → event move
 	learnset 21, SUPER_FANG ; Follow Me → HGSS tutor move
 	learnset 28, HEADBUTT ; Slam → tutor move
@@ -3992,6 +4000,7 @@ endc
 	learnset 7, ASTONISH
 	learnset 11, BITE
 	learnset 13, CONFUSE_RAY ; Wing Attack → egg move
+	learnset 15, POISON_STING
 	learnset 17, WING_ATTACK
 	learnset 19, HYPNOSIS ; Air Cutter → Wing Attack
 	learnset 23, SWIFT
