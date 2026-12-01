@@ -1,9 +1,9 @@
 HiddenGrottoPokemonIndexes:
 	db  40 ; total probability
-	db  15, $0
-	db  15, $1
-	db   8, $2
-	db   2, $3
+	db  10, $0
+	db  10, $1
+	db  10, $2
+	db  10, $3
 	db -1 ; end
 
 HiddenGrottoItems:
