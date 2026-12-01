@@ -4,4 +4,5 @@ WindMoves::
 	db HURRICANE
 	db ICY_WIND
 	db SANDSTORM
+	db WHIRLPOOL
 	db -1

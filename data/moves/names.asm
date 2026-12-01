@@ -253,7 +253,7 @@ if DEF(FAITHFUL)
 else
 	li "Brick Break"
 endc
-	li "Whirlpool"
+	li "Twister"
 	li "Dark Pulse"
 	li "Moonblast"
 	li "Play Rough"
