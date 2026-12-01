@@ -287,26 +287,6 @@ RuinsOfAlphResearchCenterScientist2Script:
 	done
 
 RuinsOfAlphResearchCenterScientist4Script:
-	checkevent EVENT_RUINS_OF_ALPH_CLIMAX_DONE
-	iftruefwd .CanResurrectFossils
-	checkflag ENGINE_UNOWN_DEX
-	iffalse_jumptextfaceplayer .TooBusyText
-	jumpthistextfaceplayer
-
-	text "You're investigat-"
-	line "ing the Unown too?"
-
-	para "Maybe with your"
-	line "help, I'll have"
-
-	para "time to finish my"
-	line "research on the"
-
-	para "#mon fossils"
-	line "around here."
-	done
-
-.CanResurrectFossils
 	faceplayer
 	opentext
 	checkevent EVENT_CAN_RESURRECT_FOSSILS_IN_RUINS_OF_ALPH
@@ -326,35 +306,17 @@ RuinsOfAlphResearchCenterScientist4Script:
 	turnobject RUINSOFALPHRESEARCHCENTER_SCIENTIST4, UP
 	end
 
-.TooBusyText:
-	text "We sometimes find"
-	line "fossils in the"
-
-	para "rocks that we"
-	line "excavate here."
-
-	para "I'm eager to study"
-	line "them… but so far,"
-
-	para "understanding the"
-	line "ruins has kept me"
-	cont "too busy."
-	done
-
 .IntroText:
-	text "You're the kid who"
-	line "figured out the"
-	cont "Unown's secrets!"
+	text "I've been studying"
+	line "#mon fossils"
 
-	para "Thanks to you,"
-	line "I've had time to"
+	para "found in the rocks"
+	line "around here."
 
-	para "study my passion"
-	line "of fossils."
-
-	para "I found a way to"
-	line "extract living"
-	cont "#mon from them!"
+	para "I've developed a"
+	line "way to extract"
+	cont "living #mon"
+	cont "from them!"
 	done
 
 .QuestionText:
