@@ -157,6 +157,10 @@ BugsyGroup:
 
 	def_trainer_class BUGSY
 	def_trainer 1, "Bugsy"
+	tr_mon 17, SCYTHER, FEMALE
+		tr_extra SWARM
+		tr_evs 64 Atk
+		tr_moves QUICK_ATTACK, LEER, PURSUIT, U_TURN
 	tr_mon 14, BUTTERFREE, MALE
 		tr_evs 32 SAt, 32 Spe
 		tr_moves GUST, POISONPOWDER, SLEEP_POWDER, CONFUSION
@@ -168,10 +172,6 @@ BugsyGroup:
 		tr_extra SPEED_BOOST
 		tr_evs 64 Atk
 		tr_moves FORESIGHT, QUICK_ATTACK, DOUBLE_TEAM, SONIC_BOOM
-	tr_mon 17, SCYTHER, FEMALE
-		tr_extra SWARM
-		tr_evs 64 Atk
-		tr_moves QUICK_ATTACK, LEER, PURSUIT, U_TURN
 	end_trainer
 
 	def_trainer 2, "Bugsy"
@@ -218,11 +218,15 @@ WhitneyGroup:
 	tr_mon 20, TEDDIURSA, FEMALE
 		tr_extra PICKUP
 		tr_evs 32 HP, 32 Atk, 32 Spe
-		tr_moves SCRATCH, ATTRACT, LICK, FEINT_ATTACK
+		tr_moves FURY_STRIKES, ATTRACT, LICK, FEINT_ATTACK
 	tr_mon 19, MUNCHLAX, FEMALE
 		tr_extra THICK_FAT
 		tr_evs 64 Def, 32 SDf
 		tr_moves ATTRACT, METRONOME, DEFENSE_CURL, ROLLOUT
+	tr_mon 19, FURRET, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 64 Def, 32 SDf, 32 Spe
+		tr_moves ATTRACT, SUPER_FANG, QUICK_ATTACK, FORESIGHT
 	tr_mon 21, "Milky", MILTANK @ LUM_BERRY, FEMALE
 		tr_extra SCRAPPY
 		tr_evs 48 Atk, 48 Spe

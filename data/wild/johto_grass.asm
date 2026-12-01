@@ -513,7 +513,7 @@
 	wildmon 8, ONIX
 	wildmon 6, RATTATA
 	wildmon 10, TOTODILE
-	wildmon 8, RATTATA
+	wildmon 8, CUBONE
 	; day
 	wildmon 8, GEODUDE
 	wildmon 6, ZUBAT
@@ -521,7 +521,7 @@
 	wildmon 8, ONIX
 	wildmon 6, RATTATA
 	wildmon 10, TOTODILE
-	wildmon 8, RATTATA
+	wildmon 8, CUBONE
 	; nite
 	wildmon 8, GEODUDE
 	wildmon 6, ZUBAT
@@ -529,7 +529,7 @@
 	wildmon 8, ONIX
 	wildmon 6, RATTATA
 	wildmon 10, TOTODILE
-	wildmon 8, RATTATA
+	wildmon 8, CUBONE
 	end_grass_wildmons
 
 	def_grass_wildmons UNION_CAVE_B1F_SOUTH
@@ -1444,7 +1444,7 @@
 	wildmon 8, BELLSPROUT
 	wildmon 7, MAREEP
 	wildmon 8, MAREEP
-	wildmon 7, HOPPIP
+	wildmon 7, NATU
 	wildmon 8, HOPPIP
 	; nite
 	wildmon 5, WOOPER
