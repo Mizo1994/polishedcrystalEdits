@@ -5154,20 +5154,25 @@ endc
 	evos_attacks Delibird
 ; based on Gen V Chatot
 	learnset 1, PECK
+	learnset 1, PAY_DAY ; moved from level 9
 	learnset 5, GROWL
-	learnset 9, PAY_DAY ; Mirror Move → new move
 	learnset 13, SING
 	learnset 17, ICY_WIND
 	learnset 21, WING_ATTACK
+	learnset 22, QUICK_ATTACK
 	learnset 25, HAIL
 	learnset 29, DRILL_PECK
+	learnset 29, BATON_PASS
 	learnset 33, AURORA_BEAM
+	learnset 36, AIR_SLASH
 	learnset 37, BODY_SLAM
 	learnset 41, ROOST
+	learnset 43, SEED_BOMB
 	learnset 45, FLY
 	learnset 49, BELLY_DRUM
 	learnset 53, HURRICANE
 	learnset 57, BLIZZARD
+	learnset 64, NASTY_PLOT
 
 	evos_attacks Mantine
 	learnset 1, GUST ; event move
