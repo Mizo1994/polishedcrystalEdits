@@ -4929,6 +4929,7 @@ endc
 	learnset 40, HEALINGLIGHT ; Snatch → event move (Moonlight)
 	learnset 44, X_SCISSOR ; Punishment → TM move
 	learnset 47, CRUNCH ; Ice Shard → new move
+	learnset 50, ICE_SHARD
 
 	evos_attacks SneaselHisuian
 	evo_data EVOLVE_HOLDING, RAZOR_CLAW, TR_MORNDAY, SNEASLER
@@ -4949,6 +4950,7 @@ endc
 	learnset 44, X_SCISSOR ; Punishment → TM move
 	learnset 47, CLOSE_COMBAT
 	learnset 50, GUNK_SHOT ; SV TM move
+	learnset 50, SWAGGER
 
 	evos_attacks Teddiursa
 	evo_data EVOLVE_LEVEL, 30, URSARING
