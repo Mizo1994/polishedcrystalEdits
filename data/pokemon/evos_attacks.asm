@@ -143,6 +143,7 @@ EvosAttacks::
 	learnset 16, METAL_CLAW ; Dragon Rage → TM move
 	learnset 19, DRAGON_RAGE ; Scary Face → Dragon Rage
 	learnset 25, SCARY_FACE ; Fire Fang → Scary Face
+	learnset 25, FIRE_PUNCH ; Fire Fang
 	learnset 28, FLAME_CHARGE ; Flame Burst → TM move
 	learnset 34, SLASH
 	learnset 37, FLAMETHROWER
@@ -160,6 +161,7 @@ EvosAttacks::
 	learnset 17, METAL_CLAW ; Dragon Rage → TM move
 	learnset 21, DRAGON_RAGE ; Scary Face → Dragon Rage
 	learnset 28, SCARY_FACE ; Fire Fang → Scary Face
+	learnset 28, FIRE_PUNCH ; Fire Fang
 	learnset 32, FLAME_CHARGE ; Flame Burst → TM move
 	learnset 39, SLASH
 	learnset 43, FLAMETHROWER
@@ -183,6 +185,7 @@ EvosAttacks::
 	learnset 17, METAL_CLAW ; Dragon Rage → TM move
 	learnset 21, DRAGON_RAGE ; Scary Face → Dragon Rage
 	learnset 28, SCARY_FACE ; Fire Fang → Scary Face
+	learnset 28, FIRE_PUNCH ; Fire Fang
 	learnset 32, FLAME_CHARGE ; Flame Burst → TM move
 	learnset 41, SLASH
 	learnset 47, FLAMETHROWER
@@ -764,6 +767,7 @@ endc
 	learnset 15, FIRE_SPIN
 	learnset 18, NIGHT_SHADE ; Payback → new move
 	learnset 20, WILL_O_WISP
+	learnset 22, FIRE_PUNCH ; Fire Fang
 	learnset 23, FEINT_ATTACK
 	learnset 26, HEX
 	learnset 28, PAIN_SPLIT ; Flame Burst → HGSS tutor move
@@ -788,6 +792,7 @@ endc
 	learnset 15, DISARM_VOICE ; Icy Wind → new move
 	learnset 18, NIGHT_SHADE ; Payback → new move
 	learnset 20, HAIL ; Mist → TM move
+	learnset 22, ICE_PUNCH ; Ice Fang
 	learnset 23, FEINT_ATTACK
 	learnset 26, HEX
 	learnset 28, AURORA_BEAM
@@ -1287,6 +1292,7 @@ endc
 	learnset 19, REVERSAL
 	learnset 21, DOUBLE_KICK ; Fire Fang → egg move
 	learnset 23, TAKE_DOWN
+	learnset 24, FIRE_PUNCH ; Fire Fang
 	learnset 28, FLAME_CHARGE ; Flame Burst → TM move
 	learnset 30, AGILITY
 	learnset 32, THRASH ; Retaliate → egg move
@@ -1324,6 +1330,7 @@ endc
 	learnset 19, REVERSAL
 	learnset 21, ROCK_BLAST ; Fire Fang → new move
 	learnset 23, TAKE_DOWN
+	learnset 24, FIRE_PUNCH ; Fire Fang
 	learnset 28, FLAME_CHARGE ; Flame Burst → TM move
 	learnset 30, AGILITY
 	learnset 32, ROCK_SLIDE
@@ -2960,6 +2967,7 @@ endc
 	learnset 21, LEER
 	learnset 24, GUST ; Twister → new move
 	learnset 27, DRAGON_RAGE ; Ice Fang → Dragon Rage
+	learnset 27, ICE_PUNCH ; Ice Fang
 	learnset 30, AQUA_TAIL
 	learnset 33, SCARY_FACE
 	learnset 36, DRAGONBREATH ; Dragon Rage → GSC TM move
@@ -3052,6 +3060,7 @@ endc
 	learnset 13, QUICK_ATTACK
 	learnset 17, SPARK ; Double Kick → new move
 	learnset 20, LIGHT_SCREEN ; Thunder Fang → TM move
+	learnset 20, THUNDERPUNCH ; Thunder Fang
 	learnset 25, PIN_MISSILE
 	learnset 29, AGILITY
 	learnset 33, THUNDER_WAVE
@@ -3069,6 +3078,7 @@ endc
 	learnset 13, QUICK_ATTACK
 	learnset 17, BITE
 	learnset 20, FIRE_SPIN ; Fire Fang → Fire Spin
+	learnset 20, FIRE_PUNCH ; Fire Fang
 	learnset 25, FLAME_CHARGE ; Fire Spin → TM move
 	learnset 29, SCARY_FACE
 	learnset 33, SMOKESCREEN ; Smog → new move
@@ -3557,6 +3567,7 @@ endc
 	learnset 8, RAGE
 	learnset 13, BITE
 	learnset 15, SCARY_FACE
+	learnset 18, ICE_PUNCH ; Ice Fang
 	learnset 20, METAL_CLAW ; Ice Fang → egg move
 	learnset 22, REVERSAL ; Flail → similar move
 	learnset 27, AGILITY ; Feraligatr move
@@ -3577,6 +3588,7 @@ endc
 	learnset 8, RAGE
 	learnset 13, BITE
 	learnset 15, SCARY_FACE
+	learnset 19, ICE_PUNCH ; Ice Fang
 	learnset 21, METAL_CLAW ; Ice Fang → egg move
 	learnset 24, REVERSAL ; Flail → similar move
 	learnset 30, AGILITY ; Feraligatr move
@@ -3597,6 +3609,7 @@ endc
 	learnset 8, RAGE
 	learnset 13, BITE
 	learnset 15, SCARY_FACE
+	learnset 19, ICE_PUNCH ; Ice Fang
 	learnset 21, METAL_CLAW ; Ice Fang → egg move
 	learnset 24, REVERSAL ; Flail → similar move
 	learnset 32, AGILITY
@@ -4801,6 +4814,7 @@ endc
 	learnset 1, FURY_STRIKES ; evolution move (Fury Attack)
 	learnset 1, PECK
 	learnset 1, FORESIGHT ; Odor Sleuth → similar move
+	learnset 1, ICE_PUNCH ; Ice Fang; evolution move
 	learnset 5, BITE ; Mud Sport → egg move
 	learnset 8, ICE_SHARD ; Powder Snow → Ice Shard
 	learnset 11, MUD_SLAP
@@ -4957,6 +4971,7 @@ endc
 	learnset 20, FORESIGHT ; Odor Sleuth → similar move
 	learnset 25, SUPER_FANG ; Beat Up → HGSS tutor move
 	learnset 28, FIRE_SPIN ; Fire Fang → egg move
+	learnset 28, FIRE_PUNCH ; Fire Fang
 	learnset 32, FEINT_ATTACK
 	learnset 37, DESTINY_BOND ; Embargo → egg move
 	learnset 40, WILL_O_WISP ; Foul Play → egg move
@@ -4974,6 +4989,7 @@ endc
 	learnset 16, BITE
 	learnset 20, FORESIGHT ; Odor Sleuth → similar move
 	learnset 26, SUPER_FANG ; Beat Up → HGSS tutor move
+	learnset 29, FIRE_PUNCH ; Fire Fang
 	learnset 30, FIRE_SPIN ; Fire Fang → egg move
 	learnset 35, FEINT_ATTACK
 	learnset 41, DESTINY_BOND ; Embargo → egg move
@@ -5213,6 +5229,7 @@ evos_attacks Smeargle
 	learnset 29, SPARK
 	learnset 36, REFLECT
 	learnset 43, CRUNCH
+	learnset 47, THUNDERPUNCH ; Thunder Fang
 	learnset 50, WILD_CHARGE ; Thunder Fang → TM move
 	learnset 57, EXTREMESPEED ; Discharge → event move
 	learnset 64, EXTRASENSORY
@@ -5231,6 +5248,7 @@ evos_attacks Smeargle
 	learnset 29, STOMP
 	learnset 36, FLAMETHROWER
 	learnset 43, SWAGGER
+	learnset 47, FIRE_PUNCH ; Fire Fang
 	learnset 50, FLAME_CHARGE ; Fire Fang → TM move
 	learnset 57, EXTREMESPEED ; Lava Plume → event move
 	learnset 64, EXTRASENSORY
@@ -5249,6 +5267,7 @@ evos_attacks Smeargle
 	learnset 29, AURORA_BEAM
 	learnset 36, LIGHT_SCREEN ; Mist → new move
 	learnset 43, MIRROR_COAT
+	learnset 47, ICE_PUNCH ; Ice Fang
 	learnset 50, AIR_SLASH ; Ice Fang → event move
 	learnset 57, EXTREMESPEED ; Tailwind → event move
 	learnset 64, EXTRASENSORY
@@ -5741,6 +5760,7 @@ endc
 	learnset 13, QUICK_ATTACK
 	learnset 17, BITE
 	learnset 20, ICE_SHARD ; Ice Fang → Ice Shard
+	learnset 20, ICE_PUNCH ; Ice Fang
 	learnset 25, HAIL ; Ice Shard → Hail
 	learnset 29, BARRIER
 	learnset 33, MIRROR_COAT
@@ -5752,6 +5772,7 @@ endc
 	learnset 1, ANCIENTPOWER
 	learnset 1, PECK
 	learnset 1, FORESIGHT ; Odor Sleuth → similar move
+	learnset 1, ICE_PUNCH ; Ice Fang
 	learnset 5, BITE ; Mud Sport → egg move
 	learnset 8, ICE_SHARD ; Powder Snow → Ice Shard
 	learnset 11, MUD_SLAP
