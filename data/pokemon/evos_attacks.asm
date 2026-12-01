@@ -4775,6 +4775,9 @@ endc
 	evos_attacks Snubbull
 	evo_data EVOLVE_LEVEL, 23, GRANBULL
 	learnset 1, TACKLE
+	learnset 36, FIRE_PUNCH ; Fire Fang equivalent
+	learnset 36, ICE_PUNCH ; Ice Fang equivalent
+	learnset 36, THUNDERPUNCH ; Thunder Fang equivalent
 	learnset 1, SCARY_FACE
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 1, CHARM
@@ -4786,9 +4789,13 @@ endc
 	learnset 37, PLAY_ROUGH
 	learnset 43, DOUBLE_EDGE ; Payback → event move
 	learnset 49, CRUNCH
+	learnset 61, CLOSE_COMBAT
 
 	evos_attacks Granbull
 	learnset 1, TACKLE
+	learnset 36, FIRE_PUNCH ; Fire Fang equivalent
+	learnset 36, ICE_PUNCH ; Ice Fang equivalent
+	learnset 36, THUNDERPUNCH ; Thunder Fang equivalent
 	learnset 1, SCARY_FACE
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 1, CHARM
@@ -4801,6 +4808,7 @@ endc
 	learnset 51, DOUBLE_EDGE ; Payback → event move
 	learnset 59, CRUNCH
 	learnset 67, OUTRAGE
+	learnset 75, CLOSE_COMBAT
 
 	evos_attacks QwilfishPlain
 	learnset 1, WATER_GUN
