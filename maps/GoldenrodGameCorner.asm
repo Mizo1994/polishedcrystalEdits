@@ -1,9 +1,9 @@
 DEF GOLDENRODGAMECORNER_TM35_COINS EQU 4000
 DEF GOLDENRODGAMECORNER_TM24_COINS EQU 4000
 DEF GOLDENRODGAMECORNER_TM13_COINS EQU 4000
-DEF GOLDENRODGAMECORNER_SQUIRTLE_COINS   EQU 2500
-DEF GOLDENRODGAMECORNER_BULBASAUR_COINS  EQU 2500
-DEF GOLDENRODGAMECORNER_CHARMANDER_COINS EQU 2500
+DEF GOLDENRODGAMECORNER_PORYGON_COINS EQU 5000
+DEF GOLDENRODGAMECORNER_MEOWTH_COINS EQU 2500
+DEF GOLDENRODGAMECORNER_DRATINI_COINS EQU 4000
 
 GoldenrodGameCorner_MapScriptHeader:
 	def_scene_scripts
@@ -218,60 +218,60 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	loadmenu .MenuDataHeader
 	verticalmenu
 	closewindow
-	ifequalfwd $1, .squirtle
-	ifequalfwd $2, .bulbasaur
-	ifequalfwd $3, .charmander
+	ifequalfwd $1, .porygon
+	ifequalfwd $2, .meowth
+	ifequalfwd $3, .dratini
 	jumpopenedtext GoldenrodGameCornerPrizeVendorQuitText
 
-.squirtle
-	checkcoins GOLDENRODGAMECORNER_SQUIRTLE_COINS
+.porygon
+	checkcoins GOLDENRODGAMECORNER_PORYGON_COINS
 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
-	getmonname SQUIRTLE, STRING_BUFFER_3
+	getmonname PORYGON, STRING_BUFFER_3
 	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
 	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorQuitText
 	waitsfx
 	playsound SFX_TRANSACTION
 	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
 	waitbutton
-	givepoke SQUIRTLE, 10
+	givepoke PORYGON, 10
 	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorNoMoreRoomText
-	setmonval SQUIRTLE
+	setmonval PORYGON
 	special Special_GameCornerPrizeMonCheckDex
-	takecoins GOLDENRODGAMECORNER_SQUIRTLE_COINS
+	takecoins GOLDENRODGAMECORNER_PORYGON_COINS
 	sjump .loop
 
-.bulbasaur
-	checkcoins GOLDENRODGAMECORNER_BULBASAUR_COINS
+.meowth
+	checkcoins GOLDENRODGAMECORNER_MEOWTH_COINS
 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
-	getmonname BULBASAUR, STRING_BUFFER_3
+	getmonname MEOWTH, STRING_BUFFER_3
 	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
 	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorQuitText
 	waitsfx
 	playsound SFX_TRANSACTION
 	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
 	waitbutton
-	givepoke BULBASAUR, 10
+	givepoke MEOWTH, GALARIAN_FORM, 10
 	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorNoMoreRoomText
-	setmonval BULBASAUR
+	setmonval MEOWTH
 	special Special_GameCornerPrizeMonCheckDex
-	takecoins GOLDENRODGAMECORNER_BULBASAUR_COINS
+	takecoins GOLDENRODGAMECORNER_MEOWTH_COINS
 	sjump .loop
 
-.charmander
-	checkcoins GOLDENRODGAMECORNER_CHARMANDER_COINS
+.dratini
+	checkcoins GOLDENRODGAMECORNER_DRATINI_COINS
 	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
-	getmonname CHARMANDER, STRING_BUFFER_3
+	getmonname DRATINI, STRING_BUFFER_3
 	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
 	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorQuitText
 	waitsfx
 	playsound SFX_TRANSACTION
 	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
 	waitbutton
-	givepoke CHARMANDER, 10
+	givepoke DRATINI, 10
 	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorNoMoreRoomText
-	setmonval CHARMANDER
+	setmonval DRATINI
 	special Special_GameCornerPrizeMonCheckDex
-	takecoins GOLDENRODGAMECORNER_CHARMANDER_COINS
+	takecoins GOLDENRODGAMECORNER_DRATINI_COINS
 	sjump .loop
 
 .MenuDataHeader:
@@ -283,9 +283,9 @@ GoldenrodGameCornerPrizeMonVendorScript:
 .MenuData2:
 	db $80 ; flags
 	db 4 ; items
-	db "Squirtle    {d:GOLDENRODGAMECORNER_SQUIRTLE_COINS}@"
-	db "Bulbasaur   {d:GOLDENRODGAMECORNER_BULBASAUR_COINS}@"
-	db "Charmander  {d:GOLDENRODGAMECORNER_CHARMANDER_COINS}@"
+	db "Porygon     {d:GOLDENRODGAMECORNER_PORYGON_COINS}@"
+	db "Meowth      {d:GOLDENRODGAMECORNER_MEOWTH_COINS}@"
+	db "Dratini     {d:GOLDENRODGAMECORNER_DRATINI_COINS}@"
 	db "Cancel@"
 
 GoldenrodGameCornerPharmacistScript:
