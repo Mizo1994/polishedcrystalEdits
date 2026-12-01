@@ -273,6 +273,7 @@ MankeyEggSpeciesMoves:
 
 GrowlithePlainEggSpeciesMoves:
 	dp GROWLITHE, PLAIN_FORM
+	db FIRE_PUNCH
 	db DOUBLE_KICK
 	db FIRE_SPIN
 	db HEALINGLIGHT
@@ -713,6 +714,7 @@ CyndaquilEggSpeciesMoves:
 
 TotodileEggSpeciesMoves:
 	dp TOTODILE, PLAIN_FORM
+	db ICE_PUNCH
 	db DRAGON_DANCE
 	db METAL_CLAW
 	db CRUNCH
@@ -1022,6 +1024,7 @@ SlugmaEggSpeciesMoves:
 
 SwinubEggSpeciesMoves:
 	dp SWINUB, PLAIN_FORM
+	db ICE_PUNCH
 	db AVALANCHE
 	db BITE
 	db TAKE_DOWN
@@ -1093,6 +1096,7 @@ SkarmoryEggSpeciesMoves:
 
 HoundourEggSpeciesMoves:
 	dp HOUNDOUR, PLAIN_FORM
+	db FIRE_PUNCH
 	db DESTINY_BOND
 	db FIRE_SPIN
 	db PURSUIT
