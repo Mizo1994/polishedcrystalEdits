@@ -286,7 +286,7 @@ endc
 	move MAGNITUDE,       EFFECT_MAGNITUDE,           1, GROUND,    100, 30,   0, PHYSICAL
 	move DYNAMICPUNCH,    EFFECT_CONFUSE_HIT,       100, FIGHTING,   70,  5, 100, PHYSICAL
 	move MEGAHORN,        EFFECT_NORMAL_HIT,        120, BUG,        85, 10,   0, PHYSICAL
-	move DRAGONBREATH,    EFFECT_PARALYZE_HIT,       75, DRAGON,    100, 15,  30, SPECIAL
+	move DRAGONBREATH,    EFFECT_PARALYZE_HIT,       70, DRAGON,    100, 15,  30, SPECIAL
 	move BATON_PASS,      EFFECT_BATON_PASS,          0, NORMAL,     -1, 40,   0, STATUS
 	move ENCORE,          EFFECT_ENCORE,              0, NORMAL,    100,  5,   0, STATUS
 	move PURSUIT,         EFFECT_PURSUIT,            50, DARK,      100, 20,   0, PHYSICAL
@@ -330,7 +330,7 @@ endc
 if DEF(FAITHFUL)
 	move WHIRLPOOL,       EFFECT_TRAP,               35, WATER,      85, 15,   0, SPECIAL
 else
-	move WHIRLPOOL,       EFFECT_TRAP,               55, WATER,      95, 15,   0, SPECIAL
+	move WHIRLPOOL,       EFFECT_FLINCH_HIT,         50, DRAGON,    100, 30,  30, SPECIAL
 endc
 	move DARK_PULSE,      EFFECT_FLINCH_HIT,         80, DARK,      100, 15,  20, SPECIAL
 	move MOONBLAST,       EFFECT_SP_ATK_DOWN_HIT,    95, FAIRY,      95, 15,  30, SPECIAL
