@@ -5452,6 +5452,8 @@ evos_attacks Smeargle
 	learnset 41, GYRO_BALL
 	learnset 48, HEAL_BELL
 	learnset 50, REVERSAL ; Wake-Up Slap → egg move
+	learnset 62, CROSS_CHOP ; Hammer Arm substitute
+	learnset 69, DOUBLE_EDGE
 
 	evos_attacks Blissey
 	learnset 1, DEFENSE_CURL
@@ -5464,6 +5466,7 @@ evos_attacks Smeargle
 	learnset 20, METRONOME ; Bestow → egg move
 	learnset 23, MINIMIZE
 	learnset 27, TAKE_DOWN
+	learnset 28, COUNTER
 	learnset 31, SING
 	learnset 35, CHARM ; Fling → Happiny move
 	learnset 39, HEAL_BELL ; Heal Pulse → HGSS tutor move
