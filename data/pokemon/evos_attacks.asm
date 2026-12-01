@@ -2835,6 +2835,9 @@ endc
 	learnset 5, SMOKESCREEN
 	learnset 9, LEER
 	learnset 13, BUBBLE_BEAM ; Water Gun → Bubble Beam
+	learnset 15, TWISTER
+	learnset 15, TWISTER
+	learnset 15, TWISTER
 	learnset 17, AQUA_JET ; Twister → new move
 	learnset 21, WATER_PULSE ; Bubble Beam → TM move
 	learnset 26, FOCUS_ENERGY
@@ -3137,6 +3140,7 @@ endc
 	learnset 27, DRAGON_RAGE ; Ice Fang → Dragon Rage
 	learnset 27, ICE_PUNCH ; Ice Fang
 	learnset 30, AQUA_TAIL
+	learnset 31, TWISTER
 	learnset 33, SCARY_FACE
 	learnset 36, DRAGONBREATH ; Dragon Rage → GSC TM move
 	learnset 39, CRUNCH
@@ -4433,6 +4437,7 @@ endc
 	learnset 11, DOUBLE_TEAM
 	learnset 14, SONIC_BOOM
 	learnset 17, PROTECT ; Detect → similar move
+	learnset 18, TWISTER
 	learnset 22, DRAGON_RAGE ; Supersonic → new move
 	learnset 27, SUPERSONIC ; Uproar → Supersonic
 	learnset 30, PURSUIT
