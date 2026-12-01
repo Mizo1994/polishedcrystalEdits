@@ -115,6 +115,10 @@ FalknerGroup:
 		tr_extra KEEN_EYE
 		tr_evs 32 HP
 		tr_moves GUST, MUD_SLAP, QUICK_ATTACK, ROOST
+	tr_mon 12, PIDGEY, MALE
+		tr_extra KEEN_EYE
+		tr_evs 32 HP
+		tr_moves WHIRLPOOL, GUST, MUD_SLAP, ROOST
 	end_trainer
 
 	def_trainer 2, "Falkner"
@@ -155,11 +159,11 @@ BugsyGroup:
 	def_trainer 1, "Bugsy"
 	tr_mon 14, BUTTERFREE, MALE
 		tr_evs 32 SAt, 32 Spe
-		tr_moves TACKLE, POISONPOWDER, SLEEP_POWDER, CONFUSION
+		tr_moves GUST, POISONPOWDER, SLEEP_POWDER, CONFUSION
 	tr_mon 14, BEEDRILL, MALE
 		tr_extra SNIPER
 		tr_evs 32 Atk, 32 Spe
-		tr_moves POISON_STING, STRING_SHOT, DEFENSE_CURL, FURY_STRIKES
+		tr_moves POISON_STING, RAGE, PURSUIT, U_TURN
 	tr_mon 14, YANMA, FEMALE
 		tr_extra SPEED_BOOST
 		tr_evs 64 Atk
