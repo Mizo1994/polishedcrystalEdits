@@ -2,6 +2,9 @@ ElemFangUsers:
 ; "Thunder/Fire/Ice Snap" = Thunder/Fire/Ice Punch + Thunder/Fire/Ice Fang
 	dp EKANS
 	dp ARBOK
+	dp CHARMANDER
+	dp CHARMELEON
+	dp CHARIZARD
 	dp VULPIX
 	dp NINETALES
 	dp GYARADOS
