@@ -5574,6 +5574,7 @@ evos_attacks Smeargle
 	learnset 84, CLOSE_COMBAT ; new move
 
 	evos_attacks Tyranitar
+	learnset 70, DRAGON_DANCE
 	learnset 1, STOMP ; evolution move
 	learnset 1, LOW_KICK ; HGSS tutor move
 	learnset 1, DRAGONBREATH ; GSC TM move
