@@ -2,12 +2,18 @@ ElemFangUsers:
 ; "Thunder/Fire/Ice Snap" = Thunder/Fire/Ice Punch + Thunder/Fire/Ice Fang
 	dp EKANS
 	dp ARBOK
+	dp CHARMANDER
+	dp CHARMELEON
 	dp VULPIX
+	dp VULPIX_ALOLAN
 	dp NINETALES
+	dp NINETALES_ALOLAN
 	dp GYARADOS
 	dp AERODACTYL
 	dp GROWLITHE
+	dp GROWLITHE_HISUIAN
 	dp ARCANINE
+	dp ARCANINE_HISUIAN
 	dp RHYHORN
 	dp FLAREON
 	dp JOLTEON
@@ -17,7 +23,6 @@ ElemFangUsers:
 	dp TOTODILE
 	dp CROCONAW
 	dp FERALIGATR
-	dp WOOPER
 	dp GLIGAR
 	dp GLISCOR
 	dp STEELIX
