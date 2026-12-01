@@ -3,7 +3,7 @@ DEF CELADONGAMECORNERPRIZEROOM_TM06_COINS EQU 5500
 DEF CELADONGAMECORNERPRIZEROOM_TM68_COINS EQU 7500
 DEF CELADONGAMECORNERPRIZEROOM_EEVEE_COINS   EQU 2500
 DEF CELADONGAMECORNERPRIZEROOM_PIKACHU_COINS EQU 2500
-DEF CELADONGAMECORNERPRIZEROOM_PORYGON_COINS EQU 7500
+DEF CELADONGAMECORNERPRIZEROOM_KANGASKHAN_COINS EQU 4000
 
 CeladonGameCornerPrizeRoom_MapScriptHeader:
 	def_scene_scripts
@@ -136,7 +136,7 @@ CeladonGameCornerPokemonVendor:
 	closewindow
 	ifequalfwd $1, .eevee
 	ifequalfwd $2, .pikachu
-	ifequalfwd $3, .porygon
+	ifequalfwd $3, .kangaskhan
 	jumpopenedtext CeladonPrizeRoom_ComeAgainText
 
 .eevee
@@ -173,21 +173,21 @@ CeladonGameCornerPokemonVendor:
 	takecoins CELADONGAMECORNERPRIZEROOM_PIKACHU_COINS
 	sjump .loop
 
-.porygon
-	checkcoins CELADONGAMECORNERPRIZEROOM_PORYGON_COINS
+.kangaskhan
+	checkcoins CELADONGAMECORNERPRIZEROOM_KANGASKHAN_COINS
 	ifequal HAVE_LESS, CeladonPrizeRoom_notenoughcoins
-	getmonname PORYGON, STRING_BUFFER_3
+	getmonname KANGASKHAN, STRING_BUFFER_3
 	scall CeladonPrizeRoom_askbuy
 	iffalse_jumpopenedtext CeladonPrizeRoom_ComeAgainText
 	waitsfx
 	playsound SFX_TRANSACTION
 	writetext CeladonPrizeRoom_HereYouGoText
 	waitbutton
-	givepoke PORYGON, 30
+	givepoke KANGASKHAN, 30
 	iffalse_jumpopenedtext CeladonPrizeRoom_NotEnoughRoomText
-	setmonval PORYGON
+	setmonval KANGASKHAN
 	special Special_GameCornerPrizeMonCheckDex
-	takecoins CELADONGAMECORNERPRIZEROOM_PORYGON_COINS
+	takecoins CELADONGAMECORNERPRIZEROOM_KANGASKHAN_COINS
 	sjump .loop
 
 .MenuDataHeader:
@@ -201,11 +201,11 @@ CeladonGameCornerPokemonVendor:
 	db 4 ; items
 	db "Eevee      {d:CELADONGAMECORNERPRIZEROOM_EEVEE_COINS}@"
 	db "Pikachu    {d:CELADONGAMECORNERPRIZEROOM_PIKACHU_COINS}@"
-	db "Porygon    {d:CELADONGAMECORNERPRIZEROOM_PORYGON_COINS}@"
+	db "Kangaskhan {d:CELADONGAMECORNERPRIZEROOM_KANGASKHAN_COINS}@"
 	db "Cancel@"
 
 CeladonGameCornerPrizeRoomGentlemanText:
-	text "I wanted Porygon,"
+	text "I wanted Kangaskhan,"
 	line "but I was short by"
 	cont "100 coins…"
 	done
