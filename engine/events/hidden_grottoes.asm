@@ -33,13 +33,14 @@ InitializeHiddenGrotto::
 	jr z, .RandomPokemon
 
 ; choose random grotto contents
-; 20% Pokémon, 40% item, 40% hidden item
-	ld a, 5
+; 20% Pokémon, 50% item, 30% hidden item
+	ld a, 10
 	call RandomRange
-	and a
-	jr z, .RandomPokemon
-	srl a
-	jr c, .RandomItem
+	cp 2
+	jr c, .RandomPokemon
+	cp 5
+	jr c, .RandomHiddenItem
+	jr .RandomItem
 .RandomHiddenItem:
 	ld hl, HiddenGrottoHiddenItems
 	call GetHiddenGrottoTableEntry
