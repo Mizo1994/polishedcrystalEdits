@@ -2030,175 +2030,175 @@ Lyra1Group:
 
 	def_trainer_class LYRA1
 	def_trainer LYRA1_1, "Lyra"
-	tr_mon 5, "Chicory", CHIKORITA
+	tr_mon 5, "Chicory", CHIKORITA, FEMALE
 	end_trainer
 
 	def_trainer LYRA1_2, "Lyra"
-	tr_mon 5, "Cinder", CYNDAQUIL
+	tr_mon 5, "Cinder", CYNDAQUIL, FEMALE
 	end_trainer
 
 	def_trainer LYRA1_3, "Lyra"
-	tr_mon 5, "Toto", TOTODILE
+	tr_mon 5, "Toto", TOTODILE, FEMALE
 	end_trainer
 
 	def_trainer LYRA1_4, "Lyra"
-	tr_mon 16, PIDGEY
+	tr_mon 16, PIDGEY, FEMALE
 		tr_evs 36 HP, 36 Spe
 		tr_moves QUICK_ATTACK, WING_ATTACK, MUD_SLAP, CHARM ; default for level
-	tr_mon 17, MARILL
+	tr_mon 17, MARILL, FEMALE
 		tr_evs 72 Atk
 		tr_moves DEFENSE_CURL, ROLLOUT, BUBBLE_BEAM, DIZZY_PUNCH ; default for level
-	tr_mon 15, MAREEP
+	tr_mon 15, MAREEP, FEMALE
 		tr_evs 36 HP, 36 SAt
 		tr_moves THUNDER_WAVE, THUNDERSHOCK, MUD_SLAP, SPARK ; default for level
-	tr_mon 18, "Chicory", BAYLEEF @ ORAN_BERRY
+	tr_mon 18, "Chicory", BAYLEEF @ ORAN_BERRY, FEMALE
 		tr_evs 72 HP
 		tr_moves RAZOR_LEAF, POISONPOWDER, HEALINGLIGHT, REFLECT ; No Light Screen
 	end_trainer
 
 	def_trainer LYRA1_5, "Lyra"
-	tr_mon 16, PIDGEY
+	tr_mon 16, PIDGEY, FEMALE
 		tr_evs 36 HP, 36 Spe
 		tr_moves QUICK_ATTACK, WING_ATTACK, MUD_SLAP, CHARM ; default for level
-	tr_mon 17, SUNKERN
-		tr_evs 36 SAt, 36 Spe
+	tr_mon 17, SUNKERN, FEMALE
+		tr_evs 36 Spe, 36 SAt
 		tr_moves LEECH_SEED, MEGA_DRAIN, GROWTH, DEFENSE_CURL ; default for level
-	tr_mon 15, PICHU
-		tr_evs 36 SAt, 36 Spe
+	tr_mon 15, PICHU, FEMALE
+		tr_evs 36 Spe, 36 SAt
 		tr_moves THUNDER_WAVE, THUNDERSHOCK, SWEET_KISS, NASTY_PLOT ; default for level
-	tr_mon 18, "Cinder", QUILAVA @ ORAN_BERRY
+	tr_mon 18, "Cinder", QUILAVA @ ORAN_BERRY, FEMALE
 		tr_moves QUICK_ATTACK, SMOKESCREEN, EMBER, DIG
 		tr_evs 72 Spe
 	end_trainer
 
 	def_trainer LYRA1_6, "Lyra"
-	tr_mon 16, SPEAROW
+	tr_mon 16, SPEAROW, FEMALE
 		tr_evs 36 Atk, 36 Spe
 		tr_moves AERIAL_ACE, STEEL_WING, FURY_STRIKES, PURSUIT ; default for level
-	tr_mon 17, GROWLITHE
+	tr_mon 17, GROWLITHE, FEMALE
 		tr_evs 36 HP, 36 Atk
 		tr_moves EMBER, DOUBLE_KICK, BITE, SAFEGUARD
-	tr_mon 15, MAREEP
+	tr_mon 15, MAREEP, FEMALE
 		tr_evs 36 HP, 36 SAt
 		tr_moves THUNDER_WAVE, THUNDERSHOCK, MUD_SLAP, SPARK ; default for level
-	tr_mon 18, "Toto", CROCONAW @ ORAN_BERRY
+	tr_mon 18, "Toto", CROCONAW @ ORAN_BERRY, FEMALE
 		tr_moves BITE, ICE_PUNCH, SCARY_FACE, WATER_GUN ; default for level
 		tr_evs 72 Atk
 	end_trainer
 
 	def_trainer LYRA1_7, "Lyra"
-	tr_mon 33, PIDGEOTTO
+	tr_mon 33, PIDGEOTTO, FEMALE
 		tr_evs 100 HP, 100 Spe
 		tr_moves AGILITY, WING_ATTACK, WHIRLPOOL, RAGE
-	tr_mon 34, VULPIX
+	tr_mon 34, VULPIX, FEMALE
 		tr_evs 100 HP, 100 SAt
 		tr_moves EXTRASENSORY, FLAMETHROWER, HEX, WILL_O_WISP
-	tr_mon 34, AZUMARILL
+	tr_mon 34, AZUMARILL, FEMALE
 		tr_evs 200 Atk
 		tr_moves PLAY_ROUGH, AQUA_TAIL, AQUA_JET, ICE_PUNCH
-	tr_mon 32, FLAAFFY
+	tr_mon 32, FLAAFFY, FEMALE
 		tr_evs 100 HP, 100 SAt
 		tr_moves CONFUSE_RAY, THUNDERBOLT, MUD_SLAP, THUNDER_WAVE
-	tr_mon 37, "Chicory", BAYLEEF @ SITRUS_BERRY
+	tr_mon 37, "Chicory", BAYLEEF @ SITRUS_BERRY, FEMALE
 		tr_evs 200 HP
 		tr_moves ENERGY_BALL, DISARM_VOICE, ANCIENTPOWER, POISONPOWDER
 	end_trainer
 
 	def_trainer LYRA1_8, "Lyra"
-	tr_mon 33, PIDGEOTTO
+	tr_mon 33, PIDGEOTTO, FEMALE
 		tr_evs 100 HP, 100 Spe
 		tr_moves AGILITY, WING_ATTACK, WHIRLPOOL, RAGE
-	tr_mon 34, SUNFLORA
-		tr_evs 100 SAt, 100 Spe
+	tr_mon 34, SUNFLORA, FEMALE
+		tr_evs 100 Spe, 100 SAt
 		tr_moves FLAMETHROWER, SOLAR_BEAM, SUNNY_DAY, EARTH_POWER
-	tr_mon 34, AZUMARILL
+	tr_mon 34, AZUMARILL, FEMALE
 		tr_evs 200 Atk
 		tr_moves PLAY_ROUGH, AQUA_TAIL, AQUA_JET, ICE_PUNCH
-	tr_mon 32, PIKACHU
-		tr_evs 100 SAt, 100 Spe
+	tr_mon 32, PIKACHU, FEMALE
+		tr_evs 100 Spe, 100 SAt
 		tr_moves EXTREMESPEED, THUNDERBOLT, SWIFT, THUNDER_WAVE
-	tr_mon 37, "Cinder", QUILAVA @ SITRUS_BERRY
+	tr_mon 37, "Cinder", QUILAVA @ SITRUS_BERRY, FEMALE
 		tr_evs 200 Spe
 		tr_moves FIRE_PUNCH, DIG, SWIFT, QUICK_ATTACK
 	end_trainer
 
 	def_trainer LYRA1_9, "Lyra"
-	tr_mon 33, FEAROW
+	tr_mon 33, FEAROW, FEMALE
 		tr_evs 100 Atk, 100 Spe
 		tr_moves AERIAL_ACE, STEEL_WING, FOCUS_ENERGY, FURY_STRIKES
-	tr_mon 34, GLOOM
+	tr_mon 34, GLOOM, FEMALE
 		tr_evs 100 HP, 100 SAt
 		tr_moves GIGA_DRAIN, SLEEP_POWDER, ACID, LEECH_SEED
-	tr_mon 34, GROWLITHE
+	tr_mon 34, GROWLITHE, FEMALE
 		tr_evs 100 HP, 100 Atk
 		tr_moves FLAMETHROWER, REVERSAL, BODY_SLAM, BITE
-	tr_mon 32, FLAAFFY
+	tr_mon 32, FLAAFFY, FEMALE
 		tr_evs 100 HP, 100 SAt
 		tr_moves CONFUSE_RAY, THUNDERBOLT, MUD_SLAP, THUNDER_WAVE
-	tr_mon 37, "Toto", CROCONAW @ SITRUS_BERRY
+	tr_mon 37, "Toto", CROCONAW @ SITRUS_BERRY, FEMALE
 		tr_evs 200 Atk
 		tr_moves CRUNCH, METAL_CLAW, WATER_GUN, ICE_PUNCH
 	end_trainer
 
 	def_trainer LYRA1_10, "Lyra"
-	tr_mon 44, PIDGEOT
+	tr_mon 44, PIDGEOT, FEMALE
 		tr_evs 132 HP, 132 Spe
 		tr_moves DRILL_PECK, STEEL_WING, SWIFT, ROOST
-	tr_mon 43, GIRAFARIG
+	tr_mon 43, GIRAFARIG, FEMALE
 		tr_evs 132 Atk, 132 Spe
 		tr_moves CRUNCH, PSYCHIC_M, NASTY_PLOT, BATON_PASS
-	tr_mon 45, NINETALES
-		tr_evs 132 SAt, 132 Spe
+	tr_mon 45, NINETALES, FEMALE
+		tr_evs 132 Spe, 132 SAt
 		tr_moves EXTRASENSORY, FIRE_BLAST, HEX, WILL_O_WISP
-	tr_mon 45, AZUMARILL
+	tr_mon 45, AZUMARILL, FEMALE
 		tr_evs 252 Atk, 12 Spe
 		tr_moves PLAY_ROUGH, BELLY_DRUM, AQUA_JET, ICE_PUNCH
-	tr_mon 46, AMPHAROS
+	tr_mon 46, AMPHAROS, FEMALE
 		tr_evs 132 HP, 132 SAt
 		tr_moves CONFUSE_RAY, THUNDERBOLT, POWER_GEM, DRAGON_PULSE
-	tr_mon 47, "Chicory", MEGANIUM @ SITRUS_BERRY
+	tr_mon 47, "Chicory", MEGANIUM @ SITRUS_BERRY, FEMALE
 		tr_evs 252 HP, 12 SAt
 		tr_moves ENERGY_BALL, DISARM_VOICE, EARTH_POWER, ANCIENTPOWER
 	end_trainer
 
 	def_trainer LYRA1_11, "Lyra"
-	tr_mon 44, FEAROW
+	tr_mon 44, FEAROW, FEMALE
 		tr_evs 132 HP, 132 Spe
 		tr_moves DRILL_PECK, STEEL_WING, SWIFT, ROOST
-	tr_mon 43, NINETALES FEMALE | ALOLAN_FORM
-		tr_evs 132 SAt, 132 Spe
+	tr_mon 43, NINETALES, FEMALE | ALOLAN_FORM
+		tr_evs 132 Spe, 132 SAt
 		tr_moves ICE_BEAM, DAZZLINGLEAM, CONFUSE_RAY, HYPNOSIS
-	tr_mon 45, SUNFLORA
-		tr_evs 132 SAt, 132 Spe
+	tr_mon 45, SUNFLORA, FEMALE
+		tr_evs 132 Spe, 132 SAt
 		tr_moves FLAMETHROWER, SOLAR_BEAM, SUNNY_DAY, EARTH_POWER
-	tr_mon 45, AZUMARILL
+	tr_mon 45, AZUMARILL, FEMALE
 		tr_evs 252 Atk, 12 Spe
 		tr_moves PLAY_ROUGH, BELLY_DRUM, AQUA_JET, ICE_PUNCH
-	tr_mon 46, RAICHU FEMALE | ALOLAN_FORM
-		tr_evs 132 SAt, 132 Spe
+	tr_mon 46, RAICHU, FEMALE | ALOLAN_FORM
+		tr_evs 132 Spe, 132 SAt
 		tr_moves PSYCHIC_M, CALM_MIND, THUNDERBOLT, SURF
-	tr_mon 47, "Cinder", TYPHLOSION FEMALE | HISUIAN_FORM @ SITRUS_BERRY
+	tr_mon 47, "Cinder", TYPHLOSION @ SITRUS_BERRY, FEMALE | HISUIAN_FORM
 		tr_evs 252 Atk, 32 Spe
 		tr_moves FIRE_BLAST, THUNDERPUNCH, SHADOW_CLAW, EARTH_POWER
 	end_trainer
 
 	def_trainer LYRA1_12, "Lyra"
-	tr_mon 44, FEAROW
+	tr_mon 44, FEAROW, FEMALE
 		tr_evs 132 Atk, 132 Spe
 		tr_moves DRILL_PECK, STEEL_WING, DOUBLE_EDGE, FOCUS_ENERGY
-	tr_mon 43, GIRAFARIG
+	tr_mon 43, GIRAFARIG, FEMALE
 		tr_evs 132 Atk, 132 Spe
 		tr_moves CRUNCH, PSYCHIC_M, NASTY_PLOT, BATON_PASS
-	tr_mon 45, BELLOSSOM
-		tr_evs 132 SAt, 132 Spe
+	tr_mon 45, BELLOSSOM, FEMALE
+		tr_evs 132 Spe, 132 SAt
 		tr_moves GIGA_DRAIN, SLEEP_POWDER, MOONBLAST, LEECH_SEED
-	tr_mon 45, ARCANINE
+	tr_mon 45, ARCANINE, FEMALE
 		tr_evs 132 HP, 132 SAt
 		tr_moves FIRE_BLAST, HYPER_BEAM, THUNDERPUNCH, EXTREMESPEED
-	tr_mon 46, AMPHAROS
+	tr_mon 46, AMPHAROS, FEMALE
 		tr_evs 132 HP, 132 SAt
 		tr_moves CONFUSE_RAY, THUNDERBOLT, POWER_GEM, DRAGON_PULSE
-	tr_mon 47, "Toto", FERALIGATR @ SITRUS_BERRY
+	tr_mon 47, "Toto", FERALIGATR @ SITRUS_BERRY, FEMALE
 		tr_evs 252 Atk, 12 Spe
 		tr_moves CRUNCH, METAL_CLAW, WATERFALL, ICE_PUNCH
 	end_trainer
