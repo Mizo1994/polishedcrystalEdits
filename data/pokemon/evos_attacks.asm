@@ -5279,6 +5279,7 @@ endc
 	learnset 33, CHARM
 	learnset 37, PLAY_ROUGH ; Last Resort → egg move
 	learnset 42, DOUBLE_EDGE
+	learnset 46, SEED_BOMB
 
 	evos_attacks Donphan
 	learnset 1, FURY_STRIKES ; evolution move
@@ -5296,6 +5297,7 @@ endc
 	learnset 37, SCARY_FACE
 	learnset 43, EARTHQUAKE
 	learnset 50, GIGA_IMPACT
+	learnset 54, ICE_SHARD
 
 	evos_attacks Porygon2
 	evo_data EVOLVE_TRADE, DUBIOUS_DISC, PORYGON_Z
