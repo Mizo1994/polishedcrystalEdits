@@ -4872,6 +4872,7 @@ endc
 	learnset 49, CLOSE_COMBAT ; Double Hit → SV TM move
 	learnset 50, IRON_HEAD
 	learnset 57, SWORDS_DANCE
+	learnset 65, NIGHT_SLASH
 
 	evos_attacks Shuckle
 	learnset 1, MUD_SLAP ; Constrict → GSC TM move
@@ -6193,6 +6194,7 @@ endc
 	learnset 49, CLOSE_COMBAT ; Double Hit → SV TM move
 	learnset 50, STONE_EDGE ; Stone Axe → new move
 	learnset 57, SWORDS_DANCE
+	learnset 65, NIGHT_SLASH
 
 	evos_attacks UrsalunaPlain
 	learnset 1, BULLDOZE ; evolution move
