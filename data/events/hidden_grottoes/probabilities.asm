@@ -8,27 +8,27 @@ HiddenGrottoPokemonIndexes:
 
 HiddenGrottoItems:
 	db 160 ; total probability
-	db  50, POKE_BALL
-	db  20, GREAT_BALL
-	db   8, ULTRA_BALL
-	db  25, POTION
-	db  10, SUPER_POTION
-	db   4, HYPER_POTION
-	db  25, REPEL
-	db  10, SUPER_REPEL
-	db   4, MAX_REPEL
-	db   4, ITEM_FROM_MEM
+	db  40, ULTRA_BALL
+	db  25, MAX_REPEL
+	db  25, MAX_POTION
+	db  20, FULL_RESTORE
+	db  15, MAX_REVIVE
+	db  15, BIG_NUGGET
+	db   5, SACRED_ASH
+	db  15, ITEM_FROM_MEM
 	db -1 ; end
 
 HiddenGrottoHiddenItems:
 	db 160 ; total probability
-	db  99, MULCH
-	db  30, TINYMUSHROOM
-	db  10, BIG_MUSHROOM
-	db   1, BALMMUSHROOM
-	db   8, SILVER_LEAF
-	db   8, GOLD_LEAF
-	db   1, RARE_CANDY
-	db   2, PP_UP
-	db   1, PP_MAX
+	db  30, MULCH
+	db  20, DREAM_BALL
+	db  25, BIG_MUSHROOM
+	db  20, BALMMUSHROOM
+	db  10, RARE_CANDY
+	db  10, PEARL_STRING
+	db  10, PP_UP
+	db   5, PP_MAX
+	db  10, ABILITY_CAP
+	db   5, ABILITYPATCH
+	db  15, ITEM_FROM_MEM
 	db -1 ; end

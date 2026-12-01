@@ -1,18 +1,18 @@
 BlueCardMartData:
 	db 15
-	db PEARL_STRING, 1
-	db STAR_PIECE,   1
-	db BIG_NUGGET,   1
-	db PP_MAX,       1
-	db LUCKY_EGG,    1
-	db LEAF_STONE,   2
-	db FIRE_STONE,   2
-	db WATER_STONE,  2
-	db THUNDERSTONE, 2
-	db ICE_STONE,    2
-	db MOON_STONE,   2
-	db SUN_STONE,    2
-	db DUSK_STONE,   2
-	db SHINY_STONE,  2
-	db EVERSTONE,    2
+	db BIG_NUGGET,   4
+	db PP_MAX,       4
+	db LUCKY_EGG,    4
+	db LEAF_STONE,   6
+	db FIRE_STONE,   6
+	db WATER_STONE,  6
+	db THUNDERSTONE, 6
+	db ICE_STONE,    6
+	db MOON_STONE,   10
+	db SUN_STONE,    10
+	db DUSK_STONE,   10
+	db SHINY_STONE,  10
+	db EVERSTONE,    10
+	db LINKING_CORD, 10
+	db ODD_SOUVENIR, 10
 	db -1

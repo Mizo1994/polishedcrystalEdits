@@ -172,7 +172,7 @@ Goldenrod5FTMMart:
 	db -1
 
 GoldenrodHarborMart:
-	db 14 ; # items
+	db 12 ; # items
 	db ETHER
 	db ELIXIR
 	db DESTINY_KNOT
@@ -181,11 +181,9 @@ GoldenrodHarborMart:
 	db ZOOM_LENS
 	db EVERSTONE
 	db BRIGHTPOWDER
-	db LINKING_CORD
 	db MIRROR_HERB
 	db SILVER_LEAF
 	db GOLD_LEAF
-	db ODD_SOUVENIR
 	db SURF_MAIL
 	db -1
 
@@ -227,15 +225,12 @@ OlivineMart:
 	db -1
 
 CianwoodMart:
-	db 8 ; # items
+	db 5 ; # items
 	db POTION
 	db SUPER_POTION
 	db HYPER_POTION
 	db FULL_HEAL
 	db REVIVE
-	db RAZOR_CLAW
-	db RAZOR_FANG
-	db DRAGON_SCALE
 	db -1
 
 YellowForestMart:
@@ -255,7 +250,7 @@ MahoganyMart1:
 	db -1
 
 MahoganyMart2:
-	db 14 ; # items
+	db 9 ; # items
 	db RAGECANDYBAR
 	db AIR_BALLOON
 	db QUICK_CLAW
@@ -265,11 +260,6 @@ MahoganyMart2:
 	db SUPER_REPEL
 	db REVIVE
 	db FLOWER_MAIL
-	db MAGMARIZER
-	db ELECTIRIZER
-	db PROTECTOR
-	db DUBIOUS_DISC
-	db UPGRADE
 	db -1
 
 BlackthornMart:
@@ -420,7 +410,7 @@ Celadon3FTMMart:
 	db -1
 
 Celadon4FMart:
-	db 10 ; # items
+	db 11 ; # items
 	db POKE_DOLL
 	db FIRE_STONE
 	db WATER_STONE
@@ -428,6 +418,7 @@ Celadon4FMart:
 	db LEAF_STONE
 	db ICE_STONE
 	db LINKING_CORD
+	db ODD_SOUVENIR
 	db EXP_SHARE
 	db LOVELY_MAIL
 	db SURF_MAIL
@@ -447,12 +438,18 @@ SaffronMart:
 	db -1
 
 SilphCoMart:
-	db 5 ; # items
+	db 11 ; # items
 	db MAX_POTION
 	db MAX_REPEL
 	db DREAM_BALL
 	db UPGRADE
 	db DUBIOUS_DISC
+	db RAZOR_CLAW
+	db RAZOR_FANG
+	db DRAGON_SCALE
+	db METAL_COAT
+	db MAGMARIZER
+	db ELECTIRIZER
 	db -1
 
 FuchsiaMart:
@@ -506,17 +503,18 @@ BattleTowerMart1:
 	db -1
 
 BattleTowerMart2:
-	db 10 ; # items
+	db 11 ; # items
 	db RARE_CANDY,   8
 	db PP_MAX,       16
 	db ABILITY_CAP,  16
+	db ABILITYPATCH, 16
 	db WEAK_POLICY,  24
 	db BLUNDRPOLICY, 24
 	db SCOPE_LENS,   8
 	db WIDE_LENS,    8
 	db ZOOM_LENS,    8
 	db BRIGHTPOWDER, 12
- db SACRED_ASH, 12
+    db SACRED_ASH, 12
 	db -1
 
 BattleTowerMart3:
