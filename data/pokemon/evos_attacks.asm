@@ -5089,6 +5089,8 @@ endc
 	learnset 45, MIRROR_COAT
 	learnset 47, EARTH_POWER
 	learnset 50, REVERSAL ; Flail → similar move
+	learnset 57, SPIKES
+	learnset 57, TOXIC_SPIKES
 
 	evos_attacks CorsolaGalarian
 	evo_data EVOLVE_LEVEL, 38, CURSOLA, PLAIN_FORM
@@ -5105,6 +5107,8 @@ endc
 	learnset 45, NIGHT_SHADE
 	learnset 50, HYDRO_PUMP ; Grudge → TR move
 	learnset 55, MIRROR_COAT
+	learnset 57, SPIKES
+	learnset 57, TOXIC_SPIKES
 
 	evos_attacks Remoraid
 	evo_data EVOLVE_LEVEL, 25, OCTILLERY
