@@ -4127,6 +4127,7 @@ endc
 	learnset 12, SAFEGUARD ; Lucky Chant → event move
 	learnset 15, EXTRASENSORY
 	learnset 17, HYPNOSIS ; Stored Power → new move
+	learnset 18, TWISTER
 	learnset 20, PAIN_SPLIT ; Ominous Wind → HGSS tutor move
 	learnset 23, CONFUSE_RAY
 	learnset 28, RECOVER ; Wish → similar move
