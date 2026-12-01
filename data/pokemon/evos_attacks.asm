@@ -4731,6 +4731,9 @@ endc
 
 	evos_attacks Gliscor
 	learnset 1, POISON_JAB
+	learnset 1, FIRE_PUNCH ; Fire Fang equivalent
+	learnset 1, ICE_PUNCH ; Ice Fang equivalent
+	learnset 1, THUNDERPUNCH ; Thunder Fang equivalent
 	learnset 4, MUD_SLAP ; Sand Attack → similar move
 	learnset 7, DEFENSE_CURL ; Harden → similar move
 	learnset 10, QUICK_ATTACK ; Knock Off → Quick Attack
