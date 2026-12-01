@@ -4660,7 +4660,8 @@ endc
 	learnset 34, EXPLOSION
 	learnset 39, REFLECT ; Iron Defense → egg move
 	learnset 42, GYRO_BALL
-	learnset 45, DOUBLE_EDGE
+	learnset 45, DOUBLE_EDGE	learnset 48, COUNTER
+
 
 	evos_attacks Forretress
 	learnset 1, FLASH_CANNON ; Mirror Shot → TM move ; evolution move
@@ -4681,7 +4682,8 @@ endc
 	learnset 46, GYRO_BALL
 	learnset 50, DOUBLE_EDGE
 	learnset 56, ZAP_CANNON
-	learnset 60, IRON_HEAD ; Heavy Slam → new move
+	learnset 60, IRON_HEAD ; Heavy Slam → new move	learnset 64, COUNTER
+
 
 	evos_attacks Dunsparce
 	evo_data EVOLVE_LEVEL, 32, DUDUNSPARCE, NO_FORM ; preserve pre-evo form
