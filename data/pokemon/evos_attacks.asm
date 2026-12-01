@@ -4537,6 +4537,7 @@ endc
 	learnset 37, SUCKER_PUNCH ; Mean Look → tutor move
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
 	learnset 45, MEAN_LOOK ; Guard Swap → Mean Look
+	learnset 49, KNOCK_OFF
 
 	evos_attacks Murkrow
 	evo_data EVOLVE_ITEM, DUSK_STONE, HONCHKROW
