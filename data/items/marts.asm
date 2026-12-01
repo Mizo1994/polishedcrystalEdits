@@ -438,7 +438,7 @@ SaffronMart:
 	db -1
 
 SilphCoMart:
-	db 11 ; # items
+	db 12 ; # items
 	db MAX_POTION
 	db MAX_REPEL
 	db DREAM_BALL
@@ -446,6 +446,7 @@ SilphCoMart:
 	db DUBIOUS_DISC
 	db RAZOR_CLAW
 	db RAZOR_FANG
+	db PROTECTOR
 	db DRAGON_SCALE
 	db METAL_COAT
 	db MAGMARIZER
