@@ -3609,7 +3609,7 @@ endc
 
 	evos_attacks Chikorita
 	evo_data EVOLVE_LEVEL, 16, BAYLEEF
-	learnset 1, TACKLE
+	learnset 1, SPLASH
 	learnset 1, GROWL
 	learnset 6, RAZOR_LEAF
 	learnset 9, POISONPOWDER

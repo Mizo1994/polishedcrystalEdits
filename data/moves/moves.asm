@@ -199,7 +199,9 @@ endc
 	move SPORE,           EFFECT_SLEEP,               0, GRASS,     100,  5,   0, STATUS
 	move FLASH,           EFFECT_ACCURACY_DOWN,       0, NORMAL,    100, 20,   0, STATUS
 	move EXTRASENSORY,    EFFECT_FLINCH_HIT,         80, PSYCHIC,    95, 15,  30, SPECIAL
-	move SPLASH,          EFFECT_SPLASH,              0, NORMAL,     -1, 40,   0, STATUS
+;THIS IS SIGNAL BEAM NOW	
+	move SPLASH,          EFFECT_CONFUSE_HIT,        60, BUG,       100, 25,  30, SPECIAL
+; END
 	move DRAGON_DANCE,    EFFECT_DRAGON_DANCE,        0, DRAGON,    100, 20,   0, STATUS
 	move CRABHAMMER,      EFFECT_NORMAL_HIT,        100, WATER,      95, 10,   0, PHYSICAL
 	move EXPLOSION,       EFFECT_EXPLOSION,         250, NORMAL,    100,  5,   0, PHYSICAL
