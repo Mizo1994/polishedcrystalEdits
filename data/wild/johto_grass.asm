@@ -5,7 +5,7 @@
 	; morn
 	wildmon 3, RATTATA
 	wildmon 4, RATTATA
-	wildmon 5, RATTATA
+	wildmon 5, BELLSPROUT
 	wildmon 3, BELLSPROUT
 	wildmon 6, RATTATA, ALOLAN_FORM
 	wildmon 5, BELLSPROUT
@@ -13,7 +13,7 @@
 	; day
 	wildmon 3, RATTATA
 	wildmon 4, RATTATA
-	wildmon 5, RATTATA
+	wildmon 5, BELLSPROUT
 	wildmon 3, BELLSPROUT
 	wildmon 6, RATTATA, ALOLAN_FORM
 	wildmon 5, BELLSPROUT
@@ -21,10 +21,10 @@
 	; nite
 	wildmon 3, RATTATA
 	wildmon 4, RATTATA
-	wildmon 5, GASTLY
-	wildmon 3, BELLSPROUT
-	wildmon 6, GASTLY
 	wildmon 5, BELLSPROUT
+	wildmon 6, BELLSPROUT
+	wildmon 5, GASTLY
+	wildmon 3, GASTLY
 	wildmon 4, MISDREAVUS
 	end_grass_wildmons
 
@@ -33,7 +33,7 @@
 	; morn
 	wildmon 3, RATTATA
 	wildmon 4, RATTATA
-	wildmon 5, RATTATA
+	wildmon 5, BELLSPROUT
 	wildmon 3, BELLSPROUT
 	wildmon 6, RATTATA, ALOLAN_FORM
 	wildmon 5, BELLSPROUT
@@ -41,7 +41,7 @@
 	; day
 	wildmon 3, RATTATA
 	wildmon 4, RATTATA
-	wildmon 5, RATTATA
+	wildmon 5, BELLSPROUT
 	wildmon 3, BELLSPROUT
 	wildmon 6, RATTATA, ALOLAN_FORM
 	wildmon 5, BELLSPROUT
@@ -49,11 +49,11 @@
 	; nite
 	wildmon 3, RATTATA
 	wildmon 4, RATTATA
-	wildmon 5, RATTATA
-	wildmon 3, BELLSPROUT
-	wildmon 6, RATTATA, ALOLAN_FORM
 	wildmon 5, BELLSPROUT
 	wildmon 6, BELLSPROUT
+	wildmon 5, RATTATA, ALOLAN_FORM
+	wildmon 3, GASTLY
+	wildmon 4, MISDREAVUS
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_2F
@@ -344,24 +344,24 @@
 	wildmon 16, KOFFING
 	wildmon 15, ZUBAT
 	wildmon 12, SLUGMA
-	wildmon 15, CYNDAQUIL
 	wildmon 15, MAGBY
+	wildmon 15, CYNDAQUIL
 	; day
 	wildmon 14, KOFFING
 	wildmon 14, RATTATA
 	wildmon 16, KOFFING
 	wildmon 15, ZUBAT
 	wildmon 12, SLUGMA
-	wildmon 15, CYNDAQUIL
 	wildmon 15, MAGBY
+	wildmon 15, CYNDAQUIL
 	; nite
 	wildmon 14, KOFFING
 	wildmon 14, GASTLY
 	wildmon 16, KOFFING
 	wildmon 15, ZUBAT
 	wildmon 12, SLUGMA
-	wildmon 15, CYNDAQUIL
 	wildmon 15, MAGBY
+	wildmon 15, CYNDAQUIL
 	end_grass_wildmons
 
 	def_grass_wildmons NATIONAL_PARK
@@ -423,7 +423,7 @@
 	def_grass_wildmons RUINS_OF_ALPH_ENTRANCE_CHAMBER
 	db 6 percent ; encounter rate
 	; morn
-	wildmon 10, UNOWN
+	wildmon 5, UNOWN
 	wildmon 5, UNOWN
 	wildmon 5, UNOWN
 	wildmon 10, UNOWN
@@ -625,7 +625,7 @@
 	wildmon 6, SLOWPOKE
 	wildmon 8, ZUBAT
 	wildmon 8, SLOWPOKE
-	wildmon 8, SLOWPOKE
+	wildmon 8, SLOWPOKE, GALARIAN_FORM
 	; day
 	wildmon 5, ZUBAT
 	wildmon 6, ZUBAT
@@ -633,7 +633,7 @@
 	wildmon 6, SLOWPOKE
 	wildmon 8, ZUBAT
 	wildmon 8, SLOWPOKE
-	wildmon 8, SLOWPOKE
+	wildmon 8, SLOWPOKE, GALARIAN_FORM
 	; nite
 	wildmon 5, ZUBAT
 	wildmon 6, ZUBAT
@@ -641,7 +641,7 @@
 	wildmon 6, SLOWPOKE
 	wildmon 8, ZUBAT
 	wildmon 8, SLOWPOKE
-	wildmon 8, SLOWPOKE
+	wildmon 8, SLOWPOKE, GALARIAN_FORM
 	end_grass_wildmons
 
 	def_grass_wildmons SLOWPOKE_WELL_B2F
@@ -653,7 +653,7 @@
 	wildmon 21, SLOWPOKE
 	wildmon 23, GOLBAT
 	wildmon 23, SLOWPOKE
-	wildmon 23, SLOWPOKE
+	wildmon 23, SLOWPOKE, GALARIAN_FORM
 	; day
 	wildmon 21, ZUBAT
 	wildmon 23, ZUBAT
@@ -680,24 +680,24 @@
 	wildmon 10, METAPOD
 	wildmon 10, KAKUNA
 	wildmon 10, PIDGEY
-	wildmon 10, CHIKORITA
 	wildmon 10, PARAS
+	wildmon 10, CHIKORITA
 	; day
 	wildmon 9, CATERPIE
 	wildmon 9, WEEDLE
 	wildmon 10, METAPOD
 	wildmon 10, KAKUNA
 	wildmon 9, PARAS
-	wildmon 10, CHIKORITA
-	wildmon 8, ODDISH
+	wildmon 10, ODDISH
+	wildmon 8, CHIKORITA
 	; nite
 	wildmon 9, ODDISH
 	wildmon 9, VENONAT
 	wildmon 9, PARAS
 	wildmon 9, PSYDUCK
 	wildmon 9, HOOTHOOT
-	wildmon 10, CHIKORITA
-	wildmon 8, BONSLY
+	wildmon 10, BONSLY
+	wildmon 8, CHIKORITA
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MORTAR_1F_OUTSIDE
@@ -1293,24 +1293,24 @@
 	; morn
 	wildmon 3, GEODUDE
 	wildmon 2, ZUBAT
-	wildmon 2, GEODUDE
 	wildmon 4, GEODUDE
+	wildmon 4, LARVITAR
 	wildmon 2, TEDDIURSA
 	wildmon 4, ZUBAT
 	wildmon 4, DUNSPARCE
 	; day
 	wildmon 3, GEODUDE
 	wildmon 2, ZUBAT
-	wildmon 2, GEODUDE
 	wildmon 4, GEODUDE
+	wildmon 4, LARVITAR
 	wildmon 2, ZUBAT
 	wildmon 4, ZUBAT
 	wildmon 4, DUNSPARCE
 	; nite
 	wildmon 3, GEODUDE
 	wildmon 2, ZUBAT
-	wildmon 2, GEODUDE
 	wildmon 4, GEODUDE
+	wildmon 4, LARVITAR
 	wildmon 5, ZUBAT
 	wildmon 3, WYNAUT
 	wildmon 4, DUNSPARCE
@@ -1331,14 +1331,14 @@
 	wildmon 23, ZUBAT
 	wildmon 25, GRAVELER
 	wildmon 25, URSARING
-	wildmon 25, GOLBAT
+	wildmon 25, LARVITAR
 	wildmon 23, GOLBAT
 	wildmon 23, DUNSPARCE
 	; nite
 	wildmon 23, GEODUDE
 	wildmon 23, ZUBAT
 	wildmon 25, GRAVELER
-	wildmon 20, WOBBUFFET
+	wildmon 20, LARVITAR
 	wildmon 25, WOBBUFFET
 	wildmon 23, GOLBAT
 	wildmon 23, DUNSPARCE
@@ -1425,7 +1425,7 @@
 	wildmon 5, HOOTHOOT
 	wildmon 4, ZUBAT
 	wildmon 5, GASTLY
-	wildmon 5, GASTLY
+	wildmon 5, NATU
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_32
@@ -1544,23 +1544,23 @@
 	db 10 percent ; encounter rate
 	; morn
 	wildmon 5, LEDYBA
-	wildmon 5, PIDGEY
+	wildmon 6, PIDGEY
 	wildmon 6, BELLSPROUT
 	wildmon 7, GROWLITHE
-	wildmon 6, PIDGEY
+	wildmon 6, BELLSPROUT
 	wildmon 7, PIDGEY
 	wildmon 7, SCYTHER
 	; day
 	wildmon 5, PIDGEY
-	wildmon 5, PIDGEY
+	wildmon 7, PIDGEY
 	wildmon 6, BELLSPROUT
 	wildmon 7, GROWLITHE
 	wildmon 6, VULPIX
-	wildmon 7, PIDGEY
+	wildmon 7, BELLSPROUT
 	wildmon 7, PICHU
 	; nite
 	wildmon 5, SPINARAK
-	wildmon 5, HOOTHOOT
+	wildmon 7, HOOTHOOT
 	wildmon 6, BELLSPROUT
 	wildmon 7, VULPIX
 	wildmon 6, HOUNDOUR
@@ -1770,26 +1770,26 @@
 	wildmon 2, GEODUDE
 	wildmon 2, SPEAROW
 	wildmon 3, GEODUDE
-	wildmon 2, PHANPY
+	wildmon 2, JIGGLYPUFF
 	wildmon 2, RATTATA
+	wildmon 3, PHANPY
 	wildmon 3, LARVITAR
-	wildmon 5, RATTATA
 	; day
 	wildmon 2, GEODUDE
 	wildmon 2, SPEAROW
 	wildmon 3, GEODUDE
 	wildmon 2, JIGGLYPUFF
-	wildmon 3, LARVITAR
-	wildmon 3, SKARMORY
-	wildmon 5, RATTATA
+	wildmon 3, RATTATA
+	wildmon 3, TEDDIURSA
+	wildmon 5, SKARMORY
 	; nite
 	wildmon 2, GEODUDE
 	wildmon 2, RATTATA
 	wildmon 2, CLEFAIRY
 	wildmon 2, RATTATA, ALOLAN_FORM
 	wildmon 3, GLIGAR
-	wildmon 3, LARVITAR
-	wildmon 5, RATTATA
+	wildmon 3, RATTATA
+	wildmon 5, GLIGAR
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_47
