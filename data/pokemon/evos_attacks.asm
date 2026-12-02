@@ -3339,8 +3339,8 @@ endc
 	learnset 40, SCREECH ; Metal Sound → similar move
 	learnset 44, ANCIENTPOWER
 	learnset 48, GIGA_DRAIN ; Wring Out → TM move
-	learnset 55, SHELL_SMASH ; new move
 	learnset 56, IRON_HEAD ; new move
+	learnset 55, SHELL_SMASH ; new move
 
 	evos_attacks Kabutops
 	learnset 1, SLASH ; evolution move
@@ -3725,8 +3725,8 @@ endc
 	learnset 24, FLAME_CHARGE ; Defense Curl → Flame Charge
 	learnset 31, SWIFT
 	learnset 35, DIG ; Flame Charge → TM move
-	learnset 38, THUNDERPUNCH
 	learnset 43, REVERSAL ; Lava Plume → egg move
+	learnset 38, THUNDERPUNCH
 	learnset 48, FLAMETHROWER
 	learnset 56, EARTH_POWER ; Inferno → new move
 	learnset 61, ROLLOUT
@@ -4676,8 +4676,7 @@ endc
 	learnset 34, EXPLOSION
 	learnset 39, REFLECT ; Iron Defense → egg move
 	learnset 42, GYRO_BALL
-	learnset 45, DOUBLE_EDGE
-	learnset 48, COUNTER
+	learnset 45, DOUBLE_EDGE	learnset 48, COUNTER
 
 
 	evos_attacks Forretress
@@ -4792,12 +4791,12 @@ endc
 	evos_attacks Snubbull
 	evo_data EVOLVE_LEVEL, 23, GRANBULL
 	learnset 1, TACKLE
-	learnset 1, SCARY_FACE
-	learnset 1, LEER ; Tail Whip → similar move
-	learnset 1, CHARM
 	learnset 36, FIRE_PUNCH ; Fire Fang equivalent
 	learnset 36, ICE_PUNCH ; Ice Fang equivalent
 	learnset 36, THUNDERPUNCH ; Thunder Fang equivalent
+	learnset 1, SCARY_FACE
+	learnset 1, LEER ; Tail Whip → similar move
+	learnset 1, CHARM
 	learnset 7, BITE
 	learnset 13, LICK
 	learnset 19, HEADBUTT
@@ -4810,12 +4809,12 @@ endc
 
 	evos_attacks Granbull
 	learnset 1, TACKLE
-	learnset 1, SCARY_FACE
-	learnset 1, LEER ; Tail Whip → similar move
-	learnset 1, CHARM
 	learnset 36, FIRE_PUNCH ; Fire Fang equivalent
 	learnset 36, ICE_PUNCH ; Ice Fang equivalent
 	learnset 36, THUNDERPUNCH ; Thunder Fang equivalent
+	learnset 1, SCARY_FACE
+	learnset 1, LEER ; Tail Whip → similar move
+	learnset 1, CHARM
 	learnset 7, BITE
 	learnset 13, LICK
 	learnset 19, HEADBUTT
@@ -5026,8 +5025,8 @@ endc
 	learnset 41, BODY_SLAM
 	learnset 43, RECOVER
 	learnset 48, FLAMETHROWER
-	learnset 49, POWER_GEM
 	learnset 50, EARTH_POWER
+	learnset 49, POWER_GEM
 
 	evos_attacks Magcargo
 	learnset 1, SHELL_SMASH ; evolution move
@@ -5045,8 +5044,8 @@ endc
 	learnset 43, BODY_SLAM
 	learnset 47, RECOVER
 	learnset 54, FLAMETHROWER
-	learnset 56, POWER_GEM
 	learnset 58, EARTH_POWER
+	learnset 56, POWER_GEM
 
 	evos_attacks Swinub
 	evo_data EVOLVE_LEVEL, 33, PILOSWINE
@@ -5233,8 +5232,8 @@ endc
 	learnset 1, EMBER
 	learnset 4, PURSUIT ; Howl → egg move
 	learnset 8, SMOKESCREEN ; Smog → new move
-	learnset 9, BITE ; moved from level 16
 	learnset 13, ROAR
+	learnset 9, BITE ; moved from level 16
 	learnset 20, FORESIGHT ; Odor Sleuth → similar move
 	learnset 25, SUPER_FANG ; Beat Up → HGSS tutor move
 	learnset 28, FIRE_SPIN ; Fire Fang → egg move
@@ -5252,8 +5251,8 @@ endc
 	learnset 1, EMBER
 	learnset 4, PURSUIT ; Howl → egg move
 	learnset 8, SMOKESCREEN ; Smog → new move
-	learnset 9, BITE ; moved from level 16
 	learnset 13, ROAR
+	learnset 9, BITE ; moved from level 16
 	learnset 20, FORESIGHT ; Odor Sleuth → similar move
 	learnset 26, SUPER_FANG ; Beat Up → HGSS tutor move
 	learnset 29, FIRE_PUNCH ; Fire Fang
@@ -5592,6 +5591,7 @@ evos_attacks Smeargle
 	learnset 84, CLOSE_COMBAT ; new move
 
 	evos_attacks Tyranitar
+	learnset 70, DRAGON_DANCE
 	learnset 1, STOMP ; evolution move
 	learnset 1, LOW_KICK ; HGSS tutor move
 	learnset 1, DRAGONBREATH ; GSC TM move
@@ -5609,7 +5609,6 @@ evos_attacks Smeargle
 	learnset 47, CRUNCH
 	learnset 54, EARTHQUAKE
 	learnset 63, STONE_EDGE
-	learnset 70, DRAGON_DANCE
 	learnset 73, OUTRAGE ; Hyper Beam → HGSS tutor move
 	learnset 82, HYPER_BEAM
 	learnset 92, CLOSE_COMBAT ; new move
