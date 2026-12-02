@@ -4793,11 +4793,11 @@ endc
 	evo_data EVOLVE_LEVEL, 23, GRANBULL
 	learnset 1, TACKLE
 	learnset 1, SCARY_FACE
+	learnset 1, LEER ; Tail Whip → similar move
+	learnset 1, CHARM
 	learnset 36, FIRE_PUNCH ; Fire Fang equivalent
 	learnset 36, ICE_PUNCH ; Ice Fang equivalent
 	learnset 36, THUNDERPUNCH ; Thunder Fang equivalent
-	learnset 1, LEER ; Tail Whip → similar move
-	learnset 1, CHARM
 	learnset 7, BITE
 	learnset 13, LICK
 	learnset 19, HEADBUTT
