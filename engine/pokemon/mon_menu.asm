@@ -1073,34 +1073,6 @@ MoveScreenLoop:
 	cp 4 ; selected new move
 	jr z, .ok
 
-	; Certain HMs introduce potential for accidental softlocks if forgotten
-	; at bad spots. There are other softlock situations, but they require
-	; releasing Pokémon, and isn't really something the player does by accident.
-	; This failsafe only kicks in if the player doesn't carry the HM.
-	; Players can skip HM acquisition by trade or New Game+. Some Pokémon also
-	; learn HMs naturally (notably Machamp with Strength).
-	ld a, [hl]
-
-	; Player flies somewhere, forgets Fly and gets stuck on the island.
-	cp FLY
-	ld e, HM_FLY
-	jr z, .checkhm
-
-	; Player surfs to a tiny island, forgets surf, can't re-surf.
-	cp SURF
-	ld e, HM_SURF
-	jr z, .checkhm
-
-	; Players forgetting Strength mid-puzzle.
-	cp STRENGTH
-	ld e, HM_STRENGTH
-	jr z, .checkhm
-
-	; Other HMs (Cut, Flash, Waterfall) can't softlock the player.
-
-.checkhm
-	call _CheckTMHM
-	jr c, .ok
 	pop bc
 	pop de
 	ld hl, Text_CantForgetHM
