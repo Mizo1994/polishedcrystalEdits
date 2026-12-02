@@ -1096,12 +1096,7 @@ MoveScreenLoop:
 	ld e, HM_STRENGTH
 	jr z, .checkhm
 
-	; Whirlpool implies surf, but not all water have wild encounters.
-	; This is just in case a whirlpool is added to one such location.
-	cp WHIRLPOOL
-	ld e, HM_WHIRLPOOL
-	jr nz, .ok
-	; Other HMs (Cut, Fly, Flash, Waterfall) can't softlock the player.
+	; Other HMs (Cut, Flash, Waterfall) can't softlock the player.
 
 .checkhm
 	call _CheckTMHM
