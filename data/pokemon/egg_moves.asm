@@ -191,6 +191,7 @@ ParasEggSpeciesMoves:
 VenonatEggSpeciesMoves:
 	dp VENONAT, PLAIN_FORM
 	db AGILITY
+	db SPLASH
 	db BATON_PASS
 	db HEALINGLIGHT
 	db SCREECH
@@ -302,7 +303,6 @@ PoliwagEggSpeciesMoves:
 	dp POLIWAG, PLAIN_FORM
 	db ENCORE
 	db HAZE
-	db SPLASH
 	db BUBBLE_BEAM
 	db WATER_PULSE
 	db $ff
@@ -439,6 +439,7 @@ DoduoEggSpeciesMoves:
 SeelEggSpeciesMoves:
 	dp SEEL, PLAIN_FORM
 	db DISABLE
+	db SPLASH
 	db LICK
 	db PECK
 	db PERISH_SONG
@@ -585,10 +586,10 @@ HorseaEggSpeciesMoves:
 	dp HORSEA, PLAIN_FORM
 	db AURORA_BEAM
 	db DISABLE
+	db SPLASH
 	db DRAGON_RAGE
 	db DRAGONBREATH
 	db OCTAZOOKA
-	db SPLASH
 	db HAZE
 	db WATER_PULSE
 	db $ff
@@ -597,6 +598,7 @@ GoldeenEggSpeciesMoves:
 	dp GOLDEEN, PLAIN_FORM
 	db AQUA_TAIL
 	db HYDRO_PUMP
+	db SPLASH
 	db PSYBEAM
 	db QUICK_ATTACK
 	db $ff
@@ -764,6 +766,7 @@ SpinarakEggSpeciesMoves:
 	db BATON_PASS
 	db DISABLE
 	db MEGAHORN
+	db SPLASH
 	db PSYBEAM
 	db PURSUIT
 	db SONIC_BOOM
@@ -795,7 +798,6 @@ CleffaEggSpeciesMoves:
 	db CALM_MIND
 	db BELLY_DRUM
 	db AMNESIA
-	db SPLASH
 	db FRESH_SNACK
 	db $ff
 
@@ -859,6 +861,7 @@ YanmaEggSpeciesMoves:
 	dp YANMA, PLAIN_FORM
 	db FEINT_ATTACK
 	db LEECH_LIFE
+	db SPLASH
 	db REVERSAL
 	db $ff
 
@@ -961,6 +964,7 @@ QwilfishEggSpeciesMoves:
 	db BUBBLE_BEAM
 	db HAZE
 	db SUPERSONIC
+	db SPLASH
 	db POISON_JAB
 	db WATER_PULSE
 	db $ff
@@ -1065,7 +1069,6 @@ CorsolaGalarianEggSpeciesMoves:
 
 RemoraidEggSpeciesMoves:
 	dp REMORAID, PLAIN_FORM
-	db SPLASH
 	db HAZE
 	db OCTAZOOKA
 	db ROCK_BLAST
@@ -1084,7 +1087,6 @@ DelibirdEggSpeciesMoves:
 	db ICY_WIND
 	db QUICK_ATTACK
 	db RAPID_SPIN
-	db SPLASH
 	db $ff
 
 SkarmoryEggSpeciesMoves:
@@ -1221,8 +1223,8 @@ MantykeEggSpeciesMoves:
 	dp MANTYKE, PLAIN_FORM
 	db HAZE
 	db MIRROR_COAT
-	db SPLASH
 	db HYDRO_PUMP
+	db SPLASH
 	db GUNK_SHOT
 	db $ff
 
