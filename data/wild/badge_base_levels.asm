@@ -17,5 +17,5 @@ BadgeBaseLevels:
 	db 49 ; 12 badges (erika)
 	db 52 ; 13 badges (janine)
 	db 55 ; 14 badges (brock)
-	db 58 ; 15 badges (blaine)
-	db 61 ; 16 badges (blue)
+	db 62 ; 15 badges (blaine)
+	db 70 ; 16 badges (blue)

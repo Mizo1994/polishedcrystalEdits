@@ -3948,7 +3948,7 @@ endc
 	learnset 58, DRAIN_PUNCH
 
 	evos_attacks Spinarak
-	evo_data EVOLVE_LEVEL, 22, ARIADOS
+	evo_data EVOLVE_LEVEL, 20, ARIADOS
 	learnset 1, POISON_STING
 	learnset 1, BUG_BITE
 	learnset 1, STRING_SHOT
