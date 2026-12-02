@@ -2040,6 +2040,7 @@ Lyra1Group:
 	def_trainer LYRA1_3, "Lyra"
 	tr_mon 5, "Toto", TOTODILE, FEMALE
 	end_trainer
+	
 
 	def_trainer LYRA1_4, "Lyra"
 	tr_mon 16, PIDGEY, FEMALE
@@ -2257,7 +2258,7 @@ Lyra2Group:
 		tr_evs 4 Def, 252 Spe, 252 SAt
 		tr_moves PSYCHIC_M, CALM_MIND, THUNDERBOLT, SURF
 	tr_mon LEVEL_FROM_BADGES + 15, "Cinder", TYPHLOSION @ CHARCOAL, FEMALE | HISUIAN_FORM
-		tr_extra FLASH_FIRE, SATK_UP_ATK_DOWN
+		tr_extra FLAME_BODY, SATK_UP_ATK_DOWN
 		tr_evs 4 SDf, 252 Spe, 252 SAt
 		tr_moves FIRE_BLAST, SHADOW_BALL, EARTH_POWER, WILL_O_WISP
 	end_trainer
@@ -2272,7 +2273,7 @@ Lyra2Group:
 		tr_evs 252 HP, 4 Def, 252 SAt
 		tr_moves PSYCHIC_M, DARK_PULSE, NASTY_PLOT, BATON_PASS
 	tr_mon LEVEL_FROM_BADGES + 10, BELLOSSOM @ LEFTOVERS, FEMALE
-		tr_extra NATURAL_CURE, SATK_UP_ATK_DOWN
+		tr_extra OWN_TEMPO, SATK_UP_ATK_DOWN
 		tr_evs 252 HP, 4 Def, 252 SAt
 		tr_moves GIGA_DRAIN, MOONBLAST, SLEEP_POWDER, LEECH_SEED
 	tr_mon LEVEL_FROM_BADGES + 11, ARCANINE @ EXPERT_BELT, FEMALE
