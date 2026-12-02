@@ -4676,9 +4676,9 @@ endc
 	learnset 34, EXPLOSION
 	learnset 39, REFLECT ; Iron Defense → egg move
 	learnset 42, GYRO_BALL
-	learnset 45, DOUBLE_EDGE	learnset 48, COUNTER
-
-
+	learnset 45, DOUBLE_EDGE
+	learnset 48, COUNTER
+	
 	evos_attacks Forretress
 	learnset 1, FLASH_CANNON ; Mirror Shot → TM move ; evolution move
 	learnset 1, AGILITY ; Autotomize → similar move
@@ -4698,7 +4698,8 @@ endc
 	learnset 46, GYRO_BALL
 	learnset 50, DOUBLE_EDGE
 	learnset 56, ZAP_CANNON
-	learnset 60, IRON_HEAD ; Heavy Slam → new move	learnset 64, COUNTER
+	learnset 60, IRON_HEAD ; Heavy Slam → new move
+	learnset 68, COUNTER
 
 
 	evos_attacks Dunsparce
