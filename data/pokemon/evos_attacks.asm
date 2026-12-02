@@ -4810,12 +4810,12 @@ endc
 
 	evos_attacks Granbull
 	learnset 1, TACKLE
-	learnset 36, FIRE_PUNCH ; Fire Fang equivalent
-	learnset 36, ICE_PUNCH ; Ice Fang equivalent
-	learnset 36, THUNDERPUNCH ; Thunder Fang equivalent
 	learnset 1, SCARY_FACE
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 1, CHARM
+	learnset 36, FIRE_PUNCH ; Fire Fang equivalent
+	learnset 36, ICE_PUNCH ; Ice Fang equivalent
+	learnset 36, THUNDERPUNCH ; Thunder Fang equivalent
 	learnset 7, BITE
 	learnset 13, LICK
 	learnset 19, HEADBUTT
@@ -5252,8 +5252,8 @@ endc
 	learnset 1, EMBER
 	learnset 4, PURSUIT ; Howl → egg move
 	learnset 8, SMOKESCREEN ; Smog → new move
-	learnset 13, ROAR
 	learnset 9, BITE ; moved from level 16
+	learnset 13, ROAR
 	learnset 20, FORESIGHT ; Odor Sleuth → similar move
 	learnset 26, SUPER_FANG ; Beat Up → HGSS tutor move
 	learnset 29, FIRE_PUNCH ; Fire Fang
