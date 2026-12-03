@@ -298,4 +298,5 @@ PokemonCries::
 	mon_cry CRY_FARIGIRAF,      0,   256 ; Farigiraf (needs improvement)
 	mon_cry CRY_CLODSIRE,      16,   256 ; Clodsire (needs improvement)
 	mon_cry CRY_ANNIHILAPE,     0,   256 ; Annihilape (needs improvement)
+
 	assert_table_length NUM_SPECIES
