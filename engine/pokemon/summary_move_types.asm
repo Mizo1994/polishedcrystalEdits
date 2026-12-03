@@ -1,8 +1,6 @@
 ; Ability-adjusted type shown in the Summary screen's move list.
-; Input: a = base move type; wTempMonMoves current index is preserved by caller.
-; Uses wTempMonPersonality to determine the stored ability slot.
+; Input: a = base move type; wCurMove = move being displayed.
 SummaryScreen_GetMoveDisplayType:
-	; Save base type while retrieving the Pokémon's ability.
 	push af
 	ld hl, wTempMonPersonality
 	ld a, [wTempMonSpecies]
@@ -10,7 +8,6 @@ SummaryScreen_GetMoveDisplayType:
 	call GetAbility
 	ld d, b
 	pop af
-	; Only these abilities modify displayed move type.
 	ld b, a
 	ld a, d
 	cp PIXILATE
@@ -19,23 +16,26 @@ SummaryScreen_GetMoveDisplayType:
 	jr z, .galvanize
 	cp LIQUID_VOICE
 	jr z, .liquid_voice
+	ld a, b
 	ret
+
 .pixilate
 	ld a, b
 	cp NORMAL
 	ret nz
 	ld a, FAIRY
 	ret
+
 .galvanize
 	ld a, b
 	cp NORMAL
 	ret nz
 	ld a, ELECTRIC
 	ret
+
 .liquid_voice
-	; Liquid Voice converts sound moves of any original type to Water.
-	ld a, [wCurMove]
 	ld hl, SoundMoves
+	ld a, [wCurMove]
 	call IsInByteArray
 	ld a, b
 	ret nc
