@@ -446,7 +446,6 @@ SummaryScreen_InitLayout:
 	ld [wCurMove], a
 	ld hl, Moves + MOVE_TYPE
 	call GetCurMoveProperty
-	call SummaryScreen_GetMoveDisplayType
 	; fallthrough
 .got_type
 	ld hl, wSummaryScreenTypes - 252 + 2
