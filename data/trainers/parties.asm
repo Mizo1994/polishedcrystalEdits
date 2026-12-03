@@ -568,7 +568,7 @@ else
 	tr_mon LEVEL_FROM_BADGES + 8, AMPHAROS @ ASSAULT_VEST, FEMALE
 		tr_extra MOLD_BREAKER, SATK_UP_ATK_DOWN
 		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves VOLT_SWITCH, POWER_GEM, THUNDERBOLT, DRAGON_PULSE
+		tr_moves SPLASH, POWER_GEM, THUNDERBOLT, DRAGON_PULSE
 endc
 	tr_mon LEVEL_FROM_BADGES + 9, DRAGONAIR @ EVIOLITE, FEMALE
 		tr_extra MARVEL_SCALE
@@ -993,7 +993,7 @@ MistyGroup:
 	tr_mon 64, STARMIE @ SITRUS_BERRY
 		tr_extra NATURAL_CURE
 		tr_evs 252 SAt, 100 Spe
-		tr_moves SCALD, PSYCHIC_M, RECOVER, ICE_BEAM
+		tr_moves SCALD, PSYCHIC_M, RECOVER, SPLASH
 	end_trainer
 
 	def_trainer 2, "Misty"
@@ -1020,7 +1020,7 @@ MistyGroup:
 	tr_mon LEVEL_FROM_BADGES + 10, STARMIE @ EXPERT_BELT
 		tr_extra SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves ICE_BEAM, PSYCHIC_M, THUNDERBOLT, SURF
+		tr_moves SPLASH, PSYCHIC_M, THUNDERBOLT, SURF
 	end_trainer
 
 
@@ -1235,7 +1235,7 @@ SabrinaGroup:
 	tr_mon 61, ESPEON, FEMALE
 		tr_extra SYNCHRONIZE
 		tr_evs 252 SAt, 68 Spe
-		tr_moves SHADOW_BALL, FUTURE_SIGHT, SWIFT, PSYCHIC_M
+		tr_moves SHADOW_BALL, SPLASH, SWIFT, PSYCHIC_M
 	tr_mon 59, GIRAFARIG, FEMALE
 		tr_extra EARLY_BIRD
 		tr_evs 68 HP, 252 Spe
@@ -1282,7 +1282,7 @@ SabrinaGroup:
 	tr_mon LEVEL_FROM_BADGES + 10, ALAKAZAM @ LIFE_ORB, FEMALE
 		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves RECOVER, SHADOW_BALL, PSYCHIC_M, FOCUS_BLAST
+		tr_moves RECOVER, SHADOW_BALL, PSYCHIC_M, SPLASH
 	end_trainer
 
 
