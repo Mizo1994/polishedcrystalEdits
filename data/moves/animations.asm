@@ -2353,7 +2353,6 @@ BattleAnim_Snarl:
 	anim_wait 4
 	anim_sound 0, 1, SFX_HORN_ATTACK
 	anim_obj ANIM_OBJ_HIT, 152, 48, $0
-	anim_wait 4
 	anim_sound 0, 1, SFX_HORN_ATTACK
 	anim_obj ANIM_OBJ_HIT, 136, 56, $0
 	anim_wait 32
