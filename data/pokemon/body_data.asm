@@ -299,6 +299,17 @@ PokemonBodyData:
 	body_data  18, 2230, QUADRUPED,    BROWN  ; CLODSIRE
 	body_data  12,  560, BIPEDAL_TAIL, GRAY   ; ANNIHILAPE
 
+	body_data   5,  804, QUADRUPED,    BROWN  ; TORKOAL
+	body_data   6,   74, FINS,         BROWN  ; FEEBAS
+	body_data  62, 1620, SERPENTINE,   PINK   ; MILOTIC
+	body_data   6,  952, HEAD_BASE,    BLUE   ; BELDUM
+	body_data  12, 2025, HEAD_ARMS,    BLUE   ; METANG
+	body_data  16, 5500, MULTIBODY,    BLUE   ; METAGROSS
+	body_data   7,  205, BIPEDAL_TAIL, BLUE   ; GIBLE
+	body_data  14,  560, BIPEDAL_TAIL, BLUE   ; GABITE
+	body_data  19,  950, BIPEDAL_TAIL, BLUE   ; GARCHOMP
+	body_data   7,  202, BIPEDAL_TAIL, BLUE   ; RIOLU
+	body_data  12,  540, BIPEDAL_TAIL, BLUE   ; LUCARIO
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)
