@@ -3457,16 +3457,6 @@ LucarioPokedexEntry::
 	next "them and employ"
 	next "them in battle.@"
 
-SECTION "GyaradosRedPokedexEntry", ROMX
-GyaradosRedPokedexEntry::
-	db "Atrocious@"
-	db   "Due to how rapidly"
-	next "it was forced to"
-	next "undergo evolution,"
-	page "this Gyarados re-"
-	next "tained its red"
-	next "Magikarp scales.@"
-
 SECTION "MewtwoArmoredPokedexEntry", ROMX
 MewtwoArmoredPokedexEntry::
 	db "Genetic@"
