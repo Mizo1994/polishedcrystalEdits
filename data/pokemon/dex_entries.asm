@@ -3457,16 +3457,6 @@ LucarioPokedexEntry::
 	next "them and employ"
 	next "them in battle.@"
 
-SECTION "MewtwoArmoredPokedexEntry", ROMX
-MewtwoArmoredPokedexEntry::
-	db "Genetic@"
-	db   "With its defenses"
-	next "bolstered and its"
-	next "psychic attacks"
-	page "amplified by its"
-	next "armor, Mewtwo's pow-"
-	next "er is unstoppable.@"
-
 SECTION "PichuOlderPokedexEntry", ROMX
 PichuOlderPokedexEntry::
 	db "Tiny Mouse@"
