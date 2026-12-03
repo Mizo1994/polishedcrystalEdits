@@ -182,9 +182,9 @@ MoveTutor:
 .MenuData2:
 	db $80 ; flags
 	db 4 ; items
-	db "Fire Punch@"
-	db "ThunderPunch@"
-	db "Ice Punch@"
+	db "Fire Snap@"
+	db "Thunder Snap@"
+	db "Ice Snap@"
 	db "Cancel@"
 
 .TeachMove:
