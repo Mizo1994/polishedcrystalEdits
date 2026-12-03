@@ -314,6 +314,17 @@
 	const FARIGIRAF  ; 121
 	const CLODSIRE   ; 122
 	const ANNIHILAPE ; 123
+	const TORKOAL    ; 124
+	const FEEBAS     ; 125
+	const MILOTIC	 ; 126
+	const BELDUM     ; 127
+	const METANG	 ; 128
+	const METAGROSS	 ; 129
+	const GIBLE      ; 12a
+	const GABITE	 ; 12b
+	const GARCHOMP	 ; 12c
+	const RIOLU	 ; 12d
+	const LUCARIO	 ; 12e
 DEF NUM_SPECIES EQU const_value - 1 ; 123
 DEF NUM_POKEMON EQU NUM_SPECIES - (2 * HIGH(NUM_SPECIES)) ; 121
 
