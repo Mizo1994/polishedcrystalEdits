@@ -291,6 +291,17 @@ BitmasksPointers:
 	dw FarigirafBitmasks
 	dw ClodsireBitmasks
 	dw AnnihilapeBitmasks
+	dw TorkoalBitmasks
+	dw FeebasBitmasks
+	dw MiloticBitmasks
+	dw BeldumBitmasks
+	dw MetangBitmasks
+	dw MetagrossBitmasks
+	dw GibleBitmasks
+	dw GabiteBitmasks
+	dw GarchompBitmasks
+	dw RioluBitmasks
+	dw LucarioBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks
