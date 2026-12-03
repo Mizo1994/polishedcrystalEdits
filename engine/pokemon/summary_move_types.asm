@@ -1,5 +1,6 @@
 ; Ability-adjusted type shown in the Summary screen's move list.
-; Input: a = base move type; wCurMove = move being displayed.
+; Input: a = base move type; wTempMonSpecies and wTempMonPersonality identify the mon.
+; Only abilities implemented by this project are handled here.
 SummaryScreen_GetMoveDisplayType:
 	push af
 	ld hl, wTempMonPersonality
@@ -14,8 +15,6 @@ SummaryScreen_GetMoveDisplayType:
 	jr z, .pixilate
 	cp GALVANIZE
 	jr z, .galvanize
-	cp LIQUID_VOICE
-	jr z, .liquid_voice
 	ld a, b
 	ret
 
@@ -31,13 +30,4 @@ SummaryScreen_GetMoveDisplayType:
 	cp NORMAL
 	ret nz
 	ld a, ELECTRIC
-	ret
-
-.liquid_voice
-	ld hl, SoundMoves
-	ld a, [wCurMove]
-	call IsInByteArray
-	ld a, b
-	ret nc
-	ld a, WATER
 	ret
