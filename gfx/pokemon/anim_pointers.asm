@@ -291,6 +291,17 @@ AnimationPointers:
 	dw FarigirafAnimation
 	dw ClodsireAnimation
 	dw AnnihilapeAnimation
+	dw TorkoalAnimation
+	dw FeebasAnimation
+	dw MiloticAnimation
+	dw BeldumAnimation
+	dw MetangAnimation
+	dw MetagrossAnimation
+	dw GibleAnimation
+	dw GabiteAnimation
+	dw GarchompAnimation
+	dw RioluAnimation
+	dw LucarioAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation
