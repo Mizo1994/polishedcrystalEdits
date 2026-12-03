@@ -4516,9 +4516,9 @@ FirebreatherGroup:
 	end_trainer
 
 	def_trainer DICK, "Dick"
-	tr_mon 53, CHARMANDER
-	tr_mon 55, CHARMELEON
-	tr_mon 57, CHARIZARD
+	tr_mon 18, CHARMANDER
+	tr_mon 20, CHARMELEON
+	tr_mon 22, CHARIZARD
 	end_trainer
 
 	def_trainer NED, "Ned"
