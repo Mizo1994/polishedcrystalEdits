@@ -6,6 +6,7 @@ SoundMoves::
 	db PERISH_SONG
 	db ROAR
 	db SCREECH
+	db HORN_ATTACK
 	db SING
 	db SUPERSONIC
 	db HEAL_BELL
