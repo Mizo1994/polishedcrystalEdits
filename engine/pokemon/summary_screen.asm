@@ -139,6 +139,8 @@ SummaryScreenInit:
 .SummaryScreenObjPalettes:
 INCLUDE "gfx/stats/summary_sprites.pal"
 
+INCLUDE "engine/pokemon/summary_move_types.asm"
+
 SummaryScreen_InitTiles:
 	ld hl, GFX_Summary
 	ld de, vTiles2 tile SUMMARY_TILE_START
@@ -634,7 +636,6 @@ INCLUDE "engine/pokemon/summary/blue_page.asm"
 INCLUDE "engine/pokemon/summary/green_page.asm"
 INCLUDE "engine/pokemon/summary/orange_page.asm"
 INCLUDE "engine/pokemon/summary/egg_page.asm"
-INCLUDE "engine/pokemon/summary_move_types.asm"
 
 ; The semi-precisely timed routine responsible for updating the graphics during a page transition.
 ; Utilizes hblank over 2 frames to mostly seemlessly copy data before/after scanlines.
