@@ -32,7 +32,7 @@ BattleAnimations::
 	fardw BattleAnim_FocusBlast
 	fardw BattleAnim_ToxicSpikes
 	fardw BattleAnim_Headbutt
-	fardw BattleAnim_HornAttack
+	fardw BattleAnim_Snarl
 	fardw BattleAnim_Trick
 	fardw BattleAnim_Hex
 	fardw BattleAnim_Tackle
