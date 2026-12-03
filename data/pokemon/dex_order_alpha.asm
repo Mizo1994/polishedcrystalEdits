@@ -291,4 +291,15 @@ AlphabeticalPokedexOrder:
 	dp WEAVILE
 	dp WEEDLE
 	dp WEEPINBELL
+	dp WEEZING
+	dp WIGGLYTUFF
+	dp WOBBUFFET
+	dp WOOPER
+	dp WYNAUT
+	dp WYRDEER
+	dp XATU
+	dp YANMA
+	dp YANMEGA
+	dp ZAPDOS
+	dp ZUBAT
 	assert_table_length NUM_POKEMON
