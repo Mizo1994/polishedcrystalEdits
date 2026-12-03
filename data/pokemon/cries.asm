@@ -299,4 +299,15 @@ PokemonCries::
 	mon_cry CRY_CLODSIRE,      16,   256 ; Clodsire (needs improvement)
 	mon_cry CRY_ANNIHILAPE,     0,   256 ; Annihilape (needs improvement)
 
+	mon_cry CRY_MAGCARGO,   -$15d,  $0e0 ; Torkoal
+	mon_cry CRY_GRIMER,      $130,  $105 ; Feebas
+	mon_cry CRY_BLASTOISE,   $170,  $115 ; Milotic
+	mon_cry CRY_DIGLETT,    -$050,  $05a ; Beldum
+	mon_cry CRY_AMPHAROS,    $23b,  $082 ; Metang
+	mon_cry CRY_TYPHLOSION,  $730,  $082 ; Metagross
+	mon_cry CRY_WOOPER,      $070,  $09b ; Gible
+	mon_cry CRY_TYROGUE,    -$080,  $0af ; Gabite
+	mon_cry CRY_TYROGUE,    -$180,  $100 ; Garchomp
+	mon_cry CRY_SLOWKING,    $240,  $0e0 ; Riolu
+	mon_cry CRY_ENTEI,       $02a,  $10b ; Lucario
 	assert_table_length NUM_SPECIES
