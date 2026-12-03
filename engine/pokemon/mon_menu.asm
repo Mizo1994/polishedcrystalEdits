@@ -1066,18 +1066,7 @@ MoveScreenLoop:
 
 	push de
 	push bc
-	ld a, [wMoveScreenMode]
-	cp MOVESCREEN_NEWMOVE
-	jr nz, .ok
-	ld a, c
-	cp 4 ; selected new move
-	jr z, .ok
-
-	pop bc
-	pop de
-	ld hl, Text_CantForgetHM
-	call PrintTextNoBox
-	jmp .outer_loop
+	; All move-forgetting restrictions were removed, so allow any selected move.
 .ok
 	pop bc
 	pop de
