@@ -295,6 +295,17 @@ OverworldMonIconColors::
 	iconpal TAN_BROWN, TAN_BLUE ; FARIGIRAF
 	iconpal TAN_BROWN, TAN_BLUE ; CLODSIRE
 	iconpal TAN_GRAY, TAN_PURPLE ; ANNIHILAPE
+	iconpal BROWN, ORANGE ; TORKOAL
+	iconpal BROWN, PURPLE ; FEEBAS
+	iconpal RED, BLUE ; MILOTIC
+	iconpal BLUE, GRAY ; BELDUM
+	iconpal BLUE, GRAY ; METANG
+	iconpal BLUE, GRAY ; METAGROSS
+	iconpal BLUE, BLACK ; GIBLE
+	iconpal BLUE, BLACK ; GABITE
+	iconpal BLUE, BLACK ; GARCHOMP
+	iconpal BLUE, YELLOW ; RIOLU
+	iconpal BLUE, YELLOW ; LUCARIO
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1
