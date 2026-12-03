@@ -296,15 +296,15 @@ endc
 	db  32, 100 ; Farigiraf
 	db  20, 100 ; Clodsire
 	db  56, 100 ; Annihilape
-	db 255, 255 ; Torkoal
-	db 255, 255 ; Feebas
-	db 255, 255 ; Milotic
-	db 255, 255 ; Beldum
-	db 255, 255 ; Metang
-	db 255, 255 ; Metagross
-	db 255, 255 ; Gible
-	db 255, 255 ; Gabite
-	db 255, 255 ; Garchomp
-	db 255, 255 ; Riolu
-	db 255, 255 ; Lucario
+	db  10, 100 ; Torkoal
+	db   1,  30 ; Feebas
+	db  31, 100 ; Milotic
+	db   1,  30 ; Beldum
+	db  31,  55 ; Metang
+	db  56, 100 ; Metagross
+	db   1,  35 ; Gible
+	db  36,  55 ; Gabite
+	db  56, 100 ; Garchomp
+	db   1,  30 ; Riolu
+	db  31, 100 ; Lucario
 	assert_table_length NUM_SPECIES
