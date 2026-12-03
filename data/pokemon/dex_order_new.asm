@@ -291,4 +291,15 @@ NewPokedexOrder:
 	dp MEWTWO
 	dp MEW
 	dp CELEBI
+	dp TORKOAL
+	dp FEEBAS
+	dp MILOTIC
+	dp BELDUM
+	dp METANG
+	dp METAGROSS
+	dp GIBLE
+	dp GABITE
+	dp GARCHOMP
+	dp RIOLU
+	dp LUCARIO
 	assert_table_length NUM_POKEMON
