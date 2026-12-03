@@ -295,6 +295,17 @@ MiniIconPointers:
 	mini_icon Farigiraf
 	mini_icon Clodsire
 	mini_icon Annihilape
+	mini_icon Torkoal
+	mini_icon Feebas
+	mini_icon Milotic
+	mini_icon Beldum
+	mini_icon Metang
+	mini_icon Metagross
+	mini_icon Gible
+	mini_icon Gabite
+	mini_icon Garchomp
+	mini_icon Riolu
+	mini_icon Lucario
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB
