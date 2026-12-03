@@ -389,4 +389,15 @@ INCLUDE "data/pokemon/base_stats/tauros_paldean_water.asm"
 
 INCLUDE "data/pokemon/base_stats/ursaluna_bloodmoon.asm"
 
+INCLUDE "data/pokemon/base_stats/torkoal.asm"
+INCLUDE "data/pokemon/base_stats/feebas.asm"
+INCLUDE "data/pokemon/base_stats/milotic.asm"
+INCLUDE "data/pokemon/base_stats/beldum.asm"
+INCLUDE "data/pokemon/base_stats/metang.asm"
+INCLUDE "data/pokemon/base_stats/metagross.asm"
+INCLUDE "data/pokemon/base_stats/gible.asm"
+INCLUDE "data/pokemon/base_stats/gabite.asm"
+INCLUDE "data/pokemon/base_stats/garchomp.asm"
+INCLUDE "data/pokemon/base_stats/riolu.asm"
+INCLUDE "data/pokemon/base_stats/lucario.asm"
 	assert_table_length NUM_EXT_POKEMON
