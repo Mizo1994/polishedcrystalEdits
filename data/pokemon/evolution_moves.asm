@@ -295,6 +295,17 @@ endc
 	db NO_MOVE      ; FARIGIRAF
 	db MEGAHORN     ; CLODSIRE
 	db SHADOW_CLAW  ; ANNIHILAPE
+	db NO_MOVE      ; TORKOAL
+	db NO_MOVE      ; FEEBAS
+	db NO_MOVE      ; MILOTIC
+	db NO_MOVE      ; BELDUM
+	db NO_MOVE      ; METANG
+	db NO_MOVE      ; METAGROSS
+	db NO_MOVE      ; GIBLE
+	db NO_MOVE      ; GABITE
+	db NO_MOVE      ; GARCHOMP
+	db NO_MOVE      ; RIOLU
+	db NO_MOVE      ; LUCARIO
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM
