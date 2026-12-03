@@ -2334,7 +2334,6 @@ BattleAnim_Snarl:
 	anim_3gfx ANIM_GFX_HIT_2, ANIM_GFX_NOISE, ANIM_GFX_BIG_GLOW_CLEAR
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DARK_PULSE
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_YELLOW
-	anim_obj ANIM_OBJ_BIG_GLOW_CLEAR, 48, 96, $0
 .loop
 	anim_sound 6, 2, SFX_LEER
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $1, $0
