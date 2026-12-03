@@ -292,6 +292,17 @@ FootprintPointers::
 	fardw FarigirafFootprint
 	fardw ClodsireFootprint
 	fardw AnnihilapeFootprint
+	dw TorkoalFootprint
+	dw FeebasFootprint
+	dw MiloticFootprint
+	dw BeldumFootprint
+	dw MetangFootprint
+	dw MetagrossFootprint
+	dw GibleFootprint
+	dw GabiteFootprint
+	dw GarchompFootprint
+	dw RioluFootprint
+	dw LucarioFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint
