@@ -2330,6 +2330,36 @@ BattleAnim_Mist:
 	anim_wait 96
 	anim_ret
 
+BattleAnim_Snarl:
+	anim_3gfx ANIM_GFX_HIT_2, ANIM_GFX_NOISE, ANIM_GFX_BIG_GLOW_CLEAR
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DARK_PULSE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_YELLOW
+	anim_obj ANIM_OBJ_BIG_GLOW_CLEAR, 48, 96, $0
+.loop
+	anim_sound 6, 2, SFX_LEER
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $1, $0
+	; Use the existing sound-wave object in this branch in place of Uproar's
+	; separate note object, which is not defined in this repository.
+	anim_obj ANIM_OBJ_SOUND, 48, 96, $2a
+	anim_obj ANIM_OBJ_SOUND, 48, 96, $3a
+	anim_obj ANIM_OBJ_SOUND, 64, 76, $0
+	anim_obj ANIM_OBJ_SOUND, 64, 88, $1
+	anim_obj ANIM_OBJ_SOUND, 64, 100, $2
+	anim_wait 16
+	anim_loop 4, .loop
+	anim_clearobjs
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GRAY
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_obj ANIM_OBJ_HIT, 120, 40, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_obj ANIM_OBJ_HIT, 152, 48, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_obj ANIM_OBJ_HIT, 136, 56, $0
+	anim_wait 32
+	anim_ret
+
 BattleAnim_HornAttack:
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GRAY
 	anim_2gfx ANIM_GFX_HORN, ANIM_GFX_HIT
