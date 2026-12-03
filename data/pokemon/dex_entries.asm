@@ -3346,3 +3346,586 @@ UrsalunaBloodmoonPokedexEntry::
 	page "itself with mud"
 	next "that is as hard as"
 	next "iron.@"
+
+SECTION "TorkoalPokedexEntry", ROMX
+TorkoalPokedexEntry::
+	db "Coal@"
+	db   "It burns coal"
+	next "inside its shell"
+	next "for energy."
+	page "It blows out a"
+	next "thick smokescreen"
+	next "if endangered.@"
+
+SECTION "FeebasPokedexEntry", ROMX
+FeebasPokedexEntry::
+	db "Fish@"
+	db   "It is a shabby and"
+	next "ugly #mon."
+	next "However, it is"
+	page "very hardy and can"
+	next "survive on little"
+	next "water.@"
+
+SECTION "MiloticPokedexEntry", ROMX
+MiloticPokedexEntry::
+	db "Tender@"
+	db   "It is the world's"
+	next "most beautiful"
+	next "#mon. There are"
+	page "many works of"
+	next "art featuring"
+	next "Milotic.@"
+
+SECTION "BeldumPokedexEntry", ROMX
+BeldumPokedexEntry::
+	db "Iron Ball@"
+	db   "It converses with"
+	next "others by using"
+	next "magnetic pulses."
+	page "In a swarm, they"
+	next "move in perfect"
+	next "unison.@"
+
+SECTION "MetangPokedexEntry", ROMX
+MetangPokedexEntry::
+	db "Iron Claw@"
+	db   "It is formed by"
+	next "two Beldum joining"
+	next "together. Its two"
+	page "brains are linked,"
+	next "amplifying its"
+	next "psychic power.@"
+
+SECTION "MetagrossPokedexEntry", ROMX
+MetagrossPokedexEntry::
+	db "Iron Leg@"
+	db   "It folds its four"
+	next "legs when flying."
+	next "Its four brains"
+	page "are said to be"
+	next "superior to a"
+	next "supercomputer.@"
+
+SECTION "GiblePokedexEntry", ROMX
+GiblePokedexEntry::
+	db "Land Shark@"
+	db   "It attacks using"
+	next "its huge mouth."
+	next "While its attacks"
+	page "are powerful, it"
+	next "hurts itself out of"
+	next "clumsiness, too.@"
+
+SECTION "GabitePokedexEntry", ROMX
+GabitePokedexEntry::
+	db "Cave@"
+	db   "It habitually digs"
+	next "up and hoards gems"
+	next "in its nest."
+	page "Its loot is"
+	next "constantly targeted"
+	next "by thieves.@"
+
+SECTION "GarchompPokedexEntry", ROMX
+GarchompPokedexEntry::
+	db "Mach@"
+	db   "Its body is covered"
+	next "in fine scales that"
+	next "reduce wind resis-"
+	page "tance, enabling it"
+	next "to fly at high"
+	next "speeds.@"
+
+SECTION "RioluPokedexEntry", ROMX
+RioluPokedexEntry::
+	db "Emanation@"
+	db   "It can discern the"
+	next "physical and emo-"
+	next "tional states of"
+	page "living things from"
+	next "the shape of their"
+	next "aura waves.@"
+
+SECTION "LucarioPokedexEntry", ROMX
+LucarioPokedexEntry::
+	db "Aura@"
+	db   "Not only does it"
+	next "perceive auras,"
+	next "it also has the"
+	page "power to control"
+	next "them and employ"
+	next "them in battle.@"
+
+SECTION "GyaradosRedPokedexEntry", ROMX
+GyaradosRedPokedexEntry::
+	db "Atrocious@"
+	db   "Due to how rapidly"
+	next "it was forced to"
+	next "undergo evolution,"
+	page "this Gyarados re-"
+	next "tained its red"
+	next "Magikarp scales.@"
+
+SECTION "MewtwoArmoredPokedexEntry", ROMX
+MewtwoArmoredPokedexEntry::
+	db "Genetic@"
+	db   "With its defenses"
+	next "bolstered and its"
+	next "psychic attacks"
+	page "amplified by its"
+	next "armor, Mewtwo's pow-"
+	next "er is unstoppable.@"
+
+SECTION "PichuOlderPokedexEntry", ROMX
+PichuOlderPokedexEntry::
+	db "Tiny Mouse@"
+	db   "Its odd coloration"
+	next "seems to be a res-"
+	next "ult of time travel."
+	page "It cannot evolve,"
+	next "but it is tougher"
+	next "than other Pichu.@"
+
+SECTION "PichuSpikyPokedexEntry", ROMX
+PichuSpikyPokedexEntry::
+	db "Tiny Mouse@"
+	db   "Excessive time tra-"
+	next "vels have resulted"
+	next "in this Pichu being"
+	page "unable to evolve."
+	next "However, that also"
+	next "made it stronger.@"
+
+SECTION "RattataAlolanPokedexEntry", ROMX
+RattataAlolanPokedexEntry::
+	db "Mouse@"
+	db   "It has no interest"
+	next "in anything that's"
+	next "not fresh. If you"
+	page "take it shopping"
+	next "with you, it'll help"
+	next "pick ingredients.@"
+
+SECTION "RaticateAlolanPokedexEntry", ROMX
+RaticateAlolanPokedexEntry::
+	db "Mouse@"
+	db   "It makes its Rat-"
+	next "tata underlings"
+	next "gather its food,"
+	page "dining only on the"
+	next "most nutritious"
+	next "and delicious fare.@"
+
+SECTION "RaichuAlolanPokedexEntry", ROMX
+RaichuAlolanPokedexEntry::
+	db "Mouse@"
+	db   "When you rub its"
+	next "cheeks, a sweet"
+	next "fragrance comes"
+	page "wafting out. How-"
+	next "ever, you'll also"
+	next "get a light shock!@"
+
+SECTION "SandshrewAlolanPokedexEntry", ROMX
+SandshrewAlolanPokedexEntry::
+	db "Mouse@"
+	db   "It lives on snowy"
+	next "mountains. Its"
+	next "steel shell is"
+	page "so hard, it can't"
+	next "roll its body up"
+	next "into a ball.@"
+
+SECTION "SandslashAlolanPokedexEntry", ROMX
+SandslashAlolanPokedexEntry::
+	db "Mouse@"
+	db   "Many people climb"
+	next "snowy mountains,"
+	next "hoping to see the"
+	page "icy spikes of this"
+	next "#mon glisten in"
+	next "the light of dawn.@"
+
+SECTION "VulpixAlolanPokedexEntry", ROMX
+VulpixAlolanPokedexEntry::
+	db "Fox@"
+	db   "If you observe its"
+	next "curly hairs thr-"
+	next "ough a microscope,"
+	page "you'll see small"
+	next "ice particles"
+	next "springing up.@"
+
+SECTION "NinetalesAlolanPokedexEntry", ROMX
+NinetalesAlolanPokedexEntry::
+	db "Fox@"
+	db   "Said to appear to"
+	next "virtuous people who"
+	next "got lost on snowy"
+	page "mountains to guide"
+	next "them back to the"
+	next "mountain's base.@"
+
+SECTION "DiglettAlolanPokedexEntry", ROMX
+DiglettAlolanPokedexEntry::
+	db "Mole@"
+	db   "The metal-rich"
+	next "geology of this"
+	next "#mon's habitat"
+	page "caused it to de-"
+	next "velop steel whis-"
+	next "kers on its head.@"
+
+SECTION "DugtrioAlolanPokedexEntry", ROMX
+DugtrioAlolanPokedexEntry::
+	db "Mole@"
+	db   "Its metallic whis-"
+	next "kers are heavy, so"
+	next "it's not very fast,"
+	page "but it has the"
+	next "power to dig"
+	next "through bedrock.@"
+
+SECTION "MeowthAlolanPokedexEntry", ROMX
+MeowthAlolanPokedexEntry::
+	db "Scratch Cat@"
+	db   "Highly intelligent"
+	next "and prideful, it's"
+	next "famously difficult"
+	page "to handle. That's"
+	next "also a reason for"
+	next "its popularity.@"
+
+SECTION "GrimerAlolanPokedexEntry", ROMX
+GrimerAlolanPokedexEntry::
+	db "Sludge@"
+	db   "A Grimer which had"
+	next "been brought in to"
+	next "solve a problem"
+	page "with garbage"
+	next "developed into"
+	next "this form.@"
+
+SECTION "MukAlolanPokedexEntry", ROMX
+MukAlolanPokedexEntry::
+	db "Sludge@"
+	db   "Muk's coloration"
+	next "becomes increas-"
+	next "ingly vivid the"
+	page "more it feasts on"
+	next "its favorite"
+	next "dish--trash.@"
+
+SECTION "ExeggutorAlolanPokedexEntry", ROMX
+ExeggutorAlolanPokedexEntry::
+	db "Coconut@"
+	db   "It swings its long"
+	next "neck like a whip"
+	next "and smacks its"
+	page "opponents. This"
+	next "makes Exeggutor"
+	next "itself dizzy, too.@"
+
+SECTION "MarowakAlolanPokedexEntry", ROMX
+MarowakAlolanPokedexEntry::
+	db "Bone Keeper@"
+	db   "It sets the bone"
+	next "it holds on fire"
+	next "and dances through"
+	page "through the night"
+	next "as a way to mourn"
+	next "its fallen allies.@"
+
+SECTION "MeowthGalarianPokedexEntry", ROMX
+MeowthGalarianPokedexEntry::
+	db "Scratch Cat@"
+	db   "These daring #-"
+	next "mon have coins on"
+	next "their foreheads."
+	page "Harder coins gar-"
+	next "ner more respect"
+	next "among Meowth.@"
+
+SECTION "PersianAlolanPokedexEntry", ROMX
+PersianAlolanPokedexEntry::
+	db "Classy Cat@"
+	db   "It has the classi-"
+	next "est coat. The"
+	next "rippling of its"
+	page "fur in the heat of"
+	next "battle has a bea-"
+	next "uty all its own.@"
+
+SECTION "GeodudeAlolanPokedexEntry", ROMX
+GeodudeAlolanPokedexEntry::
+	db "Rock@"
+	db   "Its body is a mag-"
+	next "netic stone. Iron"
+	next "sand attaches to"
+	page "the portions of"
+	next "its body that are"
+	next "the most magnetic.@"
+
+SECTION "GravelerAlolanPokedexEntry", ROMX
+GravelerAlolanPokedexEntry::
+	db "Rock@"
+	db   "Its entire body is"
+	next "tinged with elec-"
+	next "tricity due to the"
+	page "stones it likes to"
+	next "eat. It's very"
+	next "quick-tempered.@"
+
+SECTION "GolemAlolanPokedexEntry", ROMX
+GolemAlolanPokedexEntry::
+	db "Megaton@"
+	db   "It fires rocks"
+	next "charged with elec-"
+	next "tricity. Just"
+	page "grazing an oppo-"
+	next "nent causes numb-"
+	next "ness and fainting.@"
+
+SECTION "PonytaGalarianPokedexEntry", ROMX
+PonytaGalarianPokedexEntry::
+	db "Unique Horn@"
+	db   "It will look into"
+	next "your eyes and read"
+	next "the contents of"
+	page "your heart. If it"
+	next "finds evil there,"
+	next "it hides away.@"
+
+SECTION "RapidashGalarianPokedexEntry", ROMX
+RapidashGalarianPokedexEntry::
+	db "Unique Horn@"
+	db   "A psychic attack"
+	next "unleashed from"
+	next "Rapidash's horn can"
+	page "punch a hole right"
+	next "through a thick"
+	next "metal sheet.@"
+
+SECTION "SlowpokeGalarianPokedexEntry", ROMX
+SlowpokeGalarianPokedexEntry::
+	db "Dopey@"
+	db   "Although normally"
+	next "zoned out, its ex-"
+	next "pression abruptly"
+	page "sharpens on occa-"
+	next "sion. This may be"
+	next "due to its diet.@"
+
+SECTION "SlowbroGalarianPokedexEntry", ROMX
+SlowbroGalarianPokedexEntry::
+if DEF(FAITHFUL)
+	db "Hermit Crab@"
+else
+	db "Squatter@"
+endc
+	db   "A Shellder bite"
+	next "set off a chemical"
+	next "reaction with"
+	page "Slowbro's body,"
+	next "making Slowbro a"
+	next "Poison-type.@"
+
+SECTION "FarfetchDGalarianPokedexEntry", ROMX
+FarfetchDGalarianPokedexEntry::
+	db "Wild Duck@"
+	db   "These unique Far-"
+	next "fetch'd are brave"
+	next "warriors, and they"
+	page "wield thick, tough"
+	next "leeks in battle.@"
+
+SECTION "WeezingGalarianPokedexEntry", ROMX
+WeezingGalarianPokedexEntry::
+	db "Poison Gas@"
+	db   "It consumes par-"
+	next "ticles that con-"
+	next "taminate the air."
+	page "Instead of leaving"
+	next "droppings, it"
+	next "expels clean air.@"
+
+SECTION "MrMimeGalarianPokedexEntry", ROMX
+MrMimeGalarianPokedexEntry::
+	db "Dancing@"
+	db   "It can radiate"
+	next "chilliness from"
+	next "the bottoms of its"
+	page "feet. It will tap"
+	next "dance all day on"
+	next "a frozen floor.@"
+
+SECTION "ArticunoGalarianPokedexEntry", ROMX
+ArticunoGalarianPokedexEntry::
+	db "Cruel@"
+	db   "Its feather-like"
+	next "blades are compos-"
+	next "ed of psychic"
+	page "energy and can cut"
+	next "through metal as"
+	next "if it is paper.@"
+
+SECTION "ZapdosGalarianPokedexEntry", ROMX
+ZapdosGalarianPokedexEntry::
+	db "Strong Legs@"
+	db   "When its feathers"
+	next "rub together,"
+	next "they produce a"
+	page "crackling sound"
+	next "like the zapping"
+	next "of electricity.@"
+
+SECTION "MoltresGalarianPokedexEntry", ROMX
+MoltresGalarianPokedexEntry::
+	db "Malevolent@"
+	db   "This #mon's"
+	next "sinister, flame-"
+	next "like aura will"
+	page "consume the spirit"
+	next "of any creature"
+	next "it hits.@"
+
+SECTION "SlowkingGalarianPokedexEntry", ROMX
+SlowkingGalarianPokedexEntry::
+	db "Hexpert@"
+	db   "A combination of"
+	next "toxins and the"
+	next "shock of evolving"
+	page "has caused Shell-"
+	next "der to take con-"
+	next "trol of Slowking.@"
+
+SECTION "CorsolaGalarianPokedexEntry", ROMX
+CorsolaGalarianPokedexEntry::
+	db "Coral@"
+	db   "Sudden climate"
+	next "change wiped out"
+	next "this #mon."
+	page "It absorbs others'"
+	next "life-force through"
+	next "its branches.@"
+
+SECTION "GrowlitheHisuianPokedexEntry", ROMX
+GrowlitheHisuianPokedexEntry::
+	db "Scout@"
+	db   "They patrol their"
+	next "territory in"
+	next "pairs. Their fur"
+	page "has igneous rock"
+	next "components from"
+	next "volcanic activity.@"
+
+SECTION "ArcanineHisuianPokedexEntry", ROMX
+ArcanineHisuianPokedexEntry::
+	db "Legendary@"
+	db   "Despite its bulk,"
+	next "it deftly feints"
+	next "every which way,"
+	page "leading opponents"
+	next "on a chase as it"
+	next "dances past them.@"
+
+SECTION "VoltorbHisuianPokedexEntry", ROMX
+VoltorbHisuianPokedexEntry::
+	db "Sphere@"
+	db   "When excited, it"
+	next "discharges the"
+	next "electric current"
+	page "stored in its"
+	next "belly, then lets"
+	next "out a laugh.@"
+
+SECTION "ElectrodeHisuianPokedexEntry", ROMX
+ElectrodeHisuianPokedexEntry::
+	db "Sphere@"
+	db   "The tissue on the"
+	next "surface of its"
+	next "body is curious-"
+	page "ly similar in"
+	next "composition to an"
+	next "Apricorn.@"
+
+SECTION "TyphlosionHisuianPokedexEntry", ROMX
+TyphlosionHisuianPokedexEntry::
+	db "Ghost Flame@"
+	db   "Said to purify"
+	next "lost, forsaken"
+	next "souls with its"
+	page "flames and guide"
+	next "them to the"
+	next "afterlife.@"
+
+SECTION "QwilfishHisuianPokedexEntry", ROMX
+QwilfishHisuianPokedexEntry::
+	db "Balloon@"
+	db   "Fishers detest it"
+	next "because it sprays"
+	next "poison from its"
+	page "spines, getting it"
+	next "everywhere.@"
+
+SECTION "SneaselHisuianPokedexEntry", ROMX
+SneaselHisuianPokedexEntry::
+	db "Sharp Claw@"
+	db   "Its sturdy claws"
+	next "are ideal for tra-"
+	next "versing cliffs."
+	page "These claws drip"
+	next "venom that infil-"
+	next "trates its prey.@"
+
+SECTION "WooperPaldeanPokedexEntry", ROMX
+WooperPaldeanPokedexEntry::
+	db "Poison Fish@"
+	db   "They line up in"
+	next "groups of three or"
+	next "four and help each"
+	page "other as they walk"
+	next "across the danger-"
+	next "ous wetlands.@"
+
+SECTION "TaurosPaldeanPokedexEntry", ROMX
+TaurosPaldeanPokedexEntry::
+	db "Wild Bull@"
+	db   "The “Combat Breed”"
+	next "fights in close"
+	next "quarters. It uses"
+	page "its short horns"
+	next "to strike the"
+	next "foe's weak spots.@"
+
+SECTION "TaurosPaldeanFirePokedexEntry", ROMX
+TaurosPaldeanFirePokedexEntry::
+	db "Wild Bull@"
+	db   "The “Blaze Breed's”"
+	next "horns can reach"
+	next "over 1800 degrees."
+	page "Those gored by"
+	next "them will suffer"
+	next "wounds and burns.@"
+
+SECTION "TaurosPaldeanWaterPokedexEntry", ROMX
+TaurosPaldeanWaterPokedexEntry::
+	db "Wild Bull@"
+	db   "The “Aqua Breed”"
+	next "swims by jetting"
+	next "water from its"
+	page "horns. Its high"
+	next "body fat allows it"
+	next "to float easily.@"
+
+SECTION "UrsalunaBloodmoonPokedexEntry", ROMX
+UrsalunaBloodmoonPokedexEntry::
+	db "Peat@"
+	db   "It can see in the"
+	next "dark with its left"
+	next "eye, and protects"
+	page "itself with mud"
+	next "that is as hard as"
+	next "iron.@"
+
