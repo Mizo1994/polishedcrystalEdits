@@ -60,6 +60,7 @@ RattataPlainEggSpeciesMoves:
 	dp RATTATA, PLAIN_FORM
 	db FURY_STRIKES
 	db REVERSAL
+	db HORN_ATTACK ;SNARL
 	db SCREECH
 	db BITE
 	db COUNTER
@@ -70,6 +71,7 @@ RattataAlolanEggSpeciesMoves:
 	db FURY_STRIKES
 	db REVERSAL
 	db SCREECH
+	db HORN_ATTACK ;SNARL
 	db BITE
 	db COUNTER
 	db $ff
@@ -87,6 +89,7 @@ EkansEggSpeciesMoves:
 	dp EKANS, NO_FORM
 	db CRUNCH
 	db DISABLE
+	db HORN_ATTACK ;SNARL
 	db PURSUIT
 	db SCARY_FACE
 	db $ff
@@ -138,6 +141,7 @@ VulpixPlainEggSpeciesMoves:
 	db DISABLE
 	db FLARE_BLITZ
 	db HYPNOSIS
+	db HORN_ATTACK ;SNARL
 	db FEINT_ATTACK
 	db EXTRASENSORY
 	db CHARM
@@ -223,6 +227,7 @@ MeowthPlainEggSpeciesMoves:
 	db CHARM
 	db HYPNOSIS
 	db AMNESIA
+	db HORN_ATTACK ;SNARL
 	db LEER
 	db NIGHT_SLASH
 	db $ff
@@ -232,6 +237,7 @@ MeowthAlolanEggSpeciesMoves:
 	db CHARM
 	db HYPNOSIS
 	db AMNESIA
+	db HORN_ATTACK ;SNARL
 	db LEER
 	db NIGHT_SLASH
 	db $ff
@@ -241,6 +247,7 @@ MeowthGalarianEggSpeciesMoves:
 	db CHARM
 	db HYPNOSIS
 	db AMNESIA
+	db HORN_ATTACK ;SNARL
 	db LEER
 	db NIGHT_SLASH
 	db $ff
@@ -277,6 +284,7 @@ GrowlithePlainEggSpeciesMoves:
 	db FIRE_PUNCH
 	db DOUBLE_KICK
 	db FIRE_SPIN
+	db HORN_ATTACK ;SNARL
 	db HEALINGLIGHT
 	db THRASH
 	db CRUNCH
@@ -293,6 +301,7 @@ GrowlitheHisuianEggSpeciesMoves:
 	db HEALINGLIGHT
 	db THRASH
 	db CRUNCH
+	db HORN_ATTACK ;SNARL
 	db FLARE_BLITZ
 	db BODY_SLAM
 	db SAFEGUARD
@@ -720,6 +729,7 @@ TotodileEggSpeciesMoves:
 	db DRAGON_DANCE
 	db METAL_CLAW
 	db CRUNCH
+	db HORN_ATTACK ;SNARL
 	db THRASH
 	db HYDRO_PUMP
 	db ANCIENTPOWER
@@ -952,6 +962,7 @@ SnubbullEggSpeciesMoves:
 	db FEINT_ATTACK
 	db LEER
 	db METRONOME
+	db HORN_ATTACK ;SNARL
 	db REFLECT
 	db CRUNCH
 	db HEAL_BELL
@@ -994,6 +1005,7 @@ SneaselEggSpeciesMoves:
 	db BITE
 	db FORESIGHT
 	db PURSUIT
+	db HORN_ATTACK ;SNARL
 	db COUNTER
 	db REFLECT
 	db ICICLE_CRASH
@@ -1002,6 +1014,12 @@ SneaselEggSpeciesMoves:
 
 SneaselHisuianEggSpeciesMoves:
 	dp SNEASEL, HISUIAN_FORM
+	db HORN_ATTACK ;SNARL
+	db FURY_STRIKES
+	db COUNTER
+	db FEINT_ATTACK
+	db NIGHT_SLASH
+	db REFLECT
 	db $ff
 
 TeddiursaEggSpeciesMoves:
@@ -1102,6 +1120,7 @@ HoundourEggSpeciesMoves:
 	db DESTINY_BOND
 	db FIRE_SPIN
 	db PURSUIT
+	db HORN_ATTACK ;SNARL
 	db RAGE
 	db REVERSAL
 	db COUNTER
@@ -1176,6 +1195,7 @@ LarvitarEggSpeciesMoves:
 	db FOCUS_ENERGY
 	db PURSUIT
 	db STOMP
+	db HORN_ATTACK ;SNARL
 	db OUTRAGE
 	db ANCIENTPOWER
 	db IRON_HEAD

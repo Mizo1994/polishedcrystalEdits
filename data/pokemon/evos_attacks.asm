@@ -432,6 +432,7 @@ endc
 	learnset 16, HYPER_FANG
 	learnset 19, SUCKER_PUNCH
 	learnset 22, CRUNCH
+	learnset 22, HORN_ATTACK ; SNARL
 	learnset 25, SWORDS_DANCE ; Assurance → similar move
 	learnset 28, SUPER_FANG
 	learnset 31, DOUBLE_EDGE
@@ -472,6 +473,7 @@ endc
 	learnset 19, SUCKER_PUNCH
 	learnset 22, CRUNCH
 	learnset 22, SWORDS_DANCE
+	learnset 25, HORN_ATTACK ; SNARL
 	learnset 28, KNOCK_OFF ; Assurance → similar move
 	learnset 31, SUPER_FANG
 	learnset 34, DOUBLE_EDGE
@@ -730,7 +732,7 @@ endc
 	learnset 9, DOUBLE_KICK
 	learnset 13, POISON_STING
 	learnset 19, FURY_STRIKES ; Fury Attack → similar move
-	learnset 21, HORN_ATTACK
+	learnset 21, HEADBUTT
 	learnset 25, SWEET_KISS ; Helping Hand → event move
 	learnset 31, TOXIC_SPIKES
 	learnset 33, HEALINGLIGHT ; Flatter → event move (Morning Sun)
@@ -747,7 +749,7 @@ endc
 	learnset 9, DOUBLE_KICK
 	learnset 13, POISON_STING
 	learnset 20, FURY_STRIKES ; Fury Attack → similar move
-	learnset 23, HORN_ATTACK
+	learnset 23, HEADBUTT
 	learnset 28, SWEET_KISS ; Helping Hand → event move
 	learnset 35, TOXIC_SPIKES
 	learnset 38, HEALINGLIGHT ; Flatter → event move (Morning Sun)
@@ -1200,6 +1202,7 @@ endc
 	learnset 9, ASTONISH ; Fake Out → new move
 	learnset 14, FURY_STRIKES ; Fury Swipes → similar move
 	learnset 17, SCREECH
+	learnset 20, HORN_ATTACK ; SNARL
 	learnset 22, FEINT_ATTACK
 	learnset 25, PURSUIT ; Taunt → egg move
 	learnset 30, PAY_DAY
@@ -1258,6 +1261,7 @@ endc
 	learnset 9, ASTONISH ; Fake Out → new move
 	learnset 14, FURY_STRIKES ; Fury Swipes → similar move
 	learnset 17, SCREECH
+	learnset 20, HORN_ATTACK ; SNARL
 	learnset 22, FEINT_ATTACK
 	learnset 25, PURSUIT ; Taunt → egg move
 	learnset 32, POWER_GEM
@@ -2760,7 +2764,7 @@ endc
 	learnset 1, TACKLE
 	learnset 1, MUD_SLAP ; Sand-Attack → similar move
 	learnset 1, LEER ; Tail Whip → similar move
-	learnset 3, HORN_ATTACK
+	learnset 3, HEADBUTT
 	learnset 6, FURY_STRIKES ; Fury Attack → similar move
 	learnset 9, SCARY_FACE
 	learnset 13, MAGNITUDE ; Smack Down → egg move
@@ -2782,7 +2786,7 @@ endc
 	learnset 1, TACKLE
 	learnset 1, MUD_SLAP ; Sand-Attack → similar move
 	learnset 1, LEER ; Tail Whip → similar move
-	learnset 3, HORN_ATTACK
+	learnset 3, HEADBUTT
 	learnset 6, FURY_STRIKES ; Fury Attack → similar move
 	learnset 9, SCARY_FACE
 	learnset 13, MAGNITUDE ; Smack Down → egg move
@@ -2904,7 +2908,7 @@ endc
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 1, WATER_GUN ; Water Sport → RBY TM move
 	learnset 5, SUPERSONIC
-	learnset 8, HORN_ATTACK
+	learnset 8, HEADBUTT
 	learnset 13, REVERSAL ; Flail → similar move
 	learnset 16, WATER_PULSE
 	learnset 21, HAZE ; Aqua Ring → egg move
@@ -2923,7 +2927,7 @@ endc
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 1, WATER_GUN ; Water Sport → RBY TM move
 	learnset 5, SUPERSONIC
-	learnset 8, HORN_ATTACK
+	learnset 8, HEADBUTT
 	learnset 13, REVERSAL ; Flail → similar move
 	learnset 16, WATER_PULSE
 	learnset 21, HAZE ; Aqua Ring → egg move
@@ -3095,7 +3099,7 @@ endc
 	learnset 1, TACKLE
 	learnset 3, LEER ; Tail Whip → similar move
 	learnset 5, RAGE
-	learnset 8, HORN_ATTACK
+	learnset 8, HEADBUTT
 	learnset 11, SCARY_FACE
 	learnset 15, PURSUIT
 	learnset 19, REST
@@ -3649,7 +3653,7 @@ endc
 
 	evos_attacks Chikorita
 	evo_data EVOLVE_LEVEL, 16, BAYLEEF
-	learnset 1, HORN_ATTACK
+	learnset 1, TACKLE
 	learnset 1, GROWL
 	learnset 6, RAZOR_LEAF
 	learnset 9, POISONPOWDER
@@ -4596,7 +4600,7 @@ endc
 	learnset 37, SUCKER_PUNCH ; Mean Look → tutor move
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
 	learnset 45, MEAN_LOOK ; Guard Swap → Mean Look
-	learnset 49, KNOCK_OFF
+	learnset 49, HORN_ATTACK
 
 	evos_attacks Murkrow
 	evo_data EVOLVE_ITEM, DUSK_STONE, HONCHKROW
@@ -4607,6 +4611,7 @@ endc
 	learnset 15, WING_ATTACK
 	learnset 21, NIGHT_SHADE
 	learnset 25, THIEF ; Assurance → TM move
+	learnset 28, HORN_ATTACK ; SNARL
 	learnset 31, SWAGGER ; Taunt → TM move
 	learnset 35, FEINT_ATTACK
 	learnset 41, MEAN_LOOK
@@ -4968,7 +4973,7 @@ endc
 	learnset 1, NIGHT_SLASH
 	learnset 1, TACKLE
 	learnset 1, LEER
-	learnset 1, HORN_ATTACK
+	learnset 1, HEADBUTT
 	learnset 1, ENDURE
 	learnset 7, BUG_BITE ; Feint → HGSS tutor move
 	learnset 10, FURY_STRIKES ; Aerial Ace → Fury Strikes
@@ -5293,7 +5298,8 @@ endc
 	learnset 8, SMOKESCREEN ; Smog → new move
 	learnset 11, BITE ; moved from level 16
 	learnset 15, ROAR
-	learnset 20, FORESIGHT ; Odor Sleuth → similar move
+	learnset 17, FORESIGHT ; Odor Sleuth → similar move
+	learnset 22, HORN_ATTACK ; SNARL
 	learnset 25, SUPER_FANG ; Beat Up → HGSS tutor move
 	learnset 28, FIRE_SPIN ; Fire Fang → egg move
 	learnset 28, FIRE_PUNCH ; Fire Fang
@@ -5312,7 +5318,8 @@ endc
 	learnset 8, SMOKESCREEN ; Smog → new move
 	learnset 11, BITE ; moved from level 16
 	learnset 15, ROAR
-	learnset 20, FORESIGHT ; Odor Sleuth → similar move
+	learnset 17, FORESIGHT ; Odor Sleuth → similar move
+	learnset 22, HORN_ATTACK ; SNARL
 	learnset 26, SUPER_FANG ; Beat Up → HGSS tutor move
 	learnset 29, FIRE_PUNCH ; Fire Fang
 	learnset 30, FIRE_SPIN ; Fire Fang → egg move
@@ -5362,7 +5369,7 @@ endc
 	evos_attacks Donphan
 	learnset 1, FURY_STRIKES ; evolution move
 	learnset 1, GUNK_SHOT ; HGSS tutor move
-	learnset 1, HORN_ATTACK
+	learnset 1, HEADBUTT
 	learnset 1, GROWL
 	learnset 1, DEFENSE_CURL
 	learnset 1, BULLDOZE
@@ -5797,6 +5804,7 @@ evos_attacks Smeargle
 	learnset 1, HAZE
 	learnset 1, WING_ATTACK
 	learnset 25, SWAGGER
+	learnset 30, HORN_ATTACK ; SNARL
 	learnset 35, NASTY_PLOT
 	learnset 45, NIGHT_SLASH ; Foul Play → Night Slash
 	learnset 55, PERISH_SONG ; Night Slash → egg move
@@ -5959,7 +5967,7 @@ evos_attacks Smeargle
 	learnset 1, TACKLE
 	learnset 1, MUD_SLAP ; Sand-Attack → similar move
 	learnset 1, LEER ; Tail Whip → similar move
-	learnset 3, HORN_ATTACK
+	learnset 3, HEADBUTT
 	learnset 6, FURY_STRIKES ; Fury Attack → similar move
 	learnset 9, SCARY_FACE
 	learnset 13, MAGNITUDE ; Smack Down → egg move
