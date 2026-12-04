@@ -293,8 +293,8 @@ FootprintPointers::
 	fardw ClodsireFootprint
 	fardw AnnihilapeFootprint
 	dw TorkoalFootprint
-	dw FeebasFootprint
-	dw MiloticFootprint
+	dw MagikarpFootprint
+	dw GyaradosFootprint
 	dw BeldumFootprint
 	dw MetangFootprint
 	dw MetagrossFootprint
