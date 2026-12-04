@@ -1816,3 +1816,58 @@ SECTION "UrsalunaBloodmoon Mini Icon", ROMX
 UrsalunaBloodmoonMini::     INCBIN "gfx/minis/ursaluna_bloodmoon.2bpp.lzp"
 UrsalunaBloodmoonMiniMask:: INCBIN "gfx/minis/ursaluna_bloodmoon_mask.1bpp.lzp"
 UrsalunaBloodmoonIcon::     INCBIN "gfx/icons/ursaluna_bloodmoon.2bpp.lzp"
+
+SECTION "Torkoal Mini Icon", ROMX
+TorkoalMini::     INCBIN "gfx/minis/torkoal.2bpp.lzp"
+TorkoalMiniMask:: INCBIN "gfx/minis/torkoal_mask.1bpp.lzp"
+TorkoalIcon::     INCBIN "gfx/icons/torkoal.2bpp.lzp"
+
+SECTION "Feebas Mini Icon", ROMX
+FeebasMini::     INCBIN "gfx/minis/feebas.2bpp.lzp"
+FeebasMiniMask:: INCBIN "gfx/minis/feebas_mask.1bpp.lzp"
+FeebasIcon::     INCBIN "gfx/icons/feebas.2bpp.lzp"
+
+SECTION "Milotic Mini Icon", ROMX
+MiloticMini::     INCBIN "gfx/minis/milotic.2bpp.lzp"
+MiloticMiniMask:: INCBIN "gfx/minis/milotic_mask.1bpp.lzp"
+MiloticIcon::     INCBIN "gfx/icons/milotic.2bpp.lzp"
+
+SECTION "Beldum Mini Icon", ROMX
+BeldumMini::     INCBIN "gfx/minis/beldum.2bpp.lzp"
+BeldumMiniMask:: INCBIN "gfx/minis/beldum_mask.1bpp.lzp"
+BeldumIcon::     INCBIN "gfx/icons/beldum.2bpp.lzp"
+
+SECTION "Metang Mini Icon", ROMX
+MetangMini::     INCBIN "gfx/minis/metang.2bpp.lzp"
+MetangMiniMask:: INCBIN "gfx/minis/metang_mask.1bpp.lzp"
+MetangIcon::     INCBIN "gfx/icons/metang.2bpp.lzp"
+
+SECTION "Metagross Mini Icon", ROMX
+MetagrossMini::     INCBIN "gfx/minis/metagross.2bpp.lzp"
+MetagrossMiniMask:: INCBIN "gfx/minis/metagross_mask.1bpp.lzp"
+MetagrossIcon::     INCBIN "gfx/icons/metagross.2bpp.lzp"
+
+SECTION "Gible Mini Icon", ROMX
+GibleMini::     INCBIN "gfx/minis/gible.2bpp.lzp"
+GibleMiniMask:: INCBIN "gfx/minis/gible_mask.1bpp.lzp"
+GibleIcon::     INCBIN "gfx/icons/gible.2bpp.lzp"
+
+SECTION "Gabite Mini Icon", ROMX
+GabiteMini::     INCBIN "gfx/minis/gabite.2bpp.lzp"
+GabiteMiniMask:: INCBIN "gfx/minis/gabite_mask.1bpp.lzp"
+GabiteIcon::     INCBIN "gfx/icons/gabite.2bpp.lzp"
+
+SECTION "Garchomp Mini Icon", ROMX
+GarchompMini::     INCBIN "gfx/minis/garchomp.2bpp.lzp"
+GarchompMiniMask:: INCBIN "gfx/minis/garchomp_mask.1bpp.lzp"
+GarchompIcon::     INCBIN "gfx/icons/garchomp.2bpp.lzp"
+
+SECTION "Riolu Mini Icon", ROMX
+RioluMini::     INCBIN "gfx/minis/riolu.2bpp.lzp"
+RioluMiniMask:: INCBIN "gfx/minis/riolu_mask.1bpp.lzp"
+RioluIcon::     INCBIN "gfx/icons/riolu.2bpp.lzp"
+
+SECTION "Lucario Mini Icon", ROMX
+LucarioMini::     INCBIN "gfx/minis/lucario.2bpp.lzp"
+LucarioMiniMask:: INCBIN "gfx/minis/lucario_mask.1bpp.lzp"
+LucarioIcon::     INCBIN "gfx/icons/lucario.2bpp.lzp"

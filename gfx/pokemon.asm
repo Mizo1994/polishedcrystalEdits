@@ -1951,3 +1951,58 @@ SECTION "TaurosPaldeanWater Pics", ROMX
 TaurosPaldeanWaterFrontpic: INCBIN "gfx/pokemon/tauros_paldean_water/front.animated.2bpp.lzp"
 TaurosPaldeanWaterBackpic:  INCBIN "gfx/pokemon/tauros_paldean_water/back.2bpp.lzp"
 TaurosPaldeanWaterFrames:   INCLUDE "gfx/pokemon/tauros_paldean_water/frames.asm"
+
+SECTION "Torkoal Pics", ROMX
+TorkoalFrontpic: INCBIN "gfx/pokemon/torkoal/front.animated.2bpp.lzp"
+TorkoalBackpic:  INCBIN "gfx/pokemon/torkoal/back.2bpp.lzp"
+TorkoalFrames:   INCLUDE "gfx/pokemon/torkoal/frames.asm"
+
+SECTION "Feebas Pics", ROMX
+FeebasFrontpic: INCBIN "gfx/pokemon/feebas/front.animated.2bpp.lzp"
+FeebasBackpic:  INCBIN "gfx/pokemon/feebas/back.2bpp.lzp"
+FeebasFrames:   INCLUDE "gfx/pokemon/feebas/frames.asm"
+
+SECTION "Milotic Pics", ROMX
+MiloticFrontpic: INCBIN "gfx/pokemon/milotic/front.animated.2bpp.lzp"
+MiloticBackpic:  INCBIN "gfx/pokemon/milotic/back.2bpp.lzp"
+MiloticFrames:   INCLUDE "gfx/pokemon/milotic/frames.asm"
+
+SECTION "Beldum Pics", ROMX
+BeldumFrontpic: INCBIN "gfx/pokemon/beldum/front.animated.2bpp.lzp"
+BeldumBackpic:  INCBIN "gfx/pokemon/beldum/back.2bpp.lzp"
+BeldumFrames:   INCLUDE "gfx/pokemon/beldum/frames.asm"
+
+SECTION "Metang Pics", ROMX
+MetangFrontpic: INCBIN "gfx/pokemon/metang/front.animated.2bpp.lzp"
+MetangBackpic:  INCBIN "gfx/pokemon/metang/back.2bpp.lzp"
+MetangFrames:   INCLUDE "gfx/pokemon/metang/frames.asm"
+
+SECTION "Metagross Pics", ROMX
+MetagrossFrontpic: INCBIN "gfx/pokemon/metagross/front.animated.2bpp.lzp"
+MetagrossBackpic:  INCBIN "gfx/pokemon/metagross/back.2bpp.lzp"
+MetagrossFrames:   INCLUDE "gfx/pokemon/metagross/frames.asm"
+
+SECTION "Gible Pics", ROMX
+GibleFrontpic: INCBIN "gfx/pokemon/gible/front.animated.2bpp.lzp"
+GibleBackpic:  INCBIN "gfx/pokemon/gible/back.2bpp.lzp"
+GibleFrames:   INCLUDE "gfx/pokemon/gible/frames.asm"
+
+SECTION "Gabite Pics", ROMX
+GabiteFrontpic: INCBIN "gfx/pokemon/gabite/front.animated.2bpp.lzp"
+GabiteBackpic:  INCBIN "gfx/pokemon/gabite/back.2bpp.lzp"
+GabiteFrames:   INCLUDE "gfx/pokemon/gabite/frames.asm"
+
+SECTION "Garchomp Pics", ROMX
+GarchompFrontpic: INCBIN "gfx/pokemon/garchomp/front.animated.2bpp.lzp"
+GarchompBackpic:  INCBIN "gfx/pokemon/garchomp/back.2bpp.lzp"
+GarchompFrames:   INCLUDE "gfx/pokemon/garchomp/frames.asm"
+
+SECTION "Riolu Pics", ROMX
+RioluFrontpic: INCBIN "gfx/pokemon/riolu/front.animated.2bpp.lzp"
+RioluBackpic:  INCBIN "gfx/pokemon/riolu/back.2bpp.lzp"
+RioluFrames:   INCLUDE "gfx/pokemon/riolu/frames.asm"
+
+SECTION "Lucario Pics", ROMX
+LucarioFrontpic: INCBIN "gfx/pokemon/lucario/front.animated.2bpp.lzp"
+LucarioBackpic:  INCBIN "gfx/pokemon/lucario/back.2bpp.lzp"
+LucarioFrames:   INCLUDE "gfx/pokemon/lucario/frames.asm"
