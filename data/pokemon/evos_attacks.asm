@@ -924,9 +924,10 @@ endc
 	learnset 19, HYPNOSIS ; Air Cutter → Wing Attack
 	learnset 23, SWIFT
 	learnset 25, SUPER_FANG ; Poison Fang → HGSS tutor move
-	learnset 29, MEAN_LOOK
+	learnset 27, MEAN_LOOK
+	learnset 30, HYPER_FANG
 	learnset 31, LEECH_LIFE
-	learnset 33, HYPER_FANG
+	learnset 33, POISON_JAB
 	learnset 35, HAZE
 	learnset 37, VENOSHOCK
 	learnset 41, AIR_SLASH
@@ -949,9 +950,10 @@ endc
 	learnset 19, HYPNOSIS ; Air Cutter → Wing Attack
 	learnset 23, SWIFT
 	learnset 25, SUPER_FANG ; Poison Fang → HGSS tutor move
-	learnset 29, MEAN_LOOK
-	learnset 33, LEECH_LIFE
-	learnset 36, HYPER_FANG
+	learnset 27, MEAN_LOOK
+	learnset 30, HYPER_FANG
+	learnset 31, LEECH_LIFE
+	learnset 33, POISON_JAB
 	learnset 40, HAZE
 	learnset 46, VENOSHOCK
 	learnset 50, AIR_SLASH
@@ -4054,9 +4056,10 @@ endc
 	learnset 19, HYPNOSIS ; Air Cutter → Wing Attack
 	learnset 23, SWIFT
 	learnset 25, SUPER_FANG ; Poison Fang → HGSS tutor move
-	learnset 29, MEAN_LOOK
-	learnset 33, LEECH_LIFE
-	learnset 36, HYPER_FANG
+	learnset 27, MEAN_LOOK
+	learnset 30, HYPER_FANG
+	learnset 31, LEECH_LIFE
+	learnset 33, POISON_JAB
 	learnset 40, HAZE
 	learnset 46, VENOSHOCK
 	learnset 50, AIR_SLASH
