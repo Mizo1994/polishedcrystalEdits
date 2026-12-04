@@ -3083,7 +3083,8 @@ endc
 	learnset 1, FOCUS_ENERGY
 	learnset 4, WRAP ; Bind → similar move
 	learnset 8, SEISMIC_TOSS
-	learnset 12, DEFENSE_CURL ; Harden → similar move
+	learnset 11, BUG_BITE
+	learnset 13, DEFENSE_CURL ; Harden → similar move
 	learnset 16, RAGE ; Revenge → RBY TM move
 	learnset 20, ROCK_THROW ; Brick Break → event move
 	learnset 26, ROCK_SMASH ; Vital Throw → TM move
