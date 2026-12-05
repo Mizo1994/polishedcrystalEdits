@@ -291,6 +291,17 @@ EggSpeciesMovesPointers::
 	dw GirafarigEggSpeciesMoves         ; Farigiraf
 	dw WooperPaldeanEggSpeciesMoves     ; Clodsire
 	dw MankeyEggSpeciesMoves            ; Annihilape
+	dw TorkoalEggSpeciesMoves           ; Torkoal
+	dw FeebasEggSpeciesMoves            ; Feebas
+	dw FeebasEggSpeciesMoves            ; Milotic
+	dw NoEggSpeciesMoves                ; Beldum
+	dw NoEggSpeciesMoves                ; Metang
+	dw NoEggSpeciesMoves                ; Metagross
+	dw GibleEggSpeciesMoves             ; Gible
+	dw GibleEggSpeciesMoves             ; Gabite
+	dw GibleEggSpeciesMoves             ; Garchomp
+	dw RioluEggSpeciesMoves             ; Riolu
+	dw RioluEggSpeciesMoves             ; Lucario
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

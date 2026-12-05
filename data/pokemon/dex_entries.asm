@@ -2895,6 +2895,116 @@ AnnihilapePokedexEntry::
 	next "ttered by its"
 	next "physical body.@"
 
+SECTION "TorkoalPokedexEntry", ROMX
+TorkoalPokedexEntry::
+	db "Coal@"
+	text "It burns coal"
+	next "inside its shell"
+	next "for energy."
+	page "It blows out a"
+	next "thick smokescreen"
+	next "if endangered.@"
+
+SECTION "FeebasPokedexEntry", ROMX
+FeebasPokedexEntry::
+	db "Fish@"
+	text "It is a shabby and"
+	next "ugly #mon."
+	next "However, it is"
+	page "very hardy and can"
+	next "survive on little"
+	next "water.@"
+
+SECTION "MiloticPokedexEntry", ROMX
+MiloticPokedexEntry::
+	db "Tender@"
+	text "It is the world's"
+	next "most beautiful"
+	next "#mon. There are"
+	page "many works of"
+	next "art featuring"
+	next "Milotic.@"
+
+SECTION "BeldumPokedexEntry", ROMX
+BeldumPokedexEntry::
+	db "Iron Ball@"
+	text "It converses with"
+	next "others by using"
+	next "magnetic pulses."
+	page "In a swarm, they"
+	next "move in perfect"
+	next "unison.@"
+
+SECTION "MetangPokedexEntry", ROMX
+MetangPokedexEntry::
+	db "Iron Claw@"
+	text "It is formed by"
+	next "two Beldum joining"
+	next "together. Its two"
+	page "brains are linked,"
+	next "amplifying its"
+	next "psychic power.@"
+
+SECTION "MetagrossPokedexEntry", ROMX
+MetagrossPokedexEntry::
+	db "Iron Leg@"
+	text "It folds its four"
+	next "legs when flying."
+	next "Its four brains"
+	page "are said to be"
+	next "superior to a"
+	next "supercomputer.@"
+
+SECTION "GiblePokedexEntry", ROMX
+GiblePokedexEntry::
+	db "Land Shark@"
+	text "It attacks using"
+	next "its huge mouth."
+	next "While its attacks"
+	page "are powerful, it"
+	next "hurts itself out of"
+	next "clumsiness, too.@"
+
+SECTION "GabitePokedexEntry", ROMX
+GabitePokedexEntry::
+	db "Cave@"
+	text "It habitually digs"
+	next "up and hoards gems"
+	next "in its nest."
+	page "Its loot is"
+	next "constantly targeted"
+	next "by thieves.@"
+
+SECTION "GarchompPokedexEntry", ROMX
+GarchompPokedexEntry::
+	db "Mach@"
+	text "Its body is covered"
+	next "in fine scales that"
+	next "reduce wind resis-"
+	page "tance, enabling it"
+	next "to fly at high"
+	next "speeds.@"
+
+SECTION "RioluPokedexEntry", ROMX
+RioluPokedexEntry::
+	db "Emanation@"
+	text "It can discern the"
+	next "physical and emo-"
+	next "tional states of"
+	page "living things from"
+	next "the shape of their"
+	next "aura waves.@"
+
+SECTION "LucarioPokedexEntry", ROMX
+LucarioPokedexEntry::
+	db "Aura@"
+	text "Not only does it"
+	next "perceive auras,"
+	next "it also has the"
+	page "power to control"
+	next "them and employ"
+	next "them in battle.@"
+
 SECTION "GyaradosRedPokedexEntry", ROMX
 GyaradosRedPokedexEntry::
 	db "Atrocious@"

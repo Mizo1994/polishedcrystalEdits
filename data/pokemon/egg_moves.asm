@@ -1258,5 +1258,43 @@ MunchlaxEggSpeciesMoves:
 	db GUNK_SHOT
 	db $ff
 
+TorkoalEggSpeciesMoves:
+	dp TORKOAL, PLAIN_FORM
+	db ANCIENTPOWER
+	db REVERSAL
+	db NASTY_PLOT
+	db FLARE_BLITZ
+	db $ff
+
+FeebasEggSpeciesMoves:
+	dp FEEBAS, PLAIN_FORM
+	db CONFUSE_RAY
+	db DRAGONBREATH
+	db HAZE
+	db HYPNOSIS
+	db MIRROR_COAT
+	db $ff
+
+GibleEggSpeciesMoves:
+	dp GIBLE, PLAIN_FORM
+	db BODY_SLAM
+	db DOUBLE_EDGE
+	db DRAGONBREATH
+	db IRON_HEAD
+	db METAL_CLAW
+	db OUTRAGE
+	db SCARY_FACE
+	db THRASH
+	db $ff
+
+RioluEggSpeciesMoves:
+	dp RIOLU, PLAIN_FORM
+	db CROSS_CHOP
+	db BITE
+	db HI_JUMP_KICK
+	db HONE_CLAWS
+	db MACH_PUNCH
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

@@ -291,6 +291,17 @@ AnimationExtraPointers:
 	dw FarigirafAnimationExtra
 	dw ClodsireAnimationExtra
 	dw AnnihilapeAnimationExtra
+	dw TorkoalAnimationExtra
+	dw FeebasAnimationExtra
+	dw MiloticAnimationExtra
+	dw BeldumAnimationExtra
+	dw MetangAnimationExtra
+	dw MetagrossAnimationExtra
+	dw GibleAnimationExtra
+	dw GabiteAnimationExtra
+	dw GarchompAnimationExtra
+	dw RioluAnimationExtra
+	dw LucarioAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

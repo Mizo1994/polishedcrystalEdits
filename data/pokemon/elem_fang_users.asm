@@ -33,4 +33,7 @@ ElemFangUsers:
 	dp ENTEI
 	dp RAIKOU
 	dp SUICUNE
+	dp GIBLE
+	dp GABITE
+	dp GARCHOMP
 	dw 0

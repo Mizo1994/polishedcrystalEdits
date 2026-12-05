@@ -78,6 +78,8 @@ VictreebelFootprint::
 VoltorbFootprint::
 WeepinbellFootprint::
 WeezingFootprint::
+FeebasFootprint::
+MiloticFootprint::
 ZubatFootprint:: INCBIN "gfx/footprints/blank.1bpp.lzp"
 
 BulbasaurFootprint:: INCBIN "gfx/footprints/bulbasaur.1bpp.lzp"
@@ -295,3 +297,12 @@ SneaslerFootprint:: INCBIN "gfx/footprints/sneasler.1bpp.lzp"
 FarigirafFootprint:: INCBIN "gfx/footprints/farigiraf.1bpp.lzp"
 ClodsireFootprint:: INCBIN "gfx/footprints/clodsire.1bpp.lzp"
 AnnihilapeFootprint:: INCBIN "gfx/footprints/annihilape.1bpp.lzp"
+TorkoalFootprint:: INCBIN "gfx/footprints/torkoal.1bpp.lzp"
+BeldumFootprint:: INCBIN "gfx/footprints/beldum.1bpp.lzp"
+MetangFootprint:: INCBIN "gfx/footprints/metang.1bpp.lzp"
+MetagrossFootprint:: INCBIN "gfx/footprints/metagross.1bpp.lzp"
+GibleFootprint:: INCBIN "gfx/footprints/gible.1bpp.lzp"
+GabiteFootprint:: INCBIN "gfx/footprints/gabite.1bpp.lzp"
+GarchompFootprint:: INCBIN "gfx/footprints/garchomp.1bpp.lzp"
+RioluFootprint:: INCBIN "gfx/footprints/riolu.1bpp.lzp"
+LucarioFootprint:: INCBIN "gfx/footprints/lucario.1bpp.lzp"

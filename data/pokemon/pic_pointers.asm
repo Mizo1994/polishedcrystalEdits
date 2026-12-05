@@ -295,6 +295,17 @@ PokemonPicPointers::
 	pics Farigiraf
 	pics Clodsire
 	pics Annihilape
+	pics Torkoal
+	pics Feebas
+	pics Milotic
+	pics Beldum
+	pics Metang
+	pics Metagross
+	pics Gible
+	pics Gabite
+	pics Garchomp
+	pics Riolu
+	pics Lucario
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

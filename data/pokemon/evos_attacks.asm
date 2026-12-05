@@ -6462,6 +6462,192 @@ endc
 	learnset 53, OUTRAGE
 	learnset 58, DRAIN_PUNCH
 
+	evos_attacks Torkoal
+	learnset 1, EMBER
+	learnset 1, MUD_SLAP ; Smog → HGSS tutor move
+	learnset 4, DEFENSE_CURL
+	learnset 8, RAPID_SPIN
+	learnset 12, SMOKESCREEN
+	learnset 16, HAZE ; Clear Smog → similar move
+	learnset 20, FLAME_CHARGE ; Flame Wheel → new move
+	learnset 24, PROTECT
+	learnset 28, FIRE_SPIN ; Lava Plume → TM move
+	learnset 32, BODY_SLAM
+	learnset 36, CURSE ; Iron Defense → Curse
+	learnset 40, FLAMETHROWER
+	learnset 44, ROLLOUT ; Curse → HGSS tutor move
+	learnset 48, AMNESIA
+	learnset 52, SLUDGE_BOMB ; Inferno → TM move
+	learnset 56, SHELL_SMASH
+	learnset 60, FIRE_BLAST
+
+	evos_attacks Feebas
+	evo_data EVOLVE_HAPPINESS, TR_ANYTIME, MILOTIC
+	learnset 1, SPLASH
+	learnset 15, TACKLE
+	learnset 30, REVERSAL ; Flail → event move
+
+	evos_attacks Milotic
+	learnset 1, TACKLE
+	learnset 1, REVERSAL ; Flail → event move
+	learnset 1, WATER_GUN
+	learnset 1, WATER_PULSE ; evolution move
+	learnset 1, WRAP
+	learnset 4, DISARM_VOICE
+	learnset 8, GUST ; Twister → new move
+	learnset 12, CALM_MIND ; Aqua Ring → new move
+	learnset 16, HYPNOSIS ; Attract → egg move
+	learnset 20, RECOVER
+	learnset 24, DRAGONBREATH ; Dragon Tail → egg move
+	learnset 28, AGILITY ; Recover → new move
+	learnset 32, AQUA_TAIL
+	learnset 36, SAFEGUARD
+	learnset 40, HURRICANE ; Surf → new move
+	learnset 44, RAIN_DANCE
+	learnset 48, HYDRO_PUMP
+	learnset 52, HYPER_BEAM
+
+	evos_attacks Beldum
+	evo_data EVOLVE_LEVEL, 20, METANG
+	learnset 1, TACKLE
+	learnset 1, TAKE_DOWN
+
+	evos_attacks Metang
+	evo_data EVOLVE_LEVEL, 45, METAGROSS
+	learnset 1, TACKLE
+	learnset 1, TAKE_DOWN
+	learnset 1, BULLET_PUNCH
+	learnset 1, CONFUSION ; evolution move
+	learnset 1, METAL_CLAW
+	learnset 1, HONE_CLAWS
+	learnset 6, ZEN_HEADBUTT
+	learnset 12, RAPID_SPIN ; Magnet Rise → new move
+	learnset 18, FLASH_CANNON
+	learnset 22, PURSUIT
+	learnset 26, DOUBLE_EDGE
+	learnset 29, FORESIGHT ; Miracle Eye → similar move
+	learnset 34, PSYCHIC_M
+	learnset 42, SCARY_FACE
+	learnset 50, IRON_HEAD ; Meteor Mash → TM move
+	learnset 58, DEFENSE_CURL ; Iron Defense → similar move
+	learnset 66, AGILITY
+	learnset 74, HYPER_BEAM
+
+	evos_attacks Metagross
+	learnset 1, TACKLE
+	learnset 1, TAKE_DOWN
+	learnset 1, CONFUSION
+	learnset 1, BULLET_PUNCH
+	learnset 1, CLOSE_COMBAT ; Hammer Arm → similar move ; evolution move
+	learnset 1, EXPLOSION
+	learnset 1, METAL_CLAW
+	learnset 1, HONE_CLAWS
+	learnset 6, ZEN_HEADBUTT
+	learnset 12, RAPID_SPIN ; Magnet Rise → new move
+	learnset 18, FLASH_CANNON
+	learnset 22, PURSUIT
+	learnset 26, DOUBLE_EDGE
+	learnset 29, FORESIGHT ; Miracle Eye → similar move
+	learnset 34, PSYCHIC_M
+	learnset 42, SCARY_FACE
+	learnset 50, IRON_HEAD ; Meteor Mash → TM move
+	learnset 58, DEFENSE_CURL ; Iron Defense → similar move
+	learnset 66, AGILITY
+	learnset 74, HYPER_BEAM
+
+	evos_attacks Gible
+	evo_data EVOLVE_LEVEL, 24, GABITE
+	learnset 1, TACKLE
+	learnset 3, MUD_SLAP ; Sand Attack → similar move
+	learnset 7, DRAGONBREATH
+	learnset 13, SANDSTORM
+	learnset 15, TAKE_DOWN
+	learnset 18, DRAGON_DANCE
+	learnset 21, BULLDOZE ; Sand Tomb → TM move
+	learnset 25, DRAGON_RAGE
+	learnset 28, BITE
+	learnset 33, SLASH
+	learnset 36, DRAGON_CLAW
+	learnset 40, DIG
+	learnset 45, OUTRAGE ; Dragon Rush → new move
+
+	evos_attacks Gabite
+	evo_data EVOLVE_LEVEL, 48, GARCHOMP
+	learnset 1, TACKLE
+	learnset 1, MUD_SLAP ; Sand Attack → similar move
+	learnset 1, DOUBLE_KICK ; Dual Chop → similar move ; evolution move
+	learnset 7, DRAGONBREATH
+	learnset 13, SANDSTORM
+	learnset 15, TAKE_DOWN
+	learnset 20, DRAGON_DANCE
+	learnset 26, BULLDOZE ; Sand Tomb → TM move
+	learnset 30, DRAGON_RAGE
+	learnset 34, BITE
+	learnset 37, SLASH
+	learnset 40, DRAGON_CLAW
+	learnset 44, DIG
+	learnset 49, OUTRAGE ; Dragon Rush → new move
+
+	evos_attacks Garchomp
+	learnset 1, TACKLE
+	learnset 1, CRUNCH ; evolution move
+	learnset 1, MUD_SLAP ; Sand Attack → similar move
+	learnset 1, DOUBLE_KICK ; Dual Chop → similar move
+	learnset 1, DRAGON_RAGE
+	learnset 12, DRAGONBREATH
+	learnset 16, SANDSTORM
+	learnset 19, TAKE_DOWN
+	learnset 22, DRAGON_DANCE
+	learnset 26, BULLDOZE ; Sand Tomb → TM move
+	learnset 35, FIRE_PUNCH ; Fire Fang
+	learnset 38, SLASH
+	learnset 45, DRAGON_CLAW
+	learnset 48, DIG
+	learnset 51, AQUA_TAIL ; TM move
+	learnset 55, OUTRAGE ; Dragon Rush → new move
+
+	evos_attacks Riolu
+	evo_data EVOLVE_HAPPINESS, TR_MORNDAY, LUCARIO
+	learnset 1, ENDURE
+	learnset 1, QUICK_ATTACK
+	learnset 4, FEINT_ATTACK ; Feint → new move
+	learnset 8, METAL_CLAW
+	learnset 12, COUNTER
+	learnset 16, BULK_UP ; Work Up → similar move
+	learnset 20, ROCK_SMASH ; Brick Break
+	learnset 24, BULLET_PUNCH ; Vacuum Wave → TM move
+	learnset 28, SCREECH
+	learnset 32, PROTECT
+	learnset 36, LOW_KICK ; Force Palm → new move
+	learnset 40, SWORDS_DANCE
+	learnset 44, CALM_MIND ; Helping Hand → new move
+	learnset 48, BODY_SLAM ; Copycat → new move
+	learnset 52, CLOSE_COMBAT ; Final Gambit → new move
+	learnset 56, REVERSAL
+
+	evos_attacks Lucario
+	learnset 1, AURA_SPHERE ; evolution move
+	learnset 1, ENDURE
+	learnset 1, QUICK_ATTACK
+	learnset 1, RECOVER ; Life Dew → similar move
+	learnset 1, REVERSAL
+	learnset 1, BULLET_PUNCH ; Vacuum Wave → TM move
+	learnset 1, FEINT_ATTACK ; Feint → new move
+	learnset 1, METAL_CLAW
+	learnset 12, COUNTER
+	learnset 16, BULK_UP ; Work Up → similar move
+	learnset 20, LOW_KICK ; Force Palm → new move
+	learnset 24, CALM_MIND
+	learnset 28, SCREECH
+	learnset 32, PROTECT
+	learnset 36, DOUBLE_KICK ; Bone Rush → new move
+	learnset 40, SWORDS_DANCE
+	learnset 44, HEAL_BELL ; Heal Pulse → new move
+	learnset 48, IRON_TAIL ; Meteor Mash → TM move
+	learnset 52, DRAGON_PULSE
+	learnset 56, EXTREMESPEED
+	learnset 60, CLOSE_COMBAT
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions
