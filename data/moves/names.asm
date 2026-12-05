@@ -29,7 +29,7 @@ MoveNames::
 	li "Focus Blast"
 	li "Toxic Spikes"
 	li "Headbutt"
-	li "Horn Attack"
+	li "Snarl"
 	li "Trick"
 	li "Hex"
 	li "Tackle"
