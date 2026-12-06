@@ -1326,5 +1326,12 @@ ArctibaxEggSpeciesMoves:
 	db SUCKER_PUNCH
 	db $ff
 
+WimpodEggSpeciesMoves:
+	dp WIMPOD, PLAIN_FORM
+	db AQUA_JET
+	db METAL_CLAW
+	db ROLLOUT
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

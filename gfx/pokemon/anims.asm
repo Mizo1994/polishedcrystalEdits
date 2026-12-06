@@ -255,6 +255,8 @@ LarvestaAnimation:    INCLUDE "gfx/pokemon/larvesta/anim.asm"
 VolcaronaAnimation:    INCLUDE "gfx/pokemon/volcarona/anim.asm"
 ArctibaxAnimation:    INCLUDE "gfx/pokemon/arctibax/anim.asm"
 BaxcaliburAnimation:    INCLUDE "gfx/pokemon/baxcalibur/anim.asm"
+WimpodAnimation:    INCLUDE "gfx/pokemon/wimpod/anim.asm"
+GolisopodAnimation:    INCLUDE "gfx/pokemon/golisopod/anim.asm"
 
 EggAnimation:        INCLUDE "gfx/pokemon/egg/anim.asm"
 

@@ -307,6 +307,8 @@ EggSpeciesMovesPointers::
 	dw LarvestaEggSpeciesMoves          ; Volcarona
 	dw ArctibaxEggSpeciesMoves          ; Arctibax
 	dw ArctibaxEggSpeciesMoves          ; Baxcalibur
+	dw WimpodEggSpeciesMoves            ; Wimpod
+	dw WimpodEggSpeciesMoves            ; Golisopod
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

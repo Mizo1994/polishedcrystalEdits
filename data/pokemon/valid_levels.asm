@@ -312,4 +312,6 @@ endc
 	db 255, 255 ; Volcarona
 	db 255, 255 ; Arctibax
 	db 255, 255 ; Baxcalibur
+	db 255, 255 ; Wimpod
+	db 255, 255 ; Golisopod
 	assert_table_length NUM_SPECIES

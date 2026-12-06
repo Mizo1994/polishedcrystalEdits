@@ -308,6 +308,8 @@ PokedexDataPointerTable:
 	dba VolcaronaPokedexEntry
 	dba ArctibaxPokedexEntry
 	dba BaxcaliburPokedexEntry
+	dba WimpodPokedexEntry
+	dba GolisopodPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

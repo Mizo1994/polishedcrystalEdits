@@ -307,4 +307,6 @@ NewPokedexOrder:
 	dp VOLCARONA
 	dp ARCTIBAX
 	dp BAXCALIBUR
+	dp WIMPOD
+	dp GOLISOPOD
 	assert_table_length NUM_POKEMON

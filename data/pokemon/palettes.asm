@@ -625,6 +625,10 @@ INCLUDE "gfx/pokemon/arctibax/normal.pal"
 INCLUDE "gfx/pokemon/arctibax/shiny.pal"
 INCLUDE "gfx/pokemon/baxcalibur/normal.pal"
 INCLUDE "gfx/pokemon/baxcalibur/shiny.pal"
+INCLUDE "gfx/pokemon/wimpod/normal.pal"
+INCLUDE "gfx/pokemon/wimpod/shiny.pal"
+INCLUDE "gfx/pokemon/golisopod/normal.pal"
+INCLUDE "gfx/pokemon/golisopod/shiny.pal"
 	assert_table_length NUM_SPECIES + 1
 
 INCLUDE "gfx/pokemon/gyarados_red/normal.pal"

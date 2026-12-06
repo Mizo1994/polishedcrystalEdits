@@ -311,6 +311,8 @@ MiniIconPointers:
 	mini_icon Volcarona
 	mini_icon Arctibax
 	mini_icon Baxcalibur
+	mini_icon Wimpod
+	mini_icon Golisopod
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

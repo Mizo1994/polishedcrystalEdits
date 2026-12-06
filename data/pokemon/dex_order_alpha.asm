@@ -95,6 +95,7 @@ AlphabeticalPokedexOrder:
 	dp GOLDEEN
 	dp GOLDUCK
 	dp GOLEM
+	dp GOLISOPOD
 	dp GRANBULL
 	dp GRAVELER
 	dp GRIMER
@@ -298,6 +299,7 @@ AlphabeticalPokedexOrder:
 	dp WEEPINBELL
 	dp WEEZING
 	dp WIGGLYTUFF
+	dp WIMPOD
 	dp WOBBUFFET
 	dp WOOPER
 	dp WYNAUT

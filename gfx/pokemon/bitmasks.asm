@@ -255,6 +255,8 @@ LarvestaBitmasks:    INCLUDE "gfx/pokemon/larvesta/bitmask.asm"
 VolcaronaBitmasks:    INCLUDE "gfx/pokemon/volcarona/bitmask.asm"
 ArctibaxBitmasks:    INCLUDE "gfx/pokemon/arctibax/bitmask.asm"
 BaxcaliburBitmasks:    INCLUDE "gfx/pokemon/baxcalibur/bitmask.asm"
+WimpodBitmasks:    INCLUDE "gfx/pokemon/wimpod/bitmask.asm"
+GolisopodBitmasks:    INCLUDE "gfx/pokemon/golisopod/bitmask.asm"
 
 EggBitmasks:        INCLUDE "gfx/pokemon/egg/bitmask.asm"
 

@@ -3055,6 +3055,26 @@ BaxcaliburPokedexEntry::
 	next "down and finishes"
 	next "foes with its fin.@"
 
+SECTION "WimpodPokedexEntry", ROMX
+WimpodPokedexEntry::
+	db "Scuttle@"
+	text "It is so timid that"
+	next "it scurries off at"
+	next "the first sign of"
+	page "danger, tidying the"
+	next "beach as it flees"
+	next "from everything.@"
+
+SECTION "GolisopodPokedexEntry", ROMX
+GolisopodPokedexEntry::
+	db "Armor@"
+	text "Its hard shell and"
+	next "six arms make it a"
+	next "fearsome fighter."
+	page "It strikes first,"
+	next "then finishes foes"
+	next "with its small claws.@"
+
 SECTION "GyaradosRedPokedexEntry", ROMX
 GyaradosRedPokedexEntry::
 	db "Atrocious@"

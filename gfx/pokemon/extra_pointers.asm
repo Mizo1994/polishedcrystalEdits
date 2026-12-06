@@ -307,6 +307,8 @@ AnimationExtraPointers:
 	dw VolcaronaAnimationExtra
 	dw ArctibaxAnimationExtra
 	dw BaxcaliburAnimationExtra
+	dw WimpodAnimationExtra
+	dw GolisopodAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

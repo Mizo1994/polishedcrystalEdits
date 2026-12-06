@@ -308,6 +308,8 @@ FootprintPointers::
 	fardw VolcaronaFootprint
 	fardw ArctibaxFootprint
 	fardw BaxcaliburFootprint
+	fardw WimpodFootprint
+	fardw GolisopodFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

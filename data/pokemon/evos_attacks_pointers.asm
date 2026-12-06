@@ -311,6 +311,8 @@ EvosAttacksPointers::
 	dw VolcaronaEvosAttacks
 	dw ArctibaxEvosAttacks
 	dw BaxcaliburEvosAttacks
+	dw WimpodEvosAttacks
+	dw GolisopodEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	dw GyaradosEvosAttacks

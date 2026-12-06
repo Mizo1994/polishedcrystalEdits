@@ -311,6 +311,8 @@ PokemonPicPointers::
 	pics Volcarona
 	pics Arctibax
 	pics Baxcalibur
+	pics Wimpod
+	pics Golisopod
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

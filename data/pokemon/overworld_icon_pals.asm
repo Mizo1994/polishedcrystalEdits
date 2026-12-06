@@ -311,6 +311,8 @@ OverworldMonIconColors::
 	iconpal RED_ORANGE, PINK_YELLOW ; VOLCARONA
 	iconpal YELLOW_BLUE, PINK_BLUE ; ARCTIBAX
 	iconpal RED_BLUE, PINK_BLUE ; BAXCALIBUR
+	iconpal BLUE_PURPLE, BLUE_RED ; WIMPOD
+	iconpal BLUE_PURPLE, TEAL_RED ; GOLISOPOD
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1

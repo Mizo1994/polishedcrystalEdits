@@ -6728,6 +6728,19 @@ endc
 	learnset 55, CRUNCH
 	learnset 62, ICICLE_CRASH
 
+	evos_attacks Wimpod
+	evo_data EVOLVE_LEVEL, 30, GOLISOPOD
+	learnset 1, DEFENSE_CURL
+
+	evos_attacks Golisopod
+	learnset 1, DEFENSE_CURL
+	learnset 4, ROCK_SMASH
+	learnset 16, BUG_BITE
+	learnset 24, SUCKER_PUNCH
+	learnset 28, SLASH
+	learnset 36, PIN_MISSILE
+	learnset 40, SWORDS_DANCE
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

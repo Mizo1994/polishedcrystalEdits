@@ -314,4 +314,6 @@ PokemonCries::
 	mon_cry CRY_RAICHU,      $0f8,  $0c0 ; Volcarona
 	mon_cry CRY_BULBASAUR,   $030,  $0e0 ; Arctibax
 	mon_cry CRY_BULBASAUR,   $010,  $140 ; Baxcalibur
+	mon_cry CRY_CATERPIE,    $0d8,  $0a0 ; Wimpod
+	mon_cry CRY_SHELLDER,    $0e0,  $0b0 ; Golisopod
 	assert_table_length NUM_SPECIES

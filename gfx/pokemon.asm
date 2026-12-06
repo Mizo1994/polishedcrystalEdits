@@ -1982,6 +1982,16 @@ BaxcaliburFrontpic: INCBIN "gfx/pokemon/baxcalibur/front.animated.2bpp.lzp"
 BaxcaliburBackpic:  INCBIN "gfx/pokemon/baxcalibur/back.2bpp.lzp"
 BaxcaliburFrames:   INCLUDE "gfx/pokemon/baxcalibur/frames.asm"
 
+SECTION "Wimpod Pics", ROMX
+WimpodFrontpic: INCBIN "gfx/pokemon/wimpod/front.animated.2bpp.lzp"
+WimpodBackpic:  INCBIN "gfx/pokemon/wimpod/back.2bpp.lzp"
+WimpodFrames:   INCLUDE "gfx/pokemon/wimpod/frames.asm"
+
+SECTION "Golisopod Pics", ROMX
+GolisopodFrontpic: INCBIN "gfx/pokemon/golisopod/front.animated.2bpp.lzp"
+GolisopodBackpic:  INCBIN "gfx/pokemon/golisopod/back.2bpp.lzp"
+GolisopodFrames:   INCLUDE "gfx/pokemon/golisopod/frames.asm"
+
 SECTION "SneaselPlain Pics", ROMX
 SneaselPlainFrontpic: INCBIN "gfx/pokemon/sneasel_plain/front.animated.2bpp.lzp"
 SneaselPlainBackpic:  INCBIN "gfx/pokemon/sneasel_plain/back.2bpp.lzp"

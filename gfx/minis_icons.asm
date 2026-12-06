@@ -1537,6 +1537,16 @@ BaxcaliburMini::     INCBIN "gfx/minis/baxcalibur.2bpp.lzp"
 BaxcaliburMiniMask:: INCBIN "gfx/minis/baxcalibur_mask.1bpp.lzp"
 BaxcaliburIcon::     INCBIN "gfx/icons/baxcalibur.2bpp.lzp"
 
+SECTION "Wimpod Mini Icon", ROMX
+WimpodMini::     INCBIN "gfx/minis/wimpod.2bpp.lzp"
+WimpodMiniMask:: INCBIN "gfx/minis/wimpod_mask.1bpp.lzp"
+WimpodIcon::     INCBIN "gfx/icons/wimpod.2bpp.lzp"
+
+SECTION "Golisopod Mini Icon", ROMX
+GolisopodMini::     INCBIN "gfx/minis/golisopod.2bpp.lzp"
+GolisopodMiniMask:: INCBIN "gfx/minis/golisopod_mask.1bpp.lzp"
+GolisopodIcon::     INCBIN "gfx/icons/golisopod.2bpp.lzp"
+
 SECTION "UnownB Mini Icon", ROMX
 UnownBMini::     INCBIN "gfx/minis/unown_b.2bpp.lzp"
 UnownBMiniMask:: INCBIN "gfx/minis/unown_b_mask.1bpp.lzp"

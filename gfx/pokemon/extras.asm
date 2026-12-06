@@ -255,6 +255,8 @@ LarvestaAnimationExtra:    INCLUDE "gfx/pokemon/larvesta/anim_idle.asm"
 VolcaronaAnimationExtra:    INCLUDE "gfx/pokemon/volcarona/anim_idle.asm"
 ArctibaxAnimationExtra:    INCLUDE "gfx/pokemon/arctibax/anim_idle.asm"
 BaxcaliburAnimationExtra:    INCLUDE "gfx/pokemon/baxcalibur/anim_idle.asm"
+WimpodAnimationExtra:    INCLUDE "gfx/pokemon/wimpod/anim_idle.asm"
+GolisopodAnimationExtra:    INCLUDE "gfx/pokemon/golisopod/anim_idle.asm"
 
 EggAnimationExtra:        INCLUDE "gfx/pokemon/egg/anim_idle.asm"
 
