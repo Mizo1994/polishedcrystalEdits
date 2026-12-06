@@ -6137,17 +6137,18 @@ BlackbeltGroup:
 
 	def_trainer INIGO, "Inigo"
 	tr_mon 59, PRIMEAPE
-	tr_mon 59, PRIMEAPE
+	tr_mon 59, FALINKS
 	tr_mon 60, MACHAMP
 	end_trainer
 
 	def_trainer MANFORD, "Manford"
 	tr_mon 63, POLIWRATH
+	tr_mon 62, FALINKS
 	end_trainer
 
 	def_trainer ANDER, "Ander"
 	tr_mon 61, PRIMEAPE
-	tr_mon 57, GRAVELER
+	tr_mon 57, FALINKS
 	tr_mon 62, MACHOKE
 	end_trainer
 
