@@ -8,9 +8,9 @@
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 if DEF(FAITHFUL)
-	abilities_for SHUCKLE, STURDY, RIPEN, CONTRARY
+	abilities_for SHUCKLE, STURDY, GLUTTONY, CONTRARY
 else
-	abilities_for SHUCKLE, SOLID_ROCK, RIPEN, CONTRARY
+	abilities_for SHUCKLE, SOLID_ROCK, GLUTTONY, CONTRARY
 endc
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_BUG, EGG_BUG ; egg groups
