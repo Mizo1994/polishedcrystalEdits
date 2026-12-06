@@ -341,6 +341,8 @@ EvosAttacksPointers::
 	dw GoomyEvosAttacks
 	dw SliggooPlainEvosAttacks
 	dw GoodraPlainEvosAttacks
+	dw SalanditEvosAttacks
+	dw SalazzleEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	dw GyaradosEvosAttacks

@@ -344,6 +344,8 @@ PokemonBodyData:
 	body_data   3,   28, HEAD_BASE,    PURPLE ; GOOMY
 	body_data   8,  175, SERPENTINE,   PURPLE ; SLIGGOO
 	body_data  20, 1505, BIPEDAL_TAIL, PURPLE ; GOODRA
+	body_data   6,   48, BIPEDAL_TAIL, BLACK  ; SALANDIT
+	body_data  12,  222, BIPEDAL_TAIL, BLACK  ; SALAZZLE
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

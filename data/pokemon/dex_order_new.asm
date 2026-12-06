@@ -337,4 +337,6 @@ NewPokedexOrder:
 	dp GOOMY
 	dp SLIGGOO
 	dp GOODRA
+	dp SALANDIT
+	dp SALAZZLE
 	assert_table_length NUM_POKEMON

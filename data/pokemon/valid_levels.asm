@@ -342,4 +342,6 @@ endc
 	db 255, 255 ; Goomy
 	db 255, 255 ; Sliggoo
 	db 255, 255 ; Goodra
+	db 255, 255 ; Salandit
+	db 255, 255 ; Salazzle
 	assert_table_length NUM_SPECIES

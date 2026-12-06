@@ -3345,6 +3345,24 @@ GoodraPlainPokedexEntry::
 	page "left alone. Its"
 	next "horns store water.@"
 
+SECTION "SalanditPokedexEntry", ROMX
+SalanditPokedexEntry::
+	db "Toxic Lizard@"
+	text "It burns its poison"
+	next "into a gas that"
+	next "puts prey to sleep."
+	page "Only females of this"
+	next "kind are ever seen.@"
+
+SECTION "SalazzlePokedexEntry", ROMX
+SalazzlePokedexEntry::
+	db "Toxic Lizard@"
+	text "Salazzle stands over"
+	next "its harem of Salandit"
+	next "that it commands."
+	page "Its sweet gas"
+	next "charms every foe.@"
+
 SECTION "GyaradosRedPokedexEntry", ROMX
 GyaradosRedPokedexEntry::
 	db "Atrocious@"

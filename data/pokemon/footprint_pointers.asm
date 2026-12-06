@@ -338,6 +338,8 @@ FootprintPointers::
 	fardw GoomyFootprint
 	fardw SliggooFootprint
 	fardw GoodraFootprint
+	fardw SalanditFootprint
+	fardw SalazzleFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

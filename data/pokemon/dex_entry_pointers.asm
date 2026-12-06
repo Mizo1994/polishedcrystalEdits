@@ -338,6 +338,8 @@ PokedexDataPointerTable:
 	dba GoomyPokedexEntry
 	dba SliggooPlainPokedexEntry
 	dba GoodraPlainPokedexEntry
+	dba SalanditPokedexEntry
+	dba SalazzlePokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

@@ -341,6 +341,8 @@ PokemonPicPointers::
 	pics Goomy
 	pics SliggooPlain
 	pics GoodraPlain
+	pics Salandit
+	pics Salazzle
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

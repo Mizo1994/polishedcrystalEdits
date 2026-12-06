@@ -252,6 +252,8 @@ AlphabeticalPokedexOrder:
 	dp RIBOMBEE
 	dp RIOLU
 	dp ROWLET
+	dp SALANDIT
+	dp SALAZZLE
 	dp SANDSHREW
 	dp SANDSLASH
 	dp SCIZOR

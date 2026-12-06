@@ -1622,6 +1622,16 @@ SpiritombMini::     INCBIN "gfx/minis/spiritomb.2bpp.lzp"
 SpiritombMiniMask:: INCBIN "gfx/minis/spiritomb_mask.1bpp.lzp"
 SpiritombIcon::     INCBIN "gfx/icons/spiritomb.2bpp.lzp"
 
+SECTION "Salandit Mini Icon", ROMX
+SalanditMini::     INCBIN "gfx/minis/salandit.2bpp.lzp"
+SalanditMiniMask:: INCBIN "gfx/minis/salandit_mask.1bpp.lzp"
+SalanditIcon::     INCBIN "gfx/icons/salandit.2bpp.lzp"
+
+SECTION "Salazzle Mini Icon", ROMX
+SalazzleMini::     INCBIN "gfx/minis/salazzle.2bpp.lzp"
+SalazzleMiniMask:: INCBIN "gfx/minis/salazzle_mask.1bpp.lzp"
+SalazzleIcon::     INCBIN "gfx/icons/salazzle.2bpp.lzp"
+
 SECTION "Goomy Mini Icon", ROMX
 GoomyMini::     INCBIN "gfx/minis/goomy.2bpp.lzp"
 GoomyMiniMask:: INCBIN "gfx/minis/goomy_mask.1bpp.lzp"

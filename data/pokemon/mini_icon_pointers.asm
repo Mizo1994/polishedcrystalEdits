@@ -341,6 +341,8 @@ MiniIconPointers:
 	mini_icon Goomy
 	mini_icon Sliggoo
 	mini_icon Goodra
+	mini_icon Salandit
+	mini_icon Salazzle
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

@@ -341,6 +341,8 @@ endc
 	db NO_MOVE      ; GOOMY
 	db NO_MOVE      ; SLIGGOO
 	db AQUA_TAIL     ; GOODRA
+	db NO_MOVE      ; SALANDIT
+	db NO_MOVE      ; SALAZZLE
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

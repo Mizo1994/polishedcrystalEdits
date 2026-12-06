@@ -337,6 +337,8 @@ EggSpeciesMovesPointers::
 	dw GoomyEggSpeciesMoves             ; Goomy
 	dw GoomyEggSpeciesMoves             ; Sliggoo
 	dw GoomyEggSpeciesMoves             ; Goodra
+	dw SalanditEggSpeciesMoves          ; Salandit
+	dw SalanditEggSpeciesMoves          ; Salazzle
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

@@ -337,6 +337,8 @@ BitmasksPointers:
 	dw GoomyBitmasks
 	dw SliggooPlainBitmasks
 	dw GoodraPlainBitmasks
+	dw SalanditBitmasks
+	dw SalazzleBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

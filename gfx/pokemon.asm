@@ -2067,6 +2067,16 @@ SpiritombFrontpic: INCBIN "gfx/pokemon/spiritomb/front.animated.2bpp.lzp"
 SpiritombBackpic:  INCBIN "gfx/pokemon/spiritomb/back.2bpp.lzp"
 SpiritombFrames:   INCLUDE "gfx/pokemon/spiritomb/frames.asm"
 
+SECTION "Salandit Pics", ROMX
+SalanditFrontpic: INCBIN "gfx/pokemon/salandit/front.animated.2bpp.lzp"
+SalanditBackpic:  INCBIN "gfx/pokemon/salandit/back.2bpp.lzp"
+SalanditFrames:   INCLUDE "gfx/pokemon/salandit/frames.asm"
+
+SECTION "Salazzle Pics", ROMX
+SalazzleFrontpic: INCBIN "gfx/pokemon/salazzle/front.animated.2bpp.lzp"
+SalazzleBackpic:  INCBIN "gfx/pokemon/salazzle/back.2bpp.lzp"
+SalazzleFrames:   INCLUDE "gfx/pokemon/salazzle/frames.asm"
+
 SECTION "Goomy Pics", ROMX
 GoomyFrontpic: INCBIN "gfx/pokemon/goomy/front.animated.2bpp.lzp"
 GoomyBackpic:  INCBIN "gfx/pokemon/goomy/back.2bpp.lzp"

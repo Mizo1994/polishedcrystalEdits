@@ -344,4 +344,6 @@ PokemonCries::
 	mon_cry CRY_SLOWPOKE,   -$0c0,  $120 ; Goomy
 	mon_cry CRY_TEDDIURSA,   $0a0,  $040 ; Sliggoo
 	mon_cry CRY_MAGCARGO,   -$2a0,  $1e0 ; Goodra
+	mon_cry CRY_EKANS,     -$090,  $0c0 ; Salandit
+	mon_cry CRY_EKANS,      $020,  $090 ; Salazzle
 	assert_table_length NUM_SPECIES

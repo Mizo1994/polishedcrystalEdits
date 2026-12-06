@@ -1388,5 +1388,10 @@ GoomyEggSpeciesMoves:
 	db COUNTER
 	db $ff
 
+SalanditEggSpeciesMoves:
+	dp SALANDIT, PLAIN_FORM
+	db KNOCK_OFF
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

@@ -338,4 +338,6 @@ PokemonNames::
 	rawchar "Goomy@@@@@"
 	rawchar "Sliggoo@@@"
 	rawchar "Goodra@@@@"
+	rawchar "Salandit@@"
+	rawchar "Salazzle@@"
 	assert_table_length NUM_SPECIES + 1

@@ -341,6 +341,8 @@ OverworldMonIconColors::
 	iconpal GREEN_PURPLE, TEAL_PINK ; GOOMY
 	iconpal GREEN_PURPLE, TEAL_PINK ; SLIGGOO
 	iconpal GREEN_PURPLE, TEAL_PINK ; GOODRA
+	iconpal RED_BLACK, PINK_BLACK ; SALANDIT
+	iconpal PURPLE_BLACK, PINK_BLACK ; SALAZZLE
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1

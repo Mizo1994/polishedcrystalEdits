@@ -337,6 +337,8 @@ AnimationPointers:
 	dw GoomyAnimation
 	dw SliggooPlainAnimation
 	dw GoodraPlainAnimation
+	dw SalanditAnimation
+	dw SalazzleAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation
