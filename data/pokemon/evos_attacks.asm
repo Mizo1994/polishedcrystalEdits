@@ -6669,7 +6669,7 @@ endc
 	learnset 65, PERISH_SONG
 
 	evos_attacks Larvesta
-	evo_data EVOLVE_LEVEL, 59, VOLCARONA
+	evo_data EVOLVE_LEVEL, 49, VOLCARONA
 	learnset 1, EMBER
 	learnset 1, STRING_SHOT
 	learnset 10, ABSORB
@@ -6688,8 +6688,12 @@ endc
 	learnset 10, LEECH_LIFE
 	learnset 20, GUST
 	learnset 30, FIRE_SPIN
-	learnset 70, BUG_BUZZ
-	learnset 90, HURRICANE
+	learnset 40, HURRICANE ; Whirlwind → Hurricane
+	learnset 50, BUG_BUZZ ; Silver Wind → Bug Buzz
+	learnset 55, FLAMETHROWER ; Heat Wave → Flamethrower
+	learnset 59, NASTY_PLOT ; Quiver Dance → Nasty Plot
+	learnset 68, CONFUSE_RAY ; Rage Powder → Confuse Ray
+	learnset 75, FIRE_BLAST ; Fiery Dance → Fire Blast
 
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
