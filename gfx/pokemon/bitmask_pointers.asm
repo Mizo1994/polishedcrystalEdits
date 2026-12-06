@@ -305,6 +305,8 @@ BitmasksPointers:
 	dw AbsolBitmasks
 	dw LarvestaBitmasks
 	dw VolcaronaBitmasks
+	dw ArctibaxBitmasks
+	dw BaxcaliburBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

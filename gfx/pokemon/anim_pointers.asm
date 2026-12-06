@@ -305,6 +305,8 @@ AnimationPointers:
 	dw AbsolAnimation
 	dw LarvestaAnimation
 	dw VolcaronaAnimation
+	dw ArctibaxAnimation
+	dw BaxcaliburAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation

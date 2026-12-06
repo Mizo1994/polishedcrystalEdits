@@ -309,6 +309,8 @@ endc
 	db NO_MOVE      ; ABSOL
 	db NO_MOVE      ; LARVESTA
 	db NO_MOVE      ; VOLCARONA
+	db NO_MOVE      ; ARCTIBAX
+	db NO_MOVE      ; BAXCALIBUR
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

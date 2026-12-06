@@ -6695,6 +6695,33 @@ endc
 	learnset 68, CONFUSE_RAY ; Rage Powder → Confuse Ray
 	learnset 75, FIRE_BLAST ; Fiery Dance → Fire Blast
 
+	evos_attacks Arctibax
+	evo_data EVOLVE_LEVEL, 54, BAXCALIBUR
+	learnset 1, LEER
+	learnset 1, TACKLE
+	learnset 6, ICY_WIND
+	learnset 12, DRAGONBREATH
+	learnset 18, FOCUS_ENERGY
+	learnset 24, BITE
+	learnset 40, TAKE_DOWN
+	learnset 45, ICE_BEAM
+	learnset 50, CRUNCH
+	learnset 55, ICICLE_CRASH
+
+	evos_attacks Baxcalibur
+	learnset 1, LEER
+	learnset 1, TACKLE
+	learnset 1, ICE_SHARD
+	learnset 6, ICY_WIND
+	learnset 12, DRAGONBREATH
+	learnset 18, FOCUS_ENERGY
+	learnset 24, BITE
+	learnset 35, DRAGON_CLAW
+	learnset 42, TAKE_DOWN
+	learnset 48, ICE_BEAM
+	learnset 55, CRUNCH
+	learnset 62, ICICLE_CRASH
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

@@ -312,4 +312,6 @@ PokemonCries::
 	mon_cry CRY_VENONAT,    -$11a,  $100 ; Absol
 	mon_cry CRY_CYNDAQUIL,   $347,  $080 ; Larvesta
 	mon_cry CRY_RAICHU,      $0f8,  $0c0 ; Volcarona
+	mon_cry CRY_BULBASAUR,   $030,  $0e0 ; Arctibax
+	mon_cry CRY_BULBASAUR,   $010,  $140 ; Baxcalibur
 	assert_table_length NUM_SPECIES

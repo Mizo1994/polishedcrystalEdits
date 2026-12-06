@@ -1972,6 +1972,16 @@ VolcaronaFrontpic: INCBIN "gfx/pokemon/volcarona/front.animated.2bpp.lzp"
 VolcaronaBackpic:  INCBIN "gfx/pokemon/volcarona/back.2bpp.lzp"
 VolcaronaFrames:   INCLUDE "gfx/pokemon/volcarona/frames.asm"
 
+SECTION "Arctibax Pics", ROMX
+ArctibaxFrontpic: INCBIN "gfx/pokemon/arctibax/front.animated.2bpp.lzp"
+ArctibaxBackpic:  INCBIN "gfx/pokemon/arctibax/back.2bpp.lzp"
+ArctibaxFrames:   INCLUDE "gfx/pokemon/arctibax/frames.asm"
+
+SECTION "Baxcalibur Pics", ROMX
+BaxcaliburFrontpic: INCBIN "gfx/pokemon/baxcalibur/front.animated.2bpp.lzp"
+BaxcaliburBackpic:  INCBIN "gfx/pokemon/baxcalibur/back.2bpp.lzp"
+BaxcaliburFrames:   INCLUDE "gfx/pokemon/baxcalibur/frames.asm"
+
 SECTION "SneaselPlain Pics", ROMX
 SneaselPlainFrontpic: INCBIN "gfx/pokemon/sneasel_plain/front.animated.2bpp.lzp"
 SneaselPlainBackpic:  INCBIN "gfx/pokemon/sneasel_plain/back.2bpp.lzp"

@@ -312,6 +312,8 @@ PokemonBodyData:
 	body_data  12,  470, QUADRUPED,    WHITE  ; ABSOL
 	body_data  11,  288, INSECTOID,    WHITE  ; LARVESTA
 	body_data  16,  460, MULTIWINGS,   WHITE  ; VOLCARONA
+	body_data   8,  300, BIPEDAL_TAIL, BLUE   ; ARCTIBAX
+	body_data  21, 2100, BIPEDAL_TAIL, BLUE   ; BAXCALIBUR
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

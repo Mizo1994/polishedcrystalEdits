@@ -305,4 +305,6 @@ NewPokedexOrder:
 	dp ABSOL
 	dp LARVESTA
 	dp VOLCARONA
+	dp ARCTIBAX
+	dp BAXCALIBUR
 	assert_table_length NUM_POKEMON

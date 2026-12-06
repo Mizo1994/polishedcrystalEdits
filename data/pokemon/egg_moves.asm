@@ -1317,5 +1317,11 @@ LarvestaEggSpeciesMoves:
 	db ZEN_HEADBUTT
 	db $ff
 
+ArctibaxEggSpeciesMoves:
+	dp ARCTIBAX, PLAIN_FORM
+	db AQUA_TAIL
+	db ICICLE_SPEAR
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

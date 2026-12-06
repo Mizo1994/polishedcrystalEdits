@@ -3035,6 +3035,26 @@ VolcaronaPokedexEntry::
 	next "call it the sun"
 	next "in living form.@"
 
+SECTION "ArctibaxPokedexEntry", ROMX
+ArctibaxPokedexEntry::
+	db "Ice Blade@"
+	text "It chills the air"
+	next "around it and hides"
+	next "behind an ice mask."
+	page "Its fin hardens"
+	next "into a blade for a"
+	next "somersault strike.@"
+
+SECTION "BaxcaliburPokedexEntry", ROMX
+BaxcaliburPokedexEntry::
+	db "Ice Dragon@"
+	text "Its freezing"
+	next "breath can turn"
+	next "even lava to ice."
+	page "It flips upside"
+	next "down and finishes"
+	next "foes with its fin.@"
+
 SECTION "GyaradosRedPokedexEntry", ROMX
 GyaradosRedPokedexEntry::
 	db "Atrocious@"

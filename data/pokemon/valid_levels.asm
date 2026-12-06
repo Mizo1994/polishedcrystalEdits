@@ -310,4 +310,6 @@ endc
 	db 255, 255 ; Absol
 	db 255, 255 ; Larvesta
 	db 255, 255 ; Volcarona
+	db 255, 255 ; Arctibax
+	db 255, 255 ; Baxcalibur
 	assert_table_length NUM_SPECIES

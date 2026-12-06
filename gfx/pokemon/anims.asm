@@ -253,6 +253,8 @@ LucarioAnimation:    INCLUDE "gfx/pokemon/lucario/anim.asm"
 AbsolAnimation:    INCLUDE "gfx/pokemon/absol/anim.asm"
 LarvestaAnimation:    INCLUDE "gfx/pokemon/larvesta/anim.asm"
 VolcaronaAnimation:    INCLUDE "gfx/pokemon/volcarona/anim.asm"
+ArctibaxAnimation:    INCLUDE "gfx/pokemon/arctibax/anim.asm"
+BaxcaliburAnimation:    INCLUDE "gfx/pokemon/baxcalibur/anim.asm"
 
 EggAnimation:        INCLUDE "gfx/pokemon/egg/anim.asm"
 

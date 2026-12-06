@@ -12,10 +12,12 @@ AlphabeticalPokedexOrder:
 	dp ANNIHILAPE
 	dp ARBOK
 	dp ARCANINE
+	dp ARCTIBAX
 	dp ARIADOS
 	dp ARTICUNO
 	dp AZUMARILL
 	dp AZURILL
+	dp BAXCALIBUR
 	dp BAYLEEF
 	dp BEEDRILL
 	dp BELDUM

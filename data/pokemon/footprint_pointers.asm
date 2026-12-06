@@ -306,6 +306,8 @@ FootprintPointers::
 	fardw AbsolFootprint
 	fardw LarvestaFootprint
 	fardw VolcaronaFootprint
+	fardw ArctibaxFootprint
+	fardw BaxcaliburFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

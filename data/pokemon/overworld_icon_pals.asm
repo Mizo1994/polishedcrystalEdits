@@ -309,6 +309,8 @@ OverworldMonIconColors::
 	iconpal TAN_WHITE, TAN_BLUE ; ABSOL
 	iconpal TAN_WHITE, TAN_RED ; LARVESTA
 	iconpal TAN_RED, TAN_ORANGE ; VOLCARONA
+	iconpal YELLOW_BLUE, PINK_BLUE ; ARCTIBAX
+	iconpal RED_BLUE, PINK_BLUE ; BAXCALIBUR
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1

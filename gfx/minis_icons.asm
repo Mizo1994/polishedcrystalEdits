@@ -1527,6 +1527,16 @@ VolcaronaMini::     INCBIN "gfx/minis/volcarona.2bpp.lzp"
 VolcaronaMiniMask:: INCBIN "gfx/minis/volcarona_mask.1bpp.lzp"
 VolcaronaIcon::     INCBIN "gfx/icons/volcarona.2bpp.lzp"
 
+SECTION "Arctibax Mini Icon", ROMX
+ArctibaxMini::     INCBIN "gfx/minis/arctibax.2bpp.lzp"
+ArctibaxMiniMask:: INCBIN "gfx/minis/arctibax_mask.1bpp.lzp"
+ArctibaxIcon::     INCBIN "gfx/icons/arctibax.2bpp.lzp"
+
+SECTION "Baxcalibur Mini Icon", ROMX
+BaxcaliburMini::     INCBIN "gfx/minis/baxcalibur.2bpp.lzp"
+BaxcaliburMiniMask:: INCBIN "gfx/minis/baxcalibur_mask.1bpp.lzp"
+BaxcaliburIcon::     INCBIN "gfx/icons/baxcalibur.2bpp.lzp"
+
 SECTION "UnownB Mini Icon", ROMX
 UnownBMini::     INCBIN "gfx/minis/unown_b.2bpp.lzp"
 UnownBMiniMask:: INCBIN "gfx/minis/unown_b_mask.1bpp.lzp"

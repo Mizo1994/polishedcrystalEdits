@@ -309,6 +309,8 @@ MiniIconPointers:
 	mini_icon Absol
 	mini_icon Larvesta
 	mini_icon Volcarona
+	mini_icon Arctibax
+	mini_icon Baxcalibur
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

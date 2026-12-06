@@ -347,6 +347,8 @@ INCLUDE "data/pokemon/base_stats/lucario.asm"
 INCLUDE "data/pokemon/base_stats/absol.asm"
 INCLUDE "data/pokemon/base_stats/larvesta.asm"
 INCLUDE "data/pokemon/base_stats/volcarona.asm"
+INCLUDE "data/pokemon/base_stats/arctibax.asm"
+INCLUDE "data/pokemon/base_stats/baxcalibur.asm"
 	assert_table_length NUM_SPECIES
 
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red
