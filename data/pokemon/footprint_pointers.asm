@@ -316,6 +316,9 @@ FootprintPointers::
 	fardw GrubbinFootprint
 	fardw CharjabugFootprint
 	fardw VikavoltFootprint
+	fardw RowletFootprint
+	fardw DartrixFootprint
+	fardw DecidueyeFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

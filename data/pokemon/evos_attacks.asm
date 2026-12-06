@@ -6841,6 +6841,39 @@ endc
 	learnset 57, AGILITY
 	learnset 64, ZAP_CANNON
 
+	evos_attacks Rowlet
+	evo_data EVOLVE_LEVEL, 17, DARTRIX
+	learnset 1, GROWL
+	learnset 1, TACKLE
+	learnset 6, ASTONISH
+	learnset 9, PECK
+	learnset 15, RAZOR_LEAF
+	learnset 24, NASTY_PLOT
+	learnset 27, SUCKER_PUNCH
+	learnset 36, BRAVE_BIRD
+
+	evos_attacks Dartrix
+	evo_data EVOLVE_LEVEL, 34, DECIDUEYE
+	learnset 1, ASTONISH
+	learnset 1, GROWL
+	learnset 1, TACKLE
+	learnset 9, PECK
+	learnset 15, RAZOR_LEAF
+	learnset 30, NASTY_PLOT
+	learnset 35, SUCKER_PUNCH
+	learnset 50, BRAVE_BIRD
+
+	evos_attacks Decidueye
+	learnset 1, ASTONISH
+	learnset 1, GROWL
+	learnset 1, TACKLE
+	learnset 1, U_TURN
+	learnset 9, PECK
+	learnset 15, RAZOR_LEAF
+	learnset 30, NASTY_PLOT
+	learnset 37, SUCKER_PUNCH
+	learnset 58, BRAVE_BIRD
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

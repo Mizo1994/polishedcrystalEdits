@@ -319,6 +319,9 @@ endc
 	db NO_MOVE      ; GRUBBIN
 	db NO_MOVE      ; CHARJABUG
 	db THUNDERBOLT  ; VIKAVOLT
+	db NO_MOVE      ; ROWLET
+	db NO_MOVE      ; DARTRIX
+	db NO_MOVE      ; DECIDUEYE
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

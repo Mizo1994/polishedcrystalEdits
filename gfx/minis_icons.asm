@@ -1577,6 +1577,21 @@ VikavoltMini::     INCBIN "gfx/minis/vikavolt.2bpp.lzp"
 VikavoltMiniMask:: INCBIN "gfx/minis/vikavolt_mask.1bpp.lzp"
 VikavoltIcon::     INCBIN "gfx/icons/vikavolt.2bpp.lzp"
 
+SECTION "Rowlet Mini Icon", ROMX
+RowletMini::     INCBIN "gfx/minis/rowlet.2bpp.lzp"
+RowletMiniMask:: INCBIN "gfx/minis/rowlet_mask.1bpp.lzp"
+RowletIcon::     INCBIN "gfx/icons/rowlet.2bpp.lzp"
+
+SECTION "Dartrix Mini Icon", ROMX
+DartrixMini::     INCBIN "gfx/minis/dartrix.2bpp.lzp"
+DartrixMiniMask:: INCBIN "gfx/minis/dartrix_mask.1bpp.lzp"
+DartrixIcon::     INCBIN "gfx/icons/dartrix.2bpp.lzp"
+
+SECTION "Decidueye Mini Icon", ROMX
+DecidueyeMini::     INCBIN "gfx/minis/decidueye.2bpp.lzp"
+DecidueyeMiniMask:: INCBIN "gfx/minis/decidueye_mask.1bpp.lzp"
+DecidueyeIcon::     INCBIN "gfx/icons/decidueye.2bpp.lzp"
+
 SECTION "UnownB Mini Icon", ROMX
 UnownBMini::     INCBIN "gfx/minis/unown_b.2bpp.lzp"
 UnownBMiniMask:: INCBIN "gfx/minis/unown_b_mask.1bpp.lzp"

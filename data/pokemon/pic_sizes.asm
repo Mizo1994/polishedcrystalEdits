@@ -333,6 +333,9 @@ INCLUDE "gfx/pokemon/appletun/front.dimensions"
 INCLUDE "gfx/pokemon/grubbin/front.dimensions"
 INCLUDE "gfx/pokemon/charjabug/front.dimensions"
 INCLUDE "gfx/pokemon/vikavolt/front.dimensions"
+INCLUDE "gfx/pokemon/rowlet/front.dimensions"
+INCLUDE "gfx/pokemon/dartrix/front.dimensions"
+INCLUDE "gfx/pokemon/decidueye/front.dimensions"
 	assert_list_length NUM_SPECIES
 
 INCLUDE "gfx/pokemon/unown_b/front.dimensions"

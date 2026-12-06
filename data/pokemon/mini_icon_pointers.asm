@@ -319,6 +319,9 @@ MiniIconPointers:
 	mini_icon Grubbin
 	mini_icon Charjabug
 	mini_icon Vikavolt
+	mini_icon Rowlet
+	mini_icon Dartrix
+	mini_icon Decidueye
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

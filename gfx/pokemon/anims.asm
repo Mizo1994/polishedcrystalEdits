@@ -263,6 +263,9 @@ AppletunAnimation:    INCLUDE "gfx/pokemon/appletun/anim.asm"
 GrubbinAnimation:    INCLUDE "gfx/pokemon/grubbin/anim.asm"
 CharjabugAnimation:    INCLUDE "gfx/pokemon/charjabug/anim.asm"
 VikavoltAnimation:    INCLUDE "gfx/pokemon/vikavolt/anim.asm"
+RowletAnimation:    INCLUDE "gfx/pokemon/rowlet/anim.asm"
+DartrixAnimation:    INCLUDE "gfx/pokemon/dartrix/anim.asm"
+DecidueyeAnimation:    INCLUDE "gfx/pokemon/decidueye/anim.asm"
 
 EggAnimation:        INCLUDE "gfx/pokemon/egg/anim.asm"
 

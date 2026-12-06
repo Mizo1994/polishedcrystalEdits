@@ -315,6 +315,9 @@ AnimationExtraPointers:
 	dw GrubbinAnimationExtra
 	dw CharjabugAnimationExtra
 	dw VikavoltAnimationExtra
+	dw RowletAnimationExtra
+	dw DartrixAnimationExtra
+	dw DecidueyeAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

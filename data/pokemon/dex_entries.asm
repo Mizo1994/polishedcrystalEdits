@@ -3135,6 +3135,36 @@ VikavoltPokedexEntry::
 	next "flies with grace to"
 	next "throw foes off.@"
 
+SECTION "RowletPokedexEntry", ROMX
+RowletPokedexEntry::
+	db "Grass Quill@"
+	text "It soaks up sun-"
+	next "light by day. At"
+	next "night it glides"
+	page "without a sound and"
+	next "kicks foes before"
+	next "they notice.@"
+
+SECTION "DartrixPokedexEntry", ROMX
+DartrixPokedexEntry::
+	db "Blade Quill@"
+	text "It fusses over its"
+	next "feathers all day."
+	next "It throws sharp"
+	page "quills one after"
+	next "another and rarely"
+	next "misses.@"
+
+SECTION "DecidueyePokedexEntry", ROMX
+DecidueyePokedexEntry::
+	db "Arrow Quill@"
+	text "It hides arrow"
+	next "quills in its wings."
+	next "It fires one in a"
+	page "split second and"
+	next "its shots hit weak"
+	next "points.@"
+
 SECTION "GyaradosRedPokedexEntry", ROMX
 GyaradosRedPokedexEntry::
 	db "Atrocious@"

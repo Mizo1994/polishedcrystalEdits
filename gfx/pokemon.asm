@@ -2022,6 +2022,21 @@ VikavoltFrontpic: INCBIN "gfx/pokemon/vikavolt/front.animated.2bpp.lzp"
 VikavoltBackpic:  INCBIN "gfx/pokemon/vikavolt/back.2bpp.lzp"
 VikavoltFrames:   INCLUDE "gfx/pokemon/vikavolt/frames.asm"
 
+SECTION "Rowlet Pics", ROMX
+RowletFrontpic: INCBIN "gfx/pokemon/rowlet/front.animated.2bpp.lzp"
+RowletBackpic:  INCBIN "gfx/pokemon/rowlet/back.2bpp.lzp"
+RowletFrames:   INCLUDE "gfx/pokemon/rowlet/frames.asm"
+
+SECTION "Dartrix Pics", ROMX
+DartrixFrontpic: INCBIN "gfx/pokemon/dartrix/front.animated.2bpp.lzp"
+DartrixBackpic:  INCBIN "gfx/pokemon/dartrix/back.2bpp.lzp"
+DartrixFrames:   INCLUDE "gfx/pokemon/dartrix/frames.asm"
+
+SECTION "Decidueye Pics", ROMX
+DecidueyeFrontpic: INCBIN "gfx/pokemon/decidueye/front.animated.2bpp.lzp"
+DecidueyeBackpic:  INCBIN "gfx/pokemon/decidueye/back.2bpp.lzp"
+DecidueyeFrames:   INCLUDE "gfx/pokemon/decidueye/frames.asm"
+
 SECTION "SneaselPlain Pics", ROMX
 SneaselPlainFrontpic: INCBIN "gfx/pokemon/sneasel_plain/front.animated.2bpp.lzp"
 SneaselPlainBackpic:  INCBIN "gfx/pokemon/sneasel_plain/back.2bpp.lzp"

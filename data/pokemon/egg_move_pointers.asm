@@ -315,6 +315,9 @@ EggSpeciesMovesPointers::
 	dw GrubbinEggSpeciesMoves           ; Grubbin
 	dw GrubbinEggSpeciesMoves           ; Charjabug
 	dw GrubbinEggSpeciesMoves           ; Vikavolt
+	dw RowletEggSpeciesMoves             ; Rowlet
+	dw RowletEggSpeciesMoves             ; Dartrix
+	dw RowletEggSpeciesMoves             ; Decidueye
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)
