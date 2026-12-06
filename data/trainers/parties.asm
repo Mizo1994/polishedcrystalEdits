@@ -9523,3 +9523,10 @@ ReiGroup:
 	end_trainer
 
 ENDSECTION
+
+SECTION "ExpTest1", ROMX
+ds 12000, $aa
+SECTION "ExpTest2", ROMX
+ds 12000, $aa
+SECTION "ExpTest3", ROMX
+ds 12000, $aa
