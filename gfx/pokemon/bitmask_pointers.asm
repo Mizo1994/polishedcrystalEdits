@@ -329,6 +329,7 @@ BitmasksPointers:
 	dw PrimarinaBitmasks
 	dw CutieflyBitmasks
 	dw RibombeeBitmasks
+	dw FalinksBitmasks
 	dw MareanieBitmasks
 	dw ToxapexBitmasks
 	dw SnomBitmasks

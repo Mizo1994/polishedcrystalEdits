@@ -330,6 +330,7 @@ PokemonNames::
 	rawchar "Primarina@"
 	rawchar "Cutiefly@@"
 	rawchar "Ribombee@@"
+	rawchar "Falinks@@@"
 	rawchar "Mareanie@@"
 	rawchar "Toxapex@@@"
 	rawchar "Snom@@@@@@"

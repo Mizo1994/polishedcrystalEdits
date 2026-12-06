@@ -333,6 +333,7 @@ PokemonPicPointers::
 	pics Primarina
 	pics Cutiefly
 	pics Ribombee
+	pics Falinks
 	pics Mareanie
 	pics Toxapex
 	pics Snom

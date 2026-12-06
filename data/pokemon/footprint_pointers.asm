@@ -330,6 +330,7 @@ FootprintPointers::
 	fardw PrimarinaFootprint
 	fardw CutieflyFootprint
 	fardw RibombeeFootprint
+	fardw FalinksFootprint
 	fardw MareanieFootprint
 	fardw ToxapexFootprint
 	fardw SnomFootprint

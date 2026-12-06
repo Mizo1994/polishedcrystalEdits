@@ -3273,6 +3273,16 @@ RibombeePokedexEntry::
 	next "as tools for"
 	next "fighting.@"
 
+SECTION "FalinksPokedexEntry", ROMX
+FalinksPokedexEntry::
+	db "Formation@"
+	text "Six of them march"
+	next "in rank. The leader"
+	next "signals with its"
+	page "horn, and the rest"
+	next "change formation"
+	next "at once.@"
+
 SECTION "MareaniePokedexEntry", ROMX
 MareaniePokedexEntry::
 	db "Brutal Star@"

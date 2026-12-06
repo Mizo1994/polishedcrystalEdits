@@ -7083,6 +7083,22 @@ endc
 	learnset 56, BUG_BUZZ
 	learnset 64, CALM_MIND
 
+	evos_attacks Falinks
+	learnset 1, PROTECT
+	learnset 1, TACKLE
+	learnset 5, ROCK_SMASH
+	learnset 10, FOCUS_ENERGY
+	learnset 15, HEADBUTT
+	learnset 20, BULK_UP
+	learnset 25, ENDURE
+	learnset 30, REVERSAL
+	learnset 35, EXTREMESPEED
+	learnset 40, BULK_UP
+	learnset 45, REFLECT
+	learnset 50, CLOSE_COMBAT
+	learnset 55, MEGAHORN
+	learnset 60, COUNTER
+
 	evos_attacks Mareanie
 	evo_data EVOLVE_LEVEL, 38, TOXAPEX
 	learnset 1, BITE
@@ -7154,8 +7170,8 @@ endc
 	learnset 52, CALM_MIND
 
 	evos_attacks Goomy
-	evo_data EVOLVE_ITEM, ODD_SOUVENIR, SLIGGOO, HISUIAN_FORM
 	evo_data EVOLVE_LEVEL, 33, SLIGGOO, PLAIN_FORM
+	evo_data EVOLVE_ITEM, ODD_SOUVENIR, SLIGGOO, HISUIAN_FORM
 	learnset 1, ABSORB
 	learnset 1, TACKLE
 	learnset 4, BUBBLE_BEAM

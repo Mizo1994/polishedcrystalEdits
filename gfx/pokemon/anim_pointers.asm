@@ -329,6 +329,7 @@ AnimationPointers:
 	dw PrimarinaAnimation
 	dw CutieflyAnimation
 	dw RibombeeAnimation
+	dw FalinksAnimation
 	dw MareanieAnimation
 	dw ToxapexAnimation
 	dw SnomAnimation

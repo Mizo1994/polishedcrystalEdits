@@ -333,6 +333,7 @@ EvosAttacksPointers::
 	dw PrimarinaEvosAttacks
 	dw CutieflyEvosAttacks
 	dw RibombeeEvosAttacks
+	dw FalinksEvosAttacks
 	dw MareanieEvosAttacks
 	dw ToxapexEvosAttacks
 	dw SnomEvosAttacks
