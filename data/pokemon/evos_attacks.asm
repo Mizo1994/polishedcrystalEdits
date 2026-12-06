@@ -6757,7 +6757,12 @@ endc
 	evo_data EVOLVE_ITEM, LEAF_STONE, FLAPPLE
 	evo_data EVOLVE_ITEM, FIRE_STONE, APPLETUN
 	learnset 1, ASTONISH
+	learnset 1, ABSORB
 	learnset 1, DEFENSE_CURL
+	learnset 5, GROWTH
+	learnset 10, ACID
+	learnset 16, PROTECT
+	learnset 20, DRAGONBREATH
 
 	evos_attacks Flapple
 	learnset 1, ASTONISH
@@ -6943,6 +6948,13 @@ endc
 	learnset 9, ROAR
 	learnset 12, FURY_STRIKES
 	learnset 15, BITE
+	learnset 17, DOUBLE_KICK
+	learnset 21, FIRE_PUNCH
+	learnset 25, SCARY_FACE
+	learnset 29, SWAGGER
+	learnset 33, FLAMETHROWER
+	learnset 38, THRASH
+	learnset 44, FLARE_BLITZ
 
 	evos_attacks Torracat
 	evo_data EVOLVE_LEVEL, 34, INCINEROAR
@@ -6957,6 +6969,9 @@ endc
 	learnset 25, FIRE_PUNCH
 	learnset 30, SCARY_FACE
 	learnset 32, SWAGGER
+	learnset 37, FLAMETHROWER
+	learnset 44, THRASH
+	learnset 50, FLARE_BLITZ
 
 	evos_attacks Incineroar
 	learnset 1, BULK_UP
@@ -6972,6 +6987,7 @@ endc
 	learnset 32, SWAGGER
 	learnset 44, FLAMETHROWER
 	learnset 51, THRASH
+	learnset 55, CRUNCH
 	learnset 58, FLARE_BLITZ
 
 	evos_attacks Spiritomb
@@ -6999,6 +7015,13 @@ endc
 	learnset 9, AQUA_JET
 	learnset 12, CHARM
 	learnset 15, ICY_WIND
+	learnset 20, SING
+	learnset 22, BUBBLE_BEAM
+	learnset 26, ENCORE
+	learnset 30, HEALINGLIGHT
+	learnset 34, HYPER_VOICE
+	learnset 39, MOONBLAST
+	learnset 44, HYDRO_PUMP
 
 	evos_attacks Brionne
 	evo_data EVOLVE_LEVEL, 34, PRIMARINA
@@ -7012,6 +7035,10 @@ endc
 	learnset 20, SING
 	learnset 25, BUBBLE_BEAM
 	learnset 30, ENCORE
+	learnset 33, HEALINGLIGHT
+	learnset 38, HYPER_VOICE
+	learnset 45, MOONBLAST
+	learnset 52, HYDRO_PUMP
 
 	evos_attacks Primarina
 	learnset 1, TACKLE
@@ -7037,6 +7064,11 @@ endc
 	learnset 1, SING
 	learnset 18, DRAINING_KISS
 	learnset 24, PSYBEAM
+	learnset 28, THIEF
+	learnset 37, AGILITY
+	learnset 44, DAZZLINGLEAM
+	learnset 47, BUG_BUZZ
+	learnset 55, CALM_MIND
 
 	evos_attacks Ribombee
 	learnset 1, ABSORB
@@ -7077,6 +7109,10 @@ endc
 	learnset 20, RECOVER
 	learnset 25, PIN_MISSILE
 	learnset 30, TOXIC_SPIKES
+	learnset 35, WATERFALL
+	learnset 42, VENOSHOCK
+	learnset 49, POISON_JAB
+	learnset 56, TOXIC
 
 	evos_attacks Toxapex
 	learnset 1, BITE
@@ -7099,6 +7135,18 @@ endc
 	learnset 4, STUN_SPORE
 	learnset 8, BUG_BITE
 	learnset 12, SMOKESCREEN
+	learnset 16, HAZE
+	learnset 21, CHARM
+	learnset 24, AURORA_BEAM
+	learnset 28, HAIL
+	learnset 32, BUG_BUZZ
+	learnset 36, REFLECT
+	learnset 36, LIGHT_SCREEN
+	learnset 40, BLIZZARD
+	learnset 44, AGILITY
+	learnset 44, BATON_PASS
+	learnset 48, PROTECT
+	learnset 52, CALM_MIND
 
 	evos_attacks Frosmoth
 	learnset 1, ATTRACT
@@ -7136,6 +7184,7 @@ endc
 	learnset 25, WATER_PULSE
 	learnset 30, RAIN_DANCE
 	learnset 35, DRAGON_PULSE
+	learnset 40, SLUDGE_BOMB
 
 	evos_attacks SliggooPlain
 	evo_data EVOLVE_LEVEL, 50, GOODRA, PLAIN_FORM
@@ -7154,6 +7203,7 @@ endc
 	learnset 31, RECOVER
 	learnset 35, DRAGON_PULSE
 	learnset 37, FEINT_ATTACK
+	learnset 40, SLUDGE_BOMB
 	learnset 41, CURSE
 	learnset 45, BODY_SLAM
 
@@ -7174,6 +7224,7 @@ endc
 	learnset 35, DRAGON_PULSE
 	learnset 37, FEINT_ATTACK
 	learnset 41, CURSE
+	learnset 40, SLUDGE_BOMB
 	learnset 45, BODY_SLAM
 	learnset 55, OUTRAGE
 	learnset 67, POWER_WHIP
@@ -7195,6 +7246,7 @@ endc
 	learnset 31, RECOVER
 	learnset 35, DRAGON_PULSE
 	learnset 37, FEINT_ATTACK
+	learnset 40, FLASH_CANNON
 	learnset 41, CURSE
 	learnset 45, BODY_SLAM
 
@@ -7214,6 +7266,7 @@ endc
 	learnset 31, RECOVER
 	learnset 35, DRAGON_PULSE
 	learnset 37, FEINT_ATTACK
+	learnset 40, FLASH_CANNON
 	learnset 41, CURSE
 	learnset 45, BODY_SLAM
 	learnset 55, OUTRAGE
