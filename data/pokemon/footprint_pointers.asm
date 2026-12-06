@@ -303,6 +303,7 @@ FootprintPointers::
 	fardw GarchompFootprint
 	fardw RioluFootprint
 	fardw LucarioFootprint
+	fardw AbsolFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

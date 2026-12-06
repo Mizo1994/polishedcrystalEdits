@@ -306,6 +306,7 @@ EvosAttacksPointers::
 	dw GarchompEvosAttacks
 	dw RioluEvosAttacks
 	dw LucarioEvosAttacks
+	dw AbsolEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	dw GyaradosEvosAttacks

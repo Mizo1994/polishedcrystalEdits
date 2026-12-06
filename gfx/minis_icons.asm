@@ -1512,6 +1512,11 @@ LucarioMini::     INCBIN "gfx/minis/lucario.2bpp.lzp"
 LucarioMiniMask:: INCBIN "gfx/minis/lucario_mask.1bpp.lzp"
 LucarioIcon::     INCBIN "gfx/icons/lucario.2bpp.lzp"
 
+SECTION "Absol Mini Icon", ROMX
+AbsolMini::     INCBIN "gfx/minis/absol.2bpp.lzp"
+AbsolMiniMask:: INCBIN "gfx/minis/absol_mask.1bpp.lzp"
+AbsolIcon::     INCBIN "gfx/icons/absol.2bpp.lzp"
+
 SECTION "UnownB Mini Icon", ROMX
 UnownBMini::     INCBIN "gfx/minis/unown_b.2bpp.lzp"
 UnownBMiniMask:: INCBIN "gfx/minis/unown_b_mask.1bpp.lzp"

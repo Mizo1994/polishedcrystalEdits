@@ -1957,6 +1957,11 @@ LucarioFrontpic: INCBIN "gfx/pokemon/lucario/front.animated.2bpp.lzp"
 LucarioBackpic:  INCBIN "gfx/pokemon/lucario/back.2bpp.lzp"
 LucarioFrames:   INCLUDE "gfx/pokemon/lucario/frames.asm"
 
+SECTION "Absol Pics", ROMX
+AbsolFrontpic: INCBIN "gfx/pokemon/absol/front.animated.2bpp.lzp"
+AbsolBackpic:  INCBIN "gfx/pokemon/absol/back.2bpp.lzp"
+AbsolFrames:   INCLUDE "gfx/pokemon/absol/frames.asm"
+
 SECTION "SneaselPlain Pics", ROMX
 SneaselPlainFrontpic: INCBIN "gfx/pokemon/sneasel_plain/front.animated.2bpp.lzp"
 SneaselPlainBackpic:  INCBIN "gfx/pokemon/sneasel_plain/back.2bpp.lzp"

@@ -3005,6 +3005,16 @@ LucarioPokedexEntry::
 	next "them and employ"
 	next "them in battle.@"
 
+SECTION "AbsolPokedexEntry", ROMX
+AbsolPokedexEntry::
+	db "Disaster@"
+	text "It can sense an"
+	next "approaching dis-"
+	next "aster and appears"
+	page "to warn people,"
+	next "but it is often"
+	next "blamed for them.@"
+
 SECTION "GyaradosRedPokedexEntry", ROMX
 GyaradosRedPokedexEntry::
 	db "Atrocious@"

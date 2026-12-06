@@ -1297,5 +1297,18 @@ RioluEggSpeciesMoves:
 	db MACH_PUNCH
 	db $ff
 
+AbsolEggSpeciesMoves:
+	dp ABSOL, PLAIN_FORM
+	db BATON_PASS
+	db CURSE
+	db DOUBLE_EDGE
+	db FEINT_ATTACK
+	db HEX
+	db MEAN_LOOK
+	db MEGAHORN
+	db PLAY_ROUGH
+	db ZEN_HEADBUTT
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

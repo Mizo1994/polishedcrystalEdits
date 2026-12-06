@@ -250,6 +250,7 @@ GabiteBitmasks:    INCLUDE "gfx/pokemon/gabite/bitmask.asm"
 GarchompBitmasks:    INCLUDE "gfx/pokemon/garchomp/bitmask.asm"
 RioluBitmasks:    INCLUDE "gfx/pokemon/riolu/bitmask.asm"
 LucarioBitmasks:    INCLUDE "gfx/pokemon/lucario/bitmask.asm"
+AbsolBitmasks:    INCLUDE "gfx/pokemon/absol/bitmask.asm"
 
 EggBitmasks:        INCLUDE "gfx/pokemon/egg/bitmask.asm"
 

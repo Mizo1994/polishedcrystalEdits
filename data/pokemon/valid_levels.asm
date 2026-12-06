@@ -307,4 +307,5 @@ endc
 	db 255, 255 ; Garchomp
 	db 255, 255 ; Riolu
 	db 255, 255 ; Lucario
+	db 255, 255 ; Absol
 	assert_table_length NUM_SPECIES

@@ -302,6 +302,7 @@ EggSpeciesMovesPointers::
 	dw GibleEggSpeciesMoves             ; Garchomp
 	dw RioluEggSpeciesMoves             ; Riolu
 	dw RioluEggSpeciesMoves             ; Lucario
+	dw AbsolEggSpeciesMoves             ; Absol
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

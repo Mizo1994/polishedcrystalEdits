@@ -320,6 +320,7 @@ INCLUDE "gfx/pokemon/gabite/front.dimensions"
 INCLUDE "gfx/pokemon/garchomp/front.dimensions"
 INCLUDE "gfx/pokemon/riolu/front.dimensions"
 INCLUDE "gfx/pokemon/lucario/front.dimensions"
+INCLUDE "gfx/pokemon/absol/front.dimensions"
 	assert_list_length NUM_SPECIES
 
 INCLUDE "gfx/pokemon/unown_b/front.dimensions"

@@ -6648,6 +6648,20 @@ endc
 	learnset 56, EXTREMESPEED
 	learnset 60, CLOSE_COMBAT
 
+	evos_attacks Absol
+	learnset 1, SCRATCH
+	learnset 4, LEER
+	learnset 12, QUICK_ATTACK
+	learnset 20, PURSUIT
+	learnset 25, SWORDS_DANCE
+	learnset 28, BITE
+	learnset 33, DOUBLE_TEAM
+	learnset 36, SLASH
+	learnset 41, FUTURE_SIGHT
+	learnset 44, SUCKER_PUNCH
+	learnset 52, NIGHT_SLASH
+	learnset 65, PERISH_SONG
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

@@ -306,6 +306,7 @@ PokemonPicPointers::
 	pics Garchomp
 	pics Riolu
 	pics Lucario
+	pics Absol
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

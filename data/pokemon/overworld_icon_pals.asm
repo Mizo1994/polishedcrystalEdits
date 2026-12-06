@@ -306,6 +306,7 @@ OverworldMonIconColors::
 	iconpal BLUE, BLACK ; GARCHOMP
 	iconpal BLUE, YELLOW ; RIOLU
 	iconpal BLUE, YELLOW ; LUCARIO
+	iconpal TAN_WHITE, TAN_BLUE ; ABSOL
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1

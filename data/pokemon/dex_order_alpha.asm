@@ -3,6 +3,7 @@
 AlphabeticalPokedexOrder:
 	table_width 2
 	dp ABRA
+	dp ABSOL
 	dp AERODACTYL
 	dp AIPOM
 	dp ALAKAZAM

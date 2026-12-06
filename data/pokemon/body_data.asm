@@ -309,6 +309,7 @@ PokemonBodyData:
 	body_data  19,  950, BIPEDAL_TAIL, BLUE   ; GARCHOMP
 	body_data   7,  202, BIPEDAL_TAIL, BLUE   ; RIOLU
 	body_data  12,  540, BIPEDAL_TAIL, BLUE   ; LUCARIO
+	body_data  12,  470, QUADRUPED,    WHITE  ; ABSOL
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

@@ -309,4 +309,5 @@ PokemonCries::
 	mon_cry CRY_TYROGUE,    -$180,  $100 ; Garchomp
 	mon_cry CRY_SLOWKING,    $240,  $0e0 ; Riolu
 	mon_cry CRY_ENTEI,       $02a,  $10b ; Lucario
+	mon_cry CRY_VENONAT,    -$11a,  $100 ; Absol
 	assert_table_length NUM_SPECIES

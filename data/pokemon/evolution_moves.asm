@@ -306,6 +306,7 @@ endc
 	db CRUNCH       ; GARCHOMP
 	db NO_MOVE      ; RIOLU
 	db AURA_SPHERE  ; LUCARIO
+	db NO_MOVE      ; ABSOL
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

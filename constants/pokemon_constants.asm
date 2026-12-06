@@ -325,8 +325,9 @@
 	const GARCHOMP   ; 12c
 	const RIOLU      ; 12d
 	const LUCARIO    ; 12e
-DEF NUM_SPECIES EQU const_value - 1 ; 12e
-DEF NUM_POKEMON EQU NUM_SPECIES - (2 * HIGH(NUM_SPECIES)) ; 12c
+	const ABSOL      ; 12f
+DEF NUM_SPECIES EQU const_value - 1 ; 12f
+DEF NUM_POKEMON EQU NUM_SPECIES - (2 * HIGH(NUM_SPECIES)) ; 12d
 
 DEF CANCEL EQU -1
 
@@ -356,165 +357,165 @@ ENDM
 DEF NO_FORM EQU 0
 DEF PLAIN_FORM EQU 1
 
-DEF FIRST_COSMETIC_FORM_MON EQU const_value ; 12f
+DEF FIRST_COSMETIC_FORM_MON EQU const_value ; 130
 
 ; unown
 	ext_const_def 1, UNOWN_A_FORM    ;     (01)
-	ext_const UNOWN_B_FORM           ; 12f (02)
-	ext_const UNOWN_C_FORM           ; 130 (03)
-	ext_const UNOWN_D_FORM           ; 131 (04)
-	ext_const UNOWN_E_FORM           ; 132 (05)
-	ext_const UNOWN_F_FORM           ; 133 (06)
-	ext_const UNOWN_G_FORM           ; 134 (07)
-	ext_const UNOWN_H_FORM           ; 135 (08)
-	ext_const UNOWN_I_FORM           ; 136 (09)
-	ext_const UNOWN_J_FORM           ; 137 (0a)
-	ext_const UNOWN_K_FORM           ; 138 (0b)
-	ext_const UNOWN_L_FORM           ; 139 (0c)
-	ext_const UNOWN_M_FORM           ; 13a (0d)
-	ext_const UNOWN_N_FORM           ; 13b (0e)
-	ext_const UNOWN_O_FORM           ; 13c (0f)
-	ext_const UNOWN_P_FORM           ; 13d (10)
-	ext_const UNOWN_Q_FORM           ; 13e (11)
-	ext_const UNOWN_R_FORM           ; 13f (12)
-	ext_const UNOWN_S_FORM           ; 140 (13)
-	ext_const UNOWN_T_FORM           ; 141 (14)
-	ext_const UNOWN_U_FORM           ; 142 (15)
-	ext_const UNOWN_V_FORM           ; 143 (16)
-	ext_const UNOWN_W_FORM           ; 144 (17)
-	ext_const UNOWN_X_FORM           ; 145 (18)
-	ext_const UNOWN_Y_FORM           ; 146 (19)
-	ext_const UNOWN_Z_FORM           ; 147 (1a)
-	ext_const UNOWN_EXCLAMATION_FORM ; 148 (1b)
-	ext_const UNOWN_QUESTION_FORM    ; 149 (1c)
+	ext_const UNOWN_B_FORM           ; 130 (02)
+	ext_const UNOWN_C_FORM           ; 131 (03)
+	ext_const UNOWN_D_FORM           ; 132 (04)
+	ext_const UNOWN_E_FORM           ; 133 (05)
+	ext_const UNOWN_F_FORM           ; 134 (06)
+	ext_const UNOWN_G_FORM           ; 135 (07)
+	ext_const UNOWN_H_FORM           ; 136 (08)
+	ext_const UNOWN_I_FORM           ; 137 (09)
+	ext_const UNOWN_J_FORM           ; 138 (0a)
+	ext_const UNOWN_K_FORM           ; 139 (0b)
+	ext_const UNOWN_L_FORM           ; 13a (0c)
+	ext_const UNOWN_M_FORM           ; 13b (0d)
+	ext_const UNOWN_N_FORM           ; 13c (0e)
+	ext_const UNOWN_O_FORM           ; 13d (0f)
+	ext_const UNOWN_P_FORM           ; 13e (10)
+	ext_const UNOWN_Q_FORM           ; 13f (11)
+	ext_const UNOWN_R_FORM           ; 140 (12)
+	ext_const UNOWN_S_FORM           ; 141 (13)
+	ext_const UNOWN_T_FORM           ; 142 (14)
+	ext_const UNOWN_U_FORM           ; 143 (15)
+	ext_const UNOWN_V_FORM           ; 144 (16)
+	ext_const UNOWN_W_FORM           ; 145 (17)
+	ext_const UNOWN_X_FORM           ; 146 (18)
+	ext_const UNOWN_Y_FORM           ; 147 (19)
+	ext_const UNOWN_Z_FORM           ; 148 (1a)
+	ext_const UNOWN_EXCLAMATION_FORM ; 149 (1b)
+	ext_const UNOWN_QUESTION_FORM    ; 14a (1c)
 DEF NUM_UNOWN EQU ext_const_value - 1
 
 ; arbok
 	ext_const_def 1, ARBOK_JOHTO_FORM ; (1)
-	ext_const ARBOK_KANTO_FORM    ; 14a (2)
-	ext_const ARBOK_ORANGE_FORM   ; 14b (3)
-	ext_const ARBOK_KOGA_FORM     ; 14c (4)
-	ext_const ARBOK_AGATHA_FORM   ; 14d (5)
-	ext_const ARBOK_ARIANA_FORM   ; 14e (6)
+	ext_const ARBOK_KANTO_FORM    ; 14b (2)
+	ext_const ARBOK_ORANGE_FORM   ; 14c (3)
+	ext_const ARBOK_KOGA_FORM     ; 14d (4)
+	ext_const ARBOK_AGATHA_FORM   ; 14e (5)
+	ext_const ARBOK_ARIANA_FORM   ; 14f (6)
 DEF NUM_ARBOK EQU ext_const_value - 1
 
 ; pikachu
 	ext_const_def 2
-	ext_const PIKACHU_FLY_FORM    ; 14f (2)
-	ext_const PIKACHU_SURF_FORM   ; 150 (3)
-	ext_const PIKACHU_RED_FORM    ; 151 (4)
-	ext_const PIKACHU_YELLOW_FORM ; 152 (5)
-	ext_const PIKACHU_SPARK_FORM  ; 153 (6)
+	ext_const PIKACHU_FLY_FORM    ; 150 (2)
+	ext_const PIKACHU_SURF_FORM   ; 151 (3)
+	ext_const PIKACHU_RED_FORM    ; 152 (4)
+	ext_const PIKACHU_YELLOW_FORM ; 153 (5)
+	ext_const PIKACHU_SPARK_FORM  ; 154 (6)
 DEF NUM_PIKACHU EQU ext_const_value - 1
 
 ; pichu
 	ext_const_def 2
-	ext_const PICHU_SPIKY_EARED_FORM ; 154 (2)
+	ext_const PICHU_SPIKY_EARED_FORM ; 155 (2)
 
 ; magikarp
 	ext_const_def 2
-	ext_const MAGIKARP_SKELLY_FORM    ; 155 (02)
-	ext_const MAGIKARP_CALICO1_FORM   ; 156 (03)
-	ext_const MAGIKARP_CALICO2_FORM   ; 157 (04)
-	ext_const MAGIKARP_CALICO3_FORM   ; 158 (05)
-	ext_const MAGIKARP_TWO_TONE_FORM  ; 159 (06)
-	ext_const MAGIKARP_ORCA_FORM      ; 15a (07)
-	ext_const MAGIKARP_DAPPLES_FORM   ; 15b (08)
-	ext_const MAGIKARP_TIGER_FORM     ; 15c (09)
-	ext_const MAGIKARP_ZEBRA_FORM     ; 15d (0a)
-	ext_const MAGIKARP_STRIPE_FORM    ; 15e (0b)
-	ext_const MAGIKARP_BUBBLES_FORM   ; 15f (0c)
-	ext_const MAGIKARP_DIAMONDS_FORM  ; 160 (0d)
-	ext_const MAGIKARP_PATCHES_FORM   ; 161 (0e)
-	ext_const MAGIKARP_FOREHEAD1_FORM ; 162 (0f)
-	ext_const MAGIKARP_MASK1_FORM     ; 163 (10)
-	ext_const MAGIKARP_FOREHEAD2_FORM ; 164 (11)
-	ext_const MAGIKARP_MASK2_FORM     ; 165 (12)
-	ext_const MAGIKARP_SAUCY_FORM     ; 166 (13)
-	ext_const MAGIKARP_RAINDROP_FORM  ; 167 (14)
+	ext_const MAGIKARP_SKELLY_FORM    ; 156 (02)
+	ext_const MAGIKARP_CALICO1_FORM   ; 157 (03)
+	ext_const MAGIKARP_CALICO2_FORM   ; 158 (04)
+	ext_const MAGIKARP_CALICO3_FORM   ; 159 (05)
+	ext_const MAGIKARP_TWO_TONE_FORM  ; 15a (06)
+	ext_const MAGIKARP_ORCA_FORM      ; 15b (07)
+	ext_const MAGIKARP_DAPPLES_FORM   ; 15c (08)
+	ext_const MAGIKARP_TIGER_FORM     ; 15d (09)
+	ext_const MAGIKARP_ZEBRA_FORM     ; 15e (0a)
+	ext_const MAGIKARP_STRIPE_FORM    ; 15f (0b)
+	ext_const MAGIKARP_BUBBLES_FORM   ; 160 (0c)
+	ext_const MAGIKARP_DIAMONDS_FORM  ; 161 (0d)
+	ext_const MAGIKARP_PATCHES_FORM   ; 162 (0e)
+	ext_const MAGIKARP_FOREHEAD1_FORM ; 163 (0f)
+	ext_const MAGIKARP_MASK1_FORM     ; 164 (10)
+	ext_const MAGIKARP_FOREHEAD2_FORM ; 165 (11)
+	ext_const MAGIKARP_MASK2_FORM     ; 166 (12)
+	ext_const MAGIKARP_SAUCY_FORM     ; 167 (13)
+	ext_const MAGIKARP_RAINDROP_FORM  ; 168 (14)
 DEF NUM_MAGIKARP EQU ext_const_value - 1 ; 14
 
 DEF NUM_COSMETIC_FORMS EQU const_value - FIRST_COSMETIC_FORM_MON ; 38
 
-DEF FIRST_VARIANT_FORM_MON EQU const_value ; 168
+DEF FIRST_VARIANT_FORM_MON EQU const_value ; 169
 
 ; gyarados
 	ext_const_def NUM_MAGIKARP + 1
-	ext_const GYARADOS_RED_FORM ; 168 (15)
+	ext_const GYARADOS_RED_FORM ; 169 (15)
 
 ; mewtwo
 	ext_const_def 2
-	ext_const MEWTWO_ARMORED_FORM ; 169 (2)
+	ext_const MEWTWO_ARMORED_FORM ; 16a (2)
 
 ; dudunsparce
 	ext_const_def 1, DUDUNSPARCE_TWO_SEGMENT_FORM ;     (1)
-	ext_const DUDUNSPARCE_THREE_SEGMENT_FORM      ; 16a (2)
+	ext_const DUDUNSPARCE_THREE_SEGMENT_FORM      ; 16b (2)
 
 ; alolan forms
 DEF ALOLAN_FORM EQU 2
-	const_skip ; 16b rattata
-	const_skip ; 16c raticate
-	const_skip ; 16d raichu
-	const_skip ; 16e sandshrew
-	const_skip ; 16f sandslash
-	const_skip ; 170 vulpix
-	const_skip ; 171 ninetales
-	const_skip ; 172 diglett
-	const_skip ; 173 dugtrio
-	const_skip ; 174 meowth
-	const_skip ; 175 persian
-	const_skip ; 176 geodude
-	const_skip ; 177 graveler
-	const_skip ; 178 golem
-	const_skip ; 179 grimer
-	const_skip ; 17a muk
-	const_skip ; 17b exeggutor
-	const_skip ; 17c marowak
+	const_skip ; 16c rattata
+	const_skip ; 16d raticate
+	const_skip ; 16e raichu
+	const_skip ; 16f sandshrew
+	const_skip ; 170 sandslash
+	const_skip ; 171 vulpix
+	const_skip ; 172 ninetales
+	const_skip ; 173 diglett
+	const_skip ; 174 dugtrio
+	const_skip ; 175 meowth
+	const_skip ; 176 persian
+	const_skip ; 177 geodude
+	const_skip ; 178 graveler
+	const_skip ; 179 golem
+	const_skip ; 17a grimer
+	const_skip ; 17b muk
+	const_skip ; 17c exeggutor
+	const_skip ; 17d marowak
 
 ; galarian forms
 DEF GALARIAN_FORM EQU 3
-	const_skip ; 17d meowth
-	const_skip ; 17e ponyta
-	const_skip ; 17f rapidash
-	const_skip ; 180 slowpoke
-	const_skip ; 181 slowbro
-	const_skip ; 182 farfetch'd
-	const_skip ; 183 weezing
-	const_skip ; 184 mr. mime
-	const_skip ; 185 articuno
-	const_skip ; 186 zapdos
-	const_skip ; 187 moltres
-	const_skip ; 188 slowking
-	const_skip ; 189 corsola
+	const_skip ; 17e meowth
+	const_skip ; 17f ponyta
+	const_skip ; 180 rapidash
+	const_skip ; 181 slowpoke
+	const_skip ; 182 slowbro
+	const_skip ; 183 farfetch'd
+	const_skip ; 184 weezing
+	const_skip ; 185 mr. mime
+	const_skip ; 186 articuno
+	const_skip ; 187 zapdos
+	const_skip ; 188 moltres
+	const_skip ; 189 slowking
+	const_skip ; 18a corsola
 
 ; hisuian forms
 DEF HISUIAN_FORM EQU 4
-	const_skip ; 18a growlithe
-	const_skip ; 18b arcanine
-	const_skip ; 18c voltorb
-	const_skip ; 18d electrode
-	const_skip ; 18e typhlosion
-	const_skip ; 18f qwilfish
-	const_skip ; 190 sneasel
+	const_skip ; 18b growlithe
+	const_skip ; 18c arcanine
+	const_skip ; 18d voltorb
+	const_skip ; 18e electrode
+	const_skip ; 18f typhlosion
+	const_skip ; 190 qwilfish
+	const_skip ; 191 sneasel
 
 ; paldean forms
 DEF PALDEAN_FORM EQU 5
-	const_skip ; 191 wooper
-	const_skip ; 192 tauros
+	const_skip ; 192 wooper
+	const_skip ; 193 tauros
 
 ; tauros
 	ext_const_def 2
-	ext_const TAUROS_PALDEAN_FIRE_FORM  ; 193 (2)
-	ext_const TAUROS_PALDEAN_WATER_FORM ; 194 (3)
+	ext_const TAUROS_PALDEAN_FIRE_FORM  ; 194 (2)
+	ext_const TAUROS_PALDEAN_WATER_FORM ; 195 (3)
 
 ; ursaluna
 	ext_const_def 2
-	ext_const URSALUNA_BLOODMOON_FORM ; 195 (2)
+	ext_const URSALUNA_BLOODMOON_FORM ; 196 (2)
 
 DEF NUM_VARIANT_FORMS EQU const_value - FIRST_VARIANT_FORM_MON ; 2f
 
 ; these constants include EGG and a dummy entry as species
-DEF NUM_UNIQUE_POKEMON EQU const_value - 1 ; 195
+DEF NUM_UNIQUE_POKEMON EQU const_value - 1 ; 196
 DEF NUM_EXT_POKEMON EQU NUM_UNIQUE_POKEMON - NUM_COSMETIC_FORMS ; 150
 
 ; padding for wDexMons

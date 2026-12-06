@@ -303,4 +303,5 @@ PokemonNames::
 	rawchar "Garchomp@@"
 	rawchar "Riolu@@@@@"
 	rawchar "Lucario@@@"
+	rawchar "Absol@@@@@"
 	assert_table_length NUM_SPECIES + 1

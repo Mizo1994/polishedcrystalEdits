@@ -344,6 +344,7 @@ INCLUDE "data/pokemon/base_stats/gabite.asm"
 INCLUDE "data/pokemon/base_stats/garchomp.asm"
 INCLUDE "data/pokemon/base_stats/riolu.asm"
 INCLUDE "data/pokemon/base_stats/lucario.asm"
+INCLUDE "data/pokemon/base_stats/absol.asm"
 	assert_table_length NUM_SPECIES
 
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red

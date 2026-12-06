@@ -250,6 +250,7 @@ GabiteAnimation:    INCLUDE "gfx/pokemon/gabite/anim.asm"
 GarchompAnimation:    INCLUDE "gfx/pokemon/garchomp/anim.asm"
 RioluAnimation:    INCLUDE "gfx/pokemon/riolu/anim.asm"
 LucarioAnimation:    INCLUDE "gfx/pokemon/lucario/anim.asm"
+AbsolAnimation:    INCLUDE "gfx/pokemon/absol/anim.asm"
 
 EggAnimation:        INCLUDE "gfx/pokemon/egg/anim.asm"
 

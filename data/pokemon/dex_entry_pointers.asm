@@ -303,6 +303,7 @@ PokedexDataPointerTable:
 	dba GarchompPokedexEntry
 	dba RioluPokedexEntry
 	dba LucarioPokedexEntry
+	dba AbsolPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

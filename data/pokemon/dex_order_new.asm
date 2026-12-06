@@ -302,4 +302,5 @@ NewPokedexOrder:
 	dp GARCHOMP
 	dp RIOLU
 	dp LUCARIO
+	dp ABSOL
 	assert_table_length NUM_POKEMON

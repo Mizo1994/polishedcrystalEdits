@@ -302,6 +302,7 @@ AnimationExtraPointers:
 	dw GarchompAnimationExtra
 	dw RioluAnimationExtra
 	dw LucarioAnimationExtra
+	dw AbsolAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

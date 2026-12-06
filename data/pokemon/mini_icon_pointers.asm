@@ -306,6 +306,7 @@ MiniIconPointers:
 	mini_icon Garchomp
 	mini_icon Riolu
 	mini_icon Lucario
+	mini_icon Absol
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB
