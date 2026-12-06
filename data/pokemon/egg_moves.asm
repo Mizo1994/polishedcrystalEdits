@@ -1363,6 +1363,7 @@ GlimmetEggSpeciesMoves:
 
 SpiritombEggSpeciesMoves:
 	dp SPIRITOMB, PLAIN_FORM
+	db TOXIC
 	db DESTINY_BOND
 	db DISABLE
 	db PAIN_SPLIT

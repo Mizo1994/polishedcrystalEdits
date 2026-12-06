@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for SPIRITOMB, PRESSURE, PRESSURE, INFILTRATOR
+	abilities_for SPIRITOMB, PRESSURE, PRESSURE, CURSED_BODY
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_INDETERMINATE, EGG_INDETERMINATE ; egg groups
 

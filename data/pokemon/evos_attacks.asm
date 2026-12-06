@@ -6941,6 +6941,7 @@ endc
 	learnset 3, EMBER
 	learnset 6, LICK
 	learnset 9, ROAR
+	learnset 12, FURY_STRIKES
 	learnset 15, BITE
 
 	evos_attacks Torracat
@@ -6950,6 +6951,7 @@ endc
 	learnset 1, EMBER
 	learnset 1, LICK
 	learnset 9, ROAR
+	learnset 12, FURY_STRIKES
 	learnset 15, BITE
 	learnset 20, DOUBLE_KICK
 	learnset 25, FIRE_PUNCH
@@ -6962,6 +6964,7 @@ endc
 	learnset 1, EMBER
 	learnset 1, LICK
 	learnset 9, ROAR
+	learnset 12, FURY_STRIKES
 	learnset 15, BITE
 	learnset 20, DOUBLE_KICK
 	learnset 25, FIRE_PUNCH
@@ -6974,8 +6977,12 @@ endc
 	evos_attacks Spiritomb
 	learnset 1, CONFUSE_RAY
 	learnset 1, NIGHT_SHADE
+	learnset 5, ASTONISH
+	learnset 10, CURSE
+	learnset 15, FEINT_ATTACK
 	learnset 20, NASTY_PLOT
 	learnset 25, HEX
+	learnset 30, CONFUSE_RAY
 	learnset 35, SUCKER_PUNCH
 	learnset 40, CURSE
 	learnset 45, SHADOW_BALL
