@@ -266,6 +266,8 @@ VikavoltBitmasks:    INCLUDE "gfx/pokemon/vikavolt/bitmask.asm"
 RowletBitmasks:    INCLUDE "gfx/pokemon/rowlet/bitmask.asm"
 DartrixBitmasks:    INCLUDE "gfx/pokemon/dartrix/bitmask.asm"
 DecidueyeBitmasks:    INCLUDE "gfx/pokemon/decidueye/bitmask.asm"
+GlimmetBitmasks:    INCLUDE "gfx/pokemon/glimmet/bitmask.asm"
+GlimmoraBitmasks:    INCLUDE "gfx/pokemon/glimmora/bitmask.asm"
 
 EggBitmasks:        INCLUDE "gfx/pokemon/egg/bitmask.asm"
 

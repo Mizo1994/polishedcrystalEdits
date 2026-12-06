@@ -2037,6 +2037,16 @@ DecidueyeFrontpic: INCBIN "gfx/pokemon/decidueye/front.animated.2bpp.lzp"
 DecidueyeBackpic:  INCBIN "gfx/pokemon/decidueye/back.2bpp.lzp"
 DecidueyeFrames:   INCLUDE "gfx/pokemon/decidueye/frames.asm"
 
+SECTION "Glimmet Pics", ROMX
+GlimmetFrontpic: INCBIN "gfx/pokemon/glimmet/front.animated.2bpp.lzp"
+GlimmetBackpic:  INCBIN "gfx/pokemon/glimmet/back.2bpp.lzp"
+GlimmetFrames:   INCLUDE "gfx/pokemon/glimmet/frames.asm"
+
+SECTION "Glimmora Pics", ROMX
+GlimmoraFrontpic: INCBIN "gfx/pokemon/glimmora/front.animated.2bpp.lzp"
+GlimmoraBackpic:  INCBIN "gfx/pokemon/glimmora/back.2bpp.lzp"
+GlimmoraFrames:   INCLUDE "gfx/pokemon/glimmora/frames.asm"
+
 SECTION "SneaselPlain Pics", ROMX
 SneaselPlainFrontpic: INCBIN "gfx/pokemon/sneasel_plain/front.animated.2bpp.lzp"
 SneaselPlainBackpic:  INCBIN "gfx/pokemon/sneasel_plain/back.2bpp.lzp"

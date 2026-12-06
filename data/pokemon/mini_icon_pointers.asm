@@ -322,6 +322,8 @@ MiniIconPointers:
 	mini_icon Rowlet
 	mini_icon Dartrix
 	mini_icon Decidueye
+	mini_icon Glimmet
+	mini_icon Glimmora
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

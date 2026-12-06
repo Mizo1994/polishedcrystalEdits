@@ -318,6 +318,8 @@ AnimationExtraPointers:
 	dw RowletAnimationExtra
 	dw DartrixAnimationExtra
 	dw DecidueyeAnimationExtra
+	dw GlimmetAnimationExtra
+	dw GlimmoraAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

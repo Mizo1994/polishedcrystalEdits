@@ -323,4 +323,6 @@ endc
 	db 255, 255 ; Rowlet
 	db 255, 255 ; Dartrix
 	db 255, 255 ; Decidueye
+	db 255, 255 ; Glimmet
+	db 255, 255 ; Glimmora
 	assert_table_length NUM_SPECIES

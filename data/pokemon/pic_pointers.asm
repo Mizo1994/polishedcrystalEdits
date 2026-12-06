@@ -322,6 +322,8 @@ PokemonPicPointers::
 	pics Rowlet
 	pics Dartrix
 	pics Decidueye
+	pics Glimmet
+	pics Glimmora
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

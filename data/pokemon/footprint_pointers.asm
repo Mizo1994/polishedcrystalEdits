@@ -319,6 +319,8 @@ FootprintPointers::
 	fardw RowletFootprint
 	fardw DartrixFootprint
 	fardw DecidueyeFootprint
+	fardw GlimmetFootprint
+	fardw GlimmoraFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

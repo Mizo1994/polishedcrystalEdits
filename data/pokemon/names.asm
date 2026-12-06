@@ -319,4 +319,6 @@ PokemonNames::
 	rawchar "Rowlet@@@@"
 	rawchar "Dartrix@@@"
 	rawchar "Decidueye@"
+	rawchar "Glimmet@@@"
+	rawchar "Glimmora@@"
 	assert_table_length NUM_SPECIES + 1
