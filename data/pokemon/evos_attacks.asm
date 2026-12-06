@@ -7036,6 +7036,7 @@ endc
 	learnset 1, STUN_SPORE
 	learnset 1, SING
 	learnset 18, DRAINING_KISS
+	learnset 24, PSYBEAM
 
 	evos_attacks Ribombee
 	learnset 1, ABSORB
@@ -7043,6 +7044,7 @@ endc
 	learnset 1, STUN_SPORE
 	learnset 1, SING
 	learnset 18, DRAINING_KISS
+	learnset 24, PSYBEAM
 	learnset 32, THIEF
 	learnset 40, AGILITY
 	learnset 48, DAZZLINGLEAM
