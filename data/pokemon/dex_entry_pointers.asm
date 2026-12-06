@@ -336,8 +336,8 @@ PokedexDataPointerTable:
 	dba SnomPokedexEntry
 	dba FrosmothPokedexEntry
 	dba GoomyPokedexEntry
-	dba SliggooPokedexEntry
-	dba GoodraPokedexEntry
+	dba SliggooPlainPokedexEntry
+	dba GoodraPlainPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry
@@ -386,6 +386,8 @@ PokedexDataPointerTable:
 	dba TyphlosionHisuianPokedexEntry
 	dba QwilfishHisuianPokedexEntry
 	dba SneaselHisuianPokedexEntry
+	dba SliggooHisuianPokedexEntry
+	dba GoodraHisuianPokedexEntry
 
 	dba WooperPaldeanPokedexEntry
 	dba TaurosPaldeanPokedexEntry

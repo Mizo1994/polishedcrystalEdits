@@ -339,8 +339,8 @@ PokemonPicPointers::
 	pics Snom
 	pics Frosmoth
 	pics Goomy
-	pics Sliggoo
-	pics Goodra
+	pics SliggooPlain
+	pics GoodraPlain
 	assert_table_length NUM_SPECIES
 
 	pics UnownB
@@ -453,6 +453,8 @@ PokemonPicPointers::
 	pics TyphlosionHisuian
 	pics QwilfishHisuian
 	pics SneaselHisuian
+	pics SliggooHisuian
+	pics GoodraHisuian
 
 	pics WooperPaldean
 	pics TaurosPaldean

@@ -7122,7 +7122,8 @@ endc
 	learnset 52, CALM_MIND
 
 	evos_attacks Goomy
-	evo_data EVOLVE_LEVEL, 40, SLIGGOO
+	evo_data EVOLVE_LEVEL, 33, SLIGGOO, PLAIN_FORM
+	evo_data EVOLVE_LEVEL, 33, SLIGGOO, HISUIAN_FORM
 	learnset 1, ABSORB
 	learnset 1, TACKLE
 	learnset 4, BUBBLE_BEAM
@@ -7136,8 +7137,8 @@ endc
 	learnset 30, RAIN_DANCE
 	learnset 35, DRAGON_PULSE
 
-	evos_attacks Sliggoo
-	evo_data EVOLVE_LEVEL, 33, GOODRA
+	evos_attacks SliggooPlain
+	evo_data EVOLVE_LEVEL, 50, GOODRA, PLAIN_FORM
 	learnset 1, ABSORB
 	learnset 1, TACKLE
 	learnset 4, BUBBLE_BEAM
@@ -7156,7 +7157,7 @@ endc
 	learnset 41, CURSE
 	learnset 45, BODY_SLAM
 
-	evos_attacks Goodra
+	evos_attacks GoodraPlain
 	learnset 1, TACKLE
 	learnset 1, ABSORB
 	learnset 4, BUBBLE_BEAM
@@ -7176,6 +7177,47 @@ endc
 	learnset 45, BODY_SLAM
 	learnset 55, OUTRAGE
 	learnset 67, POWER_WHIP
+
+	evos_attacks SliggooHisuian
+	evo_data EVOLVE_LEVEL, 50, GOODRA, HISUIAN_FORM
+	learnset 1, ABSORB
+	learnset 1, TACKLE
+	learnset 4, BUBBLE_BEAM
+	learnset 7, PROTECT
+	learnset 10, DRAGONBREATH
+	learnset 13, CHARM
+	learnset 16, METAL_CLAW
+	learnset 19, REVERSAL
+	learnset 22, MUD_SLAP
+	learnset 25, WATER_PULSE
+	learnset 28, IRON_HEAD
+	learnset 30, RAIN_DANCE
+	learnset 31, RECOVER
+	learnset 35, DRAGON_PULSE
+	learnset 37, FEINT_ATTACK
+	learnset 41, CURSE
+	learnset 45, BODY_SLAM
+
+	evos_attacks GoodraHisuian
+	learnset 1, ABSORB
+	learnset 1, TACKLE
+	learnset 4, BUBBLE_BEAM
+	learnset 7, PROTECT
+	learnset 10, DRAGONBREATH
+	learnset 13, CHARM
+	learnset 16, METAL_CLAW
+	learnset 19, REVERSAL
+	learnset 22, MUD_SLAP
+	learnset 25, WATER_PULSE
+	learnset 28, IRON_HEAD
+	learnset 30, RAIN_DANCE
+	learnset 31, RECOVER
+	learnset 35, DRAGON_PULSE
+	learnset 37, FEINT_ATTACK
+	learnset 41, CURSE
+	learnset 45, BODY_SLAM
+	learnset 55, OUTRAGE
+	learnset 67, FLASH_CANNON
 
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:

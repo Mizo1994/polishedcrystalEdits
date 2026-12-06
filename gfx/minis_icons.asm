@@ -2022,6 +2022,16 @@ SneaselHisuianMini::     INCBIN "gfx/minis/sneasel_hisuian.2bpp.lzp"
 SneaselHisuianMiniMask:: INCBIN "gfx/minis/sneasel_hisuian_mask.1bpp.lzp"
 SneaselHisuianIcon::     INCBIN "gfx/icons/sneasel_hisuian.2bpp.lzp"
 
+SECTION "SliggooHisuian Mini Icon", ROMX
+SliggooHisuianMini::     INCBIN "gfx/minis/sliggoo_hisuian.2bpp.lzp"
+SliggooHisuianMiniMask:: INCBIN "gfx/minis/sliggoo_hisuian_mask.1bpp.lzp"
+SliggooHisuianIcon::     INCBIN "gfx/icons/sliggoo_hisuian.2bpp.lzp"
+
+SECTION "GoodraHisuian Mini Icon", ROMX
+GoodraHisuianMini::     INCBIN "gfx/minis/goodra_hisuian.2bpp.lzp"
+GoodraHisuianMiniMask:: INCBIN "gfx/minis/goodra_hisuian_mask.1bpp.lzp"
+GoodraHisuianIcon::     INCBIN "gfx/icons/goodra_hisuian.2bpp.lzp"
+
 SECTION "WooperPaldean Mini Icon", ROMX
 WooperPaldeanMini::     INCBIN "gfx/minis/wooper_paldean.2bpp.lzp"
 WooperPaldeanMiniMask:: INCBIN "gfx/minis/wooper_paldean_mask.1bpp.lzp"

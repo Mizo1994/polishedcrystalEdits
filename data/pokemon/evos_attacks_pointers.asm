@@ -339,8 +339,8 @@ EvosAttacksPointers::
 	dw SnomEvosAttacks
 	dw FrosmothEvosAttacks
 	dw GoomyEvosAttacks
-	dw SliggooEvosAttacks
-	dw GoodraEvosAttacks
+	dw SliggooPlainEvosAttacks
+	dw GoodraPlainEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	dw GyaradosEvosAttacks
@@ -389,6 +389,8 @@ EvosAttacksPointers::
 	dw TyphlosionHisuianEvosAttacks
 	dw QwilfishHisuianEvosAttacks
 	dw SneaselHisuianEvosAttacks
+	dw SliggooHisuianEvosAttacks
+	dw GoodraHisuianEvosAttacks
 
 	dw WooperPaldeanEvosAttacks
 	dw TaurosPaldeanEvosAttacks

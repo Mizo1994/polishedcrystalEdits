@@ -531,25 +531,27 @@ DEF HISUIAN_FORM EQU 4
 	const_skip ; 1b3 typhlosion
 	const_skip ; 1b4 qwilfish
 	const_skip ; 1b5 sneasel
+	const_skip ; 1b6 sliggoo
+	const_skip ; 1b7 goodra
 
 ; paldean forms
 DEF PALDEAN_FORM EQU 5
-	const_skip ; 1b6 wooper
-	const_skip ; 1b7 tauros
+	const_skip ; 1b8 wooper
+	const_skip ; 1b9 tauros
 
 ; tauros
 	ext_const_def 2
-	ext_const TAUROS_PALDEAN_FIRE_FORM  ; 1b8 (2)
-	ext_const TAUROS_PALDEAN_WATER_FORM ; 1b9 (3)
+	ext_const TAUROS_PALDEAN_FIRE_FORM  ; 1ba (2)
+	ext_const TAUROS_PALDEAN_WATER_FORM ; 1bb (3)
 
 ; ursaluna
 	ext_const_def 2
-	ext_const URSALUNA_BLOODMOON_FORM ; 1ba (2)
+	ext_const URSALUNA_BLOODMOON_FORM ; 1bc (2)
 
 DEF NUM_VARIANT_FORMS EQU const_value - FIRST_VARIANT_FORM_MON ; 2f
 
 ; these constants include EGG and a dummy entry as species
-DEF NUM_UNIQUE_POKEMON EQU const_value - 1 ; 1ba
+DEF NUM_UNIQUE_POKEMON EQU const_value - 1 ; 1bc
 DEF NUM_EXT_POKEMON EQU NUM_UNIQUE_POKEMON - NUM_COSMETIC_FORMS ; 150
 
 ; padding for wDexMons

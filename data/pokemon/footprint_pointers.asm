@@ -386,6 +386,8 @@ FootprintPointers::
 	fardw TyphlosionFootprint
 	fardw QwilfishFootprint
 	fardw SneaselFootprint
+	fardw SliggooFootprint
+	fardw GoodraFootprint
 
 	fardw WooperFootprint
 	fardw TaurosFootprint

@@ -377,8 +377,8 @@ INCLUDE "data/pokemon/base_stats/toxapex.asm"
 INCLUDE "data/pokemon/base_stats/snom.asm"
 INCLUDE "data/pokemon/base_stats/frosmoth.asm"
 INCLUDE "data/pokemon/base_stats/goomy.asm"
-INCLUDE "data/pokemon/base_stats/sliggoo.asm"
-INCLUDE "data/pokemon/base_stats/goodra.asm"
+INCLUDE "data/pokemon/base_stats/sliggoo_plain.asm"
+INCLUDE "data/pokemon/base_stats/goodra_plain.asm"
 	assert_table_length NUM_SPECIES
 
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red
@@ -427,6 +427,8 @@ INCLUDE "data/pokemon/base_stats/electrode_hisuian.asm"
 INCLUDE "data/pokemon/base_stats/typhlosion_hisuian.asm"
 INCLUDE "data/pokemon/base_stats/qwilfish_hisuian.asm"
 INCLUDE "data/pokemon/base_stats/sneasel_hisuian.asm"
+INCLUDE "data/pokemon/base_stats/sliggoo_hisuian.asm"
+INCLUDE "data/pokemon/base_stats/goodra_hisuian.asm"
 
 INCLUDE "data/pokemon/base_stats/wooper_paldean.asm"
 INCLUDE "data/pokemon/base_stats/tauros_paldean.asm"

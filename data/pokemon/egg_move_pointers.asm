@@ -385,6 +385,8 @@ EggSpeciesMovesPointers::
 	dw CyndaquilEggSpeciesMoves         ; Typhlosion (Hisuian Form)
 	dw QwilfishHisuianEggSpeciesMoves   ; Qwilfish (Hisuian Form)
 	dw SneaselHisuianEggSpeciesMoves    ; Sneasel (Hisuian Form)
+	dw GoomyEggSpeciesMoves             ; Sliggoo (Hisuian Form)
+	dw GoomyEggSpeciesMoves             ; Goodra (Hisuian Form)
 
 	dw WooperPaldeanEggSpeciesMoves     ; Wooper (Paldean Form)
 	dw NoEggSpeciesMoves                ; Tauros (Paldean Form)

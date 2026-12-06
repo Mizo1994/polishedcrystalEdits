@@ -437,6 +437,8 @@ endr
 	mini_icon TyphlosionHisuian
 	mini_icon QwilfishHisuian
 	mini_icon SneaselHisuian
+	mini_icon SliggooHisuian
+	mini_icon GoodraHisuian
 
 	mini_icon WooperPaldean
 	mini_icon TaurosPaldean

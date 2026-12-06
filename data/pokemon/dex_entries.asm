@@ -3327,8 +3327,8 @@ GoomyPokedexEntry::
 	page "from drying out."
 	next "It hates dry air.@"
 
-SECTION "SliggooPokedexEntry", ROMX
-SliggooPokedexEntry::
+SECTION "SliggooPlainPokedexEntry", ROMX
+SliggooPlainPokedexEntry::
 	db "Soft Tissue@"
 	text "It leaves a slime"
 	next "trail as it moves."
@@ -3336,8 +3336,8 @@ SliggooPokedexEntry::
 	page "the air and its"
 	next "slime melts steel.@"
 
-SECTION "GoodraPokedexEntry", ROMX
-GoodraPokedexEntry::
+SECTION "GoodraPlainPokedexEntry", ROMX
+GoodraPlainPokedexEntry::
 	db "Drag'n@"
 	text "Friendly and kind,"
 	next "it oozes sticky"
@@ -3746,6 +3746,24 @@ SneaselHisuianPokedexEntry::
 	page "These claws drip"
 	next "venom that infil-"
 	next "trates its prey.@"
+
+SECTION "SliggooHisuianPokedexEntry", ROMX
+SliggooHisuianPokedexEntry::
+	db "Snail@"
+	text "Its shell is steel"
+	next "armor. It hides in"
+	next "it when attacked,"
+	page "then slimes away."
+	next "Very protective.@"
+
+SECTION "GoodraHisuianPokedexEntry", ROMX
+GoodraHisuianPokedexEntry::
+	db "Shell Dragon@"
+	text "Its steel shell is"
+	next "made to take hits."
+	next "It is gentle but"
+	page "will defend its"
+	next "friends.@"
 
 SECTION "WooperPaldeanPokedexEntry", ROMX
 WooperPaldeanPokedexEntry::

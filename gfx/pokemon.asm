@@ -2072,15 +2072,15 @@ GoomyFrontpic: INCBIN "gfx/pokemon/goomy/front.animated.2bpp.lzp"
 GoomyBackpic:  INCBIN "gfx/pokemon/goomy/back.2bpp.lzp"
 GoomyFrames:   INCLUDE "gfx/pokemon/goomy/frames.asm"
 
-SECTION "Sliggoo Pics", ROMX
-SliggooFrontpic: INCBIN "gfx/pokemon/sliggoo/front.animated.2bpp.lzp"
-SliggooBackpic:  INCBIN "gfx/pokemon/sliggoo/back.2bpp.lzp"
-SliggooFrames:   INCLUDE "gfx/pokemon/sliggoo/frames.asm"
+SECTION "SliggooPlain Pics", ROMX
+SliggooPlainFrontpic: INCBIN "gfx/pokemon/sliggoo_plain/front.animated.2bpp.lzp"
+SliggooPlainBackpic:  INCBIN "gfx/pokemon/sliggoo_plain/back.2bpp.lzp"
+SliggooPlainFrames:   INCLUDE "gfx/pokemon/sliggoo_plain/frames.asm"
 
-SECTION "Goodra Pics", ROMX
-GoodraFrontpic: INCBIN "gfx/pokemon/goodra/front.animated.2bpp.lzp"
-GoodraBackpic:  INCBIN "gfx/pokemon/goodra/back.2bpp.lzp"
-GoodraFrames:   INCLUDE "gfx/pokemon/goodra/frames.asm"
+SECTION "GoodraPlain Pics", ROMX
+GoodraPlainFrontpic: INCBIN "gfx/pokemon/goodra_plain/front.animated.2bpp.lzp"
+GoodraPlainBackpic:  INCBIN "gfx/pokemon/goodra_plain/back.2bpp.lzp"
+GoodraPlainFrames:   INCLUDE "gfx/pokemon/goodra_plain/frames.asm"
 
 SECTION "Falinks Pics", ROMX
 FalinksFrontpic: INCBIN "gfx/pokemon/falinks/front.animated.2bpp.lzp"
@@ -2146,6 +2146,16 @@ SECTION "SneaselHisuian Pics", ROMX
 SneaselHisuianFrontpic: INCBIN "gfx/pokemon/sneasel_hisuian/front.animated.2bpp.lzp"
 SneaselHisuianBackpic:  INCBIN "gfx/pokemon/sneasel_hisuian/back.2bpp.lzp"
 SneaselHisuianFrames:   INCLUDE "gfx/pokemon/sneasel_hisuian/frames.asm"
+
+SECTION "SliggooHisuian Pics", ROMX
+SliggooHisuianFrontpic: INCBIN "gfx/pokemon/sliggoo_hisuian/front.animated.2bpp.lzp"
+SliggooHisuianBackpic:  INCBIN "gfx/pokemon/sliggoo_hisuian/back.2bpp.lzp"
+SliggooHisuianFrames:   INCLUDE "gfx/pokemon/sliggoo_hisuian/frames.asm"
+
+SECTION "GoodraHisuian Pics", ROMX
+GoodraHisuianFrontpic: INCBIN "gfx/pokemon/goodra_hisuian/front.animated.2bpp.lzp"
+GoodraHisuianBackpic:  INCBIN "gfx/pokemon/goodra_hisuian/back.2bpp.lzp"
+GoodraHisuianFrames:   INCLUDE "gfx/pokemon/goodra_hisuian/frames.asm"
 
 SECTION "Sneasler Pics", ROMX
 SneaslerFrontpic: INCBIN "gfx/pokemon/sneasler/front.animated.2bpp.lzp"

@@ -335,8 +335,8 @@ BitmasksPointers:
 	dw SnomBitmasks
 	dw FrosmothBitmasks
 	dw GoomyBitmasks
-	dw SliggooBitmasks
-	dw GoodraBitmasks
+	dw SliggooPlainBitmasks
+	dw GoodraPlainBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks
@@ -449,6 +449,8 @@ BitmasksPointers:
 	dw TyphlosionHisuianBitmasks
 	dw QwilfishHisuianBitmasks
 	dw SneaselHisuianBitmasks
+	dw SliggooHisuianBitmasks
+	dw GoodraHisuianBitmasks
 
 	dw WooperPaldeanBitmasks
 	dw TaurosPaldeanBitmasks

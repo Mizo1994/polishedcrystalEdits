@@ -359,6 +359,8 @@ endr
 	call IsMonHoldingEverstone
 	jr z, .dont_evolve_3
 
+	jmp .goomy_time_check
+
 .proceed
 	ld a, [wTempMonLevel]
 	ld [wCurPartyLevel], a
@@ -392,6 +394,31 @@ endr
 	inc hl
 	inc hl
 	jmp .loop
+
+.goomy_time_check
+; Goomy evolves into plain Sliggoo by day and Hisuian Sliggoo at night.
+	ld a, [hl]
+	cp LOW(SLIGGOO)
+	jmp nz, .proceed
+	inc hl
+	ld a, [hld]
+	ld c, a
+	and EXTSPECIES_MASK
+	jmp z, .proceed
+	ld a, [wTimeOfDay]
+	cp NITE
+	ld a, c
+	jr nc, .sliggoo_night
+	and FORM_MASK
+	cp HISUIAN_FORM
+	jmp z, .dont_evolve_3
+	jmp .proceed
+
+.sliggoo_night
+	and FORM_MASK
+	cp HISUIAN_FORM
+	jmp nz, .dont_evolve_3
+	jmp .proceed
 
 TryToEvolve:
 	ld hl, Text_WhatEvolving

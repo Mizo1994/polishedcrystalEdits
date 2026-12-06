@@ -335,8 +335,8 @@ AnimationExtraPointers:
 	dw SnomAnimationExtra
 	dw FrosmothAnimationExtra
 	dw GoomyAnimationExtra
-	dw SliggooAnimationExtra
-	dw GoodraAnimationExtra
+	dw SliggooPlainAnimationExtra
+	dw GoodraPlainAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra
@@ -449,6 +449,8 @@ AnimationExtraPointers:
 	dw TyphlosionHisuianAnimationExtra
 	dw QwilfishHisuianAnimationExtra
 	dw SneaselHisuianAnimationExtra
+	dw SliggooHisuianAnimationExtra
+	dw GoodraHisuianAnimationExtra
 
 	dw WooperPaldeanAnimationExtra
 	dw TaurosPaldeanAnimationExtra
