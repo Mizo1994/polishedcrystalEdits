@@ -1330,6 +1330,7 @@ WimpodEggSpeciesMoves:
 	dp WIMPOD, PLAIN_FORM
 	db AQUA_JET
 	db METAL_CLAW
+	db PROTECT
 	db ROLLOUT
 	db $ff
 

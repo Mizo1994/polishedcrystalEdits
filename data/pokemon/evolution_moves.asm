@@ -312,7 +312,7 @@ endc
 	db NO_MOVE      ; ARCTIBAX
 	db NO_MOVE      ; BAXCALIBUR
 	db NO_MOVE      ; WIMPOD
-	db NO_MOVE      ; GOLISOPOD
+	db EXTREMESPEED ; GOLISOPOD
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

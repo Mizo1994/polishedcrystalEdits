@@ -6731,15 +6731,24 @@ endc
 	evos_attacks Wimpod
 	evo_data EVOLVE_LEVEL, 30, GOLISOPOD
 	learnset 1, DEFENSE_CURL
+	learnset 1, MUD_SLAP
+	learnset 1, BUG_BITE
 
 	evos_attacks Golisopod
 	learnset 1, DEFENSE_CURL
+	learnset 1, MUD_SLAP
+	learnset 1, BUG_BITE
 	learnset 4, ROCK_SMASH
+	learnset 8, CUT
+	learnset 12, BUBBLE_BEAM
 	learnset 16, BUG_BITE
+	learnset 20, REFLECT
 	learnset 24, SUCKER_PUNCH
 	learnset 28, SLASH
+	learnset 32, SHADOW_CLAW
 	learnset 36, PIN_MISSILE
 	learnset 40, SWORDS_DANCE
+	learnset 44, WATERFALL
 
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
