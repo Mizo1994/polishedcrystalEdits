@@ -38,4 +38,7 @@ ElemFangUsers:
 	dp GARCHOMP
 	dp ARCTIBAX
 	dp BAXCALIBUR
+	dp GRUBBIN
+	dp CHARJABUG
+	dp VIKAVOLT
 	dw 0

@@ -312,9 +312,9 @@ EggSpeciesMovesPointers::
 	dw ApplinEggSpeciesMoves            ; Applin
 	dw ApplinEggSpeciesMoves            ; Flapple
 	dw ApplinEggSpeciesMoves            ; Appletun
-	dw NoEggSpeciesMoves                ; Grubbin
-	dw NoEggSpeciesMoves                ; Charjabug
-	dw NoEggSpeciesMoves                ; Vikavolt
+	dw GrubbinEggSpeciesMoves           ; Grubbin
+	dw GrubbinEggSpeciesMoves           ; Charjabug
+	dw GrubbinEggSpeciesMoves           ; Vikavolt
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

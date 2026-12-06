@@ -319,7 +319,7 @@ PokemonCries::
 	mon_cry CRY_PSYDUCK,     $055,  $081 ; Applin
 	mon_cry CRY_LEAFEON,     -200,  560  ; Flapple
 	mon_cry CRY_VILEPLUME,  -$07e,  $17f ; Appletun
-	mon_cry CRY_CATERPIE,    $0a0,  $0c0 ; Grubbin
-	mon_cry CRY_METAPOD,     $0a0,  $0e0 ; Charjabug
-	mon_cry CRY_BLASTOISE,   $040,  $120 ; Vikavolt
+	mon_cry CRY_VOLTORB,     $0f0,  $0e0 ; Grubbin
+	mon_cry CRY_VOLTORB,     $0c0,  $120 ; Charjabug
+	mon_cry CRY_VOLTORB,     $05a,  $17f ; Vikavolt
 	assert_table_length NUM_SPECIES

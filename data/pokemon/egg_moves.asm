@@ -1341,5 +1341,10 @@ ApplinEggSpeciesMoves:
 	db SUCKER_PUNCH
 	db $ff
 
+GrubbinEggSpeciesMoves:
+	dp GRUBBIN, PLAIN_FORM
+	db THUNDER
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

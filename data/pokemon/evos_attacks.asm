@@ -6795,10 +6795,12 @@ endc
 	evos_attacks Grubbin
 	evo_data EVOLVE_LEVEL, 20, CHARJABUG
 	learnset 1, MUD_SLAP
+	learnset 1, WRAP
 	learnset 5, STRING_SHOT
 	learnset 10, BUG_BITE
 	learnset 15, BITE
 	learnset 21, SPARK
+	learnset 25, GLARE
 	learnset 30, X_SCISSOR
 	learnset 35, CRUNCH
 	learnset 40, DIG
@@ -6808,11 +6810,14 @@ endc
 	learnset 1, BUG_BITE
 	learnset 1, MUD_SLAP
 	learnset 1, STRING_SHOT
+	learnset 1, WRAP
 	learnset 15, BITE
 	learnset 23, SPARK
+	learnset 29, GLARE
 	learnset 36, X_SCISSOR
 	learnset 43, CRUNCH
 	learnset 50, DIG
+	learnset 64, THUNDER
 
 	evos_attacks Vikavolt
 	learnset 1, BUG_BITE
@@ -6820,11 +6825,15 @@ endc
 	learnset 1, DIG
 	learnset 1, MUD_SLAP
 	learnset 1, STRING_SHOT
+	learnset 1, THUNDER
 	learnset 1, THUNDERBOLT
+	learnset 1, WRAP
 	learnset 1, X_SCISSOR
 	learnset 15, BITE
 	learnset 23, SPARK
+	learnset 29, GLARE
 	learnset 36, BUG_BUZZ
+	learnset 43, HYPER_FANG
 	learnset 50, FLY
 	learnset 57, AGILITY
 	learnset 64, ZAP_CANNON
