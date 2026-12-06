@@ -1351,6 +1351,7 @@ RowletEggSpeciesMoves:
 	db CONFUSE_RAY
 	db DOUBLE_TEAM
 	db KNOCK_OFF
+	db ZEN_HEADBUTT
 	db $ff
 
 NoEggSpeciesMoves:
