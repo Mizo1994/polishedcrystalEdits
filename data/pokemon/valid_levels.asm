@@ -308,4 +308,6 @@ endc
 	db 255, 255 ; Riolu
 	db 255, 255 ; Lucario
 	db 255, 255 ; Absol
+	db 255, 255 ; Larvesta
+	db 255, 255 ; Volcarona
 	assert_table_length NUM_SPECIES

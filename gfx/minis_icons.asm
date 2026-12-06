@@ -1517,6 +1517,16 @@ AbsolMini::     INCBIN "gfx/minis/absol.2bpp.lzp"
 AbsolMiniMask:: INCBIN "gfx/minis/absol_mask.1bpp.lzp"
 AbsolIcon::     INCBIN "gfx/icons/absol.2bpp.lzp"
 
+SECTION "Larvesta Mini Icon", ROMX
+LarvestaMini::     INCBIN "gfx/minis/larvesta.2bpp.lzp"
+LarvestaMiniMask:: INCBIN "gfx/minis/larvesta_mask.1bpp.lzp"
+LarvestaIcon::     INCBIN "gfx/icons/larvesta.2bpp.lzp"
+
+SECTION "Volcarona Mini Icon", ROMX
+VolcaronaMini::     INCBIN "gfx/minis/volcarona.2bpp.lzp"
+VolcaronaMiniMask:: INCBIN "gfx/minis/volcarona_mask.1bpp.lzp"
+VolcaronaIcon::     INCBIN "gfx/icons/volcarona.2bpp.lzp"
+
 SECTION "UnownB Mini Icon", ROMX
 UnownBMini::     INCBIN "gfx/minis/unown_b.2bpp.lzp"
 UnownBMiniMask:: INCBIN "gfx/minis/unown_b_mask.1bpp.lzp"

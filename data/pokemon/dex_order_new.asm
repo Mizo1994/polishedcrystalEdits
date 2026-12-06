@@ -303,4 +303,6 @@ NewPokedexOrder:
 	dp RIOLU
 	dp LUCARIO
 	dp ABSOL
+	dp LARVESTA
+	dp VOLCARONA
 	assert_table_length NUM_POKEMON

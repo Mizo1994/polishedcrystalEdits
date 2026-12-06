@@ -1962,6 +1962,16 @@ AbsolFrontpic: INCBIN "gfx/pokemon/absol/front.animated.2bpp.lzp"
 AbsolBackpic:  INCBIN "gfx/pokemon/absol/back.2bpp.lzp"
 AbsolFrames:   INCLUDE "gfx/pokemon/absol/frames.asm"
 
+SECTION "Larvesta Pics", ROMX
+LarvestaFrontpic: INCBIN "gfx/pokemon/larvesta/front.animated.2bpp.lzp"
+LarvestaBackpic:  INCBIN "gfx/pokemon/larvesta/back.2bpp.lzp"
+LarvestaFrames:   INCLUDE "gfx/pokemon/larvesta/frames.asm"
+
+SECTION "Volcarona Pics", ROMX
+VolcaronaFrontpic: INCBIN "gfx/pokemon/volcarona/front.animated.2bpp.lzp"
+VolcaronaBackpic:  INCBIN "gfx/pokemon/volcarona/back.2bpp.lzp"
+VolcaronaFrames:   INCLUDE "gfx/pokemon/volcarona/frames.asm"
+
 SECTION "SneaselPlain Pics", ROMX
 SneaselPlainFrontpic: INCBIN "gfx/pokemon/sneasel_plain/front.animated.2bpp.lzp"
 SneaselPlainBackpic:  INCBIN "gfx/pokemon/sneasel_plain/back.2bpp.lzp"

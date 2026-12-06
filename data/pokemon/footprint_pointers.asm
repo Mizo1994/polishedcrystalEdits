@@ -304,6 +304,8 @@ FootprintPointers::
 	fardw RioluFootprint
 	fardw LucarioFootprint
 	fardw AbsolFootprint
+	fardw LarvestaFootprint
+	fardw VolcaronaFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

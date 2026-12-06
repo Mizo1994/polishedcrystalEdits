@@ -310,4 +310,6 @@ PokemonCries::
 	mon_cry CRY_SLOWKING,    $240,  $0e0 ; Riolu
 	mon_cry CRY_ENTEI,       $02a,  $10b ; Lucario
 	mon_cry CRY_VENONAT,    -$11a,  $100 ; Absol
+	mon_cry CRY_CYNDAQUIL,   $347,  $080 ; Larvesta
+	mon_cry CRY_RAICHU,      $0f8,  $0c0 ; Volcarona
 	assert_table_length NUM_SPECIES

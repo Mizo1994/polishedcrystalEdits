@@ -6668,6 +6668,29 @@ endc
 	learnset 60, ZEN_HEADBUTT ; Psycho Cut → Zen Headbutt
 	learnset 65, PERISH_SONG
 
+	evos_attacks Larvesta
+	evo_data EVOLVE_LEVEL, 59, VOLCARONA
+	learnset 1, EMBER
+	learnset 1, STRING_SHOT
+	learnset 10, ABSORB
+	learnset 20, TAKE_DOWN
+	learnset 30, FLAME_CHARGE
+	learnset 40, BUG_BITE
+	learnset 50, DOUBLE_EDGE
+	learnset 70, BUG_BUZZ
+	learnset 80, AMNESIA
+	learnset 90, THRASH
+	learnset 100, FLARE_BLITZ
+
+	evos_attacks Volcarona
+	learnset 1, EMBER
+	learnset 1, STRING_SHOT
+	learnset 10, LEECH_LIFE
+	learnset 20, GUST
+	learnset 30, FIRE_SPIN
+	learnset 70, BUG_BUZZ
+	learnset 90, HURRICANE
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

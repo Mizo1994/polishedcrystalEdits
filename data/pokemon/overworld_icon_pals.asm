@@ -307,6 +307,8 @@ OverworldMonIconColors::
 	iconpal BLUE, YELLOW ; RIOLU
 	iconpal BLUE, YELLOW ; LUCARIO
 	iconpal TAN_WHITE, TAN_BLUE ; ABSOL
+	iconpal TAN_WHITE, TAN_RED ; LARVESTA
+	iconpal TAN_RED, TAN_ORANGE ; VOLCARONA
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1

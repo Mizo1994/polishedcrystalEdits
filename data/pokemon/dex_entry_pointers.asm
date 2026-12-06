@@ -304,6 +304,8 @@ PokedexDataPointerTable:
 	dba RioluPokedexEntry
 	dba LucarioPokedexEntry
 	dba AbsolPokedexEntry
+	dba LarvestaPokedexEntry
+	dba VolcaronaPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

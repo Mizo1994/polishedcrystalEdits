@@ -1,0 +1,18 @@
+	bst 550,  85,  60,  65, 135, 105, 100
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db BUG, FIRE ; type
+	db 15 ; catch rate
+	db 248 ; base exp
+	db NO_ITEM, NO_ITEM ; held items
+	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
+
+	abilities_for VOLCARONA, FLAME_BODY, FLAME_BODY, SWARM
+	db GROWTH_SLOW ; growth rate
+	dn EGG_BUG, EGG_BUG ; egg groups
+
+	ev_yield 3 SAt
+
+	; tm/hm learnset
+	tmhm CALM_MIND, TOXIC, HIDDEN_POWER, SUNNY_DAY, LIGHT_SCREEN, PROTECT, SAFEGUARD, SOLAR_BEAM, RETURN, LEECH_LIFE, PSYCHIC, DOUBLE_TEAM, FLAMETHROWER, FIRE_BLAST, FACADE, FLAME_CHARGE, REST, WILL_O_WISP, ACROBATICS, SWAGGER, SLEEP_TALK, U_TURN, SUBSTITUTE, WILD_CHARGE, GIGA_DRAIN, ZEN_HEADBUTT, HYPER_BEAM, ROOST, AERIAL_ACE, GIGA_IMPACT, FLY, POISON_JAB
+	; end

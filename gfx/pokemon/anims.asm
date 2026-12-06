@@ -251,6 +251,8 @@ GarchompAnimation:    INCLUDE "gfx/pokemon/garchomp/anim.asm"
 RioluAnimation:    INCLUDE "gfx/pokemon/riolu/anim.asm"
 LucarioAnimation:    INCLUDE "gfx/pokemon/lucario/anim.asm"
 AbsolAnimation:    INCLUDE "gfx/pokemon/absol/anim.asm"
+LarvestaAnimation:    INCLUDE "gfx/pokemon/larvesta/anim.asm"
+VolcaronaAnimation:    INCLUDE "gfx/pokemon/volcarona/anim.asm"
 
 EggAnimation:        INCLUDE "gfx/pokemon/egg/anim.asm"
 

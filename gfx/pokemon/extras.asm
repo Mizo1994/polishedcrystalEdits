@@ -251,6 +251,8 @@ GarchompAnimationExtra:    INCLUDE "gfx/pokemon/garchomp/anim_idle.asm"
 RioluAnimationExtra:    INCLUDE "gfx/pokemon/riolu/anim_idle.asm"
 LucarioAnimationExtra:    INCLUDE "gfx/pokemon/lucario/anim_idle.asm"
 AbsolAnimationExtra:    INCLUDE "gfx/pokemon/absol/anim_idle.asm"
+LarvestaAnimationExtra:    INCLUDE "gfx/pokemon/larvesta/anim_idle.asm"
+VolcaronaAnimationExtra:    INCLUDE "gfx/pokemon/volcarona/anim_idle.asm"
 
 EggAnimationExtra:        INCLUDE "gfx/pokemon/egg/anim_idle.asm"
 

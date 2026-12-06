@@ -307,6 +307,8 @@ endc
 	db NO_MOVE      ; RIOLU
 	db AURA_SPHERE  ; LUCARIO
 	db NO_MOVE      ; ABSOL
+	db NO_MOVE      ; LARVESTA
+	db NO_MOVE      ; VOLCARONA
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

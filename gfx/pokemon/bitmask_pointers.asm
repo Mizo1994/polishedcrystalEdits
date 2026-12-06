@@ -303,6 +303,8 @@ BitmasksPointers:
 	dw RioluBitmasks
 	dw LucarioBitmasks
 	dw AbsolBitmasks
+	dw LarvestaBitmasks
+	dw VolcaronaBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

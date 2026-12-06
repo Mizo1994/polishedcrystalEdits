@@ -1310,5 +1310,12 @@ AbsolEggSpeciesMoves:
 	db ZEN_HEADBUTT
 	db $ff
 
+LarvestaEggSpeciesMoves:
+	dp LARVESTA, PLAIN_FORM
+	db ENDURE
+	db FORESIGHT
+	db ZEN_HEADBUTT
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

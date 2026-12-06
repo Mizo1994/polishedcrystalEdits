@@ -307,6 +307,8 @@ MiniIconPointers:
 	mini_icon Riolu
 	mini_icon Lucario
 	mini_icon Absol
+	mini_icon Larvesta
+	mini_icon Volcarona
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

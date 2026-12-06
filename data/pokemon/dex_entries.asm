@@ -3015,6 +3015,26 @@ AbsolPokedexEntry::
 	next "but it is often"
 	next "blamed for them.@"
 
+SECTION "LarvestaPokedexEntry", ROMX
+LarvestaPokedexEntry::
+	db "Torch@"
+	text "Ancient people"
+	next "revered it as the"
+	next "sun's messenger."
+	page "Its horn fire can"
+	next "cut through a"
+	next "sheet of iron.@"
+
+SECTION "VolcaronaPokedexEntry", ROMX
+VolcaronaPokedexEntry::
+	db "Sun@"
+	text "Its six wings"
+	next "scatter burning"
+	next "scales that start"
+	page "fires. Old tales"
+	next "call it the sun"
+	next "in living form.@"
+
 SECTION "GyaradosRedPokedexEntry", ROMX
 GyaradosRedPokedexEntry::
 	db "Atrocious@"

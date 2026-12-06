@@ -307,6 +307,8 @@ PokemonPicPointers::
 	pics Riolu
 	pics Lucario
 	pics Absol
+	pics Larvesta
+	pics Volcarona
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

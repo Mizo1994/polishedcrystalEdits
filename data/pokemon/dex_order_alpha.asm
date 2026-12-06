@@ -130,6 +130,7 @@ AlphabeticalPokedexOrder:
 	dp KRABBY
 	dp LANTURN
 	dp LAPRAS
+	dp LARVESTA
 	dp LARVITAR
 	dp LEAFEON
 	dp LEDIAN
@@ -286,6 +287,7 @@ AlphabeticalPokedexOrder:
 	dp VENUSAUR
 	dp VICTREEBEL
 	dp VILEPLUME
+	dp VOLCARONA
 	dp VOLTORB
 	dp VULPIX
 	dp WARTORTLE
