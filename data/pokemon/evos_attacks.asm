@@ -7236,7 +7236,7 @@ endc
 	learnset 1, CHARM
 	learnset 1, DISABLE
 	learnset 1, EMBER
-	learnset 1, ENCORE
+	learnset 1, HORN_ATTACK
 	learnset 1, SWAGGER
 	learnset 1, TACKLE
 	learnset 1, TOXIC
