@@ -325,6 +325,6 @@ PokemonCries::
 	mon_cry CRY_PIDGEY,      $0a0,  $070 ; Rowlet
 	mon_cry CRY_HOOTHOOT,   -$040,  $0f0 ; Dartrix
 	mon_cry CRY_HOOTHOOT,   -$0a0,  $1a0 ; Decidueye
-	mon_cry CRY_GOLEM,       $0a0,  $0c0 ; Glimmet
-	mon_cry CRY_GOLEM,       -$020,  $120 ; Glimmora
+	mon_cry CRY_GOLEM,       $0c0,  $0c0 ; Glimmet
+	mon_cry CRY_GOLEM,       -$0a0,  $140 ; Glimmora
 	assert_table_length NUM_SPECIES
