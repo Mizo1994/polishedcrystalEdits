@@ -3273,6 +3273,51 @@ RibombeePokedexEntry::
 	next "as tools for"
 	next "fighting.@"
 
+SECTION "FalinksPokedexEntry", ROMX
+FalinksPokedexEntry::
+	db "Formation@"
+	text "Six of them march"
+	next "in rank. The leader"
+	next "signals with its"
+	page "horn, and the rest"
+	next "change formation"
+	next "at once.@"
+
+SECTION "MareaniePokedexEntry", ROMX
+MareaniePokedexEntry::
+	db "Brutal Star@"
+	text "Its spikes drip with"
+	next "poison. It hunts"
+	next "corals and feeds"
+	page "on any it can"
+	next "reach.@"
+
+SECTION "ToxapexPokedexEntry", ROMX
+ToxapexPokedexEntry::
+	db "Brutal Star@"
+	text "It lives in a dome"
+	next "made of its legs"
+	next "and feels the tide"
+	page "through its spikes."
+	next "Its poison is"
+	next "deadly.@"
+
+SECTION "SnomPokedexEntry", ROMX
+SnomPokedexEntry::
+	db "Worm@"
+	text "It spins thread to"
+	next "wrap itself in. It"
+	next "eats snow and grows"
+	page "in the cold.@"
+
+SECTION "FrosmothPokedexEntry", ROMX
+FrosmothPokedexEntry::
+	db "Frost Moth@"
+	text "It drifts scales on"
+	next "the frigid air so"
+	next "they fall like snow"
+	page "around its wings.@"
+
 SECTION "GyaradosRedPokedexEntry", ROMX
 GyaradosRedPokedexEntry::
 	db "Atrocious@"

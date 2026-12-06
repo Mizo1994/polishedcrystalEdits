@@ -336,4 +336,9 @@ PokemonCries::
 	mon_cry CRY_SYLVEON,     -150,   720 ; Primarina
 	mon_cry CRY_LEDYBA,      $0c0,  $0a0 ; Cutiefly
 	mon_cry CRY_LEDYBA,      $080,  $0f0 ; Ribombee
+	mon_cry CRY_DIGLETT,     -$0a0,  $120 ; Falinks
+	mon_cry CRY_MAGCARGO,    $120,  $0e8 ; Mareanie
+	mon_cry CRY_MAGCARGO,   -$100,  $120 ; Toxapex
+	mon_cry CRY_NIDORAN_M,   $0a0,  $0a0 ; Snom
+	mon_cry CRY_GLACEON,      -60,    620 ; Frosmoth
 	assert_table_length NUM_SPECIES

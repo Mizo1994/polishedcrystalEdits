@@ -330,6 +330,11 @@ PokedexDataPointerTable:
 	dba PrimarinaPokedexEntry
 	dba CutieflyPokedexEntry
 	dba RibombeePokedexEntry
+	dba FalinksPokedexEntry
+	dba MareaniePokedexEntry
+	dba ToxapexPokedexEntry
+	dba SnomPokedexEntry
+	dba FrosmothPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

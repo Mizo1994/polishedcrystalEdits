@@ -7051,6 +7051,52 @@ endc
 	learnset 56, BUG_BUZZ
 	learnset 64, CALM_MIND
 
+	evos_attacks Falinks
+	learnset 1, PROTECT
+	learnset 1, TACKLE
+	learnset 5, ROCK_SMASH
+	learnset 10, FOCUS_ENERGY
+	learnset 15, HEADBUTT
+	learnset 20, BULK_UP
+	learnset 25, ENDURE
+	learnset 30, REVERSAL
+	learnset 50, CLOSE_COMBAT
+	learnset 55, MEGAHORN
+	learnset 60, COUNTER
+
+	evos_attacks Mareanie
+	evo_data EVOLVE_LEVEL, 38, TOXAPEX
+	learnset 1, BITE
+	learnset 1, PECK
+	learnset 1, POISON_STING
+	learnset 15, VENOSHOCK
+	learnset 20, RECOVER
+	learnset 25, PIN_MISSILE
+	learnset 30, TOXIC_SPIKES
+
+	evos_attacks Toxapex
+	learnset 1, BITE
+	learnset 1, PECK
+	learnset 1, POISON_STING
+	learnset 15, VENOSHOCK
+	learnset 20, RECOVER
+	learnset 25, PIN_MISSILE
+	learnset 30, TOXIC_SPIKES
+	learnset 49, POISON_JAB
+	learnset 56, TOXIC
+
+	evos_attacks Snom
+	evo_data EVOLVE_HAPPINESS, TR_EVENITE, FROSMOTH
+	learnset 1, ATTRACT
+	learnset 4, STUN_SPORE
+
+	evos_attacks Frosmoth
+	learnset 1, ATTRACT
+	learnset 4, STUN_SPORE
+	learnset 24, AURORA_BEAM
+	learnset 32, BUG_BUZZ
+	learnset 40, BLIZZARD
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

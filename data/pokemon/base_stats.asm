@@ -371,6 +371,11 @@ INCLUDE "data/pokemon/base_stats/brionne.asm"
 INCLUDE "data/pokemon/base_stats/primarina.asm"
 INCLUDE "data/pokemon/base_stats/cutiefly.asm"
 INCLUDE "data/pokemon/base_stats/ribombee.asm"
+INCLUDE "data/pokemon/base_stats/falinks.asm"
+INCLUDE "data/pokemon/base_stats/mareanie.asm"
+INCLUDE "data/pokemon/base_stats/toxapex.asm"
+INCLUDE "data/pokemon/base_stats/snom.asm"
+INCLUDE "data/pokemon/base_stats/frosmoth.asm"
 	assert_table_length NUM_SPECIES
 
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red

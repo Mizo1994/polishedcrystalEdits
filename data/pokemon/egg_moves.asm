@@ -1370,5 +1370,16 @@ SpiritombEggSpeciesMoves:
 	db SMOKESCREEN
 	db $ff
 
+MareanieEggSpeciesMoves:
+	dp MAREANIE, PLAIN_FORM
+	db HAZE
+	db $ff
+
+FrosmothEggSpeciesMoves:
+	dp FROSMOTH, PLAIN_FORM
+	db BUG_BITE
+	db MIRROR_COAT
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

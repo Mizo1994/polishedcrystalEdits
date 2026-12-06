@@ -78,6 +78,7 @@ AlphabeticalPokedexOrder:
 	dp ESPEON
 	dp EXEGGCUTE
 	dp EXEGGUTOR
+	dp FALINKS
 	dp FARIGIRAF
 	dp FARFETCH_D
 	dp FEAROW
@@ -87,6 +88,7 @@ AlphabeticalPokedexOrder:
 	dp FLAPPLE
 	dp FLAREON
 	dp FORRETRESS
+	dp FROSMOTH
 	dp FURRET
 	dp GABITE
 	dp GARCHOMP
@@ -170,6 +172,7 @@ AlphabeticalPokedexOrder:
 	dp MANKEY
 	dp MANTINE
 	dp MANTYKE
+	dp MAREANIE
 	dp MAREEP
 	dp MARILL
 	dp MAROWAK
@@ -268,6 +271,7 @@ AlphabeticalPokedexOrder:
 	dp SMOOCHUM
 	dp SNEASEL
 	dp SNEASLER
+	dp SNOM
 	dp SNORLAX
 	dp SNUBBULL
 	dp SPEAROW
@@ -296,6 +300,7 @@ AlphabeticalPokedexOrder:
 	dp TORKOAL
 	dp TORRACAT
 	dp TOTODILE
+	dp TOXAPEX
 	dp TYPHLOSION
 	dp TYRANITAR
 	dp TYROGUE

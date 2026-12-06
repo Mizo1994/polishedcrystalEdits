@@ -333,6 +333,11 @@ MiniIconPointers:
 	mini_icon Primarina
 	mini_icon Cutiefly
 	mini_icon Ribombee
+	mini_icon Falinks
+	mini_icon Mareanie
+	mini_icon Toxapex
+	mini_icon Snom
+	mini_icon Frosmoth
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

@@ -336,6 +336,11 @@ PokemonBodyData:
 	body_data  18,  440, BIPEDAL_TAIL, BLUE   ; PRIMARINA
 	body_data   1,    2, MULTIWINGS,   YELLOW ; CUTIEFLY
 	body_data   2,    5, MULTIWINGS,   YELLOW ; RIBOMBEE
+	body_data  30,  620, MULTIBODY,    YELLOW ; FALINKS
+	body_data   4,   80, MULTIBODY,    PURPLE ; MAREANIE
+	body_data   7,  145, MULTIBODY,    PURPLE ; TOXAPEX
+	body_data   3,   38, HEAD_BASE,    BLUE   ; SNOM
+	body_data  13,  420, MULTIWINGS,   WHITE  ; FROSMOTH
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

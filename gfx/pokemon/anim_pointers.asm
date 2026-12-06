@@ -329,6 +329,11 @@ AnimationPointers:
 	dw PrimarinaAnimation
 	dw CutieflyAnimation
 	dw RibombeeAnimation
+	dw FalinksAnimation
+	dw MareanieAnimation
+	dw ToxapexAnimation
+	dw SnomAnimation
+	dw FrosmothAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation

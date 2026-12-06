@@ -2067,6 +2067,31 @@ SpiritombFrontpic: INCBIN "gfx/pokemon/spiritomb/front.animated.2bpp.lzp"
 SpiritombBackpic:  INCBIN "gfx/pokemon/spiritomb/back.2bpp.lzp"
 SpiritombFrames:   INCLUDE "gfx/pokemon/spiritomb/frames.asm"
 
+SECTION "Falinks Pics", ROMX
+FalinksFrontpic: INCBIN "gfx/pokemon/falinks/front.animated.2bpp.lzp"
+FalinksBackpic:  INCBIN "gfx/pokemon/falinks/back.2bpp.lzp"
+FalinksFrames:   INCLUDE "gfx/pokemon/falinks/frames.asm"
+
+SECTION "Mareanie Pics", ROMX
+MareanieFrontpic: INCBIN "gfx/pokemon/mareanie/front.animated.2bpp.lzp"
+MareanieBackpic:  INCBIN "gfx/pokemon/mareanie/back.2bpp.lzp"
+MareanieFrames:   INCLUDE "gfx/pokemon/mareanie/frames.asm"
+
+SECTION "Toxapex Pics", ROMX
+ToxapexFrontpic: INCBIN "gfx/pokemon/toxapex/front.animated.2bpp.lzp"
+ToxapexBackpic:  INCBIN "gfx/pokemon/toxapex/back.2bpp.lzp"
+ToxapexFrames:   INCLUDE "gfx/pokemon/toxapex/frames.asm"
+
+SECTION "Snom Pics", ROMX
+SnomFrontpic: INCBIN "gfx/pokemon/snom/front.animated.2bpp.lzp"
+SnomBackpic:  INCBIN "gfx/pokemon/snom/back.2bpp.lzp"
+SnomFrames:   INCLUDE "gfx/pokemon/snom/frames.asm"
+
+SECTION "Frosmoth Pics", ROMX
+FrosmothFrontpic: INCBIN "gfx/pokemon/frosmoth/front.animated.2bpp.lzp"
+FrosmothBackpic:  INCBIN "gfx/pokemon/frosmoth/back.2bpp.lzp"
+FrosmothFrames:   INCLUDE "gfx/pokemon/frosmoth/frames.asm"
+
 SECTION "Popplio Pics", ROMX
 PopplioFrontpic: INCBIN "gfx/pokemon/popplio/front.animated.2bpp.lzp"
 PopplioBackpic:  INCBIN "gfx/pokemon/popplio/back.2bpp.lzp"

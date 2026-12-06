@@ -1622,6 +1622,31 @@ SpiritombMini::     INCBIN "gfx/minis/spiritomb.2bpp.lzp"
 SpiritombMiniMask:: INCBIN "gfx/minis/spiritomb_mask.1bpp.lzp"
 SpiritombIcon::     INCBIN "gfx/icons/spiritomb.2bpp.lzp"
 
+SECTION "Falinks Mini Icon", ROMX
+FalinksMini::     INCBIN "gfx/minis/falinks.2bpp.lzp"
+FalinksMiniMask:: INCBIN "gfx/minis/falinks_mask.1bpp.lzp"
+FalinksIcon::     INCBIN "gfx/icons/falinks.2bpp.lzp"
+
+SECTION "Mareanie Mini Icon", ROMX
+MareanieMini::     INCBIN "gfx/minis/mareanie.2bpp.lzp"
+MareanieMiniMask:: INCBIN "gfx/minis/mareanie_mask.1bpp.lzp"
+MareanieIcon::     INCBIN "gfx/icons/mareanie.2bpp.lzp"
+
+SECTION "Toxapex Mini Icon", ROMX
+ToxapexMini::     INCBIN "gfx/minis/toxapex.2bpp.lzp"
+ToxapexMiniMask:: INCBIN "gfx/minis/toxapex_mask.1bpp.lzp"
+ToxapexIcon::     INCBIN "gfx/icons/toxapex.2bpp.lzp"
+
+SECTION "Snom Mini Icon", ROMX
+SnomMini::     INCBIN "gfx/minis/snom.2bpp.lzp"
+SnomMiniMask:: INCBIN "gfx/minis/snom_mask.1bpp.lzp"
+SnomIcon::     INCBIN "gfx/icons/snom.2bpp.lzp"
+
+SECTION "Frosmoth Mini Icon", ROMX
+FrosmothMini::     INCBIN "gfx/minis/frosmoth.2bpp.lzp"
+FrosmothMiniMask:: INCBIN "gfx/minis/frosmoth_mask.1bpp.lzp"
+FrosmothIcon::     INCBIN "gfx/icons/frosmoth.2bpp.lzp"
+
 SECTION "Popplio Mini Icon", ROMX
 PopplioMini::     INCBIN "gfx/minis/popplio.2bpp.lzp"
 PopplioMiniMask:: INCBIN "gfx/minis/popplio_mask.1bpp.lzp"

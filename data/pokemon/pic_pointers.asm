@@ -333,6 +333,11 @@ PokemonPicPointers::
 	pics Primarina
 	pics Cutiefly
 	pics Ribombee
+	pics Falinks
+	pics Mareanie
+	pics Toxapex
+	pics Snom
+	pics Frosmoth
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

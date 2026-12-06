@@ -333,6 +333,11 @@ endc
 	db HYDRO_PUMP  ; PRIMARINA
 	db NO_MOVE      ; CUTIEFLY
 	db SPLASH      ; RIBOMBEE
+	db NO_MOVE      ; FALINKS
+	db NO_MOVE      ; MAREANIE
+	db NO_MOVE      ; TOXAPEX
+	db NO_MOVE      ; SNOM
+	db ICY_WIND     ; FROSMOTH
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

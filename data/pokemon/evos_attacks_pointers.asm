@@ -333,6 +333,11 @@ EvosAttacksPointers::
 	dw PrimarinaEvosAttacks
 	dw CutieflyEvosAttacks
 	dw RibombeeEvosAttacks
+	dw FalinksEvosAttacks
+	dw MareanieEvosAttacks
+	dw ToxapexEvosAttacks
+	dw SnomEvosAttacks
+	dw FrosmothEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	dw GyaradosEvosAttacks

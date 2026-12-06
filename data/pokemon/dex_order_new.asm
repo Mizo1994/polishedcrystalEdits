@@ -329,4 +329,9 @@ NewPokedexOrder:
 	dp PRIMARINA
 	dp CUTIEFLY
 	dp RIBOMBEE
+	dp FALINKS
+	dp MAREANIE
+	dp TOXAPEX
+	dp SNOM
+	dp FROSMOTH
 	assert_table_length NUM_POKEMON

@@ -329,6 +329,11 @@ EggSpeciesMovesPointers::
 	dw NoEggSpeciesMoves                ; Primarina
 	dw NoEggSpeciesMoves                ; Cutiefly
 	dw NoEggSpeciesMoves                ; Ribombee
+	dw NoEggSpeciesMoves                ; Falinks
+	dw MareanieEggSpeciesMoves          ; Mareanie
+	dw MareanieEggSpeciesMoves          ; Toxapex
+	dw NoEggSpeciesMoves                ; Snom
+	dw FrosmothEggSpeciesMoves          ; Frosmoth
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

@@ -330,6 +330,11 @@ FootprintPointers::
 	fardw PrimarinaFootprint
 	fardw CutieflyFootprint
 	fardw RibombeeFootprint
+	fardw FalinksFootprint
+	fardw MareanieFootprint
+	fardw ToxapexFootprint
+	fardw SnomFootprint
+	fardw FrosmothFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

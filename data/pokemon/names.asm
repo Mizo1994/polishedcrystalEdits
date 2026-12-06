@@ -330,4 +330,9 @@ PokemonNames::
 	rawchar "Primarina@"
 	rawchar "Cutiefly@@"
 	rawchar "Ribombee@@"
+	rawchar "Falinks@@@"
+	rawchar "Mareanie@@"
+	rawchar "Toxapex@@@"
+	rawchar "Snom@@@@@@"
+	rawchar "Frosmoth@@"
 	assert_table_length NUM_SPECIES + 1
