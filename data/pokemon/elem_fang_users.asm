@@ -36,6 +36,8 @@ ElemFangUsers:
 	dp GIBLE
 	dp GABITE
 	dp GARCHOMP
+	dp LARVESTA
+	dp VOLCARONA
 	dp ARCTIBAX
 	dp BAXCALIBUR
 	dp GRUBBIN
