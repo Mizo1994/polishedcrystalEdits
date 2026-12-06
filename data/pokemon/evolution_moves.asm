@@ -324,6 +324,10 @@ endc
 	db SUCKER_PUNCH  ; DECIDUEYE
 	db NO_MOVE      ; GLIMMET
 	db NO_MOVE      ; GLIMMORA
+	db NO_MOVE      ; LITTEN
+	db NO_MOVE      ; TORRACAT
+	db NO_MOVE      ; INCINEROAR
+	db NO_MOVE      ; SPIRITOMB
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

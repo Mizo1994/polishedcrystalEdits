@@ -362,6 +362,10 @@ INCLUDE "data/pokemon/base_stats/dartrix.asm"
 INCLUDE "data/pokemon/base_stats/decidueye.asm"
 INCLUDE "data/pokemon/base_stats/glimmet.asm"
 INCLUDE "data/pokemon/base_stats/glimmora.asm"
+INCLUDE "data/pokemon/base_stats/litten.asm"
+INCLUDE "data/pokemon/base_stats/torracat.asm"
+INCLUDE "data/pokemon/base_stats/incineroar.asm"
+INCLUDE "data/pokemon/base_stats/spiritomb.asm"
 	assert_table_length NUM_SPECIES
 
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red

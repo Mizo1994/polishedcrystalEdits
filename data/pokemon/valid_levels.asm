@@ -325,4 +325,8 @@ endc
 	db 255, 255 ; Decidueye
 	db 255, 255 ; Glimmet
 	db 255, 255 ; Glimmora
+	db 255, 255 ; Litten
+	db 255, 255 ; Torracat
+	db 255, 255 ; Incineroar
+	db 255, 255 ; Spiritomb
 	assert_table_length NUM_SPECIES

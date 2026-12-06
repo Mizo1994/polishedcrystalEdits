@@ -320,6 +320,10 @@ BitmasksPointers:
 	dw DecidueyeBitmasks
 	dw GlimmetBitmasks
 	dw GlimmoraBitmasks
+	dw LittenBitmasks
+	dw TorracatBitmasks
+	dw IncineroarBitmasks
+	dw SpiritombBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

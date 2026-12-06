@@ -268,6 +268,10 @@ DartrixAnimation:    INCLUDE "gfx/pokemon/dartrix/anim.asm"
 DecidueyeAnimation:    INCLUDE "gfx/pokemon/decidueye/anim.asm"
 GlimmetAnimation:    INCLUDE "gfx/pokemon/glimmet/anim.asm"
 GlimmoraAnimation:    INCLUDE "gfx/pokemon/glimmora/anim.asm"
+LittenAnimation:    INCLUDE "gfx/pokemon/litten/anim.asm"
+TorracatAnimation:    INCLUDE "gfx/pokemon/torracat/anim.asm"
+IncineroarAnimation:    INCLUDE "gfx/pokemon/incineroar/anim.asm"
+SpiritombAnimation:    INCLUDE "gfx/pokemon/spiritomb/anim.asm"
 
 EggAnimation:        INCLUDE "gfx/pokemon/egg/anim.asm"
 

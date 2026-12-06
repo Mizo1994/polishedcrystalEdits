@@ -6934,6 +6934,55 @@ endc
 	learnset 44, AMNESIA
 	learnset 50, SLUDGE_BOMB
 
+	evos_attacks Litten
+	evo_data EVOLVE_LEVEL, 17, TORRACAT
+	learnset 1, SCRATCH
+	learnset 1, GROWL
+	learnset 3, EMBER
+	learnset 6, LICK
+	learnset 9, ROAR
+	learnset 15, BITE
+
+	evos_attacks Torracat
+	evo_data EVOLVE_LEVEL, 34, INCINEROAR
+	learnset 1, SCRATCH
+	learnset 1, GROWL
+	learnset 1, EMBER
+	learnset 1, LICK
+	learnset 9, ROAR
+	learnset 15, BITE
+	learnset 20, DOUBLE_KICK
+	learnset 25, FIRE_PUNCH
+	learnset 30, SCARY_FACE
+	learnset 32, SWAGGER
+
+	evos_attacks Incineroar
+	learnset 1, BULK_UP
+	learnset 1, CROSS_CHOP
+	learnset 1, EMBER
+	learnset 1, LICK
+	learnset 9, ROAR
+	learnset 15, BITE
+	learnset 20, DOUBLE_KICK
+	learnset 25, FIRE_PUNCH
+	learnset 30, SCARY_FACE
+	learnset 32, SWAGGER
+	learnset 44, FLAMETHROWER
+	learnset 51, THRASH
+	learnset 58, FLARE_BLITZ
+
+	evos_attacks Spiritomb
+	learnset 1, CONFUSE_RAY
+	learnset 1, NIGHT_SHADE
+	learnset 20, NASTY_PLOT
+	learnset 25, HEX
+	learnset 35, SUCKER_PUNCH
+	learnset 40, CURSE
+	learnset 45, SHADOW_BALL
+	learnset 50, DARK_PULSE
+	learnset 55, HYPNOSIS
+	learnset 60, DREAM_EATER
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

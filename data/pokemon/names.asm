@@ -321,4 +321,8 @@ PokemonNames::
 	rawchar "Decidueye@"
 	rawchar "Glimmet@@@"
 	rawchar "Glimmora@@"
+	rawchar "Litten@@@@"
+	rawchar "Torracat@@"
+	rawchar "Incineroar"
+	rawchar "Spiritomb@"
 	assert_table_length NUM_SPECIES + 1

@@ -327,4 +327,8 @@ PokemonCries::
 	mon_cry CRY_HOOTHOOT,   -$0a0,  $1a0 ; Decidueye
 	mon_cry CRY_GOLEM,       $0c0,  $0c0 ; Glimmet
 	mon_cry CRY_GOLEM,       -$0a0,  $140 ; Glimmora
+	mon_cry CRY_CYNDAQUIL,   $0a0,  $110 ; Litten
+	mon_cry CRY_TOTODILE,    -$18a,  $110 ; Torracat
+	mon_cry CRY_TYPHLOSION,   $dc0,  $130 ; Incineroar
+	mon_cry CRY_METAPOD,     -$0c0,  $0e0 ; Spiritomb
 	assert_table_length NUM_SPECIES

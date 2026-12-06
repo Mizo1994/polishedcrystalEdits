@@ -268,6 +268,10 @@ DartrixBitmasks:    INCLUDE "gfx/pokemon/dartrix/bitmask.asm"
 DecidueyeBitmasks:    INCLUDE "gfx/pokemon/decidueye/bitmask.asm"
 GlimmetBitmasks:    INCLUDE "gfx/pokemon/glimmet/bitmask.asm"
 GlimmoraBitmasks:    INCLUDE "gfx/pokemon/glimmora/bitmask.asm"
+LittenBitmasks:    INCLUDE "gfx/pokemon/litten/bitmask.asm"
+TorracatBitmasks:    INCLUDE "gfx/pokemon/torracat/bitmask.asm"
+IncineroarBitmasks:    INCLUDE "gfx/pokemon/incineroar/bitmask.asm"
+SpiritombBitmasks:    INCLUDE "gfx/pokemon/spiritomb/bitmask.asm"
 
 EggBitmasks:        INCLUDE "gfx/pokemon/egg/bitmask.asm"
 

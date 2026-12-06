@@ -268,6 +268,10 @@ DartrixAnimationExtra:    INCLUDE "gfx/pokemon/dartrix/anim_idle.asm"
 DecidueyeAnimationExtra:    INCLUDE "gfx/pokemon/decidueye/anim_idle.asm"
 GlimmetAnimationExtra:    INCLUDE "gfx/pokemon/glimmet/anim_idle.asm"
 GlimmoraAnimationExtra:    INCLUDE "gfx/pokemon/glimmora/anim_idle.asm"
+LittenAnimationExtra:    INCLUDE "gfx/pokemon/litten/anim_idle.asm"
+TorracatAnimationExtra:    INCLUDE "gfx/pokemon/torracat/anim_idle.asm"
+IncineroarAnimationExtra:    INCLUDE "gfx/pokemon/incineroar/anim_idle.asm"
+SpiritombAnimationExtra:    INCLUDE "gfx/pokemon/spiritomb/anim_idle.asm"
 
 EggAnimationExtra:        INCLUDE "gfx/pokemon/egg/anim_idle.asm"
 

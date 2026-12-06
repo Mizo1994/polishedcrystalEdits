@@ -3185,6 +3185,45 @@ GlimmoraPokedexEntry::
 	next "energy from its"
 	next "cone body.@"
 
+SECTION "LittenPokedexEntry", ROMX
+LittenPokedexEntry::
+	db "Fire Cat@"
+	text "It grooms itself by"
+	next "licking its fur and"
+	next "stores the hair as"
+	page "fuel. It coughs up"
+	next "fireballs when it"
+	next "is angry.@"
+
+SECTION "TorracatPokedexEntry", ROMX
+TorracatPokedexEntry::
+	db "Fire Cat@"
+	text "The bell at its"
+	next "throat jingles as"
+	next "its flames burn."
+	page "It spits fire hot"
+	next "enough to melt"
+	next "steel.@"
+
+SECTION "IncineroarPokedexEntry", ROMX
+IncineroarPokedexEntry::
+	db "Heel@"
+	text "Its violent nature"
+	next "shows in its fights."
+	next "It lashes out with"
+	page "fiery moves and a"
+	next "belt of flames at"
+	next "its belly.@"
+
+SECTION "SpiritombPokedexEntry", ROMX
+SpiritombPokedexEntry::
+	db "Forbidden@"
+	text "Bound to a keystone"
+	next "by a spell for its"
+	next "many misdeeds, it"
+	page "is made up of 108"
+	next "spirits.@"
+
 SECTION "GyaradosRedPokedexEntry", ROMX
 GyaradosRedPokedexEntry::
 	db "Atrocious@"

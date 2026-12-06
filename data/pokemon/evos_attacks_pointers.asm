@@ -324,6 +324,10 @@ EvosAttacksPointers::
 	dw DecidueyeEvosAttacks
 	dw GlimmetEvosAttacks
 	dw GlimmoraEvosAttacks
+	dw LittenEvosAttacks
+	dw TorracatEvosAttacks
+	dw IncineroarEvosAttacks
+	dw SpiritombEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	dw GyaradosEvosAttacks

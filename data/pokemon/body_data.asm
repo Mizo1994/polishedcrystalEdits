@@ -327,6 +327,10 @@ PokemonBodyData:
 	body_data  16,  366, WINGS,        GREEN  ; DECIDUEYE
 	body_data   7,   80, HEAD_BASE,    BLUE   ; GLIMMET
 	body_data  15,  450, HEAD_BASE,    BLUE   ; GLIMMORA
+	body_data   4,   43, QUADRUPED,    RED    ; LITTEN
+	body_data   7,  250, QUADRUPED,    RED    ; TORRACAT
+	body_data  18,  830, BIPEDAL,      RED    ; INCINEROAR
+	body_data  10, 1080, HEAD,         PURPLE ; SPIRITOMB
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

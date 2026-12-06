@@ -43,4 +43,7 @@ ElemFangUsers:
 	dp GRUBBIN
 	dp CHARJABUG
 	dp VIKAVOLT
+	dp LITTEN
+	dp TORRACAT
+	dp INCINEROAR
 	dw 0

@@ -320,4 +320,8 @@ NewPokedexOrder:
 	dp DECIDUEYE
 	dp GLIMMET
 	dp GLIMMORA
+	dp LITTEN
+	dp TORRACAT
+	dp INCINEROAR
+	dp SPIRITOMB
 	assert_table_length NUM_POKEMON

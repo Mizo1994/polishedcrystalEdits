@@ -324,6 +324,10 @@ PokemonPicPointers::
 	pics Decidueye
 	pics Glimmet
 	pics Glimmora
+	pics Litten
+	pics Torracat
+	pics Incineroar
+	pics Spiritomb
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

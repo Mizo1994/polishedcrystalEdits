@@ -2047,6 +2047,26 @@ GlimmoraFrontpic: INCBIN "gfx/pokemon/glimmora/front.animated.2bpp.lzp"
 GlimmoraBackpic:  INCBIN "gfx/pokemon/glimmora/back.2bpp.lzp"
 GlimmoraFrames:   INCLUDE "gfx/pokemon/glimmora/frames.asm"
 
+SECTION "Litten Pics", ROMX
+LittenFrontpic: INCBIN "gfx/pokemon/litten/front.animated.2bpp.lzp"
+LittenBackpic:  INCBIN "gfx/pokemon/litten/back.2bpp.lzp"
+LittenFrames:   INCLUDE "gfx/pokemon/litten/frames.asm"
+
+SECTION "Torracat Pics", ROMX
+TorracatFrontpic: INCBIN "gfx/pokemon/torracat/front.animated.2bpp.lzp"
+TorracatBackpic:  INCBIN "gfx/pokemon/torracat/back.2bpp.lzp"
+TorracatFrames:   INCLUDE "gfx/pokemon/torracat/frames.asm"
+
+SECTION "Incineroar Pics", ROMX
+IncineroarFrontpic: INCBIN "gfx/pokemon/incineroar/front.animated.2bpp.lzp"
+IncineroarBackpic:  INCBIN "gfx/pokemon/incineroar/back.2bpp.lzp"
+IncineroarFrames:   INCLUDE "gfx/pokemon/incineroar/frames.asm"
+
+SECTION "Spiritomb Pics", ROMX
+SpiritombFrontpic: INCBIN "gfx/pokemon/spiritomb/front.animated.2bpp.lzp"
+SpiritombBackpic:  INCBIN "gfx/pokemon/spiritomb/back.2bpp.lzp"
+SpiritombFrames:   INCLUDE "gfx/pokemon/spiritomb/frames.asm"
+
 SECTION "SneaselPlain Pics", ROMX
 SneaselPlainFrontpic: INCBIN "gfx/pokemon/sneasel_plain/front.animated.2bpp.lzp"
 SneaselPlainBackpic:  INCBIN "gfx/pokemon/sneasel_plain/back.2bpp.lzp"

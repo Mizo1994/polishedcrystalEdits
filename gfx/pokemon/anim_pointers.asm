@@ -320,6 +320,10 @@ AnimationPointers:
 	dw DecidueyeAnimation
 	dw GlimmetAnimation
 	dw GlimmoraAnimation
+	dw LittenAnimation
+	dw TorracatAnimation
+	dw IncineroarAnimation
+	dw SpiritombAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation

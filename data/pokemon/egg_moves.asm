@@ -1361,5 +1361,13 @@ GlimmetEggSpeciesMoves:
 	db CONFUSE_RAY
 	db $ff
 
+SpiritombEggSpeciesMoves:
+	dp SPIRITOMB, PLAIN_FORM
+	db DESTINY_BOND
+	db DISABLE
+	db PAIN_SPLIT
+	db SMOKESCREEN
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

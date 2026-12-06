@@ -125,6 +125,7 @@ AlphabeticalPokedexOrder:
 	dp HOUNDOUR
 	dp HYPNO
 	dp IGGLYBUFF
+	dp INCINEROAR
 	dp IVYSAUR
 	dp JIGGLYPUFF
 	dp JOLTEON
@@ -149,6 +150,7 @@ AlphabeticalPokedexOrder:
 	dp LEDYBA
 	dp LICKILICKY
 	dp LICKITUNG
+	dp LITTEN
 	dp LUCARIO
 	dp LUGIA
 	dp MACHAMP
@@ -265,6 +267,7 @@ AlphabeticalPokedexOrder:
 	dp SNUBBULL
 	dp SPEAROW
 	dp SPINARAK
+	dp SPIRITOMB
 	dp SQUIRTLE
 	dp STANTLER
 	dp STARMIE
@@ -286,6 +289,7 @@ AlphabeticalPokedexOrder:
 	dp TOGEPI
 	dp TOGETIC
 	dp TORKOAL
+	dp TORRACAT
 	dp TOTODILE
 	dp TYPHLOSION
 	dp TYRANITAR
