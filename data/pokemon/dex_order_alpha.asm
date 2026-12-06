@@ -108,6 +108,8 @@ AlphabeticalPokedexOrder:
 	dp GOLDUCK
 	dp GOLEM
 	dp GOLISOPOD
+	dp GOODRA
+	dp GOOMY
 	dp GRANBULL
 	dp GRAVELER
 	dp GRIMER
@@ -263,6 +265,7 @@ AlphabeticalPokedexOrder:
 	dp SIRFETCH_D
 	dp SKARMORY
 	dp SKIPLOOM
+	dp SLIGGOO
 	dp SLOWBRO
 	dp SLOWKING
 	dp SLOWPOKE

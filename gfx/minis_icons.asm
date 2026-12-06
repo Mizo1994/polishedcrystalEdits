@@ -1622,6 +1622,21 @@ SpiritombMini::     INCBIN "gfx/minis/spiritomb.2bpp.lzp"
 SpiritombMiniMask:: INCBIN "gfx/minis/spiritomb_mask.1bpp.lzp"
 SpiritombIcon::     INCBIN "gfx/icons/spiritomb.2bpp.lzp"
 
+SECTION "Goomy Mini Icon", ROMX
+GoomyMini::     INCBIN "gfx/minis/goomy.2bpp.lzp"
+GoomyMiniMask:: INCBIN "gfx/minis/goomy_mask.1bpp.lzp"
+GoomyIcon::     INCBIN "gfx/icons/goomy.2bpp.lzp"
+
+SECTION "Sliggoo Mini Icon", ROMX
+SliggooMini::     INCBIN "gfx/minis/sliggoo.2bpp.lzp"
+SliggooMiniMask:: INCBIN "gfx/minis/sliggoo_mask.1bpp.lzp"
+SliggooIcon::     INCBIN "gfx/icons/sliggoo.2bpp.lzp"
+
+SECTION "Goodra Mini Icon", ROMX
+GoodraMini::     INCBIN "gfx/minis/goodra.2bpp.lzp"
+GoodraMiniMask:: INCBIN "gfx/minis/goodra_mask.1bpp.lzp"
+GoodraIcon::     INCBIN "gfx/icons/goodra.2bpp.lzp"
+
 SECTION "Falinks Mini Icon", ROMX
 FalinksMini::     INCBIN "gfx/minis/falinks.2bpp.lzp"
 FalinksMiniMask:: INCBIN "gfx/minis/falinks_mask.1bpp.lzp"

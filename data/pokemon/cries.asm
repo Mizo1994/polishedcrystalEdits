@@ -341,4 +341,7 @@ PokemonCries::
 	mon_cry CRY_MAGCARGO,   -$100,  $120 ; Toxapex
 	mon_cry CRY_NIDORAN_M,   $0a0,  $0a0 ; Snom
 	mon_cry CRY_GLACEON,      -60,    620 ; Frosmoth
+	mon_cry CRY_SLOWPOKE,   -$0c0,  $120 ; Goomy
+	mon_cry CRY_TEDDIURSA,   $0a0,  $040 ; Sliggoo
+	mon_cry CRY_MAGCARGO,   -$2a0,  $1e0 ; Goodra
 	assert_table_length NUM_SPECIES

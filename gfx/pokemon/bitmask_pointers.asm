@@ -334,6 +334,9 @@ BitmasksPointers:
 	dw ToxapexBitmasks
 	dw SnomBitmasks
 	dw FrosmothBitmasks
+	dw GoomyBitmasks
+	dw SliggooBitmasks
+	dw GoodraBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

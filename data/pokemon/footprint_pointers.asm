@@ -335,6 +335,9 @@ FootprintPointers::
 	fardw ToxapexFootprint
 	fardw SnomFootprint
 	fardw FrosmothFootprint
+	fardw GoomyFootprint
+	fardw SliggooFootprint
+	fardw GoodraFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

@@ -335,4 +335,7 @@ PokemonNames::
 	rawchar "Toxapex@@@"
 	rawchar "Snom@@@@@@"
 	rawchar "Frosmoth@@"
+	rawchar "Goomy@@@@@"
+	rawchar "Sliggoo@@@"
+	rawchar "Goodra@@@@"
 	assert_table_length NUM_SPECIES + 1

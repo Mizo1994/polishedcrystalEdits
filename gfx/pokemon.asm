@@ -2067,6 +2067,21 @@ SpiritombFrontpic: INCBIN "gfx/pokemon/spiritomb/front.animated.2bpp.lzp"
 SpiritombBackpic:  INCBIN "gfx/pokemon/spiritomb/back.2bpp.lzp"
 SpiritombFrames:   INCLUDE "gfx/pokemon/spiritomb/frames.asm"
 
+SECTION "Goomy Pics", ROMX
+GoomyFrontpic: INCBIN "gfx/pokemon/goomy/front.animated.2bpp.lzp"
+GoomyBackpic:  INCBIN "gfx/pokemon/goomy/back.2bpp.lzp"
+GoomyFrames:   INCLUDE "gfx/pokemon/goomy/frames.asm"
+
+SECTION "Sliggoo Pics", ROMX
+SliggooFrontpic: INCBIN "gfx/pokemon/sliggoo/front.animated.2bpp.lzp"
+SliggooBackpic:  INCBIN "gfx/pokemon/sliggoo/back.2bpp.lzp"
+SliggooFrames:   INCLUDE "gfx/pokemon/sliggoo/frames.asm"
+
+SECTION "Goodra Pics", ROMX
+GoodraFrontpic: INCBIN "gfx/pokemon/goodra/front.animated.2bpp.lzp"
+GoodraBackpic:  INCBIN "gfx/pokemon/goodra/back.2bpp.lzp"
+GoodraFrames:   INCLUDE "gfx/pokemon/goodra/frames.asm"
+
 SECTION "Falinks Pics", ROMX
 FalinksFrontpic: INCBIN "gfx/pokemon/falinks/front.animated.2bpp.lzp"
 FalinksBackpic:  INCBIN "gfx/pokemon/falinks/back.2bpp.lzp"

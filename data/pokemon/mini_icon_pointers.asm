@@ -338,6 +338,9 @@ MiniIconPointers:
 	mini_icon Toxapex
 	mini_icon Snom
 	mini_icon Frosmoth
+	mini_icon Goomy
+	mini_icon Sliggoo
+	mini_icon Goodra
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

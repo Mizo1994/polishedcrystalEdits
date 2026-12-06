@@ -339,4 +339,7 @@ endc
 	db 255, 255 ; Toxapex
 	db 255, 255 ; Snom
 	db 255, 255 ; Frosmoth
+	db 255, 255 ; Goomy
+	db 255, 255 ; Sliggoo
+	db 255, 255 ; Goodra
 	assert_table_length NUM_SPECIES

@@ -338,6 +338,9 @@ OverworldMonIconColors::
 	iconpal AZURE_PURPLE, PINK_RED ; TOXAPEX
 	iconpal AZURE_BLUE, GREEN_PURPLE ; SNOM
 	iconpal GRAY_BLUE, GREEN ; FROSMOTH
+	iconpal GREEN_PURPLE, TEAL_PINK ; GOOMY
+	iconpal GREEN_PURPLE, TEAL_PINK ; SLIGGOO
+	iconpal GREEN_PURPLE, TEAL_PINK ; GOODRA
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1

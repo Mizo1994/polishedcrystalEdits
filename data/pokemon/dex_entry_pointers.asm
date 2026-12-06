@@ -335,6 +335,9 @@ PokedexDataPointerTable:
 	dba ToxapexPokedexEntry
 	dba SnomPokedexEntry
 	dba FrosmothPokedexEntry
+	dba GoomyPokedexEntry
+	dba SliggooPokedexEntry
+	dba GoodraPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

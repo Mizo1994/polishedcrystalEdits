@@ -341,6 +341,9 @@ PokemonBodyData:
 	body_data   7,  145, MULTIBODY,    PURPLE ; TOXAPEX
 	body_data   3,   38, HEAD_BASE,    BLUE   ; SNOM
 	body_data  13,  420, MULTIWINGS,   WHITE  ; FROSMOTH
+	body_data   3,   28, HEAD_BASE,    PURPLE ; GOOMY
+	body_data   8,  175, SERPENTINE,   PURPLE ; SLIGGOO
+	body_data  20, 1505, BIPEDAL_TAIL, PURPLE ; GOODRA
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

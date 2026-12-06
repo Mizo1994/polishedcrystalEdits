@@ -338,6 +338,9 @@ PokemonPicPointers::
 	pics Toxapex
 	pics Snom
 	pics Frosmoth
+	pics Goomy
+	pics Sliggoo
+	pics Goodra
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

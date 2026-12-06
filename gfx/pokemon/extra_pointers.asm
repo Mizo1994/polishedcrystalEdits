@@ -334,6 +334,9 @@ AnimationExtraPointers:
 	dw ToxapexAnimationExtra
 	dw SnomAnimationExtra
 	dw FrosmothAnimationExtra
+	dw GoomyAnimationExtra
+	dw SliggooAnimationExtra
+	dw GoodraAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

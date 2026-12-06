@@ -338,6 +338,9 @@ EvosAttacksPointers::
 	dw ToxapexEvosAttacks
 	dw SnomEvosAttacks
 	dw FrosmothEvosAttacks
+	dw GoomyEvosAttacks
+	dw SliggooEvosAttacks
+	dw GoodraEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	dw GyaradosEvosAttacks

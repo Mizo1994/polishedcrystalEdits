@@ -338,6 +338,9 @@ endc
 	db TOXIC        ; TOXAPEX
 	db NO_MOVE      ; SNOM
 	db ICY_WIND     ; FROSMOTH
+	db NO_MOVE      ; GOOMY
+	db NO_MOVE      ; SLIGGOO
+	db AQUA_TAIL     ; GOODRA
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

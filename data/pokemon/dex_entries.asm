@@ -3318,6 +3318,33 @@ FrosmothPokedexEntry::
 	next "they fall like snow"
 	page "around its wings.@"
 
+SECTION "GoomyPokedexEntry", ROMX
+GoomyPokedexEntry::
+	db "Soft Tissue@"
+	text "Its body is mostly"
+	next "water, and a thin"
+	next "membrane keeps it"
+	page "from drying out."
+	next "It hates dry air.@"
+
+SECTION "SliggooPokedexEntry", ROMX
+SliggooPokedexEntry::
+	db "Soft Tissue@"
+	text "It leaves a slime"
+	next "trail as it moves."
+	next "Its antennae sense"
+	page "the air and its"
+	next "slime melts steel.@"
+
+SECTION "GoodraPokedexEntry", ROMX
+GoodraPokedexEntry::
+	db "Drag'n@"
+	text "Friendly and kind,"
+	next "it oozes sticky"
+	next "tears when it is"
+	page "left alone. Its"
+	next "horns store water.@"
+
 SECTION "GyaradosRedPokedexEntry", ROMX
 GyaradosRedPokedexEntry::
 	db "Atrocious@"

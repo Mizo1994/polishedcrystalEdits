@@ -7121,6 +7121,41 @@ endc
 	learnset 48, PROTECT
 	learnset 52, CALM_MIND
 
+	evos_attacks Goomy
+	evo_data EVOLVE_LEVEL, 40, SLIGGOO
+	learnset 1, ABSORB
+	learnset 1, TACKLE
+	learnset 5, WATER_GUN
+	learnset 15, PROTECT
+	learnset 25, WATER_PULSE
+	learnset 30, RAIN_DANCE
+	learnset 35, DRAGON_PULSE
+
+	evos_attacks Sliggoo
+	evo_data EVOLVE_LEVEL, 50, GOODRA
+	learnset 1, ABSORB
+	learnset 1, TACKLE
+	learnset 5, WATER_GUN
+	learnset 15, PROTECT
+	learnset 25, WATER_PULSE
+	learnset 30, RAIN_DANCE
+	learnset 35, DRAGON_PULSE
+	learnset 41, CURSE
+	learnset 45, BODY_SLAM
+
+	evos_attacks Goodra
+	learnset 1, ABSORB
+	learnset 1, TACKLE
+	learnset 1, WATER_GUN
+	learnset 15, PROTECT
+	learnset 25, WATER_PULSE
+	learnset 30, RAIN_DANCE
+	learnset 43, CURSE
+	learnset 47, DRAGON_PULSE
+	learnset 49, BODY_SLAM
+	learnset 55, OUTRAGE
+	learnset 67, POWER_WHIP
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

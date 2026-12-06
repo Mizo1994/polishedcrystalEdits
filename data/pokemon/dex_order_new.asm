@@ -334,4 +334,7 @@ NewPokedexOrder:
 	dp TOXAPEX
 	dp SNOM
 	dp FROSMOTH
+	dp GOOMY
+	dp SLIGGOO
+	dp GOODRA
 	assert_table_length NUM_POKEMON

@@ -376,6 +376,9 @@ INCLUDE "data/pokemon/base_stats/mareanie.asm"
 INCLUDE "data/pokemon/base_stats/toxapex.asm"
 INCLUDE "data/pokemon/base_stats/snom.asm"
 INCLUDE "data/pokemon/base_stats/frosmoth.asm"
+INCLUDE "data/pokemon/base_stats/goomy.asm"
+INCLUDE "data/pokemon/base_stats/sliggoo.asm"
+INCLUDE "data/pokemon/base_stats/goodra.asm"
 	assert_table_length NUM_SPECIES
 
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red

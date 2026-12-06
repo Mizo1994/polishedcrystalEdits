@@ -1383,5 +1383,10 @@ SnomEggSpeciesMoves:
 	db MIRROR_COAT
 	db $ff
 
+GoomyEggSpeciesMoves:
+	dp GOOMY, PLAIN_FORM
+	db COUNTER
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff
