@@ -7,8 +7,8 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for GRUBBIN, SWARM, SWARM, SWARM
-	db GROWTH_MEDIUM_FAST ; growth rate
+	abilities_for GRUBBIN, SWARM, SWARM, GALVANIZE
+	db GROWTH_SLOW ; growth rate
 	dn EGG_BUG, EGG_BUG ; egg groups
 
 	ev_yield 1 Atk

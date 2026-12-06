@@ -1,14 +1,14 @@
-	bst 400,  57,  82,  95,  55,  75,  36
+	bst 450,  77,  82,  95,  75,  85,  36
 	;   bst   hp  atk  def  sat  sdf  spe
 
 	db BUG, ELECTRIC ; type
 	db 120 ; catch rate
-	db 140 ; base exp
+	db 176 ; base exp
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for CHARJABUG, STATIC, STATIC, STATIC
-	db GROWTH_MEDIUM_FAST ; growth rate
+	abilities_for CHARJABUG, STATIC, STATIC, GALVANIZE
+	db GROWTH_SLOW ; growth rate
 	dn EGG_BUG, EGG_BUG ; egg groups
 
 	ev_yield 2 Def
