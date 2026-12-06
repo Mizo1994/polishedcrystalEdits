@@ -1320,7 +1320,9 @@ LarvestaEggSpeciesMoves:
 ArctibaxEggSpeciesMoves:
 	dp ARCTIBAX, PLAIN_FORM
 	db AQUA_TAIL
+	db DOUBLE_KICK
 	db ICICLE_SPEAR
+	db ROCK_BLAST
 	db $ff
 
 NoEggSpeciesMoves:

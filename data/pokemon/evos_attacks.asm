@@ -6697,18 +6697,22 @@ endc
 
 	evos_attacks Arctibax
 	evo_data EVOLVE_LEVEL, 54, BAXCALIBUR
+	learnset 1, IRON_TAIL
 	learnset 1, LEER
 	learnset 1, TACKLE
 	learnset 6, ICY_WIND
 	learnset 12, DRAGONBREATH
 	learnset 18, FOCUS_ENERGY
 	learnset 24, BITE
+	learnset 29, ICE_PUNCH
 	learnset 40, TAKE_DOWN
 	learnset 45, ICE_BEAM
 	learnset 50, CRUNCH
 	learnset 55, ICICLE_CRASH
 
 	evos_attacks Baxcalibur
+	learnset 1, IRON_TAIL
+	learnset 1, HAIL
 	learnset 1, LEER
 	learnset 1, TACKLE
 	learnset 1, ICE_SHARD
@@ -6716,6 +6720,7 @@ endc
 	learnset 12, DRAGONBREATH
 	learnset 18, FOCUS_ENERGY
 	learnset 24, BITE
+	learnset 29, ICE_PUNCH
 	learnset 35, DRAGON_CLAW
 	learnset 42, TAKE_DOWN
 	learnset 48, ICE_BEAM

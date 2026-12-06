@@ -36,4 +36,6 @@ ElemFangUsers:
 	dp GIBLE
 	dp GABITE
 	dp GARCHOMP
+	dp ARCTIBAX
+	dp BAXCALIBUR
 	dw 0
