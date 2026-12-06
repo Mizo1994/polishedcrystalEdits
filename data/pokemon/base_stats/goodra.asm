@@ -1,13 +1,13 @@
 	bst 600,  90, 100,  70, 110, 150,  80
 	;   bst   hp  atk  def  sat  sdf  spe
 
-	db DRAGON, DRAGON ; type
+	db DRAGON, POISON ; type
 	db 45 ; catch rate
 	db 300 ; base exp
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for GOODRA, SAP_SIPPER, HYDRATION, HYDRATION
+	abilities_for GOODRA, SAP_SIPPER, HYDRATION, MERCILESS
 	db GROWTH_SLOW ; growth rate
 	dn EGG_DRAGON, EGG_DRAGON ; egg groups
 

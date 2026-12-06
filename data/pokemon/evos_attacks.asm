@@ -7125,34 +7125,55 @@ endc
 	evo_data EVOLVE_LEVEL, 40, SLIGGOO
 	learnset 1, ABSORB
 	learnset 1, TACKLE
-	learnset 5, WATER_GUN
-	learnset 15, PROTECT
+	learnset 4, BUBBLE_BEAM
+	learnset 7, PROTECT
+	learnset 10, DRAGONBREATH
+	learnset 13, CHARM
+	learnset 16, ACID
+	learnset 19, REVERSAL
+	learnset 22, MUD_SLAP
 	learnset 25, WATER_PULSE
 	learnset 30, RAIN_DANCE
 	learnset 35, DRAGON_PULSE
 
 	evos_attacks Sliggoo
-	evo_data EVOLVE_LEVEL, 50, GOODRA
+	evo_data EVOLVE_LEVEL, 33, GOODRA
 	learnset 1, ABSORB
 	learnset 1, TACKLE
-	learnset 5, WATER_GUN
-	learnset 15, PROTECT
+	learnset 4, BUBBLE_BEAM
+	learnset 7, PROTECT
+	learnset 10, DRAGONBREATH
+	learnset 13, CHARM
+	learnset 16, ACID
+	learnset 19, REVERSAL
+	learnset 22, MUD_SLAP
 	learnset 25, WATER_PULSE
+	learnset 28, POISON_JAB
 	learnset 30, RAIN_DANCE
+	learnset 31, RECOVER
 	learnset 35, DRAGON_PULSE
+	learnset 37, FEINT_ATTACK
 	learnset 41, CURSE
 	learnset 45, BODY_SLAM
 
 	evos_attacks Goodra
-	learnset 1, ABSORB
 	learnset 1, TACKLE
-	learnset 1, WATER_GUN
-	learnset 15, PROTECT
+	learnset 1, ABSORB
+	learnset 4, BUBBLE_BEAM
+	learnset 7, PROTECT
+	learnset 10, DRAGONBREATH
+	learnset 13, CHARM
+	learnset 16, ACID
+	learnset 19, REVERSAL
+	learnset 22, MUD_SLAP
 	learnset 25, WATER_PULSE
+	learnset 28, POISON_JAB
 	learnset 30, RAIN_DANCE
-	learnset 43, CURSE
-	learnset 47, DRAGON_PULSE
-	learnset 49, BODY_SLAM
+	learnset 31, RECOVER
+	learnset 35, DRAGON_PULSE
+	learnset 37, FEINT_ATTACK
+	learnset 41, CURSE
+	learnset 45, BODY_SLAM
 	learnset 55, OUTRAGE
 	learnset 67, POWER_WHIP
 
