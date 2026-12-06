@@ -287,23 +287,10 @@ InitialOptions_AffectionBonus:
 	jmp OptionsShared_PlaceStringAtValueCoord
 
 InitialOptions_RTC:
+	; MBC5 cartridge: there is no real-time clock, so this option is locked to No.
 	ld hl, wInitialOptions2
-	ldh a, [hJoyPressed]
-	and PAD_LEFT | PAD_RIGHT
-	jr nz, .Toggle
-	bit RTC_OPT, [hl]
-	jr z, .SetNo
-	jr .SetYes
-.Toggle:
-	bit RTC_OPT, [hl]
-	jr z, .SetYes
-.SetNo:
 	res RTC_OPT, [hl]
 	ld de, NoString
-	jmp OptionsShared_PlaceStringAtValueCoord
-.SetYes:
-	set RTC_OPT, [hl]
-	ld de, YesString
 	jmp OptionsShared_PlaceStringAtValueCoord
 
 InitialOptions_PerfectIVs:
