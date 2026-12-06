@@ -6654,6 +6654,7 @@ endc
 	learnset 4, LEER
 	learnset 9, HORN_ATTACK ; Taunt → Snarl
 	learnset 12, QUICK_ATTACK
+	learnset 17, AERIAL_ACE ; Razor Wind → Aerial Ace
 	learnset 20, PURSUIT
 	learnset 25, SWORDS_DANCE
 	learnset 28, BITE
@@ -6663,6 +6664,7 @@ endc
 	learnset 44, SUCKER_PUNCH
 	learnset 49, PROTECT ; Detect → Protect
 	learnset 52, NIGHT_SLASH
+	learnset 57, SWAGGER ; Me First → Swagger
 	learnset 60, ZEN_HEADBUTT ; Psycho Cut → Zen Headbutt
 	learnset 65, PERISH_SONG
 
