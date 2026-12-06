@@ -6801,6 +6801,21 @@ endc
 	learnset 44, ENERGY_BALL
 
 	evos_attacks Grubbin
+	evo_data EVOLVE_LEVEL, 40, CHARJABUG
+	learnset 1, MUD_SLAP
+	learnset 1, WRAP
+	learnset 5, STRING_SHOT
+	learnset 8, BITE
+	learnset 11, BUG_BITE
+	learnset 15, SPARK
+	learnset 21, GLARE
+	learnset 25, THUNDERPUNCH
+	learnset 30, X_SCISSOR
+	learnset 35, CRUNCH
+	learnset 40, DIG
+	learnset 45, SPLASH
+
+	evos_attacks Charjabug
 	evo_data EVOLVE_ITEM, THUNDERSTONE, VIKAVOLT
 	learnset 1, MUD_SLAP
 	learnset 1, WRAP
@@ -6814,6 +6829,8 @@ endc
 	learnset 35, CRUNCH
 	learnset 40, DIG
 	learnset 45, SPLASH
+	learnset 50, THUNDER
+	learnset 60, BUG_BUZZ
 
 	evos_attacks Vikavolt
 	learnset 1, BUG_BITE

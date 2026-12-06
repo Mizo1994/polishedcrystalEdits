@@ -2012,6 +2012,11 @@ GrubbinFrontpic: INCBIN "gfx/pokemon/grubbin/front.animated.2bpp.lzp"
 GrubbinBackpic:  INCBIN "gfx/pokemon/grubbin/back.2bpp.lzp"
 GrubbinFrames:   INCLUDE "gfx/pokemon/grubbin/frames.asm"
 
+SECTION "Charjabug Pics", ROMX
+CharjabugFrontpic: INCBIN "gfx/pokemon/charjabug/front.animated.2bpp.lzp"
+CharjabugBackpic:  INCBIN "gfx/pokemon/charjabug/back.2bpp.lzp"
+CharjabugFrames:   INCLUDE "gfx/pokemon/charjabug/frames.asm"
+
 SECTION "Vikavolt Pics", ROMX
 VikavoltFrontpic: INCBIN "gfx/pokemon/vikavolt/front.animated.2bpp.lzp"
 VikavoltBackpic:  INCBIN "gfx/pokemon/vikavolt/back.2bpp.lzp"

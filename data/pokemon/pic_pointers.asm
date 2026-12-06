@@ -317,6 +317,7 @@ PokemonPicPointers::
 	pics Flapple
 	pics Appletun
 	pics Grubbin
+	pics Charjabug
 	pics Vikavolt
 	pics Rowlet
 	pics Dartrix

@@ -320,6 +320,7 @@ PokemonBodyData:
 	body_data   3,   10, WINGS,        RED    ; FLAPPLE
 	body_data   4,  130, QUADRUPED,    GREEN  ; APPLETUN
 	body_data   4,   44, INSECTOID,    WHITE  ; GRUBBIN
+	body_data   5,  105, INSECTOID,    GREEN  ; CHARJABUG
 	body_data  15,  450, WINGS,        BLUE   ; VIKAVOLT
 	body_data   3,   15, WINGS,        GREEN  ; ROWLET
 	body_data   7,  160, WINGS,        BROWN  ; DARTRIX

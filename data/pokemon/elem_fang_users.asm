@@ -41,6 +41,7 @@ ElemFangUsers:
 	dp ARCTIBAX
 	dp BAXCALIBUR
 	dp GRUBBIN
+	dp CHARJABUG
 	dp VIKAVOLT
 	dp LITTEN
 	dp TORRACAT

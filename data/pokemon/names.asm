@@ -314,6 +314,7 @@ PokemonNames::
 	rawchar "Flapple@@@"
 	rawchar "Appletun@@"
 	rawchar "Grubbin@@@"
+	rawchar "Charjabug@"
 	rawchar "Vikavolt@@"
 	rawchar "Rowlet@@@@"
 	rawchar "Dartrix@@@"

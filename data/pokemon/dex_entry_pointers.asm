@@ -314,6 +314,7 @@ PokedexDataPointerTable:
 	dba FlapplePokedexEntry
 	dba AppletunPokedexEntry
 	dba GrubbinPokedexEntry
+	dba CharjabugPokedexEntry
 	dba VikavoltPokedexEntry
 	dba RowletPokedexEntry
 	dba DartrixPokedexEntry

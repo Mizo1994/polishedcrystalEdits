@@ -314,6 +314,7 @@ FootprintPointers::
 	fardw FlappleFootprint
 	fardw AppletunFootprint
 	fardw GrubbinFootprint
+	fardw CharjabugFootprint
 	fardw VikavoltFootprint
 	fardw RowletFootprint
 	fardw DartrixFootprint

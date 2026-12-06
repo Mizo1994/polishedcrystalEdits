@@ -320,6 +320,7 @@ PokemonCries::
 	mon_cry CRY_LEAFEON,     -200,  560  ; Flapple
 	mon_cry CRY_VILEPLUME,  -$07e,  $17f ; Appletun
 	mon_cry CRY_VOLTORB,     $0f0,  $0e0 ; Grubbin
+	mon_cry CRY_VOLTORB,     $0c0,  $120 ; Charjabug
 	mon_cry CRY_VOLTORB,     $05a,  $17f ; Vikavolt
 	mon_cry CRY_PIDGEY,      $0a0,  $070 ; Rowlet
 	mon_cry CRY_HOOTHOOT,   -$040,  $0f0 ; Dartrix
