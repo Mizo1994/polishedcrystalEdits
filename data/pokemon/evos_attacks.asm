@@ -7171,7 +7171,6 @@ endc
 
 	evos_attacks Goomy
 	evo_data EVOLVE_LEVEL, 33, SLIGGOO, PLAIN_FORM
-	evo_data EVOLVE_LEVEL, 33, SLIGGOO, HISUIAN_FORM
 	learnset 1, ABSORB
 	learnset 1, TACKLE
 	learnset 4, BUBBLE_BEAM
