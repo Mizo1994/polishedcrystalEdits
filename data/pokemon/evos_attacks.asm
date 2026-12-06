@@ -6672,15 +6672,17 @@ endc
 	evo_data EVOLVE_LEVEL, 49, VOLCARONA
 	learnset 1, EMBER
 	learnset 1, STRING_SHOT
-	learnset 10, ABSORB
-	learnset 20, TAKE_DOWN
-	learnset 30, FLAME_CHARGE
-	learnset 40, BUG_BITE
-	learnset 50, DOUBLE_EDGE
-	learnset 70, BUG_BUZZ
-	learnset 80, AMNESIA
-	learnset 90, THRASH
-	learnset 100, FLARE_BLITZ
+	learnset 8, ABSORB
+	learnset 13, FLAME_CHARGE
+	learnset 17, TAKE_DOWN
+	learnset 23, FIRE_PUNCH
+	learnset 30, BUG_BITE
+	learnset 36, MEGA_DRAIN
+	learnset 40, DOUBLE_EDGE
+	learnset 47, BUG_BUZZ
+	learnset 58, AMNESIA
+	learnset 62, THRASH
+	learnset 70, FLARE_BLITZ
 
 	evos_attacks Volcarona
 	learnset 1, EMBER
@@ -6749,6 +6751,7 @@ endc
 	learnset 36, PIN_MISSILE
 	learnset 40, SWORDS_DANCE
 	learnset 44, WATERFALL
+	learnset 50, POISON_JAB
 
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
