@@ -6650,7 +6650,9 @@ endc
 
 	evos_attacks Absol
 	learnset 1, SCRATCH
+	learnset 1, FEINT_ATTACK
 	learnset 4, LEER
+	learnset 9, HORN_ATTACK ; Taunt → Snarl
 	learnset 12, QUICK_ATTACK
 	learnset 20, PURSUIT
 	learnset 25, SWORDS_DANCE
@@ -6659,7 +6661,9 @@ endc
 	learnset 36, SLASH
 	learnset 41, FUTURE_SIGHT
 	learnset 44, SUCKER_PUNCH
+	learnset 49, PROTECT ; Detect → Protect
 	learnset 52, NIGHT_SLASH
+	learnset 60, ZEN_HEADBUTT ; Psycho Cut → Zen Headbutt
 	learnset 65, PERISH_SONG
 
 	; Also terminates previous mon's learnset
