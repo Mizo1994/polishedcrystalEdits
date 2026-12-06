@@ -165,4 +165,5 @@
 	const MEGA_SOL
 	const RIPEN
 	const MERCILESS
+	const ICE_SCALES
 DEF NUM_ABILITIES EQU const_value

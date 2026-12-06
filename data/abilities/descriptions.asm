@@ -162,6 +162,7 @@ AbilityDescriptions:
 	dw MegaSolDescription
 	dw RipenDescription
 	dw MercilessDescription
+	dw IceScalesDescription
 	assert_table_length NUM_ABILITIES
 
 NoAbilityDescription:
@@ -954,4 +955,8 @@ RipenDescription:
 MercilessDescription:
 	text "Always lands crits"
 	next "on poisoned foes."
+	done
+IceScalesDescription:
+	text "Halves damage from"
+	next "special moves."
 	done

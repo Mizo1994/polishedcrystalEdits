@@ -178,4 +178,5 @@ AbilityFlags:
 	abilflag MEGA_SOL
 	abilflag RIPEN
 	abilflag MERCILESS
+	abilflag ICE_SCALES, IGNORABLE
 	assert_table_length NUM_ABILITIES

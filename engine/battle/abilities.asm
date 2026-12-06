@@ -1708,6 +1708,7 @@ DefensiveDamageAbilities:
 	dbw DRY_SKIN, EnemyDrySkinAbility
 	dbw FUR_COAT, EnemyFurCoatAbility
 	dbw FLUFFY, EnemyFluffyAbility
+	dbw ICE_SCALES, EnemyIceScalesAbility
 	dbw -1, -1
 
 TechnicianAbility:
@@ -1978,6 +1979,11 @@ EnemyFurCoatAbility:
 ; Doubles physical Defense
 	ln a, 1, 2 ; 1/2 = 50%
 	jmp ApplyPhysicalDefenseDamageMod
+
+EnemyIceScalesAbility:
+; Doubles special Defense
+	ln a, 1, 2 ; 1/2 = 50%
+	jmp ApplySpecialDefenseDamageMod
 
 EnemyFluffyAbility:
 	; Weakness to Fire...
