@@ -319,6 +319,9 @@ PokemonBodyData:
 	body_data   2,    5, HEAD_BASE,    RED    ; APPLIN
 	body_data   3,   10, WINGS,        RED    ; FLAPPLE
 	body_data   4,  130, QUADRUPED,    GREEN  ; APPLETUN
+	body_data   4,   44, INSECTOID,    WHITE  ; GRUBBIN
+	body_data   5,  105, INSECTOID,    GREEN  ; CHARJABUG
+	body_data  15,  450, WINGS,        BLUE   ; VIKAVOLT
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

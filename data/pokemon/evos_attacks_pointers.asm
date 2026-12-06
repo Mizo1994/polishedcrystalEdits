@@ -316,6 +316,9 @@ EvosAttacksPointers::
 	dw ApplinEvosAttacks
 	dw FlappleEvosAttacks
 	dw AppletunEvosAttacks
+	dw GrubbinEvosAttacks
+	dw CharjabugEvosAttacks
+	dw VikavoltEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	dw GyaradosEvosAttacks

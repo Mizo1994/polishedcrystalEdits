@@ -3105,6 +3105,36 @@ AppletunPokedexEntry::
 	next "ones that come"
 	next "too close.@"
 
+SECTION "GrubbinPokedexEntry", ROMX
+GrubbinPokedexEntry::
+	db "Larva@"
+	text "Its strong jaws can"
+	next "snap thick branches."
+	next "It digs a nest in"
+	page "the forest floor and"
+	next "gathers near electric"
+	next "Pokemon.@"
+
+SECTION "CharjabugPokedexEntry", ROMX
+CharjabugPokedexEntry::
+	db "Battery@"
+	text "It turns the leaves"
+	next "it eats into power,"
+	next "storing it in a sac."
+	page "It shocks foes with"
+	next "jolts fired from its"
+	next "jaws.@"
+
+SECTION "VikavoltPokedexEntry", ROMX
+VikavoltPokedexEntry::
+	db "Stag Beetle@"
+	text "It builds power in"
+	next "its belly and fires"
+	next "it from its jaws as"
+	page "a focused beam. It"
+	next "flies with grace to"
+	next "throw foes off.@"
+
 SECTION "GyaradosRedPokedexEntry", ROMX
 GyaradosRedPokedexEntry::
 	db "Atrocious@"

@@ -316,6 +316,9 @@ MiniIconPointers:
 	mini_icon Applin
 	mini_icon Flapple
 	mini_icon Appletun
+	mini_icon Grubbin
+	mini_icon Charjabug
+	mini_icon Vikavolt
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

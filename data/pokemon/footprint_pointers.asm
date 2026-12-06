@@ -313,6 +313,9 @@ FootprintPointers::
 	fardw ApplinFootprint
 	fardw FlappleFootprint
 	fardw AppletunFootprint
+	fardw GrubbinFootprint
+	fardw CharjabugFootprint
+	fardw VikavoltFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

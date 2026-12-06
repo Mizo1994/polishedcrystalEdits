@@ -317,4 +317,7 @@ endc
 	db 255, 255 ; Applin
 	db 255, 255 ; Flapple
 	db 255, 255 ; Appletun
+	db 255, 255 ; Grubbin
+	db 255, 255 ; Charjabug
+	db 255, 255 ; Vikavolt
 	assert_table_length NUM_SPECIES

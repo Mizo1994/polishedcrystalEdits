@@ -34,6 +34,7 @@ AlphabeticalPokedexOrder:
 	dp CELEBI
 	dp CHANSEY
 	dp CHARIZARD
+	dp CHARJABUG
 	dp CHARMANDER
 	dp CHARMELEON
 	dp CHIKORITA
@@ -103,6 +104,7 @@ AlphabeticalPokedexOrder:
 	dp GRAVELER
 	dp GRIMER
 	dp GROWLITHE
+	dp GRUBBIN
 	dp GYARADOS
 	dp HAPPINY
 	dp HAUNTER
@@ -292,6 +294,7 @@ AlphabeticalPokedexOrder:
 	dp VENONAT
 	dp VENUSAUR
 	dp VICTREEBEL
+	dp VIKAVOLT
 	dp VILEPLUME
 	dp VOLCARONA
 	dp VOLTORB

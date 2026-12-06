@@ -312,6 +312,9 @@ AnimationExtraPointers:
 	dw ApplinAnimationExtra
 	dw FlappleAnimationExtra
 	dw AppletunAnimationExtra
+	dw GrubbinAnimationExtra
+	dw CharjabugAnimationExtra
+	dw VikavoltAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

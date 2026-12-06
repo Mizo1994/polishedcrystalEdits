@@ -313,4 +313,7 @@ PokemonNames::
 	rawchar "Applin@@@@"
 	rawchar "Flapple@@@"
 	rawchar "Appletun@@"
+	rawchar "Grubbin@@@"
+	rawchar "Charjabug@"
+	rawchar "Vikavolt@@"
 	assert_table_length NUM_SPECIES + 1

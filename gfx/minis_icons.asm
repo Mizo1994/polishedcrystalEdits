@@ -1562,6 +1562,21 @@ AppletunMini::     INCBIN "gfx/minis/appletun.2bpp.lzp"
 AppletunMiniMask:: INCBIN "gfx/minis/appletun_mask.1bpp.lzp"
 AppletunIcon::     INCBIN "gfx/icons/appletun.2bpp.lzp"
 
+SECTION "Grubbin Mini Icon", ROMX
+GrubbinMini::     INCBIN "gfx/minis/grubbin.2bpp.lzp"
+GrubbinMiniMask:: INCBIN "gfx/minis/grubbin_mask.1bpp.lzp"
+GrubbinIcon::     INCBIN "gfx/icons/grubbin.2bpp.lzp"
+
+SECTION "Charjabug Mini Icon", ROMX
+CharjabugMini::     INCBIN "gfx/minis/charjabug.2bpp.lzp"
+CharjabugMiniMask:: INCBIN "gfx/minis/charjabug_mask.1bpp.lzp"
+CharjabugIcon::     INCBIN "gfx/icons/charjabug.2bpp.lzp"
+
+SECTION "Vikavolt Mini Icon", ROMX
+VikavoltMini::     INCBIN "gfx/minis/vikavolt.2bpp.lzp"
+VikavoltMiniMask:: INCBIN "gfx/minis/vikavolt_mask.1bpp.lzp"
+VikavoltIcon::     INCBIN "gfx/icons/vikavolt.2bpp.lzp"
+
 SECTION "UnownB Mini Icon", ROMX
 UnownBMini::     INCBIN "gfx/minis/unown_b.2bpp.lzp"
 UnownBMiniMask:: INCBIN "gfx/minis/unown_b_mask.1bpp.lzp"

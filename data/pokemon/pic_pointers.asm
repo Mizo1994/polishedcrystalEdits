@@ -316,6 +316,9 @@ PokemonPicPointers::
 	pics Applin
 	pics Flapple
 	pics Appletun
+	pics Grubbin
+	pics Charjabug
+	pics Vikavolt
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

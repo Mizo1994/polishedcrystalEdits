@@ -2007,6 +2007,21 @@ AppletunFrontpic: INCBIN "gfx/pokemon/appletun/front.animated.2bpp.lzp"
 AppletunBackpic:  INCBIN "gfx/pokemon/appletun/back.2bpp.lzp"
 AppletunFrames:   INCLUDE "gfx/pokemon/appletun/frames.asm"
 
+SECTION "Grubbin Pics", ROMX
+GrubbinFrontpic: INCBIN "gfx/pokemon/grubbin/front.animated.2bpp.lzp"
+GrubbinBackpic:  INCBIN "gfx/pokemon/grubbin/back.2bpp.lzp"
+GrubbinFrames:   INCLUDE "gfx/pokemon/grubbin/frames.asm"
+
+SECTION "Charjabug Pics", ROMX
+CharjabugFrontpic: INCBIN "gfx/pokemon/charjabug/front.animated.2bpp.lzp"
+CharjabugBackpic:  INCBIN "gfx/pokemon/charjabug/back.2bpp.lzp"
+CharjabugFrames:   INCLUDE "gfx/pokemon/charjabug/frames.asm"
+
+SECTION "Vikavolt Pics", ROMX
+VikavoltFrontpic: INCBIN "gfx/pokemon/vikavolt/front.animated.2bpp.lzp"
+VikavoltBackpic:  INCBIN "gfx/pokemon/vikavolt/back.2bpp.lzp"
+VikavoltFrames:   INCLUDE "gfx/pokemon/vikavolt/frames.asm"
+
 SECTION "SneaselPlain Pics", ROMX
 SneaselPlainFrontpic: INCBIN "gfx/pokemon/sneasel_plain/front.animated.2bpp.lzp"
 SneaselPlainBackpic:  INCBIN "gfx/pokemon/sneasel_plain/back.2bpp.lzp"

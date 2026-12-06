@@ -312,4 +312,7 @@ NewPokedexOrder:
 	dp APPLIN
 	dp FLAPPLE
 	dp APPLETUN
+	dp GRUBBIN
+	dp CHARJABUG
+	dp VIKAVOLT
 	assert_table_length NUM_POKEMON

@@ -316,6 +316,9 @@ OverworldMonIconColors::
 	iconpal GREEN_RED, GREEN ; APPLIN
 	iconpal GREEN_RED, GREEN ; FLAPPLE
 	iconpal GREEN_RED, GREEN ; APPLETUN
+	iconpal YELLOW_ORANGE, YELLOW_RED ; GRUBBIN
+	iconpal GREEN_BLUE, RED_PURPLE ; CHARJABUG
+	iconpal YELLOW_BLUE, GREEN_GRAY ; VIKAVOLT
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1

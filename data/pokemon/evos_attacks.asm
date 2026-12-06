@@ -6792,6 +6792,43 @@ endc
 	learnset 40, DRAGON_PULSE
 	learnset 44, ENERGY_BALL
 
+	evos_attacks Grubbin
+	evo_data EVOLVE_LEVEL, 20, CHARJABUG
+	learnset 1, MUD_SLAP
+	learnset 5, STRING_SHOT
+	learnset 10, BUG_BITE
+	learnset 15, BITE
+	learnset 21, SPARK
+	learnset 30, X_SCISSOR
+	learnset 35, CRUNCH
+	learnset 40, DIG
+
+	evos_attacks Charjabug
+	evo_data EVOLVE_ITEM, THUNDERSTONE, VIKAVOLT
+	learnset 1, BUG_BITE
+	learnset 1, MUD_SLAP
+	learnset 1, STRING_SHOT
+	learnset 15, BITE
+	learnset 23, SPARK
+	learnset 36, X_SCISSOR
+	learnset 43, CRUNCH
+	learnset 50, DIG
+
+	evos_attacks Vikavolt
+	learnset 1, BUG_BITE
+	learnset 1, CRUNCH
+	learnset 1, DIG
+	learnset 1, MUD_SLAP
+	learnset 1, STRING_SHOT
+	learnset 1, THUNDERBOLT
+	learnset 1, X_SCISSOR
+	learnset 15, BITE
+	learnset 23, SPARK
+	learnset 36, BUG_BUZZ
+	learnset 50, FLY
+	learnset 57, AGILITY
+	learnset 64, ZAP_CANNON
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

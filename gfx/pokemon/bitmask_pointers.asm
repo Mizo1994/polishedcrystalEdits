@@ -312,6 +312,9 @@ BitmasksPointers:
 	dw ApplinBitmasks
 	dw FlappleBitmasks
 	dw AppletunBitmasks
+	dw GrubbinBitmasks
+	dw CharjabugBitmasks
+	dw VikavoltBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

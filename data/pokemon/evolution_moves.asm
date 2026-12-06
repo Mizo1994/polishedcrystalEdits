@@ -316,6 +316,9 @@ endc
 	db NO_MOVE      ; APPLIN
 	db WING_ATTACK  ; FLAPPLE
 	db HEADBUTT     ; APPLETUN
+	db NO_MOVE      ; GRUBBIN
+	db NO_MOVE      ; CHARJABUG
+	db THUNDERBOLT  ; VIKAVOLT
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM
