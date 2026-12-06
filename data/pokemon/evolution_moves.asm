@@ -321,7 +321,7 @@ endc
 	db THUNDERBOLT  ; VIKAVOLT
 	db NO_MOVE      ; ROWLET
 	db NO_MOVE      ; DARTRIX
-	db NO_MOVE      ; DECIDUEYE
+	db SUCKER_PUNCH  ; DECIDUEYE
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

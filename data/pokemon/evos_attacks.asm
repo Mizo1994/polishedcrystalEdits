@@ -6845,33 +6845,54 @@ endc
 	evo_data EVOLVE_LEVEL, 17, DARTRIX
 	learnset 1, GROWL
 	learnset 1, TACKLE
+	learnset 3, RAZOR_LEAF
 	learnset 6, ASTONISH
 	learnset 9, PECK
+	learnset 12, QUICK_ATTACK
 	learnset 15, RAZOR_LEAF
+	learnset 18, HEALINGLIGHT
+	learnset 21, AERIAL_ACE
 	learnset 24, NASTY_PLOT
 	learnset 27, SUCKER_PUNCH
+	learnset 30, DRILL_PECK
+	learnset 33, CHARM
 	learnset 36, BRAVE_BIRD
 
 	evos_attacks Dartrix
 	evo_data EVOLVE_LEVEL, 34, DECIDUEYE
 	learnset 1, ASTONISH
 	learnset 1, GROWL
+	learnset 1, RAZOR_LEAF
 	learnset 1, TACKLE
 	learnset 9, PECK
+	learnset 12, QUICK_ATTACK
 	learnset 15, RAZOR_LEAF
+	learnset 20, HEALINGLIGHT
+	learnset 25, AERIAL_ACE
 	learnset 30, NASTY_PLOT
 	learnset 35, SUCKER_PUNCH
+	learnset 40, DRILL_PECK
+	learnset 45, CHARM
 	learnset 50, BRAVE_BIRD
 
 	evos_attacks Decidueye
 	learnset 1, ASTONISH
 	learnset 1, GROWL
+	learnset 1, MEAN_LOOK
+	learnset 1, RAZOR_LEAF
+	learnset 1, SHADOW_CLAW
+	learnset 1, SUCKER_PUNCH
 	learnset 1, TACKLE
 	learnset 1, U_TURN
 	learnset 9, PECK
+	learnset 12, QUICK_ATTACK
 	learnset 15, RAZOR_LEAF
+	learnset 20, HEALINGLIGHT
+	learnset 25, AERIAL_ACE
 	learnset 30, NASTY_PLOT
 	learnset 37, SUCKER_PUNCH
+	learnset 44, DRILL_PECK
+	learnset 51, CHARM
 	learnset 58, BRAVE_BIRD
 
 	; Also terminates previous mon's learnset
