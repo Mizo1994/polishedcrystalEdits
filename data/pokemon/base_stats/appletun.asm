@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for APPLETUN, GLUTTONY, GLUTTONY, THICK_FAT
+	abilities_for APPLETUN, RIPEN, GLUTTONY, THICK_FAT
 	db GROWTH_FAST ; growth rate
 	dn EGG_PLANT, EGG_DRAGON ; egg groups
 

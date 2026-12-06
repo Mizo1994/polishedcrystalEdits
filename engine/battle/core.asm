@@ -3634,6 +3634,14 @@ _HeldStatBoostBerry:
 	ld b, a
 
 .got_stat
+	; Ripen doubles the stat boost (+1 becomes +2)
+	call GetTrueUserIgnorableAbility
+	cp RIPEN
+	jr nz, .no_ripen
+	ld a, b
+	add $10
+	ld b, a
+.no_ripen
 	ld a, STAT_SKIPTEXT | STAT_SILENT
 	farcall _ForceRaiseStat
 	ld a, [wFailedMessage]
@@ -3735,6 +3743,13 @@ _HeldHPHealingItem:
 .quarter_maxhp
 	call GetQuarterMaxHP
 .got_hp_to_restore
+	; Ripen doubles the HP restored
+	call GetTrueUserIgnorableAbility
+	cp RIPEN
+	jr nz, .no_ripen
+	sla c
+	rl b
+.no_ripen
 	farcall ShowPendingUserAbility
 	call CurItemRecoveryAnim
 	call RestoreHP
