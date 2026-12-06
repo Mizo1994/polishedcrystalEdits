@@ -6483,9 +6483,8 @@ endc
 
 	evos_attacks Feebas
 	evo_data EVOLVE_HAPPINESS, TR_ANYTIME, MILOTIC
-	learnset 1, SPLASH
-	learnset 15, TACKLE
-	learnset 30, REVERSAL ; Flail → event move
+	learnset 1, TACKLE
+	learnset 15, REVERSAL ; Flail → event move
 
 	evos_attacks Milotic
 	learnset 1, TACKLE
@@ -6496,7 +6495,8 @@ endc
 	learnset 4, DISARM_VOICE
 	learnset 8, GUST ; Twister → new move
 	learnset 12, CALM_MIND ; Aqua Ring → new move
-	learnset 16, HYPNOSIS ; Attract → egg move
+	learnset 15, HYPNOSIS ; Attract → egg move
+	learnset 17, WHIRLPOOL
 	learnset 20, RECOVER
 	learnset 24, DRAGONBREATH ; Dragon Tail → egg move
 	learnset 28, AGILITY ; Recover → new move

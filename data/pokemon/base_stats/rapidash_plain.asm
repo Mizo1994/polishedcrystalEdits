@@ -1,7 +1,7 @@
-	bst 500,  65, 100,  70,  80,  80, 105
+	bst 510,  65, 110,  70,  80,  80, 105
 	;   bst   hp  atk  def  sat  sdf  spe
 
-	db FIRE, FIRE ; type
+	db FIRE, FAIRY ; type
 	db 60 ; catch rate
 	db 192 ; base exp
 	db NO_ITEM, MARANGABERRY ; held items

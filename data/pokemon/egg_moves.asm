@@ -1280,6 +1280,7 @@ GibleEggSpeciesMoves:
 	db BODY_SLAM
 	db DOUBLE_EDGE
 	db DRAGONBREATH
+	db FIRE_PUNCH
 	db IRON_HEAD
 	db METAL_CLAW
 	db OUTRAGE
