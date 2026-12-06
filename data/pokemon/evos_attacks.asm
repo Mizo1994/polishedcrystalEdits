@@ -6897,21 +6897,36 @@ endc
 
 	evos_attacks Glimmet
 	evo_data EVOLVE_LEVEL, 35, GLIMMORA
+	learnset 1, DEFENSE_CURL
 	learnset 1, ROCK_THROW
+	learnset 7, ACID
 	learnset 11, ANCIENTPOWER
+	learnset 15, AGILITY
+	learnset 18, TOXIC_SPIKES
 	learnset 22, VENOSHOCK
 	learnset 26, SANDSTORM
+	learnset 29, EXPLOSION
 	learnset 33, ROCK_SLIDE
 	learnset 37, POWER_GEM
+	learnset 41, AMNESIA
+	learnset 46, SLUDGE_BOMB
 
 	evos_attacks Glimmora
+	learnset 1, DEFENSE_CURL
 	learnset 1, ROCK_THROW
+	learnset 1, SPIKES
 	learnset 1, TOXIC_SPIKES
+	learnset 7, ACID
 	learnset 11, ANCIENTPOWER
+	learnset 15, AGILITY
+	learnset 18, TOXIC_SPIKES
 	learnset 22, VENOSHOCK
 	learnset 26, SANDSTORM
+	learnset 29, EXPLOSION
 	learnset 33, ROCK_SLIDE
 	learnset 39, POWER_GEM
+	learnset 44, AMNESIA
+	learnset 50, SLUDGE_BOMB
 
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
