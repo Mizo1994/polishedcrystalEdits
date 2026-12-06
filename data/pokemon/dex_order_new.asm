@@ -315,4 +315,7 @@ NewPokedexOrder:
 	dp GRUBBIN
 	dp CHARJABUG
 	dp VIKAVOLT
+	dp ROWLET
+	dp DARTRIX
+	dp DECIDUEYE
 	assert_table_length NUM_POKEMON

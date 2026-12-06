@@ -320,4 +320,7 @@ endc
 	db 255, 255 ; Grubbin
 	db 255, 255 ; Charjabug
 	db 255, 255 ; Vikavolt
+	db 255, 255 ; Rowlet
+	db 255, 255 ; Dartrix
+	db 255, 255 ; Decidueye
 	assert_table_length NUM_SPECIES

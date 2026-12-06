@@ -263,6 +263,9 @@ AppletunAnimationExtra:    INCLUDE "gfx/pokemon/appletun/anim_idle.asm"
 GrubbinAnimationExtra:    INCLUDE "gfx/pokemon/grubbin/anim_idle.asm"
 CharjabugAnimationExtra:    INCLUDE "gfx/pokemon/charjabug/anim_idle.asm"
 VikavoltAnimationExtra:    INCLUDE "gfx/pokemon/vikavolt/anim_idle.asm"
+RowletAnimationExtra:    INCLUDE "gfx/pokemon/rowlet/anim_idle.asm"
+DartrixAnimationExtra:    INCLUDE "gfx/pokemon/dartrix/anim_idle.asm"
+DecidueyeAnimationExtra:    INCLUDE "gfx/pokemon/decidueye/anim_idle.asm"
 
 EggAnimationExtra:        INCLUDE "gfx/pokemon/egg/anim_idle.asm"
 

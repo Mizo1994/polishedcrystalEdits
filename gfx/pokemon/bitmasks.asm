@@ -263,6 +263,9 @@ AppletunBitmasks:    INCLUDE "gfx/pokemon/appletun/bitmask.asm"
 GrubbinBitmasks:    INCLUDE "gfx/pokemon/grubbin/bitmask.asm"
 CharjabugBitmasks:    INCLUDE "gfx/pokemon/charjabug/bitmask.asm"
 VikavoltBitmasks:    INCLUDE "gfx/pokemon/vikavolt/bitmask.asm"
+RowletBitmasks:    INCLUDE "gfx/pokemon/rowlet/bitmask.asm"
+DartrixBitmasks:    INCLUDE "gfx/pokemon/dartrix/bitmask.asm"
+DecidueyeBitmasks:    INCLUDE "gfx/pokemon/decidueye/bitmask.asm"
 
 EggBitmasks:        INCLUDE "gfx/pokemon/egg/bitmask.asm"
 

@@ -319,6 +319,9 @@ EvosAttacksPointers::
 	dw GrubbinEvosAttacks
 	dw CharjabugEvosAttacks
 	dw VikavoltEvosAttacks
+	dw RowletEvosAttacks
+	dw DartrixEvosAttacks
+	dw DecidueyeEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	dw GyaradosEvosAttacks

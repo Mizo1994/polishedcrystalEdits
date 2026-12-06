@@ -1346,5 +1346,13 @@ GrubbinEggSpeciesMoves:
 	db THUNDER
 	db $ff
 
+RowletEggSpeciesMoves:
+	dp ROWLET, PLAIN_FORM
+	db CONFUSE_RAY
+	db DOUBLE_TEAM
+	db KNOCK_OFF
+	db ZEN_HEADBUTT
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

@@ -322,4 +322,7 @@ PokemonCries::
 	mon_cry CRY_VOLTORB,     $0f0,  $0e0 ; Grubbin
 	mon_cry CRY_VOLTORB,     $0c0,  $120 ; Charjabug
 	mon_cry CRY_VOLTORB,     $05a,  $17f ; Vikavolt
+	mon_cry CRY_PIDGEY,      $0a0,  $070 ; Rowlet
+	mon_cry CRY_HOOTHOOT,   -$040,  $0f0 ; Dartrix
+	mon_cry CRY_HOOTHOOT,   -$0a0,  $1a0 ; Decidueye
 	assert_table_length NUM_SPECIES

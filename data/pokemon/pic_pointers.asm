@@ -319,6 +319,9 @@ PokemonPicPointers::
 	pics Grubbin
 	pics Charjabug
 	pics Vikavolt
+	pics Rowlet
+	pics Dartrix
+	pics Decidueye
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

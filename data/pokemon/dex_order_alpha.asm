@@ -50,6 +50,8 @@ AlphabeticalPokedexOrder:
 	dp CUBONE
 	dp CURSOLA
 	dp CYNDAQUIL
+	dp DARTRIX
+	dp DECIDUEYE
 	dp DELIBIRD
 	dp DEWGONG
 	dp DIGLETT
@@ -235,6 +237,7 @@ AlphabeticalPokedexOrder:
 	dp RHYHORN
 	dp RHYPERIOR
 	dp RIOLU
+	dp ROWLET
 	dp SANDSHREW
 	dp SANDSLASH
 	dp SCIZOR

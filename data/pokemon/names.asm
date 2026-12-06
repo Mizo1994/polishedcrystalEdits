@@ -316,4 +316,7 @@ PokemonNames::
 	rawchar "Grubbin@@@"
 	rawchar "Charjabug@"
 	rawchar "Vikavolt@@"
+	rawchar "Rowlet@@@@"
+	rawchar "Dartrix@@@"
+	rawchar "Decidueye@"
 	assert_table_length NUM_SPECIES + 1

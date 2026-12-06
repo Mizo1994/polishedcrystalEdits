@@ -315,6 +315,9 @@ BitmasksPointers:
 	dw GrubbinBitmasks
 	dw CharjabugBitmasks
 	dw VikavoltBitmasks
+	dw RowletBitmasks
+	dw DartrixBitmasks
+	dw DecidueyeBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks
