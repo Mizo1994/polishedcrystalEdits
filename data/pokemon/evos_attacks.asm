@@ -6711,6 +6711,7 @@ endc
 	learnset 55, ICICLE_CRASH
 
 	evos_attacks Baxcalibur
+	learnset 1, ROCK_SMASH
 	learnset 1, IRON_TAIL
 	learnset 1, HAIL
 	learnset 1, LEER
