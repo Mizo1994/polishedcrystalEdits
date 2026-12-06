@@ -319,6 +319,8 @@ PokedexDataPointerTable:
 	dba RowletPokedexEntry
 	dba DartrixPokedexEntry
 	dba DecidueyePokedexEntry
+	dba GlimmetPokedexEntry
+	dba GlimmoraPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

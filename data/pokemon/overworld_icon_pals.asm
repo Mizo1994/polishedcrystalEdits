@@ -322,6 +322,8 @@ OverworldMonIconColors::
 	iconpal TAN_GREEN, TEAL_AZURE ; ROWLET
 	iconpal GREEN_BROWN, TEAL ; DARTRIX
 	iconpal TAN_GREEN, GRAY_TEAL ; DECIDUEYE
+	iconpal AZURE_BLUE, YELLOW_TEAL ; GLIMMET
+	iconpal AZURE_BLUE, YELLOW_TEAL ; GLIMMORA
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1

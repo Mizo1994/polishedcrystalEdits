@@ -266,6 +266,8 @@ VikavoltAnimation:    INCLUDE "gfx/pokemon/vikavolt/anim.asm"
 RowletAnimation:    INCLUDE "gfx/pokemon/rowlet/anim.asm"
 DartrixAnimation:    INCLUDE "gfx/pokemon/dartrix/anim.asm"
 DecidueyeAnimation:    INCLUDE "gfx/pokemon/decidueye/anim.asm"
+GlimmetAnimation:    INCLUDE "gfx/pokemon/glimmet/anim.asm"
+GlimmoraAnimation:    INCLUDE "gfx/pokemon/glimmora/anim.asm"
 
 EggAnimation:        INCLUDE "gfx/pokemon/egg/anim.asm"
 

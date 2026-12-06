@@ -318,6 +318,8 @@ EggSpeciesMovesPointers::
 	dw RowletEggSpeciesMoves             ; Rowlet
 	dw RowletEggSpeciesMoves             ; Dartrix
 	dw RowletEggSpeciesMoves             ; Decidueye
+	dw GlimmetEggSpeciesMoves            ; Glimmet
+	dw GlimmetEggSpeciesMoves            ; Glimmora
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

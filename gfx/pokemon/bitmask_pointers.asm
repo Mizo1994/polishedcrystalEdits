@@ -318,6 +318,8 @@ BitmasksPointers:
 	dw RowletBitmasks
 	dw DartrixBitmasks
 	dw DecidueyeBitmasks
+	dw GlimmetBitmasks
+	dw GlimmoraBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

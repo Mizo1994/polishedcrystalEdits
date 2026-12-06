@@ -318,4 +318,6 @@ NewPokedexOrder:
 	dp ROWLET
 	dp DARTRIX
 	dp DECIDUEYE
+	dp GLIMMET
+	dp GLIMMORA
 	assert_table_length NUM_POKEMON

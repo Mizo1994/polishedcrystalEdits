@@ -266,6 +266,8 @@ VikavoltAnimationExtra:    INCLUDE "gfx/pokemon/vikavolt/anim_idle.asm"
 RowletAnimationExtra:    INCLUDE "gfx/pokemon/rowlet/anim_idle.asm"
 DartrixAnimationExtra:    INCLUDE "gfx/pokemon/dartrix/anim_idle.asm"
 DecidueyeAnimationExtra:    INCLUDE "gfx/pokemon/decidueye/anim_idle.asm"
+GlimmetAnimationExtra:    INCLUDE "gfx/pokemon/glimmet/anim_idle.asm"
+GlimmoraAnimationExtra:    INCLUDE "gfx/pokemon/glimmora/anim_idle.asm"
 
 EggAnimationExtra:        INCLUDE "gfx/pokemon/egg/anim_idle.asm"
 

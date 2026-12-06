@@ -95,6 +95,8 @@ AlphabeticalPokedexOrder:
 	dp GIRAFARIG
 	dp GLACEON
 	dp GLIGAR
+	dp GLIMMET
+	dp GLIMMORA
 	dp GLISCOR
 	dp GLOOM
 	dp GOLBAT

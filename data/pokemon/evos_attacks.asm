@@ -6895,6 +6895,24 @@ endc
 	learnset 51, CHARM
 	learnset 58, BRAVE_BIRD
 
+	evos_attacks Glimmet
+	evo_data EVOLVE_LEVEL, 35, GLIMMORA
+	learnset 1, ROCK_THROW
+	learnset 11, ANCIENTPOWER
+	learnset 22, VENOSHOCK
+	learnset 26, SANDSTORM
+	learnset 33, ROCK_SLIDE
+	learnset 37, POWER_GEM
+
+	evos_attacks Glimmora
+	learnset 1, ROCK_THROW
+	learnset 1, TOXIC_SPIKES
+	learnset 11, ANCIENTPOWER
+	learnset 22, VENOSHOCK
+	learnset 26, SANDSTORM
+	learnset 33, ROCK_SLIDE
+	learnset 39, POWER_GEM
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

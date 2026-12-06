@@ -360,6 +360,8 @@ INCLUDE "data/pokemon/base_stats/vikavolt.asm"
 INCLUDE "data/pokemon/base_stats/rowlet.asm"
 INCLUDE "data/pokemon/base_stats/dartrix.asm"
 INCLUDE "data/pokemon/base_stats/decidueye.asm"
+INCLUDE "data/pokemon/base_stats/glimmet.asm"
+INCLUDE "data/pokemon/base_stats/glimmora.asm"
 	assert_table_length NUM_SPECIES
 
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red

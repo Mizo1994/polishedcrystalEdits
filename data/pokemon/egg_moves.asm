@@ -1354,5 +1354,11 @@ RowletEggSpeciesMoves:
 	db ZEN_HEADBUTT
 	db $ff
 
+GlimmetEggSpeciesMoves:
+	dp GLIMMET, PLAIN_FORM
+	db EXPLOSION
+	db TOXIC
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

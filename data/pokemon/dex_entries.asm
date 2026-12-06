@@ -3165,6 +3165,26 @@ DecidueyePokedexEntry::
 	next "its shots hit weak"
 	next "points.@"
 
+SECTION "GlimmetPokedexEntry", ROMX
+GlimmetPokedexEntry::
+	db "Ore@"
+	text "It drinks poison"
+	next "seeping from rock."
+	next "The crystals on its"
+	page "back grow from the"
+	next "poison it stores."
+	next "@"
+
+SECTION "GlimmoraPokedexEntry", ROMX
+GlimmoraPokedexEntry::
+	db "Ore@"
+	text "It flares its"
+	next "crystal petals when"
+	next "it senses danger"
+	page "and fires beams of"
+	next "energy from its"
+	next "cone body.@"
+
 SECTION "GyaradosRedPokedexEntry", ROMX
 GyaradosRedPokedexEntry::
 	db "Atrocious@"

@@ -318,6 +318,8 @@ AnimationPointers:
 	dw RowletAnimation
 	dw DartrixAnimation
 	dw DecidueyeAnimation
+	dw GlimmetAnimation
+	dw GlimmoraAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation

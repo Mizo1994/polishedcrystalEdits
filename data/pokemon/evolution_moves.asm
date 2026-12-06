@@ -322,6 +322,8 @@ endc
 	db NO_MOVE      ; ROWLET
 	db NO_MOVE      ; DARTRIX
 	db SUCKER_PUNCH  ; DECIDUEYE
+	db NO_MOVE      ; GLIMMET
+	db NO_MOVE      ; GLIMMORA
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

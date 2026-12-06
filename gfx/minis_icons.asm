@@ -1592,6 +1592,16 @@ DecidueyeMini::     INCBIN "gfx/minis/decidueye.2bpp.lzp"
 DecidueyeMiniMask:: INCBIN "gfx/minis/decidueye_mask.1bpp.lzp"
 DecidueyeIcon::     INCBIN "gfx/icons/decidueye.2bpp.lzp"
 
+SECTION "Glimmet Mini Icon", ROMX
+GlimmetMini::     INCBIN "gfx/minis/glimmet.2bpp.lzp"
+GlimmetMiniMask:: INCBIN "gfx/minis/glimmet_mask.1bpp.lzp"
+GlimmetIcon::     INCBIN "gfx/icons/glimmet.2bpp.lzp"
+
+SECTION "Glimmora Mini Icon", ROMX
+GlimmoraMini::     INCBIN "gfx/minis/glimmora.2bpp.lzp"
+GlimmoraMiniMask:: INCBIN "gfx/minis/glimmora_mask.1bpp.lzp"
+GlimmoraIcon::     INCBIN "gfx/icons/glimmora.2bpp.lzp"
+
 SECTION "UnownB Mini Icon", ROMX
 UnownBMini::     INCBIN "gfx/minis/unown_b.2bpp.lzp"
 UnownBMiniMask:: INCBIN "gfx/minis/unown_b_mask.1bpp.lzp"
