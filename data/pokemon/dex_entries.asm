@@ -3075,6 +3075,36 @@ GolisopodPokedexEntry::
 	next "then finishes foes"
 	next "with its small claws.@"
 
+SECTION "ApplinPokedexEntry", ROMX
+ApplinPokedexEntry::
+	db "Apple Core@"
+	text "It spends its whole"
+	next "life inside one"
+	next "apple, eating it"
+	page "from within. The"
+	next "flavor decides how"
+	next "it evolves.@"
+
+SECTION "FlapplePokedexEntry", ROMX
+FlapplePokedexEntry::
+	db "Apple Wing@"
+	text "It flutters on"
+	next "wings of apple skin"
+	next "and spits an acid"
+	page "strong enough to"
+	next "melt metal at"
+	next "its foes.@"
+
+SECTION "AppletunPokedexEntry", ROMX
+AppletunPokedexEntry::
+	db "Apple Nectar@"
+	text "Sweet nectar coats"
+	next "its back. Bug"
+	next "Pokémon gather to"
+	page "lick it, and it"
+	next "eats the ones that"
+	next "come too close.@"
+
 SECTION "GyaradosRedPokedexEntry", ROMX
 GyaradosRedPokedexEntry::
 	db "Atrocious@"

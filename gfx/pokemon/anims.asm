@@ -257,6 +257,9 @@ ArctibaxAnimation:    INCLUDE "gfx/pokemon/arctibax/anim.asm"
 BaxcaliburAnimation:    INCLUDE "gfx/pokemon/baxcalibur/anim.asm"
 WimpodAnimation:    INCLUDE "gfx/pokemon/wimpod/anim.asm"
 GolisopodAnimation:    INCLUDE "gfx/pokemon/golisopod/anim.asm"
+ApplinAnimation:    INCLUDE "gfx/pokemon/applin/anim.asm"
+FlappleAnimation:    INCLUDE "gfx/pokemon/flapple/anim.asm"
+AppletunAnimation:    INCLUDE "gfx/pokemon/appletun/anim.asm"
 
 EggAnimation:        INCLUDE "gfx/pokemon/egg/anim.asm"
 

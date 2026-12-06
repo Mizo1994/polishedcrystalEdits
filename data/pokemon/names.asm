@@ -310,4 +310,7 @@ PokemonNames::
 	rawchar "Baxcalibur"
 	rawchar "Wimpod@@@@"
 	rawchar "Golisopod@"
+	rawchar "Applin@@@@"
+	rawchar "Flapple@@@"
+	rawchar "Appletun@@"
 	assert_table_length NUM_SPECIES + 1

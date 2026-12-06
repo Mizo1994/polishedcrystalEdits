@@ -257,6 +257,9 @@ ArctibaxAnimationExtra:    INCLUDE "gfx/pokemon/arctibax/anim_idle.asm"
 BaxcaliburAnimationExtra:    INCLUDE "gfx/pokemon/baxcalibur/anim_idle.asm"
 WimpodAnimationExtra:    INCLUDE "gfx/pokemon/wimpod/anim_idle.asm"
 GolisopodAnimationExtra:    INCLUDE "gfx/pokemon/golisopod/anim_idle.asm"
+ApplinAnimationExtra:    INCLUDE "gfx/pokemon/applin/anim_idle.asm"
+FlappleAnimationExtra:    INCLUDE "gfx/pokemon/flapple/anim_idle.asm"
+AppletunAnimationExtra:    INCLUDE "gfx/pokemon/appletun/anim_idle.asm"
 
 EggAnimationExtra:        INCLUDE "gfx/pokemon/egg/anim_idle.asm"
 

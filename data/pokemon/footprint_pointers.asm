@@ -310,6 +310,9 @@ FootprintPointers::
 	fardw BaxcaliburFootprint
 	fardw WimpodFootprint
 	fardw GolisopodFootprint
+	fardw ApplinFootprint
+	fardw FlappleFootprint
+	fardw AppletunFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

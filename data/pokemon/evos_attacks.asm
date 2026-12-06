@@ -6750,6 +6750,37 @@ endc
 	learnset 40, SWORDS_DANCE
 	learnset 44, WATERFALL
 
+	evos_attacks Applin
+	evo_data EVOLVE_ITEM, LEAF_STONE, FLAPPLE
+	evo_data EVOLVE_ITEM, SUN_STONE, APPLETUN
+	learnset 1, ASTONISH
+
+	evos_attacks Flapple
+	learnset 1, ASTONISH
+	learnset 1, GROWTH
+	learnset 1, WHIRLPOOL
+	learnset 1, WING_ATTACK
+	learnset 8, ACROBATICS
+	learnset 12, LEECH_SEED
+	learnset 16, PROTECT
+	learnset 20, DRAGONBREATH
+	learnset 24, DRAGON_DANCE
+	learnset 28, DRAGON_PULSE
+	learnset 40, FLY
+
+	evos_attacks Appletun
+	learnset 1, ASTONISH
+	learnset 1, GROWTH
+	learnset 1, HEADBUTT
+	learnset 4, CURSE
+	learnset 8, STOMP
+	learnset 12, LEECH_SEED
+	learnset 16, PROTECT
+	learnset 24, RECOVER
+	learnset 32, BODY_SLAM
+	learnset 40, DRAGON_PULSE
+	learnset 44, ENERGY_BALL
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

@@ -351,6 +351,9 @@ INCLUDE "data/pokemon/base_stats/arctibax.asm"
 INCLUDE "data/pokemon/base_stats/baxcalibur.asm"
 INCLUDE "data/pokemon/base_stats/wimpod.asm"
 INCLUDE "data/pokemon/base_stats/golisopod.asm"
+INCLUDE "data/pokemon/base_stats/applin.asm"
+INCLUDE "data/pokemon/base_stats/flapple.asm"
+INCLUDE "data/pokemon/base_stats/appletun.asm"
 	assert_table_length NUM_SPECIES
 
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red

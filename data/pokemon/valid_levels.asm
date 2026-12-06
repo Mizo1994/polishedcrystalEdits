@@ -314,4 +314,7 @@ endc
 	db 255, 255 ; Baxcalibur
 	db 255, 255 ; Wimpod
 	db 255, 255 ; Golisopod
+	db 255, 255 ; Applin
+	db 255, 255 ; Flapple
+	db 255, 255 ; Appletun
 	assert_table_length NUM_SPECIES

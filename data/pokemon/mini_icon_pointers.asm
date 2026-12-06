@@ -313,6 +313,9 @@ MiniIconPointers:
 	mini_icon Baxcalibur
 	mini_icon Wimpod
 	mini_icon Golisopod
+	mini_icon Applin
+	mini_icon Flapple
+	mini_icon Appletun
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

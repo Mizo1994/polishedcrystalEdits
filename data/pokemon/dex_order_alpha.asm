@@ -10,6 +10,8 @@ AlphabeticalPokedexOrder:
 	dp AMBIPOM
 	dp AMPHAROS
 	dp ANNIHILAPE
+	dp APPLETUN
+	dp APPLIN
 	dp ARBOK
 	dp ARCANINE
 	dp ARCTIBAX
@@ -77,6 +79,7 @@ AlphabeticalPokedexOrder:
 	dp FEEBAS
 	dp FERALIGATR
 	dp FLAAFFY
+	dp FLAPPLE
 	dp FLAREON
 	dp FORRETRESS
 	dp FURRET

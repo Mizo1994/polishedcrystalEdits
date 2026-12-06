@@ -313,6 +313,9 @@ OverworldMonIconColors::
 	iconpal RED_BLUE, PINK_BLUE ; BAXCALIBUR
 	iconpal BLUE_PURPLE, BLUE_RED ; WIMPOD
 	iconpal BLUE_PURPLE, TEAL_RED ; GOLISOPOD
+	iconpal GREEN_RED, GREEN ; APPLIN
+	iconpal GREEN_RED, GREEN ; FLAPPLE
+	iconpal GREEN_RED, GREEN ; APPLETUN
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1

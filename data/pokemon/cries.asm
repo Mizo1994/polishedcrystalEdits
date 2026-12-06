@@ -316,4 +316,7 @@ PokemonCries::
 	mon_cry CRY_BULBASAUR,   $010,  $140 ; Baxcalibur
 	mon_cry CRY_CATERPIE,    $0d8,  $0a0 ; Wimpod
 	mon_cry CRY_SHELLDER,    $0e0,  $0b0 ; Golisopod
+	mon_cry CRY_PSYDUCK,     $055,  $081 ; Applin
+	mon_cry CRY_LEAFEON,     -200,  560  ; Flapple
+	mon_cry CRY_VILEPLUME,  -$07e,  $17f ; Appletun
 	assert_table_length NUM_SPECIES

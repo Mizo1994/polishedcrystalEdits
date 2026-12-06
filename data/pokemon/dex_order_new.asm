@@ -309,4 +309,7 @@ NewPokedexOrder:
 	dp BAXCALIBUR
 	dp WIMPOD
 	dp GOLISOPOD
+	dp APPLIN
+	dp FLAPPLE
+	dp APPLETUN
 	assert_table_length NUM_POKEMON

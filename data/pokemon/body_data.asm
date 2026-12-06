@@ -316,6 +316,9 @@ PokemonBodyData:
 	body_data  21, 2100, BIPEDAL_TAIL, BLUE   ; BAXCALIBUR
 	body_data   5,  120, INSECTOID,    PURPLE ; WIMPOD
 	body_data  20, 1080, BIPEDAL,      PURPLE ; GOLISOPOD
+	body_data   2,    5, HEAD_BASE,    RED    ; APPLIN
+	body_data   3,   10, WINGS,        RED    ; FLAPPLE
+	body_data   4,  130, QUADRUPED,    GREEN  ; APPLETUN
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

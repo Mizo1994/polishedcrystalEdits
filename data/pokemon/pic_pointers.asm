@@ -313,6 +313,9 @@ PokemonPicPointers::
 	pics Baxcalibur
 	pics Wimpod
 	pics Golisopod
+	pics Applin
+	pics Flapple
+	pics Appletun
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

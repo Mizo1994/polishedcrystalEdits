@@ -309,6 +309,9 @@ AnimationPointers:
 	dw BaxcaliburAnimation
 	dw WimpodAnimation
 	dw GolisopodAnimation
+	dw ApplinAnimation
+	dw FlappleAnimation
+	dw AppletunAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation

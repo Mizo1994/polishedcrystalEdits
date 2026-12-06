@@ -1,0 +1,18 @@
+	bst 485,  70, 110,  80,  95,  60,  70
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db GRASS, DRAGON ; type
+	db 45 ; catch rate
+	db 170 ; base exp
+	db NO_ITEM, NO_ITEM ; held items
+	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
+
+	abilities_for FLAPPLE, GLUTTONY, GLUTTONY, HUSTLE
+	db GROWTH_FAST ; growth rate
+	dn EGG_PLANT, EGG_DRAGON ; egg groups
+
+	ev_yield 2 Atk
+
+	; tm/hm learnset
+	tmhm HYPER_BEAM, GIGA_IMPACT, SOLAR_BEAM, REST, PROTECT, GIGA_DRAIN, ATTRACT, SUNNY_DAY, FACADE, SUBSTITUTE, ENDURE, SLEEP_TALK, DRAGON_PULSE, ENERGY_BALL, SEED_BOMB, FLY, U_TURN, ACROBATICS
+	; end

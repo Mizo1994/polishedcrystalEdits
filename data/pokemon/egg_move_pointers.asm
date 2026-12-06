@@ -309,6 +309,9 @@ EggSpeciesMovesPointers::
 	dw ArctibaxEggSpeciesMoves          ; Baxcalibur
 	dw WimpodEggSpeciesMoves            ; Wimpod
 	dw WimpodEggSpeciesMoves            ; Golisopod
+	dw ApplinEggSpeciesMoves            ; Applin
+	dw ApplinEggSpeciesMoves            ; Flapple
+	dw ApplinEggSpeciesMoves            ; Appletun
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

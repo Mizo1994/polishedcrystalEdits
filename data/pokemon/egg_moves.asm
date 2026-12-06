@@ -1334,5 +1334,12 @@ WimpodEggSpeciesMoves:
 	db ROLLOUT
 	db $ff
 
+ApplinEggSpeciesMoves:
+	dp APPLIN, PLAIN_FORM
+	db DEFENSE_CURL
+	db ROLLOUT
+	db SUCKER_PUNCH
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

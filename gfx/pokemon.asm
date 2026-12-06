@@ -1992,6 +1992,21 @@ GolisopodFrontpic: INCBIN "gfx/pokemon/golisopod/front.animated.2bpp.lzp"
 GolisopodBackpic:  INCBIN "gfx/pokemon/golisopod/back.2bpp.lzp"
 GolisopodFrames:   INCLUDE "gfx/pokemon/golisopod/frames.asm"
 
+SECTION "Applin Pics", ROMX
+ApplinFrontpic: INCBIN "gfx/pokemon/applin/front.animated.2bpp.lzp"
+ApplinBackpic:  INCBIN "gfx/pokemon/applin/back.2bpp.lzp"
+ApplinFrames:   INCLUDE "gfx/pokemon/applin/frames.asm"
+
+SECTION "Flapple Pics", ROMX
+FlappleFrontpic: INCBIN "gfx/pokemon/flapple/front.animated.2bpp.lzp"
+FlappleBackpic:  INCBIN "gfx/pokemon/flapple/back.2bpp.lzp"
+FlappleFrames:   INCLUDE "gfx/pokemon/flapple/frames.asm"
+
+SECTION "Appletun Pics", ROMX
+AppletunFrontpic: INCBIN "gfx/pokemon/appletun/front.animated.2bpp.lzp"
+AppletunBackpic:  INCBIN "gfx/pokemon/appletun/back.2bpp.lzp"
+AppletunFrames:   INCLUDE "gfx/pokemon/appletun/frames.asm"
+
 SECTION "SneaselPlain Pics", ROMX
 SneaselPlainFrontpic: INCBIN "gfx/pokemon/sneasel_plain/front.animated.2bpp.lzp"
 SneaselPlainBackpic:  INCBIN "gfx/pokemon/sneasel_plain/back.2bpp.lzp"

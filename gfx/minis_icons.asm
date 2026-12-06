@@ -1547,6 +1547,21 @@ GolisopodMini::     INCBIN "gfx/minis/golisopod.2bpp.lzp"
 GolisopodMiniMask:: INCBIN "gfx/minis/golisopod_mask.1bpp.lzp"
 GolisopodIcon::     INCBIN "gfx/icons/golisopod.2bpp.lzp"
 
+SECTION "Applin Mini Icon", ROMX
+ApplinMini::     INCBIN "gfx/minis/applin.2bpp.lzp"
+ApplinMiniMask:: INCBIN "gfx/minis/applin_mask.1bpp.lzp"
+ApplinIcon::     INCBIN "gfx/icons/applin.2bpp.lzp"
+
+SECTION "Flapple Mini Icon", ROMX
+FlappleMini::     INCBIN "gfx/minis/flapple.2bpp.lzp"
+FlappleMiniMask:: INCBIN "gfx/minis/flapple_mask.1bpp.lzp"
+FlappleIcon::     INCBIN "gfx/icons/flapple.2bpp.lzp"
+
+SECTION "Appletun Mini Icon", ROMX
+AppletunMini::     INCBIN "gfx/minis/appletun.2bpp.lzp"
+AppletunMiniMask:: INCBIN "gfx/minis/appletun_mask.1bpp.lzp"
+AppletunIcon::     INCBIN "gfx/icons/appletun.2bpp.lzp"
+
 SECTION "UnownB Mini Icon", ROMX
 UnownBMini::     INCBIN "gfx/minis/unown_b.2bpp.lzp"
 UnownBMiniMask:: INCBIN "gfx/minis/unown_b_mask.1bpp.lzp"

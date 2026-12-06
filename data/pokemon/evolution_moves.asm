@@ -313,6 +313,9 @@ endc
 	db NO_MOVE      ; BAXCALIBUR
 	db NO_MOVE      ; WIMPOD
 	db EXTREMESPEED ; GOLISOPOD
+	db NO_MOVE      ; APPLIN
+	db WING_ATTACK  ; FLAPPLE
+	db HEADBUTT     ; APPLETUN
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM
