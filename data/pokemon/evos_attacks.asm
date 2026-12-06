@@ -7060,6 +7060,9 @@ endc
 	learnset 20, BULK_UP
 	learnset 25, ENDURE
 	learnset 30, REVERSAL
+	learnset 35, EXTREMESPEED
+	learnset 40, BULK_UP
+	learnset 45, REFLECT
 	learnset 50, CLOSE_COMBAT
 	learnset 55, MEGAHORN
 	learnset 60, COUNTER
@@ -7069,6 +7072,7 @@ endc
 	learnset 1, BITE
 	learnset 1, PECK
 	learnset 1, POISON_STING
+	learnset 1, PROTECT
 	learnset 15, VENOSHOCK
 	learnset 20, RECOVER
 	learnset 25, PIN_MISSILE
@@ -7078,24 +7082,44 @@ endc
 	learnset 1, BITE
 	learnset 1, PECK
 	learnset 1, POISON_STING
+	learnset 1, PROTECT
 	learnset 15, VENOSHOCK
 	learnset 20, RECOVER
 	learnset 25, PIN_MISSILE
 	learnset 30, TOXIC_SPIKES
+	learnset 35, WATERFALL
+	learnset 42, VENOSHOCK
 	learnset 49, POISON_JAB
 	learnset 56, TOXIC
 
 	evos_attacks Snom
 	evo_data EVOLVE_HAPPINESS, TR_EVENITE, FROSMOTH
-	learnset 1, ATTRACT
+	learnset 1, ICY_WIND
+	learnset 1, SPLASH
 	learnset 4, STUN_SPORE
+	learnset 8, BUG_BITE
+	learnset 12, SMOKESCREEN
 
 	evos_attacks Frosmoth
 	learnset 1, ATTRACT
+	learnset 1, BATON_PASS
+	learnset 1, ICY_WIND
+	learnset 1, SPLASH
 	learnset 4, STUN_SPORE
+	learnset 8, BUG_BITE
+	learnset 12, SMOKESCREEN
+	learnset 16, HAZE
+	learnset 21, CHARM
 	learnset 24, AURORA_BEAM
+	learnset 28, HAIL
 	learnset 32, BUG_BUZZ
+	learnset 36, REFLECT
+	learnset 36, LIGHT_SCREEN
 	learnset 40, BLIZZARD
+	learnset 44, AGILITY
+	learnset 44, BATON_PASS
+	learnset 48, PROTECT
+	learnset 52, CALM_MIND
 
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:

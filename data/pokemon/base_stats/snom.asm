@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for SNOM, SHIELD_DUST, SHIELD_DUST, SHIELD_DUST
+	abilities_for SNOM, SHIELD_DUST, SHIELD_DUST, ICE_BODY
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_BUG, EGG_BUG ; egg groups
 

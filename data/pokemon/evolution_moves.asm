@@ -335,7 +335,7 @@ endc
 	db SPLASH      ; RIBOMBEE
 	db NO_MOVE      ; FALINKS
 	db NO_MOVE      ; MAREANIE
-	db NO_MOVE      ; TOXAPEX
+	db TOXIC        ; TOXAPEX
 	db NO_MOVE      ; SNOM
 	db ICY_WIND     ; FROSMOTH
 	assert_table_length NUM_SPECIES

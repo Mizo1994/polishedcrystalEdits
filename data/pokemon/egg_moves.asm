@@ -1372,12 +1372,14 @@ SpiritombEggSpeciesMoves:
 
 MareanieEggSpeciesMoves:
 	dp MAREANIE, PLAIN_FORM
-	db HAZE
+	db BUG_BITE
+	db REST
 	db $ff
 
-FrosmothEggSpeciesMoves:
-	dp FROSMOTH, PLAIN_FORM
+SnomEggSpeciesMoves:
+	dp SNOM, PLAIN_FORM
 	db BUG_BITE
+	db DAZZLINGLEAM
 	db MIRROR_COAT
 	db $ff
 
