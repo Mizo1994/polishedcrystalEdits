@@ -333,7 +333,6 @@ endc
 	db HYDRO_PUMP  ; PRIMARINA
 	db NO_MOVE      ; CUTIEFLY
 	db SPLASH      ; RIBOMBEE
-	db NO_MOVE      ; FALINKS
 	db NO_MOVE      ; MAREANIE
 	db TOXIC        ; TOXAPEX
 	db NO_MOVE      ; SNOM

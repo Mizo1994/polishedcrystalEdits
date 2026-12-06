@@ -333,7 +333,6 @@ MiniIconPointers:
 	mini_icon Primarina
 	mini_icon Cutiefly
 	mini_icon Ribombee
-	mini_icon Falinks
 	mini_icon Mareanie
 	mini_icon Toxapex
 	mini_icon Snom

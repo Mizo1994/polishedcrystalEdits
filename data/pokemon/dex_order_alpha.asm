@@ -78,7 +78,6 @@ AlphabeticalPokedexOrder:
 	dp ESPEON
 	dp EXEGGCUTE
 	dp EXEGGUTOR
-	dp FALINKS
 	dp FARIGIRAF
 	dp FARFETCH_D
 	dp FEAROW

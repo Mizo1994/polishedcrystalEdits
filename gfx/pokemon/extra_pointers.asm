@@ -329,7 +329,6 @@ AnimationExtraPointers:
 	dw PrimarinaAnimationExtra
 	dw CutieflyAnimationExtra
 	dw RibombeeAnimationExtra
-	dw FalinksAnimationExtra
 	dw MareanieAnimationExtra
 	dw ToxapexAnimationExtra
 	dw SnomAnimationExtra

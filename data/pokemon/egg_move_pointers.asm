@@ -329,7 +329,6 @@ EggSpeciesMovesPointers::
 	dw NoEggSpeciesMoves                ; Primarina
 	dw NoEggSpeciesMoves                ; Cutiefly
 	dw NoEggSpeciesMoves                ; Ribombee
-	dw NoEggSpeciesMoves                ; Falinks
 	dw MareanieEggSpeciesMoves          ; Mareanie
 	dw MareanieEggSpeciesMoves          ; Toxapex
 	dw SnomEggSpeciesMoves              ; Snom

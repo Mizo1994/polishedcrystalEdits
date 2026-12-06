@@ -330,7 +330,6 @@ PokedexDataPointerTable:
 	dba PrimarinaPokedexEntry
 	dba CutieflyPokedexEntry
 	dba RibombeePokedexEntry
-	dba FalinksPokedexEntry
 	dba MareaniePokedexEntry
 	dba ToxapexPokedexEntry
 	dba SnomPokedexEntry

@@ -334,7 +334,6 @@ endc
 	db 255, 255 ; Primarina
 	db 255, 255 ; Cutiefly
 	db 255, 255 ; Ribombee
-	db 255, 255 ; Falinks
 	db 255, 255 ; Mareanie
 	db 255, 255 ; Toxapex
 	db 255, 255 ; Snom

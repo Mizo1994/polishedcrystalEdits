@@ -2092,11 +2092,6 @@ GoodraPlainFrontpic: INCBIN "gfx/pokemon/goodra_plain/front.animated.2bpp.lzp"
 GoodraPlainBackpic:  INCBIN "gfx/pokemon/goodra_plain/back.2bpp.lzp"
 GoodraPlainFrames:   INCLUDE "gfx/pokemon/goodra_plain/frames.asm"
 
-SECTION "Falinks Pics", ROMX
-FalinksFrontpic: INCBIN "gfx/pokemon/falinks/front.animated.2bpp.lzp"
-FalinksBackpic:  INCBIN "gfx/pokemon/falinks/back.2bpp.lzp"
-FalinksFrames:   INCLUDE "gfx/pokemon/falinks/frames.asm"
-
 SECTION "Mareanie Pics", ROMX
 MareanieFrontpic: INCBIN "gfx/pokemon/mareanie/front.animated.2bpp.lzp"
 MareanieBackpic:  INCBIN "gfx/pokemon/mareanie/back.2bpp.lzp"

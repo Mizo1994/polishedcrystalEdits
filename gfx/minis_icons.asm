@@ -1647,11 +1647,6 @@ GoodraMini::     INCBIN "gfx/minis/goodra.2bpp.lzp"
 GoodraMiniMask:: INCBIN "gfx/minis/goodra_mask.1bpp.lzp"
 GoodraIcon::     INCBIN "gfx/icons/goodra.2bpp.lzp"
 
-SECTION "Falinks Mini Icon", ROMX
-FalinksMini::     INCBIN "gfx/minis/falinks.2bpp.lzp"
-FalinksMiniMask:: INCBIN "gfx/minis/falinks_mask.1bpp.lzp"
-FalinksIcon::     INCBIN "gfx/icons/falinks.2bpp.lzp"
-
 SECTION "Mareanie Mini Icon", ROMX
 MareanieMini::     INCBIN "gfx/minis/mareanie.2bpp.lzp"
 MareanieMiniMask:: INCBIN "gfx/minis/mareanie_mask.1bpp.lzp"
