@@ -3115,16 +3115,6 @@ GrubbinPokedexEntry::
 	next "gathers near electric"
 	next "Pokemon.@"
 
-SECTION "CharjabugPokedexEntry", ROMX
-CharjabugPokedexEntry::
-	db "Battery@"
-	text "It turns the leaves"
-	next "it eats into power,"
-	next "storing it in a sac."
-	page "It shocks foes with"
-	next "jolts fired from its"
-	next "jaws.@"
-
 SECTION "VikavoltPokedexEntry", ROMX
 VikavoltPokedexEntry::
 	db "Stag Beetle@"

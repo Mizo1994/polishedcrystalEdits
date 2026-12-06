@@ -317,7 +317,6 @@ EvosAttacksPointers::
 	dw FlappleEvosAttacks
 	dw AppletunEvosAttacks
 	dw GrubbinEvosAttacks
-	dw CharjabugEvosAttacks
 	dw VikavoltEvosAttacks
 	dw RowletEvosAttacks
 	dw DartrixEvosAttacks

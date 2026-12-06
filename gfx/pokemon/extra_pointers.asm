@@ -313,7 +313,6 @@ AnimationExtraPointers:
 	dw FlappleAnimationExtra
 	dw AppletunAnimationExtra
 	dw GrubbinAnimationExtra
-	dw CharjabugAnimationExtra
 	dw VikavoltAnimationExtra
 	dw RowletAnimationExtra
 	dw DartrixAnimationExtra

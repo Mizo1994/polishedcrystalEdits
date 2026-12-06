@@ -313,7 +313,6 @@ EggSpeciesMovesPointers::
 	dw ApplinEggSpeciesMoves            ; Flapple
 	dw ApplinEggSpeciesMoves            ; Appletun
 	dw GrubbinEggSpeciesMoves           ; Grubbin
-	dw GrubbinEggSpeciesMoves           ; Charjabug
 	dw GrubbinEggSpeciesMoves           ; Vikavolt
 	dw RowletEggSpeciesMoves             ; Rowlet
 	dw RowletEggSpeciesMoves             ; Dartrix

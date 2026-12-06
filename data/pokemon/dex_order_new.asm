@@ -313,7 +313,6 @@ NewPokedexOrder:
 	dp FLAPPLE
 	dp APPLETUN
 	dp GRUBBIN
-	dp CHARJABUG
 	dp VIKAVOLT
 	dp ROWLET
 	dp DARTRIX

@@ -313,7 +313,6 @@ BitmasksPointers:
 	dw FlappleBitmasks
 	dw AppletunBitmasks
 	dw GrubbinBitmasks
-	dw CharjabugBitmasks
 	dw VikavoltBitmasks
 	dw RowletBitmasks
 	dw DartrixBitmasks
