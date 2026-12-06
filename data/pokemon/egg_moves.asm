@@ -1323,6 +1323,7 @@ ArctibaxEggSpeciesMoves:
 	db DOUBLE_KICK
 	db ICICLE_SPEAR
 	db ROCK_BLAST
+	db SUCKER_PUNCH
 	db $ff
 
 NoEggSpeciesMoves:
