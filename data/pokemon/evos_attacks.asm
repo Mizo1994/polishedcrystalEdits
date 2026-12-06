@@ -7222,24 +7222,34 @@ endc
 	evos_attacks Salandit
 	evo_data EVOLVE_LEVEL, 33, SALAZZLE
 	learnset 1, SCRATCH
+	learnset 1, TOXIC
 	learnset 5, EMBER
+	learnset 8, SWEET_KISS
 	learnset 13, DRAGON_RAGE
+	learnset 16, POISON_STING
 	learnset 21, DOUBLE_SLAP
+	learnset 24, FIRE_SPIN
 	learnset 29, TOXIC
 	learnset 32, NASTY_PLOT
 
 	evos_attacks Salazzle
+	learnset 1, CHARM
 	learnset 1, DISABLE
 	learnset 1, EMBER
 	learnset 1, ENCORE
 	learnset 1, SWAGGER
 	learnset 1, TACKLE
+	learnset 1, TOXIC
+	learnset 1, SWEET_KISS
 	learnset 13, DRAGON_RAGE
+	learnset 16, POISON_STING
 	learnset 21, DOUBLE_SLAP
+	learnset 24, FIRE_SPIN
 	learnset 29, TOXIC
 	learnset 32, NASTY_PLOT
 	learnset 39, VENOSHOCK
 	learnset 44, FLAMETHROWER
+	learnset 51, VENOSHOCK
 	learnset 56, DRAGON_PULSE
 
 	; Also terminates previous mon's learnset

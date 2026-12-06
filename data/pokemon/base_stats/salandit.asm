@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F100, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for SALANDIT, CORROSION, OBLIVIOUS, OBLIVIOUS
+	abilities_for SALANDIT, CORROSION, OBLIVIOUS, MERCILESS
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_MONSTER, EGG_DRAGON ; egg groups
 

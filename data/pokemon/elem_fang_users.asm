@@ -46,4 +46,6 @@ ElemFangUsers:
 	dp LITTEN
 	dp TORRACAT
 	dp INCINEROAR
+	dp SALANDIT
+	dp SALAZZLE
 	dw 0

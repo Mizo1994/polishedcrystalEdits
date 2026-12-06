@@ -1390,7 +1390,10 @@ GoomyEggSpeciesMoves:
 
 SalanditEggSpeciesMoves:
 	dp SALANDIT, PLAIN_FORM
+	db FIRE_PUNCH
+	db QUICK_ATTACK
 	db KNOCK_OFF
+	db MUD_SLAP
 	db $ff
 
 NoEggSpeciesMoves:
