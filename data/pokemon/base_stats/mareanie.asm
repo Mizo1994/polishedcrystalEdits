@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for MAREANIE, LIMBER, LIMBER, REGENERATOR
+	abilities_for MAREANIE, MERCILESS, LIMBER, REGENERATOR
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_WATER_1, EGG_WATER_1 ; egg groups
 

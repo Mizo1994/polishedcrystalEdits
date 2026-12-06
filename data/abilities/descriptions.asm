@@ -161,6 +161,7 @@ AbilityDescriptions:
 	dw MindsEyeDescription
 	dw MegaSolDescription
 	dw RipenDescription
+	dw MercilessDescription
 	assert_table_length NUM_ABILITIES
 
 NoAbilityDescription:
@@ -949,4 +950,8 @@ MegaSolDescription:
 RipenDescription:
 	text "Doubles the effect"
 	next "of held Berries."
+	done
+MercilessDescription:
+	text "Always lands crits"
+	next "on poisoned foes."
 	done

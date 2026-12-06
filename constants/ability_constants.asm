@@ -164,4 +164,5 @@
 	const MINDS_EYE
 	const MEGA_SOL
 	const RIPEN
+	const MERCILESS
 DEF NUM_ABILITIES EQU const_value

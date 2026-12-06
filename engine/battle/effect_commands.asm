@@ -1233,12 +1233,22 @@ BattleCommand_critical:
 
 .Ability:
 	call GetTrueUserIgnorableAbility
+	cp MERCILESS
+	jr z, .Merciless
 	cp SUPER_LUCK
 	jr nz, .Tally
 
 ; +1 critical level
 	inc c
+	jr .Tally
 
+.Merciless:
+	; Always crit against a poisoned target
+	ld a, BATTLE_VARS_STATUS_OPP
+	call GetBattleVar
+	and 1 << PSN | 1 << TOX
+	jr nz, .guranteed_crit
+	; fallthrough
 .Tally:
 	; Check for c > 2 which always crits
 	ld a, c

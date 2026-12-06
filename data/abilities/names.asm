@@ -161,6 +161,7 @@ AbilityNames:
 	dw MindsEye
 	dw MegaSol
 	dw Ripen
+	dw Merciless
 	assert_table_length NUM_ABILITIES
 
 NoAbility:       rawchar "---@"
@@ -324,3 +325,4 @@ ArmorTail:       rawchar "Armor Tail@"
 MindsEye:        rawchar "Mind's Eye@"
 MegaSol:         rawchar "Mega Sol@"
 Ripen:           rawchar "Ripen@"
+Merciless:       rawchar "Merciless@"

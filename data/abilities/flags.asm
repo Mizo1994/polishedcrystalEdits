@@ -177,4 +177,5 @@ AbilityFlags:
 	abilflag MINDS_EYE, IGNORABLE
 	abilflag MEGA_SOL
 	abilflag RIPEN
+	abilflag MERCILESS
 	assert_table_length NUM_ABILITIES
