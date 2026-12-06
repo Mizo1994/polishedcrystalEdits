@@ -3099,11 +3099,11 @@ SECTION "AppletunPokedexEntry", ROMX
 AppletunPokedexEntry::
 	db "Apple Nectar@"
 	text "Sweet nectar coats"
-	next "its back. Bug"
-	next "Pokémon gather to"
-	page "lick it, and it"
-	next "eats the ones that"
-	next "come too close.@"
+	next "its back. Bugs"
+	next "gather to lick it,"
+	page "and it eats the"
+	next "ones that come"
+	next "too close.@"
 
 SECTION "GyaradosRedPokedexEntry", ROMX
 GyaradosRedPokedexEntry::
