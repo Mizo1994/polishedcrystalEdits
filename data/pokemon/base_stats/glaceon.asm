@@ -13,9 +13,9 @@ endc
 	dn GENDER_F12_5, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 if DEF(FAITHFUL)
-	abilities_for GLACEON, SNOW_CLOAK, SNOW_CLOAK, ICE_BODY
+	abilities_for GLACEON, SNOW_CLOAK, ICE_SCALES, ICE_BODY
 else
-	abilities_for GLACEON, SNOW_CLOAK, SNOW_WARNING, ICE_BODY
+	abilities_for GLACEON, SNOW_CLOAK, ICE_SCALES, ICE_BODY
 endc
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
