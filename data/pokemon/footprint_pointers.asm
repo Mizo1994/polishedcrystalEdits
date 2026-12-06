@@ -325,6 +325,11 @@ FootprintPointers::
 	fardw TorracatFootprint
 	fardw IncineroarFootprint
 	fardw SpiritombFootprint
+	fardw PopplioFootprint
+	fardw BrionneFootprint
+	fardw PrimarinaFootprint
+	fardw CutieflyFootprint
+	fardw RibombeeFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

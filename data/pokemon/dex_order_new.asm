@@ -324,4 +324,9 @@ NewPokedexOrder:
 	dp TORRACAT
 	dp INCINEROAR
 	dp SPIRITOMB
+	dp POPPLIO
+	dp BRIONNE
+	dp PRIMARINA
+	dp CUTIEFLY
+	dp RIBOMBEE
 	assert_table_length NUM_POKEMON

@@ -324,6 +324,11 @@ EggSpeciesMovesPointers::
 	dw NoEggSpeciesMoves                ; Torracat
 	dw NoEggSpeciesMoves                ; Incineroar
 	dw SpiritombEggSpeciesMoves         ; Spiritomb
+	dw NoEggSpeciesMoves                ; Popplio
+	dw NoEggSpeciesMoves                ; Brionne
+	dw NoEggSpeciesMoves                ; Primarina
+	dw NoEggSpeciesMoves                ; Cutiefly
+	dw NoEggSpeciesMoves                ; Ribombee
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

@@ -272,6 +272,11 @@ LittenAnimation:    INCLUDE "gfx/pokemon/litten/anim.asm"
 TorracatAnimation:    INCLUDE "gfx/pokemon/torracat/anim.asm"
 IncineroarAnimation:    INCLUDE "gfx/pokemon/incineroar/anim.asm"
 SpiritombAnimation:    INCLUDE "gfx/pokemon/spiritomb/anim.asm"
+PopplioAnimation:    INCLUDE "gfx/pokemon/popplio/anim.asm"
+BrionneAnimation:    INCLUDE "gfx/pokemon/brionne/anim.asm"
+PrimarinaAnimation:    INCLUDE "gfx/pokemon/primarina/anim.asm"
+CutieflyAnimation:    INCLUDE "gfx/pokemon/cutiefly/anim.asm"
+RibombeeAnimation:    INCLUDE "gfx/pokemon/ribombee/anim.asm"
 
 EggAnimation:        INCLUDE "gfx/pokemon/egg/anim.asm"
 

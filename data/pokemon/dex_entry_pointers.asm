@@ -325,6 +325,11 @@ PokedexDataPointerTable:
 	dba TorracatPokedexEntry
 	dba IncineroarPokedexEntry
 	dba SpiritombPokedexEntry
+	dba PopplioPokedexEntry
+	dba BrionnePokedexEntry
+	dba PrimarinaPokedexEntry
+	dba CutieflyPokedexEntry
+	dba RibombeePokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

@@ -328,6 +328,11 @@ PokemonPicPointers::
 	pics Torracat
 	pics Incineroar
 	pics Spiritomb
+	pics Popplio
+	pics Brionne
+	pics Primarina
+	pics Cutiefly
+	pics Ribombee
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

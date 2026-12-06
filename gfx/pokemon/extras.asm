@@ -272,6 +272,11 @@ LittenAnimationExtra:    INCLUDE "gfx/pokemon/litten/anim_idle.asm"
 TorracatAnimationExtra:    INCLUDE "gfx/pokemon/torracat/anim_idle.asm"
 IncineroarAnimationExtra:    INCLUDE "gfx/pokemon/incineroar/anim_idle.asm"
 SpiritombAnimationExtra:    INCLUDE "gfx/pokemon/spiritomb/anim_idle.asm"
+PopplioAnimationExtra:    INCLUDE "gfx/pokemon/popplio/anim_idle.asm"
+BrionneAnimationExtra:    INCLUDE "gfx/pokemon/brionne/anim_idle.asm"
+PrimarinaAnimationExtra:    INCLUDE "gfx/pokemon/primarina/anim_idle.asm"
+CutieflyAnimationExtra:    INCLUDE "gfx/pokemon/cutiefly/anim_idle.asm"
+RibombeeAnimationExtra:    INCLUDE "gfx/pokemon/ribombee/anim_idle.asm"
 
 EggAnimationExtra:        INCLUDE "gfx/pokemon/egg/anim_idle.asm"
 

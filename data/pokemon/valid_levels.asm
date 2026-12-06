@@ -329,4 +329,9 @@ endc
 	db 255, 255 ; Torracat
 	db 255, 255 ; Incineroar
 	db 255, 255 ; Spiritomb
+	db 255, 255 ; Popplio
+	db 255, 255 ; Brionne
+	db 255, 255 ; Primarina
+	db 255, 255 ; Cutiefly
+	db 255, 255 ; Ribombee
 	assert_table_length NUM_SPECIES

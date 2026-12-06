@@ -2067,6 +2067,31 @@ SpiritombFrontpic: INCBIN "gfx/pokemon/spiritomb/front.animated.2bpp.lzp"
 SpiritombBackpic:  INCBIN "gfx/pokemon/spiritomb/back.2bpp.lzp"
 SpiritombFrames:   INCLUDE "gfx/pokemon/spiritomb/frames.asm"
 
+SECTION "Popplio Pics", ROMX
+PopplioFrontpic: INCBIN "gfx/pokemon/popplio/front.animated.2bpp.lzp"
+PopplioBackpic:  INCBIN "gfx/pokemon/popplio/back.2bpp.lzp"
+PopplioFrames:   INCLUDE "gfx/pokemon/popplio/frames.asm"
+
+SECTION "Brionne Pics", ROMX
+BrionneFrontpic: INCBIN "gfx/pokemon/brionne/front.animated.2bpp.lzp"
+BrionneBackpic:  INCBIN "gfx/pokemon/brionne/back.2bpp.lzp"
+BrionneFrames:   INCLUDE "gfx/pokemon/brionne/frames.asm"
+
+SECTION "Primarina Pics", ROMX
+PrimarinaFrontpic: INCBIN "gfx/pokemon/primarina/front.animated.2bpp.lzp"
+PrimarinaBackpic:  INCBIN "gfx/pokemon/primarina/back.2bpp.lzp"
+PrimarinaFrames:   INCLUDE "gfx/pokemon/primarina/frames.asm"
+
+SECTION "Cutiefly Pics", ROMX
+CutieflyFrontpic: INCBIN "gfx/pokemon/cutiefly/front.animated.2bpp.lzp"
+CutieflyBackpic:  INCBIN "gfx/pokemon/cutiefly/back.2bpp.lzp"
+CutieflyFrames:   INCLUDE "gfx/pokemon/cutiefly/frames.asm"
+
+SECTION "Ribombee Pics", ROMX
+RibombeeFrontpic: INCBIN "gfx/pokemon/ribombee/front.animated.2bpp.lzp"
+RibombeeBackpic:  INCBIN "gfx/pokemon/ribombee/back.2bpp.lzp"
+RibombeeFrames:   INCLUDE "gfx/pokemon/ribombee/frames.asm"
+
 SECTION "SneaselPlain Pics", ROMX
 SneaselPlainFrontpic: INCBIN "gfx/pokemon/sneasel_plain/front.animated.2bpp.lzp"
 SneaselPlainBackpic:  INCBIN "gfx/pokemon/sneasel_plain/back.2bpp.lzp"

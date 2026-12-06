@@ -331,6 +331,11 @@ PokemonBodyData:
 	body_data   7,  250, QUADRUPED,    RED    ; TORRACAT
 	body_data  18,  830, BIPEDAL,      RED    ; INCINEROAR
 	body_data  10, 1080, HEAD,         PURPLE ; SPIRITOMB
+	body_data   4,   75, BIPEDAL_TAIL, BLUE   ; POPPLIO
+	body_data   6,  175, BIPEDAL_TAIL, BLUE   ; BRIONNE
+	body_data  18,  440, BIPEDAL_TAIL, BLUE   ; PRIMARINA
+	body_data   1,    2, MULTIWINGS,   YELLOW ; CUTIEFLY
+	body_data   2,    5, MULTIWINGS,   YELLOW ; RIBOMBEE
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

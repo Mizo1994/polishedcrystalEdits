@@ -328,6 +328,11 @@ MiniIconPointers:
 	mini_icon Torracat
 	mini_icon Incineroar
 	mini_icon Spiritomb
+	mini_icon Popplio
+	mini_icon Brionne
+	mini_icon Primarina
+	mini_icon Cutiefly
+	mini_icon Ribombee
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

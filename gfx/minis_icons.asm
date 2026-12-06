@@ -1622,6 +1622,31 @@ SpiritombMini::     INCBIN "gfx/minis/spiritomb.2bpp.lzp"
 SpiritombMiniMask:: INCBIN "gfx/minis/spiritomb_mask.1bpp.lzp"
 SpiritombIcon::     INCBIN "gfx/icons/spiritomb.2bpp.lzp"
 
+SECTION "Popplio Mini Icon", ROMX
+PopplioMini::     INCBIN "gfx/minis/popplio.2bpp.lzp"
+PopplioMiniMask:: INCBIN "gfx/minis/popplio_mask.1bpp.lzp"
+PopplioIcon::     INCBIN "gfx/icons/popplio.2bpp.lzp"
+
+SECTION "Brionne Mini Icon", ROMX
+BrionneMini::     INCBIN "gfx/minis/brionne.2bpp.lzp"
+BrionneMiniMask:: INCBIN "gfx/minis/brionne_mask.1bpp.lzp"
+BrionneIcon::     INCBIN "gfx/icons/brionne.2bpp.lzp"
+
+SECTION "Primarina Mini Icon", ROMX
+PrimarinaMini::     INCBIN "gfx/minis/primarina.2bpp.lzp"
+PrimarinaMiniMask:: INCBIN "gfx/minis/primarina_mask.1bpp.lzp"
+PrimarinaIcon::     INCBIN "gfx/icons/primarina.2bpp.lzp"
+
+SECTION "Cutiefly Mini Icon", ROMX
+CutieflyMini::     INCBIN "gfx/minis/cutiefly.2bpp.lzp"
+CutieflyMiniMask:: INCBIN "gfx/minis/cutiefly_mask.1bpp.lzp"
+CutieflyIcon::     INCBIN "gfx/icons/cutiefly.2bpp.lzp"
+
+SECTION "Ribombee Mini Icon", ROMX
+RibombeeMini::     INCBIN "gfx/minis/ribombee.2bpp.lzp"
+RibombeeMiniMask:: INCBIN "gfx/minis/ribombee_mask.1bpp.lzp"
+RibombeeIcon::     INCBIN "gfx/icons/ribombee.2bpp.lzp"
+
 SECTION "UnownB Mini Icon", ROMX
 UnownBMini::     INCBIN "gfx/minis/unown_b.2bpp.lzp"
 UnownBMiniMask:: INCBIN "gfx/minis/unown_b_mask.1bpp.lzp"

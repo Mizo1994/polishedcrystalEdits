@@ -324,6 +324,11 @@ BitmasksPointers:
 	dw TorracatBitmasks
 	dw IncineroarBitmasks
 	dw SpiritombBitmasks
+	dw PopplioBitmasks
+	dw BrionneBitmasks
+	dw PrimarinaBitmasks
+	dw CutieflyBitmasks
+	dw RibombeeBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

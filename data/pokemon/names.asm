@@ -325,4 +325,9 @@ PokemonNames::
 	rawchar "Torracat@@"
 	rawchar "Incineroar"
 	rawchar "Spiritomb@"
+	rawchar "Popplio@@@"
+	rawchar "Brionne@@@"
+	rawchar "Primarina@"
+	rawchar "Cutiefly@@"
+	rawchar "Ribombee@@"
 	assert_table_length NUM_SPECIES + 1

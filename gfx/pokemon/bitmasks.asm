@@ -272,6 +272,11 @@ LittenBitmasks:    INCLUDE "gfx/pokemon/litten/bitmask.asm"
 TorracatBitmasks:    INCLUDE "gfx/pokemon/torracat/bitmask.asm"
 IncineroarBitmasks:    INCLUDE "gfx/pokemon/incineroar/bitmask.asm"
 SpiritombBitmasks:    INCLUDE "gfx/pokemon/spiritomb/bitmask.asm"
+PopplioBitmasks:    INCLUDE "gfx/pokemon/popplio/bitmask.asm"
+BrionneBitmasks:    INCLUDE "gfx/pokemon/brionne/bitmask.asm"
+PrimarinaBitmasks:    INCLUDE "gfx/pokemon/primarina/bitmask.asm"
+CutieflyBitmasks:    INCLUDE "gfx/pokemon/cutiefly/bitmask.asm"
+RibombeeBitmasks:    INCLUDE "gfx/pokemon/ribombee/bitmask.asm"
 
 EggBitmasks:        INCLUDE "gfx/pokemon/egg/bitmask.asm"
 

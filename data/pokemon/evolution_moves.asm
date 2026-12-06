@@ -328,6 +328,11 @@ endc
 	db NO_MOVE      ; TORRACAT
 	db NO_MOVE      ; INCINEROAR
 	db NO_MOVE      ; SPIRITOMB
+	db NO_MOVE      ; POPPLIO
+	db NO_MOVE      ; BRIONNE
+	db NO_MOVE      ; PRIMARINA
+	db NO_MOVE      ; CUTIEFLY
+	db NO_MOVE      ; RIBOMBEE
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

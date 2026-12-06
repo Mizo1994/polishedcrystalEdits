@@ -331,4 +331,9 @@ PokemonCries::
 	mon_cry CRY_TOTODILE,    -$18a,  $110 ; Torracat
 	mon_cry CRY_TYPHLOSION,   $dc0,  $130 ; Incineroar
 	mon_cry CRY_METAPOD,     -$0c0,  $0e0 ; Spiritomb
+	mon_cry CRY_SEEL,        $0a0,  $0e0 ; Popplio
+	mon_cry CRY_SEEL,        $040,  $120 ; Brionne
+	mon_cry CRY_SEEL,       -$040,  $180 ; Primarina
+	mon_cry CRY_LEDYBA,      $0c0,  $0a0 ; Cutiefly
+	mon_cry CRY_LEDYBA,      $080,  $0f0 ; Ribombee
 	assert_table_length NUM_SPECIES

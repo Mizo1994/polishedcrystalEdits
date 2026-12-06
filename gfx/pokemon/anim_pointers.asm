@@ -324,6 +324,11 @@ AnimationPointers:
 	dw TorracatAnimation
 	dw IncineroarAnimation
 	dw SpiritombAnimation
+	dw PopplioAnimation
+	dw BrionneAnimation
+	dw PrimarinaAnimation
+	dw CutieflyAnimation
+	dw RibombeeAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation

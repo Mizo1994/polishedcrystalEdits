@@ -3224,6 +3224,55 @@ SpiritombPokedexEntry::
 	page "is made up of 108"
 	next "spirits.@"
 
+SECTION "PopplioPokedexEntry", ROMX
+PopplioPokedexEntry::
+	db "Sea Lion@"
+	text "It balances water"
+	next "balloons on its nose."
+	next "It throws them at"
+	page "foes, with bubbles"
+	next "and its sharp"
+	next "voice.@"
+
+SECTION "BrionnePokedexEntry", ROMX
+BrionnePokedexEntry::
+	db "Pop Star@"
+	text "It pops out big"
+	next "water balloons and"
+	next "dances in the"
+	page "ocean with a"
+	next "clear, bright"
+	next "voice.@"
+
+SECTION "PrimarinaPokedexEntry", ROMX
+PrimarinaPokedexEntry::
+	db "Soloist@"
+	text "It sings with a"
+	next "voice that carries"
+	next "over the waves and"
+	page "calls up water"
+	next "from the sea"
+	next "to help it fight.@"
+
+SECTION "CutieflyPokedexEntry", ROMX
+CutieflyPokedexEntry::
+	db "Bee Fly@"
+	text "It senses the aura"
+	next "of flowers and"
+	next "living things to"
+	page "find nectar and"
+	next "pollen to gather.@"
+
+SECTION "RibombeePokedexEntry", ROMX
+RibombeePokedexEntry::
+	db "Bee Fly@"
+	text "It collects pollen"
+	next "into puffs and"
+	next "brings them home"
+	page "as snacks and"
+	next "as tools for"
+	next "fighting.@"
+
 SECTION "GyaradosRedPokedexEntry", ROMX
 GyaradosRedPokedexEntry::
 	db "Atrocious@"

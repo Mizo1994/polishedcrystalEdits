@@ -28,6 +28,7 @@ AlphabeticalPokedexOrder:
 	dp BLASTOISE
 	dp BLISSEY
 	dp BONSLY
+	dp BRIONNE
 	dp BULBASAUR
 	dp BUTTERFREE
 	dp CATERPIE
@@ -49,6 +50,7 @@ AlphabeticalPokedexOrder:
 	dp CROCONAW
 	dp CUBONE
 	dp CURSOLA
+	dp CUTIEFLY
 	dp CYNDAQUIL
 	dp DARTRIX
 	dp DECIDUEYE
@@ -222,9 +224,11 @@ AlphabeticalPokedexOrder:
 	dp POLIWHIRL
 	dp POLIWRATH
 	dp PONYTA
+	dp POPPLIO
 	dp PORYGON
 	dp PORYGON_Z
 	dp PORYGON2
+	dp PRIMARINA
 	dp PRIMEAPE
 	dp PSYDUCK
 	dp PUPITAR
@@ -240,6 +244,7 @@ AlphabeticalPokedexOrder:
 	dp RHYDON
 	dp RHYHORN
 	dp RHYPERIOR
+	dp RIBOMBEE
 	dp RIOLU
 	dp ROWLET
 	dp SANDSHREW

@@ -6990,6 +6990,51 @@ endc
 	learnset 55, HYPNOSIS
 	learnset 60, DREAM_EATER
 
+	evos_attacks Popplio
+	evo_data EVOLVE_LEVEL, 17, BRIONNE
+	learnset 1, GROWL
+	learnset 1, WATER_GUN
+	learnset 4, DISARM_VOICE
+	learnset 9, AQUA_JET
+	learnset 15, ICY_WIND
+
+	evos_attacks Brionne
+	evo_data EVOLVE_LEVEL, 34, PRIMARINA
+	learnset 1, GROWL
+	learnset 1, WATER_GUN
+	learnset 1, DISARM_VOICE
+	learnset 9, AQUA_JET
+	learnset 15, ICY_WIND
+	learnset 20, SING
+	learnset 25, BUBBLE_BEAM
+	learnset 30, ENCORE
+
+	evos_attacks Primarina
+	learnset 1, GROWL
+	learnset 1, WATER_GUN
+	learnset 1, DISARM_VOICE
+	learnset 9, AQUA_JET
+	learnset 15, ICY_WIND
+	learnset 20, SING
+	learnset 25, BUBBLE_BEAM
+	learnset 30, ENCORE
+	learnset 44, HYPER_VOICE
+	learnset 51, MOONBLAST
+	learnset 58, HYDRO_PUMP
+
+	evos_attacks Cutiefly
+	evo_data EVOLVE_LEVEL, 25, RIBOMBEE
+	learnset 1, ABSORB
+	learnset 1, STUN_SPORE
+	learnset 18, DRAINING_KISS
+
+	evos_attacks Ribombee
+	learnset 1, ABSORB
+	learnset 1, STUN_SPORE
+	learnset 18, DRAINING_KISS
+	learnset 48, DAZZLINGLEAM
+	learnset 56, BUG_BUZZ
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

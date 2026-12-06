@@ -342,6 +342,11 @@ INCLUDE "gfx/pokemon/litten/front.dimensions"
 INCLUDE "gfx/pokemon/torracat/front.dimensions"
 INCLUDE "gfx/pokemon/incineroar/front.dimensions"
 INCLUDE "gfx/pokemon/spiritomb/front.dimensions"
+INCLUDE "gfx/pokemon/popplio/front.dimensions"
+INCLUDE "gfx/pokemon/brionne/front.dimensions"
+INCLUDE "gfx/pokemon/primarina/front.dimensions"
+INCLUDE "gfx/pokemon/cutiefly/front.dimensions"
+INCLUDE "gfx/pokemon/ribombee/front.dimensions"
 	assert_list_length NUM_SPECIES
 
 INCLUDE "gfx/pokemon/unown_b/front.dimensions"

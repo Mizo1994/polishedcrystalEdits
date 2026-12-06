@@ -328,6 +328,11 @@ EvosAttacksPointers::
 	dw TorracatEvosAttacks
 	dw IncineroarEvosAttacks
 	dw SpiritombEvosAttacks
+	dw PopplioEvosAttacks
+	dw BrionneEvosAttacks
+	dw PrimarinaEvosAttacks
+	dw CutieflyEvosAttacks
+	dw RibombeeEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	dw GyaradosEvosAttacks

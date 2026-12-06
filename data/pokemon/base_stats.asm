@@ -366,6 +366,11 @@ INCLUDE "data/pokemon/base_stats/litten.asm"
 INCLUDE "data/pokemon/base_stats/torracat.asm"
 INCLUDE "data/pokemon/base_stats/incineroar.asm"
 INCLUDE "data/pokemon/base_stats/spiritomb.asm"
+INCLUDE "data/pokemon/base_stats/popplio.asm"
+INCLUDE "data/pokemon/base_stats/brionne.asm"
+INCLUDE "data/pokemon/base_stats/primarina.asm"
+INCLUDE "data/pokemon/base_stats/cutiefly.asm"
+INCLUDE "data/pokemon/base_stats/ribombee.asm"
 	assert_table_length NUM_SPECIES
 
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red
