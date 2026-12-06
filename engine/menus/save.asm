@@ -507,6 +507,8 @@ CheckPrimarySaveFile:
 	rst CopyBytes
 	ld a, [sOptions3]
 	ld [wOptions3], a
+	ld hl, wInitialOptions2
+	res RTC_OPT, [hl] ; MBC5: no real-time clock
 	call CloseSRAM
 	ld a, $1
 	ld [wSaveFileExists], a
@@ -532,6 +534,8 @@ CheckBackupSaveFile:
 	rst CopyBytes
 	ld a, [sBackupOptions3]
 	ld [wOptions3], a
+	ld hl, wInitialOptions2
+	res RTC_OPT, [hl] ; MBC5: no real-time clock
 	ld a, $2
 	ld [wSaveFileExists], a
 
