@@ -111,7 +111,7 @@ BattleAnimations::
 	fardw BattleAnim_RockBlast
 	fardw BattleAnim_Minimize
 	fardw BattleAnim_Smokescreen
-	fardw BattleAnim_ConfuseRay
+	fardw BattleAnim_Scratch ; free slot (was Confuse Ray)
 	fardw BattleAnim_AquaTail
 	fardw BattleAnim_DefenseCurl
 	fardw BattleAnim_Barrier
@@ -188,7 +188,7 @@ BattleAnimations::
 	fardw BattleAnim_MachPunch
 	fardw BattleAnim_ScaryFace
 	fardw BattleAnim_FeintAttack
-	fardw BattleAnim_SweetKiss
+	fardw BattleAnim_Scratch ; free slot (was Sweet Kiss)
 	fardw BattleAnim_BellyDrum
 	fardw BattleAnim_SludgeBomb
 	fardw BattleAnim_MudSlap
@@ -276,6 +276,8 @@ endc
 	fardw2 BattleAnim2_IronDefense
 	fardw2 BattleAnim2_AcidArmor
 	fardw BattleAnim_Hypnosis
+	fardw BattleAnim_ConfuseRay
+	fardw BattleAnim_SweetKiss
 	fardw BattleAnim_Transform
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn

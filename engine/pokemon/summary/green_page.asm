@@ -227,8 +227,7 @@ endr
 	rst PlaceString
 
 .place_accuracy
-	ld hl, Moves + MOVE_ACC
-	call GetCurMoveProperty
+	farcall GetTempMonMoveAccuracy
 	hlcoord 8, 13
 	cp 255
 	jr z, .no_acc

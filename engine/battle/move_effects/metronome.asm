@@ -11,7 +11,7 @@ BattleCommand_metronome:
 	ld b, [hl]
 	push bc
 	ld hl, TransformUsers
-	call GetSpeciesAndFormIndexFromHL
+	farcall CheckSpeciesInList
 	pop bc
 	jr nc, .metronome
 

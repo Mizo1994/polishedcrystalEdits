@@ -73,10 +73,10 @@ endc
 	move ROAR,            EFFECT_ROAR,                0, NORMAL,     -1, 20,   0, STATUS
 if DEF(FAITHFUL)
 	move SING_HYPNOSIS,            EFFECT_SLEEP,               0, NORMAL,     55, 15,   0, STATUS
-	move SUPERSONIC,      EFFECT_CONFUSE,             0, NORMAL,     55, 20,   0, STATUS
+	move SUPERSONIC_CONFUSE_RAY_SWEET_KISS,      EFFECT_CONFUSE,             0, NORMAL,     55, 20,   0, STATUS
 else
 	move SING_HYPNOSIS,            EFFECT_SLEEP,               0, FAIRY,      70, 10,   0, STATUS
-	move SUPERSONIC,      EFFECT_CONFUSE,             0, FLYING,     85, 15,   0, STATUS
+	move SUPERSONIC_CONFUSE_RAY_SWEET_KISS,      EFFECT_CONFUSE,             0, FLYING,     90, 15,   0, STATUS
 endc
 	move UNUSED_MOVE_7,   EFFECT_NORMAL_HIT,         40, NORMAL,    100, 35,   0, PHYSICAL
 	move DISABLE,         EFFECT_DISABLE,             0, DARK,      100, 20,   0, STATUS
@@ -150,7 +150,7 @@ endc
 	move ROCK_BLAST,      EFFECT_MULTI_HIT,          25, ROCK,       95, 20,   0, PHYSICAL
 	move MINIMIZE,        EFFECT_MINIMIZE,            0, NORMAL,     -1, 10,   0, STATUS
 	move SMOKESCREEN,     EFFECT_ACCURACY_DOWN,       0, NORMAL,    100, 20,   0, STATUS
-	move CONFUSE_RAY,     EFFECT_CONFUSE,             0, GHOST,     100, 10,   0, STATUS
+	move UNUSED_MOVE_9,   EFFECT_NORMAL_HIT,         40, NORMAL,    100, 35,   0, PHYSICAL
 	move AQUA_TAIL,       EFFECT_NORMAL_HIT,        120, WATER,      85, 10,   0, PHYSICAL
 	move DEFENSE_CURL,    EFFECT_DEFENSE_CURL,        0, NORMAL,     -1, 40,   0, STATUS
 	move BARRIER_IRON_DEFENSE_ACID_ARMOR,         EFFECT_DEFENSE_UP_2,        0, PSYCHIC,    -1, 20,   0, STATUS
@@ -239,7 +239,7 @@ endc
 	move MACH_PUNCH,      EFFECT_PRIORITY_HIT,       40, FIGHTING,  100, 30,   0, PHYSICAL
 	move SCARY_FACE,      EFFECT_SPEED_DOWN_2,        0, NORMAL,    100, 10,   0, STATUS
 	move FEINT_ATTACK,    EFFECT_ALWAYS_HIT,         60, DARK,       -1, 20,   0, PHYSICAL
-	move SWEET_KISS,      EFFECT_CONFUSE,             0, FAIRY,      85, 15,   0, STATUS
+	move UNUSED_MOVE_10,  EFFECT_NORMAL_HIT,         40, NORMAL,    100, 35,   0, PHYSICAL
 	move BELLY_DRUM,      EFFECT_BELLY_DRUM,          0, NORMAL,     -1, 10,   0, STATUS
 	move SLUDGE_BOMB,     EFFECT_POISON_HIT,         90, POISON,    100, 10,  30, SPECIAL
 	move MUD_SLAP,        EFFECT_ACCURACY_DOWN_HIT,  50, GROUND,    100, 15, 100, SPECIAL

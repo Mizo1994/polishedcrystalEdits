@@ -3,13 +3,6 @@ INCLUDE "data/items/edible_berries.asm"
 INCLUDE "data/moves/continuous_moves.asm"
 INCLUDE "data/moves/critical_hit_moves.asm"
 INCLUDE "data/moves/reversal_power.asm"
-INCLUDE "data/pokemon/fury_attack_users.asm"
-INCLUDE "data/pokemon/elem_fang_users.asm"
-INCLUDE "data/pokemon/scratch_users.asm"
-INCLUDE "data/pokemon/metronome_forms.asm"
-INCLUDE "data/pokemon/barrier_forms.asm"
-INCLUDE "data/pokemon/sing_forms.asm"
-INCLUDE "data/pokemon/withdraw_harden_users.asm"
 INCLUDE "data/types/inverse_type_matchups.asm"
 INCLUDE "data/types/type_matchups.asm"
 
@@ -2347,7 +2340,7 @@ BattleCommand_checkpriority:
 	ret nz
 
 	; Soundproof vs status moves is handled here.
-	call CheckUserMoveIsSound
+	farcall CheckUserMoveIsSound
 	ld b, ATKFAIL_ABILITY
 	jr c, .attack_fails
 	ret
@@ -3499,7 +3492,7 @@ CheckThroatSpray:
 
 	push bc
 	call GetCurItemName
-	call CheckUserMoveIsSound
+	farcall CheckUserMoveIsSound
 	pop bc
 	ret nc
 
@@ -4854,108 +4847,10 @@ UpdateMoveData:
 	add hl, bc
 	ld c, a
 	ld b, [hl]
-	push bc
-	call AdjustBattleMoveType
-	pop bc
+	farcall AdjustBattleMoveType
 	ld de, wStringBuffer1
-	call AdjustMoveNameForSpecies
+	farcall AdjustMoveNameForSpecies
 	jmp CopyName1
-
-AdjustBattleMoveType:
-; Some moves have a different type depending on the Pokemon using them (see
-; GetMoveVariantType). Update the type of the move struct being built.
-; input: [wNamedObjectIndex] = move, c = species, b = form
-	ld a, [wNamedObjectIndex]
-	call GetMoveVariantType
-	ret nc
-	ld d, a
-	ld a, BATTLE_VARS_MOVE_TYPE
-	call GetBattleVarAddr
-	ld [hl], d
-	ret
-
-GetMoveVariantType::
-; input: a = move, c = species, b = form
-; output: carry and a = type if this Pokemon uses a type variant of the move
-	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
-	jr z, .barrier
-	cp SING_HYPNOSIS
-	jr z, .sing
-	and a ; clear carry
-	ret
-
-.sing
-	push bc
-	ld hl, HypnosisUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, PSYCHIC
-	ret
-
-.barrier
-	push bc
-	ld hl, IronDefenseUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, STEEL
-	ret c
-	ld hl, AcidArmorUsers
-	call GetSpeciesAndFormIndexFromHL
-	ld a, POISON
-	ret
-
-CheckUserMoveIsSound::
-; Carry if the user's current move is a sound move. Sing is a sound move
-; unless the user uses it as Hypnosis. Preserves bc, de and hl.
-	push hl
-	push de
-	push bc
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	cp SING_HYPNOSIS
-	jr nz, .check_list
-	ld hl, wBattleMonSpecies
-	call GetUserMonAttr
-	ld a, [hl]
-	ld bc, wBattleMonForm - wBattleMonSpecies
-	add hl, bc
-	ld c, a
-	ld b, [hl]
-	ld hl, HypnosisUsers
-	call GetSpeciesAndFormIndexFromHL
-	ld a, SING_HYPNOSIS
-	jr nc, .check_list
-	and a ; Hypnosis: not a sound move
-	jr .done
-.check_list
-	ld hl, SoundMoves
-	call IsInByteArray
-.done
-	pop bc
-	pop de
-	pop hl
-	ret
-
-GetTempMonMoveType::
-; Type of [wCurMove] as shown for the Pokemon in wTempMon.
-; Preserves everything except a.
-	push hl
-	push de
-	push bc
-	ld a, [wTempMonSpecies]
-	ld c, a
-	ld a, [wTempMonForm]
-	ld b, a
-	ld a, [wCurMove]
-	call GetMoveVariantType
-	jr c, .done
-	ld hl, Moves + MOVE_TYPE
-	call GetCurMoveProperty
-.done
-	pop bc
-	pop de
-	pop hl
-	ret
 
 IsOpponentLeafGuardActive:
 	call GetTrueUserIgnorableAbility
@@ -6344,7 +6239,7 @@ CheckSubstituteOpp:
 	push bc
 	push de
 	push hl
-	call CheckUserMoveIsSound
+	farcall CheckUserMoveIsSound
 	pop hl
 	pop de
 	pop bc
@@ -6820,27 +6715,37 @@ CheckBattleAnimSubstitution:
 	ld a, [wFXAnimIDLo]
 	cp FRESH_SNACK
 	ld de, ANIM_MILK_DRINK
-	ld hl, .MilkDrinkUsers
-	jr z, .check_species_list
+	ld hl, MilkDrinkUsers
+	jp z, .check_species_list
 	cp FURY_STRIKES
 	ld de, ANIM_FURY_ATTACK
 	ld hl, FuryAttackUsers
-	jr z, .check_species_list
+	jp z, .check_species_list
 	cp THUNDERPUNCH
 	ld de, ANIM_THUNDERFANG
 	ld hl, ElemFangUsers
-	jr z, .check_species_list
+	jp z, .check_species_list
 	cp FIRE_PUNCH
 	ld de, ANIM_FIRE_FANG
 	ld hl, ElemFangUsers
-	jr z, .check_species_list
+	jp z, .check_species_list
 	cp ICE_PUNCH
 	ld de, ANIM_ICE_FANG
 	ld hl, ElemFangUsers
-	jr z, .check_species_list
+	jp z, .check_species_list
 	cp METRO_TRANSFORM
 	ld de, ANIM_TRANSFORM
 	ld hl, TransformUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
+	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	ld de, ANIM_CONFUSE_RAY
+	ld hl, ConfuseRayUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
+	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	ld de, ANIM_SWEET_KISS
+	ld hl, SweetKissUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
 	cp SING_HYPNOSIS
@@ -6856,11 +6761,11 @@ CheckBattleAnimSubstitution:
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
 	ld de, ANIM_ACID_ARMOR
 	ld hl, AcidArmorUsers
-	jr z, .check_species_list
+	jp z, .check_species_list
 	cp TACKLE_SCRATCH
 	ld de, ANIM_SCRATCH
 	ld hl, ScratchUsers
-	jr z, .check_species_list
+	jp z, .check_species_list
 	cp DEFENSE_CURL
 	ret nz
 
@@ -6881,152 +6786,12 @@ CheckBattleAnimSubstitution:
 	ld c, a
 	ld b, [hl]
 	pop hl
-	call GetSpeciesAndFormIndexFromHL
+	farcall CheckSpeciesInList
 	ret nc
 	ld a, e
 	ld [wFXAnimIDLo], a
 	ld a, d
 	ld [wFXAnimIDHi], a
-	ret
-
-.MilkDrinkUsers:
-	dp MILTANK
-	db 0
-
-AdjustMoveNameForSpecies::
-; Some moves are shown under a different name depending on the Pokemon using
-; them (see MoveNameVariants). This only changes the displayed name; the move
-; itself is unchanged.
-; input: [wNamedObjectIndex] = move, c = species, b = form,
-;        de = buffer holding the move name
-; output: name at de replaced if applicable
-; Preserves hl and de (callers keep a screen position / the name buffer in them).
-	push hl
-	push de
-	call .Adjust
-	pop de
-	pop hl
-	ret
-
-.Adjust:
-	push de
-	push bc
-	ld hl, MoveNameVariants
-.next
-	ld a, [hl]
-	and a
-	jr z, .done
-	ld a, [wNamedObjectIndex]
-	cp [hl]
-	jr z, .try
-.skip
-	ld de, MOVE_NAME_VARIANT_SIZE
-	add hl, de
-	jr .next
-
-.try
-	push hl
-	inc hl
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	call GetSpeciesAndFormIndexFromHL ; clobbers bc
-	pop hl
-	pop bc
-	push bc
-	jr nc, .skip
-	; found: hl = variant entry
-	inc hl
-	inc hl
-	inc hl
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	pop bc
-	pop de
-.copy
-	ld a, [hli]
-	ld [de], a
-	inc de
-	cp '@'
-	jr nz, .copy
-	ret
-
-.done
-	pop bc
-	pop de
-	ret
-
-MoveNameVariants:
-; move, Pokemon that use the variant, displayed name. First match wins.
-	db METRO_TRANSFORM
-	dw TransformUsers, .Transform
-	db SING_HYPNOSIS
-	dw HypnosisUsers, .Hypnosis
-	db BARRIER_IRON_DEFENSE_ACID_ARMOR
-	dw IronDefenseUsers, .IronDefense
-	db BARRIER_IRON_DEFENSE_ACID_ARMOR
-	dw AcidArmorUsers, .AcidArmor
-	db TACKLE_SCRATCH
-	dw ScratchUsers, .Scratch
-	db FURY_STRIKES
-	dw FuryAttackUsers, .FuryAttack
-	db DEFENSE_CURL
-	dw WithdrawUsers, .Withdraw
-	db DEFENSE_CURL
-	dw HardenUsers, .Harden
-	db FIRE_PUNCH
-	dw ElemFangUsers, .FireFang
-	db ICE_PUNCH
-	dw ElemFangUsers, .IceFang
-	db THUNDERPUNCH
-	dw ElemFangUsers, .ThunderFang
-	db 0
-
-.Transform:   db "Transform@"
-.Hypnosis:    db "Hypnosis@"
-.IronDefense: db "Iron Defense@"
-.AcidArmor:   db "Acid Armor@"
-.Scratch:     db "Scratch@"
-.FuryAttack:  db "Fury Attack@"
-.Withdraw:    db "Withdraw@"
-.Harden:      db "Harden@"
-.FireFang:    db "Fire Fang@"
-.IceFang:     db "Ice Fang@"
-.ThunderFang: db "Thunder Fang@"
-
-GetMetronomeFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
-	ld a, [wListMovesSpecies]
-	ld c, a
-	ld a, [wListMovesForm]
-	ld b, a
-	push bc
-	ld hl, TransformUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, 1
-	ret c
-	xor a
-	ret
-
-GetBarrierFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Barrier, 1 Iron Defense, 2 Acid Armor.
-	ld a, [wListMovesSpecies]
-	ld c, a
-	ld a, [wListMovesForm]
-	ld b, a
-	push bc
-	ld hl, IronDefenseUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, 1
-	ret c
-	ld hl, AcidArmorUsers
-	call GetSpeciesAndFormIndexFromHL
-	ld a, 2
-	ret c
-	xor a
 	ret
 
 _CheckBattleEffects:

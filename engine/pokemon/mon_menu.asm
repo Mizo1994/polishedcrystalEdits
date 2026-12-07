@@ -1637,8 +1637,7 @@ MoveScreen_ListMovesFast:
 	rst PlaceString
 
 .place_accuracy
-	ld hl, Moves + MOVE_ACC
-	call GetCurMoveProperty
+	farcall GetTempMonMoveAccuracy
 	hlcoord 15, 12
 	cp -1
 	jr nc, .no_acc

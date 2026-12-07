@@ -291,7 +291,7 @@ endc
 	learnset 16, WHIRLPOOL
 	learnset 17, SLEEP_POWDER ; Psybeam → Sleep Powder
 	learnset 19, PSYBEAM ; Silver Wind → Psybeam
-	learnset 22, SUPERSONIC
+	learnset 22, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 24, SAFEGUARD
 	learnset 26, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 28, GIGA_DRAIN
@@ -514,7 +514,7 @@ endc
 	learnset 36, ROOST
 	learnset 41, DRILL_PECK
 	learnset 45, DOUBLE_EDGE ; Drill Run → tutor move
-	learnset 50, SUPERSONIC
+	learnset 50, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 59, MEGAHORN
 
 	evos_attacks Ekans
@@ -687,7 +687,7 @@ endc
 	learnset 13, POISON_STING
 	learnset 19, FURY_STRIKES ; Fury Swipes → similar move
 	learnset 21, BITE
-	learnset 25, SWEET_KISS ; Helping Hand → event move
+	learnset 25, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Helping Hand → event move
 	learnset 31, TOXIC_SPIKES
 	learnset 33, HEALINGLIGHT ; Flatter → event move (Moonlight)
 	learnset 37, CRUNCH
@@ -704,7 +704,7 @@ endc
 	learnset 13, POISON_STING
 	learnset 20, FURY_STRIKES ; Fury Swipes → similar move
 	learnset 23, BITE
-	learnset 28, SWEET_KISS ; Helping Hand → event move
+	learnset 28, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Helping Hand → event move
 	learnset 35, TOXIC_SPIKES
 	learnset 38, HEALINGLIGHT ; Flatter → event move (Moonlight)
 	learnset 43, CRUNCH
@@ -733,7 +733,7 @@ endc
 	learnset 13, POISON_STING
 	learnset 19, FURY_STRIKES ; Fury Attack → similar move
 	learnset 21, HEADBUTT
-	learnset 25, SWEET_KISS ; Helping Hand → event move
+	learnset 25, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Helping Hand → event move
 	learnset 31, TOXIC_SPIKES
 	learnset 33, HEALINGLIGHT ; Flatter → event move (Morning Sun)
 	learnset 37, POISON_JAB
@@ -750,7 +750,7 @@ endc
 	learnset 13, POISON_STING
 	learnset 20, FURY_STRIKES ; Fury Attack → similar move
 	learnset 23, HEADBUTT
-	learnset 28, SWEET_KISS ; Helping Hand → event move
+	learnset 28, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Helping Hand → event move
 	learnset 35, TOXIC_SPIKES
 	learnset 38, HEALINGLIGHT ; Flatter → event move (Morning Sun)
 	learnset 43, POISON_JAB
@@ -778,7 +778,7 @@ endc
 	learnset 7, SING_HYPNOSIS
 	learnset 10, DOUBLE_SLAP
 	learnset 13, DEFENSE_CURL
-	learnset 16, SWEET_KISS ; Follow Me → new move
+	learnset 16, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Follow Me → new move
 	learnset 19, DIZZY_PUNCH ; Bestow → Crystal unique move
 	learnset 22, TRI_ATTACK ; Wake-Up Slap → RBY TM move
 	learnset 25, MINIMIZE
@@ -810,7 +810,7 @@ endc
 	learnset 7, ASTONISH ; Roar → new move
 	learnset 9, CHARM ; Baby-Doll Eyes → similar move
 	learnset 10, QUICK_ATTACK
-	learnset 12, CONFUSE_RAY
+	learnset 12, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 15, FIRE_SPIN
 	learnset 18, NIGHT_SHADE ; Payback → new move
 	learnset 20, WILL_O_WISP
@@ -835,7 +835,7 @@ endc
 	learnset 7, ROAR
 	learnset 9, CHARM ; Baby-Doll Eyes → similar move
 	learnset 10, ICE_SHARD
-	learnset 12, CONFUSE_RAY
+	learnset 12, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 15, DISARM_VOICE ; Icy Wind → new move
 	learnset 18, NIGHT_SHADE ; Payback → new move
 	learnset 20, HAIL ; Mist → TM move
@@ -858,7 +858,7 @@ endc
 	learnset 1, FLAMETHROWER
 	learnset 1, SING_HYPNOSIS
 	learnset 1, QUICK_ATTACK
-	learnset 1, CONFUSE_RAY
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, SAFEGUARD
 	learnset 25, FIRE_SPIN
 	learnset 35, WILL_O_WISP
@@ -871,7 +871,7 @@ endc
 	learnset 1, SING_HYPNOSIS
 	learnset 1, ICE_BEAM
 	learnset 1, ICE_SHARD
-	learnset 1, CONFUSE_RAY
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, SAFEGUARD
 	learnset 17, ICE_SHARD
 	learnset 32, AURORA_BEAM
@@ -882,7 +882,7 @@ endc
 	evo_data EVOLVE_ITEM, MOON_STONE, WIGGLYTUFF
 	learnset 1, TACKLE_SCRATCH	
 	learnset 1, SING_HYPNOSIS
-	learnset 1, SWEET_KISS ; Igglybuff move
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Igglybuff move
 	learnset 5, DEFENSE_CURL
 	learnset 9, DIZZY_PUNCH ; Play Nice → Crystal unique move
 	learnset 11, DISARM_VOICE
@@ -915,10 +915,9 @@ endc
 	evo_data EVOLVE_LEVEL, 22, GOLBAT
 	learnset 1, ABSORB
 	learnset 1, GUST
-	learnset 5, SUPERSONIC
+	learnset 5, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 7, ASTONISH
 	learnset 11, BITE
-	learnset 13, CONFUSE_RAY ; Wing Attack → egg move
 	learnset 15, POISON_STING
 	learnset 17, WING_ATTACK
 	learnset 19, SING_HYPNOSIS ; Air Cutter → Wing Attack
@@ -941,10 +940,9 @@ endc
 	learnset 1, CRUNCH ; LGPE move
 	learnset 1, ABSORB
 	learnset 1, GUST
-	learnset 5, SUPERSONIC
+	learnset 5, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 7, ASTONISH
 	learnset 11, BITE
-	learnset 13, CONFUSE_RAY ; Wing Attack → egg move
 	learnset 15, POISON_STING
 	learnset 17, WING_ATTACK
 	learnset 19, SING_HYPNOSIS ; Air Cutter → Wing Attack
@@ -1067,7 +1065,7 @@ endc
 	learnset 1, ABSORB
 	learnset 1, DISABLE
 	learnset 1, FORESIGHT
-	learnset 5, SUPERSONIC
+	learnset 5, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 10, CONFUSION
 	learnset 13, POISONPOWDER
 	learnset 17, PSYBEAM
@@ -1086,7 +1084,7 @@ endc
 	learnset 1, ABSORB
 	learnset 1, DISABLE
 	learnset 1, FORESIGHT
-	learnset 5, SUPERSONIC
+	learnset 5, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 11, CONFUSION
 	learnset 13, POISONPOWDER
 	learnset 17, PSYBEAM
@@ -1452,7 +1450,7 @@ endc
 
 	evos_attacks Poliwag
 	evo_data EVOLVE_LEVEL, 25, POLIWHIRL
-	learnset 1, SWEET_KISS ; event move
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; event move
 	learnset 1, WATER_GUN ; Water Sport → Water Gun
 	learnset 5, SING_HYPNOSIS ; Water Gun → Hypnosis
 	learnset 8, DOUBLE_SLAP ; Hypnosis → Double Slap
@@ -1470,7 +1468,7 @@ endc
 	evos_attacks Poliwhirl
 	evo_data EVOLVE_TRADE, KINGS_ROCK, POLITOED
 	evo_data EVOLVE_ITEM, WATER_STONE, POLIWRATH
-	learnset 1, SWEET_KISS ; event move
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; event move
 	learnset 1, WATER_GUN ; Water Sport → Water Gun
 	learnset 5, SING_HYPNOSIS ; Water Gun → Hypnosis
 	learnset 8, DOUBLE_SLAP ; Hypnosis → Double Slap
@@ -1520,7 +1518,7 @@ endc
 	learnset 36, BATON_PASS ; Ally Switch → new move
 	learnset 38, PSYCHIC_M
 	learnset 41, CALM_MIND
-	learnset 43, CONFUSE_RAY ; Role Play → new move
+	learnset 43, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Role Play → new move
 	learnset 46, FUTURE_SIGHT
 
 	evos_attacks Alakazam
@@ -1540,7 +1538,7 @@ endc
 	learnset 36, BATON_PASS ; Ally Switch → new move
 	learnset 38, PSYCHIC_M
 	learnset 41, CALM_MIND
-	learnset 43, CONFUSE_RAY ; Role Play → new move
+	learnset 43, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Role Play → new move
 	learnset 46, FUTURE_SIGHT
 	learnset 52, AURA_SPHERE
 
@@ -1626,7 +1624,7 @@ endc
 	learnset 19, RAZOR_LEAF
 	learnset 23, ACID
 	learnset 27, MEGA_DRAIN
-	learnset 29, SWEET_KISS ; Sweet Scent → event move
+	learnset 29, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Scent → event move
 	learnset 35, HEALINGLIGHT ; Gastro Acid → new move
 	learnset 39, POWER_WHIP
 	learnset 41, POISON_JAB
@@ -1645,7 +1643,7 @@ endc
 	learnset 19, RAZOR_LEAF
 	learnset 24, ACID
 	learnset 28, MEGA_DRAIN
-	learnset 30, SWEET_KISS ; Sweet Scent → event move
+	learnset 30, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Scent → event move
 	learnset 34, HEALINGLIGHT ; Gastro Acid → new move
 	learnset 40, POWER_WHIP
 	learnset 44, POISON_JAB
@@ -1668,13 +1666,12 @@ endc
 	evos_attacks Tentacool
 	evo_data EVOLVE_LEVEL, 30, TENTACRUEL
 	learnset 1, POISON_STING
-	learnset 4, SUPERSONIC
+	learnset 4, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 7, WATER_GUN ; Constrict → new move
 	learnset 10, ACID
 	learnset 13, TOXIC_SPIKES
 	learnset 16, WATER_PULSE
 	learnset 19, WRAP
-	learnset 22, CONFUSE_RAY ; Acid Spray → event move
 	learnset 25, BUBBLE_BEAM
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 31, POISON_JAB
@@ -1687,13 +1684,12 @@ endc
 	evos_attacks Tentacruel
 	learnset 1, POWER_WHIP ; evolution move
 	learnset 1, POISON_STING
-	learnset 4, SUPERSONIC
+	learnset 4, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 7, WATER_GUN ; Constrict → new move
 	learnset 10, ACID
 	learnset 13, TOXIC_SPIKES
 	learnset 16, WATER_PULSE
 	learnset 19, WRAP
-	learnset 22, CONFUSE_RAY ; Acid Spray → event move
 	learnset 25, BUBBLE_BEAM
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 32, POISON_JAB
@@ -1992,7 +1988,7 @@ endc
 
 	evos_attacks Magnemite
 	evo_data EVOLVE_LEVEL, 30, MAGNETON
-	learnset 1, SUPERSONIC
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, TACKLE_SCRATCH
 	learnset 5, THUNDERSHOCK
 	learnset 7, THUNDER_WAVE
@@ -2017,7 +2013,7 @@ endc
 	evo_data EVOLVE_LOCATION, MAGNET_TUNNEL, MAGNEZONE
 	evo_data EVOLVE_LOCATION, DIM_CAVE, MAGNEZONE
 	learnset 1, TRI_ATTACK ; evolution move
-	learnset 1, SUPERSONIC
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, TACKLE_SCRATCH
 	learnset 5, THUNDERSHOCK
 	learnset 7, THUNDER_WAVE
@@ -2246,7 +2242,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, BUBBLE_BEAM
 	learnset 4, DEFENSE_CURL ; Withdraw → similar move
-	learnset 8, SUPERSONIC
+	learnset 8, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 13, ICICLE_SPEAR
 	learnset 16, PROTECT
 	learnset 20, LEER
@@ -2268,7 +2264,7 @@ endc
 	learnset 1, FURY_STRIKES ; Spike Cannon → similar move
 	learnset 1, TRI_ATTACK ; RBY TM move
 	learnset 1, DEFENSE_CURL ; Withdraw → similar move
-	learnset 1, SUPERSONIC
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, PROTECT
 	learnset 1, AURORA_BEAM
 	learnset 1, SPIKES ; evolution move
@@ -2286,7 +2282,7 @@ endc
 	learnset 8, MEAN_LOOK
 	learnset 12, CURSE
 	learnset 15, NIGHT_SHADE
-	learnset 19, CONFUSE_RAY
+	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 22, SUCKER_PUNCH
 	learnset 26, PAIN_SPLIT ; Payback → HGSS tutor move
 	learnset 29, SHADOW_BALL
@@ -2306,7 +2302,7 @@ endc
 	learnset 8, MEAN_LOOK
 	learnset 12, CURSE
 	learnset 15, NIGHT_SHADE
-	learnset 19, CONFUSE_RAY
+	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 22, SUCKER_PUNCH
 	learnset 28, PAIN_SPLIT ; Payback → HGSS tutor move
 	learnset 33, SHADOW_BALL
@@ -2325,7 +2321,7 @@ endc
 	learnset 8, MEAN_LOOK
 	learnset 12, CURSE
 	learnset 15, NIGHT_SHADE
-	learnset 19, CONFUSE_RAY
+	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 22, SUCKER_PUNCH
 	learnset 28, PAIN_SPLIT ; Payback → HGSS tutor move
 	learnset 33, SHADOW_BALL
@@ -2694,7 +2690,7 @@ endc
 	evos_attacks Lickitung
 	evo_data EVOLVE_MOVE, ROLLOUT, LICKILICKY
 	learnset 1, LICK
-	learnset 5, SUPERSONIC
+	learnset 5, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 9, DEFENSE_CURL
 	learnset 13, KNOCK_OFF
 	learnset 17, WRAP
@@ -2810,7 +2806,7 @@ endc
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, GROWL
 	learnset 5, LEER ; Tail Whip → similar move
-	learnset 9, SWEET_KISS ; Refresh → Happiny move
+	learnset 9, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Refresh → Happiny move
 	learnset 12, DOUBLE_SLAP
 	learnset 16, FRESH_SNACK ; Soft-Boiled → similar move
 	learnset 20, METRO_TRANSFORM ; Bestow → egg move
@@ -2909,7 +2905,7 @@ endc
 	learnset 1, PECK
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 1, WATER_GUN ; Water Sport → RBY TM move
-	learnset 5, SUPERSONIC
+	learnset 5, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 8, HEADBUTT
 	learnset 13, REVERSAL ; Flail → similar move
 	learnset 16, WATER_PULSE
@@ -2928,7 +2924,7 @@ endc
 	learnset 1, PECK
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 1, WATER_GUN ; Water Sport → RBY TM move
-	learnset 5, SUPERSONIC
+	learnset 5, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 8, HEADBUTT
 	learnset 13, REVERSAL ; Flail → similar move
 	learnset 16, WATER_PULSE
@@ -2960,7 +2956,7 @@ endc
 	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, REFLECT ; Reflect Type → new move
 	learnset 37, POWER_GEM
-	learnset 40, CONFUSE_RAY
+	learnset 40, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 42, PSYCHIC_M
 	learnset 46, LIGHT_SCREEN
 	learnset 49, HYDRO_PUMP ; Cosmic Power → Hydro Pump
@@ -2975,7 +2971,7 @@ endc
 	learnset 19, PSYBEAM
 	learnset 26, EXTRASENSORY
 	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
-	learnset 36, CONFUSE_RAY
+	learnset 36, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 46, PSYCHIC_M
 	learnset 56, AURA_SPHERE
 	learnset 60, TRI_ATTACK ; RBY TM move
@@ -2993,7 +2989,7 @@ endc
 	learnset 22, REFLECT
 	learnset 25, PSYBEAM
 	learnset 29, SUBSTITUTE
-	learnset 32, CONFUSE_RAY ; Recycle → egg move
+	learnset 32, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Recycle → egg move
 	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 36, TRICK
 	learnset 39, PSYCHIC_M
@@ -3026,7 +3022,7 @@ endc
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, LICK
 	learnset 1, CONFUSION ; Smoochum move
-	learnset 1, SWEET_KISS ; Smoochum move
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Smoochum move
 	learnset 5, SING_HYPNOSIS ; Lovely Kiss → Smoochum move
 	learnset 8, SCREECH ; Lovely Kiss → LGPE move
 	learnset 11, ICY_WIND ; Powder Snow → TM move
@@ -3073,7 +3069,7 @@ endc
 	learnset 15, FIRE_SPIN
 	learnset 19, LOW_KICK ; Clear Smog → HGSS tutor move
 	learnset 22, FLAME_CHARGE ; Flame Burst → TM move
-	learnset 26, CONFUSE_RAY
+	learnset 26, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 29, FIRE_PUNCH
 	learnset 36, SUNNY_DAY ; Lava Plume → Sunny Day
 	learnset 42, FOCUS_BLAST ; Sunny Day → TM move
@@ -3205,7 +3201,7 @@ endc
 	learnset 1, GROWL
 	learnset 1, WATER_GUN
 	learnset 4, BITE ; Mist → event move
-	learnset 7, CONFUSE_RAY
+	learnset 7, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 10, ICE_SHARD
 	learnset 14, WATER_PULSE
 	learnset 18, BODY_SLAM
@@ -3411,7 +3407,7 @@ endc
 	learnset 1, DRAGON_RAGE ; RBY TM move
 	learnset 1, DRAGONBREATH ; GSC TM move
 	learnset 1, WING_ATTACK
-	learnset 1, SUPERSONIC
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, BITE
 	learnset 1, SCARY_FACE
 	learnset 9, ROAR
@@ -3656,7 +3652,7 @@ endc
 	evos_attacks Chikorita
 	evo_data EVOLVE_LEVEL, 16, BAYLEEF
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, FIRE_PUNCH ; TEMP TEST (was Growl)
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; TEMP TEST (was Growl) - shows as Confuse Ray
 	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR ; TEMP TEST
 	learnset 1, METRO_TRANSFORM ; TEMP TEST
 	learnset 6, RAZOR_LEAF
@@ -3724,7 +3720,7 @@ endc
 
 	evos_attacks Cyndaquil
 	evo_data EVOLVE_LEVEL, 14, QUILAVA
-	learnset 1, DEFENSE_CURL ; TEMP TEST (was Tackle)
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; TEMP TEST (was Tackle) - plain Supersonic
 	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR ; TEMP TEST (was Leer)
 	learnset 1, METRO_TRANSFORM ; TEMP TEST
 	learnset 1, SING_HYPNOSIS ; TEMP TEST (shows as Hypnosis)
@@ -3806,7 +3802,7 @@ endc
 
 	evos_attacks Totodile
 	evo_data EVOLVE_LEVEL, 18, CROCONAW
-	learnset 1, ICE_PUNCH ; TEMP TEST (was Tackle; shows as Ice Fang)
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; TEMP TEST (was Tackle) - shows as Sweet Kiss
 	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR ; TEMP TEST (was Leer)
 	learnset 1, METRO_TRANSFORM ; TEMP TEST
 	learnset 1, SING_HYPNOSIS ; TEMP TEST
@@ -3962,7 +3958,7 @@ endc
 	evo_data EVOLVE_LEVEL, 18, LEDIAN
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, BUG_BITE
-	learnset 5, SUPERSONIC
+	learnset 5, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 8, SWIFT
 	learnset 12, LIGHT_SCREEN
 	learnset 12, REFLECT
@@ -3980,7 +3976,7 @@ endc
 	learnset 1, SWORDS_DANCE ; evolution move
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, BUG_BITE
-	learnset 5, SUPERSONIC
+	learnset 5, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 8, SWIFT
 	learnset 12, LIGHT_SCREEN
 	learnset 12, REFLECT
@@ -4051,10 +4047,9 @@ endc
 	learnset 1, CRUNCH ; LGPE move
 	learnset 1, ABSORB
 	learnset 1, GUST
-	learnset 5, SUPERSONIC
+	learnset 5, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 7, ASTONISH
 	learnset 11, BITE
-	learnset 13, CONFUSE_RAY ; Wing Attack → egg move
 	learnset 15, POISON_STING
 	learnset 17, WING_ATTACK
 	learnset 19, SING_HYPNOSIS ; Air Cutter → Wing Attack
@@ -4075,11 +4070,10 @@ endc
 	evos_attacks Chinchou
 	evo_data EVOLVE_LEVEL, 27, LANTURN
 	learnset 1, WATER_GUN ; Bubble → Water Gun
-	learnset 1, SUPERSONIC
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 6, THUNDER_WAVE
 	learnset 9, THUNDERSHOCK ; Electro Ball → new move
 	learnset 12, BUBBLE_BEAM ; Water Gun → Bubble Beam
-	learnset 17, CONFUSE_RAY
 	learnset 20, WATER_PULSE ; Bubble Beam → TM move
 	learnset 23, SPARK
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
@@ -4094,11 +4088,10 @@ endc
 
 	evos_attacks Lanturn
 	learnset 1, WATER_GUN ; Bubble → Water Gun
-	learnset 1, SUPERSONIC
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 6, THUNDER_WAVE
 	learnset 9, THUNDERSHOCK ; Electro Ball → new move
 	learnset 12, BUBBLE_BEAM ; Water Gun → Bubble Beam
-	learnset 17, CONFUSE_RAY
 	learnset 20, WATER_PULSE ; Bubble Beam → TM move
 	learnset 23, SPARK
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
@@ -4116,7 +4109,7 @@ endc
 	learnset 1, THUNDERSHOCK
 	learnset 1, CHARM
 	learnset 5, LEER ; Tail Whip → similar move
-	learnset 10, SWEET_KISS
+	learnset 10, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 13, NASTY_PLOT
 	learnset 18, THUNDER_WAVE
 	learnset 23, SCARY_FACE ; event move
@@ -4129,7 +4122,7 @@ endc
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, METRO_TRANSFORM ; Copycat → egg move
 	learnset 4, SING_HYPNOSIS
-	learnset 8, SWEET_KISS
+	learnset 8, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 12, DISARM_VOICE
 	learnset 16, ENCORE
 	learnset 20, CHARM
@@ -4140,7 +4133,7 @@ endc
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, DEFENSE_CURL ; Copycat → Defense Curl
 	learnset 4, ROLLOUT ; Defense Curl → tutor move
-	learnset 8, SWEET_KISS
+	learnset 8, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 12, DISARM_VOICE
 	learnset 16, DISABLE
 	learnset 20, CHARM
@@ -4150,7 +4143,7 @@ endc
 	learnset 1, GROWL
 	learnset 1, CHARM
 	learnset 5, METRO_TRANSFORM
-	learnset 9, SWEET_KISS
+	learnset 9, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 13, SING_HYPNOSIS ; Yawn → similar move
 	learnset 17, ENCORE
 	learnset 21, DIZZY_PUNCH ; Follow Me → new move
@@ -4171,7 +4164,7 @@ endc
 	learnset 1, CHARM
 	learnset 1, DISARM_VOICE ; evolution move
 	learnset 5, METRO_TRANSFORM
-	learnset 9, SWEET_KISS
+	learnset 9, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 13, SING_HYPNOSIS ; Yawn → similar move
 	learnset 17, ENCORE
 	learnset 21, DIZZY_PUNCH ; Follow Me → new move
@@ -4197,7 +4190,7 @@ endc
 	learnset 17, SING_HYPNOSIS ; Stored Power → new move
 	learnset 18, WHIRLPOOL
 	learnset 20, PAIN_SPLIT ; Ominous Wind → HGSS tutor move
-	learnset 23, CONFUSE_RAY
+	learnset 23, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 28, RECOVER ; Wish → similar move
 	learnset 33, PSYCHIC_M
 	learnset 36, ROOST ; Miracle Eye → egg move
@@ -4219,7 +4212,7 @@ endc
 	learnset 17, SING_HYPNOSIS ; Stored Power → new move
 	learnset 18, WHIRLPOOL
 	learnset 20, PAIN_SPLIT ; Ominous Wind → HGSS tutor move
-	learnset 23, CONFUSE_RAY
+	learnset 23, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 29, RECOVER ; Wish → similar move
 	learnset 35, PSYCHIC_M
 	learnset 39, ROOST ; Miracle Eye → egg move
@@ -4240,7 +4233,7 @@ endc
 	learnset 15, SPARK ; Charge → new move
 	learnset 18, HEAL_BELL ; Take Down → HGSS tutor move
 	learnset 22, TAKE_DOWN ; Electro Ball → Take Down
-	learnset 25, CONFUSE_RAY
+	learnset 25, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 29, POWER_GEM
 	learnset 32, THUNDERBOLT ; Discharge → TM move
 	learnset 36, SAFEGUARD ; Cotton Guard → egg move
@@ -4263,7 +4256,7 @@ endc
 	learnset 16, SPARK ; Charge → new move
 	learnset 20, HEAL_BELL ; Take Down → HGSS tutor move
 	learnset 25, TAKE_DOWN ; Electro Ball → Take Down
-	learnset 29, CONFUSE_RAY
+	learnset 29, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 34, POWER_GEM
 	learnset 38, THUNDERBOLT ; Discharge → TM move
 	learnset 40, SIGNAL_BEAM ; SIGNAL BEAM
@@ -4284,7 +4277,7 @@ endc
 	learnset 16, SPARK ; Charge → new move
 	learnset 20, HEAL_BELL ; Take Down → HGSS tutor move
 	learnset 25, TAKE_DOWN ; Electro Ball → Take Down
-	learnset 29, CONFUSE_RAY
+	learnset 29, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 35, POWER_GEM
 	learnset 40, THUNDERBOLT ; Discharge → TM move
 	learnset 43, SIGNAL_BEAM ; SIGNAL BEAM
@@ -4508,7 +4501,7 @@ endc
 	learnset 17, PROTECT ; Detect → similar move
 	learnset 18, WHIRLPOOL
 	learnset 22, DRAGON_RAGE ; Supersonic → new move
-	learnset 27, SUPERSONIC ; Uproar → Supersonic
+	learnset 27, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Uproar → Supersonic
 	learnset 30, PURSUIT
 if DEF(FAITHFUL)
 	learnset 33, ANCIENTPOWER
@@ -4598,7 +4591,7 @@ endc
 	learnset 9, DOUBLE_KICK ; Baby-Doll Eyes → LGPE move
 	learnset 11, BITE
 	learnset 13, QUICK_ATTACK
-	learnset 17, CONFUSE_RAY
+	learnset 17, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 20, FEINT_ATTACK
 	learnset 25, TOXIC ; Assurance → TM move
 	learnset 29, SCREECH
@@ -4677,7 +4670,7 @@ endc
 	learnset 1, DISARM_VOICE ; new move
 	learnset 5, CONFUSION ; Spite → new move
 	learnset 10, ASTONISH
-	learnset 14, CONFUSE_RAY
+	learnset 14, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 19, MEAN_LOOK
 	learnset 23, HEX
 	learnset 28, PSYBEAM
@@ -5163,7 +5156,7 @@ endc
 	learnset 13, SAFEGUARD ; Refresh → egg move
 	learnset 17, ANCIENTPOWER
 	learnset 20, ICICLE_SPEAR ; Spike Cannon → egg move
-	learnset 23, CONFUSE_RAY ; Lucky Chant → egg move
+	learnset 23, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Lucky Chant → egg move
 	learnset 27, ENDURE ; Brine → Endure
 	learnset 29, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense → similar move
 	learnset 31, ROCK_BLAST
@@ -5265,9 +5258,8 @@ endc
 	learnset 1, GUST ; event move
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, WATER_GUN ; Bubble → similar move
-	learnset 3, SUPERSONIC
+	learnset 3, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 7, BUBBLE_BEAM
-	learnset 11, CONFUSE_RAY
 	learnset 14, WING_ATTACK
 	learnset 16, HEADBUTT
 	learnset 19, WATER_PULSE
@@ -5423,7 +5415,7 @@ endc
 	learnset 13, STOMP
 	learnset 16, MUD_SLAP ; Sand-Attack → similar move
 	learnset 21, HEADBUTT ; Take Down → tutor move
-	learnset 23, CONFUSE_RAY
+	learnset 23, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 27, CALM_MIND
 	learnset 33, TAKE_DOWN ; Role Play → Take Down
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
@@ -5494,7 +5486,7 @@ evos_attacks Smeargle
 	learnset 24, MEAN_LOOK ; Fake Tears → Mean Look
 	learnset 28, ICE_PUNCH
 	learnset 32, PSYCHIC_M
-	learnset 36, SWEET_KISS
+	learnset 36, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 40, NASTY_PLOT ; Mean Look → egg move
 	learnset 44, PERISH_SONG
 	learnset 48, BLIZZARD
@@ -5526,7 +5518,7 @@ evos_attacks Smeargle
 	learnset 15, FIRE_SPIN
 	learnset 19, LOW_KICK ; Clear Smog → HGSS tutor move
 	learnset 22, FLAME_CHARGE ; Flame Burst → TM move
-	learnset 26, CONFUSE_RAY
+	learnset 26, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 29, FIRE_PUNCH
 	learnset 33, SUNNY_DAY ; Lava Plume → Sunny Day
 	learnset 36, FOCUS_BLAST ; Sunny Day → TM move
@@ -5555,7 +5547,7 @@ evos_attacks Smeargle
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, GROWL
 	learnset 5, LEER ; Tail Whip → similar move
-	learnset 9, SWEET_KISS ; Refresh → Happiny move
+	learnset 9, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Refresh → Happiny move
 	learnset 12, DOUBLE_SLAP
 	learnset 16, FRESH_SNACK ; Soft-Boiled → similar move
 	learnset 20, METRO_TRANSFORM ; Bestow → egg move
@@ -5793,7 +5785,7 @@ evos_attacks Smeargle
 	learnset 1, ASTONISH
 	learnset 5, CONFUSION ; Spite → new move
 	learnset 10, ASTONISH
-	learnset 14, CONFUSE_RAY
+	learnset 14, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 19, MEAN_LOOK
 	learnset 23, HEX
 	learnset 28, PSYBEAM
@@ -5852,7 +5844,7 @@ evos_attacks Smeargle
 	learnset 22, REFLECT
 	learnset 25, PSYBEAM
 	learnset 29, SUBSTITUTE
-	learnset 32, CONFUSE_RAY ; Recycle → egg move
+	learnset 32, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Recycle → egg move
 	learnset 36, TRICK
 	learnset 39, PSYCHIC_M
 	learnset 43, FUTURE_SIGHT ; Role Play → egg move
@@ -5865,14 +5857,14 @@ evos_attacks Smeargle
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, METRO_TRANSFORM ; Copycat → egg move
 	learnset 4, DEFENSE_CURL
-	learnset 8, SWEET_KISS
+	learnset 8, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 12, DISARM_VOICE
 	learnset 16, ROLLOUT ; Covet → tutor move
 	learnset 20, CHARM
 
 	evos_attacks Munchlax
 	evo_data EVOLVE_HAPPINESS, TR_ANYTIME, SNORLAX
-	learnset 1, SWEET_KISS ; Recycle → event move
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Recycle → event move
 	learnset 1, METRO_TRANSFORM
 	learnset 1, TACKLE_SCRATCH
 	learnset 4, DEFENSE_CURL
@@ -5895,9 +5887,8 @@ evos_attacks Smeargle
 	learnset 1, GUST ; event move
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, WATER_GUN ; Bubble → similar move
-	learnset 3, SUPERSONIC
+	learnset 3, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 7, BUBBLE_BEAM
-	learnset 11, CONFUSE_RAY
 	learnset 14, WING_ATTACK
 	learnset 16, HEADBUTT
 	learnset 19, WATER_PULSE
@@ -5931,7 +5922,7 @@ evos_attacks Smeargle
 	learnset 1, TRI_ATTACK ; evolution move
 	learnset 1, MIRROR_COAT
 	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR
-	learnset 1, SUPERSONIC
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, TACKLE_SCRATCH
 	learnset 5, THUNDERSHOCK
 	learnset 7, THUNDER_WAVE
@@ -5953,7 +5944,7 @@ evos_attacks Smeargle
 
 	evos_attacks Lickilicky
 	learnset 1, LICK
-	learnset 5, SUPERSONIC
+	learnset 5, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 9, DEFENSE_CURL
 	learnset 13, KNOCK_OFF
 	learnset 17, WRAP
@@ -6043,7 +6034,7 @@ evos_attacks Smeargle
 	learnset 15, FIRE_SPIN
 	learnset 19, LOW_KICK ; Clear Smog → HGSS tutor move
 	learnset 22, FLAME_CHARGE ; Flame Burst → TM move
-	learnset 26, CONFUSE_RAY
+	learnset 26, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 29, FIRE_PUNCH
 	learnset 36, SUNNY_DAY ; Lava Plume → Sunny Day
 	learnset 42, FOCUS_BLAST ; Sunny Day → TM move
@@ -6071,7 +6062,7 @@ evos_attacks Smeargle
 	learnset 14, GUST
 	learnset 17, PROTECT ; Detect → similar move
 	learnset 22, DRAGON_RAGE ; Supersonic → new move
-	learnset 27, SUPERSONIC ; Uproar → Supersonic
+	learnset 27, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Uproar → Supersonic
 	learnset 30, PURSUIT
 if DEF(FAITHFUL)
 	learnset 33, ANCIENTPOWER
@@ -6274,7 +6265,7 @@ endc
 	learnset 40, SUCKER_PUNCH
 	learnset 44, ICE_BEAM ; Freeze-Dry → TR move
 	learnset 48, PSYCHIC_M
-	learnset 52, CONFUSE_RAY ; Teeter Dance → egg move
+	learnset 52, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Teeter Dance → egg move
 
 	evos_attacks Wyrdeer
 	learnset 1, EXTRASENSORY ; evolution move
@@ -6285,7 +6276,7 @@ endc
 	learnset 13, STOMP
 	learnset 16, MUD_SLAP ; Sand-Attack → similar move
 	learnset 21, HEADBUTT ; Take Down → tutor move
-	learnset 23, CONFUSE_RAY
+	learnset 23, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 27, CALM_MIND
 	learnset 33, TAKE_DOWN ; Role Play → Take Down
 	learnset 38, ZEN_HEADBUTT
@@ -6698,7 +6689,7 @@ endc
 	learnset 50, BUG_BUZZ ; Silver Wind → Bug Buzz
 	learnset 55, FLAMETHROWER ; Heat Wave → Flamethrower
 	learnset 59, NASTY_PLOT ; Quiver Dance → Nasty Plot
-	learnset 68, CONFUSE_RAY ; Rage Powder → Confuse Ray
+	learnset 68, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Rage Powder → Confuse Ray
 	learnset 75, FIRE_BLAST ; Fiery Dance → Fire Blast
 
 	evos_attacks Arctibax
@@ -6995,14 +6986,14 @@ endc
 	learnset 58, FLARE_BLITZ
 
 	evos_attacks Spiritomb
-	learnset 1, CONFUSE_RAY
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, NIGHT_SHADE
 	learnset 5, ASTONISH
 	learnset 10, CURSE
 	learnset 15, FEINT_ATTACK
 	learnset 20, NASTY_PLOT
 	learnset 25, HEX
-	learnset 30, CONFUSE_RAY
+	learnset 30, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 35, SUCKER_PUNCH
 	learnset 40, CURSE
 	learnset 45, SHADOW_BALL
@@ -7281,7 +7272,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, TOXIC
 	learnset 5, EMBER
-	learnset 8, SWEET_KISS
+	learnset 8, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 13, DRAGON_RAGE
 	learnset 16, POISON_STING
 	learnset 21, DOUBLE_SLAP
@@ -7297,7 +7288,7 @@ endc
 	learnset 1, SWAGGER
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, TOXIC
-	learnset 1, SWEET_KISS
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 13, DRAGON_RAGE
 	learnset 16, POISON_STING
 	learnset 21, DOUBLE_SLAP

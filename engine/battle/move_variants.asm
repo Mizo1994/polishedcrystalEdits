@@ -1,0 +1,361 @@
+; Pokemon-specific variants of shared move slots (names, types, accuracy,
+; animations, sound-move status). Lives in its own bank to keep "Effect
+; Commands" small; the lists are read here via CheckSpeciesInList.
+
+INCLUDE "data/pokemon/fury_attack_users.asm"
+INCLUDE "data/pokemon/elem_fang_users.asm"
+INCLUDE "data/pokemon/scratch_users.asm"
+INCLUDE "data/pokemon/metronome_forms.asm"
+INCLUDE "data/pokemon/barrier_forms.asm"
+INCLUDE "data/pokemon/sing_forms.asm"
+INCLUDE "data/pokemon/confuse_forms.asm"
+INCLUDE "data/pokemon/withdraw_harden_users.asm"
+
+MilkDrinkUsers:
+	dp MILTANK
+	db 0
+
+CheckSpeciesInList::
+; input: hl = species list, c = species, b = form
+; output: carry if found (see GetSpeciesAndFormIndexFromHL)
+	jmp GetSpeciesAndFormIndexFromHL
+
+AdjustBattleMoveType:
+; Some moves have a different type and accuracy depending on the Pokemon using
+; them (see MoveStatVariants). Update the move struct being built.
+; input: [wNamedObjectIndex] = move, c = species, b = form
+	ld a, [wNamedObjectIndex]
+	call GetMoveVariantStats
+	ret nc
+	push de
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVarAddr
+	pop de
+	ld [hl], d
+	ld a, e
+	and a
+	ret z
+	push af
+	ld a, BATTLE_VARS_MOVE_ACCURACY
+	call GetBattleVarAddr
+	pop af
+	ld [hl], a
+	ret
+
+MoveStatVariants:
+; move, Pokemon that use the variant, type, accuracy (0 = same as the move)
+	db SING_HYPNOSIS
+	dw HypnosisUsers
+	db PSYCHIC, 0
+	db BARRIER_IRON_DEFENSE_ACID_ARMOR
+	dw IronDefenseUsers
+	db STEEL, 0
+	db BARRIER_IRON_DEFENSE_ACID_ARMOR
+	dw AcidArmorUsers
+	db POISON, 0
+	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	dw ConfuseRayUsers
+	db GHOST, 100
+	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	dw SweetKissUsers
+	db FAIRY, 85
+	db 0
+
+GetMoveVariantStats::
+; input: a = move, c = species, b = form
+; output: carry if this Pokemon uses a variant of the move, with d = type and
+; e = accuracy (0 = the move's own accuracy). Preserves bc and hl.
+	push hl
+	push bc
+	ld d, a
+	ld hl, MoveStatVariants
+.next
+	ld a, [hl]
+	and a
+	jr z, .none
+	cp d
+	jr z, .try
+.skip
+	ld a, MOVE_STAT_VARIANT_SIZE
+	add l
+	ld l, a
+	jr nc, .next
+	inc h
+	jr .next
+
+.try
+	push hl
+	inc hl
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	call GetSpeciesAndFormIndexFromHL ; clobbers bc
+	pop hl
+	pop bc
+	push bc
+	jr nc, .skip
+	inc hl
+	inc hl
+	inc hl
+	ld d, [hl]
+	inc hl
+	ld e, [hl]
+	pop bc
+	pop hl
+	scf
+	ret
+
+.none
+	pop bc
+	pop hl
+	and a
+	ret
+
+CheckUserMoveIsSound::
+; Carry if the user's current move is a sound move. Sing and Supersonic are
+; sound moves unless the user uses them as Hypnosis, Confuse Ray or Sweet Kiss.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp SING_HYPNOSIS
+	jr z, .sing
+	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	jr nz, .check_list
+	call .GetUserSpecies
+	push bc
+	ld hl, ConfuseRayUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	jr c, .not_sound
+	ld hl, SweetKissUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr c, .not_sound
+	ld a, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	jr .check_list
+
+.sing
+	call .GetUserSpecies
+	ld hl, HypnosisUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr c, .not_sound
+	ld a, SING_HYPNOSIS
+.check_list
+	ld hl, SoundMoves
+	call IsInByteArray
+	jr .done
+
+.not_sound
+	and a
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+.GetUserSpecies:
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	ret
+
+GetTempMonMoveVariant:
+; Variant of [wCurMove] for the Pokemon in wTempMon (carry if any; d = type,
+; e = accuracy or 0). Preserves bc and hl.
+	push bc
+	ld a, [wTempMonSpecies]
+	ld c, a
+	ld a, [wTempMonForm]
+	ld b, a
+	ld a, [wCurMove]
+	call GetMoveVariantStats
+	pop bc
+	ret
+
+GetTempMonMoveType::
+; Type of [wCurMove] as shown for the Pokemon in wTempMon.
+; Preserves everything except a.
+	push hl
+	push de
+	push bc
+	call GetTempMonMoveVariant
+	ld a, d
+	jr c, .done
+	ld hl, Moves + MOVE_TYPE
+	call GetCurMoveProperty
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+GetTempMonMoveAccuracy::
+; Accuracy of [wCurMove] as shown for the Pokemon in wTempMon.
+; Preserves everything except a.
+	push hl
+	push de
+	push bc
+	call GetTempMonMoveVariant
+	ld a, e
+	jr c, .variant
+.base
+	ld hl, Moves + MOVE_ACC
+	call GetCurMoveProperty
+	jr .done
+.variant
+	and a
+	jr z, .base
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+AdjustMoveNameForSpecies::
+; Some moves are shown under a different name depending on the Pokemon using
+; them (see MoveNameVariants). This only changes the displayed name; the move
+; itself is unchanged.
+; input: [wNamedObjectIndex] = move, c = species, b = form,
+;        de = buffer holding the move name
+; output: name at de replaced if applicable
+; Preserves hl and de (callers keep a screen position / the name buffer in them).
+	push hl
+	push de
+	call .Adjust
+	pop de
+	pop hl
+	ret
+
+.Adjust:
+	push de
+	push bc
+	ld hl, MoveNameVariants
+.next
+	ld a, [hl]
+	and a
+	jr z, .done
+	ld a, [wNamedObjectIndex]
+	cp [hl]
+	jr z, .try
+.skip
+	ld de, MOVE_NAME_VARIANT_SIZE
+	add hl, de
+	jr .next
+
+.try
+	push hl
+	inc hl
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	call GetSpeciesAndFormIndexFromHL ; clobbers bc
+	pop hl
+	pop bc
+	push bc
+	jr nc, .skip
+	; found: hl = variant entry
+	inc hl
+	inc hl
+	inc hl
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	pop bc
+	pop de
+.copy
+	ld a, [hli]
+	ld [de], a
+	inc de
+	cp '@'
+	jr nz, .copy
+	ret
+
+.done
+	pop bc
+	pop de
+	ret
+
+MoveNameVariants:
+; move, Pokemon that use the variant, displayed name. First match wins.
+	db METRO_TRANSFORM
+	dw TransformUsers, .Transform
+	db SING_HYPNOSIS
+	dw HypnosisUsers, .Hypnosis
+	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	dw ConfuseRayUsers, .ConfuseRay
+	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	dw SweetKissUsers, .SweetKiss
+	db BARRIER_IRON_DEFENSE_ACID_ARMOR
+	dw IronDefenseUsers, .IronDefense
+	db BARRIER_IRON_DEFENSE_ACID_ARMOR
+	dw AcidArmorUsers, .AcidArmor
+	db TACKLE_SCRATCH
+	dw ScratchUsers, .Scratch
+	db FURY_STRIKES
+	dw FuryAttackUsers, .FuryAttack
+	db DEFENSE_CURL
+	dw WithdrawUsers, .Withdraw
+	db DEFENSE_CURL
+	dw HardenUsers, .Harden
+	db FIRE_PUNCH
+	dw ElemFangUsers, .FireFang
+	db ICE_PUNCH
+	dw ElemFangUsers, .IceFang
+	db THUNDERPUNCH
+	dw ElemFangUsers, .ThunderFang
+	db 0
+
+.Transform:   db "Transform@"
+.Hypnosis:    db "Hypnosis@"
+.ConfuseRay:  db "Confuse Ray@"
+.SweetKiss:   db "Sweet Kiss@"
+.IronDefense: db "Iron Defense@"
+.AcidArmor:   db "Acid Armor@"
+.Scratch:     db "Scratch@"
+.FuryAttack:  db "Fury Attack@"
+.Withdraw:    db "Withdraw@"
+.Harden:      db "Harden@"
+.FireFang:    db "Fire Fang@"
+.IceFang:     db "Ice Fang@"
+.ThunderFang: db "Thunder Fang@"
+
+GetMetronomeFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
+	ld a, [wListMovesSpecies]
+	ld c, a
+	ld a, [wListMovesForm]
+	ld b, a
+	push bc
+	ld hl, TransformUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ld a, 1
+	ret c
+	xor a
+	ret
+
+GetBarrierFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Barrier, 1 Iron Defense, 2 Acid Armor.
+	ld a, [wListMovesSpecies]
+	ld c, a
+	ld a, [wListMovesForm]
+	ld b, a
+	push bc
+	ld hl, IronDefenseUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ld a, 1
+	ret c
+	ld hl, AcidArmorUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 2
+	ret c
+	xor a
+	ret
+

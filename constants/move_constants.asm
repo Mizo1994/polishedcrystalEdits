@@ -53,7 +53,7 @@
 	const GROWL         ; $2d
 	const ROAR          ; $2e
 	const SING_HYPNOSIS          ; $2f
-	const SUPERSONIC    ; $30
+	const SUPERSONIC_CONFUSE_RAY_SWEET_KISS    ; $30
 	const UNUSED_MOVE_7 ; $31 (free slot; Acid Armor is now BARRIER_IRON_DEFENSE_ACID_ARMOR for some Pokemon)
 	const DISABLE       ; $32
 	const ACID          ; $33
@@ -114,7 +114,7 @@
 	const ROCK_BLAST    ; $6a
 	const MINIMIZE      ; $6b
 	const SMOKESCREEN   ; $6c
-	const CONFUSE_RAY   ; $6d
+	const UNUSED_MOVE_9 ; $6d (free slot; Confuse Ray is now SUPERSONIC_CONFUSE_RAY_SWEET_KISS for some Pokemon)
 	const AQUA_TAIL     ; $6e
 	const DEFENSE_CURL  ; $6f
 	const BARRIER_IRON_DEFENSE_ACID_ARMOR       ; $70
@@ -191,7 +191,7 @@
 	const MACH_PUNCH    ; $b7
 	const SCARY_FACE    ; $b8
 	const FEINT_ATTACK  ; $b9
-	const SWEET_KISS    ; $ba
+	const UNUSED_MOVE_10 ; $ba (free slot; Sweet Kiss is now SUPERSONIC_CONFUSE_RAY_SWEET_KISS for some Pokemon)
 	const BELLY_DRUM    ; $bb
 	const SLUDGE_BOMB   ; $bc
 	const MUD_SLAP      ; $bd
@@ -280,6 +280,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_IRON_DEFENSE       ; $108 (Barrier move ID)
 	const ANIM_ACID_ARMOR         ; $109 (Barrier move ID)
 	const ANIM_HYPNOSIS           ; $10a (Sing move ID)
+	const ANIM_CONFUSE_RAY        ; $10b (Supersonic move ID)
+	const ANIM_SWEET_KISS         ; $10c (Supersonic move ID)
 	const ANIM_TRANSFORM          ; $108 (Metronome move ID, Ditto)
 
 	const ANIM_SLP                ; $10a

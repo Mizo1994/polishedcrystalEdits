@@ -5604,8 +5604,7 @@ MoveInfoBox:
 	rst PlaceString
 
 .place_accuracy
-	ld hl, Moves + MOVE_ACC
-	call GetCurMoveProperty
+	ld a, [wPlayerMoveStruct + MOVE_ACC]
 	hlcoord 6, 10
 	cp -1
 	jr nc, .no_acc
