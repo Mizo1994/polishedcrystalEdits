@@ -64,32 +64,36 @@ BattleAnim2_HeadSmash: ; ported from Polished Crystal 10bit-moves (uses only exi
 	anim_ret
 
 BattleAnim2_FellStinger:
-	; Wind-up jab, slow white needle, a hit-stop, a short white flash and
-	; spark on impact, then the target is tinted purple and wobbles while the
-	; needle stays stuck in it. No screen-wide palette swap.
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GLOW_LUSTER
-	anim_2gfx ANIM_GFX_HORN, ANIM_GFX_HIT
-	anim_call BattleAnim2_TargetObj_1Row
-	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
-	anim_wait 6
+	; Poison Sting with a large stinger. Once it lands in the target, one pass
+	; of the Extrasensory effect plays, with the paralysis sound.
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE
+	anim_2gfx ANIM_GFX_HORN, ANIM_GFX_SHINE
+	anim_call BattleAnim2_UserObj_2Row
+	anim_obj ANIM_OBJ_LARGE_NEEDLE,   8, 0,  11, 4, $14
+	anim_wait 17
+	anim_obj ANIM_OBJ_LARGE_STUCK_NEEDLE, 132, 58, $0
 	anim_sound 0, 1, SFX_POISON_STING
-	anim_obj ANIM_OBJ_MEDIUM_HORN, 64, 92, $12
-	anim_wait 35
-	; hit-stop: needle frozen in the target for a moment
-	anim_obj ANIM_OBJ_STUCK_NEEDLE, 132, 58, $0
 	anim_wait 4
-	anim_sound 0, 1, SFX_THUNDERSHOCK
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $8
-	anim_obj ANIM_OBJ_HIT_SMALL, -15, 0, 7, 0, $0
-	anim_wait 8
-	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_SHADOW_BALL
+	anim_sound 0, 1, SFX_ZAP_CANNON
+	anim_bgp $1b
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+	anim_obj ANIM_OBJ_GLIMMER, 44, 96, $0
+	anim_wait 40
+	anim_sound 0, 1, SFX_ZAP_CANNON
 	anim_bgeffect ANIM_BG_NIGHT_SHADE, $0, $0, $8
-	anim_wait 30
+	anim_obj ANIM_OBJ_GLIMMER, 44, 96, $0
+	anim_wait 32
 	anim_incbgeffect ANIM_BG_NIGHT_SHADE
-	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_DEFAULT
 	anim_wait 8
-	anim_call BattleAnim2_ShowMon_0
+	anim_sound 0, 1, SFX_ZAP_CANNON
+	anim_bgeffect ANIM_BG_TELEPORT, $0, $0, $0
+	anim_obj ANIM_OBJ_GLIMMER, 44, 96, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_ZAP_CANNON
+	anim_wait 64
+	anim_incbgeffect ANIM_BG_TELEPORT
+	anim_call BattleAnim2_ShowMon_1
+	anim_bgp $e4
 	anim_ret
 
 ; Helper copies (see BattleAnim_ShowMon_0/1, BattleAnim_UserObj_2Row, BattleAnim_TargetObj_*Row)
