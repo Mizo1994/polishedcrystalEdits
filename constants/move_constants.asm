@@ -284,6 +284,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SWEET_KISS         ; $10c (Supersonic move ID)
 	const ANIM_TRANSFORM          ; $108 (Metronome move ID, Ditto)
 	const ANIM_WORK_UP            ; (Growth move ID)
+	const ANIM_STONE_AXE          ; (Ceaseless Edge move ID, Kleavor)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

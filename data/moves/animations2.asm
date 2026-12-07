@@ -142,15 +142,70 @@ BattleAnim2_WorkUp:
 	anim_ret
 
 BattleAnim2_CeaselessEdge:
-	; Ported from crystal-inheritance: Crabhammer-style hits (their Spikes
-	; scatter part was commented out there too).
-	anim_1gfx ANIM_GFX_HIT
+	; Crabhammer-style hits overlapped with Night Slash, then Spikes scatter.
+	anim_3gfx ANIM_GFX_HIT, ANIM_GFX_CUT, ANIM_GFX_WIND_BG
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $2, $0
-	anim_wait 48
+	anim_obj ANIM_OBJ_AGILITY, 8, 24, $10
+	anim_obj ANIM_OBJ_AGILITY, 8, 88, $8
+	anim_wait 4
+	anim_obj ANIM_OBJ_AGILITY, 8, 32, $6
+	anim_obj ANIM_OBJ_AGILITY, 8, 80, $4
+	anim_sound 63, 1, SFX_CUT
+	anim_obj ANIM_OBJ_CUT_HORIZONTAL, 112, 48, $0
+	anim_wait 24
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $3
-.loop
 	anim_sound 63, 1, SFX_MEGA_PUNCH
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, -15, 0,   7, 0, $0
 	anim_wait 12
-	anim_loop 3, .loop
+	anim_sound 63, 1, SFX_CUT
+	anim_obj ANIM_OBJ_CUT_HORIZONTAL, 152, 52, $20
+	anim_sound 63, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, -15, 0,   7, 0, $0
+	anim_wait 12
+	anim_sound 63, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, -15, 0,   7, 0, $0
+	anim_wait 16
+	anim_call BattleAnim2_SpikesScatter
+	anim_ret
+
+BattleAnim2_StoneAxe:
+	; Crabhammer-style hits overlapped with Rock Smash, then Spikes scatter.
+	anim_2gfx ANIM_GFX_ROCKS, ANIM_GFX_HIT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $2, $0
+	anim_wait 28
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $3
+	anim_sound 63, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, -15, 0,   7, 0, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $e8
+	anim_wait 12
+	anim_sound 63, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, -15, 0,   7, 0, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $9c
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $d0
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $1c
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $50
+	anim_wait 12
+	anim_sound 63, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, -15, 0,   7, 0, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $dc
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $90
+	anim_wait 24
+	anim_call BattleAnim2_SpikesScatter
+	anim_ret
+
+BattleAnim2_SpikesScatter:
+	anim_clearobjs
+	anim_1gfx ANIM_GFX_MISC
+	anim_sound 63, 1, SFX_MENU
+	anim_obj ANIM_OBJ_SPIKES,   6, 0,  11, 0, $20
+	anim_wait 8
+	anim_sound 63, 1, SFX_MENU
+	anim_obj ANIM_OBJ_SPIKES,   6, 0,  11, 0, $30
+	anim_wait 8
+	anim_sound 63, 1, SFX_MENU
+	anim_obj ANIM_OBJ_SPIKES,   6, 0,  11, 0, $28
+	anim_wait 64
 	anim_ret

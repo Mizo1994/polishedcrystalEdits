@@ -280,6 +280,7 @@ endc
 	fardw BattleAnim_SweetKiss
 	fardw BattleAnim_Transform
 	fardw2 BattleAnim2_WorkUp
+	fardw2 BattleAnim2_StoneAxe
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn
