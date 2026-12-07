@@ -4,7 +4,6 @@
 
 BattleAnim2_IronDefense: ; from Pokemon Coral
 	anim_1gfx ANIM_GFX_REFLECT
-	anim_obp0 $0
 	anim_call BattleAnim2_TargetObj_1Row
 .loop
 	anim_bgp $90
