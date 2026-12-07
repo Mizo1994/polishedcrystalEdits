@@ -67,19 +67,23 @@ BattleAnim2_FellStinger:
 	; Poison Sting with a large stinger. Once it lands in the target, one pass
 	; of the Extrasensory effect plays, with the paralysis sound.
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE
-	anim_1gfx ANIM_GFX_HORN
+	anim_2gfx ANIM_GFX_HORN, ANIM_GFX_STATUS
 	anim_call BattleAnim2_UserObj_2Row
-	anim_sound 0, 1, SFX_DEEP_POISON_STING
+	anim_sound 63, 1, SFX_DEEP_POISON_STING
 	anim_obj ANIM_OBJ_LARGE_NEEDLE,   8, 0,  11, 4, $13
 	anim_wait 23
 	anim_obj ANIM_OBJ_LARGE_STUCK_NEEDLE, 132, 58, $0
-	anim_sound 0, 1, SFX_ZAP_CANNON
+	anim_sound 63, 1, SFX_ZAP_CANNON
+	anim_obj ANIM_OBJ_PARALYZED, 116, 56, $42
+	anim_obj ANIM_OBJ_PARALYZED, 148, 56, $c2
 	anim_bgp $1b
 	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
-	anim_wait 20
-	anim_sound 0, 1, SFX_ZAP_CANNON
-	anim_wait 16
-	anim_wait 38
+	anim_wait 14
+	anim_sound 63, 1, SFX_ZAP_CANNON
+	anim_obj ANIM_OBJ_PARALYZED, 124, 48, $42
+	anim_obj ANIM_OBJ_PARALYZED, 140, 64, $c2
+	anim_wait 10
+	anim_wait 26
 	anim_call BattleAnim2_ShowMon_1
 	anim_bgp $e4
 	anim_ret

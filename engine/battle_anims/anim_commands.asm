@@ -1009,7 +1009,13 @@ BattleAnimCmd_Sound:
 	add hl, de
 	ld a, [hl]
 	ld [wStereoPanningMask], a
-
+	; duration 63 means "play on both speakers"
+	ld a, [wSFXDuration]
+	cp 63
+	jr nz, .panned
+	ld a, $ff
+	ld [wStereoPanningMask], a
+.panned
 	call GetBattleAnimByte
 	ld e, a
 	ld d, 0
