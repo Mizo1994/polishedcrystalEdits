@@ -876,28 +876,15 @@ GetBattleAnimPointer::
 	ld a, [hli]
 	ld [wBattleAnimAddress], a
 	ld a, [hl]
-	; Bit 15 set marks an animation in "Battle Animations 2"
-	bit 7, a
-	jr nz, .bank2
 	ld [wBattleAnimAddress + 1], a
-	ld a, BANK("Battle Animations")
-	ld [wBattleAnimBank], a
-	ret
-
-.bank2
-	res 7, a
-	ld [wBattleAnimAddress + 1], a
-	ld a, BANK("Battle Animations 2")
-	ld [wBattleAnimBank], a
 	ret
 
 GetBattleAnimByte::
+	anonbankpush "Battle Animations"
+
+.Function:
 	push hl
 	push de
-	ldh a, [hROMBank]
-	push af
-	ld a, [wBattleAnimBank]
-	rst Bankswitch
 
 	ld hl, wBattleAnimAddress
 	ld a, [hli]
@@ -912,8 +899,6 @@ GetBattleAnimByte::
 	ld [hld], a
 	ld [hl], e
 
-	pop af
-	rst Bankswitch
 	pop de
 	pop hl
 

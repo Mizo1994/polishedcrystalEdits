@@ -4269,9 +4269,6 @@ endc
 	end_trainer
 
 
-SECTION "Lyra1Group", ROMX
-Lyra1Group:
-
 	def_trainer 7, "<RIVAL>"
 	tr_mon LEVEL_FROM_BADGES + 5, SNEASLER @ FOCUS_SASH, MALE
 		tr_extra POISON_TOUCH, SPE_UP_SATK_DOWN
@@ -5599,6 +5596,9 @@ endc
 		tr_evs 252 Atk, 4 Def, 252 Spe
 		tr_moves WATERFALL, CRUNCH, ICE_PUNCH, DRAGON_DANCE
 	end_trainer
+
+SECTION "Lyra1Group", ROMX
+Lyra1Group:
 
 	def_trainer_class LYRA1
 	def_trainer LYRA1_1, "Lyra"
