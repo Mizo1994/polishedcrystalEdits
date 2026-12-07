@@ -6,7 +6,7 @@ else
 	db 0
 endc
 ; wOptions1
-	db (1 << BATTLE_EFFECTS) | (1 << STEREO) | FAST_TEXT
+	db (1 << BATTLE_EFFECTS) | (1 << STEREO) | (1 << TURNING_SPEED) | INST_TEXT
 ; wSaveFileExists
 	db FALSE
 ; wTextboxFrame
@@ -14,7 +14,7 @@ endc
 ; wTextboxFlags
 	db $01 ; ???
 ; wOptions2
-	db 0
+	db 1 << RUNNING_SHOES
 ; wInitialOptions
 	db (1 << NATURES_OPT) | (1 << ABILITIES_OPT) | (1 << PSS_OPT) | (1 << COLOR_VARY_OPT)
 ; wInitialOptions2
