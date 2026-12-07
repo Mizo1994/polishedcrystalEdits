@@ -217,6 +217,10 @@ BallMultiplierFunctionTable:
 	db $ff
 
 UltraBallMultiplier:
+; multiply catch rate by 2.5
+	ln a, 5, 2 ; x2.5
+	jmp MultiplyAndDivide
+
 SafariBallMultiplier:
 ; multiply catch rate by 2
 	ln a, 2, 1 ; x2

@@ -486,7 +486,7 @@ endc
 	learnset 1, PURSUIT
 	learnset 1, GROWL
 	learnset 4, LEER
-	learnset 8, SONIC_BOOM
+	learnset 8, GUST
 	learnset 11, FURY_STRIKES ; Fury Attack → similar move
 	learnset 13, STEEL_WING
 	learnset 15, AERIAL_ACE
@@ -503,7 +503,7 @@ endc
 	learnset 1, PURSUIT
 	learnset 1, GROWL
 	learnset 4, LEER
-	learnset 8, SONIC_BOOM
+	learnset 8, GUST
 	learnset 11, FURY_STRIKES ; Fury Attack → similar move
 	learnset 13, STEEL_WING
 	learnset 15, AERIAL_ACE
@@ -1998,7 +1998,7 @@ endc
 	learnset 7, THUNDER_WAVE
 	learnset 11, QUICK_ATTACK ; Magnet Bomb → TCG move
 	learnset 13, LIGHT_SCREEN
-	learnset 17, SONIC_BOOM
+	learnset 17, DOUBLE_TEAM
 	learnset 19, SPARK
 	learnset 23, SWIFT ; Mirror Shot → TM move
 	learnset 25, SCREECH ; Metal Sound → Screech
@@ -2023,7 +2023,7 @@ endc
 	learnset 7, THUNDER_WAVE
 	learnset 11, QUICK_ATTACK ; Magnet Bomb → TCG move
 	learnset 13, LIGHT_SCREEN
-	learnset 17, SONIC_BOOM
+	learnset 17, DOUBLE_TEAM
 	learnset 19, SPARK
 	learnset 23, SWIFT ; Mirror Shot → TM move
 	learnset 25, SCREECH ; Metal Sound → Screech
@@ -2054,7 +2054,7 @@ endc
 	learnset 33, NIGHT_SLASH
 	learnset 37, ACROBATICS
 	learnset 43, HI_JUMP_KICK ; Feint → new move
-	learnset 45, FALSE_SWIPE
+	learnset 45, STEEL_WING
 	learnset 49, AIR_SLASH
 	learnset 55, BRAVE_BIRD
 
@@ -2446,7 +2446,7 @@ endc
 	evo_data EVOLVE_LEVEL, 30, ELECTRODE
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, THUNDERSHOCK ; LGPE move
-	learnset 4, SONIC_BOOM
+	learnset 4, DOUBLE_TEAM
 	learnset 6, AGILITY ; Eerie Impulse → event move
 	learnset 9, SPARK
 	learnset 11, ROLLOUT
@@ -2467,7 +2467,7 @@ endc
 	evos_attacks ElectrodePlain
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, THUNDERSHOCK ; LGPE move
-	learnset 4, SONIC_BOOM
+	learnset 4, DOUBLE_TEAM
 	learnset 6, AGILITY ; Eerie Impulse → event move
 	learnset 9, SPARK
 	learnset 11, ROLLOUT
@@ -2490,7 +2490,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, THUNDERSHOCK ; LGPE move
 	learnset 1, ABSORB ; new move
-	learnset 4, SONIC_BOOM
+	learnset 4, DOUBLE_TEAM
 	learnset 6, AGILITY ; Eerie Impulse → event move
 	learnset 9, SPARK
 	learnset 11, ROLLOUT
@@ -2512,7 +2512,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, THUNDERSHOCK ; LGPE move
 	learnset 1, ABSORB ; new move
-	learnset 4, SONIC_BOOM
+	learnset 4, DOUBLE_TEAM
 	learnset 6, AGILITY ; Eerie Impulse → event move
 	learnset 9, SPARK
 	learnset 11, ROLLOUT
@@ -2590,7 +2590,7 @@ endc
 	learnset 23, RAGE
 	learnset 25, SING
 	learnset 27, LOW_KICK ; False Swipe → HGSS tutor move
-	learnset 31, FALSE_SWIPE ; Thrash → False Swipe
+	learnset 31, ANCIENTPOWER
 	learnset 33, THRASH ; Fling → Thrash
 	learnset 37, MAGNITUDE ; Stomping Tantrum → new move
 	learnset 41, ROCK_SMASH ; Endeavor → TM move
@@ -3008,7 +3008,7 @@ endc
 	learnset 1, LEER
 	learnset 5, FOCUS_ENERGY
 	learnset 9, PURSUIT
-	learnset 13, FALSE_SWIPE
+	learnset 13, FURY_STRIKES
 	learnset 17, AGILITY
 	learnset 21, WING_ATTACK
 	learnset 25, BUG_BITE ; Fury Cutter → similar move
@@ -4500,7 +4500,7 @@ endc
 	learnset 1, BUG_BITE
 	learnset 6, QUICK_ATTACK
 	learnset 11, DOUBLE_TEAM
-	learnset 14, SONIC_BOOM
+	learnset 14, GUST
 	learnset 17, PROTECT ; Detect → similar move
 	learnset 18, WHIRLPOOL
 	learnset 22, DRAGON_RAGE ; Supersonic → new move
@@ -4940,7 +4940,7 @@ endc
 	learnset 1, LEER
 	learnset 5, FOCUS_ENERGY
 	learnset 9, PURSUIT
-	learnset 13, FALSE_SWIPE
+	learnset 13, FURY_STRIKES
 	learnset 17, AGILITY
 	learnset 21, WING_ATTACK
 	learnset 25, BUG_BITE ; Fury Cutter → similar move
@@ -5933,7 +5933,7 @@ evos_attacks Smeargle
 	learnset 7, THUNDER_WAVE
 	learnset 11, QUICK_ATTACK ; Magnet Bomb → TCG move
 	learnset 13, LIGHT_SCREEN
-	learnset 17, SONIC_BOOM
+	learnset 17, DOUBLE_TEAM
 	learnset 19, SPARK
 	learnset 23, SWIFT ; Mirror Shot → TM move
 	learnset 25, SCREECH ; Metal Sound → Screech
@@ -6064,7 +6064,7 @@ evos_attacks Smeargle
 	learnset 1, BUG_BITE
 	learnset 6, QUICK_ATTACK
 	learnset 11, DOUBLE_TEAM
-	learnset 14, SONIC_BOOM
+	learnset 14, GUST
 	learnset 17, PROTECT ; Detect → similar move
 	learnset 22, DRAGON_RAGE ; Supersonic → new move
 	learnset 27, SUPERSONIC ; Uproar → Supersonic
@@ -6297,7 +6297,7 @@ endc
 	learnset 1, LEER
 	learnset 5, FOCUS_ENERGY
 	learnset 9, PURSUIT
-	learnset 13, FALSE_SWIPE
+	learnset 13, FURY_STRIKES
 	learnset 17, AGILITY
 	learnset 21, AERIAL_ACE
 	learnset 25, BUG_BITE ; Fury Cutter → similar move

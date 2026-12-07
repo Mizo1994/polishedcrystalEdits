@@ -779,7 +779,6 @@ SpinarakEggSpeciesMoves:
 	db SIGNAL_BEAM
 	db PSYBEAM
 	db PURSUIT
-	db SONIC_BOOM
 	db POISON_JAB
 	db NIGHT_SLASH
 	db TOXIC_SPIKES

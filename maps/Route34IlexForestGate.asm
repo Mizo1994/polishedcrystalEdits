@@ -62,12 +62,12 @@ Route34IlexForestGateTeacherScript:
 	opentext
 	writetext Route34IlexForestGateTeacherText
 	promptbutton
-	verbosegivetmhm TM_FALSE_SWIPE
+	verbosegivetmhm TM_SNARL
 	setevent EVENT_GOT_TM54_FALSE_SWIPE
 	jumpthisopenedtext
 
 Route34IlexForestGateTeacher_GotSweetScent:
-	text "It's False Swipe."
+	text "It's Snarl."
 
 	para "It won't knock"
 	line "out wild #mon,"

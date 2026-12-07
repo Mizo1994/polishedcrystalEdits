@@ -54,7 +54,7 @@
 	const ROAR          ; $2e
 	const SING          ; $2f
 	const SUPERSONIC    ; $30
-	const SONIC_BOOM    ; $31
+	const UNUSED_MOVE_2 ; $31 (free slot; was Sonic Boom)
 	const DISABLE       ; $32
 	const ACID          ; $33
 	const EMBER         ; $34
@@ -211,7 +211,7 @@
 	const ENDURE        ; $cb
 	const CHARM         ; $cc
 	const ROLLOUT       ; $cd
-	const FALSE_SWIPE   ; $ce
+	const UNUSED_MOVE_3 ; $ce (free slot; was False Swipe)
 	const SWAGGER       ; $cf
 	const SHELL_SMASH   ; $d0
 	const SPARK         ; $d1

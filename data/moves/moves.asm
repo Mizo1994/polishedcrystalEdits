@@ -78,7 +78,7 @@ else
 	move SING,            EFFECT_SLEEP,               0, FAIRY,      65, 10,   0, STATUS
 	move SUPERSONIC,      EFFECT_CONFUSE,             0, FLYING,     85, 15,   0, STATUS
 endc
-	move SONIC_BOOM,      EFFECT_STATIC_DAMAGE,      20, FLYING,    100, 20,   0, SPECIAL
+	move UNUSED_MOVE_2,   EFFECT_STATIC_DAMAGE,      20, FLYING,    100, 20,   0, SPECIAL
 	move DISABLE,         EFFECT_DISABLE,             0, DARK,      100, 20,   0, STATUS
 	move ACID,            EFFECT_SP_DEF_DOWN_HIT,    65, POISON,    100, 20, 100, SPECIAL
 	move EMBER,           EFFECT_BURN_HIT,           40, FIRE,      100, 25,  10, SPECIAL
@@ -263,7 +263,7 @@ endc
 	move ENDURE,          EFFECT_ENDURE,              0, NORMAL,     -1, 10,   0, STATUS
 	move CHARM,           EFFECT_ATTACK_DOWN_2,       0, FAIRY,     100, 20,   0, STATUS
 	move ROLLOUT,         EFFECT_ROLLOUT,            30, ROCK,       90, 20,   0, PHYSICAL
-	move FALSE_SWIPE,     EFFECT_FALSE_SWIPE,        60, NORMAL,    100, 25,   0, PHYSICAL
+	move UNUSED_MOVE_3,   EFFECT_FALSE_SWIPE,        60, NORMAL,    100, 25,   0, PHYSICAL
 	move SWAGGER,         EFFECT_SWAGGER,             0, DARK,       85, 15, 100, STATUS
 	move SHELL_SMASH,     EFFECT_SHELL_SMASH,         0, NORMAL,     -1, 15,   0, STATUS
 	move SPARK,           EFFECT_PARALYZE_HIT,       65, ELECTRIC,  100, 20,  30, PHYSICAL
