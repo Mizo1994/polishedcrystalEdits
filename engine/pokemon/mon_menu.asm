@@ -1596,8 +1596,7 @@ MoveScreen_ListMovesFast:
 	ld [hli], a
 	ld [hl], $5a
 
-	ld hl, Moves + MOVE_TYPE
-	call GetCurMoveProperty
+	farcall GetTempMonMoveType
 	pop bc
 	ld c, a
 	ld de, wBGPals1 palette 0 + 2

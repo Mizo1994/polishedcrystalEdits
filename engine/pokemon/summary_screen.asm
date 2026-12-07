@@ -444,8 +444,7 @@ SummaryScreen_InitLayout:
 
 .not_hidden_power
 	ld [wCurMove], a
-	ld hl, Moves + MOVE_TYPE
-	call GetCurMoveProperty
+	farcall GetTempMonMoveType
 	; fallthrough
 .got_type
 	ld hl, wSummaryScreenTypes - 252 + 2

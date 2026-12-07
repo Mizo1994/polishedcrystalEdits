@@ -4859,9 +4859,66 @@ UpdateMoveData:
 	add hl, bc
 	ld c, a
 	ld b, [hl]
+	push bc
+	call AdjustBattleMoveType
+	pop bc
 	ld de, wStringBuffer1
 	call AdjustMoveNameForSpecies
 	jmp CopyName1
+
+AdjustBattleMoveType:
+; Some moves have a different type depending on the Pokemon using them (see
+; GetMoveVariantType). Update the type of the move struct being built.
+; input: [wNamedObjectIndex] = move, c = species, b = form
+	ld a, [wNamedObjectIndex]
+	call GetMoveVariantType
+	ret nc
+	ld d, a
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVarAddr
+	ld [hl], d
+	ret
+
+GetMoveVariantType::
+; input: a = move, c = species, b = form
+; output: carry and a = type if this Pokemon uses a type variant of the move
+	cp BARRIER
+	jr z, .barrier
+	and a ; clear carry
+	ret
+
+.barrier
+	push bc
+	ld hl, IronDefenseUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ld a, STEEL
+	ret c
+	ld hl, AcidArmorUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, POISON
+	ret
+
+GetTempMonMoveType::
+; Type of [wCurMove] as shown for the Pokemon in wTempMon.
+; Preserves everything except a.
+	push hl
+	push de
+	push bc
+	ld a, [wTempMonSpecies]
+	ld c, a
+	ld a, [wTempMonForm]
+	ld b, a
+	ld a, [wCurMove]
+	call GetMoveVariantType
+	jr c, .done
+	ld hl, Moves + MOVE_TYPE
+	call GetCurMoveProperty
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
 
 IsOpponentLeafGuardActive:
 	call GetTrueUserIgnorableAbility
