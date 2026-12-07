@@ -79,7 +79,7 @@ EvosAttacks::
 
 	evos_attacks Bulbasaur
 	evo_data EVOLVE_LEVEL, 16, IVYSAUR
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 3, GROWL
 	learnset 7, LEECH_SEED
 	learnset 9, VINE_WHIP
@@ -100,7 +100,7 @@ EvosAttacks::
 
 	evos_attacks Ivysaur
 	evo_data EVOLVE_LEVEL, 32, VENUSAUR
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 3, GROWL
 	learnset 7, LEECH_SEED
 	learnset 9, VINE_WHIP
@@ -122,7 +122,7 @@ EvosAttacks::
 	evos_attacks Venusaur
 	learnset 1, PETAL_DANCE ; evolution move
 	learnset 1, OUTRAGE ; HGSS tutor move
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 3, GROWL
 	learnset 7, LEECH_SEED
 	learnset 9, VINE_WHIP
@@ -144,7 +144,7 @@ EvosAttacks::
 
 	evos_attacks Charmander
 	evo_data EVOLVE_LEVEL, 16, CHARMELEON
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 7, EMBER
 	learnset 10, SMOKESCREEN
@@ -162,7 +162,7 @@ EvosAttacks::
 
 	evos_attacks Charmeleon
 	evo_data EVOLVE_LEVEL, 36, CHARIZARD
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 7, EMBER
 	learnset 10, SMOKESCREEN
@@ -186,7 +186,7 @@ EvosAttacks::
 	learnset 1, SHADOW_CLAW
 	learnset 1, AIR_SLASH
 	learnset 1, OUTRAGE ; HGSS tutor move
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 7, EMBER
 	learnset 10, SMOKESCREEN
@@ -206,7 +206,7 @@ EvosAttacks::
 
 	evos_attacks Squirtle
 	evo_data EVOLVE_LEVEL, 16, WARTORTLE
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 4, LEER ; Tail Whip → similar move
 	learnset 7, WATER_GUN
 	learnset 10, DEFENSE_CURL ; Withdraw → similar move
@@ -225,7 +225,7 @@ EvosAttacks::
 
 	evos_attacks Wartortle
 	evo_data EVOLVE_LEVEL, 36, BLASTOISE
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 4, LEER ; Tail Whip → similar move
 	learnset 7, WATER_GUN
 	learnset 10, DEFENSE_CURL ; Withdraw → similar move
@@ -247,7 +247,7 @@ EvosAttacks::
 	learnset 1, AURA_SPHERE ; new move
 	learnset 1, ZAP_CANNON ; event move
 	learnset 1, OUTRAGE ; HGSS tutor move
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 4, LEER ; Tail Whip → similar move
 	learnset 7, WATER_GUN
 	learnset 10, DEFENSE_CURL ; Withdraw → similar move
@@ -270,19 +270,19 @@ endc
 
 	evos_attacks Caterpie
 	evo_data EVOLVE_LEVEL, 7, METAPOD
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, STRING_SHOT
 	learnset 5, BUG_BITE
 
 	evos_attacks Metapod
 	evo_data EVOLVE_LEVEL, 10, BUTTERFREE
-	learnset 1, TACKLE ; Caterpie move
+	learnset 1, TACKLE_SCRATCH ; Caterpie move
 	learnset 1, BUG_BITE
 	learnset 1, STRING_SHOT ; Caterpie move
 	learnset 1, DEFENSE_CURL ; Harden → similar move
 
 	evos_attacks Butterfree
-	learnset 1, TACKLE ; Caterpie move
+	learnset 1, TACKLE_SCRATCH ; Caterpie move
 	learnset 1, STRING_SHOT ; Caterpie move
 	learnset 1, GUST
 	learnset 11, CONFUSION
@@ -340,7 +340,7 @@ endc
 
 	evos_attacks Pidgey
 	evo_data EVOLVE_LEVEL, 18, PIDGEOTTO
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 3, GUST
 	learnset 5, MUD_SLAP ; Gust → GSC TM move
 	learnset 7, QUICK_ATTACK ; Sand Attack → Gust
@@ -363,7 +363,7 @@ endc
 	evos_attacks Pidgeotto
 	evo_data EVOLVE_LEVEL, 36, PIDGEOT
 	learnset 1, GUST
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 5, MUD_SLAP ; Gust → GSC TM move
 	learnset 7, QUICK_ATTACK ; Sand Attack → Gust
 	learnset 9, CHARM
@@ -384,7 +384,7 @@ endc
 
 	evos_attacks Pidgeot
 	learnset 1, GUST
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 5, MUD_SLAP ; Gust → GSC TM move
 	learnset 7, QUICK_ATTACK ; Sand Attack → Gust
 	learnset 9, CHARM
@@ -406,7 +406,7 @@ endc
 
 	evos_attacks RattataPlain
 	evo_data EVOLVE_LEVEL, 20, RATICATE
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 4, QUICK_ATTACK
 	learnset 7, FOCUS_ENERGY
@@ -442,7 +442,7 @@ endc
 	evos_attacks RaticatePlain
 	learnset 1, SCARY_FACE ; evolution move
 	learnset 1, SWORDS_DANCE
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 4, QUICK_ATTACK
 	learnset 7, FOCUS_ENERGY
@@ -604,7 +604,7 @@ endc
 
 	evos_attacks SandshrewPlain
 	evo_data EVOLVE_LEVEL, 22, SANDSLASH, PLAIN_FORM
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL
 	learnset 3, MUD_SLAP ; Sand Attack → similar move
 	learnset 5, POISON_STING
@@ -625,7 +625,7 @@ endc
 
 	evos_attacks SandshrewAlolan
 	evo_data EVOLVE_ITEM, ICE_STONE, SANDSLASH, ALOLAN_FORM
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL
 	learnset 3, FOCUS_ENERGY ; Bide → new move
 	learnset 5, ICY_WIND ; Powder Snow → similar move
@@ -645,7 +645,7 @@ endc
 	learnset 50, NIGHT_SLASH
 
 	evos_attacks SandslashPlain
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, SLASH ; Crush Claw → Slash ; evolution move
 	learnset 1, DEFENSE_CURL
 	learnset 3, MUD_SLAP ; Sand Attack → similar move
@@ -681,7 +681,7 @@ endc
 	evos_attacks NidoranF
 	evo_data EVOLVE_LEVEL, 16, NIDORINA
 	learnset 1, GROWL
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 7, LEER ; Tail Whip → similar move
 	learnset 9, DOUBLE_KICK
 	learnset 13, POISON_STING
@@ -698,7 +698,7 @@ endc
 	evos_attacks Nidorina
 	evo_data EVOLVE_ITEM, MOON_STONE, NIDOQUEEN
 	learnset 1, GROWL
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 7, LEER ; Tail Whip → similar move
 	learnset 9, DOUBLE_KICK
 	learnset 13, POISON_STING
@@ -714,7 +714,7 @@ endc
 
 	evos_attacks Nidoqueen
 	learnset 1, CLOSE_COMBAT ; Superpower → similar move
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 1, DOUBLE_KICK
 	learnset 1, POISON_STING
@@ -772,7 +772,7 @@ endc
 	evos_attacks Clefairy
 	evo_data EVOLVE_ITEM, MOON_STONE, CLEFABLE
 	learnset 1, DISARM_VOICE
-	learnset 1, TACKLE ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, GROWL
 	learnset 1, ENCORE
 	learnset 7, SING
@@ -880,7 +880,7 @@ endc
 
 	evos_attacks Jigglypuff
 	evo_data EVOLVE_ITEM, MOON_STONE, WIGGLYTUFF
-	learnset 1, TACKLE	
+	learnset 1, TACKLE_SCRATCH	
 	learnset 1, SING
 	learnset 1, SWEET_KISS ; Igglybuff move
 	learnset 5, DEFENSE_CURL
@@ -1021,7 +1021,7 @@ endc
 
 	evos_attacks Paras
 	evo_data EVOLVE_LEVEL, 24, PARASECT
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, BUG_BITE
 	learnset 2, SLEEP_POWDER ; LGPE move
 	learnset 4, STUN_SPORE
@@ -1042,7 +1042,7 @@ endc
 
 	evos_attacks Parasect
 	learnset 1, SHADOW_CLAW ; evolution move
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, BUG_BITE
 	learnset 2, SLEEP_POWDER ; LGPE move
 	learnset 4, STUN_SPORE
@@ -1063,7 +1063,7 @@ endc
 
 	evos_attacks Venonat
 	evo_data EVOLVE_LEVEL, 30, VENOMOTH
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, ABSORB
 	learnset 1, DISABLE
 	learnset 1, FORESIGHT
@@ -1082,7 +1082,7 @@ endc
 
 	evos_attacks Venomoth
 	learnset 1, BUG_BUZZ
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, ABSORB
 	learnset 1, DISABLE
 	learnset 1, FORESIGHT
@@ -1107,7 +1107,7 @@ endc
 	evos_attacks DiglettPlain
 	evo_data EVOLVE_LEVEL, 26, DUGTRIO, PLAIN_FORM
 	learnset 1, MUD_SLAP ; Sand Attack → Mud-Slap
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, CHARM ; XD move
 	learnset 4, GROWL
 	learnset 7, ASTONISH
@@ -1144,7 +1144,7 @@ endc
 	learnset 1, TRI_ATTACK ; Sand Tomb → Tri Attack ; evolution move
 	learnset 1, NIGHT_SLASH
 	learnset 1, MUD_SLAP ; Sand Attack → Mud-Slap
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, CHARM ; XD move
 	learnset 4, GROWL
 	learnset 7, ASTONISH
@@ -1180,7 +1180,7 @@ endc
 
 	evos_attacks MeowthPlain
 	evo_data EVOLVE_LEVEL, 28, PERSIAN, PLAIN_FORM
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 6, BITE
 	learnset 9, ASTONISH ; Fake Out → new move
@@ -1198,7 +1198,7 @@ endc
 
 	evos_attacks MeowthAlolan
 	evo_data EVOLVE_LEVEL, 28, PERSIAN, ALOLAN_FORM
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 6, BITE
 	learnset 9, ASTONISH ; Fake Out → new move
@@ -1221,7 +1221,7 @@ endc
 	learnset 1, ASTONISH ; Fake Out → new move
 	learnset 1, GROWL
 	learnset 4, HONE_CLAWS
-	learnset 8, SCRATCH
+	learnset 8, TACKLE_SCRATCH
 	learnset 12, PAY_DAY
 	learnset 16, METAL_CLAW
 	learnset 20, PURSUIT ; Taunt → new move
@@ -1237,7 +1237,7 @@ endc
 	learnset 1, BUBBLE_BEAM ; RBY TM move
 	learnset 1, PLAY_ROUGH
 	learnset 1, SWIFT ; evolution move
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 6, BITE
 	learnset 9, ASTONISH ; Fake Out → new move
@@ -1257,7 +1257,7 @@ endc
 	learnset 1, BUBBLE_BEAM ; RBY TM move
 	learnset 1, PLAY_ROUGH
 	learnset 1, SWIFT ; evolution move
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 6, BITE
 	learnset 9, ASTONISH ; Fake Out → new move
@@ -1277,7 +1277,7 @@ endc
 
 	evos_attacks Psyduck
 	evo_data EVOLVE_LEVEL, 33, GOLDUCK
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 4, LEER ; Tail Whip → similar move
 	learnset 7, WATER_GUN
 	learnset 10, CONFUSION
@@ -1298,7 +1298,7 @@ endc
 	learnset 55, PETAL_DANCE
 
 	evos_attacks Golduck
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, CROSS_CHOP
 	learnset 1, AQUA_JET
 	learnset 4, LEER ; Tail Whip → similar move
@@ -1323,7 +1323,7 @@ endc
 
 	evos_attacks Mankey
 	evo_data EVOLVE_LEVEL, 28, PRIMEAPE
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LOW_KICK
 	learnset 1, LEER
 	learnset 1, FOCUS_ENERGY
@@ -1345,7 +1345,7 @@ endc
 	evo_data EVOLVE_MOVE, OUTRAGE, ANNIHILAPE
 	learnset 1, OUTRAGE
 	learnset 1, RAGE ; evolution move
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LOW_KICK
 	learnset 1, LEER
 	learnset 1, FOCUS_ENERGY
@@ -1705,7 +1705,7 @@ endc
 
 	evos_attacks GeodudePlain
 	evo_data EVOLVE_LEVEL, 25, GRAVELER, PLAIN_FORM
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL
 	learnset 4, MUD_SLAP ; Mud Sport → TM move
 	learnset 6, RAPID_SPIN ; Rock Polish → event move
@@ -1725,7 +1725,7 @@ endc
 
 	evos_attacks GravelerPlain
 	evo_data EVOLVE_TRADE, LINKING_CORD, GOLEM, PLAIN_FORM
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL
 	learnset 4, MUD_SLAP ; Mud Sport → TM move
 	learnset 6, RAPID_SPIN ; Rock Polish → event move
@@ -1747,7 +1747,7 @@ endc
 	learnset 1, ICE_PUNCH
 	learnset 1, FIRE_PUNCH
 	learnset 1, THUNDERPUNCH
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL
 	learnset 4, MUD_SLAP ; Mud Sport → TM move
 	learnset 6, RAPID_SPIN ; Rock Polish → event move
@@ -1768,7 +1768,7 @@ endc
 
 	evos_attacks GeodudeAlolan
 	evo_data EVOLVE_LEVEL, 25, GRAVELER, ALOLAN_FORM
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL
 	learnset 4, THUNDERSHOCK ; Charge → new move
 	learnset 6, RAPID_SPIN ; Rock Polish → event move
@@ -1788,7 +1788,7 @@ endc
 
 	evos_attacks GravelerAlolan
 	evo_data EVOLVE_TRADE, LINKING_CORD, GOLEM, ALOLAN_FORM
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL
 	learnset 4, THUNDERSHOCK ; Charge → new move
 	learnset 6, RAPID_SPIN ; Rock Polish → event move
@@ -1810,7 +1810,7 @@ endc
 	learnset 1, ICE_PUNCH
 	learnset 1, FIRE_PUNCH
 	learnset 1, THUNDERPUNCH	
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL
 	learnset 4, THUNDERSHOCK ; Charge → new move
 	learnset 6, RAPID_SPIN ; Rock Polish → event move
@@ -1832,7 +1832,7 @@ endc
 	evos_attacks PonytaPlain
 	evo_data EVOLVE_LEVEL, 40, RAPIDASH, PLAIN_FORM
 	learnset 1, GROWL
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DOUBLE_KICK
 	learnset 4, LEER ; Tail Whip → similar move
 	learnset 9, EMBER
@@ -1852,7 +1852,7 @@ endc
 	evos_attacks PonytaGalarian
 	evo_data EVOLVE_LEVEL, 40, RAPIDASH, GALARIAN_FORM
 	learnset 1, GROWL
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DOUBLE_KICK
 	learnset 4, LEER ; Tail Whip → similar move
 	learnset 9, CONFUSION
@@ -1874,7 +1874,7 @@ endc
 	learnset 1, POISON_JAB
 	learnset 1, MEGAHORN
 	learnset 1, GROWL
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DOUBLE_KICK
 	learnset 4, LEER ; Tail Whip → similar move
 	learnset 9, EMBER
@@ -1895,7 +1895,7 @@ endc
 	learnset 1, PLAY_ROUGH ; evolution move
 	learnset 1, MEGAHORN
 	learnset 1, GROWL
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DOUBLE_KICK
 	learnset 4, LEER ; Tail Whip → similar move
 	learnset 9, CONFUSION
@@ -1916,7 +1916,7 @@ endc
 	evo_data EVOLVE_TRADE, KINGS_ROCK, SLOWKING, PLAIN_FORM
 	evo_data EVOLVE_LEVEL, 37, SLOWBRO, PLAIN_FORM
 	learnset 1, CURSE
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 5, GROWL
 	learnset 9, WATER_GUN
 	learnset 14, CONFUSION
@@ -1936,7 +1936,7 @@ endc
 	evo_data EVOLVE_TRADE, KINGS_ROCK, SLOWKING, GALARIAN_FORM
 	evo_data EVOLVE_LEVEL, 37, SLOWBRO, GALARIAN_FORM
 	learnset 1, CURSE
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 5, GROWL
 	learnset 9, ACID
 	learnset 14, CONFUSION
@@ -1955,7 +1955,7 @@ endc
 	evos_attacks SlowbroPlain
 	learnset 1, DEFENSE_CURL ; Withdraw → similar move ; evolution move
 	learnset 1, CURSE
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 5, GROWL
 	learnset 9, WATER_GUN
 	learnset 14, CONFUSION
@@ -1974,7 +1974,7 @@ endc
 	evos_attacks SlowbroGalarian
 	learnset 1, GUNK_SHOT ; Shell Side Arm → similar move ; evolution move
 	learnset 1, CURSE
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 5, GROWL
 	learnset 9, ACID
 	learnset 14, CONFUSION
@@ -1993,7 +1993,7 @@ endc
 	evos_attacks Magnemite
 	evo_data EVOLVE_LEVEL, 30, MAGNETON
 	learnset 1, SUPERSONIC
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 5, THUNDERSHOCK
 	learnset 7, THUNDER_WAVE
 	learnset 11, QUICK_ATTACK ; Magnet Bomb → TCG move
@@ -2018,7 +2018,7 @@ endc
 	evo_data EVOLVE_LOCATION, DIM_CAVE, MAGNEZONE
 	learnset 1, TRI_ATTACK ; evolution move
 	learnset 1, SUPERSONIC
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 5, THUNDERSHOCK
 	learnset 7, THUNDER_WAVE
 	learnset 11, QUICK_ATTACK ; Magnet Bomb → TCG move
@@ -2167,7 +2167,7 @@ endc
 
 	evos_attacks GrimerPlain
 	evo_data EVOLVE_LEVEL, 38, MUK, PLAIN_FORM
-	learnset 1, TACKLE ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, ACID ; Poison Gas → new move
 	learnset 4, DEFENSE_CURL ; Harden → similar move
 	learnset 7, MUD_SLAP
@@ -2185,7 +2185,7 @@ endc
 
 	evos_attacks GrimerAlolan
 	evo_data EVOLVE_LEVEL, 38, MUK, ALOLAN_FORM
-	learnset 1, TACKLE ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, ACID ; Poison Gas → new move
 	learnset 4, DEFENSE_CURL ; Harden → similar move
 	learnset 7, BITE
@@ -2203,7 +2203,7 @@ endc
 
 	evos_attacks MukPlain
 	learnset 1, MOONBLAST ; LGPE move
-	learnset 1, TACKLE ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, ACID ; Poison Gas → new move
 	learnset 4, DEFENSE_CURL ; Harden → similar move
 	learnset 7, MUD_SLAP
@@ -2223,7 +2223,7 @@ endc
 
 	evos_attacks MukAlolan
 	learnset 1, MOONBLAST ; LGPE move
-	learnset 1, TACKLE ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, ACID ; Poison Gas → new move
 	learnset 4, DEFENSE_CURL ; Harden → similar move
 	learnset 7, BITE
@@ -2243,7 +2243,7 @@ endc
 
 	evos_attacks Shellder
 	evo_data EVOLVE_ITEM, WATER_STONE, CLOYSTER
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, BUBBLE_BEAM
 	learnset 4, DEFENSE_CURL ; Withdraw → similar move
 	learnset 8, SUPERSONIC
@@ -2339,7 +2339,7 @@ endc
 
 	evos_attacks Onix
 	evo_data EVOLVE_TRADE, METAL_COAT, STEELIX
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL ; Harden → similar move
 	learnset 1, WRAP ; Bind → similar move
 	learnset 4, CURSE
@@ -2362,7 +2362,7 @@ endc
 
 	evos_attacks Drowzee
 	evo_data EVOLVE_LEVEL, 26, HYPNO
-	learnset 1, TACKLE ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, HYPNOSIS
 	learnset 5, DISABLE
 	learnset 9, CONFUSION
@@ -2383,7 +2383,7 @@ endc
 	learnset 61, FUTURE_SIGHT
 
 	evos_attacks Hypno
-	learnset 1, TACKLE ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, HYPNOSIS
 	learnset 5, DISABLE
 	learnset 9, CONFUSION
@@ -2406,7 +2406,7 @@ endc
 	evos_attacks Krabby
 	evo_data EVOLVE_LEVEL, 28, KINGLER
 	learnset 1, AQUA_JET ; Bubble → new move
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 5, LEER ; Vice Grip → new move
 	learnset 9, BUBBLE_BEAM
 	learnset 11, DEFENSE_CURL ; Harden → similar move
@@ -2425,7 +2425,7 @@ endc
 
 	evos_attacks Kingler
 	learnset 1, AQUA_JET ; Bubble → new move
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 5, LEER ; Vice Grip → new move
 	learnset 9, BUBBLE_BEAM
 	learnset 11, DEFENSE_CURL ; Harden → similar move
@@ -2444,7 +2444,7 @@ endc
 
 	evos_attacks VoltorbPlain
 	evo_data EVOLVE_LEVEL, 30, ELECTRODE
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, THUNDERSHOCK ; LGPE move
 	learnset 4, SONIC_BOOM
 	learnset 6, AGILITY ; Eerie Impulse → event move
@@ -2465,7 +2465,7 @@ endc
 	learnset 48, MIRROR_COAT
 
 	evos_attacks ElectrodePlain
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, THUNDERSHOCK ; LGPE move
 	learnset 4, SONIC_BOOM
 	learnset 6, AGILITY ; Eerie Impulse → event move
@@ -2487,7 +2487,7 @@ endc
 
 	evos_attacks VoltorbHisuian
 	evo_data EVOLVE_ITEM, LEAF_STONE, ELECTRODE, HISUIAN_FORM
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, THUNDERSHOCK ; LGPE move
 	learnset 1, ABSORB ; new move
 	learnset 4, SONIC_BOOM
@@ -2509,7 +2509,7 @@ endc
 	learnset 48, MIRROR_COAT
 
 	evos_attacks ElectrodeHisuian
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, THUNDERSHOCK ; LGPE move
 	learnset 1, ABSORB ; new move
 	learnset 4, SONIC_BOOM
@@ -2533,7 +2533,7 @@ endc
 	evos_attacks Exeggcute
 	evo_data EVOLVE_ITEM, LEAF_STONE, EXEGGUTOR, PLAIN_FORM
 	evo_data EVOLVE_ITEM, ODD_SOUVENIR, EXEGGUTOR, ALOLAN_FORM
-	learnset 1, TACKLE ; Barrage → new move
+	learnset 1, TACKLE_SCRATCH ; Barrage → new move
 	learnset 1, HYPNOSIS
 	learnset 5, MEGA_DRAIN ; Barrage → new move
 	learnset 7, REFLECT
@@ -2552,7 +2552,7 @@ endc
 	learnset 50, PSYCHIC_M ; Bestow → TM move
 
 	evos_attacks ExeggutorPlain
-	learnset 1, TACKLE ; Barrage → new move
+	learnset 1, TACKLE_SCRATCH ; Barrage → new move
 	learnset 1, HYPNOSIS
 	learnset 1, CONFUSION
 	learnset 1, STOMP ; evolution move
@@ -2565,7 +2565,7 @@ endc
 	learnset 67, PSYCHIC_M
 
 	evos_attacks ExeggutorAlolan
-	learnset 1, TACKLE ; Barrage → new move
+	learnset 1, TACKLE_SCRATCH ; Barrage → new move
 	learnset 1, HYPNOSIS
 	learnset 1, CONFUSION
 	learnset 1, DRAGON_PULSE ; evolution move
@@ -2581,7 +2581,7 @@ endc
 	evo_data EVOLVE_LEVEL, 28, MAROWAK, PLAIN_FORM
 	evo_data EVOLVE_ITEM, ODD_SOUVENIR, MAROWAK, ALOLAN_FORM
 	learnset 1, GROWL
-	learnset 3, TACKLE ; Tail Whip → new move
+	learnset 3, TACKLE_SCRATCH ; Tail Whip → new move
 	learnset 7, MUD_SLAP ; Bone Club → TM move
 	learnset 11, HEADBUTT
 	learnset 13, LEER
@@ -2602,7 +2602,7 @@ endc
 	evos_attacks MarowakPlain
 	learnset 1, SWORDS_DANCE ; evolution move
 	learnset 1, GROWL
-	learnset 3, TACKLE ; Tail Whip → new move
+	learnset 3, TACKLE_SCRATCH ; Tail Whip → new move
 	learnset 7, MUD_SLAP ; Bone Club → TM move
 	learnset 11, HEADBUTT
 	learnset 13, LEER
@@ -2626,7 +2626,7 @@ endc
 	evos_attacks MarowakAlolan
 	learnset 1, SWORDS_DANCE ; evolution move
 	learnset 1, GROWL
-	learnset 3, TACKLE ; Tail Whip → new move
+	learnset 3, TACKLE_SCRATCH ; Tail Whip → new move
 	learnset 7, ASTONISH ; Bone Club → new move
 	learnset 11, FIRE_SPIN ; Flame Wheel → LGPE move
 	learnset 13, LEER
@@ -2713,7 +2713,7 @@ endc
 	evos_attacks Koffing
 	evo_data EVOLVE_TRADE, CHARCOAL, WEEZING, GALARIAN_FORM
 	evo_data EVOLVE_LEVEL, 35, WEEZING, PLAIN_FORM
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 4, ACID ; Smog → new move
 	learnset 7, SMOKESCREEN
 	learnset 12, ENDURE ; Assurance → TM move
@@ -2729,7 +2729,7 @@ endc
 	learnset 45, FIRE_BLAST ; Memento → TM move
 
 	evos_attacks WeezingPlain
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 4, ACID ; Smog → new move
 	learnset 7, SMOKESCREEN
 	learnset 12, ENDURE ; Assurance → TM move
@@ -2746,7 +2746,7 @@ endc
 
 	evos_attacks WeezingGalarian
 	learnset 1, SAFEGUARD ; evolution move
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 4, GUST ; Smog → new move
 	learnset 7, SMOKESCREEN
 	learnset 12, ENDURE ; Assurance → TM move
@@ -2763,7 +2763,7 @@ endc
 
 	evos_attacks Rhyhorn
 	evo_data EVOLVE_LEVEL, 42, RHYDON
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, MUD_SLAP ; Sand-Attack → similar move
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 3, HEADBUTT
@@ -2785,7 +2785,7 @@ endc
 	evos_attacks Rhydon
 	evo_data EVOLVE_TRADE, PROTECTOR, RHYPERIOR
 	learnset 1, OUTRAGE ; Hammer Arm → HGSS tutor move ; evolution move
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, MUD_SLAP ; Sand-Attack → similar move
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 3, HEADBUTT
@@ -2807,7 +2807,7 @@ endc
 	evos_attacks Chansey
 	evo_data EVOLVE_HAPPINESS, TR_ANYTIME, BLISSEY
 	learnset 1, DEFENSE_CURL
-	learnset 1, TACKLE ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, GROWL
 	learnset 5, LEER ; Tail Whip → similar move
 	learnset 9, SWEET_KISS ; Refresh → Happiny move
@@ -2944,7 +2944,7 @@ endc
 
 	evos_attacks Staryu
 	evo_data EVOLVE_ITEM, WATER_STONE, STARMIE
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL ; Harden → similar move
 	learnset 4, WATER_GUN
 	learnset 7, RAPID_SPIN
@@ -3023,7 +3023,7 @@ endc
 
 	evos_attacks Jynx
 	learnset 1, PETAL_DANCE ; event move
-	learnset 1, TACKLE ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, LICK
 	learnset 1, CONFUSION ; Smoochum move
 	learnset 1, SWEET_KISS ; Smoochum move
@@ -3099,7 +3099,7 @@ endc
 	learnset 50, MEGAHORN ; Guillotine → new move
 
 	evos_attacks TaurosPlain
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 3, LEER ; Tail Whip → similar move
 	learnset 5, RAGE
 	learnset 8, HEADBUTT
@@ -3117,7 +3117,7 @@ endc
 	learnset 80, OUTRAGE ; HGSS tutor move
 
 	evos_attacks TaurosPaldean
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 3, LEER ; Tail Whip → similar move
 	learnset 5, RAGE
 	learnset 8, HEADBUTT
@@ -3135,7 +3135,7 @@ endc
 	learnset 80, OUTRAGE ; HGSS tutor move
 
 	evos_attacks TaurosPaldeanFire
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 3, LEER ; Tail Whip → similar move
 	learnset 5, RAGE
 	learnset 8, HEADBUTT
@@ -3153,7 +3153,7 @@ endc
 	learnset 80, OUTRAGE ; HGSS tutor move
 
 	evos_attacks TaurosPaldeanWater
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 3, LEER ; Tail Whip → similar move
 	learnset 5, RAGE
 	learnset 8, HEADBUTT
@@ -3172,7 +3172,7 @@ endc
 
 	evos_attacks Magikarp
 	evo_data EVOLVE_LEVEL, 20, GYARADOS, NO_FORM ; preserve pre-evo form
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 15, REVERSAL ; Flail → event move
 
 	evos_attacks Gyarados
@@ -3236,7 +3236,7 @@ endc
 	evo_data EVOLVE_LOCATION, ICE_PATH, GLACEON
 	evo_data EVOLVE_HAPPINESS, TR_MORNDAY, ESPEON
 	evo_data EVOLVE_HAPPINESS, TR_EVENITE, UMBREON
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 5, MUD_SLAP ; Sand Attack → similar move
@@ -3256,7 +3256,7 @@ endc
 
 	evos_attacks Vaporeon
 	learnset 1, GROWL
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 1, WATER_GUN ; evolution move
 	learnset 5, MUD_SLAP ; Sand Attack → similar move
@@ -3276,7 +3276,7 @@ endc
 
 	evos_attacks Jolteon
 	learnset 1, GROWL
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 1, THUNDERSHOCK ; evolution move
 	learnset 5, MUD_SLAP ; Sand Attack → similar move
@@ -3297,7 +3297,7 @@ endc
 
 	evos_attacks Flareon
 	learnset 1, GROWL
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 1, EMBER ; evolution move
 	learnset 5, MUD_SLAP ; Sand Attack → similar move
@@ -3318,7 +3318,7 @@ endc
 
 	evos_attacks Porygon
 	evo_data EVOLVE_TRADE, UPGRADE, PORYGON2
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, CONVERSION
 	learnset 1, TELEPORT ; Sharpen → RBY TM move
 	learnset 7, PSYBEAM
@@ -3374,7 +3374,7 @@ endc
 
 	evos_attacks Kabuto
 	evo_data EVOLVE_LEVEL, 36, KABUTOPS
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL ; Harden → similar move
 	learnset 6, ABSORB
 	learnset 11, MUD_SLAP ; Leer → GSC TM move
@@ -3392,7 +3392,7 @@ endc
 	evos_attacks Kabutops
 	learnset 1, SLASH ; evolution move
 	learnset 1, LOW_KICK ; HGSS tutor move
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL ; Harden → similar move
 	learnset 6, ABSORB
 	learnset 11, MUD_SLAP ; Leer → GSC TM move
@@ -3427,7 +3427,7 @@ endc
 	learnset 81, GIGA_IMPACT
 
 	evos_attacks Snorlax
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 4, DEFENSE_CURL
 	learnset 9, AMNESIA
 	learnset 12, LICK
@@ -3640,7 +3640,7 @@ endc
 	evos_attacks Mew
 	learnset 1, SKETCH ; Reflect Type → new move
 	learnset 1, TELEPORT ; event move
-	learnset 1, TACKLE ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, TRANSFORM
 	learnset 1, CONFUSION ; LGPE move
 	learnset 10, HEADBUTT ; Mega Punch → TM move
@@ -3656,7 +3656,7 @@ endc
 
 	evos_attacks Chikorita
 	evo_data EVOLVE_LEVEL, 16, BAYLEEF
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 6, RAZOR_LEAF
 	learnset 9, POISONPOWDER
@@ -3678,7 +3678,7 @@ endc
 
 	evos_attacks Bayleef
 	evo_data EVOLVE_LEVEL, 32, MEGANIUM
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 6, RAZOR_LEAF
 	learnset 9, POISONPOWDER
@@ -3700,7 +3700,7 @@ endc
 
 	evos_attacks Meganium
 	learnset 1, PETAL_DANCE ; evolution move
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 6, RAZOR_LEAF
 	learnset 9, POISONPOWDER
@@ -3723,7 +3723,7 @@ endc
 
 	evos_attacks Cyndaquil
 	evo_data EVOLVE_LEVEL, 14, QUILAVA
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 5, SMOKESCREEN
 	learnset 8, EMBER
@@ -3743,7 +3743,7 @@ endc
 	evos_attacks Quilava
 	evo_data EVOLVE_LEVEL, 36, TYPHLOSION
 	evo_data EVOLVE_ITEM, DUSK_STONE, TYPHLOSION, HISUIAN_FORM
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 6, SMOKESCREEN
 	learnset 10, EMBER
@@ -3763,7 +3763,7 @@ endc
 
 	evos_attacks TyphlosionPlain
 	learnset 1, FIRE_PUNCH ; evolution move
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 6, SMOKESCREEN
 	learnset 10, EMBER
@@ -3784,7 +3784,7 @@ endc
 	evos_attacks TyphlosionHisuian
 	learnset 1, SHADOW_CLAW ; evolution move
 	learnset 1, ASTONISH ; new move
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 6, SMOKESCREEN
 	learnset 10, EMBER
@@ -3804,7 +3804,7 @@ endc
 
 	evos_attacks Totodile
 	evo_data EVOLVE_LEVEL, 18, CROCONAW
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 6, WATER_GUN
 	learnset 8, BITE
@@ -3826,7 +3826,7 @@ endc
 
 	evos_attacks Croconaw
 	evo_data EVOLVE_LEVEL, 30, FERALIGATR
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 6, WATER_GUN
 	learnset 8, RAGE
@@ -3848,7 +3848,7 @@ endc
 
 	evos_attacks Feraligatr
 	learnset 1, NIGHT_SLASH ; evolution move
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 6, WATER_GUN
 	learnset 8, RAGE
@@ -3871,7 +3871,7 @@ endc
 
 	evos_attacks Sentret
 	evo_data EVOLVE_LEVEL, 15, FURRET
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, FORESIGHT
 	learnset 4, DEFENSE_CURL
 	learnset 7, QUICK_ATTACK
@@ -3890,7 +3890,7 @@ endc
 
 	evos_attacks Furret
 	learnset 1, DIZZY_PUNCH
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, FORESIGHT
 	learnset 1, AGILITY ; evolution move
 	learnset 4, DEFENSE_CURL
@@ -3933,7 +3933,7 @@ endc
 
 	evos_attacks Noctowl
 	learnset 1, DREAM_EATER
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 1, FORESIGHT
 	learnset 4, HYPNOSIS
@@ -3956,7 +3956,7 @@ endc
 
 	evos_attacks Ledyba
 	evo_data EVOLVE_LEVEL, 18, LEDIAN
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, BUG_BITE
 	learnset 5, SUPERSONIC
 	learnset 8, SWIFT
@@ -3974,7 +3974,7 @@ endc
 
 	evos_attacks Ledian
 	learnset 1, SWORDS_DANCE ; evolution move
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, BUG_BITE
 	learnset 5, SUPERSONIC
 	learnset 8, SWIFT
@@ -4122,7 +4122,7 @@ endc
 
 	evos_attacks Cleffa
 	evo_data EVOLVE_HAPPINESS, TR_ANYTIME, CLEFAIRY
-	learnset 1, TACKLE ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, METRONOME ; Copycat → egg move
 	learnset 4, SING
 	learnset 8, SWEET_KISS
@@ -4133,7 +4133,7 @@ endc
 	evos_attacks Igglybuff
 	evo_data EVOLVE_HAPPINESS, TR_ANYTIME, JIGGLYPUFF
 	learnset 1, SING
-	learnset 1, TACKLE ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, DEFENSE_CURL ; Copycat → Defense Curl
 	learnset 4, ROLLOUT ; Defense Curl → tutor move
 	learnset 8, SWEET_KISS
@@ -4228,7 +4228,7 @@ endc
 
 	evos_attacks Mareep
 	evo_data EVOLVE_LEVEL, 15, FLAAFFY
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 4, THUNDER_WAVE
 	learnset 8, THUNDERSHOCK
@@ -4251,7 +4251,7 @@ if DEF(FAITHFUL)
 else
 	evo_data EVOLVE_LEVEL, 36, AMPHAROS
 endc
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 4, THUNDER_WAVE
 	learnset 8, THUNDERSHOCK
@@ -4272,7 +4272,7 @@ endc
 	learnset 1, THUNDERPUNCH ; evolution move
 	learnset 1, FIRE_PUNCH
 	learnset 1, DRAGON_PULSE
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 4, THUNDER_WAVE
 	learnset 8, THUNDERSHOCK
@@ -4305,7 +4305,7 @@ endc
 
 	evos_attacks Marill
 	evo_data EVOLVE_LEVEL, 18, AZUMARILL
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 2, GROWL ; Tail Whip → new move
 	learnset 5, FORESIGHT ; Water Sport → egg move
 	learnset 7, AQUA_JET ; Bubble → egg move
@@ -4322,7 +4322,7 @@ endc
 	learnset 47, HYDRO_PUMP
 
 	evos_attacks Azumarill
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 2, GROWL ; Tail Whip → new move
 	learnset 5, FORESIGHT ; Water Sport → egg move
 	learnset 7, AQUA_JET ; Bubble → egg move
@@ -4370,7 +4370,7 @@ endc
 	learnset 1, ABSORB
 	learnset 4, HEALINGLIGHT ; Synthesis → similar move
 	learnset 6, DEFENSE_CURL; Tail Whip → tutor move
-	learnset 8, TACKLE
+	learnset 8, TACKLE_SCRATCH
 	learnset 10, CONFUSION ; Fairy Wind → egg move
 	learnset 12, POISONPOWDER
 	learnset 14, STUN_SPORE
@@ -4392,7 +4392,7 @@ endc
 	learnset 1, ABSORB
 	learnset 4, HEALINGLIGHT ; Synthesis → similar move
 	learnset 6, DEFENSE_CURL; Tail Whip → tutor move
-	learnset 8, TACKLE
+	learnset 8, TACKLE_SCRATCH
 	learnset 10, CONFUSION ; Fairy Wind → egg move
 	learnset 12, POISONPOWDER
 	learnset 14, STUN_SPORE
@@ -4413,7 +4413,7 @@ endc
 	learnset 1, ABSORB
 	learnset 4, HEALINGLIGHT ; Synthesis → similar move
 	learnset 6, DEFENSE_CURL; Tail Whip → tutor move
-	learnset 8, TACKLE
+	learnset 8, TACKLE_SCRATCH
 	learnset 10, CONFUSION ; Fairy Wind → egg move
 	learnset 12, POISONPOWDER
 	learnset 14, STUN_SPORE
@@ -4432,7 +4432,7 @@ endc
 
 	evos_attacks Aipom
 	evo_data EVOLVE_MOVE, DOUBLE_SLAP, AMBIPOM
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 4, MUD_SLAP ; Sand Attack → similar move
 	learnset 8, ASTONISH
@@ -4466,7 +4466,7 @@ endc
 	learnset 43, SEED_BOMB
 
 	evos_attacks Sunflora
-	learnset 1, TACKLE ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, ABSORB
 if !DEF(FAITHFUL)
 	learnset 1, EMBER ; evolution move
@@ -4495,7 +4495,7 @@ endc
 
 	evos_attacks Yanma
 	evo_data EVOLVE_MOVE, ANCIENTPOWER, YANMEGA
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, FORESIGHT
 	learnset 1, BUG_BITE
 	learnset 6, QUICK_ATTACK
@@ -4539,7 +4539,7 @@ endc
 	evo_data EVOLVE_LEVEL, 20, CLODSIRE
 	learnset 1, MUD_SLAP ; Mud Shot → similar move
 	learnset 1, LEER ; Tail Whip → similar move
-	learnset 5, TACKLE
+	learnset 5, TACKLE_SCRATCH
 	learnset 9, POISON_STING ; Poison Tail → similar move
 	learnset 15, HEADBUTT ; Slam → tutor move
 	learnset 19, RECOVER ; Mud Bomb → egg move
@@ -4567,7 +4567,7 @@ endc
 
 	evos_attacks Espeon
 	learnset 1, GROWL
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 1, CONFUSION ; evolution move
 	learnset 5, MUD_SLAP ; Sand Attack → similar move
@@ -4587,7 +4587,7 @@ endc
 
 	evos_attacks Umbreon
 	learnset 1, GROWL
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 1, PURSUIT ; evolution move
 	learnset 5, MUD_SLAP ; Sand Attack → similar move
@@ -4629,7 +4629,7 @@ endc
 	learnset 1, POWER_GEM
 	learnset 1, HIDDEN_POWER
 	learnset 1, CURSE
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 5, GROWL
 	learnset 9, WATER_GUN
 	learnset 14, CONFUSION
@@ -4650,7 +4650,7 @@ endc
 	learnset 1, POWER_GEM
 	learnset 1, HIDDEN_POWER
 	learnset 1, CURSE
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 5, GROWL
 	learnset 9, ACID
 	learnset 14, CONFUSION
@@ -4702,7 +4702,7 @@ endc
 	evo_data EVOLVE_MOVE, ZEN_HEADBUTT, FARIGIRAF
 	FarigirafEvosAttacks:
 	learnset 1, ASTONISH
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 1, CONFUSION
 	learnset 5, FORESIGHT ; Odor Sleuth → egg move
@@ -4724,7 +4724,7 @@ endc
 
 	evos_attacks Pineco
 	evo_data EVOLVE_LEVEL, 31, FORRETRESS
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, PROTECT
 	learnset 6, FOCUS_ENERGY ; Self-Destruct → TCG move
 	learnset 9, BUG_BITE
@@ -4744,7 +4744,7 @@ endc
 	learnset 1, FLASH_CANNON ; Mirror Shot → TM move ; evolution move
 	learnset 1, AGILITY ; Autotomize → similar move
 	learnset 1, TOXIC_SPIKES
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, PROTECT
 	learnset 6, FOCUS_ENERGY ; Self-Destruct → TCG move
 	learnset 9, BUG_BITE
@@ -4829,7 +4829,7 @@ endc
 
 	evos_attacks Steelix
 	learnset 1, IRON_TAIL ; evolution move
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL ; Harden → similar move
 	learnset 1, WRAP ; Bind → similar move
 	learnset 4, CURSE
@@ -4852,7 +4852,7 @@ endc
 
 	evos_attacks Snubbull
 	evo_data EVOLVE_LEVEL, 23, GRANBULL
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, SCARY_FACE
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 1, CHARM
@@ -4870,7 +4870,7 @@ endc
 	learnset 61, CLOSE_COMBAT
 
 	evos_attacks Granbull
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, SCARY_FACE
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 1, CHARM
@@ -4891,7 +4891,7 @@ endc
 	evos_attacks QwilfishPlain
 	learnset 1, WATER_GUN
 	learnset 1, SPIKES
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, POISON_STING
 	learnset 5, DEFENSE_CURL ; Harden → TM move
 	learnset 9, MINIMIZE
@@ -4914,7 +4914,7 @@ endc
 	evo_data EVOLVE_LEVEL, 33, OVERQWIL
 	learnset 1, AQUA_JET ; Water Gun → SV TM move
 	learnset 1, SPIKES
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, POISON_STING
 	learnset 5, DEFENSE_CURL ; Harden → TM move
 	learnset 9, MINIMIZE
@@ -4975,7 +4975,7 @@ endc
 
 	evos_attacks Heracross
 	learnset 1, NIGHT_SLASH
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 1, HEADBUTT
 	learnset 1, ENDURE
@@ -4993,7 +4993,7 @@ endc
 
 	evos_attacks SneaselPlain
 	evo_data EVOLVE_HOLDING, RAZOR_CLAW, TR_EVENITE, WEAVILE
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 1, BITE ; Taunt → egg move
 	learnset 8, QUICK_ATTACK
@@ -5013,7 +5013,7 @@ endc
 
 	evos_attacks SneaselHisuian
 	evo_data EVOLVE_HOLDING, RAZOR_CLAW, TR_MORNDAY, SNEASLER
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 1, BITE ; Taunt → egg move
 	learnset 8, QUICK_ATTACK
@@ -5035,7 +5035,7 @@ endc
 	evos_attacks Teddiursa
 	evo_data EVOLVE_LEVEL, 30, URSARING
 	learnset 1, THIEF ; Covet → TM move
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL ; Baby-Doll Eyes → similar move
 	learnset 1, LICK
 	learnset 1, FOCUS_ENERGY ; Fake Tears → egg move
@@ -5057,7 +5057,7 @@ endc
 	evo_data EVOLVE_LOCATION, MYSTRI_STAGE, URSALUNA
 	learnset 1, GUNK_SHOT ; HGSS tutor move
 	learnset 1, THIEF ; Covet → TM move
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 1, LICK
 	learnset 1, FOCUS_ENERGY ; Fake Tears → egg move
@@ -5113,7 +5113,7 @@ endc
 
 	evos_attacks Swinub
 	evo_data EVOLVE_LEVEL, 33, PILOSWINE
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, FORESIGHT ; Odor Sleuth → similar move
 	learnset 5, BITE ; Mud Sport → egg move
 	learnset 8, ICE_SHARD ; Powder Snow → Ice Shard
@@ -5151,7 +5151,7 @@ endc
 	learnset 58, AMNESIA
 
 	evos_attacks CorsolaPlain
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL ; Harden → similar move
 	learnset 4, WATER_GUN ; Bubble → similar move
 	learnset 8, ROLLOUT ; Recover → TM move
@@ -5174,7 +5174,7 @@ endc
 
 	evos_attacks CorsolaGalarian
 	evo_data EVOLVE_LEVEL, 38, CURSOLA, PLAIN_FORM
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL ; Harden → similar move
 	learnset 5, ASTONISH
 	learnset 10, DISABLE
@@ -5259,7 +5259,7 @@ endc
 
 	evos_attacks Mantine
 	learnset 1, GUST ; event move
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, WATER_GUN ; Bubble → similar move
 	learnset 3, SUPERSONIC
 	learnset 7, BUBBLE_BEAM
@@ -5356,7 +5356,7 @@ endc
 	evos_attacks Phanpy
 	evo_data EVOLVE_LEVEL, 25, DONPHAN
 	learnset 1, FORESIGHT ; Odor Sleuth → similar move
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 1, DEFENSE_CURL
 	learnset 6, REVERSAL ; Flail → similar move
@@ -5390,7 +5390,7 @@ endc
 
 	evos_attacks Porygon2
 	evo_data EVOLVE_TRADE, DUBIOUS_DISC, PORYGON_Z
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, CONVERSION
 	learnset 1, DEFENSE_CURL
 	learnset 7, PSYBEAM
@@ -5412,7 +5412,7 @@ endc
 	evo_data EVOLVE_LOCATION, SNOWTOP_MOUNTAIN, WYRDEER
 	evo_data EVOLVE_LOCATION, SINJOH_RUINS, WYRDEER
 	evo_data EVOLVE_LOCATION, MYSTRI_STAGE, WYRDEER
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 3, LEER
 	learnset 7, ASTONISH
 	learnset 10, HYPNOSIS
@@ -5457,7 +5457,7 @@ evos_attacks Smeargle
 	evo_data EVOLVE_STAT, 20, ATK_LT_DEF, HITMONCHAN
 	evo_data EVOLVE_STAT, 20, ATK_GT_DEF, HITMONLEE
 	evo_data EVOLVE_STAT, 20, ATK_EQ_DEF, HITMONTOP
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, RAGE ; Fake Out → event move
 	learnset 1, FORESIGHT
 
@@ -5481,7 +5481,7 @@ evos_attacks Smeargle
 	evos_attacks Smoochum
 	evo_data EVOLVE_LEVEL, 30, JYNX
 	learnset 1, LICK
-	learnset 1, TACKLE ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 4, ICY_WIND ; Powder Snow → TM move
 	learnset 8, METRONOME ; Copycat → Jynx RBY TM move
 	learnset 12, CONFUSION
@@ -5530,7 +5530,7 @@ evos_attacks Smeargle
 	learnset 43, FIRE_BLAST
 
 	evos_attacks Miltank
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 3, GROWL
 	learnset 5, DEFENSE_CURL
 	learnset 8, STOMP
@@ -5548,7 +5548,7 @@ evos_attacks Smeargle
 
 	evos_attacks Blissey
 	learnset 1, DEFENSE_CURL
-	learnset 1, TACKLE ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, GROWL
 	learnset 5, LEER ; Tail Whip → similar move
 	learnset 9, SWEET_KISS ; Refresh → Happiny move
@@ -5625,7 +5625,7 @@ evos_attacks Smeargle
 
 	evos_attacks Larvitar
 	evo_data EVOLVE_LEVEL, 30, PUPITAR
-	learnset 1, TACKLE ; Sw/Sh move
+	learnset 1, TACKLE_SCRATCH ; Sw/Sh move
 	learnset 1, BITE
 	learnset 1, LEER
 	learnset 5, SANDSTORM
@@ -5646,7 +5646,7 @@ evos_attacks Smeargle
 	evos_attacks Pupitar
 	evo_data EVOLVE_LEVEL, 55, TYRANITAR
 	learnset 1, DEFENSE_CURL ; evolution move
-	learnset 1, TACKLE ; Sw/Sh move
+	learnset 1, TACKLE_SCRATCH ; Sw/Sh move
 	learnset 1, BITE
 	learnset 1, LEER
 	learnset 5, SANDSTORM
@@ -5668,7 +5668,7 @@ evos_attacks Smeargle
 	learnset 1, STOMP ; evolution move
 	learnset 1, LOW_KICK ; HGSS tutor move
 	learnset 1, DRAGONBREATH ; GSC TM move
-	learnset 1, TACKLE ; Sw/Sh move
+	learnset 1, TACKLE_SCRATCH ; Sw/Sh move
 	learnset 1, BITE
 	learnset 1, LEER
 	learnset 5, SANDSTORM
@@ -5762,7 +5762,7 @@ evos_attacks Smeargle
 
 	evos_attacks Ambipom
 	learnset 1, HEADBUTT ; Dual Chop → tutor move
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 4, MUD_SLAP ; Sand Attack → similar move
 	learnset 8, ASTONISH
@@ -5837,7 +5837,7 @@ evos_attacks Smeargle
 	evo_data EVOLVE_ITEM, ICE_STONE, MR__MIME, GALARIAN_FORM
 	learnset 1, BARRIER
 	learnset 1, CONFUSION
-	learnset 1, TACKLE  ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH  ; Pound → similar move
 	learnset 4, HYPNOSIS ; Copycat → egg move
 	learnset 8, CALM_MIND ; Meditate → TM move
 	learnset 11, DOUBLE_SLAP
@@ -5858,7 +5858,7 @@ evos_attacks Smeargle
 	evos_attacks Happiny
 	evo_data EVOLVE_HOLDING, OVAL_STONE, TR_MORNDAY, CHANSEY
 	learnset 1, MINIMIZE
-	learnset 1, TACKLE ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, METRONOME ; Copycat → egg move
 	learnset 4, DEFENSE_CURL
 	learnset 8, SWEET_KISS
@@ -5870,7 +5870,7 @@ evos_attacks Smeargle
 	evo_data EVOLVE_HAPPINESS, TR_ANYTIME, SNORLAX
 	learnset 1, SWEET_KISS ; Recycle → event move
 	learnset 1, METRONOME
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 4, DEFENSE_CURL
 	learnset 9, AMNESIA
 	learnset 12, LICK
@@ -5889,7 +5889,7 @@ evos_attacks Smeargle
 	evos_attacks Mantyke
 	evo_data EVOLVE_PARTY, REMORAID, MANTINE
 	learnset 1, GUST ; event move
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, WATER_GUN ; Bubble → similar move
 	learnset 3, SUPERSONIC
 	learnset 7, BUBBLE_BEAM
@@ -5906,7 +5906,7 @@ evos_attacks Smeargle
 	learnset 49, HYDRO_PUMP
 
 	evos_attacks Weavile
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 1, BITE ; Taunt → egg move
 	learnset 8, QUICK_ATTACK
@@ -5928,7 +5928,7 @@ evos_attacks Smeargle
 	learnset 1, MIRROR_COAT
 	learnset 1, BARRIER
 	learnset 1, SUPERSONIC
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 5, THUNDERSHOCK
 	learnset 7, THUNDER_WAVE
 	learnset 11, QUICK_ATTACK ; Magnet Bomb → TCG move
@@ -5968,7 +5968,7 @@ evos_attacks Smeargle
 	evos_attacks Rhyperior
 	learnset 1, OUTRAGE ; Hammer Arm → HGSS tutor move ; evolution move
 	learnset 1, POISON_JAB
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, MUD_SLAP ; Sand-Attack → similar move
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 3, HEADBUTT
@@ -6059,7 +6059,7 @@ evos_attacks Smeargle
 	evos_attacks Yanmega
 	learnset 1, DRAGONBREATH ; evolution move
 	learnset 1, NIGHT_SLASH
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, FORESIGHT
 	learnset 1, BUG_BITE
 	learnset 6, QUICK_ATTACK
@@ -6085,7 +6085,7 @@ endc
 
 	evos_attacks Leafeon
 	learnset 1, GROWL
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 1, RAZOR_LEAF ; evolution move
 	learnset 5, MUD_SLAP ; Sand Attack → similar move
@@ -6105,7 +6105,7 @@ endc
 
 	evos_attacks Glaceon
 	learnset 1, GROWL
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 1, ICY_WIND ; evolution move
 	learnset 5, MUD_SLAP ; Sand Attack → similar move
@@ -6146,7 +6146,7 @@ endc
 
 	evos_attacks PorygonZ
 	learnset 1, TRICK_ROOM
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, CONVERSION
 	learnset 1, NASTY_PLOT ; evolution move
 	learnset 7, PSYBEAM
@@ -6165,7 +6165,7 @@ endc
 
 	evos_attacks Sylveon
 	learnset 1, GROWL
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 1, DISARM_VOICE ; evolution move
 	learnset 5, MUD_SLAP ; Sand Attack → similar move
@@ -6190,7 +6190,7 @@ endc
 	learnset 1, ASTONISH ; Fake Out → new move
 	learnset 1, GROWL
 	learnset 1, HONE_CLAWS
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 12, PAY_DAY
 	learnset 16, METAL_CLAW
 	learnset 20, PURSUIT ; Taunt → new move
@@ -6204,7 +6204,7 @@ endc
 
 	evos_attacks Cursola
 	learnset 1, PERISH_SONG
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL ; Harden → similar move
 	learnset 1, ASTONISH
 	learnset 1, DISABLE
@@ -6256,7 +6256,7 @@ endc
 	learnset 1, REFLECT
 	learnset 1, SAFEGUARD
 	learnset 1, DAZZLINGLEAM
-	learnset 1, TACKLE ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, RAPID_SPIN
 	learnset 1, BATON_PASS
 	learnset 1, ICE_SHARD
@@ -6274,7 +6274,7 @@ endc
 
 	evos_attacks Wyrdeer
 	learnset 1, EXTRASENSORY ; evolution move
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 3, LEER
 	learnset 7, ASTONISH
 	learnset 10, HYPNOSIS
@@ -6315,7 +6315,7 @@ endc
 	learnset 1, BULLDOZE ; evolution move
 	learnset 1, GUNK_SHOT ; HGSS tutor move
 	learnset 1, THIEF ; Covet → TM move
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 1, LICK
 	learnset 1, FOCUS_ENERGY ; Fake Tears → egg move
@@ -6336,7 +6336,7 @@ endc
 	learnset 1, BULLDOZE ; evolution move
 	learnset 1, GUNK_SHOT ; HGSS tutor move
 	learnset 1, THIEF ; Covet → TM move
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 1, LICK
 	learnset 1, HEALINGLIGHT ; Moonlight → similar move
@@ -6354,7 +6354,7 @@ endc
 	learnset 85, GUNK_SHOT ; SV TM move
 
 	evos_attacks Sneasler
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 1, BITE ; Taunt → egg move
 	learnset 8, QUICK_ATTACK
@@ -6375,7 +6375,7 @@ endc
 	evos_attacks Overqwil
 	learnset 1, AQUA_JET ; Water Gun → SV TM move
 	learnset 1, SPIKES
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, POISON_STING
 	learnset 5, DEFENSE_CURL ; Harden → TM move
 	learnset 9, MINIMIZE
@@ -6425,7 +6425,7 @@ endc
 	learnset 1, MEGAHORN ; evolution move
 	learnset 1, MUD_SLAP ; Mud Shot → similar move
 	learnset 1, LEER ; Tail Whip → similar move
-	learnset 5, TACKLE
+	learnset 5, TACKLE_SCRATCH
 	learnset 9, POISON_STING ; Poison Tail → similar move
 	learnset 15, HEADBUTT ; Slam → tutor move
 	learnset 19, RECOVER ; Mud Bomb → egg move
@@ -6440,7 +6440,7 @@ endc
 	learnset 1, SHADOW_CLAW ; Shadow Punch → similar move ; evolution move
 	learnset 1, OUTRAGE
 	learnset 1, RAGE
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, LOW_KICK
 	learnset 1, LEER
 	learnset 1, FOCUS_ENERGY
@@ -6483,11 +6483,11 @@ endc
 
 	evos_attacks Feebas
 	evo_data EVOLVE_HAPPINESS, TR_ANYTIME, MILOTIC
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 15, REVERSAL ; Flail → event move
 
 	evos_attacks Milotic
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, REVERSAL ; Flail → event move
 	learnset 1, WATER_GUN
 	learnset 1, WATER_PULSE ; evolution move
@@ -6509,12 +6509,12 @@ endc
 
 	evos_attacks Beldum
 	evo_data EVOLVE_LEVEL, 20, METANG
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, TAKE_DOWN
 
 	evos_attacks Metang
 	evo_data EVOLVE_LEVEL, 45, METAGROSS
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, TAKE_DOWN
 	learnset 1, BULLET_PUNCH
 	learnset 1, CONFUSION ; evolution move
@@ -6534,7 +6534,7 @@ endc
 	learnset 74, HYPER_BEAM
 
 	evos_attacks Metagross
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, TAKE_DOWN
 	learnset 1, CONFUSION
 	learnset 1, BULLET_PUNCH
@@ -6557,7 +6557,7 @@ endc
 
 	evos_attacks Gible
 	evo_data EVOLVE_LEVEL, 24, GABITE
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 3, MUD_SLAP ; Sand Attack → similar move
 	learnset 7, DRAGONBREATH
 	learnset 13, SANDSTORM
@@ -6573,7 +6573,7 @@ endc
 
 	evos_attacks Gabite
 	evo_data EVOLVE_LEVEL, 48, GARCHOMP
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, MUD_SLAP ; Sand Attack → similar move
 	learnset 1, DOUBLE_KICK ; Dual Chop → similar move ; evolution move
 	learnset 7, DRAGONBREATH
@@ -6589,7 +6589,7 @@ endc
 	learnset 49, OUTRAGE ; Dragon Rush → new move
 
 	evos_attacks Garchomp
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, CRUNCH ; evolution move
 	learnset 1, MUD_SLAP ; Sand Attack → similar move
 	learnset 1, DOUBLE_KICK ; Dual Chop → similar move
@@ -6649,7 +6649,7 @@ endc
 	learnset 60, CLOSE_COMBAT
 
 	evos_attacks Absol
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, FEINT_ATTACK
 	learnset 4, LEER
 	learnset 9, SNARL ; Taunt → Snarl
@@ -6701,7 +6701,7 @@ endc
 	evo_data EVOLVE_LEVEL, 54, BAXCALIBUR
 	learnset 1, IRON_TAIL
 	learnset 1, LEER
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 6, ICY_WIND
 	learnset 12, DRAGONBREATH
 	learnset 18, FOCUS_ENERGY
@@ -6717,7 +6717,7 @@ endc
 	learnset 1, IRON_TAIL
 	learnset 1, HAIL
 	learnset 1, LEER
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, ICE_SHARD
 	learnset 6, ICY_WIND
 	learnset 12, DRAGONBREATH
@@ -6855,7 +6855,7 @@ endc
 	evos_attacks Rowlet
 	evo_data EVOLVE_LEVEL, 17, DARTRIX
 	learnset 1, GROWL
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 3, RAZOR_LEAF
 	learnset 6, ASTONISH
 	learnset 9, PECK
@@ -6874,7 +6874,7 @@ endc
 	learnset 1, ASTONISH
 	learnset 1, GROWL
 	learnset 1, RAZOR_LEAF
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 9, PECK
 	learnset 12, QUICK_ATTACK
 	learnset 15, RAZOR_LEAF
@@ -6893,7 +6893,7 @@ endc
 	learnset 1, RAZOR_LEAF
 	learnset 1, SHADOW_CLAW
 	learnset 1, SUCKER_PUNCH
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, U_TURN
 	learnset 9, PECK
 	learnset 12, QUICK_ATTACK
@@ -6941,7 +6941,7 @@ endc
 
 	evos_attacks Litten
 	evo_data EVOLVE_LEVEL, 17, TORRACAT
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 3, EMBER
 	learnset 6, LICK
@@ -6958,7 +6958,7 @@ endc
 
 	evos_attacks Torracat
 	evo_data EVOLVE_LEVEL, 34, INCINEROAR
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 1, EMBER
 	learnset 1, LICK
@@ -7008,7 +7008,7 @@ endc
 
 	evos_attacks Popplio
 	evo_data EVOLVE_LEVEL, 17, BRIONNE
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 1, WATER_GUN
 	learnset 4, DISARM_VOICE
@@ -7025,7 +7025,7 @@ endc
 
 	evos_attacks Brionne
 	evo_data EVOLVE_LEVEL, 34, PRIMARINA
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 1, WATER_GUN
 	learnset 1, DISARM_VOICE
@@ -7041,7 +7041,7 @@ endc
 	learnset 52, HYDRO_PUMP
 
 	evos_attacks Primarina
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 1, WATER_GUN
 	learnset 1, DISARM_VOICE
@@ -7085,7 +7085,7 @@ endc
 
 	evos_attacks Falinks
 	learnset 1, PROTECT
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 5, ROCK_SMASH
 	learnset 10, FOCUS_ENERGY
 	learnset 15, HEADBUTT
@@ -7173,7 +7173,7 @@ endc
 	evo_data EVOLVE_LEVEL, 33, SLIGGOO, PLAIN_FORM
 	evo_data EVOLVE_ITEM, ODD_SOUVENIR, SLIGGOO, HISUIAN_FORM
 	learnset 1, ABSORB
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 4, BUBBLE_BEAM
 	learnset 7, PROTECT
 	learnset 10, DRAGONBREATH
@@ -7189,7 +7189,7 @@ endc
 	evos_attacks SliggooPlain
 	evo_data EVOLVE_LEVEL, 50, GOODRA, PLAIN_FORM
 	learnset 1, ABSORB
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 4, BUBBLE_BEAM
 	learnset 7, PROTECT
 	learnset 10, DRAGONBREATH
@@ -7208,7 +7208,7 @@ endc
 	learnset 45, BODY_SLAM
 
 	evos_attacks GoodraPlain
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, ABSORB
 	learnset 4, BUBBLE_BEAM
 	learnset 7, PROTECT
@@ -7232,7 +7232,7 @@ endc
 	evos_attacks SliggooHisuian
 	evo_data EVOLVE_LEVEL, 50, GOODRA, HISUIAN_FORM
 	learnset 1, ABSORB
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 4, BUBBLE_BEAM
 	learnset 7, PROTECT
 	learnset 10, DRAGONBREATH
@@ -7252,7 +7252,7 @@ endc
 
 	evos_attacks GoodraHisuian
 	learnset 1, ABSORB
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 4, BUBBLE_BEAM
 	learnset 7, PROTECT
 	learnset 10, DRAGONBREATH
@@ -7274,7 +7274,7 @@ endc
 
 	evos_attacks Salandit
 	evo_data EVOLVE_LEVEL, 33, SALAZZLE
-	learnset 1, SCRATCH
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, TOXIC
 	learnset 5, EMBER
 	learnset 8, SWEET_KISS
@@ -7291,7 +7291,7 @@ endc
 	learnset 1, EMBER
 	learnset 1, SNARL
 	learnset 1, SWAGGER
-	learnset 1, TACKLE
+	learnset 1, TACKLE_SCRATCH
 	learnset 1, TOXIC
 	learnset 1, SWEET_KISS
 	learnset 13, DRAGON_RAGE

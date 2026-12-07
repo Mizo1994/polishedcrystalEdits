@@ -5,6 +5,7 @@ INCLUDE "data/moves/critical_hit_moves.asm"
 INCLUDE "data/moves/reversal_power.asm"
 INCLUDE "data/pokemon/fury_attack_users.asm"
 INCLUDE "data/pokemon/elem_fang_users.asm"
+INCLUDE "data/pokemon/scratch_users.asm"
 INCLUDE "data/pokemon/withdraw_harden_users.asm"
 INCLUDE "data/types/inverse_type_matchups.asm"
 INCLUDE "data/types/type_matchups.asm"
@@ -4849,6 +4850,15 @@ UpdateMoveData:
 
 	call GetFixedMoveStruct
 	call GetMoveName
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	ld de, wStringBuffer1
+	call AdjustMoveNameForSpecies
 	jmp CopyName1
 
 IsOpponentLeafGuardActive:
@@ -6735,6 +6745,10 @@ CheckBattleAnimSubstitution:
 	ld de, ANIM_ICE_FANG
 	ld hl, ElemFangUsers
 	jr z, .check_species_list
+	cp TACKLE_SCRATCH
+	ld de, ANIM_SCRATCH
+	ld hl, ScratchUsers
+	jr z, .check_species_list
 	cp DEFENSE_CURL
 	ret nz
 
@@ -6768,27 +6782,47 @@ CheckBattleAnimSubstitution:
 	db 0
 
 AdjustMoveNameForSpecies::
-; Elemental fang users see Fire/Ice/Thunder Punch as Fire/Ice/Thunder Fang.
-; This only changes the displayed name; the move itself is unchanged.
+; Some moves are shown under a different name depending on the Pokemon using
+; them (see MoveNameVariants). This only changes the displayed name; the move
+; itself is unchanged.
 ; input: [wNamedObjectIndex] = move, c = species, b = form,
 ;        de = buffer holding the move name
 ; output: name at de replaced if applicable
+	push de
+	push bc
+	ld hl, MoveNameVariants
+.next
+	ld a, [hl]
+	and a
+	jr z, .done
 	ld a, [wNamedObjectIndex]
-	ld hl, .FireFang
-	cp FIRE_PUNCH
-	jr z, .check
-	ld hl, .IceFang
-	cp ICE_PUNCH
-	jr z, .check
-	ld hl, .ThunderFang
-	cp THUNDERPUNCH
-	ret nz
-.check
+	cp [hl]
+	jr z, .try
+.skip
+	ld de, MOVE_NAME_VARIANT_SIZE
+	add hl, de
+	jr .next
+
+.try
 	push hl
-	ld hl, ElemFangUsers
-	call GetSpeciesAndFormIndexFromHL
+	inc hl
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	call GetSpeciesAndFormIndexFromHL ; clobbers bc
 	pop hl
-	ret nc
+	pop bc
+	push bc
+	jr nc, .skip
+	; found: hl = variant entry
+	inc hl
+	inc hl
+	inc hl
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	pop bc
+	pop de
 .copy
 	ld a, [hli]
 	ld [de], a
@@ -6797,6 +6831,33 @@ AdjustMoveNameForSpecies::
 	jr nz, .copy
 	ret
 
+.done
+	pop bc
+	pop de
+	ret
+
+MoveNameVariants:
+; move, Pokemon that use the variant, displayed name. First match wins.
+	db TACKLE_SCRATCH
+	dw ScratchUsers, .Scratch
+	db FURY_STRIKES
+	dw FuryAttackUsers, .FuryAttack
+	db DEFENSE_CURL
+	dw WithdrawUsers, .Withdraw
+	db DEFENSE_CURL
+	dw HardenUsers, .Harden
+	db FIRE_PUNCH
+	dw ElemFangUsers, .FireFang
+	db ICE_PUNCH
+	dw ElemFangUsers, .IceFang
+	db THUNDERPUNCH
+	dw ElemFangUsers, .ThunderFang
+	db 0
+
+.Scratch:     db "Scratch@"
+.FuryAttack:  db "Fury Attack@"
+.Withdraw:    db "Withdraw@"
+.Harden:      db "Harden@"
 .FireFang:    db "Fire Fang@"
 .IceFang:     db "Ice Fang@"
 .ThunderFang: db "Thunder Fang@"

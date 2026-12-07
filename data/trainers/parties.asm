@@ -110,7 +110,7 @@ FalknerGroup:
 	tr_mon 11, HOOTHOOT, MALE
 		tr_extra INSOMNIA
 		tr_evs 32 HP
-		tr_moves TACKLE, HYPNOSIS, PECK, CONFUSION
+		tr_moves TACKLE_SCRATCH, HYPNOSIS, PECK, CONFUSION
 	tr_mon 13, PIDGEOTTO @ PECHA_BERRY, MALE
 		tr_extra KEEN_EYE
 		tr_evs 32 HP
@@ -1606,7 +1606,7 @@ Rival1Group:
 	tr_mon 18, MAGNEMITE
 		tr_extra MAGNET_PULL
 		tr_evs 104 Spe
-		tr_moves TACKLE, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
+		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
 	tr_mon 19, DROWZEE, MALE
 		tr_extra INSOMNIA
 		tr_evs 104 Spe
@@ -1629,7 +1629,7 @@ Rival1Group:
 	tr_mon 18, MAGNEMITE
 		tr_extra MAGNET_PULL
 		tr_evs 104 Spe
-		tr_moves TACKLE, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
+		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
 	tr_mon 19, DROWZEE, MALE
 		tr_extra INSOMNIA
 		tr_evs 104 Spe
@@ -1652,7 +1652,7 @@ Rival1Group:
 	tr_mon 18, MAGNEMITE
 		tr_extra MAGNET_PULL
 		tr_evs 104 Spe
-		tr_moves TACKLE, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
+		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
 	tr_mon 19, DROWZEE, MALE
 		tr_extra INSOMNIA
 		tr_evs 104 Spe
@@ -2101,7 +2101,7 @@ Rival2Group:
 	tr_mon 14, EEVEE, MALE
 		tr_extra RUN_AWAY
 		tr_evs 72 Atk
-		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
+		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
 	tr_mon 16, ZUBAT, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 72 Atk
@@ -2109,7 +2109,7 @@ Rival2Group:
 	tr_mon 15, HERACROSS, MALE
 		tr_extra GUTS
 		tr_evs 72 Atk
-		tr_moves TACKLE, LEER, ENDURE, HEADBUTT
+		tr_moves TACKLE_SCRATCH, LEER, ENDURE, HEADBUTT
 	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 72 Atk
@@ -2120,7 +2120,7 @@ Rival2Group:
 	tr_mon 14, EEVEE, MALE
 		tr_extra RUN_AWAY
 		tr_evs 72 Atk
-		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
+		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
 	tr_mon 16, ZUBAT, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 72 Atk
@@ -2128,7 +2128,7 @@ Rival2Group:
 	tr_mon 15, HERACROSS, MALE
 		tr_extra GUTS
 		tr_evs 72 Atk
-		tr_moves TACKLE, LEER, ENDURE, HEADBUTT
+		tr_moves TACKLE_SCRATCH, LEER, ENDURE, HEADBUTT
 	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt
@@ -2139,7 +2139,7 @@ Rival2Group:
 	tr_mon 14, EEVEE, MALE
 		tr_extra RUN_AWAY
 		tr_evs 72 Atk
-		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
+		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
 	tr_mon 16, ZUBAT, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 72 Atk
@@ -2147,7 +2147,7 @@ Rival2Group:
 	tr_mon 15, HERACROSS, MALE
 		tr_extra GUTS
 		tr_evs 72 Atk
-		tr_moves TACKLE, LEER, ENDURE, HEADBUTT
+		tr_moves TACKLE_SCRATCH, LEER, ENDURE, HEADBUTT
 	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 72 Spe
@@ -2166,11 +2166,11 @@ Rival2Group:
 	tr_mon 19, HERACROSS, MALE
 		tr_extra GUTS
 		tr_evs 104 Atk
-		tr_moves TACKLE, LEER, ENDURE, HEADBUTT
+		tr_moves TACKLE_SCRATCH, LEER, ENDURE, HEADBUTT
 	tr_mon 20, PORYGON
 		tr_extra TRACE
 		tr_evs 104 SAt
-		tr_moves TACKLE, CONVERSION, PSYBEAM, AGILITY
+		tr_moves TACKLE_SCRATCH, CONVERSION, PSYBEAM, AGILITY
 	tr_mon 22, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 72 Atk, 32 SAt
@@ -2189,11 +2189,11 @@ Rival2Group:
 	tr_mon 19, HERACROSS, MALE
 		tr_extra GUTS
 		tr_evs 104 Atk
-		tr_moves TACKLE, LEER, ENDURE, HEADBUTT
+		tr_moves TACKLE_SCRATCH, LEER, ENDURE, HEADBUTT
 	tr_mon 20, PORYGON
 		tr_extra TRACE
 		tr_evs 104 SAt
-		tr_moves TACKLE, CONVERSION, PSYBEAM, AGILITY
+		tr_moves TACKLE_SCRATCH, CONVERSION, PSYBEAM, AGILITY
 	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt, 32 Spe
@@ -2212,11 +2212,11 @@ Rival2Group:
 	tr_mon 19, HERACROSS, MALE
 		tr_extra GUTS
 		tr_evs 104 Atk
-		tr_moves TACKLE, LEER, ENDURE, HEADBUTT
+		tr_moves TACKLE_SCRATCH, LEER, ENDURE, HEADBUTT
 	tr_mon 20, PORYGON
 		tr_extra TRACE
 		tr_evs 104 SAt
-		tr_moves TACKLE, CONVERSION, PSYBEAM, AGILITY
+		tr_moves TACKLE_SCRATCH, CONVERSION, PSYBEAM, AGILITY
 	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 32 Atk, 72 Spe
@@ -2377,7 +2377,7 @@ Rival2Group:
 	tr_mon 14, EEVEE, MALE
 		tr_extra RUN_AWAY
 		tr_evs 72 Atk
-		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
+		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
 	tr_mon 16, MURKROW, MALE
 		tr_extra SUPER_LUCK
 		tr_evs 72 Atk
@@ -2385,7 +2385,7 @@ Rival2Group:
 	tr_mon 15, WOOPER, MALE | PALDEAN_FORM
 		tr_extra POISON_POINT
 		tr_evs 72 SAt
-		tr_moves POISON_STING, TACKLE, MUD_SLAP, TOXIC
+		tr_moves POISON_STING, TACKLE_SCRATCH, MUD_SLAP, TOXIC
 	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 72 Atk
@@ -2396,7 +2396,7 @@ Rival2Group:
 	tr_mon 14, EEVEE, MALE
 		tr_extra RUN_AWAY
 		tr_evs 72 Atk
-		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
+		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
 	tr_mon 16, MURKROW, MALE
 		tr_extra SUPER_LUCK
 		tr_evs 72 Atk
@@ -2404,7 +2404,7 @@ Rival2Group:
 	tr_mon 15, WOOPER, MALE | PALDEAN_FORM
 		tr_extra POISON_POINT
 		tr_evs 72 SAt
-		tr_moves POISON_STING, TACKLE, MUD_SLAP, TOXIC
+		tr_moves POISON_STING, TACKLE_SCRATCH, MUD_SLAP, TOXIC
 	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt
@@ -2415,7 +2415,7 @@ Rival2Group:
 	tr_mon 14, EEVEE, MALE
 		tr_extra RUN_AWAY
 		tr_evs 72 Atk
-		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
+		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
 	tr_mon 16, MURKROW, MALE
 		tr_extra SUPER_LUCK
 		tr_evs 72 Atk
@@ -2423,7 +2423,7 @@ Rival2Group:
 	tr_mon 15, WOOPER, MALE | PALDEAN_FORM
 		tr_extra POISON_POINT
 		tr_evs 72 SAt
-		tr_moves POISON_STING, TACKLE, MUD_SLAP, TOXIC
+		tr_moves POISON_STING, TACKLE_SCRATCH, MUD_SLAP, TOXIC
 	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 72 Spe
@@ -2434,7 +2434,7 @@ Rival2Group:
 	tr_mon 20, EEVEE, MALE
 		tr_extra RUN_AWAY
 		tr_evs 104 Atk
-		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
+		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
 	tr_mon 18, MURKROW, MALE
 		tr_extra SUPER_LUCK
 		tr_evs 104 Atk
@@ -2457,7 +2457,7 @@ Rival2Group:
 	tr_mon 20, EEVEE, MALE
 		tr_extra RUN_AWAY
 		tr_evs 104 Atk
-		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
+		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
 	tr_mon 18, MURKROW, MALE
 		tr_extra SUPER_LUCK
 		tr_evs 104 Atk
@@ -2480,7 +2480,7 @@ Rival2Group:
 	tr_mon 20, EEVEE, MALE
 		tr_extra RUN_AWAY
 		tr_evs 104 Atk
-		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
+		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
 	tr_mon 18, MURKROW, MALE
 		tr_extra SUPER_LUCK
 		tr_evs 104 Atk
@@ -2726,7 +2726,7 @@ Rival2Group:
 	tr_mon 18, MAGNEMITE
 		tr_extra MAGNET_PULL
 		tr_evs 104 SAt
-		tr_moves TACKLE, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
+		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
 	tr_mon 19, DROWZEE, MALE
 		tr_extra INSOMNIA
 		tr_evs 104 SAt
@@ -2749,7 +2749,7 @@ Rival2Group:
 	tr_mon 18, MAGNEMITE
 		tr_extra MAGNET_PULL
 		tr_evs 104 SAt
-		tr_moves TACKLE, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
+		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
 	tr_mon 19, DROWZEE, MALE
 		tr_extra INSOMNIA
 		tr_evs 104 SAt
@@ -2772,7 +2772,7 @@ Rival2Group:
 	tr_mon 18, MAGNEMITE
 		tr_extra MAGNET_PULL
 		tr_evs 104 SAt
-		tr_moves TACKLE, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
+		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
 	tr_mon 19, DROWZEE, MALE
 		tr_extra INSOMNIA
 		tr_evs 104 SAt
@@ -2945,7 +2945,7 @@ Rival2Group:
 	tr_mon 16, VENONAT, MALE
 		tr_extra COMPOUND_EYES
 		tr_evs 72 SAt
-		tr_moves TACKLE, DISABLE, CONFUSION, SUPERSONIC
+		tr_moves TACKLE_SCRATCH, DISABLE, CONFUSION, SUPERSONIC
 	tr_mon 15, RATTATA, MALE | ALOLAN_FORM
 		tr_extra GLUTTONY
 		tr_evs 72 Atk
@@ -2964,7 +2964,7 @@ Rival2Group:
 	tr_mon 16, VENONAT, MALE
 		tr_extra COMPOUND_EYES
 		tr_evs 72 SAt
-		tr_moves TACKLE, DISABLE, CONFUSION, SUPERSONIC
+		tr_moves TACKLE_SCRATCH, DISABLE, CONFUSION, SUPERSONIC
 	tr_mon 15, RATTATA, MALE | ALOLAN_FORM
 		tr_extra GLUTTONY
 		tr_evs 72 Atk
@@ -2983,7 +2983,7 @@ Rival2Group:
 	tr_mon 16, VENONAT, MALE
 		tr_extra COMPOUND_EYES
 		tr_evs 72 SAt
-		tr_moves TACKLE, DISABLE, CONFUSION, SUPERSONIC
+		tr_moves TACKLE_SCRATCH, DISABLE, CONFUSION, SUPERSONIC
 	tr_mon 15, RATTATA, MALE | ALOLAN_FORM
 		tr_extra GLUTTONY
 		tr_evs 72 Atk
@@ -3006,7 +3006,7 @@ Rival2Group:
 	tr_mon 19, MAGNEMITE
 		tr_extra MAGNET_PULL
 		tr_evs 104 SAt
-		tr_moves TACKLE, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
+		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
 	tr_mon 20, GYARADOS, MALE
 		tr_extra INTIMIDATE
 		tr_evs 104 Atk
@@ -3029,7 +3029,7 @@ Rival2Group:
 	tr_mon 19, MAGNEMITE
 		tr_extra MAGNET_PULL
 		tr_evs 104 SAt
-		tr_moves TACKLE, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
+		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
 	tr_mon 20, WEEPINBELL, MALE
 		tr_extra CHLOROPHYLL
 		tr_evs 104 Atk
@@ -3052,7 +3052,7 @@ Rival2Group:
 	tr_mon 19, MAGNEMITE
 		tr_extra MAGNET_PULL
 		tr_evs 104 SAt
-		tr_moves TACKLE, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
+		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
 	tr_mon 20, LARVESTA, MALE
 		tr_extra FLAME_BODY
 		tr_evs 104 SAt
@@ -3225,7 +3225,7 @@ Rival2Group:
 	tr_mon 15, ONIX, MALE
 		tr_extra STURDY
 		tr_evs 72 Atk
-		tr_moves TACKLE, WRAP, ROCK_THROW, BODY_SLAM
+		tr_moves TACKLE_SCRATCH, WRAP, ROCK_THROW, BODY_SLAM
 	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 72 Atk
@@ -3244,7 +3244,7 @@ Rival2Group:
 	tr_mon 15, ONIX, MALE
 		tr_extra STURDY
 		tr_evs 72 Atk
-		tr_moves TACKLE, WRAP, ROCK_THROW, BODY_SLAM
+		tr_moves TACKLE_SCRATCH, WRAP, ROCK_THROW, BODY_SLAM
 	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt
@@ -3263,7 +3263,7 @@ Rival2Group:
 	tr_mon 15, ONIX, MALE
 		tr_extra STURDY
 		tr_evs 72 Atk
-		tr_moves TACKLE, WRAP, ROCK_THROW, BODY_SLAM
+		tr_moves TACKLE_SCRATCH, WRAP, ROCK_THROW, BODY_SLAM
 	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 72 Spe
@@ -3282,7 +3282,7 @@ Rival2Group:
 	tr_mon 19, ONIX, MALE
 		tr_extra STURDY
 		tr_evs 104 Atk
-		tr_moves TACKLE, WRAP, ROCK_THROW, BODY_SLAM
+		tr_moves TACKLE_SCRATCH, WRAP, ROCK_THROW, BODY_SLAM
 	tr_mon 20, DRATINI, MALE
 		tr_extra SHED_SKIN
 		tr_evs 104 Atk
@@ -3305,7 +3305,7 @@ Rival2Group:
 	tr_mon 19, ONIX, MALE
 		tr_extra STURDY
 		tr_evs 104 Atk
-		tr_moves TACKLE, WRAP, ROCK_THROW, BODY_SLAM
+		tr_moves TACKLE_SCRATCH, WRAP, ROCK_THROW, BODY_SLAM
 	tr_mon 20, DRATINI, MALE
 		tr_extra SHED_SKIN
 		tr_evs 104 Atk
@@ -3328,7 +3328,7 @@ Rival2Group:
 	tr_mon 19, ONIX, MALE
 		tr_extra STURDY
 		tr_evs 104 Atk
-		tr_moves TACKLE, WRAP, ROCK_THROW, BODY_SLAM
+		tr_moves TACKLE_SCRATCH, WRAP, ROCK_THROW, BODY_SLAM
 	tr_mon 20, DRATINI, MALE
 		tr_extra SHED_SKIN
 		tr_evs 104 Atk
@@ -3509,11 +3509,11 @@ Rival2Group:
 	tr_mon 16, CLEFAIRY, FEMALE
 		tr_extra MAGIC_GUARD
 		tr_evs 72 SAt
-		tr_moves TACKLE, ENCORE, SING, CHARM
+		tr_moves TACKLE_SCRATCH, ENCORE, SING, CHARM
 	tr_mon 15, SANDSHREW, MALE
 		tr_extra SAND_VEIL
 		tr_evs 72 Atk
-		tr_moves SCRATCH, DEFENSE_CURL, MUD_SLAP, POISON_STING
+		tr_moves TACKLE_SCRATCH, DEFENSE_CURL, MUD_SLAP, POISON_STING
 	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 72 Atk
@@ -3528,11 +3528,11 @@ Rival2Group:
 	tr_mon 16, CLEFAIRY, FEMALE
 		tr_extra MAGIC_GUARD
 		tr_evs 72 SAt
-		tr_moves TACKLE, ENCORE, SING, CHARM
+		tr_moves TACKLE_SCRATCH, ENCORE, SING, CHARM
 	tr_mon 15, SANDSHREW, MALE
 		tr_extra SAND_VEIL
 		tr_evs 72 Atk
-		tr_moves SCRATCH, DEFENSE_CURL, MUD_SLAP, POISON_STING
+		tr_moves TACKLE_SCRATCH, DEFENSE_CURL, MUD_SLAP, POISON_STING
 	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt
@@ -3547,11 +3547,11 @@ Rival2Group:
 	tr_mon 16, CLEFAIRY, FEMALE
 		tr_extra MAGIC_GUARD
 		tr_evs 72 SAt
-		tr_moves TACKLE, ENCORE, SING, CHARM
+		tr_moves TACKLE_SCRATCH, ENCORE, SING, CHARM
 	tr_mon 15, SANDSHREW, MALE
 		tr_extra SAND_VEIL
 		tr_evs 72 Atk
-		tr_moves SCRATCH, DEFENSE_CURL, MUD_SLAP, POISON_STING
+		tr_moves TACKLE_SCRATCH, DEFENSE_CURL, MUD_SLAP, POISON_STING
 	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 72 Spe
@@ -3566,15 +3566,15 @@ Rival2Group:
 	tr_mon 18, CLEFAIRY, FEMALE
 		tr_extra MAGIC_GUARD
 		tr_evs 104 SAt
-		tr_moves TACKLE, ENCORE, SING, CHARM
+		tr_moves TACKLE_SCRATCH, ENCORE, SING, CHARM
 	tr_mon 19, SANDSHREW, MALE
 		tr_extra SAND_VEIL
 		tr_evs 104 Atk
-		tr_moves SCRATCH, DEFENSE_CURL, MUD_SLAP, POISON_STING
+		tr_moves TACKLE_SCRATCH, DEFENSE_CURL, MUD_SLAP, POISON_STING
 	tr_mon 20, METANG
 		tr_extra CLEAR_BODY
 		tr_evs 104 Atk
-		tr_moves TACKLE, CONFUSION, METAL_CLAW, BULLET_PUNCH
+		tr_moves TACKLE_SCRATCH, CONFUSION, METAL_CLAW, BULLET_PUNCH
 	tr_mon 22, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 72 Atk, 32 SAt
@@ -3589,15 +3589,15 @@ Rival2Group:
 	tr_mon 18, CLEFAIRY, FEMALE
 		tr_extra MAGIC_GUARD
 		tr_evs 104 SAt
-		tr_moves TACKLE, ENCORE, SING, CHARM
+		tr_moves TACKLE_SCRATCH, ENCORE, SING, CHARM
 	tr_mon 19, SANDSHREW, MALE
 		tr_extra SAND_VEIL
 		tr_evs 104 Atk
-		tr_moves SCRATCH, DEFENSE_CURL, MUD_SLAP, POISON_STING
+		tr_moves TACKLE_SCRATCH, DEFENSE_CURL, MUD_SLAP, POISON_STING
 	tr_mon 20, METANG
 		tr_extra CLEAR_BODY
 		tr_evs 104 Atk
-		tr_moves TACKLE, CONFUSION, METAL_CLAW, BULLET_PUNCH
+		tr_moves TACKLE_SCRATCH, CONFUSION, METAL_CLAW, BULLET_PUNCH
 	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt, 32 Spe
@@ -3612,15 +3612,15 @@ Rival2Group:
 	tr_mon 18, CLEFAIRY, FEMALE
 		tr_extra MAGIC_GUARD
 		tr_evs 104 SAt
-		tr_moves TACKLE, ENCORE, SING, CHARM
+		tr_moves TACKLE_SCRATCH, ENCORE, SING, CHARM
 	tr_mon 19, SANDSHREW, MALE
 		tr_extra SAND_VEIL
 		tr_evs 104 Atk
-		tr_moves SCRATCH, DEFENSE_CURL, MUD_SLAP, POISON_STING
+		tr_moves TACKLE_SCRATCH, DEFENSE_CURL, MUD_SLAP, POISON_STING
 	tr_mon 20, METANG
 		tr_extra CLEAR_BODY
 		tr_evs 104 Atk
-		tr_moves TACKLE, CONFUSION, METAL_CLAW, BULLET_PUNCH
+		tr_moves TACKLE_SCRATCH, CONFUSION, METAL_CLAW, BULLET_PUNCH
 	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 32 Atk, 72 Spe
@@ -3850,7 +3850,7 @@ Rival2Group:
 	tr_mon 20, MAGNEMITE
 		tr_extra MAGNET_PULL
 		tr_evs 104 SAt
-		tr_moves TACKLE, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
+		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
 	tr_mon 22, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 72 Atk, 32 SAt
@@ -3873,7 +3873,7 @@ Rival2Group:
 	tr_mon 20, MAGNEMITE
 		tr_extra MAGNET_PULL
 		tr_evs 104 SAt
-		tr_moves TACKLE, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
+		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
 	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt, 32 Spe
@@ -3896,7 +3896,7 @@ Rival2Group:
 	tr_mon 20, MAGNEMITE
 		tr_extra MAGNET_PULL
 		tr_evs 104 SAt
-		tr_moves TACKLE, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
+		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, SUPERSONIC, SONIC_BOOM
 	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 32 Atk, 72 Spe
@@ -6583,13 +6583,13 @@ FisherGroup:
 
 	def_trainer RAYMOND, "Raymond"
 	tr_mon 30, MAGIKARP, MALE | MAGIKARP_CALICO2_FORM
-		tr_moves DRAGON_DANCE, TACKLE, REVERSAL, DRAGON_RAGE
+		tr_moves DRAGON_DANCE, TACKLE_SCRATCH, REVERSAL, DRAGON_RAGE
 	tr_mon 30, MAGIKARP, MALE | MAGIKARP_CALICO3_FORM
-		tr_moves DRAGON_DANCE, TACKLE, REVERSAL, DRAGON_RAGE
+		tr_moves DRAGON_DANCE, TACKLE_SCRATCH, REVERSAL, DRAGON_RAGE
 	tr_mon 30, MAGIKARP, MALE | MAGIKARP_TWO_TONE_FORM
-		tr_moves DRAGON_DANCE, TACKLE, REVERSAL, DRAGON_RAGE
+		tr_moves DRAGON_DANCE, TACKLE_SCRATCH, REVERSAL, DRAGON_RAGE
 	tr_mon 30, MAGIKARP, MALE | MAGIKARP_ORCA_FORM
-		tr_moves DRAGON_DANCE, TACKLE, REVERSAL, DRAGON_RAGE
+		tr_moves DRAGON_DANCE, TACKLE_SCRATCH, REVERSAL, DRAGON_RAGE
 	end_trainer
 
 	def_trainer EDGAR, "Edgar"
@@ -7716,34 +7716,34 @@ LassGroup:
 	def_trainer_class LASS
 	def_trainer DANA1, "Dana"
 	tr_mon LEVEL_FROM_BADGES + 3, FLAAFFY
-		tr_moves TACKLE, GROWL, THUNDERSHOCK, THUNDER_WAVE
+		tr_moves TACKLE_SCRATCH, GROWL, THUNDERSHOCK, THUNDER_WAVE
 	tr_mon LEVEL_FROM_BADGES + 3, PSYDUCK
-		tr_moves SCRATCH, LEER, DISABLE, CONFUSION
+		tr_moves TACKLE_SCRATCH, LEER, DISABLE, CONFUSION
 	end_trainer
 
 	def_trainer DANA2, "Dana"
 	tr_mon LEVEL_FROM_BADGES + 5, FLAAFFY
-		tr_moves TACKLE, GROWL, THUNDERSHOCK, THUNDER_WAVE
+		tr_moves TACKLE_SCRATCH, GROWL, THUNDERSHOCK, THUNDER_WAVE
 	tr_mon LEVEL_FROM_BADGES + 5, PSYDUCK
-		tr_moves SCRATCH, LEER, DISABLE, CONFUSION
+		tr_moves TACKLE_SCRATCH, LEER, DISABLE, CONFUSION
 	end_trainer
 
 	def_trainer DANA3, "Dana"
 	tr_mon LEVEL_FROM_BADGES + 7, PSYDUCK
-		tr_moves SCRATCH, DISABLE, CONFUSION, SCREECH
+		tr_moves TACKLE_SCRATCH, DISABLE, CONFUSION, SCREECH
 	tr_mon LEVEL_FROM_BADGES + 7, FLAAFFY
-		tr_moves TACKLE, THUNDERSHOCK, THUNDER_WAVE, THUNDERBOLT
+		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, THUNDER_WAVE, THUNDERBOLT
 	end_trainer
 
 	def_trainer DANA4, "Dana"
 	tr_mon LEVEL_FROM_BADGES + 8, PSYDUCK
-		tr_moves SCRATCH, DISABLE, CONFUSION, SCREECH
+		tr_moves TACKLE_SCRATCH, DISABLE, CONFUSION, SCREECH
 if DEF(FAITHFUL)
 	tr_mon LEVEL_FROM_BADGES + 9, FLAAFFY
-		tr_moves TACKLE, THUNDERPUNCH, THUNDER_WAVE, THUNDERBOLT
+		tr_moves TACKLE_SCRATCH, THUNDERPUNCH, THUNDER_WAVE, THUNDERBOLT
 else
 	tr_mon LEVEL_FROM_BADGES + 9, AMPHAROS
-		tr_moves TACKLE, THUNDERPUNCH, THUNDER_WAVE, THUNDERBOLT
+		tr_moves TACKLE_SCRATCH, THUNDERPUNCH, THUNDER_WAVE, THUNDERBOLT
 endc
 	end_trainer
 
@@ -7890,9 +7890,9 @@ BeautyGroup:
 
 	def_trainer SAMANTHA, "Samantha"
 	tr_mon 16, MEOWTH
-		tr_moves SCRATCH, GROWL, BITE, PAY_DAY
+		tr_moves TACKLE_SCRATCH, GROWL, BITE, PAY_DAY
 	tr_mon 16, MEOWTH
-		tr_moves SCRATCH, GROWL, BITE, SLASH
+		tr_moves TACKLE_SCRATCH, GROWL, BITE, SLASH
 	end_trainer
 
 	def_trainer CASSIE, "Cassie"
@@ -8422,7 +8422,7 @@ PsychicGroup:
 
 	def_trainer NORMAN, "Norman"
 	tr_mon 17, SLOWPOKE
-		tr_moves TACKLE, GROWL, WATER_GUN
+		tr_moves TACKLE_SCRATCH, GROWL, WATER_GUN
 	tr_mon 20, SLOWPOKE
 		tr_moves CURSE, BODY_SLAM, WATER_GUN, CONFUSION
 	end_trainer
@@ -8917,7 +8917,7 @@ BreederGroup:
 
 	def_trainer JODY, "Jody"
 	tr_mon 27, TYROGUE @ EVIOLITE
-		tr_moves TACKLE, RAGE, FORESIGHT, HI_JUMP_KICK
+		tr_moves TACKLE_SCRATCH, RAGE, FORESIGHT, HI_JUMP_KICK
 	tr_mon 28, MUNCHLAX @ EVIOLITE
 		tr_moves METRONOME, BODY_SLAM, SCREECH, GUNK_SHOT
 	tr_mon 29, DITTO @ METAL_POWDER
@@ -9043,9 +9043,9 @@ SailorGroup:
 
 	def_trainer KENT, "Kent"
 	tr_mon 18, KRABBY
-		tr_moves WATER_GUN, LEER, SCRATCH, DEFENSE_CURL
+		tr_moves WATER_GUN, LEER, TACKLE_SCRATCH, DEFENSE_CURL
 	tr_mon 20, KRABBY
-		tr_moves BUBBLE_BEAM, LEER, SCRATCH, DEFENSE_CURL
+		tr_moves BUBBLE_BEAM, LEER, TACKLE_SCRATCH, DEFENSE_CURL
 	end_trainer
 
 	def_trainer ERNEST, "Roberto" ; MISMATCH
@@ -10530,12 +10530,12 @@ CooltrainerMGroup:
 		tr_extra STURDY, DEF_UP_SPE_DOWN
 		tr_dvs 13 All
 		tr_evs 12 HP
-		tr_moves TACKLE, DEFENSE_CURL, MUD_SLAP, ROLLOUT
+		tr_moves TACKLE_SCRATCH, DEFENSE_CURL, MUD_SLAP, ROLLOUT
 	tr_mon LEVEL_FROM_BADGES + 5, MAREEP @ AIR_BALLOON, MALE
 		tr_extra STATIC, SATK_UP_SDEF_DOWN
 		tr_dvs 13 All
 		tr_evs 12 HP
-		tr_moves TACKLE, THUNDER_WAVE, THUNDERSHOCK, MUD_SLAP
+		tr_moves TACKLE_SCRATCH, THUNDER_WAVE, THUNDERSHOCK, MUD_SLAP
 	end_trainer
 
 	def_trainer PETRIE, "Petrie"
@@ -11070,7 +11070,7 @@ PetrelGroup:
 	tr_mon 41, WEEZING @ SILK_SCARF, MALE
 		tr_extra LEVITATE
 		tr_evs 252 HP
-		tr_moves TACKLE, EXPLOSION, VENOSHOCK, SMOKESCREEN
+		tr_moves TACKLE_SCRATCH, EXPLOSION, VENOSHOCK, SMOKESCREEN
 	tr_mon 39, RATICATE @ BLACKGLASSES, MALE | ALOLAN_FORM
 		tr_extra HUSTLE
 		tr_evs 252 Atk

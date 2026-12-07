@@ -272,6 +272,7 @@ endc
 	fardw BattleAnim_FireFang
 	fardw BattleAnim_IceFang
 	fardw BattleAnim_Harden
+	fardw BattleAnim_Scratch
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn
