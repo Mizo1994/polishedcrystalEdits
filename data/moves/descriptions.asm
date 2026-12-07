@@ -614,8 +614,8 @@ MinimizeDescription:
 	done
 
 GrowthDescription:
-	text "Raises Atk & Sp.Atk"
-	next "x2 in sun if Grass"
+	text "Ups Atk and Sp.Atk"
+	next "Grass: x2 in sun"
 	done
 
 BulkUpDescription:
