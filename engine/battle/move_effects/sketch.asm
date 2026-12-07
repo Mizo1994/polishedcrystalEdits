@@ -95,7 +95,7 @@ BattleCommand_sketch:
 	sub l
 	ld h, a
 	ld a, [hl]
-	cp METRONOME ; Sketch is a Smeargle-only Metronome
+	cp SKETCH
 	jr nz, .finished_overwriting_sketch
 
 	ld [hl], b

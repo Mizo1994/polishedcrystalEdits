@@ -171,7 +171,7 @@
 	const SLASH         ; $a3
 	const SUBSTITUTE    ; $a4
 	const GIGA_IMPACT   ; $a5
-	const UNUSED_MOVE_5 ; $a6 (free slot; Sketch is now METRONOME for Smeargle)
+	const SKETCH        ; $a6
 	const DRAIN_PUNCH   ; $a7
 	const THIEF         ; $a8
 	const WILL_O_WISP   ; $a9
@@ -278,7 +278,6 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_HARDEN             ; $106
 	const ANIM_SCRATCH            ; $107
 	const ANIM_TRANSFORM          ; $108 (Metronome move ID, Ditto)
-	const ANIM_SKETCH             ; $109 (Metronome move ID, Smeargle)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

@@ -2440,7 +2440,7 @@ RestorePPEffect:
 
 .ppup2
 	ld a, [hl]
-	cp METRONOME ; Sketch for Smeargle
+	cp SKETCH
 	jr z, .CantUsePPUpOnSketch
 
 	ld bc, MON_PP - MON_MOVES

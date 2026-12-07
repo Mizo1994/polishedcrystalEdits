@@ -6751,10 +6751,6 @@ CheckBattleAnimSubstitution:
 	ld hl, TransformUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
-	cp METRONOME
-	ld de, ANIM_SKETCH
-	ld hl, SketchUsers
-	jr z, .check_species_list
 	cp TACKLE_SCRATCH
 	ld de, ANIM_SCRATCH
 	ld hl, ScratchUsers
@@ -6859,8 +6855,6 @@ MoveNameVariants:
 ; move, Pokemon that use the variant, displayed name. First match wins.
 	db METRONOME
 	dw TransformUsers, .Transform
-	db METRONOME
-	dw SketchUsers, .Sketch
 	db TACKLE_SCRATCH
 	dw ScratchUsers, .Scratch
 	db FURY_STRIKES
@@ -6878,7 +6872,6 @@ MoveNameVariants:
 	db 0
 
 .Transform:   db "Transform@"
-.Sketch:      db "Sketch@"
 .Scratch:     db "Scratch@"
 .FuryAttack:  db "Fury Attack@"
 .Withdraw:    db "Withdraw@"
@@ -6888,7 +6881,7 @@ MoveNameVariants:
 .ThunderFang: db "Thunder Fang@"
 
 GetMetronomeFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform, 2 Sketch.
+; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
 	ld a, [wListMovesSpecies]
 	ld c, a
 	ld a, [wListMovesForm]
@@ -6898,10 +6891,6 @@ GetMetronomeFormIndex::
 	call GetSpeciesAndFormIndexFromHL
 	pop bc
 	ld a, 1
-	ret c
-	ld hl, SketchUsers
-	call GetSpeciesAndFormIndexFromHL
-	ld a, 2
 	ret c
 	xor a
 	ret

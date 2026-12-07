@@ -165,7 +165,7 @@ MoveNames::
 	li "Slash"
 	li "Substitute"
 	li "Giga Impact"
-	li "Unused 5"
+	li "Sketch"
 	li "Drain Punch"
 	li "Thief"
 	li "Will-O-Wisp"

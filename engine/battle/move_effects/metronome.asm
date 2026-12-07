@@ -1,5 +1,5 @@
 BattleCommand_metronome:
-	; This move slot is shared: Ditto uses it as Transform, Smeargle as Sketch.
+	; This move slot is shared: Ditto uses it as Transform.
 	; Everyone else gets plain Metronome. Check the user's current battle
 	; species so a transformed Ditto follows whatever it turned into.
 	ld hl, wBattleMonSpecies
@@ -13,19 +13,11 @@ BattleCommand_metronome:
 	ld hl, TransformUsers
 	call GetSpeciesAndFormIndexFromHL
 	pop bc
-	jr c, .transform
-	ld hl, SketchUsers
-	call GetSpeciesAndFormIndexFromHL
-	jr c, .sketch
-	jr .metronome
+	jr nc, .metronome
 
 .transform
 	call BattleCommand_hastarget
 	jmp BattleCommand_transform
-
-.sketch
-	call BattleCommand_hastarget
-	jmp BattleCommand_sketch
 
 .metronome
 	call ClearLastMove

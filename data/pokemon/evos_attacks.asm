@@ -3638,6 +3638,7 @@ endc
 	learnset 100, PSYSTRIKE
 
 	evos_attacks Mew
+	learnset 1, SKETCH ; Reflect Type → new move
 	learnset 1, TELEPORT ; event move
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, CONFUSION ; LGPE move
@@ -5434,27 +5435,27 @@ endc
 	learnset 60, DOUBLE_EDGE ; new move
 
 evos_attacks Smeargle
-	learnset 1, METRONOME ; Sketch (Smeargle)
-	learnset 5, METRONOME ; Sketch (Smeargle)
-	learnset 10, METRONOME ; Sketch (Smeargle)
-	learnset 15, METRONOME ; Sketch (Smeargle)
-	learnset 20, METRONOME ; Sketch (Smeargle)
-	learnset 25, METRONOME ; Sketch (Smeargle)
-	learnset 30, METRONOME ; Sketch (Smeargle)
-	learnset 35, METRONOME ; Sketch (Smeargle)
-	learnset 40, METRONOME ; Sketch (Smeargle)
-	learnset 45, METRONOME ; Sketch (Smeargle)
-	learnset 50, METRONOME ; Sketch (Smeargle)
-	learnset 55, METRONOME ; Sketch (Smeargle)
-	learnset 60, METRONOME ; Sketch (Smeargle)
-	learnset 65, METRONOME ; Sketch (Smeargle)
-	learnset 70, METRONOME ; Sketch (Smeargle)
-	learnset 75, METRONOME ; Sketch (Smeargle)
-	learnset 80, METRONOME ; Sketch (Smeargle)
-	learnset 85, METRONOME ; Sketch (Smeargle)
-	learnset 90, METRONOME ; Sketch (Smeargle)
-	learnset 95, METRONOME ; Sketch (Smeargle)
-	learnset 100, METRONOME ; Sketch (Smeargle)
+	learnset 1, SKETCH
+	learnset 5, SKETCH
+	learnset 10, SKETCH
+	learnset 15, SKETCH
+	learnset 20, SKETCH
+	learnset 25, SKETCH
+	learnset 30, SKETCH
+	learnset 35, SKETCH
+	learnset 40, SKETCH
+	learnset 45, SKETCH
+	learnset 50, SKETCH
+	learnset 55, SKETCH
+	learnset 60, SKETCH
+	learnset 65, SKETCH
+	learnset 70, SKETCH
+	learnset 75, SKETCH
+	learnset 80, SKETCH
+	learnset 85, SKETCH
+	learnset 90, SKETCH
+	learnset 95, SKETCH
+	learnset 100, SKETCH
 
 	evos_attacks Tyrogue
 	evo_data EVOLVE_STAT, 20, ATK_LT_DEF, HITMONCHAN
