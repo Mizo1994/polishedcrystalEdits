@@ -5,12 +5,14 @@
 	wildmon LEVEL_FROM_BADGES - 2, TENTACOOL
 	wildmon LEVEL_FROM_BADGES + 0, TENTACOOL
 	wildmon LEVEL_FROM_BADGES + 2, TENTACRUEL
+	wildmon LEVEL_FROM_BADGES + 2, TENTACRUEL
 	end_water_wildmons
 
 	def_water_wildmons BEAUTIFUL_BEACH
 	db 6 percent ; encounter rate
 	wildmon LEVEL_FROM_BADGES - 2, TENTACOOL
 	wildmon LEVEL_FROM_BADGES + 0, TENTACOOL
+	wildmon LEVEL_FROM_BADGES + 2, TENTACRUEL
 	wildmon LEVEL_FROM_BADGES + 2, TENTACRUEL
 	end_water_wildmons
 
@@ -19,12 +21,14 @@
 	wildmon LEVEL_FROM_BADGES - 2, SEADRA
 	wildmon LEVEL_FROM_BADGES + 0, SEADRA
 	wildmon LEVEL_FROM_BADGES + 2, TENTACRUEL
+	wildmon LEVEL_FROM_BADGES + 2, TENTACRUEL
 	end_water_wildmons
 
 	def_water_wildmons SHAMOUTI_COAST
 	db 6 percent ; encounter rate
 	wildmon LEVEL_FROM_BADGES + 2, TENTACRUEL
 	wildmon LEVEL_FROM_BADGES + 0, MANTINE
+	wildmon LEVEL_FROM_BADGES - 2, REMORAID
 	wildmon LEVEL_FROM_BADGES - 2, REMORAID
 	end_water_wildmons
 
@@ -33,6 +37,7 @@
 	wildmon LEVEL_FROM_BADGES - 2, TENTACOOL
 	wildmon LEVEL_FROM_BADGES + 3, TENTACOOL
 	wildmon LEVEL_FROM_BADGES + 2, MILOTIC
+	wildmon LEVEL_FROM_BADGES + 2, MILOTIC
 	end_water_wildmons
 
 	def_water_wildmons SHAMOUTI_SHRINE_RUINS
@@ -40,12 +45,14 @@
 	wildmon LEVEL_FROM_BADGES - 2, TENTACOOL
 	wildmon LEVEL_FROM_BADGES + 3, TENTACRUEL
 	wildmon LEVEL_FROM_BADGES + 2, MILOTIC
+	wildmon LEVEL_FROM_BADGES + 2, MILOTIC
 	end_water_wildmons
 
 	def_water_wildmons NAVEL_ROCK_OUTSIDE
 	db 6 percent ; encounter rate
 	wildmon 80, LANTURN
 	wildmon 80, STARMIE
+	wildmon 80, MILOTIC
 	wildmon 80, MILOTIC
 	end_water_wildmons
 

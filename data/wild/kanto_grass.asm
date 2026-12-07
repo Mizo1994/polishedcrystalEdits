@@ -53,7 +53,7 @@
 	wildmon 56, PARASECT
 	wildmon 57, GRAVELER
 	wildmon 58, CLEFAIRY
-	wildmon 60, CLEFABLE
+	wildmon 60, ABSOL
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MOON_B1F
@@ -81,7 +81,7 @@
 	wildmon 56, PARASECT
 	wildmon 57, GRAVELER
 	wildmon 58, CLEFAIRY
-	wildmon 60, CLEFABLE
+	wildmon 60, ABSOL
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MOON_B2F
@@ -109,7 +109,7 @@
 	wildmon 56, PARASECT
 	wildmon 57, GRAVELER
 	wildmon 58, CLEFAIRY
-	wildmon 60, CLEFABLE
+	wildmon 60, ABSOL
 	end_grass_wildmons
 
 	def_grass_wildmons ROCK_TUNNEL_1F

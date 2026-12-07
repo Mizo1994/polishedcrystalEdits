@@ -58,7 +58,8 @@ TreeMonSet_Route:
 	db -1
 	; rare
 	tree_mon 40, MURKROW,    10
-	tree_mon 40, PINECO,     10
+	tree_mon 30, PINECO,     10
+	tree_mon 10, APPLIN,     10
 	tree_mon 20, EXEGGCUTE,  10
 	db -1
 
@@ -95,7 +96,7 @@ TreeMonSet_Forest:
 	tree_mon 60, HOOTHOOT,   10
 	tree_mon 15, CATERPIE,   10
 	tree_mon 15, WEEDLE,     10
-	tree_mon  5, METAPOD,    10
+	tree_mon  5, APPLIN,     10
 	tree_mon  5, KAKUNA,     10
 	db -1
 

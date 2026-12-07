@@ -13,5 +13,6 @@ WaterMonProbTable:
 	table_width 1
 	db 60  ; 60% chance
 	db 90  ; 30% chance
-	db 100 ; 10% chance
+	db 97  ;  7% chance
+	db 100 ;  3% chance
 	assert_table_length NUM_WATERMON

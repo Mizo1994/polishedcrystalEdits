@@ -205,7 +205,7 @@
 	wildmon 22, RATICATE, ALOLAN_FORM
 	wildmon 23, MURKROW
 	wildmon 24, MURKROW
-	wildmon 24, MURKROW
+	wildmon 24, SPIRITOMB
 	; day
 	wildmon 20, RATTATA
 	wildmon 21, RATTATA
@@ -213,7 +213,7 @@
 	wildmon 22, RATICATE, ALOLAN_FORM
 	wildmon 23, MURKROW
 	wildmon 24, MURKROW
-	wildmon 24, MURKROW
+	wildmon 24, SPIRITOMB
 	; nite
 	wildmon 20, GASTLY
 	wildmon 21, HAUNTER
@@ -221,7 +221,7 @@
 	wildmon 22, RATICATE, ALOLAN_FORM
 	wildmon 23, MURKROW
 	wildmon 24, MISDREAVUS
-	wildmon 24, MURKROW
+	wildmon 24, SPIRITOMB
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_8F
@@ -233,7 +233,7 @@
 	wildmon 22, RATICATE, ALOLAN_FORM
 	wildmon 23, MURKROW
 	wildmon 24, MURKROW
-	wildmon 24, MURKROW
+	wildmon 24, SPIRITOMB
 	; day
 	wildmon 20, RATTATA
 	wildmon 21, RATTATA
@@ -241,7 +241,7 @@
 	wildmon 22, RATICATE, ALOLAN_FORM
 	wildmon 23, MURKROW
 	wildmon 24, MURKROW
-	wildmon 24, MURKROW
+	wildmon 24, SPIRITOMB
 	; nite
 	wildmon 20, GASTLY
 	wildmon 21, HAUNTER
@@ -249,7 +249,7 @@
 	wildmon 22, RATICATE, ALOLAN_FORM
 	wildmon 23, MURKROW
 	wildmon 24, MISDREAVUS
-	wildmon 24, MURKROW
+	wildmon 24, SPIRITOMB
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_9F
@@ -261,7 +261,7 @@
 	wildmon 22, RATICATE, ALOLAN_FORM
 	wildmon 23, MURKROW
 	wildmon 24, MURKROW
-	wildmon 24, MURKROW
+	wildmon 24, SPIRITOMB
 	; day
 	wildmon 20, RATTATA
 	wildmon 21, RATTATA
@@ -269,7 +269,7 @@
 	wildmon 22, RATICATE, ALOLAN_FORM
 	wildmon 23, MURKROW
 	wildmon 24, MURKROW
-	wildmon 24, MURKROW
+	wildmon 24, SPIRITOMB
 	; nite
 	wildmon 20, GASTLY
 	wildmon 21, HAUNTER
@@ -277,7 +277,7 @@
 	wildmon 22, RATICATE, ALOLAN_FORM
 	wildmon 23, MURKROW
 	wildmon 24, MISDREAVUS
-	wildmon 24, MURKROW
+	wildmon 24, SPIRITOMB
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_10F
@@ -289,7 +289,7 @@
 	wildmon 22, RATICATE, ALOLAN_FORM
 	wildmon 23, MURKROW
 	wildmon 24, MURKROW
-	wildmon 24, MURKROW
+	wildmon 24, SPIRITOMB
 	; day
 	wildmon 20, RATTATA
 	wildmon 21, RATTATA
@@ -297,7 +297,7 @@
 	wildmon 22, RATICATE, ALOLAN_FORM
 	wildmon 23, MURKROW
 	wildmon 24, MURKROW
-	wildmon 24, MURKROW
+	wildmon 24, SPIRITOMB
 	; nite
 	wildmon 20, GASTLY
 	wildmon 21, HAUNTER
@@ -305,7 +305,7 @@
 	wildmon 22, RATICATE, ALOLAN_FORM
 	wildmon 23, MURKROW
 	wildmon 24, MISDREAVUS
-	wildmon 24, MURKROW
+	wildmon 24, SPIRITOMB
 	end_grass_wildmons
 
 	def_grass_wildmons BURNED_TOWER_1F
@@ -1745,7 +1745,7 @@
 	wildmon 34, URSARING
 	wildmon 34, DONPHAN
 	wildmon 36, SKARMORY
-	wildmon 37, LARVITAR
+	wildmon 37, FALINKS
 	; day
 	wildmon 34, GEODUDE
 	wildmon 35, GRAVELER
@@ -1753,7 +1753,7 @@
 	wildmon 34, DONPHAN
 	wildmon 34, URSARING
 	wildmon 36, LARVITAR
-	wildmon 37, SKARMORY
+	wildmon 37, FALINKS
 	; nite
 	wildmon 34, GEODUDE
 	wildmon 35, GRAVELER
@@ -1761,7 +1761,7 @@
 	wildmon 35, GLIGAR
 	wildmon 34, GRAVELER
 	wildmon 36, SKARMORY
-	wildmon 37, LARVITAR
+	wildmon 37, FALINKS
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_46
@@ -2004,7 +2004,7 @@
 	wildmon LEVEL_FROM_BADGES - 4, PIKACHU
 	wildmon LEVEL_FROM_BADGES - 2, PARAS
 	wildmon LEVEL_FROM_BADGES - 2, MARILL
-	wildmon LEVEL_FROM_BADGES - 3, MARILL
+	wildmon LEVEL_FROM_BADGES - 3, CUTIEFLY
 	wildmon LEVEL_FROM_BADGES - 14, PICHU
 	; nite
 	wildmon LEVEL_FROM_BADGES - 1, HOOTHOOT
@@ -2025,7 +2025,7 @@
 	wildmon LEVEL_FROM_BADGES - 1, MUNCHLAX
 	wildmon LEVEL_FROM_BADGES + 0, GOLBAT
 	wildmon LEVEL_FROM_BADGES - 2, NATU
-	wildmon LEVEL_FROM_BADGES - 2, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 2, GLIMMET
 	; day
 	wildmon LEVEL_FROM_BADGES - 3, CUBONE
 	wildmon LEVEL_FROM_BADGES - 2, ZUBAT
@@ -2033,7 +2033,7 @@
 	wildmon LEVEL_FROM_BADGES - 1, MUNCHLAX
 	wildmon LEVEL_FROM_BADGES + 0, GOLBAT
 	wildmon LEVEL_FROM_BADGES - 2, NATU
-	wildmon LEVEL_FROM_BADGES - 2, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 2, GLIMMET
 	; nite
 	wildmon LEVEL_FROM_BADGES - 3, CUBONE
 	wildmon LEVEL_FROM_BADGES - 2, ZUBAT
@@ -2041,7 +2041,7 @@
 	wildmon LEVEL_FROM_BADGES - 1, ZUBAT
 	wildmon LEVEL_FROM_BADGES + 0, GOLBAT
 	wildmon LEVEL_FROM_BADGES - 2, NATU
-	wildmon LEVEL_FROM_BADGES - 2, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 2, GLIMMET
 	end_grass_wildmons
 
 	def_grass_wildmons QUIET_CAVE_B1F
@@ -2053,7 +2053,7 @@
 	wildmon LEVEL_FROM_BADGES - 1, MUNCHLAX
 	wildmon LEVEL_FROM_BADGES + 0, MACHOP
 	wildmon LEVEL_FROM_BADGES + 1, MAROWAK
-	wildmon LEVEL_FROM_BADGES - 2, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 2, GLIMMET
 	; day
 	wildmon LEVEL_FROM_BADGES - 2, CUBONE
 	wildmon LEVEL_FROM_BADGES - 1, ZUBAT
@@ -2061,7 +2061,7 @@
 	wildmon LEVEL_FROM_BADGES - 1, MUNCHLAX
 	wildmon LEVEL_FROM_BADGES + 0, MACHOP
 	wildmon LEVEL_FROM_BADGES + 1, MAROWAK
-	wildmon LEVEL_FROM_BADGES - 2, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 2, GLIMMET
 	; nite
 	wildmon LEVEL_FROM_BADGES - 2, CUBONE
 	wildmon LEVEL_FROM_BADGES - 1, ZUBAT
@@ -2069,7 +2069,7 @@
 	wildmon LEVEL_FROM_BADGES - 1, GOLBAT
 	wildmon LEVEL_FROM_BADGES + 0, HAUNTER
 	wildmon LEVEL_FROM_BADGES + 1, MAROWAK
-	wildmon LEVEL_FROM_BADGES - 2, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 2, GLIMMET
 	end_grass_wildmons
 
 	def_grass_wildmons QUIET_CAVE_B2F
@@ -2081,7 +2081,7 @@
 	wildmon LEVEL_FROM_BADGES + 1, MAROWAK
 	wildmon LEVEL_FROM_BADGES + 2, ONIX
 	wildmon LEVEL_FROM_BADGES - 15, LARVITAR
-	wildmon LEVEL_FROM_BADGES - 15, LARVITAR
+	wildmon LEVEL_FROM_BADGES + 1, GLIMMET
 	; day
 	wildmon LEVEL_FROM_BADGES - 1, CUBONE
 	wildmon LEVEL_FROM_BADGES + 0, ZUBAT
@@ -2089,7 +2089,7 @@
 	wildmon LEVEL_FROM_BADGES + 1, MAROWAK
 	wildmon LEVEL_FROM_BADGES + 2, ONIX
 	wildmon LEVEL_FROM_BADGES - 15, LARVITAR
-	wildmon LEVEL_FROM_BADGES - 15, LARVITAR
+	wildmon LEVEL_FROM_BADGES + 1, GLIMMET
 	; nite
 	wildmon LEVEL_FROM_BADGES - 1, CUBONE
 	wildmon LEVEL_FROM_BADGES + 0, ZUBAT
@@ -2097,7 +2097,7 @@
 	wildmon LEVEL_FROM_BADGES - 1, GASTLY
 	wildmon LEVEL_FROM_BADGES + 0, HAUNTER
 	wildmon LEVEL_FROM_BADGES + 1, MAROWAK
-	wildmon LEVEL_FROM_BADGES + 2, ONIX
+	wildmon LEVEL_FROM_BADGES + 1, GLIMMET
 	end_grass_wildmons
 
 	def_grass_wildmons QUIET_CAVE_B3F
@@ -2109,7 +2109,7 @@
 	wildmon LEVEL_FROM_BADGES + 2, MAROWAK
 	wildmon LEVEL_FROM_BADGES + 3, STEELIX
 	wildmon LEVEL_FROM_BADGES - 15, LARVITAR
-	wildmon LEVEL_FROM_BADGES - 15, LARVITAR
+	wildmon LEVEL_FROM_BADGES + 2, GLIMMET
 	; day
 	wildmon LEVEL_FROM_BADGES + 0, CUBONE
 	wildmon LEVEL_FROM_BADGES + 1, ZUBAT
@@ -2117,7 +2117,7 @@
 	wildmon LEVEL_FROM_BADGES + 2, MAROWAK
 	wildmon LEVEL_FROM_BADGES + 3, STEELIX
 	wildmon LEVEL_FROM_BADGES - 15, LARVITAR
-	wildmon LEVEL_FROM_BADGES - 15, LARVITAR
+	wildmon LEVEL_FROM_BADGES + 2, GLIMMET
 	; nite
 	wildmon LEVEL_FROM_BADGES + 0, CUBONE
 	wildmon LEVEL_FROM_BADGES + 1, ZUBAT
@@ -2125,7 +2125,7 @@
 	wildmon LEVEL_FROM_BADGES + 0, GASTLY
 	wildmon LEVEL_FROM_BADGES + 1, HAUNTER
 	wildmon LEVEL_FROM_BADGES + 2, MAROWAK
-	wildmon LEVEL_FROM_BADGES + 3, STEELIX
+	wildmon LEVEL_FROM_BADGES + 2, GLIMMET
 	end_grass_wildmons
 
 	def_grass_wildmons STORMY_BEACH
@@ -2165,7 +2165,7 @@
 	wildmon LEVEL_FROM_BADGES - 1, GRIMER, ALOLAN_FORM
 	wildmon LEVEL_FROM_BADGES + 0, GRIMER, ALOLAN_FORM
 	wildmon LEVEL_FROM_BADGES + 1, MUK, ALOLAN_FORM
-	wildmon LEVEL_FROM_BADGES + 3, YANMEGA
+	wildmon LEVEL_FROM_BADGES + 3, GOOMY
 	; day
 	wildmon LEVEL_FROM_BADGES - 2, WOOPER, PALDEAN_FORM
 	wildmon LEVEL_FROM_BADGES + 1, CLODSIRE
@@ -2173,7 +2173,7 @@
 	wildmon LEVEL_FROM_BADGES - 1, GRIMER, ALOLAN_FORM
 	wildmon LEVEL_FROM_BADGES + 0, GRIMER, ALOLAN_FORM
 	wildmon LEVEL_FROM_BADGES + 1, MUK, ALOLAN_FORM
-	wildmon LEVEL_FROM_BADGES + 3, YANMEGA
+	wildmon LEVEL_FROM_BADGES + 3, GOOMY
 	; nite
 	wildmon LEVEL_FROM_BADGES + 1, CLODSIRE
 	wildmon LEVEL_FROM_BADGES - 4, ZUBAT
@@ -2193,7 +2193,7 @@
 	wildmon LEVEL_FROM_BADGES - 3, MAGNEMITE
 	wildmon LEVEL_FROM_BADGES - 1, MAGNEMITE
 	wildmon LEVEL_FROM_BADGES - 3, MAGNEMITE
-	wildmon LEVEL_FROM_BADGES - 1, ELEKID
+	wildmon LEVEL_FROM_BADGES - 1, GRUBBIN
 	; day
 	wildmon LEVEL_FROM_BADGES - 2, VOLTORB
 	wildmon LEVEL_FROM_BADGES - 2, GEODUDE, ALOLAN_FORM
@@ -2201,7 +2201,7 @@
 	wildmon LEVEL_FROM_BADGES - 3, MAGNEMITE
 	wildmon LEVEL_FROM_BADGES - 1, MAGNEMITE
 	wildmon LEVEL_FROM_BADGES - 3, MAGNEMITE
-	wildmon LEVEL_FROM_BADGES - 1, ELEKID
+	wildmon LEVEL_FROM_BADGES - 1, GRUBBIN
 	; nite
 	wildmon LEVEL_FROM_BADGES - 0, ZUBAT
 	wildmon LEVEL_FROM_BADGES - 2, GEODUDE, ALOLAN_FORM
@@ -2221,7 +2221,7 @@
 	wildmon LEVEL_FROM_BADGES - 1, SKARMORY
 	wildmon LEVEL_FROM_BADGES + 0, SKARMORY
 	wildmon LEVEL_FROM_BADGES + 1, GROWLITHE, HISUIAN_FORM
-	wildmon LEVEL_FROM_BADGES - 1, GROWLITHE, HISUIAN_FORM
+	wildmon LEVEL_FROM_BADGES - 1, GIBLE
 	; day
 	wildmon LEVEL_FROM_BADGES - 2, GEODUDE
 	wildmon LEVEL_FROM_BADGES - 2, GROWLITHE, HISUIAN_FORM
@@ -2229,7 +2229,7 @@
 	wildmon LEVEL_FROM_BADGES - 1, SKARMORY
 	wildmon LEVEL_FROM_BADGES + 0, SKARMORY
 	wildmon LEVEL_FROM_BADGES + 1, GROWLITHE, HISUIAN_FORM
-	wildmon LEVEL_FROM_BADGES - 1, GROWLITHE, HISUIAN_FORM
+	wildmon LEVEL_FROM_BADGES - 1, GIBLE
 	; nite
 	wildmon LEVEL_FROM_BADGES - 2, GEODUDE
 	wildmon LEVEL_FROM_BADGES - 2, GRAVELER
@@ -2237,7 +2237,7 @@
 	wildmon LEVEL_FROM_BADGES - 1, GLIGAR
 	wildmon LEVEL_FROM_BADGES + 0, GLIGAR
 	wildmon LEVEL_FROM_BADGES + 1, HOUNDOUR
-	wildmon LEVEL_FROM_BADGES - 1, HOUNDOUR
+	wildmon LEVEL_FROM_BADGES - 1, GIBLE
 	end_grass_wildmons
 
 	def_grass_wildmons SNOWTOP_MOUNTAIN_INSIDE
@@ -2246,7 +2246,7 @@
 	wildmon LEVEL_FROM_BADGES - 2, SWINUB
 	wildmon LEVEL_FROM_BADGES + 1, SWINUB
 	wildmon LEVEL_FROM_BADGES - 1, MR__MIME, GALARIAN_FORM
-	wildmon LEVEL_FROM_BADGES - 1, DELIBIRD
+	wildmon LEVEL_FROM_BADGES - 1, SNOM
 	wildmon LEVEL_FROM_BADGES + 0, STANTLER
 	wildmon LEVEL_FROM_BADGES + 1, SNEASEL
 	wildmon LEVEL_FROM_BADGES + 3, SNEASEL, HISUIAN_FORM
@@ -2254,7 +2254,7 @@
 	wildmon LEVEL_FROM_BADGES - 2, SWINUB
 	wildmon LEVEL_FROM_BADGES + 1, SWINUB
 	wildmon LEVEL_FROM_BADGES - 1, MR__MIME, GALARIAN_FORM
-	wildmon LEVEL_FROM_BADGES - 1, DELIBIRD
+	wildmon LEVEL_FROM_BADGES - 1, SNOM
 	wildmon LEVEL_FROM_BADGES + 0, STANTLER
 	wildmon LEVEL_FROM_BADGES + 1, SNEASEL
 	wildmon LEVEL_FROM_BADGES + 3, SNEASEL, HISUIAN_FORM
@@ -2262,7 +2262,7 @@
 	wildmon LEVEL_FROM_BADGES - 2, SWINUB
 	wildmon LEVEL_FROM_BADGES + 1, SWINUB
 	wildmon LEVEL_FROM_BADGES - 1, MR__MIME, GALARIAN_FORM
-	wildmon LEVEL_FROM_BADGES - 1, DELIBIRD
+	wildmon LEVEL_FROM_BADGES - 1, SNOM
 	wildmon LEVEL_FROM_BADGES + 0, STANTLER
 	wildmon LEVEL_FROM_BADGES + 1, SNEASEL
 	wildmon LEVEL_FROM_BADGES + 3, SNEASEL, HISUIAN_FORM
