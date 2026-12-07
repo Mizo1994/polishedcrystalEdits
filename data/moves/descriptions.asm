@@ -915,7 +915,7 @@ WingAttackDescription:
 	done
 
 TackleDescription:
-	text "A full-body charge"
+	text "A basic physical"
 	next "attack."
 	done
 
