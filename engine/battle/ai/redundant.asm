@@ -18,6 +18,7 @@ AI_Redundant:
 	dbw EFFECT_FOCUS_ENERGY,  .FocusEnergy
 	dbw EFFECT_CONFUSE,       .Confuse
 	dbw EFFECT_TRANSFORM,     .Transform
+	dbw EFFECT_METRONOME,     .Metronome
 	dbw EFFECT_REFLECT,       .Reflect
 	dbw EFFECT_SUBSTITUTE,    .Substitute
 	dbw EFFECT_LEECH_SEED,    .LeechSeed
@@ -130,6 +131,18 @@ AI_Redundant:
 .Swagger:
 	ld a, [wPlayerSubStatus3]
 	bit SUBSTATUS_CONFUSED, a
+	ret
+
+.Metronome:
+	; Only redundant for a transformed Ditto (who uses this slot as Transform).
+	ld a, [wEnemyMonSpecies]
+	cp DITTO
+	jr nz, .metronome_ok
+	ld a, [wEnemySubStatus2]
+	bit SUBSTATUS_TRANSFORMED, a
+	ret
+.metronome_ok
+	xor a
 	ret
 
 .Transform:

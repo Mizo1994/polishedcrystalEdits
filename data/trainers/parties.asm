@@ -8921,7 +8921,7 @@ BreederGroup:
 	tr_mon 28, MUNCHLAX @ EVIOLITE
 		tr_moves METRONOME, BODY_SLAM, SCREECH, GUNK_SHOT
 	tr_mon 29, DITTO @ METAL_POWDER
-		tr_moves TRANSFORM
+		tr_moves METRONOME
 	end_trainer
 
 	def_trainer CARLENE, "Carlene"
@@ -8931,7 +8931,7 @@ BreederGroup:
 		tr_moves SPORE, SWORDS_DANCE, BODY_SLAM, EARTHQUAKE
 	tr_mon 62, DITTO @ METAL_POWDER, FEMALE
 		tr_extra SHINY
-		tr_moves TRANSFORM
+		tr_moves METRONOME
 	end_trainer
 
 	def_trainer SOPHIE, "Sophie"
@@ -11058,7 +11058,7 @@ PetrelGroup:
 	tr_mon 39, DITTO @ CHOICE_SCARF, MALE
 		tr_extra IMPOSTER
 		tr_evs 252 HP
-		tr_moves TRANSFORM
+		tr_moves METRONOME
 	tr_mon 39, GOLBAT @ EVIOLITE, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 252 Spe

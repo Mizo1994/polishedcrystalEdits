@@ -149,7 +149,7 @@
 	const LEECH_LIFE    ; $8d
 	const DRAINING_KISS ; $8e
 	const BRAVE_BIRD    ; $8f
-	const TRANSFORM     ; $90
+	const UNUSED_MOVE_4 ; $90 (free slot; Transform is now METRONOME for Ditto)
 	const WATER_PULSE   ; $91
 	const DIZZY_PUNCH   ; $92
 	const SPORE         ; $93
@@ -171,7 +171,7 @@
 	const SLASH         ; $a3
 	const SUBSTITUTE    ; $a4
 	const GIGA_IMPACT   ; $a5
-	const SKETCH        ; $a6
+	const UNUSED_MOVE_5 ; $a6 (free slot; Sketch is now METRONOME for Smeargle)
 	const DRAIN_PUNCH   ; $a7
 	const THIEF         ; $a8
 	const WILL_O_WISP   ; $a9
@@ -277,34 +277,36 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_ICE_FANG           ; $105
 	const ANIM_HARDEN             ; $106
 	const ANIM_SCRATCH            ; $107
+	const ANIM_TRANSFORM          ; $108 (Metronome move ID, Ditto)
+	const ANIM_SKETCH             ; $109 (Metronome move ID, Smeargle)
 
-	const ANIM_SLP                ; $108
-	const ANIM_BRN                ; $109
-	const ANIM_PSN                ; $10a
-	const ANIM_SAP                ; $10b
-	const ANIM_FRZ                ; $10c
-	const ANIM_PAR                ; $10d
-	const ANIM_IN_LOVE            ; $10e
-	const ANIM_IN_SANDSTORM       ; $10f
-	const ANIM_IN_HAIL            ; $110
-	const ANIM_UNDER_CURSE        ; $111
-	const ANIM_CONFUSED           ; $112
-	const ANIM_STAT_UP            ; $113
-	const ANIM_STAT_DOWN          ; $114
-	const ANIM_SHARPEN            ; $115
+	const ANIM_SLP                ; $10a
+	const ANIM_BRN                ; $10b
+	const ANIM_PSN                ; $10c
+	const ANIM_SAP                ; $10d
+	const ANIM_FRZ                ; $10e
+	const ANIM_PAR                ; $10f
+	const ANIM_IN_LOVE            ; $110
+	const ANIM_IN_SANDSTORM       ; $111
+	const ANIM_IN_HAIL            ; $112
+	const ANIM_UNDER_CURSE        ; $113
+	const ANIM_CONFUSED           ; $114
+	const ANIM_STAT_UP            ; $115
+	const ANIM_STAT_DOWN          ; $116
+	const ANIM_SHARPEN            ; $117
 
 	; These animations play no matter the battle animation settings
-	const ANIM_THROW_POKE_BALL    ; $116
-	const ANIM_SEND_OUT_MON       ; $117
-	const ANIM_RETURN_MON         ; $118
-	const ANIM_GHOST_TRANSFORM    ; $119
+	const ANIM_THROW_POKE_BALL    ; $118
+	const ANIM_SEND_OUT_MON       ; $119
+	const ANIM_RETURN_MON         ; $11a
+	const ANIM_GHOST_TRANSFORM    ; $11b
 
 	; Generic "hit" animations
-	const ANIM_MISS               ; $11a
-	const ANIM_ENEMY_DAMAGE       ; $11b
-	const ANIM_PLAYER_DAMAGE      ; $11c
-	const ANIM_HIT_CONFUSION      ; $11d
-	const ANIM_HELD_ITEM_TRIGGER  ; $11e
+	const ANIM_MISS               ; $11c
+	const ANIM_ENEMY_DAMAGE       ; $11d
+	const ANIM_PLAYER_DAMAGE      ; $11e
+	const ANIM_HIT_CONFUSION      ; $11f
+	const ANIM_HELD_ITEM_TRIGGER  ; $120
 
 DEF ANIM_AFFECTION EQU ANIM_IN_LOVE ; just an alias for now
 DEF NUM_BATTLE_ANIMS EQU const_value - 1

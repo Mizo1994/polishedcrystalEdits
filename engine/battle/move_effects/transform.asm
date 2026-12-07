@@ -113,9 +113,6 @@ BattleCommand_transform:
 	inc de
 	and a
 	jr z, .done_move
-	cp SKETCH
-	ld a, 1
-	jr z, .done_move
 	ld a, 5
 .done_move
 	ld [hli], a
@@ -139,7 +136,7 @@ BattleCommand_transform:
 	jr c, .mimic_anims
 	; Animation is done "raw" to allow Imposter
 	; to use the correct animation
-	ld de, TRANSFORM
+	ld de, ANIM_TRANSFORM
 	call FarPlayBattleAnimation
 	jr .after_anim
 

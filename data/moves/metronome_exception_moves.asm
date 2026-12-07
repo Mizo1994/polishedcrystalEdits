@@ -11,8 +11,8 @@ MetronomeExcepts:
 	db METRONOME
 	db MIRROR_COAT
 	db PROTECT
-	db SKETCH
+	db UNUSED_MOVE_5
 	db SLEEP_TALK
 	db THIEF
-	db TRANSFORM
+	db UNUSED_MOVE_4
 	db STRUGGLE ; -1

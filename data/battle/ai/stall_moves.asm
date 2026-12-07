@@ -27,6 +27,6 @@ StallMoves:
 	db STRING_SHOT
 	db SUBSTITUTE
 	db SWORDS_DANCE
-	db TRANSFORM
+	db UNUSED_MOVE_4 ; was Transform
 	db TRICK
 	db -1 ; end

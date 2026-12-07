@@ -354,6 +354,19 @@ PrintMoveDescInBattle:
 	jmp BattleTextbox
 
 GetMoveDesc:
+	cp METRONOME
+	jr nz, .regular
+	; Metronome's slot doubles as Transform (Ditto) and Sketch (Smeargle)
+	farcall GetMetronomeFormIndex
+	dec a
+	ld hl, TransformDescription
+	ret z
+	dec a
+	ld hl, SketchDescription
+	ret z
+	ld hl, MetronomeDescription
+	ret
+.regular
 	dec a
 	ld c, a
 	ld b, 0

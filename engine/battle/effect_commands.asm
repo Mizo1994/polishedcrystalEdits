@@ -6,6 +6,7 @@ INCLUDE "data/moves/reversal_power.asm"
 INCLUDE "data/pokemon/fury_attack_users.asm"
 INCLUDE "data/pokemon/elem_fang_users.asm"
 INCLUDE "data/pokemon/scratch_users.asm"
+INCLUDE "data/pokemon/metronome_forms.asm"
 INCLUDE "data/pokemon/withdraw_harden_users.asm"
 INCLUDE "data/types/inverse_type_matchups.asm"
 INCLUDE "data/types/type_matchups.asm"
@@ -6745,6 +6746,15 @@ CheckBattleAnimSubstitution:
 	ld de, ANIM_ICE_FANG
 	ld hl, ElemFangUsers
 	jr z, .check_species_list
+	cp METRONOME
+	ld de, ANIM_TRANSFORM
+	ld hl, TransformUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
+	cp METRONOME
+	ld de, ANIM_SKETCH
+	ld hl, SketchUsers
+	jr z, .check_species_list
 	cp TACKLE_SCRATCH
 	ld de, ANIM_SCRATCH
 	ld hl, ScratchUsers
@@ -6838,6 +6848,10 @@ AdjustMoveNameForSpecies::
 
 MoveNameVariants:
 ; move, Pokemon that use the variant, displayed name. First match wins.
+	db METRONOME
+	dw TransformUsers, .Transform
+	db METRONOME
+	dw SketchUsers, .Sketch
 	db TACKLE_SCRATCH
 	dw ScratchUsers, .Scratch
 	db FURY_STRIKES
@@ -6854,6 +6868,8 @@ MoveNameVariants:
 	dw ElemFangUsers, .ThunderFang
 	db 0
 
+.Transform:   db "Transform@"
+.Sketch:      db "Sketch@"
 .Scratch:     db "Scratch@"
 .FuryAttack:  db "Fury Attack@"
 .Withdraw:    db "Withdraw@"
@@ -6861,6 +6877,25 @@ MoveNameVariants:
 .FireFang:    db "Fire Fang@"
 .IceFang:     db "Ice Fang@"
 .ThunderFang: db "Thunder Fang@"
+
+GetMetronomeFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform, 2 Sketch.
+	ld a, [wListMovesSpecies]
+	ld c, a
+	ld a, [wListMovesForm]
+	ld b, a
+	push bc
+	ld hl, TransformUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ld a, 1
+	ret c
+	ld hl, SketchUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 2
+	ret c
+	xor a
+	ret
 
 _CheckBattleEffects:
 ; Checks the options. Returns carry if battle animations are disabled.
