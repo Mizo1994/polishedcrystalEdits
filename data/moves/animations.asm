@@ -6446,30 +6446,6 @@ BattleAnimSub_StatChange:
 ;	anim_wait 128
 ;	anim_ret
 
-BattleAnim_AcidArmor: ; ported back (Coral)
-	anim_1gfx ANIM_GFX_HIT
-	anim_call BattleAnim_TargetObj_2Row
-	anim_bgeffect ANIM_BG_ACID_ARMOR, $0, $1, $8
-	anim_sound 0, 0, SFX_MEGA_PUNCH
-	anim_wait 64
-	anim_incbgeffect ANIM_BG_ACID_ARMOR
-	anim_call BattleAnim_ShowMon_0
-	anim_ret
-
-BattleAnim_IronDefense: ; shortened from Pokemon Coral's version
-	anim_1gfx ANIM_GFX_REFLECT
-	anim_call BattleAnim_TargetObj_1Row
-.loop
-	anim_bgp $90
-	anim_sound 0, 0, SFX_FORESIGHT
-	anim_obj ANIM_OBJ_HARDEN,   6, 0,  10, 4, $0
-	anim_wait 6
-	anim_bgp $f8
-	anim_wait 6
-	anim_loop 3, .loop
-	anim_call BattleAnim_ShowMon_0
-	anim_ret
-
 ;BattleAnim_Mimic: ; removed
 ;	anim_1gfx ANIM_GFX_SPEED
 ;	anim_obp0 $fc

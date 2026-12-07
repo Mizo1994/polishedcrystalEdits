@@ -273,8 +273,8 @@ endc
 	fardw BattleAnim_IceFang
 	fardw BattleAnim_Harden
 	fardw BattleAnim_Scratch
-	fardw BattleAnim_IronDefense
-	fardw BattleAnim_AcidArmor
+	fardw2 BattleAnim2_IronDefense
+	fardw2 BattleAnim2_AcidArmor
 	fardw BattleAnim_Transform
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn

@@ -24,6 +24,17 @@ MACRO? fardw
 	endr
 ENDM
 
+MACRO? fardw2
+; Like fardw, but for animations in "Battle Animations 2": bit 15 of the
+; pointer marks the second bank (ROMX addresses never have it set).
+	rept _NARG
+		dw \1 + $8000
+		assert BANK(\1) == BANK("Battle Animations 2"), \
+			"\1 must be in Battle Animations 2"
+		shift
+	endr
+ENDM
+
 MACRO? _redef_current_label
 	if DEF(\1)
 		PURGE \1
