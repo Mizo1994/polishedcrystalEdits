@@ -2170,7 +2170,7 @@ Rival2Group:
 	tr_mon 20, PORYGON
 		tr_extra TRACE
 		tr_evs 104 SAt
-		tr_moves TACKLE_SCRATCH, CONVERSION, PSYBEAM, AGILITY
+		tr_moves TACKLE_SCRATCH, THUNDER_WAVE, PSYBEAM, AGILITY
 	tr_mon 22, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 72 Atk, 32 SAt
@@ -2193,7 +2193,7 @@ Rival2Group:
 	tr_mon 20, PORYGON
 		tr_extra TRACE
 		tr_evs 104 SAt
-		tr_moves TACKLE_SCRATCH, CONVERSION, PSYBEAM, AGILITY
+		tr_moves TACKLE_SCRATCH, THUNDER_WAVE, PSYBEAM, AGILITY
 	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt, 32 Spe
@@ -2216,7 +2216,7 @@ Rival2Group:
 	tr_mon 20, PORYGON
 		tr_extra TRACE
 		tr_evs 104 SAt
-		tr_moves TACKLE_SCRATCH, CONVERSION, PSYBEAM, AGILITY
+		tr_moves TACKLE_SCRATCH, THUNDER_WAVE, PSYBEAM, AGILITY
 	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 32 Atk, 72 Spe
@@ -7500,7 +7500,7 @@ PokemaniacGroup:
 
 	def_trainer BRENT3, "Brent"
 	tr_mon LEVEL_FROM_BADGES + 8, PORYGON
-		tr_moves RECOVER, PSYCHIC_M, CONVERSION, TRI_ATTACK
+		tr_moves RECOVER, PSYCHIC_M, ICE_BEAM, TRI_ATTACK
 	end_trainer
 
 	def_trainer BRENT4, "Brent"
@@ -7566,7 +7566,7 @@ PokemaniacGroup:
 	tr_mon LEVEL_FROM_BADGES + 7, SNORLAX
 		tr_moves HEADBUTT, DEFENSE_CURL, ROLLOUT, EXPLOSION
 	tr_mon LEVEL_FROM_BADGES + 7, PORYGON2
-		tr_moves CONVERSION, RECOVER, PSYBEAM, TRI_ATTACK
+		tr_moves THUNDERBOLT, RECOVER, PSYBEAM, TRI_ATTACK
 	end_trainer
 
 
@@ -9574,7 +9574,7 @@ RocketScientistGroup:
 
 	def_trainer RICH, "Trenton" ; MISMATCH
 	tr_mon 35, PORYGON_Z
-		tr_moves CONVERSION, RECOVER, TRI_ATTACK, PSYBEAM
+		tr_moves THUNDERBOLT, RECOVER, TRI_ATTACK, PSYBEAM
 	end_trainer
 
 

@@ -165,7 +165,7 @@
 	const ROCK_SLIDE    ; $9d
 	const HYPER_FANG    ; $9e
 	const BULK_UP       ; $9f
-	const CONVERSION    ; $a0
+	const UNUSED_MOVE_12 ; $a0 (free slot; Conversion was removed)
 	const TRI_ATTACK    ; $a1
 	const SUPER_FANG    ; $a2
 	const SLASH         ; $a3

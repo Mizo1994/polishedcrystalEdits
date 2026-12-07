@@ -162,7 +162,7 @@ BattleAnimations::
 	fardw BattleAnim_RockSlide
 	fardw BattleAnim_HyperFang
 	fardw BattleAnim_BulkUp
-	fardw BattleAnim_Conversion
+	fardw BattleAnim_Scratch ; free slot (was Conversion)
 	fardw BattleAnim_TriAttack
 	fardw BattleAnim_SuperFang
 	fardw BattleAnim_Slash

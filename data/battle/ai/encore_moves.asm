@@ -2,7 +2,6 @@
 
 EncoreMoves:
 	db AGILITY
-	db CONVERSION
 	db DISABLE
 	db DREAM_EATER
 	db FOCUS_ENERGY

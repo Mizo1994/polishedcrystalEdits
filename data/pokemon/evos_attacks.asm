@@ -3312,7 +3312,6 @@ endc
 	evos_attacks Porygon
 	evo_data EVOLVE_TRADE, UPGRADE, PORYGON2
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, CONVERSION
 	learnset 1, TELEPORT ; Sharpen → RBY TM move
 	learnset 7, PSYBEAM
 	learnset 12, AGILITY
@@ -5381,7 +5380,6 @@ endc
 	evos_attacks Porygon2
 	evo_data EVOLVE_TRADE, DUBIOUS_DISC, PORYGON_Z
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, CONVERSION
 	learnset 1, DEFENSE_CURL
 	learnset 7, PSYBEAM
 	learnset 12, AGILITY
@@ -6134,7 +6132,6 @@ endc
 	evos_attacks PorygonZ
 	learnset 1, TRICK_ROOM
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, CONVERSION
 	learnset 1, NASTY_PLOT ; evolution move
 	learnset 7, PSYBEAM
 	learnset 12, AGILITY
