@@ -70,22 +70,22 @@ BattleAnim2_FellStinger:
 	anim_2gfx ANIM_GFX_HORN, ANIM_GFX_SHINE
 	anim_call BattleAnim2_UserObj_2Row
 	anim_sound 0, 1, SFX_DEEP_POISON_STING
-	anim_obj ANIM_OBJ_LARGE_NEEDLE,   8, 0,  11, 4, $14
-	anim_wait 17
+	anim_obj ANIM_OBJ_LARGE_NEEDLE,   8, 0,  11, 4, $13
+	anim_wait 23
 	anim_sound 0, 1, SFX_ZAP_CANNON
 	anim_bgp $1b
 	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
 	anim_obj ANIM_OBJ_GLIMMER, 44, 96, $0
-	anim_wait 40
+	anim_wait 20
 	anim_sound 0, 1, SFX_ZAP_CANNON
 	anim_bgeffect ANIM_BG_NIGHT_SHADE, $0, $0, $8
 	anim_obj ANIM_OBJ_GLIMMER, 44, 96, $0
-	anim_wait 32
+	anim_wait 16
 	anim_incbgeffect ANIM_BG_NIGHT_SHADE
-	anim_wait 8
+	anim_wait 4
 	anim_bgeffect ANIM_BG_TELEPORT, $0, $0, $0
 	anim_obj ANIM_OBJ_GLIMMER, 44, 96, $0
-	anim_wait 68
+	anim_wait 34
 	anim_incbgeffect ANIM_BG_TELEPORT
 	anim_call BattleAnim2_ShowMon_1
 	anim_bgp $e4
