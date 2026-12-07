@@ -54,7 +54,7 @@
 	const ROAR          ; $2e
 	const SING_HYPNOSIS          ; $2f
 	const SUPERSONIC_CONFUSE_RAY_SWEET_KISS    ; $30
-	const UNUSED_MOVE_7 ; $31 (free slot; Acid Armor is now BARRIER_IRON_DEFENSE_ACID_ARMOR for some Pokemon)
+	const FELL_STINGER  ; $31 (new move; uses the old Sonic Boom/Acid Armor free slot)
 	const DISABLE       ; $32
 	const ACID          ; $33
 	const EMBER         ; $34

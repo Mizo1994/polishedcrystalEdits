@@ -74,7 +74,7 @@ else
 	move SING_HYPNOSIS,            EFFECT_SLEEP,               0, FAIRY,      70, 10,   0, STATUS
 	move SUPERSONIC_CONFUSE_RAY_SWEET_KISS,      EFFECT_CONFUSE,             0, FLYING,     90, 15,   0, STATUS
 endc
-	move UNUSED_MOVE_7,   EFFECT_NORMAL_HIT,         40, NORMAL,    100, 35,   0, PHYSICAL
+	move FELL_STINGER,    EFFECT_NORMAL_HIT,         50, BUG,       100, 25,   0, PHYSICAL
 	move DISABLE,         EFFECT_DISABLE,             0, DARK,      100, 20,   0, STATUS
 	move ACID,            EFFECT_SP_DEF_DOWN_HIT,    65, POISON,    100, 20, 100, SPECIAL
 	move EMBER,           EFFECT_BURN_HIT,           40, FIRE,      100, 25,  10, SPECIAL

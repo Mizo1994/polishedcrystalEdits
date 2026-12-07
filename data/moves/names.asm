@@ -48,7 +48,7 @@ MoveNames::
 	li "Roar"
 	li "Sing"
 	li "Supersonic"
-	li "Unused 7"
+	li "Fell Stinger"
 	li "Disable"
 	li "Acid"
 	li "Ember"

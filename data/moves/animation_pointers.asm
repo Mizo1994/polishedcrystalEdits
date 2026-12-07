@@ -51,7 +51,7 @@ BattleAnimations::
 	fardw BattleAnim_Roar
 	fardw BattleAnim_Sing
 	fardw BattleAnim_Supersonic
-	fardw BattleAnim_Scratch ; free slot (was Sonic Boom)
+	fardw2 BattleAnim2_FellStinger
 	fardw BattleAnim_Disable
 	fardw BattleAnim_Acid
 	fardw BattleAnim_Ember

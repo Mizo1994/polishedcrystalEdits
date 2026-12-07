@@ -591,11 +591,27 @@ RunFaintAbilities:
 	ret nz
 	ld hl, UserFaintAbilities
 	call UserIgnorableAbilityJumptable
+	call FellStingerBoost
 	call GetOpponentIgnorableAbility
 	call SwitchTurn
 	ld hl, TargetFaintAbilities
 	call AbilityJumptable
 	jmp SwitchTurn
+
+FellStingerBoost:
+; Fell Stinger raises the user's Attack by 3 stages if it fainted the target.
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp FELL_STINGER
+	ret nz
+	call HasUserFainted
+	ret z
+	; Don't run if battle is over
+	farcall CheckAnyOtherAliveOpponentMons
+	ret z
+	ld b, $30 | ATTACK
+	xor a
+	farjp _ForceRaiseStat
 
 UserFaintAbilities:
 	dbw MOXIE, MoxieAbility

@@ -49,7 +49,7 @@ MoveDescriptions::
 	dw RoarDescription
 	dw SingDescription
 	dw SupersonicDescription
-	dw AcidArmorDescription
+	dw FellStingerDescription
 	dw DisableDescription
 	dw AcidDescription
 	dw EmberDescription
@@ -1263,4 +1263,9 @@ TrickDescription:
 HeadSmashDescription:
 	text "A headbutt that"
 	next "hurts the user."
+	done
+
+FellStingerDescription:
+	text "A sting that raises"
+	next "Attack if it KOs."
 	done
