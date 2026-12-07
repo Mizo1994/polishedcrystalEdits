@@ -64,17 +64,15 @@ BattleAnim2_HeadSmash: ; ported from Polished Crystal 10bit-moves (uses only exi
 	anim_ret
 
 BattleAnim2_FellStinger:
-	; Poison Sting needle, but with the screen inverted (like Night Shade),
+	; Slow white needle over an inverted (but not pitch-black) screen,
 	; ending in a short, heavy Thundershock burst.
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_VERY_BRIGHT
 	anim_2gfx ANIM_GFX_HORN, ANIM_GFX_LIGHTNING
-	anim_bgp $1b
-	anim_obp0 $1b
-	anim_obp1 $1b
+	anim_bgp $1a
 	anim_wait 8
 	anim_sound 0, 1, SFX_POISON_STING
-	anim_obj ANIM_OBJ_NEEDLE,   8, 0,  11, 4, $14
-	anim_wait 16
+	anim_obj ANIM_OBJ_NEEDLE,   8, 0,  11, 4, $12
+	anim_wait 34
 	anim_sound 0, 1, SFX_MEGA_PUNCH
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $8
 	anim_obj ANIM_OBJ_SPARKS_CIRCLE, -15, 0,   7, 0, $0
@@ -82,8 +80,6 @@ BattleAnim2_FellStinger:
 	anim_sound 0, 1, SFX_THUNDERSHOCK
 	anim_wait 17
 	anim_bgp $e4
-	anim_obp0 $e4
-	anim_obp1 $e4
 	anim_ret
 
 ; Helper copies (see BattleAnim_ShowMon_0 / BattleAnim_TargetObj_*Row)
