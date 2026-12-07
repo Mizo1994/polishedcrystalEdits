@@ -100,7 +100,7 @@
 	const TOXIC         ; $5c
 	const CONFUSION     ; $5d
 	const PSYCHIC_M     ; $5e
-	const UNUSED_MOVE_8 ; $5f (free slot; Hypnosis is now SING_HYPNOSIS for some Pokemon)
+	const INFERNAL_PARADE ; $5f
 	const HONE_CLAWS    ; $60
 	const AGILITY       ; $61
 	const QUICK_ATTACK  ; $62

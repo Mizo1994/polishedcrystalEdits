@@ -2122,3 +2122,27 @@ CeaselessEdge:
 	postfainteffects
 	posthiteffects
 	endmove
+
+InfernalParade:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	conditionalboost
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	burntarget
+	posthiteffects
+	endmove

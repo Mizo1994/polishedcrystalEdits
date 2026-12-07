@@ -210,3 +210,16 @@ BattleAnim2_SpikesScatter:
 	anim_obj ANIM_OBJ_SPIKES,   6, 0,  11, 0, $28
 	anim_wait 64
 	anim_ret
+
+BattleAnim2_InfernalParade:
+	; Ported from crystal-inheritance, with purple fireballs.
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_PURPLE
+	anim_1gfx ANIM_GFX_FIRE
+	anim_bgp $1b
+	anim_sound 63, 1, SFX_SLUDGE_BOMB
+	anim_obj ANIM_OBJ_DRAGON_RAGE,   8, 0,  11, 4, $2
+	anim_wait 32
+	anim_obj ANIM_OBJ_DRAGON_RAGE, -16, 4,   7, 0, $10
+	anim_wait 24
+	anim_bgp $e4
+	anim_ret

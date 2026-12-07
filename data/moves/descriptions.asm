@@ -95,7 +95,7 @@ MoveDescriptions::
 	dw ToxicDescription
 	dw ConfusionDescription
 	dw PsychicMDescription
-	dw HypnosisDescription
+	dw InfernalParadeDescription
 	dw HoneClawsDescription
 	dw AgilityDescription
 	dw QuickAttackDescription
@@ -1268,4 +1268,9 @@ HeadSmashDescription:
 FellStingerDescription:
 	text "A sting that raises"
 	next "Attack if it KOs."
+	done
+
+InfernalParadeDescription:
+	text "May burn. Statused"
+	next "foes damaged more."
 	done

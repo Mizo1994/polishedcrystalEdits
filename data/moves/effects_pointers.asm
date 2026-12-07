@@ -154,4 +154,5 @@ MoveEffectsPointers:
 	dw BrickBreak
 	dw TrickRoom
 	dw CeaselessEdge
+	dw InfernalParade
 	assert_table_length NUM_MOVE_EFECTS

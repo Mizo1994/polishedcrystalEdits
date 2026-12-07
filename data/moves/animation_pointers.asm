@@ -97,7 +97,7 @@ BattleAnimations::
 	fardw BattleAnim_Toxic
 	fardw BattleAnim_Confusion
 	fardw BattleAnim_PsychicM
-	fardw BattleAnim_Scratch ; free slot (was Hypnosis)
+	fardw2 BattleAnim2_InfernalParade
 	fardw BattleAnim_HoneClaws
 	fardw BattleAnim_Agility
 	fardw BattleAnim_QuickAttack
