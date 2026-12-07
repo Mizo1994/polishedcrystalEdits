@@ -67,7 +67,7 @@ BattleAnim2_FellStinger:
 	; Poison Sting with a large stinger. Once it lands in the target, one pass
 	; of the Extrasensory effect plays, with the paralysis sound.
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE
-	anim_3gfx ANIM_GFX_HORN, ANIM_GFX_SHINE, ANIM_GFX_HIT
+	anim_2gfx ANIM_GFX_HORN, ANIM_GFX_SHINE
 	anim_call BattleAnim2_UserObj_2Row
 	anim_sound 0, 1, SFX_DEEP_POISON_STING
 	anim_obj ANIM_OBJ_LARGE_NEEDLE,   8, 0,  11, 4, $13
@@ -75,15 +75,16 @@ BattleAnim2_FellStinger:
 	anim_sound 0, 1, SFX_ZAP_CANNON
 	anim_bgp $1b
 	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 132, 56, $0
+	anim_obj ANIM_OBJ_GLIMMER_YFIX, 132, 56, $0
+	anim_obj ANIM_OBJ_GLIMMER_YFIX, 116, 68, $0
 	anim_obj ANIM_OBJ_GLIMMER, 44, 96, $0
 	anim_wait 20
 	anim_sound 0, 1, SFX_ZAP_CANNON
-	anim_obj ANIM_OBJ_HIT_YFIX, 116, 48, $0
-	anim_obj ANIM_OBJ_HIT_YFIX, 148, 68, $0
+	anim_obj ANIM_OBJ_GLIMMER_YFIX, 116, 44, $0
+	anim_obj ANIM_OBJ_GLIMMER_YFIX, 150, 66, $0
 	anim_obj ANIM_OBJ_GLIMMER, 44, 96, $0
 	anim_wait 16
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 132, 60, $0
+	anim_obj ANIM_OBJ_GLIMMER_YFIX, 134, 52, $0
 	anim_wait 38
 	anim_call BattleAnim2_ShowMon_1
 	anim_bgp $e4
