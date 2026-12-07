@@ -64,15 +64,14 @@ BattleAnim2_HeadSmash: ; ported from Polished Crystal 10bit-moves (uses only exi
 	anim_ret
 
 BattleAnim2_FellStinger:
-	; Extrasensory-style screen treatment with a softer inversion ($1a: the
-	; background goes dark grey, not black). The user is drawn as
+	; Extrasensory-style screen treatment ($1b). The user is drawn as
 	; an object so it keeps its colors while the background (and target) are
 	; inverted. A slow white needle flies in and stays stuck in the target
 	; while the target's sprite wobbles like Confusion.
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GLOW_LUSTER
 	anim_1gfx ANIM_GFX_HORN
 	anim_call BattleAnim2_UserObj_2Row
-	anim_bgp $1a
+	anim_bgp $1b
 	anim_wait 8
 	anim_sound 0, 1, SFX_POISON_STING
 	anim_obj ANIM_OBJ_MEDIUM_HORN, 64, 92, $12
