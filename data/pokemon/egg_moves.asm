@@ -318,7 +318,7 @@ PoliwagEggSpeciesMoves:
 
 AbraEggSpeciesMoves:
 	dp ABRA, PLAIN_FORM
-	db BARRIER_IRON_ACID
+	db BARRIER_ARMOR
 	db ENCORE
 	db LIGHT_SCREEN
 	db KNOCK_OFF
@@ -477,7 +477,7 @@ GrimerAlolanEggSpeciesMoves:
 
 ShellderEggSpeciesMoves:
 	dp SHELLDER, PLAIN_FORM
-	db BARRIER_IRON_ACID
+	db BARRIER_ARMOR
 	db BUBBLE_BEAM
 	db RAPID_SPIN
 	db SCREECH
@@ -508,7 +508,7 @@ OnixEggSpeciesMoves:
 
 DrowzeeEggSpeciesMoves:
 	dp DROWZEE, PLAIN_FORM
-	db BARRIER_IRON_ACID
+	db BARRIER_ARMOR
 	db LIGHT_SCREEN
 	db BELLY_DRUM
 	db $ff
@@ -960,7 +960,7 @@ SnubbullEggSpeciesMoves:
 	dp SNUBBULL, PLAIN_FORM
 	db FEINT_ATTACK
 	db LEER
-	db METRONOME_TRANSFORM
+	db METRO_TRANSFORM
 	db SNARL ;SNARL
 	db REFLECT
 	db CRUNCH
@@ -1058,7 +1058,7 @@ SwinubEggSpeciesMoves:
 
 CorsolaPlainEggSpeciesMoves:
 	dp CORSOLA, PLAIN_FORM
-	db BARRIER_IRON_ACID
+	db BARRIER_ARMOR
 	db CONFUSE_RAY
 	db HAZE
 	db AMNESIA
@@ -1072,7 +1072,7 @@ CorsolaPlainEggSpeciesMoves:
 
 CorsolaGalarianEggSpeciesMoves:
 	dp CORSOLA, GALARIAN_FORM
-	db BARRIER_IRON_ACID
+	db BARRIER_ARMOR
 	db CONFUSE_RAY
 	db HAZE
 	db AMNESIA
@@ -1163,7 +1163,7 @@ SmoochumEggSpeciesMoves:
 
 ElekidEggSpeciesMoves:
 	dp ELEKID, PLAIN_FORM
-	db BARRIER_IRON_ACID
+	db BARRIER_ARMOR
 	db CROSS_CHOP
 	db KARATE_CHOP
 	db BULK_UP
@@ -1171,7 +1171,7 @@ ElekidEggSpeciesMoves:
 
 MagbyEggSpeciesMoves:
 	dp MAGBY, PLAIN_FORM
-	db BARRIER_IRON_ACID
+	db BARRIER_ARMOR
 	db BELLY_DRUM
 	db CROSS_CHOP
 	db FLARE_BLITZ

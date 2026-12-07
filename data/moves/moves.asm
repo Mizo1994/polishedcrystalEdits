@@ -153,16 +153,16 @@ endc
 	move CONFUSE_RAY,     EFFECT_CONFUSE,             0, GHOST,     100, 10,   0, STATUS
 	move AQUA_TAIL,       EFFECT_NORMAL_HIT,        120, WATER,      85, 10,   0, PHYSICAL
 	move DEFENSE_CURL,    EFFECT_DEFENSE_CURL,        0, NORMAL,     -1, 40,   0, STATUS
-	move BARRIER_IRON_ACID,         EFFECT_DEFENSE_UP_2,        0, PSYCHIC,    -1, 20,   0, STATUS
+	move BARRIER_ARMOR,         EFFECT_DEFENSE_UP_2,        0, PSYCHIC,    -1, 20,   0, STATUS
 	move LIGHT_SCREEN,    EFFECT_LIGHT_SCREEN,        0, PSYCHIC,    -1, 30,   0, STATUS
 	move HAZE,            EFFECT_HAZE,                0, ICE,        -1, 30,   0, STATUS
 	move REFLECT,         EFFECT_REFLECT,             0, PSYCHIC,    -1, 20,   0, STATUS
 	move FOCUS_ENERGY,    EFFECT_FOCUS_ENERGY,        0, NORMAL,     -1, 30,   0, STATUS
 	move FLASH_CANNON,    EFFECT_SP_DEF_DOWN_HIT,    90, STEEL,     100, 10,  30, SPECIAL
 if DEF(FAITHFUL)
-	move METRONOME_TRANSFORM,       EFFECT_METRONOME,           0, NORMAL,     -1, 10,   0, STATUS
+	move METRO_TRANSFORM,       EFFECT_METRONOME,           0, NORMAL,     -1, 10,   0, STATUS
 else
-	move METRONOME_TRANSFORM,       EFFECT_METRONOME,           0, UNKNOWN_T,  -1, 20,   0, STATUS
+	move METRO_TRANSFORM,       EFFECT_METRONOME,           0, UNKNOWN_T,  -1, 20,   0, STATUS
 endc
 if DEF(FAITHFUL)
 	move SCALD,           EFFECT_BURN_HIT,           80, WATER,     100, 15,  30, SPECIAL

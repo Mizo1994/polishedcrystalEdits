@@ -43,13 +43,13 @@ UniqueWildMoves:
 	unique_moves SILVER_CAVE,      TYRANITAR,  DRAGON_DANCE ; event move
 	unique_moves VIRIDIAN_FOREST,  PIKACHU,    DISARM_VOICE ; Sketch-breed move
 	unique_moves MT_MOON,          0,          0
-	unique_moves CERULEAN_CAVE,    MACHAMP,    METRONOME_TRANSFORM    ; RBY TM move
-	unique_moves CERULEAN_CAVE,    GOLEM,      METRONOME_TRANSFORM    ; RBY TM move
-	unique_moves CERULEAN_CAVE,    GENGAR,     METRONOME_TRANSFORM    ; RBY TM move
-	unique_moves CERULEAN_CAVE,    ALAKAZAM,   METRONOME_TRANSFORM    ; RBY TM move
-	unique_moves CERULEAN_CAPE,    POLIWHIRL,  METRONOME_TRANSFORM    ; RBY TM move
+	unique_moves CERULEAN_CAVE,    MACHAMP,    METRO_TRANSFORM    ; RBY TM move
+	unique_moves CERULEAN_CAVE,    GOLEM,      METRO_TRANSFORM    ; RBY TM move
+	unique_moves CERULEAN_CAVE,    GENGAR,     METRO_TRANSFORM    ; RBY TM move
+	unique_moves CERULEAN_CAVE,    ALAKAZAM,   METRO_TRANSFORM    ; RBY TM move
+	unique_moves CERULEAN_CAPE,    POLIWHIRL,  METRO_TRANSFORM    ; RBY TM move
 	unique_moves DIGLETTS_CAVE,    DUGTRIO,    SCREECH      ; Sw/Sh move
-	unique_moves ROCK_TUNNEL,      ELECTABUZZ, METRONOME_TRANSFORM    ; RBY TM move
+	unique_moves ROCK_TUNNEL,      ELECTABUZZ, METRO_TRANSFORM    ; RBY TM move
 	unique_moves DIM_CAVE,         GRAVELER,   SUCKER_PUNCH ; HGSS tutor move
 	unique_moves DIM_CAVE,         RHYDON,     CRUNCH       ; Prism tutor move
 	unique_moves SOUL_HOUSE,       HAUNTER,    MOONBLAST    ; Prism tutor move
@@ -64,17 +64,17 @@ UniqueWildMoves:
 	unique_moves URAGA_CHANNEL,    TENTACRUEL, RECOVER      ; TCG move
 	unique_moves SCARY_CAVE,       GOLBAT,     SING_HYPNOSIS     ; Dream World move
 	unique_moves SCARY_CAVE,       LANTURN,    SUCKER_PUNCH ; HGSS tutor move
-	unique_moves SEAFOAM_ISLANDS,  JYNX,       METRONOME_TRANSFORM    ; RBY TM move
+	unique_moves SEAFOAM_ISLANDS,  JYNX,       METRO_TRANSFORM    ; RBY TM move
 	unique_moves POKEMON_MANSION,  WEEZING,    CRUNCH       ; Prism tutor move
 	unique_moves POKEMON_MANSION,  RAPIDASH,   NASTY_PLOT   ; Prism tutor move
-	unique_moves CINNABAR_VOLCANO, MAGMAR,     METRONOME_TRANSFORM    ; RBY TM move
+	unique_moves CINNABAR_VOLCANO, MAGMAR,     METRO_TRANSFORM    ; RBY TM move
 	unique_moves TOHJO_FALLS,      0,          0
 	unique_moves VICTORY_ROAD,     0,          0
 	unique_moves SHAMOUTI_ISLAND,  0,          0
 	unique_moves BEAUTIFUL_BEACH,  0,          0
 	unique_moves ROCKY_BEACH,      DONPHAN,    LOW_KICK     ; HGSS tutor move
 	unique_moves NOISY_FOREST,     PINECO,     PAIN_SPLIT   ; HGSS tutor move
-	unique_moves SHRINE_RUINS,     HYPNO,      METRONOME_TRANSFORM    ; RBY TM move
+	unique_moves SHRINE_RUINS,     HYPNO,      METRO_TRANSFORM    ; RBY TM move
 	unique_moves SHAMOUTI_TUNNEL,  GOLBAT,     OUTRAGE      ; Prism tutor move
 	unique_moves WARM_BEACH,       SEADRA,     FLAMETHROWER ; new move
 	unique_moves SHAMOUTI_COAST,   0,          0

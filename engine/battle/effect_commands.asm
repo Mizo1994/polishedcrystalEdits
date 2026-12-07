@@ -4877,7 +4877,7 @@ AdjustBattleMoveType:
 GetMoveVariantType::
 ; input: a = move, c = species, b = form
 ; output: carry and a = type if this Pokemon uses a type variant of the move
-	cp BARRIER_IRON_ACID
+	cp BARRIER_ARMOR
 	jr z, .barrier
 	cp SING_HYPNOSIS
 	jr z, .sing
@@ -6838,7 +6838,7 @@ CheckBattleAnimSubstitution:
 	ld de, ANIM_ICE_FANG
 	ld hl, ElemFangUsers
 	jr z, .check_species_list
-	cp METRONOME_TRANSFORM
+	cp METRO_TRANSFORM
 	ld de, ANIM_TRANSFORM
 	ld hl, TransformUsers
 	call z, .check_species_list
@@ -6848,12 +6848,12 @@ CheckBattleAnimSubstitution:
 	ld hl, HypnosisUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
-	cp BARRIER_IRON_ACID
+	cp BARRIER_ARMOR
 	ld de, ANIM_IRON_DEFENSE
 	ld hl, IronDefenseUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
-	cp BARRIER_IRON_ACID
+	cp BARRIER_ARMOR
 	ld de, ANIM_ACID_ARMOR
 	ld hl, AcidArmorUsers
 	jr z, .check_species_list
@@ -6959,13 +6959,13 @@ AdjustMoveNameForSpecies::
 
 MoveNameVariants:
 ; move, Pokemon that use the variant, displayed name. First match wins.
-	db METRONOME_TRANSFORM
+	db METRO_TRANSFORM
 	dw TransformUsers, .Transform
 	db SING_HYPNOSIS
 	dw HypnosisUsers, .Hypnosis
-	db BARRIER_IRON_ACID
+	db BARRIER_ARMOR
 	dw IronDefenseUsers, .IronDefense
-	db BARRIER_IRON_ACID
+	db BARRIER_ARMOR
 	dw AcidArmorUsers, .AcidArmor
 	db TACKLE_SCRATCH
 	dw ScratchUsers, .Scratch

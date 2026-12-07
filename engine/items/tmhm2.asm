@@ -354,9 +354,9 @@ PrintMoveDescInBattle:
 	jmp BattleTextbox
 
 GetMoveDesc:
-	cp METRONOME_TRANSFORM
+	cp METRO_TRANSFORM
 	jr z, .metronome
-	cp BARRIER_IRON_ACID
+	cp BARRIER_ARMOR
 	jr nz, .regular
 	; Barrier's slot doubles as Iron Defense and Acid Armor
 	farcall GetBarrierFormIndex
