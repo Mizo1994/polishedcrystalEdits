@@ -446,7 +446,7 @@ TryToEvolve:
 
 	call ClearScreen
 	call ApplyAttrAndTilemapInVBlank
-	call UpdateSpeciesNameIfNotNicknamed
+	farcall UpdateSpeciesNameIfNotNicknamed
 	call GetBaseData
 
 	ld hl, wTempMonEVs - 1
@@ -499,41 +499,6 @@ TryToEvolve:
 	call LearnLevelMoves
 
 	and a
-	ret
-
-UpdateSpeciesNameIfNotNicknamed:
-	ld hl, wNamedObjectIndex
-	ld a, [wEvolutionOldSpecies]
-	ld [hli], a
-	ld a, [wEvolutionOldForm]
-	ld [hl], a
-	call GetPokemonName
-	ld hl, wStringBuffer1
-	ld de, wStringBuffer2
-.loop
-	ld a, [de]
-	inc de
-	cp [hl]
-	inc hl
-	ret nz
-	cp '@'
-	jr nz, .loop
-
-	ld a, [wCurPartyMon]
-	ld bc, MON_NAME_LENGTH
-	ld hl, wPartyMonNicknames
-	rst AddNTimes
-	push hl
-	ld hl, wNamedObjectIndex
-	ld a, [wCurSpecies]
-	ld [hli], a
-	ld a, [wCurForm]
-	ld [hl], a
-	call GetPokemonName
-	ld hl, wStringBuffer1
-	pop de
-	ld bc, MON_NAME_LENGTH
-	rst CopyBytes
 	ret
 
 CancelEvolution:

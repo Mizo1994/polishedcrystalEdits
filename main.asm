@@ -234,6 +234,11 @@ SECTION "Evolution", ROMX
 INCLUDE "engine/pokemon/evolve.asm"
 
 
+SECTION "Evolution Name Update", ROMX
+
+INCLUDE "engine/pokemon/evolve_name.asm"
+
+
 SECTION "bank11", ROMX
 
 INCLUDE "engine/battle/ai/move.asm"
