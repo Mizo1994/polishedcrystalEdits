@@ -2,7 +2,7 @@
 ; one of these lists uses it as Supersonic (Flying, 90%, a sound move).
 ;
 ; Confuse Ray: Ghost, 100% accuracy, Confuse Ray animation, not a sound move.
-; Sweet Kiss: Fairy, 85% accuracy, Sweet Kiss animation, not a sound move.
+; Sweet Kiss: Fairy, 90% accuracy, Sweet Kiss animation, not a sound move.
 
 ConfuseRayUsers:
 	dp ALAKAZAM

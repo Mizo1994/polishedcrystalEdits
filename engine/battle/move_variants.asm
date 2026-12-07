@@ -58,7 +58,7 @@ MoveStatVariants:
 	db GHOST, 100
 	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	dw SweetKissUsers
-	db FAIRY, 85
+	db FAIRY, 0
 	db 0
 
 GetMoveVariantStats::
