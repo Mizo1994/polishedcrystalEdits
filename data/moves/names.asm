@@ -35,7 +35,7 @@ MoveNames::
 	li "Tackle"
 	li "Body Slam"
 	li "Wrap"
-	li "Take Down"
+	li "Unused 11"
 	li "Thrash"
 	li "Double-Edge"
 	li "Hail"

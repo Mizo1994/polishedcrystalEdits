@@ -38,7 +38,7 @@ BattleAnimations::
 	fardw BattleAnim_Tackle
 	fardw BattleAnim_BodySlam
 	fardw BattleAnim_Wrap
-	fardw BattleAnim_TakeDown
+	fardw BattleAnim_Scratch ; free slot (was Take Down)
 	fardw BattleAnim_Thrash
 	fardw BattleAnim_DoubleEdge
 	fardw BattleAnim_Hail

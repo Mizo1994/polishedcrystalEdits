@@ -56,11 +56,7 @@ endc
 	move TACKLE_SCRATCH,  EFFECT_NORMAL_HIT,         40, NORMAL,    100, 35,   0, PHYSICAL
 	move BODY_SLAM,       EFFECT_BODY_SLAM,          85, NORMAL,    100, 15,  30, PHYSICAL
 	move WRAP,            EFFECT_TRAP,               55, NORMAL,     95, 20,   0, PHYSICAL
-if DEF(FAITHFUL)
-	move TAKE_DOWN,       EFFECT_RECOIL_HIT,         90, NORMAL,     85, 20,   0, PHYSICAL
-else
-	move TAKE_DOWN,       EFFECT_RECOIL_HIT,         90, NORMAL,    100, 15,   0, PHYSICAL
-endc
+	move UNUSED_MOVE_11,  EFFECT_NORMAL_HIT,         40, NORMAL,    100, 35,   0, PHYSICAL
 	move THRASH,          EFFECT_RAMPAGE,           120, NORMAL,    100, 10,   0, PHYSICAL
 	move DOUBLE_EDGE,     EFFECT_RECOIL_HIT,        120, NORMAL,    100, 15,   0, PHYSICAL
 	move HAIL,            EFFECT_HAIL,                0, ICE,        -1, 10,   0, STATUS

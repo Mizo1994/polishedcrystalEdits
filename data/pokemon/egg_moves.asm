@@ -120,7 +120,7 @@ NidoranFEggSpeciesMoves:
 	db DISABLE
 	db FOCUS_ENERGY
 	db PURSUIT
-	db TAKE_DOWN
+	db BODY_SLAM
 	db $ff
 
 NidoranMEggSpeciesMoves:
@@ -128,7 +128,7 @@ NidoranMEggSpeciesMoves:
 	db AMNESIA
 	db CONFUSION
 	db DISABLE
-	db TAKE_DOWN
+	db BODY_SLAM
 	db CALM_MIND
 	db COUNTER
 	db $ff
@@ -479,7 +479,7 @@ ShellderEggSpeciesMoves:
 	db BUBBLE_BEAM
 	db RAPID_SPIN
 	db SCREECH
-	db TAKE_DOWN
+	db BODY_SLAM
 	db WATER_PULSE
 	db ICICLE_SPEAR
 	db ROCK_BLAST
@@ -675,7 +675,7 @@ KabutoEggSpeciesMoves:
 	db FORESIGHT
 	db RAPID_SPIN
 	db SCREECH
-	db TAKE_DOWN
+	db BODY_SLAM
 	db DIG
 	db KNOCK_OFF
 	db $ff
@@ -842,7 +842,6 @@ MareepEggSpeciesMoves:
 	db MUD_SLAP
 	db SCREECH
 	db THUNDERBOLT
-	db TAKE_DOWN
 	db BODY_SLAM
 	db SAFEGUARD
 	db $ff
@@ -919,7 +918,7 @@ GirafarigEggSpeciesMoves:
 	db FUTURE_SIGHT
 	db MEAN_LOOK
 	db MIRROR_COAT
-	db TAKE_DOWN
+	db BODY_SLAM
 	db AMNESIA
 	db CALM_MIND
 	db $ff
@@ -1026,7 +1025,7 @@ TeddiursaEggSpeciesMoves:
 	db FOCUS_ENERGY
 	db METAL_CLAW
 	db PLAY_ROUGH
-	db TAKE_DOWN
+	db BODY_SLAM
 	db SEISMIC_TOSS
 	db COUNTER
 	db GUNK_SHOT
@@ -1045,7 +1044,6 @@ SwinubEggSpeciesMoves:
 	db ICE_PUNCH
 	db AVALANCHE
 	db BITE
-	db TAKE_DOWN
 	db BODY_SLAM
 	db ROCK_SLIDE
 	db ANCIENTPOWER

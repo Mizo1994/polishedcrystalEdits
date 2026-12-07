@@ -36,7 +36,7 @@ MoveDescriptions::
 	dw TackleDescription
 	dw BodySlamDescription
 	dw WrapDescription
-	dw TakeDownDescription
+	dw Move00Description
 	dw ThrashDescription
 	dw DoubleEdgeDescription
 	dw HailDescription
@@ -334,7 +334,6 @@ RockBlastDescription:
 	next "hit 2-5 times."
 	done
 
-TakeDownDescription:
 DoubleEdgeDescription:
 	text "A tackle that also"
 	next "hurts the user."

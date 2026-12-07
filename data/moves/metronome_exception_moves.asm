@@ -7,6 +7,7 @@ MetronomeExcepts:
 	db UNUSED_MOVE_8
 	db UNUSED_MOVE_9
 	db UNUSED_MOVE_10
+	db UNUSED_MOVE_11
 	db COUNTER
 	db DESTINY_BOND
 	db ENDURE

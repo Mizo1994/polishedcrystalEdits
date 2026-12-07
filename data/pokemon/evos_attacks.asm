@@ -88,7 +88,7 @@ EvosAttacks::
 	learnset 15, MUD_SLAP ; Take Down → GSC TM move
 	learnset 17, ACID ; Sludge → closest available Poison move
 	learnset 19, RAZOR_LEAF
-	learnset 21, TAKE_DOWN ; Sweet Scent → Take Down
+	learnset 21, BODY_SLAM ; Sweet Scent → Take Down
 	learnset 25, GROWTH
 	learnset 27, DOUBLE_EDGE
 	learnset 29, EARTH_POWER ; Nature Power → Earth Power
@@ -109,7 +109,7 @@ EvosAttacks::
 	learnset 15, MUD_SLAP ; Take Down → GSC TM move
 	learnset 18, ACID ; Sludge → closest available Poison move
 	learnset 20, RAZOR_LEAF
-	learnset 23, TAKE_DOWN ; Sweet Scent → Take Down
+	learnset 23, BODY_SLAM ; Sweet Scent → Take Down
 	learnset 28, GROWTH
 	learnset 31, DOUBLE_EDGE
 	learnset 34, EARTH_POWER ; Nature Power → Earth Power
@@ -131,7 +131,7 @@ EvosAttacks::
 	learnset 15, MUD_SLAP ; Take Down → GSC TM move
 	learnset 18, ACID ; Sludge → closest available Poison move
 	learnset 20, RAZOR_LEAF
-	learnset 23, TAKE_DOWN ; Sweet Scent → Take Down
+	learnset 23, BODY_SLAM ; Sweet Scent → Take Down
 	learnset 28, GROWTH
 	learnset 31, DOUBLE_EDGE
 	learnset 34, EARTH_POWER ; Nature Power → Earth Power
@@ -1378,7 +1378,6 @@ endc
 	learnset 17, FIRE_SPIN ; Flame Wheel → egg move
 	learnset 19, REVERSAL
 	learnset 21, BODY_SLAM ; Fire Fang → egg move
-	learnset 23, TAKE_DOWN
 	learnset 24, FIRE_PUNCH ; Fire Fang
 	learnset 28, FLAME_CHARGE ; Flame Burst → TM move
 	learnset 30, AGILITY
@@ -1397,7 +1396,6 @@ endc
 	learnset 1, BITE
 	learnset 1, ROAR
 	learnset 1, FLAME_CHARGE
-	learnset 1, TAKE_DOWN
 	learnset 1, EXTREMESPEED ; evolution move
 	learnset 24, FIRE_SPIN
 	learnset 33, BODY_SLAM
@@ -1419,7 +1417,7 @@ endc
 	learnset 17, FIRE_SPIN ; Flame Wheel → egg move
 	learnset 19, REVERSAL
 	learnset 21, ROCK_BLAST ; Fire Fang → new move
-	learnset 23, TAKE_DOWN
+	learnset 23, BODY_SLAM
 	learnset 24, FIRE_PUNCH ; Fire Fang
 	learnset 28, FLAME_CHARGE ; Flame Burst → TM move
 	learnset 30, AGILITY
@@ -1439,7 +1437,7 @@ endc
 	learnset 1, ROCK_THROW
 	learnset 1, ROAR
 	learnset 1, FLAME_CHARGE
-	learnset 1, TAKE_DOWN
+	learnset 1, BODY_SLAM
 	learnset 1, EXTREMESPEED ; evolution move
 	learnset 24, FIRE_SPIN
 	learnset 33, ROCK_SLIDE
@@ -1836,7 +1834,7 @@ endc
 	learnset 17, FLAME_CHARGE ; Stomp → Flame Charge
 	learnset 21, LOW_KICK ; Flame Charge → event move
 	learnset 25, FIRE_SPIN
-	learnset 29, TAKE_DOWN
+	learnset 29, BODY_SLAM
 	learnset 33, BITE ; Inferno → egg move
 	learnset 35, SING_HYPNOSIS
 	learnset 37, AGILITY
@@ -1856,7 +1854,7 @@ endc
 	learnset 17, STOMP
 	learnset 21, HEALINGLIGHT ; Heal Pulse → similar move
 	learnset 25, PSYBEAM
-	learnset 29, TAKE_DOWN
+	learnset 29, BODY_SLAM
 	learnset 33, DAZZLINGLEAM
 	learnset 35, SING_HYPNOSIS
 	learnset 37, AGILITY
@@ -1878,7 +1876,7 @@ endc
 	learnset 17, FLAME_CHARGE ; Stomp → Flame Charge
 	learnset 21, LOW_KICK ; Flame Charge → event move
 	learnset 25, FIRE_SPIN
-	learnset 29, TAKE_DOWN
+	learnset 29, BODY_SLAM
 	learnset 33, BITE ; Inferno → egg move
 	learnset 35, SING_HYPNOSIS
 	learnset 37, AGILITY
@@ -1899,7 +1897,7 @@ endc
 	learnset 17, STOMP
 	learnset 21, HEALINGLIGHT ; Heal Pulse → similar move
 	learnset 25, PSYBEAM
-	learnset 29, TAKE_DOWN
+	learnset 29, BODY_SLAM
 	learnset 33, DAZZLINGLEAM
 	learnset 35, SING_HYPNOSIS
 	learnset 37, AGILITY
@@ -2132,7 +2130,7 @@ endc
 	learnset 27, AURORA_BEAM
 	learnset 31, AQUA_JET
 	learnset 33, BUBBLE_BEAM ; Brine → RBY TM move
-	learnset 37, TAKE_DOWN
+	learnset 37, BODY_SLAM
 	learnset 41, PERISH_SONG ; Dive →  new move
 	learnset 43, AQUA_TAIL
 	learnset 47, ICE_BEAM
@@ -2153,7 +2151,7 @@ endc
 	learnset 27, AURORA_BEAM
 	learnset 31, AQUA_JET
 	learnset 33, BUBBLE_BEAM ; Brine → RBY TM move
-	learnset 39, TAKE_DOWN
+	learnset 39, BODY_SLAM
 	learnset 45, PERISH_SONG ; Dive → new move
 	learnset 49, AQUA_TAIL
 	learnset 55, ICE_BEAM
@@ -2770,7 +2768,7 @@ endc
 	learnset 21, BULLDOZE
 	learnset 25, ANCIENTPOWER ; Chip Away → HGSS tutor move
 	learnset 29, ROCK_BLAST
-	learnset 33, TAKE_DOWN ; Drill Run → Take Down
+	learnset 33, BODY_SLAM ; Drill Run → Take Down
 	learnset 37, STONE_EDGE ; Take Down → Stone Edge
 	learnset 41, DOUBLE_EDGE ; Double Edge → event move
 	learnset 45, EARTHQUAKE
@@ -2792,7 +2790,7 @@ endc
 	learnset 21, BULLDOZE
 	learnset 25, ANCIENTPOWER ; Chip Away → HGSS tutor move
 	learnset 29, ROCK_BLAST
-	learnset 33, TAKE_DOWN ; Drill Run → Take Down
+	learnset 33, BODY_SLAM ; Drill Run → Take Down
 	learnset 37, STONE_EDGE ; Take Down → Stone Edge
 	learnset 41, DOUBLE_EDGE ; Double Edge → event move
 	learnset 48, EARTHQUAKE
@@ -2811,7 +2809,6 @@ endc
 	learnset 16, FRESH_SNACK ; Soft-Boiled → similar move
 	learnset 20, METRO_TRANSFORM ; Bestow → egg move
 	learnset 23, MINIMIZE
-	learnset 27, TAKE_DOWN
 	learnset 27, COUNTER
 	learnset 31, SING_HYPNOSIS
 	learnset 35, CHARM ; Fling → Happiny move
@@ -2853,7 +2850,7 @@ endc
 	learnset 13, HEADBUTT ; Bite → tutor move
 	learnset 19, DOUBLE_KICK ; Double Hit → new move
 	learnset 22, RAGE
-	learnset 25, TAKE_DOWN ; Mega Punch → RBY TM move
+	learnset 25, BODY_SLAM ; Mega Punch → RBY TM move
 	learnset 31, STOMP ; Chip Away → egg move
 	learnset 34, MACH_PUNCH ; Dizzy Punch → new move
 	learnset 37, CRUNCH
@@ -3104,7 +3101,7 @@ endc
 	learnset 19, REST
 	learnset 24, QUICK_ATTACK ; Payback → event move
 	learnset 29, FOCUS_ENERGY ; Work Up → LGPE move
-	learnset 35, TAKE_DOWN
+	learnset 35, BODY_SLAM
 	learnset 41, ZEN_HEADBUTT
 	learnset 48, SWAGGER
 	learnset 55, THRASH
@@ -3122,7 +3119,7 @@ endc
 	learnset 19, REST
 	learnset 24, DOUBLE_KICK
 	learnset 29, FOCUS_ENERGY ; Work Up → LGPE move
-	learnset 35, TAKE_DOWN
+	learnset 35, BODY_SLAM
 	learnset 41, ZEN_HEADBUTT
 	learnset 48, SWAGGER
 	learnset 55, THRASH
@@ -3140,7 +3137,7 @@ endc
 	learnset 19, REST
 	learnset 24, DOUBLE_KICK
 	learnset 29, FOCUS_ENERGY ; Work Up → LGPE move
-	learnset 35, TAKE_DOWN
+	learnset 35, BODY_SLAM
 	learnset 41, ZEN_HEADBUTT
 	learnset 48, SWAGGER
 	learnset 55, THRASH
@@ -3158,7 +3155,7 @@ endc
 	learnset 19, REST
 	learnset 24, DOUBLE_KICK
 	learnset 29, FOCUS_ENERGY ; Work Up → LGPE move
-	learnset 35, TAKE_DOWN
+	learnset 35, BODY_SLAM
 	learnset 41, ZEN_HEADBUTT
 	learnset 48, SWAGGER
 	learnset 55, THRASH
@@ -3242,7 +3239,7 @@ endc
 	learnset 17, SWIFT
 	learnset 20, HEAL_BELL ; Refresh → HGSS tutor move
 	learnset 23, THIEF ; Covet → TM move
-	learnset 25, TAKE_DOWN
+	learnset 25, BODY_SLAM
 	learnset 29, CHARM
 	learnset 33, BATON_PASS
 	learnset 35, SING_HYPNOSIS
@@ -3415,7 +3412,7 @@ endc
 	learnset 17, AGILITY
 	learnset 25, ANCIENTPOWER
 	learnset 33, CRUNCH
-	learnset 41, TAKE_DOWN
+	learnset 41, BODY_SLAM
 	learnset 49, BRAVE_BIRD ; Sky Drop → new move
 	learnset 57, IRON_HEAD
 	learnset 65, HYPER_BEAM
@@ -3428,7 +3425,6 @@ endc
 	learnset 9, AMNESIA
 	learnset 12, LICK
 	learnset 17, RAGE ; Chip Away → RBY TM move
-	learnset 20, TAKE_DOWN ; Yawn → RBY TM move
 	learnset 25, BODY_SLAM
 	learnset 28, REST
 	learnset 33, SLEEP_TALK
@@ -3921,7 +3917,7 @@ endc
 	learnset 16, ZEN_HEADBUTT
 	learnset 19, HEX ; Psycho Shift → new move
 	learnset 22, WING_ATTACK ; Extrasensory → egg move
-	learnset 25, TAKE_DOWN
+	learnset 25, BODY_SLAM
 	learnset 28, REFLECT
 	learnset 31, AIR_SLASH
 	learnset 34, EXTRASENSORY ; Uproar → Extrasensory
@@ -3944,7 +3940,7 @@ endc
 	learnset 16, ZEN_HEADBUTT
 	learnset 19, HEX ; Psycho Shift → new move
 	learnset 23, WING_ATTACK ; Extrasensory → egg move
-	learnset 27, TAKE_DOWN
+	learnset 27, BODY_SLAM
 	learnset 31, REFLECT
 	learnset 35, AIR_SLASH
 	learnset 39, EXTRASENSORY ; Uproar → Extrasensory
@@ -4080,7 +4076,7 @@ endc
 	learnset 28, PSYBEAM ; Signal Beam → egg move
 	learnset 31, REVERSAL ; Flail → similar move
 	learnset 34, THUNDERBOLT ; Discharge → TM move
-	learnset 39, TAKE_DOWN
+	learnset 39, BODY_SLAM
 	learnset 42, RECOVER ; Aqua Ring → similar move
 	learnset 45, ICE_BEAM ; Hydro Pump → TM move
 	learnset 47, HYDRO_PUMP ; Ion Deluge → Hydro Pump
@@ -4098,7 +4094,7 @@ endc
 	learnset 28, PSYBEAM ; Signal Beam → egg move
 	learnset 33, REVERSAL ; Flail → similar move
 	learnset 37, THUNDERBOLT ; Discharge → TM move
-	learnset 43, TAKE_DOWN
+	learnset 43, BODY_SLAM
 	learnset 47, RECOVER ; Aqua Ring → similar move
 	learnset 51, ICE_BEAM ; Hydro Pump → TM move
 	learnset 54, HYDRO_PUMP ; Ion Deluge → Hydro Pump
@@ -4232,7 +4228,7 @@ endc
 	learnset 11, MUD_SLAP ; Cotton Spore → GSC TM move
 	learnset 15, SPARK ; Charge → new move
 	learnset 18, HEAL_BELL ; Take Down → HGSS tutor move
-	learnset 22, TAKE_DOWN ; Electro Ball → Take Down
+	learnset 22, BODY_SLAM ; Electro Ball → Take Down
 	learnset 25, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 29, POWER_GEM
 	learnset 32, THUNDERBOLT ; Discharge → TM move
@@ -4255,7 +4251,7 @@ endc
 	learnset 11, MUD_SLAP ; Cotton Spore → GSC TM move
 	learnset 16, SPARK ; Charge → new move
 	learnset 20, HEAL_BELL ; Take Down → HGSS tutor move
-	learnset 25, TAKE_DOWN ; Electro Ball → Take Down
+	learnset 25, BODY_SLAM ; Electro Ball → Take Down
 	learnset 29, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 34, POWER_GEM
 	learnset 38, THUNDERBOLT ; Discharge → TM move
@@ -4276,7 +4272,7 @@ endc
 	learnset 11, MUD_SLAP ; Cotton Spore → GSC TM move
 	learnset 16, SPARK ; Charge → new move
 	learnset 20, HEAL_BELL ; Take Down → HGSS tutor move
-	learnset 25, TAKE_DOWN ; Electro Ball → Take Down
+	learnset 25, BODY_SLAM ; Electro Ball → Take Down
 	learnset 29, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 35, POWER_GEM
 	learnset 40, THUNDERBOLT ; Discharge → TM move
@@ -4728,7 +4724,7 @@ endc
 	learnset 12, SUBSTITUTE ; Take Down → event move
 	learnset 17, RAPID_SPIN
 	learnset 20, DEFENSE_CURL ; Bide → TM move
-	learnset 23, TAKE_DOWN ; Natural Gift → Take Down
+	learnset 23, BODY_SLAM ; Natural Gift → Take Down
 	learnset 28, SPIKES
 	learnset 31, REVERSAL ; Payback → new move
 	learnset 34, EXPLOSION
@@ -4748,7 +4744,7 @@ endc
 	learnset 12, SUBSTITUTE ; Take Down → event move
 	learnset 17, RAPID_SPIN
 	learnset 20, DEFENSE_CURL ; Bide → TM move
-	learnset 23, TAKE_DOWN ; Natural Gift → Take Down
+	learnset 23, BODY_SLAM ; Natural Gift → Take Down
 	learnset 28, SPIKES
 	learnset 32, REVERSAL ; Payback → new move
 	learnset 36, EXPLOSION
@@ -4774,7 +4770,6 @@ endc
 	learnset 21, BODY_SLAM
 	learnset 23, DRAGON_RAGE ; Drill Run → new move
 	learnset 26, ROOST
-	learnset 28, TAKE_DOWN
 	learnset 31, DRAGON_DANCE ; Coil → new move
 	learnset 33, DIG
 	learnset 36, GLARE
@@ -4900,7 +4895,7 @@ endc
 	learnset 33, WATER_PULSE ; Brine → TM move
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, PIN_MISSILE
-	learnset 41, TAKE_DOWN
+	learnset 41, BODY_SLAM
 	learnset 45, AQUA_TAIL
 	learnset 49, POISON_JAB
 	learnset 53, DESTINY_BOND
@@ -4923,7 +4918,7 @@ endc
 	learnset 33, WATER_PULSE ; Brine → TM move
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, CRUNCH ; Dark Pulse → SV TM move
-	learnset 41, TAKE_DOWN
+	learnset 41, BODY_SLAM
 	learnset 45, AQUA_TAIL
 	learnset 49, POISON_JAB
 	learnset 53, DESTINY_BOND
@@ -4983,7 +4978,7 @@ endc
 	learnset 25, AERIAL_ACE ; Fury Attack → Aerial Ace
 	learnset 28, SEISMIC_TOSS ; Brick Break → tutor move
 	learnset 31, PIN_MISSILE
-	learnset 34, TAKE_DOWN
+	learnset 34, BODY_SLAM
 	learnset 37, MEGAHORN
 	learnset 43, CLOSE_COMBAT
 	learnset 46, REVERSAL
@@ -5119,7 +5114,7 @@ endc
 	learnset 18, MAGNITUDE ; Mud Bomb → new move
 	learnset 21, ICY_WIND
 	learnset 24, ICICLE_CRASH ; Ice Shard → egg move
-	learnset 28, TAKE_DOWN
+	learnset 28, BODY_SLAM
 	learnset 35, BULLDOZE ; Mist → TM move
 	learnset 37, REVERSAL ; Earthquake → similar move
 	learnset 40, EARTHQUAKE ; Flail → Earthquake
@@ -5140,7 +5135,7 @@ endc
 	learnset 18, MAGNITUDE ; Mud Bomb → new move
 	learnset 21, ICY_WIND
 	learnset 24, ICICLE_CRASH ; Ice Fang → egg move
-	learnset 28, TAKE_DOWN
+	learnset 28, BODY_SLAM
 	learnset 37, BULLDOZE ; Mist → TM move
 	learnset 41, THRASH
 	learnset 46, EARTHQUAKE
@@ -5264,7 +5259,7 @@ endc
 	learnset 16, HEADBUTT
 	learnset 19, WATER_PULSE
 	learnset 23, AQUA_JET ; Wide Guard → new move
-	learnset 27, TAKE_DOWN
+	learnset 27, BODY_SLAM
 	learnset 32, AGILITY
 	learnset 34, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 36, AIR_SLASH
@@ -5359,7 +5354,6 @@ endc
 	learnset 10, ROLLOUT
 	learnset 15, MAGNITUDE ; Natural Gift → Donphan move
 	learnset 19, ENDURE
-	learnset 24, TAKE_DOWN ; Slam → Take Down
 	learnset 28, BODY_SLAM ; Take Down → TM move
 	learnset 33, CHARM
 	learnset 37, PLAY_ROUGH ; Last Resort → egg move
@@ -5417,7 +5411,7 @@ endc
 	learnset 21, HEADBUTT ; Take Down → tutor move
 	learnset 23, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 27, CALM_MIND
-	learnset 33, TAKE_DOWN ; Role Play → Take Down
+	learnset 33, BODY_SLAM ; Role Play → Take Down
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 38, ZEN_HEADBUTT
 	learnset 43, THRASH ; Jump Kick → egg move
@@ -5552,7 +5546,6 @@ evos_attacks Smeargle
 	learnset 16, FRESH_SNACK ; Soft-Boiled → similar move
 	learnset 20, METRO_TRANSFORM ; Bestow → egg move
 	learnset 23, MINIMIZE
-	learnset 27, TAKE_DOWN
 	learnset 28, COUNTER
 	learnset 31, SING_HYPNOSIS
 	learnset 35, CHARM ; Fling → Happiny move
@@ -5871,7 +5864,6 @@ evos_attacks Smeargle
 	learnset 9, AMNESIA
 	learnset 12, LICK
 	learnset 17, RAGE ; Chip Away → RBY TM move
-	learnset 20, TAKE_DOWN ; Screech → RBY TM move
 	learnset 25, BODY_SLAM
 	learnset 28, SCREECH ; Stockpile → Screech
 	learnset 33, PROTECT ; Swallow → TM move
@@ -5893,7 +5885,7 @@ evos_attacks Smeargle
 	learnset 16, HEADBUTT
 	learnset 19, WATER_PULSE
 	learnset 23, AQUA_JET ; Wide Guard → new move
-	learnset 27, TAKE_DOWN
+	learnset 27, BODY_SLAM
 	learnset 32, AGILITY
 	learnset 36, AIR_SLASH
 	learnset 39, ROOST ; Aqua Ring → similar move
@@ -5974,7 +5966,7 @@ evos_attacks Smeargle
 	learnset 21, BULLDOZE
 	learnset 25, ANCIENTPOWER ; Chip Away → HGSS tutor move
 	learnset 29, ROCK_BLAST
-	learnset 33, TAKE_DOWN ; Drill Run → Take Down
+	learnset 33, BODY_SLAM ; Drill Run → Take Down
 	learnset 37, STONE_EDGE ; Take Down → Stone Edge
 	learnset 41, DOUBLE_EDGE ; Double Edge → event move
 	learnset 48, EARTHQUAKE
@@ -6131,7 +6123,7 @@ endc
 	learnset 18, MAGNITUDE ; Mud Bomb → new move
 	learnset 21, HAIL
 	learnset 24, AVALANCHE ; Ice Fang → egg move
-	learnset 28, TAKE_DOWN
+	learnset 28, BODY_SLAM
 	learnset 34, ROCK_BLAST ; Double Hit → Sw/Sh move
 	learnset 37, BULLDOZE ; Mist → TM move
 	learnset 41, THRASH
@@ -6278,7 +6270,7 @@ endc
 	learnset 21, HEADBUTT ; Take Down → tutor move
 	learnset 23, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 27, CALM_MIND
-	learnset 33, TAKE_DOWN ; Role Play → Take Down
+	learnset 33, BODY_SLAM ; Role Play → Take Down
 	learnset 38, ZEN_HEADBUTT
 	learnset 43, THRASH ; Jump Kick → egg move
 	learnset 49, SKILL_SWAP ; Imprison → tutor move
@@ -6382,7 +6374,7 @@ endc
 	learnset 33, WATER_PULSE ; Brine → TM move
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, CRUNCH ; Dark Pulse → SV TM move
-	learnset 41, TAKE_DOWN
+	learnset 41, BODY_SLAM
 	learnset 45, AQUA_TAIL
 	learnset 49, POISON_JAB
 	learnset 53, DESTINY_BOND
@@ -6402,7 +6394,6 @@ endc
 	learnset 21, BODY_SLAM
 	learnset 23, DRAGON_RAGE ; Drill Run → new move
 	learnset 26, ROOST
-	learnset 28, TAKE_DOWN
 	learnset 31, DRAGON_DANCE ; Coil → new move
 	learnset 33, DIG
 	learnset 36, GLARE
@@ -6505,12 +6496,12 @@ endc
 	evos_attacks Beldum
 	evo_data EVOLVE_LEVEL, 20, METANG
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, TAKE_DOWN
+	learnset 1, BODY_SLAM
 
 	evos_attacks Metang
 	evo_data EVOLVE_LEVEL, 45, METAGROSS
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, TAKE_DOWN
+	learnset 1, BODY_SLAM
 	learnset 1, BULLET_PUNCH
 	learnset 1, CONFUSION ; evolution move
 	learnset 1, METAL_CLAW
@@ -6530,7 +6521,7 @@ endc
 
 	evos_attacks Metagross
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, TAKE_DOWN
+	learnset 1, BODY_SLAM
 	learnset 1, CONFUSION
 	learnset 1, BULLET_PUNCH
 	learnset 1, CLOSE_COMBAT ; Hammer Arm → similar move ; evolution move
@@ -6556,7 +6547,7 @@ endc
 	learnset 3, MUD_SLAP ; Sand Attack → similar move
 	learnset 7, DRAGONBREATH
 	learnset 13, SANDSTORM
-	learnset 15, TAKE_DOWN
+	learnset 15, BODY_SLAM
 	learnset 18, DRAGON_DANCE
 	learnset 21, BULLDOZE ; Sand Tomb → TM move
 	learnset 25, DRAGON_RAGE
@@ -6573,7 +6564,7 @@ endc
 	learnset 1, DOUBLE_KICK ; Dual Chop → similar move ; evolution move
 	learnset 7, DRAGONBREATH
 	learnset 13, SANDSTORM
-	learnset 15, TAKE_DOWN
+	learnset 15, BODY_SLAM
 	learnset 20, DRAGON_DANCE
 	learnset 26, BULLDOZE ; Sand Tomb → TM move
 	learnset 30, DRAGON_RAGE
@@ -6591,7 +6582,7 @@ endc
 	learnset 1, DRAGON_RAGE
 	learnset 12, DRAGONBREATH
 	learnset 16, SANDSTORM
-	learnset 19, TAKE_DOWN
+	learnset 19, BODY_SLAM
 	learnset 22, DRAGON_DANCE
 	learnset 26, BULLDOZE ; Sand Tomb → TM move
 	learnset 35, FIRE_PUNCH ; Fire Fang
@@ -6669,7 +6660,7 @@ endc
 	learnset 1, STRING_SHOT
 	learnset 8, ABSORB
 	learnset 13, FLAME_CHARGE
-	learnset 17, TAKE_DOWN
+	learnset 17, BODY_SLAM
 	learnset 23, FIRE_PUNCH
 	learnset 30, BUG_BITE
 	learnset 36, MEGA_DRAIN
@@ -6702,7 +6693,7 @@ endc
 	learnset 18, FOCUS_ENERGY
 	learnset 24, BITE
 	learnset 29, ICE_PUNCH
-	learnset 40, TAKE_DOWN
+	learnset 40, BODY_SLAM
 	learnset 45, ICE_BEAM
 	learnset 50, CRUNCH
 	learnset 55, ICICLE_CRASH
@@ -6720,7 +6711,7 @@ endc
 	learnset 24, BITE
 	learnset 29, ICE_PUNCH
 	learnset 35, DRAGON_CLAW
-	learnset 42, TAKE_DOWN
+	learnset 42, BODY_SLAM
 	learnset 48, ICE_BEAM
 	learnset 55, CRUNCH
 	learnset 62, ICICLE_CRASH
