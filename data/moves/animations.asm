@@ -1178,35 +1178,6 @@ BattleAnim_AirSlash:
 	anim_wait 32
 	anim_ret
 
-BattleAnim_Sonicboom:
-	anim_2gfx ANIM_GFX_WHIP, ANIM_GFX_HIT
-	anim_call BattleAnimSub_BGCycleOBPalsGrayAndYellow_0_2_0
-	anim_sound 3, 0, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_SONICBOOM_JP, 64, 80, $3
-	anim_wait 8
-	anim_sound 3, 0, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_SONICBOOM_JP, 64, 88, $2
-	anim_wait 8
-	anim_sound 3, 0, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_SONICBOOM_JP, 64, 96, $4
-	anim_wait 8
-	anim_sound 3, 0, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_SONICBOOM_JP, 64, 80, $3
-	anim_obj ANIM_OBJ_HIT_YFIX, 132, 56, $0
-	anim_wait 8
-	anim_sound 3, 0, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_SONICBOOM_JP, 64, 88, $2
-	anim_obj ANIM_OBJ_HIT_YFIX, 132, 56, $0
-	anim_wait 8
-	anim_sound 3, 0, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_SONICBOOM_JP, 64, 80, $3
-.loop
-	anim_obj ANIM_OBJ_HIT_YFIX, 132, 56, $0
-	anim_wait 8
-	anim_loop 4, .loop
-	anim_wait 8
-	anim_ret
-
 BattleAnim_Gust:
 	anim_2gfx ANIM_GFX_WIND, ANIM_GFX_HIT
 .loop
@@ -4651,16 +4622,6 @@ BattleAnim_Rollout:
 	anim_call BattleAnim_ShowMon_0
 	anim_ret
 
-BattleAnim_FalseSwipe:
-	anim_2gfx ANIM_GFX_SHINE, ANIM_GFX_CUT
-	anim_bgeffect ANIM_BG_CYCLE_MID_OBPALS_GRAY_AND_YELLOW, $0, $0, $0
-	anim_sound 0, 1, SFX_CUT
-	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, -13, 0,   5, 0, $0
-	anim_wait 4
-	anim_obj ANIM_OBJ_GLIMMER, -15, 0,   5, 0, $0
-	anim_wait 32
-	anim_ret
-
 BattleAnim_Swagger:
 	anim_2gfx ANIM_GFX_MISC, ANIM_GFX_WIND
 .loop
@@ -6485,15 +6446,31 @@ BattleAnimSub_StatChange:
 ;	anim_wait 128
 ;	anim_ret
 
-;BattleAnim_AcidArmor: ; removed
-;	anim_1gfx ANIM_GFX_HIT
-;	anim_call BattleAnim_TargetObj_2Row
-;	anim_bgeffect ANIM_BG_ACID_ARMOR, $0, $1, $8
-;	anim_sound 0, 0, SFX_MEGA_PUNCH
-;	anim_wait 64
-;	anim_incbgeffect ANIM_BG_ACID_ARMOR
-;	anim_call BattleAnim_ShowMon_0
-;	anim_ret
+BattleAnim_AcidArmor: ; ported back (Coral)
+	anim_1gfx ANIM_GFX_HIT
+	anim_call BattleAnim_TargetObj_2Row
+	anim_bgeffect ANIM_BG_ACID_ARMOR, $0, $1, $8
+	anim_sound 0, 0, SFX_MEGA_PUNCH
+	anim_wait 64
+	anim_incbgeffect ANIM_BG_ACID_ARMOR
+	anim_call BattleAnim_ShowMon_0
+	anim_ret
+
+BattleAnim_IronDefense: ; ported from Pokemon Coral
+	anim_1gfx ANIM_GFX_REFLECT
+	anim_obp0 $0
+	anim_call BattleAnim_TargetObj_1Row
+.loop
+	anim_bgp $90
+	anim_sound 0, 0, SFX_FORESIGHT
+	anim_obj ANIM_OBJ_HARDEN,   6, 0,  10, 4, $0
+	anim_wait 6
+	anim_bgp $f8
+	anim_wait 6
+	anim_loop 5, .loop
+	anim_wait 6
+	anim_call BattleAnim_ShowMon_0
+	anim_ret
 
 ;BattleAnim_Mimic: ; removed
 ;	anim_1gfx ANIM_GFX_SPEED
