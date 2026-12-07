@@ -1490,26 +1490,26 @@
 	wildmon 55, DODUO
 	wildmon 59, DODRIO
 	wildmon 55, EXEGGCUTE
-	wildmon 59, EXEGGUTOR
+	wildmon 60, EXEGGUTOR, ALOLAN_FORM
 	wildmon 58, TANGELA
 	wildmon 60, SCYTHER
-	wildmon 60, EXEGGUTOR, ALOLAN_FORM
+	wildmon 58, LARVESTA
 	; day
 	wildmon 55, DODUO
 	wildmon 59, DODRIO
 	wildmon 55, EXEGGCUTE
-	wildmon 59, EXEGGUTOR
+	wildmon 60, EXEGGUTOR, ALOLAN_FORM
 	wildmon 58, TANGELA
 	wildmon 60, SCYTHER
-	wildmon 60, EXEGGUTOR, ALOLAN_FORM
+	wildmon 58, LARVESTA
 	; nite
 	wildmon 55, DODUO
 	wildmon 59, DODRIO
 	wildmon 55, EXEGGCUTE
-	wildmon 59, EXEGGUTOR
+	wildmon 60, EXEGGUTOR, ALOLAN_FORM
 	wildmon 58, TANGELA
 	wildmon 60, SCYTHER
-	wildmon 60, EXEGGUTOR, ALOLAN_FORM
+	wildmon 58, LARVESTA
 	end_grass_wildmons
 
 	def_grass_wildmons SAFARI_ZONE_EAST
@@ -1517,27 +1517,27 @@
 	; morn
 	wildmon 55, PARAS
 	wildmon 57, NIDORINA
-	wildmon 57, NIDORINO
+	wildmon 55, PARASECT
 	wildmon 59, TAUROS, PALDEAN_FORM
 	wildmon 60, NIDOKING
-	wildmon 60, NIDOQUEEN
-	wildmon 50, PARASECT
+	wildmon 58, FALINKS
+	wildmon 60, LUCARIO
 	; day
 	wildmon 55, PARAS
 	wildmon 57, NIDORINA
-	wildmon 57, NIDORINO
+	wildmon 55, PARASECT
 	wildmon 59, TAUROS, PALDEAN_FORM
 	wildmon 60, NIDOKING
-	wildmon 60, NIDOQUEEN
-	wildmon 50, PARASECT
+	wildmon 58, FALINKS
+	wildmon 60, LUCARIO
 	; nite
 	wildmon 55, PARAS
 	wildmon 57, NIDORINA
-	wildmon 57, NIDORINO
+	wildmon 55, PARASECT
 	wildmon 59, TAUROS, PALDEAN_FORM
 	wildmon 60, NIDOKING
-	wildmon 60, NIDOQUEEN
-	wildmon 50, PARASECT
+	wildmon 58, FALINKS
+	wildmon 60, LUCARIO
 	end_grass_wildmons
 
 	def_grass_wildmons SAFARI_ZONE_NORTH
@@ -1545,27 +1545,27 @@
 	; morn
 	wildmon 55, VENONAT
 	wildmon 58, VENOMOTH
-	wildmon 56, RHYHORN
-	wildmon 59, TAUROS, TAUROS_PALDEAN_FIRE_FORM
-	wildmon 59, PINSIR
 	wildmon 60, RHYDON
 	wildmon 60, CHANSEY
+	wildmon 59, PINSIR
+	wildmon 60, GOLISOPOD
+	wildmon 58, METANG
 	; day
 	wildmon 55, VENONAT
 	wildmon 58, VENOMOTH
-	wildmon 56, RHYHORN
-	wildmon 59, TAUROS, TAUROS_PALDEAN_FIRE_FORM
-	wildmon 59, PINSIR
 	wildmon 60, RHYDON
 	wildmon 60, CHANSEY
+	wildmon 59, PINSIR
+	wildmon 60, GOLISOPOD
+	wildmon 58, METANG
 	; nite
 	wildmon 55, VENONAT
 	wildmon 58, VENOMOTH
-	wildmon 56, RHYHORN
-	wildmon 59, TAUROS, TAUROS_PALDEAN_FIRE_FORM
-	wildmon 59, PINSIR
 	wildmon 60, RHYDON
 	wildmon 60, KANGASKHAN
+	wildmon 59, PINSIR
+	wildmon 60, GOLISOPOD
+	wildmon 58, METANG
 	end_grass_wildmons
 
 	def_grass_wildmons SAFARI_ZONE_WEST
@@ -1573,27 +1573,27 @@
 	; morn
 	wildmon 55, VENONAT
 	wildmon 58, NIDORINA
-	wildmon 58, NIDORINO
+	wildmon 60, MAROWAK
 	wildmon 59, TAUROS, TAUROS_PALDEAN_WATER_FORM
 	wildmon 59, VENOMOTH
 	wildmon 60, KANGASKHAN
-	wildmon 60, MAROWAK
+	wildmon 58, GABITE
 	; day
 	wildmon 55, VENONAT
 	wildmon 58, NIDORINA
-	wildmon 58, NIDORINO
+	wildmon 60, MAROWAK
 	wildmon 59, TAUROS, TAUROS_PALDEAN_WATER_FORM
 	wildmon 59, VENOMOTH
 	wildmon 60, KANGASKHAN
-	wildmon 60, MAROWAK
+	wildmon 58, GABITE
 	; nite
 	wildmon 55, VENONAT
 	wildmon 58, NIDORINO
-	wildmon 58, NIDORINA
+	wildmon 60, MAROWAK
 	wildmon 59, TAUROS, TAUROS_PALDEAN_WATER_FORM
 	wildmon 59, VENOMOTH
 	wildmon 60, KANGASKHAN
-	wildmon 60, MAROWAK
+	wildmon 58, GABITE
 	end_grass_wildmons
 
 	def_grass_wildmons SCARY_CAVE_1F
@@ -1688,7 +1688,7 @@
 	wildmon 57, PSYDUCK
 	wildmon 58, SANDSHREW, ALOLAN_FORM
 	wildmon 60, GOLDUCK
-	wildmon 61, GOLDUCK
+	wildmon 61, ARCTIBAX
 	wildmon 62, SANDSLASH, ALOLAN_FORM
 	; day
 	wildmon 56, ZUBAT
@@ -1696,7 +1696,7 @@
 	wildmon 57, PSYDUCK
 	wildmon 58, SANDSHREW, ALOLAN_FORM
 	wildmon 60, GOLDUCK
-	wildmon 61, GOLDUCK
+	wildmon 61, ARCTIBAX
 	wildmon 62, SANDSLASH, ALOLAN_FORM
 	; nite
 	wildmon 56, ZUBAT
@@ -1704,7 +1704,7 @@
 	wildmon 57, PSYDUCK
 	wildmon 58, SANDSHREW, ALOLAN_FORM
 	wildmon 60, GOLDUCK
-	wildmon 61, GOLDUCK
+	wildmon 61, ARCTIBAX
 	wildmon 62, SANDSLASH, ALOLAN_FORM
 	end_grass_wildmons
 
@@ -1715,7 +1715,7 @@
 	wildmon 60, GOLBAT
 	wildmon 58, SANDSHREW, ALOLAN_FORM
 	wildmon 59, SANDSLASH, ALOLAN_FORM
-	wildmon 61, ZUBAT
+	wildmon 61, ARCTIBAX
 	wildmon 62, SQUIRTLE
 	wildmon 63, GOLBAT
 	; day
@@ -1723,7 +1723,7 @@
 	wildmon 60, GOLBAT
 	wildmon 58, SANDSHREW, ALOLAN_FORM
 	wildmon 59, SANDSLASH, ALOLAN_FORM
-	wildmon 61, ZUBAT
+	wildmon 61, ARCTIBAX
 	wildmon 62, SQUIRTLE
 	wildmon 63, GOLBAT
 	; nite
@@ -1731,7 +1731,7 @@
 	wildmon 60, GOLBAT
 	wildmon 58, SANDSHREW, ALOLAN_FORM
 	wildmon 59, SANDSLASH, ALOLAN_FORM
-	wildmon 61, ZUBAT
+	wildmon 61, ARCTIBAX
 	wildmon 62, SQUIRTLE
 	wildmon 63, GOLBAT
 	end_grass_wildmons
@@ -1743,7 +1743,7 @@
 	wildmon 61, GOLBAT
 	wildmon 59, PSYDUCK
 	wildmon 60, GOLDUCK
-	wildmon 62, ZUBAT
+	wildmon 62, ARCTIBAX
 	wildmon 63, GOLBAT
 	wildmon 64, GOLBAT
 	; day
@@ -1751,7 +1751,7 @@
 	wildmon 61, GOLBAT
 	wildmon 59, PSYDUCK
 	wildmon 60, GOLDUCK
-	wildmon 62, ZUBAT
+	wildmon 62, ARCTIBAX
 	wildmon 63, GOLBAT
 	wildmon 64, GOLBAT
 	; nite
@@ -1759,7 +1759,7 @@
 	wildmon 61, GOLBAT
 	wildmon 59, PSYDUCK
 	wildmon 60, GOLDUCK
-	wildmon 62, ZUBAT
+	wildmon 62, ARCTIBAX
 	wildmon 63, GOLBAT
 	wildmon 64, GOLBAT
 	end_grass_wildmons
@@ -1771,7 +1771,7 @@
 	wildmon 62, DEWGONG
 	wildmon 60, GOLDUCK
 	wildmon 61, PSYDUCK
-	wildmon 63, ZUBAT
+	wildmon 63, ARCTIBAX
 	wildmon 64, VAPOREON
 	wildmon 65, DEWGONG
 	; day
@@ -1779,7 +1779,7 @@
 	wildmon 62, DEWGONG
 	wildmon 60, GOLDUCK
 	wildmon 61, PSYDUCK
-	wildmon 63, ZUBAT
+	wildmon 63, ARCTIBAX
 	wildmon 64, VAPOREON
 	wildmon 65, SEEL
 	; nite
@@ -1787,7 +1787,7 @@
 	wildmon 62, DEWGONG
 	wildmon 60, GOLDUCK
 	wildmon 61, PSYDUCK
-	wildmon 63, ZUBAT
+	wildmon 63, ARCTIBAX
 	wildmon 64, VAPOREON
 	wildmon 65, SEEL
 	end_grass_wildmons
@@ -1799,7 +1799,7 @@
 	wildmon 63, DEWGONG
 	wildmon 61, GOLDUCK
 	wildmon 62, JYNX
-	wildmon 64, PSYDUCK
+	wildmon 64, ARCTIBAX
 	wildmon 65, GLACEON
 	wildmon 66, DEWGONG
 	; day
@@ -1807,7 +1807,7 @@
 	wildmon 63, DEWGONG
 	wildmon 61, GOLDUCK
 	wildmon 62, JYNX
-	wildmon 64, PSYDUCK
+	wildmon 64, ARCTIBAX
 	wildmon 65, GLACEON
 	wildmon 66, DEWGONG
 	; nite
@@ -1815,7 +1815,7 @@
 	wildmon 63, DEWGONG
 	wildmon 61, GOLDUCK
 	wildmon 62, JYNX
-	wildmon 64, PSYDUCK
+	wildmon 64, ARCTIBAX
 	wildmon 65, GLACEON
 	wildmon 66, DEWGONG
 	end_grass_wildmons

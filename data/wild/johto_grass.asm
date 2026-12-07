@@ -709,7 +709,7 @@
 	wildmon 22, GEODUDE
 	wildmon 20, CUBONE
 	wildmon 25, RATICATE
-	wildmon 24, RATTATA
+	wildmon 24, SALANDIT
 	; day
 	wildmon 21, ZUBAT
 	wildmon 22, MACHOP
@@ -717,7 +717,7 @@
 	wildmon 22, GEODUDE
 	wildmon 22, CUBONE
 	wildmon 25, RATICATE
-	wildmon 24, RATTATA
+	wildmon 24, SALANDIT
 	; nite
 	wildmon 21, ZUBAT
 	wildmon 22, MARILL
@@ -725,7 +725,7 @@
 	wildmon 22, GEODUDE
 	wildmon 20, CUBONE
 	wildmon 25, RATICATE
-	wildmon 24, RATTATA
+	wildmon 24, SALANDIT
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MORTAR_1F_INSIDE
@@ -737,7 +737,7 @@
 	wildmon 22, RATICATE
 	wildmon 20, CUBONE
 	wildmon 25, GOLBAT
-	wildmon 25, GOLBAT
+	wildmon 25, SALANDIT
 	; day
 	wildmon 21, GEODUDE
 	wildmon 23, MACHOP
@@ -745,7 +745,7 @@
 	wildmon 22, RATICATE
 	wildmon 20, CUBONE
 	wildmon 25, GOLBAT
-	wildmon 25, GOLBAT
+	wildmon 25, SALANDIT
 	; nite
 	wildmon 21, GEODUDE
 	wildmon 23, MARILL
@@ -753,7 +753,7 @@
 	wildmon 23, RATICATE
 	wildmon 20, CUBONE
 	wildmon 25, GOLBAT
-	wildmon 25, GOLBAT
+	wildmon 25, SALANDIT
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MORTAR_2F_INSIDE
@@ -765,7 +765,7 @@
 	wildmon 31, MACHOP
 	wildmon 33, MAROWAK
 	wildmon 33, GOLBAT
-	wildmon 33, GOLBAT
+	wildmon 33, SALANDIT
 	; day
 	wildmon 34, GRAVELER
 	wildmon 35, MACHOKE
@@ -773,7 +773,7 @@
 	wildmon 31, MACHOP
 	wildmon 33, MAROWAK
 	wildmon 33, GOLBAT
-	wildmon 33, GOLBAT
+	wildmon 33, SALANDIT
 	; nite
 	wildmon 34, GRAVELER
 	wildmon 35, GOLBAT
@@ -781,7 +781,7 @@
 	wildmon 31, MARILL
 	wildmon 33, MAROWAK
 	wildmon 35, GOLBAT
-	wildmon 35, GOLBAT
+	wildmon 35, SALANDIT
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MORTAR_B1F
@@ -793,7 +793,7 @@
 	wildmon 16, GEODUDE
 	wildmon 17, CUBONE
 	wildmon 18, RATICATE
-	wildmon 18, RATICATE
+	wildmon 18, SALANDIT
 	; day
 	wildmon 15, ZUBAT
 	wildmon 16, MACHOP
@@ -801,7 +801,7 @@
 	wildmon 16, GEODUDE
 	wildmon 17, CUBONE
 	wildmon 18, RATICATE
-	wildmon 18, RATICATE
+	wildmon 18, SALANDIT
 	; nite
 	wildmon 15, ZUBAT
 	wildmon 16, GEODUDE
@@ -809,7 +809,7 @@
 	wildmon 16, MARILL
 	wildmon 17, CUBONE
 	wildmon 18, RATICATE
-	wildmon 18, RATICATE
+	wildmon 18, SALANDIT
 	end_grass_wildmons
 
 	def_grass_wildmons ICE_PATH_1F
@@ -1409,7 +1409,7 @@
 	wildmon 5, PIDGEY
 	wildmon 4, WEEDLE
 	wildmon 5, HOPPIP
-	wildmon 5, SUNKERN
+	wildmon 5, RIOLU
 	; day
 	wildmon 4, PIDGEY
 	wildmon 4, CATERPIE
@@ -1425,7 +1425,7 @@
 	wildmon 5, HOOTHOOT
 	wildmon 4, ZUBAT
 	wildmon 5, GASTLY
-	wildmon 5, NATU
+	wildmon 5, RIOLU
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_32
@@ -2192,7 +2192,7 @@
 	wildmon LEVEL_FROM_BADGES - 0, ZUBAT
 	wildmon LEVEL_FROM_BADGES - 3, MAGNEMITE
 	wildmon LEVEL_FROM_BADGES - 1, MAGNEMITE
-	wildmon LEVEL_FROM_BADGES - 3, MAGNEMITE
+	wildmon LEVEL_FROM_BADGES - 1, ELEKID
 	wildmon LEVEL_FROM_BADGES - 1, GRUBBIN
 	; day
 	wildmon LEVEL_FROM_BADGES - 2, VOLTORB
@@ -2200,7 +2200,7 @@
 	wildmon LEVEL_FROM_BADGES - 0, ZUBAT
 	wildmon LEVEL_FROM_BADGES - 3, MAGNEMITE
 	wildmon LEVEL_FROM_BADGES - 1, MAGNEMITE
-	wildmon LEVEL_FROM_BADGES - 3, MAGNEMITE
+	wildmon LEVEL_FROM_BADGES - 1, ELEKID
 	wildmon LEVEL_FROM_BADGES - 1, GRUBBIN
 	; nite
 	wildmon LEVEL_FROM_BADGES - 0, ZUBAT
@@ -2208,8 +2208,8 @@
 	wildmon LEVEL_FROM_BADGES - 2, VOLTORB
 	wildmon LEVEL_FROM_BADGES - 3, MAGNEMITE
 	wildmon LEVEL_FROM_BADGES - 1, MAGNEMITE
-	wildmon LEVEL_FROM_BADGES - 3, MAGNEMITE
 	wildmon LEVEL_FROM_BADGES - 1, ELEKID
+	wildmon LEVEL_FROM_BADGES - 1, GRUBBIN
 	end_grass_wildmons
 
 	def_grass_wildmons RUGGED_ROAD_SOUTH
@@ -2246,25 +2246,25 @@
 	wildmon LEVEL_FROM_BADGES - 2, SWINUB
 	wildmon LEVEL_FROM_BADGES + 1, SWINUB
 	wildmon LEVEL_FROM_BADGES - 1, MR__MIME, GALARIAN_FORM
-	wildmon LEVEL_FROM_BADGES - 1, SNOM
+	wildmon LEVEL_FROM_BADGES - 1, DELIBIRD
 	wildmon LEVEL_FROM_BADGES + 0, STANTLER
-	wildmon LEVEL_FROM_BADGES + 1, SNEASEL
+	wildmon LEVEL_FROM_BADGES + 1, SNOM
 	wildmon LEVEL_FROM_BADGES + 3, SNEASEL, HISUIAN_FORM
 	; day
 	wildmon LEVEL_FROM_BADGES - 2, SWINUB
 	wildmon LEVEL_FROM_BADGES + 1, SWINUB
 	wildmon LEVEL_FROM_BADGES - 1, MR__MIME, GALARIAN_FORM
-	wildmon LEVEL_FROM_BADGES - 1, SNOM
+	wildmon LEVEL_FROM_BADGES - 1, DELIBIRD
 	wildmon LEVEL_FROM_BADGES + 0, STANTLER
-	wildmon LEVEL_FROM_BADGES + 1, SNEASEL
+	wildmon LEVEL_FROM_BADGES + 1, SNOM
 	wildmon LEVEL_FROM_BADGES + 3, SNEASEL, HISUIAN_FORM
 	; nite
 	wildmon LEVEL_FROM_BADGES - 2, SWINUB
 	wildmon LEVEL_FROM_BADGES + 1, SWINUB
 	wildmon LEVEL_FROM_BADGES - 1, MR__MIME, GALARIAN_FORM
-	wildmon LEVEL_FROM_BADGES - 1, SNOM
+	wildmon LEVEL_FROM_BADGES - 1, DELIBIRD
 	wildmon LEVEL_FROM_BADGES + 0, STANTLER
-	wildmon LEVEL_FROM_BADGES + 1, SNEASEL
+	wildmon LEVEL_FROM_BADGES + 1, SNOM
 	wildmon LEVEL_FROM_BADGES + 3, SNEASEL, HISUIAN_FORM
 	end_grass_wildmons
 
