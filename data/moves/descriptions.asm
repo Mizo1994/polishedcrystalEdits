@@ -10,7 +10,7 @@ MoveDescriptions::
 	dw FirePunchDescription
 	dw IcePunchDescription
 	dw ThunderpunchDescription
-	dw IronDefenseDescription
+	dw HeadSmashDescription
 	dw XScissorDescription
 	dw NightSlashDescription
 	dw AirSlashDescription
@@ -1259,4 +1259,9 @@ GyroBallDescription:
 TrickDescription:
 	text "Swaps held items"
 	next "with the foe."
+	done
+
+HeadSmashDescription:
+	text "A headbutt that"
+	next "hurts the user."
 	done

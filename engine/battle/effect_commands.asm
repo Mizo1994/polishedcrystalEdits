@@ -5903,6 +5903,8 @@ BattleCommand_recoil:
 	jr z, .OneThirdRecoil
 	cp FLARE_BLITZ
 	jr z, .OneThirdRecoil
+	cp HEAD_SMASH
+	jr z, .OneThirdRecoil
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	ld d, a

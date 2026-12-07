@@ -9,7 +9,7 @@ MoveNames::
 	li "Fire Punch"
 	li "Ice Punch"
 	li "ThunderPunch"
-	li "Unused 6"
+	li "Head Smash"
 	li "X-Scissor"
 	li "Night Slash"
 	li "Air Slash"

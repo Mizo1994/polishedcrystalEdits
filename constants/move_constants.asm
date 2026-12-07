@@ -15,7 +15,7 @@
 	const FIRE_PUNCH    ; $07
 	const ICE_PUNCH     ; $08
 	const THUNDERPUNCH  ; $09
-	const UNUSED_MOVE_6 ; $0a (free slot; Iron Defense is now BARRIER_IRON_DEFENSE_ACID_ARMOR for some Pokemon)
+	const HEAD_SMASH    ; $0a (ported from 10bit-moves; uses the old Iron Defense slot)
 	const X_SCISSOR     ; $0b
 	const NIGHT_SLASH   ; $0c
 	const AIR_SLASH     ; $0d
