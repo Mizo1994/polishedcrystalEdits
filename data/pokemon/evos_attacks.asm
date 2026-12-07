@@ -3649,7 +3649,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; TEMP TEST (was Growl) - shows as Confuse Ray
 	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR ; TEMP TEST
-	learnset 1, METRO_TRANSFORM ; TEMP TEST
+	learnset 1, GROWTH ; TEMP TEST (plain Growth)
 	learnset 6, RAZOR_LEAF
 	learnset 9, POISONPOWDER
 	learnset 12, HEALINGLIGHT ; Synthesis → similar move
@@ -3718,7 +3718,7 @@ endc
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; TEMP TEST (was Tackle) - plain Supersonic
 	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR ; TEMP TEST (was Leer)
 	learnset 1, FELL_STINGER ; TEMP TEST (was Metronome/Transform)
-	learnset 1, SING_HYPNOSIS ; TEMP TEST (shows as Hypnosis)
+	learnset 1, GROWTH ; TEMP TEST (shows as Work Up)
 	learnset 8, EMBER
 	learnset 13, QUICK_ATTACK
 	learnset 19, FLAME_CHARGE ; Flame Wheel → Defense Curl
