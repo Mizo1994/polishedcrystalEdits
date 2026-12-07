@@ -56,6 +56,7 @@ ConfuseRayUsers:
 	dp CHIKORITA ; TEMP TEST
 	dp BAYLEEF ; TEMP TEST
 	dp MEGANIUM ; TEMP TEST
+	dp SMEARGLE ; Sketch: always the Confuse Ray variant (100% accuracy)
 	dw 0
 
 SweetKissUsers:
