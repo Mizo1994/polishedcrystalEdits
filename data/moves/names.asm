@@ -94,7 +94,7 @@ MoveNames::
 	li "Toxic"
 	li "Confusion"
 	li "Psychic"
-	li "Hypnosis"
+	li "Unused 8"
 	li "Hone Claws"
 	li "Agility"
 	li "Quick Attack"

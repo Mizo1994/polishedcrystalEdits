@@ -8,6 +8,7 @@ INCLUDE "data/pokemon/elem_fang_users.asm"
 INCLUDE "data/pokemon/scratch_users.asm"
 INCLUDE "data/pokemon/metronome_forms.asm"
 INCLUDE "data/pokemon/barrier_forms.asm"
+INCLUDE "data/pokemon/sing_forms.asm"
 INCLUDE "data/pokemon/withdraw_harden_users.asm"
 INCLUDE "data/types/inverse_type_matchups.asm"
 INCLUDE "data/types/type_matchups.asm"
@@ -2346,10 +2347,7 @@ BattleCommand_checkpriority:
 	ret nz
 
 	; Soundproof vs status moves is handled here.
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	ld hl, SoundMoves
-	call IsInByteArray
+	call CheckUserMoveIsSound
 	ld b, ATKFAIL_ABILITY
 	jr c, .attack_fails
 	ret
@@ -3501,10 +3499,7 @@ CheckThroatSpray:
 
 	push bc
 	call GetCurItemName
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	ld hl, SoundMoves
-	call IsInByteArray
+	call CheckUserMoveIsSound
 	pop bc
 	ret nc
 
@@ -4884,7 +4879,17 @@ GetMoveVariantType::
 ; output: carry and a = type if this Pokemon uses a type variant of the move
 	cp BARRIER
 	jr z, .barrier
+	cp SING
+	jr z, .sing
 	and a ; clear carry
+	ret
+
+.sing
+	push bc
+	ld hl, HypnosisUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ld a, PSYCHIC
 	ret
 
 .barrier
@@ -4897,6 +4902,38 @@ GetMoveVariantType::
 	ld hl, AcidArmorUsers
 	call GetSpeciesAndFormIndexFromHL
 	ld a, POISON
+	ret
+
+CheckUserMoveIsSound::
+; Carry if the user's current move is a sound move. Sing is a sound move
+; unless the user uses it as Hypnosis. Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp SING
+	jr nz, .check_list
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	ld hl, HypnosisUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, SING
+	jr nc, .check_list
+	and a ; Hypnosis: not a sound move
+	jr .done
+.check_list
+	ld hl, SoundMoves
+	call IsInByteArray
+.done
+	pop bc
+	pop de
+	pop hl
 	ret
 
 GetTempMonMoveType::
@@ -6307,10 +6344,7 @@ CheckSubstituteOpp:
 	push bc
 	push de
 	push hl
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	ld hl, SoundMoves
-	call IsInByteArray
+	call CheckUserMoveIsSound
 	pop hl
 	pop de
 	pop bc
@@ -6809,6 +6843,11 @@ CheckBattleAnimSubstitution:
 	ld hl, TransformUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
+	cp SING
+	ld de, ANIM_HYPNOSIS
+	ld hl, HypnosisUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
 	cp BARRIER
 	ld de, ANIM_IRON_DEFENSE
 	ld hl, IronDefenseUsers
@@ -6922,6 +6961,8 @@ MoveNameVariants:
 ; move, Pokemon that use the variant, displayed name. First match wins.
 	db METRONOME
 	dw TransformUsers, .Transform
+	db SING
+	dw HypnosisUsers, .Hypnosis
 	db BARRIER
 	dw IronDefenseUsers, .IronDefense
 	db BARRIER
@@ -6943,6 +6984,7 @@ MoveNameVariants:
 	db 0
 
 .Transform:   db "Transform@"
+.Hypnosis:    db "Hypnosis@"
 .IronDefense: db "Iron Defense@"
 .AcidArmor:   db "Acid Armor@"
 .Scratch:     db "Scratch@"

@@ -1,0 +1,46 @@
+; Sing is a shared move slot: "Hypnosis" (Psychic, not a sound move, Hypnosis
+; animation) for these Pokemon, and plain Sing (Fairy, sound) for everyone else.
+
+HypnosisUsers:
+	dp ARTICUNO, GALARIAN_FORM
+	dp BUTTERFREE
+	dp CROBAT
+	dp DROWZEE
+	dp EXEGGCUTE
+	dp EXEGGUTOR
+	dp FEEBAS
+	dp GASTLY
+	dp GENGAR
+	dp GOLBAT
+	dp GOLDUCK
+	dp HAUNTER
+	dp HOOTHOOT
+	dp HYPNO
+	dp MEOWTH
+	dp MILOTIC
+	dp MIME_JR_
+	dp MR__MIME
+	dp MR__RIME
+	dp NATU
+	dp NINETALES
+	dp NOCTOWL
+	dp PERSIAN
+	dp POLITOED
+	dp POLIWAG
+	dp POLIWHIRL
+	dp POLIWRATH
+	dp PONYTA
+	dp PSYDUCK
+	dp RAPIDASH
+	dp SPIRITOMB
+	dp STANTLER
+	dp STARYU
+	dp VULPIX
+	dp WYRDEER
+	dp XATU
+	dp YANMA
+	dp ZUBAT
+	dp CYNDAQUIL ; TEMP TEST
+	dp QUILAVA ; TEMP TEST
+	dp TYPHLOSION ; TEMP TEST
+	dw 0

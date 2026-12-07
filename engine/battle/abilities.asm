@@ -958,8 +958,10 @@ CheckNullificationAbilities:
 	jr z, .movelist_nullification
 
 .soundproof
-	ld hl, SoundMoves
-	; fallthrough
+	farcall CheckUserMoveIsSound
+	jr c, .ability_ok
+	ret
+
 .movelist_nullification
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar

@@ -100,7 +100,7 @@
 	const TOXIC         ; $5c
 	const CONFUSION     ; $5d
 	const PSYCHIC_M     ; $5e
-	const HYPNOSIS      ; $5f
+	const UNUSED_MOVE_8 ; $5f (free slot; Hypnosis is now SING for some Pokemon)
 	const HONE_CLAWS    ; $60
 	const AGILITY       ; $61
 	const QUICK_ATTACK  ; $62
@@ -279,6 +279,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SCRATCH            ; $107
 	const ANIM_IRON_DEFENSE       ; $108 (Barrier move ID)
 	const ANIM_ACID_ARMOR         ; $109 (Barrier move ID)
+	const ANIM_HYPNOSIS           ; $10a (Sing move ID)
 	const ANIM_TRANSFORM          ; $108 (Metronome move ID, Ditto)
 
 	const ANIM_SLP                ; $10a

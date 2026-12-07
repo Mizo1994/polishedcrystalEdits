@@ -16,7 +16,6 @@ UsefulMoves:
 	db EARTHQUAKE
 	db TOXIC
 	db PSYCHIC_M
-	db HYPNOSIS
 	db WILL_O_WISP
 	db RECOVER
 	db FIRE_BLAST
