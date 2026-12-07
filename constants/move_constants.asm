@@ -15,7 +15,7 @@
 	const FIRE_PUNCH    ; $07
 	const ICE_PUNCH     ; $08
 	const THUNDERPUNCH  ; $09
-	const UNUSED_MOVE   ; $0a (free slot; Scratch is now TACKLE_SCRATCH)
+	const IRON_DEFENSE  ; $0a (was Scratch's slot)
 	const X_SCISSOR     ; $0b
 	const NIGHT_SLASH   ; $0c
 	const AIR_SLASH     ; $0d
@@ -54,7 +54,7 @@
 	const ROAR          ; $2e
 	const SING          ; $2f
 	const SUPERSONIC    ; $30
-	const UNUSED_MOVE_2 ; $31 (free slot; was Sonic Boom)
+	const ACID_ARMOR    ; $31 (was Sonic Boom's slot)
 	const DISABLE       ; $32
 	const ACID          ; $33
 	const EMBER         ; $34
@@ -279,36 +279,34 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SCRATCH            ; $107
 	const ANIM_TRANSFORM          ; $108 (Metronome move ID, Ditto)
 	const ANIM_SKETCH             ; $109 (Metronome move ID, Smeargle)
-	const ANIM_IRON_DEFENSE       ; $10a (Coral animation, no move yet)
-	const ANIM_ACID_ARMOR         ; $10b (Coral animation, no move yet)
 
-	const ANIM_SLP                ; $10c
-	const ANIM_BRN                ; $10d
-	const ANIM_PSN                ; $10e
-	const ANIM_SAP                ; $10f
-	const ANIM_FRZ                ; $110
-	const ANIM_PAR                ; $111
-	const ANIM_IN_LOVE            ; $112
-	const ANIM_IN_SANDSTORM       ; $113
-	const ANIM_IN_HAIL            ; $114
-	const ANIM_UNDER_CURSE        ; $115
-	const ANIM_CONFUSED           ; $116
-	const ANIM_STAT_UP            ; $117
-	const ANIM_STAT_DOWN          ; $118
-	const ANIM_SHARPEN            ; $119
+	const ANIM_SLP                ; $10a
+	const ANIM_BRN                ; $10b
+	const ANIM_PSN                ; $10c
+	const ANIM_SAP                ; $10d
+	const ANIM_FRZ                ; $10e
+	const ANIM_PAR                ; $10f
+	const ANIM_IN_LOVE            ; $110
+	const ANIM_IN_SANDSTORM       ; $111
+	const ANIM_IN_HAIL            ; $112
+	const ANIM_UNDER_CURSE        ; $113
+	const ANIM_CONFUSED           ; $114
+	const ANIM_STAT_UP            ; $115
+	const ANIM_STAT_DOWN          ; $116
+	const ANIM_SHARPEN            ; $117
 
 	; These animations play no matter the battle animation settings
-	const ANIM_THROW_POKE_BALL    ; $11a
-	const ANIM_SEND_OUT_MON       ; $11b
-	const ANIM_RETURN_MON         ; $11c
-	const ANIM_GHOST_TRANSFORM    ; $11d
+	const ANIM_THROW_POKE_BALL    ; $118
+	const ANIM_SEND_OUT_MON       ; $119
+	const ANIM_RETURN_MON         ; $11a
+	const ANIM_GHOST_TRANSFORM    ; $11b
 
 	; Generic "hit" animations
-	const ANIM_MISS               ; $11e
-	const ANIM_ENEMY_DAMAGE       ; $11f
-	const ANIM_PLAYER_DAMAGE      ; $120
-	const ANIM_HIT_CONFUSION      ; $121
-	const ANIM_HELD_ITEM_TRIGGER  ; $122
+	const ANIM_MISS               ; $11c
+	const ANIM_ENEMY_DAMAGE       ; $11d
+	const ANIM_PLAYER_DAMAGE      ; $11e
+	const ANIM_HIT_CONFUSION      ; $11f
+	const ANIM_HELD_ITEM_TRIGGER  ; $120
 
 DEF ANIM_AFFECTION EQU ANIM_IN_LOVE ; just an alias for now
 DEF NUM_BATTLE_ANIMS EQU const_value - 1

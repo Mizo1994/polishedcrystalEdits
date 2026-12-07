@@ -1869,6 +1869,7 @@ wBattleAnimParent:: dw
 wBattleAnimLoops:: db
 wBattleAnimVar:: db
 wBattleAnimByte:: db
+wBattleAnimBank:: db
 wBattleAnimOAMPointerLo:: db
 wBattleAnimTempOAMFlags::
 wBattleAnimTemp0:: db

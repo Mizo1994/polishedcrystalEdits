@@ -10,7 +10,7 @@ MoveDescriptions::
 	dw FirePunchDescription
 	dw IcePunchDescription
 	dw ThunderpunchDescription
-	dw ScratchDescription
+	dw IronDefenseDescription
 	dw XScissorDescription
 	dw NightSlashDescription
 	dw AirSlashDescription
@@ -49,7 +49,7 @@ MoveDescriptions::
 	dw RoarDescription
 	dw SingDescription
 	dw SupersonicDescription
-	dw SonicboomDescription
+	dw AcidArmorDescription
 	dw DisableDescription
 	dw AcidDescription
 	dw EmberDescription
@@ -503,6 +503,11 @@ OctazookaDescription:
 	next "lower accuracy."
 	done
 
+AcidArmorDescription:
+	text "Melts the body to"
+	next "sharply up Defense."
+	done
+
 SonicboomDescription:
 	text "Always inflicts"
 	next "20HP damage."
@@ -865,6 +870,11 @@ BulletPunchDescription:
 ExtremespeedDescription:
 	text "A powerful first-"
 	next "strike attack."
+	done
+
+IronDefenseDescription:
+	text "Sharply raises the"
+	next "user's Defense."
 	done
 
 ScratchDescription:

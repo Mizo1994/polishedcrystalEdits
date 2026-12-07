@@ -3655,7 +3655,9 @@ endc
 	evos_attacks Chikorita
 	evo_data EVOLVE_LEVEL, 16, BAYLEEF
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, GROWL
+	learnset 1, IRON_DEFENSE ; TEMP TEST (was Growl)
+	learnset 1, ACID_ARMOR ; TEMP TEST
+	learnset 1, METRONOME ; TEMP TEST
 	learnset 6, RAZOR_LEAF
 	learnset 9, POISONPOWDER
 	learnset 12, HEALINGLIGHT ; Synthesis → similar move
@@ -3721,9 +3723,10 @@ endc
 
 	evos_attacks Cyndaquil
 	evo_data EVOLVE_LEVEL, 14, QUILAVA
-	learnset 1, TACKLE_SCRATCH
-	learnset 1, LEER
-	learnset 5, SMOKESCREEN
+	learnset 1, DEFENSE_CURL ; TEMP TEST (was Tackle)
+	learnset 1, IRON_DEFENSE ; TEMP TEST (was Leer)
+	learnset 5, ACID_ARMOR ; TEMP TEST (was Smokescreen)
+	learnset 5, METRONOME ; TEMP TEST
 	learnset 8, EMBER
 	learnset 13, QUICK_ATTACK
 	learnset 19, FLAME_CHARGE ; Flame Wheel → Defense Curl
@@ -3802,8 +3805,10 @@ endc
 
 	evos_attacks Totodile
 	evo_data EVOLVE_LEVEL, 18, CROCONAW
-	learnset 1, TACKLE_SCRATCH
-	learnset 1, LEER
+	learnset 1, ICE_PUNCH ; TEMP TEST (was Tackle; shows as Ice Fang)
+	learnset 1, IRON_DEFENSE ; TEMP TEST (was Leer)
+	learnset 1, ACID_ARMOR ; TEMP TEST
+	learnset 1, METRONOME ; TEMP TEST
 	learnset 6, WATER_GUN
 	learnset 8, BITE
 	learnset 13, RAGE

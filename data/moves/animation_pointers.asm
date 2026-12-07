@@ -12,7 +12,7 @@ BattleAnimations::
 	fardw BattleAnim_FirePunch
 	fardw BattleAnim_IcePunch
 	fardw BattleAnim_Thunderpunch
-	fardw BattleAnim_Scratch
+	fardw2 BattleAnim2_IronDefense
 	fardw BattleAnim_XScissor
 	fardw BattleAnim_NightSlash
 	fardw BattleAnim_AirSlash
@@ -51,7 +51,7 @@ BattleAnimations::
 	fardw BattleAnim_Roar
 	fardw BattleAnim_Sing
 	fardw BattleAnim_Supersonic
-	fardw BattleAnim_Scratch ; free slot (was Sonic Boom)
+	fardw2 BattleAnim2_AcidArmor
 	fardw BattleAnim_Disable
 	fardw BattleAnim_Acid
 	fardw BattleAnim_Ember
@@ -275,8 +275,6 @@ endc
 	fardw BattleAnim_Scratch
 	fardw BattleAnim_Transform
 	fardw BattleAnim_Sketch
-	fardw BattleAnim_IronDefense
-	fardw BattleAnim_AcidArmor
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn
