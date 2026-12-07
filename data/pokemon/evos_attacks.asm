@@ -3649,7 +3649,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, INFERNAL_PARADE ; TEMP TEST (was Growl)
 	learnset 1, CEASELESS_EDGE_STONE_AXE ; TEMP TEST (shows as Cease. Edge)
-	learnset 1, GROWTH ; TEMP TEST (plain Growth)
+	learnset 1, QUIVER_DANCE ; TEMP TEST
 	learnset 6, RAZOR_LEAF
 	learnset 9, POISONPOWDER
 	learnset 12, HEALINGLIGHT ; Synthesis → similar move

@@ -41,7 +41,7 @@
 	const TACKLE_SCRATCH ; $21 (Tackle, or Scratch for ScratchUsers)
 	const BODY_SLAM     ; $22
 	const WRAP          ; $23
-	const UNUSED_MOVE_11 ; $24 (free slot; Take Down was replaced by Body Slam)
+	const QUIVER_DANCE ; $24
 	const THRASH        ; $25
 	const DOUBLE_EDGE   ; $26
 	const HAIL          ; $27

@@ -35,7 +35,7 @@ MoveNames::
 	li "Tackle"
 	li "Body Slam"
 	li "Wrap"
-	li "Unused 11"
+	li "Quiver Dance"
 	li "Thrash"
 	li "Double-Edge"
 	li "Hail"

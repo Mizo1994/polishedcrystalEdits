@@ -36,7 +36,7 @@ MoveDescriptions::
 	dw TackleDescription
 	dw BodySlamDescription
 	dw WrapDescription
-	dw Move00Description
+	dw QuiverDanceDescription
 	dw ThrashDescription
 	dw DoubleEdgeDescription
 	dw HailDescription
@@ -1273,4 +1273,9 @@ FellStingerDescription:
 InfernalParadeDescription:
 	text "May burn. Statused"
 	next "foes damaged more."
+	done
+
+QuiverDanceDescription:
+	text "Raises Sp.Atk,"
+	next "Sp.Def, and Speed."
 	done
