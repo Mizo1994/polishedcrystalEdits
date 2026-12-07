@@ -66,21 +66,22 @@ BattleAnim2_HeadSmash: ; ported from Polished Crystal 10bit-moves (uses only exi
 BattleAnim2_FellStinger:
 	; Same screen treatment as Extrasensory/Night Shade: the user is drawn as
 	; an object so it keeps its colors while the background (and target) are
-	; inverted. A slow white needle, then a short, heavy Thundershock burst.
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_VERY_BRIGHT
-	anim_2gfx ANIM_GFX_HORN, ANIM_GFX_LIGHTNING
+	; inverted. A slow white needle flies in and stays stuck in the target
+	; while the target's sprite wobbles like Confusion.
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GLOW_LUSTER
+	anim_1gfx ANIM_GFX_HORN
 	anim_call BattleAnim2_UserObj_2Row
 	anim_bgp $1b
 	anim_wait 8
 	anim_sound 0, 1, SFX_POISON_STING
 	anim_obj ANIM_OBJ_MEDIUM_HORN, 64, 92, $12
-	anim_wait 34
-	anim_sound 0, 1, SFX_MEGA_PUNCH
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $8
-	anim_obj ANIM_OBJ_SPARKS_CIRCLE, -15, 0,   7, 0, $0
-	anim_wait 3
+	anim_wait 35
+	anim_obj ANIM_OBJ_STUCK_NEEDLE, 132, 58, $0
 	anim_sound 0, 1, SFX_THUNDERSHOCK
-	anim_wait 17
+	anim_bgeffect ANIM_BG_NIGHT_SHADE, $0, $0, $8
+	anim_wait 36
+	anim_incbgeffect ANIM_BG_NIGHT_SHADE
+	anim_wait 12
 	anim_call BattleAnim2_ShowMon_1
 	anim_bgp $e4
 	anim_ret
