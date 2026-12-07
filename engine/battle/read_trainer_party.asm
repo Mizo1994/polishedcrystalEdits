@@ -414,6 +414,7 @@ FindTrainerData:
 
 	ld a, [wOtherTrainerID]
 	ld b, a
+	call ApplyRivalVariant
 	; fallthrough
 SkipTrainerPartiesAndName:
 	call SkipTrainerParties
@@ -424,6 +425,42 @@ SkipTrainerPartiesAndName:
 	call GetNextTrainerDataByte
 	cp '@'
 	jr nz, .skip_name
+	ret
+
+ApplyRivalVariant:
+; Rival teams come in NUM_RIVAL_VARIANTS variants. Variant 0 is the base
+; set of parties; variant n's parties follow it in the class, each variant
+; being one block of party entries long. The variant is derived from the
+; player's trainer ID, so it stays fixed for a whole playthrough.
+; Input: b = party ID. Output: b = party ID with the variant offset added.
+	ld a, [wOtherTrainerClass]
+	ld c, RIVAL1_PARTY_COUNT
+	cp RIVAL1
+	jr z, .got_count
+	ld c, RIVAL2_PARTY_COUNT
+	cp RIVAL2
+	ret nz
+.got_count
+	push de
+	ld a, [wPlayerID]
+	ld d, a
+	ld a, [wPlayerID + 1]
+	add d
+.mod
+	sub NUM_RIVAL_VARIANTS
+	jr nc, .mod
+	add NUM_RIVAL_VARIANTS
+	ld d, a
+	and a
+	jr z, .done
+.add
+	ld a, b
+	add c
+	ld b, a
+	dec d
+	jr nz, .add
+.done
+	pop de
 	ret
 
 GetNextTrainerDataByte:

@@ -15,7 +15,7 @@ EncoreMoves:
 	db ROAR
 	db SCREECH
 	db SKILL_SWAP
-	db SPLASH
+	db SIGNAL_BEAM
 	db STRING_SHOT
 	db SUBSTITUTE
 	db SUPER_FANG

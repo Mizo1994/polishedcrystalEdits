@@ -60,7 +60,7 @@ RattataPlainEggSpeciesMoves:
 	dp RATTATA, PLAIN_FORM
 	db FURY_STRIKES
 	db REVERSAL
-	db HORN_ATTACK ;SNARL
+	db SNARL ;SNARL
 	db SCREECH
 	db BITE
 	db COUNTER
@@ -71,7 +71,7 @@ RattataAlolanEggSpeciesMoves:
 	db FURY_STRIKES
 	db REVERSAL
 	db SCREECH
-	db HORN_ATTACK ;SNARL
+	db SNARL ;SNARL
 	db BITE
 	db COUNTER
 	db $ff
@@ -89,7 +89,7 @@ EkansEggSpeciesMoves:
 	dp EKANS, NO_FORM
 	db CRUNCH
 	db DISABLE
-	db HORN_ATTACK ;SNARL
+	db SNARL ;SNARL
 	db PURSUIT
 	db SCARY_FACE
 	db $ff
@@ -141,7 +141,7 @@ VulpixPlainEggSpeciesMoves:
 	db DISABLE
 	db FLARE_BLITZ
 	db HYPNOSIS
-	db HORN_ATTACK ;SNARL
+	db SNARL ;SNARL
 	db FEINT_ATTACK
 	db EXTRASENSORY
 	db CHARM
@@ -195,7 +195,7 @@ ParasEggSpeciesMoves:
 VenonatEggSpeciesMoves:
 	dp VENONAT, PLAIN_FORM
 	db AGILITY
-	db SPLASH
+	db SIGNAL_BEAM
 	db BATON_PASS
 	db HEALINGLIGHT
 	db SCREECH
@@ -227,7 +227,7 @@ MeowthPlainEggSpeciesMoves:
 	db CHARM
 	db HYPNOSIS
 	db AMNESIA
-	db HORN_ATTACK ;SNARL
+	db SNARL ;SNARL
 	db LEER
 	db NIGHT_SLASH
 	db $ff
@@ -237,7 +237,7 @@ MeowthAlolanEggSpeciesMoves:
 	db CHARM
 	db HYPNOSIS
 	db AMNESIA
-	db HORN_ATTACK ;SNARL
+	db SNARL ;SNARL
 	db LEER
 	db NIGHT_SLASH
 	db $ff
@@ -247,7 +247,7 @@ MeowthGalarianEggSpeciesMoves:
 	db CHARM
 	db HYPNOSIS
 	db AMNESIA
-	db HORN_ATTACK ;SNARL
+	db SNARL ;SNARL
 	db LEER
 	db NIGHT_SLASH
 	db $ff
@@ -284,7 +284,7 @@ GrowlithePlainEggSpeciesMoves:
 	db FIRE_PUNCH
 	db DOUBLE_KICK
 	db FIRE_SPIN
-	db HORN_ATTACK ;SNARL
+	db SNARL ;SNARL
 	db HEALINGLIGHT
 	db THRASH
 	db CRUNCH
@@ -301,7 +301,7 @@ GrowlitheHisuianEggSpeciesMoves:
 	db HEALINGLIGHT
 	db THRASH
 	db CRUNCH
-	db HORN_ATTACK ;SNARL
+	db SNARL ;SNARL
 	db FLARE_BLITZ
 	db BODY_SLAM
 	db SAFEGUARD
@@ -448,7 +448,7 @@ DoduoEggSpeciesMoves:
 SeelEggSpeciesMoves:
 	dp SEEL, PLAIN_FORM
 	db DISABLE
-	db SPLASH
+	db SIGNAL_BEAM
 	db LICK
 	db PECK
 	db PERISH_SONG
@@ -595,7 +595,7 @@ HorseaEggSpeciesMoves:
 	dp HORSEA, PLAIN_FORM
 	db AURORA_BEAM
 	db DISABLE
-	db SPLASH
+	db SIGNAL_BEAM
 	db DRAGON_RAGE
 	db DRAGONBREATH
 	db OCTAZOOKA
@@ -607,7 +607,7 @@ GoldeenEggSpeciesMoves:
 	dp GOLDEEN, PLAIN_FORM
 	db AQUA_TAIL
 	db HYDRO_PUMP
-	db SPLASH
+	db SIGNAL_BEAM
 	db PSYBEAM
 	db QUICK_ATTACK
 	db $ff
@@ -729,7 +729,7 @@ TotodileEggSpeciesMoves:
 	db DRAGON_DANCE
 	db METAL_CLAW
 	db CRUNCH
-	db HORN_ATTACK ;SNARL
+	db SNARL ;SNARL
 	db THRASH
 	db HYDRO_PUMP
 	db ANCIENTPOWER
@@ -776,7 +776,7 @@ SpinarakEggSpeciesMoves:
 	db BATON_PASS
 	db DISABLE
 	db MEGAHORN
-	db SPLASH
+	db SIGNAL_BEAM
 	db PSYBEAM
 	db PURSUIT
 	db SONIC_BOOM
@@ -871,7 +871,7 @@ YanmaEggSpeciesMoves:
 	dp YANMA, PLAIN_FORM
 	db FEINT_ATTACK
 	db LEECH_LIFE
-	db SPLASH
+	db SIGNAL_BEAM
 	db REVERSAL
 	db $ff
 
@@ -962,7 +962,7 @@ SnubbullEggSpeciesMoves:
 	db FEINT_ATTACK
 	db LEER
 	db METRONOME
-	db HORN_ATTACK ;SNARL
+	db SNARL ;SNARL
 	db REFLECT
 	db CRUNCH
 	db HEAL_BELL
@@ -975,7 +975,7 @@ QwilfishEggSpeciesMoves:
 	db BUBBLE_BEAM
 	db HAZE
 	db SUPERSONIC
-	db SPLASH
+	db SIGNAL_BEAM
 	db POISON_JAB
 	db WATER_PULSE
 	db $ff
@@ -1005,7 +1005,7 @@ SneaselEggSpeciesMoves:
 	db BITE
 	db FORESIGHT
 	db PURSUIT
-	db HORN_ATTACK ;SNARL
+	db SNARL ;SNARL
 	db COUNTER
 	db REFLECT
 	db ICICLE_CRASH
@@ -1014,7 +1014,7 @@ SneaselEggSpeciesMoves:
 
 SneaselHisuianEggSpeciesMoves:
 	dp SNEASEL, HISUIAN_FORM
-	db HORN_ATTACK ;SNARL
+	db SNARL ;SNARL
 	db FURY_STRIKES
 	db COUNTER
 	db FEINT_ATTACK
@@ -1120,7 +1120,7 @@ HoundourEggSpeciesMoves:
 	db DESTINY_BOND
 	db FIRE_SPIN
 	db PURSUIT
-	db HORN_ATTACK ;SNARL
+	db SNARL ;SNARL
 	db RAGE
 	db REVERSAL
 	db COUNTER
@@ -1195,7 +1195,7 @@ LarvitarEggSpeciesMoves:
 	db FOCUS_ENERGY
 	db PURSUIT
 	db STOMP
-	db HORN_ATTACK ;SNARL
+	db SNARL ;SNARL
 	db OUTRAGE
 	db ANCIENTPOWER
 	db IRON_HEAD
@@ -1244,7 +1244,7 @@ MantykeEggSpeciesMoves:
 	db HAZE
 	db MIRROR_COAT
 	db HYDRO_PUMP
-	db SPLASH
+	db SIGNAL_BEAM
 	db GUNK_SHOT
 	db $ff
 

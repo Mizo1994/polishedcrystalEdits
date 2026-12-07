@@ -257,7 +257,7 @@ EvosAttacks::
 	learnset 24, PROTECT
 	learnset 28, WATER_PULSE
 	learnset 32, AQUA_TAIL
-	learnset 37, SPLASH ; SIGNAL BEAM
+	learnset 37, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 39, CLOSE_COMBAT ; Skull Bash → new move
 	learnset 43, ZEN_HEADBUTT
 	learnset 46, MIRROR_COAT ; Iron Defense → egg move
@@ -293,7 +293,7 @@ endc
 	learnset 19, PSYBEAM ; Silver Wind → Psybeam
 	learnset 22, SUPERSONIC
 	learnset 24, SAFEGUARD
-	learnset 26, SPLASH ; SIGNAL BEAM
+	learnset 26, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 28, GIGA_DRAIN
 	learnset 30, HYPNOSIS ; Whirlwind → new move
 	learnset 31, BUG_BUZZ
@@ -432,7 +432,7 @@ endc
 	learnset 16, HYPER_FANG
 	learnset 19, SUCKER_PUNCH
 	learnset 22, CRUNCH
-	learnset 22, HORN_ATTACK ; SNARL
+	learnset 22, SNARL ; SNARL
 	learnset 25, SWORDS_DANCE ; Assurance → similar move
 	learnset 28, SUPER_FANG
 	learnset 31, DOUBLE_EDGE
@@ -473,7 +473,7 @@ endc
 	learnset 19, SUCKER_PUNCH
 	learnset 22, CRUNCH
 	learnset 22, SWORDS_DANCE
-	learnset 25, HORN_ATTACK ; SNARL
+	learnset 25, SNARL ; SNARL
 	learnset 28, KNOCK_OFF ; Assurance → similar move
 	learnset 31, SUPER_FANG
 	learnset 34, DOUBLE_EDGE
@@ -585,7 +585,7 @@ endc
 	learnset 1, QUICK_ATTACK
 	learnset 1, THUNDERBOLT ; evolution move
 	learnset 1, REVERSAL ; Sw/Sh move
-	learnset 44, SPLASH ; SIGNAL BEAM
+	learnset 44, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 50, WILD_CHARGE
 	learnset 53, LIGHT_SCREEN
 	learnset 58, THUNDER
@@ -597,7 +597,7 @@ endc
 	learnset 1, THUNDERBOLT
 	learnset 1, PSYCHIC_M ; evolution move
 	learnset 1, REVERSAL ; Sw/Sh move
-	learnset 44, SPLASH ; SIGNAL BEAM
+	learnset 44, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 50, WILD_CHARGE
 	learnset 53, LIGHT_SCREEN
 	learnset 58, THUNDER
@@ -787,7 +787,7 @@ endc
 	learnset 34, REFLECT ; Cosmic Power → TM move
 	learnset 37, LIGHT_SCREEN ; Lucky Chant → TM move
 	learnset 40, BODY_SLAM
-	learnset 42, SPLASH ; SIGNAL BEAM
+	learnset 42, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 43, HEALINGLIGHT ; Moonlight → similar move
 	learnset 46, MOONBLAST
 	learnset 49, BELLY_DRUM ; Gravity → egg move
@@ -1072,7 +1072,7 @@ endc
 	learnset 13, POISONPOWDER
 	learnset 17, PSYBEAM
 	learnset 23, BUG_BITE ; Stun Spore → HGSS tutor move
-	learnset 25, SPLASH ; SIGNAL BEAM
+	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 27, STUN_SPORE ; Signal Beam → Stun Spore
 	learnset 29, SLEEP_POWDER
 	learnset 35, LEECH_LIFE
@@ -1091,7 +1091,7 @@ endc
 	learnset 13, POISONPOWDER
 	learnset 17, PSYBEAM
 	learnset 23, BUG_BITE ; Stun Spore → HGSS tutor move
-	learnset 25, SPLASH ; SIGNAL BEAM
+	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 27, STUN_SPORE ; Signal Beam → Stun Spore
 	learnset 29, SLEEP_POWDER
 	learnset 31, AIR_SLASH
@@ -1204,7 +1204,7 @@ endc
 	learnset 9, ASTONISH ; Fake Out → new move
 	learnset 14, FURY_STRIKES ; Fury Swipes → similar move
 	learnset 17, SCREECH
-	learnset 20, HORN_ATTACK ; SNARL
+	learnset 20, SNARL ; SNARL
 	learnset 22, FEINT_ATTACK
 	learnset 25, PURSUIT ; Taunt → egg move
 	learnset 30, PAY_DAY
@@ -1263,7 +1263,7 @@ endc
 	learnset 9, ASTONISH ; Fake Out → new move
 	learnset 14, FURY_STRIKES ; Fury Swipes → similar move
 	learnset 17, SCREECH
-	learnset 20, HORN_ATTACK ; SNARL
+	learnset 20, SNARL ; SNARL
 	learnset 22, FEINT_ATTACK
 	learnset 25, PURSUIT ; Taunt → egg move
 	learnset 32, POWER_GEM
@@ -1291,7 +1291,7 @@ endc
 	learnset 34, PSYBEAM ; Psych Up → egg move
 	learnset 37, AMNESIA
 	learnset 40, HYDRO_PUMP
-	learnset 42, SPLASH ; SIGNAL BEAM
+	learnset 42, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 43, NASTY_PLOT ; Wonder Room → SV TM move
 	learnset 46, PSYCHIC_M ; TM move
 	learnset 50, HYPNOSIS
@@ -1315,7 +1315,7 @@ endc
 	learnset 36, PSYBEAM ; Psych Up → egg move
 	learnset 41, AMNESIA
 	learnset 46, HYDRO_PUMP
-	learnset 48, SPLASH ; SIGNAL BEAM
+	learnset 48, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 51, NASTY_PLOT ; Wonder Room → SV TM move
 	learnset 56, PSYCHIC_M ; TM move
 	learnset 60, HYPNOSIS
@@ -1501,7 +1501,7 @@ endc
 	evo_data EVOLVE_LEVEL, 16, KADABRA
 	learnset 1, TELEPORT
 	learnset 10, HIDDEN_POWER
-	learnset 30, SPLASH ; SIGNAL BEAM
+	learnset 30, SIGNAL_BEAM ; SIGNAL BEAM
 
 	evos_attacks Kadabra
 	evo_data EVOLVE_TRADE, LINKING_CORD, ALAKAZAM
@@ -1514,7 +1514,7 @@ endc
 	learnset 23, NIGHT_SHADE ; Miracle Eye → LGPE move
 	learnset 26, REFLECT
 	learnset 28, LIGHT_SCREEN ; Psycho Cut → egg move
-	learnset 30, SPLASH ; SIGNAL BEAM
+	learnset 30, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 31, RECOVER
 	learnset 33, BARRIER ; Telekinesis → egg move
 	learnset 36, BATON_PASS ; Ally Switch → new move
@@ -1534,7 +1534,7 @@ endc
 	learnset 23, NIGHT_SHADE ; Miracle Eye → LGPE move
 	learnset 26, REFLECT
 	learnset 28, LIGHT_SCREEN ; Psycho Cut → egg move
-	learnset 30, SPLASH ; SIGNAL BEAM
+	learnset 30, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 31, RECOVER
 	learnset 33, BARRIER ; Telekinesis → egg move
 	learnset 36, BATON_PASS ; Ally Switch → new move
@@ -1922,7 +1922,7 @@ endc
 	learnset 14, CONFUSION
 	learnset 19, DISABLE
 	learnset 23, HEADBUTT
-	learnset 25, SPLASH ; SIGNAL BEAM
+	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 28, WATER_PULSE
 	learnset 32, ZEN_HEADBUTT
 	learnset 36, SAFEGUARD ; Slack Off → egg move
@@ -1942,7 +1942,7 @@ endc
 	learnset 14, CONFUSION
 	learnset 19, DISABLE
 	learnset 23, HEADBUTT
-	learnset 25, SPLASH ; SIGNAL BEAM
+	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 28, WATER_PULSE
 	learnset 32, ZEN_HEADBUTT
 	learnset 36, SAFEGUARD ; Slack Off → egg move
@@ -1961,7 +1961,7 @@ endc
 	learnset 14, CONFUSION
 	learnset 19, DISABLE
 	learnset 23, HEADBUTT
-	learnset 25, SPLASH ; SIGNAL BEAM
+	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 28, WATER_PULSE
 	learnset 32, ZEN_HEADBUTT
 	learnset 36, SAFEGUARD ; Slack Off → egg move
@@ -1980,7 +1980,7 @@ endc
 	learnset 14, CONFUSION
 	learnset 19, DISABLE
 	learnset 23, HEADBUTT
-	learnset 25, SPLASH ; SIGNAL BEAM
+	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 28, WATER_PULSE
 	learnset 32, ZEN_HEADBUTT
 	learnset 36, SAFEGUARD ; Slack Off → egg move
@@ -2004,7 +2004,7 @@ endc
 	learnset 25, SCREECH ; Metal Sound → Screech
 	learnset 29, THUNDERBOLT ; Electro Ball → TM move
 	learnset 31, FLASH_CANNON
-	learnset 33, SPLASH ; SIGNAL BEAM
+	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, EXPLOSION ; Screech → TM move
 	learnset 37, HIDDEN_POWER ; Discharge → TM move
 	learnset 41, AGILITY ; Lock-On → event move
@@ -2029,7 +2029,7 @@ endc
 	learnset 25, SCREECH ; Metal Sound → Screech
 	learnset 29, THUNDERBOLT ; Electro Ball → TM move
 	learnset 33, FLASH_CANNON
-	learnset 36, SPLASH ; SIGNAL BEAM
+	learnset 36, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 39, EXPLOSION ; Screech → TM move
 	learnset 43, HIDDEN_POWER ; Discharge → TM move
 	learnset 49, AGILITY ; Lock-On → event move
@@ -2132,7 +2132,7 @@ endc
 	learnset 17, ICE_SHARD
 	learnset 21, REST
 	learnset 23, SLEEP_TALK ; Aqua Ring → TM move
-	learnset 25, SPLASH ; SIGNAL BEAM
+	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 27, AURORA_BEAM
 	learnset 31, AQUA_JET
 	learnset 33, BUBBLE_BEAM ; Brine → RBY TM move
@@ -2153,7 +2153,7 @@ endc
 	learnset 17, ICE_SHARD
 	learnset 21, REST
 	learnset 23, SLEEP_TALK ; Aqua Ring → TM move
-	learnset 25, SPLASH ; SIGNAL BEAM
+	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 27, AURORA_BEAM
 	learnset 31, AQUA_JET
 	learnset 33, BUBBLE_BEAM ; Brine → RBY TM move
@@ -2274,7 +2274,7 @@ endc
 	learnset 1, SPIKES ; evolution move
 	learnset 28, ICICLE_SPEAR ; Spikes → Icicle Spear
 	learnset 32, PIN_MISSILE ; Sw/Sh TM move
-	learnset 40, SPLASH ; SIGNAL BEAM
+	learnset 40, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 50, ICICLE_CRASH
 	
 
@@ -2373,7 +2373,7 @@ endc
 	learnset 25, PSYBEAM
 	learnset 29, TRI_ATTACK ; Wake-Up Slap → RBY TM move
 	learnset 33, BARRIER ; Psych Up → egg move
-	learnset 35, SPLASH ; SIGNAL BEAM
+	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, BELLY_DRUM ; Synchronoise → event move
 	learnset 41, ZEN_HEADBUTT
 	learnset 45, SWAGGER
@@ -2394,7 +2394,7 @@ endc
 	learnset 25, PSYBEAM
 	learnset 29, TRI_ATTACK ; Wake-Up Slap → RBY TM move
 	learnset 33, BARRIER ; Psych Up → egg move
-	learnset 35, SPLASH ; SIGNAL BEAM
+	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, BELLY_DRUM ; Synchronoise → event move
 	learnset 41, ZEN_HEADBUTT
 	learnset 45, SWAGGER
@@ -2457,7 +2457,7 @@ endc
 	learnset 22, THUNDERBOLT ; Electro Ball → TM move
 	learnset 26, REFLECT ; Self-Destruct → TM move
 	learnset 29, LIGHT_SCREEN
-	learnset 31, SPLASH ; SIGNAL BEAM
+	learnset 31, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 34, EXPLOSION ; Magnet Rise → Explosion
 	learnset 37, THUNDER ; Discharge → TM move
 	learnset 41, BUG_BUZZ ; Explosion → new move
@@ -2478,7 +2478,7 @@ endc
 	learnset 22, THUNDERBOLT ; Electro Ball → TM move
 	learnset 26, REFLECT ; Self-Destruct → TM move
 	learnset 29, LIGHT_SCREEN
-	learnset 31, SPLASH ; SIGNAL BEAM
+	learnset 31, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 36, EXPLOSION ; Magnet Rise → Explosion
 	learnset 41, THUNDER ; Discharge → TM move
 	learnset 47, BUG_BUZZ ; Explosion → new move
@@ -2501,7 +2501,7 @@ endc
 	learnset 22, THUNDERBOLT ; Electro Ball → TM move
 	learnset 26, ENERGY_BALL
 	learnset 29, LIGHT_SCREEN
-	learnset 31, SPLASH ; SIGNAL BEAM
+	learnset 31, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 34, EXPLOSION ; Magnet Rise → Explosion
 	learnset 37, THUNDER ; Discharge → TM move
 	learnset 41, SOLAR_BEAM ; Chloroblast → TM move
@@ -2523,7 +2523,7 @@ endc
 	learnset 22, THUNDERBOLT ; Electro Ball → TM move
 	learnset 26, ENERGY_BALL
 	learnset 29, LIGHT_SCREEN
-	learnset 31, SPLASH ; SIGNAL BEAM
+	learnset 31, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 36, EXPLOSION ; Magnet Rise → Explosion
 	learnset 41, THUNDER ; Discharge → TM move
 	learnset 47, SOLAR_BEAM ; Chloroblast → TM move
@@ -2878,7 +2878,7 @@ endc
 	learnset 21, WATER_PULSE ; Bubble Beam → TM move
 	learnset 26, FOCUS_ENERGY
 	learnset 31, OUTRAGE ; Brine → HGSS tutor move
-	learnset 33, SPLASH ; SIGNAL BEAM
+	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 36, AGILITY
 	learnset 40, OCTAZOOKA ; Bubble Beam → TM move
 	learnset 41, DRAGON_PULSE
@@ -2896,7 +2896,7 @@ endc
 	learnset 21, WATER_PULSE ; Bubble Beam → TM move
 	learnset 26, FOCUS_ENERGY
 	learnset 31, OUTRAGE ; Brine → HGSS tutor move
-	learnset 33, SPLASH ; SIGNAL BEAM
+	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, AQUA_TAIL ; Brine → HGSS tutor move
 	learnset 38, AGILITY
 	learnset 42, OCTAZOOKA ; Bubble Beam → TM move
@@ -2918,7 +2918,7 @@ endc
 	learnset 29, AGILITY
 	learnset 31, DRILL_PECK
 	learnset 32, WATERFALL
-	learnset 36, SPLASH ; SIGNAL BEAM
+	learnset 36, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, BODY_SLAM ; Horn Drill → tutor move
 	learnset 40, KNOCK_OFF ; Soak → tutor move
 	learnset 45, MEGAHORN
@@ -2937,7 +2937,7 @@ endc
 	learnset 29, AGILITY
 	learnset 31, DRILL_PECK
 	learnset 32, WATERFALL
-	learnset 36, SPLASH ; SIGNAL BEAM
+	learnset 36, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 40, BODY_SLAM ; Horn Drill → tutor move
 	learnset 46, KNOCK_OFF ; Soak → tutor move
 	learnset 54, MEGAHORN
@@ -2957,7 +2957,7 @@ endc
 	learnset 24, GYRO_BALL
 	learnset 28, PAIN_SPLIT ; Brine → HGSS tutor move
 	learnset 31, MINIMIZE
-	learnset 33, SPLASH ; SIGNAL BEAM
+	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, REFLECT ; Reflect Type → new move
 	learnset 37, POWER_GEM
 	learnset 40, CONFUSE_RAY
@@ -2974,7 +2974,7 @@ endc
 	learnset 1, SWIFT
 	learnset 19, PSYBEAM
 	learnset 26, EXTRASENSORY
-	learnset 33, SPLASH ; SIGNAL BEAM
+	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 36, CONFUSE_RAY
 	learnset 46, PSYCHIC_M
 	learnset 56, AURA_SPHERE
@@ -2994,7 +2994,7 @@ endc
 	learnset 25, PSYBEAM
 	learnset 29, SUBSTITUTE
 	learnset 32, CONFUSE_RAY ; Recycle → egg move
-	learnset 33, SPLASH ; SIGNAL BEAM
+	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 36, TRICK
 	learnset 39, PSYCHIC_M
 	learnset 43, FUTURE_SIGHT ; Role Play → egg move
@@ -3036,7 +3036,7 @@ endc
 	learnset 25, MEAN_LOOK
 	learnset 28, DRAINING_KISS ; Fake Tears → Drain Kiss
 	learnset 33, PSYBEAM ; Wake-Up Slap → new move
-	learnset 36, SPLASH ; SIGNAL BEAM
+	learnset 36, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 39, AVALANCHE
 	learnset 44, BODY_SLAM
 	learnset 49, NASTY_PLOT ; Wring Out → egg move
@@ -3057,7 +3057,7 @@ endc
 	learnset 26, LIGHT_SCREEN
 	learnset 29, THUNDERPUNCH
 	learnset 36, SCREECH ; Discharge → Screech
-	learnset 39, SPLASH ; SIGNAL BEAM
+	learnset 39, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 42, CROSS_CHOP ; Screech → new move
 	learnset 49, THUNDERBOLT
 	learnset 55, THUNDER
@@ -3212,7 +3212,7 @@ endc
 	learnset 22, RAIN_DANCE
 	learnset 27, PERISH_SONG
 	learnset 32, ICE_BEAM
-	learnset 35, SPLASH ; SIGNAL BEAM
+	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, FUTURE_SIGHT ; Brine → event move
 	learnset 43, SAFEGUARD
 	learnset 45, DRAGON_DANCE
@@ -3268,7 +3268,7 @@ endc
 	learnset 25, RECOVER ; Aqua Ring → similar move
 	learnset 29, BARRIER ; Acid Armor → similar move
 	learnset 33, HAZE
-	learnset 35, SPLASH ; SIGNAL BEAM
+	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, SING
 	learnset 37, SCALD ; Muddy Water → TM move
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
@@ -3289,7 +3289,7 @@ endc
 	learnset 25, PIN_MISSILE
 	learnset 29, AGILITY
 	learnset 33, THUNDER_WAVE
-	learnset 35, SPLASH ; SIGNAL BEAM
+	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, SING
 	learnset 37, THUNDERBOLT ; Discharge → TM move
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
@@ -3310,7 +3310,7 @@ endc
 	learnset 25, FLAME_CHARGE ; Fire Spin → TM move
 	learnset 29, SCARY_FACE
 	learnset 33, SMOKESCREEN ; Smog → new move
-	learnset 35, SPLASH ; SIGNAL BEAM
+	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, SING
 	learnset 37, FLAMETHROWER ; Lava Plume → new move
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
@@ -3326,7 +3326,7 @@ endc
 	learnset 18, RECOVER
 	learnset 23, GROWTH ; Magnet Rise → new move
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
-	learnset 29, SPLASH ; SIGNAL BEAM
+	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 34, THUNDER_WAVE ; Recycle → TM move
 	learnset 40, BARRIER ; Discharge → event move
 	learnset 45, THUNDERBOLT ; Lock-On → TM move
@@ -4007,7 +4007,7 @@ endc
 	learnset 15, NIGHT_SHADE
 	learnset 19, ASTONISH ; Shadow Sneak → event move
 	learnset 22, FURY_STRIKES ; Fury Swipes → similar move
-	learnset 25, SPLASH ; SIGNAL BEAM
+	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 26, SUCKER_PUNCH
 	learnset 29, MEAN_LOOK ; Spider Web → similar move
 	learnset 33, AGILITY
@@ -4030,7 +4030,7 @@ endc
 	learnset 19, GROWTH ; Shadow Sneak → event move
 	learnset 19, ASTONISH ; Shadow Sneak → event move
 	learnset 23, FURY_STRIKES ; Fury Swipes → similar move
-	learnset 25, SPLASH ; SIGNAL BEAM
+	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 28, SUCKER_PUNCH
 	learnset 32, MEAN_LOOK ; Spider Web → similar move
 	learnset 37, AGILITY
@@ -4078,7 +4078,7 @@ endc
 	learnset 17, CONFUSE_RAY
 	learnset 20, WATER_PULSE ; Bubble Beam → TM move
 	learnset 23, SPARK
-	learnset 25, SPLASH ; SIGNAL BEAM
+	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 28, PSYBEAM ; Signal Beam → egg move
 	learnset 31, REVERSAL ; Flail → similar move
 	learnset 34, THUNDERBOLT ; Discharge → TM move
@@ -4097,7 +4097,7 @@ endc
 	learnset 17, CONFUSE_RAY
 	learnset 20, WATER_PULSE ; Bubble Beam → TM move
 	learnset 23, SPARK
-	learnset 25, SPLASH ; SIGNAL BEAM
+	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 28, PSYBEAM ; Signal Beam → egg move
 	learnset 33, REVERSAL ; Flail → similar move
 	learnset 37, THUNDERBOLT ; Discharge → TM move
@@ -4155,7 +4155,7 @@ endc
 	learnset 29, FRESH_SNACK ; Wish → new move
 	learnset 33, ANCIENTPOWER
 	learnset 37, SAFEGUARD
-	learnset 40, SPLASH ; SIGNAL BEAM
+	learnset 40, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 41, BATON_PASS
 	learnset 45, DOUBLE_EDGE
 	learnset 49, EXTRASENSORY ; Last Resort → egg move
@@ -4176,7 +4176,7 @@ endc
 	learnset 29, FRESH_SNACK ; Wish → new move
 	learnset 33, ANCIENTPOWER
 	learnset 37, SAFEGUARD
-	learnset 40, SPLASH ; SIGNAL BEAM
+	learnset 40, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 41, BATON_PASS
 	learnset 45, DOUBLE_EDGE
 	learnset 49, EXTRASENSORY ; Last Resort → egg move
@@ -4198,7 +4198,7 @@ endc
 	learnset 33, PSYCHIC_M
 	learnset 36, ROOST ; Miracle Eye → egg move
 	learnset 39, HAZE ; Psycho Shift → egg move
-	learnset 41, SPLASH ; SIGNAL BEAM
+	learnset 41, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 44, FUTURE_SIGHT
 	learnset 47, HEX ; Power Swap + Guard Swap → new move
 	learnset 50, SUCKER_PUNCH ; Me First → HGSS tutor move
@@ -4219,7 +4219,7 @@ endc
 	learnset 29, RECOVER ; Wish → similar move
 	learnset 35, PSYCHIC_M
 	learnset 39, ROOST ; Miracle Eye → egg move
-	learnset 41, SPLASH ; SIGNAL BEAM
+	learnset 41, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 43, HAZE ; Psycho Shift → egg move
 	learnset 49, FUTURE_SIGHT
 	learnset 53, HEX ; Power Swap + Guard Swap → new move
@@ -4240,7 +4240,7 @@ endc
 	learnset 29, POWER_GEM
 	learnset 32, THUNDERBOLT ; Discharge → TM move
 	learnset 36, SAFEGUARD ; Cotton Guard → egg move
-	learnset 38, SPLASH ; SIGNAL BEAM
+	learnset 38, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 39, DAZZLINGLEAM ; Signal Beam → new move
 	learnset 43, LIGHT_SCREEN
 	learnset 46, THUNDER
@@ -4262,7 +4262,7 @@ endc
 	learnset 29, CONFUSE_RAY
 	learnset 34, POWER_GEM
 	learnset 38, THUNDERBOLT ; Discharge → TM move
-	learnset 40, SPLASH ; SIGNAL BEAM
+	learnset 40, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 43, SAFEGUARD ; Cotton Guard → egg move
 	learnset 47, DAZZLINGLEAM ; Signal Beam → new move
 	learnset 52, LIGHT_SCREEN
@@ -4283,7 +4283,7 @@ endc
 	learnset 29, CONFUSE_RAY
 	learnset 35, POWER_GEM
 	learnset 40, THUNDERBOLT ; Discharge → TM move
-	learnset 43, SPLASH ; SIGNAL BEAM
+	learnset 43, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 46, SAFEGUARD ; Cotton Guard → egg move
 	learnset 51, DAZZLINGLEAM ; Signal Beam → new move
 	learnset 57, LIGHT_SCREEN
@@ -4512,7 +4512,7 @@ else
 	learnset 35, ANCIENTPOWER
 endc
 	learnset 38, HYPNOSIS
-	learnset 40, SPLASH ; SIGNAL BEAM
+	learnset 40, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 43, WING_ATTACK
 	learnset 46, SCREECH
 	learnset 49, U_TURN
@@ -4580,7 +4580,7 @@ endc
 	learnset 29, REFLECT ; Psych Up → event move
 	learnset 33, HEALINGLIGHT ; Morning Sun → similar move
 	learnset 35, SING
-	learnset 35, SPLASH ; SIGNAL BEAM
+	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, PSYCHIC_M
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
 	learnset 45, POWER_GEM ; Power Swap → SV TM move
@@ -4600,11 +4600,11 @@ endc
 	learnset 29, SCREECH
 	learnset 33, HEALINGLIGHT ; Moonlight → similar move
 	learnset 35, SING
-	learnset 35, SPLASH ; SIGNAL BEAM
+	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, SUCKER_PUNCH ; Mean Look → tutor move
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
 	learnset 45, MEAN_LOOK ; Guard Swap → Mean Look
-	learnset 49, HORN_ATTACK
+	learnset 49, SNARL
 
 	evos_attacks Murkrow
 	evo_data EVOLVE_ITEM, DUSK_STONE, HONCHKROW
@@ -4615,7 +4615,7 @@ endc
 	learnset 15, WING_ATTACK
 	learnset 21, NIGHT_SHADE
 	learnset 25, THIEF ; Assurance → TM move
-	learnset 28, HORN_ATTACK ; SNARL
+	learnset 28, SNARL ; SNARL
 	learnset 31, SWAGGER ; Taunt → TM move
 	learnset 35, FEINT_ATTACK
 	learnset 41, MEAN_LOOK
@@ -4635,7 +4635,7 @@ endc
 	learnset 14, CONFUSION
 	learnset 19, DISABLE
 	learnset 23, HEADBUTT
-	learnset 25, SPLASH ; SIGNAL BEAM
+	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 28, WATER_PULSE
 	learnset 32, ZEN_HEADBUTT
 	learnset 36, NASTY_PLOT
@@ -4656,7 +4656,7 @@ endc
 	learnset 14, CONFUSION
 	learnset 19, DISABLE
 	learnset 23, HEADBUTT
-	learnset 25, SPLASH ; SIGNAL BEAM
+	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 28, WATER_PULSE
 	learnset 32, ZEN_HEADBUTT
 	learnset 36, NASTY_PLOT
@@ -4712,7 +4712,7 @@ endc
 	learnset 23, AGILITY
 	learnset 28, DOUBLE_KICK ; Double Hit → egg move
 	learnset 32, ZEN_HEADBUTT
-	learnset 35, SPLASH ; SIGNAL BEAM
+	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, CRUNCH
 	learnset 40, NASTY_PLOT
 	learnset 41, BATON_PASS
@@ -4901,7 +4901,7 @@ endc
 	learnset 25, PAIN_SPLIT ; Stockpile + Spit Up → HGSS move tutor
 	learnset 29, REVERSAL ; Revenge → Sw/Sh move
 	learnset 33, WATER_PULSE ; Brine → TM move
-	learnset 35, SPLASH ; SIGNAL BEAM
+	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, PIN_MISSILE
 	learnset 41, TAKE_DOWN
 	learnset 45, AQUA_TAIL
@@ -4924,7 +4924,7 @@ endc
 	learnset 25, PAIN_SPLIT ; Stockpile + Spit Up → HGSS move tutor
 	learnset 29, REVERSAL ; Revenge → Sw/Sh move
 	learnset 33, WATER_PULSE ; Brine → TM move
-	learnset 35, SPLASH ; SIGNAL BEAM
+	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, CRUNCH ; Dark Pulse → SV TM move
 	learnset 41, TAKE_DOWN
 	learnset 45, AQUA_TAIL
@@ -5201,7 +5201,7 @@ endc
 	learnset 22, FOCUS_ENERGY
 	learnset 26, WATER_PULSE
 	learnset 30, FLAMETHROWER ; Signal Beam → TM move
-	learnset 32, SPLASH ; SIGNAL BEAM
+	learnset 32, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 34, ICE_BEAM
 	learnset 38, SEED_BOMB ; Bullet Seed → tutor move
 	learnset 42, GUNK_SHOT ; Hydro Pump → new move
@@ -5222,7 +5222,7 @@ endc
 	learnset 26, WRAP ; Wring Out → new move
 	learnset 28, WATER_PULSE
 	learnset 34, FLAMETHROWER ; Signal Beam → TM move
-	learnset 37, SPLASH ; SIGNAL BEAM
+	learnset 37, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 40, ICE_BEAM
 	learnset 46, SEED_BOMB ; Bullet Seed → tutor move
 	learnset 52, GUNK_SHOT ; Hydro Pump → new move
@@ -5252,7 +5252,7 @@ endc
 	learnset 43, SEED_BOMB
 	learnset 45, FLY
 	learnset 49, BELLY_DRUM
-	learnset 51, SPLASH ; SIGNAL BEAM
+	learnset 51, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 53, HURRICANE
 	learnset 57, BLIZZARD
 	learnset 64, NASTY_PLOT
@@ -5270,7 +5270,7 @@ endc
 	learnset 23, AQUA_JET ; Wide Guard → new move
 	learnset 27, TAKE_DOWN
 	learnset 32, AGILITY
-	learnset 34, SPLASH ; SIGNAL BEAM
+	learnset 34, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 36, AIR_SLASH
 	learnset 39, ROOST ; Aqua Ring → similar move
 	learnset 46, MIRROR_COAT ; Bounce → Dream World move
@@ -5303,7 +5303,7 @@ endc
 	learnset 11, BITE ; moved from level 16
 	learnset 15, ROAR
 	learnset 17, FORESIGHT ; Odor Sleuth → similar move
-	learnset 22, HORN_ATTACK ; SNARL
+	learnset 22, SNARL ; SNARL
 	learnset 25, SUPER_FANG ; Beat Up → HGSS tutor move
 	learnset 28, FIRE_SPIN ; Fire Fang → egg move
 	learnset 28, FIRE_PUNCH ; Fire Fang
@@ -5323,7 +5323,7 @@ endc
 	learnset 11, BITE ; moved from level 16
 	learnset 15, ROAR
 	learnset 17, FORESIGHT ; Odor Sleuth → similar move
-	learnset 22, HORN_ATTACK ; SNARL
+	learnset 22, SNARL ; SNARL
 	learnset 26, SUPER_FANG ; Beat Up → HGSS tutor move
 	learnset 29, FIRE_PUNCH ; Fire Fang
 	learnset 30, FIRE_SPIN ; Fire Fang → egg move
@@ -5346,7 +5346,7 @@ endc
 	learnset 21, WATER_PULSE ; Bubble Beam → TM move
 	learnset 26, FOCUS_ENERGY
 	learnset 31, OUTRAGE ; Brine → HGSS tutor move
-	learnset 33, SPLASH ; SIGNAL BEAM
+	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, AQUA_TAIL ; SIGNAL BEAM
 	learnset 38, AGILITY
 	learnset 45, DRAGON_PULSE
@@ -5398,7 +5398,7 @@ endc
 	learnset 18, RECOVER
 	learnset 23, GROWTH ; Magnet Rise → new move
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
-	learnset 29, SPLASH ; SIGNAL BEAM
+	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 34, THUNDER_WAVE ; Recycle → TM move
 	learnset 40, BARRIER ; Discharge → event move
 	learnset 45, THUNDERBOLT ; Lock-On → TM move
@@ -5422,7 +5422,7 @@ endc
 	learnset 23, CONFUSE_RAY
 	learnset 27, CALM_MIND
 	learnset 33, TAKE_DOWN ; Role Play → Take Down
-	learnset 35, SPLASH ; SIGNAL BEAM
+	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 38, ZEN_HEADBUTT
 	learnset 43, THRASH ; Jump Kick → egg move
 	learnset 49, SKILL_SWAP ; Imprison → tutor move
@@ -5808,7 +5808,7 @@ evos_attacks Smeargle
 	learnset 1, HAZE
 	learnset 1, WING_ATTACK
 	learnset 25, SWAGGER
-	learnset 30, HORN_ATTACK ; SNARL
+	learnset 30, SNARL ; SNARL
 	learnset 35, NASTY_PLOT
 	learnset 45, NIGHT_SLASH ; Foul Play → Night Slash
 	learnset 55, PERISH_SONG ; Night Slash → egg move
@@ -5939,7 +5939,7 @@ evos_attacks Smeargle
 	learnset 25, SCREECH ; Metal Sound → Screech
 	learnset 29, THUNDERBOLT ; Electro Ball → TM move
 	learnset 33, FLASH_CANNON
-	learnset 36, SPLASH ; SIGNAL BEAM
+	learnset 36, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 39, EXPLOSION ; Screech → TM move
 	learnset 43, HIDDEN_POWER ; Discharge → TM move
 	learnset 49, AGILITY ; Lock-On → event move
@@ -6075,7 +6075,7 @@ else
 	learnset 35, ANCIENTPOWER
 endc
 	learnset 38, SLASH ; Feint → Slash
-	learnset 40, SPLASH ; SIGNAL BEAM
+	learnset 40, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 43, WING_ATTACK ; Slash → Wing Attack
 	learnset 46, SCREECH
 	learnset 49, U_TURN
@@ -6098,7 +6098,7 @@ endc
 	learnset 29, SWORDS_DANCE
 	learnset 33, HEALINGLIGHT ; Synthesis → similar move
 	learnset 35, SING
-	learnset 35, SPLASH ; SIGNAL BEAM
+	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, SEED_BOMB ; Sunny Day → tutor move
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
 	learnset 45, SUNNY_DAY ; Leaf Blade → Sunny Day
@@ -6119,7 +6119,7 @@ endc
 	learnset 29, BARRIER
 	learnset 33, MIRROR_COAT
 	learnset 35, SING
-	learnset 35, SPLASH ; SIGNAL BEAM
+	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, ICE_BEAM ; Hail → TM move
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
 	learnset 45, BLIZZARD
@@ -6154,7 +6154,7 @@ endc
 	learnset 18, RECOVER
 	learnset 23, GROWTH ; Magnet Rise → new move
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
-	learnset 29, SPLASH ; SIGNAL BEAM
+	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 34, PAIN_SPLIT ; Embargo → HGSS tutor move
 	learnset 40, BARRIER ; Discharge → event move
 	learnset 45, THUNDERBOLT ; Lock-On → TM move
@@ -6178,7 +6178,7 @@ endc
 	learnset 29, HEAL_BELL ; Misty Terrain → HGSS tutor move
 	learnset 33, LIGHT_SCREEN
 	learnset 35, SING
-	learnset 35, SPLASH ; SIGNAL BEAM
+	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, MOONBLAST
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
 	learnset 45, PLAY_ROUGH ; Psych Up → new move
@@ -6385,7 +6385,7 @@ endc
 	learnset 25, PAIN_SPLIT ; Stockpile + Spit Up → HGSS move tutor
 	learnset 29, REVERSAL ; Revenge → Sw/Sh move
 	learnset 33, WATER_PULSE ; Brine → TM move
-	learnset 35, SPLASH ; SIGNAL BEAM
+	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, CRUNCH ; Dark Pulse → SV TM move
 	learnset 41, TAKE_DOWN
 	learnset 45, AQUA_TAIL
@@ -6652,7 +6652,7 @@ endc
 	learnset 1, SCRATCH
 	learnset 1, FEINT_ATTACK
 	learnset 4, LEER
-	learnset 9, HORN_ATTACK ; Taunt → Snarl
+	learnset 9, SNARL ; Taunt → Snarl
 	learnset 12, QUICK_ATTACK
 	learnset 17, AERIAL_ACE ; Razor Wind → Aerial Ace
 	learnset 20, PURSUIT
@@ -6813,7 +6813,7 @@ endc
 	learnset 30, X_SCISSOR
 	learnset 35, CRUNCH
 	learnset 40, DIG
-	learnset 45, SPLASH
+	learnset 45, SIGNAL_BEAM
 
 	evos_attacks Charjabug
 	evo_data EVOLVE_ITEM, THUNDERSTONE, VIKAVOLT
@@ -6828,7 +6828,7 @@ endc
 	learnset 30, X_SCISSOR
 	learnset 35, CRUNCH
 	learnset 40, DIG
-	learnset 45, SPLASH
+	learnset 45, SIGNAL_BEAM
 	learnset 50, THUNDER
 	learnset 60, BUG_BUZZ
 
@@ -6847,7 +6847,7 @@ endc
 	learnset 29, GLARE
 	learnset 36, BUG_BUZZ
 	learnset 43, HYPER_FANG
-	learnset 45, SPLASH
+	learnset 45, SIGNAL_BEAM
 	learnset 50, FLY
 	learnset 57, AGILITY
 	learnset 64, ZAP_CANNON
@@ -7131,7 +7131,7 @@ endc
 	evos_attacks Snom
 	evo_data EVOLVE_HAPPINESS, TR_EVENITE, FROSMOTH
 	learnset 1, ICY_WIND
-	learnset 1, SPLASH
+	learnset 1, SIGNAL_BEAM
 	learnset 4, STUN_SPORE
 	learnset 8, BUG_BITE
 	learnset 12, SMOKESCREEN
@@ -7152,7 +7152,7 @@ endc
 	learnset 1, ATTRACT
 	learnset 1, BATON_PASS
 	learnset 1, ICY_WIND
-	learnset 1, SPLASH
+	learnset 1, SIGNAL_BEAM
 	learnset 4, STUN_SPORE
 	learnset 8, BUG_BITE
 	learnset 12, SMOKESCREEN
@@ -7289,7 +7289,7 @@ endc
 	learnset 1, CHARM
 	learnset 1, DISABLE
 	learnset 1, EMBER
-	learnset 1, HORN_ATTACK
+	learnset 1, SNARL
 	learnset 1, SWAGGER
 	learnset 1, TACKLE
 	learnset 1, TOXIC

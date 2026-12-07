@@ -332,7 +332,7 @@ endc
 	db NO_MOVE      ; BRIONNE
 	db HYDRO_PUMP  ; PRIMARINA
 	db NO_MOVE      ; CUTIEFLY
-	db SPLASH      ; RIBOMBEE
+	db SIGNAL_BEAM      ; RIBOMBEE
 	db NO_MOVE      ; FALINKS
 	db NO_MOVE      ; MAREANIE
 	db TOXIC        ; TOXAPEX
