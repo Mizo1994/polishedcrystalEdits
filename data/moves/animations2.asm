@@ -142,15 +142,13 @@ BattleAnim2_WorkUp:
 	anim_ret
 
 BattleAnim2_CeaselessEdge:
-	; Crabhammer-style hits overlapped with Night Slash colours and the first
-	; half of Cross Chop, then Spikes scatter.
+	; Crabhammer-style hits overlapped with Night Slash colours and a quick
+	; Cut, then Spikes scatter.
 	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_CUT
 	anim_bgp $1b
 	anim_obp0 $c0
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $2, $0
 	anim_sound 63, 1, SFX_CUT
-	anim_obj ANIM_OBJ_CROSS_CHOP1, -13, 0,   5, 0, $0
-	anim_obj ANIM_OBJ_CROSS_CHOP2,  15, 0,   9, 0, $0
 	anim_obj ANIM_OBJ_CUT_HORIZONTAL, 112, 48, $0
 	anim_wait 24
 	anim_sound 63, 1, SFX_MEGA_PUNCH
@@ -161,6 +159,8 @@ BattleAnim2_CeaselessEdge:
 	anim_sound 63, 1, SFX_MEGA_PUNCH
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, -15, 0,   7, 0, $0
 	anim_wait 12
+	anim_sound 63, 1, SFX_CUT
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, -13, 0,   5, 0, $0
 	anim_sound 63, 1, SFX_MEGA_PUNCH
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, -15, 0,   7, 0, $0
 	anim_wait 16
