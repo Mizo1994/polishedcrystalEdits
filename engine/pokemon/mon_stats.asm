@@ -986,6 +986,13 @@ ListMoves:
 	push bc
 	ld [wNamedObjectIndex], a
 	call GetMoveName
+	ld a, [wListMovesSpecies]
+	ld c, a
+	ld a, [wListMovesForm]
+	ld b, a
+	ld de, wStringBuffer1
+	farcall AdjustMoveNameForSpecies
+	ld de, wStringBuffer1
 	rst PlaceString
 	pop bc
 	ld a, b

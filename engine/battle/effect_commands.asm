@@ -6767,6 +6767,40 @@ CheckBattleAnimSubstitution:
 	dp MILTANK
 	db 0
 
+AdjustMoveNameForSpecies::
+; Elemental fang users see Fire/Ice/Thunder Punch as Fire/Ice/Thunder Fang.
+; This only changes the displayed name; the move itself is unchanged.
+; input: [wNamedObjectIndex] = move, c = species, b = form,
+;        de = buffer holding the move name
+; output: name at de replaced if applicable
+	ld a, [wNamedObjectIndex]
+	ld hl, .FireFang
+	cp FIRE_PUNCH
+	jr z, .check
+	ld hl, .IceFang
+	cp ICE_PUNCH
+	jr z, .check
+	ld hl, .ThunderFang
+	cp THUNDERPUNCH
+	ret nz
+.check
+	push hl
+	ld hl, ElemFangUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop hl
+	ret nc
+.copy
+	ld a, [hli]
+	ld [de], a
+	inc de
+	cp '@'
+	jr nz, .copy
+	ret
+
+.FireFang:    db "Fire Fang@"
+.IceFang:     db "Ice Fang@"
+.ThunderFang: db "Thunder Fang@"
+
 _CheckBattleEffects:
 ; Checks the options. Returns carry if battle animations are disabled.
 	push hl

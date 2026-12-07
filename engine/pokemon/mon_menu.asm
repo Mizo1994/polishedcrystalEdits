@@ -1445,6 +1445,10 @@ MoveScreen_ListMoves:
 	rst CopyBytes
 	ld a, SCREEN_WIDTH * 2 ; move list spacing
 	ld [wListMovesLineSpacing], a
+	ld a, [wTempMonSpecies]
+	ld [wListMovesSpecies], a
+	ld a, [wTempMonForm]
+	ld [wListMovesForm], a
 	hlcoord 2, 3
 	farcall ListMoves
 

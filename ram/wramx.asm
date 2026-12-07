@@ -624,6 +624,9 @@ wMonSubmenuItems:: ds NUM_MONMENU_ITEMS + 1
 NEXTU
 ; move list formatting
 wListMovesLineSpacing:: db
+; species/form used to show form-specific move names (0 = none)
+wListMovesSpecies:: db
+wListMovesForm:: db
 
 NEXTU
 ; field move data

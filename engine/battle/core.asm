@@ -5079,6 +5079,10 @@ MoveSelectionScreen:
 .got_start_coord
 	ld a, SCREEN_WIDTH
 	ld [wListMovesLineSpacing], a
+	ld a, [wBattleMonSpecies]
+	ld [wListMovesSpecies], a
+	ld a, [wBattleMonForm]
+	ld [wListMovesForm], a
 	farcall ListMoves
 
 	ld a, [wMoveSelectionMenuType]

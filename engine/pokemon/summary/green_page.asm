@@ -115,6 +115,10 @@ INCLUDE "gfx/stats/green_page.pal"
 	hlbgcoord 0, 0, wSummaryScreenWindowBuffer
 	ld a, TILEMAP_WIDTH * 2
 	ld [wListMovesLineSpacing], a
+	ld a, [wTempMonSpecies]
+	ld [wListMovesSpecies], a
+	ld a, [wTempMonForm]
+	ld [wListMovesForm], a
 	farcall ListMoves
 	hlbgcoord 4, 1, wSummaryScreenWindowBuffer
 	ld a, TILEMAP_WIDTH * 2

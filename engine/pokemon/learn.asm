@@ -8,6 +8,12 @@ LearnMove:
 	ld bc, MON_NAME_LENGTH
 	rst CopyBytes
 
+	; The new move's name is in wStringBuffer2.
+	ld a, [wPutativeTMHMMove]
+	ld [wNamedObjectIndex], a
+	ld de, wStringBuffer2
+	call LearnMove_AdjustMoveName
+
 .loop
 	ld hl, wForgettingMove
 	res FORGETTING_MOVE_F, [hl]
@@ -64,6 +70,8 @@ LearnMove:
 
 .not_encored
 	call GetMoveName
+	ld de, wStringBuffer1
+	call LearnMove_AdjustMoveName
 	ld hl, Text_1_2_and_Poof ; 1, 2 and…
 	call PrintText
 
@@ -208,6 +216,26 @@ ForgetMove:
 .cancel
 	pop hl
 	scf
+	ret
+
+LearnMove_AdjustMoveName:
+; Show elemental fang names for the party mon [wCurPartyMon] (see ElemFangUsers).
+; input: [wNamedObjectIndex] = move, de = buffer holding the move name
+	push hl
+	push de
+	push bc
+	ld a, MON_SPECIES
+	call GetPartyParamLocationAndValue
+	ld c, a
+	ld de, MON_FORM - MON_SPECIES
+	add hl, de
+	ld b, [hl]
+	pop hl ; original bc, keep until the end
+	pop de
+	push hl
+	farcall AdjustMoveNameForSpecies
+	pop bc
+	pop hl
 	ret
 
 Text_LearnedMove:
