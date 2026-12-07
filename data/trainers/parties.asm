@@ -1825,7 +1825,7 @@ Rival2Group:
 	tr_mon 14, MISDREAVUS, FEMALE
 		tr_extra LEVITATE
 		tr_evs 72 SAt
-		tr_moves ASTONISH, CONFUSE_RAY, MEAN_LOOK, PSYBEAM
+		tr_moves ASTONISH, CONFUSE_RAY, MEAN_LOOK, CONFUSION
 	tr_mon 16, ZUBAT, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 72 Atk
@@ -1833,7 +1833,7 @@ Rival2Group:
 	tr_mon 15, PINSIR, MALE
 		tr_extra HYPER_CUTTER
 		tr_evs 72 Atk
-		tr_moves SCRATCH, FOCUS_ENERGY, BITE, DEFENSE_CURL
+		tr_moves FURY_STRIKES, FOCUS_ENERGY, WRAP, SEISMIC_TOSS
 	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 72 Atk
@@ -1844,7 +1844,7 @@ Rival2Group:
 	tr_mon 14, MISDREAVUS, FEMALE
 		tr_extra LEVITATE
 		tr_evs 72 SAt
-		tr_moves ASTONISH, CONFUSE_RAY, MEAN_LOOK, PSYBEAM
+		tr_moves ASTONISH, CONFUSE_RAY, MEAN_LOOK, CONFUSION
 	tr_mon 16, ZUBAT, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 72 Atk
@@ -1852,7 +1852,7 @@ Rival2Group:
 	tr_mon 15, PINSIR, MALE
 		tr_extra HYPER_CUTTER
 		tr_evs 72 Atk
-		tr_moves SCRATCH, FOCUS_ENERGY, BITE, DEFENSE_CURL
+		tr_moves FURY_STRIKES, FOCUS_ENERGY, WRAP, SEISMIC_TOSS
 	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt
@@ -1863,7 +1863,7 @@ Rival2Group:
 	tr_mon 14, MISDREAVUS, FEMALE
 		tr_extra LEVITATE
 		tr_evs 72 SAt
-		tr_moves ASTONISH, CONFUSE_RAY, MEAN_LOOK, PSYBEAM
+		tr_moves ASTONISH, CONFUSE_RAY, MEAN_LOOK, CONFUSION
 	tr_mon 16, ZUBAT, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 72 Atk
@@ -1871,7 +1871,7 @@ Rival2Group:
 	tr_mon 15, PINSIR, MALE
 		tr_extra HYPER_CUTTER
 		tr_evs 72 Atk
-		tr_moves SCRATCH, FOCUS_ENERGY, BITE, DEFENSE_CURL
+		tr_moves FURY_STRIKES, FOCUS_ENERGY, WRAP, SEISMIC_TOSS
 	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 72 Spe
@@ -1882,7 +1882,7 @@ Rival2Group:
 	tr_mon 20, MISDREAVUS, FEMALE
 		tr_extra LEVITATE
 		tr_evs 104 SAt
-		tr_moves ASTONISH, CONFUSE_RAY, MEAN_LOOK, PSYBEAM
+		tr_moves ASTONISH, CONFUSE_RAY, MEAN_LOOK, CONFUSION
 	tr_mon 18, ZUBAT, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 104 Atk
@@ -1890,7 +1890,7 @@ Rival2Group:
 	tr_mon 19, PINSIR, MALE
 		tr_extra HYPER_CUTTER
 		tr_evs 104 Atk
-		tr_moves SCRATCH, FOCUS_ENERGY, BITE, DEFENSE_CURL
+		tr_moves FURY_STRIKES, FOCUS_ENERGY, WRAP, SEISMIC_TOSS
 	tr_mon 20, ELEKID, MALE
 		tr_extra STATIC
 		tr_evs 104 Atk
@@ -1905,7 +1905,7 @@ Rival2Group:
 	tr_mon 20, MISDREAVUS, FEMALE
 		tr_extra LEVITATE
 		tr_evs 104 SAt
-		tr_moves ASTONISH, CONFUSE_RAY, MEAN_LOOK, PSYBEAM
+		tr_moves ASTONISH, CONFUSE_RAY, MEAN_LOOK, CONFUSION
 	tr_mon 18, ZUBAT, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 104 Atk
@@ -1913,7 +1913,7 @@ Rival2Group:
 	tr_mon 19, PINSIR, MALE
 		tr_extra HYPER_CUTTER
 		tr_evs 104 Atk
-		tr_moves SCRATCH, FOCUS_ENERGY, BITE, DEFENSE_CURL
+		tr_moves FURY_STRIKES, FOCUS_ENERGY, WRAP, SEISMIC_TOSS
 	tr_mon 20, ELEKID, MALE
 		tr_extra STATIC
 		tr_evs 104 Atk
@@ -1928,7 +1928,7 @@ Rival2Group:
 	tr_mon 20, MISDREAVUS, FEMALE
 		tr_extra LEVITATE
 		tr_evs 104 SAt
-		tr_moves ASTONISH, CONFUSE_RAY, MEAN_LOOK, PSYBEAM
+		tr_moves ASTONISH, CONFUSE_RAY, MEAN_LOOK, CONFUSION
 	tr_mon 18, ZUBAT, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 104 Atk
@@ -1936,7 +1936,7 @@ Rival2Group:
 	tr_mon 19, PINSIR, MALE
 		tr_extra HYPER_CUTTER
 		tr_evs 104 Atk
-		tr_moves SCRATCH, FOCUS_ENERGY, BITE, DEFENSE_CURL
+		tr_moves FURY_STRIKES, FOCUS_ENERGY, WRAP, SEISMIC_TOSS
 	tr_mon 20, ELEKID, MALE
 		tr_extra STATIC
 		tr_evs 104 Atk
@@ -1959,7 +1959,7 @@ Rival2Group:
 	tr_mon 39, SNEASEL, MALE | HISUIAN_FORM
 		tr_extra INNER_FOCUS
 		tr_evs 116 Atk, 116 Spe
-		tr_moves POISON_JAB, BRICK_BREAK, ICE_PUNCH, SWORDS_DANCE
+		tr_moves POISON_JAB, DRAIN_PUNCH, ICE_PUNCH, SWORDS_DANCE
 	tr_mon 41, ELECTABUZZ, MALE
 		tr_extra STATIC
 		tr_evs 116 Atk, 116 Spe
@@ -1982,7 +1982,7 @@ Rival2Group:
 	tr_mon 39, SNEASEL, MALE | HISUIAN_FORM
 		tr_extra INNER_FOCUS
 		tr_evs 116 Atk, 116 Spe
-		tr_moves POISON_JAB, BRICK_BREAK, ICE_PUNCH, SWORDS_DANCE
+		tr_moves POISON_JAB, DRAIN_PUNCH, ICE_PUNCH, SWORDS_DANCE
 	tr_mon 41, ELECTABUZZ, MALE
 		tr_extra STATIC
 		tr_evs 116 Atk, 116 Spe
@@ -2005,7 +2005,7 @@ Rival2Group:
 	tr_mon 39, SNEASEL, MALE | HISUIAN_FORM
 		tr_extra INNER_FOCUS
 		tr_evs 116 Atk, 116 Spe
-		tr_moves POISON_JAB, BRICK_BREAK, ICE_PUNCH, SWORDS_DANCE
+		tr_moves POISON_JAB, DRAIN_PUNCH, ICE_PUNCH, SWORDS_DANCE
 	tr_mon 41, ELECTABUZZ, MALE
 		tr_extra STATIC
 		tr_evs 116 Atk, 116 Spe
@@ -2036,7 +2036,7 @@ Rival2Group:
 	tr_mon 46, PINSIR @ SHARP_BEAK, MALE
 		tr_extra HYPER_CUTTER
 		tr_evs 144 Atk, 144 Spe
-		tr_moves X_SCISSOR, BRICK_BREAK, ROCK_SLIDE, SWORDS_DANCE
+		tr_moves X_SCISSOR, ROCK_SLIDE, EARTHQUAKE, SWORDS_DANCE
 	tr_mon 49, MEGANIUM @ SITRUS_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 144 HP, 144 SAt
@@ -2063,7 +2063,7 @@ Rival2Group:
 	tr_mon 46, PINSIR @ SHARP_BEAK, MALE
 		tr_extra HYPER_CUTTER
 		tr_evs 144 Atk, 144 Spe
-		tr_moves X_SCISSOR, BRICK_BREAK, ROCK_SLIDE, SWORDS_DANCE
+		tr_moves X_SCISSOR, ROCK_SLIDE, EARTHQUAKE, SWORDS_DANCE
 	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 144 SAt, 144 Spe
@@ -2090,7 +2090,7 @@ Rival2Group:
 	tr_mon 46, PINSIR @ SHARP_BEAK, MALE
 		tr_extra HYPER_CUTTER
 		tr_evs 144 Atk, 144 Spe
-		tr_moves X_SCISSOR, BRICK_BREAK, ROCK_SLIDE, SWORDS_DANCE
+		tr_moves X_SCISSOR, ROCK_SLIDE, EARTHQUAKE, SWORDS_DANCE
 	tr_mon 49, FERALIGATR @ SITRUS_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 144 Atk, 144 Spe
@@ -2101,7 +2101,7 @@ Rival2Group:
 	tr_mon 14, EEVEE, MALE
 		tr_extra RUN_AWAY
 		tr_evs 72 Atk
-		tr_moves TACKLE, SCREECH, QUICK_ATTACK, BITE
+		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
 	tr_mon 16, ZUBAT, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 72 Atk
@@ -2109,7 +2109,7 @@ Rival2Group:
 	tr_mon 15, HERACROSS, MALE
 		tr_extra GUTS
 		tr_evs 72 Atk
-		tr_moves TACKLE, LEER, ENDURE, SNARL
+		tr_moves TACKLE, LEER, ENDURE, HEADBUTT
 	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 72 Atk
@@ -2120,7 +2120,7 @@ Rival2Group:
 	tr_mon 14, EEVEE, MALE
 		tr_extra RUN_AWAY
 		tr_evs 72 Atk
-		tr_moves TACKLE, SCREECH, QUICK_ATTACK, BITE
+		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
 	tr_mon 16, ZUBAT, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 72 Atk
@@ -2128,7 +2128,7 @@ Rival2Group:
 	tr_mon 15, HERACROSS, MALE
 		tr_extra GUTS
 		tr_evs 72 Atk
-		tr_moves TACKLE, LEER, ENDURE, SNARL
+		tr_moves TACKLE, LEER, ENDURE, HEADBUTT
 	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt
@@ -2139,7 +2139,7 @@ Rival2Group:
 	tr_mon 14, EEVEE, MALE
 		tr_extra RUN_AWAY
 		tr_evs 72 Atk
-		tr_moves TACKLE, SCREECH, QUICK_ATTACK, BITE
+		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
 	tr_mon 16, ZUBAT, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 72 Atk
@@ -2147,7 +2147,7 @@ Rival2Group:
 	tr_mon 15, HERACROSS, MALE
 		tr_extra GUTS
 		tr_evs 72 Atk
-		tr_moves TACKLE, LEER, ENDURE, SNARL
+		tr_moves TACKLE, LEER, ENDURE, HEADBUTT
 	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 72 Spe
@@ -2166,11 +2166,11 @@ Rival2Group:
 	tr_mon 19, HERACROSS, MALE
 		tr_extra GUTS
 		tr_evs 104 Atk
-		tr_moves TACKLE, LEER, ENDURE, SNARL
+		tr_moves TACKLE, LEER, ENDURE, HEADBUTT
 	tr_mon 20, PORYGON
 		tr_extra TRACE
 		tr_evs 104 SAt
-		tr_moves TACKLE, CONVERSION, PSYBEAM, TRI_ATTACK
+		tr_moves TACKLE, CONVERSION, PSYBEAM, AGILITY
 	tr_mon 22, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 72 Atk, 32 SAt
@@ -2189,11 +2189,11 @@ Rival2Group:
 	tr_mon 19, HERACROSS, MALE
 		tr_extra GUTS
 		tr_evs 104 Atk
-		tr_moves TACKLE, LEER, ENDURE, SNARL
+		tr_moves TACKLE, LEER, ENDURE, HEADBUTT
 	tr_mon 20, PORYGON
 		tr_extra TRACE
 		tr_evs 104 SAt
-		tr_moves TACKLE, CONVERSION, PSYBEAM, TRI_ATTACK
+		tr_moves TACKLE, CONVERSION, PSYBEAM, AGILITY
 	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt, 32 Spe
@@ -2212,11 +2212,11 @@ Rival2Group:
 	tr_mon 19, HERACROSS, MALE
 		tr_extra GUTS
 		tr_evs 104 Atk
-		tr_moves TACKLE, LEER, ENDURE, SNARL
+		tr_moves TACKLE, LEER, ENDURE, HEADBUTT
 	tr_mon 20, PORYGON
 		tr_extra TRACE
 		tr_evs 104 SAt
-		tr_moves TACKLE, CONVERSION, PSYBEAM, TRI_ATTACK
+		tr_moves TACKLE, CONVERSION, PSYBEAM, AGILITY
 	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 32 Atk, 72 Spe
@@ -2239,7 +2239,7 @@ Rival2Group:
 	tr_mon 41, PORYGON2
 		tr_extra TRACE
 		tr_evs 116 HP, 116 SAt
-		tr_moves TRI_ATTACK, THUNDERBOLT, ICE_BEAM, RECOVER
+		tr_moves THUNDERBOLT, ICE_BEAM, RECOVER, SHADOW_BALL
 	tr_mon 43, MEGANIUM @ SITRUS_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 72 Atk, 160 SAt ; Still has some Atk EVs for continuity
@@ -2262,7 +2262,7 @@ Rival2Group:
 	tr_mon 41, PORYGON2
 		tr_extra TRACE
 		tr_evs 116 HP, 116 SAt
-		tr_moves TRI_ATTACK, THUNDERBOLT, ICE_BEAM, RECOVER
+		tr_moves THUNDERBOLT, ICE_BEAM, RECOVER, SHADOW_BALL
 	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 88 Atk, 72 SAt, 72 Spe
@@ -2285,7 +2285,7 @@ Rival2Group:
 	tr_mon 41, PORYGON2
 		tr_extra TRACE
 		tr_evs 116 HP, 116 SAt
-		tr_moves TRI_ATTACK, THUNDERBOLT, ICE_BEAM, RECOVER
+		tr_moves THUNDERBOLT, ICE_BEAM, RECOVER, SHADOW_BALL
 	tr_mon 43, FERALIGATR @ SITRUS_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 160 Atk, 72 Spe
@@ -2308,7 +2308,7 @@ Rival2Group:
 	tr_mon 46, PORYGON2 @ UPGRADE
 		tr_extra TRACE
 		tr_evs 144 HP, 144 SAt
-		tr_moves TRI_ATTACK, THUNDERBOLT, ICE_BEAM, RECOVER
+		tr_moves THUNDERBOLT, ICE_BEAM, RECOVER, SHADOW_BALL
 	tr_mon 46, PILOSWINE @ NEVERMELTICE, MALE
 		tr_extra SNOW_CLOAK
 		tr_evs 144 Atk, 144 Spe
@@ -2335,7 +2335,7 @@ Rival2Group:
 	tr_mon 46, PORYGON2 @ UPGRADE
 		tr_extra TRACE
 		tr_evs 144 HP, 144 SAt
-		tr_moves TRI_ATTACK, THUNDERBOLT, ICE_BEAM, RECOVER
+		tr_moves THUNDERBOLT, ICE_BEAM, RECOVER, SHADOW_BALL
 	tr_mon 46, PILOSWINE @ NEVERMELTICE, MALE
 		tr_extra SNOW_CLOAK
 		tr_evs 144 Atk, 144 Spe
@@ -2362,7 +2362,7 @@ Rival2Group:
 	tr_mon 46, PORYGON2 @ UPGRADE
 		tr_extra TRACE
 		tr_evs 144 HP, 144 SAt
-		tr_moves TRI_ATTACK, THUNDERBOLT, ICE_BEAM, RECOVER
+		tr_moves THUNDERBOLT, ICE_BEAM, RECOVER, SHADOW_BALL
 	tr_mon 46, PILOSWINE @ NEVERMELTICE, MALE
 		tr_extra SNOW_CLOAK
 		tr_evs 144 Atk, 144 Spe
@@ -2377,11 +2377,11 @@ Rival2Group:
 	tr_mon 14, EEVEE, MALE
 		tr_extra RUN_AWAY
 		tr_evs 72 Atk
-		tr_moves TACKLE, SCREECH, QUICK_ATTACK, BITE
+		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
 	tr_mon 16, MURKROW, MALE
 		tr_extra SUPER_LUCK
 		tr_evs 72 Atk
-		tr_moves PECK, ASTONISH, PURSUIT, FEINT_ATTACK
+		tr_moves PECK, ASTONISH, PURSUIT, HAZE
 	tr_mon 15, WOOPER, MALE | PALDEAN_FORM
 		tr_extra POISON_POINT
 		tr_evs 72 SAt
@@ -2396,11 +2396,11 @@ Rival2Group:
 	tr_mon 14, EEVEE, MALE
 		tr_extra RUN_AWAY
 		tr_evs 72 Atk
-		tr_moves TACKLE, SCREECH, QUICK_ATTACK, BITE
+		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
 	tr_mon 16, MURKROW, MALE
 		tr_extra SUPER_LUCK
 		tr_evs 72 Atk
-		tr_moves PECK, ASTONISH, PURSUIT, FEINT_ATTACK
+		tr_moves PECK, ASTONISH, PURSUIT, HAZE
 	tr_mon 15, WOOPER, MALE | PALDEAN_FORM
 		tr_extra POISON_POINT
 		tr_evs 72 SAt
@@ -2415,11 +2415,11 @@ Rival2Group:
 	tr_mon 14, EEVEE, MALE
 		tr_extra RUN_AWAY
 		tr_evs 72 Atk
-		tr_moves TACKLE, SCREECH, QUICK_ATTACK, BITE
+		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
 	tr_mon 16, MURKROW, MALE
 		tr_extra SUPER_LUCK
 		tr_evs 72 Atk
-		tr_moves PECK, ASTONISH, PURSUIT, FEINT_ATTACK
+		tr_moves PECK, ASTONISH, PURSUIT, HAZE
 	tr_mon 15, WOOPER, MALE | PALDEAN_FORM
 		tr_extra POISON_POINT
 		tr_evs 72 SAt
@@ -2434,11 +2434,11 @@ Rival2Group:
 	tr_mon 20, EEVEE, MALE
 		tr_extra RUN_AWAY
 		tr_evs 104 Atk
-		tr_moves TACKLE, SCREECH, QUICK_ATTACK, BITE
+		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
 	tr_mon 18, MURKROW, MALE
 		tr_extra SUPER_LUCK
 		tr_evs 104 Atk
-		tr_moves PECK, ASTONISH, PURSUIT, FEINT_ATTACK
+		tr_moves PECK, ASTONISH, PURSUIT, HAZE
 	tr_mon 19, CLODSIRE, MALE
 		tr_extra POISON_POINT
 		tr_evs 104 SAt
@@ -2446,7 +2446,7 @@ Rival2Group:
 	tr_mon 20, KADABRA, MALE
 		tr_extra SYNCHRONIZE
 		tr_evs 104 SAt
-		tr_moves CONFUSION, DISABLE, PSYBEAM, RECOVER
+		tr_moves CONFUSION, DISABLE, REFLECT, THIEF
 	tr_mon 22, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 72 Atk, 32 SAt
@@ -2457,11 +2457,11 @@ Rival2Group:
 	tr_mon 20, EEVEE, MALE
 		tr_extra RUN_AWAY
 		tr_evs 104 Atk
-		tr_moves TACKLE, SCREECH, QUICK_ATTACK, BITE
+		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
 	tr_mon 18, MURKROW, MALE
 		tr_extra SUPER_LUCK
 		tr_evs 104 Atk
-		tr_moves PECK, ASTONISH, PURSUIT, FEINT_ATTACK
+		tr_moves PECK, ASTONISH, PURSUIT, HAZE
 	tr_mon 19, CLODSIRE, MALE
 		tr_extra POISON_POINT
 		tr_evs 104 SAt
@@ -2469,7 +2469,7 @@ Rival2Group:
 	tr_mon 20, KADABRA, MALE
 		tr_extra SYNCHRONIZE
 		tr_evs 104 SAt
-		tr_moves CONFUSION, DISABLE, PSYBEAM, RECOVER
+		tr_moves CONFUSION, DISABLE, REFLECT, THIEF
 	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt, 32 Spe
@@ -2480,11 +2480,11 @@ Rival2Group:
 	tr_mon 20, EEVEE, MALE
 		tr_extra RUN_AWAY
 		tr_evs 104 Atk
-		tr_moves TACKLE, SCREECH, QUICK_ATTACK, BITE
+		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
 	tr_mon 18, MURKROW, MALE
 		tr_extra SUPER_LUCK
 		tr_evs 104 Atk
-		tr_moves PECK, ASTONISH, PURSUIT, FEINT_ATTACK
+		tr_moves PECK, ASTONISH, PURSUIT, HAZE
 	tr_mon 19, CLODSIRE, MALE
 		tr_extra POISON_POINT
 		tr_evs 104 SAt
@@ -2492,7 +2492,7 @@ Rival2Group:
 	tr_mon 20, KADABRA, MALE
 		tr_extra SYNCHRONIZE
 		tr_evs 104 SAt
-		tr_moves CONFUSION, DISABLE, PSYBEAM, RECOVER
+		tr_moves CONFUSION, DISABLE, REFLECT, THIEF
 	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 32 Atk, 72 Spe
@@ -2515,7 +2515,7 @@ Rival2Group:
 	tr_mon 41, GROWLITHE, MALE | HISUIAN_FORM
 		tr_extra INTIMIDATE
 		tr_evs 116 Atk, 116 Spe
-		tr_moves EMBER, BITE, ROCK_SLIDE, TAKE_DOWN
+		tr_moves FLAMETHROWER, BITE, ROCK_SLIDE, BODY_SLAM
 	tr_mon 41, KADABRA, MALE
 		tr_extra SYNCHRONIZE
 		tr_evs 116 SAt, 116 Spe
@@ -2542,7 +2542,7 @@ Rival2Group:
 	tr_mon 41, APPLIN, MALE
 		tr_extra RIPEN
 		tr_evs 116 HP, 116 SAt
-		tr_moves ENERGY_BALL, DRAGONBREATH, GROWTH, TOXIC
+		tr_moves ENERGY_BALL, DRAGONBREATH, GROWTH, SUNNY_DAY
 	tr_mon 41, KADABRA, MALE
 		tr_extra SYNCHRONIZE
 		tr_evs 116 SAt, 116 Spe
@@ -2569,7 +2569,7 @@ Rival2Group:
 	tr_mon 41, GRUBBIN, MALE
 		tr_extra SWARM
 		tr_evs 116 Atk, 116 Spe
-		tr_moves X_SCISSOR, CRUNCH, MUD_SLAP, LEER
+		tr_moves X_SCISSOR, CRUNCH, MUD_SLAP, SPARK
 	tr_mon 41, KADABRA, MALE
 		tr_extra SYNCHRONIZE
 		tr_evs 116 SAt, 116 Spe
@@ -2596,7 +2596,7 @@ Rival2Group:
 	tr_mon 46, ARCANINE @ CHARCOAL, MALE | HISUIAN_FORM
 		tr_extra INTIMIDATE
 		tr_evs 144 Atk, 144 Spe
-		tr_moves FLARE_BLITZ, ROCK_SLIDE, EXTREMESPEED, CRUNCH
+		tr_moves FLAMETHROWER, ROCK_SLIDE, EXTREMESPEED, CRUNCH
 	tr_mon 46, KADABRA @ TWISTEDSPOON, MALE
 		tr_extra SYNCHRONIZE
 		tr_evs 144 SAt, 144 Spe
@@ -2623,7 +2623,7 @@ Rival2Group:
 	tr_mon 46, FLAPPLE @ SITRUS_BERRY, MALE
 		tr_extra RIPEN
 		tr_evs 144 HP, 144 Atk
-		tr_moves SEED_BOMB, DRAGON_PULSE, AERIAL_ACE, ACID
+		tr_moves SEED_BOMB, DRAGON_PULSE, ACROBATICS, ACID
 	tr_mon 46, KADABRA @ TWISTEDSPOON, MALE
 		tr_extra SYNCHRONIZE
 		tr_evs 144 SAt, 144 Spe
@@ -2803,7 +2803,7 @@ Rival2Group:
 	tr_mon 41, TAUROS, MALE
 		tr_extra INTIMIDATE
 		tr_evs 116 Atk, 116 Spe
-		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, SWORDS_DANCE
+		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, ROCK_SLIDE
 	tr_mon 43, MEGANIUM @ SITRUS_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 72 Atk, 160 SAt ; Still has some Atk EVs for continuity
@@ -2826,7 +2826,7 @@ Rival2Group:
 	tr_mon 41, TAUROS, MALE
 		tr_extra INTIMIDATE
 		tr_evs 116 Atk, 116 Spe
-		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, SWORDS_DANCE
+		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, ROCK_SLIDE
 	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 88 Atk, 72 SAt, 72 Spe
@@ -2849,7 +2849,7 @@ Rival2Group:
 	tr_mon 41, TAUROS, MALE
 		tr_extra INTIMIDATE
 		tr_evs 116 Atk, 116 Spe
-		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, SWORDS_DANCE
+		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, ROCK_SLIDE
 	tr_mon 43, FERALIGATR @ SITRUS_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 160 Atk, 72 Spe
@@ -2872,7 +2872,7 @@ Rival2Group:
 	tr_mon 46, TAUROS @ SILK_SCARF, MALE
 		tr_extra INTIMIDATE
 		tr_evs 144 Atk, 144 Spe
-		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, SWORDS_DANCE
+		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, ROCK_SLIDE
 	tr_mon 46, MAREANIE @ BLACK_SLUDGE, MALE
 		tr_extra MERCILESS
 		tr_evs 144 HP, 144 SAt
@@ -2899,7 +2899,7 @@ Rival2Group:
 	tr_mon 46, TAUROS @ SILK_SCARF, MALE
 		tr_extra INTIMIDATE
 		tr_evs 144 Atk, 144 Spe
-		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, SWORDS_DANCE
+		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, ROCK_SLIDE
 	tr_mon 46, GLOOM @ SITRUS_BERRY, MALE
 		tr_extra CHLOROPHYLL
 		tr_evs 144 HP, 144 SAt
@@ -2926,11 +2926,11 @@ Rival2Group:
 	tr_mon 46, TAUROS @ SILK_SCARF, MALE
 		tr_extra INTIMIDATE
 		tr_evs 144 Atk, 144 Spe
-		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, SWORDS_DANCE
+		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, ROCK_SLIDE
 	tr_mon 46, HOUNDOUR @ CHARCOAL, MALE
 		tr_extra EARLY_BIRD
 		tr_evs 144 SAt, 144 Spe
-		tr_moves EMBER, BITE, FEINT_ATTACK, GROWL
+		tr_moves EMBER, BITE, FEINT_ATTACK, SNARL
 	tr_mon 49, FERALIGATR @ SITRUS_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 144 Atk, 144 Spe
@@ -2941,15 +2941,15 @@ Rival2Group:
 	tr_mon 14, NATU, MALE
 		tr_extra EARLY_BIRD
 		tr_evs 72 SAt
-		tr_moves PECK, NIGHT_SHADE, CONFUSE_RAY, TELEPORT
+		tr_moves PECK, NIGHT_SHADE, HYPNOSIS, EXTRASENSORY
 	tr_mon 16, VENONAT, MALE
 		tr_extra COMPOUND_EYES
 		tr_evs 72 SAt
-		tr_moves TACKLE, DISABLE, CONFUSION, SLEEP_POWDER
+		tr_moves TACKLE, DISABLE, CONFUSION, SUPERSONIC
 	tr_mon 15, RATTATA, MALE | ALOLAN_FORM
 		tr_extra GLUTTONY
 		tr_evs 72 Atk
-		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
+		tr_moves BITE, LEER, QUICK_ATTACK, FEINT_ATTACK
 	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 72 Atk
@@ -2960,15 +2960,15 @@ Rival2Group:
 	tr_mon 14, NATU, MALE
 		tr_extra EARLY_BIRD
 		tr_evs 72 SAt
-		tr_moves PECK, NIGHT_SHADE, CONFUSE_RAY, TELEPORT
+		tr_moves PECK, NIGHT_SHADE, HYPNOSIS, EXTRASENSORY
 	tr_mon 16, VENONAT, MALE
 		tr_extra COMPOUND_EYES
 		tr_evs 72 SAt
-		tr_moves TACKLE, DISABLE, CONFUSION, SLEEP_POWDER
+		tr_moves TACKLE, DISABLE, CONFUSION, SUPERSONIC
 	tr_mon 15, RATTATA, MALE | ALOLAN_FORM
 		tr_extra GLUTTONY
 		tr_evs 72 Atk
-		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
+		tr_moves BITE, LEER, QUICK_ATTACK, FEINT_ATTACK
 	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt
@@ -2979,15 +2979,15 @@ Rival2Group:
 	tr_mon 14, NATU, MALE
 		tr_extra EARLY_BIRD
 		tr_evs 72 SAt
-		tr_moves PECK, NIGHT_SHADE, CONFUSE_RAY, TELEPORT
+		tr_moves PECK, NIGHT_SHADE, HYPNOSIS, EXTRASENSORY
 	tr_mon 16, VENONAT, MALE
 		tr_extra COMPOUND_EYES
 		tr_evs 72 SAt
-		tr_moves TACKLE, DISABLE, CONFUSION, SLEEP_POWDER
+		tr_moves TACKLE, DISABLE, CONFUSION, SUPERSONIC
 	tr_mon 15, RATTATA, MALE | ALOLAN_FORM
 		tr_extra GLUTTONY
 		tr_evs 72 Atk
-		tr_moves TACKLE, GROWL, QUICK_ATTACK, BITE
+		tr_moves BITE, LEER, QUICK_ATTACK, FEINT_ATTACK
 	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 72 Spe
@@ -2998,11 +2998,11 @@ Rival2Group:
 	tr_mon 20, NATU, MALE
 		tr_extra EARLY_BIRD
 		tr_evs 104 SAt
-		tr_moves PECK, NIGHT_SHADE, CONFUSE_RAY, TELEPORT
+		tr_moves PECK, NIGHT_SHADE, HYPNOSIS, EXTRASENSORY
 	tr_mon 18, VENOMOTH, MALE
 		tr_extra SHIELD_DUST
 		tr_evs 104 SAt
-		tr_moves CONFUSION, POISONPOWDER, PSYBEAM, SLEEP_POWDER
+		tr_moves CONFUSION, POISONPOWDER, PSYBEAM, SUPERSONIC
 	tr_mon 19, MAGNEMITE
 		tr_extra MAGNET_PULL
 		tr_evs 104 SAt
@@ -3021,11 +3021,11 @@ Rival2Group:
 	tr_mon 20, NATU, MALE
 		tr_extra EARLY_BIRD
 		tr_evs 104 SAt
-		tr_moves PECK, NIGHT_SHADE, CONFUSE_RAY, TELEPORT
+		tr_moves PECK, NIGHT_SHADE, HYPNOSIS, EXTRASENSORY
 	tr_mon 18, VENOMOTH, MALE
 		tr_extra SHIELD_DUST
 		tr_evs 104 SAt
-		tr_moves CONFUSION, POISONPOWDER, PSYBEAM, SLEEP_POWDER
+		tr_moves CONFUSION, POISONPOWDER, PSYBEAM, SUPERSONIC
 	tr_mon 19, MAGNEMITE
 		tr_extra MAGNET_PULL
 		tr_evs 104 SAt
@@ -3033,7 +3033,7 @@ Rival2Group:
 	tr_mon 20, WEEPINBELL, MALE
 		tr_extra CHLOROPHYLL
 		tr_evs 104 Atk
-		tr_moves RAZOR_LEAF, SLEEP_POWDER, POISONPOWDER, ACID
+		tr_moves RAZOR_LEAF, SLEEP_POWDER, POISONPOWDER, STUN_SPORE
 	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt, 32 Spe
@@ -3044,11 +3044,11 @@ Rival2Group:
 	tr_mon 20, NATU, MALE
 		tr_extra EARLY_BIRD
 		tr_evs 104 SAt
-		tr_moves PECK, NIGHT_SHADE, CONFUSE_RAY, TELEPORT
+		tr_moves PECK, NIGHT_SHADE, HYPNOSIS, EXTRASENSORY
 	tr_mon 18, VENOMOTH, MALE
 		tr_extra SHIELD_DUST
 		tr_evs 104 SAt
-		tr_moves CONFUSION, POISONPOWDER, PSYBEAM, SLEEP_POWDER
+		tr_moves CONFUSION, POISONPOWDER, PSYBEAM, SUPERSONIC
 	tr_mon 19, MAGNEMITE
 		tr_extra MAGNET_PULL
 		tr_evs 104 SAt
@@ -3056,7 +3056,7 @@ Rival2Group:
 	tr_mon 20, LARVESTA, MALE
 		tr_extra FLAME_BODY
 		tr_evs 104 SAt
-		tr_moves EMBER, STRING_SHOT, QUICK_ATTACK, LEECH_LIFE
+		tr_moves EMBER, STRING_SHOT, FLAME_CHARGE, ABSORB
 	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 32 Atk, 72 Spe
@@ -3125,7 +3125,7 @@ Rival2Group:
 	tr_mon 41, LARVESTA, MALE
 		tr_extra FLAME_BODY
 		tr_evs 116 SAt, 116 Spe
-		tr_moves FLAMETHROWER, LEECH_LIFE, QUICK_ATTACK, SUNNY_DAY
+		tr_moves FLAMETHROWER, LEECH_LIFE, FLAME_CHARGE, SUNNY_DAY
 	tr_mon 43, FERALIGATR @ SITRUS_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 160 Atk, 72 Spe
@@ -3206,7 +3206,7 @@ Rival2Group:
 	tr_mon 46, LARVESTA, MALE
 		tr_extra FLAME_BODY
 		tr_evs 144 SAt, 144 Spe
-		tr_moves FLAMETHROWER, LEECH_LIFE, QUICK_ATTACK, SUNNY_DAY
+		tr_moves FLAMETHROWER, LEECH_LIFE, FLAME_CHARGE, SUNNY_DAY
 	tr_mon 49, FERALIGATR @ SITRUS_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 144 Atk, 144 Spe
@@ -3217,7 +3217,7 @@ Rival2Group:
 	tr_mon 14, SPEAROW, MALE
 		tr_extra KEEN_EYE
 		tr_evs 72 Atk
-		tr_moves PECK, GROWL, LEER, SLASH
+		tr_moves PECK, GROWL, LEER, FURY_STRIKES
 	tr_mon 16, GASTLY, MALE
 		tr_extra LEVITATE
 		tr_evs 72 SAt
@@ -3225,7 +3225,7 @@ Rival2Group:
 	tr_mon 15, ONIX, MALE
 		tr_extra STURDY
 		tr_evs 72 Atk
-		tr_moves TACKLE, SCREECH, WRAP, ROCK_THROW
+		tr_moves TACKLE, WRAP, ROCK_THROW, BODY_SLAM
 	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 72 Atk
@@ -3236,7 +3236,7 @@ Rival2Group:
 	tr_mon 14, SPEAROW, MALE
 		tr_extra KEEN_EYE
 		tr_evs 72 Atk
-		tr_moves PECK, GROWL, LEER, SLASH
+		tr_moves PECK, GROWL, LEER, FURY_STRIKES
 	tr_mon 16, GASTLY, MALE
 		tr_extra LEVITATE
 		tr_evs 72 SAt
@@ -3244,7 +3244,7 @@ Rival2Group:
 	tr_mon 15, ONIX, MALE
 		tr_extra STURDY
 		tr_evs 72 Atk
-		tr_moves TACKLE, SCREECH, WRAP, ROCK_THROW
+		tr_moves TACKLE, WRAP, ROCK_THROW, BODY_SLAM
 	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt
@@ -3255,7 +3255,7 @@ Rival2Group:
 	tr_mon 14, SPEAROW, MALE
 		tr_extra KEEN_EYE
 		tr_evs 72 Atk
-		tr_moves PECK, GROWL, LEER, SLASH
+		tr_moves PECK, GROWL, LEER, FURY_STRIKES
 	tr_mon 16, GASTLY, MALE
 		tr_extra LEVITATE
 		tr_evs 72 SAt
@@ -3263,7 +3263,7 @@ Rival2Group:
 	tr_mon 15, ONIX, MALE
 		tr_extra STURDY
 		tr_evs 72 Atk
-		tr_moves TACKLE, SCREECH, WRAP, ROCK_THROW
+		tr_moves TACKLE, WRAP, ROCK_THROW, BODY_SLAM
 	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 72 Spe
@@ -3278,15 +3278,15 @@ Rival2Group:
 	tr_mon 18, FEAROW, MALE
 		tr_extra KEEN_EYE
 		tr_evs 104 Atk
-		tr_moves PECK, SLASH, LEER, AERIAL_ACE
+		tr_moves PECK, FURY_STRIKES, QUICK_ATTACK, AERIAL_ACE
 	tr_mon 19, ONIX, MALE
 		tr_extra STURDY
 		tr_evs 104 Atk
-		tr_moves TACKLE, SCREECH, WRAP, ROCK_THROW
+		tr_moves TACKLE, WRAP, ROCK_THROW, BODY_SLAM
 	tr_mon 20, DRATINI, MALE
 		tr_extra SHED_SKIN
 		tr_evs 104 Atk
-		tr_moves WRAP, LEER, THUNDER_WAVE, DRAGONBREATH
+		tr_moves WRAP, LEER, THUNDER_WAVE, AQUA_JET
 	tr_mon 22, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 72 Atk, 32 SAt
@@ -3301,15 +3301,15 @@ Rival2Group:
 	tr_mon 18, FEAROW, MALE
 		tr_extra KEEN_EYE
 		tr_evs 104 Atk
-		tr_moves PECK, SLASH, LEER, AERIAL_ACE
+		tr_moves PECK, FURY_STRIKES, QUICK_ATTACK, AERIAL_ACE
 	tr_mon 19, ONIX, MALE
 		tr_extra STURDY
 		tr_evs 104 Atk
-		tr_moves TACKLE, SCREECH, WRAP, ROCK_THROW
+		tr_moves TACKLE, WRAP, ROCK_THROW, BODY_SLAM
 	tr_mon 20, DRATINI, MALE
 		tr_extra SHED_SKIN
 		tr_evs 104 Atk
-		tr_moves WRAP, LEER, THUNDER_WAVE, DRAGONBREATH
+		tr_moves WRAP, LEER, THUNDER_WAVE, AQUA_JET
 	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt, 32 Spe
@@ -3324,15 +3324,15 @@ Rival2Group:
 	tr_mon 18, FEAROW, MALE
 		tr_extra KEEN_EYE
 		tr_evs 104 Atk
-		tr_moves PECK, SLASH, LEER, AERIAL_ACE
+		tr_moves PECK, FURY_STRIKES, QUICK_ATTACK, AERIAL_ACE
 	tr_mon 19, ONIX, MALE
 		tr_extra STURDY
 		tr_evs 104 Atk
-		tr_moves TACKLE, SCREECH, WRAP, ROCK_THROW
+		tr_moves TACKLE, WRAP, ROCK_THROW, BODY_SLAM
 	tr_mon 20, DRATINI, MALE
 		tr_extra SHED_SKIN
 		tr_evs 104 Atk
-		tr_moves WRAP, LEER, THUNDER_WAVE, DRAGONBREATH
+		tr_moves WRAP, LEER, THUNDER_WAVE, AQUA_JET
 	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 32 Atk, 72 Spe
@@ -3347,7 +3347,7 @@ Rival2Group:
 	tr_mon 39, FEAROW, MALE
 		tr_extra KEEN_EYE
 		tr_evs 116 Atk, 116 Spe
-		tr_moves DRILL_PECK, BODY_SLAM, QUICK_ATTACK, AERIAL_ACE
+		tr_moves DRILL_PECK, DOUBLE_EDGE, QUICK_ATTACK, AERIAL_ACE
 	tr_mon 39, STEELIX, MALE
 		tr_extra STURDY
 		tr_evs 116 HP, 116 Atk
@@ -3355,7 +3355,7 @@ Rival2Group:
 	tr_mon 41, FARFETCH_D, MALE | GALARIAN_FORM
 		tr_extra STEADFAST
 		tr_evs 116 Atk, 116 Spe
-		tr_moves BRAVE_BIRD, BRICK_BREAK, SWORDS_DANCE, NIGHT_SLASH
+		tr_moves NIGHT_SLASH, POISON_JAB, SWORDS_DANCE, KNOCK_OFF
 	tr_mon 41, DRAGONAIR, MALE
 		tr_extra SHED_SKIN
 		tr_evs 116 Atk, 116 Spe
@@ -3374,7 +3374,7 @@ Rival2Group:
 	tr_mon 39, FEAROW, MALE
 		tr_extra KEEN_EYE
 		tr_evs 116 Atk, 116 Spe
-		tr_moves DRILL_PECK, BODY_SLAM, QUICK_ATTACK, AERIAL_ACE
+		tr_moves DRILL_PECK, DOUBLE_EDGE, QUICK_ATTACK, AERIAL_ACE
 	tr_mon 39, STEELIX, MALE
 		tr_extra STURDY
 		tr_evs 116 HP, 116 Atk
@@ -3382,7 +3382,7 @@ Rival2Group:
 	tr_mon 41, FARFETCH_D, MALE | GALARIAN_FORM
 		tr_extra STEADFAST
 		tr_evs 116 Atk, 116 Spe
-		tr_moves BRAVE_BIRD, BRICK_BREAK, SWORDS_DANCE, NIGHT_SLASH
+		tr_moves NIGHT_SLASH, POISON_JAB, SWORDS_DANCE, KNOCK_OFF
 	tr_mon 41, DRAGONAIR, MALE
 		tr_extra SHED_SKIN
 		tr_evs 116 Atk, 116 Spe
@@ -3401,7 +3401,7 @@ Rival2Group:
 	tr_mon 39, FEAROW, MALE
 		tr_extra KEEN_EYE
 		tr_evs 116 Atk, 116 Spe
-		tr_moves DRILL_PECK, BODY_SLAM, QUICK_ATTACK, AERIAL_ACE
+		tr_moves DRILL_PECK, DOUBLE_EDGE, QUICK_ATTACK, AERIAL_ACE
 	tr_mon 39, STEELIX, MALE
 		tr_extra STURDY
 		tr_evs 116 HP, 116 Atk
@@ -3409,7 +3409,7 @@ Rival2Group:
 	tr_mon 41, FARFETCH_D, MALE | GALARIAN_FORM
 		tr_extra STEADFAST
 		tr_evs 116 Atk, 116 Spe
-		tr_moves BRAVE_BIRD, BRICK_BREAK, SWORDS_DANCE, NIGHT_SLASH
+		tr_moves NIGHT_SLASH, POISON_JAB, SWORDS_DANCE, KNOCK_OFF
 	tr_mon 41, DRAGONAIR, MALE
 		tr_extra SHED_SKIN
 		tr_evs 116 Atk, 116 Spe
@@ -3428,7 +3428,7 @@ Rival2Group:
 	tr_mon 47, FEAROW @ SHARP_BEAK, MALE
 		tr_extra KEEN_EYE
 		tr_evs 144 Atk, 144 Spe
-		tr_moves DRILL_PECK, BODY_SLAM, QUICK_ATTACK, AERIAL_ACE
+		tr_moves DRILL_PECK, DOUBLE_EDGE, QUICK_ATTACK, AERIAL_ACE
 	tr_mon 46, STEELIX @ SOFT_SAND, MALE
 		tr_extra STURDY
 		tr_evs 144 HP, 144 Atk
@@ -3436,7 +3436,7 @@ Rival2Group:
 	tr_mon 46, FARFETCH_D @ LEEK, MALE | GALARIAN_FORM
 		tr_extra STEADFAST
 		tr_evs 144 Atk, 144 Spe
-		tr_moves BRAVE_BIRD, BRICK_BREAK, SWORDS_DANCE, NIGHT_SLASH
+		tr_moves NIGHT_SLASH, POISON_JAB, SWORDS_DANCE, KNOCK_OFF
 	tr_mon 46, DRAGONAIR @ SITRUS_BERRY, MALE
 		tr_extra SHED_SKIN
 		tr_evs 144 Atk, 144 Spe
@@ -3455,7 +3455,7 @@ Rival2Group:
 	tr_mon 47, FEAROW @ SHARP_BEAK, MALE
 		tr_extra KEEN_EYE
 		tr_evs 144 Atk, 144 Spe
-		tr_moves DRILL_PECK, BODY_SLAM, QUICK_ATTACK, AERIAL_ACE
+		tr_moves DRILL_PECK, DOUBLE_EDGE, QUICK_ATTACK, AERIAL_ACE
 	tr_mon 46, STEELIX @ SOFT_SAND, MALE
 		tr_extra STURDY
 		tr_evs 144 HP, 144 Atk
@@ -3463,7 +3463,7 @@ Rival2Group:
 	tr_mon 46, FARFETCH_D @ LEEK, MALE | GALARIAN_FORM
 		tr_extra STEADFAST
 		tr_evs 144 Atk, 144 Spe
-		tr_moves BRAVE_BIRD, BRICK_BREAK, SWORDS_DANCE, NIGHT_SLASH
+		tr_moves NIGHT_SLASH, POISON_JAB, SWORDS_DANCE, KNOCK_OFF
 	tr_mon 46, DRAGONAIR @ SITRUS_BERRY, MALE
 		tr_extra SHED_SKIN
 		tr_evs 144 Atk, 144 Spe
@@ -3482,7 +3482,7 @@ Rival2Group:
 	tr_mon 47, FEAROW @ SHARP_BEAK, MALE
 		tr_extra KEEN_EYE
 		tr_evs 144 Atk, 144 Spe
-		tr_moves DRILL_PECK, BODY_SLAM, QUICK_ATTACK, AERIAL_ACE
+		tr_moves DRILL_PECK, DOUBLE_EDGE, QUICK_ATTACK, AERIAL_ACE
 	tr_mon 46, STEELIX @ SOFT_SAND, MALE
 		tr_extra STURDY
 		tr_evs 144 HP, 144 Atk
@@ -3490,7 +3490,7 @@ Rival2Group:
 	tr_mon 46, FARFETCH_D @ LEEK, MALE | GALARIAN_FORM
 		tr_extra STEADFAST
 		tr_evs 144 Atk, 144 Spe
-		tr_moves BRAVE_BIRD, BRICK_BREAK, SWORDS_DANCE, NIGHT_SLASH
+		tr_moves NIGHT_SLASH, POISON_JAB, SWORDS_DANCE, KNOCK_OFF
 	tr_mon 46, DRAGONAIR @ SITRUS_BERRY, MALE
 		tr_extra SHED_SKIN
 		tr_evs 144 Atk, 144 Spe
@@ -3505,15 +3505,15 @@ Rival2Group:
 	tr_mon 14, SCYTHER, MALE
 		tr_extra SWARM
 		tr_evs 72 Atk
-		tr_moves QUICK_ATTACK, LEER, SLASH, AERIAL_ACE
+		tr_moves QUICK_ATTACK, LEER, FOCUS_ENERGY, PURSUIT
 	tr_mon 16, CLEFAIRY, FEMALE
 		tr_extra MAGIC_GUARD
 		tr_evs 72 SAt
-		tr_moves SCRATCH, ENCORE, SING, CHARM
+		tr_moves TACKLE, ENCORE, SING, CHARM
 	tr_mon 15, SANDSHREW, MALE
 		tr_extra SAND_VEIL
 		tr_evs 72 Atk
-		tr_moves SCRATCH, DEFENSE_CURL, SCREECH, SLASH
+		tr_moves SCRATCH, DEFENSE_CURL, MUD_SLAP, POISON_STING
 	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 72 Atk
@@ -3524,15 +3524,15 @@ Rival2Group:
 	tr_mon 14, SCYTHER, MALE
 		tr_extra SWARM
 		tr_evs 72 Atk
-		tr_moves QUICK_ATTACK, LEER, SLASH, AERIAL_ACE
+		tr_moves QUICK_ATTACK, LEER, FOCUS_ENERGY, PURSUIT
 	tr_mon 16, CLEFAIRY, FEMALE
 		tr_extra MAGIC_GUARD
 		tr_evs 72 SAt
-		tr_moves SCRATCH, ENCORE, SING, CHARM
+		tr_moves TACKLE, ENCORE, SING, CHARM
 	tr_mon 15, SANDSHREW, MALE
 		tr_extra SAND_VEIL
 		tr_evs 72 Atk
-		tr_moves SCRATCH, DEFENSE_CURL, SCREECH, SLASH
+		tr_moves SCRATCH, DEFENSE_CURL, MUD_SLAP, POISON_STING
 	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt
@@ -3543,15 +3543,15 @@ Rival2Group:
 	tr_mon 14, SCYTHER, MALE
 		tr_extra SWARM
 		tr_evs 72 Atk
-		tr_moves QUICK_ATTACK, LEER, SLASH, AERIAL_ACE
+		tr_moves QUICK_ATTACK, LEER, FOCUS_ENERGY, PURSUIT
 	tr_mon 16, CLEFAIRY, FEMALE
 		tr_extra MAGIC_GUARD
 		tr_evs 72 SAt
-		tr_moves SCRATCH, ENCORE, SING, CHARM
+		tr_moves TACKLE, ENCORE, SING, CHARM
 	tr_mon 15, SANDSHREW, MALE
 		tr_extra SAND_VEIL
 		tr_evs 72 Atk
-		tr_moves SCRATCH, DEFENSE_CURL, SCREECH, SLASH
+		tr_moves SCRATCH, DEFENSE_CURL, MUD_SLAP, POISON_STING
 	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 72 Spe
@@ -3562,19 +3562,19 @@ Rival2Group:
 	tr_mon 20, SCYTHER, MALE
 		tr_extra SWARM
 		tr_evs 104 Atk
-		tr_moves QUICK_ATTACK, LEER, SLASH, AERIAL_ACE
+		tr_moves QUICK_ATTACK, LEER, FOCUS_ENERGY, PURSUIT
 	tr_mon 18, CLEFAIRY, FEMALE
 		tr_extra MAGIC_GUARD
 		tr_evs 104 SAt
-		tr_moves SCRATCH, ENCORE, SING, CHARM
+		tr_moves TACKLE, ENCORE, SING, CHARM
 	tr_mon 19, SANDSHREW, MALE
 		tr_extra SAND_VEIL
 		tr_evs 104 Atk
-		tr_moves SCRATCH, DEFENSE_CURL, SCREECH, SLASH
+		tr_moves SCRATCH, DEFENSE_CURL, MUD_SLAP, POISON_STING
 	tr_mon 20, METANG
 		tr_extra CLEAR_BODY
 		tr_evs 104 Atk
-		tr_moves TACKLE, CONFUSION, METAL_CLAW, PURSUIT
+		tr_moves TACKLE, CONFUSION, METAL_CLAW, BULLET_PUNCH
 	tr_mon 22, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
 		tr_evs 72 Atk, 32 SAt
@@ -3585,19 +3585,19 @@ Rival2Group:
 	tr_mon 20, SCYTHER, MALE
 		tr_extra SWARM
 		tr_evs 104 Atk
-		tr_moves QUICK_ATTACK, LEER, SLASH, AERIAL_ACE
+		tr_moves QUICK_ATTACK, LEER, FOCUS_ENERGY, PURSUIT
 	tr_mon 18, CLEFAIRY, FEMALE
 		tr_extra MAGIC_GUARD
 		tr_evs 104 SAt
-		tr_moves SCRATCH, ENCORE, SING, CHARM
+		tr_moves TACKLE, ENCORE, SING, CHARM
 	tr_mon 19, SANDSHREW, MALE
 		tr_extra SAND_VEIL
 		tr_evs 104 Atk
-		tr_moves SCRATCH, DEFENSE_CURL, SCREECH, SLASH
+		tr_moves SCRATCH, DEFENSE_CURL, MUD_SLAP, POISON_STING
 	tr_mon 20, METANG
 		tr_extra CLEAR_BODY
 		tr_evs 104 Atk
-		tr_moves TACKLE, CONFUSION, METAL_CLAW, PURSUIT
+		tr_moves TACKLE, CONFUSION, METAL_CLAW, BULLET_PUNCH
 	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt, 32 Spe
@@ -3608,19 +3608,19 @@ Rival2Group:
 	tr_mon 20, SCYTHER, MALE
 		tr_extra SWARM
 		tr_evs 104 Atk
-		tr_moves QUICK_ATTACK, LEER, SLASH, AERIAL_ACE
+		tr_moves QUICK_ATTACK, LEER, FOCUS_ENERGY, PURSUIT
 	tr_mon 18, CLEFAIRY, FEMALE
 		tr_extra MAGIC_GUARD
 		tr_evs 104 SAt
-		tr_moves SCRATCH, ENCORE, SING, CHARM
+		tr_moves TACKLE, ENCORE, SING, CHARM
 	tr_mon 19, SANDSHREW, MALE
 		tr_extra SAND_VEIL
 		tr_evs 104 Atk
-		tr_moves SCRATCH, DEFENSE_CURL, SCREECH, SLASH
+		tr_moves SCRATCH, DEFENSE_CURL, MUD_SLAP, POISON_STING
 	tr_mon 20, METANG
 		tr_extra CLEAR_BODY
 		tr_evs 104 Atk
-		tr_moves TACKLE, CONFUSION, METAL_CLAW, PURSUIT
+		tr_moves TACKLE, CONFUSION, METAL_CLAW, BULLET_PUNCH
 	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
 		tr_extra TORRENT
 		tr_evs 32 Atk, 72 Spe
@@ -3635,7 +3635,7 @@ Rival2Group:
 	tr_mon 39, CLEFABLE, FEMALE
 		tr_extra MAGIC_GUARD
 		tr_evs 116 HP, 116 SAt
-		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, RECOVER
+		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, CALM_MIND
 	tr_mon 39, SANDSLASH, MALE
 		tr_extra SAND_VEIL
 		tr_evs 116 HP, 116 Atk
@@ -3658,7 +3658,7 @@ Rival2Group:
 	tr_mon 39, CLEFABLE, FEMALE
 		tr_extra MAGIC_GUARD
 		tr_evs 116 HP, 116 SAt
-		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, RECOVER
+		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, CALM_MIND
 	tr_mon 39, SANDSLASH, MALE
 		tr_extra SAND_VEIL
 		tr_evs 116 HP, 116 Atk
@@ -3681,7 +3681,7 @@ Rival2Group:
 	tr_mon 39, CLEFABLE, FEMALE
 		tr_extra MAGIC_GUARD
 		tr_evs 116 HP, 116 SAt
-		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, RECOVER
+		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, CALM_MIND
 	tr_mon 39, SANDSLASH, MALE
 		tr_extra SAND_VEIL
 		tr_evs 116 HP, 116 Atk
@@ -3704,7 +3704,7 @@ Rival2Group:
 	tr_mon 47, CLEFABLE @ LEFTOVERS, FEMALE
 		tr_extra MAGIC_GUARD
 		tr_evs 144 HP, 144 SAt
-		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, RECOVER
+		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, CALM_MIND
 	tr_mon 46, SANDSLASH @ SOFT_SAND, MALE
 		tr_extra SAND_VEIL
 		tr_evs 144 HP, 144 Atk
@@ -3712,7 +3712,7 @@ Rival2Group:
 	tr_mon 46, ARCTIBAX @ NEVERMELTICE, MALE
 		tr_extra ICE_BODY
 		tr_evs 144 Atk, 144 Spe
-		tr_moves ICICLE_CRASH, DRAGON_CLAW, EARTHQUAKE, DRAGON_DANCE
+		tr_moves ICE_PUNCH, DRAGON_CLAW, ROCK_SLIDE, SWORDS_DANCE
 	tr_mon 46, METANG
 		tr_extra CLEAR_BODY
 		tr_evs 144 HP, 144 Atk
@@ -3731,7 +3731,7 @@ Rival2Group:
 	tr_mon 47, CLEFABLE @ LEFTOVERS, FEMALE
 		tr_extra MAGIC_GUARD
 		tr_evs 144 HP, 144 SAt
-		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, RECOVER
+		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, CALM_MIND
 	tr_mon 46, SANDSLASH @ SOFT_SAND, MALE
 		tr_extra SAND_VEIL
 		tr_evs 144 HP, 144 Atk
@@ -3739,7 +3739,7 @@ Rival2Group:
 	tr_mon 46, ARCTIBAX @ NEVERMELTICE, MALE
 		tr_extra ICE_BODY
 		tr_evs 144 Atk, 144 Spe
-		tr_moves ICICLE_CRASH, DRAGON_CLAW, EARTHQUAKE, DRAGON_DANCE
+		tr_moves ICE_PUNCH, DRAGON_CLAW, ROCK_SLIDE, SWORDS_DANCE
 	tr_mon 46, METANG
 		tr_extra CLEAR_BODY
 		tr_evs 144 HP, 144 Atk
@@ -3758,7 +3758,7 @@ Rival2Group:
 	tr_mon 47, CLEFABLE @ LEFTOVERS, FEMALE
 		tr_extra MAGIC_GUARD
 		tr_evs 144 HP, 144 SAt
-		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, RECOVER
+		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, CALM_MIND
 	tr_mon 46, SANDSLASH @ SOFT_SAND, MALE
 		tr_extra SAND_VEIL
 		tr_evs 144 HP, 144 Atk
@@ -3766,7 +3766,7 @@ Rival2Group:
 	tr_mon 46, ARCTIBAX @ NEVERMELTICE, MALE
 		tr_extra ICE_BODY
 		tr_evs 144 Atk, 144 Spe
-		tr_moves ICICLE_CRASH, DRAGON_CLAW, EARTHQUAKE, DRAGON_DANCE
+		tr_moves ICE_PUNCH, DRAGON_CLAW, ROCK_SLIDE, SWORDS_DANCE
 	tr_mon 46, METANG
 		tr_extra CLEAR_BODY
 		tr_evs 144 HP, 144 Atk
@@ -3785,7 +3785,7 @@ Rival2Group:
 	tr_mon 16, RIOLU, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 72 Atk
-		tr_moves QUICK_ATTACK, FORESIGHT, ENDURE, COUNTER
+		tr_moves QUICK_ATTACK, ENDURE, COUNTER, FEINT_ATTACK
 	tr_mon 15, LARVITAR, MALE
 		tr_extra GUTS
 		tr_evs 72 Atk
@@ -3804,7 +3804,7 @@ Rival2Group:
 	tr_mon 16, RIOLU, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 72 Atk
-		tr_moves QUICK_ATTACK, FORESIGHT, ENDURE, COUNTER
+		tr_moves QUICK_ATTACK, ENDURE, COUNTER, FEINT_ATTACK
 	tr_mon 15, LARVITAR, MALE
 		tr_extra GUTS
 		tr_evs 72 Atk
@@ -3823,7 +3823,7 @@ Rival2Group:
 	tr_mon 16, RIOLU, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 72 Atk
-		tr_moves QUICK_ATTACK, FORESIGHT, ENDURE, COUNTER
+		tr_moves QUICK_ATTACK, ENDURE, COUNTER, FEINT_ATTACK
 	tr_mon 15, LARVITAR, MALE
 		tr_extra GUTS
 		tr_evs 72 Atk
@@ -3842,7 +3842,7 @@ Rival2Group:
 	tr_mon 18, RIOLU, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 104 Atk
-		tr_moves QUICK_ATTACK, FORESIGHT, ENDURE, COUNTER
+		tr_moves QUICK_ATTACK, ENDURE, COUNTER, FEINT_ATTACK
 	tr_mon 19, LARVITAR, MALE
 		tr_extra GUTS
 		tr_evs 104 Atk
@@ -3865,7 +3865,7 @@ Rival2Group:
 	tr_mon 18, RIOLU, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 104 Atk
-		tr_moves QUICK_ATTACK, FORESIGHT, ENDURE, COUNTER
+		tr_moves QUICK_ATTACK, ENDURE, COUNTER, FEINT_ATTACK
 	tr_mon 19, LARVITAR, MALE
 		tr_extra GUTS
 		tr_evs 104 Atk
@@ -3888,7 +3888,7 @@ Rival2Group:
 	tr_mon 18, RIOLU, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 104 Atk
-		tr_moves QUICK_ATTACK, FORESIGHT, ENDURE, COUNTER
+		tr_moves QUICK_ATTACK, ENDURE, COUNTER, FEINT_ATTACK
 	tr_mon 19, LARVITAR, MALE
 		tr_extra GUTS
 		tr_evs 104 Atk
@@ -3911,7 +3911,7 @@ Rival2Group:
 	tr_mon 39, RIOLU, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 116 Atk, 116 Spe
-		tr_moves BRICK_BREAK, QUICK_ATTACK, CRUNCH, COUNTER
+		tr_moves DRAIN_PUNCH, QUICK_ATTACK, COUNTER, SWORDS_DANCE
 	tr_mon 39, PUPITAR, MALE
 		tr_extra SHED_SKIN
 		tr_evs 116 HP, 116 Atk
@@ -3938,7 +3938,7 @@ Rival2Group:
 	tr_mon 39, RIOLU, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 116 Atk, 116 Spe
-		tr_moves BRICK_BREAK, QUICK_ATTACK, CRUNCH, COUNTER
+		tr_moves DRAIN_PUNCH, QUICK_ATTACK, COUNTER, SWORDS_DANCE
 	tr_mon 39, PUPITAR, MALE
 		tr_extra SHED_SKIN
 		tr_evs 116 HP, 116 Atk
@@ -3965,7 +3965,7 @@ Rival2Group:
 	tr_mon 39, RIOLU, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 116 Atk, 116 Spe
-		tr_moves BRICK_BREAK, QUICK_ATTACK, CRUNCH, COUNTER
+		tr_moves DRAIN_PUNCH, QUICK_ATTACK, COUNTER, SWORDS_DANCE
 	tr_mon 39, PUPITAR, MALE
 		tr_extra SHED_SKIN
 		tr_evs 116 HP, 116 Atk
@@ -3992,7 +3992,7 @@ Rival2Group:
 	tr_mon 47, RIOLU, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 144 Atk, 144 Spe
-		tr_moves BRICK_BREAK, QUICK_ATTACK, CRUNCH, COUNTER
+		tr_moves DRAIN_PUNCH, QUICK_ATTACK, COUNTER, SWORDS_DANCE
 	tr_mon 46, PUPITAR @ SOFT_SAND, MALE
 		tr_extra SHED_SKIN
 		tr_evs 144 HP, 144 Atk
@@ -4019,7 +4019,7 @@ Rival2Group:
 	tr_mon 47, RIOLU, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 144 Atk, 144 Spe
-		tr_moves BRICK_BREAK, QUICK_ATTACK, CRUNCH, COUNTER
+		tr_moves DRAIN_PUNCH, QUICK_ATTACK, COUNTER, SWORDS_DANCE
 	tr_mon 46, PUPITAR @ SOFT_SAND, MALE
 		tr_extra SHED_SKIN
 		tr_evs 144 HP, 144 Atk
@@ -4046,7 +4046,7 @@ Rival2Group:
 	tr_mon 47, RIOLU, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 144 Atk, 144 Spe
-		tr_moves BRICK_BREAK, QUICK_ATTACK, CRUNCH, COUNTER
+		tr_moves DRAIN_PUNCH, QUICK_ATTACK, COUNTER, SWORDS_DANCE
 	tr_mon 46, PUPITAR @ SOFT_SAND, MALE
 		tr_extra SHED_SKIN
 		tr_evs 144 HP, 144 Atk
@@ -4647,7 +4647,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 7, FLAPPLE @ LIFE_ORB, MALE
 		tr_extra RIPEN, ATK_UP_SATK_DOWN
 		tr_evs 252 HP, 204 Atk
-		tr_moves SEED_BOMB, DRAGON_DANCE, AERIAL_ACE, DRAGON_CLAW
+		tr_moves SEED_BOMB, DRAGON_DANCE, ACROBATICS, OUTRAGE
 	tr_mon LEVEL_FROM_BADGES + 7, ALAKAZAM @ LIFE_ORB, MALE
 		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 204 Spe
@@ -4732,7 +4732,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 12, FLAPPLE @ LIFE_ORB, MALE
 		tr_extra RIPEN, ATK_UP_SATK_DOWN
 		tr_evs 252 HP, 4 Def, 252 Atk
-		tr_moves SEED_BOMB, DRAGON_DANCE, AERIAL_ACE, DRAGON_CLAW
+		tr_moves SEED_BOMB, DRAGON_DANCE, ACROBATICS, OUTRAGE
 	tr_mon LEVEL_FROM_BADGES + 12, ALAKAZAM @ LIFE_ORB, MALE
 		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 4 Def, 252 Spe
@@ -4786,7 +4786,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 7, TAUROS @ CHOICE_BAND, MALE
 		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, SWORDS_DANCE
+		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, STONE_EDGE
 	tr_mon LEVEL_FROM_BADGES + 7, TOXAPEX @ BLACK_SLUDGE, MALE
 		tr_extra MERCILESS, SATK_UP_ATK_DOWN
 		tr_evs 252 HP, 204 SAt
@@ -4813,7 +4813,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 7, TAUROS @ CHOICE_BAND, MALE
 		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, SWORDS_DANCE
+		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, STONE_EDGE
 	tr_mon LEVEL_FROM_BADGES + 7, BELLOSSOM @ LEFTOVERS, MALE
 		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
 		tr_evs 252 HP, 204 SAt
@@ -4840,11 +4840,11 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 7, TAUROS @ CHOICE_BAND, MALE
 		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, SWORDS_DANCE
+		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, STONE_EDGE
 	tr_mon LEVEL_FROM_BADGES + 7, HOUNDOOM @ CHOICE_SPECS, MALE
 		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 204 Spe
-		tr_moves FLAMETHROWER, DARK_PULSE, SLUDGE_BOMB, FOCUS_BLAST
+		tr_moves FLAMETHROWER, DARK_PULSE, SLUDGE_BOMB, NASTY_PLOT
 	tr_mon LEVEL_FROM_BADGES + 9, FERALIGATR @ MYSTIC_WATER, MALE
 		tr_extra SPE_UP_SATK_DOWN
 		tr_evs 204 Atk, 252 Spe
@@ -4867,7 +4867,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 12, TAUROS @ CHOICE_BAND, MALE
 		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, SWORDS_DANCE
+		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, STONE_EDGE
 	tr_mon LEVEL_FROM_BADGES + 12, TOXAPEX @ BLACK_SLUDGE, MALE
 		tr_extra MERCILESS, SATK_UP_ATK_DOWN
 		tr_evs 252 HP, 4 Def, 252 SAt
@@ -4898,7 +4898,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 12, TAUROS @ CHOICE_BAND, MALE
 		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, SWORDS_DANCE
+		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, STONE_EDGE
 	tr_mon LEVEL_FROM_BADGES + 12, BELLOSSOM @ LEFTOVERS, MALE
 		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
 		tr_evs 252 HP, 4 Def, 252 SAt
@@ -4925,11 +4925,11 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 12, TAUROS @ CHOICE_BAND, MALE
 		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, SWORDS_DANCE
+		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, STONE_EDGE
 	tr_mon LEVEL_FROM_BADGES + 12, HOUNDOOM @ CHOICE_SPECS, MALE
 		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves FLAMETHROWER, DARK_PULSE, SLUDGE_BOMB, FOCUS_BLAST
+		tr_moves FLAMETHROWER, DARK_PULSE, SLUDGE_BOMB, NASTY_PLOT
 	tr_mon LEVEL_FROM_BADGES + 14, FERALIGATR @ LEFTOVERS, MALE
 		tr_extra SHEER_FORCE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 Def, 252 Spe
@@ -4940,7 +4940,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 5, WEAVILE @ KINGS_ROCK, MALE
 		tr_extra PRESSURE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves SWORDS_DANCE, ICE_PUNCH, NIGHT_SLASH, LOW_KICK
+		tr_moves SWORDS_DANCE, ICE_PUNCH, NIGHT_SLASH, ICICLE_CRASH
 	tr_mon LEVEL_FROM_BADGES + 6, XATU @ LIFE_ORB, MALE
 		tr_extra EARLY_BIRD, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 204 Spe
@@ -4967,7 +4967,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 5, WEAVILE @ KINGS_ROCK, MALE
 		tr_extra PRESSURE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves SWORDS_DANCE, ICE_PUNCH, NIGHT_SLASH, LOW_KICK
+		tr_moves SWORDS_DANCE, ICE_PUNCH, NIGHT_SLASH, ICICLE_CRASH
 	tr_mon LEVEL_FROM_BADGES + 6, XATU @ LIFE_ORB, MALE
 		tr_extra EARLY_BIRD, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 204 Spe
@@ -4994,7 +4994,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 5, WEAVILE @ KINGS_ROCK, MALE
 		tr_extra PRESSURE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves SWORDS_DANCE, ICE_PUNCH, NIGHT_SLASH, LOW_KICK
+		tr_moves SWORDS_DANCE, ICE_PUNCH, NIGHT_SLASH, ICICLE_CRASH
 	tr_mon LEVEL_FROM_BADGES + 6, XATU @ LIFE_ORB, MALE
 		tr_extra EARLY_BIRD, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 204 Spe
@@ -5010,7 +5010,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 7, LARVESTA, MALE
 		tr_extra FLAME_BODY, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 204 Spe
-		tr_moves FLAMETHROWER, LEECH_LIFE, QUICK_ATTACK, SUNNY_DAY
+		tr_moves FLAMETHROWER, LEECH_LIFE, FLAME_CHARGE, SUNNY_DAY
 	tr_mon LEVEL_FROM_BADGES + 9, FERALIGATR @ MYSTIC_WATER, MALE
 		tr_extra SPE_UP_SATK_DOWN
 		tr_evs 204 Atk, 252 Spe
@@ -5021,7 +5021,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 10, WEAVILE @ KINGS_ROCK, MALE
 		tr_extra PRESSURE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves SWORDS_DANCE, ICE_PUNCH, NIGHT_SLASH, LOW_KICK
+		tr_moves SWORDS_DANCE, ICE_PUNCH, NIGHT_SLASH, ICICLE_CRASH
 	tr_mon LEVEL_FROM_BADGES + 11, XATU @ LIFE_ORB, MALE
 		tr_extra EARLY_BIRD, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 4 Def, 252 Spe
@@ -5052,7 +5052,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 10, WEAVILE @ KINGS_ROCK, MALE
 		tr_extra PRESSURE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves SWORDS_DANCE, ICE_PUNCH, NIGHT_SLASH, LOW_KICK
+		tr_moves SWORDS_DANCE, ICE_PUNCH, NIGHT_SLASH, ICICLE_CRASH
 	tr_mon LEVEL_FROM_BADGES + 11, XATU @ LIFE_ORB, MALE
 		tr_extra EARLY_BIRD, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 4 Def, 252 Spe
@@ -5079,7 +5079,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 10, WEAVILE @ KINGS_ROCK, MALE
 		tr_extra PRESSURE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves SWORDS_DANCE, ICE_PUNCH, NIGHT_SLASH, LOW_KICK
+		tr_moves SWORDS_DANCE, ICE_PUNCH, NIGHT_SLASH, ICICLE_CRASH
 	tr_mon LEVEL_FROM_BADGES + 11, XATU @ LIFE_ORB, MALE
 		tr_extra EARLY_BIRD, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 4 Def, 252 Spe
@@ -5110,7 +5110,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 6, FEAROW @ CHOICE_BAND, MALE
 		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves DRILL_PECK, BODY_SLAM, QUICK_ATTACK, U_TURN
+		tr_moves DRILL_PECK, DOUBLE_EDGE, QUICK_ATTACK, U_TURN
 	tr_mon LEVEL_FROM_BADGES + 5, STEELIX @ LEFTOVERS, MALE
 		tr_extra STURDY, ATK_UP_SATK_DOWN
 		tr_evs 252 HP, 204 Atk
@@ -5122,7 +5122,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 7, DRAGONAIR @ LEFTOVERS, MALE
 		tr_extra SHED_SKIN, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves DRAGON_CLAW, AQUA_TAIL, THUNDER_WAVE, DRAGON_DANCE
+		tr_moves DRAGON_PULSE, AQUA_TAIL, THUNDER_WAVE, DRAGON_DANCE
 	tr_mon LEVEL_FROM_BADGES + 9, MEGANIUM @ MIRACLE_SEED, MALE
 		tr_extra ATK_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
@@ -5137,7 +5137,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 6, FEAROW @ CHOICE_BAND, MALE
 		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves DRILL_PECK, BODY_SLAM, QUICK_ATTACK, U_TURN
+		tr_moves DRILL_PECK, DOUBLE_EDGE, QUICK_ATTACK, U_TURN
 	tr_mon LEVEL_FROM_BADGES + 5, STEELIX @ LEFTOVERS, MALE
 		tr_extra STURDY, ATK_UP_SATK_DOWN
 		tr_evs 252 HP, 204 Atk
@@ -5149,7 +5149,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 7, DRAGONAIR @ LEFTOVERS, MALE
 		tr_extra SHED_SKIN, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves DRAGON_CLAW, AQUA_TAIL, THUNDER_WAVE, DRAGON_DANCE
+		tr_moves DRAGON_PULSE, AQUA_TAIL, THUNDER_WAVE, DRAGON_DANCE
 	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHARCOAL, MALE
 		tr_extra SPE_UP_ATK_DOWN
 		tr_evs 204 Atk, 252 SAt
@@ -5164,7 +5164,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 6, FEAROW @ CHOICE_BAND, MALE
 		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves DRILL_PECK, BODY_SLAM, QUICK_ATTACK, U_TURN
+		tr_moves DRILL_PECK, DOUBLE_EDGE, QUICK_ATTACK, U_TURN
 	tr_mon LEVEL_FROM_BADGES + 5, STEELIX @ LEFTOVERS, MALE
 		tr_extra STURDY, ATK_UP_SATK_DOWN
 		tr_evs 252 HP, 204 Atk
@@ -5176,7 +5176,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 7, DRAGONAIR @ LEFTOVERS, MALE
 		tr_extra SHED_SKIN, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves DRAGON_CLAW, AQUA_TAIL, THUNDER_WAVE, DRAGON_DANCE
+		tr_moves DRAGON_PULSE, AQUA_TAIL, THUNDER_WAVE, DRAGON_DANCE
 	tr_mon LEVEL_FROM_BADGES + 9, FERALIGATR @ MYSTIC_WATER, MALE
 		tr_extra SPE_UP_SATK_DOWN
 		tr_evs 204 Atk, 252 Spe
@@ -5191,7 +5191,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 11, FEAROW @ CHOICE_BAND, MALE
 		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves DRILL_PECK, BODY_SLAM, QUICK_ATTACK, U_TURN
+		tr_moves DRILL_PECK, DOUBLE_EDGE, QUICK_ATTACK, U_TURN
 	tr_mon LEVEL_FROM_BADGES + 10, STEELIX @ LEFTOVERS, MALE
 		tr_extra STURDY, ATK_UP_SATK_DOWN
 		tr_evs 252 HP, 4 Def, 252 Atk
@@ -5222,7 +5222,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 11, FEAROW @ CHOICE_BAND, MALE
 		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves DRILL_PECK, BODY_SLAM, QUICK_ATTACK, U_TURN
+		tr_moves DRILL_PECK, DOUBLE_EDGE, QUICK_ATTACK, U_TURN
 	tr_mon LEVEL_FROM_BADGES + 10, STEELIX @ LEFTOVERS, MALE
 		tr_extra STURDY, ATK_UP_SATK_DOWN
 		tr_evs 252 HP, 4 Def, 252 Atk
@@ -5249,7 +5249,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 11, FEAROW @ CHOICE_BAND, MALE
 		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves DRILL_PECK, BODY_SLAM, QUICK_ATTACK, U_TURN
+		tr_moves DRILL_PECK, DOUBLE_EDGE, QUICK_ATTACK, U_TURN
 	tr_mon LEVEL_FROM_BADGES + 10, STEELIX @ LEFTOVERS, MALE
 		tr_extra STURDY, ATK_UP_SATK_DOWN
 		tr_evs 252 HP, 4 Def, 252 Atk
@@ -5284,7 +5284,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 7, BAXCALIBUR @ LIFE_ORB, MALE
 		tr_extra ICE_BODY, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves ICICLE_CRASH, EARTHQUAKE, DRAGON_CLAW, DRAGON_DANCE
+		tr_moves ICICLE_CRASH, EARTHQUAKE, DRAGON_CLAW, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES + 7, METANG
 		tr_extra CLEAR_BODY, ATK_UP_SATK_DOWN
 		tr_evs 252 HP, 204 Atk
@@ -5311,7 +5311,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 7, BAXCALIBUR @ LIFE_ORB, MALE
 		tr_extra ICE_BODY, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves ICICLE_CRASH, EARTHQUAKE, DRAGON_CLAW, DRAGON_DANCE
+		tr_moves ICICLE_CRASH, EARTHQUAKE, DRAGON_CLAW, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES + 7, METANG
 		tr_extra CLEAR_BODY, ATK_UP_SATK_DOWN
 		tr_evs 252 HP, 204 Atk
@@ -5338,7 +5338,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 7, BAXCALIBUR @ LIFE_ORB, MALE
 		tr_extra ICE_BODY, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves ICICLE_CRASH, EARTHQUAKE, DRAGON_CLAW, DRAGON_DANCE
+		tr_moves ICICLE_CRASH, EARTHQUAKE, DRAGON_CLAW, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES + 7, METANG
 		tr_extra CLEAR_BODY, ATK_UP_SATK_DOWN
 		tr_evs 252 HP, 204 Atk
@@ -5365,7 +5365,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 12, BAXCALIBUR @ LIFE_ORB, MALE
 		tr_extra ICE_BODY, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves ICICLE_CRASH, EARTHQUAKE, DRAGON_CLAW, DRAGON_DANCE
+		tr_moves ICICLE_CRASH, EARTHQUAKE, DRAGON_CLAW, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES + 12, METAGROSS @ LEFTOVERS
 		tr_extra CLEAR_BODY, ATK_UP_SATK_DOWN
 		tr_evs 252 HP, 4 Def, 252 Atk
@@ -5396,7 +5396,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 12, BAXCALIBUR @ LIFE_ORB, MALE
 		tr_extra ICE_BODY, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves ICICLE_CRASH, EARTHQUAKE, DRAGON_CLAW, DRAGON_DANCE
+		tr_moves ICICLE_CRASH, EARTHQUAKE, DRAGON_CLAW, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES + 12, METAGROSS @ LEFTOVERS
 		tr_extra CLEAR_BODY, ATK_UP_SATK_DOWN
 		tr_evs 252 HP, 4 Def, 252 Atk
@@ -5423,7 +5423,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 12, BAXCALIBUR @ LIFE_ORB, MALE
 		tr_extra ICE_BODY, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves ICICLE_CRASH, EARTHQUAKE, DRAGON_CLAW, DRAGON_DANCE
+		tr_moves ICICLE_CRASH, EARTHQUAKE, DRAGON_CLAW, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES + 12, METAGROSS @ LEFTOVERS
 		tr_extra CLEAR_BODY, ATK_UP_SATK_DOWN
 		tr_evs 252 HP, 4 Def, 252 Atk
@@ -5442,7 +5442,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 6, RIOLU, MALE
 		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves BRICK_BREAK, QUICK_ATTACK, CRUNCH, SWORDS_DANCE
+		tr_moves DRAIN_PUNCH, ROCK_SLIDE, QUICK_ATTACK, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES + 5, PUPITAR @ SITRUS_BERRY, MALE
 		tr_extra SHED_SKIN, ATK_UP_SATK_DOWN
 		tr_evs 252 HP, 204 Atk
@@ -5469,7 +5469,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 6, RIOLU, MALE
 		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves BRICK_BREAK, QUICK_ATTACK, CRUNCH, SWORDS_DANCE
+		tr_moves DRAIN_PUNCH, ROCK_SLIDE, QUICK_ATTACK, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES + 5, PUPITAR @ SITRUS_BERRY, MALE
 		tr_extra SHED_SKIN, ATK_UP_SATK_DOWN
 		tr_evs 252 HP, 204 Atk
@@ -5496,7 +5496,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 6, RIOLU, MALE
 		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves BRICK_BREAK, QUICK_ATTACK, CRUNCH, SWORDS_DANCE
+		tr_moves DRAIN_PUNCH, ROCK_SLIDE, QUICK_ATTACK, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES + 5, PUPITAR @ SITRUS_BERRY, MALE
 		tr_extra SHED_SKIN, ATK_UP_SATK_DOWN
 		tr_evs 252 HP, 204 Atk
