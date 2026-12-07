@@ -10,6 +10,7 @@ INCLUDE "data/pokemon/barrier_forms.asm"
 INCLUDE "data/pokemon/sing_forms.asm"
 INCLUDE "data/pokemon/confuse_forms.asm"
 INCLUDE "data/pokemon/withdraw_harden_users.asm"
+INCLUDE "data/pokemon/work_up_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -59,6 +60,9 @@ MoveStatVariants:
 	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	dw SweetKissUsers
 	db FAIRY, 0
+	db GROWTH
+	dw WorkUpUsers
+	db NORMAL, 0
 	db 0
 
 GetMoveVariantStats::
@@ -110,6 +114,18 @@ GetMoveVariantStats::
 	pop hl
 	and a
 	ret
+
+CheckUserIsWorkUpUser::
+; Carry if the user's Growth is Work Up (no Sun boost).
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	ld hl, WorkUpUsers
+	jmp GetSpeciesAndFormIndexFromHL
 
 CheckUserMoveIsSound::
 ; Carry if the user's current move is a sound move. Sing and Supersonic are
@@ -303,6 +319,8 @@ MoveNameVariants:
 	dw WithdrawUsers, .Withdraw
 	db DEFENSE_CURL
 	dw HardenUsers, .Harden
+	db GROWTH
+	dw WorkUpUsers, .WorkUp
 	db FIRE_PUNCH
 	dw ElemFangUsers, .FireFang
 	db ICE_PUNCH
@@ -321,6 +339,7 @@ MoveNameVariants:
 .FuryAttack:  db "Fury Attack@"
 .Withdraw:    db "Withdraw@"
 .Harden:      db "Harden@"
+.WorkUp:      db "Work Up@"
 .FireFang:    db "Fire Fang@"
 .IceFang:     db "Ice Fang@"
 .ThunderFang: db "Thunder Fang@"

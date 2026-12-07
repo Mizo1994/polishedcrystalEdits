@@ -279,6 +279,7 @@ endc
 	fardw BattleAnim_ConfuseRay
 	fardw BattleAnim_SweetKiss
 	fardw BattleAnim_Transform
+	fardw2 BattleAnim2_WorkUp
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

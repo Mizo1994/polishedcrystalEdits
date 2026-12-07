@@ -6715,6 +6715,10 @@ CheckBattleAnimSubstitution:
 	ret nz
 
 	ld a, [wFXAnimIDLo]
+	cp GROWTH
+	ld de, ANIM_WORK_UP
+	ld hl, WorkUpUsers
+	jp z, .check_species_list
 	cp FRESH_SNACK
 	ld de, ANIM_MILK_DRINK
 	ld hl, MilkDrinkUsers

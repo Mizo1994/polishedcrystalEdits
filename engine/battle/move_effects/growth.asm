@@ -1,5 +1,7 @@
 BattleCommand_growth:
+	farcall CheckUserIsWorkUpUser
 	lb bc, ATTACK, SP_ATTACK
+	jr c, .got_stats_to_raise ; Work Up: no Sun boost
 	call GetSolarizedWeather
 	call nz, GetWeatherAfterUserUmbrella
 	cp WEATHER_SUN

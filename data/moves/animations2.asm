@@ -122,3 +122,21 @@ BattleAnim2_TargetObj_2Row:
 	anim_bgeffect ANIM_BG_BATTLEROBJ_2ROW, $0, $0, $0
 	anim_wait 6
 	anim_ret
+
+BattleAnim2_WorkUp:
+	; Growth's shared-slot variant (see WorkUpUsers)
+	anim_1gfx ANIM_GFX_WIND
+	anim_call BattleAnim2_UserObj_2Row
+	anim_bgeffect ANIM_BG_SHAKE_MON_Y, $0, $11, $4
+.loop
+	anim_sound 63, 1, SFX_AEROBLAST
+	anim_wait 8
+	anim_loop 6, .loop
+	anim_wait 16
+	anim_incbgeffect ANIM_BG_SHAKE_MON_Y
+	anim_call BattleAnim2_ShowMon_1
+	anim_bgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING, $0, $1, $20
+	anim_sound 63, 1, SFX_MENU
+	anim_obj ANIM_OBJ_SWAGGER, 9, 0, 11, 0, $44
+	anim_wait 64
+	anim_ret
