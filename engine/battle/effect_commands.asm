@@ -6798,6 +6798,13 @@ AdjustMoveNameForSpecies::
 ; input: [wNamedObjectIndex] = move, c = species, b = form,
 ;        de = buffer holding the move name
 ; output: name at de replaced if applicable
+; Preserves hl (callers such as ListMoves keep a screen position in it).
+	push hl
+	call .Adjust
+	pop hl
+	ret
+
+.Adjust:
 	push de
 	push bc
 	ld hl, MoveNameVariants
