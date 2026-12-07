@@ -142,21 +142,21 @@ BattleAnim2_WorkUp:
 	anim_ret
 
 BattleAnim2_CeaselessEdge:
-	; Night Slash colours; three separate hits (Cut, short Crabhammer hit,
-	; Cut from the opposite side), then Spikes scatter.
+	; Night Slash colours; three separate hits one second apart (Cut, short
+	; Crabhammer hit, Cut from the opposite side), then Spikes scatter.
 	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_CUT
 	anim_bgp $1b
 	anim_obp0 $c0
 	anim_sound 63, 1, SFX_CUT
 	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, -13, 0,   5, 0, $0
-	anim_wait 14
+	anim_wait 60
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
 	anim_sound 63, 1, SFX_MEGA_PUNCH
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, -15, 0,   7, 0, $0
-	anim_wait 16
+	anim_wait 60
 	anim_sound 63, 1, SFX_CUT
-	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 15, 0,   9, 0, $0
-	anim_wait 16
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 124, 52, $0
+	anim_wait 24
 	anim_bgp $e4
 	anim_obp0 $e4
 	anim_call BattleAnim2_SpikesScatter
@@ -205,14 +205,35 @@ BattleAnim2_SpikesScatter:
 	anim_ret
 
 BattleAnim2_InfernalParade:
-	; Ported from crystal-inheritance, with purple fireballs.
+	; Fire Charge flames around the user in purple, then Will-O-Wisp.
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_PURPLE
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_PURPLE
+	anim_1gfx ANIM_GFX_FIRE
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+.charge
+	anim_sound 63, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_FLAME_CHARGE, 40, 86, $10
+	anim_wait 6
+	anim_sound 63, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_FLAME_CHARGE, 56, 86, $90
+	anim_wait 6
+	anim_loop 5, .charge
+	anim_wait 40
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 1
+	anim_clearobjs
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_WILL_O_WISP
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_WILL_O_WISP
 	anim_1gfx ANIM_GFX_FIRE
 	anim_bgp $1b
 	anim_sound 63, 1, SFX_SLUDGE_BOMB
-	anim_obj ANIM_OBJ_DRAGON_RAGE,   8, 0,  11, 4, $2
-	anim_wait 32
-	anim_obj ANIM_OBJ_DRAGON_RAGE, -16, 4,   7, 0, $10
-	anim_wait 24
+	anim_obj ANIM_OBJ_DRAGON_RAGE, 64, 92, $0
+	anim_wait 40
+	anim_sound 63, 1, SFX_CURSE
+.wisp
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $0
+	anim_wait 8
+	anim_loop 4, .wisp
+	anim_wait 48
 	anim_bgp $e4
 	anim_ret
