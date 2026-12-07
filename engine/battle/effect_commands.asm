@@ -7,6 +7,7 @@ INCLUDE "data/pokemon/fury_attack_users.asm"
 INCLUDE "data/pokemon/elem_fang_users.asm"
 INCLUDE "data/pokemon/scratch_users.asm"
 INCLUDE "data/pokemon/metronome_forms.asm"
+INCLUDE "data/pokemon/barrier_forms.asm"
 INCLUDE "data/pokemon/withdraw_harden_users.asm"
 INCLUDE "data/types/inverse_type_matchups.asm"
 INCLUDE "data/types/type_matchups.asm"
@@ -6751,6 +6752,15 @@ CheckBattleAnimSubstitution:
 	ld hl, TransformUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
+	cp BARRIER
+	ld de, ANIM_IRON_DEFENSE
+	ld hl, IronDefenseUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
+	cp BARRIER
+	ld de, ANIM_ACID_ARMOR
+	ld hl, AcidArmorUsers
+	jr z, .check_species_list
 	cp TACKLE_SCRATCH
 	ld de, ANIM_SCRATCH
 	ld hl, ScratchUsers
@@ -6855,6 +6865,10 @@ MoveNameVariants:
 ; move, Pokemon that use the variant, displayed name. First match wins.
 	db METRONOME
 	dw TransformUsers, .Transform
+	db BARRIER
+	dw IronDefenseUsers, .IronDefense
+	db BARRIER
+	dw AcidArmorUsers, .AcidArmor
 	db TACKLE_SCRATCH
 	dw ScratchUsers, .Scratch
 	db FURY_STRIKES
@@ -6872,6 +6886,8 @@ MoveNameVariants:
 	db 0
 
 .Transform:   db "Transform@"
+.IronDefense: db "Iron Defense@"
+.AcidArmor:   db "Acid Armor@"
 .Scratch:     db "Scratch@"
 .FuryAttack:  db "Fury Attack@"
 .Withdraw:    db "Withdraw@"
@@ -6891,6 +6907,25 @@ GetMetronomeFormIndex::
 	call GetSpeciesAndFormIndexFromHL
 	pop bc
 	ld a, 1
+	ret c
+	xor a
+	ret
+
+GetBarrierFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Barrier, 1 Iron Defense, 2 Acid Armor.
+	ld a, [wListMovesSpecies]
+	ld c, a
+	ld a, [wListMovesForm]
+	ld b, a
+	push bc
+	ld hl, IronDefenseUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ld a, 1
+	ret c
+	ld hl, AcidArmorUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 2
 	ret c
 	xor a
 	ret

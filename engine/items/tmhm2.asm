@@ -355,7 +355,21 @@ PrintMoveDescInBattle:
 
 GetMoveDesc:
 	cp METRONOME
+	jr z, .metronome
+	cp BARRIER
 	jr nz, .regular
+	; Barrier's slot doubles as Iron Defense and Acid Armor
+	farcall GetBarrierFormIndex
+	dec a
+	ld hl, IronDefenseDescription
+	ret z
+	dec a
+	ld hl, AcidArmorDescription
+	ret z
+	ld hl, BarrierDescription
+	ret
+
+.metronome
 	; Metronome's slot doubles as Transform (Ditto)
 	farcall GetMetronomeFormIndex
 	dec a
@@ -363,6 +377,7 @@ GetMoveDesc:
 	ret z
 	ld hl, MetronomeDescription
 	ret
+
 .regular
 	dec a
 	ld c, a

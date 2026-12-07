@@ -22,7 +22,7 @@ Moves::
 	move FIRE_PUNCH,      EFFECT_BURN_HIT,           75, FIRE,      100, 15,  20, PHYSICAL
 	move ICE_PUNCH,       EFFECT_FREEZE_HIT,         75, ICE,       100, 15,  20, PHYSICAL
 	move THUNDERPUNCH,    EFFECT_PARALYZE_HIT,       75, ELECTRIC,  100, 15,  20, PHYSICAL
-	move IRON_DEFENSE,    EFFECT_DEFENSE_UP_2,        0, STEEL,      -1, 15,   0, STATUS
+	move UNUSED_MOVE_6,   EFFECT_NORMAL_HIT,         40, NORMAL,    100, 35,   0, PHYSICAL
 	move X_SCISSOR,       EFFECT_NORMAL_HIT,         80, BUG,       100, 15,   0, PHYSICAL
 	move NIGHT_SLASH,     EFFECT_NORMAL_HIT,         70, DARK,      100, 15,   0, PHYSICAL
 	move AIR_SLASH,       EFFECT_FLINCH_HIT,         80, FLYING,     95, 15,  30, SPECIAL
@@ -78,7 +78,7 @@ else
 	move SING,            EFFECT_SLEEP,               0, FAIRY,      65, 10,   0, STATUS
 	move SUPERSONIC,      EFFECT_CONFUSE,             0, FLYING,     85, 15,   0, STATUS
 endc
-	move ACID_ARMOR,      EFFECT_DEFENSE_UP_2,        0, POISON,     -1, 20,   0, STATUS
+	move UNUSED_MOVE_7,   EFFECT_NORMAL_HIT,         40, NORMAL,    100, 35,   0, PHYSICAL
 	move DISABLE,         EFFECT_DISABLE,             0, DARK,      100, 20,   0, STATUS
 	move ACID,            EFFECT_SP_DEF_DOWN_HIT,    65, POISON,    100, 20, 100, SPECIAL
 	move EMBER,           EFFECT_BURN_HIT,           40, FIRE,      100, 25,  10, SPECIAL

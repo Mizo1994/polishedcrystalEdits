@@ -15,7 +15,7 @@
 	const FIRE_PUNCH    ; $07
 	const ICE_PUNCH     ; $08
 	const THUNDERPUNCH  ; $09
-	const IRON_DEFENSE  ; $0a (was Scratch's slot)
+	const UNUSED_MOVE_6 ; $0a (free slot; Iron Defense is now BARRIER for some Pokemon)
 	const X_SCISSOR     ; $0b
 	const NIGHT_SLASH   ; $0c
 	const AIR_SLASH     ; $0d
@@ -54,7 +54,7 @@
 	const ROAR          ; $2e
 	const SING          ; $2f
 	const SUPERSONIC    ; $30
-	const ACID_ARMOR    ; $31 (was Sonic Boom's slot)
+	const UNUSED_MOVE_7 ; $31 (free slot; Acid Armor is now BARRIER for some Pokemon)
 	const DISABLE       ; $32
 	const ACID          ; $33
 	const EMBER         ; $34
@@ -277,6 +277,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_ICE_FANG           ; $105
 	const ANIM_HARDEN             ; $106
 	const ANIM_SCRATCH            ; $107
+	const ANIM_IRON_DEFENSE       ; $108 (Barrier move ID)
+	const ANIM_ACID_ARMOR         ; $109 (Barrier move ID)
 	const ANIM_TRANSFORM          ; $108 (Metronome move ID, Ditto)
 
 	const ANIM_SLP                ; $10a
