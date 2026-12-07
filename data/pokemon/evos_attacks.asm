@@ -3725,8 +3725,8 @@ endc
 	evo_data EVOLVE_LEVEL, 14, QUILAVA
 	learnset 1, DEFENSE_CURL ; TEMP TEST (was Tackle)
 	learnset 1, IRON_DEFENSE ; TEMP TEST (was Leer)
-	learnset 5, ACID_ARMOR ; TEMP TEST (was Smokescreen)
-	learnset 5, METRONOME ; TEMP TEST
+	learnset 1, ACID_ARMOR ; TEMP TEST (was Smokescreen)
+	learnset 1, METRONOME ; TEMP TEST
 	learnset 8, EMBER
 	learnset 13, QUICK_ATTACK
 	learnset 19, FLAME_CHARGE ; Flame Wheel → Defense Curl
