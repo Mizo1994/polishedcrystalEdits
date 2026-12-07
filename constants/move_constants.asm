@@ -15,7 +15,7 @@
 	const FIRE_PUNCH    ; $07
 	const ICE_PUNCH     ; $08
 	const THUNDERPUNCH  ; $09
-	const UNUSED_MOVE_6 ; $0a (free slot; Iron Defense is now BARRIER_ARMOR for some Pokemon)
+	const UNUSED_MOVE_6 ; $0a (free slot; Iron Defense is now BARRIER_IRON_DEFENSE_ACID_ARMOR for some Pokemon)
 	const X_SCISSOR     ; $0b
 	const NIGHT_SLASH   ; $0c
 	const AIR_SLASH     ; $0d
@@ -54,7 +54,7 @@
 	const ROAR          ; $2e
 	const SING_HYPNOSIS          ; $2f
 	const SUPERSONIC    ; $30
-	const UNUSED_MOVE_7 ; $31 (free slot; Acid Armor is now BARRIER_ARMOR for some Pokemon)
+	const UNUSED_MOVE_7 ; $31 (free slot; Acid Armor is now BARRIER_IRON_DEFENSE_ACID_ARMOR for some Pokemon)
 	const DISABLE       ; $32
 	const ACID          ; $33
 	const EMBER         ; $34
@@ -117,7 +117,7 @@
 	const CONFUSE_RAY   ; $6d
 	const AQUA_TAIL     ; $6e
 	const DEFENSE_CURL  ; $6f
-	const BARRIER_ARMOR       ; $70
+	const BARRIER_IRON_DEFENSE_ACID_ARMOR       ; $70
 	const LIGHT_SCREEN  ; $71
 	const HAZE          ; $72
 	const REFLECT       ; $73

@@ -1516,7 +1516,7 @@ endc
 	learnset 28, LIGHT_SCREEN ; Psycho Cut → egg move
 	learnset 30, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 31, RECOVER
-	learnset 33, BARRIER_ARMOR ; Telekinesis → egg move
+	learnset 33, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Telekinesis → egg move
 	learnset 36, BATON_PASS ; Ally Switch → new move
 	learnset 38, PSYCHIC_M
 	learnset 41, CALM_MIND
@@ -1536,7 +1536,7 @@ endc
 	learnset 28, LIGHT_SCREEN ; Psycho Cut → egg move
 	learnset 30, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 31, RECOVER
-	learnset 33, BARRIER_ARMOR ; Telekinesis → egg move
+	learnset 33, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Telekinesis → egg move
 	learnset 36, BATON_PASS ; Ally Switch → new move
 	learnset 38, PSYCHIC_M
 	learnset 41, CALM_MIND
@@ -1676,7 +1676,7 @@ endc
 	learnset 19, WRAP
 	learnset 22, CONFUSE_RAY ; Acid Spray → event move
 	learnset 25, BUBBLE_BEAM
-	learnset 28, BARRIER_ARMOR
+	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 31, POISON_JAB
 	learnset 34, VENOSHOCK ; Brine → tutor move
 	learnset 37, SCREECH
@@ -1695,7 +1695,7 @@ endc
 	learnset 19, WRAP
 	learnset 22, CONFUSE_RAY ; Acid Spray → event move
 	learnset 25, BUBBLE_BEAM
-	learnset 28, BARRIER_ARMOR
+	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 32, POISON_JAB
 	learnset 36, VENOSHOCK ; Brine → tutor move
 	learnset 40, SCREECH
@@ -2256,7 +2256,7 @@ endc
 	learnset 37, AURORA_BEAM
 	learnset 40, WHIRLPOOL
 	learnset 44, EXPLOSION ; Brine → RBY TM move
-	learnset 49, BARRIER_ARMOR ; Iron Defense → egg move
+	learnset 49, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense → egg move
 	learnset 52, ICE_BEAM
 	learnset 56, SHELL_SMASH
 	learnset 61, HYDRO_PUMP
@@ -2372,7 +2372,7 @@ endc
 	learnset 21, CALM_MIND ; Meditate → TM move
 	learnset 25, PSYBEAM
 	learnset 29, TRI_ATTACK ; Wake-Up Slap → RBY TM move
-	learnset 33, BARRIER_ARMOR ; Psych Up → egg move
+	learnset 33, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Psych Up → egg move
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, BELLY_DRUM ; Synchronoise → event move
 	learnset 41, ZEN_HEADBUTT
@@ -2393,7 +2393,7 @@ endc
 	learnset 21, CALM_MIND ; Meditate → TM move
 	learnset 25, PSYBEAM
 	learnset 29, TRI_ATTACK ; Wake-Up Slap → RBY TM move
-	learnset 33, BARRIER_ARMOR ; Psych Up → egg move
+	learnset 33, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Psych Up → egg move
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, BELLY_DRUM ; Synchronoise → event move
 	learnset 41, ZEN_HEADBUTT
@@ -2981,7 +2981,7 @@ endc
 	learnset 60, TRI_ATTACK ; RBY TM move
 
 	evos_attacks MrMimePlain
-	learnset 1, BARRIER_ARMOR
+	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 1, CONFUSION
 	learnset 4, SING_HYPNOSIS ; Copycat → egg move
 	learnset 8, CALM_MIND ; Meditate → TM move
@@ -3266,7 +3266,7 @@ endc
 	learnset 17, WATER_PULSE
 	learnset 20, AURORA_BEAM
 	learnset 25, RECOVER ; Aqua Ring → similar move
-	learnset 29, BARRIER_ARMOR ; Acid Armor → similar move
+	learnset 29, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Acid Armor → similar move
 	learnset 33, HAZE
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, SING_HYPNOSIS
@@ -3328,7 +3328,7 @@ endc
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 34, THUNDER_WAVE ; Recycle → TM move
-	learnset 40, BARRIER_ARMOR ; Discharge → event move
+	learnset 40, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Discharge → event move
 	learnset 45, THUNDERBOLT ; Lock-On → TM move
 	learnset 50, TRI_ATTACK
 	learnset 56, MIRROR_COAT ; Magic Coat → new move
@@ -3570,7 +3570,7 @@ endc
 	learnset 25, AGILITY
 	learnset 31, DRAGONBREATH ; Dragon Tail → GSC TM move
 	learnset 35, AQUA_TAIL
-	learnset 41, BARRIER_ARMOR ; Dragon Rush → event move
+	learnset 41, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Dragon Rush → event move
 	learnset 45, SAFEGUARD
 	learnset 51, DRAGON_DANCE
 	learnset 55, OUTRAGE
@@ -3588,7 +3588,7 @@ endc
 	learnset 25, AGILITY
 	learnset 33, DRAGONBREATH ; Dragon Tail → GSC TM move
 	learnset 39, AQUA_TAIL
-	learnset 47, BARRIER_ARMOR ; Dragon Rush → event move
+	learnset 47, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Dragon Rush → event move
 	learnset 53, SAFEGUARD
 	learnset 61, DRAGON_DANCE
 	learnset 67, OUTRAGE
@@ -3612,7 +3612,7 @@ endc
 	learnset 25, AGILITY
 	learnset 33, DRAGONBREATH ; Dragon Tail → GSC TM move
 	learnset 39, AQUA_TAIL
-	learnset 47, BARRIER_ARMOR ; Dragon Rush → event move
+	learnset 47, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Dragon Rush → event move
 	learnset 53, SAFEGUARD
 	learnset 61, DRAGON_DANCE
 	learnset 67, OUTRAGE
@@ -3628,7 +3628,7 @@ endc
 	learnset 10, SAFEGUARD
 	learnset 19, SWIFT
 	learnset 28, FUTURE_SIGHT
-	learnset 37, BARRIER_ARMOR ; Psych Up → Barrier
+	learnset 37, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Psych Up → Barrier
 	learnset 46, RECOVER
 	learnset 55, PSYCHIC_M
 	learnset 64, POWER_GEM ; Barrier → SV TM move
@@ -3645,7 +3645,7 @@ endc
 	learnset 10, HEADBUTT ; Mega Punch → TM move
 	learnset 20, METRO_TRANSFORM
 	learnset 30, PSYCHIC_M
-	learnset 40, BARRIER_ARMOR
+	learnset 40, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 50, ANCIENTPOWER
 	learnset 60, BATON_PASS ; Amnesia → Baton Pass
 	learnset 70, SAFEGUARD ; Me First → Mewtwo move
@@ -3657,7 +3657,7 @@ endc
 	evo_data EVOLVE_LEVEL, 16, BAYLEEF
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, FIRE_PUNCH ; TEMP TEST (was Growl)
-	learnset 1, BARRIER_ARMOR ; TEMP TEST
+	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR ; TEMP TEST
 	learnset 1, METRO_TRANSFORM ; TEMP TEST
 	learnset 6, RAZOR_LEAF
 	learnset 9, POISONPOWDER
@@ -3725,7 +3725,7 @@ endc
 	evos_attacks Cyndaquil
 	evo_data EVOLVE_LEVEL, 14, QUILAVA
 	learnset 1, DEFENSE_CURL ; TEMP TEST (was Tackle)
-	learnset 1, BARRIER_ARMOR ; TEMP TEST (was Leer)
+	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR ; TEMP TEST (was Leer)
 	learnset 1, METRO_TRANSFORM ; TEMP TEST
 	learnset 1, SING_HYPNOSIS ; TEMP TEST (shows as Hypnosis)
 	learnset 8, EMBER
@@ -3807,7 +3807,7 @@ endc
 	evos_attacks Totodile
 	evo_data EVOLVE_LEVEL, 18, CROCONAW
 	learnset 1, ICE_PUNCH ; TEMP TEST (was Tackle; shows as Ice Fang)
-	learnset 1, BARRIER_ARMOR ; TEMP TEST (was Leer)
+	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR ; TEMP TEST (was Leer)
 	learnset 1, METRO_TRANSFORM ; TEMP TEST
 	learnset 1, SING_HYPNOSIS ; TEMP TEST
 	learnset 6, WATER_GUN
@@ -3968,7 +3968,7 @@ endc
 	learnset 12, REFLECT
 	learnset 12, SAFEGUARD
 	learnset 15, MACH_PUNCH
-	learnset 19, BARRIER_ARMOR ; Silver Wind → event move
+	learnset 19, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Silver Wind → event move
 	learnset 22, DIZZY_PUNCH ; Comet Punch → new move
 	learnset 26, BATON_PASS
 	learnset 29, AGILITY
@@ -3986,7 +3986,7 @@ endc
 	learnset 12, REFLECT
 	learnset 12, SAFEGUARD
 	learnset 15, MACH_PUNCH
-	learnset 20, BARRIER_ARMOR ; Silver Wind → event move
+	learnset 20, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Silver Wind → event move
 	learnset 24, DIZZY_PUNCH ; Comet Punch → new move
 	learnset 24, FIRE_PUNCH ; Comet Punch → new move
 	learnset 24, ICE_PUNCH ; Comet Punch → new move
@@ -5165,7 +5165,7 @@ endc
 	learnset 20, ICICLE_SPEAR ; Spike Cannon → egg move
 	learnset 23, CONFUSE_RAY ; Lucky Chant → egg move
 	learnset 27, ENDURE ; Brine → Endure
-	learnset 29, BARRIER_ARMOR ; Iron Defense → similar move
+	learnset 29, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense → similar move
 	learnset 31, ROCK_BLAST
 	learnset 35, RECOVER ; Endure → Recover
 	learnset 38, HYDRO_PUMP ; Aqua Ring → Sw/Sh move
@@ -5404,7 +5404,7 @@ endc
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 34, THUNDER_WAVE ; Recycle → TM move
-	learnset 40, BARRIER_ARMOR ; Discharge → event move
+	learnset 40, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Discharge → event move
 	learnset 45, THUNDERBOLT ; Lock-On → TM move
 	learnset 50, TRI_ATTACK
 	learnset 56, MIRROR_COAT ; Magic Coat → new move
@@ -5839,7 +5839,7 @@ evos_attacks Smeargle
 	evo_data EVOLVE_LOCATION, ICE_PATH, MR__MIME, GALARIAN_FORM
 	evo_data EVOLVE_LEVEL, 30, MR__MIME, PLAIN_FORM
 	evo_data EVOLVE_ITEM, ICE_STONE, MR__MIME, GALARIAN_FORM
-	learnset 1, BARRIER_ARMOR
+	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 1, CONFUSION
 	learnset 1, TACKLE_SCRATCH  ; Pound → similar move
 	learnset 4, SING_HYPNOSIS ; Copycat → egg move
@@ -5930,7 +5930,7 @@ evos_attacks Smeargle
 	evos_attacks Magnezone
 	learnset 1, TRI_ATTACK ; evolution move
 	learnset 1, MIRROR_COAT
-	learnset 1, BARRIER_ARMOR
+	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 1, SUPERSONIC
 	learnset 1, TACKLE_SCRATCH
 	learnset 5, THUNDERSHOCK
@@ -6120,7 +6120,7 @@ endc
 	learnset 20, ICE_SHARD ; Ice Fang → Ice Shard
 	learnset 20, ICE_PUNCH ; Ice Fang
 	learnset 25, HAIL ; Ice Shard → Hail
-	learnset 29, BARRIER_ARMOR
+	learnset 29, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 33, MIRROR_COAT
 	learnset 35, SING_HYPNOSIS
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
@@ -6160,7 +6160,7 @@ endc
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 34, PAIN_SPLIT ; Embargo → HGSS tutor move
-	learnset 40, BARRIER_ARMOR ; Discharge → event move
+	learnset 40, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Discharge → event move
 	learnset 45, THUNDERBOLT ; Lock-On → TM move
 	learnset 50, TRI_ATTACK
 	learnset 56, MIRROR_COAT ; Magic Coat → new move
