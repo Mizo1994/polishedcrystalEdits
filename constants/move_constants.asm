@@ -211,7 +211,7 @@
 	const ENDURE        ; $cb
 	const CHARM         ; $cc
 	const ROLLOUT       ; $cd
-	const UNUSED_MOVE_3 ; $ce (free slot; was False Swipe)
+	const CEASELESS_EDGE_STONE_AXE ; $ce (Ceaseless Edge; Stone Axe for Kleavor)
 	const SWAGGER       ; $cf
 	const SHELL_SMASH   ; $d0
 	const SPARK         ; $d1

@@ -3,6 +3,7 @@ CriticalHitMoves:
 	db NIGHT_SLASH
 	db RAZOR_LEAF
 	db CRABHAMMER
+	db CEASELESS_EDGE_STONE_AXE
 	db CUT
 	db SLASH
 	db AEROBLAST

@@ -138,6 +138,7 @@ BattleCommandPointers:
 	command roost
 	command skillswap
 	command trick
+	command ceaselessspikes
 	command toxic
 	command gyroball
 	command checkpowder

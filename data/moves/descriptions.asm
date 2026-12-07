@@ -206,7 +206,7 @@ MoveDescriptions::
 	dw EndureDescription
 	dw CharmDescription
 	dw RolloutDescription
-	dw FalseSwipeDescription
+	dw CeaselessEdgeDescription
 	dw SwaggerDescription
 	dw ShellSmashDescription
 	dw SparkDescription
@@ -737,9 +737,9 @@ EndureDescription:
 	next "with at least 1HP."
 	done
 
-FalseSwipeDescription:
-	text "Leaves the foe"
-	next "with at least 1HP."
+CeaselessEdgeDescription:
+	text "Lays spikes, has a"
+	next "high crit rate."
 	done
 
 SolarBeamDescription:

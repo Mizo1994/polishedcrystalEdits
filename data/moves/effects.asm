@@ -2101,3 +2101,24 @@ FlareBlitz:
 	burntarget
 	posthiteffects
 	endmove
+
+CeaselessEdge:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	ceaselessspikes
+	postfainteffects
+	posthiteffects
+	endmove

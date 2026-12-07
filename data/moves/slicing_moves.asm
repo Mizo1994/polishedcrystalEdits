@@ -1,5 +1,6 @@
 SlicingMoves:
 	db AERIAL_ACE
+	db CEASELESS_EDGE_STONE_AXE
 	db AIR_SLASH
 	db CUT
 	db DRAGON_CLAW

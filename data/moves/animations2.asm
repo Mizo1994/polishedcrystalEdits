@@ -140,3 +140,17 @@ BattleAnim2_WorkUp:
 	anim_obj ANIM_OBJ_SWAGGER, 9, 0, 11, 0, $44
 	anim_wait 64
 	anim_ret
+
+BattleAnim2_CeaselessEdge:
+	; Ported from crystal-inheritance: Crabhammer-style hits (their Spikes
+	; scatter part was commented out there too).
+	anim_1gfx ANIM_GFX_HIT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $2, $0
+	anim_wait 48
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $3
+.loop
+	anim_sound 63, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, -15, 0,   7, 0, $0
+	anim_wait 12
+	anim_loop 3, .loop
+	anim_ret

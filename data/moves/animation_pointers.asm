@@ -208,7 +208,7 @@ BattleAnimations::
 	fardw BattleAnim_Endure
 	fardw BattleAnim_Charm
 	fardw BattleAnim_Rollout
-	fardw BattleAnim_Scratch ; free slot (was False Swipe)
+	fardw2 BattleAnim2_CeaselessEdge
 	fardw BattleAnim_Swagger
 	fardw BattleAnim_ShellSmash
 	fardw BattleAnim_Spark

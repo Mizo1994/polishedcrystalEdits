@@ -18,6 +18,26 @@ BattleCommand_spikes:
 	ld hl, SpikesText
 	jmp StdBattleTextbox
 
+BattleCommand_ceaselessspikes:
+; Ceaseless Edge / Stone Axe: lay one layer of Spikes after the hit (no
+; animation, since the move animation already played). Does nothing if
+; the foe's side already has the maximum number of layers.
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wEnemyHazards
+	jr z, .got_hazards
+	ld hl, wPlayerHazards
+.got_hazards
+	ld a, [hl]
+	or ~HAZARDS_SPIKES
+	inc a
+	ret z
+	ld a, HAZARDS_SPIKES / 3
+	add [hl]
+	ld [hl], a
+	ld hl, SpikesText
+	jmp StdBattleTextbox
+
 BattleCommand_toxicspikes:
 	ldh a, [hBattleTurn]
 	and a

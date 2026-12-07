@@ -259,7 +259,7 @@ endc
 	move ENDURE,          EFFECT_ENDURE,              0, NORMAL,     -1, 10,   0, STATUS
 	move CHARM,           EFFECT_ATTACK_DOWN_2,       0, FAIRY,     100, 20,   0, STATUS
 	move ROLLOUT,         EFFECT_ROLLOUT,            30, ROCK,       90, 20,   0, PHYSICAL
-	move UNUSED_MOVE_3,   EFFECT_FALSE_SWIPE,        60, NORMAL,    100, 25,   0, PHYSICAL
+	move CEASELESS_EDGE_STONE_AXE, EFFECT_CEASELESS_EDGE, 65, DARK,       90, 15,   0, PHYSICAL
 	move SWAGGER,         EFFECT_SWAGGER,             0, DARK,       85, 15, 100, STATUS
 	move SHELL_SMASH,     EFFECT_SHELL_SMASH,         0, NORMAL,     -1, 15,   0, STATUS
 	move SPARK,           EFFECT_PARALYZE_HIT,       65, ELECTRIC,  100, 20,  30, PHYSICAL

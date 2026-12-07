@@ -3648,7 +3648,7 @@ endc
 	evo_data EVOLVE_LEVEL, 16, BAYLEEF
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; TEMP TEST (was Growl) - shows as Confuse Ray
-	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR ; TEMP TEST
+	learnset 1, CEASELESS_EDGE_STONE_AXE ; TEMP TEST (shows as Cease. Edge)
 	learnset 1, GROWTH ; TEMP TEST (plain Growth)
 	learnset 6, RAZOR_LEAF
 	learnset 9, POISONPOWDER
@@ -3716,7 +3716,7 @@ endc
 	evos_attacks Cyndaquil
 	evo_data EVOLVE_LEVEL, 14, QUILAVA
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; TEMP TEST (was Tackle) - plain Supersonic
-	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR ; TEMP TEST (was Leer)
+	learnset 1, CEASELESS_EDGE_STONE_AXE ; TEMP TEST (shows as Stone Axe)
 	learnset 1, FELL_STINGER ; TEMP TEST (was Metronome/Transform)
 	learnset 1, GROWTH ; TEMP TEST (shows as Work Up)
 	learnset 8, EMBER
@@ -6291,7 +6291,7 @@ endc
 	learnset 41, X_SCISSOR
 	learnset 45, CRUNCH ; Night Slash → Prism tutor move
 	learnset 49, CLOSE_COMBAT ; Double Hit → SV TM move
-	learnset 50, STONE_EDGE ; Stone Axe → new move
+	learnset 50, CEASELESS_EDGE_STONE_AXE ; Stone Axe
 	learnset 57, SWORDS_DANCE
 	learnset 65, NIGHT_SLASH
 
