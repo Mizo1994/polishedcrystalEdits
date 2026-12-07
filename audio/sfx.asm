@@ -5705,4 +5705,15 @@ Sfx_OWWhirlpool:
 	noise_note 15, 15, 4, 65
 	sound_ret
 
+Sfx_DeepPoisonSting:
+	channel_count 1
+	channel 8, .Ch8
+
+.Ch8:
+	noise_note 3, 15, 1, 85
+	noise_note 6, 15, 2, 84
+	noise_note 15, 15, 4, 83
+	noise_note 15, 12, 5, 82
+	sound_ret
+
 ENDSECTION

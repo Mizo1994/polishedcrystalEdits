@@ -218,4 +218,5 @@ SFX:
 	fardw Sfx_Gravity
 	fardw Sfx_OWWhirlpool
 	fardw Sfx_Thunderbolt
+	fardw Sfx_DeepPoisonSting
 	assert_table_length NUM_SFX

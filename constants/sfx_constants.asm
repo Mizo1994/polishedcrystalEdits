@@ -217,4 +217,5 @@
 	const SFX_GRAVITY                     ; d4
 	const SFX_OW_WHIRLPOOL                ; d5
 	const SFX_THUNDERBOLT                 ; d5
+	const SFX_DEEP_POISON_STING           ; d6
 DEF NUM_SFX EQU const_value

@@ -69,11 +69,9 @@ BattleAnim2_FellStinger:
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE
 	anim_2gfx ANIM_GFX_HORN, ANIM_GFX_SHINE
 	anim_call BattleAnim2_UserObj_2Row
+	anim_sound 0, 1, SFX_DEEP_POISON_STING
 	anim_obj ANIM_OBJ_LARGE_NEEDLE,   8, 0,  11, 4, $14
 	anim_wait 17
-	anim_obj ANIM_OBJ_LARGE_STUCK_NEEDLE, 132, 58, $0
-	anim_sound 0, 1, SFX_POISON_STING
-	anim_wait 4
 	anim_sound 0, 1, SFX_ZAP_CANNON
 	anim_bgp $1b
 	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
@@ -85,12 +83,9 @@ BattleAnim2_FellStinger:
 	anim_wait 32
 	anim_incbgeffect ANIM_BG_NIGHT_SHADE
 	anim_wait 8
-	anim_sound 0, 1, SFX_ZAP_CANNON
 	anim_bgeffect ANIM_BG_TELEPORT, $0, $0, $0
 	anim_obj ANIM_OBJ_GLIMMER, 44, 96, $0
-	anim_wait 4
-	anim_sound 0, 1, SFX_ZAP_CANNON
-	anim_wait 64
+	anim_wait 68
 	anim_incbgeffect ANIM_BG_TELEPORT
 	anim_call BattleAnim2_ShowMon_1
 	anim_bgp $e4
