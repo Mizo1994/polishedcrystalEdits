@@ -140,7 +140,7 @@ VulpixPlainEggSpeciesMoves:
 	db FLAME_CHARGE
 	db DISABLE
 	db FLARE_BLITZ
-	db SING
+	db SING_HYPNOSIS
 	db SNARL ;SNARL
 	db FEINT_ATTACK
 	db EXTRASENSORY
@@ -153,7 +153,7 @@ VulpixAlolanEggSpeciesMoves:
 	dp VULPIX, ALOLAN_FORM
 	db DISABLE
 	db BLIZZARD
-	db SING
+	db SING_HYPNOSIS
 	db FEINT_ATTACK
 	db EXTRASENSORY
 	db CHARM
@@ -165,7 +165,7 @@ ZubatEggSpeciesMoves:
 	dp ZUBAT, PLAIN_FORM
 	db FEINT_ATTACK
 	db GUST
-	db SING
+	db SING_HYPNOSIS
 	db NASTY_PLOT
 	db PURSUIT
 	db QUICK_ATTACK
@@ -225,7 +225,7 @@ DiglettAlolanEggSpeciesMoves:
 MeowthPlainEggSpeciesMoves:
 	dp MEOWTH, PLAIN_FORM
 	db CHARM
-	db SING
+	db SING_HYPNOSIS
 	db AMNESIA
 	db SNARL ;SNARL
 	db LEER
@@ -235,7 +235,7 @@ MeowthPlainEggSpeciesMoves:
 MeowthAlolanEggSpeciesMoves:
 	dp MEOWTH, ALOLAN_FORM
 	db CHARM
-	db SING
+	db SING_HYPNOSIS
 	db AMNESIA
 	db SNARL ;SNARL
 	db LEER
@@ -245,7 +245,7 @@ MeowthAlolanEggSpeciesMoves:
 MeowthGalarianEggSpeciesMoves:
 	dp MEOWTH, GALARIAN_FORM
 	db CHARM
-	db SING
+	db SING_HYPNOSIS
 	db AMNESIA
 	db SNARL ;SNARL
 	db LEER
@@ -259,7 +259,7 @@ PsyduckEggSpeciesMoves:
 	db ENCORE
 	db FORESIGHT
 	db FUTURE_SIGHT
-	db SING
+	db SING_HYPNOSIS
 	db PSYBEAM
 	db ICE_BEAM
 	db LIGHT_SCREEN
@@ -318,7 +318,7 @@ PoliwagEggSpeciesMoves:
 
 AbraEggSpeciesMoves:
 	dp ABRA, PLAIN_FORM
-	db BARRIER
+	db BARRIER_IRON_ACID
 	db ENCORE
 	db LIGHT_SCREEN
 	db KNOCK_OFF
@@ -370,7 +370,7 @@ PonytaPlainEggSpeciesMoves:
 	dp PONYTA, PLAIN_FORM
 	db CHARM
 	db DOUBLE_KICK
-	db SING
+	db SING_HYPNOSIS
 	db HEALINGLIGHT
 	db THRASH
 	db QUICK_ATTACK
@@ -382,7 +382,7 @@ PonytaGalarianEggSpeciesMoves:
 	dp PONYTA, GALARIAN_FORM
 	db CHARM
 	db DOUBLE_KICK
-	db SING
+	db SING_HYPNOSIS
 	db HEALINGLIGHT
 	db THRASH
 	db QUICK_ATTACK
@@ -477,7 +477,7 @@ GrimerAlolanEggSpeciesMoves:
 
 ShellderEggSpeciesMoves:
 	dp SHELLDER, PLAIN_FORM
-	db BARRIER
+	db BARRIER_IRON_ACID
 	db BUBBLE_BEAM
 	db RAPID_SPIN
 	db SCREECH
@@ -508,7 +508,7 @@ OnixEggSpeciesMoves:
 
 DrowzeeEggSpeciesMoves:
 	dp DROWZEE, PLAIN_FORM
-	db BARRIER
+	db BARRIER_IRON_ACID
 	db LIGHT_SCREEN
 	db BELLY_DRUM
 	db $ff
@@ -960,7 +960,7 @@ SnubbullEggSpeciesMoves:
 	dp SNUBBULL, PLAIN_FORM
 	db FEINT_ATTACK
 	db LEER
-	db METRONOME
+	db METRONOME_TRANSFORM
 	db SNARL ;SNARL
 	db REFLECT
 	db CRUNCH
@@ -1058,7 +1058,7 @@ SwinubEggSpeciesMoves:
 
 CorsolaPlainEggSpeciesMoves:
 	dp CORSOLA, PLAIN_FORM
-	db BARRIER
+	db BARRIER_IRON_ACID
 	db CONFUSE_RAY
 	db HAZE
 	db AMNESIA
@@ -1072,7 +1072,7 @@ CorsolaPlainEggSpeciesMoves:
 
 CorsolaGalarianEggSpeciesMoves:
 	dp CORSOLA, GALARIAN_FORM
-	db BARRIER
+	db BARRIER_IRON_ACID
 	db CONFUSE_RAY
 	db HAZE
 	db AMNESIA
@@ -1163,7 +1163,7 @@ SmoochumEggSpeciesMoves:
 
 ElekidEggSpeciesMoves:
 	dp ELEKID, PLAIN_FORM
-	db BARRIER
+	db BARRIER_IRON_ACID
 	db CROSS_CHOP
 	db KARATE_CHOP
 	db BULK_UP
@@ -1171,7 +1171,7 @@ ElekidEggSpeciesMoves:
 
 MagbyEggSpeciesMoves:
 	dp MAGBY, PLAIN_FORM
-	db BARRIER
+	db BARRIER_IRON_ACID
 	db BELLY_DRUM
 	db CROSS_CHOP
 	db FLARE_BLITZ
@@ -1228,7 +1228,7 @@ MimeJrEggSpeciesMoves:
 	dp MIME_JR_, PLAIN_FORM
 	db CONFUSE_RAY
 	db FUTURE_SIGHT
-	db SING
+	db SING_HYPNOSIS
 	db NASTY_PLOT
 	db TRICK
 	db $ff
@@ -1270,7 +1270,7 @@ FeebasEggSpeciesMoves:
 	db CONFUSE_RAY
 	db DRAGONBREATH
 	db HAZE
-	db SING
+	db SING_HYPNOSIS
 	db MIRROR_COAT
 	db $ff
 

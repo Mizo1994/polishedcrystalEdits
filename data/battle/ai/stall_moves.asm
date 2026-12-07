@@ -3,7 +3,7 @@
 
 StallMoves:
 	db AGILITY
-	db BARRIER
+	db BARRIER_IRON_ACID
 	db BULK_UP
 	db CALM_MIND
 	db CONVERSION

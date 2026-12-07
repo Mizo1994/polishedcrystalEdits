@@ -15,7 +15,7 @@
 	const FIRE_PUNCH    ; $07
 	const ICE_PUNCH     ; $08
 	const THUNDERPUNCH  ; $09
-	const UNUSED_MOVE_6 ; $0a (free slot; Iron Defense is now BARRIER for some Pokemon)
+	const UNUSED_MOVE_6 ; $0a (free slot; Iron Defense is now BARRIER_IRON_ACID for some Pokemon)
 	const X_SCISSOR     ; $0b
 	const NIGHT_SLASH   ; $0c
 	const AIR_SLASH     ; $0d
@@ -52,9 +52,9 @@
 	const BITE          ; $2c
 	const GROWL         ; $2d
 	const ROAR          ; $2e
-	const SING          ; $2f
+	const SING_HYPNOSIS          ; $2f
 	const SUPERSONIC    ; $30
-	const UNUSED_MOVE_7 ; $31 (free slot; Acid Armor is now BARRIER for some Pokemon)
+	const UNUSED_MOVE_7 ; $31 (free slot; Acid Armor is now BARRIER_IRON_ACID for some Pokemon)
 	const DISABLE       ; $32
 	const ACID          ; $33
 	const EMBER         ; $34
@@ -100,7 +100,7 @@
 	const TOXIC         ; $5c
 	const CONFUSION     ; $5d
 	const PSYCHIC_M     ; $5e
-	const UNUSED_MOVE_8 ; $5f (free slot; Hypnosis is now SING for some Pokemon)
+	const UNUSED_MOVE_8 ; $5f (free slot; Hypnosis is now SING_HYPNOSIS for some Pokemon)
 	const HONE_CLAWS    ; $60
 	const AGILITY       ; $61
 	const QUICK_ATTACK  ; $62
@@ -117,13 +117,13 @@
 	const CONFUSE_RAY   ; $6d
 	const AQUA_TAIL     ; $6e
 	const DEFENSE_CURL  ; $6f
-	const BARRIER       ; $70
+	const BARRIER_IRON_ACID       ; $70
 	const LIGHT_SCREEN  ; $71
 	const HAZE          ; $72
 	const REFLECT       ; $73
 	const FOCUS_ENERGY  ; $74
 	const FLASH_CANNON  ; $75
-	const METRONOME     ; $76
+	const METRONOME_TRANSFORM     ; $76
 	const SCALD         ; $77
 	const TRICK_ROOM    ; $78
 	const SKILL_SWAP    ; $79
@@ -149,7 +149,7 @@
 	const LEECH_LIFE    ; $8d
 	const DRAINING_KISS ; $8e
 	const BRAVE_BIRD    ; $8f
-	const UNUSED_MOVE_4 ; $90 (free slot; Transform is now METRONOME for Ditto)
+	const UNUSED_MOVE_4 ; $90 (free slot; Transform is now METRONOME_TRANSFORM for Ditto)
 	const WATER_PULSE   ; $91
 	const DIZZY_PUNCH   ; $92
 	const SPORE         ; $93

@@ -3,7 +3,7 @@
 UsefulMoves:
 ; Moves that are usable all-around.
 	db DOUBLE_EDGE
-	db SING
+	db SING_HYPNOSIS
 	db FLAMETHROWER
 	db HYDRO_PUMP
 	db SURF

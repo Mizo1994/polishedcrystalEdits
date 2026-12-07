@@ -19,7 +19,7 @@ SpecialGiveShinyDitto:
 	call GetBaseData
 	ld a, EVERSTONE
 	ld [hli], a
-	ld a, METRONOME
+	ld a, METRONOME_TRANSFORM
 	ld [hli], a
 	xor a
 rept NUM_MOVES - 1

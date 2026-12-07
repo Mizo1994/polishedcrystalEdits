@@ -4877,9 +4877,9 @@ AdjustBattleMoveType:
 GetMoveVariantType::
 ; input: a = move, c = species, b = form
 ; output: carry and a = type if this Pokemon uses a type variant of the move
-	cp BARRIER
+	cp BARRIER_IRON_ACID
 	jr z, .barrier
-	cp SING
+	cp SING_HYPNOSIS
 	jr z, .sing
 	and a ; clear carry
 	ret
@@ -4912,7 +4912,7 @@ CheckUserMoveIsSound::
 	push bc
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	cp SING
+	cp SING_HYPNOSIS
 	jr nz, .check_list
 	ld hl, wBattleMonSpecies
 	call GetUserMonAttr
@@ -4923,7 +4923,7 @@ CheckUserMoveIsSound::
 	ld b, [hl]
 	ld hl, HypnosisUsers
 	call GetSpeciesAndFormIndexFromHL
-	ld a, SING
+	ld a, SING_HYPNOSIS
 	jr nc, .check_list
 	and a ; Hypnosis: not a sound move
 	jr .done
@@ -6838,22 +6838,22 @@ CheckBattleAnimSubstitution:
 	ld de, ANIM_ICE_FANG
 	ld hl, ElemFangUsers
 	jr z, .check_species_list
-	cp METRONOME
+	cp METRONOME_TRANSFORM
 	ld de, ANIM_TRANSFORM
 	ld hl, TransformUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
-	cp SING
+	cp SING_HYPNOSIS
 	ld de, ANIM_HYPNOSIS
 	ld hl, HypnosisUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
-	cp BARRIER
+	cp BARRIER_IRON_ACID
 	ld de, ANIM_IRON_DEFENSE
 	ld hl, IronDefenseUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
-	cp BARRIER
+	cp BARRIER_IRON_ACID
 	ld de, ANIM_ACID_ARMOR
 	ld hl, AcidArmorUsers
 	jr z, .check_species_list
@@ -6959,13 +6959,13 @@ AdjustMoveNameForSpecies::
 
 MoveNameVariants:
 ; move, Pokemon that use the variant, displayed name. First match wins.
-	db METRONOME
+	db METRONOME_TRANSFORM
 	dw TransformUsers, .Transform
-	db SING
+	db SING_HYPNOSIS
 	dw HypnosisUsers, .Hypnosis
-	db BARRIER
+	db BARRIER_IRON_ACID
 	dw IronDefenseUsers, .IronDefense
-	db BARRIER
+	db BARRIER_IRON_ACID
 	dw AcidArmorUsers, .AcidArmor
 	db TACKLE_SCRATCH
 	dw ScratchUsers, .Scratch

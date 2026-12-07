@@ -7,7 +7,7 @@ SoundMoves::
 	db ROAR
 	db SCREECH
 	db SNARL
-	db SING
+	db SING_HYPNOSIS
 	db SUPERSONIC
 	db HEAL_BELL
 	db -1
