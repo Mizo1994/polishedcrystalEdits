@@ -480,6 +480,7 @@ DEF NUM_ANIM_OBJS EQU const_value
 	const BATTLEANIMFUNC_RADIAL_MOVE_IN
 	const BATTLEANIMFUNC_NIGHT_SLASH
 	const BATTLEANIMFUNC_STEAM_ENGULF
+	const BATTLEANIMFUNC_METEOR_FALL
 DEF NUM_BATTLEANIMFUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)
