@@ -85,20 +85,20 @@ BattleAnimFrameData:
 	dw .Frameset_52 ; 52
 	dw .Frameset_SteamPuffSmall ; BATTLEANIMFRAMESET_STEAM_PUFF_SMALL
 	dw .Frameset_54 ; 54
-	dw .Frameset_55 ; 55
+	dw .Frameset_RockPolish5DegR ; 55 (Rock Polish)
 	dw .Frameset_56 ; 56
 	dw .Frameset_57 ; 57
 	dw .Frameset_58 ; 58
 	dw .Frameset_59 ; 59
-	dw .Frameset_5a ; 5a
-	dw .Frameset_5b ; 5b
+	dw .Frameset_RockPolish45DegR ; 5a (Rock Polish)
+	dw .Frameset_RockPolish85DegR ; 5b (Rock Polish)
 	dw .Frameset_5c ; 5c
 	dw .Frameset_5d ; 5d
-	dw .Frameset_5e ; 5e
+	dw .Frameset_RockPolish5DegL ; 5e (Rock Polish)
 	dw .Frameset_5f ; 5f
 	dw .Frameset_60 ; 60
 	dw .Frameset_61 ; 61
-	dw .Frameset_62 ; 62
+	dw .Frameset_RockPolish45DegL ; 62 (Rock Polish)
 	dw .Frameset_Amnesia1                ; BATTLEANIMFRAMESET_AMNESIA_1
 	dw .Frameset_Amnesia2                ; BATTLEANIMFRAMESET_AMNESIA_2
 	dw .Frameset_Amnesia3_Recover        ; BATTLEANIMFRAMESET_AMNESIA_3_RECOVER
@@ -107,8 +107,8 @@ BattleAnimFrameData:
 	dw .Frameset_DigPile                 ; BATTLEANIMFRAMESET_DIG_PILE
 	dw .Frameset_69 ; 69
 	dw .Frameset_6a ; 6a
-	dw .Frameset_6b ; 6b
-	dw .Frameset_6c ; 6c
+	dw .Frameset_RockPolish85DegL ; 6b (Rock Polish)
+	dw .Frameset_RockPolish5DegRYFlip ; 6c (Rock Polish)
 	dw .Frameset_6d ; 6d
 	dw .Frameset_6e ; 6e
 	dw .Frameset_6f ; 6f
@@ -130,8 +130,8 @@ BattleAnimFrameData:
 	dw .Frameset_7f ; 7f
 	dw .Frameset_80 ; 80
 	dw .Frameset_81 ; 81
-	dw .Frameset_82 ; 82
-	dw .Frameset_83 ; 83
+	dw .Frameset_RockPolish45DegRYFlip ; 82 (Rock Polish)
+	dw .Frameset_RockPolish85DegRYFlip ; 83 (Rock Polish)
 	dw .Frameset_SeismicToss             ; BATTLEANIMFRAMESET_SEISMIC_TOSS
 	dw .Frameset_85 ; 85
 	dw .Frameset_86 ; 86
@@ -144,9 +144,9 @@ BattleAnimFrameData:
 	dw .Frameset_8d ; 8d
 	dw .Frameset_8e ; 8e
 	dw .Frameset_8f ; 8f
-	dw .Frameset_90 ; 90
-	dw .Frameset_91 ; 91
-	dw .Frameset_92 ; 92
+	dw .Frameset_RockPolish5DegLYFlip ; 90 (Rock Polish)
+	dw .Frameset_RockPolish45DegLYFlip ; 91 (Rock Polish)
+	dw .Frameset_RockPolish85DegLYFlip ; 92 (Rock Polish)
 	dw .Frameset_93 ; 93
 	dw .Frameset_94 ; 94
 	dw .Frameset_95 ; 95
@@ -1811,3 +1811,83 @@ BattleAnimFrameData:
 .Frameset_ShockWaveSparks:
 	battleoamframe BATTLEANIMOAMSET_82,  8
 	battleoamend
+
+.Frameset_RockPolish5DegR:
+	battleoamframe BATTLEANIMOAMSET_RP_103,  1
+	battleoamframe BATTLEANIMOAMSET_RP_104,  1
+	battleoamframe BATTLEANIMOAMSET_RP_105,  1
+	battleoamframe BATTLEANIMOAMSET_RP_106,  4
+	battleoamdelete
+
+.Frameset_RockPolish45DegR:
+	battleoamframe BATTLEANIMOAMSET_RP_107,  1
+	battleoamframe BATTLEANIMOAMSET_RP_108,  1
+	battleoamframe BATTLEANIMOAMSET_RP_109,  4
+	battleoamdelete
+
+.Frameset_RockPolish85DegR:
+	battleoamframe BATTLEANIMOAMSET_RP_10A,  1
+	battleoamframe BATTLEANIMOAMSET_RP_10B,  1
+	battleoamframe BATTLEANIMOAMSET_RP_10C,  1
+	battleoamframe BATTLEANIMOAMSET_RP_10D,  4
+	battleoamdelete
+
+.Frameset_RockPolish5DegL:
+	battleoamframe BATTLEANIMOAMSET_RP_103,  1, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_104,  1, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_105,  1, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_106,  4, B_OAM_XFLIP
+	battleoamdelete
+
+.Frameset_RockPolish45DegL:
+	battleoamframe BATTLEANIMOAMSET_RP_107,  1, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_108,  1, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_109,  4, B_OAM_XFLIP
+	battleoamdelete
+
+.Frameset_RockPolish85DegL:
+	battleoamframe BATTLEANIMOAMSET_RP_10A,  1, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_10B,  1, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_10C,  1, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_10D,  4, B_OAM_XFLIP
+	battleoamdelete
+
+.Frameset_RockPolish5DegRYFlip:
+	battleoamframe BATTLEANIMOAMSET_RP_103,  1, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_104,  1, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_105,  1, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_106,  4, B_OAM_YFLIP
+	battleoamdelete
+
+.Frameset_RockPolish45DegRYFlip:
+	battleoamframe BATTLEANIMOAMSET_RP_107,  1, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_108,  1, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_109,  4, B_OAM_YFLIP
+	battleoamdelete
+
+.Frameset_RockPolish85DegRYFlip:
+	battleoamframe BATTLEANIMOAMSET_RP_10A,  1, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_10B,  1, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_10C,  1, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_10D,  4, B_OAM_YFLIP
+	battleoamdelete
+
+.Frameset_RockPolish5DegLYFlip:
+	battleoamframe BATTLEANIMOAMSET_RP_103,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_104,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_105,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_106,  4, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamdelete
+
+.Frameset_RockPolish45DegLYFlip:
+	battleoamframe BATTLEANIMOAMSET_RP_107,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_108,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_109,  4, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamdelete
+
+.Frameset_RockPolish85DegLYFlip:
+	battleoamframe BATTLEANIMOAMSET_RP_10A,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_10B,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_10C,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_RP_10D,  4, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamdelete

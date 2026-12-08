@@ -293,6 +293,17 @@ BattleAnimOAMData:
 	battleanimoam $00,  6, .OAMData_DrillRun   ; BATTLEANIMOAMSET_DRILL_RUN_1
 	battleanimoam $06,  6, .OAMData_DrillRun   ; BATTLEANIMOAMSET_DRILL_RUN_2
 	battleanimoam $0c,  6, .OAMData_DrillRun   ; BATTLEANIMOAMSET_DRILL_RUN_3
+	battleanimoam $00,  1, .OAMData_RP_103 ; BATTLEANIMOAMSET_RP_103
+	battleanimoam $00,  2, .OAMData_RP_103 ; BATTLEANIMOAMSET_RP_104
+	battleanimoam $00,  3, .OAMData_RP_103 ; BATTLEANIMOAMSET_RP_105
+	battleanimoam $00,  4, .OAMData_RP_103 ; BATTLEANIMOAMSET_RP_106
+	battleanimoam $04,  2, .OAMData_RP_107 ; BATTLEANIMOAMSET_RP_107
+	battleanimoam $04,  4, .OAMData_RP_107 ; BATTLEANIMOAMSET_RP_108
+	battleanimoam $04,  6, .OAMData_RP_107 ; BATTLEANIMOAMSET_RP_109
+	battleanimoam $02,  1, .OAMData_RP_10A ; BATTLEANIMOAMSET_RP_10A
+	battleanimoam $02,  2, .OAMData_RP_10A ; BATTLEANIMOAMSET_RP_10B
+	battleanimoam $02,  3, .OAMData_RP_10A ; BATTLEANIMOAMSET_RP_10C
+	battleanimoam $02,  4, .OAMData_RP_10A ; BATTLEANIMOAMSET_RP_10D
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
@@ -1830,3 +1841,23 @@ BattleAnimOAMData:
 	dbsprite  -3,   0, 0, 5, $03, $0
 	dbsprite  -2,   0, 0, 5, $04, $0
 	dbsprite  -1,   0, 0, 5, $05, $0
+
+.OAMData_RP_103:
+	dbsprite  -2,   0, 0, -2, $00, $0
+	dbsprite  -1,   0, 0, -2, $01, $0
+	dbsprite   0,  -1, 0,  3, $01, OAM_XFLIP | OAM_YFLIP
+	dbsprite   1,  -1, 0,  3, $00, OAM_XFLIP | OAM_YFLIP
+
+.OAMData_RP_107:
+	dbsprite  -1,   1, 4, -4, $01, $0
+	dbsprite  -2,   1, 4, -4, $00, $0
+	dbsprite   0,   0, 4, -4, $01, $0
+	dbsprite  -1,   0, 4, -4, $00, $0
+	dbsprite   1,  -1, 4, -4, $01, $0
+	dbsprite   0,  -1, 4, -4, $00, $0
+
+.OAMData_RP_10A:
+	dbsprite  -2,   1, 6, -1, $00, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -1,   0, 6,  0, $00, $0
+	dbsprite  -1,  -1, 6,  0, $01, $0
+	dbsprite  -1,  -2, 6,  0, $00, OAM_XFLIP | OAM_YFLIP

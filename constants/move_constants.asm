@@ -296,6 +296,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_MIRROR_SHOT        ; (Octazooka move ID, Mirror Shot users)
 	const ANIM_METEOR_SHOWER      ; (Future Sight move ID, Meteor Shower users)
 	const ANIM_HORN_LEECH         ; (Leech Life move ID, Horn Leech users)
+	const ANIM_ROCK_POLISH        ; (Agility move ID, Rock Polish users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

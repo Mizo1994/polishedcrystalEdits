@@ -6796,6 +6796,11 @@ CheckBattleAnimSubstitution:
 	ld hl, HornLeechUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
+	cp AGILITY
+	ld de, ANIM_ROCK_POLISH
+	ld hl, RockPolishUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
 	cp SMOKESCREEN_FLASH
 	ld de, ANIM_FLASH
 	ld hl, FlashUsers
