@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for DEWOTT, TORRENT, SHELL_ARMOR, TECHNICIAN
+	abilities_for DEWOTT, TORRENT, SHELL_ARMOR, SHARPNESS
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 

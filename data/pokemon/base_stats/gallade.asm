@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F0, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for GALLADE, STEADFAST, JUSTIFIED, INNER_FOCUS
+	abilities_for GALLADE, SHARPNESS, JUSTIFIED, INNER_FOCUS
 	db GROWTH_SLOW ; growth rate
 	dn EGG_HUMANSHAPE, EGG_INDETERMINATE ; egg groups
 

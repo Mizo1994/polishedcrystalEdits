@@ -166,4 +166,5 @@
 	const RIPEN
 	const MERCILESS
 	const ICE_SCALES
+	const STRONG_JAW
 DEF NUM_ABILITIES EQU const_value

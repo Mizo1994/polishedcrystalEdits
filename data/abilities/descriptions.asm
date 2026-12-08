@@ -163,6 +163,7 @@ AbilityDescriptions:
 	dw RipenDescription
 	dw MercilessDescription
 	dw IceScalesDescription
+	dw StrongJawDescription
 	assert_table_length NUM_ABILITIES
 
 NoAbilityDescription:
@@ -959,4 +960,8 @@ MercilessDescription:
 IceScalesDescription:
 	text "Halves damage from"
 	next "special moves."
+	done
+StrongJawDescription:
+	text "Boosts power of"
+	next "biting moves."
 	done

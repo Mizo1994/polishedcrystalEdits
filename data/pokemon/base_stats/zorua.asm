@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for ZORUA, INSOMNIA, COMPOUND_EYES, IMPOSTER
+	abilities_for ZORUA, INSOMNIA, COMPOUND_EYES, SNOW_CLOAK
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 

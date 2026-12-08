@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F100, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for FROSLASS, SNOW_CLOAK, SNOW_CLOAK, CURSED_BODY
+	abilities_for FROSLASS, SNOW_CLOAK, CURSED_BODY, SNOW_WARNING
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_FAIRY, EGG_MINERAL ; egg groups
 

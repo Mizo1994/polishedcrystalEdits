@@ -179,4 +179,5 @@ AbilityFlags:
 	abilflag RIPEN
 	abilflag MERCILESS
 	abilflag ICE_SCALES, IGNORABLE
+	abilflag STRONG_JAW
 	assert_table_length NUM_ABILITIES
