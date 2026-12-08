@@ -7415,7 +7415,7 @@ endc
 	learnset 52, TOXIC
 
 	evos_attacks Snover
-	evo_data EVOLVE_LEVEL, 28, ABOMASNOW
+	evo_data EVOLVE_LEVEL, 6, ABOMASNOW
 	learnset 1, LEER
 	learnset 1, HAIL
 	learnset 1, ICY_WIND
@@ -7437,7 +7437,7 @@ endc
 	learnset 50, BLIZZARD
 
 	evos_attacks Snorunt
-	evo_data EVOLVE_LEVEL, 32, GLALIE
+	evo_data EVOLVE_LEVEL, 6, GLALIE
 	evo_data EVOLVE_ITEM, ICE_STONE, FROSLASS
 	learnset 1, SHADOW_SNEAK
 	learnset 1, ICE_SHARD
@@ -7476,7 +7476,7 @@ endc
 	learnset 56, BLIZZARD
 
 	evos_attacks Duskull
-	evo_data EVOLVE_LEVEL, 27, DUSCLOPS
+	evo_data EVOLVE_LEVEL, 6, DUSCLOPS
 	learnset 1, SHADOW_SNEAK
 	learnset 1, LEER
 	learnset 1, DISABLE

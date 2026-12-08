@@ -352,12 +352,12 @@ endc
 	db NO_MOVE      ; CROAGUNK
 	db DRAIN_PUNCH  ; TOXICROAK
 	db NO_MOVE      ; SNOVER
-	db NO_MOVE      ; ABOMASNOW
+	db ICE_BEAM      ; ABOMASNOW
 	db NO_MOVE      ; SNORUNT
-	db NO_MOVE      ; GLALIE
+	db CRUNCH       ; GLALIE
 	db NO_MOVE      ; FROSLASS
 	db NO_MOVE      ; DUSKULL
-	db NO_MOVE      ; DUSCLOPS
+	db SHADOW_BALL ; DUSCLOPS
 	db SHADOW_CLAW  ; DUSKNOIR
 	db NO_MOVE      ; RALTS
 	db NO_MOVE      ; KIRLIA
