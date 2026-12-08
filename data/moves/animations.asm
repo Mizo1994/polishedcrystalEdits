@@ -2834,7 +2834,7 @@ BattleAnim_Flash:
 	anim_bgp $e4
 	anim_ret
 
-BattleAnim_Astonish:
+BattleAnim_ShadowSneak:
 	anim_2gfx ANIM_GFX_SHINE, ANIM_GFX_MISC_2
 	anim_battlergfx_2row
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_WATER

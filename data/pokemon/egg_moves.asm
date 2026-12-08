@@ -79,7 +79,7 @@ RattataAlolanEggSpeciesMoves:
 
 SpearowEggSpeciesMoves:
 	dp SPEAROW, PLAIN_FORM
-	db ASTONISH
+	db SHADOW_SNEAK
 	db FEINT_ATTACK
 	db QUICK_ATTACK
 	db SCARY_FACE_STRING_SHOT
@@ -492,7 +492,7 @@ ShellderEggSpeciesMoves:
 
 GastlyEggSpeciesMoves:
 	dp GASTLY, PLAIN_FORM
-	db ASTONISH
+	db SHADOW_SNEAK
 	db DISABLE
 	db HAZE
 	db PERISH_SONG
@@ -949,7 +949,7 @@ PinecoEggSpeciesMoves:
 DunsparceEggSpeciesMoves:
 	dp DUNSPARCE, NO_FORM
 	db AGILITY
-	db ASTONISH
+	db SHADOW_SNEAK
 	db BITE
 	db RAGE
 	db ANCIENTPOWER

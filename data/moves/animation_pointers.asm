@@ -182,7 +182,7 @@ BattleAnimations::
 	fardw BattleAnim_Aeroblast
 	fardw BattleAnim_SeedBomb
 	fardw BattleAnim_Reversal
-	fardw BattleAnim_Astonish
+	fardw BattleAnim_ShadowSneak
 	fardw BattleAnim_IceShard
 	fardw BattleAnim_Protect
 	fardw BattleAnim_MachPunch

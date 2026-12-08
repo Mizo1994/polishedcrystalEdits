@@ -180,7 +180,7 @@ MoveDescriptions::
 	dw AeroblastDescription
 	dw SeedBombDescription
 	dw ReversalDescription
-	dw AstonishDescription
+	dw ShadowSneakDescription
 	dw IceShardDescription
 	dw ProtectDescription
 	dw MachPunchDescription
@@ -855,7 +855,7 @@ ToxicSpikesDescription:
 	done
 
 QuickAttackDescription:
-AstonishDescription:
+ShadowSneakDescription:
 	text "Lets the user get"
 	next "in the first hit."
 	done

@@ -807,7 +807,7 @@ endc
 	evo_data EVOLVE_ITEM, FIRE_STONE, NINETALES, PLAIN_FORM
 	learnset 1, EMBER
 	learnset 4, GROWL ; Tail Whip → new move
-	learnset 7, ASTONISH ; Roar → new move
+	learnset 7, SHADOW_SNEAK ; Roar → new move
 	learnset 9, CHARM ; Baby-Doll Eyes → similar move
 	learnset 10, QUICK_ATTACK
 	learnset 12, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
@@ -916,7 +916,7 @@ endc
 	learnset 1, ABSORB
 	learnset 1, GUST
 	learnset 5, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	learnset 7, ASTONISH
+	learnset 7, SHADOW_SNEAK
 	learnset 11, BITE
 	learnset 15, POISON_STING
 	learnset 17, WING_ATTACK
@@ -941,7 +941,7 @@ endc
 	learnset 1, ABSORB
 	learnset 1, GUST
 	learnset 5, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	learnset 7, ASTONISH
+	learnset 7, SHADOW_SNEAK
 	learnset 11, BITE
 	learnset 15, POISON_STING
 	learnset 17, WING_ATTACK
@@ -1108,7 +1108,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, CHARM ; XD move
 	learnset 4, GROWL
-	learnset 7, ASTONISH
+	learnset 7, SHADOW_SNEAK
 	learnset 10, AGILITY ; Mud-Slap → LGPE move
 	learnset 14, MAGNITUDE
 	learnset 18, BULLDOZE
@@ -1126,7 +1126,7 @@ endc
 	learnset 1, METAL_CLAW
 	learnset 1, CHARM ; XD move
 	learnset 4, GROWL
-	learnset 7, ASTONISH
+	learnset 7, SHADOW_SNEAK
 	learnset 10, AGILITY ; Mud-Slap → LGPE move
 	learnset 14, MAGNITUDE
 	learnset 18, BULLDOZE
@@ -1145,7 +1145,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, CHARM ; XD move
 	learnset 4, GROWL
-	learnset 7, ASTONISH
+	learnset 7, SHADOW_SNEAK
 	learnset 10, AGILITY ; Mud-Slap → LGPE move
 	learnset 14, MAGNITUDE
 	learnset 18, BULLDOZE
@@ -1164,7 +1164,7 @@ endc
 	learnset 1, METAL_CLAW
 	learnset 1, CHARM ; XD move
 	learnset 4, GROWL
-	learnset 7, ASTONISH
+	learnset 7, SHADOW_SNEAK
 	learnset 10, AGILITY ; Mud-Slap → LGPE move
 	learnset 14, MAGNITUDE
 	learnset 18, BULLDOZE
@@ -1181,7 +1181,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 6, BITE
-	learnset 9, ASTONISH ; Fake Out → new move
+	learnset 9, SHADOW_SNEAK ; Fake Out → new move
 	learnset 14, FURY_STRIKES ; Fury Swipes → similar move
 	learnset 17, SCREECH
 	learnset 22, FEINT_ATTACK
@@ -1199,7 +1199,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 6, BITE
-	learnset 9, ASTONISH ; Fake Out → new move
+	learnset 9, SHADOW_SNEAK ; Fake Out → new move
 	learnset 14, FURY_STRIKES ; Fury Swipes → similar move
 	learnset 17, SCREECH
 	learnset 20, SNARL ; SNARL
@@ -1216,7 +1216,7 @@ endc
 
 	evos_attacks MeowthGalarian
 	evo_data EVOLVE_LEVEL, 28, PERRSERKER, PLAIN_FORM
-	learnset 1, ASTONISH ; Fake Out → new move
+	learnset 1, SHADOW_SNEAK ; Fake Out → new move
 	learnset 1, GROWL
 	learnset 4, HONE_CLAWS
 	learnset 8, TACKLE_SCRATCH
@@ -1238,7 +1238,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 6, BITE
-	learnset 9, ASTONISH ; Fake Out → new move
+	learnset 9, SHADOW_SNEAK ; Fake Out → new move
 	learnset 14, FURY_STRIKES ; Fury Swipes → similar move
 	learnset 17, SCREECH
 	learnset 22, FEINT_ATTACK
@@ -1258,7 +1258,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 6, BITE
-	learnset 9, ASTONISH ; Fake Out → new move
+	learnset 9, SHADOW_SNEAK ; Fake Out → new move
 	learnset 14, FURY_STRIKES ; Fury Swipes → similar move
 	learnset 17, SCREECH
 	learnset 20, SNARL ; SNARL
@@ -2621,7 +2621,7 @@ endc
 	learnset 1, SWORDS_DANCE ; evolution move
 	learnset 1, GROWL
 	learnset 3, TACKLE_SCRATCH ; Tail Whip → new move
-	learnset 7, ASTONISH ; Bone Club → new move
+	learnset 7, SHADOW_SNEAK ; Bone Club → new move
 	learnset 11, FIRE_SPIN ; Flame Wheel → LGPE move
 	learnset 13, LEER
 	learnset 17, HEX
@@ -3778,7 +3778,7 @@ endc
 
 	evos_attacks TyphlosionHisuian
 	learnset 1, SHADOW_CLAW ; evolution move
-	learnset 1, ASTONISH ; new move
+	learnset 1, SHADOW_SNEAK ; new move
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 6, SMOKESCREEN_FLASH
@@ -4002,7 +4002,7 @@ endc
 	learnset 12, MEAN_LOOK_SPIDER_WEB ; Spider Web
 	learnset 14, GROWTH ; Shadow Sneak → event move
 	learnset 15, SEISMIC_TOSS
-	learnset 19, ASTONISH ; Shadow Sneak → event move
+	learnset 19, SHADOW_SNEAK ; Shadow Sneak → event move
 	learnset 22, FURY_STRIKES ; Fury Swipes → similar move
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 26, SUCKER_PUNCH
@@ -4024,7 +4024,7 @@ endc
 	learnset 12, MEAN_LOOK_SPIDER_WEB ; Spider Web
 	learnset 15, SEISMIC_TOSS
 	learnset 19, GROWTH ; Shadow Sneak → event move
-	learnset 19, ASTONISH ; Shadow Sneak → event move
+	learnset 19, SHADOW_SNEAK ; Shadow Sneak → event move
 	learnset 23, FURY_STRIKES ; Fury Swipes → similar move
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 28, SUCKER_PUNCH
@@ -4043,7 +4043,7 @@ endc
 	learnset 1, ABSORB
 	learnset 1, GUST
 	learnset 5, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	learnset 7, ASTONISH
+	learnset 7, SHADOW_SNEAK
 	learnset 11, BITE
 	learnset 15, POISON_STING
 	learnset 17, WING_ATTACK
@@ -4429,7 +4429,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 4, MUD_SLAP ; Sand Attack → similar move
-	learnset 8, ASTONISH
+	learnset 8, SHADOW_SNEAK
 	learnset 11, BATON_PASS
 	learnset 15, THIEF ; Tickle → TM move
 	learnset 18, FURY_STRIKES ; Fury Swipes → similar move
@@ -4603,7 +4603,7 @@ endc
 	evos_attacks Murkrow
 	evo_data EVOLVE_ITEM, DUSK_STONE, HONCHKROW
 	learnset 1, PECK
-	learnset 1, ASTONISH
+	learnset 1, SHADOW_SNEAK
 	learnset 5, PURSUIT
 	learnset 11, HAZE
 	learnset 15, WING_ATTACK
@@ -4666,7 +4666,7 @@ endc
 	learnset 1, TELEPORT ; Psywave → new move
 	learnset 1, DISARM_VOICE ; new move
 	learnset 5, CONFUSION ; Spite → new move
-	learnset 10, ASTONISH
+	learnset 10, SHADOW_SNEAK
 	learnset 14, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 19, MEAN_LOOK_SPIDER_WEB
 	learnset 23, HEX
@@ -4695,7 +4695,7 @@ endc
 	evos_attacks Girafarig
 	evo_data EVOLVE_MOVE, ZEN_HEADBUTT, FARIGIRAF
 	FarigirafEvosAttacks:
-	learnset 1, ASTONISH
+	learnset 1, SHADOW_SNEAK
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 1, CONFUSION
@@ -4762,7 +4762,7 @@ endc
 	learnset 1, RAGE
 	learnset 1, DEFENSE_CURL
 	learnset 3, ROLLOUT
-	learnset 6, ASTONISH ; Spite → egg move
+	learnset 6, SHADOW_SNEAK ; Spite → egg move
 	learnset 8, PURSUIT
 	learnset 11, SCREECH
 	learnset 13, MUD_SLAP
@@ -5169,7 +5169,7 @@ endc
 	evo_data EVOLVE_LEVEL, 38, CURSOLA, PLAIN_FORM
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL ; Harden → similar move
-	learnset 5, ASTONISH
+	learnset 5, SHADOW_SNEAK
 	learnset 10, DISABLE
 	learnset 15, HAZE ; Spite → egg move
 	learnset 20, ANCIENTPOWER
@@ -5404,7 +5404,7 @@ endc
 	evo_data EVOLVE_LOCATION, MYSTRI_STAGE, WYRDEER
 	learnset 1, TACKLE_SCRATCH
 	learnset 3, LEER
-	learnset 7, ASTONISH
+	learnset 7, SHADOW_SNEAK
 	learnset 10, SING_HYPNOSIS
 	learnset 13, STOMP
 	learnset 16, MUD_SLAP ; Sand-Attack → similar move
@@ -5758,7 +5758,7 @@ evos_attacks Smeargle
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 4, MUD_SLAP ; Sand Attack → similar move
-	learnset 8, ASTONISH
+	learnset 8, SHADOW_SNEAK
 	learnset 11, BATON_PASS
 	learnset 15, THIEF ; Tickle → TM move
 	learnset 18, FURY_STRIKES ; Fury Swipes → similar move
@@ -5779,9 +5779,9 @@ evos_attacks Smeargle
 	learnset 1, TELEPORT ; Psywave → new move
 	learnset 1, DISARM_VOICE ; new move
 	learnset 1, CONFUSION ; Spite → new move
-	learnset 1, ASTONISH
+	learnset 1, SHADOW_SNEAK
 	learnset 5, CONFUSION ; Spite → new move
-	learnset 10, ASTONISH
+	learnset 10, SHADOW_SNEAK
 	learnset 14, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 19, MEAN_LOOK_SPIDER_WEB
 	learnset 23, HEX
@@ -5796,7 +5796,7 @@ evos_attacks Smeargle
 
 	evos_attacks Honchkrow
 	learnset 1, SUCKER_PUNCH
-	learnset 1, ASTONISH
+	learnset 1, SHADOW_SNEAK
 	learnset 1, PURSUIT
 	learnset 1, HAZE
 	learnset 1, WING_ATTACK
@@ -6178,7 +6178,7 @@ endc
 	learnset 1, IRON_HEAD ; evolution move
 	learnset 1, COUNTER ; Metal Burst → similar move
 	learnset 1, PLAY_ROUGH ; Iron Defense → TR move
-	learnset 1, ASTONISH ; Fake Out → new move
+	learnset 1, SHADOW_SNEAK ; Fake Out → new move
 	learnset 1, GROWL
 	learnset 1, HONE_CLAWS
 	learnset 1, TACKLE_SCRATCH
@@ -6197,7 +6197,7 @@ endc
 	learnset 1, PERISH_SONG
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL ; Harden → similar move
-	learnset 1, ASTONISH
+	learnset 1, SHADOW_SNEAK
 	learnset 1, DISABLE
 	learnset 15, HAZE ; Spite → egg move
 	learnset 20, ANCIENTPOWER
@@ -6267,7 +6267,7 @@ endc
 	learnset 1, EXTRASENSORY ; evolution move
 	learnset 1, TACKLE_SCRATCH
 	learnset 3, LEER
-	learnset 7, ASTONISH
+	learnset 7, SHADOW_SNEAK
 	learnset 10, SING_HYPNOSIS
 	learnset 13, STOMP
 	learnset 16, MUD_SLAP ; Sand-Attack → similar move
@@ -6389,7 +6389,7 @@ endc
 	learnset 1, RAGE
 	learnset 1, DEFENSE_CURL
 	learnset 3, ROLLOUT
-	learnset 6, ASTONISH ; Spite → egg move
+	learnset 6, SHADOW_SNEAK ; Spite → egg move
 	learnset 8, PURSUIT
 	learnset 11, SCREECH
 	learnset 13, MUD_SLAP
@@ -6746,7 +6746,7 @@ endc
 	evos_attacks Applin
 	evo_data EVOLVE_ITEM, LEAF_STONE, FLAPPLE
 	evo_data EVOLVE_ITEM, FIRE_STONE, APPLETUN
-	learnset 1, ASTONISH
+	learnset 1, SHADOW_SNEAK
 	learnset 1, ABSORB
 	learnset 1, DEFENSE_CURL
 	learnset 5, GROWTH
@@ -6755,7 +6755,7 @@ endc
 	learnset 20, DRAGONBREATH
 
 	evos_attacks Flapple
-	learnset 1, ASTONISH
+	learnset 1, SHADOW_SNEAK
 	learnset 1, GROWTH
 	learnset 1, WHIRLPOOL
 	learnset 1, WING_ATTACK
@@ -6773,7 +6773,7 @@ endc
 	learnset 44, OUTRAGE
 
 	evos_attacks Appletun
-	learnset 1, ASTONISH
+	learnset 1, SHADOW_SNEAK
 	learnset 1, GROWTH
 	learnset 1, HEADBUTT
 	learnset 1, TOXIC
@@ -6847,7 +6847,7 @@ endc
 	learnset 1, GROWL
 	learnset 1, TACKLE_SCRATCH
 	learnset 3, RAZOR_LEAF
-	learnset 6, ASTONISH
+	learnset 6, SHADOW_SNEAK
 	learnset 9, PECK
 	learnset 12, QUICK_ATTACK
 	learnset 15, RAZOR_LEAF
@@ -6861,7 +6861,7 @@ endc
 
 	evos_attacks Dartrix
 	evo_data EVOLVE_LEVEL, 34, DECIDUEYE
-	learnset 1, ASTONISH
+	learnset 1, SHADOW_SNEAK
 	learnset 1, GROWL
 	learnset 1, RAZOR_LEAF
 	learnset 1, TACKLE_SCRATCH
@@ -6877,7 +6877,7 @@ endc
 	learnset 50, BRAVE_BIRD
 
 	evos_attacks Decidueye
-	learnset 1, ASTONISH
+	learnset 1, SHADOW_SNEAK
 	learnset 1, GROWL
 	learnset 1, MEAN_LOOK_SPIDER_WEB
 	learnset 1, RAZOR_LEAF
@@ -6983,7 +6983,7 @@ endc
 	evos_attacks Spiritomb
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, SEISMIC_TOSS
-	learnset 5, ASTONISH
+	learnset 5, SHADOW_SNEAK
 	learnset 10, CURSE
 	learnset 15, FEINT_ATTACK
 	learnset 20, NASTY_PLOT
