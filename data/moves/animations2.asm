@@ -700,12 +700,12 @@ BattleAnim2_StrangeSteam:
 .engulf
 	anim_sound 6, 2, SFX_EMBER
 	anim_obj ANIM_OBJ_STEAM_ENGULF, 132, 68, $0
-	anim_wait 6
+	anim_wait 3
 	anim_obj ANIM_OBJ_STEAM_ENGULF_RED, 132, 68, $15
-	anim_wait 6
+	anim_wait 3
 	anim_obj ANIM_OBJ_STEAM_ENGULF_GREEN, 132, 68, $2a
-	anim_wait 6
-	anim_loop 3, .engulf
-	anim_wait 56
+	anim_wait 3
+	anim_loop 6, .engulf
+	anim_wait 32
 	anim_clearobjs
 	anim_ret

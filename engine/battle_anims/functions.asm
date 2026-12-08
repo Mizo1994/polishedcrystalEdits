@@ -114,6 +114,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_SpiralDescent_Fast
 	dw BattleAnimFunction_RadialMoveIn
 	dw BattleAnimFunction_NightSlash
+	dw BattleAnimFunction_SteamEngulf
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -2914,6 +2915,48 @@ BattleAnimFunction_SacredFire:
 	add hl, bc
 	ld a, [hl]
 	cp $d0
+	jr z, .done
+	dec [hl]
+	dec [hl]
+	ret
+
+.done
+	jmp FarDeinitBattleAnimation
+
+BattleAnimFunction_SteamEngulf:
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	ld d, $18
+	push af
+	push de
+	farcall Sine
+	sra a
+	sra a
+	sra a
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	add [hl]
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	pop de
+	pop af
+	farcall Cosine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	inc [hl]
+	inc [hl]
+	ld a, [hl]
+	and $3
+	ret nz
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	ld a, [hl]
+	cp $e4
 	jr z, .done
 	dec [hl]
 	dec [hl]

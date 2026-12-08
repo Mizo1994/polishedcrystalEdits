@@ -83,7 +83,7 @@ BattleAnimFrameData:
 	dw .Frameset_50 ; 50
 	dw .Frameset_51 ; 51
 	dw .Frameset_52 ; 52
-	dw .Frameset_53 ; 53
+	dw .Frameset_SteamPuffSmall ; BATTLEANIMFRAMESET_STEAM_PUFF_SMALL
 	dw .Frameset_54 ; 54
 	dw .Frameset_55 ; 55
 	dw .Frameset_56 ; 56
@@ -824,10 +824,9 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_63,  1
 	battleoamend
 
-.Frameset_53:
-	battleoamframe BATTLEANIMOAMSET_63,  7
-	battleoamframe BATTLEANIMOAMSET_64,  7
-	battleoamrestart
+.Frameset_SteamPuffSmall:
+	battleoamframe BATTLEANIMOAMSET_20,  2
+	battleoamend
 
 .Frameset_54:
 	battleoamframe BATTLEANIMOAMSET_65,  1
