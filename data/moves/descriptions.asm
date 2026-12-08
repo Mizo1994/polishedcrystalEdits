@@ -101,7 +101,7 @@ MoveDescriptions::
 	dw QuickAttackDescription
 	dw RageDescription
 	dw TeleportDescription
-	dw MeteorShowerDescription
+	dw SeismicTossDescription
 	dw DragonPulseDescription
 	dw ScreechDescription
 	dw DoubleTeamDescription
@@ -656,11 +656,6 @@ DrillRunDescription:
 PoisonFangDescription:
 	text "May badly poison"
 	next "the target."
-	done
-
-MeteorShowerDescription:
-	text "Meteors rain down"
-	next "on the foe."
 	done
 
 StrangeSteamDescription:
@@ -1262,6 +1257,11 @@ KnockOffDescription:
 HiddenPowerDescription:
 	text "The type varies"
 	next "with the #mon."
+	done
+
+MeteorShowerDescription:
+	text "Calls down meteors"
+	next "that hit in 3 turns."
 	done
 
 FutureSightDescription:

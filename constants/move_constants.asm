@@ -106,7 +106,7 @@
 	const QUICK_ATTACK  ; $62
 	const RAGE          ; $63
 	const TELEPORT      ; $64
-	const METEOR_SHOWER   ; $65
+	const UNUSED_MOVE_13 ; $65 (free slot; Night Shade is now SEISMIC_TOSS for Night Shade users)
 	const DRAGON_PULSE  ; $66
 	const SCREECH       ; $67
 	const DOUBLE_TEAM   ; $68
@@ -294,6 +294,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_FLASH              ; (Smokescreen move ID, Flash users)
 	const ANIM_NIGHT_SHADE        ; (Seismic Toss move ID, Night Shade users)
 	const ANIM_MIRROR_SHOT        ; (Octazooka move ID, Mirror Shot users)
+	const ANIM_METEOR_SHOWER      ; (Future Sight move ID, Meteor Shower users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

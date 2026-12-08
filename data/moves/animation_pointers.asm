@@ -103,7 +103,7 @@ BattleAnimations::
 	fardw BattleAnim_QuickAttack
 	fardw BattleAnim_Rage
 	fardw BattleAnim_Teleport
-	fardw2 BattleAnim2_MeteorShower
+	fardw BattleAnim_Scratch ; free slot (was Night Shade)
 	fardw BattleAnim_DragonPulse
 	fardw BattleAnim_Screech
 	fardw BattleAnim_DoubleTeam
@@ -290,6 +290,7 @@ endc
 	fardw BattleAnim_Flash
 	fardw BattleAnim_NightShade
 	fardw2 BattleAnim2_MirrorShot
+	fardw2 BattleAnim2_MeteorShower
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

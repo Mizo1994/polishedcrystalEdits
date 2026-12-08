@@ -138,7 +138,7 @@ endc
 	move QUICK_ATTACK,    EFFECT_PRIORITY_HIT,       40, NORMAL,    100, 30,   0, PHYSICAL
 	move RAGE,            EFFECT_ALL_UP_HIT,         70, DRAGON,    100,  5,  15, PHYSICAL
 	move TELEPORT,        EFFECT_TELEPORT,            0, PSYCHIC,    -1, 20,   0, STATUS
-	move METEOR_SHOWER,   EFFECT_NORMAL_HIT,         90, ROCK,       90, 10,   0, SPECIAL
+	move UNUSED_MOVE_13,  EFFECT_NORMAL_HIT,         40, NORMAL,    100, 35,   0, PHYSICAL
 	move DRAGON_PULSE,    EFFECT_NORMAL_HIT,         90, DRAGON,    100, 10,   0, SPECIAL
 	move SCREECH,         EFFECT_DEFENSE_DOWN_2,      0, NORMAL,     85, 30,   0, STATUS
 	move DOUBLE_TEAM,     EFFECT_EVASION_UP,          0, NORMAL,     -1, 15,   0, STATUS

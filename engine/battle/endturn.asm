@@ -434,12 +434,20 @@ HandleFutureSight:
 	; Future Sight misses automatically
 	xor a
 	ld [hl], a
+	farcall CheckUserIsMeteorShowerUser
 	ld hl, BattleText_UsersFutureSightMissed
+	jr nc, .missed_text
+	ld hl, BattleText_UsersMeteorShowerMissed
+.missed_text
 	jmp StdBattleTextbox
 
 .do_future_sight
 	push hl
+	farcall CheckUserIsMeteorShowerUser
 	ld hl, BattleText_TargetWasHitByFutureSight
+	jr nc, .hit_text
+	ld hl, BattleText_TargetWasHitByMeteorShower
+.hit_text
 	call StdBattleTextbox
 
 	ld a, BATTLE_VARS_MOVE

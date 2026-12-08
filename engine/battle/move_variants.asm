@@ -21,6 +21,7 @@ INCLUDE "data/pokemon/spore_users.asm"
 INCLUDE "data/pokemon/flash_users.asm"
 INCLUDE "data/pokemon/night_shade_users.asm"
 INCLUDE "data/pokemon/rock_polish_users.asm"
+INCLUDE "data/pokemon/meteor_shower_users.asm"
 INCLUDE "data/pokemon/mirror_shot_users.asm"
 
 MilkDrinkUsers:
@@ -116,6 +117,9 @@ MoveStatVariants:
 	db GHOST, 0
 	db AGILITY
 	dw RockPolishUsers
+	db ROCK, 0
+	db FUTURE_SIGHT
+	dw MeteorShowerUsers
 	db ROCK, 0
 	db OCTAZOOKA
 	dw MirrorShotUsers
@@ -518,6 +522,8 @@ MoveNameVariants:
 	dw NightShadeUsers, .NightShade
 	db AGILITY
 	dw RockPolishUsers, .RockPolish
+	db FUTURE_SIGHT
+	dw MeteorShowerUsers, .MeteorShower
 	db OCTAZOOKA
 	dw MirrorShotUsers, .MirrorShot
 	db FIRE_PUNCH
@@ -549,6 +555,7 @@ MoveNameVariants:
 .Flash:       db "Flash@"
 .NightShade:  db "Night Shade@"
 .RockPolish:  db "Rock Polish@"
+.MeteorShower: db "MeteorShower@"
 .MirrorShot:  db "Mirror Shot@"
 .FireFang:    db "Fire Fang@"
 .IceFang:     db "Ice Fang@"
@@ -567,6 +574,33 @@ GetMetronomeFormIndex::
 	ld a, 1
 	ret c
 	xor a
+	ret
+
+GetFutureSightFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Future Sight, 1 Meteor Shower.
+	ld a, [wListMovesSpecies]
+	ld c, a
+	ld a, [wListMovesForm]
+	ld b, a
+	ld hl, MeteorShowerUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 1
+	ret c
+	xor a
+	ret
+
+CheckUserIsMeteorShowerUser::
+; Carry if the Pokemon that cast (or is applying) Future Sight is a Meteor
+; Shower user. Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, MeteorShowerUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
 	ret
 
 GetBarrierFormIndex::

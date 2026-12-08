@@ -4836,13 +4836,7 @@ UpdateMoveData:
 
 	call GetFixedMoveStruct
 	call GetMoveName
-	ld hl, wBattleMonSpecies
-	call GetUserMonAttr
-	ld a, [hl]
-	ld bc, wBattleMonForm - wBattleMonSpecies
-	add hl, bc
-	ld c, a
-	ld b, [hl]
+	call GetMoveUserSpeciesForm
 	farcall AdjustBattleMoveType
 	ld de, wStringBuffer1
 	farcall AdjustMoveNameForSpecies
@@ -6793,6 +6787,11 @@ CheckBattleAnimSubstitution:
 	ld hl, NightShadeUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
+	cp FUTURE_SIGHT
+	ld de, ANIM_METEOR_SHOWER
+	ld hl, MeteorShowerUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
 	cp SMOKESCREEN_FLASH
 	ld de, ANIM_FLASH
 	ld hl, FlashUsers
@@ -6842,13 +6841,7 @@ CheckBattleAnimSubstitution:
 	; fallthrough
 .check_species_list
 	push hl
-	ld hl, wBattleMonSpecies
-	call GetUserMonAttr
-	ld a, [hl]
-	ld bc, wBattleMonForm - wBattleMonSpecies
-	add hl, bc
-	ld c, a
-	ld b, [hl]
+	call GetMoveUserSpeciesForm
 	pop hl
 	farcall CheckSpeciesInList
 	ret nc

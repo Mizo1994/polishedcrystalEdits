@@ -25,7 +25,11 @@ BattleCommand_futuresight:
 	ld [hl], a
 
 	call BattleCommand_movedelay
+	farcall CheckUserIsMeteorShowerUser
 	ld hl, ForesawAttackText
+	jr nc, .got_text
+	ld hl, CalledDownMeteorText
+.got_text
 	call StdBattleTextbox
 	jmp EndMoveEffect
 

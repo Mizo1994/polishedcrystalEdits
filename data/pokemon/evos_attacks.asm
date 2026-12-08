@@ -3650,7 +3650,7 @@ endc
 	evo_data EVOLVE_LEVEL, 16, BAYLEEF
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, AGILITY ; TEMP TEST (Rock Polish)
-	learnset 1, METEOR_SHOWER ; TEMP TEST
+	learnset 1, FUTURE_SIGHT ; TEMP TEST (Meteor Shower)
 	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Leaf Storm)
 	learnset 6, RAZOR_LEAF
 	learnset 9, POISONPOWDER

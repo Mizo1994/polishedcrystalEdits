@@ -39,6 +39,34 @@ TrueUserPartyAttr::
 	pop bc
 	ret
 
+GetMoveUserSpeciesForm::
+; c = species, b = form of the Pokemon using the current move. While Future
+; Sight is applying, this is the Pokemon that cast it (it may have switched).
+	push de
+	farcall GetFutureSightUser
+	jr c, .regular
+	ld a, MON_SPECIES
+	call TrueUserPartyAttr
+	ld d, a
+	ld a, MON_FORM
+	call TrueUserPartyAttr
+	and SPECIESFORM_MASK
+	ld b, a
+	ld c, d
+	pop de
+	ret
+
+.regular
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	pop de
+	ret
+
 UserPartyAttr::
 	push af
 	ldh a, [hBattleTurn]

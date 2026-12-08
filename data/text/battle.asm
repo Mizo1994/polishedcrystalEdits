@@ -277,6 +277,19 @@ BattleText_UserChargedWithItem:
 	text "!"
 	prompt
 
+BattleText_UsersMeteorShowerMissed:
+; used when Meteor Shower can't hit anything because there was
+; no target (so <TARGET> is undefined)
+	text "The meteor shower"
+	line "fell on nothing!"
+	prompt
+
+BattleText_TargetWasHitByMeteorShower:
+	text "<TARGET>"
+	line "was hit by the"
+	cont "meteor shower!"
+	prompt
+
 BattleText_UsersFutureSightMissed:
 ; used when Future Sight can't hit anything because there was
 ; no target (so <TARGET> is undefined)
@@ -1414,6 +1427,12 @@ BellyDrumContraryText:
 	text "<USER>"
 	line "cut its HP and"
 	cont "minimized Attack!"
+	prompt
+
+CalledDownMeteorText:
+	text "<USER>"
+	line "called down a"
+	cont "meteor shower!"
 	prompt
 
 ForesawAttackText:

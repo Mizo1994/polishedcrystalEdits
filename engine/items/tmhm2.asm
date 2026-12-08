@@ -354,6 +354,17 @@ PrintMoveDescInBattle:
 	jmp BattleTextbox
 
 GetMoveDesc:
+	cp FUTURE_SIGHT
+	jr nz, .not_future_sight
+	; Future Sight's slot doubles as Meteor Shower
+	farcall GetFutureSightFormIndex
+	and a
+	ld hl, FutureSightDescription
+	ret z
+	ld hl, MeteorShowerDescription
+	ret
+
+.not_future_sight
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
