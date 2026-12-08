@@ -957,22 +957,22 @@ BattleAnimFrameData:
 	battleoamdelete
 
 .Frameset_6a:
-	battleoamframe BATTLEANIMOAMSET_8A,  2
-	battleoamframe BATTLEANIMOAMSET_8B,  2
-	battleoamframe BATTLEANIMOAMSET_8C,  2
-	battleoamframe BATTLEANIMOAMSET_8D,  2
+	battleoamframe BATTLEANIMOAMSET_8A,  3
+	battleoamframe BATTLEANIMOAMSET_8B,  3
+	battleoamframe BATTLEANIMOAMSET_8C,  3
+	battleoamframe BATTLEANIMOAMSET_8D,  3
 	battleoamdelete
 
 .Frameset_6b:
-	battleoamframe BATTLEANIMOAMSET_61,  2
-	battleoamframe BATTLEANIMOAMSET_62,  2
-	battleoamframe BATTLEANIMOAMSET_63,  2
+	battleoamframe BATTLEANIMOAMSET_61,  7
+	battleoamframe BATTLEANIMOAMSET_62,  7
+	battleoamframe BATTLEANIMOAMSET_63,  7
 	battleoamend
 
 .Frameset_6c:
-	battleoamframe BATTLEANIMOAMSET_65,  2
-	battleoamframe BATTLEANIMOAMSET_66,  2
-	battleoamframe BATTLEANIMOAMSET_67,  2
+	battleoamframe BATTLEANIMOAMSET_65,  7
+	battleoamframe BATTLEANIMOAMSET_66,  7
+	battleoamframe BATTLEANIMOAMSET_67,  7
 	battleoamend
 
 .Frameset_6d:

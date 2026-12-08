@@ -2065,7 +2065,7 @@ BattleAnim_StringShot:
 	anim_wait 4
 	anim_sound 0, 1, SFX_MENU
 	anim_obj ANIM_OBJ_STRING_SHOT, -16, 4,   7, 0, $2
-	anim_wait 64
+	anim_wait 100
 	anim_ret
 
 BattleAnim_Headbutt:
