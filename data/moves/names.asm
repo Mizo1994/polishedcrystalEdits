@@ -146,7 +146,7 @@ MoveNames::
 	li "Fiery Dance"
 	li "Water Pulse"
 	li "Dizzy Punch"
-	li "Spore"
+	li "Unused 11"
 	li "Flash"
 	li "Extrasensory"
 	li "Signal Beam"

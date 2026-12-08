@@ -17,6 +17,7 @@ INCLUDE "data/pokemon/spider_web_users.asm"
 INCLUDE "data/pokemon/draco_meteor_users.asm"
 INCLUDE "data/pokemon/leaf_storm_users.asm"
 INCLUDE "data/pokemon/glare_users.asm"
+INCLUDE "data/pokemon/spore_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -87,6 +88,9 @@ MoveStatVariants:
 	db THUNDER_WAVE_GLARE
 	dw GlareUsers
 	db NORMAL, 0
+	db SING_HYPNOSIS
+	dw SporeUsers
+	db GRASS, 100
 	db 0
 
 GetMoveVariantStats::
@@ -181,6 +185,9 @@ CheckUserMoveIsSound::
 	ld hl, HypnosisUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr c, .not_sound
+	ld hl, SporeUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr c, .not_sound
 	ld a, SING_HYPNOSIS
 .check_list
 	ld hl, SoundMoves
@@ -203,6 +210,30 @@ CheckUserMoveIsSound::
 	add hl, bc
 	ld c, a
 	ld b, [hl]
+	ret
+
+CheckUserMoveIsPowder::
+; Carry if the user's current move is a powder move. Sing is Spore (a powder
+; move) for the Pokemon in SporeUsers. Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp SING_HYPNOSIS
+	jr nz, .check_list
+	call CheckUserMoveIsSound.GetUserSpecies
+	ld hl, SporeUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr .done
+
+.check_list
+	ld hl, PowderMoves
+	call IsInByteArray
+.done
+	pop bc
+	pop de
+	pop hl
 	ret
 
 GetTempMonMoveVariant:
@@ -357,6 +388,8 @@ MoveNameVariants:
 	dw LeafStormUsers, .LeafStorm
 	db THUNDER_WAVE_GLARE
 	dw GlareUsers, .Glare
+	db SING_HYPNOSIS
+	dw SporeUsers, .Spore
 	db FIRE_PUNCH
 	dw ElemFangUsers, .FireFang
 	db ICE_PUNCH
@@ -382,6 +415,7 @@ MoveNameVariants:
 .DracoMeteor: db "Draco Meteor@"
 .LeafStorm:   db "Leaf Storm@"
 .Glare:       db "Glare@"
+.Spore:       db "Spore@"
 .FireFang:    db "Fire Fang@"
 .IceFang:     db "Ice Fang@"
 .ThunderFang: db "Thunder Fang@"

@@ -1028,7 +1028,7 @@ endc
 	learnset 14, LEECH_SEED
 	learnset 17, BUG_BITE ; Fury Cutter → egg move
 	learnset 20, POISON_JAB
-	learnset 22, SPORE
+	learnset 22, SING_HYPNOSIS
 	learnset 25, LEECH_LIFE
 	learnset 27, SLASH
 	learnset 33, GROWTH
@@ -1049,7 +1049,7 @@ endc
 	learnset 14, LEECH_SEED
 	learnset 17, BUG_BITE ; Fury Cutter → egg move
 	learnset 20, POISON_JAB
-	learnset 22, SPORE
+	learnset 22, SING_HYPNOSIS
 	learnset 25, LEECH_LIFE
 	learnset 29, SLASH
 	learnset 37, GROWTH
@@ -3718,7 +3718,7 @@ endc
 	evos_attacks Cyndaquil
 	evo_data EVOLVE_LEVEL, 14, QUILAVA
 	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Draco Meteor)
-	learnset 1, CEASELESS_EDGE_STONE_AXE ; TEMP TEST (shows as Stone Axe)
+	learnset 1, SING_HYPNOSIS ; TEMP TEST (Spore)
 	learnset 1, THUNDER_WAVE_GLARE ; TEMP TEST (Thunder Wave)
 	learnset 1, FIERY_DANCE ; TEMP TEST
 	learnset 8, EMBER

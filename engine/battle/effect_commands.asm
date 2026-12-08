@@ -1717,10 +1717,7 @@ CheckTypeMatchup:
 _CheckTypeMatchup:
 	push hl
 ; Handle powder moves
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	ld hl, PowderMoves
-	call IsInByteArray
+	farcall CheckUserMoveIsPowder
 	jr nc, .skip_powder
 	call GetOpponentItemAfterUnnerve
 	ld a, b
@@ -1856,8 +1853,7 @@ BattleCommand_checkpowder:
 	jr z, BattleCommand_resettypematchup
 	; fallthrough for poisonpowder
 .powder
-	ld hl, PowderMoves
-	call IsInByteArray
+	farcall CheckUserMoveIsPowder
 	ret nc
 	; fallthrough
 BattleCommand_resettypematchup:
@@ -6770,6 +6766,11 @@ CheckBattleAnimSubstitution:
 	cp SING_HYPNOSIS
 	ld de, ANIM_HYPNOSIS
 	ld hl, HypnosisUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
+	cp SING_HYPNOSIS
+	ld de, ANIM_SPORE
+	ld hl, SporeUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
