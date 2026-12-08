@@ -1,0 +1,18 @@
+	bst 330,  68,  72,  78,  38,  42,  32
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db GROUND, GROUND ; type
+	db 140 ; catch rate
+	db 66 ; base exp
+	db NO_ITEM, NO_ITEM ; held items
+	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
+
+	abilities_for HIPPOPOTAS, SAND_STREAM, SAND_STREAM, SAND_FORCE
+	db GROWTH_SLOW ; growth rate
+	dn EGG_GROUND, EGG_GROUND ; egg groups
+
+	ev_yield 1 Def
+
+	; tm/hm learnset
+	tmhm CURSE, ROAR, TOXIC, HIDDEN_POWER, SUNNY_DAY, PROTECT, RAIN_DANCE, BULLDOZE, IRON_TAIL, EARTHQUAKE, RETURN, DIG, ROCK_SMASH, DOUBLE_TEAM, SWIFT, SUBSTITUTE, FACADE, REST, ATTRACT, THIEF, ROCK_SLIDE, WATER_PULSE, STONE_EDGE, STRENGTH, BODY_SLAM, COUNTER, DOUBLE_EDGE, ENDURE, HEADBUTT, ROLLOUT, SLEEP_TALK, SWAGGER
+	; end

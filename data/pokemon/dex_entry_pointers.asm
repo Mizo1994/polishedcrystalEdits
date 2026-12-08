@@ -340,6 +340,45 @@ PokedexDataPointerTable:
 	dba GoodraPlainPokedexEntry
 	dba SalanditPokedexEntry
 	dba SalazzlePokedexEntry
+	dba StarlyPokedexEntry
+	dba StaraviaPokedexEntry
+	dba StaraptorPokedexEntry
+	dba ShinxPokedexEntry
+	dba LuxioPokedexEntry
+	dba LuxrayPokedexEntry
+	dba CroagunkPokedexEntry
+	dba ToxicroakPokedexEntry
+	dba BronzorPokedexEntry
+	dba BronzongPokedexEntry
+	dba HippopotasPokedexEntry
+	dba HippowdonPokedexEntry
+	dba SnoverPokedexEntry
+	dba AbomasnowPokedexEntry
+	dba SnoruntPokedexEntry
+	dba GlaliePokedexEntry
+	dba FroslassPokedexEntry
+	dba DuskullPokedexEntry
+	dba DusclopsPokedexEntry
+	dba DusknoirPokedexEntry
+	dba RaltsPokedexEntry
+	dba KirliaPokedexEntry
+	dba GardevoirPokedexEntry
+	dba GalladePokedexEntry
+	dba OshawottPokedexEntry
+	dba DewottPokedexEntry
+	dba SamurottPokedexEntry
+	dba ZoruaPokedexEntry
+	dba ZoroarkPokedexEntry
+	dba RuffletPokedexEntry
+	dba BraviaryPokedexEntry
+	dba BergmitePokedexEntry
+	dba AvaluggPokedexEntry
+	dba BasculinPokedexEntry
+	dba BasculegionPokedexEntry
+	dba CranidosPokedexEntry
+	dba RampardosPokedexEntry
+	dba ShieldonPokedexEntry
+	dba BastiodonPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

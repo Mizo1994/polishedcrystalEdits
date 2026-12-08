@@ -54,6 +54,13 @@ ConfuseRayUsers:
 	dp WYRDEER
 	dp XATU
 	dp SMEARGLE ; Sketch: always the Confuse Ray variant (100% accuracy)
+	dp DUSKULL
+	dp DUSCLOPS
+	dp DUSKNOIR
+	dp RALTS
+	dp KIRLIA
+	dp GARDEVOIR
+	dp GALLADE
 	dw 0
 
 SweetKissUsers:

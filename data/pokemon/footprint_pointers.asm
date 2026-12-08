@@ -340,6 +340,45 @@ FootprintPointers::
 	fardw GoodraFootprint
 	fardw SalanditFootprint
 	fardw SalazzleFootprint
+	fardw StarlyFootprint
+	fardw StaraviaFootprint
+	fardw StaraptorFootprint
+	fardw ShinxFootprint
+	fardw LuxioFootprint
+	fardw LuxrayFootprint
+	fardw CroagunkFootprint
+	fardw ToxicroakFootprint
+	fardw BronzorFootprint
+	fardw BronzongFootprint
+	fardw HippopotasFootprint
+	fardw HippowdonFootprint
+	fardw SnoverFootprint
+	fardw AbomasnowFootprint
+	fardw SnoruntFootprint
+	fardw GlalieFootprint
+	fardw FroslassFootprint
+	fardw DuskullFootprint
+	fardw DusclopsFootprint
+	fardw DusknoirFootprint
+	fardw RaltsFootprint
+	fardw KirliaFootprint
+	fardw GardevoirFootprint
+	fardw GalladeFootprint
+	fardw OshawottFootprint
+	fardw DewottFootprint
+	fardw SamurottFootprint
+	fardw ZoruaFootprint
+	fardw ZoroarkFootprint
+	fardw RuffletFootprint
+	fardw BraviaryFootprint
+	fardw BergmiteFootprint
+	fardw AvaluggFootprint
+	fardw BasculinFootprint
+	fardw BasculegionFootprint
+	fardw CranidosFootprint
+	fardw RampardosFootprint
+	fardw ShieldonFootprint
+	fardw BastiodonFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

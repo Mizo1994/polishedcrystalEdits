@@ -339,6 +339,45 @@ EggSpeciesMovesPointers::
 	dw GoomyEggSpeciesMoves             ; Goodra
 	dw SalanditEggSpeciesMoves          ; Salandit
 	dw SalanditEggSpeciesMoves          ; Salazzle
+	dw StarlyEggSpeciesMoves               ; Starly
+	dw NoEggSpeciesMoves                   ; Staravia
+	dw NoEggSpeciesMoves                   ; Staraptor
+	dw ShinxEggSpeciesMoves                ; Shinx
+	dw NoEggSpeciesMoves                   ; Luxio
+	dw NoEggSpeciesMoves                   ; Luxray
+	dw CroagunkEggSpeciesMoves             ; Croagunk
+	dw NoEggSpeciesMoves                   ; Toxicroak
+	dw NoEggSpeciesMoves                   ; Bronzor
+	dw NoEggSpeciesMoves                   ; Bronzong
+	dw HippopotasEggSpeciesMoves           ; Hippopotas
+	dw NoEggSpeciesMoves                   ; Hippowdon
+	dw SnoverEggSpeciesMoves               ; Snover
+	dw NoEggSpeciesMoves                   ; Abomasnow
+	dw SnoruntEggSpeciesMoves              ; Snorunt
+	dw NoEggSpeciesMoves                   ; Glalie
+	dw NoEggSpeciesMoves                   ; Froslass
+	dw NoEggSpeciesMoves                   ; Duskull
+	dw NoEggSpeciesMoves                   ; Dusclops
+	dw NoEggSpeciesMoves                   ; Dusknoir
+	dw RaltsEggSpeciesMoves                ; Ralts
+	dw NoEggSpeciesMoves                   ; Kirlia
+	dw NoEggSpeciesMoves                   ; Gardevoir
+	dw NoEggSpeciesMoves                   ; Gallade
+	dw OshawottEggSpeciesMoves             ; Oshawott
+	dw NoEggSpeciesMoves                   ; Dewott
+	dw NoEggSpeciesMoves                   ; Samurott
+	dw ZoruaEggSpeciesMoves                ; Zorua
+	dw NoEggSpeciesMoves                   ; Zoroark
+	dw NoEggSpeciesMoves                   ; Rufflet
+	dw NoEggSpeciesMoves                   ; Braviary
+	dw BergmiteEggSpeciesMoves             ; Bergmite
+	dw NoEggSpeciesMoves                   ; Avalugg
+	dw BasculinEggSpeciesMoves             ; Basculin
+	dw NoEggSpeciesMoves                   ; Basculegion
+	dw CranidosEggSpeciesMoves             ; Cranidos
+	dw NoEggSpeciesMoves                   ; Rampardos
+	dw ShieldonEggSpeciesMoves             ; Shieldon
+	dw NoEggSpeciesMoves                   ; Bastiodon
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

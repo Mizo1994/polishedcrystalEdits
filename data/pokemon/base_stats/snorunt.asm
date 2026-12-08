@@ -1,0 +1,18 @@
+	bst 300,  50,  50,  50,  50,  50,  50
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db ICE, ICE ; type
+	db 190 ; catch rate
+	db 60 ; base exp
+	db NO_ITEM, NO_ITEM ; held items
+	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
+
+	abilities_for SNORUNT, INNER_FOCUS, ICE_BODY, MOODY
+	db GROWTH_MEDIUM_FAST ; growth rate
+	dn EGG_FAIRY, EGG_MINERAL ; egg groups
+
+	ev_yield 1 HP
+
+	; tm/hm learnset
+	tmhm CURSE, TOXIC, HIDDEN_POWER, SUNNY_DAY, LIGHT_SCREEN, PROTECT, BULLDOZE, SOLAR_BEAM, EARTHQUAKE, RETURN, DIG, ROCK_SMASH, DOUBLE_TEAM, REFLECT, FLASH_CANNON, SANDSTORM, SWIFT, SUBSTITUTE, FACADE, REST, ATTRACT, GYRO_BALL, STRENGTH, BODY_SLAM, COUNTER, DEFENSE_CURL, DOUBLE_EDGE, ENDURE, HEADBUTT, IRON_HEAD, ROLLOUT, SLEEP_TALK, SWAGGER
+	; end

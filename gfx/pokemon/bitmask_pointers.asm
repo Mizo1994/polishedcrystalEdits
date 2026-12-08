@@ -339,6 +339,45 @@ BitmasksPointers:
 	dw GoodraPlainBitmasks
 	dw SalanditBitmasks
 	dw SalazzleBitmasks
+	dw StarlyBitmasks
+	dw StaraviaBitmasks
+	dw StaraptorBitmasks
+	dw ShinxBitmasks
+	dw LuxioBitmasks
+	dw LuxrayBitmasks
+	dw CroagunkBitmasks
+	dw ToxicroakBitmasks
+	dw BronzorBitmasks
+	dw BronzongBitmasks
+	dw HippopotasBitmasks
+	dw HippowdonBitmasks
+	dw SnoverBitmasks
+	dw AbomasnowBitmasks
+	dw SnoruntBitmasks
+	dw GlalieBitmasks
+	dw FroslassBitmasks
+	dw DuskullBitmasks
+	dw DusclopsBitmasks
+	dw DusknoirBitmasks
+	dw RaltsBitmasks
+	dw KirliaBitmasks
+	dw GardevoirBitmasks
+	dw GalladeBitmasks
+	dw OshawottBitmasks
+	dw DewottBitmasks
+	dw SamurottBitmasks
+	dw ZoruaBitmasks
+	dw ZoroarkBitmasks
+	dw RuffletBitmasks
+	dw BraviaryBitmasks
+	dw BergmiteBitmasks
+	dw AvaluggBitmasks
+	dw BasculinBitmasks
+	dw BasculegionBitmasks
+	dw CranidosBitmasks
+	dw RampardosBitmasks
+	dw ShieldonBitmasks
+	dw BastiodonBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

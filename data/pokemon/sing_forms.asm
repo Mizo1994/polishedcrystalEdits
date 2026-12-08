@@ -41,4 +41,10 @@ HypnosisUsers:
 	dp XATU
 	dp YANMA
 	dp ZUBAT
+	dp BRONZOR
+	dp BRONZONG
+	dp RALTS
+	dp KIRLIA
+	dp GARDEVOIR
+	dp GALLADE
 	dw 0

@@ -1,0 +1,18 @@
+	bst 350,  70,  83,  50,  37,  50,  60
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db NORMAL, FLYING ; type
+	db 190 ; catch rate
+	db 70 ; base exp
+	db NO_ITEM, NO_ITEM ; held items
+	dn GENDER_F0, HATCH_FASTEST ; gender ratio, step cycles to hatch
+
+	abilities_for RUFFLET, KEEN_EYE, SHEER_FORCE, HUSTLE
+	db GROWTH_SLOW ; growth rate
+	dn EGG_FLYING, EGG_FLYING ; egg groups
+
+	ev_yield 1 Atk
+
+	; tm/hm learnset
+	tmhm CURSE, CALM_MIND, ROAR, TOXIC, HAIL, BULK_UP, HIDDEN_POWER, SUNNY_DAY, HONE_CLAWS, LIGHT_SCREEN, PROTECT, RAIN_DANCE, SAFEGUARD, RETURN, DOUBLE_TEAM, REFLECT, SWIFT, AERIAL_ACE, SUBSTITUTE, REST, ATTRACT, THIEF, STEEL_WING, ROOST, ACROBATICS, U_TURN, FLY, AGILITY, BODY_SLAM, DOUBLE_EDGE, DREAM_EATER, ENDURE, HEADBUTT, HYPER_VOICE, SLEEP_TALK, SWAGGER, ZEN_HEADBUTT
+	; end

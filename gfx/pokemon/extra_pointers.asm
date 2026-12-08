@@ -339,6 +339,45 @@ AnimationExtraPointers:
 	dw GoodraPlainAnimationExtra
 	dw SalanditAnimationExtra
 	dw SalazzleAnimationExtra
+	dw StarlyAnimationExtra
+	dw StaraviaAnimationExtra
+	dw StaraptorAnimationExtra
+	dw ShinxAnimationExtra
+	dw LuxioAnimationExtra
+	dw LuxrayAnimationExtra
+	dw CroagunkAnimationExtra
+	dw ToxicroakAnimationExtra
+	dw BronzorAnimationExtra
+	dw BronzongAnimationExtra
+	dw HippopotasAnimationExtra
+	dw HippowdonAnimationExtra
+	dw SnoverAnimationExtra
+	dw AbomasnowAnimationExtra
+	dw SnoruntAnimationExtra
+	dw GlalieAnimationExtra
+	dw FroslassAnimationExtra
+	dw DuskullAnimationExtra
+	dw DusclopsAnimationExtra
+	dw DusknoirAnimationExtra
+	dw RaltsAnimationExtra
+	dw KirliaAnimationExtra
+	dw GardevoirAnimationExtra
+	dw GalladeAnimationExtra
+	dw OshawottAnimationExtra
+	dw DewottAnimationExtra
+	dw SamurottAnimationExtra
+	dw ZoruaAnimationExtra
+	dw ZoroarkAnimationExtra
+	dw RuffletAnimationExtra
+	dw BraviaryAnimationExtra
+	dw BergmiteAnimationExtra
+	dw AvaluggAnimationExtra
+	dw BasculinAnimationExtra
+	dw BasculegionAnimationExtra
+	dw CranidosAnimationExtra
+	dw RampardosAnimationExtra
+	dw ShieldonAnimationExtra
+	dw BastiodonAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

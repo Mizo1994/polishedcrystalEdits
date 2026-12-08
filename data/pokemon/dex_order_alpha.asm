@@ -2,6 +2,7 @@
 
 AlphabeticalPokedexOrder:
 	table_width 2
+	dp ABOMASNOW
 	dp ABRA
 	dp ABSOL
 	dp AERODACTYL
@@ -17,18 +18,26 @@ AlphabeticalPokedexOrder:
 	dp ARCTIBAX
 	dp ARIADOS
 	dp ARTICUNO
+	dp AVALUGG
 	dp AZUMARILL
 	dp AZURILL
+	dp BASCULEGION
+	dp BASCULIN
+	dp BASTIODON
 	dp BAXCALIBUR
 	dp BAYLEEF
 	dp BEEDRILL
 	dp BELDUM
 	dp BELLOSSOM
 	dp BELLSPROUT
+	dp BERGMITE
 	dp BLASTOISE
 	dp BLISSEY
 	dp BONSLY
+	dp BRAVIARY
 	dp BRIONNE
+	dp BRONZONG
+	dp BRONZOR
 	dp BULBASAUR
 	dp BUTTERFREE
 	dp CATERPIE
@@ -46,6 +55,8 @@ AlphabeticalPokedexOrder:
 	dp CLODSIRE
 	dp CLOYSTER
 	dp CORSOLA
+	dp CRANIDOS
+	dp CROAGUNK
 	dp CROBAT
 	dp CROCONAW
 	dp CUBONE
@@ -56,6 +67,7 @@ AlphabeticalPokedexOrder:
 	dp DECIDUEYE
 	dp DELIBIRD
 	dp DEWGONG
+	dp DEWOTT
 	dp DIGLETT
 	dp DITTO
 	dp DODRIO
@@ -68,6 +80,9 @@ AlphabeticalPokedexOrder:
 	dp DUDUNSPARCE
 	dp DUGTRIO
 	dp DUNSPARCE
+	dp DUSCLOPS
+	dp DUSKNOIR
+	dp DUSKULL
 	dp EEVEE
 	dp EKANS
 	dp ELECTABUZZ
@@ -88,16 +103,20 @@ AlphabeticalPokedexOrder:
 	dp FLAPPLE
 	dp FLAREON
 	dp FORRETRESS
+	dp FROSLASS
 	dp FROSMOTH
 	dp FURRET
 	dp GABITE
+	dp GALLADE
 	dp GARCHOMP
+	dp GARDEVOIR
 	dp GASTLY
 	dp GENGAR
 	dp GEODUDE
 	dp GIBLE
 	dp GIRAFARIG
 	dp GLACEON
+	dp GLALIE
 	dp GLIGAR
 	dp GLIMMET
 	dp GLIMMORA
@@ -119,6 +138,8 @@ AlphabeticalPokedexOrder:
 	dp HAPPINY
 	dp HAUNTER
 	dp HERACROSS
+	dp HIPPOPOTAS
+	dp HIPPOWDON
 	dp HITMONCHAN
 	dp HITMONLEE
 	dp HITMONTOP
@@ -144,6 +165,7 @@ AlphabeticalPokedexOrder:
 	dp KANGASKHAN
 	dp KINGDRA
 	dp KINGLER
+	dp KIRLIA
 	dp KLEAVOR
 	dp KOFFING
 	dp KRABBY
@@ -159,6 +181,8 @@ AlphabeticalPokedexOrder:
 	dp LITTEN
 	dp LUCARIO
 	dp LUGIA
+	dp LUXIO
+	dp LUXRAY
 	dp MACHAMP
 	dp MACHOKE
 	dp MACHOP
@@ -210,6 +234,7 @@ AlphabeticalPokedexOrder:
 	dp OMANYTE
 	dp OMASTAR
 	dp ONIX
+	dp OSHAWOTT
 	dp OVERQWIL
 	dp PARAS
 	dp PARASECT
@@ -242,6 +267,8 @@ AlphabeticalPokedexOrder:
 	dp QWILFISH
 	dp RAICHU
 	dp RAIKOU
+	dp RALTS
+	dp RAMPARDOS
 	dp RAPIDASH
 	dp RATICATE
 	dp RATTATA
@@ -252,8 +279,10 @@ AlphabeticalPokedexOrder:
 	dp RIBOMBEE
 	dp RIOLU
 	dp ROWLET
+	dp RUFFLET
 	dp SALANDIT
 	dp SALAZZLE
+	dp SAMUROTT
 	dp SANDSHREW
 	dp SANDSLASH
 	dp SCIZOR
@@ -263,6 +292,8 @@ AlphabeticalPokedexOrder:
 	dp SEEL
 	dp SENTRET
 	dp SHELLDER
+	dp SHIELDON
+	dp SHINX
 	dp SHUCKLE
 	dp SIRFETCH_D
 	dp SKARMORY
@@ -278,12 +309,17 @@ AlphabeticalPokedexOrder:
 	dp SNEASLER
 	dp SNOM
 	dp SNORLAX
+	dp SNORUNT
+	dp SNOVER
 	dp SNUBBULL
 	dp SPEAROW
 	dp SPINARAK
 	dp SPIRITOMB
 	dp SQUIRTLE
 	dp STANTLER
+	dp STARAPTOR
+	dp STARAVIA
+	dp STARLY
 	dp STARMIE
 	dp STARYU
 	dp STEELIX
@@ -306,6 +342,7 @@ AlphabeticalPokedexOrder:
 	dp TORRACAT
 	dp TOTODILE
 	dp TOXAPEX
+	dp TOXICROAK
 	dp TYPHLOSION
 	dp TYRANITAR
 	dp TYROGUE
@@ -338,5 +375,7 @@ AlphabeticalPokedexOrder:
 	dp YANMA
 	dp YANMEGA
 	dp ZAPDOS
+	dp ZOROARK
+	dp ZORUA
 	dp ZUBAT
 	assert_table_length NUM_POKEMON
