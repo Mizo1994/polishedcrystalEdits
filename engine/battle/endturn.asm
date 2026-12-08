@@ -515,7 +515,7 @@ HandleWish:
 	ret z
 	push bc
 	ld de, ANIM_WISH_HEAL
-	call PlayBattleAnimDE
+	farcall PlayBattleAnimDE
 	pop bc
 	farcall RestoreHP
 	ld hl, RegainedHealthText
