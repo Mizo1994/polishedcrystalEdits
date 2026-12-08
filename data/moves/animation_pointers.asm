@@ -139,7 +139,7 @@ BattleAnimations::
 	fardw BattleAnim_Roost
 	fardw BattleAnim_FreshSnack
 	fardw BattleAnim_HiJumpKick
-	fardw BattleAnim_Recover ; Wish (placeholder animation)
+	fardw2 BattleAnim2_Wish
 	fardw BattleAnim_DreamEater
 	fardw BattleAnim_PoisonJab
 	fardw BattleAnim_BulletPunch

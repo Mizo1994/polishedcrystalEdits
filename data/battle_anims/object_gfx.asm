@@ -97,6 +97,7 @@ AnimObjGFX:
 	battleanimgfx 18, AnimObjDrillGFX
 	battleanimgfx 16, AnimObjHornLeechGFX
 	battleanimgfx  6, AnimObjRockPolishGFX
+	battleanimgfx  5, AnimObjCosmicPowerGFX
 	battleanimgfx 10, AnimObjPokeBallBGGFX
 	assert_table_length NUM_ANIM_GFX + 1
 

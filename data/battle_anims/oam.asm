@@ -304,6 +304,7 @@ BattleAnimOAMData:
 	battleanimoam $02,  2, .OAMData_RP_10A ; BATTLEANIMOAMSET_RP_10B
 	battleanimoam $02,  3, .OAMData_RP_10A ; BATTLEANIMOAMSET_RP_10C
 	battleanimoam $02,  4, .OAMData_RP_10A ; BATTLEANIMOAMSET_RP_10D
+	battleanimoam $00, 26, .OAMData_CosmicPowerBG ; BATTLEANIMOAMSET_COSMIC_POWER_BG
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
@@ -1861,3 +1862,31 @@ BattleAnimOAMData:
 	dbsprite  -1,   0, 6,  0, $00, $0
 	dbsprite  -1,  -1, 6,  0, $01, $0
 	dbsprite  -1,  -2, 6,  0, $00, OAM_XFLIP | OAM_YFLIP
+
+.OAMData_CosmicPowerBG:
+	dbsprite  -6, -6,  0,   0,$00, $0
+	dbsprite  -5, -1,  0,  -4,$00, $0
+	dbsprite   2, -4,  0,   0,$00, $0
+	dbsprite   0,  2, -2,   2,$00, $0
+	dbsprite   4, -6,  0,   0,$00, $0
+	dbsprite   7,  4,  0,   0,$00, $0
+	dbsprite   8, -1,  2,   0,$00, $0
+	dbsprite  11, -6,  2,   2,$00, $0
+	dbsprite  -3, -5,  0,   0,$01, $0
+	dbsprite   5,  2,  2,   0,$01, $0
+	dbsprite  12, -4,  2,   0,$01, $0
+	dbsprite  -5,  3,  0,   0,$02, OAM_XFLIP
+	dbsprite   0, -7,  0,   0,$02, $0
+	dbsprite   6, -3, -2,  -2,$02, OAM_XFLIP
+	dbsprite   9,  2,  1,  -1,$02, $0
+	dbsprite   2, -1,  0,   0,$03, $0
+	dbsprite  10, -7,  0,  -1,$03, OAM_XFLIP
+	dbsprite  -6, -4,  0,   0,$04, $0
+	dbsprite  -6,  1,  2,  -4,$04, $0
+	dbsprite  -4, -7,  0,   0,$04, $0
+	dbsprite  -2, -2,  1,   2,$04, $0
+	dbsprite   3,  4,  0,  -2,$04, $0
+	dbsprite   5, -1,  0,   3,$04, $0
+	dbsprite   7, -7,  0,   3,$04, $0
+	dbsprite  10, -4,  0,   0,$04, $0
+	dbsprite  12,  1,  2,   0,$04, $0

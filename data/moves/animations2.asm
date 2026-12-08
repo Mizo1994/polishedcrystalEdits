@@ -899,3 +899,37 @@ BattleAnim2_RockPolish:
 	anim_obj ANIM_OBJ_PULSING_SPARKLE_YFIX, 48, 88, $0
 	anim_wait 21
 	anim_ret
+
+BattleAnim2_Wish:
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_COSMIC
+	anim_2gfx ANIM_GFX_STARS, ANIM_GFX_COSMIC_POWER
+	anim_clearopponenthud
+	anim_bgp $1b
+	anim_obj ANIM_OBJ_COSMIC_POWER_BG, 61, 79, $30
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, $0, $0
+	anim_wait 16
+	anim_sound 0, 1, SFX_GAME_FREAK_LOGO_GS
+	anim_obj ANIM_OBJ_WISH_1, 30, 46, $42
+	anim_wait 16
+	anim_obj ANIM_OBJ_WISH_2, 50, 50, $0
+	anim_wait 16
+	anim_obj ANIM_OBJ_WISH_2, 70, 52, $0
+	anim_wait 16
+	anim_obj ANIM_OBJ_WISH_2, 90, 56, $0
+	anim_wait 16
+	anim_obj ANIM_OBJ_WISH_2, 110, 60, $0
+	anim_wait 16
+	anim_obj ANIM_OBJ_WISH_2, 130, 64, $0
+	anim_wait 80
+	anim_setobj 3, 3
+	anim_setobj 4, 3
+	anim_setobj 5, 3
+	anim_setobj 6, 3
+	anim_setobj 7, 3
+	anim_incbgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW
+	anim_bgeffect ANIM_BG_CYCLE_BGPALS_INVERTED, $0, $0, $0
+	anim_sound 0, 0, SFX_MOONLIGHT
+	anim_wait 42
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
+	anim_ret

@@ -148,7 +148,7 @@ BattleAnimFrameData:
 	dw .Frameset_RockPolish45DegLYFlip ; 91 (Rock Polish)
 	dw .Frameset_RockPolish85DegLYFlip ; 92 (Rock Polish)
 	dw .Frameset_93 ; 93
-	dw .Frameset_94 ; 94
+	dw .Frameset_CosmicPowerBG ; 94 (Wish)
 	dw .Frameset_95 ; 95
 	dw .Frameset_96 ; 96
 	dw .Frameset_97 ; 97
@@ -1891,3 +1891,7 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_RP_10C,  1, B_OAM_XFLIP, B_OAM_YFLIP
 	battleoamframe BATTLEANIMOAMSET_RP_10D,  4, B_OAM_XFLIP, B_OAM_YFLIP
 	battleoamdelete
+
+.Frameset_CosmicPowerBG:
+	battleoamframe BATTLEANIMOAMSET_COSMIC_POWER_BG,  1
+	battleoamend
