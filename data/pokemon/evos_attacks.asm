@@ -3719,7 +3719,7 @@ endc
 	evo_data EVOLVE_LEVEL, 14, QUILAVA
 	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Draco Meteor)
 	learnset 1, SING_HYPNOSIS ; TEMP TEST (Spore)
-	learnset 1, SEISMIC_TOSS ; TEMP TEST (Night Shade variant)
+	learnset 1, SHOCKWAVE ; TEMP TEST
 	learnset 1, STRANGE_STEAM ; TEMP TEST
 	learnset 8, EMBER
 	learnset 13, QUICK_ATTACK
@@ -3799,7 +3799,6 @@ endc
 
 	evos_attacks Totodile
 	evo_data EVOLVE_LEVEL, 18, CROCONAW
-	learnset 1, SHOCKWAVE ; TEMP TEST
 	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Overheat)
 	learnset 1, OCTAZOOKA ; TEMP TEST (Mirror Shot)
 	learnset 1, HEAD_SMASH ; TEMP TEST (was Metronome/Transform)
