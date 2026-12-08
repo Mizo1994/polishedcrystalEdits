@@ -343,6 +343,37 @@ MiniIconPointers:
 	mini_icon Goodra
 	mini_icon Salandit
 	mini_icon Salazzle
+	mini_icon Starly
+	mini_icon Staravia
+	mini_icon Staraptor
+	mini_icon Shinx
+	mini_icon Luxio
+	mini_icon Luxray
+	mini_icon Croagunk
+	mini_icon Toxicroak
+	mini_icon Snover
+	mini_icon Abomasnow
+	mini_icon Snorunt
+	mini_icon Glalie
+	mini_icon Froslass
+	mini_icon Duskull
+	mini_icon Dusclops
+	mini_icon Dusknoir
+	mini_icon Ralts
+	mini_icon Kirlia
+	mini_icon Gardevoir
+	mini_icon Gallade
+	mini_icon Oshawott
+	mini_icon Dewott
+	mini_icon Samurott
+	mini_icon Zorua
+	mini_icon Zoroark
+	mini_icon Rufflet
+	mini_icon Braviary
+	mini_icon Bergmite
+	mini_icon Avalugg
+	mini_icon Basculin
+	mini_icon Basculegion
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

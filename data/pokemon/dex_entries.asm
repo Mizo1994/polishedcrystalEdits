@@ -3363,6 +3363,318 @@ SalazzlePokedexEntry::
 	page "Its sweet gas"
 	next "charms every foe.@"
 
+SECTION "StarlyPokedexEntry", ROMX
+StarlyPokedexEntry::
+	db "Starling@"
+	text "Their obnoxious"
+	next "cries are heard "
+	next "in fields and on"
+	page "small mountains."
+	next "Their wings are"
+	next "quite strong.@"
+
+SECTION "StaraviaPokedexEntry", ROMX
+StaraviaPokedexEntry::
+	db "Starling@"
+	text "They form large"
+	next "flocks, yet they"
+	next "constantly fight"
+	page "among themselves."
+	next "Stronger ones have"
+	next "larger plumes.@"
+
+SECTION "StaraptorPokedexEntry", ROMX
+StaraptorPokedexEntry::
+	db "Predator@"
+	text "It has gained"
+	next "enough strength"
+	next "to live alone."
+	page "It never stops"
+	next "attacking, even"
+	next "when injured.@"
+
+SECTION "ShinxPokedexEntry", ROMX
+ShinxPokedexEntry::
+	db "Flash@"
+	;hakes its body to generate electricity.
+	; Its stature belies its aggression—one must be patient to tame this Pokémon.
+	text "Shakes its body to"
+	next "generate static."
+	next "Harbor aggression,"
+	page "must be patient to"
+	next "tame this"
+	next "#mon.@"
+
+SECTION "LuxioPokedexEntry", ROMX
+LuxioPokedexEntry::
+	db "Spark@"
+	text "Attacks with its"
+	next "electrified claws."
+	next "They share the"
+	page "spoils of a hunt"
+	next "with others of"
+	next "their kind.@"
+
+SECTION "LuxrayPokedexEntry", ROMX
+LuxrayPokedexEntry::
+	db "GleamEyes@"
+	text "Legends say that"
+	next "when its two"
+	next "eyes shimmer with"
+	page "gold, it can see"
+	next "through any"
+	next "material.@"
+
+SECTION "CroagunkPokedexEntry", ROMX
+CroagunkPokedexEntry::
+	db "Toxic Mouth@"
+	text "Highly popular for"
+	next "its comical face"
+	next "and cry, its"
+	page "admirers are often"
+	next "shocked by its"
+	next "mean personality.@"
+
+SECTION "ToxicroakPokedexEntry", ROMX
+ToxicroakPokedexEntry::
+	db "ToxicMouth@"
+	text "When they see the"
+	next "color pink, their"
+	next "blades portrude"
+	page "and venom drips"
+	next "like a faucet.@"
+
+SECTION "SnoverPokedexEntry", ROMX
+SnoverPokedexEntry::
+	db "FrostTree@"
+	text "When a SNOVER"
+	next "encounters humans"
+	next "it does no harm,"
+	page "instead playing"
+	next "with the children"
+	next "of the group.@"
+
+SECTION "AbomasnowPokedexEntry", ROMX
+AbomasnowPokedexEntry::
+	db "FrostTree@"
+	text "Associates with"
+	next "no other creatures"
+	next "and spends its"
+	page "days whipping up"
+	next "blizzards and"
+	next "splitting stones.@"
+
+SECTION "SnoruntPokedexEntry", ROMX
+SnoruntPokedexEntry::
+	db "SnowHat@"
+	text "If there is no"
+	next "snow, it will"
+	next "steal away in a"
+	page "cave amongst the"
+	next "stalagmites to"
+	next "stay cool.@"
+
+SECTION "GlaliePokedexEntry", ROMX
+GlaliePokedexEntry::
+	db "Face@"
+	text "Its body is clad"
+	next "in an armor of"
+	next "ice harder than"
+	page "steel. Its breath"
+	next "freezes prey in"
+	next "just seconds.@"
+
+SECTION "FroslassPokedexEntry", ROMX
+FroslassPokedexEntry::
+	db "SnowLand@"
+	text "Inhabited by"
+	next "the soul of a"
+	next "woman who died"
+	page "with a cold"
+	next "heart, bearing"
+	next "a grudge.@"
+
+SECTION "DuskullPokedexEntry", ROMX
+DuskullPokedexEntry::
+	db "Beckon@"
+	text "Ornery children"
+	next "are brought to "
+	next "order with stories"
+	page "of this #mon"
+	next "roaming during"
+	next "the witching hour.@"
+
+SECTION "DusclopsPokedexEntry", ROMX
+DusclopsPokedexEntry::
+	db "Beckon@"
+	text "Myths say that"
+	next "peeking inside"
+	next "its bandaged body"
+	page "will cause one"
+	next "to be pulled in,"
+	next "never to return.@"
+
+SECTION "DusknoirPokedexEntry", ROMX
+DusknoirPokedexEntry::
+	db "Gripper@"
+	text "Its icy hands"
+	next "escort those with"
+	next "no life left."
+	page "Occasionally,"
+	next "takes one who has"
+	next "some life left.@"
+
+SECTION "RaltsPokedexEntry", ROMX
+RaltsPokedexEntry::
+	db "Emotion@"
+	text "Drawn to people"
+	next "with cheery perso-"
+	next "nalities without"
+	page "regard to age,"
+	next "gender, or"
+	next "appearance.@"
+
+SECTION "KirliaPokedexEntry", ROMX
+KirliaPokedexEntry::
+	db "Emotion@"
+	text "The crimson"
+	next "ornaments on"
+	next "its head are"
+	page "the key to"
+	next "its psychic"
+	next "abilities.@"
+
+SECTION "GardevoirPokedexEntry", ROMX
+GardevoirPokedexEntry::
+	db "Embrace@"
+	text "It will protect"
+	next "its kin with"
+	next "psychokinetic"
+	page "powers, even"
+	next "creating small"
+	next "black holes.@"
+
+SECTION "GalladePokedexEntry", ROMX
+GalladePokedexEntry::
+	db "Blade@"
+	text "It emerges with"
+	next "its blades after"
+	next "entering a trance"
+	page "for some years."
+	next "Their attacks are"
+	next "fast and fierce.@"
+
+SECTION "OshawottPokedexEntry", ROMX
+OshawottPokedexEntry::
+	db "Otter@"
+	text "Extremely dexter-"
+	next "ous, they proudly"
+	next "build crude struc-"
+	page "tures from sand"
+	next "and clay using a"
+	next "shell as a tool.@"
+
+SECTION "DewottPokedexEntry", ROMX
+DewottPokedexEntry::
+	db "Discipline@"
+	text "Its double-shell"
+	next "technique is the"
+	next "result of daily"
+	page "training. Not"
+	next "even FERALIGATR"
+	next "will scare it.@"
+
+SECTION "SamurottPokedexEntry", ROMX
+SamurottPokedexEntry::
+	db "Formidable@"
+	text "One swing of the"
+	next "sword in its"
+	next "armor can fell an"
+	page "opponent. A single"
+	next "look from one"
+	next "quiets everyone.@"
+
+SECTION "ZoruaPokedexEntry", ROMX
+ZoruaPokedexEntry::
+	db "Tricky Fox@"
+	; A once-departed soul, returned to life in Hisui. Derives power from resentment, which rises as energy atop its head and takes on the forms of foes. In this way, Zorua vents lingering malice.
+	text "A reincarnated,"
+	next "resentful soul."
+	next "The energy atop"
+	page "its head rises"
+	next "and takes on the"
+	next "form of its foes.@"
+
+SECTION "ZoroarkPokedexEntry", ROMX
+ZoroarkPokedexEntry::
+	db "BanefulFox@"
+	text "Its disheveled"
+	next "white fur bears"
+	next "the mark of"
+	page "intense battles."
+	next "Heedless of its"
+	next "own safety.@"
+
+SECTION "RuffletPokedexEntry", ROMX
+RuffletPokedexEntry::
+	db "Eaglet@"
+	text "It challenges its"
+	next "parents at every"
+	next "opportunity."
+	page "Its sharp claws"
+	next "can pierce even"
+	next "Sliggoo's shell.@"
+
+SECTION "BraviaryPokedexEntry", ROMX
+BraviaryPokedexEntry::
+	db "BattleCry@"
+	text "Its cry is the"
+	next "meaining of"
+	next "bloodcurdling."
+	page "Hunts by blasting"
+	next "the land with"
+	next "shockwaves@"
+
+SECTION "BergmitePokedexEntry", ROMX
+BergmitePokedexEntry::
+	db "Iceberg@"
+	text "It freezes water"
+	next "vapor in the air"
+	next "to make the icy"
+	page "helmet it wears"
+	next "for defense from"
+	next "shieldon.@"
+
+SECTION "AvaluggPokedexEntry", ROMX
+AvaluggPokedexEntry::
+	db "Iceberg@"
+	text "It barrels along"
+	next "steep mountains,"
+	next "cleaving through"
+	page "the snow. Their"
+	next "paths will become"
+	next "flatlands.@"
+
+SECTION "BasculinPokedexEntry", ROMX
+BasculinPokedexEntry::
+	db "Hostile@"
+	text "It fights its"
+	next "siblings to train"
+	next "for its eventual"
+	page "journey scaling"
+	next "waterfalls to its"
+	next "spawning ground.@"
+
+SECTION "BasculegionPokedexEntry", ROMX
+BasculegionPokedexEntry::
+	db "BigFish@"
+	text "Clad itself in"
+	next "the souls of its"
+	next "comrades that"
+	page "perished before"
+	next "finishing the"
+	next "journey upstream.@"
+
 SECTION "GyaradosRedPokedexEntry", ROMX
 GyaradosRedPokedexEntry::
 	db "Atrocious@"

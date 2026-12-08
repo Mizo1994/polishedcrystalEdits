@@ -346,6 +346,37 @@ PokemonBodyData:
 	body_data  20, 1505, BIPEDAL_TAIL, PURPLE ; GOODRA
 	body_data   6,   48, BIPEDAL_TAIL, BLACK  ; SALANDIT
 	body_data  12,  222, BIPEDAL_TAIL, BLACK  ; SALAZZLE
+	body_data   3,   20, WINGS,       BROWN  ; STARLY
+	body_data   6,  155, WINGS,       GRAY   ; STARAVIA
+	body_data  12,  249, WINGS,       GRAY   ; STARAPTOR
+	body_data   5,   95, QUADRUPED,   BLUE   ; SHINX
+	body_data   9,  305, QUADRUPED,   BLUE   ; LUXIO
+	body_data  14,  420, QUADRUPED,   BLACK  ; LUXRAY
+	body_data   7,  230, BIPEDAL,     BLUE   ; CROAGUNK
+	body_data  13,  444, BIPEDAL,     BLUE   ; TOXICROAK
+	body_data  10,  505, BIPEDAL,     WHITE  ; SNOVER
+	body_data  22, 1355, BIPEDAL,     WHITE  ; ABOMASNOW
+	body_data   7,  168, BIPEDAL,     GRAY   ; SNORUNT
+	body_data  15, 2565, HEAD,        GRAY   ; GLALIE
+	body_data  13,  266, BIPEDAL,     WHITE  ; FROSLASS
+	body_data   8,  150, HEAD_ARMS,   BLACK  ; DUSKULL
+	body_data  16,  306, HEAD_ARMS,   BLACK  ; DUSCLOPS
+	body_data  22, 1066, HEAD_ARMS,   BLACK  ; DUSKNOIR
+	body_data   4,   66, BIPEDAL,     WHITE  ; RALTS
+	body_data   8,  202, BIPEDAL,     WHITE  ; KIRLIA
+	body_data  16,  484, BIPEDAL,     WHITE  ; GARDEVOIR
+	body_data  16,  484, BIPEDAL,     WHITE  ; GALLADE
+	body_data   5,   59, BIPEDAL,     BLUE   ; OSHAWOTT
+	body_data   8,  245, BIPEDAL,     BLUE   ; DEWOTT
+	body_data  15,  948, QUADRUPED,   BLUE   ; SAMUROTT
+	body_data   7,  125, QUADRUPED,   GRAY   ; ZORUA
+	body_data  16,  730, QUADRUPED,   GRAY   ; ZOROARK
+	body_data   5,  105, WINGS,       WHITE  ; RUFFLET
+	body_data  17,  434, WINGS,       RED    ; BRAVIARY
+	body_data  10,  950, QUADRUPED,   BLUE   ; BERGMITE
+	body_data  14, 2624, QUADRUPED,   BLUE   ; AVALUGG
+	body_data  10,  180, FINS,        GREEN  ; BASCULIN
+	body_data  30, 1100, FINS,        BLUE   ; BASCULEGION
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

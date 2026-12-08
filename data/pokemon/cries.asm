@@ -346,4 +346,35 @@ PokemonCries::
 	mon_cry CRY_MAGCARGO,   -$2a0,  $1e0 ; Goodra
 	mon_cry CRY_EKANS,     -$090,  $0c0 ; Salandit
 	mon_cry CRY_EKANS,      $020,  $090 ; Salazzle
+	mon_cry CRY_PIDGEOTTO,    -$0c5,   $0a0 ; Starly
+	mon_cry CRY_PIDGEY,     $1c0,   $184 ; Staravia
+	mon_cry CRY_NIDOQUEEN,     $120,   $122 ; Staraptor
+	mon_cry CRY_PIDGEOTTO,     $024,   $0c0 ; Shinx
+	mon_cry CRY_NIDORAN_M,    -$0c9,   $0ab ; Luxio
+	mon_cry CRY_NIDORAN_M,     $026,   $220 ; Luxray
+	mon_cry CRY_DIGLETT,    -$133,   $125 ; Croagunk
+	mon_cry CRY_SLOWKING,     $002,   $2c6 ; Toxicroak
+	mon_cry CRY_PSYDUCK,    -$13a,   $0d0 ; Snover
+	mon_cry CRY_RHYDON,    -$2c0,   $190 ; Abomasnow
+	mon_cry CRY_PSYDUCK,     $26f,   $0dd ; Snorunt
+	mon_cry CRY_BULBASAUR,    -$020,   $0d6 ; Glalie
+	mon_cry CRY_BLASTOISE,     $12b,   $0eb ; Froslass
+	mon_cry CRY_WOOPER,     $030,   $0d0 ; Duskull
+	mon_cry CRY_CLEFAIRY,    -$02e,   $1dd ; Dusclops
+	mon_cry CRY_SPINARAK,    -$0ae,   $1e2 ; Dusknoir
+	mon_cry CRY_GLIGAR,     $ffc,   $110 ; Ralts
+	mon_cry CRY_VILEPLUME,     $008,   $100 ; Kirlia
+	mon_cry CRY_VILEPLUME,     $f22,   $163 ; Gardevoir
+	mon_cry CRY_PIDGEOTTO,    -$4fc,   $216 ; Gallade
+	mon_cry CRY_SLOWPOKE,     $1ca,   $130 ; Oshawott
+	mon_cry CRY_DIGLETT,     $033,   $0d0 ; Dewott
+	mon_cry CRY_VULPIX,    -$15c,   $100 ; Samurott
+	mon_cry CRY_REMORAID,    -$089,   $0eb ; Zorua
+	mon_cry CRY_SPINARAK,    -$078,   $320 ; Zoroark
+	mon_cry CRY_SLOWPOKE,     $194,   $0a0 ; Rufflet
+	mon_cry CRY_GOLEM,     $2e0,   $0e0 ; Braviary
+	mon_cry CRY_SEEL,     $130,   $060 ; Bergmite
+	mon_cry CRY_WOOPER,     $e82,   $320 ; Avalugg
+	mon_cry CRY_REMORAID,     $122,   $110 ; Basculin
+	mon_cry CRY_RAICHU,     $080,   $0c0 ; Basculegion
 	assert_table_length NUM_SPECIES

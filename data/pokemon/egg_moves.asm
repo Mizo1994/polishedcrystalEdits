@@ -1417,5 +1417,92 @@ SalanditEggSpeciesMoves:
 	db MUD_SLAP
 	db $ff
 
+StarlyEggSpeciesMoves:
+	dp STARLY, PLAIN_FORM
+	db FEINT_ATTACK
+	db PURSUIT
+	db FORESIGHT
+	db AIR_SLASH
+	db STEEL_WING
+	db CHARM
+	db EXTREMESPEED
+	db BRAVE_BIRD
+	db $ff
+
+ShinxEggSpeciesMoves:
+	dp SHINX, PLAIN_FORM
+	db FLAME_CHARGE
+	db CHARM
+	db DOUBLE_KICK
+	db NIGHT_SLASH
+	db QUICK_ATTACK
+	db SPARK
+	db $ff
+
+CroagunkEggSpeciesMoves:
+	dp CROAGUNK, PLAIN_FORM
+	db BULLET_PUNCH
+	db COUNTER
+	db CROSS_CHOP
+	db HEADBUTT
+	db $ff
+
+SnoverEggSpeciesMoves:
+	dp SNOVER, PLAIN_FORM
+	db SEED_BOMB
+	db DOUBLE_EDGE
+	db GROWTH
+	db LEECH_SEED
+	db STOMP
+	db $ff
+
+SnoruntEggSpeciesMoves:
+	dp SNORUNT, PLAIN_FORM
+	db DISABLE
+	db ICICLE_CRASH
+	db ROLLOUT
+	db TRICK
+	db SPIKES
+	db $ff
+
+RaltsEggSpeciesMoves:
+	dp RALTS, PLAIN_FORM
+	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	db DESTINY_BOND
+	db DISABLE
+	db MEAN_LOOK_SPIDER_WEB
+	db WILL_O_WISP
+	db $ff
+
+OshawottEggSpeciesMoves:
+	dp OSHAWOTT, PLAIN_FORM
+	db AIR_SLASH
+	db NIGHT_SLASH
+	db SCREECH
+	db $ff
+
+ZoruaEggSpeciesMoves:
+	dp ZORUA, PLAIN_FORM
+	db CHARM
+	db COUNTER
+	db DARK_PULSE
+	db EXTRASENSORY
+	db $ff
+
+BergmiteEggSpeciesMoves:
+	dp BERGMITE, PLAIN_FORM
+	db MIRROR_COAT
+	db HAZE
+	db RECOVER
+	db $ff
+
+BasculinEggSpeciesMoves:
+	dp BASCULIN, PLAIN_FORM
+	db BUBBLE_BEAM
+	db AGILITY
+	db RAGE
+	db SWIFT
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

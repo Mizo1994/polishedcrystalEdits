@@ -343,6 +343,37 @@ PokemonPicPointers::
 	pics GoodraPlain
 	pics Salandit
 	pics Salazzle
+	pics Starly
+	pics Staravia
+	pics Staraptor
+	pics Shinx
+	pics Luxio
+	pics Luxray
+	pics Croagunk
+	pics Toxicroak
+	pics Snover
+	pics Abomasnow
+	pics Snorunt
+	pics Glalie
+	pics Froslass
+	pics Duskull
+	pics Dusclops
+	pics Dusknoir
+	pics Ralts
+	pics Kirlia
+	pics Gardevoir
+	pics Gallade
+	pics Oshawott
+	pics Dewott
+	pics Samurott
+	pics Zorua
+	pics Zoroark
+	pics Rufflet
+	pics Braviary
+	pics Bergmite
+	pics Avalugg
+	pics Basculin
+	pics Basculegion
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

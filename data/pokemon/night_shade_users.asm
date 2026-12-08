@@ -17,4 +17,7 @@ NightShadeUsers:
 	dp CORSOLA, GALARIAN_FORM
 	dp CURSOLA
 	dp SPIRITOMB
+	dp DUSKULL
+	dp DUSCLOPS
+	dp DUSKNOIR
 	dw 0

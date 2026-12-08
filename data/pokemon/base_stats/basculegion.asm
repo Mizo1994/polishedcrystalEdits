@@ -1,0 +1,18 @@
+	bst 530, 120, 112,  65,  80,  75,  78
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db WATER, GHOST ; type
+	db 45 ; catch rate
+	db 201 ; base exp
+	db NO_ITEM, NO_ITEM ; held items
+	dn GENDER_F0, HATCH_FASTEST ; gender ratio, step cycles to hatch
+
+	abilities_for BASCULEGION, SWIFT_SWIM, ADAPTABILITY, MOLD_BREAKER
+	db GROWTH_MEDIUM_FAST ; growth rate
+	dn EGG_WATER_2, EGG_WATER_2 ; egg groups
+
+	ev_yield 3 HP
+
+	; tm/hm learnset
+	tmhm CURSE, TOXIC, HIDDEN_POWER, ICE_BEAM, BLIZZARD, HYPER_BEAM, LIGHT_SCREEN, PROTECT, SAFEGUARD, RETURN, SHADOW_BALL, DOUBLE_TEAM, REFLECT, SUBSTITUTE, FACADE, REST, ATTRACT, WATER_PULSE, SHADOW_CLAW, SURF, WHIRLPOOL, WATERFALL, AGILITY, AQUA_TAIL, DOUBLE_EDGE, ENDURE, HEADBUTT, IRON_HEAD, SLEEP_TALK, SWAGGER
+	; end

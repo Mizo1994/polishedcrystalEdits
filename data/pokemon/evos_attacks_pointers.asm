@@ -343,6 +343,37 @@ EvosAttacksPointers::
 	dw GoodraPlainEvosAttacks
 	dw SalanditEvosAttacks
 	dw SalazzleEvosAttacks
+	dw StarlyEvosAttacks
+	dw StaraviaEvosAttacks
+	dw StaraptorEvosAttacks
+	dw ShinxEvosAttacks
+	dw LuxioEvosAttacks
+	dw LuxrayEvosAttacks
+	dw CroagunkEvosAttacks
+	dw ToxicroakEvosAttacks
+	dw SnoverEvosAttacks
+	dw AbomasnowEvosAttacks
+	dw SnoruntEvosAttacks
+	dw GlalieEvosAttacks
+	dw FroslassEvosAttacks
+	dw DuskullEvosAttacks
+	dw DusclopsEvosAttacks
+	dw DusknoirEvosAttacks
+	dw RaltsEvosAttacks
+	dw KirliaEvosAttacks
+	dw GardevoirEvosAttacks
+	dw GalladeEvosAttacks
+	dw OshawottEvosAttacks
+	dw DewottEvosAttacks
+	dw SamurottEvosAttacks
+	dw ZoruaEvosAttacks
+	dw ZoroarkEvosAttacks
+	dw RuffletEvosAttacks
+	dw BraviaryEvosAttacks
+	dw BergmiteEvosAttacks
+	dw AvaluggEvosAttacks
+	dw BasculinEvosAttacks
+	dw BasculegionEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	dw GyaradosEvosAttacks

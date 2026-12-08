@@ -362,8 +362,39 @@
 	const GOODRA     ; 151
 	const SALANDIT   ; 152
 	const SALAZZLE   ; 153
-DEF NUM_SPECIES EQU const_value - 1 ; 153
-DEF NUM_POKEMON EQU NUM_SPECIES - (2 * HIGH(NUM_SPECIES)) ; 151
+	const STARLY      ; 154
+	const STARAVIA    ; 155
+	const STARAPTOR   ; 156
+	const SHINX       ; 157
+	const LUXIO       ; 158
+	const LUXRAY      ; 159
+	const CROAGUNK    ; 15a
+	const TOXICROAK   ; 15b
+	const SNOVER      ; 15c
+	const ABOMASNOW   ; 15d
+	const SNORUNT     ; 15e
+	const GLALIE      ; 15f
+	const FROSLASS    ; 160
+	const DUSKULL     ; 161
+	const DUSCLOPS    ; 162
+	const DUSKNOIR    ; 163
+	const RALTS       ; 164
+	const KIRLIA      ; 165
+	const GARDEVOIR   ; 166
+	const GALLADE     ; 167
+	const OSHAWOTT    ; 168
+	const DEWOTT      ; 169
+	const SAMUROTT    ; 16a
+	const ZORUA       ; 16b
+	const ZOROARK     ; 16c
+	const RUFFLET     ; 16d
+	const BRAVIARY    ; 16e
+	const BERGMITE    ; 16f
+	const AVALUGG     ; 170
+	const BASCULIN    ; 171
+	const BASCULEGION ; 172
+DEF NUM_SPECIES EQU const_value - 1 ; 172
+DEF NUM_POKEMON EQU NUM_SPECIES - (2 * HIGH(NUM_SPECIES)) ; 368
 
 DEF CANCEL EQU -1
 

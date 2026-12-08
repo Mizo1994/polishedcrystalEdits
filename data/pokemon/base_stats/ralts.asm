@@ -1,0 +1,18 @@
+	bst 198,  28,  25,  25,  45,  35,  40
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db PSYCHIC, FAIRY ; type
+	db 235 ; catch rate
+	db 40 ; base exp
+	db NO_ITEM, NO_ITEM ; held items
+	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
+
+	abilities_for RALTS, SYNCHRONIZE, TRACE, PIXILATE
+	db GROWTH_SLOW ; growth rate
+	dn EGG_HUMANSHAPE, EGG_INDETERMINATE ; egg groups
+
+	ev_yield 1 SAt
+
+	; tm/hm learnset
+	tmhm CURSE, CALM_MIND, TOXIC, HAIL, HIDDEN_POWER, SUNNY_DAY, LIGHT_SCREEN, PROTECT, RAIN_DANCE, THUNDERBOLT, RETURN, PSYCHIC, SHADOW_BALL, DOUBLE_TEAM, REFLECT, SUBSTITUTE, REST, ATTRACT, THIEF, DAZZLINGLEAM, LEECH_LIFE, GIGA_IMPACT, DREAM_EATER, ENDURE, SKILL_SWAP, SLEEP_TALK, SUCKER_PUNCH, SWAGGER, ZEN_HEADBUTT, WHIRLPOOL
+	; end

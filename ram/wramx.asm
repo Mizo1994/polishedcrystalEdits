@@ -509,7 +509,7 @@ wOptionsMenuDescriptionState:: db
 wOptionsMenuLastSelection:: db
 wOptionsMenuIsInitial:: db
 
-	ds 22 ; unused
+	ds 8 ; unused
 
 wResurrectFossilScriptBank:: db
 wResurrectFossilScript:: dw

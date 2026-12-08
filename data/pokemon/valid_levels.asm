@@ -344,4 +344,35 @@ endc
 	db 255, 255 ; Goodra
 	db 255, 255 ; Salandit
 	db 255, 255 ; Salazzle
+	db 255, 255 ; Starly
+	db 255, 255 ; Staravia
+	db 255, 255 ; Staraptor
+	db 255, 255 ; Shinx
+	db 255, 255 ; Luxio
+	db 255, 255 ; Luxray
+	db 255, 255 ; Croagunk
+	db 255, 255 ; Toxicroak
+	db 255, 255 ; Snover
+	db 255, 255 ; Abomasnow
+	db 255, 255 ; Snorunt
+	db 255, 255 ; Glalie
+	db 255, 255 ; Froslass
+	db 255, 255 ; Duskull
+	db 255, 255 ; Dusclops
+	db 255, 255 ; Dusknoir
+	db 255, 255 ; Ralts
+	db 255, 255 ; Kirlia
+	db 255, 255 ; Gardevoir
+	db 255, 255 ; Gallade
+	db 255, 255 ; Oshawott
+	db 255, 255 ; Dewott
+	db 255, 255 ; Samurott
+	db 255, 255 ; Zorua
+	db 255, 255 ; Zoroark
+	db 255, 255 ; Rufflet
+	db 255, 255 ; Braviary
+	db 255, 255 ; Bergmite
+	db 255, 255 ; Avalugg
+	db 255, 255 ; Basculin
+	db 255, 255 ; Basculegion
 	assert_table_length NUM_SPECIES

@@ -542,7 +542,8 @@ LearnEvolutionMove:
 	call GetSpeciesAndFormIndex
 	ld hl, EvolutionMoves
 	add hl, bc
-	ld a, [hl]
+	ld a, BANK(EvolutionMoves)
+	call GetFarByte
 	and a
 	jr z, .pop_bc_and_ret
 
@@ -768,10 +769,8 @@ GetEvosAttacksPointer:
 	ld hl, EvosAttacksPointers
 	add hl, bc
 	add hl, bc
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	ret
+	ld a, BANK(EvosAttacksPointers)
+	jmp GetFarWord
 
 GetEvolutionData:
 ; input: b = form, c = species
