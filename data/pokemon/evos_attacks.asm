@@ -6748,11 +6748,11 @@ endc
 	evos_attacks Applin
 	evo_data EVOLVE_ITEM, LEAF_STONE, FLAPPLE
 	evo_data EVOLVE_ITEM, FIRE_STONE, APPLETUN
-	learnset 1, DIG ; TEMP TEST (real Dig)
 	learnset 1, SHADOW_SNEAK
 	learnset 1, ABSORB
 	learnset 1, DEFENSE_CURL
 	learnset 5, GROWTH
+	learnset 5, DIG ; TEMP TEST (real Dig)
 	learnset 10, ACID
 	learnset 16, PROTECT
 	learnset 20, DRAGONBREATH
