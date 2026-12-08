@@ -983,7 +983,7 @@ BattleAnim2_PhantomForce:
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
 	anim_sound 0, 0, SFX_RAGE
 	anim_wait 24
-	anim_call BattleAnim_ShowMon_0
+	anim_call BattleAnim2_ShowMon_0
 	anim_ret
 
 .hit
@@ -993,4 +993,52 @@ BattleAnim2_PhantomForce:
 .fail
 	anim_bgeffect ANIM_BG_ENTER_MON, $0, $1, $0
 	anim_wait 32
+	anim_ret
+
+BattleAnim2_Dive:
+	; ported from Pokemon Coral
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_WATER
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_MISC_2
+	anim_jumpif $0, .hit
+	anim_jumpif $2, .fail
+	anim_call BattleAnim2_TargetObj_2Row
+	anim_bgeffect ANIM_BG_BOUNCE_DOWN, $0, $1, $0
+	anim_sound 0, 0, SFX_WATER_GUN
+	anim_wait 16
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, $1, $0
+	anim_wait 8
+	anim_incbgeffect ANIM_BG_BOUNCE_DOWN
+	anim_obj ANIM_OBJ_DROPLET_R, 64, 92, $3b
+	anim_obj ANIM_OBJ_DROPLET_L, 44, 92, $24
+	anim_call BattleAnim2_ShowMon_0
+	anim_wait 40
+	anim_ret
+
+.fail
+	anim_bgeffect ANIM_BG_ENTER_MON, $0, $1, $0
+	anim_wait 8
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_WATER
+	anim_obj ANIM_OBJ_DROPLET_R, 64, 92, $3b
+	anim_obj ANIM_OBJ_DROPLET_L, 44, 92, $24
+	anim_wait 16
+	anim_ret
+
+.hit
+	anim_3gfx ANIM_GFX_HIT, ANIM_GFX_BUBBLE, ANIM_GFX_MISC_2
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_WATER
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
+	anim_sound 0, 1, SFX_BUBBLE_BEAM
+for y, 56, 23, -8
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, y, $0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 140, y, $d0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 140, y, $50
+	anim_wait 3
+endr
+	anim_wait 5
+	anim_bgeffect ANIM_BG_ENTER_MON, $0, $1, $0
+	anim_wait 8
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_WATER
+	anim_obj ANIM_OBJ_DROPLET_R, 64, 92, $3b
+	anim_obj ANIM_OBJ_DROPLET_L, 44, 92, $24
+	anim_wait 16
 	anim_ret

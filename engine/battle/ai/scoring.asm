@@ -1756,6 +1756,8 @@ AI_Smart_Earthquake:
 	ret nz
 	farcall CheckOpponentIsPhantomForceUser
 	ret c
+	farcall CheckOpponentIsDiveUser
+	ret c
 
 	ld a, [wPlayerSubStatus3]
 	bit SUBSTATUS_UNDERGROUND, a

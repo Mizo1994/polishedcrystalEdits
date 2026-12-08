@@ -7923,6 +7923,7 @@ endc
 	learnset 1, SWAGGER
 	learnset 1, PURSUIT
 	learnset 1, SCARY_FACE_STRING_SHOT
+	learnset 30, DIG ; TEMP TEST (Dive)
 	learnset 43, CRUNCH
 	learnset 49, DOUBLE_EDGE
 

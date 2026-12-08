@@ -2399,6 +2399,11 @@ _BattleDugText::
 	line "dug a hole!"
 	prompt
 
+SECTION "_BattleDoveText", ROMX
+_BattleDoveText::
+	line "dove underwater!"
+	prompt
+
 SECTION "_BattleVanishedText", ROMX
 _BattleVanishedText::
 	line "vanished instantly!"

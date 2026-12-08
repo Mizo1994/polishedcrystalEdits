@@ -361,7 +361,10 @@ GetMoveDesc:
 	and a
 	ld hl, DigDescription
 	ret z
+	dec a
 	ld hl, PhantomForceDescription
+	ret z
+	ld hl, DiveDescription
 	ret
 
 .not_dig

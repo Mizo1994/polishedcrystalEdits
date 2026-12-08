@@ -1274,6 +1274,11 @@ MeteorShowerDescription:
 	next "that hit in 3 turns."
 	done
 
+DiveDescription:
+	text "Dives underwater,"
+	next "then strikes."
+	done
+
 PhantomForceDescription:
 	text "Vanish, then strike"
 	next "through Protect."

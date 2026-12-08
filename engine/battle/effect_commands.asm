@@ -1883,6 +1883,7 @@ BattleCommand_resettypematchup:
 
 BattleCommand_damagevariation:
 ; Modify the damage spread between 85% and 100%.
+	call DoubleDamageIfUnderwaterTarget
 	; No point in reducing 1 or 0 damage.
 	ld hl, wCurDamage
 	ld a, [hli]
@@ -2275,6 +2276,16 @@ BattleCommand_checkhit:
 	and a
 	ret
 .not_phantom
+	; only Surf and Whirlpool reach an underwater Dive user
+	farcall CheckOpponentIsDiveUser
+	jr nc, .not_dive
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp SURF
+	ret z
+	cp WHIRLPOOL
+	ret
+.not_dive
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 
@@ -5893,6 +5904,11 @@ BattleCommand_charge:
 	ld hl, .Dig
 	cp DIG
 	ret nz
+	farcall CheckUserIsDiveUser
+	jr nc, .not_dive
+	ld hl, .Dive
+	ret
+.not_dive
 	farcall CheckUserIsPhantomForceUser
 	ret nc
 	ld hl, .Phantom
@@ -5910,6 +5926,9 @@ BattleCommand_charge:
 .Phantom:
 ; 'vanished instantly!'
 	text_farend _BattleVanishedText
+.Dive:
+; 'dove underwater!'
+	text_farend _BattleDoveText
 BattleCommand_traptarget:
 	call HasOpponentFainted
 	ret z
@@ -6439,9 +6458,28 @@ BattleCommand_doubleundergrounddamage:
 	call GetBattleVar
 	bit SUBSTATUS_UNDERGROUND, a
 	ret z
-	; a vanished Phantom Force user takes no extra damage
+	; a vanished Phantom Force or Dive user takes no extra damage
 	farcall CheckOpponentIsPhantomForceUser
 	ret c
+	farcall CheckOpponentIsDiveUser
+	ret c
+	jr DoubleDamage
+
+DoubleDamageIfUnderwaterTarget:
+; Surf and Whirlpool deal double damage to an underwater Dive user.
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp SURF
+	jr z, .water_move
+	cp WHIRLPOOL
+	ret nz
+.water_move
+	ld a, BATTLE_VARS_SUBSTATUS3_OPP
+	call GetBattleVar
+	bit SUBSTATUS_UNDERGROUND, a
+	ret z
+	farcall CheckOpponentIsDiveUser
+	ret nc
 	jr DoubleDamage
 DoubleDamageIfNZ:
 	ret z
@@ -6892,6 +6930,11 @@ CheckBattleAnimSubstitution:
 	cp DIG
 	ld de, ANIM_PHANTOM_FORCE
 	ld hl, PhantomForceUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
+	cp DIG
+	ld de, ANIM_DIVE
+	ld hl, DiveUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
 	cp LEECH_LIFE

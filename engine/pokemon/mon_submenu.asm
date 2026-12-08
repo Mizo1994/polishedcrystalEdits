@@ -152,6 +152,9 @@ GetMonSubmenuItems:
 	push bc
 	push hl
 	farcall CheckCurPartyMonIsPhantomForceUser
+	jr c, .no_field_dig
+	farcall CheckCurPartyMonIsDiveUser
+.no_field_dig
 	pop hl
 	pop bc
 	jr c, .next

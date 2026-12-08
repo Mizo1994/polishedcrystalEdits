@@ -25,6 +25,7 @@ INCLUDE "data/pokemon/night_shade_users.asm"
 INCLUDE "data/pokemon/rock_polish_users.asm"
 INCLUDE "data/pokemon/meteor_shower_users.asm"
 INCLUDE "data/pokemon/phantom_force_users.asm"
+INCLUDE "data/pokemon/dive_users.asm"
 INCLUDE "data/pokemon/horn_leech_users.asm"
 INCLUDE "data/pokemon/mirror_shot_users.asm"
 
@@ -68,6 +69,56 @@ CheckCurPartyMonIsPhantomForceUser::
 	ld b, d
 	ld hl, PhantomForceUsers
 	jmp CheckSpeciesInList
+
+CheckCurPartyMonIsDiveUser::
+; input: wCurPartyMon = party index
+; output: carry if that Pokemon is in DiveUsers
+	ld a, [wCurPartyMon]
+	ld hl, wPartyMon1IsEgg
+	call GetPartyLocation
+	ld a, [hl]
+	and SPECIESFORM_MASK
+	ld d, a
+	ld bc, MON_SPECIES - MON_FORM
+	add hl, bc
+	ld c, [hl]
+	ld b, d
+	ld hl, DiveUsers
+	jmp CheckSpeciesInList
+
+CheckOpponentIsDiveUser::
+; Carry if the opponent of the current turn is a Dive user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	ld hl, wBattleMonSpecies
+	call GetOpponentMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	ld hl, DiveUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserIsDiveUser::
+; Carry if the Pokemon using the current move is a Dive user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, DiveUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
 
 CheckOpponentIsPhantomForceUser::
 ; Carry if the opponent of the current turn is a Phantom Force user (it is
@@ -178,6 +229,9 @@ MoveStatVariants:
 	db DIG
 	dw PhantomForceUsers
 	db GHOST, 0
+	db DIG
+	dw DiveUsers
+	db WATER, 0
 	db LEECH_LIFE
 	dw HornLeechUsers
 	db GRASS, 0
@@ -588,6 +642,8 @@ MoveNameVariants:
 	dw MeteorShowerUsers, .MeteorShower
 	db DIG
 	dw PhantomForceUsers, .PhantomForce
+	db DIG
+	dw DiveUsers, .Dive
 	db LEECH_LIFE
 	dw HornLeechUsers, .HornLeech
 	db OCTAZOOKA
@@ -624,6 +680,7 @@ MoveNameVariants:
 .RockPolish:  db "Rock Polish@"
 .MeteorShower: db "MeteorShower@"
 .PhantomForce: db "PhantomForce@"
+.Dive:        db "Dive@"
 .HornLeech:   db "Horn Leech@"
 .MirrorShot:  db "Mirror Shot@"
 .FireFang:    db "Fire Fang@"
@@ -673,14 +730,20 @@ CheckUserIsMeteorShowerUser::
 	ret
 
 GetDigFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Dig, 1 Phantom Force.
+; Uses wListMovesSpecies/Form. Returns a = 0 Dig, 1 Phantom Force, 2 Dive.
 	ld a, [wListMovesSpecies]
 	ld c, a
 	ld a, [wListMovesForm]
 	ld b, a
+	push bc
 	ld hl, PhantomForceUsers
 	call GetSpeciesAndFormIndexFromHL
+	pop bc
 	ld a, 1
+	ret c
+	ld hl, DiveUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 2
 	ret c
 	xor a
 	ret

@@ -2,14 +2,20 @@ CanLearnTMHMMove:
 	ld a, [wPutativeTMHMMove]
 	cp DIG
 	jr nz, .not_dig
-	; Phantom Force users can't learn Dig
+	; Phantom Force and Dive users can't learn Dig
 	ld a, [wCurPartySpecies]
 	ld c, a
 	ld a, [wCurForm]
 	ld b, a
+	push bc
 	ld hl, PhantomForceUsers
 	farcall CheckSpeciesInList
+	pop bc
+	jr c, .cant_learn_dig
+	ld hl, DiveUsers
+	farcall CheckSpeciesInList
 	jr nc, .not_dig
+.cant_learn_dig
 	ld c, 0
 	ret
 
