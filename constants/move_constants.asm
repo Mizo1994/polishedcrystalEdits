@@ -142,7 +142,7 @@
 	const ROOST         ; $86
 	const FRESH_SNACK   ; $87
 	const HI_JUMP_KICK  ; $88
-	const MIRROR_SHOT   ; $89
+	const UNUSED_MOVE_10 ; $89 (free slot; Mirror Shot is now OCTAZOOKA for Mirror Shot users)
 	const DREAM_EATER   ; $8a
 	const POISON_JAB    ; $8b
 	const BULLET_PUNCH  ; $8c
@@ -293,6 +293,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SPORE              ; (Sing move ID, Spore users)
 	const ANIM_FLASH              ; (Smokescreen move ID, Flash users)
 	const ANIM_NIGHT_SHADE        ; (Seismic Toss move ID, Night Shade users)
+	const ANIM_MIRROR_SHOT        ; (Octazooka move ID, Mirror Shot users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

@@ -970,8 +970,10 @@ CheckNullificationAbilities:
 	jr z, .movelist_nullification
 
 .bulletproof
+	farcall CheckUserMoveIsMirrorShot
+	ret c
 	ld hl, BulletMoves
-	jr z, .movelist_nullification
+	jr .movelist_nullification
 
 .soundproof
 	farcall CheckUserMoveIsSound
@@ -1831,6 +1833,8 @@ ToughClawsAbility:
 	jmp MultiplyAndDivide
 
 MegaLauncherAbility:
+	farcall CheckUserMoveIsMirrorShot
+	ret c
 	ld hl, LauncherMoves
 	ln b, 3, 2 ; x1.5
 	jr MoveBoostAbility

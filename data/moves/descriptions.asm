@@ -137,7 +137,7 @@ MoveDescriptions::
 	dw RoostDescription
 	dw FreshSnackDescription
 	dw HiJumpKickDescription
-	dw MirrorShotDescription
+	dw OctazookaDescription
 	dw DreamEaterDescription
 	dw PoisonJabDescription
 	dw BulletPunchDescription

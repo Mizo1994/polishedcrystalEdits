@@ -20,6 +20,7 @@ INCLUDE "data/pokemon/glare_users.asm"
 INCLUDE "data/pokemon/spore_users.asm"
 INCLUDE "data/pokemon/flash_users.asm"
 INCLUDE "data/pokemon/night_shade_users.asm"
+INCLUDE "data/pokemon/mirror_shot_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -112,6 +113,9 @@ MoveStatVariants:
 	db SEISMIC_TOSS
 	dw NightShadeUsers
 	db GHOST, 0
+	db OCTAZOOKA
+	dw MirrorShotUsers
+	db STEEL, 0
 	db 0
 
 GetMoveVariantStats::
@@ -231,6 +235,28 @@ CheckUserMoveIsSound::
 	add hl, bc
 	ld c, a
 	ld b, [hl]
+	ret
+
+CheckUserMoveIsMirrorShot::
+; Carry if the user's current move is Octazooka's slot used as Mirror Shot
+; (not a bullet/launcher move). Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp OCTAZOOKA
+	jr nz, .no
+	call CheckUserMoveIsSound.GetUserSpecies
+	ld hl, MirrorShotUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr .done
+.no
+	and a
+.done
+	pop bc
+	pop de
+	pop hl
 	ret
 
 CheckUserMoveIsPowder::
@@ -486,6 +512,8 @@ MoveNameVariants:
 	dw FlashUsers, .Flash
 	db SEISMIC_TOSS
 	dw NightShadeUsers, .NightShade
+	db OCTAZOOKA
+	dw MirrorShotUsers, .MirrorShot
 	db FIRE_PUNCH
 	dw ElemFangUsers, .FireFang
 	db ICE_PUNCH
@@ -514,6 +542,7 @@ MoveNameVariants:
 .Spore:       db "Spore@"
 .Flash:       db "Flash@"
 .NightShade:  db "Night Shade@"
+.MirrorShot:  db "Mirror Shot@"
 .FireFang:    db "Fire Fang@"
 .IceFang:     db "Ice Fang@"
 .ThunderFang: db "Thunder Fang@"

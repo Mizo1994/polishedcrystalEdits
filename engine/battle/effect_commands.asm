@@ -6783,6 +6783,11 @@ CheckBattleAnimSubstitution:
 	ld hl, HypnosisUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
+	cp OCTAZOOKA
+	ld de, ANIM_MIRROR_SHOT
+	ld hl, MirrorShotUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
 	cp SEISMIC_TOSS
 	ld de, ANIM_NIGHT_SHADE
 	ld hl, NightShadeUsers
