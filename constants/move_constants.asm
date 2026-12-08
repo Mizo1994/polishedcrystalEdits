@@ -91,7 +91,7 @@
 	const FIRE_SPIN     ; $53
 	const THUNDERSHOCK  ; $54
 	const THUNDERBOLT   ; $55
-	const THUNDER_WAVE  ; $56
+	const THUNDER_WAVE_GLARE ; $56 (Thunder Wave; Glare for some Pokemon)
 	const THUNDER       ; $57
 	const ROCK_THROW    ; $58
 	const EARTHQUAKE    ; $59
@@ -142,7 +142,7 @@
 	const ROOST         ; $86
 	const FRESH_SNACK   ; $87
 	const HI_JUMP_KICK  ; $88
-	const GLARE         ; $89
+	const UNUSED_MOVE_10 ; $89 (free slot; Glare is now THUNDER_WAVE_GLARE)
 	const DREAM_EATER   ; $8a
 	const POISON_JAB    ; $8b
 	const BULLET_PUNCH  ; $8c
@@ -289,6 +289,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SPIDER_WEB         ; (Mean Look move ID)
 	const ANIM_DRACO_METEOR       ; (Overheat move ID, Dragon types)
 	const ANIM_LEAF_STORM         ; (Overheat move ID, Grass types)
+	const ANIM_GLARE              ; (Thunder Wave move ID, Glare users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

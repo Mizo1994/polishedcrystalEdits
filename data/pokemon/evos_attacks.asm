@@ -437,7 +437,7 @@ endc
 	learnset 28, SUPER_FANG
 	learnset 31, DOUBLE_EDGE
 	learnset 34, COUNTER ; Endeavor → egg move
-	learnset 40, GLARE
+	learnset 40, THUNDER_WAVE_GLARE
 
 	evos_attacks RaticatePlain
 	learnset 1, SCARY_FACE_STRING_SHOT ; evolution move
@@ -478,7 +478,7 @@ endc
 	learnset 31, SUPER_FANG
 	learnset 34, DOUBLE_EDGE
 	learnset 37, COUNTER ; Endeavor → egg move
-	learnset 44, GLARE
+	learnset 44, THUNDER_WAVE_GLARE
 
 	evos_attacks Spearow
 	evo_data EVOLVE_LEVEL, 20, FEAROW
@@ -523,7 +523,7 @@ endc
 	learnset 1, LEER
 	learnset 4, POISON_STING
 	learnset 9, BITE
-	learnset 12, GLARE
+	learnset 12, THUNDER_WAVE_GLARE
 	learnset 17, SCREECH
 	learnset 20, POISON_JAB
 	learnset 23, DISABLE
@@ -543,7 +543,7 @@ endc
 	learnset 1, CRUNCH ; evolution move
 	learnset 4, POISON_STING
 	learnset 9, BITE
-	learnset 12, GLARE
+	learnset 12, THUNDER_WAVE_GLARE
 	learnset 17, SCREECH
 	learnset 20, POISON_JAB
 	learnset 24, DISABLE ; Stockpile + Spit Up + Swallow → egg move
@@ -566,7 +566,7 @@ endc
 	learnset 7, CHARM ; Play Nice → Pichu move
 	learnset 10, QUICK_ATTACK
 	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
-	learnset 18, THUNDER_WAVE
+	learnset 18, THUNDER_WAVE_GLARE
 	learnset 21, MUD_SLAP ; Feint → GSC TM move
 	learnset 23, DOUBLE_TEAM
 	learnset 26, SPARK
@@ -1989,7 +1989,7 @@ endc
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, TACKLE_SCRATCH
 	learnset 5, THUNDERSHOCK
-	learnset 7, THUNDER_WAVE
+	learnset 7, THUNDER_WAVE_GLARE
 	learnset 11, QUICK_ATTACK ; Magnet Bomb → TCG move
 	learnset 13, LIGHT_SCREEN
 	learnset 17, DOUBLE_TEAM
@@ -2014,7 +2014,7 @@ endc
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, TACKLE_SCRATCH
 	learnset 5, THUNDERSHOCK
-	learnset 7, THUNDER_WAVE
+	learnset 7, THUNDER_WAVE_GLARE
 	learnset 11, QUICK_ATTACK ; Magnet Bomb → TCG move
 	learnset 13, LIGHT_SCREEN
 	learnset 17, DOUBLE_TEAM
@@ -2445,7 +2445,7 @@ endc
 	learnset 9, SPARK
 	learnset 11, ROLLOUT
 	learnset 13, SCREECH
-	learnset 16, THUNDER_WAVE ; Charge Beam → TM move
+	learnset 16, THUNDER_WAVE_GLARE ; Charge Beam → TM move
 	learnset 18, WHIRLPOOL
 	learnset 20, SWIFT
 	learnset 22, THUNDERBOLT ; Electro Ball → TM move
@@ -2466,7 +2466,7 @@ endc
 	learnset 9, SPARK
 	learnset 11, ROLLOUT
 	learnset 13, SCREECH
-	learnset 16, THUNDER_WAVE ; Charge Beam → TM move
+	learnset 16, THUNDER_WAVE_GLARE ; Charge Beam → TM move
 	learnset 18, WHIRLPOOL
 	learnset 20, SWIFT
 	learnset 22, THUNDERBOLT ; Electro Ball → TM move
@@ -2489,7 +2489,7 @@ endc
 	learnset 9, SPARK
 	learnset 11, ROLLOUT
 	learnset 13, SCREECH
-	learnset 16, THUNDER_WAVE ; Charge Beam → TM move
+	learnset 16, THUNDER_WAVE_GLARE ; Charge Beam → TM move
 	learnset 18, WHIRLPOOL
 	learnset 20, SWIFT
 	learnset 22, THUNDERBOLT ; Electro Ball → TM move
@@ -2511,7 +2511,7 @@ endc
 	learnset 9, SPARK
 	learnset 11, ROLLOUT
 	learnset 13, SCREECH
-	learnset 16, THUNDER_WAVE ; Charge Beam → TM move
+	learnset 16, THUNDER_WAVE_GLARE ; Charge Beam → TM move
 	learnset 18, WHIRLPOOL
 	learnset 20, SWIFT
 	learnset 22, THUNDERBOLT ; Electro Ball → TM move
@@ -3006,7 +3006,7 @@ endc
 	learnset 21, WING_ATTACK
 	learnset 25, BUG_BITE ; Fury Cutter → similar move
 	learnset 29, SLASH
-	learnset 33, GLARE ; Razor Wind → new move
+	learnset 33, THUNDER_WAVE_GLARE ; Razor Wind → new move
 	learnset 37, DOUBLE_TEAM
 	learnset 41, X_SCISSOR
 	learnset 45, NIGHT_SLASH
@@ -3045,7 +3045,7 @@ endc
 	learnset 8, LOW_KICK
 	learnset 12, SWIFT
 	learnset 15, BULK_UP ; Shock Wave → TM move
-	learnset 19, THUNDER_WAVE
+	learnset 19, THUNDER_WAVE_GLARE
 	learnset 22, KARATE_CHOP ; Electro Ball → egg move
 	learnset 26, LIGHT_SCREEN
 	learnset 29, THUNDERPUNCH
@@ -3281,7 +3281,7 @@ endc
 	learnset 20, THUNDERPUNCH ; Thunder Fang
 	learnset 25, PIN_MISSILE
 	learnset 29, AGILITY
-	learnset 33, THUNDER_WAVE
+	learnset 33, THUNDER_WAVE_GLARE
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, SING_HYPNOSIS
 	learnset 37, THUNDERBOLT ; Discharge → TM move
@@ -3319,7 +3319,7 @@ endc
 	learnset 23, GROWTH ; Magnet Rise → new move
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
-	learnset 34, THUNDER_WAVE ; Recycle → TM move
+	learnset 34, THUNDER_WAVE_GLARE ; Recycle → TM move
 	learnset 40, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Discharge → event move
 	learnset 45, THUNDERBOLT ; Lock-On → TM move
 	learnset 50, TRI_ATTACK
@@ -3477,7 +3477,7 @@ endc
 	learnset 1, PECK
 	learnset 1, THUNDERSHOCK
 	learnset 1, LEER ; LGPE move
-	learnset 8, THUNDER_WAVE
+	learnset 8, THUNDER_WAVE_GLARE
 	learnset 15, PROTECT ; Detect → similar move
 	learnset 22, EXTRASENSORY ; Pluck → event move
 	learnset 29, ANCIENTPOWER
@@ -3553,7 +3553,7 @@ endc
 	evo_data EVOLVE_LEVEL, 30, DRAGONAIR
 	learnset 1, WRAP
 	learnset 1, LEER
-	learnset 5, THUNDER_WAVE
+	learnset 5, THUNDER_WAVE_GLARE
 	learnset 10, WHIRLPOOL
 	learnset 13, AQUA_JET ; Twister → egg move
 	learnset 15, DRAGON_RAGE
@@ -3571,7 +3571,7 @@ endc
 	evo_data EVOLVE_LEVEL, 55, DRAGONITE
 	learnset 1, WRAP
 	learnset 1, LEER
-	learnset 5, THUNDER_WAVE
+	learnset 5, THUNDER_WAVE_GLARE
 	learnset 10, WHIRLPOOL
 	learnset 11, AQUA_JET ; Twister → egg move
 	learnset 15, DRAGON_RAGE
@@ -3593,9 +3593,9 @@ endc
 	learnset 1, ROOST
 	learnset 1, WRAP
 	learnset 1, LEER
-	learnset 1, THUNDER_WAVE
+	learnset 1, THUNDER_WAVE_GLARE
 	learnset 1, WING_ATTACK ; evolution move
-	learnset 5, THUNDER_WAVE
+	learnset 5, THUNDER_WAVE_GLARE
 	learnset 10, WHIRLPOOL
 	learnset 11, AQUA_JET ; Twister → egg move
 	learnset 15, DRAGON_RAGE
@@ -3647,7 +3647,7 @@ endc
 	evos_attacks Chikorita
 	evo_data EVOLVE_LEVEL, 16, BAYLEEF
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, INFERNAL_PARADE ; TEMP TEST (was Growl)
+	learnset 1, THUNDER_WAVE_GLARE ; TEMP TEST (Glare)
 	learnset 1, CEASELESS_EDGE_STONE_AXE ; TEMP TEST (shows as Cease. Edge)
 	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Leaf Storm)
 	learnset 6, RAZOR_LEAF
@@ -3717,7 +3717,7 @@ endc
 	evo_data EVOLVE_LEVEL, 14, QUILAVA
 	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Draco Meteor)
 	learnset 1, CEASELESS_EDGE_STONE_AXE ; TEMP TEST (shows as Stone Axe)
-	learnset 1, FELL_STINGER ; TEMP TEST (was Metronome/Transform)
+	learnset 1, THUNDER_WAVE_GLARE ; TEMP TEST (Thunder Wave)
 	learnset 1, FIERY_DANCE ; TEMP TEST
 	learnset 8, EMBER
 	learnset 13, QUICK_ATTACK
@@ -3996,7 +3996,7 @@ endc
 	learnset 1, SCARY_FACE_STRING_SHOT
 	learnset 1, WRAP ; Constrict → similar move
 	learnset 5, ABSORB
-	learnset 8, GLARE ; Infestation → new move
+	learnset 8, THUNDER_WAVE_GLARE ; Infestation → new move
 	learnset 12, MEAN_LOOK_SPIDER_WEB ; Spider Web
 	learnset 14, GROWTH ; Shadow Sneak → event move
 	learnset 15, NIGHT_SHADE
@@ -4018,7 +4018,7 @@ endc
 	learnset 1, SCARY_FACE_STRING_SHOT
 	learnset 1, WRAP ; Constrict → similar move
 	learnset 5, ABSORB
-	learnset 8, GLARE ; Infestation → new move
+	learnset 8, THUNDER_WAVE_GLARE ; Infestation → new move
 	learnset 12, MEAN_LOOK_SPIDER_WEB ; Spider Web
 	learnset 15, NIGHT_SHADE
 	learnset 19, GROWTH ; Shadow Sneak → event move
@@ -4064,7 +4064,7 @@ endc
 	evo_data EVOLVE_LEVEL, 27, LANTURN
 	learnset 1, WATER_GUN ; Bubble → Water Gun
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	learnset 6, THUNDER_WAVE
+	learnset 6, THUNDER_WAVE_GLARE
 	learnset 9, THUNDERSHOCK ; Electro Ball → new move
 	learnset 12, BUBBLE_BEAM ; Water Gun → Bubble Beam
 	learnset 20, WATER_PULSE ; Bubble Beam → TM move
@@ -4082,7 +4082,7 @@ endc
 	evos_attacks Lanturn
 	learnset 1, WATER_GUN ; Bubble → Water Gun
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	learnset 6, THUNDER_WAVE
+	learnset 6, THUNDER_WAVE_GLARE
 	learnset 9, THUNDERSHOCK ; Electro Ball → new move
 	learnset 12, BUBBLE_BEAM ; Water Gun → Bubble Beam
 	learnset 20, WATER_PULSE ; Bubble Beam → TM move
@@ -4104,7 +4104,7 @@ endc
 	learnset 5, LEER ; Tail Whip → similar move
 	learnset 10, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 13, NASTY_PLOT
-	learnset 18, THUNDER_WAVE
+	learnset 18, THUNDER_WAVE_GLARE
 	learnset 23, SCARY_FACE_STRING_SHOT ; event move
 	learnset 28, HEAL_BELL ; new move (replaces previous event move Sing)
 	learnset 33, PETAL_DANCE ; event move
@@ -4220,7 +4220,7 @@ endc
 	evo_data EVOLVE_LEVEL, 15, FLAAFFY
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
-	learnset 4, THUNDER_WAVE
+	learnset 4, THUNDER_WAVE_GLARE
 	learnset 8, THUNDERSHOCK
 	learnset 11, MUD_SLAP ; Cotton Spore → GSC TM move
 	learnset 15, SPARK ; Charge → new move
@@ -4243,7 +4243,7 @@ else
 endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
-	learnset 4, THUNDER_WAVE
+	learnset 4, THUNDER_WAVE_GLARE
 	learnset 8, THUNDERSHOCK
 	learnset 11, MUD_SLAP ; Cotton Spore → GSC TM move
 	learnset 16, SPARK ; Charge → new move
@@ -4264,7 +4264,7 @@ endc
 	learnset 1, DRAGON_PULSE
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
-	learnset 4, THUNDER_WAVE
+	learnset 4, THUNDER_WAVE_GLARE
 	learnset 8, THUNDERSHOCK
 	learnset 11, MUD_SLAP ; Cotton Spore → GSC TM move
 	learnset 16, SPARK ; Charge → new move
@@ -4769,7 +4769,7 @@ endc
 	learnset 26, ROOST
 	learnset 31, DRAGON_DANCE ; Coil → new move
 	learnset 33, DIG
-	learnset 36, GLARE
+	learnset 36, THUNDER_WAVE_GLARE
 	learnset 38, DOUBLE_EDGE
 	learnset 41, EARTHQUAKE ; Endeavor → TM move
 	learnset 43, AIR_SLASH
@@ -5385,7 +5385,7 @@ endc
 	learnset 23, GROWTH ; Magnet Rise → new move
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
-	learnset 34, THUNDER_WAVE ; Recycle → TM move
+	learnset 34, THUNDER_WAVE_GLARE ; Recycle → TM move
 	learnset 40, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Discharge → event move
 	learnset 45, THUNDERBOLT ; Lock-On → TM move
 	learnset 50, TRI_ATTACK
@@ -5489,7 +5489,7 @@ evos_attacks Smeargle
 	learnset 8, LOW_KICK
 	learnset 12, SWIFT
 	learnset 15, BULK_UP ; Shock Wave → TM move
-	learnset 19, THUNDER_WAVE
+	learnset 19, THUNDER_WAVE_GLARE
 	learnset 22, KARATE_CHOP ; Electro Ball → egg move
 	learnset 26, LIGHT_SCREEN
 	learnset 29, THUNDERPUNCH
@@ -5913,7 +5913,7 @@ evos_attacks Smeargle
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, TACKLE_SCRATCH
 	learnset 5, THUNDERSHOCK
-	learnset 7, THUNDER_WAVE
+	learnset 7, THUNDER_WAVE_GLARE
 	learnset 11, QUICK_ATTACK ; Magnet Bomb → TCG move
 	learnset 13, LIGHT_SCREEN
 	learnset 17, DOUBLE_TEAM
@@ -6000,7 +6000,7 @@ evos_attacks Smeargle
 	learnset 8, LOW_KICK
 	learnset 12, SWIFT
 	learnset 15, BULK_UP ; Shock Wave → TM move
-	learnset 19, THUNDER_WAVE
+	learnset 19, THUNDER_WAVE_GLARE
 	learnset 22, KARATE_CHOP ; Electro Ball → egg move
 	learnset 26, LIGHT_SCREEN
 	learnset 29, THUNDERPUNCH
@@ -6284,7 +6284,7 @@ endc
 	learnset 21, AERIAL_ACE
 	learnset 25, BUG_BITE ; Fury Cutter → similar move
 	learnset 29, SLASH
-	learnset 33, GLARE ; Razor Wind → new move
+	learnset 33, THUNDER_WAVE_GLARE ; Razor Wind → new move
 	learnset 37, DEFENSE_CURL ; Stealth Rock → new move
 	learnset 41, X_SCISSOR
 	learnset 45, CRUNCH ; Night Slash → Prism tutor move
@@ -6391,7 +6391,7 @@ endc
 	learnset 26, ROOST
 	learnset 31, DRAGON_DANCE ; Coil → new move
 	learnset 33, DIG
-	learnset 36, GLARE
+	learnset 36, THUNDER_WAVE_GLARE
 	learnset 38, DOUBLE_EDGE
 	learnset 41, EARTHQUAKE ; Endeavor → TM move
 	learnset 43, AIR_SLASH
@@ -6789,7 +6789,7 @@ endc
 	learnset 8, BITE
 	learnset 11, BUG_BITE
 	learnset 15, SPARK
-	learnset 21, GLARE
+	learnset 21, THUNDER_WAVE_GLARE
 	learnset 25, THUNDERPUNCH
 	learnset 30, X_SCISSOR
 	learnset 35, CRUNCH
@@ -6804,7 +6804,7 @@ endc
 	learnset 8, BITE
 	learnset 11, BUG_BITE
 	learnset 15, SPARK
-	learnset 21, GLARE
+	learnset 21, THUNDER_WAVE_GLARE
 	learnset 25, THUNDERPUNCH
 	learnset 30, X_SCISSOR
 	learnset 35, CRUNCH
@@ -6825,7 +6825,7 @@ endc
 	learnset 1, X_SCISSOR
 	learnset 15, BITE
 	learnset 23, SPARK
-	learnset 29, GLARE
+	learnset 29, THUNDER_WAVE_GLARE
 	learnset 36, BUG_BUZZ
 	learnset 43, HYPER_FANG
 	learnset 45, SIGNAL_BEAM

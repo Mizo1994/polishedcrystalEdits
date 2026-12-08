@@ -7,6 +7,6 @@ ResidualMoves:
 	db SPIKES
 	db STUN_SPORE
 	db SUBSTITUTE
-	db THUNDER_WAVE
+	db THUNDER_WAVE_GLARE
 	db TOXIC_SPIKES
 	db -1 ; end

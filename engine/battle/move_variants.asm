@@ -16,6 +16,7 @@ INCLUDE "data/pokemon/string_shot_users.asm"
 INCLUDE "data/pokemon/spider_web_users.asm"
 INCLUDE "data/pokemon/draco_meteor_users.asm"
 INCLUDE "data/pokemon/leaf_storm_users.asm"
+INCLUDE "data/pokemon/glare_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -83,6 +84,9 @@ MoveStatVariants:
 	db OVERHEAT_LEAF_DRACO
 	dw LeafStormUsers
 	db GRASS, 0
+	db THUNDER_WAVE_GLARE
+	dw GlareUsers
+	db NORMAL, 100
 	db 0
 
 GetMoveVariantStats::
@@ -351,6 +355,8 @@ MoveNameVariants:
 	dw DracoMeteorUsers, .DracoMeteor
 	db OVERHEAT_LEAF_DRACO
 	dw LeafStormUsers, .LeafStorm
+	db THUNDER_WAVE_GLARE
+	dw GlareUsers, .Glare
 	db FIRE_PUNCH
 	dw ElemFangUsers, .FireFang
 	db ICE_PUNCH
@@ -375,6 +381,7 @@ MoveNameVariants:
 .SpiderWeb:   db "Spider Web@"
 .DracoMeteor: db "Draco Meteor@"
 .LeafStorm:   db "Leaf Storm@"
+.Glare:       db "Glare@"
 .FireFang:    db "Fire Fang@"
 .IceFang:     db "Ice Fang@"
 .ThunderFang: db "Thunder Fang@"

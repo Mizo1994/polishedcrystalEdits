@@ -1840,7 +1840,7 @@ BattleCommand_checkpowder:
 	ret
 
 .no_nullification
-	cp THUNDER_WAVE
+	cp THUNDER_WAVE_GLARE
 	jr z, BattleCommand_resettypematchup
 	cp TOXIC
 	jr z, .check_corrosion
@@ -6789,6 +6789,11 @@ CheckBattleAnimSubstitution:
 	cp OVERHEAT_LEAF_DRACO
 	ld de, ANIM_LEAF_STORM
 	ld hl, LeafStormUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
+	cp THUNDER_WAVE_GLARE
+	ld de, ANIM_GLARE
+	ld hl, GlareUsers
 	jp z, .check_species_list
 	cp TACKLE_SCRATCH
 	ld de, ANIM_SCRATCH
