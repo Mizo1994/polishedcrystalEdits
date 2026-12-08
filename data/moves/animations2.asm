@@ -674,23 +674,29 @@ BattleAnim2_MirrorShot:
 BattleAnim2_StrangeSteam:
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GREY_SMOKE
 	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_GREEN_SMOKE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_RED_SMOKE
 	anim_1gfx ANIM_GFX_SMOKE_PUFF
 	anim_setobjpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_PINK_HAZE
 	anim_setobjpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_PINK_HAZE
 	anim_sound 63, 1, SFX_CURSE
-.loop
-	anim_obj ANIM_OBJ_STEAM_WAVE, 64, 92, $2
+.loop1
+	anim_obj ANIM_OBJ_STEAM_WAVE, 64, 92, $0
 	anim_wait 4
-	anim_obj ANIM_OBJ_STEAM_WAVE_GREEN, 64, 92, $12
+	anim_obj ANIM_OBJ_STEAM_WAVE_RED, 64, 92, $15
 	anim_wait 4
-	anim_obj ANIM_OBJ_STEAM_WAVE, 64, 92, $22
+	anim_obj ANIM_OBJ_STEAM_WAVE_GREEN, 64, 92, $2a
 	anim_wait 4
-	anim_obj ANIM_OBJ_STEAM_WAVE_GREEN, 64, 92, $32
-	anim_wait 4
-	anim_loop 4, .loop
-	anim_sound 63, 1, SFX_CURSE
-	anim_wait 32
+	anim_loop 3, .loop1
 	anim_sound 63, 1, SFX_POISON_STING
-	anim_wait 24
+	anim_sound 63, 1, SFX_CURSE
+.loop2
+	anim_obj ANIM_OBJ_STEAM_WAVE, 64, 92, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_STEAM_WAVE_RED, 64, 92, $15
+	anim_wait 4
+	anim_obj ANIM_OBJ_STEAM_WAVE_GREEN, 64, 92, $2a
+	anim_wait 4
+	anim_loop 2, .loop2
+	anim_wait 40
 	anim_clearobjs
 	anim_ret

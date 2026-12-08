@@ -37,8 +37,8 @@ BattleAnimFrameData:
 	dw .Frameset_22 ; 22
 	dw .Frameset_23 ; 23
 	dw .Frameset_24 ; 24
-	dw .Frameset_25 ; 25
-	dw .Frameset_26 ; 26
+	dw .Frameset_BurnedShort            ; BATTLEANIMFRAMESET_BURNED_SHORT
+	dw .Frameset_ShockWaveSparks        ; BATTLEANIMFRAMESET_SHOCK_WAVE_SPARKS
 	dw .Frameset_27 ; 27
 	dw .Frameset_28 ; 28
 	dw .Frameset_29 ; 29
@@ -59,7 +59,7 @@ BattleAnimFrameData:
 	dw .Frameset_38 ; 38
 	dw .Frameset_39 ; 39
 	dw .Frameset_3a ; 3a
-	dw .Frameset_3b ; 3b
+	dw .Frameset_SteamPuff              ; BATTLEANIMFRAMESET_STEAM_PUFF
 	dw .Frameset_3c ; 3c
 	dw .Frameset_3d ; 3d
 	dw .Frameset_3e ; 3e
@@ -258,9 +258,6 @@ BattleAnimFrameData:
 	dw .Frameset_DrillRun                ; BATTLEANIMFRAMESET_DRILL_RUN
 	dw .Frameset_LeafStormBigLeaf        ; BATTLEANIMFRAMESET_LEAF_STORM_BIG_LEAF
 	dw .Frameset_LeafStormSmallLeaf      ; BATTLEANIMFRAMESET_LEAF_STORM_SMALL_LEAF
-	dw .Frameset_BurnedShort             ; BATTLEANIMFRAMESET_BURNED_SHORT
-	dw .Frameset_ShockWaveSparks         ; BATTLEANIMFRAMESET_SHOCK_WAVE_SPARKS
-	dw .Frameset_SteamPuff               ; BATTLEANIMFRAMESET_STEAM_PUFF
 	assert_table_length NUM_BATTLEANIMFRAMESETS
 
 ; OAM index (see battle/objects/oam.asm), flip flags / duration
