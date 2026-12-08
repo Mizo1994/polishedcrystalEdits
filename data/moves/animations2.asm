@@ -452,6 +452,76 @@ BattleAnim2_DracoMeteor:
 	anim_bgp $e4
 	anim_ret
 
+BattleAnim2_MeteorShower:
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_METEOR_ROCK
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_METEOR_ROCK
+	anim_3gfx ANIM_GFX_METEOR, ANIM_GFX_WATER, ANIM_GFX_ROCKS
+	anim_sound 63, 1, SFX_MORNING_SUN
+	anim_obj ANIM_OBJ_RAIN, 88, 0, $2
+	anim_wait 8
+	anim_obj ANIM_OBJ_RAIN, 88, 0, $2
+	anim_wait 8
+	anim_obj ANIM_OBJ_RAIN, 88, 0, $2
+	anim_wait 32
+	anim_clearobjs
+	anim_obj ANIM_OBJ_METEOR_SMALL, 88, 0, $2
+	anim_wait 8
+	anim_obj ANIM_OBJ_METEOR_SMALL, 238, 0, $2
+	anim_wait 8
+	anim_obj ANIM_OBJ_METEOR_SMALL, 138, 0, $2
+	anim_wait 8
+	anim_obj ANIM_OBJ_METEOR_SMALL, 188, 0, $2
+	anim_wait 8
+	anim_obj ANIM_OBJ_METEOR_SMALL, 38, 0, $2
+	anim_obj ANIM_OBJ_METEOR_BIG, 80, 0, $2
+	anim_wait 12
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $3, $0
+	anim_sound 63, 1, SFX_SPARK
+	anim_obj ANIM_OBJ_ROCK_SMASH, 142, 64, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 142, 64, $5c
+	anim_wait 8
+	anim_obj ANIM_OBJ_METEOR_BIG, 64, 0, $2
+	anim_wait 12
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $3, $0
+	anim_sound 63, 1, SFX_SPARK
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $e8
+	anim_wait 4
+	anim_obj ANIM_OBJ_METEOR_BIG, 88, 0, $2
+	anim_wait 12
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $3, $0
+	anim_sound 63, 1, SFX_SPARK
+	anim_obj ANIM_OBJ_ROCK_SMASH, 150, 64, $9c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 150, 64, $d0
+	anim_wait 4
+	anim_obj ANIM_OBJ_METEOR_BIG, 68, 0, $2
+	anim_wait 12
+	anim_sound 63, 1, SFX_SPARK
+	anim_obj ANIM_OBJ_ROCK_SMASH, 130, 64, $1c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 130, 64, $50
+	anim_obj ANIM_OBJ_METEOR_BIG, 76, 0, $2
+	anim_wait 12
+	anim_sound 63, 1, SFX_SPARK
+	anim_obj ANIM_OBJ_ROCK_SMASH, 138, 64, $dc
+	anim_obj ANIM_OBJ_ROCK_SMASH, 138, 64, $90
+	anim_obj ANIM_OBJ_METEOR_BIG, 88, 0, $2
+	anim_wait 12
+	anim_sound 63, 1, SFX_SPARK
+	anim_obj ANIM_OBJ_ROCK_SMASH, 142, 64, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 142, 64, $5c
+	anim_obj ANIM_OBJ_METEOR_BIG, 68, 0, $2
+	anim_wait 12
+	anim_sound 63, 1, SFX_SPARK
+	anim_obj ANIM_OBJ_ROCK_SMASH, 130, 64, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 130, 64, $e8
+	anim_obj ANIM_OBJ_METEOR_BIG, 76, 0, $2
+	anim_wait 12
+	anim_sound 63, 1, SFX_SPARK
+	anim_obj ANIM_OBJ_ROCK_SMASH, 138, 64, $9c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 138, 64, $d0
+	anim_wait 32
+	anim_ret
+
 BattleAnim2_ShockWave:
 	anim_2gfx ANIM_GFX_LIGHTNING, ANIM_GFX_CHARGE
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $3, $0

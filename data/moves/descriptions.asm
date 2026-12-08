@@ -101,7 +101,7 @@ MoveDescriptions::
 	dw QuickAttackDescription
 	dw RageDescription
 	dw TeleportDescription
-	dw SeismicTossDescription
+	dw MeteorShowerDescription
 	dw DragonPulseDescription
 	dw ScreechDescription
 	dw DoubleTeamDescription
@@ -656,6 +656,11 @@ DrillRunDescription:
 PoisonFangDescription:
 	text "May badly poison"
 	next "the target."
+	done
+
+MeteorShowerDescription:
+	text "Meteors rain down"
+	next "on the foe."
 	done
 
 StrangeSteamDescription:

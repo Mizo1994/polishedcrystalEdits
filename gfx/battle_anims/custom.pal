@@ -282,6 +282,11 @@ if !DEF(MONOCHROME)
 	RGB 31, 23, 21
 	RGB 29, 14, 14
 	RGB 23, 08, 09
+; meteor rock (greyish brown)
+	RGB 31, 31, 31
+	RGB 25, 22, 19
+	RGB 17, 14, 11
+	RGB 09, 07, 05
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR
