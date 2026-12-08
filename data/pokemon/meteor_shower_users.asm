@@ -5,6 +5,7 @@ MeteorShowerUsers:
 	dp CLEFFA
 	dp CLEFAIRY
 	dp CLEFABLE
+	dp OMANYTE
 	dp OMASTAR
 	dp CHIKORITA ; TEMP TEST
 	dw 0
