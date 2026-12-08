@@ -83,7 +83,7 @@ BattleAnimations::
 	fardw BattleAnim_StunSpore
 	fardw BattleAnim_SleepPowder
 	fardw BattleAnim_PetalDance
-	fardw BattleAnim_Scratch ; free slot (was String Shot)
+	fardw2 BattleAnim2_DrillRun
 	fardw BattleAnim_DragonRage
 	fardw BattleAnim_FireSpin
 	fardw BattleAnim_Thundershock
@@ -162,7 +162,7 @@ BattleAnimations::
 	fardw BattleAnim_RockSlide
 	fardw BattleAnim_HyperFang
 	fardw BattleAnim_BulkUp
-	fardw BattleAnim_Scratch ; free slot (was Conversion)
+	fardw2 BattleAnim2_DracoMeteor
 	fardw BattleAnim_TriAttack
 	fardw BattleAnim_SuperFang
 	fardw BattleAnim_Slash
@@ -188,7 +188,7 @@ BattleAnimations::
 	fardw BattleAnim_MachPunch
 	fardw BattleAnim_ScaryFace
 	fardw BattleAnim_FeintAttack
-	fardw BattleAnim_Scratch ; free slot (was Sweet Kiss)
+	fardw2 BattleAnim2_ChargeBeam
 	fardw BattleAnim_BellyDrum
 	fardw BattleAnim_SludgeBomb
 	fardw BattleAnim_MudSlap

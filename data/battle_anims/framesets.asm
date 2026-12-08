@@ -253,6 +253,9 @@ BattleAnimFrameData:
 	dw .Frameset_CutHorizontal           ; BATTLEANIMFRAMESET_CUT_HORIZONTAL
 	dw .Frameset_SuckerPunch             ; BATTLEANIMFRAMESET_SUCKER_PUNCH
 	dw .Frameset_BigWhip_NE              ; BATTLEANIMFRAMESET_BIG_WHIP_NE
+	dw .Frameset_MeteorBig               ; BATTLEANIMFRAMESET_METEOR_BIG
+	dw .Frameset_MeteorSmall             ; BATTLEANIMFRAMESET_METEOR_SMALL
+	dw .Frameset_DrillRun                ; BATTLEANIMFRAMESET_DRILL_RUN
 	assert_table_length NUM_BATTLEANIMFRAMESETS
 
 ; OAM index (see battle/objects/oam.asm), flip flags / duration
@@ -1759,4 +1762,18 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_1B,  2
 	battleoamframe BATTLEANIMOAMSET_7F,  2
 	battleoamframe BATTLEANIMOAMSET_01,  2 ; HIT
+	battleoamrestart
+
+.Frameset_MeteorBig:
+	battleoamframe BATTLEANIMOAMSET_CD,  14
+	battleoamdelete
+
+.Frameset_MeteorSmall:
+	battleoamframe BATTLEANIMOAMSET_03,  30
+	battleoamdelete
+
+.Frameset_DrillRun:
+	battleoamframe BATTLEANIMOAMSET_DRILL_RUN_1,  1
+	battleoamframe BATTLEANIMOAMSET_DRILL_RUN_2,  1
+	battleoamframe BATTLEANIMOAMSET_DRILL_RUN_3,  1
 	battleoamrestart

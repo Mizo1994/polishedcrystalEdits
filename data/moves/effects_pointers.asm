@@ -157,4 +157,5 @@ MoveEffectsPointers:
 	dw InfernalParade
 	dw QuiverDance
 	dw SpAtkUpHit
+	dw Overheat
 	assert_table_length NUM_MOVE_EFECTS

@@ -361,3 +361,114 @@ BattleAnim2_FieryDance:
 	anim_loop 2, .target
 	anim_wait 48
 	anim_ret
+
+BattleAnim2_DrillRun:
+	anim_2gfx ANIM_GFX_DRILL, ANIM_GFX_HIT
+	anim_sound 63, 1, SFX_HORN_ATTACK
+	anim_obj ANIM_OBJ_DRILL_RUN, 72, 80, $4
+	anim_wait 8
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $50, $1, $0
+.loop
+	anim_sound 63, 1, SFX_KARATE_CHOP
+	anim_obj ANIM_OBJ_HIT_SMALL, 128, 48, $0
+	anim_wait 2
+	anim_sound 63, 1, SFX_KARATE_CHOP
+	anim_obj ANIM_OBJ_HIT_SMALL, 132, 44, $0
+	anim_wait 2
+	anim_sound 63, 1, SFX_KARATE_CHOP
+	anim_obj ANIM_OBJ_HIT_SMALL, 136, 48, $0
+	anim_wait 2
+	anim_sound 63, 1, SFX_KARATE_CHOP
+	anim_obj ANIM_OBJ_HIT_SMALL, 132, 52, $0
+	anim_wait 2
+	anim_loop 6, .loop
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_wait 16
+	anim_ret
+
+BattleAnim2_DracoMeteor:
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGON_PULSE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_DRAGON_PULSE
+	anim_3gfx ANIM_GFX_METEOR, ANIM_GFX_WATER, ANIM_GFX_EXPLOSION
+	anim_bgeffect ANIM_BG_CYCLE_MID_OBPALS_GRAY_AND_YELLOW, $0, $8, $0
+	anim_bgp $1b
+	anim_sound 63, 1, SFX_MORNING_SUN
+	anim_obj ANIM_OBJ_RAIN, 88, 0, $2
+	anim_wait 8
+	anim_obj ANIM_OBJ_RAIN, 88, 0, $2
+	anim_wait 8
+	anim_obj ANIM_OBJ_RAIN, 88, 0, $2
+	anim_wait 32
+	anim_clearobjs
+	anim_obj ANIM_OBJ_METEOR_SMALL, 88, 0, $2
+	anim_wait 8
+	anim_obj ANIM_OBJ_METEOR_SMALL, 238, 0, $2
+	anim_wait 8
+	anim_obj ANIM_OBJ_METEOR_SMALL, 138, 0, $2
+	anim_wait 8
+	anim_obj ANIM_OBJ_METEOR_SMALL, 188, 0, $2
+	anim_wait 8
+	anim_obj ANIM_OBJ_METEOR_SMALL, 38, 0, $2
+	anim_obj ANIM_OBJ_METEOR_BIG, 80, 0, $2
+	anim_wait 12
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $3, $0
+	anim_sound 63, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION2, 142, 64, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_METEOR_BIG, 64, 0, $2
+	anim_wait 12
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $3, $0
+	anim_sound 63, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION2, 136, 64, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_METEOR_BIG, 88, 0, $2
+	anim_wait 12
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $3, $0
+	anim_sound 63, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION2, 150, 64, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_METEOR_BIG, 68, 0, $2
+	anim_wait 12
+	anim_sound 63, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION2, 130, 64, $0
+	anim_obj ANIM_OBJ_METEOR_BIG, 76, 0, $2
+	anim_wait 12
+	anim_sound 63, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION2, 138, 64, $0
+	anim_obj ANIM_OBJ_METEOR_BIG, 88, 0, $2
+	anim_wait 12
+	anim_sound 63, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION2, 142, 64, $0
+	anim_obj ANIM_OBJ_METEOR_BIG, 68, 0, $2
+	anim_wait 12
+	anim_sound 63, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION2, 130, 64, $0
+	anim_obj ANIM_OBJ_METEOR_BIG, 76, 0, $2
+	anim_wait 12
+	anim_sound 63, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION2, 138, 64, $0
+	anim_wait 32
+	anim_bgp $e4
+	anim_ret
+
+BattleAnim2_ChargeBeam:
+	anim_2gfx ANIM_GFX_BEAM, ANIM_GFX_LIGHTNING
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_sound 63, 1, SFX_THUNDERSHOCK
+	anim_wait 16
+.beam
+	anim_sound 63, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM,  10, 0,  10, 4, $0
+	anim_wait 2
+	anim_obj ANIM_OBJ_BEAM,  12, 0,   9, 4, $0
+	anim_wait 2
+	anim_obj ANIM_OBJ_BEAM,  14, 0,   8, 4, $0
+	anim_obj ANIM_OBJ_BEAM_TIP,  15, 6,   7, 6, $0
+	anim_wait 8
+	anim_loop 2, .beam
+	anim_sound 63, 1, SFX_THUNDERSHOCK
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE, 132, 52, $0
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_wait 48
+	anim_ret

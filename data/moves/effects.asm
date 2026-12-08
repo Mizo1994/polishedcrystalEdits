@@ -2178,3 +2178,25 @@ SpAtkUpHit:
 	raisestathit SP_ATTACK
 	posthiteffects
 	endmove
+
+Overheat:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	lowerstat $10 | SP_ATTACK
+	posthiteffects
+	endmove

@@ -3797,10 +3797,10 @@ endc
 
 	evos_attacks Totodile
 	evo_data EVOLVE_LEVEL, 18, CROCONAW
-	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; TEMP TEST (was Tackle) - shows as Sweet Kiss
-	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR ; TEMP TEST (was Leer)
+	learnset 1, CHARGE_BEAM ; TEMP TEST
+	learnset 1, DRACO_METEOR ; TEMP TEST
 	learnset 1, HEAD_SMASH ; TEMP TEST (was Metronome/Transform)
-	learnset 1, SING_HYPNOSIS ; TEMP TEST
+	learnset 1, DRILL_RUN ; TEMP TEST
 	learnset 6, WATER_GUN
 	learnset 8, BITE
 	learnset 13, RAGE

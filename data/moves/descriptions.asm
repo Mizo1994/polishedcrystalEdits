@@ -81,7 +81,7 @@ MoveDescriptions::
 	dw StunSporeDescription
 	dw SleepPowderDescription
 	dw PetalDanceDescription
-	dw StringShotDescription
+	dw DrillRunDescription
 	dw DragonRageDescription
 	dw FireSpinDescription
 	dw ThundershockDescription
@@ -160,7 +160,7 @@ MoveDescriptions::
 	dw RockSlideDescription
 	dw HyperFangDescription
 	dw BulkUpDescription
-	dw ConversionDescription
+	dw DracoMeteorDescription
 	dw TriAttackDescription
 	dw SuperFangDescription
 	dw SlashDescription
@@ -186,7 +186,7 @@ MoveDescriptions::
 	dw MachPunchDescription
 	dw ScaryFaceDescription
 	dw FeintAttackDescription
-	dw SweetKissDescription
+	dw ChargeBeamDescription
 	dw BellyDrumDescription
 	dw SludgeBombDescription
 	dw MudSlapDescription
@@ -563,9 +563,9 @@ ToxicDescription:
 
 ConfuseRayDescription:
 SupersonicDescription:
-SweetKissDescription:
-	text "A move that may"
-	next "confuse the foe."
+ChargeBeamDescription:
+	text "Shoots a beam that"
+	next "may raise Sp.Atk."
 	done
 
 DefenseCurlDescription:
@@ -648,9 +648,9 @@ LeerDescription:
 	next "the foe's Defense."
 	done
 
-StringShotDescription:
-	text "A move that lowers"
-	next "the foe's Speed."
+DrillRunDescription:
+	text "Drills into foe."
+	next "High crit ratio."
 	done
 
 SmokescreenDescription:
@@ -1045,9 +1045,9 @@ RestDescription:
 	next "to fully recover."
 	done
 
-ConversionDescription:
-	text "Change user's type"
-	next "to a move's type."
+DracoMeteorDescription:
+	text "Rains meteors, then"
+	next "lowers Sp.Atk by 2."
 	done
 
 TriAttackDescription:

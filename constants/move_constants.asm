@@ -86,7 +86,7 @@
 	const STUN_SPORE    ; $4e
 	const SLEEP_POWDER  ; $4f
 	const PETAL_DANCE   ; $50
-	const UNUSED_MOVE_13 ; $51 (free slot; String Shot is now SCARY_FACE_STRING_SHOT for some Pokemon)
+	const DRILL_RUN     ; $51
 	const DRAGON_RAGE   ; $52
 	const FIRE_SPIN     ; $53
 	const THUNDERSHOCK  ; $54
@@ -165,7 +165,7 @@
 	const ROCK_SLIDE    ; $9d
 	const HYPER_FANG    ; $9e
 	const BULK_UP       ; $9f
-	const UNUSED_MOVE_12 ; $a0 (free slot; Conversion was removed)
+	const DRACO_METEOR  ; $a0
 	const TRI_ATTACK    ; $a1
 	const SUPER_FANG    ; $a2
 	const SLASH         ; $a3
@@ -191,7 +191,7 @@
 	const MACH_PUNCH    ; $b7
 	const SCARY_FACE_STRING_SHOT ; $b8 (String Shot for bug Pokemon)
 	const FEINT_ATTACK  ; $b9
-	const UNUSED_MOVE_10 ; $ba (free slot; Sweet Kiss is now SUPERSONIC_CONFUSE_RAY_SWEET_KISS for some Pokemon)
+	const CHARGE_BEAM   ; $ba
 	const BELLY_DRUM    ; $bb
 	const SLUDGE_BOMB   ; $bc
 	const MUD_SLAP      ; $bd

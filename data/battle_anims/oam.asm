@@ -290,6 +290,9 @@ BattleAnimOAMData:
 	battleanimoam $01, 21, .OAMData_HoneClaws3    ; BATTLEANIMOAMSET_HONE_CLAWS_3
 	battleanimoam $01,  9, .OAMData_HoneClaws3    ; BATTLEANIMOAMSET_HONE_CLAWS_4
 	battleanimoam $00, 18, .OAMData_Hurricane  ; BATTLEANIMOAMSET_HURRICANE
+	battleanimoam $00,  6, .OAMData_DrillRun   ; BATTLEANIMOAMSET_DRILL_RUN_1
+	battleanimoam $06,  6, .OAMData_DrillRun   ; BATTLEANIMOAMSET_DRILL_RUN_2
+	battleanimoam $0c,  6, .OAMData_DrillRun   ; BATTLEANIMOAMSET_DRILL_RUN_3
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
@@ -1819,3 +1822,11 @@ BattleAnimOAMData:
 	dbsprite  -2,   1, 4, 0, $0f, $0
 	dbsprite  -1,   1, 4, 0, $10, $0
 	dbsprite   0,   1, 4, 0, $11, $0
+
+.OAMData_DrillRun:
+	dbsprite  -3,  -1, 0, 5, $00, $0
+	dbsprite  -2,  -1, 0, 5, $01, $0
+	dbsprite  -1,  -1, 0, 5, $02, $0
+	dbsprite  -3,   0, 0, 5, $03, $0
+	dbsprite  -2,   0, 0, 5, $04, $0
+	dbsprite  -1,   0, 0, 5, $05, $0
