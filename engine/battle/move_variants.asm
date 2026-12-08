@@ -2,6 +2,7 @@
 ; animations, sound-move status). Lives in its own bank to keep "Effect
 ; Commands" small; the lists are read here via CheckSpeciesInList.
 
+INCLUDE "data/moves/powder_moves.asm"
 INCLUDE "data/pokemon/fury_attack_users.asm"
 INCLUDE "data/pokemon/elem_fang_users.asm"
 INCLUDE "data/pokemon/scratch_users.asm"
