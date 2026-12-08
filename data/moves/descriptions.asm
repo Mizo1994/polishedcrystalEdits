@@ -137,7 +137,7 @@ MoveDescriptions::
 	dw RoostDescription
 	dw FreshSnackDescription
 	dw HiJumpKickDescription
-	dw GlareDescription
+	dw MirrorShotDescription
 	dw DreamEaterDescription
 	dw PoisonJabDescription
 	dw BulletPunchDescription
@@ -651,6 +651,11 @@ LeerDescription:
 DrillRunDescription:
 	text "Drills into foe."
 	next "High crit ratio."
+	done
+
+MirrorShotDescription:
+	text "A flash of light"
+	next "may cut accuracy."
 	done
 
 SmokescreenDescription:

@@ -139,7 +139,7 @@ BattleAnimations::
 	fardw BattleAnim_Roost
 	fardw BattleAnim_FreshSnack
 	fardw BattleAnim_HiJumpKick
-	fardw BattleAnim_Scratch ; free slot (was Glare)
+	fardw2 BattleAnim2_MirrorShot
 	fardw BattleAnim_DreamEater
 	fardw BattleAnim_PoisonJab
 	fardw BattleAnim_BulletPunch

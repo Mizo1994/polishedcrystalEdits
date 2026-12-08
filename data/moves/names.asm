@@ -136,7 +136,7 @@ MoveNames::
 	li "Roost"
 	li "Fresh Snack"
 	li "Hi Jump Kick"
-	li "Unused 10"
+	li "Mirror Shot"
 	li "Dream Eater"
 	li "Poison Jab"
 	li "Bullet Punch"
