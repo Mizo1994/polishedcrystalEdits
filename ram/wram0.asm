@@ -493,7 +493,9 @@ wTrickRoom:: db
 
 wBattleLowHealthAlarm:: db
 
-	ds 3 ; unused
+wPlayerWishCount:: db
+wEnemyWishCount:: db
+	ds 1 ; unused
 
 wPlayerHazards::
 ; bit
@@ -518,7 +520,7 @@ wPlayerGuards::
 ; 0-3 safeguard
 	db
 
-	ds 2
+wPlayerWishHP:: dw
 
 wEnemyScreens::
 ; see wPlayerScreens
@@ -527,7 +529,7 @@ wEnemyGuards::
 ; see wPlayerGuards
 	db
 
-	ds 2
+wEnemyWishHP:: dw
 
 wBattleWeather::
 ; 00 normal

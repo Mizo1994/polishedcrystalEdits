@@ -30,6 +30,7 @@ AI_Redundant:
 	dbw EFFECT_SPIKES,        .Spikes
 	dbw EFFECT_TOXIC_SPIKES,  .ToxicSpikes
 	dbw EFFECT_STICKY_WEB,    .StickyWeb
+	dbw EFFECT_WISH,          .Wish
 	dbw EFFECT_FORESIGHT,     .Foresight
 	dbw EFFECT_PERISH_SONG,   .PerishSong
 	dbw EFFECT_SANDSTORM,     .Sandstorm
@@ -167,6 +168,12 @@ AI_Redundant:
 	and HAZARDS_TOXIC_SPIKES
 	cp (HAZARDS_TOXIC_SPIKES / 3) * 2
 	jr .InvertZero
+
+.Wish:
+	ld a, [wEnemyWishCount]
+	and a
+	jr z, .NotRedundant
+	jr .Redundant
 
 .StickyWeb:
 	ld a, [wPlayerHazards]

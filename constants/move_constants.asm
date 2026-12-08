@@ -142,7 +142,7 @@
 	const ROOST         ; $86
 	const FRESH_SNACK   ; $87
 	const HI_JUMP_KICK  ; $88
-	const UNUSED_MOVE_10 ; $89 (free slot; Mirror Shot is now OCTAZOOKA for Mirror Shot users)
+	const WISH          ; $89 (was a free slot; Mirror Shot is now OCTAZOOKA for Mirror Shot users)
 	const DREAM_EATER   ; $8a
 	const POISON_JAB    ; $8b
 	const BULLET_PUNCH  ; $8c

@@ -182,7 +182,7 @@ endc
 	move ROOST,           EFFECT_ROOST,               0, FLYING,     -1, 5,    0, STATUS
 	move FRESH_SNACK,     EFFECT_HEAL,                0, NORMAL,     -1, 10,   0, STATUS
 	move HI_JUMP_KICK,    EFFECT_JUMP_KICK,         130, FIGHTING,   90, 10,   0, PHYSICAL
-	move UNUSED_MOVE_10,  EFFECT_NORMAL_HIT,         40, NORMAL,    100, 35,   0, PHYSICAL
+	move WISH,            EFFECT_WISH,                0, NORMAL,     -1, 10,   0, STATUS
 	move DREAM_EATER,     EFFECT_DREAM_EATER,       100, PSYCHIC,   100, 15,   0, SPECIAL
 	move POISON_JAB,      EFFECT_POISON_HIT,         80, POISON,    100, 20,  30, PHYSICAL
 	move BULLET_PUNCH,    EFFECT_PRIORITY_HIT,       40, STEEL,     100, 30,   0, PHYSICAL

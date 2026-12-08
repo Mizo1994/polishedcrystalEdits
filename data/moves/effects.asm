@@ -1588,6 +1588,13 @@ ToxicSpikes:
 	toxicspikes
 	endmove
 
+Wish:
+	checkobedience
+	usedmovetext
+	doturn
+	wish
+	endmove
+
 StickyWeb:
 	checkobedience
 	usedmovetext

@@ -137,7 +137,7 @@ MoveDescriptions::
 	dw RoostDescription
 	dw FreshSnackDescription
 	dw HiJumpKickDescription
-	dw OctazookaDescription
+	dw WishDescription
 	dw DreamEaterDescription
 	dw PoisonJabDescription
 	dw BulletPunchDescription
@@ -857,6 +857,11 @@ ToxicSpikesDescription:
 StickyWebDescription:
 	text "Slows foes when"
 	next "they switch in."
+	done
+
+WishDescription:
+	text "Heals half the max"
+	next "HP next turn."
 	done
 
 QuickAttackDescription:

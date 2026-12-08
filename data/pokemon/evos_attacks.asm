@@ -3805,7 +3805,7 @@ endc
 	learnset 1, STICKY_WEB ; TEMP TEST (Sticky Web)
 	learnset 1, RAPID_SPIN ; TEMP TEST (clears hazards)
 	learnset 1, HEAD_SMASH ; TEMP TEST (was Metronome/Transform)
-	learnset 1, SHOCKWAVE ; TEMP TEST
+	learnset 1, WISH ; TEMP TEST (Wish)
 	learnset 6, WATER_GUN
 	learnset 8, BITE
 	learnset 13, RAGE

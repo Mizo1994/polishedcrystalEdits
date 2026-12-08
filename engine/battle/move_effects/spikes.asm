@@ -38,6 +38,35 @@ BattleCommand_ceaselessspikes:
 	ld hl, SpikesText
 	jmp StdBattleTextbox
 
+BattleCommand_wish:
+; Heals half of the user's max HP at the end of the next turn
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerWishCount
+	ld de, wPlayerWishHP
+	jr z, .got_wish
+	ld hl, wEnemyWishCount
+	ld de, wEnemyWishHP
+.got_wish
+	ld a, [hl]
+	and a
+	jr nz, .failed
+	ld a, 2
+	ld [hl], a
+	push de
+	call GetHalfMaxHP
+	pop de
+	ld a, c
+	ld [de], a
+	inc de
+	ld a, b
+	ld [de], a
+	jmp AnimateCurrentMove
+
+.failed
+	call AnimateFailedMove
+	jmp PrintButItFailed
+
 BattleCommand_stickyweb:
 	ldh a, [hBattleTurn]
 	and a

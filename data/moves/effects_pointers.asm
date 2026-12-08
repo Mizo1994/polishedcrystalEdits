@@ -160,4 +160,5 @@ MoveEffectsPointers:
 	dw Overheat
 	dw ToxicHit
 	dw StickyWeb
+	dw Wish
 	assert_table_length NUM_MOVE_EFECTS

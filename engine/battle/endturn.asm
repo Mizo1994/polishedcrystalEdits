@@ -12,7 +12,9 @@ HandleBetweenTurnEffects:
 	call HandleFutureSight
 	call CheckFaint
 	ret c
-	; Wish
+	call HandleWish
+	call CheckFaint
+	ret c
 	call HandleEndturnBlockA
 	call CheckFaint
 	ret c
@@ -478,6 +480,42 @@ HandleFutureSight:
 	ld [hl], 0
 	call UpdateBattleMonInParty
 	jmp UpdateEnemyMonInParty
+
+HandleWish:
+	call SetFastestTurn
+	call .do_it
+	call SwitchTurn
+
+.do_it
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerWishCount
+	ld de, wPlayerWishHP
+	jr z, .got_wish
+	ld hl, wEnemyWishCount
+	ld de, wEnemyWishHP
+.got_wish
+	ld a, [hl]
+	and a
+	ret z
+	dec [hl]
+	ret nz
+	call HasUserFainted
+	ret z
+	ld a, [de]
+	ld c, a
+	inc de
+	ld a, [de]
+	ld b, a
+	push bc
+	ld hl, WishCameTrueText
+	call StdBattleTextbox
+	farcall CheckFullHP
+	pop bc
+	ret z
+	farcall RestoreHP
+	ld hl, RegainedHealthText
+	jmp StdBattleTextbox
 
 HandleLeftovers:
 	call HasUserFainted

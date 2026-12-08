@@ -831,6 +831,11 @@ RestedText:
 	cont "became healthy!"
 	done
 
+WishCameTrueText:
+	text "The wish came"
+	line "true!"
+	prompt
+
 RegainedHealthText:
 	text "<USER>"
 	line "regained health!"

@@ -309,6 +309,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_HAZE,              AI_Smart_Haze
 	dbw EFFECT_ROAR,              AI_Smart_Roar
 	dbw EFFECT_HEAL,              AI_Smart_Heal
+	dbw EFFECT_WISH,              AI_Smart_Wish
 	dbw EFFECT_TOXIC,             AI_Smart_Toxic
 	dbw EFFECT_LIGHT_SCREEN,      AI_Smart_LightScreen
 	dbw EFFECT_TRAP,              AI_Smart_Bind
@@ -738,6 +739,19 @@ AI_Smart_Roar:
 	cp BASE_AI_SWITCH_SCORE
 	pop hl
 	ret c
+	inc [hl]
+	ret
+
+AI_Smart_Wish:
+; Like healing, but the HP arrives next turn, so don't bother when the
+; user is likely to be knocked out first (below 25% HP).
+	call AI_Smart_Heal
+	push hl
+	call GetQuarterMaxHP
+	call CompareHP
+	pop hl
+	ret nc
+	inc [hl]
 	inc [hl]
 	ret
 
