@@ -1777,9 +1777,9 @@ BattleAnimFrameData:
 	battleoamdelete
 
 .Frameset_DrillRun:
-	battleoamframe BATTLEANIMOAMSET_DRILL_RUN_1,  1
-	battleoamframe BATTLEANIMOAMSET_DRILL_RUN_2,  1
-	battleoamframe BATTLEANIMOAMSET_DRILL_RUN_3,  1
+	battleoamframe BATTLEANIMOAMSET_DRILL_RUN_1,  1, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_DRILL_RUN_2,  1, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_DRILL_RUN_3,  1, B_OAM_XFLIP
 	battleoamrestart
 
 .Frameset_LeafStormBigLeaf:
