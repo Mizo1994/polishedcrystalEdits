@@ -28,5 +28,4 @@ RockPolishUsers:
 	dp RHYPERIOR
 	dp SHUCKLE
 	dp SUDOWOODO
-	dp CHIKORITA ; TEMP TEST
 	dw 0

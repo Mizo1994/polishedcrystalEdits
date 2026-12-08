@@ -17,5 +17,4 @@ NightShadeUsers:
 	dp CORSOLA, GALARIAN_FORM
 	dp CURSOLA
 	dp SPIRITOMB
-	dp CYNDAQUIL ; TEMP TEST
 	dw 0

@@ -7,5 +7,4 @@ MeteorShowerUsers:
 	dp CLEFABLE
 	dp OMANYTE
 	dp OMASTAR
-	dp CHIKORITA ; TEMP TEST
 	dw 0

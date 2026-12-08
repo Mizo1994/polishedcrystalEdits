@@ -3,8 +3,5 @@
 
 TransformUsers:
 	dp DITTO
-	dp CHIKORITA ; TEMP TEST
-	dp BAYLEEF ; TEMP TEST
-	dp MEGANIUM ; TEMP TEST
 	dw 0
 

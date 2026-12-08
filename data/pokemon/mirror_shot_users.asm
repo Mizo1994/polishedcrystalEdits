@@ -2,5 +2,4 @@
 ; these Pokemon, Octazooka (Water) for everyone else.
 
 MirrorShotUsers:
-	dp TOTODILE ; TEMP TEST
 	dw 0

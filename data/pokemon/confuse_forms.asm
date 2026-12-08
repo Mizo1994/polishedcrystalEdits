@@ -53,9 +53,6 @@ ConfuseRayUsers:
 	dp VULPIX
 	dp WYRDEER
 	dp XATU
-	dp CHIKORITA ; TEMP TEST
-	dp BAYLEEF ; TEMP TEST
-	dp MEGANIUM ; TEMP TEST
 	dp SMEARGLE ; Sketch: always the Confuse Ray variant (100% accuracy)
 	dw 0
 
@@ -94,7 +91,4 @@ SweetKissUsers:
 	dp VICTREEBEL
 	dp WEEPINBELL
 	dp WIGGLYTUFF
-	dp TOTODILE ; TEMP TEST
-	dp CROCONAW ; TEMP TEST
-	dp FERALIGATR ; TEMP TEST
 	dw 0

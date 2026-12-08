@@ -2,9 +2,6 @@
 
 WithdrawUsers:
 ; Defense Curl += Withdraw
-	dp CYNDAQUIL ; TEMP TEST
-	dp QUILAVA ; TEMP TEST
-	dp TYPHLOSION ; TEMP TEST
 	dp SQUIRTLE
 	dp WARTORTLE
 	dp BLASTOISE

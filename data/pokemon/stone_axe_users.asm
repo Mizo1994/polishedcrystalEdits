@@ -3,5 +3,4 @@
 
 StoneAxeUsers:
 	dp KLEAVOR
-	dp CYNDAQUIL ; TEMP TEST
 	dw 0

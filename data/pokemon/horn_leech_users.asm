@@ -17,5 +17,4 @@ HornLeechUsers:
 	dp RHYPERIOR
 	dp GOLDEEN
 	dp SEAKING
-	dp CYNDAQUIL ; TEMP TEST
 	dw 0

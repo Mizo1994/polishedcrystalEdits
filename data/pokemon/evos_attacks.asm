@@ -3649,9 +3649,7 @@ endc
 	evos_attacks Chikorita
 	evo_data EVOLVE_LEVEL, 16, BAYLEEF
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, AGILITY ; TEMP TEST (Rock Polish)
-	learnset 1, FUTURE_SIGHT ; TEMP TEST (Meteor Shower)
-	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Leaf Storm)
+	learnset 1, GROWL
 	learnset 6, RAZOR_LEAF
 	learnset 9, POISONPOWDER
 	learnset 12, HEALINGLIGHT ; Synthesis → similar move
@@ -3717,26 +3715,22 @@ endc
 
 	evos_attacks Cyndaquil
 	evo_data EVOLVE_LEVEL, 14, QUILAVA
-	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Draco Meteor)
-	learnset 1, STICKY_WEB ; TEMP TEST (non-damaging)
-	learnset 1, WISH ; TEMP TEST (AI Wish+Protect)
-	learnset 1, PROTECT ; TEMP TEST (AI Wish+Protect)
-	; TEST-DISABLED	learnset 1, LEECH_LIFE ; TEMP TEST (Horn Leech)
-	; TEST-DISABLED	learnset 1, SHOCKWAVE ; TEMP TEST
-	; TEST-DISABLED	learnset 1, STRANGE_STEAM ; TEMP TEST
-	; TEST-DISABLED	learnset 8, EMBER
-	; TEST-DISABLED	learnset 13, QUICK_ATTACK
-	; TEST-DISABLED	learnset 19, FLAME_CHARGE ; Flame Wheel → Defense Curl
-	; TEST-DISABLED	learnset 22, DEFENSE_CURL ; Defense Curl → Flame Charge
-	; TEST-DISABLED	learnset 28, DIG ; Flame Charge → TM move
-	; TEST-DISABLED	learnset 31, SWIFT
-	; TEST-DISABLED	learnset 37, REVERSAL ; Lava Plume → egg move
-	; TEST-DISABLED	learnset 40, FLAMETHROWER
-	; TEST-DISABLED	learnset 46, EARTH_POWER ; Inferno → new move
-	; TEST-DISABLED	learnset 49, ROLLOUT
-	; TEST-DISABLED	learnset 55, DOUBLE_EDGE
-	; TEST-DISABLED	learnset 58, EARTHQUAKE ; Burn Up → TM move
-	; TEST-DISABLED	learnset 64, FLARE_BLITZ ; Eruption → egg move
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 5, SMOKESCREEN_FLASH
+	learnset 8, EMBER
+	learnset 13, QUICK_ATTACK
+	learnset 19, FLAME_CHARGE ; Flame Wheel → Defense Curl
+	learnset 22, DEFENSE_CURL ; Defense Curl → Flame Charge
+	learnset 28, DIG ; Flame Charge → TM move
+	learnset 31, SWIFT
+	learnset 37, REVERSAL ; Lava Plume → egg move
+	learnset 40, FLAMETHROWER
+	learnset 46, EARTH_POWER ; Inferno → new move
+	learnset 49, ROLLOUT
+	learnset 55, DOUBLE_EDGE
+	learnset 58, EARTHQUAKE ; Burn Up → TM move
+	learnset 64, FLARE_BLITZ ; Eruption → egg move
 
 	evos_attacks Quilava
 	evo_data EVOLVE_LEVEL, 36, TYPHLOSION
@@ -3802,12 +3796,8 @@ endc
 
 	evos_attacks Totodile
 	evo_data EVOLVE_LEVEL, 18, CROCONAW
-	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Overheat)
-	learnset 1, OCTAZOOKA ; TEMP TEST (Mirror Shot)
-	learnset 1, STICKY_WEB ; TEMP TEST (Sticky Web)
-	learnset 1, RAPID_SPIN ; TEMP TEST (clears hazards)
-	learnset 1, HEAD_SMASH ; TEMP TEST (was Metronome/Transform)
-	learnset 1, WISH ; TEMP TEST (Wish)
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
 	learnset 6, WATER_GUN
 	learnset 8, BITE
 	learnset 13, RAGE

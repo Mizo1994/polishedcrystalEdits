@@ -19,5 +19,4 @@ DracoMeteorUsers:
 	dp GOOMY
 	dp KINGDRA
 	dp SLIGGOO
-	dp CYNDAQUIL ; TEMP TEST
 	dw 0

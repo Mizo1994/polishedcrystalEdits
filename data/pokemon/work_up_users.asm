@@ -10,5 +10,4 @@ WorkUpUsers:
 	dp PORYGON_Z
 	dp SPINARAK
 	dp ARIADOS
-	dp CYNDAQUIL ; TEMP TEST
 	dw 0

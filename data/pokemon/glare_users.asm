@@ -16,5 +16,4 @@ GlareUsers:
 	dp SCYTHER
 	dp SPINARAK
 	dp VIKAVOLT
-	dp CHIKORITA ; TEMP TEST
 	dw 0

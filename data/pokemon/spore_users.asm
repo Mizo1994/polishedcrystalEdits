@@ -4,5 +4,4 @@
 SporeUsers:
 	dp PARAS
 	dp PARASECT
-	dp CYNDAQUIL ; TEMP TEST
 	dw 0

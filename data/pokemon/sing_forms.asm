@@ -41,6 +41,4 @@ HypnosisUsers:
 	dp XATU
 	dp YANMA
 	dp ZUBAT
-	dp QUILAVA ; TEMP TEST
-	dp TYPHLOSION ; TEMP TEST
 	dw 0
