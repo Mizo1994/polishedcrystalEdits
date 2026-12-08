@@ -973,18 +973,34 @@ BattleAnim2_CometPunch:
 	anim_ret
 
 BattleAnim2_PhantomForce:
-	; ported from Pokemon Inheritance (Fly-style vanish + Shadow Ball strike),
-	; using this game's Shadow Ball graphics and palette
+	; turn 1: vanish (Fly-style warp). Turn 2: light-grey screen, both
+	; Pokemon as black silhouettes, Crabhammer-style strike
 	anim_jumpif $1, .turn1
 	anim_jumpif $2, .miss
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_SHADOW_BALL
-	anim_2gfx ANIM_GFX_GLOW_SHADOW, ANIM_GFX_SMOKE
-	anim_bgp $1b
-	anim_sound 6, 2, SFX_SLUDGE_BOMB
-	anim_obj ANIM_OBJ_SHADOW_BALL, 64, 92, $2
-	anim_wait 32
-	anim_obj ANIM_OBJ_BALL_POOF, 132, 56, $10
-	anim_wait 24
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_WATER
+	anim_1gfx ANIM_GFX_HIT
+	anim_bgp $fd ; light grey background, every mon shade black
+	anim_wait 12
+	anim_sound 3, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 08, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 16, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 24, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 32, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 40, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 48, $0
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $40, $1, $20
+	anim_sound 0, 1, SFX_EGG_BOMB
+.loop
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_wait 12
+	anim_loop 4, .loop
+	anim_wait 8
 	anim_bgp $e4
 .miss
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
