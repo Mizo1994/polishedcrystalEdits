@@ -101,7 +101,7 @@ MoveDescriptions::
 	dw QuickAttackDescription
 	dw RageDescription
 	dw TeleportDescription
-	dw NightShadeDescription
+	dw SeismicTossDescription
 	dw DragonPulseDescription
 	dw ScreechDescription
 	dw DoubleTeamDescription

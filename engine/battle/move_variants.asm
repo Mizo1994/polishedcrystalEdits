@@ -19,6 +19,7 @@ INCLUDE "data/pokemon/leaf_storm_users.asm"
 INCLUDE "data/pokemon/glare_users.asm"
 INCLUDE "data/pokemon/spore_users.asm"
 INCLUDE "data/pokemon/flash_users.asm"
+INCLUDE "data/pokemon/night_shade_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -108,6 +109,9 @@ MoveStatVariants:
 	db SING_HYPNOSIS
 	dw SporeUsers
 	db GRASS, 100
+	db SEISMIC_TOSS
+	dw NightShadeUsers
+	db GHOST, 0
 	db 0
 
 GetMoveVariantStats::
@@ -441,6 +445,8 @@ MoveNameVariants:
 	dw SporeUsers, .Spore
 	db SMOKESCREEN_FLASH
 	dw FlashUsers, .Flash
+	db SEISMIC_TOSS
+	dw NightShadeUsers, .NightShade
 	db FIRE_PUNCH
 	dw ElemFangUsers, .FireFang
 	db ICE_PUNCH
@@ -468,6 +474,7 @@ MoveNameVariants:
 .Glare:       db "Glare@"
 .Spore:       db "Spore@"
 .Flash:       db "Flash@"
+.NightShade:  db "Night Shade@"
 .FireFang:    db "Fire Fang@"
 .IceFang:     db "Ice Fang@"
 .ThunderFang: db "Thunder Fang@"

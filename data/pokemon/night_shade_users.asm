@@ -1,0 +1,20 @@
+; Seismic Toss is a shared move slot: Night Shade (Ghost) for these Pokemon,
+; Seismic Toss (Fighting) for everyone else.
+
+NightShadeUsers:
+	dp VULPIX
+	dp GASTLY
+	dp HAUNTER
+	dp GENGAR
+	dp HOOTHOOT
+	dp NOCTOWL
+	dp SPINARAK
+	dp ARIADOS
+	dp NATU
+	dp XATU
+	dp MURKROW
+	dp HONCHKROW
+	dp CORSOLA, GALARIAN_FORM
+	dp CURSOLA
+	dp SPIRITOMB
+	dw 0

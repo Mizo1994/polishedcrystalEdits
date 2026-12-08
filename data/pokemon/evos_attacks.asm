@@ -812,7 +812,7 @@ endc
 	learnset 10, QUICK_ATTACK
 	learnset 12, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 15, FIRE_SPIN
-	learnset 18, NIGHT_SHADE ; Payback → new move
+	learnset 18, SEISMIC_TOSS ; Payback → new move
 	learnset 20, WILL_O_WISP
 	learnset 22, FIRE_PUNCH ; Fire Fang
 	learnset 23, FEINT_ATTACK
@@ -837,7 +837,7 @@ endc
 	learnset 10, ICE_SHARD
 	learnset 12, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 15, DISARM_VOICE ; Icy Wind → new move
-	learnset 18, NIGHT_SHADE ; Payback → new move
+	learnset 18, SEISMIC_TOSS ; Payback → new move
 	learnset 20, HAIL ; Mist → TM move
 	learnset 22, ICE_PUNCH ; Ice Fang
 	learnset 23, FEINT_ATTACK
@@ -1507,7 +1507,7 @@ endc
 	learnset 16, CONFUSION
 	learnset 18, DISABLE
 	learnset 21, PSYBEAM
-	learnset 23, NIGHT_SHADE ; Miracle Eye → LGPE move
+	learnset 23, SEISMIC_TOSS ; Miracle Eye → LGPE move
 	learnset 26, REFLECT
 	learnset 28, LIGHT_SCREEN ; Psycho Cut → egg move
 	learnset 30, SIGNAL_BEAM ; SIGNAL BEAM
@@ -1527,7 +1527,7 @@ endc
 	learnset 16, CONFUSION
 	learnset 18, DISABLE
 	learnset 21, PSYBEAM
-	learnset 23, NIGHT_SHADE ; Miracle Eye → LGPE move
+	learnset 23, SEISMIC_TOSS ; Miracle Eye → LGPE move
 	learnset 26, REFLECT
 	learnset 28, LIGHT_SCREEN ; Psycho Cut → egg move
 	learnset 30, SIGNAL_BEAM ; SIGNAL BEAM
@@ -2279,7 +2279,7 @@ endc
 	learnset 5, DISABLE ; Spite → egg move
 	learnset 8, MEAN_LOOK_SPIDER_WEB
 	learnset 12, CURSE
-	learnset 15, NIGHT_SHADE
+	learnset 15, SEISMIC_TOSS
 	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 22, SUCKER_PUNCH
 	learnset 26, PAIN_SPLIT ; Payback → HGSS tutor move
@@ -2299,7 +2299,7 @@ endc
 	learnset 5, DISABLE ; Spite → egg move
 	learnset 8, MEAN_LOOK_SPIDER_WEB
 	learnset 12, CURSE
-	learnset 15, NIGHT_SHADE
+	learnset 15, SEISMIC_TOSS
 	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 22, SUCKER_PUNCH
 	learnset 28, PAIN_SPLIT ; Payback → HGSS tutor move
@@ -2318,7 +2318,7 @@ endc
 	learnset 5, DISABLE ; Spite → egg move
 	learnset 8, MEAN_LOOK_SPIDER_WEB
 	learnset 12, CURSE
-	learnset 15, NIGHT_SHADE
+	learnset 15, SEISMIC_TOSS
 	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 22, SUCKER_PUNCH
 	learnset 28, PAIN_SPLIT ; Payback → HGSS tutor move
@@ -3914,7 +3914,7 @@ endc
 	learnset 4, SING_HYPNOSIS
 	learnset 7, GUST
 	learnset 10, CONFUSION
-	learnset 13, NIGHT_SHADE ; Echoed Voice → event move
+	learnset 13, SEISMIC_TOSS ; Echoed Voice → event move
 	learnset 16, ZEN_HEADBUTT
 	learnset 19, HEX ; Psycho Shift → new move
 	learnset 22, WING_ATTACK ; Extrasensory → egg move
@@ -3937,7 +3937,7 @@ endc
 	learnset 7, PECK
 	learnset 7, GUST
 	learnset 10, CONFUSION
-	learnset 13, NIGHT_SHADE ; Echoed Voice → event move
+	learnset 13, SEISMIC_TOSS ; Echoed Voice → event move
 	learnset 16, ZEN_HEADBUTT
 	learnset 19, HEX ; Psycho Shift → new move
 	learnset 23, WING_ATTACK ; Extrasensory → egg move
@@ -4001,7 +4001,7 @@ endc
 	learnset 8, THUNDER_WAVE_GLARE ; Infestation → new move
 	learnset 12, MEAN_LOOK_SPIDER_WEB ; Spider Web
 	learnset 14, GROWTH ; Shadow Sneak → event move
-	learnset 15, NIGHT_SHADE
+	learnset 15, SEISMIC_TOSS
 	learnset 19, ASTONISH ; Shadow Sneak → event move
 	learnset 22, FURY_STRIKES ; Fury Swipes → similar move
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
@@ -4022,7 +4022,7 @@ endc
 	learnset 5, ABSORB
 	learnset 8, THUNDER_WAVE_GLARE ; Infestation → new move
 	learnset 12, MEAN_LOOK_SPIDER_WEB ; Spider Web
-	learnset 15, NIGHT_SHADE
+	learnset 15, SEISMIC_TOSS
 	learnset 19, GROWTH ; Shadow Sneak → event move
 	learnset 19, ASTONISH ; Shadow Sneak → event move
 	learnset 23, FURY_STRIKES ; Fury Swipes → similar move
@@ -4180,7 +4180,7 @@ endc
 	evo_data EVOLVE_LEVEL, 25, XATU
 	learnset 1, PECK
 	learnset 1, LEER
-	learnset 6, NIGHT_SHADE
+	learnset 6, SEISMIC_TOSS
 	learnset 9, TELEPORT
 	learnset 12, SAFEGUARD ; Lucky Chant → event move
 	learnset 15, EXTRASENSORY
@@ -4202,7 +4202,7 @@ endc
 	learnset 1, AIR_SLASH ; evolution move
 	learnset 1, PECK
 	learnset 1, LEER
-	learnset 6, NIGHT_SHADE
+	learnset 6, SEISMIC_TOSS
 	learnset 9, TELEPORT
 	learnset 12, SAFEGUARD ; Lucky Chant → event move
 	learnset 15, EXTRASENSORY
@@ -4607,7 +4607,7 @@ endc
 	learnset 5, PURSUIT
 	learnset 11, HAZE
 	learnset 15, WING_ATTACK
-	learnset 21, NIGHT_SHADE
+	learnset 21, SEISMIC_TOSS
 	learnset 25, THIEF ; Assurance → TM move
 	learnset 28, SNARL ; SNARL
 	learnset 31, SWAGGER ; Taunt → TM move
@@ -5177,7 +5177,7 @@ endc
 	learnset 30, CURSE
 	learnset 35, GIGA_DRAIN ; Strength Sap → TM move
 	learnset 40, POWER_GEM
-	learnset 45, NIGHT_SHADE
+	learnset 45, SEISMIC_TOSS
 	learnset 50, HYDRO_PUMP ; Grudge → TR move
 	learnset 55, MIRROR_COAT
 	learnset 57, SPIKES
@@ -6205,7 +6205,7 @@ endc
 	learnset 30, CURSE
 	learnset 35, GIGA_DRAIN ; Strength Sap → TM move
 	learnset 40, POWER_GEM
-	learnset 45, NIGHT_SHADE
+	learnset 45, SEISMIC_TOSS
 	learnset 50, HYDRO_PUMP ; Grudge → TR move
 	learnset 55, MIRROR_COAT
 
@@ -6982,7 +6982,7 @@ endc
 
 	evos_attacks Spiritomb
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	learnset 1, NIGHT_SHADE
+	learnset 1, SEISMIC_TOSS
 	learnset 5, ASTONISH
 	learnset 10, CURSE
 	learnset 15, FEINT_ATTACK

@@ -6783,6 +6783,11 @@ CheckBattleAnimSubstitution:
 	ld hl, HypnosisUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
+	cp SEISMIC_TOSS
+	ld de, ANIM_NIGHT_SHADE
+	ld hl, NightShadeUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
 	cp SMOKESCREEN_FLASH
 	ld de, ANIM_FLASH
 	ld hl, FlashUsers
