@@ -1844,16 +1844,32 @@ INCLUDE "data/moves/launcher_moves.asm"
 
 IronFistAbility:
 ; 120% damage for punching moves
-	ld hl, PunchingMoves
-	ln b, 6, 5 ; x1.2
-	jr MoveBoostAbility
+	call IsPunchingMove
+	ret nz
+	ln a, 6, 5 ; x1.2
+	jmp MultiplyAndDivide
 
 IsPunchingMove:
 ; Returns z if the used move is a punching move, otherwise nz|nc.
+; Fury Strikes counts as one (Comet Punch) for CometPunchUsers.
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
+	cp FURY_STRIKES
+	jr z, .fury_strikes
 	ld hl, PunchingMoves
 	call IsInByteArray
+	sbc a
+	inc a
+	ret
+
+.fury_strikes
+	push bc
+	push de
+	call GetMoveUserSpeciesForm
+	ld hl, CometPunchUsers
+	farcall CheckSpeciesInList
+	pop de
+	pop bc
 	sbc a
 	inc a
 	ret

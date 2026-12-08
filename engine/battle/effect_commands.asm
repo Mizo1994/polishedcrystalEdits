@@ -6743,9 +6743,14 @@ CheckBattleAnimSubstitution:
 	ld hl, MilkDrinkUsers
 	jp z, .check_species_list
 	cp FURY_STRIKES
+	jr nz, .not_fury_strikes
+	ld de, ANIM_COMET_PUNCH
+	ld hl, CometPunchUsers
+	call .check_species_list
 	ld de, ANIM_FURY_ATTACK
 	ld hl, FuryAttackUsers
-	jp z, .check_species_list
+	jp .check_species_list
+.not_fury_strikes
 	cp THUNDERPUNCH
 	ld de, ANIM_THUNDERFANG
 	ld hl, ElemFangUsers

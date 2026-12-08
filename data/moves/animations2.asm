@@ -953,3 +953,21 @@ BattleAnim2_WishHeal:
 	anim_obj ANIM_OBJ_GLIMMER,   5, 0,  13, 0, $0
 	anim_wait 24
 	anim_ret
+
+BattleAnim2_CometPunch:
+	anim_1gfx ANIM_GFX_HIT
+	anim_jumpif $1, .alternate
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_PUNCH, -14, 0,   6, 0, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_HIT_YFIX, -14, 0,   6, 0, $0
+	anim_wait 8
+	anim_ret
+
+.alternate
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_PUNCH,  15, 0,   8, 0, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_HIT_YFIX,  15, 0,   8, 0, $0
+	anim_wait 8
+	anim_ret

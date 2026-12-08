@@ -4,6 +4,7 @@
 
 INCLUDE "data/moves/powder_moves.asm"
 INCLUDE "data/pokemon/fury_attack_users.asm"
+INCLUDE "data/pokemon/comet_punch_users.asm"
 INCLUDE "data/pokemon/elem_fang_users.asm"
 INCLUDE "data/pokemon/scratch_users.asm"
 INCLUDE "data/pokemon/metronome_forms.asm"
@@ -500,6 +501,8 @@ MoveNameVariants:
 	db TACKLE_SCRATCH
 	dw ScratchUsers, .Scratch
 	db FURY_STRIKES
+	dw CometPunchUsers, .CometPunch
+	db FURY_STRIKES
 	dw FuryAttackUsers, .FuryAttack
 	db DEFENSE_CURL
 	dw WithdrawUsers, .Withdraw
@@ -549,6 +552,7 @@ MoveNameVariants:
 .AcidArmor:   db "Acid Armor@"
 .Scratch:     db "Scratch@"
 .FuryAttack:  db "Fury Attack@"
+.CometPunch:  db "Comet Punch@"
 .Withdraw:    db "Withdraw@"
 .Harden:      db "Harden@"
 .WorkUp:      db "Work Up@"
