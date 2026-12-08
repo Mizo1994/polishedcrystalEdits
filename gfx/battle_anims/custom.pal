@@ -262,16 +262,21 @@ if !DEF(MONOCHROME)
 	RGB 14, 14, 15
 	RGB 12, 12, 13
 	RGB 09, 09, 11
-; white smoke
+; grey smoke
 	RGB 31, 31, 31
-	RGB 31, 31, 31
-	RGB 27, 27, 29
-	RGB 21, 21, 24
+	RGB 23, 23, 24
+	RGB 16, 16, 17
+	RGB 10, 10, 11
 ; pink haze
 	RGB 31, 31, 31
 	RGB 31, 25, 29
 	RGB 27, 16, 22
 	RGB 19, 08, 14
+; green smoke
+	RGB 31, 31, 31
+	RGB 21, 29, 16
+	RGB 10, 22, 08
+	RGB 04, 13, 05
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR

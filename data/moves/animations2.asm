@@ -672,16 +672,22 @@ BattleAnim2_MirrorShot:
 	anim_ret
 
 BattleAnim2_StrangeSteam:
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_WHITE_SMOKE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GREY_SMOKE
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_GREEN_SMOKE
 	anim_1gfx ANIM_GFX_SMOKE_PUFF
 	anim_setobjpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_PINK_HAZE
 	anim_setobjpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_PINK_HAZE
 	anim_sound 63, 1, SFX_CURSE
 .loop
 	anim_obj ANIM_OBJ_STEAM_WAVE, 64, 92, $2
+	anim_wait 4
+	anim_obj ANIM_OBJ_STEAM_WAVE_GREEN, 64, 92, $12
+	anim_wait 4
 	anim_obj ANIM_OBJ_STEAM_WAVE, 64, 92, $22
-	anim_wait 6
-	anim_loop 8, .loop
+	anim_wait 4
+	anim_obj ANIM_OBJ_STEAM_WAVE_GREEN, 64, 92, $32
+	anim_wait 4
+	anim_loop 4, .loop
 	anim_sound 63, 1, SFX_CURSE
 	anim_wait 32
 	anim_sound 63, 1, SFX_POISON_STING
