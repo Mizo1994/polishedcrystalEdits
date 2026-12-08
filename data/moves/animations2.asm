@@ -474,18 +474,18 @@ BattleAnim2_ShockWave:
 	anim_wait 4
 .loop1
 	anim_sound 63, 1, SFX_ZAP_CANNON
-	anim_obj ANIM_OBJ_SHOCK_WAVE_UP, 48, 88, $30
+	anim_obj ANIM_OBJ_SHOCK_WAVE_UP, 48, 92, $30
 	anim_wait 2
 	anim_loop 5, .loop1
 	anim_wait 2
 .loop2
-	anim_obj ANIM_OBJ_SHOCK_WAVE_DOWN, 64, 0, $10
+	anim_obj ANIM_OBJ_SHOCK_WAVE_DOWN, 64, 4, $10
 	anim_wait 2
 	anim_loop 5, .loop2
 	anim_wait 2
 .loop3
 	anim_sound 63, 1, SFX_ZAP_CANNON
-	anim_obj ANIM_OBJ_SHOCK_WAVE_UP, 80, 72, $30
+	anim_obj ANIM_OBJ_SHOCK_WAVE_UP, 80, 76, $30
 	anim_wait 2
 	anim_loop 5, .loop3
 	anim_wait 2
@@ -687,8 +687,6 @@ BattleAnim2_StrangeSteam:
 	anim_obj ANIM_OBJ_STEAM_WAVE_GREEN, 64, 92, $2a
 	anim_wait 4
 	anim_loop 3, .loop1
-	anim_sound 63, 1, SFX_POISON_STING
-	anim_sound 63, 1, SFX_CURSE
 .loop2
 	anim_obj ANIM_OBJ_STEAM_WAVE, 64, 92, $0
 	anim_wait 4
@@ -697,6 +695,17 @@ BattleAnim2_StrangeSteam:
 	anim_obj ANIM_OBJ_STEAM_WAVE_GREEN, 64, 92, $2a
 	anim_wait 4
 	anim_loop 2, .loop2
-	anim_wait 40
+	anim_wait 28
+	anim_sound 63, 1, SFX_POISON_STING
+.engulf
+	anim_sound 6, 2, SFX_EMBER
+	anim_obj ANIM_OBJ_STEAM_ENGULF, 132, 68, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_STEAM_ENGULF_RED, 132, 68, $15
+	anim_wait 6
+	anim_obj ANIM_OBJ_STEAM_ENGULF_GREEN, 132, 68, $2a
+	anim_wait 6
+	anim_loop 3, .engulf
+	anim_wait 56
 	anim_clearobjs
 	anim_ret

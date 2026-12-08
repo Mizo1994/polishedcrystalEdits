@@ -3800,6 +3800,7 @@ endc
 	evos_attacks Totodile
 	evo_data EVOLVE_LEVEL, 18, CROCONAW
 	learnset 1, SHOCKWAVE ; TEMP TEST
+	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Overheat)
 	learnset 1, OCTAZOOKA ; TEMP TEST (Mirror Shot)
 	learnset 1, HEAD_SMASH ; TEMP TEST (was Metronome/Transform)
 	learnset 1, DRILL_RUN ; TEMP TEST
