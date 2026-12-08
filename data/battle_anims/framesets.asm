@@ -94,7 +94,7 @@ BattleAnimFrameData:
 	dw .Frameset_RockPolish85DegR ; 5b (Rock Polish)
 	dw .Frameset_5c ; 5c
 	dw .Frameset_5d ; 5d
-	dw .Frameset_RockPolish5DegL ; 5e (Rock Polish)
+	dw .Frameset_5e ; 5e
 	dw .Frameset_5f ; 5f
 	dw .Frameset_60 ; 60
 	dw .Frameset_61 ; 61
@@ -107,8 +107,8 @@ BattleAnimFrameData:
 	dw .Frameset_DigPile                 ; BATTLEANIMFRAMESET_DIG_PILE
 	dw .Frameset_69 ; 69
 	dw .Frameset_6a ; 6a
-	dw .Frameset_RockPolish85DegL ; 6b (Rock Polish)
-	dw .Frameset_RockPolish5DegRYFlip ; 6c (Rock Polish)
+	dw .Frameset_6b ; 6b
+	dw .Frameset_6c ; 6c
 	dw .Frameset_6d ; 6d
 	dw .Frameset_6e ; 6e
 	dw .Frameset_6f ; 6f
@@ -130,8 +130,8 @@ BattleAnimFrameData:
 	dw .Frameset_7f ; 7f
 	dw .Frameset_80 ; 80
 	dw .Frameset_81 ; 81
-	dw .Frameset_RockPolish45DegRYFlip ; 82 (Rock Polish)
-	dw .Frameset_RockPolish85DegRYFlip ; 83 (Rock Polish)
+	dw .Frameset_82 ; 82
+	dw .Frameset_83 ; 83
 	dw .Frameset_SeismicToss             ; BATTLEANIMFRAMESET_SEISMIC_TOSS
 	dw .Frameset_85 ; 85
 	dw .Frameset_86 ; 86
@@ -247,6 +247,11 @@ BattleAnimFrameData:
 	dw .Frameset_WaterBall               ; BATTLEANIMFRAMESET_WATER_BALL
 	dw .Frameset_GrowingBall             ; BATTLEANIMFRAMESET_GROWING_BALL
 
+	dw .Frameset_RockPolish5DegL ; BATTLEANIMFRAMESET_ROCK_POLISH_5_DEG_L
+	dw .Frameset_RockPolish85DegL ; BATTLEANIMFRAMESET_ROCK_POLISH_85_DEG_L
+	dw .Frameset_RockPolish5DegRYFlip ; BATTLEANIMFRAMESET_ROCK_POLISH_5_DEG_R_Y_FLIP
+	dw .Frameset_RockPolish45DegRYFlip ; BATTLEANIMFRAMESET_ROCK_POLISH_45_DEG_R_Y_FLIP
+	dw .Frameset_RockPolish85DegRYFlip ; BATTLEANIMFRAMESET_ROCK_POLISH_85_DEG_R_Y_FLIP
 ; VAR3 animations start here -------
 	dw .Frameset_BugBuzz                 ; BATTLEANIMFRAMESET_BUG_BUZZ
 	dw .Frameset_PoisonJab               ; BATTLEANIMFRAMESET_POISON_JAB
@@ -957,22 +962,22 @@ BattleAnimFrameData:
 	battleoamdelete
 
 .Frameset_6a:
-	battleoamframe BATTLEANIMOAMSET_8A,  3
-	battleoamframe BATTLEANIMOAMSET_8B,  3
-	battleoamframe BATTLEANIMOAMSET_8C,  3
-	battleoamframe BATTLEANIMOAMSET_8D,  3
+	battleoamframe BATTLEANIMOAMSET_8A,  2
+	battleoamframe BATTLEANIMOAMSET_8B,  2
+	battleoamframe BATTLEANIMOAMSET_8C,  2
+	battleoamframe BATTLEANIMOAMSET_8D,  2
 	battleoamdelete
 
 .Frameset_6b:
-	battleoamframe BATTLEANIMOAMSET_61,  7
-	battleoamframe BATTLEANIMOAMSET_62,  7
-	battleoamframe BATTLEANIMOAMSET_63,  7
+	battleoamframe BATTLEANIMOAMSET_61,  4
+	battleoamframe BATTLEANIMOAMSET_62,  4
+	battleoamframe BATTLEANIMOAMSET_63,  4
 	battleoamend
 
 .Frameset_6c:
-	battleoamframe BATTLEANIMOAMSET_65,  7
-	battleoamframe BATTLEANIMOAMSET_66,  7
-	battleoamframe BATTLEANIMOAMSET_67,  7
+	battleoamframe BATTLEANIMOAMSET_65,  4
+	battleoamframe BATTLEANIMOAMSET_66,  4
+	battleoamframe BATTLEANIMOAMSET_67,  4
 	battleoamend
 
 .Frameset_6d:
