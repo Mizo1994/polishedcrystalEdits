@@ -80,7 +80,7 @@ MoveNames::
 	li "Stun Spore"
 	li "Sleep Powder"
 	li "Petal Dance"
-	li "String Shot"
+	li "Unused 13"
 	li "Dragon Rage"
 	li "Fire Spin"
 	li "ThunderShock"

@@ -6724,6 +6724,14 @@ CheckBattleAnimSubstitution:
 	ld de, ANIM_STONE_AXE
 	ld hl, StoneAxeUsers
 	jp z, .check_species_list
+	cp SCARY_FACE_STRING_SHOT
+	ld de, ANIM_STRING_SHOT
+	ld hl, StringShotUsers
+	jp z, .check_species_list
+	cp MEAN_LOOK_SPIDER_WEB
+	ld de, ANIM_SPIDER_WEB
+	ld hl, SpiderWebUsers
+	jp z, .check_species_list
 	cp FRESH_SNACK
 	ld de, ANIM_MILK_DRINK
 	ld hl, MilkDrinkUsers

@@ -110,7 +110,7 @@ endc
 	move STUN_SPORE,      EFFECT_PARALYZE,            0, GRASS,      80, 25,   0, STATUS
 	move SLEEP_POWDER,    EFFECT_SLEEP,               0, GRASS,      75, 15,   0, STATUS
 	move PETAL_DANCE,     EFFECT_RAMPAGE,           120, GRASS,     100, 10,   0, SPECIAL
-	move STRING_SHOT,     EFFECT_SPEED_DOWN_2,        0, BUG,        95, 40,   0, STATUS
+	move UNUSED_MOVE_13,  EFFECT_NORMAL_HIT,         40, NORMAL,    100, 35,   0, PHYSICAL
 	move DRAGON_RAGE,     EFFECT_STATIC_DAMAGE,      40, DRAGON,    100, 10,   0, SPECIAL
 if DEF(FAITHFUL)
 	move FIRE_SPIN,       EFFECT_TRAP,               35, FIRE,       85, 15,   0, SPECIAL
@@ -233,7 +233,7 @@ endc
 	move ICE_SHARD,       EFFECT_PRIORITY_HIT,       40, ICE,       100, 30,   0, PHYSICAL
 	move PROTECT,         EFFECT_PROTECT,             0, NORMAL,     -1, 10,   0, STATUS
 	move MACH_PUNCH,      EFFECT_PRIORITY_HIT,       40, FIGHTING,  100, 30,   0, PHYSICAL
-	move SCARY_FACE,      EFFECT_SPEED_DOWN_2,        0, NORMAL,    100, 10,   0, STATUS
+	move SCARY_FACE_STRING_SHOT, EFFECT_SPEED_DOWN_2, 0, NORMAL, 100, 20,   0, STATUS
 	move FEINT_ATTACK,    EFFECT_ALWAYS_HIT,         60, DARK,       -1, 20,   0, PHYSICAL
 	move UNUSED_MOVE_10,  EFFECT_NORMAL_HIT,         40, NORMAL,    100, 35,   0, PHYSICAL
 	move BELLY_DRUM,      EFFECT_BELLY_DRUM,          0, NORMAL,     -1, 10,   0, STATUS
@@ -265,7 +265,7 @@ endc
 	move SPARK,           EFFECT_PARALYZE_HIT,       65, ELECTRIC,  100, 20,  30, PHYSICAL
 	move BUG_BITE,        EFFECT_BUG_BITE,           60, BUG,       100, 20,   0, PHYSICAL
 	move STEEL_WING,      EFFECT_DEFENSE_UP_HIT,     70, STEEL,      95, 25,  30, PHYSICAL
-	move MEAN_LOOK,       EFFECT_MEAN_LOOK,           0, NORMAL,     -1,  5,   0, STATUS
+	move MEAN_LOOK_SPIDER_WEB, EFFECT_MEAN_LOOK, 0, NORMAL, -1, 10,   0, STATUS
 	move ATTRACT,         EFFECT_ATTRACT,             0, FAIRY,     100, 15,   0, STATUS
 	move SLEEP_TALK,      EFFECT_SLEEP_TALK,          0, NORMAL,    100, 10,   0, STATUS
 	move HEAL_BELL,       EFFECT_HEAL_BELL,           0, NORMAL,     -1,  5,   0, STATUS

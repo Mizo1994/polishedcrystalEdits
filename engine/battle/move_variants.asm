@@ -12,6 +12,8 @@ INCLUDE "data/pokemon/confuse_forms.asm"
 INCLUDE "data/pokemon/withdraw_harden_users.asm"
 INCLUDE "data/pokemon/work_up_users.asm"
 INCLUDE "data/pokemon/stone_axe_users.asm"
+INCLUDE "data/pokemon/string_shot_users.asm"
+INCLUDE "data/pokemon/spider_web_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -67,6 +69,12 @@ MoveStatVariants:
 	db CEASELESS_EDGE_STONE_AXE
 	dw StoneAxeUsers
 	db ROCK, 0
+	db SCARY_FACE_STRING_SHOT
+	dw StringShotUsers
+	db BUG, 95
+	db MEAN_LOOK_SPIDER_WEB
+	dw SpiderWebUsers
+	db BUG, 0
 	db 0
 
 GetMoveVariantStats::
@@ -327,6 +335,10 @@ MoveNameVariants:
 	dw WorkUpUsers, .WorkUp
 	db CEASELESS_EDGE_STONE_AXE
 	dw StoneAxeUsers, .StoneAxe
+	db SCARY_FACE_STRING_SHOT
+	dw StringShotUsers, .StringShot
+	db MEAN_LOOK_SPIDER_WEB
+	dw SpiderWebUsers, .SpiderWeb
 	db FIRE_PUNCH
 	dw ElemFangUsers, .FireFang
 	db ICE_PUNCH
@@ -347,6 +359,8 @@ MoveNameVariants:
 .Harden:      db "Harden@"
 .WorkUp:      db "Work Up@"
 .StoneAxe:    db "Stone Axe@"
+.StringShot:  db "String Shot@"
+.SpiderWeb:   db "Spider Web@"
 .FireFang:    db "Fire Fang@"
 .IceFang:     db "Ice Fang@"
 .ThunderFang: db "Thunder Fang@"

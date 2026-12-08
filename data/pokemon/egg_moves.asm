@@ -81,7 +81,7 @@ SpearowEggSpeciesMoves:
 	db ASTONISH
 	db FEINT_ATTACK
 	db QUICK_ATTACK
-	db SCARY_FACE
+	db SCARY_FACE_STRING_SHOT
 	db TRI_ATTACK
 	db $ff
 
@@ -91,7 +91,7 @@ EkansEggSpeciesMoves:
 	db DISABLE
 	db SNARL ;SNARL
 	db PURSUIT
-	db SCARY_FACE
+	db SCARY_FACE_STRING_SHOT
 	db $ff
 
 SandshrewPlainEggSpeciesMoves:
@@ -459,8 +459,8 @@ GrimerPlainEggSpeciesMoves:
 	dp GRIMER, PLAIN_FORM
 	db HAZE
 	db LICK
-	db MEAN_LOOK
-	db SCARY_FACE
+	db MEAN_LOOK_SPIDER_WEB
+	db SCARY_FACE_STRING_SHOT
 	db SHADOW_CLAW
 	db $ff
 
@@ -468,8 +468,8 @@ GrimerAlolanEggSpeciesMoves:
 	dp GRIMER, ALOLAN_FORM
 	db HAZE
 	db LICK
-	db MEAN_LOOK
-	db SCARY_FACE
+	db MEAN_LOOK_SPIDER_WEB
+	db SCARY_FACE_STRING_SHOT
 	db PURSUIT
 	db $ff
 
@@ -491,7 +491,7 @@ GastlyEggSpeciesMoves:
 	db DISABLE
 	db HAZE
 	db PERISH_SONG
-	db SCARY_FACE
+	db SCARY_FACE_STRING_SHOT
 	db NASTY_PLOT
 	db FEINT_ATTACK
 	db $ff
@@ -916,7 +916,7 @@ GirafarigEggSpeciesMoves:
 	db DOUBLE_KICK
 	db FORESIGHT
 	db FUTURE_SIGHT
-	db MEAN_LOOK
+	db MEAN_LOOK_SPIDER_WEB
 	db MIRROR_COAT
 	db BODY_SLAM
 	db AMNESIA
@@ -1278,7 +1278,7 @@ GibleEggSpeciesMoves:
 	db IRON_HEAD
 	db METAL_CLAW
 	db OUTRAGE
-	db SCARY_FACE
+	db SCARY_FACE_STRING_SHOT
 	db THRASH
 	db $ff
 
@@ -1298,7 +1298,7 @@ AbsolEggSpeciesMoves:
 	db DOUBLE_EDGE
 	db FEINT_ATTACK
 	db HEX
-	db MEAN_LOOK
+	db MEAN_LOOK_SPIDER_WEB
 	db MEGAHORN
 	db PLAY_ROUGH
 	db ZEN_HEADBUTT

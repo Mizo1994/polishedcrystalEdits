@@ -86,7 +86,7 @@
 	const STUN_SPORE    ; $4e
 	const SLEEP_POWDER  ; $4f
 	const PETAL_DANCE   ; $50
-	const STRING_SHOT   ; $51
+	const UNUSED_MOVE_13 ; $51 (free slot; String Shot is now SCARY_FACE_STRING_SHOT for some Pokemon)
 	const DRAGON_RAGE   ; $52
 	const FIRE_SPIN     ; $53
 	const THUNDERSHOCK  ; $54
@@ -189,7 +189,7 @@
 	const ICE_SHARD     ; $b5
 	const PROTECT       ; $b6
 	const MACH_PUNCH    ; $b7
-	const SCARY_FACE    ; $b8
+	const SCARY_FACE_STRING_SHOT ; $b8 (String Shot for bug Pokemon)
 	const FEINT_ATTACK  ; $b9
 	const UNUSED_MOVE_10 ; $ba (free slot; Sweet Kiss is now SUPERSONIC_CONFUSE_RAY_SWEET_KISS for some Pokemon)
 	const BELLY_DRUM    ; $bb
@@ -217,7 +217,7 @@
 	const SPARK         ; $d1
 	const BUG_BITE      ; $d2
 	const STEEL_WING    ; $d3
-	const MEAN_LOOK     ; $d4
+	const MEAN_LOOK_SPIDER_WEB ; $d4 (Spider Web for the Spinarak line)
 	const ATTRACT       ; $d5
 	const SLEEP_TALK    ; $d6
 	const HEAL_BELL     ; $d7
@@ -285,6 +285,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_TRANSFORM          ; $108 (Metronome move ID, Ditto)
 	const ANIM_WORK_UP            ; (Growth move ID)
 	const ANIM_STONE_AXE          ; (Ceaseless Edge move ID, Kleavor)
+	const ANIM_STRING_SHOT        ; (Scary Face move ID)
+	const ANIM_SPIDER_WEB         ; (Mean Look move ID)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

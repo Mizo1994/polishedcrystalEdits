@@ -1,0 +1,7 @@
+; Mean Look is a shared move slot: "Spider Web" (Bug, Spider Web animation)
+; for these Pokemon, and plain Mean Look for everyone else.
+
+SpiderWebUsers:
+	dp SPINARAK
+	dp ARIADOS
+	dw 0

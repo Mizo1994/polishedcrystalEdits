@@ -83,7 +83,7 @@ BattleAnimations::
 	fardw BattleAnim_StunSpore
 	fardw BattleAnim_SleepPowder
 	fardw BattleAnim_PetalDance
-	fardw BattleAnim_StringShot
+	fardw BattleAnim_Scratch ; free slot (was String Shot)
 	fardw BattleAnim_DragonRage
 	fardw BattleAnim_FireSpin
 	fardw BattleAnim_Thundershock
@@ -281,6 +281,8 @@ endc
 	fardw BattleAnim_Transform
 	fardw2 BattleAnim2_WorkUp
 	fardw2 BattleAnim2_StoneAxe
+	fardw BattleAnim_StringShot
+	fardw2 BattleAnim2_SpiderWeb
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn
