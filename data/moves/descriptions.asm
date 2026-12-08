@@ -498,8 +498,8 @@ MudSlapDescription:
 	done
 
 OctazookaDescription:
-	text "An attack that may"
-	next "lower accuracy."
+	text "Blinding projectile"
+	next "lowers accuracy."
 	done
 
 AcidArmorDescription:
