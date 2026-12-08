@@ -317,7 +317,7 @@ BitmasksPointers:
 	dw VikavoltBitmasks
 	dw RowletBitmasks
 	dw DartrixBitmasks
-	dw DecidueyeBitmasks
+	dw DecidueyePlainBitmasks
 	dw GlimmetBitmasks
 	dw GlimmoraBitmasks
 	dw LittenBitmasks
@@ -361,7 +361,7 @@ BitmasksPointers:
 	dw GalladeBitmasks
 	dw OshawottBitmasks
 	dw DewottBitmasks
-	dw SamurottBitmasks
+	dw SamurottPlainBitmasks
 	dw ZoruaBitmasks
 	dw ZoroarkBitmasks
 	dw RuffletBitmasks
@@ -484,6 +484,8 @@ BitmasksPointers:
 	dw SneaselHisuianBitmasks
 	dw SliggooHisuianBitmasks
 	dw GoodraHisuianBitmasks
+	dw SamurottHisuianBitmasks
+	dw DecidueyeHisuianBitmasks
 
 	dw WooperPaldeanBitmasks
 	dw TaurosPaldeanBitmasks

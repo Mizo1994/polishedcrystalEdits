@@ -321,7 +321,7 @@ PokemonPicPointers::
 	pics Vikavolt
 	pics Rowlet
 	pics Dartrix
-	pics Decidueye
+	pics DecidueyePlain
 	pics Glimmet
 	pics Glimmora
 	pics Litten
@@ -365,7 +365,7 @@ PokemonPicPointers::
 	pics Gallade
 	pics Oshawott
 	pics Dewott
-	pics Samurott
+	pics SamurottPlain
 	pics Zorua
 	pics Zoroark
 	pics Rufflet
@@ -488,6 +488,8 @@ PokemonPicPointers::
 	pics SneaselHisuian
 	pics SliggooHisuian
 	pics GoodraHisuian
+	pics SamurottHisuian
+	pics DecidueyeHisuian
 
 	pics WooperPaldean
 	pics TaurosPaldean

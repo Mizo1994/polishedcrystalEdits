@@ -317,7 +317,7 @@ AnimationExtraPointers:
 	dw VikavoltAnimationExtra
 	dw RowletAnimationExtra
 	dw DartrixAnimationExtra
-	dw DecidueyeAnimationExtra
+	dw DecidueyePlainAnimationExtra
 	dw GlimmetAnimationExtra
 	dw GlimmoraAnimationExtra
 	dw LittenAnimationExtra
@@ -361,7 +361,7 @@ AnimationExtraPointers:
 	dw GalladeAnimationExtra
 	dw OshawottAnimationExtra
 	dw DewottAnimationExtra
-	dw SamurottAnimationExtra
+	dw SamurottPlainAnimationExtra
 	dw ZoruaAnimationExtra
 	dw ZoroarkAnimationExtra
 	dw RuffletAnimationExtra
@@ -484,6 +484,8 @@ AnimationExtraPointers:
 	dw SneaselHisuianAnimationExtra
 	dw SliggooHisuianAnimationExtra
 	dw GoodraHisuianAnimationExtra
+	dw SamurottHisuianAnimationExtra
+	dw DecidueyeHisuianAnimationExtra
 
 	dw WooperPaldeanAnimationExtra
 	dw TaurosPaldeanAnimationExtra

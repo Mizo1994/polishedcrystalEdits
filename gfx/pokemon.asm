@@ -2032,10 +2032,10 @@ DartrixFrontpic: INCBIN "gfx/pokemon/dartrix/front.animated.2bpp.lzp"
 DartrixBackpic:  INCBIN "gfx/pokemon/dartrix/back.2bpp.lzp"
 DartrixFrames:   INCLUDE "gfx/pokemon/dartrix/frames.asm"
 
-SECTION "Decidueye Pics", ROMX
-DecidueyeFrontpic: INCBIN "gfx/pokemon/decidueye/front.animated.2bpp.lzp"
-DecidueyeBackpic:  INCBIN "gfx/pokemon/decidueye/back.2bpp.lzp"
-DecidueyeFrames:   INCLUDE "gfx/pokemon/decidueye/frames.asm"
+SECTION "DecidueyePlain Pics", ROMX
+DecidueyePlainFrontpic: INCBIN "gfx/pokemon/decidueye_plain/front.animated.2bpp.lzp"
+DecidueyePlainBackpic:  INCBIN "gfx/pokemon/decidueye_plain/back.2bpp.lzp"
+DecidueyePlainFrames:   INCLUDE "gfx/pokemon/decidueye_plain/frames.asm"
 
 SECTION "Glimmet Pics", ROMX
 GlimmetFrontpic: INCBIN "gfx/pokemon/glimmet/front.animated.2bpp.lzp"
@@ -2187,10 +2187,10 @@ DewottFrontpic: INCBIN "gfx/pokemon/dewott/front.animated.2bpp.lzp"
 DewottBackpic:  INCBIN "gfx/pokemon/dewott/back.2bpp.lzp"
 DewottFrames:   INCLUDE "gfx/pokemon/dewott/frames.asm"
 
-SECTION "Samurott Pics", ROMX
-SamurottFrontpic: INCBIN "gfx/pokemon/samurott/front.animated.2bpp.lzp"
-SamurottBackpic:  INCBIN "gfx/pokemon/samurott/back.2bpp.lzp"
-SamurottFrames:   INCLUDE "gfx/pokemon/samurott/frames.asm"
+SECTION "SamurottPlain Pics", ROMX
+SamurottPlainFrontpic: INCBIN "gfx/pokemon/samurott_plain/front.animated.2bpp.lzp"
+SamurottPlainBackpic:  INCBIN "gfx/pokemon/samurott_plain/back.2bpp.lzp"
+SamurottPlainFrames:   INCLUDE "gfx/pokemon/samurott_plain/frames.asm"
 
 SECTION "Zorua Pics", ROMX
 ZoruaFrontpic: INCBIN "gfx/pokemon/zorua/front.animated.2bpp.lzp"
@@ -2321,6 +2321,16 @@ SECTION "GoodraHisuian Pics", ROMX
 GoodraHisuianFrontpic: INCBIN "gfx/pokemon/goodra_hisuian/front.animated.2bpp.lzp"
 GoodraHisuianBackpic:  INCBIN "gfx/pokemon/goodra_hisuian/back.2bpp.lzp"
 GoodraHisuianFrames:   INCLUDE "gfx/pokemon/goodra_hisuian/frames.asm"
+
+SECTION "SamurottHisuian Pics", ROMX
+SamurottHisuianFrontpic: INCBIN "gfx/pokemon/samurott_hisuian/front.animated.2bpp.lzp"
+SamurottHisuianBackpic:  INCBIN "gfx/pokemon/samurott_hisuian/back.2bpp.lzp"
+SamurottHisuianFrames:   INCLUDE "gfx/pokemon/samurott_hisuian/frames.asm"
+
+SECTION "DecidueyeHisuian Pics", ROMX
+DecidueyeHisuianFrontpic: INCBIN "gfx/pokemon/decidueye_hisuian/front.animated.2bpp.lzp"
+DecidueyeHisuianBackpic:  INCBIN "gfx/pokemon/decidueye_hisuian/back.2bpp.lzp"
+DecidueyeHisuianFrames:   INCLUDE "gfx/pokemon/decidueye_hisuian/frames.asm"
 
 SECTION "Sneasler Pics", ROMX
 SneaslerFrontpic: INCBIN "gfx/pokemon/sneasler/front.animated.2bpp.lzp"

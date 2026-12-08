@@ -566,6 +566,8 @@ DEF HISUIAN_FORM EQU 4
 	const_skip ; 1b5 sneasel
 	const_skip ; 1b6 sliggoo
 	const_skip ; 1b7 goodra
+	const_skip ; xxx samurott
+	const_skip ; xxx decidueye
 
 ; paldean forms
 DEF PALDEAN_FORM EQU 5

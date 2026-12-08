@@ -318,7 +318,7 @@ PokedexDataPointerTable:
 	dba VikavoltPokedexEntry
 	dba RowletPokedexEntry
 	dba DartrixPokedexEntry
-	dba DecidueyePokedexEntry
+	dba DecidueyePlainPokedexEntry
 	dba GlimmetPokedexEntry
 	dba GlimmoraPokedexEntry
 	dba LittenPokedexEntry
@@ -362,7 +362,7 @@ PokedexDataPointerTable:
 	dba GalladePokedexEntry
 	dba OshawottPokedexEntry
 	dba DewottPokedexEntry
-	dba SamurottPokedexEntry
+	dba SamurottPlainPokedexEntry
 	dba ZoruaPokedexEntry
 	dba ZoroarkPokedexEntry
 	dba RuffletPokedexEntry
@@ -421,6 +421,8 @@ PokedexDataPointerTable:
 	dba SneaselHisuianPokedexEntry
 	dba SliggooHisuianPokedexEntry
 	dba GoodraHisuianPokedexEntry
+	dba SamurottHisuianPokedexEntry
+	dba DecidueyeHisuianPokedexEntry
 
 	dba WooperPaldeanPokedexEntry
 	dba TaurosPaldeanPokedexEntry

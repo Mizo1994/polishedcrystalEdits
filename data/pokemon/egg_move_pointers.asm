@@ -420,6 +420,8 @@ EggSpeciesMovesPointers::
 	dw SneaselHisuianEggSpeciesMoves    ; Sneasel (Hisuian Form)
 	dw GoomyEggSpeciesMoves             ; Sliggoo (Hisuian Form)
 	dw GoomyEggSpeciesMoves             ; Goodra (Hisuian Form)
+	dw OshawottEggSpeciesMoves             ; Samurott (Hisuian Form)
+	dw RowletEggSpeciesMoves               ; Decidueye (Hisuian Form)
 
 	dw WooperPaldeanEggSpeciesMoves     ; Wooper (Paldean Form)
 	dw NoEggSpeciesMoves                ; Tauros (Paldean Form)

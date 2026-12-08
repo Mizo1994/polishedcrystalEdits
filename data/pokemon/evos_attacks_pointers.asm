@@ -321,7 +321,7 @@ EvosAttacksPointers::
 	dw VikavoltEvosAttacks
 	dw RowletEvosAttacks
 	dw DartrixEvosAttacks
-	dw DecidueyeEvosAttacks
+	dw DecidueyePlainEvosAttacks
 	dw GlimmetEvosAttacks
 	dw GlimmoraEvosAttacks
 	dw LittenEvosAttacks
@@ -365,7 +365,7 @@ EvosAttacksPointers::
 	dw GalladeEvosAttacks
 	dw OshawottEvosAttacks
 	dw DewottEvosAttacks
-	dw SamurottEvosAttacks
+	dw SamurottPlainEvosAttacks
 	dw ZoruaEvosAttacks
 	dw ZoroarkEvosAttacks
 	dw RuffletEvosAttacks
@@ -424,6 +424,8 @@ EvosAttacksPointers::
 	dw SneaselHisuianEvosAttacks
 	dw SliggooHisuianEvosAttacks
 	dw GoodraHisuianEvosAttacks
+	dw SamurottHisuianEvosAttacks
+	dw DecidueyeHisuianEvosAttacks
 
 	dw WooperPaldeanEvosAttacks
 	dw TaurosPaldeanEvosAttacks

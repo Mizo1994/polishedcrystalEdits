@@ -2197,6 +2197,16 @@ GoodraHisuianMini::     INCBIN "gfx/minis/goodra_hisuian.2bpp.lzp"
 GoodraHisuianMiniMask:: INCBIN "gfx/minis/goodra_hisuian_mask.1bpp.lzp"
 GoodraHisuianIcon::     INCBIN "gfx/icons/goodra_hisuian.2bpp.lzp"
 
+SECTION "SamurottHisuian Mini Icon", ROMX
+SamurottHisuianMini::     INCBIN "gfx/minis/samurott_hisuian.2bpp.lzp"
+SamurottHisuianMiniMask:: INCBIN "gfx/minis/samurott_hisuian_mask.1bpp.lzp"
+SamurottHisuianIcon::     INCBIN "gfx/icons/samurott_hisuian.2bpp.lzp"
+
+SECTION "DecidueyeHisuian Mini Icon", ROMX
+DecidueyeHisuianMini::     INCBIN "gfx/minis/decidueye_hisuian.2bpp.lzp"
+DecidueyeHisuianMiniMask:: INCBIN "gfx/minis/decidueye_hisuian_mask.1bpp.lzp"
+DecidueyeHisuianIcon::     INCBIN "gfx/icons/decidueye_hisuian.2bpp.lzp"
+
 SECTION "WooperPaldean Mini Icon", ROMX
 WooperPaldeanMini::     INCBIN "gfx/minis/wooper_paldean.2bpp.lzp"
 WooperPaldeanMiniMask:: INCBIN "gfx/minis/wooper_paldean_mask.1bpp.lzp"

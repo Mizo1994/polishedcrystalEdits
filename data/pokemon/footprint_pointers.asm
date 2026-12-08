@@ -421,6 +421,8 @@ FootprintPointers::
 	fardw SneaselFootprint
 	fardw SliggooFootprint
 	fardw GoodraFootprint
+	fardw SamurottFootprint
+	fardw DecidueyeFootprint
 
 	fardw WooperFootprint
 	fardw TaurosFootprint

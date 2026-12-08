@@ -3155,8 +3155,8 @@ DartrixPokedexEntry::
 	next "another and rarely"
 	next "misses.@"
 
-SECTION "DecidueyePokedexEntry", ROMX
-DecidueyePokedexEntry::
+SECTION "DecidueyePlainPokedexEntry", ROMX
+DecidueyePlainPokedexEntry::
 	db "Arrow Quill@"
 	text "It hides arrow"
 	next "quills in its wings."
@@ -3584,8 +3584,8 @@ DewottPokedexEntry::
 	next "even FERALIGATR"
 	next "will scare it.@"
 
-SECTION "SamurottPokedexEntry", ROMX
-SamurottPokedexEntry::
+SECTION "SamurottPlainPokedexEntry", ROMX
+SamurottPlainPokedexEntry::
 	db "Formidable@"
 	text "One swing of the"
 	next "sword in its"
@@ -4094,6 +4094,26 @@ GoodraHisuianPokedexEntry::
 	next "It is gentle but"
 	page "will defend its"
 	next "friends.@"
+
+SECTION "SamurottHisuianPokedexEntry", ROMX
+SamurottHisuianPokedexEntry::
+	db "Formidable@"
+	text "Hisuian Samurott is a"
+	next "stern warrior. It"
+	next "uses its shell as a"
+	page "blade to strike with"
+	next "terrible power in"
+	next "a single blow.@"
+
+SECTION "DecidueyeHisuianPokedexEntry", ROMX
+DecidueyeHisuianPokedexEntry::
+	db "Arrow Quill@"
+	text "Its quills grow in a"
+	next "tight crimson ruff."
+	next "It is quiet and"
+	page "fast, and launches"
+	next "arrows with perfect"
+	next "precision.@"
 
 SECTION "WooperPaldeanPokedexEntry", ROMX
 WooperPaldeanPokedexEntry::

@@ -472,6 +472,8 @@ endr
 	mini_icon SneaselHisuian
 	mini_icon SliggooHisuian
 	mini_icon GoodraHisuian
+	mini_icon SamurottHisuian
+	mini_icon DecidueyeHisuian
 
 	mini_icon WooperPaldean
 	mini_icon TaurosPaldean

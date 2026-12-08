@@ -6862,6 +6862,7 @@ endc
 
 	evos_attacks Dartrix
 	evo_data EVOLVE_LEVEL, 34, DECIDUEYE
+	evo_data EVOLVE_ITEM, ODD_SOUVENIR, DECIDUEYE, HISUIAN_FORM
 	learnset 1, SHADOW_SNEAK
 	learnset 1, GROWL
 	learnset 1, RAZOR_LEAF
@@ -6877,7 +6878,7 @@ endc
 	learnset 45, CHARM
 	learnset 50, BRAVE_BIRD
 
-	evos_attacks Decidueye
+	evos_attacks DecidueyePlain
 	learnset 1, SHADOW_SNEAK
 	learnset 1, GROWL
 	learnset 1, MEAN_LOOK_SPIDER_WEB
@@ -7591,6 +7592,7 @@ endc
 
 	evos_attacks Dewott
 	evo_data EVOLVE_LEVEL, 34, SAMUROTT
+	evo_data EVOLVE_ITEM, ODD_SOUVENIR, SAMUROTT, HISUIAN_FORM
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 6, AQUA_JET
@@ -7606,7 +7608,7 @@ endc
 	learnset 54, X_SCISSOR
 	learnset 58, SWORDS_DANCE
 
-	evos_attacks Samurott
+	evos_attacks SamurottPlain
 	learnset 1, AERIAL_ACE
 	learnset 1, QUICK_ATTACK
 	learnset 1, KARATE_CHOP
@@ -7744,6 +7746,35 @@ endc
 	learnset 46, ZEN_HEADBUTT
 	learnset 50, DOUBLE_EDGE
 	learnset 55, OUTRAGE
+
+	evos_attacks SamurottHisuian
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 6, AQUA_JET
+	learnset 10, FOCUS_ENERGY
+	learnset 13, BITE
+	learnset 21, WATER_PULSE
+	learnset 25, SLASH
+	learnset 30, AQUA_TAIL
+	learnset 33, HEADBUTT
+	learnset 39, CEASELESS_EDGE_STONE_AXE
+	learnset 45, HYDRO_PUMP
+	learnset 50, CRUNCH
+	learnset 54, SWORDS_DANCE
+
+	evos_attacks DecidueyeHisuian
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 6, SEISMIC_TOSS
+	learnset 10, RAZOR_LEAF
+	learnset 13, AERIAL_ACE
+	learnset 19, ROOST
+	learnset 22, ENERGY_BALL
+	learnset 28, WING_ATTACK
+	learnset 45, PETAL_DANCE
+	learnset 49, AIR_SLASH
+	learnset 53, AURA_SPHERE
+	learnset 57, SOLAR_BEAM
 
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
