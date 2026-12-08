@@ -697,6 +697,8 @@ BattleAnim2_StrangeSteam:
 	anim_loop 2, .loop2
 	anim_wait 28
 	anim_sound 63, 1, SFX_POISON_STING
+	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_DEFAULT
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_DEFAULT
 .engulf
 	anim_sound 6, 2, SFX_EMBER
 	anim_obj ANIM_OBJ_STEAM_ENGULF, 132, 68, $0
