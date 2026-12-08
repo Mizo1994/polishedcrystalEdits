@@ -204,8 +204,8 @@ CyndaquilPokeBallScript:
 	iftrue_jumptext ElmPokeBallText
 	turnobject ELMSLAB_ELM, DOWN
 	reanchormap
-	pokepic SNOVER
-	cry SNOVER
+	pokepic APPLIN
+	cry APPLIN
 	waitbutton
 	closepokepic
 	opentext
@@ -217,7 +217,7 @@ CyndaquilPokeBallScript:
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
-	givepoke SNOVER, PLAIN_FORM, 5, ORAN_BERRY, POKE_BALL, SCARY_FACE_STRING_SHOT
+	givepoke APPLIN, PLAIN_FORM, 5, ORAN_BERRY
 	writetext LyraChoosesStarterText
 	waitbutton
 	closetext
@@ -225,7 +225,7 @@ CyndaquilPokeBallScript:
 	pause 15
 	disappear ELMSLAB_POKE_BALL3
 	opentext
-	getmonname DUSKULL, STRING_BUFFER_3
+	getmonname LARVESTA, STRING_BUFFER_3
 	writetext LyraReceivedStarterText
 	playsound SFX_CAUGHT_MON
 	waitsfx
@@ -244,8 +244,8 @@ TotodilePokeBallScript:
 	iftrue_jumptext ElmPokeBallText
 	turnobject ELMSLAB_ELM, DOWN
 	reanchormap
-	pokepic SNORUNT
-	cry SNORUNT
+	pokepic ARCTIBAX
+	cry ARCTIBAX
 	waitbutton
 	closepokepic
 	opentext
@@ -257,7 +257,7 @@ TotodilePokeBallScript:
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
-	givepoke SNORUNT, PLAIN_FORM, 5, ORAN_BERRY, POKE_BALL, SCARY_FACE_STRING_SHOT
+	givepoke ARCTIBAX, PLAIN_FORM, 5, ORAN_BERRY
 	writetext LyraChoosesStarterText
 	waitbutton
 	closetext
@@ -265,7 +265,7 @@ TotodilePokeBallScript:
 	pause 15
 	disappear ELMSLAB_POKE_BALL1
 	opentext
-	getmonname SNOVER, STRING_BUFFER_3
+	getmonname APPLIN, STRING_BUFFER_3
 	writetext LyraReceivedStarterText
 	playsound SFX_CAUGHT_MON
 	waitsfx
@@ -282,8 +282,8 @@ ChikoritaPokeBallScript:
 	iftrue_jumptext ElmPokeBallText
 	turnobject ELMSLAB_ELM, DOWN
 	reanchormap
-	pokepic DUSKULL
-	cry DUSKULL
+	pokepic LARVESTA
+	cry LARVESTA
 	waitbutton
 	closepokepic
 	opentext
@@ -295,7 +295,7 @@ ChikoritaPokeBallScript:
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
-	givepoke DUSKULL, PLAIN_FORM, 5, ORAN_BERRY, POKE_BALL, SCARY_FACE_STRING_SHOT
+	givepoke LARVESTA, PLAIN_FORM, 5, ORAN_BERRY
 	writetext LyraChoosesStarterText
 	waitbutton
 	closetext
@@ -303,7 +303,7 @@ ChikoritaPokeBallScript:
 	pause 15
 	disappear ELMSLAB_POKE_BALL2
 	opentext
-	getmonname SNORUNT, STRING_BUFFER_3
+	getmonname ARCTIBAX, STRING_BUFFER_3
 	writetext LyraReceivedStarterText
 	playsound SFX_CAUGHT_MON
 	waitsfx
