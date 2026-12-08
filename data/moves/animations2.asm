@@ -976,11 +976,13 @@ BattleAnim2_PhantomForce:
 	anim_1gfx ANIM_GFX_HIT
 	anim_jumpif $0, .hit
 	anim_jumpif $2, .fail
+	; vanish (Feint Attack's sound), then the grey flash 0.3 s later
+	anim_sound 0, 0, SFX_CURSE
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, $1, $0
+	anim_wait 18
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
 	anim_sound 0, 0, SFX_RAGE
-	anim_wait 32
-	anim_bgeffect ANIM_BG_HIDE_MON, $0, $1, $0
-	anim_wait 8
+	anim_wait 24
 	anim_call BattleAnim_ShowMon_0
 	anim_ret
 
