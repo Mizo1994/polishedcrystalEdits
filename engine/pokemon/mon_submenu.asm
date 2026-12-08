@@ -137,13 +137,24 @@ GetMonSubmenuItems:
 	ld c, a ; menu item
 	ld a, b ; move
 	cp SMOKESCREEN_FLASH
-	jr nz, .add_item
+	jr nz, .not_flash
 	push bc
 	push hl
 	farcall CheckCurPartyMonIsFlashUser
 	pop hl
 	pop bc
 	jr nc, .next
+	jr .add_item
+.not_flash
+	; Dig is not a field move for Phantom Force users
+	cp DIG
+	jr nz, .add_item
+	push bc
+	push hl
+	farcall CheckCurPartyMonIsPhantomForceUser
+	pop hl
+	pop bc
+	jr c, .next
 .add_item
 	ld a, c
 	call AddMonMenuItem

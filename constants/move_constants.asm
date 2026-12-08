@@ -299,6 +299,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_ROCK_POLISH        ; (Agility move ID, Rock Polish users)
 	const ANIM_WISH_HEAL          ; (played when a Wish comes true)
 	const ANIM_COMET_PUNCH        ; (Fury Strikes move ID, Comet Punch users)
+	const ANIM_PHANTOM_FORCE      ; (Dig move ID, Phantom Force users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

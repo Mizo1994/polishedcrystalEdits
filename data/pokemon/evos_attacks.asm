@@ -6661,6 +6661,7 @@ endc
 
 	evos_attacks Larvesta
 	evo_data EVOLVE_LEVEL, 49, VOLCARONA
+	learnset 1, DIG ; TEMP TEST (Phantom Force)
 	learnset 1, EMBER
 	learnset 1, SCARY_FACE_STRING_SHOT
 	learnset 8, ABSORB
@@ -6747,6 +6748,7 @@ endc
 	evos_attacks Applin
 	evo_data EVOLVE_ITEM, LEAF_STONE, FLAPPLE
 	evo_data EVOLVE_ITEM, FIRE_STONE, APPLETUN
+	learnset 1, DIG ; TEMP TEST (real Dig)
 	learnset 1, SHADOW_SNEAK
 	learnset 1, ABSORB
 	learnset 1, DEFENSE_CURL

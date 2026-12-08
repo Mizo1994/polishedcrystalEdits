@@ -24,6 +24,7 @@ INCLUDE "data/pokemon/flash_users.asm"
 INCLUDE "data/pokemon/night_shade_users.asm"
 INCLUDE "data/pokemon/rock_polish_users.asm"
 INCLUDE "data/pokemon/meteor_shower_users.asm"
+INCLUDE "data/pokemon/phantom_force_users.asm"
 INCLUDE "data/pokemon/horn_leech_users.asm"
 INCLUDE "data/pokemon/mirror_shot_users.asm"
 
@@ -51,6 +52,56 @@ CheckCurPartyMonIsFlashUser::
 	ld b, d
 	ld hl, FlashUsers
 	jmp CheckSpeciesInList
+
+CheckCurPartyMonIsPhantomForceUser::
+; input: wCurPartyMon = party index
+; output: carry if that Pokemon is in PhantomForceUsers
+	ld a, [wCurPartyMon]
+	ld hl, wPartyMon1IsEgg
+	call GetPartyLocation
+	ld a, [hl]
+	and SPECIESFORM_MASK
+	ld d, a
+	ld bc, MON_SPECIES - MON_FORM
+	add hl, bc
+	ld c, [hl]
+	ld b, d
+	ld hl, PhantomForceUsers
+	jmp CheckSpeciesInList
+
+CheckOpponentIsPhantomForceUser::
+; Carry if the opponent of the current turn is a Phantom Force user (it is
+; the one that vanished). Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	ld hl, wBattleMonSpecies
+	call GetOpponentMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	ld hl, PhantomForceUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserIsPhantomForceUser::
+; Carry if the Pokemon using the current move is a Phantom Force user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, PhantomForceUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
 
 AdjustBattleMoveType:
 ; Some moves have a different type and accuracy depending on the Pokemon using
@@ -124,6 +175,9 @@ MoveStatVariants:
 	db FUTURE_SIGHT
 	dw MeteorShowerUsers
 	db ROCK, 0
+	db DIG
+	dw PhantomForceUsers
+	db GHOST, 0
 	db LEECH_LIFE
 	dw HornLeechUsers
 	db GRASS, 0
@@ -532,6 +586,8 @@ MoveNameVariants:
 	dw RockPolishUsers, .RockPolish
 	db FUTURE_SIGHT
 	dw MeteorShowerUsers, .MeteorShower
+	db DIG
+	dw PhantomForceUsers, .PhantomForce
 	db LEECH_LIFE
 	dw HornLeechUsers, .HornLeech
 	db OCTAZOOKA
@@ -567,6 +623,7 @@ MoveNameVariants:
 .NightShade:  db "Night Shade@"
 .RockPolish:  db "Rock Polish@"
 .MeteorShower: db "MeteorShower@"
+.PhantomForce: db "PhantomForce@"
 .HornLeech:   db "Horn Leech@"
 .MirrorShot:  db "Mirror Shot@"
 .FireFang:    db "Fire Fang@"
@@ -613,6 +670,19 @@ CheckUserIsMeteorShowerUser::
 	pop bc
 	pop de
 	pop hl
+	ret
+
+GetDigFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Dig, 1 Phantom Force.
+	ld a, [wListMovesSpecies]
+	ld c, a
+	ld a, [wListMovesForm]
+	ld b, a
+	ld hl, PhantomForceUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 1
+	ret c
+	xor a
 	ret
 
 GetBarrierFormIndex::

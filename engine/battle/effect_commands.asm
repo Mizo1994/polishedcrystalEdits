@@ -2155,10 +2155,22 @@ BattleCommand_checkhit:
 	ret
 
 .Protect:
-; Return nz if the opponent is protected.
+; Return nz if the opponent is protected. Phantom Force breaks through.
 	ld a, BATTLE_VARS_SUBSTATUS1_OPP
 	call GetBattleVar
 	bit SUBSTATUS_PROTECT, a
+	ret z
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp DIG
+	jr nz, .protected
+	farcall CheckUserIsPhantomForceUser
+	jr nc, .protected
+	xor a
+	ret
+.protected
+	ld a, 1
+	and a
 	ret
 
 .Substitute:
@@ -2256,6 +2268,13 @@ BattleCommand_checkhit:
 	ret
 
 .DigMoves:
+	; nothing reaches a vanished Phantom Force user
+	farcall CheckOpponentIsPhantomForceUser
+	jr nc, .not_phantom
+	ld a, 1
+	and a
+	ret
+.not_phantom
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 
@@ -5812,6 +5831,10 @@ BattleCommand_charge:
 
 	ld hl, .Dig
 	cp DIG
+	ret nz
+	farcall CheckUserIsPhantomForceUser
+	ret nc
+	ld hl, .Phantom
 	ret
 
 .SolarBeam:
@@ -5823,6 +5846,9 @@ BattleCommand_charge:
 .Dig:
 ; 'dug a hole!'
 	text_farend _BattleDugText
+.Phantom:
+; 'vanished instantly!'
+	text_farend _BattleVanishedText
 BattleCommand_traptarget:
 	call HasOpponentFainted
 	ret z
@@ -6351,7 +6377,11 @@ BattleCommand_doubleundergrounddamage:
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
 	call GetBattleVar
 	bit SUBSTATUS_UNDERGROUND, a
-	; fallthrough
+	ret z
+	; a vanished Phantom Force user takes no extra damage
+	farcall CheckOpponentIsPhantomForceUser
+	ret c
+	jr DoubleDamage
 DoubleDamageIfNZ:
 	ret z
 	; fallthrough
@@ -6796,6 +6826,11 @@ CheckBattleAnimSubstitution:
 	cp FUTURE_SIGHT
 	ld de, ANIM_METEOR_SHOWER
 	ld hl, MeteorShowerUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
+	cp DIG
+	ld de, ANIM_PHANTOM_FORCE
+	ld hl, PhantomForceUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
 	cp LEECH_LIFE

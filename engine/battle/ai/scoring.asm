@@ -1754,6 +1754,8 @@ AI_Smart_Earthquake:
 	ld a, [wPlayerSelectedMove]
 	cp DIG
 	ret nz
+	farcall CheckOpponentIsPhantomForceUser
+	ret c
 
 	ld a, [wPlayerSubStatus3]
 	bit SUBSTATUS_UNDERGROUND, a

@@ -295,6 +295,7 @@ endc
 	fardw2 BattleAnim2_RockPolish
 	fardw2 BattleAnim2_WishHeal
 	fardw2 BattleAnim2_CometPunch
+	fardw2 BattleAnim2_PhantomForce
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

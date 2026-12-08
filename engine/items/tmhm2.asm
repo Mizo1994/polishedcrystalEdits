@@ -354,6 +354,17 @@ PrintMoveDescInBattle:
 	jmp BattleTextbox
 
 GetMoveDesc:
+	cp DIG
+	jr nz, .not_dig
+	; Dig's slot doubles as Phantom Force
+	farcall GetDigFormIndex
+	and a
+	ld hl, DigDescription
+	ret z
+	ld hl, PhantomForceDescription
+	ret
+
+.not_dig
 	cp FUTURE_SIGHT
 	jr nz, .not_future_sight
 	; Future Sight's slot doubles as Meteor Shower

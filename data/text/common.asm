@@ -2399,6 +2399,11 @@ _BattleDugText::
 	line "dug a hole!"
 	prompt
 
+SECTION "_BattleVanishedText", ROMX
+_BattleVanishedText::
+	line "vanished instantly!"
+	prompt
+
 SECTION "Text_BreedHuh", ROMX
 Text_BreedHuh::
 	text "Huh?"

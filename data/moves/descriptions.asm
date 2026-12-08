@@ -1274,6 +1274,11 @@ MeteorShowerDescription:
 	next "that hit in 3 turns."
 	done
 
+PhantomForceDescription:
+	text "Vanish, then strike"
+	next "through Protect."
+	done
+
 FutureSightDescription:
 	text "An attack that"
 	next "hits on 3rd turn."
