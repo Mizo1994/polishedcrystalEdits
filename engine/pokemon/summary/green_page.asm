@@ -184,6 +184,9 @@ endr
 	rst PlaceString
 
 	call GetCurMoveFixedCategory
+	push hl
+	farcall GetTempMonMoveCategory
+	pop hl
 	add a
 	push af ; keep doubled category for later
 	add a

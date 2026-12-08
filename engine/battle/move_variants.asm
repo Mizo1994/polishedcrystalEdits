@@ -257,6 +257,45 @@ CheckUserMoveIsPowder::
 	pop hl
 	ret
 
+GetPlayerMoveDisplayCategory::
+; Category icon shown for the move in wPlayerMoveStruct. Seismic Toss is
+; shown as a special move for Night Shade users (damage is unaffected, since
+; both are level-based). Expects the player's turn. Preserves bc and hl.
+	ld a, [wPlayerMoveStruct + MOVE_ANIM]
+	cp SEISMIC_TOSS
+	ld a, [wPlayerMoveStruct + MOVE_CATEGORY]
+	ret nz
+	push bc
+	push hl
+	call CheckUserMoveIsSound.GetUserSpecies
+	ld hl, NightShadeUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, [wPlayerMoveStruct + MOVE_CATEGORY]
+	jr nc, .done
+	ld a, SPECIAL
+.done
+	pop hl
+	pop bc
+	ret
+
+GetTempMonMoveCategory::
+; a = category of [wCurMove] as shown for the Pokemon in wTempMon: special for
+; Night Shade users' Seismic Toss. Preserves everything except a.
+	push bc
+	push de
+	ld b, a
+	ld a, [wCurMove]
+	cp SEISMIC_TOSS
+	jr nz, .keep
+	call GetTempMonMoveVariant
+	jr nc, .keep
+	ld b, SPECIAL
+.keep
+	ld a, b
+	pop de
+	pop bc
+	ret
+
 GetTempMonMoveVariant:
 ; Variant of [wCurMove] for the Pokemon in wTempMon (carry if any; d = type,
 ; e = accuracy or 0). Preserves bc and hl.

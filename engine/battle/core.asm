@@ -5620,9 +5620,9 @@ MoveInfoBox:
 .icons
 	farcall LoadBattleCategoryAndTypePals
 	call SetDefaultBGPAndOBP
+	farcall GetPlayerMoveDisplayCategory
 	ld hl, CategoryIconGFX
 	ld bc, 2 tiles
-	ld a, [wPlayerMoveStruct + MOVE_CATEGORY]
 	rst AddNTimes
 	ld d, h
 	ld e, l

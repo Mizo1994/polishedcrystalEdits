@@ -117,7 +117,7 @@ _LoadStatusIconPalette:
 LoadBattleCategoryAndTypePals:
 	farcall GetPlayerMoveDisplayType
 	ld c, a
-	ld a, [wPlayerMoveStruct + MOVE_CATEGORY]
+	farcall GetPlayerMoveDisplayCategory
 	ld b, a
 	ld de, wBGPals1 palette PAL_BATTLE_BG_TYPE_CAT + 2
 LoadCategoryAndTypePals:
