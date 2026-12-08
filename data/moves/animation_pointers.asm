@@ -150,7 +150,7 @@ BattleAnimations::
 	fardw BattleAnim_WaterPulse
 	fardw BattleAnim_DizzyPunch
 	fardw BattleAnim_PoisonFang
-	fardw BattleAnim_Scratch ; free slot (was Flash)
+	fardw2 BattleAnim2_StrangeSteam
 	fardw BattleAnim_Extrasensory
 	fardw BattleAnim_SignalBeam
 	fardw BattleAnim_DragonDance

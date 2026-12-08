@@ -148,7 +148,7 @@ MoveDescriptions::
 	dw WaterPulseDescription
 	dw DizzyPunchDescription
 	dw PoisonFangDescription
-	dw SmokescreenDescription
+	dw StrangeSteamDescription
 	dw ExtrasensoryDescription
 	dw SplashDescription
 	dw DragonDanceDescription
@@ -656,6 +656,11 @@ DrillRunDescription:
 PoisonFangDescription:
 	text "May badly poison"
 	next "the target."
+	done
+
+StrangeSteamDescription:
+	text "Strange steam that"
+	next "may confuse foes."
 	done
 
 MirrorShotDescription:

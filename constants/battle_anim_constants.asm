@@ -367,6 +367,7 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_SHOCK_WAVE_STRIKE
 	const ANIM_OBJ_WIND_SPARKLE
 	const ANIM_OBJ_ENERGY_ORB_OUT
+	const ANIM_OBJ_STEAM_WAVE
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -1280,6 +1281,8 @@ DEF NUM_BG_EFFECTS EQU 5 ; see wActiveBGEffects
 	const PAL_BTLCUSTOM_ACCURACY         ; 37
 	const PAL_BTLCUSTOM_EVASION          ; 38
 	const PAL_BTLCUSTOM_CHARRED          ; 39
+	const PAL_BTLCUSTOM_WHITE_SMOKE      ; 40
+	const PAL_BTLCUSTOM_PINK_HAZE        ; 41
 DEF NUM_CUSTOM_BATTLE_PALETTES EQU const_value
 
 DEF PAL_BTLCUSTOM_DEFAULT EQU -1

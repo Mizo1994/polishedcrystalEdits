@@ -153,7 +153,7 @@
 	const WATER_PULSE   ; $91
 	const DIZZY_PUNCH   ; $92
 	const POISON_FANG   ; $93
-	const UNUSED_MOVE_12 ; $94 (free slot; Flash is now SMOKESCREEN_FLASH for Flash users)
+	const STRANGE_STEAM ; $94
 	const EXTRASENSORY  ; $95
 	const SIGNAL_BEAM  ; $96
 	const DRAGON_DANCE  ; $97

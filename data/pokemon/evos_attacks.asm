@@ -3720,7 +3720,7 @@ endc
 	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Draco Meteor)
 	learnset 1, SING_HYPNOSIS ; TEMP TEST (Spore)
 	learnset 1, SEISMIC_TOSS ; TEMP TEST (Night Shade variant)
-	learnset 1, POISON_FANG ; TEMP TEST
+	learnset 1, STRANGE_STEAM ; TEMP TEST
 	learnset 8, EMBER
 	learnset 13, QUICK_ATTACK
 	learnset 19, FLAME_CHARGE ; Flame Wheel → Defense Curl
