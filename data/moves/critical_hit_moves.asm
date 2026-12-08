@@ -1,5 +1,6 @@
 CriticalHitMoves:
 	db KARATE_CHOP
+	db DRILL_PECK
 	db DRILL_RUN
 	db NIGHT_SLASH
 	db RAZOR_LEAF

@@ -993,8 +993,8 @@ HydroPumpDescription:
 	done
 
 DrillPeckDescription:
-	text "A strong, spin-"
-	next "ning-peck attack."
+	text "A spinning peck."
+	next "High crit ratio."
 	done
 
 
