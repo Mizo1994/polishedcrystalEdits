@@ -973,26 +973,42 @@ BattleAnim2_CometPunch:
 	anim_ret
 
 BattleAnim2_PhantomForce:
-	anim_1gfx ANIM_GFX_HIT
-	anim_jumpif $0, .hit
-	anim_jumpif $2, .fail
-	; vanish (Feint Attack's sound), then the grey flash 0.3 s later
-	anim_sound 0, 0, SFX_CURSE
-	anim_bgeffect ANIM_BG_HIDE_MON, $0, $1, $0
-	anim_wait 18
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
-	anim_sound 0, 0, SFX_RAGE
+	; ported from Pokemon Inheritance (Fly-style vanish + Shadow Ball strike),
+	; using this game's Shadow Ball graphics and palette
+	anim_jumpif $1, .turn1
+	anim_jumpif $2, .miss
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_SHADOW_BALL
+	anim_2gfx ANIM_GFX_GLOW_SHADOW, ANIM_GFX_SMOKE
+	anim_bgp $1b
+	anim_sound 6, 2, SFX_SLUDGE_BOMB
+	anim_obj ANIM_OBJ_SHADOW_BALL, 64, 92, $2
+	anim_wait 32
+	anim_obj ANIM_OBJ_BALL_POOF, 132, 56, $10
 	anim_wait 24
-	anim_call BattleAnim2_ShowMon_0
+	anim_bgp $e4
+.miss
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
+	anim_wait 32
 	anim_ret
 
-.hit
-	anim_sound 0, 1, SFX_MEGA_PUNCH
-	anim_obj ANIM_OBJ_HIT_YFIX, -15, 0,   7, 0, $0
-	anim_wait 32
-.fail
-	anim_bgeffect ANIM_BG_ENTER_MON, $0, $1, $0
-	anim_wait 32
+.turn1
+	anim_1gfx ANIM_GFX_SPEED
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $1, $0
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, $1, $0
+	anim_call BattleAnim2_WarpAway
+	anim_wait 64
+	anim_ret
+
+BattleAnim2_WarpAway:
+	; copy of BattleAnimSub_WarpAway (anim_call can't cross banks)
+	anim_sound 0, 0, SFX_WARP_TO
+	anim_obj ANIM_OBJ_WARP,   5, 4,  13, 4, $0
+	anim_obj ANIM_OBJ_WARP,   5, 4,  12, 4, $0
+	anim_obj ANIM_OBJ_WARP,   5, 4,  11, 4, $0
+	anim_obj ANIM_OBJ_WARP,   5, 4,  10, 4, $0
+	anim_obj ANIM_OBJ_WARP,   5, 4,   9, 4, $0
+	anim_obj ANIM_OBJ_WARP,   5, 4,   8, 4, $0
+	anim_obj ANIM_OBJ_WARP,   5, 4,   7, 4, $0
 	anim_ret
 
 BattleAnim2_Dive:
