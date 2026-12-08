@@ -204,8 +204,8 @@ CyndaquilPokeBallScript:
 	iftrue_jumptext ElmPokeBallText
 	turnobject ELMSLAB_ELM, DOWN
 	reanchormap
-	pokepic APPLIN
-	cry APPLIN
+	pokepic CYNDAQUIL
+	cry CYNDAQUIL
 	waitbutton
 	closepokepic
 	opentext
@@ -217,13 +217,7 @@ CyndaquilPokeBallScript:
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
-	givepoke MIMIKYU, PLAIN_FORM, 30, ORAN_BERRY ; TEMP TEST
-	givepoke ESPATHRA, PLAIN_FORM, 30, ORAN_BERRY ; TEMP TEST
-	givepoke DRAGAPULT, PLAIN_FORM, 50, ORAN_BERRY ; TEMP TEST
-	givepoke TREVENANT, PLAIN_FORM, 40, ORAN_BERRY ; TEMP TEST
-	givepoke BRELOOM, PLAIN_FORM, 30, ORAN_BERRY ; TEMP TEST
-	givepoke LOPUNNY, PLAIN_FORM, 30, ORAN_BERRY ; TEMP TEST
-	givepoke SWABLU, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
+	givepoke CYNDAQUIL, PLAIN_FORM, 5, ORAN_BERRY
 	writetext LyraChoosesStarterText
 	waitbutton
 	closetext
@@ -231,7 +225,7 @@ CyndaquilPokeBallScript:
 	pause 15
 	disappear ELMSLAB_POKE_BALL3
 	opentext
-	getmonname LARVESTA, STRING_BUFFER_3
+	getmonname CHIKORITA, STRING_BUFFER_3
 	writetext LyraReceivedStarterText
 	playsound SFX_CAUGHT_MON
 	waitsfx
@@ -250,8 +244,8 @@ TotodilePokeBallScript:
 	iftrue_jumptext ElmPokeBallText
 	turnobject ELMSLAB_ELM, DOWN
 	reanchormap
-	pokepic ARCTIBAX
-	cry ARCTIBAX
+	pokepic TOTODILE
+	cry TOTODILE
 	waitbutton
 	closepokepic
 	opentext
@@ -263,13 +257,7 @@ TotodilePokeBallScript:
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
-	givepoke ALTARIA, PLAIN_FORM, 30, ORAN_BERRY ; TEMP TEST
-	givepoke GALVANTULA, PLAIN_FORM, 30, ORAN_BERRY ; TEMP TEST
-	givepoke CINCCINO, PLAIN_FORM, 30, ORAN_BERRY ; TEMP TEST
-	givepoke SCRAFTY, PLAIN_FORM, 30, ORAN_BERRY ; TEMP TEST
-	givepoke NOIVERN, PLAIN_FORM, 40, ORAN_BERRY ; TEMP TEST
-	givepoke DRAKLOAK, PLAIN_FORM, 40, ORAN_BERRY ; TEMP TEST
-	givepoke FLITTLE, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
+	givepoke TOTODILE, PLAIN_FORM, 5, ORAN_BERRY
 	writetext LyraChoosesStarterText
 	waitbutton
 	closetext
@@ -277,7 +265,7 @@ TotodilePokeBallScript:
 	pause 15
 	disappear ELMSLAB_POKE_BALL1
 	opentext
-	getmonname APPLIN, STRING_BUFFER_3
+	getmonname CYNDAQUIL, STRING_BUFFER_3
 	writetext LyraReceivedStarterText
 	playsound SFX_CAUGHT_MON
 	waitsfx
@@ -294,8 +282,8 @@ ChikoritaPokeBallScript:
 	iftrue_jumptext ElmPokeBallText
 	turnobject ELMSLAB_ELM, DOWN
 	reanchormap
-	pokepic LARVESTA
-	cry LARVESTA
+	pokepic CHIKORITA
+	cry CHIKORITA
 	waitbutton
 	closepokepic
 	opentext
@@ -307,14 +295,7 @@ ChikoritaPokeBallScript:
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
-	givepoke PHANTUMP, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
-	givepoke SHROOMISH, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
-	givepoke BUNEARY, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
-	givepoke SCRAGGY, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
-	givepoke JOLTIK, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
-	givepoke MINCCINO, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
-	givepoke NOIBAT, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
-	givepoke DREEPY, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
+	givepoke CHIKORITA, PLAIN_FORM, 5, ORAN_BERRY
 	writetext LyraChoosesStarterText
 	waitbutton
 	closetext
@@ -322,7 +303,7 @@ ChikoritaPokeBallScript:
 	pause 15
 	disappear ELMSLAB_POKE_BALL2
 	opentext
-	getmonname ARCTIBAX, STRING_BUFFER_3
+	getmonname TOTODILE, STRING_BUFFER_3
 	writetext LyraReceivedStarterText
 	playsound SFX_CAUGHT_MON
 	waitsfx

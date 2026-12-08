@@ -10,6 +10,5 @@ PhantomForceUsers:
 	dp DREEPY
 	dp DRAKLOAK
 	dp DRAGAPULT
-	dp LARVESTA ; TEMP TEST
-	dp ARCTIBAX ; TEMP TEST (no Phantom Force in its learnset)
+	dp CYNDAQUIL ; TEMP TEST (animation check)
 	dw 0

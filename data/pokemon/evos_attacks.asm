@@ -3724,6 +3724,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 5, SMOKESCREEN_FLASH
+	learnset 5, DIG ; TEMP TEST (Phantom Force animation)
 	learnset 8, EMBER
 	learnset 13, QUICK_ATTACK
 	learnset 19, FLAME_CHARGE ; Flame Wheel → Defense Curl
@@ -3804,6 +3805,7 @@ endc
 	evo_data EVOLVE_LEVEL, 18, CROCONAW
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
+	learnset 5, DIG ; TEMP TEST (Dive animation)
 	learnset 6, WATER_GUN
 	learnset 8, BITE
 	learnset 13, RAGE
@@ -6670,7 +6672,6 @@ endc
 
 	evos_attacks Larvesta
 	evo_data EVOLVE_LEVEL, 49, VOLCARONA
-	learnset 1, DIG ; TEMP TEST (Phantom Force)
 	learnset 1, EMBER
 	learnset 1, SCARY_FACE_STRING_SHOT
 	learnset 8, ABSORB
@@ -6761,7 +6762,6 @@ endc
 	learnset 1, ABSORB
 	learnset 1, DEFENSE_CURL
 	learnset 5, GROWTH
-	learnset 5, DIG ; TEMP TEST (real Dig)
 	learnset 10, ACID
 	learnset 16, PROTECT
 	learnset 20, DRAGONBREATH
@@ -7428,7 +7428,7 @@ endc
 	learnset 52, TOXIC
 
 	evos_attacks Snover
-	evo_data EVOLVE_LEVEL, 6, ABOMASNOW
+	evo_data EVOLVE_LEVEL, 28, ABOMASNOW
 	learnset 1, LEER
 	learnset 1, HAIL
 	learnset 1, ICY_WIND
@@ -7450,7 +7450,7 @@ endc
 	learnset 50, BLIZZARD
 
 	evos_attacks Snorunt
-	evo_data EVOLVE_LEVEL, 6, GLALIE
+	evo_data EVOLVE_LEVEL, 32, GLALIE
 	evo_data EVOLVE_ITEM, ICE_STONE, FROSLASS
 	learnset 1, SHADOW_SNEAK
 	learnset 1, ICE_SHARD
@@ -7489,7 +7489,7 @@ endc
 	learnset 56, BLIZZARD
 
 	evos_attacks Duskull
-	evo_data EVOLVE_LEVEL, 6, DUSCLOPS
+	evo_data EVOLVE_LEVEL, 27, DUSCLOPS
 	learnset 1, SHADOW_SNEAK
 	learnset 1, LEER
 	learnset 1, DISABLE
@@ -7932,7 +7932,6 @@ endc
 	learnset 1, SWAGGER
 	learnset 1, PURSUIT
 	learnset 1, SCARY_FACE_STRING_SHOT
-	learnset 30, DIG ; TEMP TEST (Dive)
 	learnset 43, CRUNCH
 	learnset 49, DOUBLE_EDGE
 

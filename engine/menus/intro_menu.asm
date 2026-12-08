@@ -217,10 +217,6 @@ rept ((NUM_TMS + NUM_HMS) + 7) / 8 - 1
 endr
 	ld [hl], a
 
-	; TEMP TEST: start with TM28 Dig
-	ld hl, wTMsHMs + TM_DIG / 8
-	set TM_DIG % 8, [hl]
-
 	ld [wRoamMon1Species], a
 	ld [wRoamMon2Species], a
 	ld [wRoamMon3Species], a

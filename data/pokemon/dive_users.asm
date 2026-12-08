@@ -4,5 +4,5 @@
 ; double damage to them.
 
 DiveUsers:
-	dp SCRAFTY ; TEMP TEST
+	dp TOTODILE ; TEMP TEST (animation check)
 	dw 0

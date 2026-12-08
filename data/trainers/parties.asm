@@ -1519,32 +1519,20 @@ end_trainer
 SECTION "Rival0Group", ROMX
 Rival0Group:
 
-	def_trainer_class RIVAL0 ; TEMP TEST: AI test party (Dig / Phantom Force / Earthquake)
+	def_trainer_class RIVAL0
 	def_trainer 1, "boy"
-	tr_mon 5, GEODUDE
-		tr_moves DIG, MAGNITUDE, EARTHQUAKE, PROTECT
-	tr_mon 5, LARVESTA
-		tr_moves DIG, EMBER, PROTECT, ABSORB
-	tr_mon 5, ARCTIBAX
-		tr_moves DIG, EARTHQUAKE, PROTECT, ROCK_THROW
+	tr_mon 4, RATTATA
+	tr_mon 5, CHIKORITA @ ORAN_BERRY
 	end_trainer
 
 	def_trainer 2, "boy"
-	tr_mon 5, GEODUDE
-		tr_moves DIG, MAGNITUDE, EARTHQUAKE, PROTECT
-	tr_mon 5, LARVESTA
-		tr_moves DIG, EMBER, PROTECT, ABSORB
-	tr_mon 5, ARCTIBAX
-		tr_moves DIG, EARTHQUAKE, PROTECT, ROCK_THROW
+	tr_mon 4, RATTATA
+	tr_mon 5, CYNDAQUIL @ ORAN_BERRY
 	end_trainer
 
 	def_trainer 3, "boy"
-	tr_mon 5, GEODUDE
-		tr_moves DIG, MAGNITUDE, EARTHQUAKE, PROTECT
-	tr_mon 5, LARVESTA
-		tr_moves DIG, EMBER, PROTECT, ABSORB
-	tr_mon 5, ARCTIBAX
-		tr_moves DIG, EARTHQUAKE, PROTECT, ROCK_THROW
+	tr_mon 4, RATTATA
+	tr_mon 5, TOTODILE @ ORAN_BERRY
 	end_trainer
 
 
