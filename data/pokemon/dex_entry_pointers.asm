@@ -371,6 +371,28 @@ PokedexDataPointerTable:
 	dba AvaluggPokedexEntry
 	dba BasculinPokedexEntry
 	dba BasculegionPokedexEntry
+	dba SwabluPokedexEntry
+	dba AltariaPokedexEntry
+	dba ShroomishPokedexEntry
+	dba BreloomPokedexEntry
+	dba BunearyPokedexEntry
+	dba LopunnyPokedexEntry
+	dba MimikyuPokedexEntry
+	dba PhantumpPokedexEntry
+	dba TrevenantPokedexEntry
+	dba ScraggyPokedexEntry
+	dba ScraftyPokedexEntry
+	dba JoltikPokedexEntry
+	dba GalvantulaPokedexEntry
+	dba MinccinoPokedexEntry
+	dba CinccinoPokedexEntry
+	dba NoibatPokedexEntry
+	dba NoivernPokedexEntry
+	dba FlittlePokedexEntry
+	dba EspathraPokedexEntry
+	dba DreepyPokedexEntry
+	dba DrakloakPokedexEntry
+	dba DragapultPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

@@ -180,4 +180,6 @@ AbilityFlags:
 	abilflag MERCILESS
 	abilflag ICE_SCALES, IGNORABLE
 	abilflag STRONG_JAW
+	abilflag DISGUISE
+	abilflag OPPORTUNIST
 	assert_table_length NUM_ABILITIES

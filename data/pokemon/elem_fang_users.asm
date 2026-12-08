@@ -1,6 +1,8 @@
 ElemFangUsers:
 ; "Thunder/Fire/Ice Snap" = Thunder/Fire/Ice Punch + Thunder/Fire/Ice Fang
 	dp SHINX
+	dp JOLTIK
+	dp GALVANTULA
 	dp LUXIO
 	dp LUXRAY
 	dp EKANS

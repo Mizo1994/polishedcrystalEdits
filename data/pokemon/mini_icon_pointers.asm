@@ -374,6 +374,28 @@ MiniIconPointers:
 	mini_icon Avalugg
 	mini_icon Basculin
 	mini_icon Basculegion
+	mini_icon Swablu
+	mini_icon Altaria
+	mini_icon Shroomish
+	mini_icon Breloom
+	mini_icon Buneary
+	mini_icon Lopunny
+	mini_icon Mimikyu
+	mini_icon Phantump
+	mini_icon Trevenant
+	mini_icon Scraggy
+	mini_icon Scrafty
+	mini_icon Joltik
+	mini_icon Galvantula
+	mini_icon Minccino
+	mini_icon Cinccino
+	mini_icon Noibat
+	mini_icon Noivern
+	mini_icon Flittle
+	mini_icon Espathra
+	mini_icon Dreepy
+	mini_icon Drakloak
+	mini_icon Dragapult
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB
@@ -421,6 +443,8 @@ MiniIconPointers:
 rept NUM_MAGIKARP - 1
 	mini_icon Magikarp
 endr
+
+	mini_icon Mimikyu ; Busted
 
 	assert_table_length NUM_SPECIES + NUM_COSMETIC_FORMS
 

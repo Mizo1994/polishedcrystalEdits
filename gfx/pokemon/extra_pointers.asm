@@ -370,6 +370,28 @@ AnimationExtraPointers:
 	dw AvaluggAnimationExtra
 	dw BasculinAnimationExtra
 	dw BasculegionAnimationExtra
+	dw SwabluAnimationExtra
+	dw AltariaAnimationExtra
+	dw ShroomishAnimationExtra
+	dw BreloomAnimationExtra
+	dw BunearyAnimationExtra
+	dw LopunnyAnimationExtra
+	dw MimikyuAnimationExtra
+	dw PhantumpAnimationExtra
+	dw TrevenantAnimationExtra
+	dw ScraggyAnimationExtra
+	dw ScraftyAnimationExtra
+	dw JoltikAnimationExtra
+	dw GalvantulaAnimationExtra
+	dw MinccinoAnimationExtra
+	dw CinccinoAnimationExtra
+	dw NoibatAnimationExtra
+	dw NoivernAnimationExtra
+	dw FlittleAnimationExtra
+	dw EspathraAnimationExtra
+	dw DreepyAnimationExtra
+	dw DrakloakAnimationExtra
+	dw DragapultAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra
@@ -433,6 +455,7 @@ AnimationExtraPointers:
 	dw MagikarpMask2AnimationExtra
 	dw MagikarpSaucyAnimationExtra
 	dw MagikarpRaindropAnimationExtra
+	dw MimikyuBustedAnimationExtra
 
 	assert_table_length NUM_SPECIES + NUM_COSMETIC_FORMS
 

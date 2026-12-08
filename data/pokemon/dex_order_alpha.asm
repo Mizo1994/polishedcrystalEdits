@@ -8,6 +8,7 @@ AlphabeticalPokedexOrder:
 	dp AERODACTYL
 	dp AIPOM
 	dp ALAKAZAM
+	dp ALTARIA
 	dp AMBIPOM
 	dp AMPHAROS
 	dp ANNIHILAPE
@@ -34,8 +35,10 @@ AlphabeticalPokedexOrder:
 	dp BLISSEY
 	dp BONSLY
 	dp BRAVIARY
+	dp BRELOOM
 	dp BRIONNE
 	dp BULBASAUR
+	dp BUNEARY
 	dp BUTTERFREE
 	dp CATERPIE
 	dp CELEBI
@@ -46,6 +49,7 @@ AlphabeticalPokedexOrder:
 	dp CHARMELEON
 	dp CHIKORITA
 	dp CHINCHOU
+	dp CINCCINO
 	dp CLEFABLE
 	dp CLEFAIRY
 	dp CLEFFA
@@ -69,9 +73,12 @@ AlphabeticalPokedexOrder:
 	dp DODRIO
 	dp DODUO
 	dp DONPHAN
+	dp DRAGAPULT
 	dp DRAGONAIR
 	dp DRAGONITE
+	dp DRAKLOAK
 	dp DRATINI
+	dp DREEPY
 	dp DROWZEE
 	dp DUDUNSPARCE
 	dp DUGTRIO
@@ -86,6 +93,7 @@ AlphabeticalPokedexOrder:
 	dp ELECTRODE
 	dp ELEKID
 	dp ENTEI
+	dp ESPATHRA
 	dp ESPEON
 	dp EXEGGCUTE
 	dp EXEGGUTOR
@@ -98,12 +106,14 @@ AlphabeticalPokedexOrder:
 	dp FLAAFFY
 	dp FLAPPLE
 	dp FLAREON
+	dp FLITTLE
 	dp FORRETRESS
 	dp FROSLASS
 	dp FROSMOTH
 	dp FURRET
 	dp GABITE
 	dp GALLADE
+	dp GALVANTULA
 	dp GARCHOMP
 	dp GARDEVOIR
 	dp GASTLY
@@ -150,6 +160,7 @@ AlphabeticalPokedexOrder:
 	dp IVYSAUR
 	dp JIGGLYPUFF
 	dp JOLTEON
+	dp JOLTIK
 	dp JUMPLUFF
 	dp JYNX
 	dp KABUTO
@@ -173,6 +184,7 @@ AlphabeticalPokedexOrder:
 	dp LICKILICKY
 	dp LICKITUNG
 	dp LITTEN
+	dp LOPUNNY
 	dp LUCARIO
 	dp LUGIA
 	dp LUXIO
@@ -206,6 +218,8 @@ AlphabeticalPokedexOrder:
 	dp MILOTIC
 	dp MILTANK
 	dp MIME_JR_
+	dp MIMIKYU
+	dp MINCCINO
 	dp MISDREAVUS
 	dp MISMAGIUS
 	dp MOLTRES
@@ -223,6 +237,8 @@ AlphabeticalPokedexOrder:
 	dp NIDORINO
 	dp NINETALES
 	dp NOCTOWL
+	dp NOIBAT
+	dp NOIVERN
 	dp OCTILLERY
 	dp ODDISH
 	dp OMANYTE
@@ -235,6 +251,7 @@ AlphabeticalPokedexOrder:
 	dp PERRSERKER
 	dp PERSIAN
 	dp PHANPY
+	dp PHANTUMP
 	dp PICHU
 	dp PIDGEOT
 	dp PIDGEOTTO
@@ -279,6 +296,8 @@ AlphabeticalPokedexOrder:
 	dp SANDSHREW
 	dp SANDSLASH
 	dp SCIZOR
+	dp SCRAFTY
+	dp SCRAGGY
 	dp SCYTHER
 	dp SEADRA
 	dp SEAKING
@@ -286,6 +305,7 @@ AlphabeticalPokedexOrder:
 	dp SENTRET
 	dp SHELLDER
 	dp SHINX
+	dp SHROOMISH
 	dp SHUCKLE
 	dp SIRFETCH_D
 	dp SKARMORY
@@ -319,6 +339,7 @@ AlphabeticalPokedexOrder:
 	dp SUICUNE
 	dp SUNFLORA
 	dp SUNKERN
+	dp SWABLU
 	dp SWINUB
 	dp SYLVEON
 	dp TANGELA
@@ -335,6 +356,7 @@ AlphabeticalPokedexOrder:
 	dp TOTODILE
 	dp TOXAPEX
 	dp TOXICROAK
+	dp TREVENANT
 	dp TYPHLOSION
 	dp TYRANITAR
 	dp TYROGUE

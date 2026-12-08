@@ -371,6 +371,28 @@ FootprintPointers::
 	fardw AvaluggFootprint
 	fardw BasculinFootprint
 	fardw BasculegionFootprint
+	fardw SwabluFootprint
+	fardw AltariaFootprint
+	fardw ShroomishFootprint
+	fardw BreloomFootprint
+	fardw BunearyFootprint
+	fardw LopunnyFootprint
+	fardw MimikyuFootprint
+	fardw PhantumpFootprint
+	fardw TrevenantFootprint
+	fardw ScraggyFootprint
+	fardw ScraftyFootprint
+	fardw JoltikFootprint
+	fardw GalvantulaFootprint
+	fardw MinccinoFootprint
+	fardw CinccinoFootprint
+	fardw NoibatFootprint
+	fardw NoivernFootprint
+	fardw FlittleFootprint
+	fardw EspathraFootprint
+	fardw DreepyFootprint
+	fardw DrakloakFootprint
+	fardw DragapultFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

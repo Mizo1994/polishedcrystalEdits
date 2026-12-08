@@ -234,7 +234,24 @@ DoPrintStatChange:
 	ret
 
 .printmsg
-	jmp StdBattleTextbox
+	push af
+	push bc
+	call StdBattleTextbox
+	pop bc
+	pop af
+	and a
+	ret nz ; the stat change failed
+	ld a, [wInAbility]
+	and a
+	ret nz ; no chain reactions while an ability is active
+	ld a, [wAlreadyExecuted]
+	push af
+	farcall RunOpportunistAbility
+	pop af
+	ld [wAlreadyExecuted], a
+	xor a
+	ld [wFailedMessage], a
+	ret
 
 GetStatRaiseMessage:
 	ld a, [wChangedStat]

@@ -3675,6 +3675,247 @@ BasculegionPokedexEntry::
 	next "finishing the"
 	next "journey upstream.@"
 
+SECTION "SwabluPokedexEntry", ROMX
+SwabluPokedexEntry::
+	; SwabluPokedexEntry: ; 0x1d124b
+	db "Cotton Bird@"
+	text "Its wings are like"
+	next "cotton tufts."
+	next "If it perches on"
+	page "someone's head, it"
+	next "looks like a"
+	next "cotton hat.@"
+
+SECTION "AltariaPokedexEntry", ROMX
+AltariaPokedexEntry::
+	; AltariaPokedexEntry: ; 0x1d12c0
+	db "Humming@"
+	text "It looks like a"
+	next "fluffy cloud when"
+	next "it is in flight."
+	page "It hums with a"
+	next "high soprano"
+	next "voice.@"
+
+SECTION "ShroomishPokedexEntry", ROMX
+ShroomishPokedexEntry::
+	; ShroomishPokedexEntry: ; 0x1b88bf
+	db "Mushroom@"
+	text "It prefers damp"
+	next "places. By day it"
+	next "remains still in"
+	page "the forest shade."
+	next "It releases spores"
+	next "from its head.@"
+
+SECTION "BreloomPokedexEntry", ROMX
+BreloomPokedexEntry::
+	; BreloomPokedexEntry: ; 0x1b8934
+	db "Mushroom@"
+	text "The seeds on its"
+	next "tail are made of"
+	next "toxic spores."
+	page "It knocks out foes"
+	next "with quick, almost"
+	next "invisible punches.@"
+
+SECTION "BunearyPokedexEntry", ROMX
+BunearyPokedexEntry::
+	; BunearyPokedexEntry: ; 0x1b913f
+	db "Rabbit@"
+	text "When it senses"
+	next "danger, it perks"
+	next "up its ears."
+	page "On cold nights, it"
+	next "sleeps with them"
+	next "tucked in its fur.@"
+
+SECTION "LopunnyPokedexEntry", ROMX
+LopunnyPokedexEntry::
+	; LopunnyPokedexEntry: ; 0x1b91a4
+	db "Rabbit@"
+	text "The ears appear to"
+	next "be delicate. If"
+	next "they are touched"
+	page "roughly, it kicks"
+	next "with its graceful"
+	next "legs.@"
+
+SECTION "MimikyuPokedexEntry", ROMX
+MimikyuPokedexEntry::
+	; MimikyuPokedexEntry: ; 0x181695
+	db "Disguise@"
+	text "Its appearance is"
+	next "actually unknown."
+	next "A scholar who saw"
+	page "under its rag was"
+	next "overwhelmed and"
+	next "died from shock.@"
+
+SECTION "PhantumpPokedexEntry", ROMX
+PhantumpPokedexEntry::
+	; PhantumpPokedexEntry: ; 0x181695
+	db "Stump@"
+	text "Legend says that"
+	next "they are stumps"
+	next "possessed by the"
+	page "souls of children"
+	next "who died lost in"
+	next "the forest.@"
+
+SECTION "TrevenantPokedexEntry", ROMX
+TrevenantPokedexEntry::
+	; TrevenantPokedexEntry: ; 0x181695
+	db "Elder Tree@"
+	text "It can control"
+	next "trees at will. It"
+	next "will trap people"
+	page "who harm the"
+	next "forest so they can"
+	next "can never leave.@"
+
+SECTION "ScraggyPokedexEntry", ROMX
+ScraggyPokedexEntry::
+	; ScraggyPokedexEntry: ; 0x181695
+	db "Shedding@"
+	text "Its skin is very"
+	next "rubbery, so it can"
+	next "reduce damage by"
+	page "pulling up its"
+	next "skin to its neck"
+	next "defensively.@"
+
+SECTION "ScraftyPokedexEntry", ROMX
+ScraftyPokedexEntry::
+	; ScraftyPokedexEntry: ; 0x181695
+	db "Hoodlum@"
+	text "Groups of them"
+	next "beat up anything"
+	next "that enter their"
+	page "territory."
+	next "Bigger crests are"
+	next "more respected.@"
+
+SECTION "JoltikPokedexEntry", ROMX
+JoltikPokedexEntry::
+	; JoltikPokedexEntry: ; 0x1cd012
+	db "Attaching@"
+	text "Since it can't"
+	next "generate its own"
+	next "electricity, it"
+	page "sticks onto larger"
+	next "#MON to absorb"
+	next "static electricity@"
+
+SECTION "GalvantulaPokedexEntry", ROMX
+GalvantulaPokedexEntry::
+	; GalvantulaPokedexEntry: ; 0x1cd083
+	db "Elespider@"
+	text "It creates"
+	next "barriers from"
+	next "electrified silk."
+	page "These work as a"
+	next "weapon as well as"
+	next "as a defense.@"
+
+SECTION "MinccinoPokedexEntry", ROMX
+MinccinoPokedexEntry::
+	; MinccinoPokedexEntry: ; 0x181695
+	db "Chinchilla@"
+	text "MINCCINO often"
+	next "greet one another"
+	next "by grooming each"
+	page "other thoroughly"
+	next "with their tails.@"
+	next "@"
+
+SECTION "CinccinoPokedexEntry", ROMX
+CinccinoPokedexEntry::
+	; CinccinoPokedexEntry: ; 0x181695
+	db "Scarf@"
+	text "Their white fur"
+	next "feels amazing to"
+	next "touch. It repels"
+	page "dust and prevents"
+	next "static electricity"
+	next "from building up.@"
+
+SECTION "NoibatPokedexEntry", ROMX
+NoibatPokedexEntry::
+	; NoibatPokedexEntry: ; 0x181695
+	db "Soundwave@"
+	text "They live in pitch"
+	next "black caves. Their"
+	next "enormous ears can"
+	page "emit ultrasonic"
+	next "waves of 200kHz.@"
+
+SECTION "NoivernPokedexEntry", ROMX
+NoivernPokedexEntry::
+	; NoivernPokedexEntry: ; 0x181695
+	db "Soundwave@"
+	text "They fly around on"
+	next "moonless nights"
+	next "and attack prey."
+	page "Nothing can beat"
+	next "them in a battle"
+	next "in the dark.@"
+
+SECTION "FlittlePokedexEntry", ROMX
+FlittlePokedexEntry::
+	; FlittlePokedexEntry: ; 0x1d04b0
+	db "Frill@"
+	text "UNFINISHED@"
+	next ""
+	next ""
+	page "UNFINISHED"
+	next ""
+	next "@"
+
+SECTION "EspathraPokedexEntry", ROMX
+EspathraPokedexEntry::
+	; EspathraPokedexEntry: ; 0x1d04b0
+	db "Ostrich@"
+	text "UNFINISHED@"
+	next ""
+	next ""
+	page "UNFINISHED"
+	next ""
+	next "@"
+
+SECTION "DreepyPokedexEntry", ROMX
+DreepyPokedexEntry::
+	; BulbasaurPokedexEntry: ; 0x181695
+	db "???@"
+	text "UNFINISHED@"
+	next ""
+	next ""
+	page "UNFINISHED"
+	next ""
+	next "@"
+
+SECTION "DrakloakPokedexEntry", ROMX
+DrakloakPokedexEntry::
+	; BulbasaurPokedexEntry: ; 0x181695
+	db "???@"
+	text "UNFINISHED@"
+	next ""
+	next ""
+	page "UNFINISHED"
+	next ""
+	next "@"
+
+SECTION "DragapultPokedexEntry", ROMX
+DragapultPokedexEntry::
+	; BulbasaurPokedexEntry: ; 0x181695
+	db "???@"
+	text "UNFINISHED@"
+	next ""
+	next ""
+	page "UNFINISHED"
+	next ""
+	next "@"
+
 SECTION "GyaradosRedPokedexEntry", ROMX
 GyaradosRedPokedexEntry::
 	db "Atrocious@"

@@ -377,4 +377,26 @@ PokemonCries::
 	mon_cry CRY_WOOPER,     $e82,   $320 ; Avalugg
 	mon_cry CRY_REMORAID,     $122,   $110 ; Basculin
 	mon_cry CRY_RAICHU,     $080,   $0c0 ; Basculegion
+	mon_cry CRY_FARFETCH_D,     $100,   $0a0 ; Swablu
+	mon_cry CRY_BULBASAUR,     $040,   $120 ; Altaria
+	mon_cry CRY_PARAS,     $0c0,   $0a0 ; Shroomish
+	mon_cry CRY_PARAS,    -$040,   $140 ; Breloom
+	mon_cry CRY_MARILL,     $060,   $0a0 ; Buneary
+	mon_cry CRY_MARILL,    -$020,   $120 ; Lopunny
+	mon_cry CRY_BULBASAUR,    -$040,   $0e0 ; Mimikyu
+	mon_cry CRY_METAPOD,    -$080,   $100 ; Phantump
+	mon_cry CRY_MUK,    -$0a0,   $1a0 ; Trevenant
+	mon_cry CRY_GROWLITHE,     $0a0,   $0c0 ; Scraggy
+	mon_cry CRY_GROWLITHE,    -$020,   $120 ; Scrafty
+	mon_cry CRY_SPINARAK,     $140,   $080 ; Joltik
+	mon_cry CRY_SPINARAK,     $020,   $0e0 ; Galvantula
+	mon_cry CRY_SENTRET,     $100,   $0a0 ; Minccino
+	mon_cry CRY_SENTRET,     $0a0,   $100 ; Cinccino
+	mon_cry CRY_SQUIRTLE,     $0e0,   $0a0 ; Noibat
+	mon_cry CRY_SQUIRTLE,    -$040,   $120 ; Noivern
+	mon_cry CRY_NATU,     $0c0,   $0a0 ; Flittle
+	mon_cry CRY_NATU,     $000,   $140 ; Espathra
+	mon_cry CRY_BULBASAUR,     $120,   $0c0 ; Dreepy
+	mon_cry CRY_BULBASAUR,     $0a0,   $120 ; Drakloak
+	mon_cry CRY_BULBASAUR,    -$100,   $200 ; Dragapult
 	assert_table_length NUM_SPECIES

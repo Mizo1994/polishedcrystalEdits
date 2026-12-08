@@ -1,0 +1,18 @@
+	bst 490,  75,  70,  90,  70, 105,  80
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db DRAGON, FLYING ; type
+	db 45 ; catch rate
+	db 188 ; base exp
+	db DRAGON_FANG, DRAGON_FANG ; held items
+	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
+
+	abilities_for ALTARIA, NATURAL_CURE, NATURAL_CURE, CLOUD_NINE
+	db GROWTH_FAST ; growth rate
+	dn EGG_FLYING, EGG_DRAGON ; egg groups
+
+	ev_yield 2 SDf
+
+	; tm/hm learnset
+	tmhm DRAGON_PULSE, FLAMETHROWER, ICE_BEAM, DOUBLE_TEAM, ENDURE, REST, ATTRACT, RETURN, TOXIC, ROCK_SMASH, RAIN_DANCE, ROOST, FLY, CHARM, CURSE, SUNNY_DAY, STEEL_WING, BULLDOZE, SAFEGUARD, SUBSTITUTE, PROTECT, HYPER_BEAM, GIGA_IMPACT, SOLAR_BEAM, FIRE_BLAST, ZAP_CANNON, DAZZLINGLEAM, EARTHQUAKE, DRAGON_CLAW
+	; end

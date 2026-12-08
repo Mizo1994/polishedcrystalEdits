@@ -167,4 +167,6 @@
 	const MERCILESS
 	const ICE_SCALES
 	const STRONG_JAW
+	const DISGUISE
+	const OPPORTUNIST
 DEF NUM_ABILITIES EQU const_value

@@ -1052,6 +1052,16 @@ CannotUseTextAbility:
 	call StdBattleTextbox
 	jmp EndAbility
 
+RunOpportunistAbility:
+; Called when the current turn's mon had a stat raised. The opponent copies it.
+	call StackCallOpponentTurn
+	call GetTrueUserAbility
+	cp OPPORTUNIST
+	ret nz
+	ld a, [wChangedStat]
+	ld b, a
+	jmp StatUpAbility
+
 RunStatIncreaseAbilities:
 	call StackCallOpponentTurn
 RunEnemyStatIncreaseAbilities:

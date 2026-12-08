@@ -2655,6 +2655,61 @@ BattleCommand_failuretext:
 	call AppearUserRaiseSub
 	jmp EndMoveEffect
 
+CheckDisguiseBreak:
+; If the opponent is an intact Mimikyu with Disguise, the hit only busts the
+; disguise and deals 1/8 max HP. Returns c if the hit was absorbed this way.
+	call GetOpponentIgnorableAbility
+	cp DISGUISE
+	jr nz, .no
+	ld hl, wBattleMonSpecies
+	call GetOpponentMonAttr
+	ld a, [hl]
+	cp LOW(MIMIKYU)
+	jr nz, .no
+	ld hl, wBattleMonForm
+	call GetOpponentMonAttr
+	ld a, [hl]
+	and SPECIESFORM_MASK
+	cp (HIGH(MIMIKYU) << MON_EXTSPECIES_F) | PLAIN_FORM
+	jr nz, .no
+	ld a, [hl]
+	and ~FORM_MASK
+	or MIMIKYU_BUSTED_FORM
+	ld [hl], a
+	farcall BeginAndShowOpponentAbility
+	ld hl, wBattleMonMaxHP
+	call GetOpponentMonAttr
+	ld a, [hli]
+	ld b, a
+	ld c, [hl]
+rept 3
+	srl b
+	rr c
+endr
+	ld a, b
+	or c
+	jr nz, .got_damage
+	inc c
+.got_damage
+	ld hl, wCurDamage
+	ld a, b
+	ld [hli], a
+	ld [hl], c
+	call TakeDamage
+	call BattleCommand_applydamage.damage_taken
+	call SwitchTurn
+	call BattleCommand_lowersubnoanim
+	call SwitchTurn
+	ld hl, DisguiseBustedText
+	call StdBattleTextbox
+	farcall EndAbility
+	scf
+	ret
+
+.no
+	and a
+	ret
+
 BattleCommand_applydamage:
 ; b is set to an endure flag as follows:
 ; 0 - Nothing
@@ -2665,7 +2720,13 @@ BattleCommand_applydamage:
 ; 5 - High Affection
 	call ResetSubHit
 	call CheckSubstituteOpp
-	call nz, SetSubHit
+	jr nz, .has_sub
+	call CheckDisguiseBreak
+	ret c
+	jr .sub_checked
+.has_sub
+	call SetSubHit
+.sub_checked
 
 	ld a, BATTLE_VARS_SUBSTATUS1_OPP
 	call GetBattleVar

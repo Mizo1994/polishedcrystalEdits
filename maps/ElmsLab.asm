@@ -217,7 +217,13 @@ CyndaquilPokeBallScript:
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
-	givepoke APPLIN, PLAIN_FORM, 5, ORAN_BERRY
+	givepoke MIMIKYU, PLAIN_FORM, 30, ORAN_BERRY ; TEMP TEST
+	givepoke ESPATHRA, PLAIN_FORM, 30, ORAN_BERRY ; TEMP TEST
+	givepoke DRAGAPULT, PLAIN_FORM, 50, ORAN_BERRY ; TEMP TEST
+	givepoke TREVENANT, PLAIN_FORM, 40, ORAN_BERRY ; TEMP TEST
+	givepoke BRELOOM, PLAIN_FORM, 30, ORAN_BERRY ; TEMP TEST
+	givepoke LOPUNNY, PLAIN_FORM, 30, ORAN_BERRY ; TEMP TEST
+	givepoke SWABLU, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
 	writetext LyraChoosesStarterText
 	waitbutton
 	closetext
@@ -257,7 +263,13 @@ TotodilePokeBallScript:
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
-	givepoke ARCTIBAX, PLAIN_FORM, 5, ORAN_BERRY
+	givepoke ALTARIA, PLAIN_FORM, 30, ORAN_BERRY ; TEMP TEST
+	givepoke GALVANTULA, PLAIN_FORM, 30, ORAN_BERRY ; TEMP TEST
+	givepoke CINCCINO, PLAIN_FORM, 30, ORAN_BERRY ; TEMP TEST
+	givepoke SCRAFTY, PLAIN_FORM, 30, ORAN_BERRY ; TEMP TEST
+	givepoke NOIVERN, PLAIN_FORM, 40, ORAN_BERRY ; TEMP TEST
+	givepoke DRAKLOAK, PLAIN_FORM, 40, ORAN_BERRY ; TEMP TEST
+	givepoke FLITTLE, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
 	writetext LyraChoosesStarterText
 	waitbutton
 	closetext
@@ -295,7 +307,14 @@ ChikoritaPokeBallScript:
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
-	givepoke LARVESTA, PLAIN_FORM, 5, ORAN_BERRY
+	givepoke PHANTUMP, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
+	givepoke SHROOMISH, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
+	givepoke BUNEARY, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
+	givepoke SCRAGGY, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
+	givepoke JOLTIK, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
+	givepoke MINCCINO, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
+	givepoke NOIBAT, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
+	givepoke DREEPY, PLAIN_FORM, 5, ORAN_BERRY ; TEMP TEST
 	writetext LyraChoosesStarterText
 	waitbutton
 	closetext

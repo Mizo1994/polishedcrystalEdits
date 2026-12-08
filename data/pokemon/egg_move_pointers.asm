@@ -370,6 +370,28 @@ EggSpeciesMovesPointers::
 	dw NoEggSpeciesMoves                   ; Avalugg
 	dw BasculinEggSpeciesMoves             ; Basculin
 	dw NoEggSpeciesMoves                   ; Basculegion
+	dw NoEggSpeciesMoves                   ; Swablu
+	dw NoEggSpeciesMoves                   ; Altaria
+	dw NoEggSpeciesMoves                   ; Shroomish
+	dw NoEggSpeciesMoves                   ; Breloom
+	dw NoEggSpeciesMoves                   ; Buneary
+	dw NoEggSpeciesMoves                   ; Lopunny
+	dw NoEggSpeciesMoves                   ; Mimikyu
+	dw NoEggSpeciesMoves                   ; Phantump
+	dw NoEggSpeciesMoves                   ; Trevenant
+	dw NoEggSpeciesMoves                   ; Scraggy
+	dw NoEggSpeciesMoves                   ; Scrafty
+	dw NoEggSpeciesMoves                   ; Joltik
+	dw NoEggSpeciesMoves                   ; Galvantula
+	dw NoEggSpeciesMoves                   ; Minccino
+	dw NoEggSpeciesMoves                   ; Cinccino
+	dw NoEggSpeciesMoves                   ; Noibat
+	dw NoEggSpeciesMoves                   ; Noivern
+	dw NoEggSpeciesMoves                   ; Flittle
+	dw NoEggSpeciesMoves                   ; Espathra
+	dw NoEggSpeciesMoves                   ; Dreepy
+	dw NoEggSpeciesMoves                   ; Drakloak
+	dw NoEggSpeciesMoves                   ; Dragapult
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

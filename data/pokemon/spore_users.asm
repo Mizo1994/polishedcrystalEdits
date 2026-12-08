@@ -4,4 +4,6 @@
 SporeUsers:
 	dp PARAS
 	dp PARASECT
+	dp SHROOMISH
+	dp BRELOOM
 	dw 0

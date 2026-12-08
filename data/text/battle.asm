@@ -707,6 +707,11 @@ HungOnText:
 	text "!"
 	prompt
 
+DisguiseBustedText:
+	text "Its disguise served"
+	line "it as a decoy!"
+	prompt
+
 EnduredText:
 	text "<TARGET>"
 	line "endured the hit!"

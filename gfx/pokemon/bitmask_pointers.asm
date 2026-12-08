@@ -370,6 +370,28 @@ BitmasksPointers:
 	dw AvaluggBitmasks
 	dw BasculinBitmasks
 	dw BasculegionBitmasks
+	dw SwabluBitmasks
+	dw AltariaBitmasks
+	dw ShroomishBitmasks
+	dw BreloomBitmasks
+	dw BunearyBitmasks
+	dw LopunnyBitmasks
+	dw MimikyuBitmasks
+	dw PhantumpBitmasks
+	dw TrevenantBitmasks
+	dw ScraggyBitmasks
+	dw ScraftyBitmasks
+	dw JoltikBitmasks
+	dw GalvantulaBitmasks
+	dw MinccinoBitmasks
+	dw CinccinoBitmasks
+	dw NoibatBitmasks
+	dw NoivernBitmasks
+	dw FlittleBitmasks
+	dw EspathraBitmasks
+	dw DreepyBitmasks
+	dw DrakloakBitmasks
+	dw DragapultBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks
@@ -433,6 +455,7 @@ BitmasksPointers:
 	dw MagikarpMask2Bitmasks
 	dw MagikarpSaucyBitmasks
 	dw MagikarpRaindropBitmasks
+	dw MimikyuBustedBitmasks
 
 	assert_table_length NUM_SPECIES + NUM_COSMETIC_FORMS
 

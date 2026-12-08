@@ -1,0 +1,18 @@
+	bst 476,  55,  90,  80,  50, 105,  96
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db GHOST, FAIRY ; type
+	db 45 ; catch rate
+	db 167 ; base exp
+	db NO_ITEM, CHESTO_BERRY ; held items
+	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
+
+	abilities_for MIMIKYU, DISGUISE, DISGUISE, DISGUISE
+	db GROWTH_MEDIUM_FAST ; growth rate
+	dn EGG_INDETERMINATE, EGG_INDETERMINATE ; egg groups
+
+	ev_yield 2 SDf
+
+	; tm/hm learnset
+	tmhm SUCKER_PUNCH, DARK_PULSE, X_SCISSOR, PSYCHIC, THUNDERBOLT, DOUBLE_TEAM, ENDURE, REST, ATTRACT, RETURN, TOXIC, HEADBUTT, CHARM, WILL_O_WISP, CURSE, SAFEGUARD, SUBSTITUTE, PROTECT, HYPER_BEAM, REFLECT, LIGHT_SCREEN, THUNDER, BULK_UP, GIGA_DRAIN, ZAP_CANNON, DAZZLINGLEAM, SHADOW_BALL
+	; end

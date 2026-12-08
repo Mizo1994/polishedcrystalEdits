@@ -17,4 +17,6 @@ HornLeechUsers:
 	dp RHYPERIOR
 	dp GOLDEEN
 	dp SEAKING
+	dp PHANTUMP
+	dp TREVENANT
 	dw 0

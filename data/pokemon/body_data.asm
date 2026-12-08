@@ -377,6 +377,28 @@ PokemonBodyData:
 	body_data  14, 2624, QUADRUPED,   BLUE   ; AVALUGG
 	body_data  10,  180, FINS,        GREEN  ; BASCULIN
 	body_data  30, 1100, FINS,        BLUE   ; BASCULEGION
+	body_data   4,   12, WINGS,       BLUE   ; SWABLU
+	body_data  11,  206, WINGS,       BLUE   ; ALTARIA
+	body_data   4,   45, BIPEDAL,     BROWN  ; SHROOMISH
+	body_data  12,  392, BIPEDAL_TAIL, GREEN  ; BRELOOM
+	body_data   4,   55, BIPEDAL,     BROWN  ; BUNEARY
+	body_data  12,  333, BIPEDAL,     BROWN  ; LOPUNNY
+	body_data   2,    7, BIPEDAL,     YELLOW ; MIMIKYU
+	body_data   4,   70, BIPEDAL,     BROWN  ; PHANTUMP
+	body_data  15,  710, BIPEDAL,     BROWN  ; TREVENANT
+	body_data   6,  118, BIPEDAL_TAIL, YELLOW ; SCRAGGY
+	body_data  11,  300, BIPEDAL_TAIL, RED    ; SCRAFTY
+	body_data   1,    6, INSECTOID,   YELLOW ; JOLTIK
+	body_data   8,  143, INSECTOID,   YELLOW ; GALVANTULA
+	body_data   4,   58, BIPEDAL_TAIL, GRAY   ; MINCCINO
+	body_data   5,   75, BIPEDAL_TAIL, GRAY   ; CINCCINO
+	body_data   5,   80, WINGS,       PURPLE ; NOIBAT
+	body_data  15,  850, WINGS,       PURPLE ; NOIVERN
+	body_data   2,    1, BIPEDAL,     RED    ; FLITTLE
+	body_data  19,    9, BIPEDAL,     WHITE  ; ESPATHRA
+	body_data   1,    1, SERPENTINE,  GREEN  ; DREEPY
+	body_data   1,    1, SERPENTINE,  GREEN  ; DRAKLOAK
+	body_data   1,    1, SERPENTINE,  GREEN  ; DRAGAPULT
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

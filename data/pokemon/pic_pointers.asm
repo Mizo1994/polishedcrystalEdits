@@ -374,6 +374,28 @@ PokemonPicPointers::
 	pics Avalugg
 	pics Basculin
 	pics Basculegion
+	pics Swablu
+	pics Altaria
+	pics Shroomish
+	pics Breloom
+	pics Buneary
+	pics Lopunny
+	pics Mimikyu
+	pics Phantump
+	pics Trevenant
+	pics Scraggy
+	pics Scrafty
+	pics Joltik
+	pics Galvantula
+	pics Minccino
+	pics Cinccino
+	pics Noibat
+	pics Noivern
+	pics Flittle
+	pics Espathra
+	pics Dreepy
+	pics Drakloak
+	pics Dragapult
 	assert_table_length NUM_SPECIES
 
 	pics UnownB
@@ -437,6 +459,7 @@ PokemonPicPointers::
 	pics MagikarpMask2
 	pics MagikarpSaucy
 	pics MagikarpRaindrop
+	pics MimikyuBusted
 
 	assert_table_length NUM_SPECIES + NUM_COSMETIC_FORMS
 

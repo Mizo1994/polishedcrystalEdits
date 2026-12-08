@@ -374,6 +374,28 @@ EvosAttacksPointers::
 	dw AvaluggEvosAttacks
 	dw BasculinEvosAttacks
 	dw BasculegionEvosAttacks
+	dw SwabluEvosAttacks
+	dw AltariaEvosAttacks
+	dw ShroomishEvosAttacks
+	dw BreloomEvosAttacks
+	dw BunearyEvosAttacks
+	dw LopunnyEvosAttacks
+	dw MimikyuEvosAttacks
+	dw PhantumpEvosAttacks
+	dw TrevenantEvosAttacks
+	dw ScraggyEvosAttacks
+	dw ScraftyEvosAttacks
+	dw JoltikEvosAttacks
+	dw GalvantulaEvosAttacks
+	dw MinccinoEvosAttacks
+	dw CinccinoEvosAttacks
+	dw NoibatEvosAttacks
+	dw NoivernEvosAttacks
+	dw FlittleEvosAttacks
+	dw EspathraEvosAttacks
+	dw DreepyEvosAttacks
+	dw DrakloakEvosAttacks
+	dw DragapultEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	dw GyaradosEvosAttacks

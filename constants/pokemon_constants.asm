@@ -393,8 +393,30 @@
 	const AVALUGG     ; 170
 	const BASCULIN    ; 171
 	const BASCULEGION ; 172
-DEF NUM_SPECIES EQU const_value - 1 ; 172
-DEF NUM_POKEMON EQU NUM_SPECIES - (2 * HIGH(NUM_SPECIES)) ; 368
+	const SWABLU      ; 173
+	const ALTARIA     ; 174
+	const SHROOMISH   ; 175
+	const BRELOOM     ; 176
+	const BUNEARY     ; 177
+	const LOPUNNY     ; 178
+	const MIMIKYU     ; 179
+	const PHANTUMP    ; 17a
+	const TREVENANT   ; 17b
+	const SCRAGGY     ; 17c
+	const SCRAFTY     ; 17d
+	const JOLTIK      ; 17e
+	const GALVANTULA  ; 17f
+	const MINCCINO    ; 180
+	const CINCCINO    ; 181
+	const NOIBAT      ; 182
+	const NOIVERN     ; 183
+	const FLITTLE     ; 184
+	const ESPATHRA    ; 185
+	const DREEPY      ; 186
+	const DRAKLOAK    ; 187
+	const DRAGAPULT   ; 188
+DEF NUM_SPECIES EQU const_value - 1 ; 188
+DEF NUM_POKEMON EQU NUM_SPECIES - (2 * HIGH(NUM_SPECIES)) ; 390
 
 DEF CANCEL EQU -1
 
@@ -501,6 +523,10 @@ DEF NUM_PIKACHU EQU ext_const_value - 1
 	ext_const MAGIKARP_SAUCY_FORM     ; 18b (13)
 	ext_const MAGIKARP_RAINDROP_FORM  ; 18c (14)
 DEF NUM_MAGIKARP EQU ext_const_value - 1 ; 14
+
+; mimikyu
+	ext_const_def 2
+	ext_const MIMIKYU_BUSTED_FORM ; (2)
 
 DEF NUM_COSMETIC_FORMS EQU const_value - FIRST_COSMETIC_FORM_MON ; 38
 

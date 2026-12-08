@@ -164,6 +164,8 @@ AbilityDescriptions:
 	dw MercilessDescription
 	dw IceScalesDescription
 	dw StrongJawDescription
+	dw DisguiseDescription
+	dw OpportunistDescription
 	assert_table_length NUM_ABILITIES
 
 NoAbilityDescription:
@@ -964,4 +966,12 @@ IceScalesDescription:
 StrongJawDescription:
 	text "Boosts power of"
 	next "biting moves."
+	done
+DisguiseDescription:
+	text "A decoy takes the"
+	next "first hit."
+	done
+OpportunistDescription:
+	text "Copies the foe's"
+	next "stat boosts."
 	done

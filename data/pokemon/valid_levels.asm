@@ -375,4 +375,26 @@ endc
 	db 255, 255 ; Avalugg
 	db 255, 255 ; Basculin
 	db 255, 255 ; Basculegion
+	db 255, 255 ; Swablu
+	db 255, 255 ; Altaria
+	db 255, 255 ; Shroomish
+	db 255, 255 ; Breloom
+	db 255, 255 ; Buneary
+	db 255, 255 ; Lopunny
+	db 255, 255 ; Mimikyu
+	db 255, 255 ; Phantump
+	db 255, 255 ; Trevenant
+	db 255, 255 ; Scraggy
+	db 255, 255 ; Scrafty
+	db 255, 255 ; Joltik
+	db 255, 255 ; Galvantula
+	db 255, 255 ; Minccino
+	db 255, 255 ; Cinccino
+	db 255, 255 ; Noibat
+	db 255, 255 ; Noivern
+	db 255, 255 ; Flittle
+	db 255, 255 ; Espathra
+	db 255, 255 ; Dreepy
+	db 255, 255 ; Drakloak
+	db 255, 255 ; Dragapult
 	assert_table_length NUM_SPECIES

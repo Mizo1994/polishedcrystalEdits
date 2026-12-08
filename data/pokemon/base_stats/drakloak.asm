@@ -1,0 +1,18 @@
+	bst 410,  68,  80,  50,  60,  50, 102
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db DRAGON, GHOST ; type
+	db 45 ; catch rate
+	db 144 ; base exp
+	db NO_ITEM, NO_ITEM ; held items
+	dn GENDER_F50, HATCH_MEDIUM_SLOW ; gender ratio, step cycles to hatch
+
+	abilities_for DRAKLOAK, CLEAR_BODY, INFILTRATOR, CURSED_BODY
+	db GROWTH_SLOW ; growth rate
+	dn EGG_INDETERMINATE, EGG_DRAGON ; egg groups
+
+	ev_yield 2 Spe
+
+	; tm/hm learnset
+	tmhm SUCKER_PUNCH, DRAGON_PULSE, FLAMETHROWER, THUNDERBOLT, DOUBLE_TEAM, ENDURE, REST, ATTRACT, RETURN, TOXIC, HEADBUTT, STRENGTH, SUNNY_DAY, REFLECT, LIGHT_SCREEN, WILL_O_WISP, FIRE_BLAST, THUNDER, SOLAR_BEAM, PROTECT, SUBSTITUTE, SURF, FLY, ZAP_CANNON, SCALD, ACROBATICS, SHADOW_BALL
+	; end
