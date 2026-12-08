@@ -3938,8 +3938,7 @@ UnevolvedEviolite:
 	ld b, a
 	; bc = index
 	farcall GetEvosAttacksPointer
-	ld a, BANK(EvosAttacks)
-	call GetFarByte
+	call GetEvosAttacksByte
 	inc a
 	pop bc
 	pop hl

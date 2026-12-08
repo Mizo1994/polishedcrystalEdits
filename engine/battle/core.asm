@@ -7523,8 +7523,7 @@ _GetNewBaseExp:
 	cp b
 	jr nz, .is_evo
 	farcall GetEvosAttacksPointer
-	ld a, BANK(EvosAttacks)
-	call GetFarByte
+	call GetEvosAttacksByte
 	inc a
 	ld a, 4 ; basic: *4/20 ->  *0.2
 	jr nz, .got_multiplier
@@ -7539,8 +7538,7 @@ _GetNewBaseExp:
 	farcall GetEvosAttacksPointer
 	pop bc
 .evos_loop
-	ld a, BANK(EvosAttacks)
-	call GetFarByte
+	call GetEvosAttacksByte
 	ld d, a
 	inc a
 	ld a, 10 ; 2nd stage: *10/20 -> *0.5
@@ -7557,12 +7555,11 @@ _GetNewBaseExp:
 .inc_2
 	inc hl
 	inc hl
-	push hl
-	ld a, BANK(EvosAttacks)
-	call GetFarWord
-	ld d, l
-	ld a, h
-	pop hl
+	call GetEvosAttacksByte
+	ld d, a
+	inc hl
+	call GetEvosAttacksByte
+	dec hl
 	inc hl
 	inc hl
 

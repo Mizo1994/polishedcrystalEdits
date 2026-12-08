@@ -1320,8 +1320,7 @@ GetForgottenMoves::
 	; bc = index
 	farcall GetEvosAttacksPointer
 .skip_evos
-	ld a, BANK(EvosAttacks)
-	call GetFarByte
+	call GetEvosAttacksByte
 	inc hl
 	inc a
 	jr nz, .skip_evos
@@ -1335,15 +1334,13 @@ GetForgottenMoves::
 	pop hl
 	inc b ; so that we can use jr nc
 .loop
-	ld a, BANK(EvosAttacks)
-	call GetFarByte
+	call GetEvosAttacksByte
 	inc hl
 	and a
 	ret z
 	cp b
 	ret nc
-	ld a, BANK(EvosAttacks)
-	call GetFarByte
+	call GetEvosAttacksByte
 	inc hl
 
 	; exclude moves the user already knows

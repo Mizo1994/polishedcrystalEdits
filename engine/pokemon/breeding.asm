@@ -567,19 +567,16 @@ InheritLevelMove:
 	; bc = index
 	farcall GetEvosAttacksPointer
 .loop
-	ld a, BANK(EvosAttacks)
-	call GetFarByte
+	call GetEvosAttacksByte
 	inc hl
 	inc a
 	jr nz, .loop
 .loop2
-	ld a, BANK(EvosAttacks)
-	call GetFarByte
+	call GetEvosAttacksByte
 	inc a
 	ret z
 	inc hl
-	ld a, BANK(EvosAttacks)
-	call GetFarByte
+	call GetEvosAttacksByte
 	cp d
 	jr z, InheritMove
 	inc hl

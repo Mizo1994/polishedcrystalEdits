@@ -321,8 +321,7 @@ MoonBallMultiplier:
 .loop
 	; Iterate through all evolutions until we find a Moon Stone evolution.
 	push bc
-	ld a, BANK(EvosAttacks)
-	call GetFarByte
+	call GetEvosAttacksByte
 	pop bc
 	inc hl
 	inc a
@@ -338,8 +337,7 @@ MoonBallMultiplier:
 
 	; Relevant method found, verify that it evolves with Moon Stone.
 	push bc
-	ld a, BANK(EvosAttacks)
-	call GetFarByte
+	call GetEvosAttacksByte
 	cp MOON_STONE
 	pop bc
 	jr nz, .next

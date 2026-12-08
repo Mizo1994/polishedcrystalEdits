@@ -12,7 +12,7 @@ CheckHowToEvolve:
 	pop hl
 
 .loop
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	inc a
 	ret z ; cannot evolve
 	dec a
@@ -52,7 +52,7 @@ CheckHowToEvolve:
 
 ; EVOLVE_STAT
 	ld a, [wTempMonLevel]
-	cp [hl]
+	call CpEvosAttacksByte
 	jmp c, .dont_evolve_1
 
 	call IsMonHoldingEverstone
@@ -84,7 +84,7 @@ CheckHowToEvolve:
 
 	; Linking Cord isn't held, it's used like an evolution stone.
 	; It's stored in the "trade held item" data slot to avoid having two `evo_data` entries.
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	ld b, a
 	cp LINKING_CORD
 	jmp nz, .check_held_item
@@ -111,7 +111,7 @@ CheckHowToEvolve:
 	pop hl
 
 	inc hl
-	cp [hl]
+	call CpEvosAttacksByte
 	jmp nz, .dont_evolve_2
 
 	inc hl
@@ -136,7 +136,7 @@ CheckHowToEvolve:
 	jmp z, .dont_evolve_2
 
 .not_spiky_eared_pichu
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	cp TR_ANYTIME
 	jmp z, .proceed
 	cp TR_MORNDAY
@@ -155,7 +155,7 @@ CheckHowToEvolve:
 	jmp .proceed
 
 .item
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	ld b, a
 	ld a, [wCurItem]
 	cp b
@@ -170,9 +170,9 @@ CheckHowToEvolve:
 	jmp .proceed
 
 .party
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	ld d, a ; species
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	ld e, a ; ext species + form
 	push hl
 	ld hl, wPartyMon1Species
@@ -204,12 +204,12 @@ CheckHowToEvolve:
 
 .party_ok
 	pop hl
-	jr .proceed
+	jmp .proceed
 
 .holding
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	ld b, a
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	cp TR_ANYTIME
 	jr z, .check_held_item
 	cp TR_MORNDAY
@@ -238,13 +238,13 @@ CheckHowToEvolve:
 	call GetWorldMapLocation
 	pop hl
 	ld b, a
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	cp b
 	jr nz, .dont_evolve_3
 	jr .proceed
 
 .move
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	push hl
 	push bc
 	ld b, a
@@ -279,7 +279,7 @@ endr
 	jr .proceed
 
 .level
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	ld b, a
 	ld a, [wTempMonLevel]
 	cp b
@@ -291,9 +291,9 @@ endr
 	ld a, [wTempMonLevel]
 	ld [wCurPartyLevel], a
 
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	ld [wEvolutionNewSpecies], a
-	ld a, [hl]
+	call GetEvosAttacksByte
 	ld c, a
 	and FORM_MASK
 	ld a, [wTempMonForm]
@@ -366,16 +366,16 @@ LearnEvolutionMove:
 	pop bc
 	call GetEvosAttacksPointer
 .skip_evos
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	inc a
 	jr nz, .skip_evos
 
 .check_level_moves
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	ld b, a
 	ld a, [wCurPartyLevel]
 	cp b
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	jr c, .ok
 	jr nz, .check_level_moves
 	cp d
@@ -410,19 +410,19 @@ LearnLevelMoves:
 	call GetEvosAttacksPointer
 
 .skip_evos
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	inc a
 	jr nz, .skip_evos
 
 .find_move
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	inc a
 	ret z
 	dec a
 	ld b, a
 	ld a, [wCurPartyLevel]
 	cp b
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	jr nz, .find_move
 
 	push hl
@@ -463,7 +463,7 @@ FillMoves:
 	push bc
 	call GetEvosAttacksPointer
 .GoToAttacks:
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	inc a
 	jr nz, .GoToAttacks
 	jr .GetLevel
@@ -473,7 +473,7 @@ FillMoves:
 .GetMove:
 	inc hl
 .GetLevel:
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	and a
 	jr z, .done
 	ld b, a
@@ -493,7 +493,7 @@ FillMoves:
 .CheckRepeat:
 	ld a, [de]
 	inc de
-	cp [hl]
+	call CpEvosAttacksByte
 	jr z, .NextMove
 	dec c
 	jr nz, .CheckRepeat
@@ -528,13 +528,13 @@ FillMoves:
 	pop hl
 
 .LearnMove:
-	ld a, [hl]
+	call GetEvosAttacksByte
 	ld [de], a
 	ld a, [wEvolutionOldSpecies]
 	and a
 	jr z, .NextMove
 	push hl
-	ld a, [hl]
+	call GetEvosAttacksByte
 	ld hl, MON_PP - MON_MOVES
 	add hl, de
 	push hl
@@ -567,7 +567,8 @@ EvoFlagAction:
 
 GetEvosAttacksPointer:
 ; input: b = form, c = species
-; output: bc = index, hl = pointer
+; output: bc = index, hl = tagged pointer (read it with the helpers in
+; home/evos_attacks.asm, never directly)
 	call GetSpeciesAndFormIndex
 	ld hl, EvosAttacksPointers
 	add hl, bc
@@ -597,14 +598,15 @@ GetEvolutionData:
 	ret
 .not_multiple
 	call GetEvosAttacksPointer
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	inc a ; no evolutions?
 	ret z ; EVOLVE_NONE == 0
 	dec a
 	push af
-	ld a, [hld] ; parameter 1
+	call GetEvosAttacksByte ; parameter 1
+	dec hl
 	ld [wStringBuffer4], a
-	ld a, [hli] ; evolution method
+	call GetNextEvosAttacksByte ; evolution method
 	cp EVOLVE_ITEM
 	jr z, .get_item_name
 	cp EVOLVE_TRADE
@@ -623,34 +625,36 @@ GetEvolutionData:
 
 .get_trade_item:
 	; Copy item constant to wStringBuffer5 so we can check it later.
-	ld a, [hl]
+	call GetEvosAttacksByte
 	ld [wStringBuffer5], a
 	jr .get_item_name
 .get_item_name_and_time:
 	inc hl
-	ld a, [hld] ; parameter 2 (time)
+	call GetEvosAttacksByte ; parameter 2 (time)
+	dec hl
 	ld [wStringBuffer5], a
 .get_item_name:
-	ld a, [hl] ; parameter 1 (item)
+	call GetEvosAttacksByte ; parameter 1 (item)
 	ld [wNamedObjectIndex], a
 	call GetItemName
 	jr .copy_string
 
 .get_landmark_name:
-	ld e, [hl] ; parameter 1 (landmark)
+	call GetEvosAttacksByte ; parameter 1 (landmark)
+	ld e, a
 	farcall GetLandmarkName
 	jr .copy_string
 
 .get_move_name:
-	ld a, [hl] ; parameter 1 (move)
+	call GetEvosAttacksByte ; parameter 1 (move)
 	ld [wNamedObjectIndex], a
 	call GetMoveName
 	jr .copy_string
 
 .get_mon_name:
-	ld a, [hli] ; parameter 1 low (species)
+	call GetNextEvosAttacksByte ; parameter 1 low (species)
 	ld e, a
-	ld a, [hl] ; parameter 1 high (ext species/form)
+	call GetEvosAttacksByte ; parameter 1 high (ext species/form)
 	ld hl, wNamedObjectIndex+1
 	ld [hld], a
 	ld [hl], e
@@ -676,11 +680,11 @@ GetNextMove:
 .not_egg
 	call GetEvosAttacksPointer
 .skip_evos
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	inc a
 	jr nz, .skip_evos
 .find_move
-	ld a, [hli]
+	call GetNextEvosAttacksByte
 	inc a
 	jr z, .no_move
 	dec a
@@ -688,7 +692,10 @@ GetNextMove:
 	jr c, .next_move
 	jr z, .next_move
 	; got move
-	ld d, [hl]
+	push af
+	call GetEvosAttacksByte
+	ld d, a
+	pop af
 	ret
 .next_move
 	inc hl

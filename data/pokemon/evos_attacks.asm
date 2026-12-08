@@ -4063,6 +4063,15 @@ endc
 	learnset 60, NASTY_PLOT
 	learnset 65, BRAVE_BIRD
 
+	end_evos_attacks
+
+
+; The data continues in a second bank. Readers must go through the helpers in
+; home/evos_attacks.asm (GetEvosAttacksPointer returns tagged pointers).
+SECTION "Evolutions and Attacks 2", ROMX
+
+EvosAttacks2::
+
 	evos_attacks Chinchou
 	evo_data EVOLVE_LEVEL, 27, LANTURN
 	learnset 1, WATER_GUN ; Bubble → Water Gun
