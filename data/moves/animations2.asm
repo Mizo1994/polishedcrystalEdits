@@ -452,24 +452,60 @@ BattleAnim2_DracoMeteor:
 	anim_bgp $e4
 	anim_ret
 
-BattleAnim2_ChargeBeam:
-	anim_2gfx ANIM_GFX_BEAM, ANIM_GFX_LIGHTNING
-	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
-	anim_sound 63, 1, SFX_THUNDERSHOCK
-	anim_wait 16
-.beam
-	anim_sound 63, 1, SFX_HYPER_BEAM
-	anim_obj ANIM_OBJ_BEAM,  10, 0,  10, 4, $0
+BattleAnim2_ShockWave:
+	anim_2gfx ANIM_GFX_LIGHTNING, ANIM_GFX_CHARGE
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $3, $0
+	anim_sound 63, 1, SFX_WARP_TO
+	anim_obj ANIM_OBJ_ENERGY_ORB, 48, 88, $38
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 48, 88, $20
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 48, 88, $8
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 48, 88, $10
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 48, 88, $28
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 48, 88, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 48, 88, $18
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 48, 88, $30
+	anim_wait 4
+.loop1
+	anim_sound 63, 1, SFX_ZAP_CANNON
+	anim_obj ANIM_OBJ_SHOCK_WAVE_UP, 48, 88, $30
 	anim_wait 2
-	anim_obj ANIM_OBJ_BEAM,  12, 0,   9, 4, $0
+	anim_loop 5, .loop1
 	anim_wait 2
-	anim_obj ANIM_OBJ_BEAM,  14, 0,   8, 4, $0
-	anim_obj ANIM_OBJ_BEAM_TIP,  15, 6,   7, 6, $0
+.loop2
+	anim_obj ANIM_OBJ_SHOCK_WAVE_DOWN, 64, 0, $10
+	anim_wait 2
+	anim_loop 5, .loop2
+	anim_wait 2
+.loop3
+	anim_sound 63, 1, SFX_ZAP_CANNON
+	anim_obj ANIM_OBJ_SHOCK_WAVE_UP, 80, 72, $30
+	anim_wait 2
+	anim_loop 5, .loop3
+	anim_wait 2
+.loop4
+	anim_obj ANIM_OBJ_SHOCK_WAVE_DOWN, 96, 0, $10
+	anim_wait 2
+	anim_loop 5, .loop4
+	anim_wait 2
+.loop5
+	anim_sound 63, 1, SFX_ZAP_CANNON
+	anim_obj ANIM_OBJ_SHOCK_WAVE_UP, 112, 72, $30
+	anim_wait 2
+	anim_loop 5, .loop5
 	anim_wait 8
-	anim_loop 2, .beam
-	anim_sound 63, 1, SFX_THUNDERSHOCK
-	anim_obj ANIM_OBJ_SPARKS_CIRCLE, 132, 52, $0
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_sound 63, 1, SFX_THUNDER
+	anim_obj ANIM_OBJ_SHOCK_WAVE_STRIKE, 136, 0, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_THUNDER1, 136, 68, $0
 	anim_wait 48
 	anim_ret
 

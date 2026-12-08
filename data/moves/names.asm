@@ -185,7 +185,7 @@ MoveNames::
 	li "Mach Punch"
 	li "Scary Face"
 	li "Feint Attack"
-	li "Charge Beam"
+	li "Shockwave"
 	li "Belly Drum"
 	li "Sludge Bomb"
 	li "Mud-Slap"

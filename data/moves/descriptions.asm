@@ -186,7 +186,7 @@ MoveDescriptions::
 	dw MachPunchDescription
 	dw ScaryFaceDescription
 	dw FeintAttackDescription
-	dw ChargeBeamDescription
+	dw ShockwaveDescription
 	dw BellyDrumDescription
 	dw SludgeBombDescription
 	dw MudSlapDescription
@@ -563,9 +563,9 @@ ToxicDescription:
 
 ConfuseRayDescription:
 SupersonicDescription:
-ChargeBeamDescription:
-	text "Shoots a beam that"
-	next "may raise Sp.Atk."
+ShockwaveDescription:
+	text "A crackling wave."
+	next "May raise Sp.Atk."
 	done
 
 DefenseCurlDescription:

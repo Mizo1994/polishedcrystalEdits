@@ -188,7 +188,7 @@ BattleAnimations::
 	fardw BattleAnim_MachPunch
 	fardw BattleAnim_ScaryFace
 	fardw BattleAnim_FeintAttack
-	fardw2 BattleAnim2_ChargeBeam
+	fardw2 BattleAnim2_ShockWave
 	fardw BattleAnim_BellyDrum
 	fardw BattleAnim_SludgeBomb
 	fardw BattleAnim_MudSlap

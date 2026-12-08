@@ -191,7 +191,7 @@
 	const MACH_PUNCH    ; $b7
 	const SCARY_FACE_STRING_SHOT ; $b8 (String Shot for bug Pokemon)
 	const FEINT_ATTACK  ; $b9
-	const CHARGE_BEAM   ; $ba
+	const SHOCKWAVE   ; $ba
 	const BELLY_DRUM    ; $bb
 	const SLUDGE_BOMB   ; $bc
 	const MUD_SLAP      ; $bd
