@@ -1885,13 +1885,6 @@ SharpnessAbility:
 
 INCLUDE "data/moves/slicing_moves.asm"
 
-StrongJawAbility:
-; 150% damage for biting moves
-	ld hl, BitingMoves
-	ln b, 3, 2 ; x1.5
-	jr MoveBoostAbility
-
-INCLUDE "data/moves/biting_moves.asm"
 
 MoveBoostAbility:
 	ld a, BATTLE_VARS_MOVE
@@ -1902,6 +1895,38 @@ MoveBoostAbility:
 	ret nc
 	ld a, b
 	jmp MultiplyAndDivide
+
+StrongJawAbility:
+; 150% damage for biting moves (and the elemental fangs for ElemFangUsers)
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	ld hl, BitingMoves
+	push bc
+	call IsInByteArray
+	pop bc
+	jr c, .boost
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	cp THUNDERPUNCH
+	jr z, .elem_fang
+	cp FIRE_PUNCH
+	jr z, .elem_fang
+	cp ICE_PUNCH
+	ret nz
+.elem_fang
+	push bc
+	push de
+	call GetMoveUserSpeciesForm
+	ld hl, ElemFangUsers
+	farcall CheckSpeciesInList
+	pop de
+	pop bc
+	ret nc
+.boost
+	ln a, 3, 2 ; x1.5
+	jmp MultiplyAndDivide
+
+INCLUDE "data/moves/biting_moves.asm"
 
 SandForceAbility:
 ; 130% damage for Ground/Rock/Steel-type moves in a sandstorm, not hurt by Sandstorm
