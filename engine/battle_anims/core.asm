@@ -248,6 +248,14 @@ InitBattleAnimBuffer:
 	ld a, [hl]
 	and %10000000
 	ld [wBattleAnimTempOAMFlags], a
+	bit B_PLAYER_XFLIP, [hl]
+	jr z, .no_player_xflip
+	ldh a, [hBattleTurn]
+	and a
+	jr nz, .no_player_xflip
+	ld hl, wBattleAnimTempOAMFlags
+	set B_OAM_XFLIP, [hl]
+.no_player_xflip
 	xor a
 	ld [wBattleAnimTemp7], a
 	ld hl, BATTLEANIMSTRUCT_PALETTE

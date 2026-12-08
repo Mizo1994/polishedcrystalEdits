@@ -3718,22 +3718,22 @@ endc
 	evos_attacks Cyndaquil
 	evo_data EVOLVE_LEVEL, 14, QUILAVA
 	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Draco Meteor)
-	learnset 1, LEECH_LIFE ; TEMP TEST (Horn Leech)
-	learnset 1, SHOCKWAVE ; TEMP TEST
-	learnset 1, STRANGE_STEAM ; TEMP TEST
-	learnset 8, EMBER
-	learnset 13, QUICK_ATTACK
-	learnset 19, FLAME_CHARGE ; Flame Wheel → Defense Curl
-	learnset 22, DEFENSE_CURL ; Defense Curl → Flame Charge
-	learnset 28, DIG ; Flame Charge → TM move
-	learnset 31, SWIFT
-	learnset 37, REVERSAL ; Lava Plume → egg move
-	learnset 40, FLAMETHROWER
-	learnset 46, EARTH_POWER ; Inferno → new move
-	learnset 49, ROLLOUT
-	learnset 55, DOUBLE_EDGE
-	learnset 58, EARTHQUAKE ; Burn Up → TM move
-	learnset 64, FLARE_BLITZ ; Eruption → egg move
+	; TEST-DISABLED	learnset 1, LEECH_LIFE ; TEMP TEST (Horn Leech)
+	; TEST-DISABLED	learnset 1, SHOCKWAVE ; TEMP TEST
+	; TEST-DISABLED	learnset 1, STRANGE_STEAM ; TEMP TEST
+	; TEST-DISABLED	learnset 8, EMBER
+	; TEST-DISABLED	learnset 13, QUICK_ATTACK
+	; TEST-DISABLED	learnset 19, FLAME_CHARGE ; Flame Wheel → Defense Curl
+	; TEST-DISABLED	learnset 22, DEFENSE_CURL ; Defense Curl → Flame Charge
+	; TEST-DISABLED	learnset 28, DIG ; Flame Charge → TM move
+	; TEST-DISABLED	learnset 31, SWIFT
+	; TEST-DISABLED	learnset 37, REVERSAL ; Lava Plume → egg move
+	; TEST-DISABLED	learnset 40, FLAMETHROWER
+	; TEST-DISABLED	learnset 46, EARTH_POWER ; Inferno → new move
+	; TEST-DISABLED	learnset 49, ROLLOUT
+	; TEST-DISABLED	learnset 55, DOUBLE_EDGE
+	; TEST-DISABLED	learnset 58, EARTHQUAKE ; Burn Up → TM move
+	; TEST-DISABLED	learnset 64, FLARE_BLITZ ; Eruption → egg move
 
 	evos_attacks Quilava
 	evo_data EVOLVE_LEVEL, 36, TYPHLOSION
