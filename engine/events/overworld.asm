@@ -86,7 +86,22 @@ CheckPartyMove:
 .check1
 	ld a, [hli]
 	cp d
-	jr z, .yes
+	jr nz, .no_match1
+	ld a, d
+	cp SMOKESCREEN_FLASH
+	jr nz, .yes
+	; Smokescreen only counts as Flash for Flash users
+	ld a, e
+	ld [wCurPartyMon], a
+	push bc
+	push de
+	push hl
+	farcall CheckCurPartyMonIsFlashUser
+	pop hl
+	pop de
+	pop bc
+	jr c, .yes
+.no_match1
 	dec b
 	jr nz, .check1
 .next1
@@ -390,7 +405,7 @@ TryFlashOW::
 	ld a, [wTimeOfDayPalset]
 	cp DARKNESS_PALSET
 	jr nz, .quit
-	lb de, FLASH, TM_FLASH
+	lb de, SMOKESCREEN_FLASH, TM_SMOKESCREEN_FLASH
 	call CheckPartyMove
 	jr c, .quit
 	call GetPartyNickname

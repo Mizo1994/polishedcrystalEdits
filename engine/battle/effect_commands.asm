@@ -6768,6 +6768,11 @@ CheckBattleAnimSubstitution:
 	ld hl, HypnosisUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
+	cp SMOKESCREEN_FLASH
+	ld de, ANIM_FLASH
+	ld hl, FlashUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
 	cp SING_HYPNOSIS
 	ld de, ANIM_SPORE
 	ld hl, SporeUsers

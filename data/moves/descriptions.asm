@@ -148,7 +148,7 @@ MoveDescriptions::
 	dw WaterPulseDescription
 	dw DizzyPunchDescription
 	dw SporeDescription
-	dw FlashDescription
+	dw SmokescreenDescription
 	dw ExtrasensoryDescription
 	dw SplashDescription
 	dw DragonDanceDescription
@@ -654,7 +654,6 @@ DrillRunDescription:
 	done
 
 SmokescreenDescription:
-FlashDescription:
 	text "A move that lowers"
 	next "the foe's accuracy."
 	done

@@ -99,6 +99,28 @@ GetMoveName::
 	ld a, MOVE_NAME
 	jr GetName
 
+GetTMHMMoveName::
+; GetMoveName for a TM/HM's move. The shared Smokescreen/Flash slot is always
+; "Flash" here, since only Flash users can learn it from the TM.
+	call GetMoveName
+	ld a, [wNamedObjectIndex]
+	cp SMOKESCREEN_FLASH
+	ret nz
+	ld hl, wStringBuffer1
+	ld [hl], "F"
+	inc hl
+	ld [hl], "l"
+	inc hl
+	ld [hl], "a"
+	inc hl
+	ld [hl], "s"
+	inc hl
+	ld [hl], "h"
+	inc hl
+	ld [hl], "@"
+	ld de, wStringBuffer1
+	ret
+
 GetCurItemName::
 	ld a, [wCurItem]
 	ld [wNamedObjectIndex], a

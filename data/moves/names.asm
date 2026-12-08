@@ -147,7 +147,7 @@ MoveNames::
 	li "Water Pulse"
 	li "Dizzy Punch"
 	li "Unused 11"
-	li "Flash"
+	li "Unused 12"
 	li "Extrasensory"
 	li "Signal Beam"
 	li "Dragon Dance"

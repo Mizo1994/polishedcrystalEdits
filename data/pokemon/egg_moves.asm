@@ -1053,7 +1053,7 @@ TeddiursaEggSpeciesMoves:
 
 SlugmaEggSpeciesMoves:
 	dp SLUGMA, PLAIN_FORM
-	db SMOKESCREEN
+	db SMOKESCREEN_FLASH
 	db CURSE
 	db $ff
 
@@ -1387,7 +1387,7 @@ SpiritombEggSpeciesMoves:
 	db DESTINY_BOND
 	db DISABLE
 	db PAIN_SPLIT
-	db SMOKESCREEN
+	db SMOKESCREEN_FLASH
 	db $ff
 
 MareanieEggSpeciesMoves:

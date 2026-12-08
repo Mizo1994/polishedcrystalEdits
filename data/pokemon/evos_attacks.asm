@@ -147,7 +147,7 @@ EvosAttacks::
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 7, EMBER
-	learnset 10, SMOKESCREEN
+	learnset 10, SMOKESCREEN_FLASH
 	learnset 16, METAL_CLAW ; Dragon Rage → TM move
 	learnset 19, DRAGON_RAGE ; Scary Face → Dragon Rage
 	learnset 25, SCARY_FACE_STRING_SHOT ; Fire Fang → Scary Face
@@ -165,7 +165,7 @@ EvosAttacks::
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 7, EMBER
-	learnset 10, SMOKESCREEN
+	learnset 10, SMOKESCREEN_FLASH
 	learnset 17, METAL_CLAW ; Dragon Rage → TM move
 	learnset 21, DRAGON_RAGE ; Scary Face → Dragon Rage
 	learnset 28, SCARY_FACE_STRING_SHOT ; Fire Fang → Scary Face
@@ -189,7 +189,7 @@ EvosAttacks::
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 7, EMBER
-	learnset 10, SMOKESCREEN
+	learnset 10, SMOKESCREEN_FLASH
 	learnset 17, METAL_CLAW ; Dragon Rage → TM move
 	learnset 21, DRAGON_RAGE ; Scary Face → Dragon Rage
 	learnset 28, SCARY_FACE_STRING_SHOT ; Fire Fang → Scary Face
@@ -2709,7 +2709,7 @@ endc
 	evo_data EVOLVE_LEVEL, 35, WEEZING, PLAIN_FORM
 	learnset 1, TACKLE_SCRATCH
 	learnset 4, ACID ; Smog → new move
-	learnset 7, SMOKESCREEN
+	learnset 7, SMOKESCREEN_FLASH
 	learnset 12, ENDURE ; Assurance → TM move
 	learnset 15, WILL_O_WISP ; Clear Smog → TM move
 	learnset 18, VENOSHOCK ; Sludge → tutor move
@@ -2725,7 +2725,7 @@ endc
 	evos_attacks WeezingPlain
 	learnset 1, TACKLE_SCRATCH
 	learnset 4, ACID ; Smog → new move
-	learnset 7, SMOKESCREEN
+	learnset 7, SMOKESCREEN_FLASH
 	learnset 12, ENDURE ; Assurance → TM move
 	learnset 15, WILL_O_WISP ; Clear Smog → TM move
 	learnset 18, VENOSHOCK ; Sludge → tutor move
@@ -2742,7 +2742,7 @@ endc
 	learnset 1, SAFEGUARD ; evolution move
 	learnset 1, TACKLE_SCRATCH
 	learnset 4, GUST ; Smog → new move
-	learnset 7, SMOKESCREEN
+	learnset 7, SMOKESCREEN_FLASH
 	learnset 12, ENDURE ; Assurance → TM move
 	learnset 15, WILL_O_WISP ; Clear Smog → TM move
 	learnset 18, SCREECH ; Sludge → Sw/Sh TM move
@@ -2863,7 +2863,7 @@ endc
 	evos_attacks Horsea
 	evo_data EVOLVE_LEVEL, 32, SEADRA
 	learnset 1, WATER_GUN ; Bubble → similar move
-	learnset 5, SMOKESCREEN
+	learnset 5, SMOKESCREEN_FLASH
 	learnset 9, LEER
 	learnset 13, BUBBLE_BEAM ; Water Gun → Bubble Beam
 	learnset 15, WHIRLPOOL
@@ -2881,7 +2881,7 @@ endc
 	evos_attacks Seadra
 	evo_data EVOLVE_TRADE, DRAGON_SCALE, KINGDRA
 	learnset 1, WATER_GUN ; Bubble → similar move
-	learnset 5, SMOKESCREEN
+	learnset 5, SMOKESCREEN_FLASH
 	learnset 9, LEER
 	learnset 13, BUBBLE_BEAM ; Water Gun → Bubble Beam
 	learnset 15, WHIRLPOOL
@@ -3061,7 +3061,7 @@ endc
 	learnset 1, HAZE ; Smog → new move
 	learnset 1, LEER
 	learnset 5, EMBER
-	learnset 8, SMOKESCREEN
+	learnset 8, SMOKESCREEN_FLASH
 	learnset 12, FEINT_ATTACK
 	learnset 15, FIRE_SPIN
 	learnset 19, LOW_KICK ; Clear Smog → HGSS tutor move
@@ -3302,7 +3302,7 @@ endc
 	learnset 20, FIRE_PUNCH ; Fire Fang
 	learnset 25, FLAME_CHARGE ; Fire Spin → TM move
 	learnset 29, SCARY_FACE_STRING_SHOT
-	learnset 33, SMOKESCREEN ; Smog → new move
+	learnset 33, SMOKESCREEN_FLASH ; Smog → new move
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, SING_HYPNOSIS
 	learnset 37, FLAMETHROWER ; Lava Plume → new move
@@ -3740,7 +3740,7 @@ endc
 	evo_data EVOLVE_ITEM, DUSK_STONE, TYPHLOSION, HISUIAN_FORM
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
-	learnset 6, SMOKESCREEN
+	learnset 6, SMOKESCREEN_FLASH
 	learnset 10, EMBER
 	learnset 13, QUICK_ATTACK
 	learnset 20, FLAME_CHARGE ; Flame Wheel → Defense Curl
@@ -3760,7 +3760,7 @@ endc
 	learnset 1, FIRE_PUNCH ; evolution move
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
-	learnset 6, SMOKESCREEN
+	learnset 6, SMOKESCREEN_FLASH
 	learnset 10, EMBER
 	learnset 13, QUICK_ATTACK
 	learnset 20, DEFENSE_CURL ; Flame Wheel → Defense Curl
@@ -3781,7 +3781,7 @@ endc
 	learnset 1, ASTONISH ; new move
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
-	learnset 6, SMOKESCREEN
+	learnset 6, SMOKESCREEN_FLASH
 	learnset 10, EMBER
 	learnset 13, QUICK_ATTACK
 	learnset 20, DEFENSE_CURL ; Flame Wheel → Defense Curl
@@ -5073,7 +5073,7 @@ endc
 	learnset 8, ROCK_THROW
 	learnset 13, DEFENSE_CURL ; Harden → similar move
 	learnset 15, FIRE_SPIN ; Incinerate → new move
-	learnset 20, SMOKESCREEN ; Clear Smog → egg move
+	learnset 20, SMOKESCREEN_FLASH ; Clear Smog → egg move
 	learnset 22, ANCIENTPOWER
 	learnset 27, FLAME_CHARGE ; Flame Burst → TM move
 	learnset 29, ROCK_SLIDE
@@ -5092,7 +5092,7 @@ endc
 	learnset 8, ROCK_THROW
 	learnset 13, DEFENSE_CURL ; Harden → similar move
 	learnset 15, FIRE_SPIN ; Incinerate → new move
-	learnset 20, SMOKESCREEN ; Clear Smog → egg move
+	learnset 20, SMOKESCREEN_FLASH ; Clear Smog → egg move
 	learnset 22, ANCIENTPOWER
 	learnset 27, FLAME_CHARGE ; Flame Burst → TM move
 	learnset 29, ROCK_SLIDE
@@ -5291,7 +5291,7 @@ endc
 	learnset 1, LEER
 	learnset 1, EMBER
 	learnset 4, PURSUIT ; Howl → egg move
-	learnset 8, SMOKESCREEN ; Smog → new move
+	learnset 8, SMOKESCREEN_FLASH ; Smog → new move
 	learnset 11, BITE ; moved from level 16
 	learnset 15, ROAR
 	learnset 17, FORESIGHT ; Odor Sleuth → similar move
@@ -5311,7 +5311,7 @@ endc
 	learnset 1, LEER
 	learnset 1, EMBER
 	learnset 4, PURSUIT ; Howl → egg move
-	learnset 8, SMOKESCREEN ; Smog → new move
+	learnset 8, SMOKESCREEN_FLASH ; Smog → new move
 	learnset 11, BITE ; moved from level 16
 	learnset 15, ROAR
 	learnset 17, FORESIGHT ; Odor Sleuth → similar move
@@ -5330,7 +5330,7 @@ endc
 	evos_attacks Kingdra
 	learnset 1, DRAGONBREATH ; evolution move
 	learnset 1, WATER_GUN ; Bubble → similar move
-	learnset 5, SMOKESCREEN
+	learnset 5, SMOKESCREEN_FLASH
 	learnset 9, LEER
 	learnset 13, BUBBLE_BEAM ; Water Gun → Bubble Beam
 	learnset 15, WHIRLPOOL
@@ -5507,7 +5507,7 @@ evos_attacks Smeargle
 	learnset 1, HAZE ; Smog → new move
 	learnset 1, LEER
 	learnset 5, EMBER
-	learnset 8, SMOKESCREEN
+	learnset 8, SMOKESCREEN_FLASH
 	learnset 12, FEINT_ATTACK
 	learnset 15, FIRE_SPIN
 	learnset 19, LOW_KICK ; Clear Smog → HGSS tutor move
@@ -6025,7 +6025,7 @@ evos_attacks Smeargle
 	learnset 1, HAZE ; Smog → new move
 	learnset 1, LEER
 	learnset 5, EMBER
-	learnset 8, SMOKESCREEN
+	learnset 8, SMOKESCREEN_FLASH
 	learnset 12, FEINT_ATTACK
 	learnset 15, FIRE_SPIN
 	learnset 19, LOW_KICK ; Clear Smog → HGSS tutor move
@@ -6457,7 +6457,7 @@ endc
 	learnset 1, MUD_SLAP ; Smog → HGSS tutor move
 	learnset 4, DEFENSE_CURL
 	learnset 8, RAPID_SPIN
-	learnset 12, SMOKESCREEN
+	learnset 12, SMOKESCREEN_FLASH
 	learnset 16, HAZE ; Clear Smog → similar move
 	learnset 20, FLAME_CHARGE ; Flame Wheel → new move
 	learnset 24, PROTECT
@@ -7124,7 +7124,7 @@ endc
 	learnset 1, SIGNAL_BEAM
 	learnset 4, STUN_SPORE
 	learnset 8, BUG_BITE
-	learnset 12, SMOKESCREEN
+	learnset 12, SMOKESCREEN_FLASH
 	learnset 16, HAZE
 	learnset 21, CHARM
 	learnset 24, AURORA_BEAM
@@ -7145,7 +7145,7 @@ endc
 	learnset 1, SIGNAL_BEAM
 	learnset 4, STUN_SPORE
 	learnset 8, BUG_BITE
-	learnset 12, SMOKESCREEN
+	learnset 12, SMOKESCREEN_FLASH
 	learnset 16, HAZE
 	learnset 21, CHARM
 	learnset 24, AURORA_BEAM

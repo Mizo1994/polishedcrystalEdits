@@ -218,7 +218,7 @@ TMHM_DisplayPocketItems:
 	farcall GetTMHMMove
 	ld a, [wTempTMHM]
 	ld [wPutativeTMHMMove], a
-	call GetMoveName
+	call GetTMHMMoveName
 	pop hl
 	ld bc, 3
 	add hl, bc
@@ -400,7 +400,7 @@ AskTeachTMHM:
 	farcall GetTMHMMove
 	ld a, [wTempTMHM]
 	ld [wPutativeTMHMMove], a
-	call GetMoveName
+	call GetTMHMMoveName
 	call CopyName1
 	ld hl, Text_BootedTM ; Booted up a TM
 	ld a, [wCurTMHM]

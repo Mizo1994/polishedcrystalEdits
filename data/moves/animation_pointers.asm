@@ -150,7 +150,7 @@ BattleAnimations::
 	fardw BattleAnim_WaterPulse
 	fardw BattleAnim_DizzyPunch
 	fardw BattleAnim_Scratch ; free slot (was Spore)
-	fardw BattleAnim_Flash
+	fardw BattleAnim_Scratch ; free slot (was Flash)
 	fardw BattleAnim_Extrasensory
 	fardw BattleAnim_SignalBeam
 	fardw BattleAnim_DragonDance
@@ -287,6 +287,7 @@ endc
 	fardw2 BattleAnim2_LeafStorm
 	fardw BattleAnim_Glare
 	fardw BattleAnim_Spore
+	fardw BattleAnim_Flash
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

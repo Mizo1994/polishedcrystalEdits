@@ -97,7 +97,7 @@ GetMonMenuString:
 	inc hl
 	ld a, [hl]
 	ld [wNamedObjectIndex], a
-	jmp GetMoveName
+	jmp GetTMHMMoveName ; shows "Flash" for the shared Smokescreen/Flash slot
 
 .NotMove:
 	inc hl
@@ -132,7 +132,21 @@ GetMonSubmenuItems:
 	push hl
 	call IsFieldMove
 	pop hl
-	call c, AddMonMenuItem
+	jr nc, .next
+	; Smokescreen is only a field move (Flash) for Flash users
+	ld c, a ; menu item
+	ld a, b ; move
+	cp SMOKESCREEN_FLASH
+	jr nz, .add_item
+	push bc
+	push hl
+	farcall CheckCurPartyMonIsFlashUser
+	pop hl
+	pop bc
+	jr nc, .next
+.add_item
+	ld a, c
+	call AddMonMenuItem
 .next
 	pop de
 	inc de

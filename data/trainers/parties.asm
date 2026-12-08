@@ -543,7 +543,7 @@ endc
 	tr_mon 47, KINGDRA @ SHELL_BELL, FEMALE
 		tr_extra SNIPER
 		tr_evs 252 SAt, 4 Spe
-		tr_moves SMOKESCREEN, HYPER_BEAM, DRAGON_PULSE, SURF
+		tr_moves SMOKESCREEN_FLASH, HYPER_BEAM, DRAGON_PULSE, SURF
 	end_trainer
 
 	def_trainer 2, "Clair"
@@ -1576,7 +1576,7 @@ Rival1Group:
 	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt
-		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN, LEER
+		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN_FLASH, LEER
 	end_trainer
 
 	def_trainer RIVAL1_6, "<RIVAL>"
@@ -1641,7 +1641,7 @@ Rival1Group:
 	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt, 32 Spe
-		tr_moves LEER, SMOKESCREEN, EMBER, QUICK_ATTACK
+		tr_moves LEER, SMOKESCREEN_FLASH, EMBER, QUICK_ATTACK
 	end_trainer
 
 	def_trainer RIVAL1_9, "<RIVAL>"
@@ -1710,7 +1710,7 @@ Rival1Group:
 	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 88 Atk, 72 SAt, 72 Spe
-		tr_moves SMOKESCREEN, FLAME_CHARGE, DIG, SWIFT
+		tr_moves SMOKESCREEN_FLASH, FLAME_CHARGE, DIG, SWIFT
 	end_trainer
 
 	def_trainer RIVAL1_12, "<RIVAL>"
@@ -1787,7 +1787,7 @@ def_trainer RIVAL1_14, "<RIVAL>"
 	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 144 SAt, 144 Spe
-		tr_moves SMOKESCREEN, REVERSAL, DIG, FLAMETHROWER
+		tr_moves SMOKESCREEN_FLASH, REVERSAL, DIG, FLAMETHROWER
 	end_trainer
 
 def_trainer RIVAL1_15, "<RIVAL>"
@@ -1856,7 +1856,7 @@ Rival2Group:
 	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt
-		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN, LEER
+		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN_FLASH, LEER
 	end_trainer
 
 	def_trainer 15, "<RIVAL>"
@@ -1921,7 +1921,7 @@ Rival2Group:
 	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt, 32 Spe
-		tr_moves LEER, SMOKESCREEN, EMBER, QUICK_ATTACK
+		tr_moves LEER, SMOKESCREEN_FLASH, EMBER, QUICK_ATTACK
 	end_trainer
 
 	def_trainer 18, "<RIVAL>"
@@ -1990,7 +1990,7 @@ Rival2Group:
 	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 88 Atk, 72 SAt, 72 Spe
-		tr_moves SMOKESCREEN, FLAME_CHARGE, DIG, SWIFT
+		tr_moves SMOKESCREEN_FLASH, FLAME_CHARGE, DIG, SWIFT
 	end_trainer
 
 	def_trainer 21, "<RIVAL>"
@@ -2067,7 +2067,7 @@ Rival2Group:
 	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 144 SAt, 144 Spe
-		tr_moves SMOKESCREEN, REVERSAL, DIG, FLAMETHROWER
+		tr_moves SMOKESCREEN_FLASH, REVERSAL, DIG, FLAMETHROWER
 	end_trainer
 
 	def_trainer 24, "<RIVAL>"
@@ -2132,7 +2132,7 @@ Rival2Group:
 	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt
-		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN, LEER
+		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN_FLASH, LEER
 	end_trainer
 
 	def_trainer 27, "<RIVAL>"
@@ -2197,7 +2197,7 @@ Rival2Group:
 	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt, 32 Spe
-		tr_moves LEER, SMOKESCREEN, EMBER, QUICK_ATTACK
+		tr_moves LEER, SMOKESCREEN_FLASH, EMBER, QUICK_ATTACK
 	end_trainer
 
 	def_trainer 30, "<RIVAL>"
@@ -2266,7 +2266,7 @@ Rival2Group:
 	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 88 Atk, 72 SAt, 72 Spe
-		tr_moves SMOKESCREEN, FLAME_CHARGE, DIG, SWIFT
+		tr_moves SMOKESCREEN_FLASH, FLAME_CHARGE, DIG, SWIFT
 	end_trainer
 
 	def_trainer 33, "<RIVAL>"
@@ -2343,7 +2343,7 @@ Rival2Group:
 	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 144 SAt, 144 Spe
-		tr_moves SMOKESCREEN, REVERSAL, DIG, FLAMETHROWER
+		tr_moves SMOKESCREEN_FLASH, REVERSAL, DIG, FLAMETHROWER
 	end_trainer
 
 	def_trainer 36, "<RIVAL>"
@@ -2408,7 +2408,7 @@ Rival2Group:
 	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt
-		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN, LEER
+		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN_FLASH, LEER
 	end_trainer
 
 	def_trainer 39, "<RIVAL>"
@@ -2473,7 +2473,7 @@ Rival2Group:
 	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt, 32 Spe
-		tr_moves LEER, SMOKESCREEN, EMBER, QUICK_ATTACK
+		tr_moves LEER, SMOKESCREEN_FLASH, EMBER, QUICK_ATTACK
 	end_trainer
 
 	def_trainer 42, "<RIVAL>"
@@ -2550,7 +2550,7 @@ Rival2Group:
 	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 88 Atk, 72 SAt, 72 Spe
-		tr_moves SMOKESCREEN, FLAME_CHARGE, DIG, SWIFT
+		tr_moves SMOKESCREEN_FLASH, FLAME_CHARGE, DIG, SWIFT
 	end_trainer
 
 	def_trainer 45, "<RIVAL>"
@@ -2631,7 +2631,7 @@ Rival2Group:
 	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 144 SAt, 144 Spe
-		tr_moves SMOKESCREEN, REVERSAL, DIG, FLAMETHROWER
+		tr_moves SMOKESCREEN_FLASH, REVERSAL, DIG, FLAMETHROWER
 	end_trainer
 
 	def_trainer 48, "<RIVAL>"
@@ -2696,7 +2696,7 @@ Rival2Group:
 	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt
-		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN, LEER
+		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN_FLASH, LEER
 	end_trainer
 
 	def_trainer 51, "<RIVAL>"
@@ -2761,7 +2761,7 @@ Rival2Group:
 	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt, 32 Spe
-		tr_moves LEER, SMOKESCREEN, EMBER, QUICK_ATTACK
+		tr_moves LEER, SMOKESCREEN_FLASH, EMBER, QUICK_ATTACK
 	end_trainer
 
 	def_trainer 54, "<RIVAL>"
@@ -2830,7 +2830,7 @@ Rival2Group:
 	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 88 Atk, 72 SAt, 72 Spe
-		tr_moves SMOKESCREEN, FLAME_CHARGE, DIG, SWIFT
+		tr_moves SMOKESCREEN_FLASH, FLAME_CHARGE, DIG, SWIFT
 	end_trainer
 
 	def_trainer 57, "<RIVAL>"
@@ -2907,7 +2907,7 @@ Rival2Group:
 	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 144 SAt, 144 Spe
-		tr_moves SMOKESCREEN, REVERSAL, DIG, FLAMETHROWER
+		tr_moves SMOKESCREEN_FLASH, REVERSAL, DIG, FLAMETHROWER
 	end_trainer
 
 	def_trainer 60, "<RIVAL>"
@@ -2972,7 +2972,7 @@ Rival2Group:
 	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt
-		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN, LEER
+		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN_FLASH, LEER
 	end_trainer
 
 	def_trainer 63, "<RIVAL>"
@@ -3037,7 +3037,7 @@ Rival2Group:
 	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt, 32 Spe
-		tr_moves LEER, SMOKESCREEN, EMBER, QUICK_ATTACK
+		tr_moves LEER, SMOKESCREEN_FLASH, EMBER, QUICK_ATTACK
 	end_trainer
 
 	def_trainer 66, "<RIVAL>"
@@ -3106,7 +3106,7 @@ Rival2Group:
 	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 88 Atk, 72 SAt, 72 Spe
-		tr_moves SMOKESCREEN, FLAME_CHARGE, DIG, SWIFT
+		tr_moves SMOKESCREEN_FLASH, FLAME_CHARGE, DIG, SWIFT
 	end_trainer
 
 	def_trainer 69, "<RIVAL>"
@@ -3183,7 +3183,7 @@ Rival2Group:
 	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 144 SAt, 144 Spe
-		tr_moves SMOKESCREEN, REVERSAL, DIG, FLAMETHROWER
+		tr_moves SMOKESCREEN_FLASH, REVERSAL, DIG, FLAMETHROWER
 	end_trainer
 
 	def_trainer 72, "<RIVAL>"
@@ -3248,7 +3248,7 @@ Rival2Group:
 	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt
-		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN, LEER
+		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN_FLASH, LEER
 	end_trainer
 
 	def_trainer 75, "<RIVAL>"
@@ -3313,7 +3313,7 @@ Rival2Group:
 	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt, 32 Spe
-		tr_moves LEER, SMOKESCREEN, EMBER, QUICK_ATTACK
+		tr_moves LEER, SMOKESCREEN_FLASH, EMBER, QUICK_ATTACK
 	end_trainer
 
 	def_trainer 78, "<RIVAL>"
@@ -3390,7 +3390,7 @@ Rival2Group:
 	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 88 Atk, 72 SAt, 72 Spe
-		tr_moves SMOKESCREEN, FLAME_CHARGE, DIG, SWIFT
+		tr_moves SMOKESCREEN_FLASH, FLAME_CHARGE, DIG, SWIFT
 	end_trainer
 
 	def_trainer 81, "<RIVAL>"
@@ -3471,7 +3471,7 @@ Rival2Group:
 	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 144 SAt, 144 Spe
-		tr_moves SMOKESCREEN, REVERSAL, DIG, FLAMETHROWER
+		tr_moves SMOKESCREEN_FLASH, REVERSAL, DIG, FLAMETHROWER
 	end_trainer
 
 	def_trainer 84, "<RIVAL>"
@@ -3536,7 +3536,7 @@ Rival2Group:
 	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt
-		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN, LEER
+		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN_FLASH, LEER
 	end_trainer
 
 	def_trainer 87, "<RIVAL>"
@@ -3601,7 +3601,7 @@ Rival2Group:
 	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt, 32 Spe
-		tr_moves LEER, SMOKESCREEN, EMBER, QUICK_ATTACK
+		tr_moves LEER, SMOKESCREEN_FLASH, EMBER, QUICK_ATTACK
 	end_trainer
 
 	def_trainer 90, "<RIVAL>"
@@ -3670,7 +3670,7 @@ Rival2Group:
 	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 88 Atk, 72 SAt, 72 Spe
-		tr_moves SMOKESCREEN, FLAME_CHARGE, DIG, SWIFT
+		tr_moves SMOKESCREEN_FLASH, FLAME_CHARGE, DIG, SWIFT
 	end_trainer
 
 	def_trainer 93, "<RIVAL>"
@@ -3747,7 +3747,7 @@ Rival2Group:
 	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 144 SAt, 144 Spe
-		tr_moves SMOKESCREEN, REVERSAL, DIG, FLAMETHROWER
+		tr_moves SMOKESCREEN_FLASH, REVERSAL, DIG, FLAMETHROWER
 	end_trainer
 
 	def_trainer 96, "<RIVAL>"
@@ -3812,7 +3812,7 @@ Rival2Group:
 	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt
-		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN, LEER
+		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN_FLASH, LEER
 	end_trainer
 
 	def_trainer 99, "<RIVAL>"
@@ -3877,7 +3877,7 @@ Rival2Group:
 	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 72 SAt, 32 Spe
-		tr_moves LEER, SMOKESCREEN, EMBER, QUICK_ATTACK
+		tr_moves LEER, SMOKESCREEN_FLASH, EMBER, QUICK_ATTACK
 	end_trainer
 
 	def_trainer 102, "<RIVAL>"
@@ -3954,7 +3954,7 @@ Rival2Group:
 	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 88 Atk, 72 SAt, 72 Spe
-		tr_moves SMOKESCREEN, FLAME_CHARGE, DIG, SWIFT
+		tr_moves SMOKESCREEN_FLASH, FLAME_CHARGE, DIG, SWIFT
 	end_trainer
 
 	def_trainer 105, "<RIVAL>"
@@ -4035,7 +4035,7 @@ Rival2Group:
 	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 144 SAt, 144 Spe
-		tr_moves SMOKESCREEN, REVERSAL, DIG, FLAMETHROWER
+		tr_moves SMOKESCREEN_FLASH, REVERSAL, DIG, FLAMETHROWER
 	end_trainer
 
 	def_trainer 108, "<RIVAL>"
@@ -4125,7 +4125,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHARCOAL, MALE
 		tr_extra SPE_UP_ATK_DOWN
 		tr_evs 204 Atk, 252 SAt
-		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH, SMOKESCREEN
+		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH, SMOKESCREEN_FLASH
 	end_trainer
 
 	def_trainer 3, "<RIVAL>"
@@ -4320,7 +4320,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHARCOAL, MALE
 		tr_extra SPE_UP_ATK_DOWN
 		tr_evs 204 Atk, 252 SAt
-		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH, SMOKESCREEN
+		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH, SMOKESCREEN_FLASH
 	end_trainer
 
 	def_trainer 9, "<RIVAL>"
@@ -4486,7 +4486,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHARCOAL, MALE
 		tr_extra SPE_UP_ATK_DOWN
 		tr_evs 204 Atk, 252 SAt
-		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH, SMOKESCREEN
+		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH, SMOKESCREEN_FLASH
 	end_trainer
 
 	def_trainer 15, "<RIVAL>"
@@ -4652,7 +4652,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHARCOAL, MALE
 		tr_extra SPE_UP_ATK_DOWN
 		tr_evs 204 Atk, 252 SAt
-		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH, SMOKESCREEN
+		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH, SMOKESCREEN_FLASH
 	end_trainer
 
 	def_trainer 21, "<RIVAL>"
@@ -4818,7 +4818,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHARCOAL, MALE
 		tr_extra SPE_UP_ATK_DOWN
 		tr_evs 204 Atk, 252 SAt
-		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH, SMOKESCREEN
+		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH, SMOKESCREEN_FLASH
 	end_trainer
 
 	def_trainer 27, "<RIVAL>"
@@ -4984,7 +4984,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHARCOAL, MALE
 		tr_extra SPE_UP_ATK_DOWN
 		tr_evs 204 Atk, 252 SAt
-		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH, SMOKESCREEN
+		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH, SMOKESCREEN_FLASH
 	end_trainer
 
 	def_trainer 33, "<RIVAL>"
@@ -5150,7 +5150,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHARCOAL, MALE
 		tr_extra SPE_UP_ATK_DOWN
 		tr_evs 204 Atk, 252 SAt
-		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH, SMOKESCREEN
+		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH, SMOKESCREEN_FLASH
 	end_trainer
 
 	def_trainer 39, "<RIVAL>"
@@ -5316,7 +5316,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHARCOAL, MALE
 		tr_extra SPE_UP_ATK_DOWN
 		tr_evs 204 Atk, 252 SAt
-		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH, SMOKESCREEN
+		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH, SMOKESCREEN_FLASH
 	end_trainer
 
 	def_trainer 45, "<RIVAL>"
@@ -5482,7 +5482,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHARCOAL, MALE
 		tr_extra SPE_UP_ATK_DOWN
 		tr_evs 204 Atk, 252 SAt
-		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH, SMOKESCREEN
+		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH, SMOKESCREEN_FLASH
 	end_trainer
 
 	def_trainer 51, "<RIVAL>"
@@ -5640,7 +5640,7 @@ Lyra1Group:
 		tr_evs 36 Spe, 36 SAt
 		tr_moves THUNDER_WAVE_GLARE, THUNDERSHOCK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, NASTY_PLOT ; default for level
 	tr_mon 18, "Cinder", QUILAVA @ ORAN_BERRY, FEMALE
-		tr_moves QUICK_ATTACK, SMOKESCREEN, EMBER, DIG
+		tr_moves QUICK_ATTACK, SMOKESCREEN_FLASH, EMBER, DIG
 		tr_evs 72 Spe
 	end_trainer
 
@@ -7645,7 +7645,7 @@ SuperNerdGroup:
 
 	def_trainer HUGH, "Hugh"
 	tr_mon LEVEL_FROM_BADGES + 9, SEADRA
-		tr_moves SMOKESCREEN, OUTRAGE, SURF, WATERFALL
+		tr_moves SMOKESCREEN_FLASH, OUTRAGE, SURF, WATERFALL
 	end_trainer
 
 	def_trainer MARKUS, "Markus"
@@ -8429,9 +8429,9 @@ PsychicGroup:
 
 	def_trainer MARK, "Mark"
 	tr_mon 14, ABRA
-		tr_moves TELEPORT, FLASH
+		tr_moves TELEPORT, SMOKESCREEN_FLASH
 	tr_mon 14, ABRA
-		tr_moves TELEPORT, FLASH
+		tr_moves TELEPORT, SMOKESCREEN_FLASH
 	tr_mon 16, KADABRA
 		tr_moves TELEPORT, CALM_MIND, CONFUSION
 	end_trainer
@@ -9305,9 +9305,9 @@ SwimmerFGroup:
 
 	def_trainer WENDY, "Wendy"
 	tr_mon 21, HORSEA
-		tr_moves WATER_GUN, SMOKESCREEN, LEER, BUBBLE_BEAM
+		tr_moves WATER_GUN, SMOKESCREEN_FLASH, LEER, BUBBLE_BEAM
 	tr_mon 21, HORSEA
-		tr_moves DRAGON_RAGE, SMOKESCREEN, LEER, BUBBLE_BEAM
+		tr_moves DRAGON_RAGE, SMOKESCREEN_FLASH, LEER, BUBBLE_BEAM
 	end_trainer
 
 	def_trainer MARY, "Mary"
@@ -9827,7 +9827,7 @@ DragonTamerGroup:
 	tr_mon 39, DRAGONAIR
 		tr_moves THUNDER_WAVE_GLARE, DRAGON_RAGE, AQUA_TAIL, BODY_SLAM
 	tr_mon 38, SEADRA
-		tr_moves SMOKESCREEN, AQUA_JET, WATER_PULSE, OUTRAGE
+		tr_moves SMOKESCREEN_FLASH, AQUA_JET, WATER_PULSE, OUTRAGE
 if DEF(FAITHFUL)
 	tr_mon 40, DRAGONAIR
 		tr_moves WRAP, DRAGON_RAGE, AQUA_TAIL, DRAGON_PULSE
@@ -10438,7 +10438,7 @@ CooltrainerMGroup:
 
 	def_trainer NICK, "Nick"
 	tr_mon 26, CHARMANDER
-		tr_moves EMBER, SMOKESCREEN, RAGE, SCARY_FACE_STRING_SHOT
+		tr_moves EMBER, SMOKESCREEN_FLASH, RAGE, SCARY_FACE_STRING_SHOT
 	tr_mon 26, SQUIRTLE
 		tr_moves DEFENSE_CURL, WATER_GUN, BITE, CURSE
 	tr_mon 26, BULBASAUR
@@ -10497,7 +10497,7 @@ CooltrainerMGroup:
 
 	def_trainer ALLEN, "Allen"
 	tr_mon 36, CHARMELEON
-		tr_moves SMOKESCREEN, METAL_CLAW, DRAGON_RAGE, FLAME_CHARGE
+		tr_moves SMOKESCREEN_FLASH, METAL_CLAW, DRAGON_RAGE, FLAME_CHARGE
 	tr_mon 35, MAGNETON
 		tr_moves THUNDER_WAVE_GLARE, THUNDERBOLT, TRI_ATTACK, FLASH_CANNON
 	end_trainer
@@ -10789,7 +10789,7 @@ endc
 	tr_mon LEVEL_FROM_BADGES + 5, CHARMELEON @ BINDING_BAND, FEMALE
 		tr_extra SOLAR_POWER, SPE_UP_DEF_DOWN
 		tr_evs 104 HP
-		tr_moves FIRE_SPIN, DRAGON_RAGE, SMOKESCREEN, PROTECT
+		tr_moves FIRE_SPIN, DRAGON_RAGE, SMOKESCREEN_FLASH, PROTECT
 	end_trainer
 
 
@@ -10853,16 +10853,16 @@ AceDuoGroup:
 
 	def_trainer DANANDCARA1, "Dan & Cara"
 	tr_mon 38, SEADRA, MALE
-		tr_moves SMOKESCREEN, WATER_PULSE, OUTRAGE, WATERFALL
+		tr_moves SMOKESCREEN_FLASH, WATER_PULSE, OUTRAGE, WATERFALL
 	tr_mon 38, SEADRA, FEMALE
-		tr_moves SMOKESCREEN, WATER_PULSE, OUTRAGE, WHIRLPOOL
+		tr_moves SMOKESCREEN_FLASH, WATER_PULSE, OUTRAGE, WHIRLPOOL
 	end_trainer
 
 	def_trainer DANANDCARA2, "Dan & Cara"
 	tr_mon 38, SEADRA, FEMALE
-		tr_moves SMOKESCREEN, WATER_PULSE, OUTRAGE, WHIRLPOOL
+		tr_moves SMOKESCREEN_FLASH, WATER_PULSE, OUTRAGE, WHIRLPOOL
 	tr_mon 38, SEADRA, MALE
-		tr_moves SMOKESCREEN, WATER_PULSE, OUTRAGE, WATERFALL
+		tr_moves SMOKESCREEN_FLASH, WATER_PULSE, OUTRAGE, WATERFALL
 	end_trainer
 
 
@@ -10960,7 +10960,7 @@ VeteranFGroup:
 	tr_mon 40, POLIWRATH @ KINGS_ROCK
 		tr_moves WATERFALL, SURF, STRENGTH, BODY_SLAM
 	tr_mon 37, FLAREON @ CHARCOAL
-		tr_moves SMOKESCREEN, FLAME_CHARGE, QUICK_ATTACK, IRON_TAIL
+		tr_moves SMOKESCREEN_FLASH, FLAME_CHARGE, QUICK_ATTACK, IRON_TAIL
 	end_trainer
 
 	def_trainer JONET, "Jonet"
@@ -11034,7 +11034,7 @@ ProtonGroup:
 	tr_mon 41, WEEZING @ CHARCOAL, MALE
 		tr_extra LEVITATE
 		tr_evs 252 SAt
-		tr_moves FIRE_BLAST, EXPLOSION, SLUDGE_BOMB, SMOKESCREEN
+		tr_moves FIRE_BLAST, EXPLOSION, SLUDGE_BOMB, SMOKESCREEN_FLASH
 	end_trainer
 
 def_trainer PROTON2, "Proton"
@@ -11070,7 +11070,7 @@ PetrelGroup:
 	tr_mon 41, WEEZING @ SILK_SCARF, MALE
 		tr_extra LEVITATE
 		tr_evs 252 HP
-		tr_moves TACKLE_SCRATCH, EXPLOSION, VENOSHOCK, SMOKESCREEN
+		tr_moves TACKLE_SCRATCH, EXPLOSION, VENOSHOCK, SMOKESCREEN_FLASH
 	tr_mon 39, RATICATE @ BLACKGLASSES, MALE | ALOLAN_FORM
 		tr_extra HUSTLE
 		tr_evs 252 Atk
@@ -11117,11 +11117,11 @@ ArcherGroup:
 	tr_mon 42, WEEZING @ BLACK_SLUDGE, MALE
 		tr_extra LEVITATE
 		tr_evs 252 HP
-		tr_moves SMOKESCREEN, WILL_O_WISP, PAIN_SPLIT, SLUDGE_BOMB
+		tr_moves SMOKESCREEN_FLASH, WILL_O_WISP, PAIN_SPLIT, SLUDGE_BOMB
 	tr_mon 44, HOUNDOOM @ KINGS_ROCK, MALE
 		tr_extra FLASH_FIRE
 		tr_evs 124 SAt, 124 Spe
-		tr_moves SMOKESCREEN, SUPER_FANG, FEINT_ATTACK, FLAMETHROWER
+		tr_moves SMOKESCREEN_FLASH, SUPER_FANG, FEINT_ATTACK, FLAMETHROWER
 	end_trainer
 
 	def_trainer ARCHER2, "Archer"
@@ -11136,11 +11136,11 @@ ArcherGroup:
 	tr_mon 28, WEEZING @ SILK_SCARF, MALE
 		tr_extra LEVITATE
 		tr_evs 88 Atk, 88 Spe
-		tr_moves WILL_O_WISP, EXPLOSION, VENOSHOCK, SMOKESCREEN
+		tr_moves WILL_O_WISP, EXPLOSION, VENOSHOCK, SMOKESCREEN_FLASH
 	tr_mon 32, HOUNDOOM @ KINGS_ROCK, MALE
 		tr_extra FLASH_FIRE
 		tr_evs 88 Spe, 88 SAt
-		tr_moves FLAMETHROWER, SMOKESCREEN, FEINT_ATTACK, SUPER_FANG
+		tr_moves FLAMETHROWER, SMOKESCREEN_FLASH, FEINT_ATTACK, SUPER_FANG
 	end_trainer
 
 

@@ -980,7 +980,7 @@ TMMartConfirmPurchase:
 	farcall GetTMHMMove
 	ld a, [wTempTMHM]
 	ld [wPutativeTMHMMove], a
-	call GetMoveName
+	call GetTMHMMoveName
 
 	ld a, MARTTEXT_COSTS_THIS_MUCH
 	call LoadBuyMenuText

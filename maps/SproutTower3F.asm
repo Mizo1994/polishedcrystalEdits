@@ -76,7 +76,7 @@ ElderLiScript:
 	opentext
 	writetext SageLiTakeThisFlashText
 	promptbutton
-	verbosegivetmhm TM_FLASH
+	verbosegivetmhm TM_SMOKESCREEN_FLASH
 	setevent EVENT_GOT_TM70_FLASH
 	setevent EVENT_BEAT_ELDER_LI
 	jumpthisopenedtext

@@ -91,7 +91,7 @@ endc
 	add_tm AVALANCHE    ; $42
 	add_tm GIGA_IMPACT  ; $43
 	add_tm U_TURN       ; $44
-	add_tm FLASH        ; $45
+	add_tm SMOKESCREEN_FLASH ; $45
 	add_tm STONE_EDGE   ; $46
 	add_tm VOLT_SWITCH  ; $47
 	add_tm SHOCKWAVE    ; $48

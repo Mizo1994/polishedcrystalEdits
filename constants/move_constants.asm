@@ -113,7 +113,7 @@
 	const RECOVER       ; $69
 	const ROCK_BLAST    ; $6a
 	const MINIMIZE      ; $6b
-	const SMOKESCREEN   ; $6c
+	const SMOKESCREEN_FLASH ; $6c (Flash for Flash users)
 	const PSYCHO_CUT ; $6d
 	const AQUA_TAIL     ; $6e
 	const DEFENSE_CURL  ; $6f
@@ -153,7 +153,7 @@
 	const WATER_PULSE   ; $91
 	const DIZZY_PUNCH   ; $92
 	const UNUSED_MOVE_11 ; $93 (free slot; Spore is now SING_HYPNOSIS for some Pokemon)
-	const FLASH         ; $94
+	const UNUSED_MOVE_12 ; $94 (free slot; Flash is now SMOKESCREEN_FLASH for Flash users)
 	const EXTRASENSORY  ; $95
 	const SIGNAL_BEAM  ; $96
 	const DRAGON_DANCE  ; $97
@@ -291,6 +291,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_LEAF_STORM         ; (Overheat move ID, Grass types)
 	const ANIM_GLARE              ; (Thunder Wave move ID, Glare users)
 	const ANIM_SPORE              ; (Sing move ID, Spore users)
+	const ANIM_FLASH              ; (Smokescreen move ID, Flash users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

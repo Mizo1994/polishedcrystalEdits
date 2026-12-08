@@ -18,6 +18,7 @@ INCLUDE "data/pokemon/draco_meteor_users.asm"
 INCLUDE "data/pokemon/leaf_storm_users.asm"
 INCLUDE "data/pokemon/glare_users.asm"
 INCLUDE "data/pokemon/spore_users.asm"
+INCLUDE "data/pokemon/flash_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -27,6 +28,22 @@ CheckSpeciesInList::
 ; input: hl = species list, c = species, b = form
 ; output: carry if found (see GetSpeciesAndFormIndexFromHL)
 	jmp GetSpeciesAndFormIndexFromHL
+
+CheckCurPartyMonIsFlashUser::
+; input: wCurPartyMon = party index
+; output: carry if that Pokemon is in FlashUsers
+	ld a, [wCurPartyMon]
+	ld hl, wPartyMon1IsEgg
+	call GetPartyLocation
+	ld a, [hl]
+	and SPECIESFORM_MASK
+	ld d, a
+	ld bc, MON_SPECIES - MON_FORM
+	add hl, bc
+	ld c, [hl]
+	ld b, d
+	ld hl, FlashUsers
+	jmp CheckSpeciesInList
 
 AdjustBattleMoveType:
 ; Some moves have a different type and accuracy depending on the Pokemon using
@@ -390,6 +407,8 @@ MoveNameVariants:
 	dw GlareUsers, .Glare
 	db SING_HYPNOSIS
 	dw SporeUsers, .Spore
+	db SMOKESCREEN_FLASH
+	dw FlashUsers, .Flash
 	db FIRE_PUNCH
 	dw ElemFangUsers, .FireFang
 	db ICE_PUNCH
@@ -416,6 +435,7 @@ MoveNameVariants:
 .LeafStorm:   db "Leaf Storm@"
 .Glare:       db "Glare@"
 .Spore:       db "Spore@"
+.Flash:       db "Flash@"
 .FireFang:    db "Fire Fang@"
 .IceFang:     db "Ice Fang@"
 .ThunderFang: db "Thunder Fang@"
