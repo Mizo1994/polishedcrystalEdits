@@ -162,7 +162,7 @@ BattleAnimations::
 	fardw BattleAnim_RockSlide
 	fardw BattleAnim_HyperFang
 	fardw BattleAnim_BulkUp
-	fardw2 BattleAnim2_DracoMeteor
+	fardw2 BattleAnim2_Overheat
 	fardw BattleAnim_TriAttack
 	fardw BattleAnim_SuperFang
 	fardw BattleAnim_Slash
@@ -283,6 +283,8 @@ endc
 	fardw2 BattleAnim2_StoneAxe
 	fardw BattleAnim_StringShot
 	fardw2 BattleAnim2_SpiderWeb
+	fardw2 BattleAnim2_DracoMeteor
+	fardw2 BattleAnim2_LeafStorm
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

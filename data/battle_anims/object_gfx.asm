@@ -93,6 +93,7 @@ AnimObjGFX:
 	battleanimgfx  1 ; ANIM_GFX_PLAYERHEAD
 	battleanimgfx  1 ; ANIM_GFX_ENEMYFEET
 	battleanimgfx 13, AnimObjMeteorGFX
+	battleanimgfx  6, AnimObjLeafStormGFX
 	battleanimgfx 18, AnimObjDrillGFX
 	battleanimgfx 10, AnimObjPokeBallBGGFX
 	assert_table_length NUM_ANIM_GFX + 1

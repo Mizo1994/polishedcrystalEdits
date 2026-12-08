@@ -3649,7 +3649,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, INFERNAL_PARADE ; TEMP TEST (was Growl)
 	learnset 1, CEASELESS_EDGE_STONE_AXE ; TEMP TEST (shows as Cease. Edge)
-	learnset 1, QUIVER_DANCE ; TEMP TEST
+	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Leaf Storm)
 	learnset 6, RAZOR_LEAF
 	learnset 9, POISONPOWDER
 	learnset 12, HEALINGLIGHT ; Synthesis → similar move
@@ -3715,7 +3715,7 @@ endc
 
 	evos_attacks Cyndaquil
 	evo_data EVOLVE_LEVEL, 14, QUILAVA
-	learnset 1, PSYCHO_CUT ; TEMP TEST (was Tackle)
+	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Draco Meteor)
 	learnset 1, CEASELESS_EDGE_STONE_AXE ; TEMP TEST (shows as Stone Axe)
 	learnset 1, FELL_STINGER ; TEMP TEST (was Metronome/Transform)
 	learnset 1, FIERY_DANCE ; TEMP TEST
@@ -3798,7 +3798,7 @@ endc
 	evos_attacks Totodile
 	evo_data EVOLVE_LEVEL, 18, CROCONAW
 	learnset 1, CHARGE_BEAM ; TEMP TEST
-	learnset 1, DRACO_METEOR ; TEMP TEST
+	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST
 	learnset 1, HEAD_SMASH ; TEMP TEST (was Metronome/Transform)
 	learnset 1, DRILL_RUN ; TEMP TEST
 	learnset 6, WATER_GUN

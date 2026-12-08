@@ -256,6 +256,8 @@ BattleAnimFrameData:
 	dw .Frameset_MeteorBig               ; BATTLEANIMFRAMESET_METEOR_BIG
 	dw .Frameset_MeteorSmall             ; BATTLEANIMFRAMESET_METEOR_SMALL
 	dw .Frameset_DrillRun                ; BATTLEANIMFRAMESET_DRILL_RUN
+	dw .Frameset_LeafStormBigLeaf        ; BATTLEANIMFRAMESET_LEAF_STORM_BIG_LEAF
+	dw .Frameset_LeafStormSmallLeaf      ; BATTLEANIMFRAMESET_LEAF_STORM_SMALL_LEAF
 	assert_table_length NUM_BATTLEANIMFRAMESETS
 
 ; OAM index (see battle/objects/oam.asm), flip flags / duration
@@ -1776,4 +1778,18 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_DRILL_RUN_1,  1
 	battleoamframe BATTLEANIMOAMSET_DRILL_RUN_2,  1
 	battleoamframe BATTLEANIMOAMSET_DRILL_RUN_3,  1
+	battleoamrestart
+
+.Frameset_LeafStormBigLeaf:
+	battleoamframe BATTLEANIMOAMSET_1B,  1
+	battleoamframe BATTLEANIMOAMSET_1B,  1, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_1B,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_1B,  1, B_OAM_YFLIP
+	battleoamrestart
+
+.Frameset_LeafStormSmallLeaf:
+	battleoamframe BATTLEANIMOAMSET_0F,  1
+	battleoamframe BATTLEANIMOAMSET_0F,  1, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_0F,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_0F,  1, B_OAM_YFLIP
 	battleoamrestart

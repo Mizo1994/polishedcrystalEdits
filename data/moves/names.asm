@@ -159,7 +159,7 @@ MoveNames::
 	li "Rock Slide"
 	li "Hyper Fang"
 	li "Bulk Up"
-	li "Draco Meteor"
+	li "Overheat"
 	li "Tri Attack"
 	li "Super Fang"
 	li "Slash"

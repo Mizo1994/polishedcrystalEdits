@@ -472,3 +472,103 @@ BattleAnim2_ChargeBeam:
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
 	anim_wait 48
 	anim_ret
+
+BattleAnim2_Overheat:
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_FIRE
+	anim_2gfx ANIM_GFX_FIRE, ANIM_GFX_SMOKE_PUFF
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+	anim_sound 63, 1, SFX_OUTRAGE
+	anim_wait 72
+	anim_setobjpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_FIRE
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $44, $2, $0
+	anim_sound 63, 1, SFX_EMBER
+.loop
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $0
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $28
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $30
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $38
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $20
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $8
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $18
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $4
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $2b
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $14
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $3b
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $24
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $b
+	anim_wait 12
+	anim_clearobjs
+	anim_loop 5, .loop
+	anim_sound 63, 1, SFX_BURN
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $6
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $2c
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $10
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $1d
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $39
+	anim_wait 16
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_sound 63, 1, SFX_BALL_POOF
+.loop2
+	anim_obj ANIM_OBJ_SCALD_STEAM, 36, 84, $30
+	anim_obj ANIM_OBJ_SCALD_STEAM, 120, 46, $30
+	anim_wait 1
+	anim_obj ANIM_OBJ_SCALD_STEAM, 60, 96, $30
+	anim_obj ANIM_OBJ_SCALD_STEAM, 144, 34, $30
+	anim_wait 8
+	anim_loop 6, .loop2
+	anim_wait 32
+	anim_ret
+
+BattleAnim2_LeafStorm:
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GREEN
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GREEN
+	anim_4gfx ANIM_GFX_VORTEX, ANIM_GFX_LEAF_STORM, ANIM_GFX_WIND_BG, ANIM_GFX_SWIRL
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $6, $0
+	anim_obj ANIM_OBJ_AGILITY, 8, 24, $10
+	anim_obj ANIM_OBJ_AGILITY, 8, 48, $2
+	anim_wait 4
+	anim_obj ANIM_OBJ_AGILITY, 8, 56, $c
+	anim_obj ANIM_OBJ_AGILITY, 8, 80, $4
+	anim_obj ANIM_OBJ_AGILITY, 8, 104, $e
+	anim_sound 63, 1, SFX_OUTRAGE
+.loop
+	anim_obj ANIM_OBJ_SWIRL_SHORT, 44, 96, $0
+	anim_wait 8
+	anim_loop 4, .loop
+	anim_obj ANIM_OBJ_VORTEX, 44, 96, $0
+	anim_wait 32
+	anim_clearobjs
+	anim_setobjpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_GREEN
+	anim_obj ANIM_OBJ_VORTEX, 44, 96, $0
+	anim_bgeffect ANIM_BG_ALTERNATE_HUES, $0, $2, $0
+	anim_obj ANIM_OBJ_LEAF_STORM_SMALL_LEAF, 44, 80, $18
+	anim_wait 2
+	anim_obj ANIM_OBJ_LEAF_STORM_BIG_LEAF, 44, 92, $18
+	anim_wait 2
+	anim_obj ANIM_OBJ_LEAF_STORM_SMALL_LEAF, 44, 112, $18
+	anim_wait 2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $2, $0
+.loop2
+	anim_sound 63, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_LEAF_STORM_BIG_LEAF, 44, 96, $18
+	anim_wait 2
+	anim_obj ANIM_OBJ_LEAF_STORM_SMALL_LEAF, 44, 80, $18
+	anim_wait 2
+	anim_sound 63, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_LEAF_STORM_SMALL_LEAF, 44, 112, $18
+	anim_wait 2
+	anim_obj ANIM_OBJ_LEAF_STORM_SMALL_LEAF, 44, 80, $18
+	anim_wait 2
+	anim_sound 63, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_LEAF_STORM_BIG_LEAF, 44, 92, $18
+	anim_wait 2
+	anim_obj ANIM_OBJ_LEAF_STORM_SMALL_LEAF, 44, 112, $18
+	anim_wait 2
+	anim_loop 5, .loop2
+	anim_incbgeffect ANIM_BG_SHAKE_SCREEN_X
+	anim_sound 63, 1, SFX_RAZOR_WIND
+	anim_wait 4
+	anim_sound 63, 1, SFX_RAZOR_WIND
+	anim_wait 32
+	anim_ret

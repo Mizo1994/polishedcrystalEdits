@@ -160,7 +160,7 @@ MoveDescriptions::
 	dw RockSlideDescription
 	dw HyperFangDescription
 	dw BulkUpDescription
-	dw DracoMeteorDescription
+	dw OverheatDescription
 	dw TriAttackDescription
 	dw SuperFangDescription
 	dw SlashDescription
@@ -1045,9 +1045,9 @@ RestDescription:
 	next "to fully recover."
 	done
 
-DracoMeteorDescription:
-	text "Rains meteors, then"
-	next "lowers Sp.Atk by 2."
+OverheatDescription:
+	text "A powerful attack."
+	next "Sp.Atk falls by 2."
 	done
 
 TriAttackDescription:

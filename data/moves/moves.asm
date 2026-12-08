@@ -209,7 +209,7 @@ endc
 	move ROCK_SLIDE,      EFFECT_FLINCH_HIT,         80, ROCK,       95, 15,  30, PHYSICAL
 	move HYPER_FANG,      EFFECT_FLINCH_HIT,         80, NORMAL,     95, 15,  30, PHYSICAL
 	move BULK_UP,         EFFECT_BULK_UP,             0, FIGHTING,   -1, 20,   0, STATUS
-	move DRACO_METEOR,    EFFECT_OVERHEAT,          130, DRAGON,     90,  5,   0, SPECIAL
+	move OVERHEAT_LEAF_DRACO, EFFECT_OVERHEAT,        130, FIRE,       90,  5,   0, SPECIAL
 	move TRI_ATTACK,      EFFECT_TRI_ATTACK,         85, NORMAL,    100, 10,  30, SPECIAL
 	move SUPER_FANG,      EFFECT_SUPER_FANG,          1, NORMAL,     95, 10,   0, PHYSICAL
 	move SLASH,           EFFECT_NORMAL_HIT,         70, NORMAL,    100, 20,   0, PHYSICAL

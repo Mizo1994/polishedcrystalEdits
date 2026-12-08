@@ -165,7 +165,7 @@
 	const ROCK_SLIDE    ; $9d
 	const HYPER_FANG    ; $9e
 	const BULK_UP       ; $9f
-	const DRACO_METEOR  ; $a0
+	const OVERHEAT_LEAF_DRACO ; $a0 (Overheat; Leaf Storm for Grass, Draco Meteor for Dragon)
 	const TRI_ATTACK    ; $a1
 	const SUPER_FANG    ; $a2
 	const SLASH         ; $a3
@@ -287,6 +287,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_STONE_AXE          ; (Ceaseless Edge move ID, Kleavor)
 	const ANIM_STRING_SHOT        ; (Scary Face move ID)
 	const ANIM_SPIDER_WEB         ; (Mean Look move ID)
+	const ANIM_DRACO_METEOR       ; (Overheat move ID, Dragon types)
+	const ANIM_LEAF_STORM         ; (Overheat move ID, Grass types)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

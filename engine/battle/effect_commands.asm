@@ -6781,6 +6781,15 @@ CheckBattleAnimSubstitution:
 	ld de, ANIM_ACID_ARMOR
 	ld hl, AcidArmorUsers
 	jp z, .check_species_list
+	cp OVERHEAT_LEAF_DRACO
+	ld de, ANIM_DRACO_METEOR
+	ld hl, DracoMeteorUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
+	cp OVERHEAT_LEAF_DRACO
+	ld de, ANIM_LEAF_STORM
+	ld hl, LeafStormUsers
+	jp z, .check_species_list
 	cp TACKLE_SCRATCH
 	ld de, ANIM_SCRATCH
 	ld hl, ScratchUsers
