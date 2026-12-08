@@ -20,4 +20,5 @@ NightShadeUsers:
 	dp DUSKULL
 	dp DUSCLOPS
 	dp DUSKNOIR
+	dp DECIDUEYE, HISUIAN_FORM
 	dw 0
