@@ -3718,6 +3718,7 @@ endc
 	evos_attacks Cyndaquil
 	evo_data EVOLVE_LEVEL, 14, QUILAVA
 	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Draco Meteor)
+	learnset 1, GROWL ; TEMP TEST (non-damaging)
 	; TEST-DISABLED	learnset 1, LEECH_LIFE ; TEMP TEST (Horn Leech)
 	; TEST-DISABLED	learnset 1, SHOCKWAVE ; TEMP TEST
 	; TEST-DISABLED	learnset 1, STRANGE_STEAM ; TEMP TEST
