@@ -6787,11 +6787,6 @@ CheckBattleAnimSubstitution:
 	ld hl, NightShadeUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
-	cp FUTURE_SIGHT
-	ld de, ANIM_METEOR_SHOWER
-	ld hl, MeteorShowerUsers
-	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp SMOKESCREEN_FLASH
 	ld de, ANIM_FLASH
 	ld hl, FlashUsers

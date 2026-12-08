@@ -290,7 +290,6 @@ endc
 	fardw BattleAnim_Flash
 	fardw BattleAnim_NightShade
 	fardw2 BattleAnim2_MirrorShot
-	fardw2 BattleAnim2_MeteorShower
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn
