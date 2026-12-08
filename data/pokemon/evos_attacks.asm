@@ -3718,7 +3718,7 @@ endc
 	evos_attacks Cyndaquil
 	evo_data EVOLVE_LEVEL, 14, QUILAVA
 	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Draco Meteor)
-	learnset 1, SING_HYPNOSIS ; TEMP TEST (Spore)
+	learnset 1, TACKLE_SCRATCH ; TEMP TEST (Tackle)
 	learnset 1, SHOCKWAVE ; TEMP TEST
 	learnset 1, STRANGE_STEAM ; TEMP TEST
 	learnset 8, EMBER
