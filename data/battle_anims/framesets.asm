@@ -969,15 +969,15 @@ BattleAnimFrameData:
 	battleoamdelete
 
 .Frameset_6b:
-	battleoamframe BATTLEANIMOAMSET_61,  4
-	battleoamframe BATTLEANIMOAMSET_62,  4
-	battleoamframe BATTLEANIMOAMSET_63,  4
+	battleoamframe BATTLEANIMOAMSET_61,  2
+	battleoamframe BATTLEANIMOAMSET_62,  2
+	battleoamframe BATTLEANIMOAMSET_63,  2
 	battleoamend
 
 .Frameset_6c:
-	battleoamframe BATTLEANIMOAMSET_65,  4
-	battleoamframe BATTLEANIMOAMSET_66,  4
-	battleoamframe BATTLEANIMOAMSET_67,  4
+	battleoamframe BATTLEANIMOAMSET_65,  2
+	battleoamframe BATTLEANIMOAMSET_66,  2
+	battleoamframe BATTLEANIMOAMSET_67,  2
 	battleoamend
 
 .Frameset_6d:
