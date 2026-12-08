@@ -115,6 +115,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_RadialMoveIn
 	dw BattleAnimFunction_NightSlash
 	dw BattleAnimFunction_SteamEngulf
+	dw BattleAnimFunction_MeteorFall
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -4108,6 +4109,44 @@ BattleAnimFunction_RainSandstorm:
 	add hl, bc
 	ld a, [hl]
 	add $4
+	ld [hl], a
+	ret
+
+BattleAnimFunction_MeteorFall:
+; Same movement as RainSandstorm (param 2). The engine already mirrors the
+; position and x offset when the foe is the user; the sprite itself is mirrored
+; here so the meteor's head leads in its direction of travel.
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .init
+	dw .fall
+
+.init:
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .done_init
+	ld hl, BATTLEANIMSTRUCT_OAMFLAGS
+	add hl, bc
+	ld a, [hl]
+	xor OAM_XFLIP
+	ld [hl], a
+.done_init
+	jmp BattleAnim_IncAnonJumptableIndex
+
+.fall:
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld a, [hl]
+	add $4
+	cp $70
+	jr c, .dont_reset_y_offset
+	xor a
+.dont_reset_y_offset
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld a, [hl]
+	add $8
 	ld [hl], a
 	ret
 
