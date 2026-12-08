@@ -705,7 +705,7 @@ BattleAnim2_StrangeSteam:
 	anim_wait 3
 	anim_obj ANIM_OBJ_STEAM_ENGULF_GREEN, 132, 68, $2a
 	anim_wait 3
-	anim_loop 7, .engulf
-	anim_wait 28
+	anim_loop 6, .engulf
+	anim_wait 32
 	anim_clearobjs
 	anim_ret
