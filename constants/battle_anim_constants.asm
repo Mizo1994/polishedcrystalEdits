@@ -353,6 +353,8 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_LARGE_NEEDLE
 	const ANIM_OBJ_LARGE_STUCK_NEEDLE
 	const ANIM_OBJ_TINY_RISING_ORB
+	const ANIM_OBJ_SPINNING_CRESCENT
+	const ANIM_OBJ_PSYCHO_CUT
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -716,6 +718,7 @@ DEF FIRST_DYNAMIC_FRAMESET EQU const_value
 	const BATTLEANIMFRAMESET_POISON_JAB
 	const BATTLEANIMFRAMESET_CUT_HORIZONTAL
 	const BATTLEANIMFRAMESET_SUCKER_PUNCH
+	const BATTLEANIMFRAMESET_BIG_WHIP_NE
 DEF NUM_BATTLEANIMFRAMESETS EQU const_value
 
 ; BattleAnimOAMData indexes (see data/battle_anims/oam.asm)

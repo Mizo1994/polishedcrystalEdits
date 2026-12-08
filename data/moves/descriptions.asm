@@ -109,7 +109,7 @@ MoveDescriptions::
 	dw RockBlastDescription
 	dw MinimizeDescription
 	dw SmokescreenDescription
-	dw ConfuseRayDescription
+	dw XScissorDescription
 	dw AquaTailDescription
 	dw DefenseCurlDescription
 	dw BarrierDescription

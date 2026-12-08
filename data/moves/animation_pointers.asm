@@ -111,7 +111,7 @@ BattleAnimations::
 	fardw BattleAnim_RockBlast
 	fardw BattleAnim_Minimize
 	fardw BattleAnim_Smokescreen
-	fardw BattleAnim_Scratch ; free slot (was Confuse Ray)
+	fardw2 BattleAnim2_PsychoCut
 	fardw BattleAnim_AquaTail
 	fardw BattleAnim_DefenseCurl
 	fardw BattleAnim_Barrier

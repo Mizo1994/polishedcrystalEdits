@@ -252,6 +252,7 @@ BattleAnimFrameData:
 	dw .Frameset_PoisonJab               ; BATTLEANIMFRAMESET_POISON_JAB
 	dw .Frameset_CutHorizontal           ; BATTLEANIMFRAMESET_CUT_HORIZONTAL
 	dw .Frameset_SuckerPunch             ; BATTLEANIMFRAMESET_SUCKER_PUNCH
+	dw .Frameset_BigWhip_NE              ; BATTLEANIMFRAMESET_BIG_WHIP_NE
 	assert_table_length NUM_BATTLEANIMFRAMESETS
 
 ; OAM index (see battle/objects/oam.asm), flip flags / duration
@@ -1701,6 +1702,10 @@ BattleAnimFrameData:
 
 .Frameset_SuckerPunch:
 	battleoamframe BATTLEANIMOAMSET_FC,  8, B_OAM_XFLIP
+	battleoamend
+
+.Frameset_BigWhip_NE:
+	battleoamframe BATTLEANIMOAMSET_BIG_WHIP_1,  8, B_OAM_YFLIP
 	battleoamend
 
 .Frameset_HoneClawsLeft:

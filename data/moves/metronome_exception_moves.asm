@@ -2,7 +2,6 @@
 
 MetronomeExcepts:
 	db NO_MOVE
-	db UNUSED_MOVE_9
 	db UNUSED_MOVE_10
 	db UNUSED_MOVE_12
 	db UNUSED_MOVE_13

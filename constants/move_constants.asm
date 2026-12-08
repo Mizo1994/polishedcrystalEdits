@@ -114,7 +114,7 @@
 	const ROCK_BLAST    ; $6a
 	const MINIMIZE      ; $6b
 	const SMOKESCREEN   ; $6c
-	const UNUSED_MOVE_9 ; $6d (free slot; Confuse Ray is now SUPERSONIC_CONFUSE_RAY_SWEET_KISS for some Pokemon)
+	const PSYCHO_CUT ; $6d
 	const AQUA_TAIL     ; $6e
 	const DEFENSE_CURL  ; $6f
 	const BARRIER_IRON_DEFENSE_ACID_ARMOR       ; $70

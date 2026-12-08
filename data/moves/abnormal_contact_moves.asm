@@ -17,6 +17,7 @@ AbnormalContactMoves:
 	db PAY_DAY
 	db PIN_MISSILE
 	db POISON_STING
+	db PSYCHO_CUT
 	db RAZOR_LEAF
 	db ROCK_BLAST
 	db ROCK_SLIDE

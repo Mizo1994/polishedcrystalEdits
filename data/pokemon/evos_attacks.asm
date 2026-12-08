@@ -3715,7 +3715,7 @@ endc
 
 	evos_attacks Cyndaquil
 	evo_data EVOLVE_LEVEL, 14, QUILAVA
-	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; TEMP TEST (was Tackle) - plain Supersonic
+	learnset 1, PSYCHO_CUT ; TEMP TEST (was Tackle)
 	learnset 1, CEASELESS_EDGE_STONE_AXE ; TEMP TEST (shows as Stone Axe)
 	learnset 1, FELL_STINGER ; TEMP TEST (was Metronome/Transform)
 	learnset 1, GROWTH ; TEMP TEST (shows as Work Up)

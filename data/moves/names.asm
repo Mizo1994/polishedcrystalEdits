@@ -108,7 +108,7 @@ MoveNames::
 	li "Rock Blast"
 	li "Minimize"
 	li "Smokescreen"
-	li "Unused 9"
+	li "Psycho Cut"
 	li "Aqua Tail"
 	li "Defense Curl"
 	li "Barrier"
