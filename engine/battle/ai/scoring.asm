@@ -744,8 +744,16 @@ AI_Smart_Roar:
 
 AI_Smart_Wish:
 ; Like healing, but the HP arrives next turn, so don't bother when the
-; user is likely to be knocked out first (below 25% HP).
+; user is likely to be knocked out first (below 25% HP), unless the user
+; has Protect to cover the turn the wish comes true.
 	call AI_Smart_Heal
+	ld b, EFFECT_PROTECT
+	call AIHasMoveEffect
+	jr nc, .no_protect
+	dec [hl]
+	ret
+
+.no_protect
 	push hl
 	call GetQuarterMaxHP
 	call CompareHP
@@ -1471,6 +1479,16 @@ AI_Smart_Protect:
 	ld a, [wEnemyProtectCount]
 	and a
 	jr nz, .greatly_discourage
+
+	; Wish comes true at the end of this turn: protect so the heal isn't wasted
+	ld a, [wEnemyWishCount]
+	dec a
+	jr nz, .no_wish
+	dec [hl]
+	dec [hl]
+	dec [hl]
+	ret
+.no_wish
 
 	ld a, [wPlayerSubStatus2]
 	bit SUBSTATUS_LOCK_ON, a
