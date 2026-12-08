@@ -3649,7 +3649,7 @@ endc
 	evos_attacks Chikorita
 	evo_data EVOLVE_LEVEL, 16, BAYLEEF
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, THUNDER_WAVE_GLARE ; TEMP TEST (Glare)
+	learnset 1, AGILITY ; TEMP TEST (Rock Polish)
 	learnset 1, CEASELESS_EDGE_STONE_AXE ; TEMP TEST (shows as Cease. Edge)
 	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Leaf Storm)
 	learnset 6, RAZOR_LEAF

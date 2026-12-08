@@ -20,6 +20,7 @@ INCLUDE "data/pokemon/glare_users.asm"
 INCLUDE "data/pokemon/spore_users.asm"
 INCLUDE "data/pokemon/flash_users.asm"
 INCLUDE "data/pokemon/night_shade_users.asm"
+INCLUDE "data/pokemon/rock_polish_users.asm"
 INCLUDE "data/pokemon/mirror_shot_users.asm"
 
 MilkDrinkUsers:
@@ -113,6 +114,9 @@ MoveStatVariants:
 	db SEISMIC_TOSS
 	dw NightShadeUsers
 	db GHOST, 0
+	db AGILITY
+	dw RockPolishUsers
+	db ROCK, 0
 	db OCTAZOOKA
 	dw MirrorShotUsers
 	db STEEL, 0
@@ -512,6 +516,8 @@ MoveNameVariants:
 	dw FlashUsers, .Flash
 	db SEISMIC_TOSS
 	dw NightShadeUsers, .NightShade
+	db AGILITY
+	dw RockPolishUsers, .RockPolish
 	db OCTAZOOKA
 	dw MirrorShotUsers, .MirrorShot
 	db FIRE_PUNCH
@@ -542,6 +548,7 @@ MoveNameVariants:
 .Spore:       db "Spore@"
 .Flash:       db "Flash@"
 .NightShade:  db "Night Shade@"
+.RockPolish:  db "Rock Polish@"
 .MirrorShot:  db "Mirror Shot@"
 .FireFang:    db "Fire Fang@"
 .IceFang:     db "Ice Fang@"
