@@ -6791,6 +6791,11 @@ CheckBattleAnimSubstitution:
 	ld hl, MeteorShowerUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
+	cp LEECH_LIFE
+	ld de, ANIM_HORN_LEECH
+	ld hl, HornLeechUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
 	cp SMOKESCREEN_FLASH
 	ld de, ANIM_FLASH
 	ld hl, FlashUsers

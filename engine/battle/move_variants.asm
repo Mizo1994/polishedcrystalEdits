@@ -23,6 +23,7 @@ INCLUDE "data/pokemon/flash_users.asm"
 INCLUDE "data/pokemon/night_shade_users.asm"
 INCLUDE "data/pokemon/rock_polish_users.asm"
 INCLUDE "data/pokemon/meteor_shower_users.asm"
+INCLUDE "data/pokemon/horn_leech_users.asm"
 INCLUDE "data/pokemon/mirror_shot_users.asm"
 
 MilkDrinkUsers:
@@ -122,6 +123,9 @@ MoveStatVariants:
 	db FUTURE_SIGHT
 	dw MeteorShowerUsers
 	db ROCK, 0
+	db LEECH_LIFE
+	dw HornLeechUsers
+	db GRASS, 0
 	db OCTAZOOKA
 	dw MirrorShotUsers
 	db STEEL, 0
@@ -525,6 +529,8 @@ MoveNameVariants:
 	dw RockPolishUsers, .RockPolish
 	db FUTURE_SIGHT
 	dw MeteorShowerUsers, .MeteorShower
+	db LEECH_LIFE
+	dw HornLeechUsers, .HornLeech
 	db OCTAZOOKA
 	dw MirrorShotUsers, .MirrorShot
 	db FIRE_PUNCH
@@ -557,6 +563,7 @@ MoveNameVariants:
 .NightShade:  db "Night Shade@"
 .RockPolish:  db "Rock Polish@"
 .MeteorShower: db "MeteorShower@"
+.HornLeech:   db "Horn Leech@"
 .MirrorShot:  db "Mirror Shot@"
 .FireFang:    db "Fire Fang@"
 .IceFang:     db "Ice Fang@"
