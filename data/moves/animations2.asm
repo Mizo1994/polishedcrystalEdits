@@ -339,12 +339,25 @@ BattleAnim2_FieryDance:
 	anim_loop 4, .user
 	anim_wait 72
 .target
+	; ring of flames around the target, with the same rising orbs
 	anim_sound 63, 1, SFX_EMBER
 	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $0
 	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $10
 	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $20
 	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $30
-	anim_wait 8
-	anim_loop 4, .target
+	anim_obj ANIM_OBJ_TINY_RISING_ORB, 140, 60, $30
+	anim_wait 4
+	anim_obj ANIM_OBJ_TINY_RISING_ORB, 124, 60, $20
+	anim_wait 4
+	anim_sound 63, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $0
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $10
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $20
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $30
+	anim_obj ANIM_OBJ_TINY_RISING_ORB, 144, 76, $10
+	anim_wait 4
+	anim_obj ANIM_OBJ_TINY_RISING_ORB, 120, 76, $0
+	anim_wait 4
+	anim_loop 2, .target
 	anim_wait 48
 	anim_ret
