@@ -274,13 +274,45 @@ GetTempMonMoveType::
 	push bc
 	call GetTempMonMoveVariant
 	ld a, d
-	jr c, .done
+	jr c, .got_type
 	ld hl, Moves + MOVE_TYPE
 	call GetCurMoveProperty
-.done
+.got_type
+	and a ; cp NORMAL
+	call z, .ApplyAteAbility
 	pop bc
 	pop de
 	pop hl
+	ret
+
+.ApplyAteAbility:
+; Pixilate/Galvanize turn damaging Normal moves into Fairy/Electric moves
+; (see AteAbilities and GetPlayerMoveDisplayType). Returns the type in a.
+	ld hl, Moves + MOVE_CATEGORY
+	call GetCurMoveProperty
+	cp STATUS
+	jr z, .normal
+	ld hl, Moves + MOVE_EFFECT
+	call GetCurMoveProperty
+	cp EFFECT_STATIC_DAMAGE
+	jr z, .normal
+	cp EFFECT_SUPER_FANG
+	jr z, .normal
+	ld hl, wTempMonPersonality
+	ld a, [wTempMonSpecies]
+	ld c, a
+	call GetAbility
+	ld a, b
+	cp PIXILATE
+	ld a, FAIRY
+	ret z
+	ld a, b
+	cp GALVANIZE
+	ld a, ELECTRIC
+	ret z
+.normal
+	assert NORMAL == 0
+	xor a
 	ret
 
 GetTempMonMoveAccuracy::
