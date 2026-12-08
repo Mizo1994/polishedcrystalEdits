@@ -293,6 +293,7 @@ endc
 	fardw2 BattleAnim2_MeteorShower
 	fardw2 BattleAnim2_HornLeech
 	fardw2 BattleAnim2_RockPolish
+	fardw2 BattleAnim2_WishHeal
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

@@ -513,6 +513,10 @@ HandleWish:
 	farcall CheckFullHP
 	pop bc
 	ret z
+	push bc
+	ld de, ANIM_WISH_HEAL
+	call PlayBattleAnimDE
+	pop bc
 	farcall RestoreHP
 	ld hl, RegainedHealthText
 	jmp StdBattleTextbox
