@@ -3802,6 +3802,7 @@ endc
 	evo_data EVOLVE_LEVEL, 18, CROCONAW
 	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Overheat)
 	learnset 1, OCTAZOOKA ; TEMP TEST (Mirror Shot)
+	learnset 1, MEAN_LOOK_SPIDER_WEB ; TEMP TEST (Spider Web)
 	learnset 1, HEAD_SMASH ; TEMP TEST (was Metronome/Transform)
 	learnset 1, SHOCKWAVE ; TEMP TEST
 	learnset 6, WATER_GUN
