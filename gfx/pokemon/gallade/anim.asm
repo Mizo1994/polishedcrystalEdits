@@ -1,9 +1,6 @@
-	frame 1, 05
-	frame 2, 08
-	frame 1, 05
-	frame 0, 06
+	frame 1, 08
+	frame 2, 36
 	frame 3, 06
-	frame 0, 06
-	frame 4, 06
-	frame 0, 06
+	frame 4, 36
+	frame 5, 08
 	endanim

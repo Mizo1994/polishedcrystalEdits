@@ -1,2 +1,2 @@
-	frame 1, 06
+	frame 3, 12
 	endanim
