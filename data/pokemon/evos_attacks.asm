@@ -3617,6 +3617,7 @@ endc
 	learnset 1, CONFUSION
 	learnset 1, DISABLE
 	learnset 10, SAFEGUARD
+	learnset 10, THUNDER_WAVE_GLARE
 	learnset 19, SWIFT
 	learnset 28, FUTURE_SIGHT
 	learnset 37, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Psych Up → Barrier
@@ -3635,6 +3636,7 @@ endc
 	learnset 1, CONFUSION ; LGPE move
 	learnset 10, HEADBUTT ; Mega Punch → TM move
 	learnset 20, METRO_TRANSFORM
+	learnset 20, THUNDER_WAVE_GLARE
 	learnset 30, PSYCHIC_M
 	learnset 40, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 50, ANCIENTPOWER
@@ -4139,6 +4141,7 @@ endc
 	learnset 9, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 13, SING_HYPNOSIS ; Yawn → similar move
 	learnset 17, ENCORE
+	learnset 20, THUNDER_WAVE_GLARE
 	learnset 21, DIZZY_PUNCH ; Follow Me → new move
 	learnset 23, TRI_ATTACK
 	learnset 25, HEAL_BELL ; Bestow → HGSS tutor move
@@ -4160,6 +4163,7 @@ endc
 	learnset 9, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 13, SING_HYPNOSIS ; Yawn → similar move
 	learnset 17, ENCORE
+	learnset 20, THUNDER_WAVE_GLARE
 	learnset 21, DIZZY_PUNCH ; Follow Me → new move
 	learnset 23, TRI_ATTACK
 	learnset 25, HEAL_BELL ; Bestow → HGSS tutor move
@@ -5556,6 +5560,7 @@ evos_attacks Smeargle
 	learnset 1, LEER
 	learnset 8, THUNDERSHOCK
 	learnset 15, ROAR
+	learnset 20, THUNDER_WAVE_GLARE
 	learnset 22, QUICK_ATTACK
 	learnset 29, SPARK
 	learnset 36, REFLECT
@@ -5676,6 +5681,7 @@ evos_attacks Smeargle
 	learnset 1, ROAR ; Whirlwind → similar move
 	learnset 9, GUST
 	learnset 15, DRAGONBREATH ; Dragon Rush → GSC TM move
+	learnset 20, THUNDER_WAVE_GLARE
 	learnset 23, EXTRASENSORY
 	learnset 29, RAIN_DANCE
 	learnset 37, HYDRO_PUMP
@@ -5693,6 +5699,7 @@ evos_attacks Smeargle
 	learnset 1, ROAR ; Whirlwind → similar move
 	learnset 9, GUST
 	learnset 15, DRAGONBREATH ; Brave Bird → GSC TM move
+	learnset 20, THUNDER_WAVE_GLARE
 	learnset 23, EXTRASENSORY
 	learnset 29, SUNNY_DAY
 	learnset 37, FIRE_BLAST
@@ -5713,6 +5720,7 @@ evos_attacks Smeargle
 	learnset 1, METRO_TRANSFORM ; Heal Bell → new move
 	learnset 10, SAFEGUARD
 	learnset 19, ENERGY_BALL ; Magical Leaf → TM move
+	learnset 20, THUNDER_WAVE_GLARE
 	learnset 28, ANCIENTPOWER
 	learnset 37, BATON_PASS
 	learnset 46, MOONBLAST ; Natural Gift → new move
@@ -6038,6 +6046,7 @@ evos_attacks Smeargle
 	learnset 1, AIR_SLASH
 	learnset 1, PLAY_ROUGH ; Sw/Sh move
 	learnset 1, FUTURE_SIGHT ; Sw/Sh move
+	learnset 20, THUNDER_WAVE_GLARE
 
 	evos_attacks Yanmega
 	learnset 1, DRAGONBREATH ; evolution move

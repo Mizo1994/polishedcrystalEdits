@@ -64,6 +64,7 @@ RattataPlainEggSpeciesMoves:
 	db SCREECH
 	db BITE
 	db COUNTER
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 RattataAlolanEggSpeciesMoves:
@@ -320,6 +321,7 @@ AbraEggSpeciesMoves:
 	db ENCORE
 	db LIGHT_SCREEN
 	db KNOCK_OFF
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 MachopEggSpeciesMoves:
@@ -362,6 +364,7 @@ GeodudePlainEggSpeciesMoves:
 GeodudeAlolanEggSpeciesMoves:
 	dp GEODUDE, ALOLAN_FORM
 	db ROCK_SLIDE
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 PonytaPlainEggSpeciesMoves:
@@ -398,6 +401,7 @@ SlowpokePlainEggSpeciesMoves:
 	db STOMP
 	db SAFEGUARD
 	db ZEN_HEADBUTT
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 SlowpokeGalarianEggSpeciesMoves:
@@ -407,6 +411,7 @@ SlowpokeGalarianEggSpeciesMoves:
 	db STOMP
 	db SAFEGUARD
 	db ZEN_HEADBUTT
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 MagnemiteEggSpeciesMoves:
@@ -509,6 +514,7 @@ DrowzeeEggSpeciesMoves:
 	db BARRIER_IRON_DEFENSE_ACID_ARMOR
 	db LIGHT_SCREEN
 	db BELLY_DRUM
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 KrabbyEggSpeciesMoves:
@@ -612,6 +618,7 @@ GoldeenEggSpeciesMoves:
 
 StaryuEggSpeciesMoves:
 	dp STARYU, PLAIN_FORM
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 ScytherEggSpeciesMoves:
@@ -635,6 +642,7 @@ PinsirEggSpeciesMoves:
 
 MagikarpEggSpeciesMoves:
 	dp MAGIKARP, NO_FORM
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 LaprasEggSpeciesMoves:
@@ -805,6 +813,7 @@ CleffaEggSpeciesMoves:
 	db BELLY_DRUM
 	db AMNESIA
 	db FRESH_SNACK
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 IgglybuffEggSpeciesMoves:
@@ -812,6 +821,7 @@ IgglybuffEggSpeciesMoves:
 	db FEINT_ATTACK
 	db PERISH_SONG
 	db MOONBLAST
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 TogepiEggSpeciesMoves:
@@ -833,6 +843,7 @@ NatuEggSpeciesMoves:
 	db STEEL_WING
 	db ZEN_HEADBUTT
 	db ROOST
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 MareepEggSpeciesMoves:
@@ -856,6 +867,7 @@ AipomEggSpeciesMoves:
 	dp AIPOM, PLAIN_FORM
 	db COUNTER
 	db PURSUIT
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 SunkernEggSpeciesMoves:
@@ -902,6 +914,7 @@ MurkrowEggSpeciesMoves:
 	db WING_ATTACK
 	db BRAVE_BIRD
 	db ROOST
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 MisdreavusEggSpeciesMoves:
@@ -909,6 +922,7 @@ MisdreavusEggSpeciesMoves:
 	db DESTINY_BOND
 	db NASTY_PLOT
 	db SCREECH
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 GirafarigEggSpeciesMoves:
@@ -921,6 +935,7 @@ GirafarigEggSpeciesMoves:
 	db BODY_SLAM
 	db AMNESIA
 	db CALM_MIND
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 PinecoEggSpeciesMoves:
@@ -963,6 +978,7 @@ SnubbullEggSpeciesMoves:
 	db HEAL_BELL
 	db LICK
 	db CLOSE_COMBAT
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 QwilfishEggSpeciesMoves:
@@ -973,10 +989,12 @@ QwilfishEggSpeciesMoves:
 	db SIGNAL_BEAM
 	db POISON_JAB
 	db WATER_PULSE
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 QwilfishHisuianEggSpeciesMoves:
 	dp QWILFISH, HISUIAN_FORM
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 ShuckleEggSpeciesMoves:
@@ -1089,6 +1107,7 @@ RemoraidEggSpeciesMoves:
 	db AURORA_BEAM
 	db GUNK_SHOT
 	db WATER_PULSE
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 DelibirdEggSpeciesMoves:
@@ -1139,6 +1158,7 @@ StantlerEggSpeciesMoves:
 	db DOUBLE_KICK
 	db EXTRASENSORY
 	db RAGE
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 TyrogueEggSpeciesMoves:
@@ -1181,6 +1201,7 @@ MiltankEggSpeciesMoves:
 	db DIZZY_PUNCH
 	db REVERSAL
 	db SEISMIC_TOSS
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 LarvitarEggSpeciesMoves:
@@ -1193,6 +1214,7 @@ LarvitarEggSpeciesMoves:
 	db OUTRAGE
 	db ANCIENTPOWER
 	db IRON_HEAD
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 AzurillEggSpeciesMoves:
@@ -1226,11 +1248,13 @@ MimeJrEggSpeciesMoves:
 	db SING_HYPNOSIS
 	db NASTY_PLOT
 	db TRICK
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 HappinyEggSpeciesMoves:
 	dp HAPPINY, PLAIN_FORM
 	db HEAL_BELL
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 MantykeEggSpeciesMoves:
@@ -1302,6 +1326,7 @@ AbsolEggSpeciesMoves:
 	db MEGAHORN
 	db PLAY_ROUGH
 	db ZEN_HEADBUTT
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 LarvestaEggSpeciesMoves:
@@ -1318,6 +1343,7 @@ ArctibaxEggSpeciesMoves:
 	db ICICLE_SPEAR
 	db ROCK_BLAST
 	db SUCKER_PUNCH
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 WimpodEggSpeciesMoves:
@@ -1380,6 +1406,7 @@ SnomEggSpeciesMoves:
 GoomyEggSpeciesMoves:
 	dp GOOMY, PLAIN_FORM
 	db COUNTER
+	db THUNDER_WAVE_GLARE
 	db $ff
 
 SalanditEggSpeciesMoves:

@@ -86,7 +86,7 @@ MoveStatVariants:
 	db GRASS, 0
 	db THUNDER_WAVE_GLARE
 	dw GlareUsers
-	db NORMAL, 100
+	db NORMAL, 0
 	db 0
 
 GetMoveVariantStats::
