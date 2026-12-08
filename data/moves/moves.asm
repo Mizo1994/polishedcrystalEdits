@@ -189,7 +189,7 @@ endc
 	move LEECH_LIFE,      EFFECT_LEECH_HIT,          80, BUG,       100, 10,   0, PHYSICAL
 	move DRAINING_KISS,   EFFECT_LEECH_HIT,          60, FAIRY,     100, 10,   0, SPECIAL
 	move BRAVE_BIRD,      EFFECT_RECOIL_HIT,        120, FLYING,    100, 15,   0, PHYSICAL
-	move UNUSED_MOVE_4,   EFFECT_NORMAL_HIT,         40, NORMAL,    100, 35,   0, PHYSICAL
+	move FIERY_DANCE,     EFFECT_SP_ATK_UP_HIT,      80, FIRE,      100, 10,  50, SPECIAL
 	move WATER_PULSE,     EFFECT_CONFUSE_HIT,        70, WATER,      95, 15,  50, SPECIAL
 	move DIZZY_PUNCH,     EFFECT_CONFUSE_HIT,        70, NORMAL,     95, 15,  50, PHYSICAL
 	move SPORE,           EFFECT_SLEEP,               0, GRASS,     100,  5,   0, STATUS

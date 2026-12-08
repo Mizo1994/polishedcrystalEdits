@@ -314,3 +314,27 @@ BattleAnim2_PsychoCut:
 	anim_wait 1
 	anim_clearobjs
 	anim_ret
+
+BattleAnim2_FieryDance:
+	; Sacred Fire flames around the user, then (1.2 s later) a Will-O-Wisp
+	; style ring of flames around the target. No projectile.
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_FIRE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
+	anim_1gfx ANIM_GFX_FIRE
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+.user
+	anim_sound 63, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_SACRED_FIRE,   6, 0,  13, 0, $0
+	anim_wait 8
+	anim_loop 8, .user
+	anim_wait 72
+.target
+	anim_sound 63, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $0
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $10
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $20
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $30
+	anim_wait 8
+	anim_loop 4, .target
+	anim_wait 48
+	anim_ret

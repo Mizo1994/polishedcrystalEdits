@@ -3718,7 +3718,7 @@ endc
 	learnset 1, PSYCHO_CUT ; TEMP TEST (was Tackle)
 	learnset 1, CEASELESS_EDGE_STONE_AXE ; TEMP TEST (shows as Stone Axe)
 	learnset 1, FELL_STINGER ; TEMP TEST (was Metronome/Transform)
-	learnset 1, GROWTH ; TEMP TEST (shows as Work Up)
+	learnset 1, FIERY_DANCE ; TEMP TEST
 	learnset 8, EMBER
 	learnset 13, QUICK_ATTACK
 	learnset 19, FLAME_CHARGE ; Flame Wheel → Defense Curl

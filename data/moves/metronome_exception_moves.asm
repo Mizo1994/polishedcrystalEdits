@@ -14,5 +14,4 @@ MetronomeExcepts:
 	db SKETCH
 	db SLEEP_TALK
 	db THIEF
-	db UNUSED_MOVE_4
 	db STRUGGLE ; -1

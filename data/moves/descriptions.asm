@@ -144,7 +144,7 @@ MoveDescriptions::
 	dw LeechLifeDescription
 	dw DrainKissDescription
 	dw BraveBirdDescription
-	dw TransformDescription
+	dw FieryDanceDescription
 	dw WaterPulseDescription
 	dw DizzyPunchDescription
 	dw SporeDescription
@@ -1278,4 +1278,9 @@ InfernalParadeDescription:
 QuiverDanceDescription:
 	text "Raises Sp.Atk,"
 	next "Sp.Def, and Speed."
+	done
+
+FieryDanceDescription:
+	text "A dance of flames."
+	next "May raise Sp.Atk."
 	done

@@ -26,6 +26,5 @@ StallMoves:
 	db SCARY_FACE_STRING_SHOT
 	db SUBSTITUTE
 	db SWORDS_DANCE
-	db UNUSED_MOVE_4 ; was Transform
 	db TRICK
 	db -1 ; end

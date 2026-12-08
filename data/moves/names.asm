@@ -143,7 +143,7 @@ MoveNames::
 	li "Leech Life"
 	li "DrainingKiss"
 	li "Brave Bird"
-	li "Unused 4"
+	li "Fiery Dance"
 	li "Water Pulse"
 	li "Dizzy Punch"
 	li "Spore"

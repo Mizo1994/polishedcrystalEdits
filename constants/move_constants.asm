@@ -149,7 +149,7 @@
 	const LEECH_LIFE    ; $8d
 	const DRAINING_KISS ; $8e
 	const BRAVE_BIRD    ; $8f
-	const UNUSED_MOVE_4 ; $90 (free slot; Transform is now METRO_TRANSFORM for Ditto)
+	const FIERY_DANCE ; $90
 	const WATER_PULSE   ; $91
 	const DIZZY_PUNCH   ; $92
 	const SPORE         ; $93

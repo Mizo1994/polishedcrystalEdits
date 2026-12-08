@@ -2155,3 +2155,26 @@ QuiverDance:
 	forceraisestat SP_DEFENSE
 	forceraisestat SPEED
 	endmove
+
+SpAtkUpHit:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	selfeffectchance
+	raisestathit SP_ATTACK
+	posthiteffects
+	endmove

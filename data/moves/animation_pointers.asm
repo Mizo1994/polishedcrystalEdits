@@ -146,7 +146,7 @@ BattleAnimations::
 	fardw BattleAnim_LeechLife
 	fardw BattleAnim_DrainKiss
 	fardw BattleAnim_BraveBird
-	fardw BattleAnim_Transform
+	fardw2 BattleAnim2_FieryDance
 	fardw BattleAnim_WaterPulse
 	fardw BattleAnim_DizzyPunch
 	fardw BattleAnim_Spore

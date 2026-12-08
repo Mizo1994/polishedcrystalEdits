@@ -156,4 +156,5 @@ MoveEffectsPointers:
 	dw CeaselessEdge
 	dw InfernalParade
 	dw QuiverDance
+	dw SpAtkUpHit
 	assert_table_length NUM_MOVE_EFECTS
