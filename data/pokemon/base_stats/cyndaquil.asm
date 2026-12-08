@@ -8,9 +8,9 @@
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
 if DEF(FAITHFUL)
-	abilities_for CYNDAQUIL, BLAZE, BLAZE, FLASH_FIRE
+	abilities_for CYNDAQUIL, PIXILATE, GALVANIZE, FLASH_FIRE ; TEMP TEST
 else
-	abilities_for CYNDAQUIL, BLAZE, FLAME_BODY, FLASH_FIRE
+	abilities_for CYNDAQUIL, PIXILATE, GALVANIZE, FLASH_FIRE ; TEMP TEST
 endc
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
