@@ -501,20 +501,23 @@ BattleAnim2_Overheat:
 	anim_clearobjs
 	anim_loop 5, .loop
 	anim_sound 63, 1, SFX_BURN
-	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $6
-	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $2c
-	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $10
-	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $1d
-	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $39
+	anim_obj ANIM_OBJ_RADIAL_FLAME_SLOW, 136, 56, $6
+	anim_obj ANIM_OBJ_RADIAL_FLAME_SLOW, 136, 56, $2c
+	anim_obj ANIM_OBJ_RADIAL_FLAME_SLOW, 136, 56, $10
+	anim_obj ANIM_OBJ_RADIAL_FLAME_SLOW, 136, 56, $1d
+	anim_obj ANIM_OBJ_RADIAL_FLAME_SLOW, 136, 56, $39
 	anim_wait 16
 	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_obp0 $fc
+	anim_setobjpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_CHARRED
+	anim_setobjpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_CHARRED
 	anim_sound 63, 1, SFX_BALL_POOF
 .loop2
-	anim_obj ANIM_OBJ_SCALD_STEAM, 36, 84, $30
-	anim_obj ANIM_OBJ_SCALD_STEAM, 120, 46, $30
+	anim_obj ANIM_OBJ_OVERHEAT_SMOKE, 36, 84, $30
+	anim_obj ANIM_OBJ_OVERHEAT_SMOKE, 120, 46, $30
 	anim_wait 1
-	anim_obj ANIM_OBJ_SCALD_STEAM, 60, 96, $30
-	anim_obj ANIM_OBJ_SCALD_STEAM, 144, 34, $30
+	anim_obj ANIM_OBJ_OVERHEAT_SMOKE, 60, 96, $30
+	anim_obj ANIM_OBJ_OVERHEAT_SMOKE, 144, 34, $30
 	anim_wait 8
 	anim_loop 6, .loop2
 	anim_wait 32
