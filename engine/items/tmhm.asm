@@ -1,4 +1,19 @@
 CanLearnTMHMMove:
+	ld a, [wPutativeTMHMMove]
+	cp DIG
+	jr nz, .not_dig
+	; Phantom Force users can't learn Dig
+	ld a, [wCurPartySpecies]
+	ld c, a
+	ld a, [wCurForm]
+	ld b, a
+	ld hl, PhantomForceUsers
+	farcall CheckSpeciesInList
+	jr nc, .not_dig
+	ld c, 0
+	ret
+
+.not_dig
 	ld a, [wCurPartySpecies]
 	ld [wCurSpecies], a
 	call GetBaseData

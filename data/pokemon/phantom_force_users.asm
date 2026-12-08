@@ -5,4 +5,5 @@
 
 PhantomForceUsers:
 	dp LARVESTA ; TEMP TEST
+	dp ARCTIBAX ; TEMP TEST (no Phantom Force in its learnset)
 	dw 0
