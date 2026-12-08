@@ -272,6 +272,20 @@ BattleAnim2_QuiverDance:
 	anim_ret
 
 BattleAnim2_SpiderWeb:
+	; Restored from the old Spider Web animation (Mean Look slot variant)
+	anim_1gfx ANIM_GFX_WEB
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_obj ANIM_OBJ_SPIDER_WEB, -16, 4,   6, 0, $0
+	anim_sound 63, 1, SFX_SPIDER_WEB
+	anim_obj ANIM_OBJ_STRING_SHOT,   8, 0,  10, 0, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_STRING_SHOT,   8, 0,  11, 0, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_STRING_SHOT,   8, 0,  10, 4, $0
+	anim_wait 64
+	anim_ret
+
+BattleAnim2_StickyWeb:
 	; String Shot first, then six web hits land on the target (Close Combat style)
 	anim_1gfx ANIM_GFX_WEB
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0

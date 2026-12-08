@@ -1081,6 +1081,8 @@ BattleCommand_hastarget:
 	jr z, .allow_fainted
 	cp EFFECT_TOXIC_SPIKES
 	jr z, .allow_fainted
+	cp EFFECT_STICKY_WEB
+	jr z, .allow_fainted
 	cp EFFECT_FLY
 	jr z, .chargeup_move
 	cp EFFECT_SOLAR_BEAM

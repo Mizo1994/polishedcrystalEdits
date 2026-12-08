@@ -136,6 +136,7 @@ BattleCommandPointers:
 	command bounceback
 	command suckerpunch
 	command toxicspikes
+	command stickyweb
 	command roost
 	command skillswap
 	command trick

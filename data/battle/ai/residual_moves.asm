@@ -9,4 +9,5 @@ ResidualMoves:
 	db SUBSTITUTE
 	db THUNDER_WAVE_GLARE
 	db TOXIC_SPIKES
+	db STICKY_WEB
 	db -1 ; end

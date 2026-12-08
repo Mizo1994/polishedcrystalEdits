@@ -7,4 +7,5 @@ SubstituteBypassMoves::
 	db FORESIGHT
 	db SPIKES
 	db TOXIC_SPIKES
+	db STICKY_WEB
 	db -1

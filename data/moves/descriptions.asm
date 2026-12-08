@@ -101,7 +101,7 @@ MoveDescriptions::
 	dw QuickAttackDescription
 	dw RageDescription
 	dw TeleportDescription
-	dw SeismicTossDescription
+	dw StickyWebDescription
 	dw DragonPulseDescription
 	dw ScreechDescription
 	dw DoubleTeamDescription
@@ -851,6 +851,11 @@ SpikesDescription:
 
 ToxicSpikesDescription:
 	text "Poisons foes when"
+	next "they switch in."
+	done
+
+StickyWebDescription:
+	text "Slows foes when"
 	next "they switch in."
 	done
 

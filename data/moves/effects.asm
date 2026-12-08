@@ -1588,6 +1588,15 @@ ToxicSpikes:
 	toxicspikes
 	endmove
 
+StickyWeb:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	bounceback
+	stickyweb
+	endmove
+
 Foresight:
 	checkobedience
 	usedmovetext

@@ -4,5 +4,4 @@
 SpiderWebUsers:
 	dp SPINARAK
 	dp ARIADOS
-	dp TOTODILE ; TEMP TEST
 	dw 0

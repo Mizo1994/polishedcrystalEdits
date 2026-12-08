@@ -3718,7 +3718,7 @@ endc
 	evos_attacks Cyndaquil
 	evo_data EVOLVE_LEVEL, 14, QUILAVA
 	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Draco Meteor)
-	learnset 1, GROWL ; TEMP TEST (non-damaging)
+	learnset 1, STICKY_WEB ; TEMP TEST (non-damaging)
 	; TEST-DISABLED	learnset 1, LEECH_LIFE ; TEMP TEST (Horn Leech)
 	; TEST-DISABLED	learnset 1, SHOCKWAVE ; TEMP TEST
 	; TEST-DISABLED	learnset 1, STRANGE_STEAM ; TEMP TEST
@@ -3802,7 +3802,8 @@ endc
 	evo_data EVOLVE_LEVEL, 18, CROCONAW
 	learnset 1, OVERHEAT_LEAF_DRACO ; TEMP TEST (Overheat)
 	learnset 1, OCTAZOOKA ; TEMP TEST (Mirror Shot)
-	learnset 1, MEAN_LOOK_SPIDER_WEB ; TEMP TEST (Spider Web)
+	learnset 1, STICKY_WEB ; TEMP TEST (Sticky Web)
+	learnset 1, RAPID_SPIN ; TEMP TEST (clears hazards)
 	learnset 1, HEAD_SMASH ; TEMP TEST (was Metronome/Transform)
 	learnset 1, SHOCKWAVE ; TEMP TEST
 	learnset 6, WATER_GUN

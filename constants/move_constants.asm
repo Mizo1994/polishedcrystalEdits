@@ -106,7 +106,7 @@
 	const QUICK_ATTACK  ; $62
 	const RAGE          ; $63
 	const TELEPORT      ; $64
-	const UNUSED_MOVE_13 ; $65 (free slot; Night Shade is now SEISMIC_TOSS for Night Shade users)
+	const STICKY_WEB    ; $65 (was a free slot; Night Shade is now SEISMIC_TOSS for Night Shade users)
 	const DRAGON_PULSE  ; $66
 	const SCREECH       ; $67
 	const DOUBLE_TEAM   ; $68

@@ -1331,6 +1331,12 @@ ToxicSpikesText:
 	cont "<TARGET>!"
 	prompt
 
+StickyWebText:
+	text "A sticky web has"
+	line "been laid around"
+	cont "<TARGET>!"
+	prompt
+
 IdentifiedText:
 	text "<USER>"
 	line "identified"
@@ -1405,6 +1411,12 @@ BlewToxicSpikesText:
 	text "<USER>"
 	line "blew away Toxic"
 	cont "Spikes!"
+	prompt
+
+BlewStickyWebText:
+	text "<USER>"
+	line "blew away Sticky"
+	cont "Web!"
 	prompt
 
 DownpourText:

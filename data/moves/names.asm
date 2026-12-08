@@ -100,7 +100,7 @@ MoveNames::
 	li "Quick Attack"
 	li "Rage"
 	li "Teleport"
-	li "Unused 13"
+	li "Sticky Web"
 	li "Dragon Pulse"
 	li "Screech"
 	li "Double Team"

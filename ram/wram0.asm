@@ -499,7 +499,8 @@ wPlayerHazards::
 ; bit
 ; 6-7 toxic spikes
 ; 4-5 spikes
-; 0-3 unused
+; 3   sticky web
+; 0-2 unused
 	db
 
 wEnemyHazards::

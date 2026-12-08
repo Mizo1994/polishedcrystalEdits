@@ -29,6 +29,7 @@ AI_Redundant:
 	dbw EFFECT_CURSE,         .Curse
 	dbw EFFECT_SPIKES,        .Spikes
 	dbw EFFECT_TOXIC_SPIKES,  .ToxicSpikes
+	dbw EFFECT_STICKY_WEB,    .StickyWeb
 	dbw EFFECT_FORESIGHT,     .Foresight
 	dbw EFFECT_PERISH_SONG,   .PerishSong
 	dbw EFFECT_SANDSTORM,     .Sandstorm
@@ -116,7 +117,7 @@ AI_Redundant:
 	pop bc
 	pop de
 	pop hl
-	jr .InvertZero
+	jmp .InvertZero
 
 .Safeguard:
 	ld a, [wEnemyGuards]
@@ -165,6 +166,12 @@ AI_Redundant:
 	ld a, [wPlayerHazards]
 	and HAZARDS_TOXIC_SPIKES
 	cp (HAZARDS_TOXIC_SPIKES / 3) * 2
+	jr .InvertZero
+
+.StickyWeb:
+	ld a, [wPlayerHazards]
+	and HAZARDS_STICKY_WEB
+	xor HAZARDS_STICKY_WEB
 	jr .InvertZero
 
 .Sandstorm:

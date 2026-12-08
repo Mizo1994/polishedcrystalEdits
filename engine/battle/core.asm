@@ -3395,7 +3395,10 @@ SpikesDamage_GotAbility:
 	push hl
 	call .Spikes
 	pop hl
+	push hl
 	call .ToxicSpikes
+	pop hl
+	call .StickyWeb
 .end_hazards
 	jmp HandleEntryItems
 
@@ -3422,6 +3425,14 @@ SpikesDamage_GotAbility:
 
 	ld hl, BattleText_UserHurtBySpikes
 	jmp StdBattleTextbox
+
+.StickyWeb:
+	ld a, [hl]
+	and HAZARDS_STICKY_WEB
+	ret z
+
+	ld b, SPEED
+	farjp ForceLowerStat
 
 .ToxicSpikes:
 	ld a, [hl]

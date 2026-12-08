@@ -38,6 +38,25 @@ BattleCommand_ceaselessspikes:
 	ld hl, SpikesText
 	jmp StdBattleTextbox
 
+BattleCommand_stickyweb:
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wEnemyHazards
+	jr z, .got_hazards
+	ld hl, wPlayerHazards
+.got_hazards
+	ld a, [hl]
+	and HAZARDS_STICKY_WEB
+	jmp nz, FailSpikes
+	ld a, HAZARDS_STICKY_WEB
+	or [hl]
+	ld [hl], a
+
+	call AnimateCurrentMove
+
+	ld hl, StickyWebText
+	jmp StdBattleTextbox
+
 BattleCommand_toxicspikes:
 	ldh a, [hBattleTurn]
 	and a
