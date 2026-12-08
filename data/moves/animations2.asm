@@ -973,34 +973,23 @@ BattleAnim2_CometPunch:
 	anim_ret
 
 BattleAnim2_PhantomForce:
-	; turn 1: vanish (Fly-style warp). Turn 2: light-grey screen, both
-	; Pokemon as black silhouettes, Crabhammer-style strike
+	; turn 1: vanish (Fly-style warp, grey). Turn 2: both Pokemon as black
+	; silhouettes, Shadow Punch-style impact (from 10bit-moves)
 	anim_jumpif $1, .turn1
 	anim_jumpif $2, .miss
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_WATER
 	anim_1gfx ANIM_GFX_HIT
-	anim_bgp $fd ; light grey background, every mon shade black
-	anim_wait 12
-	anim_sound 3, 0, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_HIT_YFIX, 136, 08, $0
-	anim_wait 1
-	anim_obj ANIM_OBJ_HIT_YFIX, 136, 16, $0
-	anim_wait 1
-	anim_obj ANIM_OBJ_HIT_YFIX, 136, 24, $0
-	anim_wait 1
-	anim_obj ANIM_OBJ_HIT_YFIX, 136, 32, $0
-	anim_wait 1
-	anim_obj ANIM_OBJ_HIT_YFIX, 136, 40, $0
-	anim_wait 1
-	anim_obj ANIM_OBJ_HIT_YFIX, 136, 48, $0
-	anim_wait 1
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $40, $1, $20
-	anim_sound 0, 1, SFX_EGG_BOMB
-.loop
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
-	anim_wait 12
-	anim_loop 4, .loop
+	anim_battlergfx_2row
+	anim_bgp $fc ; mons solid black, background unchanged
+	anim_sound 6, 2, SFX_CURSE
+	anim_wait 32
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $0, $0
+	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_SIDE_PUNCH, 88, 56, $0
 	anim_wait 8
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 56, $0
+	anim_wait 32
 	anim_bgp $e4
 .miss
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
@@ -1008,8 +997,8 @@ BattleAnim2_PhantomForce:
 	anim_ret
 
 .turn1
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_GRAY
 	anim_1gfx ANIM_GFX_SPEED
-	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $1, $0
 	anim_bgeffect ANIM_BG_HIDE_MON, $0, $1, $0
 	anim_call BattleAnim2_WarpAway
 	anim_wait 64
