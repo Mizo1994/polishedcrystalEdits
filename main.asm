@@ -239,6 +239,11 @@ SECTION "Evolution", ROMX
 INCLUDE "engine/pokemon/evolve.asm"
 
 
+SECTION "Evolution Driver", ROMX
+
+INCLUDE "engine/pokemon/evolve_driver.asm"
+
+
 SECTION "Evolution Name Update", ROMX
 
 INCLUDE "engine/pokemon/evolve_name.asm"
