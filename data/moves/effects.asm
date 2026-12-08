@@ -2200,3 +2200,26 @@ Overheat:
 	lowerstat $10 | SP_ATTACK
 	posthiteffects
 	endmove
+
+ToxicHit:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	toxictarget
+	posthiteffects
+	endmove

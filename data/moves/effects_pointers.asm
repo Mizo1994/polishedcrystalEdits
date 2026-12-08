@@ -158,4 +158,5 @@ MoveEffectsPointers:
 	dw QuiverDance
 	dw SpAtkUpHit
 	dw Overheat
+	dw ToxicHit
 	assert_table_length NUM_MOVE_EFECTS

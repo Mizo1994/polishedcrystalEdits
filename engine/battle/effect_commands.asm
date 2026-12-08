@@ -5195,6 +5195,21 @@ BattleCommand_poisontarget:
 	ret nz
 	ld b, 1 << PSN
 	jr StatusTarget
+BattleCommand_toxictarget:
+	ld b, 0
+	call CanPoisonTarget
+	ret nz
+	ld b, 1 << PSN | 1 << TOX
+	call StatusTarget
+	; fresh toxic counter (as in BattleCommand_toxic)
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wEnemyToxicCount
+	jr z, .ok
+	ld hl, wPlayerToxicCount
+.ok
+	ld [hl], 0
+	ret
 BattleCommand_paralyzetarget:
 	ld b, 0
 	call CanParalyzeTarget

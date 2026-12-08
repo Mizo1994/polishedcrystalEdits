@@ -149,7 +149,7 @@ BattleAnimations::
 	fardw2 BattleAnim2_FieryDance
 	fardw BattleAnim_WaterPulse
 	fardw BattleAnim_DizzyPunch
-	fardw BattleAnim_Scratch ; free slot (was Spore)
+	fardw BattleAnim_PoisonFang
 	fardw BattleAnim_Scratch ; free slot (was Flash)
 	fardw BattleAnim_Extrasensory
 	fardw BattleAnim_SignalBeam

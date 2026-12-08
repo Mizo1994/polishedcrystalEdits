@@ -152,7 +152,7 @@
 	const FIERY_DANCE ; $90
 	const WATER_PULSE   ; $91
 	const DIZZY_PUNCH   ; $92
-	const UNUSED_MOVE_11 ; $93 (free slot; Spore is now SING_HYPNOSIS for some Pokemon)
+	const POISON_FANG   ; $93
 	const UNUSED_MOVE_12 ; $94 (free slot; Flash is now SMOKESCREEN_FLASH for Flash users)
 	const EXTRASENSORY  ; $95
 	const SIGNAL_BEAM  ; $96

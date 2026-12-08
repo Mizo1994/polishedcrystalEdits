@@ -38,6 +38,7 @@ BattleCommandPointers:
 	command postfainteffects
 	command posthiteffects
 	command poisontarget
+	command toxictarget
 	command sleep
 	command draintarget
 	command eatdream

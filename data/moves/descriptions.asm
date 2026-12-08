@@ -147,7 +147,7 @@ MoveDescriptions::
 	dw FieryDanceDescription
 	dw WaterPulseDescription
 	dw DizzyPunchDescription
-	dw SporeDescription
+	dw PoisonFangDescription
 	dw SmokescreenDescription
 	dw ExtrasensoryDescription
 	dw SplashDescription
@@ -651,6 +651,11 @@ LeerDescription:
 DrillRunDescription:
 	text "Drills into foe."
 	next "High crit ratio."
+	done
+
+PoisonFangDescription:
+	text "May badly poison"
+	next "the target."
 	done
 
 MirrorShotDescription:

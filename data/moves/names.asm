@@ -146,7 +146,7 @@ MoveNames::
 	li "Fiery Dance"
 	li "Water Pulse"
 	li "Dizzy Punch"
-	li "Unused 11"
+	li "Poison Fang"
 	li "Unused 12"
 	li "Extrasensory"
 	li "Signal Beam"
