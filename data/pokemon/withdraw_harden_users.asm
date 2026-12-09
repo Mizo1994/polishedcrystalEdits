@@ -16,7 +16,11 @@ WithdrawUsers:
 HardenUsers:
 ; Defense Curl += Harden
 	dp METAPOD
+	dp CATERPIE
+	dp BUTTERFREE
 	dp KAKUNA
+	dp WEEDLE
+	dp BEEDRILL
 	dp GRIMER
 	dp MUK
 	dp ONIX
@@ -33,10 +37,12 @@ HardenUsers:
 	dp MAGCARGO
 	dp CORSOLA
 	dp PUPITAR
+	dp LARVITAR
 	dp TYRANITAR
 	dp GLISCOR
 	dp CURSOLA
 	dp KLEAVOR
+	dp SCIZOR
 	dp BELDUM
 	dp METANG
 	dp METAGROSS

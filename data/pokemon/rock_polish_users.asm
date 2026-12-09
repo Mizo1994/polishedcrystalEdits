@@ -7,6 +7,7 @@
 RockPolishUsers:
 	dp BONSLY
 	dp CORSOLA
+	dp CURSOLA
 	dp CORSOLA, GALARIAN_FORM
 	dp GEODUDE
 	dp GEODUDE, ALOLAN_FORM
@@ -20,9 +21,11 @@ RockPolishUsers:
 	dp PUPITAR
 	dp TYRANITAR
 	dp MAGCARGO
+	dp SLUGMA
 	dp OMANYTE
 	dp OMASTAR
 	dp ONIX
+	dp STEELIX
 	dp RHYHORN
 	dp RHYDON
 	dp RHYPERIOR

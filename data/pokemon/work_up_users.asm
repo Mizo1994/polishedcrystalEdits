@@ -4,6 +4,8 @@
 WorkUpUsers:
 	dp POLIWAG
 	dp POLIWHIRL
+	dp POLIWRATH
+	dp POLITOED
 	dp EEVEE
 	dp PORYGON
 	dp PORYGON2

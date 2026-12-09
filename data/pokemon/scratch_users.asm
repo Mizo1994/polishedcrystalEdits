@@ -41,5 +41,6 @@ ScratchUsers:
 	dp TORRACAT
 	dp INCINEROAR
 	dp SALANDIT
+	dp SALAZZLE
 	dp SMEARGLE ; Sketch: always the Scratch variant
 	dw 0

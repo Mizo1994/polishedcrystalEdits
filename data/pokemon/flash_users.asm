@@ -9,10 +9,12 @@ FlashUsers:
 	dp BLISSEY
 	dp BULBASAUR
 	dp CHANSEY
+	dp HAPPINY
 	dp CHIKORITA
 	dp CHINCHOU
 	dp CLEFABLE
 	dp CLEFAIRY
+	dp CLEFFA
 	dp CLODSIRE
 	dp DROWZEE
 	dp ELECTABUZZ
@@ -28,6 +30,7 @@ FlashUsers:
 	dp HYPNO
 	dp IVYSAUR
 	dp JIGGLYPUFF
+	dp IGGLYBUFF
 	dp LANTURN
 	dp LEDIAN
 	dp LEDYBA
@@ -42,6 +45,7 @@ FlashUsers:
 	dp ODDISH
 	dp PERSIAN
 	dp PIKACHU
+	dp PICHU
 	dp PORYGON
 	dp PORYGON2
 	dp PORYGON_Z

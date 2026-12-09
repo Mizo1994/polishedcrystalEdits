@@ -7839,6 +7839,7 @@ endc
 	learnset 1, MEGA_DRAIN
 	learnset 1, GROWTH
 	learnset 28, REVERSAL
+	learnset 40, SING_HYPNOSIS
 	learnset 41, DRAIN_PUNCH
 	learnset 50, DYNAMICPUNCH
 

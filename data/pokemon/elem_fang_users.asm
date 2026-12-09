@@ -12,10 +12,13 @@ ElemFangUsers:
 	dp VULPIX
 	dp NINETALES
 	dp GYARADOS
+	dp MAGIKARP
 	dp AERODACTYL
 	dp GROWLITHE
 	dp ARCANINE
 	dp RHYHORN
+	dp RHYDON
+	dp RHYPERIOR
 	dp FLAREON
 	dp JOLTEON
 	dp GLACEON
@@ -27,6 +30,7 @@ ElemFangUsers:
 	dp GLIGAR
 	dp GLISCOR
 	dp STEELIX
+	dp ONIX
 	dp SNUBBULL
 	dp GRANBULL
 	dp SWINUB
@@ -35,6 +39,7 @@ ElemFangUsers:
 	dp HOUNDOUR
 	dp HOUNDOOM
 	dp DONPHAN
+	dp PHANPY
 	dp ENTEI
 	dp RAIKOU
 	dp SUICUNE

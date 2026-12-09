@@ -1,12 +1,15 @@
 FuryAttackUsers:
 ; "Fury Strikes" = Fury Attack + Fury Swipes
 	dp BEEDRILL
+	dp WEEDLE
+	dp KAKUNA
 	dp SPEAROW
 	dp FEAROW
 	dp NIDORAN_M
 	dp NIDORINO
 	dp NIDOKING
 	dp FARFETCH_D
+	dp SIRFETCH_D
 	dp DODUO
 	dp DODRIO
 	dp RHYHORN
@@ -17,8 +20,10 @@ FuryAttackUsers:
 	dp DUNSPARCE
 	dp HERACROSS
 	dp PILOSWINE
+	dp SWINUB
 	dp SKARMORY
 	dp DONPHAN
+	dp PHANPY
 	dp RHYPERIOR
 	dp MAMOSWINE
 	dp DUDUNSPARCE

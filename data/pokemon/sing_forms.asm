@@ -5,6 +5,8 @@ HypnosisUsers:
 	dp SMEARGLE ; Sketch: always the Hypnosis variant
 	dp ARTICUNO, GALARIAN_FORM
 	dp BUTTERFREE
+	dp CATERPIE
+	dp METAPOD
 	dp CROBAT
 	dp DROWZEE
 	dp EXEGGCUTE
@@ -36,10 +38,12 @@ HypnosisUsers:
 	dp SPIRITOMB
 	dp STANTLER
 	dp STARYU
+	dp STARMIE
 	dp VULPIX
 	dp WYRDEER
 	dp XATU
 	dp YANMA
+	dp YANMEGA
 	dp ZUBAT
 	dp RALTS
 	dp KIRLIA

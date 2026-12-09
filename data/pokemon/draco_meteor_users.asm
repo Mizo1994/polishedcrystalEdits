@@ -18,5 +18,7 @@ DracoMeteorUsers:
 	dp GOODRA
 	dp GOOMY
 	dp KINGDRA
+	dp HORSEA
+	dp SEADRA
 	dp SLIGGOO
 	dw 0

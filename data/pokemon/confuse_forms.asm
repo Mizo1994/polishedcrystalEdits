@@ -6,6 +6,7 @@
 
 ConfuseRayUsers:
 	dp ALAKAZAM
+	dp ABRA
 	dp AMPHAROS
 	dp CHINCHOU
 	dp CORSOLA
@@ -40,6 +41,7 @@ ConfuseRayUsers:
 	dp NATU
 	dp NINETALES
 	dp PARASECT
+	dp PARAS
 	dp PSYDUCK
 	dp ROWLET
 	dp SPIRITOMB
@@ -50,6 +52,7 @@ ConfuseRayUsers:
 	dp TENTACRUEL
 	dp UMBREON
 	dp VOLCARONA
+	dp LARVESTA
 	dp VULPIX
 	dp WYRDEER
 	dp XATU

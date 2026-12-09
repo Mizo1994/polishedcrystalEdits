@@ -3,6 +3,7 @@
 
 NightShadeUsers:
 	dp VULPIX
+	dp NINETALES
 	dp GASTLY
 	dp HAUNTER
 	dp GENGAR
