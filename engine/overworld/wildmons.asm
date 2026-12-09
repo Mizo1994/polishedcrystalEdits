@@ -469,6 +469,7 @@ ApplyAbilityEffectsOnEncounterMon:
 	dbw INTIMIDATE,    .Intimidate
 	dbw KEEN_EYE,      .KeenEye
 	dbw LIGHTNING_ROD, .LightningRod
+	dbw MYSTIC_PRESENCE, .Intimidate
 	dbw MAGNET_PULL,   .MagnetPull
 	dbw NO_GUARD,      .NoGuard
 	dbw PRESSURE,      .Pressure
