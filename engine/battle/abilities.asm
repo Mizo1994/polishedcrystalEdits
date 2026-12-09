@@ -46,6 +46,8 @@ BattleEntryAbilitiesNonfainted:
 	dbw TRACE, TraceAbility
 	dbw IMPOSTER, ImposterAbility
 	dbw INTIMIDATE, IntimidateAbility
+	dbw MYSTIC_PRESENCE, IntimidateAbility
+	dbw RESOLUTE_GUARD, ResoluteGuardAbility
 	dbw DOWNLOAD, DownloadAbility
 	dbw ANTICIPATION, AnticipationAbility
 	dbw FOREWARN, ForewarnAbility
@@ -69,6 +71,7 @@ StatusHealAbilities:
 	dbw PASTEL_VEIL, PastelVeilAbility
 	dbw MAGMA_ARMOR, MagmaArmorAbility
 	dbw WATER_VEIL, WaterVeilAbility
+	dbw THERMAL_EXCHANGE, WaterVeilAbility
 	dbw INSOMNIA, InsomniaAbility
 	dbw VITAL_SPIRIT, VitalSpiritAbility
 	dbw OWN_TEMPO, OwnTempoAbility
@@ -248,7 +251,12 @@ IntimidateAbility:
 
 .intimidate_ok
 	call BeginUserAbility
+	call GetTrueUserAbility
 	ld b, ATTACK
+	cp MYSTIC_PRESENCE
+	jr nz, .got_stat
+	ld b, SP_ATTACK
+.got_stat
 	farcall ForceLowerOppStat
 
 	; if stat decrease happened, proc Rattled
@@ -266,6 +274,15 @@ IntimidateAbility:
 	call EndAbility
 	farcall CheckMirrorHerb
 	farjp CheckStatHerbsAfterAbility
+
+ResoluteGuardAbility:
+	call BeginUserAbility
+	ld b, DEFENSE
+	farcall ForceRaiseStat
+	ld b, SP_DEFENSE
+	farcall ForceRaiseStat
+	call EndAbility
+	farjp CheckMirrorHerb
 
 DownloadAbility:
 ; Increase Atk if enemy Def is lower than SpDef, otherwise SpAtk
@@ -662,6 +679,7 @@ RunHitAbilities:
 
 EnemyHitAbilitiesNonfainted:
 	dbw JUSTIFIED, JustifiedAbility
+	dbw THERMAL_EXCHANGE, ThermalExchangeAbility
 	dbw RATTLED, RattledAbility
 	dbw WEAK_ARMOR, WeakArmorAbility
 EnemyHitAbilities:
@@ -1092,6 +1110,12 @@ JustifiedAbility:
 	; only for dark type moves
 	ld a, c
 	cp DARK
+	ret nz
+	jr AttackUpAbility
+ThermalExchangeAbility:
+	; only for fire type moves
+	ld a, c
+	cp FIRE
 	ret nz
 	jr AttackUpAbility
 MoxieAbility:
@@ -1726,6 +1750,13 @@ OffensiveDamageAbilities:
 	dbw GUTS, GutsAbility
 	dbw PIXILATE, PixilateAbility
 	dbw GALVANIZE, GalvanizeAbility
+	dbw REFRIGERATE, RefrigerateAbility
+	dbw PSYCHATE, PsychateAbility
+	dbw METEORATE, MeteorateAbility
+	dbw GENERALIST, GeneralistAbility
+	dbw FIGHTING_SPIRIT, FightingSpiritAbility
+	dbw NIGHTSTALKER, NightstalkerAbility
+	dbw DRAGON_MAW, DragonMawAbility
 	dbw GORILLA_TACTICS, GorillaTacticsAbility
 	dbw STEELY_SPIRIT, SteelySpiritAbility
 	dbw SHARPNESS, SharpnessAbility
@@ -1779,6 +1810,45 @@ PinchAbility:
 	pop bc
 	jr z, TypeDependentAbility
 	ret
+
+FightingSpiritAbility:
+	ld b, FIGHTING
+	jr TypeDependentAbility
+NightstalkerAbility:
+	ld b, DARK
+	jr TypeDependentAbility
+DragonMawAbility:
+	ld b, DRAGON
+	jr TypeDependentAbility
+GeneralistAbility:
+; 125% damage if the move doesn't match one of the user's types
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	ld b, a
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wBattleMonType1
+	jr z, .got_types
+	ld hl, wEnemyMonType1
+.got_types
+	ld a, [hli]
+	cp b
+	ret z
+	ld a, [hl]
+	cp b
+	ret z
+	ln a, 5, 4 ; x1.25
+	jmp MultiplyAndDivide
+
+BloodlustAbility:
+; Called after a critical hit lands: +1 Attack and Speed for the attacker
+	call GetTrueUserAbility
+	cp BLOODLUST
+	ret nz
+	ld b, SPEED
+	call StatUpAbility
+	ld b, ATTACK
+	jmp StatUpAbility
 
 SteelySpiritAbility:
 	ld b, STEEL
@@ -1989,6 +2059,15 @@ GutsAbility:
 
 PixilateAbility:
 	ld b, FAIRY
+	jr AteAbilities
+RefrigerateAbility:
+	ld b, ICE
+	jr AteAbilities
+PsychateAbility:
+	ld b, PSYCHIC
+	jr AteAbilities
+MeteorateAbility:
+	ld b, ROCK
 	jr AteAbilities
 GalvanizeAbility:
 	ld b, ELECTRIC

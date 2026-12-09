@@ -501,6 +501,18 @@ GetTempMonMoveType::
 	cp GALVANIZE
 	ld a, ELECTRIC
 	ret z
+	ld a, b
+	cp REFRIGERATE
+	ld a, ICE
+	ret z
+	ld a, b
+	cp PSYCHATE
+	ld a, PSYCHIC
+	ret z
+	ld a, b
+	cp METEORATE
+	ld a, ROCK
+	ret z
 .normal
 	assert NORMAL == 0
 	xor a

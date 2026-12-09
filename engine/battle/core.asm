@@ -658,6 +658,8 @@ GetMovePriority:
 	xor $80 ; treat it as a signed byte
 	ld b, a
 	call GetTrueUserIgnorableAbility
+	cp TRIAGE
+	jr z, .triage
 	cp PRANKSTER
 	jr nz, .no_priority
 	ld a, BATTLE_VARS_MOVE_CATEGORY
@@ -670,6 +672,27 @@ GetMovePriority:
 	pop de
 	pop bc
 	ret
+
+.triage
+; +3 priority for healing moves (heal, drain, roost, healing light)
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	ld hl, TriageEffects
+	push bc
+	call IsInByteArray
+	pop bc
+	jr nc, .no_priority
+	inc b
+	inc b
+	inc b
+	jr .no_priority
+
+TriageEffects:
+	db EFFECT_HEAL
+	db EFFECT_ROOST
+	db EFFECT_HEALING_LIGHT
+	db EFFECT_LEECH_HIT
+	db -1
 
 INCLUDE "data/moves/priorities.asm"
 
@@ -5544,6 +5567,15 @@ GetPlayerMoveDisplayType::
 	jr z, .ate_type
 	ld b, ELECTRIC
 	cp GALVANIZE
+	jr z, .ate_type
+	ld b, ICE
+	cp REFRIGERATE
+	jr z, .ate_type
+	ld b, PSYCHIC
+	cp PSYCHATE
+	jr z, .ate_type
+	ld b, ROCK
+	cp METEORATE
 	jr z, .ate_type
 .normal
 	assert NORMAL == 0

@@ -182,4 +182,16 @@ AbilityFlags:
 	abilflag STRONG_JAW
 	abilflag DISGUISE
 	abilflag OPPORTUNIST
+	abilflag REFRIGERATE
+	abilflag PSYCHATE
+	abilflag METEORATE
+	abilflag MYSTIC_PRESENCE
+	abilflag RESOLUTE_GUARD
+	abilflag THERMAL_EXCHANGE, IGNORABLE
+	abilflag TRIAGE
+	abilflag BLOODLUST
+	abilflag GENERALIST
+	abilflag FIGHTING_SPIRIT
+	abilflag NIGHTSTALKER
+	abilflag DRAGON_MAW
 	assert_table_length NUM_ABILITIES

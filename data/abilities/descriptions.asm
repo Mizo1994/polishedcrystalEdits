@@ -166,6 +166,18 @@ AbilityDescriptions:
 	dw StrongJawDescription
 	dw DisguiseDescription
 	dw OpportunistDescription
+	dw RefrigerateDescription
+	dw PsychateDescription
+	dw MeteorateDescription
+	dw MysticPresenceDescription
+	dw ResoluteGuardDescription
+	dw ThermalExchangeDescription
+	dw TriageDescription
+	dw BloodlustDescription
+	dw GeneralistDescription
+	dw FightingSpiritDescription
+	dw NightstalkerDescription
+	dw DragonMawDescription
 	assert_table_length NUM_ABILITIES
 
 NoAbilityDescription:
@@ -974,4 +986,64 @@ DisguiseDescription:
 OpportunistDescription:
 	text "Copies the foe's"
 	next "stat boosts."
+	done
+
+RefrigerateDescription:
+	text "Normal-type moves"
+	next "become Ice-type."
+	done
+
+PsychateDescription:
+	text "Normal-type moves"
+	next "become Psychic."
+	done
+
+MeteorateDescription:
+	text "Normal-type moves"
+	next "become Rock-type."
+	done
+
+MysticPresenceDescription:
+	text "Lowers the foe's"
+	next "Sp. Atk stat."
+	done
+
+ResoluteGuardDescription:
+	text "Raises Defense and"
+	next "Sp. Def on entry."
+	done
+
+ThermalExchangeDescription:
+	text "Prevents burns."
+	next "Fire hit: Atk up."
+	done
+
+TriageDescription:
+	text "Gives priority to"
+	next "healing moves."
+	done
+
+BloodlustDescription:
+	text "Crits raise Attack"
+	next "and Speed."
+	done
+
+GeneralistDescription:
+	text "Non-STAB moves do"
+	next "25% more damage."
+	done
+
+FightingSpiritDescription:
+	text "Fighting moves do"
+	next "50% more damage."
+	done
+
+NightstalkerDescription:
+	text "Dark moves do"
+	next "50% more damage."
+	done
+
+DragonMawDescription:
+	text "Dragon moves do"
+	next "50% more damage."
 	done

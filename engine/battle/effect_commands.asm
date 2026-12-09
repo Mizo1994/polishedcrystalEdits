@@ -3012,6 +3012,7 @@ BattleCommand_criticaltext:
 	farcall SmallFlagAction ; c still contains wCurBatlteMon
 
 .cont
+	farcall BloodlustAbility
 	call ResetCrit
 
 	; Maybe it fainted
@@ -5130,6 +5131,9 @@ CanStatusTarget:
 	jr z, .ability_replace
 	cp PASTEL_VEIL
 	ld e, IMMUNITY
+	jr z, .ability_replace
+	cp THERMAL_EXCHANGE
+	ld e, WATER_VEIL
 	jr nz, .replace_done
 .ability_replace
 	ld a, e

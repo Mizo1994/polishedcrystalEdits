@@ -166,6 +166,18 @@ AbilityNames:
 	dw StrongJaw
 	dw Disguise
 	dw Opportunist
+	dw Refrigerate
+	dw Psychate
+	dw Meteorate
+	dw MysticPresence
+	dw ResoluteGuard
+	dw ThermalExchange
+	dw Triage
+	dw Bloodlust
+	dw Generalist
+	dw FightingSpirit
+	dw Nightstalker
+	dw DragonMaw
 	assert_table_length NUM_ABILITIES
 
 NoAbility:       rawchar "---@"
@@ -334,3 +346,15 @@ IceScales:       rawchar "Ice Scales@"
 StrongJaw:       rawchar "Strong Jaw@"
 Disguise:        rawchar "Disguise@"
 Opportunist:     rawchar "Opportunist@"
+Refrigerate:      rawchar "Refrigerate@"
+Psychate:         rawchar "Psychate@"
+Meteorate:        rawchar "Meteorate@"
+MysticPresence:   rawchar "Mystic Presence@"
+ResoluteGuard:    rawchar "Resolute Guard@"
+ThermalExchange:   rawchar "Thermal Exchange@"
+Triage:           rawchar "Triage@"
+Bloodlust:        rawchar "Bloodlust@"
+Generalist:       rawchar "Generalist@"
+FightingSpirit:   rawchar "Fighting Spirit@"
+Nightstalker:     rawchar "Nightstalker@"
+DragonMaw:        rawchar "Dragon Maw@"
