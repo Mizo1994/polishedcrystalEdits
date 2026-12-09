@@ -6,6 +6,8 @@ WithdrawUsers:
 	dp WARTORTLE
 	dp BLASTOISE
 	dp SLOWBRO
+	dp SLOWPOKE
+	dp SLOWKING
 	dp SHELLDER
 	dp CLOYSTER
 	dp OMANYTE

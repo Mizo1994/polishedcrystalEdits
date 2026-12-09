@@ -3,6 +3,9 @@
 
 NightShadeUsers:
 	dp VULPIX
+	dp ROWLET
+	dp DARTRIX
+	dp DECIDUEYE
 	dp NINETALES
 	dp GASTLY
 	dp HAUNTER
@@ -21,5 +24,4 @@ NightShadeUsers:
 	dp DUSKULL
 	dp DUSCLOPS
 	dp DUSKNOIR
-	dp DECIDUEYE, HISUIAN_FORM
 	dw 0

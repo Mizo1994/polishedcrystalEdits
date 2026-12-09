@@ -28,6 +28,7 @@ HypnosisUsers:
 	dp NINETALES
 	dp NOCTOWL
 	dp PERSIAN
+	dp PERRSERKER
 	dp POLITOED
 	dp POLIWAG
 	dp POLIWHIRL

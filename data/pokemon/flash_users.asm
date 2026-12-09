@@ -44,6 +44,7 @@ FlashUsers:
 	dp NATU
 	dp ODDISH
 	dp PERSIAN
+	dp PERRSERKER
 	dp PIKACHU
 	dp PICHU
 	dp PORYGON

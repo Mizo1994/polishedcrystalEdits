@@ -3,4 +3,6 @@
 
 StoneAxeUsers:
 	dp KLEAVOR
+	dp KRABBY
+	dp KINGLER
 	dw 0
