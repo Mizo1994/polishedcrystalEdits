@@ -2567,6 +2567,10 @@ AI_Status:
 	lb de, ELECTRIC, 1
 	jr .checkstatus
 .burn
+	; Thermal Exchange also prevents burns
+	call AIGetOpponentIgnorableAbility
+	cp THERMAL_EXCHANGE
+	jr z, .pop_and_discourage
 	lb bc, WATER_VEIL, HELD_PREVENT_BURN
 	lb de, FIRE, 0
 	jr .checkstatus
