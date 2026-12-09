@@ -10,5 +10,4 @@ PhantomForceUsers:
 	dp DREEPY
 	dp DRAKLOAK
 	dp DRAGAPULT
-	dp CYNDAQUIL ; TEMP TEST (animation check)
 	dw 0

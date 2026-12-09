@@ -38,5 +38,4 @@ DiveUsers:
 	dp TOXAPEX
 	dp WIMPOD
 	dp TAUROS, TAUROS_PALDEAN_WATER_FORM
-	dp TOTODILE ; TEMP TEST (animation check)
 	dw 0

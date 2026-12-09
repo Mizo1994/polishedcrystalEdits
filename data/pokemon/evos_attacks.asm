@@ -3724,7 +3724,6 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 5, SMOKESCREEN_FLASH
-	learnset 5, DIG ; TEMP TEST (Phantom Force animation)
 	learnset 8, EMBER
 	learnset 13, QUICK_ATTACK
 	learnset 19, FLAME_CHARGE ; Flame Wheel → Defense Curl
@@ -3805,7 +3804,6 @@ endc
 	evo_data EVOLVE_LEVEL, 18, CROCONAW
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
-	learnset 5, DIG ; TEMP TEST (Dive animation)
 	learnset 6, WATER_GUN
 	learnset 8, BITE
 	learnset 13, RAGE
