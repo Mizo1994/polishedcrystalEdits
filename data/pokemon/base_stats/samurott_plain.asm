@@ -7,7 +7,7 @@
 	db NO_ITEM, METAL_COAT ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for SAMUROTT, TORRENT, SHELL_ARMOR, SHARPNESS
+	abilities_for SAMUROTT, TORRENT, RESOLUTE_GUARD, SHARPNESS
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 

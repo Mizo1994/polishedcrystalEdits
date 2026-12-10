@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for AVALUGG, ICE_BODY, ICE_BODY, SLUSH_RUSH
+	abilities_for AVALUGG, STURDY, ICE_BODY, SLUSH_RUSH
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_MONSTER, EGG_MINERAL ; egg groups
 

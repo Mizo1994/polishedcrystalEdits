@@ -1,13 +1,13 @@
-	bst 490,  75,  70,  90,  70, 105,  80
+	bst 510,  95,  70,  90,  70, 105,  80
 	;   bst   hp  atk  def  sat  sdf  spe
 
-	db DRAGON, FLYING ; type
+	db DRAGON, FAIRY ; type
 	db 45 ; catch rate
 	db 188 ; base exp
 	db DRAGON_FANG, DRAGON_FANG ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for ALTARIA, NATURAL_CURE, NATURAL_CURE, CLOUD_NINE
+	abilities_for ALTARIA, NATURAL_CURE, FLUFFY, CLOUD_NINE
 	db GROWTH_FAST ; growth rate
 	dn EGG_FLYING, EGG_DRAGON ; egg groups
 

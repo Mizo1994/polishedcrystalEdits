@@ -2,7 +2,7 @@ if DEF(FAITHFUL)
 	bst 479,  83,  80,  75,  70,  70, 101
 	;   bst   hp  atk  def  sat  sdf  spe
 else
-	bst 499,  83,  60,  70, 115,  70, 101
+	bst 509,  93,  60,  70, 115,  70, 101
 	;   bst   hp  atk  def  sat  sdf  spe
 endc
 

@@ -1,4 +1,4 @@
-	bst 198,  28,  25,  25,  45,  35,  40
+	bst 240,  40,  25,  25,  65,  45,  40
 	;   bst   hp  atk  def  sat  sdf  spe
 
 	db PSYCHIC, FAIRY ; type

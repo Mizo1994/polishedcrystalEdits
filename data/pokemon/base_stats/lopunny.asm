@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for LOPUNNY, CUTE_CHARM, CUTE_CHARM, LIMBER
+	abilities_for LOPUNNY, CUTE_CHARM, FIGHTING_SPIRIT, LIMBER
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_GROUND, EGG_HUMANSHAPE ; egg groups
 

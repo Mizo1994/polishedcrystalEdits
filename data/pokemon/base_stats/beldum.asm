@@ -10,7 +10,7 @@
 if DEF(FAITHFUL)
 	abilities_for BELDUM, CLEAR_BODY, CLEAR_BODY, LIGHT_METAL
 else
-	abilities_for BELDUM, CLEAR_BODY, LEVITATE, LIGHT_METAL
+	abilities_for BELDUM, CLEAR_BODY, LEVITATE, IRON_FIST
 endc
 	db GROWTH_SLOW ; growth rate
 	dn EGG_MINERAL, EGG_MINERAL ; egg groups

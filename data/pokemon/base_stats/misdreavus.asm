@@ -7,7 +7,7 @@
 	db NO_ITEM, SPELL_TAG ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for MISDREAVUS, LEVITATE, LEVITATE, LEVITATE
+	abilities_for MISDREAVUS, LEVITATE, LEVITATE, MYSTIC_PRESENCE
 	db GROWTH_FAST ; growth rate
 	dn EGG_INDETERMINATE, EGG_INDETERMINATE ; egg groups
 

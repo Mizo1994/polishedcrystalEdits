@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for VOLCARONA, FLAME_BODY, FLAME_BODY, SWARM
+	abilities_for VOLCARONA, SWARM, FLAME_BODY, MYSTIC_PRESENCE
 	db GROWTH_SLOW ; growth rate
 	dn EGG_BUG, EGG_BUG ; egg groups
 

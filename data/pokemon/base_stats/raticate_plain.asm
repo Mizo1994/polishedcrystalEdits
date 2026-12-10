@@ -12,7 +12,7 @@ endc
 	db NO_ITEM, LANSAT_BERRY ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for RATICATE, RUN_AWAY, GUTS, HUSTLE
+	abilities_for RATICATE, STRONG_JAW, GUTS, HUSTLE
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 

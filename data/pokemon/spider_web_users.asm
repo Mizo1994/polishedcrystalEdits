@@ -4,4 +4,6 @@
 SpiderWebUsers:
 	dp SPINARAK
 	dp ARIADOS
+	dp JOLTIK
+	dp GALVANTULA
 	dw 0

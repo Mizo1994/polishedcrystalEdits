@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F0, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for BRAVIARY, KEEN_EYE, SHEER_FORCE, TINTED_LENS
+	abilities_for BRAVIARY, PSYCHATE, SHEER_FORCE, TINTED_LENS
 	db GROWTH_SLOW ; growth rate
 	dn EGG_FLYING, EGG_FLYING ; egg groups
 

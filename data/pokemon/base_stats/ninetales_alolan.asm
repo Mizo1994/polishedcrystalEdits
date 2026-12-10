@@ -7,7 +7,7 @@
 	db ALWAYS_ITEM_2, ASPEAR_BERRY ; held items
 	dn GENDER_F75, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for NINETALES_ALOLAN, SNOW_CLOAK, SNOW_CLOAK, SNOW_WARNING
+	abilities_for NINETALES_ALOLAN, SNOW_CLOAK, SERENE_GRACE, SNOW_WARNING
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 

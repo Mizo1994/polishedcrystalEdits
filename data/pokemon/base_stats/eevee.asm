@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for EEVEE, RUN_AWAY, ADAPTABILITY, ANTICIPATION
+	abilities_for EEVEE, GENERALIST, ADAPTABILITY, ANTICIPATION
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 

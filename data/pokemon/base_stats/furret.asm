@@ -16,7 +16,7 @@ endc
 	db ORAN_BERRY, SITRUS_BERRY ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for FURRET, RUN_AWAY, KEEN_EYE, FRISK
+	abilities_for FURRET, ADAPTABILITY, KEEN_EYE, FRISK
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 

@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F12_5, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for DARTRIX, OVERGROW, OVERGROW, ADAPTABILITY
+	abilities_for DARTRIX, OVERGROW, MOODY, ADAPTABILITY
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_FLYING, EGG_FLYING ; egg groups
 

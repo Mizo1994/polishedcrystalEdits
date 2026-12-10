@@ -3,7 +3,7 @@
 
 	db NORMAL, FAIRY ; type
 	db 150 ; catch rate
-	db 33 ; base exp
+	db 53 ; base exp
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F75, HATCH_FASTEST ; gender ratio, step cycles to hatch
 

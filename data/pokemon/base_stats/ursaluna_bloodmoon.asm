@@ -7,7 +7,7 @@
 	db ALWAYS_ITEM_2, LUM_BERRY ; held items
 	dn GENDER_F0, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for URSALUNA_BLOODMOON, MINDS_EYE, MINDS_EYE, MINDS_EYE
+	abilities_for URSALUNA_BLOODMOON, MINDS_EYE, GENERALIST, MYSTIC_PRESENCE
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 

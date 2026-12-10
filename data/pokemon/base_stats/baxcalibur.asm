@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for BAXCALIBUR, SNOW_CLOAK, SNOW_CLOAK, ICE_BODY
+	abilities_for BAXCALIBUR, THERMAL_EXCHANGE, SNOW_CLOAK, ICE_BODY
 	db GROWTH_SLOW ; growth rate
 	dn EGG_DRAGON, EGG_MINERAL ; egg groups
 

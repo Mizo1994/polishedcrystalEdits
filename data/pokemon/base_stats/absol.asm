@@ -1,4 +1,4 @@
-	bst 495,  65, 130,  60,  75,  60,  105
+	bst 505,  65, 130,  60,  75,  60,  115
 	;   bst   hp  atk  def  sat  sdf  spe
 
 	db DARK, DARK ; type
@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for ABSOL, PRESSURE, SUPER_LUCK, JUSTIFIED
+	abilities_for ABSOL, PRESSURE, SUPER_LUCK, MYSTIC_PRESENCE
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 

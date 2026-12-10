@@ -17,7 +17,7 @@ endc
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for NOCTOWL, INSOMNIA, KEEN_EYE, TINTED_LENS
+	abilities_for NOCTOWL, INSOMNIA, NIGHTSTALKER, TINTED_LENS
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_FLYING, EGG_FLYING ; egg groups
 

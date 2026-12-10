@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for MILOTIC, MARVEL_SCALE, COMPETITIVE, CUTE_CHARM
+	abilities_for MILOTIC, MARVEL_SCALE, COMPETITIVE, MYSTIC_PRESENCE
 	db GROWTH_FAST ; growth rate
 	dn EGG_WATER_1, EGG_DRAGON ; egg groups
 

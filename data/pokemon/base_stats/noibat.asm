@@ -1,4 +1,4 @@
-	bst 245,  40,  30,  35,  45,  40,  55
+	bst 345,  55,  45,  55,  55,  60,  75
 	;   bst   hp  atk  def  sat  sdf  spe
 
 	db FLYING, DRAGON ; type

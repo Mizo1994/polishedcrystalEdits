@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for STARAPTOR, INTIMIDATE, INTIMIDATE, RECKLESS
+	abilities_for STARAPTOR, INTIMIDATE, RECKLESS, CONTRARY
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_FLYING, EGG_FLYING ; egg groups
 

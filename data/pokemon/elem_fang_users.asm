@@ -58,5 +58,4 @@ ElemFangUsers:
 	dp INCINEROAR
 	dp SALANDIT
 	dp SALAZZLE
-	dp SMEARGLE ; Sketch: Fire/Ice/Thunder Punch show as the fang moves
 	dw 0

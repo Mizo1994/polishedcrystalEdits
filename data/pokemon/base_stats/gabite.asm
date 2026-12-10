@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for GABITE, SAND_VEIL, SAND_RUSH, SAND_FORCE
+	abilities_for GABITE, SAND_FORCE, SAND_RUSH, BLOODLUST
 	db GROWTH_SLOW ; growth rate
 	dn EGG_MONSTER, EGG_DRAGON ; egg groups
 

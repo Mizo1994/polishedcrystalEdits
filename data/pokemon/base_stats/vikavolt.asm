@@ -1,4 +1,4 @@
-	bst 600,  97, 100,  100, 145,  75,  83
+	bst 550,  97, 90,  90, 145,  75,  53
 	;   bst   hp  atk  def  sat  sdf  spe
 
 	db BUG, ELECTRIC ; type
@@ -7,8 +7,8 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for VIKAVOLT, LEVITATE, LEVITATE, GALVANIZE
-	db GROWTH_SLOW ; growth rate
+	abilities_for VIKAVOLT, LEVITATE, LEVITATE, UNNERVE
+	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_BUG, EGG_BUG ; egg groups
 
 	ev_yield 3 SAt

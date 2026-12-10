@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_UNKNOWN, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for FALINKS, BATTLE_ARMOR, BATTLE_ARMOR, DEFIANT
+	abilities_for FALINKS, BATTLE_ARMOR, RESOLUTE_GUARD, DEFIANT
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_FAIRY, EGG_MINERAL ; egg groups
 

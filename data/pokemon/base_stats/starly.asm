@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for STARLY, KEEN_EYE, KEEN_EYE, RECKLESS
+	abilities_for STARLY, KEEN_EYE, RECKLESS, CONTRARY
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_FLYING, EGG_FLYING ; egg groups
 

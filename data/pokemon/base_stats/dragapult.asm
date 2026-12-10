@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_MEDIUM_SLOW ; gender ratio, step cycles to hatch
 
-	abilities_for DRAGAPULT, CLEAR_BODY, INFILTRATOR, CURSED_BODY
+	abilities_for DRAGAPULT, CLEAR_BODY, INFILTRATOR, MYSTIC_PRESENCE
 	db GROWTH_SLOW ; growth rate
 	dn EGG_INDETERMINATE, EGG_DRAGON ; egg groups
 
