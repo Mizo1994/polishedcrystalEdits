@@ -1,4 +1,4 @@
-	bst 310,  52,  35,  35,  75,  55,  60
+	bst 312,  52,  35,  35,  75,  55,  60
 	;   bst   hp  atk  def  sat  sdf  spe
 
 	db PSYCHIC, FAIRY ; type
