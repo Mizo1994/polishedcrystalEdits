@@ -412,6 +412,20 @@ GetMoveDesc:
 	ret
 
 .not_flame_charge
+	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	jr nz, .not_leech_life
+	; Leech Life's slot doubles as Horn Leech and Bitter Blade
+	farcall GetLeechLifeFormIndex
+	and a
+	ld hl, LeechLifeDescription
+	ret z
+	dec a
+	ld hl, HornLeechDescription
+	ret z
+	ld hl, BitterBladeDescription
+	ret
+
+.not_leech_life
 	cp HYDRO_PUMP_ARMOR_CANNON
 	jr nz, .not_hydro_pump
 	; Hydro Pump's slot doubles as Armor Cannon

@@ -999,6 +999,26 @@ GetDrillPeckFormIndex::
 	ld hl, LeafBladeUsers
 	jr GetListMovesFormIndex
 
+GetLeechLifeFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Leech Life, 1 Horn Leech,
+; 2 Bitter Blade.
+	ld a, [wListMovesSpecies]
+	ld c, a
+	ld a, [wListMovesForm]
+	ld b, a
+	push bc
+	ld hl, HornLeechUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ld a, 1
+	ret c
+	ld hl, BitterBladeUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 2
+	ret c
+	xor a
+	ret
+
 GetHydroPumpFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Hydro Pump, 1 Armor Cannon.
 	ld hl, ArmorCannonUsers

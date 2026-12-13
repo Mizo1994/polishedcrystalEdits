@@ -296,6 +296,16 @@ AuraSphereDescription:
 
 AbsorbDescription:
 MegaDrainDescription:
+HornLeechDescription:
+	text "Drains 1/2 the"
+	next "damage with a horn."
+	done
+
+BitterBladeDescription:
+	text "Slicing fire. Steals"
+	next "1/2 of the damage."
+	done
+
 LeechLifeDescription:
 GigaDrainDescription:
 DrainPunchDescription:

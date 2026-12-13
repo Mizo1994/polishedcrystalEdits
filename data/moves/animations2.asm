@@ -1266,12 +1266,11 @@ BattleAnim2_ArmorCannon:
 
 BattleAnim2_BitterBlade:
 	; Ceruledge's blades of spectral blue flame: three Leaf Blade-style cuts,
-	; each leaving ghostly flames on the target, then the flames' energy is
-	; drained back into the user
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_WILL_O_WISP
+	; each leaving ghostly flames on the target (purple cut lines, no water)
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_WILL_O_WISP
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_WILL_O_WISP
-	anim_3gfx ANIM_GFX_CUT, ANIM_GFX_FIRE, ANIM_GFX_CHARGE
+	anim_2gfx ANIM_GFX_CUT, ANIM_GFX_FIRE
 	anim_sound 0, 1, SFX_CUT
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
 	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 150, 40, $0
@@ -1291,19 +1290,7 @@ BattleAnim2_BitterBlade:
 	anim_obj ANIM_OBJ_SACRED_FIRE, 128, 68, $0
 	anim_wait 8
 	anim_obj ANIM_OBJ_SACRED_FIRE, 144, 68, $0
-	anim_wait 16
-.loop
-	anim_sound 6, 3, SFX_WATER_GUN
-	anim_obj ANIM_OBJ_ABSORB, 128, 48, $2
-	anim_wait 3
-	anim_sound 6, 3, SFX_WATER_GUN
-	anim_obj ANIM_OBJ_ABSORB, 136, 64, $3
-	anim_wait 4
-	anim_sound 6, 3, SFX_WATER_GUN
-	anim_obj ANIM_OBJ_ABSORB, 136, 32, $4
-	anim_wait 3
-	anim_loop 4, .loop
-	anim_wait 32
+	anim_wait 48
 	anim_ret
 
 BattleAnim2_TripleArrows:
