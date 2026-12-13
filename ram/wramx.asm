@@ -1420,7 +1420,10 @@ wTimerEventStartDay:: db
 
 wFruitTreeFlags:: flag_array NUM_FRUIT_TREES
 
-	ds 19 ; unused
+wOlivineCafeTourist:: db ; bits 0-6: tourist index, bit 7: battled this slot
+wOlivineCafeTouristSlot:: db ; (day * 2 + half-day) of the current visitor
+
+	ds 17 ; unused
 
 wHiddenGrottoContents::
 ; dbw content type, content id

@@ -463,3 +463,63 @@ MeteoritePic: INCBIN "gfx/trainers/meteorite.2bpp.lzp"
 
 SECTION "SilhouettePic", ROMX
 SilhouettePic: INCBIN "gfx/trainers/silhouette.2bpp.lzp"
+
+SECTION "AceTrainerUMPic", ROMX
+AceTrainerUMPic: INCBIN "gfx/trainers/ace_trainer_m.2bpp.lzp"
+
+SECTION "AceTrainerUMDPic", ROMX
+AceTrainerUMDPic: INCBIN "gfx/trainers/ace_trainer_m_d.2bpp.lzp"
+
+SECTION "AceTrainerUFPic", ROMX
+AceTrainerUFPic: INCBIN "gfx/trainers/ace_trainer_f.2bpp.lzp"
+
+SECTION "AceTrainerUFDPic", ROMX
+AceTrainerUFDPic: INCBIN "gfx/trainers/ace_trainer_f_d.2bpp.lzp"
+
+SECTION "BackpackerMPic", ROMX
+BackpackerMPic: INCBIN "gfx/trainers/backpacker_m.2bpp.lzp"
+
+SECTION "BackpackerFPic", ROMX
+BackpackerFPic: INCBIN "gfx/trainers/backpacker_f.2bpp.lzp"
+
+SECTION "CyclistMPic", ROMX
+CyclistMPic: INCBIN "gfx/trainers/cyclist_m.2bpp.lzp"
+
+SECTION "CyclistFPic", ROMX
+CyclistFPic: INCBIN "gfx/trainers/cyclist_f.2bpp.lzp"
+
+SECTION "DancerPic", ROMX
+DancerPic: INCBIN "gfx/trainers/dancer.2bpp.lzp"
+
+SECTION "ParasolLadyPic", ROMX
+ParasolLadyPic: INCBIN "gfx/trainers/parasol_lady.2bpp.lzp"
+
+SECTION "SocialitePic", ROMX
+SocialitePic: INCBIN "gfx/trainers/socialite.2bpp.lzp"
+
+SECTION "HoopsterPic", ROMX
+HoopsterPic: INCBIN "gfx/trainers/hoopster.2bpp.lzp"
+
+SECTION "LinebackerPic", ROMX
+LinebackerPic: INCBIN "gfx/trainers/linebacker.2bpp.lzp"
+
+SECTION "GuitaristUPic", ROMX
+GuitaristUPic: INCBIN "gfx/trainers/guitarist.2bpp.lzp"
+
+SECTION "MusicianPic", ROMX
+MusicianPic: INCBIN "gfx/trainers/musician.2bpp.lzp"
+
+SECTION "SmasherPic", ROMX
+SmasherPic: INCBIN "gfx/trainers/smasher.2bpp.lzp"
+
+SECTION "BreederMPic", ROMX
+BreederMPic: INCBIN "gfx/trainers/pkmn_breeder_m.2bpp.lzp"
+
+SECTION "BreederFPic", ROMX
+BreederFPic: INCBIN "gfx/trainers/pkmn_breeder_f.2bpp.lzp"
+
+SECTION "ScientistFPic", ROMX
+ScientistFPic: INCBIN "gfx/trainers/scientist_f.2bpp.lzp"
+
+SECTION "MaidPic", ROMX
+MaidPic: INCBIN "gfx/trainers/maid.2bpp.lzp"

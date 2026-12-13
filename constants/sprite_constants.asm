@@ -221,6 +221,13 @@
 	const SPRITE_CAMPFIRE ; d9
 	const SPRITE_CABLE_CAR ; da
 	const SPRITE_LILYPAD ; db
+	const SPRITE_NOMAD_M ; dc
+	const SPRITE_NOMAD_F ; dd
+	const SPRITE_CYCLIST_M ; de
+	const SPRITE_CYCLIST_F ; df
+	const SPRITE_SOCIALITE ; e0
+	const SPRITE_LINEBACKER ; e1
+	const SPRITE_MUSICIAN ; e2
 DEF NUM_OVERWORLD_SPRITES EQU const_value - 1
 
 ; special GetMonSprite values (see engine/overworld/overworld.asm)
