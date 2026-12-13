@@ -426,6 +426,7 @@ INCLUDE "gfx/pokemon/trapinch/front.dimensions"
 INCLUDE "gfx/pokemon/vibrava/front.dimensions"
 INCLUDE "gfx/pokemon/flygon/front.dimensions"
 INCLUDE "gfx/pokemon/mawile/front.dimensions"
+INCLUDE "gfx/pokemon/emolga/front.dimensions"
 	assert_list_length NUM_SPECIES
 
 INCLUDE "gfx/pokemon/unown_b/front.dimensions"

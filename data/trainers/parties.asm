@@ -6832,7 +6832,7 @@ BirdKeeperGroup:
 	end_trainer
 
 	def_trainer JULIAN, "Julian"
-	tr_mon LEVEL_FROM_BADGES + 0, HOOTHOOT
+	tr_mon LEVEL_FROM_BADGES + 0, EMOLGA
 	tr_mon LEVEL_FROM_BADGES + 4, PIDGEOTTO
 	tr_mon LEVEL_FROM_BADGES + 5, MURKROW
 	end_trainer
@@ -7836,7 +7836,7 @@ endc
 
 	def_trainer ABIGAIL, "Abigail"
 	tr_mon LEVEL_FROM_BADGES + 3, SKIPLOOM
-	tr_mon LEVEL_FROM_BADGES + 4, FLAAFFY
+	tr_mon LEVEL_FROM_BADGES + 4, EMOLGA
 	tr_mon LEVEL_FROM_BADGES + 5, GOLDUCK
 	end_trainer
 

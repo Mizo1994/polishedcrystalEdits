@@ -415,6 +415,7 @@ PokemonBodyData:
 	body_data  11,  153, MULTIWINGS,  GREEN  ; VIBRAVA
 	body_data  20,  820, MULTIWINGS,  GREEN  ; FLYGON
 	body_data   6,  115, BIPEDAL_TAIL, BLACK  ; MAWILE
+	body_data   4,   50, BIPEDAL_TAIL, WHITE  ; EMOLGA
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

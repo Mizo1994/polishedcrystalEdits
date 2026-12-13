@@ -1977,6 +1977,11 @@ MawileMini::     INCBIN "gfx/minis/mawile.2bpp.lzp"
 MawileMiniMask:: INCBIN "gfx/minis/mawile_mask.1bpp.lzp"
 MawileIcon::     INCBIN "gfx/icons/mawile.2bpp.lzp"
 
+SECTION "Emolga Mini Icon", ROMX
+EmolgaMini::     INCBIN "gfx/minis/emolga.2bpp.lzp"
+EmolgaMiniMask:: INCBIN "gfx/minis/emolga_mask.1bpp.lzp"
+EmolgaIcon::     INCBIN "gfx/icons/emolga.2bpp.lzp"
+
 SECTION "Goomy Mini Icon", ROMX
 GoomyMini::     INCBIN "gfx/minis/goomy.2bpp.lzp"
 GoomyMiniMask:: INCBIN "gfx/minis/goomy_mask.1bpp.lzp"

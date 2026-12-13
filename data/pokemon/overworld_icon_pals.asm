@@ -412,6 +412,7 @@ OverworldMonIconColors::
 	iconpal TAN_GREEN, TAN_BROWN ; VIBRAVA
 	iconpal TAN_GREEN, TAN_RED ; FLYGON
 	iconpal TAN_GRAY, TAN_YELLOW ; MAWILE
+	iconpal TAN_YELLOW, TAN_BLACK ; EMOLGA
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1

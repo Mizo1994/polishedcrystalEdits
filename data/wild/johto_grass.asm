@@ -1552,7 +1552,7 @@
 	wildmon 7, SCYTHER
 	; day
 	wildmon 5, PIDGEY
-	wildmon 7, PIDGEY
+	wildmon 7, EMOLGA
 	wildmon 6, BELLSPROUT
 	wildmon 7, GROWLITHE
 	wildmon 6, VULPIX
