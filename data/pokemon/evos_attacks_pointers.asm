@@ -376,7 +376,7 @@ EvosAttacksPointers::
 	evos_attacks_ptr ZoruaEvosAttacks
 	evos_attacks_ptr ZoroarkEvosAttacks
 	evos_attacks_ptr RuffletEvosAttacks
-	evos_attacks_ptr BraviaryEvosAttacks
+	evos_attacks_ptr BraviaryPlainEvosAttacks
 	evos_attacks_ptr BergmiteEvosAttacks
 	evos_attacks_ptr AvaluggEvosAttacks
 	evos_attacks_ptr BasculinEvosAttacks
@@ -403,6 +403,21 @@ EvosAttacksPointers::
 	evos_attacks_ptr DreepyEvosAttacks
 	evos_attacks_ptr DrakloakEvosAttacks
 	evos_attacks_ptr DragapultEvosAttacks
+	evos_attacks_ptr DeinoEvosAttacks
+	evos_attacks_ptr ZweilousEvosAttacks
+	evos_attacks_ptr HydreigonEvosAttacks
+	evos_attacks_ptr AxewEvosAttacks
+	evos_attacks_ptr FraxureEvosAttacks
+	evos_attacks_ptr HaxorusEvosAttacks
+	evos_attacks_ptr GothitaEvosAttacks
+	evos_attacks_ptr GothoritaEvosAttacks
+	evos_attacks_ptr GothitelleEvosAttacks
+	evos_attacks_ptr VenipedeEvosAttacks
+	evos_attacks_ptr WhirlipedeEvosAttacks
+	evos_attacks_ptr ScolipedeEvosAttacks
+	evos_attacks_ptr TrapinchEvosAttacks
+	evos_attacks_ptr VibravaEvosAttacks
+	evos_attacks_ptr FlygonEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks
@@ -455,6 +470,7 @@ EvosAttacksPointers::
 	evos_attacks_ptr GoodraHisuianEvosAttacks
 	evos_attacks_ptr SamurottHisuianEvosAttacks
 	evos_attacks_ptr DecidueyeHisuianEvosAttacks
+	evos_attacks_ptr BraviaryHisuianEvosAttacks
 
 	evos_attacks_ptr WooperPaldeanEvosAttacks
 	evos_attacks_ptr TaurosPaldeanEvosAttacks

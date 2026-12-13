@@ -365,7 +365,7 @@ BitmasksPointers:
 	dw ZoruaBitmasks
 	dw ZoroarkBitmasks
 	dw RuffletBitmasks
-	dw BraviaryBitmasks
+	dw BraviaryPlainBitmasks
 	dw BergmiteBitmasks
 	dw AvaluggBitmasks
 	dw BasculinBitmasks
@@ -392,6 +392,21 @@ BitmasksPointers:
 	dw DreepyBitmasks
 	dw DrakloakBitmasks
 	dw DragapultBitmasks
+	dw DeinoBitmasks
+	dw ZweilousBitmasks
+	dw HydreigonBitmasks
+	dw AxewBitmasks
+	dw FraxureBitmasks
+	dw HaxorusBitmasks
+	dw GothitaBitmasks
+	dw GothoritaBitmasks
+	dw GothitelleBitmasks
+	dw VenipedeBitmasks
+	dw WhirlipedeBitmasks
+	dw ScolipedeBitmasks
+	dw TrapinchBitmasks
+	dw VibravaBitmasks
+	dw FlygonBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks
@@ -509,6 +524,7 @@ BitmasksPointers:
 	dw GoodraHisuianBitmasks
 	dw SamurottHisuianBitmasks
 	dw DecidueyeHisuianBitmasks
+	dw BraviaryHisuianBitmasks
 
 	dw WooperPaldeanBitmasks
 	dw TaurosPaldeanBitmasks

@@ -25,6 +25,7 @@ INCLUDE "audio/custom-cries/leafeon.asm"
 INCLUDE "audio/custom-cries/glaceon.asm"
 INCLUDE "audio/custom-cries/porygon_z.asm"
 INCLUDE "audio/custom-cries/sylveon.asm"
+INCLUDE "audio/custom-cries/hydreigon.asm"
 
 
 SECTION "Siren Cries 1", ROMX

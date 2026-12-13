@@ -112,5 +112,6 @@
 	const CRY_FARIGIRAF
 	const CRY_CLODSIRE
 	const CRY_ANNIHILAPE
+	const CRY_HYDREIGON
 
 DEF NUM_CRIES EQU const_value

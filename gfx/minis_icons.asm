@@ -1897,6 +1897,81 @@ DragapultMini::     INCBIN "gfx/minis/dragapult.2bpp.lzp"
 DragapultMiniMask:: INCBIN "gfx/minis/dragapult_mask.1bpp.lzp"
 DragapultIcon::     INCBIN "gfx/icons/dragapult.2bpp.lzp"
 
+SECTION "Deino Mini Icon", ROMX
+DeinoMini::     INCBIN "gfx/minis/deino.2bpp.lzp"
+DeinoMiniMask:: INCBIN "gfx/minis/deino_mask.1bpp.lzp"
+DeinoIcon::     INCBIN "gfx/icons/deino.2bpp.lzp"
+
+SECTION "Zweilous Mini Icon", ROMX
+ZweilousMini::     INCBIN "gfx/minis/zweilous.2bpp.lzp"
+ZweilousMiniMask:: INCBIN "gfx/minis/zweilous_mask.1bpp.lzp"
+ZweilousIcon::     INCBIN "gfx/icons/zweilous.2bpp.lzp"
+
+SECTION "Hydreigon Mini Icon", ROMX
+HydreigonMini::     INCBIN "gfx/minis/hydreigon.2bpp.lzp"
+HydreigonMiniMask:: INCBIN "gfx/minis/hydreigon_mask.1bpp.lzp"
+HydreigonIcon::     INCBIN "gfx/icons/hydreigon.2bpp.lzp"
+
+SECTION "Axew Mini Icon", ROMX
+AxewMini::     INCBIN "gfx/minis/axew.2bpp.lzp"
+AxewMiniMask:: INCBIN "gfx/minis/axew_mask.1bpp.lzp"
+AxewIcon::     INCBIN "gfx/icons/axew.2bpp.lzp"
+
+SECTION "Fraxure Mini Icon", ROMX
+FraxureMini::     INCBIN "gfx/minis/fraxure.2bpp.lzp"
+FraxureMiniMask:: INCBIN "gfx/minis/fraxure_mask.1bpp.lzp"
+FraxureIcon::     INCBIN "gfx/icons/fraxure.2bpp.lzp"
+
+SECTION "Haxorus Mini Icon", ROMX
+HaxorusMini::     INCBIN "gfx/minis/haxorus.2bpp.lzp"
+HaxorusMiniMask:: INCBIN "gfx/minis/haxorus_mask.1bpp.lzp"
+HaxorusIcon::     INCBIN "gfx/icons/haxorus.2bpp.lzp"
+
+SECTION "Gothita Mini Icon", ROMX
+GothitaMini::     INCBIN "gfx/minis/gothita.2bpp.lzp"
+GothitaMiniMask:: INCBIN "gfx/minis/gothita_mask.1bpp.lzp"
+GothitaIcon::     INCBIN "gfx/icons/gothita.2bpp.lzp"
+
+SECTION "Gothorita Mini Icon", ROMX
+GothoritaMini::     INCBIN "gfx/minis/gothorita.2bpp.lzp"
+GothoritaMiniMask:: INCBIN "gfx/minis/gothorita_mask.1bpp.lzp"
+GothoritaIcon::     INCBIN "gfx/icons/gothorita.2bpp.lzp"
+
+SECTION "Gothitelle Mini Icon", ROMX
+GothitelleMini::     INCBIN "gfx/minis/gothitelle.2bpp.lzp"
+GothitelleMiniMask:: INCBIN "gfx/minis/gothitelle_mask.1bpp.lzp"
+GothitelleIcon::     INCBIN "gfx/icons/gothitelle.2bpp.lzp"
+
+SECTION "Venipede Mini Icon", ROMX
+VenipedeMini::     INCBIN "gfx/minis/venipede.2bpp.lzp"
+VenipedeMiniMask:: INCBIN "gfx/minis/venipede_mask.1bpp.lzp"
+VenipedeIcon::     INCBIN "gfx/icons/venipede.2bpp.lzp"
+
+SECTION "Whirlipede Mini Icon", ROMX
+WhirlipedeMini::     INCBIN "gfx/minis/whirlipede.2bpp.lzp"
+WhirlipedeMiniMask:: INCBIN "gfx/minis/whirlipede_mask.1bpp.lzp"
+WhirlipedeIcon::     INCBIN "gfx/icons/whirlipede.2bpp.lzp"
+
+SECTION "Scolipede Mini Icon", ROMX
+ScolipedeMini::     INCBIN "gfx/minis/scolipede.2bpp.lzp"
+ScolipedeMiniMask:: INCBIN "gfx/minis/scolipede_mask.1bpp.lzp"
+ScolipedeIcon::     INCBIN "gfx/icons/scolipede.2bpp.lzp"
+
+SECTION "Trapinch Mini Icon", ROMX
+TrapinchMini::     INCBIN "gfx/minis/trapinch.2bpp.lzp"
+TrapinchMiniMask:: INCBIN "gfx/minis/trapinch_mask.1bpp.lzp"
+TrapinchIcon::     INCBIN "gfx/icons/trapinch.2bpp.lzp"
+
+SECTION "Vibrava Mini Icon", ROMX
+VibravaMini::     INCBIN "gfx/minis/vibrava.2bpp.lzp"
+VibravaMiniMask:: INCBIN "gfx/minis/vibrava_mask.1bpp.lzp"
+VibravaIcon::     INCBIN "gfx/icons/vibrava.2bpp.lzp"
+
+SECTION "Flygon Mini Icon", ROMX
+FlygonMini::     INCBIN "gfx/minis/flygon.2bpp.lzp"
+FlygonMiniMask:: INCBIN "gfx/minis/flygon_mask.1bpp.lzp"
+FlygonIcon::     INCBIN "gfx/icons/flygon.2bpp.lzp"
+
 SECTION "Goomy Mini Icon", ROMX
 GoomyMini::     INCBIN "gfx/minis/goomy.2bpp.lzp"
 GoomyMiniMask:: INCBIN "gfx/minis/goomy_mask.1bpp.lzp"
@@ -2316,6 +2391,11 @@ SECTION "DecidueyeHisuian Mini Icon", ROMX
 DecidueyeHisuianMini::     INCBIN "gfx/minis/decidueye_hisuian.2bpp.lzp"
 DecidueyeHisuianMiniMask:: INCBIN "gfx/minis/decidueye_hisuian_mask.1bpp.lzp"
 DecidueyeHisuianIcon::     INCBIN "gfx/icons/decidueye_hisuian.2bpp.lzp"
+
+SECTION "BraviaryHisuian Mini Icon", ROMX
+BraviaryHisuianMini::     INCBIN "gfx/minis/braviary_hisuian.2bpp.lzp"
+BraviaryHisuianMiniMask:: INCBIN "gfx/minis/braviary_hisuian_mask.1bpp.lzp"
+BraviaryHisuianIcon::     INCBIN "gfx/icons/braviary_hisuian.2bpp.lzp"
 
 SECTION "WooperPaldean Mini Icon", ROMX
 WooperPaldeanMini::     INCBIN "gfx/minis/wooper_paldean.2bpp.lzp"

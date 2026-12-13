@@ -393,6 +393,21 @@ FootprintPointers::
 	fardw DreepyFootprint
 	fardw DrakloakFootprint
 	fardw DragapultFootprint
+	fardw LarvitarFootprint
+	fardw TyranitarFootprint
+	fardw TyranitarFootprint
+	fardw GibleFootprint
+	fardw GabiteFootprint
+	fardw GarchompFootprint
+	fardw SmoochumFootprint
+	fardw SmoochumFootprint
+	fardw JynxFootprint
+	fardw SpinarakFootprint
+	fardw ShuckleFootprint
+	fardw AriadosFootprint
+	fardw PhanpyFootprint
+	fardw YanmaFootprint
+	fardw CharizardFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint
@@ -445,6 +460,7 @@ FootprintPointers::
 	fardw GoodraFootprint
 	fardw SamurottFootprint
 	fardw DecidueyeFootprint
+	fardw BraviaryFootprint
 
 	fardw WooperFootprint
 	fardw TaurosFootprint
