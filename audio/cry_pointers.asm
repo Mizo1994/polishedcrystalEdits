@@ -107,4 +107,5 @@ Cries:
 	dba Cry_Farigiraf
 	dba Cry_Clodsire
 	dba Cry_Annihilape
+	dba Cry_Hydreigon
 	assert_table_length NUM_CRIES

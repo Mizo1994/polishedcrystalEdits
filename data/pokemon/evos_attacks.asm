@@ -7781,6 +7781,8 @@ endc
 	learnset 55, DARK_PULSE
 
 	evos_attacks Rufflet
+	evo_data EVOLVE_LOCATION, SINJOH_RUINS, BRAVIARY, HISUIAN_FORM
+	evo_data EVOLVE_LOCATION, MYSTRI_STAGE, BRAVIARY, HISUIAN_FORM
 	evo_data EVOLVE_LEVEL, 36, BRAVIARY
 	learnset 1, PECK
 	learnset 1, LEER
@@ -7793,7 +7795,21 @@ endc
 	learnset 41, AIR_SLASH
 	learnset 48, BRAVE_BIRD
 
-	evos_attacks Braviary
+	evos_attacks BraviaryPlain
+	learnset 1, PECK
+	learnset 1, LEER
+	learnset 6, HONE_CLAWS
+	learnset 12, WING_ATTACK
+	learnset 18, AGILITY
+	learnset 24, HYPER_VOICE
+	learnset 30, AERIAL_ACE
+	learnset 36, SLASH
+	learnset 41, AIR_SLASH
+	learnset 45, DRILL_PECK
+	learnset 48, BRAVE_BIRD
+	learnset 53, CLOSE_COMBAT
+
+	evos_attacks BraviaryHisuian
 	learnset 1, NIGHT_SLASH
 	learnset 1, LEER
 	learnset 6, HONE_CLAWS
@@ -8187,6 +8203,286 @@ endc
 	learnset 56, DRAGON_CLAW
 	learnset 61, DOUBLE_EDGE
 	learnset 66, OVERHEAT_LEAF_DRACO
+
+	evos_attacks Deino
+	evo_data EVOLVE_LEVEL, 38, ZWEILOUS
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, DRAGON_RAGE
+	learnset 4, FOCUS_ENERGY
+	learnset 9, BITE
+	learnset 12, HEADBUTT
+	learnset 17, DRAGONBREATH
+	learnset 20, ROAR
+	learnset 25, CRUNCH
+	learnset 28, BODY_SLAM
+	learnset 32, DRAGON_PULSE
+	learnset 36, HONE_CLAWS
+	learnset 42, DRAGON_CLAW
+	learnset 48, DARK_PULSE
+	learnset 52, SCARY_FACE_STRING_SHOT
+	learnset 58, HYPER_VOICE
+	learnset 62, OUTRAGE
+
+	evos_attacks Zweilous
+	evo_data EVOLVE_LEVEL, 55, HYDREIGON
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, DRAGON_RAGE
+	learnset 4, FOCUS_ENERGY
+	learnset 9, BITE
+	learnset 12, HEADBUTT
+	learnset 17, DRAGONBREATH
+	learnset 20, ROAR
+	learnset 25, CRUNCH
+	learnset 28, BODY_SLAM
+	learnset 32, DRAGON_PULSE
+	learnset 36, HONE_CLAWS
+	learnset 42, DRAGON_CLAW
+	learnset 48, DARK_PULSE
+	learnset 52, SCARY_FACE_STRING_SHOT
+	learnset 58, HYPER_VOICE
+	learnset 64, OUTRAGE
+
+	evos_attacks Hydreigon
+	learnset 1, TRI_ATTACK
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, DRAGON_RAGE
+	learnset 4, FOCUS_ENERGY
+	learnset 9, BITE
+	learnset 12, HEADBUTT
+	learnset 17, DRAGONBREATH
+	learnset 20, ROAR
+	learnset 25, CRUNCH
+	learnset 28, BODY_SLAM
+	learnset 32, DRAGON_PULSE
+	learnset 36, HONE_CLAWS
+	learnset 42, DRAGON_CLAW
+	learnset 48, DARK_PULSE
+	learnset 52, SCARY_FACE_STRING_SHOT
+	learnset 58, NASTY_PLOT
+	learnset 64, HYPER_VOICE
+	learnset 72, OUTRAGE
+
+	evos_attacks Axew
+	evo_data EVOLVE_LEVEL, 38, FRAXURE
+	learnset 1, TACKLE_SCRATCH
+	learnset 4, LEER
+	learnset 7, PURSUIT
+	learnset 10, DRAGON_RAGE
+	learnset 13, DRAGONBREATH
+	learnset 16, SCARY_FACE_STRING_SHOT
+	learnset 20, SLASH
+	learnset 24, METAL_CLAW
+	learnset 28, DRAGON_CLAW
+	learnset 32, DRAGON_DANCE
+	learnset 36, NIGHT_SLASH
+	learnset 41, DRAGON_PULSE
+	learnset 46, SWORDS_DANCE
+	learnset 50, IRON_HEAD
+	learnset 56, OUTRAGE
+	learnset 61, GIGA_IMPACT
+
+	evos_attacks Fraxure
+	evo_data EVOLVE_LEVEL, 48, HAXORUS
+	learnset 1, TACKLE_SCRATCH
+	learnset 4, LEER
+	learnset 7, PURSUIT
+	learnset 10, DRAGON_RAGE
+	learnset 13, DRAGONBREATH
+	learnset 16, SCARY_FACE_STRING_SHOT
+	learnset 20, SLASH
+	learnset 24, METAL_CLAW
+	learnset 28, DRAGON_CLAW
+	learnset 32, DRAGON_DANCE
+	learnset 36, NIGHT_SLASH
+	learnset 42, DRAGON_PULSE
+	learnset 48, SWORDS_DANCE
+	learnset 54, IRON_HEAD
+	learnset 60, OUTRAGE
+	learnset 66, GIGA_IMPACT
+
+	evos_attacks Haxorus
+	learnset 1, OUTRAGE
+	learnset 1, TACKLE_SCRATCH
+	learnset 4, LEER
+	learnset 7, PURSUIT
+	learnset 10, DRAGON_RAGE
+	learnset 13, DRAGONBREATH
+	learnset 16, SCARY_FACE_STRING_SHOT
+	learnset 20, SLASH
+	learnset 24, METAL_CLAW
+	learnset 28, DRAGON_CLAW
+	learnset 32, DRAGON_DANCE
+	learnset 36, NIGHT_SLASH
+	learnset 42, DRAGON_PULSE
+	learnset 48, SWORDS_DANCE
+	learnset 58, IRON_HEAD
+	learnset 66, OUTRAGE
+	learnset 74, GIGA_IMPACT
+
+	evos_attacks Gothita
+	evo_data EVOLVE_LEVEL, 32, GOTHORITA
+	learnset 1, TACKLE_SCRATCH
+	learnset 3, CONFUSION
+	learnset 7, GROWL
+	learnset 10, PURSUIT
+	learnset 14, DOUBLE_SLAP
+	learnset 16, PSYBEAM
+	learnset 19, DRAINING_KISS
+	learnset 24, FEINT_ATTACK
+	learnset 28, SWAGGER
+	learnset 31, FUTURE_SIGHT
+	learnset 33, SING_HYPNOSIS
+	learnset 37, PSYCHIC_M
+	learnset 40, DARK_PULSE
+	learnset 46, CHARM
+	learnset 48, NASTY_PLOT
+
+	evos_attacks Gothorita
+	evo_data EVOLVE_LEVEL, 41, GOTHITELLE
+	learnset 1, TACKLE_SCRATCH
+	learnset 3, CONFUSION
+	learnset 7, GROWL
+	learnset 10, PURSUIT
+	learnset 14, DOUBLE_SLAP
+	learnset 16, PSYBEAM
+	learnset 19, DRAINING_KISS
+	learnset 24, FEINT_ATTACK
+	learnset 28, SWAGGER
+	learnset 31, FUTURE_SIGHT
+	learnset 34, SING_HYPNOSIS
+	learnset 39, PSYCHIC_M
+	learnset 43, DARK_PULSE
+	learnset 50, CHARM
+	learnset 53, NASTY_PLOT
+
+	evos_attacks Gothitelle
+	learnset 1, TACKLE_SCRATCH
+	learnset 3, CONFUSION
+	learnset 7, GROWL
+	learnset 10, PURSUIT
+	learnset 14, DOUBLE_SLAP
+	learnset 16, PSYBEAM
+	learnset 19, DRAINING_KISS
+	learnset 24, FEINT_ATTACK
+	learnset 28, SWAGGER
+	learnset 31, FUTURE_SIGHT
+	learnset 34, SING_HYPNOSIS
+	learnset 39, PSYCHIC_M
+	learnset 45, DARK_PULSE
+	learnset 54, CHARM
+	learnset 59, NASTY_PLOT
+
+	evos_attacks Venipede
+	evo_data EVOLVE_LEVEL, 22, WHIRLIPEDE
+	learnset 1, DEFENSE_CURL
+	learnset 1, ROLLOUT
+	learnset 5, POISON_STING
+	learnset 8, SCREECH
+	learnset 12, PURSUIT
+	learnset 15, PROTECT
+	learnset 19, POISON_FANG
+	learnset 22, BUG_BITE
+	learnset 26, VENOSHOCK
+	learnset 29, AGILITY
+	learnset 33, X_SCISSOR
+	learnset 36, TOXIC
+	learnset 38, POISON_JAB
+	learnset 40, TOXIC_SPIKES
+	learnset 43, DOUBLE_EDGE
+
+	evos_attacks Whirlipede
+	evo_data EVOLVE_LEVEL, 30, SCOLIPEDE
+	learnset 1, DEFENSE_CURL
+	learnset 1, ROLLOUT
+	learnset 5, POISON_STING
+	learnset 8, SCREECH
+	learnset 12, PURSUIT
+	learnset 15, PROTECT
+	learnset 19, POISON_FANG
+	learnset 21, BARRIER_IRON_DEFENSE_ACID_ARMOR
+	learnset 22, BUG_BITE
+	learnset 28, VENOSHOCK
+	learnset 32, AGILITY
+	learnset 37, X_SCISSOR
+	learnset 41, TOXIC
+	learnset 43, POISON_JAB
+	learnset 46, TOXIC_SPIKES
+	learnset 50, DOUBLE_EDGE
+
+	evos_attacks Scolipede
+	learnset 1, MEGAHORN
+	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR
+	learnset 1, DEFENSE_CURL
+	learnset 1, ROLLOUT
+	learnset 5, POISON_STING
+	learnset 8, SCREECH
+	learnset 12, PURSUIT
+	learnset 15, PROTECT
+	learnset 19, POISON_FANG
+	learnset 22, BUG_BITE
+	learnset 28, VENOSHOCK
+	learnset 33, AGILITY
+	learnset 39, X_SCISSOR
+	learnset 44, TOXIC
+	learnset 47, POISON_JAB
+	learnset 50, TOXIC_SPIKES
+	learnset 55, DOUBLE_EDGE
+	learnset 65, MEGAHORN
+
+	evos_attacks Trapinch
+	evo_data EVOLVE_LEVEL, 35, VIBRAVA
+	learnset 1, BITE
+	learnset 1, MUD_SLAP
+	learnset 1, FEINT_ATTACK
+	learnset 8, BULLDOZE
+	learnset 12, MAGNITUDE
+	learnset 15, ROCK_SLIDE
+	learnset 19, DIG
+	learnset 22, CRUNCH
+	learnset 26, EARTH_POWER
+	learnset 29, X_SCISSOR
+	learnset 33, EARTHQUAKE
+	learnset 36, SANDSTORM
+	learnset 40, CLOSE_COMBAT
+	learnset 43, HYPER_BEAM
+
+	evos_attacks Vibrava
+	evo_data EVOLVE_LEVEL, 45, FLYGON
+	learnset 1, BITE
+	learnset 1, MUD_SLAP
+	learnset 1, FEINT_ATTACK
+	learnset 8, BULLDOZE
+	learnset 12, MAGNITUDE
+	learnset 15, ROCK_SLIDE
+	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 22, SCREECH
+	learnset 26, EARTH_POWER
+	learnset 29, BUG_BUZZ
+	learnset 33, EARTHQUAKE
+	learnset 35, DRAGONBREATH
+	learnset 36, SANDSTORM
+	learnset 40, HYPER_VOICE
+	learnset 43, HYPER_BEAM
+
+	evos_attacks Flygon
+	learnset 1, DRAGON_CLAW
+	learnset 1, DRAGON_DANCE
+	learnset 1, BITE
+	learnset 1, MUD_SLAP
+	learnset 1, FEINT_ATTACK
+	learnset 8, BULLDOZE
+	learnset 12, MAGNITUDE
+	learnset 15, ROCK_SLIDE
+	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 22, SCREECH
+	learnset 26, EARTH_POWER
+	learnset 29, BUG_BUZZ
+	learnset 33, EARTHQUAKE
+	learnset 35, DRAGONBREATH
+	learnset 36, SANDSTORM
+	learnset 40, HYPER_VOICE
+	learnset 43, HYPER_BEAM
+	learnset 47, OUTRAGE
 
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:

@@ -366,7 +366,7 @@ PokedexDataPointerTable:
 	dba ZoruaPokedexEntry
 	dba ZoroarkPokedexEntry
 	dba RuffletPokedexEntry
-	dba BraviaryPokedexEntry
+	dba BraviaryPlainPokedexEntry
 	dba BergmitePokedexEntry
 	dba AvaluggPokedexEntry
 	dba BasculinPokedexEntry
@@ -393,6 +393,21 @@ PokedexDataPointerTable:
 	dba DreepyPokedexEntry
 	dba DrakloakPokedexEntry
 	dba DragapultPokedexEntry
+	dba DeinoPokedexEntry
+	dba ZweilousPokedexEntry
+	dba HydreigonPokedexEntry
+	dba AxewPokedexEntry
+	dba FraxurePokedexEntry
+	dba HaxorusPokedexEntry
+	dba GothitaPokedexEntry
+	dba GothoritaPokedexEntry
+	dba GothitellePokedexEntry
+	dba VenipedePokedexEntry
+	dba WhirlipedePokedexEntry
+	dba ScolipedePokedexEntry
+	dba TrapinchPokedexEntry
+	dba VibravaPokedexEntry
+	dba FlygonPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry
@@ -445,6 +460,7 @@ PokedexDataPointerTable:
 	dba GoodraHisuianPokedexEntry
 	dba SamurottHisuianPokedexEntry
 	dba DecidueyeHisuianPokedexEntry
+	dba BraviaryHisuianPokedexEntry
 
 	dba WooperPaldeanPokedexEntry
 	dba TaurosPaldeanPokedexEntry

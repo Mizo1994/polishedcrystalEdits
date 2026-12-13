@@ -10171,7 +10171,7 @@ TamerGroup:
 	end_trainer
 
 	def_trainer VINCE, "Vince"
-	tr_mon LEVEL_FROM_BADGES + 18, BRAVIARY
+	tr_mon LEVEL_FROM_BADGES + 18, BRAVIARY, HISUIAN_FORM
 	tr_mon LEVEL_FROM_BADGES + 20, SCRAFTY
 	end_trainer
 
@@ -10183,7 +10183,7 @@ TamerGroup:
 
 	def_trainer JORDAN, "Jordan"
 	tr_mon LEVEL_FROM_BADGES + 18, LUXRAY
-	tr_mon LEVEL_FROM_BADGES + 18, BRAVIARY
+	tr_mon LEVEL_FROM_BADGES + 18, BRAVIARY, HISUIAN_FORM
 	tr_mon LEVEL_FROM_BADGES + 19, ARBOK, ARBOK_ORANGE_FORM
 	tr_mon LEVEL_FROM_BADGES + 20, INCINEROAR
 	end_trainer
@@ -10281,7 +10281,7 @@ SightseerMGroup:
 
 	def_trainer BLAISE, "Blaise"
 	tr_mon LEVEL_FROM_BADGES + 20, "Archéduc", DECIDUEYE, MALE
-	tr_mon LEVEL_FROM_BADGES + 20, "Gueriaigle", BRAVIARY, MALE
+	tr_mon LEVEL_FROM_BADGES + 20, "Gueriaigle", BRAVIARY, MALE | HISUIAN_FORM
 	tr_mon LEVEL_FROM_BADGES + 22, "Lucanon", VIKAVOLT, MALE
 	tr_mon LEVEL_FROM_BADGES + 22, PRIMARINA, FEMALE
 	end_trainer
@@ -12714,7 +12714,7 @@ LarryGroup:
 
 	def_trainer_class LARRY
 	def_trainer 1, "Larry"
-	tr_mon LEVEL_FROM_BADGES + 16, BRAVIARY @ CHOICE_BAND, MALE
+	tr_mon LEVEL_FROM_BADGES + 16, BRAVIARY @ CHOICE_BAND, MALE | HISUIAN_FORM
 		tr_extra TINTED_LENS
 		tr_evs 252 Atk, 4 Def, 252 Spe
 		tr_moves BRAVE_BIRD, CLOSE_COMBAT, ROCK_SLIDE, U_TURN
@@ -12756,7 +12756,7 @@ endc
 	end_trainer
 
 	def_trainer 2, "Larry"
-	tr_mon LEVEL_FROM_BADGES + 16, BRAVIARY @ CHOICE_BAND, MALE
+	tr_mon LEVEL_FROM_BADGES + 16, BRAVIARY @ CHOICE_BAND, MALE | HISUIAN_FORM
 		tr_extra TINTED_LENS, ATK_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 Def, 252 Spe
 		tr_moves BRAVE_BIRD, CLOSE_COMBAT, ROCK_SLIDE, U_TURN

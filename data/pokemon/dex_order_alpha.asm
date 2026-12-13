@@ -20,6 +20,7 @@ AlphabeticalPokedexOrder:
 	dp ARIADOS
 	dp ARTICUNO
 	dp AVALUGG
+	dp AXEW
 	dp AZUMARILL
 	dp AZURILL
 	dp BASCULEGION
@@ -65,6 +66,7 @@ AlphabeticalPokedexOrder:
 	dp CYNDAQUIL
 	dp DARTRIX
 	dp DECIDUEYE
+	dp DEINO
 	dp DELIBIRD
 	dp DEWGONG
 	dp DEWOTT
@@ -107,7 +109,9 @@ AlphabeticalPokedexOrder:
 	dp FLAPPLE
 	dp FLAREON
 	dp FLITTLE
+	dp FLYGON
 	dp FORRETRESS
+	dp FRAXURE
 	dp FROSLASS
 	dp FROSMOTH
 	dp FURRET
@@ -135,6 +139,9 @@ AlphabeticalPokedexOrder:
 	dp GOLISOPOD
 	dp GOODRA
 	dp GOOMY
+	dp GOTHITA
+	dp GOTHITELLE
+	dp GOTHORITA
 	dp GRANBULL
 	dp GRAVELER
 	dp GRIMER
@@ -143,6 +150,7 @@ AlphabeticalPokedexOrder:
 	dp GYARADOS
 	dp HAPPINY
 	dp HAUNTER
+	dp HAXORUS
 	dp HERACROSS
 	dp HITMONCHAN
 	dp HITMONLEE
@@ -154,6 +162,7 @@ AlphabeticalPokedexOrder:
 	dp HORSEA
 	dp HOUNDOOM
 	dp HOUNDOUR
+	dp HYDREIGON
 	dp HYPNO
 	dp IGGLYBUFF
 	dp INCINEROAR
@@ -296,6 +305,7 @@ AlphabeticalPokedexOrder:
 	dp SANDSHREW
 	dp SANDSLASH
 	dp SCIZOR
+	dp SCOLIPEDE
 	dp SCRAFTY
 	dp SCRAGGY
 	dp SCYTHER
@@ -356,6 +366,7 @@ AlphabeticalPokedexOrder:
 	dp TOTODILE
 	dp TOXAPEX
 	dp TOXICROAK
+	dp TRAPINCH
 	dp TREVENANT
 	dp TYPHLOSION
 	dp TYRANITAR
@@ -365,9 +376,11 @@ AlphabeticalPokedexOrder:
 	dp URSALUNA
 	dp URSARING
 	dp VAPOREON
+	dp VENIPEDE
 	dp VENOMOTH
 	dp VENONAT
 	dp VENUSAUR
+	dp VIBRAVA
 	dp VICTREEBEL
 	dp VIKAVOLT
 	dp VILEPLUME
@@ -379,6 +392,7 @@ AlphabeticalPokedexOrder:
 	dp WEEDLE
 	dp WEEPINBELL
 	dp WEEZING
+	dp WHIRLIPEDE
 	dp WIGGLYTUFF
 	dp WIMPOD
 	dp WOBBUFFET
@@ -392,4 +406,5 @@ AlphabeticalPokedexOrder:
 	dp ZOROARK
 	dp ZORUA
 	dp ZUBAT
+	dp ZWEILOUS
 	assert_table_length NUM_POKEMON

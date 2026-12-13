@@ -399,4 +399,19 @@ PokemonCries::
 	mon_cry CRY_BULBASAUR,     $120,   $0c0 ; Dreepy
 	mon_cry CRY_BULBASAUR,     $0a0,   $120 ; Drakloak
 	mon_cry CRY_BULBASAUR,    -$100,   $200 ; Dragapult
+	mon_cry CRY_METAPOD,      $094,   $100 ; Deino
+	mon_cry CRY_VULPIX,      -$0ee,   $090 ; Zweilous
+	mon_cry CRY_HYDREIGON,    $000,   $0f4 ; Hydreigon
+	mon_cry CRY_CATERPIE,     $83c,   $0c0 ; Axew
+	mon_cry CRY_EKANS,        $9c5,   $170 ; Fraxure
+	mon_cry CRY_EKANS,        $7d8,   $190 ; Haxorus
+	mon_cry CRY_SENTRET,      $07d,   $0c8 ; Gothita
+	mon_cry CRY_SENTRET,    $17a,   $095 ; Gothorita
+	mon_cry CRY_SPINARAK,     $005,   $450 ; Gothitelle
+	mon_cry CRY_SPINARAK,    -$1c7,   $1b0 ; Venipede
+	mon_cry CRY_TYPHLOSION,   $301,   $095 ; Whirlipede
+	mon_cry CRY_TYPHLOSION,   $210,   $095 ; Scolipede
+	mon_cry CRY_CYNDAQUIL,    $2f4,   $129 ; Trapinch
+	mon_cry CRY_SLUGMA,       $2c2,   $0f3 ; Vibrava
+	mon_cry CRY_KRABBY,       $cda,   $132 ; Flygon
 	assert_table_length NUM_SPECIES
