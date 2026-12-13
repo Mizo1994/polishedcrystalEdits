@@ -3879,6 +3879,7 @@ endc
 	evo_data EVOLVE_LEVEL, 16, BAYLEEF
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
+	learnset 5, POWER_WHIP_WOOD_HAMMER ; new move (test)
 	learnset 5, BONEMERANG_DRAGON_DARTS ; new move (test)
 	learnset 5, FLAME_CHARGE_ESPER_WING ; new move (test)
 	learnset 5, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; new move (test)
@@ -3959,6 +3960,7 @@ endc
 	evo_data EVOLVE_LEVEL, 14, QUILAVA
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
+	learnset 5, POWER_WHIP_WOOD_HAMMER ; new move (test)
 	learnset 5, SMOKESCREEN_FLASH
 	learnset 5, DRILL_PECK_LEAF_BLADE ; new move (test)
 	learnset 5, DRAGON_PULSE_POLLEN_PUFF ; new move (test)
@@ -4049,6 +4051,7 @@ endc
 	evo_data EVOLVE_LEVEL, 18, CROCONAW
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
+	learnset 5, POWER_WHIP_WOOD_HAMMER ; new move (test)
 	learnset 5, TAUNT ; new move (test)
 	learnset 5, DRILL_PECK_LEAF_BLADE ; new move (test)
 	learnset 5, DRAGON_PULSE_POLLEN_PUFF ; new move (test)
