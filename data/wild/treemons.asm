@@ -47,7 +47,7 @@ TreeMonSet_Town:
 	; rare
 	tree_mon 60, SPEAROW,    10
 	tree_mon 30, HERACROSS,  10
-	tree_mon 10, MEOWTH,     10
+	tree_mon 10, MEOWTH, GALARIAN_FORM, 10
 	db -1
 
 TreeMonSet_Route:
@@ -110,18 +110,18 @@ TreeMonSet_Apricorns:
 	tree_mon 40, SPEAROW,               10
 	tree_mon 20, VOLTORB, HISUIAN_FORM, 10
 	tree_mon 20, HERACROSS,             10
-	tree_mon 20, MEOWTH,                10
+	tree_mon 20, MEOWTH, GALARIAN_FORM,  10
 	db -1
 
 TreeMonSet_NoisyForest:
 	tree_mon 60, PINECO,                  LEVEL_FROM_BADGES - 3
-	tree_mon  5, FORRETRESS,              LEVEL_FROM_BADGES + 2
+	tree_mon  5, APPLETUN,                LEVEL_FROM_BADGES + 2
 	tree_mon 35, ELECTRODE, HISUIAN_FORM, LEVEL_FROM_BADGES + 0
 	db -1
 	; rare
 	tree_mon 60, ELECTRODE, HISUIAN_FORM, LEVEL_FROM_BADGES + 0
 	tree_mon 30, PINECO,                  LEVEL_FROM_BADGES - 2
-	tree_mon 10, FORRETRESS,              LEVEL_FROM_BADGES + 3
+	tree_mon 10, FLAPPLE,                 LEVEL_FROM_BADGES + 3
 	db -1
 
 TreeMonSet_Rock:

@@ -1,9 +1,9 @@
 DEF GOLDENRODGAMECORNER_TM35_COINS EQU 4000
 DEF GOLDENRODGAMECORNER_TM24_COINS EQU 4000
 DEF GOLDENRODGAMECORNER_TM13_COINS EQU 4000
-DEF GOLDENRODGAMECORNER_PORYGON_COINS EQU 6000
-DEF GOLDENRODGAMECORNER_MEOWTH_COINS EQU 6000
-DEF GOLDENRODGAMECORNER_DRATINI_COINS EQU 6000
+DEF GOLDENRODGAMECORNER_DREEPY_COINS EQU 4500
+DEF GOLDENRODGAMECORNER_GIBLE_COINS EQU 4500
+DEF GOLDENRODGAMECORNER_PORYGON_COINS EQU 4500
 
 GoldenrodGameCorner_MapScriptHeader:
 	def_scene_scripts
@@ -218,10 +218,44 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	loadmenu .MenuDataHeader
 	verticalmenu
 	closewindow
-	ifequalfwd $1, .porygon
-	ifequalfwd $2, .meowth
-	ifequalfwd $3, .dratini
+	ifequalfwd $1, .dreepy
+	ifequalfwd $2, .gible
+	ifequalfwd $3, .porygon
 	jumpopenedtext GoldenrodGameCornerPrizeVendorQuitText
+
+.dreepy
+	checkcoins GOLDENRODGAMECORNER_DREEPY_COINS
+	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
+	getmonname DREEPY, STRING_BUFFER_3
+	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
+	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorQuitText
+	waitsfx
+	playsound SFX_TRANSACTION
+	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
+	waitbutton
+	givepoke DREEPY, 10
+	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorNoMoreRoomText
+	setmonval DREEPY
+	special Special_GameCornerPrizeMonCheckDex
+	takecoins GOLDENRODGAMECORNER_DREEPY_COINS
+	sjump .loop
+
+.gible
+	checkcoins GOLDENRODGAMECORNER_GIBLE_COINS
+	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
+	getmonname GIBLE, STRING_BUFFER_3
+	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
+	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorQuitText
+	waitsfx
+	playsound SFX_TRANSACTION
+	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
+	waitbutton
+	givepoke GIBLE, 10
+	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorNoMoreRoomText
+	setmonval GIBLE
+	special Special_GameCornerPrizeMonCheckDex
+	takecoins GOLDENRODGAMECORNER_GIBLE_COINS
+	sjump .loop
 
 .porygon
 	checkcoins GOLDENRODGAMECORNER_PORYGON_COINS
@@ -240,40 +274,6 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	takecoins GOLDENRODGAMECORNER_PORYGON_COINS
 	sjump .loop
 
-.meowth
-	checkcoins GOLDENRODGAMECORNER_MEOWTH_COINS
-	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
-	getmonname MEOWTH, STRING_BUFFER_3
-	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
-	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorQuitText
-	waitsfx
-	playsound SFX_TRANSACTION
-	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
-	waitbutton
-	givepoke MEOWTH, GALARIAN_FORM, 10
-	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorNoMoreRoomText
-	setmonval MEOWTH
-	special Special_GameCornerPrizeMonCheckDex
-	takecoins GOLDENRODGAMECORNER_MEOWTH_COINS
-	sjump .loop
-
-.dratini
-	checkcoins GOLDENRODGAMECORNER_DRATINI_COINS
-	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
-	getmonname DRATINI, STRING_BUFFER_3
-	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
-	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorQuitText
-	waitsfx
-	playsound SFX_TRANSACTION
-	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
-	waitbutton
-	givepoke DRATINI, 10
-	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorNoMoreRoomText
-	setmonval DRATINI
-	special Special_GameCornerPrizeMonCheckDex
-	takecoins GOLDENRODGAMECORNER_DRATINI_COINS
-	sjump .loop
-
 .MenuDataHeader:
 	db MENU_BACKUP_TILES
 	menu_coords 0, 2, 17, 11
@@ -283,9 +283,9 @@ GoldenrodGameCornerPrizeMonVendorScript:
 .MenuData2:
 	db $80 ; flags
 	db 4 ; items
+	db "Dreepy      {d:GOLDENRODGAMECORNER_DREEPY_COINS}@"
+	db "Gible       {d:GOLDENRODGAMECORNER_GIBLE_COINS}@"
 	db "Porygon     {d:GOLDENRODGAMECORNER_PORYGON_COINS}@"
-	db "Meowth      {d:GOLDENRODGAMECORNER_MEOWTH_COINS}@"
-	db "Dratini     {d:GOLDENRODGAMECORNER_DRATINI_COINS}@"
 	db "Cancel@"
 
 GoldenrodGameCornerPharmacistScript:
