@@ -150,7 +150,7 @@ EngineFlags:
 	engine_flag wDailyFlags4, DAILYFLAGS4_BOUGHT_MOOMOO_MILK_F
 	engine_flag wDailyFlags4, DAILYFLAGS4_CHANGED_TRENDY_PHRASE_F
 	engine_flag wDailyFlags4, DAILYFLAGS4_ALL_HIDDEN_GROTTOES_F
-	engine_flag wDailyFlags4, 6 ; unused
+	engine_flag wDailyFlags4, DAILYFLAGS4_FOUGHT_OLIVINE_CAFE_TOURIST_F
 	engine_flag wDailyFlags4, 7 ; unused
 
 	engine_flag wWeeklyFlags, WEEKLYFLAGS_MT_MOON_SQUARE_CLEFAIRY_F

@@ -951,6 +951,9 @@ DEF BETA EQU __trainer_class__
 	const GARETH
 	const CHESTER
 	const HARI
+	const VOLKAN ; Olivine Cafe tourist, Monday
+	const ALISTAIR ; Olivine Cafe tourist, Wednesday
+	const MATEO ; Olivine Cafe tourist, Friday
 
 	trainerclass SIGHTSEERF
 	const ROSIE
@@ -958,6 +961,10 @@ DEF BETA EQU __trainer_class__
 	const NOELLE
 	const PILAR
 	const LENIE
+	const MAI ; Olivine Cafe tourist, Sunday
+	const AUREA ; Olivine Cafe tourist, Tuesday
+	const LEILANI ; Olivine Cafe tourist, Thursday
+	const INES ; Olivine Cafe tourist, Saturday
 
 	trainerclass SIGHTSEERS
 	const LIANDSU1

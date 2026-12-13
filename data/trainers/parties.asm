@@ -10372,6 +10372,31 @@ SightseerMGroup:
 		tr_moves INFERNAL_PARADE, FLAMETHROWER, SHADOW_BALL, FOCUS_BLAST
 	end_trainer
 
+	; Olivine Cafe daily tourists (male)
+	def_trainer VOLKAN, "Volkan"
+	; Monday: from Sinnoh
+	tr_mon LEVEL_FROM_BADGES + 2, STARAPTOR @ SHARP_BEAK
+	tr_mon LEVEL_FROM_BADGES + 2, ABOMASNOW @ NEVERMELTICE
+	tr_mon LEVEL_FROM_BADGES + 3, LUXRAY @ MAGNET
+	tr_mon LEVEL_FROM_BADGES + 4, LUCARIO @ BLACK_BELT
+	end_trainer
+
+	def_trainer ALISTAIR, "Alistair"
+	; Wednesday: from Galar
+	tr_mon LEVEL_FROM_BADGES + 2, RAPIDASH @ TWISTEDSPOON, GALARIAN_FORM
+	tr_mon LEVEL_FROM_BADGES + 2, FLAPPLE @ MIRACLE_SEED
+	tr_mon LEVEL_FROM_BADGES + 3, PERRSERKER @ METAL_COAT
+	tr_mon LEVEL_FROM_BADGES + 4, SIRFETCH_D @ LEEK
+	end_trainer
+
+	def_trainer MATEO, "Mateo"
+	; Friday: from Paldea
+	tr_mon LEVEL_FROM_BADGES + 2, GLIMMORA @ HARD_STONE
+	tr_mon LEVEL_FROM_BADGES + 2, FARIGIRAF @ SITRUS_BERRY
+	tr_mon LEVEL_FROM_BADGES + 3, DUDUNSPARCE @ SILK_SCARF
+	tr_mon LEVEL_FROM_BADGES + 4, TAUROS @ MYSTIC_WATER, TAUROS_PALDEAN_WATER_FORM
+	end_trainer
+
 
 SECTION "SightseerFGroup", ROMX
 SightseerFGroup:
@@ -10468,6 +10493,39 @@ SightseerFGroup:
 		tr_extra QUICK_FEET, SATK_UP_ATK_DOWN
 		tr_evs 168 SAt
 		tr_moves THUNDERBOLT, QUICK_ATTACK, HP_ICE, SHADOW_BALL
+	end_trainer
+
+	; Olivine Cafe daily tourists (female)
+	def_trainer MAI, "Mai"
+	; Sunday: from Hoenn
+	tr_mon LEVEL_FROM_BADGES + 2, TORKOAL @ CHARCOAL
+	tr_mon LEVEL_FROM_BADGES + 2, BRELOOM @ MIRACLE_SEED
+	tr_mon LEVEL_FROM_BADGES + 3, ALTARIA @ DRAGON_FANG
+	tr_mon LEVEL_FROM_BADGES + 4, MILOTIC @ MYSTIC_WATER
+	end_trainer
+
+	def_trainer AUREA, "Aurea"
+	; Tuesday: from Unova
+	tr_mon LEVEL_FROM_BADGES + 2, CINCCINO @ SILK_SCARF
+	tr_mon LEVEL_FROM_BADGES + 2, SCRAFTY @ BLACK_BELT
+	tr_mon LEVEL_FROM_BADGES + 3, GALVANTULA @ MAGNET
+	tr_mon LEVEL_FROM_BADGES + 4, ZOROARK @ BLACKGLASSES
+	end_trainer
+
+	def_trainer LEILANI, "Leilani"
+	; Thursday: from Alola
+	tr_mon LEVEL_FROM_BADGES + 2, SANDSLASH @ NEVERMELTICE, ALOLAN_FORM
+	tr_mon LEVEL_FROM_BADGES + 2, RIBOMBEE @ SILVERPOWDER
+	tr_mon LEVEL_FROM_BADGES + 3, TOXAPEX @ BLACK_SLUDGE
+	tr_mon LEVEL_FROM_BADGES + 4, SALAZZLE @ POISON_BARB
+	end_trainer
+
+	def_trainer INES, "Ines"
+	; Saturday: from Kalos
+	tr_mon LEVEL_FROM_BADGES + 2, TREVENANT @ SPELL_TAG
+	tr_mon LEVEL_FROM_BADGES + 2, NOIVERN @ SHARP_BEAK
+	tr_mon LEVEL_FROM_BADGES + 3, GOODRA @ DRAGON_FANG
+	tr_mon LEVEL_FROM_BADGES + 4, SYLVEON @ FAIRYFEATHER
 	end_trainer
 
 
