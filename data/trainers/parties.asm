@@ -6001,21 +6001,21 @@ BugCatcherGroup:
 	tr_mon LEVEL_FROM_BADGES - 2, CATERPIE
 	tr_mon LEVEL_FROM_BADGES - 2, CATERPIE
 	tr_mon LEVEL_FROM_BADGES - 1, WEEDLE
-	tr_mon LEVEL_FROM_BADGES - 2, CATERPIE
+	tr_mon LEVEL_FROM_BADGES - 2, VENIPEDE
 	end_trainer
 
 	def_trainer WADE2, "Wade"
 	tr_mon LEVEL_FROM_BADGES + 1, METAPOD
 	tr_mon LEVEL_FROM_BADGES + 1, METAPOD
 	tr_mon LEVEL_FROM_BADGES + 2, KAKUNA
-	tr_mon LEVEL_FROM_BADGES + 1, METAPOD
+	tr_mon LEVEL_FROM_BADGES + 1, WHIRLIPEDE
 	end_trainer
 
 	def_trainer WADE3, "Wade"
 	tr_mon LEVEL_FROM_BADGES + 4, BUTTERFREE
 	tr_mon LEVEL_FROM_BADGES + 4, BUTTERFREE
 	tr_mon LEVEL_FROM_BADGES + 5, BEEDRILL
-	tr_mon LEVEL_FROM_BADGES + 4, BUTTERFREE
+	tr_mon LEVEL_FROM_BADGES + 4, SCOLIPEDE
 	end_trainer
 
 	def_trainer WADE4, "Wade"
@@ -6815,7 +6815,7 @@ BirdKeeperGroup:
 	def_trainer MICK, "Mick"
 	tr_mon 62, PIDGEOT
 	tr_mon 60, MURKROW
-	tr_mon 60, NOCTOWL
+	tr_mon 60, BRAVIARY
 	end_trainer
 
 	def_trainer POWELL, "Powell"
@@ -6964,7 +6964,7 @@ HikerGroup:
 	def_trainer BENJAMIN, "Benjamin"
 	tr_mon 24, DIGLETT
 	tr_mon 24, DUNSPARCE
-	tr_mon 28, GLIGAR
+	tr_mon 28, TRAPINCH
 	end_trainer
 
 	def_trainer ERIK, "Erik"
@@ -6998,7 +6998,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer NOLAND, "Noland"
-	tr_mon 45, DUGTRIO
+	tr_mon 45, FLYGON
 	tr_mon 47, GOLEM
 	end_trainer
 
@@ -7102,7 +7102,7 @@ HikerGroup:
 
 	def_trainer ELIJAH, "Elijah"
 	tr_mon LEVEL_FROM_BADGES + 1, GRAVELER
-	tr_mon LEVEL_FROM_BADGES + 2, GLIGAR
+	tr_mon LEVEL_FROM_BADGES + 2, VIBRAVA
 	end_trainer
 
 	def_trainer MAYNARD, "Maynard"
@@ -8418,7 +8418,7 @@ PsychicGroup:
 
 	def_trainer FRANKLIN, "Franklin"
 	tr_mon 53, KADABRA
-	tr_mon 56, GIRAFARIG
+	tr_mon 56, GOTHITELLE
 	end_trainer
 
 	def_trainer HERMAN, "Herman"
@@ -8479,7 +8479,7 @@ PsychicGroup:
 	end_trainer
 
 	def_trainer LEON, "Leon"
-	tr_mon 54, NOCTOWL
+	tr_mon 54, GOTHITELLE
 	tr_mon 55, HYPNO
 	tr_mon 53, GIRAFARIG
 	end_trainer
@@ -9822,7 +9822,7 @@ DragonTamerGroup:
 	def_trainer_class DRAGON_TAMER
 	def_trainer PAUL, "Paul"
 	tr_mon 37, DRATINI
-	tr_mon 37, DRATINI
+	tr_mon 37, AXEW
 	tr_mon 38, DRAGONAIR
 	end_trainer
 
@@ -9836,7 +9836,7 @@ DragonTamerGroup:
 	def_trainer ADAM, "Adam"
 	tr_mon 37, YANMA
 	tr_mon 38, SEADRA
-	tr_mon 39, DRATINI
+	tr_mon 39, ZWEILOUS
 	end_trainer
 
 	def_trainer ERICK, "Erick"
@@ -10457,7 +10457,7 @@ CooltrainerMGroup:
 	def_trainer CODY, "Cody"
 	tr_mon 36, HORSEA
 	tr_mon 37, SEADRA
-	tr_mon 38, YANMA
+	tr_mon 38, FRAXURE
 	end_trainer
 
 	def_trainer MIKE, "Mike"
@@ -10489,12 +10489,12 @@ CooltrainerMGroup:
 	def_trainer SEAN, "Sean"
 	tr_mon 47, FLAREON
 	tr_mon 47, TANGELA
-	tr_mon 47, TAUROS
+	tr_mon 47, BRAVIARY
 	end_trainer
 
 	def_trainer KEVIN, "Kevin"
 	tr_mon 54, RHYDON
-	tr_mon 56, CHARIZARD
+	tr_mon 56, HAXORUS
 	tr_mon 56, BLASTOISE
 	end_trainer
 
