@@ -1568,5 +1568,15 @@ TrapinchEggSpeciesMoves:
 	db REVERSAL
 	db $ff
 
+MawileEggSpeciesMoves:
+	dp MAWILE, PLAIN_FORM
+	db ANCIENTPOWER
+	db FIRE_PUNCH_FIRE_FANG
+	db ICE_PUNCH_ICE_FANG
+	db THUNDERPUNCH_THUNDER_FANG
+	db POISON_FANG
+	db SUCKER_PUNCH
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

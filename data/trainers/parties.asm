@@ -7123,7 +7123,7 @@ GruntMGroup:
 	def_trainer 2, "Grunt"
 	tr_mon 8, RATTATA
 	tr_mon 10, ZUBAT
-	tr_mon 10, GASTLY
+	tr_mon 10, VENIPEDE
 	end_trainer
 
 	def_trainer 3, "Grunt"
@@ -7147,14 +7147,14 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 6, "Grunt"
-	tr_mon 34, GOLBAT
+	tr_mon 34, SCRAFTY
 	tr_mon 34, VENOMOTH
 	end_trainer
 
 	def_trainer 7, "Grunt"
 	tr_mon 33, KOFFING
 	tr_mon 33, GRIMER
-	tr_mon 34, GOLBAT
+	tr_mon 34, TOXICROAK
 	tr_mon 34, RATICATE
 	end_trainer
 
@@ -7163,12 +7163,12 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 9, "Grunt"
-	tr_mon 35, RATICATE
+	tr_mon 35, DUSCLOPS
 	tr_mon 36, WEEZING
 	end_trainer
 
 	def_trainer 10, "Grunt"
-	tr_mon 32, ZUBAT
+	tr_mon 32, SCOLIPEDE
 	tr_mon 35, GOLBAT
 	tr_mon 33, MUK
 	end_trainer
@@ -7176,7 +7176,7 @@ GruntMGroup:
 	def_trainer 11, "Grunt"
 	tr_mon 34, MUK
 	tr_mon 35, HAUNTER
-	tr_mon 36, RATICATE
+	tr_mon 36, MAWILE
 	end_trainer
 
 	def_trainer 12, "Grunt"
@@ -7185,16 +7185,16 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 13, "Grunt"
-	tr_mon 37, RATICATE
+	tr_mon 37, ZOROARK
 	end_trainer
 
 	def_trainer 14, "Grunt"
-	tr_mon 35, RATICATE
+	tr_mon 35, SNEASEL
 	tr_mon 35, GOLBAT
 	end_trainer
 
 	def_trainer 15, "Grunt"
-	tr_mon 35, MUK
+	tr_mon 35, TOXAPEX
 	tr_mon 35, WEEZING
 	end_trainer
 
@@ -7211,7 +7211,7 @@ GruntMGroup:
 
 	def_trainer 18, "Grunt"
 	tr_mon 27, HOUNDOUR
-	tr_mon 28, GOLBAT
+	tr_mon 28, GOTHITA
 	tr_mon 28, RATICATE
 	end_trainer
 
@@ -7221,21 +7221,21 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 20, "Grunt"
-	tr_mon 26, ZUBAT
+	tr_mon 26, SCRAGGY
 	tr_mon 27, GRIMER
 	tr_mon 28, MEOWTH
 	end_trainer
 
 	def_trainer 21, "Grunt"
 	tr_mon 26, DROWZEE
-	tr_mon 27, ZUBAT
+	tr_mon 27, DUSKULL
 	tr_mon 28, HAUNTER
 	end_trainer
 
 	def_trainer 22, "Grunt"
 	tr_mon 23, GOLBAT
 	tr_mon 23, HAUNTER
-	tr_mon 23, GOLBAT
+	tr_mon 23, ZORUA
 	end_trainer
 
 	def_trainer 23, "Grunt"
@@ -7255,7 +7255,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 26, "Grunt"
-	tr_mon 23, ZUBAT
+	tr_mon 23, WHIRLIPEDE
 	tr_mon 24, RATICATE
 	tr_mon 25, MURKROW
 	end_trainer
@@ -7265,7 +7265,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 28, "Grunt"
-	tr_mon 33, RATICATE
+	tr_mon 33, ABSOL
 	end_trainer
 
 	def_trainer 29, "Grunt"
@@ -7274,13 +7274,13 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 30, "Grunt"
-	tr_mon 25, GOLBAT
+	tr_mon 25, CROAGUNK
 	tr_mon 25, GOLBAT
 	tr_mon 30, ARBOK
 	end_trainer
 
 	def_trainer 31, "Grunt"
-	tr_mon 51, GOLBAT
+	tr_mon 51, ZWEILOUS
 	tr_mon 52, WEEZING
 	tr_mon 51, MUK
 	end_trainer
@@ -7301,12 +7301,12 @@ GruntFGroup:
 
 	def_trainer 3, "Grunt"
 	tr_mon 36, UMBREON
-	tr_mon 35, GLOOM
+	tr_mon 35, MAWILE
 	end_trainer
 
 	def_trainer 4, "Grunt"
 	tr_mon 33, EKANS
-	tr_mon 34, ODDISH
+	tr_mon 34, GOTHORITA
 	tr_mon 35, ARBOK
 	tr_mon 36, GLOOM
 	end_trainer
@@ -7321,7 +7321,7 @@ GruntFGroup:
 	end_trainer
 
 	def_trainer 6, "Grunt"
-	tr_mon 22, EKANS
+	tr_mon 22, SALANDIT
 	tr_mon 23, ARBOK
 	tr_mon 23, GLOOM
 	end_trainer
@@ -7788,7 +7788,7 @@ endc
 
 	def_trainer CONNIE, "Connie"
 	tr_mon 20, AZUMARILL
-	tr_mon 21, MAGNETON
+	tr_mon 21, MAWILE
 	end_trainer
 
 	def_trainer LINDA, "Linda"
@@ -7934,7 +7934,7 @@ BeautyGroup:
 
 	def_trainer CALLIE, "Callie"
 	tr_mon 16, CLEFABLE
-	tr_mon 16, WIGGLYTUFF
+	tr_mon 16, MAWILE
 	end_trainer
 
 	def_trainer CASSANDRA, "Cassandra"
@@ -10756,7 +10756,7 @@ endc
 
 	def_trainer BONITA, "Bonita"
 	tr_mon 62, GIRAFARIG
-	tr_mon 65, SUDOWOODO
+	tr_mon 65, MAWILE
 	end_trainer
 
 	def_trainer SERA, "Sera"

@@ -2422,6 +2422,11 @@ FlygonFrontpic: INCBIN "gfx/pokemon/flygon/front.animated.2bpp.lzp"
 FlygonBackpic:  INCBIN "gfx/pokemon/flygon/back.2bpp.lzp"
 FlygonFrames:   INCLUDE "gfx/pokemon/flygon/frames.asm"
 
+SECTION "Mawile Pics", ROMX
+MawileFrontpic: INCBIN "gfx/pokemon/mawile/front.animated.2bpp.lzp"
+MawileBackpic:  INCBIN "gfx/pokemon/mawile/back.2bpp.lzp"
+MawileFrames:   INCLUDE "gfx/pokemon/mawile/frames.asm"
+
 SECTION "Goomy Pics", ROMX
 GoomyFrontpic: INCBIN "gfx/pokemon/goomy/front.animated.2bpp.lzp"
 GoomyBackpic:  INCBIN "gfx/pokemon/goomy/back.2bpp.lzp"

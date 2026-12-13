@@ -407,4 +407,5 @@ NewPokedexOrder:
 	dp TRAPINCH
 	dp VIBRAVA
 	dp FLYGON
+	dp MAWILE
 	assert_table_length NUM_POKEMON

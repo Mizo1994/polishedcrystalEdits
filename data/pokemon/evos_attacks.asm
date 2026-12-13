@@ -8912,6 +8912,23 @@ endc
 	learnset 43, HYPER_BEAM
 	learnset 47, OUTRAGE
 
+	evos_attacks Mawile
+	learnset 1, GROWL
+	learnset 1, LEER
+	learnset 1, LICK
+	learnset 1, DRAINING_KISS
+	learnset 9, BITE
+	learnset 13, DISARM_VOICE
+	learnset 17, METAL_CLAW
+	learnset 21, FEINT_ATTACK
+	learnset 25, BATON_PASS
+	learnset 29, CRUNCH
+	learnset 33, BARRIER_IRON_DEFENSE_ACID_ARMOR
+	learnset 37, SUCKER_PUNCH
+	learnset 41, BULLET_PUNCH
+	learnset 45, IRON_HEAD
+	learnset 49, PLAY_ROUGH
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

@@ -217,6 +217,7 @@ AlphabeticalPokedexOrder:
 	dp MAREEP
 	dp MARILL
 	dp MAROWAK
+	dp MAWILE
 	dp MEGANIUM
 	dp MEOWTH
 	dp METAGROSS

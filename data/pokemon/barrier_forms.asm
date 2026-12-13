@@ -2,6 +2,7 @@
 ; list, "Acid Armor" for the second, plain Barrier for everyone else.
 
 IronDefenseUsers:
+	dp MAWILE
 	dp WHIRLIPEDE
 	dp SCOLIPEDE
 	dp CATERPIE
