@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_SLOWER ; gender ratio, step cycles to hatch
 
-	abilities_for FRAXURE, RIVALRY, MOLD_BREAKER, UNNERVE
+	abilities_for FRAXURE, DRAGON_MAW, MOLD_BREAKER, UNNERVE
 	db GROWTH_SLOW ; growth rate
 	dn EGG_MONSTER, EGG_DRAGON ; egg groups
 

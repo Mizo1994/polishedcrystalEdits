@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_MEDIUM_SLOW ; gender ratio, step cycles to hatch
 
-	abilities_for ARMAROUGE, FLASH_FIRE, FLASH_FIRE, WEAK_ARMOR
+	abilities_for ARMAROUGE, FLAME_BODY, MEGA_LAUNCHER, WEAK_ARMOR
 	db GROWTH_SLOW ; growth rate
 	dn EGG_HUMANSHAPE, EGG_HUMANSHAPE ; egg groups
 
