@@ -652,3 +652,24 @@ CableCarSpriteGFX:: INCBIN "gfx/sprites/cable_car.2bpp.lzp"
 
 SECTION "LilypadSpriteGFX", ROMX
 LilypadSpriteGFX:: INCBIN "gfx/sprites/lilypad.2bpp.lzp"
+
+SECTION "NomadMSpriteGFX", ROMX
+NomadMSpriteGFX:: INCBIN "gfx/sprites/nomad_m.2bpp.lzp"
+
+SECTION "NomadFSpriteGFX", ROMX
+NomadFSpriteGFX:: INCBIN "gfx/sprites/nomad_f.2bpp.lzp"
+
+SECTION "CyclistMSpriteGFX", ROMX
+CyclistMSpriteGFX:: INCBIN "gfx/sprites/cyclist_m.2bpp.lzp"
+
+SECTION "CyclistFSpriteGFX", ROMX
+CyclistFSpriteGFX:: INCBIN "gfx/sprites/cyclist_f.2bpp.lzp"
+
+SECTION "SocialiteSpriteGFX", ROMX
+SocialiteSpriteGFX:: INCBIN "gfx/sprites/socialite.2bpp.lzp"
+
+SECTION "LinebackerSpriteGFX", ROMX
+LinebackerSpriteGFX:: INCBIN "gfx/sprites/linebacker.2bpp.lzp"
+
+SECTION "MusicianSpriteGFX", ROMX
+MusicianSpriteGFX:: INCBIN "gfx/sprites/musician.2bpp.lzp"
