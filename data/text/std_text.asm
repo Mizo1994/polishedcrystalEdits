@@ -271,10 +271,8 @@ ContestResults_ReadyToJudgeText:
 ContestResults_PlayerWonAPrizeText:
 	text "<PLAYER>, the No."
 	text_ram wStringBuffer3
-	line "finisher, wins"
-	cont ""
-	text_ram wStringBuffer4
-	text "!"
+	line "finisher, may pick"
+	cont "a prize!"
 	done
 
 ContestResults_JoinUsNextTimeText:
