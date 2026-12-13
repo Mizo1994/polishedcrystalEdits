@@ -920,7 +920,7 @@ endc
 		tr_evs 252 HP, 196 SDf
 		tr_moves AVALANCHE, ROCK_SLIDE, EARTHQUAKE, OUTRAGE
 	tr_mon 65, OMASTAR, MALE
-		tr_extra SHELL_ARMOR
+		tr_extra METEORATE
 		tr_evs 252 HP, 196 SAt
 		tr_moves ANCIENTPOWER, SURF, ICE_BEAM, SPIKES
 	tr_mon 68, ONIX, MALE
@@ -928,7 +928,7 @@ endc
 		tr_evs 196 HP, 252 Atk
 		tr_moves IRON_TAIL, ROCK_SLIDE, EARTHQUAKE, SANDSTORM
 	tr_mon 65, KABUTOPS, MALE
-		tr_extra BATTLE_ARMOR
+		tr_extra SHARPNESS
 		tr_evs 196 Atk, 252 SAt
 		tr_moves SLASH, SURF, ROCK_SLIDE, GIGA_DRAIN
 	tr_mon 65, AERODACTYL, MALE
@@ -1178,7 +1178,7 @@ JanineGroup:
 		tr_evs 252 Atk, 164 Spe
 		tr_moves SCREECH, TOXIC, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, AERIAL_ACE
 	tr_mon 61, ARIADOS, FEMALE
-		tr_extra SWARM
+		tr_extra MERCILESS
 		tr_evs 252 Atk, 164 SAt
 		tr_moves AGILITY, POISON_JAB, SUCKER_PUNCH, LEECH_LIFE
 	tr_mon 62, QWILFISH, FEMALE
@@ -1205,7 +1205,7 @@ JanineGroup:
 		tr_evs 252 Atk, 4 Def, 252 Spe
 		tr_moves U_TURN, POISON_JAB, BRAVE_BIRD, CRUNCH
 	tr_mon LEVEL_FROM_BADGES + 7, ARIADOS @ FOCUS_SASH, FEMALE
-		tr_extra SWARM, ATK_UP_SATK_DOWN
+		tr_extra MERCILESS, ATK_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 Def, 252 Spe
 		tr_moves TOXIC_SPIKES, POISON_JAB, SUCKER_PUNCH, LEECH_LIFE
 	tr_mon LEVEL_FROM_BADGES + 7, QWILFISH @ LEFTOVERS, FEMALE
@@ -2099,7 +2099,7 @@ Rival2Group:
 
 	def_trainer 25, "<RIVAL>"
 	tr_mon 14, EEVEE, MALE
-		tr_extra RUN_AWAY
+		tr_extra GENERALIST
 		tr_evs 72 Atk
 		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
 	tr_mon 16, ZUBAT, MALE
@@ -2118,7 +2118,7 @@ Rival2Group:
 
 	def_trainer 26, "<RIVAL>"
 	tr_mon 14, EEVEE, MALE
-		tr_extra RUN_AWAY
+		tr_extra GENERALIST
 		tr_evs 72 Atk
 		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
 	tr_mon 16, ZUBAT, MALE
@@ -2137,7 +2137,7 @@ Rival2Group:
 
 	def_trainer 27, "<RIVAL>"
 	tr_mon 14, EEVEE, MALE
-		tr_extra RUN_AWAY
+		tr_extra GENERALIST
 		tr_evs 72 Atk
 		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
 	tr_mon 16, ZUBAT, MALE
@@ -2156,7 +2156,11 @@ Rival2Group:
 
 	def_trainer 28, "<RIVAL>"
 	tr_mon 20, FLAREON, MALE
+if DEF(FAITHFUL)
 		tr_extra FLASH_FIRE
+else
+		tr_extra FLUFFY
+endc
 		tr_evs 104 Atk
 		tr_moves EMBER, QUICK_ATTACK, BITE, FIRE_SPIN
 	tr_mon 18, ZUBAT, MALE
@@ -2225,7 +2229,11 @@ Rival2Group:
 
 	def_trainer 31, "<RIVAL>"
 	tr_mon 40, FLAREON, MALE
+if DEF(FAITHFUL)
 		tr_extra FLASH_FIRE
+else
+		tr_extra FLUFFY
+endc
 		tr_evs 116 HP, 116 Atk
 		tr_moves FLAMETHROWER, QUICK_ATTACK, BITE, TOXIC
 	tr_mon 39, GOLBAT, MALE
@@ -2294,7 +2302,11 @@ Rival2Group:
 
 	def_trainer 34, "<RIVAL>"
 	tr_mon 45, FLAREON @ CHARCOAL, MALE
+if DEF(FAITHFUL)
 		tr_extra FLASH_FIRE
+else
+		tr_extra FLUFFY
+endc
 		tr_evs 144 HP, 144 Atk
 		tr_moves FLARE_BLITZ, QUICK_ATTACK, BITE, WILL_O_WISP
 	tr_mon 47, GOLBAT @ EVIOLITE, MALE
@@ -2375,7 +2387,7 @@ Rival2Group:
 
 	def_trainer 37, "<RIVAL>"
 	tr_mon 14, EEVEE, MALE
-		tr_extra RUN_AWAY
+		tr_extra GENERALIST
 		tr_evs 72 Atk
 		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
 	tr_mon 16, MURKROW, MALE
@@ -2394,7 +2406,7 @@ Rival2Group:
 
 	def_trainer 38, "<RIVAL>"
 	tr_mon 14, EEVEE, MALE
-		tr_extra RUN_AWAY
+		tr_extra GENERALIST
 		tr_evs 72 Atk
 		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
 	tr_mon 16, MURKROW, MALE
@@ -2413,7 +2425,7 @@ Rival2Group:
 
 	def_trainer 39, "<RIVAL>"
 	tr_mon 14, EEVEE, MALE
-		tr_extra RUN_AWAY
+		tr_extra GENERALIST
 		tr_evs 72 Atk
 		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
 	tr_mon 16, MURKROW, MALE
@@ -2432,7 +2444,7 @@ Rival2Group:
 
 	def_trainer 40, "<RIVAL>"
 	tr_mon 20, EEVEE, MALE
-		tr_extra RUN_AWAY
+		tr_extra GENERALIST
 		tr_evs 104 Atk
 		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
 	tr_mon 18, MURKROW, MALE
@@ -2455,7 +2467,7 @@ Rival2Group:
 
 	def_trainer 41, "<RIVAL>"
 	tr_mon 20, EEVEE, MALE
-		tr_extra RUN_AWAY
+		tr_extra GENERALIST
 		tr_evs 104 Atk
 		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
 	tr_mon 18, MURKROW, MALE
@@ -2478,7 +2490,7 @@ Rival2Group:
 
 	def_trainer 42, "<RIVAL>"
 	tr_mon 20, EEVEE, MALE
-		tr_extra RUN_AWAY
+		tr_extra GENERALIST
 		tr_evs 104 Atk
 		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
 	tr_mon 18, MURKROW, MALE
@@ -2501,7 +2513,7 @@ Rival2Group:
 
 	def_trainer 43, "<RIVAL>"
 	tr_mon 40, EEVEE, MALE
-		tr_extra RUN_AWAY
+		tr_extra GENERALIST
 		tr_evs 116 Atk, 116 Spe
 		tr_moves QUICK_ATTACK, BITE, BODY_SLAM, SWIFT
 	tr_mon 39, MURKROW, MALE
@@ -2528,7 +2540,7 @@ Rival2Group:
 
 	def_trainer 44, "<RIVAL>"
 	tr_mon 40, EEVEE, MALE
-		tr_extra RUN_AWAY
+		tr_extra GENERALIST
 		tr_evs 116 Atk, 116 Spe
 		tr_moves QUICK_ATTACK, BITE, BODY_SLAM, SWIFT
 	tr_mon 39, MURKROW, MALE
@@ -2555,7 +2567,7 @@ Rival2Group:
 
 	def_trainer 45, "<RIVAL>"
 	tr_mon 40, EEVEE, MALE
-		tr_extra RUN_AWAY
+		tr_extra GENERALIST
 		tr_evs 116 Atk, 116 Spe
 		tr_moves QUICK_ATTACK, BITE, BODY_SLAM, SWIFT
 	tr_mon 39, MURKROW, MALE
@@ -2582,7 +2594,7 @@ Rival2Group:
 
 	def_trainer 46, "<RIVAL>"
 	tr_mon 45, EEVEE, MALE
-		tr_extra RUN_AWAY
+		tr_extra GENERALIST
 		tr_evs 144 Atk, 144 Spe
 		tr_moves QUICK_ATTACK, BITE, BODY_SLAM, SWIFT
 	tr_mon 47, HONCHKROW @ BLACKGLASSES, MALE
@@ -2609,7 +2621,7 @@ Rival2Group:
 
 	def_trainer 47, "<RIVAL>"
 	tr_mon 45, EEVEE, MALE
-		tr_extra RUN_AWAY
+		tr_extra GENERALIST
 		tr_evs 144 Atk, 144 Spe
 		tr_moves QUICK_ATTACK, BITE, BODY_SLAM, SWIFT
 	tr_mon 47, HONCHKROW @ BLACKGLASSES, MALE
@@ -2636,7 +2648,7 @@ Rival2Group:
 
 	def_trainer 48, "<RIVAL>"
 	tr_mon 45, EEVEE, MALE
-		tr_extra RUN_AWAY
+		tr_extra GENERALIST
 		tr_evs 144 Atk, 144 Spe
 		tr_moves QUICK_ATTACK, BITE, BODY_SLAM, SWIFT
 	tr_mon 47, HONCHKROW @ BLACKGLASSES, MALE
@@ -4437,7 +4449,11 @@ endc
 
 	def_trainer 13, "<RIVAL>"
 	tr_mon LEVEL_FROM_BADGES + 5, FLAREON @ LEFTOVERS, MALE
+if DEF(FAITHFUL)
 		tr_extra FLASH_FIRE, ATK_UP_SATK_DOWN
+else
+		tr_extra FLUFFY, ATK_UP_SATK_DOWN
+endc
 		tr_evs 252 HP, 204 Atk
 		tr_moves FLARE_BLITZ, QUICK_ATTACK, BITE, WILL_O_WISP
 	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
@@ -4518,7 +4534,11 @@ endc
 
 	def_trainer 16, "<RIVAL>"
 	tr_mon LEVEL_FROM_BADGES + 10, FLAREON @ LEFTOVERS, MALE
+if DEF(FAITHFUL)
 		tr_extra FLASH_FIRE, ATK_UP_SATK_DOWN
+else
+		tr_extra FLUFFY, ATK_UP_SATK_DOWN
+endc
 		tr_evs 252 HP, 4 Def, 252 Atk
 		tr_moves FLARE_BLITZ, QUICK_ATTACK, BITE, WILL_O_WISP
 	tr_mon LEVEL_FROM_BADGES + 11, CROBAT @ CHOICE_BAND, MALE
@@ -4603,7 +4623,7 @@ endc
 
 	def_trainer 19, "<RIVAL>"
 	tr_mon LEVEL_FROM_BADGES + 5, EEVEE, MALE
-		tr_extra RUN_AWAY, SPE_UP_SATK_DOWN
+		tr_extra GENERALIST, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
 		tr_moves QUICK_ATTACK, BITE, BODY_SLAM, SWIFT
 	tr_mon LEVEL_FROM_BADGES + 6, HONCHKROW @ CHOICE_BAND, MALE
@@ -4630,7 +4650,7 @@ endc
 
 	def_trainer 20, "<RIVAL>"
 	tr_mon LEVEL_FROM_BADGES + 5, EEVEE, MALE
-		tr_extra RUN_AWAY, SPE_UP_SATK_DOWN
+		tr_extra GENERALIST, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
 		tr_moves QUICK_ATTACK, BITE, BODY_SLAM, SWIFT
 	tr_mon LEVEL_FROM_BADGES + 6, HONCHKROW @ CHOICE_BAND, MALE
@@ -4657,7 +4677,7 @@ endc
 
 	def_trainer 21, "<RIVAL>"
 	tr_mon LEVEL_FROM_BADGES + 5, EEVEE, MALE
-		tr_extra RUN_AWAY, SPE_UP_SATK_DOWN
+		tr_extra GENERALIST, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
 		tr_moves QUICK_ATTACK, BITE, BODY_SLAM, SWIFT
 	tr_mon LEVEL_FROM_BADGES + 6, HONCHKROW @ CHOICE_BAND, MALE
@@ -5830,7 +5850,11 @@ Lyra2Group:
 		tr_evs 4 Def, 252 Spe, 252 SAt
 		tr_moves PSYCHIC_M, CALM_MIND, THUNDERBOLT, SURF
 	tr_mon LEVEL_FROM_BADGES + 15, "Cinder", TYPHLOSION @ CHARCOAL, FEMALE | HISUIAN_FORM
+if DEF(FAITHFUL)
+		tr_extra BLAZE, SATK_UP_ATK_DOWN
+else
 		tr_extra FLAME_BODY, SATK_UP_ATK_DOWN
+endc
 		tr_evs 4 SDf, 252 Spe, 252 SAt
 		tr_moves FIRE_BLAST, SHADOW_BALL, EARTH_POWER, WILL_O_WISP
 	end_trainer
@@ -5845,7 +5869,11 @@ Lyra2Group:
 		tr_evs 252 HP, 4 Def, 252 SAt
 		tr_moves PSYCHIC_M, DARK_PULSE, NASTY_PLOT, BATON_PASS
 	tr_mon LEVEL_FROM_BADGES + 10, BELLOSSOM @ LEFTOVERS, FEMALE
+if DEF(FAITHFUL)
+		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
+else
 		tr_extra OWN_TEMPO, SATK_UP_ATK_DOWN
+endc
 		tr_evs 252 HP, 4 Def, 252 SAt
 		tr_moves GIGA_DRAIN, MOONBLAST, SLEEP_POWDER, LEECH_SEED
 	tr_mon LEVEL_FROM_BADGES + 11, ARCANINE @ EXPERT_BELT, FEMALE
@@ -10305,7 +10333,7 @@ SightseerMGroup:
 		tr_dvs 15 All
 		tr_moves SCALD, ICE_BEAM, RECOVER, TOXIC
 	tr_mon LEVEL_FROM_BADGES + 20, GARCHOMP @ CHOICE_BAND, MALE
-		tr_extra SAND_VEIL, ATK_UP_SATK_DOWN
+		tr_extra SAND_FORCE, ATK_UP_SATK_DOWN
 		tr_dvs 15 All
 		tr_moves EARTHQUAKE, OUTRAGE, STONE_EDGE, CRUNCH
 	tr_mon LEVEL_FROM_BADGES + 20, VOLCARONA @ LEFTOVERS, FEMALE
@@ -11629,7 +11657,7 @@ endc
 		tr_evs 252 atk, 164 Spe
 		tr_moves IRON_HEAD, ICICLE_CRASH, EARTHQUAKE, RAPID_SPIN
 	tr_mon LEVEL_FROM_BADGES + 15, AERODACTYL @ KINGS_ROCK, MALE
-		tr_extra UNNERVE
+		tr_extra DRAGON_MAW
 		tr_evs 252 Spe, 164 Atk
 		tr_moves ROCK_SLIDE, CRUNCH, AERIAL_ACE, IRON_HEAD
 	tr_mon LEVEL_FROM_BADGES + 11, STEELIX @ MUSCLE_BAND, MALE
@@ -11715,7 +11743,7 @@ CynthiaGroup:
 		tr_evs 252 Atk, 164 Spe
 		tr_moves SWORDS_DANCE, NIGHT_SLASH, X_SCISSOR, EARTHQUAKE
 	tr_mon LEVEL_FROM_BADGES + 16, GARCHOMP @ ROCKY_HELMET, FEMALE
-		tr_extra SAND_VEIL
+		tr_extra SAND_FORCE
 		tr_evs 252 Spe, 164 Atk
 		tr_moves OUTRAGE, EARTHQUAKE, SANDSTORM, GIGA_IMPACT
 	end_trainer
@@ -11742,7 +11770,7 @@ CynthiaGroup:
 		tr_evs 252 HP, 4 Def, 252 Spe
 		tr_moves SWORDS_DANCE, EARTHQUAKE, FLY, ROOST
 	tr_mon LEVEL_FROM_BADGES + 18, GARCHOMP @ FOCUS_SASH, FEMALE
-		tr_extra SAND_VEIL, ATK_UP_SATK_DOWN
+		tr_extra SAND_FORCE, ATK_UP_SATK_DOWN
 		tr_evs 252 Spe, 4 HP, 252 Atk
 		tr_moves DRAGON_CLAW, FIRE_PUNCH, SANDSTORM, EARTHQUAKE
 	end_trainer
@@ -11840,7 +11868,7 @@ RileyGroup:
 		tr_evs 252 Atk, 36 Spe
 		tr_moves ICICLE_CRASH, EARTHQUAKE, DRAGON_CLAW, DRAGON_DANCE
 	tr_mon LEVEL_FROM_BADGES + 3, GARCHOMP @ SITRUS_BERRY, MALE
-		tr_extra SAND_VEIL, ATK_UP_SATK_DOWN
+		tr_extra SAND_FORCE, ATK_UP_SATK_DOWN
 		tr_evs 252 Atk, 36 Spe
 		tr_moves EARTHQUAKE, DRAGON_CLAW, STONE_EDGE, CROSS_CHOP
 	tr_mon LEVEL_FROM_BADGES + 3, MAMOSWINE @ ASSAULT_VEST, MALE
@@ -11871,7 +11899,7 @@ RileyGroup:
 		tr_evs 252 Atk, 252 Spe, 4 HP
 		tr_moves ICICLE_CRASH, EARTHQUAKE, ICE_SHARD, DRAGON_DANCE
 	tr_mon LEVEL_FROM_BADGES + 10, GARCHOMP @ CHOICE_SCARF, MALE
-		tr_extra SAND_VEIL, ATK_UP_SATK_DOWN
+		tr_extra SAND_FORCE, ATK_UP_SATK_DOWN
 		tr_evs 252 Atk, 252 Spe, 4 HP
 		tr_moves EARTHQUAKE, OUTRAGE, STONE_EDGE, IRON_HEAD
 	tr_mon LEVEL_FROM_BADGES + 12, MAMOSWINE @ LOADED_DICE, MALE
@@ -12821,7 +12849,11 @@ BillGroup:
 		tr_evs 252 SAt, 100 Spe
 		tr_moves THUNDER_WAVE_GLARE, THUNDERBOLT, THUNDER, SHADOW_BALL
 	tr_mon LEVEL_FROM_BADGES + 8, FLAREON @ CHARCOAL, MALE
+if DEF(FAITHFUL)
 		tr_extra FLASH_FIRE
+else
+		tr_extra FLUFFY
+endc
 		tr_evs 252 Atk, 100 SAt
 		tr_moves FLARE_BLITZ, DOUBLE_EDGE, FIRE_BLAST, ROCK_SMASH
 	tr_mon LEVEL_FROM_BADGES + 8, LEAFEON @ MIRACLE_SEED, MALE
@@ -12861,7 +12893,7 @@ YellowGroup:
 		tr_evs 240 HP
 		tr_moves ROLLOUT, DEFENSE_CURL, EARTHQUAKE, ROCK_BLAST
 	tr_mon LEVEL_FROM_BADGES + 8, "Omny", OMANYTE @ SITRUS_BERRY, FEMALE
-		tr_extra SHELL_ARMOR, SATK_UP_ATK_DOWN
+		tr_extra METEORATE, SATK_UP_ATK_DOWN
 		tr_evs 240 HP
 		tr_moves SURF, PROTECT, ANCIENTPOWER, AURORA_BEAM
 	tr_mon LEVEL_FROM_BADGES + 10, "Chuchu", PIKACHU @ LIGHT_BALL, FEMALE | PIKACHU_YELLOW_FORM
@@ -12872,7 +12904,7 @@ YellowGroup:
 
 	def_trainer 2, "Yellow"
 	tr_mon LEVEL_FROM_BADGES + 11, "Omny", OMASTAR @ FOCUS_SASH, FEMALE
-		tr_extra SHELL_ARMOR, SPE_UP_ATK_DOWN
+		tr_extra METEORATE, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 4 Def, 252 Spe
 		tr_moves SCALD, ANCIENTPOWER, SPIKES, ICE_BEAM
 	tr_mon LEVEL_FROM_BADGES + 12, "Ratty", RATICATE @ FLAME_ORB, FEMALE
@@ -12912,7 +12944,7 @@ WalkerGroup:
 		tr_evs 184 SAt
 		tr_moves MUD_SLAP, ROOST, SWIFT, AIR_SLASH
 	tr_mon LEVEL_FROM_BADGES + 5, AERODACTYL, MALE
-		tr_extra UNNERVE
+		tr_extra DRAGON_MAW
 		tr_evs 184 Atk
 		tr_moves WING_ATTACK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, BITE, ANCIENTPOWER
 	tr_mon LEVEL_FROM_BADGES + 8, SKARMORY @ SITRUS_BERRY, MALE
@@ -13043,7 +13075,11 @@ ReiGroup:
 
 	def_trainer 2, "Maiden Rei"
 	tr_mon LEVEL_FROM_BADGES + 6, FLAREON @ MUSCLE_BAND, FEMALE
+if DEF(FAITHFUL)
 		tr_extra FLASH_FIRE
+else
+		tr_extra FLUFFY
+endc
 		tr_evs 68 Atk, 252 Spe
 		tr_moves QUICK_ATTACK, ROCK_SMASH, DOUBLE_EDGE, FLARE_BLITZ
 	tr_mon LEVEL_FROM_BADGES + 5, HONCHKROW @ BLACKGLASSES, FEMALE

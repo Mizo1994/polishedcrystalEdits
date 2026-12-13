@@ -3465,9 +3465,9 @@ endc
 	learnset 26, ENDURE
 	learnset 31, AQUA_JET
 	learnset 36, MEGA_DRAIN
+	learnset 36, CEASELESS_EDGE_STONE_AXE
 	learnset 40, SCREECH ; Metal Sound → similar move
 	learnset 44, ANCIENTPOWER
-	learnset 36, CEASELESS_EDGE_STONE_AXE
 	learnset 48, GIGA_DRAIN ; Wring Out → TM move
 	learnset 56, IRON_HEAD ; new move
 	learnset 60, SHELL_SMASH ; new move
@@ -7335,8 +7335,8 @@ endc
 	learnset 31, RECOVER
 	learnset 35, DRAGON_PULSE
 	learnset 37, FEINT_ATTACK
-	learnset 41, CURSE
 	learnset 40, SLUDGE_BOMB
+	learnset 41, CURSE
 	learnset 45, BODY_SLAM
 	learnset 55, OUTRAGE
 	learnset 67, POWER_WHIP

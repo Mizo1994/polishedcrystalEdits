@@ -127,7 +127,6 @@ BattleAnimFrameData:
 	dw .Frameset_7c ; 7c
 	dw .Frameset_WithdrawShell           ; BATTLEANIMFRAMESET_WITHDRAW_SHELL
 	dw .Frameset_7e ; 7e
-	dw .Frameset_7f ; 7f
 	dw .Frameset_80 ; 80
 	dw .Frameset_81 ; 81
 	dw .Frameset_82 ; 82
@@ -135,7 +134,6 @@ BattleAnimFrameData:
 	dw .Frameset_SeismicToss             ; BATTLEANIMFRAMESET_SEISMIC_TOSS
 	dw .Frameset_85 ; 85
 	dw .Frameset_86 ; 86
-	dw .Frameset_MetronomeHand           ; BATTLEANIMFRAMESET_METRONOME_HAND
 	dw .Frameset_Agility                 ; BATTLEANIMFRAMESET_AGILITY
 	dw .Frameset_Cotton                  ; BATTLEANIMFRAMESET_COTTON
 	dw .Frameset_8a ; 8a
@@ -209,7 +207,6 @@ BattleAnimFrameData:
 	dw .Frameset_PulsingEnergyOrbBig ; cb
 	dw .Frameset_GyroBall                ; BATTLEANIMFRAMESET_GYRO_BALL
 	dw .Frameset_RedStar ; cc
-	dw .Frameset_Hail ; cd
 	dw .Frameset_UTurn_Fall ; ce
 	dw .Frameset_BigWhip                 ; BATTLEANIMFRAMESET_BIG_WHIP
 	dw .Frameset_SwirlShort ; d0
@@ -226,8 +223,6 @@ BattleAnimFrameData:
 	dw .Frameset_PulsingGlow             ; BATTLEANIMFRAMESET_PULSING_SPARKLE
 	dw .Frameset_OctazookaSmoke          ; BATTLEANIMFRAMESET_OCTAZOOKA_SMOKE
 	dw .Frameset_InkSplash               ; BATTLEANIMFRAMESET_INK_SPLASH
-	dw .Frameset_SmokePuff               ; BATTLEANIMFRAMESET_SMOKE_PUFF
-	dw .Frameset_BubbleSplash            ; BATTLEANIMFRAMESET_BUBBLE_SPLASH
 	dw .Frameset_DropletR                ; BATTLEANIMFRAMESET_DROPLET_R
 	dw .Frameset_DropletL                ; BATTLEANIMFRAMESET_DROPLET_L
 	dw .Frameset_SmellingSalt_Surprised  ; BATTLEANIMFRAMESET_SMELLINGSALT_SURPRISED
