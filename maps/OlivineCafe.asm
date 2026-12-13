@@ -20,18 +20,26 @@ OlivineCafe_MapScriptHeader:
 	object_event  7,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, (1 << MORN), 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, OlivineCafeOfficerText, -1
 	object_event  7,  4, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, (1 << DAY), 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, OlivineCafeYoungsterText, -1
 	object_event  3,  2, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, (1 << EVE) | (1 << NITE), 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, OlivineCafeFisherText, -1
-	object_event  1,  4, SPRITE_COPYCAT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCafeTouristScript, -1
+	object_event  1,  4, SPRITE_COPYCAT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCafeTouristScript, EVENT_OLIVINE_CAFE_TOURIST_GONE
 
 	object_const_def
 	const OLIVINECAFE_BAKER
 	const OLIVINECAFE_LYRA
+	const_skip 5
+	const OLIVINECAFE_TOURIST
 
-; A foreign tourist visits the cafe, changing every 12 hours: one in the
-; morning/day (5 AM to 5 PM) and one in the evening/night (5 PM to 5 AM).
-; Each visitor is picked at random from every tourist, never the same one
-; twice in a row, and can be battled once.
+; A foreign tourist visits the cafe twice a day: one from 5 AM to 5 PM and
+; one from 6 PM to 4 AM. The cafe has no visitor from 5 to 6 PM and from
+; 4 to 5 AM. Each visitor is picked at random from every tourist, never the
+; same one twice in a row, and can be battled once.
 OlivineCafeTouristCallback:
 	callasm OlivineCafeUpdateTouristAsm
+	iffalsefwd .NoVisitor
+	appear OLIVINECAFE_TOURIST
+	endcallback
+
+.NoVisitor:
+	disappear OLIVINECAFE_TOURIST
 	endcallback
 
 OlivineCafeTouristScript:
@@ -89,21 +97,30 @@ OlivineCafeTourists:
 	cafe_tourist ACE_TRAINER_U_F_D, NIA, SPRITE_ACE_TRAINER_F, OlivineCafeTouristNiaText
 DEF NUM_OLIVINE_CAFE_TOURISTS EQU (@ - OlivineCafeTourists) / 5
 
+DEF CAFE_TOURIST_DAY_START   EQU 5  ; 5 AM
+DEF CAFE_TOURIST_DAY_END     EQU 17 ; 5 PM
+DEF CAFE_TOURIST_NIGHT_START EQU 18 ; 6 PM
+DEF CAFE_TOURIST_NIGHT_END   EQU 4  ; 4 AM
+
 OlivineCafeUpdateTouristAsm:
-; work out the current half-day slot: day * 2 + (0 = 5 AM-5 PM, 1 = 5 PM-5 AM)
+; sets hScriptVar to 0 when there is no visitor right now, otherwise 1
+; slot id: day * 2 + (0 = 5 AM-5 PM, 1 = 6 PM-4 AM)
 	ld a, [wCurDay]
 	ld b, a
-	ldh a, [hHours]
-	cp MORN_HOUR
-	jr nc, .not_early
-	dec b ; before 5 AM still belongs to the previous evening
 	ld c, 1
+	ldh a, [hHours]
+	cp CAFE_TOURIST_NIGHT_END
+	jr nc, .not_early
+	dec b ; midnight to 4 AM still belongs to the previous evening
 	jr .got_half
 .not_early
-	cp EVE_HOUR
-	ld c, 0
-	jr c, .got_half
-	inc c
+	cp CAFE_TOURIST_NIGHT_START
+	jr nc, .got_half
+	cp CAFE_TOURIST_DAY_END
+	jr nc, .no_visitor
+	cp CAFE_TOURIST_DAY_START
+	jr c, .no_visitor
+	dec c
 .got_half
 	ld a, b
 	add a
@@ -129,6 +146,15 @@ OlivineCafeUpdateTouristAsm:
 	inc hl
 	ld a, [hl]
 	ld [wVariableSprites + SPRITE_COPYCAT - SPRITE_VARS], a
+	ld a, 1
+	jr .done
+
+.no_visitor
+	xor a
+.done
+	ldh [hScriptVar], a
+	xor a
+	ldh [hScriptVar + 1], a
 	ret
 
 OlivineCafeGetTouristEntry:
