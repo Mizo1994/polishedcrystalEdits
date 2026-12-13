@@ -675,6 +675,11 @@ wKurtApricornCount:: db
 wKurtApricornItems:: ds 10
 
 NEXTU
+; bug contest prize choice
+wBugContestPrizeCount:: db
+wBugContestPrizeItems:: ds 11
+
+NEXTU
 ; tree mons
 wTreeMonCoordScore:: db
 wTreeMonOTIDScore:: db

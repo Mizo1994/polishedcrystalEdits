@@ -3879,8 +3879,18 @@ endc
 	evo_data EVOLVE_LEVEL, 16, BAYLEEF
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
+	learnset 5, HYDRO_PUMP_ARMOR_CANNON ; Armor Cannon (test)
+	learnset 5, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Bitter Blade (test)
+	learnset 5, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Triple Arrows (test)
+	learnset 5, POWER_WHIP_WOOD_HAMMER ; Wood Hammer (test)
 	learnset 6, RAZOR_LEAF
+	learnset 6, DRILL_PECK_LEAF_BLADE ; Leaf Blade (test)
+	learnset 7, DRAGON_PULSE_POLLEN_PUFF ; Pollen Puff (test)
+	learnset 8, STEEL_WING_PSYSHIELD_BASH ; Psyshield Bash (test)
 	learnset 9, POISONPOWDER
+	learnset 9, FLAME_CHARGE_ESPER_WING ; Esper Wing (test)
+	learnset 10, BONEMERANG_DRAGON_DARTS ; Dragon Darts (test)
+	learnset 11, TAUNT ; Taunt (test)
 	learnset 12, HEALINGLIGHT ; Synthesis → similar move
 	learnset 15, SING_HYPNOSIS_SPORE
 	learnset 17, REFLECT
@@ -3953,7 +3963,17 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 5, SMOKESCREEN_FLASH
+	learnset 5, HYDRO_PUMP_ARMOR_CANNON ; Armor Cannon (test)
+	learnset 5, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Bitter Blade (test)
+	learnset 5, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Shadow Bone (test)
+	learnset 5, POWER_WHIP_WOOD_HAMMER ; Wood Hammer (test)
+	learnset 6, DRILL_PECK_LEAF_BLADE ; Leaf Blade (test)
+	learnset 7, DRAGON_PULSE_POLLEN_PUFF ; Pollen Puff (test)
 	learnset 8, EMBER
+	learnset 8, STEEL_WING_PSYSHIELD_BASH ; Psyshield Bash (test)
+	learnset 9, FLAME_CHARGE_ESPER_WING ; Esper Wing (test)
+	learnset 10, BONEMERANG_DRAGON_DARTS ; Dragon Darts (test)
+	learnset 11, TAUNT ; Taunt (test)
 	learnset 13, QUICK_ATTACK
 	learnset 19, FLAME_CHARGE_ESPER_WING ; Flame Wheel → Defense Curl
 	learnset 22, DEFENSE_CURL_WITHDRAW_HARDEN ; Defense Curl → Flame Charge
@@ -4035,8 +4055,18 @@ endc
 	evo_data EVOLVE_LEVEL, 18, CROCONAW
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
+	learnset 5, HYDRO_PUMP_ARMOR_CANNON ; Armor Cannon (test)
+	learnset 5, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Bitter Blade (test)
+	learnset 5, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter (test)
+	learnset 5, POWER_WHIP_WOOD_HAMMER ; Wood Hammer (test)
 	learnset 6, WATER_GUN
+	learnset 6, DRILL_PECK_LEAF_BLADE ; Leaf Blade (test)
+	learnset 7, DRAGON_PULSE_POLLEN_PUFF ; Pollen Puff (test)
 	learnset 8, BITE
+	learnset 8, STEEL_WING_PSYSHIELD_BASH ; Psyshield Bash (test)
+	learnset 9, FLAME_CHARGE_ESPER_WING ; Esper Wing (test)
+	learnset 10, BONEMERANG_DRAGON_DARTS ; Dragon Darts (test)
+	learnset 11, TAUNT ; Taunt (test)
 	learnset 13, RAGE
 	learnset 15, SCARY_FACE_STRING_SHOT
 	learnset 18, ICE_PUNCH_ICE_FANG ; Ice Fang

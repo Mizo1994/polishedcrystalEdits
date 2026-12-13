@@ -8,4 +8,5 @@ ShadowBoneUsers:
 	dp DREEPY
 	dp DRAKLOAK
 	dp DRAGAPULT
+	dp CYNDAQUIL ; test
 	dw 0
