@@ -90,15 +90,15 @@ BattleAnimFrameData:
 	dw .Frameset_57 ; 57
 	dw .Frameset_58 ; 58
 	dw .Frameset_59 ; 59
-	dw .Frameset_RockPolish45DegR ; 5a (Rock Polish)
-	dw .Frameset_RockPolish85DegR ; 5b (Rock Polish)
+	dw .Frameset_5a ; 5a
+	dw .Frameset_5b ; 5b
 	dw .Frameset_5c ; 5c
 	dw .Frameset_5d ; 5d
 	dw .Frameset_5e ; 5e
 	dw .Frameset_5f ; 5f
 	dw .Frameset_60 ; 60
 	dw .Frameset_61 ; 61
-	dw .Frameset_RockPolish45DegL ; 62 (Rock Polish)
+	dw .Frameset_62 ; 62
 	dw .Frameset_Amnesia1                ; BATTLEANIMFRAMESET_AMNESIA_1
 	dw .Frameset_Amnesia2                ; BATTLEANIMFRAMESET_AMNESIA_2
 	dw .Frameset_Amnesia3_Recover        ; BATTLEANIMFRAMESET_AMNESIA_3_RECOVER
@@ -142,9 +142,9 @@ BattleAnimFrameData:
 	dw .Frameset_8d ; 8d
 	dw .Frameset_8e ; 8e
 	dw .Frameset_8f ; 8f
-	dw .Frameset_RockPolish5DegLYFlip ; 90 (Rock Polish)
-	dw .Frameset_RockPolish45DegLYFlip ; 91 (Rock Polish)
-	dw .Frameset_RockPolish85DegLYFlip ; 92 (Rock Polish)
+	dw .Frameset_90 ; 90
+	dw .Frameset_91 ; 91
+	dw .Frameset_92 ; 92
 	dw .Frameset_93 ; 93
 	dw .Frameset_CosmicPowerBG ; 94 (Wish)
 	dw .Frameset_Taunt ; 95 (Taunt)
@@ -249,6 +249,12 @@ BattleAnimFrameData:
 	dw .Frameset_RockPolish85DegRYFlip ; BATTLEANIMFRAMESET_ROCK_POLISH_85_DEG_R_Y_FLIP
 	dw .Frameset_SteamPuffSmall ; BATTLEANIMFRAMESET_STEAM_PUFF_SMALL
 	dw .Frameset_RockPolish5DegR ; BATTLEANIMFRAMESET_ROCK_POLISH_5DEG_R
+	dw .Frameset_RockPolish45DegR ; BATTLEANIMFRAMESET_ROCK_POLISH_45DEG_R
+	dw .Frameset_RockPolish85DegR ; BATTLEANIMFRAMESET_ROCK_POLISH_85DEG_R
+	dw .Frameset_RockPolish45DegL ; BATTLEANIMFRAMESET_ROCK_POLISH_45DEG_L
+	dw .Frameset_RockPolish5DegLYFlip ; BATTLEANIMFRAMESET_ROCK_POLISH_5DEG_L_Y_FLIP
+	dw .Frameset_RockPolish45DegLYFlip ; BATTLEANIMFRAMESET_ROCK_POLISH_45DEG_L_Y_FLIP
+	dw .Frameset_RockPolish85DegLYFlip ; BATTLEANIMFRAMESET_ROCK_POLISH_85DEG_L_Y_FLIP
 ; VAR3 animations start here -------
 	dw .Frameset_BugBuzz                 ; BATTLEANIMFRAMESET_BUG_BUZZ
 	dw .Frameset_PoisonJab               ; BATTLEANIMFRAMESET_POISON_JAB

@@ -864,6 +864,17 @@ PlacePartyMonTMHMCompatibility:
 	pop hl
 	pop hl
 
+	; the shared Smokescreen/Flash slot only counts as "learned" for Flash users
+	ld a, [wPutativeTMHMMove]
+	cp SMOKESCREEN_FLASH
+	jr nz, .learned
+	farcall CheckCurPartyMonIsFlashUser
+	jr c, .learned
+	ld de, .string_not_able
+	rst PlaceString
+	jr .next
+
+.learned
 	ld de, .string_learned
 	rst PlaceString
 	jr .next
