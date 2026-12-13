@@ -1195,7 +1195,7 @@ SendInUserPkmn:
 	call GetTurnsTaken
 	ld [hl], 0
 
-	; Reset Disable, Encore, and Cud Chew statuses
+	; Reset Disable, Encore, Taunt, and Cud Chew statuses
 	ldh a, [hBattleTurn]
 	and a
 	ld hl, wPlayerDisableCount
@@ -1210,6 +1210,13 @@ SendInUserPkmn:
 	ld [hl], a
 	ld [de], a
 	ld [bc], a
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerTauntCount
+	jr z, .got_taunt_count
+	ld hl, wEnemyTauntCount
+.got_taunt_count
+	ld [hl], 0
 
 	ldh a, [hBattleTurn]
 	and a
@@ -3098,6 +3105,7 @@ NewEnemyMonStatus:
 	ld [hl], a
 	ld [wEnemyDisableCount], a
 	ld [wEnemyEncoreCount], a
+	ld [wEnemyTauntCount], a
 	ld [wEnemyProtectCount], a
 	ld [wEnemyToxicCount], a
 	ld [wEnemyPerishCount], a
@@ -3278,6 +3286,7 @@ endr
 	ld [hl], a
 	ld [wPlayerDisableCount], a
 	ld [wPlayerEncoreCount], a
+	ld [wPlayerTauntCount], a
 	ld [wPlayerProtectCount], a
 	ld [wPlayerToxicCount], a
 	ld [wPlayerPerishCount], a
@@ -5225,6 +5234,8 @@ MoveSelectionScreen:
 	jr z, .choiced
 	dec a
 	jr z, .assault_vest
+	cp 7 - 4
+	jr z, .taunted
 	sub 3 ; 5 or 6 gives the same message
 	jr c, .encore_or_gorilla_tactics
 	ld b, 0
@@ -5246,6 +5257,10 @@ MoveSelectionScreen:
 
 .move_disabled
 	ld hl, BattleText_TheMoveIsDisabled
+	jr .place_textbox_start_over
+
+.taunted
+	ld hl, BattleText_TheMoveIsTaunted
 	jr .place_textbox_start_over
 
 .encore_or_gorilla_tactics
@@ -5745,6 +5760,7 @@ CheckUsableMove:
 ; 4 - assault vest on status move
 ; 5 - encored
 ; 6 - choiced ability
+; 7 - status move while taunted
 	push hl
 	push de
 	push bc
@@ -5756,6 +5772,7 @@ CheckUsableMove:
 	call nz, .CheckAssaultVest
 	call nz, .CheckEncored
 	call nz, .CheckChoiceAbility
+	call nz, .CheckTaunt
 
 	; All failure conditions return z, but this function returns nz upon
 	; failure.
@@ -5831,6 +5848,28 @@ CheckUsableMove:
 	jr z, .RetNZ
 	xor a
 	ld a, b
+	ret
+
+.CheckTaunt:
+; Status moves can't be used while taunted
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wPlayerTauntCount]
+	jr z, .got_taunt_count
+	ld a, [wEnemyTauntCount]
+.got_taunt_count
+	and a
+	jr z, .RetNZ
+	ld hl, wBattleMonMoves
+	call GetUserMonAttr
+	ld b, 0
+	add hl, bc
+	ld a, [hl]
+	push bc
+	call GetMoveFixedCategory
+	pop bc
+	cp STATUS
+	ld a, 7
 	ret
 
 .CheckChoiceAbility:

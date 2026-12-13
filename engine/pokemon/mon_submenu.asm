@@ -114,7 +114,7 @@ GetMonSubmenuItems:
 	ld a, MON_IS_EGG
 	call GetPartyParamLocationAndValue
 	bit MON_IS_EGG_F, a
-	jr nz, .egg
+	jp nz, .egg
 	ld a, [wLinkMode]
 	and a
 	jr nz, .skip_moves
@@ -146,6 +146,17 @@ GetMonSubmenuItems:
 	jr nc, .next
 	jr .add_item
 .not_flash
+	; Recover is only a field move (Fresh Snack) for Fresh Snack users
+	cp RECOVER_FRESH_SNACK
+	jr nz, .not_fresh_snack
+	push bc
+	push hl
+	farcall CheckCurPartyMonIsFreshSnackUser
+	pop hl
+	pop bc
+	jr nc, .next
+	jr .add_item
+.not_fresh_snack
 	; Dig is not a field move for Phantom Force users
 	cp DIG_PHANTOM_FORCE_DIVE
 	jr nz, .add_item

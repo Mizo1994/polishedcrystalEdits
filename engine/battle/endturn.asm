@@ -42,6 +42,7 @@ HandleBetweenTurnEffects:
 	; taunt
 	call HandleEncore
 	call HandleDisable
+	call HandleTaunt
 	; magnet rise
 	; telekinesis
 	; heal block
@@ -918,6 +919,23 @@ HandleDisable:
 	ld hl, wPlayerDisableCount
 	jr z, EndturnEncoreDisable
 	ld hl, wEnemyDisableCount
+	jr EndturnEncoreDisable
+
+HandleTaunt:
+	call SetFastestTurn
+	call .do_it
+	call SwitchTurn
+
+.do_it
+	call HasUserFainted
+	ret z
+	ld de, BattleText_UserTauntEnded
+
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerTauntCount
+	jr z, EndturnEncoreDisable
+	ld hl, wEnemyTauntCount
 	jr EndturnEncoreDisable
 
 HandlePerishSong:

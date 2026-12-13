@@ -379,6 +379,28 @@ GetMoveDesc:
 	ret
 
 .not_future_sight
+	cp RECOVER_FRESH_SNACK
+	jr nz, .not_recover
+	; Recover's slot doubles as Fresh Snack
+	farcall GetRecoverFormIndex
+	and a
+	ld hl, RecoverDescription
+	ret z
+	ld hl, FreshSnackDescription
+	ret
+
+.not_recover
+	cp DRILL_PECK_LEAF_BLADE
+	jr nz, .not_drill_peck
+	; Drill Peck's slot doubles as Leaf Blade
+	farcall GetDrillPeckFormIndex
+	and a
+	ld hl, DrillPeckDescription
+	ret z
+	ld hl, LeafBladeDescription
+	ret
+
+.not_drill_peck
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

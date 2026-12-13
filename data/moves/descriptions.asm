@@ -135,7 +135,7 @@ MoveDescriptions::
 	dw BulldozeDescription
 	dw AmnesiaDescription
 	dw RoostDescription
-	dw FreshSnackDescription
+	dw TauntDescription
 	dw HiJumpKickDescription
 	dw WishDescription
 	dw DreamEaterDescription
@@ -271,7 +271,6 @@ LowKickDescription:
 
 KarateChopDescription:
 RazorLeafDescription:
-CrabhammerDescription:
 SlashDescription:
 AeroblastDescription:
 CrossChopDescription:
@@ -713,6 +712,16 @@ RecoverDescription:
 	next "the max HP."
 	done
 
+CrabhammerDescription:
+	text "High crit ratio."
+	next "May lower Defense."
+	done
+
+TauntDescription:
+	text "Taunts the foe so"
+	next "it can only attack."
+	done
+
 FreshSnackDescription:
 	text "Restores HP by 1/2"
 	next "the user's max HP."
@@ -990,6 +999,11 @@ SurfDescription:
 HydroPumpDescription:
 	text "A powerful Water-"
 	next "type attack."
+	done
+
+LeafBladeDescription:
+	text "Slashes with a leaf"
+	next "blade. High crits."
 	done
 
 DrillPeckDescription:

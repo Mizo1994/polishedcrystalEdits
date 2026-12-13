@@ -28,6 +28,13 @@ INCLUDE "data/pokemon/phantom_force_users.asm"
 INCLUDE "data/pokemon/dive_users.asm"
 INCLUDE "data/pokemon/horn_leech_users.asm"
 INCLUDE "data/pokemon/mirror_shot_users.asm"
+INCLUDE "data/pokemon/fresh_snack_users.asm"
+INCLUDE "data/pokemon/dragon_darts_users.asm"
+INCLUDE "data/pokemon/pollen_puff_users.asm"
+INCLUDE "data/pokemon/psyshield_bash_users.asm"
+INCLUDE "data/pokemon/esper_wing_users.asm"
+INCLUDE "data/pokemon/leaf_blade_users.asm"
+INCLUDE "data/pokemon/shadow_bone_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -52,6 +59,28 @@ CheckCurPartyMonIsFlashUser::
 	ld c, [hl]
 	ld b, d
 	ld hl, FlashUsers
+	jmp CheckSpeciesInList
+
+CheckCurPartyMonIsFreshSnackUser::
+; input: wCurPartyMon = party index
+; output: carry if that Pokemon is in FreshSnackUsers
+	ld hl, FreshSnackUsers
+	; fallthrough
+CheckCurPartyMonInList:
+; input: wCurPartyMon = party index, hl = species list
+; output: carry if that Pokemon is in the list
+	push hl
+	ld a, [wCurPartyMon]
+	ld hl, wPartyMon1IsEgg
+	call GetPartyLocation
+	ld a, [hl]
+	and SPECIESFORM_MASK
+	ld d, a
+	ld bc, MON_SPECIES - MON_FORM
+	add hl, bc
+	ld c, [hl]
+	ld b, d
+	pop hl
 	jmp CheckSpeciesInList
 
 CheckCurPartyMonIsPhantomForceUser::
@@ -238,6 +267,24 @@ MoveStatVariants:
 	db OCTAZOOKA_MIRROR_SHOT
 	dw MirrorShotUsers
 	db STEEL, 0
+	db BONEMERANG_DRAGON_DARTS
+	dw DragonDartsUsers
+	db DRAGON, 100
+	db DRAGON_PULSE_POLLEN_PUFF
+	dw PollenPuffUsers
+	db BUG, 0
+	db STEEL_WING_PSYSHIELD_BASH
+	dw PsyshieldBashUsers
+	db PSYCHIC, 90
+	db FLAME_CHARGE_ESPER_WING
+	dw EsperWingUsers
+	db PSYCHIC, 0
+	db DRILL_PECK_LEAF_BLADE
+	dw LeafBladeUsers
+	db GRASS, 0
+	db CRABHAMMER_SHADOW_BONE
+	dw ShadowBoneUsers
+	db GHOST, 100
 	db 0
 
 GetMoveVariantStats::
@@ -660,6 +707,20 @@ MoveNameVariants:
 	dw HornLeechUsers, .HornLeech
 	db OCTAZOOKA_MIRROR_SHOT
 	dw MirrorShotUsers, .MirrorShot
+	db RECOVER_FRESH_SNACK
+	dw FreshSnackUsers, .FreshSnack
+	db BONEMERANG_DRAGON_DARTS
+	dw DragonDartsUsers, .DragonDarts
+	db DRAGON_PULSE_POLLEN_PUFF
+	dw PollenPuffUsers, .PollenPuff
+	db STEEL_WING_PSYSHIELD_BASH
+	dw PsyshieldBashUsers, .PsyshieldBash
+	db FLAME_CHARGE_ESPER_WING
+	dw EsperWingUsers, .EsperWing
+	db DRILL_PECK_LEAF_BLADE
+	dw LeafBladeUsers, .LeafBlade
+	db CRABHAMMER_SHADOW_BONE
+	dw ShadowBoneUsers, .ShadowBone
 	db FIRE_PUNCH_FIRE_FANG
 	dw ElemFangUsers, .FireFang
 	db ICE_PUNCH_ICE_FANG
@@ -695,6 +756,13 @@ MoveNameVariants:
 .Dive:        db "Dive@"
 .HornLeech:   db "Horn Leech@"
 .MirrorShot:  db "Mirror Shot@"
+.FreshSnack:  db "Fresh Snack@"
+.DragonDarts: db "Dragon Darts@"
+.PollenPuff:  db "Pollen Puff@"
+.PsyshieldBash: db "Psyshld Bash@"
+.EsperWing:   db "Esper Wing@"
+.LeafBlade:   db "Leaf Blade@"
+.ShadowBone:  db "Shadow Bone@"
 .FireFang:    db "Fire Fang@"
 .IceFang:     db "Ice Fang@"
 .ThunderFang: db "Thunder Fang@"
@@ -779,3 +847,66 @@ GetBarrierFormIndex::
 	xor a
 	ret
 
+
+GetDrillPeckFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Drill Peck, 1 Leaf Blade.
+	ld hl, LeafBladeUsers
+	jr GetListMovesFormIndex
+
+GetRecoverFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Recover, 1 Fresh Snack.
+	ld hl, FreshSnackUsers
+GetListMovesFormIndex:
+; Returns a = 1 if the wListMovesSpecies/Form Pokemon is in list hl, else 0.
+	ld a, [wListMovesSpecies]
+	ld c, a
+	ld a, [wListMovesForm]
+	ld b, a
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 1
+	ret c
+	xor a
+	ret
+
+
+_BattleCommand_taunt:
+; The target can only use damaging moves for 3 turns (4 if it already moved
+; this turn, since the end of this turn ticks one off).
+	ld a, [wAttackMissed]
+	and a
+	jr nz, .failed
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wEnemyTauntCount
+	jr z, .got_count
+	ld hl, wPlayerTauntCount
+.got_count
+	ld a, [hl]
+	and a
+	jr nz, .failed
+	push hl
+	call GetOpponentIgnorableAbility
+	pop hl
+	cp OBLIVIOUS
+	jr z, .oblivious
+	; a = 1 if the target already moved this turn
+	ld a, [wEnemyGoesFirst]
+	ld b, a
+	ldh a, [hBattleTurn]
+	xor b
+	add 3
+	ld [hl], a
+	farcall AnimateCurrentMove
+	ld hl, TauntEffectText
+	call StdBattleTextbox
+	farjp CheckOpponentMentalHerb
+
+.oblivious
+	farcall BeginAndShowOpponentAbility
+	ld hl, DoesntAffectText
+	call StdBattleTextbox
+	farjp EndAbility
+
+.failed
+	farcall AnimateFailedMove
+	farjp PrintButItFailed

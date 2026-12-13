@@ -570,6 +570,38 @@ BattleText_PkmnHasNoMovesLeft:
 	line "has no moves left!"
 	done
 
+BattleText_UserTauntEnded:
+	text "<USER>'s"
+	line "taunt wore off!"
+	prompt
+
+BattleText_TheMoveIsTaunted:
+	text "Can't use status"
+	line "moves after the"
+	cont "taunt!"
+	prompt
+
+TauntEffectText:
+	text "<TARGET>"
+	line "fell for the"
+	cont "taunt!"
+	prompt
+
+TauntedMoveText:
+	text "<USER> can't"
+	line "use "
+	text_ram wStringBuffer1
+	cont "after the taunt!"
+	prompt
+
+CuredTauntWithItem:
+	text "<USER>"
+	line "cured Taunt"
+	cont "with "
+	text_ram wStringBuffer1
+	text "!"
+	prompt
+
 BattleText_UserEncoreEnded:
 	text "<USER>'s"
 	line "encore ended!"

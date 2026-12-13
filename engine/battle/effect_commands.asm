@@ -57,6 +57,7 @@ INCLUDE "engine/battle/move_effects/sleep_talk.asm"
 INCLUDE "engine/battle/move_effects/spikes.asm"
 INCLUDE "engine/battle/move_effects/splash.asm"
 INCLUDE "engine/battle/move_effects/substitute.asm"
+INCLUDE "engine/battle/move_effects/taunt.asm"
 INCLUDE "engine/battle/move_effects/sucker_punch.asm"
 INCLUDE "engine/battle/move_effects/teleport.asm"
 INCLUDE "engine/battle/move_effects/thief.asm"
@@ -361,7 +362,7 @@ endc
 
 	call HitConfusion
 	call CantMove
-	jr EndTurn
+	jmp EndTurn
 
 .not_confused
 	ld a, BATTLE_VARS_SUBSTATUS1
@@ -412,6 +413,26 @@ endc
 	jr EndTurn
 
 .not_disabled
+	; Are we using a status move while taunted?
+	call VerifyChosenMove
+	jr nz, .not_taunted
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wPlayerTauntCount]
+	jr z, .got_taunt_count
+	ld a, [wEnemyTauntCount]
+.got_taunt_count
+	and a
+	jr z, .not_taunted
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVar
+	cp STATUS
+	jr nz, .not_taunted
+	call MoveTaunted
+	call CantMove
+	jmp EndTurn
+
+.not_taunted
 	ld a, BATTLE_VARS_STATUS
 	call GetBattleVarAddr
 	bit PAR, [hl]
@@ -606,6 +627,20 @@ _ResetTurn:
 	xor a
 	ld [wAlreadyDisobeyed], a
 	jmp InitializeMove
+
+MoveTaunted:
+	; Make sure any charged moves fail
+	ld a, BATTLE_VARS_SUBSTATUS3
+	call GetBattleVarAddr
+	res SUBSTATUS_CHARGED, [hl]
+
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	ld [wNamedObjectIndex], a
+	call GetMoveName
+
+	ld hl, TauntedMoveText
+	jmp StdBattleTextbox
 
 MoveDisabled:
 	; Make sure any charged moves fail
@@ -6870,10 +6905,16 @@ CheckBattleAnimSubstitution:
 	ld de, ANIM_SPIDER_WEB
 	ld hl, SpiderWebUsers
 	jp z, .check_species_list
-	cp FRESH_SNACK
+	cp RECOVER_FRESH_SNACK
+	jr nz, .not_recover
+	; Recover's slot is Fresh Snack (Milk Drink animation for Miltank)
+	ld de, ANIM_FRESH_SNACK
+	ld hl, FreshSnackUsers
+	call .check_species_list
 	ld de, ANIM_MILK_DRINK
 	ld hl, MilkDrinkUsers
-	jp z, .check_species_list
+	jp .check_species_list
+.not_recover
 	cp FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	jr nz, .not_fury_strikes
 	ld de, ANIM_COMET_PUNCH
@@ -6943,6 +6984,36 @@ CheckBattleAnimSubstitution:
 	cp LEECH_LIFE_HORN_LEECH
 	ld de, ANIM_HORN_LEECH
 	ld hl, HornLeechUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
+	cp BONEMERANG_DRAGON_DARTS
+	ld de, ANIM_DRAGON_DARTS
+	ld hl, DragonDartsUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
+	cp DRAGON_PULSE_POLLEN_PUFF
+	ld de, ANIM_POLLEN_PUFF
+	ld hl, PollenPuffUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
+	cp STEEL_WING_PSYSHIELD_BASH
+	ld de, ANIM_PSYSHIELD_BASH
+	ld hl, PsyshieldBashUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
+	cp FLAME_CHARGE_ESPER_WING
+	ld de, ANIM_ESPER_WING
+	ld hl, EsperWingUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
+	cp DRILL_PECK_LEAF_BLADE
+	ld de, ANIM_LEAF_BLADE
+	ld hl, LeafBladeUsers
+	call z, .check_species_list
+	ld a, [wFXAnimIDLo]
+	cp CRABHAMMER_SHADOW_BONE
+	ld de, ANIM_SHADOW_BONE
+	ld hl, ShadowBoneUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
 	cp AGILITY_ROCK_POLISH

@@ -812,7 +812,7 @@ CleffaEggSpeciesMoves:
 	db CALM_MIND
 	db BELLY_DRUM
 	db AMNESIA
-	db FRESH_SNACK
+	db RECOVER_FRESH_SNACK
 	db THUNDER_WAVE_GLARE
 	db $ff
 

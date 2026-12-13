@@ -239,7 +239,7 @@ endr
 	loadmem wPartyMon2Moves+0, FLY
 	loadmem wPartyMon2Moves+1, HEADBUTT
 	loadmem wPartyMon2Moves+2, DIG_PHANTOM_FORCE_DIVE
-	loadmem wPartyMon2Moves+3, FRESH_SNACK
+	loadmem wPartyMon2Moves+3, RECOVER_FRESH_SNACK
 	loadmem wPartyMon2PP+0, 15
 	loadmem wPartyMon2PP+1, 15
 	loadmem wPartyMon2PP+2, 10

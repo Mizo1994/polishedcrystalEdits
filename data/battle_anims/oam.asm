@@ -305,6 +305,7 @@ BattleAnimOAMData:
 	battleanimoam $02,  3, .OAMData_RP_10A ; BATTLEANIMOAMSET_RP_10C
 	battleanimoam $02,  4, .OAMData_RP_10A ; BATTLEANIMOAMSET_RP_10D
 	battleanimoam $00, 26, .OAMData_CosmicPowerBG ; BATTLEANIMOAMSET_COSMIC_POWER_BG
+	battleanimoam $00, 12, .OAMData_1c            ; BATTLEANIMOAMSET_DRAGON_DARTS
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:

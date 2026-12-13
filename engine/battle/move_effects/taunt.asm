@@ -1,0 +1,2 @@
+BattleCommand_taunt:
+	farjp _BattleCommand_taunt

@@ -140,7 +140,7 @@
 	const BULLDOZE      ; $84
 	const AMNESIA       ; $85
 	const ROOST         ; $86
-	const FRESH_SNACK   ; $87
+	const TAUNT         ; $87 (new move; uses the old Fresh Snack slot, Fresh Snack is now RECOVER_FRESH_SNACK)
 	const HI_JUMP_KICK  ; $88
 	const WISH          ; $89 (was a free slot; Mirror Shot is now OCTAZOOKA_MIRROR_SHOT for Mirror Shot users)
 	const DREAM_EATER   ; $8a
@@ -301,6 +301,13 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_COMET_PUNCH        ; (Fury Strikes move ID, Comet Punch users)
 	const ANIM_PHANTOM_FORCE      ; (Dig move ID, Phantom Force users)
 	const ANIM_DIVE               ; (Dig move ID, Dive users)
+	const ANIM_FRESH_SNACK        ; (Recover move ID, Fresh Snack users)
+	const ANIM_DRAGON_DARTS       ; (Bonemerang move ID, Dragon Darts users)
+	const ANIM_POLLEN_PUFF        ; (Dragon Pulse move ID, Pollen Puff users)
+	const ANIM_PSYSHIELD_BASH     ; (Steel Wing move ID, Psyshield Bash users)
+	const ANIM_ESPER_WING         ; (Flame Charge move ID, Esper Wing users)
+	const ANIM_LEAF_BLADE         ; (Drill Peck move ID, Leaf Blade users)
+	const ANIM_SHADOW_BONE        ; (Crabhammer move ID, Shadow Bone users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b
