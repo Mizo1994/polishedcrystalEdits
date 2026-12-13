@@ -327,7 +327,7 @@ MoveStatVariants:
 	db FIGHTING, 100
 	db HYDRO_PUMP_ARMOR_CANNON
 	dw ArmorCannonUsers
-	db FIRE, 90
+	db FIRE, 100
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	dw BitterBladeUsers
 	db FIRE, 0
