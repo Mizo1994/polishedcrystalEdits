@@ -14,7 +14,4 @@ PollenPuffUsers:
 	dp SKIPLOOM
 	dp JUMPLUFF
 	dp CELEBI
-	dp CHIKORITA
-	dp CYNDAQUIL
-	dp TOTODILE
 	dw 0
