@@ -7,4 +7,7 @@ EsperWingUsers:
 	dp XATU
 	dp BRAVIARY
 	dp NOCTOWL
+	dp CHIKORITA
+	dp CYNDAQUIL
+	dp TOTODILE
 	dw 0

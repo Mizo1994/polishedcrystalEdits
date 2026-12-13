@@ -17,4 +17,6 @@ LeafBladeUsers:
 	dp VILEPLUME
 	dp BELLOSSOM
 	dp CELEBI
+	dp CYNDAQUIL
+	dp TOTODILE
 	dw 0

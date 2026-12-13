@@ -6,4 +6,7 @@ ShadowBoneUsers:
 	dp DREEPY
 	dp DRAKLOAK
 	dp DRAGAPULT
+	dp CHIKORITA
+	dp CYNDAQUIL
+	dp TOTODILE
 	dw 0

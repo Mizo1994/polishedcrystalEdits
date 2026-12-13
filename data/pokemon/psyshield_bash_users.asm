@@ -9,4 +9,7 @@ PsyshieldBashUsers:
 	dp BELDUM
 	dp METANG
 	dp METAGROSS
+	dp CHIKORITA
+	dp CYNDAQUIL
+	dp TOTODILE
 	dw 0
