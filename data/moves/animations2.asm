@@ -142,20 +142,26 @@ BattleAnim2_WorkUp:
 	anim_ret
 
 BattleAnim2_CeaselessEdge:
-	; Night Slash colours; three separate hits 0.75s apart (Cut, short
-	; Crabhammer hit, reversed Night Slash slash), then Spikes scatter.
+	; Night Slash colours; three separate hits 0.75s apart (Leaf Blade-style
+	; slash, short Crabhammer hit, Leaf Blade-style cross slash), then Spikes
+	; scatter. The slashes are white (no leaves, no green).
 	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_CUT
 	anim_bgp $1b
 	anim_obp0 $c0
 	anim_sound 63, 1, SFX_CUT
-	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, -13, 0,   5, 0, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 150, 40, $0
 	anim_wait 45
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
 	anim_sound 63, 1, SFX_MEGA_PUNCH
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, -15, 0,   7, 0, $0
 	anim_wait 45
 	anim_sound 63, 1, SFX_CUT
-	anim_obj ANIM_OBJ_CUT_HORIZONTAL, 152, 52, $20
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 118, 40, $0
+	anim_wait 12
+	anim_sound 63, 1, SFX_CUT
+	anim_obj ANIM_OBJ_CUT_LONG_UP_RIGHT, 120, 68, $0
 	anim_wait 24
 	anim_bgp $e4
 	anim_obp0 $e4
@@ -1182,6 +1188,36 @@ BattleAnim2_LeafBlade:
 	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 40, $5c
 	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 40, $90
 	anim_wait 32
+	anim_ret
+
+BattleAnim2_AquaCutter:
+	; Leaf Blade's three slashes in water blue, with bubble splashes in place
+	; of the leaves and a spray of droplets on the last cut
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_WATER
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
+	anim_3gfx ANIM_GFX_CUT, ANIM_GFX_BUBBLE, ANIM_GFX_MISC_2
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 150, 40, $0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 40, $28
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 40, $d0
+	anim_wait 32
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 118, 40, $0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 40, $10
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 40, $dc
+	anim_wait 32
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_obj ANIM_OBJ_CUT_LONG_UP_RIGHT, 120, 68, $0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 40, $5c
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 40, $90
+	anim_wait 6
+	anim_sound 0, 1, SFX_WATER_GUN
+	anim_obj ANIM_OBJ_DROPLET_R, 144, 56, $3b
+	anim_obj ANIM_OBJ_DROPLET_L, 128, 56, $24
+	anim_wait 26
 	anim_ret
 
 BattleAnim2_PollenPuff:

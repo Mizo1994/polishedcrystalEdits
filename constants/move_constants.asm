@@ -157,7 +157,7 @@
 	const EXTRASENSORY  ; $95
 	const SIGNAL_BEAM  ; $96
 	const DRAGON_DANCE  ; $97
-	const CRABHAMMER_SHADOW_BONE    ; $98
+	const CRABHAMMER_SHADOW_BONE_AQUA_CUTTER    ; $98
 	const EXPLOSION     ; $99
 	const FURY_STRIKES_COMET_PUNCH_FURY_ATTACK  ; $9a
 	const BONEMERANG_DRAGON_DARTS    ; $9b
@@ -308,6 +308,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_ESPER_WING         ; (Flame Charge move ID, Esper Wing users)
 	const ANIM_LEAF_BLADE         ; (Drill Peck move ID, Leaf Blade users)
 	const ANIM_SHADOW_BONE        ; (Crabhammer move ID, Shadow Bone users)
+	const ANIM_AQUA_CUTTER        ; (Crabhammer move ID, Aqua Cutter users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

@@ -6938,6 +6938,24 @@ CheckBattleAnimSubstitution:
 	ld hl, FuryAttackUsers
 	jp .check_species_list
 .not_fury_strikes
+	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	jr nz, .not_crabhammer
+	ld de, ANIM_SHADOW_BONE
+	ld hl, ShadowBoneUsers
+	call .check_species_list
+	ld de, ANIM_AQUA_CUTTER
+	ld hl, AquaCutterUsers
+	jp .check_species_list
+.not_crabhammer
+	cp DIG_PHANTOM_FORCE_DIVE
+	jr nz, .not_dig
+	ld de, ANIM_PHANTOM_FORCE
+	ld hl, PhantomForceUsers
+	call .check_species_list
+	ld de, ANIM_DIVE
+	ld hl, DiveUsers
+	jp .check_species_list
+.not_dig
 	cp THUNDERPUNCH_THUNDER_FANG
 	ld de, ANIM_THUNDERFANG
 	ld hl, ElemFangUsers
@@ -6985,16 +7003,6 @@ CheckBattleAnimSubstitution:
 	ld hl, MeteorShowerUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
-	cp DIG_PHANTOM_FORCE_DIVE
-	ld de, ANIM_PHANTOM_FORCE
-	ld hl, PhantomForceUsers
-	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
-	cp DIG_PHANTOM_FORCE_DIVE
-	ld de, ANIM_DIVE
-	ld hl, DiveUsers
-	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp LEECH_LIFE_HORN_LEECH
 	ld de, ANIM_HORN_LEECH
 	ld hl, HornLeechUsers
@@ -7023,11 +7031,6 @@ CheckBattleAnimSubstitution:
 	cp DRILL_PECK_LEAF_BLADE
 	ld de, ANIM_LEAF_BLADE
 	ld hl, LeafBladeUsers
-	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
-	cp CRABHAMMER_SHADOW_BONE
-	ld de, ANIM_SHADOW_BONE
-	ld hl, ShadowBoneUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
 	cp AGILITY_ROCK_POLISH
