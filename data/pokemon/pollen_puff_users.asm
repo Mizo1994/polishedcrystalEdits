@@ -5,4 +5,12 @@ PollenPuffUsers:
 	dp CUTIEFLY
 	dp RIBOMBEE
 	dp BUTTERFREE
+	dp ODDISH
+	dp GLOOM
+	dp VILEPLUME
+	dp BELLOSSOM
+	dp HOPPIP
+	dp SKIPLOOM
+	dp JUMPLUFF
+	dp CELEBI
 	dw 0

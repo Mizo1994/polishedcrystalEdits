@@ -3,12 +3,18 @@
 ; Forms are covered (a species without a form matches all of its forms).
 
 LeafBladeUsers:
-	dp ROWLET
-	dp DARTRIX
-	dp DECIDUEYE
 	dp GALLADE
 	dp LEAFEON
 	dp FARFETCH_D
 	dp SIRFETCH_D
 	dp VICTREEBEL
+	dp DECIDUEYE, HISUIAN_FORM
+	dp CHIKORITA
+	dp BAYLEEF
+	dp MEGANIUM
+	dp ODDISH
+	dp GLOOM
+	dp VILEPLUME
+	dp BELLOSSOM
+	dp CELEBI
 	dw 0

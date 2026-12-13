@@ -5,4 +5,6 @@
 EsperWingUsers:
 	dp NATU
 	dp XATU
+	dp BRAVIARY
+	dp NOCTOWL
 	dw 0

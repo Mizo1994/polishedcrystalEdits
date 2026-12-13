@@ -3,4 +3,7 @@
 
 ShadowBoneUsers:
 	dp MAROWAK, ALOLAN_FORM
+	dp DREEPY
+	dp DRAKLOAK
+	dp DRAGAPULT
 	dw 0
