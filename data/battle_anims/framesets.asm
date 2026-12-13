@@ -176,7 +176,7 @@ BattleAnimFrameData:
 	dw .Frameset_af ; af
 	dw .Frameset_b0 ; b0
 	dw .Frameset_b1 ; b1
-	dw .Frameset_b2 ; b2
+	dw .Frameset_WoodHammer ; BATTLEANIMFRAMESET_WOOD_HAMMER (was unused b2)
 	dw .Frameset_b3 ; b3
 	dw .Frameset_b4 ; b4
 	dw .Frameset_b5 ; b5
@@ -1320,11 +1320,12 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_25,  2
 	battleoamrestart
 
-.Frameset_b2:
-	battleoamframe BATTLEANIMOAMSET_CD,  4
-	battleoamframe BATTLEANIMOAMSET_CE,  4
-	battleoamframe BATTLEANIMOAMSET_CD,  4, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLEANIMOAMSET_CE,  4, B_OAM_XFLIP, B_OAM_YFLIP
+.Frameset_WoodHammer:
+	; spinning log (ported from 10bit-moves)
+	battleoamframe BATTLEANIMOAMSET_CD,  2
+	battleoamframe BATTLEANIMOAMSET_CD,  2, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_CD,  2, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_CD,  2, B_OAM_YFLIP
 	battleoamrestart
 
 .Frameset_b3:

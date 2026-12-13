@@ -395,6 +395,7 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_DRAGON_DARTS
 	const ANIM_OBJ_CUT_LONG_UP_RIGHT
 	const ANIM_OBJ_SHADOW_BONE
+	const ANIM_OBJ_WOOD_HAMMER
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -683,7 +684,7 @@ DEF NUM_BATTLEANIMFUNCS EQU const_value
 	const BATTLEANIMFRAMESET_AF
 	const BATTLEANIMFRAMESET_B0
 	const BATTLEANIMFRAMESET_B1
-	const BATTLEANIMFRAMESET_B2
+	const BATTLEANIMFRAMESET_WOOD_HAMMER ; was unused BATTLEANIMFRAMESET_B2
 	const BATTLEANIMFRAMESET_B3
 	const BATTLEANIMFRAMESET_B4
 	const BATTLEANIMFRAMESET_B5
@@ -1246,6 +1247,7 @@ DEF NUM_ANIM_BGS EQU const_value - 1
 	const ANIM_GFX_POKE_BALL_BG
 	const ANIM_GFX_TAUNT
 	const ANIM_GFX_DRAGON_DARTS
+	const ANIM_GFX_WOOD_HAMMER
 DEF NUM_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)
