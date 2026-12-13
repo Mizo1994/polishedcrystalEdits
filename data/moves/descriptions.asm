@@ -1007,7 +1007,12 @@ SurfDescription:
 
 HydroPumpDescription:
 	text "A powerful blast"
-	next "of water or fire."
+	next "of water."
+	done
+
+ArmorCannonDescription:
+	text "Fiery blast. Lowers"
+	next "user's Def, Sp.Def."
 	done
 
 LeafBladeDescription:

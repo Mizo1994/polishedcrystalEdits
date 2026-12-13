@@ -999,6 +999,11 @@ GetDrillPeckFormIndex::
 	ld hl, LeafBladeUsers
 	jr GetListMovesFormIndex
 
+GetHydroPumpFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Hydro Pump, 1 Armor Cannon.
+	ld hl, ArmorCannonUsers
+	jr GetListMovesFormIndex
+
 GetFlameChargeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Flame Charge, 1 Esper Wing.
 	ld hl, EsperWingUsers
