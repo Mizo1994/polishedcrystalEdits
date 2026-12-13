@@ -1,4 +1,4 @@
-	bst 380,  50,  85,  85,  55,  55,  50
+	bst 430,  50,  85, 105,  55,  85,  50
 	;   bst   hp  atk  def  sat  sdf  spe
 
 	db STEEL, FAIRY ; type
