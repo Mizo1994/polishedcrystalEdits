@@ -1518,5 +1518,13 @@ BasculinEggSpeciesMoves:
 	db SWIFT
 	db $ff
 
+CutieflyEggSpeciesMoves:
+	dp CUTIEFLY, PLAIN_FORM
+	db BATON_PASS
+	db MOONBLAST
+	db SKILL_SWAP
+	db STICKY_WEB
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff
