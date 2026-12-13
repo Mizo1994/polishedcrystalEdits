@@ -422,6 +422,13 @@ endc
 	db FIRE_PUNCH_FIRE_FANG ; BLAZIKEN
 	db NO_MOVE      ; MUDBRAY
 	db NO_MOVE      ; MUDSDALE
+	db NO_MOVE      ; ARON
+	db NO_MOVE      ; LAIRON
+	db NO_MOVE      ; AGGRON
+	db NO_MOVE      ; NUMEL
+	db ROCK_SLIDE   ; CAMERUPT
+	db NO_MOVE      ; COTTONEE
+	db NO_MOVE      ; WHIMSICOTT
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

@@ -31,4 +31,7 @@ RockPolishUsers:
 	dp RHYPERIOR
 	dp SHUCKLE
 	dp SUDOWOODO
+	dp ARON
+	dp LAIRON
+	dp AGGRON
 	dw 0

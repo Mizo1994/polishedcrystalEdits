@@ -6,6 +6,7 @@ AlphabeticalPokedexOrder:
 	dp ABRA
 	dp ABSOL
 	dp AERODACTYL
+	dp AGGRON
 	dp AIPOM
 	dp ALAKAZAM
 	dp ALTARIA
@@ -19,6 +20,7 @@ AlphabeticalPokedexOrder:
 	dp ARCTIBAX
 	dp ARIADOS
 	dp ARMAROUGE
+	dp ARON
 	dp ARTICUNO
 	dp AVALUGG
 	dp AXEW
@@ -43,6 +45,7 @@ AlphabeticalPokedexOrder:
 	dp BULBASAUR
 	dp BUNEARY
 	dp BUTTERFREE
+	dp CAMERUPT
 	dp CATERPIE
 	dp CELEBI
 	dp CERULEDGE
@@ -62,6 +65,7 @@ AlphabeticalPokedexOrder:
 	dp CLOYSTER
 	dp COMBUSKEN
 	dp CORSOLA
+	dp COTTONEE
 	dp CROAGUNK
 	dp CROBAT
 	dp CROCONAW
@@ -190,6 +194,7 @@ AlphabeticalPokedexOrder:
 	dp KLEAVOR
 	dp KOFFING
 	dp KRABBY
+	dp LAIRON
 	dp LANTURN
 	dp LAPRAS
 	dp LARVESTA
@@ -258,6 +263,7 @@ AlphabeticalPokedexOrder:
 	dp NOCTOWL
 	dp NOIBAT
 	dp NOIVERN
+	dp NUMEL
 	dp OCTILLERY
 	dp ODDISH
 	dp OMANYTE
@@ -403,6 +409,7 @@ AlphabeticalPokedexOrder:
 	dp WEEDLE
 	dp WEEPINBELL
 	dp WEEZING
+	dp WHIMSICOTT
 	dp WHIRLIPEDE
 	dp WIGGLYTUFF
 	dp WIMPOD

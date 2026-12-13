@@ -74,4 +74,6 @@ FlashUsers:
 	dp WOOPER
 	dp WYRDEER
 	dp XATU
+	dp COTTONEE
+	dp WHIMSICOTT
 	dw 0

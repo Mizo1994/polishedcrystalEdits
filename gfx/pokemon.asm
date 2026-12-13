@@ -2477,6 +2477,41 @@ MudsdaleFrontpic: INCBIN "gfx/pokemon/mudsdale/front.animated.2bpp.lzp"
 MudsdaleBackpic:  INCBIN "gfx/pokemon/mudsdale/back.2bpp.lzp"
 MudsdaleFrames:   INCLUDE "gfx/pokemon/mudsdale/frames.asm"
 
+SECTION "Aron Pics", ROMX
+AronFrontpic: INCBIN "gfx/pokemon/aron/front.animated.2bpp.lzp"
+AronBackpic:  INCBIN "gfx/pokemon/aron/back.2bpp.lzp"
+AronFrames:   INCLUDE "gfx/pokemon/aron/frames.asm"
+
+SECTION "Lairon Pics", ROMX
+LaironFrontpic: INCBIN "gfx/pokemon/lairon/front.animated.2bpp.lzp"
+LaironBackpic:  INCBIN "gfx/pokemon/lairon/back.2bpp.lzp"
+LaironFrames:   INCLUDE "gfx/pokemon/lairon/frames.asm"
+
+SECTION "Aggron Pics", ROMX
+AggronFrontpic: INCBIN "gfx/pokemon/aggron/front.animated.2bpp.lzp"
+AggronBackpic:  INCBIN "gfx/pokemon/aggron/back.2bpp.lzp"
+AggronFrames:   INCLUDE "gfx/pokemon/aggron/frames.asm"
+
+SECTION "Numel Pics", ROMX
+NumelFrontpic: INCBIN "gfx/pokemon/numel/front.animated.2bpp.lzp"
+NumelBackpic:  INCBIN "gfx/pokemon/numel/back.2bpp.lzp"
+NumelFrames:   INCLUDE "gfx/pokemon/numel/frames.asm"
+
+SECTION "Camerupt Pics", ROMX
+CameruptFrontpic: INCBIN "gfx/pokemon/camerupt/front.animated.2bpp.lzp"
+CameruptBackpic:  INCBIN "gfx/pokemon/camerupt/back.2bpp.lzp"
+CameruptFrames:   INCLUDE "gfx/pokemon/camerupt/frames.asm"
+
+SECTION "Cottonee Pics", ROMX
+CottoneeFrontpic: INCBIN "gfx/pokemon/cottonee/front.animated.2bpp.lzp"
+CottoneeBackpic:  INCBIN "gfx/pokemon/cottonee/back.2bpp.lzp"
+CottoneeFrames:   INCLUDE "gfx/pokemon/cottonee/frames.asm"
+
+SECTION "Whimsicott Pics", ROMX
+WhimsicottFrontpic: INCBIN "gfx/pokemon/whimsicott/front.animated.2bpp.lzp"
+WhimsicottBackpic:  INCBIN "gfx/pokemon/whimsicott/back.2bpp.lzp"
+WhimsicottFrames:   INCLUDE "gfx/pokemon/whimsicott/frames.asm"
+
 SECTION "Goomy Pics", ROMX
 GoomyFrontpic: INCBIN "gfx/pokemon/goomy/front.animated.2bpp.lzp"
 GoomyBackpic:  INCBIN "gfx/pokemon/goomy/back.2bpp.lzp"

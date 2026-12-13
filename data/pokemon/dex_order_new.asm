@@ -418,4 +418,11 @@ NewPokedexOrder:
 	dp BLAZIKEN
 	dp MUDBRAY
 	dp MUDSDALE
+	dp ARON
+	dp LAIRON
+	dp AGGRON
+	dp NUMEL
+	dp CAMERUPT
+	dp COTTONEE
+	dp WHIMSICOTT
 	assert_table_length NUM_POKEMON

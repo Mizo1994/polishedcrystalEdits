@@ -419,6 +419,13 @@ PokedexDataPointerTable:
 	dba BlazikenPokedexEntry
 	dba MudbrayPokedexEntry
 	dba MudsdalePokedexEntry
+	dba AronPokedexEntry
+	dba LaironPokedexEntry
+	dba AggronPokedexEntry
+	dba NumelPokedexEntry
+	dba CameruptPokedexEntry
+	dba CottoneePokedexEntry
+	dba WhimsicottPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

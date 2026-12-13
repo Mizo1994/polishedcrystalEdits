@@ -48,4 +48,7 @@ HardenUsers:
 	dp BELDUM
 	dp METANG
 	dp METAGROSS
+	dp ARON
+	dp LAIRON
+	dp AGGRON
 	db 0

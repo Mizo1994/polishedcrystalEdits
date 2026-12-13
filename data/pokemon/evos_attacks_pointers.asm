@@ -429,6 +429,13 @@ EvosAttacksPointers::
 	evos_attacks_ptr BlazikenEvosAttacks
 	evos_attacks_ptr MudbrayEvosAttacks
 	evos_attacks_ptr MudsdaleEvosAttacks
+	evos_attacks_ptr AronEvosAttacks
+	evos_attacks_ptr LaironEvosAttacks
+	evos_attacks_ptr AggronEvosAttacks
+	evos_attacks_ptr NumelEvosAttacks
+	evos_attacks_ptr CameruptEvosAttacks
+	evos_attacks_ptr CottoneeEvosAttacks
+	evos_attacks_ptr WhimsicottEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks

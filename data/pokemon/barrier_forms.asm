@@ -73,6 +73,9 @@ IronDefenseUsers:
 	dp CERULEDGE
 	dp MUDBRAY
 	dp MUDSDALE
+	dp ARON
+	dp LAIRON
+	dp AGGRON
 	dw 0
 
 AcidArmorUsers:

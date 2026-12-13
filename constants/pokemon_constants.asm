@@ -441,6 +441,13 @@
 	const BLAZIKEN  ; 1a0
 	const MUDBRAY   ; 1a1
 	const MUDSDALE  ; 1a2
+	const ARON      ; 1a3
+	const LAIRON    ; 1a4
+	const AGGRON    ; 1a5
+	const NUMEL     ; 1a6
+	const CAMERUPT  ; 1a7
+	const COTTONEE  ; 1a8
+	const WHIMSICOTT ; 1a9
 DEF NUM_SPECIES EQU const_value - 1 ; 188
 DEF NUM_POKEMON EQU NUM_SPECIES - (2 * HIGH(NUM_SPECIES)) ; 390
 

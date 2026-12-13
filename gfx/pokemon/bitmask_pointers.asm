@@ -418,6 +418,13 @@ BitmasksPointers:
 	dw BlazikenBitmasks
 	dw MudbrayBitmasks
 	dw MudsdaleBitmasks
+	dw AronBitmasks
+	dw LaironBitmasks
+	dw AggronBitmasks
+	dw NumelBitmasks
+	dw CameruptBitmasks
+	dw CottoneeBitmasks
+	dw WhimsicottBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

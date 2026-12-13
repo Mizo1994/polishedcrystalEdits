@@ -371,7 +371,7 @@
 	wildmon 13, NIDORAN_F
 	wildmon 14, LEDYBA
 	wildmon 15, PIDGEY
-	wildmon 10, CATERPIE
+	wildmon 12, COTTONEE
 	wildmon 12, TORCHIC
 	wildmon 12, MIME_JR_
 	; day
@@ -379,7 +379,7 @@
 	wildmon 13, NIDORAN_M
 	wildmon 14, SUNKERN
 	wildmon 15, PIDGEY
-	wildmon 10, CATERPIE
+	wildmon 12, COTTONEE
 	wildmon 12, TORCHIC
 	wildmon 12, BUNEARY
 	; nite
@@ -737,7 +737,7 @@
 	wildmon 22, RATICATE
 	wildmon 20, CUBONE
 	wildmon 25, GOLBAT
-	wildmon 25, SALANDIT
+	wildmon 25, NUMEL
 	; day
 	wildmon 21, GEODUDE
 	wildmon 23, MACHOP
@@ -745,7 +745,7 @@
 	wildmon 22, MAWILE
 	wildmon 20, CUBONE
 	wildmon 25, GOLBAT
-	wildmon 25, SALANDIT
+	wildmon 25, NUMEL
 	; nite
 	wildmon 21, GEODUDE
 	wildmon 23, MARILL
@@ -753,7 +753,7 @@
 	wildmon 23, RATICATE
 	wildmon 20, CUBONE
 	wildmon 25, GOLBAT
-	wildmon 25, SALANDIT
+	wildmon 25, NUMEL
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MORTAR_2F_INSIDE
@@ -793,7 +793,7 @@
 	wildmon 16, GEODUDE
 	wildmon 17, CUBONE
 	wildmon 18, RATICATE
-	wildmon 18, SALANDIT
+	wildmon 18, NUMEL
 	; day
 	wildmon 15, ZUBAT
 	wildmon 16, MACHOP
@@ -801,7 +801,7 @@
 	wildmon 16, GEODUDE
 	wildmon 17, CUBONE
 	wildmon 18, RATICATE
-	wildmon 18, SALANDIT
+	wildmon 18, NUMEL
 	; nite
 	wildmon 15, ZUBAT
 	wildmon 16, GEODUDE
@@ -809,7 +809,7 @@
 	wildmon 16, MARILL
 	wildmon 17, DEINO
 	wildmon 18, RATICATE
-	wildmon 18, SALANDIT
+	wildmon 18, NUMEL
 	end_grass_wildmons
 
 	def_grass_wildmons ICE_PATH_1F
@@ -1995,7 +1995,7 @@
 	wildmon LEVEL_FROM_BADGES + 0, SNUBBULL
 	wildmon LEVEL_FROM_BADGES - 4, PIKACHU
 	wildmon LEVEL_FROM_BADGES - 2, DEDENNE
-	wildmon LEVEL_FROM_BADGES - 4, MARILL
+	wildmon LEVEL_FROM_BADGES - 3, COTTONEE
 	wildmon LEVEL_FROM_BADGES - 3, EMOLGA
 	wildmon LEVEL_FROM_BADGES - 14, PICHU
 	; day
@@ -2005,7 +2005,7 @@
 	wildmon LEVEL_FROM_BADGES - 2, DEDENNE
 	wildmon LEVEL_FROM_BADGES - 2, EMOLGA
 	wildmon LEVEL_FROM_BADGES - 3, CUTIEFLY
-	wildmon LEVEL_FROM_BADGES - 14, PICHU
+	wildmon LEVEL_FROM_BADGES - 3, COTTONEE
 	; nite
 	wildmon LEVEL_FROM_BADGES - 1, HOOTHOOT
 	wildmon LEVEL_FROM_BADGES - 4, MEOWTH
