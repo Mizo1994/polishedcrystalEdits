@@ -5388,16 +5388,15 @@ _RaiseStat:
 
 BattleCommand_armorcannondrop:
 ; Armor Cannon users lower their own Defense and Sp. Def by 1 stage after the hit.
-	call GetMoveUserSpeciesForm
-	ld hl, ArmorCannonUsers
-	farcall CheckSpeciesInList
-	ret nc
-	ld a, STAT_LOWER
-	ld b, DEFENSE
-	call ChangeStat
-	ld a, STAT_LOWER
-	ld b, SP_DEFENSE
-	jmp ChangeStat
+	farjp ArmorCannonDrop
+
+BattleCommand_crabhammergate:
+; Only Shadow Bone and Triple Arrows users keep Crabhammer's Defense-lowering
+; chance. For everyone else, skip it (and its effect chance roll).
+	farcall CheckCrabhammerDefenseDrop
+	ret c
+	lb bc, posthiteffects_command, 1
+	jmp BattleCommandJump
 
 BattleCommand_lowerstat:
 	ld b, -1

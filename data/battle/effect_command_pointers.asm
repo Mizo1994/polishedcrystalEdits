@@ -140,6 +140,7 @@ BattleCommandPointers:
 	command wish
 	command taunt
 	command armorcannondrop
+	command crabhammergate
 	command roost
 	command skillswap
 	command trick

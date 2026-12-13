@@ -728,7 +728,7 @@ RecoverDescription:
 
 CrabhammerDescription:
 	text "Pincer smash, high"
-	next "crit. May cut Def."
+	next "crit. May flinch."
 	done
 
 ShadowBoneDescription:
@@ -737,8 +737,8 @@ ShadowBoneDescription:
 	done
 
 AquaCutterDescription:
-	text "Water slash, high"
-	next "crit. May cut Def."
+	text "Water slash with a"
+	next "high crit ratio."
 	done
 
 TripleArrowsDescription:

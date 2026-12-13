@@ -406,7 +406,7 @@ CheckHighCritMove::
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp FLAME_CHARGE_ESPER_WING
-	jr z, CheckUserIsEsperWingUser
+	jmp z, CheckUserIsEsperWingUser
 	push af
 	ld hl, CriticalHitMoves
 	call IsInByteArray
@@ -421,13 +421,57 @@ CheckHighCritMove::
 	ret
 
 CheckUserUsesTripleArrows:
-; Carry if the current move is Crabhammer's slot used by a Triple Arrows user.
+; Carry if the current move is Crabhammer's slot used for a move with the 30%
+; flinch chance: Triple Arrows and plain Crabhammer, but not Shadow Bone or
+; Aqua Cutter.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
-	jmp z, CheckUserIsTripleArrowsUser
+	jr nz, .no
+	call GetMoveUserSpeciesForm
+	ld hl, TripleArrowsUsers
+	push bc
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ret c
+	ld hl, ShadowBoneUsers
+	push bc
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	jr c, .no
+	ld hl, AquaCutterUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr c, .no
+	scf
+	ret
+.no
 	and a
 	ret
+
+ArmorCannonDrop::
+; Armor Cannon users lower their own Defense and Sp. Def by 1 stage.
+	call GetMoveUserSpeciesForm
+	ld hl, ArmorCannonUsers
+	call GetSpeciesAndFormIndexFromHL
+	ret nc
+	ld a, STAT_LOWER
+	ld b, DEFENSE
+	farcall FarChangeStat
+	ld a, STAT_LOWER
+	ld b, SP_DEFENSE
+	farjp FarChangeStat
+
+CheckCrabhammerDefenseDrop::
+; Carry if the user of Crabhammer's slot is a Shadow Bone or Triple Arrows
+; user, the only variants that keep the Defense-lowering chance.
+	call GetMoveUserSpeciesForm
+	ld hl, TripleArrowsUsers
+	push bc
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ret c
+	ld hl, ShadowBoneUsers
+	jmp GetSpeciesAndFormIndexFromHL
 
 CheckTripleArrowsFlinch::
 ; Carry if Triple Arrows should roll its flinch chance: the user went first
