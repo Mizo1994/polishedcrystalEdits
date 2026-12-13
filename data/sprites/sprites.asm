@@ -226,11 +226,11 @@ SpriteHeaders:
 	overworld_sprite CampfireSpriteGFX, STANDING_SPRITE, PAL_OW_CAMPFIRE
 	overworld_sprite CableCarSpriteGFX, STANDING_SPRITE, PAL_OW_CABLE_CAR
 	overworld_sprite LilypadSpriteGFX, STANDING_SPRITE, PAL_OW_COPY_BG_GRASS
-	overworld_sprite NomadMSpriteGFX, WALKING_SPRITE, PAL_OW_BROWN
+	overworld_sprite NomadMSpriteGFX, WALKING_SPRITE, PAL_OW_GREEN
 	overworld_sprite NomadFSpriteGFX, WALKING_SPRITE, PAL_OW_GREEN
 	overworld_sprite CyclistMSpriteGFX, WALKING_SPRITE, PAL_OW_BLUE
 	overworld_sprite CyclistFSpriteGFX, WALKING_SPRITE, PAL_OW_RED
-	overworld_sprite SocialiteSpriteGFX, WALKING_SPRITE, PAL_OW_PURPLE
+	overworld_sprite SocialiteSpriteGFX, WALKING_SPRITE, PAL_OW_BLUE
 	overworld_sprite LinebackerSpriteGFX, WALKING_SPRITE, PAL_OW_BROWN
-	overworld_sprite MusicianSpriteGFX, WALKING_SPRITE, PAL_OW_BLUE
+	overworld_sprite MusicianSpriteGFX, WALKING_SPRITE, PAL_OW_BROWN
 	assert_table_length NUM_OVERWORLD_SPRITES
