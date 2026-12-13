@@ -418,6 +418,13 @@ AnimationExtraPointers:
 	dw BlazikenAnimationExtra
 	dw MudbrayAnimationExtra
 	dw MudsdaleAnimationExtra
+	dw AronAnimationExtra
+	dw LaironAnimationExtra
+	dw AggronAnimationExtra
+	dw NumelAnimationExtra
+	dw CameruptAnimationExtra
+	dw CottoneeAnimationExtra
+	dw WhimsicottAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

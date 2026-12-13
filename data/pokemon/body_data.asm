@@ -425,6 +425,13 @@ PokemonBodyData:
 	body_data  19,  520, BIPEDAL,     RED,  ; BLAZIKEN
 	body_data  10, 1100, QUADRUPED,   BROWN ; MUDBRAY
 	body_data  25, 9200, QUADRUPED,   BROWN ; MUDSDALE
+	body_data   4,  600, QUADRUPED,   GRAY   ; ARON
+	body_data   9, 1200, QUADRUPED,   GRAY   ; LAIRON
+	body_data  21, 3600, BIPEDAL_TAIL, GRAY   ; AGGRON
+	body_data   7,  240, QUADRUPED,   YELLOW ; NUMEL
+	body_data  19, 2200, QUADRUPED,   RED    ; CAMERUPT
+	body_data   3,    6, HEAD,        GREEN  ; COTTONEE
+	body_data   7,   66, BIPEDAL,     GREEN  ; WHIMSICOTT
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

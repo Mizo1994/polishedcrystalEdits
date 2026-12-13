@@ -436,6 +436,13 @@ INCLUDE "gfx/pokemon/combusken/front.dimensions"
 INCLUDE "gfx/pokemon/blaziken/front.dimensions"
 INCLUDE "gfx/pokemon/mudbray/front.dimensions"
 INCLUDE "gfx/pokemon/mudsdale/front.dimensions"
+INCLUDE "gfx/pokemon/aron/front.dimensions"
+INCLUDE "gfx/pokemon/lairon/front.dimensions"
+INCLUDE "gfx/pokemon/aggron/front.dimensions"
+INCLUDE "gfx/pokemon/numel/front.dimensions"
+INCLUDE "gfx/pokemon/camerupt/front.dimensions"
+INCLUDE "gfx/pokemon/cottonee/front.dimensions"
+INCLUDE "gfx/pokemon/whimsicott/front.dimensions"
 	assert_list_length NUM_SPECIES
 
 INCLUDE "gfx/pokemon/unown_b/front.dimensions"

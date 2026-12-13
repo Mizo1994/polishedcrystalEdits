@@ -26,6 +26,13 @@ INCLUDE "audio/custom-cries/glaceon.asm"
 INCLUDE "audio/custom-cries/porygon_z.asm"
 INCLUDE "audio/custom-cries/sylveon.asm"
 INCLUDE "audio/custom-cries/hydreigon.asm"
+INCLUDE "audio/custom-cries/aron.asm"
+INCLUDE "audio/custom-cries/lairon.asm"
+INCLUDE "audio/custom-cries/aggron.asm"
+INCLUDE "audio/custom-cries/numel.asm"
+INCLUDE "audio/custom-cries/camerupt.asm"
+INCLUDE "audio/custom-cries/cottonee.asm"
+INCLUDE "audio/custom-cries/whimsicott.asm"
 
 
 SECTION "Siren Cries 1", ROMX

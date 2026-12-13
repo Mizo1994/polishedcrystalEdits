@@ -1622,5 +1622,33 @@ MudbrayEggSpeciesMoves:
 	db ROCK_THROW
 	db $ff
 
+AronEggSpeciesMoves:
+	dp ARON, PLAIN_FORM
+	db CURSE
+	db STOMP
+	db OUTRAGE
+	db REVERSAL
+	db FOCUS_ENERGY
+	db $ff
+
+NumelEggSpeciesMoves:
+	dp NUMEL, PLAIN_FORM
+	db ANCIENTPOWER
+	db DEFENSE_CURL_WITHDRAW_HARDEN
+	db ROLLOUT
+	db IRON_HEAD
+	db STOMP
+	db SCARY_FACE_STRING_SHOT
+	db $ff
+
+CottoneeEggSpeciesMoves:
+	dp COTTONEE, PLAIN_FORM
+	db ENCORE
+	db SING_HYPNOSIS_SPORE
+	db TRICK
+	db BATON_PASS
+	db WISH
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

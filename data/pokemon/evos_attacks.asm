@@ -9126,6 +9126,141 @@ endc
 	learnset 46, DOUBLE_EDGE
 	learnset 52, CLOSE_COMBAT
 
+	evos_attacks Aron
+	evo_data EVOLVE_LEVEL, 32, LAIRON
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
+	learnset 4, MUD_SLAP
+	learnset 7, HEADBUTT
+	learnset 10, METAL_CLAW
+	learnset 13, ROCK_THROW
+	learnset 16, PROTECT
+	learnset 19, ROAR
+	learnset 22, IRON_HEAD
+	learnset 25, ROCK_SLIDE
+	learnset 28, BODY_SLAM
+	learnset 31, SCREECH
+	learnset 34, IRON_TAIL
+	learnset 37, BARRIER_IRON_DEFENSE_ACID_ARMOR
+	learnset 40, DOUBLE_EDGE
+	learnset 43, AGILITY_ROCK_POLISH
+	learnset 46, GYRO_BALL
+	learnset 49, HEAD_SMASH
+
+	evos_attacks Lairon
+	evo_data EVOLVE_LEVEL, 42, AGGRON
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
+	learnset 4, MUD_SLAP
+	learnset 7, HEADBUTT
+	learnset 10, METAL_CLAW
+	learnset 13, ROCK_THROW
+	learnset 16, PROTECT
+	learnset 19, ROAR
+	learnset 22, IRON_HEAD
+	learnset 25, ROCK_SLIDE
+	learnset 28, BODY_SLAM
+	learnset 35, SCREECH
+	learnset 40, IRON_TAIL
+	learnset 45, BARRIER_IRON_DEFENSE_ACID_ARMOR
+	learnset 50, DOUBLE_EDGE
+	learnset 55, AGILITY_ROCK_POLISH
+	learnset 60, GYRO_BALL
+	learnset 65, HEAD_SMASH
+
+	evos_attacks Aggron
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
+	learnset 4, MUD_SLAP
+	learnset 7, HEADBUTT
+	learnset 10, METAL_CLAW
+	learnset 13, ROCK_THROW
+	learnset 16, PROTECT
+	learnset 19, ROAR
+	learnset 22, IRON_HEAD
+	learnset 25, ROCK_SLIDE
+	learnset 28, BODY_SLAM
+	learnset 35, SCREECH
+	learnset 40, IRON_TAIL
+	learnset 48, BARRIER_IRON_DEFENSE_ACID_ARMOR
+	learnset 55, DOUBLE_EDGE
+	learnset 62, AGILITY_ROCK_POLISH
+	learnset 69, GYRO_BALL
+	learnset 76, HEAD_SMASH
+
+	evos_attacks Numel
+	evo_data EVOLVE_LEVEL, 33, CAMERUPT
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, GROWL
+	learnset 5, EMBER
+	learnset 8, FOCUS_ENERGY
+	learnset 12, MAGNITUDE
+	learnset 15, FIRE_SPIN
+	learnset 19, AMNESIA
+	learnset 22, BULLDOZE
+	learnset 26, EARTH_POWER
+	learnset 29, CURSE
+	learnset 31, BODY_SLAM
+	learnset 36, FLAMETHROWER
+	learnset 40, EARTHQUAKE
+	learnset 43, FIRE_BLAST
+	learnset 47, DOUBLE_EDGE
+
+	evos_attacks Camerupt
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, GROWL
+	learnset 5, EMBER
+	learnset 8, FOCUS_ENERGY
+	learnset 12, MAGNITUDE
+	learnset 15, FIRE_SPIN
+	learnset 19, AMNESIA
+	learnset 22, BULLDOZE
+	learnset 26, EARTH_POWER
+	learnset 29, CURSE
+	learnset 31, BODY_SLAM
+	learnset 39, FLAMETHROWER
+	learnset 46, EARTHQUAKE
+	learnset 52, FIRE_BLAST
+	learnset 59, DOUBLE_EDGE
+	learnset 64, OVERHEAT_LEAF_DRACO
+
+	evos_attacks Cottonee
+	evo_data EVOLVE_ITEM, SUN_STONE, WHIMSICOTT
+	learnset 1, ABSORB
+	learnset 1, DISARM_VOICE
+	learnset 3, GROWTH_WORK_UP
+	learnset 6, LEECH_SEED
+	learnset 9, STUN_SPORE
+	learnset 12, MEGA_DRAIN
+	learnset 15, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 18, RAZOR_LEAF
+	learnset 21, POISONPOWDER
+	learnset 24, GIGA_DRAIN
+	learnset 27, CHARM
+	learnset 30, DRAINING_KISS
+	learnset 33, ENERGY_BALL
+	learnset 36, BARRIER_IRON_DEFENSE_ACID_ARMOR
+	learnset 39, SUNNY_DAY
+	learnset 42, MOONBLAST
+	learnset 45, SOLAR_BEAM
+
+	evos_attacks Whimsicott
+	learnset 1, ABSORB
+	learnset 1, DISARM_VOICE
+	learnset 1, GROWTH_WORK_UP
+	learnset 1, LEECH_SEED
+	learnset 1, STUN_SPORE
+	learnset 1, MEGA_DRAIN
+	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 1, CHARM
+	learnset 1, GUST
+	learnset 10, RAZOR_LEAF
+	learnset 19, POISONPOWDER
+	learnset 28, DRAINING_KISS
+	learnset 37, ENERGY_BALL
+	learnset 46, HURRICANE
+	learnset 50, MOONBLAST
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

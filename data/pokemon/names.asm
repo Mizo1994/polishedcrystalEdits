@@ -419,4 +419,11 @@ PokemonNames::
 	rawchar "Blaziken@@"
 	rawchar "Mudbray@@@"
 	rawchar "Mudsdale@@"
+	rawchar "Aron@@@@@@"
+	rawchar "Lairon@@@@"
+	rawchar "Aggron@@@@"
+	rawchar "Numel@@@@@"
+	rawchar "Camerupt@@"
+	rawchar "Cottonee@@"
+	rawchar "Whimsicott"
 	assert_table_length NUM_SPECIES + 1

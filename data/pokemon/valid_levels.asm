@@ -423,4 +423,11 @@ endc
 	db 36, 100 ; Blaziken
 	db 5, 29 ; Mudbray
 	db 30, 100 ; Mudsdale
+	db 5, 31 ; Aron
+	db 32, 41 ; Lairon
+	db 42, 100 ; Aggron
+	db 5, 32 ; Numel
+	db 33, 100 ; Camerupt
+	db 5, 29 ; Cottonee
+	db 30, 100 ; Whimsicott
 	assert_table_length NUM_SPECIES

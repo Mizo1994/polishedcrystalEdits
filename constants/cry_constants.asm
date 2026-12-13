@@ -113,5 +113,12 @@
 	const CRY_CLODSIRE
 	const CRY_ANNIHILAPE
 	const CRY_HYDREIGON
+	const CRY_ARON
+	const CRY_LAIRON
+	const CRY_AGGRON
+	const CRY_NUMEL
+	const CRY_CAMERUPT
+	const CRY_COTTONEE
+	const CRY_WHIMSICOTT
 
 DEF NUM_CRIES EQU const_value

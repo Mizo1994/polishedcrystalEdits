@@ -425,4 +425,11 @@ PokemonCries::
 	mon_cry CRY_PIDGEOTTO,    -$060,   $170 ; Blaziken
 	mon_cry CRY_DONPHAN,       $0c0,   $0e0 ; Mudbray
 	mon_cry CRY_WYRDEER,      -$080,   $140 ; Mudsdale
+	mon_cry CRY_ARON,         $03c,   $070 ; Aron
+	mon_cry CRY_LAIRON,       $01e,   $070 ; Lairon
+	mon_cry CRY_AGGRON,       $000,   $100 ; Aggron
+	mon_cry CRY_NUMEL,        $000,   $080 ; Numel
+	mon_cry CRY_CAMERUPT,     $000,   $180 ; Camerupt
+	mon_cry CRY_COTTONEE,     $0a2,   $0e4 ; Cottonee
+	mon_cry CRY_WHIMSICOTT,   $020,   $0c4 ; Whimsicott
 	assert_table_length NUM_SPECIES

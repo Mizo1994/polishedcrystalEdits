@@ -117,7 +117,7 @@
 	; morn
 	wildmon 49, MAROWAK
 	wildmon 50, GRAVELER
-	wildmon 51, GRAVELER
+	wildmon 51, ARON
 	wildmon 51, ONIX
 	wildmon 51, GOLBAT
 	wildmon 54, MACHOKE
@@ -125,7 +125,7 @@
 	; day
 	wildmon 49, MAROWAK
 	wildmon 50, GRAVELER
-	wildmon 51, GRAVELER
+	wildmon 51, ARON
 	wildmon 51, ONIX
 	wildmon 51, GOLBAT
 	wildmon 54, MACHOKE
@@ -133,7 +133,7 @@
 	; nite
 	wildmon 49, MAROWAK
 	wildmon 50, GRAVELER
-	wildmon 51, GRAVELER
+	wildmon 51, ARON
 	wildmon 51, ONIX
 	wildmon 54, HAUNTER
 	wildmon 51, GOLBAT
@@ -148,7 +148,7 @@
 	wildmon 52, ONIX
 	wildmon 52, GOLBAT
 	wildmon 55, MACHOKE
-	wildmon 52, GRAVELER
+	wildmon 52, ARON
 	wildmon 52, STEELIX
 	; day
 	wildmon 50, MAROWAK
@@ -164,7 +164,7 @@
 	wildmon 52, ONIX
 	wildmon 52, HAUNTER
 	wildmon 55, GOLBAT
-	wildmon 52, GRAVELER
+	wildmon 52, ARON
 	wildmon 52, STEELIX
 	end_grass_wildmons
 

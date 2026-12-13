@@ -108,4 +108,11 @@ Cries:
 	dba Cry_Clodsire
 	dba Cry_Annihilape
 	dba Cry_Hydreigon
+	dba Cry_Aron
+	dba Cry_Lairon
+	dba Cry_Aggron
+	dba Cry_Numel
+	dba Cry_Camerupt
+	dba Cry_Cottonee
+	dba Cry_Whimsicott
 	assert_table_length NUM_CRIES

@@ -422,6 +422,13 @@ PokemonPicPointers::
 	pics Blaziken
 	pics Mudbray
 	pics Mudsdale
+	pics Aron
+	pics Lairon
+	pics Aggron
+	pics Numel
+	pics Camerupt
+	pics Cottonee
+	pics Whimsicott
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

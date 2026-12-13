@@ -460,6 +460,13 @@ INCLUDE "data/pokemon/base_stats/combusken.asm"
 INCLUDE "data/pokemon/base_stats/blaziken.asm"
 INCLUDE "data/pokemon/base_stats/mudbray.asm"
 INCLUDE "data/pokemon/base_stats/mudsdale.asm"
+INCLUDE "data/pokemon/base_stats/aron.asm"
+INCLUDE "data/pokemon/base_stats/lairon.asm"
+INCLUDE "data/pokemon/base_stats/aggron.asm"
+INCLUDE "data/pokemon/base_stats/numel.asm"
+INCLUDE "data/pokemon/base_stats/camerupt.asm"
+INCLUDE "data/pokemon/base_stats/cottonee.asm"
+INCLUDE "data/pokemon/base_stats/whimsicott.asm"
 	assert_table_length NUM_SPECIES
 
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red

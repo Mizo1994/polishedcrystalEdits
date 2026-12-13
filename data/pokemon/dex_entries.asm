@@ -4675,3 +4675,73 @@ MudsdalePokedexEntry::
 	page "kick can wreck a"
 	next "large truck with"
 	next "ease.@"
+
+SECTION "AronPokedexEntry", ROMX
+AronPokedexEntry::
+	db "Iron Armor@"
+	text "It lives deep in"
+	next "mountains and eats"
+	next "iron ore. It may"
+	page "chew up rails and"
+	next "bridges, to the"
+	next "dismay of people.@"
+
+SECTION "LaironPokedexEntry", ROMX
+LaironPokedexEntry::
+	db "Iron Armor@"
+	text "It sharpens its"
+	next "steel body by"
+	next "clashing with foes"
+	page "and bathes in"
+	next "spring water to"
+	next "polish its armor.@"
+
+SECTION "AggronPokedexEntry", ROMX
+AggronPokedexEntry::
+	db "Iron Armor@"
+	text "It claims a whole"
+	next "mountain as its"
+	next "territory and will"
+	page "plant trees and"
+	next "fix landslides to"
+	next "keep it healthy.@"
+
+SECTION "NumelPokedexEntry", ROMX
+NumelPokedexEntry::
+	db "Numb@"
+	text "Its hump holds"
+	next "magma that never"
+	next "cools. It is slow"
+	page "to notice pain, so"
+	next "it hauls heavy"
+	next "loads with ease.@"
+
+SECTION "CameruptPokedexEntry", ROMX
+CameruptPokedexEntry::
+	db "Eruption@"
+	text "The volcanoes on"
+	next "its back erupt"
+	next "when it is angry."
+	page "It soaks in mud to"
+	next "cool off before"
+	next "its magma boils.@"
+
+SECTION "CottoneePokedexEntry", ROMX
+CottoneePokedexEntry::
+	db "Cotton Puff@"
+	text "It drifts on the"
+	next "breeze in groups."
+	next "Its soft cotton"
+	page "cushions every"
+	next "bump, so it never"
+	next "gets hurt.@"
+
+SECTION "WhimsicottPokedexEntry", ROMX
+WhimsicottPokedexEntry::
+	db "Windveiled@"
+	text "It slips through"
+	next "gaps like the wind"
+	next "and plays pranks,"
+	page "leaving behind"
+	next "puffs of white"
+	next "cotton as a sign.@"

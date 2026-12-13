@@ -104,4 +104,6 @@ SweetKissUsers:
 	dp VICTREEBEL
 	dp WEEPINBELL
 	dp WIGGLYTUFF
+	dp COTTONEE
+	dp WHIMSICOTT
 	dw 0

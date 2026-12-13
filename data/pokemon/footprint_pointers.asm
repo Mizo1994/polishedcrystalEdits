@@ -419,6 +419,13 @@ FootprintPointers::
 	fardw BlazikenFootprint
 	fardw MudbrayFootprint
 	fardw MudsdaleFootprint
+	fardw AronFootprint
+	fardw LaironFootprint
+	fardw AggronFootprint
+	fardw NumelFootprint
+	fardw CameruptFootprint
+	fardw CottoneeFootprint
+	fardw WhimsicottFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

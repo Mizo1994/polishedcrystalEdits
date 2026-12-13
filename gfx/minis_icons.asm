@@ -2027,6 +2027,41 @@ MudsdaleMini::     INCBIN "gfx/minis/mudsdale.2bpp.lzp"
 MudsdaleMiniMask:: INCBIN "gfx/minis/mudsdale_mask.1bpp.lzp"
 MudsdaleIcon::     INCBIN "gfx/icons/mudsdale.2bpp.lzp"
 
+SECTION "Aron Mini Icon", ROMX
+AronMini::     INCBIN "gfx/minis/aron.2bpp.lzp"
+AronMiniMask:: INCBIN "gfx/minis/aron_mask.1bpp.lzp"
+AronIcon::     INCBIN "gfx/icons/aron.2bpp.lzp"
+
+SECTION "Lairon Mini Icon", ROMX
+LaironMini::     INCBIN "gfx/minis/lairon.2bpp.lzp"
+LaironMiniMask:: INCBIN "gfx/minis/lairon_mask.1bpp.lzp"
+LaironIcon::     INCBIN "gfx/icons/lairon.2bpp.lzp"
+
+SECTION "Aggron Mini Icon", ROMX
+AggronMini::     INCBIN "gfx/minis/aggron.2bpp.lzp"
+AggronMiniMask:: INCBIN "gfx/minis/aggron_mask.1bpp.lzp"
+AggronIcon::     INCBIN "gfx/icons/aggron.2bpp.lzp"
+
+SECTION "Numel Mini Icon", ROMX
+NumelMini::     INCBIN "gfx/minis/numel.2bpp.lzp"
+NumelMiniMask:: INCBIN "gfx/minis/numel_mask.1bpp.lzp"
+NumelIcon::     INCBIN "gfx/icons/numel.2bpp.lzp"
+
+SECTION "Camerupt Mini Icon", ROMX
+CameruptMini::     INCBIN "gfx/minis/camerupt.2bpp.lzp"
+CameruptMiniMask:: INCBIN "gfx/minis/camerupt_mask.1bpp.lzp"
+CameruptIcon::     INCBIN "gfx/icons/camerupt.2bpp.lzp"
+
+SECTION "Cottonee Mini Icon", ROMX
+CottoneeMini::     INCBIN "gfx/minis/cottonee.2bpp.lzp"
+CottoneeMiniMask:: INCBIN "gfx/minis/cottonee_mask.1bpp.lzp"
+CottoneeIcon::     INCBIN "gfx/icons/cottonee.2bpp.lzp"
+
+SECTION "Whimsicott Mini Icon", ROMX
+WhimsicottMini::     INCBIN "gfx/minis/whimsicott.2bpp.lzp"
+WhimsicottMiniMask:: INCBIN "gfx/minis/whimsicott_mask.1bpp.lzp"
+WhimsicottIcon::     INCBIN "gfx/icons/whimsicott.2bpp.lzp"
+
 SECTION "Goomy Mini Icon", ROMX
 GoomyMini::     INCBIN "gfx/minis/goomy.2bpp.lzp"
 GoomyMiniMask:: INCBIN "gfx/minis/goomy_mask.1bpp.lzp"

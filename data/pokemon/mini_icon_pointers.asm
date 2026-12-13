@@ -422,6 +422,13 @@ MiniIconPointers:
 	mini_icon Blaziken
 	mini_icon Mudbray
 	mini_icon Mudsdale
+	mini_icon Aron
+	mini_icon Lairon
+	mini_icon Aggron
+	mini_icon Numel
+	mini_icon Camerupt
+	mini_icon Cottonee
+	mini_icon Whimsicott
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB
