@@ -17,7 +17,4 @@ LeafBladeUsers:
 	dp VILEPLUME
 	dp BELLOSSOM
 	dp CELEBI
-	dp BULBASAUR
-	dp IVYSAUR
-	dp VENUSAUR
 	dw 0

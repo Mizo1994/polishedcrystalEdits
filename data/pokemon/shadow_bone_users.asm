@@ -6,5 +6,4 @@ ShadowBoneUsers:
 	dp DREEPY
 	dp DRAKLOAK
 	dp DRAGAPULT
-	dp TYPHLOSION, HISUIAN_FORM
 	dw 0
