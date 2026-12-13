@@ -187,6 +187,20 @@ CheckUserIsPhantomForceUser::
 	pop hl
 	ret
 
+CheckUserIsShadowBoneUser::
+; Carry if the Pokemon using the current move is a Shadow Bone user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, ShadowBoneUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 AdjustBattleMoveType:
 ; Some moves have a different type and accuracy depending on the Pokemon using
 ; them (see MoveStatVariants). Update the move struct being built.
