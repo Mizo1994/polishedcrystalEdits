@@ -1935,7 +1935,7 @@ IsPunchingMove:
 ; Fury Strikes counts as one (Comet Punch) for CometPunchUsers.
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
-	cp FURY_STRIKES
+	cp FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	jr z, .fury_strikes
 	ld hl, PunchingMoves
 	call IsInByteArray
@@ -1987,11 +1987,11 @@ StrongJawAbility:
 	jr c, .boost
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
-	cp THUNDERPUNCH
+	cp THUNDERPUNCH_THUNDER_FANG
 	jr z, .elem_fang
-	cp FIRE_PUNCH
+	cp FIRE_PUNCH_FIRE_FANG
 	jr z, .elem_fang
-	cp ICE_PUNCH
+	cp ICE_PUNCH_ICE_FANG
 	ret nz
 .elem_fang
 	push bc

@@ -154,21 +154,21 @@ MoveTutor:
 	jumpopenedtext GoldenrodCityMoveTutorBButText
 
 .FirePunch:
-	setval FIRE_PUNCH
+	setval FIRE_PUNCH_FIRE_FANG
 	writetext ClearText
 	special Special_MoveTutor
 	ifequalfwd $0, .TeachMove
 	jumpopenedtext GoldenrodCityMoveTutorBButText
 
 .ThunderPunch:
-	setval THUNDERPUNCH
+	setval THUNDERPUNCH_THUNDER_FANG
 	writetext ClearText
 	special Special_MoveTutor
 	ifequalfwd $0, .TeachMove
 	jumpopenedtext GoldenrodCityMoveTutorBButText
 
 .IcePunch:
-	setval ICE_PUNCH
+	setval ICE_PUNCH_ICE_FANG
 	writetext ClearText
 	special Special_MoveTutor
 	ifequalfwd $0, .TeachMove

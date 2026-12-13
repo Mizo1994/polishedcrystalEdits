@@ -462,7 +462,7 @@ CantMove:
 	call GetBattleVarAddr
 	cp FLY
 	jr z, .fly_dig
-	cp DIG
+	cp DIG_PHANTOM_FORCE_DIVE
 	ret nz
 .fly_dig
 	jmp AppearUserRaiseSub
@@ -2163,7 +2163,7 @@ BattleCommand_checkhit:
 	ret z
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	cp DIG
+	cp DIG_PHANTOM_FORCE_DIVE
 	jr nz, .protected
 	farcall CheckUserIsPhantomForceUser
 	jr nc, .protected
@@ -2560,7 +2560,7 @@ BattleCommand_moveanimnosub:
 	call GetBattleVar
 	cp FLY
 	jr z, .fly_dig
-	cp DIG
+	cp DIG_PHANTOM_FORCE_DIVE
 	ret nz
 
 .fly_dig
@@ -2639,7 +2639,7 @@ BattleCommand_failuretext:
 
 	cp FLY
 	jr z, .fly_dig
-	cp DIG
+	cp DIG_PHANTOM_FORCE_DIVE
 	jr z, .fly_dig
 
 ; Move effect:
@@ -5875,7 +5875,7 @@ BattleCommand_charge:
 	ld b, a
 	cp FLY
 	jr z, .set_flying
-	cp DIG
+	cp DIG_PHANTOM_FORCE_DIVE
 	jr nz, .dont_set_digging
 	set SUBSTATUS_UNDERGROUND, [hl]
 	jr .dont_set_digging
@@ -5905,7 +5905,7 @@ BattleCommand_charge:
 	ret z
 
 	ld hl, .Dig
-	cp DIG
+	cp DIG_PHANTOM_FORCE_DIVE
 	ret nz
 	farcall CheckUserIsDiveUser
 	jr nc, .not_dive
@@ -6854,7 +6854,7 @@ CheckBattleAnimSubstitution:
 	ret nz
 
 	ld a, [wFXAnimIDLo]
-	cp GROWTH
+	cp GROWTH_WORK_UP
 	ld de, ANIM_WORK_UP
 	ld hl, WorkUpUsers
 	jp z, .check_species_list
@@ -6874,7 +6874,7 @@ CheckBattleAnimSubstitution:
 	ld de, ANIM_MILK_DRINK
 	ld hl, MilkDrinkUsers
 	jp z, .check_species_list
-	cp FURY_STRIKES
+	cp FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	jr nz, .not_fury_strikes
 	ld de, ANIM_COMET_PUNCH
 	ld hl, CometPunchUsers
@@ -6883,15 +6883,15 @@ CheckBattleAnimSubstitution:
 	ld hl, FuryAttackUsers
 	jp .check_species_list
 .not_fury_strikes
-	cp THUNDERPUNCH
+	cp THUNDERPUNCH_THUNDER_FANG
 	ld de, ANIM_THUNDERFANG
 	ld hl, ElemFangUsers
 	jp z, .check_species_list
-	cp FIRE_PUNCH
+	cp FIRE_PUNCH_FIRE_FANG
 	ld de, ANIM_FIRE_FANG
 	ld hl, ElemFangUsers
 	jp z, .check_species_list
-	cp ICE_PUNCH
+	cp ICE_PUNCH_ICE_FANG
 	ld de, ANIM_ICE_FANG
 	ld hl, ElemFangUsers
 	jp z, .check_species_list
@@ -6910,42 +6910,42 @@ CheckBattleAnimSubstitution:
 	ld hl, SweetKissUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
-	cp SING_HYPNOSIS
+	cp SING_HYPNOSIS_SPORE
 	ld de, ANIM_HYPNOSIS
 	ld hl, HypnosisUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
-	cp OCTAZOOKA
+	cp OCTAZOOKA_MIRROR_SHOT
 	ld de, ANIM_MIRROR_SHOT
 	ld hl, MirrorShotUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
-	cp SEISMIC_TOSS
+	cp SEISMIC_TOSS_NIGHT_SHADE
 	ld de, ANIM_NIGHT_SHADE
 	ld hl, NightShadeUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
-	cp FUTURE_SIGHT
+	cp FUTURE_SIGHT_METEOR_SHOWER
 	ld de, ANIM_METEOR_SHOWER
 	ld hl, MeteorShowerUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
-	cp DIG
+	cp DIG_PHANTOM_FORCE_DIVE
 	ld de, ANIM_PHANTOM_FORCE
 	ld hl, PhantomForceUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
-	cp DIG
+	cp DIG_PHANTOM_FORCE_DIVE
 	ld de, ANIM_DIVE
 	ld hl, DiveUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
-	cp LEECH_LIFE
+	cp LEECH_LIFE_HORN_LEECH
 	ld de, ANIM_HORN_LEECH
 	ld hl, HornLeechUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
-	cp AGILITY
+	cp AGILITY_ROCK_POLISH
 	ld de, ANIM_ROCK_POLISH
 	ld hl, RockPolishUsers
 	call z, .check_species_list
@@ -6955,7 +6955,7 @@ CheckBattleAnimSubstitution:
 	ld hl, FlashUsers
 	call z, .check_species_list
 	ld a, [wFXAnimIDLo]
-	cp SING_HYPNOSIS
+	cp SING_HYPNOSIS_SPORE
 	ld de, ANIM_SPORE
 	ld hl, SporeUsers
 	call z, .check_species_list
@@ -6987,7 +6987,7 @@ CheckBattleAnimSubstitution:
 	ld de, ANIM_SCRATCH
 	ld hl, ScratchUsers
 	jp z, .check_species_list
-	cp DEFENSE_CURL
+	cp DEFENSE_CURL_WITHDRAW_HARDEN
 	ret nz
 
 	; Defense Curl has 3 variations

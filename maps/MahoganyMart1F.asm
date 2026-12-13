@@ -116,7 +116,7 @@ MahoganyMart1FTutorAgilityScript:
 	writetext Text_MahoganyMart1FTutorQuestion
 	yesorno
 	iffalsefwd .TutorRefused
-	setval AGILITY
+	setval AGILITY_ROCK_POLISH
 	writetext ClearText
 	special Special_MoveTutor
 	ifequalfwd $0, .TeachMove

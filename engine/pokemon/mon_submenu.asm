@@ -147,7 +147,7 @@ GetMonSubmenuItems:
 	jr .add_item
 .not_flash
 	; Dig is not a field move for Phantom Force users
-	cp DIG
+	cp DIG_PHANTOM_FORCE_DIVE
 	jr nz, .add_item
 	push bc
 	push hl

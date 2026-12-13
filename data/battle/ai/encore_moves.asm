@@ -1,11 +1,11 @@
 ; AI_SMART encourages these moves with Encore.
 
 EncoreMoves:
-	db AGILITY
+	db AGILITY_ROCK_POLISH
 	db DISABLE
 	db DREAM_EATER
 	db FOCUS_ENERGY
-	db GROWTH
+	db GROWTH_WORK_UP
 	db HAZE
 	db HONE_CLAWS
 	db LEECH_SEED

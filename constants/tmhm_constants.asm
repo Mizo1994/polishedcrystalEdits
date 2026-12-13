@@ -45,7 +45,7 @@ ENDM
 	add_tm THUNDER      ; $18
 	add_tm EARTHQUAKE   ; $19
 	add_tm RETURN       ; $1a
-	add_tm DIG          ; $1b
+	add_tm DIG_PHANTOM_FORCE_DIVE          ; $1b
 	add_tm PSYCHIC      ; $1c
 	add_tm SHADOW_BALL  ; $1d
 	add_tm ROCK_SMASH   ; $1e
@@ -64,14 +64,14 @@ endc
 	add_tm AERIAL_ACE   ; $27
 	add_tm SUBSTITUTE   ; $28
 	add_tm FACADE       ; $29
-	add_tm FLAME_CHARGE ; $2a
+	add_tm FLAME_CHARGE_ESPER_WING ; $2a
 	add_tm REST         ; $2b
 	add_tm ATTRACT      ; $2c
 	add_tm THIEF        ; $2d
-	add_tm STEEL_WING   ; $2e
+	add_tm STEEL_WING_PSYSHIELD_BASH   ; $2e
 	add_tm ROCK_SLIDE   ; $2f
 	add_tm DAZZLINGLEAM ; $30
-	add_tm LEECH_LIFE   ; $31
+	add_tm LEECH_LIFE_HORN_LEECH   ; $31
 	add_tm ROOST        ; $32
 	add_tm FOCUS_BLAST  ; $33
 	add_tm ENERGY_BALL  ; $34
@@ -80,7 +80,7 @@ endc
 	add_tm X_SCISSOR    ; $37
 	add_tm WILD_CHARGE  ; $38
 	add_tm DARK_PULSE   ; $39
-	add_tm DRAGON_PULSE ; $3a
+	add_tm DRAGON_PULSE_POLLEN_PUFF ; $3a
 	add_tm DRAIN_PUNCH  ; $3b
 	add_tm WILL_O_WISP  ; $3c
 	add_tm ACROBATICS   ; $3d
@@ -122,33 +122,33 @@ MACRO add_mt
 	add_tmnum \1
 ENDM
 
-	add_mt AGILITY      ; $51
+	add_mt AGILITY_ROCK_POLISH      ; $51
 	add_mt AQUA_TAIL    ; $52
 	add_mt BATON_PASS   ; $53
 	add_mt BODY_SLAM    ; $54
 	add_mt CHARM        ; $55
 	add_mt COUNTER      ; $56
-	add_mt DEFENSE_CURL ; $57
+	add_mt DEFENSE_CURL_WITHDRAW_HARDEN ; $57
 	add_mt DOUBLE_EDGE  ; $58
 	add_mt DREAM_EATER  ; $59
 	add_mt EARTH_POWER  ; $5a
 	add_mt ENDURE       ; $5b
-	add_mt FIRE_PUNCH   ; $5c
+	add_mt FIRE_PUNCH_FIRE_FANG   ; $5c
 	add_mt HEADBUTT     ; $5d
 	add_mt HYPER_VOICE  ; $5e
-	add_mt ICE_PUNCH    ; $5f
+	add_mt ICE_PUNCH_ICE_FANG    ; $5f
 	add_mt ICY_WIND     ; $60
 	add_mt IRON_HEAD    ; $61
 	add_mt KNOCK_OFF    ; $62
 	add_mt PAY_DAY      ; $63
 	add_mt ROLLOUT      ; $64
 	add_mt SEED_BOMB    ; $65
-	add_mt SEISMIC_TOSS ; $66
+	add_mt SEISMIC_TOSS_NIGHT_SHADE ; $66
 	add_mt SKILL_SWAP   ; $67
 	add_mt SLEEP_TALK   ; $68
 	add_mt SUCKER_PUNCH ; $69
 	add_mt SWAGGER      ; $6a
-	add_mt THUNDERPUNCH ; $6b
+	add_mt THUNDERPUNCH_THUNDER_FANG ; $6b
 	add_mt TRICK        ; $6c
 	add_mt TRICK_ROOM   ; $6d
 	add_mt ZAP_CANNON   ; $6e

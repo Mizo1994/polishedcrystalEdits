@@ -178,7 +178,7 @@ AdjustBattleMoveType:
 
 MoveStatVariants:
 ; move, Pokemon that use the variant, type, accuracy (0 = same as the move)
-	db SING_HYPNOSIS
+	db SING_HYPNOSIS_SPORE
 	dw HypnosisUsers
 	db PSYCHIC, 0
 	db BARRIER_IRON_DEFENSE_ACID_ARMOR
@@ -193,7 +193,7 @@ MoveStatVariants:
 	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	dw SweetKissUsers
 	db FAIRY, 0
-	db GROWTH
+	db GROWTH_WORK_UP
 	dw WorkUpUsers
 	db NORMAL, 0
 	db CEASELESS_EDGE_STONE_AXE
@@ -214,28 +214,28 @@ MoveStatVariants:
 	db THUNDER_WAVE_GLARE
 	dw GlareUsers
 	db NORMAL, 0
-	db SING_HYPNOSIS
+	db SING_HYPNOSIS_SPORE
 	dw SporeUsers
 	db GRASS, 100
-	db SEISMIC_TOSS
+	db SEISMIC_TOSS_NIGHT_SHADE
 	dw NightShadeUsers
 	db GHOST, 0
-	db AGILITY
+	db AGILITY_ROCK_POLISH
 	dw RockPolishUsers
 	db ROCK, 0
-	db FUTURE_SIGHT
+	db FUTURE_SIGHT_METEOR_SHOWER
 	dw MeteorShowerUsers
 	db ROCK, 0
-	db DIG
+	db DIG_PHANTOM_FORCE_DIVE
 	dw PhantomForceUsers
 	db GHOST, 0
-	db DIG
+	db DIG_PHANTOM_FORCE_DIVE
 	dw DiveUsers
 	db WATER, 0
-	db LEECH_LIFE
+	db LEECH_LIFE_HORN_LEECH
 	dw HornLeechUsers
 	db GRASS, 0
-	db OCTAZOOKA
+	db OCTAZOOKA_MIRROR_SHOT
 	dw MirrorShotUsers
 	db STEEL, 0
 	db 0
@@ -311,7 +311,7 @@ CheckUserMoveIsSound::
 	push bc
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	cp SING_HYPNOSIS
+	cp SING_HYPNOSIS_SPORE
 	jr z, .sing
 	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	jr nz, .check_list
@@ -335,7 +335,7 @@ CheckUserMoveIsSound::
 	ld hl, SporeUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr c, .not_sound
-	ld a, SING_HYPNOSIS
+	ld a, SING_HYPNOSIS_SPORE
 .check_list
 	ld hl, SoundMoves
 	call IsInByteArray
@@ -367,7 +367,7 @@ CheckUserMoveIsMirrorShot::
 	push bc
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	cp OCTAZOOKA
+	cp OCTAZOOKA_MIRROR_SHOT
 	jr nz, .no
 	call CheckUserMoveIsSound.GetUserSpecies
 	ld hl, MirrorShotUsers
@@ -389,7 +389,7 @@ CheckUserMoveIsPowder::
 	push bc
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	cp SING_HYPNOSIS
+	cp SING_HYPNOSIS_SPORE
 	jr nz, .check_list
 	call CheckUserMoveIsSound.GetUserSpecies
 	ld hl, SporeUsers
@@ -410,7 +410,7 @@ GetPlayerMoveDisplayCategory::
 ; shown as a special move for Night Shade users (damage is unaffected, since
 ; both are level-based). Expects the player's turn. Preserves bc and hl.
 	ld a, [wPlayerMoveStruct + MOVE_ANIM]
-	cp SEISMIC_TOSS
+	cp SEISMIC_TOSS_NIGHT_SHADE
 	ld a, [wPlayerMoveStruct + MOVE_CATEGORY]
 	ret nz
 	push bc
@@ -433,7 +433,7 @@ GetTempMonMoveCategory::
 	push de
 	ld b, a
 	ld a, [wCurMove]
-	cp SEISMIC_TOSS
+	cp SEISMIC_TOSS_NIGHT_SHADE
 	jr nz, .keep
 	call GetTempMonMoveVariant
 	jr nc, .keep
@@ -608,7 +608,7 @@ MoveNameVariants:
 ; move, Pokemon that use the variant, displayed name. First match wins.
 	db METRO_TRANSFORM
 	dw TransformUsers, .Transform
-	db SING_HYPNOSIS
+	db SING_HYPNOSIS_SPORE
 	dw HypnosisUsers, .Hypnosis
 	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	dw ConfuseRayUsers, .ConfuseRay
@@ -620,15 +620,15 @@ MoveNameVariants:
 	dw AcidArmorUsers, .AcidArmor
 	db TACKLE_SCRATCH
 	dw ScratchUsers, .Scratch
-	db FURY_STRIKES
+	db FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	dw CometPunchUsers, .CometPunch
-	db FURY_STRIKES
+	db FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	dw FuryAttackUsers, .FuryAttack
-	db DEFENSE_CURL
+	db DEFENSE_CURL_WITHDRAW_HARDEN
 	dw WithdrawUsers, .Withdraw
-	db DEFENSE_CURL
+	db DEFENSE_CURL_WITHDRAW_HARDEN
 	dw HardenUsers, .Harden
-	db GROWTH
+	db GROWTH_WORK_UP
 	dw WorkUpUsers, .WorkUp
 	db CEASELESS_EDGE_STONE_AXE
 	dw StoneAxeUsers, .StoneAxe
@@ -642,29 +642,29 @@ MoveNameVariants:
 	dw LeafStormUsers, .LeafStorm
 	db THUNDER_WAVE_GLARE
 	dw GlareUsers, .Glare
-	db SING_HYPNOSIS
+	db SING_HYPNOSIS_SPORE
 	dw SporeUsers, .Spore
 	db SMOKESCREEN_FLASH
 	dw FlashUsers, .Flash
-	db SEISMIC_TOSS
+	db SEISMIC_TOSS_NIGHT_SHADE
 	dw NightShadeUsers, .NightShade
-	db AGILITY
+	db AGILITY_ROCK_POLISH
 	dw RockPolishUsers, .RockPolish
-	db FUTURE_SIGHT
+	db FUTURE_SIGHT_METEOR_SHOWER
 	dw MeteorShowerUsers, .MeteorShower
-	db DIG
+	db DIG_PHANTOM_FORCE_DIVE
 	dw PhantomForceUsers, .PhantomForce
-	db DIG
+	db DIG_PHANTOM_FORCE_DIVE
 	dw DiveUsers, .Dive
-	db LEECH_LIFE
+	db LEECH_LIFE_HORN_LEECH
 	dw HornLeechUsers, .HornLeech
-	db OCTAZOOKA
+	db OCTAZOOKA_MIRROR_SHOT
 	dw MirrorShotUsers, .MirrorShot
-	db FIRE_PUNCH
+	db FIRE_PUNCH_FIRE_FANG
 	dw ElemFangUsers, .FireFang
-	db ICE_PUNCH
+	db ICE_PUNCH_ICE_FANG
 	dw ElemFangUsers, .IceFang
-	db THUNDERPUNCH
+	db THUNDERPUNCH_THUNDER_FANG
 	dw ElemFangUsers, .ThunderFang
 	db 0
 
