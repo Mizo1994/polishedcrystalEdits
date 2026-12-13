@@ -407,6 +407,7 @@ EggSpeciesMovesPointers::
 	dw TrapinchEggSpeciesMoves            ; Trapinch
 	dw NoEggSpeciesMoves                  ; Vibrava
 	dw NoEggSpeciesMoves                  ; Flygon
+	dw MawileEggSpeciesMoves              ; Mawile
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

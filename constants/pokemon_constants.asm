@@ -430,6 +430,7 @@
 	const TRAPINCH    ; 195
 	const VIBRAVA     ; 196
 	const FLYGON      ; 197
+	const MAWILE      ; 198
 DEF NUM_SPECIES EQU const_value - 1 ; 188
 DEF NUM_POKEMON EQU NUM_SPECIES - (2 * HIGH(NUM_SPECIES)) ; 390
 

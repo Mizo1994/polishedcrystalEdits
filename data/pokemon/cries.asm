@@ -414,4 +414,5 @@ PokemonCries::
 	mon_cry CRY_CYNDAQUIL,    $2f4,   $129 ; Trapinch
 	mon_cry CRY_SLUGMA,       $2c2,   $0f3 ; Vibrava
 	mon_cry CRY_KRABBY,       $cda,   $132 ; Flygon
+	mon_cry CRY_KRABBY,      -$2c4,   $0a0 ; Mawile
 	assert_table_length NUM_SPECIES

@@ -411,6 +411,7 @@ OverworldMonIconColors::
 	iconpal TAN_ORANGE, TAN_BROWN ; TRAPINCH
 	iconpal TAN_GREEN, TAN_BROWN ; VIBRAVA
 	iconpal TAN_GREEN, TAN_RED ; FLYGON
+	iconpal TAN_GRAY, TAN_YELLOW ; MAWILE
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1

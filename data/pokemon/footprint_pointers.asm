@@ -408,6 +408,7 @@ FootprintPointers::
 	fardw PhanpyFootprint
 	fardw YanmaFootprint
 	fardw CharizardFootprint
+	fardw SneaselFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint
