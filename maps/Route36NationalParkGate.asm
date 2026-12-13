@@ -60,17 +60,6 @@ Route36NationalParkGateCheckIfContestRunning:
 Route36NationalParkGateCheckIfContestAvailable:
 	checkevent EVENT_WARPED_FROM_ROUTE_35_NATIONAL_PARK_GATE
 	iftruefwd .Return
-	readvar VAR_WEEKDAY
-	ifequalfwd TUESDAY, .SetContestOfficer
-	ifequalfwd THURSDAY, .SetContestOfficer
-	ifequalfwd SATURDAY, .SetContestOfficer
-	checkflag ENGINE_BUG_CONTEST_TIMER
-	iftruefwd .SetContestOfficer
-	disappear ROUTE36NATIONALPARKGATE_OFFICER1
-	appear ROUTE36NATIONALPARKGATE_OFFICER2
-	endcallback
-
-.SetContestOfficer:
 	appear ROUTE36NATIONALPARKGATE_OFFICER1
 	disappear ROUTE36NATIONALPARKGATE_OFFICER2
 .Return:
@@ -164,11 +153,6 @@ Route36NationalParkGateLeaveContestEarlyScene:
 	end
 
 Route36OfficerScriptContest:
-	readvar VAR_WEEKDAY
-	ifequalfwd SUNDAY, .ContestNotOn
-	ifequalfwd MONDAY, .ContestNotOn
-	ifequalfwd WEDNESDAY, .ContestNotOn
-	ifequalfwd FRIDAY, .ContestNotOn
 	checkflag ENGINE_DAILY_BUG_CONTEST
 	iftruefwd Route36Officer_ContestHasConcluded
 	faceplayer
@@ -202,9 +186,6 @@ Route36OfficerScriptContest:
 	special Special_SelectRandomBugContestContestants
 	warpfacing LEFT, NATIONAL_PARK_BUG_CONTEST, 35, 18
 	end
-
-.ContestNotOn:
-	jumptextfaceplayer Route36NationalParkGateOfficer1SomeMonOnlySeenInParkText
 
 .LeaveMonsWithOfficer:
 	readvar VAR_PARTYCOUNT
