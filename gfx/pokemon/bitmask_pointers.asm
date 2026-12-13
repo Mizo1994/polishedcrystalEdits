@@ -407,6 +407,7 @@ BitmasksPointers:
 	dw TrapinchBitmasks
 	dw VibravaBitmasks
 	dw FlygonBitmasks
+	dw MawileBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

@@ -156,7 +156,7 @@
 	wildmon 52, ONIX
 	wildmon 52, GOLBAT
 	wildmon 55, MACHOKE
-	wildmon 52, GRAVELER
+	wildmon 52, MAWILE
 	wildmon 52, STEELIX
 	; nite
 	wildmon 50, MAROWAK

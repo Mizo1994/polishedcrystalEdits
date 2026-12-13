@@ -1972,6 +1972,11 @@ FlygonMini::     INCBIN "gfx/minis/flygon.2bpp.lzp"
 FlygonMiniMask:: INCBIN "gfx/minis/flygon_mask.1bpp.lzp"
 FlygonIcon::     INCBIN "gfx/icons/flygon.2bpp.lzp"
 
+SECTION "Mawile Mini Icon", ROMX
+MawileMini::     INCBIN "gfx/minis/mawile.2bpp.lzp"
+MawileMiniMask:: INCBIN "gfx/minis/mawile_mask.1bpp.lzp"
+MawileIcon::     INCBIN "gfx/icons/mawile.2bpp.lzp"
+
 SECTION "Goomy Mini Icon", ROMX
 GoomyMini::     INCBIN "gfx/minis/goomy.2bpp.lzp"
 GoomyMiniMask:: INCBIN "gfx/minis/goomy_mask.1bpp.lzp"

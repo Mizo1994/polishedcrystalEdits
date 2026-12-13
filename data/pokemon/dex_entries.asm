@@ -4565,3 +4565,13 @@ BraviaryPlainPokedexEntry::
 	page "safety. The more"
 	next "scars it has, the"
 	next "more it's revered.@"
+
+SECTION "MawilePokedexEntry", ROMX
+MawilePokedexEntry::
+	db "Deceiver@"
+	text "Its huge jaws are"
+	next "steel horns that"
+	next "changed shape. It"
+	page "lures prey with"
+	next "its cute face,"
+	next "then chomps!@"

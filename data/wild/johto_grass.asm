@@ -742,7 +742,7 @@
 	wildmon 21, GEODUDE
 	wildmon 23, MACHOP
 	wildmon 23, ZUBAT
-	wildmon 22, RATICATE
+	wildmon 22, MAWILE
 	wildmon 20, CUBONE
 	wildmon 25, GOLBAT
 	wildmon 25, SALANDIT

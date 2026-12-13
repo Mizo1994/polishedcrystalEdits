@@ -412,4 +412,5 @@ endc
 	db 1, 34 ; Trapinch
 	db 35, 44 ; Vibrava
 	db 45, 100 ; Flygon
+	db 15, 100 ; Mawile
 	assert_table_length NUM_SPECIES
