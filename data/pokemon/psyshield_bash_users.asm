@@ -5,4 +5,8 @@
 PsyshieldBashUsers:
 	dp STANTLER
 	dp WYRDEER
+	dp FALINKS
+	dp BELDUM
+	dp METANG
+	dp METAGROSS
 	dw 0

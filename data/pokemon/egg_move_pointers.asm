@@ -327,8 +327,8 @@ EggSpeciesMovesPointers::
 	dw NoEggSpeciesMoves                ; Popplio
 	dw NoEggSpeciesMoves                ; Brionne
 	dw NoEggSpeciesMoves                ; Primarina
-	dw NoEggSpeciesMoves                ; Cutiefly
-	dw NoEggSpeciesMoves                ; Ribombee
+	dw CutieflyEggSpeciesMoves          ; Cutiefly
+	dw CutieflyEggSpeciesMoves          ; Ribombee
 	dw NoEggSpeciesMoves                ; Falinks
 	dw MareanieEggSpeciesMoves          ; Mareanie
 	dw MareanieEggSpeciesMoves          ; Toxapex

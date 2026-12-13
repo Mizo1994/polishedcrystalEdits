@@ -93,6 +93,7 @@ EkansEggSpeciesMoves:
 	db SNARL ;SNARL
 	db PURSUIT
 	db SCARY_FACE_STRING_SHOT
+	db POISON_FANG
 	db $ff
 
 SandshrewPlainEggSpeciesMoves:
@@ -132,6 +133,7 @@ NidoranMEggSpeciesMoves:
 	db BODY_SLAM
 	db CALM_MIND
 	db COUNTER
+	db HEAD_SMASH
 	db $ff
 
 VulpixPlainEggSpeciesMoves:
@@ -305,6 +307,7 @@ GrowlitheHisuianEggSpeciesMoves:
 	db BODY_SLAM
 	db SAFEGUARD
 	db CLOSE_COMBAT
+	db HEAD_SMASH
 	db $ff
 
 PoliwagEggSpeciesMoves:
@@ -467,6 +470,7 @@ GrimerPlainEggSpeciesMoves:
 	db MEAN_LOOK_SPIDER_WEB
 	db SCARY_FACE_STRING_SHOT
 	db SHADOW_CLAW
+	db SHADOW_SNEAK
 	db $ff
 
 GrimerAlolanEggSpeciesMoves:
@@ -476,6 +480,7 @@ GrimerAlolanEggSpeciesMoves:
 	db MEAN_LOOK_SPIDER_WEB
 	db SCARY_FACE_STRING_SHOT
 	db PURSUIT
+	db SHADOW_SNEAK
 	db $ff
 
 ShellderEggSpeciesMoves:
@@ -515,6 +520,7 @@ DrowzeeEggSpeciesMoves:
 	db LIGHT_SCREEN
 	db BELLY_DRUM
 	db THUNDER_WAVE_GLARE
+	db PSYCHO_CUT
 	db $ff
 
 KrabbyEggSpeciesMoves:
@@ -805,6 +811,7 @@ PichuEggSpeciesMoves:
 	db DOUBLE_SLAP
 	db ENCORE
 	db REVERSAL
+	db WISH
 	db $ff
 
 CleffaEggSpeciesMoves:
@@ -814,6 +821,7 @@ CleffaEggSpeciesMoves:
 	db AMNESIA
 	db FRESH_SNACK_RECOVER
 	db THUNDER_WAVE_GLARE
+	db WISH
 	db $ff
 
 IgglybuffEggSpeciesMoves:
@@ -936,6 +944,7 @@ GirafarigEggSpeciesMoves:
 	db AMNESIA
 	db CALM_MIND
 	db THUNDER_WAVE_GLARE
+	db WISH
 	db $ff
 
 PinecoEggSpeciesMoves:
@@ -1081,6 +1090,7 @@ CorsolaPlainEggSpeciesMoves:
 	db CALM_MIND
 	db WATER_PULSE
 	db ICICLE_SPEAR
+	db HEAD_SMASH
 	db $ff
 
 CorsolaGalarianEggSpeciesMoves:
@@ -1095,6 +1105,7 @@ CorsolaGalarianEggSpeciesMoves:
 	db CALM_MIND
 	db WATER_PULSE
 	db ICICLE_SPEAR
+	db HEAD_SMASH
 	db $ff
 
 RemoraidEggSpeciesMoves:
@@ -1150,6 +1161,7 @@ PhanpyEggSpeciesMoves:
 	db GUNK_SHOT
 	db ICE_SHARD
 	db ENCORE
+	db HEAD_SMASH
 	db $ff
 
 StantlerEggSpeciesMoves:
@@ -1174,6 +1186,7 @@ SmoochumEggSpeciesMoves:
 	dp SMOOCHUM, PLAIN_FORM
 	db BULK_UP
 	db NASTY_PLOT
+	db WISH
 	db $ff
 
 ElekidEggSpeciesMoves:
@@ -1472,6 +1485,7 @@ RaltsEggSpeciesMoves:
 	db DISABLE
 	db MEAN_LOOK_SPIDER_WEB
 	db WILL_O_WISP
+	db SHADOW_SNEAK
 	db $ff
 
 OshawottEggSpeciesMoves:
@@ -1502,6 +1516,14 @@ BasculinEggSpeciesMoves:
 	db AGILITY_ROCK_POLISH
 	db RAGE
 	db SWIFT
+	db $ff
+
+CutieflyEggSpeciesMoves:
+	dp CUTIEFLY, PLAIN_FORM
+	db BATON_PASS
+	db MOONBLAST
+	db SKILL_SWAP
+	db STICKY_WEB
 	db $ff
 
 NoEggSpeciesMoves:
