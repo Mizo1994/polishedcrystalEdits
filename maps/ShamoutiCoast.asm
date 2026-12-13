@@ -131,31 +131,43 @@ GenericTrainerSightseerfPilar:
 GenericTrainerSightseersCyandvi1:
 	generictrainer SIGHTSEERS, CYANDVI1, EVENT_BEAT_SIGHTSEERS_CY_AND_VI, .SeenText, .BeatenText
 
-; text > text
-	text "Cy: TODO"
+	text "Cy: Vi and I pick"
+	line "#mon that match"
+	cont "our names."
+
+	para "Mine are cyan,"
+	line "like the sea!"
 	done
 
-.SeenText: ; text > text
-	text "Cy: TODO"
+.SeenText:
+	text "Cy: Cyan like the"
+	line "Shamouti sea…"
 	done
 
-.BeatenText: ; text > text
-	text "Cy: TODO"
+.BeatenText:
+	text "Cy: You washed"
+	line "us away!"
 	done
 
 GenericTrainerSightseersCyandvi2:
 	generictrainer SIGHTSEERS, CYANDVI2, EVENT_BEAT_SIGHTSEERS_CY_AND_VI, .SeenText, .BeatenText
 
-; text > text
-	text "Vi: TODO"
+	text "Vi: Mine are"
+	line "violet, like the"
+	cont "sunset here."
+
+	para "Together we make"
+	line "a postcard!"
 	done
 
-.SeenText: ; text > text
-	text "Vi: TODO"
+.SeenText:
+	text "Vi: …and violet"
+	line "like the sunset!"
 	done
 
-.BeatenText: ; text > text
-	text "Vi: TODO"
+.BeatenText:
+	text "Vi: Our colors"
+	line "faded…"
 	done
 
 TrainerSwimmermAshe:
