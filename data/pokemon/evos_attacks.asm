@@ -8943,7 +8943,7 @@ endc
 	learnset 34, LIGHT_SCREEN
 	learnset 38, ENCORE
 	learnset 42, VOLT_SWITCH
-	learnset 46, AGILITY
+	learnset 46, AGILITY_ROCK_POLISH
 	learnset 50, THUNDERBOLT
 
 	; Also terminates previous mon's learnset
