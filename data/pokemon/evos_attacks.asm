@@ -8946,6 +8946,120 @@ endc
 	learnset 46, AGILITY_ROCK_POLISH
 	learnset 50, THUNDERBOLT
 
+	evos_attacks Charcadet
+	evo_data EVOLVE_ITEM, SUN_STONE, ARMAROUGE
+	evo_data EVOLVE_ITEM, MOON_STONE, CERULEDGE
+	learnset 1, LEER
+	learnset 1, EMBER
+	learnset 4, SMOKESCREEN_FLASH
+	learnset 8, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 12, FIRE_SPIN
+	learnset 16, WILL_O_WISP
+	learnset 20, SEISMIC_TOSS_NIGHT_SHADE
+	learnset 24, FLAME_CHARGE_ESPER_WING
+	learnset 28, FIRE_PUNCH_FIRE_FANG
+	learnset 32, FLAMETHROWER
+
+	evos_attacks Armarouge
+	learnset 1, FIERY_DANCE
+	learnset 1, PROTECT
+	learnset 1, LEER
+	learnset 1, EMBER
+	learnset 4, SMOKESCREEN_FLASH
+	learnset 8, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 12, FIRE_SPIN
+	learnset 16, WILL_O_WISP
+	learnset 20, SEISMIC_TOSS_NIGHT_SHADE
+	learnset 24, FLAME_CHARGE_ESPER_WING
+	learnset 28, FIRE_PUNCH_FIRE_FANG
+	learnset 32, FLAMETHROWER
+	learnset 37, CALM_MIND
+	learnset 42, BARRIER_IRON_DEFENSE_ACID_ARMOR
+	learnset 48, PSYCHIC_M
+	learnset 52, AURA_SPHERE
+	learnset 56, OVERHEAT_LEAF_DRACO
+	learnset 62, FLASH_CANNON
+
+	evos_attacks Ceruledge
+	learnset 1, SHADOW_SNEAK
+	learnset 1, LEER
+	learnset 1, EMBER
+	learnset 4, SMOKESCREEN_FLASH
+	learnset 8, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 12, FIRE_SPIN
+	learnset 16, WILL_O_WISP
+	learnset 20, SEISMIC_TOSS_NIGHT_SHADE
+	learnset 24, FLAME_CHARGE_ESPER_WING
+	learnset 28, FIRE_PUNCH_FIRE_FANG
+	learnset 32, FLAMETHROWER
+	learnset 37, SWORDS_DANCE
+	learnset 42, NIGHT_SLASH
+	learnset 48, PSYCHO_CUT
+	learnset 52, CLOSE_COMBAT
+	learnset 56, DIG_PHANTOM_FORCE_DIVE
+	learnset 62, FLARE_BLITZ
+
+	evos_attacks Dedenne
+	learnset 1, THUNDERSHOCK
+	learnset 1, GROWL
+	learnset 5, TACKLE_SCRATCH
+	learnset 10, THUNDER_WAVE_GLARE
+	learnset 15, SPARK
+	learnset 20, CHARM
+	learnset 25, DRAINING_KISS
+	learnset 30, VOLT_SWITCH
+	learnset 35, REST
+	learnset 35, SLEEP_TALK
+	learnset 40, THUNDERBOLT
+	learnset 45, PLAY_ROUGH
+	learnset 50, SUPER_FANG
+	learnset 55, ENCORE
+	learnset 60, THUNDER
+
+	evos_attacks Torchic
+	evo_data EVOLVE_LEVEL, 16, COMBUSKEN
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, GROWL
+	learnset 5, EMBER
+	learnset 10, MUD_SLAP
+	learnset 14, PECK
+	learnset 19, FIRE_SPIN
+	learnset 23, QUICK_ATTACK
+	learnset 28, FOCUS_ENERGY
+	learnset 32, SLASH
+	learnset 37, AERIAL_ACE
+	learnset 41, FLAMETHROWER
+
+	evos_attacks Combusken
+	evo_data EVOLVE_LEVEL, 36, BLAZIKEN
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, GROWL
+	learnset 5, EMBER
+	learnset 10, MUD_SLAP
+	learnset 14, PECK
+	learnset 20, FIRE_SPIN
+	learnset 25, QUICK_ATTACK
+	learnset 30, BULK_UP
+	learnset 35, SLASH
+	learnset 40, FIRE_PUNCH_FIRE_FANG
+	learnset 45, FLAMETHROWER
+	learnset 50, FLARE_BLITZ
+
+	evos_attacks Blaziken
+	learnset 1, HI_JUMP_KICK
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, GROWL
+	learnset 5, EMBER
+	learnset 10, MUD_SLAP
+	learnset 14, PECK
+	learnset 20, FIRE_SPIN
+	learnset 25, QUICK_ATTACK
+	learnset 30, BULK_UP
+	learnset 35, SLASH
+	learnset 42, BRAVE_BIRD
+	learnset 48, FLARE_BLITZ
+	learnset 54, CLOSE_COMBAT
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

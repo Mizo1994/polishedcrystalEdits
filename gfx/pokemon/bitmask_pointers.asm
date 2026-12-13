@@ -409,6 +409,13 @@ BitmasksPointers:
 	dw FlygonBitmasks
 	dw MawileBitmasks
 	dw EmolgaBitmasks
+	dw CharcadetBitmasks
+	dw ArmarougeBitmasks
+	dw CeruledgeBitmasks
+	dw DedenneBitmasks
+	dw TorchicBitmasks
+	dw CombuskenBitmasks
+	dw BlazikenBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

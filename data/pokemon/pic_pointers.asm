@@ -413,6 +413,13 @@ PokemonPicPointers::
 	pics Flygon
 	pics Mawile
 	pics Emolga
+	pics Charcadet
+	pics Armarouge
+	pics Ceruledge
+	pics Dedenne
+	pics Torchic
+	pics Combusken
+	pics Blaziken
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

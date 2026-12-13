@@ -64,6 +64,9 @@ ConfuseRayUsers:
 	dp KIRLIA
 	dp GARDEVOIR
 	dp GALLADE
+	dp CHARCADET
+	dp ARMAROUGE
+	dp CERULEDGE
 	dw 0
 
 SweetKissUsers:

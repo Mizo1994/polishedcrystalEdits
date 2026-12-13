@@ -409,4 +409,11 @@ NewPokedexOrder:
 	dp FLYGON
 	dp MAWILE
 	dp EMOLGA
+	dp CHARCADET
+	dp ARMAROUGE
+	dp CERULEDGE
+	dp DEDENNE
+	dp TORCHIC
+	dp COMBUSKEN
+	dp BLAZIKEN
 	assert_table_length NUM_POKEMON

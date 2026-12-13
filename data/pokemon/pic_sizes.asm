@@ -427,6 +427,13 @@ INCLUDE "gfx/pokemon/vibrava/front.dimensions"
 INCLUDE "gfx/pokemon/flygon/front.dimensions"
 INCLUDE "gfx/pokemon/mawile/front.dimensions"
 INCLUDE "gfx/pokemon/emolga/front.dimensions"
+INCLUDE "gfx/pokemon/charcadet/front.dimensions"
+INCLUDE "gfx/pokemon/armarouge/front.dimensions"
+INCLUDE "gfx/pokemon/ceruledge/front.dimensions"
+INCLUDE "gfx/pokemon/dedenne/front.dimensions"
+INCLUDE "gfx/pokemon/torchic/front.dimensions"
+INCLUDE "gfx/pokemon/combusken/front.dimensions"
+INCLUDE "gfx/pokemon/blaziken/front.dimensions"
 	assert_list_length NUM_SPECIES
 
 INCLUDE "gfx/pokemon/unown_b/front.dimensions"

@@ -409,6 +409,13 @@ EggSpeciesMovesPointers::
 	dw NoEggSpeciesMoves                  ; Flygon
 	dw MawileEggSpeciesMoves              ; Mawile
 	dw EmolgaEggSpeciesMoves              ; Emolga
+	dw CharcadetEggSpeciesMoves          ; Charcadet
+	dw CharcadetEggSpeciesMoves          ; Armarouge
+	dw CharcadetEggSpeciesMoves          ; Ceruledge
+	dw DedenneEggSpeciesMoves            ; Dedenne
+	dw TorchicEggSpeciesMoves            ; Torchic
+	dw TorchicEggSpeciesMoves            ; Combusken
+	dw TorchicEggSpeciesMoves            ; Blaziken
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

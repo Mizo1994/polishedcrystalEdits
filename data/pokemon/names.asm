@@ -410,4 +410,11 @@ PokemonNames::
 	rawchar "Flygon@@@@"
 	rawchar "Mawile@@@@"
 	rawchar "Emolga@@@@"
+	rawchar "Charcadet@"
+	rawchar "Armarouge@"
+	rawchar "Ceruledge@"
+	rawchar "Dedenne@@@"
+	rawchar "Torchic@@@"
+	rawchar "Combusken@"
+	rawchar "Blaziken@@"
 	assert_table_length NUM_SPECIES + 1

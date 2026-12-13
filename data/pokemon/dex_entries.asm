@@ -4585,3 +4585,73 @@ EmolgaPokedexEntry::
 	page "skin, giving off"
 	next "sparks as it"
 	next "flies.@"
+
+SECTION "CharcadetPokedexEntry", ROMX
+CharcadetPokedexEntry::
+	db "Fire Child@"
+	text "Its body burns"
+	next "hotter the longer"
+	next "a battle lasts."
+	page "It loves to eat"
+	next "oily, fat-rich"
+	next "Berries.@"
+
+SECTION "ArmarougePokedexEntry", ROMX
+ArmarougePokedexEntry::
+	db "Fire Warrior@"
+	text "It dons armor of"
+	next "old warriors' bones"
+	next "steeped in psychic"
+	page "power, and blasts"
+	next "foes with fiery"
+	next "cannonballs.@"
+
+SECTION "CeruledgePokedexEntry", ROMX
+CeruledgePokedexEntry::
+	db "Fire Blades@"
+	text "Bound to armor"
+	next "soaked in grudges,"
+	next "it cuts down foes"
+	page "with twin blades"
+	next "of blue flame and"
+	next "shows no mercy.@"
+
+SECTION "DedennePokedexEntry", ROMX
+DedennePokedexEntry::
+	db "Antenna@"
+	text "Its whiskers act"
+	next "as antennas that"
+	next "trade signals with"
+	page "friends far away."
+	next "It naps when its"
+	next "charge runs low.@"
+
+SECTION "TorchicPokedexEntry", ROMX
+TorchicPokedexEntry::
+	db "Chick@"
+	text "A flame burns in"
+	next "its belly, so it"
+	next "feels warm to hug."
+	page "It spits out tiny"
+	next "fireballs that"
+	next "can reach 1800F.@"
+
+SECTION "CombuskenPokedexEntry", ROMX
+CombuskenPokedexEntry::
+	db "Young Fowl@"
+	text "It sharpens its"
+	next "legs in the hills"
+	next "and can deliver"
+	page "ten swift kicks"
+	next "per second while"
+	next "crying loudly.@"
+
+SECTION "BlazikenPokedexEntry", ROMX
+BlazikenPokedexEntry::
+	db "Blaze@"
+	text "Flames burst from"
+	next "its wrists when it"
+	next "fights. Its leaps"
+	page "can carry it over"
+	next "a tall building"
+	next "in one bound.@"

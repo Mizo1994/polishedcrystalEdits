@@ -416,6 +416,13 @@ PokemonBodyData:
 	body_data  20,  820, MULTIWINGS,  GREEN  ; FLYGON
 	body_data   6,  115, BIPEDAL_TAIL, BLACK  ; MAWILE
 	body_data   4,   50, BIPEDAL_TAIL, WHITE  ; EMOLGA
+	body_data   6,  105, BIPEDAL,     RED,  ; CHARCADET
+	body_data  15,  850, BIPEDAL,     RED,  ; ARMAROUGE
+	body_data  16,  620, BIPEDAL,     BLACK ; CERULEDGE
+	body_data   2,   22, QUADRUPED,   YELLOW ; DEDENNE
+	body_data   4,   25, HEAD_LEGS,   RED,  ; TORCHIC
+	body_data   9,  195, BIPEDAL,     RED,  ; COMBUSKEN
+	body_data  19,  520, BIPEDAL,     RED,  ; BLAZIKEN
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

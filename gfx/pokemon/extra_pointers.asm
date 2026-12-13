@@ -409,6 +409,13 @@ AnimationExtraPointers:
 	dw FlygonAnimationExtra
 	dw MawileAnimationExtra
 	dw EmolgaAnimationExtra
+	dw CharcadetAnimationExtra
+	dw ArmarougeAnimationExtra
+	dw CeruledgeAnimationExtra
+	dw DedenneAnimationExtra
+	dw TorchicAnimationExtra
+	dw CombuskenAnimationExtra
+	dw BlazikenAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

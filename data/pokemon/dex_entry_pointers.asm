@@ -410,6 +410,13 @@ PokedexDataPointerTable:
 	dba FlygonPokedexEntry
 	dba MawilePokedexEntry
 	dba EmolgaPokedexEntry
+	dba CharcadetPokedexEntry
+	dba ArmarougePokedexEntry
+	dba CeruledgePokedexEntry
+	dba DedennePokedexEntry
+	dba TorchicPokedexEntry
+	dba CombuskenPokedexEntry
+	dba BlazikenPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

@@ -46,4 +46,7 @@ ScratchUsers:
 	dp SALANDIT
 	dp SALAZZLE
 	dp SMEARGLE ; Sketch: always the Scratch variant
+	dp TORCHIC
+	dp COMBUSKEN
+	dp BLAZIKEN
 	dw 0

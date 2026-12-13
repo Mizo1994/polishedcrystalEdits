@@ -451,6 +451,13 @@ INCLUDE "data/pokemon/base_stats/vibrava.asm"
 INCLUDE "data/pokemon/base_stats/flygon.asm"
 INCLUDE "data/pokemon/base_stats/mawile.asm"
 INCLUDE "data/pokemon/base_stats/emolga.asm"
+INCLUDE "data/pokemon/base_stats/charcadet.asm"
+INCLUDE "data/pokemon/base_stats/armarouge.asm"
+INCLUDE "data/pokemon/base_stats/ceruledge.asm"
+INCLUDE "data/pokemon/base_stats/dedenne.asm"
+INCLUDE "data/pokemon/base_stats/torchic.asm"
+INCLUDE "data/pokemon/base_stats/combusken.asm"
+INCLUDE "data/pokemon/base_stats/blaziken.asm"
 	assert_table_length NUM_SPECIES
 
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red

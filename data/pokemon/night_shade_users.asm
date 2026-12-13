@@ -24,4 +24,7 @@ NightShadeUsers:
 	dp DUSKULL
 	dp DUSCLOPS
 	dp DUSKNOIR
+	dp CHARCADET
+	dp ARMAROUGE
+	dp CERULEDGE
 	dw 0

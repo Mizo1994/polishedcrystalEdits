@@ -69,6 +69,8 @@ IronDefenseUsers:
 	dp MAREANIE
 	dp TOXAPEX
 	dp FALINKS
+	dp ARMAROUGE
+	dp CERULEDGE
 	dw 0
 
 AcidArmorUsers:

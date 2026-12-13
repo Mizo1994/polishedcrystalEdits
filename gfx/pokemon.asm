@@ -2432,6 +2432,41 @@ EmolgaFrontpic: INCBIN "gfx/pokemon/emolga/front.animated.2bpp.lzp"
 EmolgaBackpic:  INCBIN "gfx/pokemon/emolga/back.2bpp.lzp"
 EmolgaFrames:   INCLUDE "gfx/pokemon/emolga/frames.asm"
 
+SECTION "Charcadet Pics", ROMX
+CharcadetFrontpic: INCBIN "gfx/pokemon/charcadet/front.animated.2bpp.lzp"
+CharcadetBackpic:  INCBIN "gfx/pokemon/charcadet/back.2bpp.lzp"
+CharcadetFrames:   INCLUDE "gfx/pokemon/charcadet/frames.asm"
+
+SECTION "Armarouge Pics", ROMX
+ArmarougeFrontpic: INCBIN "gfx/pokemon/armarouge/front.animated.2bpp.lzp"
+ArmarougeBackpic:  INCBIN "gfx/pokemon/armarouge/back.2bpp.lzp"
+ArmarougeFrames:   INCLUDE "gfx/pokemon/armarouge/frames.asm"
+
+SECTION "Ceruledge Pics", ROMX
+CeruledgeFrontpic: INCBIN "gfx/pokemon/ceruledge/front.animated.2bpp.lzp"
+CeruledgeBackpic:  INCBIN "gfx/pokemon/ceruledge/back.2bpp.lzp"
+CeruledgeFrames:   INCLUDE "gfx/pokemon/ceruledge/frames.asm"
+
+SECTION "Dedenne Pics", ROMX
+DedenneFrontpic: INCBIN "gfx/pokemon/dedenne/front.animated.2bpp.lzp"
+DedenneBackpic:  INCBIN "gfx/pokemon/dedenne/back.2bpp.lzp"
+DedenneFrames:   INCLUDE "gfx/pokemon/dedenne/frames.asm"
+
+SECTION "Torchic Pics", ROMX
+TorchicFrontpic: INCBIN "gfx/pokemon/torchic/front.animated.2bpp.lzp"
+TorchicBackpic:  INCBIN "gfx/pokemon/torchic/back.2bpp.lzp"
+TorchicFrames:   INCLUDE "gfx/pokemon/torchic/frames.asm"
+
+SECTION "Combusken Pics", ROMX
+CombuskenFrontpic: INCBIN "gfx/pokemon/combusken/front.animated.2bpp.lzp"
+CombuskenBackpic:  INCBIN "gfx/pokemon/combusken/back.2bpp.lzp"
+CombuskenFrames:   INCLUDE "gfx/pokemon/combusken/frames.asm"
+
+SECTION "Blaziken Pics", ROMX
+BlazikenFrontpic: INCBIN "gfx/pokemon/blaziken/front.animated.2bpp.lzp"
+BlazikenBackpic:  INCBIN "gfx/pokemon/blaziken/back.2bpp.lzp"
+BlazikenFrames:   INCLUDE "gfx/pokemon/blaziken/frames.asm"
+
 SECTION "Goomy Pics", ROMX
 GoomyFrontpic: INCBIN "gfx/pokemon/goomy/front.animated.2bpp.lzp"
 GoomyBackpic:  INCBIN "gfx/pokemon/goomy/back.2bpp.lzp"

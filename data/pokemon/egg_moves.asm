@@ -1587,5 +1587,32 @@ EmolgaEggSpeciesMoves:
 	db BATON_PASS
 	db $ff
 
+CharcadetEggSpeciesMoves:
+	dp CHARCADET, PLAIN_FORM
+	db DESTINY_BOND
+	db DISABLE
+	db HEX
+	db PAIN_SPLIT
+	db FLARE_BLITZ
+	db $ff
+
+DedenneEggSpeciesMoves:
+	dp DEDENNE, PLAIN_FORM
+	db THIEF
+	db DISARM_VOICE
+	db AGILITY_ROCK_POLISH
+	db $ff
+
+TorchicEggSpeciesMoves:
+	dp TORCHIC, PLAIN_FORM
+	db COUNTER
+	db CURSE
+	db AGILITY_ROCK_POLISH
+	db LOW_KICK
+	db NIGHT_SLASH
+	db REVERSAL
+	db BATON_PASS
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

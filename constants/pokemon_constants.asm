@@ -432,6 +432,13 @@
 	const FLYGON      ; 197
 	const MAWILE      ; 198
 	const EMOLGA      ; 199
+	const CHARCADET ; 19a
+	const ARMAROUGE ; 19b
+	const CERULEDGE ; 19c
+	const DEDENNE   ; 19d
+	const TORCHIC   ; 19e
+	const COMBUSKEN ; 19f
+	const BLAZIKEN  ; 1a0
 DEF NUM_SPECIES EQU const_value - 1 ; 188
 DEF NUM_POKEMON EQU NUM_SPECIES - (2 * HIGH(NUM_SPECIES)) ; 390
 

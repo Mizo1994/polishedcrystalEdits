@@ -316,7 +316,7 @@
 	wildmon 15, RATTATA
 	wildmon 14, ZUBAT
 	wildmon 15, RATTATA
-	wildmon 15, RATICATE
+	wildmon 15, CHARCADET
 	wildmon 15, RATICATE
 	; day
 	wildmon 13, RATTATA
@@ -324,7 +324,7 @@
 	wildmon 15, RATTATA
 	wildmon 14, ZUBAT
 	wildmon 15, RATTATA
-	wildmon 15, RATICATE
+	wildmon 15, CHARCADET
 	wildmon 15, RATICATE
 	; nite
 	wildmon 13, RATTATA
@@ -332,7 +332,7 @@
 	wildmon 15, GASTLY
 	wildmon 14, ZUBAT
 	wildmon 15, GASTLY
-	wildmon 15, RATICATE
+	wildmon 15, CHARCADET
 	wildmon 15, DUSKULL
 	end_grass_wildmons
 
@@ -342,7 +342,7 @@
 	wildmon 14, KOFFING
 	wildmon 14, RATTATA
 	wildmon 16, KOFFING
-	wildmon 15, ZUBAT
+	wildmon 15, CHARCADET
 	wildmon 12, SLUGMA
 	wildmon 15, MAGBY
 	wildmon 15, CYNDAQUIL
@@ -350,7 +350,7 @@
 	wildmon 14, KOFFING
 	wildmon 14, RATTATA
 	wildmon 16, KOFFING
-	wildmon 15, ZUBAT
+	wildmon 15, CHARCADET
 	wildmon 12, SLUGMA
 	wildmon 15, MAGBY
 	wildmon 15, CYNDAQUIL
@@ -358,7 +358,7 @@
 	wildmon 14, KOFFING
 	wildmon 14, GASTLY
 	wildmon 16, KOFFING
-	wildmon 15, ZUBAT
+	wildmon 15, CHARCADET
 	wildmon 12, SLUGMA
 	wildmon 15, MAGBY
 	wildmon 15, CYNDAQUIL
@@ -1491,7 +1491,7 @@
 	wildmon 12, RATTATA, ALOLAN_FORM
 	wildmon 13, PIDGEY
 	wildmon 10, ABRA
-	wildmon 12, MEOWTH, GALARIAN_FORM
+	wildmon 12, DEDENNE
 	wildmon 10, DITTO
 	wildmon 10, IGGLYBUFF
 	; day
@@ -1499,7 +1499,7 @@
 	wildmon 12, RATTATA, ALOLAN_FORM
 	wildmon 13, PIDGEY
 	wildmon 10, ABRA
-	wildmon 12, MEOWTH, GALARIAN_FORM
+	wildmon 12, DEDENNE
 	wildmon 10, DITTO
 	wildmon 10, TOGEPI
 	; nite
@@ -1994,16 +1994,16 @@
 	wildmon LEVEL_FROM_BADGES - 2, SENTRET
 	wildmon LEVEL_FROM_BADGES + 0, SNUBBULL
 	wildmon LEVEL_FROM_BADGES - 4, PIKACHU
-	wildmon LEVEL_FROM_BADGES - 2, LEDYBA
+	wildmon LEVEL_FROM_BADGES - 2, DEDENNE
 	wildmon LEVEL_FROM_BADGES - 4, MARILL
-	wildmon LEVEL_FROM_BADGES - 3, MARILL
+	wildmon LEVEL_FROM_BADGES - 3, EMOLGA
 	wildmon LEVEL_FROM_BADGES - 14, PICHU
 	; day
 	wildmon LEVEL_FROM_BADGES - 2, SENTRET
 	wildmon LEVEL_FROM_BADGES + 0, SNUBBULL
 	wildmon LEVEL_FROM_BADGES - 4, PIKACHU
-	wildmon LEVEL_FROM_BADGES - 2, PARAS
-	wildmon LEVEL_FROM_BADGES - 2, MARILL
+	wildmon LEVEL_FROM_BADGES - 2, DEDENNE
+	wildmon LEVEL_FROM_BADGES - 2, EMOLGA
 	wildmon LEVEL_FROM_BADGES - 3, CUTIEFLY
 	wildmon LEVEL_FROM_BADGES - 14, PICHU
 	; nite
@@ -2011,7 +2011,7 @@
 	wildmon LEVEL_FROM_BADGES - 4, MEOWTH
 	wildmon LEVEL_FROM_BADGES - 2, PARAS
 	wildmon LEVEL_FROM_BADGES - 1, SPINARAK
-	wildmon LEVEL_FROM_BADGES + 0, PSYDUCK
+	wildmon LEVEL_FROM_BADGES + 0, EMOLGA
 	wildmon LEVEL_FROM_BADGES + 1, NOCTOWL
 	wildmon LEVEL_FROM_BADGES + 1, NOCTOWL
 	end_grass_wildmons
