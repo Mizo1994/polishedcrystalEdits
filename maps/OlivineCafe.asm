@@ -26,22 +26,18 @@ OlivineCafe_MapScriptHeader:
 	const OLIVINECAFE_BAKER
 	const OLIVINECAFE_LYRA
 
-; A foreign tourist visits every day. Who it is gets picked at random from
-; that weekday's pool the first time the cafe is entered that day, and they
-; can be battled once per day.
+; A foreign tourist visits the cafe, changing every 12 hours: one in the
+; morning/day (5 AM to 5 PM) and one in the evening/night (5 PM to 5 AM).
+; Each visitor is picked at random from every tourist, never the same one
+; twice in a row, and can be battled once.
 OlivineCafeTouristCallback:
-	checkflag ENGINE_PICKED_OLIVINE_CAFE_TOURIST
-	iftruefwd .Picked
-	callasm OlivineCafePickTouristAsm
-	setflag ENGINE_PICKED_OLIVINE_CAFE_TOURIST
-.Picked:
-	callasm OlivineCafeSetTouristSpriteAsm
+	callasm OlivineCafeUpdateTouristAsm
 	endcallback
 
 OlivineCafeTouristScript:
 	faceplayer
 	opentext
-	checkflag ENGINE_FOUGHT_OLIVINE_CAFE_TOURIST
+	callasm OlivineCafeCheckBattledTouristAsm
 	iftrue_jumpopenedtext OlivineCafeTouristAfterText
 	callasm OlivineCafeLoadTouristAsm
 	writetext OlivineCafeTouristGreetingText
@@ -52,7 +48,7 @@ OlivineCafeTouristScript:
 	closetext
 	startbattle
 	reloadmapafterbattle
-	setflag ENGINE_FOUGHT_OLIVINE_CAFE_TOURIST
+	callasm OlivineCafeSetBattledTouristAsm
 	jumptext OlivineCafeTouristAfterText
 
 ; entries: trainer class, trainer id, overworld sprite, beaten text
@@ -62,65 +58,83 @@ MACRO cafe_tourist
 ENDM
 
 OlivineCafeTourists:
-; Monday: Sightseers
+; Sightseers
 	cafe_tourist SIGHTSEERM, VOLKAN, SPRITE_SIGHTSEER_M, OlivineCafeTouristVolkanText
 	cafe_tourist SIGHTSEERF, MAI, SPRITE_LADY, OlivineCafeTouristMaiText
 	cafe_tourist SIGHTSEERS, ANAANDLEO, SPRITE_SIGHTSEER_M, OlivineCafeTouristAnaAndLeoText
-; Tuesday: Backpackers and Cyclists
+; Backpackers and Cyclists
 	cafe_tourist BACKPACKER_M, ALISTAIR, SPRITE_NOMAD_M, OlivineCafeTouristAlistairText
 	cafe_tourist BACKPACKER_F, AUREA, SPRITE_NOMAD_F, OlivineCafeTouristAureaText
 	cafe_tourist CYCLIST_M, MATEO, SPRITE_CYCLIST_M, OlivineCafeTouristMateoText
 	cafe_tourist CYCLIST_F, LEILANI, SPRITE_CYCLIST_F, OlivineCafeTouristLeilaniText
-; Wednesday: Dancer, Parasol Lady, Socialite
+; Dancer, Parasol Lady, Socialite
 	cafe_tourist DANCER, RICO, SPRITE_COOL_DUDE, OlivineCafeTouristRicoText
 	cafe_tourist PARASOL_LADY, HANA, SPRITE_LADY, OlivineCafeTouristHanaText
 	cafe_tourist SOCIALITE, VIVIENNE, SPRITE_SOCIALITE, OlivineCafeTouristVivienneText
-; Thursday: Hoopster, Linebacker, Guitarist, Musician, Smasher
+; Hoopster, Linebacker, Guitarist, Musician, Smasher
 	cafe_tourist HOOPSTER, DWAYNE_U, SPRITE_COOL_DUDE, OlivineCafeTouristDwayneText
 	cafe_tourist LINEBACKER, TANK, SPRITE_LINEBACKER, OlivineCafeTouristTankText
 	cafe_tourist GUITARIST_U, JOAN, SPRITE_ROCKER, OlivineCafeTouristJoanText
 	cafe_tourist MUSICIAN, ELIO, SPRITE_MUSICIAN, OlivineCafeTouristElioText
 	cafe_tourist SMASHER, STEFFI, SPRITE_BEACH_GIRL, OlivineCafeTouristSteffiText
-; Friday: Breeders, Scientist, Maid
+; Breeders, Scientist, Maid
 	cafe_tourist BREEDER_M, TOBIAS, SPRITE_POKEFAN_M, OlivineCafeTouristTobiasText
 	cafe_tourist BREEDER_F, PETRA, SPRITE_BREEDER, OlivineCafeTouristPetraText
 	cafe_tourist SCIENTIST_F, INGRID, SPRITE_SCIENTIST_F, OlivineCafeTouristIngridText
 	cafe_tourist MAID, BELLA, SPRITE_WAITRESS, OlivineCafeTouristBellaText
-; Saturday: Ace Trainers
+; Ace Trainers
 	cafe_tourist ACE_TRAINER_U_M, CEDRIC, SPRITE_ACE_TRAINER_M, OlivineCafeTouristCedricText
 	cafe_tourist ACE_TRAINER_U_M_D, MARCUS, SPRITE_ACE_TRAINER_M, OlivineCafeTouristMarcusText
 	cafe_tourist ACE_TRAINER_U_F, ELENA, SPRITE_ACE_TRAINER_F, OlivineCafeTouristElenaText
 	cafe_tourist ACE_TRAINER_U_F_D, NIA, SPRITE_ACE_TRAINER_F, OlivineCafeTouristNiaText
 DEF NUM_OLIVINE_CAFE_TOURISTS EQU (@ - OlivineCafeTourists) / 5
 
-OlivineCafeTouristPools:
-; first entry, count (Sunday: anyone from the week)
-	db  0, NUM_OLIVINE_CAFE_TOURISTS ; SUNDAY
-	db  0, 3 ; MONDAY
-	db  3, 4 ; TUESDAY
-	db  7, 3 ; WEDNESDAY
-	db 10, 5 ; THURSDAY
-	db 15, 4 ; FRIDAY
-	db 19, 4 ; SATURDAY
-
-OlivineCafePickTouristAsm:
-	call GetWeekday
-	ld c, a
-	ld b, 0
-	ld hl, OlivineCafeTouristPools
-	add hl, bc
-	add hl, bc
-	ld a, [hli]
+OlivineCafeUpdateTouristAsm:
+; work out the current half-day slot: day * 2 + (0 = 5 AM-5 PM, 1 = 5 PM-5 AM)
+	ld a, [wCurDay]
 	ld b, a
-	ld a, [hl]
+	ldh a, [hHours]
+	cp MORN_HOUR
+	jr nc, .not_early
+	dec b ; before 5 AM still belongs to the previous evening
+	ld c, 1
+	jr .got_half
+.not_early
+	cp EVE_HOUR
+	ld c, 0
+	jr c, .got_half
+	inc c
+.got_half
+	ld a, b
+	add a
+	add c
+	ld hl, wOlivineCafeTouristSlot
+	cp [hl]
+	jr z, .set_sprite
+	ld [hl], a
+	; new slot: pick anyone but the previous visitor
+	ld a, [wOlivineCafeTourist]
+	and $7f
+	ld b, a
+	ld a, NUM_OLIVINE_CAFE_TOURISTS - 1
 	call RandomRange
-	add b
-	ld [wOlivineCafeTouristToday], a
+	cp b
+	jr c, .store
+	inc a
+.store
+	ld [wOlivineCafeTourist], a ; also clears the battled bit
+.set_sprite
+	call OlivineCafeGetTouristEntry
+	inc hl
+	inc hl
+	ld a, [hl]
+	ld [wVariableSprites + SPRITE_COPYCAT - SPRITE_VARS], a
 	ret
 
 OlivineCafeGetTouristEntry:
-; returns hl = today's entry in OlivineCafeTourists
-	ld a, [wOlivineCafeTouristToday]
+; returns hl = the current visitor's entry in OlivineCafeTourists
+	ld a, [wOlivineCafeTourist]
+	and $7f
 	cp NUM_OLIVINE_CAFE_TOURISTS
 	jr c, .ok
 	xor a
@@ -130,12 +144,18 @@ OlivineCafeGetTouristEntry:
 	rst AddNTimes
 	ret
 
-OlivineCafeSetTouristSpriteAsm:
-	call OlivineCafeGetTouristEntry
-	inc hl
-	inc hl
-	ld a, [hl]
-	ld [wVariableSprites + SPRITE_COPYCAT - SPRITE_VARS], a
+OlivineCafeCheckBattledTouristAsm:
+	ld a, [wOlivineCafeTourist]
+	rlca
+	and 1
+	ldh [hScriptVar], a
+	xor a
+	ldh [hScriptVar + 1], a
+	ret
+
+OlivineCafeSetBattledTouristAsm:
+	ld hl, wOlivineCafeTourist
+	set 7, [hl]
 	ret
 
 OlivineCafeLoadTouristAsm:
@@ -187,9 +207,9 @@ OlivineCafeTouristGreetingText:
 
 OlivineCafeTouristRefusedText:
 	text "Oh, that's a pity."
-	line "I'm here all day"
-	cont "if you change"
-	cont "your mind!"
+	line "I'll be here a"
+	cont "while if you"
+	cont "change your mind!"
 	done
 
 OlivineCafeTouristSeenText:
@@ -204,7 +224,7 @@ OlivineCafeTouristAfterText:
 	cont "are tough."
 
 	para "I'll be heading"
-	line "home tomorrow."
+	line "off soon."
 	done
 
 OlivineCafeTouristVolkanText:
