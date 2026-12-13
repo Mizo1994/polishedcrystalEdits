@@ -83,9 +83,9 @@ BattleAnimFrameData:
 	dw .Frameset_50 ; 50
 	dw .Frameset_51 ; 51
 	dw .Frameset_52 ; 52
-	dw .Frameset_SteamPuffSmall ; BATTLEANIMFRAMESET_STEAM_PUFF_SMALL
+	dw .Frameset_53 ; 53
 	dw .Frameset_54 ; 54
-	dw .Frameset_RockPolish5DegR ; 55 (Rock Polish)
+	dw .Frameset_55 ; 55
 	dw .Frameset_56 ; 56
 	dw .Frameset_57 ; 57
 	dw .Frameset_58 ; 58
@@ -247,6 +247,8 @@ BattleAnimFrameData:
 	dw .Frameset_RockPolish5DegRYFlip ; BATTLEANIMFRAMESET_ROCK_POLISH_5_DEG_R_Y_FLIP
 	dw .Frameset_RockPolish45DegRYFlip ; BATTLEANIMFRAMESET_ROCK_POLISH_45_DEG_R_Y_FLIP
 	dw .Frameset_RockPolish85DegRYFlip ; BATTLEANIMFRAMESET_ROCK_POLISH_85_DEG_R_Y_FLIP
+	dw .Frameset_SteamPuffSmall ; BATTLEANIMFRAMESET_STEAM_PUFF_SMALL
+	dw .Frameset_RockPolish5DegR ; BATTLEANIMFRAMESET_ROCK_POLISH_5DEG_R
 ; VAR3 animations start here -------
 	dw .Frameset_BugBuzz                 ; BATTLEANIMFRAMESET_BUG_BUZZ
 	dw .Frameset_PoisonJab               ; BATTLEANIMFRAMESET_POISON_JAB
@@ -824,9 +826,10 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_63,  1
 	battleoamend
 
-.Frameset_SteamPuffSmall:
-	battleoamframe BATTLEANIMOAMSET_20,  2
-	battleoamend
+.Frameset_53:
+	battleoamframe BATTLEANIMOAMSET_63,  7
+	battleoamframe BATTLEANIMOAMSET_64,  7
+	battleoamrestart
 
 .Frameset_54:
 	battleoamframe BATTLEANIMOAMSET_65,  1
@@ -1824,6 +1827,10 @@ BattleAnimFrameData:
 
 .Frameset_ShockWaveSparks:
 	battleoamframe BATTLEANIMOAMSET_82,  8
+	battleoamend
+
+.Frameset_SteamPuffSmall:
+	battleoamframe BATTLEANIMOAMSET_20,  2
 	battleoamend
 
 .Frameset_RockPolish5DegR:
