@@ -18,6 +18,4 @@ LeafBladeUsers:
 	dp VILEPLUME
 	dp BELLOSSOM
 	dp CELEBI
-	dp CYNDAQUIL ; test
-	dp TOTODILE ; test
 	dw 0

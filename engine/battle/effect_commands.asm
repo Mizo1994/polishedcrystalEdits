@@ -6950,9 +6950,14 @@ CheckBattleAnimSubstitution:
 	jp .check_species_list
 .not_dig
 	cp POWER_WHIP_WOOD_HAMMER
+	jr nz, .not_power_whip
 	ld de, ANIM_WOOD_HAMMER
 	ld hl, WoodHammerUsers
-	jp z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_MEGAHORN
+	ld hl, MegahornUsers
+	jp .check_species_list
+.not_power_whip
 	cp THUNDERPUNCH_THUNDER_FANG
 	ld de, ANIM_THUNDERFANG
 	ld hl, ElemFangUsers

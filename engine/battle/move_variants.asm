@@ -40,6 +40,7 @@ INCLUDE "data/pokemon/triple_arrows_users.asm"
 INCLUDE "data/pokemon/armor_cannon_users.asm"
 INCLUDE "data/pokemon/bitter_blade_users.asm"
 INCLUDE "data/pokemon/wood_hammer_users.asm"
+INCLUDE "data/pokemon/megahorn_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -330,6 +331,9 @@ MoveStatVariants:
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	dw BitterBladeUsers
 	db FIRE, 0
+	db POWER_WHIP_WOOD_HAMMER
+	dw MegahornUsers
+	db BUG, 0
 	db 0
 
 GetMoveVariantStats::
@@ -854,6 +858,8 @@ MoveNameVariants:
 	dw BitterBladeUsers, .BitterBlade
 	db POWER_WHIP_WOOD_HAMMER
 	dw WoodHammerUsers, .WoodHammer
+	db POWER_WHIP_WOOD_HAMMER
+	dw MegahornUsers, .Megahorn
 	db FIRE_PUNCH_FIRE_FANG
 	dw ElemFangUsers, .FireFang
 	db ICE_PUNCH_ICE_FANG
@@ -896,6 +902,7 @@ MoveNameVariants:
 .PsyshieldBash: db "Psyshld Bash@"
 .EsperWing:   db "Esper Wing@"
 .WoodHammer:  db "Wood Hammer@"
+.Megahorn:    db "Megahorn@"
 .LeafBlade:   db "Leaf Blade@"
 .ShadowBone:  db "Shadow Bone@"
 .AquaCutter:  db "Aqua Cutter@"
@@ -1003,9 +1010,24 @@ GetCrabhammerFormIndex::
 	jr GetListMovesFormIndex
 
 GetPowerWhipFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Power Whip, 1 Wood Hammer.
+; Uses wListMovesSpecies/Form. Returns a = 0 Power Whip, 1 Wood Hammer,
+; 2 Megahorn.
+	ld a, [wListMovesSpecies]
+	ld c, a
+	ld a, [wListMovesForm]
+	ld b, a
+	push bc
 	ld hl, WoodHammerUsers
-	jr GetListMovesFormIndex
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ld a, 1
+	ret c
+	ld hl, MegahornUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 2
+	ret c
+	xor a
+	ret
 
 GetRecoverFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Recover, 1 Softboiled/Milk Drink.

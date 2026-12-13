@@ -16,5 +16,4 @@ AquaCutterUsers:
 	dp DEWOTT
 	dp SAMUROTT
 	dp SAMUROTT, HISUIAN_FORM
-	dp TOTODILE ; test
 	dw 0

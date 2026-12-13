@@ -229,7 +229,7 @@
 	const SACRED_FIRE   ; $dd
 	const MAGNITUDE     ; $de
 	const DYNAMICPUNCH  ; $df
-	const MEGAHORN      ; $e0
+	const MYSTIC_FIRE   ; $e0 (was Megahorn, which now shares Power Whip's slot)
 	const DRAGONBREATH  ; $e1
 	const BATON_PASS    ; $e2
 	const ENCORE        ; $e3
@@ -313,6 +313,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_WOOD_HAMMER        ; (Power Whip move ID, Wood Hammer users)
 	const ANIM_ARMOR_CANNON       ; (Hydro Pump move ID, Armor Cannon users)
 	const ANIM_BITTER_BLADE       ; (Leech Life move ID, Bitter Blade users)
+	const ANIM_MEGAHORN           ; (Power Whip move ID, Megahorn users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

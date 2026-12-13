@@ -14,9 +14,6 @@ PollenPuffUsers:
 	dp SKIPLOOM
 	dp JUMPLUFF
 	dp CELEBI
-	dp CHIKORITA ; test
-	dp CYNDAQUIL ; test
-	dp TOTODILE ; test
 	dp COTTONEE
 	dp WHIMSICOTT
 	dw 0

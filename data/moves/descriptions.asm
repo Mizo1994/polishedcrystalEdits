@@ -224,7 +224,7 @@ MoveDescriptions::
 	dw SacredFireDescription
 	dw MagnitudeDescription
 	dw DynamicpunchDescription
-	dw MegahornDescription
+	dw MysticFireDescription
 	dw DragonbreathDescription
 	dw BatonPassDescription
 	dw EncoreDescription
@@ -1250,6 +1250,11 @@ MagnitudeDescription:
 MegahornDescription:
 	text "A powerful charge"
 	next "attack."
+	done
+
+MysticFireDescription:
+	text "Mystic flames that"
+	next "lower Sp. Atk."
 	done
 
 PowerWhipDescription:

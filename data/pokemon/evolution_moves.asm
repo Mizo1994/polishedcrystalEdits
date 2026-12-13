@@ -37,7 +37,7 @@ EvolutionMoves::
 	db NO_MOVE      ; CLEFAIRY
 	db NO_MOVE      ; CLEFABLE
 	db NO_MOVE      ; VULPIX
-	db NASTY_PLOT   ; NINETALES
+	db MYSTIC_FIRE  ; NINETALES
 	db NO_MOVE      ; JIGGLYPUFF
 	db NO_MOVE      ; WIGGLYTUFF
 	db NO_MOVE      ; ZUBAT
@@ -293,7 +293,7 @@ endc
 	db NO_MOVE      ; OVERQWIL
 	db NO_MOVE      ; DUDUNSPARCE
 	db NO_MOVE      ; FARIGIRAF
-	db MEGAHORN     ; CLODSIRE
+	db POWER_WHIP_WOOD_HAMMER     ; CLODSIRE
 	db SHADOW_CLAW  ; ANNIHILAPE
 	db NO_MOVE      ; TORKOAL
 	db NO_MOVE      ; FEEBAS

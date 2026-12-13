@@ -223,7 +223,7 @@ MoveNames::
 	li "Sacred Fire"
 	li "Magnitude"
 	li "DynamicPunch"
-	li "Megahorn"
+	li "Mystic Fire"
 	li "DragonBreath"
 	li "Baton Pass"
 	li "Encore"

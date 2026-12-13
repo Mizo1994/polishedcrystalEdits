@@ -419,7 +419,10 @@ GetMoveDesc:
 	and a
 	ld hl, PowerWhipDescription
 	ret z
+	dec a
 	ld hl, WoodHammerDescription
+	ret z
+	ld hl, MegahornDescription
 	ret
 
 .not_power_whip

@@ -4,5 +4,4 @@
 
 TripleArrowsUsers:
 	dp DECIDUEYE, HISUIAN_FORM
-	dp CHIKORITA ; test
 	dw 0
