@@ -1030,9 +1030,30 @@ GetFlameChargeFormIndex::
 	jr GetListMovesFormIndex
 
 GetCrabhammerFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Crabhammer, 1 Triple Arrows.
+; Uses wListMovesSpecies/Form. Returns a = 0 Crabhammer, 1 Triple Arrows,
+; 2 Shadow Bone, 3 Aqua Cutter.
+	ld a, [wListMovesSpecies]
+	ld c, a
+	ld a, [wListMovesForm]
+	ld b, a
+	push bc
 	ld hl, TripleArrowsUsers
-	jr GetListMovesFormIndex
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ld a, 1
+	ret c
+	push bc
+	ld hl, ShadowBoneUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ld a, 2
+	ret c
+	ld hl, AquaCutterUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 3
+	ret c
+	xor a
+	ret
 
 GetPowerWhipFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Power Whip, 1 Wood Hammer,

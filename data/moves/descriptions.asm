@@ -727,13 +727,23 @@ RecoverDescription:
 	done
 
 CrabhammerDescription:
-	text "High crit ratio."
-	next "May lower Defense."
+	text "Pincer smash, high"
+	next "crit. May cut Def."
+	done
+
+ShadowBoneDescription:
+	text "Bone strike, high"
+	next "crit. May cut Def."
+	done
+
+AquaCutterDescription:
+	text "Water slash, high"
+	next "crit. May cut Def."
 	done
 
 TripleArrowsDescription:
-	text "May lower Defense."
-	next "May cause flinch."
+	text "Arrow volley. May"
+	next "cut Def. or flinch."
 	done
 
 TauntDescription:

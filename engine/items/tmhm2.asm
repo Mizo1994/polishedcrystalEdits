@@ -453,13 +453,18 @@ GetMoveDesc:
 .not_power_whip
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jr nz, .not_crabhammer
-	; Crabhammer's slot doubles as Triple Arrows (Shadow Bone and Aqua Cutter
-	; share Crabhammer's description)
+	; Crabhammer's slot doubles as Triple Arrows, Shadow Bone and Aqua Cutter
 	farcall GetCrabhammerFormIndex
 	and a
 	ld hl, CrabhammerDescription
 	ret z
+	dec a
 	ld hl, TripleArrowsDescription
+	ret z
+	dec a
+	ld hl, ShadowBoneDescription
+	ret z
+	ld hl, AquaCutterDescription
 	ret
 
 .not_crabhammer
