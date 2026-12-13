@@ -10,4 +10,5 @@ LeafBladeUsers:
 	dp LEAFEON
 	dp FARFETCH_D
 	dp SIRFETCH_D
+	dp VICTREEBEL
 	dw 0
