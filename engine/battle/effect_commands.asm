@@ -1249,7 +1249,21 @@ BattleCommand_critical:
 	ld hl, CriticalHitMoves
 	call IsInByteArray
 	pop bc
+	jr c, .crit_move
+	; only the Esper Wing variant of Flame Charge has a high critical hit ratio
+	push bc
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp FLAME_CHARGE_ESPER_WING
+	jr z, .esper_wing
+	and a ; no carry
+	jr .esper_wing_done
+.esper_wing
+	farcall CheckUserIsEsperWingUser
+.esper_wing_done
+	pop bc
 	jr nc, .ScopeLens
+.crit_move
 
 ; +1 critical level
 	inc c

@@ -349,6 +349,18 @@ CheckUserIsWorkUpUser::
 	ld hl, WorkUpUsers
 	jmp GetSpeciesAndFormIndexFromHL
 
+CheckUserIsEsperWingUser::
+; Carry if the user's Flame Charge is Esper Wing (high critical hit ratio).
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	ld hl, EsperWingUsers
+	jmp GetSpeciesAndFormIndexFromHL
+
 CheckUserMoveIsSound::
 ; Carry if the user's current move is a sound move. Sing and Supersonic are
 ; sound moves unless the user uses them as Hypnosis, Confuse Ray or Sweet Kiss.
@@ -869,6 +881,11 @@ GetBarrierFormIndex::
 GetDrillPeckFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Drill Peck, 1 Leaf Blade.
 	ld hl, LeafBladeUsers
+	jr GetListMovesFormIndex
+
+GetFlameChargeFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Flame Charge, 1 Esper Wing.
+	ld hl, EsperWingUsers
 	jr GetListMovesFormIndex
 
 GetRecoverFormIndex::

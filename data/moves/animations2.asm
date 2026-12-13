@@ -1141,7 +1141,7 @@ BattleAnim2_PsyshieldBash:
 
 BattleAnim2_ShadowBone:
 	; ported from Pokemon Coral
-	anim_3gfx ANIM_GFX_HIT, ANIM_GFX_MISC, ANIM_GFX_FIRE
+	anim_3gfx ANIM_GFX_HIT_2, ANIM_GFX_MISC, ANIM_GFX_FIRE
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_WILL_O_WISP
 	anim_bgp $1b
 	anim_sound 6, 2, SFX_HYDRO_PUMP

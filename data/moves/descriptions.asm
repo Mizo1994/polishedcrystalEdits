@@ -1011,6 +1011,11 @@ DrillPeckDescription:
 	next "High crit ratio."
 	done
 
+EsperWingDescription:
+	text "Ups user's Speed."
+	next "High crit ratio."
+	done
+
 
 LeechSeedDescription:
 	text "Steals HP from the"

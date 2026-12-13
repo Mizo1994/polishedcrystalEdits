@@ -401,6 +401,17 @@ GetMoveDesc:
 	ret
 
 .not_drill_peck
+	cp FLAME_CHARGE_ESPER_WING
+	jr nz, .not_flame_charge
+	; Flame Charge's slot doubles as Esper Wing
+	farcall GetFlameChargeFormIndex
+	and a
+	ld hl, FlameChargeDescription
+	ret z
+	ld hl, EsperWingDescription
+	ret
+
+.not_flame_charge
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
