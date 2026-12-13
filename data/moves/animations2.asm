@@ -1353,6 +1353,56 @@ BattleAnim2_TripleArrows:
 	anim_wait 32
 	anim_ret
 
+BattleAnim2_HighHorsepower:
+	; wind streaks rush across the screen like Extreme Speed's dash, then one
+	; massive stomp kick drives down onto the target: a flash, a big hit, Rock
+	; Smash's debris and Bulldoze's heavy ground shake
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_BROWN
+	anim_3gfx ANIM_GFX_HIT, ANIM_GFX_WIND_BG, ANIM_GFX_ROCKS
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_AGILITY, 8, 24, $10
+	anim_obj ANIM_OBJ_AGILITY, 8, 48, $2
+	anim_obj ANIM_OBJ_AGILITY, 8, 88, $8
+	anim_wait 4
+	anim_obj ANIM_OBJ_AGILITY, 8, 32, $6
+	anim_obj ANIM_OBJ_AGILITY, 8, 56, $c
+	anim_obj ANIM_OBJ_AGILITY, 8, 80, $4
+	anim_obj ANIM_OBJ_AGILITY, 8, 104, $e
+	anim_wait 6
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_AGILITY, 8, 40, $a
+	anim_obj ANIM_OBJ_AGILITY, 8, 72, $2
+	anim_wait 24
+	; the streaks clear so the kick and debris have room
+	; (only 10 animation objects can be on screen at once)
+	anim_clearobjs
+	anim_wait 1
+	; the stomp kick comes down from above onto the target
+	anim_sound 0, 1, SFX_STOMP
+	anim_obj ANIM_OBJ_KICK, 136, 8, $0
+	anim_setobj $1, $1
+	anim_wait 10
+	; one huge impact
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 52, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 52, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 52, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 52, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 52, $9c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 52, $d0
+	anim_wait 4
+	; the ground heaves (Bulldoze's shake)
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $40, $3, $0
+.loop
+	anim_sound 0, 1, SFX_EMBER
+	anim_wait 8
+	anim_loop 6, .loop
+	anim_incbgeffect ANIM_BG_SHAKE_SCREEN_Y
+	anim_wait 16
+	anim_ret
+
 BattleAnim2_AquaCutter:
 	; Leaf Blade's three slashes in water blue, with bubble splashes in place
 	; of the leaves and a spray of droplets on the last cut

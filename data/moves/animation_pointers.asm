@@ -306,6 +306,7 @@ endc
 	fardw2 BattleAnim2_ShadowBone
 	fardw2 BattleAnim2_AquaCutter
 	fardw2 BattleAnim2_TripleArrows
+	fardw2 BattleAnim2_HighHorsepower
 	fardw2 BattleAnim2_WoodHammer
 	fardw2 BattleAnim2_ArmorCannon
 	fardw2 BattleAnim2_BitterBlade

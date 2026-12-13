@@ -37,6 +37,7 @@ INCLUDE "data/pokemon/leaf_blade_users.asm"
 INCLUDE "data/pokemon/shadow_bone_users.asm"
 INCLUDE "data/pokemon/aqua_cutter_users.asm"
 INCLUDE "data/pokemon/triple_arrows_users.asm"
+INCLUDE "data/pokemon/high_horsepower_users.asm"
 INCLUDE "data/pokemon/armor_cannon_users.asm"
 INCLUDE "data/pokemon/bitter_blade_users.asm"
 INCLUDE "data/pokemon/wood_hammer_users.asm"
@@ -217,6 +218,20 @@ CheckUserIsTripleArrowsUser::
 	pop hl
 	ret
 
+CheckUserIsHighHorsepowerUser::
+; Carry if the Pokemon using the current move is a High Horsepower user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, HighHorsepowerUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 AdjustBattleMoveType:
 ; Some moves have a different type and accuracy depending on the Pokemon using
 ; them (see MoveStatVariants). Update the move struct being built.
@@ -325,6 +340,9 @@ MoveStatVariants:
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw TripleArrowsUsers
 	db FIGHTING, 100
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	dw HighHorsepowerUsers
+	db GROUND, 95
 	db HYDRO_PUMP_ARMOR_CANNON
 	dw ArmorCannonUsers
 	db FIRE, 100
@@ -402,7 +420,8 @@ INCLUDE "data/moves/critical_hit_moves.asm"
 
 CheckHighCritMove::
 ; Carry if the current move has a high critical hit ratio. Crabhammer's slot
-; does, except as Triple Arrows; Flame Charge's slot does only as Esper Wing.
+; does, except as Triple Arrows or High Horsepower; Flame Charge's slot does
+; only as Esper Wing.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp FLAME_CHARGE_ESPER_WING
@@ -418,12 +437,16 @@ CheckHighCritMove::
 	ret nz
 	call CheckUserIsTripleArrowsUser
 	ccf
+	ret nc
+	call CheckUserIsHighHorsepowerUser
+	ccf
 	ret
 
 CheckUserUsesTripleArrows:
 ; Carry if the current move is Crabhammer's slot used for a move with the 30%
 ; flinch chance: Triple Arrows and plain Crabhammer, but not Shadow Bone or
-; Aqua Cutter.
+; Aqua Cutter. High Horsepower users also get carry here; their chance is 20%
+; (see BattleCommand_posthiteffects).
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
@@ -896,6 +919,8 @@ MoveNameVariants:
 	dw AquaCutterUsers, .AquaCutter
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw TripleArrowsUsers, .TripleArrows
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	dw HighHorsepowerUsers, .HighHorsepower
 	db HYDRO_PUMP_ARMOR_CANNON
 	dw ArmorCannonUsers, .ArmorCannon
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
@@ -951,6 +976,7 @@ MoveNameVariants:
 .ShadowBone:  db "Shadow Bone@"
 .AquaCutter:  db "Aqua Cutter@"
 .TripleArrows: db "TripleArrows@"
+.HighHorsepower: db "HiHorsePower@"
 .ArmorCannon: db "Armor Cannon@"
 .BitterBlade: db "Bitter Blade@"
 .FireFang:    db "Fire Fang@"
@@ -1075,7 +1101,7 @@ GetFlameChargeFormIndex::
 
 GetCrabhammerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Crabhammer, 1 Triple Arrows,
-; 2 Shadow Bone, 3 Aqua Cutter.
+; 2 Shadow Bone, 3 Aqua Cutter, 4 High Horsepower.
 	ld a, [wListMovesSpecies]
 	ld c, a
 	ld a, [wListMovesForm]
@@ -1092,9 +1118,15 @@ GetCrabhammerFormIndex::
 	pop bc
 	ld a, 2
 	ret c
+	push bc
 	ld hl, AquaCutterUsers
 	call GetSpeciesAndFormIndexFromHL
+	pop bc
 	ld a, 3
+	ret c
+	ld hl, HighHorsepowerUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 4
 	ret c
 	xor a
 	ret

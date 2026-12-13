@@ -649,6 +649,7 @@ endc
 	learnset 20, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes → similar move
 	learnset 23, METAL_CLAW ; Sand Tomb → HGSS tutor move
 	learnset 26, SLASH
+	learnset 28, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 30, DIG_PHANTOM_FORCE_DIVE
 	learnset 34, GYRO_BALL
 	learnset 38, SWORDS_DANCE
@@ -693,6 +694,7 @@ endc
 	learnset 24, SUPER_FANG ; Sand Tomb → HGSS tutor move
 	learnset 25, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense → TM move
 	learnset 28, METAL_CLAW ; Slash → TM move
+	learnset 30, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 36, DRILL_RUN
 	learnset 38, GYRO_BALL
@@ -1574,6 +1576,7 @@ endc
 	learnset 1, TAUNT
 	learnset 23, ICE_PUNCH_ICE_FANG
 	learnset 32, DYNAMICPUNCH
+	learnset 38, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 43, EARTH_POWER ; Mind Reader → Poliwhirl move
 	learnset 53, CROSS_CHOP ; Circle Throw → similar
 	learnset 64, DRAIN_PUNCH
@@ -1804,6 +1807,7 @@ endc
 	learnset 18, ANCIENTPOWER ; Smack Down → HGSS tutor move
 	learnset 22, BULLDOZE
 	learnset 24, ROCK_BLAST ; Self-Destruct → Rock Blast
+	learnset 26, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 28, SANDSTORM ; Stealth Rock → TM move
 	learnset 30, ROCK_SLIDE ; Rock Blast → TM move
 	learnset 34, EARTHQUAKE
@@ -1826,6 +1830,7 @@ endc
 	learnset 18, ANCIENTPOWER ; Smack Down → HGSS tutor move
 	learnset 22, BULLDOZE
 	learnset 24, ROCK_BLAST ; Self-Destruct → Rock Blast
+	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 30, SANDSTORM ; Stealth Rock → TM move
 	learnset 34, ROCK_SLIDE ; Rock Blast → TM move
 	learnset 40, EARTHQUAKE
@@ -1850,6 +1855,7 @@ endc
 	learnset 18, ANCIENTPOWER ; Smack Down → HGSS tutor move
 	learnset 22, BULLDOZE
 	learnset 24, ROCK_BLAST ; Self-Destruct → Rock Blast
+	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 30, SANDSTORM ; Stealth Rock → TM move
 	learnset 34, ROCK_SLIDE ; Rock Blast → TM move
 	learnset 40, EARTHQUAKE
@@ -1873,6 +1879,7 @@ endc
 	learnset 18, ANCIENTPOWER ; Smack Down → HGSS tutor move
 	learnset 22, THUNDERPUNCH_THUNDER_FANG
 	learnset 24, ROCK_BLAST ; Self-Destruct → Rock Blast
+	learnset 26, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 28, SANDSTORM ; Stealth Rock → TM move
 	learnset 30, ROCK_SLIDE ; Rock Blast → TM move
 	learnset 34, WILD_CHARGE ; Discharge → new move
@@ -1895,6 +1902,7 @@ endc
 	learnset 18, ANCIENTPOWER ; Smack Down → HGSS tutor move
 	learnset 22, THUNDERPUNCH_THUNDER_FANG
 	learnset 24, ROCK_BLAST ; Self-Destruct → Rock Blast
+	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 30, SANDSTORM ; Stealth Rock → TM move
 	learnset 34, ROCK_SLIDE ; Rock Blast → TM move
 	learnset 40, WILD_CHARGE ; Discharge → new move
@@ -1919,6 +1927,7 @@ endc
 	learnset 18, ANCIENTPOWER ; Smack Down → HGSS tutor move
 	learnset 22, THUNDERPUNCH_THUNDER_FANG
 	learnset 24, ROCK_BLAST ; Self-Destruct → Rock Blast
+	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 30, SANDSTORM ; Stealth Rock → TM move
 	learnset 34, ROCK_SLIDE ; Rock Blast → TM move
 	learnset 40, WILD_CHARGE ; Discharge → new move
@@ -1939,6 +1948,7 @@ endc
 	learnset 17, FLAME_CHARGE_ESPER_WING ; Stomp → Flame Charge
 	learnset 21, LOW_KICK ; Flame Charge → event move
 	learnset 25, FIRE_SPIN
+	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 29, BODY_SLAM
 	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 33, BITE ; Inferno → egg move
@@ -1960,6 +1970,7 @@ endc
 	learnset 17, STOMP
 	learnset 21, HEALINGLIGHT ; Heal Pulse → similar move
 	learnset 25, PSYBEAM
+	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 29, BODY_SLAM
 	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 33, DAZZLINGLEAM
@@ -1983,6 +1994,7 @@ endc
 	learnset 17, FLAME_CHARGE_ESPER_WING ; Stomp → Flame Charge
 	learnset 21, LOW_KICK ; Flame Charge → event move
 	learnset 25, FIRE_SPIN
+	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 29, BODY_SLAM
 	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 33, BITE ; Inferno → egg move
@@ -2008,6 +2020,7 @@ endc
 	learnset 17, STOMP
 	learnset 21, HEALINGLIGHT ; Heal Pulse → similar move
 	learnset 25, PSYBEAM
+	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 29, BODY_SLAM
 	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 33, DAZZLINGLEAM
@@ -2946,6 +2959,7 @@ endc
 	learnset 33, BODY_SLAM ; Drill Run → Take Down
 	learnset 35, DRILL_RUN
 	learnset 37, STONE_EDGE ; Take Down → Stone Edge
+	learnset 39, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 41, DOUBLE_EDGE ; Double Edge → event move
 	learnset 45, EARTHQUAKE
 	learnset 49, CLOSE_COMBAT ; Megahorn → new move
@@ -2970,6 +2984,7 @@ endc
 	learnset 33, BODY_SLAM ; Drill Run → Take Down
 	learnset 35, DRILL_RUN
 	learnset 37, STONE_EDGE ; Take Down → Stone Edge
+	learnset 39, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 41, DOUBLE_EDGE ; Double Edge → event move
 	learnset 48, EARTHQUAKE
 	learnset 55, CLOSE_COMBAT ; Megahorn → new move
@@ -3286,6 +3301,7 @@ endc
 	learnset 30, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 33, FEINT_ATTACK ; Submission → egg moves
 	learnset 36, OUTRAGE ; Storm Throw → LGPE move
+	learnset 38, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 40, SWORDS_DANCE
 	learnset 43, THRASH
 	learnset 47, CLOSE_COMBAT ; Superpower → similar move
@@ -3305,6 +3321,7 @@ endc
 	learnset 35, BODY_SLAM
 	learnset 38, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 41, ZEN_HEADBUTT
+	learnset 44, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 48, SWAGGER
 	learnset 55, THRASH
 	learnset 63, DOUBLE_EDGE
@@ -3325,6 +3342,7 @@ endc
 	learnset 35, BODY_SLAM
 	learnset 38, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 41, ZEN_HEADBUTT
+	learnset 44, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 48, SWAGGER
 	learnset 55, THRASH
 	learnset 63, DOUBLE_EDGE
@@ -3345,6 +3363,7 @@ endc
 	learnset 35, BODY_SLAM
 	learnset 38, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 41, ZEN_HEADBUTT
+	learnset 44, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 48, SWAGGER
 	learnset 55, THRASH
 	learnset 63, FLARE_BLITZ
@@ -3366,6 +3385,7 @@ endc
 	learnset 35, DIG_PHANTOM_FORCE_DIVE
 	learnset 38, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 41, ZEN_HEADBUTT
+	learnset 44, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 48, SWAGGER
 	learnset 55, THRASH
 	learnset 63, AQUA_TAIL ; Wave Crash → tutor move
@@ -3654,6 +3674,7 @@ endc
 	learnset 28, REST
 	learnset 33, SLEEP_TALK
 	learnset 36, ROLLOUT
+	learnset 38, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 41, OUTRAGE ; Block → HGSS tutor move
 	learnset 44, BELLY_DRUM
 	learnset 49, CRUNCH
@@ -4617,6 +4638,7 @@ endc
 	learnset 29, ROCK_SLIDE
 	learnset 33, COUNTER
 	learnset 36, SUCKER_PUNCH
+	learnset 38, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 40, DOUBLE_EDGE
 	learnset 43, STONE_EDGE ; evolution move
 	learnset 45, POWER_WHIP_WOOD_HAMMER ; Wood Hammer (non-canon)
@@ -4806,6 +4828,7 @@ endc
 	learnset 15, HEADBUTT ; Slam → tutor move
 	learnset 19, FRESH_SNACK_RECOVER ; Mud Bomb → egg move
 	learnset 23, AMNESIA
+	learnset 26, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 29, BELLY_DRUM ; Yawn → event move
 	learnset 33, EARTHQUAKE
 	learnset 37, RAIN_DANCE
@@ -4821,6 +4844,7 @@ endc
 	learnset 15, HEADBUTT ; Slam → tutor move
 	learnset 19, FRESH_SNACK_RECOVER ; Mud Bomb → egg move
 	learnset 23, AMNESIA
+	learnset 26, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 29, BELLY_DRUM ; Yawn → event move
 	learnset 33, EARTHQUAKE
 	learnset 37, POISON_JAB
@@ -4836,6 +4860,7 @@ endc
 	learnset 15, HEADBUTT ; Slam → tutor move
 	learnset 19, FRESH_SNACK_RECOVER ; Mud Bomb → egg move
 	learnset 24, AMNESIA
+	learnset 28, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 31, BELLY_DRUM ; Yawn → event move
 	learnset 36, EARTHQUAKE
 	learnset 41, RAIN_DANCE
@@ -4997,6 +5022,7 @@ endc
 	learnset 19, PSYBEAM
 	learnset 23, AGILITY_ROCK_POLISH
 	learnset 28, DOUBLE_KICK ; Double Hit → egg move
+	learnset 30, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 32, ZEN_HEADBUTT
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, CRUNCH
@@ -5093,6 +5119,7 @@ endc
 	learnset 27, SLASH
 	learnset 30, U_TURN
 	learnset 30, TAUNT
+	learnset 33, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 35, SCREECH
 	learnset 40, X_SCISSOR
 	learnset 45, KNOCK_OFF ; Sky Uppercut → Knock Off
@@ -5114,6 +5141,7 @@ endc
 	learnset 27, SLASH ; Night Slash → Gligar move
 	learnset 30, U_TURN
 	learnset 30, TAUNT
+	learnset 33, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 35, SCREECH
 	learnset 40, X_SCISSOR
 	learnset 45, KNOCK_OFF ; Sky Uppercut → Knock Off
@@ -5300,6 +5328,7 @@ endc
 	learnset 31, PIN_MISSILE
 	learnset 34, BODY_SLAM
 	learnset 37, POWER_WHIP_WOOD_HAMMER
+	learnset 40, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 43, CLOSE_COMBAT
 	learnset 46, REVERSAL
 
@@ -5361,6 +5390,7 @@ endc
 	learnset 22, BELLY_DRUM ; Sweet Scent → egg move
 	learnset 25, PLAY_ROUGH ; Play Nice → egg move
 	learnset 29, SLASH
+	learnset 32, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 36, CHARM
 	learnset 43, REST
 	learnset 43, CRUNCH ; Snore → egg move
@@ -5384,6 +5414,7 @@ endc
 	learnset 22, BELLY_DRUM ; Sweet Scent → egg move
 	learnset 25, PLAY_ROUGH ; Play Nice → egg move
 	learnset 29, SLASH
+	learnset 34, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 38, SCARY_FACE_STRING_SHOT
 	learnset 47, REST
 	learnset 49, CRUNCH ; Snore → egg move
@@ -5402,6 +5433,7 @@ endc
 	learnset 22, ANCIENTPOWER
 	learnset 27, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
 	learnset 29, ROCK_SLIDE
+	learnset 31, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 34, PAIN_SPLIT ; Lava Plume → HGSS tutor move
 	learnset 36, AMNESIA
 	learnset 41, BODY_SLAM
@@ -5421,6 +5453,7 @@ endc
 	learnset 22, ANCIENTPOWER
 	learnset 27, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
 	learnset 29, ROCK_SLIDE
+	learnset 31, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 34, PAIN_SPLIT ; Lava Plume → HGSS tutor move
 	learnset 36, AMNESIA
 	learnset 43, BODY_SLAM
@@ -5441,6 +5474,7 @@ endc
 	learnset 21, ICY_WIND
 	learnset 24, ICICLE_CRASH ; Ice Shard → egg move
 	learnset 28, BODY_SLAM
+	learnset 31, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 35, BULLDOZE ; Mist → TM move
 	learnset 37, REVERSAL ; Earthquake → similar move
 	learnset 40, EARTHQUAKE ; Flail → Earthquake
@@ -5462,6 +5496,7 @@ endc
 	learnset 21, ICY_WIND
 	learnset 24, ICICLE_CRASH ; Ice Fang → egg move
 	learnset 28, BODY_SLAM
+	learnset 33, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 37, BULLDOZE ; Mist → TM move
 	learnset 41, THRASH
 	learnset 46, EARTHQUAKE
@@ -5691,6 +5726,7 @@ endc
 	learnset 10, ROLLOUT
 	learnset 15, MAGNITUDE ; Natural Gift → Donphan move
 	learnset 19, ENDURE
+	learnset 23, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 28, BODY_SLAM ; Take Down → TM move
 	learnset 33, CHARM
 	learnset 37, PLAY_ROUGH ; Last Resort → egg move
@@ -5709,6 +5745,7 @@ endc
 	learnset 15, MAGNITUDE ; Assurance → Magnitude
 	learnset 19, KNOCK_OFF
 	learnset 24, ANCIENTPOWER ; Slam → HGSS tutor move
+	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 30, IRON_TAIL ; Magnitude → TM move
 	learnset 37, SCARY_FACE_STRING_SHOT
 	learnset 43, EARTHQUAKE
@@ -5870,6 +5907,7 @@ evos_attacks Smeargle
 	learnset 20, GROWTH_WORK_UP
 	learnset 24, BODY_SLAM
 	learnset 29, ZEN_HEADBUTT
+	learnset 32, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 35, SEISMIC_TOSS_NIGHT_SHADE ; Captivate → egg move
 	learnset 41, GYRO_BALL
 	learnset 45, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
@@ -5966,6 +6004,7 @@ evos_attacks Smeargle
 	learnset 14, RAGE ; Chip Away → event move
 	learnset 19, ROCK_SLIDE
 	learnset 23, SCARY_FACE_STRING_SHOT
+	learnset 25, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 28, THRASH
 	learnset 30, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 30, TAUNT
@@ -5990,6 +6029,7 @@ evos_attacks Smeargle
 	learnset 14, RAGE ; Chip Away → event move
 	learnset 19, ROCK_SLIDE
 	learnset 23, SCARY_FACE_STRING_SHOT
+	learnset 25, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 28, THRASH
 	learnset 30, TAUNT
 	learnset 34, DARK_PULSE
@@ -6014,6 +6054,7 @@ evos_attacks Smeargle
 	learnset 14, RAGE ; Chip Away → event move
 	learnset 19, ROCK_SLIDE
 	learnset 23, SCARY_FACE_STRING_SHOT
+	learnset 25, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 28, THRASH
 	learnset 30, TAUNT
 	learnset 34, DARK_PULSE
@@ -6233,6 +6274,7 @@ evos_attacks Smeargle
 	learnset 28, SCREECH ; Stockpile → Screech
 	learnset 33, PROTECT ; Swallow → TM move
 	learnset 36, ROLLOUT
+	learnset 38, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 41, OUTRAGE ; Fling → HGSS tutor move
 	learnset 44, BELLY_DRUM
 	learnset 49, CRUNCH ; Natural Gift → Snorlax move
@@ -6339,6 +6381,7 @@ evos_attacks Smeargle
 	learnset 33, BODY_SLAM ; Drill Run → Take Down
 	learnset 35, DRILL_RUN
 	learnset 37, STONE_EDGE ; Take Down → Stone Edge
+	learnset 39, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 41, DOUBLE_EDGE ; Double Edge → event move
 	learnset 48, EARTHQUAKE
 	learnset 55, CLOSE_COMBAT ; Megahorn → new move
@@ -6505,6 +6548,7 @@ endc
 	learnset 21, HAIL
 	learnset 24, AVALANCHE ; Ice Fang → egg move
 	learnset 28, BODY_SLAM
+	learnset 31, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 34, ROCK_BLAST ; Double Hit → Sw/Sh move
 	learnset 37, BULLDOZE ; Mist → TM move
 	learnset 41, THRASH
@@ -6703,6 +6747,7 @@ endc
 	learnset 22, BELLY_DRUM ; Sweet Scent → egg move
 	learnset 25, PLAY_ROUGH ; Play Nice → egg move
 	learnset 29, SLASH
+	learnset 34, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 38, SCARY_FACE_STRING_SHOT
 	learnset 47, REST
 	learnset 49, EARTHQUAKE ; High Horsepower → TM move
@@ -6725,6 +6770,7 @@ endc
 	learnset 22, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 25, SHADOW_BALL ; new move
 	learnset 29, SLASH
+	learnset 34, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 38, SCARY_FACE_STRING_SHOT
 	learnset 47, REST
 	learnset 49, EARTH_POWER
@@ -6815,6 +6861,7 @@ endc
 	learnset 15, HEADBUTT ; Slam → tutor move
 	learnset 19, FRESH_SNACK_RECOVER ; Mud Bomb → egg move
 	learnset 24, AMNESIA
+	learnset 26, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 31, BELLY_DRUM ; Yawn → event move
 	learnset 36, EARTHQUAKE
@@ -7124,6 +7171,7 @@ endc
 	learnset 18, FOCUS_ENERGY
 	learnset 24, BITE
 	learnset 29, ICE_PUNCH_ICE_FANG
+	learnset 34, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 40, BODY_SLAM
 	learnset 45, ICE_BEAM
 	learnset 50, CRUNCH
@@ -7142,6 +7190,7 @@ endc
 	learnset 24, BITE
 	learnset 29, ICE_PUNCH_ICE_FANG
 	learnset 35, DRAGON_CLAW
+	learnset 38, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 42, BODY_SLAM
 	learnset 48, ICE_BEAM
 	learnset 55, CRUNCH
@@ -7222,6 +7271,7 @@ endc
 	learnset 20, LEECH_SEED
 	learnset 24, FRESH_SNACK_RECOVER
 	learnset 28, SLUDGE_BOMB
+	learnset 30, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 32, BODY_SLAM
 	learnset 36, REFLECT
 	learnset 38, BARRIER_IRON_DEFENSE_ACID_ARMOR
@@ -7553,6 +7603,7 @@ endc
 	learnset 32, STEEL_WING_PSYSHIELD_BASH
 	learnset 35, EXTREMESPEED
 	learnset 40, BULK_UP
+	learnset 42, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 45, REFLECT
 	learnset 45, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 50, CLOSE_COMBAT
@@ -8251,6 +8302,7 @@ endc
 	learnset 24, FRESH_SNACK_RECOVER
 	learnset 27, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 30, ICE_SHARD
+	learnset 35, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 40, ICICLE_CRASH
 	learnset 43, ROCK_SLIDE
 	learnset 46, CRUNCH
@@ -9090,6 +9142,7 @@ endc
 	learnset 16, STOMP
 	learnset 20, STRENGTH
 	learnset 24, COUNTER
+	learnset 26, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 28, MAGNITUDE
 	learnset 32, BODY_SLAM
 	learnset 36, EARTHQUAKE
@@ -9105,6 +9158,7 @@ endc
 	learnset 16, STOMP
 	learnset 20, STRENGTH
 	learnset 24, COUNTER
+	learnset 26, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 28, MAGNITUDE
 	learnset 34, BODY_SLAM
 	learnset 40, EARTHQUAKE
@@ -9186,6 +9240,7 @@ endc
 	learnset 26, EARTH_POWER
 	learnset 29, CURSE
 	learnset 31, BODY_SLAM
+	learnset 34, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 36, FLAMETHROWER
 	learnset 40, EARTHQUAKE
 	learnset 43, FIRE_BLAST
@@ -9203,6 +9258,7 @@ endc
 	learnset 26, EARTH_POWER
 	learnset 29, CURSE
 	learnset 31, BODY_SLAM
+	learnset 34, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 39, FLAMETHROWER
 	learnset 46, EARTHQUAKE
 	learnset 52, FIRE_BLAST

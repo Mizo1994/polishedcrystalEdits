@@ -746,6 +746,11 @@ TripleArrowsDescription:
 	next "cut Def. or flinch."
 	done
 
+HighHorsepowerDescription:
+	text "A mighty stomp"
+	next "kick. May flinch."
+	done
+
 TauntDescription:
 	text "Taunts the foe so"
 	next "it can only attack."

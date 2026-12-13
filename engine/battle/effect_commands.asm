@@ -3512,11 +3512,14 @@ BattleCommand_posthiteffects:
 	farjp ResolveOpponentBerserk
 
 .triple_arrows_flinch:
-; Triple Arrows (Crabhammer's slot for TripleArrowsUsers) has a 30% flinch
-; chance on top of the slot's Defense drop.
+; Crabhammer's slot has a 30% flinch chance as Crabhammer or Triple Arrows,
+; and 20% as High Horsepower.
 	farcall CheckTripleArrowsFlinch
 	ret nc
 	ld c, 30
+	farcall CheckUserIsHighHorsepowerUser
+	jr nc, .flinch_up
+	ld c, 20
 	; fallthrough
 .flinch_up:
 	call HasOpponentFainted
@@ -6950,6 +6953,9 @@ CheckBattleAnimSubstitution:
 	call .check_species_list
 	ld de, ANIM_TRIPLE_ARROWS
 	ld hl, TripleArrowsUsers
+	call .check_species_list
+	ld de, ANIM_HIGH_HORSEPOWER
+	ld hl, HighHorsepowerUsers
 	jp .check_species_list
 .not_crabhammer
 	cp DIG_PHANTOM_FORCE_DIVE
