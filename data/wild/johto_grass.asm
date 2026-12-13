@@ -1491,7 +1491,7 @@
 	wildmon 12, RATTATA, ALOLAN_FORM
 	wildmon 13, PIDGEY
 	wildmon 10, ABRA
-	wildmon 13, JIGGLYPUFF
+	wildmon 12, MEOWTH, GALARIAN_FORM
 	wildmon 10, DITTO
 	wildmon 10, IGGLYBUFF
 	; day
@@ -1499,7 +1499,7 @@
 	wildmon 12, RATTATA, ALOLAN_FORM
 	wildmon 13, PIDGEY
 	wildmon 10, ABRA
-	wildmon 13, JIGGLYPUFF
+	wildmon 12, MEOWTH, GALARIAN_FORM
 	wildmon 10, DITTO
 	wildmon 10, TOGEPI
 	; nite
@@ -1547,7 +1547,7 @@
 	wildmon 6, PIDGEY
 	wildmon 6, BELLSPROUT
 	wildmon 7, GROWLITHE
-	wildmon 6, BELLSPROUT
+	wildmon 6, PONYTA, GALARIAN_FORM
 	wildmon 7, PIDGEY
 	wildmon 7, SCYTHER
 	; day
@@ -1556,7 +1556,7 @@
 	wildmon 6, BELLSPROUT
 	wildmon 7, GROWLITHE
 	wildmon 6, VULPIX
-	wildmon 7, BELLSPROUT
+	wildmon 7, PONYTA, GALARIAN_FORM
 	wildmon 7, PICHU
 	; nite
 	wildmon 5, SPINARAK
@@ -1602,7 +1602,7 @@
 	wildmon 16, RATTATA
 	wildmon 16, RATICATE
 	wildmon 16, MAGNEMITE
-	wildmon 16, PIDGEOTTO
+	wildmon 15, PONYTA, GALARIAN_FORM
 	wildmon 13, TAUROS
 	wildmon 13, MILTANK
 	wildmon 13, PONYTA, GALARIAN_FORM
@@ -1610,7 +1610,7 @@
 	wildmon 16, RATTATA
 	wildmon 16, RATICATE
 	wildmon 16, MAGNEMITE
-	wildmon 16, PIDGEOTTO
+	wildmon 15, PONYTA, GALARIAN_FORM
 	wildmon 13, TAUROS
 	wildmon 13, MILTANK
 	wildmon 13, PONYTA
@@ -1620,7 +1620,7 @@
 	wildmon 16, MAGNEMITE
 	wildmon 16, NOCTOWL
 	wildmon 16, MEOWTH, ALOLAN_FORM
-	wildmon 16, MURKROW
+	wildmon 16, MEOWTH, GALARIAN_FORM
 	wildmon 18, MURKROW
 	end_grass_wildmons
 
