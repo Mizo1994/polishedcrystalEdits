@@ -9,4 +9,5 @@ WoodHammerUsers:
 	dp SNOVER
 	dp ABOMASNOW
 	dp SUDOWOODO
+	dp MIMIKYU
 	dw 0

@@ -8426,6 +8426,7 @@ endc
 	learnset 37, SHADOW_CLAW
 	learnset 41, SWORDS_DANCE
 	learnset 46, PLAY_ROUGH
+	learnset 48, POWER_WHIP_WOOD_HAMMER ; Wood Hammer (canon egg move)
 	learnset 50, PERISH_SONG
 	learnset 55, DIG_PHANTOM_FORCE_DIVE
 
