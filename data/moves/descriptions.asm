@@ -314,7 +314,7 @@ DoubleSlapDescription:
 	done
 
 FuryStrikesDescription:
-	text "Scratches or jabs"
+	text "Strikes the foe"
 	next "2-5 times."
 	done
 
@@ -497,8 +497,8 @@ MudSlapDescription:
 	done
 
 OctazookaDescription:
-	text "Blinding projectile"
-	next "lowers accuracy."
+	text "A blinding attack."
+	next "Lowers accuracy."
 	done
 
 AcidArmorDescription:
@@ -562,6 +562,10 @@ ToxicDescription:
 
 ConfuseRayDescription:
 SupersonicDescription:
+	text "A move that"
+	next "confuses the foe."
+	done
+
 ShockwaveDescription:
 	text "A crackling wave."
 	next "May raise Sp.Atk."
@@ -613,8 +617,8 @@ MinimizeDescription:
 	done
 
 GrowthDescription:
-	text "Ups Atk and Sp.Atk"
-	next "Grass: x2 in sun"
+	text "Raises the user's"
+	next "Atk and Sp.Atk."
 	done
 
 BulkUpDescription:
@@ -782,7 +786,7 @@ GigaImpactDescription:
 	done
 
 DigDescription:
-	text "1st turn: Burrow"
+	text "1st turn: Vanish"
 	next "2nd turn: Attack"
 	done
 
@@ -829,18 +833,18 @@ VoltSwitchDescription:
 	done
 
 FirePunchDescription:
-	text "A fiery punch. May"
-	next "cause a burn."
+	text "A fiery attack."
+	next "May cause a burn."
 	done
 
 IcePunchDescription:
-	text "An icy punch. May"
+	text "An icy attack. May"
 	next "cause freezing."
 	done
 
 ThunderpunchDescription:
-	text "An electric punch."
-	next "It may paralyze."
+	text "An electric attack"
+	next "that may paralyze."
 	done
 
 CounterDescription:
@@ -1007,7 +1011,7 @@ LeafBladeDescription:
 	done
 
 DrillPeckDescription:
-	text "A spinning peck."
+	text "A sharp strike."
 	next "High crit ratio."
 	done
 
@@ -1039,8 +1043,8 @@ TeleportDescription:
 	done
 
 DragonPulseDescription:
-	text "Attacks foe with"
-	next "a shock wave."
+	text "Fires a powerful"
+	next "burst of energy."
 	done
 
 AquaTailDescription:
@@ -1049,8 +1053,8 @@ AquaTailDescription:
 	done
 
 MetronomeDescription:
-	text "Randomly uses any"
-	next "#mon move."
+	text "Draws on the moves"
+	next "of other #mon."
 	done
 
 SkillSwapDescription:
@@ -1244,8 +1248,8 @@ MegahornDescription:
 	done
 
 PowerWhipDescription:
-	text "A violent lash"
-	next "attack."
+	text "A powerful, violent"
+	next "Grass attack."
 	done
 
 WoodHammerDescription:
