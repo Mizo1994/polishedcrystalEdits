@@ -229,7 +229,7 @@ EvosAttacks::
 	learnset 33, ZEN_HEADBUTT
 	learnset 34, MIRROR_COAT ; Iron Defense → egg move
 	learnset 37, RAIN_DANCE
-	learnset 40, HYDRO_PUMP
+	learnset 40, HYDRO_PUMP_ARMOR_CANNON
 	learnset 43, SHELL_SMASH ; Sw/Sw move
 
 	evos_attacks Wartortle
@@ -249,7 +249,7 @@ EvosAttacks::
 	learnset 40, MIRROR_COAT ; Iron Defense → egg move
 	learnset 42, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 44, RAIN_DANCE
-	learnset 48, HYDRO_PUMP
+	learnset 48, HYDRO_PUMP_ARMOR_CANNON
 	learnset 52, SHELL_SMASH ; Sw/Sw move
 
 	evos_attacks Blastoise
@@ -274,7 +274,7 @@ EvosAttacks::
 	learnset 46, MIRROR_COAT ; Iron Defense → egg move
 	learnset 48, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 53, RAIN_DANCE
-	learnset 60, HYDRO_PUMP
+	learnset 60, HYDRO_PUMP_ARMOR_CANNON
 	learnset 67, SHELL_SMASH ; Sw/Sw move
 if !DEF(FAITHFUL)
 	learnset 75, IRON_HEAD ; TM move
@@ -561,7 +561,7 @@ endc
 	learnset 30, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 35, POISON_JAB ; Mud Bomb → TM move
 	learnset 35, CRUNCH ; Mud Bomb → TM move
-	learnset 36, LEECH_LIFE_HORN_LEECH ; Gastro Acid → TM move
+	learnset 36, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Gastro Acid → TM move
 	learnset 38, IRON_TAIL ; Belch → TM move
 	learnset 41, HAZE
 	learnset 44, BULK_UP ; Coil → TM move
@@ -583,7 +583,7 @@ endc
 	learnset 35, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 39, POISON_JAB ; Mud Bomb → TM move
 	learnset 39, CRUNCH ; Mud Bomb → TM move
-	learnset 44, LEECH_LIFE_HORN_LEECH ; Gastro Acid → TM move
+	learnset 44, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Gastro Acid → TM move
 	learnset 48, IRON_TAIL ; Belch → TM move
 	learnset 51, HAZE
 	learnset 56, BULK_UP ; Coil → TM move
@@ -983,7 +983,7 @@ endc
 	learnset 25, SUPER_FANG ; Poison Fang → HGSS tutor move
 	learnset 27, MEAN_LOOK_SPIDER_WEB
 	learnset 30, HYPER_FANG
-	learnset 31, LEECH_LIFE_HORN_LEECH
+	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 33, POISON_JAB
 	learnset 35, HAZE
 	learnset 37, VENOSHOCK
@@ -1009,7 +1009,7 @@ endc
 	learnset 25, SUPER_FANG ; Poison Fang → HGSS tutor move
 	learnset 27, MEAN_LOOK_SPIDER_WEB
 	learnset 30, HYPER_FANG
-	learnset 31, LEECH_LIFE_HORN_LEECH
+	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 33, POISON_JAB
 	learnset 40, HAZE
 	learnset 46, VENOSHOCK
@@ -1096,7 +1096,7 @@ endc
 	learnset 17, FELL_STINGER ; Fury Cutter → egg move
 	learnset 20, POISON_JAB
 	learnset 22, SING_HYPNOSIS_SPORE
-	learnset 25, LEECH_LIFE_HORN_LEECH
+	learnset 25, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 27, SLASH
 	learnset 33, GROWTH_WORK_UP
 	learnset 38, GIGA_DRAIN
@@ -1117,7 +1117,7 @@ endc
 	learnset 17, FELL_STINGER ; Fury Cutter → egg move
 	learnset 20, POISON_JAB
 	learnset 22, SING_HYPNOSIS_SPORE
-	learnset 25, LEECH_LIFE_HORN_LEECH
+	learnset 25, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 29, SLASH
 	learnset 37, GROWTH_WORK_UP
 	learnset 44, GIGA_DRAIN
@@ -1140,7 +1140,7 @@ endc
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 27, STUN_SPORE ; Signal Beam → Stun Spore
 	learnset 29, SLEEP_POWDER
-	learnset 35, LEECH_LIFE_HORN_LEECH
+	learnset 35, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 37, ZEN_HEADBUTT
 	learnset 41, POISON_FANG ; Poison Fang → egg move
 	learnset 44, BATON_PASS
@@ -1162,7 +1162,7 @@ endc
 	learnset 29, SLEEP_POWDER
 	learnset 31, AIR_SLASH
 	learnset 33, HEX
-	learnset 37, LEECH_LIFE_HORN_LEECH
+	learnset 37, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 40, BATON_PASS ; Poison Fang → egg move
 	learnset 41, ZEN_HEADBUTT
 	learnset 42, GIGA_DRAIN ; Poison Fang → egg move
@@ -1365,7 +1365,7 @@ endc
 	learnset 31, RAIN_DANCE ; Soak → TM move
 	learnset 34, PSYBEAM ; Psych Up → egg move
 	learnset 37, AMNESIA
-	learnset 40, HYDRO_PUMP
+	learnset 40, HYDRO_PUMP_ARMOR_CANNON
 	learnset 42, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 43, NASTY_PLOT ; Wonder Room → SV TM move
 	learnset 46, PSYCHIC_M ; TM move
@@ -1390,7 +1390,7 @@ endc
 	learnset 33, CROSS_CHOP
 	learnset 36, PSYBEAM ; Psych Up → egg move
 	learnset 41, AMNESIA
-	learnset 46, HYDRO_PUMP
+	learnset 46, HYDRO_PUMP_ARMOR_CANNON
 	learnset 48, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 51, NASTY_PLOT ; Wonder Room → SV TM move
 	learnset 56, PSYCHIC_M ; TM move
@@ -1540,7 +1540,7 @@ endc
 	learnset 28, LOW_KICK ; Mud Shot → LGPE move
 	learnset 31, BELLY_DRUM
 	learnset 35, GROWTH_WORK_UP ; Wake-Up Slap → event move
-	learnset 38, HYDRO_PUMP
+	learnset 38, HYDRO_PUMP_ARMOR_CANNON
 	learnset 41, EARTH_POWER ; Mud Bomb → similar move
 
 	evos_attacks Poliwhirl
@@ -1559,7 +1559,7 @@ endc
 	learnset 32, LOW_KICK ; Mud Shot → LGPE move
 	learnset 37, BELLY_DRUM
 	learnset 43, GROWTH_WORK_UP ; Wake-Up Slap → event move
-	learnset 48, HYDRO_PUMP
+	learnset 48, HYDRO_PUMP_ARMOR_CANNON
 	learnset 53, EARTH_POWER ; Mud Bomb → similar move
 
 	evos_attacks Poliwrath
@@ -1766,7 +1766,7 @@ endc
 	learnset 37, SCREECH
 	learnset 40, HEX
 	learnset 43, SLUDGE_BOMB ; Sludge Wave → TM move
-	learnset 46, HYDRO_PUMP
+	learnset 46, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Tentacruel
 	learnset 1, POWER_WHIP_WOOD_HAMMER ; evolution move
@@ -1785,7 +1785,7 @@ endc
 	learnset 40, SCREECH
 	learnset 44, HEX
 	learnset 48, SLUDGE_BOMB ; Sludge Wave → TM move
-	learnset 52, HYDRO_PUMP
+	learnset 52, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks GeodudePlain
 	evo_data EVOLVE_LEVEL, 25, GRAVELER, PLAIN_FORM
@@ -1937,7 +1937,7 @@ endc
 	learnset 21, LOW_KICK ; Flame Charge → event move
 	learnset 25, FIRE_SPIN
 	learnset 29, BODY_SLAM
-	learnset 31, LEECH_LIFE_HORN_LEECH
+	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 33, BITE ; Inferno → egg move
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 37, AGILITY_ROCK_POLISH
@@ -1958,7 +1958,7 @@ endc
 	learnset 21, HEALINGLIGHT ; Heal Pulse → similar move
 	learnset 25, PSYBEAM
 	learnset 29, BODY_SLAM
-	learnset 31, LEECH_LIFE_HORN_LEECH
+	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 33, DAZZLINGLEAM
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 37, AGILITY_ROCK_POLISH
@@ -1981,7 +1981,7 @@ endc
 	learnset 21, LOW_KICK ; Flame Charge → event move
 	learnset 25, FIRE_SPIN
 	learnset 29, BODY_SLAM
-	learnset 31, LEECH_LIFE_HORN_LEECH
+	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 33, BITE ; Inferno → egg move
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 37, AGILITY_ROCK_POLISH
@@ -2006,7 +2006,7 @@ endc
 	learnset 21, HEALINGLIGHT ; Heal Pulse → similar move
 	learnset 25, PSYBEAM
 	learnset 29, BODY_SLAM
-	learnset 31, LEECH_LIFE_HORN_LEECH
+	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 33, DAZZLINGLEAM
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 37, AGILITY_ROCK_POLISH
@@ -2390,10 +2390,10 @@ endc
 	learnset 49, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense → egg move
 	learnset 52, ICE_BEAM
 	learnset 56, SHELL_SMASH
-	learnset 61, HYDRO_PUMP
+	learnset 61, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Cloyster
-	learnset 1, HYDRO_PUMP
+	learnset 1, HYDRO_PUMP_ARMOR_CANNON
 	learnset 1, SHELL_SMASH
 	learnset 1, TOXIC_SPIKES
 	learnset 1, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Spike Cannon → similar move
@@ -2939,7 +2939,7 @@ endc
 	learnset 21, BULLDOZE
 	learnset 25, ANCIENTPOWER ; Chip Away → HGSS tutor move
 	learnset 29, ROCK_BLAST
-	learnset 31, LEECH_LIFE_HORN_LEECH
+	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 33, BODY_SLAM ; Drill Run → Take Down
 	learnset 35, DRILL_RUN
 	learnset 37, STONE_EDGE ; Take Down → Stone Edge
@@ -2963,7 +2963,7 @@ endc
 	learnset 21, BULLDOZE
 	learnset 25, ANCIENTPOWER ; Chip Away → HGSS tutor move
 	learnset 29, ROCK_BLAST
-	learnset 31, LEECH_LIFE_HORN_LEECH
+	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 33, BODY_SLAM ; Drill Run → Take Down
 	learnset 35, DRILL_RUN
 	learnset 37, STONE_EDGE ; Take Down → Stone Edge
@@ -3055,7 +3055,7 @@ endc
 	learnset 40, OCTAZOOKA_MIRROR_SHOT ; Bubble Beam → TM move
 	learnset 41, DRAGON_PULSE_POLLEN_PUFF
 	learnset 46, DRAGON_DANCE
-	learnset 52, HYDRO_PUMP
+	learnset 52, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Seadra
 	evo_data EVOLVE_TRADE, DRAGON_SCALE, KINGDRA
@@ -3075,7 +3075,7 @@ endc
 	learnset 42, OCTAZOOKA_MIRROR_SHOT ; Bubble Beam → TM move
 	learnset 45, DRAGON_PULSE_POLLEN_PUFF
 	learnset 52, DRAGON_DANCE
-	learnset 60, HYDRO_PUMP
+	learnset 60, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Goldeen
 	evo_data EVOLVE_LEVEL, 33, SEAKING
@@ -3089,7 +3089,7 @@ endc
 	learnset 19, DIG_PHANTOM_FORCE_DIVE
 	learnset 21, HAZE ; Aqua Ring → egg move
 	learnset 24, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar moves
-	learnset 27, LEECH_LIFE_HORN_LEECH
+	learnset 27, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 29, AGILITY_ROCK_POLISH
 	learnset 31, DRILL_PECK_LEAF_BLADE
 	learnset 32, WATERFALL
@@ -3111,7 +3111,7 @@ endc
 	learnset 19, DIG_PHANTOM_FORCE_DIVE
 	learnset 21, HAZE ; Aqua Ring → egg move
 	learnset 24, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar moves
-	learnset 27, LEECH_LIFE_HORN_LEECH
+	learnset 27, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 29, AGILITY_ROCK_POLISH
 	learnset 31, DRILL_PECK_LEAF_BLADE
 	learnset 32, WATERFALL
@@ -3143,10 +3143,10 @@ endc
 	learnset 40, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 42, PSYCHIC_M
 	learnset 46, LIGHT_SCREEN
-	learnset 49, HYDRO_PUMP ; Cosmic Power → Hydro Pump
+	learnset 49, HYDRO_PUMP_ARMOR_CANNON ; Cosmic Power → Hydro Pump
 
 	evos_attacks Starmie
-	learnset 1, HYDRO_PUMP
+	learnset 1, HYDRO_PUMP_ARMOR_CANNON
 	learnset 1, EXTRASENSORY
 	learnset 1, WATER_GUN
 	learnset 1, RAPID_SPIN
@@ -3300,7 +3300,7 @@ endc
 	learnset 24, QUICK_ATTACK ; Payback → event move
 	learnset 29, FOCUS_ENERGY ; Work Up → LGPE move
 	learnset 35, BODY_SLAM
-	learnset 38, LEECH_LIFE_HORN_LEECH
+	learnset 38, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 41, ZEN_HEADBUTT
 	learnset 48, SWAGGER
 	learnset 55, THRASH
@@ -3320,7 +3320,7 @@ endc
 	learnset 24, DOUBLE_KICK
 	learnset 29, FOCUS_ENERGY ; Work Up → LGPE move
 	learnset 35, BODY_SLAM
-	learnset 38, LEECH_LIFE_HORN_LEECH
+	learnset 38, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 41, ZEN_HEADBUTT
 	learnset 48, SWAGGER
 	learnset 55, THRASH
@@ -3340,7 +3340,7 @@ endc
 	learnset 24, DOUBLE_KICK
 	learnset 29, FOCUS_ENERGY ; Work Up → LGPE move
 	learnset 35, BODY_SLAM
-	learnset 38, LEECH_LIFE_HORN_LEECH
+	learnset 38, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 41, ZEN_HEADBUTT
 	learnset 48, SWAGGER
 	learnset 55, THRASH
@@ -3361,7 +3361,7 @@ endc
 	learnset 29, FOCUS_ENERGY ; Work Up → LGPE move
 	learnset 35, BODY_SLAM
 	learnset 35, DIG_PHANTOM_FORCE_DIVE
-	learnset 38, LEECH_LIFE_HORN_LEECH
+	learnset 38, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 41, ZEN_HEADBUTT
 	learnset 48, SWAGGER
 	learnset 55, THRASH
@@ -3391,7 +3391,7 @@ endc
 	learnset 34, TAUNT
 	learnset 36, DRAGONBREATH ; Dragon Rage → GSC TM move
 	learnset 39, CRUNCH
-	learnset 42, HYDRO_PUMP
+	learnset 42, HYDRO_PUMP_ARMOR_CANNON
 	learnset 45, DRAGON_DANCE
 	learnset 48, HURRICANE
 	learnset 51, RAIN_DANCE
@@ -3418,7 +3418,7 @@ endc
 	learnset 37, FUTURE_SIGHT_METEOR_SHOWER ; Brine → event move
 	learnset 43, SAFEGUARD
 	learnset 45, DRAGON_DANCE
-	learnset 47, HYDRO_PUMP
+	learnset 47, HYDRO_PUMP_ARMOR_CANNON
 	learnset 50, OUTRAGE ; Sheer Cold → HGSS tutor move
 	learnset 54, MEGAHORN ; LGPE TM move
 
@@ -3476,7 +3476,7 @@ endc
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 37, SCALD ; Muddy Water → TM move
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
-	learnset 45, HYDRO_PUMP
+	learnset 45, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Jolteon
 	learnset 1, GROWL
@@ -3557,7 +3557,7 @@ endc
 	learnset 42, FUTURE_SIGHT_METEOR_SHOWER
 	learnset 44, EARTH_POWER
 	learnset 48, SHELL_SMASH
-	learnset 51, HYDRO_PUMP
+	learnset 51, HYDRO_PUMP_ARMOR_CANNON
 	learnset 55, POWER_GEM ; new move
 
 	evos_attacks Omastar
@@ -3578,7 +3578,7 @@ endc
 	learnset 52, ROCK_BLAST
 	learnset 55, EARTH_POWER
 	learnset 60, SHELL_SMASH
-	learnset 64, HYDRO_PUMP
+	learnset 64, HYDRO_PUMP_ARMOR_CANNON
 	learnset 68, POWER_GEM ; new move
 
 	evos_attacks Kabuto
@@ -3617,7 +3617,7 @@ endc
 	learnset 52, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 56, ANCIENTPOWER
 	learnset 58, CEASELESS_EDGE_STONE_AXE
-	learnset 60, LEECH_LIFE_HORN_LEECH ; Wring Out → LGPE move
+	learnset 60, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Wring Out → LGPE move
 	learnset 64, NIGHT_SLASH
 	learnset 68, SHELL_SMASH ; new move
 
@@ -4051,7 +4051,7 @@ endc
 	learnset 48, AQUA_TAIL
 	learnset 50, CLOSE_COMBAT ; Superpower → similar move
 	learnset 52, DRAGON_DANCE
-	learnset 56, HYDRO_PUMP
+	learnset 56, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Croconaw
 	evo_data EVOLVE_LEVEL, 30, FERALIGATR
@@ -4073,7 +4073,7 @@ endc
 	learnset 57, AQUA_TAIL
 	learnset 60, CLOSE_COMBAT ; Superpower → similar move
 	learnset 63, DRAGON_DANCE
-	learnset 66, HYDRO_PUMP
+	learnset 66, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Feraligatr
 	learnset 1, NIGHT_SLASH ; evolution move
@@ -4096,7 +4096,7 @@ endc
 	learnset 73, AQUA_TAIL
 	learnset 78, CLOSE_COMBAT ; Superpower → similar move
 	learnset 81, DRAGON_DANCE
-	learnset 84, HYDRO_PUMP
+	learnset 84, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Sentret
 	evo_data EVOLVE_LEVEL, 15, FURRET
@@ -4248,7 +4248,7 @@ endc
 	learnset 40, PSYCHIC_M
 	learnset 43, POISON_JAB
 	learnset 45, STICKY_WEB
-	learnset 47, LEECH_LIFE_HORN_LEECH ; Cross Poison → TM move
+	learnset 47, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Cross Poison → TM move
 	learnset 50, FEINT_ATTACK ; Sticky Web → new move
 
 	evos_attacks Ariados
@@ -4272,7 +4272,7 @@ endc
 	learnset 46, PSYCHIC_M
 	learnset 50, POISON_JAB
 	learnset 53, STICKY_WEB
-	learnset 55, LEECH_LIFE_HORN_LEECH ; Cross Poison → TM move
+	learnset 55, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Cross Poison → TM move
 	learnset 58, FEINT_ATTACK ; Sticky Web → new move
 
 	evos_attacks Crobat
@@ -4293,7 +4293,7 @@ endc
 	learnset 25, SUPER_FANG ; Poison Fang → HGSS tutor move
 	learnset 27, MEAN_LOOK_SPIDER_WEB
 	learnset 30, HYPER_FANG
-	learnset 31, LEECH_LIFE_HORN_LEECH
+	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 33, POISON_JAB
 	learnset 40, HAZE
 	learnset 46, VENOSHOCK
@@ -4330,7 +4330,7 @@ EvosAttacks2::
 	learnset 39, BODY_SLAM
 	learnset 42, FRESH_SNACK_RECOVER ; Aqua Ring → similar move
 	learnset 45, ICE_BEAM ; Hydro Pump → TM move
-	learnset 47, HYDRO_PUMP ; Ion Deluge → Hydro Pump
+	learnset 47, HYDRO_PUMP_ARMOR_CANNON ; Ion Deluge → Hydro Pump
 	learnset 50, LIGHT_SCREEN ; Charge → event move
 
 	evos_attacks Lanturn
@@ -4350,7 +4350,7 @@ EvosAttacks2::
 	learnset 43, BODY_SLAM
 	learnset 47, FRESH_SNACK_RECOVER ; Aqua Ring → similar move
 	learnset 51, ICE_BEAM ; Hydro Pump → TM move
-	learnset 54, HYDRO_PUMP ; Ion Deluge → Hydro Pump
+	learnset 54, HYDRO_PUMP_ARMOR_CANNON ; Ion Deluge → Hydro Pump
 	learnset 58, LIGHT_SCREEN ; Charge → event move
 
 	evos_attacks Pichu
@@ -4580,7 +4580,7 @@ endc
 	learnset 31, RAIN_DANCE
 	learnset 37, DOUBLE_EDGE
 	learnset 40, CLOSE_COMBAT ; Superpower → similar move
-	learnset 47, HYDRO_PUMP
+	learnset 47, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Azumarill
 	learnset 1, TACKLE_SCRATCH
@@ -4597,7 +4597,7 @@ endc
 	learnset 35, RAIN_DANCE
 	learnset 42, DOUBLE_EDGE
 	learnset 46, CLOSE_COMBAT ; Superpower → similar move
-	learnset 55, HYDRO_PUMP
+	learnset 55, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Sudowoodo
 	learnset 1, SUBSTITUTE ; Copycat → event move
@@ -5061,7 +5061,7 @@ endc
 	learnset 23, DRAGON_RAGE ; Drill Run → new move
 	learnset 24, DRILL_RUN
 	learnset 26, ROOST
-	learnset 28, LEECH_LIFE_HORN_LEECH
+	learnset 28, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 31, DRAGON_DANCE ; Coil → new move
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 36, THUNDER_WAVE_GLARE
@@ -5204,7 +5204,7 @@ endc
 	learnset 45, AQUA_TAIL
 	learnset 49, POISON_JAB
 	learnset 53, DESTINY_BOND
-	learnset 57, HYDRO_PUMP
+	learnset 57, HYDRO_PUMP_ARMOR_CANNON
 	learnset 60, DOUBLE_EDGE ; Fell Stinger → event move
 
 	evos_attacks QwilfishHisuian
@@ -5475,7 +5475,7 @@ endc
 	learnset 29, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense → similar move
 	learnset 31, ROCK_BLAST
 	learnset 35, FRESH_SNACK_RECOVER ; Endure → Recover
-	learnset 38, HYDRO_PUMP ; Aqua Ring → Sw/Sh move
+	learnset 38, HYDRO_PUMP_ARMOR_CANNON ; Aqua Ring → Sw/Sh move
 	learnset 41, POWER_GEM
 	learnset 45, MIRROR_COAT
 	learnset 47, EARTH_POWER
@@ -5496,7 +5496,7 @@ endc
 	learnset 35, GIGA_DRAIN ; Strength Sap → TM move
 	learnset 40, POWER_GEM
 	learnset 45, SEISMIC_TOSS_NIGHT_SHADE
-	learnset 50, HYDRO_PUMP ; Grudge → TR move
+	learnset 50, HYDRO_PUMP_ARMOR_CANNON ; Grudge → TR move
 	learnset 55, MIRROR_COAT
 	learnset 57, SPIKES
 	learnset 57, TOXIC_SPIKES
@@ -5517,7 +5517,7 @@ endc
 	learnset 34, ICE_BEAM
 	learnset 38, SEED_BOMB ; Bullet Seed → tutor move
 	learnset 42, GUNK_SHOT ; Hydro Pump → new move
-	learnset 46, HYDRO_PUMP ; Hyper Beam → Hydro Pump
+	learnset 46, HYDRO_PUMP_ARMOR_CANNON ; Hyper Beam → Hydro Pump
 	learnset 50, AURA_SPHERE ; Soak → new move
 	learnset 54, HYPER_BEAM
 
@@ -5539,7 +5539,7 @@ endc
 	learnset 40, ICE_BEAM
 	learnset 46, SEED_BOMB ; Bullet Seed → tutor move
 	learnset 52, GUNK_SHOT ; Hydro Pump → new move
-	learnset 58, HYDRO_PUMP ; Hyper Beam → Hydro Pump
+	learnset 58, HYDRO_PUMP_ARMOR_CANNON ; Hyper Beam → Hydro Pump
 if !DEF(FAITHFUL)
 	learnset 58, FIRE_BLAST ; new move
 endc
@@ -5587,7 +5587,7 @@ endc
 	learnset 36, AIR_SLASH
 	learnset 39, ROOST ; Aqua Ring → similar move
 	learnset 46, MIRROR_COAT ; Bounce → Dream World move
-	learnset 49, HYDRO_PUMP
+	learnset 49, HYDRO_PUMP_ARMOR_CANNON
 	learnset 53, HURRICANE ; Gen 7 move
 
 	evos_attacks Skarmory
@@ -5672,7 +5672,7 @@ endc
 	learnset 45, DRAGON_PULSE_POLLEN_PUFF
 	learnset 52, DRAGON_DANCE
 	learnset 56, OVERHEAT_LEAF_DRACO
-	learnset 60, HYDRO_PUMP
+	learnset 60, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Phanpy
 	evo_data EVOLVE_LEVEL, 25, DONPHAN
@@ -5744,7 +5744,7 @@ endc
 	learnset 33, BODY_SLAM ; Role Play → Take Down
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 38, ZEN_HEADBUTT
-	learnset 40, LEECH_LIFE_HORN_LEECH
+	learnset 40, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 43, THRASH ; Jump Kick → egg move
 	learnset 49, SKILL_SWAP ; Imprison → tutor move
 	learnset 50, HI_JUMP_KICK ; Captivate → new move
@@ -5865,7 +5865,7 @@ evos_attacks Smeargle
 	learnset 29, ZEN_HEADBUTT
 	learnset 35, SEISMIC_TOSS_NIGHT_SHADE ; Captivate → egg move
 	learnset 41, GYRO_BALL
-	learnset 45, LEECH_LIFE_HORN_LEECH
+	learnset 45, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 48, HEAL_BELL
 	learnset 50, REVERSAL ; Wake-Up Slap → egg move
 	learnset 62, CROSS_CHOP ; Hammer Arm substitute
@@ -5943,7 +5943,7 @@ evos_attacks Smeargle
 	learnset 50, AIR_SLASH ; Ice Fang → event move
 	learnset 57, EXTREMESPEED ; Tailwind → event move
 	learnset 64, EXTRASENSORY
-	learnset 71, HYDRO_PUMP
+	learnset 71, HYDRO_PUMP_ARMOR_CANNON
 	learnset 78, CALM_MIND
 	learnset 85, HYPER_BEAM ; Blizzard → TM move
 	learnset 92, BLIZZARD
@@ -6026,7 +6026,7 @@ evos_attacks Smeargle
 	learnset 20, THUNDER_WAVE_GLARE
 	learnset 23, EXTRASENSORY
 	learnset 29, RAIN_DANCE
-	learnset 37, HYDRO_PUMP
+	learnset 37, HYDRO_PUMP_ARMOR_CANNON
 	learnset 43, DRAGON_PULSE_POLLEN_PUFF ; Aeroblast → TM move
 	learnset 50, AEROBLAST ; Punishment → Aeroblast
 	learnset 57, ANCIENTPOWER
@@ -6249,7 +6249,7 @@ evos_attacks Smeargle
 	learnset 36, AIR_SLASH
 	learnset 39, ROOST ; Aqua Ring → similar move
 	learnset 46, MIRROR_COAT ; Bounce → Dream World move
-	learnset 49, HYDRO_PUMP
+	learnset 49, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Weavile
 	learnset 1, TACKLE_SCRATCH
@@ -6328,7 +6328,7 @@ evos_attacks Smeargle
 	learnset 21, BULLDOZE
 	learnset 25, ANCIENTPOWER ; Chip Away → HGSS tutor move
 	learnset 29, ROCK_BLAST
-	learnset 31, LEECH_LIFE_HORN_LEECH
+	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 33, BODY_SLAM ; Drill Run → Take Down
 	learnset 35, DRILL_RUN
 	learnset 37, STONE_EDGE ; Take Down → Stone Edge
@@ -6579,7 +6579,7 @@ endc
 	learnset 35, GIGA_DRAIN ; Strength Sap → TM move
 	learnset 40, POWER_GEM
 	learnset 45, SEISMIC_TOSS_NIGHT_SHADE
-	learnset 50, HYDRO_PUMP ; Grudge → TR move
+	learnset 50, HYDRO_PUMP_ARMOR_CANNON ; Grudge → TR move
 	learnset 55, MIRROR_COAT
 
 	evos_attacks SirfetchD
@@ -6653,7 +6653,7 @@ endc
 	learnset 30, STEEL_WING_PSYSHIELD_BASH ; Psyshield Bash
 	learnset 33, BODY_SLAM ; Role Play → Take Down
 	learnset 38, ZEN_HEADBUTT
-	learnset 40, LEECH_LIFE_HORN_LEECH
+	learnset 40, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 43, THRASH ; Jump Kick → egg move
 	learnset 49, SKILL_SWAP ; Imprison → tutor move
 	learnset 55, HI_JUMP_KICK ; Captivate → new move
@@ -6784,7 +6784,7 @@ endc
 	learnset 23, DRAGON_RAGE ; Drill Run → new move
 	learnset 24, DRILL_RUN
 	learnset 26, ROOST
-	learnset 28, LEECH_LIFE_HORN_LEECH
+	learnset 28, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 31, DRAGON_DANCE ; Coil → new move
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 36, THUNDER_WAVE_GLARE
@@ -6887,7 +6887,7 @@ endc
 	learnset 36, SAFEGUARD
 	learnset 40, HURRICANE ; Surf → new move
 	learnset 44, RAIN_DANCE
-	learnset 48, HYDRO_PUMP
+	learnset 48, HYDRO_PUMP_ARMOR_CANNON
 	learnset 52, HYPER_BEAM
 	learnset 58, DAZZLINGLEAM
 	learnset 62, MOONBLAST ; non-canon
@@ -7093,7 +7093,7 @@ endc
 	learnset 1, EMBER
 	learnset 1, FIERY_DANCE
 	learnset 1, SCARY_FACE_STRING_SHOT
-	learnset 10, LEECH_LIFE_HORN_LEECH
+	learnset 10, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 20, GUST
 	learnset 30, FIRE_SPIN
 	learnset 40, HURRICANE ; Whirlwind → Hurricane
@@ -7462,7 +7462,7 @@ endc
 	learnset 30, HEALINGLIGHT
 	learnset 34, HYPER_VOICE
 	learnset 39, MOONBLAST
-	learnset 44, HYDRO_PUMP
+	learnset 44, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Brionne
 	evo_data EVOLVE_LEVEL, 34, PRIMARINA
@@ -7479,7 +7479,7 @@ endc
 	learnset 33, HEALINGLIGHT
 	learnset 38, HYPER_VOICE
 	learnset 45, MOONBLAST
-	learnset 52, HYDRO_PUMP
+	learnset 52, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Primarina
 	learnset 1, TACKLE_SCRATCH
@@ -7495,7 +7495,7 @@ endc
 	learnset 37, HEALINGLIGHT
 	learnset 44, HYPER_VOICE
 	learnset 51, MOONBLAST
-	learnset 58, HYDRO_PUMP
+	learnset 58, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Cutiefly
 	evo_data EVOLVE_LEVEL, 25, RIBOMBEE
@@ -7967,7 +7967,7 @@ endc
 	learnset 1, DISABLE
 	learnset 8, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 12, SEISMIC_TOSS_NIGHT_SHADE
-	learnset 16, LEECH_LIFE_HORN_LEECH
+	learnset 16, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 20, MEAN_LOOK_SPIDER_WEB
 	learnset 22, TAUNT
 	learnset 24, WILL_O_WISP
@@ -7981,7 +7981,7 @@ endc
 	learnset 1, DISABLE
 	learnset 1, HEX
 	learnset 1, CURSE
-	learnset 1, LEECH_LIFE_HORN_LEECH
+	learnset 1, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 1, SHADOW_SNEAK
 	learnset 1, TAUNT
 	learnset 30, SHADOW_BALL
@@ -7994,7 +7994,7 @@ endc
 	learnset 1, PAIN_SPLIT
 	learnset 1, HEX
 	learnset 1, CURSE
-	learnset 1, LEECH_LIFE_HORN_LEECH
+	learnset 1, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 1, SHADOW_SNEAK
 	learnset 1, TAUNT
 	learnset 30, SHADOW_BALL
@@ -8081,7 +8081,7 @@ endc
 	learnset 33, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 35, TAUNT
 	learnset 37, REST
-	learnset 40, HYDRO_PUMP
+	learnset 40, HYDRO_PUMP_ARMOR_CANNON
 	learnset 44, ICY_WIND
 	learnset 48, X_SCISSOR
 	learnset 52, SWORDS_DANCE
@@ -8102,7 +8102,7 @@ endc
 	learnset 35, TAUNT
 	learnset 37, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 40, REST
-	learnset 45, HYDRO_PUMP
+	learnset 45, HYDRO_PUMP_ARMOR_CANNON
 	learnset 49, ICY_WIND
 	learnset 54, X_SCISSOR
 	learnset 58, SWORDS_DANCE
@@ -8123,7 +8123,7 @@ endc
 	learnset 35, TAUNT
 	learnset 37, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 40, REST
-	learnset 45, HYDRO_PUMP
+	learnset 45, HYDRO_PUMP_ARMOR_CANNON
 	learnset 50, ICICLE_CRASH
 	learnset 55, MEGAHORN
 	learnset 60, SWORDS_DANCE
@@ -8287,7 +8287,7 @@ endc
 	learnset 36, TAUNT
 	learnset 39, CEASELESS_EDGE_STONE_AXE
 	learnset 42, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
-	learnset 45, HYDRO_PUMP
+	learnset 45, HYDRO_PUMP_ARMOR_CANNON
 	learnset 50, CRUNCH
 	learnset 54, SWORDS_DANCE
 
@@ -8419,7 +8419,7 @@ endc
 	learnset 28, SHADOW_BALL
 	learnset 33, GROWTH_WORK_UP
 	learnset 37, CURSE
-	learnset 42, LEECH_LIFE_HORN_LEECH
+	learnset 42, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 46, DESTINY_BOND
 	learnset 50, POWER_WHIP_WOOD_HAMMER ; Wood Hammer
 
@@ -8435,7 +8435,7 @@ endc
 	learnset 28, SHADOW_BALL
 	learnset 33, GROWTH_WORK_UP
 	learnset 37, CURSE
-	learnset 42, LEECH_LIFE_HORN_LEECH
+	learnset 42, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 46, DESTINY_BOND
 	learnset 50, POWER_WHIP_WOOD_HAMMER ; Wood Hammer
 
@@ -8978,7 +8978,7 @@ endc
 	learnset 48, PSYCHIC_M
 	learnset 52, AURA_SPHERE
 	learnset 56, OVERHEAT_LEAF_DRACO
-	learnset 62, FLASH_CANNON
+	learnset 62, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Ceruledge
 	learnset 1, SHADOW_SNEAK
@@ -8994,9 +8994,10 @@ endc
 	learnset 32, FLAMETHROWER
 	learnset 37, SWORDS_DANCE
 	learnset 42, NIGHT_SLASH
-	learnset 48, PSYCHO_CUT
-	learnset 52, CLOSE_COMBAT
+	learnset 48, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	learnset 52, PSYCHO_CUT
 	learnset 56, DIG_PHANTOM_FORCE_DIVE
+	learnset 59, CLOSE_COMBAT
 	learnset 62, FLARE_BLITZ
 
 	evos_attacks Dedenne
@@ -9059,6 +9060,37 @@ endc
 	learnset 42, BRAVE_BIRD
 	learnset 48, FLARE_BLITZ
 	learnset 54, CLOSE_COMBAT
+
+	evos_attacks Mudbray
+	evo_data EVOLVE_LEVEL, 30, MUDSDALE
+	learnset 1, MUD_SLAP
+	learnset 1, ROCK_SMASH
+	learnset 4, BARRIER_IRON_DEFENSE_ACID_ARMOR
+	learnset 8, DOUBLE_KICK
+	learnset 12, BULLDOZE
+	learnset 16, STOMP
+	learnset 20, STRENGTH
+	learnset 24, COUNTER
+	learnset 28, MAGNITUDE
+	learnset 32, BODY_SLAM
+	learnset 36, EARTHQUAKE
+	learnset 40, DOUBLE_EDGE
+	learnset 44, CLOSE_COMBAT
+
+	evos_attacks Mudsdale
+	learnset 1, MUD_SLAP
+	learnset 1, ROCK_SMASH
+	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR
+	learnset 1, DOUBLE_KICK
+	learnset 12, BULLDOZE
+	learnset 16, STOMP
+	learnset 20, STRENGTH
+	learnset 24, COUNTER
+	learnset 28, MAGNITUDE
+	learnset 34, BODY_SLAM
+	learnset 40, EARTHQUAKE
+	learnset 46, DOUBLE_EDGE
+	learnset 52, CLOSE_COMBAT
 
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:

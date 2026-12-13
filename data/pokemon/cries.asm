@@ -423,4 +423,6 @@ PokemonCries::
 	mon_cry CRY_PIDGEY,        $0e0,   $0a0 ; Torchic
 	mon_cry CRY_PIDGEOTTO,     $040,   $0f0 ; Combusken
 	mon_cry CRY_PIDGEOTTO,    -$060,   $170 ; Blaziken
+	mon_cry CRY_DONPHAN,       $0c0,   $0e0 ; Mudbray
+	mon_cry CRY_WYRDEER,      -$080,   $140 ; Mudsdale
 	assert_table_length NUM_SPECIES

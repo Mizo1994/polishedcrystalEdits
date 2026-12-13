@@ -242,6 +242,8 @@ AlphabeticalPokedexOrder:
 	dp MOLTRES
 	dp MR__MIME
 	dp MR__RIME
+	dp MUDBRAY
+	dp MUDSDALE
 	dp MUK
 	dp MUNCHLAX
 	dp MURKROW

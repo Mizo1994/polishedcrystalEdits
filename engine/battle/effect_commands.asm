@@ -7000,9 +7000,17 @@ CheckBattleAnimSubstitution:
 	ld de, ANIM_METEOR_SHOWER
 	ld hl, MeteorShowerUsers
 	call z, .check_species_list
-	cp LEECH_LIFE_HORN_LEECH
+	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	ld de, ANIM_HORN_LEECH
 	ld hl, HornLeechUsers
+	call z, .check_species_list
+	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	ld de, ANIM_BITTER_BLADE
+	ld hl, BitterBladeUsers
+	call z, .check_species_list
+	cp HYDRO_PUMP_ARMOR_CANNON
+	ld de, ANIM_ARMOR_CANNON
+	ld hl, ArmorCannonUsers
 	call z, .check_species_list
 	cp BONEMERANG_DRAGON_DARTS
 	ld de, ANIM_DRAGON_DARTS

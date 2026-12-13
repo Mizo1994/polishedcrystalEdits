@@ -416,6 +416,8 @@ BitmasksPointers:
 	dw TorchicBitmasks
 	dw CombuskenBitmasks
 	dw BlazikenBitmasks
+	dw MudbrayBitmasks
+	dw MudsdaleBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

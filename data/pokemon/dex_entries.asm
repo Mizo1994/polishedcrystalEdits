@@ -4655,3 +4655,23 @@ BlazikenPokedexEntry::
 	page "can carry it over"
 	next "a tall building"
 	next "in one bound.@"
+
+SECTION "MudbrayPokedexEntry", ROMX
+MudbrayPokedexEntry::
+	db "Donkey@"
+	text "It loves playing"
+	next "in mud. Mud on its"
+	next "hooves gives it a"
+	page "firm grip, and it"
+	next "can haul 50 times"
+	next "its own weight.@"
+
+SECTION "MudsdalePokedexEntry", ROMX
+MudsdalePokedexEntry::
+	db "Draft Horse@"
+	text "Its hooves wear"
+	next "mud that hardens"
+	next "like stone. One"
+	page "kick can wreck a"
+	next "large truck with"
+	next "ease.@"

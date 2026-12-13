@@ -417,6 +417,8 @@ PokedexDataPointerTable:
 	dba TorchicPokedexEntry
 	dba CombuskenPokedexEntry
 	dba BlazikenPokedexEntry
+	dba MudbrayPokedexEntry
+	dba MudsdalePokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

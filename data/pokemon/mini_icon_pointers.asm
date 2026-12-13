@@ -420,6 +420,8 @@ MiniIconPointers:
 	mini_icon Torchic
 	mini_icon Combusken
 	mini_icon Blaziken
+	mini_icon Mudbray
+	mini_icon Mudsdale
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

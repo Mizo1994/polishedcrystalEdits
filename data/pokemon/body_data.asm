@@ -423,6 +423,8 @@ PokemonBodyData:
 	body_data   4,   25, HEAD_LEGS,   RED,  ; TORCHIC
 	body_data   9,  195, BIPEDAL,     RED,  ; COMBUSKEN
 	body_data  19,  520, BIPEDAL,     RED,  ; BLAZIKEN
+	body_data  10, 1100, QUADRUPED,   BROWN ; MUDBRAY
+	body_data  25, 9200, QUADRUPED,   BROWN ; MUDSDALE
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

@@ -71,6 +71,8 @@ IronDefenseUsers:
 	dp FALINKS
 	dp ARMAROUGE
 	dp CERULEDGE
+	dp MUDBRAY
+	dp MUDSDALE
 	dw 0
 
 AcidArmorUsers:

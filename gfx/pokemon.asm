@@ -2467,6 +2467,16 @@ BlazikenFrontpic: INCBIN "gfx/pokemon/blaziken/front.animated.2bpp.lzp"
 BlazikenBackpic:  INCBIN "gfx/pokemon/blaziken/back.2bpp.lzp"
 BlazikenFrames:   INCLUDE "gfx/pokemon/blaziken/frames.asm"
 
+SECTION "Mudbray Pics", ROMX
+MudbrayFrontpic: INCBIN "gfx/pokemon/mudbray/front.animated.2bpp.lzp"
+MudbrayBackpic:  INCBIN "gfx/pokemon/mudbray/back.2bpp.lzp"
+MudbrayFrames:   INCLUDE "gfx/pokemon/mudbray/frames.asm"
+
+SECTION "Mudsdale Pics", ROMX
+MudsdaleFrontpic: INCBIN "gfx/pokemon/mudsdale/front.animated.2bpp.lzp"
+MudsdaleBackpic:  INCBIN "gfx/pokemon/mudsdale/back.2bpp.lzp"
+MudsdaleFrames:   INCLUDE "gfx/pokemon/mudsdale/frames.asm"
+
 SECTION "Goomy Pics", ROMX
 GoomyFrontpic: INCBIN "gfx/pokemon/goomy/front.animated.2bpp.lzp"
 GoomyBackpic:  INCBIN "gfx/pokemon/goomy/back.2bpp.lzp"

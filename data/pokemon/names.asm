@@ -417,4 +417,6 @@ PokemonNames::
 	rawchar "Torchic@@@"
 	rawchar "Combusken@"
 	rawchar "Blaziken@@"
+	rawchar "Mudbray@@@"
+	rawchar "Mudsdale@@"
 	assert_table_length NUM_SPECIES + 1

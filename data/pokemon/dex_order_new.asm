@@ -416,4 +416,6 @@ NewPokedexOrder:
 	dp TORCHIC
 	dp COMBUSKEN
 	dp BLAZIKEN
+	dp MUDBRAY
+	dp MUDSDALE
 	assert_table_length NUM_POKEMON

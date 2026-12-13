@@ -416,6 +416,8 @@ EggSpeciesMovesPointers::
 	dw TorchicEggSpeciesMoves            ; Torchic
 	dw TorchicEggSpeciesMoves            ; Combusken
 	dw TorchicEggSpeciesMoves            ; Blaziken
+	dw MudbrayEggSpeciesMoves            ; Mudbray
+	dw MudbrayEggSpeciesMoves            ; Mudsdale
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

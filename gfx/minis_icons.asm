@@ -2017,6 +2017,16 @@ BlazikenMini::     INCBIN "gfx/minis/blaziken.2bpp.lzp"
 BlazikenMiniMask:: INCBIN "gfx/minis/blaziken_mask.1bpp.lzp"
 BlazikenIcon::     INCBIN "gfx/icons/blaziken.2bpp.lzp"
 
+SECTION "Mudbray Mini Icon", ROMX
+MudbrayMini::     INCBIN "gfx/minis/mudbray.2bpp.lzp"
+MudbrayMiniMask:: INCBIN "gfx/minis/mudbray_mask.1bpp.lzp"
+MudbrayIcon::     INCBIN "gfx/icons/mudbray.2bpp.lzp"
+
+SECTION "Mudsdale Mini Icon", ROMX
+MudsdaleMini::     INCBIN "gfx/minis/mudsdale.2bpp.lzp"
+MudsdaleMiniMask:: INCBIN "gfx/minis/mudsdale_mask.1bpp.lzp"
+MudsdaleIcon::     INCBIN "gfx/icons/mudsdale.2bpp.lzp"
+
 SECTION "Goomy Mini Icon", ROMX
 GoomyMini::     INCBIN "gfx/minis/goomy.2bpp.lzp"
 GoomyMiniMask:: INCBIN "gfx/minis/goomy_mask.1bpp.lzp"

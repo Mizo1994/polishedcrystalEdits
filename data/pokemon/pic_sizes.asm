@@ -434,6 +434,8 @@ INCLUDE "gfx/pokemon/dedenne/front.dimensions"
 INCLUDE "gfx/pokemon/torchic/front.dimensions"
 INCLUDE "gfx/pokemon/combusken/front.dimensions"
 INCLUDE "gfx/pokemon/blaziken/front.dimensions"
+INCLUDE "gfx/pokemon/mudbray/front.dimensions"
+INCLUDE "gfx/pokemon/mudsdale/front.dimensions"
 	assert_list_length NUM_SPECIES
 
 INCLUDE "gfx/pokemon/unown_b/front.dimensions"

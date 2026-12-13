@@ -427,6 +427,8 @@ EvosAttacksPointers::
 	evos_attacks_ptr TorchicEvosAttacks
 	evos_attacks_ptr CombuskenEvosAttacks
 	evos_attacks_ptr BlazikenEvosAttacks
+	evos_attacks_ptr MudbrayEvosAttacks
+	evos_attacks_ptr MudsdaleEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks

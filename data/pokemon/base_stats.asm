@@ -458,6 +458,8 @@ INCLUDE "data/pokemon/base_stats/dedenne.asm"
 INCLUDE "data/pokemon/base_stats/torchic.asm"
 INCLUDE "data/pokemon/base_stats/combusken.asm"
 INCLUDE "data/pokemon/base_stats/blaziken.asm"
+INCLUDE "data/pokemon/base_stats/mudbray.asm"
+INCLUDE "data/pokemon/base_stats/mudsdale.asm"
 	assert_table_length NUM_SPECIES
 
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red

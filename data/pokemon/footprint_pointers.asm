@@ -417,6 +417,8 @@ FootprintPointers::
 	fardw TorchicFootprint
 	fardw CombuskenFootprint
 	fardw BlazikenFootprint
+	fardw MudbrayFootprint
+	fardw MudsdaleFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

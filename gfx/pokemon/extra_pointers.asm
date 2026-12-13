@@ -416,6 +416,8 @@ AnimationExtraPointers:
 	dw TorchicAnimationExtra
 	dw CombuskenAnimationExtra
 	dw BlazikenAnimationExtra
+	dw MudbrayAnimationExtra
+	dw MudsdaleAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

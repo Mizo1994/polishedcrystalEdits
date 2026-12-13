@@ -1958,7 +1958,23 @@ IsPunchingMove:
 INCLUDE "data/moves/punching_moves.asm"
 
 SharpnessAbility:
-; 150% damage for slicing moves
+; 150% damage for slicing moves (and Leech Life's slot for BitterBladeUsers)
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	jr nz, .slicing_list
+	push bc
+	push de
+	call GetMoveUserSpeciesForm
+	ld hl, BitterBladeUsers
+	farcall CheckSpeciesInList
+	pop de
+	pop bc
+	ret nc
+	ln a, 3, 2 ; x1.5
+	jmp MultiplyAndDivide
+
+.slicing_list
 	ld hl, SlicingMoves
 	ln b, 3, 2 ; x1.5
 	jr MoveBoostAbility

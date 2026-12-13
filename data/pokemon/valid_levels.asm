@@ -421,4 +421,6 @@ endc
 	db 5, 15 ; Torchic
 	db 16, 35 ; Combusken
 	db 36, 100 ; Blaziken
+	db 5, 29 ; Mudbray
+	db 30, 100 ; Mudsdale
 	assert_table_length NUM_SPECIES

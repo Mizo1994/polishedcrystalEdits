@@ -50,7 +50,7 @@ TMHMMoves:
 	db STEEL_WING_PSYSHIELD_BASH   ; TM47 (Route 28)
 	db ROCK_SLIDE   ; TM48 (Brock)
 	db DAZZLINGLEAM ; TM49 (Bellchime Trail)
-	db LEECH_LIFE_HORN_LEECH   ; TM50 (Yellow Forest)
+	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE   ; TM50 (Yellow Forest)
 	db ROOST        ; TM51 (Falkner)
 	db FOCUS_BLAST  ; TM52 (Quiet Cave)
 	db ENERGY_BALL  ; TM53 (Olivine Lighthouse)
