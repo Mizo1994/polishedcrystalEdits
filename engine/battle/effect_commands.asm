@@ -6905,7 +6905,7 @@ CheckBattleAnimSubstitution:
 	ld de, ANIM_SPIDER_WEB
 	ld hl, SpiderWebUsers
 	jp z, .check_species_list
-	cp RECOVER_FRESH_SNACK
+	cp FRESH_SNACK_RECOVER
 	jr nz, .not_recover
 	; Recover's slot is Fresh Snack (Milk Drink animation for Miltank)
 	ld de, ANIM_FRESH_SNACK

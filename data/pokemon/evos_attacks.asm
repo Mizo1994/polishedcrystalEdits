@@ -1558,7 +1558,7 @@ endc
 	learnset 26, REFLECT
 	learnset 28, LIGHT_SCREEN ; Psycho Cut → egg move
 	learnset 30, SIGNAL_BEAM ; SIGNAL BEAM
-	learnset 31, RECOVER_FRESH_SNACK
+	learnset 31, FRESH_SNACK_RECOVER
 	learnset 33, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Telekinesis → egg move
 	learnset 36, BATON_PASS ; Ally Switch → new move
 	learnset 38, PSYCHIC_M
@@ -1578,7 +1578,7 @@ endc
 	learnset 26, REFLECT
 	learnset 28, LIGHT_SCREEN ; Psycho Cut → egg move
 	learnset 30, SIGNAL_BEAM ; SIGNAL BEAM
-	learnset 31, RECOVER_FRESH_SNACK
+	learnset 31, FRESH_SNACK_RECOVER
 	learnset 33, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Telekinesis → egg move
 	learnset 36, BATON_PASS ; Ally Switch → new move
 	learnset 38, PSYCHIC_M
@@ -1979,7 +1979,7 @@ endc
 	learnset 45, PSYCHIC_M
 	learnset 49, RAIN_DANCE
 	learnset 54, BELLY_DRUM ; Psych Up → egg move
-	learnset 58, RECOVER_FRESH_SNACK ; Heal Pulse → similar move
+	learnset 58, FRESH_SNACK_RECOVER ; Heal Pulse → similar move
 
 	evos_attacks SlowpokeGalarian
 	evo_data EVOLVE_TRADE, KINGS_ROCK, SLOWKING, GALARIAN_FORM
@@ -1999,7 +1999,7 @@ endc
 	learnset 45, PSYCHIC_M
 	learnset 49, RAIN_DANCE
 	learnset 54, BELLY_DRUM ; Psych Up → egg move
-	learnset 58, RECOVER_FRESH_SNACK ; Heal Pulse → similar move
+	learnset 58, FRESH_SNACK_RECOVER ; Heal Pulse → similar move
 
 	evos_attacks SlowbroPlain
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN ; Withdraw → similar move ; evolution move
@@ -2018,7 +2018,7 @@ endc
 	learnset 49, PSYCHIC_M
 	learnset 55, RAIN_DANCE
 	learnset 62, BELLY_DRUM ; Psych Up → egg move
-	learnset 68, RECOVER_FRESH_SNACK ; Heal Pulse → similar move
+	learnset 68, FRESH_SNACK_RECOVER ; Heal Pulse → similar move
 
 	evos_attacks SlowbroGalarian
 	learnset 1, GUNK_SHOT ; Shell Side Arm → similar move ; evolution move
@@ -2037,7 +2037,7 @@ endc
 	learnset 49, PSYCHIC_M
 	learnset 55, RAIN_DANCE
 	learnset 62, BELLY_DRUM ; Psych Up → egg move
-	learnset 68, RECOVER_FRESH_SNACK ; Heal Pulse → similar move
+	learnset 68, FRESH_SNACK_RECOVER ; Heal Pulse → similar move
 
 	evos_attacks Magnemite
 	evo_data EVOLVE_LEVEL, 30, MAGNETON
@@ -2890,7 +2890,7 @@ endc
 	learnset 5, LEER ; Tail Whip → similar move
 	learnset 9, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Refresh → Happiny move
 	learnset 12, DOUBLE_SLAP
-	learnset 16, RECOVER_FRESH_SNACK ; Soft-Boiled → similar move
+	learnset 16, FRESH_SNACK_RECOVER ; Soft-Boiled → similar move
 	learnset 20, METRO_TRANSFORM ; Bestow → egg move
 	learnset 23, MINIMIZE
 	learnset 27, COUNTER
@@ -3029,7 +3029,7 @@ endc
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 4, WATER_GUN
 	learnset 7, RAPID_SPIN
-	learnset 10, RECOVER_FRESH_SNACK
+	learnset 10, FRESH_SNACK_RECOVER
 	learnset 13, SING_HYPNOSIS_SPORE ; Psywave → new move
 	learnset 16, SWIFT
 	learnset 18, BUBBLE_BEAM
@@ -3051,7 +3051,7 @@ endc
 	learnset 1, EXTRASENSORY
 	learnset 1, WATER_GUN
 	learnset 1, RAPID_SPIN
-	learnset 1, RECOVER_FRESH_SNACK
+	learnset 1, FRESH_SNACK_RECOVER
 	learnset 1, SWIFT
 	learnset 19, PSYBEAM
 	learnset 26, EXTRASENSORY
@@ -3355,7 +3355,7 @@ endc
 	learnset 13, QUICK_ATTACK
 	learnset 17, WATER_PULSE
 	learnset 20, AURORA_BEAM
-	learnset 25, RECOVER_FRESH_SNACK ; Aqua Ring → similar move
+	learnset 25, FRESH_SNACK_RECOVER ; Aqua Ring → similar move
 	learnset 29, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Acid Armor → similar move
 	learnset 33, HAZE
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
@@ -3412,7 +3412,7 @@ endc
 	learnset 1, TELEPORT ; Sharpen → RBY TM move
 	learnset 7, PSYBEAM
 	learnset 12, AGILITY_ROCK_POLISH
-	learnset 18, RECOVER_FRESH_SNACK
+	learnset 18, FRESH_SNACK_RECOVER
 	learnset 23, GROWTH_WORK_UP ; Magnet Rise → new move
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
@@ -3570,7 +3570,7 @@ endc
 	learnset 64, REFLECT ; Tailwind → Reflect
 	learnset 71, FUTURE_SIGHT_METEOR_SHOWER
 	learnset 78, BRAVE_BIRD ; Sheer Cold → TR move
-	learnset 85, RECOVER_FRESH_SNACK
+	learnset 85, FRESH_SNACK_RECOVER
 	learnset 92, HURRICANE
 	learnset 99, AEROBLAST ; new move
 
@@ -3722,7 +3722,7 @@ endc
 	learnset 19, SWIFT
 	learnset 28, FUTURE_SIGHT_METEOR_SHOWER
 	learnset 37, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Psych Up → Barrier
-	learnset 46, RECOVER_FRESH_SNACK
+	learnset 46, FRESH_SNACK_RECOVER
 	learnset 55, PSYCHIC_M
 	learnset 64, POWER_GEM ; Barrier → SV TM move
 	learnset 73, AURA_SPHERE
@@ -4187,7 +4187,7 @@ EvosAttacks2::
 	learnset 31, REVERSAL ; Flail → similar move
 	learnset 34, THUNDERBOLT ; Discharge → TM move
 	learnset 39, BODY_SLAM
-	learnset 42, RECOVER_FRESH_SNACK ; Aqua Ring → similar move
+	learnset 42, FRESH_SNACK_RECOVER ; Aqua Ring → similar move
 	learnset 45, ICE_BEAM ; Hydro Pump → TM move
 	learnset 47, HYDRO_PUMP ; Ion Deluge → Hydro Pump
 	learnset 50, LIGHT_SCREEN ; Charge → event move
@@ -4206,7 +4206,7 @@ EvosAttacks2::
 	learnset 33, REVERSAL ; Flail → similar move
 	learnset 37, THUNDERBOLT ; Discharge → TM move
 	learnset 43, BODY_SLAM
-	learnset 47, RECOVER_FRESH_SNACK ; Aqua Ring → similar move
+	learnset 47, FRESH_SNACK_RECOVER ; Aqua Ring → similar move
 	learnset 51, ICE_BEAM ; Hydro Pump → TM move
 	learnset 54, HYDRO_PUMP ; Ion Deluge → Hydro Pump
 	learnset 58, LIGHT_SCREEN ; Charge → event move
@@ -4257,7 +4257,7 @@ EvosAttacks2::
 	learnset 21, DIZZY_PUNCH ; Follow Me → new move
 	learnset 23, TRI_ATTACK
 	learnset 25, HEAL_BELL ; Bestow → HGSS tutor move
-	learnset 29, RECOVER_FRESH_SNACK ; Wish → new move
+	learnset 29, FRESH_SNACK_RECOVER ; Wish → new move
 	learnset 33, ANCIENTPOWER
 	learnset 37, SAFEGUARD
 	learnset 40, SIGNAL_BEAM ; SIGNAL BEAM
@@ -4279,7 +4279,7 @@ EvosAttacks2::
 	learnset 21, DIZZY_PUNCH ; Follow Me → new move
 	learnset 23, TRI_ATTACK
 	learnset 25, HEAL_BELL ; Bestow → HGSS tutor move
-	learnset 29, RECOVER_FRESH_SNACK ; Wish → new move
+	learnset 29, FRESH_SNACK_RECOVER ; Wish → new move
 	learnset 33, ANCIENTPOWER
 	learnset 37, SAFEGUARD
 	learnset 40, SIGNAL_BEAM ; SIGNAL BEAM
@@ -4301,7 +4301,7 @@ EvosAttacks2::
 	learnset 20, PAIN_SPLIT ; Ominous Wind → HGSS tutor move
 	learnset 23, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 25, FLAME_CHARGE_ESPER_WING ; Esper Wing
-	learnset 28, RECOVER_FRESH_SNACK ; Wish → similar move
+	learnset 28, FRESH_SNACK_RECOVER ; Wish → similar move
 	learnset 33, PSYCHIC_M
 	learnset 36, ROOST ; Miracle Eye → egg move
 	learnset 39, HAZE ; Psycho Shift → egg move
@@ -4324,7 +4324,7 @@ EvosAttacks2::
 	learnset 20, PAIN_SPLIT ; Ominous Wind → HGSS tutor move
 	learnset 23, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 25, FLAME_CHARGE_ESPER_WING ; Esper Wing
-	learnset 29, RECOVER_FRESH_SNACK ; Wish → similar move
+	learnset 29, FRESH_SNACK_RECOVER ; Wish → similar move
 	learnset 35, PSYCHIC_M
 	learnset 39, ROOST ; Miracle Eye → egg move
 	learnset 41, SIGNAL_BEAM ; SIGNAL BEAM
@@ -4637,7 +4637,7 @@ endc
 	learnset 5, MUD_SLAP ; Mud Sport → TM move
 	learnset 9, SCARY_FACE_STRING_SHOT ; Mud Shot → event move
 	learnset 15, HEADBUTT ; Slam → tutor move
-	learnset 19, RECOVER_FRESH_SNACK ; Mud Bomb → egg move
+	learnset 19, FRESH_SNACK_RECOVER ; Mud Bomb → egg move
 	learnset 23, AMNESIA
 	learnset 29, BELLY_DRUM ; Yawn → event move
 	learnset 33, EARTHQUAKE
@@ -4652,7 +4652,7 @@ endc
 	learnset 5, TACKLE_SCRATCH
 	learnset 9, POISON_STING ; Poison Tail → similar move
 	learnset 15, HEADBUTT ; Slam → tutor move
-	learnset 19, RECOVER_FRESH_SNACK ; Mud Bomb → egg move
+	learnset 19, FRESH_SNACK_RECOVER ; Mud Bomb → egg move
 	learnset 23, AMNESIA
 	learnset 29, BELLY_DRUM ; Yawn → event move
 	learnset 33, EARTHQUAKE
@@ -4667,7 +4667,7 @@ endc
 	learnset 5, MUD_SLAP ; Mud Sport → TM move
 	learnset 9, SCARY_FACE_STRING_SHOT ; Mud Shot → event move
 	learnset 15, HEADBUTT ; Slam → tutor move
-	learnset 19, RECOVER_FRESH_SNACK ; Mud Bomb → egg move
+	learnset 19, FRESH_SNACK_RECOVER ; Mud Bomb → egg move
 	learnset 24, AMNESIA
 	learnset 31, BELLY_DRUM ; Yawn → event move
 	learnset 36, EARTHQUAKE
@@ -4754,7 +4754,7 @@ endc
 	learnset 45, PSYCHIC_M
 	learnset 49, RAIN_DANCE ; Trump Card → TM move
 	learnset 54, BELLY_DRUM ; Psych Up → egg move
-	learnset 58, RECOVER_FRESH_SNACK ; Heal Pulse → similar move
+	learnset 58, FRESH_SNACK_RECOVER ; Heal Pulse → similar move
 
 	evos_attacks SlowkingGalarian
 	learnset 1, HEX ; Eerie Spell → Sw/Sh TR move ; evolution move
@@ -4775,7 +4775,7 @@ endc
 	learnset 45, PSYCHIC_M
 	learnset 49, RAIN_DANCE ; Trump Card → TM move
 	learnset 54, BELLY_DRUM ; Psych Up → egg move
-	learnset 58, RECOVER_FRESH_SNACK ; Heal Pulse → similar move
+	learnset 58, FRESH_SNACK_RECOVER ; Heal Pulse → similar move
 
 	evos_attacks Misdreavus
 	evo_data EVOLVE_ITEM, DUSK_STONE, MISMAGIUS
@@ -4803,7 +4803,7 @@ endc
 	learnset 1, CHARM
 	learnset 1, ENCORE
 	learnset 1, AMNESIA
-	learnset 1, RECOVER_FRESH_SNACK ; evolve move
+	learnset 1, FRESH_SNACK_RECOVER ; evolve move
 	learnset 1, COUNTER
 	learnset 1, MIRROR_COAT
 	learnset 1, SAFEGUARD
@@ -5202,7 +5202,7 @@ endc
 	learnset 34, PAIN_SPLIT ; Lava Plume → HGSS tutor move
 	learnset 36, AMNESIA
 	learnset 41, BODY_SLAM
-	learnset 43, RECOVER_FRESH_SNACK
+	learnset 43, FRESH_SNACK_RECOVER
 	learnset 48, FLAMETHROWER
 	learnset 50, EARTH_POWER
 	learnset 55, POWER_GEM
@@ -5221,7 +5221,7 @@ endc
 	learnset 34, PAIN_SPLIT ; Lava Plume → HGSS tutor move
 	learnset 36, AMNESIA
 	learnset 43, BODY_SLAM
-	learnset 47, RECOVER_FRESH_SNACK
+	learnset 47, FRESH_SNACK_RECOVER
 	learnset 54, FLAMETHROWER
 	learnset 58, EARTH_POWER
 	learnset 62, POWER_GEM
@@ -5278,7 +5278,7 @@ endc
 	learnset 27, ENDURE ; Brine → Endure
 	learnset 29, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense → similar move
 	learnset 31, ROCK_BLAST
-	learnset 35, RECOVER_FRESH_SNACK ; Endure → Recover
+	learnset 35, FRESH_SNACK_RECOVER ; Endure → Recover
 	learnset 38, HYDRO_PUMP ; Aqua Ring → Sw/Sh move
 	learnset 41, POWER_GEM
 	learnset 45, MIRROR_COAT
@@ -5507,7 +5507,7 @@ endc
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
 	learnset 7, PSYBEAM
 	learnset 12, AGILITY_ROCK_POLISH
-	learnset 18, RECOVER_FRESH_SNACK
+	learnset 18, FRESH_SNACK_RECOVER
 	learnset 23, GROWTH_WORK_UP ; Magnet Rise → new move
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
@@ -5648,7 +5648,7 @@ evos_attacks Smeargle
 	learnset 3, GROWL
 	learnset 5, DEFENSE_CURL_WITHDRAW_HARDEN
 	learnset 8, STOMP
-	learnset 11, RECOVER_FRESH_SNACK ; Milk Drink → similar move
+	learnset 11, FRESH_SNACK_RECOVER ; Milk Drink → similar move
 	learnset 15, DIZZY_PUNCH ; Bide → egg move
 	learnset 19, ROLLOUT
 	learnset 24, BODY_SLAM
@@ -5668,7 +5668,7 @@ evos_attacks Smeargle
 	learnset 5, LEER ; Tail Whip → similar move
 	learnset 9, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Refresh → Happiny move
 	learnset 12, DOUBLE_SLAP
-	learnset 16, RECOVER_FRESH_SNACK ; Soft-Boiled → similar move
+	learnset 16, FRESH_SNACK_RECOVER ; Soft-Boiled → similar move
 	learnset 20, METRO_TRANSFORM ; Bestow → egg move
 	learnset 23, MINIMIZE
 	learnset 28, COUNTER
@@ -5814,7 +5814,7 @@ evos_attacks Smeargle
 	learnset 50, AEROBLAST ; Punishment → Aeroblast
 	learnset 57, ANCIENTPOWER
 	learnset 65, SAFEGUARD
-	learnset 71, RECOVER_FRESH_SNACK
+	learnset 71, FRESH_SNACK_RECOVER
 	learnset 79, FUTURE_SIGHT_METEOR_SHOWER
 	learnset 85, REFLECT ; Natural Gift → TM move
 	learnset 93, CALM_MIND
@@ -5832,7 +5832,7 @@ evos_attacks Smeargle
 	learnset 50, SACRED_FIRE ; Punishment → Sacred Fire
 	learnset 57, ANCIENTPOWER
 	learnset 65, SAFEGUARD
-	learnset 71, RECOVER_FRESH_SNACK
+	learnset 71, FRESH_SNACK_RECOVER
 	learnset 79, FUTURE_SIGHT_METEOR_SHOWER
 	learnset 85, LIGHT_SCREEN ; Natural Gift → TM move
 	learnset 93, CALM_MIND
@@ -5841,7 +5841,7 @@ evos_attacks Smeargle
 	evos_attacks Celebi
 	learnset 1, LEECH_SEED
 	learnset 1, CONFUSION
-	learnset 1, RECOVER_FRESH_SNACK
+	learnset 1, FRESH_SNACK_RECOVER
 	learnset 1, METRO_TRANSFORM ; Heal Bell → new move
 	learnset 10, SAFEGUARD
 	learnset 19, ENERGY_BALL ; Magical Leaf → TM move
@@ -6271,7 +6271,7 @@ endc
 	learnset 1, NASTY_PLOT ; evolution move
 	learnset 7, PSYBEAM
 	learnset 12, AGILITY_ROCK_POLISH
-	learnset 18, RECOVER_FRESH_SNACK
+	learnset 18, FRESH_SNACK_RECOVER
 	learnset 23, GROWTH_WORK_UP ; Magnet Rise → new move
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
@@ -6372,7 +6372,7 @@ endc
 	evos_attacks MrMimeGalarian
 	evo_data EVOLVE_LEVEL, 42, MR__RIME
 	MrRimeEvosAttacks:
-	learnset 1, RECOVER_FRESH_SNACK ; Slack Off → similar move
+	learnset 1, FRESH_SNACK_RECOVER ; Slack Off → similar move
 	learnset 1, ENCORE
 	learnset 1, PROTECT
 	learnset 1, LIGHT_SCREEN
@@ -6553,7 +6553,7 @@ endc
 	learnset 5, TACKLE_SCRATCH
 	learnset 9, POISON_STING ; Poison Tail → similar move
 	learnset 15, HEADBUTT ; Slam → tutor move
-	learnset 19, RECOVER_FRESH_SNACK ; Mud Bomb → egg move
+	learnset 19, FRESH_SNACK_RECOVER ; Mud Bomb → egg move
 	learnset 24, AMNESIA
 	learnset 31, BELLY_DRUM ; Yawn → event move
 	learnset 36, EARTHQUAKE
@@ -6623,7 +6623,7 @@ endc
 	learnset 12, CALM_MIND ; Aqua Ring → new move
 	learnset 15, SING_HYPNOSIS_SPORE ; Attract → egg move
 	learnset 17, WHIRLPOOL
-	learnset 20, RECOVER_FRESH_SNACK
+	learnset 20, FRESH_SNACK_RECOVER
 	learnset 24, DRAGONBREATH ; Dragon Tail → egg move
 	learnset 26, DRAINING_KISS
 	learnset 28, AGILITY_ROCK_POLISH ; Recover → new move
@@ -6757,7 +6757,7 @@ endc
 	learnset 1, AURA_SPHERE ; evolution move
 	learnset 1, ENDURE
 	learnset 1, QUICK_ATTACK
-	learnset 1, RECOVER_FRESH_SNACK ; Life Dew → similar move
+	learnset 1, FRESH_SNACK_RECOVER ; Life Dew → similar move
 	learnset 1, REVERSAL
 	learnset 1, BULLET_PUNCH ; Vacuum Wave → TM move
 	learnset 1, FEINT_ATTACK ; Feint → new move
@@ -6924,7 +6924,7 @@ endc
 	learnset 12, LEECH_SEED
 	learnset 16, PROTECT
 	learnset 20, LEECH_SEED
-	learnset 24, RECOVER_FRESH_SNACK
+	learnset 24, FRESH_SNACK_RECOVER
 	learnset 28, SLUDGE_BOMB
 	learnset 32, BODY_SLAM
 	learnset 36, REFLECT
@@ -7241,7 +7241,7 @@ endc
 	learnset 1, POISON_STING
 	learnset 1, PROTECT
 	learnset 15, VENOSHOCK
-	learnset 20, RECOVER_FRESH_SNACK
+	learnset 20, FRESH_SNACK_RECOVER
 	learnset 25, PIN_MISSILE
 	learnset 30, TOXIC_SPIKES
 	learnset 35, WATERFALL
@@ -7255,7 +7255,7 @@ endc
 	learnset 1, POISON_STING
 	learnset 1, PROTECT
 	learnset 15, VENOSHOCK
-	learnset 20, RECOVER_FRESH_SNACK
+	learnset 20, FRESH_SNACK_RECOVER
 	learnset 25, PIN_MISSILE
 	learnset 30, TOXIC_SPIKES
 	learnset 35, WATERFALL
@@ -7336,7 +7336,7 @@ endc
 	learnset 25, WATER_PULSE
 	learnset 28, POISON_JAB
 	learnset 30, RAIN_DANCE
-	learnset 31, RECOVER_FRESH_SNACK
+	learnset 31, FRESH_SNACK_RECOVER
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF
 	learnset 37, FEINT_ATTACK
 	learnset 40, SLUDGE_BOMB
@@ -7356,7 +7356,7 @@ endc
 	learnset 25, WATER_PULSE
 	learnset 28, POISON_JAB
 	learnset 30, RAIN_DANCE
-	learnset 31, RECOVER_FRESH_SNACK
+	learnset 31, FRESH_SNACK_RECOVER
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF
 	learnset 37, FEINT_ATTACK
 	learnset 40, SLUDGE_BOMB
@@ -7379,7 +7379,7 @@ endc
 	learnset 25, WATER_PULSE
 	learnset 28, IRON_HEAD
 	learnset 30, RAIN_DANCE
-	learnset 31, RECOVER_FRESH_SNACK
+	learnset 31, FRESH_SNACK_RECOVER
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF
 	learnset 37, FEINT_ATTACK
 	learnset 40, FLASH_CANNON
@@ -7399,7 +7399,7 @@ endc
 	learnset 25, WATER_PULSE
 	learnset 28, IRON_HEAD
 	learnset 30, RAIN_DANCE
-	learnset 31, RECOVER_FRESH_SNACK
+	learnset 31, FRESH_SNACK_RECOVER
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF
 	learnset 37, FEINT_ATTACK
 	learnset 40, FLASH_CANNON
@@ -7843,7 +7843,7 @@ endc
 	learnset 15, PROTECT
 	learnset 18, AVALANCHE
 	learnset 21, BITE
-	learnset 24, RECOVER_FRESH_SNACK
+	learnset 24, FRESH_SNACK_RECOVER
 	learnset 30, ICE_SHARD
 	learnset 40, ICICLE_CRASH
 	learnset 43, ROCK_SLIDE
@@ -7860,7 +7860,7 @@ endc
 	learnset 15, PROTECT
 	learnset 18, AVALANCHE
 	learnset 21, BITE
-	learnset 24, RECOVER_FRESH_SNACK
+	learnset 24, FRESH_SNACK_RECOVER
 	learnset 30, ICE_SHARD
 	learnset 40, ICICLE_CRASH
 	learnset 43, ROCK_SLIDE

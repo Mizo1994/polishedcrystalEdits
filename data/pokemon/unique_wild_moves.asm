@@ -61,7 +61,7 @@ UniqueWildMoves:
 	unique_moves SAFARI_ZONE,      TAUROS,     STOMP        ; RBY move (east)
 	unique_moves SAFARI_ZONE,      PINSIR,     SLASH        ; RBY move (north)
 	unique_moves SAFARI_ZONE,      KANGASKHAN, 0            ; (west)
-	unique_moves URAGA_CHANNEL,    TENTACRUEL, RECOVER_FRESH_SNACK      ; TCG move
+	unique_moves URAGA_CHANNEL,    TENTACRUEL, FRESH_SNACK_RECOVER      ; TCG move
 	unique_moves SCARY_CAVE,       GOLBAT,     SING_HYPNOSIS_SPORE     ; Dream World move
 	unique_moves SCARY_CAVE,       LANTURN,    SUCKER_PUNCH ; HGSS tutor move
 	unique_moves SEAFOAM_ISLANDS,  JYNX,       METRO_TRANSFORM    ; RBY TM move

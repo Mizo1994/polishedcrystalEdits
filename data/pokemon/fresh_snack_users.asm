@@ -1,6 +1,7 @@
-; Recover is a shared move slot: Fresh Snack (same effect; also usable as a
-; field move to share HP with a party member) for these Pokemon, Recover for
-; everyone else. Miltank's Fresh Snack plays the Milk Drink animation.
+; FRESH_SNACK_RECOVER is a shared move slot. These Pokemon see it as
+; Softboiled (Milk Drink for Miltank, see MilkDrinkUsers) and can also use it
+; in the field to share HP with a party member (the old Fresh Snack effect).
+; Everyone else sees Recover and has no field use.
 
 FreshSnackUsers:
 	dp HAPPINY

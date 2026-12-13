@@ -379,7 +379,7 @@ GetMoveDesc:
 	ret
 
 .not_future_sight
-	cp RECOVER_FRESH_SNACK
+	cp FRESH_SNACK_RECOVER
 	jr nz, .not_recover
 	; Recover's slot doubles as Fresh Snack
 	farcall GetRecoverFormIndex

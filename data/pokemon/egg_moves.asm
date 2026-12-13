@@ -812,7 +812,7 @@ CleffaEggSpeciesMoves:
 	db CALM_MIND
 	db BELLY_DRUM
 	db AMNESIA
-	db RECOVER_FRESH_SNACK
+	db FRESH_SNACK_RECOVER
 	db THUNDER_WAVE_GLARE
 	db $ff
 
@@ -887,7 +887,7 @@ WooperPlainEggSpeciesMoves:
 	db COUNTER
 	db DOUBLE_KICK
 	db ENCORE
-	db RECOVER_FRESH_SNACK
+	db FRESH_SNACK_RECOVER
 	db BODY_SLAM
 	db ANCIENTPOWER
 	db SAFEGUARD
@@ -898,7 +898,7 @@ WooperPaldeanEggSpeciesMoves:
 	db COUNTER
 	db DOUBLE_KICK
 	db ENCORE
-	db RECOVER_FRESH_SNACK
+	db FRESH_SNACK_RECOVER
 	db BODY_SLAM
 	db ANCIENTPOWER
 	db SAFEGUARD
@@ -1493,7 +1493,7 @@ BergmiteEggSpeciesMoves:
 	dp BERGMITE, PLAIN_FORM
 	db MIRROR_COAT
 	db HAZE
-	db RECOVER_FRESH_SNACK
+	db FRESH_SNACK_RECOVER
 	db $ff
 
 BasculinEggSpeciesMoves:

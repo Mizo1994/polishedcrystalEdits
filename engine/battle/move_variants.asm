@@ -38,7 +38,7 @@ INCLUDE "data/pokemon/shadow_bone_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
-	db 0
+	dw 0
 
 CheckSpeciesInList::
 ; input: hl = species list, c = species, b = form
@@ -587,6 +587,21 @@ GetTempMonMoveAccuracy::
 	pop hl
 	ret
 
+AdjustCurPartyMonMoveName::
+; AdjustMoveNameForSpecies for the Pokemon at wCurPartyMon.
+; input: [wNamedObjectIndex] = move, de = buffer holding the move name
+	push de
+	ld a, [wCurPartyMon]
+	ld hl, wPartyMon1IsEgg
+	call GetPartyLocation
+	ld a, [hl]
+	and SPECIESFORM_MASK
+	ld b, a
+	ld de, MON_SPECIES - MON_FORM
+	add hl, de
+	ld c, [hl]
+	pop de
+	; fallthrough
 AdjustMoveNameForSpecies::
 ; Some moves are shown under a different name depending on the Pokemon using
 ; them (see MoveNameVariants). This only changes the displayed name; the move
@@ -707,8 +722,10 @@ MoveNameVariants:
 	dw HornLeechUsers, .HornLeech
 	db OCTAZOOKA_MIRROR_SHOT
 	dw MirrorShotUsers, .MirrorShot
-	db RECOVER_FRESH_SNACK
-	dw FreshSnackUsers, .FreshSnack
+	db FRESH_SNACK_RECOVER
+	dw MilkDrinkUsers, .MilkDrink
+	db FRESH_SNACK_RECOVER
+	dw FreshSnackUsers, .Softboiled
 	db BONEMERANG_DRAGON_DARTS
 	dw DragonDartsUsers, .DragonDarts
 	db DRAGON_PULSE_POLLEN_PUFF
@@ -756,7 +773,8 @@ MoveNameVariants:
 .Dive:        db "Dive@"
 .HornLeech:   db "Horn Leech@"
 .MirrorShot:  db "Mirror Shot@"
-.FreshSnack:  db "Fresh Snack@"
+.MilkDrink:   db "Milk Drink@"
+.Softboiled:  db "Softboiled@"
 .DragonDarts: db "Dragon Darts@"
 .PollenPuff:  db "Pollen Puff@"
 .PsyshieldBash: db "Psyshld Bash@"
@@ -854,7 +872,7 @@ GetDrillPeckFormIndex::
 	jr GetListMovesFormIndex
 
 GetRecoverFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Recover, 1 Fresh Snack.
+; Uses wListMovesSpecies/Form. Returns a = 0 Recover, 1 Softboiled/Milk Drink.
 	ld hl, FreshSnackUsers
 GetListMovesFormIndex:
 ; Returns a = 1 if the wListMovesSpecies/Form Pokemon is in list hl, else 0.

@@ -110,7 +110,7 @@
 	const DRAGON_PULSE_POLLEN_PUFF  ; $66
 	const SCREECH       ; $67
 	const DOUBLE_TEAM   ; $68
-	const RECOVER_FRESH_SNACK       ; $69
+	const FRESH_SNACK_RECOVER       ; $69
 	const ROCK_BLAST    ; $6a
 	const MINIMIZE      ; $6b
 	const SMOKESCREEN_FLASH ; $6c (Flash for Flash users)
@@ -140,7 +140,7 @@
 	const BULLDOZE      ; $84
 	const AMNESIA       ; $85
 	const ROOST         ; $86
-	const TAUNT         ; $87 (new move; uses the old Fresh Snack slot, Fresh Snack is now RECOVER_FRESH_SNACK)
+	const TAUNT         ; $87 (new move; uses the old Fresh Snack slot, Fresh Snack is now FRESH_SNACK_RECOVER)
 	const HI_JUMP_KICK  ; $88
 	const WISH          ; $89 (was a free slot; Mirror Shot is now OCTAZOOKA_MIRROR_SHOT for Mirror Shot users)
 	const DREAM_EATER   ; $8a
