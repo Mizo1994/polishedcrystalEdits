@@ -1306,6 +1306,43 @@ BattleAnim2_BitterBlade:
 	anim_wait 32
 	anim_ret
 
+BattleAnim2_TripleArrows:
+	; Close Combat's blue speed streaks, then three arrows loosed in a volley,
+	; each striking the foe, then a heavy impact
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_BROWN
+	anim_3gfx ANIM_GFX_WIND_BG, ANIM_GFX_HORN, ANIM_GFX_HIT
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	; BattleAnimSub_Agility (in another bank, so inlined)
+	anim_obj ANIM_OBJ_AGILITY, 8, 24, $10
+	anim_obj ANIM_OBJ_AGILITY, 8, 48, $2
+	anim_obj ANIM_OBJ_AGILITY, 8, 88, $8
+	anim_wait 4
+	anim_obj ANIM_OBJ_AGILITY, 8, 32, $6
+	anim_obj ANIM_OBJ_AGILITY, 8, 56, $c
+	anim_obj ANIM_OBJ_AGILITY, 8, 80, $4
+	anim_obj ANIM_OBJ_AGILITY, 8, 104, $e
+	anim_wait 12
+	anim_obj ANIM_OBJ_ARROW, 64, 84, $28
+	anim_wait 6
+	anim_obj ANIM_OBJ_ARROW, 56, 92, $28
+	anim_wait 6
+	anim_obj ANIM_OBJ_ARROW, 52, 76, $28
+	anim_wait 6
+	anim_sound 0, 1, SFX_POISON_STING
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 136, 52, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_POISON_STING
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 128, 60, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_POISON_STING
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 132, 44, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_wait 32
+	anim_ret
+
 BattleAnim2_AquaCutter:
 	; Leaf Blade's three slashes in water blue, with bubble splashes in place
 	; of the leaves and a spray of droplets on the last cut

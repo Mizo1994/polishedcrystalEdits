@@ -1,7 +1,6 @@
 INCLUDE "data/battle/critical_hit_chances.asm"
 INCLUDE "data/items/edible_berries.asm"
 INCLUDE "data/moves/continuous_moves.asm"
-INCLUDE "data/moves/critical_hit_moves.asm"
 INCLUDE "data/moves/reversal_power.asm"
 INCLUDE "data/types/inverse_type_matchups.asm"
 INCLUDE "data/types/type_matchups.asm"
@@ -1243,27 +1242,10 @@ BattleCommand_critical:
 	inc c
 
 .CheckCritical:
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
 	push bc
-	ld hl, CriticalHitMoves
-	call IsInByteArray
-	pop bc
-	jr c, .crit_move
-	; only the Esper Wing variant of Flame Charge has a high critical hit ratio
-	push bc
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	cp FLAME_CHARGE_ESPER_WING
-	jr z, .esper_wing
-	and a ; no carry
-	jr .esper_wing_done
-.esper_wing
-	farcall CheckUserIsEsperWingUser
-.esper_wing_done
+	farcall CheckHighCritMove
 	pop bc
 	jr nc, .ScopeLens
-.crit_move
 
 ; +1 critical level
 	inc c
@@ -3482,6 +3464,7 @@ BattleCommand_posthiteffects:
 	call nz, ConsumeOpponentItem
 
 .rocky_helmet_done
+	call .triple_arrows_flinch
 	call GetTrueUserIgnorableAbility
 	cp STENCH
 	ld c, 10
@@ -3528,6 +3511,13 @@ BattleCommand_posthiteffects:
 .resolve_berserk
 	farjp ResolveOpponentBerserk
 
+.triple_arrows_flinch:
+; Triple Arrows (Crabhammer's slot for TripleArrowsUsers) has a 30% flinch
+; chance on top of the slot's Defense drop.
+	farcall CheckTripleArrowsFlinch
+	ret nc
+	ld c, 30
+	; fallthrough
 .flinch_up:
 	call HasOpponentFainted
 	ret z
@@ -6945,6 +6935,9 @@ CheckBattleAnimSubstitution:
 	call .check_species_list
 	ld de, ANIM_AQUA_CUTTER
 	ld hl, AquaCutterUsers
+	call .check_species_list
+	ld de, ANIM_TRIPLE_ARROWS
+	ld hl, TripleArrowsUsers
 	jp .check_species_list
 .not_crabhammer
 	cp DIG_PHANTOM_FORCE_DIVE

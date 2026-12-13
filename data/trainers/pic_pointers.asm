@@ -150,6 +150,26 @@ TrainerPicPointers::
 	dba LawrencePic
 	dba ReiPic
 	dba FirebreatherAshesPic
+	dba AceTrainerUMPic
+	dba AceTrainerUMDPic
+	dba AceTrainerUFPic
+	dba AceTrainerUFDPic
+	dba BackpackerMPic
+	dba BackpackerFPic
+	dba CyclistMPic
+	dba CyclistFPic
+	dba DancerPic
+	dba ParasolLadyPic
+	dba SocialitePic
+	dba HoopsterPic
+	dba LinebackerPic
+	dba GuitaristUPic
+	dba MusicianPic
+	dba SmasherPic
+	dba BreederMPic
+	dba BreederFPic
+	dba ScientistFPic
+	dba MaidPic
 	assert_table_length NUM_TRAINER_CLASSES
 	dba OmastarFossilPic
 	dba KabutopsFossilPic

@@ -721,6 +721,11 @@ CrabhammerDescription:
 	next "May lower Defense."
 	done
 
+TripleArrowsDescription:
+	text "May lower Defense."
+	next "May cause flinch."
+	done
+
 TauntDescription:
 	text "Taunts the foe so"
 	next "it can only attack."
