@@ -1556,5 +1556,14 @@ MawileEggSpeciesMoves:
 	db SUCKER_PUNCH
 	db $ff
 
+EmolgaEggSpeciesMoves:
+	dp EMOLGA, PLAIN_FORM
+	db AIR_SLASH
+	db CHARM
+	db IRON_TAIL
+	db SHOCKWAVE
+	db BATON_PASS
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

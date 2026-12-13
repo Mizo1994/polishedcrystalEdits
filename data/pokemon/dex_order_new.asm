@@ -408,4 +408,5 @@ NewPokedexOrder:
 	dp VIBRAVA
 	dp FLYGON
 	dp MAWILE
+	dp EMOLGA
 	assert_table_length NUM_POKEMON

@@ -4575,3 +4575,13 @@ MawilePokedexEntry::
 	page "lures prey with"
 	next "its cute face,"
 	next "then chomps!@"
+
+SECTION "EmolgaPokedexEntry", ROMX
+EmolgaPokedexEntry::
+	db "Sky Squirrel@"
+	text "It lives in tree-"
+	next "tops and glides on"
+	next "its cape-like"
+	page "skin, giving off"
+	next "sparks as it"
+	next "flies.@"

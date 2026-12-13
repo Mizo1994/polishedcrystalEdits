@@ -94,6 +94,7 @@ AlphabeticalPokedexOrder:
 	dp ELECTIVIRE
 	dp ELECTRODE
 	dp ELEKID
+	dp EMOLGA
 	dp ENTEI
 	dp ESPATHRA
 	dp ESPEON

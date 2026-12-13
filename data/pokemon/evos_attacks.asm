@@ -8501,6 +8501,23 @@ endc
 	learnset 45, IRON_HEAD
 	learnset 49, PLAY_ROUGH
 
+	evos_attacks Emolga
+	learnset 1, THUNDERSHOCK
+	learnset 4, QUICK_ATTACK
+	learnset 7, GROWL
+	learnset 10, THUNDER_WAVE_GLARE
+	learnset 13, SPARK
+	learnset 16, PURSUIT
+	learnset 19, DOUBLE_TEAM
+	learnset 22, SHOCKWAVE
+	learnset 26, AIR_SLASH
+	learnset 30, ACROBATICS
+	learnset 34, LIGHT_SCREEN
+	learnset 38, ENCORE
+	learnset 42, VOLT_SWITCH
+	learnset 46, AGILITY
+	learnset 50, THUNDERBOLT
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

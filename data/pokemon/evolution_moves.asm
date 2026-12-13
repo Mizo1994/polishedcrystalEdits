@@ -412,6 +412,7 @@ endc
 	db DRAGONBREATH ; VIBRAVA
 	db DRAGON_CLAW  ; FLYGON
 	db NO_MOVE      ; MAWILE
+	db NO_MOVE      ; EMOLGA
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

@@ -2427,6 +2427,11 @@ MawileFrontpic: INCBIN "gfx/pokemon/mawile/front.animated.2bpp.lzp"
 MawileBackpic:  INCBIN "gfx/pokemon/mawile/back.2bpp.lzp"
 MawileFrames:   INCLUDE "gfx/pokemon/mawile/frames.asm"
 
+SECTION "Emolga Pics", ROMX
+EmolgaFrontpic: INCBIN "gfx/pokemon/emolga/front.animated.2bpp.lzp"
+EmolgaBackpic:  INCBIN "gfx/pokemon/emolga/back.2bpp.lzp"
+EmolgaFrames:   INCLUDE "gfx/pokemon/emolga/frames.asm"
+
 SECTION "Goomy Pics", ROMX
 GoomyFrontpic: INCBIN "gfx/pokemon/goomy/front.animated.2bpp.lzp"
 GoomyBackpic:  INCBIN "gfx/pokemon/goomy/back.2bpp.lzp"

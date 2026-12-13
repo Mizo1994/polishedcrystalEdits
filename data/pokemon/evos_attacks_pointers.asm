@@ -419,6 +419,7 @@ EvosAttacksPointers::
 	evos_attacks_ptr VibravaEvosAttacks
 	evos_attacks_ptr FlygonEvosAttacks
 	evos_attacks_ptr MawileEvosAttacks
+	evos_attacks_ptr EmolgaEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks

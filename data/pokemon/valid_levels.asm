@@ -413,4 +413,5 @@ endc
 	db 35, 44 ; Vibrava
 	db 45, 100 ; Flygon
 	db 15, 100 ; Mawile
+	db 15, 100 ; Emolga
 	assert_table_length NUM_SPECIES

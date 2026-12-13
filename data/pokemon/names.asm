@@ -409,4 +409,5 @@ PokemonNames::
 	rawchar "Vibrava@@@"
 	rawchar "Flygon@@@@"
 	rawchar "Mawile@@@@"
+	rawchar "Emolga@@@@"
 	assert_table_length NUM_SPECIES + 1

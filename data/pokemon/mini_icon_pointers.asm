@@ -412,6 +412,7 @@ MiniIconPointers:
 	mini_icon Vibrava
 	mini_icon Flygon
 	mini_icon Mawile
+	mini_icon Emolga
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

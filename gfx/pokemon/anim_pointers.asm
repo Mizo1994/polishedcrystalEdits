@@ -408,6 +408,7 @@ AnimationPointers:
 	dw VibravaAnimation
 	dw FlygonAnimation
 	dw MawileAnimation
+	dw EmolgaAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation
