@@ -46,6 +46,7 @@ InitializeHiddenGrotto::
 	call GetHiddenGrottoTableEntry
 	ld d, GROTTO_HIDDEN_ITEM
 	ld c, a
+	ld b, 0
 	jr .StoreContent
 
 .RandomPokemon:
@@ -79,6 +80,7 @@ InitializeHiddenGrotto::
 .got_item
 	ld d, GROTTO_ITEM
 	ld c, a
+	ld b, 0
 .StoreContent:
 	push bc
 	call GetHiddenGrottoContentPointer
