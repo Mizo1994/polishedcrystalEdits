@@ -3,7 +3,7 @@
 
 	db FIRE, FIGHTING ; type
 	db 45 ; catch rate
-	db 265 ; base exp
+	db 255 ; base exp
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F12_5, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
