@@ -1752,7 +1752,7 @@ AI_Smart_Earthquake:
 
 ; Greatly encourage this move if the player is underground and the enemy is faster.
 	ld a, [wPlayerSelectedMove]
-	cp DIG
+	cp DIG_PHANTOM_FORCE_DIVE
 	ret nz
 	farcall CheckOpponentIsPhantomForceUser
 	ret c

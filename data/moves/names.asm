@@ -134,7 +134,7 @@ MoveNames::
 	li "Bulldoze"
 	li "Amnesia"
 	li "Roost"
-	li "Fresh Snack"
+	li "Taunt"
 	li "Hi Jump Kick"
 	li "Wish"
 	li "Dream Eater"

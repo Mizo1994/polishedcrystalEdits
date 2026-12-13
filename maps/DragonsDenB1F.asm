@@ -73,7 +73,7 @@ DragonsDenB1FClairTrigger:
 	opentext
 	writetext .GiveTMText
 	promptbutton
-	verbosegivetmhm TM_DRAGON_PULSE
+	verbosegivetmhm TM_DRAGON_PULSE_POLLEN_PUFF
 	setevent EVENT_GOT_TM59_DRAGON_PULSE
 	writetext .DescribeDragonPulseText
 	promptbutton

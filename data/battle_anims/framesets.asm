@@ -147,13 +147,13 @@ BattleAnimFrameData:
 	dw .Frameset_RockPolish85DegLYFlip ; 92 (Rock Polish)
 	dw .Frameset_93 ; 93
 	dw .Frameset_CosmicPowerBG ; 94 (Wish)
-	dw .Frameset_95 ; 95
-	dw .Frameset_96 ; 96
+	dw .Frameset_Taunt ; 95 (Taunt)
+	dw .Frameset_DragonDarts ; 96 (Dragon Darts)
 	dw .Frameset_97 ; 97
 	dw .Frameset_Feather ; 98
 	dw .Frameset_99 ; 99
 	dw .Frameset_9a ; 9a
-	dw .Frameset_9b ; 9b
+	dw .Frameset_CutLongUpRight ; 9b (Leaf Blade)
 	dw .Frameset_Imp                     ; BATTLEANIMFRAMESET_IMP
 	dw .Frameset_ImpFlipped              ; BATTLEANIMFRAMESET_IMP_FLIPPED
 	dw .Frameset_Cherub                  ; BATTLEANIMFRAMESET_CHERUB
@@ -1151,12 +1151,13 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_B5,  8, B_OAM_XFLIP
 	battleoamend
 
-.Frameset_95:
-	battleoamframe BATTLEANIMOAMSET_B5,  8, B_OAM_YFLIP
-	battleoamend
+.Frameset_Taunt:
+	battleoamframe BATTLEANIMOAMSET_1B, 20
+	battleoamframe BATTLEANIMOAMSET_21, 10
+	battleoamrestart
 
-.Frameset_96:
-	battleoamframe BATTLEANIMOAMSET_B5,  8, B_OAM_XFLIP, B_OAM_YFLIP
+.Frameset_DragonDarts:
+	battleoamframe BATTLEANIMOAMSET_DRAGON_DARTS, 8
 	battleoamend
 
 .Frameset_97:
@@ -1175,9 +1176,21 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_B7, 32
 	battleoamend
 
-.Frameset_9b:
-	battleoamframe BATTLEANIMOAMSET_1B, 32
-	battleoamend
+.Frameset_CutLongUpRight:
+	battleoamframe BATTLEANIMOAMSET_4B,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_4C,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_4D,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_4F,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_50,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_51,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_52,  2, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamwait 2
+	battleoamframe BATTLEANIMOAMSET_52,  2, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamwait 2
+	battleoamframe BATTLEANIMOAMSET_52,  2, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamwait 2
+	battleoamframe BATTLEANIMOAMSET_52,  2, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamdelete
 
 .Frameset_Imp:
 	battleoamframe BATTLEANIMOAMSET_B8, 32

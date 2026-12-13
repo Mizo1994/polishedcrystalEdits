@@ -12,9 +12,9 @@
 	const AERIAL_ACE    ; $04
 	const DRAGON_CLAW   ; $05
 	const PAY_DAY       ; $06
-	const FIRE_PUNCH    ; $07
-	const ICE_PUNCH     ; $08
-	const THUNDERPUNCH  ; $09
+	const FIRE_PUNCH_FIRE_FANG    ; $07
+	const ICE_PUNCH_ICE_FANG     ; $08
+	const THUNDERPUNCH_THUNDER_FANG  ; $09
 	const HEAD_SMASH    ; $0a (ported from 10bit-moves; uses the old Iron Defense slot)
 	const X_SCISSOR     ; $0b
 	const NIGHT_SLASH   ; $0c
@@ -52,7 +52,7 @@
 	const BITE          ; $2c
 	const GROWL         ; $2d
 	const ROAR          ; $2e
-	const SING_HYPNOSIS          ; $2f
+	const SING_HYPNOSIS_SPORE          ; $2f
 	const SUPERSONIC_CONFUSE_RAY_SWEET_KISS    ; $30
 	const FELL_STINGER  ; $31 (new move; uses the old Sonic Boom/Acid Armor free slot)
 	const DISABLE       ; $32
@@ -70,16 +70,16 @@
 	const AURORA_BEAM   ; $3e
 	const HYPER_BEAM    ; $3f
 	const PECK          ; $40
-	const DRILL_PECK    ; $41
+	const DRILL_PECK_LEAF_BLADE    ; $41
 	const CLOSE_COMBAT  ; $42
 	const LOW_KICK      ; $43
 	const COUNTER       ; $44
-	const SEISMIC_TOSS  ; $45
+	const SEISMIC_TOSS_NIGHT_SHADE  ; $45
 	const STRENGTH      ; $46
 	const ABSORB        ; $47
 	const MEGA_DRAIN    ; $48
 	const LEECH_SEED    ; $49
-	const GROWTH        ; $4a
+	const GROWTH_WORK_UP        ; $4a
 	const RAZOR_LEAF    ; $4b
 	const SOLAR_BEAM    ; $4c
 	const POISONPOWDER  ; $4d
@@ -96,27 +96,27 @@
 	const ROCK_THROW    ; $58
 	const EARTHQUAKE    ; $59
 	const AVALANCHE     ; $5a
-	const DIG           ; $5b
+	const DIG_PHANTOM_FORCE_DIVE           ; $5b
 	const TOXIC         ; $5c
 	const CONFUSION     ; $5d
 	const PSYCHIC_M     ; $5e
 	const INFERNAL_PARADE ; $5f
 	const HONE_CLAWS    ; $60
-	const AGILITY       ; $61
+	const AGILITY_ROCK_POLISH       ; $61
 	const QUICK_ATTACK  ; $62
 	const RAGE          ; $63
 	const TELEPORT      ; $64
-	const STICKY_WEB    ; $65 (was a free slot; Night Shade is now SEISMIC_TOSS for Night Shade users)
-	const DRAGON_PULSE  ; $66
+	const STICKY_WEB    ; $65 (was a free slot; Night Shade is now SEISMIC_TOSS_NIGHT_SHADE for Night Shade users)
+	const DRAGON_PULSE_POLLEN_PUFF  ; $66
 	const SCREECH       ; $67
 	const DOUBLE_TEAM   ; $68
-	const RECOVER       ; $69
+	const FRESH_SNACK_RECOVER       ; $69
 	const ROCK_BLAST    ; $6a
 	const MINIMIZE      ; $6b
 	const SMOKESCREEN_FLASH ; $6c (Flash for Flash users)
 	const PSYCHO_CUT ; $6d
 	const AQUA_TAIL     ; $6e
-	const DEFENSE_CURL  ; $6f
+	const DEFENSE_CURL_WITHDRAW_HARDEN  ; $6f
 	const BARRIER_IRON_DEFENSE_ACID_ARMOR       ; $70
 	const LIGHT_SCREEN  ; $71
 	const HAZE          ; $72
@@ -140,13 +140,13 @@
 	const BULLDOZE      ; $84
 	const AMNESIA       ; $85
 	const ROOST         ; $86
-	const FRESH_SNACK   ; $87
+	const TAUNT         ; $87 (new move; uses the old Fresh Snack slot, Fresh Snack is now FRESH_SNACK_RECOVER)
 	const HI_JUMP_KICK  ; $88
-	const WISH          ; $89 (was a free slot; Mirror Shot is now OCTAZOOKA for Mirror Shot users)
+	const WISH          ; $89 (was a free slot; Mirror Shot is now OCTAZOOKA_MIRROR_SHOT for Mirror Shot users)
 	const DREAM_EATER   ; $8a
 	const POISON_JAB    ; $8b
 	const BULLET_PUNCH  ; $8c
-	const LEECH_LIFE    ; $8d
+	const LEECH_LIFE_HORN_LEECH    ; $8d
 	const DRAINING_KISS ; $8e
 	const BRAVE_BIRD    ; $8f
 	const FIERY_DANCE ; $90
@@ -157,10 +157,10 @@
 	const EXTRASENSORY  ; $95
 	const SIGNAL_BEAM  ; $96
 	const DRAGON_DANCE  ; $97
-	const CRABHAMMER    ; $98
+	const CRABHAMMER_SHADOW_BONE    ; $98
 	const EXPLOSION     ; $99
-	const FURY_STRIKES  ; $9a
-	const BONEMERANG    ; $9b
+	const FURY_STRIKES_COMET_PUNCH_FURY_ATTACK  ; $9a
+	const BONEMERANG_DRAGON_DARTS    ; $9b
 	const REST          ; $9c
 	const ROCK_SLIDE    ; $9d
 	const HYPER_FANG    ; $9e
@@ -177,7 +177,7 @@
 	const WILL_O_WISP   ; $a9
 	const ZEN_HEADBUTT  ; $aa
 	const FACADE        ; $ab
-	const FLAME_CHARGE  ; $ac
+	const FLAME_CHARGE_ESPER_WING  ; $ac
 	const HYPER_VOICE   ; $ad
 	const CURSE         ; $ae
 	const GYRO_BALL     ; $af
@@ -195,7 +195,7 @@
 	const BELLY_DRUM    ; $bb
 	const SLUDGE_BOMB   ; $bc
 	const MUD_SLAP      ; $bd
-	const OCTAZOOKA     ; $be
+	const OCTAZOOKA_MIRROR_SHOT     ; $be
 	const SPIKES        ; $bf
 	const ZAP_CANNON    ; $c0
 	const FORESIGHT     ; $c1
@@ -216,7 +216,7 @@
 	const SHELL_SMASH   ; $d0
 	const SPARK         ; $d1
 	const BUG_BITE      ; $d2
-	const STEEL_WING    ; $d3
+	const STEEL_WING_PSYSHIELD_BASH    ; $d3
 	const MEAN_LOOK_SPIDER_WEB ; $d4 (Spider Web for the Spinarak line)
 	const ATTRACT       ; $d5
 	const SLEEP_TALK    ; $d6
@@ -253,7 +253,7 @@
 	const EXTREMESPEED  ; $f5
 	const ANCIENTPOWER  ; $f6
 	const SHADOW_BALL   ; $f7
-	const FUTURE_SIGHT  ; $f8
+	const FUTURE_SIGHT_METEOR_SHOWER  ; $f8
 	const ROCK_SMASH    ; $f9
 if !DEF(FAITHFUL)
 DEF BRICK_BREAK EQU ROCK_SMASH
@@ -301,6 +301,13 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_COMET_PUNCH        ; (Fury Strikes move ID, Comet Punch users)
 	const ANIM_PHANTOM_FORCE      ; (Dig move ID, Phantom Force users)
 	const ANIM_DIVE               ; (Dig move ID, Dive users)
+	const ANIM_FRESH_SNACK        ; (Recover move ID, Fresh Snack users)
+	const ANIM_DRAGON_DARTS       ; (Bonemerang move ID, Dragon Darts users)
+	const ANIM_POLLEN_PUFF        ; (Dragon Pulse move ID, Pollen Puff users)
+	const ANIM_PSYSHIELD_BASH     ; (Steel Wing move ID, Psyshield Bash users)
+	const ANIM_ESPER_WING         ; (Flame Charge move ID, Esper Wing users)
+	const ANIM_LEAF_BLADE         ; (Drill Peck move ID, Leaf Blade users)
+	const ANIM_SHADOW_BONE        ; (Crabhammer move ID, Shadow Bone users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

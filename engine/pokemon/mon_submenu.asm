@@ -97,7 +97,12 @@ GetMonMenuString:
 	inc hl
 	ld a, [hl]
 	ld [wNamedObjectIndex], a
-	jmp GetTMHMMoveName ; shows "Flash" for the shared Smokescreen/Flash slot
+	call GetTMHMMoveName ; shows "Flash" for the shared Smokescreen/Flash slot
+	ld a, [wNamedObjectIndex]
+	cp FRESH_SNACK_RECOVER
+	ret nz
+	; shows "Softboiled" or "Milk Drink" depending on the Pokemon
+	farjp AdjustCurPartyMonMoveName
 
 .NotMove:
 	inc hl
@@ -114,7 +119,7 @@ GetMonSubmenuItems:
 	ld a, MON_IS_EGG
 	call GetPartyParamLocationAndValue
 	bit MON_IS_EGG_F, a
-	jr nz, .egg
+	jp nz, .egg
 	ld a, [wLinkMode]
 	and a
 	jr nz, .skip_moves
@@ -146,8 +151,19 @@ GetMonSubmenuItems:
 	jr nc, .next
 	jr .add_item
 .not_flash
+	; Recover is only a field move (Softboiled / Milk Drink) for those users
+	cp FRESH_SNACK_RECOVER
+	jr nz, .not_fresh_snack
+	push bc
+	push hl
+	farcall CheckCurPartyMonIsFreshSnackUser
+	pop hl
+	pop bc
+	jr nc, .next
+	jr .add_item
+.not_fresh_snack
 	; Dig is not a field move for Phantom Force users
-	cp DIG
+	cp DIG_PHANTOM_FORCE_DIVE
 	jr nz, .add_item
 	push bc
 	push hl

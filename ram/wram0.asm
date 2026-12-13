@@ -495,7 +495,7 @@ wBattleLowHealthAlarm:: db
 
 wPlayerWishCount:: db
 wEnemyWishCount:: db
-	ds 1 ; unused
+wPlayerTauntCount:: db ; turns of Taunt left (0 = not taunted)
 
 wPlayerHazards::
 ; bit
@@ -595,7 +595,7 @@ wBattleEnded:: db
 
 wAmuletCoin:: db
 
-	ds 1
+wEnemyTauntCount:: db ; see wPlayerTauntCount
 
 wDVAndPersonalityBuffer:: ds 5
 wBattleEnd::

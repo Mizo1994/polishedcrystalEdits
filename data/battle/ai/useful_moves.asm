@@ -3,7 +3,7 @@
 UsefulMoves:
 ; Moves that are usable all-around.
 	db DOUBLE_EDGE
-	db SING_HYPNOSIS
+	db SING_HYPNOSIS_SPORE
 	db FLAMETHROWER
 	db HYDRO_PUMP
 	db SURF
@@ -17,9 +17,8 @@ UsefulMoves:
 	db TOXIC
 	db PSYCHIC_M
 	db WILL_O_WISP
-	db RECOVER
+	db FRESH_SNACK_RECOVER
 	db FIRE_BLAST
-	db FRESH_SNACK
 	db SUPER_FANG
 	db MOONBLAST
 	db PLAY_ROUGH

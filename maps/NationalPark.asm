@@ -33,7 +33,7 @@ NationalPark_MapScriptHeader:
 	object_event 28, 13, SPRITE_BUG_MANIAC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBugManiacLou, -1
 	object_event  4, 19, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, OfficermKeithScript, -1
 	itemball_event 37, 12, SHINY_STONE, 1, EVENT_NATIONAL_PARK_SHINY_STONE
-	tmhmball_event  3, 43, TM_DIG, EVENT_NATIONAL_PARK_TM_DIG
+	tmhmball_event  3, 43, TM_DIG_PHANTOM_FORCE_DIVE, EVENT_NATIONAL_PARK_TM_DIG
 
 NationalParkTeacher1Script:
 	faceplayer

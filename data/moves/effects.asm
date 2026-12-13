@@ -1595,6 +1595,17 @@ Wish:
 	wish
 	endmove
 
+Taunt:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	bounceback
+	taunt
+	endmove
+
 StickyWeb:
 	checkobedience
 	usedmovetext

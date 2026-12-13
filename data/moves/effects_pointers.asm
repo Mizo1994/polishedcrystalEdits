@@ -161,4 +161,5 @@ MoveEffectsPointers:
 	dw ToxicHit
 	dw StickyWeb
 	dw Wish
+	dw Taunt
 	assert_table_length NUM_MOVE_EFECTS

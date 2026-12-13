@@ -137,7 +137,7 @@ BattleAnimations::
 	fardw BattleAnim_Bulldoze
 	fardw BattleAnim_Amnesia
 	fardw BattleAnim_Roost
-	fardw BattleAnim_FreshSnack
+	fardw2 BattleAnim2_Taunt
 	fardw BattleAnim_HiJumpKick
 	fardw2 BattleAnim2_Wish
 	fardw BattleAnim_DreamEater
@@ -297,6 +297,13 @@ endc
 	fardw2 BattleAnim2_CometPunch
 	fardw2 BattleAnim2_PhantomForce
 	fardw2 BattleAnim2_Dive
+	fardw BattleAnim_FreshSnack
+	fardw2 BattleAnim2_DragonDarts
+	fardw2 BattleAnim2_PollenPuff
+	fardw2 BattleAnim2_PsyshieldBash
+	fardw2 BattleAnim2_EsperWing
+	fardw2 BattleAnim2_LeafBlade
+	fardw2 BattleAnim2_ShadowBone
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

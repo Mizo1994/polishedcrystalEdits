@@ -5,7 +5,7 @@ AbnormalContactMoves:
 	db DRAINING_KISS
 	db PETAL_DANCE
 	; Physical moves that don't make contact
-	db BONEMERANG
+	db BONEMERANG_DRAGON_DARTS
 	db BULLDOZE
 	db EARTHQUAKE
 	db EXPLOSION
