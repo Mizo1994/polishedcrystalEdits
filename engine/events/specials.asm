@@ -118,15 +118,15 @@ Special_PlayersHousePC:
 	ret
 
 BugContestJudging:
-; Stores which prize list to offer in wBugContestOfficerPrize
-; (1-3; everyone outside the top 3 gets the 3rd-place list);
+; Places 1-3 store their placing in wBugContestOfficerPrize;
 ; BugContestChoosePrize then replaces it with the item the player picks.
+; Everyone outside the top 3 (b = 0) gets a Shed Shell.
 	farcall _BugContestJudging
 	ld a, b
 	ldh [hScriptVar], a
 	and a
 	jr nz, .finish
-	ld a, 3
+	ld a, SHED_SHELL
 .finish
 	ld [wBugContestOfficerPrize], a
 	ret

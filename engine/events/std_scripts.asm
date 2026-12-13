@@ -375,8 +375,10 @@ BugContestResultsScript:
 	ifequalfwd 1, .FirstPlace
 	ifequalfwd 2, .SecondPlace
 	ifequalfwd 3, .ThirdPlace
+	readmem wBugContestOfficerPrize
+	getitemname USE_SCRIPT_VAR, STRING_BUFFER_4
 	farwritetext ContestResults_ConsolationPrizeText
-	special BugContestChoosePrize
+	promptbutton
 	waitsfx
 	readmem wBugContestOfficerPrize
 	verbosegiveitem ITEM_FROM_MEM, iftruefwd .GotConsolationPrize

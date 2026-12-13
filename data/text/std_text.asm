@@ -281,9 +281,11 @@ ContestResults_JoinUsNextTimeText:
 	done
 
 ContestResults_ConsolationPrizeText:
-	text "Everyone else may"
-	line "pick a consolation"
-	cont "prize!"
+	text "Everyone else gets"
+	line "a "
+	text_ram wStringBuffer4
+	text " as a"
+	cont "consolation prize!"
 	done
 
 ContestResults_DidNotWinText:
