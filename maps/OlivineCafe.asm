@@ -67,34 +67,34 @@ ENDM
 
 OlivineCafeTourists:
 ; Sightseers
-	cafe_tourist SIGHTSEERM, VOLKAN, SPRITE_SIGHTSEER_M, OlivineCafeTouristVolkanText
-	cafe_tourist SIGHTSEERF, MAI, SPRITE_LADY, OlivineCafeTouristMaiText
-	cafe_tourist SIGHTSEERS, ANAANDLEO, SPRITE_SIGHTSEER_M, OlivineCafeTouristAnaAndLeoText
+	cafe_tourist SIGHTSEERM, VOLKAN1, SPRITE_SIGHTSEER_M, OlivineCafeTouristVolkanText
+	cafe_tourist SIGHTSEERF, MAI1, SPRITE_LADY, OlivineCafeTouristMaiText
+	cafe_tourist SIGHTSEERS, ANAANDLEO1, SPRITE_SIGHTSEER_M, OlivineCafeTouristAnaAndLeoText
 ; Backpackers and Cyclists
-	cafe_tourist BACKPACKER_M, ALISTAIR, SPRITE_NOMAD_M, OlivineCafeTouristAlistairText
-	cafe_tourist BACKPACKER_F, AUREA, SPRITE_NOMAD_F, OlivineCafeTouristAureaText
-	cafe_tourist CYCLIST_M, MATEO, SPRITE_CYCLIST_M, OlivineCafeTouristMateoText
-	cafe_tourist CYCLIST_F, LEILANI, SPRITE_CYCLIST_F, OlivineCafeTouristLeilaniText
+	cafe_tourist BACKPACKER_M, ALISTAIR1, SPRITE_NOMAD_M, OlivineCafeTouristAlistairText
+	cafe_tourist BACKPACKER_F, AUREA1, SPRITE_NOMAD_F, OlivineCafeTouristAureaText
+	cafe_tourist CYCLIST_M, MATEO1, SPRITE_CYCLIST_M, OlivineCafeTouristMateoText
+	cafe_tourist CYCLIST_F, LEILANI1, SPRITE_CYCLIST_F, OlivineCafeTouristLeilaniText
 ; Dancer, Parasol Lady, Socialite
-	cafe_tourist DANCER, RICO, SPRITE_COOL_DUDE, OlivineCafeTouristRicoText
-	cafe_tourist PARASOL_LADY, HANA, SPRITE_LADY, OlivineCafeTouristHanaText
-	cafe_tourist SOCIALITE, VIVIENNE, SPRITE_SOCIALITE, OlivineCafeTouristVivienneText
+	cafe_tourist DANCER, RICO1, SPRITE_COOL_DUDE, OlivineCafeTouristRicoText
+	cafe_tourist PARASOL_LADY, HANA1, SPRITE_LADY, OlivineCafeTouristHanaText
+	cafe_tourist SOCIALITE, VIVIENNE1, SPRITE_SOCIALITE, OlivineCafeTouristVivienneText
 ; Hoopster, Linebacker, Guitarist, Musician, Smasher
-	cafe_tourist HOOPSTER, DWAYNE_U, SPRITE_COOL_DUDE, OlivineCafeTouristDwayneText
-	cafe_tourist LINEBACKER, TANK, SPRITE_LINEBACKER, OlivineCafeTouristTankText
-	cafe_tourist GUITARIST_U, JOAN, SPRITE_ROCKER, OlivineCafeTouristJoanText
-	cafe_tourist MUSICIAN, ELIO, SPRITE_MUSICIAN, OlivineCafeTouristElioText
-	cafe_tourist SMASHER, STEFFI, SPRITE_BEACH_GIRL, OlivineCafeTouristSteffiText
+	cafe_tourist HOOPSTER, DWAYNE_U1, SPRITE_COOL_DUDE, OlivineCafeTouristDwayneText
+	cafe_tourist LINEBACKER, TANK1, SPRITE_LINEBACKER, OlivineCafeTouristTankText
+	cafe_tourist GUITARIST_U, JOAN1, SPRITE_ROCKER, OlivineCafeTouristJoanText
+	cafe_tourist MUSICIAN, ELIO1, SPRITE_MUSICIAN, OlivineCafeTouristElioText
+	cafe_tourist SMASHER, STEFFI1, SPRITE_BEACH_GIRL, OlivineCafeTouristSteffiText
 ; Breeders, Scientist, Maid
-	cafe_tourist BREEDER_M, TOBIAS, SPRITE_POKEFAN_M, OlivineCafeTouristTobiasText
-	cafe_tourist BREEDER_F, PETRA, SPRITE_BREEDER, OlivineCafeTouristPetraText
-	cafe_tourist SCIENTIST_F, INGRID, SPRITE_SCIENTIST_F, OlivineCafeTouristIngridText
-	cafe_tourist MAID, BELLA, SPRITE_WAITRESS, OlivineCafeTouristBellaText
+	cafe_tourist BREEDER_M, TOBIAS1, SPRITE_POKEFAN_M, OlivineCafeTouristTobiasText
+	cafe_tourist BREEDER_F, PETRA1, SPRITE_BREEDER, OlivineCafeTouristPetraText
+	cafe_tourist SCIENTIST_F, INGRID1, SPRITE_SCIENTIST_F, OlivineCafeTouristIngridText
+	cafe_tourist MAID, BELLA1, SPRITE_WAITRESS, OlivineCafeTouristBellaText
 ; Ace Trainers
-	cafe_tourist ACE_TRAINER_U_M, CEDRIC, SPRITE_ACE_TRAINER_M, OlivineCafeTouristCedricText
-	cafe_tourist ACE_TRAINER_U_M_D, MARCUS, SPRITE_ACE_TRAINER_M, OlivineCafeTouristMarcusText
-	cafe_tourist ACE_TRAINER_U_F, ELENA, SPRITE_ACE_TRAINER_F, OlivineCafeTouristElenaText
-	cafe_tourist ACE_TRAINER_U_F_D, NIA, SPRITE_ACE_TRAINER_F, OlivineCafeTouristNiaText
+	cafe_tourist ACE_TRAINER_U_M, CEDRIC1, SPRITE_ACE_TRAINER_M, OlivineCafeTouristCedricText
+	cafe_tourist ACE_TRAINER_U_M_D, MARCUS1, SPRITE_ACE_TRAINER_M, OlivineCafeTouristMarcusText
+	cafe_tourist ACE_TRAINER_U_F, ELENA1, SPRITE_ACE_TRAINER_F, OlivineCafeTouristElenaText
+	cafe_tourist ACE_TRAINER_U_F_D, NIA1, SPRITE_ACE_TRAINER_F, OlivineCafeTouristNiaText
 DEF NUM_OLIVINE_CAFE_TOURISTS EQU (@ - OlivineCafeTourists) / 5
 
 DEF CAFE_TOURIST_DAY_START   EQU 5  ; 5 AM
@@ -190,8 +190,17 @@ OlivineCafeLoadTouristAsm:
 	ld [wBattleScriptFlags], a
 	ld a, [hli]
 	ld [wOtherTrainerClass], a
+	; the second party (ID + 1) is used after beating the Elite Four
 	ld a, [hli]
 	ld [wOtherTrainerID], a
+	push hl
+	eventflagcheck EVENT_BEAT_ELITE_FOUR
+	pop hl
+	jr z, .before_e4
+	ld a, [wOtherTrainerID]
+	inc a
+	ld [wOtherTrainerID], a
+.before_e4
 	inc hl
 	ld a, [hli]
 	ld [wWinTextPointer], a

@@ -951,7 +951,8 @@ DEF BETA EQU __trainer_class__
 	const GARETH
 	const CHESTER
 	const HARI
-	const VOLKAN ; Olivine Cafe tourist
+	const VOLKAN1 ; Olivine Cafe tourist, before the Elite Four
+	const VOLKAN2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass SIGHTSEERF
 	const ROSIE
@@ -959,14 +960,16 @@ DEF BETA EQU __trainer_class__
 	const NOELLE
 	const PILAR
 	const LENIE
-	const MAI ; Olivine Cafe tourist
+	const MAI1 ; Olivine Cafe tourist, before the Elite Four
+	const MAI2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass SIGHTSEERS
 	const LIANDSU1
 	const LIANDSU2
 	const CYANDVI1
 	const CYANDVI2
-	const ANAANDLEO ; Olivine Cafe tourists
+	const ANAANDLEO1 ; Olivine Cafe tourist, before the Elite Four
+	const ANAANDLEO2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass COOLTRAINERM
 	const GAVEN1
@@ -1147,64 +1150,84 @@ DEF BETA EQU __trainer_class__
 	trainerclass FIREBREATHER_ASHES
 
 	trainerclass ACE_TRAINER_U_M
-	const CEDRIC
+	const CEDRIC1 ; Olivine Cafe tourist, before the Elite Four
+	const CEDRIC2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass ACE_TRAINER_U_M_D
-	const MARCUS
+	const MARCUS1 ; Olivine Cafe tourist, before the Elite Four
+	const MARCUS2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass ACE_TRAINER_U_F
-	const ELENA
+	const ELENA1 ; Olivine Cafe tourist, before the Elite Four
+	const ELENA2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass ACE_TRAINER_U_F_D
-	const NIA
+	const NIA1 ; Olivine Cafe tourist, before the Elite Four
+	const NIA2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass BACKPACKER_M
-	const ALISTAIR
+	const ALISTAIR1 ; Olivine Cafe tourist, before the Elite Four
+	const ALISTAIR2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass BACKPACKER_F
-	const AUREA
+	const AUREA1 ; Olivine Cafe tourist, before the Elite Four
+	const AUREA2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass CYCLIST_M
-	const MATEO
+	const MATEO1 ; Olivine Cafe tourist, before the Elite Four
+	const MATEO2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass CYCLIST_F
-	const LEILANI
+	const LEILANI1 ; Olivine Cafe tourist, before the Elite Four
+	const LEILANI2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass DANCER
-	const RICO
+	const RICO1 ; Olivine Cafe tourist, before the Elite Four
+	const RICO2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass PARASOL_LADY
-	const HANA
+	const HANA1 ; Olivine Cafe tourist, before the Elite Four
+	const HANA2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass SOCIALITE
-	const VIVIENNE
+	const VIVIENNE1 ; Olivine Cafe tourist, before the Elite Four
+	const VIVIENNE2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass HOOPSTER
-	const DWAYNE_U
+	const DWAYNE_U1 ; Olivine Cafe tourist, before the Elite Four
+	const DWAYNE_U2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass LINEBACKER
-	const TANK
+	const TANK1 ; Olivine Cafe tourist, before the Elite Four
+	const TANK2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass GUITARIST_U
-	const JOAN
+	const JOAN1 ; Olivine Cafe tourist, before the Elite Four
+	const JOAN2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass MUSICIAN
-	const ELIO
+	const ELIO1 ; Olivine Cafe tourist, before the Elite Four
+	const ELIO2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass SMASHER
-	const STEFFI
+	const STEFFI1 ; Olivine Cafe tourist, before the Elite Four
+	const STEFFI2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass BREEDER_M
-	const TOBIAS
+	const TOBIAS1 ; Olivine Cafe tourist, before the Elite Four
+	const TOBIAS2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass BREEDER_F
-	const PETRA
+	const PETRA1 ; Olivine Cafe tourist, before the Elite Four
+	const PETRA2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass SCIENTIST_F
-	const INGRID
+	const INGRID1 ; Olivine Cafe tourist, before the Elite Four
+	const INGRID2 ; Olivine Cafe tourist, after the Elite Four
 
 	trainerclass MAID
-	const BELLA
+	const BELLA1 ; Olivine Cafe tourist, before the Elite Four
+	const BELLA2 ; Olivine Cafe tourist, after the Elite Four
 
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1
 
