@@ -579,4 +579,5 @@ BugContestChoosePrize:
 	db CARBOS
 	db CALCIUM
 	db ZINC
+	db PP_UP
 	db -1

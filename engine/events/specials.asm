@@ -118,14 +118,15 @@ Special_PlayersHousePC:
 	ret
 
 BugContestJudging:
-; Places 1-3 store their placing in wBugContestOfficerPrize;
+; Stores which prize list to offer in wBugContestOfficerPrize
+; (1-3; everyone outside the top 3 gets the 3rd-place list);
 ; BugContestChoosePrize then replaces it with the item the player picks.
 	farcall _BugContestJudging
 	ld a, b
 	ldh [hScriptVar], a
-	cp 4
-	jr c, .finish
-	ld a, SHED_SHELL
+	and a
+	jr nz, .finish
+	ld a, 3
 .finish
 	ld [wBugContestOfficerPrize], a
 	ret
