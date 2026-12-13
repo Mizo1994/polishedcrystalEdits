@@ -5,6 +5,9 @@ ENDM
 DEF object_const_def EQUS "const_def 1"
 
 MACRO def_scene_scripts
+	; bit 7 of a script bank marks a map callback (see CallCallback),
+	; so map scripts must be in banks $01-$7F
+	assert BANK(@) < $80, "Map scripts must be in ROM banks $01-$7F"
 	REDEF _NUM_SCENE_SCRIPTS EQUS "_NUM_SCENE_SCRIPTS_\@"
 	db {_NUM_SCENE_SCRIPTS}
 	const_def

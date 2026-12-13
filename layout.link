@@ -118,6 +118,9 @@ ROMX $23
 ROMX $24
 	"bank24"
 	"Special Map Scripts"
+	"Hidden Grotto Scripts"
+	"Haunted Radio Tower Scripts"
+	"Pokemon Trainer Fan Club Scripts"
 
 ROMX $25
 	"Map Headers"
