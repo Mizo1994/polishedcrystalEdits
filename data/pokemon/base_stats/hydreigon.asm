@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_SLOWER ; gender ratio, step cycles to hatch
 
-	abilities_for HYDREIGON, LEVITATE, NIGHTSTALKER, DRAGON_MAW
+	abilities_for HYDREIGON, MEGA_LAUNCHER, NIGHTSTALKER, LEVITATE
 	db GROWTH_SLOW ; growth rate
 	dn EGG_DRAGON, EGG_DRAGON ; egg groups
 
