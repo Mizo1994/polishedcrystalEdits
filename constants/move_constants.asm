@@ -309,6 +309,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_LEAF_BLADE         ; (Drill Peck move ID, Leaf Blade users)
 	const ANIM_SHADOW_BONE        ; (Crabhammer move ID, Shadow Bone users)
 	const ANIM_AQUA_CUTTER        ; (Crabhammer move ID, Aqua Cutter users)
+	const ANIM_TRIPLE_ARROWS      ; (Crabhammer move ID, Triple Arrows users)
 	const ANIM_WOOD_HAMMER        ; (Power Whip move ID, Wood Hammer users)
 	const ANIM_ARMOR_CANNON       ; (Hydro Pump move ID, Armor Cannon users)
 	const ANIM_BITTER_BLADE       ; (Leech Life move ID, Bitter Blade users)

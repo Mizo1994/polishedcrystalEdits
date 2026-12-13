@@ -16,8 +16,11 @@ _CheckContactMove::
 	ret nc
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jr nz, .not_shadow_bone
-	; Shadow Bone (Crabhammer's slot for ShadowBoneUsers) doesn't make contact
+	; Shadow Bone and Triple Arrows (Crabhammer's slot for ShadowBoneUsers and
+	; TripleArrowsUsers) don't make contact
 	farcall CheckUserIsShadowBoneUser
+	ret c
+	farcall CheckUserIsTripleArrowsUser
 	ret c
 	ld a, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 .not_shadow_bone

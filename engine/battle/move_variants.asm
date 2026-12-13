@@ -36,6 +36,7 @@ INCLUDE "data/pokemon/esper_wing_users.asm"
 INCLUDE "data/pokemon/leaf_blade_users.asm"
 INCLUDE "data/pokemon/shadow_bone_users.asm"
 INCLUDE "data/pokemon/aqua_cutter_users.asm"
+INCLUDE "data/pokemon/triple_arrows_users.asm"
 INCLUDE "data/pokemon/armor_cannon_users.asm"
 INCLUDE "data/pokemon/bitter_blade_users.asm"
 INCLUDE "data/pokemon/wood_hammer_users.asm"
@@ -201,6 +202,20 @@ CheckUserIsShadowBoneUser::
 	pop hl
 	ret
 
+CheckUserIsTripleArrowsUser::
+; Carry if the Pokemon using the current move is a Triple Arrows user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, TripleArrowsUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 AdjustBattleMoveType:
 ; Some moves have a different type and accuracy depending on the Pokemon using
 ; them (see MoveStatVariants). Update the move struct being built.
@@ -306,6 +321,9 @@ MoveStatVariants:
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw AquaCutterUsers
 	db WATER, 100
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	dw TripleArrowsUsers
+	db FIGHTING, 100
 	db HYDRO_PUMP_ARMOR_CANNON
 	dw ArmorCannonUsers
 	db FIRE, 90
@@ -375,6 +393,55 @@ CheckUserIsWorkUpUser::
 	ld b, [hl]
 	ld hl, WorkUpUsers
 	jmp GetSpeciesAndFormIndexFromHL
+
+INCLUDE "data/moves/critical_hit_moves.asm"
+
+CheckHighCritMove::
+; Carry if the current move has a high critical hit ratio. Crabhammer's slot
+; does, except as Triple Arrows; Flame Charge's slot does only as Esper Wing.
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp FLAME_CHARGE_ESPER_WING
+	jr z, CheckUserIsEsperWingUser
+	push af
+	ld hl, CriticalHitMoves
+	call IsInByteArray
+	pop bc ; b = move
+	ret nc
+	ld a, b
+	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	scf
+	ret nz
+	call CheckUserIsTripleArrowsUser
+	ccf
+	ret
+
+CheckUserUsesTripleArrows:
+; Carry if the current move is Crabhammer's slot used by a Triple Arrows user.
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	jmp z, CheckUserIsTripleArrowsUser
+	and a
+	ret
+
+CheckTripleArrowsFlinch::
+; Carry if Triple Arrows should roll its flinch chance: the user went first
+; and doesn't have Sheer Force.
+	call CheckUserUsesTripleArrows
+	ret nc
+	call GetTrueUserIgnorableAbility
+	cp SHEER_FORCE
+	jr z, .no
+	ld hl, wEnemyGoesFirst
+	ldh a, [hBattleTurn]
+	xor [hl]
+	jr nz, .no
+	scf
+	ret
+.no
+	and a
+	ret
 
 CheckUserIsEsperWingUser::
 ; Carry if the user's Flame Charge is Esper Wing (high critical hit ratio).
@@ -779,6 +846,8 @@ MoveNameVariants:
 	dw ShadowBoneUsers, .ShadowBone
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw AquaCutterUsers, .AquaCutter
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	dw TripleArrowsUsers, .TripleArrows
 	db HYDRO_PUMP_ARMOR_CANNON
 	dw ArmorCannonUsers, .ArmorCannon
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
@@ -830,6 +899,7 @@ MoveNameVariants:
 .LeafBlade:   db "Leaf Blade@"
 .ShadowBone:  db "Shadow Bone@"
 .AquaCutter:  db "Aqua Cutter@"
+.TripleArrows: db "TripleArrows@"
 .ArmorCannon: db "Armor Cannon@"
 .BitterBlade: db "Bitter Blade@"
 .FireFang:    db "Fire Fang@"
@@ -925,6 +995,11 @@ GetDrillPeckFormIndex::
 GetFlameChargeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Flame Charge, 1 Esper Wing.
 	ld hl, EsperWingUsers
+	jr GetListMovesFormIndex
+
+GetCrabhammerFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Crabhammer, 1 Triple Arrows.
+	ld hl, TripleArrowsUsers
 	jr GetListMovesFormIndex
 
 GetPowerWhipFormIndex::

@@ -7318,6 +7318,7 @@ endc
 	learnset 50, BRAVE_BIRD
 
 	evos_attacks DecidueyePlain
+	learnset 1, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Shadow Bone
 	learnset 1, SHADOW_SNEAK
 	learnset 1, GROWL
 	learnset 1, MEAN_LOOK_SPIDER_WEB
@@ -7335,6 +7336,7 @@ endc
 	learnset 30, NASTY_PLOT
 	learnset 34, DIG_PHANTOM_FORCE_DIVE
 	learnset 37, SUCKER_PUNCH
+	learnset 40, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Shadow Bone
 	learnset 44, DRILL_PECK_LEAF_BLADE
 	learnset 47, OVERHEAT_LEAF_DRACO
 	learnset 51, CHARM
@@ -8292,6 +8294,7 @@ endc
 	learnset 54, SWORDS_DANCE
 
 	evos_attacks DecidueyeHisuian
+	learnset 1, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Triple Arrows
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 6, SEISMIC_TOSS_NIGHT_SHADE
@@ -8303,6 +8306,7 @@ endc
 	learnset 22, ENERGY_BALL
 	learnset 25, TAUNT
 	learnset 28, WING_ATTACK
+	learnset 38, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Triple Arrows
 	learnset 44, DRILL_PECK_LEAF_BLADE
 	learnset 45, PETAL_DANCE
 	learnset 49, AIR_SLASH
