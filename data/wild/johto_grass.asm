@@ -372,7 +372,7 @@
 	wildmon 14, LEDYBA
 	wildmon 15, PIDGEY
 	wildmon 10, CATERPIE
-	wildmon 12, WEEDLE
+	wildmon 12, TORCHIC
 	wildmon 12, MIME_JR_
 	; day
 	wildmon 12, NIDORAN_F
@@ -380,7 +380,7 @@
 	wildmon 14, SUNKERN
 	wildmon 15, PIDGEY
 	wildmon 10, CATERPIE
-	wildmon 12, WEEDLE
+	wildmon 12, TORCHIC
 	wildmon 12, BUNEARY
 	; nite
 	wildmon 12, PSYDUCK
@@ -1632,7 +1632,7 @@
 	wildmon 16, MAGNEMITE
 	wildmon 16, PIDGEOTTO
 	wildmon 15, MILTANK
-	wildmon 15, TAUROS
+	wildmon 15, MUDBRAY
 	wildmon 15, TAUROS
 	; day
 	wildmon 16, RATTATA
@@ -1640,7 +1640,7 @@
 	wildmon 16, MAGNEMITE
 	wildmon 16, PIDGEOTTO
 	wildmon 15, MILTANK
-	wildmon 15, TAUROS
+	wildmon 15, MUDBRAY
 	wildmon 15, TAUROS
 	; nite
 	wildmon 16, MEOWTH
