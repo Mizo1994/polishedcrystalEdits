@@ -369,7 +369,7 @@ PokemonPicPointers::
 	pics Zorua
 	pics Zoroark
 	pics Rufflet
-	pics Braviary
+	pics BraviaryPlain
 	pics Bergmite
 	pics Avalugg
 	pics Basculin
@@ -396,6 +396,23 @@ PokemonPicPointers::
 	pics Dreepy
 	pics Drakloak
 	pics Dragapult
+	pics Deino
+	pics Zweilous
+	pics Hydreigon
+	pics Axew
+	pics Fraxure
+	pics Haxorus
+	pics Gothita
+	pics Gothorita
+	pics Gothitelle
+	pics Venipede
+	pics Whirlipede
+	pics Scolipede
+	pics Trapinch
+	pics Vibrava
+	pics Flygon
+	pics Mawile
+	pics Emolga
 	assert_table_length NUM_SPECIES
 
 	pics UnownB
@@ -513,6 +530,7 @@ PokemonPicPointers::
 	pics GoodraHisuian
 	pics SamurottHisuian
 	pics DecidueyeHisuian
+	pics BraviaryHisuian
 
 	pics WooperPaldean
 	pics TaurosPaldean

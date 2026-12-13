@@ -415,6 +415,23 @@
 	const DREEPY      ; 186
 	const DRAKLOAK    ; 187
 	const DRAGAPULT   ; 188
+	const DEINO       ; 189
+	const ZWEILOUS    ; 18a
+	const HYDREIGON   ; 18b
+	const AXEW        ; 18c
+	const FRAXURE     ; 18d
+	const HAXORUS     ; 18e
+	const GOTHITA     ; 18f
+	const GOTHORITA   ; 190
+	const GOTHITELLE  ; 191
+	const VENIPEDE    ; 192
+	const WHIRLIPEDE  ; 193
+	const SCOLIPEDE   ; 194
+	const TRAPINCH    ; 195
+	const VIBRAVA     ; 196
+	const FLYGON      ; 197
+	const MAWILE      ; 198
+	const EMOLGA      ; 199
 DEF NUM_SPECIES EQU const_value - 1 ; 188
 DEF NUM_POKEMON EQU NUM_SPECIES - (2 * HIGH(NUM_SPECIES)) ; 390
 
@@ -594,6 +611,7 @@ DEF HISUIAN_FORM EQU 4
 	const_skip ; 1b7 goodra
 	const_skip ; xxx samurott
 	const_skip ; xxx decidueye
+	const_skip ; xxx braviary
 
 ; paldean forms
 DEF PALDEAN_FORM EQU 5

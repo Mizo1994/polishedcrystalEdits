@@ -396,6 +396,23 @@ MiniIconPointers:
 	mini_icon Dreepy
 	mini_icon Drakloak
 	mini_icon Dragapult
+	mini_icon Deino
+	mini_icon Zweilous
+	mini_icon Hydreigon
+	mini_icon Axew
+	mini_icon Fraxure
+	mini_icon Haxorus
+	mini_icon Gothita
+	mini_icon Gothorita
+	mini_icon Gothitelle
+	mini_icon Venipede
+	mini_icon Whirlipede
+	mini_icon Scolipede
+	mini_icon Trapinch
+	mini_icon Vibrava
+	mini_icon Flygon
+	mini_icon Mawile
+	mini_icon Emolga
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB
@@ -498,6 +515,7 @@ endr
 	mini_icon GoodraHisuian
 	mini_icon SamurottHisuian
 	mini_icon DecidueyeHisuian
+	mini_icon BraviaryHisuian
 
 	mini_icon WooperPaldean
 	mini_icon TaurosPaldean

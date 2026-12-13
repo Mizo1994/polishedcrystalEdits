@@ -3625,8 +3625,8 @@ RuffletPokedexEntry::
 	next "can pierce even"
 	next "Sliggoo's shell.@"
 
-SECTION "BraviaryPokedexEntry", ROMX
-BraviaryPokedexEntry::
+SECTION "BraviaryHisuianPokedexEntry", ROMX
+BraviaryHisuianPokedexEntry::
 	db "BattleCry@"
 	text "Its cry is the"
 	next "meaining of"
@@ -4405,3 +4405,183 @@ UrsalunaBloodmoonPokedexEntry::
 	page "itself with mud"
 	next "that is as hard as"
 	next "iron.@"
+
+SECTION "DeinoPokedexEntry", ROMX
+DeinoPokedexEntry::
+	db "Irate@"
+	text "It tends to bite"
+	next "everything, and it"
+	next "isn't picky about"
+	page "food. Approaching"
+	next "it carelessly is"
+	next "dangerous.@"
+
+SECTION "ZweilousPokedexEntry", ROMX
+ZweilousPokedexEntry::
+	db "Hostile@"
+	text "Its two heads do"
+	next "not get along and"
+	next "fight over food,"
+	page "so it always ends"
+	next "up eating too"
+	next "much.@"
+
+SECTION "HydreigonPokedexEntry", ROMX
+HydreigonPokedexEntry::
+	db "Brutal@"
+	text "The heads on its"
+	next "arms have no"
+	next "brains. It uses"
+	page "all three heads to"
+	next "devour and destroy"
+	next "everything.@"
+
+SECTION "AxewPokedexEntry", ROMX
+AxewPokedexEntry::
+	db "Tusk@"
+	text "Its tusks break"
+	next "easily, but each"
+	next "time they grow"
+	page "back, they become"
+	next "harder and"
+	next "stronger.@"
+
+SECTION "FraxurePokedexEntry", ROMX
+FraxurePokedexEntry::
+	db "Axe Jaw@"
+	text "Its tusks can"
+	next "shatter rocks."
+	next "Territory battles"
+	page "between Fraxure"
+	next "can be intensely"
+	next "violent.@"
+
+SECTION "HaxorusPokedexEntry", ROMX
+HaxorusPokedexEntry::
+	db "Axe Jaw@"
+	text "Its tusks stay"
+	next "sharp even after"
+	next "cutting steel"
+	page "beams. Its body is"
+	next "cased in hard"
+	next "armor.@"
+
+SECTION "GothitaPokedexEntry", ROMX
+GothitaPokedexEntry::
+	db "Fixation@"
+	text "Its ribbon-like"
+	next "feelers focus its"
+	next "psychic powers. It"
+	page "is always staring"
+	next "intently at"
+	next "something.@"
+
+SECTION "GothoritaPokedexEntry", ROMX
+GothoritaPokedexEntry::
+	db "Manipulate@"
+	text "Starlight gives it"
+	next "power. At night it"
+	next "marks the"
+	page "positions of the"
+	next "stars with"
+	next "floating stones.@"
+
+SECTION "GothitellePokedexEntry", ROMX
+GothitellePokedexEntry::
+	db "Astral@"
+	text "Starry skies light"
+	next "years away can be"
+	next "seen in the space"
+	page "warped by its"
+	next "great psychic"
+	next "power.@"
+
+SECTION "VenipedePokedexEntry", ROMX
+VenipedePokedexEntry::
+	db "Centipede@"
+	text "Its bite injects a"
+	next "potent poison,"
+	next "enough to stun"
+	page "large birds that"
+	next "try to prey on"
+	next "it.@"
+
+SECTION "WhirlipedePokedexEntry", ROMX
+WhirlipedePokedexEntry::
+	db "Curlipede@"
+	text "Protected by its"
+	next "hard shell, it"
+	next "spins like a wheel"
+	page "and crashes into"
+	next "its enemies with"
+	next "fury.@"
+
+SECTION "ScolipedePokedexEntry", ROMX
+ScolipedePokedexEntry::
+	db "Megapede@"
+	text "With quick moves,"
+	next "it chases down its"
+	next "foes and attacks"
+	page "with its large"
+	next "horns until it"
+	next "prevails.@"
+
+SECTION "TrapinchPokedexEntry", ROMX
+TrapinchPokedexEntry::
+	db "Ant Pit@"
+	text "It waits patiently"
+	next "at the bottom of"
+	next "its sand pit for"
+	page "prey to fall in."
+	next "Its jaws can crush"
+	next "even boulders.@"
+
+SECTION "VibravaPokedexEntry", ROMX
+VibravaPokedexEntry::
+	db "Vibration@"
+	text "It rubs its wings"
+	next "together to make"
+	next "ultrasonic waves"
+	page "that bring on"
+	next "headaches in its"
+	next "prey.@"
+
+SECTION "FlygonPokedexEntry", ROMX
+FlygonPokedexEntry::
+	db "Mystic@"
+	text "Its flapping wings"
+	next "kick up desert"
+	next "sand that hides"
+	page "it. It is called"
+	next "the spirit of the"
+	next "desert.@"
+
+SECTION "BraviaryPlainPokedexEntry", ROMX
+BraviaryPlainPokedexEntry::
+	db "Valiant@"
+	text "It fights for its"
+	next "friends without"
+	next "regard for its own"
+	page "safety. The more"
+	next "scars it has, the"
+	next "more it's revered.@"
+
+SECTION "MawilePokedexEntry", ROMX
+MawilePokedexEntry::
+	db "Deceiver@"
+	text "Its huge jaws are"
+	next "steel horns that"
+	next "changed shape. It"
+	page "lures prey with"
+	next "its cute face,"
+	next "then chomps!@"
+
+SECTION "EmolgaPokedexEntry", ROMX
+EmolgaPokedexEntry::
+	db "Sky Squirrel@"
+	text "It lives in tree-"
+	next "tops and glides on"
+	next "its cape-like"
+	page "skin, giving off"
+	next "sparks as it"
+	next "flies.@"

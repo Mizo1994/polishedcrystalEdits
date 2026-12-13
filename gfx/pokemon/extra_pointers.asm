@@ -365,7 +365,7 @@ AnimationExtraPointers:
 	dw ZoruaAnimationExtra
 	dw ZoroarkAnimationExtra
 	dw RuffletAnimationExtra
-	dw BraviaryAnimationExtra
+	dw BraviaryPlainAnimationExtra
 	dw BergmiteAnimationExtra
 	dw AvaluggAnimationExtra
 	dw BasculinAnimationExtra
@@ -392,6 +392,23 @@ AnimationExtraPointers:
 	dw DreepyAnimationExtra
 	dw DrakloakAnimationExtra
 	dw DragapultAnimationExtra
+	dw DeinoAnimationExtra
+	dw ZweilousAnimationExtra
+	dw HydreigonAnimationExtra
+	dw AxewAnimationExtra
+	dw FraxureAnimationExtra
+	dw HaxorusAnimationExtra
+	dw GothitaAnimationExtra
+	dw GothoritaAnimationExtra
+	dw GothitelleAnimationExtra
+	dw VenipedeAnimationExtra
+	dw WhirlipedeAnimationExtra
+	dw ScolipedeAnimationExtra
+	dw TrapinchAnimationExtra
+	dw VibravaAnimationExtra
+	dw FlygonAnimationExtra
+	dw MawileAnimationExtra
+	dw EmolgaAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra
@@ -509,6 +526,7 @@ AnimationExtraPointers:
 	dw GoodraHisuianAnimationExtra
 	dw SamurottHisuianAnimationExtra
 	dw DecidueyeHisuianAnimationExtra
+	dw BraviaryHisuianAnimationExtra
 
 	dw WooperPaldeanAnimationExtra
 	dw TaurosPaldeanAnimationExtra

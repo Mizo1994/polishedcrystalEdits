@@ -742,7 +742,7 @@
 	wildmon 21, GEODUDE
 	wildmon 23, MACHOP
 	wildmon 23, ZUBAT
-	wildmon 22, RATICATE
+	wildmon 22, MAWILE
 	wildmon 20, CUBONE
 	wildmon 25, GOLBAT
 	wildmon 25, SALANDIT
@@ -807,7 +807,7 @@
 	wildmon 16, GEODUDE
 	wildmon 17, GOLBAT
 	wildmon 16, MARILL
-	wildmon 17, CUBONE
+	wildmon 17, DEINO
 	wildmon 18, RATICATE
 	wildmon 18, SALANDIT
 	end_grass_wildmons
@@ -1227,7 +1227,7 @@
 	wildmon 74, PARASECT
 	wildmon 74, QUAGSIRE
 	wildmon 76, MISDREAVUS
-	wildmon 76, MISDREAVUS
+	wildmon 76, HYDREIGON
 	wildmon 77, GOLDUCK
 	wildmon 77, PUPITAR
 	end_grass_wildmons
@@ -1256,7 +1256,7 @@
 	wildmon 76, STEELIX
 	wildmon 79, GOLDUCK
 	wildmon 78, SNEASEL
-	wildmon 78, SNEASEL
+	wildmon 78, HAXORUS
 	wildmon 80, TYRANITAR
 	end_grass_wildmons
 
@@ -1323,7 +1323,7 @@
 	wildmon 23, ZUBAT
 	wildmon 25, GRAVELER
 	wildmon 25, URSARING
-	wildmon 20, TEDDIURSA
+	wildmon 20, AXEW
 	wildmon 23, GOLBAT
 	wildmon 23, DUNSPARCE
 	; day
@@ -1423,7 +1423,7 @@
 	wildmon 4, POLIWAG
 	wildmon 5, BELLSPROUT
 	wildmon 5, HOOTHOOT
-	wildmon 4, ZUBAT
+	wildmon 4, VENIPEDE
 	wildmon 5, GASTLY
 	wildmon 5, RIOLU
 	end_grass_wildmons
@@ -1552,7 +1552,7 @@
 	wildmon 7, SCYTHER
 	; day
 	wildmon 5, PIDGEY
-	wildmon 7, PIDGEY
+	wildmon 7, EMOLGA
 	wildmon 6, BELLSPROUT
 	wildmon 7, GROWLITHE
 	wildmon 6, VULPIX
@@ -1616,7 +1616,7 @@
 	wildmon 13, PONYTA
 	; nite
 	wildmon 16, MEOWTH
-	wildmon 16, RATICATE
+	wildmon 16, GOTHITA
 	wildmon 16, MAGNEMITE
 	wildmon 16, NOCTOWL
 	wildmon 16, MEOWTH, ALOLAN_FORM
@@ -1780,7 +1780,7 @@
 	wildmon 3, GEODUDE
 	wildmon 2, JIGGLYPUFF
 	wildmon 3, RATTATA
-	wildmon 3, TEDDIURSA
+	wildmon 3, TRAPINCH
 	wildmon 5, SKARMORY
 	; nite
 	wildmon 2, GEODUDE
@@ -2225,7 +2225,7 @@
 	; day
 	wildmon LEVEL_FROM_BADGES - 2, GEODUDE
 	wildmon LEVEL_FROM_BADGES - 2, GROWLITHE, HISUIAN_FORM
-	wildmon LEVEL_FROM_BADGES - 1, GRAVELER
+	wildmon LEVEL_FROM_BADGES - 1, VIBRAVA
 	wildmon LEVEL_FROM_BADGES - 1, SKARMORY
 	wildmon LEVEL_FROM_BADGES + 0, SKARMORY
 	wildmon LEVEL_FROM_BADGES + 1, GROWLITHE, HISUIAN_FORM

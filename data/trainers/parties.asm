@@ -6001,21 +6001,21 @@ BugCatcherGroup:
 	tr_mon LEVEL_FROM_BADGES - 2, CATERPIE
 	tr_mon LEVEL_FROM_BADGES - 2, CATERPIE
 	tr_mon LEVEL_FROM_BADGES - 1, WEEDLE
-	tr_mon LEVEL_FROM_BADGES - 2, CATERPIE
+	tr_mon LEVEL_FROM_BADGES - 2, VENIPEDE
 	end_trainer
 
 	def_trainer WADE2, "Wade"
 	tr_mon LEVEL_FROM_BADGES + 1, METAPOD
 	tr_mon LEVEL_FROM_BADGES + 1, METAPOD
 	tr_mon LEVEL_FROM_BADGES + 2, KAKUNA
-	tr_mon LEVEL_FROM_BADGES + 1, METAPOD
+	tr_mon LEVEL_FROM_BADGES + 1, WHIRLIPEDE
 	end_trainer
 
 	def_trainer WADE3, "Wade"
 	tr_mon LEVEL_FROM_BADGES + 4, BUTTERFREE
 	tr_mon LEVEL_FROM_BADGES + 4, BUTTERFREE
 	tr_mon LEVEL_FROM_BADGES + 5, BEEDRILL
-	tr_mon LEVEL_FROM_BADGES + 4, BUTTERFREE
+	tr_mon LEVEL_FROM_BADGES + 4, SCOLIPEDE
 	end_trainer
 
 	def_trainer WADE4, "Wade"
@@ -6815,7 +6815,7 @@ BirdKeeperGroup:
 	def_trainer MICK, "Mick"
 	tr_mon 62, PIDGEOT
 	tr_mon 60, MURKROW
-	tr_mon 60, NOCTOWL
+	tr_mon 60, BRAVIARY
 	end_trainer
 
 	def_trainer POWELL, "Powell"
@@ -6832,7 +6832,7 @@ BirdKeeperGroup:
 	end_trainer
 
 	def_trainer JULIAN, "Julian"
-	tr_mon LEVEL_FROM_BADGES + 0, HOOTHOOT
+	tr_mon LEVEL_FROM_BADGES + 0, EMOLGA
 	tr_mon LEVEL_FROM_BADGES + 4, PIDGEOTTO
 	tr_mon LEVEL_FROM_BADGES + 5, MURKROW
 	end_trainer
@@ -6964,7 +6964,7 @@ HikerGroup:
 	def_trainer BENJAMIN, "Benjamin"
 	tr_mon 24, DIGLETT
 	tr_mon 24, DUNSPARCE
-	tr_mon 28, GLIGAR
+	tr_mon 28, TRAPINCH
 	end_trainer
 
 	def_trainer ERIK, "Erik"
@@ -6998,7 +6998,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer NOLAND, "Noland"
-	tr_mon 45, DUGTRIO
+	tr_mon 45, FLYGON
 	tr_mon 47, GOLEM
 	end_trainer
 
@@ -7102,7 +7102,7 @@ HikerGroup:
 
 	def_trainer ELIJAH, "Elijah"
 	tr_mon LEVEL_FROM_BADGES + 1, GRAVELER
-	tr_mon LEVEL_FROM_BADGES + 2, GLIGAR
+	tr_mon LEVEL_FROM_BADGES + 2, VIBRAVA
 	end_trainer
 
 	def_trainer MAYNARD, "Maynard"
@@ -7123,7 +7123,7 @@ GruntMGroup:
 	def_trainer 2, "Grunt"
 	tr_mon 8, RATTATA
 	tr_mon 10, ZUBAT
-	tr_mon 10, GASTLY
+	tr_mon 10, VENIPEDE
 	end_trainer
 
 	def_trainer 3, "Grunt"
@@ -7147,14 +7147,14 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 6, "Grunt"
-	tr_mon 34, GOLBAT
+	tr_mon 34, SCRAFTY
 	tr_mon 34, VENOMOTH
 	end_trainer
 
 	def_trainer 7, "Grunt"
 	tr_mon 33, KOFFING
 	tr_mon 33, GRIMER
-	tr_mon 34, GOLBAT
+	tr_mon 34, TOXICROAK
 	tr_mon 34, RATICATE
 	end_trainer
 
@@ -7163,12 +7163,12 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 9, "Grunt"
-	tr_mon 35, RATICATE
+	tr_mon 35, DUSCLOPS
 	tr_mon 36, WEEZING
 	end_trainer
 
 	def_trainer 10, "Grunt"
-	tr_mon 32, ZUBAT
+	tr_mon 32, SCOLIPEDE
 	tr_mon 35, GOLBAT
 	tr_mon 33, MUK
 	end_trainer
@@ -7176,7 +7176,7 @@ GruntMGroup:
 	def_trainer 11, "Grunt"
 	tr_mon 34, MUK
 	tr_mon 35, HAUNTER
-	tr_mon 36, RATICATE
+	tr_mon 36, MAWILE
 	end_trainer
 
 	def_trainer 12, "Grunt"
@@ -7185,16 +7185,16 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 13, "Grunt"
-	tr_mon 37, RATICATE
+	tr_mon 37, ZOROARK
 	end_trainer
 
 	def_trainer 14, "Grunt"
-	tr_mon 35, RATICATE
+	tr_mon 35, SNEASEL
 	tr_mon 35, GOLBAT
 	end_trainer
 
 	def_trainer 15, "Grunt"
-	tr_mon 35, MUK
+	tr_mon 35, TOXAPEX
 	tr_mon 35, WEEZING
 	end_trainer
 
@@ -7211,7 +7211,7 @@ GruntMGroup:
 
 	def_trainer 18, "Grunt"
 	tr_mon 27, HOUNDOUR
-	tr_mon 28, GOLBAT
+	tr_mon 28, GOTHITA
 	tr_mon 28, RATICATE
 	end_trainer
 
@@ -7221,21 +7221,21 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 20, "Grunt"
-	tr_mon 26, ZUBAT
+	tr_mon 26, SCRAGGY
 	tr_mon 27, GRIMER
 	tr_mon 28, MEOWTH
 	end_trainer
 
 	def_trainer 21, "Grunt"
 	tr_mon 26, DROWZEE
-	tr_mon 27, ZUBAT
+	tr_mon 27, DUSKULL
 	tr_mon 28, HAUNTER
 	end_trainer
 
 	def_trainer 22, "Grunt"
 	tr_mon 23, GOLBAT
 	tr_mon 23, HAUNTER
-	tr_mon 23, GOLBAT
+	tr_mon 23, ZORUA
 	end_trainer
 
 	def_trainer 23, "Grunt"
@@ -7255,7 +7255,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 26, "Grunt"
-	tr_mon 23, ZUBAT
+	tr_mon 23, WHIRLIPEDE
 	tr_mon 24, RATICATE
 	tr_mon 25, MURKROW
 	end_trainer
@@ -7265,7 +7265,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 28, "Grunt"
-	tr_mon 33, RATICATE
+	tr_mon 33, ABSOL
 	end_trainer
 
 	def_trainer 29, "Grunt"
@@ -7274,13 +7274,13 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 30, "Grunt"
-	tr_mon 25, GOLBAT
+	tr_mon 25, CROAGUNK
 	tr_mon 25, GOLBAT
 	tr_mon 30, ARBOK
 	end_trainer
 
 	def_trainer 31, "Grunt"
-	tr_mon 51, GOLBAT
+	tr_mon 51, ZWEILOUS
 	tr_mon 52, WEEZING
 	tr_mon 51, MUK
 	end_trainer
@@ -7301,12 +7301,12 @@ GruntFGroup:
 
 	def_trainer 3, "Grunt"
 	tr_mon 36, UMBREON
-	tr_mon 35, GLOOM
+	tr_mon 35, MAWILE
 	end_trainer
 
 	def_trainer 4, "Grunt"
 	tr_mon 33, EKANS
-	tr_mon 34, ODDISH
+	tr_mon 34, GOTHORITA
 	tr_mon 35, ARBOK
 	tr_mon 36, GLOOM
 	end_trainer
@@ -7321,7 +7321,7 @@ GruntFGroup:
 	end_trainer
 
 	def_trainer 6, "Grunt"
-	tr_mon 22, EKANS
+	tr_mon 22, SALANDIT
 	tr_mon 23, ARBOK
 	tr_mon 23, GLOOM
 	end_trainer
@@ -7788,7 +7788,7 @@ endc
 
 	def_trainer CONNIE, "Connie"
 	tr_mon 20, AZUMARILL
-	tr_mon 21, MAGNETON
+	tr_mon 21, MAWILE
 	end_trainer
 
 	def_trainer LINDA, "Linda"
@@ -7836,7 +7836,7 @@ endc
 
 	def_trainer ABIGAIL, "Abigail"
 	tr_mon LEVEL_FROM_BADGES + 3, SKIPLOOM
-	tr_mon LEVEL_FROM_BADGES + 4, FLAAFFY
+	tr_mon LEVEL_FROM_BADGES + 4, EMOLGA
 	tr_mon LEVEL_FROM_BADGES + 5, GOLDUCK
 	end_trainer
 
@@ -7934,7 +7934,7 @@ BeautyGroup:
 
 	def_trainer CALLIE, "Callie"
 	tr_mon 16, CLEFABLE
-	tr_mon 16, WIGGLYTUFF
+	tr_mon 16, MAWILE
 	end_trainer
 
 	def_trainer CASSANDRA, "Cassandra"
@@ -8418,7 +8418,7 @@ PsychicGroup:
 
 	def_trainer FRANKLIN, "Franklin"
 	tr_mon 53, KADABRA
-	tr_mon 56, GIRAFARIG
+	tr_mon 56, GOTHITELLE
 	end_trainer
 
 	def_trainer HERMAN, "Herman"
@@ -8479,7 +8479,7 @@ PsychicGroup:
 	end_trainer
 
 	def_trainer LEON, "Leon"
-	tr_mon 54, NOCTOWL
+	tr_mon 54, GOTHITELLE
 	tr_mon 55, HYPNO
 	tr_mon 53, GIRAFARIG
 	end_trainer
@@ -9822,7 +9822,7 @@ DragonTamerGroup:
 	def_trainer_class DRAGON_TAMER
 	def_trainer PAUL, "Paul"
 	tr_mon 37, DRATINI
-	tr_mon 37, DRATINI
+	tr_mon 37, AXEW
 	tr_mon 38, DRAGONAIR
 	end_trainer
 
@@ -9836,7 +9836,7 @@ DragonTamerGroup:
 	def_trainer ADAM, "Adam"
 	tr_mon 37, YANMA
 	tr_mon 38, SEADRA
-	tr_mon 39, DRATINI
+	tr_mon 39, ZWEILOUS
 	end_trainer
 
 	def_trainer ERICK, "Erick"
@@ -10171,7 +10171,7 @@ TamerGroup:
 	end_trainer
 
 	def_trainer VINCE, "Vince"
-	tr_mon LEVEL_FROM_BADGES + 18, BRAVIARY
+	tr_mon LEVEL_FROM_BADGES + 18, BRAVIARY, HISUIAN_FORM
 	tr_mon LEVEL_FROM_BADGES + 20, SCRAFTY
 	end_trainer
 
@@ -10183,7 +10183,7 @@ TamerGroup:
 
 	def_trainer JORDAN, "Jordan"
 	tr_mon LEVEL_FROM_BADGES + 18, LUXRAY
-	tr_mon LEVEL_FROM_BADGES + 18, BRAVIARY
+	tr_mon LEVEL_FROM_BADGES + 18, BRAVIARY, HISUIAN_FORM
 	tr_mon LEVEL_FROM_BADGES + 19, ARBOK, ARBOK_ORANGE_FORM
 	tr_mon LEVEL_FROM_BADGES + 20, INCINEROAR
 	end_trainer
@@ -10281,7 +10281,7 @@ SightseerMGroup:
 
 	def_trainer BLAISE, "Blaise"
 	tr_mon LEVEL_FROM_BADGES + 20, "Archéduc", DECIDUEYE, MALE
-	tr_mon LEVEL_FROM_BADGES + 20, "Gueriaigle", BRAVIARY, MALE
+	tr_mon LEVEL_FROM_BADGES + 20, "Gueriaigle", BRAVIARY, MALE | HISUIAN_FORM
 	tr_mon LEVEL_FROM_BADGES + 22, "Lucanon", VIKAVOLT, MALE
 	tr_mon LEVEL_FROM_BADGES + 22, PRIMARINA, FEMALE
 	end_trainer
@@ -10457,7 +10457,7 @@ CooltrainerMGroup:
 	def_trainer CODY, "Cody"
 	tr_mon 36, HORSEA
 	tr_mon 37, SEADRA
-	tr_mon 38, YANMA
+	tr_mon 38, FRAXURE
 	end_trainer
 
 	def_trainer MIKE, "Mike"
@@ -10489,12 +10489,12 @@ CooltrainerMGroup:
 	def_trainer SEAN, "Sean"
 	tr_mon 47, FLAREON
 	tr_mon 47, TANGELA
-	tr_mon 47, TAUROS
+	tr_mon 47, BRAVIARY
 	end_trainer
 
 	def_trainer KEVIN, "Kevin"
 	tr_mon 54, RHYDON
-	tr_mon 56, CHARIZARD
+	tr_mon 56, HAXORUS
 	tr_mon 56, BLASTOISE
 	end_trainer
 
@@ -10756,7 +10756,7 @@ endc
 
 	def_trainer BONITA, "Bonita"
 	tr_mon 62, GIRAFARIG
-	tr_mon 65, SUDOWOODO
+	tr_mon 65, MAWILE
 	end_trainer
 
 	def_trainer SERA, "Sera"
@@ -12714,7 +12714,7 @@ LarryGroup:
 
 	def_trainer_class LARRY
 	def_trainer 1, "Larry"
-	tr_mon LEVEL_FROM_BADGES + 16, BRAVIARY @ CHOICE_BAND, MALE
+	tr_mon LEVEL_FROM_BADGES + 16, BRAVIARY @ CHOICE_BAND, MALE | HISUIAN_FORM
 		tr_extra TINTED_LENS
 		tr_evs 252 Atk, 4 Def, 252 Spe
 		tr_moves BRAVE_BIRD, CLOSE_COMBAT, ROCK_SLIDE, U_TURN
@@ -12756,7 +12756,7 @@ endc
 	end_trainer
 
 	def_trainer 2, "Larry"
-	tr_mon LEVEL_FROM_BADGES + 16, BRAVIARY @ CHOICE_BAND, MALE
+	tr_mon LEVEL_FROM_BADGES + 16, BRAVIARY @ CHOICE_BAND, MALE | HISUIAN_FORM
 		tr_extra TINTED_LENS, ATK_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 Def, 252 Spe
 		tr_moves BRAVE_BIRD, CLOSE_COMBAT, ROCK_SLIDE, U_TURN

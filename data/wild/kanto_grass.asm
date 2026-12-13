@@ -156,7 +156,7 @@
 	wildmon 52, ONIX
 	wildmon 52, GOLBAT
 	wildmon 55, MACHOKE
-	wildmon 52, GRAVELER
+	wildmon 52, MAWILE
 	wildmon 52, STEELIX
 	; nite
 	wildmon 50, MAROWAK
@@ -230,7 +230,7 @@
 	wildmon 46, GRAVELER
 	wildmon 45, RHYHORN
 	wildmon 44, ONIX
-	wildmon 45, GOLBAT
+	wildmon 45, FRAXURE
 	wildmon 47, SANDSLASH
 	wildmon 49, RHYDON
 	wildmon 48, STEELIX
@@ -258,7 +258,7 @@
 	wildmon 48, GRAVELER
 	wildmon 47, RHYHORN
 	wildmon 46, ONIX
-	wildmon 47, GOLBAT
+	wildmon 47, FLYGON
 	wildmon 48, SANDSLASH
 	wildmon 51, RHYDON
 	wildmon 50, STEELIX
@@ -399,7 +399,7 @@
 	wildmon 57, BEEDRILL
 	wildmon 55, KAKUNA
 	wildmon 55, METAPOD
-	wildmon 56, METAPOD
+	wildmon 56, SCOLIPEDE
 	wildmon 59, BULBASAUR
 	wildmon 60, PIKACHU
 	; day
@@ -1450,7 +1450,7 @@
 	wildmon 48, GASTLY
 	wildmon 49, GASTLY
 	wildmon 49, HAUNTER
-	wildmon 50, HAUNTER
+	wildmon 50, GOTHITELLE
 	wildmon 50, MISDREAVUS
 	wildmon 50, MAROWAK
 	wildmon 51, MISMAGIUS

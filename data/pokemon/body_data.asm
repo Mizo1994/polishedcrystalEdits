@@ -372,7 +372,7 @@ PokemonBodyData:
 	body_data   7,  125, QUADRUPED,   GRAY   ; ZORUA
 	body_data  16,  730, QUADRUPED,   GRAY   ; ZOROARK
 	body_data   5,  105, WINGS,       WHITE  ; RUFFLET
-	body_data  17,  434, WINGS,       RED    ; BRAVIARY
+	body_data  15,  410, WINGS,       WHITE  ; BRAVIARY
 	body_data  10,  950, QUADRUPED,   BLUE   ; BERGMITE
 	body_data  14, 2624, QUADRUPED,   BLUE   ; AVALUGG
 	body_data  10,  180, FINS,        GREEN  ; BASCULIN
@@ -399,6 +399,23 @@ PokemonBodyData:
 	body_data   1,    1, SERPENTINE,  GREEN  ; DREEPY
 	body_data   1,    1, SERPENTINE,  GREEN  ; DRAKLOAK
 	body_data   1,    1, SERPENTINE,  GREEN  ; DRAGAPULT
+	body_data   8,  173, QUADRUPED,   BLUE   ; DEINO
+	body_data  14,  500, QUADRUPED,   BLUE   ; ZWEILOUS
+	body_data  18, 1600, WINGS,       BLUE   ; HYDREIGON
+	body_data   6,  180, BIPEDAL_TAIL, GREEN  ; AXEW
+	body_data  10,  360, BIPEDAL_TAIL, GREEN  ; FRAXURE
+	body_data  18, 1055, BIPEDAL_TAIL, YELLOW ; HAXORUS
+	body_data   4,   58, BIPEDAL,     PURPLE ; GOTHITA
+	body_data   7,  180, BIPEDAL,     PURPLE ; GOTHORITA
+	body_data  15,  440, BIPEDAL,     PURPLE ; GOTHITELLE
+	body_data   4,   53, INSECTOID,   RED    ; VENIPEDE
+	body_data  12,  585, HEAD,        GRAY   ; WHIRLIPEDE
+	body_data  25, 2005, INSECTOID,   RED    ; SCOLIPEDE
+	body_data   7,  150, HEAD_LEGS,   BROWN  ; TRAPINCH
+	body_data  11,  153, MULTIWINGS,  GREEN  ; VIBRAVA
+	body_data  20,  820, MULTIWINGS,  GREEN  ; FLYGON
+	body_data   6,  115, BIPEDAL_TAIL, BLACK  ; MAWILE
+	body_data   4,   50, BIPEDAL_TAIL, WHITE  ; EMOLGA
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)
@@ -451,6 +468,7 @@ PokemonBodyData:
 	body_data  17, 3348, BIPEDAL_TAIL, GRAY   ; GOODRA (HISUIAN_FORM)
 	body_data  15,  582, QUADRUPED,   BLUE   ; SAMUROTT (HISUIAN_FORM)
 	body_data  16,  370, WINGS,       RED    ; DECIDUEYE (HISUIAN_FORM)
+	body_data  17,  434, WINGS,       RED    ; BRAVIARY (HISUIAN_FORM)
 
 	body_data   4,  110, HEAD_LEGS,    BROWN  ; WOOPER (PALDEAN_FORM)
 	body_data  14, 1150, QUADRUPED,    BLACK  ; TAUROS (PALDEAN_FORM)

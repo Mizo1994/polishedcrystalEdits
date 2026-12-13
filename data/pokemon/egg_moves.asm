@@ -1504,5 +1504,66 @@ BasculinEggSpeciesMoves:
 	db SWIFT
 	db $ff
 
+DeinoEggSpeciesMoves:
+	dp DEINO, PLAIN_FORM
+	db FIRE_PUNCH
+	db ICE_PUNCH
+	db THUNDERPUNCH
+	db EARTH_POWER
+	db HEAD_SMASH
+	db NASTY_PLOT
+	db $ff
+
+AxewEggSpeciesMoves:
+	dp AXEW, PLAIN_FORM
+	db COUNTER
+	db REVERSAL
+	db IRON_TAIL
+	db NIGHT_SLASH
+	db DOUBLE_KICK
+	db $ff
+
+GothitaEggSpeciesMoves:
+	dp GOTHITA, PLAIN_FORM
+	db MIRROR_COAT
+	db MEAN_LOOK_SPIDER_WEB
+	db PAIN_SPLIT
+	db $ff
+
+VenipedeEggSpeciesMoves:
+	dp VENIPEDE, PLAIN_FORM
+	db SPIKES
+	db PIN_MISSILE
+	db TOXIC_SPIKES
+	db DOUBLE_EDGE
+	db $ff
+
+TrapinchEggSpeciesMoves:
+	dp TRAPINCH, PLAIN_FORM
+	db FOCUS_ENERGY
+	db QUICK_ATTACK
+	db GUST
+	db REVERSAL
+	db $ff
+
+MawileEggSpeciesMoves:
+	dp MAWILE, PLAIN_FORM
+	db ANCIENTPOWER
+	db FIRE_PUNCH
+	db ICE_PUNCH
+	db THUNDERPUNCH
+	db POISON_FANG
+	db SUCKER_PUNCH
+	db $ff
+
+EmolgaEggSpeciesMoves:
+	dp EMOLGA, PLAIN_FORM
+	db AIR_SLASH
+	db CHARM
+	db IRON_TAIL
+	db SHOCKWAVE
+	db BATON_PASS
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff
