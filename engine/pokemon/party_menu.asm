@@ -835,6 +835,7 @@ PlacePartyMonTMHMCompatibility:
 	jr nz, .knows_move_loop
 	pop hl
 
+.check_learnable
 	; check if move is learnable if not already known
 	ld a, [hl]
 	ld [wCurPartySpecies], a
@@ -861,20 +862,16 @@ PlacePartyMonTMHMCompatibility:
 	ret
 
 .already_known:
-	pop hl
-	pop hl
-
-	; the shared Smokescreen/Flash slot only counts as "learned" for Flash users
+	pop hl ; party mon
+	push hl
 	ld a, [wPutativeTMHMMove]
-	cp SMOKESCREEN_FLASH
-	jr nz, .learned
-	farcall CheckCurPartyMonIsFlashUser
-	jr c, .learned
-	ld de, .string_not_able
-	rst PlaceString
-	jr .next
-
-.learned
+	ld hl, SharedSlotTMHMMoves
+	call IsInByteArray
+	pop hl
+	; a move in a shared slot only counts as "learned" if this Pokemon could
+	; learn this TM/tutor's version of it (e.g. Smokescreen is not Flash)
+	jr c, .check_learnable
+	pop hl
 	ld de, .string_learned
 	rst PlaceString
 	jr .next
@@ -900,6 +897,21 @@ PlacePartyMonTMHMCompatibility:
 
 .string_learned
 	db "Learned@"
+
+SharedSlotTMHMMoves:
+	db DIG_PHANTOM_FORCE_DIVE
+	db FLAME_CHARGE_ESPER_WING
+	db STEEL_WING_PSYSHIELD_BASH
+	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	db DRAGON_PULSE_POLLEN_PUFF
+	db SMOKESCREEN_FLASH
+	db AGILITY_ROCK_POLISH
+	db DEFENSE_CURL_WITHDRAW_HARDEN
+	db FIRE_PUNCH_FIRE_FANG
+	db ICE_PUNCH_ICE_FANG
+	db SEISMIC_TOSS_NIGHT_SHADE
+	db THUNDERPUNCH_THUNDER_FANG
+	db -1
 
 PlacePartyMonEvoStoneCompatibility:
 	ld a, [wPartyCount]
