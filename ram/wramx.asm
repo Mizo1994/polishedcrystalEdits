@@ -1420,7 +1420,9 @@ wTimerEventStartDay:: db
 
 wFruitTreeFlags:: flag_array NUM_FRUIT_TREES
 
-	ds 19 ; unused
+wOlivineCafeTouristToday:: db
+
+	ds 18 ; unused
 
 wHiddenGrottoContents::
 ; dbw content type, content id

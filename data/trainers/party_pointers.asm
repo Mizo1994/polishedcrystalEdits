@@ -152,4 +152,24 @@ TrainerGroups:
 	dba LawrenceGroup
 	dba ReiGroup
 	dba FirebreatherGroup
+	dba AceTrainerUMGroup
+	dba AceTrainerUMDGroup
+	dba AceTrainerUFGroup
+	dba AceTrainerUFDGroup
+	dba BackpackerMGroup
+	dba BackpackerFGroup
+	dba CyclistMGroup
+	dba CyclistFGroup
+	dba DancerGroup
+	dba ParasolLadyGroup
+	dba SocialiteGroup
+	dba HoopsterGroup
+	dba LinebackerGroup
+	dba GuitaristUGroup
+	dba MusicianGroup
+	dba SmasherGroup
+	dba BreederMGroup
+	dba BreederFGroup
+	dba ScientistFGroup
+	dba MaidGroup
 	assert_table_length NUM_TRAINER_CLASSES

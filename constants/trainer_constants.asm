@@ -951,9 +951,7 @@ DEF BETA EQU __trainer_class__
 	const GARETH
 	const CHESTER
 	const HARI
-	const VOLKAN ; Olivine Cafe tourist, Monday
-	const ALISTAIR ; Olivine Cafe tourist, Wednesday
-	const MATEO ; Olivine Cafe tourist, Friday
+	const VOLKAN ; Olivine Cafe tourist
 
 	trainerclass SIGHTSEERF
 	const ROSIE
@@ -961,16 +959,14 @@ DEF BETA EQU __trainer_class__
 	const NOELLE
 	const PILAR
 	const LENIE
-	const MAI ; Olivine Cafe tourist, Sunday
-	const AUREA ; Olivine Cafe tourist, Tuesday
-	const LEILANI ; Olivine Cafe tourist, Thursday
-	const INES ; Olivine Cafe tourist, Saturday
+	const MAI ; Olivine Cafe tourist
 
 	trainerclass SIGHTSEERS
 	const LIANDSU1
 	const LIANDSU2
 	const CYANDVI1
 	const CYANDVI2
+	const ANAANDLEO ; Olivine Cafe tourists
 
 	trainerclass COOLTRAINERM
 	const GAVEN1
@@ -1149,6 +1145,66 @@ DEF BETA EQU __trainer_class__
 	trainerclass REI
 
 	trainerclass FIREBREATHER_ASHES
+
+	trainerclass ACE_TRAINER_U_M
+	const CEDRIC
+
+	trainerclass ACE_TRAINER_U_M_D
+	const MARCUS
+
+	trainerclass ACE_TRAINER_U_F
+	const ELENA
+
+	trainerclass ACE_TRAINER_U_F_D
+	const NIA
+
+	trainerclass BACKPACKER_M
+	const ALISTAIR
+
+	trainerclass BACKPACKER_F
+	const AUREA
+
+	trainerclass CYCLIST_M
+	const MATEO
+
+	trainerclass CYCLIST_F
+	const LEILANI
+
+	trainerclass DANCER
+	const RICO
+
+	trainerclass PARASOL_LADY
+	const HANA
+
+	trainerclass SOCIALITE
+	const VIVIENNE
+
+	trainerclass HOOPSTER
+	const DWAYNE_U
+
+	trainerclass LINEBACKER
+	const TANK
+
+	trainerclass GUITARIST_U
+	const JOAN
+
+	trainerclass MUSICIAN
+	const ELIO
+
+	trainerclass SMASHER
+	const STEFFI
+
+	trainerclass BREEDER_M
+	const TOBIAS
+
+	trainerclass BREEDER_F
+	const PETRA
+
+	trainerclass SCIENTIST_F
+	const INGRID
+
+	trainerclass MAID
+	const BELLA
 
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1
 

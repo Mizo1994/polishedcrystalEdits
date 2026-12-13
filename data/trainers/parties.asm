@@ -10372,29 +10372,13 @@ SightseerMGroup:
 		tr_moves INFERNAL_PARADE, FLAMETHROWER, SHADOW_BALL, FOCUS_BLAST
 	end_trainer
 
-	; Olivine Cafe daily tourists (male)
+	; Olivine Cafe tourist
 	def_trainer VOLKAN, "Volkan"
-	; Monday: from Sinnoh
+	; from Sinnoh
 	tr_mon LEVEL_FROM_BADGES + 2, STARAPTOR @ SHARP_BEAK
 	tr_mon LEVEL_FROM_BADGES + 2, ABOMASNOW @ NEVERMELTICE
 	tr_mon LEVEL_FROM_BADGES + 3, LUXRAY @ MAGNET
 	tr_mon LEVEL_FROM_BADGES + 4, LUCARIO @ BLACK_BELT
-	end_trainer
-
-	def_trainer ALISTAIR, "Alistair"
-	; Wednesday: from Galar
-	tr_mon LEVEL_FROM_BADGES + 2, RAPIDASH @ TWISTEDSPOON, GALARIAN_FORM
-	tr_mon LEVEL_FROM_BADGES + 2, FLAPPLE @ MIRACLE_SEED
-	tr_mon LEVEL_FROM_BADGES + 3, PERRSERKER @ METAL_COAT
-	tr_mon LEVEL_FROM_BADGES + 4, SIRFETCH_D @ LEEK
-	end_trainer
-
-	def_trainer MATEO, "Mateo"
-	; Friday: from Paldea
-	tr_mon LEVEL_FROM_BADGES + 2, GLIMMORA @ HARD_STONE
-	tr_mon LEVEL_FROM_BADGES + 2, FARIGIRAF @ SITRUS_BERRY
-	tr_mon LEVEL_FROM_BADGES + 3, DUDUNSPARCE @ SILK_SCARF
-	tr_mon LEVEL_FROM_BADGES + 4, TAUROS @ MYSTIC_WATER, TAUROS_PALDEAN_WATER_FORM
 	end_trainer
 
 
@@ -10495,37 +10479,13 @@ SightseerFGroup:
 		tr_moves THUNDERBOLT, QUICK_ATTACK, HP_ICE, SHADOW_BALL
 	end_trainer
 
-	; Olivine Cafe daily tourists (female)
+	; Olivine Cafe tourist
 	def_trainer MAI, "Mai"
-	; Sunday: from Hoenn
+	; from Hoenn
 	tr_mon LEVEL_FROM_BADGES + 2, TORKOAL @ CHARCOAL
 	tr_mon LEVEL_FROM_BADGES + 2, BRELOOM @ MIRACLE_SEED
 	tr_mon LEVEL_FROM_BADGES + 3, ALTARIA @ DRAGON_FANG
 	tr_mon LEVEL_FROM_BADGES + 4, MILOTIC @ MYSTIC_WATER
-	end_trainer
-
-	def_trainer AUREA, "Aurea"
-	; Tuesday: from Unova
-	tr_mon LEVEL_FROM_BADGES + 2, CINCCINO @ SILK_SCARF
-	tr_mon LEVEL_FROM_BADGES + 2, SCRAFTY @ BLACK_BELT
-	tr_mon LEVEL_FROM_BADGES + 3, GALVANTULA @ MAGNET
-	tr_mon LEVEL_FROM_BADGES + 4, ZOROARK @ BLACKGLASSES
-	end_trainer
-
-	def_trainer LEILANI, "Leilani"
-	; Thursday: from Alola
-	tr_mon LEVEL_FROM_BADGES + 2, SANDSLASH @ NEVERMELTICE, ALOLAN_FORM
-	tr_mon LEVEL_FROM_BADGES + 2, RIBOMBEE @ SILVERPOWDER
-	tr_mon LEVEL_FROM_BADGES + 3, TOXAPEX @ BLACK_SLUDGE
-	tr_mon LEVEL_FROM_BADGES + 4, SALAZZLE @ POISON_BARB
-	end_trainer
-
-	def_trainer INES, "Ines"
-	; Saturday: from Kalos
-	tr_mon LEVEL_FROM_BADGES + 2, TREVENANT @ SPELL_TAG
-	tr_mon LEVEL_FROM_BADGES + 2, NOIVERN @ SHARP_BEAK
-	tr_mon LEVEL_FROM_BADGES + 3, GOODRA @ DRAGON_FANG
-	tr_mon LEVEL_FROM_BADGES + 4, SYLVEON @ FAIRYFEATHER
 	end_trainer
 
 
@@ -10595,6 +10555,14 @@ SightseersGroup:
 	tr_mon LEVEL_FROM_BADGES + 24, GLACEON @ WISE_GLASSES, MALE
 		tr_extra ICE_BODY, SATK_UP_ATK_DOWN
 		tr_moves ICE_BEAM, SHADOW_BALL, CALM_MIND, PROTECT
+	end_trainer
+
+	def_trainer ANAANDLEO, "Ana & Leo"
+	; Olivine Cafe tourists, a couple from Kalos
+	tr_mon LEVEL_FROM_BADGES + 2, TREVENANT @ SPELL_TAG
+	tr_mon LEVEL_FROM_BADGES + 2, NOIVERN @ SHARP_BEAK
+	tr_mon LEVEL_FROM_BADGES + 3, GOODRA @ DRAGON_FANG
+	tr_mon LEVEL_FROM_BADGES + 4, SYLVEON @ FAIRYFEATHER
 	end_trainer
 
 
@@ -13297,3 +13265,252 @@ endc
 	end_trainer
 
 ENDSECTION
+
+
+; Olivine Cafe daily tourists (classes ported from Black & White 3: Genesis)
+
+; FIREBREATHER_ASHES shares FirebreatherGroup
+	def _tr_class += 1
+
+SECTION "AceTrainerUMGroup", ROMX
+AceTrainerUMGroup:
+
+	def_trainer_class ACE_TRAINER_U_M
+	def_trainer CEDRIC, "Cedric"
+	tr_mon LEVEL_FROM_BADGES + 4, STARAPTOR @ SHARP_BEAK
+	tr_mon LEVEL_FROM_BADGES + 4, GALLADE @ BLACK_BELT
+	tr_mon LEVEL_FROM_BADGES + 5, GYARADOS @ MYSTIC_WATER
+	tr_mon LEVEL_FROM_BADGES + 5, HAXORUS @ DRAGON_FANG
+	end_trainer
+
+
+SECTION "AceTrainerUMDGroup", ROMX
+AceTrainerUMDGroup:
+
+	def_trainer_class ACE_TRAINER_U_M_D
+	def_trainer MARCUS, "Marcus"
+	tr_mon LEVEL_FROM_BADGES + 4, ARCANINE @ CHARCOAL
+	tr_mon LEVEL_FROM_BADGES + 4, MACHAMP @ BLACK_BELT
+	tr_mon LEVEL_FROM_BADGES + 5, MAMOSWINE @ NEVERMELTICE
+	tr_mon LEVEL_FROM_BADGES + 5, HYDREIGON @ BLACKGLASSES
+	end_trainer
+
+
+SECTION "AceTrainerUFGroup", ROMX
+AceTrainerUFGroup:
+
+	def_trainer_class ACE_TRAINER_U_F
+	def_trainer ELENA, "Elena"
+	tr_mon LEVEL_FROM_BADGES + 4, FROSLASS @ NEVERMELTICE
+	tr_mon LEVEL_FROM_BADGES + 4, BRAVIARY @ SHARP_BEAK
+	tr_mon LEVEL_FROM_BADGES + 5, MILOTIC @ MYSTIC_WATER
+	tr_mon LEVEL_FROM_BADGES + 5, GOTHITELLE @ TWISTEDSPOON
+	end_trainer
+
+
+SECTION "AceTrainerUFDGroup", ROMX
+AceTrainerUFDGroup:
+
+	def_trainer_class ACE_TRAINER_U_F_D
+	def_trainer NIA, "Nia"
+	tr_mon LEVEL_FROM_BADGES + 4, TOXAPEX @ BLACK_SLUDGE
+	tr_mon LEVEL_FROM_BADGES + 4, SCOLIPEDE @ POISON_BARB
+	tr_mon LEVEL_FROM_BADGES + 5, MAWILE @ METAL_COAT
+	tr_mon LEVEL_FROM_BADGES + 5, FLYGON @ SOFT_SAND
+	end_trainer
+
+
+SECTION "BackpackerMGroup", ROMX
+BackpackerMGroup:
+
+	def_trainer_class BACKPACKER_M
+	def_trainer ALISTAIR, "Alistair"
+	; from Galar
+	tr_mon LEVEL_FROM_BADGES + 2, RAPIDASH @ TWISTEDSPOON, GALARIAN_FORM
+	tr_mon LEVEL_FROM_BADGES + 2, FLAPPLE @ MIRACLE_SEED
+	tr_mon LEVEL_FROM_BADGES + 3, PERRSERKER @ METAL_COAT
+	tr_mon LEVEL_FROM_BADGES + 4, SIRFETCH_D @ LEEK
+	end_trainer
+
+
+SECTION "BackpackerFGroup", ROMX
+BackpackerFGroup:
+
+	def_trainer_class BACKPACKER_F
+	def_trainer AUREA, "Aurea"
+	; from Unova
+	tr_mon LEVEL_FROM_BADGES + 2, SCOLIPEDE @ POISON_BARB
+	tr_mon LEVEL_FROM_BADGES + 2, SCRAFTY @ BLACK_BELT
+	tr_mon LEVEL_FROM_BADGES + 3, GALVANTULA @ MAGNET
+	tr_mon LEVEL_FROM_BADGES + 4, ZOROARK @ BLACKGLASSES
+	end_trainer
+
+
+SECTION "CyclistMGroup", ROMX
+CyclistMGroup:
+
+	def_trainer_class CYCLIST_M
+	def_trainer MATEO, "Mateo"
+	; from Paldea
+	tr_mon LEVEL_FROM_BADGES + 2, GLIMMORA @ HARD_STONE
+	tr_mon LEVEL_FROM_BADGES + 2, FARIGIRAF @ SITRUS_BERRY
+	tr_mon LEVEL_FROM_BADGES + 3, DUDUNSPARCE @ SILK_SCARF
+	tr_mon LEVEL_FROM_BADGES + 4, TAUROS @ MYSTIC_WATER, TAUROS_PALDEAN_WATER_FORM
+	end_trainer
+
+
+SECTION "CyclistFGroup", ROMX
+CyclistFGroup:
+
+	def_trainer_class CYCLIST_F
+	def_trainer LEILANI, "Leilani"
+	; from Alola
+	tr_mon LEVEL_FROM_BADGES + 2, SANDSLASH @ NEVERMELTICE, ALOLAN_FORM
+	tr_mon LEVEL_FROM_BADGES + 2, RIBOMBEE @ SILVERPOWDER
+	tr_mon LEVEL_FROM_BADGES + 3, TOXAPEX @ BLACK_SLUDGE
+	tr_mon LEVEL_FROM_BADGES + 4, SALAZZLE @ POISON_BARB
+	end_trainer
+
+
+SECTION "DancerGroup", ROMX
+DancerGroup:
+
+	def_trainer_class DANCER
+	def_trainer RICO, "Rico"
+	tr_mon LEVEL_FROM_BADGES + 2, BELLOSSOM @ MIRACLE_SEED
+	tr_mon LEVEL_FROM_BADGES + 3, HITMONTOP @ BLACK_BELT
+	tr_mon LEVEL_FROM_BADGES + 3, MR__RIME @ NEVERMELTICE
+	tr_mon LEVEL_FROM_BADGES + 4, VOLCARONA @ SILVERPOWDER
+	end_trainer
+
+
+SECTION "ParasolLadyGroup", ROMX
+ParasolLadyGroup:
+
+	def_trainer_class PARASOL_LADY
+	def_trainer HANA, "Hana"
+	tr_mon LEVEL_FROM_BADGES + 2, POLITOED @ DAMP_ROCK
+	tr_mon LEVEL_FROM_BADGES + 3, LANTURN @ MAGNET
+	tr_mon LEVEL_FROM_BADGES + 3, AZUMARILL @ MYSTIC_WATER
+	tr_mon LEVEL_FROM_BADGES + 4, KINGDRA @ DRAGON_FANG
+	end_trainer
+
+
+SECTION "SocialiteGroup", ROMX
+SocialiteGroup:
+
+	def_trainer_class SOCIALITE
+	def_trainer VIVIENNE, "Vivienne"
+	tr_mon LEVEL_FROM_BADGES + 2, PERSIAN @ AMULET_COIN
+	tr_mon LEVEL_FROM_BADGES + 3, LOPUNNY @ SILK_SCARF
+	tr_mon LEVEL_FROM_BADGES + 3, MISMAGIUS @ SPELL_TAG
+	tr_mon LEVEL_FROM_BADGES + 4, GARDEVOIR @ TWISTEDSPOON
+	end_trainer
+
+
+SECTION "HoopsterGroup", ROMX
+HoopsterGroup:
+
+	def_trainer_class HOOPSTER
+	def_trainer DWAYNE_U, "Dwayne"
+	tr_mon LEVEL_FROM_BADGES + 2, ELECTRODE @ MAGNET
+	tr_mon LEVEL_FROM_BADGES + 3, AMBIPOM @ SILK_SCARF
+	tr_mon LEVEL_FROM_BADGES + 3, POLIWRATH @ MYSTIC_WATER
+	tr_mon LEVEL_FROM_BADGES + 4, HITMONLEE @ BLACK_BELT
+	end_trainer
+
+
+SECTION "LinebackerGroup", ROMX
+LinebackerGroup:
+
+	def_trainer_class LINEBACKER
+	def_trainer TANK, "Tank"
+	tr_mon LEVEL_FROM_BADGES + 2, TAUROS @ SILK_SCARF
+	tr_mon LEVEL_FROM_BADGES + 3, DONPHAN @ SOFT_SAND
+	tr_mon LEVEL_FROM_BADGES + 3, URSARING @ BLACK_BELT
+	tr_mon LEVEL_FROM_BADGES + 4, RHYPERIOR @ HARD_STONE
+	end_trainer
+
+
+SECTION "GuitaristUGroup", ROMX
+GuitaristUGroup:
+
+	def_trainer_class GUITARIST_U
+	def_trainer JOAN, "Joan"
+	tr_mon LEVEL_FROM_BADGES + 2, CROBAT @ SHARP_BEAK
+	tr_mon LEVEL_FROM_BADGES + 3, JOLTEON @ MAGNET
+	tr_mon LEVEL_FROM_BADGES + 3, AMPHAROS @ MAGNET
+	tr_mon LEVEL_FROM_BADGES + 4, ELECTIVIRE @ BLACK_BELT
+	end_trainer
+
+
+SECTION "MusicianGroup", ROMX
+MusicianGroup:
+
+	def_trainer_class MUSICIAN
+	def_trainer ELIO, "Elio"
+	tr_mon LEVEL_FROM_BADGES + 2, WIGGLYTUFF @ SILK_SCARF
+	tr_mon LEVEL_FROM_BADGES + 3, LAPRAS @ NEVERMELTICE
+	tr_mon LEVEL_FROM_BADGES + 3, NOCTOWL @ SHARP_BEAK
+	tr_mon LEVEL_FROM_BADGES + 4, PRIMARINA @ MYSTIC_WATER
+	end_trainer
+
+
+SECTION "SmasherGroup", ROMX
+SmasherGroup:
+
+	def_trainer_class SMASHER
+	def_trainer STEFFI, "Steffi"
+	tr_mon LEVEL_FROM_BADGES + 2, FALINKS @ BLACK_BELT
+	tr_mon LEVEL_FROM_BADGES + 3, NINETALES @ CHARCOAL
+	tr_mon LEVEL_FROM_BADGES + 3, STARMIE @ TWISTEDSPOON
+	tr_mon LEVEL_FROM_BADGES + 4, WEAVILE @ BLACKGLASSES
+	end_trainer
+
+
+SECTION "BreederMGroup", ROMX
+BreederMGroup:
+
+	def_trainer_class BREEDER_M
+	def_trainer TOBIAS, "Tobias"
+	tr_mon LEVEL_FROM_BADGES + 2, TOGEKISS @ FAIRYFEATHER
+	tr_mon LEVEL_FROM_BADGES + 3, SNORLAX @ LEFTOVERS
+	tr_mon LEVEL_FROM_BADGES + 3, BLISSEY @ LUCKY_EGG
+	tr_mon LEVEL_FROM_BADGES + 4, DRAGONITE @ DRAGON_FANG
+	end_trainer
+
+
+SECTION "BreederFGroup", ROMX
+BreederFGroup:
+
+	def_trainer_class BREEDER_F
+	def_trainer PETRA, "Petra"
+	tr_mon LEVEL_FROM_BADGES + 2, CLEFABLE @ FAIRYFEATHER
+	tr_mon LEVEL_FROM_BADGES + 3, GRANBULL @ SILK_SCARF
+	tr_mon LEVEL_FROM_BADGES + 3, UMBREON @ BLACKGLASSES
+	tr_mon LEVEL_FROM_BADGES + 4, ESPEON @ TWISTEDSPOON
+	end_trainer
+
+
+SECTION "ScientistFGroup", ROMX
+ScientistFGroup:
+
+	def_trainer_class SCIENTIST_F
+	def_trainer INGRID, "Ingrid"
+	tr_mon LEVEL_FROM_BADGES + 2, ELECTRODE @ MAGNET, HISUIAN_FORM
+	tr_mon LEVEL_FROM_BADGES + 3, MAGNEZONE @ METAL_COAT
+	tr_mon LEVEL_FROM_BADGES + 3, VIKAVOLT @ SILVERPOWDER
+	tr_mon LEVEL_FROM_BADGES + 4, PORYGON_Z @ SILK_SCARF
+	end_trainer
+
+
+SECTION "MaidGroup", ROMX
+MaidGroup:
+
+	def_trainer_class MAID
+	def_trainer BELLA, "Bella"
+	tr_mon LEVEL_FROM_BADGES + 2, MILTANK @ LEFTOVERS
+	tr_mon LEVEL_FROM_BADGES + 3, MR__MIME @ TWISTEDSPOON
+	tr_mon LEVEL_FROM_BADGES + 3, DELIBIRD @ NEVERMELTICE
+	tr_mon LEVEL_FROM_BADGES + 4, CINCCINO @ SILK_SCARF
+	end_trainer

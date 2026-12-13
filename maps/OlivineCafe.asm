@@ -20,281 +20,305 @@ OlivineCafe_MapScriptHeader:
 	object_event  7,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, (1 << MORN), 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, OlivineCafeOfficerText, -1
 	object_event  7,  4, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, (1 << DAY), 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, OlivineCafeYoungsterText, -1
 	object_event  3,  2, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, (1 << EVE) | (1 << NITE), 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, OlivineCafeFisherText, -1
-	object_event  1,  4, SPRITE_SIGHTSEER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, OlivineCafeTouristScript, EVENT_OLIVINE_CAFE_TOURIST_M
-	object_event  1,  4, SPRITE_LADY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, OlivineCafeTouristScript, EVENT_OLIVINE_CAFE_TOURIST_F
+	object_event  1,  4, SPRITE_COPYCAT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCafeTouristScript, -1
 
 	object_const_def
 	const OLIVINECAFE_BAKER
 	const OLIVINECAFE_LYRA
-	const_skip 5
-	const OLIVINECAFE_TOURIST_M
-	const OLIVINECAFE_TOURIST_F
 
-MACRO tourist_battle ; class, id, text label
-	checkflag ENGINE_FOUGHT_OLIVINE_CAFE_TOURIST
-	iftrue_jumpopenedtext OlivineCafeTourist\3AfterText
-	writetext OlivineCafeTourist\3GreetingText
-	yesorno
-	iffalse_jumpopenedtext OlivineCafeTouristRefusedText
-	writetext OlivineCafeTourist\3SeenText
-	waitbutton
-	closetext
-	winlosstext OlivineCafeTourist\3BeatenText, 0
-	loadtrainer \1, \2
-	startbattle
-	reloadmapafterbattle
-	setflag ENGINE_FOUGHT_OLIVINE_CAFE_TOURIST
-	jumptext OlivineCafeTourist\3AfterText
-ENDM
-
-; A foreign tourist visits every day: men on Monday, Wednesday and Friday,
-; women on the other days. Each one can be battled once per day.
+; A foreign tourist visits every day. Who it is gets picked at random from
+; that weekday's pool the first time the cafe is entered that day, and they
+; can be battled once per day.
 OlivineCafeTouristCallback:
-	disappear OLIVINECAFE_TOURIST_M
-	disappear OLIVINECAFE_TOURIST_F
-	readvar VAR_WEEKDAY
-	ifequalfwd MONDAY, .Man
-	ifequalfwd WEDNESDAY, .Man
-	ifequalfwd FRIDAY, .Man
-	appear OLIVINECAFE_TOURIST_F
-	endcallback
-
-.Man:
-	appear OLIVINECAFE_TOURIST_M
+	checkflag ENGINE_PICKED_OLIVINE_CAFE_TOURIST
+	iftruefwd .Picked
+	callasm OlivineCafePickTouristAsm
+	setflag ENGINE_PICKED_OLIVINE_CAFE_TOURIST
+.Picked:
+	callasm OlivineCafeSetTouristSpriteAsm
 	endcallback
 
 OlivineCafeTouristScript:
 	faceplayer
 	opentext
-	readvar VAR_WEEKDAY
-	ifequalfwd SUNDAY, .Sunday
-	ifequalfwd MONDAY, .Monday
-	ifequalfwd TUESDAY, .Tuesday
-	ifequalfwd WEDNESDAY, .Wednesday
-	ifequalfwd THURSDAY, .Thursday
-	ifequalfwd FRIDAY, .Friday
-	tourist_battle SIGHTSEERF, INES, Ines
+	checkflag ENGINE_FOUGHT_OLIVINE_CAFE_TOURIST
+	iftrue_jumpopenedtext OlivineCafeTouristAfterText
+	callasm OlivineCafeLoadTouristAsm
+	writetext OlivineCafeTouristGreetingText
+	yesorno
+	iffalse_jumpopenedtext OlivineCafeTouristRefusedText
+	writetext OlivineCafeTouristSeenText
+	waitbutton
+	closetext
+	startbattle
+	reloadmapafterbattle
+	setflag ENGINE_FOUGHT_OLIVINE_CAFE_TOURIST
+	jumptext OlivineCafeTouristAfterText
 
-.Sunday:
-	tourist_battle SIGHTSEERF, MAI, Mai
+; entries: trainer class, trainer id, overworld sprite, beaten text
+MACRO cafe_tourist
+	db \1, \2, \3
+	dw \4
+ENDM
 
-.Monday:
-	tourist_battle SIGHTSEERM, VOLKAN, Volkan
+OlivineCafeTourists:
+; Monday: Sightseers
+	cafe_tourist SIGHTSEERM, VOLKAN, SPRITE_SIGHTSEER_M, OlivineCafeTouristVolkanText
+	cafe_tourist SIGHTSEERF, MAI, SPRITE_LADY, OlivineCafeTouristMaiText
+	cafe_tourist SIGHTSEERS, ANAANDLEO, SPRITE_SIGHTSEER_M, OlivineCafeTouristAnaAndLeoText
+; Tuesday: Backpackers and Cyclists
+	cafe_tourist BACKPACKER_M, ALISTAIR, SPRITE_NOMAD_M, OlivineCafeTouristAlistairText
+	cafe_tourist BACKPACKER_F, AUREA, SPRITE_NOMAD_F, OlivineCafeTouristAureaText
+	cafe_tourist CYCLIST_M, MATEO, SPRITE_CYCLIST_M, OlivineCafeTouristMateoText
+	cafe_tourist CYCLIST_F, LEILANI, SPRITE_CYCLIST_F, OlivineCafeTouristLeilaniText
+; Wednesday: Dancer, Parasol Lady, Socialite
+	cafe_tourist DANCER, RICO, SPRITE_COOL_DUDE, OlivineCafeTouristRicoText
+	cafe_tourist PARASOL_LADY, HANA, SPRITE_LADY, OlivineCafeTouristHanaText
+	cafe_tourist SOCIALITE, VIVIENNE, SPRITE_SOCIALITE, OlivineCafeTouristVivienneText
+; Thursday: Hoopster, Linebacker, Guitarist, Musician, Smasher
+	cafe_tourist HOOPSTER, DWAYNE_U, SPRITE_COOL_DUDE, OlivineCafeTouristDwayneText
+	cafe_tourist LINEBACKER, TANK, SPRITE_LINEBACKER, OlivineCafeTouristTankText
+	cafe_tourist GUITARIST_U, JOAN, SPRITE_ROCKER, OlivineCafeTouristJoanText
+	cafe_tourist MUSICIAN, ELIO, SPRITE_MUSICIAN, OlivineCafeTouristElioText
+	cafe_tourist SMASHER, STEFFI, SPRITE_BEACH_GIRL, OlivineCafeTouristSteffiText
+; Friday: Breeders, Scientist, Maid
+	cafe_tourist BREEDER_M, TOBIAS, SPRITE_POKEFAN_M, OlivineCafeTouristTobiasText
+	cafe_tourist BREEDER_F, PETRA, SPRITE_BREEDER, OlivineCafeTouristPetraText
+	cafe_tourist SCIENTIST_F, INGRID, SPRITE_SCIENTIST_F, OlivineCafeTouristIngridText
+	cafe_tourist MAID, BELLA, SPRITE_WAITRESS, OlivineCafeTouristBellaText
+; Saturday: Ace Trainers
+	cafe_tourist ACE_TRAINER_U_M, CEDRIC, SPRITE_ACE_TRAINER_M, OlivineCafeTouristCedricText
+	cafe_tourist ACE_TRAINER_U_M_D, MARCUS, SPRITE_ACE_TRAINER_M, OlivineCafeTouristMarcusText
+	cafe_tourist ACE_TRAINER_U_F, ELENA, SPRITE_ACE_TRAINER_F, OlivineCafeTouristElenaText
+	cafe_tourist ACE_TRAINER_U_F_D, NIA, SPRITE_ACE_TRAINER_F, OlivineCafeTouristNiaText
+DEF NUM_OLIVINE_CAFE_TOURISTS EQU (@ - OlivineCafeTourists) / 5
 
-.Tuesday:
-	tourist_battle SIGHTSEERF, AUREA, Aurea
+OlivineCafeTouristPools:
+; first entry, count (Sunday: anyone from the week)
+	db  0, NUM_OLIVINE_CAFE_TOURISTS ; SUNDAY
+	db  0, 3 ; MONDAY
+	db  3, 4 ; TUESDAY
+	db  7, 3 ; WEDNESDAY
+	db 10, 5 ; THURSDAY
+	db 15, 4 ; FRIDAY
+	db 19, 4 ; SATURDAY
 
-.Wednesday:
-	tourist_battle SIGHTSEERM, ALISTAIR, Alistair
+OlivineCafePickTouristAsm:
+	call GetWeekday
+	ld c, a
+	ld b, 0
+	ld hl, OlivineCafeTouristPools
+	add hl, bc
+	add hl, bc
+	ld a, [hli]
+	ld b, a
+	ld a, [hl]
+	call RandomRange
+	add b
+	ld [wOlivineCafeTouristToday], a
+	ret
 
-.Thursday:
-	tourist_battle SIGHTSEERF, LEILANI, Leilani
+OlivineCafeGetTouristEntry:
+; returns hl = today's entry in OlivineCafeTourists
+	ld a, [wOlivineCafeTouristToday]
+	cp NUM_OLIVINE_CAFE_TOURISTS
+	jr c, .ok
+	xor a
+.ok
+	ld hl, OlivineCafeTourists
+	ld bc, 5
+	rst AddNTimes
+	ret
 
-.Friday:
-	tourist_battle SIGHTSEERM, MATEO, Mateo
+OlivineCafeSetTouristSpriteAsm:
+	call OlivineCafeGetTouristEntry
+	inc hl
+	inc hl
+	ld a, [hl]
+	ld [wVariableSprites + SPRITE_COPYCAT - SPRITE_VARS], a
+	ret
+
+OlivineCafeLoadTouristAsm:
+	call OlivineCafeGetTouristEntry
+	ld a, (1 << 7) | 1
+	ld [wBattleScriptFlags], a
+	ld a, [hli]
+	ld [wOtherTrainerClass], a
+	ld a, [hli]
+	ld [wOtherTrainerID], a
+	inc hl
+	ld a, [hli]
+	ld [wWinTextPointer], a
+	ld a, [hl]
+	ld [wWinTextPointer + 1], a
+	xor a
+	ld [wLossTextPointer], a
+	ld [wLossTextPointer + 1], a
+	ld [wTrainerPal], a
+	; wStringBuffer3 = trainer name, wStringBuffer4 = class name
+	ld a, [wOtherTrainerClass]
+	ld c, a
+	ld a, [wOtherTrainerID]
+	ld b, a
+	farcall GetTrainerName
+	ld hl, wStringBuffer3
+	call CopyName2
+	ld a, [wOtherTrainerClass]
+	ld [wNamedObjectIndex], a
+	call GetTrainerClassName
+	ld hl, wStringBuffer4
+	jmp CopyName2
+
+OlivineCafeTouristGreetingText:
+	text "Hello there! I'm"
+	line "@"
+	text_ram wStringBuffer3
+	text ", a"
+	cont "@"
+	text_ram wStringBuffer4
+	text "."
+
+	para "I'm visiting Johto"
+	line "from far away."
+
+	para "Will you battle a"
+	line "tourist like me?"
+	done
 
 OlivineCafeTouristRefusedText:
 	text "Oh, that's a pity."
-	line "I'll be here all"
-	cont "day if you change"
+	line "I'm here all day"
+	cont "if you change"
 	cont "your mind!"
 	done
 
-OlivineCafeTouristMaiGreetingText:
-	text "Hello! I'm Mai,"
-	line "visiting from"
-	cont "Hoenn."
-
-	para "Will you battle a"
-	line "tourist?"
-	done
-
-OlivineCafeTouristMaiSeenText:
+OlivineCafeTouristSeenText:
 	text "Let me show you"
 	line "#mon from my"
 	cont "home region!"
 	done
 
-OlivineCafeTouristMaiBeatenText:
-	text "Johto trainers"
-	line "are tough!"
+OlivineCafeTouristAfterText:
+	text "What a battle!"
+	line "Johto trainers"
+	cont "are tough."
+
+	para "I'll be heading"
+	line "home tomorrow."
 	done
 
-OlivineCafeTouristMaiAfterText:
-	text "In Hoenn there's a"
-	line "volcano and the"
-	cont "bluest sea ever."
-
-	para "You should go"
-	line "see it someday!"
-	done
-
-OlivineCafeTouristVolkanGreetingText:
-	text "Hey! I'm Volkan"
-	line "from Sinnoh."
-
-	para "Johto is so warm"
-	line "compared to home!"
-
-	para "Up for a battle?"
-	done
-
-OlivineCafeTouristVolkanSeenText:
-	text "My #mon are"
-	line "used to the snow"
-	cont "of Mt.Coronet!"
-	done
-
-OlivineCafeTouristVolkanBeatenText:
+OlivineCafeTouristVolkanText:
 	text "That was a cold"
 	line "shower!"
 	done
 
-OlivineCafeTouristVolkanAfterText:
-	text "I'm sailing home"
-	line "tomorrow."
-
-	para "This cafe's food"
-	line "is what I'll miss"
-	cont "the most."
+OlivineCafeTouristMaiText:
+	text "Hoenn's sea is"
+	line "calmer than you!"
 	done
 
-OlivineCafeTouristAureaGreetingText:
-	text "Bonjour… no wait,"
-	line "that's Kalos."
-
-	para "I'm Aurea, from"
-	line "Unova! Let's have"
-	cont "a battle?"
+OlivineCafeTouristAnaAndLeoText:
+	text "Ana: Magnifique!"
+	line "Leo: Bravo!"
 	done
 
-OlivineCafeTouristAureaSeenText:
-	text "Unova #mon are"
-	line "full of surprises!"
-	done
-
-OlivineCafeTouristAureaBeatenText:
-	text "You saw through"
-	line "my illusions!"
-	done
-
-OlivineCafeTouristAureaAfterText:
-	text "Castelia City is"
-	line "ten times bigger"
-	cont "than Goldenrod!"
-
-	para "But your Radio"
-	line "Tower is cute."
-	done
-
-OlivineCafeTouristAlistairGreetingText:
-	text "Cheerio! Alistair,"
-	line "from Galar."
-
-	para "Fancy a battle"
-	line "with your tea?"
-	done
-
-OlivineCafeTouristAlistairSeenText:
-	text "Right then, let's"
-	line "have a proper"
-	cont "match!"
-	done
-
-OlivineCafeTouristAlistairBeatenText:
+OlivineCafeTouristAlistairText:
 	text "Brilliant! Simply"
 	line "brilliant!"
 	done
 
-OlivineCafeTouristAlistairAfterText:
-	text "In Galar, battles"
-	line "fill huge stadiums."
-
-	para "You'd have the"
-	line "crowds roaring!"
+OlivineCafeTouristAureaText:
+	text "You saw through"
+	line "my illusions!"
 	done
 
-OlivineCafeTouristLeilaniGreetingText:
-	text "Alola! I'm Leilani"
-
-	para "I came all the way"
-	line "from Alola to see"
-	cont "the Lighthouse!"
-
-	para "Want to battle?"
-	done
-
-OlivineCafeTouristLeilaniSeenText:
-	text "Island challenge"
-	line "style, here we go!"
-	done
-
-OlivineCafeTouristLeilaniBeatenText:
-	text "Cheehoo! You'd"
-	line "ace the island"
-	cont "challenge!"
-	done
-
-OlivineCafeTouristLeilaniAfterText:
-	text "Alolan #mon look"
-	line "different from"
-	cont "yours."
-
-	para "The sun and sea"
-	line "changed them!"
-	done
-
-OlivineCafeTouristMateoGreetingText:
-	text "¡Hola! I'm Mateo,"
-	line "from Paldea."
-
-	para "I'm writing a"
-	line "travel blog. Can"
-	cont "I battle you?"
-	done
-
-OlivineCafeTouristMateoSeenText:
-	text "This will make a"
-	line "great post!"
-	done
-
-OlivineCafeTouristMateoBeatenText:
+OlivineCafeTouristMateoText:
 	text "¡Increíble!"
-	line "What a battle!"
+	line "What a ride!"
 	done
 
-OlivineCafeTouristMateoAfterText:
-	text "Title of today's"
-	line "post: “Olivine's"
-	cont "toughest trainer”."
-
-	para "That's you!"
+OlivineCafeTouristLeilaniText:
+	text "Cheehoo! You're"
+	line "pretty good!"
 	done
 
-OlivineCafeTouristInesGreetingText:
-	text "Bonjour! I'm Ines,"
-	line "from Kalos."
-
-	para "Shall we have an"
-	line "elegant battle?"
+OlivineCafeTouristRicoText:
+	text "You stepped on"
+	line "my rhythm!"
 	done
 
-OlivineCafeTouristInesSeenText:
-	text "En garde!"
+OlivineCafeTouristHanaText:
+	text "Looks like rain"
+	line "on my parade…"
 	done
 
-OlivineCafeTouristInesBeatenText:
-	text "Magnifique! You"
-	line "are so strong!"
+OlivineCafeTouristVivienneText:
+	text "How terribly"
+	line "unrefined of me."
 	done
 
-OlivineCafeTouristInesAfterText:
-	text "Lumiose City has"
-	line "a tower like your"
-	cont "Lighthouse."
+OlivineCafeTouristDwayneText:
+	text "Blocked at the"
+	line "buzzer!"
+	done
 
-	para "But ours glows"
-	line "every night!"
+OlivineCafeTouristTankText:
+	text "I got sacked!"
+	done
+
+OlivineCafeTouristJoanText:
+	text "You broke all"
+	line "my strings!"
+	done
+
+OlivineCafeTouristElioText:
+	text "My song ended on"
+	line "a sour note."
+	done
+
+OlivineCafeTouristSteffiText:
+	text "Game, set and"
+	line "match to you!"
+	done
+
+OlivineCafeTouristTobiasText:
+	text "My #mon need"
+	line "more training!"
+	done
+
+OlivineCafeTouristPetraText:
+	text "My babies did"
+	line "their best!"
+	done
+
+OlivineCafeTouristIngridText:
+	text "My hypothesis was"
+	line "wrong!"
+	done
+
+OlivineCafeTouristBellaText:
+	text "Oh dear, what a"
+	line "mess I've made."
+	done
+
+OlivineCafeTouristCedricText:
+	text "An Ace from Unova"
+	line "beaten? Amazing!"
+	done
+
+OlivineCafeTouristMarcusText:
+	text "You hit harder"
+	line "than I thought!"
+	done
+
+OlivineCafeTouristElenaText:
+	text "Elegant and"
+	line "strong. Well done!"
+	done
+
+OlivineCafeTouristNiaText:
+	text "You're the real"
+	line "Ace here!"
 	done
 
 OlivineCafeStrengthSailorScript:
