@@ -5,6 +5,7 @@ PollenPuffUsers:
 	dp CUTIEFLY
 	dp RIBOMBEE
 	dp BUTTERFREE
+	dp LEDIAN
 	dp ODDISH
 	dp GLOOM
 	dp VILEPLUME

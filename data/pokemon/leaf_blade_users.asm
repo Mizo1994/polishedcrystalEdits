@@ -3,6 +3,7 @@
 ; Forms are covered (a species without a form matches all of its forms).
 
 LeafBladeUsers:
+	dp BRELOOM
 	dp GALLADE
 	dp LEAFEON
 	dp FARFETCH_D

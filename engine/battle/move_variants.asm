@@ -36,6 +36,7 @@ INCLUDE "data/pokemon/esper_wing_users.asm"
 INCLUDE "data/pokemon/leaf_blade_users.asm"
 INCLUDE "data/pokemon/shadow_bone_users.asm"
 INCLUDE "data/pokemon/aqua_cutter_users.asm"
+INCLUDE "data/pokemon/wood_hammer_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -756,6 +757,8 @@ MoveNameVariants:
 	dw ShadowBoneUsers, .ShadowBone
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw AquaCutterUsers, .AquaCutter
+	db POWER_WHIP_WOOD_HAMMER
+	dw WoodHammerUsers, .WoodHammer
 	db FIRE_PUNCH_FIRE_FANG
 	dw ElemFangUsers, .FireFang
 	db ICE_PUNCH_ICE_FANG
@@ -797,6 +800,7 @@ MoveNameVariants:
 .PollenPuff:  db "Pollen Puff@"
 .PsyshieldBash: db "Psyshld Bash@"
 .EsperWing:   db "Esper Wing@"
+.WoodHammer:  db "Wood Hammer@"
 .LeafBlade:   db "Leaf Blade@"
 .ShadowBone:  db "Shadow Bone@"
 .AquaCutter:  db "Aqua Cutter@"
@@ -893,6 +897,11 @@ GetDrillPeckFormIndex::
 GetFlameChargeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Flame Charge, 1 Esper Wing.
 	ld hl, EsperWingUsers
+	jr GetListMovesFormIndex
+
+GetPowerWhipFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Power Whip, 1 Wood Hammer.
+	ld hl, WoodHammerUsers
 	jr GetListMovesFormIndex
 
 GetRecoverFormIndex::

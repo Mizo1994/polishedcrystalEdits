@@ -72,7 +72,7 @@ EvolutionMoves::
 	db NO_MOVE      ; WEEPINBELL
 	db NO_MOVE      ; VICTREEBEL
 	db NO_MOVE      ; TENTACOOL
-	db POWER_WHIP   ; TENTACRUEL
+	db POWER_WHIP_WOOD_HAMMER   ; TENTACRUEL
 	db NO_MOVE      ; GEODUDE
 	db NO_MOVE      ; GRAVELER
 	db NO_MOVE      ; GOLEM
