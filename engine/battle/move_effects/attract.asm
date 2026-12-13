@@ -145,6 +145,20 @@ CheckMentalHerb:
 	ld [hl], 0
 
 .disable_done
+	; Check Taunt
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerTauntCount
+	jr z, .got_taunt_count
+	ld hl, wEnemyTauntCount
+.got_taunt_count
+	ld a, [hl]
+	and a
+	jr z, .taunt_done
+	set 3, b
+	ld [hl], 0
+
+.taunt_done
 	ld a, b
 	and a
 	ret z
@@ -164,6 +178,9 @@ CheckMentalHerb:
 	call nz, .print
 	bit 2, b
 	ld hl, CuredDisableWithItem
+	call nz, .print
+	bit 3, b
+	ld hl, CuredTauntWithItem
 	call nz, .print
 
 	call ConsumeUserItem

@@ -307,11 +307,16 @@ InitBattleAnimBuffer:
 	push af
 	ld a, [wFXAnimIDHi]
 	or a
-	jr nz, .no_sub
+	jr nz, .check_fresh_snack
 	ld a, [wFXAnimIDLo]
 	cp PSYSTRIKE
 	jr z, .sub_8
-	cp FRESH_SNACK
+	jr .no_sub
+.check_fresh_snack
+	cp HIGH(ANIM_FRESH_SNACK)
+	jr nz, .no_sub
+	ld a, [wFXAnimIDLo]
+	cp LOW(ANIM_FRESH_SNACK)
 	jr nz, .no_sub
 .sub_8
 	pop af

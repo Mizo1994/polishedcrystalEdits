@@ -1,6 +1,6 @@
 CanLearnTMHMMove:
 	ld a, [wPutativeTMHMMove]
-	cp DIG
+	cp DIG_PHANTOM_FORCE_DIVE
 	jr nz, .not_dig
 	; Phantom Force and Dive users can't learn Dig
 	ld a, [wCurPartySpecies]

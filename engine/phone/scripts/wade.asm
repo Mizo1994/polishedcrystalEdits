@@ -17,10 +17,7 @@ WadePhoneScript1:
 	ifequalfwd $0, .NoContest
 	checkflag ENGINE_DAILY_BUG_CONTEST
 	iftruefwd .NoContest
-	readvar VAR_WEEKDAY
-	ifequalfwd TUESDAY, .ContestToday
-	ifequalfwd THURSDAY, .ContestToday
-	ifequalfwd SATURDAY, .ContestToday
+	sjumpfwd .ContestToday
 
 .NoContest:
 	farsjump WadeNoBerriesScript
@@ -43,10 +40,7 @@ WadePhoneScript2:
 	ifequalfwd $0, .NoContest
 	checkflag ENGINE_DAILY_BUG_CONTEST
 	iftruefwd .NoContest
-	readvar VAR_WEEKDAY
-	ifequalfwd TUESDAY, .ContestToday
-	ifequalfwd THURSDAY, .ContestToday
-	ifequalfwd SATURDAY, .ContestToday
+	sjumpfwd .ContestToday
 
 .NoContest:
 	checkflag ENGINE_WADE_READY_FOR_REMATCH

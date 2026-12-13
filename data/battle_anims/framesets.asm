@@ -127,7 +127,6 @@ BattleAnimFrameData:
 	dw .Frameset_7c ; 7c
 	dw .Frameset_WithdrawShell           ; BATTLEANIMFRAMESET_WITHDRAW_SHELL
 	dw .Frameset_7e ; 7e
-	dw .Frameset_7f ; 7f
 	dw .Frameset_80 ; 80
 	dw .Frameset_81 ; 81
 	dw .Frameset_82 ; 82
@@ -135,7 +134,6 @@ BattleAnimFrameData:
 	dw .Frameset_SeismicToss             ; BATTLEANIMFRAMESET_SEISMIC_TOSS
 	dw .Frameset_85 ; 85
 	dw .Frameset_86 ; 86
-	dw .Frameset_MetronomeHand           ; BATTLEANIMFRAMESET_METRONOME_HAND
 	dw .Frameset_Agility                 ; BATTLEANIMFRAMESET_AGILITY
 	dw .Frameset_Cotton                  ; BATTLEANIMFRAMESET_COTTON
 	dw .Frameset_8a ; 8a
@@ -149,13 +147,13 @@ BattleAnimFrameData:
 	dw .Frameset_RockPolish85DegLYFlip ; 92 (Rock Polish)
 	dw .Frameset_93 ; 93
 	dw .Frameset_CosmicPowerBG ; 94 (Wish)
-	dw .Frameset_95 ; 95
-	dw .Frameset_96 ; 96
+	dw .Frameset_Taunt ; 95 (Taunt)
+	dw .Frameset_DragonDarts ; 96 (Dragon Darts)
 	dw .Frameset_97 ; 97
 	dw .Frameset_Feather ; 98
 	dw .Frameset_99 ; 99
 	dw .Frameset_9a ; 9a
-	dw .Frameset_9b ; 9b
+	dw .Frameset_CutLongUpRight ; 9b (Leaf Blade)
 	dw .Frameset_Imp                     ; BATTLEANIMFRAMESET_IMP
 	dw .Frameset_ImpFlipped              ; BATTLEANIMFRAMESET_IMP_FLIPPED
 	dw .Frameset_Cherub                  ; BATTLEANIMFRAMESET_CHERUB
@@ -178,7 +176,7 @@ BattleAnimFrameData:
 	dw .Frameset_af ; af
 	dw .Frameset_b0 ; b0
 	dw .Frameset_b1 ; b1
-	dw .Frameset_b2 ; b2
+	dw .Frameset_WoodHammer ; BATTLEANIMFRAMESET_WOOD_HAMMER (was unused b2)
 	dw .Frameset_b3 ; b3
 	dw .Frameset_b4 ; b4
 	dw .Frameset_b5 ; b5
@@ -209,7 +207,6 @@ BattleAnimFrameData:
 	dw .Frameset_PulsingEnergyOrbBig ; cb
 	dw .Frameset_GyroBall                ; BATTLEANIMFRAMESET_GYRO_BALL
 	dw .Frameset_RedStar ; cc
-	dw .Frameset_Hail ; cd
 	dw .Frameset_UTurn_Fall ; ce
 	dw .Frameset_BigWhip                 ; BATTLEANIMFRAMESET_BIG_WHIP
 	dw .Frameset_SwirlShort ; d0
@@ -226,8 +223,6 @@ BattleAnimFrameData:
 	dw .Frameset_PulsingGlow             ; BATTLEANIMFRAMESET_PULSING_SPARKLE
 	dw .Frameset_OctazookaSmoke          ; BATTLEANIMFRAMESET_OCTAZOOKA_SMOKE
 	dw .Frameset_InkSplash               ; BATTLEANIMFRAMESET_INK_SPLASH
-	dw .Frameset_SmokePuff               ; BATTLEANIMFRAMESET_SMOKE_PUFF
-	dw .Frameset_BubbleSplash            ; BATTLEANIMFRAMESET_BUBBLE_SPLASH
 	dw .Frameset_DropletR                ; BATTLEANIMFRAMESET_DROPLET_R
 	dw .Frameset_DropletL                ; BATTLEANIMFRAMESET_DROPLET_L
 	dw .Frameset_SmellingSalt_Surprised  ; BATTLEANIMFRAMESET_SMELLINGSALT_SURPRISED
@@ -1156,12 +1151,13 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_B5,  8, B_OAM_XFLIP
 	battleoamend
 
-.Frameset_95:
-	battleoamframe BATTLEANIMOAMSET_B5,  8, B_OAM_YFLIP
-	battleoamend
+.Frameset_Taunt:
+	battleoamframe BATTLEANIMOAMSET_1B, 20
+	battleoamframe BATTLEANIMOAMSET_21, 10
+	battleoamrestart
 
-.Frameset_96:
-	battleoamframe BATTLEANIMOAMSET_B5,  8, B_OAM_XFLIP, B_OAM_YFLIP
+.Frameset_DragonDarts:
+	battleoamframe BATTLEANIMOAMSET_DRAGON_DARTS, 8
 	battleoamend
 
 .Frameset_97:
@@ -1180,9 +1176,21 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_B7, 32
 	battleoamend
 
-.Frameset_9b:
-	battleoamframe BATTLEANIMOAMSET_1B, 32
-	battleoamend
+.Frameset_CutLongUpRight:
+	battleoamframe BATTLEANIMOAMSET_4B,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_4C,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_4D,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_4F,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_50,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_51,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_52,  2, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamwait 2
+	battleoamframe BATTLEANIMOAMSET_52,  2, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamwait 2
+	battleoamframe BATTLEANIMOAMSET_52,  2, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamwait 2
+	battleoamframe BATTLEANIMOAMSET_52,  2, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamdelete
 
 .Frameset_Imp:
 	battleoamframe BATTLEANIMOAMSET_B8, 32
@@ -1312,11 +1320,12 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_25,  2
 	battleoamrestart
 
-.Frameset_b2:
-	battleoamframe BATTLEANIMOAMSET_CD,  4
-	battleoamframe BATTLEANIMOAMSET_CE,  4
-	battleoamframe BATTLEANIMOAMSET_CD,  4, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLEANIMOAMSET_CE,  4, B_OAM_XFLIP, B_OAM_YFLIP
+.Frameset_WoodHammer:
+	; spinning log (ported from 10bit-moves)
+	battleoamframe BATTLEANIMOAMSET_CD,  2
+	battleoamframe BATTLEANIMOAMSET_CD,  2, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_CD,  2, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_CD,  2, B_OAM_YFLIP
 	battleoamrestart
 
 .Frameset_b3:

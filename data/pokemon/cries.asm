@@ -399,4 +399,37 @@ PokemonCries::
 	mon_cry CRY_BULBASAUR,     $120,   $0c0 ; Dreepy
 	mon_cry CRY_BULBASAUR,     $0a0,   $120 ; Drakloak
 	mon_cry CRY_BULBASAUR,    -$100,   $200 ; Dragapult
+	mon_cry CRY_METAPOD,      $094,   $100 ; Deino
+	mon_cry CRY_VULPIX,      -$0ee,   $090 ; Zweilous
+	mon_cry CRY_HYDREIGON,    $000,   $0f4 ; Hydreigon
+	mon_cry CRY_CATERPIE,     $83c,   $0c0 ; Axew
+	mon_cry CRY_EKANS,        $9c5,   $170 ; Fraxure
+	mon_cry CRY_EKANS,        $7d8,   $190 ; Haxorus
+	mon_cry CRY_SENTRET,      $07d,   $0c8 ; Gothita
+	mon_cry CRY_SENTRET,    $17a,   $095 ; Gothorita
+	mon_cry CRY_SPINARAK,     $005,   $450 ; Gothitelle
+	mon_cry CRY_SPINARAK,    -$1c7,   $1b0 ; Venipede
+	mon_cry CRY_TYPHLOSION,   $301,   $095 ; Whirlipede
+	mon_cry CRY_TYPHLOSION,   $210,   $095 ; Scolipede
+	mon_cry CRY_CYNDAQUIL,    $2f4,   $129 ; Trapinch
+	mon_cry CRY_SLUGMA,       $2c2,   $0f3 ; Vibrava
+	mon_cry CRY_KRABBY,       $cda,   $132 ; Flygon
+	mon_cry CRY_KRABBY,      -$2c4,   $0a0 ; Mawile
+	mon_cry CRY_PICHU,        $07e,   $0c0 ; Emolga
+	mon_cry CRY_CYNDAQUIL,     $1e0,   $0e0 ; Charcadet
+	mon_cry CRY_MAGMORTAR,     $020,   $110 ; Armarouge
+	mon_cry CRY_WEAVILE,      -$0c0,   $130 ; Ceruledge
+	mon_cry CRY_PICHU,         $0a0,   $0a0 ; Dedenne
+	mon_cry CRY_PIDGEY,        $0e0,   $0a0 ; Torchic
+	mon_cry CRY_PIDGEOTTO,     $040,   $0f0 ; Combusken
+	mon_cry CRY_PIDGEOTTO,    -$060,   $170 ; Blaziken
+	mon_cry CRY_DONPHAN,       $0c0,   $0e0 ; Mudbray
+	mon_cry CRY_WYRDEER,      -$080,   $140 ; Mudsdale
+	mon_cry CRY_ARON,         $03c,   $070 ; Aron
+	mon_cry CRY_LAIRON,       $01e,   $070 ; Lairon
+	mon_cry CRY_AGGRON,       $000,   $100 ; Aggron
+	mon_cry CRY_NUMEL,        $000,   $080 ; Numel
+	mon_cry CRY_CAMERUPT,     $000,   $180 ; Camerupt
+	mon_cry CRY_COTTONEE,     $0a2,   $0e4 ; Cottonee
+	mon_cry CRY_WHIMSICOTT,   $020,   $0c4 ; Whimsicott
 	assert_table_length NUM_SPECIES

@@ -1,9 +1,9 @@
 DEF CELADONGAMECORNERPRIZEROOM_TM32_COINS EQU 3500
 DEF CELADONGAMECORNERPRIZEROOM_TM06_COINS EQU 5500
 DEF CELADONGAMECORNERPRIZEROOM_TM68_COINS EQU 7500
-DEF CELADONGAMECORNERPRIZEROOM_EEVEE_COINS   EQU 2500
-DEF CELADONGAMECORNERPRIZEROOM_PIKACHU_COINS EQU 2500
-DEF CELADONGAMECORNERPRIZEROOM_KANGASKHAN_COINS EQU 4000
+DEF CELADONGAMECORNERPRIZEROOM_ABSOL_COINS EQU 4500
+DEF CELADONGAMECORNERPRIZEROOM_LARVESTA_COINS EQU 4500
+DEF CELADONGAMECORNERPRIZEROOM_BELDUM_COINS EQU 4500
 
 CeladonGameCornerPrizeRoom_MapScriptHeader:
 	def_scene_scripts
@@ -134,60 +134,60 @@ CeladonGameCornerPokemonVendor:
 	loadmenu .MenuDataHeader
 	verticalmenu
 	closewindow
-	ifequalfwd $1, .eevee
-	ifequalfwd $2, .pikachu
-	ifequalfwd $3, .kangaskhan
+	ifequalfwd $1, .absol
+	ifequalfwd $2, .larvesta
+	ifequalfwd $3, .beldum
 	jumpopenedtext CeladonPrizeRoom_ComeAgainText
 
-.eevee
-	checkcoins CELADONGAMECORNERPRIZEROOM_EEVEE_COINS
+.absol
+	checkcoins CELADONGAMECORNERPRIZEROOM_ABSOL_COINS
 	ifequal HAVE_LESS, CeladonPrizeRoom_notenoughcoins
-	getmonname EEVEE, STRING_BUFFER_3
+	getmonname ABSOL, STRING_BUFFER_3
 	scall CeladonPrizeRoom_askbuy
 	iffalse_jumpopenedtext CeladonPrizeRoom_ComeAgainText
 	waitsfx
 	playsound SFX_TRANSACTION
 	writetext CeladonPrizeRoom_HereYouGoText
 	waitbutton
-	givepoke EEVEE, 20
+	givepoke ABSOL, 20
 	iffalse_jumpopenedtext CeladonPrizeRoom_NotEnoughRoomText
-	setmonval EEVEE
+	setmonval ABSOL
 	special Special_GameCornerPrizeMonCheckDex
-	takecoins CELADONGAMECORNERPRIZEROOM_EEVEE_COINS
+	takecoins CELADONGAMECORNERPRIZEROOM_ABSOL_COINS
 	sjump .loop
 
-.pikachu
-	checkcoins CELADONGAMECORNERPRIZEROOM_PIKACHU_COINS
+.larvesta
+	checkcoins CELADONGAMECORNERPRIZEROOM_LARVESTA_COINS
 	ifequal HAVE_LESS, CeladonPrizeRoom_notenoughcoins
-	getmonname PIKACHU, STRING_BUFFER_3
+	getmonname LARVESTA, STRING_BUFFER_3
 	scall CeladonPrizeRoom_askbuy
 	iffalse_jumpopenedtext CeladonPrizeRoom_ComeAgainText
 	waitsfx
 	playsound SFX_TRANSACTION
 	writetext CeladonPrizeRoom_HereYouGoText
 	waitbutton
-	givepoke PIKACHU, PIKACHU_YELLOW_FORM, 20
+	givepoke LARVESTA, 20
 	iffalse_jumpopenedtext CeladonPrizeRoom_NotEnoughRoomText
-	setmonval PIKACHU
+	setmonval LARVESTA
 	special Special_GameCornerPrizeMonCheckDex
-	takecoins CELADONGAMECORNERPRIZEROOM_PIKACHU_COINS
+	takecoins CELADONGAMECORNERPRIZEROOM_LARVESTA_COINS
 	sjump .loop
 
-.kangaskhan
-	checkcoins CELADONGAMECORNERPRIZEROOM_KANGASKHAN_COINS
+.beldum
+	checkcoins CELADONGAMECORNERPRIZEROOM_BELDUM_COINS
 	ifequal HAVE_LESS, CeladonPrizeRoom_notenoughcoins
-	getmonname KANGASKHAN, STRING_BUFFER_3
+	getmonname BELDUM, STRING_BUFFER_3
 	scall CeladonPrizeRoom_askbuy
 	iffalse_jumpopenedtext CeladonPrizeRoom_ComeAgainText
 	waitsfx
 	playsound SFX_TRANSACTION
 	writetext CeladonPrizeRoom_HereYouGoText
 	waitbutton
-	givepoke KANGASKHAN, 30
+	givepoke BELDUM, 20
 	iffalse_jumpopenedtext CeladonPrizeRoom_NotEnoughRoomText
-	setmonval KANGASKHAN
+	setmonval BELDUM
 	special Special_GameCornerPrizeMonCheckDex
-	takecoins CELADONGAMECORNERPRIZEROOM_KANGASKHAN_COINS
+	takecoins CELADONGAMECORNERPRIZEROOM_BELDUM_COINS
 	sjump .loop
 
 .MenuDataHeader:
@@ -199,13 +199,13 @@ CeladonGameCornerPokemonVendor:
 .MenuData2:
 	db $80 ; flags
 	db 4 ; items
-	db "Eevee      {d:CELADONGAMECORNERPRIZEROOM_EEVEE_COINS}@"
-	db "Pikachu    {d:CELADONGAMECORNERPRIZEROOM_PIKACHU_COINS}@"
-	db "Kangaskhan {d:CELADONGAMECORNERPRIZEROOM_KANGASKHAN_COINS}@"
+	db "Absol      {d:CELADONGAMECORNERPRIZEROOM_ABSOL_COINS}@"
+	db "Larvesta   {d:CELADONGAMECORNERPRIZEROOM_LARVESTA_COINS}@"
+	db "Beldum     {d:CELADONGAMECORNERPRIZEROOM_BELDUM_COINS}@"
 	db "Cancel@"
 
 CeladonGameCornerPrizeRoomGentlemanText:
-	text "I wanted Kangaskhan,"
+	text "I wanted Beldum,"
 	line "but I was short by"
 	cont "100 coins…"
 	done

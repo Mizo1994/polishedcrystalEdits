@@ -28,10 +28,23 @@ INCLUDE "data/pokemon/phantom_force_users.asm"
 INCLUDE "data/pokemon/dive_users.asm"
 INCLUDE "data/pokemon/horn_leech_users.asm"
 INCLUDE "data/pokemon/mirror_shot_users.asm"
+INCLUDE "data/pokemon/fresh_snack_users.asm"
+INCLUDE "data/pokemon/dragon_darts_users.asm"
+INCLUDE "data/pokemon/pollen_puff_users.asm"
+INCLUDE "data/pokemon/psyshield_bash_users.asm"
+INCLUDE "data/pokemon/esper_wing_users.asm"
+INCLUDE "data/pokemon/leaf_blade_users.asm"
+INCLUDE "data/pokemon/shadow_bone_users.asm"
+INCLUDE "data/pokemon/aqua_cutter_users.asm"
+INCLUDE "data/pokemon/triple_arrows_users.asm"
+INCLUDE "data/pokemon/armor_cannon_users.asm"
+INCLUDE "data/pokemon/bitter_blade_users.asm"
+INCLUDE "data/pokemon/wood_hammer_users.asm"
+INCLUDE "data/pokemon/megahorn_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
-	db 0
+	dw 0
 
 CheckSpeciesInList::
 ; input: hl = species list, c = species, b = form
@@ -52,6 +65,28 @@ CheckCurPartyMonIsFlashUser::
 	ld c, [hl]
 	ld b, d
 	ld hl, FlashUsers
+	jmp CheckSpeciesInList
+
+CheckCurPartyMonIsFreshSnackUser::
+; input: wCurPartyMon = party index
+; output: carry if that Pokemon is in FreshSnackUsers
+	ld hl, FreshSnackUsers
+	; fallthrough
+CheckCurPartyMonInList:
+; input: wCurPartyMon = party index, hl = species list
+; output: carry if that Pokemon is in the list
+	push hl
+	ld a, [wCurPartyMon]
+	ld hl, wPartyMon1IsEgg
+	call GetPartyLocation
+	ld a, [hl]
+	and SPECIESFORM_MASK
+	ld d, a
+	ld bc, MON_SPECIES - MON_FORM
+	add hl, bc
+	ld c, [hl]
+	ld b, d
+	pop hl
 	jmp CheckSpeciesInList
 
 CheckCurPartyMonIsPhantomForceUser::
@@ -154,6 +189,34 @@ CheckUserIsPhantomForceUser::
 	pop hl
 	ret
 
+CheckUserIsShadowBoneUser::
+; Carry if the Pokemon using the current move is a Shadow Bone user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, ShadowBoneUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserIsTripleArrowsUser::
+; Carry if the Pokemon using the current move is a Triple Arrows user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, TripleArrowsUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 AdjustBattleMoveType:
 ; Some moves have a different type and accuracy depending on the Pokemon using
 ; them (see MoveStatVariants). Update the move struct being built.
@@ -178,7 +241,7 @@ AdjustBattleMoveType:
 
 MoveStatVariants:
 ; move, Pokemon that use the variant, type, accuracy (0 = same as the move)
-	db SING_HYPNOSIS
+	db SING_HYPNOSIS_SPORE
 	dw HypnosisUsers
 	db PSYCHIC, 0
 	db BARRIER_IRON_DEFENSE_ACID_ARMOR
@@ -193,7 +256,7 @@ MoveStatVariants:
 	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	dw SweetKissUsers
 	db FAIRY, 0
-	db GROWTH
+	db GROWTH_WORK_UP
 	dw WorkUpUsers
 	db NORMAL, 0
 	db CEASELESS_EDGE_STONE_AXE
@@ -214,30 +277,63 @@ MoveStatVariants:
 	db THUNDER_WAVE_GLARE
 	dw GlareUsers
 	db NORMAL, 0
-	db SING_HYPNOSIS
+	db SING_HYPNOSIS_SPORE
 	dw SporeUsers
 	db GRASS, 100
-	db SEISMIC_TOSS
+	db SEISMIC_TOSS_NIGHT_SHADE
 	dw NightShadeUsers
 	db GHOST, 0
-	db AGILITY
+	db AGILITY_ROCK_POLISH
 	dw RockPolishUsers
 	db ROCK, 0
-	db FUTURE_SIGHT
+	db FUTURE_SIGHT_METEOR_SHOWER
 	dw MeteorShowerUsers
 	db ROCK, 0
-	db DIG
+	db DIG_PHANTOM_FORCE_DIVE
 	dw PhantomForceUsers
 	db GHOST, 0
-	db DIG
+	db DIG_PHANTOM_FORCE_DIVE
 	dw DiveUsers
 	db WATER, 0
-	db LEECH_LIFE
+	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	dw HornLeechUsers
 	db GRASS, 0
-	db OCTAZOOKA
+	db OCTAZOOKA_MIRROR_SHOT
 	dw MirrorShotUsers
 	db STEEL, 0
+	db BONEMERANG_DRAGON_DARTS
+	dw DragonDartsUsers
+	db DRAGON, 100
+	db DRAGON_PULSE_POLLEN_PUFF
+	dw PollenPuffUsers
+	db BUG, 0
+	db STEEL_WING_PSYSHIELD_BASH
+	dw PsyshieldBashUsers
+	db PSYCHIC, 90
+	db FLAME_CHARGE_ESPER_WING
+	dw EsperWingUsers
+	db PSYCHIC, 0
+	db DRILL_PECK_LEAF_BLADE
+	dw LeafBladeUsers
+	db GRASS, 0
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	dw ShadowBoneUsers
+	db GHOST, 100
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	dw AquaCutterUsers
+	db WATER, 100
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	dw TripleArrowsUsers
+	db FIGHTING, 100
+	db HYDRO_PUMP_ARMOR_CANNON
+	dw ArmorCannonUsers
+	db FIRE, 100
+	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	dw BitterBladeUsers
+	db FIRE, 0
+	db POWER_WHIP_WOOD_HAMMER
+	dw MegahornUsers
+	db BUG, 0
 	db 0
 
 GetMoveVariantStats::
@@ -302,6 +398,111 @@ CheckUserIsWorkUpUser::
 	ld hl, WorkUpUsers
 	jmp GetSpeciesAndFormIndexFromHL
 
+INCLUDE "data/moves/critical_hit_moves.asm"
+
+CheckHighCritMove::
+; Carry if the current move has a high critical hit ratio. Crabhammer's slot
+; does, except as Triple Arrows; Flame Charge's slot does only as Esper Wing.
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp FLAME_CHARGE_ESPER_WING
+	jmp z, CheckUserIsEsperWingUser
+	push af
+	ld hl, CriticalHitMoves
+	call IsInByteArray
+	pop bc ; b = move
+	ret nc
+	ld a, b
+	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	scf
+	ret nz
+	call CheckUserIsTripleArrowsUser
+	ccf
+	ret
+
+CheckUserUsesTripleArrows:
+; Carry if the current move is Crabhammer's slot used for a move with the 30%
+; flinch chance: Triple Arrows and plain Crabhammer, but not Shadow Bone or
+; Aqua Cutter.
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	jr nz, .no
+	call GetMoveUserSpeciesForm
+	ld hl, TripleArrowsUsers
+	push bc
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ret c
+	ld hl, ShadowBoneUsers
+	push bc
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	jr c, .no
+	ld hl, AquaCutterUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr c, .no
+	scf
+	ret
+.no
+	and a
+	ret
+
+ArmorCannonDrop::
+; Armor Cannon users lower their own Defense and Sp. Def by 1 stage.
+	call GetMoveUserSpeciesForm
+	ld hl, ArmorCannonUsers
+	call GetSpeciesAndFormIndexFromHL
+	ret nc
+	ld a, STAT_LOWER
+	ld b, DEFENSE
+	farcall FarChangeStat
+	ld a, STAT_LOWER
+	ld b, SP_DEFENSE
+	farjp FarChangeStat
+
+CheckCrabhammerDefenseDrop::
+; Carry if the user of Crabhammer's slot is a Shadow Bone or Triple Arrows
+; user, the only variants that keep the Defense-lowering chance.
+	call GetMoveUserSpeciesForm
+	ld hl, TripleArrowsUsers
+	push bc
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ret c
+	ld hl, ShadowBoneUsers
+	jmp GetSpeciesAndFormIndexFromHL
+
+CheckTripleArrowsFlinch::
+; Carry if Triple Arrows should roll its flinch chance: the user went first
+; and doesn't have Sheer Force.
+	call CheckUserUsesTripleArrows
+	ret nc
+	call GetTrueUserIgnorableAbility
+	cp SHEER_FORCE
+	jr z, .no
+	ld hl, wEnemyGoesFirst
+	ldh a, [hBattleTurn]
+	xor [hl]
+	jr nz, .no
+	scf
+	ret
+.no
+	and a
+	ret
+
+CheckUserIsEsperWingUser::
+; Carry if the user's Flame Charge is Esper Wing (high critical hit ratio).
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	ld hl, EsperWingUsers
+	jmp GetSpeciesAndFormIndexFromHL
+
 CheckUserMoveIsSound::
 ; Carry if the user's current move is a sound move. Sing and Supersonic are
 ; sound moves unless the user uses them as Hypnosis, Confuse Ray or Sweet Kiss.
@@ -311,7 +512,7 @@ CheckUserMoveIsSound::
 	push bc
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	cp SING_HYPNOSIS
+	cp SING_HYPNOSIS_SPORE
 	jr z, .sing
 	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	jr nz, .check_list
@@ -335,7 +536,7 @@ CheckUserMoveIsSound::
 	ld hl, SporeUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr c, .not_sound
-	ld a, SING_HYPNOSIS
+	ld a, SING_HYPNOSIS_SPORE
 .check_list
 	ld hl, SoundMoves
 	call IsInByteArray
@@ -367,7 +568,7 @@ CheckUserMoveIsMirrorShot::
 	push bc
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	cp OCTAZOOKA
+	cp OCTAZOOKA_MIRROR_SHOT
 	jr nz, .no
 	call CheckUserMoveIsSound.GetUserSpecies
 	ld hl, MirrorShotUsers
@@ -389,7 +590,7 @@ CheckUserMoveIsPowder::
 	push bc
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
-	cp SING_HYPNOSIS
+	cp SING_HYPNOSIS_SPORE
 	jr nz, .check_list
 	call CheckUserMoveIsSound.GetUserSpecies
 	ld hl, SporeUsers
@@ -410,7 +611,7 @@ GetPlayerMoveDisplayCategory::
 ; shown as a special move for Night Shade users (damage is unaffected, since
 ; both are level-based). Expects the player's turn. Preserves bc and hl.
 	ld a, [wPlayerMoveStruct + MOVE_ANIM]
-	cp SEISMIC_TOSS
+	cp SEISMIC_TOSS_NIGHT_SHADE
 	ld a, [wPlayerMoveStruct + MOVE_CATEGORY]
 	ret nz
 	push bc
@@ -433,7 +634,7 @@ GetTempMonMoveCategory::
 	push de
 	ld b, a
 	ld a, [wCurMove]
-	cp SEISMIC_TOSS
+	cp SEISMIC_TOSS_NIGHT_SHADE
 	jr nz, .keep
 	call GetTempMonMoveVariant
 	jr nc, .keep
@@ -540,6 +741,21 @@ GetTempMonMoveAccuracy::
 	pop hl
 	ret
 
+AdjustCurPartyMonMoveName::
+; AdjustMoveNameForSpecies for the Pokemon at wCurPartyMon.
+; input: [wNamedObjectIndex] = move, de = buffer holding the move name
+	push de
+	ld a, [wCurPartyMon]
+	ld hl, wPartyMon1IsEgg
+	call GetPartyLocation
+	ld a, [hl]
+	and SPECIESFORM_MASK
+	ld b, a
+	ld de, MON_SPECIES - MON_FORM
+	add hl, de
+	ld c, [hl]
+	pop de
+	; fallthrough
 AdjustMoveNameForSpecies::
 ; Some moves are shown under a different name depending on the Pokemon using
 ; them (see MoveNameVariants). This only changes the displayed name; the move
@@ -608,7 +824,7 @@ MoveNameVariants:
 ; move, Pokemon that use the variant, displayed name. First match wins.
 	db METRO_TRANSFORM
 	dw TransformUsers, .Transform
-	db SING_HYPNOSIS
+	db SING_HYPNOSIS_SPORE
 	dw HypnosisUsers, .Hypnosis
 	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	dw ConfuseRayUsers, .ConfuseRay
@@ -620,15 +836,15 @@ MoveNameVariants:
 	dw AcidArmorUsers, .AcidArmor
 	db TACKLE_SCRATCH
 	dw ScratchUsers, .Scratch
-	db FURY_STRIKES
+	db FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	dw CometPunchUsers, .CometPunch
-	db FURY_STRIKES
+	db FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	dw FuryAttackUsers, .FuryAttack
-	db DEFENSE_CURL
+	db DEFENSE_CURL_WITHDRAW_HARDEN
 	dw WithdrawUsers, .Withdraw
-	db DEFENSE_CURL
+	db DEFENSE_CURL_WITHDRAW_HARDEN
 	dw HardenUsers, .Harden
-	db GROWTH
+	db GROWTH_WORK_UP
 	dw WorkUpUsers, .WorkUp
 	db CEASELESS_EDGE_STONE_AXE
 	dw StoneAxeUsers, .StoneAxe
@@ -642,29 +858,57 @@ MoveNameVariants:
 	dw LeafStormUsers, .LeafStorm
 	db THUNDER_WAVE_GLARE
 	dw GlareUsers, .Glare
-	db SING_HYPNOSIS
+	db SING_HYPNOSIS_SPORE
 	dw SporeUsers, .Spore
 	db SMOKESCREEN_FLASH
 	dw FlashUsers, .Flash
-	db SEISMIC_TOSS
+	db SEISMIC_TOSS_NIGHT_SHADE
 	dw NightShadeUsers, .NightShade
-	db AGILITY
+	db AGILITY_ROCK_POLISH
 	dw RockPolishUsers, .RockPolish
-	db FUTURE_SIGHT
+	db FUTURE_SIGHT_METEOR_SHOWER
 	dw MeteorShowerUsers, .MeteorShower
-	db DIG
+	db DIG_PHANTOM_FORCE_DIVE
 	dw PhantomForceUsers, .PhantomForce
-	db DIG
+	db DIG_PHANTOM_FORCE_DIVE
 	dw DiveUsers, .Dive
-	db LEECH_LIFE
+	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	dw HornLeechUsers, .HornLeech
-	db OCTAZOOKA
+	db OCTAZOOKA_MIRROR_SHOT
 	dw MirrorShotUsers, .MirrorShot
-	db FIRE_PUNCH
+	db FRESH_SNACK_RECOVER
+	dw MilkDrinkUsers, .MilkDrink
+	db FRESH_SNACK_RECOVER
+	dw FreshSnackUsers, .Softboiled
+	db BONEMERANG_DRAGON_DARTS
+	dw DragonDartsUsers, .DragonDarts
+	db DRAGON_PULSE_POLLEN_PUFF
+	dw PollenPuffUsers, .PollenPuff
+	db STEEL_WING_PSYSHIELD_BASH
+	dw PsyshieldBashUsers, .PsyshieldBash
+	db FLAME_CHARGE_ESPER_WING
+	dw EsperWingUsers, .EsperWing
+	db DRILL_PECK_LEAF_BLADE
+	dw LeafBladeUsers, .LeafBlade
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	dw ShadowBoneUsers, .ShadowBone
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	dw AquaCutterUsers, .AquaCutter
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	dw TripleArrowsUsers, .TripleArrows
+	db HYDRO_PUMP_ARMOR_CANNON
+	dw ArmorCannonUsers, .ArmorCannon
+	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	dw BitterBladeUsers, .BitterBlade
+	db POWER_WHIP_WOOD_HAMMER
+	dw WoodHammerUsers, .WoodHammer
+	db POWER_WHIP_WOOD_HAMMER
+	dw MegahornUsers, .Megahorn
+	db FIRE_PUNCH_FIRE_FANG
 	dw ElemFangUsers, .FireFang
-	db ICE_PUNCH
+	db ICE_PUNCH_ICE_FANG
 	dw ElemFangUsers, .IceFang
-	db THUNDERPUNCH
+	db THUNDERPUNCH_THUNDER_FANG
 	dw ElemFangUsers, .ThunderFang
 	db 0
 
@@ -695,6 +939,20 @@ MoveNameVariants:
 .Dive:        db "Dive@"
 .HornLeech:   db "Horn Leech@"
 .MirrorShot:  db "Mirror Shot@"
+.MilkDrink:   db "Milk Drink@"
+.Softboiled:  db "Softboiled@"
+.DragonDarts: db "Dragon Darts@"
+.PollenPuff:  db "Pollen Puff@"
+.PsyshieldBash: db "Psyshld Bash@"
+.EsperWing:   db "Esper Wing@"
+.WoodHammer:  db "Wood Hammer@"
+.Megahorn:    db "Megahorn@"
+.LeafBlade:   db "Leaf Blade@"
+.ShadowBone:  db "Shadow Bone@"
+.AquaCutter:  db "Aqua Cutter@"
+.TripleArrows: db "TripleArrows@"
+.ArmorCannon: db "Armor Cannon@"
+.BitterBlade: db "Bitter Blade@"
 .FireFang:    db "Fire Fang@"
 .IceFang:     db "Ice Fang@"
 .ThunderFang: db "Thunder Fang@"
@@ -779,3 +1037,142 @@ GetBarrierFormIndex::
 	xor a
 	ret
 
+
+GetDrillPeckFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Drill Peck, 1 Leaf Blade.
+	ld hl, LeafBladeUsers
+	jr GetListMovesFormIndex
+
+GetLeechLifeFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Leech Life, 1 Horn Leech,
+; 2 Bitter Blade.
+	ld a, [wListMovesSpecies]
+	ld c, a
+	ld a, [wListMovesForm]
+	ld b, a
+	push bc
+	ld hl, HornLeechUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ld a, 1
+	ret c
+	ld hl, BitterBladeUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 2
+	ret c
+	xor a
+	ret
+
+GetHydroPumpFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Hydro Pump, 1 Armor Cannon.
+	ld hl, ArmorCannonUsers
+	jr GetListMovesFormIndex
+
+GetFlameChargeFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Flame Charge, 1 Esper Wing.
+	ld hl, EsperWingUsers
+	jr GetListMovesFormIndex
+
+GetCrabhammerFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Crabhammer, 1 Triple Arrows,
+; 2 Shadow Bone, 3 Aqua Cutter.
+	ld a, [wListMovesSpecies]
+	ld c, a
+	ld a, [wListMovesForm]
+	ld b, a
+	push bc
+	ld hl, TripleArrowsUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ld a, 1
+	ret c
+	push bc
+	ld hl, ShadowBoneUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ld a, 2
+	ret c
+	ld hl, AquaCutterUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 3
+	ret c
+	xor a
+	ret
+
+GetPowerWhipFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Power Whip, 1 Wood Hammer,
+; 2 Megahorn.
+	ld a, [wListMovesSpecies]
+	ld c, a
+	ld a, [wListMovesForm]
+	ld b, a
+	push bc
+	ld hl, WoodHammerUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ld a, 1
+	ret c
+	ld hl, MegahornUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 2
+	ret c
+	xor a
+	ret
+
+GetRecoverFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Recover, 1 Softboiled/Milk Drink.
+	ld hl, FreshSnackUsers
+GetListMovesFormIndex:
+; Returns a = 1 if the wListMovesSpecies/Form Pokemon is in list hl, else 0.
+	ld a, [wListMovesSpecies]
+	ld c, a
+	ld a, [wListMovesForm]
+	ld b, a
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 1
+	ret c
+	xor a
+	ret
+
+
+_BattleCommand_taunt:
+; The target can only use damaging moves for 3 turns (4 if it already moved
+; this turn, since the end of this turn ticks one off).
+	ld a, [wAttackMissed]
+	and a
+	jr nz, .failed
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wEnemyTauntCount
+	jr z, .got_count
+	ld hl, wPlayerTauntCount
+.got_count
+	ld a, [hl]
+	and a
+	jr nz, .failed
+	push hl
+	call GetOpponentIgnorableAbility
+	pop hl
+	cp OBLIVIOUS
+	jr z, .oblivious
+	; a = 1 if the target already moved this turn
+	ld a, [wEnemyGoesFirst]
+	ld b, a
+	ldh a, [hBattleTurn]
+	xor b
+	add 3
+	ld [hl], a
+	farcall AnimateCurrentMove
+	ld hl, TauntEffectText
+	call StdBattleTextbox
+	farjp CheckOpponentMentalHerb
+
+.oblivious
+	farcall BeginAndShowOpponentAbility
+	ld hl, DoesntAffectText
+	call StdBattleTextbox
+	farjp EndAbility
+
+.failed
+	farcall AnimateFailedMove
+	farjp PrintButItFailed

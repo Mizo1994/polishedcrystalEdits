@@ -509,7 +509,7 @@ wOptionsMenuDescriptionState:: db
 wOptionsMenuLastSelection:: db
 wOptionsMenuIsInitial:: db
 
-	ds 8 ; unused
+	ds 2 ; unused
 
 wResurrectFossilScriptBank:: db
 wResurrectFossilScript:: dw
@@ -673,6 +673,11 @@ NEXTU
 ; kurt
 wKurtApricornCount:: db
 wKurtApricornItems:: ds 10
+
+NEXTU
+; bug contest prize choice
+wBugContestPrizeCount:: db
+wBugContestPrizeItems:: ds 11
 
 NEXTU
 ; tree mons
@@ -1420,7 +1425,10 @@ wTimerEventStartDay:: db
 
 wFruitTreeFlags:: flag_array NUM_FRUIT_TREES
 
-	ds 19 ; unused
+wOlivineCafeTourist:: db ; bits 0-6: tourist index, bit 7: battled this slot
+wOlivineCafeTouristSlot:: db ; (day * 2 + half-day) of the current visitor
+
+	ds 17 ; unused
 
 wHiddenGrottoContents::
 ; dbw content type, content id
@@ -1547,8 +1555,6 @@ wEndPokedexSeen::
 wEndPokedexFlags::
 
 wUnlockedUnowns:: db
-
-	ds 2 ; unused
 
 wDayCareMan::
 ; bit 7: active

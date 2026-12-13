@@ -64,6 +64,9 @@ ConfuseRayUsers:
 	dp KIRLIA
 	dp GARDEVOIR
 	dp GALLADE
+	dp CHARCADET
+	dp ARMAROUGE
+	dp CERULEDGE
 	dw 0
 
 SweetKissUsers:
@@ -101,4 +104,6 @@ SweetKissUsers:
 	dp VICTREEBEL
 	dp WEEPINBELL
 	dp WIGGLYTUFF
+	dp COTTONEE
+	dp WHIMSICOTT
 	dw 0

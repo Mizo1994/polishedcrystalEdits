@@ -2212,10 +2212,10 @@ RuffletFrontpic: INCBIN "gfx/pokemon/rufflet/front.animated.2bpp.lzp"
 RuffletBackpic:  INCBIN "gfx/pokemon/rufflet/back.2bpp.lzp"
 RuffletFrames:   INCLUDE "gfx/pokemon/rufflet/frames.asm"
 
-SECTION "Braviary Pics", ROMX
-BraviaryFrontpic: INCBIN "gfx/pokemon/braviary/front.animated.2bpp.lzp"
-BraviaryBackpic:  INCBIN "gfx/pokemon/braviary/back.2bpp.lzp"
-BraviaryFrames:   INCLUDE "gfx/pokemon/braviary/frames.asm"
+SECTION "BraviaryPlain Pics", ROMX
+BraviaryPlainFrontpic: INCBIN "gfx/pokemon/braviary_plain/front.animated.2bpp.lzp"
+BraviaryPlainBackpic:  INCBIN "gfx/pokemon/braviary_plain/back.2bpp.lzp"
+BraviaryPlainFrames:   INCLUDE "gfx/pokemon/braviary_plain/frames.asm"
 
 SECTION "Bergmite Pics", ROMX
 BergmiteFrontpic: INCBIN "gfx/pokemon/bergmite/front.animated.2bpp.lzp"
@@ -2347,6 +2347,171 @@ DragapultFrontpic: INCBIN "gfx/pokemon/dragapult/front.animated.2bpp.lzp"
 DragapultBackpic:  INCBIN "gfx/pokemon/dragapult/back.2bpp.lzp"
 DragapultFrames:   INCLUDE "gfx/pokemon/dragapult/frames.asm"
 
+SECTION "Deino Pics", ROMX
+DeinoFrontpic: INCBIN "gfx/pokemon/deino/front.animated.2bpp.lzp"
+DeinoBackpic:  INCBIN "gfx/pokemon/deino/back.2bpp.lzp"
+DeinoFrames:   INCLUDE "gfx/pokemon/deino/frames.asm"
+
+SECTION "Zweilous Pics", ROMX
+ZweilousFrontpic: INCBIN "gfx/pokemon/zweilous/front.animated.2bpp.lzp"
+ZweilousBackpic:  INCBIN "gfx/pokemon/zweilous/back.2bpp.lzp"
+ZweilousFrames:   INCLUDE "gfx/pokemon/zweilous/frames.asm"
+
+SECTION "Hydreigon Pics", ROMX
+HydreigonFrontpic: INCBIN "gfx/pokemon/hydreigon/front.animated.2bpp.lzp"
+HydreigonBackpic:  INCBIN "gfx/pokemon/hydreigon/back.2bpp.lzp"
+HydreigonFrames:   INCLUDE "gfx/pokemon/hydreigon/frames.asm"
+
+SECTION "Axew Pics", ROMX
+AxewFrontpic: INCBIN "gfx/pokemon/axew/front.animated.2bpp.lzp"
+AxewBackpic:  INCBIN "gfx/pokemon/axew/back.2bpp.lzp"
+AxewFrames:   INCLUDE "gfx/pokemon/axew/frames.asm"
+
+SECTION "Fraxure Pics", ROMX
+FraxureFrontpic: INCBIN "gfx/pokemon/fraxure/front.animated.2bpp.lzp"
+FraxureBackpic:  INCBIN "gfx/pokemon/fraxure/back.2bpp.lzp"
+FraxureFrames:   INCLUDE "gfx/pokemon/fraxure/frames.asm"
+
+SECTION "Haxorus Pics", ROMX
+HaxorusFrontpic: INCBIN "gfx/pokemon/haxorus/front.animated.2bpp.lzp"
+HaxorusBackpic:  INCBIN "gfx/pokemon/haxorus/back.2bpp.lzp"
+HaxorusFrames:   INCLUDE "gfx/pokemon/haxorus/frames.asm"
+
+SECTION "Gothita Pics", ROMX
+GothitaFrontpic: INCBIN "gfx/pokemon/gothita/front.animated.2bpp.lzp"
+GothitaBackpic:  INCBIN "gfx/pokemon/gothita/back.2bpp.lzp"
+GothitaFrames:   INCLUDE "gfx/pokemon/gothita/frames.asm"
+
+SECTION "Gothorita Pics", ROMX
+GothoritaFrontpic: INCBIN "gfx/pokemon/gothorita/front.animated.2bpp.lzp"
+GothoritaBackpic:  INCBIN "gfx/pokemon/gothorita/back.2bpp.lzp"
+GothoritaFrames:   INCLUDE "gfx/pokemon/gothorita/frames.asm"
+
+SECTION "Gothitelle Pics", ROMX
+GothitelleFrontpic: INCBIN "gfx/pokemon/gothitelle/front.animated.2bpp.lzp"
+GothitelleBackpic:  INCBIN "gfx/pokemon/gothitelle/back.2bpp.lzp"
+GothitelleFrames:   INCLUDE "gfx/pokemon/gothitelle/frames.asm"
+
+SECTION "Venipede Pics", ROMX
+VenipedeFrontpic: INCBIN "gfx/pokemon/venipede/front.animated.2bpp.lzp"
+VenipedeBackpic:  INCBIN "gfx/pokemon/venipede/back.2bpp.lzp"
+VenipedeFrames:   INCLUDE "gfx/pokemon/venipede/frames.asm"
+
+SECTION "Whirlipede Pics", ROMX
+WhirlipedeFrontpic: INCBIN "gfx/pokemon/whirlipede/front.animated.2bpp.lzp"
+WhirlipedeBackpic:  INCBIN "gfx/pokemon/whirlipede/back.2bpp.lzp"
+WhirlipedeFrames:   INCLUDE "gfx/pokemon/whirlipede/frames.asm"
+
+SECTION "Scolipede Pics", ROMX
+ScolipedeFrontpic: INCBIN "gfx/pokemon/scolipede/front.animated.2bpp.lzp"
+ScolipedeBackpic:  INCBIN "gfx/pokemon/scolipede/back.2bpp.lzp"
+ScolipedeFrames:   INCLUDE "gfx/pokemon/scolipede/frames.asm"
+
+SECTION "Trapinch Pics", ROMX
+TrapinchFrontpic: INCBIN "gfx/pokemon/trapinch/front.animated.2bpp.lzp"
+TrapinchBackpic:  INCBIN "gfx/pokemon/trapinch/back.2bpp.lzp"
+TrapinchFrames:   INCLUDE "gfx/pokemon/trapinch/frames.asm"
+
+SECTION "Vibrava Pics", ROMX
+VibravaFrontpic: INCBIN "gfx/pokemon/vibrava/front.animated.2bpp.lzp"
+VibravaBackpic:  INCBIN "gfx/pokemon/vibrava/back.2bpp.lzp"
+VibravaFrames:   INCLUDE "gfx/pokemon/vibrava/frames.asm"
+
+SECTION "Flygon Pics", ROMX
+FlygonFrontpic: INCBIN "gfx/pokemon/flygon/front.animated.2bpp.lzp"
+FlygonBackpic:  INCBIN "gfx/pokemon/flygon/back.2bpp.lzp"
+FlygonFrames:   INCLUDE "gfx/pokemon/flygon/frames.asm"
+
+SECTION "Mawile Pics", ROMX
+MawileFrontpic: INCBIN "gfx/pokemon/mawile/front.animated.2bpp.lzp"
+MawileBackpic:  INCBIN "gfx/pokemon/mawile/back.2bpp.lzp"
+MawileFrames:   INCLUDE "gfx/pokemon/mawile/frames.asm"
+
+SECTION "Emolga Pics", ROMX
+EmolgaFrontpic: INCBIN "gfx/pokemon/emolga/front.animated.2bpp.lzp"
+EmolgaBackpic:  INCBIN "gfx/pokemon/emolga/back.2bpp.lzp"
+EmolgaFrames:   INCLUDE "gfx/pokemon/emolga/frames.asm"
+
+SECTION "Charcadet Pics", ROMX
+CharcadetFrontpic: INCBIN "gfx/pokemon/charcadet/front.animated.2bpp.lzp"
+CharcadetBackpic:  INCBIN "gfx/pokemon/charcadet/back.2bpp.lzp"
+CharcadetFrames:   INCLUDE "gfx/pokemon/charcadet/frames.asm"
+
+SECTION "Armarouge Pics", ROMX
+ArmarougeFrontpic: INCBIN "gfx/pokemon/armarouge/front.animated.2bpp.lzp"
+ArmarougeBackpic:  INCBIN "gfx/pokemon/armarouge/back.2bpp.lzp"
+ArmarougeFrames:   INCLUDE "gfx/pokemon/armarouge/frames.asm"
+
+SECTION "Ceruledge Pics", ROMX
+CeruledgeFrontpic: INCBIN "gfx/pokemon/ceruledge/front.animated.2bpp.lzp"
+CeruledgeBackpic:  INCBIN "gfx/pokemon/ceruledge/back.2bpp.lzp"
+CeruledgeFrames:   INCLUDE "gfx/pokemon/ceruledge/frames.asm"
+
+SECTION "Dedenne Pics", ROMX
+DedenneFrontpic: INCBIN "gfx/pokemon/dedenne/front.animated.2bpp.lzp"
+DedenneBackpic:  INCBIN "gfx/pokemon/dedenne/back.2bpp.lzp"
+DedenneFrames:   INCLUDE "gfx/pokemon/dedenne/frames.asm"
+
+SECTION "Torchic Pics", ROMX
+TorchicFrontpic: INCBIN "gfx/pokemon/torchic/front.animated.2bpp.lzp"
+TorchicBackpic:  INCBIN "gfx/pokemon/torchic/back.2bpp.lzp"
+TorchicFrames:   INCLUDE "gfx/pokemon/torchic/frames.asm"
+
+SECTION "Combusken Pics", ROMX
+CombuskenFrontpic: INCBIN "gfx/pokemon/combusken/front.animated.2bpp.lzp"
+CombuskenBackpic:  INCBIN "gfx/pokemon/combusken/back.2bpp.lzp"
+CombuskenFrames:   INCLUDE "gfx/pokemon/combusken/frames.asm"
+
+SECTION "Blaziken Pics", ROMX
+BlazikenFrontpic: INCBIN "gfx/pokemon/blaziken/front.animated.2bpp.lzp"
+BlazikenBackpic:  INCBIN "gfx/pokemon/blaziken/back.2bpp.lzp"
+BlazikenFrames:   INCLUDE "gfx/pokemon/blaziken/frames.asm"
+
+SECTION "Mudbray Pics", ROMX
+MudbrayFrontpic: INCBIN "gfx/pokemon/mudbray/front.animated.2bpp.lzp"
+MudbrayBackpic:  INCBIN "gfx/pokemon/mudbray/back.2bpp.lzp"
+MudbrayFrames:   INCLUDE "gfx/pokemon/mudbray/frames.asm"
+
+SECTION "Mudsdale Pics", ROMX
+MudsdaleFrontpic: INCBIN "gfx/pokemon/mudsdale/front.animated.2bpp.lzp"
+MudsdaleBackpic:  INCBIN "gfx/pokemon/mudsdale/back.2bpp.lzp"
+MudsdaleFrames:   INCLUDE "gfx/pokemon/mudsdale/frames.asm"
+
+SECTION "Aron Pics", ROMX
+AronFrontpic: INCBIN "gfx/pokemon/aron/front.animated.2bpp.lzp"
+AronBackpic:  INCBIN "gfx/pokemon/aron/back.2bpp.lzp"
+AronFrames:   INCLUDE "gfx/pokemon/aron/frames.asm"
+
+SECTION "Lairon Pics", ROMX
+LaironFrontpic: INCBIN "gfx/pokemon/lairon/front.animated.2bpp.lzp"
+LaironBackpic:  INCBIN "gfx/pokemon/lairon/back.2bpp.lzp"
+LaironFrames:   INCLUDE "gfx/pokemon/lairon/frames.asm"
+
+SECTION "Aggron Pics", ROMX
+AggronFrontpic: INCBIN "gfx/pokemon/aggron/front.animated.2bpp.lzp"
+AggronBackpic:  INCBIN "gfx/pokemon/aggron/back.2bpp.lzp"
+AggronFrames:   INCLUDE "gfx/pokemon/aggron/frames.asm"
+
+SECTION "Numel Pics", ROMX
+NumelFrontpic: INCBIN "gfx/pokemon/numel/front.animated.2bpp.lzp"
+NumelBackpic:  INCBIN "gfx/pokemon/numel/back.2bpp.lzp"
+NumelFrames:   INCLUDE "gfx/pokemon/numel/frames.asm"
+
+SECTION "Camerupt Pics", ROMX
+CameruptFrontpic: INCBIN "gfx/pokemon/camerupt/front.animated.2bpp.lzp"
+CameruptBackpic:  INCBIN "gfx/pokemon/camerupt/back.2bpp.lzp"
+CameruptFrames:   INCLUDE "gfx/pokemon/camerupt/frames.asm"
+
+SECTION "Cottonee Pics", ROMX
+CottoneeFrontpic: INCBIN "gfx/pokemon/cottonee/front.animated.2bpp.lzp"
+CottoneeBackpic:  INCBIN "gfx/pokemon/cottonee/back.2bpp.lzp"
+CottoneeFrames:   INCLUDE "gfx/pokemon/cottonee/frames.asm"
+
+SECTION "Whimsicott Pics", ROMX
+WhimsicottFrontpic: INCBIN "gfx/pokemon/whimsicott/front.animated.2bpp.lzp"
+WhimsicottBackpic:  INCBIN "gfx/pokemon/whimsicott/back.2bpp.lzp"
+WhimsicottFrames:   INCLUDE "gfx/pokemon/whimsicott/frames.asm"
+
 SECTION "Goomy Pics", ROMX
 GoomyFrontpic: INCBIN "gfx/pokemon/goomy/front.animated.2bpp.lzp"
 GoomyBackpic:  INCBIN "gfx/pokemon/goomy/back.2bpp.lzp"
@@ -2446,6 +2611,11 @@ SECTION "DecidueyeHisuian Pics", ROMX
 DecidueyeHisuianFrontpic: INCBIN "gfx/pokemon/decidueye_hisuian/front.animated.2bpp.lzp"
 DecidueyeHisuianBackpic:  INCBIN "gfx/pokemon/decidueye_hisuian/back.2bpp.lzp"
 DecidueyeHisuianFrames:   INCLUDE "gfx/pokemon/decidueye_hisuian/frames.asm"
+
+SECTION "BraviaryHisuian Pics", ROMX
+BraviaryHisuianFrontpic: INCBIN "gfx/pokemon/braviary_hisuian/front.animated.2bpp.lzp"
+BraviaryHisuianBackpic:  INCBIN "gfx/pokemon/braviary_hisuian/back.2bpp.lzp"
+BraviaryHisuianFrames:   INCLUDE "gfx/pokemon/braviary_hisuian/frames.asm"
 
 SECTION "Sneasler Pics", ROMX
 SneaslerFrontpic: INCBIN "gfx/pokemon/sneasler/front.animated.2bpp.lzp"

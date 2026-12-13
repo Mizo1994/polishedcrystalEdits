@@ -327,8 +327,8 @@ EggSpeciesMovesPointers::
 	dw NoEggSpeciesMoves                ; Popplio
 	dw NoEggSpeciesMoves                ; Brionne
 	dw NoEggSpeciesMoves                ; Primarina
-	dw NoEggSpeciesMoves                ; Cutiefly
-	dw NoEggSpeciesMoves                ; Ribombee
+	dw CutieflyEggSpeciesMoves          ; Cutiefly
+	dw CutieflyEggSpeciesMoves          ; Ribombee
 	dw NoEggSpeciesMoves                ; Falinks
 	dw MareanieEggSpeciesMoves          ; Mareanie
 	dw MareanieEggSpeciesMoves          ; Toxapex
@@ -392,6 +392,39 @@ EggSpeciesMovesPointers::
 	dw NoEggSpeciesMoves                   ; Dreepy
 	dw NoEggSpeciesMoves                   ; Drakloak
 	dw NoEggSpeciesMoves                   ; Dragapult
+	dw DeinoEggSpeciesMoves               ; Deino
+	dw NoEggSpeciesMoves                  ; Zweilous
+	dw NoEggSpeciesMoves                  ; Hydreigon
+	dw AxewEggSpeciesMoves                ; Axew
+	dw NoEggSpeciesMoves                  ; Fraxure
+	dw NoEggSpeciesMoves                  ; Haxorus
+	dw GothitaEggSpeciesMoves             ; Gothita
+	dw NoEggSpeciesMoves                  ; Gothorita
+	dw NoEggSpeciesMoves                  ; Gothitelle
+	dw VenipedeEggSpeciesMoves            ; Venipede
+	dw NoEggSpeciesMoves                  ; Whirlipede
+	dw NoEggSpeciesMoves                  ; Scolipede
+	dw TrapinchEggSpeciesMoves            ; Trapinch
+	dw NoEggSpeciesMoves                  ; Vibrava
+	dw NoEggSpeciesMoves                  ; Flygon
+	dw MawileEggSpeciesMoves              ; Mawile
+	dw EmolgaEggSpeciesMoves              ; Emolga
+	dw CharcadetEggSpeciesMoves          ; Charcadet
+	dw CharcadetEggSpeciesMoves          ; Armarouge
+	dw CharcadetEggSpeciesMoves          ; Ceruledge
+	dw DedenneEggSpeciesMoves            ; Dedenne
+	dw TorchicEggSpeciesMoves            ; Torchic
+	dw TorchicEggSpeciesMoves            ; Combusken
+	dw TorchicEggSpeciesMoves            ; Blaziken
+	dw MudbrayEggSpeciesMoves            ; Mudbray
+	dw MudbrayEggSpeciesMoves            ; Mudsdale
+	dw AronEggSpeciesMoves              ; Aron
+	dw AronEggSpeciesMoves              ; Lairon
+	dw AronEggSpeciesMoves              ; Aggron
+	dw NumelEggSpeciesMoves             ; Numel
+	dw NumelEggSpeciesMoves             ; Camerupt
+	dw CottoneeEggSpeciesMoves          ; Cottonee
+	dw CottoneeEggSpeciesMoves          ; Whimsicott
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)
@@ -444,6 +477,7 @@ EggSpeciesMovesPointers::
 	dw GoomyEggSpeciesMoves             ; Goodra (Hisuian Form)
 	dw OshawottEggSpeciesMoves             ; Samurott (Hisuian Form)
 	dw RowletEggSpeciesMoves               ; Decidueye (Hisuian Form)
+	dw NoEggSpeciesMoves                   ; Braviary (Hisuian Form)
 
 	dw WooperPaldeanEggSpeciesMoves     ; Wooper (Paldean Form)
 	dw NoEggSpeciesMoves                ; Tauros (Paldean Form)

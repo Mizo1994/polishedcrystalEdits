@@ -142,20 +142,26 @@ BattleAnim2_WorkUp:
 	anim_ret
 
 BattleAnim2_CeaselessEdge:
-	; Night Slash colours; three separate hits 0.75s apart (Cut, short
-	; Crabhammer hit, reversed Night Slash slash), then Spikes scatter.
+	; Night Slash colours; three separate hits 0.75s apart (Leaf Blade-style
+	; slash, short Crabhammer hit, Leaf Blade-style cross slash), then Spikes
+	; scatter. The slashes are white (no leaves, no green).
 	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_CUT
 	anim_bgp $1b
 	anim_obp0 $c0
 	anim_sound 63, 1, SFX_CUT
-	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, -13, 0,   5, 0, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 150, 40, $0
 	anim_wait 45
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
 	anim_sound 63, 1, SFX_MEGA_PUNCH
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, -15, 0,   7, 0, $0
 	anim_wait 45
 	anim_sound 63, 1, SFX_CUT
-	anim_obj ANIM_OBJ_CUT_HORIZONTAL, 152, 52, $20
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 118, 40, $0
+	anim_wait 12
+	anim_sound 63, 1, SFX_CUT
+	anim_obj ANIM_OBJ_CUT_LONG_UP_RIGHT, 120, 68, $0
 	anim_wait 24
 	anim_bgp $e4
 	anim_obp0 $e4
@@ -1061,5 +1067,375 @@ endr
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_WATER
 	anim_obj ANIM_OBJ_DROPLET_R, 64, 92, $3b
 	anim_obj ANIM_OBJ_DROPLET_L, 44, 92, $24
+	anim_wait 16
+	anim_ret
+
+BattleAnim2_Taunt:
+	; ported from Polished Crystal 10bit-moves
+	anim_2gfx ANIM_GFX_MISC, ANIM_GFX_TAUNT
+	anim_obj ANIM_OBJ_TAUNT, 72, 84, $0
+	anim_wait 16
+.loop
+	anim_sound 0, 0, SFX_SQUEAK
+	anim_wait 32
+	anim_loop 3, .loop
+	anim_clearobjs
+	anim_sound 0, 1, SFX_KINESIS_2
+	anim_obj ANIM_OBJ_ANGER, 112, 50, $0
+	anim_wait 16
+	anim_sound 0, 1, SFX_KINESIS_2
+	anim_obj ANIM_OBJ_ANGER, 148, 32, $0
+	anim_wait 32
+	anim_ret
+
+BattleAnim2_DragonDarts:
+	; ported from Pokemon Coral
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_DREEPY
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_DRAGON_DARTS
+	anim_obj ANIM_OBJ_DRAGON_DARTS, 64, 92, $14
+	anim_wait 12
+	anim_obj ANIM_OBJ_DRAGON_DARTS, 56, 84, $14
+	anim_sound 0, 1, SFX_DOUBLE_KICK
+	anim_obj ANIM_OBJ_HIT_BIG, 136, 56, $0
+	anim_wait 12
+	anim_sound 0, 1, SFX_DOUBLE_KICK
+	anim_obj ANIM_OBJ_HIT_BIG, 128, 48, $0
+	anim_wait 16
+	anim_ret
+
+BattleAnim2_PsyshieldBash:
+	; ported from Pokemon Coral (Protect shield, then Zen Headbutt's strike)
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_AURORA
+	anim_1gfx ANIM_GFX_OBJECTS
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW_FULL_SHIFT, $0, $2, $0
+	anim_battlergfx_2row
+	anim_bgp $1b
+	anim_obj ANIM_OBJ_PROTECT, 80, 80, $0
+	anim_obj ANIM_OBJ_PROTECT, 80, 80, $d
+	anim_obj ANIM_OBJ_PROTECT, 80, 80, $1a
+	anim_obj ANIM_OBJ_PROTECT, 80, 80, $27
+	anim_obj ANIM_OBJ_PROTECT, 80, 80, $34
+	anim_sound 0, 0, SFX_PROTECT
+	anim_wait 64
+	anim_clearobjs
+	anim_2gfx ANIM_GFX_HIT_2, ANIM_GFX_STARS
+	anim_wait 1
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $0, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
+	anim_wait 12
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
+	anim_clearobjs
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $14, $2, $0
+	anim_sound 0, 0, SFX_KARATE_CHOP
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 56, $0
+.loop
+	anim_obj ANIM_OBJ_STAR_BURST, 136, 56, $5c
+	anim_wait 2
+	anim_obj ANIM_OBJ_STAR_BURST, 136, 56, $e8
+	anim_wait 2
+	anim_obj ANIM_OBJ_STAR_BURST, 136, 56, $d0
+	anim_wait 2
+	anim_obj ANIM_OBJ_STAR_BURST, 136, 56, $50
+	anim_wait 2
+	anim_loop 2, .loop
+	anim_wait 32
+	anim_ret
+
+BattleAnim2_ShadowBone:
+	; ported from Pokemon Coral
+	anim_3gfx ANIM_GFX_HIT_2, ANIM_GFX_MISC, ANIM_GFX_FIRE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_WILL_O_WISP
+	anim_bgp $1b
+	anim_sound 6, 2, SFX_HYDRO_PUMP
+	anim_obj ANIM_OBJ_SHADOW_BONE, 64, 88, $2
+	anim_wait 32
+	anim_sound 0, 1, SFX_CURSE
+	anim_obj ANIM_OBJ_HIT_YFIX, 120, 48, $0
+.loop
+	anim_obj ANIM_OBJ_BURNED, 116, 52, $10
+	anim_obj ANIM_OBJ_BURNED, 148, 52, $90
+	anim_wait 6
+	anim_loop 6, .loop
+	anim_sound 0, 1, SFX_STOMP
+	anim_obj ANIM_OBJ_HIT_YFIX, 144, 64, $0
+	anim_wait 32
+	anim_ret
+
+BattleAnim2_LeafBlade:
+	; ported from Polished Crystal 10bit-moves
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_GREEN
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GREEN
+	anim_2gfx ANIM_GFX_CUT, ANIM_GFX_PLANT
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 150, 40, $0
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 40, $28
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 40, $d0
+	anim_wait 32
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 118, 40, $0
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 40, $10
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 40, $dc
+	anim_wait 32
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_obj ANIM_OBJ_CUT_LONG_UP_RIGHT, 120, 68, $0
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 40, $5c
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 40, $90
+	anim_wait 32
+	anim_ret
+
+BattleAnim2_WoodHammer:
+	; ported from 10bit-moves: a heavy hit, then logs and leaves fly off
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_GREEN
+	anim_3gfx ANIM_GFX_WOOD_HAMMER, ANIM_GFX_PLANT, ANIM_GFX_HIT
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 48, $0
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $4, $10
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 40, $1c
+	anim_obj ANIM_OBJ_WOOD_HAMMER, 136, 56, $5c
+	anim_wait 1
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 40, $50
+	anim_obj ANIM_OBJ_WOOD_HAMMER, 136, 56, $e8
+	anim_wait 1
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 40, $dc
+	anim_obj ANIM_OBJ_WOOD_HAMMER, 136, 56, $d0
+	anim_wait 1
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 40, $90
+	anim_obj ANIM_OBJ_WOOD_HAMMER, 136, 56, $50
+	anim_wait 4
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_wait 60
+	anim_ret
+
+BattleAnim2_ArmorCannon:
+	; Armarouge glows as it charges its arm cannons, fires Hydro Pump's jet as a
+	; stream of blazing shots, and the armor pieces burst into fiery explosions
+	; all over the target
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_FIRE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_FIRE
+	anim_3gfx ANIM_GFX_FIRE, ANIM_GFX_WATER_BALL, ANIM_GFX_EXPLOSION
+	anim_battlergfx_2row
+	anim_bgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING, $0, BG_EFFECT_USER, $20
+	anim_sound 0, 0, SFX_EMBER
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 36, 108, $6
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 60, 108, $8
+	anim_wait 8
+	anim_sound 0, 0, SFX_EMBER
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 28, 108, $8
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 52, 108, $6
+	anim_wait 16
+	anim_incbgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $2, $0
+.loop
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_HYDRO_PUMP_SHOT, 64, 88, $6
+	anim_wait 1
+	anim_obj ANIM_OBJ_HYDRO_PUMP_SHOT, 64, 88, $6
+	anim_wait 1
+	anim_loop 14, .loop
+	anim_wait 6
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $24
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1, -14, 4,   4, 0, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1,  14, 4,   9, 0, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1, -14, 4,   9, 0, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1,  14, 4,   4, 0, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1, -16, 4,   6, 4, $0
+	anim_wait 24
+	anim_ret
+
+BattleAnim2_BitterBlade:
+	; Ceruledge's blades of spectral blue flame: three Leaf Blade-style cuts,
+	; each leaving ghostly flames on the target (purple cut lines, no water)
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_WILL_O_WISP
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_WILL_O_WISP
+	anim_2gfx ANIM_GFX_CUT, ANIM_GFX_FIRE
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 150, 40, $0
+	anim_obj ANIM_OBJ_BURNED, 136, 56, $10
+	anim_wait 24
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 118, 40, $0
+	anim_obj ANIM_OBJ_BURNED, 136, 56, $90
+	anim_wait 24
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_obj ANIM_OBJ_CUT_LONG_UP_RIGHT, 120, 68, $0
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_SACRED_FIRE, 136, 68, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_SACRED_FIRE, 128, 68, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_SACRED_FIRE, 144, 68, $0
+	anim_wait 48
+	anim_ret
+
+BattleAnim2_TripleArrows:
+	; a gust of wind streaks across the screen as three arrows are loosed in
+	; a volley; each one strikes with a jolt and a spray of debris, then a
+	; heavy kick lands with a flash and a big shake
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_BROWN
+	anim_4gfx ANIM_GFX_HORN, ANIM_GFX_HIT, ANIM_GFX_WIND_BG, ANIM_GFX_ROCKS
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_AGILITY, 8, 24, $10
+	anim_obj ANIM_OBJ_AGILITY, 8, 56, $c
+	anim_obj ANIM_OBJ_AGILITY, 8, 88, $8
+	anim_wait 4
+	anim_obj ANIM_OBJ_AGILITY, 8, 40, $6
+	anim_obj ANIM_OBJ_AGILITY, 8, 72, $4
+	anim_obj ANIM_OBJ_AGILITY, 8, 104, $e
+	anim_wait 6
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_TRIPLE_ARROW, 64, 84, $28
+	anim_wait 6
+	anim_obj ANIM_OBJ_TRIPLE_ARROW, 56, 92, $28
+	anim_obj ANIM_OBJ_AGILITY, 8, 32, $a
+	anim_obj ANIM_OBJ_AGILITY, 8, 80, $2
+	anim_wait 6
+	anim_obj ANIM_OBJ_TRIPLE_ARROW, 52, 76, $28
+	anim_wait 9
+	; the arrows land: the wind drops so the impacts have room
+	; (only 10 animation objects can be on screen at once)
+	anim_clearobjs
+	; first arrow hits
+	anim_sound 0, 1, SFX_POISON_STING
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $06, $2, $0
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 52, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 52, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 52, $d0
+	anim_wait 6
+	; second arrow hits
+	anim_sound 0, 1, SFX_POISON_STING
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $06, $2, $0
+	anim_obj ANIM_OBJ_HIT_YFIX, 128, 60, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 60, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 60, $e8
+	anim_wait 6
+	; third arrow hits
+	anim_sound 0, 1, SFX_POISON_STING
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $06, $2, $0
+	anim_obj ANIM_OBJ_HIT_YFIX, 132, 44, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 132, 44, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 132, 44, $9c
+	anim_wait 8
+	; finishing kick
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $14, $3, $0
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 52, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 52, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 52, $d0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 52, $e8
+	anim_wait 32
+	anim_ret
+
+BattleAnim2_AquaCutter:
+	; Leaf Blade's three slashes in water blue, with bubble splashes in place
+	; of the leaves and a spray of droplets on the last cut
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_WATER
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
+	anim_3gfx ANIM_GFX_CUT, ANIM_GFX_BUBBLE, ANIM_GFX_MISC_2
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 150, 40, $0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 40, $28
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 40, $d0
+	anim_wait 32
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 118, 40, $0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 40, $10
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 40, $dc
+	anim_wait 32
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_obj ANIM_OBJ_CUT_LONG_UP_RIGHT, 120, 68, $0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 40, $5c
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 40, $90
+	anim_wait 6
+	anim_sound 0, 1, SFX_WATER_GUN
+	anim_obj ANIM_OBJ_DROPLET_R, 144, 56, $3b
+	anim_obj ANIM_OBJ_DROPLET_L, 128, 56, $24
+	anim_wait 26
+	anim_ret
+
+BattleAnim2_PollenPuff:
+	; no reference repo has Pollen Puff: a yellow pollen ball (Energy Ball's
+	; projectile) that bursts into powder on the target
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_YELLOW
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_YELLOW
+	anim_4gfx ANIM_GFX_GLOW, ANIM_GFX_HIT, ANIM_GFX_BUBBLE, ANIM_GFX_POWDER
+	anim_sound 0, 1, SFX_SWEET_SCENT
+	anim_obj ANIM_OBJ_SIGNAL_BEAM_R, 64, 92, $2
+	anim_wait 32
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 56, $0
+	anim_wait 4
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $6, $1, $0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 140, 64, $5c
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 140, 64, $e8
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 140, 64, $d0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 140, 64, $50
+.loop
+	anim_sound 0, 1, SFX_POWDER
+	anim_obj ANIM_OBJ_POWDER, 104, 16, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_POWDER
+	anim_obj ANIM_OBJ_POWDER, 136, 16, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_POWDER
+	anim_obj ANIM_OBJ_POWDER, 120, 16, $0
+	anim_wait 4
+	anim_loop 2, .loop
+	anim_wait 48
+	anim_ret
+
+BattleAnim2_EsperWing:
+	; no reference repo has Esper Wing: a psychic wave from the user, then
+	; Wing Attack's strikes
+	anim_2gfx ANIM_GFX_PSYCHIC, ANIM_GFX_HIT
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_bgeffect ANIM_BG_CYCLE_BGPALS_INVERTED, $0, $4, $0
+.loop
+	anim_sound 6, 2, SFX_PSYBEAM
+	anim_obj ANIM_OBJ_WAVE, 64, 88, $4
+	anim_wait 4
+	anim_loop 5, .loop
+	anim_wait 24
+	anim_sound 0, 1, SFX_WING_ATTACK
+	anim_obj ANIM_OBJ_HIT_YFIX, 148, 56, $0
+	anim_obj ANIM_OBJ_HIT_YFIX, 116, 56, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_WING_ATTACK
+	anim_obj ANIM_OBJ_HIT_YFIX, 144, 56, $0
+	anim_obj ANIM_OBJ_HIT_YFIX, 120, 56, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_WING_ATTACK
+	anim_obj ANIM_OBJ_HIT_YFIX, 140, 56, $0
+	anim_obj ANIM_OBJ_HIT_YFIX, 124, 56, $0
 	anim_wait 16
 	anim_ret

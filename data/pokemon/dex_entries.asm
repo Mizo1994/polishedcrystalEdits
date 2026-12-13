@@ -3625,8 +3625,8 @@ RuffletPokedexEntry::
 	next "can pierce even"
 	next "Sliggoo's shell.@"
 
-SECTION "BraviaryPokedexEntry", ROMX
-BraviaryPokedexEntry::
+SECTION "BraviaryHisuianPokedexEntry", ROMX
+BraviaryHisuianPokedexEntry::
 	db "BattleCry@"
 	text "Its cry is the"
 	next "meaining of"
@@ -4405,3 +4405,343 @@ UrsalunaBloodmoonPokedexEntry::
 	page "itself with mud"
 	next "that is as hard as"
 	next "iron.@"
+
+SECTION "DeinoPokedexEntry", ROMX
+DeinoPokedexEntry::
+	db "Irate@"
+	text "It tends to bite"
+	next "everything, and it"
+	next "isn't picky about"
+	page "food. Approaching"
+	next "it carelessly is"
+	next "dangerous.@"
+
+SECTION "ZweilousPokedexEntry", ROMX
+ZweilousPokedexEntry::
+	db "Hostile@"
+	text "Its two heads do"
+	next "not get along and"
+	next "fight over food,"
+	page "so it always ends"
+	next "up eating too"
+	next "much.@"
+
+SECTION "HydreigonPokedexEntry", ROMX
+HydreigonPokedexEntry::
+	db "Brutal@"
+	text "The heads on its"
+	next "arms have no"
+	next "brains. It uses"
+	page "all three heads to"
+	next "devour and destroy"
+	next "everything.@"
+
+SECTION "AxewPokedexEntry", ROMX
+AxewPokedexEntry::
+	db "Tusk@"
+	text "Its tusks break"
+	next "easily, but each"
+	next "time they grow"
+	page "back, they become"
+	next "harder and"
+	next "stronger.@"
+
+SECTION "FraxurePokedexEntry", ROMX
+FraxurePokedexEntry::
+	db "Axe Jaw@"
+	text "Its tusks can"
+	next "shatter rocks."
+	next "Territory battles"
+	page "between Fraxure"
+	next "can be intensely"
+	next "violent.@"
+
+SECTION "HaxorusPokedexEntry", ROMX
+HaxorusPokedexEntry::
+	db "Axe Jaw@"
+	text "Its tusks stay"
+	next "sharp even after"
+	next "cutting steel"
+	page "beams. Its body is"
+	next "cased in hard"
+	next "armor.@"
+
+SECTION "GothitaPokedexEntry", ROMX
+GothitaPokedexEntry::
+	db "Fixation@"
+	text "Its ribbon-like"
+	next "feelers focus its"
+	next "psychic powers. It"
+	page "is always staring"
+	next "intently at"
+	next "something.@"
+
+SECTION "GothoritaPokedexEntry", ROMX
+GothoritaPokedexEntry::
+	db "Manipulate@"
+	text "Starlight gives it"
+	next "power. At night it"
+	next "marks the"
+	page "positions of the"
+	next "stars with"
+	next "floating stones.@"
+
+SECTION "GothitellePokedexEntry", ROMX
+GothitellePokedexEntry::
+	db "Astral@"
+	text "Starry skies light"
+	next "years away can be"
+	next "seen in the space"
+	page "warped by its"
+	next "great psychic"
+	next "power.@"
+
+SECTION "VenipedePokedexEntry", ROMX
+VenipedePokedexEntry::
+	db "Centipede@"
+	text "Its bite injects a"
+	next "potent poison,"
+	next "enough to stun"
+	page "large birds that"
+	next "try to prey on"
+	next "it.@"
+
+SECTION "WhirlipedePokedexEntry", ROMX
+WhirlipedePokedexEntry::
+	db "Curlipede@"
+	text "Protected by its"
+	next "hard shell, it"
+	next "spins like a wheel"
+	page "and crashes into"
+	next "its enemies with"
+	next "fury.@"
+
+SECTION "ScolipedePokedexEntry", ROMX
+ScolipedePokedexEntry::
+	db "Megapede@"
+	text "With quick moves,"
+	next "it chases down its"
+	next "foes and attacks"
+	page "with its large"
+	next "horns until it"
+	next "prevails.@"
+
+SECTION "TrapinchPokedexEntry", ROMX
+TrapinchPokedexEntry::
+	db "Ant Pit@"
+	text "It waits patiently"
+	next "at the bottom of"
+	next "its sand pit for"
+	page "prey to fall in."
+	next "Its jaws can crush"
+	next "even boulders.@"
+
+SECTION "VibravaPokedexEntry", ROMX
+VibravaPokedexEntry::
+	db "Vibration@"
+	text "It rubs its wings"
+	next "together to make"
+	next "ultrasonic waves"
+	page "that bring on"
+	next "headaches in its"
+	next "prey.@"
+
+SECTION "FlygonPokedexEntry", ROMX
+FlygonPokedexEntry::
+	db "Mystic@"
+	text "Its flapping wings"
+	next "kick up desert"
+	next "sand that hides"
+	page "it. It is called"
+	next "the spirit of the"
+	next "desert.@"
+
+SECTION "BraviaryPlainPokedexEntry", ROMX
+BraviaryPlainPokedexEntry::
+	db "Valiant@"
+	text "It fights for its"
+	next "friends without"
+	next "regard for its own"
+	page "safety. The more"
+	next "scars it has, the"
+	next "more it's revered.@"
+
+SECTION "MawilePokedexEntry", ROMX
+MawilePokedexEntry::
+	db "Deceiver@"
+	text "Its huge jaws are"
+	next "steel horns that"
+	next "changed shape. It"
+	page "lures prey with"
+	next "its cute face,"
+	next "then chomps!@"
+
+SECTION "EmolgaPokedexEntry", ROMX
+EmolgaPokedexEntry::
+	db "Sky Squirrel@"
+	text "It lives in tree-"
+	next "tops and glides on"
+	next "its cape-like"
+	page "skin, giving off"
+	next "sparks as it"
+	next "flies.@"
+
+SECTION "CharcadetPokedexEntry", ROMX
+CharcadetPokedexEntry::
+	db "Fire Child@"
+	text "Its body burns"
+	next "hotter the longer"
+	next "a battle lasts."
+	page "It loves to eat"
+	next "oily, fat-rich"
+	next "Berries.@"
+
+SECTION "ArmarougePokedexEntry", ROMX
+ArmarougePokedexEntry::
+	db "Fire Warrior@"
+	text "It dons armor of"
+	next "old warriors' bones"
+	next "steeped in psychic"
+	page "power, and blasts"
+	next "foes with fiery"
+	next "cannonballs.@"
+
+SECTION "CeruledgePokedexEntry", ROMX
+CeruledgePokedexEntry::
+	db "Fire Blades@"
+	text "Bound to armor"
+	next "soaked in grudges,"
+	next "it cuts down foes"
+	page "with twin blades"
+	next "of blue flame and"
+	next "shows no mercy.@"
+
+SECTION "DedennePokedexEntry", ROMX
+DedennePokedexEntry::
+	db "Antenna@"
+	text "Its whiskers act"
+	next "as antennas that"
+	next "trade signals with"
+	page "friends far away."
+	next "It naps when its"
+	next "charge runs low.@"
+
+SECTION "TorchicPokedexEntry", ROMX
+TorchicPokedexEntry::
+	db "Chick@"
+	text "A flame burns in"
+	next "its belly, so it"
+	next "feels warm to hug."
+	page "It spits out tiny"
+	next "fireballs that"
+	next "can reach 1800F.@"
+
+SECTION "CombuskenPokedexEntry", ROMX
+CombuskenPokedexEntry::
+	db "Young Fowl@"
+	text "It sharpens its"
+	next "legs in the hills"
+	next "and can deliver"
+	page "ten swift kicks"
+	next "per second while"
+	next "crying loudly.@"
+
+SECTION "BlazikenPokedexEntry", ROMX
+BlazikenPokedexEntry::
+	db "Blaze@"
+	text "Flames burst from"
+	next "its wrists when it"
+	next "fights. Its leaps"
+	page "can carry it over"
+	next "a tall building"
+	next "in one bound.@"
+
+SECTION "MudbrayPokedexEntry", ROMX
+MudbrayPokedexEntry::
+	db "Donkey@"
+	text "It loves playing"
+	next "in mud. Mud on its"
+	next "hooves gives it a"
+	page "firm grip, and it"
+	next "can haul 50 times"
+	next "its own weight.@"
+
+SECTION "MudsdalePokedexEntry", ROMX
+MudsdalePokedexEntry::
+	db "Draft Horse@"
+	text "Its hooves wear"
+	next "mud that hardens"
+	next "like stone. One"
+	page "kick can wreck a"
+	next "large truck with"
+	next "ease.@"
+
+SECTION "AronPokedexEntry", ROMX
+AronPokedexEntry::
+	db "Iron Armor@"
+	text "It lives deep in"
+	next "mountains and eats"
+	next "iron ore. It may"
+	page "chew up rails and"
+	next "bridges, to the"
+	next "dismay of people.@"
+
+SECTION "LaironPokedexEntry", ROMX
+LaironPokedexEntry::
+	db "Iron Armor@"
+	text "It sharpens its"
+	next "steel body by"
+	next "clashing with foes"
+	page "and bathes in"
+	next "spring water to"
+	next "polish its armor.@"
+
+SECTION "AggronPokedexEntry", ROMX
+AggronPokedexEntry::
+	db "Iron Armor@"
+	text "It claims a whole"
+	next "mountain as its"
+	next "territory and will"
+	page "plant trees and"
+	next "fix landslides to"
+	next "keep it healthy.@"
+
+SECTION "NumelPokedexEntry", ROMX
+NumelPokedexEntry::
+	db "Numb@"
+	text "Its hump holds"
+	next "magma that never"
+	next "cools. It is slow"
+	page "to notice pain, so"
+	next "it hauls heavy"
+	next "loads with ease.@"
+
+SECTION "CameruptPokedexEntry", ROMX
+CameruptPokedexEntry::
+	db "Eruption@"
+	text "The volcanoes on"
+	next "its back erupt"
+	next "when it is angry."
+	page "It soaks in mud to"
+	next "cool off before"
+	next "its magma boils.@"
+
+SECTION "CottoneePokedexEntry", ROMX
+CottoneePokedexEntry::
+	db "Cotton Puff@"
+	text "It drifts on the"
+	next "breeze in groups."
+	next "Its soft cotton"
+	page "cushions every"
+	next "bump, so it never"
+	next "gets hurt.@"
+
+SECTION "WhimsicottPokedexEntry", ROMX
+WhimsicottPokedexEntry::
+	db "Windveiled@"
+	text "It slips through"
+	next "gaps like the wind"
+	next "and plays pranks,"
+	page "leaving behind"
+	next "puffs of white"
+	next "cotton as a sign.@"

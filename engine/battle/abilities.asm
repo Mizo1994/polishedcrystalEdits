@@ -1935,7 +1935,7 @@ IsPunchingMove:
 ; Fury Strikes counts as one (Comet Punch) for CometPunchUsers.
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
-	cp FURY_STRIKES
+	cp FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	jr z, .fury_strikes
 	ld hl, PunchingMoves
 	call IsInByteArray
@@ -1958,7 +1958,23 @@ IsPunchingMove:
 INCLUDE "data/moves/punching_moves.asm"
 
 SharpnessAbility:
-; 150% damage for slicing moves
+; 150% damage for slicing moves (and Leech Life's slot for BitterBladeUsers)
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	jr nz, .slicing_list
+	push bc
+	push de
+	call GetMoveUserSpeciesForm
+	ld hl, BitterBladeUsers
+	farcall CheckSpeciesInList
+	pop de
+	pop bc
+	ret nc
+	ln a, 3, 2 ; x1.5
+	jmp MultiplyAndDivide
+
+.slicing_list
 	ld hl, SlicingMoves
 	ln b, 3, 2 ; x1.5
 	jr MoveBoostAbility
@@ -1987,11 +2003,11 @@ StrongJawAbility:
 	jr c, .boost
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
-	cp THUNDERPUNCH
+	cp THUNDERPUNCH_THUNDER_FANG
 	jr z, .elem_fang
-	cp FIRE_PUNCH
+	cp FIRE_PUNCH_FIRE_FANG
 	jr z, .elem_fang
-	cp ICE_PUNCH
+	cp ICE_PUNCH_ICE_FANG
 	ret nz
 .elem_fang
 	push bc

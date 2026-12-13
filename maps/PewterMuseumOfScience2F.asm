@@ -45,7 +45,7 @@ Museum2FTutorSeismicTossScript:
 	writetext Text_Museum2FTutorQuestion
 	yesorno
 	iffalsefwd .TutorRefused
-	setval SEISMIC_TOSS
+	setval SEISMIC_TOSS_NIGHT_SHADE
 	writetext ClearText
 	special Special_MoveTutor
 	ifequalfwd $0, .TeachMove

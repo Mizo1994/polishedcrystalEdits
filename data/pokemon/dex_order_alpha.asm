@@ -6,6 +6,7 @@ AlphabeticalPokedexOrder:
 	dp ABRA
 	dp ABSOL
 	dp AERODACTYL
+	dp AGGRON
 	dp AIPOM
 	dp ALAKAZAM
 	dp ALTARIA
@@ -18,8 +19,11 @@ AlphabeticalPokedexOrder:
 	dp ARCANINE
 	dp ARCTIBAX
 	dp ARIADOS
+	dp ARMAROUGE
+	dp ARON
 	dp ARTICUNO
 	dp AVALUGG
+	dp AXEW
 	dp AZUMARILL
 	dp AZURILL
 	dp BASCULEGION
@@ -32,6 +36,7 @@ AlphabeticalPokedexOrder:
 	dp BELLSPROUT
 	dp BERGMITE
 	dp BLASTOISE
+	dp BLAZIKEN
 	dp BLISSEY
 	dp BONSLY
 	dp BRAVIARY
@@ -40,9 +45,12 @@ AlphabeticalPokedexOrder:
 	dp BULBASAUR
 	dp BUNEARY
 	dp BUTTERFREE
+	dp CAMERUPT
 	dp CATERPIE
 	dp CELEBI
+	dp CERULEDGE
 	dp CHANSEY
+	dp CHARCADET
 	dp CHARIZARD
 	dp CHARJABUG
 	dp CHARMANDER
@@ -55,7 +63,9 @@ AlphabeticalPokedexOrder:
 	dp CLEFFA
 	dp CLODSIRE
 	dp CLOYSTER
+	dp COMBUSKEN
 	dp CORSOLA
+	dp COTTONEE
 	dp CROAGUNK
 	dp CROBAT
 	dp CROCONAW
@@ -65,6 +75,8 @@ AlphabeticalPokedexOrder:
 	dp CYNDAQUIL
 	dp DARTRIX
 	dp DECIDUEYE
+	dp DEDENNE
+	dp DEINO
 	dp DELIBIRD
 	dp DEWGONG
 	dp DEWOTT
@@ -92,6 +104,7 @@ AlphabeticalPokedexOrder:
 	dp ELECTIVIRE
 	dp ELECTRODE
 	dp ELEKID
+	dp EMOLGA
 	dp ENTEI
 	dp ESPATHRA
 	dp ESPEON
@@ -107,7 +120,9 @@ AlphabeticalPokedexOrder:
 	dp FLAPPLE
 	dp FLAREON
 	dp FLITTLE
+	dp FLYGON
 	dp FORRETRESS
+	dp FRAXURE
 	dp FROSLASS
 	dp FROSMOTH
 	dp FURRET
@@ -135,6 +150,9 @@ AlphabeticalPokedexOrder:
 	dp GOLISOPOD
 	dp GOODRA
 	dp GOOMY
+	dp GOTHITA
+	dp GOTHITELLE
+	dp GOTHORITA
 	dp GRANBULL
 	dp GRAVELER
 	dp GRIMER
@@ -143,6 +161,7 @@ AlphabeticalPokedexOrder:
 	dp GYARADOS
 	dp HAPPINY
 	dp HAUNTER
+	dp HAXORUS
 	dp HERACROSS
 	dp HITMONCHAN
 	dp HITMONLEE
@@ -154,6 +173,7 @@ AlphabeticalPokedexOrder:
 	dp HORSEA
 	dp HOUNDOOM
 	dp HOUNDOUR
+	dp HYDREIGON
 	dp HYPNO
 	dp IGGLYBUFF
 	dp INCINEROAR
@@ -174,6 +194,7 @@ AlphabeticalPokedexOrder:
 	dp KLEAVOR
 	dp KOFFING
 	dp KRABBY
+	dp LAIRON
 	dp LANTURN
 	dp LAPRAS
 	dp LARVESTA
@@ -208,6 +229,7 @@ AlphabeticalPokedexOrder:
 	dp MAREEP
 	dp MARILL
 	dp MAROWAK
+	dp MAWILE
 	dp MEGANIUM
 	dp MEOWTH
 	dp METAGROSS
@@ -225,6 +247,8 @@ AlphabeticalPokedexOrder:
 	dp MOLTRES
 	dp MR__MIME
 	dp MR__RIME
+	dp MUDBRAY
+	dp MUDSDALE
 	dp MUK
 	dp MUNCHLAX
 	dp MURKROW
@@ -239,6 +263,7 @@ AlphabeticalPokedexOrder:
 	dp NOCTOWL
 	dp NOIBAT
 	dp NOIVERN
+	dp NUMEL
 	dp OCTILLERY
 	dp ODDISH
 	dp OMANYTE
@@ -296,6 +321,7 @@ AlphabeticalPokedexOrder:
 	dp SANDSHREW
 	dp SANDSLASH
 	dp SCIZOR
+	dp SCOLIPEDE
 	dp SCRAFTY
 	dp SCRAGGY
 	dp SCYTHER
@@ -351,11 +377,13 @@ AlphabeticalPokedexOrder:
 	dp TOGEKISS
 	dp TOGEPI
 	dp TOGETIC
+	dp TORCHIC
 	dp TORKOAL
 	dp TORRACAT
 	dp TOTODILE
 	dp TOXAPEX
 	dp TOXICROAK
+	dp TRAPINCH
 	dp TREVENANT
 	dp TYPHLOSION
 	dp TYRANITAR
@@ -365,9 +393,11 @@ AlphabeticalPokedexOrder:
 	dp URSALUNA
 	dp URSARING
 	dp VAPOREON
+	dp VENIPEDE
 	dp VENOMOTH
 	dp VENONAT
 	dp VENUSAUR
+	dp VIBRAVA
 	dp VICTREEBEL
 	dp VIKAVOLT
 	dp VILEPLUME
@@ -379,6 +409,8 @@ AlphabeticalPokedexOrder:
 	dp WEEDLE
 	dp WEEPINBELL
 	dp WEEZING
+	dp WHIMSICOTT
+	dp WHIRLIPEDE
 	dp WIGGLYTUFF
 	dp WIMPOD
 	dp WOBBUFFET
@@ -392,4 +424,5 @@ AlphabeticalPokedexOrder:
 	dp ZOROARK
 	dp ZORUA
 	dp ZUBAT
+	dp ZWEILOUS
 	assert_table_length NUM_POKEMON

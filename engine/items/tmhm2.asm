@@ -354,7 +354,7 @@ PrintMoveDescInBattle:
 	jmp BattleTextbox
 
 GetMoveDesc:
-	cp DIG
+	cp DIG_PHANTOM_FORCE_DIVE
 	jr nz, .not_dig
 	; Dig's slot doubles as Phantom Force
 	farcall GetDigFormIndex
@@ -368,7 +368,7 @@ GetMoveDesc:
 	ret
 
 .not_dig
-	cp FUTURE_SIGHT
+	cp FUTURE_SIGHT_METEOR_SHOWER
 	jr nz, .not_future_sight
 	; Future Sight's slot doubles as Meteor Shower
 	farcall GetFutureSightFormIndex
@@ -379,6 +379,95 @@ GetMoveDesc:
 	ret
 
 .not_future_sight
+	cp FRESH_SNACK_RECOVER
+	jr nz, .not_recover
+	; Recover's slot doubles as Fresh Snack
+	farcall GetRecoverFormIndex
+	and a
+	ld hl, RecoverDescription
+	ret z
+	ld hl, FreshSnackDescription
+	ret
+
+.not_recover
+	cp DRILL_PECK_LEAF_BLADE
+	jr nz, .not_drill_peck
+	; Drill Peck's slot doubles as Leaf Blade
+	farcall GetDrillPeckFormIndex
+	and a
+	ld hl, DrillPeckDescription
+	ret z
+	ld hl, LeafBladeDescription
+	ret
+
+.not_drill_peck
+	cp FLAME_CHARGE_ESPER_WING
+	jr nz, .not_flame_charge
+	; Flame Charge's slot doubles as Esper Wing
+	farcall GetFlameChargeFormIndex
+	and a
+	ld hl, FlameChargeDescription
+	ret z
+	ld hl, EsperWingDescription
+	ret
+
+.not_flame_charge
+	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	jr nz, .not_leech_life
+	; Leech Life's slot doubles as Horn Leech and Bitter Blade
+	farcall GetLeechLifeFormIndex
+	and a
+	ld hl, LeechLifeDescription
+	ret z
+	dec a
+	ld hl, HornLeechDescription
+	ret z
+	ld hl, BitterBladeDescription
+	ret
+
+.not_leech_life
+	cp HYDRO_PUMP_ARMOR_CANNON
+	jr nz, .not_hydro_pump
+	; Hydro Pump's slot doubles as Armor Cannon
+	farcall GetHydroPumpFormIndex
+	and a
+	ld hl, HydroPumpDescription
+	ret z
+	ld hl, ArmorCannonDescription
+	ret
+
+.not_hydro_pump
+	cp POWER_WHIP_WOOD_HAMMER
+	jr nz, .not_power_whip
+	; Power Whip's slot doubles as Wood Hammer
+	farcall GetPowerWhipFormIndex
+	and a
+	ld hl, PowerWhipDescription
+	ret z
+	dec a
+	ld hl, WoodHammerDescription
+	ret z
+	ld hl, MegahornDescription
+	ret
+
+.not_power_whip
+	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	jr nz, .not_crabhammer
+	; Crabhammer's slot doubles as Triple Arrows, Shadow Bone and Aqua Cutter
+	farcall GetCrabhammerFormIndex
+	and a
+	ld hl, CrabhammerDescription
+	ret z
+	dec a
+	ld hl, TripleArrowsDescription
+	ret z
+	dec a
+	ld hl, ShadowBoneDescription
+	ret z
+	ld hl, AquaCutterDescription
+	ret
+
+.not_crabhammer
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

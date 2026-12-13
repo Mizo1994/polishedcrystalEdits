@@ -113,5 +113,8 @@ FinalText_SinglePhrases:
 	dw LawrenceFinalPkmnText
 	dw ReiFinalPkmnText
 	dw NULL ; Firebreather ashes
+	rept 20 ; Olivine Cafe tourist classes (ACE_TRAINER_U_M to MAID)
+		dw NULL
+	endr
 	; all trainers between LEAF and PROF_OAK are omitted
 	assert_table_length NUM_TRAINER_CLASSES - (PROF_OAK - LEAF - 1)

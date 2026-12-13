@@ -24,6 +24,7 @@ AI_Redundant:
 	dbw EFFECT_LEECH_SEED,    .LeechSeed
 	dbw EFFECT_DISABLE,       .Disable
 	dbw EFFECT_ENCORE,        .Encore
+	dbw EFFECT_TAUNT,         .Taunt
 	dbw EFFECT_SLEEP_TALK,    .SleepTalk
 	dbw EFFECT_MEAN_LOOK,     .MeanLook
 	dbw EFFECT_CURSE,         .Curse
@@ -64,6 +65,11 @@ AI_Redundant:
 
 .Encore:
 	ld a, [wPlayerEncoreCount]
+	and a
+	ret
+
+.Taunt:
+	ld a, [wPlayerTauntCount]
 	and a
 	ret
 

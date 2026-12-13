@@ -2,6 +2,9 @@ ScratchUsers:
 ; TACKLE_SCRATCH is "Scratch" (with the Scratch animation and sound) for these
 ; Pokemon, and "Tackle" for everyone else.
 	dp CHARMANDER
+	dp AXEW
+	dp FRAXURE
+	dp HAXORUS
 	dp CHARMELEON
 	dp CHARIZARD
 	dp SANDSHREW
@@ -43,4 +46,7 @@ ScratchUsers:
 	dp SALANDIT
 	dp SALAZZLE
 	dp SMEARGLE ; Sketch: always the Scratch variant
+	dp TORCHIC
+	dp COMBUSKEN
+	dp BLAZIKEN
 	dw 0

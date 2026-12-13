@@ -397,4 +397,37 @@ endc
 	db 1, 40 ; Dreepy
 	db 41, 60 ; Drakloak
 	db 61, 100 ; Dragapult
+	db 1, 37 ; Deino
+	db 38, 54 ; Zweilous
+	db 55, 100 ; Hydreigon
+	db 1, 37 ; Axew
+	db 38, 47 ; Fraxure
+	db 48, 100 ; Haxorus
+	db 1, 31 ; Gothita
+	db 32, 40 ; Gothorita
+	db 41, 100 ; Gothitelle
+	db 1, 21 ; Venipede
+	db 22, 29 ; Whirlipede
+	db 30, 100 ; Scolipede
+	db 1, 34 ; Trapinch
+	db 35, 44 ; Vibrava
+	db 45, 100 ; Flygon
+	db 15, 100 ; Mawile
+	db 15, 100 ; Emolga
+	db 10, 29 ; Charcadet
+	db 30, 100 ; Armarouge
+	db 30, 100 ; Ceruledge
+	db 10, 100 ; Dedenne
+	db 5, 15 ; Torchic
+	db 16, 35 ; Combusken
+	db 36, 100 ; Blaziken
+	db 5, 29 ; Mudbray
+	db 30, 100 ; Mudsdale
+	db 5, 31 ; Aron
+	db 32, 41 ; Lairon
+	db 42, 100 ; Aggron
+	db 5, 32 ; Numel
+	db 33, 100 ; Camerupt
+	db 5, 29 ; Cottonee
+	db 30, 100 ; Whimsicott
 	assert_table_length NUM_SPECIES

@@ -22,7 +22,7 @@ Celebrity:
 	opentext
 	writetext CelebrityText1
 	promptbutton
-	verbosegivetmhm TM_STEEL_WING
+	verbosegivetmhm TM_STEEL_WING_PSYSHIELD_BASH
 	setevent EVENT_GOT_TM47_STEEL_WING
 	endtext
 

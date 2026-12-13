@@ -137,7 +137,7 @@ BattleAnimations::
 	fardw BattleAnim_Bulldoze
 	fardw BattleAnim_Amnesia
 	fardw BattleAnim_Roost
-	fardw BattleAnim_FreshSnack
+	fardw2 BattleAnim2_Taunt
 	fardw BattleAnim_HiJumpKick
 	fardw2 BattleAnim2_Wish
 	fardw BattleAnim_DreamEater
@@ -226,7 +226,7 @@ BattleAnimations::
 	fardw BattleAnim_SacredFire
 	fardw BattleAnim_Magnitude
 	fardw BattleAnim_Dynamicpunch
-	fardw BattleAnim_Megahorn
+	fardw BattleAnim_MysticFire
 	fardw BattleAnim_Dragonbreath
 	fardw BattleAnim_BatonPass
 	fardw BattleAnim_Encore
@@ -297,6 +297,19 @@ endc
 	fardw2 BattleAnim2_CometPunch
 	fardw2 BattleAnim2_PhantomForce
 	fardw2 BattleAnim2_Dive
+	fardw BattleAnim_FreshSnack
+	fardw2 BattleAnim2_DragonDarts
+	fardw2 BattleAnim2_PollenPuff
+	fardw2 BattleAnim2_PsyshieldBash
+	fardw2 BattleAnim2_EsperWing
+	fardw2 BattleAnim2_LeafBlade
+	fardw2 BattleAnim2_ShadowBone
+	fardw2 BattleAnim2_AquaCutter
+	fardw2 BattleAnim2_TripleArrows
+	fardw2 BattleAnim2_WoodHammer
+	fardw2 BattleAnim2_ArmorCannon
+	fardw2 BattleAnim2_BitterBlade
+	fardw BattleAnim_Megahorn
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

@@ -149,4 +149,24 @@ TrainerClassNames::
 	li "Collector"        ; LAWRENCE
 	li "Shrine"           ; REI
 	li "Firebreather"     ; FIREBREATHER_ASHES
+	li "Ace Trainer"      ; ACE_TRAINER_U_M
+	li "Ace Trainer"      ; ACE_TRAINER_U_M_D
+	li "Ace Trainer"      ; ACE_TRAINER_U_F
+	li "Ace Trainer"      ; ACE_TRAINER_U_F_D
+	li "Backpacker"       ; BACKPACKER_M
+	li "Backpacker"       ; BACKPACKER_F
+	li "Cyclist"          ; CYCLIST_M
+	li "Cyclist"          ; CYCLIST_F
+	li "Dancer"           ; DANCER
+	li "Parasol Lady"     ; PARASOL_LADY
+	li "Socialite"        ; SOCIALITE
+	li "Hoopster"         ; HOOPSTER
+	li "Linebacker"       ; LINEBACKER
+	li "Guitarist"        ; GUITARIST_U
+	li "Musician"         ; MUSICIAN
+	li "Smasher"          ; SMASHER
+	li "<PK><MN> Breeder" ; BREEDER_M
+	li "<PK><MN> Breeder" ; BREEDER_F
+	li "Scientist"        ; SCIENTIST_F
+	li "Maid"             ; MAID
 	assert_list_length NUM_TRAINER_CLASSES

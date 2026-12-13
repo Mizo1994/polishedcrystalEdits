@@ -135,7 +135,7 @@ MoveDescriptions::
 	dw BulldozeDescription
 	dw AmnesiaDescription
 	dw RoostDescription
-	dw FreshSnackDescription
+	dw TauntDescription
 	dw HiJumpKickDescription
 	dw WishDescription
 	dw DreamEaterDescription
@@ -224,7 +224,7 @@ MoveDescriptions::
 	dw SacredFireDescription
 	dw MagnitudeDescription
 	dw DynamicpunchDescription
-	dw MegahornDescription
+	dw MysticFireDescription
 	dw DragonbreathDescription
 	dw BatonPassDescription
 	dw EncoreDescription
@@ -271,7 +271,6 @@ LowKickDescription:
 
 KarateChopDescription:
 RazorLeafDescription:
-CrabhammerDescription:
 SlashDescription:
 AeroblastDescription:
 CrossChopDescription:
@@ -297,6 +296,16 @@ AuraSphereDescription:
 
 AbsorbDescription:
 MegaDrainDescription:
+HornLeechDescription:
+	text "Drains 1/2 the"
+	next "damage with a horn."
+	done
+
+BitterBladeDescription:
+	text "Slicing fire. Steals"
+	next "1/2 of the damage."
+	done
+
 LeechLifeDescription:
 GigaDrainDescription:
 DrainPunchDescription:
@@ -315,7 +324,7 @@ DoubleSlapDescription:
 	done
 
 FuryStrikesDescription:
-	text "Scratches or jabs"
+	text "Strikes the foe"
 	next "2-5 times."
 	done
 
@@ -498,8 +507,8 @@ MudSlapDescription:
 	done
 
 OctazookaDescription:
-	text "Blinding projectile"
-	next "lowers accuracy."
+	text "A blinding attack."
+	next "Lowers accuracy."
 	done
 
 AcidArmorDescription:
@@ -563,6 +572,10 @@ ToxicDescription:
 
 ConfuseRayDescription:
 SupersonicDescription:
+	text "A move that"
+	next "confuses the foe."
+	done
+
 ShockwaveDescription:
 	text "A crackling wave."
 	next "May raise Sp.Atk."
@@ -614,8 +627,8 @@ MinimizeDescription:
 	done
 
 GrowthDescription:
-	text "Ups Atk and Sp.Atk"
-	next "Grass: x2 in sun"
+	text "Raises the user's"
+	next "Atk and Sp.Atk."
 	done
 
 BulkUpDescription:
@@ -713,6 +726,31 @@ RecoverDescription:
 	next "the max HP."
 	done
 
+CrabhammerDescription:
+	text "Pincer smash, high"
+	next "crit. May flinch."
+	done
+
+ShadowBoneDescription:
+	text "Bone strike, high"
+	next "crit. May cut Def."
+	done
+
+AquaCutterDescription:
+	text "Water slash with a"
+	next "high crit ratio."
+	done
+
+TripleArrowsDescription:
+	text "Arrow volley. May"
+	next "cut Def. or flinch."
+	done
+
+TauntDescription:
+	text "Taunts the foe so"
+	next "it can only attack."
+	done
+
 FreshSnackDescription:
 	text "Restores HP by 1/2"
 	next "the user's max HP."
@@ -773,7 +811,7 @@ GigaImpactDescription:
 	done
 
 DigDescription:
-	text "1st turn: Burrow"
+	text "1st turn: Vanish"
 	next "2nd turn: Attack"
 	done
 
@@ -820,18 +858,18 @@ VoltSwitchDescription:
 	done
 
 FirePunchDescription:
-	text "A fiery punch. May"
-	next "cause a burn."
+	text "A fiery attack."
+	next "May cause a burn."
 	done
 
 IcePunchDescription:
-	text "An icy punch. May"
+	text "An icy attack. May"
 	next "cause freezing."
 	done
 
 ThunderpunchDescription:
-	text "An electric punch."
-	next "It may paralyze."
+	text "An electric attack"
+	next "that may paralyze."
 	done
 
 CounterDescription:
@@ -988,12 +1026,27 @@ SurfDescription:
 	done
 
 HydroPumpDescription:
-	text "A powerful Water-"
-	next "type attack."
+	text "A powerful blast"
+	next "of water."
+	done
+
+ArmorCannonDescription:
+	text "Fiery blast. Lowers"
+	next "user's Def, Sp.Def."
+	done
+
+LeafBladeDescription:
+	text "Slashes with a leaf"
+	next "blade. High crits."
 	done
 
 DrillPeckDescription:
-	text "A spinning peck."
+	text "A sharp strike."
+	next "High crit ratio."
+	done
+
+EsperWingDescription:
+	text "Ups user's Speed."
 	next "High crit ratio."
 	done
 
@@ -1020,8 +1073,8 @@ TeleportDescription:
 	done
 
 DragonPulseDescription:
-	text "Attacks foe with"
-	next "a shock wave."
+	text "Fires a powerful"
+	next "burst of energy."
 	done
 
 AquaTailDescription:
@@ -1030,8 +1083,8 @@ AquaTailDescription:
 	done
 
 MetronomeDescription:
-	text "Randomly uses any"
-	next "#mon move."
+	text "Draws on the moves"
+	next "of other #mon."
 	done
 
 SkillSwapDescription:
@@ -1224,9 +1277,19 @@ MegahornDescription:
 	next "attack."
 	done
 
+MysticFireDescription:
+	text "Mystic flames that"
+	next "lower Sp. Atk."
+	done
+
 PowerWhipDescription:
-	text "A violent lash"
-	next "attack."
+	text "A powerful, violent"
+	next "Grass attack."
+	done
+
+WoodHammerDescription:
+	text "Slams the foe with"
+	next "a hard trunk."
 	done
 
 DragonbreathDescription:

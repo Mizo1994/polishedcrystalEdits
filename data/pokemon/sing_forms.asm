@@ -2,6 +2,9 @@
 ; animation) for these Pokemon, and plain Sing (Fairy, sound) for everyone else.
 
 HypnosisUsers:
+	dp GOTHITA
+	dp GOTHORITA
+	dp GOTHITELLE
 	dp SMEARGLE ; Sketch: always the Hypnosis variant
 	dp ARTICUNO, GALARIAN_FORM
 	dp BUTTERFREE

@@ -132,6 +132,27 @@ BattleTowerTrainers:
 	rawchar "Cramer@@@", NURSE
 	rawchar "Mako@@@@@", BREEDER
 	rawchar "Argo@@@@@", BIRD_KEEPER
+; Added in polishedcrystalEdits
+	rawchar "Aurelia@@", DRAGON_TAMER
+	rawchar "Bastian@@", COOLTRAINERM
+	rawchar "Calla@@@@", COOLTRAINERF
+	rawchar "Ingrid@@@", SKIER
+	rawchar "Mateus@@@", BLACKBELT_T
+	rawchar "Odessa@@@", MEDIUM
+	rawchar "Rowan@@@@", BIRD_KEEPER
+	rawchar "Selene@@@", PSYCHIC_T
+	rawchar "Tobias@@@", HIKER
+	rawchar "Ulla@@@@@", BATTLE_GIRL
+	rawchar "Vesper@@@", HEX_MANIAC
+	rawchar "Wren@@@@@", BUG_CATCHER
+	rawchar "Yusuf@@@@", ENGINEER
+	rawchar "Zainab@@@", LADY
+	rawchar "Linnea@@@", AROMA_LADY
+	rawchar "Petra@@@@", SCIENTIST
+	rawchar "Hector@@@", GENTLEMAN
+	rawchar "Nils@@@@@", FISHER
+	rawchar "Amara@@@@", KIMONO_GIRL
+	rawchar "Corin@@@@", DRAGON_TAMER
 	assert_table_length BATTLETOWER_NUM_TRAINERS
 	rawchar "Palmer@@@", TOWERTYCOON
 	rawchar "Thorton@@", FACTORYHEAD

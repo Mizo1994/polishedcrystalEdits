@@ -43,18 +43,6 @@ Route35NationalParkGate_Yes:
 	endcallback
 
 Route35NationalParkGate_CheckIfContestDay:
-	readvar VAR_WEEKDAY
-	ifequalfwd TUESDAY, Route35NationalParkGate_IsContestDay
-	ifequalfwd THURSDAY, Route35NationalParkGate_IsContestDay
-	ifequalfwd SATURDAY, Route35NationalParkGate_IsContestDay
-	checkflag ENGINE_BUG_CONTEST_TIMER
-	iftrue Route35NationalParkGate_Yes
-	disappear ROUTE35NATIONALPARKGATE_OFFICER1
-	appear ROUTE35NATIONALPARKGATE_BUG_MANIAC
-	appear ROUTE35NATIONALPARKGATE_OFFICER2
-	endcallback
-
-Route35NationalParkGate_IsContestDay:
 	appear ROUTE35NATIONALPARKGATE_OFFICER1
 	disappear ROUTE35NATIONALPARKGATE_BUG_MANIAC
 	disappear ROUTE35NATIONALPARKGATE_OFFICER2
@@ -91,11 +79,6 @@ Route35NationalParkGate_GoBackIn:
 	end
 
 Route35OfficerScriptContest:
-	readvar VAR_WEEKDAY
-	ifequalfwd SUNDAY, Route35NationalParkGate_NoContestToday
-	ifequalfwd MONDAY, Route35NationalParkGate_NoContestToday
-	ifequalfwd WEDNESDAY, Route35NationalParkGate_NoContestToday
-	ifequalfwd FRIDAY, Route35NationalParkGate_NoContestToday
 	checkflag ENGINE_DAILY_BUG_CONTEST
 	iftrue_jumptextfaceplayer Route35NationalParkGateOfficer1ContestIsOverText
 	faceplayer
@@ -173,7 +156,6 @@ Route35NationalParkGate_FirstMonIsFainted:
 Route35NationalParkGateOfficerScript:
 	checkflag ENGINE_DAILY_BUG_CONTEST
 	iftrue_jumptextfaceplayer Route35NationalParkGateOfficer1ContestIsOverText
-Route35NationalParkGate_NoContestToday:
 	jumpthistextfaceplayer
 
 	text "We hold Contests"
@@ -431,10 +413,8 @@ Route35NationalParkGateYoungsterText:
 
 BugCatchingContestExplanationText:
 	text "The Bug-Catching"
-	line "Contest is held on"
-
-	para "Tuesday, Thursday"
-	line "and Saturday."
+	line "Contest is held"
+	cont "every day."
 
 	para "Not only do you"
 	line "earn a prize just"

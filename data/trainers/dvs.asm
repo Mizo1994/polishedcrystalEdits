@@ -152,4 +152,24 @@ TrainerClassDVsAndPersonality:
 	db 252, PERFECT_DVS,   MALE   ; lawrence
 	db 252, $EE, $EE, $EE, FEMALE ; rei
 	db  48, $CC, $CC, $CC, MALE   ; firebreather ashes
+	db  64, $DD, $DD, $DD, MALE   ; ace_trainer_m
+	db  64, $DD, $DD, $DD, MALE   ; ace_trainer_m_d
+	db  64, $DD, $DD, $DD, FEMALE ; ace_trainer_f
+	db  64, $DD, $DD, $DD, FEMALE ; ace_trainer_f_d
+	db  64, $CC, $CC, $CC, MALE   ; backpacker_m
+	db  64, $CC, $CC, $CC, FEMALE ; backpacker_f
+	db  64, $CC, $CC, $CC, MALE   ; cyclist_m
+	db  64, $CC, $CC, $CC, FEMALE ; cyclist_f
+	db  64, $CC, $CC, $CC, MALE   ; dancer
+	db  64, $CC, $CC, $CC, FEMALE ; parasol_lady
+	db  64, $CC, $CC, $CC, FEMALE ; socialite
+	db  64, $CC, $CC, $CC, MALE   ; hoopster
+	db  64, $CC, $CC, $CC, MALE   ; linebacker
+	db  64, $CC, $CC, $CC, FEMALE ; guitarist
+	db  64, $CC, $CC, $CC, MALE   ; musician
+	db  64, $CC, $CC, $CC, FEMALE ; smasher
+	db  64, $CC, $CC, $CC, MALE   ; pkmn_breeder_m
+	db  64, $CC, $CC, $CC, FEMALE ; pkmn_breeder_f
+	db  64, $CC, $CC, $CC, FEMALE ; scientist_f
+	db  64, $CC, $CC, $CC, FEMALE ; maid
 	assert_table_length NUM_TRAINER_CLASSES

@@ -138,6 +138,9 @@ BattleCommandPointers:
 	command toxicspikes
 	command stickyweb
 	command wish
+	command taunt
+	command armorcannondrop
+	command crabhammergate
 	command roost
 	command skillswap
 	command trick

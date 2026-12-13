@@ -2,6 +2,9 @@
 ; list, "Acid Armor" for the second, plain Barrier for everyone else.
 
 IronDefenseUsers:
+	dp MAWILE
+	dp WHIRLIPEDE
+	dp SCOLIPEDE
 	dp CATERPIE
 	dp METAPOD
 	dp BUTTERFREE
@@ -66,6 +69,13 @@ IronDefenseUsers:
 	dp MAREANIE
 	dp TOXAPEX
 	dp FALINKS
+	dp ARMAROUGE
+	dp CERULEDGE
+	dp MUDBRAY
+	dp MUDSDALE
+	dp ARON
+	dp LAIRON
+	dp AGGRON
 	dw 0
 
 AcidArmorUsers:

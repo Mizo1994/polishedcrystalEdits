@@ -1595,6 +1595,65 @@ Wish:
 	wish
 	endmove
 
+Taunt:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	bounceback
+	taunt
+	endmove
+
+ArmorCannonEffect:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	armorcannondrop
+	posthiteffects
+	endmove
+
+CrabhammerEffect:
+	; Crabhammer's slot: only Shadow Bone and Triple Arrows users get the
+	; Defense drop (crabhammergate skips it for everyone else)
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	crabhammergate
+	effectchance
+	loweroppstathit DEFENSE
+	posthiteffects
+	endmove
+
 StickyWeb:
 	checkobedience
 	usedmovetext

@@ -161,4 +161,7 @@ MoveEffectsPointers:
 	dw ToxicHit
 	dw StickyWeb
 	dw Wish
+	dw Taunt
+	dw ArmorCannonEffect
+	dw CrabhammerEffect
 	assert_table_length NUM_MOVE_EFECTS
