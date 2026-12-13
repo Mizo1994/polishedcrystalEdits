@@ -6956,6 +6956,10 @@ CheckBattleAnimSubstitution:
 	ld hl, DiveUsers
 	jp .check_species_list
 .not_dig
+	cp POWER_WHIP_WOOD_HAMMER
+	ld de, ANIM_WOOD_HAMMER
+	ld hl, WoodHammerUsers
+	jp z, .check_species_list
 	cp THUNDERPUNCH_THUNDER_FANG
 	ld de, ANIM_THUNDERFANG
 	ld hl, ElemFangUsers
@@ -6972,87 +6976,70 @@ CheckBattleAnimSubstitution:
 	ld de, ANIM_TRANSFORM
 	ld hl, TransformUsers
 	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	ld de, ANIM_CONFUSE_RAY
 	ld hl, ConfuseRayUsers
 	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	ld de, ANIM_SWEET_KISS
 	ld hl, SweetKissUsers
 	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp SING_HYPNOSIS_SPORE
 	ld de, ANIM_HYPNOSIS
 	ld hl, HypnosisUsers
 	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp OCTAZOOKA_MIRROR_SHOT
 	ld de, ANIM_MIRROR_SHOT
 	ld hl, MirrorShotUsers
 	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp SEISMIC_TOSS_NIGHT_SHADE
 	ld de, ANIM_NIGHT_SHADE
 	ld hl, NightShadeUsers
 	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp FUTURE_SIGHT_METEOR_SHOWER
 	ld de, ANIM_METEOR_SHOWER
 	ld hl, MeteorShowerUsers
 	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp LEECH_LIFE_HORN_LEECH
 	ld de, ANIM_HORN_LEECH
 	ld hl, HornLeechUsers
 	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp BONEMERANG_DRAGON_DARTS
 	ld de, ANIM_DRAGON_DARTS
 	ld hl, DragonDartsUsers
 	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp DRAGON_PULSE_POLLEN_PUFF
 	ld de, ANIM_POLLEN_PUFF
 	ld hl, PollenPuffUsers
 	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp STEEL_WING_PSYSHIELD_BASH
 	ld de, ANIM_PSYSHIELD_BASH
 	ld hl, PsyshieldBashUsers
 	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp FLAME_CHARGE_ESPER_WING
 	ld de, ANIM_ESPER_WING
 	ld hl, EsperWingUsers
 	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp DRILL_PECK_LEAF_BLADE
 	ld de, ANIM_LEAF_BLADE
 	ld hl, LeafBladeUsers
 	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp AGILITY_ROCK_POLISH
 	ld de, ANIM_ROCK_POLISH
 	ld hl, RockPolishUsers
 	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp SMOKESCREEN_FLASH
 	ld de, ANIM_FLASH
 	ld hl, FlashUsers
 	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp SING_HYPNOSIS_SPORE
 	ld de, ANIM_SPORE
 	ld hl, SporeUsers
 	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
 	ld de, ANIM_IRON_DEFENSE
 	ld hl, IronDefenseUsers
 	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
 	ld de, ANIM_ACID_ARMOR
 	ld hl, AcidArmorUsers
@@ -7061,12 +7048,10 @@ CheckBattleAnimSubstitution:
 	ld de, ANIM_DRACO_METEOR
 	ld hl, DracoMeteorUsers
 	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp OVERHEAT_LEAF_DRACO
 	ld de, ANIM_LEAF_STORM
 	ld hl, LeafStormUsers
 	call z, .check_species_list
-	ld a, [wFXAnimIDLo]
 	cp THUNDER_WAVE_GLARE
 	ld de, ANIM_GLARE
 	ld hl, GlareUsers
@@ -7090,11 +7075,14 @@ CheckBattleAnimSubstitution:
 	call GetMoveUserSpeciesForm
 	pop hl
 	farcall CheckSpeciesInList
-	ret nc
+	jr nc, .reload_anim_id
 	ld a, e
 	ld [wFXAnimIDLo], a
 	ld a, d
 	ld [wFXAnimIDHi], a
+.reload_anim_id
+	; leave a = [wFXAnimIDLo] for the next comparison in the chain
+	ld a, [wFXAnimIDLo]
 	ret
 
 _CheckBattleEffects:

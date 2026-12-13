@@ -3,6 +3,7 @@
 ; Forms are covered (a species without a form matches all of its forms).
 
 LeafBladeUsers:
+	dp BRELOOM
 	dp GALLADE
 	dp LEAFEON
 	dp FARFETCH_D
@@ -17,6 +18,4 @@ LeafBladeUsers:
 	dp VILEPLUME
 	dp BELLOSSOM
 	dp CELEBI
-	dp CYNDAQUIL
-	dp TOTODILE
 	dw 0

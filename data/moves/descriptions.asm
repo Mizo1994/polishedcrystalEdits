@@ -1248,6 +1248,11 @@ PowerWhipDescription:
 	next "attack."
 	done
 
+WoodHammerDescription:
+	text "Slams the foe with"
+	next "a hard trunk."
+	done
+
 DragonbreathDescription:
 	text "A strong breath"
 	next "attack."

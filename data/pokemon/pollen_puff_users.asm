@@ -5,6 +5,7 @@ PollenPuffUsers:
 	dp CUTIEFLY
 	dp RIBOMBEE
 	dp BUTTERFREE
+	dp LEDIAN
 	dp ODDISH
 	dp GLOOM
 	dp VILEPLUME
@@ -13,7 +14,4 @@ PollenPuffUsers:
 	dp SKIPLOOM
 	dp JUMPLUFF
 	dp CELEBI
-	dp CHIKORITA
-	dp CYNDAQUIL
-	dp TOTODILE
 	dw 0

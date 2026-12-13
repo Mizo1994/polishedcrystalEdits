@@ -10,7 +10,7 @@ BulbasaurEggSpeciesMoves:
 	db PETAL_DANCE
 	db LIGHT_SCREEN
 	db SAFEGUARD
-	db POWER_WHIP
+	db POWER_WHIP_WOOD_HAMMER
 	db $ff
 
 CharmanderEggSpeciesMoves:
@@ -345,7 +345,7 @@ BellsproutEggSpeciesMoves:
 	db SWORDS_DANCE
 	db REFLECT
 	db HEALINGLIGHT
-	db POWER_WHIP
+	db POWER_WHIP_WOOD_HAMMER
 	db $ff
 
 TentacoolEggSpeciesMoves:

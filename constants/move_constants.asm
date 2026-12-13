@@ -204,7 +204,7 @@
 	const ICY_WIND      ; $c4
 	const POWER_GEM     ; $c5
 	const WILD_CHARGE   ; $c6
-	const POWER_WHIP    ; $c7
+	const POWER_WHIP_WOOD_HAMMER    ; $c7
 	const OUTRAGE       ; $c8
 	const SANDSTORM     ; $c9
 	const GIGA_DRAIN    ; $ca
@@ -309,6 +309,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_LEAF_BLADE         ; (Drill Peck move ID, Leaf Blade users)
 	const ANIM_SHADOW_BONE        ; (Crabhammer move ID, Shadow Bone users)
 	const ANIM_AQUA_CUTTER        ; (Crabhammer move ID, Aqua Cutter users)
+	const ANIM_WOOD_HAMMER        ; (Power Whip move ID, Wood Hammer users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

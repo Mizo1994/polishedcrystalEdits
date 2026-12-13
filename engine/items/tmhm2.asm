@@ -412,6 +412,17 @@ GetMoveDesc:
 	ret
 
 .not_flame_charge
+	cp POWER_WHIP_WOOD_HAMMER
+	jr nz, .not_power_whip
+	; Power Whip's slot doubles as Wood Hammer
+	farcall GetPowerWhipFormIndex
+	and a
+	ld hl, PowerWhipDescription
+	ret z
+	ld hl, WoodHammerDescription
+	ret
+
+.not_power_whip
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
