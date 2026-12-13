@@ -1102,7 +1102,7 @@ endc
 	learnset 43, NIGHT_SLASH ; Aromatherapy → TM move
 	learnset 49, HEALINGLIGHT ; Rage Powder → new move
 	learnset 54, X_SCISSOR
-	learnset 58, CRABHAMMER_SHADOW_BONE
+	learnset 58, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 
 	evos_attacks Parasect
 	learnset 1, SHADOW_CLAW ; evolution move
@@ -1123,7 +1123,7 @@ endc
 	learnset 51, NIGHT_SLASH ; Aromatherapy → TM move
 	learnset 59, HEALINGLIGHT ; Rage Powder → new move
 	learnset 66, X_SCISSOR
-	learnset 69, CRABHAMMER_SHADOW_BONE
+	learnset 69, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 
 	evos_attacks Venonat
 	evo_data EVOLVE_LEVEL, 30, VENOMOTH
@@ -2160,6 +2160,7 @@ endc
 	learnset 31, AGILITY_ROCK_POLISH
 	learnset 33, NIGHT_SLASH
 	learnset 37, ACROBATICS
+	learnset 41, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 43, HI_JUMP_KICK ; Feint → new move
 	learnset 45, STEEL_WING_PSYSHIELD_BASH
 	learnset 47, DRILL_PECK_LEAF_BLADE ; Leaf Blade
@@ -2188,6 +2189,7 @@ else
 	learnset 40, ROCK_SMASH ; Brick Break
 endc
 	learnset 45, SWORDS_DANCE
+	learnset 47, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 50, BODY_SLAM ; Slam → TR move
 	learnset 55, POISON_JAB ; Leaf Blade → TR move
 	learnset 55, DRILL_PECK_LEAF_BLADE ; Leaf Blade
@@ -2555,13 +2557,13 @@ endc
 	learnset 11, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 15, METAL_CLAW
 	learnset 19, DIG_PHANTOM_FORCE_DIVE ; Mud Shot → egg move
-	learnset 21, CRABHAMMER_SHADOW_BONE
+	learnset 21, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	learnset 25, STOMP
 	learnset 28, ROCK_SMASH
 	learnset 29, PROTECT
 	learnset 31, X_SCISSOR ; Guillotine → TM move
 	learnset 35, CLOSE_COMBAT ; Slam → new move
-	learnset 39, CRABHAMMER_SHADOW_BONE ; Brine → Crabhammer
+	learnset 39, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Brine → Crabhammer
 	learnset 41, ANCIENTPOWER ; Crabhammer → HGSS tutor move
 	learnset 45, REVERSAL ; Flail → similar move
 	learnset 52, CROSS_CHOP ; Flail → similar move
@@ -2575,13 +2577,13 @@ endc
 	learnset 11, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 15, METAL_CLAW
 	learnset 19, DIG_PHANTOM_FORCE_DIVE ; Mud Shot → egg move
-	learnset 21, CRABHAMMER_SHADOW_BONE
+	learnset 21, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	learnset 25, STOMP
 	learnset 28, ROCK_SMASH
 	learnset 29, PROTECT
 	learnset 35, X_SCISSOR ; Guillotine → TM move
 	learnset 40, CLOSE_COMBAT ; Slam → new move
-	learnset 44, CRABHAMMER_SHADOW_BONE ; Brine → Crabhammer
+	learnset 44, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Brine → Crabhammer
 	learnset 48, ANCIENTPOWER ; Crabhammer → HGSS tutor move
 	learnset 54, REVERSAL ; Flail → similar move
 	learnset 55, CEASELESS_EDGE_STONE_AXE ; Rock Polish → Sandstorm
@@ -2788,7 +2790,7 @@ endc
 	learnset 21, BONEMERANG_DRAGON_DARTS
 	learnset 23, WILL_O_WISP
 	learnset 25, SING_HYPNOSIS_SPORE
-	learnset 27, CRABHAMMER_SHADOW_BONE ; Shadow Bone
+	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Shadow Bone
 	learnset 33, THRASH
 	learnset 37, KNOCK_OFF ; Fling → TM move
 	learnset 40, THUNDERPUNCH_THUNDER_FANG
@@ -3592,6 +3594,7 @@ endc
 	learnset 36, CEASELESS_EDGE_STONE_AXE
 	learnset 40, SCREECH ; Metal Sound → similar move
 	learnset 44, ANCIENTPOWER
+	learnset 46, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 48, GIGA_DRAIN ; Wring Out → TM move
 	learnset 56, IRON_HEAD ; new move
 	learnset 60, SHELL_SMASH ; new move
@@ -3610,6 +3613,7 @@ endc
 	learnset 36, MEGA_DRAIN
 	learnset 40, PSYCHO_CUT
 	learnset 48, SCREECH ; Metal Sound → similar move
+	learnset 52, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 56, ANCIENTPOWER
 	learnset 58, CEASELESS_EDGE_STONE_AXE
 	learnset 60, LEECH_LIFE_HORN_LEECH ; Wring Out → LGPE move
@@ -3876,7 +3880,7 @@ endc
 	learnset 1, GROWL
 	learnset 5, BONEMERANG_DRAGON_DARTS ; new move (test)
 	learnset 5, FLAME_CHARGE_ESPER_WING ; new move (test)
-	learnset 5, CRABHAMMER_SHADOW_BONE ; new move (test)
+	learnset 5, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; new move (test)
 	learnset 5, DRILL_PECK_LEAF_BLADE ; new move (test)
 	learnset 5, DRAGON_PULSE_POLLEN_PUFF ; new move (test)
 	learnset 5, STEEL_WING_PSYSHIELD_BASH ; new move (test)
@@ -3959,7 +3963,7 @@ endc
 	learnset 5, DRAGON_PULSE_POLLEN_PUFF ; new move (test)
 	learnset 5, STEEL_WING_PSYSHIELD_BASH ; new move (test)
 	learnset 5, FLAME_CHARGE_ESPER_WING ; new move (test)
-	learnset 5, CRABHAMMER_SHADOW_BONE ; new move (test)
+	learnset 5, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; new move (test)
 	learnset 5, BONEMERANG_DRAGON_DARTS ; new move (test)
 	learnset 5, TAUNT ; new move (test)
 	learnset 8, EMBER
@@ -4047,7 +4051,7 @@ endc
 	learnset 5, TAUNT ; new move (test)
 	learnset 5, DRILL_PECK_LEAF_BLADE ; new move (test)
 	learnset 5, DRAGON_PULSE_POLLEN_PUFF ; new move (test)
-	learnset 5, CRABHAMMER_SHADOW_BONE ; new move (test)
+	learnset 5, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; new move (test)
 	learnset 5, BONEMERANG_DRAGON_DARTS ; new move (test)
 	learnset 5, STEEL_WING_PSYSHIELD_BASH ; new move (test)
 	learnset 5, FLAME_CHARGE_ESPER_WING ; new move (test)
@@ -6614,6 +6618,7 @@ else
 	learnset 40, ROCK_SMASH ; Brick Break
 endc
 	learnset 45, SWORDS_DANCE
+	learnset 47, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 50, BODY_SLAM ; Slam → TR move
 	learnset 55, POISON_JAB ; Leaf Blade → TR move
 	learnset 55, DRILL_PECK_LEAF_BLADE ; Leaf Blade
@@ -7072,6 +7077,7 @@ endc
 	learnset 38, PSYCHO_CUT
 	learnset 41, FUTURE_SIGHT_METEOR_SHOWER
 	learnset 44, SUCKER_PUNCH
+	learnset 46, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 49, PROTECT ; Detect → Protect
 	learnset 52, NIGHT_SLASH
 	learnset 57, SWAGGER ; Me First → Swagger
@@ -7150,6 +7156,7 @@ endc
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
 	learnset 1, MUD_SLAP
 	learnset 1, BUG_BITE
+	learnset 24, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 
 	evos_attacks Golisopod
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
@@ -7162,6 +7169,7 @@ endc
 	learnset 20, REFLECT
 	learnset 22, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 24, SUCKER_PUNCH
+	learnset 24, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 26, TAUNT
 	learnset 28, SLASH
 	learnset 30, DRILL_RUN
@@ -8062,6 +8070,7 @@ endc
 	learnset 35, SWORDS_DANCE
 	learnset 38, PSYCHO_CUT
 	learnset 40, ZEN_HEADBUTT
+	learnset 42, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 45, SEED_BOMB
 	learnset 50, DRAIN_PUNCH
 	learnset 55, AGILITY_ROCK_POLISH
@@ -8078,6 +8087,7 @@ endc
 	learnset 22, SLASH
 	learnset 28, AQUA_TAIL
 	learnset 31, HEADBUTT
+	learnset 33, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 35, TAUNT
 	learnset 37, REST
 	learnset 40, HYDRO_PUMP
@@ -8099,6 +8109,7 @@ endc
 	learnset 30, AQUA_TAIL
 	learnset 33, HEADBUTT
 	learnset 35, TAUNT
+	learnset 37, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 40, REST
 	learnset 45, HYDRO_PUMP
 	learnset 49, ICY_WIND
@@ -8119,6 +8130,7 @@ endc
 	learnset 30, AQUA_TAIL
 	learnset 33, HEADBUTT
 	learnset 35, TAUNT
+	learnset 37, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 40, REST
 	learnset 45, HYDRO_PUMP
 	learnset 50, ICICLE_CRASH
@@ -8283,6 +8295,7 @@ endc
 	learnset 33, HEADBUTT
 	learnset 36, TAUNT
 	learnset 39, CEASELESS_EDGE_STONE_AXE
+	learnset 42, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 45, HYDRO_PUMP
 	learnset 50, CRUNCH
 	learnset 54, SWORDS_DANCE
@@ -8600,7 +8613,7 @@ endc
 	learnset 18, HEX
 	learnset 24, AGILITY_ROCK_POLISH
 	learnset 35, SHADOW_CLAW
-	learnset 39, CRABHAMMER_SHADOW_BONE
+	learnset 39, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	learnset 42, DRAGON_DANCE
 	learnset 48, DIG_PHANTOM_FORCE_DIVE
 	learnset 56, DRAGON_CLAW
@@ -8614,7 +8627,7 @@ endc
 	learnset 12, PURSUIT
 	learnset 18, HEX
 	learnset 24, AGILITY_ROCK_POLISH
-	learnset 39, CRABHAMMER_SHADOW_BONE
+	learnset 39, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	learnset 42, DRAGON_DANCE
 	learnset 52, DIG_PHANTOM_FORCE_DIVE
 	learnset 56, DRAGON_CLAW

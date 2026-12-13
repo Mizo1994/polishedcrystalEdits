@@ -1,5 +1,6 @@
 ; Crabhammer is a shared move slot: Shadow Bone (Ghost) for these Pokemon,
-; Crabhammer (Water) for everyone else. Both may lower the target's Defense.
+; Aqua Cutter (Water) for AquaCutterUsers, Crabhammer (Water) for everyone
+; else. All three may lower the target's Defense.
 
 ShadowBoneUsers:
 	dp MAROWAK, ALOLAN_FORM
@@ -8,5 +9,4 @@ ShadowBoneUsers:
 	dp DRAGAPULT
 	dp CHIKORITA
 	dp CYNDAQUIL
-	dp TOTODILE
 	dw 0

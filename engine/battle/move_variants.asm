@@ -35,6 +35,7 @@ INCLUDE "data/pokemon/psyshield_bash_users.asm"
 INCLUDE "data/pokemon/esper_wing_users.asm"
 INCLUDE "data/pokemon/leaf_blade_users.asm"
 INCLUDE "data/pokemon/shadow_bone_users.asm"
+INCLUDE "data/pokemon/aqua_cutter_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -282,9 +283,12 @@ MoveStatVariants:
 	db DRILL_PECK_LEAF_BLADE
 	dw LeafBladeUsers
 	db GRASS, 0
-	db CRABHAMMER_SHADOW_BONE
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers
 	db GHOST, 100
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	dw AquaCutterUsers
+	db WATER, 100
 	db 0
 
 GetMoveVariantStats::
@@ -748,8 +752,10 @@ MoveNameVariants:
 	dw EsperWingUsers, .EsperWing
 	db DRILL_PECK_LEAF_BLADE
 	dw LeafBladeUsers, .LeafBlade
-	db CRABHAMMER_SHADOW_BONE
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers, .ShadowBone
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	dw AquaCutterUsers, .AquaCutter
 	db FIRE_PUNCH_FIRE_FANG
 	dw ElemFangUsers, .FireFang
 	db ICE_PUNCH_ICE_FANG
@@ -793,6 +799,7 @@ MoveNameVariants:
 .EsperWing:   db "Esper Wing@"
 .LeafBlade:   db "Leaf Blade@"
 .ShadowBone:  db "Shadow Bone@"
+.AquaCutter:  db "Aqua Cutter@"
 .FireFang:    db "Fire Fang@"
 .IceFang:     db "Ice Fang@"
 .ThunderFang: db "Thunder Fang@"
