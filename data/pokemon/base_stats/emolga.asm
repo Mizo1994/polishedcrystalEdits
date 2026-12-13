@@ -1,4 +1,4 @@
-	bst 428,  55,  75,  60,  75,  60, 103
+	bst 458,  65,  85,  60,  85,  60, 103
 	;   bst   hp  atk  def  sat  sdf  spe
 
 	db ELECTRIC, FLYING ; type

@@ -1,4 +1,4 @@
-	bst 431,  67,  58,  57,  81,  67, 101
+	bst 451,  67,  58,  67,  81,  77, 101
 	;   bst   hp  atk  def  sat  sdf  spe
 
 	db ELECTRIC, FAIRY ; type
