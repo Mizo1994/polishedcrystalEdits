@@ -412,6 +412,16 @@ MiniIconPointers:
 	mini_icon Vibrava
 	mini_icon Flygon
 	mini_icon Mawile
+	mini_icon Emolga
+	mini_icon Charcadet
+	mini_icon Armarouge
+	mini_icon Ceruledge
+	mini_icon Dedenne
+	mini_icon Torchic
+	mini_icon Combusken
+	mini_icon Blaziken
+	mini_icon Mudbray
+	mini_icon Mudsdale
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

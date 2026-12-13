@@ -1001,8 +1001,8 @@ SurfDescription:
 	done
 
 HydroPumpDescription:
-	text "A powerful Water-"
-	next "type attack."
+	text "A powerful blast"
+	next "of water or fire."
 	done
 
 LeafBladeDescription:

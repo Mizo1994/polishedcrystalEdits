@@ -26,4 +26,5 @@ PhantomForceUsers:
 	dp ROWLET
 	dp DARTRIX
 	dp DECIDUEYE
+	dp CERULEDGE
 	dw 0

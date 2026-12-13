@@ -1977,6 +1977,56 @@ MawileMini::     INCBIN "gfx/minis/mawile.2bpp.lzp"
 MawileMiniMask:: INCBIN "gfx/minis/mawile_mask.1bpp.lzp"
 MawileIcon::     INCBIN "gfx/icons/mawile.2bpp.lzp"
 
+SECTION "Emolga Mini Icon", ROMX
+EmolgaMini::     INCBIN "gfx/minis/emolga.2bpp.lzp"
+EmolgaMiniMask:: INCBIN "gfx/minis/emolga_mask.1bpp.lzp"
+EmolgaIcon::     INCBIN "gfx/icons/emolga.2bpp.lzp"
+
+SECTION "Charcadet Mini Icon", ROMX
+CharcadetMini::     INCBIN "gfx/minis/charcadet.2bpp.lzp"
+CharcadetMiniMask:: INCBIN "gfx/minis/charcadet_mask.1bpp.lzp"
+CharcadetIcon::     INCBIN "gfx/icons/charcadet.2bpp.lzp"
+
+SECTION "Armarouge Mini Icon", ROMX
+ArmarougeMini::     INCBIN "gfx/minis/armarouge.2bpp.lzp"
+ArmarougeMiniMask:: INCBIN "gfx/minis/armarouge_mask.1bpp.lzp"
+ArmarougeIcon::     INCBIN "gfx/icons/armarouge.2bpp.lzp"
+
+SECTION "Ceruledge Mini Icon", ROMX
+CeruledgeMini::     INCBIN "gfx/minis/ceruledge.2bpp.lzp"
+CeruledgeMiniMask:: INCBIN "gfx/minis/ceruledge_mask.1bpp.lzp"
+CeruledgeIcon::     INCBIN "gfx/icons/ceruledge.2bpp.lzp"
+
+SECTION "Dedenne Mini Icon", ROMX
+DedenneMini::     INCBIN "gfx/minis/dedenne.2bpp.lzp"
+DedenneMiniMask:: INCBIN "gfx/minis/dedenne_mask.1bpp.lzp"
+DedenneIcon::     INCBIN "gfx/icons/dedenne.2bpp.lzp"
+
+SECTION "Torchic Mini Icon", ROMX
+TorchicMini::     INCBIN "gfx/minis/torchic.2bpp.lzp"
+TorchicMiniMask:: INCBIN "gfx/minis/torchic_mask.1bpp.lzp"
+TorchicIcon::     INCBIN "gfx/icons/torchic.2bpp.lzp"
+
+SECTION "Combusken Mini Icon", ROMX
+CombuskenMini::     INCBIN "gfx/minis/combusken.2bpp.lzp"
+CombuskenMiniMask:: INCBIN "gfx/minis/combusken_mask.1bpp.lzp"
+CombuskenIcon::     INCBIN "gfx/icons/combusken.2bpp.lzp"
+
+SECTION "Blaziken Mini Icon", ROMX
+BlazikenMini::     INCBIN "gfx/minis/blaziken.2bpp.lzp"
+BlazikenMiniMask:: INCBIN "gfx/minis/blaziken_mask.1bpp.lzp"
+BlazikenIcon::     INCBIN "gfx/icons/blaziken.2bpp.lzp"
+
+SECTION "Mudbray Mini Icon", ROMX
+MudbrayMini::     INCBIN "gfx/minis/mudbray.2bpp.lzp"
+MudbrayMiniMask:: INCBIN "gfx/minis/mudbray_mask.1bpp.lzp"
+MudbrayIcon::     INCBIN "gfx/icons/mudbray.2bpp.lzp"
+
+SECTION "Mudsdale Mini Icon", ROMX
+MudsdaleMini::     INCBIN "gfx/minis/mudsdale.2bpp.lzp"
+MudsdaleMiniMask:: INCBIN "gfx/minis/mudsdale_mask.1bpp.lzp"
+MudsdaleIcon::     INCBIN "gfx/icons/mudsdale.2bpp.lzp"
+
 SECTION "Goomy Mini Icon", ROMX
 GoomyMini::     INCBIN "gfx/minis/goomy.2bpp.lzp"
 GoomyMiniMask:: INCBIN "gfx/minis/goomy_mask.1bpp.lzp"

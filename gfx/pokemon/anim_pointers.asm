@@ -408,6 +408,16 @@ AnimationPointers:
 	dw VibravaAnimation
 	dw FlygonAnimation
 	dw MawileAnimation
+	dw EmolgaAnimation
+	dw CharcadetAnimation
+	dw ArmarougeAnimation
+	dw CeruledgeAnimation
+	dw DedenneAnimation
+	dw TorchicAnimation
+	dw CombuskenAnimation
+	dw BlazikenAnimation
+	dw MudbrayAnimation
+	dw MudsdaleAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation

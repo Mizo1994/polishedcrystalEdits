@@ -71,7 +71,7 @@ endc
 	add_tm STEEL_WING_PSYSHIELD_BASH   ; $2e
 	add_tm ROCK_SLIDE   ; $2f
 	add_tm DAZZLINGLEAM ; $30
-	add_tm LEECH_LIFE_HORN_LEECH   ; $31
+	add_tm LEECH_LIFE_HORN_LEECH_BITTER_BLADE   ; $31
 	add_tm ROOST        ; $32
 	add_tm FOCUS_BLAST  ; $33
 	add_tm ENERGY_BALL  ; $34

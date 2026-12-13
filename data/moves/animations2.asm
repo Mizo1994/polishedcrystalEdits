@@ -1215,6 +1215,97 @@ BattleAnim2_WoodHammer:
 	anim_wait 60
 	anim_ret
 
+BattleAnim2_ArmorCannon:
+	; Armarouge glows as it charges its arm cannons, fires Hydro Pump's jet as a
+	; stream of blazing shots, and the armor pieces burst into fiery explosions
+	; all over the target
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_FIRE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_FIRE
+	anim_3gfx ANIM_GFX_FIRE, ANIM_GFX_WATER_BALL, ANIM_GFX_EXPLOSION
+	anim_battlergfx_2row
+	anim_bgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING, $0, BG_EFFECT_USER, $20
+	anim_sound 0, 0, SFX_EMBER
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 36, 108, $6
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 60, 108, $8
+	anim_wait 8
+	anim_sound 0, 0, SFX_EMBER
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 28, 108, $8
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 52, 108, $6
+	anim_wait 16
+	anim_incbgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $2, $0
+.loop
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_HYDRO_PUMP_SHOT, 64, 88, $6
+	anim_wait 1
+	anim_obj ANIM_OBJ_HYDRO_PUMP_SHOT, 64, 88, $6
+	anim_wait 1
+	anim_loop 14, .loop
+	anim_wait 6
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $24
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1, -14, 4,   4, 0, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1,  14, 4,   9, 0, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1, -14, 4,   9, 0, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1,  14, 4,   4, 0, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1, -16, 4,   6, 4, $0
+	anim_wait 24
+	anim_ret
+
+BattleAnim2_BitterBlade:
+	; Ceruledge's blades of spectral blue flame: three Leaf Blade-style cuts,
+	; each leaving ghostly flames on the target, then the flames' energy is
+	; drained back into the user
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_WILL_O_WISP
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_WILL_O_WISP
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_WILL_O_WISP
+	anim_3gfx ANIM_GFX_CUT, ANIM_GFX_FIRE, ANIM_GFX_CHARGE
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 150, 40, $0
+	anim_obj ANIM_OBJ_BURNED, 136, 56, $10
+	anim_wait 24
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 118, 40, $0
+	anim_obj ANIM_OBJ_BURNED, 136, 56, $90
+	anim_wait 24
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_obj ANIM_OBJ_CUT_LONG_UP_RIGHT, 120, 68, $0
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_SACRED_FIRE, 136, 68, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_SACRED_FIRE, 128, 68, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_SACRED_FIRE, 144, 68, $0
+	anim_wait 16
+.loop
+	anim_sound 6, 3, SFX_WATER_GUN
+	anim_obj ANIM_OBJ_ABSORB, 128, 48, $2
+	anim_wait 3
+	anim_sound 6, 3, SFX_WATER_GUN
+	anim_obj ANIM_OBJ_ABSORB, 136, 64, $3
+	anim_wait 4
+	anim_sound 6, 3, SFX_WATER_GUN
+	anim_obj ANIM_OBJ_ABSORB, 136, 32, $4
+	anim_wait 3
+	anim_loop 4, .loop
+	anim_wait 32
+	anim_ret
+
 BattleAnim2_AquaCutter:
 	; Leaf Blade's three slashes in water blue, with bubble splashes in place
 	; of the leaves and a spray of droplets on the last cut

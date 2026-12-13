@@ -36,6 +36,8 @@ INCLUDE "data/pokemon/esper_wing_users.asm"
 INCLUDE "data/pokemon/leaf_blade_users.asm"
 INCLUDE "data/pokemon/shadow_bone_users.asm"
 INCLUDE "data/pokemon/aqua_cutter_users.asm"
+INCLUDE "data/pokemon/armor_cannon_users.asm"
+INCLUDE "data/pokemon/bitter_blade_users.asm"
 INCLUDE "data/pokemon/wood_hammer_users.asm"
 
 MilkDrinkUsers:
@@ -263,7 +265,7 @@ MoveStatVariants:
 	db DIG_PHANTOM_FORCE_DIVE
 	dw DiveUsers
 	db WATER, 0
-	db LEECH_LIFE_HORN_LEECH
+	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	dw HornLeechUsers
 	db GRASS, 0
 	db OCTAZOOKA_MIRROR_SHOT
@@ -290,6 +292,12 @@ MoveStatVariants:
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw AquaCutterUsers
 	db WATER, 100
+	db HYDRO_PUMP_ARMOR_CANNON
+	dw ArmorCannonUsers
+	db FIRE, 90
+	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	dw BitterBladeUsers
+	db FIRE, 0
 	db 0
 
 GetMoveVariantStats::
@@ -735,7 +743,7 @@ MoveNameVariants:
 	dw PhantomForceUsers, .PhantomForce
 	db DIG_PHANTOM_FORCE_DIVE
 	dw DiveUsers, .Dive
-	db LEECH_LIFE_HORN_LEECH
+	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	dw HornLeechUsers, .HornLeech
 	db OCTAZOOKA_MIRROR_SHOT
 	dw MirrorShotUsers, .MirrorShot
@@ -757,6 +765,10 @@ MoveNameVariants:
 	dw ShadowBoneUsers, .ShadowBone
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw AquaCutterUsers, .AquaCutter
+	db HYDRO_PUMP_ARMOR_CANNON
+	dw ArmorCannonUsers, .ArmorCannon
+	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	dw BitterBladeUsers, .BitterBlade
 	db POWER_WHIP_WOOD_HAMMER
 	dw WoodHammerUsers, .WoodHammer
 	db FIRE_PUNCH_FIRE_FANG
@@ -804,6 +816,8 @@ MoveNameVariants:
 .LeafBlade:   db "Leaf Blade@"
 .ShadowBone:  db "Shadow Bone@"
 .AquaCutter:  db "Aqua Cutter@"
+.ArmorCannon: db "Armor Cannon@"
+.BitterBlade: db "Bitter Blade@"
 .FireFang:    db "Fire Fang@"
 .IceFang:     db "Ice Fang@"
 .ThunderFang: db "Thunder Fang@"

@@ -412,6 +412,16 @@ PokemonPicPointers::
 	pics Vibrava
 	pics Flygon
 	pics Mawile
+	pics Emolga
+	pics Charcadet
+	pics Armarouge
+	pics Ceruledge
+	pics Dedenne
+	pics Torchic
+	pics Combusken
+	pics Blaziken
+	pics Mudbray
+	pics Mudsdale
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

@@ -341,7 +341,7 @@ MachopEggSpeciesMoves:
 BellsproutEggSpeciesMoves:
 	dp BELLSPROUT, PLAIN_FORM
 	db ENCORE
-	db LEECH_LIFE_HORN_LEECH
+	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	db SWORDS_DANCE
 	db REFLECT
 	db HEALINGLIGHT
@@ -616,7 +616,7 @@ HorseaEggSpeciesMoves:
 GoldeenEggSpeciesMoves:
 	dp GOLDEEN, PLAIN_FORM
 	db AQUA_TAIL
-	db HYDRO_PUMP
+	db HYDRO_PUMP_ARMOR_CANNON
 	db SIGNAL_BEAM
 	db PSYBEAM
 	db QUICK_ATTACK
@@ -743,7 +743,7 @@ TotodileEggSpeciesMoves:
 	db CRUNCH
 	db SNARL ;SNARL
 	db THRASH
-	db HYDRO_PUMP
+	db HYDRO_PUMP_ARMOR_CANNON
 	db ANCIENTPOWER
 	db ROCK_SLIDE
 	db WATER_PULSE
@@ -885,7 +885,7 @@ SunkernEggSpeciesMoves:
 YanmaEggSpeciesMoves:
 	dp YANMA, PLAIN_FORM
 	db FEINT_ATTACK
-	db LEECH_LIFE_HORN_LEECH
+	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	db SIGNAL_BEAM
 	db REVERSAL
 	db $ff
@@ -1274,7 +1274,7 @@ MantykeEggSpeciesMoves:
 	dp MANTYKE, PLAIN_FORM
 	db HAZE
 	db MIRROR_COAT
-	db HYDRO_PUMP
+	db HYDRO_PUMP_ARMOR_CANNON
 	db SIGNAL_BEAM
 	db GUNK_SHOT
 	db $ff
@@ -1576,6 +1576,50 @@ MawileEggSpeciesMoves:
 	db THUNDERPUNCH_THUNDER_FANG
 	db POISON_FANG
 	db SUCKER_PUNCH
+	db $ff
+
+EmolgaEggSpeciesMoves:
+	dp EMOLGA, PLAIN_FORM
+	db AIR_SLASH
+	db CHARM
+	db IRON_TAIL
+	db SHOCKWAVE
+	db BATON_PASS
+	db $ff
+
+CharcadetEggSpeciesMoves:
+	dp CHARCADET, PLAIN_FORM
+	db DESTINY_BOND
+	db DISABLE
+	db HEX
+	db PAIN_SPLIT
+	db FLARE_BLITZ
+	db $ff
+
+DedenneEggSpeciesMoves:
+	dp DEDENNE, PLAIN_FORM
+	db THIEF
+	db DISARM_VOICE
+	db AGILITY_ROCK_POLISH
+	db $ff
+
+TorchicEggSpeciesMoves:
+	dp TORCHIC, PLAIN_FORM
+	db COUNTER
+	db CURSE
+	db AGILITY_ROCK_POLISH
+	db LOW_KICK
+	db NIGHT_SLASH
+	db REVERSAL
+	db BATON_PASS
+	db $ff
+
+MudbrayEggSpeciesMoves:
+	dp MUDBRAY, PLAIN_FORM
+	db CLOSE_COMBAT
+	db LOW_KICK
+	db REVERSAL
+	db ROCK_THROW
 	db $ff
 
 NoEggSpeciesMoves:

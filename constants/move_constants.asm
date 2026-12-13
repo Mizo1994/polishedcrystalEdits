@@ -61,7 +61,7 @@
 	const FLAMETHROWER  ; $35
 	const CALM_MIND     ; $36
 	const WATER_GUN     ; $37
-	const HYDRO_PUMP    ; $38
+	const HYDRO_PUMP_ARMOR_CANNON    ; $38
 	const SURF          ; $39
 	const ICE_BEAM      ; $3a
 	const BLIZZARD      ; $3b
@@ -146,7 +146,7 @@
 	const DREAM_EATER   ; $8a
 	const POISON_JAB    ; $8b
 	const BULLET_PUNCH  ; $8c
-	const LEECH_LIFE_HORN_LEECH    ; $8d
+	const LEECH_LIFE_HORN_LEECH_BITTER_BLADE    ; $8d
 	const DRAINING_KISS ; $8e
 	const BRAVE_BIRD    ; $8f
 	const FIERY_DANCE ; $90
@@ -310,6 +310,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SHADOW_BONE        ; (Crabhammer move ID, Shadow Bone users)
 	const ANIM_AQUA_CUTTER        ; (Crabhammer move ID, Aqua Cutter users)
 	const ANIM_WOOD_HAMMER        ; (Power Whip move ID, Wood Hammer users)
+	const ANIM_ARMOR_CANNON       ; (Hydro Pump move ID, Armor Cannon users)
+	const ANIM_BITTER_BLADE       ; (Leech Life move ID, Bitter Blade users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

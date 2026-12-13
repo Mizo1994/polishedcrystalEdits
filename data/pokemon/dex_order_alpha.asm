@@ -18,6 +18,7 @@ AlphabeticalPokedexOrder:
 	dp ARCANINE
 	dp ARCTIBAX
 	dp ARIADOS
+	dp ARMAROUGE
 	dp ARTICUNO
 	dp AVALUGG
 	dp AXEW
@@ -33,6 +34,7 @@ AlphabeticalPokedexOrder:
 	dp BELLSPROUT
 	dp BERGMITE
 	dp BLASTOISE
+	dp BLAZIKEN
 	dp BLISSEY
 	dp BONSLY
 	dp BRAVIARY
@@ -43,7 +45,9 @@ AlphabeticalPokedexOrder:
 	dp BUTTERFREE
 	dp CATERPIE
 	dp CELEBI
+	dp CERULEDGE
 	dp CHANSEY
+	dp CHARCADET
 	dp CHARIZARD
 	dp CHARJABUG
 	dp CHARMANDER
@@ -56,6 +60,7 @@ AlphabeticalPokedexOrder:
 	dp CLEFFA
 	dp CLODSIRE
 	dp CLOYSTER
+	dp COMBUSKEN
 	dp CORSOLA
 	dp CROAGUNK
 	dp CROBAT
@@ -66,6 +71,7 @@ AlphabeticalPokedexOrder:
 	dp CYNDAQUIL
 	dp DARTRIX
 	dp DECIDUEYE
+	dp DEDENNE
 	dp DEINO
 	dp DELIBIRD
 	dp DEWGONG
@@ -94,6 +100,7 @@ AlphabeticalPokedexOrder:
 	dp ELECTIVIRE
 	dp ELECTRODE
 	dp ELEKID
+	dp EMOLGA
 	dp ENTEI
 	dp ESPATHRA
 	dp ESPEON
@@ -235,6 +242,8 @@ AlphabeticalPokedexOrder:
 	dp MOLTRES
 	dp MR__MIME
 	dp MR__RIME
+	dp MUDBRAY
+	dp MUDSDALE
 	dp MUK
 	dp MUNCHLAX
 	dp MURKROW
@@ -362,6 +371,7 @@ AlphabeticalPokedexOrder:
 	dp TOGEKISS
 	dp TOGEPI
 	dp TOGETIC
+	dp TORCHIC
 	dp TORKOAL
 	dp TORRACAT
 	dp TOTODILE

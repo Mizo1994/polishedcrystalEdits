@@ -408,4 +408,14 @@ NewPokedexOrder:
 	dp VIBRAVA
 	dp FLYGON
 	dp MAWILE
+	dp EMOLGA
+	dp CHARCADET
+	dp ARMAROUGE
+	dp CERULEDGE
+	dp DEDENNE
+	dp TORCHIC
+	dp COMBUSKEN
+	dp BLAZIKEN
+	dp MUDBRAY
+	dp MUDSDALE
 	assert_table_length NUM_POKEMON

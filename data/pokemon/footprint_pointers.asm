@@ -409,6 +409,16 @@ FootprintPointers::
 	fardw YanmaFootprint
 	fardw CharizardFootprint
 	fardw SneaselFootprint
+	fardw PikachuFootprint
+	fardw CharcadetFootprint
+	fardw ArmarougeFootprint
+	fardw CeruledgeFootprint
+	fardw DedenneFootprint
+	fardw TorchicFootprint
+	fardw CombuskenFootprint
+	fardw BlazikenFootprint
+	fardw MudbrayFootprint
+	fardw MudsdaleFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

@@ -415,4 +415,14 @@ PokemonCries::
 	mon_cry CRY_SLUGMA,       $2c2,   $0f3 ; Vibrava
 	mon_cry CRY_KRABBY,       $cda,   $132 ; Flygon
 	mon_cry CRY_KRABBY,      -$2c4,   $0a0 ; Mawile
+	mon_cry CRY_PICHU,        $07e,   $0c0 ; Emolga
+	mon_cry CRY_CYNDAQUIL,     $1e0,   $0e0 ; Charcadet
+	mon_cry CRY_MAGMORTAR,     $020,   $110 ; Armarouge
+	mon_cry CRY_WEAVILE,      -$0c0,   $130 ; Ceruledge
+	mon_cry CRY_PICHU,         $0a0,   $0a0 ; Dedenne
+	mon_cry CRY_PIDGEY,        $0e0,   $0a0 ; Torchic
+	mon_cry CRY_PIDGEOTTO,     $040,   $0f0 ; Combusken
+	mon_cry CRY_PIDGEOTTO,    -$060,   $170 ; Blaziken
+	mon_cry CRY_DONPHAN,       $0c0,   $0e0 ; Mudbray
+	mon_cry CRY_WYRDEER,      -$080,   $140 ; Mudsdale
 	assert_table_length NUM_SPECIES
