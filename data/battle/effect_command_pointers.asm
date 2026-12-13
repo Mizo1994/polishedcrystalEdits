@@ -139,6 +139,7 @@ BattleCommandPointers:
 	command stickyweb
 	command wish
 	command taunt
+	command armorcannondrop
 	command roost
 	command skillswap
 	command trick

@@ -81,7 +81,7 @@ endc
 	move FLAMETHROWER,    EFFECT_BURN_HIT,           90, FIRE,      100, 15,  20, SPECIAL
 	move CALM_MIND,       EFFECT_CALM_MIND,           0, PSYCHIC,    -1, 20,   0, STATUS
 	move WATER_GUN,       EFFECT_NORMAL_HIT,         40, WATER,     100, 25,   0, SPECIAL
-	move HYDRO_PUMP_ARMOR_CANNON,      EFFECT_NORMAL_HIT,        120, WATER,      85,  5,   0, SPECIAL
+	move HYDRO_PUMP_ARMOR_CANNON,      EFFECT_ARMOR_CANNON,        120, WATER,      85,  5,   0, SPECIAL
 	move SURF,            EFFECT_NORMAL_HIT,         90, WATER,     100, 15,   0, SPECIAL
 	move ICE_BEAM,        EFFECT_FREEZE_HIT,         90, ICE,       100, 10,  30, SPECIAL
 	move BLIZZARD,        EFFECT_FREEZE_HIT,        110, ICE,        75,  5, 100, SPECIAL

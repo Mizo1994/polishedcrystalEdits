@@ -1606,6 +1606,28 @@ Taunt:
 	taunt
 	endmove
 
+ArmorCannonEffect:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	armorcannondrop
+	posthiteffects
+	endmove
+
 StickyWeb:
 	checkobedience
 	usedmovetext

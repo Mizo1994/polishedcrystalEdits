@@ -5386,6 +5386,19 @@ _RaiseStat:
 	or STAT_CANMISS | STAT_SILENT
 	jr ChangeStat
 
+BattleCommand_armorcannondrop:
+; Armor Cannon users lower their own Defense and Sp. Def by 1 stage after the hit.
+	call GetMoveUserSpeciesForm
+	ld hl, ArmorCannonUsers
+	farcall CheckSpeciesInList
+	ret nc
+	ld a, STAT_LOWER
+	ld b, DEFENSE
+	call ChangeStat
+	ld a, STAT_LOWER
+	ld b, SP_DEFENSE
+	jmp ChangeStat
+
 BattleCommand_lowerstat:
 	ld b, -1
 LowerStat:

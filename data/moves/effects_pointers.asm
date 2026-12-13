@@ -162,4 +162,5 @@ MoveEffectsPointers:
 	dw StickyWeb
 	dw Wish
 	dw Taunt
+	dw ArmorCannonEffect
 	assert_table_length NUM_MOVE_EFECTS
