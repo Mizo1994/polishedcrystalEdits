@@ -118,35 +118,17 @@ Special_PlayersHousePC:
 	ret
 
 BugContestJudging:
+; Places 1-3 store their placing in wBugContestOfficerPrize;
+; BugContestChoosePrize then replaces it with the item the player picks.
 	farcall _BugContestJudging
 	ld a, b
 	ldh [hScriptVar], a
-	dec a
-	jr z, .firstplace
-	dec a
-	jr z, .secondplace
-	dec a
-	jr z, .thirdplace
+	cp 4
+	jr c, .finish
 	ld a, SHED_SHELL
-	jr .finish
-.firstplace
-	ld hl, .FirstPlacePrizes
-	call GetValueByTimeOfDay
-	jr .finish
-.secondplace
-	ld a, EVERSTONE
-	jr .finish
-.thirdplace
-	ld a, SITRUS_BERRY
 .finish
 	ld [wBugContestOfficerPrize], a
 	ret
-
-.FirstPlacePrizes:
-	db SHINY_STONE ; morn
-	db SUN_STONE   ; day
-	db DUSK_STONE  ; eve
-	db MOON_STONE  ; nite
 
 MapRadio:
 	ldh a, [hScriptVar]

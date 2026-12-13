@@ -482,3 +482,101 @@ Special_CheckBugContestContestantFlag:
 	call EventFlagAction
 	pop de
 	ret
+
+BugContestChoosePrize:
+; Let a top-3 finisher pick their prize from a list.
+; In: [wBugContestOfficerPrize] = placing (1-3)
+; Out: [wBugContestOfficerPrize] = chosen item
+	ld a, [wBugContestOfficerPrize]
+	ld hl, .FirstPlacePrizes
+	dec a
+	jr z, .got_list
+	ld hl, .SecondPlacePrizes
+	dec a
+	jr z, .got_list
+	ld hl, .ThirdPlacePrizes
+.got_list
+	ld de, wBugContestPrizeItems
+	ld c, 0
+.copy
+	ld a, [hli]
+	ld [de], a
+	inc de
+	cp -1
+	jr z, .copied
+	inc c
+	jr .copy
+.copied
+	ld a, c
+	ld [wBugContestPrizeCount], a
+
+	call LoadStandardMenuHeader
+	xor a
+	ld [wMenuScrollPosition], a
+	inc a
+	ld [wMenuSelection], a
+.loop
+	ld hl, .MenuHeader
+	call CopyMenuHeader
+	ld a, [wMenuSelection]
+	ld [wMenuCursorBuffer], a
+	xor a
+	assert NO_BG_MAP_TRANSFER == 0
+	ldh [hBGMapMode], a
+	call InitScrollingMenu
+	call UpdateSprites
+	call ScrollingMenu
+	; a prize must be chosen: ignore B and Cancel
+	ld a, [wMenuJoypad]
+	cp PAD_B
+	jr z, .loop
+	ld a, [wMenuSelection]
+	cp -1
+	jr z, .loop
+	ld [wBugContestOfficerPrize], a
+	jmp ExitMenu
+
+.MenuHeader:
+	db MENU_BACKUP_TILES
+	menu_coords 1, 1, 16, 10
+	dw .MenuData
+	db 1 ; default option
+
+	db 0
+
+.MenuData:
+	db SCROLLINGMENU_DISPLAY_ARROWS ; flags
+	db 4, 0 ; rows, columns
+	db SCROLLINGMENU_ITEMS_NORMAL ; item format
+	dbw 0, wBugContestPrizeCount
+	dba PlaceMenuItemName
+	dba NULL
+	dba NULL
+
+.FirstPlacePrizes:
+	db THUNDERSTONE
+	db FIRE_STONE
+	db WATER_STONE
+	db LEAF_STONE
+	db ICE_STONE
+	db MOON_STONE
+	db SUN_STONE
+	db DUSK_STONE
+	db SHINY_STONE
+	db ODD_SOUVENIR
+	db -1
+
+.SecondPlacePrizes:
+	db WATER_STONE
+	db FIRE_STONE
+	db THUNDERSTONE
+	db -1
+
+.ThirdPlacePrizes:
+	db HP_UP
+	db PROTEIN
+	db IRON
+	db CARBOS
+	db CALCIUM
+	db ZINC
+	db -1

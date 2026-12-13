@@ -22,6 +22,7 @@ SpecialsPointers::
 
 ; Map Events
 	add_special BugContestJudging
+	add_special BugContestChoosePrize
 	add_special CheckPartyFullAfterContest
 	add_special ContestDropOffMons
 	add_special ContestReturnMons

@@ -394,10 +394,9 @@ BugContestResultsScript:
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 .SecondPlace
 .ThirdPlace
-	readmem wBugContestOfficerPrize
-	getitemname USE_SCRIPT_VAR, STRING_BUFFER_4
 	farwritetext ContestResults_PlayerWonAPrizeText
-	waitbutton
+	special BugContestChoosePrize
+	waitsfx
 	readmem wBugContestOfficerPrize
 	verbosegiveitem ITEM_FROM_MEM, iftruefwd .GotWinnersPrize
 	farwritetext BugContestPrizeNoRoomText

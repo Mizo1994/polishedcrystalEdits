@@ -7,10 +7,7 @@ DerekPhoneScript1:
 	ifequalfwd $0, .NoContest
 	checkflag ENGINE_DAILY_BUG_CONTEST
 	iftruefwd .NoContest
-	readvar VAR_WEEKDAY
-	ifequalfwd TUESDAY, .ContestToday
-	ifequalfwd THURSDAY, .ContestToday
-	ifequalfwd SATURDAY, .ContestToday
+	sjumpfwd .ContestToday
 
 .NoContest:
 	farsjump DerekHangUpScript
@@ -29,10 +26,7 @@ DerekPhoneScript2:
 	ifequalfwd $0, .NoContest
 	checkflag ENGINE_DAILY_BUG_CONTEST
 	iftruefwd .NoContest
-	readvar VAR_WEEKDAY
-	ifequalfwd TUESDAY, .ContestToday
-	ifequalfwd THURSDAY, .ContestToday
-	ifequalfwd SATURDAY, .ContestToday
+	sjumpfwd .ContestToday
 
 .NoContest:
 	farscall PhoneScript_Random4
