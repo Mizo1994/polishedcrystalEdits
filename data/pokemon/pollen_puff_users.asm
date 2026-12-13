@@ -13,4 +13,10 @@ PollenPuffUsers:
 	dp SKIPLOOM
 	dp JUMPLUFF
 	dp CELEBI
+	dp CHIKORITA
+	dp BAYLEEF
+	dp MEGANIUM
+	dp BULBASAUR
+	dp IVYSAUR
+	dp VENUSAUR
 	dw 0

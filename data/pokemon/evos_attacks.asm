@@ -95,11 +95,13 @@ EvosAttacks::
 	learnset 17, ACID ; Sludge → closest available Poison move
 	learnset 19, RAZOR_LEAF
 	learnset 21, BODY_SLAM ; Sweet Scent → Take Down
+	learnset 23, DRAGON_PULSE_POLLEN_PUFF ; new move (Pollen Puff)
 	learnset 25, GROWTH_WORK_UP
 	learnset 27, DOUBLE_EDGE
 	learnset 29, EARTH_POWER ; Nature Power → Earth Power
 	learnset 31, ANCIENTPOWER ; Worry Seed → event move
 	learnset 33, HEALINGLIGHT ; Synthesis → similar move
+	learnset 35, DRILL_PECK_LEAF_BLADE ; new move (Leaf Blade)
 	learnset 37, SEED_BOMB
 	learnset 43, SLUDGE_BOMB ; TM move
 	learnset 50, POWER_WHIP
@@ -116,11 +118,13 @@ EvosAttacks::
 	learnset 18, ACID ; Sludge → closest available Poison move
 	learnset 20, RAZOR_LEAF
 	learnset 23, BODY_SLAM ; Sweet Scent → Take Down
+	learnset 26, DRAGON_PULSE_POLLEN_PUFF ; new move (Pollen Puff)
 	learnset 28, GROWTH_WORK_UP
 	learnset 31, DOUBLE_EDGE
 	learnset 34, EARTH_POWER ; Nature Power → Earth Power
 	learnset 36, ANCIENTPOWER ; Worry Seed → event move
 	learnset 39, HEALINGLIGHT ; Synthesis → similar move
+	learnset 41, DRILL_PECK_LEAF_BLADE ; new move (Leaf Blade)
 	learnset 44, SEED_BOMB
 	learnset 50, SLUDGE_BOMB ; TM move
 	learnset 60, POWER_WHIP
@@ -139,11 +143,13 @@ EvosAttacks::
 	learnset 18, ACID ; Sludge → closest available Poison move
 	learnset 20, RAZOR_LEAF
 	learnset 23, BODY_SLAM ; Sweet Scent → Take Down
+	learnset 26, DRAGON_PULSE_POLLEN_PUFF ; new move (Pollen Puff)
 	learnset 28, GROWTH_WORK_UP
 	learnset 31, DOUBLE_EDGE
 	learnset 34, EARTH_POWER ; Nature Power → Earth Power
 	learnset 39, ANCIENTPOWER ; Worry Seed → event move
 	learnset 45, HEALINGLIGHT ; Synthesis → similar move
+	learnset 47, DRILL_PECK_LEAF_BLADE ; new move (Leaf Blade)
 	learnset 50, SEED_BOMB
 	learnset 53, SLUDGE_BOMB ; Solar Beam → Sludge Bomb
 	learnset 60, SOLAR_BEAM
@@ -160,6 +166,7 @@ EvosAttacks::
 	learnset 25, SCARY_FACE_STRING_SHOT ; Fire Fang → Scary Face
 	learnset 25, FIRE_PUNCH_FIRE_FANG ; Fire Fang
 	learnset 28, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
+	learnset 31, TAUNT ; new move
 	learnset 34, SLASH
 	learnset 37, FLAMETHROWER
 	learnset 43, FIRE_SPIN
@@ -178,6 +185,7 @@ EvosAttacks::
 	learnset 28, SCARY_FACE_STRING_SHOT ; Fire Fang → Scary Face
 	learnset 28, FIRE_PUNCH_FIRE_FANG ; Fire Fang
 	learnset 32, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
+	learnset 35, TAUNT ; new move
 	learnset 39, SLASH
 	learnset 43, FLAMETHROWER
 	learnset 50, FIRE_SPIN
@@ -202,6 +210,7 @@ EvosAttacks::
 	learnset 28, SCARY_FACE_STRING_SHOT ; Fire Fang → Scary Face
 	learnset 28, FIRE_PUNCH_FIRE_FANG ; Fire Fang
 	learnset 32, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
+	learnset 36, TAUNT ; new move
 	learnset 41, SLASH
 	learnset 47, FLAMETHROWER
 	learnset 56, FIRE_SPIN
@@ -221,6 +230,7 @@ EvosAttacks::
 	learnset 13, AQUA_JET ; Bubble → egg move
 	learnset 16, BITE
 	learnset 19, RAPID_SPIN
+	learnset 21, TAUNT ; new move
 	learnset 22, PROTECT
 	learnset 25, WATER_PULSE
 	learnset 28, AQUA_TAIL
@@ -241,6 +251,7 @@ EvosAttacks::
 	learnset 13, AQUA_JET ; Bubble → egg move
 	learnset 16, BITE
 	learnset 20, RAPID_SPIN
+	learnset 22, TAUNT ; new move
 	learnset 24, PROTECT
 	learnset 28, WATER_PULSE
 	learnset 32, AQUA_TAIL
@@ -264,6 +275,7 @@ EvosAttacks::
 	learnset 13, AQUA_JET ; Bubble → egg move
 	learnset 16, BITE
 	learnset 20, RAPID_SPIN
+	learnset 22, TAUNT ; new move
 	learnset 24, PROTECT
 	learnset 28, WATER_PULSE
 	learnset 32, AQUA_TAIL
@@ -3882,6 +3894,7 @@ endc
 	learnset 17, LIGHT_SCREEN
 	learnset 20, DISARM_VOICE ; Magical Leaf → new move
 	learnset 23, ENERGY_BALL ; Natural Gift → tutor move
+	learnset 26, DRAGON_PULSE_POLLEN_PUFF ; new move (Pollen Puff)
 	learnset 28, ANCIENTPOWER ; Sweet Scent → HGSS tutor move
 	learnset 31, GROWTH_WORK_UP ; Light Screen → new move
 	learnset 34, BODY_SLAM
@@ -3906,6 +3919,7 @@ endc
 	learnset 18, LIGHT_SCREEN
 	learnset 22, DISARM_VOICE ; Magical Leaf → new move
 	learnset 26, ENERGY_BALL ; Natural Gift → tutor move
+	learnset 29, DRAGON_PULSE_POLLEN_PUFF ; new move (Pollen Puff)
 	learnset 32, ANCIENTPOWER ; Sweet Scent → HGSS tutor move
 	learnset 36, GROWTH_WORK_UP ; Light Screen → new move
 	learnset 40, BODY_SLAM
@@ -3930,6 +3944,7 @@ endc
 	learnset 18, LIGHT_SCREEN
 	learnset 22, DISARM_VOICE ; Magical Leaf → new move
 	learnset 26, ENERGY_BALL ; Natural Gift → tutor move
+	learnset 30, DRAGON_PULSE_POLLEN_PUFF ; new move (Pollen Puff)
 	learnset 34, ANCIENTPOWER ; Sweet Scent → HGSS tutor move
 	learnset 40, GROWTH_WORK_UP ; Light Screen → new move
 	learnset 44, EARTH_POWER ; Light Screen → new move
@@ -3954,6 +3969,7 @@ endc
 	learnset 22, DEFENSE_CURL_WITHDRAW_HARDEN ; Defense Curl → Flame Charge
 	learnset 28, DIG_PHANTOM_FORCE_DIVE ; Flame Charge → TM move
 	learnset 31, SWIFT
+	learnset 34, TAUNT ; new move
 	learnset 37, REVERSAL ; Lava Plume → egg move
 	learnset 40, FLAMETHROWER
 	learnset 46, EARTH_POWER ; Inferno → new move
@@ -3975,6 +3991,7 @@ endc
 	learnset 24, FIRE_PUNCH_FIRE_FANG ; Defense Curl → Flame Charge
 	learnset 31, SWIFT
 	learnset 35, DIG_PHANTOM_FORCE_DIVE ; Flame Charge → TM move
+	learnset 38, TAUNT ; new move
 	learnset 42, REVERSAL ; Lava Plume → egg move
 	learnset 46, FLAMETHROWER
 	learnset 53, EARTH_POWER ; Inferno → new move
@@ -3995,6 +4012,7 @@ endc
 	learnset 31, SWIFT
 	learnset 35, DIG_PHANTOM_FORCE_DIVE ; Flame Charge → TM move
 	learnset 39, THUNDERPUNCH_THUNDER_FANG
+	learnset 41, TAUNT ; new move
 	learnset 43, REVERSAL ; Lava Plume → egg move
 	learnset 48, FLAMETHROWER
 	learnset 56, EARTH_POWER ; Inferno → new move
@@ -4016,10 +4034,12 @@ endc
 	learnset 24, FLAME_CHARGE_ESPER_WING ; Defense Curl → Flame Charge
 	learnset 31, SWIFT
 	learnset 35, HEX
+	learnset 37, TAUNT ; new move
 	learnset 39, THUNDERPUNCH_THUNDER_FANG
 	learnset 41, INFERNAL_PARADE
 	learnset 43, WILL_O_WISP ; Lava Plume → TM move
 	learnset 48, FLAMETHROWER
+	learnset 52, CRABHAMMER_SHADOW_BONE ; new move (Shadow Bone)
 	learnset 56, SHADOW_BALL
 	learnset 61, ROLLOUT
 	learnset 69, DOUBLE_EDGE
@@ -4037,6 +4057,7 @@ endc
 	learnset 18, ICE_PUNCH_ICE_FANG ; Ice Fang
 	learnset 20, METAL_CLAW ; Ice Fang → egg move
 	learnset 22, REVERSAL ; Flail → similar move
+	learnset 25, TAUNT ; new move
 	learnset 27, AGILITY_ROCK_POLISH ; Feraligatr move
 	learnset 29, CRUNCH
 	learnset 34, ANCIENTPOWER ; Chip Away → HGSS tutor move
@@ -4059,6 +4080,7 @@ endc
 	learnset 19, ICE_PUNCH_ICE_FANG ; Ice Fang
 	learnset 21, METAL_CLAW ; Ice Fang → egg move
 	learnset 24, REVERSAL ; Flail → similar move
+	learnset 27, TAUNT ; new move
 	learnset 30, AGILITY_ROCK_POLISH ; Feraligatr move
 	learnset 33, CRUNCH
 	learnset 39, ANCIENTPOWER ; Chip Away → HGSS tutor move
@@ -4081,6 +4103,7 @@ endc
 	learnset 19, ICE_PUNCH_ICE_FANG ; Ice Fang
 	learnset 21, METAL_CLAW ; Ice Fang → egg move
 	learnset 24, REVERSAL ; Flail → similar move
+	learnset 28, TAUNT ; new move
 	learnset 32, AGILITY_ROCK_POLISH
 	learnset 37, CRUNCH
 	learnset 45, ANCIENTPOWER ; Chip Away → HGSS tutor move
