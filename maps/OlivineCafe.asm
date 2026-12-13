@@ -46,56 +46,64 @@ OlivineCafeTouristScript:
 	faceplayer
 	opentext
 	callasm OlivineCafeCheckBattledTouristAsm
-	iftrue_jumpopenedtext OlivineCafeTouristAfterText
+	iftruefwd .After
 	callasm OlivineCafeLoadTouristAsm
-	writetext OlivineCafeTouristGreetingText
+	callasm OlivineCafeTouristGreetingAsm
 	yesorno
 	iffalse_jumpopenedtext OlivineCafeTouristRefusedText
-	writetext OlivineCafeTouristSeenText
+	callasm OlivineCafeTouristSeenAsm
 	waitbutton
 	closetext
 	startbattle
 	reloadmapafterbattle
 	callasm OlivineCafeSetBattledTouristAsm
-	jumptext OlivineCafeTouristAfterText
+	opentext
+.After:
+	callasm OlivineCafeTouristAfterAsm
+	waitendtext
 
-; entries: trainer class, trainer id, overworld sprite, beaten text
+; entries: trainer class, trainer id (+1 after the Elite Four), overworld
+; sprite, then the beaten, greeting, pre-battle and after-battle texts
 MACRO cafe_tourist
 	db \1, \2, \3
-	dw \4
+	dw OlivineCafeTourist\4Text
+	dw OlivineCafeTourist\4GreetingText
+	dw OlivineCafeTourist\4SeenText
+	dw OlivineCafeTourist\4AfterText
 ENDM
+DEF CAFE_TOURIST_ENTRY_SIZE EQU 11
 
 OlivineCafeTourists:
 ; Sightseers
-	cafe_tourist SIGHTSEERM, VOLKAN1, SPRITE_SIGHTSEER_M, OlivineCafeTouristVolkanText
-	cafe_tourist SIGHTSEERF, MAI1, SPRITE_LADY, OlivineCafeTouristMaiText
-	cafe_tourist SIGHTSEERS, ANAANDLEO1, SPRITE_SIGHTSEER_M, OlivineCafeTouristAnaAndLeoText
+	cafe_tourist SIGHTSEERM, VOLKAN1, SPRITE_SIGHTSEER_M, Volkan
+	cafe_tourist SIGHTSEERF, MAI1, SPRITE_LADY, Mai
+	cafe_tourist SIGHTSEERS, ANAANDLEO1, SPRITE_SIGHTSEER_M, AnaAndLeo
 ; Backpackers and Cyclists
-	cafe_tourist BACKPACKER_M, ALISTAIR1, SPRITE_NOMAD_M, OlivineCafeTouristAlistairText
-	cafe_tourist BACKPACKER_F, AUREA1, SPRITE_NOMAD_F, OlivineCafeTouristAureaText
-	cafe_tourist CYCLIST_M, MATEO1, SPRITE_CYCLIST_M, OlivineCafeTouristMateoText
-	cafe_tourist CYCLIST_F, LEILANI1, SPRITE_CYCLIST_F, OlivineCafeTouristLeilaniText
+	cafe_tourist BACKPACKER_M, ALISTAIR1, SPRITE_NOMAD_M, Alistair
+	cafe_tourist BACKPACKER_F, AUREA1, SPRITE_NOMAD_F, Aurea
+	cafe_tourist CYCLIST_M, MATEO1, SPRITE_CYCLIST_M, Mateo
+	cafe_tourist CYCLIST_F, LEILANI1, SPRITE_CYCLIST_F, Leilani
 ; Dancer, Parasol Lady, Socialite
-	cafe_tourist DANCER, RICO1, SPRITE_COOL_DUDE, OlivineCafeTouristRicoText
-	cafe_tourist PARASOL_LADY, HANA1, SPRITE_LADY, OlivineCafeTouristHanaText
-	cafe_tourist SOCIALITE, VIVIENNE1, SPRITE_SOCIALITE, OlivineCafeTouristVivienneText
+	cafe_tourist DANCER, RICO1, SPRITE_COOL_DUDE, Rico
+	cafe_tourist PARASOL_LADY, HANA1, SPRITE_LADY, Hana
+	cafe_tourist SOCIALITE, VIVIENNE1, SPRITE_SOCIALITE, Vivienne
 ; Hoopster, Linebacker, Guitarist, Musician, Smasher
-	cafe_tourist HOOPSTER, DWAYNE_U1, SPRITE_COOL_DUDE, OlivineCafeTouristDwayneText
-	cafe_tourist LINEBACKER, TANK1, SPRITE_LINEBACKER, OlivineCafeTouristTankText
-	cafe_tourist GUITARIST_U, JOAN1, SPRITE_ROCKER, OlivineCafeTouristJoanText
-	cafe_tourist MUSICIAN, ELIO1, SPRITE_MUSICIAN, OlivineCafeTouristElioText
-	cafe_tourist SMASHER, STEFFI1, SPRITE_BEACH_GIRL, OlivineCafeTouristSteffiText
+	cafe_tourist HOOPSTER, DWAYNE_U1, SPRITE_COOL_DUDE, Dwayne
+	cafe_tourist LINEBACKER, TANK1, SPRITE_LINEBACKER, Tank
+	cafe_tourist GUITARIST_U, JOAN1, SPRITE_ROCKER, Joan
+	cafe_tourist MUSICIAN, ELIO1, SPRITE_MUSICIAN, Elio
+	cafe_tourist SMASHER, STEFFI1, SPRITE_BEACH_GIRL, Steffi
 ; Breeders, Scientist, Maid
-	cafe_tourist BREEDER_M, TOBIAS1, SPRITE_POKEFAN_M, OlivineCafeTouristTobiasText
-	cafe_tourist BREEDER_F, PETRA1, SPRITE_BREEDER, OlivineCafeTouristPetraText
-	cafe_tourist SCIENTIST_F, INGRID1, SPRITE_SCIENTIST_F, OlivineCafeTouristIngridText
-	cafe_tourist MAID, BELLA1, SPRITE_WAITRESS, OlivineCafeTouristBellaText
+	cafe_tourist BREEDER_M, TOBIAS1, SPRITE_POKEFAN_M, Tobias
+	cafe_tourist BREEDER_F, PETRA1, SPRITE_BREEDER, Petra
+	cafe_tourist SCIENTIST_F, INGRID1, SPRITE_SCIENTIST_F, Ingrid
+	cafe_tourist MAID, BELLA1, SPRITE_WAITRESS, Bella
 ; Ace Trainers
-	cafe_tourist ACE_TRAINER_U_M, CEDRIC1, SPRITE_ACE_TRAINER_M, OlivineCafeTouristCedricText
-	cafe_tourist ACE_TRAINER_U_M_D, MARCUS1, SPRITE_ACE_TRAINER_M, OlivineCafeTouristMarcusText
-	cafe_tourist ACE_TRAINER_U_F, ELENA1, SPRITE_ACE_TRAINER_F, OlivineCafeTouristElenaText
-	cafe_tourist ACE_TRAINER_U_F_D, NIA1, SPRITE_ACE_TRAINER_F, OlivineCafeTouristNiaText
-DEF NUM_OLIVINE_CAFE_TOURISTS EQU (@ - OlivineCafeTourists) / 5
+	cafe_tourist ACE_TRAINER_U_M, CEDRIC1, SPRITE_ACE_TRAINER_M, Cedric
+	cafe_tourist ACE_TRAINER_U_M_D, MARCUS1, SPRITE_ACE_TRAINER_M, Marcus
+	cafe_tourist ACE_TRAINER_U_F, ELENA1, SPRITE_ACE_TRAINER_F, Elena
+	cafe_tourist ACE_TRAINER_U_F_D, NIA1, SPRITE_ACE_TRAINER_F, Nia
+DEF NUM_OLIVINE_CAFE_TOURISTS EQU (@ - OlivineCafeTourists) / CAFE_TOURIST_ENTRY_SIZE
 
 DEF CAFE_TOURIST_DAY_START   EQU 5  ; 5 AM
 DEF CAFE_TOURIST_DAY_END     EQU 17 ; 5 PM
@@ -166,9 +174,32 @@ OlivineCafeGetTouristEntry:
 	xor a
 .ok
 	ld hl, OlivineCafeTourists
-	ld bc, 5
+	ld bc, CAFE_TOURIST_ENTRY_SIZE
 	rst AddNTimes
 	ret
+
+OlivineCafeTouristGreetingAsm:
+	ld de, 5
+	jr OlivineCafePrintTouristText
+
+OlivineCafeTouristSeenAsm:
+	ld de, 7
+	jr OlivineCafePrintTouristText
+
+OlivineCafeTouristAfterAsm:
+	ld de, 9
+OlivineCafePrintTouristText:
+; prints the text pointer at offset de of the current visitor's entry
+	push de
+	call OlivineCafeGetTouristEntry
+	pop de
+	add hl, de
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ldh a, [hScriptBank]
+	ld b, a
+	jmp MapTextbox
 
 OlivineCafeCheckBattledTouristAsm:
 	ld a, [wOlivineCafeTourist]
@@ -224,22 +255,6 @@ OlivineCafeLoadTouristAsm:
 	ld hl, wStringBuffer4
 	jmp CopyName2
 
-OlivineCafeTouristGreetingText:
-	text "Hello there! I'm"
-	line "@"
-	text_ram wStringBuffer3
-	text ", a"
-	cont "@"
-	text_ram wStringBuffer4
-	text "."
-
-	para "I'm visiting Johto"
-	line "from far away."
-
-	para "Will you battle a"
-	line "tourist like me?"
-	done
-
 OlivineCafeTouristRefusedText:
 	text "Oh, that's a pity."
 	line "I'll be here a"
@@ -247,24 +262,34 @@ OlivineCafeTouristRefusedText:
 	cont "change your mind!"
 	done
 
-OlivineCafeTouristSeenText:
-	text "Let me show you"
-	line "#mon from my"
-	cont "home region!"
-	done
-
-OlivineCafeTouristAfterText:
-	text "What a battle!"
-	line "Johto trainers"
-	cont "are tough."
-
-	para "I'll be heading"
-	line "off soon."
-	done
-
 OlivineCafeTouristVolkanText:
 	text "That was a cold"
 	line "shower!"
+	done
+
+OlivineCafeTouristVolkanGreetingText:
+	text "Hey! I'm Volkan,"
+	line "a Sightseer from"
+	cont "Sinnoh."
+
+	para "Johto is so warm"
+	line "compared to home!"
+
+	para "Up for a battle?"
+	done
+
+OlivineCafeTouristVolkanSeenText:
+	text "My #mon braved"
+	line "the snow of"
+	cont "Mt.Coronet!"
+	done
+
+OlivineCafeTouristVolkanAfterText:
+	text "Next stop is the"
+	line "Lighthouse."
+
+	para "I hear the view"
+	line "beats Snowpoint!"
 	done
 
 OlivineCafeTouristMaiText:
@@ -272,9 +297,60 @@ OlivineCafeTouristMaiText:
 	line "calmer than you!"
 	done
 
+OlivineCafeTouristMaiGreetingText:
+	text "Hello! I'm Mai,"
+	line "visiting from"
+	cont "Hoenn."
+
+	para "Would you battle"
+	line "a sightseer?"
+	done
+
+OlivineCafeTouristMaiSeenText:
+	text "Let me show you"
+	line "#mon from my"
+	cont "home region!"
+	done
+
+OlivineCafeTouristMaiAfterText:
+	text "Hoenn has a vol-"
+	line "cano and the"
+	cont "bluest sea ever."
+
+	para "You should go"
+	line "see it someday!"
+	done
+
 OlivineCafeTouristAnaAndLeoText:
 	text "Ana: Magnifique!"
 	line "Leo: Bravo!"
+	done
+
+OlivineCafeTouristAnaAndLeoGreetingText:
+	text "Ana: Bonjour! We"
+	line "came from Kalos."
+
+	para "Leo: It's our"
+	line "honeymoon trip!"
+
+	para "Ana: Care for a"
+	line "battle with us?"
+	done
+
+OlivineCafeTouristAnaAndLeoSeenText:
+	text "Leo: Shall we"
+	line "show them, Ana?"
+
+	para "Ana: Oui, mon"
+	line "amour!"
+	done
+
+OlivineCafeTouristAnaAndLeoAfterText:
+	text "Ana: Next we're"
+	line "going to Ecruteak."
+
+	para "Leo: For the"
+	line "old towers!"
 	done
 
 OlivineCafeTouristAlistairText:
@@ -282,9 +358,61 @@ OlivineCafeTouristAlistairText:
 	line "brilliant!"
 	done
 
+OlivineCafeTouristAlistairGreetingText:
+	text "Cheerio! I'm"
+	line "Alistair."
+
+	para "I've backpacked"
+	line "all the way from"
+	cont "Galar, you know."
+
+	para "Fancy a battle"
+	line "with your tea?"
+	done
+
+OlivineCafeTouristAlistairSeenText:
+	text "Right then, let's"
+	line "have a proper"
+	cont "match!"
+	done
+
+OlivineCafeTouristAlistairAfterText:
+	text "In Galar, battles"
+	line "fill stadiums!"
+
+	para "You'd have the"
+	line "crowd roaring."
+	done
+
 OlivineCafeTouristAureaText:
 	text "You saw through"
 	line "my illusions!"
+	done
+
+OlivineCafeTouristAureaGreetingText:
+	text "Hi! I'm Aurea,"
+	line "backpacking from"
+	cont "Unova."
+
+	para "I've slept in a"
+	line "tent for weeks!"
+
+	para "How about a quick"
+	line "battle?"
+	done
+
+OlivineCafeTouristAureaSeenText:
+	text "Unova #mon are"
+	line "full of surprises!"
+	done
+
+OlivineCafeTouristAureaAfterText:
+	text "Castelia City is"
+	line "ten times bigger"
+	cont "than Goldenrod!"
+
+	para "But I love how"
+	line "cosy Johto is."
 	done
 
 OlivineCafeTouristMateoText:
@@ -292,9 +420,61 @@ OlivineCafeTouristMateoText:
 	line "What a ride!"
 	done
 
+OlivineCafeTouristMateoGreetingText:
+	text "¡Hola! I'm Mateo."
+	line "I cycled here"
+	cont "from the docks!"
+
+	para "I'm writing a"
+	line "travel blog about"
+	cont "Paldea's #mon."
+
+	para "Battle me for"
+	line "my next post?"
+	done
+
+OlivineCafeTouristMateoSeenText:
+	text "This will make a"
+	line "great post!"
+	done
+
+OlivineCafeTouristMateoAfterText:
+	text "Today's post:"
+	line "“Olivine's"
+	cont "toughest trainer”."
+
+	para "That's you!"
+	done
+
 OlivineCafeTouristLeilaniText:
 	text "Cheehoo! You're"
 	line "pretty good!"
+	done
+
+OlivineCafeTouristLeilaniGreetingText:
+	text "Alola! Leilani"
+	line "here, biking"
+	cont "around Johto!"
+
+	para "Your hills are"
+	line "harder than the"
+	cont "Alolan beaches!"
+
+	para "Want to battle?"
+	done
+
+OlivineCafeTouristLeilaniSeenText:
+	text "Island challenge"
+	line "style, here we go!"
+	done
+
+OlivineCafeTouristLeilaniAfterText:
+	text "Alolan #mon look"
+	line "different from"
+	cont "yours."
+
+	para "The sun and sea"
+	line "changed them!"
 	done
 
 OlivineCafeTouristRicoText:
@@ -302,9 +482,58 @@ OlivineCafeTouristRicoText:
 	line "my rhythm!"
 	done
 
+OlivineCafeTouristRicoGreetingText:
+	text "Hey! I'm Rico."
+
+	para "I dance at fest-"
+	line "ivals all over"
+	cont "the world."
+
+	para "Will you dance a"
+	line "battle with me?"
+	done
+
+OlivineCafeTouristRicoSeenText:
+	text "Feel the rhythm!"
+	line "One, two, three!"
+	done
+
+OlivineCafeTouristRicoAfterText:
+	text "Every battle has"
+	line "its own rhythm."
+
+	para "Yours was a"
+	line "fast one!"
+	done
+
 OlivineCafeTouristHanaText:
 	text "Looks like rain"
 	line "on my parade…"
+	done
+
+OlivineCafeTouristHanaGreetingText:
+	text "Oh, hello. I'm"
+	line "Hana."
+
+	para "My parasol keeps"
+	line "off the sun AND"
+	cont "the rain."
+
+	para "Would you like a"
+	line "gentle battle?"
+	done
+
+OlivineCafeTouristHanaSeenText:
+	text "I hope it rains."
+	line "My #mon love it."
+	done
+
+OlivineCafeTouristHanaAfterText:
+	text "The rain in Johto"
+	line "smells sweet."
+
+	para "I'll stay until"
+	line "it clears up."
 	done
 
 OlivineCafeTouristVivienneText:
@@ -312,13 +541,83 @@ OlivineCafeTouristVivienneText:
 	line "unrefined of me."
 	done
 
+OlivineCafeTouristVivienneGreetingText:
+	text "Bonjour, darling."
+	line "I'm Vivienne."
+
+	para "I simply had to"
+	line "see this charming"
+	cont "little port."
+
+	para "Shall we battle?"
+	line "Elegantly, please."
+	done
+
+OlivineCafeTouristVivienneSeenText:
+	text "Try not to ruin"
+	line "my dress, dear."
+	done
+
+OlivineCafeTouristVivienneAfterText:
+	text "This cafe's tea"
+	line "is delightful."
+
+	para "I may have to buy"
+	line "the whole shop."
+	done
+
 OlivineCafeTouristDwayneText:
 	text "Blocked at the"
 	line "buzzer!"
 	done
 
+OlivineCafeTouristDwayneGreetingText:
+	text "Yo! I'm Dwayne."
+	line "I play hoops back"
+	cont "home in Unova."
+
+	para "Wanna shoot a"
+	line "battle with me?"
+	done
+
+OlivineCafeTouristDwayneSeenText:
+	text "Ball's in my"
+	line "court!"
+	done
+
+OlivineCafeTouristDwayneAfterText:
+	text "You've got skills!"
+
+	para "We'd win any"
+	line "league together."
+	done
+
 OlivineCafeTouristTankText:
 	text "I got sacked!"
+	done
+
+OlivineCafeTouristTankGreetingText:
+	text "Name's Tank."
+
+	para "I'm a linebacker,"
+	line "here for training"
+	cont "camp."
+
+	para "Ready to get"
+	line "tackled?"
+	done
+
+OlivineCafeTouristTankSeenText:
+	text "Hut, hut, HIKE!"
+	done
+
+OlivineCafeTouristTankAfterText:
+	text "Gotta hit the gym"
+	line "and bulk up."
+
+	para "Then I'll come"
+	line "back for a"
+	cont "rematch!"
 	done
 
 OlivineCafeTouristJoanText:
@@ -326,9 +625,56 @@ OlivineCafeTouristJoanText:
 	line "my strings!"
 	done
 
+OlivineCafeTouristJoanGreetingText:
+	text "Hey. I'm Joan."
+	line "I'm on tour with"
+	cont "my band."
+
+	para "Our gig is in"
+	line "Goldenrod tonight."
+
+	para "Wanna jam? Let's"
+	line "battle!"
+	done
+
+OlivineCafeTouristJoanSeenText:
+	text "Turn it up to"
+	line "eleven!"
+	done
+
+OlivineCafeTouristJoanAfterText:
+	text "Come to the show!"
+
+	para "I'll dedicate a"
+	line "song to you."
+	done
+
 OlivineCafeTouristElioText:
 	text "My song ended on"
 	line "a sour note."
+	done
+
+OlivineCafeTouristElioGreetingText:
+	text "Ciao! I'm Elio,"
+	line "a musician."
+
+	para "I write songs"
+	line "about every place"
+	cont "I visit."
+
+	para "Battle me and"
+	line "inspire a song?"
+	done
+
+OlivineCafeTouristElioSeenText:
+	text "Listen to my"
+	line "#mon's melody!"
+	done
+
+OlivineCafeTouristElioAfterText:
+	text "I'll call my new"
+	line "song “The Olivine"
+	cont "Showdown”."
 	done
 
 OlivineCafeTouristSteffiText:
@@ -336,9 +682,55 @@ OlivineCafeTouristSteffiText:
 	line "match to you!"
 	done
 
+OlivineCafeTouristSteffiGreetingText:
+	text "Hi! I'm Steffi."
+	line "I'm in town for a"
+	cont "tennis tournament."
+
+	para "Need a warm-up!"
+	line "Battle me?"
+	done
+
+OlivineCafeTouristSteffiSeenText:
+	text "Serving first!"
+	done
+
+OlivineCafeTouristSteffiAfterText:
+	text "My backhand needs"
+	line "work. So do my"
+	cont "#mon!"
+	done
+
 OlivineCafeTouristTobiasText:
 	text "My #mon need"
 	line "more training!"
+	done
+
+OlivineCafeTouristTobiasGreetingText:
+	text "Greetings. I'm"
+	line "Tobias, a #mon"
+	cont "breeder."
+
+	para "I raise dragons"
+	line "from all over the"
+	cont "world."
+
+	para "Care to battle"
+	line "my pride and joy?"
+	done
+
+OlivineCafeTouristTobiasSeenText:
+	text "Each of these"
+	line "hatched in my"
+	cont "own hands!"
+	done
+
+OlivineCafeTouristTobiasAfterText:
+	text "Strong #mon"
+	line "start with good"
+	cont "care."
+
+	para "Remember that!"
 	done
 
 OlivineCafeTouristPetraText:
@@ -346,9 +738,57 @@ OlivineCafeTouristPetraText:
 	line "their best!"
 	done
 
+OlivineCafeTouristPetraGreetingText:
+	text "Hi there! I'm"
+	line "Petra. I breed"
+	cont "Eevee!"
+
+	para "I came to show my"
+	line "babies Johto."
+
+	para "Will you battle"
+	line "with us?"
+	done
+
+OlivineCafeTouristPetraSeenText:
+	text "Go, my darlings!"
+	done
+
+OlivineCafeTouristPetraAfterText:
+	text "Eevee can evolve"
+	line "in so many ways."
+
+	para "Just like us"
+	line "trainers!"
+	done
+
 OlivineCafeTouristIngridText:
 	text "My hypothesis was"
 	line "wrong!"
+	done
+
+OlivineCafeTouristIngridGreetingText:
+	text "Hello. I'm Ingrid,"
+	line "a scientist."
+
+	para "I'm studying how"
+	line "#mon adapt to"
+	cont "new regions."
+
+	para "May I collect"
+	line "some battle data?"
+	done
+
+OlivineCafeTouristIngridSeenText:
+	text "Commencing the"
+	line "experiment!"
+	done
+
+OlivineCafeTouristIngridAfterText:
+	text "Fascinating data!"
+
+	para "Your #mon are"
+	line "very well raised."
 	done
 
 OlivineCafeTouristBellaText:
@@ -356,9 +796,57 @@ OlivineCafeTouristBellaText:
 	line "mess I've made."
 	done
 
+OlivineCafeTouristBellaGreetingText:
+	text "Good day! I'm"
+	line "Bella, a maid."
+
+	para "My master gave me"
+	line "a holiday abroad!"
+
+	para "Might I offer you"
+	line "a battle?"
+	done
+
+OlivineCafeTouristBellaSeenText:
+	text "Allow me to serve"
+	line "you a defeat!"
+	done
+
+OlivineCafeTouristBellaAfterText:
+	text "Now I must tidy"
+	line "up after that"
+	cont "battle."
+
+	para "Do come again!"
+	done
+
 OlivineCafeTouristCedricText:
 	text "An Ace from Unova"
 	line "beaten? Amazing!"
+	done
+
+OlivineCafeTouristCedricGreetingText:
+	text "I'm Cedric, an Ace"
+	line "Trainer of Unova."
+
+	para "I came to test"
+	line "myself against"
+	cont "Johto's best."
+
+	para "Are you one of"
+	line "them?"
+	done
+
+OlivineCafeTouristCedricSeenText:
+	text "Show me what"
+	line "you've got!"
+	done
+
+OlivineCafeTouristCedricAfterText:
+	text "I'll train harder"
+	line "and come back."
+
+	para "Next time, I win."
 	done
 
 OlivineCafeTouristMarcusText:
@@ -366,14 +854,83 @@ OlivineCafeTouristMarcusText:
 	line "than I thought!"
 	done
 
+OlivineCafeTouristMarcusGreetingText:
+	text "The name's Marcus."
+
+	para "I'm an Ace Trainer"
+	line "on a world tour."
+
+	para "I only battle the"
+	line "strongest. You?"
+	done
+
+OlivineCafeTouristMarcusSeenText:
+	text "Don't hold back!"
+	done
+
+OlivineCafeTouristMarcusAfterText:
+	text "You've got real"
+	line "talent."
+
+	para "See you at the"
+	line "top!"
+	done
+
 OlivineCafeTouristElenaText:
 	text "Elegant and"
 	line "strong. Well done!"
 	done
 
+OlivineCafeTouristElenaGreetingText:
+	text "Hello, I'm Elena,"
+	line "an Ace Trainer."
+
+	para "I travel to learn"
+	line "new battle styles."
+
+	para "Teach me yours?"
+	done
+
+OlivineCafeTouristElenaSeenText:
+	text "Grace and power,"
+	line "in one!"
+	done
+
+OlivineCafeTouristElenaAfterText:
+	text "What a lovely"
+	line "battle."
+
+	para "I learned a lot"
+	line "from you!"
+	done
+
 OlivineCafeTouristNiaText:
 	text "You're the real"
 	line "Ace here!"
+	done
+
+OlivineCafeTouristNiaGreetingText:
+	text "Hey! Nia here,"
+	line "Ace Trainer."
+
+	para "I've beaten Gym"
+	line "Leaders in four"
+	cont "regions!"
+
+	para "Ready for me?"
+	done
+
+OlivineCafeTouristNiaSeenText:
+	text "Let's make this"
+	line "quick!"
+	done
+
+OlivineCafeTouristNiaAfterText:
+	text "Okay, Johto's"
+	line "tougher than I"
+	cont "thought."
+
+	para "I'm impressed!"
 	done
 
 OlivineCafeStrengthSailorScript:
