@@ -30,7 +30,7 @@ MoveDescriptions::
 	dw FocusBlastDescription
 	dw ToxicSpikesDescription
 	dw HeadbuttDescription
-	dw HornAttackDescription
+	dw SnarlDescription
 	dw TrickDescription
 	dw HexDescription
 	dw TackleDescription
@@ -150,7 +150,7 @@ MoveDescriptions::
 	dw PoisonFangDescription
 	dw StrangeSteamDescription
 	dw ExtrasensoryDescription
-	dw SplashDescription
+	dw SignalBeamDescription
 	dw DragonDanceDescription
 	dw CrabhammerDescription
 	dw ExplosionDescription
@@ -414,6 +414,7 @@ PsybeamDescription:
 ConfusionDescription:
 DizzyPunchDescription:
 WaterPulseDescription:
+SignalBeamDescription:
 HurricaneDescription:
 	text "An attack that may"
 	next "confuse the foe."
@@ -985,9 +986,9 @@ TackleDescription:
 	next "attack."
 	done
 
-HornAttackDescription:
-	text "An attack using a"
-	next "horn to jab."
+SnarlDescription:
+	text "A howl that lowers"
+	next "the foe's Sp.Atk."
 	done
 
 DoubleKickDescription:
@@ -1110,11 +1111,6 @@ DreamEaterDescription:
 TransformDescription:
 	text "The user assumes"
 	next "the foe's guise."
-	done
-
-SplashDescription:
-	text "Has no effect"
-	next "whatsoever."
 	done
 
 BonemerangDescription:

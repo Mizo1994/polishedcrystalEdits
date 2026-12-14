@@ -231,10 +231,6 @@ WhitneyGroup:
 		tr_extra SCRAPPY
 		tr_evs 48 Atk, 48 Spe
 		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, STOMP, FRESH_SNACK_RECOVER, ROLLOUT
-	tr_mon 19, COTTONEE, FEMALE
-		tr_extra PRANKSTER
-		tr_evs 64 Def, 32 SDf
-		tr_moves SUPERSONIC_CONFUSE_RAY_SWEET_KISS, STUN_SPORE, MEGA_DRAIN, ATTRACT
 	end_trainer
 
 	def_trainer 2, "Whitney"
@@ -413,10 +409,6 @@ JasmineGroup:
 		tr_extra TECHNICIAN
 		tr_evs 192 HP
 		tr_moves PURSUIT, AERIAL_ACE, METAL_CLAW, SLASH
-	tr_mon 35, LAIRON, FEMALE
-		tr_extra STURDY
-		tr_evs 192 HP
-		tr_moves IRON_HEAD, ROCK_SLIDE, BARRIER_IRON_DEFENSE_ACID_ARMOR, HEADBUTT
 	tr_mon 37, STEELIX @ LEFTOVERS, FEMALE
 		tr_extra STURDY
 		tr_evs 192 HP
