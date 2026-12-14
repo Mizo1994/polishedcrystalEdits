@@ -1818,9 +1818,6 @@ def_trainer RIVAL1_15, "<RIVAL>"
 	end_trainer
 
 
-SECTION "Rival2Group", ROMX
-Rival2Group:
-
 	def_trainer 13, "<RIVAL>"
 	tr_mon 14, MISDREAVUS, FEMALE
 		tr_extra LEVITATE
@@ -4076,6 +4073,10 @@ endc
 		tr_evs 144 Atk, 144 Spe
 		tr_moves CRUNCH, SURF, SLASH, REVERSAL
 	end_trainer
+
+
+SECTION "Rival2Group", ROMX
+Rival2Group:
 
 	def_trainer_class RIVAL2
 	def_trainer 1, "<RIVAL>"
