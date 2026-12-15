@@ -5,6 +5,7 @@ LancesRoom_MapScriptHeader:
 
 	def_callbacks
 	callback MAPCALLBACK_TILES, LancesRoomDoorCallback
+	callback MAPCALLBACK_OBJECTS, LancesRoomObjectsCallback
 
 	def_warp_events
 	warp_event  6, 23, KARENS_ROOM, 3
@@ -19,14 +20,16 @@ LancesRoom_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  7,  3, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, LanceScript, -1
+	object_event  7,  3, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, LanceScript, EVENT_LANCES_ROOM_LANCE
 	object_event  6,  7, SPRITE_MARY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_LANCES_ROOM_OAK_AND_MARY
 	object_event  6,  7, SPRITE_OAK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_LANCES_ROOM_OAK_AND_MARY
+	object_event  7,  8, SPRITE_COPYCAT, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_LANCES_ROOM_CHALLENGER
 
 	object_const_def
 	const LANCESROOM_LANCE
 	const LANCESROOM_MARY
 	const LANCESROOM_OAK
+	const LANCESROOM_CHALLENGER
 
 LancesRoomLockDoorScene:
 	sdefer .Script
@@ -62,13 +65,37 @@ LancesRoomDoorCallback:
 .LanceExitClosed:
 	endcallback
 
+LancesRoomObjectsCallback:
+; After the first League win, the player defends the title against a challenger
+	setevent EVENT_LANCES_ROOM_CHALLENGER
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftruefwd .TitleDefense
+	clearevent EVENT_LANCES_ROOM_LANCE
+	endcallback
+
+.TitleDefense:
+	setevent EVENT_LANCES_ROOM_LANCE
+	endcallback
+
 ApproachLanceFromLeftTrigger:
 	special Special_FadeOutMusic
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iffalsefwd .NoTitleDefense
+	applymovement PLAYER, TitleDefenseFromLeftMovement
+	sjump TitleDefenseScript
+
+.NoTitleDefense:
 	applymovement PLAYER, ApproachLanceFromLeftMovement
 	sjumpfwd LanceScript
 
 ApproachLanceFromRightTrigger:
 	special Special_FadeOutMusic
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iffalsefwd .NoTitleDefense
+	applymovement PLAYER, TitleDefenseFromRightMovement
+	sjump TitleDefenseScript
+
+.NoTitleDefense:
 	applymovement PLAYER, ApproachLanceFromRightMovement
 LanceScript:
 	turnobject LANCESROOM_LANCE, LEFT
@@ -404,3 +431,961 @@ ApproachLanceFromRightMovement:
 	step_up
 	turn_head_right
 	step_end
+
+DEF NUM_TITLE_CHALLENGERS EQU 29
+
+TitleDefenseScript:
+	pause 20
+.Reroll:
+	random NUM_TITLE_CHALLENGERS
+	ifequal 0, TitleDefenseLance
+	ifequalfwd 1, TitleDefenseFalkner
+	ifequalfwd 2, TitleDefenseBugsy
+	ifequalfwd 3, TitleDefenseWhitney
+	ifequalfwd 4, TitleDefenseMorty
+	ifequalfwd 5, TitleDefenseChuck
+	ifequalfwd 6, TitleDefenseJasmine
+	ifequalfwd 7, TitleDefensePryce
+	ifequalfwd 8, TitleDefenseClair
+	ifequal 9, TitleDefenseBrock
+	ifequal 10, TitleDefenseMisty
+	ifequal 11, TitleDefenseSurge
+	ifequal 12, TitleDefenseErika
+	ifequal 13, TitleDefenseJanine
+	ifequal 14, TitleDefenseSabrina
+	ifequal 15, TitleDefenseBlaine
+	ifequal 16, TitleDefenseBlue
+	ifequal 17, TitleDefenseRival
+	ifequal 18, TitleDefenseLyra
+	ifequal 19, TitleDefenseSteven
+	ifequal 20, TitleDefenseCynthia
+	ifequal 21, TitleDefenseKukui
+	ifequal 22, TitleDefenseFlannery
+	ifequal 23, TitleDefenseMaylene
+	ifequal 24, TitleDefenseMarlon
+	ifequal 25, TitleDefenseValerie
+	ifequal 26, TitleDefensePiers
+	ifequal 27, TitleDefenseLarry
+	ifequal 28, TitleDefenseWalker
+	sjump .Reroll
+
+TitleDefenseFalkner:
+	variablesprite SPRITE_COPYCAT, SPRITE_FALKNER
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_BLUE
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseFalknerSeenText
+	winlosstext TitleDefenseFalknerBeatenText, 0
+	loadtrainer FALKNER, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseBugsy:
+	variablesprite SPRITE_COPYCAT, SPRITE_BUGSY
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_GREEN
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseBugsySeenText
+	winlosstext TitleDefenseBugsyBeatenText, 0
+	loadtrainer BUGSY, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseWhitney:
+	variablesprite SPRITE_COPYCAT, SPRITE_WHITNEY
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_RED
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseWhitneySeenText
+	winlosstext TitleDefenseWhitneyBeatenText, 0
+	loadtrainer WHITNEY, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseMorty:
+	variablesprite SPRITE_COPYCAT, SPRITE_MORTY
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_BROWN
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseMortySeenText
+	winlosstext TitleDefenseMortyBeatenText, 0
+	loadtrainer MORTY, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseChuck:
+	variablesprite SPRITE_COPYCAT, SPRITE_CHUCK
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_BROWN
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseChuckSeenText
+	winlosstext TitleDefenseChuckBeatenText, 0
+	loadtrainer CHUCK, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseJasmine:
+	variablesprite SPRITE_COPYCAT, SPRITE_JASMINE
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_RED
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseJasmineSeenText
+	winlosstext TitleDefenseJasmineBeatenText, 0
+	loadtrainer JASMINE, 2
+	sjump TitleDefenseBattle
+
+TitleDefensePryce:
+	variablesprite SPRITE_COPYCAT, SPRITE_PRYCE
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_BROWN
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefensePryceSeenText
+	winlosstext TitleDefensePryceBeatenText, 0
+	loadtrainer PRYCE, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseClair:
+	variablesprite SPRITE_COPYCAT, SPRITE_CLAIR
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_BLUE
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseClairSeenText
+	winlosstext TitleDefenseClairBeatenText, 0
+	loadtrainer CLAIR, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseBrock:
+	checkevent EVENT_BEAT_BROCK
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_BROCK
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_BROWN
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseBrockSeenText
+	winlosstext TitleDefenseBrockBeatenText, 0
+	loadtrainer BROCK, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseMisty:
+	checkevent EVENT_BEAT_MISTY
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_MISTY
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_ORANGE
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseMistySeenText
+	winlosstext TitleDefenseMistyBeatenText, 0
+	loadtrainer MISTY, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseSurge:
+	checkevent EVENT_BEAT_LTSURGE
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_SURGE
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_BROWN
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseSurgeSeenText
+	winlosstext TitleDefenseSurgeBeatenText, 0
+	loadtrainer LT_SURGE, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseErika:
+	checkevent EVENT_BEAT_ERIKA
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_ERIKA
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_GREEN
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseErikaSeenText
+	winlosstext TitleDefenseErikaBeatenText, 0
+	loadtrainer ERIKA, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseJanine:
+	checkevent EVENT_BEAT_JANINE
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_JANINE
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_PURPLE
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseJanineSeenText
+	winlosstext TitleDefenseJanineBeatenText, 0
+	loadtrainer JANINE, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseSabrina:
+	checkevent EVENT_BEAT_SABRINA
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_SABRINA
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_RED
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseSabrinaSeenText
+	winlosstext TitleDefenseSabrinaBeatenText, 0
+	loadtrainer SABRINA, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseBlaine:
+	checkevent EVENT_BEAT_BLAINE
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_BLAINE
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_BROWN
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseBlaineSeenText
+	winlosstext TitleDefenseBlaineBeatenText, 0
+	loadtrainer BLAINE, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseBlue:
+	checkevent EVENT_BEAT_BLUE
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_BLUE
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_BLUE
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseBlueSeenText
+	winlosstext TitleDefenseBlueBeatenText, 0
+	loadtrainer BLUE, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseSteven:
+	checkevent EVENT_BEAT_STEVEN
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_STEVEN
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_DEFAULT
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseStevenSeenText
+	winlosstext TitleDefenseStevenBeatenText, 0
+	loadtrainer STEVEN, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseCynthia:
+	checkevent EVENT_BEAT_CYNTHIA
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_CYNTHIA
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_DEFAULT
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseCynthiaSeenText
+	winlosstext TitleDefenseCynthiaBeatenText, 0
+	loadtrainer CYNTHIA, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseKukui:
+	checkevent EVENT_BEAT_KUKUI
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_KUKUI
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_DEFAULT
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseKukuiSeenText
+	winlosstext TitleDefenseKukuiBeatenText, 0
+	loadtrainer KUKUI, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseFlannery:
+	checkevent EVENT_BEAT_FLANNERY
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_FLANNERY
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_DEFAULT
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseFlannerySeenText
+	winlosstext TitleDefenseFlanneryBeatenText, 0
+	loadtrainer FLANNERY, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseMaylene:
+	checkevent EVENT_BEAT_MAYLENE
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_MAYLENE
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_DEFAULT
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseMayleneSeenText
+	winlosstext TitleDefenseMayleneBeatenText, 0
+	loadtrainer MAYLENE, 2
+	sjump TitleDefenseBattle
+
+TitleDefenseMarlon:
+	checkevent EVENT_BEAT_MARLON
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_MARLON
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_DEFAULT
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseMarlonSeenText
+	winlosstext TitleDefenseMarlonBeatenText, 0
+	loadtrainer MARLON, 3
+	sjumpfwd TitleDefenseBattle
+
+TitleDefenseValerie:
+	checkevent EVENT_BEAT_VALERIE
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_VALERIE
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_DEFAULT
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseValerieSeenText
+	winlosstext TitleDefenseValerieBeatenText, 0
+	loadtrainer VALERIE, 3
+	sjumpfwd TitleDefenseBattle
+
+TitleDefensePiers:
+	checkevent EVENT_BEAT_PIERS
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_PIERS
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_DEFAULT
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefensePiersSeenText
+	winlosstext TitleDefensePiersBeatenText, 0
+	loadtrainer PIERS, 2
+	sjumpfwd TitleDefenseBattle
+
+TitleDefenseLarry:
+	checkevent EVENT_BEAT_LARRY
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_LARRY
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_DEFAULT
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseLarrySeenText
+	winlosstext TitleDefenseLarryBeatenText, 0
+	loadtrainer LARRY, 2
+	sjumpfwd TitleDefenseBattle
+
+TitleDefenseWalker:
+	checkevent EVENT_BEAT_WALKER
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_WALKER
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_BLUE
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseWalkerSeenText
+	winlosstext TitleDefenseWalkerBeatenText, 0
+	loadtrainer WALKER, 2
+	sjumpfwd TitleDefenseBattle
+
+TitleDefenseRival:
+	checkevent EVENT_BEAT_RIVAL_FINAL_TEAM
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_RIVAL
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_DEFAULT
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseRivalSeenText
+	winlosstext TitleDefenseRivalBeatenText, 0
+	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	iftruefwd .Totodile
+	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
+	iftruefwd .Chikorita
+	loadtrainer RIVAL2, 6
+	sjumpfwd TitleDefenseBattle
+
+.Totodile:
+	loadtrainer RIVAL2, 4
+	sjumpfwd TitleDefenseBattle
+
+.Chikorita:
+	loadtrainer RIVAL2, 5
+	sjumpfwd TitleDefenseBattle
+
+TitleDefenseLyra:
+	checkevent EVENT_BEAT_LYRA_FINAL_TEAM
+	iffalse TitleDefenseScript.Reroll
+	variablesprite SPRITE_COPYCAT, SPRITE_LYRA
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_DEFAULT
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseLyraSeenText
+	winlosstext TitleDefenseLyraBeatenText, 0
+	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	iftruefwd .Totodile
+	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
+	iftruefwd .Chikorita
+	loadtrainer LYRA2, 1
+	sjumpfwd TitleDefenseBattle
+
+.Totodile:
+	loadtrainer LYRA2, 2
+	sjumpfwd TitleDefenseBattle
+
+.Chikorita:
+	loadtrainer LYRA2, 3
+	sjumpfwd TitleDefenseBattle
+
+TitleDefenseLance:
+	moveobject LANCESROOM_LANCE, 7, 8
+	appear LANCESROOM_LANCE
+	applymovement LANCESROOM_LANCE, TitleDefenseChallengerApproachMovement
+	showtext TitleDefenseLanceSeenText
+	winlosstext TitleDefenseLanceBeatenText, 0
+	setlasttalked LANCESROOM_LANCE
+	loadtrainer CHAMPION, LANCE2
+	startbattle
+	dontrestartmapmusic
+	reloadmapafterbattle
+	turnobject LANCESROOM_LANCE, UP
+	sjumpfwd TitleDefenseLanceStepsAside
+
+TitleDefenseChallengerEnters:
+	moveobject LANCESROOM_CHALLENGER, 7, 8
+	appear LANCESROOM_CHALLENGER
+	special RefreshSprites
+	applymovement LANCESROOM_CHALLENGER, TitleDefenseChallengerApproachMovement
+	setlasttalked LANCESROOM_CHALLENGER
+	end
+
+TitleDefenseBattle:
+	startbattle
+	dontrestartmapmusic
+	reloadmapafterbattle
+	turnobject LANCESROOM_CHALLENGER, UP
+	pause 15
+	applymovement LANCESROOM_CHALLENGER, TitleDefenseChallengerLeaveMovement
+	disappear LANCESROOM_CHALLENGER
+	moveobject LANCESROOM_LANCE, 7, 8
+	appear LANCESROOM_LANCE
+	applymovement LANCESROOM_LANCE, TitleDefenseChallengerApproachMovement
+	showtext TitleDefenseLanceArrivesText
+TitleDefenseLanceStepsAside:
+	applymovement PLAYER, TitleDefensePlayerStepAsideMovement
+	applymovement LANCESROOM_LANCE, TitleDefenseLanceStepUpMovement
+	sjump LanceScript.EndBattle
+
+TitleDefenseFromLeftMovement:
+	step_up
+	step_up
+	step_right
+	turn_head_down
+	step_end
+
+TitleDefenseFromRightMovement:
+	step_up
+	step_up
+	turn_head_down
+	step_end
+
+TitleDefenseChallengerApproachMovement:
+	step_up
+	step_up
+	step_up
+	step_up
+	step_end
+
+TitleDefenseChallengerLeaveMovement:
+	step_down
+	step_down
+	step_down
+	step_down
+	step_down
+	step_end
+
+TitleDefensePlayerStepAsideMovement:
+	step_left
+	turn_head_right
+	step_end
+
+TitleDefenseLanceStepUpMovement:
+	step_up
+	turn_head_left
+	step_end
+
+TitleDefenseLanceSeenText:
+	text "Lance: <PLAYER>."
+	line "Today I'm the"
+	cont "challenger."
+
+	para "I have trained"
+	line "hard to reclaim"
+	cont "this place."
+
+	para "I, Lance the"
+	line "dragon master,"
+	cont "challenge the"
+	cont "Champion!"
+	done
+
+TitleDefenseLanceBeatenText:
+	text "…Magnificent."
+
+	para "The title is truly"
+	line "yours, Champion."
+	done
+
+TitleDefenseFalknerSeenText:
+	text "So this is the"
+	line "view from the top!"
+
+	para "Champion <PLAYER>,"
+	line "my bird #mon"
+	cont "have flown higher"
+	cont "than ever since"
+	cont "our last battle."
+
+	para "Today, the sky"
+	line "over the League"
+	cont "belongs to us!"
+	done
+
+TitleDefenseFalknerBeatenText:
+	text "My wings were"
+	line "clipped again…"
+
+	para "You truly soar"
+	line "above everyone,"
+	cont "Champion!"
+	done
+
+TitleDefenseBugsySeenText:
+	text "Hi, Champion! I've"
+	line "been researching"
+	cont "how to beat you."
+
+	para "My bug #mon"
+	line "have evolved their"
+	cont "tactics. Let me"
+	cont "test my theory!"
+	done
+
+TitleDefenseBugsyBeatenText:
+	text "Fascinating… My"
+	line "data was"
+	cont "incomplete."
+
+	para "I'll study this"
+	line "battle for weeks!"
+	done
+
+TitleDefenseWhitneySeenText:
+	text "Hiya, <PLAYER>! Bet"
+	line "you didn't expect"
+	cont "me!"
+
+	para "I'm not gonna cry"
+	line "this time. I'm"
+	cont "gonna take that"
+	cont "title!"
+	done
+
+TitleDefenseWhitneyBeatenText:
+	text "Waaah! No fair!"
+	line "You're too strong!"
+
+	para "…Okay, okay. You"
+	line "earned it, Champ."
+	done
+
+TitleDefenseMortySeenText:
+	text "I foresaw this"
+	line "moment, <PLAYER>."
+
+	para "But the future is"
+	line "not set in stone."
+	cont "My ghosts will"
+	cont "change it!"
+	done
+
+TitleDefenseMortyBeatenText:
+	text "So this is the"
+	line "future I saw…"
+
+	para "You are still the"
+	line "Champion, it"
+	cont "seems."
+	done
+
+TitleDefenseChuckSeenText:
+	text "WAHAHAH! Champion!"
+	line "I trained under"
+	cont "the waterfall"
+	cont "every day for"
+	cont "this!"
+
+	para "My fists are"
+	line "ready! Are yours?"
+	done
+
+TitleDefenseChuckBeatenText:
+	text "Hwaaarrgh! What"
+	line "power!"
+
+	para "Back to the"
+	line "waterfall for me!"
+	done
+
+TitleDefenseJasmineSeenText:
+	text "…Um, hello,"
+	line "<PLAYER>."
+
+	para "I've grown much"
+	line "stronger. My steel"
+	cont "#mon won't bend"
+	cont "this time."
+	done
+
+TitleDefenseJasmineBeatenText:
+	text "…You're amazing."
+	line "Even steel can't"
+	cont "stand against you."
+	done
+
+TitleDefensePryceSeenText:
+	text "Hmm. So the young"
+	line "Champion awaits."
+
+	para "Fifty years of ice"
+	line "and snow have"
+	cont "tempered my"
+	cont "#mon. Let us"
+	cont "see if your fire"
+	cont "still burns!"
+	done
+
+TitleDefensePryceBeatenText:
+	text "Hah! Your spirit"
+	line "melts even the"
+	cont "coldest winter."
+	done
+
+TitleDefenseClairSeenText:
+	text "I am Clair, the"
+	line "world's best"
+	cont "dragon master!"
+
+	para "That title should"
+	line "be mine. Prepare"
+	cont "yourself, <PLAYER>!"
+	done
+
+TitleDefenseClairBeatenText:
+	text "…I lost again."
+
+	para "Fine. You're still"
+	line "the Champion. For"
+	cont "now."
+	done
+
+TitleDefenseBrockSeenText:
+	text "Hey, <PLAYER>! My"
+	line "rock-solid defense"
+	cont "has only gotten"
+	cont "tougher."
+
+	para "Let's see you"
+	line "break through it!"
+	done
+
+TitleDefenseBrockBeatenText:
+	text "You crushed even"
+	line "my hardest rocks!"
+
+	para "That's a true"
+	line "Champion."
+	done
+
+TitleDefenseMistySeenText:
+	text "Surprised? I came"
+	line "all the way from"
+	cont "Cerulean!"
+
+	para "My water #mon"
+	line "are going to wash"
+	cont "that title right"
+	cont "off you!"
+	done
+
+TitleDefenseMistyBeatenText:
+	text "Ugh! You win this"
+	line "time!"
+
+	para "But I'll be back!"
+	done
+
+TitleDefenseSurgeSeenText:
+	text "Hey, kid! Lt."
+	line "Surge reporting"
+	cont "for battle!"
+
+	para "My electric"
+	line "#mon will shock"
+	cont "you right off that"
+	cont "throne!"
+	done
+
+TitleDefenseSurgeBeatenText:
+	text "Whoa! You're the"
+	line "real deal, kid!"
+
+	para "I salute you,"
+	line "Champion!"
+	done
+
+TitleDefenseErikaSeenText:
+	text "Oh, hello,"
+	line "<PLAYER>. I nearly"
+	cont "dozed off waiting…"
+
+	para "My grass #mon"
+	line "have bloomed"
+	cont "beautifully. Shall"
+	cont "we begin?"
+	done
+
+TitleDefenseErikaBeatenText:
+	text "Oh my… You are as"
+	line "splendid as ever,"
+	cont "Champion."
+	done
+
+TitleDefenseJanineSeenText:
+	text "Fufufu… Did you"
+	line "sense me coming?"
+
+	para "A ninja strikes"
+	line "from the shadows."
+	cont "Your title is"
+	cont "mine!"
+	done
+
+TitleDefenseJanineBeatenText:
+	text "Gah! You saw"
+	line "through every"
+	cont "trick!"
+
+	para "Father would be"
+	line "impressed."
+	done
+
+TitleDefenseSabrinaSeenText:
+	text "I saw this battle"
+	line "in a vision,"
+	cont "<PLAYER>."
+
+	para "But I could not"
+	line "see who won. Let"
+	cont "us find out"
+	cont "together."
+	done
+
+TitleDefenseSabrinaBeatenText:
+	text "Your power is"
+	line "beyond my sight."
+
+	para "The title stays"
+	line "with you."
+	done
+
+TitleDefenseBlaineSeenText:
+	text "Hah! Here's a quiz"
+	line "for you, Champion!"
+
+	para "What burns hotter"
+	line "than a volcano? My"
+	cont "passion to win!"
+	done
+
+TitleDefenseBlaineBeatenText:
+	text "Hah! I've burned"
+	line "out!"
+
+	para "You got the answer"
+	line "right, Champion!"
+	done
+
+TitleDefenseBlueSeenText:
+	text "Yo, <PLAYER>!"
+	line "Remember me? I"
+	cont "used to be the"
+	cont "Champion."
+
+	para "I want that"
+	line "feeling back."
+	cont "Smell ya later,"
+	cont "title!"
+	done
+
+TitleDefenseBlueBeatenText:
+	text "…Tch. You've"
+	line "really got it."
+
+	para "Fine. Keep the"
+	line "title warm for me."
+	done
+
+TitleDefenseRivalSeenText:
+	text "…So you made it to"
+	line "the top."
+
+	para "I didn't come here"
+	line "to talk. I came to"
+	cont "take that title"
+	cont "from you!"
+	done
+
+TitleDefenseRivalBeatenText:
+	text "…Hmph. Fine."
+
+	para "But I'm coming"
+	line "back. Count on it."
+	done
+
+TitleDefenseLyraSeenText:
+	text "<PLAYER>! Surprise!"
+	line "I wanted to be"
+	cont "your challenger!"
+
+	para "My #mon and I"
+	line "trained super"
+	cont "hard. Here we go!"
+	done
+
+TitleDefenseLyraBeatenText:
+	text "Aww! You're still"
+	line "the best, <PLAYER>!"
+	done
+
+TitleDefenseStevenSeenText:
+	text "Hello again,"
+	line "<PLAYER>. I came to"
+	cont "see how Johto's"
+	cont "Champion shines."
+
+	para "Show me your full"
+	line "strength!"
+	done
+
+TitleDefenseStevenBeatenText:
+	text "Splendid! Like a"
+	line "polished gem."
+
+	para "You are a worthy"
+	line "Champion."
+	done
+
+TitleDefenseCynthiaSeenText:
+	text "Hello, <PLAYER>."
+	line "Champion to"
+	cont "Champion, I"
+	cont "couldn't resist."
+
+	para "I won't hold back."
+	line "Not even a little."
+	done
+
+TitleDefenseCynthiaBeatenText:
+	text "Remarkable… That"
+	line "was a battle I'll"
+	cont "never forget."
+	done
+
+TitleDefenseKukuiSeenText:
+	text "Alola, cousin! I"
+	line "told you I'd come"
+	cont "to the League!"
+
+	para "My #mon and I"
+	line "are fired up! Woo!"
+	done
+
+TitleDefenseKukuiBeatenText:
+	text "Woo! What a"
+	line "battle!"
+
+	para "That's a Champion"
+	line "move right there!"
+	done
+
+TitleDefenseFlannerySeenText:
+	text "Hey! I'm all fired"
+	line "up, Champion!"
+
+	para "My fire #mon"
+	line "will turn this"
+	cont "hall into a sauna!"
+	done
+
+TitleDefenseFlanneryBeatenText:
+	text "Ow, ow, ow! I got"
+	line "burned!"
+
+	para "You're too hot to"
+	line "handle!"
+	done
+
+TitleDefenseMayleneSeenText:
+	text "I came barefoot"
+	line "all the way here"
+	cont "to train with you!"
+
+	para "Let's give it"
+	line "everything we've"
+	cont "got!"
+	done
+
+TitleDefenseMayleneBeatenText:
+	text "You won… I need to"
+	line "train even harder!"
+	done
+
+TitleDefenseMarlonSeenText:
+	text "Hey there, Champ!"
+	line "The waves brought"
+	cont "me here!"
+
+	para "Get ready to ride"
+	line "the tide of my"
+	cont "water #mon!"
+	done
+
+TitleDefenseMarlonBeatenText:
+	text "Whoa, you calmed"
+	line "the stormy sea!"
+
+	para "Gnarly win, Champ!"
+	done
+
+TitleDefenseValerieSeenText:
+	text "Oh! So you are the"
+	line "Champion now…"
+
+	para "My fairies would"
+	line "like to dance with"
+	cont "you. One last"
+	cont "time."
+	done
+
+TitleDefenseValerieBeatenText:
+	text "How lovely… Like a"
+	line "butterfly in"
+	cont "flight."
+	done
+
+TitleDefensePiersSeenText:
+	text "This hall's got"
+	line "great acoustics,"
+	cont "Champ."
+
+	para "Let's make some"
+	line "noise and see"
+	cont "who's still"
+	cont "standing at the"
+	cont "end!"
+	done
+
+TitleDefensePiersBeatenText:
+	text "…Encore's over."
+	line "You win, Champ."
+	done
+
+TitleDefenseLarrySeenText:
+	text "Larry here. I'm on"
+	line "the clock, so"
+	cont "let's keep this"
+	cont "short."
+
+	para "Normal is strong,"
+	line "Champion."
+	done
+
+TitleDefenseLarryBeatenText:
+	text "I'll write this"
+	line "one up as"
+	cont "overtime."
+	done
+
+TitleDefenseWalkerSeenText:
+	text "My son told me"
+	line "about you,"
+	cont "Champion."
+
+	para "Let an old flier"
+	line "show you how high"
+	cont "the sky goes!"
+	done
+
+TitleDefenseWalkerBeatenText:
+	text "Hahaha! The young"
+	line "ones fly higher"
+	cont "every year."
+	done
+
+TitleDefenseLanceArrivesText:
+	text "Lance: Splendid,"
+	line "<PLAYER>!"
+
+	para "You have defended"
+	line "the Champion's"
+	cont "title with honor!"
+	done

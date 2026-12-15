@@ -113,6 +113,16 @@ PlayBattleMusic:
 	and a
 	jr nz, .done
 
+	; Title defense challengers in Lance's room get the Champion theme
+	ld e, MUSIC_CHAMPION_BATTLE
+	ld a, [wMapGroup]
+	cp GROUP_LANCES_ROOM
+	jr nz, .not_lances_room
+	ld a, [wMapNumber]
+	cp MAP_LANCES_ROOM
+	jr z, .done
+.not_lances_room
+
 	ld e, MUSIC_KANTO_GYM_LEADER_BATTLE
 	farcall IsKantoGymLeader
 	jr c, .done
