@@ -31,6 +31,7 @@ InfestationUsers:
 	dp EXEGGUTOR
 	dp KOFFING
 	dp WEEZING
+	dp MIME_JR_
 	dp MR__MIME
 	dp MR__RIME
 	dp LEDYBA
@@ -58,6 +59,9 @@ InfestationUsers:
 	dp TOXAPEX
 	dp SNOM
 	dp FROSMOTH
+	dp SCATTERBUG
+	dp SPEWPA
+	dp VIVILLON
 	dp DREEPY
 	dp DRAKLOAK
 	dp DRAGAPULT

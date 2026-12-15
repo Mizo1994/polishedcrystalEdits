@@ -6287,6 +6287,7 @@ evos_attacks Smeargle
 	learnset 22, LIGHT_SCREEN
 	learnset 22, REFLECT
 	learnset 25, PSYBEAM
+	learnset 27, FIRE_SPIN_INFESTATION ; new move
 	learnset 29, SUBSTITUTE
 	learnset 32, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Recycle → egg move
 	learnset 36, TRICK
@@ -9402,7 +9403,7 @@ endc
 	learnset 8, GROWTH_WORK_UP
 	learnset 11, FLAME_CHARGE_ESPER_WING
 	learnset 14, CONFUSION
-	learnset 17, FIRE_SPIN
+	learnset 17, FIRE_SPIN_INFESTATION
 	learnset 20, PSYBEAM
 	learnset 25, LIGHT_SCREEN
 	learnset 29, MYSTIC_FIRE
@@ -9419,7 +9420,7 @@ endc
 	learnset 1, GROWTH_WORK_UP
 	learnset 11, FLAME_CHARGE_ESPER_WING
 	learnset 14, CONFUSION
-	learnset 18, FIRE_SPIN
+	learnset 18, FIRE_SPIN_INFESTATION
 	learnset 22, PSYBEAM
 	learnset 27, LIGHT_SCREEN
 	learnset 31, MYSTIC_FIRE
@@ -9437,7 +9438,7 @@ endc
 	learnset 1, EMBER
 	learnset 11, FLAME_CHARGE_ESPER_WING
 	learnset 14, CONFUSION
-	learnset 18, FIRE_SPIN
+	learnset 18, FIRE_SPIN_INFESTATION
 	learnset 22, PSYBEAM
 	learnset 27, LIGHT_SCREEN
 	learnset 31, MYSTIC_FIRE
@@ -9527,6 +9528,7 @@ endc
 	learnset 12, GUST
 	learnset 15, BUG_BITE
 	learnset 17, SLEEP_POWDER
+	learnset 19, FIRE_SPIN_INFESTATION ; new move
 	learnset 21, LIGHT_SCREEN
 	learnset 25, PSYBEAM
 	learnset 28, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
