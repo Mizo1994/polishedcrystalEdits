@@ -30,7 +30,7 @@
 	const VINE_WHIP     ; $16 (unused: Vine Whip now shares Rock Throw's slot)
 	const STOMP         ; $17
 	const DOUBLE_KICK   ; $18
-	const FLARE_BLITZ   ; $19
+	const FLARE_BLITZ_WAVE_CRASH ; $19
 	const STONE_EDGE    ; $1a
 	const FOCUS_BLAST   ; $1b
 	const TOXIC_SPIKES  ; $1c
@@ -318,6 +318,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_BITTER_MALICE      ; (Infernal Parade move ID, Bitter Malice users)
 	const ANIM_INFESTATION        ; (Fire Spin move ID, Infestation users)
 	const ANIM_VINE_WHIP          ; (Rock Throw move ID, Vine Whip users)
+	const ANIM_WAVE_CRASH         ; (Flare Blitz move ID, Wave Crash users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

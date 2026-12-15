@@ -165,7 +165,7 @@ EvosAttacks::
 	learnset 43, FIRE_SPIN_INFESTATION
 	learnset 46, CRUNCH
 	learnset 50, BELLY_DRUM
-	learnset 52, FLARE_BLITZ ; Sw/Sh move
+	learnset 52, FLARE_BLITZ_WAVE_CRASH ; Sw/Sh move
 
 	evos_attacks Charmeleon
 	evo_data EVOLVE_LEVEL, 36, CHARIZARD
@@ -183,11 +183,11 @@ EvosAttacks::
 	learnset 50, FIRE_SPIN_INFESTATION
 	learnset 54, CRUNCH
 	learnset 58, BELLY_DRUM
-	learnset 61, FLARE_BLITZ ; Sw/Sh move
+	learnset 61, FLARE_BLITZ_WAVE_CRASH ; Sw/Sh move
 
 	evos_attacks Charizard
 	learnset 1, WING_ATTACK ; evolution move
-	learnset 1, FLARE_BLITZ
+	learnset 1, FLARE_BLITZ_WAVE_CRASH
 	learnset 1, DRAGONBREATH
 	learnset 1, DRAGON_CLAW
 	learnset 1, SHADOW_CLAW
@@ -208,7 +208,7 @@ EvosAttacks::
 	learnset 60, OUTRAGE
 	learnset 62, CRUNCH
 	learnset 68, BELLY_DRUM
-	learnset 71, FLARE_BLITZ
+	learnset 71, FLARE_BLITZ_WAVE_CRASH
 	learnset 74, OVERHEAT_LEAF_DRACO
 	learnset 77, HURRICANE ; Sw/Sh move
 
@@ -231,6 +231,7 @@ EvosAttacks::
 	learnset 37, RAIN_DANCE
 	learnset 40, HYDRO_PUMP_ARMOR_CANNON
 	learnset 43, SHELL_SMASH ; Sw/Sw move
+	learnset 52, FLARE_BLITZ_WAVE_CRASH ; Wave Crash
 
 	evos_attacks Wartortle
 	evo_data EVOLVE_LEVEL, 36, BLASTOISE
@@ -251,6 +252,7 @@ EvosAttacks::
 	learnset 44, RAIN_DANCE
 	learnset 48, HYDRO_PUMP_ARMOR_CANNON
 	learnset 52, SHELL_SMASH ; Sw/Sw move
+	learnset 56, FLARE_BLITZ_WAVE_CRASH ; Wave Crash
 
 	evos_attacks Blastoise
 	learnset 1, FLASH_CANNON ; evolution move
@@ -275,6 +277,7 @@ EvosAttacks::
 	learnset 48, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 53, RAIN_DANCE
 	learnset 60, HYDRO_PUMP_ARMOR_CANNON
+	learnset 63, FLARE_BLITZ_WAVE_CRASH ; Wave Crash
 	learnset 67, SHELL_SMASH ; Sw/Sw move
 if !DEF(FAITHFUL)
 	learnset 75, IRON_HEAD ; TM move
@@ -1481,7 +1484,7 @@ endc
 	learnset 41, SUNNY_DAY ; Heat Wave → TM move
 	learnset 43, OUTRAGE
 	learnset 45, PLAY_ROUGH ; Flare Blitz → LGPE move
-	learnset 49, FLARE_BLITZ
+	learnset 49, FLARE_BLITZ_WAVE_CRASH
 
 	evos_attacks ArcaninePlain
 	learnset 1, DRAGON_DANCE ; new move
@@ -1495,7 +1498,7 @@ endc
 	learnset 33, BODY_SLAM
 	learnset 40, FLAMETHROWER
 	learnset 50, SUNNY_DAY
-	learnset 60, FLARE_BLITZ
+	learnset 60, FLARE_BLITZ_WAVE_CRASH
 	learnset 70, GIGA_IMPACT
 
 	evos_attacks GrowlitheHisuian
@@ -1521,7 +1524,7 @@ endc
 	learnset 41, POWER_GEM ; Heat Wave → new move
 	learnset 43, OUTRAGE
 	learnset 45, PLAY_ROUGH ; Flare Blitz → LGPE move
-	learnset 49, FLARE_BLITZ
+	learnset 49, FLARE_BLITZ_WAVE_CRASH
 
 	evos_attacks ArcanineHisuian
 	learnset 1, BULK_UP ; new move
@@ -1537,7 +1540,7 @@ endc
 	learnset 33, ROCK_SLIDE
 	learnset 40, FLAMETHROWER
 	learnset 50, POWER_GEM
-	learnset 60, FLARE_BLITZ
+	learnset 60, FLARE_BLITZ_WAVE_CRASH
 	learnset 70, GIGA_IMPACT
 
 	evos_attacks Poliwag
@@ -1588,6 +1591,7 @@ endc
 	learnset 38, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 43, EARTH_POWER ; Mind Reader → Poliwhirl move
 	learnset 53, CROSS_CHOP ; Circle Throw → similar
+	learnset 58, FLARE_BLITZ_WAVE_CRASH ; Wave Crash
 	learnset 64, DRAIN_PUNCH
 
 	evos_attacks Abra
@@ -1970,7 +1974,7 @@ endc
 	learnset 37, AGILITY_ROCK_POLISH
 	learnset 41, FIRE_BLAST
 	learnset 45, EXTREMESPEED ; Bounce → new move
-	learnset 49, FLARE_BLITZ
+	learnset 49, FLARE_BLITZ_WAVE_CRASH
 	learnset 54, HI_JUMP_KICK
 
 	evos_attacks PonytaGalarian
@@ -2017,7 +2021,7 @@ endc
 	learnset 40, DRILL_RUN
 	learnset 41, FIRE_BLAST
 	learnset 45, EXTREMESPEED ; Bounce → new move
-	learnset 49, FLARE_BLITZ
+	learnset 49, FLARE_BLITZ_WAVE_CRASH
 	learnset 54, HI_JUMP_KICK
 	learnset 58, PLAY_ROUGH
 
@@ -2840,7 +2844,7 @@ endc
 	learnset 43, ACROBATICS ; Stomping Tantrum → new move
 	learnset 45, DIG_PHANTOM_FORCE_DIVE
 	learnset 49, ROCK_SMASH ; Endeavor → TM move
-	learnset 53, FLARE_BLITZ
+	learnset 53, FLARE_BLITZ_WAVE_CRASH
 	learnset 55, PERISH_SONG
 	learnset 59, PAIN_SPLIT ; Retaliate → S/M tutor move
 	learnset 65, OUTRAGE ; Bone Rush → HGSS tutor move
@@ -3143,6 +3147,7 @@ endc
 	learnset 37, BODY_SLAM ; Horn Drill → tutor move
 	learnset 40, KNOCK_OFF ; Soak → tutor move
 	learnset 45, POWER_WHIP_WOOD_HAMMER
+	learnset 50, FLARE_BLITZ_WAVE_CRASH ; Wave Crash
 
 	evos_attacks Seaking
 	learnset 1, POISON_JAB
@@ -3165,6 +3170,7 @@ endc
 	learnset 40, BODY_SLAM ; Horn Drill → tutor move
 	learnset 46, KNOCK_OFF ; Soak → tutor move
 	learnset 54, POWER_WHIP_WOOD_HAMMER
+	learnset 60, FLARE_BLITZ_WAVE_CRASH ; Wave Crash
 
 	evos_attacks Staryu
 	evo_data EVOLVE_ITEM, WATER_STONE, STARMIE
@@ -3394,7 +3400,7 @@ endc
 	learnset 44, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 48, SWAGGER
 	learnset 55, THRASH
-	learnset 63, FLARE_BLITZ
+	learnset 63, FLARE_BLITZ_WAVE_CRASH
 	learnset 71, CLOSE_COMBAT
 	learnset 80, OUTRAGE ; HGSS tutor move
 
@@ -3415,8 +3421,9 @@ endc
 	learnset 41, ZEN_HEADBUTT
 	learnset 44, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 48, SWAGGER
+	learnset 51, AQUA_TAIL ; tutor move
 	learnset 55, THRASH
-	learnset 63, AQUA_TAIL ; Wave Crash → tutor move
+	learnset 63, FLARE_BLITZ_WAVE_CRASH ; Wave Crash
 	learnset 71, CLOSE_COMBAT
 	learnset 80, OUTRAGE ; HGSS tutor move
 
@@ -3571,7 +3578,7 @@ endc
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 37, FLAMETHROWER ; Lava Plume → new move
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
-	learnset 45, FLARE_BLITZ
+	learnset 45, FLARE_BLITZ_WAVE_CRASH
 
 	evos_attacks Porygon
 	evo_data EVOLVE_TRADE, UPGRADE, PORYGON2
@@ -4020,7 +4027,7 @@ endc
 	learnset 49, ROLLOUT
 	learnset 55, DOUBLE_EDGE
 	learnset 58, EARTHQUAKE ; Burn Up → TM move
-	learnset 64, FLARE_BLITZ ; Eruption → egg move
+	learnset 64, FLARE_BLITZ_WAVE_CRASH ; Eruption → egg move
 
 	evos_attacks Quilava
 	evo_data EVOLVE_LEVEL, 36, TYPHLOSION
@@ -4041,7 +4048,7 @@ endc
 	learnset 57, ROLLOUT
 	learnset 64, DOUBLE_EDGE
 	learnset 68, EARTHQUAKE ; Burn Up → TM move
-	learnset 75, FLARE_BLITZ ; Eruption → egg move
+	learnset 75, FLARE_BLITZ_WAVE_CRASH ; Eruption → egg move
 
 	evos_attacks TyphlosionPlain
 	learnset 1, FIRE_PUNCH_FIRE_FANG ; evolution move
@@ -4061,7 +4068,7 @@ endc
 	learnset 61, ROLLOUT
 	learnset 69, DOUBLE_EDGE
 	learnset 74, EARTHQUAKE ; Burn Up → TM move
-	learnset 81, FLARE_BLITZ ; Eruption → egg move
+	learnset 81, FLARE_BLITZ_WAVE_CRASH ; Eruption → egg move
 	learnset 88, OVERHEAT_LEAF_DRACO
 
 	evos_attacks TyphlosionHisuian
@@ -4084,7 +4091,7 @@ endc
 	learnset 61, ROLLOUT
 	learnset 69, DOUBLE_EDGE
 	learnset 74, DARK_PULSE ; Infernal Parade → new move
-	learnset 81, FLARE_BLITZ ; Eruption → egg move
+	learnset 81, FLARE_BLITZ_WAVE_CRASH ; Eruption → egg move
 
 	evos_attacks Totodile
 	evo_data EVOLVE_LEVEL, 18, CROCONAW
@@ -5753,6 +5760,7 @@ endc
 	learnset 45, DRAGON_PULSE_POLLEN_PUFF
 	learnset 52, DRAGON_DANCE
 	learnset 56, OVERHEAT_LEAF_DRACO
+	learnset 58, FLARE_BLITZ_WAVE_CRASH ; Wave Crash
 	learnset 60, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Phanpy
@@ -6012,7 +6020,7 @@ evos_attacks Smeargle
 	learnset 64, EXTRASENSORY
 	learnset 71, FIRE_BLAST
 	learnset 78, CALM_MIND
-	learnset 85, FLARE_BLITZ ; Eruption → event move
+	learnset 85, FLARE_BLITZ_WAVE_CRASH ; Eruption → event move
 	learnset 92, SACRED_FIRE
 	learnset 99, HIDDEN_POWER ; TM move
 
@@ -7189,7 +7197,7 @@ endc
 	learnset 47, BUG_BUZZ
 	learnset 58, AMNESIA
 	learnset 62, THRASH
-	learnset 70, FLARE_BLITZ
+	learnset 70, FLARE_BLITZ_WAVE_CRASH
 
 	evos_attacks Volcarona
 	learnset 1, EMBER
@@ -7499,7 +7507,7 @@ endc
 	learnset 30, TAUNT
 	learnset 33, FLAMETHROWER
 	learnset 38, THRASH
-	learnset 44, FLARE_BLITZ
+	learnset 44, FLARE_BLITZ_WAVE_CRASH
 
 	evos_attacks Torracat
 	evo_data EVOLVE_LEVEL, 34, INCINEROAR
@@ -7517,7 +7525,7 @@ endc
 	learnset 32, SWAGGER
 	learnset 37, FLAMETHROWER
 	learnset 44, THRASH
-	learnset 50, FLARE_BLITZ
+	learnset 50, FLARE_BLITZ_WAVE_CRASH
 
 	evos_attacks Incineroar
 	learnset 1, BULK_UP
@@ -7535,7 +7543,7 @@ endc
 	learnset 44, FLAMETHROWER
 	learnset 51, THRASH
 	learnset 55, CRUNCH
-	learnset 58, FLARE_BLITZ
+	learnset 58, FLARE_BLITZ_WAVE_CRASH
 
 	evos_attacks Spiritomb
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
@@ -8410,6 +8418,7 @@ endc
 	learnset 44, AQUA_TAIL
 	learnset 51, OUTRAGE
 	learnset 56, HEAD_SMASH
+	learnset 60, FLARE_BLITZ_WAVE_CRASH ; Wave Crash
 
 	evos_attacks Basculegion
 	learnset 1, WATER_GUN
@@ -8423,6 +8432,7 @@ endc
 	learnset 50, DOUBLE_EDGE
 	learnset 55, OUTRAGE
 	learnset 56, HEAD_SMASH
+	learnset 60, FLARE_BLITZ_WAVE_CRASH ; Wave Crash
 
 	evos_attacks SamurottHisuian
 	learnset 1, TACKLE_SCRATCH
@@ -9162,7 +9172,7 @@ endc
 	learnset 52, PSYCHO_CUT
 	learnset 56, DIG_PHANTOM_FORCE_DIVE
 	learnset 59, CLOSE_COMBAT
-	learnset 62, FLARE_BLITZ
+	learnset 62, FLARE_BLITZ_WAVE_CRASH
 
 	evos_attacks Dedenne
 	learnset 1, THUNDERSHOCK
@@ -9208,7 +9218,7 @@ endc
 	learnset 35, SLASH
 	learnset 40, FIRE_PUNCH_FIRE_FANG
 	learnset 45, FLAMETHROWER
-	learnset 50, FLARE_BLITZ
+	learnset 50, FLARE_BLITZ_WAVE_CRASH
 
 	evos_attacks Blaziken
 	learnset 1, HI_JUMP_KICK
@@ -9222,7 +9232,7 @@ endc
 	learnset 30, BULK_UP
 	learnset 35, SLASH
 	learnset 42, BRAVE_BIRD
-	learnset 48, FLARE_BLITZ
+	learnset 48, FLARE_BLITZ_WAVE_CRASH
 	learnset 54, CLOSE_COMBAT
 
 	evos_attacks Mudbray
@@ -9484,7 +9494,7 @@ endc
 
 	evos_attacks Talonflame
 	learnset 1, BRAVE_BIRD
-	learnset 1, FLARE_BLITZ
+	learnset 1, FLARE_BLITZ_WAVE_CRASH
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 1, QUICK_ATTACK
@@ -9500,7 +9510,7 @@ endc
 	learnset 38, FLAMETHROWER
 	learnset 43, DOUBLE_EDGE
 	learnset 49, BRAVE_BIRD
-	learnset 55, FLARE_BLITZ
+	learnset 55, FLARE_BLITZ_WAVE_CRASH
 
 	evos_attacks Scatterbug
 	evo_data EVOLVE_LEVEL, 9, SPEWPA

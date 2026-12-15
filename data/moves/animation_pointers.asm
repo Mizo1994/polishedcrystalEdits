@@ -314,6 +314,7 @@ endc
 	fardw2 BattleAnim2_BitterMalice
 	fardw2 BattleAnim2_Infestation
 	fardw BattleAnim_VineWhip
+	fardw2 BattleAnim2_WaveCrash
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

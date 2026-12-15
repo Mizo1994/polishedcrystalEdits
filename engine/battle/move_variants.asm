@@ -46,6 +46,7 @@ INCLUDE "data/pokemon/healing_light_users.asm"
 INCLUDE "data/pokemon/bitter_malice_users.asm"
 INCLUDE "data/pokemon/infestation_users.asm"
 INCLUDE "data/pokemon/vine_whip_users.asm"
+INCLUDE "data/pokemon/wave_crash_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -266,6 +267,27 @@ CheckUserIsVineWhipUser::
 	pop hl
 	ret
 
+CheckWaveCrashNoBurn::
+; Carry if the current move is Flare Blitz's slot used as Wave Crash
+; (no burn chance).
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp FLARE_BLITZ_WAVE_CRASH
+	jr nz, .no
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, WaveCrashUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+.no
+	and a
+	ret
+
 CheckBitterMaliceFreeze::
 ; Carry if the current move is Infernal Parade's slot used as Bitter Malice
 ; (its added effect freezes instead of burning).
@@ -402,6 +424,9 @@ MoveStatVariants:
 	db ROCK_THROW_VINE_WHIP
 	dw VineWhipUsers
 	db GRASS, 0
+	db FLARE_BLITZ_WAVE_CRASH
+	dw WaveCrashUsers
+	db WATER, 0
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
@@ -1076,6 +1101,8 @@ MoveNameVariants:
 	dw InfestationUsers, .Infestation
 	db ROCK_THROW_VINE_WHIP
 	dw VineWhipUsers, .VineWhip
+	db FLARE_BLITZ_WAVE_CRASH
+	dw WaveCrashUsers, .WaveCrash
 	db 0
 
 .Transform:   db "Transform@"
@@ -1129,6 +1156,7 @@ MoveNameVariants:
 .BitterMalice: db "BitterMalice@"
 .Infestation: db "Infestation@"
 .VineWhip:    db "Vine Whip@"
+.WaveCrash:   db "Wave Crash@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1370,3 +1398,230 @@ _BattleCommand_taunt:
 .failed
 	farcall AnimateFailedMove
 	farjp PrintButItFailed
+
+CheckBattleAnimSubstitution::
+; Checks the animation ID and possibly change it based on species.
+	assert !HIGH(NUM_ATTACKS), "This function is now obsolete."
+
+	; Moves are 1-255.
+	ld a, [wFXAnimIDHi]
+	and a
+	ret nz
+
+	ld a, [wFXAnimIDLo]
+	cp GROWTH_WORK_UP
+	ld de, ANIM_WORK_UP
+	ld hl, WorkUpUsers
+	jp z, .check_species_list
+	cp CEASELESS_EDGE_STONE_AXE
+	ld de, ANIM_STONE_AXE
+	ld hl, StoneAxeUsers
+	jp z, .check_species_list
+	cp SCARY_FACE_STRING_SHOT
+	ld de, ANIM_STRING_SHOT
+	ld hl, StringShotUsers
+	jp z, .check_species_list
+	cp MEAN_LOOK_SPIDER_WEB
+	ld de, ANIM_SPIDER_WEB
+	ld hl, SpiderWebUsers
+	jp z, .check_species_list
+	cp FRESH_SNACK_RECOVER
+	jr nz, .not_recover
+	; Recover's slot is Fresh Snack (Milk Drink animation for Miltank)
+	ld de, ANIM_FRESH_SNACK
+	ld hl, FreshSnackUsers
+	call .check_species_list
+	ld de, ANIM_MILK_DRINK
+	ld hl, MilkDrinkUsers
+	jp .check_species_list
+.not_recover
+	cp FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
+	jr nz, .not_fury_strikes
+	ld de, ANIM_COMET_PUNCH
+	ld hl, CometPunchUsers
+	call .check_species_list
+	ld de, ANIM_FURY_ATTACK
+	ld hl, FuryAttackUsers
+	jp .check_species_list
+.not_fury_strikes
+	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	jr nz, .not_crabhammer
+	ld de, ANIM_SHADOW_BONE
+	ld hl, ShadowBoneUsers
+	call .check_species_list
+	ld de, ANIM_AQUA_CUTTER
+	ld hl, AquaCutterUsers
+	call .check_species_list
+	ld de, ANIM_TRIPLE_ARROWS
+	ld hl, TripleArrowsUsers
+	call .check_species_list
+	ld de, ANIM_HIGH_HORSEPOWER
+	ld hl, HighHorsepowerUsers
+	jp .check_species_list
+.not_crabhammer
+	cp DIG_PHANTOM_FORCE_DIVE
+	jr nz, .not_dig
+	ld de, ANIM_PHANTOM_FORCE
+	ld hl, PhantomForceUsers
+	call .check_species_list
+	ld de, ANIM_DIVE
+	ld hl, DiveUsers
+	jp .check_species_list
+.not_dig
+	cp POWER_WHIP_WOOD_HAMMER
+	jr nz, .not_power_whip
+	ld de, ANIM_WOOD_HAMMER
+	ld hl, WoodHammerUsers
+	call .check_species_list
+	ld de, ANIM_MEGAHORN
+	ld hl, MegahornUsers
+	jp .check_species_list
+.not_power_whip
+	cp INFERNAL_PARADE_BITTER_MALICE
+	ld de, ANIM_BITTER_MALICE
+	ld hl, BitterMaliceUsers
+	jp z, .check_species_list
+	cp FIRE_SPIN_INFESTATION
+	ld de, ANIM_INFESTATION
+	ld hl, InfestationUsers
+	jp z, .check_species_list
+	cp ROCK_THROW_VINE_WHIP
+	ld de, ANIM_VINE_WHIP
+	ld hl, VineWhipUsers
+	jp z, .check_species_list
+	cp FLARE_BLITZ_WAVE_CRASH
+	ld de, ANIM_WAVE_CRASH
+	ld hl, WaveCrashUsers
+	jp z, .check_species_list
+	cp THUNDERPUNCH_THUNDER_FANG
+	ld de, ANIM_THUNDERFANG
+	ld hl, ElemFangUsers
+	jp z, .check_species_list
+	cp FIRE_PUNCH_FIRE_FANG
+	ld de, ANIM_FIRE_FANG
+	ld hl, ElemFangUsers
+	jp z, .check_species_list
+	cp ICE_PUNCH_ICE_FANG
+	ld de, ANIM_ICE_FANG
+	ld hl, ElemFangUsers
+	jp z, .check_species_list
+	cp METRO_TRANSFORM
+	ld de, ANIM_TRANSFORM
+	ld hl, TransformUsers
+	call z, .check_species_list
+	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	ld de, ANIM_CONFUSE_RAY
+	ld hl, ConfuseRayUsers
+	call z, .check_species_list
+	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	ld de, ANIM_SWEET_KISS
+	ld hl, SweetKissUsers
+	call z, .check_species_list
+	cp SING_HYPNOSIS_SPORE
+	ld de, ANIM_HYPNOSIS
+	ld hl, HypnosisUsers
+	call z, .check_species_list
+	cp OCTAZOOKA_MIRROR_SHOT
+	ld de, ANIM_MIRROR_SHOT
+	ld hl, MirrorShotUsers
+	call z, .check_species_list
+	cp SEISMIC_TOSS_NIGHT_SHADE
+	ld de, ANIM_NIGHT_SHADE
+	ld hl, NightShadeUsers
+	call z, .check_species_list
+	cp FUTURE_SIGHT_METEOR_SHOWER
+	ld de, ANIM_METEOR_SHOWER
+	ld hl, MeteorShowerUsers
+	call z, .check_species_list
+	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	ld de, ANIM_HORN_LEECH
+	ld hl, HornLeechUsers
+	call z, .check_species_list
+	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	ld de, ANIM_BITTER_BLADE
+	ld hl, BitterBladeUsers
+	call z, .check_species_list
+	cp HYDRO_PUMP_ARMOR_CANNON
+	ld de, ANIM_ARMOR_CANNON
+	ld hl, ArmorCannonUsers
+	call z, .check_species_list
+	cp BONEMERANG_DRAGON_DARTS
+	ld de, ANIM_DRAGON_DARTS
+	ld hl, DragonDartsUsers
+	call z, .check_species_list
+	cp DRAGON_PULSE_POLLEN_PUFF
+	ld de, ANIM_POLLEN_PUFF
+	ld hl, PollenPuffUsers
+	call z, .check_species_list
+	cp STEEL_WING_PSYSHIELD_BASH
+	ld de, ANIM_PSYSHIELD_BASH
+	ld hl, PsyshieldBashUsers
+	call z, .check_species_list
+	cp FLAME_CHARGE_ESPER_WING
+	ld de, ANIM_ESPER_WING
+	ld hl, EsperWingUsers
+	call z, .check_species_list
+	cp DRILL_PECK_LEAF_BLADE
+	ld de, ANIM_LEAF_BLADE
+	ld hl, LeafBladeUsers
+	call z, .check_species_list
+	cp AGILITY_ROCK_POLISH
+	ld de, ANIM_ROCK_POLISH
+	ld hl, RockPolishUsers
+	call z, .check_species_list
+	cp SMOKESCREEN_FLASH
+	ld de, ANIM_FLASH
+	ld hl, FlashUsers
+	call z, .check_species_list
+	cp SING_HYPNOSIS_SPORE
+	ld de, ANIM_SPORE
+	ld hl, SporeUsers
+	call z, .check_species_list
+	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
+	ld de, ANIM_IRON_DEFENSE
+	ld hl, IronDefenseUsers
+	call z, .check_species_list
+	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
+	ld de, ANIM_ACID_ARMOR
+	ld hl, AcidArmorUsers
+	jp z, .check_species_list
+	cp OVERHEAT_LEAF_DRACO
+	ld de, ANIM_DRACO_METEOR
+	ld hl, DracoMeteorUsers
+	call z, .check_species_list
+	cp OVERHEAT_LEAF_DRACO
+	ld de, ANIM_LEAF_STORM
+	ld hl, LeafStormUsers
+	call z, .check_species_list
+	cp THUNDER_WAVE_GLARE
+	ld de, ANIM_GLARE
+	ld hl, GlareUsers
+	jp z, .check_species_list
+	cp TACKLE_SCRATCH
+	ld de, ANIM_SCRATCH
+	ld hl, ScratchUsers
+	jp z, .check_species_list
+	cp DEFENSE_CURL_WITHDRAW_HARDEN
+	ret nz
+
+	; Defense Curl has 3 variations
+	ld de, ANIM_WITHDRAW
+	ld hl, WithdrawUsers
+	call .check_species_list
+	ld de, ANIM_HARDEN
+	ld hl, HardenUsers
+	; fallthrough
+.check_species_list
+	push hl
+	call GetMoveUserSpeciesForm
+	pop hl
+	call CheckSpeciesInList
+	jr nc, .reload_anim_id
+	ld a, e
+	ld [wFXAnimIDLo], a
+	ld a, d
+	ld [wFXAnimIDHi], a
+.reload_anim_id
+	; leave a = [wFXAnimIDLo] for the next comparison in the chain
+	ld a, [wFXAnimIDLo]
+	ret
