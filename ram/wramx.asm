@@ -680,6 +680,11 @@ wBugContestPrizeCount:: db
 wBugContestPrizeItems:: ds 11
 
 NEXTU
+; extra starter choice in Elm's Lab
+wExtraStarterCount:: db
+wExtraStarterItems:: ds NUM_EXTRA_STARTER_CHOICES + 1
+
+NEXTU
 ; tree mons
 wTreeMonCoordScore:: db
 wTreeMonOTIDScore:: db

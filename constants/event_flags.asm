@@ -642,10 +642,15 @@
 
 ; More Johto story events
 	const EVENT_WARPED_FROM_ROUTE_35_NATIONAL_PARK_GATE
-	const_skip ; EVENT_SWITCH_1
-	const_skip ; EVENT_SWITCH_2
-	const_skip ; EVENT_SWITCH_3
-	const_skip ; EVENT_EMERGENCY_SWITCH
+
+; which starter Lyra and the rival took in Elm's Lab (picked at random);
+; Lyra has Chikorita and the rival has Totodile when neither flag is set.
+; These reuse unused slots, since the event flag space is almost full.
+	const EVENT_LYRA_GOT_CYNDAQUIL ; was EVENT_SWITCH_1
+	const EVENT_LYRA_GOT_TOTODILE ; was EVENT_SWITCH_2
+	const EVENT_RIVAL_GOT_CYNDAQUIL ; was EVENT_SWITCH_3
+	const EVENT_RIVAL_GOT_CHIKORITA ; was EVENT_EMERGENCY_SWITCH
+
 	const EVENT_DOOR_1_OPEN
 	const EVENT_DOOR_2_OPEN
 	const EVENT_DOOR_3_OPEN
@@ -1890,7 +1895,7 @@
 	const EVENT_ILEX_FOREST_LASS
 	const EVENT_ILEX_FOREST_LYRA
 	const EVENT_ILEX_FOREST_CELEBI
-	const_skip ; EVENT_COPYCAT_1
+	const EVENT_EXTRA_STARTER_POKEBALL_IN_ELMS_LAB ; was EVENT_COPYCAT_1
 	const_skip ; EVENT_COPYCAT_2
 	const EVENT_GOLDENROD_SALE_OFF
 	const EVENT_GOLDENROD_SALE_ON

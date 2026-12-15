@@ -106,9 +106,9 @@ Route42LyraScript:
 	setevent EVENT_LYRA_ROUTE_42
 	winlosstext Route42LyraWinText, Route42LyraLossText
 	setlasttalked ROUTE42_LYRA
-	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	checkevent EVENT_LYRA_GOT_CYNDAQUIL
 	iftruefwd .Totodile
-	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
+	checkevent EVENT_LYRA_GOT_TOTODILE
 	iftruefwd .Chikorita
 	loadtrainer LYRA1, LYRA1_7
 	sjumpfwd .AfterBattle

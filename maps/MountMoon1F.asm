@@ -44,9 +44,9 @@ MountMoon1FRivalBattleScene:
 	turnobject PLAYER, LEFT
 	playmusic MUSIC_RIVAL_ENCOUNTER
 	showtext MountMoonRivalTextBefore
-	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	checkevent EVENT_RIVAL_GOT_CHIKORITA
 	iftruefwd .Totodile
-	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
+	checkevent EVENT_RIVAL_GOT_CYNDAQUIL
 	iftruefwd .Chikorita
 	winlosstext MountMoonRivalTextWin, MountMoonRivalTextLoss
 	setlasttalked MOUNTMOON1F_RIVAL

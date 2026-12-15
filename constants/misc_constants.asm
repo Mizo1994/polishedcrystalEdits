@@ -71,3 +71,6 @@ DEF JOYP_SGB_MLT_REQ EQU %00000011
 	const ERR_SRAM_MISMATCH
 	const ERR_PEBKAC
 DEF NUM_ERR_CODES EQU const_value
+
+; Elm's Lab extra starter Poke Ball (see engine/events/extra_starter.asm)
+DEF NUM_EXTRA_STARTER_CHOICES EQU 7
