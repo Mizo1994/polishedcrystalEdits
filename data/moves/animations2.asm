@@ -1526,25 +1526,32 @@ BattleAnim2_BitterMalice:
 	anim_wait 4
 	anim_loop 2, .gust
 	anim_wait 16
-	; icy ghost wisps on the target
+	; icy ghost wisps on the target; as they hit, the target freezes over:
+	; ice shards burst off it and Blizzard's ice builds up around it
 	anim_sound 63, 1, SFX_CURSE
 .wisp
 	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $0
 	anim_wait 8
 	anim_loop 4, .wisp
-	anim_wait 24
+	anim_wait 8
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_ICE_SPLASH, 132, 56, $5c
+	anim_obj ANIM_OBJ_ICE_SPLASH, 132, 56, $28
+	anim_obj ANIM_OBJ_ICE_SPLASH, 132, 56, $9c
+	anim_wait 16
 	anim_clearobjs
 	anim_wait 1
-	; frost crystals form on the target
+	; the target is encased in ice
+	anim_bgeffect ANIM_BG_WHITE_HUES, $0, $8, $0
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_ICE_BUILDUP, 132, 72, $10
+	anim_wait 48
 	anim_sound 0, 1, SFX_SHINE
 	anim_obj ANIM_OBJ_ICE, 124, 48, $0
 	anim_wait 6
 	anim_sound 0, 1, SFX_SHINE
 	anim_obj ANIM_OBJ_ICE, 144, 60, $0
-	anim_wait 6
-	anim_sound 0, 1, SFX_SHINE
-	anim_obj ANIM_OBJ_ICE, 128, 72, $0
-	anim_wait 32
+	anim_wait 24
 	anim_bgp $e4
 	anim_ret
 
