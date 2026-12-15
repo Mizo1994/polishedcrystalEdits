@@ -102,6 +102,7 @@ AnimObjGFX:
 	battleanimgfx  8, AnimObjTauntGFX
 	battleanimgfx 12, AnimObjDragonDartsGFX
 	battleanimgfx  9, AnimObjWoodHammerGFX
+	battleanimgfx 16, AnimObjHugeRockGFX
 	assert_table_length NUM_ANIM_GFX + 1
 
 AnimBallObjGFX:

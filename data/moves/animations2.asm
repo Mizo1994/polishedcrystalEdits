@@ -171,41 +171,75 @@ BattleAnim2_MeteorAssault:
 	anim_ret
 
 BattleAnim2_RockWrecker:
-	; The user braces as the ground rumbles, then hurls a huge boulder that
-	; smashes into the target: a flash, the target is flattened, and rubble
-	; flies everywhere
-	anim_3gfx ANIM_GFX_ROCKS, ANIM_GFX_EGG, ANIM_GFX_HIT
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $1, $0
-	anim_sound 0, 0, SFX_STRENGTH
-	anim_wait 16
-	anim_sound 0, 0, SFX_STRENGTH
-	anim_wait 16
-	anim_sound 6, 2, SFX_SPARK
-	anim_obj ANIM_OBJ_ROCK_BLAST, 64, 92, $4
-	anim_wait 16
-	anim_clearobjs
+	; Ported from Polished Coral: rocks circle in as the user gathers a rock
+	; that grows into a huge boulder, which rises, hovers and is launched at
+	; the target. Here the target is also flattened on impact, as with
+	; Gigaton Hammer.
+	anim_3gfx ANIM_GFX_ROCKS, ANIM_GFX_HUGE_ROCK, ANIM_GFX_WIND_BG
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_YELLOW
+	; Agility's minor wind streaks (BattleAnimSub_AgilityMinor is in another bank)
+	anim_obj ANIM_OBJ_AGILITY, 8, 24, $10
+	anim_obj ANIM_OBJ_AGILITY, 8, 48, $2
+	anim_wait 4
+	anim_obj ANIM_OBJ_AGILITY, 8, 56, $c
+	anim_obj ANIM_OBJ_AGILITY, 8, 80, $4
+	anim_obj ANIM_OBJ_AGILITY, 8, 104, $e
+	anim_obj ANIM_OBJ_ROCK_WRECKER_GROW, 48, 96, $0
+.loop
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $38
+	anim_wait 4
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $20
+	anim_wait 4
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $8
+	anim_wait 4
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $10
+	anim_wait 4
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $28
+	anim_wait 4
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $0
+	anim_wait 4
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $18
+	anim_wait 4
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $30
+	anim_wait 4
+	anim_loop 4, .loop
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER, 48, 90, $1
+	anim_wait 80
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_incobj 39 ; the boulder: the 39th object this animation spawned
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_wait 10
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $3
+	anim_clearobjs
 	anim_clearopponenthud ; the HUD shares the squashed lines; it comes back after the animation
 	anim_bgeffect ANIM_BG_SQUASH_MON, $0, BG_EFFECT_TARGET, $0
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $4, $10
 	anim_sound 0, 1, SFX_EGG_BOMB
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $28
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $5c
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $10
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $e8
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $9c
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $d0
-	anim_wait 8
-	anim_sound 0, 1, SFX_STRENGTH
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $1c
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $50
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $dc
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $90
-	anim_wait 40
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $9c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $d0
+	anim_wait 6
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $1c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $50
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $dc
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $90
+	anim_wait 32
 	anim_incbgeffect ANIM_BG_SQUASH_MON
 	anim_wait 1
 	anim_ret
+
 
 BattleAnim2_FellStinger:
 	; Poison Sting with a large stinger. Once it lands in the target, one pass
