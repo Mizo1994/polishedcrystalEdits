@@ -585,6 +585,10 @@ DEF NUM_MAGIKARP EQU ext_const_value - 1 ; 14
 	ext_const_def 2
 	ext_const MIMIKYU_BUSTED_FORM ; (2)
 
+; lopunny (female; males use the plain form)
+	ext_const_def 2
+	ext_const LOPUNNY_FEMALE_FORM ; (2)
+
 DEF NUM_COSMETIC_FORMS EQU const_value - FIRST_COSMETIC_FORM_MON ; 38
 
 DEF FIRST_VARIANT_FORM_MON EQU const_value ; 18d

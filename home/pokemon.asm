@@ -495,8 +495,31 @@ CompareSpeciesForm:
 GetCosmeticSpeciesAndFormIndex::
 ; input: c = species, b = form
 ; output: bc = extended index, carry if anything found
+	call ApplyGenderCosmeticForm
 	ld hl, CosmeticSpeciesAndFormTable
 	jr GetSpeciesAndFormIndexFromHL
+
+ApplyGenderCosmeticForm:
+; A female Lopunny in its plain form looks like LOPUNNY_FEMALE_FORM.
+; input: c = species, b = form byte (with the gender bit)
+	ld a, c
+	cp LOW(LOPUNNY)
+	ret nz
+	ld a, b
+	and EXTSPECIES_MASK
+	cp HIGH(LOPUNNY) << MON_EXTSPECIES_F
+	ret nz
+	bit MON_GENDER_F, b
+	ret z
+	ld a, b
+	and FORM_MASK
+	cp PLAIN_FORM + 1
+	ret nc
+	ld a, b
+	and ~FORM_MASK
+	or LOPUNNY_FEMALE_FORM
+	ld b, a
+	ret
 
 GetSpeciesAndFormIndex::
 ; input: c = species, b = form
