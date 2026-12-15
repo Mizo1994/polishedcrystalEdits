@@ -3107,8 +3107,8 @@ endc
 	learnset 19, DIG_PHANTOM_FORCE_DIVE
 	learnset 21, HAZE ; Aqua Ring → egg move
 	learnset 24, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar moves
-	learnset 27, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 29, AGILITY_ROCK_POLISH
+	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 31, DRILL_PECK_LEAF_BLADE
 	learnset 32, WATERFALL
 	learnset 36, SIGNAL_BEAM ; SIGNAL BEAM
@@ -3129,8 +3129,8 @@ endc
 	learnset 19, DIG_PHANTOM_FORCE_DIVE
 	learnset 21, HAZE ; Aqua Ring → egg move
 	learnset 24, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar moves
-	learnset 27, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 29, AGILITY_ROCK_POLISH
+	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 31, DRILL_PECK_LEAF_BLADE
 	learnset 32, WATERFALL
 	learnset 36, SIGNAL_BEAM ; SIGNAL BEAM
@@ -3773,6 +3773,7 @@ endc
 	learnset 43, FLAMETHROWER ; Safeguard → Flamethrower
 	learnset 47, MYSTIC_FIRE
 	learnset 50, AIR_SLASH
+	learnset 54, HEALINGLIGHT ; new move
 	learnset 57, SUNNY_DAY
 	learnset 64, WILL_O_WISP ; Heat Wave → event move
 	learnset 71, FIRE_BLAST ; Solar Beam → TM move
@@ -3793,6 +3794,7 @@ endc
 	learnset 40, TAUNT
 	learnset 43, SUCKER_PUNCH
 	learnset 50, AIR_SLASH
+	learnset 54, HEALINGLIGHT ; new move
 	learnset 57, NASTY_PLOT ; After You → Nasty Plot
 	learnset 64, DARK_PULSE ; Fiery Wrath → similar move
 	learnset 71, HEX ; Nasty Plot → TR move
@@ -5094,7 +5096,7 @@ endc
 	learnset 23, DRAGON_RAGE ; Drill Run → new move
 	learnset 24, DRILL_RUN
 	learnset 26, ROOST
-	learnset 28, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 31, DRAGON_DANCE ; Coil → new move
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 36, THUNDER_WAVE_GLARE
@@ -5948,6 +5950,7 @@ evos_attacks Smeargle
 	learnset 43, CRUNCH
 	learnset 47, THUNDERPUNCH_THUNDER_FANG ; Thunder Fang
 	learnset 50, WILD_CHARGE ; Thunder Fang → TM move
+	learnset 54, HEALINGLIGHT ; new move
 	learnset 57, EXTREMESPEED ; Discharge → event move
 	learnset 64, EXTRASENSORY
 	learnset 71, RAIN_DANCE
@@ -5967,6 +5970,7 @@ evos_attacks Smeargle
 	learnset 43, SWAGGER
 	learnset 47, FIRE_PUNCH_FIRE_FANG ; Fire Fang
 	learnset 50, FLAME_CHARGE_ESPER_WING ; Fire Fang → TM move
+	learnset 54, HEALINGLIGHT ; new move
 	learnset 57, EXTREMESPEED ; Lava Plume → event move
 	learnset 64, EXTRASENSORY
 	learnset 71, FIRE_BLAST
@@ -5986,6 +5990,7 @@ evos_attacks Smeargle
 	learnset 43, MIRROR_COAT
 	learnset 47, ICE_PUNCH_ICE_FANG ; Ice Fang
 	learnset 50, AIR_SLASH ; Ice Fang → event move
+	learnset 54, HEALINGLIGHT ; new move
 	learnset 57, EXTREMESPEED ; Tailwind → event move
 	learnset 64, EXTRASENSORY
 	learnset 71, HYDRO_PUMP_ARMOR_CANNON
@@ -6078,6 +6083,7 @@ evos_attacks Smeargle
 	learnset 43, DRAGON_PULSE_POLLEN_PUFF ; Aeroblast → TM move
 	learnset 50, AEROBLAST ; Punishment → Aeroblast
 	learnset 57, ANCIENTPOWER
+	learnset 61, HEALINGLIGHT ; new move
 	learnset 65, SAFEGUARD
 	learnset 71, FRESH_SNACK_RECOVER
 	learnset 79, FUTURE_SIGHT_METEOR_SHOWER
@@ -6096,6 +6102,7 @@ evos_attacks Smeargle
 	learnset 43, SOLAR_BEAM ; Sacred Fire → Solar Beam
 	learnset 50, SACRED_FIRE ; Punishment → Sacred Fire
 	learnset 57, ANCIENTPOWER
+	learnset 61, HEALINGLIGHT ; new move
 	learnset 65, SAFEGUARD
 	learnset 71, FRESH_SNACK_RECOVER
 	learnset 79, FUTURE_SIGHT_METEOR_SHOWER
@@ -6838,7 +6845,7 @@ endc
 	learnset 23, DRAGON_RAGE ; Drill Run → new move
 	learnset 24, DRILL_RUN
 	learnset 26, ROOST
-	learnset 28, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 31, DRAGON_DANCE ; Coil → new move
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 36, THUNDER_WAVE_GLARE

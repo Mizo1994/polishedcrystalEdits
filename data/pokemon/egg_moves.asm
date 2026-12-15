@@ -663,6 +663,7 @@ LaprasEggSpeciesMoves:
 EeveeEggSpeciesMoves:
 	dp EEVEE, PLAIN_FORM
 	db CHARM
+	db HEALINGLIGHT
 	db $ff
 
 PorygonEggSpeciesMoves:
@@ -1042,6 +1043,7 @@ SneaselHisuianEggSpeciesMoves:
 	db FEINT_ATTACK
 	db NIGHT_SLASH
 	db REFLECT
+	db HEALINGLIGHT
 	db $ff
 
 TeddiursaEggSpeciesMoves:
@@ -1058,6 +1060,7 @@ TeddiursaEggSpeciesMoves:
 	db GUNK_SHOT
 	db NIGHT_SLASH
 	db CLOSE_COMBAT
+	db HEALINGLIGHT
 	db $ff
 
 SlugmaEggSpeciesMoves:
@@ -1340,6 +1343,7 @@ AbsolEggSpeciesMoves:
 	db PLAY_ROUGH
 	db ZEN_HEADBUTT
 	db THUNDER_WAVE_GLARE
+	db HEALINGLIGHT
 	db $ff
 
 LarvestaEggSpeciesMoves:
@@ -1347,6 +1351,7 @@ LarvestaEggSpeciesMoves:
 	db ENDURE
 	db FORESIGHT
 	db ZEN_HEADBUTT
+	db HEALINGLIGHT
 	db $ff
 
 ArctibaxEggSpeciesMoves:
@@ -1440,6 +1445,7 @@ StarlyEggSpeciesMoves:
 	db CHARM
 	db EXTREMESPEED
 	db BRAVE_BIRD
+	db HEALINGLIGHT
 	db $ff
 
 ShinxEggSpeciesMoves:
@@ -1648,6 +1654,11 @@ CottoneeEggSpeciesMoves:
 	db TRICK
 	db BATON_PASS
 	db WISH
+	db $ff
+
+NoibatEggSpeciesMoves:
+	dp NOIBAT, PLAIN_FORM
+	db HEALINGLIGHT
 	db $ff
 
 NoEggSpeciesMoves:

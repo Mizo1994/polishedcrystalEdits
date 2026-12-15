@@ -385,7 +385,7 @@ EggSpeciesMovesPointers::
 	dw NoEggSpeciesMoves                   ; Galvantula
 	dw NoEggSpeciesMoves                   ; Minccino
 	dw NoEggSpeciesMoves                   ; Cinccino
-	dw NoEggSpeciesMoves                   ; Noibat
+	dw NoibatEggSpeciesMoves                   ; Noibat
 	dw NoEggSpeciesMoves                   ; Noivern
 	dw NoEggSpeciesMoves                   ; Flittle
 	dw NoEggSpeciesMoves                   ; Espathra
