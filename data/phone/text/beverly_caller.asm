@@ -79,3 +79,32 @@ BeverlyComePickUpText:
 	text_ram wStringBuffer5
 	line "when you can."
 	done
+
+BeverlyFoundBigNuggetText:
+	text "Guess what? My"
+	line "husband found a"
+	cont "Big Nugget!"
+
+	para "I'd love for you"
+	line "to have it."
+
+	para "I'll be at"
+	line ""
+	text_ram wStringBuffer5
+	text "."
+
+	para "Please come see me"
+	line "when you can."
+	done
+
+BeverlyComePickUpBigNuggetText:
+	text "Pardon?"
+	line "Oh, the Big Nugget?"
+
+	para "There's no need to"
+	line "hurry. Come see me"
+
+	para "in "
+	text_ram wStringBuffer5
+	line "when you can."
+	done

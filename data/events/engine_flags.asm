@@ -192,6 +192,7 @@ EngineFlags:
 	engine_flag wDailyRematchFlags, 21 ; wilton
 	engine_flag wDailyRematchFlags, 22 ; parry
 	engine_flag wDailyRematchFlags, 23 ; erin
+	engine_flag wDailyRematchFlags, 24 ; irwin
 
 	engine_flag wDailyPhoneItemFlags, 0 ; beverly has nugget
 	engine_flag wDailyPhoneItemFlags, 1 ; jose has star piece
@@ -203,6 +204,10 @@ EngineFlags:
 	engine_flag wDailyPhoneItemFlags, 7 ; tully has water stone
 	engine_flag wDailyPhoneItemFlags, 8 ; tiffany has fairy feather
 	engine_flag wDailyPhoneItemFlags, 9 ; wilton has item (see EVENT_WILTON_HAS_*** in constants/event_flags.asm)
+	engine_flag wDailyPhoneItemFlags, 10 ; beverly's item is a big nugget
+	engine_flag wDailyPhoneItemFlags, 11 ; derek's item is a big nugget
+	engine_flag wDailyPhoneItemFlags, 12 ; beverly found an item on a gift-day call today
+	engine_flag wDailyPhoneItemFlags, 13 ; derek found an item on a gift-day call today
 
 	engine_flag wDailyRematchDoneFlags, 0  ; jack fought a rematch today
 	engine_flag wDailyRematchDoneFlags, 1  ; huey fought a rematch today
@@ -228,6 +233,7 @@ EngineFlags:
 	engine_flag wDailyRematchDoneFlags, 21 ; wilton fought a rematch today
 	engine_flag wDailyRematchDoneFlags, 22 ; parry fought a rematch today
 	engine_flag wDailyRematchDoneFlags, 23 ; erin fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 24 ; irwin fought a rematch today
 
 	engine_flag wSwarmFlags, SWARMFLAGS_DUNSPARCE_SWARM_F
 	engine_flag wSwarmFlags, SWARMFLAGS_YANMA_SWARM_F

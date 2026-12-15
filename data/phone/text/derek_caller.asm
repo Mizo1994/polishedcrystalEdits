@@ -103,3 +103,19 @@ DerekComePickUpText:
 	para "Come pick this up"
 	line "anytime."
 	done
+
+DerekFoundBigNuggetText:
+	text "Look at this! My"
+	line "Pikachu dug up a"
+	cont "Big Nugget!"
+
+	para "I'd like you to"
+	line "have it."
+
+	para "I'm on "
+	text_ram wStringBuffer5
+	text "."
+
+	para "Come pick it up"
+	line "anytime!"
+	done

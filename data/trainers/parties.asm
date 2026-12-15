@@ -8553,27 +8553,38 @@ JugglerGroup:
 	tr_mon LEVEL_FROM_BADGES + 4, ELECTRODE
 	end_trainer
 
-;	; unused
-;	def_trainer IRWIN2, "Irwin"
-;	tr_mon 6, VOLTORB
-;	tr_mon 10, VOLTORB
-;	tr_mon 14, VOLTORB
-;	tr_mon 18, VOLTORB
-;	end_trainer
+	def_trainer IRWIN2, "Irwin"
+	tr_mon LEVEL_FROM_BADGES + 3, VOLTORB
+	tr_mon LEVEL_FROM_BADGES + 3, VOLTORB
+	tr_mon LEVEL_FROM_BADGES + 3, MAGNEMITE
+	tr_mon LEVEL_FROM_BADGES + 5, ELECTRODE
+	end_trainer
 
-;	def_trainer IRWIN3, "Irwin"
-;	tr_mon 18, VOLTORB
-;	tr_mon 22, VOLTORB
-;	tr_mon 26, VOLTORB
-;	tr_mon 30, ELECTRODE
-;	end_trainer
+	def_trainer IRWIN3, "Irwin"
+	tr_mon LEVEL_FROM_BADGES + 4, VOLTORB
+	tr_mon LEVEL_FROM_BADGES + 4, KOFFING
+	tr_mon LEVEL_FROM_BADGES + 4, MAGNETON
+	tr_mon LEVEL_FROM_BADGES + 4, ELECTRODE
+	tr_mon LEVEL_FROM_BADGES + 6, ELECTRODE
+	end_trainer
 
-;	def_trainer IRWIN4, "Irwin"
-;	tr_mon 18, VOLTORB
-;	tr_mon 22, VOLTORB
-;	tr_mon 26, VOLTORB
-;	tr_mon 30, ELECTRODE
-;	end_trainer
+	def_trainer IRWIN4, "Irwin"
+	tr_mon LEVEL_FROM_BADGES + 5, WEEZING
+	tr_mon LEVEL_FROM_BADGES + 5, MAGNETON
+	tr_mon LEVEL_FROM_BADGES + 5, PORYGON
+	tr_mon LEVEL_FROM_BADGES + 5, MR__MIME
+	tr_mon LEVEL_FROM_BADGES + 5, ELECTRODE
+	tr_mon LEVEL_FROM_BADGES + 7, ELECTRODE
+	end_trainer
+
+	def_trainer IRWIN5, "Irwin"
+	tr_mon LEVEL_FROM_BADGES + 6, WEEZING
+	tr_mon LEVEL_FROM_BADGES + 6, MAGNEZONE
+	tr_mon LEVEL_FROM_BADGES + 6, PORYGON2
+	tr_mon LEVEL_FROM_BADGES + 6, MR__MIME
+	tr_mon LEVEL_FROM_BADGES + 6, ELECTRODE
+	tr_mon LEVEL_FROM_BADGES + 8, ELECTRODE
+	end_trainer
 
 	def_trainer FRITZ, "Fritz"
 	tr_mon 45, MR__MIME

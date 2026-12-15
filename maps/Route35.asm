@@ -53,6 +53,8 @@ TrainerJugglerIrwin:
 .Script:
 	loadvar VAR_CALLERID, PHONE_JUGGLER_IRWIN
 	opentext
+	checkflag ENGINE_IRWIN_READY_FOR_REMATCH
+	iftruefwd .WantsBattle
 	checkcellnum PHONE_JUGGLER_IRWIN
 	iftruefwd Route35NumberAcceptedM
 	checkevent EVENT_IRWIN_ASKED_FOR_PHONE_NUMBER
@@ -72,6 +74,12 @@ TrainerJugglerIrwin:
 	gettrainername JUGGLER, IRWIN1, STRING_BUFFER_3
 	scall Route35RegisteredNumberM
 	sjumpfwd Route35NumberAcceptedM
+
+.WantsBattle:
+	scall Route35RematchM
+	winlosstext JugglerIrwin1BeatenText, 0
+	rematchbattle REMATCH_IRWIN
+	end
 
 Route35AskNumber1M:
 	jumpstd asknumber1m

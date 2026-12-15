@@ -26,6 +26,7 @@
 	const REMATCH_WILTON
 	const REMATCH_PARRY
 	const REMATCH_ERIN
+	const REMATCH_IRWIN
 DEF NUM_REMATCH_TRAINERS EQU const_value
 
 ; Each trainer has a first team plus this many rematch teams,

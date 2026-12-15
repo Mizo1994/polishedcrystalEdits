@@ -201,9 +201,50 @@ PlacePhoneContactRematchMark::
 	ld a, c
 	cp NUM_REMATCH_TRAINERS
 	jr c, .find
+	; not a rematch trainer; maybe a gift caller (Beverly, Derek)
+	ld hl, GiftCallerDays
+.find_gift
+	ld a, [hli]
+	cp -1
+	jr z, .blank
+	cp e
+	jr z, .found_gift
+	inc hl
+	inc hl
+	inc hl
+	inc hl
+	jr .find_gift
+
 .blank
 	ld a, ' '
 	ret
+
+.found_gift
+	push hl
+	inc hl
+	inc hl
+	ld c, [hl] ; "has an item" flag
+	ld b, CHECK_FLAG
+	call GiftCallerFlagAction
+	pop hl
+	ld a, '!'
+	ret nz
+	push hl
+	inc hl
+	inc hl
+	inc hl
+	ld c, [hl] ; "found an item on a gift-day call today" flag
+	ld b, CHECK_FLAG
+	call GiftCallerFlagAction
+	pop hl
+	jr nz, .blank
+	call GetWeekday
+	cp [hl]
+	jr z, .preferred
+	inc hl
+	cp [hl]
+	jr nz, .blank
+	jr .preferred
 
 .found
 	push hl
@@ -228,5 +269,17 @@ PlacePhoneContactRematchMark::
 .preferred
 	ld a, '★'
 	ret
+
+GiftCallerFlagAction:
+	ld hl, wDailyPhoneItemFlags
+	jp RematchFlagAction
+
+GiftCallerDays:
+; phone contact, gift days x2, wDailyPhoneItemFlags bits for "has an item"
+; and "found an item on a gift-day call today".
+; Keep the days in step with engine/phone/scripts/beverly.asm and derek.asm.
+	db PHONE_POKEFAN_BEVERLY, TUESDAY, SATURDAY, 0, 12
+	db PHONE_POKEFANM_DEREK,  MONDAY,  THURSDAY, 6, 13
+	db -1
 
 INCLUDE "data/phone/rematches.asm"

@@ -34,4 +34,5 @@ RematchTrainers:
 	rematch PHONE_FISHER_WILTON,       FISHER,        WILTON1, THURSDAY,  SUNDAY,     8,  9, 11, 14
 	rematch PHONE_HIKER_PARRY,         HIKER,         PARRY1, FRIDAY,    MONDAY,     8,  9, 11, 14
 	rematch PHONE_PICNICKER_ERIN,      PICNICKER,     ERIN1, SATURDAY,  TUESDAY,    8,  9, 11, 14
+	rematch PHONE_JUGGLER_IRWIN,       JUGGLER,       IRWIN1, WEDNESDAY, SATURDAY,   4,  6,  9, 12
 	assert_table_length NUM_REMATCH_TRAINERS
