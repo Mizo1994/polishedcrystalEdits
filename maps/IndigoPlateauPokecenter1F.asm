@@ -119,6 +119,10 @@ PlateauRivalBattleTrigger2:
 	dontrestartmapmusic
 	reloadmapafterbattle
 .RivalPostBattle:
+	readvar VAR_BATTLERESULT
+	ifnotequal WIN, .RivalNotBeaten
+	setevent EVENT_BEAT_RIVAL_FINAL_TEAM
+.RivalNotBeaten:
 	special DeleteSavedMusic
 	playmusic MUSIC_RIVAL_AFTER
 	showtext PlateauRivalText2
@@ -182,6 +186,10 @@ PlateauRivalBattleTrigger2:
 	dontrestartmapmusic
 	reloadmapafterbattle
 .LyraPostBattle:
+	readvar VAR_BATTLERESULT
+	ifnotequal WIN, .LyraNotBeaten
+	setevent EVENT_BEAT_LYRA_FINAL_TEAM
+.LyraNotBeaten:
 	special DeleteSavedMusic
 	playmusic MUSIC_LYRA_DEPARTURE_HGSS
 	showtext PlateauLyraText3
