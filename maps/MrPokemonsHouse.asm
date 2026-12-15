@@ -135,9 +135,9 @@ MrPokemonsHouse_OakScript:
 	setmapscene ELMS_LAB, SCENE_ELMSLAB_MEET_OFFICER
 	specialphonecall SPECIALCALL_ROBBED
 	clearevent EVENT_COP_IN_ELMS_LAB
-	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	checkevent EVENT_RIVAL_GOT_CHIKORITA
 	iftruefwd .RivalTakesChikorita
-	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
+	checkevent EVENT_RIVAL_GOT_CYNDAQUIL
 	iftruefwd .RivalTakesCyndaquil
 	setevent EVENT_TOTODILE_POKEBALL_IN_ELMS_LAB
 	end

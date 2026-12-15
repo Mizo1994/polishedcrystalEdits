@@ -430,28 +430,28 @@ endc
 	db 33, 100 ; Camerupt
 	db 5, 29 ; Cottonee
 	db 30, 100 ; Whimsicott
-	db 5, 15 ; Fennekin
-	db 16, 35 ; Braixen
-	db 36, 100 ; Delphox
-	db 5, 16 ; Fletchling
-	db 17, 34 ; Fletchinder
-	db 35, 100 ; Talonflame
-	db 3, 8 ; Scatterbug
-	db 9, 11 ; Spewpa
-	db 12, 100 ; Vivillon
-	db 5, 18 ; Flabebe
-	db 19, 100 ; Floette
-	db 30, 100 ; Florges
-	db 5, 31 ; Skiddo
-	db 32, 100 ; Gogoat
-	db 5, 31 ; Pancham
-	db 32, 100 ; Pangoro
-	db 5, 24 ; Espurr
-	db 25, 100 ; Meowstic
-	db 5, 47 ; Skrelp
-	db 48, 100 ; Dragalge
-	db 5, 38 ; Tyrunt
-	db 39, 100 ; Tyrantrum
-	db 5, 38 ; Amaura
-	db 39, 100 ; Aurorus
+	db   1,  15 ; Fennekin
+	db  16,  35 ; Braixen
+	db  36, 100 ; Delphox
+	db   1,  16 ; Fletchling
+	db  17,  34 ; Fletchinder
+	db  35, 100 ; Talonflame
+	db   1,   8 ; Scatterbug
+	db   9,  11 ; Spewpa
+	db  12, 100 ; Vivillon
+	db   1,  18 ; Flabebe
+	db  19, 100 ; Floette
+	db  25, 100 ; Florges
+	db   1,  31 ; Skiddo
+	db  32, 100 ; Gogoat
+	db  10,  31 ; Pancham
+	db  32, 100 ; Pangoro
+	db   1,  24 ; Espurr
+	db  25, 100 ; Meowstic
+	db  20,  47 ; Skrelp
+	db  48, 100 ; Dragalge
+	db  20,  38 ; Tyrunt
+	db  39, 100 ; Tyrantrum
+	db  20,  38 ; Amaura
+	db  39, 100 ; Aurorus
 	assert_table_length NUM_SPECIES

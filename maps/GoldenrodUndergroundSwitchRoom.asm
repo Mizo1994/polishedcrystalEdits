@@ -148,9 +148,9 @@ UndergroundRivalBattleScript2:
 	playmusic MUSIC_RIVAL_ENCOUNTER
 	showtext UndergroundRivalBeforeText
 	setevent EVENT_RIVAL_GOLDENROD_UNDERGROUND
-	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	checkevent EVENT_RIVAL_GOT_CHIKORITA
 	iftruefwd .Totodile
-	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
+	checkevent EVENT_RIVAL_GOT_CYNDAQUIL
 	iftruefwd .Chikorita
 	winlosstext UndergroundRivalWinText, UndergroundRivalLossText
 	loadtrainer RIVAL1, RIVAL1_12
