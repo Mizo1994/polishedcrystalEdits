@@ -505,6 +505,17 @@ GetMoveDesc:
 	ret
 
 .not_rock_throw
+	cp GIGATON_HAMMER_METEOR_ASSAULT
+	jr nz, .not_gigaton_hammer
+	; Gigaton Hammer's slot doubles as Meteor Assault
+	farcall GetGigatonHammerFormIndex
+	and a
+	ld hl, GigatonHammerDescription
+	ret z
+	ld hl, MeteorAssaultDescription
+	ret
+
+.not_gigaton_hammer
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

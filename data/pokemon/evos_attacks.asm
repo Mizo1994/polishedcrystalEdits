@@ -6716,7 +6716,7 @@ endc
 	learnset 55, DRILL_PECK_LEAF_BLADE ; Leaf Blade
 	learnset 60, CLOSE_COMBAT ; Final Gambit → TR move
 	learnset 65, BRAVE_BIRD
-	learnset 70, GIGA_IMPACT ; Meteor Assault → similar move
+	learnset 70, GIGATON_HAMMER_METEOR_ASSAULT ; Meteor Assault
 
 	evos_attacks MrMimeGalarian
 	evo_data EVOLVE_LEVEL, 42, MR__RIME
@@ -9326,7 +9326,7 @@ endc
 	learnset 40, IRON_TAIL
 	learnset 48, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 55, DOUBLE_EDGE
-	learnset 58, GIGATON_HAMMER
+	learnset 58, GIGATON_HAMMER_METEOR_ASSAULT
 	learnset 62, AGILITY_ROCK_POLISH
 	learnset 69, GYRO_BALL
 	learnset 76, HEAD_SMASH

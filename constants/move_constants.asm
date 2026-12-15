@@ -27,7 +27,7 @@
 	const FLY           ; $13
 	const DAZZLINGLEAM  ; $14
 	const VOLT_SWITCH   ; $15
-	const GIGATON_HAMMER ; $16
+	const GIGATON_HAMMER_METEOR_ASSAULT ; $16 (Meteor Assault for some Pokemon)
 	const STOMP         ; $17
 	const DOUBLE_KICK   ; $18
 	const FLARE_BLITZ_WAVE_CRASH ; $19
@@ -319,6 +319,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_INFESTATION        ; (Fire Spin move ID, Infestation users)
 	const ANIM_VINE_WHIP          ; (Rock Throw move ID, Vine Whip users)
 	const ANIM_WAVE_CRASH         ; (Flare Blitz move ID, Wave Crash users)
+	const ANIM_METEOR_ASSAULT     ; (Gigaton Hammer move ID, Meteor Assault users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

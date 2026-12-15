@@ -47,6 +47,7 @@ INCLUDE "data/pokemon/bitter_malice_users.asm"
 INCLUDE "data/pokemon/infestation_users.asm"
 INCLUDE "data/pokemon/vine_whip_users.asm"
 INCLUDE "data/pokemon/wave_crash_users.asm"
+INCLUDE "data/pokemon/meteor_assault_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -427,6 +428,9 @@ MoveStatVariants:
 	db FLARE_BLITZ_WAVE_CRASH
 	dw WaveCrashUsers
 	db WATER, 0
+	db GIGATON_HAMMER_METEOR_ASSAULT
+	dw MeteorAssaultUsers
+	db FIGHTING, 0
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
@@ -1103,6 +1107,8 @@ MoveNameVariants:
 	dw VineWhipUsers, .VineWhip
 	db FLARE_BLITZ_WAVE_CRASH
 	dw WaveCrashUsers, .WaveCrash
+	db GIGATON_HAMMER_METEOR_ASSAULT
+	dw MeteorAssaultUsers, .MeteorAssault
 	db 0
 
 .Transform:   db "Transform@"
@@ -1157,6 +1163,7 @@ MoveNameVariants:
 .Infestation: db "Infestation@"
 .VineWhip:    db "Vine Whip@"
 .WaveCrash:   db "Wave Crash@"
+.MeteorAssault: db "Met. Assault@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1356,6 +1363,11 @@ GetFireSpinFormIndex::
 	ld hl, InfestationUsers
 	jr GetListMovesFormIndex
 
+GetGigatonHammerFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Gigaton Hammer, 1 Meteor Assault.
+	ld hl, MeteorAssaultUsers
+	jr GetListMovesFormIndex
+
 
 _BattleCommand_taunt:
 ; The target can only use damaging moves for 3 turns (4 if it already moved
@@ -1492,6 +1504,10 @@ CheckBattleAnimSubstitution::
 	cp FLARE_BLITZ_WAVE_CRASH
 	ld de, ANIM_WAVE_CRASH
 	ld hl, WaveCrashUsers
+	jp z, .check_species_list
+	cp GIGATON_HAMMER_METEOR_ASSAULT
+	ld de, ANIM_METEOR_ASSAULT
+	ld hl, MeteorAssaultUsers
 	jp z, .check_species_list
 	cp THUNDERPUNCH_THUNDER_FANG
 	ld de, ANIM_THUNDERFANG

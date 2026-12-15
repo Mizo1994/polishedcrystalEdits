@@ -959,6 +959,11 @@ GigatonHammerDescription:
 	next "hammer. No repeats."
 	done
 
+MeteorAssaultDescription:
+	text "A meteoric leek"
+	next "charge. No repeats."
+	done
+
 VineWhipDescription:
 	text "Whips the foe with"
 	next "slender vines."

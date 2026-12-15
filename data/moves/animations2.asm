@@ -117,6 +117,59 @@ BattleAnim2_GigatonHammer:
 	anim_wait 1
 	anim_ret
 
+BattleAnim2_MeteorAssault:
+	; Wish's starry sky, then Close Combat's flurry of blows, with shooting
+	; stars streaking past instead of Agility's wind
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_COSMIC
+	anim_3gfx ANIM_GFX_STARS, ANIM_GFX_COSMIC_POWER, ANIM_GFX_HIT
+	anim_clearopponenthud
+	anim_bgp $1b
+	anim_obj ANIM_OBJ_COSMIC_POWER_BG, 61, 79, $30
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_METEOR_STAR, 8, 24, $10
+	anim_obj ANIM_OBJ_METEOR_STAR, 8, 48, $2
+	anim_obj ANIM_OBJ_METEOR_STAR, 8, 88, $8
+	anim_wait 4
+	anim_obj ANIM_OBJ_METEOR_STAR, 8, 32, $6
+	anim_obj ANIM_OBJ_METEOR_STAR, 8, 56, $c
+	anim_obj ANIM_OBJ_METEOR_STAR, 8, 80, $4
+	anim_wait 12
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $2, $0
+.loop
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj ANIM_OBJ_PUNCH, 148, 56, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 148, 56, $0
+	anim_wait 2
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj ANIM_OBJ_PUNCH, 122, 34, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 122, 34, $0
+	anim_wait 2
+	anim_obj ANIM_OBJ_METEOR_STAR, 8, 40, $a
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj ANIM_OBJ_PUNCH, 132, 64, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 132, 64, $0
+	anim_wait 2
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj ANIM_OBJ_PUNCH, 140, 42, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 140, 42, $0
+	anim_wait 2
+	anim_obj ANIM_OBJ_METEOR_STAR, 8, 72, $e
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj ANIM_OBJ_PUNCH, 114, 52, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 114, 52, $0
+	anim_wait 2
+	anim_loop 4, .loop
+	anim_wait 16
+	anim_incbgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW
+	anim_wait 1
+	anim_ret
+
 BattleAnim2_FellStinger:
 	; Poison Sting with a large stinger. Once it lands in the target, one pass
 	; of the Extrasensory effect plays, with the paralysis sound.
