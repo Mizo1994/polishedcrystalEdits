@@ -5316,7 +5316,19 @@ BattleAnim_HealingLight:
 	anim_jumpif $1, BattleAnim_Moonlight
 	anim_jumpif $2, BattleAnim_Synthesis
 BattleAnim_MorningSun: ; reassigned
-	anim_1gfx ANIM_GFX_SHINE
+	; brief Sunny Day intro
+	anim_2gfx ANIM_GFX_SHINE, ANIM_GFX_WATER
+	anim_bgp $90
+	anim_sound 0, 1, SFX_MORNING_SUN
+	anim_obj ANIM_OBJ_RAIN,  11, 0,   0, 0, $2
+	anim_wait 8
+	anim_obj ANIM_OBJ_RAIN,  11, 0,   0, 0, $2
+	anim_wait 8
+	anim_obj ANIM_OBJ_RAIN,  11, 0,   0, 0, $2
+	anim_wait 48
+	anim_clearobjs
+	anim_bgp $e4
+	anim_wait 4
 	anim_bgeffect ANIM_BG_CYCLE_MID_OBPALS_GRAY_AND_YELLOW, $0, $0, $0
 	anim_sound 0, 0, SFX_MORNING_SUN
 .loop
@@ -5333,9 +5345,12 @@ BattleAnim_MorningSun: ; reassigned
 	anim_ret
 
 BattleAnim_Moonlight: ; reassigned
-	anim_1gfx ANIM_GFX_SHINE
+	anim_2gfx ANIM_GFX_SHINE, ANIM_GFX_MOON
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_MOON
 	anim_bgp $1b
 	anim_bgeffect ANIM_BG_CYCLE_MID_OBPALS_GRAY_AND_YELLOW, $0, $0, $0
+	anim_obj ANIM_OBJ_RISING_MOON, 90, 84, $30
+	anim_wait 24
 	anim_obj ANIM_OBJ_MOONLIGHT,   0, 0,   5, 0, $0
 	anim_obj ANIM_OBJ_MOONLIGHT,   2, 0,   7, 0, $0
 	anim_obj ANIM_OBJ_MOONLIGHT,   4, 0,   9, 0, $0
