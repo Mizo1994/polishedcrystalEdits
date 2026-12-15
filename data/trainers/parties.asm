@@ -482,7 +482,7 @@ PryceGroup:
 		tr_extra SNOW_WARNING, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 4 Def, 252 Spe
 		tr_moves BLIZZARD, MOONBLAST, DARK_PULSE, NASTY_PLOT
-	tr_mon LEVEL_FROM_BADGES + 8, AVALUGG @ LEFTOVERS, MALE
+	tr_mon LEVEL_FROM_BADGES + 8, AVALUGG @ LEFTOVERS, MALE | HISUIAN_FORM
 		tr_extra STURDY, ATK_UP_SATK_DOWN
 		tr_evs 252 HP, 252 Atk, 4 Def
 		tr_moves AVALANCHE, EARTHQUAKE, FRESH_SNACK_RECOVER, ROCK_SLIDE
@@ -5873,13 +5873,13 @@ BugCatcherGroup:
 	def_trainer_class BUG_CATCHER
 	def_trainer WADE1, "Wade"
 	tr_mon LEVEL_FROM_BADGES - 2, CATERPIE
-	tr_mon LEVEL_FROM_BADGES - 2, CATERPIE
+	tr_mon LEVEL_FROM_BADGES - 2, SCATTERBUG
 	tr_mon LEVEL_FROM_BADGES - 1, WEEDLE
 	tr_mon LEVEL_FROM_BADGES - 2, VENIPEDE
 	end_trainer
 
 	def_trainer WADE2, "Wade"
-	tr_mon LEVEL_FROM_BADGES + 3, METAPOD
+	tr_mon LEVEL_FROM_BADGES + 3, SPEWPA
 	tr_mon LEVEL_FROM_BADGES + 3, KAKUNA
 	tr_mon LEVEL_FROM_BADGES + 3, LEDYBA
 	tr_mon LEVEL_FROM_BADGES + 5, WHIRLIPEDE
@@ -5888,7 +5888,7 @@ BugCatcherGroup:
 	def_trainer WADE3, "Wade"
 	tr_mon LEVEL_FROM_BADGES + 4, BUTTERFREE
 	tr_mon LEVEL_FROM_BADGES + 4, BEEDRILL
-	tr_mon LEVEL_FROM_BADGES + 4, LEDIAN
+	tr_mon LEVEL_FROM_BADGES + 4, VIVILLON
 	tr_mon LEVEL_FROM_BADGES + 4, ARIADOS
 	tr_mon LEVEL_FROM_BADGES + 6, SCOLIPEDE
 	end_trainer
@@ -5974,7 +5974,7 @@ BugCatcherGroup:
 
 	def_trainer DON, "Don"
 	tr_mon 3, CATERPIE
-	tr_mon 3, CATERPIE
+	tr_mon 3, SCATTERBUG
 	end_trainer
 
 	def_trainer BENNY, "Benny"
@@ -5994,7 +5994,7 @@ BugCatcherGroup:
 	end_trainer
 
 	def_trainer KEN, "Ken"
-	tr_mon 46, ARIADOS
+	tr_mon 46, VIVILLON
 	tr_mon 47, PINSIR
 	end_trainer
 
@@ -6190,7 +6190,7 @@ PicnickerGroup:
 
 	def_trainer GINA1, "Gina"
 	tr_mon LEVEL_FROM_BADGES - 3, SUNKERN
-	tr_mon LEVEL_FROM_BADGES - 3, HOPPIP
+	tr_mon LEVEL_FROM_BADGES - 3, FLABEBE
 	tr_mon LEVEL_FROM_BADGES + 1, BULBASAUR
 	end_trainer
 
@@ -6338,7 +6338,7 @@ endc
 	end_trainer
 
 	def_trainer KIM, "Kim"
-	tr_mon 17, VULPIX
+	tr_mon 17, BRAIXEN
 	end_trainer
 
 	def_trainer CINDY, "Cindy"
@@ -6360,7 +6360,7 @@ endc
 
 	def_trainer HEIDI, "Heidi"
 	tr_mon 53, JUMPLUFF
-	tr_mon 53, JUMPLUFF
+	tr_mon 53, GOGOAT
 	end_trainer
 
 	def_trainer EDNA, "Edna"
@@ -6374,7 +6374,7 @@ endc
 
 	def_trainer LILY, "Lily"
 	tr_mon LEVEL_FROM_BADGES + 4, NIDORINA
-	tr_mon LEVEL_FROM_BADGES + 2, BELLSPROUT
+	tr_mon LEVEL_FROM_BADGES + 2, SKIDDO
 	tr_mon LEVEL_FROM_BADGES + 6, WEEPINBELL
 	end_trainer
 
@@ -6763,7 +6763,7 @@ FisherGroup:
 	end_trainer
 
 	def_trainer DALLAS, "Dallas"
-	tr_mon LEVEL_FROM_BADGES + 21, BASCULIN
+	tr_mon LEVEL_FROM_BADGES + 21, DRAGALGE
 	tr_mon LEVEL_FROM_BADGES + 23, GOLISOPOD
 	tr_mon LEVEL_FROM_BADGES + 22, BASCULEGION
 	end_trainer
@@ -6893,7 +6893,7 @@ BirdKeeperGroup:
 	tr_mon 16, HOOTHOOT
 	tr_mon 19, PIDGEOTTO
 	tr_mon 17, HOOTHOOT
-	tr_mon 16, PIDGEY
+	tr_mon 17, FLETCHINDER
 	end_trainer
 
 	def_trainer TOBY, "Toby"
@@ -6914,7 +6914,7 @@ BirdKeeperGroup:
 	end_trainer
 
 	def_trainer ROY, "Roy"
-	tr_mon 55, FEAROW
+	tr_mon 55, TALONFLAME
 	tr_mon 59, PIDGEOT
 	end_trainer
 
@@ -6930,7 +6930,7 @@ BirdKeeperGroup:
 
 	def_trainer PETER, "Peter"
 	tr_mon 7, PIDGEY
-	tr_mon 8, PIDGEY
+	tr_mon 8, FLETCHLING
 	tr_mon 10, SPEAROW
 	end_trainer
 
@@ -6964,7 +6964,7 @@ BirdKeeperGroup:
 
 	def_trainer JULIAN, "Julian"
 	tr_mon LEVEL_FROM_BADGES + 0, EMOLGA
-	tr_mon LEVEL_FROM_BADGES + 4, PIDGEOTTO
+	tr_mon LEVEL_FROM_BADGES + 4, FLETCHINDER
 	tr_mon LEVEL_FROM_BADGES + 5, MURKROW
 	end_trainer
 
@@ -7147,7 +7147,7 @@ HikerGroup:
 
 	def_trainer MICHAEL, "Michael"
 	tr_mon 35, GEODUDE
-	tr_mon 35, GRAVELER
+	tr_mon 35, TYRUNT
 	tr_mon 35, GOLEM
 	end_trainer
 
@@ -7247,9 +7247,9 @@ HikerGroup:
 	end_trainer
 
 	def_trainer LESTER, "Lester"
-	tr_mon LEVEL_FROM_BADGES + 19, AVALUGG
+	tr_mon LEVEL_FROM_BADGES + 19, AVALUGG, HISUIAN_FORM
 	tr_mon LEVEL_FROM_BADGES + 17, GLIMMORA
-	tr_mon LEVEL_FROM_BADGES + 18, TORKOAL
+	tr_mon LEVEL_FROM_BADGES + 18, TYRANTRUM
 	end_trainer
 
 	def_trainer GRADY, "Grady"
@@ -7273,7 +7273,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer ELIJAH, "Elijah"
-	tr_mon LEVEL_FROM_BADGES + 1, GRAVELER
+	tr_mon LEVEL_FROM_BADGES + 1, TYRUNT
 	tr_mon LEVEL_FROM_BADGES + 2, VIBRAVA
 	end_trainer
 
@@ -8017,7 +8017,7 @@ LassGroup:
 
 	def_trainer LAURA, "Laura"
 	tr_mon 52, GLOOM @ SITRUS_BERRY
-	tr_mon 54, PIDGEOTTO
+	tr_mon 54, FLORGES
 	tr_mon 54, BELLOSSOM
 	end_trainer
 
@@ -8142,7 +8142,7 @@ BeautyGroup:
 
 	def_trainer VALENCIA, "Valencia"
 	tr_mon 18, SUNKERN
-	tr_mon 18, SKIPLOOM
+	tr_mon 18, FLOETTE
 	tr_mon 18, SUNFLORA
 	end_trainer
 
@@ -8171,7 +8171,7 @@ BeautyGroup:
 	end_trainer
 
 	def_trainer VERONICA, "Veronica"
-	tr_mon 54, WIGGLYTUFF
+	tr_mon 54, DELPHOX
 	tr_mon 54, MILTANK
 	tr_mon 56, CLEFABLE
 	end_trainer
@@ -8193,7 +8193,7 @@ BeautyGroup:
 	def_trainer IOANA, "Ioana"
 	tr_mon LEVEL_FROM_BADGES + 16, BUNEARY
 	tr_mon LEVEL_FROM_BADGES + 19, LOPUNNY
-	tr_mon LEVEL_FROM_BADGES + 16, MINCCINO
+	tr_mon LEVEL_FROM_BADGES + 16, MEOWSTIC
 	tr_mon LEVEL_FROM_BADGES + 18, CINCCINO
 	end_trainer
 
@@ -8269,7 +8269,7 @@ BugManiacGroup:
 	end_trainer
 
 	def_trainer DYLAN, "Dylan"
-	tr_mon LEVEL_FROM_BADGES + 19, GALVANTULA
+	tr_mon LEVEL_FROM_BADGES + 19, VIVILLON
 	tr_mon LEVEL_FROM_BADGES + 19, RIBOMBEE
 	end_trainer
 
@@ -8289,7 +8289,7 @@ RuinManiacGroup:
 	end_trainer
 
 	def_trainer LELAND, "Leland"
-	tr_mon 23, DUNSPARCE
+	tr_mon 23, AMAURA
 	tr_mon 25, AERODACTYL
 	end_trainer
 
@@ -8306,7 +8306,7 @@ RuinManiacGroup:
 
 	def_trainer SMILTE, "Smilte"
 	tr_mon 54, SANDSLASH
-	tr_mon 54, DUGTRIO
+	tr_mon 54, TYRANTRUM
 	tr_mon 56, AERODACTYL
 	end_trainer
 
@@ -8683,7 +8683,7 @@ PsychicGroup:
 
 	def_trainer HERMAN, "Herman"
 	tr_mon 53, EXEGGCUTE
-	tr_mon 53, EXEGGCUTE
+	tr_mon 53, MEOWSTIC
 	tr_mon 55, EXEGGUTOR
 	end_trainer
 
@@ -8706,8 +8706,8 @@ PsychicGroup:
 	def_trainer MARK, "Mark"
 	tr_mon 14, ABRA
 		tr_moves TELEPORT, SMOKESCREEN_FLASH
-	tr_mon 14, ABRA
-		tr_moves TELEPORT, SMOKESCREEN_FLASH
+	tr_mon 14, ESPURR
+		tr_moves CONFUSION, DISARM_VOICE, LIGHT_SCREEN, REFLECT
 	tr_mon 16, KADABRA
 		tr_moves TELEPORT, CALM_MIND, CONFUSION
 	end_trainer
@@ -8750,7 +8750,7 @@ PsychicGroup:
 	end_trainer
 
 	def_trainer VIRGIL, "Virgil"
-	tr_mon LEVEL_FROM_BADGES + 4, NATU
+	tr_mon LEVEL_FROM_BADGES + 4, MEOWSTIC
 	tr_mon LEVEL_FROM_BADGES + 6, XATU
 	end_trainer
 
@@ -9276,7 +9276,7 @@ CowgirlGroup:
 	end_trainer
 
 	def_trainer DANIELA, "Daniela"
-	tr_mon LEVEL_FROM_BADGES + 3, TAUROS
+	tr_mon LEVEL_FROM_BADGES + 3, GOGOAT
 	tr_mon LEVEL_FROM_BADGES + 3, MILTANK
 	end_trainer
 
@@ -9425,7 +9425,7 @@ SwimmerMGroup:
 	tr_mon 16, TENTACOOL
 	tr_mon 17, TENTACOOL
 	tr_mon 19, STARYU
-	tr_mon 17, TENTACOOL
+	tr_mon 17, SKRELP
 	tr_mon 19, REMORAID
 	end_trainer
 
@@ -9450,7 +9450,7 @@ SwimmerMGroup:
 
 	def_trainer JEROME, "Jerome"
 	tr_mon 57, SEADRA
-	tr_mon 58, TENTACOOL
+	tr_mon 58, DRAGALGE
 	tr_mon 59, TENTACRUEL
 	tr_mon 58, SEAKING
 	end_trainer
@@ -9900,7 +9900,7 @@ BoarderGroup:
 
 	def_trainer SHAUN, "Shaun"
 	tr_mon 65, CLOYSTER
-	tr_mon 60, DEWGONG
+	tr_mon 60, AURORUS
 	end_trainer
 
 	def_trainer BRYCE, "Bryce"
@@ -9909,7 +9909,7 @@ BoarderGroup:
 	end_trainer
 
 	def_trainer STEFAN, "Stefan"
-	tr_mon 36, SWINUB
+	tr_mon 36, AMAURA
 	tr_mon 36, PILOSWINE
 	tr_mon 38, SNEASEL
 	end_trainer
@@ -10002,12 +10002,12 @@ BlackbeltGroup:
 
 	def_trainer WAI, "Wai"
 	tr_mon 46, MACHOKE
-	tr_mon 48, MACHOKE
+	tr_mon 48, PANGORO
 	tr_mon 50, MACHOKE
 	end_trainer
 
 	def_trainer INIGO, "Inigo"
-	tr_mon 59, PRIMEAPE
+	tr_mon 59, PANGORO
 	tr_mon 59, FALINKS
 	tr_mon 60, MACHAMP
 	end_trainer
@@ -10041,7 +10041,7 @@ BattleGirlGroup:
 
 	def_trainer_class BATTLE_GIRL
 	def_trainer SUBARU, "Subaru"
-	tr_mon LEVEL_FROM_BADGES + 6, MACHOP
+	tr_mon LEVEL_FROM_BADGES + 6, PANCHAM
 	tr_mon LEVEL_FROM_BADGES + 7, MACHOKE
 	tr_mon LEVEL_FROM_BADGES + 8, PRIMEAPE
 	end_trainer
@@ -10455,12 +10455,12 @@ TamerGroup:
 
 	def_trainer VINCE, "Vince"
 	tr_mon LEVEL_FROM_BADGES + 18, BRAVIARY, HISUIAN_FORM
-	tr_mon LEVEL_FROM_BADGES + 20, SCRAFTY
+	tr_mon LEVEL_FROM_BADGES + 20, PANGORO
 	end_trainer
 
 	def_trainer OSWALD, "Oswald"
 	tr_mon LEVEL_FROM_BADGES + 20, LUXRAY
-	tr_mon LEVEL_FROM_BADGES + 22, AVALUGG
+	tr_mon LEVEL_FROM_BADGES + 22, AVALUGG, HISUIAN_FORM
 	tr_mon LEVEL_FROM_BADGES + 21, ZOROARK
 	end_trainer
 
@@ -10522,7 +10522,7 @@ AromaLadyGroup:
 
 	def_trainer HOLLY, "Holly"
 	tr_mon LEVEL_FROM_BADGES + 22, RIBOMBEE
-	tr_mon LEVEL_FROM_BADGES + 23, BRELOOM
+	tr_mon LEVEL_FROM_BADGES + 23, FLORGES
 	tr_mon LEVEL_FROM_BADGES + 24, TREVENANT
 	end_trainer
 
@@ -10578,7 +10578,7 @@ SightseerMGroup:
 	tr_mon LEVEL_FROM_BADGES + 20, "Nymphali", SYLVEON @ LEFTOVERS, MALE
 		tr_extra PIXILATE, SATK_UP_ATK_DOWN
 		tr_moves HYPER_VOICE, CALM_MIND, WISH, PROTECT
-	tr_mon LEVEL_FROM_BADGES + 20, "Séracrawl", AVALUGG @ ROCKY_HELMET, MALE
+	tr_mon LEVEL_FROM_BADGES + 20, "Séracrawl", AVALUGG @ ROCKY_HELMET, MALE | HISUIAN_FORM
 		tr_extra STURDY, DEF_UP_SATK_DOWN
 		tr_moves AVALANCHE, EARTHQUAKE, ROCK_SLIDE, CURSE
 	tr_mon LEVEL_FROM_BADGES + 21, TREVENANT @ SITRUS_BERRY, MALE
@@ -10916,7 +10916,7 @@ SightseersGroup:
 		tr_extra HARVEST, DEF_UP_SATK_DOWN
 		tr_evs 252 HP, 252 Def, 4 SDf
 		tr_moves POWER_WHIP_WOOD_HAMMER, DIG_PHANTOM_FORCE_DIVE, WILL_O_WISP, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	tr_mon LEVEL_FROM_BADGES + 10, AVALUGG @ ROCKY_HELMET, FEMALE
+	tr_mon LEVEL_FROM_BADGES + 10, AVALUGG @ ROCKY_HELMET, FEMALE | HISUIAN_FORM
 		tr_extra STURDY, DEF_UP_SATK_DOWN
 		tr_evs 252 HP, 252 Def, 4 SDf
 		tr_moves AVALANCHE, EARTHQUAKE, ROCK_SLIDE, CURSE

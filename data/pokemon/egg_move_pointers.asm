@@ -425,6 +425,30 @@ EggSpeciesMovesPointers::
 	dw NumelEggSpeciesMoves             ; Camerupt
 	dw CottoneeEggSpeciesMoves          ; Cottonee
 	dw CottoneeEggSpeciesMoves          ; Whimsicott
+	dw FennekinEggSpeciesMoves             ; Fennekin
+	dw FennekinEggSpeciesMoves             ; Braixen
+	dw FennekinEggSpeciesMoves             ; Delphox
+	dw FletchlingEggSpeciesMoves           ; Fletchling
+	dw FletchlingEggSpeciesMoves           ; Fletchinder
+	dw FletchlingEggSpeciesMoves           ; Talonflame
+	dw NoEggSpeciesMoves                   ; Scatterbug
+	dw NoEggSpeciesMoves                   ; Spewpa
+	dw NoEggSpeciesMoves                   ; Vivillon
+	dw FlabebeEggSpeciesMoves              ; Flabebe
+	dw FlabebeEggSpeciesMoves              ; Floette
+	dw FlabebeEggSpeciesMoves              ; Florges
+	dw SkiddoEggSpeciesMoves               ; Skiddo
+	dw SkiddoEggSpeciesMoves               ; Gogoat
+	dw PanchamEggSpeciesMoves              ; Pancham
+	dw PanchamEggSpeciesMoves              ; Pangoro
+	dw EspurrEggSpeciesMoves               ; Espurr
+	dw EspurrEggSpeciesMoves               ; Meowstic
+	dw SkrelpEggSpeciesMoves               ; Skrelp
+	dw SkrelpEggSpeciesMoves               ; Dragalge
+	dw TyruntEggSpeciesMoves               ; Tyrunt
+	dw TyruntEggSpeciesMoves               ; Tyrantrum
+	dw AmauraEggSpeciesMoves               ; Amaura
+	dw AmauraEggSpeciesMoves               ; Aurorus
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)
@@ -478,6 +502,7 @@ EggSpeciesMovesPointers::
 	dw OshawottEggSpeciesMoves             ; Samurott (Hisuian Form)
 	dw RowletEggSpeciesMoves               ; Decidueye (Hisuian Form)
 	dw NoEggSpeciesMoves                   ; Braviary (Hisuian Form)
+	dw BergmiteEggSpeciesMoves           ; Avalugg (Hisuian Form)
 
 	dw WooperPaldeanEggSpeciesMoves     ; Wooper (Paldean Form)
 	dw NoEggSpeciesMoves                ; Tauros (Paldean Form)
@@ -485,5 +510,6 @@ EggSpeciesMovesPointers::
 	dw NoEggSpeciesMoves                ; Tauros (Paldean Water Form)
 
 	dw TeddiursaEggSpeciesMoves         ; Ursaluna (Bloodmoon Form)
+	dw EspurrEggSpeciesMoves             ; Meowstic (Female Form)
 
 	assert_table_length NUM_EXT_POKEMON

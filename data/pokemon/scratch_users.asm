@@ -49,4 +49,9 @@ ScratchUsers:
 	dp TORCHIC
 	dp COMBUSKEN
 	dp BLAZIKEN
+	dp FENNEKIN
+	dp BRAIXEN
+	dp DELPHOX
+	dp ESPURR
+	dp MEOWSTIC
 	dw 0

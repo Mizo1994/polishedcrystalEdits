@@ -147,9 +147,9 @@ DragonsDenB1FRivalScript:
 	waitbutton
 	writetext .GiveEggText
 	promptbutton
-	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	checkevent EVENT_RIVAL_GOT_CHIKORITA
 	iftruefwd .GiveChikoritaEgg
-	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
+	checkevent EVENT_RIVAL_GOT_CYNDAQUIL
 	iftruefwd .GiveCyndaquilEgg
 	giveegg TOTODILE
 	sjumpfwd .GotRivalsEgg

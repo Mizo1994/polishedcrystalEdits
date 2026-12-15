@@ -143,9 +143,9 @@ DayCareLadyScript:
 	iftruefwd .NoLyrasEgg
 	writetext DayCareLadyText_GiveLyrasEgg
 	promptbutton
-	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	checkevent EVENT_LYRA_GOT_CYNDAQUIL
 	iftruefwd .GiveCyndaquilEgg
-	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
+	checkevent EVENT_LYRA_GOT_TOTODILE
 	iftruefwd .GiveTotodileEgg
 	giveegg CHIKORITA
 	sjumpfwd .GotLyrasEgg

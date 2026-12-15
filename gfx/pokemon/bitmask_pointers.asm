@@ -425,6 +425,30 @@ BitmasksPointers:
 	dw CameruptBitmasks
 	dw CottoneeBitmasks
 	dw WhimsicottBitmasks
+	dw FennekinBitmasks
+	dw BraixenBitmasks
+	dw DelphoxBitmasks
+	dw FletchlingBitmasks
+	dw FletchinderBitmasks
+	dw TalonflameBitmasks
+	dw ScatterbugBitmasks
+	dw SpewpaBitmasks
+	dw VivillonBitmasks
+	dw FlabebeBitmasks
+	dw FloetteBitmasks
+	dw FlorgesBitmasks
+	dw SkiddoBitmasks
+	dw GogoatBitmasks
+	dw PanchamBitmasks
+	dw PangoroBitmasks
+	dw EspurrBitmasks
+	dw MeowsticBitmasks
+	dw SkrelpBitmasks
+	dw DragalgeBitmasks
+	dw TyruntBitmasks
+	dw TyrantrumBitmasks
+	dw AmauraBitmasks
+	dw AurorusBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks
@@ -543,6 +567,7 @@ BitmasksPointers:
 	dw SamurottHisuianBitmasks
 	dw DecidueyeHisuianBitmasks
 	dw BraviaryHisuianBitmasks
+	dw AvaluggHisuianBitmasks
 
 	dw WooperPaldeanBitmasks
 	dw TaurosPaldeanBitmasks
@@ -550,5 +575,6 @@ BitmasksPointers:
 	dw TaurosPaldeanWaterBitmasks
 
 	dw UrsalunaBloodmoonBitmasks
+	dw MeowsticFemaleBitmasks
 
 	assert_table_length NUM_UNIQUE_POKEMON

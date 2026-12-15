@@ -16,4 +16,8 @@ PollenPuffUsers:
 	dp CELEBI
 	dp COTTONEE
 	dp WHIMSICOTT
+	dp VIVILLON
+	dp FLABEBE
+	dp FLOETTE
+	dp FLORGES
 	dw 0

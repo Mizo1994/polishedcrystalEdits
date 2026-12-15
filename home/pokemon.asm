@@ -169,14 +169,44 @@ GetBaseData::
 	ld b, a
 	call GetSpeciesAndFormIndex
 _GetBaseData::
-	ld a, BASE_DATA_SIZE
-	ld hl, BaseData
-	rst AddNTimes
+	call GetBaseDataPointer
 	ld de, wCurBaseData
 	ld bc, BASE_DATA_SIZE
-	ld a, BANK(BaseData)
 	call FarCopyBytes
 	jmp PopBCDEHL
+
+GetBaseDataPointer::
+; input: bc = index from GetSpeciesAndFormIndex
+; output: hl = base data entry, a = its bank
+; Species are in BaseData; variant forms are in BaseData2.
+	ld a, b
+	cp HIGH(NUM_SPECIES)
+	jr c, .species
+	jr nz, .variant
+	ld a, c
+	cp LOW(NUM_SPECIES)
+	jr c, .species
+.variant
+	push bc
+	ld a, c
+	sub LOW(NUM_SPECIES)
+	ld c, a
+	ld a, b
+	sbc HIGH(NUM_SPECIES)
+	ld b, a
+	ld hl, BaseData2
+	ld a, BASE_DATA_SIZE
+	rst AddNTimes
+	pop bc
+	ld a, BANK(BaseData2)
+	ret
+
+.species
+	ld hl, BaseData
+	ld a, BASE_DATA_SIZE
+	rst AddNTimes
+	ld a, BANK(BaseData)
+	ret
 
 GetPicSize::
 	push hl
@@ -242,9 +272,6 @@ GetAbility::
 ; 'c' contains the target species
 ; returns ability in a and b
 ; preserves curspecies and base data
-	anonbankpush BaseData
-
-.Function:
 	ld a, [wInitialOptions]
 	and ABILITIES_OPTMASK
 	jr z, .got_ability
@@ -259,10 +286,11 @@ GetAbility::
 
 	push hl
 	call GetSpeciesAndFormIndex
-	ld a, BASE_DATA_SIZE
-	ld hl, BaseData + BASE_ABILITIES
-	rst AddNTimes
+	call GetBaseDataPointer
+	ld bc, BASE_ABILITIES
+	add hl, bc
 	pop bc
+	push af ; bank
 
 	ld a, [bc]
 	and ABILITY_MASK
@@ -273,7 +301,8 @@ GetAbility::
 	jr z, .got_ability_ptr
 	inc hl
 .got_ability_ptr
-	ld a, [hl]
+	pop af
+	call GetFarByte
 
 	pop bc
 	pop hl
@@ -319,17 +348,14 @@ GetGenderRatio::
 ; 'c' contains the target species
 ; returns gender ratio in c
 ; preserves curspecies and base data
-	anonbankpush BaseData
-
-.Function:
 	push hl
 	push bc
 	call GetSpeciesAndFormIndex
-	ld a, BASE_DATA_SIZE
-	ld hl, BaseData + BASE_GENDER
-	rst AddNTimes
+	call GetBaseDataPointer
+	ld bc, BASE_GENDER
+	add hl, bc
+	call GetFarByte
 	pop bc
-	ld a, [hl]
 	pop hl
 	swap a
 	and $f

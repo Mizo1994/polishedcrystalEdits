@@ -21,4 +21,5 @@ DracoMeteorUsers:
 	dp HORSEA
 	dp SEADRA
 	dp SLIGGOO
+	dp DRAGALGE
 	dw 0

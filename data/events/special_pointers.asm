@@ -184,3 +184,8 @@ SpecialsPointers::
 	add_special FinishRematch
 	add_special RematchPlayerCall
 	add_special RematchIncomingCall
+
+; Elm's Lab extra starter
+	add_special ExtraStarterMenu
+	add_special ExtraStarterPokepic
+	add_special GiveExtraStarter

@@ -14,4 +14,6 @@ FreshSnackUsers:
 	dp CLEFFA
 	dp CLEFAIRY
 	dp CLEFABLE
+	dp SKIDDO
+	dp GOGOAT
 	dw 0

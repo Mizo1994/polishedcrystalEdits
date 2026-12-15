@@ -1661,5 +1661,72 @@ NoibatEggSpeciesMoves:
 	db HEALINGLIGHT
 	db $ff
 
+FennekinEggSpeciesMoves:
+	dp FENNEKIN, PLAIN_FORM
+	db WISH
+	db FUTURE_SIGHT_METEOR_SHOWER
+	db SING_HYPNOSIS_SPORE
+	db TRICK
+	db $ff
+
+FletchlingEggSpeciesMoves:
+	dp FLETCHLING, PLAIN_FORM
+	db PURSUIT
+	db QUICK_ATTACK
+	db $ff
+
+FlabebeEggSpeciesMoves:
+	dp FLABEBE, PLAIN_FORM
+	db CHARM
+	db CALM_MIND
+	db SAFEGUARD
+	db HEALINGLIGHT
+	db $ff
+
+SkiddoEggSpeciesMoves:
+	dp SKIDDO, PLAIN_FORM
+	db DEFENSE_CURL_WITHDRAW_HARDEN
+	db ROLLOUT
+	db $ff
+
+PanchamEggSpeciesMoves:
+	dp PANCHAM, PLAIN_FORM
+	db BULLET_PUNCH
+	db MACH_PUNCH
+	db PURSUIT
+	db $ff
+
+EspurrEggSpeciesMoves:
+	dp ESPURR, PLAIN_FORM
+	db TRICK
+	db BATON_PASS
+	db WISH
+	db $ff
+
+SkrelpEggSpeciesMoves:
+	dp SKRELP, PLAIN_FORM
+	db HAZE
+	db PLAY_ROUGH
+	db TOXIC_SPIKES
+	db VENOSHOCK
+	db $ff
+
+TyruntEggSpeciesMoves:
+	dp TYRUNT, PLAIN_FORM
+	db DRAGON_DANCE
+	db CURSE
+	db IRON_TAIL
+	db POISON_FANG
+	db THUNDERPUNCH_THUNDER_FANG
+	db $ff
+
+AmauraEggSpeciesMoves:
+	dp AMAURA, PLAIN_FORM
+	db BARRIER_IRON_DEFENSE_ACID_ARMOR
+	db HAZE
+	db MIRROR_COAT
+	db MAGNITUDE
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

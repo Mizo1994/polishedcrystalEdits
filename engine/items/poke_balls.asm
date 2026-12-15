@@ -392,10 +392,9 @@ FastBallMultiplier:
 	ld a, [wOTPartyMon1Form]
 	ld b, a
 	call GetSpeciesAndFormIndex
-	ld hl, BaseData + BASE_SPE
-	ld a, BASE_DATA_SIZE
-	rst AddNTimes
-	ld a, BANK(BaseData)
+	call GetBaseDataPointer
+	ld bc, BASE_SPE
+	add hl, bc
 	call GetFarByte
 	cp 100
 	ret c

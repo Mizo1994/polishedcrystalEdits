@@ -64,3 +64,9 @@ MoonlightUsers:
 	dp BRIONNE
 	dp PRIMARINA
 	dw 0
+
+SynthesisUsers:
+	dp FLABEBE
+	dp FLOETTE
+	dp FLORGES
+	dw 0

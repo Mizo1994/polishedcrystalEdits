@@ -48,6 +48,8 @@ INCLUDE "data/pokemon/infestation_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
+	dp SKIDDO
+	dp GOGOAT
 	dw 0
 
 CheckSpeciesInList::
@@ -479,11 +481,16 @@ GetHealingLightVariant::
 	push bc
 	ld a, 1 ; Moonlight
 	jr c, .done
+	ld hl, SynthesisUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	push bc
+	ld a, 2 ; Synthesis
+	jr c, .done
 	call GetSpeciesAndFormIndex
-	ld hl, BaseData + wBaseType - wCurBaseData
-	ld a, BASE_DATA_SIZE
-	rst AddNTimes
-	ld a, BANK(BaseData)
+	call GetBaseDataPointer
+	ld bc, wBaseType - wCurBaseData
+	add hl, bc
 	call GetFarWord ; l = type 1, h = type 2
 	ld a, l
 	cp GRASS

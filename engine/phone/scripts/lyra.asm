@@ -242,9 +242,9 @@ LyraPhoneScript2:
 	end
 
 .LyrasEgg:
-	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	checkevent EVENT_LYRA_GOT_CYNDAQUIL
 	iftruefwd .lyrasegg_totodile
-	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
+	checkevent EVENT_LYRA_GOT_TOTODILE
 	iftruefwd .lyrasegg_chikorita
 	getstring .Chicory, STRING_BUFFER_4
 	sjumpfwd .lyrasegg_end

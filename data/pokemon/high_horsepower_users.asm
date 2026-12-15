@@ -28,6 +28,8 @@ HighHorsepowerUsers:
 	dp CLODSIRE
 	dp GIRAFARIG
 	dp FARIGIRAF
+	dp SKIDDO
+	dp GOGOAT
 	dp GLIGAR
 	dp GLISCOR
 	dp HERACROSS
@@ -46,7 +48,7 @@ HighHorsepowerUsers:
 	dp TYRANITAR
 	dp NUMEL
 	dp CAMERUPT
-	dp AVALUGG
+	dp AVALUGG, HISUIAN_FORM
 	dp APPLETUN
 	dp FALINKS
 	dp ARCTIBAX

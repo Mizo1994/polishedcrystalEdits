@@ -426,6 +426,30 @@ FootprintPointers::
 	fardw CameruptFootprint
 	fardw CottoneeFootprint
 	fardw WhimsicottFootprint
+	fardw VulpixFootprint
+	fardw VulpixFootprint
+	fardw NinetalesFootprint
+	fardw PidgeyFootprint
+	fardw PidgeottoFootprint
+	fardw PidgeotFootprint
+	fardw CaterpieFootprint
+	fardw MetapodFootprint
+	fardw ButterfreeFootprint
+	fardw HoppipFootprint
+	fardw SkiploomFootprint
+	fardw BellossomFootprint
+	fardw GirafarigFootprint
+	fardw GirafarigFootprint
+	fardw TeddiursaFootprint
+	fardw UrsaringFootprint
+	fardw MeowthFootprint
+	fardw PersianFootprint
+	fardw HorseaFootprint
+	fardw SeadraFootprint
+	fardw LarvitarFootprint
+	fardw TyranitarFootprint
+	fardw LaprasFootprint
+	fardw LaprasFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint
@@ -479,6 +503,7 @@ FootprintPointers::
 	fardw SamurottFootprint
 	fardw DecidueyeFootprint
 	fardw BraviaryFootprint
+	fardw AvaluggFootprint
 
 	fardw WooperFootprint
 	fardw TaurosFootprint
@@ -486,5 +511,6 @@ FootprintPointers::
 	fardw TaurosFootprint
 
 	fardw UrsalunaFootprint
+	fardw PersianFootprint
 
 	assert_table_length NUM_EXT_POKEMON

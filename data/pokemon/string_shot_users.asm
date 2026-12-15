@@ -16,4 +16,7 @@ StringShotUsers:
 	dp GRUBBIN
 	dp CHARJABUG
 	dp VIKAVOLT
+	dp SCATTERBUG
+	dp SPEWPA
+	dp VIVILLON
 	dw 0
