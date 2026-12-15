@@ -3,14 +3,10 @@ WadePhoneScript1:
 	checkflag ENGINE_WADE_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Male
-	checkflag ENGINE_WADE_TUESDAY_NIGHT
-	iftruefwd .NotTuesday
 	checkflag ENGINE_WADE_HAS_ITEM
 	iftruefwd .HasItem
-	readvar VAR_WEEKDAY
-	ifnotequal TUESDAY, .NotTuesday
-	checktime (1 << EVE) | (1 << NITE)
-	iftruefwd WadeTuesdayNight
+	rematchcall RematchPlayerCall, REMATCH_WADE
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, WadeWantsBattle2
 
 .NotTuesday:
 	farscall PhoneScript_Random2
@@ -45,7 +41,7 @@ WadePhoneScript2:
 .NoContest:
 	checkflag ENGINE_WADE_READY_FOR_REMATCH
 	iftruefwd .next
-	checkflag ENGINE_WADE_TUESDAY_NIGHT
+	checkflag ENGINE_WADE_REMATCHED_TODAY
 	iftruefwd .next
 	checkflag ENGINE_WADE_HAS_ITEM
 	iftruefwd .next
@@ -53,8 +49,8 @@ WadePhoneScript2:
 	ifequalfwd $0, WadeHasItem2
 	checkflag ENGINE_FLYPOINT_GOLDENROD
 	iffalsefwd .next
-	farscall PhoneScript_Random2
-	ifequalfwd $0, WadeWantsBattle2
+	rematchcall RematchIncomingCall, REMATCH_WADE
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, WadeWantsBattle2
 
 .next:
 	farscall PhoneScript_Random3
@@ -63,9 +59,6 @@ WadePhoneScript2:
 
 .ContestToday:
 	farsjump PhoneScript_BugCatchingContest
-
-WadeTuesdayNight:
-	setflag ENGINE_WADE_TUESDAY_NIGHT
 
 WadeWantsBattle2:
 	getlandmarkname ROUTE_31, STRING_BUFFER_5

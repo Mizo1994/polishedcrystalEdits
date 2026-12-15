@@ -3,12 +3,8 @@ AnthonyPhoneScript1:
 	checkflag ENGINE_ANTHONY_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Male
-	checkflag ENGINE_ANTHONY_FRIDAY_NIGHT
-	iftruefwd .NotFriday
-	readvar VAR_WEEKDAY
-	ifnotequal FRIDAY, .NotFriday
-	checktime (1 << EVE) | (1 << NITE)
-	iftruefwd AnthonyFridayNight
+	rematchcall RematchPlayerCall, REMATCH_ANTHONY
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, AnthonyWantsBattle
 
 .NotFriday:
 	checkflag ENGINE_DUNSPARCE_SWARM
@@ -30,18 +26,15 @@ AnthonyPhoneScript2:
 	iffalsefwd .TriesSwarm
 	checkflag ENGINE_ANTHONY_READY_FOR_REMATCH
 	iftruefwd .TriesSwarm
-	checkflag ENGINE_ANTHONY_FRIDAY_NIGHT
+	checkflag ENGINE_ANTHONY_REMATCHED_TODAY
 	iftruefwd .TriesSwarm
-	farscall PhoneScript_Random2
-	ifequalfwd $0, AnthonyWantsBattle
+	rematchcall RematchIncomingCall, REMATCH_ANTHONY
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, AnthonyWantsBattle
 
 .TriesSwarm:
 	farscall PhoneScript_Random5
 	ifequalfwd $0, AnthonyTriesDunsparceSwarm
 	farsjump Phone_GenericCall_Male
-
-AnthonyFridayNight:
-	setflag ENGINE_ANTHONY_FRIDAY_NIGHT
 
 AnthonyWantsBattle:
 	getlandmarkname ROUTE_33, STRING_BUFFER_5

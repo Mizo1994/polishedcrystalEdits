@@ -1,0 +1,37 @@
+MACRO rematch
+; phone contact, trainer class, first party, preferred days x2,
+; badges needed for rematch teams 1 to 4
+	db \1, \2, \3
+	db \4, \5
+	shift 5
+	db \1, \2, \3, \4
+ENDM
+
+RematchTrainers:
+; entries correspond to REMATCH_* constants
+	table_width REMATCH_DATA_SIZE
+	rematch PHONE_SCHOOLBOY_JACK,      SCHOOLBOY,     JACK1, MONDAY,    THURSDAY,   4,  6,  9, 12
+	rematch PHONE_SAILOR_HUEY,         SAILOR,        HUEY1, WEDNESDAY, SATURDAY,   6,  8, 10, 13
+	rematch PHONE_COOLTRAINERM_GAVEN,  COOLTRAINERM,  GAVEN1, THURSDAY,  SUNDAY,     9, 11, 13, 15
+	rematch PHONE_COOLTRAINERF_BETH,   COOLTRAINERF,  BETH1, FRIDAY,    MONDAY,     9, 11, 13, 15
+	rematch PHONE_BIRDKEEPER_JOSE,     BIRD_KEEPER,   JOSE1, SATURDAY,  TUESDAY,    9, 11, 13, 15
+	rematch PHONE_COOLTRAINERF_REENA,  COOLTRAINERF,  REENA1, SUNDAY,    WEDNESDAY,  9, 11, 13, 15
+	rematch PHONE_YOUNGSTER_JOEY,      YOUNGSTER,     JOEY1, MONDAY,    THURSDAY,   2,  4,  7, 10
+	rematch PHONE_BUG_CATCHER_WADE,    BUG_CATCHER,   WADE1, TUESDAY,   FRIDAY,     2,  4,  7, 10
+	rematch PHONE_FISHER_RALPH,        FISHER,        RALPH1, WEDNESDAY, SATURDAY,   3,  5,  8, 11
+	rematch PHONE_PICNICKER_LIZ,       PICNICKER,     LIZ1, THURSDAY,  SUNDAY,     3,  5,  8, 11
+	rematch PHONE_HIKER_ANTHONY,       HIKER,         ANTHONY1, FRIDAY,    MONDAY,     3,  6,  8, 11
+	rematch PHONE_CAMPER_TODD,         CAMPER,        TODD1, SATURDAY,  TUESDAY,    3,  6,  8, 11
+	rematch PHONE_PICNICKER_GINA,      PICNICKER,     GINA1, SUNDAY,    WEDNESDAY,  3,  6,  8, 11
+	rematch PHONE_BUG_CATCHER_ARNIE,   BUG_CATCHER,   ARNIE1, TUESDAY,   FRIDAY,     4,  6,  9, 12
+	rematch PHONE_SCHOOLBOY_ALAN,      SCHOOLBOY,     ALAN1, WEDNESDAY, SATURDAY,   4,  6,  9, 12
+	rematch PHONE_LASS_DANA,           LASS,          DANA1, THURSDAY,  SUNDAY,     5,  7,  9, 12
+	rematch PHONE_SCHOOLBOY_CHAD,      SCHOOLBOY,     CHAD1, FRIDAY,    MONDAY,     5,  7,  9, 12
+	rematch PHONE_FISHER_TULLY,        FISHER,        TULLY1, SUNDAY,    WEDNESDAY,  7,  8, 10, 13
+	rematch PHONE_POKEMANIAC_BRENT,    POKEMANIAC,    BRENT1, MONDAY,    THURSDAY,   7,  8, 10, 13
+	rematch PHONE_PICNICKER_TIFFANY,   PICNICKER,     TIFFANY1, TUESDAY,   FRIDAY,     7,  8, 10, 13
+	rematch PHONE_BIRDKEEPER_VANCE,    BIRD_KEEPER,   VANCE1, WEDNESDAY, SATURDAY,   8,  9, 11, 14
+	rematch PHONE_FISHER_WILTON,       FISHER,        WILTON1, THURSDAY,  SUNDAY,     8,  9, 11, 14
+	rematch PHONE_HIKER_PARRY,         HIKER,         PARRY1, FRIDAY,    MONDAY,     8,  9, 11, 14
+	rematch PHONE_PICNICKER_ERIN,      PICNICKER,     ERIN1, SATURDAY,  TUESDAY,    8,  9, 11, 14
+	assert_table_length NUM_REMATCH_TRAINERS

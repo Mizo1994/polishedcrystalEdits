@@ -204,30 +204,30 @@ EngineFlags:
 	engine_flag wDailyPhoneItemFlags, 8 ; tiffany has fairy feather
 	engine_flag wDailyPhoneItemFlags, 9 ; wilton has item (see EVENT_WILTON_HAS_*** in constants/event_flags.asm)
 
-	engine_flag wDailyPhoneTimeOfDayFlags, 0  ; jack monday morning
-	engine_flag wDailyPhoneTimeOfDayFlags, 1  ; huey wednesday night
-	engine_flag wDailyPhoneTimeOfDayFlags, 2  ; gaven thursday morning
-	engine_flag wDailyPhoneTimeOfDayFlags, 3  ; beth friday afternoon
-	engine_flag wDailyPhoneTimeOfDayFlags, 4  ; jose saturday night
-	engine_flag wDailyPhoneTimeOfDayFlags, 5  ; reena sunday morning
-	engine_flag wDailyPhoneTimeOfDayFlags, 6  ; joey monday afternoon
-	engine_flag wDailyPhoneTimeOfDayFlags, 7  ; wade tuesday night
-	engine_flag wDailyPhoneTimeOfDayFlags, 8  ; ralph wednesday morning
-	engine_flag wDailyPhoneTimeOfDayFlags, 9  ; liz thursday afternoon
-	engine_flag wDailyPhoneTimeOfDayFlags, 10 ; anthony fiday night
-	engine_flag wDailyPhoneTimeOfDayFlags, 11 ; todd saturday morning
-	engine_flag wDailyPhoneTimeOfDayFlags, 12 ; gina sunday afternoon
-	engine_flag wDailyPhoneTimeOfDayFlags, 13 ; arnie tuesday morning
-	engine_flag wDailyPhoneTimeOfDayFlags, 14 ; alan wednesday afternoon
-	engine_flag wDailyPhoneTimeOfDayFlags, 15 ; dana thursday night
-	engine_flag wDailyPhoneTimeOfDayFlags, 16 ; chad friday morning
-	engine_flag wDailyPhoneTimeOfDayFlags, 17 ; tully sunday night
-	engine_flag wDailyPhoneTimeOfDayFlags, 18 ; brent monday morning
-	engine_flag wDailyPhoneTimeOfDayFlags, 19 ; tiffany tuesday afternoon
-	engine_flag wDailyPhoneTimeOfDayFlags, 20 ; vance wednesday night
-	engine_flag wDailyPhoneTimeOfDayFlags, 21 ; wilton thursday morning
-	engine_flag wDailyPhoneTimeOfDayFlags, 22 ; parry friday afternoon
-	engine_flag wDailyPhoneTimeOfDayFlags, 23 ; erin saturday night
+	engine_flag wDailyRematchDoneFlags, 0  ; jack fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 1  ; huey fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 2  ; gaven fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 3  ; beth fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 4  ; jose fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 5  ; reena fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 6  ; joey fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 7  ; wade fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 8  ; ralph fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 9  ; liz fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 10 ; anthony fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 11 ; todd fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 12 ; gina fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 13 ; arnie fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 14 ; alan fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 15 ; dana fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 16 ; chad fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 17 ; tully fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 18 ; brent fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 19 ; tiffany fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 20 ; vance fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 21 ; wilton fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 22 ; parry fought a rematch today
+	engine_flag wDailyRematchDoneFlags, 23 ; erin fought a rematch today
 
 	engine_flag wSwarmFlags, SWARMFLAGS_DUNSPARCE_SWARM_F
 	engine_flag wSwarmFlags, SWARMFLAGS_YANMA_SWARM_F

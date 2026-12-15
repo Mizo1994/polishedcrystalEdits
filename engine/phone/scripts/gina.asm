@@ -3,14 +3,10 @@ GinaPhoneScript1:
 	checkflag ENGINE_GINA_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Female
-	checkflag ENGINE_GINA_SUNDAY_AFTERNOON
-	iftruefwd .NotSunday
 	checkflag ENGINE_GINA_HAS_LEAF_STONE
 	iftruefwd .HasLeafStone
-	readvar VAR_WEEKDAY
-	ifnotequal SUNDAY, .NotSunday
-	checktime 1 << DAY
-	iftruefwd GinaSundayDay
+	rematchcall RematchPlayerCall, REMATCH_GINA
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, GinaWantsBattle
 
 .NotSunday:
 	checkflag ENGINE_ROCKETS_IN_RADIO_TOWER
@@ -35,7 +31,7 @@ GinaPhoneScript2:
 	iftruefwd GinaRockets
 	checkflag ENGINE_GINA_READY_FOR_REMATCH
 	iftruefwd .Generic
-	checkflag ENGINE_GINA_SUNDAY_AFTERNOON
+	checkflag ENGINE_GINA_REMATCHED_TODAY
 	iftruefwd .Generic
 	checkflag ENGINE_GINA_HAS_LEAF_STONE
 	iftruefwd .Generic
@@ -49,14 +45,11 @@ GinaPhoneScript2:
 	ifequalfwd $0, GinaHasLeafStone
 	checkflag ENGINE_FLYPOINT_GOLDENROD
 	iffalsefwd .Generic
-	farscall PhoneScript_Random3
-	ifequalfwd $0, GinaWantsBattle
+	rematchcall RematchIncomingCall, REMATCH_GINA
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, GinaWantsBattle
 
 .Generic:
 	farsjump Phone_GenericCall_Female
-
-GinaSundayDay:
-	setflag ENGINE_GINA_SUNDAY_AFTERNOON
 
 GinaWantsBattle:
 	getlandmarkname ROUTE_34, STRING_BUFFER_5

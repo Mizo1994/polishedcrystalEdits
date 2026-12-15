@@ -3,12 +3,8 @@ GavenPhoneScript1:
 	checkflag ENGINE_GAVEN_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Male
-	checkflag ENGINE_GAVEN_THURSDAY_MORNING
-	iftruefwd .NotThursday
-	readvar VAR_WEEKDAY
-	ifnotequal THURSDAY, .NotThursday
-	checktime 1 << MORN
-	iftruefwd GavenThursdayMorningScript
+	rematchcall RematchPlayerCall, REMATCH_GAVEN
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, GavenWantsRematch
 
 .NotThursday:
 	farsjump GavenHangUpNotThursdayScript
@@ -22,18 +18,15 @@ GavenPhoneScript2:
 	farscall PhoneScript_GreetPhone_Male
 	checkflag ENGINE_GAVEN_READY_FOR_REMATCH
 	iftruefwd .WaitingForBattle
-	checkflag ENGINE_GAVEN_THURSDAY_MORNING
+	checkflag ENGINE_GAVEN_REMATCHED_TODAY
 	iftruefwd .WaitingForBattle
-	farscall PhoneScript_Random2
-	ifequalfwd $0, GavenWantsRematch
+	rematchcall RematchIncomingCall, REMATCH_GAVEN
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, GavenWantsRematch
 
 .WaitingForBattle:
 	farscall PhoneScript_Random3
 	ifequalfwd $0, GavenFoundRare
 	farsjump Phone_GenericCall_Male
-
-GavenThursdayMorningScript:
-	setflag ENGINE_GAVEN_THURSDAY_MORNING
 
 GavenWantsRematch:
 	getlandmarkname ROUTE_26, STRING_BUFFER_5

@@ -3,12 +3,8 @@ BrentPhoneScript1:
 	checkflag ENGINE_BRENT_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Male
-	checkflag ENGINE_BRENT_MONDAY_MORNING
-	iftruefwd .NotMonday
-	readvar VAR_WEEKDAY
-	ifnotequal MONDAY, .NotMonday
-	checktime 1 << MORN
-	iftruefwd BrentMondayMorning
+	rematchcall RematchPlayerCall, REMATCH_BRENT
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, BrentWantsBattle
 
 .NotMonday:
 	farsjump BrentHangUpScript
@@ -24,16 +20,13 @@ BrentPhoneScript2:
 	ifequalfwd $0, BrentBillTrivia
 	checkflag ENGINE_BRENT_READY_FOR_REMATCH
 	iftruefwd .Generic
-	checkflag ENGINE_BRENT_MONDAY_MORNING
+	checkflag ENGINE_BRENT_REMATCHED_TODAY
 	iftruefwd .Generic
-	farscall PhoneScript_Random2
-	ifequalfwd $0, BrentWantsBattle
+	rematchcall RematchIncomingCall, REMATCH_BRENT
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, BrentWantsBattle
 
 .Generic:
 	farsjump Phone_GenericCall_Male
-
-BrentMondayMorning:
-	setflag ENGINE_BRENT_MONDAY_MORNING
 
 BrentWantsBattle:
 	getlandmarkname ROUTE_43, STRING_BUFFER_5

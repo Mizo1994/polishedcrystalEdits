@@ -68,49 +68,11 @@ SailorHuey1Script:
 .WantsBattle:
 	scall .Rematch
 	winlosstext SailorHuey1BeatenText, 0
-	readmem wHueyFightCount
-	ifequalfwd 3, .Fight3
-	ifequalfwd 2, .Fight2
-	ifequalfwd 1, .Fight1
-	ifequalfwd 0, .LoadFight0
-.Fight3:
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftruefwd .LoadFight3
-.Fight2:
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftruefwd .LoadFight2
-.Fight1:
-	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftruefwd .LoadFight1
-.LoadFight0:
-	loadtrainer SAILOR, HUEY1
-	startbattle
-	reloadmapafterbattle
-	loadmem wHueyFightCount, 1
-	clearflag ENGINE_HUEY_READY_FOR_REMATCH
+	rematchbattle REMATCH_HUEY
+	ifequalfwd NUM_REMATCH_TIERS, .HueyRematchGift
 	end
 
-.LoadFight1:
-	loadtrainer SAILOR, HUEY2
-	startbattle
-	reloadmapafterbattle
-	loadmem wHueyFightCount, 2
-	clearflag ENGINE_HUEY_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
-	loadtrainer SAILOR, HUEY3
-	startbattle
-	reloadmapafterbattle
-	loadmem wHueyFightCount, 3
-	clearflag ENGINE_HUEY_READY_FOR_REMATCH
-	end
-
-.LoadFight3:
-	loadtrainer SAILOR, HUEY4
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_HUEY_READY_FOR_REMATCH
+.HueyRematchGift:
 	checkevent EVENT_HUEY_PROTEIN
 	iftruefwd .HasProtein
 	checkevent EVENT_GOT_PROTEIN_FROM_HUEY

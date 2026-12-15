@@ -180,3 +180,7 @@ SpecialsPointers::
 	add_special MultiplyMoneyByQuantity
 	add_special TakeItemFromMemWithQuantity
 	add_special Special_CableCar
+	add_special LoadRematchTrainer
+	add_special FinishRematch
+	add_special RematchPlayerCall
+	add_special RematchIncomingCall

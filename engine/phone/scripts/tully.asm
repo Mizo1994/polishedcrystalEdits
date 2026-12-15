@@ -3,14 +3,10 @@ TullyPhoneScript1:
 	checkflag ENGINE_TULLY_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Male
-	checkflag ENGINE_TULLY_SUNDAY_NIGHT
-	iftruefwd .NotSunday
 	checkflag ENGINE_TULLY_HAS_WATER_STONE
 	iftruefwd .WaterStone
-	readvar VAR_WEEKDAY
-	ifnotequal SUNDAY, .NotSunday
-	checktime (1 << EVE) | (1 << NITE)
-	iftruefwd TullySundayNight
+	rematchcall RematchPlayerCall, REMATCH_TULLY
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, TullyWantsBattle
 
 .NotSunday:
 	farsjump TullyNoItemScript
@@ -28,12 +24,12 @@ TullyPhoneScript2:
 	farscall PhoneScript_GreetPhone_Male
 	checkflag ENGINE_TULLY_READY_FOR_REMATCH
 	iftruefwd .Generic
-	checkflag ENGINE_TULLY_SUNDAY_NIGHT
+	checkflag ENGINE_TULLY_REMATCHED_TODAY
 	iftruefwd .Generic
 	checkflag ENGINE_TULLY_HAS_WATER_STONE
 	iftruefwd .Generic
-	farscall PhoneScript_Random3
-	ifequalfwd $0, TullyWantsBattle
+	rematchcall RematchIncomingCall, REMATCH_TULLY
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, TullyWantsBattle
 	checkevent EVENT_TULLY_GAVE_WATER_STONE
 	iftruefwd .WaterStone
 	farscall PhoneScript_Random2
@@ -45,9 +41,6 @@ TullyPhoneScript2:
 
 .Generic:
 	farsjump Phone_GenericCall_Male
-
-TullySundayNight:
-	setflag ENGINE_TULLY_SUNDAY_NIGHT
 
 TullyWantsBattle:
 	getlandmarkname ROUTE_42, STRING_BUFFER_5

@@ -3,14 +3,10 @@ TiffanyPhoneScript1:
 	checkflag ENGINE_TIFFANY_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Female
-	checkflag ENGINE_TIFFANY_TUESDAY_AFTERNOON
-	iftruefwd .NotTuesday
 	checkflag ENGINE_TIFFANY_HAS_FAIRYFEATHER
 	iftruefwd .HasItem
-	readvar VAR_WEEKDAY
-	ifnotequal TUESDAY, .NotTuesday
-	checktime 1 << DAY
-	iftruefwd TiffanyTuesdayAfternoon
+	rematchcall RematchPlayerCall, REMATCH_TIFFANY
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, TiffanyWantsBattle
 
 .NotTuesday:
 	farsjump TiffanyNoItemScript
@@ -30,12 +26,12 @@ TiffanyPhoneScript2:
 	farscall PhoneScript_GreetPhone_Female
 	checkflag ENGINE_TIFFANY_READY_FOR_REMATCH
 	iftruefwd .Generic
-	checkflag ENGINE_TIFFANY_TUESDAY_AFTERNOON
+	checkflag ENGINE_TIFFANY_REMATCHED_TODAY
 	iftruefwd .Generic
 	checkflag ENGINE_TIFFANY_HAS_FAIRYFEATHER
 	iftruefwd .Generic
-	farscall PhoneScript_Random3
-	ifequalfwd $0, TiffanyWantsBattle
+	rematchcall RematchIncomingCall, REMATCH_TIFFANY
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, TiffanyWantsBattle
 	checkevent EVENT_TIFFANY_GAVE_FAIRYFEATHER
 	iftruefwd .FairyFeather
 	farscall PhoneScript_Random2
@@ -47,9 +43,6 @@ TiffanyPhoneScript2:
 
 .Generic:
 	farsjump Phone_GenericCall_Female
-
-TiffanyTuesdayAfternoon:
-	setflag ENGINE_TIFFANY_TUESDAY_AFTERNOON
 
 TiffanyWantsBattle:
 	getlandmarkname ROUTE_43, STRING_BUFFER_5

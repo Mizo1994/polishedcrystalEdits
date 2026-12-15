@@ -3,12 +3,8 @@ RalphPhoneScript1:
 	checkflag ENGINE_RALPH_READY_FOR_REMATCH
 	iftruefwd Ralph_Rematch
 	farscall PhoneScript_AnswerPhone_Male
-	checkflag ENGINE_RALPH_WEDNESDAY_MORNING
-	iftruefwd Ralph_CheckSwarm
-	readvar VAR_WEEKDAY
-	ifnotequal WEDNESDAY, Ralph_CheckSwarm
-	checktime 1 << MORN
-	iftruefwd Ralph_WednesdayMorning
+	rematchcall RematchPlayerCall, REMATCH_RALPH
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, Ralph_FightMe
 Ralph_CheckSwarm:
 	checkflag ENGINE_FISH_SWARM
 	iftruefwd Ralph_ReportSwarm
@@ -29,17 +25,15 @@ RalphPhoneScript2:
 	iffalsefwd Ralph_CheckSwarm2
 	checkflag ENGINE_RALPH_READY_FOR_REMATCH
 	iftruefwd Ralph_CheckSwarm2
-	checkflag ENGINE_RALPH_WEDNESDAY_MORNING
+	checkflag ENGINE_RALPH_REMATCHED_TODAY
 	iftruefwd Ralph_CheckSwarm2
-	farscall PhoneScript_Random2
-	ifequalfwd $0, Ralph_FightMe
+	rematchcall RematchIncomingCall, REMATCH_RALPH
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, Ralph_FightMe
 Ralph_CheckSwarm2:
 	farscall PhoneScript_Random5
 	ifequalfwd $0, Ralph_SetUpSwarm
 	farsjump Phone_GenericCall_Male
 
-Ralph_WednesdayMorning:
-	setflag ENGINE_RALPH_WEDNESDAY_MORNING
 Ralph_FightMe:
 	getlandmarkname ROUTE_32, STRING_BUFFER_5
 	setflag ENGINE_RALPH_READY_FOR_REMATCH

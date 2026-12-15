@@ -3,14 +3,10 @@ DanaPhoneScript1:
 	checkflag ENGINE_DANA_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Female
-	checkflag ENGINE_DANA_THURSDAY_NIGHT
-	iftruefwd .NotThursday
 	checkflag ENGINE_DANA_HAS_THUNDERSTONE
 	iftruefwd .HasThunderstone
-	readvar VAR_WEEKDAY
-	ifnotequal THURSDAY, .NotThursday
-	checktime (1 << EVE) | (1 << NITE)
-	iftruefwd DanaThursdayNight
+	rematchcall RematchPlayerCall, REMATCH_DANA
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, DanaWantsBattle
 
 .NotThursday:
 	farsjump DanaHangUpScript
@@ -28,12 +24,12 @@ DanaPhoneScript2:
 	farscall PhoneScript_GreetPhone_Female
 	checkflag ENGINE_DANA_READY_FOR_REMATCH
 	iftruefwd .Generic
-	checkflag ENGINE_DANA_THURSDAY_NIGHT
+	checkflag ENGINE_DANA_REMATCHED_TODAY
 	iftruefwd .Generic
 	checkflag ENGINE_DANA_HAS_THUNDERSTONE
 	iftruefwd .Generic
-	farscall PhoneScript_Random3
-	ifequalfwd $0, DanaWantsBattle
+	rematchcall RematchIncomingCall, REMATCH_DANA
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, DanaWantsBattle
 	checkevent EVENT_DANA_GAVE_THUNDERSTONE
 	iftruefwd .Thunderstone
 	farscall PhoneScript_Random2
@@ -47,9 +43,6 @@ DanaPhoneScript2:
 	farscall PhoneScript_Random3
 	ifequalfwd $0, DanaFoundRare
 	farsjump Phone_GenericCall_Female
-
-DanaThursdayNight:
-	setflag ENGINE_DANA_THURSDAY_NIGHT
 
 DanaWantsBattle:
 	getlandmarkname ROUTE_38, STRING_BUFFER_5

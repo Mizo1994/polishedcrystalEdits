@@ -3,14 +3,10 @@ AlanPhoneScript1:
 	checkflag ENGINE_ALAN_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Male
-	checkflag ENGINE_ALAN_WEDNESDAY_AFTERNOON
-	iftruefwd .NotWednesday
 	checkflag ENGINE_ALAN_HAS_FIRE_STONE
 	iftruefwd .FireStone
-	readvar VAR_WEEKDAY
-	ifnotequal WEDNESDAY, .NotWednesday
-	checktime 1 << DAY
-	iftruefwd AlanWednesdayDay
+	rematchcall RematchPlayerCall, REMATCH_ALAN
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, AlanWantsBattle
 
 .NotWednesday:
 	farsjump AlanHangUpScript
@@ -28,12 +24,12 @@ AlanPhoneScript2:
 	farscall PhoneScript_GreetPhone_Male
 	checkflag ENGINE_ALAN_READY_FOR_REMATCH
 	iftruefwd .Generic
-	checkflag ENGINE_ALAN_WEDNESDAY_AFTERNOON
+	checkflag ENGINE_ALAN_REMATCHED_TODAY
 	iftruefwd .Generic
 	checkflag ENGINE_ALAN_HAS_FIRE_STONE
 	iftruefwd .Generic
-	farscall PhoneScript_Random3
-	ifequalfwd $0, AlanWantsBattle
+	rematchcall RematchIncomingCall, REMATCH_ALAN
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, AlanWantsBattle
 	checkevent EVENT_ALAN_GAVE_FIRE_STONE
 	iftruefwd .FireStone
 	farscall PhoneScript_Random2
@@ -45,9 +41,6 @@ AlanPhoneScript2:
 
 .Generic:
 	farsjump Phone_GenericCall_Male
-
-AlanWednesdayDay:
-	setflag ENGINE_ALAN_WEDNESDAY_AFTERNOON
 
 AlanWantsBattle:
 	getlandmarkname ROUTE_36, STRING_BUFFER_5

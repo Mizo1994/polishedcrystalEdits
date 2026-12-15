@@ -521,61 +521,7 @@ TrainerFisherRalph1:
 .Rematch:
 	callstd rematchm
 	winlosstext FisherRalph1BeatenText, 0
-	readmem wRalphFightCount
-	ifequalfwd 4, .Fight4
-	ifequalfwd 3, .Fight3
-	ifequalfwd 2, .Fight2
-	ifequalfwd 1, .Fight1
-	ifequalfwd 0, .LoadFight0
-.Fight4:
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftruefwd .LoadFight4
-.Fight3:
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftruefwd .LoadFight3
-.Fight2:
-	checkflag ENGINE_FLYPOINT_LAKE_OF_RAGE
-	iftruefwd .LoadFight2
-.Fight1:
-	checkflag ENGINE_FLYPOINT_ECRUTEAK
-	iftruefwd .LoadFight1
-.LoadFight0:
-	loadtrainer FISHER, RALPH1
-	startbattle
-	reloadmapafterbattle
-	loadmem wRalphFightCount, 1
-	clearflag ENGINE_RALPH_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer FISHER, RALPH2
-	startbattle
-	reloadmapafterbattle
-	loadmem wRalphFightCount, 2
-	clearflag ENGINE_RALPH_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
-	loadtrainer FISHER, RALPH3
-	startbattle
-	reloadmapafterbattle
-	loadmem wRalphFightCount, 3
-	clearflag ENGINE_RALPH_READY_FOR_REMATCH
-	end
-
-.LoadFight3:
-	loadtrainer FISHER, RALPH4
-	startbattle
-	reloadmapafterbattle
-	loadmem wRalphFightCount, 4
-	clearflag ENGINE_RALPH_READY_FOR_REMATCH
-	end
-
-.LoadFight4:
-	loadtrainer FISHER, RALPH5
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_RALPH_READY_FOR_REMATCH
+	rematchbattle REMATCH_RALPH
 	end
 
 .Swarm:
@@ -641,61 +587,7 @@ TrainerPicnickerLiz1:
 .Rematch:
 	callstd rematchf
 	winlosstext PicnickerLiz1BeatenText, 0
-	readmem wLizFightCount
-	ifequalfwd 4, .Fight4
-	ifequalfwd 3, .Fight3
-	ifequalfwd 2, .Fight2
-	ifequalfwd 1, .Fight1
-	ifequalfwd 0, .LoadFight0
-.Fight4:
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftruefwd .LoadFight4
-.Fight3:
-	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftruefwd .LoadFight3
-.Fight2:
-	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
-	iftruefwd .LoadFight2
-.Fight1:
-	checkflag ENGINE_FLYPOINT_ECRUTEAK
-	iftruefwd .LoadFight1
-.LoadFight0:
-	loadtrainer PICNICKER, LIZ1
-	startbattle
-	reloadmapafterbattle
-	loadmem wLizFightCount, 1
-	clearflag ENGINE_LIZ_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer PICNICKER, LIZ2
-	startbattle
-	reloadmapafterbattle
-	loadmem wLizFightCount, 2
-	clearflag ENGINE_LIZ_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
-	loadtrainer PICNICKER, LIZ3
-	startbattle
-	reloadmapafterbattle
-	loadmem wLizFightCount, 3
-	clearflag ENGINE_LIZ_READY_FOR_REMATCH
-	end
-
-.LoadFight3:
-	loadtrainer PICNICKER, LIZ4
-	startbattle
-	reloadmapafterbattle
-	loadmem wLizFightCount, 4
-	clearflag ENGINE_LIZ_READY_FOR_REMATCH
-	end
-
-.LoadFight4:
-	loadtrainer PICNICKER, LIZ5
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_LIZ_READY_FOR_REMATCH
+	rematchbattle REMATCH_LIZ
 	end
 
 .NumberAccepted:

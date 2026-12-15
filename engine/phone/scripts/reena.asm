@@ -3,12 +3,8 @@ ReenaPhoneScript1:
 	checkflag ENGINE_REENA_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Female
-	checkflag ENGINE_REENA_SUNDAY_MORNING
-	iftruefwd .NotSunday
-	readvar VAR_WEEKDAY
-	ifnotequal SUNDAY, .NotSunday
-	checktime 1 << MORN
-	iftruefwd ReenaSundayMorning
+	rematchcall RematchPlayerCall, REMATCH_REENA
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, ReenaWantsBattle
 
 .NotSunday:
 	farsjump ReenaForwardScript
@@ -22,16 +18,13 @@ ReenaPhoneScript2:
 	farscall PhoneScript_GreetPhone_Female
 	checkflag ENGINE_REENA_READY_FOR_REMATCH
 	iftruefwd .Generic
-	checkflag ENGINE_REENA_SUNDAY_MORNING
+	checkflag ENGINE_REENA_REMATCHED_TODAY
 	iftruefwd .Generic
-	farscall PhoneScript_Random2
-	ifequalfwd $0, ReenaWantsBattle
+	rematchcall RematchIncomingCall, REMATCH_REENA
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, ReenaWantsBattle
 
 .Generic:
 	farsjump Phone_GenericCall_Female
-
-ReenaSundayMorning:
-	setflag ENGINE_REENA_SUNDAY_MORNING
 
 ReenaWantsBattle:
 	getlandmarkname ROUTE_27, STRING_BUFFER_5

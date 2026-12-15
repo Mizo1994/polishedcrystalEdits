@@ -180,37 +180,11 @@ Bird_keeperVance1Script:
 .WantsBattle:
 	scall Route44RematchM
 	winlosstext Bird_keeperVance1BeatenText, 0
-	readmem wVanceFightCount
-	ifequalfwd 2, .Fight2
-	ifequalfwd 1, .Fight1
-	ifequalfwd 0, .LoadFight0
-.Fight2:
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftruefwd .LoadFight2
-.Fight1:
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftruefwd .LoadFight1
-.LoadFight0:
-	loadtrainer BIRD_KEEPER, VANCE1
-	startbattle
-	reloadmapafterbattle
-	loadmem wVanceFightCount, 1
-	clearflag ENGINE_VANCE_READY_FOR_REMATCH
+	rematchbattle REMATCH_VANCE
+	ifequalfwd NUM_REMATCH_TIERS, .VanceRematchGift
 	end
 
-.LoadFight1:
-	loadtrainer BIRD_KEEPER, VANCE2
-	startbattle
-	reloadmapafterbattle
-	loadmem wVanceFightCount, 2
-	clearflag ENGINE_VANCE_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
-	loadtrainer BIRD_KEEPER, VANCE3
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_VANCE_READY_FOR_REMATCH
+.VanceRematchGift:
 	checkevent EVENT_VANCE_CARBOS
 	iftruefwd .Carbos
 	checkevent EVENT_GOT_CARBOS_FROM_VANCE
@@ -314,37 +288,7 @@ FisherWilton1Script:
 .WantsBattle:
 	scall Route44RematchM
 	winlosstext FisherWilton1BeatenText, 0
-	readmem wWiltonFightCount
-	ifequalfwd 2, .Fight2
-	ifequalfwd 1, .Fight1
-	ifequalfwd 0, .LoadFight0
-.Fight2:
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftruefwd .LoadFight2
-.Fight1:
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftruefwd .LoadFight1
-.LoadFight0:
-	loadtrainer FISHER, WILTON1
-	startbattle
-	reloadmapafterbattle
-	loadmem wWiltonFightCount, 1
-	clearflag ENGINE_WILTON_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer FISHER, WILTON2
-	startbattle
-	reloadmapafterbattle
-	loadmem wWiltonFightCount, 2
-	clearflag ENGINE_WILTON_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
-	loadtrainer FISHER, WILTON3
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_WILTON_READY_FOR_REMATCH
+	rematchbattle REMATCH_WILTON
 	end
 
 .HasItem:

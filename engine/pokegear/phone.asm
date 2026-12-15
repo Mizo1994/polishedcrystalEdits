@@ -234,7 +234,15 @@ PokegearPhone_UpdateDisplayList:
 	ld b, d
 	ld d, h
 	ld e, l
+	push bc
+	push de
 	call GetCallerClassAndName
+	pop hl
+	pop bc
+	ld de, SCREEN_WIDTH - 4
+	add hl, de
+	ld a, b
+	call PlacePhoneContactRematchMark
 	pop de
 	inc e
 	ld hl, wPokegearPhoneLoadNameBuffer
