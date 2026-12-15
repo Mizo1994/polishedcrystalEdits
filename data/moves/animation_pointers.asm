@@ -316,6 +316,7 @@ endc
 	fardw BattleAnim_VineWhip
 	fardw2 BattleAnim2_WaveCrash
 	fardw2 BattleAnim2_MeteorAssault
+	fardw2 BattleAnim2_RockWrecker
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

@@ -2202,7 +2202,7 @@ endc
 	learnset 49, AIR_SLASH
 	learnset 51, CEASELESS_EDGE_STONE_AXE
 	learnset 55, BRAVE_BIRD
-	learnset 88, GIGATON_HAMMER_METEOR_ASSAULT ; Meteor Assault
+	learnset 88, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; Meteor Assault
 
 	evos_attacks FarfetchDGalarian
 	evo_data EVOLVE_CRIT, TR_ANYTIME, SIRFETCH_D, PLAIN_FORM
@@ -2997,6 +2997,7 @@ endc
 	learnset 49, CLOSE_COMBAT ; Megahorn → new move
 	learnset 51, CRUNCH
 	learnset 53, POWER_WHIP_WOOD_HAMMER ; Horn Drill → Megahorn
+	learnset 57, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; Rock Wrecker
 
 	evos_attacks Rhydon
 	evo_data EVOLVE_TRADE, PROTECTOR, RHYPERIOR
@@ -3022,6 +3023,7 @@ endc
 	learnset 55, CLOSE_COMBAT ; Megahorn → new move
 	learnset 58, CRUNCH
 	learnset 62, POWER_WHIP_WOOD_HAMMER ; Horn Drill → Megahorn
+	learnset 66, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; Rock Wrecker
 
 	evos_attacks Chansey
 	evo_data EVOLVE_HAPPINESS, TR_ANYTIME, BLISSEY
@@ -6442,7 +6444,7 @@ evos_attacks Smeargle
 	learnset 55, CLOSE_COMBAT ; Megahorn → new move
 	learnset 58, CRUNCH
 	learnset 62, POWER_WHIP_WOOD_HAMMER ; Horn Drill → Megahorn
-	learnset 69, ROCK_SLIDE ; Rock Wrecker → similar move
+	learnset 69, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; Rock Wrecker
 
 	evos_attacks Tangrowth
 	learnset 1, WRAP ; Constrict → similar move
@@ -6717,7 +6719,7 @@ endc
 	learnset 55, DRILL_PECK_LEAF_BLADE ; Leaf Blade
 	learnset 60, CLOSE_COMBAT ; Final Gambit → TR move
 	learnset 65, BRAVE_BIRD
-	learnset 70, GIGATON_HAMMER_METEOR_ASSAULT ; Meteor Assault
+	learnset 70, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; Meteor Assault
 
 	evos_attacks MrMimeGalarian
 	evo_data EVOLVE_LEVEL, 42, MR__RIME
@@ -9327,7 +9329,7 @@ endc
 	learnset 40, IRON_TAIL
 	learnset 48, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 55, DOUBLE_EDGE
-	learnset 58, GIGATON_HAMMER_METEOR_ASSAULT
+	learnset 58, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	learnset 62, AGILITY_ROCK_POLISH
 	learnset 69, GYRO_BALL
 	learnset 76, HEAD_SMASH

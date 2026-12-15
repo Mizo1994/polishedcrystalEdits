@@ -48,6 +48,7 @@ INCLUDE "data/pokemon/infestation_users.asm"
 INCLUDE "data/pokemon/vine_whip_users.asm"
 INCLUDE "data/pokemon/wave_crash_users.asm"
 INCLUDE "data/pokemon/meteor_assault_users.asm"
+INCLUDE "data/pokemon/rock_wrecker_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -428,9 +429,12 @@ MoveStatVariants:
 	db FLARE_BLITZ_WAVE_CRASH
 	dw WaveCrashUsers
 	db WATER, 0
-	db GIGATON_HAMMER_METEOR_ASSAULT
+	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw MeteorAssaultUsers
 	db FIGHTING, 0
+	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	dw RockWreckerUsers
+	db ROCK, 0
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
@@ -1107,8 +1111,10 @@ MoveNameVariants:
 	dw VineWhipUsers, .VineWhip
 	db FLARE_BLITZ_WAVE_CRASH
 	dw WaveCrashUsers, .WaveCrash
-	db GIGATON_HAMMER_METEOR_ASSAULT
+	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw MeteorAssaultUsers, .MeteorAssault
+	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	dw RockWreckerUsers, .RockWrecker
 	db 0
 
 .Transform:   db "Transform@"
@@ -1164,6 +1170,7 @@ MoveNameVariants:
 .VineWhip:    db "Vine Whip@"
 .WaveCrash:   db "Wave Crash@"
 .MeteorAssault: db "MeteorAssult@"
+.RockWrecker: db "Rock Wrecker@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1364,7 +1371,12 @@ GetFireSpinFormIndex::
 	jr GetListMovesFormIndex
 
 GetGigatonHammerFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Gigaton Hammer, 1 Meteor Assault.
+; Uses wListMovesSpecies/Form. Returns a = 0 Gigaton Hammer, 1 Meteor Assault,
+; 2 Rock Wrecker.
+	ld hl, RockWreckerUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
 	ld hl, MeteorAssaultUsers
 	jr GetListMovesFormIndex
 
@@ -1505,10 +1517,15 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_WAVE_CRASH
 	ld hl, WaveCrashUsers
 	jp z, .check_species_list
-	cp GIGATON_HAMMER_METEOR_ASSAULT
+	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	jr nz, .not_gigaton_hammer
 	ld de, ANIM_METEOR_ASSAULT
 	ld hl, MeteorAssaultUsers
-	jp z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_ROCK_WRECKER
+	ld hl, RockWreckerUsers
+	jp .check_species_list
+.not_gigaton_hammer
 	cp THUNDERPUNCH_THUNDER_FANG
 	ld de, ANIM_THUNDERFANG
 	ld hl, ElemFangUsers

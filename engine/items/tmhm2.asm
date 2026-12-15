@@ -505,14 +505,17 @@ GetMoveDesc:
 	ret
 
 .not_rock_throw
-	cp GIGATON_HAMMER_METEOR_ASSAULT
+	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer
-	; Gigaton Hammer's slot doubles as Meteor Assault
+	; Gigaton Hammer's slot doubles as Meteor Assault and Rock Wrecker
 	farcall GetGigatonHammerFormIndex
 	and a
 	ld hl, GigatonHammerDescription
 	ret z
+	dec a
 	ld hl, MeteorAssaultDescription
+	ret z
+	ld hl, RockWreckerDescription
 	ret
 
 .not_gigaton_hammer

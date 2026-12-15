@@ -964,6 +964,11 @@ MeteorAssaultDescription:
 	next "charge. No repeats."
 	done
 
+RockWreckerDescription:
+	text "Hurls a huge rock."
+	next "No repeats."
+	done
+
 VineWhipDescription:
 	text "Whips the foe with"
 	next "slender vines."
