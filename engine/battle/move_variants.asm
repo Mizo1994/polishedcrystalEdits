@@ -1163,7 +1163,7 @@ MoveNameVariants:
 .Infestation: db "Infestation@"
 .VineWhip:    db "Vine Whip@"
 .WaveCrash:   db "Wave Crash@"
-.MeteorAssault: db "Met. Assault@"
+.MeteorAssault: db "MeteorAssult@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
