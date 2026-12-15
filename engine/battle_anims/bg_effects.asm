@@ -129,6 +129,7 @@ DoBattleBGEffectFunction:
 	dw BattleBGEffect_WobbleScreen
 	dw BattleBGEffect_ShakeMonX
 	dw BattleBGEffect_ShakeMonY
+	dw BattleBGEffect_SquashMon
 
 BattleBGEffects_AnonJumptable:
 	ld hl, BG_EFFECT_STRUCT_JT_INDEX
@@ -2013,6 +2014,104 @@ BattleBGEffect_ShakeMonY:
 	xor a
 .got_distance
 	jmp BGEffect_DisplaceLYOverridesBackup
+
+BattleBGEffect_SquashMon:
+; Flattens a mon against the ground, as if crushed from above (Gigaton Hammer):
+; each line of the mon's area shows a line further up, keeping the bottom in
+; place. It squashes quickly, overshoots, then holds at half height until
+; anim_incbgeffect ends it.
+	call BattleBGEffects_AnonJumptable
+.anon_dw
+	dw .zero
+	dw .one
+	dw BattleAnim_ResetLCDStatCustom
+
+.zero
+	call BattleBGEffects_IncrementJumptable
+	call BattleBGEffects_ClearLYOverrides
+	ld hl, rIE
+	set B_IE_STAT, [hl]
+	ld a, LOW(rSCY)
+	call BattleBGEffect_SetLCDStatCustoms2
+	ldh a, [hLYOverrideEnd]
+	inc a
+	ldh [hLYOverrideEnd], a
+	; from now on, BG_EFFECT_STRUCT_BATTLE_TURN counts frames
+	ld hl, BG_EFFECT_STRUCT_BATTLE_TURN
+	add hl, bc
+	ld [hl], 0
+	; show a HUD cleared by anim_clearopponenthud (it shares the squashed lines)
+	xor a
+	ldh [hBGMapHalf], a
+	ld a, TRANSFER_TILEMAP
+	ldh [hBGMapMode], a
+	ret
+
+.one
+	; get this frame's squash step (in half lines per line)
+	ld hl, BG_EFFECT_STRUCT_BATTLE_TURN
+	add hl, bc
+	ld a, [hl]
+	cp .StepsEnd - .Steps - 1
+	jr nc, .got_frame
+	inc [hl]
+	cp .StepsEnd - .Steps - 2
+	jr nz, .got_frame
+	; the tilemap has been sent by now
+	push af
+	xor a
+	assert NO_BG_MAP_TRANSFER == 0
+	ldh [hBGMapMode], a
+	pop af
+.got_frame
+	push bc
+	ld c, a
+	ld b, 0
+	ld hl, .Steps
+	add hl, bc
+	ld b, [hl]
+	; e = height of the area above its bottom line
+	ldh a, [hLYOverrideStart]
+	ld e, a
+	ldh a, [hLYOverrideEnd]
+	dec a
+	ld l, a
+	sub e
+	ld e, a
+	ld h, HIGH(wLYOverridesBackup)
+	ld c, 0 ; source distance above the bottom, in half lines
+	ld d, 0 ; screen distance above the bottom
+.loop
+	ld a, c
+	srl a
+	cp e
+	jr z, .in_range
+	jr c, .in_range
+	ld a, $90 ; above the squashed mon: show a blank part of the BG map
+	jr .write
+.in_range
+	cpl
+	inc a
+	add d ; SCY = screen distance - source distance
+.write
+	ld [hl], a
+	ldh a, [hLYOverrideStart]
+	cp l
+	jr z, .done
+	dec l
+	inc d
+	ld a, c
+	add b
+	ld c, a
+	jr .loop
+
+.done
+	pop bc
+	ret
+
+.Steps:
+	db 3, 4, 5, 5, 4
+.StepsEnd:
 
 BattleBGEffect_ShakeMonX:
 ; Oscillates a mon between -x and +x pixels in the X axis, where x is
