@@ -88,7 +88,7 @@
 	const PETAL_DANCE   ; $50
 	const DRILL_RUN     ; $51
 	const DRAGON_RAGE   ; $52
-	const FIRE_SPIN     ; $53
+	const FIRE_SPIN_INFESTATION ; $53
 	const THUNDERSHOCK  ; $54
 	const THUNDERBOLT   ; $55
 	const THUNDER_WAVE_GLARE ; $56 (Thunder Wave; Glare for some Pokemon)
@@ -100,7 +100,7 @@
 	const TOXIC         ; $5c
 	const CONFUSION     ; $5d
 	const PSYCHIC_M     ; $5e
-	const INFERNAL_PARADE ; $5f
+	const INFERNAL_PARADE_BITTER_MALICE ; $5f
 	const HONE_CLAWS    ; $60
 	const AGILITY_ROCK_POLISH       ; $61
 	const QUICK_ATTACK  ; $62
@@ -315,6 +315,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_ARMOR_CANNON       ; (Hydro Pump move ID, Armor Cannon users)
 	const ANIM_BITTER_BLADE       ; (Leech Life move ID, Bitter Blade users)
 	const ANIM_MEGAHORN           ; (Power Whip move ID, Megahorn users)
+	const ANIM_BITTER_MALICE      ; (Infernal Parade move ID, Bitter Malice users)
+	const ANIM_INFESTATION        ; (Fire Spin move ID, Infestation users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

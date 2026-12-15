@@ -43,6 +43,8 @@ INCLUDE "data/pokemon/bitter_blade_users.asm"
 INCLUDE "data/pokemon/wood_hammer_users.asm"
 INCLUDE "data/pokemon/megahorn_users.asm"
 INCLUDE "data/pokemon/healing_light_users.asm"
+INCLUDE "data/pokemon/bitter_malice_users.asm"
+INCLUDE "data/pokemon/infestation_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -233,6 +235,30 @@ CheckUserIsHighHorsepowerUser::
 	pop hl
 	ret
 
+CheckUserIsBitterMaliceUser::
+; Carry if the Pokemon using the current move is a Bitter Malice user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, BitterMaliceUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckBitterMaliceFreeze::
+; Carry if the current move is Infernal Parade's slot used as Bitter Malice
+; (its added effect freezes instead of burning).
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp INFERNAL_PARADE_BITTER_MALICE
+	jr z, CheckUserIsBitterMaliceUser
+	and a
+	ret
+
 AdjustBattleMoveType:
 ; Some moves have a different type and accuracy depending on the Pokemon using
 ; them (see MoveStatVariants). Update the move struct being built.
@@ -353,6 +379,9 @@ MoveStatVariants:
 	db POWER_WHIP_WOOD_HAMMER
 	dw MegahornUsers
 	db BUG, 0
+	db FIRE_SPIN_INFESTATION
+	dw InfestationUsers
+	db BUG, 100
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
@@ -1016,6 +1045,10 @@ MoveNameVariants:
 	dw ElemFangUsers, .IceFang
 	db THUNDERPUNCH_THUNDER_FANG
 	dw ElemFangUsers, .ThunderFang
+	db INFERNAL_PARADE_BITTER_MALICE
+	dw BitterMaliceUsers, .BitterMalice
+	db FIRE_SPIN_INFESTATION
+	dw InfestationUsers, .Infestation
 	db 0
 
 .Transform:   db "Transform@"
@@ -1066,6 +1099,8 @@ MoveNameVariants:
 .Synthesis:   db "Synthesis@"
 .IceFang:     db "Ice Fang@"
 .ThunderFang: db "Thunder Fang@"
+.BitterMalice: db "BitterMalice@"
+.Infestation: db "Infestation@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1249,6 +1284,16 @@ GetListMovesFormIndex:
 	ret c
 	xor a
 	ret
+
+GetInfernalParadeFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Infernal Parade, 1 Bitter Malice.
+	ld hl, BitterMaliceUsers
+	jr GetListMovesFormIndex
+
+GetFireSpinFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Fire Spin, 1 Infestation.
+	ld hl, InfestationUsers
+	jr GetListMovesFormIndex
 
 
 _BattleCommand_taunt:

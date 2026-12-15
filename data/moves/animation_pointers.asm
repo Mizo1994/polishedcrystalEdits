@@ -311,6 +311,8 @@ endc
 	fardw2 BattleAnim2_ArmorCannon
 	fardw2 BattleAnim2_BitterBlade
 	fardw BattleAnim_Megahorn
+	fardw2 BattleAnim2_BitterMalice
+	fardw2 BattleAnim2_Infestation
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

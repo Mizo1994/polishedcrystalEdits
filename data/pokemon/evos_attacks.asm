@@ -162,7 +162,7 @@ EvosAttacks::
 	learnset 28, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
 	learnset 34, SLASH
 	learnset 37, FLAMETHROWER
-	learnset 43, FIRE_SPIN
+	learnset 43, FIRE_SPIN_INFESTATION
 	learnset 46, CRUNCH
 	learnset 50, BELLY_DRUM
 	learnset 52, FLARE_BLITZ ; Sw/Sh move
@@ -180,7 +180,7 @@ EvosAttacks::
 	learnset 32, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
 	learnset 39, SLASH
 	learnset 43, FLAMETHROWER
-	learnset 50, FIRE_SPIN
+	learnset 50, FIRE_SPIN_INFESTATION
 	learnset 54, CRUNCH
 	learnset 58, BELLY_DRUM
 	learnset 61, FLARE_BLITZ ; Sw/Sh move
@@ -204,7 +204,7 @@ EvosAttacks::
 	learnset 32, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
 	learnset 41, SLASH
 	learnset 47, FLAMETHROWER
-	learnset 56, FIRE_SPIN
+	learnset 56, FIRE_SPIN_INFESTATION
 	learnset 60, OUTRAGE
 	learnset 62, CRUNCH
 	learnset 68, BELLY_DRUM
@@ -301,6 +301,7 @@ endc
 	learnset 11, CONFUSION
 	learnset 13, POISONPOWDER
 	learnset 13, STUN_SPORE
+	learnset 15, FIRE_SPIN_INFESTATION ; new move
 	learnset 16, WHIRLPOOL
 	learnset 17, SLEEP_POWDER ; Psybeam → Sleep Powder
 	learnset 19, PSYBEAM ; Silver Wind → Psybeam
@@ -341,6 +342,7 @@ endc
 	learnset 1, U_TURN ; evolution move
 	learnset 11, RAGE
 	learnset 13, PURSUIT
+	learnset 15, FIRE_SPIN_INFESTATION ; new move
 	learnset 17, AERIAL_ACE
 	learnset 20, FOCUS_ENERGY
 	learnset 22, FELL_STINGER
@@ -553,6 +555,7 @@ endc
 	learnset 4, POISON_STING
 	learnset 9, BITE
 	learnset 12, THUNDER_WAVE_GLARE
+	learnset 14, FIRE_SPIN_INFESTATION ; new move
 	learnset 17, SCREECH
 	learnset 20, POISON_JAB
 	learnset 23, DISABLE
@@ -574,6 +577,7 @@ endc
 	learnset 4, POISON_STING
 	learnset 9, BITE
 	learnset 12, THUNDER_WAVE_GLARE
+	learnset 14, FIRE_SPIN_INFESTATION ; new move
 	learnset 17, SCREECH
 	learnset 20, POISON_JAB
 	learnset 24, DISABLE ; Stockpile + Spit Up + Swallow → egg move
@@ -869,7 +873,7 @@ endc
 	learnset 9, CHARM ; Baby-Doll Eyes → similar move
 	learnset 10, QUICK_ATTACK
 	learnset 12, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	learnset 15, FIRE_SPIN
+	learnset 15, FIRE_SPIN_INFESTATION
 	learnset 18, SEISMIC_TOSS_NIGHT_SHADE ; Payback → new move
 	learnset 20, WILL_O_WISP
 	learnset 22, FIRE_PUNCH_FIRE_FANG ; Fire Fang
@@ -919,11 +923,11 @@ endc
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, SAFEGUARD
 	learnset 1, MYSTIC_FIRE ; evolution move
-	learnset 25, FIRE_SPIN
+	learnset 25, FIRE_SPIN_INFESTATION
 	learnset 35, WILL_O_WISP
 	learnset 46, FIRE_BLAST
 	learnset 58, OVERHEAT_LEAF_DRACO
-	learnset 64, INFERNAL_PARADE
+	learnset 64, INFERNAL_PARADE_BITTER_MALICE
 
 	evos_attacks NinetalesAlolan
 	learnset 1, DAZZLINGLEAM ; evolution move
@@ -1033,6 +1037,7 @@ endc
 	learnset 13, POISONPOWDER
 	learnset 14, STUN_SPORE
 	learnset 15, SLEEP_POWDER
+	learnset 17, FIRE_SPIN_INFESTATION ; new move
 	learnset 19, MEGA_DRAIN
 	learnset 23, CHARM ; Lucky Chant → egg move
 	learnset 25, DRAGON_PULSE_POLLEN_PUFF
@@ -1059,6 +1064,7 @@ endc
 	learnset 13, POISONPOWDER
 	learnset 14, STUN_SPORE
 	learnset 15, SLEEP_POWDER
+	learnset 17, FIRE_SPIN_INFESTATION ; new move
 	learnset 19, MEGA_DRAIN
 	learnset 24, CHARM ; Lucky Chant → egg move
 	learnset 26, DRAGON_PULSE_POLLEN_PUFF
@@ -1079,6 +1085,7 @@ endc
 	learnset 1, POISONPOWDER
 	learnset 1, STUN_SPORE
 	learnset 1, OVERHEAT_LEAF_DRACO
+	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 31, DRAIN_PUNCH
 	learnset 33, DRAGON_PULSE_POLLEN_PUFF
 	learnset 36, DRILL_PECK_LEAF_BLADE
@@ -1141,6 +1148,7 @@ endc
 	learnset 10, CONFUSION
 	learnset 13, POISONPOWDER
 	learnset 17, PSYBEAM
+	learnset 20, FIRE_SPIN_INFESTATION ; new move
 	learnset 23, BUG_BITE ; Stun Spore → HGSS tutor move
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 27, STUN_SPORE ; Signal Beam → Stun Spore
@@ -1161,6 +1169,7 @@ endc
 	learnset 11, CONFUSION
 	learnset 13, POISONPOWDER
 	learnset 17, PSYBEAM
+	learnset 20, FIRE_SPIN_INFESTATION ; new move
 	learnset 23, BUG_BITE ; Stun Spore → HGSS tutor move
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 27, STUN_SPORE ; Signal Beam → Stun Spore
@@ -1460,7 +1469,7 @@ endc
 	learnset 8, LEER
 	learnset 10, SAFEGUARD ; Odor Sleuth → egg move
 	learnset 12, BATON_PASS ; Helping Hand → new move
-	learnset 17, FIRE_SPIN ; Flame Wheel → egg move
+	learnset 17, FIRE_SPIN_INFESTATION ; Flame Wheel → egg move
 	learnset 19, REVERSAL
 	learnset 21, BODY_SLAM ; Fire Fang → egg move
 	learnset 24, FIRE_PUNCH_FIRE_FANG ; Fire Fang
@@ -1482,7 +1491,7 @@ endc
 	learnset 1, ROAR
 	learnset 1, FLAME_CHARGE_ESPER_WING
 	learnset 1, EXTREMESPEED ; evolution move
-	learnset 24, FIRE_SPIN
+	learnset 24, FIRE_SPIN_INFESTATION
 	learnset 33, BODY_SLAM
 	learnset 40, FLAMETHROWER
 	learnset 50, SUNNY_DAY
@@ -1499,7 +1508,7 @@ endc
 	learnset 8, LEER
 	learnset 10, SAFEGUARD ; Odor Sleuth → egg move
 	learnset 12, BATON_PASS ; Helping Hand → new move
-	learnset 17, FIRE_SPIN ; Flame Wheel → egg move
+	learnset 17, FIRE_SPIN_INFESTATION ; Flame Wheel → egg move
 	learnset 19, REVERSAL
 	learnset 21, ROCK_BLAST ; Fire Fang → new move
 	learnset 23, BODY_SLAM
@@ -1524,7 +1533,7 @@ endc
 	learnset 1, FLAME_CHARGE_ESPER_WING
 	learnset 1, BODY_SLAM
 	learnset 1, EXTREMESPEED ; evolution move
-	learnset 24, FIRE_SPIN
+	learnset 24, FIRE_SPIN_INFESTATION
 	learnset 33, ROCK_SLIDE
 	learnset 40, FLAMETHROWER
 	learnset 50, POWER_GEM
@@ -1705,6 +1714,7 @@ endc
 	learnset 1, VINE_WHIP
 	learnset 1, GROWTH_WORK_UP
 	learnset 6, WRAP
+	learnset 9, FIRE_SPIN_INFESTATION ; new move
 	learnset 11, KNOCK_OFF
 	learnset 13, SLEEP_POWDER
 	learnset 15, POISONPOWDER
@@ -1725,6 +1735,7 @@ endc
 	learnset 1, VINE_WHIP
 	learnset 1, GROWTH_WORK_UP
 	learnset 6, WRAP
+	learnset 9, FIRE_SPIN_INFESTATION ; new move
 	learnset 11, KNOCK_OFF
 	learnset 13, SLEEP_POWDER
 	learnset 15, POISONPOWDER
@@ -1747,6 +1758,7 @@ endc
 	learnset 1, HEALINGLIGHT ; Sweet Scent → new move
 	learnset 1, RAZOR_LEAF
 	learnset 1, CRUNCH
+	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 32, SUCKER_PUNCH ; Leaf Storm → prior move
 	learnset 39, POWER_WHIP_WOOD_HAMMER
 	learnset 44, SWORDS_DANCE ; Leaf Blade → prior move
@@ -1764,6 +1776,7 @@ endc
 	learnset 13, TOXIC_SPIKES
 	learnset 16, WATER_PULSE
 	learnset 19, WRAP
+	learnset 22, FIRE_SPIN_INFESTATION ; new move
 	learnset 25, BUBBLE_BEAM
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 31, POISON_JAB
@@ -1783,6 +1796,7 @@ endc
 	learnset 13, TOXIC_SPIKES
 	learnset 16, WATER_PULSE
 	learnset 19, WRAP
+	learnset 22, FIRE_SPIN_INFESTATION ; new move
 	learnset 25, BUBBLE_BEAM
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 32, POISON_JAB
@@ -1947,7 +1961,7 @@ endc
 	learnset 13, STOMP ; Flame Wheel → Stomp
 	learnset 17, FLAME_CHARGE_ESPER_WING ; Stomp → Flame Charge
 	learnset 21, LOW_KICK ; Flame Charge → event move
-	learnset 25, FIRE_SPIN
+	learnset 25, FIRE_SPIN_INFESTATION
 	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 29, BODY_SLAM
 	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
@@ -1993,7 +2007,7 @@ endc
 	learnset 13, STOMP ; Flame Wheel → Stomp
 	learnset 17, FLAME_CHARGE_ESPER_WING ; Stomp → Flame Charge
 	learnset 21, LOW_KICK ; Flame Charge → event move
-	learnset 25, FIRE_SPIN
+	learnset 25, FIRE_SPIN_INFESTATION
 	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 29, BODY_SLAM
 	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
@@ -2305,6 +2319,7 @@ endc
 	learnset 1, ACID ; Poison Gas → new move
 	learnset 4, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 7, MUD_SLAP
+	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, DISABLE
 	learnset 15, VENOSHOCK ; Sludge → tutor move
 	learnset 18, HAZE ; Mud Bomb → egg move
@@ -2326,6 +2341,7 @@ endc
 	learnset 1, ACID ; Poison Gas → new move
 	learnset 4, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 7, BITE
+	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, DISABLE
 	learnset 15, VENOSHOCK ; Acid Spray → tutor move
 	learnset 18, HAZE ; Poison Fang → egg move
@@ -2347,6 +2363,7 @@ endc
 	learnset 1, ACID ; Poison Gas → new move
 	learnset 4, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 7, MUD_SLAP
+	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, DISABLE
 	learnset 15, VENOSHOCK ; Sludge → tutor move
 	learnset 18, HAZE ; Mud Bomb → egg move
@@ -2370,6 +2387,7 @@ endc
 	learnset 1, ACID ; Poison Gas → new move
 	learnset 4, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 7, BITE
+	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, DISABLE
 	learnset 15, VENOSHOCK ; Acid Spray → tutor move
 	learnset 18, HAZE ; Poison Fang → egg move
@@ -2435,6 +2453,7 @@ endc
 	learnset 8, MEAN_LOOK_SPIDER_WEB
 	learnset 12, CURSE
 	learnset 15, SEISMIC_TOSS_NIGHT_SHADE
+	learnset 17, FIRE_SPIN_INFESTATION ; new move
 	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 22, SUCKER_PUNCH
 	learnset 26, PAIN_SPLIT ; Payback → HGSS tutor move
@@ -2456,6 +2475,7 @@ endc
 	learnset 8, MEAN_LOOK_SPIDER_WEB
 	learnset 12, CURSE
 	learnset 15, SEISMIC_TOSS_NIGHT_SHADE
+	learnset 17, FIRE_SPIN_INFESTATION ; new move
 	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 22, SUCKER_PUNCH
 	learnset 28, PAIN_SPLIT ; Payback → HGSS tutor move
@@ -2477,6 +2497,7 @@ endc
 	learnset 8, MEAN_LOOK_SPIDER_WEB
 	learnset 12, CURSE
 	learnset 15, SEISMIC_TOSS_NIGHT_SHADE
+	learnset 17, FIRE_SPIN_INFESTATION ; new move
 	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 22, SUCKER_PUNCH
 	learnset 28, PAIN_SPLIT ; Payback → HGSS tutor move
@@ -2712,6 +2733,7 @@ endc
 	learnset 19, STUN_SPORE
 	learnset 21, POISONPOWDER
 	learnset 23, SLEEP_POWDER
+	learnset 25, FIRE_SPIN_INFESTATION ; new move
 	learnset 27, PSYBEAM ; Confusion → LGPE move
 	learnset 30, GIGA_DRAIN ; Barrage → new move
 	learnset 33, ANCIENTPOWER ; Worry Seed → HGSS tutor move
@@ -2725,6 +2747,7 @@ endc
 	learnset 1, SING_HYPNOSIS_SPORE
 	learnset 1, CONFUSION
 	learnset 1, STOMP ; evolution move
+	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 17, LOW_KICK ; Psyshock → HGSS tutor move
 	learnset 27, ZEN_HEADBUTT ; Egg Bomb → tutor move
 	learnset 32, PSYCHO_CUT
@@ -2740,6 +2763,7 @@ endc
 	learnset 1, SING_HYPNOSIS_SPORE
 	learnset 1, CONFUSION
 	learnset 1, DRAGON_PULSE_POLLEN_PUFF ; evolution move
+	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 17, DRAGON_RAGE ; Psyshock → new move
 	learnset 27, ZEN_HEADBUTT ; Egg Bomb → tutor move
 	learnset 32, PSYCHO_CUT
@@ -2801,7 +2825,7 @@ endc
 	learnset 1, GROWL
 	learnset 3, TACKLE_SCRATCH ; Tail Whip → new move
 	learnset 7, SHADOW_SNEAK ; Bone Club → new move
-	learnset 11, FIRE_SPIN ; Flame Wheel → LGPE move
+	learnset 11, FIRE_SPIN_INFESTATION ; Flame Wheel → LGPE move
 	learnset 13, LEER
 	learnset 17, HEX
 	learnset 21, BONEMERANG_DRAGON_DARTS
@@ -2893,6 +2917,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 4, ACID ; Smog → new move
 	learnset 7, SMOKESCREEN_FLASH
+	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, ENDURE ; Assurance → TM move
 	learnset 15, WILL_O_WISP ; Clear Smog → TM move
 	learnset 18, VENOSHOCK ; Sludge → tutor move
@@ -2910,6 +2935,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 4, ACID ; Smog → new move
 	learnset 7, SMOKESCREEN_FLASH
+	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, ENDURE ; Assurance → TM move
 	learnset 15, WILL_O_WISP ; Clear Smog → TM move
 	learnset 18, VENOSHOCK ; Sludge → tutor move
@@ -2928,6 +2954,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 4, GUST ; Smog → new move
 	learnset 7, SMOKESCREEN_FLASH
+	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, ENDURE ; Assurance → TM move
 	learnset 15, WILL_O_WISP ; Clear Smog → TM move
 	learnset 18, SCREECH ; Sludge → Sw/Sh TM move
@@ -3193,6 +3220,7 @@ endc
 	learnset 22, LIGHT_SCREEN
 	learnset 22, REFLECT
 	learnset 25, PSYBEAM
+	learnset 27, FIRE_SPIN_INFESTATION ; new move
 	learnset 29, SUBSTITUTE
 	learnset 32, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Recycle → egg move
 	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
@@ -3275,7 +3303,7 @@ endc
 	learnset 5, EMBER
 	learnset 8, SMOKESCREEN_FLASH
 	learnset 12, FEINT_ATTACK
-	learnset 15, FIRE_SPIN
+	learnset 15, FIRE_SPIN_INFESTATION
 	learnset 17, TAUNT
 	learnset 19, LOW_KICK ; Clear Smog → HGSS tutor move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
@@ -3534,7 +3562,7 @@ endc
 	learnset 11, BITE
 	learnset 13, QUICK_ATTACK
 	learnset 17, BITE
-	learnset 20, FIRE_SPIN ; Fire Fang → Fire Spin
+	learnset 20, FIRE_SPIN_INFESTATION ; Fire Fang → Fire Spin
 	learnset 20, FIRE_PUNCH_FIRE_FANG ; Fire Fang
 	learnset 25, FLAME_CHARGE_ESPER_WING ; Fire Spin → TM move
 	learnset 29, SCARY_FACE_STRING_SHOT
@@ -3765,7 +3793,7 @@ endc
 	learnset 1, WING_ATTACK
 	learnset 1, EMBER
 	learnset 1, LEER ; LGPE move
-	learnset 8, FIRE_SPIN
+	learnset 8, FIRE_SPIN_INFESTATION
 	learnset 15, SAFEGUARD ; Agility → Safeguard
 	learnset 22, EXTRASENSORY ; Endure → event move
 	learnset 29, ANCIENTPOWER
@@ -4049,7 +4077,7 @@ endc
 	learnset 31, SWIFT
 	learnset 35, HEX
 	learnset 39, THUNDERPUNCH_THUNDER_FANG
-	learnset 41, INFERNAL_PARADE
+	learnset 41, INFERNAL_PARADE_BITTER_MALICE
 	learnset 43, WILL_O_WISP ; Lava Plume → TM move
 	learnset 48, FLAMETHROWER
 	learnset 56, SHADOW_BALL
@@ -4222,6 +4250,7 @@ endc
 	learnset 12, REFLECT
 	learnset 12, SAFEGUARD
 	learnset 15, MACH_PUNCH
+	learnset 17, FIRE_SPIN_INFESTATION ; new move
 	learnset 19, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Silver Wind → event move
 	learnset 22, DIZZY_PUNCH ; Comet Punch → new move
 	learnset 26, BATON_PASS
@@ -4240,6 +4269,7 @@ endc
 	learnset 12, REFLECT
 	learnset 12, SAFEGUARD
 	learnset 15, MACH_PUNCH
+	learnset 17, FIRE_SPIN_INFESTATION ; new move
 	learnset 20, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Silver Wind → event move
 	learnset 24, DIZZY_PUNCH ; Comet Punch → new move
 	learnset 24, FIRE_PUNCH_FIRE_FANG ; Comet Punch → new move
@@ -4262,6 +4292,7 @@ endc
 	learnset 1, WRAP ; Constrict → similar move
 	learnset 5, ABSORB
 	learnset 8, THUNDER_WAVE_GLARE ; Infestation → new move
+	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, MEAN_LOOK_SPIDER_WEB ; Spider Web
 	learnset 14, GROWTH_WORK_UP ; Shadow Sneak → event move
 	learnset 15, SEISMIC_TOSS_NIGHT_SHADE
@@ -4286,6 +4317,7 @@ endc
 	learnset 1, WRAP ; Constrict → similar move
 	learnset 5, ABSORB
 	learnset 8, THUNDER_WAVE_GLARE ; Infestation → new move
+	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, MEAN_LOOK_SPIDER_WEB ; Spider Web
 	learnset 15, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 17, FELL_STINGER
@@ -4581,6 +4613,7 @@ endc
 	learnset 1, HEAL_BELL ; new move
 	learnset 1, SUNNY_DAY
 	learnset 1, STUN_SPORE
+	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 31, EARTH_POWER
 	learnset 33, DRAGON_PULSE_POLLEN_PUFF
 	learnset 36, DRILL_PECK_LEAF_BLADE
@@ -4669,6 +4702,7 @@ endc
 	learnset 12, POISONPOWDER
 	learnset 14, STUN_SPORE
 	learnset 16, SLEEP_POWDER
+	learnset 18, FIRE_SPIN_INFESTATION ; new move
 	learnset 19, HEADBUTT ; Bullet Seed → tutor move
 	learnset 22, LEECH_SEED
 	learnset 25, MEGA_DRAIN
@@ -4692,6 +4726,7 @@ endc
 	learnset 12, POISONPOWDER
 	learnset 14, STUN_SPORE
 	learnset 16, SLEEP_POWDER
+	learnset 18, FIRE_SPIN_INFESTATION ; new move
 	learnset 20, HEADBUTT ; Bullet Seed → tutor move
 	learnset 24, LEECH_SEED
 	learnset 28, MEGA_DRAIN
@@ -4714,6 +4749,7 @@ endc
 	learnset 12, POISONPOWDER
 	learnset 14, STUN_SPORE
 	learnset 16, SLEEP_POWDER
+	learnset 18, FIRE_SPIN_INFESTATION ; new move
 	learnset 20, HEADBUTT ; Bullet Seed → tutor move
 	learnset 24, LEECH_SEED
 	learnset 29, MEGA_DRAIN
@@ -4986,6 +5022,7 @@ endc
 	learnset 14, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 19, MEAN_LOOK_SPIDER_WEB
 	learnset 23, HEX
+	learnset 26, INFERNAL_PARADE_BITTER_MALICE ; new move
 	learnset 28, PSYBEAM
 	learnset 30, TAUNT
 	learnset 32, PAIN_SPLIT
@@ -5430,7 +5467,7 @@ endc
 	learnset 6, EMBER
 	learnset 8, ROCK_THROW
 	learnset 13, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
-	learnset 15, FIRE_SPIN ; Incinerate → new move
+	learnset 15, FIRE_SPIN_INFESTATION ; Incinerate → new move
 	learnset 20, SMOKESCREEN_FLASH ; Clear Smog → egg move
 	learnset 22, ANCIENTPOWER
 	learnset 27, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
@@ -5450,7 +5487,7 @@ endc
 	learnset 6, EMBER
 	learnset 8, ROCK_THROW
 	learnset 13, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
-	learnset 15, FIRE_SPIN ; Incinerate → new move
+	learnset 15, FIRE_SPIN_INFESTATION ; Incinerate → new move
 	learnset 20, SMOKESCREEN_FLASH ; Clear Smog → egg move
 	learnset 22, ANCIENTPOWER
 	learnset 27, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
@@ -5667,7 +5704,7 @@ endc
 	learnset 20, TAUNT
 	learnset 22, SNARL ; SNARL
 	learnset 25, SUPER_FANG ; Beat Up → HGSS tutor move
-	learnset 28, FIRE_SPIN ; Fire Fang → egg move
+	learnset 28, FIRE_SPIN_INFESTATION ; Fire Fang → egg move
 	learnset 28, FIRE_PUNCH_FIRE_FANG ; Fire Fang
 	learnset 32, FEINT_ATTACK
 	learnset 37, DESTINY_BOND ; Embargo → egg move
@@ -5689,7 +5726,7 @@ endc
 	learnset 22, SNARL ; SNARL
 	learnset 26, SUPER_FANG ; Beat Up → HGSS tutor move
 	learnset 29, FIRE_PUNCH_FIRE_FANG ; Fire Fang
-	learnset 30, FIRE_SPIN ; Fire Fang → egg move
+	learnset 30, FIRE_SPIN_INFESTATION ; Fire Fang → egg move
 	learnset 35, FEINT_ATTACK
 	learnset 41, DESTINY_BOND ; Embargo → egg move
 	learnset 45, WILL_O_WISP ; Foul Play → egg move
@@ -5888,7 +5925,7 @@ evos_attacks Smeargle
 	learnset 5, EMBER
 	learnset 8, SMOKESCREEN_FLASH
 	learnset 12, FEINT_ATTACK
-	learnset 15, FIRE_SPIN
+	learnset 15, FIRE_SPIN_INFESTATION
 	learnset 19, LOW_KICK ; Clear Smog → HGSS tutor move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
 	learnset 26, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
@@ -5964,7 +6001,7 @@ evos_attacks Smeargle
 	learnset 1, LEER
 	learnset 8, EMBER
 	learnset 15, ROAR
-	learnset 22, FIRE_SPIN
+	learnset 22, FIRE_SPIN_INFESTATION
 	learnset 29, STOMP
 	learnset 36, FLAMETHROWER
 	learnset 43, SWAGGER
@@ -6190,6 +6227,7 @@ evos_attacks Smeargle
 	learnset 14, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 19, MEAN_LOOK_SPIDER_WEB
 	learnset 23, HEX
+	learnset 26, INFERNAL_PARADE_BITTER_MALICE ; new move
 	learnset 28, PSYBEAM
 	learnset 32, PAIN_SPLIT
 	learnset 37, DESTINY_BOND ; Payback → egg move
@@ -6447,7 +6485,7 @@ evos_attacks Smeargle
 	learnset 5, EMBER
 	learnset 8, SMOKESCREEN_FLASH
 	learnset 12, FEINT_ATTACK
-	learnset 15, FIRE_SPIN
+	learnset 15, FIRE_SPIN_INFESTATION
 	learnset 17, TAUNT
 	learnset 19, LOW_KICK ; Clear Smog → HGSS tutor move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
@@ -6689,6 +6727,7 @@ endc
 	learnset 16, METRO_TRANSFORM ; Ally Switch → TR move
 	learnset 20, ICY_WIND
 	learnset 24, DOUBLE_KICK
+	learnset 26, FIRE_SPIN_INFESTATION ; new move
 	learnset 28, PSYBEAM
 	learnset 32, SING_HYPNOSIS_SPORE
 	learnset 36, MIRROR_COAT
@@ -6912,7 +6951,7 @@ endc
 	learnset 16, HAZE ; Clear Smog → similar move
 	learnset 20, FLAME_CHARGE_ESPER_WING ; Flame Wheel → new move
 	learnset 24, PROTECT
-	learnset 28, FIRE_SPIN ; Lava Plume → TM move
+	learnset 28, FIRE_SPIN_INFESTATION ; Lava Plume → TM move
 	learnset 32, BODY_SLAM
 	learnset 36, CURSE ; Iron Defense → Curse
 	learnset 38, BARRIER_IRON_DEFENSE_ACID_ARMOR
@@ -7157,7 +7196,7 @@ endc
 	learnset 1, SCARY_FACE_STRING_SHOT
 	learnset 10, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 20, GUST
-	learnset 30, FIRE_SPIN
+	learnset 30, FIRE_SPIN_INFESTATION
 	learnset 40, HURRICANE ; Whirlwind → Hurricane
 	learnset 45, SIGNAL_BEAM
 	learnset 50, BUG_BUZZ ; Silver Wind → Bug Buzz
@@ -7502,6 +7541,7 @@ endc
 	learnset 1, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 5, SHADOW_SNEAK
 	learnset 10, CURSE
+	learnset 12, FIRE_SPIN_INFESTATION ; new move
 	learnset 15, FEINT_ATTACK
 	learnset 20, NASTY_PLOT
 	learnset 25, HEX
@@ -7571,6 +7611,7 @@ endc
 	learnset 1, DISARM_VOICE
 	learnset 1, STUN_SPORE
 	learnset 1, SING_HYPNOSIS_SPORE
+	learnset 9, FIRE_SPIN_INFESTATION ; new move
 	learnset 18, DRAINING_KISS
 	learnset 24, PSYBEAM
 	learnset 28, THIEF
@@ -7587,6 +7628,7 @@ endc
 	learnset 1, DISARM_VOICE
 	learnset 1, STUN_SPORE
 	learnset 1, SING_HYPNOSIS_SPORE
+	learnset 9, FIRE_SPIN_INFESTATION ; new move
 	learnset 18, DRAINING_KISS
 	learnset 24, PSYBEAM
 	learnset 32, THIEF
@@ -7623,6 +7665,7 @@ endc
 	learnset 1, PECK
 	learnset 1, POISON_STING
 	learnset 1, PROTECT
+	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 15, VENOSHOCK
 	learnset 20, FRESH_SNACK_RECOVER
 	learnset 25, PIN_MISSILE
@@ -7639,6 +7682,7 @@ endc
 	learnset 1, PECK
 	learnset 1, POISON_STING
 	learnset 1, PROTECT
+	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 15, VENOSHOCK
 	learnset 20, FRESH_SNACK_RECOVER
 	learnset 25, PIN_MISSILE
@@ -7656,6 +7700,7 @@ endc
 	learnset 1, SIGNAL_BEAM
 	learnset 4, STUN_SPORE
 	learnset 8, BUG_BITE
+	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, SMOKESCREEN_FLASH
 	learnset 16, HAZE
 	learnset 21, CHARM
@@ -7677,6 +7722,7 @@ endc
 	learnset 1, SIGNAL_BEAM
 	learnset 4, STUN_SPORE
 	learnset 8, BUG_BITE
+	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, SMOKESCREEN_FLASH
 	learnset 16, HAZE
 	learnset 21, CHARM
@@ -7705,6 +7751,7 @@ endc
 	learnset 13, CHARM
 	learnset 16, ACID
 	learnset 19, REVERSAL
+	learnset 20, FIRE_SPIN_INFESTATION ; new move
 	learnset 22, MUD_SLAP
 	learnset 25, WATER_PULSE
 	learnset 30, RAIN_DANCE
@@ -7722,6 +7769,7 @@ endc
 	learnset 13, CHARM
 	learnset 16, ACID
 	learnset 19, REVERSAL
+	learnset 20, FIRE_SPIN_INFESTATION ; new move
 	learnset 22, MUD_SLAP
 	learnset 25, WATER_PULSE
 	learnset 28, POISON_JAB
@@ -7743,6 +7791,7 @@ endc
 	learnset 13, CHARM
 	learnset 16, ACID
 	learnset 19, REVERSAL
+	learnset 20, FIRE_SPIN_INFESTATION ; new move
 	learnset 22, MUD_SLAP
 	learnset 25, WATER_PULSE
 	learnset 28, POISON_JAB
@@ -7768,6 +7817,7 @@ endc
 	learnset 13, CHARM
 	learnset 16, METAL_CLAW
 	learnset 19, REVERSAL
+	learnset 20, FIRE_SPIN_INFESTATION ; new move
 	learnset 22, MUD_SLAP
 	learnset 25, WATER_PULSE
 	learnset 28, IRON_HEAD
@@ -7790,6 +7840,7 @@ endc
 	learnset 13, CHARM
 	learnset 16, METAL_CLAW
 	learnset 19, REVERSAL
+	learnset 20, FIRE_SPIN_INFESTATION ; new move
 	learnset 22, MUD_SLAP
 	learnset 25, WATER_PULSE
 	learnset 28, IRON_HEAD
@@ -7815,7 +7866,7 @@ endc
 	learnset 15, POISON_FANG
 	learnset 16, POISON_STING
 	learnset 21, DOUBLE_SLAP
-	learnset 24, FIRE_SPIN
+	learnset 24, FIRE_SPIN_INFESTATION
 	learnset 28, TAUNT
 	learnset 29, TOXIC
 	learnset 32, NASTY_PLOT
@@ -7833,7 +7884,7 @@ endc
 	learnset 15, POISON_FANG
 	learnset 16, POISON_STING
 	learnset 21, DOUBLE_SLAP
-	learnset 24, FIRE_SPIN
+	learnset 24, FIRE_SPIN_INFESTATION
 	learnset 28, TAUNT
 	learnset 29, TOXIC
 	learnset 32, NASTY_PLOT
@@ -8024,6 +8075,7 @@ endc
 	learnset 28, ICY_WIND
 	learnset 30, TAUNT
 	learnset 33, SPIKES
+	learnset 36, INFERNAL_PARADE_BITTER_MALICE ; new move
 	learnset 40, ICE_BEAM
 	learnset 44, SHADOW_BALL
 	learnset 49, WILL_O_WISP
@@ -8037,6 +8089,7 @@ endc
 	learnset 8, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 12, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 16, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	learnset 18, FIRE_SPIN_INFESTATION ; new move
 	learnset 20, MEAN_LOOK_SPIDER_WEB
 	learnset 22, TAUNT
 	learnset 24, WILL_O_WISP
@@ -8053,6 +8106,7 @@ endc
 	learnset 1, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 1, SHADOW_SNEAK
 	learnset 1, TAUNT
+	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 30, SHADOW_BALL
 	learnset 34, WILL_O_WISP
 	learnset 38, DARK_PULSE
@@ -8066,6 +8120,7 @@ endc
 	learnset 1, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 1, SHADOW_SNEAK
 	learnset 1, TAUNT
+	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 30, SHADOW_BALL
 	learnset 34, WILL_O_WISP
 	learnset 38, DARK_PULSE
@@ -8211,6 +8266,7 @@ endc
 	learnset 20, TAUNT
 	learnset 22, SLASH
 	learnset 25, HEX
+	learnset 27, INFERNAL_PARADE_BITTER_MALICE ; new move
 	learnset 29, SHADOW_CLAW
 	learnset 32, AGILITY_ROCK_POLISH
 	learnset 36, SHADOW_BALL
@@ -8226,6 +8282,7 @@ endc
 	learnset 20, TAUNT
 	learnset 22, SLASH
 	learnset 25, HEX
+	learnset 27, INFERNAL_PARADE_BITTER_MALICE ; new move
 	learnset 29, SHADOW_CLAW
 	learnset 32, SUBSTITUTE
 	learnset 36, SHADOW_BALL
@@ -8553,6 +8610,7 @@ endc
 	learnset 1, MEAN_LOOK_SPIDER_WEB
 	learnset 4, THUNDER_WAVE_GLARE
 	learnset 7, SCREECH
+	learnset 11, FIRE_SPIN_INFESTATION ; new move
 	learnset 14, THUNDERPUNCH_THUNDER_FANG
 	learnset 18, PIN_MISSILE
 	learnset 23, DISABLE
@@ -8574,6 +8632,7 @@ endc
 	learnset 1, SLASH
 	learnset 1, SIGNAL_BEAM
 	learnset 1, STICKY_WEB
+	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 40, AGILITY_ROCK_POLISH
 	learnset 46, SUCKER_PUNCH
 	learnset 54, THUNDERBOLT
@@ -8669,6 +8728,7 @@ endc
 	learnset 1, QUICK_ATTACK
 	learnset 1, LICK
 	learnset 5, BITE
+	learnset 7, FIRE_SPIN_INFESTATION ; new move
 	learnset 9, DRAGON_RAGE
 	learnset 12, PURSUIT
 	learnset 15, SHADOW_SNEAK
@@ -8682,6 +8742,7 @@ endc
 	learnset 1, DRAGON_PULSE_POLLEN_PUFF
 	learnset 1, QUICK_ATTACK
 	learnset 1, BITE
+	learnset 7, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, PURSUIT
 	learnset 18, HEX
 	learnset 24, AGILITY_ROCK_POLISH
@@ -8697,6 +8758,7 @@ endc
 	learnset 1, QUICK_ATTACK
 	learnset 1, BITE
 	learnset 1, BONEMERANG_DRAGON_DARTS ; Dragon Darts; evolution move
+	learnset 7, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, PURSUIT
 	learnset 18, HEX
 	learnset 24, AGILITY_ROCK_POLISH
@@ -8884,6 +8946,7 @@ endc
 	learnset 1, ROLLOUT
 	learnset 5, POISON_STING
 	learnset 8, SCREECH
+	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, PURSUIT
 	learnset 15, PROTECT
 	learnset 19, POISON_FANG
@@ -8902,6 +8965,7 @@ endc
 	learnset 1, ROLLOUT
 	learnset 5, POISON_STING
 	learnset 8, SCREECH
+	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, PURSUIT
 	learnset 15, PROTECT
 	learnset 19, POISON_FANG
@@ -8922,6 +8986,7 @@ endc
 	learnset 1, ROLLOUT
 	learnset 5, POISON_STING
 	learnset 8, SCREECH
+	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, PURSUIT
 	learnset 15, PROTECT
 	learnset 19, POISON_FANG
@@ -9031,7 +9096,7 @@ endc
 	learnset 1, EMBER
 	learnset 4, SMOKESCREEN_FLASH
 	learnset 8, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	learnset 12, FIRE_SPIN
+	learnset 12, FIRE_SPIN_INFESTATION
 	learnset 16, WILL_O_WISP
 	learnset 20, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 24, FLAME_CHARGE_ESPER_WING
@@ -9045,7 +9110,7 @@ endc
 	learnset 1, EMBER
 	learnset 4, SMOKESCREEN_FLASH
 	learnset 8, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	learnset 12, FIRE_SPIN
+	learnset 12, FIRE_SPIN_INFESTATION
 	learnset 16, WILL_O_WISP
 	learnset 20, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 24, FLAME_CHARGE_ESPER_WING
@@ -9064,7 +9129,7 @@ endc
 	learnset 1, EMBER
 	learnset 4, SMOKESCREEN_FLASH
 	learnset 8, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	learnset 12, FIRE_SPIN
+	learnset 12, FIRE_SPIN_INFESTATION
 	learnset 16, WILL_O_WISP
 	learnset 20, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 24, FLAME_CHARGE_ESPER_WING
@@ -9102,7 +9167,7 @@ endc
 	learnset 5, EMBER
 	learnset 10, MUD_SLAP
 	learnset 14, PECK
-	learnset 19, FIRE_SPIN
+	learnset 19, FIRE_SPIN_INFESTATION
 	learnset 23, QUICK_ATTACK
 	learnset 28, FOCUS_ENERGY
 	learnset 32, SLASH
@@ -9116,7 +9181,7 @@ endc
 	learnset 5, EMBER
 	learnset 10, MUD_SLAP
 	learnset 14, PECK
-	learnset 20, FIRE_SPIN
+	learnset 20, FIRE_SPIN_INFESTATION
 	learnset 25, QUICK_ATTACK
 	learnset 30, BULK_UP
 	learnset 35, SLASH
@@ -9131,7 +9196,7 @@ endc
 	learnset 5, EMBER
 	learnset 10, MUD_SLAP
 	learnset 14, PECK
-	learnset 20, FIRE_SPIN
+	learnset 20, FIRE_SPIN_INFESTATION
 	learnset 25, QUICK_ATTACK
 	learnset 30, BULK_UP
 	learnset 35, SLASH
@@ -9241,7 +9306,7 @@ endc
 	learnset 5, EMBER
 	learnset 8, FOCUS_ENERGY
 	learnset 12, MAGNITUDE
-	learnset 15, FIRE_SPIN
+	learnset 15, FIRE_SPIN_INFESTATION
 	learnset 19, AMNESIA
 	learnset 22, BULLDOZE
 	learnset 26, EARTH_POWER
@@ -9259,7 +9324,7 @@ endc
 	learnset 5, EMBER
 	learnset 8, FOCUS_ENERGY
 	learnset 12, MAGNITUDE
-	learnset 15, FIRE_SPIN
+	learnset 15, FIRE_SPIN_INFESTATION
 	learnset 19, AMNESIA
 	learnset 22, BULLDOZE
 	learnset 26, EARTH_POWER

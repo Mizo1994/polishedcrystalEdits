@@ -1378,6 +1378,16 @@ InfernalParadeDescription:
 	next "foes damaged more."
 	done
 
+BitterMaliceDescription:
+	text "May freeze. Hurts"
+	next "statused foes more"
+	done
+
+InfestationDescription:
+	text "Swarms the foe for"
+	next "2-5 turns."
+	done
+
 QuiverDanceDescription:
 	text "Raises Sp.Atk,"
 	next "Sp.Def, and Speed."

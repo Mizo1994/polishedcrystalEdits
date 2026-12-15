@@ -5314,6 +5314,10 @@ HandleBigRoot:
 	ret
 
 BattleCommand_burntarget:
+; Infernal Parade's slot is Bitter Malice for BitterMaliceUsers: it freezes
+; instead of burning.
+	farcall CheckBitterMaliceFreeze
+	jr c, BattleCommand_freezetarget
 BurnTarget:
 	ld b, 0
 	call CanBurnTarget
@@ -6049,7 +6053,7 @@ BattleCommand_traptarget:
 
 .Traps:
 	dbw WRAP,      WrappedByText     ; 'was WRAPPED by'
-	dbw FIRE_SPIN, FireSpinTrapText  ; 'was trapped!'
+	dbw FIRE_SPIN_INFESTATION, FireSpinTrapText  ; 'was trapped!'
 	dbw WHIRLPOOL, WhirlpoolTrapText ; 'was trapped!'
 
 BattleCommand_recoil:
@@ -6452,7 +6456,7 @@ BoostJumptable:
 	dbw ACROBATICS, DoAcrobatics
 	dbw FACADE,     DoFacade
 	dbw HEX,        DoHex
-	dbw INFERNAL_PARADE, DoHex
+	dbw INFERNAL_PARADE_BITTER_MALICE, DoHex
 	dbw VENOSHOCK,  DoVenoshock
 	dbw KNOCK_OFF,  DoKnockOff
 	dbw PURSUIT,    DoPursuit
@@ -6976,6 +6980,14 @@ CheckBattleAnimSubstitution:
 	ld hl, MegahornUsers
 	jp .check_species_list
 .not_power_whip
+	cp INFERNAL_PARADE_BITTER_MALICE
+	ld de, ANIM_BITTER_MALICE
+	ld hl, BitterMaliceUsers
+	jp z, .check_species_list
+	cp FIRE_SPIN_INFESTATION
+	ld de, ANIM_INFESTATION
+	ld hl, InfestationUsers
+	jp z, .check_species_list
 	cp THUNDERPUNCH_THUNDER_FANG
 	ld de, ANIM_THUNDERFANG
 	ld hl, ElemFangUsers

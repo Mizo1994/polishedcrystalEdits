@@ -1489,3 +1489,94 @@ BattleAnim2_EsperWing:
 	anim_obj ANIM_OBJ_HIT_YFIX, 124, 56, $0
 	anim_wait 16
 	anim_ret
+
+BattleAnim2_BitterMalice:
+	; Infernal Parade's ghostly flames turned ice-cold: pale blue spirit
+	; flames gather around the user, the screen darkens, a freezing gust
+	; howls across to the target, icy ghost wisps swirl on it and frost
+	; crystals form.
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_ICE
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_ICE
+	anim_1gfx ANIM_GFX_FIRE
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+.charge
+	anim_sound 63, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_FLAME_CHARGE, 40, 86, $10
+	anim_wait 6
+	anim_sound 63, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_FLAME_CHARGE, 56, 86, $90
+	anim_wait 6
+	anim_loop 5, .charge
+	anim_wait 40
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 1
+	anim_clearobjs
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ICE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_3gfx ANIM_GFX_FIRE, ANIM_GFX_HAZE, ANIM_GFX_ICE
+	anim_bgp $1b
+	; the freezing gust
+	anim_sound 0, 0, SFX_PSYCHIC
+.gust
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 80, $4
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 96, $4
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 88, $4
+	anim_wait 4
+	anim_loop 2, .gust
+	anim_wait 16
+	; icy ghost wisps on the target
+	anim_sound 63, 1, SFX_CURSE
+.wisp
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $0
+	anim_wait 8
+	anim_loop 4, .wisp
+	anim_wait 24
+	anim_clearobjs
+	anim_wait 1
+	; frost crystals form on the target
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_ICE, 124, 48, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_ICE, 144, 60, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_ICE, 128, 72, $0
+	anim_wait 32
+	anim_bgp $e4
+	anim_ret
+
+BattleAnim2_Infestation:
+	; a swarm of bugs: Fire Spin's whirling stream in bug green pours onto
+	; the target and circles it, then the swarm buzzes out all around it
+	; while the screen shakes.
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_GREEN
+	anim_2gfx ANIM_GFX_FIRE, ANIM_GFX_BUG_BUZZ
+.stream
+	anim_sound 6, 2, SFX_BIND
+	anim_obj ANIM_OBJ_FIRE_SPIN,   8, 0,  11, 0, $4
+	anim_wait 2
+	anim_sound 6, 2, SFX_BIND
+	anim_obj ANIM_OBJ_FIRE_SPIN,   8, 0,  12, 0, $3
+	anim_wait 2
+	anim_sound 6, 2, SFX_BIND
+	anim_obj ANIM_OBJ_FIRE_SPIN,   8, 0,  11, 0, $3
+	anim_wait 2
+	anim_sound 6, 2, SFX_BIND
+	anim_obj ANIM_OBJ_FIRE_SPIN,   8, 0,  12, 0, $4
+	anim_wait 2
+	anim_loop 2, .stream
+	anim_wait 48
+	anim_clearobjs
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $2, $0
+.buzz
+	anim_sound 0, 1, SFX_BIND
+	anim_obj ANIM_OBJ_BUG_BUZZ, 124, 52, $28
+	anim_obj ANIM_OBJ_BUG_BUZZ, 140, 60, $38
+	anim_wait 6
+	anim_loop 4, .buzz
+	anim_wait 32
+	anim_ret

@@ -1,0 +1,64 @@
+; Fire Spin is a shared move slot: Infestation (Bug, 100% accurate) for these
+; Pokemon. It traps and hurts the target each turn like Fire Spin does.
+; Forms are covered (a species without a form matches all of its forms).
+
+InfestationUsers:
+	dp CATERPIE
+	dp METAPOD
+	dp BUTTERFREE
+	dp WEEDLE
+	dp KAKUNA
+	dp BEEDRILL
+	dp EKANS
+	dp ARBOK
+	dp ODDISH
+	dp GLOOM
+	dp VILEPLUME
+	dp BELLOSSOM
+	dp VENONAT
+	dp VENOMOTH
+	dp BELLSPROUT
+	dp WEEPINBELL
+	dp VICTREEBEL
+	dp TENTACOOL
+	dp TENTACRUEL
+	dp GRIMER
+	dp MUK
+	dp GASTLY
+	dp HAUNTER
+	dp GENGAR
+	dp EXEGGCUTE
+	dp EXEGGUTOR
+	dp KOFFING
+	dp WEEZING
+	dp MR__MIME
+	dp MR__RIME
+	dp LEDYBA
+	dp LEDIAN
+	dp SPINARAK
+	dp ARIADOS
+	dp HOPPIP
+	dp SKIPLOOM
+	dp JUMPLUFF
+	dp DUSKULL
+	dp DUSCLOPS
+	dp DUSKNOIR
+	dp SPIRITOMB
+	dp VENIPEDE
+	dp WHIRLIPEDE
+	dp SCOLIPEDE
+	dp JOLTIK
+	dp GALVANTULA
+	dp GOOMY
+	dp SLIGGOO
+	dp GOODRA
+	dp CUTIEFLY
+	dp RIBOMBEE
+	dp MAREANIE
+	dp TOXAPEX
+	dp SNOM
+	dp FROSMOTH
+	dp DREEPY
+	dp DRAKLOAK
+	dp DRAGAPULT
+	dw 0
