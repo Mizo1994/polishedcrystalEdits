@@ -21,7 +21,7 @@ CharmanderEggSpeciesMoves:
 	db CRUNCH
 	db DRAGON_DANCE
 	db DRAGONBREATH
-	db FLARE_BLITZ
+	db FLARE_BLITZ_WAVE_CRASH
 	db OUTRAGE
 	db $ff
 
@@ -140,7 +140,7 @@ VulpixPlainEggSpeciesMoves:
 	dp VULPIX, PLAIN_FORM
 	db FLAME_CHARGE_ESPER_WING
 	db DISABLE
-	db FLARE_BLITZ
+	db FLARE_BLITZ_WAVE_CRASH
 	db SING_HYPNOSIS_SPORE
 	db SNARL ;SNARL
 	db FEINT_ATTACK
@@ -284,12 +284,12 @@ GrowlithePlainEggSpeciesMoves:
 	dp GROWLITHE, PLAIN_FORM
 	db FIRE_PUNCH_FIRE_FANG
 	db DOUBLE_KICK
-	db FIRE_SPIN
+	db FIRE_SPIN_INFESTATION
 	db SNARL ;SNARL
 	db HEALINGLIGHT
 	db THRASH
 	db CRUNCH
-	db FLARE_BLITZ
+	db FLARE_BLITZ_WAVE_CRASH
 	db BODY_SLAM
 	db SAFEGUARD
 	db CLOSE_COMBAT
@@ -298,12 +298,12 @@ GrowlithePlainEggSpeciesMoves:
 GrowlitheHisuianEggSpeciesMoves:
 	dp GROWLITHE, HISUIAN_FORM
 	db DOUBLE_KICK
-	db FIRE_SPIN
+	db FIRE_SPIN_INFESTATION
 	db HEALINGLIGHT
 	db THRASH
 	db CRUNCH
 	db SNARL ;SNARL
-	db FLARE_BLITZ
+	db FLARE_BLITZ_WAVE_CRASH
 	db BODY_SLAM
 	db SAFEGUARD
 	db CLOSE_COMBAT
@@ -715,7 +715,7 @@ DratiniEggSpeciesMoves:
 ChikoritaEggSpeciesMoves:
 	dp CHIKORITA, PLAIN_FORM
 	db LEECH_SEED
-	db VINE_WHIP
+	db ROCK_THROW_VINE_WHIP
 	db ANCIENTPOWER
 	db COUNTER
 	db SWORDS_DANCE
@@ -727,7 +727,7 @@ CyndaquilEggSpeciesMoves:
 	dp CYNDAQUIL, PLAIN_FORM
 	db DOUBLE_KICK
 	db EXTRASENSORY
-	db FLARE_BLITZ
+	db FLARE_BLITZ_WAVE_CRASH
 	db FORESIGHT
 	db FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	db REVERSAL
@@ -1145,7 +1145,7 @@ HoundourEggSpeciesMoves:
 	dp HOUNDOUR, PLAIN_FORM
 	db FIRE_PUNCH_FIRE_FANG
 	db DESTINY_BOND
-	db FIRE_SPIN
+	db FIRE_SPIN_INFESTATION
 	db PURSUIT
 	db SNARL ;SNARL
 	db RAGE
@@ -1205,7 +1205,7 @@ MagbyEggSpeciesMoves:
 	db BARRIER_IRON_DEFENSE_ACID_ARMOR
 	db BELLY_DRUM
 	db CROSS_CHOP
-	db FLARE_BLITZ
+	db FLARE_BLITZ_WAVE_CRASH
 	db FOCUS_ENERGY
 	db KARATE_CHOP
 	db MACH_PUNCH
@@ -1297,7 +1297,7 @@ TorkoalEggSpeciesMoves:
 	db ANCIENTPOWER
 	db REVERSAL
 	db NASTY_PLOT
-	db FLARE_BLITZ
+	db FLARE_BLITZ_WAVE_CRASH
 	db $ff
 
 FeebasEggSpeciesMoves:
@@ -1599,7 +1599,7 @@ CharcadetEggSpeciesMoves:
 	db DISABLE
 	db HEX
 	db PAIN_SPLIT
-	db FLARE_BLITZ
+	db FLARE_BLITZ_WAVE_CRASH
 	db $ff
 
 DedenneEggSpeciesMoves:
@@ -1625,7 +1625,7 @@ MudbrayEggSpeciesMoves:
 	db CLOSE_COMBAT
 	db LOW_KICK
 	db REVERSAL
-	db ROCK_THROW
+	db ROCK_THROW_VINE_WHIP
 	db $ff
 
 AronEggSpeciesMoves:
@@ -1659,6 +1659,73 @@ CottoneeEggSpeciesMoves:
 NoibatEggSpeciesMoves:
 	dp NOIBAT, PLAIN_FORM
 	db HEALINGLIGHT
+	db $ff
+
+FennekinEggSpeciesMoves:
+	dp FENNEKIN, PLAIN_FORM
+	db WISH
+	db FUTURE_SIGHT_METEOR_SHOWER
+	db SING_HYPNOSIS_SPORE
+	db TRICK
+	db $ff
+
+FletchlingEggSpeciesMoves:
+	dp FLETCHLING, PLAIN_FORM
+	db PURSUIT
+	db QUICK_ATTACK
+	db $ff
+
+FlabebeEggSpeciesMoves:
+	dp FLABEBE, PLAIN_FORM
+	db CHARM
+	db CALM_MIND
+	db SAFEGUARD
+	db HEALINGLIGHT
+	db $ff
+
+SkiddoEggSpeciesMoves:
+	dp SKIDDO, PLAIN_FORM
+	db DEFENSE_CURL_WITHDRAW_HARDEN
+	db ROLLOUT
+	db $ff
+
+PanchamEggSpeciesMoves:
+	dp PANCHAM, PLAIN_FORM
+	db BULLET_PUNCH
+	db MACH_PUNCH
+	db PURSUIT
+	db $ff
+
+EspurrEggSpeciesMoves:
+	dp ESPURR, PLAIN_FORM
+	db TRICK
+	db BATON_PASS
+	db WISH
+	db $ff
+
+SkrelpEggSpeciesMoves:
+	dp SKRELP, PLAIN_FORM
+	db HAZE
+	db PLAY_ROUGH
+	db TOXIC_SPIKES
+	db VENOSHOCK
+	db $ff
+
+TyruntEggSpeciesMoves:
+	dp TYRUNT, PLAIN_FORM
+	db DRAGON_DANCE
+	db CURSE
+	db IRON_TAIL
+	db POISON_FANG
+	db THUNDERPUNCH_THUNDER_FANG
+	db $ff
+
+AmauraEggSpeciesMoves:
+	dp AMAURA, PLAIN_FORM
+	db BARRIER_IRON_DEFENSE_ACID_ARMOR
+	db HAZE
+	db MIRROR_COAT
+	db MAGNITUDE
 	db $ff
 
 NoEggSpeciesMoves:

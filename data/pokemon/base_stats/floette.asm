@@ -1,0 +1,18 @@
+	bst 371,  54,  45,  47,  75,  98,  52
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db FAIRY, FAIRY ; type
+	db 120 ; catch rate
+	db 130 ; base exp
+	db NO_ITEM, NO_ITEM ; held items
+	dn GENDER_F100, HATCH_FASTEST ; gender ratio, step cycles to hatch
+
+	abilities_for FLOETTE, PASTEL_VEIL, PASTEL_VEIL, NATURAL_CURE
+	db GROWTH_MEDIUM_FAST ; growth rate
+	dn EGG_FAIRY, EGG_FAIRY ; egg groups
+
+	ev_yield 2 SDf
+
+	; tm/hm learnset
+	tmhm TOXIC, HIDDEN_POWER, SUNNY_DAY, LIGHT_SCREEN, PROTECT, GIGA_DRAIN, SAFEGUARD, SOLAR_BEAM, RETURN, PSYCHIC, DOUBLE_TEAM, REFLECT, SWIFT, SUBSTITUTE, FACADE, REST, ATTRACT, DAZZLINGLEAM, ENERGY_BALL, CALM_MIND, SMOKESCREEN_FLASH, DRAGON_PULSE_POLLEN_PUFF, CHARM, ENDURE, SEED_BOMB, SLEEP_TALK, SWAGGER, SKILL_SWAP, TRICK, BATON_PASS
+	; end

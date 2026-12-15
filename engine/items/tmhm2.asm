@@ -472,6 +472,53 @@ GetMoveDesc:
 	ret
 
 .not_crabhammer
+	cp INFERNAL_PARADE_BITTER_MALICE
+	jr nz, .not_infernal_parade
+	; Infernal Parade's slot doubles as Bitter Malice
+	farcall GetInfernalParadeFormIndex
+	and a
+	ld hl, InfernalParadeDescription
+	ret z
+	ld hl, BitterMaliceDescription
+	ret
+
+.not_infernal_parade
+	cp FIRE_SPIN_INFESTATION
+	jr nz, .not_fire_spin
+	; Fire Spin's slot doubles as Infestation
+	farcall GetFireSpinFormIndex
+	and a
+	ld hl, FireSpinDescription
+	ret z
+	ld hl, InfestationDescription
+	ret
+
+.not_fire_spin
+	cp ROCK_THROW_VINE_WHIP
+	jr nz, .not_rock_throw
+	; Rock Throw's slot doubles as Vine Whip
+	farcall GetRockThrowFormIndex
+	and a
+	ld hl, RockThrowDescription
+	ret z
+	ld hl, VineWhipDescription
+	ret
+
+.not_rock_throw
+	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	jr nz, .not_gigaton_hammer
+	; Gigaton Hammer's slot doubles as Meteor Assault and Rock Wrecker
+	farcall GetGigatonHammerFormIndex
+	and a
+	ld hl, GigatonHammerDescription
+	ret z
+	dec a
+	ld hl, MeteorAssaultDescription
+	ret z
+	ld hl, RockWreckerDescription
+	ret
+
+.not_gigaton_hammer
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

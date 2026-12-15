@@ -1,13 +1,13 @@
-	bst 514,  95, 127, 184,  34,  36,  38
+	bst 514,  95, 117, 184,  44,  46,  28
 	;   bst   hp  atk  def  sat  sdf  spe
 
-	db ICE, ROCK ; type
+	db ICE, ICE ; type
 	db 55 ; catch rate
 	db 180 ; base exp
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for AVALUGG, STURDY, ICE_BODY, SLUSH_RUSH
+	abilities_for AVALUGG, OWN_TEMPO, ICE_BODY, STURDY
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_MONSTER, EGG_MINERAL ; egg groups
 

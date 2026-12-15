@@ -1187,9 +1187,12 @@ BattleAnimFunction_Surf:
 	ret
 
 .one
+; param bit 7 set = fast wave (moves 2 pixels a frame instead of 1)
 	ld hl, BATTLEANIMSTRUCT_PARAM
 	add hl, bc
-	ld e, [hl]
+	ld a, [hl]
+	and $7f
+	ld e, a
 	ld hl, BATTLEANIMSTRUCT_YCOORD
 	add hl, bc
 	ld a, [hl]
@@ -1202,6 +1205,12 @@ BattleAnimFunction_Surf:
 
 .move
 	dec a
+	call .CheckFast
+	jr z, .got_y
+	dec a
+.got_y
+	ld hl, BATTLEANIMSTRUCT_YCOORD
+	add hl, bc
 	ld [hl], a
 	ld hl, BATTLEANIMSTRUCT_VAR1
 	add hl, bc
@@ -1246,10 +1255,24 @@ BattleAnimFunction_Surf:
 .move_down:
 	inc a
 	inc a
+	call .CheckFast
+	jr z, .got_down_y
+	inc a
+	inc a
+.got_down_y
+	ld hl, BATTLEANIMSTRUCT_YCOORD
+	add hl, bc
 	ld [hl], a
 	sub $10
 	ret c
 	ldh [hLYOverrideStart], a
+	ret
+
+.CheckFast:
+; nz if param bit 7 is set (fast wave). Preserves a.
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	bit 7, [hl]
 	ret
 
 BattleAnimFunction_Sing:

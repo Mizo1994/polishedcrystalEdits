@@ -1380,7 +1380,7 @@
 	wildmon 4, CATERPIE
 	wildmon 4, PIDGEY
 	wildmon 3, WEEDLE
-	wildmon 4, HOPPIP
+	wildmon 4, SCATTERBUG
 	wildmon 4, SUNKERN
 	; day
 	wildmon 3, PIDGEY
@@ -1388,7 +1388,7 @@
 	wildmon 4, WEEDLE
 	wildmon 4, HOPPIP
 	wildmon 3, SUNKERN
-	wildmon 4, LEDYBA
+	wildmon 4, SCATTERBUG
 	wildmon 4, SPINARAK
 	; nite
 	wildmon 3, SPINARAK
@@ -1416,7 +1416,7 @@
 	wildmon 5, BELLSPROUT
 	wildmon 5, HOPPIP
 	wildmon 4, WEEDLE
-	wildmon 5, SUNKERN
+	wildmon 5, ESPURR
 	wildmon 5, EEVEE
 	; nite
 	wildmon 4, SPINARAK
@@ -1424,7 +1424,7 @@
 	wildmon 5, BELLSPROUT
 	wildmon 5, HOOTHOOT
 	wildmon 4, VENIPEDE
-	wildmon 5, GASTLY
+	wildmon 5, ESPURR
 	wildmon 5, RIOLU
 	end_grass_wildmons
 
@@ -1435,7 +1435,7 @@
 	wildmon 6, RATTATA
 	wildmon 8, BELLSPROUT
 	wildmon 7, MAREEP
-	wildmon 8, MAREEP
+	wildmon 7, FLABEBE
 	wildmon 7, HOPPIP
 	wildmon 8, AZURILL
 	; day
@@ -1443,7 +1443,7 @@
 	wildmon 6, RATTATA
 	wildmon 8, BELLSPROUT
 	wildmon 7, MAREEP
-	wildmon 8, MAREEP
+	wildmon 7, FLABEBE
 	wildmon 7, NATU
 	wildmon 7, SHINX
 	; nite
@@ -1464,7 +1464,7 @@
 	wildmon 9, GEODUDE
 	wildmon 10, HOPPIP
 	wildmon 10, EKANS, ARBOK_JOHTO_FORM
-	wildmon 9, SUNKERN
+	wildmon 9, FLETCHLING
 	wildmon 10, MARILL
 	; day
 	wildmon 9, RATTATA
@@ -1472,7 +1472,7 @@
 	wildmon 9, GEODUDE
 	wildmon 10, HOPPIP
 	wildmon 10, EKANS, ARBOK_JOHTO_FORM
-	wildmon 9, SUNKERN
+	wildmon 9, FLETCHLING
 	wildmon 10, SWABLU
 	; nite
 	wildmon 9, RATTATA
@@ -1489,7 +1489,7 @@
 	; morn
 	wildmon 12, SNUBBULL
 	wildmon 12, RATTATA, ALOLAN_FORM
-	wildmon 13, PIDGEY
+	wildmon 12, FLABEBE
 	wildmon 10, ABRA
 	wildmon 12, DEDENNE
 	wildmon 10, DITTO
@@ -1497,7 +1497,7 @@
 	; day
 	wildmon 12, SNUBBULL
 	wildmon 12, RATTATA, ALOLAN_FORM
-	wildmon 13, PIDGEY
+	wildmon 12, FLABEBE
 	wildmon 10, ABRA
 	wildmon 12, DEDENNE
 	wildmon 10, DITTO
@@ -1630,7 +1630,7 @@
 	wildmon 16, RATTATA
 	wildmon 16, RATICATE
 	wildmon 16, MAGNEMITE
-	wildmon 16, PIDGEOTTO
+	wildmon 15, SKIDDO
 	wildmon 15, MILTANK
 	wildmon 15, MUDBRAY
 	wildmon 15, TAUROS
@@ -1638,7 +1638,7 @@
 	wildmon 16, RATTATA
 	wildmon 16, RATICATE
 	wildmon 16, MAGNEMITE
-	wildmon 16, PIDGEOTTO
+	wildmon 15, SKIDDO
 	wildmon 15, MILTANK
 	wildmon 15, MUDBRAY
 	wildmon 15, TAUROS
@@ -2009,10 +2009,10 @@
 	; nite
 	wildmon LEVEL_FROM_BADGES - 1, HOOTHOOT
 	wildmon LEVEL_FROM_BADGES - 4, MEOWTH
-	wildmon LEVEL_FROM_BADGES - 2, PARAS
+	wildmon LEVEL_FROM_BADGES - 2, PANCHAM
 	wildmon LEVEL_FROM_BADGES - 1, SPINARAK
 	wildmon LEVEL_FROM_BADGES + 0, EMOLGA
-	wildmon LEVEL_FROM_BADGES + 1, NOCTOWL
+	wildmon LEVEL_FROM_BADGES + 0, PANCHAM
 	wildmon LEVEL_FROM_BADGES + 1, NOCTOWL
 	end_grass_wildmons
 
@@ -2219,7 +2219,7 @@
 	wildmon LEVEL_FROM_BADGES - 2, GROWLITHE, HISUIAN_FORM
 	wildmon LEVEL_FROM_BADGES - 1, GRAVELER
 	wildmon LEVEL_FROM_BADGES - 1, SKARMORY
-	wildmon LEVEL_FROM_BADGES + 0, SKARMORY
+	wildmon LEVEL_FROM_BADGES - 1, TYRUNT
 	wildmon LEVEL_FROM_BADGES + 1, GROWLITHE, HISUIAN_FORM
 	wildmon LEVEL_FROM_BADGES - 1, GIBLE
 	; day
@@ -2227,7 +2227,7 @@
 	wildmon LEVEL_FROM_BADGES - 2, GROWLITHE, HISUIAN_FORM
 	wildmon LEVEL_FROM_BADGES - 1, VIBRAVA
 	wildmon LEVEL_FROM_BADGES - 1, SKARMORY
-	wildmon LEVEL_FROM_BADGES + 0, SKARMORY
+	wildmon LEVEL_FROM_BADGES - 1, TYRUNT
 	wildmon LEVEL_FROM_BADGES + 1, GROWLITHE, HISUIAN_FORM
 	wildmon LEVEL_FROM_BADGES - 1, GIBLE
 	; nite
@@ -2235,7 +2235,7 @@
 	wildmon LEVEL_FROM_BADGES - 2, GRAVELER
 	wildmon LEVEL_FROM_BADGES - 1, GRAVELER
 	wildmon LEVEL_FROM_BADGES - 1, GLIGAR
-	wildmon LEVEL_FROM_BADGES + 0, GLIGAR
+	wildmon LEVEL_FROM_BADGES - 1, TYRUNT
 	wildmon LEVEL_FROM_BADGES + 1, HOUNDOUR
 	wildmon LEVEL_FROM_BADGES - 1, GIBLE
 	end_grass_wildmons
@@ -2247,7 +2247,7 @@
 	wildmon LEVEL_FROM_BADGES + 1, SWINUB
 	wildmon LEVEL_FROM_BADGES - 1, MR__MIME, GALARIAN_FORM
 	wildmon LEVEL_FROM_BADGES - 1, DELIBIRD
-	wildmon LEVEL_FROM_BADGES + 0, STANTLER
+	wildmon LEVEL_FROM_BADGES - 1, AMAURA
 	wildmon LEVEL_FROM_BADGES + 1, SNOM
 	wildmon LEVEL_FROM_BADGES + 3, SNEASEL, HISUIAN_FORM
 	; day
@@ -2263,7 +2263,7 @@
 	wildmon LEVEL_FROM_BADGES + 1, SWINUB
 	wildmon LEVEL_FROM_BADGES - 1, MR__MIME, GALARIAN_FORM
 	wildmon LEVEL_FROM_BADGES - 1, DELIBIRD
-	wildmon LEVEL_FROM_BADGES + 0, STANTLER
+	wildmon LEVEL_FROM_BADGES - 1, AMAURA
 	wildmon LEVEL_FROM_BADGES + 1, SNOM
 	wildmon LEVEL_FROM_BADGES + 3, SNEASEL, HISUIAN_FORM
 	end_grass_wildmons

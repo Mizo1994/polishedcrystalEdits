@@ -63,6 +63,184 @@ BattleAnim2_HeadSmash: ; ported from Polished Crystal 10bit-moves (uses only exi
 	anim_wait 32
 	anim_ret
 
+BattleAnim2_GigatonHammer:
+	; The user glints like polished steel, then a giant hammer swings down onto
+	; the target: a streak of hits falls from above, the screen flashes and
+	; shakes, the target is flattened, and steel shards fly off
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_GRAY
+	anim_3gfx ANIM_GFX_REFLECT, ANIM_GFX_HIT, ANIM_GFX_ROCKS
+	anim_obp0 $0
+	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_METALLIC
+	anim_sound 0, 0, SFX_SHINE
+	anim_wait 8
+	anim_obj ANIM_OBJ_HARDEN,   6, 0,  10, 4, $0
+	anim_wait 32
+	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_DEFAULT
+	anim_resetobp0
+	anim_sound 3, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 00, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 08, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 16, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 24, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 32, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 40, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 48, $0
+	anim_wait 2
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $3
+	anim_clearopponenthud ; the HUD shares the squashed lines; it comes back after the animation
+	anim_bgeffect ANIM_BG_SQUASH_MON, $0, BG_EFFECT_TARGET, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $0
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $9c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $d0
+	anim_wait 8
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 48, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $1c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $50
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $dc
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $90
+	anim_wait 40
+	anim_incbgeffect ANIM_BG_SQUASH_MON
+	anim_wait 1
+	anim_ret
+
+BattleAnim2_MeteorAssault:
+	; Wish's starry sky, then Close Combat's flurry of blows, with shooting
+	; stars streaking past instead of Agility's wind
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_COSMIC
+	anim_3gfx ANIM_GFX_STARS, ANIM_GFX_COSMIC_POWER, ANIM_GFX_HIT
+	anim_clearopponenthud
+	anim_bgp $1b
+	anim_obj ANIM_OBJ_COSMIC_POWER_BG, 61, 79, $30
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_METEOR_STAR, 8, 24, $10
+	anim_obj ANIM_OBJ_METEOR_STAR, 8, 48, $2
+	anim_obj ANIM_OBJ_METEOR_STAR, 8, 88, $8
+	anim_wait 4
+	anim_obj ANIM_OBJ_METEOR_STAR, 8, 32, $6
+	anim_obj ANIM_OBJ_METEOR_STAR, 8, 56, $c
+	anim_obj ANIM_OBJ_METEOR_STAR, 8, 80, $4
+	anim_wait 12
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $2, $0
+.loop
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj ANIM_OBJ_PUNCH, 148, 56, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 148, 56, $0
+	anim_wait 2
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj ANIM_OBJ_PUNCH, 122, 34, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 122, 34, $0
+	anim_wait 2
+	anim_obj ANIM_OBJ_METEOR_STAR, 8, 40, $a
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj ANIM_OBJ_PUNCH, 132, 64, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 132, 64, $0
+	anim_wait 2
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj ANIM_OBJ_PUNCH, 140, 42, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 140, 42, $0
+	anim_wait 2
+	anim_obj ANIM_OBJ_METEOR_STAR, 8, 72, $e
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj ANIM_OBJ_PUNCH, 114, 52, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 114, 52, $0
+	anim_wait 2
+	anim_loop 4, .loop
+	anim_wait 16
+	anim_incbgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW
+	anim_wait 1
+	anim_ret
+
+BattleAnim2_RockWrecker:
+	; Ported from Polished Coral: rocks circle in as the user gathers a rock
+	; that grows into a huge boulder, which rises, hovers and is launched at
+	; the target. Here the target is also flattened on impact, as with
+	; Gigaton Hammer.
+	anim_3gfx ANIM_GFX_ROCKS, ANIM_GFX_HUGE_ROCK, ANIM_GFX_WIND_BG
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_YELLOW
+	; Agility's minor wind streaks (BattleAnimSub_AgilityMinor is in another bank)
+	anim_obj ANIM_OBJ_AGILITY, 8, 24, $10
+	anim_obj ANIM_OBJ_AGILITY, 8, 48, $2
+	anim_wait 4
+	anim_obj ANIM_OBJ_AGILITY, 8, 56, $c
+	anim_obj ANIM_OBJ_AGILITY, 8, 80, $4
+	anim_obj ANIM_OBJ_AGILITY, 8, 104, $e
+	anim_obj ANIM_OBJ_ROCK_WRECKER_GROW, 48, 96, $0
+.loop
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $38
+	anim_wait 4
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $20
+	anim_wait 4
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $8
+	anim_wait 4
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $10
+	anim_wait 4
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $28
+	anim_wait 4
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $0
+	anim_wait 4
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $18
+	anim_wait 4
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $30
+	anim_wait 4
+	anim_loop 4, .loop
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER, 48, 90, $1
+	anim_wait 80
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_incobj 39 ; the boulder: the 39th object this animation spawned
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_wait 10
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $3
+	anim_clearobjs
+	anim_clearopponenthud ; the HUD shares the squashed lines; it comes back after the animation
+	anim_bgeffect ANIM_BG_SQUASH_MON, $0, BG_EFFECT_TARGET, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $4, $10
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $9c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $d0
+	anim_wait 6
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $1c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $50
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $dc
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $90
+	anim_wait 32
+	anim_incbgeffect ANIM_BG_SQUASH_MON
+	anim_wait 1
+	anim_ret
+
+
 BattleAnim2_FellStinger:
 	; Poison Sting with a large stinger. Once it lands in the target, one pass
 	; of the Extrasensory effect plays, with the paralysis sound.
@@ -1488,4 +1666,174 @@ BattleAnim2_EsperWing:
 	anim_obj ANIM_OBJ_HIT_YFIX, 140, 56, $0
 	anim_obj ANIM_OBJ_HIT_YFIX, 124, 56, $0
 	anim_wait 16
+	anim_ret
+
+BattleAnim2_BitterMalice:
+	; Infernal Parade's ghostly flames turned ice-cold: pale blue spirit
+	; flames gather around the user, the screen darkens, a freezing gust
+	; howls across to the target, icy ghost wisps swirl on it and frost
+	; crystals form.
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_ICE
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_ICE
+	anim_1gfx ANIM_GFX_FIRE
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+.charge
+	anim_sound 63, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_FLAME_CHARGE, 40, 86, $10
+	anim_wait 6
+	anim_sound 63, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_FLAME_CHARGE, 56, 86, $90
+	anim_wait 6
+	anim_loop 5, .charge
+	anim_wait 40
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 1
+	anim_clearobjs
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ICE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_3gfx ANIM_GFX_FIRE, ANIM_GFX_HAZE, ANIM_GFX_ICE
+	anim_bgp $1b
+	; the freezing gust
+	anim_sound 0, 0, SFX_PSYCHIC
+.gust
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 80, $4
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 96, $4
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 88, $4
+	anim_wait 4
+	anim_loop 2, .gust
+	anim_wait 16
+	; icy ghost wisps on the target; as they hit, the target freezes over:
+	; ice shards burst off it and Blizzard's ice builds up around it
+	anim_sound 63, 1, SFX_CURSE
+.wisp
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $0
+	anim_wait 8
+	anim_loop 4, .wisp
+	anim_wait 8
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_ICE_SPLASH, 132, 56, $5c
+	anim_obj ANIM_OBJ_ICE_SPLASH, 132, 56, $28
+	anim_obj ANIM_OBJ_ICE_SPLASH, 132, 56, $9c
+	anim_wait 16
+	anim_clearobjs
+	anim_wait 1
+	; the target is encased in ice
+	anim_bgeffect ANIM_BG_WHITE_HUES, $0, $8, $0
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_ICE_BUILDUP, 132, 72, $10
+	anim_wait 48
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_ICE, 124, 48, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_ICE, 144, 60, $0
+	anim_wait 24
+	anim_bgp $e4
+	anim_ret
+
+BattleAnim2_Infestation:
+	; a swarm of bugs: Fire Spin's whirling stream in bug green pours onto
+	; the target and circles it, then the swarm buzzes out all around it
+	; while the screen shakes.
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_GREEN
+	anim_2gfx ANIM_GFX_FIRE, ANIM_GFX_BUG_BUZZ
+.stream
+	anim_sound 6, 2, SFX_BIND
+	anim_obj ANIM_OBJ_FIRE_SPIN,   8, 0,  11, 0, $4
+	anim_wait 2
+	anim_sound 6, 2, SFX_BIND
+	anim_obj ANIM_OBJ_FIRE_SPIN,   8, 0,  12, 0, $3
+	anim_wait 2
+	anim_sound 6, 2, SFX_BIND
+	anim_obj ANIM_OBJ_FIRE_SPIN,   8, 0,  11, 0, $3
+	anim_wait 2
+	anim_sound 6, 2, SFX_BIND
+	anim_obj ANIM_OBJ_FIRE_SPIN,   8, 0,  12, 0, $4
+	anim_wait 2
+	anim_loop 2, .stream
+	anim_wait 48
+	anim_clearobjs
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $2, $0
+.buzz
+	anim_sound 0, 1, SFX_BIND
+	anim_obj ANIM_OBJ_BUG_BUZZ, 124, 52, $28
+	anim_obj ANIM_OBJ_BUG_BUZZ, 140, 60, $38
+	anim_wait 6
+	anim_loop 4, .buzz
+	anim_wait 32
+	anim_ret
+
+BattleAnim2_WaveCrash:
+	; water churns up around the user as bubbles rise, the user charges,
+	; a fast Surf wave rolls across the screen, and a wave crashes over
+	; the target in a burst of spray while the screen shakes.
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
+	anim_1gfx ANIM_GFX_BUBBLE
+	anim_battlergfx_2row
+	anim_bgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING, $0, $1, $20
+.surge
+	anim_sound 0, 1, SFX_SURF
+	anim_obj ANIM_OBJ_RISING_BUBBLE, 40, 104, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_RISING_BUBBLE, 56, 104, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_RISING_BUBBLE, 28, 104, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_RISING_BUBBLE, 64, 104, $0
+	anim_wait 4
+	anim_loop 3, .surge
+	anim_wait 16
+	anim_incbgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING
+	anim_wait 1
+	; the charge
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $0, $0
+	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
+	anim_wait 8
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
+	anim_wait 1
+	anim_clearobjs
+	anim_wait 1
+	; a sped-up Surf wave (param bit 7 = fast)
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_WATER
+	anim_3gfx ANIM_GFX_BUBBLE, ANIM_GFX_HIT, ANIM_GFX_MISC_2
+	anim_bgeffect ANIM_BG_SURF, $0, $0, $0
+	anim_obj ANIM_OBJ_SURF,  11, 0,  13, 0, $88
+	anim_sound 0, 1, SFX_SURF
+	anim_wait 56
+	anim_incobj 1
+	anim_wait 28
+	anim_incbgeffect ANIM_BG_SURF
+	anim_wait 1
+	anim_clearobjs
+	anim_wait 1
+	; the wave crashes over the target
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
+	anim_bgeffect ANIM_BG_CYCLE_BGPALS_INVERTED, $0, $4, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $0
+	anim_sound 0, 1, SFX_HYDRO_PUMP
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 56, $0
+	anim_wait 4
+	anim_setobjpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_WATER
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $10
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $d0
+	anim_wait 2
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $28
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $dc
+	anim_wait 2
+	anim_sound 0, 1, SFX_WATER_GUN
+	anim_obj ANIM_OBJ_DROPLET_R, 144, 56, $3b
+	anim_obj ANIM_OBJ_DROPLET_L, 128, 56, $24
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $5c
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $90
+	anim_wait 2
+	anim_obj ANIM_OBJ_DROPLET_R, 148, 48, $30
+	anim_obj ANIM_OBJ_DROPLET_L, 124, 48, $2b
+	anim_wait 2
+	anim_sound 0, 1, SFX_HYDRO_PUMP
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 48, $0
+	anim_wait 34
+	anim_clearobjs
 	anim_ret

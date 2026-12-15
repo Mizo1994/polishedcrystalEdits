@@ -1,0 +1,18 @@
+	bst 320,  50,  60,  60,  60,  60,  30
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db POISON, WATER ; type
+	db 225 ; catch rate
+	db 64 ; base exp
+	db NO_ITEM, NO_ITEM ; held items
+	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
+
+	abilities_for SKRELP, POISON_POINT, POISON_TOUCH, ADAPTABILITY
+	db GROWTH_MEDIUM_FAST ; growth rate
+	dn EGG_WATER_1, EGG_DRAGON ; egg groups
+
+	ev_yield 1 SDf
+
+	; tm/hm learnset
+	tmhm TOXIC, HAIL, VENOSHOCK, HIDDEN_POWER, ICE_BEAM, BLIZZARD, PROTECT, RAIN_DANCE, RETURN, DOUBLE_TEAM, SLUDGE_BOMB, SUBSTITUTE, FACADE, REST, ATTRACT, THIEF, SCALD, DRAGON_PULSE_POLLEN_PUFF, WATER_PULSE, POISON_JAB, DIG_PHANTOM_FORCE_DIVE, SURF, WATERFALL, WHIRLPOOL, AQUA_TAIL, ENDURE, SLEEP_TALK, SWAGGER, ICY_WIND, IRON_TAIL
+	; end

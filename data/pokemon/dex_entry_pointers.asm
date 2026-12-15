@@ -426,6 +426,30 @@ PokedexDataPointerTable:
 	dba CameruptPokedexEntry
 	dba CottoneePokedexEntry
 	dba WhimsicottPokedexEntry
+	dba FennekinPokedexEntry
+	dba BraixenPokedexEntry
+	dba DelphoxPokedexEntry
+	dba FletchlingPokedexEntry
+	dba FletchinderPokedexEntry
+	dba TalonflamePokedexEntry
+	dba ScatterbugPokedexEntry
+	dba SpewpaPokedexEntry
+	dba VivillonPokedexEntry
+	dba FlabebePokedexEntry
+	dba FloettePokedexEntry
+	dba FlorgesPokedexEntry
+	dba SkiddoPokedexEntry
+	dba GogoatPokedexEntry
+	dba PanchamPokedexEntry
+	dba PangoroPokedexEntry
+	dba EspurrPokedexEntry
+	dba MeowsticPokedexEntry
+	dba SkrelpPokedexEntry
+	dba DragalgePokedexEntry
+	dba TyruntPokedexEntry
+	dba TyrantrumPokedexEntry
+	dba AmauraPokedexEntry
+	dba AurorusPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry
@@ -479,6 +503,7 @@ PokedexDataPointerTable:
 	dba SamurottHisuianPokedexEntry
 	dba DecidueyeHisuianPokedexEntry
 	dba BraviaryHisuianPokedexEntry
+	dba AvaluggHisuianPokedexEntry
 
 	dba WooperPaldeanPokedexEntry
 	dba TaurosPaldeanPokedexEntry
@@ -486,5 +511,6 @@ PokedexDataPointerTable:
 	dba TaurosPaldeanWaterPokedexEntry
 
 	dba UrsalunaBloodmoonPokedexEntry
+	dba MeowsticFemalePokedexEntry
 
 	assert_table_length NUM_EXT_POKEMON

@@ -809,6 +809,15 @@ HandleWrap:
 	ld a, [de]
 	ld [wNamedObjectIndex], a
 	call GetMoveName
+	; show the trapping move under the trapper's variant name (e.g. Fire Spin
+	; is Infestation for InfestationUsers)
+	push hl
+	call SwitchTurn
+	call GetMoveUserSpeciesForm
+	ld de, wStringBuffer1
+	farcall AdjustMoveNameForSpecies
+	call SwitchTurn
+	pop hl
 	jmp StdBattleTextbox
 
 HandleEncore:

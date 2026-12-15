@@ -374,7 +374,7 @@ PokemonBodyData:
 	body_data   5,  105, WINGS,       WHITE  ; RUFFLET
 	body_data  15,  410, WINGS,       WHITE  ; BRAVIARY
 	body_data  10,  950, QUADRUPED,   BLUE   ; BERGMITE
-	body_data  14, 2624, QUADRUPED,   BLUE   ; AVALUGG
+	body_data  20, 5050, QUADRUPED,   BLUE   ; AVALUGG
 	body_data  10,  180, FINS,        GREEN  ; BASCULIN
 	body_data  30, 1100, FINS,        BLUE   ; BASCULEGION
 	body_data   4,   12, WINGS,       BLUE   ; SWABLU
@@ -432,6 +432,30 @@ PokemonBodyData:
 	body_data  19, 2200, QUADRUPED,   RED    ; CAMERUPT
 	body_data   3,    6, HEAD,        GREEN  ; COTTONEE
 	body_data   7,   66, BIPEDAL,     GREEN  ; WHIMSICOTT
+	body_data   4,   94, QUADRUPED,   RED    ; FENNEKIN
+	body_data  10,  145, BIPEDAL_TAIL, YELLOW ; BRAIXEN
+	body_data  15,  390, BIPEDAL,     RED    ; DELPHOX
+	body_data   3,   17, WINGS,       RED    ; FLETCHLING
+	body_data   7,  160, WINGS,       RED    ; FLETCHINDER
+	body_data  12,  245, WINGS,       RED    ; TALONFLAME
+	body_data   3,   25, INSECTOID,   BLACK  ; SCATTERBUG
+	body_data   3,   84, HEAD,        BLACK  ; SPEWPA
+	body_data  12,  170, MULTIWINGS,  WHITE  ; VIVILLON
+	body_data   1,    1, HEAD_ARMS,   WHITE  ; FLABEBE
+	body_data   2,    9, HEAD_ARMS,   WHITE  ; FLOETTE
+	body_data  11,  100, HEAD_BASE,   WHITE  ; FLORGES
+	body_data   9,  310, QUADRUPED,   BROWN  ; SKIDDO
+	body_data  17,  910, QUADRUPED,   BROWN  ; GOGOAT
+	body_data   6,   80, BIPEDAL,     WHITE  ; PANCHAM
+	body_data  21, 1360, BIPEDAL,     WHITE  ; PANGORO
+	body_data   3,   35, BIPEDAL_TAIL, GRAY   ; ESPURR
+	body_data   6,   85, BIPEDAL_TAIL, BLUE   ; MEOWSTIC
+	body_data   5,   73, HEAD_LEGS,   BROWN  ; SKRELP
+	body_data  18,  815, HEAD_LEGS,   BROWN  ; DRAGALGE
+	body_data   8,  260, BIPEDAL_TAIL, BROWN  ; TYRUNT
+	body_data  25, 2700, BIPEDAL_TAIL, RED    ; TYRANTRUM
+	body_data  13,  252, QUADRUPED,   BLUE   ; AMAURA
+	body_data  27, 2250, QUADRUPED,   BLUE   ; AURORUS
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)
@@ -485,6 +509,7 @@ PokemonBodyData:
 	body_data  15,  582, QUADRUPED,   BLUE   ; SAMUROTT (HISUIAN_FORM)
 	body_data  16,  370, WINGS,       RED    ; DECIDUEYE (HISUIAN_FORM)
 	body_data  17,  434, WINGS,       RED    ; BRAVIARY (HISUIAN_FORM)
+	body_data  14, 2624, QUADRUPED,   BLUE   ; AVALUGG (HISUIAN_FORM)
 
 	body_data   4,  110, HEAD_LEGS,    BROWN  ; WOOPER (PALDEAN_FORM)
 	body_data  14, 1150, QUADRUPED,    BLACK  ; TAUROS (PALDEAN_FORM)
@@ -492,5 +517,6 @@ PokemonBodyData:
 	body_data  14, 1100, QUADRUPED,    BLACK  ; TAUROS (TAUROS_PALDEAN_WATER_FORM)
 
 	body_data  27, 3330, BIPEDAL_TAIL, BROWN  ; URSALUNA (URSALUNA_BLOODMOON_FORM)
+	body_data   6,  85, BIPEDAL_TAIL, WHITE  ; MEOWSTIC (MEOWSTIC_FEMALE_FORM)
 
 	assert_table_length NUM_EXT_POKEMON

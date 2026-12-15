@@ -467,7 +467,36 @@ INCLUDE "data/pokemon/base_stats/numel.asm"
 INCLUDE "data/pokemon/base_stats/camerupt.asm"
 INCLUDE "data/pokemon/base_stats/cottonee.asm"
 INCLUDE "data/pokemon/base_stats/whimsicott.asm"
+INCLUDE "data/pokemon/base_stats/fennekin.asm"
+INCLUDE "data/pokemon/base_stats/braixen.asm"
+INCLUDE "data/pokemon/base_stats/delphox.asm"
+INCLUDE "data/pokemon/base_stats/fletchling.asm"
+INCLUDE "data/pokemon/base_stats/fletchinder.asm"
+INCLUDE "data/pokemon/base_stats/talonflame.asm"
+INCLUDE "data/pokemon/base_stats/scatterbug.asm"
+INCLUDE "data/pokemon/base_stats/spewpa.asm"
+INCLUDE "data/pokemon/base_stats/vivillon.asm"
+INCLUDE "data/pokemon/base_stats/flabebe.asm"
+INCLUDE "data/pokemon/base_stats/floette.asm"
+INCLUDE "data/pokemon/base_stats/florges.asm"
+INCLUDE "data/pokemon/base_stats/skiddo.asm"
+INCLUDE "data/pokemon/base_stats/gogoat.asm"
+INCLUDE "data/pokemon/base_stats/pancham.asm"
+INCLUDE "data/pokemon/base_stats/pangoro.asm"
+INCLUDE "data/pokemon/base_stats/espurr.asm"
+INCLUDE "data/pokemon/base_stats/meowstic.asm"
+INCLUDE "data/pokemon/base_stats/skrelp.asm"
+INCLUDE "data/pokemon/base_stats/dragalge.asm"
+INCLUDE "data/pokemon/base_stats/tyrunt.asm"
+INCLUDE "data/pokemon/base_stats/tyrantrum.asm"
+INCLUDE "data/pokemon/base_stats/amaura.asm"
+INCLUDE "data/pokemon/base_stats/aurorus.asm"
 	assert_table_length NUM_SPECIES
+
+; the variant forms do not fit in the same bank (see GetBaseDataPointer)
+SECTION "Base Data 2", ROMX
+BaseData2::
+	table_width BASE_DATA_SIZE
 
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red
 
@@ -520,6 +549,7 @@ INCLUDE "data/pokemon/base_stats/goodra_hisuian.asm"
 INCLUDE "data/pokemon/base_stats/samurott_hisuian.asm"
 INCLUDE "data/pokemon/base_stats/decidueye_hisuian.asm"
 INCLUDE "data/pokemon/base_stats/braviary_hisuian.asm"
+INCLUDE "data/pokemon/base_stats/avalugg_hisuian.asm"
 
 INCLUDE "data/pokemon/base_stats/wooper_paldean.asm"
 INCLUDE "data/pokemon/base_stats/tauros_paldean.asm"
@@ -527,5 +557,6 @@ INCLUDE "data/pokemon/base_stats/tauros_paldean_fire.asm"
 INCLUDE "data/pokemon/base_stats/tauros_paldean_water.asm"
 
 INCLUDE "data/pokemon/base_stats/ursaluna_bloodmoon.asm"
+INCLUDE "data/pokemon/base_stats/meowstic_female.asm"
 
-	assert_table_length NUM_EXT_POKEMON
+	assert_table_length NUM_EXT_POKEMON - NUM_SPECIES

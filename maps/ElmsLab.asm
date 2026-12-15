@@ -51,6 +51,7 @@ ElmsLab_MapScriptHeader:
 	object_event  8,  3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_GREEN, OBJECTTYPE_SCRIPT, 0, ChikoritaPokeBallScript, EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB
 	object_event  5,  3, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CopScript, EVENT_COP_IN_ELMS_LAB
 	object_event  5, 11, SPRITE_LYRA, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ElmsLabLyraScript, EVENT_LYRA_IN_ELMS_LAB
+	object_event  1,  4, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_YELLOW, OBJECTTYPE_SCRIPT, 0, ExtraStarterPokeBallScript, EVENT_EXTRA_STARTER_POKEBALL_IN_ELMS_LAB
 
 	object_const_def
 	const ELMSLAB_ELM
@@ -60,6 +61,7 @@ ElmsLab_MapScriptHeader:
 	const ELMSLAB_POKE_BALL3
 	const ELMSLAB_OFFICER
 	const ELMSLAB_LYRA
+	const ELMSLAB_POKE_BALL4
 
 ElmsLabCallback_MoveElm:
 	checkscene
@@ -218,26 +220,11 @@ CyndaquilPokeBallScript:
 	promptbutton
 	waitsfx
 	givepoke CYNDAQUIL, PLAIN_FORM, 5, ORAN_BERRY
-	writetext LyraChoosesStarterText
-	waitbutton
-	closetext
-	applymovement ELMSLAB_LYRA, LyraPicksChikoritaMovement
-	pause 15
-	disappear ELMSLAB_POKE_BALL3
-	opentext
-	getmonname CHIKORITA, STRING_BUFFER_3
-	writetext LyraReceivedStarterText
-	playsound SFX_CAUGHT_MON
-	waitsfx
-	promptbutton
-	writetext LyraNicknamedChikoritaText
-	waitbutton
-	closetext
-	applymovement ELMSLAB_LYRA, LyraAfterChikoritaMovement
+	scall ElmsLab_LyraAndRivalPickStarters
 	readvar VAR_FACING
-	ifequalfwd RIGHT, ElmDirectionsScript
+	ifequal RIGHT, ElmDirectionsScript
 	applymovement PLAYER, AfterCyndaquilMovement
-	sjumpfwd ElmDirectionsScript
+	sjump ElmDirectionsScript
 
 TotodilePokeBallScript:
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
@@ -258,24 +245,9 @@ TotodilePokeBallScript:
 	promptbutton
 	waitsfx
 	givepoke TOTODILE, PLAIN_FORM, 5, ORAN_BERRY
-	writetext LyraChoosesStarterText
-	waitbutton
-	closetext
-	applymovement ELMSLAB_LYRA, LyraPicksCyndaquilMovement
-	pause 15
-	disappear ELMSLAB_POKE_BALL1
-	opentext
-	getmonname CYNDAQUIL, STRING_BUFFER_3
-	writetext LyraReceivedStarterText
-	playsound SFX_CAUGHT_MON
-	waitsfx
-	promptbutton
-	writetext LyraNicknamedCyndaquilText
-	waitbutton
-	closetext
-	applymovement ELMSLAB_LYRA, LyraAfterCyndaquilMovement
+	scall ElmsLab_LyraAndRivalPickStarters
 	applymovement PLAYER, AfterTotodileMovement
-	sjumpfwd ElmDirectionsScript
+	sjump ElmDirectionsScript
 
 ChikoritaPokeBallScript:
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
@@ -296,9 +268,106 @@ ChikoritaPokeBallScript:
 	promptbutton
 	waitsfx
 	givepoke CHIKORITA, PLAIN_FORM, 5, ORAN_BERRY
+	scall ElmsLab_LyraAndRivalPickStarters
+	applymovement PLAYER, AfterChikoritaMovement
+	sjump ElmDirectionsScript
+
+ExtraStarterPokeBallScript:
+	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
+	iftrue_jumptext ElmPokeBallText
+	turnobject ELMSLAB_ELM, DOWN
+	opentext
+	writetext ExtraStarterIntroText
+	waitbutton
+.Menu:
+	writetext ExtraStarterWhichOneText
+	special ExtraStarterMenu
+	iffalse_jumpopenedtext DidntChooseStarterText
+	closetext
+	reanchormap
+	special ExtraStarterPokepic
+	waitbutton
+	closepokepic
+	opentext
+	writetext TakeExtraStarterText
+	yesorno
+	iffalse .Menu
+	disappear ELMSLAB_POKE_BALL4
+	writetext ChoseStarterText
+	promptbutton
+	waitsfx
+	special GiveExtraStarter
+	scall ElmsLab_LyraAndRivalPickStarters
+	readvar VAR_FACING
+	ifequalfwd UP, .FromBelow
+	ifequalfwd LEFT, .FromRight
+	ifequalfwd RIGHT, .FromLeft
+	applymovement PLAYER, AfterExtraStarterFromAboveMovement
+	sjump ElmDirectionsScript
+
+.FromBelow:
+	applymovement PLAYER, AfterExtraStarterFromBelowMovement
+	sjump ElmDirectionsScript
+
+.FromRight:
+	applymovement PLAYER, AfterExtraStarterFromRightMovement
+	sjump ElmDirectionsScript
+
+.FromLeft:
+	applymovement PLAYER, AfterExtraStarterFromLeftMovement
+	sjump ElmDirectionsScript
+
+ElmsLab_LyraAndRivalPickStarters:
+; Lyra takes a random one of the starter Poke Balls left on the table,
+; then the rival's choice (the one he steals later) is picked at random
+; from the ones still left after that.
 	writetext LyraChoosesStarterText
 	waitbutton
 	closetext
+.LyraLoop:
+	random 3
+	ifequalfwd 0, .LyraTryCyndaquil
+	ifequalfwd 1, .LyraTryTotodile
+	checkevent EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB
+	iftrue .LyraLoop
+	applymovement ELMSLAB_LYRA, LyraPicksChikoritaMovement
+	pause 15
+	disappear ELMSLAB_POKE_BALL3
+	opentext
+	getmonname CHIKORITA, STRING_BUFFER_3
+	writetext LyraReceivedStarterText
+	playsound SFX_CAUGHT_MON
+	waitsfx
+	promptbutton
+	writetext LyraNicknamedChikoritaText
+	waitbutton
+	closetext
+	applymovement ELMSLAB_LYRA, LyraAfterChikoritaMovement
+	sjump .RivalLoop
+
+.LyraTryCyndaquil:
+	checkevent EVENT_CYNDAQUIL_POKEBALL_IN_ELMS_LAB
+	iftrue .LyraLoop
+	setevent EVENT_LYRA_GOT_CYNDAQUIL
+	applymovement ELMSLAB_LYRA, LyraPicksCyndaquilMovement
+	pause 15
+	disappear ELMSLAB_POKE_BALL1
+	opentext
+	getmonname CYNDAQUIL, STRING_BUFFER_3
+	writetext LyraReceivedStarterText
+	playsound SFX_CAUGHT_MON
+	waitsfx
+	promptbutton
+	writetext LyraNicknamedCyndaquilText
+	waitbutton
+	closetext
+	applymovement ELMSLAB_LYRA, LyraAfterCyndaquilMovement
+	sjump .RivalLoop
+
+.LyraTryTotodile:
+	checkevent EVENT_TOTODILE_POKEBALL_IN_ELMS_LAB
+	iftrue .LyraLoop
+	setevent EVENT_LYRA_GOT_TOTODILE
 	applymovement ELMSLAB_LYRA, LyraPicksTotodileMovement
 	pause 15
 	disappear ELMSLAB_POKE_BALL2
@@ -312,8 +381,28 @@ ChikoritaPokeBallScript:
 	waitbutton
 	closetext
 	applymovement ELMSLAB_LYRA, LyraAfterTotodileMovement
-	applymovement PLAYER, AfterChikoritaMovement
 	; fallthrough
+
+.RivalLoop:
+	random 3
+	ifequalfwd 0, .RivalTryCyndaquil
+	ifequalfwd 1, .RivalTryTotodile
+	checkevent EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB
+	iftrue .RivalLoop
+	setevent EVENT_RIVAL_GOT_CHIKORITA
+	end
+
+.RivalTryCyndaquil:
+	checkevent EVENT_CYNDAQUIL_POKEBALL_IN_ELMS_LAB
+	iftrue .RivalLoop
+	setevent EVENT_RIVAL_GOT_CYNDAQUIL
+	end
+
+.RivalTryTotodile:
+	checkevent EVENT_TOTODILE_POKEBALL_IN_ELMS_LAB
+	iftrue .RivalLoop
+	; the rival has Totodile when neither rival flag is set
+	end
 
 ElmDirectionsScript:
 	turnobject PLAYER, UP
@@ -591,9 +680,9 @@ LyraBattleScript:
 	turnobject PLAYER, RIGHT
 	winlosstext ElmsLabLyraWinText, ElmsLabLyraLossText
 	setlasttalked ELMSLAB_LYRA
-	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	checkevent EVENT_LYRA_GOT_CYNDAQUIL
 	iftruefwd .Totodile
-	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
+	checkevent EVENT_LYRA_GOT_TOTODILE
 	iftruefwd .Chikorita
 	loadtrainer LYRA1, LYRA1_1
 	loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
@@ -925,6 +1014,28 @@ AfterChikoritaMovement:
 	turn_head_up
 	step_end
 
+AfterExtraStarterFromBelowMovement:
+	step_left
+	step_up
+AfterExtraStarterFromLeftMovement:
+	step_up
+	step_right
+AfterExtraStarterFromAboveMovement:
+	step_right
+	step_right
+	step_right
+	step_right
+	turn_head_up
+	step_end
+
+AfterExtraStarterFromRightMovement:
+	step_up
+	step_right
+	step_right
+	step_right
+	turn_head_up
+	step_end
+
 ElmText_Intro:
 	text "Elm: <PLAYER>!"
 	line "There you are!"
@@ -1136,6 +1247,32 @@ ElmPokeBallText:
 	text "It contains a"
 	line "#mon caught by"
 	cont "Prof.Elm."
+	done
+
+ExtraStarterIntroText:
+	text "Elm: Oh, that"
+	line "# Ball?"
+
+	para "I've been looking"
+	line "after #mon from"
+	cont "all over for my"
+	cont "research."
+
+	para "You can pick one"
+	line "of them as your"
+	cont "partner instead!"
+	done
+
+ExtraStarterWhichOneText:
+	text "Which #mon"
+	line "will you choose?"
+	done
+
+TakeExtraStarterText:
+	text "Elm: So you want"
+	line ""
+	text_ram wStringBuffer3
+	text "?"
 	done
 
 

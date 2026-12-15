@@ -18,4 +18,6 @@ LeafBladeUsers:
 	dp VILEPLUME
 	dp BELLOSSOM
 	dp CELEBI
+	dp SKIDDO
+	dp GOGOAT
 	dw 0

@@ -4,4 +4,6 @@ CometPunchUsers:
 	dp LEDYBA
 	dp LEDIAN
 	dp KANGASKHAN
+	dp PANCHAM
+	dp PANGORO
 	dw 0

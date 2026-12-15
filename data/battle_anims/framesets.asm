@@ -90,7 +90,7 @@ BattleAnimFrameData:
 	dw .Frameset_57 ; 57
 	dw .Frameset_58 ; 58
 	dw .Frameset_59 ; 59
-	dw .Frameset_5a ; 5a
+	dw .Frameset_RockWreckerGrow ; BATTLEANIMFRAMESET_ROCK_WRECKER_GROW (was unused 5a)
 	dw .Frameset_5b ; 5b
 	dw .Frameset_5c ; 5c
 	dw .Frameset_5d ; 5d
@@ -852,9 +852,13 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_6E,  8
 	battleoamend
 
-.Frameset_5a:
-	battleoamframe BATTLEANIMOAMSET_6F,  8
-	battleoamend
+.Frameset_RockWreckerGrow:
+	; a rock that grows into a boulder (ported from Polished Coral)
+	battleoamwait 20
+	battleoamframe BATTLEANIMOAMSET_0F, 40
+	battleoamframe BATTLEANIMOAMSET_1B, 40
+	battleoamframe BATTLEANIMOAMSET_1C, 58
+	battleoamdelete
 
 .Frameset_5b:
 	battleoamframe BATTLEANIMOAMSET_6E,  8, B_OAM_YFLIP

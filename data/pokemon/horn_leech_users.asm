@@ -19,4 +19,6 @@ HornLeechUsers:
 	dp SEAKING
 	dp PHANTUMP
 	dp TREVENANT
+	dp SKIDDO
+	dp GOGOAT
 	dw 0

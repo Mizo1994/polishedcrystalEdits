@@ -397,6 +397,10 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_SHADOW_BONE
 	const ANIM_OBJ_WOOD_HAMMER
 	const ANIM_OBJ_TRIPLE_ARROW
+	const ANIM_OBJ_METEOR_STAR
+	const ANIM_OBJ_ROCK_WRECKER_CHARGE
+	const ANIM_OBJ_ROCK_WRECKER
+	const ANIM_OBJ_ROCK_WRECKER_GROW
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -599,7 +603,7 @@ DEF NUM_BATTLEANIMFUNCS EQU const_value
 	const BATTLEANIMFRAMESET_57
 	const BATTLEANIMFRAMESET_58
 	const BATTLEANIMFRAMESET_59
-	const BATTLEANIMFRAMESET_5A
+	const BATTLEANIMFRAMESET_ROCK_WRECKER_GROW ; was unused BATTLEANIMFRAMESET_5A
 	const BATTLEANIMFRAMESET_5B
 	const BATTLEANIMFRAMESET_5C
 	const BATTLEANIMFRAMESET_5D
@@ -1153,6 +1157,7 @@ DEF NUM_BATTLEANIMOAMSETS EQU const_value
 	const ANIM_BG_WOBBLE_SCREEN
 	const ANIM_BG_SHAKE_MON_X
 	const ANIM_BG_SHAKE_MON_Y
+	const ANIM_BG_SQUASH_MON
 DEF NUM_ANIM_BGS EQU const_value - 1
 
 ; wBattleAnimTileDict keys (see wram.asm)
@@ -1248,6 +1253,7 @@ DEF NUM_ANIM_BGS EQU const_value - 1
 	const ANIM_GFX_TAUNT
 	const ANIM_GFX_DRAGON_DARTS
 	const ANIM_GFX_WOOD_HAMMER
+	const ANIM_GFX_HUGE_ROCK
 DEF NUM_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)

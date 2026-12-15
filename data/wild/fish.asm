@@ -49,7 +49,7 @@ ENDM
 .Shore_Super:
 	fishentry  40 percent,     KRABBY,     40
 	fishentry  70 percent,     CORSOLA,    40
-	fishentry  90 percent + 1, KRABBY,     40
+	fishentry  90 percent + 1, SKRELP,     40
 	fishentry 100 percent,     KINGLER,    40
 
 .Ocean_Old:

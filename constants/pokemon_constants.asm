@@ -448,6 +448,30 @@
 	const CAMERUPT  ; 1a7
 	const COTTONEE  ; 1a8
 	const WHIMSICOTT ; 1a9
+	const FENNEKIN
+	const BRAIXEN
+	const DELPHOX
+	const FLETCHLING
+	const FLETCHINDER
+	const TALONFLAME
+	const SCATTERBUG
+	const SPEWPA
+	const VIVILLON
+	const FLABEBE
+	const FLOETTE
+	const FLORGES
+	const SKIDDO
+	const GOGOAT
+	const PANCHAM
+	const PANGORO
+	const ESPURR
+	const MEOWSTIC
+	const SKRELP
+	const DRAGALGE
+	const TYRUNT
+	const TYRANTRUM
+	const AMAURA
+	const AURORUS
 DEF NUM_SPECIES EQU const_value - 1 ; 188
 DEF NUM_POKEMON EQU NUM_SPECIES - (2 * HIGH(NUM_SPECIES)) ; 390
 
@@ -628,6 +652,7 @@ DEF HISUIAN_FORM EQU 4
 	const_skip ; xxx samurott
 	const_skip ; xxx decidueye
 	const_skip ; xxx braviary
+	const_skip ; xxx avalugg
 
 ; paldean forms
 DEF PALDEAN_FORM EQU 5
@@ -642,6 +667,10 @@ DEF PALDEAN_FORM EQU 5
 ; ursaluna
 	ext_const_def 2
 	ext_const URSALUNA_BLOODMOON_FORM ; 1bc (2)
+
+; meowstic
+	ext_const_def 2
+	ext_const MEOWSTIC_FEMALE_FORM ; (2)
 
 DEF NUM_VARIANT_FORMS EQU const_value - FIRST_VARIANT_FORM_MON ; 2f
 

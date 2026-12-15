@@ -24,7 +24,7 @@ BattleAnimations::
 	fardw BattleAnim_Fly
 	fardw BattleAnim_DazzlinGleam
 	fardw BattleAnim_VoltSwitch
-	fardw BattleAnim_VineWhip
+	fardw2 BattleAnim2_GigatonHammer
 	fardw BattleAnim_Stomp
 	fardw BattleAnim_DoubleKick
 	fardw BattleAnim_FlareBlitz
@@ -311,6 +311,12 @@ endc
 	fardw2 BattleAnim2_ArmorCannon
 	fardw2 BattleAnim2_BitterBlade
 	fardw BattleAnim_Megahorn
+	fardw2 BattleAnim2_BitterMalice
+	fardw2 BattleAnim2_Infestation
+	fardw BattleAnim_VineWhip
+	fardw2 BattleAnim2_WaveCrash
+	fardw2 BattleAnim2_MeteorAssault
+	fardw2 BattleAnim2_RockWrecker
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

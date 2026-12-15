@@ -1,0 +1,18 @@
+	bst 499,  78,  81,  71,  74,  69, 126
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db FIRE, FLYING ; type
+	db 45 ; catch rate
+	db 175 ; base exp
+	db NO_ITEM, NO_ITEM ; held items
+	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
+
+	abilities_for TALONFLAME, FLAME_BODY, FLAME_BODY, QUICK_DRAW
+	db GROWTH_MEDIUM_SLOW ; growth rate
+	dn EGG_FLYING, EGG_FLYING ; egg groups
+
+	ev_yield 3 Spe
+
+	; tm/hm learnset
+	tmhm TOXIC, HIDDEN_POWER, SUNNY_DAY, PROTECT, RETURN, DOUBLE_TEAM, SWIFT, AERIAL_ACE, SUBSTITUTE, FACADE, FLAME_CHARGE_ESPER_WING, REST, ATTRACT, THIEF, STEEL_WING_PSYSHIELD_BASH, ROOST, ACROBATICS, U_TURN, FLY, ENDURE, SLEEP_TALK, SWAGGER, HEADBUTT, DOUBLE_EDGE, FLAMETHROWER, FIRE_BLAST, WILL_O_WISP, HYPER_BEAM, GIGA_IMPACT, SOLAR_BEAM
+	; end

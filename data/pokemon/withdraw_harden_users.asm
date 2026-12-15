@@ -51,4 +51,6 @@ HardenUsers:
 	dp ARON
 	dp LAIRON
 	dp AGGRON
+	dp SPEWPA
+	dp VIVILLON
 	db 0

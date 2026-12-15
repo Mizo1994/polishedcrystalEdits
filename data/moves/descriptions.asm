@@ -22,7 +22,7 @@ MoveDescriptions::
 	dw FlyDescription
 	dw DazzlingleamDescription
 	dw VoltSwitchDescription
-	dw VineWhipDescription
+	dw GigatonHammerDescription
 	dw StompDescription
 	dw DoubleKickDescription
 	dw FlareBlitzDescription
@@ -954,6 +954,21 @@ PeckDescription:
 	next "a beak, etc."
 	done
 
+GigatonHammerDescription:
+	text "Swings a huge steel"
+	next "hammer. No repeats."
+	done
+
+MeteorAssaultDescription:
+	text "A meteoric leek"
+	next "charge. No repeats."
+	done
+
+RockWreckerDescription:
+	text "Hurls a huge rock."
+	next "No repeats."
+	done
+
 VineWhipDescription:
 	text "Whips the foe with"
 	next "slender vines."
@@ -1376,6 +1391,16 @@ FellStingerDescription:
 InfernalParadeDescription:
 	text "May burn. Statused"
 	next "foes damaged more."
+	done
+
+BitterMaliceDescription:
+	text "May freeze. Hurts"
+	next "statused foes more"
+	done
+
+InfestationDescription:
+	text "Swarms the foe for"
+	next "2-5 turns."
 	done
 
 QuiverDanceDescription:

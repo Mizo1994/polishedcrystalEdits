@@ -429,6 +429,30 @@ PokemonPicPointers::
 	pics Camerupt
 	pics Cottonee
 	pics Whimsicott
+	pics Fennekin
+	pics Braixen
+	pics Delphox
+	pics Fletchling
+	pics Fletchinder
+	pics Talonflame
+	pics Scatterbug
+	pics Spewpa
+	pics Vivillon
+	pics Flabebe
+	pics Floette
+	pics Florges
+	pics Skiddo
+	pics Gogoat
+	pics Pancham
+	pics Pangoro
+	pics Espurr
+	pics Meowstic
+	pics Skrelp
+	pics Dragalge
+	pics Tyrunt
+	pics Tyrantrum
+	pics Amaura
+	pics Aurorus
 	assert_table_length NUM_SPECIES
 
 	pics UnownB
@@ -547,6 +571,7 @@ PokemonPicPointers::
 	pics SamurottHisuian
 	pics DecidueyeHisuian
 	pics BraviaryHisuian
+	pics AvaluggHisuian
 
 	pics WooperPaldean
 	pics TaurosPaldean
@@ -554,5 +579,6 @@ PokemonPicPointers::
 	pics TaurosPaldeanWater
 
 	pics UrsalunaBloodmoon
+	pics MeowsticFemale
 
 	assert_table_length NUM_UNIQUE_POKEMON
