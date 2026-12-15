@@ -205,10 +205,13 @@ DEF BETA EQU __trainer_class__
 	const ERIN1
 	const ERIN2
 	const ERIN3
+	const ERIN4
+	const ERIN5
 	const TIFFANY1
 	const TIFFANY2
 	const TIFFANY3
 	const TIFFANY4
+	const TIFFANY5
 	const KIM
 	const CINDY
 	const HOPE
@@ -250,9 +253,12 @@ DEF BETA EQU __trainer_class__
 	const TULLY2
 	const TULLY3
 	const TULLY4
+	const TULLY5
 	const WILTON1
 	const WILTON2
 	const WILTON3
+	const WILTON4
+	const WILTON5
 	const JUSTIN
 	const ARNOLD
 	const KYLE
@@ -282,9 +288,13 @@ DEF BETA EQU __trainer_class__
 	const VANCE1
 	const VANCE2
 	const VANCE3
+	const VANCE4
+	const VANCE5
 	const JOSE1
 	const JOSE2
 	const JOSE3
+	const JOSE4
+	const JOSE5
 	const ROD
 	const ABE
 	const THEO
@@ -321,6 +331,8 @@ DEF BETA EQU __trainer_class__
 	const PARRY1
 	const PARRY2
 	const PARRY3
+	const PARRY4
+	const PARRY5
 	const RUSSELL
 	const PHILLIP
 	const LEONARD
@@ -402,6 +414,7 @@ DEF BETA EQU __trainer_class__
 	const BRENT2
 	const BRENT3
 	const BRENT4
+	const BRENT5
 	const POKEMANIAC_LARRY
 	const ANDREW
 	const CALVIN
@@ -700,6 +713,7 @@ DEF BETA EQU __trainer_class__
 	const HUEY2
 	const HUEY3
 	const HUEY4
+	const HUEY5
 	const EUGENE
 	const TERRELL
 	const KENT ; custom pal
@@ -975,6 +989,8 @@ DEF BETA EQU __trainer_class__
 	const GAVEN1
 	const GAVEN2
 	const GAVEN3
+	const GAVEN4
+	const GAVEN5
 	const NICK
 	const AARON
 	const CODY
@@ -1000,9 +1016,13 @@ DEF BETA EQU __trainer_class__
 	const BETH1
 	const BETH2
 	const BETH3
+	const BETH4
+	const BETH5
 	const REENA1
 	const REENA2
 	const REENA3
+	const REENA4
+	const REENA5
 	const GWEN
 	const LOIS
 	const FRAN
