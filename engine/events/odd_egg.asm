@@ -17,15 +17,22 @@ GiveOddEgg:
 	call Random
 	and GENDER_MASK
 	ld [wCurForm], a
+
+	; Odd Egg always hatches at the Fastest rate, whatever the species
+	ld a, (HATCH_FASTEST + 1) * 5
+	ldh [hScriptVar], a
 	jr GiveSpecialEgg
 
 GiveMystriEgg::
 	; Gender is specified in the egg struct
 	xor a
 	ld [wCurForm], a
+	ld a, 20 ; egg cycles
+	ldh [hScriptVar], a
 	ld hl, MystriEgg
 ; fallthrough
 GiveSpecialEgg:
+; hScriptVar = egg cycles until hatching
 	ld de, wTempMonSpecies
 	ld a, [hli]
 	ld [de], a
@@ -61,7 +68,7 @@ endr
 	ld [hl], a
 
 	ld hl, wTempMonEggCycles
-	ld a, 20
+	ldh a, [hScriptVar]
 	ld [hli], a
 	xor a
 rept MON_CAUGHTDATA - MON_PKRUS
