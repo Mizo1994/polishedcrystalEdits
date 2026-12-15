@@ -6230,6 +6230,7 @@ endc
 	rst CopyBytes
 
 .Moves:
+	farcall GiveWildEggMoves
 	farcall CheckUniqueWildMove
 
 	; Fill wild PP
