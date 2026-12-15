@@ -436,6 +436,30 @@ EvosAttacksPointers::
 	evos_attacks_ptr CameruptEvosAttacks
 	evos_attacks_ptr CottoneeEvosAttacks
 	evos_attacks_ptr WhimsicottEvosAttacks
+	evos_attacks_ptr FennekinEvosAttacks
+	evos_attacks_ptr BraixenEvosAttacks
+	evos_attacks_ptr DelphoxEvosAttacks
+	evos_attacks_ptr FletchlingEvosAttacks
+	evos_attacks_ptr FletchinderEvosAttacks
+	evos_attacks_ptr TalonflameEvosAttacks
+	evos_attacks_ptr ScatterbugEvosAttacks
+	evos_attacks_ptr SpewpaEvosAttacks
+	evos_attacks_ptr VivillonEvosAttacks
+	evos_attacks_ptr FlabebeEvosAttacks
+	evos_attacks_ptr FloetteEvosAttacks
+	evos_attacks_ptr FlorgesEvosAttacks
+	evos_attacks_ptr SkiddoEvosAttacks
+	evos_attacks_ptr GogoatEvosAttacks
+	evos_attacks_ptr PanchamEvosAttacks
+	evos_attacks_ptr PangoroEvosAttacks
+	evos_attacks_ptr EspurrEvosAttacks
+	evos_attacks_ptr MeowsticEvosAttacks
+	evos_attacks_ptr SkrelpEvosAttacks
+	evos_attacks_ptr DragalgeEvosAttacks
+	evos_attacks_ptr TyruntEvosAttacks
+	evos_attacks_ptr TyrantrumEvosAttacks
+	evos_attacks_ptr AmauraEvosAttacks
+	evos_attacks_ptr AurorusEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks
@@ -489,6 +513,7 @@ EvosAttacksPointers::
 	evos_attacks_ptr SamurottHisuianEvosAttacks
 	evos_attacks_ptr DecidueyeHisuianEvosAttacks
 	evos_attacks_ptr BraviaryHisuianEvosAttacks
+	evos_attacks_ptr AvaluggHisuianEvosAttacks
 
 	evos_attacks_ptr WooperPaldeanEvosAttacks
 	evos_attacks_ptr TaurosPaldeanEvosAttacks
@@ -496,5 +521,6 @@ EvosAttacksPointers::
 	evos_attacks_ptr TaurosPaldeanWaterEvosAttacks
 
 	evos_attacks_ptr UrsalunaBloodmoonEvosAttacks
+	evos_attacks_ptr MeowsticFemaleEvosAttacks
 
 	assert_table_length NUM_EXT_POKEMON

@@ -429,6 +429,30 @@ MiniIconPointers:
 	mini_icon Camerupt
 	mini_icon Cottonee
 	mini_icon Whimsicott
+	mini_icon Fennekin
+	mini_icon Braixen
+	mini_icon Delphox
+	mini_icon Fletchling
+	mini_icon Fletchinder
+	mini_icon Talonflame
+	mini_icon Scatterbug
+	mini_icon Spewpa
+	mini_icon Vivillon
+	mini_icon Flabebe
+	mini_icon Floette
+	mini_icon Florges
+	mini_icon Skiddo
+	mini_icon Gogoat
+	mini_icon Pancham
+	mini_icon Pangoro
+	mini_icon Espurr
+	mini_icon Meowstic
+	mini_icon Skrelp
+	mini_icon Dragalge
+	mini_icon Tyrunt
+	mini_icon Tyrantrum
+	mini_icon Amaura
+	mini_icon Aurorus
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB
@@ -532,6 +556,7 @@ endr
 	mini_icon SamurottHisuian
 	mini_icon DecidueyeHisuian
 	mini_icon BraviaryHisuian
+	mini_icon AvaluggHisuian
 
 	mini_icon WooperPaldean
 	mini_icon TaurosPaldean
@@ -539,5 +564,6 @@ endr
 	mini_icon TaurosPaldeanWater
 
 	mini_icon UrsalunaBloodmoon
+	mini_icon MeowsticFemale
 
 	assert_table_length NUM_UNIQUE_POKEMON

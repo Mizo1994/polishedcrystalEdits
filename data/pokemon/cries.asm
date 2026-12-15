@@ -415,11 +415,11 @@ PokemonCries::
 	mon_cry CRY_SLUGMA,       $2c2,   $0f3 ; Vibrava
 	mon_cry CRY_KRABBY,       $cda,   $132 ; Flygon
 	mon_cry CRY_KRABBY,      -$2c4,   $0a0 ; Mawile
-	mon_cry CRY_PICHU,        $07e,   $0c0 ; Emolga
+	mon_cry CRY_SENTRET,     -$020,   $0e0 ; Emolga
 	mon_cry CRY_CYNDAQUIL,     $1e0,   $0e0 ; Charcadet
 	mon_cry CRY_MAGMORTAR,     $020,   $110 ; Armarouge
 	mon_cry CRY_WEAVILE,      -$0c0,   $130 ; Ceruledge
-	mon_cry CRY_PICHU,         $0a0,   $0a0 ; Dedenne
+	mon_cry CRY_MARILL,       $040,   $0c0 ; Dedenne
 	mon_cry CRY_PIDGEY,        $0e0,   $0a0 ; Torchic
 	mon_cry CRY_PIDGEOTTO,     $040,   $0f0 ; Combusken
 	mon_cry CRY_PIDGEOTTO,    -$060,   $170 ; Blaziken
@@ -432,4 +432,28 @@ PokemonCries::
 	mon_cry CRY_CAMERUPT,     $000,   $180 ; Camerupt
 	mon_cry CRY_COTTONEE,     $0a2,   $0e4 ; Cottonee
 	mon_cry CRY_WHIMSICOTT,   $020,   $0c4 ; Whimsicott
+	mon_cry CRY_VULPIX,          $040,   $0c0 ; Fennekin
+	mon_cry CRY_VULPIX,          $010,   $100 ; Braixen
+	mon_cry CRY_VULPIX,          $000,   $140 ; Delphox
+	mon_cry CRY_PIDGEY,          $0a0,   $0a0 ; Fletchling
+	mon_cry CRY_PIDGEOTTO,       $080,   $0e0 ; Fletchinder
+	mon_cry CRY_PIDGEOTTO,       $040,   $120 ; Talonflame
+	mon_cry CRY_CATERPIE,        $0c0,   $0a0 ; Scatterbug
+	mon_cry CRY_METAPOD,         $0a0,   $0a0 ; Spewpa
+	mon_cry CRY_CATERPIE,        $044,   $100 ; Vivillon
+	mon_cry CRY_BELLOSSOM,       $0e0,   $0a0 ; Flabebe
+	mon_cry CRY_BELLOSSOM,       $0a0,   $0c0 ; Floette
+	mon_cry CRY_BELLOSSOM,       $040,   $120 ; Florges
+	mon_cry CRY_TYROGUE,        -$100,   $0f0 ; Skiddo
+	mon_cry CRY_TYROGUE,        -$180,   $160 ; Gogoat
+	mon_cry CRY_TEDDIURSA,       $040,   $0c0 ; Pancham
+	mon_cry CRY_TEDDIURSA,       $620,   $100 ; Pangoro
+	mon_cry CRY_CLEFAIRY,        $0a0,   $0a0 ; Espurr
+	mon_cry CRY_CLEFAIRY,        $060,   $100 ; Meowstic
+	mon_cry CRY_SHELLDER,        $0a0,   $0c0 ; Skrelp
+	mon_cry CRY_SHELLDER,        $020,   $140 ; Dragalge
+	mon_cry CRY_RHYDON,          $0a0,   $0c0 ; Tyrunt
+	mon_cry CRY_RHYDON,          $010,   $160 ; Tyrantrum
+	mon_cry CRY_LAPRAS,          $0a0,   $0c0 ; Amaura
+	mon_cry CRY_LAPRAS,          $020,   $140 ; Aurorus
 	assert_table_length NUM_SPECIES

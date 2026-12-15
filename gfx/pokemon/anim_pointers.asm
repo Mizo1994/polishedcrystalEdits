@@ -425,6 +425,30 @@ AnimationPointers:
 	dw CameruptAnimation
 	dw CottoneeAnimation
 	dw WhimsicottAnimation
+	dw FennekinAnimation
+	dw BraixenAnimation
+	dw DelphoxAnimation
+	dw FletchlingAnimation
+	dw FletchinderAnimation
+	dw TalonflameAnimation
+	dw ScatterbugAnimation
+	dw SpewpaAnimation
+	dw VivillonAnimation
+	dw FlabebeAnimation
+	dw FloetteAnimation
+	dw FlorgesAnimation
+	dw SkiddoAnimation
+	dw GogoatAnimation
+	dw PanchamAnimation
+	dw PangoroAnimation
+	dw EspurrAnimation
+	dw MeowsticAnimation
+	dw SkrelpAnimation
+	dw DragalgeAnimation
+	dw TyruntAnimation
+	dw TyrantrumAnimation
+	dw AmauraAnimation
+	dw AurorusAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation
@@ -543,6 +567,7 @@ AnimationPointers:
 	dw SamurottHisuianAnimation
 	dw DecidueyeHisuianAnimation
 	dw BraviaryHisuianAnimation
+	dw AvaluggHisuianAnimation
 
 	dw WooperPaldeanAnimation
 	dw TaurosPaldeanAnimation
@@ -550,5 +575,6 @@ AnimationPointers:
 	dw TaurosPaldeanWaterAnimation
 
 	dw UrsalunaBloodmoonAnimation
+	dw MeowsticFemaleAnimation
 
 	assert_table_length NUM_UNIQUE_POKEMON

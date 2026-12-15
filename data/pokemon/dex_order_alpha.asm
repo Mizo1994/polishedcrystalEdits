@@ -10,6 +10,7 @@ AlphabeticalPokedexOrder:
 	dp AIPOM
 	dp ALAKAZAM
 	dp ALTARIA
+	dp AMAURA
 	dp AMBIPOM
 	dp AMPHAROS
 	dp ANNIHILAPE
@@ -22,6 +23,7 @@ AlphabeticalPokedexOrder:
 	dp ARMAROUGE
 	dp ARON
 	dp ARTICUNO
+	dp AURORUS
 	dp AVALUGG
 	dp AXEW
 	dp AZUMARILL
@@ -39,6 +41,7 @@ AlphabeticalPokedexOrder:
 	dp BLAZIKEN
 	dp BLISSEY
 	dp BONSLY
+	dp BRAIXEN
 	dp BRAVIARY
 	dp BRELOOM
 	dp BRIONNE
@@ -78,6 +81,7 @@ AlphabeticalPokedexOrder:
 	dp DEDENNE
 	dp DEINO
 	dp DELIBIRD
+	dp DELPHOX
 	dp DEWGONG
 	dp DEWOTT
 	dp DIGLETT
@@ -85,6 +89,7 @@ AlphabeticalPokedexOrder:
 	dp DODRIO
 	dp DODUO
 	dp DONPHAN
+	dp DRAGALGE
 	dp DRAGAPULT
 	dp DRAGONAIR
 	dp DRAGONITE
@@ -108,6 +113,7 @@ AlphabeticalPokedexOrder:
 	dp ENTEI
 	dp ESPATHRA
 	dp ESPEON
+	dp ESPURR
 	dp EXEGGCUTE
 	dp EXEGGUTOR
 	dp FALINKS
@@ -115,11 +121,17 @@ AlphabeticalPokedexOrder:
 	dp FARFETCH_D
 	dp FEAROW
 	dp FEEBAS
+	dp FENNEKIN
 	dp FERALIGATR
 	dp FLAAFFY
+	dp FLABEBE
 	dp FLAPPLE
 	dp FLAREON
+	dp FLETCHINDER
+	dp FLETCHLING
 	dp FLITTLE
+	dp FLOETTE
+	dp FLORGES
 	dp FLYGON
 	dp FORRETRESS
 	dp FRAXURE
@@ -143,6 +155,7 @@ AlphabeticalPokedexOrder:
 	dp GLIMMORA
 	dp GLISCOR
 	dp GLOOM
+	dp GOGOAT
 	dp GOLBAT
 	dp GOLDEEN
 	dp GOLDUCK
@@ -231,6 +244,7 @@ AlphabeticalPokedexOrder:
 	dp MAROWAK
 	dp MAWILE
 	dp MEGANIUM
+	dp MEOWSTIC
 	dp MEOWTH
 	dp METAGROSS
 	dp METANG
@@ -271,6 +285,8 @@ AlphabeticalPokedexOrder:
 	dp ONIX
 	dp OSHAWOTT
 	dp OVERQWIL
+	dp PANCHAM
+	dp PANGORO
 	dp PARAS
 	dp PARASECT
 	dp PERRSERKER
@@ -320,6 +336,7 @@ AlphabeticalPokedexOrder:
 	dp SAMUROTT
 	dp SANDSHREW
 	dp SANDSLASH
+	dp SCATTERBUG
 	dp SCIZOR
 	dp SCOLIPEDE
 	dp SCRAFTY
@@ -335,7 +352,9 @@ AlphabeticalPokedexOrder:
 	dp SHUCKLE
 	dp SIRFETCH_D
 	dp SKARMORY
+	dp SKIDDO
 	dp SKIPLOOM
+	dp SKRELP
 	dp SLIGGOO
 	dp SLOWBRO
 	dp SLOWKING
@@ -351,6 +370,7 @@ AlphabeticalPokedexOrder:
 	dp SNOVER
 	dp SNUBBULL
 	dp SPEAROW
+	dp SPEWPA
 	dp SPINARAK
 	dp SPIRITOMB
 	dp SQUIRTLE
@@ -368,6 +388,7 @@ AlphabeticalPokedexOrder:
 	dp SWABLU
 	dp SWINUB
 	dp SYLVEON
+	dp TALONFLAME
 	dp TANGELA
 	dp TANGROWTH
 	dp TAUROS
@@ -387,7 +408,9 @@ AlphabeticalPokedexOrder:
 	dp TREVENANT
 	dp TYPHLOSION
 	dp TYRANITAR
+	dp TYRANTRUM
 	dp TYROGUE
+	dp TYRUNT
 	dp UMBREON
 	dp UNOWN
 	dp URSALUNA
@@ -401,6 +424,7 @@ AlphabeticalPokedexOrder:
 	dp VICTREEBEL
 	dp VIKAVOLT
 	dp VILEPLUME
+	dp VIVILLON
 	dp VOLCARONA
 	dp VOLTORB
 	dp VULPIX

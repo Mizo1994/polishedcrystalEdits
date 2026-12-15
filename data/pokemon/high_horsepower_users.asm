@@ -46,7 +46,7 @@ HighHorsepowerUsers:
 	dp TYRANITAR
 	dp NUMEL
 	dp CAMERUPT
-	dp AVALUGG
+	dp AVALUGG, HISUIAN_FORM
 	dp APPLETUN
 	dp FALINKS
 	dp ARCTIBAX

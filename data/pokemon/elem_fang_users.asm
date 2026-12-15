@@ -62,4 +62,6 @@ ElemFangUsers:
 	dp INCINEROAR
 	dp SALANDIT
 	dp SALAZZLE
+	dp TYRUNT
+	dp TYRANTRUM
 	dw 0

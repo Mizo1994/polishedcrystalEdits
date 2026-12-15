@@ -44,4 +44,9 @@ WorkUpUsers:
 	dp DUDUNSPARCE
 	dp BUNEARY
 	dp LOPUNNY
+	dp FENNEKIN
+	dp BRAIXEN
+	dp DELPHOX
+	dp PANCHAM
+	dp PANGORO
 	dw 0

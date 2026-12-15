@@ -53,4 +53,7 @@ HypnosisUsers:
 	dp KIRLIA
 	dp GARDEVOIR
 	dp GALLADE
+	dp FENNEKIN
+	dp BRAIXEN
+	dp DELPHOX
 	dw 0

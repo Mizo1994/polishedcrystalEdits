@@ -3645,8 +3645,8 @@ BergmitePokedexEntry::
 	next "for defense from"
 	next "shieldon.@"
 
-SECTION "AvaluggPokedexEntry", ROMX
-AvaluggPokedexEntry::
+SECTION "AvaluggHisuianPokedexEntry", ROMX
+AvaluggHisuianPokedexEntry::
 	db "Iceberg@"
 	text "It barrels along"
 	next "steep mountains,"
@@ -3654,6 +3654,16 @@ AvaluggPokedexEntry::
 	page "the snow. Their"
 	next "paths will become"
 	next "flatlands.@"
+
+SECTION "AvaluggPokedexEntry", ROMX
+AvaluggPokedexEntry::
+	db "Iceberg@"
+	text "It carries small"
+	next "Bergmite on its"
+	next "back. Its icy hide"
+	page "is as hard as"
+	next "steel and turns"
+	next "aside any attack.@"
 
 SECTION "BasculinPokedexEntry", ROMX
 BasculinPokedexEntry::
@@ -4406,6 +4416,16 @@ UrsalunaBloodmoonPokedexEntry::
 	next "that is as hard as"
 	next "iron.@"
 
+SECTION "MeowsticFemalePokedexEntry", ROMX
+MeowsticFemalePokedexEntry::
+	db "Constraint@"
+	text "Females are more"
+	next "selfish and wild"
+	next "than males. Their"
+	page "psychic blasts can"
+	next "smash a truck"
+	next "into pieces.@"
+
 SECTION "DeinoPokedexEntry", ROMX
 DeinoPokedexEntry::
 	db "Irate@"
@@ -4745,3 +4765,243 @@ WhimsicottPokedexEntry::
 	page "leaving behind"
 	next "puffs of white"
 	next "cotton as a sign.@"
+
+SECTION "FennekinPokedexEntry", ROMX
+FennekinPokedexEntry::
+	db "Fox@"
+	text "Eating a twig"
+	next "fills it with"
+	next "energy. Its ears"
+	page "vent heat at over"
+	next "390 degrees to"
+	next "scare off foes.@"
+
+SECTION "BraixenPokedexEntry", ROMX
+BraixenPokedexEntry::
+	db "Fox@"
+	text "It keeps a twig"
+	next "tucked in its"
+	next "tail. Friction"
+	page "lights the twig,"
+	next "which it waves"
+	next "like a wand.@"
+
+SECTION "DelphoxPokedexEntry", ROMX
+DelphoxPokedexEntry::
+	db "Fox@"
+	text "Gazing into the"
+	next "flame at the tip"
+	next "of its branch, it"
+	page "is said to see"
+	next "what the future"
+	next "holds.@"
+
+SECTION "FletchlingPokedexEntry", ROMX
+FletchlingPokedexEntry::
+	db "Tiny Robin@"
+	text "Its trilling song"
+	next "is lovely to hear"
+	next "but turns sharp"
+	page "and loud when it"
+	next "warns others off"
+	next "its territory.@"
+
+SECTION "FletchinderPokedexEntry", ROMX
+FletchinderPokedexEntry::
+	db "Ember@"
+	text "The pouch of fire"
+	next "in its belly"
+	next "grows hotter the"
+	page "faster it flies."
+	next "It can take a"
+	next "while to warm up.@"
+
+SECTION "TalonflamePokedexEntry", ROMX
+TalonflamePokedexEntry::
+	db "Scorching@"
+	text "It dives on prey"
+	next "at blinding speed"
+	next "and strikes with"
+	page "its talons. Its"
+	next "fiery wings shed"
+	next "sparks as it goes.@"
+
+SECTION "ScatterbugPokedexEntry", ROMX
+ScatterbugPokedexEntry::
+	db "Scatterdust@"
+	text "The black powder"
+	next "on its body keeps"
+	next "it safe from heat"
+	page "and cold, so it"
+	next "can live in any"
+	next "climate at all.@"
+
+SECTION "SpewpaPokedexEntry", ROMX
+SpewpaPokedexEntry::
+	db "Scatterdust@"
+	text "It stays still to"
+	next "avoid attention,"
+	next "but if bothered"
+	page "it bristles and"
+	next "spews out poison"
+	next "powder to fight.@"
+
+SECTION "VivillonPokedexEntry", ROMX
+VivillonPokedexEntry::
+	db "Scale@"
+	text "The patterns on"
+	next "its wings change"
+	next "with the climate"
+	page "of the land where"
+	next "it grew up. They"
+	next "are like art.@"
+
+SECTION "FlabebePokedexEntry", ROMX
+FlabebePokedexEntry::
+	db "Single Bloom@"
+	text "It is born inside"
+	next "a flower and"
+	next "never lets go of"
+	page "it. The flower"
+	next "shares its power"
+	next "with Flabebe.@"
+
+SECTION "FloettePokedexEntry", ROMX
+FloettePokedexEntry::
+	db "Single Bloom@"
+	text "It tends to"
+	next "flowers that are"
+	next "wilting and brings"
+	page "them back to life."
+	next "It dances to call"
+	next "out their power.@"
+
+SECTION "FlorgesPokedexEntry", ROMX
+FlorgesPokedexEntry::
+	db "Garden@"
+	text "It keeps a grand"
+	next "flower garden as"
+	next "its home. It lets"
+	page "nobody enter who"
+	next "would harm the"
+	next "flowers there.@"
+
+SECTION "SkiddoPokedexEntry", ROMX
+SkiddoPokedexEntry::
+	db "Mount@"
+	text "It is so gentle"
+	next "that people have"
+	next "lived with it for"
+	page "ages. It can make"
+	next "energy from the"
+	next "sun on its leaves.@"
+
+SECTION "GogoatPokedexEntry", ROMX
+GogoatPokedexEntry::
+	db "Mount@"
+	text "It can tell what"
+	next "its rider feels by"
+	next "the grip on its"
+	page "horns. Mountain"
+	next "folk have ridden"
+	next "it for ages.@"
+
+SECTION "PanchamPokedexEntry", ROMX
+PanchamPokedexEntry::
+	db "Playful@"
+	text "It glares hard"
+	next "to look tough, but"
+	next "it can't help"
+	page "smiling when its"
+	next "head gets patted."
+	next "It loves leaves.@"
+
+SECTION "PangoroPokedexEntry", ROMX
+PangoroPokedexEntry::
+	db "Daunting@"
+	text "It charges ahead"
+	next "without a care"
+	next "for its own body."
+	page "The leaf in its"
+	next "mouth lets it see"
+	next "foes' movements.@"
+
+SECTION "EspurrPokedexEntry", ROMX
+EspurrPokedexEntry::
+	db "Restraint@"
+	text "Its psychic power"
+	next "is so strong that"
+	next "it keeps it shut"
+	page "in with its ears."
+	next "If they open, the"
+	next "power spills out.@"
+
+SECTION "MeowsticPokedexEntry", ROMX
+MeowsticPokedexEntry::
+	db "Constraint@"
+	text "When it lifts its"
+	next "ears, the eyeball"
+	next "patterns inside"
+	page "let out psychic"
+	next "power strong"
+	next "enough to crush.@"
+
+SECTION "SkrelpPokedexEntry", ROMX
+SkrelpPokedexEntry::
+	db "Mock Kelp@"
+	text "It looks just like"
+	next "rotting kelp. It"
+	next "hides among the"
+	page "seaweed and waits"
+	next "until it grows"
+	next "strong enough.@"
+
+SECTION "DragalgePokedexEntry", ROMX
+DragalgePokedexEntry::
+	db "Mock Kelp@"
+	text "Its poison can"
+	next "melt a ship's"
+	next "hull. It guards"
+	page "its waters and"
+	next "fires on anything"
+	next "that comes near.@"
+
+SECTION "TyruntPokedexEntry", ROMX
+TyruntPokedexEntry::
+	db "Royal Heir@"
+	text "Its jaws are so"
+	next "strong it can bite"
+	next "through a car. It"
+	page "throws a tantrum"
+	next "when it does not"
+	next "get its way.@"
+
+SECTION "TyrantrumPokedexEntry", ROMX
+TyrantrumPokedexEntry::
+	db "Despot@"
+	text "Long ago, nothing"
+	next "could stand up to"
+	next "it. It ruled like"
+	page "a king, and its"
+	next "jaws could crush"
+	next "steel with ease.@"
+
+SECTION "AmauraPokedexEntry", ROMX
+AmauraPokedexEntry::
+	db "Tundra@"
+	text "It lived in cold"
+	next "lands long ago."
+	next "Its sail glowed"
+	page "in seven colours"
+	next "on clear nights,"
+	next "like an aurora.@"
+
+SECTION "AurorusPokedexEntry", ROMX
+AurorusPokedexEntry::
+	db "Tundra@"
+	text "The diamond-like"
+	next "crystals on its"
+	next "body give off a"
+	page "freezing cold. It"
+	next "can wall itself"
+	next "in with ice.@"

@@ -1517,8 +1517,6 @@ wPartyMon{d:n}Nickname:: ds MON_NAME_LENGTH
 endr
 wPartyMonNicknamesEnd::
 
-	ds 1 ; unused
-
 wPokedexFlags::
 wPokedexCaught:: flag_array NUM_UNIQUE_POKEMON
 wEndPokedexCaught::
@@ -1574,8 +1572,6 @@ wFishingSwarmFlag:: db
 wRoamMon1:: roam_struct wRoamMon1
 wRoamMon2:: roam_struct wRoamMon2
 wRoamMon3:: roam_struct wRoamMon3
-
-	ds 4 ; previously used
 
 wBestMagikarpLengthMm::
 wBestMagikarpLengthMmHi:: db

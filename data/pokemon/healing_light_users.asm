@@ -63,4 +63,7 @@ MoonlightUsers:
 	dp POPPLIO
 	dp BRIONNE
 	dp PRIMARINA
+	dp FLABEBE
+	dp FLOETTE
+	dp FLORGES
 	dw 0

@@ -303,6 +303,8 @@ endr
 	and ~EXTSPECIES_MASK
 	or c
 	ld [wEvolutionNewForm], a
+
+	call SetFemaleMeowsticForm
 	ld a, [wCurPartyMon]
 	ld hl, wPartyMonNicknames
 	call GetNickname
@@ -700,3 +702,25 @@ GetNextMove:
 .next_move
 	inc hl
 	jr .find_move
+
+SetFemaleMeowsticForm:
+; a female Espurr evolves into the female form of Meowstic
+; input: a = new form byte (also in wEvolutionNewForm)
+	ld b, a
+	ld a, [wEvolutionNewSpecies]
+	cp LOW(MEOWSTIC)
+	ret nz
+	assert HIGH(MEOWSTIC) == 1
+	bit MON_EXTSPECIES_F, b
+	ret z
+	ld a, b
+	and FORM_MASK
+	cp PLAIN_FORM + 1
+	ret nc
+	bit MON_GENDER_F, b
+	ret z
+	ld a, b
+	and ~FORM_MASK
+	or MEOWSTIC_FEMALE_FORM
+	ld [wEvolutionNewForm], a
+	ret
