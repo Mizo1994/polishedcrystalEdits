@@ -56,4 +56,5 @@ HypnosisUsers:
 	dp FENNEKIN
 	dp BRAIXEN
 	dp DELPHOX
+	dp MEOWSTIC
 	dw 0

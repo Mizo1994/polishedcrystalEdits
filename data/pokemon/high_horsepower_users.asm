@@ -28,6 +28,8 @@ HighHorsepowerUsers:
 	dp CLODSIRE
 	dp GIRAFARIG
 	dp FARIGIRAF
+	dp SKIDDO
+	dp GOGOAT
 	dp GLIGAR
 	dp GLISCOR
 	dp HERACROSS

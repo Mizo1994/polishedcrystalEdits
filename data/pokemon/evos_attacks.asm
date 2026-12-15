@@ -9525,6 +9525,7 @@ endc
 	learnset 20, BULLDOZE
 	learnset 22, DOUBLE_EDGE
 	learnset 26, BULK_UP
+	learnset 28, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 30, SEED_BOMB
 	learnset 34, DRILL_PECK_LEAF_BLADE
 	learnset 38, FRESH_SNACK_RECOVER
@@ -9543,6 +9544,7 @@ endc
 	learnset 20, BULLDOZE
 	learnset 22, DOUBLE_EDGE
 	learnset 26, BULK_UP
+	learnset 28, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 30, SEED_BOMB
 	learnset 34, DRILL_PECK_LEAF_BLADE
 	learnset 40, FRESH_SNACK_RECOVER

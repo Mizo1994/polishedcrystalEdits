@@ -452,6 +452,12 @@ GetHealingLightVariant::
 	push bc
 	ld a, 1 ; Moonlight
 	jr c, .done
+	ld hl, SynthesisUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	push bc
+	ld a, 2 ; Synthesis
+	jr c, .done
 	call GetSpeciesAndFormIndex
 	call GetBaseDataPointer
 	ld bc, wBaseType - wCurBaseData
