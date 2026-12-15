@@ -60,3 +60,4 @@
 	tilecoll LEFT_WALL_GLOW, FLOOR, WALL, WALL ; 3b
 	tilecoll FLOOR, FLOOR, WALL, WALL ; 3c
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 3d
+	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 3e

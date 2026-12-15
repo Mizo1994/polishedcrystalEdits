@@ -22,6 +22,11 @@ INCLUDE "engine/events/mint_tea.asm"
 INCLUDE "engine/events/eusine.asm"
 
 
+SECTION "Extra Starter", ROMX
+
+INCLUDE "engine/events/extra_starter.asm"
+
+
 SECTION "bank2", ROMX
 
 INCLUDE "engine/overworld/player_object.asm"
