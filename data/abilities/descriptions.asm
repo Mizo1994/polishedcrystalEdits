@@ -178,6 +178,7 @@ AbilityDescriptions:
 	dw FightingSpiritDescription
 	dw NightstalkerDescription
 	dw DragonMawDescription
+	dw GaleWingsDescription
 	assert_table_length NUM_ABILITIES
 
 NoAbilityDescription:
@@ -1046,4 +1047,9 @@ NightstalkerDescription:
 DragonMawDescription:
 	text "Dragon moves do"
 	next "50% more damage."
+	done
+
+GaleWingsDescription:
+	text "Flying moves go"
+	next "first at full HP."
 	done
