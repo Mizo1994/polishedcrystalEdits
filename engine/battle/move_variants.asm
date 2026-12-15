@@ -42,6 +42,7 @@ INCLUDE "data/pokemon/armor_cannon_users.asm"
 INCLUDE "data/pokemon/bitter_blade_users.asm"
 INCLUDE "data/pokemon/wood_hammer_users.asm"
 INCLUDE "data/pokemon/megahorn_users.asm"
+INCLUDE "data/pokemon/healing_light_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -430,12 +431,25 @@ GetMoveVariantStats::
 GetHealingLightVariant::
 ; Which move HealingLight is shown and animated as for a Pokemon.
 ; input: c = species, b = form
-; output: a = 0 (Morning Sun: morning or day), 1 (Moonlight: evening or night)
-; or 2 (Synthesis: Grass-type species, at any time).
+; output: a = 0 (Morning Sun), 1 (Moonlight) or 2 (Synthesis): MorningSunUsers
+; and MoonlightUsers first, then Synthesis for any other Grass-type species,
+; else Morning Sun. It never depends on the time of day or the weather.
 ; Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
+	ld hl, MorningSunUsers
+	call GetSpeciesAndFormIndexFromHL ; clobbers bc
+	pop bc
+	push bc
+	ld a, 0 ; Morning Sun
+	jr c, .done
+	ld hl, MoonlightUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	push bc
+	ld a, 1 ; Moonlight
+	jr c, .done
 	call GetSpeciesAndFormIndex
 	ld hl, BaseData + wBaseType - wCurBaseData
 	ld a, BASE_DATA_SIZE
@@ -447,13 +461,8 @@ GetHealingLightVariant::
 	jr z, .synthesis
 	ld a, h
 	cp GRASS
-	jr z, .synthesis
-	ld a, [wTimeOfDay]
-	cp NITE
 	ld a, 0 ; Morning Sun
-	jr c, .done
-	inc a ; Moonlight
-	jr .done
+	jr nz, .done
 .synthesis
 	ld a, 2
 .done
