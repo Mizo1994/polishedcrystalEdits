@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for FLETCHLING, BIG_PECKS, BIG_PECKS, KEEN_EYE
+	abilities_for FLETCHLING, BIG_PECKS, BIG_PECKS, GALE_WINGS
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_FLYING, EGG_FLYING ; egg groups
 

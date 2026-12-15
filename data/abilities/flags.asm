@@ -194,4 +194,5 @@ AbilityFlags:
 	abilflag FIGHTING_SPIRIT
 	abilflag NIGHTSTALKER
 	abilflag DRAGON_MAW
+	abilflag GALE_WINGS
 	assert_table_length NUM_ABILITIES

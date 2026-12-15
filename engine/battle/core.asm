@@ -660,6 +660,8 @@ GetMovePriority:
 	call GetTrueUserIgnorableAbility
 	cp TRIAGE
 	jr z, .triage
+	cp GALE_WINGS
+	jr z, .gale_wings
 	cp PRANKSTER
 	jr nz, .no_priority
 	ld a, BATTLE_VARS_MOVE_CATEGORY
@@ -684,6 +686,19 @@ GetMovePriority:
 	jr nc, .no_priority
 	inc b
 	inc b
+	inc b
+	jr .no_priority
+
+.gale_wings
+; +1 priority for Flying-type moves, only while the user is at full HP
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp FLYING
+	jr nz, .no_priority
+	push bc
+	call CheckFullHP
+	pop bc
+	jr nz, .no_priority
 	inc b
 	jr .no_priority
 

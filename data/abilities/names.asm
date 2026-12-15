@@ -178,6 +178,7 @@ AbilityNames:
 	dw FightingSpirit
 	dw Nightstalker
 	dw DragonMaw
+	dw GaleWings
 	assert_table_length NUM_ABILITIES
 
 NoAbility:       rawchar "---@"
@@ -358,3 +359,4 @@ Generalist:       rawchar "Generalist@"
 FightingSpirit:   rawchar "Fighting Spirit@"
 Nightstalker:     rawchar "Nightstalker@"
 DragonMaw:        rawchar "Dragon Maw@"
+GaleWings:        rawchar "Gale Wings@"
