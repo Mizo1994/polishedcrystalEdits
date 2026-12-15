@@ -92,8 +92,7 @@ CheckUniqueWildMove:
 	ret
 
 GiveWildEggMoves:
-; Wild Pokémon have a 10% chance to know two of their egg moves,
-; and a 15% chance to know exactly one (75% chance of none).
+; Wild Pokémon have a 10% chance to know one of their egg moves.
 ; Evolved species use their base form's egg moves (see EggSpeciesMovesPointers).
 ; Egg moves fill empty move slots first; if all four are taken, the oldest
 ; move is shifted out, like moves inherited through breeding.
@@ -101,15 +100,11 @@ GiveWildEggMoves:
 	cp BATTLETYPE_TUTORIAL
 	ret z
 
-	ld a, 20
+	ld a, 10
 	call BattleRandomRange
-	cp 5
-	ret nc ; 75%: no egg moves
-	cp 2
-	ld d, 1 ; 15%: one egg move
-	jr nc, .got_count
-	inc d ; 10%: two egg moves
-.got_count
+	and a
+	ret nz ; 90%: no egg move
+	ld d, 1 ; 10%: one egg move
 
 	; hl = egg move list (after its species/form header)
 	push de
