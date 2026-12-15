@@ -352,12 +352,20 @@ MoveStatVariants:
 	db POWER_WHIP_WOOD_HAMMER
 	dw MegahornUsers
 	db BUG, 0
+	db FRESH_SNACK_RECOVER
+	dw MilkDrinkUsers
+	db NORMAL, 0
+	db FRESH_SNACK_RECOVER
+	dw FreshSnackUsers
+	db NORMAL, 0
 	db 0
 
 GetMoveVariantStats::
 ; input: a = move, c = species, b = form
 ; output: carry if this Pokemon uses a variant of the move, with d = type and
 ; e = accuracy (0 = the move's own accuracy). Preserves bc and hl.
+	cp HEALINGLIGHT
+	jr z, .healing_light
 	push hl
 	push bc
 	ld d, a
@@ -402,6 +410,56 @@ GetMoveVariantStats::
 	pop bc
 	pop hl
 	and a
+	ret
+
+.healing_light
+	; Morning Sun is Fire, Moonlight is Fairy, Synthesis is Grass
+	call GetHealingLightVariant
+	ld d, FIRE
+	and a
+	jr z, .got_healing_light_type
+	ld d, FAIRY
+	dec a
+	jr z, .got_healing_light_type
+	ld d, GRASS
+.got_healing_light_type
+	ld e, 0
+	scf
+	ret
+
+GetHealingLightVariant::
+; Which move HealingLight is shown and animated as for a Pokemon.
+; input: c = species, b = form
+; output: a = 0 (Morning Sun: morning or day), 1 (Moonlight: evening or night)
+; or 2 (Synthesis: Grass-type species, at any time).
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetSpeciesAndFormIndex
+	ld hl, BaseData + wBaseType - wCurBaseData
+	ld a, BASE_DATA_SIZE
+	rst AddNTimes
+	ld a, BANK(BaseData)
+	call GetFarWord ; l = type 1, h = type 2
+	ld a, l
+	cp GRASS
+	jr z, .synthesis
+	ld a, h
+	cp GRASS
+	jr z, .synthesis
+	ld a, [wTimeOfDay]
+	cp NITE
+	ld a, 0 ; Morning Sun
+	jr c, .done
+	inc a ; Moonlight
+	jr .done
+.synthesis
+	ld a, 2
+.done
+	pop bc
+	pop de
+	pop hl
 	ret
 
 CheckUserIsWorkUpUser::
@@ -795,6 +853,9 @@ AdjustMoveNameForSpecies::
 	ret
 
 .Adjust:
+	ld a, [wNamedObjectIndex]
+	cp HEALINGLIGHT
+	jr z, .HealingLight
 	push de
 	push bc
 	ld hl, MoveNameVariants
@@ -842,6 +903,17 @@ AdjustMoveNameForSpecies::
 	pop bc
 	pop de
 	ret
+
+.HealingLight:
+	call GetHealingLightVariant
+	ld hl, MoveNameVariants.MorningSun
+	and a
+	jr z, .copy
+	ld hl, MoveNameVariants.Moonlight
+	dec a
+	jr z, .copy
+	ld hl, MoveNameVariants.Synthesis
+	jr .copy
 
 MoveNameVariants:
 ; move, Pokemon that use the variant, displayed name. First match wins.
@@ -980,6 +1052,9 @@ MoveNameVariants:
 .ArmorCannon: db "Armor Cannon@"
 .BitterBlade: db "Bitter Blade@"
 .FireFang:    db "Fire Fang@"
+.MorningSun:  db "Morning Sun@"
+.Moonlight:   db "Moonlight@"
+.Synthesis:   db "Synthesis@"
 .IceFang:     db "Ice Fang@"
 .ThunderFang: db "Thunder Fang@"
 
