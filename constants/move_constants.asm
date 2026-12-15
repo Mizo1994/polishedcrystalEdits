@@ -27,7 +27,7 @@
 	const FLY           ; $13
 	const DAZZLINGLEAM  ; $14
 	const VOLT_SWITCH   ; $15
-	const VINE_WHIP     ; $16 (unused: Vine Whip now shares Rock Throw's slot)
+	const GIGATON_HAMMER ; $16
 	const STOMP         ; $17
 	const DOUBLE_KICK   ; $18
 	const FLARE_BLITZ_WAVE_CRASH ; $19

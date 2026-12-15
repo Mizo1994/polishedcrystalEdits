@@ -22,7 +22,7 @@ MoveDescriptions::
 	dw FlyDescription
 	dw DazzlingleamDescription
 	dw VoltSwitchDescription
-	dw VineWhipDescription
+	dw GigatonHammerDescription
 	dw StompDescription
 	dw DoubleKickDescription
 	dw FlareBlitzDescription
@@ -952,6 +952,11 @@ ScratchDescription:
 PeckDescription:
 	text "Jabs the foe with"
 	next "a beak, etc."
+	done
+
+GigatonHammerDescription:
+	text "Swings a huge steel"
+	next "hammer. No repeats."
 	done
 
 VineWhipDescription:

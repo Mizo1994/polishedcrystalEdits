@@ -42,7 +42,7 @@ else
 endc
 	move DAZZLINGLEAM,    EFFECT_NORMAL_HIT,         80, FAIRY,     100, 15,   0, SPECIAL
 	move VOLT_SWITCH,     EFFECT_SWITCH_HIT,         70, ELECTRIC,  100, 20,   0, SPECIAL
-	move VINE_WHIP,       EFFECT_NORMAL_HIT,         50, GRASS,     100, 20,   0, PHYSICAL ; unused: Rock Throw's slot
+	move GIGATON_HAMMER,  EFFECT_NORMAL_HIT,        160, STEEL,     100,  5,   0, PHYSICAL ; can't be used twice in a row
 	move STOMP,           EFFECT_STOMP,              65, NORMAL,    100, 20,  30, PHYSICAL
 	move DOUBLE_KICK,     EFFECT_DOUBLE_HIT,         30, FIGHTING,  100, 30,   0, PHYSICAL
 	move FLARE_BLITZ_WAVE_CRASH, EFFECT_FLARE_BLITZ,        120, FIRE,      100, 15,  30, PHYSICAL

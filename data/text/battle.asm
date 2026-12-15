@@ -575,6 +575,11 @@ BattleText_UserTauntEnded:
 	line "taunt wore off!"
 	prompt
 
+BattleText_CantUseMoveTwiceInARow:
+	text "It can't be used"
+	line "twice in a row!"
+	prompt
+
 BattleText_TheMoveIsTaunted:
 	text "Can't use status"
 	line "moves after the"

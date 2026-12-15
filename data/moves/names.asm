@@ -21,7 +21,7 @@ MoveNames::
 	li "Fly"
 	li "DazzlinGleam"
 	li "Volt Switch"
-	li "Vine Whip"
+	li "GigatonHammr"
 	li "Stomp"
 	li "Double Kick"
 	li "Flare Blitz"

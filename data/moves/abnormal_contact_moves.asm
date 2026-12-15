@@ -9,6 +9,7 @@ AbnormalContactMoves:
 	db BULLDOZE
 	db EARTHQUAKE
 	db EXPLOSION
+	db GIGATON_HAMMER
 	db GUNK_SHOT
 	db ICE_SHARD
 	db ICICLE_CRASH

@@ -24,7 +24,7 @@ BattleAnimations::
 	fardw BattleAnim_Fly
 	fardw BattleAnim_DazzlinGleam
 	fardw BattleAnim_VoltSwitch
-	fardw BattleAnim_VineWhip
+	fardw2 BattleAnim2_GigatonHammer
 	fardw BattleAnim_Stomp
 	fardw BattleAnim_DoubleKick
 	fardw BattleAnim_FlareBlitz

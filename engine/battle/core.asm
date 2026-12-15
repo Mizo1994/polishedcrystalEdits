@@ -5236,6 +5236,8 @@ MoveSelectionScreen:
 	jr z, .assault_vest
 	cp 7 - 4
 	jr z, .taunted
+	cp 8 - 4
+	jr z, .used_last_turn
 	sub 3 ; 5 or 6 gives the same message
 	jr c, .encore_or_gorilla_tactics
 	ld b, 0
@@ -5257,6 +5259,14 @@ MoveSelectionScreen:
 
 .move_disabled
 	ld hl, BattleText_TheMoveIsDisabled
+	jr .place_textbox_start_over
+
+.no_pp_left
+	ld hl, BattleText_TheresNoPPLeftForThisMove
+	jr .place_textbox_start_over
+
+.used_last_turn
+	ld hl, BattleText_CantUseMoveTwiceInARow
 	jr .place_textbox_start_over
 
 .taunted
@@ -5298,9 +5308,6 @@ MoveSelectionScreen:
 
 	ld hl, BattleText_ItemPreventsStatusMoves
 	jr .place_textbox_start_over
-
-.no_pp_left
-	ld hl, BattleText_TheresNoPPLeftForThisMove
 
 .place_textbox_start_over
 	push hl
@@ -5761,6 +5768,7 @@ CheckUsableMove:
 ; 5 - encored
 ; 6 - choiced ability
 ; 7 - status move while taunted
+; 8 - Gigaton Hammer, used last turn
 	push hl
 	push de
 	push bc
@@ -5773,6 +5781,7 @@ CheckUsableMove:
 	call nz, .CheckEncored
 	call nz, .CheckChoiceAbility
 	call nz, .CheckTaunt
+	call nz, .CheckGigatonHammer
 
 	; All failure conditions return z, but this function returns nz upon
 	; failure.
@@ -5870,6 +5879,21 @@ CheckUsableMove:
 	pop bc
 	cp STATUS
 	ld a, 7
+	ret
+
+.CheckGigatonHammer:
+; Gigaton Hammer can't be used twice in a row
+	ld hl, wBattleMonMoves
+	call GetUserMonAttr
+	ld b, 0
+	add hl, bc
+	ld a, [hl]
+	cp GIGATON_HAMMER
+	ret nz
+	ld a, BATTLE_VARS_LAST_MOVE
+	call GetBattleVar
+	cp GIGATON_HAMMER
+	ld a, 8
 	ret
 
 .CheckChoiceAbility:

@@ -5221,6 +5221,7 @@ endc
 	learnset 49, DOUBLE_EDGE
 	learnset 52, EARTHQUAKE ; Sandstorm → TM move
 	learnset 55, HEAD_SMASH
+	learnset 58, GIGATON_HAMMER
 
 	evos_attacks Snubbull
 	evo_data EVOLVE_LEVEL, 23, GRANBULL
@@ -7054,6 +7055,7 @@ endc
 	learnset 38, SIGNAL_BEAM
 	learnset 42, SCARY_FACE_STRING_SHOT
 	learnset 50, IRON_HEAD ; Meteor Mash → TM move
+	learnset 54, GIGATON_HAMMER
 	learnset 58, DEFENSE_CURL_WITHDRAW_HARDEN ; Iron Defense → similar move
 	learnset 62, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 66, AGILITY_ROCK_POLISH
@@ -9102,6 +9104,7 @@ endc
 	learnset 41, BULLET_PUNCH
 	learnset 45, IRON_HEAD
 	learnset 49, PLAY_ROUGH
+	learnset 53, GIGATON_HAMMER
 
 	evos_attacks Emolga
 	learnset 1, THUNDERSHOCK
@@ -9326,6 +9329,7 @@ endc
 	learnset 40, IRON_TAIL
 	learnset 48, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 55, DOUBLE_EDGE
+	learnset 58, GIGATON_HAMMER
 	learnset 62, AGILITY_ROCK_POLISH
 	learnset 69, GYRO_BALL
 	learnset 76, HEAD_SMASH
