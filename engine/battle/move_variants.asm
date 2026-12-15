@@ -431,10 +431,10 @@ MoveStatVariants:
 	db WATER, 0
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw MeteorAssaultUsers
-	db FIGHTING, 0
+	db FIGHTING, 95
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw RockWreckerUsers
-	db ROCK, 0
+	db ROCK, 90
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
