@@ -45,7 +45,14 @@ CherrygroveGuideGentTrigger:
 	applymovement PLAYER, GuideGentPlayerMovement
 	setlasttalked CHERRYGROVECITY_GRAMPS
 CherrygroveCityGuideGent:
-	showtextfaceplayer GuideGentIntroText
+	faceplayer
+	opentext
+	writetext GuideGentIntroText
+	yesorno
+	iffalsefwd .SkipTour
+	writetext GuideGentFollowMeText
+	waitbutton
+	closetext
 	playmusic MUSIC_SHOW_ME_AROUND
 	follow CHERRYGROVECITY_GRAMPS, PLAYER
 	applymovement CHERRYGROVECITY_GRAMPS, GuideGentMovement1
@@ -86,6 +93,25 @@ CherrygroveCityGuideGent:
 	clearevent EVENT_GUIDE_GENT_VISIBLE_IN_CHERRYGROVE
 	setscene SCENE_CHERRYGROVECITY_NOOP
 	waitsfx
+	end
+
+.SkipTour:
+	writetext GuideGentSkipTourText
+	promptbutton
+	givespecialitem MAP_CARD
+	setflag ENGINE_MAP_CARD
+	writetext GotMapCardText
+	promptbutton
+	writetext GuideGentPokegearText
+	waitbutton
+	closetext
+	special Special_FadeBlackQuickly
+	special Special_ReloadSpritesNoPalettes
+	disappear CHERRYGROVECITY_GRAMPS
+	pause 15
+	special Special_FadeInQuickly
+	clearevent EVENT_GUIDE_GENT_VISIBLE_IN_CHERRYGROVE
+	setscene SCENE_CHERRYGROVECITY_NOOP
 	end
 
 CherrygroveRivalTriggerSouth:
@@ -277,7 +303,23 @@ GuideGentIntroText:
 
 	para "I can teach you"
 	line "a few things."
-	cont "Follow me!"
+
+	para "Shall I show you"
+	line "around town?"
+	done
+
+GuideGentFollowMeText:
+	text "Splendid!"
+	line "Follow me!"
+	done
+
+GuideGentSkipTourText:
+	text "In a hurry, eh?"
+	line "That's all right."
+
+	para "Then let me give"
+	line "you a small gift"
+	cont "before you go."
 	done
 
 GuideGentPokeCenterText:
