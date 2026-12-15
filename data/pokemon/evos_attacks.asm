@@ -2202,6 +2202,7 @@ endc
 	learnset 49, AIR_SLASH
 	learnset 51, CEASELESS_EDGE_STONE_AXE
 	learnset 55, BRAVE_BIRD
+	learnset 88, GIGATON_HAMMER_METEOR_ASSAULT ; Meteor Assault
 
 	evos_attacks FarfetchDGalarian
 	evo_data EVOLVE_CRIT, TR_ANYTIME, SIRFETCH_D, PLAIN_FORM

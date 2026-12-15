@@ -4,5 +4,6 @@
 ; matches all of its forms).
 
 MeteorAssaultUsers:
+	dp FARFETCH_D, PLAIN_FORM
 	dp SIRFETCH_D
 	dw 0
