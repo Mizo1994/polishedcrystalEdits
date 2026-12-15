@@ -3,14 +3,10 @@ JosePhoneScript1:
 	checkflag ENGINE_JOSE_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Male
-	checkflag ENGINE_JOSE_SATURDAY_NIGHT
-	iftruefwd .NotSaturday
 	checkflag ENGINE_JOSE_HAS_STAR_PIECE
 	iftruefwd .HasItem
-	readvar VAR_WEEKDAY
-	ifnotequal SATURDAY, .NotSaturday
-	checktime (1 << EVE) | (1 << NITE)
-	iftruefwd JoseSaturdayNight
+	rematchcall RematchPlayerCall, REMATCH_JOSE
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, JoseWantsBattle
 
 .NotSaturday:
 	farsjump JoseHangUpScript
@@ -28,12 +24,12 @@ JosePhoneScript2:
 	farscall PhoneScript_GreetPhone_Male
 	checkflag ENGINE_JOSE_READY_FOR_REMATCH
 	iftruefwd .Generic
-	checkflag ENGINE_JOSE_SATURDAY_NIGHT
+	checkflag ENGINE_JOSE_REMATCHED_TODAY
 	iftruefwd .Generic
 	checkflag ENGINE_JOSE_HAS_STAR_PIECE
 	iftruefwd .Generic
-	farscall PhoneScript_Random3
-	ifequalfwd $0, JoseWantsBattle
+	rematchcall RematchIncomingCall, REMATCH_JOSE
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, JoseWantsBattle
 	farscall PhoneScript_Random3
 	ifequalfwd $0, JoseHasStarPiece
 
@@ -41,9 +37,6 @@ JosePhoneScript2:
 	farscall PhoneScript_Random3
 	ifequalfwd $0, JoseFoundRare
 	farsjump Phone_GenericCall_Male
-
-JoseSaturdayNight:
-	setflag ENGINE_JOSE_SATURDAY_NIGHT
 
 JoseWantsBattle:
 	getlandmarkname ROUTE_27, STRING_BUFFER_5

@@ -156,7 +156,7 @@ rept 4 - 1
 	ld [hli], a
 endr
 	ld [hl], a
-	ld hl, wDailyPhoneTimeOfDayFlags
+	ld hl, wDailyRematchDoneFlags
 rept 4 - 1
 	ld [hli], a
 endr

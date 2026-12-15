@@ -3,12 +3,8 @@ LizPhoneScript1:
 	checkflag ENGINE_LIZ_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Female
-	checkflag ENGINE_LIZ_THURSDAY_AFTERNOON
-	iftruefwd .NotThursday
-	readvar VAR_WEEKDAY
-	ifnotequal THURSDAY, .NotThursday
-	checktime 1 << DAY
-	iftruefwd LizThursdayAfternoon
+	rematchcall RematchPlayerCall, REMATCH_LIZ
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, LizWantsBattle
 
 .NotThursday:
 	special RandomPhoneMon
@@ -25,7 +21,7 @@ LizPhoneScript2:
 	farscall PhoneScript_GreetPhone_Female
 	checkflag ENGINE_LIZ_READY_FOR_REMATCH
 	iftruefwd .next
-	checkflag ENGINE_LIZ_THURSDAY_AFTERNOON
+	checkflag ENGINE_LIZ_REMATCHED_TODAY
 	iftruefwd .next
 
 .next:
@@ -33,14 +29,11 @@ LizPhoneScript2:
 	ifequalfwd $0, LizGossip
 	checkflag ENGINE_FLYPOINT_GOLDENROD
 	iffalsefwd .Generic
-	farscall PhoneScript_Random2
-	ifequalfwd $0, LizWantsBattle
+	rematchcall RematchIncomingCall, REMATCH_LIZ
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, LizWantsBattle
 
 .Generic:
 	farsjump Phone_GenericCall_Female
-
-LizThursdayAfternoon:
-	setflag ENGINE_LIZ_THURSDAY_AFTERNOON
 
 LizWantsBattle:
 	getlandmarkname ROUTE_32, STRING_BUFFER_5

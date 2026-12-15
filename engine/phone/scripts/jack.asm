@@ -3,12 +3,8 @@ JackPhoneScript1:
 	checkflag ENGINE_JACK_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Male
-	checkflag ENGINE_JACK_MONDAY_MORNING
-	iftruefwd .NotMonday
-	readvar VAR_WEEKDAY
-	ifnotequal MONDAY, .NotMonday
-	checktime 1 << MORN
-	iftruefwd JackMondayMorning
+	rematchcall RematchPlayerCall, REMATCH_JACK
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, JackWantsToBattle
 
 .NotMonday:
 	farsjump JackPhoneTipsScript
@@ -24,18 +20,15 @@ JackPhoneScript2:
 	ifequalfwd $0, JackBattleTrivia
 	checkflag ENGINE_JACK_READY_FOR_REMATCH
 	iftruefwd .WaitingForBattle
-	checkflag ENGINE_JACK_MONDAY_MORNING
+	checkflag ENGINE_JACK_REMATCHED_TODAY
 	iftruefwd .WaitingForBattle
-	farscall PhoneScript_Random2
-	ifequalfwd $0, JackWantsToBattle
+	rematchcall RematchIncomingCall, REMATCH_JACK
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, JackWantsToBattle
 
 .WaitingForBattle:
 	farscall PhoneScript_Random3
 	ifequalfwd $0, JackFindsRare
 	farsjump Phone_GenericCall_Male
-
-JackMondayMorning:
-	setflag ENGINE_JACK_MONDAY_MORNING
 
 JackWantsToBattle:
 	getlandmarkname NATIONAL_PARK, STRING_BUFFER_5

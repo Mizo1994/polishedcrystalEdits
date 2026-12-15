@@ -3,12 +3,8 @@ VancePhoneScript1:
 	checkflag ENGINE_VANCE_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Male
-	checkflag ENGINE_VANCE_WEDNESDAY_NIGHT
-	iftruefwd .NotWednesday
-	readvar VAR_WEEKDAY
-	ifnotequal WEDNESDAY, .NotWednesday
-	checktime (1 << EVE) | (1 << NITE)
-	iftruefwd VanceWednesdayNight
+	rematchcall RematchPlayerCall, REMATCH_VANCE
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, VanceWantsRematch
 
 .NotWednesday:
 	farsjump VanceLookingForwardScript
@@ -22,17 +18,13 @@ VancePhoneScript2:
 	farscall PhoneScript_GreetPhone_Male
 	checkflag ENGINE_VANCE_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
-	checkflag ENGINE_VANCE_WEDNESDAY_NIGHT
+	checkflag ENGINE_VANCE_REMATCHED_TODAY
 	iftruefwd .WantsBattle
-	farscall PhoneScript_Random3
-	ifequalfwd $0, VanceWantsRematch
-	ifequalfwd $1, VanceWantsRematch
+	rematchcall RematchIncomingCall, REMATCH_VANCE
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, VanceWantsRematch
 
 .WantsBattle:
 	farsjump Phone_GenericCall_Male
-
-VanceWednesdayNight:
-	setflag ENGINE_VANCE_WEDNESDAY_NIGHT
 
 VanceWantsRematch:
 	getlandmarkname ROUTE_44, STRING_BUFFER_5

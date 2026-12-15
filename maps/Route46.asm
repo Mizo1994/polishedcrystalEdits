@@ -109,37 +109,11 @@ PicnickerErin1Script:
 .WantsBattle:
 	scall Route46RematchF
 	winlosstext PicnickerErin1BeatenText, 0
-	readmem wErinFightCount
-	ifequalfwd 2, .Fight2
-	ifequalfwd 1, .Fight1
-	ifequalfwd 0, .LoadFight0
-.Fight2:
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftruefwd .LoadFight2
-.Fight1:
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftruefwd .LoadFight1
-.LoadFight0:
-	loadtrainer PICNICKER, ERIN1
-	startbattle
-	reloadmapafterbattle
-	loadmem wErinFightCount, 1
-	clearflag ENGINE_ERIN_READY_FOR_REMATCH
+	rematchbattle REMATCH_ERIN
+	ifequalfwd NUM_REMATCH_TIERS, .ErinRematchGift
 	end
 
-.LoadFight1:
-	loadtrainer PICNICKER, ERIN2
-	startbattle
-	reloadmapafterbattle
-	loadmem wErinFightCount, 2
-	clearflag ENGINE_ERIN_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
-	loadtrainer PICNICKER, ERIN3
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_ERIN_READY_FOR_REMATCH
+.ErinRematchGift:
 	checkevent EVENT_ERIN_CALCIUM
 	iftruefwd .HasCalcium
 	checkevent EVENT_GOT_CALCIUM_FROM_ERIN

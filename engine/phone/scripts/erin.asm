@@ -3,12 +3,8 @@ ErinPhoneScript1:
 	checkflag ENGINE_ERIN_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Female
-	checkflag ENGINE_ERIN_SATURDAY_NIGHT
-	iftruefwd .NotSaturday
-	readvar VAR_WEEKDAY
-	ifnotequal SATURDAY, .NotSaturday
-	checktime (1 << EVE) | (1 << NITE)
-	iftruefwd ErinSaturdayNight
+	rematchcall RematchPlayerCall, REMATCH_ERIN
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, ErinWantsBattle
 
 .NotSaturday:
 	farsjump ErinWorkingHardScript
@@ -22,17 +18,13 @@ ErinPhoneScript2:
 	farscall PhoneScript_GreetPhone_Female
 	checkflag ENGINE_ERIN_READY_FOR_REMATCH
 	iftruefwd .GenericCall
-	checkflag ENGINE_ERIN_SATURDAY_NIGHT
+	checkflag ENGINE_ERIN_REMATCHED_TODAY
 	iftruefwd .GenericCall
-	farscall PhoneScript_Random3
-	ifequalfwd $0, ErinWantsBattle
-	ifequalfwd $1, ErinWantsBattle
+	rematchcall RematchIncomingCall, REMATCH_ERIN
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, ErinWantsBattle
 
 .GenericCall:
 	farsjump Phone_GenericCall_Female
-
-ErinSaturdayNight:
-	setflag ENGINE_ERIN_SATURDAY_NIGHT
 
 ErinWantsBattle:
 	getlandmarkname ROUTE_46, STRING_BUFFER_5

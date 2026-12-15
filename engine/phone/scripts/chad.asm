@@ -3,12 +3,8 @@ ChadPhoneScript1:
 	checkflag ENGINE_CHAD_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Male
-	checkflag ENGINE_CHAD_FRIDAY_MORNING
-	iftruefwd .NotFriday
-	readvar VAR_WEEKDAY
-	ifnotequal FRIDAY, .NotFriday
-	checktime 1 << MORN
-	iftruefwd ChadFridayMorning
+	rematchcall RematchPlayerCall, REMATCH_CHAD
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, ChadWantsBattle
 
 .NotFriday:
 	farsjump ChadHangUpScript
@@ -24,18 +20,15 @@ ChadPhoneScript2:
 	ifequalfwd $0, ChadOakGossip
 	checkflag ENGINE_CHAD_READY_FOR_REMATCH
 	iftruefwd .Generic
-	checkflag ENGINE_CHAD_FRIDAY_MORNING
+	checkflag ENGINE_CHAD_REMATCHED_TODAY
 	iftruefwd .Generic
-	farscall PhoneScript_Random2
-	ifequalfwd $0, ChadWantsBattle
+	rematchcall RematchIncomingCall, REMATCH_CHAD
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, ChadWantsBattle
 
 .Generic:
 	farscall PhoneScript_Random3
 	ifequalfwd $0, ChadFoundRare
 	farsjump Phone_GenericCall_Male
-
-ChadFridayMorning:
-	setflag ENGINE_CHAD_FRIDAY_MORNING
 
 ChadWantsBattle:
 	getlandmarkname ROUTE_38, STRING_BUFFER_5

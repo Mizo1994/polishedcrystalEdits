@@ -287,3 +287,31 @@ IrwinSoMuchToChatAboutText:
 	para "chat about! This"
 	line "is going nowhere!"
 	done
+
+IrwinBattleRematchText:
+	text "Guess what! I've"
+	line "been practicing"
+
+	para "with my #mon"
+	line "all week long!"
+
+	para "I want to show"
+	line "you, my hero!"
+
+	para "Come battle me on"
+	line ""
+	text_ram wStringBuffer5
+	text "!"
+	done
+
+IrwinReminderText:
+	text "Are you on your"
+	line "way? I can't wait!"
+
+	para "I'm still on"
+	line ""
+	text_ram wStringBuffer5
+	text "."
+
+	para "Hurry, hurry!"
+	done

@@ -3,12 +3,8 @@ ArniePhoneScript1:
 	checkflag ENGINE_ARNIE_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Male
-	checkflag ENGINE_ARNIE_TUESDAY_MORNING
-	iftruefwd .NotTuesday
-	readvar VAR_WEEKDAY
-	ifnotequal TUESDAY, .NotTuesday
-	checktime 1 << MORN
-	iftruefwd ArnieTuesdayMorning
+	rematchcall RematchPlayerCall, REMATCH_ARNIE
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, ArnieWantsBattle
 
 .NotTuesday:
 	checkflag ENGINE_YANMA_SWARM
@@ -28,10 +24,10 @@ ArniePhoneScript2:
 	farscall PhoneScript_GreetPhone_Male
 	checkflag ENGINE_ARNIE_READY_FOR_REMATCH
 	iftruefwd .Swarm
-	checkflag ENGINE_ARNIE_TUESDAY_MORNING
+	checkflag ENGINE_ARNIE_REMATCHED_TODAY
 	iftruefwd .Swarm
-	farscall PhoneScript_Random2
-	ifequalfwd $0, ArnieWantsBattle
+	rematchcall RematchIncomingCall, REMATCH_ARNIE
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, ArnieWantsBattle
 
 .Swarm:
 	farscall PhoneScript_Random5
@@ -39,9 +35,6 @@ ArniePhoneScript2:
 	farscall PhoneScript_Random3
 	ifequalfwd $0, ArnieFoundRare
 	farsjump Phone_GenericCall_Male
-
-ArnieTuesdayMorning:
-	setflag ENGINE_ARNIE_TUESDAY_MORNING
 
 ArnieWantsBattle:
 	getlandmarkname ROUTE_35, STRING_BUFFER_5

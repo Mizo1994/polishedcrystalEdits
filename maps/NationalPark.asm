@@ -131,61 +131,7 @@ SchoolboyJack1Script:
 .Rematch:
 	scall .RematchStd
 	winlosstext SchoolboyJack1BeatenText, 0
-	readmem wJackFightCount
-	ifequalfwd 4, .Fight4
-	ifequalfwd 3, .Fight3
-	ifequalfwd 2, .Fight2
-	ifequalfwd 1, .Fight1
-	ifequalfwd 0, .LoadFight0
-.Fight4:
-	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftruefwd .LoadFight4
-.Fight3:
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iftruefwd .LoadFight3
-.Fight2:
-	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftruefwd .LoadFight2
-.Fight1:
-	checkflag ENGINE_FLYPOINT_OLIVINE
-	iftruefwd .LoadFight1
-.LoadFight0:
-	loadtrainer SCHOOLBOY, JACK1
-	startbattle
-	reloadmapafterbattle
-	loadmem wJackFightCount, 1
-	clearflag ENGINE_JACK_READY_FOR_REMATCH
-	end
-
-.LoadFight1:
-	loadtrainer SCHOOLBOY, JACK2
-	startbattle
-	reloadmapafterbattle
-	loadmem wJackFightCount, 2
-	clearflag ENGINE_JACK_READY_FOR_REMATCH
-	end
-
-.LoadFight2:
-	loadtrainer SCHOOLBOY, JACK3
-	startbattle
-	reloadmapafterbattle
-	loadmem wJackFightCount, 3
-	clearflag ENGINE_JACK_READY_FOR_REMATCH
-	end
-
-.LoadFight3:
-	loadtrainer SCHOOLBOY, JACK4
-	startbattle
-	reloadmapafterbattle
-	loadmem wJackFightCount, 4
-	clearflag ENGINE_JACK_READY_FOR_REMATCH
-	end
-
-.LoadFight4:
-	loadtrainer SCHOOLBOY, JACK5
-	startbattle
-	reloadmapafterbattle
-	clearflag ENGINE_JACK_READY_FOR_REMATCH
+	rematchbattle REMATCH_JACK
 	end
 
 .AskNumber1:
@@ -251,7 +197,15 @@ PokefanfBeverly1Script:
 
 .GiveNugget:
 	scall .Gift
+	checkflag ENGINE_BEVERLY_HAS_BIG_NUGGET
+	iftruefwd .GiveBigNugget
 	verbosegiveitem NUGGET, iffalsefwd .NoRoom
+	clearflag ENGINE_BEVERLY_HAS_NUGGET
+	sjumpfwd .NumberAccepted
+
+.GiveBigNugget:
+	verbosegiveitem BIG_NUGGET, iffalsefwd .NoRoom
+	clearflag ENGINE_BEVERLY_HAS_BIG_NUGGET
 	clearflag ENGINE_BEVERLY_HAS_NUGGET
 	sjumpfwd .NumberAccepted
 

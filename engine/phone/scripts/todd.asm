@@ -3,12 +3,8 @@ ToddPhoneScript1:
 	checkflag ENGINE_TODD_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Male
-	checkflag ENGINE_TODD_SATURDAY_MORNING
-	iftruefwd .NotSaturday
-	readvar VAR_WEEKDAY
-	ifnotequal SATURDAY, .NotSaturday
-	checktime 1 << MORN
-	iftruefwd ToddSaturdayMorning
+	rematchcall RematchPlayerCall, REMATCH_TODD
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, ToddWantsBattle
 
 .NotSaturday:
 	checkflag ENGINE_GOLDENROD_DEPT_STORE_SALE_IS_ON
@@ -27,12 +23,12 @@ ToddPhoneScript2:
 	farscall PhoneScript_GreetPhone_Male
 	checkflag ENGINE_TODD_READY_FOR_REMATCH
 	iftruefwd .TryForSale
-	checkflag ENGINE_TODD_SATURDAY_MORNING
+	checkflag ENGINE_TODD_REMATCHED_TODAY
 	iftruefwd .TryForSale
 	checkflag ENGINE_FLYPOINT_GOLDENROD
 	iffalsefwd .NoGoldenrod
-	farscall PhoneScript_Random2
-	ifequalfwd $0, ToddWantsBattle
+	rematchcall RematchIncomingCall, REMATCH_TODD
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, ToddWantsBattle
 
 .TryForSale:
 	farscall PhoneScript_Random2
@@ -42,9 +38,6 @@ ToddPhoneScript2:
 	farscall PhoneScript_Random3
 	ifequalfwd $0, ToddFoundRare
 	farsjump Phone_GenericCall_Male
-
-ToddSaturdayMorning:
-	setflag ENGINE_TODD_SATURDAY_MORNING
 
 ToddWantsBattle:
 	getlandmarkname ROUTE_34, STRING_BUFFER_5

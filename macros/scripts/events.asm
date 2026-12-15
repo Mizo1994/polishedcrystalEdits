@@ -1477,3 +1477,24 @@ MACRO usepaletteswap
 ENDM
 
 DEF NUM_EVENT_COMMANDS EQU const_value
+
+; Shared trainer rematch helpers (engine/phone/rematch.asm)
+
+MACRO rematchbattle
+; Fight rematch trainer \1 (a REMATCH_* constant) with the strongest team
+; their badge thresholds allow, then mark them as fought today.
+; Leaves the team fought (0 = first team, 1-4 = rematch teams) in hScriptVar.
+	setval \1
+	special LoadRematchTrainer
+	startbattle
+	reloadmapafterbattle
+	setval \1
+	special FinishRematch
+ENDM
+
+MACRO rematchcall
+; \1 = RematchPlayerCall or RematchIncomingCall, \2 = REMATCH_* constant.
+; Leaves a REMATCHCALL_* value in hScriptVar.
+	setval \2
+	special \1
+ENDM

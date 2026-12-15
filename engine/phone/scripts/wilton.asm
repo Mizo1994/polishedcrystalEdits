@@ -3,14 +3,10 @@ WiltonPhoneScript1:
 	checkflag ENGINE_WILTON_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Male
-	checkflag ENGINE_WILTON_THRUSDAY_MORNING
-	iftruefwd .NotThursday
 	checkflag ENGINE_WILTON_HAS_ITEM
 	iftruefwd .HasItem
-	readvar VAR_WEEKDAY
-	ifnotequal THURSDAY, .NotThursday
-	checktime 1 << MORN
-	iftruefwd WiltonThursdayMorning
+	rematchcall RematchPlayerCall, REMATCH_WILTON
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, WiltonWantsBattle
 
 .NotThursday:
 	farsjump WiltonHaventFoundAnythingScript
@@ -28,20 +24,17 @@ WiltonPhoneScript2:
 	farscall PhoneScript_GreetPhone_Male
 	checkflag ENGINE_WILTON_READY_FOR_REMATCH
 	iftruefwd .GenericCall
-	checkflag ENGINE_WILTON_THRUSDAY_MORNING
+	checkflag ENGINE_WILTON_REMATCHED_TODAY
 	iftruefwd .GenericCall
 	checkflag ENGINE_WILTON_HAS_ITEM
 	iftruefwd .GenericCall
-	farscall PhoneScript_Random2
-	ifequalfwd $0, WiltonWantsBattle
+	rematchcall RematchIncomingCall, REMATCH_WILTON
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, WiltonWantsBattle
 	farscall PhoneScript_Random2
 	ifequalfwd $0, WiltonHasItem
 
 .GenericCall:
 	farsjump Phone_GenericCall_Male
-
-WiltonThursdayMorning:
-	setflag ENGINE_WILTON_THRUSDAY_MORNING
 
 WiltonWantsBattle:
 	getlandmarkname ROUTE_44, STRING_BUFFER_5

@@ -83,7 +83,15 @@ TrainerPokefanmDerek1:
 
 .HasNugget:
 	scall .Gift
+	checkflag ENGINE_DEREK_HAS_BIG_NUGGET
+	iftruefwd .GiveBigNugget
 	verbosegiveitem NUGGET, iffalsefwd .NoRoom
+	clearflag ENGINE_DEREK_HAS_NUGGET
+	sjumpfwd .NumberAccepted
+
+.GiveBigNugget:
+	verbosegiveitem BIG_NUGGET, iffalsefwd .NoRoom
+	clearflag ENGINE_DEREK_HAS_BIG_NUGGET
 	clearflag ENGINE_DEREK_HAS_NUGGET
 	sjumpfwd .NumberAccepted
 

@@ -3,12 +3,8 @@ HueyPhoneScript1:
 	checkflag ENGINE_HUEY_READY_FOR_REMATCH
 	iftruefwd .WantsBattle
 	farscall PhoneScript_AnswerPhone_Male
-	checkflag ENGINE_HUEY_WEDNESDAY_NIGHT
-	iftruefwd .NotWednesday
-	readvar VAR_WEEKDAY
-	ifnotequal WEDNESDAY, .NotWednesday
-	checktime (1 << EVE) | (1 << NITE)
-	iftruefwd HueyWednesdayNight
+	rematchcall RematchPlayerCall, REMATCH_HUEY
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, HueyWantsBattle
 
 .NotWednesday:
 	special RandomPhoneMon
@@ -23,17 +19,13 @@ HueyPhoneScript2:
 	farscall PhoneScript_GreetPhone_Male
 	checkflag ENGINE_HUEY_READY_FOR_REMATCH
 	iftruefwd .Flavor
-	checkflag ENGINE_HUEY_WEDNESDAY_NIGHT
+	checkflag ENGINE_HUEY_REMATCHED_TODAY
 	iftruefwd .Flavor
-	farscall PhoneScript_Random3
-	ifequalfwd $0, HueyWantsBattle
-	ifequalfwd $1, HueyWantsBattle
+	rematchcall RematchIncomingCall, REMATCH_HUEY
+	ifequalfwd REMATCHCALL_WANTS_BATTLE, HueyWantsBattle
 
 .Flavor:
 	farsjump PhoneScript_MonFlavorText
-
-HueyWednesdayNight:
-	setflag ENGINE_HUEY_WEDNESDAY_NIGHT
 
 HueyWantsBattle:
 	getlandmarkname LIGHTHOUSE, STRING_BUFFER_5
