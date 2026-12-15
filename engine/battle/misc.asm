@@ -14,6 +14,16 @@ _CheckContactMove::
 	call GetBattleVar
 	cp STRUGGLE
 	ret nc
+	cp ROCK_THROW_VINE_WHIP
+	jr nz, .not_rock_throw
+	; Vine Whip (Rock Throw's slot for VineWhipUsers) makes contact: check
+	; it as the old Vine Whip move, which is physical and not listed below
+	farcall CheckUserIsVineWhipUser
+	ld a, ROCK_THROW_VINE_WHIP
+	jr nc, .not_shadow_bone
+	ld a, VINE_WHIP
+	jr .not_shadow_bone
+.not_rock_throw
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jr nz, .not_shadow_bone
 	; Shadow Bone and Triple Arrows (Crabhammer's slot for ShadowBoneUsers and

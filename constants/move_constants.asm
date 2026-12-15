@@ -27,7 +27,7 @@
 	const FLY           ; $13
 	const DAZZLINGLEAM  ; $14
 	const VOLT_SWITCH   ; $15
-	const VINE_WHIP     ; $16
+	const VINE_WHIP     ; $16 (unused: Vine Whip now shares Rock Throw's slot)
 	const STOMP         ; $17
 	const DOUBLE_KICK   ; $18
 	const FLARE_BLITZ   ; $19
@@ -93,7 +93,7 @@
 	const THUNDERBOLT   ; $55
 	const THUNDER_WAVE_GLARE ; $56 (Thunder Wave; Glare for some Pokemon)
 	const THUNDER       ; $57
-	const ROCK_THROW    ; $58
+	const ROCK_THROW_VINE_WHIP ; $58
 	const EARTHQUAKE    ; $59
 	const AVALANCHE     ; $5a
 	const DIG_PHANTOM_FORCE_DIVE           ; $5b
@@ -317,6 +317,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_MEGAHORN           ; (Power Whip move ID, Megahorn users)
 	const ANIM_BITTER_MALICE      ; (Infernal Parade move ID, Bitter Malice users)
 	const ANIM_INFESTATION        ; (Fire Spin move ID, Infestation users)
+	const ANIM_VINE_WHIP          ; (Rock Throw move ID, Vine Whip users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

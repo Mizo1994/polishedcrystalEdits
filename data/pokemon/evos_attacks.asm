@@ -88,7 +88,7 @@ EvosAttacks::
 	learnset 1, TACKLE_SCRATCH
 	learnset 3, GROWL
 	learnset 7, LEECH_SEED
-	learnset 9, VINE_WHIP
+	learnset 9, ROCK_THROW_VINE_WHIP
 	learnset 13, POISONPOWDER
 	learnset 13, SLEEP_POWDER
 	learnset 15, MUD_SLAP ; Take Down → GSC TM move
@@ -109,7 +109,7 @@ EvosAttacks::
 	learnset 1, TACKLE_SCRATCH
 	learnset 3, GROWL
 	learnset 7, LEECH_SEED
-	learnset 9, VINE_WHIP
+	learnset 9, ROCK_THROW_VINE_WHIP
 	learnset 13, POISONPOWDER
 	learnset 13, SLEEP_POWDER
 	learnset 15, MUD_SLAP ; Take Down → GSC TM move
@@ -132,7 +132,7 @@ EvosAttacks::
 	learnset 1, TACKLE_SCRATCH
 	learnset 3, GROWL
 	learnset 7, LEECH_SEED
-	learnset 9, VINE_WHIP
+	learnset 9, ROCK_THROW_VINE_WHIP
 	learnset 13, POISONPOWDER
 	learnset 13, SLEEP_POWDER
 	learnset 15, MUD_SLAP ; Take Down → GSC TM move
@@ -1502,7 +1502,7 @@ endc
 	evo_data EVOLVE_ITEM, FIRE_STONE, ARCANINE, HISUIAN_FORM
 	learnset 1, GROWL
 	learnset 1, BITE
-	learnset 1, ROCK_THROW
+	learnset 1, ROCK_THROW_VINE_WHIP
 	learnset 1, ROAR
 	learnset 6, EMBER
 	learnset 8, LEER
@@ -1528,7 +1528,7 @@ endc
 	learnset 1, GROWL
 	learnset 1, CLOSE_COMBAT
 	learnset 1, BITE
-	learnset 1, ROCK_THROW
+	learnset 1, ROCK_THROW_VINE_WHIP
 	learnset 1, ROAR
 	learnset 1, FLAME_CHARGE_ESPER_WING
 	learnset 1, BODY_SLAM
@@ -1648,7 +1648,7 @@ endc
 	learnset 9, FORESIGHT
 	learnset 13, RAGE ; Low Sweep → RBY TM move
 	learnset 15, SEISMIC_TOSS_NIGHT_SHADE
-	learnset 17, ROCK_THROW
+	learnset 17, ROCK_THROW_VINE_WHIP
 	learnset 19, REVERSAL ; Revenge → Sw/Sh move
 	learnset 21, KNOCK_OFF
 	learnset 25, MACH_PUNCH ; Vital Throw → egg move
@@ -1671,7 +1671,7 @@ endc
 	learnset 9, FORESIGHT
 	learnset 13, RAGE ; Low Sweep → RBY TM move
 	learnset 15, SEISMIC_TOSS_NIGHT_SHADE
-	learnset 17, ROCK_THROW
+	learnset 17, ROCK_THROW_VINE_WHIP
 	learnset 19, REVERSAL ; Revenge → Sw/Sh move
 	learnset 21, KNOCK_OFF
 	learnset 25, MACH_PUNCH ; Vital Throw → egg move
@@ -1695,7 +1695,7 @@ endc
 	learnset 9, FORESIGHT
 	learnset 13, RAGE ; Low Sweep → RBY TM move
 	learnset 15, SEISMIC_TOSS_NIGHT_SHADE
-	learnset 17, ROCK_THROW
+	learnset 17, ROCK_THROW_VINE_WHIP
 	learnset 19, REVERSAL ; Revenge → Sw/Sh TM move
 	learnset 21, KNOCK_OFF
 	learnset 25, MACH_PUNCH ; Vital Throw → egg move
@@ -1711,7 +1711,7 @@ endc
 
 	evos_attacks Bellsprout
 	evo_data EVOLVE_LEVEL, 21, WEEPINBELL
-	learnset 1, VINE_WHIP
+	learnset 1, ROCK_THROW_VINE_WHIP
 	learnset 1, GROWTH_WORK_UP
 	learnset 6, WRAP
 	learnset 9, FIRE_SPIN_INFESTATION ; new move
@@ -1732,7 +1732,7 @@ endc
 
 	evos_attacks Weepinbell
 	evo_data EVOLVE_ITEM, LEAF_STONE, VICTREEBEL
-	learnset 1, VINE_WHIP
+	learnset 1, ROCK_THROW_VINE_WHIP
 	learnset 1, GROWTH_WORK_UP
 	learnset 6, WRAP
 	learnset 9, FIRE_SPIN_INFESTATION ; new move
@@ -1752,7 +1752,7 @@ endc
 	learnset 55, SWORDS_DANCE ; Wring Out → egg move
 
 	evos_attacks Victreebel
-	learnset 1, VINE_WHIP
+	learnset 1, ROCK_THROW_VINE_WHIP
 	learnset 1, ENERGY_BALL
 	learnset 1, SLEEP_POWDER
 	learnset 1, HEALINGLIGHT ; Sweet Scent → new move
@@ -1817,7 +1817,7 @@ endc
 	learnset 10, ROLLOUT
 	learnset 12, MAGNITUDE
 	learnset 14, BARRIER_IRON_DEFENSE_ACID_ARMOR
-	learnset 16, ROCK_THROW
+	learnset 16, ROCK_THROW_VINE_WHIP
 	learnset 18, ANCIENTPOWER ; Smack Down → HGSS tutor move
 	learnset 22, BULLDOZE
 	learnset 24, ROCK_BLAST ; Self-Destruct → Rock Blast
@@ -1840,7 +1840,7 @@ endc
 	learnset 10, ROLLOUT
 	learnset 12, MAGNITUDE
 	learnset 14, BARRIER_IRON_DEFENSE_ACID_ARMOR
-	learnset 16, ROCK_THROW
+	learnset 16, ROCK_THROW_VINE_WHIP
 	learnset 18, ANCIENTPOWER ; Smack Down → HGSS tutor move
 	learnset 22, BULLDOZE
 	learnset 24, ROCK_BLAST ; Self-Destruct → Rock Blast
@@ -1865,7 +1865,7 @@ endc
 	learnset 10, ROLLOUT
 	learnset 12, MAGNITUDE
 	learnset 14, BARRIER_IRON_DEFENSE_ACID_ARMOR
-	learnset 16, ROCK_THROW
+	learnset 16, ROCK_THROW_VINE_WHIP
 	learnset 18, ANCIENTPOWER ; Smack Down → HGSS tutor move
 	learnset 22, BULLDOZE
 	learnset 24, ROCK_BLAST ; Self-Destruct → Rock Blast
@@ -1889,7 +1889,7 @@ endc
 	learnset 10, ROLLOUT
 	learnset 12, SPARK
 	learnset 14, BARRIER_IRON_DEFENSE_ACID_ARMOR
-	learnset 16, ROCK_THROW
+	learnset 16, ROCK_THROW_VINE_WHIP
 	learnset 18, ANCIENTPOWER ; Smack Down → HGSS tutor move
 	learnset 22, THUNDERPUNCH_THUNDER_FANG
 	learnset 24, ROCK_BLAST ; Self-Destruct → Rock Blast
@@ -1912,7 +1912,7 @@ endc
 	learnset 10, ROLLOUT
 	learnset 12, SPARK
 	learnset 14, BARRIER_IRON_DEFENSE_ACID_ARMOR
-	learnset 16, ROCK_THROW
+	learnset 16, ROCK_THROW_VINE_WHIP
 	learnset 18, ANCIENTPOWER ; Smack Down → HGSS tutor move
 	learnset 22, THUNDERPUNCH_THUNDER_FANG
 	learnset 24, ROCK_BLAST ; Self-Destruct → Rock Blast
@@ -1937,7 +1937,7 @@ endc
 	learnset 10, ROLLOUT
 	learnset 12, SPARK
 	learnset 14, BARRIER_IRON_DEFENSE_ACID_ARMOR
-	learnset 16, ROCK_THROW
+	learnset 16, ROCK_THROW_VINE_WHIP
 	learnset 18, ANCIENTPOWER ; Smack Down → HGSS tutor move
 	learnset 22, THUNDERPUNCH_THUNDER_FANG
 	learnset 24, ROCK_BLAST ; Self-Destruct → Rock Blast
@@ -2518,7 +2518,7 @@ endc
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 1, WRAP ; Bind → similar move
 	learnset 4, CURSE
-	learnset 7, ROCK_THROW
+	learnset 7, ROCK_THROW_VINE_WHIP
 	learnset 10, RAGE
 	learnset 13, ROCK_BLAST ; Rock Tomb → egg move
 	learnset 16, BODY_SLAM ; Stealth Rock → TM move
@@ -3043,7 +3043,7 @@ endc
 	evo_data EVOLVE_MOVE, ANCIENTPOWER, TANGROWTH
 	learnset 1, WRAP ; Constrict → similar move
 	learnset 4, SLEEP_POWDER
-	learnset 7, VINE_WHIP
+	learnset 7, ROCK_THROW_VINE_WHIP
 	learnset 10, ABSORB
 	learnset 14, POISONPOWDER
 	learnset 17, PROTECT ; Bind → TM move
@@ -3322,7 +3322,7 @@ endc
 	learnset 11, BUG_BITE
 	learnset 13, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 16, RAGE ; Revenge → RBY TM move
-	learnset 20, ROCK_THROW ; Brick Break → event move
+	learnset 20, ROCK_THROW_VINE_WHIP ; Brick Break → event move
 	learnset 23, FELL_STINGER
 	learnset 26, ROCK_SMASH ; Vital Throw → TM move
 	learnset 29, X_SCISSOR
@@ -3596,7 +3596,7 @@ endc
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN ; Withdraw → similar move
 	learnset 7, BITE
 	learnset 10, WATER_GUN
-	learnset 16, ROCK_THROW ; Rollout → event move
+	learnset 16, ROCK_THROW_VINE_WHIP ; Rollout → event move
 	learnset 19, LEER
 	learnset 25, ROLLOUT ; Mud Shot → Rollout
 	learnset 28, BUBBLE_BEAM ; Brine → egg move
@@ -3617,7 +3617,7 @@ endc
 	learnset 1, ICICLE_SPEAR ; Spike Cannon → new move ; evolution move
 	learnset 7, BITE
 	learnset 10, WATER_GUN
-	learnset 16, ROCK_THROW ; Rollout → event move
+	learnset 16, ROCK_THROW_VINE_WHIP ; Rollout → event move
 	learnset 19, LEER
 	learnset 25, ROLLOUT ; Mud Shot → Rollout
 	learnset 28, BUBBLE_BEAM ; Brine → egg move
@@ -3638,7 +3638,7 @@ endc
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 6, ABSORB
 	learnset 11, MUD_SLAP ; Leer → GSC TM move
-	learnset 16, ROCK_THROW ; Mud Shot → Rock Throw (event move)
+	learnset 16, ROCK_THROW_VINE_WHIP ; Mud Shot → Rock Throw (event move)
 	learnset 21, LEER ; Sand Attack → Leer
 	learnset 26, ENDURE
 	learnset 31, AQUA_JET
@@ -3658,7 +3658,7 @@ endc
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 6, ABSORB
 	learnset 11, MUD_SLAP ; Leer → GSC TM move
-	learnset 16, ROCK_THROW ; Mud Shot → Rock Throw (event move)
+	learnset 16, ROCK_THROW_VINE_WHIP ; Mud Shot → Rock Throw (event move)
 	learnset 21, LEER ; Sand Attack → Leer
 	learnset 26, ENDURE
 	learnset 31, AQUA_JET
@@ -3680,7 +3680,7 @@ endc
 	learnset 1, BITE
 	learnset 1, SCARY_FACE_STRING_SHOT
 	learnset 9, ROAR
-	learnset 13, ROCK_THROW ; LGPE move
+	learnset 13, ROCK_THROW_VINE_WHIP ; LGPE move
 	learnset 17, AGILITY_ROCK_POLISH
 	learnset 25, ANCIENTPOWER
 	learnset 30, TAUNT
@@ -4665,7 +4665,7 @@ endc
 	learnset 5, REVERSAL ; Flail → similar move
 	learnset 8, LOW_KICK
 	learnset 12, LEER ; Rock Throw → new move
-	learnset 15, ROCK_THROW ; Mimic → Rock Throw
+	learnset 15, ROCK_THROW_VINE_WHIP ; Mimic → Rock Throw
 	learnset 19, FEINT_ATTACK
 	learnset 20, TAUNT
 	learnset 22, ANCIENTPOWER ; Rock Tomb → new move
@@ -5193,7 +5193,7 @@ endc
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 1, WRAP ; Bind → similar move
 	learnset 4, CURSE
-	learnset 7, ROCK_THROW
+	learnset 7, ROCK_THROW_VINE_WHIP
 	learnset 10, RAGE
 	learnset 13, ROCK_BLAST ; Rock Tomb → egg move
 	learnset 16, BODY_SLAM ; Stealth Rock → TM move
@@ -5340,7 +5340,7 @@ endc
 	learnset 12, SCARY_FACE_STRING_SHOT ; Struggle Bug → HGSS tutor move
 	learnset 16, SAFEGUARD
 	learnset 20, REST
-	learnset 23, ROCK_THROW
+	learnset 23, ROCK_THROW_VINE_WHIP
 	learnset 27, ACID ; Gastro Acid → egg move
 	learnset 31, DISABLE ; Power Trick → new move
 	learnset 34, SHELL_SMASH
@@ -5465,7 +5465,7 @@ endc
 	evo_data EVOLVE_LEVEL, 38, MAGCARGO
 	learnset 1, MUD_SLAP ; Smog → TM move
 	learnset 6, EMBER
-	learnset 8, ROCK_THROW
+	learnset 8, ROCK_THROW_VINE_WHIP
 	learnset 13, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 15, FIRE_SPIN_INFESTATION ; Incinerate → new move
 	learnset 20, SMOKESCREEN_FLASH ; Clear Smog → egg move
@@ -5485,7 +5485,7 @@ endc
 	learnset 1, SHELL_SMASH ; evolution move
 	learnset 1, MUD_SLAP ; Smog → TM move
 	learnset 6, EMBER
-	learnset 8, ROCK_THROW
+	learnset 8, ROCK_THROW_VINE_WHIP
 	learnset 13, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 15, FIRE_SPIN_INFESTATION ; Incinerate → new move
 	learnset 20, SMOKESCREEN_FLASH ; Clear Smog → egg move
@@ -6253,13 +6253,13 @@ evos_attacks Smeargle
 	learnset 75, DARK_PULSE
 
 	evos_attacks Bonsly
-	evo_data EVOLVE_MOVE, ROCK_THROW, SUDOWOODO
+	evo_data EVOLVE_MOVE, ROCK_THROW_VINE_WHIP, SUDOWOODO
 	learnset 1, CHARM ; Fake Tears → new move
 	learnset 1, SUBSTITUTE ; Copycat → Sudowoodo event move
 	learnset 5, REVERSAL ; Flail → similar move
 	learnset 8, LOW_KICK
 	learnset 12, LEER ; Rock Throw → new move
-	learnset 15, ROCK_THROW ; Mimic → Rock Throw
+	learnset 15, ROCK_THROW_VINE_WHIP ; Mimic → Rock Throw
 	learnset 19, FEINT_ATTACK
 	learnset 20, TAUNT
 	learnset 22, ANCIENTPOWER ; Rock Tomb → new move
@@ -6438,7 +6438,7 @@ evos_attacks Smeargle
 	evos_attacks Tangrowth
 	learnset 1, WRAP ; Constrict → similar move
 	learnset 4, SLEEP_POWDER
-	learnset 7, VINE_WHIP
+	learnset 7, ROCK_THROW_VINE_WHIP
 	learnset 10, ABSORB
 	learnset 14, POISONPOWDER
 	learnset 17, PROTECT ; Bind → TM move
@@ -6760,7 +6760,7 @@ endc
 	learnset 65, DOUBLE_EDGE ; new move
 
 	evos_attacks Kleavor
-	learnset 1, ROCK_THROW ; evolution move
+	learnset 1, ROCK_THROW_VINE_WHIP ; evolution move
 	learnset 1, QUICK_ATTACK
 	learnset 1, LEER
 	learnset 5, FOCUS_ENERGY
@@ -7451,7 +7451,7 @@ endc
 	evos_attacks Glimmet
 	evo_data EVOLVE_LEVEL, 35, GLIMMORA
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
-	learnset 1, ROCK_THROW
+	learnset 1, ROCK_THROW_VINE_WHIP
 	learnset 7, ACID
 	learnset 11, ANCIENTPOWER
 	learnset 15, AGILITY_ROCK_POLISH
@@ -7467,7 +7467,7 @@ endc
 
 	evos_attacks Glimmora
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
-	learnset 1, ROCK_THROW
+	learnset 1, ROCK_THROW_VINE_WHIP
 	learnset 1, SPIKES
 	learnset 1, TOXIC_SPIKES
 	learnset 7, ACID
@@ -9265,7 +9265,7 @@ endc
 	learnset 4, MUD_SLAP
 	learnset 7, HEADBUTT
 	learnset 10, METAL_CLAW
-	learnset 13, ROCK_THROW
+	learnset 13, ROCK_THROW_VINE_WHIP
 	learnset 16, PROTECT
 	learnset 19, ROAR
 	learnset 22, IRON_HEAD
@@ -9286,7 +9286,7 @@ endc
 	learnset 4, MUD_SLAP
 	learnset 7, HEADBUTT
 	learnset 10, METAL_CLAW
-	learnset 13, ROCK_THROW
+	learnset 13, ROCK_THROW_VINE_WHIP
 	learnset 16, PROTECT
 	learnset 19, ROAR
 	learnset 22, IRON_HEAD
@@ -9306,7 +9306,7 @@ endc
 	learnset 4, MUD_SLAP
 	learnset 7, HEADBUTT
 	learnset 10, METAL_CLAW
-	learnset 13, ROCK_THROW
+	learnset 13, ROCK_THROW_VINE_WHIP
 	learnset 16, PROTECT
 	learnset 19, ROAR
 	learnset 22, IRON_HEAD
@@ -9542,7 +9542,7 @@ endc
 	evos_attacks Flabebe
 	evo_data EVOLVE_LEVEL, 19, FLOETTE
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, VINE_WHIP
+	learnset 1, ROCK_THROW_VINE_WHIP
 	learnset 6, DISARM_VOICE
 	learnset 10, RAZOR_LEAF
 	learnset 15, WISH
@@ -9557,7 +9557,7 @@ endc
 	evos_attacks Floette
 	evo_data EVOLVE_ITEM, SHINY_STONE, FLORGES
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, VINE_WHIP
+	learnset 1, ROCK_THROW_VINE_WHIP
 	learnset 1, DISARM_VOICE
 	learnset 10, RAZOR_LEAF
 	learnset 15, WISH
@@ -9584,7 +9584,7 @@ endc
 	evo_data EVOLVE_LEVEL, 32, GOGOAT
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWTH_WORK_UP
-	learnset 7, VINE_WHIP
+	learnset 7, ROCK_THROW_VINE_WHIP
 	learnset 9, GROWL
 	learnset 12, LEECH_SEED
 	learnset 13, RAZOR_LEAF
@@ -9603,7 +9603,7 @@ endc
 	learnset 1, EARTHQUAKE
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWTH_WORK_UP
-	learnset 1, VINE_WHIP
+	learnset 1, ROCK_THROW_VINE_WHIP
 	learnset 1, GROWL
 	learnset 12, LEECH_SEED
 	learnset 13, RAZOR_LEAF
@@ -9742,7 +9742,7 @@ endc
 	learnset 6, ROAR
 	learnset 10, STOMP
 	learnset 12, BITE
-	learnset 15, ROCK_THROW
+	learnset 15, ROCK_THROW_VINE_WHIP
 	learnset 17, ANCIENTPOWER
 	learnset 20, DRAGONBREATH
 	learnset 23, FIRE_PUNCH_FIRE_FANG
@@ -9762,7 +9762,7 @@ endc
 	learnset 1, ROAR
 	learnset 1, STOMP
 	learnset 12, BITE
-	learnset 15, ROCK_THROW
+	learnset 15, ROCK_THROW_VINE_WHIP
 	learnset 17, ANCIENTPOWER
 	learnset 20, DRAGONBREATH
 	learnset 23, FIRE_PUNCH_FIRE_FANG
@@ -9781,7 +9781,7 @@ endc
 	evo_data EVOLVE_LEVEL, 39, AURORUS
 	learnset 1, GROWL
 	learnset 1, ICY_WIND
-	learnset 5, ROCK_THROW
+	learnset 5, ROCK_THROW_VINE_WHIP
 	learnset 10, THUNDER_WAVE_GLARE
 	learnset 13, AURORA_BEAM
 	learnset 15, ANCIENTPOWER
@@ -9800,7 +9800,7 @@ endc
 	learnset 1, BLIZZARD
 	learnset 1, GROWL
 	learnset 1, ICY_WIND
-	learnset 1, ROCK_THROW
+	learnset 1, ROCK_THROW_VINE_WHIP
 	learnset 1, THUNDER_WAVE_GLARE
 	learnset 13, AURORA_BEAM
 	learnset 15, ANCIENTPOWER

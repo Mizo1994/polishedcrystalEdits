@@ -6988,6 +6988,10 @@ CheckBattleAnimSubstitution:
 	ld de, ANIM_INFESTATION
 	ld hl, InfestationUsers
 	jp z, .check_species_list
+	cp ROCK_THROW_VINE_WHIP
+	ld de, ANIM_VINE_WHIP
+	ld hl, VineWhipUsers
+	jp z, .check_species_list
 	cp THUNDERPUNCH_THUNDER_FANG
 	ld de, ANIM_THUNDERFANG
 	ld hl, ElemFangUsers

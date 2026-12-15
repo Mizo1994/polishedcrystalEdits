@@ -45,6 +45,7 @@ INCLUDE "data/pokemon/megahorn_users.asm"
 INCLUDE "data/pokemon/healing_light_users.asm"
 INCLUDE "data/pokemon/bitter_malice_users.asm"
 INCLUDE "data/pokemon/infestation_users.asm"
+INCLUDE "data/pokemon/vine_whip_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -251,6 +252,20 @@ CheckUserIsBitterMaliceUser::
 	pop hl
 	ret
 
+CheckUserIsVineWhipUser::
+; Carry if the Pokemon using the current move is a Vine Whip user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, VineWhipUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 CheckBitterMaliceFreeze::
 ; Carry if the current move is Infernal Parade's slot used as Bitter Malice
 ; (its added effect freezes instead of burning).
@@ -384,6 +399,9 @@ MoveStatVariants:
 	db FIRE_SPIN_INFESTATION
 	dw InfestationUsers
 	db BUG, 100
+	db ROCK_THROW_VINE_WHIP
+	dw VineWhipUsers
+	db GRASS, 0
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
@@ -1056,6 +1074,8 @@ MoveNameVariants:
 	dw BitterMaliceUsers, .BitterMalice
 	db FIRE_SPIN_INFESTATION
 	dw InfestationUsers, .Infestation
+	db ROCK_THROW_VINE_WHIP
+	dw VineWhipUsers, .VineWhip
 	db 0
 
 .Transform:   db "Transform@"
@@ -1108,6 +1128,7 @@ MoveNameVariants:
 .ThunderFang: db "Thunder Fang@"
 .BitterMalice: db "BitterMalice@"
 .Infestation: db "Infestation@"
+.VineWhip:    db "Vine Whip@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1295,6 +1316,11 @@ GetListMovesFormIndex:
 GetInfernalParadeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Infernal Parade, 1 Bitter Malice.
 	ld hl, BitterMaliceUsers
+	jr GetListMovesFormIndex
+
+GetRockThrowFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Rock Throw, 1 Vine Whip.
+	ld hl, VineWhipUsers
 	jr GetListMovesFormIndex
 
 GetFireSpinFormIndex::

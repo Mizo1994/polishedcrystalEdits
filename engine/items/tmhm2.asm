@@ -494,6 +494,17 @@ GetMoveDesc:
 	ret
 
 .not_fire_spin
+	cp ROCK_THROW_VINE_WHIP
+	jr nz, .not_rock_throw
+	; Rock Throw's slot doubles as Vine Whip
+	farcall GetRockThrowFormIndex
+	and a
+	ld hl, RockThrowDescription
+	ret z
+	ld hl, VineWhipDescription
+	ret
+
+.not_rock_throw
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

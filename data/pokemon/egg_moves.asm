@@ -715,7 +715,7 @@ DratiniEggSpeciesMoves:
 ChikoritaEggSpeciesMoves:
 	dp CHIKORITA, PLAIN_FORM
 	db LEECH_SEED
-	db VINE_WHIP
+	db ROCK_THROW_VINE_WHIP
 	db ANCIENTPOWER
 	db COUNTER
 	db SWORDS_DANCE
@@ -1625,7 +1625,7 @@ MudbrayEggSpeciesMoves:
 	db CLOSE_COMBAT
 	db LOW_KICK
 	db REVERSAL
-	db ROCK_THROW
+	db ROCK_THROW_VINE_WHIP
 	db $ff
 
 AronEggSpeciesMoves:
