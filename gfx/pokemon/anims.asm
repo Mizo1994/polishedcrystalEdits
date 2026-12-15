@@ -467,6 +467,7 @@ MagikarpMask2Animation:
 MagikarpSaucyAnimation:
 MagikarpRaindropAnimation: INCLUDE "gfx/pokemon/magikarp/anim.asm"
 MimikyuBustedAnimation:    INCLUDE "gfx/pokemon/mimikyu/anim.asm"
+LopunnyFemaleAnimation:    INCLUDE "gfx/pokemon/lopunny_female/anim.asm"
 
 DudunsparceTwoSegmentAnimation:   INCLUDE "gfx/pokemon/dudunsparce_two_segment/anim.asm"
 DudunsparceThreeSegmentAnimation: INCLUDE "gfx/pokemon/dudunsparce_three_segment/anim.asm"

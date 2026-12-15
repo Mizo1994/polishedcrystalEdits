@@ -517,6 +517,7 @@ PokemonPicPointers::
 	pics MagikarpSaucy
 	pics MagikarpRaindrop
 	pics MimikyuBusted
+	pics LopunnyFemale
 
 	assert_table_length NUM_SPECIES + NUM_COSMETIC_FORMS
 

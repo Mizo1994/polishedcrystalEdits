@@ -61,6 +61,7 @@ CosmeticSpeciesAndFormTable:
 	dp MAGIKARP,   MAGIKARP_SAUCY_FORM
 	dp MAGIKARP,   MAGIKARP_RAINDROP_FORM
 	dp MIMIKYU,    MIMIKYU_BUSTED_FORM
+	dp LOPUNNY,    LOPUNNY_FEMALE_FORM
 	assert_table_length NUM_COSMETIC_FORMS
 	; fallthrough
 

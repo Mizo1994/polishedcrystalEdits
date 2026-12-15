@@ -502,6 +502,7 @@ rept NUM_MAGIKARP - 1
 endr
 
 	mini_icon Mimikyu ; Busted
+	mini_icon Lopunny ; Female
 
 	assert_table_length NUM_SPECIES + NUM_COSMETIC_FORMS
 
