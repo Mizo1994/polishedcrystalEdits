@@ -2555,12 +2555,12 @@ endc
 	learnset 17, LOW_KICK ; Poison Gas → HGSS tutor move
 	learnset 21, CALM_MIND ; Meditate → TM move
 	learnset 25, PSYBEAM
-	learnset 27, MUD_SLAP_TWIN_BEAM ; Twin Beam
 	learnset 29, TRI_ATTACK ; Wake-Up Slap → RBY TM move
 	learnset 31, PSYCHO_CUT
 	learnset 33, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Psych Up → egg move
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, BELLY_DRUM ; Synchronoise → event move
+	learnset 38, MUD_SLAP_TWIN_BEAM ; Twin Beam
 	learnset 41, ZEN_HEADBUTT
 	learnset 43, TAUNT
 	learnset 45, SWAGGER
@@ -2579,12 +2579,12 @@ endc
 	learnset 17, LOW_KICK ; Poison Gas → HGSS tutor move
 	learnset 21, CALM_MIND ; Meditate → TM move
 	learnset 25, PSYBEAM
-	learnset 27, MUD_SLAP_TWIN_BEAM ; Twin Beam
 	learnset 29, TRI_ATTACK ; Wake-Up Slap → RBY TM move
 	learnset 31, PSYCHO_CUT
 	learnset 33, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Psych Up → egg move
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, BELLY_DRUM ; Synchronoise → event move
+	learnset 38, MUD_SLAP_TWIN_BEAM ; Twin Beam
 	learnset 41, ZEN_HEADBUTT
 	learnset 43, TAUNT
 	learnset 45, SWAGGER
@@ -5071,9 +5071,9 @@ endc
 	learnset 10, PURSUIT ; Assurance → new move
 	learnset 14, STOMP
 	learnset 19, PSYBEAM
-	learnset 21, MUD_SLAP_TWIN_BEAM ; Twin Beam
 	learnset 23, AGILITY_ROCK_POLISH
 	learnset 28, DOUBLE_KICK ; Double Hit → egg move
+	learnset 29, MUD_SLAP_TWIN_BEAM ; Twin Beam
 	learnset 30, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 32, ZEN_HEADBUTT
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
