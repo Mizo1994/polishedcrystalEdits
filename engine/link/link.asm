@@ -2835,6 +2835,7 @@ CheckPartyForMail:
 	add hl, de
 	dec c
 	jr nz, .loop
+	xor a
 	ldh [hScriptVar], a
 	ret
 
