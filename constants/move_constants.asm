@@ -324,6 +324,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_BULLET_PUNCH       ; (Ice Shard move ID, Bullet Punch users)
 	const ANIM_MACH_PUNCH         ; (Shadow Sneak move ID, Mach Punch users)
 	const ANIM_HYPER_FANG         ; (Iron Head move ID, Hyper Fang users)
+	const ANIM_ACCELEROCK         ; (Ice Shard move ID, Accelerock users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

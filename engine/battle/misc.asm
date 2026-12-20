@@ -26,9 +26,13 @@ _CheckContactMove::
 .not_rock_throw
 	cp ICE_SHARD_BULLET_PUNCH
 	jr nz, .not_ice_shard
-	; Bullet Punch (Ice Shard's slot for BulletPunchUsers) makes contact, Ice
-	; Shard doesn't: check Bullet Punch as Stomp, which isn't listed below
+	; Bullet Punch and Accelerock (Ice Shard's slot for BulletPunchUsers and
+	; AccelerockUsers) make contact, Ice Shard doesn't: check them as Stomp,
+	; which isn't listed below
 	farcall CheckUserIsBulletPunchUser
+	jr c, .ice_shard_contact
+	farcall CheckUserIsAccelerockUser
+.ice_shard_contact
 	ld a, ICE_SHARD_BULLET_PUNCH
 	jr nc, .not_shadow_bone
 	ld a, STOMP

@@ -507,12 +507,15 @@ GetMoveDesc:
 .not_rock_throw
 	cp ICE_SHARD_BULLET_PUNCH
 	jr nz, .not_ice_shard
-	; Ice Shard's slot doubles as Bullet Punch
+	; Ice Shard's slot doubles as Bullet Punch and Accelerock
 	farcall GetIceShardFormIndex
 	and a
 	ld hl, IceShardDescription
 	ret z
+	dec a
 	ld hl, BulletPunchDescription
+	ret z
+	ld hl, AccelerockDescription
 	ret
 
 .not_ice_shard
@@ -541,17 +544,6 @@ GetMoveDesc:
 	ret
 
 .not_gigaton_hammer
-	cp BULLET_PUNCH_ACCELEROCK
-	jr nz, .not_bullet_punch
-	; Bullet Punch's slot doubles as Accelerock
-	farcall GetBulletPunchFormIndex
-	and a
-	ld hl, BulletPunchDescription
-	ret z
-	ld hl, AccelerockDescription
-	ret
-
-.not_bullet_punch
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

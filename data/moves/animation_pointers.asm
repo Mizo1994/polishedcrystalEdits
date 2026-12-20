@@ -320,6 +320,7 @@ endc
 	fardw BattleAnim_BulletPunch
 	fardw BattleAnim_MachPunch
 	fardw BattleAnim_HyperFang
+	fardw2 BattleAnim2_Accelerock
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

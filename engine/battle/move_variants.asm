@@ -272,6 +272,20 @@ CheckUserIsBulletPunchUser::
 	pop hl
 	ret
 
+CheckUserIsAccelerockUser::
+; Carry if the Pokemon using the current move is an Accelerock user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, AccelerockUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 CheckUserIsMachPunchUser::
 ; Carry if the Pokemon using the current move is a MachPunch user.
 ; Preserves bc, de and hl.
@@ -475,7 +489,7 @@ MoveStatVariants:
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw RockWreckerUsers
 	db ROCK, 90
-	db BULLET_PUNCH_ACCELEROCK
+	db ICE_SHARD_BULLET_PUNCH
 	dw AccelerockUsers
 	db ROCK, 0
 	db FRESH_SNACK_RECOVER
@@ -1160,6 +1174,8 @@ MoveNameVariants:
 	dw RockWreckerUsers, .RockWrecker
 	db ICE_SHARD_BULLET_PUNCH
 	dw BulletPunchUsers, .BulletPunch
+	db ICE_SHARD_BULLET_PUNCH
+	dw AccelerockUsers, .Accelerock
 	db SHADOW_SNEAK_MACH_PUNCH
 	dw MachPunchUsers, .MachPunch
 	db IRON_HEAD_HYPER_FANG
@@ -1221,6 +1237,7 @@ MoveNameVariants:
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
 .BulletPunch: db "Bullet Punch@"
+.Accelerock:  db "Accelerock@"
 .MachPunch:   db "Mach Punch@"
 .HyperFang:   db "Hyper Fang@"
 
@@ -1422,11 +1439,6 @@ GetFireSpinFormIndex::
 	ld hl, InfestationUsers
 	jr GetListMovesFormIndex
 
-GetBulletPunchFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Bullet Punch, 1 Accelerock.
-	ld hl, AccelerockUsers
-	jr GetListMovesFormIndex
-
 GetGigatonHammerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Gigaton Hammer, 1 Meteor Assault,
 ; 2 Rock Wrecker.
@@ -1438,7 +1450,12 @@ GetGigatonHammerFormIndex::
 	jr GetListMovesFormIndex
 
 GetIceShardFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Ice Shard, 1 Bullet Punch.
+; Uses wListMovesSpecies/Form. Returns a = 0 Ice Shard, 1 Bullet Punch,
+; 2 Accelerock.
+	ld hl, AccelerockUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
 	ld hl, BulletPunchUsers
 	jr GetListMovesFormIndex
 
@@ -1581,9 +1598,14 @@ CheckBattleAnimSubstitution::
 	ld hl, VineWhipUsers
 	jp z, .check_species_list
 	cp ICE_SHARD_BULLET_PUNCH
+	jr nz, .not_ice_shard
 	ld de, ANIM_BULLET_PUNCH
 	ld hl, BulletPunchUsers
-	jp z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_ACCELEROCK
+	ld hl, AccelerockUsers
+	jp .check_species_list
+.not_ice_shard
 	cp SHADOW_SNEAK_MACH_PUNCH
 	ld de, ANIM_MACH_PUNCH
 	ld hl, MachPunchUsers
@@ -1595,10 +1617,6 @@ CheckBattleAnimSubstitution::
 	cp FLARE_BLITZ_WAVE_CRASH
 	ld de, ANIM_WAVE_CRASH
 	ld hl, WaveCrashUsers
-	jp z, .check_species_list
-	cp BULLET_PUNCH_ACCELEROCK
-	ld de, ANIM_ACCELEROCK
-	ld hl, AccelerockUsers
 	jp z, .check_species_list
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer

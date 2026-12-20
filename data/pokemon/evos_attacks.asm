@@ -9884,7 +9884,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 4, MUD_SLAP
-	learnset 6, BULLET_PUNCH_ACCELEROCK
+	learnset 6, ICE_SHARD_BULLET_PUNCH
 	learnset 8, DOUBLE_TEAM
 	learnset 12, ROCK_THROW_VINE_WHIP
 	learnset 16, HONE_CLAWS
@@ -9903,7 +9903,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 4, MUD_SLAP
-	learnset 6, BULLET_PUNCH_ACCELEROCK
+	learnset 6, ICE_SHARD_BULLET_PUNCH
 	learnset 8, DOUBLE_TEAM
 	learnset 12, ROCK_THROW_VINE_WHIP
 	learnset 16, HONE_CLAWS
@@ -9929,7 +9929,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 4, MUD_SLAP
-	learnset 6, BULLET_PUNCH_ACCELEROCK
+	learnset 6, ICE_SHARD_BULLET_PUNCH
 	learnset 8, DOUBLE_TEAM
 	learnset 12, ROCK_THROW_VINE_WHIP
 	learnset 16, HONE_CLAWS
@@ -9954,7 +9954,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 4, MUD_SLAP
-	learnset 6, BULLET_PUNCH_ACCELEROCK
+	learnset 6, ICE_SHARD_BULLET_PUNCH
 	learnset 8, DOUBLE_TEAM
 	learnset 12, ROCK_THROW_VINE_WHIP
 	learnset 16, HONE_CLAWS
