@@ -32,11 +32,9 @@ SpawnPlayer:
 	ld hl, MAPOBJECT_PALETTE
 	add hl, bc
 	ld a, [wPlayerGender]
-	assert PLAYER_MALE + 1 == PAL_NPC_RED
-	assert PLAYER_FEMALE + 1 == PAL_NPC_BLUE
-	assert PLAYER_ENBY + 1 == PAL_NPC_GREEN
-	assert PLAYER_BETA + 1 == PAL_NPC_PURPLE
-	inc a
+	player_gender_to_ow_pal
+	assert PAL_OW_PINK + 1 == PAL_NPC_PINK
+	inc a ; PAL_OW_* -> PAL_NPC_*
 	ld [hl], a
 	ld hl, MAPOBJECT_TYPE
 	add hl, bc

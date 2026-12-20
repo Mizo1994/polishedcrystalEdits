@@ -14513,3 +14513,10 @@ MaidGroup:
 		tr_evs 252 HP, 4 Def, 252 SDf
 		tr_moves AIR_SLASH, DAZZLINGLEAM, THUNDER_WAVE_GLARE, ROOST
 	end_trainer
+
+
+SECTION "HikariGroup", ROMX
+HikariGroup:
+; Dawn's link-battle class; it has no in-game trainers of its own.
+
+	def_trainer_class HIKARI

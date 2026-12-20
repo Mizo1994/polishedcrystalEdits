@@ -66,11 +66,7 @@ HOF_LoadTrainerFrontpic:
 	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 	ld a, [wPlayerGender]
-	assert PLAYER_MALE + 1 == CHRIS
-	assert PLAYER_FEMALE + 1 == KRIS
-	assert PLAYER_ENBY + 1 == CRYS
-	assert PLAYER_BETA + 1 == BETA
-	inc a
+	player_gender_to_trainer_class
 	ld [wTrainerClass], a
 	call GetCardPic
 	call ApplyTilemapInVBlank

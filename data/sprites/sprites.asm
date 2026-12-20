@@ -233,4 +233,8 @@ SpriteHeaders:
 	overworld_sprite SocialiteSpriteGFX, WALKING_SPRITE, PAL_OW_BLUE
 	overworld_sprite LinebackerSpriteGFX, WALKING_SPRITE, PAL_OW_BROWN
 	overworld_sprite MusicianSpriteGFX, WALKING_SPRITE, PAL_OW_BROWN
+	overworld_sprite DawnSpriteGFX, WALKING_SPRITE, PAL_OW_PINK
+	overworld_sprite DawnBikeSpriteGFX, WALKING_SPRITE, PAL_OW_PINK
+	overworld_sprite DawnSurfSpriteGFX, WALKING_SPRITE, PAL_OW_PINK
+	overworld_sprite DawnRunSpriteGFX, WALKING_SPRITE, PAL_OW_PINK
 	assert_table_length NUM_OVERWORLD_SPRITES

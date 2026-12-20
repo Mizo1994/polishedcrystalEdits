@@ -172,4 +172,5 @@ TrainerGroups:
 	dba BreederFGroup
 	dba ScientistFGroup
 	dba MaidGroup
+	dba HikariGroup
 	assert_table_length NUM_TRAINER_CLASSES

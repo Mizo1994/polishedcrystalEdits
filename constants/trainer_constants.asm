@@ -1250,6 +1250,9 @@ DEF BETA EQU __trainer_class__
 	const BELLA1 ; Olivine Cafe tourist, before the Elite Four
 	const BELLA2 ; Olivine Cafe tourist, after the Elite Four
 
+; fifth player character's link-battle class (see PLAYER_DAWN)
+	trainerclass HIKARI
+
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1
 
 	trainerclass OMASTAR_FOSSIL

@@ -727,8 +727,12 @@ AnimSeq_PcMode:
 	ret
 
 AnimSeq_PcPack:
-	; Display pack: $00=male, $04=female, $08=enby
+	; Display pack: $00=male, $04=female, $08=enby, $0c=beta
 	ld a, [wPlayerGender]
+	cp PLAYER_DAWN
+	jr nz, .got_pack_gender
+	ld a, PLAYER_FEMALE ; Dawn reuses Kris's bag
+.got_pack_gender
 	add a
 	add a
 	ld hl, SPRITEANIMSTRUCT_TILE_ID
