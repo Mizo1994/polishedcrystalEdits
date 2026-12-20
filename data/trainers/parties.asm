@@ -8271,6 +8271,7 @@ BugManiacGroup:
 	tr_mon LEVEL_FROM_BADGES + 18, GRUBBIN
 	tr_mon LEVEL_FROM_BADGES + 18, CHARJABUG
 	tr_mon LEVEL_FROM_BADGES + 20, VIKAVOLT
+	tr_mon LEVEL_FROM_BADGES + 19, ARAQUANID
 	end_trainer
 
 	def_trainer DYLAN, "Dylan"
@@ -9408,6 +9409,7 @@ SwimmerMGroup:
 	def_trainer HAROLD, "Harold"
 	tr_mon 60, REMORAID
 	tr_mon 58, SEADRA
+	tr_mon 59, ARAQUANID
 	end_trainer
 
 	def_trainer SIMON, "Simon"
@@ -9532,6 +9534,7 @@ SwimmerMGroup:
 	tr_mon 54, CLOYSTER
 	tr_mon 55, DEWGONG
 	tr_mon 54, CLOYSTER
+	tr_mon 55, ARAQUANID
 	end_trainer
 
 	def_trainer ARMAND, "Armand"
@@ -9566,6 +9569,7 @@ SwimmerMGroup:
 
 	def_trainer EZRA, "Ezra"
 	tr_mon LEVEL_FROM_BADGES + 16, DEWOTT
+	tr_mon LEVEL_FROM_BADGES + 18, ARAQUANID
 	tr_mon LEVEL_FROM_BADGES + 20, BASCULEGION
 	end_trainer
 
@@ -9731,6 +9735,7 @@ SwimmerFGroup:
 	tr_mon LEVEL_FROM_BADGES + 17, WIMPOD
 	tr_mon LEVEL_FROM_BADGES + 18, BASCULIN
 	tr_mon LEVEL_FROM_BADGES + 19, TOXAPEX
+	tr_mon LEVEL_FROM_BADGES + 18, ARAQUANID
 	end_trainer
 
 	def_trainer MARINA, "Marina"

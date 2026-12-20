@@ -51,7 +51,7 @@
 	def_water_wildmons ROUTE_10_NORTH
 	db 4 percent ; encounter rate
 	wildmon  47, GOLDEEN
-	wildmon  47, GOLDEEN
+	wildmon  47, ARAQUANID
 	wildmon  52, SEAKING
 	wildmon  52, SEAKING
 	end_water_wildmons
@@ -155,7 +155,7 @@
 	def_water_wildmons ROUTE_24
 	db 4 percent ; encounter rate
 	wildmon  48, MAGIKARP
-	wildmon  50, GOLDEEN
+	wildmon  50, ARAQUANID
 	wildmon  52, SEAKING
 	wildmon  52, SEAKING
 	end_water_wildmons
@@ -164,7 +164,7 @@
 	db 4 percent ; encounter rate
 	wildmon  48, MAGIKARP
 	wildmon  50, GOLDEEN
-	wildmon  52, SEAKING
+	wildmon  52, ARAQUANID
 	wildmon  52, SEAKING
 	end_water_wildmons
 
