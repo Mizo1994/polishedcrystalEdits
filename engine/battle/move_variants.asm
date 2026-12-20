@@ -763,11 +763,14 @@ INCLUDE "data/moves/critical_hit_moves.asm"
 CheckHighCritMove::
 ; Carry if the current move has a high critical hit ratio. Crabhammer's slot
 ; does, except as Triple Arrows or High Horsepower; Drill Peck's slot does,
-; except as Meteor Mash; Flame Charge's slot does only as Esper Wing.
+; except as Meteor Mash; Flame Charge's slot does only as Esper Wing; Mud-Slap's
+; slot does only as Twin Beam.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp FLAME_CHARGE_ESPER_WING
 	jmp z, CheckUserIsEsperWingUser
+	cp MUD_SLAP_TWIN_BEAM
+	jmp z, CheckUserIsTwinBeamUser
 	push af
 	ld hl, CriticalHitMoves
 	call IsInByteArray
@@ -872,6 +875,18 @@ CheckUserIsEsperWingUser::
 	ld c, a
 	ld b, [hl]
 	ld hl, EsperWingUsers
+	jmp GetSpeciesAndFormIndexFromHL
+
+CheckUserIsTwinBeamUser::
+; Carry if the user's Mud-Slap is Twin Beam (high critical hit ratio).
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	ld hl, TwinBeamUsers
 	jmp GetSpeciesAndFormIndexFromHL
 
 CheckUserMoveIsSound::

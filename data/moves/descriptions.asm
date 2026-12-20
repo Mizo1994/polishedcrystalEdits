@@ -512,8 +512,8 @@ MudSlapDescription:
 	done
 
 TwinBeamDescription:
-	text "Fires mystical"
-	next "beams. Hits twice."
+	text "Hits twice. High"
+	next "crit ratio."
 	done
 
 OctazookaDescription:
