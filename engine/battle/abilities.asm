@@ -2457,11 +2457,6 @@ ShowUserAbility::
 	call GetBattleVar
 	ld b, a
 	call PerformAbilityGFX
-
-	; The ability is now known (the AI may react to it). Cleared on switch.
-	ld a, BATTLE_VARS_SUBSTATUS1
-	call GetBattleVarAddr
-	set SUBSTATUS_ABILITY_SHOWN, [hl]
 .done
 	jmp PopBCDEHL
 

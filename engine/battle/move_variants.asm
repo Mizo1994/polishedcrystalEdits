@@ -728,15 +728,11 @@ CheckUserMoveIsSound::
 ; Carry if the user's current move is a sound move. Sing and Supersonic are
 ; sound moves unless the user uses them as Hypnosis, Confuse Ray or Sweet Kiss.
 ; Preserves bc, de and hl.
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	; fallthrough
-CheckUserMoveIsSoundA::
-; Carry if move a is a sound move when the current user uses it.
-; Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
 	cp SING_HYPNOSIS_SPORE
 	jr z, .sing
 	cp FAKE_TEARS_METAL_SOUND
@@ -764,10 +760,8 @@ CheckUserMoveIsSoundA::
 
 .sing
 	call .GetUserSpecies
-	push bc
 	ld hl, HypnosisUsers
 	call GetSpeciesAndFormIndexFromHL
-	pop bc
 	jr c, .not_sound
 	ld hl, SporeUsers
 	call GetSpeciesAndFormIndexFromHL
@@ -806,7 +800,7 @@ CheckUserMoveIsMirrorShot::
 	call GetBattleVar
 	cp OCTAZOOKA_MIRROR_SHOT
 	jr nz, .no
-	call CheckUserMoveIsSoundA.GetUserSpecies
+	call CheckUserMoveIsSound.GetUserSpecies
 	ld hl, MirrorShotUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr .done
@@ -828,7 +822,7 @@ CheckUserMoveIsPowder::
 	call GetBattleVar
 	cp SING_HYPNOSIS_SPORE
 	jr nz, .check_list
-	call CheckUserMoveIsSoundA.GetUserSpecies
+	call CheckUserMoveIsSound.GetUserSpecies
 	ld hl, SporeUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr .done
@@ -852,7 +846,7 @@ GetPlayerMoveDisplayCategory::
 	ret nz
 	push bc
 	push hl
-	call CheckUserMoveIsSoundA.GetUserSpecies
+	call CheckUserMoveIsSound.GetUserSpecies
 	ld hl, NightShadeUsers
 	call GetSpeciesAndFormIndexFromHL
 	ld a, [wPlayerMoveStruct + MOVE_CATEGORY]
