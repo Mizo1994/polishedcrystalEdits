@@ -144,6 +144,7 @@ BattleCommandPointers:
 	command armorcannondrop
 	command crabhammergate
 	command raiserandomstathit
+	command meteormashgate
 	command roost
 	command skillswap
 	command trick

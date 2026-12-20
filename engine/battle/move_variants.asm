@@ -56,6 +56,7 @@ INCLUDE "data/pokemon/metal_sound_users.asm"
 INCLUDE "data/pokemon/victory_dance_users.asm"
 INCLUDE "data/pokemon/no_retreat_users.asm"
 INCLUDE "data/pokemon/wyvern_cry_users.asm"
+INCLUDE "data/pokemon/meteor_mash_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -228,6 +229,20 @@ CheckUserIsTripleArrowsUser::
 	push bc
 	call GetMoveUserSpeciesForm
 	ld hl, TripleArrowsUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserIsMeteorMashUser::
+; Carry if the Pokemon using the current move is a Meteor Mash user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, MeteorMashUsers
 	call GetSpeciesAndFormIndexFromHL
 	pop bc
 	pop de
@@ -445,9 +460,12 @@ MoveStatVariants:
 	db FLAME_CHARGE_ESPER_WING
 	dw EsperWingUsers
 	db PSYCHIC, 0
-	db DRILL_PECK_LEAF_BLADE
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	dw LeafBladeUsers
 	db GRASS, 0
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	dw MeteorMashUsers
+	db STEEL, 90
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers
 	db GHOST, 100
@@ -689,8 +707,8 @@ INCLUDE "data/moves/critical_hit_moves.asm"
 
 CheckHighCritMove::
 ; Carry if the current move has a high critical hit ratio. Crabhammer's slot
-; does, except as Triple Arrows or High Horsepower; Flame Charge's slot does
-; only as Esper Wing.
+; does, except as Triple Arrows or High Horsepower; Drill Peck's slot does,
+; except as Meteor Mash; Flame Charge's slot does only as Esper Wing.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp FLAME_CHARGE_ESPER_WING
@@ -701,6 +719,12 @@ CheckHighCritMove::
 	pop bc ; b = move
 	ret nc
 	ld a, b
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	jr nz, .not_drill_peck
+	call CheckUserIsMeteorMashUser
+	ccf
+	ret
+.not_drill_peck
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	scf
 	ret nz
@@ -1214,8 +1238,10 @@ MoveNameVariants:
 	dw PsyshieldBashUsers, .PsyshieldBash
 	db FLAME_CHARGE_ESPER_WING
 	dw EsperWingUsers, .EsperWing
-	db DRILL_PECK_LEAF_BLADE
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	dw LeafBladeUsers, .LeafBlade
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	dw MeteorMashUsers, .MeteorMash
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers, .ShadowBone
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
@@ -1304,6 +1330,7 @@ MoveNameVariants:
 .WoodHammer:  db "Wood Hammer@"
 .Megahorn:    db "Megahorn@"
 .LeafBlade:   db "Leaf Blade@"
+.MeteorMash:  db "Meteor Mash@"
 .ShadowBone:  db "Shadow Bone@"
 .AquaCutter:  db "Aqua Cutter@"
 .TripleArrows: db "TripleArrows@"
@@ -1413,7 +1440,12 @@ GetBarrierFormIndex::
 
 
 GetDrillPeckFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Drill Peck, 1 Leaf Blade.
+; Uses wListMovesSpecies/Form. Returns a = 0 Drill Peck, 1 Leaf Blade,
+; 2 Meteor Mash.
+	ld hl, MeteorMashUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
 	ld hl, LeafBladeUsers
 	jr GetListMovesFormIndex
 
@@ -1826,10 +1858,15 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_ESPER_WING
 	ld hl, EsperWingUsers
 	call z, .check_species_list
-	cp DRILL_PECK_LEAF_BLADE
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	jr nz, .not_drill_peck
 	ld de, ANIM_LEAF_BLADE
 	ld hl, LeafBladeUsers
-	call z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_METEOR_MASH
+	ld hl, MeteorMashUsers
+	call .check_species_list
+.not_drill_peck
 	cp AGILITY_ROCK_POLISH
 	ld de, ANIM_ROCK_POLISH
 	ld hl, RockPolishUsers

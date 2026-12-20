@@ -1927,8 +1927,8 @@ IronFistAbility:
 IsPunchingMove:
 ; Returns z if the used move is a punching move, otherwise nz|nc.
 ; Fury Strikes counts as one (Comet Punch) for CometPunchUsers, Ice Shard
-; (Bullet Punch) for BulletPunchUsers and Shadow Sneak (Mach Punch) for
-; MachPunchUsers.
+; (Bullet Punch) for BulletPunchUsers, Shadow Sneak (Mach Punch) for
+; MachPunchUsers and Drill Peck (Meteor Mash) for MeteorMashUsers.
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	cp FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
@@ -1937,6 +1937,8 @@ IsPunchingMove:
 	jr z, .bullet_punch
 	cp SHADOW_SNEAK_MACH_PUNCH
 	jr z, .mach_punch
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	jr z, .drill_peck
 	ld hl, PunchingMoves
 	call IsInByteArray
 	sbc a
@@ -1949,6 +1951,10 @@ IsPunchingMove:
 
 .mach_punch
 	ld hl, MachPunchUsers
+	jr .check_users
+
+.drill_peck
+	ld hl, MeteorMashUsers
 	jr .check_users
 
 .fury_strikes

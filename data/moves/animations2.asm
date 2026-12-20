@@ -241,6 +241,51 @@ BattleAnim2_RockWrecker:
 	anim_ret
 
 
+BattleAnim2_MeteorMash:
+	; Bullet Punch's flurry of fast steel punches, each one bursting into
+	; stars, then a final comet blow that scatters a ring of stars
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_STARS
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $1, $0
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_BULLET_PUNCH, 140, 44, $0
+	anim_obj ANIM_OBJ_STAR_BURST, 140, 44, $28
+	anim_wait 3
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_BULLET_PUNCH, 112, 46, $0
+	anim_obj ANIM_OBJ_STAR_BURST, 112, 46, $9c
+	anim_wait 3
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_BULLET_PUNCH, 150, 60, $0
+	anim_obj ANIM_OBJ_STAR_BURST, 150, 60, $10
+	anim_wait 3
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_BULLET_PUNCH, 120, 30, $0
+	anim_obj ANIM_OBJ_STAR_BURST, 120, 30, $d0
+	anim_wait 3
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_BULLET_PUNCH, 116, 64, $0
+	anim_obj ANIM_OBJ_STAR_BURST, 116, 64, $e8
+	anim_wait 3
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_BULLET_PUNCH, 132, 68, $0
+	anim_obj ANIM_OBJ_STAR_BURST, 132, 68, $50
+	anim_wait 8
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+.loop
+	anim_obj ANIM_OBJ_STAR_BURST, 136, 56, $5c
+	anim_wait 2
+	anim_obj ANIM_OBJ_STAR_BURST, 136, 56, $e8
+	anim_wait 2
+	anim_obj ANIM_OBJ_STAR_BURST, 136, 56, $d0
+	anim_wait 2
+	anim_obj ANIM_OBJ_STAR_BURST, 136, 56, $1c
+	anim_wait 2
+	anim_loop 2, .loop
+	anim_wait 24
+	anim_ret
+
 BattleAnim2_FellStinger:
 	; Poison Sting with a large stinger. Once it lands in the target, one pass
 	; of the Extrasensory effect plays, with the paralysis sound.

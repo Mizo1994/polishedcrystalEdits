@@ -166,4 +166,5 @@ MoveEffectsPointers:
 	dw CrabhammerEffect
 	dw FakeOut
 	dw RandomUpHit
+	dw DrillPeckEffect
 	assert_table_length NUM_MOVE_EFECTS

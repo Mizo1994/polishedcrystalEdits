@@ -5432,6 +5432,13 @@ BattleCommand_raiserandomstathit:
 	ld b, ATTACK
 .got_stat
 	jmp RaiseStatHit
+BattleCommand_meteormashgate:
+; Only Meteor Mash users get Drill Peck's slot's chance to raise their Attack.
+; For everyone else, skip it (and its effect chance roll).
+	farcall CheckUserIsMeteorMashUser
+	ret c
+	lb bc, posthiteffects_command, 1
+	jmp BattleCommandJump
 
 BattleCommand_lowerstat:
 	ld b, -1
@@ -6940,6 +6947,16 @@ CheckSheerForceNegation:
 	call GetTrueUserIgnorableAbility
 	cp SHEER_FORCE
 	ret nz
+	; Drill Peck's slot only has a secondary effect as Meteor Mash
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	jr nz, .not_drill_peck
+	farcall CheckUserIsMeteorMashUser
+	jr c, .not_drill_peck
+	or 1 ; nz: nothing to negate
+	ret
+.not_drill_peck
 	ld b, effectchance_command
 	call HasBattleCommand
 	ret z
