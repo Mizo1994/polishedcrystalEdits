@@ -79,7 +79,7 @@ RattataAlolanEggSpeciesMoves:
 
 SpearowEggSpeciesMoves:
 	dp SPEAROW, PLAIN_FORM
-	db SHADOW_SNEAK
+	db SHADOW_SNEAK_MACH_PUNCH
 	db FEINT_ATTACK
 	db QUICK_ATTACK
 	db SCARY_FACE_STRING_SHOT
@@ -329,11 +329,11 @@ AbraEggSpeciesMoves:
 
 MachopEggSpeciesMoves:
 	dp MACHOP, PLAIN_FORM
-	db BULLET_PUNCH_ACCELEROCK
+	db ICE_SHARD_BULLET_PUNCH
 	db ENCORE
 	db BULK_UP
 	db LIGHT_SCREEN
-	db MACH_PUNCH
+	db SHADOW_SNEAK_MACH_PUNCH
 	db CLOSE_COMBAT
 	db KNOCK_OFF
 	db $ff
@@ -470,7 +470,7 @@ GrimerPlainEggSpeciesMoves:
 	db MEAN_LOOK_SPIDER_WEB
 	db SCARY_FACE_STRING_SHOT
 	db SHADOW_CLAW
-	db SHADOW_SNEAK
+	db SHADOW_SNEAK_MACH_PUNCH
 	db $ff
 
 GrimerAlolanEggSpeciesMoves:
@@ -480,7 +480,7 @@ GrimerAlolanEggSpeciesMoves:
 	db MEAN_LOOK_SPIDER_WEB
 	db SCARY_FACE_STRING_SHOT
 	db PURSUIT
-	db SHADOW_SNEAK
+	db SHADOW_SNEAK_MACH_PUNCH
 	db $ff
 
 ShellderEggSpeciesMoves:
@@ -497,7 +497,7 @@ ShellderEggSpeciesMoves:
 
 GastlyEggSpeciesMoves:
 	dp GASTLY, PLAIN_FORM
-	db SHADOW_SNEAK
+	db SHADOW_SNEAK_MACH_PUNCH
 	db DISABLE
 	db HAZE
 	db PERISH_SONG
@@ -558,7 +558,7 @@ CuboneEggSpeciesMoves:
 	db SCREECH
 	db ROCK_SLIDE
 	db SWORDS_DANCE
-	db IRON_HEAD
+	db IRON_HEAD_HYPER_FANG
 	db $ff
 
 LickitungEggSpeciesMoves:
@@ -959,7 +959,7 @@ PinecoEggSpeciesMoves:
 DunsparceEggSpeciesMoves:
 	dp DUNSPARCE, NO_FORM
 	db AGILITY_ROCK_POLISH
-	db SHADOW_SNEAK
+	db SHADOW_SNEAK_MACH_PUNCH
 	db BITE
 	db RAGE
 	db ANCIENTPOWER
@@ -1032,7 +1032,7 @@ SneaselEggSpeciesMoves:
 	db COUNTER
 	db REFLECT
 	db ICICLE_CRASH
-	db ICE_SHARD
+	db ICE_SHARD_BULLET_PUNCH
 	db $ff
 
 SneaselHisuianEggSpeciesMoves:
@@ -1162,7 +1162,7 @@ PhanpyEggSpeciesMoves:
 	db BODY_SLAM
 	db ANCIENTPOWER
 	db GUNK_SHOT
-	db ICE_SHARD
+	db ICE_SHARD_BULLET_PUNCH
 	db ENCORE
 	db HEAD_SMASH
 	db $ff
@@ -1178,9 +1178,9 @@ StantlerEggSpeciesMoves:
 
 TyrogueEggSpeciesMoves:
 	dp TYROGUE, PLAIN_FORM
-	db BULLET_PUNCH_ACCELEROCK
+	db ICE_SHARD_BULLET_PUNCH
 	db HI_JUMP_KICK
-	db MACH_PUNCH
+	db SHADOW_SNEAK_MACH_PUNCH
 	db PURSUIT
 	db RAPID_SPIN
 	db $ff
@@ -1208,7 +1208,7 @@ MagbyEggSpeciesMoves:
 	db FLARE_BLITZ_WAVE_CRASH
 	db FOCUS_ENERGY
 	db KARATE_CHOP
-	db MACH_PUNCH
+	db SHADOW_SNEAK_MACH_PUNCH
 	db SCREECH
 	db $ff
 
@@ -1229,7 +1229,7 @@ LarvitarEggSpeciesMoves:
 	db SNARL ;SNARL
 	db OUTRAGE
 	db ANCIENTPOWER
-	db IRON_HEAD
+	db IRON_HEAD_HYPER_FANG
 	db THUNDER_WAVE_GLARE
 	db $ff
 
@@ -1315,7 +1315,7 @@ GibleEggSpeciesMoves:
 	db DOUBLE_EDGE
 	db DRAGONBREATH
 	db FIRE_PUNCH_FIRE_FANG
-	db IRON_HEAD
+	db IRON_HEAD_HYPER_FANG
 	db METAL_CLAW
 	db OUTRAGE
 	db SCARY_FACE_STRING_SHOT
@@ -1328,7 +1328,7 @@ RioluEggSpeciesMoves:
 	db BITE
 	db HI_JUMP_KICK
 	db HONE_CLAWS
-	db MACH_PUNCH
+	db SHADOW_SNEAK_MACH_PUNCH
 	db $ff
 
 AbsolEggSpeciesMoves:
@@ -1460,7 +1460,7 @@ ShinxEggSpeciesMoves:
 
 CroagunkEggSpeciesMoves:
 	dp CROAGUNK, PLAIN_FORM
-	db BULLET_PUNCH_ACCELEROCK
+	db ICE_SHARD_BULLET_PUNCH
 	db COUNTER
 	db CROSS_CHOP
 	db HEADBUTT
@@ -1491,7 +1491,7 @@ RaltsEggSpeciesMoves:
 	db DISABLE
 	db MEAN_LOOK_SPIDER_WEB
 	db WILL_O_WISP
-	db SHADOW_SNEAK
+	db SHADOW_SNEAK_MACH_PUNCH
 	db $ff
 
 OshawottEggSpeciesMoves:
@@ -1642,7 +1642,7 @@ NumelEggSpeciesMoves:
 	db ANCIENTPOWER
 	db DEFENSE_CURL_WITHDRAW_HARDEN
 	db ROLLOUT
-	db IRON_HEAD
+	db IRON_HEAD_HYPER_FANG
 	db STOMP
 	db SCARY_FACE_STRING_SHOT
 	db $ff
@@ -1691,8 +1691,8 @@ SkiddoEggSpeciesMoves:
 
 PanchamEggSpeciesMoves:
 	dp PANCHAM, PLAIN_FORM
-	db BULLET_PUNCH_ACCELEROCK
-	db MACH_PUNCH
+	db ICE_SHARD_BULLET_PUNCH
+	db SHADOW_SNEAK_MACH_PUNCH
 	db PURSUIT
 	db $ff
 

@@ -505,6 +505,28 @@ GetMoveDesc:
 	ret
 
 .not_rock_throw
+	cp ICE_SHARD_BULLET_PUNCH
+	jr nz, .not_ice_shard
+	; Ice Shard's slot doubles as Bullet Punch
+	farcall GetIceShardFormIndex
+	and a
+	ld hl, IceShardDescription
+	ret z
+	ld hl, BulletPunchDescription
+	ret
+
+.not_ice_shard
+	cp SHADOW_SNEAK_MACH_PUNCH
+	jr nz, .not_shadow_sneak
+	; Shadow Sneak's slot doubles as Mach Punch
+	farcall GetShadowSneakFormIndex
+	and a
+	ld hl, ShadowSneakDescription
+	ret z
+	ld hl, MachPunchDescription
+	ret
+
+.not_shadow_sneak
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer
 	; Gigaton Hammer's slot doubles as Meteor Assault and Rock Wrecker

@@ -1918,7 +1918,7 @@ MegaLauncherAbility:
 	ret c
 	ld hl, LauncherMoves
 	ln b, 3, 2 ; x1.5
-	jr MoveBoostAbility
+	jp MoveBoostAbility
 
 INCLUDE "data/moves/bullet_moves.asm"
 INCLUDE "data/moves/launcher_moves.asm"
@@ -1932,22 +1932,39 @@ IronFistAbility:
 
 IsPunchingMove:
 ; Returns z if the used move is a punching move, otherwise nz|nc.
-; Fury Strikes counts as one (Comet Punch) for CometPunchUsers.
+; Fury Strikes counts as one (Comet Punch) for CometPunchUsers, Ice Shard
+; (Bullet Punch) for BulletPunchUsers and Shadow Sneak (Mach Punch) for
+; MachPunchUsers.
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	cp FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	jr z, .fury_strikes
+	cp ICE_SHARD_BULLET_PUNCH
+	jr z, .bullet_punch
+	cp SHADOW_SNEAK_MACH_PUNCH
+	jr z, .mach_punch
 	ld hl, PunchingMoves
 	call IsInByteArray
 	sbc a
 	inc a
 	ret
 
+.bullet_punch
+	ld hl, BulletPunchUsers
+	jr .check_users
+
+.mach_punch
+	ld hl, MachPunchUsers
+	jr .check_users
+
 .fury_strikes
+	ld hl, CometPunchUsers
+.check_users
 	push bc
 	push de
+	push hl
 	call GetMoveUserSpeciesForm
-	ld hl, CometPunchUsers
+	pop hl
 	farcall CheckSpeciesInList
 	pop de
 	pop bc
@@ -1993,7 +2010,8 @@ MoveBoostAbility:
 	jmp MultiplyAndDivide
 
 StrongJawAbility:
-; 150% damage for biting moves (and the elemental fangs for ElemFangUsers)
+; 150% damage for biting moves (and the elemental fangs for ElemFangUsers,
+; Iron Head's slot for HyperFangUsers)
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	ld hl, BitingMoves
@@ -2003,17 +2021,25 @@ StrongJawAbility:
 	jr c, .boost
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
+	cp IRON_HEAD_HYPER_FANG
+	jr z, .hyper_fang
 	cp THUNDERPUNCH_THUNDER_FANG
 	jr z, .elem_fang
 	cp FIRE_PUNCH_FIRE_FANG
 	jr z, .elem_fang
 	cp ICE_PUNCH_ICE_FANG
 	ret nz
+.hyper_fang
+	ld hl, HyperFangUsers
+	jr .check_users
 .elem_fang
+	ld hl, ElemFangUsers
+.check_users
 	push bc
 	push de
+	push hl
 	call GetMoveUserSpeciesForm
-	ld hl, ElemFangUsers
+	pop hl
 	farcall CheckSpeciesInList
 	pop de
 	pop bc
