@@ -3329,6 +3329,7 @@ endc
 	learnset 22, KARATE_CHOP ; Electro Ball → egg move
 	learnset 26, LIGHT_SCREEN
 	learnset 29, THUNDERPUNCH_THUNDER_FANG
+	learnset 33, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 36, SCREECH ; Discharge → Screech
 	learnset 39, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 42, CROSS_CHOP ; Screech → new move
@@ -3627,6 +3628,7 @@ endc
 	learnset 7, PSYBEAM
 	learnset 12, AGILITY_ROCK_POLISH
 	learnset 18, FRESH_SNACK_RECOVER
+	learnset 20, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 23, GROWTH_WORK_UP ; Magnet Rise → new move
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
@@ -3809,6 +3811,7 @@ endc
 	learnset 36, AGILITY_ROCK_POLISH ; Charge → Agility
 	learnset 40, SIGNAL_BEAM
 	learnset 43, THUNDERBOLT ; Agility → TM move
+	learnset 47, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 50, DRILL_PECK_LEAF_BLADE ; Discharge → Drill Peck
 	learnset 57, RAIN_DANCE
 	learnset 64, LIGHT_SCREEN
@@ -3986,6 +3989,7 @@ endc
 	learnset 6, RAZOR_LEAF
 	learnset 9, POISONPOWDER
 	learnset 12, HEALINGLIGHT ; Synthesis → similar move
+	learnset 14, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 15, SING_HYPNOSIS_SPORE
 	learnset 17, REFLECT
 	learnset 17, LIGHT_SCREEN
@@ -4010,6 +4014,7 @@ endc
 	learnset 6, RAZOR_LEAF
 	learnset 9, POISONPOWDER
 	learnset 12, HEALINGLIGHT ; Synthesis → similar move
+	learnset 14, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 15, SING_HYPNOSIS_SPORE
 	learnset 18, REFLECT
 	learnset 18, LIGHT_SCREEN
@@ -4034,6 +4039,7 @@ endc
 	learnset 6, RAZOR_LEAF
 	learnset 9, POISONPOWDER
 	learnset 12, HEALINGLIGHT ; Synthesis → similar move
+	learnset 14, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 15, SING_HYPNOSIS_SPORE
 	learnset 18, REFLECT
 	learnset 18, LIGHT_SCREEN
@@ -5445,6 +5451,7 @@ endc
 	learnset 10, FEINT_ATTACK
 	learnset 14, ICE_SHARD_BULLET_PUNCH ; Icy Wind → Ice Shard
 	learnset 16, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes → similar move
+	learnset 18, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 20, AGILITY_ROCK_POLISH
 	learnset 22, METAL_CLAW
 	learnset 25, HONE_CLAWS
@@ -5467,6 +5474,7 @@ endc
 	learnset 10, FEINT_ATTACK
 	learnset 14, LOW_KICK ; Rock Smash → Low Kick
 	learnset 16, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes → similar move
+	learnset 18, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 20, AGILITY_ROCK_POLISH
 	learnset 22, METAL_CLAW
 	learnset 25, HONE_CLAWS
@@ -5866,6 +5874,7 @@ endc
 	learnset 7, PSYBEAM
 	learnset 12, AGILITY_ROCK_POLISH
 	learnset 18, FRESH_SNACK_RECOVER
+	learnset 20, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 23, GROWTH_WORK_UP ; Magnet Rise → new move
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
@@ -5983,6 +5992,7 @@ evos_attacks Smeargle
 	learnset 22, KARATE_CHOP ; Electro Ball → egg move
 	learnset 26, LIGHT_SCREEN
 	learnset 29, THUNDERPUNCH_THUNDER_FANG
+	learnset 31, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 33, SCREECH ; Discharge → Screech
 	learnset 36, CROSS_CHOP ; Screech → new move
 	learnset 40, THUNDERBOLT
@@ -6427,6 +6437,7 @@ evos_attacks Smeargle
 	learnset 10, FEINT_ATTACK
 	learnset 14, ICE_SHARD_BULLET_PUNCH ; Icy Wind → Ice Shard
 	learnset 16, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes → similar move
+	learnset 18, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 20, NASTY_PLOT
 	learnset 22, METAL_CLAW
 	learnset 25, HONE_CLAWS
@@ -6543,6 +6554,7 @@ evos_attacks Smeargle
 	learnset 22, KARATE_CHOP ; Electro Ball → egg move
 	learnset 26, LIGHT_SCREEN
 	learnset 29, THUNDERPUNCH_THUNDER_FANG
+	learnset 33, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 36, SCREECH ; Discharge → Screech
 	learnset 39, SIGNAL_BEAM
 	learnset 42, CROSS_CHOP ; Screech → new move
@@ -6687,6 +6699,7 @@ endc
 	learnset 7, PSYBEAM
 	learnset 12, AGILITY_ROCK_POLISH
 	learnset 18, FRESH_SNACK_RECOVER
+	learnset 20, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 23, GROWTH_WORK_UP ; Magnet Rise → new move
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
@@ -6895,6 +6908,7 @@ endc
 	learnset 1, LEER
 	learnset 1, LICK
 	learnset 1, HEALINGLIGHT ; Moonlight → similar move
+	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 8, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes → similar move
 	learnset 15, FEINT_ATTACK
 	learnset 18, TAUNT
@@ -6919,6 +6933,7 @@ endc
 	learnset 10, FEINT_ATTACK
 	learnset 14, LOW_KICK ; Rock Smash → Low Kick
 	learnset 16, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes → similar move
+	learnset 18, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 20, AGILITY_ROCK_POLISH
 	learnset 22, METAL_CLAW
 	learnset 25, HONE_CLAWS
@@ -7955,6 +7970,7 @@ endc
 	learnset 13, DRAGON_RAGE
 	learnset 15, POISON_FANG
 	learnset 16, POISON_STING
+	learnset 18, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 21, DOUBLE_SLAP
 	learnset 24, FIRE_SPIN_INFESTATION
 	learnset 28, TAUNT
@@ -7974,6 +7990,7 @@ endc
 	learnset 13, DRAGON_RAGE
 	learnset 15, POISON_FANG
 	learnset 16, POISON_STING
+	learnset 18, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 21, DOUBLE_SLAP
 	learnset 24, FIRE_SPIN_INFESTATION
 	learnset 28, TAUNT
@@ -8599,6 +8616,7 @@ endc
 	learnset 5, STUN_SPORE
 	learnset 5, POISONPOWDER
 	learnset 8, LEECH_SEED
+	learnset 10, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 12, HEADBUTT
 	learnset 16, MEGA_DRAIN
 	learnset 22, GROWTH_WORK_UP
@@ -8614,6 +8632,7 @@ endc
 	learnset 1, HEADBUTT
 	learnset 1, MEGA_DRAIN
 	learnset 1, GROWTH_WORK_UP
+	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 28, REVERSAL
 	learnset 40, SING_HYPNOSIS_SPORE
 	learnset 41, DRAIN_PUNCH
@@ -8627,6 +8646,7 @@ endc
 	learnset 1, ENDURE
 	learnset 16, QUICK_ATTACK
 	learnset 20, GROWTH_WORK_UP
+	learnset 23, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 26, BATON_PASS
 	learnset 33, AGILITY_ROCK_POLISH
 	learnset 36, DOUBLE_KICK
@@ -8642,6 +8662,7 @@ endc
 	learnset 1, ENDURE
 	learnset 16, QUICK_ATTACK
 	learnset 20, GROWTH_WORK_UP
+	learnset 23, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 26, BATON_PASS
 	learnset 33, AGILITY_ROCK_POLISH
 	learnset 36, DOUBLE_KICK
@@ -8701,6 +8722,7 @@ endc
 	learnset 9, FEINT_ATTACK
 	learnset 12, HEADBUTT
 	learnset 16, SWAGGER
+	learnset 20, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 23, PURSUIT
 	learnset 30, TAUNT
 	learnset 34, SCARY_FACE_STRING_SHOT
@@ -8719,6 +8741,7 @@ endc
 	learnset 1, SWAGGER
 	learnset 1, PURSUIT
 	learnset 1, SCARY_FACE_STRING_SHOT
+	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 30, TAUNT
 	learnset 37, DRAIN_PUNCH ; non-canon
 	learnset 43, CRUNCH
@@ -9774,6 +9797,7 @@ endc
 	learnset 1, LEER
 	learnset 5, CONFUSION
 	learnset 9, DISARM_VOICE
+	learnset 11, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 13, LIGHT_SCREEN
 	learnset 13, REFLECT
 	learnset 17, PSYBEAM
@@ -9789,6 +9813,7 @@ endc
 	learnset 1, DISARM_VOICE
 	learnset 1, LIGHT_SCREEN
 	learnset 1, REFLECT
+	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 17, PSYBEAM
 	learnset 21, CHARM
 	learnset 25, SAFEGUARD
@@ -9806,6 +9831,7 @@ endc
 	learnset 1, DISARM_VOICE
 	learnset 1, LIGHT_SCREEN
 	learnset 1, REFLECT
+	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 17, PSYBEAM
 	learnset 21, CHARM
 	learnset 25, SUCKER_PUNCH
