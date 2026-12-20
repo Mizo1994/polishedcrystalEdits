@@ -743,25 +743,6 @@ BattleAnim_Flamethrower:
 	anim_wait 16
 	anim_ret
 
-BattleAnim_MysticFire:
-	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
-	anim_2gfx ANIM_GFX_STATUS, ANIM_GFX_FIRE
-	anim_sound 0, 0, SFX_KINESIS
-	anim_obj ANIM_OBJ_CHICK,   5, 4,   7, 0, $15
-	anim_obj ANIM_OBJ_CHICK,   5, 4,   7, 0, $aa
-	anim_obj ANIM_OBJ_CHICK,   5, 4,   7, 0, $bf
-	anim_wait 40
-	anim_sound 6, 2, SFX_SLUDGE_BOMB
-	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $0
-	anim_wait 8
-	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $0
-	anim_wait 8
-	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $0
-	anim_wait 8
-	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $0
-	anim_wait 48
-	anim_ret
-
 BattleAnim_FireBlast:
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_FIRE
 	anim_1gfx ANIM_GFX_FIRE

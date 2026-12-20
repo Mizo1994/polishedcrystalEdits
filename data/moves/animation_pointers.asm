@@ -226,7 +226,7 @@ BattleAnimations::
 	fardw BattleAnim_SacredFire
 	fardw BattleAnim_Magnitude
 	fardw BattleAnim_Dynamicpunch
-	fardw BattleAnim_MysticFire
+	fardw2 BattleAnim2_MysticFire
 	fardw BattleAnim_Dragonbreath
 	fardw BattleAnim_BatonPass
 	fardw BattleAnim_Encore

@@ -1837,3 +1837,41 @@ BattleAnim2_WaveCrash:
 	anim_wait 34
 	anim_clearobjs
 	anim_ret
+
+BattleAnim2_MysticFire:
+; The user gathers a psychic glow, then breathes a stream of magenta flames
+; that bursts into mystic fire on the target.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PINK
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_PURPLE
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGON_FIRE
+	anim_2gfx ANIM_GFX_FIRE, ANIM_GFX_SHINE
+	anim_sound 0, 0, SFX_PSYCHIC
+	anim_obj ANIM_OBJ_GLIMMER, 44, 96, $0
+	anim_wait 24
+	anim_sound 6, 2, SFX_EMBER
+	anim_obj ANIM_OBJ_FLAMETHROWER,   8, 0,  11, 4, $3
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLAMETHROWER,   9, 3,  10, 6, $5
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLAMETHROWER,  10, 5,  10, 1, $7
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLAMETHROWER,  12, 0,   9, 4, $9
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLAMETHROWER,  13, 2,   8, 7, $b
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLAMETHROWER,  14, 4,   8, 2, $c
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLAMETHROWER,  15, 6,   7, 5, $a
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLAMETHROWER, -15, 0,   7, 0, $8
+	anim_wait 16
+	anim_sound 0, 1, SFX_EMBER
+	anim_wait 16
+	anim_clearobjs
+.loop
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $0
+	anim_wait 8
+	anim_loop 5, .loop
+	anim_wait 40
+	anim_ret
