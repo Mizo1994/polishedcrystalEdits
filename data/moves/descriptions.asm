@@ -441,10 +441,14 @@ FlameChargeDescription:
 	done
 
 AncientpowerDescription:
-RageDescription:
 StrengthDescription:
 	text "An attack that may"
 	next "raise all stats."
+	done
+
+RageDescription:
+	text "May raise one of"
+	next "the user's stats."
 	done
 
 CloseCombatDescription:

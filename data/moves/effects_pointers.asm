@@ -165,4 +165,5 @@ MoveEffectsPointers:
 	dw ArmorCannonEffect
 	dw CrabhammerEffect
 	dw FakeOut
+	dw RandomUpHit
 	assert_table_length NUM_MOVE_EFECTS
