@@ -679,7 +679,6 @@ RunHitAbilities:
 
 EnemyHitAbilitiesNonfainted:
 	dbw JUSTIFIED, JustifiedAbility
-	dbw THERMAL_EXCHANGE, ThermalExchangeAbility
 	dbw RATTLED, RattledAbility
 	dbw WEAK_ARMOR, WeakArmorAbility
 EnemyHitAbilities:
@@ -1051,6 +1050,7 @@ NullificationAbilities:
 	dbw LIGHTNING_ROD, LightningRodAbility
 	dbw MOTOR_DRIVE, MotorDriveAbility
 	dbw SAP_SIPPER, SapSipperAbility
+	dbw THERMAL_EXCHANGE, SapSipperAbility ; Fire immunity, Attack up
 	dbw WIND_RIDER, WindRiderAbility
 	dbw VOLT_ABSORB, VoltAbsorbAbility
 	dbw WATER_ABSORB, WaterAbsorbAbility
@@ -1110,12 +1110,6 @@ JustifiedAbility:
 	; only for dark type moves
 	ld a, c
 	cp DARK
-	ret nz
-	jr AttackUpAbility
-ThermalExchangeAbility:
-	; only for fire type moves
-	ld a, c
-	cp FIRE
 	ret nz
 	jr AttackUpAbility
 MoxieAbility:

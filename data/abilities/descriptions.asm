@@ -1015,8 +1015,8 @@ ResoluteGuardDescription:
 	done
 
 ThermalExchangeDescription:
-	text "Prevents burns."
-	next "Fire hit: Atk up."
+	text "No burns. Absorbs"
+	next "Fire to up Attack."
 	done
 
 TriageDescription:
