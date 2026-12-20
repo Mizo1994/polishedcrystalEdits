@@ -1734,10 +1734,17 @@ BattleAnim2_BitterMalice:
 	anim_ret
 
 BattleAnim2_Infestation:
-	; a swarm of bugs: one by one, buzzing insects appear right on the target
-	; and crawl all over it in small, fast loops, then the swarm swells, the
-	; screen shakes and the target writhes under the bugs.
-	anim_1gfx ANIM_GFX_INFESTATION
+	; a swarm of bugs: grey scent puffs drift over the target, then buzzing
+	; insects appear one by one right on it and crawl all over it in small,
+	; fast loops; the swarm swells, the screen shakes and Bug Buzz waves
+	; ripple out from the target.
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_GRAY
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_PALE_LIME
+	anim_3gfx ANIM_GFX_INFESTATION, ANIM_GFX_MISC, ANIM_GFX_BUG_BUZZ
+	anim_sound 0, 1, SFX_SWEET_SCENT_2
+	anim_obj ANIM_OBJ_COTTON, 136, 40, $15
+	anim_obj ANIM_OBJ_COTTON, 136, 40, $35
+	anim_wait 8
 	anim_sound 0, 1, SFX_INFESTATION
 	anim_obj ANIM_OBJ_INFESTATION_BUG, 132, 44, $06
 	anim_wait 4
@@ -1749,19 +1756,24 @@ BattleAnim2_Infestation:
 	anim_wait 4
 	anim_obj ANIM_OBJ_INFESTATION_BUG, 120, 36, $26
 	anim_wait 4
-	anim_obj ANIM_OBJ_INFESTATION_BUG, 136, 26, $a4
-	anim_wait 4
 	anim_obj ANIM_OBJ_INFESTATION_BUG, 154, 48, $65
-	anim_wait 4
-	anim_obj ANIM_OBJ_INFESTATION_BUG, 112, 48, $e5
-	anim_wait 4
-	anim_obj ANIM_OBJ_INFESTATION_BUG, 132, 62, $36
 	anim_wait 8
 	anim_sound 0, 1, SFX_INFESTATION
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $0
-	anim_wait 48
+.buzz
+	anim_obj ANIM_OBJ_BUG_BUZZ, 124, 52, $28
+	anim_wait 8
+	anim_obj ANIM_OBJ_BUG_BUZZ, 140, 60, $38
+	anim_wait 8
+	anim_loop 3, .buzz
 	anim_sound 0, 1, SFX_INFESTATION
-	anim_wait 40
+.buzz2
+	anim_obj ANIM_OBJ_BUG_BUZZ, 124, 52, $28
+	anim_wait 8
+	anim_obj ANIM_OBJ_BUG_BUZZ, 140, 60, $38
+	anim_wait 8
+	anim_loop 2, .buzz2
+	anim_wait 8
 	anim_clearobjs
 	anim_wait 1
 	anim_ret
