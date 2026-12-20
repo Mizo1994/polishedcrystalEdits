@@ -4886,14 +4886,14 @@ BattleAnim_Return:
 	anim_call BattleAnim_ShowMon_0
 	anim_ret
 
-BattleAnim_Psystrike:
-	anim_4gfx ANIM_GFX_PSYSTRIKE, ANIM_GFX_CHARGE, ANIM_GFX_GLOW, ANIM_GFX_SPEED
+BattleAnim_Psyshock:
+	anim_4gfx ANIM_GFX_PSYSHOCK, ANIM_GFX_CHARGE, ANIM_GFX_GLOW, ANIM_GFX_SPEED
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_TRI_COLOR
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $1, $0
 	anim_bgeffect ANIM_BG_CYCLE_BGPALS_INVERTED, $0, $6, $0
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $4, $0
 	anim_sound 0, 0, SFX_BIND
-	anim_obj ANIM_OBJ_PSYSTRIKE_BALL, 64, 88, $12
+	anim_obj ANIM_OBJ_PSYSHOCK_BALL, 64, 88, $12
 	anim_wait 32
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $6, $1
 	anim_sound 0, 1, SFX_PSYCHIC

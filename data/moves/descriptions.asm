@@ -217,7 +217,7 @@ MoveDescriptions::
 	dw SleepTalkDescription
 	dw HealBellDescription
 	dw ReturnDescription
-	dw PsystrikeDescription
+	dw PsyshockDescription
 	dw BugBuzzDescription
 	dw SafeguardDescription
 	dw PainSplitDescription
@@ -1298,9 +1298,9 @@ ReturnDescription:
 	next "based on loyalty."
 	done
 
-PsystrikeDescription:
-	text "A wave that does"
-	next "physical damage."
+PsyshockDescription:
+	text "A wave that hits"
+	next "the foe's Defense."
 	done
 
 PainSplitDescription:

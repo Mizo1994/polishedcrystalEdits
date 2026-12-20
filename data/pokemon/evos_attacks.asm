@@ -639,6 +639,7 @@ endc
 	learnset 1, THUNDERBOLT
 	learnset 1, PSYCHIC_M ; evolution move
 	learnset 1, REVERSAL ; Sw/Sh move
+	learnset 1, PSYSHOCK
 	learnset 44, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 50, WILD_CHARGE
 	learnset 53, LIGHT_SCREEN
@@ -854,6 +855,7 @@ endc
 	learnset 34, REFLECT ; Cosmic Power → TM move
 	learnset 37, LIGHT_SCREEN ; Lucky Chant → TM move
 	learnset 38, CAPTIVATE ; new move
+	learnset 38, PSYSHOCK
 	learnset 40, BODY_SLAM
 	learnset 42, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 43, HEALINGLIGHT ; Moonlight → similar move
@@ -874,6 +876,7 @@ endc
 	learnset 1, MYSTIC_FIRE
 	learnset 1, CAPTIVATE ; new move
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
+	learnset 1, PSYSHOCK
 	learnset 49, BELLY_DRUM ; Gravity → egg move
 	learnset 50, EXTRASENSORY ; Meteor Mash → new move
 	learnset 55, HEAL_BELL ; Healing Wish → HGSS tutor move
@@ -941,6 +944,7 @@ endc
 	learnset 1, SAFEGUARD
 	learnset 1, MYSTIC_FIRE ; evolution move
 	learnset 1, CAPTIVATE ; pre-evolution move
+	learnset 1, PSYSHOCK
 	learnset 25, FIRE_SPIN_INFESTATION
 	learnset 35, WILL_O_WISP
 	learnset 46, FIRE_BLAST
@@ -956,6 +960,7 @@ endc
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, SAFEGUARD
 	learnset 1, CAPTIVATE ; pre-evolution move
+	learnset 1, PSYSHOCK
 	learnset 17, ICE_SHARD_BULLET_PUNCH
 	learnset 32, AURORA_BEAM
 	learnset 50, BLIZZARD
@@ -980,6 +985,7 @@ endc
 	learnset 30, REST
 	learnset 32, BODY_SLAM
 	learnset 35, GYRO_BALL
+	learnset 36, PSYSHOCK
 	learnset 38, HEAL_BELL ; Mimic → HGSS tutor move
 	learnset 40, WISH
 	learnset 41, HYPER_VOICE
@@ -997,6 +1003,7 @@ endc
 	learnset 1, WISH
 	learnset 1, CAPTIVATE ; new move
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
+	learnset 1, PSYSHOCK
 	learnset 50, PERISH_SONG
 	learnset 60, MOONBLAST
 
@@ -1415,6 +1422,7 @@ endc
 	learnset 34, PSYBEAM ; Psych Up → egg move
 	learnset 37, AMNESIA
 	learnset 40, HYDRO_PUMP_ARMOR_CANNON
+	learnset 40, PSYSHOCK
 	learnset 42, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 43, NASTY_PLOT ; Wonder Room → SV TM move
 	learnset 46, PSYCHIC_M ; TM move
@@ -1440,6 +1448,7 @@ endc
 	learnset 36, PSYBEAM ; Psych Up → egg move
 	learnset 41, AMNESIA
 	learnset 46, HYDRO_PUMP_ARMOR_CANNON
+	learnset 46, PSYSHOCK
 	learnset 48, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 51, NASTY_PLOT ; Wonder Room → SV TM move
 	learnset 56, PSYCHIC_M ; TM move
@@ -1631,6 +1640,7 @@ endc
 	learnset 1, TELEPORT
 	learnset 10, HIDDEN_POWER
 	learnset 30, SIGNAL_BEAM ; SIGNAL BEAM
+	learnset 30, PSYSHOCK
 
 	evos_attacks Kadabra
 	evo_data EVOLVE_TRADE, LINKING_CORD, ALAKAZAM
@@ -1645,6 +1655,7 @@ endc
 	learnset 26, REFLECT
 	learnset 28, LIGHT_SCREEN ; Psycho Cut → egg move
 	learnset 30, SIGNAL_BEAM ; SIGNAL BEAM
+	learnset 30, PSYSHOCK
 	learnset 31, FRESH_SNACK_RECOVER
 	learnset 33, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Telekinesis → egg move
 	learnset 36, BATON_PASS ; Ally Switch → new move
@@ -1666,6 +1677,7 @@ endc
 	learnset 26, REFLECT
 	learnset 28, LIGHT_SCREEN ; Psycho Cut → egg move
 	learnset 30, SIGNAL_BEAM ; SIGNAL BEAM
+	learnset 30, PSYSHOCK
 	learnset 31, FRESH_SNACK_RECOVER
 	learnset 33, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Telekinesis → egg move
 	learnset 36, BATON_PASS ; Ally Switch → new move
@@ -2097,6 +2109,7 @@ endc
 	learnset 28, WATER_PULSE
 	learnset 32, ZEN_HEADBUTT
 	learnset 36, SAFEGUARD ; Slack Off → egg move
+	learnset 40, PSYSHOCK
 	learnset 41, AMNESIA
 	learnset 45, PSYCHIC_M
 	learnset 49, RAIN_DANCE
@@ -2117,6 +2130,7 @@ endc
 	learnset 28, WATER_PULSE
 	learnset 32, ZEN_HEADBUTT
 	learnset 36, SAFEGUARD ; Slack Off → egg move
+	learnset 40, PSYSHOCK
 	learnset 41, AMNESIA
 	learnset 45, PSYCHIC_M
 	learnset 49, RAIN_DANCE
@@ -2136,6 +2150,7 @@ endc
 	learnset 28, WATER_PULSE
 	learnset 32, ZEN_HEADBUTT
 	learnset 36, SAFEGUARD ; Slack Off → egg move
+	learnset 40, PSYSHOCK
 	learnset 43, AMNESIA
 	learnset 49, PSYCHIC_M
 	learnset 55, RAIN_DANCE
@@ -2155,6 +2170,7 @@ endc
 	learnset 28, WATER_PULSE
 	learnset 32, ZEN_HEADBUTT
 	learnset 36, SAFEGUARD ; Slack Off → egg move
+	learnset 40, PSYSHOCK
 	learnset 43, AMNESIA
 	learnset 49, PSYCHIC_M
 	learnset 55, RAIN_DANCE
@@ -2601,7 +2617,7 @@ endc
 	learnset 45, SWAGGER
 	learnset 49, PSYCHIC_M
 	learnset 53, NASTY_PLOT
-	learnset 57, TOXIC ; Psyshock → TM move
+	learnset 57, PSYSHOCK
 	learnset 61, FUTURE_SIGHT_METEOR_SHOWER
 
 	evos_attacks Hypno
@@ -2624,7 +2640,7 @@ endc
 	learnset 45, SWAGGER
 	learnset 49, PSYCHIC_M
 	learnset 53, NASTY_PLOT
-	learnset 57, TOXIC ; Psyshock → TM move
+	learnset 57, PSYSHOCK
 	learnset 61, FUTURE_SIGHT_METEOR_SHOWER
 
 	evos_attacks Krabby
@@ -2780,6 +2796,7 @@ endc
 	learnset 30, GIGA_DRAIN ; Barrage → new move
 	learnset 33, ANCIENTPOWER ; Worry Seed → HGSS tutor move
 	learnset 37, HEALINGLIGHT ; Natural Gift → new move
+	learnset 40, PSYSHOCK
 	learnset 43, SOLAR_BEAM
 	learnset 47, EXTRASENSORY
 	learnset 50, PSYCHIC_M ; Bestow → TM move
@@ -2791,6 +2808,7 @@ endc
 	learnset 1, STOMP ; evolution move
 	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 17, LOW_KICK ; Psyshock → HGSS tutor move
+	learnset 17, PSYSHOCK
 	learnset 27, ZEN_HEADBUTT ; Egg Bomb → tutor move
 	learnset 32, PSYCHO_CUT
 	learnset 37, POWER_WHIP_WOOD_HAMMER ; Wood Hammer
@@ -2807,6 +2825,7 @@ endc
 	learnset 1, DRAGON_PULSE_POLLEN_PUFF ; evolution move
 	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 17, DRAGON_RAGE ; Psyshock → new move
+	learnset 17, PSYSHOCK
 	learnset 27, ZEN_HEADBUTT ; Egg Bomb → tutor move
 	learnset 32, PSYCHO_CUT
 	learnset 37, POWER_WHIP_WOOD_HAMMER ; Wood Hammer
@@ -3248,6 +3267,7 @@ endc
 	learnset 1, SWIFT
 	learnset 1, DIG_PHANTOM_FORCE_DIVE
 	learnset 1, PSYCHO_CUT
+	learnset 1, PSYSHOCK
 	learnset 19, PSYBEAM
 	learnset 26, EXTRASENSORY
 	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
@@ -3272,6 +3292,7 @@ endc
 	learnset 27, FIRE_SPIN_INFESTATION ; new move
 	learnset 29, SUBSTITUTE
 	learnset 32, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Recycle → egg move
+	learnset 32, PSYSHOCK
 	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 36, TRICK
 	learnset 39, PSYCHIC_M
@@ -3321,6 +3342,7 @@ endc
 	learnset 33, PSYBEAM ; Wake-Up Slap → new move
 	learnset 36, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 39, AVALANCHE
+	learnset 42, PSYSHOCK
 	learnset 44, BODY_SLAM
 	learnset 49, NASTY_PLOT ; Wring Out → egg move
 	learnset 55, PERISH_SONG
@@ -3644,6 +3666,7 @@ endc
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 34, THUNDER_WAVE_GLARE ; Recycle → TM move
+	learnset 37, PSYSHOCK
 	learnset 40, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Discharge → event move
 	learnset 45, THUNDERBOLT ; Lock-On → TM move
 	learnset 50, TRI_ATTACK
@@ -3803,6 +3826,7 @@ endc
 	learnset 29, ANCIENTPOWER
 	learnset 36, AGILITY_ROCK_POLISH
 	learnset 36, PSYCHO_CUT
+	learnset 39, PSYSHOCK
 	learnset 43, PSYCHIC_M ; Freezing Glare → TM move
 	learnset 50, AIR_SLASH ; Reflect → new move
 	learnset 57, DREAM_EATER
@@ -3972,13 +3996,13 @@ endc
 	learnset 23, PSYCHO_CUT
 	learnset 28, FUTURE_SIGHT_METEOR_SHOWER
 	learnset 37, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Psych Up → Barrier
+	learnset 41, PSYSHOCK
 	learnset 46, FRESH_SNACK_RECOVER
 	learnset 55, PSYCHIC_M
 	learnset 64, POWER_GEM ; Barrier → SV TM move
 	learnset 73, AURA_SPHERE
 	learnset 82, AMNESIA
 	learnset 91, NASTY_PLOT ; Mist → Mew move
-	learnset 100, PSYSTRIKE
 
 	evos_attacks Mew
 	learnset 1, SKETCH ; Reflect Type → new move
@@ -3990,6 +4014,7 @@ endc
 	learnset 20, THUNDER_WAVE_GLARE
 	learnset 25, CAPTIVATE
 	learnset 30, PSYCHIC_M
+	learnset 35, PSYSHOCK
 	learnset 40, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 50, ANCIENTPOWER
 	learnset 60, BATON_PASS ; Amnesia → Baton Pass
@@ -4508,6 +4533,7 @@ EvosAttacks2::
 	learnset 12, DISARM_VOICE
 	learnset 16, ENCORE
 	learnset 20, CHARM
+	learnset 22, PSYSHOCK
 	learnset 24, MYSTIC_FIRE
 
 	evos_attacks Igglybuff
@@ -4541,6 +4567,7 @@ EvosAttacks2::
 	learnset 37, SAFEGUARD
 	learnset 40, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 41, BATON_PASS
+	learnset 43, PSYSHOCK
 	learnset 45, DOUBLE_EDGE
 	learnset 49, EXTRASENSORY ; Last Resort → egg move
 	learnset 53, PLAY_ROUGH ; After You → Sw/Sh move
@@ -4565,6 +4592,7 @@ EvosAttacks2::
 	learnset 37, SAFEGUARD
 	learnset 40, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 41, BATON_PASS
+	learnset 43, PSYSHOCK
 	learnset 45, DOUBLE_EDGE
 	learnset 49, EXTRASENSORY ; Last Resort → egg move
 	learnset 53, PLAY_ROUGH ; After You → Sw/Sh move
@@ -4584,6 +4612,7 @@ EvosAttacks2::
 	learnset 25, FLAME_CHARGE_ESPER_WING ; Esper Wing
 	learnset 28, FRESH_SNACK_RECOVER ; Wish → similar move
 	learnset 30, WISH
+	learnset 31, PSYSHOCK
 	learnset 33, PSYCHIC_M
 	learnset 36, ROOST ; Miracle Eye → egg move
 	learnset 39, HAZE ; Psycho Shift → egg move
@@ -4608,6 +4637,7 @@ EvosAttacks2::
 	learnset 25, FLAME_CHARGE_ESPER_WING ; Esper Wing
 	learnset 29, FRESH_SNACK_RECOVER ; Wish → similar move
 	learnset 31, WISH
+	learnset 33, PSYSHOCK
 	learnset 35, PSYCHIC_M
 	learnset 39, ROOST ; Miracle Eye → egg move
 	learnset 41, SIGNAL_BEAM ; SIGNAL BEAM
@@ -5000,6 +5030,7 @@ endc
 	learnset 20, PSYBEAM
 	learnset 25, FUTURE_SIGHT_METEOR_SHOWER
 	learnset 29, REFLECT ; Psych Up → event move
+	learnset 29, PSYSHOCK
 	learnset 33, HEALINGLIGHT ; Morning Sun → similar move
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
@@ -5067,6 +5098,7 @@ endc
 	learnset 28, WATER_PULSE
 	learnset 32, ZEN_HEADBUTT
 	learnset 36, NASTY_PLOT
+	learnset 40, PSYSHOCK
 	learnset 41, SWAGGER
 	learnset 45, PSYCHIC_M
 	learnset 49, RAIN_DANCE ; Trump Card → TM move
@@ -5089,6 +5121,7 @@ endc
 	learnset 32, ZEN_HEADBUTT
 	learnset 36, NASTY_PLOT
 	learnset 39, TAUNT
+	learnset 40, PSYSHOCK
 	learnset 41, SWAGGER
 	learnset 45, PSYCHIC_M
 	learnset 49, RAIN_DANCE ; Trump Card → TM move
@@ -5111,6 +5144,7 @@ endc
 	learnset 32, PAIN_SPLIT
 	learnset 35, MYSTIC_FIRE
 	learnset 37, DESTINY_BOND ; Payback → egg move
+	learnset 39, PSYSHOCK
 	learnset 41, SHADOW_BALL
 	learnset 45, DIG_PHANTOM_FORCE_DIVE
 	learnset 46, PERISH_SONG
@@ -5150,6 +5184,7 @@ endc
 	learnset 37, CRUNCH
 	learnset 40, NASTY_PLOT
 	learnset 41, BATON_PASS
+	learnset 44, PSYSHOCK
 	learnset 46, NASTY_PLOT
 	learnset 50, PSYCHIC_M
 if !DEF(FAITHFUL)
@@ -5895,6 +5930,7 @@ endc
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 34, THUNDER_WAVE_GLARE ; Recycle → TM move
+	learnset 37, PSYSHOCK
 	learnset 40, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Discharge → event move
 	learnset 45, THUNDERBOLT ; Lock-On → TM move
 	learnset 50, TRI_ATTACK
@@ -5919,6 +5955,7 @@ endc
 	learnset 30, STEEL_WING_PSYSHIELD_BASH ; Psyshield Bash
 	learnset 33, BODY_SLAM ; Role Play → Take Down
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
+	learnset 36, PSYSHOCK
 	learnset 38, ZEN_HEADBUTT
 	learnset 40, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 43, THRASH ; Jump Kick → egg move
@@ -5992,6 +6029,7 @@ evos_attacks Smeargle
 	learnset 24, MEAN_LOOK_SPIDER_WEB ; Fake Tears → Mean Look
 	learnset 24, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 28, ICE_PUNCH_ICE_FANG
+	learnset 28, PSYSHOCK
 	learnset 32, PSYCHIC_M
 	learnset 36, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 40, NASTY_PLOT ; Mean Look → egg move
@@ -6222,6 +6260,7 @@ evos_attacks Smeargle
 	learnset 37, HYDRO_PUMP_ARMOR_CANNON
 	learnset 43, DRAGON_PULSE_POLLEN_PUFF ; Aeroblast → TM move
 	learnset 47, CAPTIVATE
+	learnset 47, PSYSHOCK
 	learnset 50, AEROBLAST ; Punishment → Aeroblast
 	learnset 57, ANCIENTPOWER
 	learnset 61, HEALINGLIGHT ; new move
@@ -6327,6 +6366,7 @@ evos_attacks Smeargle
 	learnset 1, SHADOW_SNEAK_MACH_PUNCH
 	learnset 1, DIG_PHANTOM_FORCE_DIVE
 	learnset 1, TAUNT
+	learnset 1, PSYSHOCK
 	learnset 5, CONFUSION ; Spite → new move
 	learnset 10, SHADOW_SNEAK_MACH_PUNCH
 	learnset 14, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
@@ -6336,6 +6376,7 @@ evos_attacks Smeargle
 	learnset 28, PSYBEAM
 	learnset 32, PAIN_SPLIT
 	learnset 37, DESTINY_BOND ; Payback → egg move
+	learnset 39, PSYSHOCK
 	learnset 41, SHADOW_BALL
 	learnset 46, PERISH_SONG
 	learnset 50, DAZZLINGLEAM ; Grudge → TM move
@@ -6396,6 +6437,7 @@ evos_attacks Smeargle
 	learnset 27, FIRE_SPIN_INFESTATION ; new move
 	learnset 29, SUBSTITUTE
 	learnset 32, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Recycle → egg move
+	learnset 32, PSYSHOCK
 	learnset 36, TRICK
 	learnset 39, PSYCHIC_M
 	learnset 43, FUTURE_SIGHT_METEOR_SHOWER ; Role Play → egg move
@@ -6617,6 +6659,7 @@ evos_attacks Smeargle
 	learnset 1, FUTURE_SIGHT_METEOR_SHOWER ; Sw/Sh move
 	learnset 1, WISH
 	learnset 1, CAPTIVATE ; new move
+	learnset 1, PSYSHOCK
 	learnset 20, THUNDER_WAVE_GLARE
 	learnset 50, MOONBLAST ; non-canon
 
@@ -6728,6 +6771,7 @@ endc
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 34, PAIN_SPLIT ; Embargo → HGSS tutor move
+	learnset 37, PSYSHOCK
 	learnset 40, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Discharge → event move
 	learnset 45, THUNDERBOLT ; Lock-On → TM move
 	learnset 50, TRI_ATTACK
@@ -6756,6 +6800,7 @@ endc
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, MOONBLAST
 	learnset 39, MYSTIC_FIRE
+	learnset 39, PSYSHOCK
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
 	learnset 45, PLAY_ROUGH ; Psych Up → new move
 
@@ -6855,6 +6900,7 @@ endc
 	learnset 32, SING_HYPNOSIS_SPORE
 	learnset 36, MIRROR_COAT
 	learnset 38, TAUNT
+	learnset 38, PSYSHOCK
 	learnset 40, SUCKER_PUNCH
 	learnset 44, ICE_BEAM ; Freeze-Dry → TR move
 	learnset 48, PSYCHIC_M
@@ -6873,6 +6919,7 @@ endc
 	learnset 27, CALM_MIND
 	learnset 30, STEEL_WING_PSYSHIELD_BASH ; Psyshield Bash
 	learnset 33, BODY_SLAM ; Role Play → Take Down
+	learnset 36, PSYSHOCK
 	learnset 38, ZEN_HEADBUTT
 	learnset 40, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 43, THRASH ; Jump Kick → egg move
@@ -7143,6 +7190,7 @@ endc
 	learnset 26, DOUBLE_EDGE
 	learnset 29, FORESIGHT ; Miracle Eye → similar move
 	learnset 30, PSYCHO_CUT
+	learnset 32, PSYSHOCK
 	learnset 34, PSYCHIC_M
 	learnset 38, SIGNAL_BEAM
 	learnset 42, SCARY_FACE_STRING_SHOT
@@ -7169,6 +7217,7 @@ endc
 	learnset 26, DOUBLE_EDGE
 	learnset 29, FORESIGHT ; Miracle Eye → similar move
 	learnset 30, PSYCHO_CUT
+	learnset 32, PSYSHOCK
 	learnset 34, PSYCHIC_M
 	learnset 38, SIGNAL_BEAM
 	learnset 42, SCARY_FACE_STRING_SHOT
@@ -7679,6 +7728,7 @@ endc
 	learnset 30, TAUNT
 	learnset 35, SUCKER_PUNCH
 	learnset 40, CURSE
+	learnset 40, PSYSHOCK
 	learnset 45, SHADOW_BALL
 	learnset 45, DIG_PHANTOM_FORCE_DIVE
 	learnset 50, DARK_PULSE
@@ -8279,6 +8329,7 @@ endc
 	learnset 18, PSYBEAM
 	learnset 25, CALM_MIND
 	learnset 30, PSYCHIC_M
+	learnset 32, PSYSHOCK
 	learnset 33, MYSTIC_FIRE
 	learnset 35, FUTURE_SIGHT_METEOR_SHOWER
 	learnset 40, ENCORE
@@ -8296,6 +8347,7 @@ endc
 	learnset 18, PSYBEAM
 	learnset 25, CALM_MIND
 	learnset 30, PSYCHIC_M
+	learnset 32, PSYSHOCK
 	learnset 33, MYSTIC_FIRE
 	learnset 35, FUTURE_SIGHT_METEOR_SHOWER
 	learnset 40, ENCORE
@@ -8311,6 +8363,7 @@ endc
 	learnset 25, CALM_MIND
 	learnset 28, WISH
 	learnset 30, PSYCHIC_M
+	learnset 32, PSYSHOCK
 	learnset 33, MYSTIC_FIRE
 	learnset 35, FUTURE_SIGHT_METEOR_SHOWER
 	learnset 40, MOONBLAST
@@ -8329,6 +8382,7 @@ endc
 	learnset 18, PSYBEAM
 	learnset 25, CALM_MIND
 	learnset 30, PSYCHIC_M
+	learnset 32, PSYSHOCK
 	learnset 35, SWORDS_DANCE
 	learnset 38, PSYCHO_CUT
 	learnset 40, ZEN_HEADBUTT
@@ -8478,6 +8532,7 @@ endc
 	learnset 36, PSYBEAM
 	learnset 38, FLAME_CHARGE_ESPER_WING
 	learnset 41, AIR_SLASH
+	learnset 41, PSYSHOCK
 	learnset 45, PSYCHIC_M
 	learnset 48, BRAVE_BIRD
 	learnset 53, HURRICANE
@@ -8887,6 +8942,7 @@ endc
 	learnset 15, QUICK_ATTACK
 	learnset 19, PSYBEAM
 	learnset 29, AGILITY_ROCK_POLISH
+	learnset 29, PSYSHOCK
 	learnset 34, HYPER_VOICE
 
 	evos_attacks Espathra
@@ -8898,6 +8954,7 @@ endc
 	learnset 15, QUICK_ATTACK
 	learnset 19, PSYBEAM
 	learnset 29, AGILITY_ROCK_POLISH
+	learnset 29, PSYSHOCK
 	learnset 34, HYPER_VOICE
 	learnset 43, DAZZLINGLEAM
 	learnset 49, PSYCHIC_M
@@ -9075,6 +9132,7 @@ endc
 	learnset 16, PSYBEAM
 	learnset 19, DRAINING_KISS
 	learnset 24, FEINT_ATTACK
+	learnset 25, PSYSHOCK
 	learnset 26, MYSTIC_FIRE
 	learnset 28, SWAGGER
 	learnset 31, FUTURE_SIGHT_METEOR_SHOWER
@@ -9096,6 +9154,7 @@ endc
 	learnset 16, PSYBEAM
 	learnset 19, DRAINING_KISS
 	learnset 24, FEINT_ATTACK
+	learnset 25, PSYSHOCK
 	learnset 26, MYSTIC_FIRE
 	learnset 28, SWAGGER
 	learnset 31, FUTURE_SIGHT_METEOR_SHOWER
@@ -9116,6 +9175,7 @@ endc
 	learnset 16, PSYBEAM
 	learnset 19, DRAINING_KISS
 	learnset 24, FEINT_ATTACK
+	learnset 25, PSYSHOCK
 	learnset 26, MYSTIC_FIRE
 	learnset 28, SWAGGER
 	learnset 31, FUTURE_SIGHT_METEOR_SHOWER
@@ -9294,6 +9354,7 @@ endc
 	learnset 1, PROTECT
 	learnset 1, LEER
 	learnset 1, EMBER
+	learnset 1, PSYSHOCK
 	learnset 4, SMOKESCREEN_FLASH
 	learnset 8, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 12, FIRE_SPIN_INFESTATION
@@ -9578,6 +9639,7 @@ endc
 	learnset 20, PSYBEAM
 	learnset 25, LIGHT_SCREEN
 	learnset 29, MYSTIC_FIRE
+	learnset 31, PSYSHOCK
 	learnset 33, FLAMETHROWER
 	learnset 37, CALM_MIND
 	learnset 41, PSYCHIC_M
@@ -9596,6 +9658,7 @@ endc
 	learnset 27, LIGHT_SCREEN
 	learnset 31, MYSTIC_FIRE
 	learnset 36, FLAMETHROWER
+	learnset 36, PSYSHOCK
 	learnset 41, CALM_MIND
 	learnset 46, PSYCHIC_M
 	learnset 51, FIRE_BLAST
@@ -9614,6 +9677,7 @@ endc
 	learnset 27, LIGHT_SCREEN
 	learnset 31, MYSTIC_FIRE
 	learnset 38, FLAMETHROWER
+	learnset 38, PSYSHOCK
 	learnset 42, CALM_MIND
 	learnset 47, PSYCHIC_M
 	learnset 51, TRICK_ROOM
@@ -9837,6 +9901,7 @@ endc
 	learnset 17, PSYBEAM
 	learnset 21, CHARM
 	learnset 25, FEINT_ATTACK
+	learnset 28, PSYSHOCK
 	learnset 29, SKILL_SWAP
 	learnset 33, PSYCHIC_M
 
@@ -9853,6 +9918,7 @@ endc
 	learnset 21, CHARM
 	learnset 25, SAFEGUARD
 	learnset 28, FEINT_ATTACK
+	learnset 28, PSYSHOCK
 	learnset 31, SKILL_SWAP
 	learnset 35, PSYCHIC_M
 	learnset 40, CALM_MIND
@@ -9872,6 +9938,7 @@ endc
 	learnset 21, CHARM
 	learnset 25, SUCKER_PUNCH
 	learnset 28, SHADOW_BALL
+	learnset 28, PSYSHOCK
 	learnset 31, ENERGY_BALL
 	learnset 35, PSYCHIC_M
 	learnset 40, CALM_MIND
