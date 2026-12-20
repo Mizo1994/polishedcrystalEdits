@@ -320,27 +320,27 @@ DrainKissDescription:
 
 DoubleSlapDescription:
 	text "Repeatedly slaps"
-	next "2-5 times."
+	next "2-6 times."
 	done
 
 FuryStrikesDescription:
 	text "Strikes the foe"
-	next "2-5 times."
+	next "2-6 times."
 	done
 
 PinMissileDescription:
 	text "Fires pins that"
-	next "strike 2-5 times."
+	next "strike 2-6 times."
 	done
 
 IcicleSpearDescription:
 	text "Fires icicles to"
-	next "hit 2-5 times."
+	next "hit 2-6 times."
 	done
 
 RockBlastDescription:
 	text "Hurls boulders to"
-	next "hit 2-5 times."
+	next "hit 2-6 times."
 	done
 
 DoubleEdgeDescription:

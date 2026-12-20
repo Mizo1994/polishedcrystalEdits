@@ -7,7 +7,7 @@ MACRO move
 	db \6 ; pp
 	db \7 ; effect chance
 	db \8 ; category
-	assert (\2 != EFFECT_MULTI_HIT || \3 < 52), "AI routines assume multihit BP x 5 <= 255"
+	assert (\2 != EFFECT_MULTI_HIT || \3 < 43), "AI routines assume multihit BP x 6 <= 255"
 ENDM
 
 Moves::
@@ -202,7 +202,7 @@ endc
 if DEF(FAITHFUL)
 	move FURY_STRIKES_COMET_PUNCH_FURY_ATTACK,    EFFECT_MULTI_HIT,          18, NORMAL,     80, 15,   0, PHYSICAL
 else
-	move FURY_STRIKES_COMET_PUNCH_FURY_ATTACK,    EFFECT_MULTI_HIT,          20, NORMAL,     95, 20,   0, PHYSICAL
+	move FURY_STRIKES_COMET_PUNCH_FURY_ATTACK,    EFFECT_MULTI_HIT,          25, NORMAL,     95, 20,   0, PHYSICAL
 endc
 	move BONEMERANG_DRAGON_DARTS,      EFFECT_DOUBLE_HIT,         50, GROUND,     90, 10,   0, PHYSICAL
 	move REST,            EFFECT_HEAL,                0, PSYCHIC,    -1, 5,    0, STATUS

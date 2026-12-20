@@ -2438,17 +2438,18 @@ AIDamageCalc:
 	farjp BattleCommand_resettypematchup
 
 .multihit
-	; Multiply base power by 5 for Skill Link, 4 for Loaded Dice, 3 otherwise
+	; Multiply base power by 6 for Skill Link (5-6 hits), 5 for Loaded Dice (4-6 hits),
+	; 4 otherwise (2-6 hits average about 3.6)
 	farcall GetUserItemAfterUnnerve
 	ld a, b
 	cp HELD_LOADED_DICE
-	ld b, 4
+	ld b, 5
 	jr z, .multihit_boost
 	call GetTrueUserAbility
 	cp SKILL_LINK
 	inc b
 	jr z, .multihit_boost
-	ld b, 3
+	ld b, 4
 	jr .multihit_boost
 .doublehit
 	; Multiply base power by 2
