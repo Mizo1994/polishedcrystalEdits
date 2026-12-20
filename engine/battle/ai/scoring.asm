@@ -20,6 +20,24 @@ AI_Basic:
 	inc de
 	call AIGetEnemyMove
 
+; Dismiss sound moves once the player's Pokemon has shown Soundproof.
+	ld a, [wPlayerSubStatus1]
+	bit SUBSTATUS_ABILITY_SHOWN, a
+	jr z, .not_soundproof
+	push hl
+	push de
+	push bc
+	call AIGetOpponentIgnorableAbility
+	pop bc
+	pop de
+	pop hl
+	cp SOUNDPROOF
+	jr nz, .not_soundproof
+	ld a, [wEnemyMoveStruct + MOVE_ANIM]
+	farcall CheckUserMoveIsSoundA
+	jr c, .discourage
+.not_soundproof
+
 	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
 	ld c, a
 

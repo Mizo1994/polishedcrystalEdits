@@ -245,7 +245,7 @@ DEF ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | (1 << TOX
 	const SUBSTATUS_CURSE
 	const SUBSTATUS_PROTECT
 	const SUBSTATUS_IDENTIFIED
-	const_skip
+	const SUBSTATUS_ABILITY_SHOWN ; ability slideout shown since switching in (the AI may react to it)
 	const SUBSTATUS_ENDURE
 	const SUBSTATUS_FLASH_FIRE
 	const SUBSTATUS_IN_LOVE

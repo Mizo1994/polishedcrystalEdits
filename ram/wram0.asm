@@ -314,7 +314,7 @@ wPlayerSubStatus1::
 ; 7 attract
 ; 6 flash fire
 ; 5 endure
-; 4 unused
+; 4 ability shown
 ; 3 identified
 ; 2 protect
 ; 1 curse
