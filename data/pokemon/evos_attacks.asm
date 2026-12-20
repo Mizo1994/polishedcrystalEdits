@@ -2156,7 +2156,8 @@ endc
 	learnset 19, SPARK
 	learnset 21, SWIFT ; Mirror Shot → TM move
 	learnset 23, OCTAZOOKA_MIRROR_SHOT ; Mirror Shot → TM move
-	learnset 25, FAKE_TEARS_METAL_SOUND ; Metal Sound (was Screech)
+	learnset 25, SCREECH ; Metal Sound → Screech
+	learnset 27, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 29, THUNDERBOLT ; Electro Ball → TM move
 	learnset 30, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 31, FLASH_CANNON
@@ -2183,7 +2184,8 @@ endc
 	learnset 19, SPARK
 	learnset 21, SWIFT ; Mirror Shot → TM move
 	learnset 23, OCTAZOOKA_MIRROR_SHOT ; Mirror Shot → TM move
-	learnset 25, FAKE_TEARS_METAL_SOUND ; Metal Sound (was Screech)
+	learnset 25, SCREECH ; Metal Sound → Screech
+	learnset 27, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 29, THUNDERBOLT ; Electro Ball → TM move
 	learnset 30, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 33, FLASH_CANNON
@@ -3671,7 +3673,8 @@ endc
 	learnset 31, AQUA_JET
 	learnset 36, MEGA_DRAIN
 	learnset 36, CEASELESS_EDGE_STONE_AXE
-	learnset 40, FAKE_TEARS_METAL_SOUND ; Metal Sound (was Screech)
+	learnset 40, SCREECH ; Metal Sound → similar move
+	learnset 42, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 44, ANCIENTPOWER
 	learnset 46, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 48, GIGA_DRAIN ; Wring Out → TM move
@@ -3691,7 +3694,8 @@ endc
 	learnset 31, AQUA_JET
 	learnset 36, MEGA_DRAIN
 	learnset 40, PSYCHO_CUT
-	learnset 48, FAKE_TEARS_METAL_SOUND ; Metal Sound (was Screech)
+	learnset 48, SCREECH ; Metal Sound → similar move
+	learnset 50, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 52, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 56, ANCIENTPOWER
 	learnset 58, CEASELESS_EDGE_STONE_AXE
@@ -5720,7 +5724,8 @@ endc
 	learnset 34, STEEL_WING_PSYSHIELD_BASH
 	learnset 38, DRILL_RUN
 	learnset 39, SLASH
-	learnset 42, FAKE_TEARS_METAL_SOUND ; Metal Sound (was Screech)
+	learnset 42, SCREECH ; Metal Sound → similar move
+	learnset 44, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 45, AIR_SLASH
 	learnset 47, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 50, DRILL_PECK_LEAF_BLADE ; Autotomize → egg move
@@ -6419,7 +6424,8 @@ evos_attacks Smeargle
 	learnset 19, SPARK
 	learnset 21, SWIFT ; Mirror Shot → TM move
 	learnset 23, OCTAZOOKA_MIRROR_SHOT ; Mirror Shot → TM move
-	learnset 25, FAKE_TEARS_METAL_SOUND ; Metal Sound (was Screech)
+	learnset 25, SCREECH ; Metal Sound → Screech
+	learnset 27, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 29, THUNDERBOLT ; Electro Ball → TM move
 	learnset 33, FLASH_CANNON
 	learnset 36, SIGNAL_BEAM ; SIGNAL BEAM
