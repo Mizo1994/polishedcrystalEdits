@@ -1,3 +1,3 @@
-	frame 2, 12
+	frame 3, 10
 	frame 0, 08
 	endanim

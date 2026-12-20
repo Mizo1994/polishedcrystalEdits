@@ -68,6 +68,7 @@ Pokémon Polished Crystal would never have been finished without the help of man
 * Acrozz for many HGSS Pokémon palettes, and sprites and animations of Magikarp forms.
 * Freeline for animations of Honchkrow and Munchlax, and the Rocket Executives' and stat trainers' overworld sprites.
 * Dave.K for sprites and animations of Magmortar, Bloodmoon Ursaluna, Sneasler and Alolan Marowak.
+* The Smogon Sprite Project (Pokémon Showdown) for the Gen 5-style Rockruff and Lycanroc sprites that the front sprites of that line are adapted from.
 * Megaman-Omega for some of Prism's overworld sprites.
 * SourApple for many Pokémon sprites, move animations, overworld weather sprites, and the Ace Duo and Soldier sprites.
 * SoupPotato for Chinchou (modified front and shiny front) and related sprite/palette contributions (see PR #1164).
