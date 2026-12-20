@@ -1056,6 +1056,11 @@ ArmorCannonDescription:
 	next "user's Def, Sp.Def."
 	done
 
+MeteorMashDescription:
+	text "A comet-like punch"
+	next "of steel."
+	done
+
 LeafBladeDescription:
 	text "Slashes with a leaf"
 	next "blade. High crits."

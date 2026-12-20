@@ -354,7 +354,7 @@ endc
 	learnset 29, TOXIC_SPIKES
 	learnset 32, PIN_MISSILE
 	learnset 35, X_SCISSOR
-	learnset 37, DRILL_PECK_LEAF_BLADE
+	learnset 37, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 38, DRILL_RUN
 	learnset 40, AGILITY_ROCK_POLISH
 	learnset 42, SWORDS_DANCE ; Endeavor → TM move
@@ -376,7 +376,7 @@ endc
 	learnset 29, AGILITY_ROCK_POLISH
 	learnset 33, STEEL_WING_PSYSHIELD_BASH
 	learnset 37, ROOST
-	learnset 41, DRILL_PECK_LEAF_BLADE ; Tailwind → new move
+	learnset 41, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Tailwind → new move
 	learnset 45, DOUBLE_EDGE ; Mirror Move → TM move
 	learnset 49, AIR_SLASH
 	learnset 52, STEEL_WING_PSYSHIELD_BASH
@@ -398,7 +398,7 @@ endc
 	learnset 31, AGILITY_ROCK_POLISH
 	learnset 36, STEEL_WING_PSYSHIELD_BASH
 	learnset 40, ROOST
-	learnset 44, DRILL_PECK_LEAF_BLADE ; Tailwind → new move
+	learnset 44, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Tailwind → new move
 	learnset 47, DOUBLE_EDGE ; Mirror Move → TM move
 	learnset 50, AIR_SLASH
 	learnset 56, STEEL_WING_PSYSHIELD_BASH
@@ -419,7 +419,7 @@ endc
 	learnset 31, AGILITY_ROCK_POLISH
 	learnset 38, STEEL_WING_PSYSHIELD_BASH
 	learnset 40, ROOST
-	learnset 44, DRILL_PECK_LEAF_BLADE ; Tailwind → new move
+	learnset 44, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Tailwind → new move
 	learnset 47, DOUBLE_EDGE ; Mirror Move → TM move
 	learnset 50, AIR_SLASH
 	learnset 60, STEEL_WING_PSYSHIELD_BASH
@@ -528,7 +528,7 @@ endc
 	learnset 25, AGILITY_ROCK_POLISH
 	learnset 29, FOCUS_ENERGY
 	learnset 32, ROOST
-	learnset 36, DRILL_PECK_LEAF_BLADE
+	learnset 36, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 
 	evos_attacks Fearow
 	learnset 1, QUICK_ATTACK ; Pluck → egg move
@@ -545,7 +545,7 @@ endc
 	learnset 27, AGILITY_ROCK_POLISH
 	learnset 32, FOCUS_ENERGY
 	learnset 36, ROOST
-	learnset 41, DRILL_PECK_LEAF_BLADE
+	learnset 41, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 43, DRILL_RUN
 	learnset 45, DOUBLE_EDGE ; Drill Run → tutor move
 	learnset 50, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
@@ -849,7 +849,7 @@ endc
 	learnset 43, HEALINGLIGHT ; Moonlight → similar move
 	learnset 46, MOONBLAST
 	learnset 49, BELLY_DRUM ; Gravity → egg move
-	learnset 50, EXTRASENSORY ; Meteor Mash → new move
+	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Meteor Mash
 	learnset 55, HEAL_BELL ; Healing Wish → HGSS tutor move
 	learnset 60, FUTURE_SIGHT_METEOR_SHOWER
 
@@ -863,7 +863,7 @@ endc
 	learnset 1, DOUBLE_SLAP
 	learnset 1, MYSTIC_FIRE
 	learnset 49, BELLY_DRUM ; Gravity → egg move
-	learnset 50, EXTRASENSORY ; Meteor Mash → new move
+	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Meteor Mash
 	learnset 55, HEAL_BELL ; Healing Wish → HGSS tutor move
 	learnset 60, FUTURE_SIGHT_METEOR_SHOWER
 	
@@ -1046,7 +1046,7 @@ endc
 	learnset 25, DRAGON_PULSE_POLLEN_PUFF
 	learnset 27, HEALINGLIGHT ; Moonlight → similar move
 	learnset 31, GIGA_DRAIN
-	learnset 33, DRILL_PECK_LEAF_BLADE
+	learnset 33, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 35, TOXIC
 	learnset 37, EARTH_POWER
 	learnset 39, HYPER_VOICE ; Natural Gift → tutor move
@@ -1073,7 +1073,7 @@ endc
 	learnset 26, DRAGON_PULSE_POLLEN_PUFF
 	learnset 28, HEALINGLIGHT ; Moonlight → similar move
 	learnset 32, GIGA_DRAIN
-	learnset 34, DRILL_PECK_LEAF_BLADE
+	learnset 34, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 36, TOXIC
 	learnset 40, EARTH_POWER
 	learnset 44, HYPER_VOICE ; Natural Gift → tutor move
@@ -1091,7 +1091,7 @@ endc
 	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 31, DRAIN_PUNCH
 	learnset 33, DRAGON_PULSE_POLLEN_PUFF
-	learnset 36, DRILL_PECK_LEAF_BLADE
+	learnset 36, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 39, GROWTH_WORK_UP
 	learnset 41, EARTH_POWER
 	learnset 47, DARK_PULSE
@@ -1766,7 +1766,7 @@ endc
 	learnset 32, SUCKER_PUNCH ; Leaf Storm → prior move
 	learnset 39, POWER_WHIP_WOOD_HAMMER
 	learnset 44, SWORDS_DANCE ; Leaf Blade → prior move
-	learnset 44, DRILL_PECK_LEAF_BLADE ; Leaf Blade
+	learnset 44, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Leaf Blade
 	learnset 48, OVERHEAT_LEAF_DRACO
 	learnset 55, POISON_JAB
 
@@ -2198,7 +2198,7 @@ endc
 	learnset 41, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 43, HI_JUMP_KICK ; Feint → new move
 	learnset 45, STEEL_WING_PSYSHIELD_BASH
-	learnset 47, DRILL_PECK_LEAF_BLADE ; Leaf Blade
+	learnset 47, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Leaf Blade
 	learnset 49, AIR_SLASH
 	learnset 51, CEASELESS_EDGE_STONE_AXE
 	learnset 55, BRAVE_BIRD
@@ -2228,7 +2228,7 @@ endc
 	learnset 47, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 50, BODY_SLAM ; Slam → TR move
 	learnset 55, POISON_JAB ; Leaf Blade → TR move
-	learnset 55, DRILL_PECK_LEAF_BLADE ; Leaf Blade
+	learnset 55, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Leaf Blade
 	learnset 60, CLOSE_COMBAT ; Final Gambit → TR move
 	learnset 65, BRAVE_BIRD
 
@@ -2247,7 +2247,7 @@ endc
 	learnset 33, TRI_ATTACK ; Acupressure → Crystal move
 	learnset 36, SWORDS_DANCE
 	learnset 40, HI_JUMP_KICK ; Jump Kick → similar move
-	learnset 43, DRILL_PECK_LEAF_BLADE
+	learnset 43, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 43, DRILL_RUN
 	learnset 47, REVERSAL ; Endeavor → new move
 	learnset 50, THRASH
@@ -2267,7 +2267,7 @@ endc
 	learnset 34, BULLDOZE ; Acupressure → TM move
 	learnset 38, SWORDS_DANCE
 	learnset 43, HI_JUMP_KICK ; Jump Kick → similar move
-	learnset 47, DRILL_PECK_LEAF_BLADE
+	learnset 47, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 47, DRILL_RUN
 	learnset 52, REVERSAL ; Endeavor → new move
 	learnset 56, THRASH
@@ -2890,6 +2890,7 @@ endc
 	learnset 36, ICE_PUNCH_ICE_FANG
 	learnset 36, FIRE_PUNCH_FIRE_FANG
 	learnset 41, FOCUS_ENERGY ; Sky Uppercut → LGPE move
+	learnset 43, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Meteor Mash
 	learnset 46, DYNAMICPUNCH ; Mega Punch → TM move
 	learnset 51, PROTECT ; Detect → TM move
 	learnset 56, FOCUS_BLAST ; Focus Punch → TM move
@@ -3143,7 +3144,7 @@ endc
 	learnset 24, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar moves
 	learnset 29, AGILITY_ROCK_POLISH
 	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	learnset 31, DRILL_PECK_LEAF_BLADE
+	learnset 31, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 32, WATERFALL
 	learnset 36, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 36, DRILL_RUN
@@ -3166,7 +3167,7 @@ endc
 	learnset 24, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar moves
 	learnset 29, AGILITY_ROCK_POLISH
 	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	learnset 31, DRILL_PECK_LEAF_BLADE
+	learnset 31, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 32, WATERFALL
 	learnset 36, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 36, DRILL_RUN
@@ -3770,7 +3771,7 @@ endc
 	learnset 36, AGILITY_ROCK_POLISH ; Charge → Agility
 	learnset 40, SIGNAL_BEAM
 	learnset 43, THUNDERBOLT ; Agility → TM move
-	learnset 50, DRILL_PECK_LEAF_BLADE ; Discharge → Drill Peck
+	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Discharge → Drill Peck
 	learnset 57, RAIN_DANCE
 	learnset 64, LIGHT_SCREEN
 	learnset 71, THUNDER ; Drill Peck → Thunder
@@ -3790,7 +3791,7 @@ endc
 	learnset 36, AGILITY_ROCK_POLISH ; Charge → Agility
 	learnset 40, TAUNT
 	learnset 43, ROCK_SMASH ; Agility → Rock Smash/Brick Break
-	learnset 50, DRILL_PECK_LEAF_BLADE ; Discharge → Drill Peck
+	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Discharge → Drill Peck
 	learnset 57, BULK_UP
 	learnset 64, LIGHT_SCREEN
 	learnset 71, CLOSE_COMBAT
@@ -3955,7 +3956,7 @@ endc
 	learnset 28, ANCIENTPOWER ; Sweet Scent → HGSS tutor move
 	learnset 31, GROWTH_WORK_UP ; Light Screen → new move
 	learnset 34, BODY_SLAM
-	learnset 37, DRILL_PECK_LEAF_BLADE
+	learnset 37, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 39, SAFEGUARD
 	learnset 42, PLAY_ROUGH ; Aromatherapy → new move
 	learnset 45, SOLAR_BEAM
@@ -3979,7 +3980,7 @@ endc
 	learnset 32, ANCIENTPOWER ; Sweet Scent → HGSS tutor move
 	learnset 36, GROWTH_WORK_UP ; Light Screen → new move
 	learnset 40, BODY_SLAM
-	learnset 42, DRILL_PECK_LEAF_BLADE
+	learnset 42, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 43, SAFEGUARD
 	learnset 47, PLAY_ROUGH ; Aromatherapy → new move
 	learnset 51, SOLAR_BEAM
@@ -4004,7 +4005,7 @@ endc
 	learnset 40, GROWTH_WORK_UP ; Light Screen → new move
 	learnset 44, EARTH_POWER ; Light Screen → new move
 	learnset 46, BODY_SLAM
-	learnset 48, DRILL_PECK_LEAF_BLADE
+	learnset 48, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 50, SAFEGUARD
 	learnset 56, PLAY_ROUGH ; Aromatherapy → new move
 	learnset 62, SOLAR_BEAM
@@ -4626,7 +4627,7 @@ endc
 	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 31, EARTH_POWER
 	learnset 33, DRAGON_PULSE_POLLEN_PUFF
-	learnset 36, DRILL_PECK_LEAF_BLADE
+	learnset 36, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 39, GROWTH_WORK_UP ; Quiver Dance → Growth
 	learnset 44, QUIVER_DANCE
 	learnset 49, MOONBLAST ; Petal Blizzard → Gloom move
@@ -4975,7 +4976,7 @@ endc
 	learnset 35, FEINT_ATTACK
 	learnset 41, MEAN_LOOK_SPIDER_WEB
 	learnset 45, BATON_PASS ; Foul Play → XD move
-	learnset 50, DRILL_PECK_LEAF_BLADE ; Tailwind → egg move
+	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Tailwind → egg move
 	learnset 55, SUCKER_PUNCH
 	learnset 61, PERISH_SONG ; Torment → egg move
 	learnset 65, BRAVE_BIRD ; Quash → egg move
@@ -5647,7 +5648,7 @@ endc
 	learnset 21, WING_ATTACK
 	learnset 22, QUICK_ATTACK
 	learnset 25, HAIL
-	learnset 29, DRILL_PECK_LEAF_BLADE
+	learnset 29, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 29, BATON_PASS
 	learnset 33, AURORA_BEAM
 	learnset 36, AIR_SLASH
@@ -5699,7 +5700,7 @@ endc
 	learnset 42, SCREECH ; Metal Sound → similar move
 	learnset 45, AIR_SLASH
 	learnset 47, BARRIER_IRON_DEFENSE_ACID_ARMOR
-	learnset 50, DRILL_PECK_LEAF_BLADE ; Autotomize → egg move
+	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Autotomize → egg move
 	learnset 53, NIGHT_SLASH
 
 	evos_attacks Houndour
@@ -6168,7 +6169,7 @@ evos_attacks Smeargle
 	learnset 20, THUNDER_WAVE_GLARE
 	learnset 24, PSYCHO_CUT
 	learnset 28, ANCIENTPOWER
-	learnset 32, DRILL_PECK_LEAF_BLADE
+	learnset 32, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 37, BATON_PASS
 	learnset 41, DRAGON_PULSE_POLLEN_PUFF
 	learnset 46, MOONBLAST ; Natural Gift → new move
@@ -6567,7 +6568,7 @@ endc
 	learnset 37, SEED_BOMB ; Sunny Day → tutor move
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
 	learnset 45, SUNNY_DAY ; Leaf Blade → Sunny Day
-	learnset 45, DRILL_PECK_LEAF_BLADE ; Leaf Blade
+	learnset 45, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Leaf Blade
 	learnset 50, OVERHEAT_LEAF_DRACO
 
 	evos_attacks Glaceon
@@ -6716,7 +6717,7 @@ endc
 	learnset 47, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 50, BODY_SLAM ; Slam → TR move
 	learnset 55, POISON_JAB ; Leaf Blade → TR move
-	learnset 55, DRILL_PECK_LEAF_BLADE ; Leaf Blade
+	learnset 55, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Leaf Blade
 	learnset 60, CLOSE_COMBAT ; Final Gambit → TR move
 	learnset 65, BRAVE_BIRD
 	learnset 70, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; Meteor Assault
@@ -7030,7 +7031,7 @@ endc
 	learnset 34, PSYCHIC_M
 	learnset 38, SIGNAL_BEAM
 	learnset 42, SCARY_FACE_STRING_SHOT
-	learnset 50, IRON_HEAD ; Meteor Mash → TM move
+	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Meteor Mash
 	learnset 54, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 58, DEFENSE_CURL_WITHDRAW_HARDEN ; Iron Defense → similar move
 	learnset 66, AGILITY_ROCK_POLISH
@@ -7056,7 +7057,7 @@ endc
 	learnset 34, PSYCHIC_M
 	learnset 38, SIGNAL_BEAM
 	learnset 42, SCARY_FACE_STRING_SHOT
-	learnset 50, IRON_HEAD ; Meteor Mash → TM move
+	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Meteor Mash
 	learnset 58, DEFENSE_CURL_WITHDRAW_HARDEN ; Iron Defense → similar move
 	learnset 62, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 66, AGILITY_ROCK_POLISH
@@ -7155,7 +7156,7 @@ endc
 	learnset 36, DOUBLE_KICK ; Bone Rush → new move
 	learnset 40, SWORDS_DANCE
 	learnset 44, HEAL_BELL ; Heal Pulse → new move
-	learnset 48, IRON_TAIL ; Meteor Mash → TM move
+	learnset 48, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Meteor Mash
 	learnset 52, DRAGON_PULSE_POLLEN_PUFF
 	learnset 56, EXTREMESPEED
 	learnset 60, CLOSE_COMBAT
@@ -7408,7 +7409,7 @@ endc
 	learnset 21, AERIAL_ACE
 	learnset 24, NASTY_PLOT
 	learnset 27, SUCKER_PUNCH
-	learnset 30, DRILL_PECK_LEAF_BLADE
+	learnset 30, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 33, CHARM
 	learnset 36, BRAVE_BIRD
 	learnset 39, OVERHEAT_LEAF_DRACO
@@ -7429,7 +7430,7 @@ endc
 	learnset 25, AERIAL_ACE
 	learnset 30, NASTY_PLOT
 	learnset 35, SUCKER_PUNCH
-	learnset 40, DRILL_PECK_LEAF_BLADE
+	learnset 40, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 43, OVERHEAT_LEAF_DRACO
 	learnset 45, CHARM
 	learnset 50, BRAVE_BIRD
@@ -7454,7 +7455,7 @@ endc
 	learnset 34, DIG_PHANTOM_FORCE_DIVE
 	learnset 37, SUCKER_PUNCH
 	learnset 40, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Shadow Bone
-	learnset 44, DRILL_PECK_LEAF_BLADE
+	learnset 44, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 47, OVERHEAT_LEAF_DRACO
 	learnset 51, CHARM
 	learnset 58, BRAVE_BIRD
@@ -7916,7 +7917,7 @@ endc
 	learnset 21, AERIAL_ACE
 	learnset 25, AGILITY_ROCK_POLISH
 	learnset 30, AIR_SLASH
-	learnset 35, DRILL_PECK_LEAF_BLADE
+	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 40, DOUBLE_EDGE
 	learnset 45, BRAVE_BIRD
 
@@ -7931,7 +7932,7 @@ endc
 	learnset 21, AERIAL_ACE
 	learnset 25, AGILITY_ROCK_POLISH
 	learnset 30, AIR_SLASH
-	learnset 35, DRILL_PECK_LEAF_BLADE
+	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 40, DOUBLE_EDGE
 	learnset 45, BRAVE_BIRD
 
@@ -7946,7 +7947,7 @@ endc
 	learnset 25, AGILITY_ROCK_POLISH
 	learnset 30, AIR_SLASH
 	learnset 33, CLOSE_COMBAT
-	learnset 35, DRILL_PECK_LEAF_BLADE
+	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 40, DOUBLE_EDGE
 	learnset 45, BRAVE_BIRD
 
@@ -8190,7 +8191,7 @@ endc
 	evos_attacks Gallade
 	learnset 1, DISARM_VOICE
 	learnset 1, GROWL
-	learnset 1, DRILL_PECK_LEAF_BLADE ; Leaf Blade
+	learnset 1, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Leaf Blade
 	learnset 6, CONFUSION
 	learnset 9, SING_HYPNOSIS_SPORE
 	learnset 12, DRAINING_KISS
@@ -8327,7 +8328,7 @@ endc
 	learnset 30, AERIAL_ACE
 	learnset 36, SLASH
 	learnset 41, AIR_SLASH
-	learnset 45, DRILL_PECK_LEAF_BLADE
+	learnset 45, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 48, BRAVE_BIRD
 	learnset 53, CLOSE_COMBAT
 
@@ -8469,7 +8470,7 @@ endc
 	learnset 25, TAUNT
 	learnset 28, WING_ATTACK
 	learnset 38, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Triple Arrows
-	learnset 44, DRILL_PECK_LEAF_BLADE
+	learnset 44, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 45, PETAL_DANCE
 	learnset 49, AIR_SLASH
 	learnset 53, AURA_SPHERE
@@ -8529,7 +8530,7 @@ endc
 	learnset 28, REVERSAL
 	learnset 40, SING_HYPNOSIS_SPORE
 	learnset 41, DRAIN_PUNCH
-	learnset 45, DRILL_PECK_LEAF_BLADE ; Leaf Blade (non-canon)
+	learnset 45, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Leaf Blade (non-canon)
 	learnset 50, DYNAMICPUNCH
 
 	evos_attacks Buneary
@@ -8744,7 +8745,7 @@ endc
 	learnset 34, HYPER_VOICE
 
 	evos_attacks Espathra
-	learnset 1, DRILL_PECK_LEAF_BLADE
+	learnset 1, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 1, CHARM
 	learnset 1, PECK
 	learnset 1, GROWL
@@ -9608,7 +9609,7 @@ endc
 	learnset 26, BULK_UP
 	learnset 28, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 30, SEED_BOMB
-	learnset 34, DRILL_PECK_LEAF_BLADE
+	learnset 34, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 38, FRESH_SNACK_RECOVER
 	learnset 42, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 45, EARTHQUAKE
@@ -9627,7 +9628,7 @@ endc
 	learnset 26, BULK_UP
 	learnset 28, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 30, SEED_BOMB
-	learnset 34, DRILL_PECK_LEAF_BLADE
+	learnset 34, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 40, FRESH_SNACK_RECOVER
 	learnset 47, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 55, EARTHQUAKE

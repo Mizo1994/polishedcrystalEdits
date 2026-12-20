@@ -70,7 +70,7 @@
 	const AURORA_BEAM   ; $3e
 	const HYPER_BEAM    ; $3f
 	const PECK          ; $40
-	const DRILL_PECK_LEAF_BLADE    ; $41
+	const DRILL_PECK_LEAF_BLADE_METEOR_MASH ; $41 (Leaf Blade or Meteor Mash for some Pokemon)
 	const CLOSE_COMBAT  ; $42
 	const LOW_KICK      ; $43
 	const COUNTER       ; $44
@@ -321,6 +321,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_WAVE_CRASH         ; (Flare Blitz move ID, Wave Crash users)
 	const ANIM_METEOR_ASSAULT     ; (Gigaton Hammer move ID, Meteor Assault users)
 	const ANIM_ROCK_WRECKER       ; (Gigaton Hammer move ID, Rock Wrecker users)
+	const ANIM_METEOR_MASH        ; (Drill Peck move ID, Meteor Mash users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

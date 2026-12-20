@@ -1918,7 +1918,7 @@ MegaLauncherAbility:
 	ret c
 	ld hl, LauncherMoves
 	ln b, 3, 2 ; x1.5
-	jr MoveBoostAbility
+	jp MoveBoostAbility
 
 INCLUDE "data/moves/bullet_moves.asm"
 INCLUDE "data/moves/launcher_moves.asm"
@@ -1932,22 +1932,32 @@ IronFistAbility:
 
 IsPunchingMove:
 ; Returns z if the used move is a punching move, otherwise nz|nc.
-; Fury Strikes counts as one (Comet Punch) for CometPunchUsers.
+; Fury Strikes counts as one (Comet Punch) for CometPunchUsers, and Drill
+; Peck (Meteor Mash) for MeteorMashUsers.
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	cp FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	jr z, .fury_strikes
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	jr z, .drill_peck
 	ld hl, PunchingMoves
 	call IsInByteArray
 	sbc a
 	inc a
 	ret
 
+.drill_peck
+	ld hl, MeteorMashUsers
+	jr .check_list
+
 .fury_strikes
+	ld hl, CometPunchUsers
+.check_list
 	push bc
 	push de
+	push hl
 	call GetMoveUserSpeciesForm
-	ld hl, CometPunchUsers
+	pop hl
 	farcall CheckSpeciesInList
 	pop de
 	pop bc

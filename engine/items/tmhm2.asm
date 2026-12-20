@@ -390,14 +390,17 @@ GetMoveDesc:
 	ret
 
 .not_recover
-	cp DRILL_PECK_LEAF_BLADE
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	jr nz, .not_drill_peck
-	; Drill Peck's slot doubles as Leaf Blade
+	; Drill Peck's slot doubles as Leaf Blade and Meteor Mash
 	farcall GetDrillPeckFormIndex
 	and a
 	ld hl, DrillPeckDescription
 	ret z
+	dec a
 	ld hl, LeafBladeDescription
+	ret z
+	ld hl, MeteorMashDescription
 	ret
 
 .not_drill_peck
