@@ -1965,3 +1965,67 @@ BattleAnim2_VictoryDance:
 	anim_wait 24
 	anim_clearobjs
 	anim_ret
+
+BattleAnim2_NoRetreat:
+	; Quiver Dance's slot as No Retreat: the user glows as fighting spirit
+	; rises around it, then lets out a war cry that shakes the screen.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BULK_UP
+	anim_1gfx ANIM_GFX_SPEED
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT, $0, $1, $40
+.loop
+	anim_call BattleAnim2_NoRetreatFocus
+	anim_loop 3, .loop
+	anim_wait 8
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT
+	anim_call BattleAnim2_ShowMon_0
+	anim_cry $1
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
+	anim_sound 0, 0, SFX_HORN_ATTACK
+	anim_wait 24
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
+	anim_sound 0, 0, SFX_HORN_ATTACK
+	anim_wait 32
+	anim_ret
+
+BattleAnim2_NoRetreatFocus:
+	anim_sound 0, 0, SFX_SWORDS_DANCE
+	anim_obj ANIM_OBJ_FOCUS,   5, 4,  13, 4, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS,   4, 4,  13, 4, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS,   6, 4,  13, 4, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS,   3, 4,  13, 4, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS,   7, 4,  13, 4, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS,   2, 4,  13, 4, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS,   8, 4,  13, 4, $8
+	anim_wait 2
+	anim_ret
+
+BattleAnim2_WyvernCry:
+	; Quiver Dance's slot as Wyvern Cry: dragon flames swirl up around the
+	; user, then it roars, sending sound waves out as the screen shakes.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGONBREATH
+	anim_2gfx ANIM_GFX_CHARGE, ANIM_GFX_NOISE
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+.loop
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_DRAGON_DANCE, 48, 104, $0
+	anim_wait 8
+	anim_loop 6, .loop
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 48
+	anim_cry $1
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
+.roar
+	anim_obj ANIM_OBJ_SOUND,   8, 0,   9, 4, $0
+	anim_obj ANIM_OBJ_SOUND,   8, 0,  11, 0, $1
+	anim_obj ANIM_OBJ_SOUND,   8, 0,  12, 4, $2
+	anim_wait 16
+	anim_loop 3, .roar
+	anim_wait 16
+	anim_ret

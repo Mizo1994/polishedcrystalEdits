@@ -323,7 +323,7 @@ endc
 	learnset 42, HEALINGLIGHT ; Tailwind → new move
 	learnset 44, AIR_SLASH
 	learnset 47, PSYCHIC_M ; Quiver Dance → TM move
-	learnset 53, QUIVER_DANCE_VICTORY_DANCE
+	learnset 53, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
 
 	evos_attacks Weedle
 	evo_data EVOLVE_LEVEL, 7, KAKUNA
@@ -1205,7 +1205,7 @@ endc
 	learnset 42, GIGA_DRAIN ; Poison Fang → egg move
 	learnset 44, POISON_FANG
 	learnset 47, SLUDGE_BOMB ; Poison Fang → egg move
-	learnset 50, QUIVER_DANCE_VICTORY_DANCE
+	learnset 50, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
 	learnset 55, PSYCHIC_M
 	learnset 59, BUG_BUZZ
 
@@ -2265,6 +2265,7 @@ endc
 	learnset 55, POISON_JAB ; Leaf Blade → TR move
 	learnset 55, DRILL_PECK_LEAF_BLADE ; Leaf Blade
 	learnset 60, CLOSE_COMBAT ; Final Gambit → TR move
+	learnset 62, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY ; No Retreat
 	learnset 65, BRAVE_BIRD
 
 	evos_attacks Doduo
@@ -3748,6 +3749,7 @@ endc
 	learnset 33, CRUNCH
 	learnset 41, BODY_SLAM
 	learnset 49, BRAVE_BIRD ; Sky Drop → new move
+	learnset 53, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY ; Wyvern Cry
 	learnset 57, IRON_HEAD_HYPER_FANG
 	learnset 65, HYPER_BEAM
 	learnset 73, ROCK_SLIDE
@@ -4353,7 +4355,7 @@ endc
 	learnset 38, BUG_BUZZ
 	learnset 42, AIR_SLASH
 	learnset 47, DOUBLE_EDGE
-	learnset 53, QUIVER_DANCE_VICTORY_DANCE ; Victory Dance
+	learnset 53, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY ; Victory Dance
 	learnset 58, DRAIN_PUNCH
 
 	evos_attacks Spinarak
@@ -4692,7 +4694,7 @@ endc
 	learnset 33, DRAGON_PULSE_POLLEN_PUFF
 	learnset 36, DRILL_PECK_LEAF_BLADE
 	learnset 39, GROWTH_WORK_UP ; Quiver Dance → Growth
-	learnset 44, QUIVER_DANCE_VICTORY_DANCE
+	learnset 44, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
 	learnset 49, MOONBLAST ; Petal Blizzard → Gloom move
 	learnset 54, OVERHEAT_LEAF_DRACO
 	learnset 59, PETAL_DANCE ; evolution move
@@ -5973,7 +5975,7 @@ evos_attacks Smeargle
 	learnset 38, DRILL_RUN
 	learnset 42, GYRO_BALL
 	learnset 46, FORESIGHT ; Wide Guard + Quick Guard → new move
-	learnset 48, QUIVER_DANCE_VICTORY_DANCE ; Victory Dance
+	learnset 48, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY ; Victory Dance
 	learnset 50, PROTECT ; Detect → similar move
 	learnset 55, CLOSE_COMBAT
 	learnset 60, REVERSAL ; Endeavor → new move
@@ -6825,6 +6827,7 @@ endc
 	learnset 55, POISON_JAB ; Leaf Blade → TR move
 	learnset 55, DRILL_PECK_LEAF_BLADE ; Leaf Blade
 	learnset 60, CLOSE_COMBAT ; Final Gambit → TR move
+	learnset 62, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY ; No Retreat
 	learnset 65, BRAVE_BIRD
 	learnset 70, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; Meteor Assault
 
@@ -7330,7 +7333,7 @@ endc
 	learnset 52, MYSTIC_FIRE
 	learnset 55, FLAMETHROWER ; Heat Wave → Flamethrower
 	learnset 59, NASTY_PLOT ; Quiver Dance → Nasty Plot
-	learnset 62, QUIVER_DANCE_VICTORY_DANCE
+	learnset 62, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
 	learnset 68, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Rage Powder → Confuse Ray
 	learnset 75, FIRE_BLAST ; Fiery Dance → Fire Blast
 
@@ -7750,7 +7753,7 @@ endc
 	learnset 37, AGILITY_ROCK_POLISH
 	learnset 44, DAZZLINGLEAM
 	learnset 47, BUG_BUZZ
-	learnset 52, QUIVER_DANCE_VICTORY_DANCE
+	learnset 52, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
 	learnset 55, CALM_MIND
 
 	evos_attacks Ribombee
@@ -7767,7 +7770,7 @@ endc
 	learnset 40, AGILITY_ROCK_POLISH
 	learnset 48, DAZZLINGLEAM
 	learnset 56, BUG_BUZZ
-	learnset 60, QUIVER_DANCE_VICTORY_DANCE
+	learnset 60, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
 	learnset 64, CALM_MIND
 
 	evos_attacks Falinks
@@ -7787,6 +7790,7 @@ endc
 	learnset 45, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 50, CLOSE_COMBAT
 	learnset 55, POWER_WHIP_WOOD_HAMMER
+	learnset 55, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY ; No Retreat
 	learnset 60, COUNTER
 
 	evos_attacks Mareanie
@@ -7866,7 +7870,7 @@ endc
 	learnset 44, BATON_PASS
 	learnset 48, PROTECT
 	learnset 52, CALM_MIND
-	learnset 56, QUIVER_DANCE_VICTORY_DANCE
+	learnset 56, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
 
 	evos_attacks Goomy
 	evo_data EVOLVE_LOCATION, SINJOH_RUINS, SLIGGOO, HISUIAN_FORM
@@ -8603,7 +8607,7 @@ endc
 	learnset 44, DRILL_PECK_LEAF_BLADE
 	learnset 45, PETAL_DANCE
 	learnset 49, AIR_SLASH
-	learnset 51, QUIVER_DANCE_VICTORY_DANCE ; Victory Dance
+	learnset 51, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY ; Victory Dance
 	learnset 53, AURA_SPHERE
 	learnset 55, OVERHEAT_LEAF_DRACO
 	learnset 57, SOLAR_BEAM
@@ -8695,7 +8699,7 @@ endc
 	learnset 36, DOUBLE_KICK
 	learnset 43, CHARM
 	learnset 46, ATTRACT
-	learnset 50, QUIVER_DANCE_VICTORY_DANCE ; Victory Dance
+	learnset 50, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY ; Victory Dance
 	learnset 53, ACROBATICS
 	learnset 56, HI_JUMP_KICK
 
@@ -8871,6 +8875,7 @@ endc
 	learnset 1, ROAR
 	learnset 1, TAUNT
 	learnset 49, CRUNCH
+	learnset 56, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY ; Wyvern Cry
 	learnset 62, HURRICANE
 
 	evos_attacks Flittle
@@ -9702,7 +9707,7 @@ endc
 	learnset 33, HEAL_BELL
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF
 	learnset 37, BUG_BUZZ
-	learnset 41, QUIVER_DANCE_VICTORY_DANCE
+	learnset 41, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
 	learnset 45, HURRICANE
 
 	evos_attacks Flabebe

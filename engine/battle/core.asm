@@ -620,6 +620,10 @@ EnemyCanFlee:
 	bit SUBSTATUS_CANT_RUN, a
 	ret nz
 
+	ld a, [wEnemySubStatus2]
+	bit SUBSTATUS_NO_RETREAT, a
+	ret nz
+
 	ld a, [wEnemyWrapCount]
 	and a
 	ret nz
@@ -4733,6 +4737,11 @@ UserCanSwitch:
 	ret z
 	call CheckIfUserIsGhostType
 	ret z
+	ld a, BATTLE_VARS_SUBSTATUS2
+	call GetBattleVar
+	bit SUBSTATUS_NO_RETREAT, a
+	ld hl, BattleText_PkmnCantBeRecalled
+	ret nz
 	farcall CheckIfTrappedByAbility
 	jr nz, .check_other_trapped
 	ld b, a
@@ -4897,6 +4906,10 @@ CheckRunSpeed:
 
 	ld a, [wEnemySubStatus2]
 	bit SUBSTATUS_CANT_RUN, a
+	jr nz, .cant_escape
+
+	ld a, [wPlayerSubStatus2]
+	bit SUBSTATUS_NO_RETREAT, a
 	jr nz, .cant_escape
 
 	ld a, [wPlayerWrapCount]

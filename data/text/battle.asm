@@ -1348,6 +1348,11 @@ CantEscapeNowText:
 	line "can't escape now!"
 	prompt
 
+NoRetreatTrappedText:
+	text "<USER> can no"
+	line "longer escape!"
+	prompt
+
 PutACurseText:
 	text "<USER>"
 	line "cut its own HP and"
