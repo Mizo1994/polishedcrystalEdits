@@ -49,6 +49,7 @@ INCLUDE "data/pokemon/vine_whip_users.asm"
 INCLUDE "data/pokemon/wave_crash_users.asm"
 INCLUDE "data/pokemon/meteor_assault_users.asm"
 INCLUDE "data/pokemon/rock_wrecker_users.asm"
+INCLUDE "data/pokemon/twin_beam_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -307,6 +308,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
+	ld a, [wNamedObjectIndex]
+	cp MUD_SLAP_TWIN_BEAM
+	call z, .TwinBeam
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVarAddr
@@ -320,6 +324,23 @@ AdjustBattleMoveType:
 	call GetBattleVarAddr
 	pop af
 	ld [hl], a
+	ret
+
+.TwinBeam:
+; Mud-Slap's slot used as Twin Beam: a special move that hits twice, with no
+; accuracy drop. Preserves de.
+	push de
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld [hl], EFFECT_DOUBLE_HIT
+	; no added effect (Mud-Slap's is a 100% accuracy drop)
+	ld de, MOVE_CHANCE - MOVE_EFFECT
+	add hl, de
+	ld [hl], 0
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVarAddr
+	ld [hl], SPECIAL
+	pop de
 	ret
 
 MoveStatVariants:
@@ -435,6 +456,9 @@ MoveStatVariants:
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw RockWreckerUsers
 	db ROCK, 90
+	db MUD_SLAP_TWIN_BEAM
+	dw TwinBeamUsers
+	db PSYCHIC, 0
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
@@ -1115,6 +1139,8 @@ MoveNameVariants:
 	dw MeteorAssaultUsers, .MeteorAssault
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw RockWreckerUsers, .RockWrecker
+	db MUD_SLAP_TWIN_BEAM
+	dw TwinBeamUsers, .TwinBeam
 	db 0
 
 .Transform:   db "Transform@"
@@ -1171,6 +1197,7 @@ MoveNameVariants:
 .WaveCrash:   db "Wave Crash@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
+.TwinBeam:    db "Twin Beam@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1365,6 +1392,11 @@ GetRockThrowFormIndex::
 	ld hl, VineWhipUsers
 	jr GetListMovesFormIndex
 
+GetMudSlapFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Mud-Slap, 1 Twin Beam.
+	ld hl, TwinBeamUsers
+	jr GetListMovesFormIndex
+
 GetFireSpinFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fire Spin, 1 Infestation.
 	ld hl, InfestationUsers
@@ -1516,6 +1548,10 @@ CheckBattleAnimSubstitution::
 	cp FLARE_BLITZ_WAVE_CRASH
 	ld de, ANIM_WAVE_CRASH
 	ld hl, WaveCrashUsers
+	jp z, .check_species_list
+	cp MUD_SLAP_TWIN_BEAM
+	ld de, ANIM_TWIN_BEAM
+	ld hl, TwinBeamUsers
 	jp z, .check_species_list
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer

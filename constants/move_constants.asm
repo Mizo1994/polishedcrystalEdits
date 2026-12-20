@@ -194,7 +194,7 @@
 	const SHOCKWAVE   ; $ba
 	const BELLY_DRUM    ; $bb
 	const SLUDGE_BOMB   ; $bc
-	const MUD_SLAP      ; $bd
+	const MUD_SLAP_TWIN_BEAM ; $bd (Mud-Slap; Twin Beam for some Pokemon)
 	const OCTAZOOKA_MIRROR_SHOT     ; $be
 	const SPIKES        ; $bf
 	const ZAP_CANNON    ; $c0
@@ -321,6 +321,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_WAVE_CRASH         ; (Flare Blitz move ID, Wave Crash users)
 	const ANIM_METEOR_ASSAULT     ; (Gigaton Hammer move ID, Meteor Assault users)
 	const ANIM_ROCK_WRECKER       ; (Gigaton Hammer move ID, Rock Wrecker users)
+	const ANIM_TWIN_BEAM          ; (Mud-Slap move ID, Twin Beam users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b
