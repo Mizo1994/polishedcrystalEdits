@@ -221,6 +221,7 @@ DiglettAlolanEggSpeciesMoves:
 	db PURSUIT
 	db REVERSAL
 	db SCREECH
+	db FAKE_TEARS_METAL_SOUND
 	db $ff
 
 MeowthPlainEggSpeciesMoves:
@@ -380,6 +381,7 @@ PonytaPlainEggSpeciesMoves:
 	db QUICK_ATTACK
 	db EXTREMESPEED
 	db PLAY_ROUGH
+	db CAPTIVATE
 	db $ff
 
 PonytaGalarianEggSpeciesMoves:
@@ -535,6 +537,7 @@ KrabbyEggSpeciesMoves:
 
 VoltorbPlainEggSpeciesMoves:
 	dp VOLTORB, PLAIN_FORM
+	db FAKE_TEARS_METAL_SOUND
 	db $ff
 
 VoltorbHisuianEggSpeciesMoves:
@@ -664,6 +667,8 @@ EeveeEggSpeciesMoves:
 	dp EEVEE, PLAIN_FORM
 	db CHARM
 	db HEALINGLIGHT
+	db FAKE_TEARS_METAL_SOUND
+	db CAPTIVATE
 	db $ff
 
 PorygonEggSpeciesMoves:
@@ -749,6 +754,7 @@ TotodileEggSpeciesMoves:
 	db ROCK_SLIDE
 	db WATER_PULSE
 	db AQUA_JET
+	db FAKE_TEARS_METAL_SOUND
 	db $ff
 
 SentretEggSpeciesMoves:
@@ -760,6 +766,7 @@ SentretEggSpeciesMoves:
 	db SLASH
 	db DOUBLE_EDGE
 	db TRICK
+	db CAPTIVATE
 	db $ff
 
 HoothootEggSpeciesMoves:
@@ -823,6 +830,7 @@ CleffaEggSpeciesMoves:
 	db FRESH_SNACK_RECOVER
 	db THUNDER_WAVE_GLARE
 	db WISH
+	db FAKE_TEARS_METAL_SOUND
 	db $ff
 
 IgglybuffEggSpeciesMoves:
@@ -831,6 +839,7 @@ IgglybuffEggSpeciesMoves:
 	db PERISH_SONG
 	db MOONBLAST
 	db THUNDER_WAVE_GLARE
+	db FAKE_TEARS_METAL_SOUND
 	db $ff
 
 TogepiEggSpeciesMoves:
@@ -989,6 +998,7 @@ SnubbullEggSpeciesMoves:
 	db LICK
 	db CLOSE_COMBAT
 	db THUNDER_WAVE_GLARE
+	db FAKE_TEARS_METAL_SOUND
 	db $ff
 
 QwilfishEggSpeciesMoves:
@@ -1190,6 +1200,7 @@ SmoochumEggSpeciesMoves:
 	db BULK_UP
 	db NASTY_PLOT
 	db WISH
+	db CAPTIVATE
 	db $ff
 
 ElekidEggSpeciesMoves:
@@ -1243,6 +1254,7 @@ AzurillEggSpeciesMoves:
 	db LIGHT_SCREEN
 	db AMNESIA
 	db CALM_MIND
+	db FAKE_TEARS_METAL_SOUND
 	db $ff
 
 WynautEggSpeciesMoves:
@@ -1307,6 +1319,7 @@ FeebasEggSpeciesMoves:
 	db HAZE
 	db SING_HYPNOSIS_SPORE
 	db MIRROR_COAT
+	db CAPTIVATE
 	db $ff
 
 GibleEggSpeciesMoves:
@@ -1406,6 +1419,7 @@ SpiritombEggSpeciesMoves:
 	db DISABLE
 	db PAIN_SPLIT
 	db SMOKESCREEN_FLASH
+	db CAPTIVATE
 	db $ff
 
 MareanieEggSpeciesMoves:
@@ -1456,6 +1470,7 @@ ShinxEggSpeciesMoves:
 	db NIGHT_SLASH
 	db QUICK_ATTACK
 	db SPARK
+	db FAKE_TEARS_METAL_SOUND
 	db $ff
 
 CroagunkEggSpeciesMoves:
@@ -1482,6 +1497,7 @@ SnoruntEggSpeciesMoves:
 	db ROLLOUT
 	db TRICK
 	db SPIKES
+	db FAKE_TEARS_METAL_SOUND
 	db $ff
 
 RaltsEggSpeciesMoves:
@@ -1507,6 +1523,7 @@ ZoruaEggSpeciesMoves:
 	db COUNTER
 	db DARK_PULSE
 	db EXTRASENSORY
+	db CAPTIVATE
 	db $ff
 
 BergmiteEggSpeciesMoves:
@@ -1556,6 +1573,7 @@ GothitaEggSpeciesMoves:
 	db MIRROR_COAT
 	db MEAN_LOOK_SPIDER_WEB
 	db PAIN_SPLIT
+	db CAPTIVATE
 	db $ff
 
 VenipedeEggSpeciesMoves:
@@ -1582,6 +1600,7 @@ MawileEggSpeciesMoves:
 	db THUNDERPUNCH_THUNDER_FANG
 	db POISON_FANG
 	db SUCKER_PUNCH
+	db CAPTIVATE
 	db $ff
 
 EmolgaEggSpeciesMoves:
@@ -1654,6 +1673,8 @@ CottoneeEggSpeciesMoves:
 	db TRICK
 	db BATON_PASS
 	db WISH
+	db FAKE_TEARS_METAL_SOUND
+	db CAPTIVATE
 	db $ff
 
 NoibatEggSpeciesMoves:

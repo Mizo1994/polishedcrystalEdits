@@ -142,7 +142,7 @@ BattleAnimations::
 	fardw2 BattleAnim2_Wish
 	fardw BattleAnim_DreamEater
 	fardw BattleAnim_PoisonJab
-	fardw BattleAnim_BulletPunch
+	fardw2 BattleAnim2_FakeTears
 	fardw BattleAnim_LeechLife
 	fardw BattleAnim_DrainKiss
 	fardw BattleAnim_BraveBird
@@ -160,7 +160,7 @@ BattleAnimations::
 	fardw BattleAnim_Bonemerang
 	fardw BattleAnim_Rest
 	fardw BattleAnim_RockSlide
-	fardw BattleAnim_HyperFang
+	fardw2 BattleAnim2_Captivate
 	fardw BattleAnim_BulkUp
 	fardw2 BattleAnim2_Overheat
 	fardw BattleAnim_TriAttack
@@ -320,6 +320,7 @@ endc
 	fardw BattleAnim_BulletPunch
 	fardw BattleAnim_MachPunch
 	fardw BattleAnim_HyperFang
+	fardw2 BattleAnim2_MetalSound
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

@@ -52,6 +52,7 @@ INCLUDE "data/pokemon/rock_wrecker_users.asm"
 INCLUDE "data/pokemon/bullet_punch_users.asm"
 INCLUDE "data/pokemon/mach_punch_users.asm"
 INCLUDE "data/pokemon/hyper_fang_users.asm"
+INCLUDE "data/pokemon/metal_sound_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -466,6 +467,9 @@ MoveStatVariants:
 	db IRON_HEAD_HYPER_FANG
 	dw HyperFangUsers
 	db NORMAL, 95
+	db FAKE_TEARS_METAL_SOUND
+	dw MetalSoundUsers
+	db STEEL, 85
 	db FLARE_BLITZ_WAVE_CRASH
 	dw WaveCrashUsers
 	db WATER, 0
@@ -731,6 +735,8 @@ CheckUserMoveIsSound::
 	call GetBattleVar
 	cp SING_HYPNOSIS_SPORE
 	jr z, .sing
+	cp FAKE_TEARS_METAL_SOUND
+	jr z, .fake_tears
 	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	jr nz, .check_list
 	call .GetUserSpecies
@@ -744,6 +750,13 @@ CheckUserMoveIsSound::
 	jr c, .not_sound
 	ld a, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	jr .check_list
+
+.fake_tears
+	; Fake Tears' slot is a sound move only as Metal Sound
+	call .GetUserSpecies
+	ld hl, MetalSoundUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr .done
 
 .sing
 	call .GetUserSpecies
@@ -1161,6 +1174,8 @@ MoveNameVariants:
 	dw MachPunchUsers, .MachPunch
 	db IRON_HEAD_HYPER_FANG
 	dw HyperFangUsers, .HyperFang
+	db FAKE_TEARS_METAL_SOUND
+	dw MetalSoundUsers, .MetalSound
 	db 0
 
 .Transform:   db "Transform@"
@@ -1220,6 +1235,7 @@ MoveNameVariants:
 .BulletPunch: db "Bullet Punch@"
 .MachPunch:   db "Mach Punch@"
 .HyperFang:   db "Hyper Fang@"
+.MetalSound:  db "Metal Sound@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1439,6 +1455,11 @@ GetShadowSneakFormIndex::
 	ld hl, MachPunchUsers
 	jr GetListMovesFormIndex
 
+GetFakeTearsFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Fake Tears, 1 Metal Sound.
+	ld hl, MetalSoundUsers
+	jr GetListMovesFormIndex
+
 
 _BattleCommand_taunt:
 ; The target can only use damaging moves for 3 turns (4 if it already moved
@@ -1583,6 +1604,10 @@ CheckBattleAnimSubstitution::
 	cp IRON_HEAD_HYPER_FANG
 	ld de, ANIM_HYPER_FANG
 	ld hl, HyperFangUsers
+	jp z, .check_species_list
+	cp FAKE_TEARS_METAL_SOUND
+	ld de, ANIM_METAL_SOUND
+	ld hl, MetalSoundUsers
 	jp z, .check_species_list
 	cp FLARE_BLITZ_WAVE_CRASH
 	ld de, ANIM_WAVE_CRASH
