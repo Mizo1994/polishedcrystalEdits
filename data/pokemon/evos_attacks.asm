@@ -8473,6 +8473,7 @@ endc
 	learnset 44, DRILL_PECK_LEAF_BLADE
 	learnset 45, PETAL_DANCE
 	learnset 49, AIR_SLASH
+	learnset 51, QUIVER_DANCE_VICTORY_DANCE ; Victory Dance
 	learnset 53, AURA_SPHERE
 	learnset 55, OVERHEAT_LEAF_DRACO
 	learnset 57, SOLAR_BEAM
