@@ -10182,6 +10182,7 @@ endc
 	learnset 16, BUBBLE_BEAM
 	learnset 21, BITE
 	learnset 24, WATER_PULSE ; Aqua Ring
+	learnset 27, POISON_FANG
 	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Leech Life
 	learnset 32, CRUNCH
 	learnset 34, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
@@ -10200,6 +10201,7 @@ endc
 	learnset 16, BUBBLE_BEAM
 	learnset 21, BITE
 	learnset 26, WATER_PULSE ; Aqua Ring
+	learnset 29, POISON_FANG
 	learnset 33, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Leech Life
 	learnset 38, CRUNCH
 	learnset 41, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
