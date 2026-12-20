@@ -10007,7 +10007,7 @@ endc
 	learnset 23, ROCK_SMASH
 	learnset 27, BODY_SLAM
 	learnset 31, SWAGGER
-	learnset 35, IRON_HEAD
+	learnset 35, IRON_HEAD_HYPER_FANG
 	learnset 39, PLAY_ROUGH
 	learnset 43, KNOCK_OFF
 
@@ -10023,7 +10023,7 @@ endc
 	learnset 23, ROCK_SMASH
 	learnset 28, BODY_SLAM
 	learnset 32, SWAGGER
-	learnset 36, IRON_HEAD
+	learnset 36, IRON_HEAD_HYPER_FANG
 	learnset 41, PLAY_ROUGH
 	learnset 46, KNOCK_OFF
 
@@ -10039,7 +10039,7 @@ endc
 	learnset 23, ROCK_SMASH
 	learnset 28, BODY_SLAM
 	learnset 32, SWAGGER
-	learnset 36, IRON_HEAD
+	learnset 36, IRON_HEAD_HYPER_FANG
 	learnset 40, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 43, PLAY_ROUGH
 	learnset 49, KNOCK_OFF
