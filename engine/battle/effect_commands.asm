@@ -1884,7 +1884,7 @@ BattleCommand_checkpowder:
 	jr z, BattleCommand_resettypematchup
 	cp TOXIC
 	jr z, .check_corrosion
-	cp POISONPOWDER
+	cp POISONPOWDER_POISON_GAS
 	jr nz, .powder
 .check_corrosion
 	ld b, a

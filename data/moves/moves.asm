@@ -106,7 +106,7 @@ endc
 	move GROWTH_WORK_UP,          EFFECT_GROWTH,              0, GRASS,      -1, 20,   0, STATUS
 	move RAZOR_LEAF,      EFFECT_NORMAL_HIT,         70, GRASS,     100, 20,   0, PHYSICAL
 	move SOLAR_BEAM,      EFFECT_SOLAR_BEAM,        120, GRASS,     100, 10,   0, SPECIAL
-	move POISONPOWDER,    EFFECT_POISON,              0, POISON,     80, 25,   0, STATUS
+	move POISONPOWDER_POISON_GAS, EFFECT_POISON,              0, POISON,     80, 25,   0, STATUS
 	move STUN_SPORE,      EFFECT_PARALYZE,            0, GRASS,      80, 25,   0, STATUS
 	move SLEEP_POWDER,    EFFECT_SLEEP,               0, GRASS,      75, 15,   0, STATUS
 	move PETAL_DANCE,     EFFECT_RAMPAGE,           120, GRASS,     100, 10,   0, SPECIAL

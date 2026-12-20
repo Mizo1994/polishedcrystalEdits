@@ -89,7 +89,7 @@ EvosAttacks::
 	learnset 3, GROWL
 	learnset 7, LEECH_SEED
 	learnset 9, ROCK_THROW_VINE_WHIP
-	learnset 13, POISONPOWDER
+	learnset 13, POISONPOWDER_POISON_GAS
 	learnset 13, SLEEP_POWDER
 	learnset 15, MUD_SLAP_TWIN_BEAM ; Take Down → GSC TM move
 	learnset 17, ACID ; Sludge → closest available Poison move
@@ -110,7 +110,7 @@ EvosAttacks::
 	learnset 3, GROWL
 	learnset 7, LEECH_SEED
 	learnset 9, ROCK_THROW_VINE_WHIP
-	learnset 13, POISONPOWDER
+	learnset 13, POISONPOWDER_POISON_GAS
 	learnset 13, SLEEP_POWDER
 	learnset 15, MUD_SLAP_TWIN_BEAM ; Take Down → GSC TM move
 	learnset 18, ACID ; Sludge → closest available Poison move
@@ -133,7 +133,7 @@ EvosAttacks::
 	learnset 3, GROWL
 	learnset 7, LEECH_SEED
 	learnset 9, ROCK_THROW_VINE_WHIP
-	learnset 13, POISONPOWDER
+	learnset 13, POISONPOWDER_POISON_GAS
 	learnset 13, SLEEP_POWDER
 	learnset 15, MUD_SLAP_TWIN_BEAM ; Take Down → GSC TM move
 	learnset 18, ACID ; Sludge → closest available Poison move
@@ -302,7 +302,7 @@ endc
 	learnset 1, SCARY_FACE_STRING_SHOT ; Caterpie move
 	learnset 1, GUST
 	learnset 11, CONFUSION
-	learnset 13, POISONPOWDER
+	learnset 13, POISONPOWDER_POISON_GAS
 	learnset 13, STUN_SPORE
 	learnset 15, FIRE_SPIN_INFESTATION ; new move
 	learnset 16, WHIRLPOOL
@@ -558,6 +558,7 @@ endc
 	learnset 1, WRAP
 	learnset 1, LEER
 	learnset 4, POISON_STING
+	learnset 7, POISONPOWDER_POISON_GAS ; Poison Gas (non-canon level-up)
 	learnset 9, BITE
 	learnset 12, THUNDER_WAVE_GLARE
 	learnset 14, FIRE_SPIN_INFESTATION ; new move
@@ -580,6 +581,7 @@ endc
 	learnset 1, LEER
 	learnset 1, CRUNCH ; evolution move
 	learnset 4, POISON_STING
+	learnset 7, POISONPOWDER_POISON_GAS ; Poison Gas (non-canon level-up)
 	learnset 9, BITE
 	learnset 12, THUNDER_WAVE_GLARE
 	learnset 14, FIRE_SPIN_INFESTATION ; new move
@@ -1066,7 +1068,7 @@ endc
 	learnset 5, LEECH_SEED ; Sweet Scent → event move
 	learnset 9, ACID
 	learnset 11, RAZOR_LEAF
-	learnset 13, POISONPOWDER
+	learnset 13, POISONPOWDER_POISON_GAS
 	learnset 14, STUN_SPORE
 	learnset 15, SLEEP_POWDER
 	learnset 17, FIRE_SPIN_INFESTATION ; new move
@@ -1093,7 +1095,7 @@ endc
 	learnset 5, LEECH_SEED ; Sweet Scent → event move
 	learnset 9, ACID
 	learnset 11, RAZOR_LEAF
-	learnset 13, POISONPOWDER
+	learnset 13, POISONPOWDER_POISON_GAS
 	learnset 14, STUN_SPORE
 	learnset 15, SLEEP_POWDER
 	learnset 17, FIRE_SPIN_INFESTATION ; new move
@@ -1114,7 +1116,7 @@ endc
 	evos_attacks Vileplume
 	learnset 1, MEGA_DRAIN
 	learnset 1, HEAL_BELL ; Aromatherapy → similar move
-	learnset 1, POISONPOWDER
+	learnset 1, POISONPOWDER_POISON_GAS
 	learnset 1, STUN_SPORE
 	learnset 1, OVERHEAT_LEAF_DRACO
 	learnset 1, FIRE_SPIN_INFESTATION ; new move
@@ -1134,7 +1136,7 @@ endc
 	learnset 1, BUG_BITE
 	learnset 2, SLEEP_POWDER ; LGPE move
 	learnset 4, STUN_SPORE
-	learnset 6, POISONPOWDER
+	learnset 6, POISONPOWDER_POISON_GAS
 	learnset 11, MEGA_DRAIN
 	learnset 14, LEECH_SEED
 	learnset 17, FELL_STINGER ; Fury Cutter → egg move
@@ -1155,7 +1157,7 @@ endc
 	learnset 1, BUG_BITE
 	learnset 2, SLEEP_POWDER ; LGPE move
 	learnset 4, STUN_SPORE
-	learnset 6, POISONPOWDER
+	learnset 6, POISONPOWDER_POISON_GAS
 	learnset 11, MEGA_DRAIN
 	learnset 14, LEECH_SEED
 	learnset 17, FELL_STINGER ; Fury Cutter → egg move
@@ -1178,7 +1180,7 @@ endc
 	learnset 1, FORESIGHT
 	learnset 5, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 10, CONFUSION
-	learnset 13, POISONPOWDER
+	learnset 13, POISONPOWDER_POISON_GAS
 	learnset 17, PSYBEAM
 	learnset 20, FIRE_SPIN_INFESTATION ; new move
 	learnset 23, BUG_BITE ; Stun Spore → HGSS tutor move
@@ -1199,7 +1201,7 @@ endc
 	learnset 1, FORESIGHT
 	learnset 5, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 11, CONFUSION
-	learnset 13, POISONPOWDER
+	learnset 13, POISONPOWDER_POISON_GAS
 	learnset 17, PSYBEAM
 	learnset 20, FIRE_SPIN_INFESTATION ; new move
 	learnset 23, BUG_BITE ; Stun Spore → HGSS tutor move
@@ -1767,7 +1769,7 @@ endc
 	learnset 9, FIRE_SPIN_INFESTATION ; new move
 	learnset 11, KNOCK_OFF
 	learnset 13, SLEEP_POWDER
-	learnset 15, POISONPOWDER
+	learnset 15, POISONPOWDER_POISON_GAS
 	learnset 17, STUN_SPORE
 	learnset 19, RAZOR_LEAF
 	learnset 23, ACID
@@ -1788,7 +1790,7 @@ endc
 	learnset 9, FIRE_SPIN_INFESTATION ; new move
 	learnset 11, KNOCK_OFF
 	learnset 13, SLEEP_POWDER
-	learnset 15, POISONPOWDER
+	learnset 15, POISONPOWDER_POISON_GAS
 	learnset 17, STUN_SPORE
 	learnset 19, RAZOR_LEAF
 	learnset 24, ACID
@@ -2375,7 +2377,8 @@ endc
 	evos_attacks GrimerPlain
 	evo_data EVOLVE_LEVEL, 38, MUK, PLAIN_FORM
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move
-	learnset 1, ACID ; Poison Gas → new move
+	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas
+	learnset 1, ACID ; new move
 	learnset 4, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 7, MUD_SLAP_TWIN_BEAM
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
@@ -2397,7 +2400,8 @@ endc
 	evos_attacks GrimerAlolan
 	evo_data EVOLVE_LEVEL, 38, MUK, ALOLAN_FORM
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move
-	learnset 1, ACID ; Poison Gas → new move
+	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas
+	learnset 1, ACID ; new move
 	learnset 4, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 7, BITE
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
@@ -2419,7 +2423,8 @@ endc
 	evos_attacks MukPlain
 	learnset 1, MOONBLAST ; LGPE move
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move
-	learnset 1, ACID ; Poison Gas → new move
+	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas
+	learnset 1, ACID ; new move
 	learnset 4, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 7, MUD_SLAP_TWIN_BEAM
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
@@ -2443,7 +2448,8 @@ endc
 	evos_attacks MukAlolan
 	learnset 1, MOONBLAST ; LGPE move
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move
-	learnset 1, ACID ; Poison Gas → new move
+	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas
+	learnset 1, ACID ; new move
 	learnset 4, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 7, BITE
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
@@ -2793,7 +2799,7 @@ endc
 	learnset 14, CONFUSION
 	learnset 17, RAGE ; Bullet Seed → RBY TM move
 	learnset 19, STUN_SPORE
-	learnset 21, POISONPOWDER
+	learnset 21, POISONPOWDER_POISON_GAS
 	learnset 23, SLEEP_POWDER
 	learnset 25, FIRE_SPIN_INFESTATION ; new move
 	learnset 27, PSYBEAM ; Confusion → LGPE move
@@ -2983,6 +2989,7 @@ endc
 	evo_data EVOLVE_TRADE, CHARCOAL, WEEZING, GALARIAN_FORM
 	evo_data EVOLVE_LEVEL, 35, WEEZING, PLAIN_FORM
 	learnset 1, TACKLE_SCRATCH
+	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas
 	learnset 4, ACID ; Smog → new move
 	learnset 7, SMOKESCREEN_FLASH
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
@@ -3001,6 +3008,7 @@ endc
 
 	evos_attacks WeezingPlain
 	learnset 1, TACKLE_SCRATCH
+	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas
 	learnset 4, ACID ; Smog → new move
 	learnset 7, SMOKESCREEN_FLASH
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
@@ -3020,6 +3028,7 @@ endc
 	evos_attacks WeezingGalarian
 	learnset 1, SAFEGUARD ; evolution move
 	learnset 1, TACKLE_SCRATCH
+	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas
 	learnset 4, GUST ; Smog → new move
 	learnset 7, SMOKESCREEN_FLASH
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
@@ -3115,7 +3124,7 @@ endc
 	learnset 4, SLEEP_POWDER
 	learnset 7, ROCK_THROW_VINE_WHIP
 	learnset 10, ABSORB
-	learnset 14, POISONPOWDER
+	learnset 14, POISONPOWDER_POISON_GAS
 	learnset 17, PROTECT ; Bind → TM move
 	learnset 20, GROWTH_WORK_UP
 	learnset 23, MEGA_DRAIN
@@ -4033,7 +4042,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 6, RAZOR_LEAF
-	learnset 9, POISONPOWDER
+	learnset 9, POISONPOWDER_POISON_GAS
 	learnset 12, HEALINGLIGHT ; Synthesis → similar move
 	learnset 14, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 15, SING_HYPNOSIS_SPORE
@@ -4058,7 +4067,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 6, RAZOR_LEAF
-	learnset 9, POISONPOWDER
+	learnset 9, POISONPOWDER_POISON_GAS
 	learnset 12, HEALINGLIGHT ; Synthesis → similar move
 	learnset 14, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 15, SING_HYPNOSIS_SPORE
@@ -4083,7 +4092,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 6, RAZOR_LEAF
-	learnset 9, POISONPOWDER
+	learnset 9, POISONPOWDER_POISON_GAS
 	learnset 12, HEALINGLIGHT ; Synthesis → similar move
 	learnset 14, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 15, SING_HYPNOSIS_SPORE
@@ -4813,7 +4822,7 @@ endc
 	learnset 6, DEFENSE_CURL_WITHDRAW_HARDEN; Tail Whip → tutor move
 	learnset 8, TACKLE_SCRATCH
 	learnset 10, CONFUSION ; Fairy Wind → egg move
-	learnset 12, POISONPOWDER
+	learnset 12, POISONPOWDER_POISON_GAS
 	learnset 14, STUN_SPORE
 	learnset 16, SLEEP_POWDER
 	learnset 18, FIRE_SPIN_INFESTATION ; new move
@@ -4837,7 +4846,7 @@ endc
 	learnset 6, DEFENSE_CURL_WITHDRAW_HARDEN; Tail Whip → tutor move
 	learnset 8, TACKLE_SCRATCH
 	learnset 10, CONFUSION ; Fairy Wind → egg move
-	learnset 12, POISONPOWDER
+	learnset 12, POISONPOWDER_POISON_GAS
 	learnset 14, STUN_SPORE
 	learnset 16, SLEEP_POWDER
 	learnset 18, FIRE_SPIN_INFESTATION ; new move
@@ -4860,7 +4869,7 @@ endc
 	learnset 6, DEFENSE_CURL_WITHDRAW_HARDEN; Tail Whip → tutor move
 	learnset 8, TACKLE_SCRATCH
 	learnset 10, CONFUSION ; Fairy Wind → egg move
-	learnset 12, POISONPOWDER
+	learnset 12, POISONPOWDER_POISON_GAS
 	learnset 14, STUN_SPORE
 	learnset 16, SLEEP_POWDER
 	learnset 18, FIRE_SPIN_INFESTATION ; new move
@@ -6597,7 +6606,7 @@ evos_attacks Smeargle
 	learnset 4, SLEEP_POWDER
 	learnset 7, ROCK_THROW_VINE_WHIP
 	learnset 10, ABSORB
-	learnset 14, POISONPOWDER
+	learnset 14, POISONPOWDER_POISON_GAS
 	learnset 17, PROTECT ; Bind → TM move
 	learnset 20, GROWTH_WORK_UP
 	learnset 23, MEGA_DRAIN
@@ -8054,7 +8063,7 @@ endc
 	evos_attacks Salandit
 	evo_data EVOLVE_LEVEL, 33, SALAZZLE
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, TOXIC
+	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas
 	learnset 5, EMBER
 	learnset 8, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 13, DRAGON_RAGE
@@ -8074,7 +8083,7 @@ endc
 	learnset 1, SNARL
 	learnset 1, SWAGGER
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, TOXIC
+	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, CAPTIVATE
 	learnset 13, DRAGON_RAGE
@@ -8711,7 +8720,7 @@ endc
 	learnset 1, ABSORB
 	learnset 1, TACKLE_SCRATCH
 	learnset 5, STUN_SPORE
-	learnset 5, POISONPOWDER
+	learnset 5, POISONPOWDER_POISON_GAS
 	learnset 8, LEECH_SEED
 	learnset 10, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 12, HEADBUTT
@@ -8724,7 +8733,7 @@ endc
 	learnset 1, ABSORB
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, STUN_SPORE
-	learnset 1, POISONPOWDER
+	learnset 1, POISONPOWDER_POISON_GAS
 	learnset 1, LEECH_SEED
 	learnset 1, HEADBUTT
 	learnset 1, MEGA_DRAIN
@@ -9614,7 +9623,7 @@ endc
 	learnset 12, MEGA_DRAIN
 	learnset 15, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 18, RAZOR_LEAF
-	learnset 21, POISONPOWDER
+	learnset 21, POISONPOWDER_POISON_GAS
 	learnset 24, GIGA_DRAIN
 	learnset 27, CHARM
 	learnset 30, DRAINING_KISS
@@ -9637,7 +9646,7 @@ endc
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
 	learnset 1, CAPTIVATE ; egg move of its line
 	learnset 10, RAZOR_LEAF
-	learnset 19, POISONPOWDER
+	learnset 19, POISONPOWDER_POISON_GAS
 	learnset 28, DRAINING_KISS
 	learnset 37, ENERGY_BALL
 	learnset 46, HURRICANE
@@ -9771,7 +9780,7 @@ endc
 
 	evos_attacks Vivillon
 	learnset 1, GUST
-	learnset 1, POISONPOWDER
+	learnset 1, POISONPOWDER_POISON_GAS
 	learnset 1, STUN_SPORE
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, SCARY_FACE_STRING_SHOT
