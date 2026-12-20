@@ -915,6 +915,10 @@ INCLUDE "gfx/pokemon/tinkatuff/normal.pal"
 INCLUDE "gfx/pokemon/tinkatuff/shiny.pal"
 INCLUDE "gfx/pokemon/tinkaton/normal.pal"
 INCLUDE "gfx/pokemon/tinkaton/shiny.pal"
+INCLUDE "gfx/pokemon/rockruff/normal.pal"
+INCLUDE "gfx/pokemon/rockruff/shiny.pal"
+INCLUDE "gfx/pokemon/lycanroc/normal.pal"
+INCLUDE "gfx/pokemon/lycanroc/shiny.pal"
 	assert_table_length NUM_SPECIES + 1
 
 INCLUDE "gfx/pokemon/gyarados_red/normal.pal"
@@ -1030,6 +1034,10 @@ INCLUDE "gfx/pokemon/ursaluna_bloodmoon/normal.pal"
 INCLUDE "gfx/pokemon/ursaluna_bloodmoon/shiny.pal"
 INCLUDE "gfx/pokemon/meowstic_female/normal.pal"
 INCLUDE "gfx/pokemon/meowstic_female/shiny.pal"
+INCLUDE "gfx/pokemon/lycanroc_midnight/normal.pal"
+INCLUDE "gfx/pokemon/lycanroc_midnight/shiny.pal"
+INCLUDE "gfx/pokemon/lycanroc_dusk/normal.pal"
+INCLUDE "gfx/pokemon/lycanroc_dusk/shiny.pal"
 
 	assert_table_length NUM_EXT_POKEMON + 1
 

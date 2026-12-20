@@ -2197,6 +2197,26 @@ TinkatonMini::     INCBIN "gfx/minis/tinkaton.2bpp.lzp"
 TinkatonMiniMask:: INCBIN "gfx/minis/tinkaton_mask.1bpp.lzp"
 TinkatonIcon::     INCBIN "gfx/icons/tinkaton.2bpp.lzp"
 
+SECTION "Rockruff Mini Icon", ROMX
+RockruffMini::     INCBIN "gfx/minis/rockruff.2bpp.lzp"
+RockruffMiniMask:: INCBIN "gfx/minis/rockruff_mask.1bpp.lzp"
+RockruffIcon::     INCBIN "gfx/icons/rockruff.2bpp.lzp"
+
+SECTION "Lycanroc Mini Icon", ROMX
+LycanrocMini::     INCBIN "gfx/minis/lycanroc.2bpp.lzp"
+LycanrocMiniMask:: INCBIN "gfx/minis/lycanroc_mask.1bpp.lzp"
+LycanrocIcon::     INCBIN "gfx/icons/lycanroc.2bpp.lzp"
+
+SECTION "LycanrocMidnight Mini Icon", ROMX
+LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
+LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"
+LycanrocMidnightIcon::     INCBIN "gfx/icons/lycanroc_midnight.2bpp.lzp"
+
+SECTION "LycanrocDusk Mini Icon", ROMX
+LycanrocDuskMini::     INCBIN "gfx/minis/lycanroc_dusk.2bpp.lzp"
+LycanrocDuskMiniMask:: INCBIN "gfx/minis/lycanroc_dusk_mask.1bpp.lzp"
+LycanrocDuskIcon::     INCBIN "gfx/icons/lycanroc_dusk.2bpp.lzp"
+
 SECTION "Goomy Mini Icon", ROMX
 GoomyMini::     INCBIN "gfx/minis/goomy.2bpp.lzp"
 GoomyMiniMask:: INCBIN "gfx/minis/goomy_mask.1bpp.lzp"

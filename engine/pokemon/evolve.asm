@@ -305,6 +305,7 @@ endr
 	ld [wEvolutionNewForm], a
 
 	call SetFemaleMeowsticForm
+	call SetLycanrocForm
 	ld a, [wCurPartyMon]
 	ld hl, wPartyMonNicknames
 	call GetNickname
@@ -702,6 +703,31 @@ GetNextMove:
 .next_move
 	inc hl
 	jr .find_move
+
+SetLycanrocForm:
+; Rockruff evolves into Midday Lycanroc in the morning or day,
+; Midnight Lycanroc at night, and Dusk Lycanroc in the evening
+	ld a, [wEvolutionNewSpecies]
+	cp LOW(LYCANROC)
+	ret nz
+	assert HIGH(LYCANROC) == 1
+	ld a, [wEvolutionNewForm]
+	ld b, a
+	bit MON_EXTSPECIES_F, b
+	ret z
+	ld a, [wTimeOfDay]
+	cp NITE
+	ret c ; MORN or DAY: Midday Form
+	ld c, LYCANROC_MIDNIGHT_FORM
+	assert EVE > NITE
+	jr z, .got_form
+	ld c, LYCANROC_DUSK_FORM
+.got_form
+	ld a, b
+	and ~FORM_MASK
+	or c
+	ld [wEvolutionNewForm], a
+	ret
 
 SetFemaleMeowsticForm:
 ; a female Espurr evolves into the female form of Meowstic

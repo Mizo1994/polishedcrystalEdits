@@ -1728,6 +1728,16 @@ AmauraEggSpeciesMoves:
 	db MAGNITUDE
 	db $ff
 
+RockruffEggSpeciesMoves:
+	dp ROCKRUFF, PLAIN_FORM
+	db FIRE_PUNCH_FIRE_FANG
+	db THUNDERPUNCH_THUNDER_FANG
+	db SUCKER_PUNCH
+	db SNARL
+	db THRASH
+	db ENDURE
+	db $ff
+
 TinkatinkEggSpeciesMoves:
 	dp TINKATINK, PLAIN_FORM
 	db ENCORE

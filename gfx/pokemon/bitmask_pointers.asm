@@ -452,6 +452,8 @@ BitmasksPointers:
 	dw TinkatinkBitmasks
 	dw TinkatuffBitmasks
 	dw TinkatonBitmasks
+	dw RockruffBitmasks
+	dw LycanrocBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks
@@ -580,5 +582,7 @@ BitmasksPointers:
 
 	dw UrsalunaBloodmoonBitmasks
 	dw MeowsticFemaleBitmasks
+	dw LycanrocMidnightBitmasks
+	dw LycanrocDuskBitmasks
 
 	assert_table_length NUM_UNIQUE_POKEMON

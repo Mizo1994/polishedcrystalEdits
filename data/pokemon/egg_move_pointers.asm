@@ -452,6 +452,8 @@ EggSpeciesMovesPointers::
 	dw TinkatinkEggSpeciesMoves            ; Tinkatink
 	dw TinkatinkEggSpeciesMoves            ; Tinkatuff
 	dw TinkatinkEggSpeciesMoves            ; Tinkaton
+	dw RockruffEggSpeciesMoves             ; Rockruff
+	dw RockruffEggSpeciesMoves             ; Lycanroc
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)
@@ -514,5 +516,7 @@ EggSpeciesMovesPointers::
 
 	dw TeddiursaEggSpeciesMoves         ; Ursaluna (Bloodmoon Form)
 	dw EspurrEggSpeciesMoves             ; Meowstic (Female Form)
+	dw RockruffEggSpeciesMoves             ; Lycanroc (Midnight Form)
+	dw RockruffEggSpeciesMoves             ; Lycanroc (Dusk Form)
 
 	assert_table_length NUM_EXT_POKEMON

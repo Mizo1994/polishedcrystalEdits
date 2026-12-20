@@ -34,4 +34,6 @@ RockPolishUsers:
 	dp ARON
 	dp LAIRON
 	dp AGGRON
+	dp ROCKRUFF
+	dp LYCANROC
 	dw 0

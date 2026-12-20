@@ -9879,6 +9879,81 @@ endc
 	learnset 49, KNOCK_OFF
 	learnset 56, GIGA_IMPACT
 
+	evos_attacks Rockruff
+	evo_data EVOLVE_LEVEL, 25, LYCANROC
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 4, MUD_SLAP
+	learnset 8, DOUBLE_TEAM
+	learnset 12, ROCK_THROW_VINE_WHIP
+	learnset 16, HONE_CLAWS
+	learnset 20, BITE
+	learnset 24, ROCK_BLAST
+	learnset 28, ROAR
+	learnset 32, ROCK_SLIDE
+	learnset 36, CRUNCH
+	learnset 40, SCARY_FACE_STRING_SHOT
+	learnset 44, AGILITY_ROCK_POLISH
+	learnset 48, STONE_EDGE
+
+	evos_attacks Lycanroc
+	learnset 1, QUICK_ATTACK
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 4, MUD_SLAP
+	learnset 8, DOUBLE_TEAM
+	learnset 12, ROCK_THROW_VINE_WHIP
+	learnset 16, HONE_CLAWS
+	learnset 20, BITE
+	learnset 24, ROCK_BLAST
+	learnset 30, ROAR
+	learnset 34, ROCK_SLIDE
+	learnset 38, CRUNCH
+	learnset 42, SCARY_FACE_STRING_SHOT
+	learnset 46, AGILITY_ROCK_POLISH
+	learnset 50, STONE_EDGE
+	learnset 55, SWORDS_DANCE
+
+	evos_attacks LycanrocMidnight
+	learnset 1, COUNTER
+	learnset 1, REVERSAL
+	learnset 1, TAUNT
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 4, MUD_SLAP
+	learnset 8, DOUBLE_TEAM
+	learnset 12, ROCK_THROW_VINE_WHIP
+	learnset 16, HONE_CLAWS
+	learnset 20, BITE
+	learnset 24, ROCK_BLAST
+	learnset 30, ROAR
+	learnset 34, ROCK_SLIDE
+	learnset 38, CRUNCH
+	learnset 42, SCARY_FACE_STRING_SHOT
+	learnset 46, AGILITY_ROCK_POLISH
+	learnset 50, STONE_EDGE
+	learnset 55, CLOSE_COMBAT
+
+	evos_attacks LycanrocDusk
+	learnset 1, THRASH
+	learnset 1, QUICK_ATTACK
+	learnset 1, COUNTER
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 4, MUD_SLAP
+	learnset 8, DOUBLE_TEAM
+	learnset 12, ROCK_THROW_VINE_WHIP
+	learnset 16, HONE_CLAWS
+	learnset 20, BITE
+	learnset 24, ROCK_BLAST
+	learnset 30, ROAR
+	learnset 34, ROCK_SLIDE
+	learnset 38, CRUNCH
+	learnset 42, SCARY_FACE_STRING_SHOT
+	learnset 46, AGILITY_ROCK_POLISH
+	learnset 50, STONE_EDGE
+	learnset 55, CLOSE_COMBAT
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

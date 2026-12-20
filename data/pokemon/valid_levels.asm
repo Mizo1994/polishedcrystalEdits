@@ -457,4 +457,6 @@ endc
 	db   5, 100 ; Tinkatink
 	db  24, 100 ; Tinkatuff
 	db  38, 100 ; Tinkaton
+	db   5, 100 ; Rockruff
+	db  25, 100 ; Lycanroc
 	assert_table_length NUM_SPECIES
