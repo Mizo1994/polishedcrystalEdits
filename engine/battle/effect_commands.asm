@@ -5193,6 +5193,9 @@ CanStatusTarget:
 	jr z, .ability_replace
 	cp THERMAL_EXCHANGE
 	ld e, WATER_VEIL
+	jr z, .ability_replace
+	; Water Bubble also prevents burns
+	cp WATER_BUBBLE
 	jr nz, .replace_done
 .ability_replace
 	ld a, e

@@ -454,6 +454,8 @@ BitmasksPointers:
 	dw TinkatonBitmasks
 	dw RockruffBitmasks
 	dw LycanrocBitmasks
+	dw DewpiderBitmasks
+	dw AraquanidBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

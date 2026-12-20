@@ -454,6 +454,8 @@ AnimationPointers:
 	dw TinkatonAnimation
 	dw RockruffAnimation
 	dw LycanrocAnimation
+	dw DewpiderAnimation
+	dw AraquanidAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation

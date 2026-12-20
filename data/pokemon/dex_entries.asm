@@ -5056,6 +5056,26 @@ LycanrocPokedexEntry::
 	next "rocks in its mane"
 	next "like blades.@"
 
+SECTION "DewpiderPokedexEntry", ROMX
+DewpiderPokedexEntry::
+	db "Water Bubble@"
+	text "It wears a bubble"
+	next "of water on its"
+	next "head as armor."
+	page "It brings food up"
+	next "onto land, where"
+	next "it eats.@"
+
+SECTION "AraquanidPokedexEntry", ROMX
+AraquanidPokedexEntry::
+	db "Water Bubble@"
+	text "It traps foes in"
+	next "its water bubble"
+	next "and drowns them."
+	page "It looks after the"
+	next "weak, sheltering"
+	next "them in bubbles.@"
+
 SECTION "LycanrocMidnightPokedexEntry", ROMX
 LycanrocMidnightPokedexEntry::
 	db "Wolf@"

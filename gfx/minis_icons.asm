@@ -2207,6 +2207,16 @@ LycanrocMini::     INCBIN "gfx/minis/lycanroc.2bpp.lzp"
 LycanrocMiniMask:: INCBIN "gfx/minis/lycanroc_mask.1bpp.lzp"
 LycanrocIcon::     INCBIN "gfx/icons/lycanroc.2bpp.lzp"
 
+SECTION "Dewpider Mini Icon", ROMX
+DewpiderMini::     INCBIN "gfx/minis/dewpider.2bpp.lzp"
+DewpiderMiniMask:: INCBIN "gfx/minis/dewpider_mask.1bpp.lzp"
+DewpiderIcon::     INCBIN "gfx/icons/dewpider.2bpp.lzp"
+
+SECTION "Araquanid Mini Icon", ROMX
+AraquanidMini::     INCBIN "gfx/minis/araquanid.2bpp.lzp"
+AraquanidMiniMask:: INCBIN "gfx/minis/araquanid_mask.1bpp.lzp"
+AraquanidIcon::     INCBIN "gfx/icons/araquanid.2bpp.lzp"
+
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"

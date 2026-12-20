@@ -461,6 +461,8 @@ PokemonBodyData:
 	body_data   7, 1128, BIPEDAL,      PINK   ; TINKATON
 	body_data   5,   92, QUADRUPED,    BROWN  ; ROCKRUFF
 	body_data   8,  250, QUADRUPED,    BROWN  ; LYCANROC
+	body_data   3,   40, HEAD_LEGS,    GREEN  ; DEWPIDER
+	body_data  18,  820, INSECTOID,    GREEN  ; ARAQUANID
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

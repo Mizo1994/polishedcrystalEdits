@@ -458,6 +458,8 @@ OverworldMonIconColors::
 	iconpal PINK_GRAY, PINK_BROWN ; TINKATON
 	iconpal TAN_BROWN, TAN_AZURE ; ROCKRUFF
 	iconpal TAN_BROWN, TAN_BLUE ; LYCANROC
+	iconpal GREEN_BLUE, PURPLE_RED ; DEWPIDER
+	iconpal GREEN_BLUE, PURPLE_RED ; ARAQUANID
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1

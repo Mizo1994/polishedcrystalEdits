@@ -454,4 +454,6 @@ NewPokedexOrder:
 	dp TINKATON
 	dp ROCKRUFF
 	dp LYCANROC
+	dp DEWPIDER
+	dp ARAQUANID
 	assert_table_length NUM_POKEMON

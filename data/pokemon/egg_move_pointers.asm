@@ -454,6 +454,8 @@ EggSpeciesMovesPointers::
 	dw TinkatinkEggSpeciesMoves            ; Tinkaton
 	dw RockruffEggSpeciesMoves             ; Rockruff
 	dw RockruffEggSpeciesMoves             ; Lycanroc
+	dw DewpiderEggSpeciesMoves             ; Dewpider
+	dw DewpiderEggSpeciesMoves             ; Araquanid
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

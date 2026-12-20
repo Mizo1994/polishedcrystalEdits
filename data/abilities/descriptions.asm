@@ -179,6 +179,7 @@ AbilityDescriptions:
 	dw NightstalkerDescription
 	dw DragonMawDescription
 	dw GaleWingsDescription
+	dw WaterBubbleDescription
 	assert_table_length NUM_ABILITIES
 
 NoAbilityDescription:
@@ -1052,4 +1053,9 @@ DragonMawDescription:
 GaleWingsDescription:
 	text "Flying moves go"
 	next "first at full HP."
+	done
+
+WaterBubbleDescription:
+	text "Ups Water, halves"
+	next "Fire. Stops burns."
 	done

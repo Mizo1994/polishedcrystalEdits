@@ -16,6 +16,7 @@ AlphabeticalPokedexOrder:
 	dp ANNIHILAPE
 	dp APPLETUN
 	dp APPLIN
+	dp ARAQUANID
 	dp ARBOK
 	dp ARCANINE
 	dp ARCTIBAX
@@ -84,6 +85,7 @@ AlphabeticalPokedexOrder:
 	dp DELPHOX
 	dp DEWGONG
 	dp DEWOTT
+	dp DEWPIDER
 	dp DIGLETT
 	dp DITTO
 	dp DODRIO

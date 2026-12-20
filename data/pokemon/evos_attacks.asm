@@ -10173,6 +10173,38 @@ endc
 	learnset 56, CLOSE_COMBAT
 	learnset 60, SWORDS_DANCE
 
+	evos_attacks Dewpider
+	evo_data EVOLVE_LEVEL, 22, ARAQUANID
+	learnset 1, WATER_GUN ; Bubble
+	learnset 5, FIRE_SPIN_INFESTATION ; Infestation
+	learnset 8, MEAN_LOOK_SPIDER_WEB ; Spider Web
+	learnset 13, BUG_BITE
+	learnset 16, BUBBLE_BEAM
+	learnset 21, BITE
+	learnset 24, WATER_PULSE ; Aqua Ring
+	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Leech Life
+	learnset 32, CRUNCH
+	learnset 37, X_SCISSOR ; Lunge
+	learnset 40, MIRROR_COAT
+	learnset 45, AQUA_TAIL ; Liquidation
+	learnset 48, STICKY_WEB ; Entrainment
+
+	evos_attacks Araquanid
+	learnset 1, PROTECT ; Wide Guard
+	learnset 1, WATER_GUN ; Bubble
+	learnset 5, FIRE_SPIN_INFESTATION ; Infestation
+	learnset 8, MEAN_LOOK_SPIDER_WEB ; Spider Web
+	learnset 13, BUG_BITE
+	learnset 16, BUBBLE_BEAM
+	learnset 21, BITE
+	learnset 26, WATER_PULSE ; Aqua Ring
+	learnset 33, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Leech Life
+	learnset 38, CRUNCH
+	learnset 45, X_SCISSOR ; Lunge
+	learnset 50, MIRROR_COAT
+	learnset 57, AQUA_TAIL ; Liquidation
+	learnset 62, STICKY_WEB ; Entrainment
+
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER
 	learnset 1, REVERSAL

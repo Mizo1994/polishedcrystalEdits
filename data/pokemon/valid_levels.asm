@@ -459,4 +459,6 @@ endc
 	db  38, 100 ; Tinkaton
 	db   5,  24 ; Rockruff
 	db  25, 100 ; Lycanroc
+	db   5,  21 ; Dewpider
+	db  22, 100 ; Araquanid
 	assert_table_length NUM_SPECIES

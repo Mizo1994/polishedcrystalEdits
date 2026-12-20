@@ -884,8 +884,6 @@ wTrainerGroupBank:: db
 
 SECTION "Enemy Party", WRAMX
 
-	ds 2 ; unused
-
 wEnemyFleeing:: db
 wNumFleeAttempts:: db
 

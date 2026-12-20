@@ -72,6 +72,7 @@ StatusHealAbilities:
 	dbw MAGMA_ARMOR, MagmaArmorAbility
 	dbw WATER_VEIL, WaterVeilAbility
 	dbw THERMAL_EXCHANGE, WaterVeilAbility
+	dbw WATER_BUBBLE, WaterVeilAbility
 	dbw INSOMNIA, InsomniaAbility
 	dbw VITAL_SPIRIT, VitalSpiritAbility
 	dbw OWN_TEMPO, OwnTempoAbility
@@ -1751,6 +1752,7 @@ OffensiveDamageAbilities:
 	dbw FIGHTING_SPIRIT, FightingSpiritAbility
 	dbw NIGHTSTALKER, NightstalkerAbility
 	dbw DRAGON_MAW, DragonMawAbility
+	dbw WATER_BUBBLE, WaterBubbleAbility
 	dbw GORILLA_TACTICS, GorillaTacticsAbility
 	dbw STEELY_SPIRIT, SteelySpiritAbility
 	dbw SHARPNESS, SharpnessAbility
@@ -1765,6 +1767,7 @@ DefensiveDamageAbilities:
 	dbw FUR_COAT, EnemyFurCoatAbility
 	dbw FLUFFY, EnemyFluffyAbility
 	dbw ICE_SCALES, EnemyIceScalesAbility
+	dbw WATER_BUBBLE, EnemyWaterBubbleAbility
 	dbw -1, -1
 
 TechnicianAbility:
@@ -1843,6 +1846,16 @@ BloodlustAbility:
 	call StatUpAbility
 	ld b, ATTACK
 	jmp StatUpAbility
+
+WaterBubbleAbility:
+; Doubles the power of Water-type moves. Its Fire resistance and burn
+; immunity are handled by EnemyWaterBubbleAbility and the burn checks.
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp WATER
+	ret nz
+	ln a, 2, 1 ; x2
+	jmp MultiplyAndDivide
 
 SteelySpiritAbility:
 	ld b, STEEL
@@ -2164,6 +2177,15 @@ EnemyThickFatAbility:
 	cp ICE
 	ret nz
 .ok
+	ln a, 1, 2 ; x0.5
+	jmp MultiplyAndDivide
+
+EnemyWaterBubbleAbility:
+; 50% damage from Fire-type moves
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp FIRE
+	ret nz
 	ln a, 1, 2 ; x0.5
 	jmp MultiplyAndDivide
 
