@@ -760,8 +760,10 @@ CheckUserMoveIsSound::
 
 .sing
 	call .GetUserSpecies
+	push bc
 	ld hl, HypnosisUsers
 	call GetSpeciesAndFormIndexFromHL
+	pop bc
 	jr c, .not_sound
 	ld hl, SporeUsers
 	call GetSpeciesAndFormIndexFromHL
