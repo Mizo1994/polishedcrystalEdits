@@ -322,6 +322,32 @@ BattleAnim2_MeteorMash:
 	anim_wait 24
 	anim_ret
 
+BattleAnim2_RagingBull:
+	; The user stamps twice, shaking the ground, then charges horn-first into
+	; the target; the impact flashes the screen like Brick Break's chop.
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GRAY
+	anim_2gfx ANIM_GFX_HORN, ANIM_GFX_HIT
+	anim_sound 0, 0, SFX_STOMP
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $c, $3, $0
+	anim_wait 12
+	anim_sound 0, 0, SFX_STOMP
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $c, $3, $0
+	anim_wait 16
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
+	anim_obj ANIM_OBJ_HORN,   9, 0,  10, 0, $1
+	anim_wait 12
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, -15, 0,   7, 0, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $3, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_wait 12
+	anim_call BattleAnim2_ShowMon_0
+	anim_clearobjs
+	anim_wait 12
+	anim_ret
+
 BattleAnim2_FellStinger:
 	; Poison Sting with a large stinger. Once it lands in the target, a band of
 	; paralysis lightning wraps around the target and crackles while it shakes.

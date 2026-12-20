@@ -1937,7 +1937,7 @@ IsPunchingMove:
 	jr z, .bullet_punch
 	cp SHADOW_SNEAK_MACH_PUNCH
 	jr z, .mach_punch
-	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr z, .drill_peck
 	ld hl, PunchingMoves
 	call IsInByteArray

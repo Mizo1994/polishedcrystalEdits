@@ -1095,6 +1095,11 @@ MeteorMashDescription:
 	next "raise user's Atk."
 	done
 
+RagingBullDescription:
+	text "Breaks barriers."
+	next "May cause flinch."
+	done
+
 LeafBladeDescription:
 	text "Slashes with a leaf"
 	next "blade. High crits."

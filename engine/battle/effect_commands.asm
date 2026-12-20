@@ -4135,10 +4135,16 @@ GetOpponentActiveScreens:
 ; Returns the opponent screens after Infiltrator, crits and Brick Break.
 	; Brick Break screen breaking is handled later, so that we can avoid it
 	; if the attack is ineffective. Thus, make it ignore screens here.
+	; Drill Peck's slot used as Raging Bull breaks screens too.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
-	xor EFFECT_BRICK_BREAK
+	cp EFFECT_BRICK_BREAK
+	jr z, .brick_break
+	cp EFFECT_DRILL_PECK
 	jr nz, .no_brick_break
+	farcall CheckUserIsRagingBullUser
+	jr nc, .no_brick_break
+.brick_break
 
 	; Set move anim param to notify that we are breaking screens.
 	call .GetScreen
@@ -6945,6 +6951,21 @@ GetMoveScript:
 	ld a, BANK(MoveEffectsPointers)
 	jmp GetFarWord
 
+BattleCommand_ragingbullgate:
+; Only Raging Bull users get Drill Peck's slot's chance to make the target
+; flinch. For everyone else, skip ahead to the Meteor Mash part.
+	farcall CheckUserIsRagingBullUser
+	ret c
+	lb bc, meteormashgate_command, 1
+	jmp BattleCommandJump
+
+BattleCommand_ragingbullbrickbreak:
+; Drill Peck's slot used as Raging Bull breaks the target's screens, like
+; Brick Break.
+	farcall CheckUserIsRagingBullUser
+	ret nc
+	jmp BattleCommand_brickbreak
+
 CheckSheerForceNegation:
 ; Check if a secondary effect is suppressed due to Sheer Force.
 ; Most likely a bug introduced in Gen V, it is an established
@@ -6954,12 +6975,15 @@ CheckSheerForceNegation:
 	call GetTrueUserIgnorableAbility
 	cp SHEER_FORCE
 	ret nz
-	; Drill Peck's slot only has a secondary effect as Meteor Mash
+	; Drill Peck's slot only has a secondary effect as Meteor Mash or
+	; Raging Bull
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
-	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr nz, .not_drill_peck
 	farcall CheckUserIsMeteorMashUser
+	jr c, .not_drill_peck
+	farcall CheckUserIsRagingBullUser
 	jr c, .not_drill_peck
 	or 1 ; nz: nothing to negate
 	ret

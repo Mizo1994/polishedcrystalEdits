@@ -70,7 +70,7 @@
 	const AURORA_BEAM   ; $3e
 	const HYPER_BEAM    ; $3f
 	const PECK          ; $40
-	const DRILL_PECK_LEAF_BLADE_METEOR_MASH ; $41 (Leaf Blade or Meteor Mash for some Pokemon)
+	const DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; $41 (Leaf Blade, Meteor Mash or Raging Bull for some Pokemon)
 	const CLOSE_COMBAT  ; $42
 	const LOW_KICK      ; $43
 	const COUNTER       ; $44
@@ -330,6 +330,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_NO_RETREAT         ; (Quiver Dance move ID, No Retreat users)
 	const ANIM_WYVERN_CRY         ; (Quiver Dance move ID, Wyvern Cry users)
 	const ANIM_METEOR_MASH        ; (Drill Peck move ID, Meteor Mash users)
+	const ANIM_RAGING_BULL        ; (Drill Peck move ID, Raging Bull users)
 	const ANIM_LUMINA_CRASH       ; (Fiery Dance move ID, Lumina Crash users)
 	const ANIM_TWIN_BEAM          ; (Mud-Slap move ID, Twin Beam users)
 
