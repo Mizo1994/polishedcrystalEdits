@@ -1521,7 +1521,7 @@
 	wildmon 59, TAUROS, PALDEAN_FORM
 	wildmon 60, NIDOKING
 	wildmon 58, FALINKS
-	wildmon 60, LUCARIO
+	wildmon 57, HAKAMO_O
 	; day
 	wildmon 55, PARAS
 	wildmon 57, NIDORINA
@@ -1537,7 +1537,7 @@
 	wildmon 59, TAUROS, PALDEAN_FORM
 	wildmon 60, NIDOKING
 	wildmon 58, FALINKS
-	wildmon 60, LUCARIO
+	wildmon 60, KOMMO_O
 	end_grass_wildmons
 
 	def_grass_wildmons SAFARI_ZONE_NORTH

@@ -1743,7 +1743,7 @@
 	wildmon 35, GRAVELER
 	wildmon 34, DONPHAN
 	wildmon 34, URSARING
-	wildmon 33, JANGMO_O
+	wildmon 34, DONPHAN
 	wildmon 36, SKARMORY
 	wildmon 37, FALINKS
 	; day
@@ -1751,7 +1751,7 @@
 	wildmon 35, GRAVELER
 	wildmon 34, URSARING
 	wildmon 34, DONPHAN
-	wildmon 36, HAKAMO_O
+	wildmon 34, URSARING
 	wildmon 36, LARVITAR
 	wildmon 37, FALINKS
 	; nite
@@ -1759,7 +1759,7 @@
 	wildmon 35, GRAVELER
 	wildmon 34, GLIGAR
 	wildmon 35, GLIGAR
-	wildmon 33, JANGMO_O
+	wildmon 34, GRAVELER
 	wildmon 36, SKARMORY
 	wildmon 37, FALINKS
 	end_grass_wildmons
