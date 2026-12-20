@@ -530,6 +530,17 @@ GetMoveDesc:
 	ret
 
 .not_shadow_sneak
+	cp FAKE_TEARS_METAL_SOUND
+	jr nz, .not_fake_tears
+	; Fake Tears' slot doubles as Metal Sound
+	farcall GetFakeTearsFormIndex
+	and a
+	ld hl, FakeTearsDescription
+	ret z
+	ld hl, MetalSoundDescription
+	ret
+
+.not_fake_tears
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer
 	; Gigaton Hammer's slot doubles as Meteor Assault and Rock Wrecker

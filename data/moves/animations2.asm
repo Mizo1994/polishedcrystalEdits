@@ -1864,3 +1864,55 @@ BattleAnim2_Accelerock:
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
 	anim_wait 32
 	anim_ret
+
+BattleAnim2_FakeTears:
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_WATER
+	anim_1gfx ANIM_GFX_MISC_2
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
+.loop
+	anim_sound 0, 0, SFX_BUBBLE_BEAM
+	anim_obj ANIM_OBJ_DROPLET_R, 60, 80, $3b
+	anim_obj ANIM_OBJ_DROPLET_L, 48, 80, $24
+	anim_wait 12
+	anim_loop 4, .loop
+	anim_wait 24
+	anim_incbgeffect ANIM_BG_WOBBLE_MON
+	anim_call BattleAnim2_ShowMon_0
+	anim_ret
+
+BattleAnim2_MetalSound:
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_METALLIC
+	anim_1gfx ANIM_GFX_PSYCHIC
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $1, $30
+	anim_sound 6, 2, SFX_SCREECH
+.loop
+	anim_obj ANIM_OBJ_WAVE,   8, 0,  11, 0, $2
+	anim_wait 3
+	anim_loop 4, .loop
+	anim_wait 8
+	anim_sound 6, 2, SFX_METRONOME
+.loop2
+	anim_obj ANIM_OBJ_WAVE,   8, 0,  11, 0, $2
+	anim_wait 3
+	anim_loop 4, .loop2
+	anim_wait 56
+	anim_ret
+
+BattleAnim2_Captivate:
+	anim_1gfx ANIM_GFX_OBJECTS
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
+	anim_sound 0, 0, SFX_ATTRACT
+	anim_obj ANIM_OBJ_HEART,   8, 0,  10, 0, $0
+	anim_wait 32
+	anim_incbgeffect ANIM_BG_WOBBLE_MON
+	anim_call BattleAnim2_ShowMon_0
+.loop
+	anim_sound 0, 1, SFX_ATTRACT
+	anim_obj ANIM_OBJ_ATTRACT,   5, 4,  10, 0, $2
+	anim_wait 8
+	anim_loop 4, .loop
+	anim_wait 96
+	anim_ret

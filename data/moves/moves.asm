@@ -185,7 +185,7 @@ endc
 	move WISH,            EFFECT_WISH,                0, NORMAL,     -1, 10,   0, STATUS
 	move DREAM_EATER,     EFFECT_DREAM_EATER,       100, PSYCHIC,   100, 15,   0, SPECIAL
 	move POISON_JAB,      EFFECT_POISON_HIT,         80, POISON,    100, 20,  30, PHYSICAL
-	move BULLET_PUNCH,    EFFECT_PRIORITY_HIT,       40, STEEL,     100, 30,   0, PHYSICAL ; unused: Ice Shard's slot
+	move FAKE_TEARS_METAL_SOUND, EFFECT_SP_DEF_DOWN_2, 0, DARK,      100, 20,   0, STATUS
 	move LEECH_LIFE_HORN_LEECH_BITTER_BLADE,      EFFECT_LEECH_HIT,          80, BUG,       100, 10,   0, PHYSICAL
 	move DRAINING_KISS,   EFFECT_LEECH_HIT,          60, FAIRY,     100, 10,   0, SPECIAL
 	move BRAVE_BIRD,      EFFECT_RECOIL_HIT,        120, FLYING,    100, 15,   0, PHYSICAL
@@ -207,7 +207,7 @@ endc
 	move BONEMERANG_DRAGON_DARTS,      EFFECT_DOUBLE_HIT,         50, GROUND,     90, 10,   0, PHYSICAL
 	move REST,            EFFECT_HEAL,                0, PSYCHIC,    -1, 5,    0, STATUS
 	move ROCK_SLIDE,      EFFECT_FLINCH_HIT,         80, ROCK,       95, 15,  30, PHYSICAL
-	move HYPER_FANG,      EFFECT_FLINCH_HIT,         80, NORMAL,     95, 15,  30, PHYSICAL ; unused: Iron Head's slot
+	move CAPTIVATE,       EFFECT_SP_ATK_DOWN_2,       0, FAIRY,     100, 20,   0, STATUS
 	move BULK_UP,         EFFECT_BULK_UP,             0, FIGHTING,   -1, 20,   0, STATUS
 	move OVERHEAT_LEAF_DRACO, EFFECT_OVERHEAT,        130, FIRE,       90,  5,   0, SPECIAL
 	move TRI_ATTACK,      EFFECT_TRI_ATTACK,         85, NORMAL,    100, 10,  30, SPECIAL

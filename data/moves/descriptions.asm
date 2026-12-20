@@ -140,7 +140,7 @@ MoveDescriptions::
 	dw WishDescription
 	dw DreamEaterDescription
 	dw PoisonJabDescription
-	dw BulletPunchDescription
+	dw FakeTearsDescription
 	dw LeechLifeDescription
 	dw DrainKissDescription
 	dw BraveBirdDescription
@@ -158,7 +158,7 @@ MoveDescriptions::
 	dw BonemerangDescription
 	dw RestDescription
 	dw RockSlideDescription
-	dw HyperFangDescription
+	dw CaptivateDescription
 	dw BulkUpDescription
 	dw OverheatDescription
 	dw TriAttackDescription
@@ -927,6 +927,21 @@ IceShardDescription:
 MachPunchDescription:
 	text "A fast punch that"
 	next "always goes first."
+	done
+
+FakeTearsDescription:
+	text "Feigns crying to"
+	next "sharply cut Sp.Def."
+	done
+
+MetalSoundDescription:
+	text "A metal screech that"
+	next "sharply cuts Sp.Def."
+	done
+
+CaptivateDescription:
+	text "Charms the foe to"
+	next "sharply cut Sp.Atk."
 	done
 
 BulletPunchDescription:
