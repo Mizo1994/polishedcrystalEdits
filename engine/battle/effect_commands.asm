@@ -3088,8 +3088,14 @@ BattleCommand_startloop:
 
 	call GetTrueUserIgnorableAbility
 	cp SKILL_LINK
-	ld a, 6
-	jr z, .got_count
+	jr nz, .not_skill_link
+	; Skill Link: hit 5-6 times.
+	call BattleRandom
+	and 1
+	add 5
+	jr .got_count
+
+.not_skill_link
 	push hl
 	call GetUserItemAfterUnnerve
 	pop hl
