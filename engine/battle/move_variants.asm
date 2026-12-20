@@ -60,6 +60,7 @@ INCLUDE "data/pokemon/wyvern_cry_users.asm"
 INCLUDE "data/pokemon/meteor_mash_users.asm"
 INCLUDE "data/pokemon/lumina_crash_users.asm"
 INCLUDE "data/pokemon/twin_beam_users.asm"
+INCLUDE "data/pokemon/dire_claw_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -367,6 +368,30 @@ CheckBitterMaliceFreeze::
 	and a
 	ret
 
+CheckUserIsDireClawUser::
+; Carry if the Pokemon using the current move is a Dire Claw user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, DireClawUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckDireClawSleep::
+; Carry if the current move is Stomp's slot used as Dire Claw (its three-way
+; status chance puts to sleep instead of burning).
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp STOMP_DIRE_CLAW
+	jr z, CheckUserIsDireClawUser
+	and a
+	ret
+
 AdjustBattleMoveType:
 ; Some moves have a different type and accuracy depending on the Pokemon using
 ; them (see MoveStatVariants). Update the move struct being built.
@@ -380,6 +405,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp MUD_SLAP_TWIN_BEAM
 	call z, .TwinBeam
+	ld a, [wNamedObjectIndex]
+	cp STOMP_DIRE_CLAW
+	call z, .DireClaw
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVarAddr
@@ -433,6 +461,14 @@ AdjustBattleMoveType:
 	call GetBattleVarAddr
 	ld [hl], SPECIAL
 	pop de
+	ret
+
+.DireClaw:
+; Stomp's slot used as Dire Claw: Tri Attack's effect (Stomp's 30% chance),
+; which paralyzes, freezes or puts to sleep for this slot. Preserves de.
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld [hl], EFFECT_TRI_ATTACK
 	ret
 
 MoveStatVariants:
@@ -581,6 +617,9 @@ MoveStatVariants:
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers
 	db PSYCHIC, 0
+	db STOMP_DIRE_CLAW
+	dw DireClawUsers
+	db POISON, 0
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
@@ -1351,6 +1390,8 @@ MoveNameVariants:
 	dw WyvernCryUsers, .WyvernCry
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers, .TwinBeam
+	db STOMP_DIRE_CLAW
+	dw DireClawUsers, .DireClaw
 	db 0
 
 .Transform:   db "Transform@"
@@ -1418,6 +1459,7 @@ MoveNameVariants:
 .NoRetreat:   db "No Retreat@"
 .WyvernCry:   db "Wyvern Cry@"
 .TwinBeam:    db "Twin Beam@"
+.DireClaw:    db "Dire Claw@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1629,6 +1671,11 @@ GetFieryDanceFormIndex::
 GetMudSlapFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Mud-Slap, 1 Twin Beam.
 	ld hl, TwinBeamUsers
+	jr GetListMovesFormIndex
+
+GetStompFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Stomp, 1 Dire Claw.
+	ld hl, DireClawUsers
 	jr GetListMovesFormIndex
 
 GetFireSpinFormIndex::
@@ -1858,6 +1905,10 @@ CheckBattleAnimSubstitution::
 	cp MUD_SLAP_TWIN_BEAM
 	ld de, ANIM_TWIN_BEAM
 	ld hl, TwinBeamUsers
+	jp z, .check_species_list
+	cp STOMP_DIRE_CLAW
+	ld de, ANIM_DIRE_CLAW
+	ld hl, DireClawUsers
 	jp z, .check_species_list
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer

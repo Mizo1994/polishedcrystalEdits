@@ -58,7 +58,7 @@ UniqueWildMoves:
 	unique_moves LUCKY_ISLAND,     CHANSEY,    TRI_ATTACK   ; RBY TM move
 	unique_moves LUCKY_ISLAND,     TOGETIC,    0
 	unique_moves SAFARI_ZONE,      TANGELA,    LEECH_SEED   ; Dream World move (hub)
-	unique_moves SAFARI_ZONE,      TAUROS,     STOMP        ; RBY move (east)
+	unique_moves SAFARI_ZONE,      TAUROS,     STOMP_DIRE_CLAW        ; RBY move (east)
 	unique_moves SAFARI_ZONE,      PINSIR,     SLASH        ; RBY move (north)
 	unique_moves SAFARI_ZONE,      KANGASKHAN, 0            ; (west)
 	unique_moves URAGA_CHANNEL,    TENTACRUEL, FRESH_SNACK_RECOVER      ; TCG move

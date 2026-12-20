@@ -28,7 +28,7 @@
 	const DAZZLINGLEAM  ; $14
 	const VOLT_SWITCH   ; $15
 	const GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; $16 (Meteor Assault or Rock Wrecker for some Pokemon)
-	const STOMP         ; $17
+	const STOMP_DIRE_CLAW ; $17 (Stomp; Dire Claw for some Pokemon)
 	const DOUBLE_KICK   ; $18
 	const FLARE_BLITZ_WAVE_CRASH ; $19
 	const STONE_EDGE    ; $1a
@@ -332,6 +332,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_METEOR_MASH        ; (Drill Peck move ID, Meteor Mash users)
 	const ANIM_LUMINA_CRASH       ; (Fiery Dance move ID, Lumina Crash users)
 	const ANIM_TWIN_BEAM          ; (Mud-Slap move ID, Twin Beam users)
+	const ANIM_DIRE_CLAW          ; (Stomp move ID, Dire Claw users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

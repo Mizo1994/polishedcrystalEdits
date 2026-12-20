@@ -2380,8 +2380,13 @@ BattleCommand_checkhit:
 	call GetBattleVar
 	cp BODY_SLAM
 	ret z
-	cp STOMP
-	ret z
+	cp STOMP_DIRE_CLAW
+	jr nz, .no_minimize
+	; Dire Claw (Stomp's slot for DireClawUsers) has no anti-Minimize effect
+	farcall CheckUserIsDireClawUser
+	jr c, .no_minimize
+	xor a ; z
+	ret
 .no_minimize
 	or 1
 	ret
@@ -5365,6 +5370,16 @@ BattleCommand_toxictarget:
 .ok
 	ld [hl], 0
 	ret
+SleepTarget:
+; Added-effect sleep (Dire Claw): 1-6 turns, as in BattleCommand_sleep.
+	ld b, 0
+	call CanSleepTarget
+	ret nz
+	ld a, 6
+	call BattleRandomRange
+	add 2
+	ld b, a
+	jr StatusTarget
 BattleCommand_paralyzetarget:
 	ld b, 0
 	call CanParalyzeTarget

@@ -516,6 +516,11 @@ TwinBeamDescription:
 	next "beams. Hits twice."
 	done
 
+DireClawDescription:
+	text "Vicious claws. May"
+	next "PAR, FRZ or SLP."
+	done
+
 OctazookaDescription:
 	text "A blinding attack."
 	next "Lowers accuracy."

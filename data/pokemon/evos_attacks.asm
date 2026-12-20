@@ -703,6 +703,7 @@ endc
 	learnset 20, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes → similar move
 	learnset 24, SUPER_FANG ; Sand Tomb → HGSS tutor move
 	learnset 25, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense → TM move
+	learnset 26, STOMP_DIRE_CLAW ; Dire Claw
 	learnset 28, METAL_CLAW ; Slash → TM move
 	learnset 30, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
@@ -722,6 +723,7 @@ endc
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
 	learnset 1, ROLLOUT ; Ice Ball → TM move
 	learnset 1, METAL_CLAW
+	learnset 30, STOMP_DIRE_CLAW ; Dire Claw
 	learnset 36, DRILL_RUN
 	learnset 38, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense → TM move
 	learnset 48, HAIL
@@ -2008,7 +2010,7 @@ endc
 	learnset 1, DOUBLE_KICK
 	learnset 4, LEER ; Tail Whip → similar move
 	learnset 9, EMBER
-	learnset 13, STOMP ; Flame Wheel → Stomp
+	learnset 13, STOMP_DIRE_CLAW ; Flame Wheel → Stomp
 	learnset 17, FLAME_CHARGE_ESPER_WING ; Stomp → Flame Charge
 	learnset 21, LOW_KICK ; Flame Charge → event move
 	learnset 25, FIRE_SPIN_INFESTATION
@@ -2031,7 +2033,7 @@ endc
 	learnset 4, LEER ; Tail Whip → similar move
 	learnset 9, CONFUSION
 	learnset 13, DISARM_VOICE ; Fairy Wind → similar move
-	learnset 17, STOMP
+	learnset 17, STOMP_DIRE_CLAW
 	learnset 21, HEALINGLIGHT ; Heal Pulse → similar move
 	learnset 25, PSYBEAM
 	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
@@ -2055,7 +2057,7 @@ endc
 	learnset 1, CAPTIVATE ; egg move of its line
 	learnset 4, LEER ; Tail Whip → similar move
 	learnset 9, EMBER
-	learnset 13, STOMP ; Flame Wheel → Stomp
+	learnset 13, STOMP_DIRE_CLAW ; Flame Wheel → Stomp
 	learnset 17, FLAME_CHARGE_ESPER_WING ; Stomp → Flame Charge
 	learnset 21, LOW_KICK ; Flame Charge → event move
 	learnset 25, FIRE_SPIN_INFESTATION
@@ -2082,7 +2084,7 @@ endc
 	learnset 4, LEER ; Tail Whip → similar move
 	learnset 9, CONFUSION
 	learnset 13, DISARM_VOICE ; Fairy Wind → similar move
-	learnset 17, STOMP
+	learnset 17, STOMP_DIRE_CLAW
 	learnset 21, HEALINGLIGHT ; Heal Pulse → similar move
 	learnset 25, PSYBEAM
 	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
@@ -2657,7 +2659,7 @@ endc
 	learnset 15, METAL_CLAW
 	learnset 19, DIG_PHANTOM_FORCE_DIVE ; Mud Shot → egg move
 	learnset 21, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
-	learnset 25, STOMP
+	learnset 25, STOMP_DIRE_CLAW
 	learnset 28, ROCK_SMASH
 	learnset 29, PROTECT
 	learnset 31, X_SCISSOR ; Guillotine → TM move
@@ -2677,7 +2679,7 @@ endc
 	learnset 15, METAL_CLAW
 	learnset 19, DIG_PHANTOM_FORCE_DIVE ; Mud Shot → egg move
 	learnset 21, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
-	learnset 25, STOMP
+	learnset 25, STOMP_DIRE_CLAW
 	learnset 28, ROCK_SMASH
 	learnset 29, PROTECT
 	learnset 35, X_SCISSOR ; Guillotine → TM move
@@ -2809,7 +2811,7 @@ endc
 	learnset 1, TACKLE_SCRATCH ; Barrage → new move
 	learnset 1, SING_HYPNOSIS_SPORE
 	learnset 1, CONFUSION
-	learnset 1, STOMP ; evolution move
+	learnset 1, STOMP_DIRE_CLAW ; evolution move
 	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 17, LOW_KICK ; Psyshock → HGSS tutor move
 	learnset 17, PSYSHOCK
@@ -2917,7 +2919,7 @@ endc
 	learnset 5, AGILITY_ROCK_POLISH ; Meditate → new move
 	learnset 9, PURSUIT ; Rolling Kick → egg move
 	learnset 13, LOW_KICK ; Jump Kick → HGSS tutor move
-	learnset 17, STOMP ; Brick Break → new move
+	learnset 17, STOMP_DIRE_CLAW ; Brick Break → new move
 if DEF(FAITHFUL)
 	learnset 21, ENDURE ; Focus Energy → TM move
 else
@@ -2967,7 +2969,7 @@ endc
 	learnset 9, DEFENSE_CURL_WITHDRAW_HARDEN
 	learnset 13, KNOCK_OFF
 	learnset 17, WRAP
-	learnset 21, STOMP
+	learnset 21, STOMP_DIRE_CLAW
 	learnset 25, DISABLE
 	learnset 29, HEADBUTT ; Slam → TM move
 	learnset 33, ROLLOUT
@@ -3046,7 +3048,7 @@ endc
 	learnset 6, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar move
 	learnset 9, SCARY_FACE_STRING_SHOT
 	learnset 13, MAGNITUDE ; Smack Down → egg move
-	learnset 17, STOMP
+	learnset 17, STOMP_DIRE_CLAW
 	learnset 21, BULLDOZE
 	learnset 25, ANCIENTPOWER ; Chip Away → HGSS tutor move
 	learnset 29, ROCK_BLAST
@@ -3072,7 +3074,7 @@ endc
 	learnset 6, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar move
 	learnset 9, SCARY_FACE_STRING_SHOT
 	learnset 13, MAGNITUDE ; Smack Down → egg move
-	learnset 17, STOMP
+	learnset 17, STOMP_DIRE_CLAW
 	learnset 21, BULLDOZE
 	learnset 25, ANCIENTPOWER ; Chip Away → HGSS tutor move
 	learnset 29, ROCK_BLAST
@@ -3145,7 +3147,7 @@ endc
 	learnset 20, GROWTH_WORK_UP
 	learnset 22, RAGE
 	learnset 25, BODY_SLAM ; Mega Punch → RBY TM move
-	learnset 31, STOMP ; Chip Away → egg move
+	learnset 31, STOMP_DIRE_CLAW ; Chip Away → egg move
 	learnset 34, SHADOW_SNEAK_MACH_PUNCH ; Dizzy Punch → new move
 	learnset 37, CRUNCH
 	learnset 43, ENDURE
@@ -5180,7 +5182,7 @@ endc
 	learnset 1, CONFUSION
 	learnset 5, FORESIGHT ; Odor Sleuth → egg move
 	learnset 10, PURSUIT ; Assurance → new move
-	learnset 14, STOMP
+	learnset 14, STOMP_DIRE_CLAW
 	learnset 19, PSYBEAM
 	learnset 23, AGILITY_ROCK_POLISH
 	learnset 28, DOUBLE_KICK ; Double Hit → egg move
@@ -5514,6 +5516,7 @@ endc
 	learnset 22, METAL_CLAW
 	learnset 25, HONE_CLAWS
 	learnset 28, ICICLE_CRASH ; Beat Up → egg move
+	learnset 30, STOMP_DIRE_CLAW ; Dire Claw
 	learnset 32, SCREECH
 	learnset 35, SLASH
 	learnset 38, PSYCHO_CUT
@@ -5535,6 +5538,7 @@ endc
 	learnset 18, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 20, AGILITY_ROCK_POLISH
 	learnset 22, METAL_CLAW
+	learnset 24, STOMP_DIRE_CLAW ; Dire Claw
 	learnset 25, HONE_CLAWS
 	learnset 28, POISON_JAB
 	learnset 32, SCREECH
@@ -5954,7 +5958,7 @@ endc
 	learnset 3, LEER
 	learnset 7, SHADOW_SNEAK_MACH_PUNCH
 	learnset 10, SING_HYPNOSIS_SPORE
-	learnset 13, STOMP
+	learnset 13, STOMP_DIRE_CLAW
 	learnset 16, MUD_SLAP_TWIN_BEAM ; Sand-Attack → similar move
 	learnset 21, HEADBUTT ; Take Down → tutor move
 	learnset 23, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
@@ -6083,7 +6087,7 @@ evos_attacks Smeargle
 	learnset 1, TACKLE_SCRATCH
 	learnset 3, GROWL
 	learnset 5, DEFENSE_CURL_WITHDRAW_HARDEN
-	learnset 8, STOMP
+	learnset 8, STOMP_DIRE_CLAW
 	learnset 11, FRESH_SNACK_RECOVER ; Milk Drink → similar move
 	learnset 15, DIZZY_PUNCH ; Bide → egg move
 	learnset 19, ROLLOUT
@@ -6148,7 +6152,7 @@ evos_attacks Smeargle
 	learnset 8, EMBER
 	learnset 15, ROAR
 	learnset 22, FIRE_SPIN_INFESTATION
-	learnset 29, STOMP
+	learnset 29, STOMP_DIRE_CLAW
 	learnset 36, FLAMETHROWER
 	learnset 39, CAPTIVATE
 	learnset 43, SWAGGER
@@ -6232,7 +6236,7 @@ evos_attacks Smeargle
 	learnset 84, CLOSE_COMBAT ; new move
 
 	evos_attacks Tyranitar
-	learnset 1, STOMP ; evolution move
+	learnset 1, STOMP_DIRE_CLAW ; evolution move
 	learnset 1, LOW_KICK ; HGSS tutor move
 	learnset 1, DRAGONBREATH ; GSC TM move
 	learnset 1, TACKLE_SCRATCH ; Sw/Sh move
@@ -6554,7 +6558,7 @@ evos_attacks Smeargle
 	learnset 9, DEFENSE_CURL_WITHDRAW_HARDEN
 	learnset 13, KNOCK_OFF
 	learnset 17, WRAP
-	learnset 21, STOMP
+	learnset 21, STOMP_DIRE_CLAW
 	learnset 25, DISABLE
 	learnset 29, HEADBUTT ; Slam → TM move
 	learnset 33, ROLLOUT
@@ -6576,7 +6580,7 @@ evos_attacks Smeargle
 	learnset 6, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar move
 	learnset 9, SCARY_FACE_STRING_SHOT
 	learnset 13, MAGNITUDE ; Smack Down → egg move
-	learnset 17, STOMP
+	learnset 17, STOMP_DIRE_CLAW
 	learnset 21, BULLDOZE
 	learnset 25, ANCIENTPOWER ; Chip Away → HGSS tutor move
 	learnset 29, ROCK_BLAST
@@ -6919,7 +6923,7 @@ endc
 	learnset 3, LEER
 	learnset 7, SHADOW_SNEAK_MACH_PUNCH
 	learnset 10, SING_HYPNOSIS_SPORE
-	learnset 13, STOMP
+	learnset 13, STOMP_DIRE_CLAW
 	learnset 16, MUD_SLAP_TWIN_BEAM ; Sand-Attack → similar move
 	learnset 21, HEADBUTT ; Take Down → tutor move
 	learnset 23, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
@@ -7350,6 +7354,7 @@ endc
 	learnset 23, CAPTIVATE
 	learnset 25, SWORDS_DANCE
 	learnset 28, BITE
+	learnset 30, STOMP_DIRE_CLAW ; Dire Claw
 	learnset 33, DOUBLE_TEAM
 	learnset 36, SLASH
 	learnset 38, PSYCHO_CUT
@@ -7459,6 +7464,7 @@ endc
 	learnset 32, SHADOW_CLAW
 	learnset 34, DIG_PHANTOM_FORCE_DIVE
 	learnset 36, PIN_MISSILE
+	learnset 38, STOMP_DIRE_CLAW ; Dire Claw
 	learnset 40, SWORDS_DANCE
 	learnset 44, WATERFALL
 	learnset 50, POISON_JAB
@@ -7501,7 +7507,7 @@ endc
 	learnset 1, TOXIC
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
 	learnset 4, CURSE
-	learnset 8, STOMP
+	learnset 8, STOMP_DIRE_CLAW
 	learnset 12, LEECH_SEED
 	learnset 16, PROTECT
 	learnset 20, LEECH_SEED
@@ -9474,7 +9480,7 @@ endc
 	learnset 4, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 8, DOUBLE_KICK
 	learnset 12, BULLDOZE
-	learnset 16, STOMP
+	learnset 16, STOMP_DIRE_CLAW
 	learnset 20, STRENGTH
 	learnset 24, COUNTER
 	learnset 26, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
@@ -9490,7 +9496,7 @@ endc
 	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 1, DOUBLE_KICK
 	learnset 12, BULLDOZE
-	learnset 16, STOMP
+	learnset 16, STOMP_DIRE_CLAW
 	learnset 20, STRENGTH
 	learnset 24, COUNTER
 	learnset 26, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
@@ -10003,7 +10009,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 6, ROAR
-	learnset 10, STOMP
+	learnset 10, STOMP_DIRE_CLAW
 	learnset 12, BITE
 	learnset 15, ROCK_THROW_VINE_WHIP
 	learnset 17, ANCIENTPOWER
@@ -10023,7 +10029,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 1, ROAR
-	learnset 1, STOMP
+	learnset 1, STOMP_DIRE_CLAW
 	learnset 12, BITE
 	learnset 15, ROCK_THROW_VINE_WHIP
 	learnset 17, ANCIENTPOWER

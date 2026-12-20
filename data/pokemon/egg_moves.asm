@@ -406,7 +406,7 @@ SlowpokePlainEggSpeciesMoves:
 	dp SLOWPOKE, GALARIAN_FORM
 	db BELLY_DRUM
 	db FUTURE_SIGHT_METEOR_SHOWER
-	db STOMP
+	db STOMP_DIRE_CLAW
 	db SAFEGUARD
 	db ZEN_HEADBUTT
 	db THUNDER_WAVE_GLARE
@@ -416,7 +416,7 @@ SlowpokeGalarianEggSpeciesMoves:
 	dp SLOWPOKE, GALARIAN_FORM
 	db BELLY_DRUM
 	db FUTURE_SIGHT_METEOR_SHOWER
-	db STOMP
+	db STOMP_DIRE_CLAW
 	db SAFEGUARD
 	db ZEN_HEADBUTT
 	db THUNDER_WAVE_GLARE
@@ -604,7 +604,7 @@ KangaskhanEggSpeciesMoves:
 	db DISABLE
 	db FOCUS_ENERGY
 	db FORESIGHT
-	db STOMP
+	db STOMP_DIRE_CLAW
 	db SAFEGUARD
 	db $ff
 
@@ -1248,7 +1248,7 @@ LarvitarEggSpeciesMoves:
 	db DRAGON_DANCE
 	db FOCUS_ENERGY
 	db PURSUIT
-	db STOMP
+	db STOMP_DIRE_CLAW
 	db SNARL ;SNARL
 	db OUTRAGE
 	db ANCIENTPOWER
@@ -1503,7 +1503,7 @@ SnoverEggSpeciesMoves:
 	db DOUBLE_EDGE
 	db GROWTH_WORK_UP
 	db LEECH_SEED
-	db STOMP
+	db STOMP_DIRE_CLAW
 	db $ff
 
 SnoruntEggSpeciesMoves:
@@ -1668,7 +1668,7 @@ MudbrayEggSpeciesMoves:
 AronEggSpeciesMoves:
 	dp ARON, PLAIN_FORM
 	db CURSE
-	db STOMP
+	db STOMP_DIRE_CLAW
 	db OUTRAGE
 	db REVERSAL
 	db FOCUS_ENERGY
@@ -1680,7 +1680,7 @@ NumelEggSpeciesMoves:
 	db DEFENSE_CURL_WITHDRAW_HARDEN
 	db ROLLOUT
 	db IRON_HEAD_HYPER_FANG
-	db STOMP
+	db STOMP_DIRE_CLAW
 	db SCARY_FACE_STRING_SHOT
 	db $ff
 
