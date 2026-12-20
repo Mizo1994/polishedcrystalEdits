@@ -27,6 +27,7 @@ AI_Redundant:
 	dbw EFFECT_TAUNT,         .Taunt
 	dbw EFFECT_SLEEP_TALK,    .SleepTalk
 	dbw EFFECT_MEAN_LOOK,     .MeanLook
+	dbw EFFECT_QUIVER_DANCE,  .QuiverDance
 	dbw EFFECT_CURSE,         .Curse
 	dbw EFFECT_SPIKES,        .Spikes
 	dbw EFFECT_TOXIC_SPIKES,  .ToxicSpikes
@@ -101,6 +102,12 @@ AI_Redundant:
 .MeanLook:
 	ld a, [wEnemySubStatus2]
 	bit SUBSTATUS_CANT_RUN, a
+	ret
+
+.QuiverDance:
+	; As No Retreat, it fails if the user already used it.
+	ld a, [wEnemySubStatus2]
+	bit SUBSTATUS_NO_RETREAT, a
 	ret
 
 .PerishSong:

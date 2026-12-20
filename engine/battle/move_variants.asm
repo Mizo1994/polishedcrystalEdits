@@ -50,6 +50,8 @@ INCLUDE "data/pokemon/wave_crash_users.asm"
 INCLUDE "data/pokemon/meteor_assault_users.asm"
 INCLUDE "data/pokemon/rock_wrecker_users.asm"
 INCLUDE "data/pokemon/victory_dance_users.asm"
+INCLUDE "data/pokemon/no_retreat_users.asm"
+INCLUDE "data/pokemon/wyvern_cry_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -436,9 +438,15 @@ MoveStatVariants:
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw RockWreckerUsers
 	db ROCK, 90
-	db QUIVER_DANCE_VICTORY_DANCE
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
 	dw VictoryDanceUsers
 	db FIGHTING, 0
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	dw NoRetreatUsers
+	db FIGHTING, 0
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	dw WyvernCryUsers
+	db DRAGON, 0
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
@@ -572,6 +580,24 @@ CheckUserIsVictoryDanceUser::
 	ld c, a
 	ld b, [hl]
 	ld hl, VictoryDanceUsers
+	jmp GetSpeciesAndFormIndexFromHL
+
+CheckUserIsNoRetreatUser::
+; Carry if the user's Quiver Dance is No Retreat or Wyvern Cry (all stats,
+; then the user is trapped).
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	push bc
+	ld hl, NoRetreatUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ret c
+	ld hl, WyvernCryUsers
 	jmp GetSpeciesAndFormIndexFromHL
 
 CheckUserIsWorkUpUser::
@@ -1131,8 +1157,12 @@ MoveNameVariants:
 	dw MeteorAssaultUsers, .MeteorAssault
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw RockWreckerUsers, .RockWrecker
-	db QUIVER_DANCE_VICTORY_DANCE
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
 	dw VictoryDanceUsers, .VictoryDance
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	dw NoRetreatUsers, .NoRetreat
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	dw WyvernCryUsers, .WyvernCry
 	db 0
 
 .Transform:   db "Transform@"
@@ -1190,6 +1220,8 @@ MoveNameVariants:
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
 .VictoryDance: db "VictoryDance@"
+.NoRetreat:   db "No Retreat@"
+.WyvernCry:   db "Wyvern Cry@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1390,7 +1422,17 @@ GetFireSpinFormIndex::
 	jr GetListMovesFormIndex
 
 GetQuiverDanceFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Quiver Dance, 1 Victory Dance.
+; Uses wListMovesSpecies/Form. Returns a = 0 Quiver Dance, 1 Victory Dance,
+; 2 No Retreat, 3 Wyvern Cry.
+	ld hl, WyvernCryUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 3
+	ret nz
+	ld hl, NoRetreatUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
 	ld hl, VictoryDanceUsers
 	jr GetListMovesFormIndex
 
@@ -1541,10 +1583,18 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_WAVE_CRASH
 	ld hl, WaveCrashUsers
 	jp z, .check_species_list
-	cp QUIVER_DANCE_VICTORY_DANCE
+	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	jr nz, .not_quiver_dance
 	ld de, ANIM_VICTORY_DANCE
 	ld hl, VictoryDanceUsers
-	jp z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_NO_RETREAT
+	ld hl, NoRetreatUsers
+	call .check_species_list
+	ld de, ANIM_WYVERN_CRY
+	ld hl, WyvernCryUsers
+	jp .check_species_list
+.not_quiver_dance
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer
 	ld de, ANIM_METEOR_ASSAULT

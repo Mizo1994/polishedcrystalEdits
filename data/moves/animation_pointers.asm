@@ -318,6 +318,8 @@ endc
 	fardw2 BattleAnim2_MeteorAssault
 	fardw2 BattleAnim2_RockWrecker
 	fardw2 BattleAnim2_VictoryDance
+	fardw2 BattleAnim2_NoRetreat
+	fardw2 BattleAnim2_WyvernCry
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

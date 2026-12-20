@@ -1413,6 +1413,16 @@ VictoryDanceDescription:
 	next "Defense and Speed."
 	done
 
+NoRetreatDescription:
+	text "Ups all stats, but"
+	next "user can't escape."
+	done
+
+WyvernCryDescription:
+	text "Roars to up stats,"
+	next "user can't escape."
+	done
+
 FieryDanceDescription:
 	text "A dance of flames."
 	next "May raise Sp.Atk."
