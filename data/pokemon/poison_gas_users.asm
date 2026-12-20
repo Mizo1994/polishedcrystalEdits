@@ -11,4 +11,12 @@ PoisonGasUsers:
 	dp WEEZING ; all forms
 	dp SALANDIT
 	dp SALAZZLE
+	dp GASTLY
+	dp HAUNTER
+	dp GENGAR
+	dp DROWZEE
+	dp HYPNO
+	dp MAGBY
+	dp MAGMAR
+	dp MAGMORTAR
 	dw 0

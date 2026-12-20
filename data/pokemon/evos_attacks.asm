@@ -2514,6 +2514,7 @@ endc
 	evo_data EVOLVE_LEVEL, 25, HAUNTER
 	learnset 1, SING_HYPNOSIS_SPORE
 	learnset 1, LICK
+	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas (non-canon level-up)
 	learnset 5, DISABLE ; Spite → egg move
 	learnset 8, MEAN_LOOK_SPIDER_WEB
 	learnset 12, CURSE
@@ -2536,6 +2537,7 @@ endc
 	learnset 1, SHADOW_CLAW ; Shadow Punch → TM move ; evolution move
 	learnset 1, SING_HYPNOSIS_SPORE
 	learnset 1, LICK
+	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas (non-canon level-up)
 	learnset 5, DISABLE ; Spite → egg move
 	learnset 8, MEAN_LOOK_SPIDER_WEB
 	learnset 12, CURSE
@@ -2558,6 +2560,7 @@ endc
 	learnset 1, SHADOW_CLAW ; Shadow Punch → TM move ; evolution move
 	learnset 1, SING_HYPNOSIS_SPORE
 	learnset 1, LICK
+	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas (non-canon level-up)
 	learnset 5, DISABLE ; Spite → egg move
 	learnset 8, MEAN_LOOK_SPIDER_WEB
 	learnset 12, CURSE
@@ -2612,7 +2615,8 @@ endc
 	learnset 9, CONFUSION
 	learnset 13, HEADBUTT
 	learnset 15, DREAM_EATER
-	learnset 17, LOW_KICK ; Poison Gas → HGSS tutor move
+	learnset 17, POISONPOWDER_POISON_GAS ; Poison Gas
+	learnset 17, LOW_KICK ; HGSS tutor move
 	learnset 21, CALM_MIND ; Meditate → TM move
 	learnset 25, PSYBEAM
 	learnset 29, TRI_ATTACK ; Wake-Up Slap → RBY TM move
@@ -2636,7 +2640,8 @@ endc
 	learnset 9, CONFUSION
 	learnset 13, HEADBUTT
 	learnset 15, DREAM_EATER
-	learnset 17, LOW_KICK ; Poison Gas → HGSS tutor move
+	learnset 17, POISONPOWDER_POISON_GAS ; Poison Gas
+	learnset 17, LOW_KICK ; HGSS tutor move
 	learnset 21, CALM_MIND ; Meditate → TM move
 	learnset 25, PSYBEAM
 	learnset 29, TRI_ATTACK ; Wake-Up Slap → RBY TM move
@@ -3387,6 +3392,7 @@ endc
 	evos_attacks Magmar
 	evo_data EVOLVE_TRADE, MAGMARIZER, MAGMORTAR
 	learnset 1, HAZE ; Smog → new move
+	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas (stands in for Smog)
 	learnset 1, LEER
 	learnset 5, EMBER
 	learnset 8, SMOKESCREEN_FLASH
@@ -6074,6 +6080,7 @@ evos_attacks Smeargle
 	evos_attacks Magby
 	evo_data EVOLVE_LEVEL, 30, MAGMAR
 	learnset 1, HAZE ; Smog → new move
+	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas (stands in for Smog)
 	learnset 1, LEER
 	learnset 5, EMBER
 	learnset 8, SMOKESCREEN_FLASH
@@ -6649,6 +6656,7 @@ evos_attacks Smeargle
 	learnset 1, FLASH_CANNON ; evolution move
 	learnset 1, THUNDERPUNCH_THUNDER_FANG
 	learnset 1, HAZE ; Smog → new move
+	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas (stands in for Smog)
 	learnset 1, LEER
 	learnset 5, EMBER
 	learnset 8, SMOKESCREEN_FLASH
