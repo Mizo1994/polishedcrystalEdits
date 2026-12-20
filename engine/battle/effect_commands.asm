@@ -637,7 +637,7 @@ MoveTaunted:
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	ld [wNamedObjectIndex], a
-	call GetMoveName
+	call GetUserMoveNameForMessage
 
 	ld hl, TauntedMoveText
 	jmp StdBattleTextbox
@@ -651,10 +651,18 @@ MoveDisabled:
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	ld [wNamedObjectIndex], a
-	call GetMoveName
+	call GetUserMoveNameForMessage
 
 	ld hl, DisabledMoveText
 	jmp StdBattleTextbox
+
+GetUserMoveNameForMessage:
+; Move name in wStringBuffer1, as the user sees it (e.g. No Retreat for
+; Falinks's Quiver Dance slot).
+	call GetMoveName
+	call GetMoveUserSpeciesForm
+	ld de, wStringBuffer1
+	farjp AdjustMoveNameForSpecies
 
 CheckOpponentAffection:
 	call StackCallOpponentTurn

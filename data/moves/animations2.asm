@@ -1921,8 +1921,8 @@ BattleAnim2_WyvernCry:
 	anim_obj ANIM_OBJ_DRAGON_DANCE, 48, 104, $0
 	anim_wait 8
 	anim_loop 6, .loop
-	anim_wait 32
 	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 48
 	anim_cry $1
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
 .roar
