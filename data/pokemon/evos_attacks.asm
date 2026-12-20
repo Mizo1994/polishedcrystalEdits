@@ -4934,6 +4934,7 @@ endc
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, PSYCHIC_M
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
+	learnset 43, FIERY_DANCE_LUMINA_CRASH ; Lumina Crash
 	learnset 45, POWER_GEM ; Power Swap → SV TM move
 
 	evos_attacks Umbreon
@@ -6830,6 +6831,7 @@ endc
 	learnset 29, SLASH
 	learnset 34, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 38, SCARY_FACE_STRING_SHOT
+	learnset 43, FIERY_DANCE_LUMINA_CRASH ; Lumina Crash
 	learnset 47, REST
 	learnset 49, EARTH_POWER
 	learnset 58, MOONBLAST
@@ -7204,7 +7206,7 @@ endc
 
 	evos_attacks Volcarona
 	learnset 1, EMBER
-	learnset 1, FIERY_DANCE
+	learnset 1, FIERY_DANCE_LUMINA_CRASH
 	learnset 1, SCARY_FACE_STRING_SHOT
 	learnset 10, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 20, GUST
@@ -8741,9 +8743,11 @@ endc
 	learnset 15, QUICK_ATTACK
 	learnset 19, PSYBEAM
 	learnset 29, AGILITY_ROCK_POLISH
+	learnset 32, FIERY_DANCE_LUMINA_CRASH ; Lumina Crash
 	learnset 34, HYPER_VOICE
 
 	evos_attacks Espathra
+	learnset 1, FIERY_DANCE_LUMINA_CRASH ; Lumina Crash, evolution move
 	learnset 1, DRILL_PECK_LEAF_BLADE
 	learnset 1, CHARM
 	learnset 1, PECK
@@ -8752,6 +8756,7 @@ endc
 	learnset 15, QUICK_ATTACK
 	learnset 19, PSYBEAM
 	learnset 29, AGILITY_ROCK_POLISH
+	learnset 32, FIERY_DANCE_LUMINA_CRASH ; Lumina Crash
 	learnset 34, HYPER_VOICE
 	learnset 43, DAZZLINGLEAM
 	learnset 49, PSYCHIC_M
@@ -9138,7 +9143,7 @@ endc
 	learnset 32, FLAMETHROWER
 
 	evos_attacks Armarouge
-	learnset 1, FIERY_DANCE
+	learnset 1, FIERY_DANCE_LUMINA_CRASH
 	learnset 1, PROTECT
 	learnset 1, LEER
 	learnset 1, EMBER

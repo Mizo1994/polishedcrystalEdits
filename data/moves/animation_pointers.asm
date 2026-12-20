@@ -317,6 +317,7 @@ endc
 	fardw2 BattleAnim2_WaveCrash
 	fardw2 BattleAnim2_MeteorAssault
 	fardw2 BattleAnim2_RockWrecker
+	fardw2 BattleAnim2_LuminaCrash
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

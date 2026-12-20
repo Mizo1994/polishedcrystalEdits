@@ -1654,6 +1654,31 @@ CrabhammerEffect:
 	posthiteffects
 	endmove
 
+LuminaCrashEffect:
+; Fiery Dance's slot for Lumina Crash users (see AdjustBattleMoveType): a
+; 30% chance to sharply lower the target's Special Defense.
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	loweroppstathit $10 | SP_DEFENSE
+	posthiteffects
+	endmove
+
 StickyWeb:
 	checkobedience
 	usedmovetext

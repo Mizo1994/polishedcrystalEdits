@@ -519,6 +519,17 @@ GetMoveDesc:
 	ret
 
 .not_gigaton_hammer
+	cp FIERY_DANCE_LUMINA_CRASH
+	jr nz, .not_fiery_dance
+	; Fiery Dance's slot doubles as Lumina Crash
+	farcall GetFieryDanceFormIndex
+	and a
+	ld hl, FieryDanceDescription
+	ret z
+	ld hl, LuminaCrashDescription
+	ret
+
+.not_fiery_dance
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

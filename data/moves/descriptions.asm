@@ -1412,3 +1412,8 @@ FieryDanceDescription:
 	text "A dance of flames."
 	next "May raise Sp.Atk."
 	done
+
+LuminaCrashDescription:
+	text "Bright light. May"
+	next "harshly cut Sp.Def"
+	done
