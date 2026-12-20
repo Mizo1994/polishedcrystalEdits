@@ -9898,6 +9898,7 @@ endc
 
 	evos_attacks Lycanroc
 	learnset 1, QUICK_ATTACK
+	learnset 1, ROCK_SMASH
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 4, MUD_SLAP
@@ -9906,18 +9907,23 @@ endc
 	learnset 16, HONE_CLAWS
 	learnset 20, BITE
 	learnset 24, ROCK_BLAST
-	learnset 30, ROAR
+	learnset 28, DOUBLE_KICK
+	learnset 31, ROAR
 	learnset 34, ROCK_SLIDE
-	learnset 38, CRUNCH
-	learnset 42, SCARY_FACE_STRING_SHOT
+	learnset 37, LOW_KICK
+	learnset 40, CRUNCH
+	learnset 43, REVERSAL
 	learnset 46, AGILITY_ROCK_POLISH
 	learnset 50, STONE_EDGE
-	learnset 55, SWORDS_DANCE
+	learnset 53, HI_JUMP_KICK
+	learnset 56, CLOSE_COMBAT
+	learnset 60, SWORDS_DANCE
 
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER
 	learnset 1, REVERSAL
 	learnset 1, TAUNT
+	learnset 1, PURSUIT
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 4, MUD_SLAP
@@ -9926,13 +9932,17 @@ endc
 	learnset 16, HONE_CLAWS
 	learnset 20, BITE
 	learnset 24, ROCK_BLAST
-	learnset 30, ROAR
+	learnset 28, SNARL
+	learnset 31, SUCKER_PUNCH
 	learnset 34, ROCK_SLIDE
-	learnset 38, CRUNCH
-	learnset 42, SCARY_FACE_STRING_SHOT
+	learnset 37, NIGHT_SLASH
+	learnset 40, CRUNCH
+	learnset 43, SCARY_FACE_STRING_SHOT
 	learnset 46, AGILITY_ROCK_POLISH
 	learnset 50, STONE_EDGE
-	learnset 55, CLOSE_COMBAT
+	learnset 53, KNOCK_OFF
+	learnset 56, CLOSE_COMBAT
+	learnset 60, NASTY_PLOT
 
 	evos_attacks LycanrocDusk
 	learnset 1, THRASH
@@ -9946,13 +9956,19 @@ endc
 	learnset 16, HONE_CLAWS
 	learnset 20, BITE
 	learnset 24, ROCK_BLAST
-	learnset 30, ROAR
+	learnset 26, FIRE_PUNCH_FIRE_FANG
+	learnset 27, THUNDERPUNCH_THUNDER_FANG
+	learnset 28, ICE_PUNCH_ICE_FANG
+	learnset 31, BULLDOZE
 	learnset 34, ROCK_SLIDE
+	learnset 36, POISON_FANG
 	learnset 38, CRUNCH
-	learnset 42, SCARY_FACE_STRING_SHOT
+	learnset 41, DIG_PHANTOM_FORCE_DIVE
+	learnset 44, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	learnset 46, AGILITY_ROCK_POLISH
 	learnset 50, STONE_EDGE
-	learnset 55, CLOSE_COMBAT
+	learnset 53, DRILL_RUN
+	learnset 56, EARTHQUAKE
 
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:

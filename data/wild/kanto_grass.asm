@@ -1575,7 +1575,7 @@
 	wildmon 58, NIDORINA
 	wildmon 60, MAROWAK
 	wildmon 59, TAUROS, TAUROS_PALDEAN_WATER_FORM
-	wildmon 59, VENOMOTH
+	wildmon 58, LYCANROC
 	wildmon 60, KANGASKHAN
 	wildmon 58, GABITE
 	; day
@@ -1583,15 +1583,15 @@
 	wildmon 58, NIDORINA
 	wildmon 60, MAROWAK
 	wildmon 59, TAUROS, TAUROS_PALDEAN_WATER_FORM
-	wildmon 59, VENOMOTH
+	wildmon 58, LYCANROC
 	wildmon 60, KANGASKHAN
-	wildmon 58, GABITE
+	wildmon 58, LYCANROC, LYCANROC_DUSK_FORM
 	; nite
 	wildmon 55, VENONAT
 	wildmon 58, NIDORINO
 	wildmon 60, MAROWAK
 	wildmon 59, TAUROS, TAUROS_PALDEAN_WATER_FORM
-	wildmon 59, VENOMOTH
+	wildmon 58, LYCANROC, LYCANROC_MIDNIGHT_FORM
 	wildmon 60, KANGASKHAN
 	wildmon 58, GABITE
 	end_grass_wildmons
