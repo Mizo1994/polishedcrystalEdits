@@ -420,6 +420,29 @@ AllUpHit:
 	posthiteffects
 	endmove
 
+RandomUpHit:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	selfeffectchance
+	raiserandomstathit
+	posthiteffects
+	endmove
+
 AttackDownHit:
 	checkobedience
 	usedmovetext

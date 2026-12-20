@@ -5408,6 +5408,21 @@ BattleCommand_crabhammergate:
 	lb bc, posthiteffects_command, 1
 	jmp BattleCommandJump
 
+BattleCommand_raiserandomstathit:
+; Raise one random stat (Attack, Defense, Speed, Sp. Atk or Sp. Def) by 1
+; stage, as a secondary effect. Stats already at +6 are never picked.
+	ld a, [wEffectFailed]
+	and a
+	ret nz
+	farcall GetCappedStats
+	farcall SelectRandomRaiseStat
+	ld b, e
+	jr nz, .got_stat
+	; Every stat is maxed: let the normal stat raise fail as usual
+	ld b, ATTACK
+.got_stat
+	jmp RaiseStatHit
+
 BattleCommand_lowerstat:
 	ld b, -1
 LowerStat:
