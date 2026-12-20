@@ -403,6 +403,7 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_ROCK_WRECKER_GROW
 	const ANIM_OBJ_VICTORY_STAR
 	const ANIM_OBJ_VICTORY_STAR_BURST
+	const ANIM_OBJ_INFESTATION_BUG
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -511,6 +512,7 @@ DEF NUM_ANIM_OBJS EQU const_value
 	const BATTLEANIMFUNC_STEAM_ENGULF
 	const BATTLEANIMFUNC_RADIAL_MOVE_OUT_CP_BG
 	const BATTLEANIMFUNC_WISH_STAR
+	const BATTLEANIMFUNC_BUG_SWARM
 DEF NUM_BATTLEANIMFUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)
@@ -1256,6 +1258,7 @@ DEF NUM_ANIM_BGS EQU const_value - 1
 	const ANIM_GFX_DRAGON_DARTS
 	const ANIM_GFX_WOOD_HAMMER
 	const ANIM_GFX_HUGE_ROCK
+	const ANIM_GFX_INFESTATION
 DEF NUM_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)
