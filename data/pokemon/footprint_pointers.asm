@@ -449,6 +449,9 @@ FootprintPointers::
 	fardw LarvitarFootprint
 	fardw TyranitarFootprint
 	fardw LaprasFootprint
+	fardw ClefairyFootprint
+	fardw ClefairyFootprint
+	fardw ClefairyFootprint
 	fardw LaprasFootprint
 	assert_table_length NUM_SPECIES
 

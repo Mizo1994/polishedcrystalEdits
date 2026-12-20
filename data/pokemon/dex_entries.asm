@@ -5005,3 +5005,33 @@ AurorusPokedexEntry::
 	page "freezing cold. It"
 	next "can wall itself"
 	next "in with ice.@"
+
+SECTION "TinkatinkPokedexEntry", ROMX
+TinkatinkPokedexEntry::
+	db "Metalsmith@"
+	text "It swings its"
+	next "handmade hammer"
+	next "around to protect"
+	page "itself, though the"
+	next "hammer is often"
+	next "stolen by others.@"
+
+SECTION "TinkatuffPokedexEntry", ROMX
+TinkatuffPokedexEntry::
+	db "Hammer@"
+	text "It wanders around"
+	next "with its hammer,"
+	next "picking fights"
+	page "with Skarmory to"
+	next "steal scraps"
+	next "of their steel.@"
+
+SECTION "TinkatonPokedexEntry", ROMX
+TinkatonPokedexEntry::
+	db "Hammer@"
+	text "Its hammer weighs"
+	next "over 220 pounds."
+	next "It swings it with"
+	page "ease to knock"
+	next "flying #mon"
+	next "out of the sky.@"

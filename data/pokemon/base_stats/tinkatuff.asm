@@ -1,0 +1,18 @@
+	bst 380,  65,  55,  55,  45,  82,  78
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db FAIRY, STEEL ; type
+	db 90 ; catch rate
+	db 133 ; base exp
+	db NO_ITEM, NO_ITEM ; held items
+	dn GENDER_F100, HATCH_FASTEST ; gender ratio, step cycles to hatch
+
+	abilities_for TINKATUFF, MOLD_BREAKER, OWN_TEMPO, PICKPOCKET
+	db GROWTH_MEDIUM_SLOW ; growth rate
+	dn EGG_FAIRY, EGG_FAIRY ; egg groups
+
+	ev_yield 2 SDf
+
+	; tm/hm learnset
+	tmhm TOXIC, HIDDEN_POWER, SUNNY_DAY, LIGHT_SCREEN, PROTECT, RAIN_DANCE, SAFEGUARD, BULLDOZE, IRON_TAIL, RETURN, ROCK_SMASH, DOUBLE_TEAM, REFLECT, FLASH_CANNON, SUBSTITUTE, FACADE, REST, ATTRACT, THIEF, ROCK_SLIDE, DAZZLINGLEAM, GYRO_BALL, SWORDS_DANCE, STRENGTH, BODY_SLAM, CHARM, ENDURE, HEADBUTT, IRON_HEAD, KNOCK_OFF, SLEEP_TALK, SWAGGER
+	; end

@@ -98,6 +98,9 @@ SweetKissUsers:
 	dp SALAZZLE
 	dp SMOOCHUM
 	dp SNORLAX
+	dp TINKATINK
+	dp TINKATON
+	dp TINKATUFF
 	dp TOGEKISS
 	dp TOGEPI
 	dp TOGETIC

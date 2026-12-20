@@ -450,6 +450,9 @@ PokedexDataPointerTable:
 	dba TyrantrumPokedexEntry
 	dba AmauraPokedexEntry
 	dba AurorusPokedexEntry
+	dba TinkatinkPokedexEntry
+	dba TinkatuffPokedexEntry
+	dba TinkatonPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

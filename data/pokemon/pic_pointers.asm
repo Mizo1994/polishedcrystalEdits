@@ -453,6 +453,9 @@ PokemonPicPointers::
 	pics Tyrantrum
 	pics Amaura
 	pics Aurorus
+	pics Tinkatink
+	pics Tinkatuff
+	pics Tinkaton
 	assert_table_length NUM_SPECIES
 
 	pics UnownB
