@@ -91,7 +91,7 @@ EvosAttacks::
 	learnset 9, ROCK_THROW_VINE_WHIP
 	learnset 13, POISONPOWDER
 	learnset 13, SLEEP_POWDER
-	learnset 15, MUD_SLAP ; Take Down → GSC TM move
+	learnset 15, MUD_SLAP_TWIN_BEAM ; Take Down → GSC TM move
 	learnset 17, ACID ; Sludge → closest available Poison move
 	learnset 19, RAZOR_LEAF
 	learnset 21, BODY_SLAM ; Sweet Scent → Take Down
@@ -112,7 +112,7 @@ EvosAttacks::
 	learnset 9, ROCK_THROW_VINE_WHIP
 	learnset 13, POISONPOWDER
 	learnset 13, SLEEP_POWDER
-	learnset 15, MUD_SLAP ; Take Down → GSC TM move
+	learnset 15, MUD_SLAP_TWIN_BEAM ; Take Down → GSC TM move
 	learnset 18, ACID ; Sludge → closest available Poison move
 	learnset 20, RAZOR_LEAF
 	learnset 23, BODY_SLAM ; Sweet Scent → Take Down
@@ -135,7 +135,7 @@ EvosAttacks::
 	learnset 9, ROCK_THROW_VINE_WHIP
 	learnset 13, POISONPOWDER
 	learnset 13, SLEEP_POWDER
-	learnset 15, MUD_SLAP ; Take Down → GSC TM move
+	learnset 15, MUD_SLAP_TWIN_BEAM ; Take Down → GSC TM move
 	learnset 18, ACID ; Sludge → closest available Poison move
 	learnset 20, RAZOR_LEAF
 	learnset 23, BODY_SLAM ; Sweet Scent → Take Down
@@ -367,7 +367,7 @@ endc
 	evo_data EVOLVE_LEVEL, 18, PIDGEOTTO
 	learnset 1, TACKLE_SCRATCH
 	learnset 3, GUST
-	learnset 5, MUD_SLAP ; Gust → GSC TM move
+	learnset 5, MUD_SLAP_TWIN_BEAM ; Gust → GSC TM move
 	learnset 7, QUICK_ATTACK ; Sand Attack → Gust
 	learnset 9, CHARM
 	learnset 12, RAGE
@@ -389,7 +389,7 @@ endc
 	evo_data EVOLVE_LEVEL, 36, PIDGEOT
 	learnset 1, GUST
 	learnset 1, TACKLE_SCRATCH
-	learnset 5, MUD_SLAP ; Gust → GSC TM move
+	learnset 5, MUD_SLAP_TWIN_BEAM ; Gust → GSC TM move
 	learnset 7, QUICK_ATTACK ; Sand Attack → Gust
 	learnset 9, CHARM
 	learnset 12, RAGE
@@ -410,7 +410,7 @@ endc
 	evos_attacks Pidgeot
 	learnset 1, GUST
 	learnset 1, TACKLE_SCRATCH
-	learnset 5, MUD_SLAP ; Gust → GSC TM move
+	learnset 5, MUD_SLAP_TWIN_BEAM ; Gust → GSC TM move
 	learnset 7, QUICK_ATTACK ; Sand Attack → Gust
 	learnset 9, CHARM
 	learnset 12, RAGE
@@ -608,7 +608,7 @@ endc
 	learnset 10, QUICK_ATTACK
 	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
 	learnset 18, THUNDER_WAVE_GLARE
-	learnset 21, MUD_SLAP ; Feint → GSC TM move
+	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
 	learnset 23, DOUBLE_TEAM
 	learnset 26, SPARK
 	learnset 29, IRON_TAIL ; Nuzzle → TM move
@@ -649,7 +649,7 @@ endc
 	evo_data EVOLVE_LEVEL, 22, SANDSLASH, PLAIN_FORM
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
-	learnset 3, MUD_SLAP ; Sand Attack → similar move
+	learnset 3, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 5, POISON_STING
 	learnset 7, ROLLOUT
 	learnset 9, RAPID_SPIN
@@ -693,7 +693,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, SLASH ; Crush Claw → Slash ; evolution move
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
-	learnset 3, MUD_SLAP ; Sand Attack → similar move
+	learnset 3, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 5, POISON_STING
 	learnset 7, ROLLOUT
 	learnset 9, RAPID_SPIN
@@ -1220,7 +1220,7 @@ endc
 
 	evos_attacks DiglettPlain
 	evo_data EVOLVE_LEVEL, 26, DUGTRIO, PLAIN_FORM
-	learnset 1, MUD_SLAP ; Sand Attack → Mud-Slap
+	learnset 1, MUD_SLAP_TWIN_BEAM ; Sand Attack → Mud-Slap
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, CHARM ; XD move
 	learnset 4, GROWL
@@ -1238,7 +1238,7 @@ endc
 
 	evos_attacks DiglettAlolan
 	evo_data EVOLVE_LEVEL, 26, DUGTRIO, ALOLAN_FORM
-	learnset 1, MUD_SLAP ; Sand Attack → Mud-Slap
+	learnset 1, MUD_SLAP_TWIN_BEAM ; Sand Attack → Mud-Slap
 	learnset 1, METAL_CLAW
 	learnset 1, CHARM ; XD move
 	learnset 4, GROWL
@@ -1257,7 +1257,7 @@ endc
 	evos_attacks DugtrioPlain
 	learnset 1, TRI_ATTACK ; Sand Tomb → Tri Attack ; evolution move
 	learnset 1, NIGHT_SLASH
-	learnset 1, MUD_SLAP ; Sand Attack → Mud-Slap
+	learnset 1, MUD_SLAP_TWIN_BEAM ; Sand Attack → Mud-Slap
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, CHARM ; XD move
 	learnset 4, GROWL
@@ -1276,7 +1276,7 @@ endc
 	evos_attacks DugtrioAlolan
 	learnset 1, TRI_ATTACK ; Sand Tomb → Tri Attack ; evolution move
 	learnset 1, NIGHT_SLASH
-	learnset 1, MUD_SLAP ; Sand Attack → Mud-Slap
+	learnset 1, MUD_SLAP_TWIN_BEAM ; Sand Attack → Mud-Slap
 	learnset 1, METAL_CLAW
 	learnset 1, CHARM ; XD move
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Metal Sound (egg move of its line)
@@ -1593,7 +1593,7 @@ endc
 	learnset 5, SING_HYPNOSIS_SPORE ; Water Gun → Hypnosis
 	learnset 8, DOUBLE_SLAP ; Hypnosis → Double Slap
 	learnset 11, AQUA_JET ; Bubble → new move
-	learnset 15, MUD_SLAP ; Double Slap → TM move
+	learnset 15, MUD_SLAP_TWIN_BEAM ; Double Slap → TM move
 	learnset 18, RAIN_DANCE
 	learnset 21, BODY_SLAM
 	learnset 25, BUBBLE_BEAM
@@ -1611,7 +1611,7 @@ endc
 	learnset 5, SING_HYPNOSIS_SPORE ; Water Gun → Hypnosis
 	learnset 8, DOUBLE_SLAP ; Hypnosis → Double Slap
 	learnset 11, AQUA_JET ; Bubble → new move
-	learnset 15, MUD_SLAP ; Double Slap → TM move
+	learnset 15, MUD_SLAP_TWIN_BEAM ; Double Slap → TM move
 	learnset 18, RAIN_DANCE
 	learnset 21, BODY_SLAM
 	learnset 25, METRO_TRANSFORM
@@ -1861,7 +1861,7 @@ endc
 	evo_data EVOLVE_LEVEL, 25, GRAVELER, PLAIN_FORM
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
-	learnset 4, MUD_SLAP ; Mud Sport → TM move
+	learnset 4, MUD_SLAP_TWIN_BEAM ; Mud Sport → TM move
 	learnset 6, RAPID_SPIN ; Rock Polish → event move
 	learnset 7, AGILITY_ROCK_POLISH ; Mud Sport → TM move
 	learnset 10, ROLLOUT
@@ -1884,7 +1884,7 @@ endc
 	evo_data EVOLVE_TRADE, LINKING_CORD, GOLEM, PLAIN_FORM
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
-	learnset 4, MUD_SLAP ; Mud Sport → TM move
+	learnset 4, MUD_SLAP_TWIN_BEAM ; Mud Sport → TM move
 	learnset 6, RAPID_SPIN ; Rock Polish → event move
 	learnset 7, AGILITY_ROCK_POLISH ; Mud Sport → TM move
 	learnset 10, ROLLOUT
@@ -1909,7 +1909,7 @@ endc
 	learnset 1, THUNDERPUNCH_THUNDER_FANG
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
-	learnset 4, MUD_SLAP ; Mud Sport → TM move
+	learnset 4, MUD_SLAP_TWIN_BEAM ; Mud Sport → TM move
 	learnset 6, RAPID_SPIN ; Rock Polish → event move
 	learnset 7, AGILITY_ROCK_POLISH ; Mud Sport → TM move
 	learnset 10, ROLLOUT
@@ -2236,7 +2236,7 @@ endc
 	learnset 1, POISON_JAB
 	learnset 1, BATON_PASS ; Brave Bird → event move
 	learnset 1, PECK
-	learnset 1, MUD_SLAP ; Sand Attack → similar move
+	learnset 1, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 1, LEER
 	learnset 7, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar move
 	learnset 9, AERIAL_ACE
@@ -2260,7 +2260,7 @@ endc
 	evos_attacks FarfetchDGalarian
 	evo_data EVOLVE_CRIT, TR_ANYTIME, SIRFETCH_D, PLAIN_FORM
 	learnset 1, PECK
-	learnset 1, MUD_SLAP ; Sand Attack → similar move
+	learnset 1, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 5, LEER
 	learnset 10, QUICK_ATTACK ; Fury Cutter → egg move
 if DEF(FAITHFUL)
@@ -2377,7 +2377,7 @@ endc
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, ACID ; Poison Gas → new move
 	learnset 4, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
-	learnset 7, MUD_SLAP
+	learnset 7, MUD_SLAP_TWIN_BEAM
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, DISABLE
 	learnset 15, VENOSHOCK ; Sludge → tutor move
@@ -2421,7 +2421,7 @@ endc
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, ACID ; Poison Gas → new move
 	learnset 4, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
-	learnset 7, MUD_SLAP
+	learnset 7, MUD_SLAP_TWIN_BEAM
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, DISABLE
 	learnset 15, VENOSHOCK ; Sludge → tutor move
@@ -2614,6 +2614,7 @@ endc
 	learnset 33, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Psych Up → egg move
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, BELLY_DRUM ; Synchronoise → event move
+	learnset 38, MUD_SLAP_TWIN_BEAM ; Twin Beam
 	learnset 41, ZEN_HEADBUTT
 	learnset 43, TAUNT
 	learnset 45, SWAGGER
@@ -2637,6 +2638,7 @@ endc
 	learnset 33, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Psych Up → egg move
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, BELLY_DRUM ; Synchronoise → event move
+	learnset 38, MUD_SLAP_TWIN_BEAM ; Twin Beam
 	learnset 41, ZEN_HEADBUTT
 	learnset 43, TAUNT
 	learnset 45, SWAGGER
@@ -2842,7 +2844,7 @@ endc
 	evo_data EVOLVE_ITEM, ODD_SOUVENIR, MAROWAK, ALOLAN_FORM
 	learnset 1, GROWL
 	learnset 3, TACKLE_SCRATCH ; Tail Whip → new move
-	learnset 7, MUD_SLAP ; Bone Club → TM move
+	learnset 7, MUD_SLAP_TWIN_BEAM ; Bone Club → TM move
 	learnset 11, HEADBUTT
 	learnset 13, LEER
 	learnset 17, FOCUS_ENERGY
@@ -2863,7 +2865,7 @@ endc
 	learnset 1, SWORDS_DANCE ; evolution move
 	learnset 1, GROWL
 	learnset 3, TACKLE_SCRATCH ; Tail Whip → new move
-	learnset 7, MUD_SLAP ; Bone Club → TM move
+	learnset 7, MUD_SLAP_TWIN_BEAM ; Bone Club → TM move
 	learnset 11, HEADBUTT
 	learnset 13, LEER
 	learnset 17, FOCUS_ENERGY
@@ -3038,7 +3040,7 @@ endc
 	evos_attacks Rhyhorn
 	evo_data EVOLVE_LEVEL, 42, RHYDON
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, MUD_SLAP ; Sand-Attack → similar move
+	learnset 1, MUD_SLAP_TWIN_BEAM ; Sand-Attack → similar move
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 3, HEADBUTT
 	learnset 6, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar move
@@ -3064,7 +3066,7 @@ endc
 	evo_data EVOLVE_TRADE, PROTECTOR, RHYPERIOR
 	learnset 1, OUTRAGE ; Hammer Arm → HGSS tutor move ; evolution move
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, MUD_SLAP ; Sand-Attack → similar move
+	learnset 1, MUD_SLAP_TWIN_BEAM ; Sand-Attack → similar move
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 3, HEADBUTT
 	learnset 6, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar move
@@ -3570,7 +3572,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 1, LEER ; Tail Whip → similar move
-	learnset 5, MUD_SLAP ; Sand Attack → similar move
+	learnset 5, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 8, DOUBLE_KICK ; Baby-Doll Eyes → LGPE move
 	learnset 11, BITE
 	learnset 13, QUICK_ATTACK
@@ -3594,7 +3596,7 @@ endc
 	learnset 1, GROWTH_WORK_UP
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
 	learnset 1, CAPTIVATE ; egg move of its line
-	learnset 5, MUD_SLAP ; Sand Attack → similar move
+	learnset 5, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 9, DOUBLE_KICK ; Baby-Doll Eyes → LGPE move
 	learnset 11, BITE
 	learnset 13, QUICK_ATTACK
@@ -3617,7 +3619,7 @@ endc
 	learnset 1, GROWTH_WORK_UP
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
 	learnset 1, CAPTIVATE ; egg move of its line
-	learnset 5, MUD_SLAP ; Sand Attack → similar move
+	learnset 5, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 9, DOUBLE_KICK ; Baby-Doll Eyes → LGPE move
 	learnset 11, BITE
 	learnset 13, QUICK_ATTACK
@@ -3641,7 +3643,7 @@ endc
 	learnset 1, GROWTH_WORK_UP
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
 	learnset 1, CAPTIVATE ; egg move of its line
-	learnset 5, MUD_SLAP ; Sand Attack → similar move
+	learnset 5, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 9, DOUBLE_KICK ; Baby-Doll Eyes → LGPE move
 	learnset 11, BITE
 	learnset 13, QUICK_ATTACK
@@ -3723,7 +3725,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 6, ABSORB
-	learnset 11, MUD_SLAP ; Leer → GSC TM move
+	learnset 11, MUD_SLAP_TWIN_BEAM ; Leer → GSC TM move
 	learnset 16, ROCK_THROW_VINE_WHIP ; Mud Shot → Rock Throw (event move)
 	learnset 21, LEER ; Sand Attack → Leer
 	learnset 26, ENDURE
@@ -3744,7 +3746,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 6, ABSORB
-	learnset 11, MUD_SLAP ; Leer → GSC TM move
+	learnset 11, MUD_SLAP_TWIN_BEAM ; Leer → GSC TM move
 	learnset 16, ROCK_THROW_VINE_WHIP ; Mud Shot → Rock Throw (event move)
 	learnset 21, LEER ; Sand Attack → Leer
 	learnset 26, ENDURE
@@ -4657,7 +4659,7 @@ EvosAttacks2::
 	learnset 1, GROWL
 	learnset 4, THUNDER_WAVE_GLARE
 	learnset 8, THUNDERSHOCK
-	learnset 11, MUD_SLAP ; Cotton Spore → GSC TM move
+	learnset 11, MUD_SLAP_TWIN_BEAM ; Cotton Spore → GSC TM move
 	learnset 15, SPARK ; Charge → new move
 	learnset 18, HEAL_BELL ; Take Down → HGSS tutor move
 	learnset 22, BODY_SLAM ; Electro Ball → Take Down
@@ -4680,7 +4682,7 @@ endc
 	learnset 1, GROWL
 	learnset 4, THUNDER_WAVE_GLARE
 	learnset 8, THUNDERSHOCK
-	learnset 11, MUD_SLAP ; Cotton Spore → GSC TM move
+	learnset 11, MUD_SLAP_TWIN_BEAM ; Cotton Spore → GSC TM move
 	learnset 16, SPARK ; Charge → new move
 	learnset 20, HEAL_BELL ; Take Down → HGSS tutor move
 	learnset 25, BODY_SLAM ; Electro Ball → Take Down
@@ -4701,7 +4703,7 @@ endc
 	learnset 1, GROWL
 	learnset 4, THUNDER_WAVE_GLARE
 	learnset 8, THUNDERSHOCK
-	learnset 11, MUD_SLAP ; Cotton Spore → GSC TM move
+	learnset 11, MUD_SLAP_TWIN_BEAM ; Cotton Spore → GSC TM move
 	learnset 16, SPARK ; Charge → new move
 	learnset 20, HEAL_BELL ; Take Down → HGSS tutor move
 	learnset 25, BODY_SLAM ; Electro Ball → Take Down
@@ -4880,7 +4882,7 @@ endc
 	evo_data EVOLVE_MOVE, DOUBLE_SLAP, AMBIPOM
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER ; Tail Whip → similar move
-	learnset 4, MUD_SLAP ; Sand Attack → similar move
+	learnset 4, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 8, SHADOW_SNEAK_MACH_PUNCH
 	learnset 11, BATON_PASS
 	learnset 15, THIEF ; Tickle → TM move
@@ -4973,7 +4975,7 @@ endc
 	evo_data EVOLVE_LEVEL, 20, QUAGSIRE
 	learnset 1, WATER_GUN
 	learnset 1, LEER ; Tail Whip → similar move
-	learnset 5, MUD_SLAP ; Mud Sport → TM move
+	learnset 5, MUD_SLAP_TWIN_BEAM ; Mud Sport → TM move
 	learnset 9, SCARY_FACE_STRING_SHOT ; Mud Shot → event move
 	learnset 15, HEADBUTT ; Slam → tutor move
 	learnset 19, FRESH_SNACK_RECOVER ; Mud Bomb → egg move
@@ -4987,7 +4989,7 @@ endc
 
 	evos_attacks WooperPaldean
 	evo_data EVOLVE_LEVEL, 20, CLODSIRE
-	learnset 1, MUD_SLAP ; Mud Shot → similar move
+	learnset 1, MUD_SLAP_TWIN_BEAM ; Mud Shot → similar move
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 5, TACKLE_SCRATCH
 	learnset 9, POISON_STING ; Poison Tail → similar move
@@ -5005,7 +5007,7 @@ endc
 	learnset 1, ANCIENTPOWER ; evolution move
 	learnset 1, WATER_GUN
 	learnset 1, LEER ; Tail Whip → similar move
-	learnset 5, MUD_SLAP ; Mud Sport → TM move
+	learnset 5, MUD_SLAP_TWIN_BEAM ; Mud Sport → TM move
 	learnset 9, SCARY_FACE_STRING_SHOT ; Mud Shot → event move
 	learnset 15, HEADBUTT ; Slam → tutor move
 	learnset 19, FRESH_SNACK_RECOVER ; Mud Bomb → egg move
@@ -5025,7 +5027,7 @@ endc
 	learnset 1, GROWTH_WORK_UP
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
 	learnset 1, CAPTIVATE ; egg move of its line
-	learnset 5, MUD_SLAP ; Sand Attack → similar move
+	learnset 5, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 9, DOUBLE_KICK ; Baby-Doll Eyes → LGPE move
 	learnset 11, BITE
 	learnset 13, QUICK_ATTACK
@@ -5051,7 +5053,7 @@ endc
 	learnset 1, TAUNT
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
 	learnset 1, CAPTIVATE ; egg move of its line
-	learnset 5, MUD_SLAP ; Sand Attack → similar move
+	learnset 5, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 9, DOUBLE_KICK ; Baby-Doll Eyes → LGPE move
 	learnset 11, BITE
 	learnset 13, QUICK_ATTACK
@@ -5182,6 +5184,7 @@ endc
 	learnset 19, PSYBEAM
 	learnset 23, AGILITY_ROCK_POLISH
 	learnset 28, DOUBLE_KICK ; Double Hit → egg move
+	learnset 29, MUD_SLAP_TWIN_BEAM ; Twin Beam
 	learnset 30, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 32, ZEN_HEADBUTT
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
@@ -5248,7 +5251,7 @@ endc
 	learnset 6, SHADOW_SNEAK_MACH_PUNCH ; Spite → egg move
 	learnset 8, PURSUIT
 	learnset 11, SCREECH
-	learnset 13, MUD_SLAP
+	learnset 13, MUD_SLAP_TWIN_BEAM
 	learnset 16, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Yawn → event move (Fury Attack)
 	learnset 18, ANCIENTPOWER
 	learnset 21, BODY_SLAM
@@ -5270,7 +5273,7 @@ endc
 	evos_attacks Gligar
 	evo_data EVOLVE_HOLDING, RAZOR_FANG, TR_EVENITE, GLISCOR
 	learnset 1, POISON_STING
-	learnset 4, MUD_SLAP ; Sand Attack → similar move
+	learnset 4, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 7, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 10, QUICK_ATTACK ; Knock Off → Quick Attack
 	learnset 13, WING_ATTACK ; Quick Attack → egg move
@@ -5292,7 +5295,7 @@ endc
 	learnset 1, FIRE_PUNCH_FIRE_FANG ; Fire Fang equivalent
 	learnset 1, ICE_PUNCH_ICE_FANG ; Ice Fang equivalent
 	learnset 1, THUNDERPUNCH_THUNDER_FANG ; Thunder Fang equivalent
-	learnset 4, MUD_SLAP ; Sand Attack → similar move
+	learnset 4, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 7, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 10, QUICK_ATTACK ; Knock Off → Quick Attack
 	learnset 13, WING_ATTACK ; Quick Attack → egg move
@@ -5457,7 +5460,7 @@ endc
 	learnset 65, NIGHT_SLASH
 
 	evos_attacks Shuckle
-	learnset 1, MUD_SLAP ; Constrict → GSC TM move
+	learnset 1, MUD_SLAP_TWIN_BEAM ; Constrict → GSC TM move
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN ; Withdraw → similar move
 	learnset 1, ROLLOUT
 	learnset 5, ENCORE
@@ -5592,7 +5595,7 @@ endc
 
 	evos_attacks Slugma
 	evo_data EVOLVE_LEVEL, 38, MAGCARGO
-	learnset 1, MUD_SLAP ; Smog → TM move
+	learnset 1, MUD_SLAP_TWIN_BEAM ; Smog → TM move
 	learnset 6, EMBER
 	learnset 8, ROCK_THROW_VINE_WHIP
 	learnset 13, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
@@ -5612,7 +5615,7 @@ endc
 
 	evos_attacks Magcargo
 	learnset 1, SHELL_SMASH ; evolution move
-	learnset 1, MUD_SLAP ; Smog → TM move
+	learnset 1, MUD_SLAP_TWIN_BEAM ; Smog → TM move
 	learnset 6, EMBER
 	learnset 8, ROCK_THROW_VINE_WHIP
 	learnset 13, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
@@ -5636,7 +5639,7 @@ endc
 	learnset 1, FORESIGHT ; Odor Sleuth → similar move
 	learnset 5, BITE ; Mud Sport → egg move
 	learnset 8, ICE_SHARD_BULLET_PUNCH ; Powder Snow → Ice Shard
-	learnset 11, MUD_SLAP
+	learnset 11, MUD_SLAP_TWIN_BEAM
 	learnset 14, ENDURE
 	learnset 18, MAGNITUDE ; Mud Bomb → new move
 	learnset 21, ICY_WIND
@@ -5658,7 +5661,7 @@ endc
 	learnset 1, ICE_PUNCH_ICE_FANG ; Ice Fang; evolution move
 	learnset 5, BITE ; Mud Sport → egg move
 	learnset 8, ICE_SHARD_BULLET_PUNCH ; Powder Snow → Ice Shard
-	learnset 11, MUD_SLAP
+	learnset 11, MUD_SLAP_TWIN_BEAM
 	learnset 14, ENDURE
 	learnset 18, MAGNITUDE ; Mud Bomb → new move
 	learnset 21, ICY_WIND
@@ -5803,7 +5806,7 @@ endc
 	evos_attacks Skarmory
 	learnset 1, LEER
 	learnset 1, PECK
-	learnset 6, MUD_SLAP ; Sand Attack → similar move
+	learnset 6, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 9, BITE ; Metal Claw → new move
 	learnset 12, METAL_CLAW ; Air Cutter → Metal Claw
 	learnset 17, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar move
@@ -5952,7 +5955,7 @@ endc
 	learnset 7, SHADOW_SNEAK_MACH_PUNCH
 	learnset 10, SING_HYPNOSIS_SPORE
 	learnset 13, STOMP
-	learnset 16, MUD_SLAP ; Sand-Attack → similar move
+	learnset 16, MUD_SLAP_TWIN_BEAM ; Sand-Attack → similar move
 	learnset 21, HEADBUTT ; Take Down → tutor move
 	learnset 23, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 27, CALM_MIND
@@ -6343,7 +6346,7 @@ evos_attacks Smeargle
 	learnset 1, HEADBUTT ; Dual Chop → tutor move
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER ; Tail Whip → similar move
-	learnset 4, MUD_SLAP ; Sand Attack → similar move
+	learnset 4, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 8, SHADOW_SNEAK_MACH_PUNCH
 	learnset 11, BATON_PASS
 	learnset 15, THIEF ; Tickle → TM move
@@ -6567,7 +6570,7 @@ evos_attacks Smeargle
 	learnset 1, OUTRAGE ; Hammer Arm → HGSS tutor move ; evolution move
 	learnset 1, POISON_JAB
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, MUD_SLAP ; Sand-Attack → similar move
+	learnset 1, MUD_SLAP_TWIN_BEAM ; Sand-Attack → similar move
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 3, HEADBUTT
 	learnset 6, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar move
@@ -6701,7 +6704,7 @@ endc
 	learnset 1, RAZOR_LEAF ; evolution move
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
 	learnset 1, CAPTIVATE ; egg move of its line
-	learnset 5, MUD_SLAP ; Sand Attack → similar move
+	learnset 5, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 9, DOUBLE_KICK ; Baby-Doll Eyes → LGPE move
 	learnset 11, BITE
 	learnset 13, QUICK_ATTACK
@@ -6726,7 +6729,7 @@ endc
 	learnset 1, GROWTH_WORK_UP
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
 	learnset 1, CAPTIVATE ; egg move of its line
-	learnset 5, MUD_SLAP ; Sand Attack → similar move
+	learnset 5, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 9, DOUBLE_KICK ; Baby-Doll Eyes → LGPE move
 	learnset 13, BITE
 	learnset 13, QUICK_ATTACK
@@ -6749,7 +6752,7 @@ endc
 	learnset 1, ICE_PUNCH_ICE_FANG ; Ice Fang
 	learnset 5, BITE ; Mud Sport → egg move
 	learnset 8, ICE_SHARD_BULLET_PUNCH ; Powder Snow → Ice Shard
-	learnset 11, MUD_SLAP
+	learnset 11, MUD_SLAP_TWIN_BEAM
 	learnset 14, ENDURE
 	learnset 18, MAGNITUDE ; Mud Bomb → new move
 	learnset 21, HAIL
@@ -6790,7 +6793,7 @@ endc
 	learnset 1, DISARM_VOICE ; evolution move
 	learnset 1, GROWTH_WORK_UP
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
-	learnset 5, MUD_SLAP ; Sand Attack → similar move
+	learnset 5, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 9, DOUBLE_KICK ; Baby-Doll Eyes → LGPE move
 	learnset 11, BITE
 	learnset 13, QUICK_ATTACK
@@ -6854,7 +6857,7 @@ endc
 	learnset 1, COUNTER ; Iron Defense → egg move ; evolution move
 	learnset 1, QUICK_ATTACK ; First Impression → egg move
 	learnset 1, PECK
-	learnset 1, MUD_SLAP ; Sand Attack → similar move
+	learnset 1, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 1, LEER
 if DEF(FAITHFUL)
 	learnset 15, ROCK_SMASH
@@ -6917,7 +6920,7 @@ endc
 	learnset 7, SHADOW_SNEAK_MACH_PUNCH
 	learnset 10, SING_HYPNOSIS_SPORE
 	learnset 13, STOMP
-	learnset 16, MUD_SLAP ; Sand-Attack → similar move
+	learnset 16, MUD_SLAP_TWIN_BEAM ; Sand-Attack → similar move
 	learnset 21, HEADBUTT ; Take Down → tutor move
 	learnset 23, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 27, CALM_MIND
@@ -7056,7 +7059,7 @@ endc
 	learnset 6, SHADOW_SNEAK_MACH_PUNCH ; Spite → egg move
 	learnset 8, PURSUIT
 	learnset 11, SCREECH
-	learnset 13, MUD_SLAP
+	learnset 13, MUD_SLAP_TWIN_BEAM
 	learnset 16, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Yawn → event move (Fury Attack)
 	learnset 18, ANCIENTPOWER
 	learnset 21, BODY_SLAM
@@ -7079,7 +7082,7 @@ endc
 
 	evos_attacks Clodsire
 	learnset 1, POWER_WHIP_WOOD_HAMMER ; evolution move
-	learnset 1, MUD_SLAP ; Mud Shot → similar move
+	learnset 1, MUD_SLAP_TWIN_BEAM ; Mud Shot → similar move
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 5, TACKLE_SCRATCH
 	learnset 9, POISON_STING ; Poison Tail → similar move
@@ -7123,7 +7126,7 @@ endc
 
 	evos_attacks Torkoal
 	learnset 1, EMBER
-	learnset 1, MUD_SLAP ; Smog → HGSS tutor move
+	learnset 1, MUD_SLAP_TWIN_BEAM ; Smog → HGSS tutor move
 	learnset 4, DEFENSE_CURL_WITHDRAW_HARDEN
 	learnset 8, RAPID_SPIN
 	learnset 12, SMOKESCREEN_FLASH
@@ -7237,7 +7240,7 @@ endc
 	evos_attacks Gible
 	evo_data EVOLVE_LEVEL, 24, GABITE
 	learnset 1, TACKLE_SCRATCH
-	learnset 3, MUD_SLAP ; Sand Attack → similar move
+	learnset 3, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 7, DRAGONBREATH
 	learnset 13, SANDSTORM
 	learnset 15, BODY_SLAM
@@ -7253,7 +7256,7 @@ endc
 	evos_attacks Gabite
 	evo_data EVOLVE_LEVEL, 48, GARCHOMP
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, MUD_SLAP ; Sand Attack → similar move
+	learnset 1, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 1, DOUBLE_KICK ; Dual Chop → similar move ; evolution move
 	learnset 7, DRAGONBREATH
 	learnset 13, SANDSTORM
@@ -7270,7 +7273,7 @@ endc
 	evos_attacks Garchomp
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, CRUNCH ; evolution move
-	learnset 1, MUD_SLAP ; Sand Attack → similar move
+	learnset 1, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 1, DOUBLE_KICK ; Dual Chop → similar move
 	learnset 1, DRAGON_RAGE
 	learnset 12, DRAGONBREATH
@@ -7434,13 +7437,13 @@ endc
 	evos_attacks Wimpod
 	evo_data EVOLVE_LEVEL, 30, GOLISOPOD
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
-	learnset 1, MUD_SLAP
+	learnset 1, MUD_SLAP_TWIN_BEAM
 	learnset 1, BUG_BITE
 	learnset 24, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 
 	evos_attacks Golisopod
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
-	learnset 1, MUD_SLAP
+	learnset 1, MUD_SLAP_TWIN_BEAM
 	learnset 1, BUG_BITE
 	learnset 4, ROCK_SMASH
 	learnset 8, CUT
@@ -7514,7 +7517,7 @@ endc
 
 	evos_attacks Grubbin
 	evo_data EVOLVE_LEVEL, 40, CHARJABUG
-	learnset 1, MUD_SLAP
+	learnset 1, MUD_SLAP_TWIN_BEAM
 	learnset 1, WRAP
 	learnset 5, SCARY_FACE_STRING_SHOT
 	learnset 8, BITE
@@ -7530,7 +7533,7 @@ endc
 
 	evos_attacks Charjabug
 	evo_data EVOLVE_ITEM, THUNDERSTONE, VIKAVOLT
-	learnset 1, MUD_SLAP
+	learnset 1, MUD_SLAP_TWIN_BEAM
 	learnset 1, WRAP
 	learnset 5, SCARY_FACE_STRING_SHOT
 	learnset 8, BITE
@@ -7551,7 +7554,7 @@ endc
 	learnset 1, BUG_BITE
 	learnset 1, CRUNCH
 	learnset 1, DIG_PHANTOM_FORCE_DIVE
-	learnset 1, MUD_SLAP
+	learnset 1, MUD_SLAP_TWIN_BEAM
 	learnset 1, SCARY_FACE_STRING_SHOT
 	learnset 1, THUNDER
 	learnset 1, THUNDERBOLT
@@ -7944,7 +7947,7 @@ endc
 	learnset 16, ACID
 	learnset 19, REVERSAL
 	learnset 20, FIRE_SPIN_INFESTATION ; new move
-	learnset 22, MUD_SLAP
+	learnset 22, MUD_SLAP_TWIN_BEAM
 	learnset 25, WATER_PULSE
 	learnset 30, RAIN_DANCE
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF
@@ -7962,7 +7965,7 @@ endc
 	learnset 16, ACID
 	learnset 19, REVERSAL
 	learnset 20, FIRE_SPIN_INFESTATION ; new move
-	learnset 22, MUD_SLAP
+	learnset 22, MUD_SLAP_TWIN_BEAM
 	learnset 25, WATER_PULSE
 	learnset 28, POISON_JAB
 	learnset 30, RAIN_DANCE
@@ -7984,7 +7987,7 @@ endc
 	learnset 16, ACID
 	learnset 19, REVERSAL
 	learnset 20, FIRE_SPIN_INFESTATION ; new move
-	learnset 22, MUD_SLAP
+	learnset 22, MUD_SLAP_TWIN_BEAM
 	learnset 25, WATER_PULSE
 	learnset 28, POISON_JAB
 	learnset 30, RAIN_DANCE
@@ -8010,7 +8013,7 @@ endc
 	learnset 16, METAL_CLAW
 	learnset 19, REVERSAL
 	learnset 20, FIRE_SPIN_INFESTATION ; new move
-	learnset 22, MUD_SLAP
+	learnset 22, MUD_SLAP_TWIN_BEAM
 	learnset 25, WATER_PULSE
 	learnset 28, IRON_HEAD_HYPER_FANG
 	learnset 30, RAIN_DANCE
@@ -8033,7 +8036,7 @@ endc
 	learnset 16, METAL_CLAW
 	learnset 19, REVERSAL
 	learnset 20, FIRE_SPIN_INFESTATION ; new move
-	learnset 22, MUD_SLAP
+	learnset 22, MUD_SLAP_TWIN_BEAM
 	learnset 25, WATER_PULSE
 	learnset 28, IRON_HEAD_HYPER_FANG
 	learnset 30, RAIN_DANCE
@@ -8180,7 +8183,7 @@ endc
 
 	evos_attacks Croagunk
 	evo_data EVOLVE_LEVEL, 27, TOXICROAK
-	learnset 1, MUD_SLAP
+	learnset 1, MUD_SLAP_TWIN_BEAM
 	learnset 1, POISON_STING
 	learnset 6, SHADOW_SNEAK_MACH_PUNCH
 	learnset 8, TAUNT
@@ -8197,7 +8200,7 @@ endc
 
 	evos_attacks Toxicroak
 	learnset 1, SWORDS_DANCE
-	learnset 1, MUD_SLAP
+	learnset 1, MUD_SLAP_TWIN_BEAM
 	learnset 1, POISON_STING
 	learnset 6, SHADOW_SNEAK_MACH_PUNCH
 	learnset 8, TAUNT
@@ -9050,6 +9053,7 @@ endc
 	learnset 32, DRAGON_PULSE_POLLEN_PUFF
 	learnset 36, HONE_CLAWS
 	learnset 42, DRAGON_CLAW
+	learnset 44, MUD_SLAP_TWIN_BEAM ; Twin Beam
 	learnset 48, DARK_PULSE
 	learnset 52, SCARY_FACE_STRING_SHOT
 	learnset 58, HYPER_VOICE
@@ -9069,6 +9073,7 @@ endc
 	learnset 32, DRAGON_PULSE_POLLEN_PUFF
 	learnset 36, HONE_CLAWS
 	learnset 42, DRAGON_CLAW
+	learnset 44, MUD_SLAP_TWIN_BEAM ; Twin Beam
 	learnset 48, DARK_PULSE
 	learnset 52, SCARY_FACE_STRING_SHOT
 	learnset 58, NASTY_PLOT
@@ -9259,7 +9264,7 @@ endc
 	evos_attacks Trapinch
 	evo_data EVOLVE_LEVEL, 35, VIBRAVA
 	learnset 1, BITE
-	learnset 1, MUD_SLAP
+	learnset 1, MUD_SLAP_TWIN_BEAM
 	learnset 1, FEINT_ATTACK
 	learnset 8, BULLDOZE
 	learnset 12, MAGNITUDE
@@ -9276,7 +9281,7 @@ endc
 	evos_attacks Vibrava
 	evo_data EVOLVE_LEVEL, 45, FLYGON
 	learnset 1, BITE
-	learnset 1, MUD_SLAP
+	learnset 1, MUD_SLAP_TWIN_BEAM
 	learnset 1, FEINT_ATTACK
 	learnset 8, BULLDOZE
 	learnset 12, MAGNITUDE
@@ -9295,7 +9300,7 @@ endc
 	learnset 1, DRAGON_CLAW
 	learnset 1, DRAGON_DANCE
 	learnset 1, BITE
-	learnset 1, MUD_SLAP
+	learnset 1, MUD_SLAP_TWIN_BEAM
 	learnset 1, FEINT_ATTACK
 	learnset 8, BULLDOZE
 	learnset 12, MAGNITUDE
@@ -9423,7 +9428,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 5, EMBER
-	learnset 10, MUD_SLAP
+	learnset 10, MUD_SLAP_TWIN_BEAM
 	learnset 14, PECK
 	learnset 19, FIRE_SPIN_INFESTATION
 	learnset 23, QUICK_ATTACK
@@ -9437,7 +9442,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 5, EMBER
-	learnset 10, MUD_SLAP
+	learnset 10, MUD_SLAP_TWIN_BEAM
 	learnset 14, PECK
 	learnset 20, FIRE_SPIN_INFESTATION
 	learnset 25, QUICK_ATTACK
@@ -9452,7 +9457,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 5, EMBER
-	learnset 10, MUD_SLAP
+	learnset 10, MUD_SLAP_TWIN_BEAM
 	learnset 14, PECK
 	learnset 20, FIRE_SPIN_INFESTATION
 	learnset 25, QUICK_ATTACK
@@ -9464,7 +9469,7 @@ endc
 
 	evos_attacks Mudbray
 	evo_data EVOLVE_LEVEL, 30, MUDSDALE
-	learnset 1, MUD_SLAP
+	learnset 1, MUD_SLAP_TWIN_BEAM
 	learnset 1, ROCK_SMASH
 	learnset 4, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 8, DOUBLE_KICK
@@ -9480,7 +9485,7 @@ endc
 	learnset 44, CLOSE_COMBAT
 
 	evos_attacks Mudsdale
-	learnset 1, MUD_SLAP
+	learnset 1, MUD_SLAP_TWIN_BEAM
 	learnset 1, ROCK_SMASH
 	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 1, DOUBLE_KICK
@@ -9499,7 +9504,7 @@ endc
 	evo_data EVOLVE_LEVEL, 32, LAIRON
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
-	learnset 4, MUD_SLAP
+	learnset 4, MUD_SLAP_TWIN_BEAM
 	learnset 7, HEADBUTT
 	learnset 10, METAL_CLAW
 	learnset 13, ROCK_THROW_VINE_WHIP
@@ -9521,7 +9526,7 @@ endc
 	evo_data EVOLVE_LEVEL, 42, AGGRON
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
-	learnset 4, MUD_SLAP
+	learnset 4, MUD_SLAP_TWIN_BEAM
 	learnset 7, HEADBUTT
 	learnset 10, METAL_CLAW
 	learnset 13, ROCK_THROW_VINE_WHIP
@@ -9542,7 +9547,7 @@ endc
 	evos_attacks Aggron
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
-	learnset 4, MUD_SLAP
+	learnset 4, MUD_SLAP_TWIN_BEAM
 	learnset 7, HEADBUTT
 	learnset 10, METAL_CLAW
 	learnset 13, ROCK_THROW_VINE_WHIP

@@ -613,6 +613,17 @@ GetMoveDesc:
 	ret
 
 .not_fiery_dance
+	cp MUD_SLAP_TWIN_BEAM
+	jr nz, .not_mud_slap
+	; Mud-Slap's slot doubles as Twin Beam
+	farcall GetMudSlapFormIndex
+	and a
+	ld hl, MudSlapDescription
+	ret z
+	ld hl, TwinBeamDescription
+	ret
+
+.not_mud_slap
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

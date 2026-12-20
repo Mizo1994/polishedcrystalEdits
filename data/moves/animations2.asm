@@ -170,6 +170,42 @@ BattleAnim2_MeteorAssault:
 	anim_wait 1
 	anim_ret
 
+BattleAnim2_TwinBeam:
+	; ported from Pokemon Coral: a psychic beam streaks from the user to the
+	; target and shakes the screen. Coral fires both beams in one animation;
+	; here each hit fires one, the second from a slightly lower angle.
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_PSYCHO_BOOST_2
+	anim_1gfx ANIM_GFX_BEAM
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW_FULL_SHIFT, $0, $2, $0
+	anim_sound 6, 2, SFX_LEER
+	anim_jumpif $1, .second_beam
+	anim_obj ANIM_OBJ_LEER, 72, 84, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_LEER, 88, 76, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_LEER, 104, 68, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_LEER, 120, 60, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_LEER_TIP, 130, 54, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $2, $0
+	anim_wait 24
+	anim_ret
+
+.second_beam
+	anim_obj ANIM_OBJ_LEER, 64, 80, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_LEER, 80, 72, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_LEER, 96, 64, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_LEER, 112, 56, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_LEER_TIP, 122, 50, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $2, $0
+	anim_wait 24
+	anim_ret
+
 BattleAnim2_RockWrecker:
 	; Ported from Polished Coral: rocks circle in as the user gathers a rock
 	; that grows into a huge boulder, which rises, hovers and is launched at

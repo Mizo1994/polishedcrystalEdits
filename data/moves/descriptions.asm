@@ -511,6 +511,11 @@ MudSlapDescription:
 	next "lowers accuracy."
 	done
 
+TwinBeamDescription:
+	text "Fires mystical"
+	next "beams. Hits twice."
+	done
+
 OctazookaDescription:
 	text "A blinding attack."
 	next "Lowers accuracy."

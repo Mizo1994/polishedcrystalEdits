@@ -875,7 +875,7 @@ MareepEggSpeciesMoves:
 	dp MAREEP, PLAIN_FORM
 	db AGILITY_ROCK_POLISH
 	db REFLECT
-	db MUD_SLAP
+	db MUD_SLAP_TWIN_BEAM
 	db SCREECH
 	db THUNDERBOLT
 	db BODY_SLAM
@@ -1030,7 +1030,7 @@ ShuckleEggSpeciesMoves:
 	db ROLLOUT
 	db ACID
 	db KNOCK_OFF
-	db MUD_SLAP
+	db MUD_SLAP_TWIN_BEAM
 	db ROCK_BLAST
 	db $ff
 
@@ -1459,7 +1459,7 @@ SalanditEggSpeciesMoves:
 	db FIRE_PUNCH_FIRE_FANG
 	db QUICK_ATTACK
 	db KNOCK_OFF
-	db MUD_SLAP
+	db MUD_SLAP_TWIN_BEAM
 	db CAPTIVATE
 	db FAKE_OUT
 	db $ff

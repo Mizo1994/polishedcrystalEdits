@@ -58,6 +58,7 @@ INCLUDE "data/pokemon/no_retreat_users.asm"
 INCLUDE "data/pokemon/wyvern_cry_users.asm"
 INCLUDE "data/pokemon/meteor_mash_users.asm"
 INCLUDE "data/pokemon/lumina_crash_users.asm"
+INCLUDE "data/pokemon/twin_beam_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -375,6 +376,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
+	ld a, [wNamedObjectIndex]
+	cp MUD_SLAP_TWIN_BEAM
+	call z, .TwinBeam
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVarAddr
@@ -411,6 +415,23 @@ AdjustBattleMoveType:
 .got_lumina_chance
 	ld [hl], 30
 	pop bc
+	ret
+
+.TwinBeam:
+; Mud-Slap's slot used as Twin Beam: a special move that hits twice, with no
+; accuracy drop. Preserves de.
+	push de
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld [hl], EFFECT_DOUBLE_HIT
+	; no added effect (Mud-Slap's is a 100% accuracy drop)
+	ld de, MOVE_CHANCE - MOVE_EFFECT
+	add hl, de
+	ld [hl], 0
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVarAddr
+	ld [hl], SPECIAL
+	pop de
 	ret
 
 MoveStatVariants:
@@ -556,6 +577,9 @@ MoveStatVariants:
 	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
 	dw WyvernCryUsers
 	db DRAGON, 0
+	db MUD_SLAP_TWIN_BEAM
+	dw TwinBeamUsers
+	db PSYCHIC, 0
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
@@ -1324,6 +1348,8 @@ MoveNameVariants:
 	dw NoRetreatUsers, .NoRetreat
 	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
 	dw WyvernCryUsers, .WyvernCry
+	db MUD_SLAP_TWIN_BEAM
+	dw TwinBeamUsers, .TwinBeam
 	db 0
 
 .Transform:   db "Transform@"
@@ -1390,6 +1416,7 @@ MoveNameVariants:
 .VictoryDance: db "VictoryDance@"
 .NoRetreat:   db "No Retreat@"
 .WyvernCry:   db "Wyvern Cry@"
+.TwinBeam:    db "Twin Beam@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1592,9 +1619,15 @@ GetRockThrowFormIndex::
 GetElemFangFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 elemental Punch, 1 elemental Fang.
 	ld hl, ElemFangUsers
+	jr GetListMovesFormIndex
+
 GetFieryDanceFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fiery Dance, 1 Lumina Crash.
 	ld hl, LuminaCrashUsers
+	jr GetListMovesFormIndex
+GetMudSlapFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Mud-Slap, 1 Twin Beam.
+	ld hl, TwinBeamUsers
 	jr GetListMovesFormIndex
 
 GetFireSpinFormIndex::
@@ -1820,6 +1853,10 @@ CheckBattleAnimSubstitution::
 	cp FIERY_DANCE_LUMINA_CRASH
 	ld de, ANIM_LUMINA_CRASH
 	ld hl, LuminaCrashUsers
+	jp z, .check_species_list
+	cp MUD_SLAP_TWIN_BEAM
+	ld de, ANIM_TWIN_BEAM
+	ld hl, TwinBeamUsers
 	jp z, .check_species_list
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer
