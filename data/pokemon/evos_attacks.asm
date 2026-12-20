@@ -10184,6 +10184,7 @@ endc
 	learnset 24, WATER_PULSE ; Aqua Ring
 	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Leech Life
 	learnset 32, CRUNCH
+	learnset 34, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 37, X_SCISSOR ; Lunge
 	learnset 40, MIRROR_COAT
 	learnset 45, AQUA_TAIL ; Liquidation
@@ -10201,6 +10202,7 @@ endc
 	learnset 26, WATER_PULSE ; Aqua Ring
 	learnset 33, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Leech Life
 	learnset 38, CRUNCH
+	learnset 41, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 45, X_SCISSOR ; Lunge
 	learnset 50, MIRROR_COAT
 	learnset 57, AQUA_TAIL ; Liquidation
