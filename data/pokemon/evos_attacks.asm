@@ -10190,6 +10190,7 @@ endc
 	learnset 48, STICKY_WEB ; Entrainment
 
 	evos_attacks Araquanid
+	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense (TR46)
 	learnset 1, PROTECT ; Wide Guard
 	learnset 1, WATER_GUN ; Bubble
 	learnset 5, FIRE_SPIN_INFESTATION ; Infestation

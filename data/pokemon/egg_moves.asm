@@ -1779,6 +1779,7 @@ RockruffEggSpeciesMoves:
 
 DewpiderEggSpeciesMoves:
 	dp DEWPIDER, PLAIN_FORM
+	db BARRIER_IRON_DEFENSE_ACID_ARMOR
 	db AURORA_BEAM
 	db STICKY_WEB
 	db HAZE

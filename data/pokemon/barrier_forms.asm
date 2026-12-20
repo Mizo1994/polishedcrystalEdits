@@ -76,6 +76,8 @@ IronDefenseUsers:
 	dp ARON
 	dp LAIRON
 	dp AGGRON
+	dp DEWPIDER
+	dp ARAQUANID
 	dw 0
 
 AcidArmorUsers:
