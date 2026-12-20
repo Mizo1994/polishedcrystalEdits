@@ -6,7 +6,7 @@ MovePriorities:
 	db EXTREMESPEED,  2
 	db SHADOW_SNEAK,      1
 	db AQUA_JET,      1
-	db BULLET_PUNCH,  1
+	db BULLET_PUNCH_ACCELEROCK,  1
 	db ICE_SHARD,     1
 	db MACH_PUNCH,    1
 	db QUICK_ATTACK,  1

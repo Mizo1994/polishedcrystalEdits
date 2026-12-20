@@ -463,6 +463,8 @@ EvosAttacksPointers::
 	evos_attacks_ptr TinkatinkEvosAttacks
 	evos_attacks_ptr TinkatuffEvosAttacks
 	evos_attacks_ptr TinkatonEvosAttacks
+	evos_attacks_ptr RockruffEvosAttacks
+	evos_attacks_ptr LycanrocEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks
@@ -525,5 +527,7 @@ EvosAttacksPointers::
 
 	evos_attacks_ptr UrsalunaBloodmoonEvosAttacks
 	evos_attacks_ptr MeowsticFemaleEvosAttacks
+	evos_attacks_ptr LycanrocMidnightEvosAttacks
+	evos_attacks_ptr LycanrocDuskEvosAttacks
 
 	assert_table_length NUM_EXT_POKEMON

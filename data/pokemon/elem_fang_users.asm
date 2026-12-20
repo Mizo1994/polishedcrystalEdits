@@ -64,4 +64,6 @@ ElemFangUsers:
 	dp SALAZZLE
 	dp TYRUNT
 	dp TYRANTRUM
+	dp ROCKRUFF
+	dp LYCANROC
 	dw 0

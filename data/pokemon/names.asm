@@ -453,4 +453,6 @@ PokemonNames::
 	rawchar "Tinkatink@"
 	rawchar "Tinkatuff@"
 	rawchar "Tinkaton@@"
+	rawchar "Rockruff@@"
+	rawchar "Lycanroc@@"
 	assert_table_length NUM_SPECIES + 1

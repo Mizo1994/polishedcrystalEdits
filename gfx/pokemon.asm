@@ -2657,6 +2657,26 @@ TinkatonFrontpic: INCBIN "gfx/pokemon/tinkaton/front.animated.2bpp.lzp"
 TinkatonBackpic:  INCBIN "gfx/pokemon/tinkaton/back.2bpp.lzp"
 TinkatonFrames:   INCLUDE "gfx/pokemon/tinkaton/frames.asm"
 
+SECTION "Rockruff Pics", ROMX
+RockruffFrontpic: INCBIN "gfx/pokemon/rockruff/front.animated.2bpp.lzp"
+RockruffBackpic:  INCBIN "gfx/pokemon/rockruff/back.2bpp.lzp"
+RockruffFrames:   INCLUDE "gfx/pokemon/rockruff/frames.asm"
+
+SECTION "Lycanroc Pics", ROMX
+LycanrocFrontpic: INCBIN "gfx/pokemon/lycanroc/front.animated.2bpp.lzp"
+LycanrocBackpic:  INCBIN "gfx/pokemon/lycanroc/back.2bpp.lzp"
+LycanrocFrames:   INCLUDE "gfx/pokemon/lycanroc/frames.asm"
+
+SECTION "LycanrocMidnight Pics", ROMX
+LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
+LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"
+LycanrocMidnightFrames:   INCLUDE "gfx/pokemon/lycanroc_midnight/frames.asm"
+
+SECTION "LycanrocDusk Pics", ROMX
+LycanrocDuskFrontpic: INCBIN "gfx/pokemon/lycanroc_dusk/front.animated.2bpp.lzp"
+LycanrocDuskBackpic:  INCBIN "gfx/pokemon/lycanroc_dusk/back.2bpp.lzp"
+LycanrocDuskFrames:   INCLUDE "gfx/pokemon/lycanroc_dusk/frames.asm"
+
 SECTION "Goomy Pics", ROMX
 GoomyFrontpic: INCBIN "gfx/pokemon/goomy/front.animated.2bpp.lzp"
 GoomyBackpic:  INCBIN "gfx/pokemon/goomy/back.2bpp.lzp"

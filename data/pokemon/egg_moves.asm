@@ -329,7 +329,7 @@ AbraEggSpeciesMoves:
 
 MachopEggSpeciesMoves:
 	dp MACHOP, PLAIN_FORM
-	db BULLET_PUNCH
+	db BULLET_PUNCH_ACCELEROCK
 	db ENCORE
 	db BULK_UP
 	db LIGHT_SCREEN
@@ -1178,7 +1178,7 @@ StantlerEggSpeciesMoves:
 
 TyrogueEggSpeciesMoves:
 	dp TYROGUE, PLAIN_FORM
-	db BULLET_PUNCH
+	db BULLET_PUNCH_ACCELEROCK
 	db HI_JUMP_KICK
 	db MACH_PUNCH
 	db PURSUIT
@@ -1460,7 +1460,7 @@ ShinxEggSpeciesMoves:
 
 CroagunkEggSpeciesMoves:
 	dp CROAGUNK, PLAIN_FORM
-	db BULLET_PUNCH
+	db BULLET_PUNCH_ACCELEROCK
 	db COUNTER
 	db CROSS_CHOP
 	db HEADBUTT
@@ -1691,7 +1691,7 @@ SkiddoEggSpeciesMoves:
 
 PanchamEggSpeciesMoves:
 	dp PANCHAM, PLAIN_FORM
-	db BULLET_PUNCH
+	db BULLET_PUNCH_ACCELEROCK
 	db MACH_PUNCH
 	db PURSUIT
 	db $ff
@@ -1726,6 +1726,16 @@ AmauraEggSpeciesMoves:
 	db HAZE
 	db MIRROR_COAT
 	db MAGNITUDE
+	db $ff
+
+RockruffEggSpeciesMoves:
+	dp ROCKRUFF, PLAIN_FORM
+	db FIRE_PUNCH_FIRE_FANG
+	db THUNDERPUNCH_THUNDER_FANG
+	db SUCKER_PUNCH
+	db SNARL
+	db THRASH
+	db ENDURE
 	db $ff
 
 TinkatinkEggSpeciesMoves:

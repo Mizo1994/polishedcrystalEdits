@@ -459,6 +459,8 @@ PokemonBodyData:
 	body_data   4,   89, BIPEDAL,      PINK   ; TINKATINK
 	body_data   7,  591, BIPEDAL,      PINK   ; TINKATUFF
 	body_data   7, 1128, BIPEDAL,      PINK   ; TINKATON
+	body_data   5,   92, QUADRUPED,    BROWN  ; ROCKRUFF
+	body_data   8,  250, QUADRUPED,    BROWN  ; LYCANROC
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)
@@ -521,5 +523,7 @@ PokemonBodyData:
 
 	body_data  27, 3330, BIPEDAL_TAIL, BROWN  ; URSALUNA (URSALUNA_BLOODMOON_FORM)
 	body_data   6,  85, BIPEDAL_TAIL, WHITE  ; MEOWSTIC (MEOWSTIC_FEMALE_FORM)
+	body_data  11,  250, BIPEDAL_TAIL, RED    ; LYCANROC (LYCANROC_MIDNIGHT_FORM)
+	body_data   8,  250, QUADRUPED,    BROWN  ; LYCANROC (LYCANROC_DUSK_FORM)
 
 	assert_table_length NUM_EXT_POKEMON

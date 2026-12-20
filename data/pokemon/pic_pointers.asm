@@ -456,6 +456,8 @@ PokemonPicPointers::
 	pics Tinkatink
 	pics Tinkatuff
 	pics Tinkaton
+	pics Rockruff
+	pics Lycanroc
 	assert_table_length NUM_SPECIES
 
 	pics UnownB
@@ -584,5 +586,7 @@ PokemonPicPointers::
 
 	pics UrsalunaBloodmoon
 	pics MeowsticFemale
+	pics LycanrocMidnight
+	pics LycanrocDusk
 
 	assert_table_length NUM_UNIQUE_POKEMON

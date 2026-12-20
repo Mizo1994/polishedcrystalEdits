@@ -964,6 +964,11 @@ MeteorAssaultDescription:
 	next "charge. No repeats."
 	done
 
+AccelerockDescription:
+	text "A fast rock rush"
+	next "that goes first."
+	done
+
 RockWreckerDescription:
 	text "Hurls a huge rock."
 	next "No repeats."

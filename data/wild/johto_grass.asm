@@ -1769,7 +1769,7 @@
 	; morn
 	wildmon 2, GEODUDE
 	wildmon 2, SPEAROW
-	wildmon 3, GEODUDE
+	wildmon 3, ROCKRUFF
 	wildmon 2, JIGGLYPUFF
 	wildmon 2, RATTATA
 	wildmon 3, PHANPY
@@ -1777,7 +1777,7 @@
 	; day
 	wildmon 2, GEODUDE
 	wildmon 2, SPEAROW
-	wildmon 3, GEODUDE
+	wildmon 3, ROCKRUFF
 	wildmon 2, JIGGLYPUFF
 	wildmon 3, RATTATA
 	wildmon 3, TRAPINCH
@@ -1788,7 +1788,7 @@
 	wildmon 2, CLEFAIRY
 	wildmon 2, RATTATA, ALOLAN_FORM
 	wildmon 3, GLIGAR
-	wildmon 3, RATTATA
+	wildmon 3, ROCKRUFF
 	wildmon 5, RUFFLET
 	end_grass_wildmons
 
