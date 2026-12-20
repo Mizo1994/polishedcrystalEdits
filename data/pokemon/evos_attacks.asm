@@ -8839,6 +8839,7 @@ endc
 	learnset 32, DRAGON_PULSE_POLLEN_PUFF
 	learnset 36, HONE_CLAWS
 	learnset 42, DRAGON_CLAW
+	learnset 44, MUD_SLAP_TWIN_BEAM ; Twin Beam
 	learnset 48, DARK_PULSE
 	learnset 52, SCARY_FACE_STRING_SHOT
 	learnset 58, HYPER_VOICE
@@ -8858,6 +8859,7 @@ endc
 	learnset 32, DRAGON_PULSE_POLLEN_PUFF
 	learnset 36, HONE_CLAWS
 	learnset 42, DRAGON_CLAW
+	learnset 44, MUD_SLAP_TWIN_BEAM ; Twin Beam
 	learnset 48, DARK_PULSE
 	learnset 52, SCARY_FACE_STRING_SHOT
 	learnset 58, NASTY_PLOT

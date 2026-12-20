@@ -6,4 +6,6 @@ TwinBeamUsers:
 	dp HYPNO
 	dp GIRAFARIG
 	dp FARIGIRAF
+	dp ZWEILOUS
+	dp HYDREIGON
 	dw 0
