@@ -49,6 +49,7 @@ INCLUDE "data/pokemon/vine_whip_users.asm"
 INCLUDE "data/pokemon/wave_crash_users.asm"
 INCLUDE "data/pokemon/meteor_assault_users.asm"
 INCLUDE "data/pokemon/rock_wrecker_users.asm"
+INCLUDE "data/pokemon/victory_dance_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -435,6 +436,9 @@ MoveStatVariants:
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw RockWreckerUsers
 	db ROCK, 90
+	db QUIVER_DANCE_VICTORY_DANCE
+	dw VictoryDanceUsers
+	db FIGHTING, 0
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
@@ -557,6 +561,18 @@ GetHealingLightVariant::
 	pop de
 	pop hl
 	ret
+
+CheckUserIsVictoryDanceUser::
+; Carry if the user's Quiver Dance is Victory Dance (Attack, Defense, Speed).
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	ld hl, VictoryDanceUsers
+	jmp GetSpeciesAndFormIndexFromHL
 
 CheckUserIsWorkUpUser::
 ; Carry if the user's Growth is Work Up (no Sun boost).
@@ -1115,6 +1131,8 @@ MoveNameVariants:
 	dw MeteorAssaultUsers, .MeteorAssault
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw RockWreckerUsers, .RockWrecker
+	db QUIVER_DANCE_VICTORY_DANCE
+	dw VictoryDanceUsers, .VictoryDance
 	db 0
 
 .Transform:   db "Transform@"
@@ -1171,6 +1189,7 @@ MoveNameVariants:
 .WaveCrash:   db "Wave Crash@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
+.VictoryDance: db "VictoryDance@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1370,6 +1389,11 @@ GetFireSpinFormIndex::
 	ld hl, InfestationUsers
 	jr GetListMovesFormIndex
 
+GetQuiverDanceFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Quiver Dance, 1 Victory Dance.
+	ld hl, VictoryDanceUsers
+	jr GetListMovesFormIndex
+
 GetGigatonHammerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Gigaton Hammer, 1 Meteor Assault,
 ; 2 Rock Wrecker.
@@ -1516,6 +1540,10 @@ CheckBattleAnimSubstitution::
 	cp FLARE_BLITZ_WAVE_CRASH
 	ld de, ANIM_WAVE_CRASH
 	ld hl, WaveCrashUsers
+	jp z, .check_species_list
+	cp QUIVER_DANCE_VICTORY_DANCE
+	ld de, ANIM_VICTORY_DANCE
+	ld hl, VictoryDanceUsers
 	jp z, .check_species_list
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer

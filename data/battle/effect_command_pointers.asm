@@ -71,6 +71,7 @@ BattleCommandPointers:
 	command charge
 	command traptarget
 	command growth
+	command quiverdance
 	command rampage
 	command constantdamage
 	command counter

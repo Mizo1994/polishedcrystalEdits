@@ -1408,6 +1408,11 @@ QuiverDanceDescription:
 	next "Sp.Def, and Speed."
 	done
 
+VictoryDanceDescription:
+	text "Raises Attack,"
+	next "Defense and Speed."
+	done
+
 FieryDanceDescription:
 	text "A dance of flames."
 	next "May raise Sp.Atk."

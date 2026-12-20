@@ -41,7 +41,7 @@
 	const TACKLE_SCRATCH ; $21 (Tackle, or Scratch for ScratchUsers)
 	const BODY_SLAM     ; $22
 	const WRAP          ; $23
-	const QUIVER_DANCE ; $24
+	const QUIVER_DANCE_VICTORY_DANCE ; $24 (Victory Dance for some Pokemon)
 	const THRASH        ; $25
 	const DOUBLE_EDGE   ; $26
 	const HAIL          ; $27
@@ -321,6 +321,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_WAVE_CRASH         ; (Flare Blitz move ID, Wave Crash users)
 	const ANIM_METEOR_ASSAULT     ; (Gigaton Hammer move ID, Meteor Assault users)
 	const ANIM_ROCK_WRECKER       ; (Gigaton Hammer move ID, Rock Wrecker users)
+	const ANIM_VICTORY_DANCE      ; (Quiver Dance move ID, Victory Dance users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b
