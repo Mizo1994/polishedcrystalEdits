@@ -326,6 +326,7 @@ endc
 	fardw2 BattleAnim2_NoRetreat
 	fardw2 BattleAnim2_WyvernCry
 	fardw2 BattleAnim2_MeteorMash
+	fardw2 BattleAnim2_LuminaCrash
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

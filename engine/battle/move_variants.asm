@@ -57,6 +57,7 @@ INCLUDE "data/pokemon/victory_dance_users.asm"
 INCLUDE "data/pokemon/no_retreat_users.asm"
 INCLUDE "data/pokemon/wyvern_cry_users.asm"
 INCLUDE "data/pokemon/meteor_mash_users.asm"
+INCLUDE "data/pokemon/lumina_crash_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -369,6 +370,9 @@ AdjustBattleMoveType:
 ; them (see MoveStatVariants). Update the move struct being built.
 ; input: [wNamedObjectIndex] = move, c = species, b = form
 	ld a, [wNamedObjectIndex]
+	cp FIERY_DANCE_LUMINA_CRASH
+	call z, .LuminaCrash
+	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
 	push de
@@ -384,6 +388,29 @@ AdjustBattleMoveType:
 	call GetBattleVarAddr
 	pop af
 	ld [hl], a
+	ret
+
+.LuminaCrash:
+; Fiery Dance's slot is Lumina Crash for LuminaCrashUsers: instead of a 50%
+; chance to raise the user's Special Attack, a 30% chance to sharply lower the
+; target's Special Defense. Preserves bc.
+	push bc
+	ld hl, LuminaCrashUsers
+	call GetSpeciesAndFormIndexFromHL ; clobbers bc
+	pop bc
+	ret nc
+	push bc
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld [hl], EFFECT_LUMINA_CRASH
+	ld hl, wPlayerMoveStruct + MOVE_CHANCE
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_lumina_chance
+	ld hl, wEnemyMoveStruct + MOVE_CHANCE
+.got_lumina_chance
+	ld [hl], 30
+	pop bc
 	ret
 
 MoveStatVariants:
@@ -508,6 +535,9 @@ MoveStatVariants:
 	db FLARE_BLITZ_WAVE_CRASH
 	dw WaveCrashUsers
 	db WATER, 0
+	db FIERY_DANCE_LUMINA_CRASH
+	dw LuminaCrashUsers
+	db PSYCHIC, 0
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw MeteorAssaultUsers
 	db FIGHTING, 95
@@ -1272,6 +1302,8 @@ MoveNameVariants:
 	dw VineWhipUsers, .VineWhip
 	db FLARE_BLITZ_WAVE_CRASH
 	dw WaveCrashUsers, .WaveCrash
+	db FIERY_DANCE_LUMINA_CRASH
+	dw LuminaCrashUsers, .LuminaCrash
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw MeteorAssaultUsers, .MeteorAssault
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
@@ -1347,6 +1379,7 @@ MoveNameVariants:
 .Infestation: db "Infestation@"
 .VineWhip:    db "Vine Whip@"
 .WaveCrash:   db "Wave Crash@"
+.LuminaCrash: db "Lumina Crash@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
 .BulletPunch: db "Bullet Punch@"
@@ -1559,6 +1592,9 @@ GetRockThrowFormIndex::
 GetElemFangFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 elemental Punch, 1 elemental Fang.
 	ld hl, ElemFangUsers
+GetFieryDanceFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Fiery Dance, 1 Lumina Crash.
+	ld hl, LuminaCrashUsers
 	jr GetListMovesFormIndex
 
 GetFireSpinFormIndex::
@@ -1781,6 +1817,10 @@ CheckBattleAnimSubstitution::
 	ld hl, WyvernCryUsers
 	jp .check_species_list
 .not_quiver_dance
+	cp FIERY_DANCE_LUMINA_CRASH
+	ld de, ANIM_LUMINA_CRASH
+	ld hl, LuminaCrashUsers
+	jp z, .check_species_list
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer
 	ld de, ANIM_METEOR_ASSAULT
