@@ -6384,6 +6384,7 @@ endc
 
 	def_trainer GINGER, "Ginger"
 	tr_mon 54, MUNCHLAX
+	tr_mon 53, TINKATON
 	end_trainer
 
 	def_trainer CHEYENNE, "Cheyenne"
@@ -7612,6 +7613,7 @@ PokefanFGroup:
 	def_trainer ELEANOR, "Eleanor"
 	tr_mon 57, GRANBULL @ SITRUS_BERRY
 	tr_mon 55, CLEFABLE @ SITRUS_BERRY
+	tr_mon 56, TINKATON @ SITRUS_BERRY
 	end_trainer
 
 
@@ -8019,6 +8021,7 @@ LassGroup:
 	tr_mon 52, GLOOM @ SITRUS_BERRY
 	tr_mon 54, FLORGES
 	tr_mon 54, BELLOSSOM
+	tr_mon 53, TINKATON
 	end_trainer
 
 	def_trainer SHANNON, "Shannon"
@@ -8196,6 +8199,7 @@ BeautyGroup:
 	tr_mon LEVEL_FROM_BADGES + 19, LOPUNNY
 	tr_mon LEVEL_FROM_BADGES + 16, MEOWSTIC
 	tr_mon LEVEL_FROM_BADGES + 18, CINCCINO
+	tr_mon LEVEL_FROM_BADGES + 17, TINKATUFF
 	end_trainer
 
 
@@ -9221,6 +9225,7 @@ BreederGroup:
 	tr_mon LEVEL_FROM_BADGES + 19, GARDEVOIR @ FAIRYFEATHER
 	tr_mon LEVEL_FROM_BADGES + 19, ALTARIA @ SITRUS_BERRY
 	tr_mon LEVEL_FROM_BADGES + 20, GOODRA @ LEFTOVERS
+	tr_mon LEVEL_FROM_BADGES + 20, TINKATON @ LEFTOVERS
 	end_trainer
 
 
@@ -10346,6 +10351,7 @@ GuitaristFGroup:
 
 	def_trainer JACLYN, "Jaclyn"
 	tr_mon LEVEL_FROM_BADGES + 24, LUXRAY
+	tr_mon LEVEL_FROM_BADGES + 23, TINKATON
 	end_trainer
 
 
