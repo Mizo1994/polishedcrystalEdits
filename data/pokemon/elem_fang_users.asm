@@ -64,4 +64,6 @@ ElemFangUsers:
 	dp SALAZZLE
 	dp TYRUNT
 	dp TYRANTRUM
+	dp RATTATA
+	dp RATICATE
 	dw 0
