@@ -2012,12 +2012,13 @@ BattleAnim2_Captivate:
 BattleAnim2_FakeOut:
 	; Two hands clap right in front of the target, which flinches
 	anim_2gfx ANIM_GFX_OBJECTS, ANIM_GFX_HIT
+	; the target's battler object must be object 1, for ShowMon's incobj 1
+	anim_call BattleAnim2_TargetObj_1Row
 	anim_obj ANIM_OBJ_ENCORE_HAND, 128, 48, $90
 	anim_obj ANIM_OBJ_ENCORE_HAND, 128, 48, $10
 	anim_sound 0, 1, SFX_ENCORE
 	anim_wait 16
 	anim_obj ANIM_OBJ_HIT_YFIX, 128, 48, $0
-	anim_call BattleAnim2_TargetObj_1Row
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $1, $0
 	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
 	anim_sound 0, 1, SFX_DOUBLE_SLAP
