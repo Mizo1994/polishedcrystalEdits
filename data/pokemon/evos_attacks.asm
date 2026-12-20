@@ -353,6 +353,7 @@ endc
 	learnset 24, POISON_JAB
 	learnset 26, FEINT_ATTACK ; Assurance → similar move
 	learnset 29, TOXIC_SPIKES
+	learnset 31, CAPTIVATE
 	learnset 32, PIN_MISSILE
 	learnset 35, X_SCISSOR
 	learnset 37, DRILL_PECK_LEAF_BLADE
@@ -1343,6 +1344,7 @@ endc
 	learnset 40, CRUNCH ; Metal Sound → TR move
 	learnset 40, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 44, THRASH
+	learnset 46, CAPTIVATE
 	learnset 52, CEASELESS_EDGE_STONE_AXE
 
 	evos_attacks PersianPlain
@@ -3770,6 +3772,7 @@ endc
 	learnset 22, EXTRASENSORY ; Mind Reader → event move
 	learnset 29, ANCIENTPOWER
 	learnset 36, AGILITY_ROCK_POLISH
+	learnset 40, CAPTIVATE
 	learnset 43, ICE_BEAM
 	learnset 50, AIR_SLASH ; Reflect → new move
 	learnset 57, HAIL
@@ -3811,6 +3814,7 @@ endc
 	learnset 36, AGILITY_ROCK_POLISH ; Charge → Agility
 	learnset 40, SIGNAL_BEAM
 	learnset 43, THUNDERBOLT ; Agility → TM move
+	learnset 44, CAPTIVATE
 	learnset 47, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 50, DRILL_PECK_LEAF_BLADE ; Discharge → Drill Peck
 	learnset 57, RAIN_DANCE
@@ -3850,6 +3854,7 @@ endc
 	learnset 22, EXTRASENSORY ; Endure → event move
 	learnset 29, ANCIENTPOWER
 	learnset 36, AGILITY_ROCK_POLISH ; Flamethrower → Agility
+	learnset 40, CAPTIVATE
 	learnset 43, FLAMETHROWER ; Safeguard → Flamethrower
 	learnset 47, MYSTIC_FIRE
 	learnset 50, AIR_SLASH
@@ -3973,6 +3978,7 @@ endc
 	learnset 10, HEADBUTT ; Mega Punch → TM move
 	learnset 20, METRO_TRANSFORM
 	learnset 20, THUNDER_WAVE_GLARE
+	learnset 25, CAPTIVATE
 	learnset 30, PSYCHIC_M
 	learnset 40, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 50, ANCIENTPOWER
@@ -6064,6 +6070,7 @@ evos_attacks Smeargle
 	learnset 22, QUICK_ATTACK
 	learnset 29, SPARK
 	learnset 36, REFLECT
+	learnset 39, CAPTIVATE
 	learnset 40, SIGNAL_BEAM
 	learnset 43, CRUNCH
 	learnset 47, THUNDERPUNCH_THUNDER_FANG ; Thunder Fang
@@ -6085,6 +6092,7 @@ evos_attacks Smeargle
 	learnset 22, FIRE_SPIN_INFESTATION
 	learnset 29, STOMP
 	learnset 36, FLAMETHROWER
+	learnset 39, CAPTIVATE
 	learnset 43, SWAGGER
 	learnset 47, FIRE_PUNCH_FIRE_FANG ; Fire Fang
 	learnset 50, FLAME_CHARGE_ESPER_WING ; Fire Fang → TM move
@@ -6105,6 +6113,7 @@ evos_attacks Smeargle
 	learnset 22, GUST
 	learnset 29, AURORA_BEAM
 	learnset 36, LIGHT_SCREEN ; Mist → new move
+	learnset 39, CAPTIVATE
 	learnset 43, MIRROR_COAT
 	learnset 47, ICE_PUNCH_ICE_FANG ; Ice Fang
 	learnset 50, AIR_SLASH ; Ice Fang → event move
@@ -6199,6 +6208,7 @@ evos_attacks Smeargle
 	learnset 29, RAIN_DANCE
 	learnset 37, HYDRO_PUMP_ARMOR_CANNON
 	learnset 43, DRAGON_PULSE_POLLEN_PUFF ; Aeroblast → TM move
+	learnset 47, CAPTIVATE
 	learnset 50, AEROBLAST ; Punishment → Aeroblast
 	learnset 57, ANCIENTPOWER
 	learnset 61, HEALINGLIGHT ; new move
@@ -6218,6 +6228,7 @@ evos_attacks Smeargle
 	learnset 29, SUNNY_DAY
 	learnset 37, FIRE_BLAST
 	learnset 43, SOLAR_BEAM ; Sacred Fire → Solar Beam
+	learnset 47, CAPTIVATE
 	learnset 50, SACRED_FIRE ; Punishment → Sacred Fire
 	learnset 57, ANCIENTPOWER
 	learnset 61, HEALINGLIGHT ; new move
@@ -6756,6 +6767,7 @@ endc
 	learnset 48, CRUNCH ; Metal Sound → TR move
 	learnset 48, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 54, THRASH
+	learnset 56, CAPTIVATE
 	learnset 60, CLOSE_COMBAT ; TR move
 
 	evos_attacks Cursola
@@ -7260,6 +7272,7 @@ endc
 	learnset 12, QUICK_ATTACK
 	learnset 17, AERIAL_ACE ; Razor Wind → Aerial Ace
 	learnset 20, PURSUIT
+	learnset 23, CAPTIVATE
 	learnset 25, SWORDS_DANCE
 	learnset 28, BITE
 	learnset 33, DOUBLE_TEAM
@@ -8260,6 +8273,7 @@ endc
 	evo_data EVOLVE_ITEM, SHINY_STONE, GALLADE
 	learnset 1, DISARM_VOICE
 	learnset 1, GROWL
+	learnset 1, CAPTIVATE ; Ralts egg move
 	learnset 6, CONFUSION
 	learnset 9, SING_HYPNOSIS_SPORE
 	learnset 12, DRAINING_KISS

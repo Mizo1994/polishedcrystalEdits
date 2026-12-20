@@ -37,10 +37,12 @@ SquirtleEggSpeciesMoves:
 
 CaterpieEggSpeciesMoves:
 	dp CATERPIE, PLAIN_FORM
+	db CAPTIVATE
 	db $ff
 
 WeedleEggSpeciesMoves:
 	dp WEEDLE, PLAIN_FORM
+	db CAPTIVATE
 	db $ff
 
 PidgeyEggSpeciesMoves:
@@ -831,6 +833,7 @@ CleffaEggSpeciesMoves:
 	db THUNDER_WAVE_GLARE
 	db WISH
 	db FAKE_TEARS_METAL_SOUND
+	db CAPTIVATE
 	db $ff
 
 IgglybuffEggSpeciesMoves:
@@ -840,6 +843,7 @@ IgglybuffEggSpeciesMoves:
 	db MOONBLAST
 	db THUNDER_WAVE_GLARE
 	db FAKE_TEARS_METAL_SOUND
+	db CAPTIVATE
 	db $ff
 
 TogepiEggSpeciesMoves:
@@ -1447,6 +1451,7 @@ SalanditEggSpeciesMoves:
 	db QUICK_ATTACK
 	db KNOCK_OFF
 	db MUD_SLAP
+	db CAPTIVATE
 	db $ff
 
 StarlyEggSpeciesMoves:
@@ -1508,6 +1513,7 @@ RaltsEggSpeciesMoves:
 	db MEAN_LOOK_SPIDER_WEB
 	db WILL_O_WISP
 	db SHADOW_SNEAK_MACH_PUNCH
+	db CAPTIVATE
 	db $ff
 
 OshawottEggSpeciesMoves:
