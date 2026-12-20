@@ -8153,6 +8153,7 @@ BeautyGroup:
 	def_trainer CALLIE, "Callie"
 	tr_mon 16, CLEFABLE
 	tr_mon 16, MAWILE
+	tr_mon 17, TINKATINK
 	end_trainer
 
 	def_trainer CASSANDRA, "Cassandra"
@@ -11325,6 +11326,7 @@ endc
 	tr_mon 37, MARILL
 	tr_mon 35, WARTORTLE
 	tr_mon 35, CROCONAW
+	tr_mon 38, TINKATON
 	end_trainer
 
 	def_trainer JOYCE, "Joyce"
@@ -11363,6 +11365,8 @@ endc
 		tr_moves DRAGON_PULSE_POLLEN_PUFF, PSYBEAM, SING_HYPNOSIS_SPORE, HEALINGLIGHT
 	tr_mon 36, BELLOSSOM
 		tr_moves DRAGON_PULSE_POLLEN_PUFF, SLEEP_POWDER, GIGA_DRAIN, HEALINGLIGHT
+	tr_mon 36, TINKATUFF
+		tr_moves DRAINING_KISS, IRON_HEAD, BODY_SLAM, SWAGGER
 	end_trainer
 
 	def_trainer JENN, "Jenn"

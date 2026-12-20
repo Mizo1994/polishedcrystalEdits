@@ -1577,7 +1577,7 @@
 	wildmon 16, GROWLITHE
 	wildmon 14, SMEARGLE
 	wildmon 15, LEDIAN
-	wildmon 16, PIDGEOTTO
+	wildmon 15, TINKATINK
 	; day
 	wildmon 14, PIDGEY
 	wildmon 14, GROWLITHE
@@ -1605,7 +1605,7 @@
 	wildmon 15, PONYTA, GALARIAN_FORM
 	wildmon 13, TAUROS
 	wildmon 13, MILTANK
-	wildmon 13, PONYTA, GALARIAN_FORM
+	wildmon 15, TINKATINK
 	; day
 	wildmon 16, RATTATA
 	wildmon 16, RATICATE
@@ -1677,7 +1677,7 @@
 	wildmon 23, GOLBAT
 	wildmon 21, MARILL
 	wildmon 24, GLIGAR
-	wildmon 24, GLIGAR
+	wildmon 22, TINKATINK
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_43
