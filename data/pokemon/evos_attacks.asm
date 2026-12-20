@@ -10132,7 +10132,7 @@ endc
 	evo_data EVOLVE_LEVEL, 25, LYCANROC
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
-	learnset 4, MUD_SLAP
+	learnset 4, MUD_SLAP_TWIN_BEAM
 	learnset 6, ICE_SHARD_BULLET_PUNCH
 	learnset 8, DOUBLE_TEAM
 	learnset 12, ROCK_THROW_VINE_WHIP
@@ -10151,7 +10151,7 @@ endc
 	learnset 1, ROCK_SMASH
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
-	learnset 4, MUD_SLAP
+	learnset 4, MUD_SLAP_TWIN_BEAM
 	learnset 6, ICE_SHARD_BULLET_PUNCH
 	learnset 8, DOUBLE_TEAM
 	learnset 12, ROCK_THROW_VINE_WHIP
@@ -10177,7 +10177,7 @@ endc
 	learnset 1, PURSUIT
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
-	learnset 4, MUD_SLAP
+	learnset 4, MUD_SLAP_TWIN_BEAM
 	learnset 6, ICE_SHARD_BULLET_PUNCH
 	learnset 8, DOUBLE_TEAM
 	learnset 12, ROCK_THROW_VINE_WHIP
@@ -10202,7 +10202,7 @@ endc
 	learnset 1, COUNTER
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
-	learnset 4, MUD_SLAP
+	learnset 4, MUD_SLAP_TWIN_BEAM
 	learnset 6, ICE_SHARD_BULLET_PUNCH
 	learnset 8, DOUBLE_TEAM
 	learnset 12, ROCK_THROW_VINE_WHIP
