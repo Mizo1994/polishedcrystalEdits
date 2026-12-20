@@ -399,13 +399,16 @@ BattleAnim2_RagingBullFire:
 BattleAnim2_RagingBullWater:
 	; Paldean Aqua Tauros (Water): the impact bursts into a ring of water
 	; splashes while the target shakes.
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
+	; the horn and the splashes share a palette: keep the horn gray, and only
+	; turn the palette blue once the horn is gone
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GRAY
 	anim_3gfx ANIM_GFX_HORN, ANIM_GFX_HIT, ANIM_GFX_BUBBLE
 	anim_call BattleAnim2_RagingBullCharge
 	anim_sound 0, 1, SFX_HORN_ATTACK
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $20, $2, $0
 	anim_wait 4
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
 	anim_sound 0, 1, SFX_BUBBLE_BEAM
 .water_loop
 	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $5c
