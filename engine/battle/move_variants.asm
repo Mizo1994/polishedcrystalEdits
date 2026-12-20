@@ -1365,6 +1365,11 @@ GetRockThrowFormIndex::
 	ld hl, VineWhipUsers
 	jr GetListMovesFormIndex
 
+GetElemFangFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 elemental Punch, 1 elemental Fang.
+	ld hl, ElemFangUsers
+	jr GetListMovesFormIndex
+
 GetFireSpinFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fire Spin, 1 Infestation.
 	ld hl, InfestationUsers

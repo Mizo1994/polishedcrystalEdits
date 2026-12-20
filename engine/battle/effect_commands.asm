@@ -5861,6 +5861,58 @@ FlinchTarget:
 	set SUBSTATUS_FLINCHED, [hl]
 	jmp EndRechargeOpp
 
+BattleCommand_elemfangflinch:
+; Thunder/Fire/Ice Fang (the elemental Punch slots used by ElemFangUsers) get
+; an extra 10% flinch chance, rolled separately from their status chance.
+; Same rules as effectchance: nothing through Substitute, Shield Dust or
+; Covert Cloak, or on a fainted foe; Sheer Force removes it and Serene Grace
+; doubles it. Then the usual flinch rules apply (user must move first).
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	cp THUNDERPUNCH_THUNDER_FANG
+	jr z, .fang_slot
+	cp FIRE_PUNCH_FIRE_FANG
+	jr z, .fang_slot
+	cp ICE_PUNCH_ICE_FANG
+	ret nz
+.fang_slot
+	call GetMoveUserSpeciesForm
+	ld hl, ElemFangUsers
+	farcall CheckSpeciesInList
+	ret nc
+	call HasOpponentFainted
+	ret z
+	call CheckSubHit
+	ret nz
+	call GetOpponentIgnorableAbility
+	cp SHIELD_DUST
+	ret z
+	call GetOpponentItemAfterUnnerve
+	ld a, b
+	cp HELD_COVERT_CLOAK
+	ret z
+	ld b, 10
+	call GetTrueUserIgnorableAbility
+	cp SHEER_FORCE
+	ret z
+	cp SERENE_GRACE
+	jr nz, .roll
+	sla b
+.roll
+	ld a, 100
+	call BattleRandomRange
+	cp b
+	ret nc
+	call CheckSubstituteOpp
+	ret nz
+	ld a, BATTLE_VARS_STATUS_OPP
+	call GetBattleVar
+	and SLP_MASK
+	ret nz
+	call CheckOpponentWentFirst
+	ret nz
+	jmp FlinchTarget
+
 HasOpponentDamagedUs:
 ; Check if the opponent has damaged us for the given category bits in a
 ; this turn. Returns nz if they have.

@@ -52,6 +52,7 @@ BattleCommandPointers:
 	command roar
 	command endloop
 	command flinchtarget
+	command elemfangflinch
 	command recoil
 	command focusenergy
 	command confuse
