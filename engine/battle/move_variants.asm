@@ -60,6 +60,8 @@ INCLUDE "data/pokemon/wyvern_cry_users.asm"
 INCLUDE "data/pokemon/meteor_mash_users.asm"
 INCLUDE "data/pokemon/lumina_crash_users.asm"
 INCLUDE "data/pokemon/twin_beam_users.asm"
+INCLUDE "data/pokemon/silver_wind_users.asm"
+INCLUDE "data/pokemon/ominous_wind_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -581,6 +583,12 @@ MoveStatVariants:
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers
 	db PSYCHIC, 0
+	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	dw SilverWindUsers
+	db BUG, 0
+	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	dw OminousWindUsers
+	db GHOST, 0
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
@@ -1351,6 +1359,10 @@ MoveNameVariants:
 	dw WyvernCryUsers, .WyvernCry
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers, .TwinBeam
+	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	dw SilverWindUsers, .SilverWind
+	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	dw OminousWindUsers, .OminousWind
 	db 0
 
 .Transform:   db "Transform@"
@@ -1418,6 +1430,8 @@ MoveNameVariants:
 .NoRetreat:   db "No Retreat@"
 .WyvernCry:   db "Wyvern Cry@"
 .TwinBeam:    db "Twin Beam@"
+.SilverWind:  db "Silver Wind@"
+.OminousWind: db "Ominous Wind@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1626,6 +1640,16 @@ GetFieryDanceFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fiery Dance, 1 Lumina Crash.
 	ld hl, LuminaCrashUsers
 	jr GetListMovesFormIndex
+GetAncientPowerFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 AncientPower, 1 Silver Wind,
+; 2 Ominous Wind.
+	ld hl, OminousWindUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
+	ld hl, SilverWindUsers
+	jr GetListMovesFormIndex
+
 GetMudSlapFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Mud-Slap, 1 Twin Beam.
 	ld hl, TwinBeamUsers
@@ -1859,6 +1883,15 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_TWIN_BEAM
 	ld hl, TwinBeamUsers
 	jp z, .check_species_list
+	cp ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	jr nz, .not_ancientpower
+	ld de, ANIM_SILVER_WIND
+	ld hl, SilverWindUsers
+	call .check_species_list
+	ld de, ANIM_OMINOUS_WIND
+	ld hl, OminousWindUsers
+	jp .check_species_list
+.not_ancientpower
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer
 	ld de, ANIM_METEOR_ASSAULT

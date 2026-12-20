@@ -17,7 +17,7 @@ These are *some* of the new features as of 2.2.0. Some would be spoilers.
 	- Magneton -> Magnezone: Magnezone can be obtained with a Thunder Stone or by leveling in specific locations (MAGNET_TUNNEL or DIM_CAVE) as defined in the evo table.
 	- Trade and item-based evolutions: some evolutions use a trade-with-item (EVOLVE_TRADE) rule — e.g., Seadra -> Kingdra via trade while holding a Dragon Scale — while others use holding-item + level (EVOLVE_HOLDING) or item-use rules. The exact method for each species is listed in data/pokemon/evos_attacks.asm.
 	- Porygon chain: Porygon -> Porygon2 via UPGRADE; Porygon2 -> Porygon-Z via trade with DUBIOUS_DISC (see evo_data entries).
-	- Move- or move-triggered evolutions: several later-gen evolutions are implemented via learning a specific move (for example, Tangrowth, Yanmega, and Mamoswine are implemented via ANCIENTPOWER as an evo trigger in the evo table).
+	- Move- or move-triggered evolutions: several later-gen evolutions are implemented via learning a specific move (for example, Tangrowth, Yanmega, and Mamoswine are implemented via ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND (AncientPower's slot) as an evo trigger in the evo table).
 	- Generation II trade evolutions (Machoke, Graveler, Haunter, Kadabra) are implemented as trade evolutions (EVOLVE_TRADE / LINKING_CORD) in the current codebase — they are not implemented as a stat-exp evolution here.
 
 For the authoritative, per-species rules and the complete list of included Pokémon, consult data/pokemon/evos_attacks.asm, constants/pokemon_constants.asm, and data/pokemon/dex_order_new.asm.

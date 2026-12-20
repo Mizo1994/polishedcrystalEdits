@@ -511,6 +511,16 @@ MudSlapDescription:
 	next "lowers accuracy."
 	done
 
+SilverWindDescription:
+	text "Scales ride a wind"
+	next "that may up stats."
+	done
+
+OminousWindDescription:
+	text "A repulsive wind"
+	next "that may up stats."
+	done
+
 TwinBeamDescription:
 	text "Fires mystical"
 	next "beams. Hits twice."

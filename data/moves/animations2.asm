@@ -170,6 +170,80 @@ BattleAnim2_MeteorAssault:
 	anim_wait 1
 	anim_ret
 
+BattleAnim2_SilverWind:
+	; AncientPower's slot for Silver Wind users: a silvery wind full of
+	; glittering scales streams from the user, then whirls around the target
+	; as the scales glint.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_METALLIC
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGON_PULSE
+	anim_3gfx ANIM_GFX_SPEED, ANIM_GFX_HAZE, ANIM_GFX_WIND
+	anim_sound 0, 0, SFX_RAZOR_WIND
+.loop
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 76, $4
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 56, 92, $5
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 64, 84, $4
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 96, $4
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 56, 76, $5
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 64, 100, $4
+	anim_wait 4
+	anim_loop 3, .loop
+	anim_wait 8
+.gust
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_GUST, -15, 0,   9, 0, $0
+	anim_wait 6
+	anim_loop 5, .gust
+	; the scales scatter from the target
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $0
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $28
+	anim_wait 2
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $30
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $38
+	anim_wait 2
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $20
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $18
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $10
+	anim_wait 32
+	anim_ret
+
+BattleAnim2_OminousWind:
+	; AncientPower's slot for Ominous Wind users: the scene darkens and a
+	; purple wind carrying ghostly wisps sweeps over the target, where the
+	; spirits circle it.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_PAYBACK
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_PAYBACK
+	anim_4gfx ANIM_GFX_SPEED, ANIM_GFX_HAZE, ANIM_GFX_WIND, ANIM_GFX_FIRE
+	anim_bgp $1b
+	anim_sound 0, 0, SFX_SPITE
+.loop
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 80, $3
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 64, 92, $3
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 100, $3
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 64, 76, $3
+	anim_wait 4
+	anim_loop 3, .loop
+	anim_sound 0, 1, SFX_CURSE
+	anim_obj ANIM_OBJ_BURNED, 116, 52, $10
+	anim_obj ANIM_OBJ_BURNED, 148, 52, $90
+.gust
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_GUST, -15, 0,   9, 0, $0
+	anim_wait 6
+	anim_loop 6, .gust
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
+	anim_wait 24
+	anim_ret
+
 BattleAnim2_TwinBeam:
 	; ported from Pokemon Coral: a psychic beam streaks from the user to the
 	; target and shakes the screen. Coral fires both beams in one animation;

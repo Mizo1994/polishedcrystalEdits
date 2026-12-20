@@ -251,7 +251,7 @@
 	const MIRROR_COAT   ; $f3
 	const NASTY_PLOT    ; $f4
 	const EXTREMESPEED  ; $f5
-	const ANCIENTPOWER  ; $f6
+	const ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; $f6 (Silver Wind or Ominous Wind for some Pokemon)
 	const SHADOW_BALL   ; $f7
 	const FUTURE_SIGHT_METEOR_SHOWER  ; $f8
 	const ROCK_SMASH    ; $f9
@@ -332,6 +332,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_METEOR_MASH        ; (Drill Peck move ID, Meteor Mash users)
 	const ANIM_LUMINA_CRASH       ; (Fiery Dance move ID, Lumina Crash users)
 	const ANIM_TWIN_BEAM          ; (Mud-Slap move ID, Twin Beam users)
+	const ANIM_SILVER_WIND        ; (AncientPower move ID, Silver Wind users)
+	const ANIM_OMINOUS_WIND       ; (AncientPower move ID, Ominous Wind users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b
