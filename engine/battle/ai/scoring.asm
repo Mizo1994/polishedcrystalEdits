@@ -363,6 +363,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_FLY,               AI_Smart_Fly
 	dbw EFFECT_ROOST,             AI_Smart_Roost
 	dbw EFFECT_TRICK_ROOM,        AI_Smart_TrickRoom
+	dbw EFFECT_FAKE_OUT,          AI_Smart_FakeOut
 	db -1 ; end
 
 AI_Smart_Sleep:
@@ -1323,6 +1324,35 @@ AI_Smart_PriorityHit:
 	ld a, [wBattleMonHP]
 	sbc b
 	ret nc
+	dec [hl]
+	dec [hl]
+	dec [hl]
+	ret
+
+AI_Smart_FakeOut:
+; Fake Out only works on the first turn after entering battle, so dismiss it
+; after that. On that first turn, greatly encourage it, unless the player
+; is out of reach or can't be made to flinch.
+	ld a, [wEnemyTurnsTaken]
+	cp 2
+	jmp nc, AIDiscourageMove
+
+	ld a, [wPlayerSubStatus3]
+	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
+	jmp nz, AIDiscourageMove
+
+	ld a, [wPlayerSubStatus4]
+	bit SUBSTATUS_SUBSTITUTE, a
+	ret nz
+
+	push hl
+	call AIGetOpponentIgnorableAbility
+	pop hl
+	cp INNER_FOCUS
+	ret z
+	cp SHIELD_DUST
+	ret z
+
 	dec [hl]
 	dec [hl]
 	dec [hl]

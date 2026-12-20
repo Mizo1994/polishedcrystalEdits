@@ -1290,6 +1290,7 @@ endc
 	learnset 1, GROWL
 	learnset 6, BITE
 	learnset 9, SHADOW_SNEAK_MACH_PUNCH ; Fake Out → new move
+	learnset 9, FAKE_OUT
 	learnset 14, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes → similar move
 	learnset 17, SCREECH
 	learnset 22, FEINT_ATTACK
@@ -1310,6 +1311,7 @@ endc
 	learnset 1, GROWL
 	learnset 6, BITE
 	learnset 9, SHADOW_SNEAK_MACH_PUNCH ; Fake Out → new move
+	learnset 9, FAKE_OUT
 	learnset 14, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes → similar move
 	learnset 17, SCREECH
 	learnset 20, SNARL ; SNARL
@@ -1329,6 +1331,7 @@ endc
 	evos_attacks MeowthGalarian
 	evo_data EVOLVE_LEVEL, 28, PERRSERKER, PLAIN_FORM
 	learnset 1, SHADOW_SNEAK_MACH_PUNCH ; Fake Out → new move
+	learnset 1, FAKE_OUT
 	learnset 1, GROWL
 	learnset 4, HONE_CLAWS
 	learnset 8, TACKLE_SCRATCH
@@ -1355,6 +1358,7 @@ endc
 	learnset 1, GROWL
 	learnset 6, BITE
 	learnset 9, SHADOW_SNEAK_MACH_PUNCH ; Fake Out → new move
+	learnset 9, FAKE_OUT
 	learnset 14, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes → similar move
 	learnset 17, SCREECH
 	learnset 22, FEINT_ATTACK
@@ -1377,6 +1381,7 @@ endc
 	learnset 1, GROWL
 	learnset 6, BITE
 	learnset 9, SHADOW_SNEAK_MACH_PUNCH ; Fake Out → new move
+	learnset 9, FAKE_OUT
 	learnset 14, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes → similar move
 	learnset 17, SCREECH
 	learnset 20, SNARL ; SNARL
@@ -2884,6 +2889,7 @@ endc
 	evos_attacks Hitmonlee
 	learnset 1, DOUBLE_KICK ; evolution move
 	learnset 1, BULK_UP ; Revenge → TM move
+	learnset 1, FAKE_OUT
 	learnset 5, AGILITY_ROCK_POLISH ; Meditate → new move
 	learnset 9, PURSUIT ; Rolling Kick → egg move
 	learnset 13, LOW_KICK ; Jump Kick → HGSS tutor move
@@ -2908,6 +2914,7 @@ endc
 	evos_attacks Hitmonchan
 	learnset 1, DIZZY_PUNCH ; Comet Punch → Dizzy Punch ; evolution move
 	learnset 1, BULK_UP ; Revenge → TM move
+	learnset 1, FAKE_OUT
 	learnset 6, AGILITY_ROCK_POLISH
 	learnset 11, PURSUIT
 	learnset 13, SHADOW_SNEAK_MACH_PUNCH
@@ -3105,6 +3112,7 @@ endc
 	learnset 1, FIRE_PUNCH_FIRE_FANG
 	learnset 5, LEER
 	learnset 7, LOW_KICK ; Fake Out → HGSS tutor move
+	learnset 7, FAKE_OUT
 	learnset 10, BITE ; Tail Whip → Bite
 	learnset 13, HEADBUTT ; Bite → tutor move
 	learnset 16, DIZZY_PUNCH ; Comet Punch → Dizzy Punch
@@ -5947,11 +5955,13 @@ evos_attacks Smeargle
 	evo_data EVOLVE_STAT, 20, ATK_EQ_DEF, HITMONTOP
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, RAGE ; Fake Out → event move
+	learnset 1, FAKE_OUT
 	learnset 1, FORESIGHT
 
 	evos_attacks Hitmontop
 	learnset 1, LOW_KICK ; Rolling Kick → HGSS tutor move ; evolution move
 	learnset 1, BULK_UP ; Revenge → TM move
+	learnset 1, FAKE_OUT
 	learnset 6, FOCUS_ENERGY
 	learnset 10, PURSUIT
 	learnset 15, QUICK_ATTACK
@@ -6751,6 +6761,7 @@ endc
 	learnset 1, COUNTER ; Metal Burst → similar move
 	learnset 1, PLAY_ROUGH ; Iron Defense → TR move
 	learnset 1, SHADOW_SNEAK_MACH_PUNCH ; Fake Out → new move
+	learnset 1, FAKE_OUT
 	learnset 1, GROWL
 	learnset 1, HONE_CLAWS
 	learnset 1, TACKLE_SCRATCH
@@ -9809,6 +9820,7 @@ endc
 	evo_data EVOLVE_LEVEL, 25, MEOWSTIC
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
+	learnset 3, FAKE_OUT
 	learnset 5, CONFUSION
 	learnset 9, DISARM_VOICE
 	learnset 11, FAKE_TEARS_METAL_SOUND ; Fake Tears
@@ -9828,6 +9840,7 @@ endc
 	learnset 1, LIGHT_SCREEN
 	learnset 1, REFLECT
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears
+	learnset 1, FAKE_OUT
 	learnset 17, PSYBEAM
 	learnset 21, CHARM
 	learnset 25, SAFEGUARD
@@ -9846,6 +9859,7 @@ endc
 	learnset 1, LIGHT_SCREEN
 	learnset 1, REFLECT
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears
+	learnset 1, FAKE_OUT
 	learnset 17, PSYBEAM
 	learnset 21, CHARM
 	learnset 25, SUCKER_PUNCH

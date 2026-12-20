@@ -1889,3 +1889,20 @@ BattleAnim2_Captivate:
 	anim_loop 4, .loop
 	anim_wait 96
 	anim_ret
+
+BattleAnim2_FakeOut:
+	; Two hands clap right in front of the target, which flinches
+	anim_2gfx ANIM_GFX_OBJECTS, ANIM_GFX_HIT
+	anim_obj ANIM_OBJ_ENCORE_HAND, 128, 48, $90
+	anim_obj ANIM_OBJ_ENCORE_HAND, 128, 48, $10
+	anim_sound 0, 1, SFX_ENCORE
+	anim_wait 16
+	anim_obj ANIM_OBJ_HIT_YFIX, 128, 48, $0
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $1, $0
+	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
+	anim_sound 0, 1, SFX_DOUBLE_SLAP
+	anim_wait 24
+	anim_incbgeffect ANIM_BG_WOBBLE_MON
+	anim_call BattleAnim2_ShowMon_0
+	anim_ret

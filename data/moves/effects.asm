@@ -2298,3 +2298,28 @@ ToxicHit:
 	toxictarget
 	posthiteffects
 	endmove
+
+FakeOut:
+	; Fails unless it's the user's first turn since entering battle
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	fakeout
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	flinchtarget
+	posthiteffects
+	endmove
