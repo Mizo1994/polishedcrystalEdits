@@ -4050,8 +4050,8 @@ BattleCommand_damagestats:
 .special
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
-	cp EFFECT_PSYSTRIKE
-	jr z, .psystrike
+	cp EFFECT_PSYSHOCK
+	jr z, .psyshock
 
 	ld hl, wBattleMonSpDef
 	call GetOpponentMonAttr
@@ -4064,7 +4064,7 @@ BattleCommand_damagestats:
 
 	jr .lightscreen
 
-.psystrike
+.psyshock
 	ld hl, wBattleMonDefense
 	call GetOpponentMonAttr
 	ld a, [hli]
@@ -4386,8 +4386,8 @@ BattleCommand_damagecalc:
 	push de
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
-	cp EFFECT_PSYSTRIKE
-	jr z, .psystrike_mod
+	cp EFFECT_PSYSHOCK
+	jr z, .psyshock_mod
 	ld a, BATTLE_VARS_MOVE_CATEGORY
 	call GetBattleVar
 	cp SPECIAL
@@ -4399,7 +4399,7 @@ BattleCommand_damagecalc:
 	call ApplySpecialAttackBoosts
 	call ApplySpecialDefenseBoosts
 	jr .stat_boosts_done
-.psystrike_mod
+.psyshock_mod
 	call ApplySpecialAttackBoosts
 	call ApplyDefenseBoosts
 
@@ -4435,10 +4435,10 @@ BattleCommand_damagecalc:
 	call nz, ApplyPhysicalAttackDamageMod
 
 .burn_done
-	; Freeze halves damage calculated from Special Attack, including Psystrike.
+	; Freeze halves damage calculated from Special Attack, including Psyshock.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
-	cp EFFECT_PSYSTRIKE
+	cp EFFECT_PSYSHOCK
 	jr z, .special_attack_freeze
 	ld a, BATTLE_VARS_MOVE_CATEGORY
 	call GetBattleVar

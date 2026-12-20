@@ -84,7 +84,7 @@ AnimObjGFX:
 	battleanimgfx  9, AnimObjHit2GFX
 	battleanimgfx  6, AnimObjIcicleCrashGFX
 	battleanimgfx 28, AnimObjVoltSwitchGFX
-	battleanimgfx 16, AnimObjPsystrikeGFX
+	battleanimgfx 16, AnimObjPsyshockGFX
 	battleanimgfx 18, AnimObjHurricaneGFX
 	battleanimgfx 12, AnimObjWaterBallGFX
 	battleanimgfx 10, AnimObjBeamSolarGFX

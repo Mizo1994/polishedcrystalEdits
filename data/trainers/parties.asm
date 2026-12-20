@@ -11802,7 +11802,7 @@ GiovanniGroup:
 	def_trainer GIOVANNI1, "Giovanni"
 	tr_mon LEVEL_FROM_BADGES + 24, "?????", MEWTWO @ ARMOR_SUIT, MALE | MEWTWO_ARMORED_FORM
 		tr_extra INSOMNIA, SATK_UP_ATK_DOWN
-		tr_moves SHADOW_BALL, PSYSTRIKE, NASTY_PLOT, AURA_SPHERE
+		tr_moves SHADOW_BALL, PSYSHOCK, NASTY_PLOT, AURA_SPHERE
 	end_trainer
 
 	def_trainer GIOVANNI2, "Giovanni"
