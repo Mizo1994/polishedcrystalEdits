@@ -5005,3 +5005,73 @@ AurorusPokedexEntry::
 	page "freezing cold. It"
 	next "can wall itself"
 	next "in with ice.@"
+
+SECTION "TinkatinkPokedexEntry", ROMX
+TinkatinkPokedexEntry::
+	db "Metalsmith@"
+	text "It swings its"
+	next "handmade hammer"
+	next "around to protect"
+	page "itself, though the"
+	next "hammer is often"
+	next "stolen by others.@"
+
+SECTION "TinkatuffPokedexEntry", ROMX
+TinkatuffPokedexEntry::
+	db "Hammer@"
+	text "It wanders around"
+	next "with its hammer,"
+	next "picking fights"
+	page "with Skarmory to"
+	next "steal scraps"
+	next "of their steel.@"
+
+SECTION "TinkatonPokedexEntry", ROMX
+TinkatonPokedexEntry::
+	db "Hammer@"
+	text "Its hammer weighs"
+	next "over 220 pounds."
+	next "It swings it with"
+	page "ease to knock"
+	next "flying #mon"
+	next "out of the sky.@"
+
+SECTION "RockruffPokedexEntry", ROMX
+RockruffPokedexEntry::
+	db "Puppy@"
+	text "It rubs the rocks"
+	next "on its neck on"
+	next "people it likes."
+	page "This sign of love"
+	next "can be a little"
+	next "painful.@"
+
+SECTION "LycanrocPokedexEntry", ROMX
+LycanrocPokedexEntry::
+	db "Wolf@"
+	text "Its quick moves"
+	next "confuse foes. It"
+	next "then slashes them"
+	page "with the sharp"
+	next "rocks in its mane"
+	next "like blades.@"
+
+SECTION "LycanrocMidnightPokedexEntry", ROMX
+LycanrocMidnightPokedexEntry::
+	db "Wolf@"
+	text "It goads foes"
+	next "into attacking,"
+	next "then strikes back."
+	page "It doesn't care if"
+	next "it gets hurt, as"
+	next "long as it wins.@"
+
+SECTION "LycanrocDuskPokedexEntry", ROMX
+LycanrocDuskPokedexEntry::
+	db "Wolf@"
+	text "Calm by nature,"
+	next "it grows fierce"
+	next "in battle. Its"
+	page "rocks glow when"
+	next "the sun sets and"
+	next "its spirit soars.@"

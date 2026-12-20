@@ -204,6 +204,7 @@ BurnHit:
 	postfainteffects
 	effectchance
 	burntarget
+	elemfangflinch
 	posthiteffects
 	endmove
 
@@ -227,6 +228,7 @@ ParalyzeHit:
 	postfainteffects
 	effectchance
 	paralyzetarget
+	elemfangflinch
 	posthiteffects
 	endmove
 
@@ -297,6 +299,7 @@ FreezeHit:
 	postfainteffects
 	effectchance
 	freezetarget
+	elemfangflinch
 	posthiteffects
 	endmove
 
@@ -417,6 +420,29 @@ AllUpHit:
 	raisestathit SPEED
 	raisestathit SP_ATTACK
 	raisestathit SP_DEFENSE
+	posthiteffects
+	endmove
+
+RandomUpHit:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	selfeffectchance
+	raiserandomstathit
 	posthiteffects
 	endmove
 
@@ -1654,6 +1680,57 @@ CrabhammerEffect:
 	posthiteffects
 	endmove
 
+DrillPeckEffect:
+	; Drill Peck's slot: only Meteor Mash users get the chance to raise their
+	; Attack (meteormashgate skips it for everyone else)
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	meteormashgate
+	selfeffectchance
+	raisestathit ATTACK
+	posthiteffects
+	endmove
+
+LuminaCrashEffect:
+; Fiery Dance's slot for Lumina Crash users (see AdjustBattleMoveType): a
+; 30% chance to sharply lower the target's Special Defense.
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	loweroppstathit $10 | SP_DEFENSE
+	posthiteffects
+	endmove
+
 StickyWeb:
 	checkobedience
 	usedmovetext
@@ -2226,9 +2303,7 @@ QuiverDance:
 	checkobedience
 	usedmovetext
 	doturn
-	forceraisestat SP_ATTACK
-	forceraisestat SP_DEFENSE
-	forceraisestat SPEED
+	quiverdance ; Sp.Atk, Sp.Def and Speed (Attack, Defense and Speed as Victory Dance)
 	endmove
 
 SpAtkUpHit:
@@ -2296,5 +2371,30 @@ ToxicHit:
 	postfainteffects
 	effectchance
 	toxictarget
+	posthiteffects
+	endmove
+
+FakeOut:
+	; Fails unless it's the user's first turn since entering battle
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	fakeout
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	flinchtarget
 	posthiteffects
 	endmove

@@ -140,7 +140,7 @@ MoveDescriptions::
 	dw WishDescription
 	dw DreamEaterDescription
 	dw PoisonJabDescription
-	dw BulletPunchDescription
+	dw FakeTearsDescription
 	dw LeechLifeDescription
 	dw DrainKissDescription
 	dw BraveBirdDescription
@@ -158,7 +158,7 @@ MoveDescriptions::
 	dw BonemerangDescription
 	dw RestDescription
 	dw RockSlideDescription
-	dw HyperFangDescription
+	dw CaptivateDescription
 	dw BulkUpDescription
 	dw OverheatDescription
 	dw TriAttackDescription
@@ -183,7 +183,7 @@ MoveDescriptions::
 	dw ShadowSneakDescription
 	dw IceShardDescription
 	dw ProtectDescription
-	dw MachPunchDescription
+	dw FakeOutDescription
 	dw ScaryFaceDescription
 	dw FeintAttackDescription
 	dw ShockwaveDescription
@@ -217,7 +217,7 @@ MoveDescriptions::
 	dw SleepTalkDescription
 	dw HealBellDescription
 	dw ReturnDescription
-	dw PsystrikeDescription
+	dw PsyshockDescription
 	dw BugBuzzDescription
 	dw SafeguardDescription
 	dw PainSplitDescription
@@ -320,27 +320,27 @@ DrainKissDescription:
 
 DoubleSlapDescription:
 	text "Repeatedly slaps"
-	next "2-5 times."
+	next "2-6 times."
 	done
 
 FuryStrikesDescription:
 	text "Strikes the foe"
-	next "2-5 times."
+	next "2-6 times."
 	done
 
 PinMissileDescription:
 	text "Fires pins that"
-	next "strike 2-5 times."
+	next "strike 2-6 times."
 	done
 
 IcicleSpearDescription:
 	text "Fires icicles to"
-	next "hit 2-5 times."
+	next "hit 2-6 times."
 	done
 
 RockBlastDescription:
 	text "Hurls boulders to"
-	next "hit 2-5 times."
+	next "hit 2-6 times."
 	done
 
 DoubleEdgeDescription:
@@ -441,10 +441,14 @@ FlameChargeDescription:
 	done
 
 AncientpowerDescription:
-RageDescription:
 StrengthDescription:
 	text "An attack that may"
 	next "raise all stats."
+	done
+
+RageDescription:
+	text "May raise one of"
+	next "the user's stats."
 	done
 
 CloseCombatDescription:
@@ -505,6 +509,11 @@ FocusBlastDescription:
 MudSlapDescription:
 	text "An attack that"
 	next "lowers accuracy."
+	done
+
+TwinBeamDescription:
+	text "Fires mystical"
+	next "beams. Hits twice."
 	done
 
 OctazookaDescription:
@@ -929,6 +938,26 @@ MachPunchDescription:
 	next "always goes first."
 	done
 
+FakeOutDescription:
+	text "1st turn only. Hits"
+	next "first and flinches."
+	done
+
+FakeTearsDescription:
+	text "Feigns crying to"
+	next "sharply cut Sp.Def."
+	done
+
+MetalSoundDescription:
+	text "A metal screech that"
+	next "sharply cuts Sp.Def."
+	done
+
+CaptivateDescription:
+	text "Charms the foe to"
+	next "sharply cut Sp.Atk."
+	done
+
 BulletPunchDescription:
 	text "A tough punch that"
 	next "always goes first."
@@ -962,6 +991,11 @@ GigatonHammerDescription:
 MeteorAssaultDescription:
 	text "A meteoric leek"
 	next "charge. No repeats."
+	done
+
+AccelerockDescription:
+	text "A fast rock rush"
+	next "that goes first."
 	done
 
 RockWreckerDescription:
@@ -1054,6 +1088,11 @@ HydroPumpDescription:
 ArmorCannonDescription:
 	text "Fiery blast. Lowers"
 	next "user's Def, Sp.Def."
+	done
+
+MeteorMashDescription:
+	text "Steel punch. May"
+	next "raise user's Atk."
 	done
 
 LeafBladeDescription:
@@ -1273,9 +1312,9 @@ ReturnDescription:
 	next "based on loyalty."
 	done
 
-PsystrikeDescription:
-	text "A wave that does"
-	next "physical damage."
+PsyshockDescription:
+	text "A wave that hits"
+	next "the foe's Defense."
 	done
 
 PainSplitDescription:
@@ -1286,6 +1325,21 @@ PainSplitDescription:
 MagnitudeDescription:
 	text "A Ground attack"
 	next "with random power."
+	done
+
+FireFangDescription:
+	text "A fiery bite. May"
+	next "burn or flinch."
+	done
+
+IceFangDescription:
+	text "An icy bite. May"
+	next "freeze or flinch."
+	done
+
+ThunderFangDescription:
+	text "Electric bite. May"
+	next "paralyze or flinch"
 	done
 
 MegahornDescription:
@@ -1408,7 +1462,27 @@ QuiverDanceDescription:
 	next "Sp.Def, and Speed."
 	done
 
+VictoryDanceDescription:
+	text "Raises Attack,"
+	next "Defense and Speed."
+	done
+
+NoRetreatDescription:
+	text "Ups all stats, but"
+	next "user can't escape."
+	done
+
+WyvernCryDescription:
+	text "Roars to up stats,"
+	next "user can't escape."
+	done
+
 FieryDanceDescription:
 	text "A dance of flames."
 	next "May raise Sp.Atk."
+	done
+
+LuminaCrashDescription:
+	text "Bright light. May"
+	next "harshly cut Sp.Def"
 	done

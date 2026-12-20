@@ -449,7 +449,12 @@ FootprintPointers::
 	fardw LarvitarFootprint
 	fardw TyranitarFootprint
 	fardw LaprasFootprint
+	fardw ClefairyFootprint
+	fardw ClefairyFootprint
+	fardw ClefairyFootprint
 	fardw LaprasFootprint
+	fardw GrowlitheFootprint
+	fardw ArcanineFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint
@@ -512,5 +517,8 @@ FootprintPointers::
 
 	fardw UrsalunaFootprint
 	fardw PersianFootprint
+
+	fardw ArcanineFootprint
+	fardw ArcanineFootprint
 
 	assert_table_length NUM_EXT_POKEMON

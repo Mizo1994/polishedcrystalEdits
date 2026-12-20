@@ -759,6 +759,11 @@ CheckEncounterRoamMon:
 	dec hl
 	dec hl
 	dec hl
+	; Never start a battle with a roamer whose data is invalid (for example
+	; a save from a build with a different WRAM layout); that would be a
+	; level 255 Egg, which crashes the battle.
+	call CheckRoamMonValid
+	jr c, .DontEncounterRoamMon
 	ld a, [hli]
 	ld [wTempWildMonSpecies], a
 	ld a, [hl]
@@ -869,6 +874,7 @@ UpdateRoamMons:
 	ret
 
 JumpRoamMons:
+	call ClearInvalidRoamMons
 	ld a, [wRoamMon1MapGroup]
 	cp GROUP_N_A
 	jr z, .SkipRaikou
@@ -897,6 +903,46 @@ JumpRoamMons:
 	ld [wRoamMon3MapGroup], a
 	ld a, c
 	ld [wRoamMon3MapNumber], a
+	ret
+
+ClearInvalidRoamMons:
+; Stop any roamer whose species or level is not valid
+; (roamers not released yet, or already caught, have species 0).
+; A save made by a build with a different WRAM layout can leave garbage
+; here, such as species EGG at level 255 on an early route.
+	ld hl, wRoamMon1
+	ld b, 3
+.loop
+	call CheckRoamMonValid
+	jr nc, .next
+	push hl
+	xor a
+	ld [hli], a ; species
+	ld [hli], a ; level
+	dec a ; GROUP_N_A
+	ld [hli], a ; map group
+	ld [hl], a ; map number
+	pop hl
+.next
+	ld de, wRoamMon2 - wRoamMon1
+	add hl, de
+	dec b
+	jr nz, .loop
+	ret
+
+CheckRoamMonValid:
+; hl = roam mon struct (species, level, ...)
+; Return carry if its species or level is not valid. Preserves hl.
+	ld a, [hli] ; species
+	call IsAPokemon
+	ld a, [hld] ; level
+	ret c
+	and a
+	scf
+	ret z
+	cp MAX_LEVEL + 1
+	ccf
+	ret
 
 JumpRoamMon:
 .loop

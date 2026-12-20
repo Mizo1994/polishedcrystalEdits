@@ -20,11 +20,13 @@ INCLUDE "engine/battle/move_effects/dream_eater.asm"
 INCLUDE "engine/battle/move_effects/encore_disable.asm"
 INCLUDE "engine/battle/move_effects/endure.asm"
 INCLUDE "engine/battle/move_effects/explosion.asm"
+INCLUDE "engine/battle/move_effects/fake_out.asm"
 INCLUDE "engine/battle/move_effects/false_swipe.asm"
 INCLUDE "engine/battle/move_effects/focus_energy.asm"
 INCLUDE "engine/battle/move_effects/foresight.asm"
 INCLUDE "engine/battle/move_effects/future_sight.asm"
 INCLUDE "engine/battle/move_effects/growth.asm"
+INCLUDE "engine/battle/move_effects/quiver_dance.asm"
 INCLUDE "engine/battle/move_effects/gyro_ball.asm"
 INCLUDE "engine/battle/move_effects/heal_bell.asm"
 INCLUDE "engine/battle/move_effects/healinglight.asm"
@@ -636,7 +638,7 @@ MoveTaunted:
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	ld [wNamedObjectIndex], a
-	call GetMoveName
+	call GetUserMoveNameForMessage
 
 	ld hl, TauntedMoveText
 	jmp StdBattleTextbox
@@ -650,10 +652,18 @@ MoveDisabled:
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	ld [wNamedObjectIndex], a
-	call GetMoveName
+	call GetUserMoveNameForMessage
 
 	ld hl, DisabledMoveText
 	jmp StdBattleTextbox
+
+GetUserMoveNameForMessage:
+; Move name in wStringBuffer1, as the user sees it (e.g. No Retreat for
+; Falinks's Quiver Dance slot).
+	call GetMoveName
+	call GetMoveUserSpeciesForm
+	ld de, wStringBuffer1
+	farjp AdjustMoveNameForSpecies
 
 CheckOpponentAffection:
 	call StackCallOpponentTurn
@@ -3088,27 +3098,34 @@ BattleCommand_startloop:
 
 	call GetTrueUserIgnorableAbility
 	cp SKILL_LINK
-	ld a, 5
-	jr z, .got_count
+	jr nz, .not_skill_link
+	; Skill Link: hit 5-6 times.
+	call BattleRandom
+	and 1
+	add 5
+	jr .got_count
+
+.not_skill_link
 	push hl
 	call GetUserItemAfterUnnerve
 	pop hl
 	ld a, b
 	cp HELD_LOADED_DICE
 	jr nz, .not_loaded_dice
-	call BattleRandom
-	and 1
+	; Loaded Dice: hit 4-6 times.
+	ld a, 3
+	call BattleRandomRange
 	add 4
 	jr .got_count
 
 .not_loaded_dice
-	; Hit 2-5 times with 2 and 3 being twice as common.
-	; So randomize a number 0-5, take (result mod 4) + 2.
-	ld a, 6
+	; Hit 2-6 times with 2 and 3 being twice as common.
+	; So randomize a number 0-6, take (result mod 5) + 2.
+	ld a, 7
 	call BattleRandomRange
-	cp 4
+	cp 5
 	jr c, .random_ok
-	sub 4
+	sub 5
 .random_ok
 	add 2
 .got_count
@@ -4050,8 +4067,8 @@ BattleCommand_damagestats:
 .special
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
-	cp EFFECT_PSYSTRIKE
-	jr z, .psystrike
+	cp EFFECT_PSYSHOCK
+	jr z, .psyshock
 
 	ld hl, wBattleMonSpDef
 	call GetOpponentMonAttr
@@ -4064,7 +4081,7 @@ BattleCommand_damagestats:
 
 	jr .lightscreen
 
-.psystrike
+.psyshock
 	ld hl, wBattleMonDefense
 	call GetOpponentMonAttr
 	ld a, [hli]
@@ -4386,8 +4403,8 @@ BattleCommand_damagecalc:
 	push de
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
-	cp EFFECT_PSYSTRIKE
-	jr z, .psystrike_mod
+	cp EFFECT_PSYSHOCK
+	jr z, .psyshock_mod
 	ld a, BATTLE_VARS_MOVE_CATEGORY
 	call GetBattleVar
 	cp SPECIAL
@@ -4399,7 +4416,7 @@ BattleCommand_damagecalc:
 	call ApplySpecialAttackBoosts
 	call ApplySpecialDefenseBoosts
 	jr .stat_boosts_done
-.psystrike_mod
+.psyshock_mod
 	call ApplySpecialAttackBoosts
 	call ApplyDefenseBoosts
 
@@ -4435,10 +4452,10 @@ BattleCommand_damagecalc:
 	call nz, ApplyPhysicalAttackDamageMod
 
 .burn_done
-	; Freeze halves damage calculated from Special Attack, including Psystrike.
+	; Freeze halves damage calculated from Special Attack, including Psyshock.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
-	cp EFFECT_PSYSTRIKE
+	cp EFFECT_PSYSHOCK
 	jr z, .special_attack_freeze
 	ld a, BATTLE_VARS_MOVE_CATEGORY
 	call GetBattleVar
@@ -5408,6 +5425,28 @@ BattleCommand_crabhammergate:
 	lb bc, posthiteffects_command, 1
 	jmp BattleCommandJump
 
+BattleCommand_raiserandomstathit:
+; Raise one random stat (Attack, Defense, Speed, Sp. Atk or Sp. Def) by 1
+; stage, as a secondary effect. Stats already at +6 are never picked.
+	ld a, [wEffectFailed]
+	and a
+	ret nz
+	farcall GetCappedStats
+	farcall SelectRandomRaiseStat
+	ld b, e
+	jr nz, .got_stat
+	; Every stat is maxed: let the normal stat raise fail as usual
+	ld b, ATTACK
+.got_stat
+	jmp RaiseStatHit
+BattleCommand_meteormashgate:
+; Only Meteor Mash users get Drill Peck's slot's chance to raise their Attack.
+; For everyone else, skip it (and its effect chance roll).
+	farcall CheckUserIsMeteorMashUser
+	ret c
+	lb bc, posthiteffects_command, 1
+	jmp BattleCommandJump
+
 BattleCommand_lowerstat:
 	ld b, -1
 LowerStat:
@@ -5860,6 +5899,58 @@ FlinchTarget:
 	call GetBattleVarAddr
 	set SUBSTATUS_FLINCHED, [hl]
 	jmp EndRechargeOpp
+
+BattleCommand_elemfangflinch:
+; Thunder/Fire/Ice Fang (the elemental Punch slots used by ElemFangUsers) get
+; an extra 10% flinch chance, rolled separately from their status chance.
+; Same rules as effectchance: nothing through Substitute, Shield Dust or
+; Covert Cloak, or on a fainted foe; Sheer Force removes it and Serene Grace
+; doubles it. Then the usual flinch rules apply (user must move first).
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	cp THUNDERPUNCH_THUNDER_FANG
+	jr z, .fang_slot
+	cp FIRE_PUNCH_FIRE_FANG
+	jr z, .fang_slot
+	cp ICE_PUNCH_ICE_FANG
+	ret nz
+.fang_slot
+	call GetMoveUserSpeciesForm
+	ld hl, ElemFangUsers
+	farcall CheckSpeciesInList
+	ret nc
+	call HasOpponentFainted
+	ret z
+	call CheckSubHit
+	ret nz
+	call GetOpponentIgnorableAbility
+	cp SHIELD_DUST
+	ret z
+	call GetOpponentItemAfterUnnerve
+	ld a, b
+	cp HELD_COVERT_CLOAK
+	ret z
+	ld b, 10
+	call GetTrueUserIgnorableAbility
+	cp SHEER_FORCE
+	ret z
+	cp SERENE_GRACE
+	jr nz, .roll
+	sla b
+.roll
+	ld a, 100
+	call BattleRandomRange
+	cp b
+	ret nc
+	call CheckSubstituteOpp
+	ret nz
+	ld a, BATTLE_VARS_STATUS_OPP
+	call GetBattleVar
+	and SLP_MASK
+	ret nz
+	call CheckOpponentWentFirst
+	ret nz
+	jmp FlinchTarget
 
 HasOpponentDamagedUs:
 ; Check if the opponent has damaged us for the given category bits in a
@@ -6863,6 +6954,16 @@ CheckSheerForceNegation:
 	call GetTrueUserIgnorableAbility
 	cp SHEER_FORCE
 	ret nz
+	; Drill Peck's slot only has a secondary effect as Meteor Mash
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	jr nz, .not_drill_peck
+	farcall CheckUserIsMeteorMashUser
+	jr c, .not_drill_peck
+	or 1 ; nz: nothing to negate
+	ret
+.not_drill_peck
 	ld b, effectchance_command
 	call HasBattleCommand
 	ret z

@@ -49,6 +49,17 @@ INCLUDE "data/pokemon/vine_whip_users.asm"
 INCLUDE "data/pokemon/wave_crash_users.asm"
 INCLUDE "data/pokemon/meteor_assault_users.asm"
 INCLUDE "data/pokemon/rock_wrecker_users.asm"
+INCLUDE "data/pokemon/bullet_punch_users.asm"
+INCLUDE "data/pokemon/accelerock_users.asm"
+INCLUDE "data/pokemon/mach_punch_users.asm"
+INCLUDE "data/pokemon/hyper_fang_users.asm"
+INCLUDE "data/pokemon/metal_sound_users.asm"
+INCLUDE "data/pokemon/victory_dance_users.asm"
+INCLUDE "data/pokemon/no_retreat_users.asm"
+INCLUDE "data/pokemon/wyvern_cry_users.asm"
+INCLUDE "data/pokemon/meteor_mash_users.asm"
+INCLUDE "data/pokemon/lumina_crash_users.asm"
+INCLUDE "data/pokemon/twin_beam_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -227,6 +238,20 @@ CheckUserIsTripleArrowsUser::
 	pop hl
 	ret
 
+CheckUserIsMeteorMashUser::
+; Carry if the Pokemon using the current move is a Meteor Mash user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, MeteorMashUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 CheckUserIsHighHorsepowerUser::
 ; Carry if the Pokemon using the current move is a High Horsepower user.
 ; Preserves bc, de and hl.
@@ -249,6 +274,48 @@ CheckUserIsBitterMaliceUser::
 	push bc
 	call GetMoveUserSpeciesForm
 	ld hl, BitterMaliceUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserIsBulletPunchUser::
+; Carry if the Pokemon using the current move is a BulletPunch user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, BulletPunchUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserIsAccelerockUser::
+; Carry if the Pokemon using the current move is an Accelerock user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, AccelerockUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserIsMachPunchUser::
+; Carry if the Pokemon using the current move is a MachPunch user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, MachPunchUsers
 	call GetSpeciesAndFormIndexFromHL
 	pop bc
 	pop de
@@ -305,8 +372,14 @@ AdjustBattleMoveType:
 ; them (see MoveStatVariants). Update the move struct being built.
 ; input: [wNamedObjectIndex] = move, c = species, b = form
 	ld a, [wNamedObjectIndex]
+	cp FIERY_DANCE_LUMINA_CRASH
+	call z, .LuminaCrash
+	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
+	ld a, [wNamedObjectIndex]
+	cp MUD_SLAP_TWIN_BEAM
+	call z, .TwinBeam
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVarAddr
@@ -320,6 +393,46 @@ AdjustBattleMoveType:
 	call GetBattleVarAddr
 	pop af
 	ld [hl], a
+	ret
+
+.LuminaCrash:
+; Fiery Dance's slot is Lumina Crash for LuminaCrashUsers: instead of a 50%
+; chance to raise the user's Special Attack, a 30% chance to sharply lower the
+; target's Special Defense. Preserves bc.
+	push bc
+	ld hl, LuminaCrashUsers
+	call GetSpeciesAndFormIndexFromHL ; clobbers bc
+	pop bc
+	ret nc
+	push bc
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld [hl], EFFECT_LUMINA_CRASH
+	ld hl, wPlayerMoveStruct + MOVE_CHANCE
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_lumina_chance
+	ld hl, wEnemyMoveStruct + MOVE_CHANCE
+.got_lumina_chance
+	ld [hl], 30
+	pop bc
+	ret
+
+.TwinBeam:
+; Mud-Slap's slot used as Twin Beam: a special move that hits twice, with no
+; accuracy drop. Preserves de.
+	push de
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld [hl], EFFECT_DOUBLE_HIT
+	; no added effect (Mud-Slap's is a 100% accuracy drop)
+	ld de, MOVE_CHANCE - MOVE_EFFECT
+	add hl, de
+	ld [hl], 0
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVarAddr
+	ld [hl], SPECIAL
+	pop de
 	ret
 
 MoveStatVariants:
@@ -396,9 +509,12 @@ MoveStatVariants:
 	db FLAME_CHARGE_ESPER_WING
 	dw EsperWingUsers
 	db PSYCHIC, 0
-	db DRILL_PECK_LEAF_BLADE
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	dw LeafBladeUsers
 	db GRASS, 0
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	dw MeteorMashUsers
+	db STEEL, 90
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers
 	db GHOST, 100
@@ -426,15 +542,45 @@ MoveStatVariants:
 	db ROCK_THROW_VINE_WHIP
 	dw VineWhipUsers
 	db GRASS, 0
+	db ICE_SHARD_BULLET_PUNCH
+	dw BulletPunchUsers
+	db STEEL, 0
+	db SHADOW_SNEAK_MACH_PUNCH
+	dw MachPunchUsers
+	db FIGHTING, 0
+	db IRON_HEAD_HYPER_FANG
+	dw HyperFangUsers
+	db NORMAL, 95
+	db FAKE_TEARS_METAL_SOUND
+	dw MetalSoundUsers
+	db STEEL, 85
 	db FLARE_BLITZ_WAVE_CRASH
 	dw WaveCrashUsers
 	db WATER, 0
+	db FIERY_DANCE_LUMINA_CRASH
+	dw LuminaCrashUsers
+	db PSYCHIC, 0
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw MeteorAssaultUsers
 	db FIGHTING, 95
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw RockWreckerUsers
 	db ROCK, 90
+	db ICE_SHARD_BULLET_PUNCH
+	dw AccelerockUsers
+	db ROCK, 0
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	dw VictoryDanceUsers
+	db FIGHTING, 0
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	dw NoRetreatUsers
+	db FIGHTING, 0
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	dw WyvernCryUsers
+	db DRAGON, 0
+	db MUD_SLAP_TWIN_BEAM
+	dw TwinBeamUsers
+	db PSYCHIC, 0
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
@@ -558,6 +704,48 @@ GetHealingLightVariant::
 	pop hl
 	ret
 
+CheckUserIsVictoryDanceUser::
+; Carry if the user's Quiver Dance is Victory Dance (Attack, Defense, Speed).
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	ld hl, VictoryDanceUsers
+	jmp GetSpeciesAndFormIndexFromHL
+
+CheckUserIsNoRetreatUser::
+; Carry if the user's Quiver Dance is No Retreat or Wyvern Cry (all stats,
+; then the user is trapped).
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	push bc
+	ld hl, NoRetreatUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	ret c
+	ld hl, WyvernCryUsers
+	jmp GetSpeciesAndFormIndexFromHL
+
+CheckUserIsWyvernCryUser::
+; Carry if the user's Quiver Dance is Wyvern Cry (a sound move).
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	ld hl, WyvernCryUsers
+	jmp GetSpeciesAndFormIndexFromHL
+
 CheckUserIsWorkUpUser::
 ; Carry if the user's Growth is Work Up (no Sun boost).
 	ld hl, wBattleMonSpecies
@@ -574,8 +762,8 @@ INCLUDE "data/moves/critical_hit_moves.asm"
 
 CheckHighCritMove::
 ; Carry if the current move has a high critical hit ratio. Crabhammer's slot
-; does, except as Triple Arrows or High Horsepower; Flame Charge's slot does
-; only as Esper Wing.
+; does, except as Triple Arrows or High Horsepower; Drill Peck's slot does,
+; except as Meteor Mash; Flame Charge's slot does only as Esper Wing.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp FLAME_CHARGE_ESPER_WING
@@ -586,6 +774,12 @@ CheckHighCritMove::
 	pop bc ; b = move
 	ret nc
 	ld a, b
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	jr nz, .not_drill_peck
+	call CheckUserIsMeteorMashUser
+	ccf
+	ret
+.not_drill_peck
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	scf
 	ret nz
@@ -683,6 +877,7 @@ CheckUserIsEsperWingUser::
 CheckUserMoveIsSound::
 ; Carry if the user's current move is a sound move. Sing and Supersonic are
 ; sound moves unless the user uses them as Hypnosis, Confuse Ray or Sweet Kiss.
+; Quiver Dance's slot is a sound move only as Wyvern Cry.
 ; Preserves bc, de and hl.
 	push hl
 	push de
@@ -691,6 +886,16 @@ CheckUserMoveIsSound::
 	call GetBattleVar
 	cp SING_HYPNOSIS_SPORE
 	jr z, .sing
+	cp FAKE_TEARS_METAL_SOUND
+	jr z, .fake_tears
+	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	jr nz, .not_quiver_dance
+	call .GetUserSpecies
+	ld hl, WyvernCryUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr .done
+
+.not_quiver_dance
 	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	jr nz, .check_list
 	call .GetUserSpecies
@@ -705,10 +910,19 @@ CheckUserMoveIsSound::
 	ld a, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	jr .check_list
 
+.fake_tears
+	; Fake Tears' slot is a sound move only as Metal Sound
+	call .GetUserSpecies
+	ld hl, MetalSoundUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr .done
+
 .sing
 	call .GetUserSpecies
+	push bc
 	ld hl, HypnosisUsers
 	call GetSpeciesAndFormIndexFromHL
+	pop bc
 	jr c, .not_sound
 	ld hl, SporeUsers
 	call GetSpeciesAndFormIndexFromHL
@@ -1079,8 +1293,10 @@ MoveNameVariants:
 	dw PsyshieldBashUsers, .PsyshieldBash
 	db FLAME_CHARGE_ESPER_WING
 	dw EsperWingUsers, .EsperWing
-	db DRILL_PECK_LEAF_BLADE
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	dw LeafBladeUsers, .LeafBlade
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	dw MeteorMashUsers, .MeteorMash
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers, .ShadowBone
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
@@ -1111,10 +1327,30 @@ MoveNameVariants:
 	dw VineWhipUsers, .VineWhip
 	db FLARE_BLITZ_WAVE_CRASH
 	dw WaveCrashUsers, .WaveCrash
+	db FIERY_DANCE_LUMINA_CRASH
+	dw LuminaCrashUsers, .LuminaCrash
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw MeteorAssaultUsers, .MeteorAssault
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw RockWreckerUsers, .RockWrecker
+	db ICE_SHARD_BULLET_PUNCH
+	dw BulletPunchUsers, .BulletPunch
+	db ICE_SHARD_BULLET_PUNCH
+	dw AccelerockUsers, .Accelerock
+	db SHADOW_SNEAK_MACH_PUNCH
+	dw MachPunchUsers, .MachPunch
+	db IRON_HEAD_HYPER_FANG
+	dw HyperFangUsers, .HyperFang
+	db FAKE_TEARS_METAL_SOUND
+	dw MetalSoundUsers, .MetalSound
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	dw VictoryDanceUsers, .VictoryDance
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	dw NoRetreatUsers, .NoRetreat
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	dw WyvernCryUsers, .WyvernCry
+	db MUD_SLAP_TWIN_BEAM
+	dw TwinBeamUsers, .TwinBeam
 	db 0
 
 .Transform:   db "Transform@"
@@ -1153,6 +1389,7 @@ MoveNameVariants:
 .WoodHammer:  db "Wood Hammer@"
 .Megahorn:    db "Megahorn@"
 .LeafBlade:   db "Leaf Blade@"
+.MeteorMash:  db "Meteor Mash@"
 .ShadowBone:  db "Shadow Bone@"
 .AquaCutter:  db "Aqua Cutter@"
 .TripleArrows: db "TripleArrows@"
@@ -1169,8 +1406,18 @@ MoveNameVariants:
 .Infestation: db "Infestation@"
 .VineWhip:    db "Vine Whip@"
 .WaveCrash:   db "Wave Crash@"
+.LuminaCrash: db "Lumina Crash@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
+.BulletPunch: db "Bullet Punch@"
+.Accelerock:  db "Accelerock@"
+.MachPunch:   db "Mach Punch@"
+.HyperFang:   db "Hyper Fang@"
+.MetalSound:  db "Metal Sound@"
+.VictoryDance: db "VictoryDance@"
+.NoRetreat:   db "No Retreat@"
+.WyvernCry:   db "Wyvern Cry@"
+.TwinBeam:    db "Twin Beam@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1254,7 +1501,12 @@ GetBarrierFormIndex::
 
 
 GetDrillPeckFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Drill Peck, 1 Leaf Blade.
+; Uses wListMovesSpecies/Form. Returns a = 0 Drill Peck, 1 Leaf Blade,
+; 2 Meteor Mash.
+	ld hl, MeteorMashUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
 	ld hl, LeafBladeUsers
 	jr GetListMovesFormIndex
 
@@ -1365,9 +1617,38 @@ GetRockThrowFormIndex::
 	ld hl, VineWhipUsers
 	jr GetListMovesFormIndex
 
+GetElemFangFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 elemental Punch, 1 elemental Fang.
+	ld hl, ElemFangUsers
+	jr GetListMovesFormIndex
+
+GetFieryDanceFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Fiery Dance, 1 Lumina Crash.
+	ld hl, LuminaCrashUsers
+	jr GetListMovesFormIndex
+GetMudSlapFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Mud-Slap, 1 Twin Beam.
+	ld hl, TwinBeamUsers
+	jr GetListMovesFormIndex
+
 GetFireSpinFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fire Spin, 1 Infestation.
 	ld hl, InfestationUsers
+	jr GetListMovesFormIndex
+
+GetQuiverDanceFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Quiver Dance, 1 Victory Dance,
+; 2 No Retreat, 3 Wyvern Cry.
+	ld hl, WyvernCryUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 3
+	ret nz
+	ld hl, NoRetreatUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
+	ld hl, VictoryDanceUsers
 	jr GetListMovesFormIndex
 
 GetGigatonHammerFormIndex::
@@ -1378,6 +1659,26 @@ GetGigatonHammerFormIndex::
 	add a
 	ret nz
 	ld hl, MeteorAssaultUsers
+	jr GetListMovesFormIndex
+
+GetIceShardFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Ice Shard, 1 Bullet Punch,
+; 2 Accelerock.
+	ld hl, AccelerockUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
+	ld hl, BulletPunchUsers
+	jr GetListMovesFormIndex
+
+GetShadowSneakFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Shadow Sneak, 1 Mach Punch.
+	ld hl, MachPunchUsers
+	jr GetListMovesFormIndex
+
+GetFakeTearsFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Fake Tears, 1 Metal Sound.
+	ld hl, MetalSoundUsers
 	jr GetListMovesFormIndex
 
 
@@ -1513,9 +1814,50 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_VINE_WHIP
 	ld hl, VineWhipUsers
 	jp z, .check_species_list
+	cp ICE_SHARD_BULLET_PUNCH
+	jr nz, .not_ice_shard
+	ld de, ANIM_BULLET_PUNCH
+	ld hl, BulletPunchUsers
+	call .check_species_list
+	ld de, ANIM_ACCELEROCK
+	ld hl, AccelerockUsers
+	jp .check_species_list
+.not_ice_shard
+	cp SHADOW_SNEAK_MACH_PUNCH
+	ld de, ANIM_MACH_PUNCH
+	ld hl, MachPunchUsers
+	jp z, .check_species_list
+	cp IRON_HEAD_HYPER_FANG
+	ld de, ANIM_HYPER_FANG
+	ld hl, HyperFangUsers
+	jp z, .check_species_list
+	cp FAKE_TEARS_METAL_SOUND
+	ld de, ANIM_METAL_SOUND
+	ld hl, MetalSoundUsers
+	jp z, .check_species_list
 	cp FLARE_BLITZ_WAVE_CRASH
 	ld de, ANIM_WAVE_CRASH
 	ld hl, WaveCrashUsers
+	jp z, .check_species_list
+	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	jr nz, .not_quiver_dance
+	ld de, ANIM_VICTORY_DANCE
+	ld hl, VictoryDanceUsers
+	call .check_species_list
+	ld de, ANIM_NO_RETREAT
+	ld hl, NoRetreatUsers
+	call .check_species_list
+	ld de, ANIM_WYVERN_CRY
+	ld hl, WyvernCryUsers
+	jp .check_species_list
+.not_quiver_dance
+	cp FIERY_DANCE_LUMINA_CRASH
+	ld de, ANIM_LUMINA_CRASH
+	ld hl, LuminaCrashUsers
+	jp z, .check_species_list
+	cp MUD_SLAP_TWIN_BEAM
+	ld de, ANIM_TWIN_BEAM
+	ld hl, TwinBeamUsers
 	jp z, .check_species_list
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer
@@ -1594,10 +1936,15 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_ESPER_WING
 	ld hl, EsperWingUsers
 	call z, .check_species_list
-	cp DRILL_PECK_LEAF_BLADE
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	jr nz, .not_drill_peck
 	ld de, ANIM_LEAF_BLADE
 	ld hl, LeafBladeUsers
-	call z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_METEOR_MASH
+	ld hl, MeteorMashUsers
+	call .check_species_list
+.not_drill_peck
 	cp AGILITY_ROCK_POLISH
 	ld de, ANIM_ROCK_POLISH
 	ld hl, RockPolishUsers

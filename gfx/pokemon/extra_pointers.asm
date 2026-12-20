@@ -449,6 +449,11 @@ AnimationExtraPointers:
 	dw TyrantrumAnimationExtra
 	dw AmauraAnimationExtra
 	dw AurorusAnimationExtra
+	dw TinkatinkAnimationExtra
+	dw TinkatuffAnimationExtra
+	dw TinkatonAnimationExtra
+	dw RockruffAnimationExtra
+	dw LycanrocAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra
@@ -577,5 +582,7 @@ AnimationExtraPointers:
 
 	dw UrsalunaBloodmoonAnimationExtra
 	dw MeowsticFemaleAnimationExtra
+	dw LycanrocMidnightAnimationExtra
+	dw LycanrocDuskAnimationExtra
 
 	assert_table_length NUM_UNIQUE_POKEMON

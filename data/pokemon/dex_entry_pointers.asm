@@ -450,6 +450,11 @@ PokedexDataPointerTable:
 	dba TyrantrumPokedexEntry
 	dba AmauraPokedexEntry
 	dba AurorusPokedexEntry
+	dba TinkatinkPokedexEntry
+	dba TinkatuffPokedexEntry
+	dba TinkatonPokedexEntry
+	dba RockruffPokedexEntry
+	dba LycanrocPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry
@@ -512,5 +517,7 @@ PokedexDataPointerTable:
 
 	dba UrsalunaBloodmoonPokedexEntry
 	dba MeowsticFemalePokedexEntry
+	dba LycanrocMidnightPokedexEntry
+	dba LycanrocDuskPokedexEntry
 
 	assert_table_length NUM_EXT_POKEMON

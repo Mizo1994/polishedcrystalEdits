@@ -464,7 +464,7 @@ ApplyPhysicalDefenseDamageMod::
 	ld c, a
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
-	cp EFFECT_PSYSTRIKE
+	cp EFFECT_PSYSHOCK
 	ld a, c
 	pop bc
 	jr z, ApplySpecialAttackDamageMod
@@ -487,7 +487,7 @@ ApplySpecialDefenseDamageMod::
 	ld c, a
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
-	cp EFFECT_PSYSTRIKE
+	cp EFFECT_PSYSHOCK
 	ld a, c
 	pop bc
 	ret z

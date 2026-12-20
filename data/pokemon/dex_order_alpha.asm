@@ -223,6 +223,7 @@ AlphabeticalPokedexOrder:
 	dp LUGIA
 	dp LUXIO
 	dp LUXRAY
+	dp LYCANROC
 	dp MACHAMP
 	dp MACHOKE
 	dp MACHOP
@@ -329,6 +330,7 @@ AlphabeticalPokedexOrder:
 	dp RHYPERIOR
 	dp RIBOMBEE
 	dp RIOLU
+	dp ROCKRUFF
 	dp ROWLET
 	dp RUFFLET
 	dp SALANDIT
@@ -395,6 +397,9 @@ AlphabeticalPokedexOrder:
 	dp TEDDIURSA
 	dp TENTACOOL
 	dp TENTACRUEL
+	dp TINKATINK
+	dp TINKATON
+	dp TINKATUFF
 	dp TOGEKISS
 	dp TOGEPI
 	dp TOGETIC

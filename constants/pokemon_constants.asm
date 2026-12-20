@@ -472,6 +472,11 @@
 	const TYRANTRUM
 	const AMAURA
 	const AURORUS
+	const TINKATINK
+	const TINKATUFF
+	const TINKATON
+	const ROCKRUFF
+	const LYCANROC
 DEF NUM_SPECIES EQU const_value - 1 ; 188
 DEF NUM_POKEMON EQU NUM_SPECIES - (2 * HIGH(NUM_SPECIES)) ; 390
 
@@ -675,6 +680,11 @@ DEF PALDEAN_FORM EQU 5
 ; meowstic
 	ext_const_def 2
 	ext_const MEOWSTIC_FEMALE_FORM ; (2)
+
+; lycanroc
+	ext_const_def 2
+	ext_const LYCANROC_MIDNIGHT_FORM ; (2)
+	ext_const LYCANROC_DUSK_FORM     ; (3)
 
 DEF NUM_VARIANT_FORMS EQU const_value - FIRST_VARIANT_FORM_MON ; 2f
 

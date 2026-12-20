@@ -52,6 +52,7 @@ BattleCommandPointers:
 	command roar
 	command endloop
 	command flinchtarget
+	command elemfangflinch
 	command recoil
 	command focusenergy
 	command confuse
@@ -71,6 +72,7 @@ BattleCommandPointers:
 	command charge
 	command traptarget
 	command growth
+	command quiverdance
 	command rampage
 	command constantdamage
 	command counter
@@ -141,6 +143,8 @@ BattleCommandPointers:
 	command taunt
 	command armorcannondrop
 	command crabhammergate
+	command raiserandomstathit
+	command meteormashgate
 	command roost
 	command skillswap
 	command trick
@@ -151,6 +155,7 @@ BattleCommandPointers:
 	command lowkick
 	command brickbreak
 	command trickroom
+	command fakeout
 
 	; The following commands have an argument
 	; Argument: check if possible (false) vs perform the action (true)

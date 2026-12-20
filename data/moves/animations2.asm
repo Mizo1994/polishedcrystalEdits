@@ -170,6 +170,42 @@ BattleAnim2_MeteorAssault:
 	anim_wait 1
 	anim_ret
 
+BattleAnim2_TwinBeam:
+	; ported from Pokemon Coral: a psychic beam streaks from the user to the
+	; target and shakes the screen. Coral fires both beams in one animation;
+	; here each hit fires one, the second from a slightly lower angle.
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_PSYCHO_BOOST_2
+	anim_1gfx ANIM_GFX_BEAM
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW_FULL_SHIFT, $0, $2, $0
+	anim_sound 6, 2, SFX_LEER
+	anim_jumpif $1, .second_beam
+	anim_obj ANIM_OBJ_LEER, 72, 84, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_LEER, 88, 76, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_LEER, 104, 68, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_LEER, 120, 60, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_LEER_TIP, 130, 54, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $2, $0
+	anim_wait 24
+	anim_ret
+
+.second_beam
+	anim_obj ANIM_OBJ_LEER, 64, 80, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_LEER, 80, 72, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_LEER, 96, 64, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_LEER, 112, 56, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_LEER_TIP, 122, 50, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $2, $0
+	anim_wait 24
+	anim_ret
+
 BattleAnim2_RockWrecker:
 	; Ported from Polished Coral: rocks circle in as the user gathers a rock
 	; that grows into a huge boulder, which rises, hovers and is launched at
@@ -241,26 +277,70 @@ BattleAnim2_RockWrecker:
 	anim_ret
 
 
+BattleAnim2_MeteorMash:
+	; Bullet Punch's flurry of fast steel punches, each one bursting into
+	; stars, then a final comet blow that scatters a ring of stars
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_STARS
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $1, $0
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_BULLET_PUNCH, 140, 44, $0
+	anim_obj ANIM_OBJ_STAR_BURST, 140, 44, $28
+	anim_wait 3
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_BULLET_PUNCH, 112, 46, $0
+	anim_obj ANIM_OBJ_STAR_BURST, 112, 46, $9c
+	anim_wait 3
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_BULLET_PUNCH, 150, 60, $0
+	anim_obj ANIM_OBJ_STAR_BURST, 150, 60, $10
+	anim_wait 3
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_BULLET_PUNCH, 120, 30, $0
+	anim_obj ANIM_OBJ_STAR_BURST, 120, 30, $d0
+	anim_wait 3
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_BULLET_PUNCH, 116, 64, $0
+	anim_obj ANIM_OBJ_STAR_BURST, 116, 64, $e8
+	anim_wait 3
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_BULLET_PUNCH, 132, 68, $0
+	anim_obj ANIM_OBJ_STAR_BURST, 132, 68, $50
+	anim_wait 8
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+.loop
+	anim_obj ANIM_OBJ_STAR_BURST, 136, 56, $5c
+	anim_wait 2
+	anim_obj ANIM_OBJ_STAR_BURST, 136, 56, $e8
+	anim_wait 2
+	anim_obj ANIM_OBJ_STAR_BURST, 136, 56, $d0
+	anim_wait 2
+	anim_obj ANIM_OBJ_STAR_BURST, 136, 56, $1c
+	anim_wait 2
+	anim_loop 2, .loop
+	anim_wait 24
+	anim_ret
+
 BattleAnim2_FellStinger:
-	; Poison Sting with a large stinger. Once it lands in the target, one pass
-	; of the Extrasensory effect plays, with the paralysis sound.
+	; Poison Sting with a large stinger. Once it lands in the target, a band of
+	; paralysis lightning wraps around the target and crackles while it shakes.
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE
-	anim_2gfx ANIM_GFX_HORN, ANIM_GFX_STATUS
+	anim_2gfx ANIM_GFX_HORN, ANIM_GFX_LIGHTNING
 	anim_call BattleAnim2_UserObj_2Row
 	anim_sound 63, 1, SFX_DEEP_POISON_STING
 	anim_obj ANIM_OBJ_LARGE_NEEDLE,   8, 0,  11, 4, $13
 	anim_wait 23
 	anim_obj ANIM_OBJ_LARGE_STUCK_NEEDLE, 132, 58, $0
 	anim_sound 63, 1, SFX_ZAP_CANNON
-	anim_obj ANIM_OBJ_PARALYZED, 116, 56, $42
-	anim_obj ANIM_OBJ_PARALYZED, 148, 56, $c2
+	anim_obj ANIM_OBJ_THUNDER_WAVE, 136, 52, $0
 	anim_bgp $1b
 	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
-	anim_wait 14
+	anim_wait 8
+	anim_incobj 4
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE_BIG, 136, 52, $0
+	anim_wait 16
 	anim_sound 63, 1, SFX_ZAP_CANNON
-	anim_obj ANIM_OBJ_PARALYZED, 124, 48, $42
-	anim_obj ANIM_OBJ_PARALYZED, 140, 64, $c2
-	anim_wait 10
 	anim_wait 26
 	anim_call BattleAnim2_ShowMon_1
 	anim_bgp $e4
@@ -1734,36 +1814,48 @@ BattleAnim2_BitterMalice:
 	anim_ret
 
 BattleAnim2_Infestation:
-	; a swarm of bugs: Fire Spin's whirling stream in bug green pours onto
-	; the target and circles it, then the swarm buzzes out all around it
-	; while the screen shakes.
-	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_GREEN
-	anim_2gfx ANIM_GFX_FIRE, ANIM_GFX_BUG_BUZZ
-.stream
-	anim_sound 6, 2, SFX_BIND
-	anim_obj ANIM_OBJ_FIRE_SPIN,   8, 0,  11, 0, $4
-	anim_wait 2
-	anim_sound 6, 2, SFX_BIND
-	anim_obj ANIM_OBJ_FIRE_SPIN,   8, 0,  12, 0, $3
-	anim_wait 2
-	anim_sound 6, 2, SFX_BIND
-	anim_obj ANIM_OBJ_FIRE_SPIN,   8, 0,  11, 0, $3
-	anim_wait 2
-	anim_sound 6, 2, SFX_BIND
-	anim_obj ANIM_OBJ_FIRE_SPIN,   8, 0,  12, 0, $4
-	anim_wait 2
-	anim_loop 2, .stream
-	anim_wait 48
+	; a swarm of bugs: grey scent puffs drift over the target, then buzzing
+	; insects appear one by one right on it and crawl all over it in small,
+	; fast loops; the swarm swells, the screen shakes and Bug Buzz waves
+	; ripple out from the target.
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_GRAY
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_PALE_LIME
+	anim_3gfx ANIM_GFX_INFESTATION, ANIM_GFX_MISC, ANIM_GFX_BUG_BUZZ
+	anim_sound 0, 1, SFX_SWEET_SCENT_2
+	anim_obj ANIM_OBJ_COTTON, 136, 40, $15
+	anim_obj ANIM_OBJ_COTTON, 136, 40, $35
+	anim_wait 8
+	anim_sound 0, 1, SFX_INFESTATION
+	anim_obj ANIM_OBJ_INFESTATION_BUG, 132, 44, $06
+	anim_wait 4
+	anim_obj ANIM_OBJ_INFESTATION_BUG, 118, 58, $45
+	anim_wait 4
+	anim_obj ANIM_OBJ_INFESTATION_BUG, 148, 32, $86
+	anim_wait 4
+	anim_obj ANIM_OBJ_INFESTATION_BUG, 146, 60, $c5
+	anim_wait 4
+	anim_obj ANIM_OBJ_INFESTATION_BUG, 120, 36, $26
+	anim_wait 4
+	anim_obj ANIM_OBJ_INFESTATION_BUG, 154, 48, $65
+	anim_wait 8
+	anim_sound 0, 1, SFX_INFESTATION
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $0
+.buzz
+	anim_obj ANIM_OBJ_BUG_BUZZ, 124, 52, $28
+	anim_wait 8
+	anim_obj ANIM_OBJ_BUG_BUZZ, 140, 60, $38
+	anim_wait 8
+	anim_loop 3, .buzz
+	anim_sound 0, 1, SFX_INFESTATION
+.buzz2
+	anim_obj ANIM_OBJ_BUG_BUZZ, 124, 52, $28
+	anim_wait 8
+	anim_obj ANIM_OBJ_BUG_BUZZ, 140, 60, $38
+	anim_wait 8
+	anim_loop 2, .buzz2
+	anim_wait 8
 	anim_clearobjs
 	anim_wait 1
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $2, $0
-.buzz
-	anim_sound 0, 1, SFX_BIND
-	anim_obj ANIM_OBJ_BUG_BUZZ, 124, 52, $28
-	anim_obj ANIM_OBJ_BUG_BUZZ, 140, 60, $38
-	anim_wait 6
-	anim_loop 4, .buzz
-	anim_wait 32
 	anim_ret
 
 BattleAnim2_WaveCrash:
@@ -1836,4 +1928,300 @@ BattleAnim2_WaveCrash:
 	anim_obj ANIM_OBJ_HIT_YFIX, 136, 48, $0
 	anim_wait 34
 	anim_clearobjs
+	anim_ret
+
+BattleAnim2_Accelerock:
+	; Quick Attack's dash, then the user slams in and rocks burst off the target
+	anim_3gfx ANIM_GFX_SPEED, ANIM_GFX_HIT, ANIM_GFX_ROCKS
+	anim_sound 0, 0, SFX_MENU
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, $1, $0
+	; Quick Attack's speed lines (BattleAnimSub_QuickAttack is in another bank)
+	anim_obj ANIM_OBJ_SPEED_LINE, 24, 88, $2
+	anim_obj ANIM_OBJ_SPEED_LINE, 32, 88, $1
+	anim_obj ANIM_OBJ_SPEED_LINE, 40, 88, $0
+	anim_obj ANIM_OBJ_SPEED_LINE, 48, 88, $80
+	anim_obj ANIM_OBJ_SPEED_LINE, 56, 88, $81
+	anim_obj ANIM_OBJ_SPEED_LINE, 64, 88, $82
+	anim_wait 12
+	anim_sound 0, 1, SFX_STRENGTH
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
+	anim_obj ANIM_OBJ_HIT_YFIX, -15, 0,   7, 0, $0
+	anim_obj ANIM_OBJ_SMALL_ROCK,  16, 0,   8, 0, $40
+	anim_wait 2
+	anim_obj ANIM_OBJ_BIG_ROCK,  15, 0,   8, 4, $30
+	anim_wait 2
+	anim_sound 0, 1, SFX_STRENGTH
+	anim_obj ANIM_OBJ_SMALL_ROCK, -13, 0,   8, 4, $30
+	anim_wait 8
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
+	anim_wait 32
+	anim_ret
+
+BattleAnim2_FakeTears:
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_WATER
+	anim_1gfx ANIM_GFX_MISC_2
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
+.loop
+	anim_sound 0, 0, SFX_BUBBLE_BEAM
+	anim_obj ANIM_OBJ_DROPLET_R, 60, 80, $3b
+	anim_obj ANIM_OBJ_DROPLET_L, 48, 80, $24
+	anim_wait 12
+	anim_loop 4, .loop
+	anim_wait 24
+	anim_incbgeffect ANIM_BG_WOBBLE_MON
+	anim_call BattleAnim2_ShowMon_0
+	anim_ret
+
+BattleAnim2_MetalSound:
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_METALLIC
+	anim_1gfx ANIM_GFX_PSYCHIC
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $1, $30
+	anim_sound 6, 2, SFX_SCREECH
+.loop
+	anim_obj ANIM_OBJ_WAVE,   8, 0,  11, 0, $2
+	anim_wait 3
+	anim_loop 4, .loop
+	anim_wait 8
+	anim_sound 6, 2, SFX_METRONOME
+.loop2
+	anim_obj ANIM_OBJ_WAVE,   8, 0,  11, 0, $2
+	anim_wait 3
+	anim_loop 4, .loop2
+	anim_wait 56
+	anim_ret
+
+BattleAnim2_Captivate:
+	anim_1gfx ANIM_GFX_OBJECTS
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
+	anim_sound 0, 0, SFX_ATTRACT
+	anim_obj ANIM_OBJ_HEART,   8, 0,  10, 0, $0
+	anim_wait 32
+	anim_incbgeffect ANIM_BG_WOBBLE_MON
+	anim_call BattleAnim2_ShowMon_0
+.loop
+	anim_sound 0, 1, SFX_ATTRACT
+	anim_obj ANIM_OBJ_ATTRACT,   5, 4,  10, 0, $2
+	anim_wait 8
+	anim_loop 4, .loop
+	anim_wait 96
+	anim_ret
+
+BattleAnim2_FakeOut:
+	; Two hands clap right in front of the target, which flinches
+	anim_2gfx ANIM_GFX_OBJECTS, ANIM_GFX_HIT
+	anim_obj ANIM_OBJ_ENCORE_HAND, 128, 48, $90
+	anim_obj ANIM_OBJ_ENCORE_HAND, 128, 48, $10
+	anim_sound 0, 1, SFX_ENCORE
+	anim_wait 16
+	anim_obj ANIM_OBJ_HIT_YFIX, 128, 48, $0
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $1, $0
+	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
+	anim_sound 0, 1, SFX_DOUBLE_SLAP
+	anim_wait 24
+	anim_incbgeffect ANIM_BG_WOBBLE_MON
+	anim_call BattleAnim2_ShowMon_0
+	anim_ret
+
+BattleAnim2_VictoryDance:
+	; Quiver Dance's slot as Victory Dance: four yellow stars circle the
+	; user as it dances, then burst outwards.
+	anim_1gfx ANIM_GFX_STARS
+	anim_call BattleAnim2_UserObj_1Row
+	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
+	anim_sound 0, 0, SFX_SWORDS_DANCE
+	anim_obj ANIM_OBJ_VICTORY_STAR, 44, 84, $1a
+	anim_obj ANIM_OBJ_VICTORY_STAR, 44, 84, $9a
+	anim_wait 16
+	anim_obj ANIM_OBJ_VICTORY_STAR, 44, 84, $1a
+	anim_obj ANIM_OBJ_VICTORY_STAR, 44, 84, $9a
+.loop
+	anim_sound 0, 0, SFX_SHINE
+	anim_wait 16
+	anim_loop 5, .loop
+	anim_incbgeffect ANIM_BG_WOBBLE_MON
+	anim_call BattleAnim2_ShowMon_1
+	anim_clearobjs
+	anim_sound 0, 0, SFX_METRONOME
+	anim_obj ANIM_OBJ_VICTORY_STAR_BURST, 44, 84, $0
+	anim_obj ANIM_OBJ_VICTORY_STAR_BURST, 44, 84, $8
+	anim_obj ANIM_OBJ_VICTORY_STAR_BURST, 44, 84, $10
+	anim_obj ANIM_OBJ_VICTORY_STAR_BURST, 44, 84, $18
+	anim_obj ANIM_OBJ_VICTORY_STAR_BURST, 44, 84, $20
+	anim_obj ANIM_OBJ_VICTORY_STAR_BURST, 44, 84, $28
+	anim_obj ANIM_OBJ_VICTORY_STAR_BURST, 44, 84, $30
+	anim_obj ANIM_OBJ_VICTORY_STAR_BURST, 44, 84, $38
+	anim_wait 24
+	anim_clearobjs
+	anim_ret
+
+BattleAnim2_NoRetreat:
+	; Quiver Dance's slot as No Retreat: the user glows as fighting spirit
+	; rises around it, then lets out a war cry that shakes the screen.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BULK_UP
+	anim_1gfx ANIM_GFX_SPEED
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT, $0, $1, $40
+.loop
+	anim_call BattleAnim2_NoRetreatFocus
+	anim_loop 3, .loop
+	anim_wait 8
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT
+	anim_call BattleAnim2_ShowMon_0
+	anim_cry $1
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
+	anim_sound 0, 0, SFX_HORN_ATTACK
+	anim_wait 24
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
+	anim_sound 0, 0, SFX_HORN_ATTACK
+	anim_wait 32
+	anim_ret
+
+BattleAnim2_NoRetreatFocus:
+	anim_sound 0, 0, SFX_SWORDS_DANCE
+	anim_obj ANIM_OBJ_FOCUS,   5, 4,  13, 4, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS,   4, 4,  13, 4, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS,   6, 4,  13, 4, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS,   3, 4,  13, 4, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS,   7, 4,  13, 4, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS,   2, 4,  13, 4, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS,   8, 4,  13, 4, $8
+	anim_wait 2
+	anim_ret
+
+BattleAnim2_WyvernCry:
+	; Quiver Dance's slot as Wyvern Cry: dragon flames swirl up around the
+	; user, then it roars, sending sound waves out as the screen shakes.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGONBREATH
+	anim_2gfx ANIM_GFX_CHARGE, ANIM_GFX_NOISE
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+.loop
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_DRAGON_DANCE, 48, 104, $0
+	anim_wait 8
+	anim_loop 6, .loop
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 48
+	anim_cry $1
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
+.roar
+	anim_obj ANIM_OBJ_SOUND,   8, 0,   9, 4, $0
+	anim_obj ANIM_OBJ_SOUND,   8, 0,  11, 0, $1
+	anim_obj ANIM_OBJ_SOUND,   8, 0,  12, 4, $2
+	anim_wait 16
+	anim_loop 3, .roar
+	anim_wait 16
+	anim_ret
+
+BattleAnim2_MysticFire:
+; Psychic fire: the user focuses, psychic energy converges on the target,
+; and the target bursts into mystic flames where it stands. No projectile.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PINK
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_PINK
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_PURPLE
+	anim_3gfx ANIM_GFX_FIRE, ANIM_GFX_SHINE, ANIM_GFX_CHARGE
+	; the user focuses its mind
+	anim_sound 0, 0, SFX_PSYCHIC
+	anim_obj ANIM_OBJ_GLIMMER, 44, 96, $0
+	anim_wait 24
+	; psychic energy converges on the target
+	anim_bgeffect ANIM_BG_PSYCHIC, $0, $0, $0
+	anim_sound 0, 1, SFX_PSYCHIC
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $38
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $20
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $8
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $10
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $28
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $18
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $30
+	anim_wait 16
+	anim_clearobjs
+	; the target ignites in mystic flames
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGON_FIRE
+.loop
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $0
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $10
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $20
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $30
+	anim_wait 8
+	anim_loop 3, .loop
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_BURNED, 116, 52, $10
+	anim_obj ANIM_OBJ_BURNED, 148, 52, $90
+	anim_wait 32
+	anim_incbgeffect ANIM_BG_PSYCHIC
+	anim_wait 16
+	anim_clearobjs
+	anim_ret
+
+BattleAnim2_LuminaCrash:
+	; Ported from Polished Coral: light gathers on the user and bursts out in
+	; a pulsing flash that throws off sparks, the user glints, then the same
+	; burst of light crashes onto the target as the screen flashes and shakes.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PSYCHO_BOOST_2
+	anim_2gfx ANIM_GFX_LUMINA_CRASH, ANIM_GFX_SHINE
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_sound 0, 0, SFX_PSYBEAM
+	anim_obj ANIM_OBJ_LUMINA_CRASH_GATHER, 48, 96, $0
+	anim_wait 16
+	anim_clearobjs
+	anim_obj ANIM_OBJ_LUMINA_CRASH, 48, 96, $0
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 48, 96, $0
+	anim_wait 2
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 48, 96, $28
+	anim_wait 2
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 48, 96, $30
+	anim_wait 2
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 48, 96, $38
+	anim_wait 2
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 48, 96, $20
+	anim_wait 2
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 48, 96, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 48, 96, $18
+	anim_wait 2
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 48, 96, $4
+	anim_wait 64
+	anim_clearobjs
+	anim_sound 0, 0, SFX_RAGE
+	anim_obj ANIM_OBJ_GLIMMER, 48, 80, $0
+	anim_wait 16
+	anim_bgeffect ANIM_BG_CYCLE_BGPALS_INVERTED, $0, $4, $0
+	anim_sound 0, 1, SFX_BIND
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $14, $2, $0
+	anim_obj ANIM_OBJ_LUMINA_CRASH, 136, 56, $0
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $0
+	anim_wait 2
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $28
+	anim_wait 2
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $30
+	anim_wait 2
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $38
+	anim_wait 2
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $20
+	anim_wait 2
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $18
+	anim_wait 2
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $4
+	anim_wait 64
 	anim_ret

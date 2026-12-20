@@ -91,7 +91,7 @@ Route4TutorIronHeadScript:
 	writetext Text_Route4Tutor1Question
 	yesorno
 	iffalsefwd .TutorRefused
-	setval IRON_HEAD
+	setval IRON_HEAD_HYPER_FANG
 	writetext ClearText
 	special Special_MoveTutor
 	ifequalfwd $0, .TeachMove

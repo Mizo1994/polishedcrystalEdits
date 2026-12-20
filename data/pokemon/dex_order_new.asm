@@ -449,4 +449,9 @@ NewPokedexOrder:
 	dp TYRANTRUM
 	dp AMAURA
 	dp AURORUS
+	dp TINKATINK
+	dp TINKATUFF
+	dp TINKATON
+	dp ROCKRUFF
+	dp LYCANROC
 	assert_table_length NUM_POKEMON

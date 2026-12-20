@@ -390,14 +390,17 @@ GetMoveDesc:
 	ret
 
 .not_recover
-	cp DRILL_PECK_LEAF_BLADE
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	jr nz, .not_drill_peck
-	; Drill Peck's slot doubles as Leaf Blade
+	; Drill Peck's slot doubles as Leaf Blade and Meteor Mash
 	farcall GetDrillPeckFormIndex
 	and a
 	ld hl, DrillPeckDescription
 	ret z
+	dec a
 	ld hl, LeafBladeDescription
+	ret z
+	ld hl, MeteorMashDescription
 	ret
 
 .not_drill_peck
@@ -505,6 +508,42 @@ GetMoveDesc:
 	ret
 
 .not_rock_throw
+	cp ICE_SHARD_BULLET_PUNCH
+	jr nz, .not_ice_shard
+	; Ice Shard's slot doubles as Bullet Punch and Accelerock
+	farcall GetIceShardFormIndex
+	and a
+	ld hl, IceShardDescription
+	ret z
+	dec a
+	ld hl, BulletPunchDescription
+	ret z
+	ld hl, AccelerockDescription
+	ret
+
+.not_ice_shard
+	cp SHADOW_SNEAK_MACH_PUNCH
+	jr nz, .not_shadow_sneak
+	; Shadow Sneak's slot doubles as Mach Punch
+	farcall GetShadowSneakFormIndex
+	and a
+	ld hl, ShadowSneakDescription
+	ret z
+	ld hl, MachPunchDescription
+	ret
+
+.not_shadow_sneak
+	cp FAKE_TEARS_METAL_SOUND
+	jr nz, .not_fake_tears
+	; Fake Tears' slot doubles as Metal Sound
+	farcall GetFakeTearsFormIndex
+	and a
+	ld hl, FakeTearsDescription
+	ret z
+	ld hl, MetalSoundDescription
+	ret
+
+.not_fake_tears
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer
 	; Gigaton Hammer's slot doubles as Meteor Assault and Rock Wrecker
@@ -519,6 +558,72 @@ GetMoveDesc:
 	ret
 
 .not_gigaton_hammer
+	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	jr nz, .not_quiver_dance
+	; Quiver Dance's slot doubles as Victory Dance, No Retreat and Wyvern Cry
+	farcall GetQuiverDanceFormIndex
+	and a
+	ld hl, QuiverDanceDescription
+	ret z
+	dec a
+	ld hl, VictoryDanceDescription
+	ret z
+	dec a
+	ld hl, NoRetreatDescription
+	ret z
+	ld hl, WyvernCryDescription
+	ret
+
+.not_quiver_dance
+	cp FIRE_PUNCH_FIRE_FANG
+	jr z, .elem_fang
+	cp ICE_PUNCH_ICE_FANG
+	jr z, .elem_fang
+	cp THUNDERPUNCH_THUNDER_FANG
+	jr nz, .not_elem_punch
+.elem_fang
+	; The elemental Punch slots are Fangs (with a flinch chance) for ElemFangUsers
+	push af
+	farcall GetElemFangFormIndex
+	and a
+	jr z, .elem_punch
+	pop af
+	cp FIRE_PUNCH_FIRE_FANG
+	ld hl, FireFangDescription
+	ret z
+	cp ICE_PUNCH_ICE_FANG
+	ld hl, IceFangDescription
+	ret z
+	ld hl, ThunderFangDescription
+	ret
+
+.elem_punch
+	pop af
+	jr .regular
+
+.not_elem_punch
+	cp FIERY_DANCE_LUMINA_CRASH
+	jr nz, .not_fiery_dance
+	; Fiery Dance's slot doubles as Lumina Crash
+	farcall GetFieryDanceFormIndex
+	and a
+	ld hl, FieryDanceDescription
+	ret z
+	ld hl, LuminaCrashDescription
+	ret
+
+.not_fiery_dance
+	cp MUD_SLAP_TWIN_BEAM
+	jr nz, .not_mud_slap
+	; Mud-Slap's slot doubles as Twin Beam
+	farcall GetMudSlapFormIndex
+	and a
+	ld hl, MudSlapDescription
+	ret z
+	ld hl, TwinBeamDescription
+	ret
+
+.not_mud_slap
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

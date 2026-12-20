@@ -91,10 +91,10 @@ BattleAnimFrameData:
 	dw .Frameset_58 ; 58
 	dw .Frameset_59 ; 59
 	dw .Frameset_RockWreckerGrow ; BATTLEANIMFRAMESET_ROCK_WRECKER_GROW (was unused 5a)
-	dw .Frameset_5b ; 5b
+	dw .Frameset_LuminaCrash ; BATTLEANIMFRAMESET_LUMINA_CRASH (was unused 5b)
 	dw .Frameset_5c ; 5c
 	dw .Frameset_5d ; 5d
-	dw .Frameset_5e ; 5e
+	dw .Frameset_LuminaCrashTiny ; BATTLEANIMFRAMESET_LUMINA_CRASH_TINY (was unused 5e)
 	dw .Frameset_5f ; 5f
 	dw .Frameset_60 ; 60
 	dw .Frameset_61 ; 61
@@ -860,9 +860,11 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_1C, 58
 	battleoamdelete
 
-.Frameset_5b:
-	battleoamframe BATTLEANIMOAMSET_6E,  8, B_OAM_YFLIP
-	battleoamend
+.Frameset_LuminaCrash:
+	; a pulsing burst of light (ported from Polished Coral)
+	battleoamframe BATTLEANIMOAMSET_07,  2
+	battleoamframe BATTLEANIMOAMSET_00,  2
+	battleoamrestart
 
 .Frameset_5c:
 	battleoamframe BATTLEANIMOAMSET_18,  4
@@ -877,9 +879,13 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_75,  4
 	battleoamrestart
 
-.Frameset_5e:
-	battleoamframe BATTLEANIMOAMSET_14,  8
-	battleoamend
+.Frameset_LuminaCrashTiny:
+	; twinkling sparks thrown out of the burst (ported from Polished Coral)
+REPT 5
+	battleoamframe BATTLEANIMOAMSET_20,  2
+	battleoamframe BATTLEANIMOAMSET_54,  2
+ENDR
+	battleoamdelete
 
 .Frameset_7a:
 	battleoamframe BATTLEANIMOAMSET_74,  3

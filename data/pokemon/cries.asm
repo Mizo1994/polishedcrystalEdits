@@ -456,4 +456,9 @@ PokemonCries::
 	mon_cry CRY_RHYDON,          $010,   $160 ; Tyrantrum
 	mon_cry CRY_LAPRAS,          $0a0,   $0c0 ; Amaura
 	mon_cry CRY_LAPRAS,          $020,   $140 ; Aurorus
+	mon_cry CRY_CLEFAIRY,       $0f0,   $081 ; Tinkatink
+	mon_cry CRY_CLEFAIRY,       $0a0,   $0a0 ; Tinkatuff
+	mon_cry CRY_CLEFAIRY,       $040,   $0c0 ; Tinkaton
+	mon_cry CRY_GROWLITHE,     $0a0,   $0c0 ; Rockruff
+	mon_cry CRY_GROWLITHE,    -$040,   $140 ; Lycanroc
 	assert_table_length NUM_SPECIES

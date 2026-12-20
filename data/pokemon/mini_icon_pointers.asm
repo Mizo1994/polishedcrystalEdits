@@ -453,6 +453,11 @@ MiniIconPointers:
 	mini_icon Tyrantrum
 	mini_icon Amaura
 	mini_icon Aurorus
+	mini_icon Tinkatink
+	mini_icon Tinkatuff
+	mini_icon Tinkaton
+	mini_icon Rockruff
+	mini_icon Lycanroc
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB
@@ -566,5 +571,7 @@ endr
 
 	mini_icon UrsalunaBloodmoon
 	mini_icon MeowsticFemale
+	mini_icon LycanrocMidnight
+	mini_icon LycanrocDusk
 
 	assert_table_length NUM_UNIQUE_POKEMON

@@ -138,7 +138,7 @@ ENDM
 	add_mt HYPER_VOICE  ; $5e
 	add_mt ICE_PUNCH_ICE_FANG    ; $5f
 	add_mt ICY_WIND     ; $60
-	add_mt IRON_HEAD    ; $61
+	add_mt IRON_HEAD_HYPER_FANG    ; $61
 	add_mt KNOCK_OFF    ; $62
 	add_mt PAY_DAY      ; $63
 	add_mt ROLLOUT      ; $64

@@ -84,7 +84,7 @@ AnimObjGFX:
 	battleanimgfx  9, AnimObjHit2GFX
 	battleanimgfx  6, AnimObjIcicleCrashGFX
 	battleanimgfx 28, AnimObjVoltSwitchGFX
-	battleanimgfx 16, AnimObjPsystrikeGFX
+	battleanimgfx 16, AnimObjPsyshockGFX
 	battleanimgfx 18, AnimObjHurricaneGFX
 	battleanimgfx 12, AnimObjWaterBallGFX
 	battleanimgfx 10, AnimObjBeamSolarGFX
@@ -103,6 +103,8 @@ AnimObjGFX:
 	battleanimgfx 12, AnimObjDragonDartsGFX
 	battleanimgfx  9, AnimObjWoodHammerGFX
 	battleanimgfx 16, AnimObjHugeRockGFX
+	battleanimgfx  2, AnimObjInfestationGFX
+	battleanimgfx  8, AnimObjLuminaCrashGFX
 	assert_table_length NUM_ANIM_GFX + 1
 
 AnimBallObjGFX:

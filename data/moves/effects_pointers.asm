@@ -164,4 +164,8 @@ MoveEffectsPointers:
 	dw Taunt
 	dw ArmorCannonEffect
 	dw CrabhammerEffect
+	dw FakeOut
+	dw RandomUpHit
+	dw DrillPeckEffect
+	dw LuminaCrashEffect
 	assert_table_length NUM_MOVE_EFECTS

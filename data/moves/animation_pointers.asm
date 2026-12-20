@@ -142,7 +142,7 @@ BattleAnimations::
 	fardw2 BattleAnim2_Wish
 	fardw BattleAnim_DreamEater
 	fardw BattleAnim_PoisonJab
-	fardw BattleAnim_BulletPunch
+	fardw2 BattleAnim2_FakeTears
 	fardw BattleAnim_LeechLife
 	fardw BattleAnim_DrainKiss
 	fardw BattleAnim_BraveBird
@@ -160,7 +160,7 @@ BattleAnimations::
 	fardw BattleAnim_Bonemerang
 	fardw BattleAnim_Rest
 	fardw BattleAnim_RockSlide
-	fardw BattleAnim_HyperFang
+	fardw2 BattleAnim2_Captivate
 	fardw BattleAnim_BulkUp
 	fardw2 BattleAnim2_Overheat
 	fardw BattleAnim_TriAttack
@@ -185,7 +185,7 @@ BattleAnimations::
 	fardw BattleAnim_ShadowSneak
 	fardw BattleAnim_IceShard
 	fardw BattleAnim_Protect
-	fardw BattleAnim_MachPunch
+	fardw2 BattleAnim2_FakeOut
 	fardw BattleAnim_ScaryFace
 	fardw BattleAnim_FeintAttack
 	fardw2 BattleAnim2_ShockWave
@@ -219,14 +219,14 @@ BattleAnimations::
 	fardw BattleAnim_SleepTalk
 	fardw BattleAnim_HealBell
 	fardw BattleAnim_Return
-	fardw BattleAnim_Psystrike
+	fardw BattleAnim_Psyshock
 	fardw BattleAnim_BugBuzz
 	fardw BattleAnim_Safeguard
 	fardw BattleAnim_PainSplit
 	fardw BattleAnim_SacredFire
 	fardw BattleAnim_Magnitude
 	fardw BattleAnim_Dynamicpunch
-	fardw BattleAnim_MysticFire
+	fardw2 BattleAnim2_MysticFire
 	fardw BattleAnim_Dragonbreath
 	fardw BattleAnim_BatonPass
 	fardw BattleAnim_Encore
@@ -317,6 +317,17 @@ endc
 	fardw2 BattleAnim2_WaveCrash
 	fardw2 BattleAnim2_MeteorAssault
 	fardw2 BattleAnim2_RockWrecker
+	fardw BattleAnim_BulletPunch
+	fardw BattleAnim_MachPunch
+	fardw BattleAnim_HyperFang
+	fardw2 BattleAnim2_Accelerock
+	fardw2 BattleAnim2_MetalSound
+	fardw2 BattleAnim2_VictoryDance
+	fardw2 BattleAnim2_NoRetreat
+	fardw2 BattleAnim2_WyvernCry
+	fardw2 BattleAnim2_MeteorMash
+	fardw2 BattleAnim2_LuminaCrash
+	fardw2 BattleAnim2_TwinBeam
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

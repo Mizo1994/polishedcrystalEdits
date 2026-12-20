@@ -41,7 +41,7 @@
 	const TACKLE_SCRATCH ; $21 (Tackle, or Scratch for ScratchUsers)
 	const BODY_SLAM     ; $22
 	const WRAP          ; $23
-	const QUIVER_DANCE ; $24
+	const QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY ; $24 (Victory Dance, No Retreat or Wyvern Cry for some Pokemon)
 	const THRASH        ; $25
 	const DOUBLE_EDGE   ; $26
 	const HAIL          ; $27
@@ -70,7 +70,7 @@
 	const AURORA_BEAM   ; $3e
 	const HYPER_BEAM    ; $3f
 	const PECK          ; $40
-	const DRILL_PECK_LEAF_BLADE    ; $41
+	const DRILL_PECK_LEAF_BLADE_METEOR_MASH ; $41 (Leaf Blade or Meteor Mash for some Pokemon)
 	const CLOSE_COMBAT  ; $42
 	const LOW_KICK      ; $43
 	const COUNTER       ; $44
@@ -135,7 +135,7 @@
 	const WATERFALL     ; $7f
 	const ICICLE_CRASH  ; $80
 	const SWIFT         ; $81
-	const IRON_HEAD     ; $82
+	const IRON_HEAD_HYPER_FANG ; $82 (Hyper Fang for some Pokemon)
 	const ICICLE_SPEAR  ; $83
 	const BULLDOZE      ; $84
 	const AMNESIA       ; $85
@@ -145,11 +145,11 @@
 	const WISH          ; $89 (was a free slot; Mirror Shot is now OCTAZOOKA_MIRROR_SHOT for Mirror Shot users)
 	const DREAM_EATER   ; $8a
 	const POISON_JAB    ; $8b
-	const BULLET_PUNCH  ; $8c
+	const FAKE_TEARS_METAL_SOUND ; $8c (Metal Sound for some Pokemon)
 	const LEECH_LIFE_HORN_LEECH_BITTER_BLADE    ; $8d
 	const DRAINING_KISS ; $8e
 	const BRAVE_BIRD    ; $8f
-	const FIERY_DANCE ; $90
+	const FIERY_DANCE_LUMINA_CRASH ; $90
 	const WATER_PULSE   ; $91
 	const DIZZY_PUNCH   ; $92
 	const POISON_FANG   ; $93
@@ -163,7 +163,7 @@
 	const BONEMERANG_DRAGON_DARTS    ; $9b
 	const REST          ; $9c
 	const ROCK_SLIDE    ; $9d
-	const HYPER_FANG    ; $9e
+	const CAPTIVATE     ; $9e
 	const BULK_UP       ; $9f
 	const OVERHEAT_LEAF_DRACO ; $a0 (Overheat; Leaf Storm for Grass, Draco Meteor for Dragon)
 	const TRI_ATTACK    ; $a1
@@ -185,16 +185,16 @@
 	const AEROBLAST     ; $b1
 	const SEED_BOMB     ; $b2
 	const REVERSAL      ; $b3
-	const SHADOW_SNEAK      ; $b4
-	const ICE_SHARD     ; $b5
+	const SHADOW_SNEAK_MACH_PUNCH ; $b4 (Mach Punch for some Pokemon)
+	const ICE_SHARD_BULLET_PUNCH ; $b5 (Bullet Punch for some Pokemon)
 	const PROTECT       ; $b6
-	const MACH_PUNCH    ; $b7
+	const FAKE_OUT      ; $b7
 	const SCARY_FACE_STRING_SHOT ; $b8 (String Shot for bug Pokemon)
 	const FEINT_ATTACK  ; $b9
 	const SHOCKWAVE   ; $ba
 	const BELLY_DRUM    ; $bb
 	const SLUDGE_BOMB   ; $bc
-	const MUD_SLAP      ; $bd
+	const MUD_SLAP_TWIN_BEAM ; $bd (Mud-Slap; Twin Beam for some Pokemon)
 	const OCTAZOOKA_MIRROR_SHOT     ; $be
 	const SPIKES        ; $bf
 	const ZAP_CANNON    ; $c0
@@ -222,7 +222,7 @@
 	const SLEEP_TALK    ; $d6
 	const HEAL_BELL     ; $d7
 	const RETURN        ; $d8
-	const PSYSTRIKE     ; $d9
+	const PSYSHOCK     ; $d9
 	const BUG_BUZZ      ; $da
 	const SAFEGUARD     ; $db
 	const PAIN_SPLIT    ; $dc
@@ -321,6 +321,17 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_WAVE_CRASH         ; (Flare Blitz move ID, Wave Crash users)
 	const ANIM_METEOR_ASSAULT     ; (Gigaton Hammer move ID, Meteor Assault users)
 	const ANIM_ROCK_WRECKER       ; (Gigaton Hammer move ID, Rock Wrecker users)
+	const ANIM_BULLET_PUNCH       ; (Ice Shard move ID, Bullet Punch users)
+	const ANIM_MACH_PUNCH         ; (Shadow Sneak move ID, Mach Punch users)
+	const ANIM_HYPER_FANG         ; (Iron Head move ID, Hyper Fang users)
+	const ANIM_ACCELEROCK         ; (Ice Shard move ID, Accelerock users)
+	const ANIM_METAL_SOUND        ; (Fake Tears move ID, Metal Sound users)
+	const ANIM_VICTORY_DANCE      ; (Quiver Dance move ID, Victory Dance users)
+	const ANIM_NO_RETREAT         ; (Quiver Dance move ID, No Retreat users)
+	const ANIM_WYVERN_CRY         ; (Quiver Dance move ID, Wyvern Cry users)
+	const ANIM_METEOR_MASH        ; (Drill Peck move ID, Meteor Mash users)
+	const ANIM_LUMINA_CRASH       ; (Fiery Dance move ID, Lumina Crash users)
+	const ANIM_TWIN_BEAM          ; (Mud-Slap move ID, Twin Beam users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b
