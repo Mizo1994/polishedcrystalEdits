@@ -453,6 +453,9 @@ MiniIconPointers:
 	mini_icon Tyrantrum
 	mini_icon Amaura
 	mini_icon Aurorus
+	mini_icon Tinkatink
+	mini_icon Tinkatuff
+	mini_icon Tinkaton
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

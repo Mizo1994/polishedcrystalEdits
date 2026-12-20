@@ -2182,6 +2182,21 @@ AurorusMini::     INCBIN "gfx/minis/aurorus.2bpp.lzp"
 AurorusMiniMask:: INCBIN "gfx/minis/aurorus_mask.1bpp.lzp"
 AurorusIcon::     INCBIN "gfx/icons/aurorus.2bpp.lzp"
 
+SECTION "Tinkatink Mini Icon", ROMX
+TinkatinkMini::     INCBIN "gfx/minis/tinkatink.2bpp.lzp"
+TinkatinkMiniMask:: INCBIN "gfx/minis/tinkatink_mask.1bpp.lzp"
+TinkatinkIcon::     INCBIN "gfx/icons/tinkatink.2bpp.lzp"
+
+SECTION "Tinkatuff Mini Icon", ROMX
+TinkatuffMini::     INCBIN "gfx/minis/tinkatuff.2bpp.lzp"
+TinkatuffMiniMask:: INCBIN "gfx/minis/tinkatuff_mask.1bpp.lzp"
+TinkatuffIcon::     INCBIN "gfx/icons/tinkatuff.2bpp.lzp"
+
+SECTION "Tinkaton Mini Icon", ROMX
+TinkatonMini::     INCBIN "gfx/minis/tinkaton.2bpp.lzp"
+TinkatonMiniMask:: INCBIN "gfx/minis/tinkaton_mask.1bpp.lzp"
+TinkatonIcon::     INCBIN "gfx/icons/tinkaton.2bpp.lzp"
+
 SECTION "Goomy Mini Icon", ROMX
 GoomyMini::     INCBIN "gfx/minis/goomy.2bpp.lzp"
 GoomyMiniMask:: INCBIN "gfx/minis/goomy_mask.1bpp.lzp"

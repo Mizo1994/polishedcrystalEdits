@@ -449,6 +449,9 @@ AnimationExtraPointers:
 	dw TyrantrumAnimationExtra
 	dw AmauraAnimationExtra
 	dw AurorusAnimationExtra
+	dw TinkatinkAnimationExtra
+	dw TinkatuffAnimationExtra
+	dw TinkatonAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

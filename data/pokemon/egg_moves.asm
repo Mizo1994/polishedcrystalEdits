@@ -1728,5 +1728,12 @@ AmauraEggSpeciesMoves:
 	db MAGNITUDE
 	db $ff
 
+TinkatinkEggSpeciesMoves:
+	dp TINKATINK, PLAIN_FORM
+	db ENCORE
+	db HEAL_BELL
+	db CHARM
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

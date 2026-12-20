@@ -9829,6 +9829,56 @@ endc
 	learnset 50, BLIZZARD
 	learnset 56, HYPER_BEAM
 
+	evos_attacks Tinkatink
+	evo_data EVOLVE_LEVEL, 24, TINKATUFF
+	learnset 1, GROWL
+	learnset 1, DISARM_VOICE
+	learnset 5, METAL_CLAW
+	learnset 8, THIEF
+	learnset 11, FEINT_ATTACK
+	learnset 15, DRAINING_KISS
+	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 23, ROCK_SMASH
+	learnset 27, BODY_SLAM
+	learnset 31, SWAGGER
+	learnset 35, IRON_HEAD
+	learnset 39, PLAY_ROUGH
+	learnset 43, KNOCK_OFF
+
+	evos_attacks Tinkatuff
+	evo_data EVOLVE_LEVEL, 38, TINKATON
+	learnset 1, GROWL
+	learnset 1, DISARM_VOICE
+	learnset 5, METAL_CLAW
+	learnset 8, THIEF
+	learnset 11, FEINT_ATTACK
+	learnset 15, DRAINING_KISS
+	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 23, ROCK_SMASH
+	learnset 28, BODY_SLAM
+	learnset 32, SWAGGER
+	learnset 36, IRON_HEAD
+	learnset 41, PLAY_ROUGH
+	learnset 46, KNOCK_OFF
+
+	evos_attacks Tinkaton
+	learnset 1, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	learnset 1, GROWL
+	learnset 1, DISARM_VOICE
+	learnset 5, METAL_CLAW
+	learnset 8, THIEF
+	learnset 11, FEINT_ATTACK
+	learnset 15, DRAINING_KISS
+	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 23, ROCK_SMASH
+	learnset 28, BODY_SLAM
+	learnset 32, SWAGGER
+	learnset 36, IRON_HEAD
+	learnset 40, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
+	learnset 43, PLAY_ROUGH
+	learnset 49, KNOCK_OFF
+	learnset 56, GIGA_IMPACT
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

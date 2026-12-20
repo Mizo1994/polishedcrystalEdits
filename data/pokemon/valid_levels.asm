@@ -454,4 +454,7 @@ endc
 	db  39, 100 ; Tyrantrum
 	db  20,  38 ; Amaura
 	db  39, 100 ; Aurorus
+	db   5, 100 ; Tinkatink
+	db  24, 100 ; Tinkatuff
+	db  38, 100 ; Tinkaton
 	assert_table_length NUM_SPECIES

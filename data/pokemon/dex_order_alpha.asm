@@ -395,6 +395,9 @@ AlphabeticalPokedexOrder:
 	dp TEDDIURSA
 	dp TENTACOOL
 	dp TENTACRUEL
+	dp TINKATINK
+	dp TINKATON
+	dp TINKATUFF
 	dp TOGEKISS
 	dp TOGEPI
 	dp TOGETIC

@@ -2642,6 +2642,21 @@ AurorusFrontpic: INCBIN "gfx/pokemon/aurorus/front.animated.2bpp.lzp"
 AurorusBackpic:  INCBIN "gfx/pokemon/aurorus/back.2bpp.lzp"
 AurorusFrames:   INCLUDE "gfx/pokemon/aurorus/frames.asm"
 
+SECTION "Tinkatink Pics", ROMX
+TinkatinkFrontpic: INCBIN "gfx/pokemon/tinkatink/front.animated.2bpp.lzp"
+TinkatinkBackpic:  INCBIN "gfx/pokemon/tinkatink/back.2bpp.lzp"
+TinkatinkFrames:   INCLUDE "gfx/pokemon/tinkatink/frames.asm"
+
+SECTION "Tinkatuff Pics", ROMX
+TinkatuffFrontpic: INCBIN "gfx/pokemon/tinkatuff/front.animated.2bpp.lzp"
+TinkatuffBackpic:  INCBIN "gfx/pokemon/tinkatuff/back.2bpp.lzp"
+TinkatuffFrames:   INCLUDE "gfx/pokemon/tinkatuff/frames.asm"
+
+SECTION "Tinkaton Pics", ROMX
+TinkatonFrontpic: INCBIN "gfx/pokemon/tinkaton/front.animated.2bpp.lzp"
+TinkatonBackpic:  INCBIN "gfx/pokemon/tinkaton/back.2bpp.lzp"
+TinkatonFrames:   INCLUDE "gfx/pokemon/tinkaton/frames.asm"
+
 SECTION "Goomy Pics", ROMX
 GoomyFrontpic: INCBIN "gfx/pokemon/goomy/front.animated.2bpp.lzp"
 GoomyBackpic:  INCBIN "gfx/pokemon/goomy/back.2bpp.lzp"

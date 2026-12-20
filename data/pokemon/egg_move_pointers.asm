@@ -449,6 +449,9 @@ EggSpeciesMovesPointers::
 	dw TyruntEggSpeciesMoves               ; Tyrantrum
 	dw AmauraEggSpeciesMoves               ; Amaura
 	dw AmauraEggSpeciesMoves               ; Aurorus
+	dw TinkatinkEggSpeciesMoves            ; Tinkatink
+	dw TinkatinkEggSpeciesMoves            ; Tinkatuff
+	dw TinkatinkEggSpeciesMoves            ; Tinkaton
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

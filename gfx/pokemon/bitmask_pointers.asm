@@ -449,6 +449,9 @@ BitmasksPointers:
 	dw TyrantrumBitmasks
 	dw AmauraBitmasks
 	dw AurorusBitmasks
+	dw TinkatinkBitmasks
+	dw TinkatuffBitmasks
+	dw TinkatonBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

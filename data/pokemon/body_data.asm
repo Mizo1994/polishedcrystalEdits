@@ -456,6 +456,9 @@ PokemonBodyData:
 	body_data  25, 2700, BIPEDAL_TAIL, RED    ; TYRANTRUM
 	body_data  13,  252, QUADRUPED,   BLUE   ; AMAURA
 	body_data  27, 2250, QUADRUPED,   BLUE   ; AURORUS
+	body_data   4,   89, BIPEDAL,      PINK   ; TINKATINK
+	body_data   7,  591, BIPEDAL,      PINK   ; TINKATUFF
+	body_data   7, 1128, BIPEDAL,      PINK   ; TINKATON
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)
