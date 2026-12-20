@@ -1656,7 +1656,7 @@ endc
 	learnset 19, REVERSAL ; Revenge → Sw/Sh move
 	learnset 21, KNOCK_OFF
 	learnset 25, MACH_PUNCH ; Vital Throw → egg move
-	learnset 27, BULLET_PUNCH ; Wake-Up Slap → egg move
+	learnset 27, BULLET_PUNCH_ACCELEROCK ; Wake-Up Slap → egg move
 	learnset 28, ROCK_SLIDE
 	learnset 31, THRASH ; Dual Chop → event move
 	learnset 33, CLOSE_COMBAT ; Submission → new move
@@ -1679,7 +1679,7 @@ endc
 	learnset 19, REVERSAL ; Revenge → Sw/Sh move
 	learnset 21, KNOCK_OFF
 	learnset 25, MACH_PUNCH ; Vital Throw → egg move
-	learnset 27, BULLET_PUNCH ; Wake-Up Slap → egg move
+	learnset 27, BULLET_PUNCH_ACCELEROCK ; Wake-Up Slap → egg move
 	learnset 28, ROCK_SLIDE
 	learnset 33, THRASH ; Dual Chop → event move
 	learnset 37, CLOSE_COMBAT ; Submission → new move
@@ -1703,7 +1703,7 @@ endc
 	learnset 19, REVERSAL ; Revenge → Sw/Sh TM move
 	learnset 21, KNOCK_OFF
 	learnset 25, MACH_PUNCH ; Vital Throw → egg move
-	learnset 27, BULLET_PUNCH ; Wake-Up Slap → egg move
+	learnset 27, BULLET_PUNCH_ACCELEROCK ; Wake-Up Slap → egg move
 	learnset 28, ROCK_SLIDE
 	learnset 33, THRASH ; Dual Chop → event move
 	learnset 37, CLOSE_COMBAT ; Submission → new move
@@ -2880,7 +2880,7 @@ endc
 	learnset 6, AGILITY_ROCK_POLISH
 	learnset 11, PURSUIT
 	learnset 13, MACH_PUNCH
-	learnset 17, BULLET_PUNCH
+	learnset 17, BULLET_PUNCH_ACCELEROCK
 	learnset 21, AERIAL_ACE ; Feint → new move
 	learnset 23, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	learnset 26, SEISMIC_TOSS_NIGHT_SHADE ; Vacuum Wave → RBY TM move
@@ -5320,7 +5320,7 @@ endc
 
 	evos_attacks Scizor
 	learnset 1, METAL_CLAW ; evolution move
-	learnset 1, BULLET_PUNCH
+	learnset 1, BULLET_PUNCH_ACCELEROCK
 	learnset 1, QUICK_ATTACK
 	learnset 1, LEER
 	learnset 5, FOCUS_ENERGY
@@ -7015,7 +7015,7 @@ endc
 	evo_data EVOLVE_LEVEL, 45, METAGROSS
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, BODY_SLAM
-	learnset 1, BULLET_PUNCH
+	learnset 1, BULLET_PUNCH_ACCELEROCK
 	learnset 1, CONFUSION ; evolution move
 	learnset 1, METAL_CLAW
 	learnset 1, HONE_CLAWS
@@ -7040,7 +7040,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, BODY_SLAM
 	learnset 1, CONFUSION
-	learnset 1, BULLET_PUNCH
+	learnset 1, BULLET_PUNCH_ACCELEROCK
 	learnset 1, CLOSE_COMBAT ; Hammer Arm → similar move ; evolution move
 	learnset 1, EXPLOSION
 	learnset 1, METAL_CLAW
@@ -7125,7 +7125,7 @@ endc
 	learnset 16, BULK_UP ; Work Up → similar move
 	learnset 18, GROWTH_WORK_UP
 	learnset 20, ROCK_SMASH ; Brick Break
-	learnset 24, BULLET_PUNCH ; Vacuum Wave → TM move
+	learnset 24, BULLET_PUNCH_ACCELEROCK ; Vacuum Wave → TM move
 	learnset 28, SCREECH
 	learnset 32, PROTECT
 	learnset 36, LOW_KICK ; Force Palm → new move
@@ -7141,7 +7141,7 @@ endc
 	learnset 1, QUICK_ATTACK
 	learnset 1, FRESH_SNACK_RECOVER ; Life Dew → similar move
 	learnset 1, REVERSAL
-	learnset 1, BULLET_PUNCH ; Vacuum Wave → TM move
+	learnset 1, BULLET_PUNCH_ACCELEROCK ; Vacuum Wave → TM move
 	learnset 1, FEINT_ATTACK ; Feint → new move
 	learnset 1, METAL_CLAW
 	learnset 12, COUNTER
@@ -9102,7 +9102,7 @@ endc
 	learnset 29, CRUNCH
 	learnset 33, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 37, SUCKER_PUNCH
-	learnset 41, BULLET_PUNCH
+	learnset 41, BULLET_PUNCH_ACCELEROCK
 	learnset 45, IRON_HEAD
 	learnset 49, PLAY_ROUGH
 
@@ -9649,7 +9649,7 @@ endc
 
 	evos_attacks Pangoro
 	learnset 1, NIGHT_SLASH
-	learnset 1, BULLET_PUNCH
+	learnset 1, BULLET_PUNCH_ACCELEROCK
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 1, KARATE_CHOP
@@ -9884,6 +9884,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 4, MUD_SLAP
+	learnset 6, BULLET_PUNCH_ACCELEROCK
 	learnset 8, DOUBLE_TEAM
 	learnset 12, ROCK_THROW_VINE_WHIP
 	learnset 16, HONE_CLAWS
@@ -9902,6 +9903,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 4, MUD_SLAP
+	learnset 6, BULLET_PUNCH_ACCELEROCK
 	learnset 8, DOUBLE_TEAM
 	learnset 12, ROCK_THROW_VINE_WHIP
 	learnset 16, HONE_CLAWS
@@ -9927,6 +9929,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 4, MUD_SLAP
+	learnset 6, BULLET_PUNCH_ACCELEROCK
 	learnset 8, DOUBLE_TEAM
 	learnset 12, ROCK_THROW_VINE_WHIP
 	learnset 16, HONE_CLAWS
@@ -9951,6 +9954,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 4, MUD_SLAP
+	learnset 6, BULLET_PUNCH_ACCELEROCK
 	learnset 8, DOUBLE_TEAM
 	learnset 12, ROCK_THROW_VINE_WHIP
 	learnset 16, HONE_CLAWS

@@ -49,6 +49,7 @@ INCLUDE "data/pokemon/vine_whip_users.asm"
 INCLUDE "data/pokemon/wave_crash_users.asm"
 INCLUDE "data/pokemon/meteor_assault_users.asm"
 INCLUDE "data/pokemon/rock_wrecker_users.asm"
+INCLUDE "data/pokemon/accelerock_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -435,6 +436,9 @@ MoveStatVariants:
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw RockWreckerUsers
 	db ROCK, 90
+	db BULLET_PUNCH_ACCELEROCK
+	dw AccelerockUsers
+	db ROCK, 0
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
@@ -1115,6 +1119,8 @@ MoveNameVariants:
 	dw MeteorAssaultUsers, .MeteorAssault
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw RockWreckerUsers, .RockWrecker
+	db BULLET_PUNCH_ACCELEROCK
+	dw AccelerockUsers, .Accelerock
 	db 0
 
 .Transform:   db "Transform@"
@@ -1171,6 +1177,7 @@ MoveNameVariants:
 .WaveCrash:   db "Wave Crash@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
+.Accelerock:  db "Accelerock@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1370,6 +1377,11 @@ GetFireSpinFormIndex::
 	ld hl, InfestationUsers
 	jr GetListMovesFormIndex
 
+GetBulletPunchFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Bullet Punch, 1 Accelerock.
+	ld hl, AccelerockUsers
+	jr GetListMovesFormIndex
+
 GetGigatonHammerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Gigaton Hammer, 1 Meteor Assault,
 ; 2 Rock Wrecker.
@@ -1516,6 +1528,10 @@ CheckBattleAnimSubstitution::
 	cp FLARE_BLITZ_WAVE_CRASH
 	ld de, ANIM_WAVE_CRASH
 	ld hl, WaveCrashUsers
+	jp z, .check_species_list
+	cp BULLET_PUNCH_ACCELEROCK
+	ld de, ANIM_ACCELEROCK
+	ld hl, AccelerockUsers
 	jp z, .check_species_list
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer
