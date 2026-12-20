@@ -366,12 +366,10 @@ BattleAnim2_RagingBullFighting:
 	anim_obj ANIM_OBJ_HIT_YFIX, 126, 66, $0
 	anim_obj ANIM_OBJ_ROCK_SMASH, 126, 66, $1c
 	anim_obj ANIM_OBJ_ROCK_SMASH, 126, 66, $90
-	anim_wait 4
+	anim_wait 8
 	anim_sound 0, 1, SFX_KARATE_CHOP
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $3, $0
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $50
-	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $dc
 	anim_wait 20
 	anim_call BattleAnim2_RagingBullEnd
 	anim_ret
@@ -392,7 +390,7 @@ BattleAnim2_RagingBullFire:
 	anim_obj ANIM_OBJ_BURNED, 136, 56, $10
 	anim_obj ANIM_OBJ_BURNED, 136, 56, $90
 	anim_wait 4
-	anim_loop 5, .fire_loop
+	anim_loop 4, .fire_loop
 	anim_sound 0, 1, SFX_EMBER
 	anim_wait 20
 	anim_call BattleAnim2_RagingBullEnd
@@ -437,16 +435,20 @@ BattleAnim2_RagingBullCharge:
 	anim_wait 6
 	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
 	anim_obj ANIM_OBJ_HORN,   9, 0,  10, 0, $1
-	anim_wait 12
-	anim_ret
-
-BattleAnim2_RagingBullEnd:
-	; shared end: show the user again and clear the effects
-	anim_wait 1
+	anim_wait 10
+	; Put the target's feet back into the background and drop the horn
+	; before the impact. The feet are a row of 7 sprites on the same lines as
+	; the impact; with the horn too, the 10-sprites-per-line limit cut off
+	; the bottom of the impact.
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
 	anim_wait 5
 	anim_incobj 1
+	anim_incobj 2
 	anim_wait 1
+	anim_ret
+
+BattleAnim2_RagingBullEnd:
+	; shared end: clear the effects
 	anim_clearobjs
 	anim_wait 12
 	anim_ret
