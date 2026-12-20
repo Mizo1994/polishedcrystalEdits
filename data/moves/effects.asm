@@ -1654,6 +1654,32 @@ CrabhammerEffect:
 	posthiteffects
 	endmove
 
+DrillPeckEffect:
+	; Drill Peck's slot: only Meteor Mash users get the chance to raise their
+	; Attack (meteormashgate skips it for everyone else)
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	meteormashgate
+	selfeffectchance
+	raisestathit ATTACK
+	posthiteffects
+	endmove
+
 StickyWeb:
 	checkobedience
 	usedmovetext

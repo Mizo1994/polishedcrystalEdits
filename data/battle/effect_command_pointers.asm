@@ -141,6 +141,7 @@ BattleCommandPointers:
 	command taunt
 	command armorcannondrop
 	command crabhammergate
+	command meteormashgate
 	command roost
 	command skillswap
 	command trick

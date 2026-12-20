@@ -1057,8 +1057,8 @@ ArmorCannonDescription:
 	done
 
 MeteorMashDescription:
-	text "A comet-like punch"
-	next "of steel."
+	text "Steel punch. May"
+	next "raise user's Atk."
 	done
 
 LeafBladeDescription:

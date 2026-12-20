@@ -850,6 +850,7 @@ endc
 	learnset 46, MOONBLAST
 	learnset 49, BELLY_DRUM ; Gravity → egg move
 	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Meteor Mash
+	learnset 52, EXTRASENSORY ; new move
 	learnset 55, HEAL_BELL ; Healing Wish → HGSS tutor move
 	learnset 60, FUTURE_SIGHT_METEOR_SHOWER
 
@@ -864,6 +865,7 @@ endc
 	learnset 1, MYSTIC_FIRE
 	learnset 49, BELLY_DRUM ; Gravity → egg move
 	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Meteor Mash
+	learnset 52, EXTRASENSORY ; new move
 	learnset 55, HEAL_BELL ; Healing Wish → HGSS tutor move
 	learnset 60, FUTURE_SIGHT_METEOR_SHOWER
 	
@@ -7032,6 +7034,7 @@ endc
 	learnset 38, SIGNAL_BEAM
 	learnset 42, SCARY_FACE_STRING_SHOT
 	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Meteor Mash
+	learnset 52, IRON_HEAD ; TM move
 	learnset 54, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 58, DEFENSE_CURL_WITHDRAW_HARDEN ; Iron Defense → similar move
 	learnset 66, AGILITY_ROCK_POLISH
@@ -7058,6 +7061,7 @@ endc
 	learnset 38, SIGNAL_BEAM
 	learnset 42, SCARY_FACE_STRING_SHOT
 	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Meteor Mash
+	learnset 52, IRON_HEAD ; TM move
 	learnset 58, DEFENSE_CURL_WITHDRAW_HARDEN ; Iron Defense → similar move
 	learnset 62, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 66, AGILITY_ROCK_POLISH
@@ -7157,6 +7161,7 @@ endc
 	learnset 40, SWORDS_DANCE
 	learnset 44, HEAL_BELL ; Heal Pulse → new move
 	learnset 48, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Meteor Mash
+	learnset 50, IRON_TAIL ; TM move
 	learnset 52, DRAGON_PULSE_POLLEN_PUFF
 	learnset 56, EXTREMESPEED
 	learnset 60, CLOSE_COMBAT
