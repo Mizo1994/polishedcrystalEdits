@@ -24,6 +24,16 @@ _CheckContactMove::
 	ld a, STOMP
 	jr .not_shadow_bone
 .not_rock_throw
+	cp ICE_SHARD_BULLET_PUNCH
+	jr nz, .not_ice_shard
+	; Bullet Punch (Ice Shard's slot for BulletPunchUsers) makes contact, Ice
+	; Shard doesn't: check Bullet Punch as Stomp, which isn't listed below
+	farcall CheckUserIsBulletPunchUser
+	ld a, ICE_SHARD_BULLET_PUNCH
+	jr nc, .not_shadow_bone
+	ld a, STOMP
+	jr .not_shadow_bone
+.not_ice_shard
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jr nz, .not_shadow_bone
 	; Shadow Bone and Triple Arrows (Crabhammer's slot for ShadowBoneUsers and

@@ -49,6 +49,8 @@ INCLUDE "data/pokemon/vine_whip_users.asm"
 INCLUDE "data/pokemon/wave_crash_users.asm"
 INCLUDE "data/pokemon/meteor_assault_users.asm"
 INCLUDE "data/pokemon/rock_wrecker_users.asm"
+INCLUDE "data/pokemon/bullet_punch_users.asm"
+INCLUDE "data/pokemon/mach_punch_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -255,6 +257,34 @@ CheckUserIsBitterMaliceUser::
 	pop hl
 	ret
 
+CheckUserIsBulletPunchUser::
+; Carry if the Pokemon using the current move is a BulletPunch user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, BulletPunchUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserIsMachPunchUser::
+; Carry if the Pokemon using the current move is a MachPunch user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, MachPunchUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 CheckUserIsVineWhipUser::
 ; Carry if the Pokemon using the current move is a Vine Whip user.
 ; Preserves bc, de and hl.
@@ -426,6 +456,12 @@ MoveStatVariants:
 	db ROCK_THROW_VINE_WHIP
 	dw VineWhipUsers
 	db GRASS, 0
+	db ICE_SHARD_BULLET_PUNCH
+	dw BulletPunchUsers
+	db STEEL, 0
+	db SHADOW_SNEAK_MACH_PUNCH
+	dw MachPunchUsers
+	db FIGHTING, 0
 	db FLARE_BLITZ_WAVE_CRASH
 	dw WaveCrashUsers
 	db WATER, 0
@@ -1115,6 +1151,10 @@ MoveNameVariants:
 	dw MeteorAssaultUsers, .MeteorAssault
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw RockWreckerUsers, .RockWrecker
+	db ICE_SHARD_BULLET_PUNCH
+	dw BulletPunchUsers, .BulletPunch
+	db SHADOW_SNEAK_MACH_PUNCH
+	dw MachPunchUsers, .MachPunch
 	db 0
 
 .Transform:   db "Transform@"
@@ -1171,6 +1211,8 @@ MoveNameVariants:
 .WaveCrash:   db "Wave Crash@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
+.BulletPunch: db "Bullet Punch@"
+.MachPunch:   db "Mach Punch@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1380,6 +1422,16 @@ GetGigatonHammerFormIndex::
 	ld hl, MeteorAssaultUsers
 	jr GetListMovesFormIndex
 
+GetIceShardFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Ice Shard, 1 Bullet Punch.
+	ld hl, BulletPunchUsers
+	jr GetListMovesFormIndex
+
+GetShadowSneakFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Shadow Sneak, 1 Mach Punch.
+	ld hl, MachPunchUsers
+	jr GetListMovesFormIndex
+
 
 _BattleCommand_taunt:
 ; The target can only use damaging moves for 3 turns (4 if it already moved
@@ -1512,6 +1564,14 @@ CheckBattleAnimSubstitution::
 	cp ROCK_THROW_VINE_WHIP
 	ld de, ANIM_VINE_WHIP
 	ld hl, VineWhipUsers
+	jp z, .check_species_list
+	cp ICE_SHARD_BULLET_PUNCH
+	ld de, ANIM_BULLET_PUNCH
+	ld hl, BulletPunchUsers
+	jp z, .check_species_list
+	cp SHADOW_SNEAK_MACH_PUNCH
+	ld de, ANIM_MACH_PUNCH
+	ld hl, MachPunchUsers
 	jp z, .check_species_list
 	cp FLARE_BLITZ_WAVE_CRASH
 	ld de, ANIM_WAVE_CRASH

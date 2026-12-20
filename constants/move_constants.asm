@@ -145,7 +145,7 @@
 	const WISH          ; $89 (was a free slot; Mirror Shot is now OCTAZOOKA_MIRROR_SHOT for Mirror Shot users)
 	const DREAM_EATER   ; $8a
 	const POISON_JAB    ; $8b
-	const BULLET_PUNCH  ; $8c
+	const BULLET_PUNCH  ; $8c (unused: Bullet Punch now shares Ice Shard's slot)
 	const LEECH_LIFE_HORN_LEECH_BITTER_BLADE    ; $8d
 	const DRAINING_KISS ; $8e
 	const BRAVE_BIRD    ; $8f
@@ -185,10 +185,10 @@
 	const AEROBLAST     ; $b1
 	const SEED_BOMB     ; $b2
 	const REVERSAL      ; $b3
-	const SHADOW_SNEAK      ; $b4
-	const ICE_SHARD     ; $b5
+	const SHADOW_SNEAK_MACH_PUNCH ; $b4 (Mach Punch for some Pokemon)
+	const ICE_SHARD_BULLET_PUNCH ; $b5 (Bullet Punch for some Pokemon)
 	const PROTECT       ; $b6
-	const MACH_PUNCH    ; $b7
+	const MACH_PUNCH    ; $b7 (unused: Mach Punch now shares Shadow Sneak's slot)
 	const SCARY_FACE_STRING_SHOT ; $b8 (String Shot for bug Pokemon)
 	const FEINT_ATTACK  ; $b9
 	const SHOCKWAVE   ; $ba
@@ -321,6 +321,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_WAVE_CRASH         ; (Flare Blitz move ID, Wave Crash users)
 	const ANIM_METEOR_ASSAULT     ; (Gigaton Hammer move ID, Meteor Assault users)
 	const ANIM_ROCK_WRECKER       ; (Gigaton Hammer move ID, Rock Wrecker users)
+	const ANIM_BULLET_PUNCH       ; (Ice Shard move ID, Bullet Punch users)
+	const ANIM_MACH_PUNCH         ; (Shadow Sneak move ID, Mach Punch users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b
