@@ -572,6 +572,33 @@ GetMoveDesc:
 	ret
 
 .not_quiver_dance
+	cp FIRE_PUNCH_FIRE_FANG
+	jr z, .elem_fang
+	cp ICE_PUNCH_ICE_FANG
+	jr z, .elem_fang
+	cp THUNDERPUNCH_THUNDER_FANG
+	jr nz, .not_elem_punch
+.elem_fang
+	; The elemental Punch slots are Fangs (with a flinch chance) for ElemFangUsers
+	push af
+	farcall GetElemFangFormIndex
+	and a
+	jr z, .elem_punch
+	pop af
+	cp FIRE_PUNCH_FIRE_FANG
+	ld hl, FireFangDescription
+	ret z
+	cp ICE_PUNCH_ICE_FANG
+	ld hl, IceFangDescription
+	ret z
+	ld hl, ThunderFangDescription
+	ret
+
+.elem_punch
+	pop af
+	jr .regular
+
+.not_elem_punch
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

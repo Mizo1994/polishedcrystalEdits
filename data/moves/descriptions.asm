@@ -1313,6 +1313,21 @@ MagnitudeDescription:
 	next "with random power."
 	done
 
+FireFangDescription:
+	text "A fiery bite. May"
+	next "burn or flinch."
+	done
+
+IceFangDescription:
+	text "An icy bite. May"
+	next "freeze or flinch."
+	done
+
+ThunderFangDescription:
+	text "Electric bite. May"
+	next "paralyze or flinch"
+	done
+
 MegahornDescription:
 	text "A powerful charge"
 	next "attack."

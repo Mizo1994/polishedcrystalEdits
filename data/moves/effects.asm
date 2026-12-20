@@ -204,6 +204,7 @@ BurnHit:
 	postfainteffects
 	effectchance
 	burntarget
+	elemfangflinch
 	posthiteffects
 	endmove
 
@@ -227,6 +228,7 @@ ParalyzeHit:
 	postfainteffects
 	effectchance
 	paralyzetarget
+	elemfangflinch
 	posthiteffects
 	endmove
 
@@ -297,6 +299,7 @@ FreezeHit:
 	postfainteffects
 	effectchance
 	freezetarget
+	elemfangflinch
 	posthiteffects
 	endmove
 

@@ -66,4 +66,6 @@ ElemFangUsers:
 	dp TYRANTRUM
 	dp ROCKRUFF
 	dp LYCANROC
+	dp RATTATA
+	dp RATICATE
 	dw 0

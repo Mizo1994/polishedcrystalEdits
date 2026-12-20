@@ -2029,3 +2029,53 @@ BattleAnim2_WyvernCry:
 	anim_loop 3, .roar
 	anim_wait 16
 	anim_ret
+
+BattleAnim2_MysticFire:
+; Psychic fire: the user focuses, psychic energy converges on the target,
+; and the target bursts into mystic flames where it stands. No projectile.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PINK
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_PINK
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_PURPLE
+	anim_3gfx ANIM_GFX_FIRE, ANIM_GFX_SHINE, ANIM_GFX_CHARGE
+	; the user focuses its mind
+	anim_sound 0, 0, SFX_PSYCHIC
+	anim_obj ANIM_OBJ_GLIMMER, 44, 96, $0
+	anim_wait 24
+	; psychic energy converges on the target
+	anim_bgeffect ANIM_BG_PSYCHIC, $0, $0, $0
+	anim_sound 0, 1, SFX_PSYCHIC
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $38
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $20
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $8
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $10
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $28
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $18
+	anim_wait 4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 48, $30
+	anim_wait 16
+	anim_clearobjs
+	; the target ignites in mystic flames
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGON_FIRE
+.loop
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $0
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $10
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $20
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $30
+	anim_wait 8
+	anim_loop 3, .loop
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_BURNED, 116, 52, $10
+	anim_obj ANIM_OBJ_BURNED, 148, 52, $90
+	anim_wait 32
+	anim_incbgeffect ANIM_BG_PSYCHIC
+	anim_wait 16
+	anim_clearobjs
+	anim_ret
