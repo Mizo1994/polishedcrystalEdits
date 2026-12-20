@@ -7,7 +7,7 @@ MACRO move
 	db \6 ; pp
 	db \7 ; effect chance
 	db \8 ; category
-	assert (\2 != EFFECT_MULTI_HIT || \3 < 52), "AI routines assume multihit BP x 5 <= 255"
+	assert (\2 != EFFECT_MULTI_HIT || \3 < 43), "AI routines assume multihit BP x 6 <= 255"
 ENDM
 
 Moves::
@@ -15,7 +15,7 @@ Moves::
 	table_width MOVE_LENGTH
 	move ACROBATICS,      EFFECT_CONDITIONAL_BOOST,  55, FLYING,    100, 15,   0, PHYSICAL
 	move KARATE_CHOP,     EFFECT_NORMAL_HIT,         60, FIGHTING,  100, 25,   0, PHYSICAL
-	move DOUBLE_SLAP,     EFFECT_MULTI_HIT,          25, FAIRY,      95, 20,   0, PHYSICAL
+	move DOUBLE_SLAP,     EFFECT_MULTI_HIT,          20, FAIRY,      95, 25,   0, PHYSICAL
 	move AERIAL_ACE,      EFFECT_ALWAYS_HIT,         60, FLYING,     -1, 20,   0, PHYSICAL
 	move DRAGON_CLAW,     EFFECT_NORMAL_HIT,         80, DRAGON,    100, 15,   0, PHYSICAL
 	move PAY_DAY,         EFFECT_PAY_DAY,            60, NORMAL,    100, 20,   0, PHYSICAL
@@ -62,7 +62,7 @@ endc
 	move HAIL,            EFFECT_HAIL,                0, ICE,        -1, 10,   0, STATUS
 	move POISON_STING,    EFFECT_POISON_HIT,         50, POISON,    100, 25,  30, PHYSICAL
 	move U_TURN,          EFFECT_SWITCH_HIT,         70, BUG,       100, 20,   0, PHYSICAL
-	move PIN_MISSILE,     EFFECT_MULTI_HIT,          25, BUG,        95, 20,   0, PHYSICAL
+	move PIN_MISSILE,     EFFECT_MULTI_HIT,          20, BUG,        95, 25,   0, PHYSICAL
 	move LEER,            EFFECT_DEFENSE_DOWN,        0, NORMAL,    100, 30,   0, STATUS
 	move BITE,            EFFECT_FLINCH_HIT,         60, DARK,      100, 25,  30, PHYSICAL
 	move GROWL,           EFFECT_ATTACK_DOWN,         0, NORMAL,    100, 40,   0, STATUS
@@ -143,7 +143,7 @@ endc
 	move SCREECH,         EFFECT_DEFENSE_DOWN_2,      0, NORMAL,     85, 30,   0, STATUS
 	move DOUBLE_TEAM,     EFFECT_EVASION_UP,          0, NORMAL,     -1, 15,   0, STATUS
 	move FRESH_SNACK_RECOVER,         EFFECT_HEAL,                0, PSYCHIC,    -1, 10,   0, STATUS
-	move ROCK_BLAST,      EFFECT_MULTI_HIT,          25, ROCK,       95, 20,   0, PHYSICAL
+	move ROCK_BLAST,      EFFECT_MULTI_HIT,          20, ROCK,       95, 25,   0, PHYSICAL
 	move MINIMIZE,        EFFECT_MINIMIZE,            0, NORMAL,     -1, 10,   0, STATUS
 	move SMOKESCREEN_FLASH, EFFECT_ACCURACY_DOWN,       0, NORMAL,    100, 20,   0, STATUS
 	move PSYCHO_CUT,      EFFECT_NORMAL_HIT,         85, PSYCHIC,   100, 20,   0, PHYSICAL
@@ -176,7 +176,7 @@ endc
 	move ICICLE_CRASH,    EFFECT_FLINCH_HIT,         85, ICE,        90, 10,  30, PHYSICAL
 	move SWIFT,           EFFECT_ALWAYS_HIT,         60, NORMAL,     -1, 20,   0, SPECIAL
 	move IRON_HEAD,       EFFECT_FLINCH_HIT,         80, STEEL,     100, 15,  30, PHYSICAL
-	move ICICLE_SPEAR,    EFFECT_MULTI_HIT,          25, ICE,        95, 20,   0, PHYSICAL
+	move ICICLE_SPEAR,    EFFECT_MULTI_HIT,          20, ICE,        95, 25,   0, PHYSICAL
 	move BULLDOZE,        EFFECT_SPEED_DOWN_HIT,     60, GROUND,    100, 20, 100, PHYSICAL
 	move AMNESIA,         EFFECT_SP_DEF_UP_2,         0, PSYCHIC,    -1, 20,   0, STATUS
 	move ROOST,           EFFECT_ROOST,               0, FLYING,     -1, 5,    0, STATUS
@@ -202,7 +202,7 @@ endc
 if DEF(FAITHFUL)
 	move FURY_STRIKES_COMET_PUNCH_FURY_ATTACK,    EFFECT_MULTI_HIT,          18, NORMAL,     80, 15,   0, PHYSICAL
 else
-	move FURY_STRIKES_COMET_PUNCH_FURY_ATTACK,    EFFECT_MULTI_HIT,          20, NORMAL,     95, 20,   0, PHYSICAL
+	move FURY_STRIKES_COMET_PUNCH_FURY_ATTACK,    EFFECT_MULTI_HIT,          20, NORMAL,     95, 25,   0, PHYSICAL
 endc
 	move BONEMERANG_DRAGON_DARTS,      EFFECT_DOUBLE_HIT,         50, GROUND,     90, 10,   0, PHYSICAL
 	move REST,            EFFECT_HEAL,                0, PSYCHIC,    -1, 5,    0, STATUS
