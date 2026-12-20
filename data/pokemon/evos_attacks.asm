@@ -10228,7 +10228,7 @@ endc
 
 	evos_attacks Petilil
 	evo_data EVOLVE_ITEM, SUN_STONE, LILLIGANT, PLAIN_FORM
-	evo_data EVOLVE_ITEM, LEAF_STONE, LILLIGANT, HISUIAN_FORM
+	evo_data EVOLVE_ITEM, SHINY_STONE, LILLIGANT, HISUIAN_FORM
 	learnset 1, ABSORB
 	learnset 1, GROWTH_WORK_UP
 	learnset 4, LEECH_SEED
@@ -10284,6 +10284,7 @@ endc
 	learnset 41, SWORDS_DANCE
 	learnset 45, CLOSE_COMBAT
 	learnset 50, POWER_WHIP_WOOD_HAMMER ; Power Whip
+	learnset 55, OVERHEAT_LEAF_DRACO ; Leaf Storm
 
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
