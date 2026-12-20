@@ -2226,9 +2226,7 @@ QuiverDance:
 	checkobedience
 	usedmovetext
 	doturn
-	forceraisestat SP_ATTACK
-	forceraisestat SP_DEFENSE
-	forceraisestat SPEED
+	quiverdance ; Sp.Atk, Sp.Def and Speed (Attack, Defense and Speed as Victory Dance)
 	endmove
 
 SpAtkUpHit:

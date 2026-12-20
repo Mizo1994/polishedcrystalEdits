@@ -1933,3 +1933,35 @@ BattleAnim2_FakeOut:
 	anim_incbgeffect ANIM_BG_WOBBLE_MON
 	anim_call BattleAnim2_ShowMon_0
 	anim_ret
+
+BattleAnim2_VictoryDance:
+	; Quiver Dance's slot as Victory Dance: four yellow stars circle the
+	; user as it dances, then burst outwards.
+	anim_1gfx ANIM_GFX_STARS
+	anim_call BattleAnim2_UserObj_1Row
+	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
+	anim_sound 0, 0, SFX_SWORDS_DANCE
+	anim_obj ANIM_OBJ_VICTORY_STAR, 44, 84, $1a
+	anim_obj ANIM_OBJ_VICTORY_STAR, 44, 84, $9a
+	anim_wait 16
+	anim_obj ANIM_OBJ_VICTORY_STAR, 44, 84, $1a
+	anim_obj ANIM_OBJ_VICTORY_STAR, 44, 84, $9a
+.loop
+	anim_sound 0, 0, SFX_SHINE
+	anim_wait 16
+	anim_loop 5, .loop
+	anim_incbgeffect ANIM_BG_WOBBLE_MON
+	anim_call BattleAnim2_ShowMon_1
+	anim_clearobjs
+	anim_sound 0, 0, SFX_METRONOME
+	anim_obj ANIM_OBJ_VICTORY_STAR_BURST, 44, 84, $0
+	anim_obj ANIM_OBJ_VICTORY_STAR_BURST, 44, 84, $8
+	anim_obj ANIM_OBJ_VICTORY_STAR_BURST, 44, 84, $10
+	anim_obj ANIM_OBJ_VICTORY_STAR_BURST, 44, 84, $18
+	anim_obj ANIM_OBJ_VICTORY_STAR_BURST, 44, 84, $20
+	anim_obj ANIM_OBJ_VICTORY_STAR_BURST, 44, 84, $28
+	anim_obj ANIM_OBJ_VICTORY_STAR_BURST, 44, 84, $30
+	anim_obj ANIM_OBJ_VICTORY_STAR_BURST, 44, 84, $38
+	anim_wait 24
+	anim_clearobjs
+	anim_ret

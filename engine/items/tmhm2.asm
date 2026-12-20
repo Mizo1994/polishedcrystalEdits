@@ -555,6 +555,17 @@ GetMoveDesc:
 	ret
 
 .not_gigaton_hammer
+	cp QUIVER_DANCE_VICTORY_DANCE
+	jr nz, .not_quiver_dance
+	; Quiver Dance's slot doubles as Victory Dance
+	farcall GetQuiverDanceFormIndex
+	and a
+	ld hl, QuiverDanceDescription
+	ret z
+	ld hl, VictoryDanceDescription
+	ret
+
+.not_quiver_dance
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

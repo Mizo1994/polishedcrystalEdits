@@ -1520,12 +1520,62 @@ BattleBGEffect_WobbleMon:
 	ld a, [hl]
 	ld d, $8
 	farcall Sine
+	call WobbleMon_MoveBattlerObj
 	call BGEffect_FillLYOverridesBackup
 	ld hl, BG_EFFECT_STRUCT_PARAM
 	add hl, bc
 	ld a, [hl]
 	add $4
 	ld [hl], a
+	ret
+
+WobbleMon_MoveBattlerObj:
+; Victory Dance: the rows of the user that share scanlines with the other
+; Pokemon are drawn as a sprite copy (see BattleBGEffect_BattlerObj_1Row),
+; which the scanline wobble can't move. Shift that copy by the same amount
+; so the whole Pokemon sways together.
+; input: a = this frame's scroll offset. Preserves a and bc.
+	push af
+	push bc
+	ld e, a
+	ld a, [wFXAnimIDHi]
+	cp HIGH(ANIM_VICTORY_DANCE)
+	jr nz, .done
+	ld a, [wFXAnimIDLo]
+	cp LOW(ANIM_VICTORY_DANCE)
+	jr nz, .done
+	ld a, e
+	cpl
+	inc a
+	ld e, a ; scrolling the background right moves the picture left
+	ld hl, wActiveAnimObjects
+	ld d, NUM_ANIM_OBJECTS
+.loop
+	ld a, [hl] ; BATTLEANIMSTRUCT_INDEX
+	and a
+	jr z, .next
+	push hl
+	ld bc, BATTLEANIMSTRUCT_FRAMESET_ID
+	add hl, bc
+	ld a, [hl]
+	pop hl
+	cp BATTLEANIMFRAMESET_B5
+	jr c, .next
+	cp BATTLEANIMFRAMESET_B8 + 1
+	jr nc, .next
+	push hl
+	ld bc, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], e
+	pop hl
+.next
+	ld bc, BATTLEANIMSTRUCT_LENGTH
+	add hl, bc
+	dec d
+	jr nz, .loop
+.done
+	pop bc
+	pop af
 	ret
 
 BattleBGEffect_Flail:
