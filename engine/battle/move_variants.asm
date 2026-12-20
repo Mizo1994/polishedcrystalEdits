@@ -51,6 +51,7 @@ INCLUDE "data/pokemon/meteor_assault_users.asm"
 INCLUDE "data/pokemon/rock_wrecker_users.asm"
 INCLUDE "data/pokemon/bullet_punch_users.asm"
 INCLUDE "data/pokemon/mach_punch_users.asm"
+INCLUDE "data/pokemon/hyper_fang_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -462,6 +463,9 @@ MoveStatVariants:
 	db SHADOW_SNEAK_MACH_PUNCH
 	dw MachPunchUsers
 	db FIGHTING, 0
+	db IRON_HEAD_HYPER_FANG
+	dw HyperFangUsers
+	db NORMAL, 95
 	db FLARE_BLITZ_WAVE_CRASH
 	dw WaveCrashUsers
 	db WATER, 0
@@ -1155,6 +1159,8 @@ MoveNameVariants:
 	dw BulletPunchUsers, .BulletPunch
 	db SHADOW_SNEAK_MACH_PUNCH
 	dw MachPunchUsers, .MachPunch
+	db IRON_HEAD_HYPER_FANG
+	dw HyperFangUsers, .HyperFang
 	db 0
 
 .Transform:   db "Transform@"
@@ -1213,6 +1219,7 @@ MoveNameVariants:
 .RockWrecker: db "Rock Wrecker@"
 .BulletPunch: db "Bullet Punch@"
 .MachPunch:   db "Mach Punch@"
+.HyperFang:   db "Hyper Fang@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1572,6 +1579,10 @@ CheckBattleAnimSubstitution::
 	cp SHADOW_SNEAK_MACH_PUNCH
 	ld de, ANIM_MACH_PUNCH
 	ld hl, MachPunchUsers
+	jp z, .check_species_list
+	cp IRON_HEAD_HYPER_FANG
+	ld de, ANIM_HYPER_FANG
+	ld hl, HyperFangUsers
 	jp z, .check_species_list
 	cp FLARE_BLITZ_WAVE_CRASH
 	ld de, ANIM_WAVE_CRASH

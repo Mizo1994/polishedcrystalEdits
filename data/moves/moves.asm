@@ -175,7 +175,7 @@ endc
 	move WATERFALL,       EFFECT_FLINCH_HIT,         80, WATER,     100, 15,  20, PHYSICAL
 	move ICICLE_CRASH,    EFFECT_FLINCH_HIT,         85, ICE,        90, 10,  30, PHYSICAL
 	move SWIFT,           EFFECT_ALWAYS_HIT,         60, NORMAL,     -1, 20,   0, SPECIAL
-	move IRON_HEAD,       EFFECT_FLINCH_HIT,         80, STEEL,     100, 15,  30, PHYSICAL
+	move IRON_HEAD_HYPER_FANG, EFFECT_FLINCH_HIT,         80, STEEL,     100, 15,  30, PHYSICAL
 	move ICICLE_SPEAR,    EFFECT_MULTI_HIT,          25, ICE,        95, 20,   0, PHYSICAL
 	move BULLDOZE,        EFFECT_SPEED_DOWN_HIT,     60, GROUND,    100, 20, 100, PHYSICAL
 	move AMNESIA,         EFFECT_SP_DEF_UP_2,         0, PSYCHIC,    -1, 20,   0, STATUS
@@ -207,7 +207,7 @@ endc
 	move BONEMERANG_DRAGON_DARTS,      EFFECT_DOUBLE_HIT,         50, GROUND,     90, 10,   0, PHYSICAL
 	move REST,            EFFECT_HEAL,                0, PSYCHIC,    -1, 5,    0, STATUS
 	move ROCK_SLIDE,      EFFECT_FLINCH_HIT,         80, ROCK,       95, 15,  30, PHYSICAL
-	move HYPER_FANG,      EFFECT_FLINCH_HIT,         80, NORMAL,     95, 15,  30, PHYSICAL
+	move HYPER_FANG,      EFFECT_FLINCH_HIT,         80, NORMAL,     95, 15,  30, PHYSICAL ; unused: Iron Head's slot
 	move BULK_UP,         EFFECT_BULK_UP,             0, FIGHTING,   -1, 20,   0, STATUS
 	move OVERHEAT_LEAF_DRACO, EFFECT_OVERHEAT,        130, FIRE,       90,  5,   0, SPECIAL
 	move TRI_ATTACK,      EFFECT_TRI_ATTACK,         85, NORMAL,    100, 10,  30, SPECIAL

@@ -2010,7 +2010,8 @@ MoveBoostAbility:
 	jmp MultiplyAndDivide
 
 StrongJawAbility:
-; 150% damage for biting moves (and the elemental fangs for ElemFangUsers)
+; 150% damage for biting moves (and the elemental fangs for ElemFangUsers,
+; Iron Head's slot for HyperFangUsers)
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	ld hl, BitingMoves
@@ -2020,17 +2021,25 @@ StrongJawAbility:
 	jr c, .boost
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
+	cp IRON_HEAD_HYPER_FANG
+	jr z, .hyper_fang
 	cp THUNDERPUNCH_THUNDER_FANG
 	jr z, .elem_fang
 	cp FIRE_PUNCH_FIRE_FANG
 	jr z, .elem_fang
 	cp ICE_PUNCH_ICE_FANG
 	ret nz
+.hyper_fang
+	ld hl, HyperFangUsers
+	jr .check_users
 .elem_fang
+	ld hl, ElemFangUsers
+.check_users
 	push bc
 	push de
+	push hl
 	call GetMoveUserSpeciesForm
-	ld hl, ElemFangUsers
+	pop hl
 	farcall CheckSpeciesInList
 	pop de
 	pop bc

@@ -319,6 +319,7 @@ endc
 	fardw2 BattleAnim2_RockWrecker
 	fardw BattleAnim_BulletPunch
 	fardw BattleAnim_MachPunch
+	fardw BattleAnim_HyperFang
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

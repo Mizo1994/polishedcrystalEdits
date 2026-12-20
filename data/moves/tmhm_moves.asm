@@ -100,7 +100,7 @@ TMHMMoves:
 	db HYPER_VOICE  ; MT14 (Goldenrod Harbor)
 	db ICE_PUNCH_ICE_FANG    ; MT15 (Goldenrod City)
 	db ICY_WIND     ; MT16 (Ice Path)
-	db IRON_HEAD    ; MT17 (Route 4)
+	db IRON_HEAD_HYPER_FANG    ; MT17 (Route 4)
 	db KNOCK_OFF    ; MT18 (Route 40)
 	db PAY_DAY      ; MT19 (Goldenrod Game Corner)
 	db ROLLOUT      ; MT20 (Route 46)

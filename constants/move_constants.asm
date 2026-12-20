@@ -135,7 +135,7 @@
 	const WATERFALL     ; $7f
 	const ICICLE_CRASH  ; $80
 	const SWIFT         ; $81
-	const IRON_HEAD     ; $82
+	const IRON_HEAD_HYPER_FANG ; $82 (Hyper Fang for some Pokemon)
 	const ICICLE_SPEAR  ; $83
 	const BULLDOZE      ; $84
 	const AMNESIA       ; $85
@@ -163,7 +163,7 @@
 	const BONEMERANG_DRAGON_DARTS    ; $9b
 	const REST          ; $9c
 	const ROCK_SLIDE    ; $9d
-	const HYPER_FANG    ; $9e
+	const HYPER_FANG    ; $9e (unused: Hyper Fang now shares Iron Head's slot)
 	const BULK_UP       ; $9f
 	const OVERHEAT_LEAF_DRACO ; $a0 (Overheat; Leaf Storm for Grass, Draco Meteor for Dragon)
 	const TRI_ATTACK    ; $a1
@@ -323,6 +323,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_ROCK_WRECKER       ; (Gigaton Hammer move ID, Rock Wrecker users)
 	const ANIM_BULLET_PUNCH       ; (Ice Shard move ID, Bullet Punch users)
 	const ANIM_MACH_PUNCH         ; (Shadow Sneak move ID, Mach Punch users)
+	const ANIM_HYPER_FANG         ; (Iron Head move ID, Hyper Fang users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b
