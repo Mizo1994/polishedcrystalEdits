@@ -2006,6 +2006,16 @@ CheckBattleAnimSubstitution::
 	call .check_species_list
 	ld de, ANIM_RAGING_BULL
 	ld hl, RagingBullUsers
+	call .check_species_list
+	; each Paldean breed's Raging Bull has its own impact
+	ld de, ANIM_RAGING_BULL_FIGHTING
+	ld hl, RagingBullFightingUsers
+	call .check_species_list
+	ld de, ANIM_RAGING_BULL_FIRE
+	ld hl, RagingBullFireUsers
+	call .check_species_list
+	ld de, ANIM_RAGING_BULL_WATER
+	ld hl, RagingBullWaterUsers
 	jp .check_species_list ; no other move can match after Drill Peck's slot
 .not_drill_peck
 	cp AGILITY_ROCK_POLISH

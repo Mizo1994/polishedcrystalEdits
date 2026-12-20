@@ -330,7 +330,10 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_NO_RETREAT         ; (Quiver Dance move ID, No Retreat users)
 	const ANIM_WYVERN_CRY         ; (Quiver Dance move ID, Wyvern Cry users)
 	const ANIM_METEOR_MASH        ; (Drill Peck move ID, Meteor Mash users)
-	const ANIM_RAGING_BULL        ; (Drill Peck move ID, Raging Bull users)
+	const ANIM_RAGING_BULL        ; (Drill Peck move ID, Raging Bull users: Normal)
+	const ANIM_RAGING_BULL_FIGHTING ; (Drill Peck move ID, Paldean Combat Tauros)
+	const ANIM_RAGING_BULL_FIRE   ; (Drill Peck move ID, Paldean Blaze Tauros)
+	const ANIM_RAGING_BULL_WATER  ; (Drill Peck move ID, Paldean Aqua Tauros)
 	const ANIM_LUMINA_CRASH       ; (Fiery Dance move ID, Lumina Crash users)
 	const ANIM_TWIN_BEAM          ; (Mud-Slap move ID, Twin Beam users)
 
