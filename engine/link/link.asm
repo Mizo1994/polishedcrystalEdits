@@ -2218,7 +2218,7 @@ PerformLinkChecks:
 	; Check correct room
 	ld a, [wChosenCableClubRoom]
 	cp b
-	jr nz, .WrongRoom
+	jp nz, .WrongRoom
 	inc a
 	ld [wLinkMode], a
 	; Check version

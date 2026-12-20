@@ -31,7 +31,7 @@ CopycatScript:
 	ifequalfwd PLAYER_FEMALE, CopycatFemaleScript
 	ifequalfwd PLAYER_ENBY, CopycatEnbyScript
 	ifequalfwd PLAYER_BETA, CopycatBetaScript
-	ifequalfwd PLAYER_DAWN, CopycatDawnScript
+	ifequal PLAYER_DAWN, CopycatDawnScript
 	; fallthrough
 
 CopycatMaleScript:
@@ -85,12 +85,12 @@ CopycatFemaleScript:
 	iftruefwd .ReturnedMachinePart
 	showtext CopycatGreeting2Text
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
-	sjumpfwd CopycatRetortScript
+	sjump CopycatRetortScript
 
 .ReturnedMachinePart:
 	showtext CopycatLostDoll2Text
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
-	sjumpfwd CopycatWorriedScript
+	sjump CopycatWorriedScript
 
 .GotPass:
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
@@ -109,7 +109,7 @@ CopycatEnbyScript:
 	checkevent EVENT_RETURNED_LOST_ITEM_TO_COPYCAT
 	iftrue CopycatReturnedLostItemScript
 	checkkeyitem LOST_ITEM
-	iftruefwd CopycatFoundLostItemScript
+	iftrue CopycatFoundLostItemScript
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
 	faceplayer
 	loadmem wObject1Palette, 0
@@ -141,7 +141,7 @@ CopycatBetaScript:
 	checkevent EVENT_GOT_PASS_FROM_COPYCAT
 	iftruefwd .GotPass
 	checkevent EVENT_RETURNED_LOST_ITEM_TO_COPYCAT
-	iftruefwd CopycatReturnedLostItemScript
+	iftrue CopycatReturnedLostItemScript
 	checkkeyitem LOST_ITEM
 	iftruefwd CopycatFoundLostItemScript
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
