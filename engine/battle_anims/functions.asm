@@ -117,6 +117,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_SteamEngulf
 	dw BattleAnimFunction_RadialMoveOut_CP_BG
 	dw BattleAnimFunction_WishStar
+	dw BattleAnimFunction_BugSwarm
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -4546,6 +4547,55 @@ BattleAnimFunction_WishStar:
 	dec [hl]
 	dec e
 	jr nz, .climb
+	ret
+
+BattleAnimFunction_BugSwarm:
+; A bug that buzzes around the spot it spawned on in a fast figure-eight
+; (as wide as the loop size, half as tall, one loop every 32 frames).
+; Obj Param: bits 0-3 = loop size in pixels, bits 4-7 = starting point in the loop
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .zero
+	dw .one
+
+.zero
+	call BattleAnim_IncAnonJumptableIndex
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	and $f0
+	rrca
+	rrca
+	ld d, a
+	ld a, [hl]
+	and $0f
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], d
+.one
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld d, [hl]
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	add 2
+	ld [hl], a
+	push af
+	push de
+	farcall Cosine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	pop de
+	pop af
+	add a
+	srl d
+	farcall Sine
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
 	ret
 
 BattleAnimFunction_Roost:

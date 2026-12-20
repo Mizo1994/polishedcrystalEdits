@@ -218,4 +218,5 @@
 	const SFX_OW_WHIRLPOOL                ; d5
 	const SFX_THUNDERBOLT                 ; d5
 	const SFX_DEEP_POISON_STING           ; d6
+	const SFX_INFESTATION                 ; d7
 DEF NUM_SFX EQU const_value

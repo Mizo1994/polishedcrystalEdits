@@ -219,4 +219,5 @@ SFX:
 	fardw Sfx_OWWhirlpool
 	fardw Sfx_Thunderbolt
 	fardw Sfx_DeepPoisonSting
+	fardw Sfx_Infestation
 	assert_table_length NUM_SFX

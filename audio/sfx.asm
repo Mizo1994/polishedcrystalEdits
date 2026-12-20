@@ -5716,4 +5716,58 @@ Sfx_DeepPoisonSting:
 	noise_note 15, 12, 5, 82
 	sound_ret
 
+Sfx_Infestation:
+; a swarm of insects: two detuned, raspy buzzes that flutter every frame,
+; over a soft wingbeat hiss; it swells in, holds, then dies away
+	channel_count 3
+	channel 5, .Ch5
+	channel 6, .Ch6
+	channel 8, .Ch8
+
+.Ch5:
+	duty_cycle 0
+.swell5:
+	square_note 1, 7, 0, 1393
+	square_note 1, 7, 0, 1408
+	sound_loop 4, .swell5
+.loop5:
+	square_note 1, 13, 0, 1393
+	square_note 1, 13, 0, 1410
+	square_note 1, 12, 0, 1386
+	square_note 1, 13, 0, 1402
+	sound_loop 10, .loop5
+.fade5:
+	square_note 1, 6, 0, 1393
+	square_note 1, 6, 0, 1408
+	sound_loop 4, .fade5
+	square_note 6, 4, 1, 1393
+	sound_ret
+
+.Ch6:
+	duty_cycle_pattern 0, 1, 0, 3
+.swell6:
+	square_note 1, 4, 0, 1340
+	square_note 1, 4, 0, 1356
+	sound_loop 4, .swell6
+.loop6:
+	square_note 1, 11, 0, 1336
+	square_note 1, 11, 0, 1352
+	square_note 1, 10, 0, 1344
+	square_note 1, 11, 0, 1360
+	sound_loop 10, .loop6
+.fade6:
+	square_note 1, 5, 0, 1340
+	square_note 1, 5, 0, 1356
+	sound_loop 4, .fade6
+	square_note 6, 3, 1, 1340
+	sound_ret
+
+.Ch8:
+.loop8:
+	noise_note 1, 8, 1, 52
+	noise_note 1, 4, 1, 68
+	sound_loop 28, .loop8
+	noise_note 6, 4, 1, 52
+	sound_ret
+
 ENDSECTION

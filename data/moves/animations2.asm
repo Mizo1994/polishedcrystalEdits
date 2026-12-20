@@ -1734,36 +1734,36 @@ BattleAnim2_BitterMalice:
 	anim_ret
 
 BattleAnim2_Infestation:
-	; a swarm of bugs: Fire Spin's whirling stream in bug green pours onto
-	; the target and circles it, then the swarm buzzes out all around it
-	; while the screen shakes.
-	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_GREEN
-	anim_2gfx ANIM_GFX_FIRE, ANIM_GFX_BUG_BUZZ
-.stream
-	anim_sound 6, 2, SFX_BIND
-	anim_obj ANIM_OBJ_FIRE_SPIN,   8, 0,  11, 0, $4
-	anim_wait 2
-	anim_sound 6, 2, SFX_BIND
-	anim_obj ANIM_OBJ_FIRE_SPIN,   8, 0,  12, 0, $3
-	anim_wait 2
-	anim_sound 6, 2, SFX_BIND
-	anim_obj ANIM_OBJ_FIRE_SPIN,   8, 0,  11, 0, $3
-	anim_wait 2
-	anim_sound 6, 2, SFX_BIND
-	anim_obj ANIM_OBJ_FIRE_SPIN,   8, 0,  12, 0, $4
-	anim_wait 2
-	anim_loop 2, .stream
+	; a swarm of bugs: one by one, buzzing insects appear right on the target
+	; and crawl all over it in small, fast loops, then the swarm swells, the
+	; screen shakes and the target writhes under the bugs.
+	anim_1gfx ANIM_GFX_INFESTATION
+	anim_sound 0, 1, SFX_INFESTATION
+	anim_obj ANIM_OBJ_INFESTATION_BUG, 132, 44, $06
+	anim_wait 4
+	anim_obj ANIM_OBJ_INFESTATION_BUG, 118, 58, $45
+	anim_wait 4
+	anim_obj ANIM_OBJ_INFESTATION_BUG, 148, 32, $86
+	anim_wait 4
+	anim_obj ANIM_OBJ_INFESTATION_BUG, 146, 60, $c5
+	anim_wait 4
+	anim_obj ANIM_OBJ_INFESTATION_BUG, 120, 36, $26
+	anim_wait 4
+	anim_obj ANIM_OBJ_INFESTATION_BUG, 136, 26, $a4
+	anim_wait 4
+	anim_obj ANIM_OBJ_INFESTATION_BUG, 154, 48, $65
+	anim_wait 4
+	anim_obj ANIM_OBJ_INFESTATION_BUG, 112, 48, $e5
+	anim_wait 4
+	anim_obj ANIM_OBJ_INFESTATION_BUG, 132, 62, $36
+	anim_wait 8
+	anim_sound 0, 1, SFX_INFESTATION
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $0
 	anim_wait 48
+	anim_sound 0, 1, SFX_INFESTATION
+	anim_wait 40
 	anim_clearobjs
 	anim_wait 1
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $2, $0
-.buzz
-	anim_sound 0, 1, SFX_BIND
-	anim_obj ANIM_OBJ_BUG_BUZZ, 124, 52, $28
-	anim_obj ANIM_OBJ_BUG_BUZZ, 140, 60, $38
-	anim_wait 6
-	anim_loop 4, .buzz
-	anim_wait 32
 	anim_ret
 
 BattleAnim2_WaveCrash:
