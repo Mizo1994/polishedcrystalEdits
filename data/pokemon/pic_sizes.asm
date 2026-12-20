@@ -472,6 +472,8 @@ INCLUDE "gfx/pokemon/tinkatuff/front.dimensions"
 INCLUDE "gfx/pokemon/tinkaton/front.dimensions"
 INCLUDE "gfx/pokemon/rockruff/front.dimensions"
 INCLUDE "gfx/pokemon/lycanroc/front.dimensions"
+INCLUDE "gfx/pokemon/petilil/front.dimensions"
+INCLUDE "gfx/pokemon/lilligant/front.dimensions"
 	assert_list_length NUM_SPECIES
 
 INCLUDE "gfx/pokemon/unown_b/front.dimensions"
@@ -592,6 +594,7 @@ INCLUDE "gfx/pokemon/samurott_hisuian/front.dimensions"
 INCLUDE "gfx/pokemon/decidueye_hisuian/front.dimensions"
 INCLUDE "gfx/pokemon/braviary_hisuian/front.dimensions"
 INCLUDE "gfx/pokemon/avalugg_hisuian/front.dimensions"
+INCLUDE "gfx/pokemon/lilligant_hisuian/front.dimensions"
 
 INCLUDE "gfx/pokemon/wooper_paldean/front.dimensions"
 INCLUDE "gfx/pokemon/tauros_paldean/front.dimensions"

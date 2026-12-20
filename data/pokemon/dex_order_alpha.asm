@@ -217,6 +217,7 @@ AlphabeticalPokedexOrder:
 	dp LEDYBA
 	dp LICKILICKY
 	dp LICKITUNG
+	dp LILLIGANT
 	dp LITTEN
 	dp LOPUNNY
 	dp LUCARIO
@@ -292,6 +293,7 @@ AlphabeticalPokedexOrder:
 	dp PARASECT
 	dp PERRSERKER
 	dp PERSIAN
+	dp PETILIL
 	dp PHANPY
 	dp PHANTUMP
 	dp PICHU

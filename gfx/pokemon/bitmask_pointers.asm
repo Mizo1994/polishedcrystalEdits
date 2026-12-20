@@ -454,6 +454,8 @@ BitmasksPointers:
 	dw TinkatonBitmasks
 	dw RockruffBitmasks
 	dw LycanrocBitmasks
+	dw PetililBitmasks
+	dw LilligantBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks
@@ -574,6 +576,7 @@ BitmasksPointers:
 	dw DecidueyeHisuianBitmasks
 	dw BraviaryHisuianBitmasks
 	dw AvaluggHisuianBitmasks
+	dw LilligantHisuianBitmasks
 
 	dw WooperPaldeanBitmasks
 	dw TaurosPaldeanBitmasks

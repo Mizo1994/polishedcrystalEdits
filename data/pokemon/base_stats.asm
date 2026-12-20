@@ -496,6 +496,8 @@ INCLUDE "data/pokemon/base_stats/tinkatuff.asm"
 INCLUDE "data/pokemon/base_stats/tinkaton.asm"
 INCLUDE "data/pokemon/base_stats/rockruff.asm"
 INCLUDE "data/pokemon/base_stats/lycanroc.asm"
+INCLUDE "data/pokemon/base_stats/petilil.asm"
+INCLUDE "data/pokemon/base_stats/lilligant_plain.asm"
 	assert_table_length NUM_SPECIES
 
 ; the variant forms do not fit in the same bank (see GetBaseDataPointer)
@@ -555,6 +557,7 @@ INCLUDE "data/pokemon/base_stats/samurott_hisuian.asm"
 INCLUDE "data/pokemon/base_stats/decidueye_hisuian.asm"
 INCLUDE "data/pokemon/base_stats/braviary_hisuian.asm"
 INCLUDE "data/pokemon/base_stats/avalugg_hisuian.asm"
+INCLUDE "data/pokemon/base_stats/lilligant_hisuian.asm"
 
 INCLUDE "data/pokemon/base_stats/wooper_paldean.asm"
 INCLUDE "data/pokemon/base_stats/tauros_paldean.asm"

@@ -458,6 +458,8 @@ MiniIconPointers:
 	mini_icon Tinkaton
 	mini_icon Rockruff
 	mini_icon Lycanroc
+	mini_icon Petilil
+	mini_icon Lilligant
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB
@@ -563,6 +565,7 @@ endr
 	mini_icon DecidueyeHisuian
 	mini_icon BraviaryHisuian
 	mini_icon AvaluggHisuian
+	mini_icon LilligantHisuian
 
 	mini_icon WooperPaldean
 	mini_icon TaurosPaldean

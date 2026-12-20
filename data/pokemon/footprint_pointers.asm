@@ -455,6 +455,8 @@ FootprintPointers::
 	fardw LaprasFootprint
 	fardw GrowlitheFootprint
 	fardw ArcanineFootprint
+	fardw SunkernFootprint
+	fardw BellossomFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint
@@ -509,6 +511,7 @@ FootprintPointers::
 	fardw DecidueyeFootprint
 	fardw BraviaryFootprint
 	fardw AvaluggFootprint
+	fardw BellossomFootprint
 
 	fardw WooperFootprint
 	fardw TaurosFootprint

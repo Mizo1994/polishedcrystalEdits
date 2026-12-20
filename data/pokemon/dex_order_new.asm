@@ -454,4 +454,6 @@ NewPokedexOrder:
 	dp TINKATON
 	dp ROCKRUFF
 	dp LYCANROC
+	dp PETILIL
+	dp LILLIGANT
 	assert_table_length NUM_POKEMON

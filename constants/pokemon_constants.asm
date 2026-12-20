@@ -477,6 +477,8 @@
 	const TINKATON
 	const ROCKRUFF
 	const LYCANROC
+	const PETILIL
+	const LILLIGANT
 DEF NUM_SPECIES EQU const_value - 1 ; 188
 DEF NUM_POKEMON EQU NUM_SPECIES - (2 * HIGH(NUM_SPECIES)) ; 390
 
@@ -662,6 +664,7 @@ DEF HISUIAN_FORM EQU 4
 	const_skip ; xxx decidueye
 	const_skip ; xxx braviary
 	const_skip ; xxx avalugg
+	const_skip ; xxx lilligant
 
 ; paldean forms
 DEF PALDEAN_FORM EQU 5

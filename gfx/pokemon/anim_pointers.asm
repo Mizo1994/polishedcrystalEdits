@@ -454,6 +454,8 @@ AnimationPointers:
 	dw TinkatonAnimation
 	dw RockruffAnimation
 	dw LycanrocAnimation
+	dw PetililAnimation
+	dw LilligantAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation
@@ -574,6 +576,7 @@ AnimationPointers:
 	dw DecidueyeHisuianAnimation
 	dw BraviaryHisuianAnimation
 	dw AvaluggHisuianAnimation
+	dw LilligantHisuianAnimation
 
 	dw WooperPaldeanAnimation
 	dw TaurosPaldeanAnimation

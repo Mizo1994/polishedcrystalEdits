@@ -2667,6 +2667,21 @@ LycanrocFrontpic: INCBIN "gfx/pokemon/lycanroc/front.animated.2bpp.lzp"
 LycanrocBackpic:  INCBIN "gfx/pokemon/lycanroc/back.2bpp.lzp"
 LycanrocFrames:   INCLUDE "gfx/pokemon/lycanroc/frames.asm"
 
+SECTION "Petilil Pics", ROMX
+PetililFrontpic: INCBIN "gfx/pokemon/petilil/front.animated.2bpp.lzp"
+PetililBackpic:  INCBIN "gfx/pokemon/petilil/back.2bpp.lzp"
+PetililFrames:   INCLUDE "gfx/pokemon/petilil/frames.asm"
+
+SECTION "Lilligant Pics", ROMX
+LilligantFrontpic: INCBIN "gfx/pokemon/lilligant/front.animated.2bpp.lzp"
+LilligantBackpic:  INCBIN "gfx/pokemon/lilligant/back.2bpp.lzp"
+LilligantFrames:   INCLUDE "gfx/pokemon/lilligant/frames.asm"
+
+SECTION "LilligantHisuian Pics", ROMX
+LilligantHisuianFrontpic: INCBIN "gfx/pokemon/lilligant_hisuian/front.animated.2bpp.lzp"
+LilligantHisuianBackpic:  INCBIN "gfx/pokemon/lilligant_hisuian/back.2bpp.lzp"
+LilligantHisuianFrames:   INCLUDE "gfx/pokemon/lilligant_hisuian/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"

@@ -21,6 +21,8 @@ LeafStormUsers:
 	dp LEAFEON
 	dp MEGANIUM
 	dp ODDISH
+	dp PETILIL
+	dp LILLIGANT
 	dp PARAS
 	dp PARASECT
 	dp ROWLET

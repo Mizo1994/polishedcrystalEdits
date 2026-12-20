@@ -459,4 +459,6 @@ endc
 	db  38, 100 ; Tinkaton
 	db   5,  24 ; Rockruff
 	db  25, 100 ; Lycanroc
+	db   5,  40 ; Petilil
+	db  20, 100 ; Lilligant
 	assert_table_length NUM_SPECIES

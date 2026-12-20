@@ -1800,5 +1800,14 @@ ScraggyEggSpeciesMoves:
 	db FAKE_OUT
 	db $ff
 
+PetililEggSpeciesMoves:
+	dp PETILIL, PLAIN_FORM
+	db ENCORE
+	db SING_HYPNOSIS_SPORE ; Grass Whistle → Sing
+	db WISH ; Healing Wish → Wish
+	db CHARM
+	db ENDURE
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

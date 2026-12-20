@@ -5075,3 +5075,33 @@ LycanrocDuskPokedexEntry::
 	page "rocks glow when"
 	next "the sun sets and"
 	next "its spirit soars.@"
+
+SECTION "PetililPokedexEntry", ROMX
+PetililPokedexEntry::
+	db "Bulb@"
+	text "The leaves on its"
+	next "head are very"
+	next "bitter. Eating one"
+	page "is said to refresh"
+	next "a tired body and"
+	next "clear the mind.@"
+
+SECTION "LilligantPokedexEntry", ROMX
+LilligantPokedexEntry::
+	db "Flowering@"
+	text "Even skilled"
+	next "trainers struggle"
+	next "to make its head"
+	page "flower bloom. It"
+	next "is a favorite of"
+	next "celebrities.@"
+
+SECTION "LilligantHisuianPokedexEntry", ROMX
+LilligantHisuianPokedexEntry::
+	db "Spinning@"
+	text "Its legs grew"
+	next "strong from life"
+	next "in the mountains."
+	page "It spins as it"
+	next "kicks, felling"
+	next "foes with grace.@"

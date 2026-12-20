@@ -454,6 +454,8 @@ EggSpeciesMovesPointers::
 	dw TinkatinkEggSpeciesMoves            ; Tinkaton
 	dw RockruffEggSpeciesMoves             ; Rockruff
 	dw RockruffEggSpeciesMoves             ; Lycanroc
+	dw PetililEggSpeciesMoves              ; Petilil
+	dw PetililEggSpeciesMoves              ; Lilligant
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)
@@ -508,6 +510,7 @@ EggSpeciesMovesPointers::
 	dw RowletEggSpeciesMoves               ; Decidueye (Hisuian Form)
 	dw NoEggSpeciesMoves                   ; Braviary (Hisuian Form)
 	dw BergmiteEggSpeciesMoves           ; Avalugg (Hisuian Form)
+	dw PetililEggSpeciesMoves            ; Lilligant (Hisuian Form)
 
 	dw WooperPaldeanEggSpeciesMoves     ; Wooper (Paldean Form)
 	dw NoEggSpeciesMoves                ; Tauros (Paldean Form)

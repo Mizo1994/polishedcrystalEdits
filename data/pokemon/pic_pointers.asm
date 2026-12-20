@@ -458,6 +458,8 @@ PokemonPicPointers::
 	pics Tinkaton
 	pics Rockruff
 	pics Lycanroc
+	pics Petilil
+	pics Lilligant
 	assert_table_length NUM_SPECIES
 
 	pics UnownB
@@ -578,6 +580,7 @@ PokemonPicPointers::
 	pics DecidueyeHisuian
 	pics BraviaryHisuian
 	pics AvaluggHisuian
+	pics LilligantHisuian
 
 	pics WooperPaldean
 	pics TaurosPaldean
