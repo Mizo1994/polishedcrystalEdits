@@ -1800,12 +1800,11 @@ ScraggyEggSpeciesMoves:
 	db FAKE_OUT
 	db $ff
 
-PawmiEggSpeciesMoves:
-	dp PAWMI, PLAIN_FORM
-	db FAKE_OUT
-	db SHADOW_SNEAK_MACH_PUNCH ; Mach Punch
-	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Kiss
-	db WISH
+JangmoOEggSpeciesMoves:
+	dp JANGMO_O, PLAIN_FORM
+	db COUNTER
+	db REVERSAL
+	db DYNAMICPUNCH ; Focus Punch → punching move
 	db $ff
 
 NoEggSpeciesMoves:

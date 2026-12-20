@@ -54,7 +54,4 @@ ScratchUsers:
 	dp DELPHOX
 	dp ESPURR
 	dp MEOWSTIC
-	dp PAWMI
-	dp PAWMO
-	dp PAWMOT
 	dw 0

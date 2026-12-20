@@ -454,7 +454,7 @@ NewPokedexOrder:
 	dp TINKATON
 	dp ROCKRUFF
 	dp LYCANROC
-	dp PAWMI
-	dp PAWMO
-	dp PAWMOT
+	dp JANGMO_O
+	dp HAKAMO_O
+	dp KOMMO_O
 	assert_table_length NUM_POKEMON

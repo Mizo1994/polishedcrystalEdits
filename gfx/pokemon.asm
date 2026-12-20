@@ -2667,20 +2667,20 @@ LycanrocFrontpic: INCBIN "gfx/pokemon/lycanroc/front.animated.2bpp.lzp"
 LycanrocBackpic:  INCBIN "gfx/pokemon/lycanroc/back.2bpp.lzp"
 LycanrocFrames:   INCLUDE "gfx/pokemon/lycanroc/frames.asm"
 
-SECTION "Pawmi Pics", ROMX
-PawmiFrontpic: INCBIN "gfx/pokemon/pawmi/front.animated.2bpp.lzp"
-PawmiBackpic:  INCBIN "gfx/pokemon/pawmi/back.2bpp.lzp"
-PawmiFrames:   INCLUDE "gfx/pokemon/pawmi/frames.asm"
+SECTION "JangmoO Pics", ROMX
+JangmoOFrontpic: INCBIN "gfx/pokemon/jangmo_o/front.animated.2bpp.lzp"
+JangmoOBackpic:  INCBIN "gfx/pokemon/jangmo_o/back.2bpp.lzp"
+JangmoOFrames:   INCLUDE "gfx/pokemon/jangmo_o/frames.asm"
 
-SECTION "Pawmo Pics", ROMX
-PawmoFrontpic: INCBIN "gfx/pokemon/pawmo/front.animated.2bpp.lzp"
-PawmoBackpic:  INCBIN "gfx/pokemon/pawmo/back.2bpp.lzp"
-PawmoFrames:   INCLUDE "gfx/pokemon/pawmo/frames.asm"
+SECTION "HakamoO Pics", ROMX
+HakamoOFrontpic: INCBIN "gfx/pokemon/hakamo_o/front.animated.2bpp.lzp"
+HakamoOBackpic:  INCBIN "gfx/pokemon/hakamo_o/back.2bpp.lzp"
+HakamoOFrames:   INCLUDE "gfx/pokemon/hakamo_o/frames.asm"
 
-SECTION "Pawmot Pics", ROMX
-PawmotFrontpic: INCBIN "gfx/pokemon/pawmot/front.animated.2bpp.lzp"
-PawmotBackpic:  INCBIN "gfx/pokemon/pawmot/back.2bpp.lzp"
-PawmotFrames:   INCLUDE "gfx/pokemon/pawmot/frames.asm"
+SECTION "KommoO Pics", ROMX
+KommoOFrontpic: INCBIN "gfx/pokemon/kommo_o/front.animated.2bpp.lzp"
+KommoOBackpic:  INCBIN "gfx/pokemon/kommo_o/back.2bpp.lzp"
+KommoOFrames:   INCLUDE "gfx/pokemon/kommo_o/frames.asm"
 
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"

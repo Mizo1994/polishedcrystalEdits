@@ -455,9 +455,9 @@ PokedexDataPointerTable:
 	dba TinkatonPokedexEntry
 	dba RockruffPokedexEntry
 	dba LycanrocPokedexEntry
-	dba PawmiPokedexEntry
-	dba PawmoPokedexEntry
-	dba PawmotPokedexEntry
+	dba JangmoOPokedexEntry
+	dba HakamoOPokedexEntry
+	dba KommoOPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

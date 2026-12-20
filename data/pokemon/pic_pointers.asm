@@ -458,9 +458,9 @@ PokemonPicPointers::
 	pics Tinkaton
 	pics Rockruff
 	pics Lycanroc
-	pics Pawmi
-	pics Pawmo
-	pics Pawmot
+	pics JangmoO
+	pics HakamoO
+	pics KommoO
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

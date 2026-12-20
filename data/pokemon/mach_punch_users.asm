@@ -28,7 +28,4 @@ MachPunchUsers:
 	dp LOPUNNY
 	dp PANCHAM
 	dp PANGORO
-	dp PAWMI
-	dp PAWMO
-	dp PAWMOT
 	dw 0

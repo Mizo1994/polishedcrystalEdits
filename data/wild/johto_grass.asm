@@ -1462,7 +1462,7 @@
 	wildmon 9, RATTATA
 	wildmon 9, SPEAROW
 	wildmon 9, GEODUDE
-	wildmon 9, PAWMI
+	wildmon 10, HOPPIP
 	wildmon 10, EKANS, ARBOK_JOHTO_FORM
 	wildmon 9, FLETCHLING
 	wildmon 10, MARILL
@@ -1470,7 +1470,7 @@
 	wildmon 9, RATTATA
 	wildmon 9, SPEAROW
 	wildmon 9, GEODUDE
-	wildmon 9, PAWMI
+	wildmon 10, HOPPIP
 	wildmon 10, EKANS, ARBOK_JOHTO_FORM
 	wildmon 9, FLETCHLING
 	wildmon 10, SWABLU
@@ -1641,7 +1641,7 @@
 	wildmon 15, SKIDDO
 	wildmon 15, MILTANK
 	wildmon 15, MUDBRAY
-	wildmon 18, PAWMO
+	wildmon 15, TAUROS
 	; nite
 	wildmon 16, MEOWTH
 	wildmon 16, RATICATE, ALOLAN_FORM
@@ -1743,7 +1743,7 @@
 	wildmon 35, GRAVELER
 	wildmon 34, DONPHAN
 	wildmon 34, URSARING
-	wildmon 34, DONPHAN
+	wildmon 33, JANGMO_O
 	wildmon 36, SKARMORY
 	wildmon 37, FALINKS
 	; day
@@ -1751,7 +1751,7 @@
 	wildmon 35, GRAVELER
 	wildmon 34, URSARING
 	wildmon 34, DONPHAN
-	wildmon 34, URSARING
+	wildmon 36, HAKAMO_O
 	wildmon 36, LARVITAR
 	wildmon 37, FALINKS
 	; nite
@@ -1759,7 +1759,7 @@
 	wildmon 35, GRAVELER
 	wildmon 34, GLIGAR
 	wildmon 35, GLIGAR
-	wildmon 34, GRAVELER
+	wildmon 33, JANGMO_O
 	wildmon 36, SKARMORY
 	wildmon 37, FALINKS
 	end_grass_wildmons

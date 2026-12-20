@@ -458,9 +458,9 @@ endc
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; TINKATON
 	db NO_MOVE      ; ROCKRUFF
 	db QUICK_ATTACK ; LYCANROC
-	db NO_MOVE      ; PAWMI
-	db FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; PAWMO (Comet Punch for Arm Thrust)
-	db DRAIN_PUNCH  ; PAWMOT
+	db NO_MOVE      ; JANGMO_O
+	db DRAIN_PUNCH  ; HAKAMO_O (for Sky Uppercut)
+	db DRAGON_PULSE_POLLEN_PUFF ; KOMMO_O (Dragon Pulse for Clanging Scales)
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

@@ -5076,32 +5076,32 @@ LycanrocDuskPokedexEntry::
 	next "the sun sets and"
 	next "its spirit soars.@"
 
-SECTION "PawmiPokedexEntry", ROMX
-PawmiPokedexEntry::
-	db "Mouse@"
-	text "The pads of its"
-	next "forepaws make"
-	next "electricity. It"
-	page "rubs them together"
-	next "to charge up when"
-	next "it gets nervous.@"
+SECTION "JangmoOPokedexEntry", ROMX
+JangmoOPokedexEntry::
+	db "Scaly@"
+	text "It trains alone"
+	next "in the mountains."
+	next "It clangs its head"
+	page "scales together to"
+	next "warn others that"
+	next "it wants a fight.@"
 
-SECTION "PawmoPokedexEntry", ROMX
-PawmoPokedexEntry::
-	db "Mouse@"
-	text "It fights by"
-	next "pressing its paw"
-	next "pads on foes to"
-	page "send out shocks."
-	next "Its fur stands up"
-	next "when it's charged.@"
+SECTION "HakamoOPokedexEntry", ROMX
+HakamoOPokedexEntry::
+	db "Scaly@"
+	text "It leaps at foes"
+	next "with a battle cry."
+	next "Its scales clang"
+	page "with every punch."
+	next "It sheds them as"
+	next "it grows stronger.@"
 
-SECTION "PawmotPokedexEntry", ROMX
-PawmotPokedexEntry::
-	db "Hands-On@"
-	text "Its fluffy fur"
-	next "stores electricity"
-	next "like a battery. It"
-	page "can use it to"
-	next "restart a fallen"
-	next "friend's heart.@"
+SECTION "KommoOPokedexEntry", ROMX
+KommoOPokedexEntry::
+	db "Scaly@"
+	text "Its tail scales"
+	next "clatter when it"
+	next "spots a foe. Its"
+	page "shed scales were"
+	next "once prized for"
+	next "making jewelry.@"

@@ -10226,64 +10226,60 @@ endc
 	learnset 53, DRILL_RUN
 	learnset 56, EARTHQUAKE
 
-	evos_attacks Pawmi
-	evo_data EVOLVE_LEVEL, 18, PAWMO
-	learnset 1, TACKLE_SCRATCH ; Scratch
-	learnset 1, GROWL
-	learnset 3, THUNDERSHOCK
-	learnset 6, QUICK_ATTACK
-	learnset 8, THUNDER_WAVE_GLARE ; Charge → paralysis move
-	learnset 12, SPARK ; Nuzzle
-	learnset 15, DIG_PHANTOM_FORCE_DIVE ; Dig
-	learnset 19, BITE
-	learnset 23, SHOCKWAVE ; Spark → similar move
-	learnset 27, THUNDERPUNCH_THUNDER_FANG ; Thunder Punch
-	learnset 31, ENCORE ; Entrainment → similar move
-	learnset 35, BODY_SLAM ; Slam
-	learnset 38, THUNDERBOLT ; Discharge
-	learnset 40, AGILITY_ROCK_POLISH ; Agility
-	learnset 44, WILD_CHARGE
+	evos_attacks JangmoO
+	evo_data EVOLVE_LEVEL, 35, HAKAMO_O
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 4, PROTECT
+	learnset 8, DRAGONBREATH ; Dragon Tail → similar move
+	learnset 12, SCARY_FACE_STRING_SHOT ; Scary Face
+	learnset 16, HEADBUTT
+	learnset 20, GROWTH_WORK_UP ; Work Up
+	learnset 24, SCREECH
+	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense
+	learnset 32, DRAGON_CLAW
+	learnset 36, ROAR ; Noble Roar → similar move
+	learnset 40, DRAGON_DANCE
+	learnset 44, OUTRAGE
 
-	evos_attacks Pawmo
-	evo_data EVOLVE_HAPPINESS, TR_ANYTIME, PAWMOT
-	learnset 1, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Comet Punch (Arm Thrust)
-	learnset 1, TACKLE_SCRATCH ; Scratch
-	learnset 1, GROWL
-	learnset 3, THUNDERSHOCK
-	learnset 6, QUICK_ATTACK
-	learnset 8, THUNDER_WAVE_GLARE
-	learnset 12, SPARK
-	learnset 15, DIG_PHANTOM_FORCE_DIVE
-	learnset 19, BITE
-	learnset 23, SHOCKWAVE
-	learnset 25, SHADOW_SNEAK_MACH_PUNCH ; Mach Punch
-	learnset 27, THUNDERPUNCH_THUNDER_FANG
-	learnset 32, BODY_SLAM
-	learnset 38, ENCORE
-	learnset 42, THUNDERBOLT
-	learnset 46, AGILITY_ROCK_POLISH
-	learnset 52, WILD_CHARGE
+	evos_attacks HakamoO
+	evo_data EVOLVE_LEVEL, 45, KOMMO_O
+	learnset 1, DRAIN_PUNCH ; Sky Uppercut → punching move
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 1, PROTECT
+	learnset 1, DRAGONBREATH
+	learnset 12, SCARY_FACE_STRING_SHOT
+	learnset 16, HEADBUTT
+	learnset 20, GROWTH_WORK_UP
+	learnset 24, SCREECH
+	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
+	learnset 32, DRAGON_CLAW
+	learnset 38, ROAR
+	learnset 44, DRAGON_DANCE
+	learnset 50, OUTRAGE
+	learnset 56, CLOSE_COMBAT
 
-	evos_attacks Pawmot
-	learnset 1, DRAIN_PUNCH ; Revival Blessing → punching move
-	learnset 1, WILD_CHARGE
-	learnset 1, TACKLE_SCRATCH ; Scratch
-	learnset 1, GROWL
-	learnset 3, THUNDERSHOCK
-	learnset 6, QUICK_ATTACK
-	learnset 8, THUNDER_WAVE_GLARE
-	learnset 12, SPARK
-	learnset 15, DIG_PHANTOM_FORCE_DIVE
-	learnset 19, BITE
-	learnset 23, SHOCKWAVE
-	learnset 25, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Comet Punch (Arm Thrust)
-	learnset 29, THUNDERPUNCH_THUNDER_FANG
-	learnset 33, BODY_SLAM
-	learnset 39, ENCORE
-	learnset 44, CLOSE_COMBAT
-	learnset 49, THUNDERBOLT
-	learnset 54, AGILITY_ROCK_POLISH
-	learnset 60, THUNDER ; Double Shock
+	evos_attacks KommoO
+	learnset 1, DRAGON_PULSE_POLLEN_PUFF ; Clanging Scales → Dragon Pulse
+	learnset 1, BELLY_DRUM
+	learnset 1, DRAIN_PUNCH
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 1, PROTECT
+	learnset 1, DRAGONBREATH
+	learnset 12, SCARY_FACE_STRING_SHOT
+	learnset 16, HEADBUTT
+	learnset 20, GROWTH_WORK_UP
+	learnset 24, SCREECH
+	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
+	learnset 32, DRAGON_CLAW
+	learnset 38, ROAR
+	learnset 44, DRAGON_DANCE
+	learnset 52, OUTRAGE
+	learnset 60, CLOSE_COMBAT
+	learnset 68, BULK_UP ; Clangorous Soul → stat boost
+	learnset 76, HYPER_VOICE ; Boomburst
 
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:

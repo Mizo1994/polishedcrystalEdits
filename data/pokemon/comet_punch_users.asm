@@ -6,7 +6,4 @@ CometPunchUsers:
 	dp KANGASKHAN
 	dp PANCHAM
 	dp PANGORO
-	dp PAWMI
-	dp PAWMO
-	dp PAWMOT
 	dw 0

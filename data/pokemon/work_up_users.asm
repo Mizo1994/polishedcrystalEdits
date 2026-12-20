@@ -49,4 +49,7 @@ WorkUpUsers:
 	dp DELPHOX
 	dp PANCHAM
 	dp PANGORO
+	dp JANGMO_O
+	dp HAKAMO_O
+	dp KOMMO_O
 	dw 0
