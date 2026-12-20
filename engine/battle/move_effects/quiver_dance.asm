@@ -25,6 +25,16 @@ BattleCommand_quiverdance:
 	call GetBattleVarAddr
 	bit SUBSTATUS_NO_RETREAT, [hl]
 	jr nz, .failed
+	; Wyvern Cry is a sound move: Soundproof on the foe blocks it.
+	farcall CheckUserIsWyvernCryUser
+	jr nc, .not_blocked
+	call GetOpponentIgnorableAbility
+	cp SOUNDPROOF
+	jr nz, .not_blocked
+	call AnimateFailedMove
+	farjp RunEnemyNullificationAbilities
+
+.not_blocked
 	ld b, ATTACK
 	call ForceRaiseStat
 	ld b, DEFENSE

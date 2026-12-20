@@ -5,4 +5,6 @@
 
 NoRetreatUsers:
 	dp FALINKS
+	dp FARFETCH_D, GALARIAN_FORM
+	dp SIRFETCH_D
 	dw 0

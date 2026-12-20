@@ -600,6 +600,18 @@ CheckUserIsNoRetreatUser::
 	ld hl, WyvernCryUsers
 	jmp GetSpeciesAndFormIndexFromHL
 
+CheckUserIsWyvernCryUser::
+; Carry if the user's Quiver Dance is Wyvern Cry (a sound move).
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	ld hl, WyvernCryUsers
+	jmp GetSpeciesAndFormIndexFromHL
+
 CheckUserIsWorkUpUser::
 ; Carry if the user's Growth is Work Up (no Sun boost).
 	ld hl, wBattleMonSpecies
@@ -725,6 +737,7 @@ CheckUserIsEsperWingUser::
 CheckUserMoveIsSound::
 ; Carry if the user's current move is a sound move. Sing and Supersonic are
 ; sound moves unless the user uses them as Hypnosis, Confuse Ray or Sweet Kiss.
+; Quiver Dance's slot is a sound move only as Wyvern Cry.
 ; Preserves bc, de and hl.
 	push hl
 	push de
@@ -733,6 +746,14 @@ CheckUserMoveIsSound::
 	call GetBattleVar
 	cp SING_HYPNOSIS_SPORE
 	jr z, .sing
+	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	jr nz, .not_quiver_dance
+	call .GetUserSpecies
+	ld hl, WyvernCryUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr .done
+
+.not_quiver_dance
 	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	jr nz, .check_list
 	call .GetUserSpecies

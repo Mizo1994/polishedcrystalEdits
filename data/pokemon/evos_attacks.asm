@@ -2230,6 +2230,7 @@ endc
 	learnset 55, POISON_JAB ; Leaf Blade → TR move
 	learnset 55, DRILL_PECK_LEAF_BLADE ; Leaf Blade
 	learnset 60, CLOSE_COMBAT ; Final Gambit → TR move
+	learnset 62, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY ; No Retreat
 	learnset 65, BRAVE_BIRD
 
 	evos_attacks Doduo
@@ -6720,6 +6721,7 @@ endc
 	learnset 55, POISON_JAB ; Leaf Blade → TR move
 	learnset 55, DRILL_PECK_LEAF_BLADE ; Leaf Blade
 	learnset 60, CLOSE_COMBAT ; Final Gambit → TR move
+	learnset 62, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY ; No Retreat
 	learnset 65, BRAVE_BIRD
 	learnset 70, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; Meteor Assault
 
