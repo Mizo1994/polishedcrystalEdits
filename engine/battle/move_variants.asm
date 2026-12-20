@@ -981,6 +981,33 @@ CheckUserMoveIsMirrorShot::
 	pop hl
 	ret
 
+CheckUserMoveIsWindVariant::
+; Carry if the user's current move is AncientPower's slot used as Silver Wind
+; or Ominous Wind (wind moves; see WindMoves). Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	jr nz, .no
+	call CheckUserMoveIsSound.GetUserSpecies
+	push bc
+	ld hl, SilverWindUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	jr c, .done
+	ld hl, OminousWindUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr .done
+.no
+	and a
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
 CheckUserMoveIsPowder::
 ; Carry if the user's current move is a powder move. Sing is Spore (a powder
 ; move) for the Pokemon in SporeUsers. Preserves bc, de and hl.

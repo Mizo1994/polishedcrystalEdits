@@ -983,8 +983,11 @@ CheckNullificationAbilities:
 	ret
 
 .wind_rider
+	; AncientPower's slot is a wind move only as Silver Wind or Ominous Wind
+	farcall CheckUserMoveIsWindVariant
+	jr c, .ability_ok
 	ld hl, WindMoves
-	jr z, .movelist_nullification
+	jr .movelist_nullification
 
 .bulletproof
 	farcall CheckUserMoveIsMirrorShot

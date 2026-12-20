@@ -17,4 +17,7 @@ SilverWindUsers:
 	dp VOLCARONA
 	dp CUTIEFLY
 	dp RIBOMBEE
+	dp SCATTERBUG
+	dp SPEWPA
+	dp VIVILLON
 	dw 0

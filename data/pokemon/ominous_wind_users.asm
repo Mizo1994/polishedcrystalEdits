@@ -12,4 +12,7 @@ OminousWindUsers:
 	dp DUSKNOIR
 	dp SPIRITOMB
 	dp FROSLASS
+	dp DREEPY
+	dp DRAKLOAK
+	dp DRAGAPULT
 	dw 0

@@ -9001,6 +9001,7 @@ endc
 	learnset 12, PURSUIT
 	learnset 15, SHADOW_SNEAK_MACH_PUNCH
 	learnset 18, HEX
+	learnset 20, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
 	learnset 21, DRAGONBREATH
 	learnset 24, AGILITY_ROCK_POLISH
 	learnset 27, U_TURN
@@ -9013,6 +9014,7 @@ endc
 	learnset 7, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, PURSUIT
 	learnset 18, HEX
+	learnset 21, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
 	learnset 24, AGILITY_ROCK_POLISH
 	learnset 35, SHADOW_CLAW
 	learnset 39, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
@@ -9029,6 +9031,7 @@ endc
 	learnset 7, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, PURSUIT
 	learnset 18, HEX
+	learnset 21, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
 	learnset 24, AGILITY_ROCK_POLISH
 	learnset 39, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	learnset 42, DRAGON_DANCE
@@ -9798,6 +9801,7 @@ endc
 	learnset 17, SLEEP_POWDER
 	learnset 19, FIRE_SPIN_INFESTATION ; new move
 	learnset 21, LIGHT_SCREEN
+	learnset 23, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Silver Wind
 	learnset 25, PSYBEAM
 	learnset 28, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 31, DRAINING_KISS
