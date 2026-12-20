@@ -328,6 +328,7 @@ endr
 	; Form
 	ld a, [wCurForm]
 	add b
+	call .SetMeowsticFormByGender
 	ld [wWonderTradeScratch + 1], a
 	ld hl, wWonderTradeScratch
 	ld de, wOTTrademonPersonality
@@ -360,6 +361,28 @@ endr
 	pop af
 	ld [wCurPartyMon], a
 	jmp PopAFBCDEHL
+
+.SetMeowsticFormByGender:
+; A female Meowstic uses MEOWSTIC_FEMALE_FORM, a male one the plain form.
+; input/output: a = gender | extspecies | form byte
+	ld c, a
+	ld a, [wOTTrademonSpecies]
+	cp LOW(MEOWSTIC)
+	ld a, c
+	ret nz
+	assert HIGH(MEOWSTIC) == 1
+	bit MON_EXTSPECIES_F, a
+	ret z
+	bit MON_GENDER_F, a
+	ret z
+	and ~FORM_MASK
+	or MEOWSTIC_FEMALE_FORM
+	ld c, a
+	and SPECIESFORM_MASK
+	ld [wCurForm], a
+	ld [wOTTrademonForm], a
+	ld a, c
+	ret
 
 .EggString:
 	rawchar "Egg@@@@@@@@"

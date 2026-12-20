@@ -454,9 +454,9 @@ endc
 	db  39, 100 ; Tyrantrum
 	db  20,  38 ; Amaura
 	db  39, 100 ; Aurorus
-	db   5, 100 ; Tinkatink
-	db  24, 100 ; Tinkatuff
+	db   5,  23 ; Tinkatink
+	db  24,  37 ; Tinkatuff
 	db  38, 100 ; Tinkaton
-	db   5, 100 ; Rockruff
+	db   5,  24 ; Rockruff
 	db  25, 100 ; Lycanroc
 	assert_table_length NUM_SPECIES
