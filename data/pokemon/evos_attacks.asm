@@ -10178,6 +10178,7 @@ endc
 	learnset 1, WATER_GUN ; Bubble
 	learnset 5, FIRE_SPIN_INFESTATION ; Infestation
 	learnset 8, MEAN_LOOK_SPIDER_WEB ; Spider Web
+	learnset 11, SHADOW_SNEAK_MACH_PUNCH ; Shadow Sneak
 	learnset 13, BUG_BITE
 	learnset 16, BUBBLE_BEAM
 	learnset 21, BITE
@@ -10197,6 +10198,7 @@ endc
 	learnset 1, WATER_GUN ; Bubble
 	learnset 5, FIRE_SPIN_INFESTATION ; Infestation
 	learnset 8, MEAN_LOOK_SPIDER_WEB ; Spider Web
+	learnset 11, SHADOW_SNEAK_MACH_PUNCH ; Shadow Sneak
 	learnset 13, BUG_BITE
 	learnset 16, BUBBLE_BEAM
 	learnset 21, BITE
