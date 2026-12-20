@@ -9874,6 +9874,7 @@ endc
 	learnset 28, BODY_SLAM
 	learnset 32, SWAGGER
 	learnset 36, IRON_HEAD
+	learnset 40, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 43, PLAY_ROUGH
 	learnset 49, KNOCK_OFF
 	learnset 56, GIGA_IMPACT
