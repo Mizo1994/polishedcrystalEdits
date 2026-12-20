@@ -33,6 +33,7 @@ SquirtleEggSpeciesMoves:
 	db HAZE
 	db MIRROR_COAT
 	db AQUA_JET
+	db FAKE_OUT
 	db $ff
 
 CaterpieEggSpeciesMoves:
@@ -465,6 +466,7 @@ SeelEggSpeciesMoves:
 	db ENCORE
 	db WATER_PULSE
 	db ICICLE_SPEAR
+	db FAKE_OUT
 	db $ff
 
 GrimerPlainEggSpeciesMoves:
@@ -822,6 +824,7 @@ PichuEggSpeciesMoves:
 	db ENCORE
 	db REVERSAL
 	db WISH
+	db FAKE_OUT
 	db $ff
 
 CleffaEggSpeciesMoves:
@@ -890,6 +893,7 @@ AipomEggSpeciesMoves:
 	db COUNTER
 	db PURSUIT
 	db THUNDER_WAVE_GLARE
+	db FAKE_OUT
 	db $ff
 
 SunkernEggSpeciesMoves:
@@ -1047,6 +1051,7 @@ SneaselEggSpeciesMoves:
 	db REFLECT
 	db ICICLE_CRASH
 	db ICE_SHARD_BULLET_PUNCH
+	db FAKE_OUT
 	db $ff
 
 SneaselHisuianEggSpeciesMoves:
@@ -1058,6 +1063,7 @@ SneaselHisuianEggSpeciesMoves:
 	db NIGHT_SLASH
 	db REFLECT
 	db HEALINGLIGHT
+	db FAKE_OUT
 	db $ff
 
 TeddiursaEggSpeciesMoves:
@@ -1146,6 +1152,7 @@ DelibirdEggSpeciesMoves:
 	db ICY_WIND
 	db QUICK_ATTACK
 	db RAPID_SPIN
+	db FAKE_OUT
 	db $ff
 
 SkarmoryEggSpeciesMoves:
@@ -1205,6 +1212,7 @@ SmoochumEggSpeciesMoves:
 	db NASTY_PLOT
 	db WISH
 	db CAPTIVATE
+	db FAKE_OUT
 	db $ff
 
 ElekidEggSpeciesMoves:
@@ -1281,6 +1289,7 @@ MimeJrEggSpeciesMoves:
 	db NASTY_PLOT
 	db TRICK
 	db THUNDER_WAVE_GLARE
+	db FAKE_OUT
 	db $ff
 
 HappinyEggSpeciesMoves:
@@ -1452,6 +1461,7 @@ SalanditEggSpeciesMoves:
 	db KNOCK_OFF
 	db MUD_SLAP
 	db CAPTIVATE
+	db FAKE_OUT
 	db $ff
 
 StarlyEggSpeciesMoves:
@@ -1484,6 +1494,7 @@ CroagunkEggSpeciesMoves:
 	db COUNTER
 	db CROSS_CHOP
 	db HEADBUTT
+	db FAKE_OUT
 	db $ff
 
 SnoverEggSpeciesMoves:
@@ -1580,6 +1591,7 @@ GothitaEggSpeciesMoves:
 	db MEAN_LOOK_SPIDER_WEB
 	db PAIN_SPLIT
 	db CAPTIVATE
+	db FAKE_OUT
 	db $ff
 
 VenipedeEggSpeciesMoves:
@@ -1770,6 +1782,21 @@ TinkatinkEggSpeciesMoves:
 	db ENCORE
 	db HEAL_BELL
 	db CHARM
+	db $ff
+
+LittenEggSpeciesMoves:
+	dp LITTEN, PLAIN_FORM
+	db FAKE_OUT
+	db $ff
+
+BunearyEggSpeciesMoves:
+	dp BUNEARY, PLAIN_FORM
+	db FAKE_OUT
+	db $ff
+
+ScraggyEggSpeciesMoves:
+	dp SCRAGGY, PLAIN_FORM
+	db FAKE_OUT
 	db $ff
 
 NoEggSpeciesMoves:

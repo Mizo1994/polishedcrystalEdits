@@ -320,9 +320,9 @@ EggSpeciesMovesPointers::
 	dw RowletEggSpeciesMoves             ; Decidueye
 	dw GlimmetEggSpeciesMoves            ; Glimmet
 	dw GlimmetEggSpeciesMoves            ; Glimmora
-	dw NoEggSpeciesMoves                ; Litten
-	dw NoEggSpeciesMoves                ; Torracat
-	dw NoEggSpeciesMoves                ; Incineroar
+	dw LittenEggSpeciesMoves            ; Litten
+	dw LittenEggSpeciesMoves            ; Torracat
+	dw LittenEggSpeciesMoves            ; Incineroar
 	dw SpiritombEggSpeciesMoves         ; Spiritomb
 	dw NoEggSpeciesMoves                ; Popplio
 	dw NoEggSpeciesMoves                ; Brionne
@@ -374,13 +374,13 @@ EggSpeciesMovesPointers::
 	dw NoEggSpeciesMoves                   ; Altaria
 	dw NoEggSpeciesMoves                   ; Shroomish
 	dw NoEggSpeciesMoves                   ; Breloom
-	dw NoEggSpeciesMoves                   ; Buneary
-	dw NoEggSpeciesMoves                   ; Lopunny
+	dw BunearyEggSpeciesMoves              ; Buneary
+	dw BunearyEggSpeciesMoves              ; Lopunny
 	dw NoEggSpeciesMoves                   ; Mimikyu
 	dw NoEggSpeciesMoves                   ; Phantump
 	dw NoEggSpeciesMoves                   ; Trevenant
-	dw NoEggSpeciesMoves                   ; Scraggy
-	dw NoEggSpeciesMoves                   ; Scrafty
+	dw ScraggyEggSpeciesMoves              ; Scraggy
+	dw ScraggyEggSpeciesMoves              ; Scrafty
 	dw NoEggSpeciesMoves                   ; Joltik
 	dw NoEggSpeciesMoves                   ; Galvantula
 	dw NoEggSpeciesMoves                   ; Minccino

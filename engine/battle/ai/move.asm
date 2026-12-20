@@ -92,6 +92,26 @@ _AIChooseMove:
 	jr nz, .loop_usable_moves
 	; Finished initializing AI move table
 
+	; Fake Out only works on the first turn after entering battle. After
+	; that, score it like an unusable move (wild Pokemon included).
+	ld a, [wEnemyTurnsTaken]
+	cp 2
+	jr c, .fake_out_ok
+	ld hl, wAIMoves
+	ld de, wAIMoveScore
+	ld b, NUM_MOVES
+.fake_out_loop
+	ld a, [hli]
+	cp FAKE_OUT
+	jr nz, .fake_out_next
+	ld a, 80
+	ld [de], a
+.fake_out_next
+	inc de
+	dec b
+	jr nz, .fake_out_loop
+.fake_out_ok
+
 	; Wildmons choose moves at random
 	ld a, [wBattleMode]
 	dec a

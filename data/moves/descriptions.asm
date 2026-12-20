@@ -183,7 +183,7 @@ MoveDescriptions::
 	dw ShadowSneakDescription
 	dw IceShardDescription
 	dw ProtectDescription
-	dw MachPunchDescription
+	dw FakeOutDescription
 	dw ScaryFaceDescription
 	dw FeintAttackDescription
 	dw ShockwaveDescription
@@ -927,6 +927,11 @@ IceShardDescription:
 MachPunchDescription:
 	text "A fast punch that"
 	next "always goes first."
+	done
+
+FakeOutDescription:
+	text "1st turn only. Hits"
+	next "first and flinches."
 	done
 
 FakeTearsDescription:

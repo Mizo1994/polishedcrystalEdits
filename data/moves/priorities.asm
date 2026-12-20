@@ -3,6 +3,7 @@ MovePriorities:
 	db NO_MOVE,       10
 	db ENDURE,        4
 	db PROTECT,       4
+	db FAKE_OUT,      3
 	db EXTREMESPEED,  2
 	db SHADOW_SNEAK_MACH_PUNCH, 1
 	db AQUA_JET,      1

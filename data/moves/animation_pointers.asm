@@ -185,7 +185,7 @@ BattleAnimations::
 	fardw BattleAnim_ShadowSneak
 	fardw BattleAnim_IceShard
 	fardw BattleAnim_Protect
-	fardw BattleAnim_MachPunch
+	fardw2 BattleAnim2_FakeOut
 	fardw BattleAnim_ScaryFace
 	fardw BattleAnim_FeintAttack
 	fardw2 BattleAnim2_ShockWave

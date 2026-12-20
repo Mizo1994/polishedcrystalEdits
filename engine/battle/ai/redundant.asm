@@ -48,6 +48,7 @@ AI_Redundant:
 	dbw EFFECT_ROOST,         .Roost
 	dbw EFFECT_TRICK_ROOM,    .TrickRoom
 	dbw EFFECT_DESTINY_BOND,  .DestinyBond
+	dbw EFFECT_FAKE_OUT,      .FakeOut
 	db -1
 
 .Confuse:
@@ -250,6 +251,13 @@ AI_Redundant:
 	ld a, 1
 	and a
 	ret
+
+.FakeOut:
+	; Only works on the first turn after entering battle
+	ld a, [wEnemyTurnsTaken]
+	cp 2
+	jr nc, .Redundant
+	jr .NotRedundant
 
 .DestinyBond:
 	ld a, [wEnemySubStatus2]

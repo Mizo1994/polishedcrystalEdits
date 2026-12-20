@@ -182,7 +182,7 @@ MoveNames::
 	li "Shadow Sneak"
 	li "Ice Shard"
 	li "Protect"
-	li "Mach Punch"
+	li "Fake Out"
 	li "Scary Face"
 	li "Feint Attack"
 	li "Shock Wave"

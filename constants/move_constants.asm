@@ -188,7 +188,7 @@
 	const SHADOW_SNEAK_MACH_PUNCH ; $b4 (Mach Punch for some Pokemon)
 	const ICE_SHARD_BULLET_PUNCH ; $b5 (Bullet Punch for some Pokemon)
 	const PROTECT       ; $b6
-	const MACH_PUNCH    ; $b7 (unused: Mach Punch now shares Shadow Sneak's slot)
+	const FAKE_OUT      ; $b7
 	const SCARY_FACE_STRING_SHOT ; $b8 (String Shot for bug Pokemon)
 	const FEINT_ATTACK  ; $b9
 	const SHOCKWAVE   ; $ba
