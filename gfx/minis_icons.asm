@@ -2207,6 +2207,21 @@ LycanrocMini::     INCBIN "gfx/minis/lycanroc.2bpp.lzp"
 LycanrocMiniMask:: INCBIN "gfx/minis/lycanroc_mask.1bpp.lzp"
 LycanrocIcon::     INCBIN "gfx/icons/lycanroc.2bpp.lzp"
 
+SECTION "Pawmi Mini Icon", ROMX
+PawmiMini::     INCBIN "gfx/minis/pawmi.2bpp.lzp"
+PawmiMiniMask:: INCBIN "gfx/minis/pawmi_mask.1bpp.lzp"
+PawmiIcon::     INCBIN "gfx/icons/pawmi.2bpp.lzp"
+
+SECTION "Pawmo Mini Icon", ROMX
+PawmoMini::     INCBIN "gfx/minis/pawmo.2bpp.lzp"
+PawmoMiniMask:: INCBIN "gfx/minis/pawmo_mask.1bpp.lzp"
+PawmoIcon::     INCBIN "gfx/icons/pawmo.2bpp.lzp"
+
+SECTION "Pawmot Mini Icon", ROMX
+PawmotMini::     INCBIN "gfx/minis/pawmot.2bpp.lzp"
+PawmotMiniMask:: INCBIN "gfx/minis/pawmot_mask.1bpp.lzp"
+PawmotIcon::     INCBIN "gfx/icons/pawmot.2bpp.lzp"
+
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"

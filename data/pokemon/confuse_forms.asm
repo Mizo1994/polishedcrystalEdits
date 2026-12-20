@@ -87,6 +87,9 @@ SweetKissUsers:
 	dp NIDORAN_M
 	dp NIDORINA
 	dp NIDORINO
+	dp PAWMI
+	dp PAWMO
+	dp PAWMOT
 	dp PICHU
 	dp PIKACHU
 	dp POLITOED

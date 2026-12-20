@@ -459,4 +459,7 @@ endc
 	db  38, 100 ; Tinkaton
 	db   5,  24 ; Rockruff
 	db  25, 100 ; Lycanroc
+	db   5,  17 ; Pawmi
+	db  18, 100 ; Pawmo
+	db  32, 100 ; Pawmot
 	assert_table_length NUM_SPECIES

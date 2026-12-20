@@ -5075,3 +5075,33 @@ LycanrocDuskPokedexEntry::
 	page "rocks glow when"
 	next "the sun sets and"
 	next "its spirit soars.@"
+
+SECTION "PawmiPokedexEntry", ROMX
+PawmiPokedexEntry::
+	db "Mouse@"
+	text "The pads of its"
+	next "forepaws make"
+	next "electricity. It"
+	page "rubs them together"
+	next "to charge up when"
+	next "it gets nervous.@"
+
+SECTION "PawmoPokedexEntry", ROMX
+PawmoPokedexEntry::
+	db "Mouse@"
+	text "It fights by"
+	next "pressing its paw"
+	next "pads on foes to"
+	page "send out shocks."
+	next "Its fur stands up"
+	next "when it's charged.@"
+
+SECTION "PawmotPokedexEntry", ROMX
+PawmotPokedexEntry::
+	db "Hands-On@"
+	text "Its fluffy fur"
+	next "stores electricity"
+	next "like a battery. It"
+	page "can use it to"
+	next "restart a fallen"
+	next "friend's heart.@"

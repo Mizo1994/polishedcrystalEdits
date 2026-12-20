@@ -458,6 +458,9 @@ MiniIconPointers:
 	mini_icon Tinkaton
 	mini_icon Rockruff
 	mini_icon Lycanroc
+	mini_icon Pawmi
+	mini_icon Pawmo
+	mini_icon Pawmot
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

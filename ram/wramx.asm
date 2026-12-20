@@ -514,7 +514,7 @@ wOptionsMenuIsInitial:: db
 wResurrectFossilScriptBank:: db
 wResurrectFossilScript:: dw
 
-	ds 5 ; unused
+	ds 3 ; unused
 
 wMapTileset:: db
 wEnvironment:: db

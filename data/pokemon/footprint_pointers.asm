@@ -455,6 +455,9 @@ FootprintPointers::
 	fardw LaprasFootprint
 	fardw GrowlitheFootprint
 	fardw ArcanineFootprint
+	fardw PichuFootprint
+	fardw PikachuFootprint
+	fardw RaichuFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

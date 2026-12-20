@@ -290,6 +290,9 @@ AlphabeticalPokedexOrder:
 	dp PANGORO
 	dp PARAS
 	dp PARASECT
+	dp PAWMI
+	dp PAWMO
+	dp PAWMOT
 	dp PERRSERKER
 	dp PERSIAN
 	dp PHANPY

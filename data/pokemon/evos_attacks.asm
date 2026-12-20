@@ -10226,6 +10226,65 @@ endc
 	learnset 53, DRILL_RUN
 	learnset 56, EARTHQUAKE
 
+	evos_attacks Pawmi
+	evo_data EVOLVE_LEVEL, 18, PAWMO
+	learnset 1, TACKLE_SCRATCH ; Scratch
+	learnset 1, GROWL
+	learnset 3, THUNDERSHOCK
+	learnset 6, QUICK_ATTACK
+	learnset 8, THUNDER_WAVE_GLARE ; Charge → paralysis move
+	learnset 12, SPARK ; Nuzzle
+	learnset 15, DIG_PHANTOM_FORCE_DIVE ; Dig
+	learnset 19, BITE
+	learnset 23, SHOCKWAVE ; Spark → similar move
+	learnset 27, THUNDERPUNCH_THUNDER_FANG ; Thunder Punch
+	learnset 31, ENCORE ; Entrainment → similar move
+	learnset 35, BODY_SLAM ; Slam
+	learnset 38, THUNDERBOLT ; Discharge
+	learnset 40, AGILITY_ROCK_POLISH ; Agility
+	learnset 44, WILD_CHARGE
+
+	evos_attacks Pawmo
+	evo_data EVOLVE_HAPPINESS, TR_ANYTIME, PAWMOT
+	learnset 1, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Comet Punch (Arm Thrust)
+	learnset 1, TACKLE_SCRATCH ; Scratch
+	learnset 1, GROWL
+	learnset 3, THUNDERSHOCK
+	learnset 6, QUICK_ATTACK
+	learnset 8, THUNDER_WAVE_GLARE
+	learnset 12, SPARK
+	learnset 15, DIG_PHANTOM_FORCE_DIVE
+	learnset 19, BITE
+	learnset 23, SHOCKWAVE
+	learnset 25, SHADOW_SNEAK_MACH_PUNCH ; Mach Punch
+	learnset 27, THUNDERPUNCH_THUNDER_FANG
+	learnset 32, BODY_SLAM
+	learnset 38, ENCORE
+	learnset 42, THUNDERBOLT
+	learnset 46, AGILITY_ROCK_POLISH
+	learnset 52, WILD_CHARGE
+
+	evos_attacks Pawmot
+	learnset 1, DRAIN_PUNCH ; Revival Blessing → punching move
+	learnset 1, WILD_CHARGE
+	learnset 1, TACKLE_SCRATCH ; Scratch
+	learnset 1, GROWL
+	learnset 3, THUNDERSHOCK
+	learnset 6, QUICK_ATTACK
+	learnset 8, THUNDER_WAVE_GLARE
+	learnset 12, SPARK
+	learnset 15, DIG_PHANTOM_FORCE_DIVE
+	learnset 19, BITE
+	learnset 23, SHOCKWAVE
+	learnset 25, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Comet Punch (Arm Thrust)
+	learnset 29, THUNDERPUNCH_THUNDER_FANG
+	learnset 33, BODY_SLAM
+	learnset 39, ENCORE
+	learnset 44, CLOSE_COMBAT
+	learnset 49, THUNDERBOLT
+	learnset 54, AGILITY_ROCK_POLISH
+	learnset 60, THUNDER ; Double Shock
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions
