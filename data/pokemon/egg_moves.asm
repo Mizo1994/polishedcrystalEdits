@@ -1779,6 +1779,7 @@ RockruffEggSpeciesMoves:
 
 TinkatinkEggSpeciesMoves:
 	dp TINKATINK, PLAIN_FORM
+	db FAKE_TEARS_METAL_SOUND
 	db ENCORE
 	db HEAL_BELL
 	db CHARM

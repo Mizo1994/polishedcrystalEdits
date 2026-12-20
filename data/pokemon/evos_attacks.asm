@@ -10085,6 +10085,7 @@ endc
 	learnset 5, METAL_CLAW
 	learnset 8, THIEF
 	learnset 11, FEINT_ATTACK
+	learnset 13, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 15, DRAINING_KISS
 	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 23, ROCK_SMASH
@@ -10101,6 +10102,7 @@ endc
 	learnset 5, METAL_CLAW
 	learnset 8, THIEF
 	learnset 11, FEINT_ATTACK
+	learnset 13, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 15, DRAINING_KISS
 	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 23, ROCK_SMASH
@@ -10117,6 +10119,7 @@ endc
 	learnset 5, METAL_CLAW
 	learnset 8, THIEF
 	learnset 11, FEINT_ATTACK
+	learnset 13, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 15, DRAINING_KISS
 	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 23, ROCK_SMASH
