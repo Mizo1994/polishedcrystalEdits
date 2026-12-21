@@ -10447,6 +10447,7 @@ endc
 	learnset 10, RAZOR_LEAF
 	learnset 13, ENCORE ; Helping Hand → Encore
 	learnset 16, REVERSAL ; Flail → similar move
+	learnset 18, CAPTIVATE ; new move
 	learnset 20, MEGA_DRAIN
 	learnset 23, HEALINGLIGHT ; Grassy Terrain → Synthesis
 	learnset 27, SEED_BOMB
@@ -10463,6 +10464,7 @@ endc
 	learnset 10, RAZOR_LEAF
 	learnset 13, ENCORE ; Helping Hand → Encore
 	learnset 16, REVERSAL ; Flail → similar move
+	learnset 18, CAPTIVATE ; new move
 	learnset 20, MEGA_DRAIN
 	learnset 23, HEALINGLIGHT ; Grassy Terrain → Synthesis
 	learnset 29, SEED_BOMB
@@ -10481,6 +10483,7 @@ endc
 	learnset 10, RAZOR_LEAF
 	learnset 13, ENCORE ; Helping Hand → Encore
 	learnset 16, REVERSAL ; Flail → similar move
+	learnset 18, CAPTIVATE ; new move
 	learnset 20, MEGA_DRAIN
 	learnset 23, HEALINGLIGHT ; Grassy Terrain → Synthesis
 	learnset 29, SEED_BOMB
@@ -10681,6 +10684,7 @@ endc
 	learnset 10, MEGA_DRAIN
 	learnset 13, HEALINGLIGHT ; Synthesis
 	learnset 16, RAZOR_LEAF ; Magical Leaf → Razor Leaf
+	learnset 18, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 19, STUN_SPORE
 	learnset 22, CHARM
 	learnset 25, GIGA_DRAIN_PARABOLIC_CHARGE
@@ -10700,6 +10704,7 @@ endc
 	learnset 10, MEGA_DRAIN
 	learnset 13, HEALINGLIGHT ; Synthesis
 	learnset 16, RAZOR_LEAF
+	learnset 18, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 19, STUN_SPORE
 	learnset 22, CHARM
 	learnset 25, GIGA_DRAIN_PARABOLIC_CHARGE
@@ -10720,6 +10725,7 @@ endc
 	learnset 10, MEGA_DRAIN
 	learnset 13, HEALINGLIGHT ; Synthesis
 	learnset 16, LOW_KICK
+	learnset 18, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 19, STUN_SPORE
 	learnset 22, AERIAL_ACE ; Acrobatics-style kick → Aerial Ace
 	learnset 25, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
