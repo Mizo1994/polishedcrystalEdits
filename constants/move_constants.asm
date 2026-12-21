@@ -149,7 +149,7 @@
 	const LEECH_LIFE_HORN_LEECH_BITTER_BLADE    ; $8d
 	const DRAINING_KISS ; $8e
 	const BRAVE_BIRD    ; $8f
-	const FIERY_DANCE_LUMINA_CRASH ; $90
+	const FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; $90
 	const WATER_PULSE   ; $91
 	const DIZZY_PUNCH   ; $92
 	const POISON_FANG   ; $93
@@ -347,6 +347,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_GRASSWHISTLE       ; (Sing move ID, GrassWhistle users)
 	const ANIM_SACRED_FIRE        ; (Power Whip move ID, Sacred Fire users)
 	const ANIM_AEROBLAST          ; (Petal Dance move ID, Aeroblast users)
+	const ANIM_OVERDRIVE          ; (Fiery Dance move ID, Overdrive users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

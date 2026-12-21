@@ -475,6 +475,8 @@ AnimationPointers:
 	dw HatennaAnimation
 	dw HattremAnimation
 	dw HattereneAnimation
+	dw ToxelAnimation
+	dw ToxtricityAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation
@@ -607,5 +609,6 @@ AnimationPointers:
 	dw LycanrocMidnightAnimation
 	dw LycanrocDuskAnimation
 	dw FloetteEternalAnimation
+	dw ToxtricityLowKeyAnimation
 
 	assert_table_length NUM_UNIQUE_POKEMON

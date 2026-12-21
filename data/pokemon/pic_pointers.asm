@@ -479,6 +479,8 @@ PokemonPicPointers::
 	pics Hatenna
 	pics Hattrem
 	pics Hatterene
+	pics Toxel
+	pics Toxtricity
 	assert_table_length NUM_SPECIES
 
 	pics UnownB
@@ -611,5 +613,6 @@ PokemonPicPointers::
 	pics LycanrocMidnight
 	pics LycanrocDusk
 	pics FloetteEternal
+	pics ToxtricityLowKey
 
 	assert_table_length NUM_UNIQUE_POKEMON

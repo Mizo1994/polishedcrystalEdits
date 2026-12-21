@@ -493,6 +493,8 @@ INCLUDE "gfx/pokemon/arboliva/front.dimensions"
 INCLUDE "gfx/pokemon/hatenna/front.dimensions"
 INCLUDE "gfx/pokemon/hattrem/front.dimensions"
 INCLUDE "gfx/pokemon/hatterene/front.dimensions"
+INCLUDE "gfx/pokemon/toxel/front.dimensions"
+INCLUDE "gfx/pokemon/toxtricity/front.dimensions"
 	assert_list_length NUM_SPECIES
 
 INCLUDE "gfx/pokemon/unown_b/front.dimensions"
@@ -625,6 +627,7 @@ INCLUDE "gfx/pokemon/meowstic_female/front.dimensions"
 INCLUDE "gfx/pokemon/lycanroc_midnight/front.dimensions"
 INCLUDE "gfx/pokemon/lycanroc_dusk/front.dimensions"
 INCLUDE "gfx/pokemon/floette_eternal/front.dimensions"
+INCLUDE "gfx/pokemon/toxtricity_low_key/front.dimensions"
 
 	if list_index % 2
 		db size_value << 4

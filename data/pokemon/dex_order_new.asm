@@ -475,4 +475,6 @@ NewPokedexOrder:
 	dp HATENNA
 	dp HATTREM
 	dp HATTERENE
+	dp TOXEL
+	dp TOXTRICITY
 	assert_table_length NUM_POKEMON
