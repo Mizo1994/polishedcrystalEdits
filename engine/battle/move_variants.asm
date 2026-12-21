@@ -2048,7 +2048,7 @@ GetGigatonHammerFormIndex::
 	add a
 	ret nz
 	ld hl, MeteorAssaultUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetIceShardFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Ice Shard, 1 Bullet Punch,
@@ -2058,17 +2058,17 @@ GetIceShardFormIndex::
 	add a
 	ret nz
 	ld hl, BulletPunchUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetShadowSneakFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Shadow Sneak, 1 Mach Punch.
 	ld hl, MachPunchUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetFakeTearsFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fake Tears, 1 Metal Sound.
 	ld hl, MetalSoundUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 
 _BattleCommand_taunt:

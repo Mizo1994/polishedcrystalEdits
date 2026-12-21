@@ -10398,7 +10398,7 @@ endc
 	learnset 16, RAZOR_LEAF ; Magical Leaf → Razor Leaf
 	learnset 19, STUN_SPORE
 	learnset 22, CHARM
-	learnset 25, GIGA_DRAIN
+	learnset 25, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 28, HEAL_BELL ; Aromatherapy → Heal Bell
 	learnset 32, ENERGY_BALL
 	learnset 36, SUNNY_DAY
@@ -10406,7 +10406,7 @@ endc
 	learnset 44, OVERHEAT_LEAF_DRACO ; Leaf Storm
 
 	evos_attacks LilligantPlain
-	learnset 1, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY ; Quiver Dance
+	learnset 1, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Quiver Dance
 	learnset 1, PETAL_DANCE
 	learnset 1, ABSORB
 	learnset 1, GROWTH_WORK_UP
@@ -10417,7 +10417,7 @@ endc
 	learnset 16, RAZOR_LEAF
 	learnset 19, STUN_SPORE
 	learnset 22, CHARM
-	learnset 25, GIGA_DRAIN
+	learnset 25, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 28, HEAL_BELL
 	learnset 32, ENERGY_BALL
 	learnset 36, DRAGON_PULSE_POLLEN_PUFF ; Pollen Puff
@@ -10426,7 +10426,7 @@ endc
 	learnset 50, PETAL_DANCE
 
 	evos_attacks LilligantHisuian
-	learnset 1, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY ; Victory Dance
+	learnset 1, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Victory Dance
 	learnset 1, DOUBLE_KICK
 	learnset 1, ABSORB
 	learnset 1, GROWTH_WORK_UP

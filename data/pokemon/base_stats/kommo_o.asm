@@ -3,7 +3,7 @@
 
 	db DRAGON, FIGHTING ; type
 	db 45 ; catch rate
-	db 270 ; base exp
+	db 218 ; base exp
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_SLOWER ; gender ratio, step cycles to hatch
 

@@ -606,7 +606,7 @@ GetMoveDesc:
 
 .elem_punch
 	pop af
-	jr .regular
+	jmp .regular
 
 .not_elem_punch
 	cp FIERY_DANCE_LUMINA_CRASH
