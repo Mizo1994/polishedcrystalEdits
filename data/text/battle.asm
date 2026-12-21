@@ -586,6 +586,30 @@ BattleText_TheMoveIsTaunted:
 	cont "taunt!"
 	prompt
 
+SpellbindCastText:
+	text "<TARGET>"
+	line "fell under a"
+	cont "strange spell!"
+	prompt
+
+SpellbindTookHoldText:
+	text "The spell on"
+	line "<TARGET>"
+	cont "took hold!"
+	prompt
+
+HurtBySpellbindText:
+	text "<USER>"
+	line "was hurt by the"
+	cont "spell!"
+	prompt
+
+SpellbindFizzledText:
+	text "The spell on"
+	line "<TARGET>"
+	cont "fizzled out!"
+	prompt
+
 TauntEffectText:
 	text "<TARGET>"
 	line "fell for the"

@@ -169,4 +169,5 @@ MoveEffectsPointers:
 	dw DrillPeckEffect
 	dw LuminaCrashEffect
 	dw ToxicThreadEffect
+	dw Spellbind
 	assert_table_length NUM_MOVE_EFECTS

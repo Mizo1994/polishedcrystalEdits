@@ -8,6 +8,7 @@
 
 DEF GREEN_OVERLAY_STRENGTH EQU 8 ; in 32nds
 DEF GREEN_OVERLAY_SPEED EQU 2 ; frames per step, must be a power of 2
+DEF NIGHT_OVERLAY_STRENGTH EQU 24 ; in 32nds, one step per frame
 
 ; BG effects for use in battle animations.
 
@@ -134,6 +135,7 @@ DoBattleBGEffectFunction:
 	dw BattleBGEffect_ShakeMonY
 	dw BattleBGEffect_SquashMon
 	dw BattleBGEffect_GreenOverlay
+	dw BattleBGEffect_NightOverlay
 
 BattleBGEffects_AnonJumptable:
 	ld hl, BG_EFFECT_STRUCT_JT_INDEX
@@ -2273,6 +2275,138 @@ BattleBGEffect_GreenOverlay:
 	srl a
 	ld b, a
 	pop de
+	ret
+
+BattleBGEffect_NightOverlay:
+; Like BattleBGEffect_GreenOverlay, but darkens the whole screen to a midnight
+; blue, so that objects seem to glow.
+	call BattleBGEffects_AnonJumptable
+.anon_dw
+	dw .fade_in
+	dw DoNothing
+	dw .fade_out
+
+.fade_in
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	inc [hl]
+	ld a, [hl]
+	cp NIGHT_OVERLAY_STRENGTH
+	call nc, BattleBGEffects_IncrementJumptable
+	jr .apply
+
+.fade_out
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	dec [hl]
+	call z, EndBattleBGEffect
+.apply
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	ld c, [hl]
+
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wBGPals1)
+	ldh [rWBK], a
+	ld de, wBGPals1
+	ld hl, wBGPals2
+	ld b, 8 palettes / 2
+.color
+	push bc
+	push hl
+	ld a, [de]
+	inc de
+	ld l, a
+	ld a, [de]
+	inc de
+	ld h, a
+	; dim blue by up to 3/8
+	rrca
+	rrca
+	and %11111
+	call .GetShare
+	srl b
+	ld a, h
+	rrca
+	rrca
+	and %11111
+	sub b
+	push af
+	; dim green by up to 3/4
+	ld a, l
+	and %11100000
+	ld b, a
+	ld a, h
+	and %11
+	or b
+	swap a
+	rrca
+	ld h, a ; green
+	call .GetShare
+	ld a, h
+	sub b
+	ld h, a
+	; dim red by up to 3/4
+	ld a, l
+	and %11111
+	ld l, a
+	call .GetShare
+	ld a, l
+	sub b
+	ld l, a
+	; put the color back together
+	ld a, h
+	swap a
+	rlca
+	ld h, a
+	and %11100000
+	or l
+	ld l, a
+	ld a, h
+	and %11
+	ld h, a
+	pop af
+	add a
+	add a
+	or h
+	ld b, l
+	pop hl
+	ld [hl], b
+	inc hl
+	ld [hli], a
+	pop bc
+	dec b
+	jr nz, .color
+	pop af
+	ldh [rWBK], a
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	ret
+
+.GetShare:
+; b = a * c / 32 (unlike the one above, a * c can be more than 255)
+	push hl
+	push de
+	ld h, 0
+	ld l, h
+	ld d, h
+	ld e, a
+	ld a, c
+	and a
+	jr z, .multiplied
+.multiply
+	add hl, de
+	dec a
+	jr nz, .multiply
+.multiplied
+	; hl / 32 = the high byte of hl * 8
+	add hl, hl
+	add hl, hl
+	add hl, hl
+	ld b, h
+	pop de
+	pop hl
 	ret
 
 BattleBGEffect_ShakeMonX:
