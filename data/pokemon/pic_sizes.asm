@@ -481,6 +481,8 @@ INCLUDE "gfx/pokemon/dewpider/front.dimensions"
 INCLUDE "gfx/pokemon/araquanid/front.dimensions"
 INCLUDE "gfx/pokemon/fomantis/front.dimensions"
 INCLUDE "gfx/pokemon/lurantis/front.dimensions"
+INCLUDE "gfx/pokemon/poochyena/front.dimensions"
+INCLUDE "gfx/pokemon/mightyena/front.dimensions"
 	assert_list_length NUM_SPECIES
 
 INCLUDE "gfx/pokemon/unown_b/front.dimensions"

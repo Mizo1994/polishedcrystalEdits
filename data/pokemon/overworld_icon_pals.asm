@@ -467,6 +467,8 @@ OverworldMonIconColors::
 	iconpal GREEN_BLUE, PURPLE_RED ; ARAQUANID
 	iconpal PINK_GREEN, ORANGE_RED ; FOMANTIS
 	iconpal PINK_RED, ORANGE_RED ; LURANTIS
+	iconpal TAN_GRAY, TAN_BROWN ; POOCHYENA
+	iconpal TAN_GRAY, TAN_BROWN ; MIGHTYENA
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1

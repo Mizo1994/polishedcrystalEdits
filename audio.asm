@@ -33,6 +33,8 @@ INCLUDE "audio/custom-cries/numel.asm"
 INCLUDE "audio/custom-cries/camerupt.asm"
 INCLUDE "audio/custom-cries/cottonee.asm"
 INCLUDE "audio/custom-cries/whimsicott.asm"
+INCLUDE "audio/custom-cries/poochyena.asm"
+INCLUDE "audio/custom-cries/mightyena.asm"
 
 
 SECTION "Siren Cries 1", ROMX

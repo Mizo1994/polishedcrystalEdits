@@ -463,4 +463,6 @@ NewPokedexOrder:
 	dp ARAQUANID
 	dp FOMANTIS
 	dp LURANTIS
+	dp POOCHYENA
+	dp MIGHTYENA
 	assert_table_length NUM_POKEMON

@@ -463,6 +463,8 @@ AnimationPointers:
 	dw AraquanidAnimation
 	dw FomantisAnimation
 	dw LurantisAnimation
+	dw PoochyenaAnimation
+	dw MightyenaAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation

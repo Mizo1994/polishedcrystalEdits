@@ -10312,6 +10312,51 @@ endc
 	learnset 50, SOLAR_BEAM ; Solar Blade → Solar Beam
 	learnset 55, OVERHEAT_LEAF_DRACO ; Leaf Storm (egg move)
 
+	evos_attacks Poochyena
+	evo_data EVOLVE_LEVEL, 18, MIGHTYENA
+	learnset 1, TACKLE_SCRATCH
+	learnset 4, GROWTH_WORK_UP
+	learnset 7, MUD_SLAP_TWIN_BEAM
+	learnset 10, BITE
+	learnset 13, FORESIGHT
+	learnset 14, THUNDER_WAVE_GLARE ; Glare
+	learnset 16, ROAR
+	learnset 19, SWAGGER
+	learnset 22, FEINT_ATTACK
+	learnset 25, SCARY_FACE_STRING_SHOT
+	learnset 28, TAUNT
+	learnset 31, PURSUIT
+	learnset 34, DOUBLE_EDGE
+	learnset 37, SUCKER_PUNCH
+	learnset 40, CRUNCH
+	learnset 44, PLAY_ROUGH
+
+	evos_attacks Mightyena
+	learnset 1, SNARL
+	learnset 1, TACKLE_SCRATCH
+	learnset 4, GROWTH_WORK_UP
+	learnset 7, MUD_SLAP_TWIN_BEAM
+	learnset 10, BITE
+	learnset 13, FORESIGHT
+	learnset 14, THUNDER_WAVE_GLARE ; Glare
+	learnset 16, ROAR
+	learnset 20, SWAGGER
+	learnset 22, POISON_FANG
+	learnset 24, FEINT_ATTACK
+	learnset 25, FIRE_PUNCH_FIRE_FANG
+	learnset 25, ICE_PUNCH_ICE_FANG
+	learnset 25, THUNDERPUNCH_THUNDER_FANG
+	learnset 28, SCARY_FACE_STRING_SHOT
+	learnset 30, NIGHT_SLASH
+	learnset 32, TAUNT
+	learnset 34, IRON_HEAD_HYPER_FANG ; Hyper Fang
+	learnset 36, PURSUIT
+	learnset 38, ZEN_HEADBUTT
+	learnset 40, CRUNCH
+	learnset 44, SUCKER_PUNCH
+	learnset 48, DOUBLE_EDGE
+	learnset 53, PLAY_ROUGH
+
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER
 	learnset 1, REVERSAL

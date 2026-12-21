@@ -2257,6 +2257,16 @@ LurantisMini::     INCBIN "gfx/minis/lurantis.2bpp.lzp"
 LurantisMiniMask:: INCBIN "gfx/minis/lurantis_mask.1bpp.lzp"
 LurantisIcon::     INCBIN "gfx/icons/lurantis.2bpp.lzp"
 
+SECTION "Poochyena Mini Icon", ROMX
+PoochyenaMini::     INCBIN "gfx/minis/poochyena.2bpp.lzp"
+PoochyenaMiniMask:: INCBIN "gfx/minis/poochyena_mask.1bpp.lzp"
+PoochyenaIcon::     INCBIN "gfx/icons/poochyena.2bpp.lzp"
+
+SECTION "Mightyena Mini Icon", ROMX
+MightyenaMini::     INCBIN "gfx/minis/mightyena.2bpp.lzp"
+MightyenaMiniMask:: INCBIN "gfx/minis/mightyena_mask.1bpp.lzp"
+MightyenaIcon::     INCBIN "gfx/icons/mightyena.2bpp.lzp"
+
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"

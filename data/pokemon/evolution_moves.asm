@@ -467,6 +467,8 @@ endc
 	db NO_MOVE      ; ARAQUANID
 	db NO_MOVE      ; FOMANTIS
 	db CROSS_CHOP   ; LURANTIS
+	db NO_MOVE      ; POOCHYENA
+	db SNARL        ; MIGHTYENA
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

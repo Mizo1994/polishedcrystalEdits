@@ -467,6 +467,8 @@ PokemonPicPointers::
 	pics Araquanid
 	pics Fomantis
 	pics Lurantis
+	pics Poochyena
+	pics Mightyena
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

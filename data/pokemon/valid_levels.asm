@@ -468,4 +468,6 @@ endc
 	db  22, 100 ; Araquanid
 	db   5,  33 ; Fomantis
 	db  34, 100 ; Lurantis
+	db   2,  17 ; Poochyena
+	db  18, 100 ; Mightyena
 	assert_table_length NUM_SPECIES

@@ -260,6 +260,7 @@ AlphabeticalPokedexOrder:
 	dp METAPOD
 	dp MEW
 	dp MEWTWO
+	dp MIGHTYENA
 	dp MILOTIC
 	dp MILTANK
 	dp MIME_JR_
@@ -316,6 +317,7 @@ AlphabeticalPokedexOrder:
 	dp POLIWHIRL
 	dp POLIWRATH
 	dp PONYTA
+	dp POOCHYENA
 	dp POPPLIO
 	dp PORYGON
 	dp PORYGON_Z
