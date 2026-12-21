@@ -4,9 +4,9 @@ BattleCommand_quiverdance:
 ; Retreat (Fighting) for NoRetreatUsers and Wyvern Cry (Dragon) for
 ; WyvernCryUsers: both raise all five stats and then stop the user from
 ; switching out or fleeing. It is Dragon Cheer (Dragon) for DragonCheerUsers:
-; it raises a random stat of the user, then whichever Pokemon is in on the
-; user's side gets another random stat raise at the end of each of the next
-; DRAGON_CHEER_TURNS turns.
+; for 1/4 of the user's max HP, it raises a random stat of the user, then
+; whichever Pokemon is in on the user's side gets another random stat raise at
+; the end of each of the next DRAGON_CHEER_TURNS turns.
 	farcall CheckUserIsDragonCheerUser
 	jr c, .dragon_cheer
 	farcall CheckUserIsNoRetreatUser
@@ -69,6 +69,14 @@ BattleCommand_quiverdance:
 	ld a, [hl]
 	and HAZARDS_DRAGON_CHEER
 	jr nz, .failed
+	; It costs 1/4 of the user's max HP, so it fails if the user has that
+	; much HP or less.
+	push hl
+	call GetQuarterMaxHP
+	call CompareHP
+	pop hl
+	jr c, .failed
+	jr z, .failed
 	; Count the turn it's used plus the 3 turns after it: the side gets a
 	; random stat boost at the end of each of those 3 turns.
 	assert DRAGON_CHEER_TURNS + 1 <= HAZARDS_DRAGON_CHEER
@@ -79,6 +87,9 @@ BattleCommand_quiverdance:
 	; the move's animation has played: don't replay it for the stat raise
 	ld a, 1
 	ld [wAlreadyExecuted], a
+	call GetQuarterMaxHP
+	farcall SubtractHPFromUser
+	call UpdateUserInParty
 	ld hl, DragonCheerText
 	call StdBattleTextbox
 	; fallthrough

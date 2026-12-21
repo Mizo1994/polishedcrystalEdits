@@ -1,7 +1,7 @@
-; Quiver Dance is a shared move slot: "Dragon Cheer" (Dragon type, raises a
-; random stat of the user, then whichever Pokemon is in on the user's side gets
-; another random stat raise at the end of each of the next 3 turns) for these
-; Pokemon: the Dragon types with a 600 base stat total.
+; Quiver Dance is a shared move slot: "Dragon Cheer" (Dragon type, costs 1/4
+; of max HP and raises a random stat of the user, then whichever Pokemon is in
+; on the user's side gets another random stat raise at the end of each of the
+; next 3 turns) for these Pokemon: the Dragon types with a 600 base stat total.
 
 DragonCheerUsers:
 	dp DRAGONITE

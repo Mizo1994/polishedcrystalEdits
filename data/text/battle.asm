@@ -1354,8 +1354,9 @@ NoRetreatTrappedText:
 	prompt
 
 DragonCheerText:
-	text "<USER> cheered"
-	line "on its team!"
+	text "<USER> cut its"
+	line "HP to cheer on"
+	cont "its team!"
 	prompt
 
 DragonCheerBoostText:

@@ -1478,8 +1478,8 @@ WyvernCryDescription:
 	done
 
 DragonCheerDescription:
-	text "Random stat up now"
-	next "& for 3 more turns"
+	text "Costs 1/4 HP. Ups"
+	next "stats for 4 turns."
 	done
 
 FieryDanceDescription:
