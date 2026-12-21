@@ -337,6 +337,7 @@ endc
 	fardw2 BattleAnim2_OminousWind
 	fardw2 BattleAnim2_DireClaw
 	fardw2 BattleAnim2_ToxicThread
+	fardw2 BattleAnim2_ParabolicCharge
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

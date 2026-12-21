@@ -66,6 +66,7 @@ INCLUDE "data/pokemon/poison_gas_users.asm"
 INCLUDE "data/pokemon/silver_wind_users.asm"
 INCLUDE "data/pokemon/ominous_wind_users.asm"
 INCLUDE "data/pokemon/dire_claw_users.asm"
+INCLUDE "data/pokemon/parabolic_charge_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -700,6 +701,9 @@ MoveStatVariants:
 	db STOMP_DIRE_CLAW
 	dw DireClawUsers
 	db POISON, 0
+	db GIGA_DRAIN_PARABOLIC_CHARGE
+	dw ParabolicChargeUsers
+	db ELECTRIC, 0
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
@@ -1537,6 +1541,8 @@ MoveNameVariants:
 	dw OminousWindUsers, .OminousWind
 	db STOMP_DIRE_CLAW
 	dw DireClawUsers, .DireClaw
+	db GIGA_DRAIN_PARABOLIC_CHARGE
+	dw ParabolicChargeUsers, .ParabolicCharge
 	db 0
 
 .Transform:   db "Transform@"
@@ -1610,6 +1616,7 @@ MoveNameVariants:
 .SilverWind:  db "Silver Wind@"
 .OminousWind: db "Ominous Wind@"
 .DireClaw:    db "Dire Claw@"
+.ParabolicCharge: db "ParabolicZap@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1852,6 +1859,11 @@ GetPoisonPowderFormIndex::
 GetStompFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Stomp, 1 Dire Claw.
 	ld hl, DireClawUsers
+	jr GetListMovesFormIndex
+
+GetGigaDrainFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Giga Drain, 1 Parabolic Charge.
+	ld hl, ParabolicChargeUsers
 	jr GetListMovesFormIndex
 
 GetFireSpinFormIndex::
@@ -2104,6 +2116,10 @@ CheckBattleAnimSubstitution::
 	cp STOMP_DIRE_CLAW
 	ld de, ANIM_DIRE_CLAW
 	ld hl, DireClawUsers
+	jp z, .check_species_list
+	cp GIGA_DRAIN_PARABOLIC_CHARGE
+	ld de, ANIM_PARABOLIC_CHARGE
+	ld hl, ParabolicChargeUsers
 	jp z, .check_species_list
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer
