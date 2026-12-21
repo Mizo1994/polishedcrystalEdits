@@ -561,9 +561,10 @@ GetMoveDesc:
 	ret
 
 .not_gigaton_hammer
-	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	jr nz, .not_quiver_dance
-	; Quiver Dance's slot doubles as Victory Dance, No Retreat and Wyvern Cry
+	; Quiver Dance's slot doubles as Victory Dance, No Retreat, Wyvern Cry and
+	; Dragon Cheer
 	farcall GetQuiverDanceFormIndex
 	and a
 	ld hl, QuiverDanceDescription
@@ -574,7 +575,10 @@ GetMoveDesc:
 	dec a
 	ld hl, NoRetreatDescription
 	ret z
+	dec a
 	ld hl, WyvernCryDescription
+	ret z
+	ld hl, DragonCheerDescription
 	ret
 
 .not_quiver_dance

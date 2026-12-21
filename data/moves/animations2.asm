@@ -2381,6 +2381,42 @@ BattleAnim2_WyvernCry:
 	anim_wait 16
 	anim_ret
 
+BattleAnim2_DragonCheer:
+	; Quiver Dance's slot as Dragon Cheer: the user darkens as it pays with
+	; its own HP, then dragon energy swirls up around it and it lets out a
+	; rallying cry among draconic sparkles.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGONBREATH
+	anim_2gfx ANIM_GFX_CHARGE, ANIM_GFX_SHINE
+	anim_bgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING, $0, $1, $40
+	anim_sound 0, 0, SFX_SHARPEN
+	anim_wait 40
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING
+	anim_wait 1
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+.loop
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_DRAGON_DANCE, 48, 104, $0
+	anim_wait 8
+	anim_loop 5, .loop
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 24
+	anim_cry $0
+.sparkle
+	anim_sound 0, 0, SFX_METRONOME
+	anim_obj ANIM_OBJ_GLIMMER,   3, 0,   8, 0, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER,   7, 0,  13, 0, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER,   3, 0,  13, 0, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER,   7, 0,   8, 0, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER,   5, 0,  10, 4, $0
+	anim_wait 5
+	anim_loop 2, .sparkle
+	anim_wait 16
+	anim_ret
+
 BattleAnim2_MysticFire:
 ; Psychic fire: the user focuses, psychic energy converges on the target,
 ; and the target bursts into mystic flames where it stands. No projectile.

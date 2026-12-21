@@ -41,7 +41,7 @@
 	const TACKLE_SCRATCH ; $21 (Tackle, or Scratch for ScratchUsers)
 	const BODY_SLAM     ; $22
 	const WRAP          ; $23
-	const QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY ; $24 (Victory Dance, No Retreat or Wyvern Cry for some Pokemon)
+	const QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; $24 (Victory Dance, No Retreat, Wyvern Cry or Dragon Cheer for some Pokemon)
 	const THRASH        ; $25
 	const DOUBLE_EDGE   ; $26
 	const HAIL          ; $27
@@ -329,6 +329,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_VICTORY_DANCE      ; (Quiver Dance move ID, Victory Dance users)
 	const ANIM_NO_RETREAT         ; (Quiver Dance move ID, No Retreat users)
 	const ANIM_WYVERN_CRY         ; (Quiver Dance move ID, Wyvern Cry users)
+	const ANIM_DRAGON_CHEER       ; (Quiver Dance move ID, Dragon Cheer users)
 	const ANIM_METEOR_MASH        ; (Drill Peck move ID, Meteor Mash users)
 	const ANIM_RAGING_BULL        ; (Drill Peck move ID, Raging Bull users: Normal)
 	const ANIM_RAGING_BULL_FIGHTING ; (Drill Peck move ID, Paldean Combat Tauros)

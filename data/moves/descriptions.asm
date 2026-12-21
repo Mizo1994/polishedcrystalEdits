@@ -1507,6 +1507,11 @@ WyvernCryDescription:
 	next "user can't escape."
 	done
 
+DragonCheerDescription:
+	text "Costs 1/4 HP. Ups"
+	next "stats for 4 turns."
+	done
+
 FieryDanceDescription:
 	text "A dance of flames."
 	next "May raise Sp.Atk."
