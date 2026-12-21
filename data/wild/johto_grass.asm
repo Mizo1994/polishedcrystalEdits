@@ -1433,7 +1433,7 @@
 	; morn
 	wildmon 5, EKANS, ARBOK_JOHTO_FORM
 	wildmon 6, RATTATA
-	wildmon 8, BELLSPROUT
+	wildmon 8, SMOLIV
 	wildmon 7, MAREEP
 	wildmon 7, FLABEBE
 	wildmon 7, HOPPIP
@@ -1441,7 +1441,7 @@
 	; day
 	wildmon 5, EKANS, ARBOK_JOHTO_FORM
 	wildmon 6, RATTATA
-	wildmon 8, BELLSPROUT
+	wildmon 8, SMOLIV
 	wildmon 7, MAREEP
 	wildmon 7, FLABEBE
 	wildmon 7, NATU
