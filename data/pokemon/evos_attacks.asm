@@ -257,7 +257,7 @@ EvosAttacks::
 	evos_attacks Blastoise
 	learnset 1, FLASH_CANNON ; evolution move
 	learnset 1, AURA_SPHERE ; new move
-	learnset 1, ZAP_CANNON ; event move
+	learnset 1, ZAP_CANNON_LIGHT_OF_RUIN ; event move
 	learnset 1, OUTRAGE ; HGSS tutor move
 	learnset 1, TACKLE_SCRATCH
 	learnset 4, LEER ; Tail Whip → similar move
@@ -2202,7 +2202,7 @@ endc
 	learnset 41, AGILITY_ROCK_POLISH ; Lock-On → event move
 	learnset 43, GYRO_BALL ; Magnet Rise → Gyro Ball
 	learnset 47, THUNDER ; Gyro Ball → TM move
-	learnset 49, ZAP_CANNON
+	learnset 49, ZAP_CANNON_LIGHT_OF_RUIN
 
 	evos_attacks Magneton
 	evo_data EVOLVE_ITEM, THUNDERSTONE, MAGNEZONE
@@ -2230,7 +2230,7 @@ endc
 	learnset 49, AGILITY_ROCK_POLISH ; Lock-On → event move
 	learnset 53, GYRO_BALL ; Magnet Rise → Gyro Ball
 	learnset 59, THUNDER ; Gyro Ball → TM move
-	learnset 63, ZAP_CANNON
+	learnset 63, ZAP_CANNON_LIGHT_OF_RUIN
 
 	evos_attacks FarfetchDPlain
 	learnset 1, POISON_JAB
@@ -3676,7 +3676,7 @@ endc
 	learnset 45, THUNDERBOLT ; Lock-On → TM move
 	learnset 50, TRI_ATTACK
 	learnset 56, MIRROR_COAT ; Magic Coat → new move
-	learnset 62, ZAP_CANNON
+	learnset 62, ZAP_CANNON_LIGHT_OF_RUIN
 
 	evos_attacks Omanyte
 	evo_data EVOLVE_LEVEL, 36, OMASTAR
@@ -3862,7 +3862,7 @@ endc
 	learnset 78, BRAVE_BIRD ; Thunder → new move
 	learnset 85, ROOST
 	learnset 92, HURRICANE ; Zap Cannon → new move
-	learnset 99, ZAP_CANNON
+	learnset 99, ZAP_CANNON_LIGHT_OF_RUIN
 
 	evos_attacks ZapdosGalarian
 	learnset 1, PECK
@@ -5238,7 +5238,7 @@ endc
 	learnset 42, REFLECT ; Iron Defense → egg move
 	learnset 46, GYRO_BALL
 	learnset 50, DOUBLE_EDGE
-	learnset 56, ZAP_CANNON
+	learnset 56, ZAP_CANNON_LIGHT_OF_RUIN
 	learnset 60, IRON_HEAD_HYPER_FANG ; Heavy Slam → new move
 	learnset 68, COUNTER
 
@@ -5942,7 +5942,7 @@ endc
 	learnset 45, THUNDERBOLT ; Lock-On → TM move
 	learnset 50, TRI_ATTACK
 	learnset 56, MIRROR_COAT ; Magic Coat → new move
-	learnset 62, ZAP_CANNON
+	learnset 62, ZAP_CANNON_LIGHT_OF_RUIN
 	learnset 67, HYPER_BEAM
 
 	evos_attacks Stantler
@@ -6546,7 +6546,7 @@ evos_attacks Smeargle
 	learnset 49, AGILITY_ROCK_POLISH ; Lock-On → event move
 	learnset 53, GYRO_BALL ; Magnet Rise → Gyro Ball
 	learnset 59, THUNDER ; Gyro Ball → TM move
-	learnset 63, ZAP_CANNON
+	learnset 63, ZAP_CANNON_LIGHT_OF_RUIN
 
 	evos_attacks Lickilicky
 	learnset 1, LICK
@@ -6783,7 +6783,7 @@ endc
 	learnset 45, THUNDERBOLT ; Lock-On → TM move
 	learnset 50, TRI_ATTACK
 	learnset 56, MIRROR_COAT ; Magic Coat → new move
-	learnset 62, ZAP_CANNON
+	learnset 62, ZAP_CANNON_LIGHT_OF_RUIN
 	learnset 67, HYPER_BEAM
 
 	evos_attacks Sylveon
@@ -7570,7 +7570,7 @@ endc
 	learnset 45, SIGNAL_BEAM
 	learnset 50, FLY
 	learnset 57, AGILITY_ROCK_POLISH
-	learnset 64, ZAP_CANNON
+	learnset 64, ZAP_CANNON_LIGHT_OF_RUIN
 
 	evos_attacks Rowlet
 	evo_data EVOLVE_LEVEL, 17, DARTRIX
@@ -10231,6 +10231,7 @@ endc
 	learnset 56, EARTHQUAKE
 
 	evos_attacks FloetteEternal
+	learnset 1, ZAP_CANNON_LIGHT_OF_RUIN ; Light of Ruin (also on evolving)
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, ROCK_THROW_VINE_WHIP
 	learnset 1, DISARM_VOICE

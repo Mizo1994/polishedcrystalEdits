@@ -2225,3 +2225,37 @@ BattleAnim2_LuminaCrash:
 	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $4
 	anim_wait 64
 	anim_ret
+
+BattleAnim2_LightOfRuin:
+	; Sparkles rise around the user as it draws on the Eternal Flower, then
+	; Zap Cannon's energy ball, tinted pink, bursts on the target in a flash
+	anim_3gfx ANIM_GFX_LIGHTNING, ANIM_GFX_EXPLOSION, ANIM_GFX_SPEED
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BRIGHT_PINK
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_PINK
+	anim_sound 0, 0, SFX_MOONLIGHT
+.loop
+	anim_obj ANIM_OBJ_RISING_SPARKLE, 44, 108, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_RISING_SPARKLE, 36, 108, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_RISING_SPARKLE, 52, 108, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_RISING_SPARKLE, 28, 108, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_RISING_SPARKLE, 60, 108, $6
+	anim_wait 2
+	anim_loop 3, .loop
+	anim_wait 16
+	anim_bgp $1b
+	anim_sound 6, 2, SFX_ZAP_CANNON
+	anim_obj ANIM_OBJ_ZAP_CANNON,   8, 0,  11, 4, $2
+	anim_wait 40
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $2, $0
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_THUNDERBOLT_BALL, 132, 52, $2
+	anim_wait 16
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE_BIG, 132, 52, $0
+	anim_wait 80
+	anim_ret

@@ -516,6 +516,11 @@ TwinBeamDescription:
 	next "beams. Hits twice."
 	done
 
+LightOfRuinDescription:
+	text "Eternal Flower's"
+	next "power. Big recoil."
+	done
+
 OctazookaDescription:
 	text "A blinding attack."
 	next "Lowers accuracy."

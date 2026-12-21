@@ -8,5 +8,5 @@ BulletMoves:
 	db SEED_BOMB
 	db SHADOW_BALL
 	db SLUDGE_BOMB
-	db ZAP_CANNON
+	db ZAP_CANNON_LIGHT_OF_RUIN
 	db -1

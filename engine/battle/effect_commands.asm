@@ -6172,6 +6172,8 @@ BattleCommand_recoil:
 	jr z, .OneThirdRecoil
 	cp HEAD_SMASH
 	jr z, .OneThirdRecoil
+	cp ZAP_CANNON_LIGHT_OF_RUIN
+	jr z, .HalfRecoil ; only Light of Ruin gets here (Zap Cannon has no recoil)
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	ld d, a
@@ -6191,6 +6193,15 @@ BattleCommand_recoil:
 
 .StruggleRecoil
 	call GetQuarterMaxHP
+	jr .recoil_floor
+
+.HalfRecoil
+; get 1/2 damage or 1 HP, whichever is higher
+	ld a, [wCurDamage]
+	ld b, a
+	ld a, [wCurDamage + 1]
+	ld c, a
+	call HalveBC
 	jr .recoil_floor
 
 .OneThirdRecoil

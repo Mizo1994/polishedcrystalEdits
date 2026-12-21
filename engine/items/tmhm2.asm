@@ -624,6 +624,17 @@ GetMoveDesc:
 	ret
 
 .not_mud_slap
+	cp ZAP_CANNON_LIGHT_OF_RUIN
+	jr nz, .not_zap_cannon
+	; Zap Cannon's slot doubles as Light of Ruin
+	farcall GetZapCannonFormIndex
+	and a
+	ld hl, ZapCannonDescription
+	ret z
+	ld hl, LightOfRuinDescription
+	ret
+
+.not_zap_cannon
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
