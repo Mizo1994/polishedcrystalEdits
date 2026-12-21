@@ -207,7 +207,7 @@
 	const POWER_WHIP_WOOD_HAMMER    ; $c7
 	const OUTRAGE       ; $c8
 	const SANDSTORM     ; $c9
-	const GIGA_DRAIN    ; $ca
+	const GIGA_DRAIN_PARABOLIC_CHARGE ; $ca (Giga Drain; Parabolic Charge for some Pokemon)
 	const ENDURE        ; $cb
 	const CHARM         ; $cc
 	const ROLLOUT       ; $cd
@@ -332,6 +332,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_METEOR_MASH        ; (Drill Peck move ID, Meteor Mash users)
 	const ANIM_LUMINA_CRASH       ; (Fiery Dance move ID, Lumina Crash users)
 	const ANIM_TWIN_BEAM          ; (Mud-Slap move ID, Twin Beam users)
+	const ANIM_PARABOLIC_CHARGE   ; (Giga Drain move ID, Parabolic Charge users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

@@ -60,6 +60,7 @@ INCLUDE "data/pokemon/wyvern_cry_users.asm"
 INCLUDE "data/pokemon/meteor_mash_users.asm"
 INCLUDE "data/pokemon/lumina_crash_users.asm"
 INCLUDE "data/pokemon/twin_beam_users.asm"
+INCLUDE "data/pokemon/parabolic_charge_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -581,6 +582,9 @@ MoveStatVariants:
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers
 	db PSYCHIC, 0
+	db GIGA_DRAIN_PARABOLIC_CHARGE
+	dw ParabolicChargeUsers
+	db ELECTRIC, 0
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
@@ -1351,6 +1355,8 @@ MoveNameVariants:
 	dw WyvernCryUsers, .WyvernCry
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers, .TwinBeam
+	db GIGA_DRAIN_PARABOLIC_CHARGE
+	dw ParabolicChargeUsers, .ParabolicCharge
 	db 0
 
 .Transform:   db "Transform@"
@@ -1418,6 +1424,7 @@ MoveNameVariants:
 .NoRetreat:   db "No Retreat@"
 .WyvernCry:   db "Wyvern Cry@"
 .TwinBeam:    db "Twin Beam@"
+.ParabolicCharge: db "ParabolicChg@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1629,6 +1636,11 @@ GetFieryDanceFormIndex::
 GetMudSlapFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Mud-Slap, 1 Twin Beam.
 	ld hl, TwinBeamUsers
+	jr GetListMovesFormIndex
+
+GetGigaDrainFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Giga Drain, 1 Parabolic Charge.
+	ld hl, ParabolicChargeUsers
 	jr GetListMovesFormIndex
 
 GetFireSpinFormIndex::
@@ -1858,6 +1870,10 @@ CheckBattleAnimSubstitution::
 	cp MUD_SLAP_TWIN_BEAM
 	ld de, ANIM_TWIN_BEAM
 	ld hl, TwinBeamUsers
+	jp z, .check_species_list
+	cp GIGA_DRAIN_PARABOLIC_CHARGE
+	ld de, ANIM_PARABOLIC_CHARGE
+	ld hl, ParabolicChargeUsers
 	jp z, .check_species_list
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer

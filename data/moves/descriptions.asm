@@ -313,6 +313,11 @@ DrainPunchDescription:
 	next "damage inflicted."
 	done
 
+ParabolicChargeDescription:
+	text "Shocks to steal"
+	next "1/2 of the damage."
+	done
+
 DrainKissDescription:
 	text "Steals 3/4 of the"
 	next "damage inflicted."

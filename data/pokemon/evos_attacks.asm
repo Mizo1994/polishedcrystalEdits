@@ -311,7 +311,7 @@ endc
 	learnset 22, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 24, SAFEGUARD
 	learnset 26, SIGNAL_BEAM ; SIGNAL BEAM
-	learnset 28, GIGA_DRAIN
+	learnset 28, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 30, SING_HYPNOSIS_SPORE ; Whirlwind → new move
 	learnset 31, BUG_BUZZ
 	learnset 33, BATON_PASS
@@ -1074,7 +1074,7 @@ endc
 	learnset 23, CHARM ; Lucky Chant → egg move
 	learnset 25, DRAGON_PULSE_POLLEN_PUFF
 	learnset 27, HEALINGLIGHT ; Moonlight → similar move
-	learnset 31, GIGA_DRAIN
+	learnset 31, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 33, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 35, TOXIC
 	learnset 37, EARTH_POWER
@@ -1101,7 +1101,7 @@ endc
 	learnset 24, CHARM ; Lucky Chant → egg move
 	learnset 26, DRAGON_PULSE_POLLEN_PUFF
 	learnset 28, HEALINGLIGHT ; Moonlight → similar move
-	learnset 32, GIGA_DRAIN
+	learnset 32, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 34, DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	learnset 36, TOXIC
 	learnset 40, EARTH_POWER
@@ -1143,7 +1143,7 @@ endc
 	learnset 25, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 27, SLASH
 	learnset 33, GROWTH_WORK_UP
-	learnset 38, GIGA_DRAIN
+	learnset 38, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 43, NIGHT_SLASH ; Aromatherapy → TM move
 	learnset 49, HEALINGLIGHT ; Rage Powder → new move
 	learnset 54, X_SCISSOR
@@ -1164,7 +1164,7 @@ endc
 	learnset 25, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 29, SLASH
 	learnset 37, GROWTH_WORK_UP
-	learnset 44, GIGA_DRAIN
+	learnset 44, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 51, NIGHT_SLASH ; Aromatherapy → TM move
 	learnset 59, HEALINGLIGHT ; Rage Powder → new move
 	learnset 66, X_SCISSOR
@@ -1211,7 +1211,7 @@ endc
 	learnset 37, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 40, BATON_PASS ; Poison Fang → egg move
 	learnset 41, ZEN_HEADBUTT
-	learnset 42, GIGA_DRAIN ; Poison Fang → egg move
+	learnset 42, GIGA_DRAIN_PARABOLIC_CHARGE ; Poison Fang → egg move
 	learnset 44, POISON_FANG
 	learnset 47, SLUDGE_BOMB ; Poison Fang → egg move
 	learnset 50, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
@@ -2797,7 +2797,7 @@ endc
 	learnset 23, SLEEP_POWDER
 	learnset 25, FIRE_SPIN_INFESTATION ; new move
 	learnset 27, PSYBEAM ; Confusion → LGPE move
-	learnset 30, GIGA_DRAIN ; Barrage → new move
+	learnset 30, GIGA_DRAIN_PARABOLIC_CHARGE ; Barrage → new move
 	learnset 33, ANCIENTPOWER ; Worry Seed → HGSS tutor move
 	learnset 37, HEALINGLIGHT ; Natural Gift → new move
 	learnset 40, PSYSHOCK
@@ -2836,7 +2836,7 @@ endc
 	learnset 47, OUTRAGE ; Leaf Storm → S/M TM move
 	learnset 50, EARTH_POWER ; Leaf Storm → new move
 	learnset 57, SOLAR_BEAM
-	learnset 67, GIGA_DRAIN
+	learnset 67, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 75, OVERHEAT_LEAF_DRACO
 
 	evos_attacks Cubone
@@ -3122,7 +3122,7 @@ endc
 	learnset 27, KNOCK_OFF
 	learnset 30, STUN_SPORE
 	learnset 33, HEALINGLIGHT ; Natural Gift → new move
-	learnset 36, GIGA_DRAIN
+	learnset 36, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 38, ANCIENTPOWER
 	learnset 41, BODY_SLAM ; Slam → similar move
 	learnset 44, PAIN_SPLIT ; Tickle → HGSS tutor move
@@ -3736,7 +3736,7 @@ endc
 	learnset 42, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 44, ANCIENTPOWER
 	learnset 46, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
-	learnset 48, GIGA_DRAIN ; Wring Out → TM move
+	learnset 48, GIGA_DRAIN_PARABOLIC_CHARGE ; Wring Out → TM move
 	learnset 56, IRON_HEAD_HYPER_FANG ; new move
 	learnset 60, SHELL_SMASH ; new move
 
@@ -4797,7 +4797,7 @@ endc
 	learnset 55, EXPLOSION
 
 	evos_attacks Politoed
-	learnset 1, GIGA_DRAIN ; Bounce → TM move ; evolution move
+	learnset 1, GIGA_DRAIN_PARABOLIC_CHARGE ; Bounce → TM move ; evolution move
 	learnset 1, BUBBLE_BEAM
 	learnset 1, SING_HYPNOSIS_SPORE
 	learnset 1, DOUBLE_SLAP
@@ -4826,7 +4826,7 @@ endc
 	learnset 34, AGILITY_ROCK_POLISH ; Cotton Spore → GSC event move
 	learnset 37, U_TURN
 	learnset 40, AMNESIA ; Worry Seed → egg move
-	learnset 43, GIGA_DRAIN
+	learnset 43, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 46, DAZZLINGLEAM ; Bounce → TM move
 	learnset 49, ENERGY_BALL ; Memento → TM move
 
@@ -4850,7 +4850,7 @@ endc
 	learnset 40, AGILITY_ROCK_POLISH ; Cotton Spore → GSC event move
 	learnset 44, U_TURN
 	learnset 48, AMNESIA ; Worry Seed → egg move
-	learnset 52, GIGA_DRAIN
+	learnset 52, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 56, DAZZLINGLEAM ; Bounce → TM move
 	learnset 60, ENERGY_BALL ; Memento → TM move
 
@@ -4874,7 +4874,7 @@ endc
 	learnset 45, OVERHEAT_LEAF_DRACO
 	learnset 49, U_TURN
 	learnset 54, AMNESIA ; Worry Seed → egg move
-	learnset 59, GIGA_DRAIN
+	learnset 59, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 64, DAZZLINGLEAM ; Bounce → TM move
 	learnset 69, ENERGY_BALL ; nice, Memento → TM move
 
@@ -4906,7 +4906,7 @@ endc
 	learnset 13, LEECH_SEED
 	learnset 16, RAZOR_LEAF
 	learnset 19, PROTECT ; Worry Seed → TM move
-	learnset 22, GIGA_DRAIN
+	learnset 22, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 25, AGILITY_ROCK_POLISH ; Endeavor → new move
 	learnset 28, HEALINGLIGHT ; Synthesis → similar move
 	learnset 31, EARTH_POWER ; Natural Gift → tutor move
@@ -4927,7 +4927,7 @@ endc
 	learnset 13, LEECH_SEED
 	learnset 16, RAZOR_LEAF
 	learnset 19, PROTECT ; Worry Seed → TM move
-	learnset 22, GIGA_DRAIN
+	learnset 22, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 25, AGILITY_ROCK_POLISH ; Bullet Seed → TM move
 	learnset 28, PETAL_DANCE
 if DEF(FAITHFUL)
@@ -5706,7 +5706,7 @@ endc
 	learnset 20, ANCIENTPOWER
 	learnset 25, HEX
 	learnset 30, CURSE
-	learnset 35, GIGA_DRAIN ; Strength Sap → TM move
+	learnset 35, GIGA_DRAIN_PARABOLIC_CHARGE ; Strength Sap → TM move
 	learnset 40, POWER_GEM
 	learnset 45, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 50, HYDRO_PUMP_ARMOR_CANNON ; Grudge → TR move
@@ -6604,7 +6604,7 @@ evos_attacks Smeargle
 	learnset 27, KNOCK_OFF
 	learnset 30, STUN_SPORE
 	learnset 33, HEALINGLIGHT ; Natural Gift → new move
-	learnset 36, GIGA_DRAIN
+	learnset 36, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 40, ANCIENTPOWER
 	learnset 43, BODY_SLAM ; Slam → similar move
 	learnset 46, PAIN_SPLIT ; Tickle → HGSS tutor move
@@ -6710,7 +6710,7 @@ endc
 	learnset 13, QUICK_ATTACK
 	learnset 17, BITE ; Grass Whistle → new move
 	learnset 20, ENERGY_BALL ; Magical Leaf → TM move
-	learnset 25, GIGA_DRAIN
+	learnset 25, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 29, SWORDS_DANCE
 	learnset 33, HEALINGLIGHT ; Synthesis → similar move
 	learnset 35, SING_HYPNOSIS_SPORE
@@ -6846,7 +6846,7 @@ endc
 	learnset 20, ANCIENTPOWER
 	learnset 25, HEX
 	learnset 30, CURSE
-	learnset 35, GIGA_DRAIN ; Strength Sap → TM move
+	learnset 35, GIGA_DRAIN_PARABOLIC_CHARGE ; Strength Sap → TM move
 	learnset 40, POWER_GEM
 	learnset 45, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 50, HYDRO_PUMP_ARMOR_CANNON ; Grudge → TR move
@@ -7535,6 +7535,7 @@ endc
 	evo_data EVOLVE_ITEM, THUNDERSTONE, VIKAVOLT
 	learnset 1, MUD_SLAP_TWIN_BEAM
 	learnset 1, WRAP
+	learnset 1, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 5, SCARY_FACE_STRING_SHOT
 	learnset 8, BITE
 	learnset 11, BUG_BITE
@@ -7561,6 +7562,7 @@ endc
 	learnset 1, WRAP
 	learnset 1, X_SCISSOR
 	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR
+	learnset 1, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 15, BITE
 	learnset 23, SPARK
 	learnset 29, THUNDER_WAVE_GLARE
@@ -8858,6 +8860,7 @@ endc
 	learnset 18, PIN_MISSILE
 	learnset 23, DISABLE
 	learnset 26, SLASH
+	learnset 29, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 32, SIGNAL_BEAM
 	learnset 37, AGILITY_ROCK_POLISH
 	learnset 40, SUCKER_PUNCH
@@ -8876,6 +8879,7 @@ endc
 	learnset 1, SIGNAL_BEAM
 	learnset 1, STICKY_WEB
 	learnset 1, FIRE_SPIN_INFESTATION ; new move
+	learnset 1, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 40, AGILITY_ROCK_POLISH
 	learnset 46, SUCKER_PUNCH
 	learnset 54, THUNDERBOLT
@@ -9413,6 +9417,7 @@ endc
 	learnset 10, THUNDER_WAVE_GLARE
 	learnset 15, SPARK
 	learnset 20, CHARM
+	learnset 23, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 25, DRAINING_KISS
 	learnset 30, VOLT_SWITCH
 	learnset 35, REST
@@ -9615,7 +9620,7 @@ endc
 	learnset 15, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 18, RAZOR_LEAF
 	learnset 21, POISONPOWDER
-	learnset 24, GIGA_DRAIN
+	learnset 24, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 27, CHARM
 	learnset 30, DRAINING_KISS
 	learnset 33, ENERGY_BALL

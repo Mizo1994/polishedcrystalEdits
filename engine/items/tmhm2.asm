@@ -624,6 +624,17 @@ GetMoveDesc:
 	ret
 
 .not_mud_slap
+	cp GIGA_DRAIN_PARABOLIC_CHARGE
+	jr nz, .not_giga_drain
+	; Giga Drain's slot doubles as Parabolic Charge
+	farcall GetGigaDrainFormIndex
+	and a
+	ld hl, GigaDrainDescription
+	ret z
+	ld hl, ParabolicChargeDescription
+	ret
+
+.not_giga_drain
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
