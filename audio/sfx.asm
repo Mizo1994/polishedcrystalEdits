@@ -5809,4 +5809,160 @@ Sfx_GrassWhistle:
 	note F#, 12
 	sound_ret
 
+Sfx_SpellbindCast:
+; A wand is waved: a music box runs up the whole-tone scale twice, with an echo
+; behind it, then the spell whooshes off.
+	channel_count 3
+	channel 5, .Ch5
+	channel 6, .Ch6
+	channel 8, .Ch8
+
+.Ch5:
+	toggle_sfx
+	duty_cycle 1
+	note_type 1, 12, 1
+	sound_call .Run
+	sound_call .Run
+	volume_envelope 13, 4
+	octave 7
+	note C#, 16
+	rest 8
+	; the spell flies off
+	duty_cycle 2
+	volume_envelope 9, 5
+	octave 4
+	pitch_slide 14, 6, G#
+	note G#, 16
+	sound_ret
+
+.Ch6:
+	toggle_sfx
+	duty_cycle 0
+	pitch_offset 1
+	note_type 1, 5, 1
+	rest 7
+	sound_call .Run
+	sound_call .Run
+	volume_envelope 6, 4
+	octave 6
+	note A_, 16
+	sound_ret
+
+.Run:
+	octave 4
+	note C#, 3
+	note F_, 3
+	note G_, 3
+	note B_, 3
+	octave 5
+	note C#, 3
+	note F_, 3
+	note G_, 3
+	note B_, 3
+	sound_ret
+
+.Ch8:
+	noise_note 63, 0, 0, 0
+	noise_note 8, 0, 0, 0
+	noise_note 8, 3, -2, 34
+	noise_note 8, 6, -4, 33
+	noise_note 24, 9, 3, 32
+	sound_ret
+
+
+Sfx_SpellbindSeal:
+; Four bells ring, one for each light that joins the magic circle (16 frames
+; apart), then the circle snaps shut in a shower of glitter.
+	channel_count 3
+	channel 5, .Ch5
+	channel 6, .Ch6
+	channel 8, .Ch8
+
+.Ch5:
+	toggle_sfx
+	duty_cycle 1
+	note_type 1, 13, 3
+	octave 5
+	note C#, 16
+	note E_, 16
+	note G#, 16
+	octave 6
+	note C_, 16
+	sound_call .Shimmer
+	volume_envelope 13, 1
+	octave 4
+	note G#, 2
+	octave 5
+	note C#, 2
+	note E_, 2
+	note G#, 2
+	octave 6
+	note C#, 2
+	note E_, 2
+	note G#, 2
+	volume_envelope 14, 5
+	octave 7
+	note C#, 16
+	note_type 2, 7, 5
+	note C#, 16
+	sound_ret
+
+.Shimmer:
+rept 5
+	volume_envelope 6, 1
+	octave 6
+	note C#, 2
+	note E_, 2
+	octave 5
+	note B_, 2
+	octave 6
+	note G#, 2
+endr
+	sound_ret
+
+.Ch6:
+	toggle_sfx
+	duty_cycle 0
+	note_type 1, 6, 4
+	rest 5
+	octave 6
+	note C#, 16
+	note E_, 16
+	note G#, 16
+	octave 7
+	note C_, 11
+	; a low hum swells while the circle turns
+	duty_cycle 2
+	vibrato 0, 2, 2
+	volume_envelope 2, -4
+	octave 3
+	note C#, 16
+	note C#, 16
+	note C#, 8
+	vibrato 0, 0, 0
+	duty_cycle 1
+	volume_envelope 11, 1
+	octave 4
+	note E_, 2
+	note G#, 2
+	octave 5
+	note C#, 2
+	note E_, 2
+	note G#, 2
+	octave 6
+	note C#, 2
+	note E_, 2
+	volume_envelope 11, 6
+	note G#, 16
+	note_type 2, 5, 5
+	note G#, 16
+	sound_ret
+
+.Ch8:
+	noise_note 63, 0, 0, 0
+	noise_note 41, 0, 0, 0
+	noise_note 14, 2, -2, 16
+	noise_note 40, 8, 5, 16
+	sound_ret
+
 ENDSECTION

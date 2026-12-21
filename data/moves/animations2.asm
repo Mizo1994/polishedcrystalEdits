@@ -211,36 +211,65 @@ BattleAnim2_PoisonGas:
 	anim_ret
 
 BattleAnim2_Spellbind:
-	; Purple sparks gather at the user like a wand being waved, streak over to
-	; the target, then burst and swirl around it.
-	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_PURPLE
-	anim_1gfx ANIM_GFX_SPEED
-	anim_sound 0, 0, SFX_METRONOME
-.wand
-	anim_obj ANIM_OBJ_METRONOME_SPARKLE, 72, 80, $0
-	anim_wait 8
-	anim_loop 5, .wand
+	; Night falls. The user waves a wand and casts two entwined trails of light,
+	; which open a magic circle around the target. Four lights join it, one for
+	; each status problem the spell may bring, and close in on the target.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SPELLBIND
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_ACCURACY
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_PINK
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_2gfx ANIM_GFX_SPELLBIND, ANIM_GFX_SPEED
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
 	anim_wait 24
-	anim_bgeffect ANIM_BG_ALTERNATE_HUES, $0, $2, $0
-.cast
-	anim_sound 6, 2, SFX_SHINE
-	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 64, 84, $4
+	anim_obj ANIM_OBJ_SPELLBIND_WAND, 64, 88, $0
 	anim_wait 4
-	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 64, 92, $4
-	anim_wait 4
-	anim_loop 4, .cast
-	anim_wait 16
-.burst
-	anim_sound 0, 1, SFX_SHINE
-	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $0
-	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $10
-	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $20
-	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $30
+	anim_sound 0, 0, SFX_SPELLBIND_CAST
+.wave
+	anim_obj ANIM_OBJ_SPELLBIND_GLINT, 78, 78, $3c
 	anim_wait 6
-	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $8
-	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $18
-	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $28
-	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $38
+	anim_obj ANIM_OBJ_SPELLBIND_GLINT, 78, 78, $28
+	anim_wait 6
+	anim_obj ANIM_OBJ_SPELLBIND_GLINT, 78, 78, $34
+	anim_wait 6
+	anim_obj ANIM_OBJ_SPELLBIND_GLINT, 78, 78, $4
+	anim_wait 6
+	anim_loop 3, .wave
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 72, 88, $2
+.cast
+	anim_obj ANIM_OBJ_SPELLBIND_TRAIL_GOLD, 72, 88, $0
+	anim_obj ANIM_OBJ_SPELLBIND_TRAIL_PURPLE, 72, 88, $20
+	anim_wait 6
+	anim_loop 4, .cast
+	anim_wait 28
+	anim_clearobjs
+	anim_obj ANIM_OBJ_SPELLBIND_CIRCLE, 132, 48, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_SPELLBIND_SEAL
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_POISON, 132, 48, $1c
+	anim_wait 16
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_PARALYSIS, 132, 48, $1c
+	anim_wait 16
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_SLEEP, 132, 48, $1c
+	anim_wait 16
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_FREEZE, 132, 48, $1c
+	anim_wait 28
+	anim_incobj 24
+	anim_incobj 25
+	anim_incobj 26
+	anim_incobj 27
+	anim_wait 28
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $0
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $8
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $10
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $18
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $20
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $28
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $30
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $38
+	anim_wait 20
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
 	anim_wait 40
 	anim_ret
 
