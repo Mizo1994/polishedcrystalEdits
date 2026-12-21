@@ -989,6 +989,8 @@ CheckNullificationAbilities:
 .bulletproof
 	farcall CheckUserMoveIsMirrorShot
 	ret c
+	farcall CheckUserMoveIsBulletVariant
+	jr c, .ability_ok
 	ld hl, BulletMoves
 	jr .movelist_nullification
 
@@ -1910,6 +1912,8 @@ ToughClawsAbility:
 MegaLauncherAbility:
 	farcall CheckUserMoveIsMirrorShot
 	ret c
+	farcall CheckUserMoveIsPollenPuff
+	ret c
 	ld hl, LauncherMoves
 	ln b, 3, 2 ; x1.5
 	jp MoveBoostAbility
@@ -1995,15 +1999,25 @@ IsPunchingMove:
 INCLUDE "data/moves/punching_moves.asm"
 
 SharpnessAbility:
-; 150% damage for slicing moves (and Leech Life's slot for BitterBladeUsers)
+; 150% damage for slicing moves (and Leech Life's slot for BitterBladeUsers,
+; Crabhammer's for AquaCutterUsers, Drill Peck's for LeafBladeUsers)
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
+	ld hl, BitterBladeUsers
 	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	jr z, .check_users
+	ld hl, AquaCutterUsers
+	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	jr z, .check_users
+	ld hl, LeafBladeUsers
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
 	jr nz, .slicing_list
+.check_users
 	push bc
 	push de
+	push hl
 	call GetMoveUserSpeciesForm
-	ld hl, BitterBladeUsers
+	pop hl
 	farcall CheckSpeciesInList
 	pop de
 	pop bc

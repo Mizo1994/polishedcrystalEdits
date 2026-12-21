@@ -894,6 +894,61 @@ CheckTripleArrowsFlinch::
 	and a
 	ret
 
+CheckUserMoveIsPollenPuff::
+; Carry if the user's current move is Dragon Pulse's slot used as Pollen Puff
+; (not a pulse move, so Mega Launcher doesn't boost it). Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp DRAGON_PULSE_POLLEN_PUFF
+	jr nz, CheckUserMoveIsBulletVariant.no
+	ld hl, PollenPuffUsers
+	jr CheckUserMoveIsBulletVariant.check_users
+
+CheckUserMoveIsBulletVariant::
+; Carry if the user's current move is a ball/bomb move only as a variant:
+; Dragon Pulse's slot as Pollen Puff, or Gigaton Hammer's slot as Rock
+; Wrecker (Bulletproof blocks them). Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	ld hl, PollenPuffUsers
+	cp DRAGON_PULSE_POLLEN_PUFF
+	jr z, .check_users
+	ld hl, RockWreckerUsers
+	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	jr nz, .no
+.check_users
+	push hl
+	call GetMoveUserSpeciesForm
+	pop hl
+	call GetSpeciesAndFormIndexFromHL
+	jr .done
+.no
+	and a
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserIsLeafBladeUser::
+; Carry if the user's Drill Peck is Leaf Blade. Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, LeafBladeUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 CheckUserIsAquaCutterUser::
 ; Carry if the user's Crabhammer is Aqua Cutter. Preserves bc, de and hl.
 	push hl
@@ -1010,10 +1065,10 @@ CheckUserMoveIsSound::
 	ret
 
 CheckUserMoveIsMirrorShot::
-; Carry if the user's current move is Octazooka's slot used as Mirror Shot,
-; Zap Cannon's slot used as Light of Ruin or Dragon Pulse's slot used as
-; Pollen Puff (none is a bullet/launcher move, so Bulletproof doesn't block
-; them and Mega Launcher doesn't boost them). Preserves bc, de and hl.
+; Carry if the user's current move is Octazooka's slot used as Mirror Shot
+; or Zap Cannon's slot used as Light of Ruin (neither is a bullet/launcher
+; move, so Bulletproof doesn't block them and Mega Launcher doesn't boost
+; them). Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
@@ -1024,9 +1079,6 @@ CheckUserMoveIsMirrorShot::
 	jr z, .check_users
 	ld de, LightOfRuinUsers
 	cp ZAP_CANNON_LIGHT_OF_RUIN
-	jr z, .check_users
-	ld de, PollenPuffUsers
-	cp DRAGON_PULSE_POLLEN_PUFF
 	jr nz, .no
 .check_users
 	push de
