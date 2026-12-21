@@ -277,6 +277,22 @@ BattleAnim2_Spellbind:
 	anim_wait 40
 	anim_ret
 
+BattleAnim2_SpellbindHurt:
+	; the spell bursts out of its target as it takes hold
+	anim_1gfx ANIM_GFX_SPEED
+	anim_sound 0, 1, SFX_SPELLBIND_HURT
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $0
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $8
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $10
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $18
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $20
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $28
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $30
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $38
+	anim_wait 40
+	anim_ret
+
 BattleAnim2_SilverWind:
 	; AncientPower's slot for Silver Wind users: a silvery wind full of
 	; glittering scales streams from the user, then whirls around the target

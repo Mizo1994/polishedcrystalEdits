@@ -598,6 +598,12 @@ SpellbindTookHoldText:
 	cont "took hold!"
 	prompt
 
+HurtBySpellbindText:
+	text "<USER>"
+	line "was hurt by the"
+	cont "spell!"
+	prompt
+
 SpellbindFizzledText:
 	text "The spell on"
 	line "<TARGET>"

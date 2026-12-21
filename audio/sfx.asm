@@ -5967,4 +5967,33 @@ endr
 	noise_note 40, 8, 5, 16
 	sound_ret
 
+
+Sfx_SpellbindHurt:
+; The end of the seal turned upside down: a burst that tumbles into the dark.
+	channel_count 2
+	channel 5, .Ch5
+	channel 8, .Ch8
+
+.Ch5:
+	toggle_sfx
+	duty_cycle 1
+	note_type 1, 14, 1
+	octave 6
+	note G#, 2
+	note E_, 2
+	note C#, 2
+	octave 5
+	note G#, 2
+	note E_, 2
+	note C#, 2
+	octave 4
+	note G#, 2
+	volume_envelope 14, 3
+	note C#, 16
+	sound_ret
+
+.Ch8:
+	noise_note 24, 11, 2, 50
+	sound_ret
+
 ENDSECTION

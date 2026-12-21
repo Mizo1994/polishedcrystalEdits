@@ -223,4 +223,5 @@ SFX:
 	fardw Sfx_GrassWhistle
 	fardw Sfx_SpellbindCast
 	fardw Sfx_SpellbindSeal
+	fardw Sfx_SpellbindHurt
 	assert_table_length NUM_SFX

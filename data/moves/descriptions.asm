@@ -521,8 +521,8 @@ MudSlapDescription:
 	done
 
 SpellbindDescription:
-	text "A spell that brings"
-	next "a status next turn."
+	text "Status and damage"
+	next "strike next turn."
 	done
 
 SilverWindDescription:

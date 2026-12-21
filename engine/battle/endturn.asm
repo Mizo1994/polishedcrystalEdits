@@ -48,6 +48,8 @@ HandleBetweenTurnEffects:
 	; heal block
 	; embargo
 	call HandleSpellbind ; and yawn, if it existed
+	call CheckFaint
+	ret c
 	call HandlePerishSong
 	call CheckFaint
 	ret c
@@ -1075,7 +1077,28 @@ HandleSpellbind:
 	ld [hl], 0
 	ld b, 1 << PSN | 1 << TOX
 .got_status
-	farjp StatusTarget
+	farcall StatusTarget
+
+	; The spell also takes 1/4 of the target's max HP as it takes hold
+	call SwitchTurn
+	call PreventEndturnDamage
+	jmp z, SwitchTurn
+	call SwitchTurn
+	xor a
+	ld [wNumHits], a
+	ld de, ANIM_SPELLBIND_HURT
+	ld a, BATTLE_VARS_SUBSTATUS3_OPP
+	call GetBattleVar
+	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
+	jr nz, .no_anim
+	farcall PlayBattleAnimDE_OnlyIfVisible
+.no_anim
+	call SwitchTurn
+	call GetQuarterMaxHP
+	farcall SubtractHPFromUser
+	ld hl, HurtBySpellbindText
+	call StdBattleTextbox
+	jmp SwitchTurn
 
 HandlePerishSong:
 	call SetFastestTurn
