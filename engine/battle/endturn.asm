@@ -56,6 +56,7 @@ HandleBetweenTurnEffects:
 	call HandleLightScreen
 	call HandleSafeguard
 	call HandleMist
+	call HandleDragonCheer
 	; tailwind
 	; lucky chant
 	; rainbow dissipating (water+fire pledge)
@@ -1044,6 +1045,42 @@ DecrementLowNibble:
 	dec a
 	ret nz
 	jr PrintTextAfterNibbleTick
+
+HandleDragonCheer:
+	call SetFastestTurn
+	call .do_it
+	call SwitchTurn
+
+.do_it
+	farcall GetDragonCheerCountAddr
+	ld a, [hl]
+	and HAZARDS_DRAGON_CHEER
+	ret z
+	dec [hl]
+	ld a, [hl]
+	and HAZARDS_DRAGON_CHEER
+	; no boost at the end of the turn Dragon Cheer was used
+	cp DRAGON_CHEER_TURNS
+	ret z
+	push af
+	call GetTurnAndPlacePrefix
+	call HasUserFainted
+	jr z, .boost_done
+	ld hl, DragonCheerBoostText
+	call StdBattleTextbox
+	; don't replay the last move's animation for the stat raise
+	ld a, 1
+	ld [wAlreadyExecuted], a
+	farcall DragonCheerRaiseRandomStat
+	xor a
+	ld [wAlreadyExecuted], a
+.boost_done
+	pop af
+	and a
+	ret nz
+	call GetTurnAndPlacePrefix
+	ld hl, BattleText_DragonCheerEnded
+	jmp StdBattleTextbox
 
 HandleLightScreen:
 	call SetFastestTurn

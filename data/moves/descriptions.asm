@@ -1478,8 +1478,8 @@ WyvernCryDescription:
 	done
 
 DragonCheerDescription:
-	text "Cuts 1/3 of HP to"
-	next "raise all stats."
+	text "Random stat up now"
+	next "& for 3 more turns"
 	done
 
 FieryDanceDescription:

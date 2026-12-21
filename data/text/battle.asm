@@ -1353,10 +1353,21 @@ NoRetreatTrappedText:
 	line "longer escape!"
 	prompt
 
-DragonCheerHPText:
-	text "<USER> cut its"
-	line "HP to rally its"
-	cont "draconic spirit!"
+DragonCheerText:
+	text "<USER> cheered"
+	line "on its team!"
+	prompt
+
+DragonCheerBoostText:
+	text_ram wStringBuffer1
+	text " team is"
+	line "cheered on!"
+	prompt
+
+BattleText_DragonCheerEnded:
+	text_ram wStringBuffer1
+	text " team's Dragon"
+	line "Cheer wore off!"
 	prompt
 
 PutACurseText:

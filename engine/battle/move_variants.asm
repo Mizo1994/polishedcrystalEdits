@@ -751,8 +751,8 @@ CheckUserIsWyvernCryUser::
 	jmp GetSpeciesAndFormIndexFromHL
 
 CheckUserIsDragonCheerUser::
-; Carry if the user's Quiver Dance is Dragon Cheer (costs 1/3 of max HP, raises
-; all five stats, once per switch-in).
+; Carry if the user's Quiver Dance is Dragon Cheer (random stat raises for the
+; user's side).
 	ld hl, wBattleMonSpecies
 	call GetUserMonAttr
 	ld a, [hl]

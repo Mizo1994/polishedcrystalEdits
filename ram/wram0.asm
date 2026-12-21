@@ -502,7 +502,7 @@ wPlayerHazards::
 ; 6-7 toxic spikes
 ; 4-5 spikes
 ; 3   sticky web
-; 0-2 unused
+; 0-2 turns of Dragon Cheer left (not a hazard)
 	db
 
 wEnemyHazards::

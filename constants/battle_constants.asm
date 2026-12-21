@@ -10,6 +10,8 @@ DEF NUM_MOVES EQU 4
 DEF BASE_STAT_LEVEL EQU 7
 DEF MAX_STAT_LEVEL EQU 13
 
+DEF DRAGON_CHEER_TURNS EQU 3 ; turns of random stat raises after Dragon Cheer
+
 ; turns that sleep lasts
 DEF REST_SLEEP_TURNS EQU 2
 DEF TREEMON_SLEEP_TURNS EQU 3
@@ -245,7 +247,7 @@ DEF ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | (1 << TOX
 	const SUBSTATUS_CURSE
 	const SUBSTATUS_PROTECT
 	const SUBSTATUS_IDENTIFIED
-	const SUBSTATUS_DRAGON_CHEER ; used Dragon Cheer: can't use it again until switching out
+	const_skip
 	const SUBSTATUS_ENDURE
 	const SUBSTATUS_FLASH_FIRE
 	const SUBSTATUS_IN_LOVE
@@ -289,6 +291,7 @@ DEF SEMI_INVULNERABLE_MASK EQU 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUN
 DEF HAZARDS_STICKY_WEB   EQU %00001000
 DEF HAZARDS_SPIKES       EQU %00110000
 DEF HAZARDS_TOXIC_SPIKES EQU %11000000
+DEF HAZARDS_DRAGON_CHEER EQU %00000111 ; not a hazard: turns of Dragon Cheer left on this side
 
 ; wPlayerScreens or wEnemyScreens bit masks (stackable)
 DEF SCREENS_REFLECT      EQU %00001111
