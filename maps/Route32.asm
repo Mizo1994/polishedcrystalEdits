@@ -465,7 +465,7 @@ Route32RoarTMGuyScript:
 	iftruefwd .AlreadyHaveRoar
 	writetext Text_RoarIntro
 	promptbutton
-	verbosegivetmhm TM_ROAR
+	verbosegivetmhm TM_ROAR_SPELLBIND
 	setevent EVENT_GOT_TM05_ROAR
 .AlreadyHaveRoar:
 	jumpopenedtext Text_RoarOutro

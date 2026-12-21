@@ -5,7 +5,7 @@ TMHMMoves:
 	db DRAGON_CLAW  ; TM02 (Route 27)
 	db CURSE        ; TM03 (Celadon Mansion)
 	db CALM_MIND    ; TM04 (Celadon Dept. Store)
-	db ROAR         ; TM05 (Route 32)
+	db ROAR_SPELLBIND ; TM05 (Route 32)
 	db TOXIC        ; TM06 (Celadon Game Corner)
 	db HAIL         ; TM07 (Celadon Dept. Store)
 	db BULK_UP      ; TM08 (Celadon Dept. Store)

@@ -150,7 +150,7 @@ VulpixPlainEggSpeciesMoves:
 	db EXTRASENSORY
 	db CHARM
 	db ENERGY_BALL
-	db ROAR
+	db ROAR_SPELLBIND
 	db $ff
 
 VulpixAlolanEggSpeciesMoves:
@@ -162,7 +162,7 @@ VulpixAlolanEggSpeciesMoves:
 	db EXTRASENSORY
 	db CHARM
 	db ICE_BEAM
-	db ROAR
+	db ROAR_SPELLBIND
 	db $ff
 
 ZubatEggSpeciesMoves:

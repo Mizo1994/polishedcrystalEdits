@@ -50,6 +50,7 @@ BattleCommand_bounceback:
 	ld a, b
 	ld [wNamedObjectIndex], a
 	call GetMoveName
+	farcall AdjustBouncedMoveName
 	ld hl, BouncedBackText
 	call StdBattleTextbox
 	farcall EndAbility
@@ -65,7 +66,24 @@ BattleCommand_bounceback:
 	; Do the move
 	call UpdateMoveData
 	call BattleCommand_lowersub
+
+	; This replaces the script being read, so remember where it was
+	ld hl, wBattleScriptBufferLoc
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	push hl
 	call ResetTurn
+	call DoMove
+	pop hl
+	ld a, l
+	ld [wBattleScriptBufferLoc], a
+	ld a, h
+	ld [wBattleScriptBufferLoc + 1], a
+
+	; The bounce wasn't the move this Pokemon chose for this turn
+	xor a
+	call SetUserCharging
 
 	; Restore old data
 	call InvertMoveUser
@@ -79,7 +97,10 @@ BattleCommand_bounceback:
 	pop af
 	ld [hl], a
 	call UpdateMoveData
-	jmp SwitchTurn
+	call SwitchTurn
+
+	; The move was turned back, so it does nothing more to its target
+	jmp EndMoveEffect
 
 InvertMoveUser:
 	ld a, [wEnemyGoesFirst]

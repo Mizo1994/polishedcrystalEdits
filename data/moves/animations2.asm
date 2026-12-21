@@ -210,6 +210,89 @@ BattleAnim2_PoisonGas:
 	anim_wait 128
 	anim_ret
 
+BattleAnim2_Spellbind:
+	; Night falls. The user waves a wand and casts two entwined trails of light,
+	; which open a magic circle around the target. Five lights join it, one for
+	; each status problem the spell may bring, and close in on the target.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SPELLBIND
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_ACCURACY
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_PINK
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_ATTACK
+	anim_2gfx ANIM_GFX_SPELLBIND, ANIM_GFX_SPEED
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_wait 24
+	anim_obj ANIM_OBJ_SPELLBIND_WAND, 64, 88, $0
+	anim_wait 4
+	anim_sound 0, 0, SFX_SPELLBIND_CAST
+.wave
+	anim_obj ANIM_OBJ_SPELLBIND_GLINT, 78, 78, $3c
+	anim_wait 6
+	anim_obj ANIM_OBJ_SPELLBIND_GLINT, 78, 78, $28
+	anim_wait 6
+	anim_obj ANIM_OBJ_SPELLBIND_GLINT, 78, 78, $34
+	anim_wait 6
+	anim_obj ANIM_OBJ_SPELLBIND_GLINT, 78, 78, $4
+	anim_wait 6
+	anim_loop 3, .wave
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 72, 88, $2
+.cast
+	anim_obj ANIM_OBJ_SPELLBIND_TRAIL_GOLD, 72, 88, $0
+	anim_obj ANIM_OBJ_SPELLBIND_TRAIL_PURPLE, 72, 88, $20
+	anim_wait 6
+	anim_loop 4, .cast
+	anim_wait 28
+	anim_clearobjs
+	anim_obj ANIM_OBJ_SPELLBIND_CIRCLE, 132, 48, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_SPELLBIND_SEAL
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_POISON, 132, 48, $1c
+	anim_wait 13
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_PARALYSIS, 132, 48, $1c
+	anim_wait 13
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_SLEEP, 132, 48, $1c
+	anim_wait 13
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_FREEZE, 132, 48, $1c
+	anim_wait 13
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_BURN, 132, 48, $1c
+	anim_wait 24
+	anim_incobj 24
+	anim_incobj 25
+	anim_incobj 26
+	anim_incobj 27
+	anim_incobj 28
+	anim_wait 28
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $0
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $8
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $10
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $18
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $20
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $28
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $30
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $38
+	anim_wait 20
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_wait 40
+	anim_ret
+
+BattleAnim2_SpellbindHurt:
+	; the spell bursts out of its target as it takes hold
+	anim_1gfx ANIM_GFX_SPEED
+	anim_sound 0, 1, SFX_SPELLBIND_HURT
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $0
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $8
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $10
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $18
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $20
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $28
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $30
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $38
+	anim_wait 40
+	anim_ret
+
 BattleAnim2_SilverWind:
 	; AncientPower's slot for Silver Wind users: a silvery wind full of
 	; glittering scales streams from the user, then whirls around the target

@@ -572,8 +572,9 @@ wEnemyUsingItem:: db
 
 wPlayerFutureSightCount:: db
 wEnemyFutureSightCount:: db
-wPlayerFutureSightDamage:: dw
-wEnemyFutureSightDamage:: dw
+wPlayerSpellbindCount:: db ; end-of-turn ticks until Spellbind takes hold (0 = none)
+wEnemySpellbindCount:: db
+	ds 2 ; unused
 wPlayerTrappingMove:: db
 wEnemyTrappingMove:: db
 wPlayerWrapCount:: db

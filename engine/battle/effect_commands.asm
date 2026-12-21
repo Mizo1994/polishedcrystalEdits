@@ -615,6 +615,13 @@ CheckPowerHerb:
 ResetTurn:
 	ld a, 1
 _ResetTurn:
+	call SetUserCharging
+	xor a
+	ld [wAlreadyDisobeyed], a
+	jmp InitializeMove
+
+SetUserCharging:
+; Set the user's wPlayerCharging/wEnemyCharging to a.
 	push af
 	ldh a, [hBattleTurn]
 	and a
@@ -625,9 +632,7 @@ _ResetTurn:
 .player
 	pop af
 	ld [hl], a
-	xor a
-	ld [wAlreadyDisobeyed], a
-	jmp InitializeMove
+	ret
 
 MoveTaunted:
 	; Make sure any charged moves fail

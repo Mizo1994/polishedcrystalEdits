@@ -717,6 +717,17 @@ GetMoveDesc:
 	ret
 
 .not_petal_dance
+	cp ROAR_SPELLBIND
+	jr nz, .not_roar
+	; Roar's slot doubles as Spellbind
+	farcall GetRoarFormIndex
+	and a
+	ld hl, RoarDescription
+	ret z
+	ld hl, SpellbindDescription
+	ret
+
+.not_roar
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

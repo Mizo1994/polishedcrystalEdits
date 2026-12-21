@@ -118,6 +118,8 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_RadialMoveOut_CP_BG
 	dw BattleAnimFunction_WishStar
 	dw BattleAnimFunction_BugSwarm
+	dw BattleAnimFunction_CircleThenCloseIn
+	dw BattleAnimFunction_MoveWaveToTargetFromParam
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -4607,6 +4609,45 @@ BattleAnimFunction_BugSwarm:
 	add hl, bc
 	ld [hl], a
 	ret
+
+BattleAnimFunction_CircleThenCloseIn:
+; Circles around the spot it spawned on (one loop every 64 frames). After
+; anim_incobj, it spirals into the center and disappears.
+; Obj Param: radius of the circle
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw BattleAnimFunction_MoveInCircle.zero ; also moves on to the next state
+	dw BattleAnimFunction_MoveInCircle.one
+	dw .close_in
+
+.close_in
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	dec [hl]
+	jmp z, FarDeinitBattleAnimation
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	inc [hl]
+	inc [hl]
+	jmp BattleAnimFunction_MoveInCircle.one
+
+BattleAnimFunction_MoveWaveToTargetFromParam:
+; BattleAnimFunction_MoveWaveToTarget, with a starting point in the wave.
+; Obj Param: starting point (one wave is $40, so $0 and $20 are mirrored)
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .zero
+	dw BattleAnimFunction_MoveWaveToTarget
+
+.zero
+	call BattleAnim_IncAnonJumptableIndex
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], a
+	jmp BattleAnimFunction_MoveWaveToTarget
 
 BattleAnimFunction_Roost:
 ; Moves object in a circle where the height is 1/8 the width, while also moving downward 1 pixel per frame

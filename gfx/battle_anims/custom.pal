@@ -302,6 +302,11 @@ if !DEF(MONOCHROME)
 	RGB 20, 31, 12
 	RGB 10, 25, 06
 	RGB 03, 18, 05
+; spellbind (pale gold, gold and violet)
+	RGB 31, 31, 31
+	RGB 31, 31, 20
+	RGB 31, 21, 03
+	RGB 21, 08, 31
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR

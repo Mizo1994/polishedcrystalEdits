@@ -73,6 +73,7 @@ INCLUDE "data/pokemon/parabolic_charge_users.asm"
 INCLUDE "data/pokemon/light_of_ruin_users.asm"
 INCLUDE "data/pokemon/sacred_fire_users.asm"
 INCLUDE "data/pokemon/aeroblast_users.asm"
+INCLUDE "data/pokemon/spellbind_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -475,6 +476,9 @@ AdjustBattleMoveType:
 	cp SCARY_FACE_STRING_SHOT
 	call z, .ToxicThread
 	ld a, [wNamedObjectIndex]
+	cp ROAR_SPELLBIND
+	call z, .Spellbind ; may change bc
+	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
 	ld a, [wNamedObjectIndex]
@@ -583,6 +587,34 @@ AdjustBattleMoveType:
 	ld [hl], EFFECT_TOXIC_THREAD
 	ret
 
+.Spellbind:
+; Roar's slot is Spellbind for SpellbindUsers: a random status problem at the
+; end of the next turn. A move bounced back with Magic Bounce stays what its
+; original user cast, so go by that Pokemon's species then.
+; Returns the species and form that decide the variant in bc.
+	push bc
+	ld a, BATTLE_VARS_SUBSTATUS2
+	call GetBattleVar
+	bit SUBSTATUS_IN_ABILITY, a
+	jr z, .got_caster
+	call GetTrueUserIgnorableAbility
+	cp MAGIC_BOUNCE
+	jr nz, .got_caster
+	pop bc
+	call GetOpponentSpeciesForm
+	push bc
+.got_caster
+	pop bc
+	push bc
+	ld hl, SpellbindUsers
+	call GetSpeciesAndFormIndexFromHL ; clobbers bc
+	pop bc
+	ret nc
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld [hl], EFFECT_SPELLBIND
+	ret
+
 .NightShade:
 ; Seismic Toss's slot used as Night Shade is a special move (it was already
 ; shown as one), so abilities that react to physical hits ignore it. Damage
@@ -682,6 +714,9 @@ MoveStatVariants:
 	db SCARY_FACE_STRING_SHOT
 	dw ToxicThreadUsers
 	db POISON, 100
+	db ROAR_SPELLBIND
+	dw SpellbindUsers
+	db PSYCHIC, 100
 	db MEAN_LOOK_SPIDER_WEB
 	dw SpiderWebUsers
 	db BUG, 0
@@ -1260,6 +1295,7 @@ CheckUserMoveIsSound::
 ; sound moves unless the user uses them as Hypnosis, Confuse Ray or Sweet Kiss.
 ; Quiver Dance's slot is a sound move only as Wyvern Cry, and Fiery Dance's only
 ; as Overdrive.
+; Roar's slot is one except as Spellbind.
 ; Preserves bc, de and hl.
 	push hl
 	push de
@@ -1272,6 +1308,8 @@ CheckUserMoveIsSound::
 	jr z, .fake_tears
 	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	jr z, .fiery_dance
+	cp ROAR_SPELLBIND
+	jr z, .roar
 	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	jr nz, .not_quiver_dance
 	call .GetUserSpecies
@@ -1307,6 +1345,15 @@ CheckUserMoveIsSound::
 	ld hl, OverdriveUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr .done
+
+.roar
+	; Roar's slot is a sound move, except as Spellbind
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_SPELLBIND
+	jr z, .not_sound
+	ld a, ROAR_SPELLBIND
+	jr .check_list
 
 .sing
 	call .GetUserSpecies
@@ -1568,6 +1615,25 @@ GetTempMonMoveAccuracy::
 	pop hl
 	ret
 
+GetOpponentSpeciesForm:
+; output: c = species, b = form of the opponent of the current turn
+	ld hl, wBattleMonSpecies
+	call GetOpponentMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	ret
+
+AdjustBouncedMoveName::
+; AdjustMoveNameForSpecies for a move being bounced back (the Pokemon that used
+; it is now the opponent).
+; input: [wNamedObjectIndex] = move, [wStringBuffer1] = move name
+	call GetOpponentSpeciesForm
+	ld de, wStringBuffer1
+	jr AdjustMoveNameForSpecies
+
 AdjustCurPartyMonMoveName::
 ; AdjustMoveNameForSpecies for the Pokemon at wCurPartyMon.
 ; input: [wNamedObjectIndex] = move, de = buffer holding the move name
@@ -1813,6 +1879,8 @@ MoveNameVariants:
 	dw ParabolicChargeUsers, .ParabolicCharge
 	db ZAP_CANNON_LIGHT_OF_RUIN
 	dw LightOfRuinUsers, .LightOfRuin
+	db ROAR_SPELLBIND
+	dw SpellbindUsers, .Spellbind
 	db 0
 
 .Transform:   db "Transform@"
@@ -1893,6 +1961,7 @@ MoveNameVariants:
 .LightOfRuin: db "LightofRuin@"
 .SacredFire:  db "Sacred Fire@"
 .Aeroblast:   db "Aeroblast@"
+.Spellbind:   db "Spellbind@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -2214,6 +2283,11 @@ GetShadowSneakFormIndex::
 	ld hl, MachPunchUsers
 	jmp GetListMovesFormIndex
 
+GetRoarFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Roar, 1 Spellbind.
+	ld hl, SpellbindUsers
+	jmp GetListMovesFormIndex
+
 GetFakeTearsFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fake Tears, 1 Metal Sound.
 	ld hl, MetalSoundUsers
@@ -2257,6 +2331,37 @@ _BattleCommand_taunt:
 	ld hl, DoesntAffectText
 	call StdBattleTextbox
 	farjp EndAbility
+
+.failed
+	farcall AnimateFailedMove
+	farjp PrintButItFailed
+
+_BattleCommand_spellbind:
+; Casts a delayed spell on the target: it gets a random status problem at the
+; end of the next turn (see HandleSpellbind). Fails if the target is behind a
+; Substitute, already has a status problem or is already spellbound.
+	ld a, [wAttackMissed]
+	and a
+	jr nz, .failed
+	farcall CheckSubstituteOpp
+	jr nz, .failed
+	ld a, BATTLE_VARS_STATUS_OPP
+	call GetBattleVar
+	and a
+	jr nz, .failed
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wEnemySpellbindCount
+	jr z, .got_count
+	ld hl, wPlayerSpellbindCount
+.got_count
+	ld a, [hl]
+	and a
+	jr nz, .failed
+	ld [hl], 2 ; ticks at the end of this turn and the next
+	farcall AnimateCurrentMove
+	ld hl, SpellbindCastText
+	jmp StdBattleTextbox
 
 .failed
 	farcall AnimateFailedMove
@@ -2386,6 +2491,19 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_METAL_SOUND
 	ld hl, MetalSoundUsers
 	jp z, .check_species_list
+	cp ROAR_SPELLBIND
+	jr nz, .not_roar
+	; go by the effect, so moves bounced with Magic Bounce look right
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_SPELLBIND
+	ret nz
+	ld a, LOW(ANIM_SPELLBIND)
+	ld [wFXAnimIDLo], a
+	ld a, HIGH(ANIM_SPELLBIND)
+	ld [wFXAnimIDHi], a
+	ret
+.not_roar
 	cp FLARE_BLITZ_WAVE_CRASH
 	ld de, ANIM_WAVE_CRASH
 	ld hl, WaveCrashUsers
