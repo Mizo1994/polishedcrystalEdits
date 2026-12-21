@@ -257,6 +257,43 @@ BattleAnim2_OminousWind:
 	anim_wait 24
 	anim_ret
 
+BattleAnim2_ToxicThread:
+	; String Shot's threads tinted poison purple, ending in a burst of
+	; toxic bubbles on the target.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_2gfx ANIM_GFX_WEB, ANIM_GFX_POISON
+	anim_sound 6, 2, SFX_MENU
+	anim_obj ANIM_OBJ_STRING_SHOT,   8, 0,  10, 0, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_MENU
+	anim_obj ANIM_OBJ_STRING_SHOT, -16, 4,   6, 0, $1
+	anim_wait 4
+	anim_sound 6, 2, SFX_MENU
+	anim_obj ANIM_OBJ_STRING_SHOT,   8, 0,  11, 0, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_MENU
+	anim_obj ANIM_OBJ_STRING_SHOT, -16, 4,   8, 0, $1
+	anim_wait 4
+	anim_sound 6, 2, SFX_MENU
+	anim_obj ANIM_OBJ_STRING_SHOT,   8, 0,  10, 4, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_MENU
+	anim_obj ANIM_OBJ_STRING_SHOT, -16, 4,   7, 0, $2
+	anim_wait 32
+.loop
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE, -16, 4,   9, 0, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE,  14, 4,   9, 0, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE, -14, 4,   9, 0, $0
+	anim_wait 8
+	anim_loop 2, .loop
+	anim_wait 32
+	anim_ret
+
 BattleAnim2_TwinBeam:
 	; ported from Pokemon Coral: a psychic beam streaks from the user to the
 	; target and shakes the screen. Coral fires both beams in one animation;

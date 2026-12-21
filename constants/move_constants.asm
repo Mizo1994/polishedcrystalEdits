@@ -340,6 +340,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SILVER_WIND        ; (AncientPower move ID, Silver Wind users)
 	const ANIM_OMINOUS_WIND       ; (AncientPower move ID, Ominous Wind users)
 	const ANIM_DIRE_CLAW          ; (Stomp move ID, Dire Claw users)
+	const ANIM_TOXIC_THREAD       ; (Scary Face move ID, Toxic Thread users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

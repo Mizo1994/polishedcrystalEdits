@@ -158,6 +158,7 @@ BattleCommandPointers:
 	command brickbreak
 	command trickroom
 	command fakeout
+	command toxicthread
 
 	; The following commands have an argument
 	; Argument: check if possible (false) vs perform the action (true)

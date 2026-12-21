@@ -616,6 +616,17 @@ GetMoveDesc:
 	ret
 
 .not_fiery_dance
+	cp SCARY_FACE_STRING_SHOT
+	jr nz, .not_scary_face
+	; Scary Face's slot doubles as Toxic Thread
+	farcall GetScaryFaceFormIndex
+	and a
+	ld hl, ScaryFaceDescription
+	ret z
+	ld hl, ToxicThreadDescription
+	ret
+
+.not_scary_face
 	cp MUD_SLAP_TWIN_BEAM
 	jr nz, .not_mud_slap
 	; Mud-Slap's slot doubles as Twin Beam
