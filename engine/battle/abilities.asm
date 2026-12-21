@@ -1392,6 +1392,15 @@ WeatherRecoveryAbility:
 	call StdBattleTextbox
 	jmp EndAbility
 
+SustainabilityAbility:
+; Restores 1/16 of max HP at the end of every turn. This is separate from
+; HandleLeftovers, so it stacks with Leftovers and Black Sludge.
+	farcall CheckFullHP
+	ret z
+	call BeginAndShowUserAbility
+	call GetSixteenthMaxHP
+	jr WeatherRecoveryAbility.restore
+
 EndturnAbilitiesA:
 	ld hl, EndturnAbilityTableA
 	jr _EndturnAbilities
@@ -1412,6 +1421,7 @@ _EndturnAbilities:
 EndturnAbilityTableA:
 	dbw SHED_SKIN, ShedSkinAbility
 	dbw HYDRATION, HydrationAbility
+	dbw SUSTAINABILITY, SustainabilityAbility
 	dbw -1, -1
 
 EndturnAbilityTableB:

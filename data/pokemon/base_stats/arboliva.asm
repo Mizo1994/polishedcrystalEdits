@@ -7,7 +7,7 @@
 	db NO_ITEM, MIRACLE_SEED ; held items
 	dn GENDER_F50, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
 
-	abilities_for ARBOLIVA, EARLY_BIRD, EARLY_BIRD, HARVEST
+	abilities_for ARBOLIVA, EARLY_BIRD, HARVEST, SUSTAINABILITY
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_PLANT, EGG_PLANT ; egg groups
 
