@@ -7,7 +7,7 @@
 	db NO_ITEM, MIRACLE_SEED ; held items
 	dn GENDER_F50, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
 
-	abilities_for FOMANTIS, LEAF_GUARD, LEAF_GUARD, CONTRARY
+	abilities_for FOMANTIS, LEAF_GUARD, FIGHTING_SPIRIT, CONTRARY
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_PLANT, EGG_PLANT ; egg groups
 

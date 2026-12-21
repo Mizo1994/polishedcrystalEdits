@@ -1,13 +1,13 @@
 	bst 480,  70, 105,  90,  80,  90,  45
 	;   bst   hp  atk  def  sat  sdf  spe
 
-	db GRASS, FIGHTING ; type
+	db GRASS, GRASS ; type
 	db 75 ; catch rate
 	db 168 ; base exp
 	db NO_ITEM, MIRACLE_SEED ; held items
 	dn GENDER_F50, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
 
-	abilities_for LURANTIS, LEAF_GUARD, LEAF_GUARD, CONTRARY
+	abilities_for LURANTIS, LEAF_GUARD, FIGHTING_SPIRIT, CONTRARY
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_PLANT, EGG_PLANT ; egg groups
 
