@@ -2232,7 +2232,6 @@ BattleAnim2_ParabolicCharge:
 	anim_3gfx ANIM_GFX_LIGHTNING, ANIM_GFX_EXPLOSION, ANIM_GFX_CHARGE
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
 	anim_sound 0, 0, SFX_THUNDERSHOCK
-	anim_obj ANIM_OBJ_THUNDERBOLT_BALL, 44, 88, $2
 	anim_obj ANIM_OBJ_SPARKS_CIRCLE, 44, 88, $0
 	anim_wait 32
 	anim_clearobjs
