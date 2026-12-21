@@ -635,6 +635,20 @@ GetMoveDesc:
 	ret
 
 .not_poisonpowder
+	cp ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	jr nz, .not_ancientpower
+	; AncientPower's slot doubles as Silver Wind and Ominous Wind
+	farcall GetAncientPowerFormIndex
+	and a
+	ld hl, AncientpowerDescription
+	ret z
+	dec a
+	ld hl, SilverWindDescription
+	ret z
+	ld hl, OminousWindDescription
+	ret
+
+.not_ancientpower
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

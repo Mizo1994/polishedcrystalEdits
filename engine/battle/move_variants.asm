@@ -61,6 +61,8 @@ INCLUDE "data/pokemon/meteor_mash_users.asm"
 INCLUDE "data/pokemon/lumina_crash_users.asm"
 INCLUDE "data/pokemon/twin_beam_users.asm"
 INCLUDE "data/pokemon/poison_gas_users.asm"
+INCLUDE "data/pokemon/silver_wind_users.asm"
+INCLUDE "data/pokemon/ominous_wind_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -585,6 +587,12 @@ MoveStatVariants:
 	db POISONPOWDER_POISON_GAS
 	dw PoisonGasUsers
 	db POISON, 90
+	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	dw SilverWindUsers
+	db BUG, 0
+	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	dw OminousWindUsers
+	db GHOST, 0
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
@@ -992,6 +1000,33 @@ CheckUserMoveIsMirrorShot::
 	pop hl
 	ret
 
+CheckUserMoveIsWindVariant::
+; Carry if the user's current move is AncientPower's slot used as Silver Wind
+; or Ominous Wind (wind moves; see WindMoves). Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	jr nz, .no
+	call CheckUserMoveIsSound.GetUserSpecies
+	push bc
+	ld hl, SilverWindUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	jr c, .done
+	ld hl, OminousWindUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr .done
+.no
+	and a
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
 CheckUserMoveIsPowder::
 ; Carry if the user's current move is a powder move. Sing is Spore (a powder
 ; move) for the Pokemon in SporeUsers. PoisonPowder is Poison Gas (not a powder
@@ -1382,6 +1417,10 @@ MoveNameVariants:
 	dw TwinBeamUsers, .TwinBeam
 	db POISONPOWDER_POISON_GAS
 	dw PoisonGasUsers, .PoisonGas
+	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	dw SilverWindUsers, .SilverWind
+	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	dw OminousWindUsers, .OminousWind
 	db 0
 
 .Transform:   db "Transform@"
@@ -1450,6 +1489,8 @@ MoveNameVariants:
 .WyvernCry:   db "Wyvern Cry@"
 .TwinBeam:    db "Twin Beam@"
 .PoisonGas:   db "Poison Gas@"
+.SilverWind:  db "Silver Wind@"
+.OminousWind: db "Ominous Wind@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1658,6 +1699,16 @@ GetFieryDanceFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fiery Dance, 1 Lumina Crash.
 	ld hl, LuminaCrashUsers
 	jr GetListMovesFormIndex
+GetAncientPowerFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 AncientPower, 1 Silver Wind,
+; 2 Ominous Wind.
+	ld hl, OminousWindUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
+	ld hl, SilverWindUsers
+	jr GetListMovesFormIndex
+
 GetMudSlapFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Mud-Slap, 1 Twin Beam.
 	ld hl, TwinBeamUsers
@@ -1900,6 +1951,15 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_POISON_GAS
 	ld hl, PoisonGasUsers
 	jp z, .check_species_list
+	cp ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	jr nz, .not_ancientpower
+	ld de, ANIM_SILVER_WIND
+	ld hl, SilverWindUsers
+	call .check_species_list
+	ld de, ANIM_OMINOUS_WIND
+	ld hl, OminousWindUsers
+	jp .check_species_list
+.not_ancientpower
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer
 	ld de, ANIM_METEOR_ASSAULT
