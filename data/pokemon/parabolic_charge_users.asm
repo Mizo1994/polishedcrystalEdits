@@ -9,4 +9,6 @@ ParabolicChargeUsers:
 	dp VIKAVOLT
 	dp JOLTIK
 	dp GALVANTULA
+	dp CHINCHOU
+	dp LANTURN
 	dw 0

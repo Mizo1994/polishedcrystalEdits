@@ -4485,6 +4485,7 @@ EvosAttacks2::
 	learnset 20, WATER_PULSE ; Bubble Beam → TM move
 	learnset 23, SPARK
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
+	learnset 26, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 28, PSYBEAM ; Signal Beam → egg move
 	learnset 30, SHOCKWAVE ; Signal Beam → egg move
 	learnset 30, DIG_PHANTOM_FORCE_DIVE
@@ -4505,6 +4506,7 @@ EvosAttacks2::
 	learnset 20, WATER_PULSE ; Bubble Beam → TM move
 	learnset 23, SPARK
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
+	learnset 26, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 28, PSYBEAM ; Signal Beam → egg move
 	learnset 30, SHOCKWAVE ; Signal Beam → egg move
 	learnset 33, REVERSAL ; Flail → similar move
