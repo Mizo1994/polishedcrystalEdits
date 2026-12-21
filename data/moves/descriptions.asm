@@ -747,8 +747,8 @@ CrabhammerDescription:
 	done
 
 ShadowBoneDescription:
-	text "Bone strike, high"
-	next "crit. May cut Def."
+	text "Bone strike. May"
+	next "lower Defense."
 	done
 
 AquaCutterDescription:
@@ -757,8 +757,8 @@ AquaCutterDescription:
 	done
 
 TripleArrowsDescription:
-	text "Arrow volley. May"
-	next "cut Def. or flinch."
+	text "High crit. May cut"
+	next "Def. or flinch."
 	done
 
 HighHorsepowerDescription:

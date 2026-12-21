@@ -794,7 +794,7 @@ INCLUDE "data/moves/critical_hit_moves.asm"
 
 CheckHighCritMove::
 ; Carry if the current move has a high critical hit ratio. Crabhammer's slot
-; does, except as Triple Arrows or High Horsepower; Drill Peck's slot does,
+; does, except as Shadow Bone or High Horsepower; Drill Peck's slot does,
 ; except as Meteor Mash; Flame Charge's slot does only as Esper Wing.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
@@ -815,7 +815,7 @@ CheckHighCritMove::
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	scf
 	ret nz
-	call CheckUserIsTripleArrowsUser
+	call CheckUserIsShadowBoneUser
 	ccf
 	ret nc
 	call CheckUserIsHighHorsepowerUser
