@@ -818,82 +818,60 @@ InitGender:
 	ret
 
 GenderMenu::
+; Five choices side by side, each one 4 tiles wide: the selected one is
+; drawn with its normal palette and the others are faded out.
 	; erase previous cursors
 	ld a, ' '
-	ldcoord_a  2, 3
-	ldcoord_a  7, 3
-	ldcoord_a 12, 3
-	ldcoord_a 17, 3
+for _gender_cursor_x, 2, SCREEN_WIDTH, GENDER_MENU_PIC_WIDTH
+	ldcoord_a _gender_cursor_x, 3
+endr
 
+	; place cursor
 	ld a, [wPlayerGender]
-	and a ; PLAYER_MALE
-	jr z, .male
-	dec a ; PLAYER_FEMALE
-	jr z, .female
-	dec a ; PLAYER_ENBY
-	jr z, .enby
+	add a ; * 2
+	add a ; * 4
+	add 2
+	ld e, a
+	ld d, 0
+	hlcoord 0, 3
+	add hl, de
+	ld [hl], '▼'
 
-; PLAYER_BETA
-	; place cursor
-	ld a, '▼'
-	ldcoord_a 17, 3
 	; load opaque palettes
 	call SetDefaultBGPAndOBP
-	; make other palettes transparent
-	ld hl, wBGPals2 palette 0 + 2 ; male
-	call .MakeTransparent
-	ld hl, wBGPals2 palette 2 + 2 ; female
-	call .MakeTransparent
-	ld hl, wBGPals2 palette 3 + 2 ; enby
-	call .MakeTransparent
-	jr .ready
 
-.male
-	; place cursor
-	ld a, '▼'
-	ldcoord_a 2, 3
-	; load opaque palettes
-	call SetDefaultBGPAndOBP
-	; make other palettes transparent
-	ld hl, wBGPals2 palette 2 + 2 ; female
+	; make the other choices' palettes transparent
+	ld a, [wPlayerGender]
+	ld b, a
+	ld c, 0
+.transparent_loop
+	ld a, c
+	cp b
+	jr z, .next_choice
+	push bc
+	ld hl, GenderMenuChoicePals
+	ld b, 0
+	add hl, bc
+	ld a, [hl]
+	; hl = wBGPals2 palette a + 2
+	add a ; * 2
+	add a ; * 4
+	add a ; * 8 (1 palette)
+	add LOW(wBGPals2 + 2)
+	ld l, a
+	adc HIGH(wBGPals2 + 2)
+	sub l
+	ld h, a
 	call .MakeTransparent
-	ld hl, wBGPals2 palette 3 + 2 ; enby
-	call .MakeTransparent
-	ld hl, wBGPals2 palette 4 + 2 ; beta
-	call .MakeTransparent
-	jr .ready
+	ld a, BANK(wPlayerGender)
+	ldh [rWBK], a
+	pop bc
+.next_choice
+	inc c
+	ld a, c
+	cp NUM_PLAYER_GENDERS
+	jr c, .transparent_loop
 
-.female
-	; place cursor
-	ld a, '▼'
-	ldcoord_a 7, 3
-	; load opaque palettes
-	call SetDefaultBGPAndOBP
-	; make other paletees transparent
-	ld hl, wBGPals2 palette 0 + 2 ; male
-	call .MakeTransparent
-	ld hl, wBGPals2 palette 3 + 2 ; enby
-	call .MakeTransparent
-	ld hl, wBGPals2 palette 4 + 2 ; beta
-	call .MakeTransparent
-	jr .ready
-
-.enby
-	; place cursor
-	ld a, '▼'
-	ldcoord_a 12, 3
-	; load opaque palettes
-	call SetDefaultBGPAndOBP
-	; make other palettes transparent
-	ld hl, wBGPals2 palette 0 + 2 ; male
-	call .MakeTransparent
-	ld hl, wBGPals2 palette 2 + 2 ; female
-	call .MakeTransparent
-	ld hl, wBGPals2 palette 4 + 2 ; beta
-	call .MakeTransparent
-	; fallthrough
-
-.ready
 	ld a, BANK(wPlayerGender)
 	ldh [rWBK], a
 
@@ -951,16 +929,17 @@ SoThisIsYouText:
 	; So this is you?
 	text_farend Text_SoThisIsYou
 InitGenderGraphics:
+; Each choice shows the middle 4 tile columns of that character's 7x7 pic.
 	ld hl, CalPic
 	ld de, vTiles2 tile $00
 	ld b, BANK(CalPic)
 	call .DecompressRequestPicSlice
 	ld hl, CarriePic
-	ld de, vTiles2 tile $23
+	ld de, vTiles2 tile GENDER_MENU_PIC_TILES
 	ld b, BANK(CarriePic)
 	call .DecompressRequestPicSlice
 	ld hl, JackyPic
-	ld de, vTiles2 tile $46
+	ld de, vTiles2 tile GENDER_MENU_PIC_TILES * 2
 	ld b, BANK(JackyPic)
 	call .DecompressRequestPicSlice
 	ld a, 1
@@ -969,37 +948,57 @@ InitGenderGraphics:
 	ld de, vTiles5 tile $00
 	ld b, BANK(EunaPic)
 	call .DecompressRequestPicSlice
+	ld hl, HikariPic
+	ld de, vTiles5 tile GENDER_MENU_PIC_TILES
+	ld b, BANK(HikariPic)
+	call .DecompressRequestPicSlice
 	xor a
 	ldh [rVBK], a
 
 	xor a
 	ldh [hGraphicStartTile], a
 	hlcoord 0, 4
-	lb bc, 5, 7
+	lb bc, GENDER_MENU_PIC_WIDTH, 7
 	farcall PlaceGraphic
-	ld a, $23
+	ld a, GENDER_MENU_PIC_TILES
 	ldh [hGraphicStartTile], a
-	hlcoord 5, 4
-	lb bc, 5, 7
+	hlcoord 4, 4
+	lb bc, GENDER_MENU_PIC_WIDTH, 7
 	farcall PlaceGraphic
-	ld a, $46
+	ld a, GENDER_MENU_PIC_TILES * 2
 	ldh [hGraphicStartTile], a
-	hlcoord 10, 4
-	lb bc, 5, 7
+	hlcoord 8, 4
+	lb bc, GENDER_MENU_PIC_WIDTH, 7
 	farcall PlaceGraphic
 	xor a
 	ldh [hGraphicStartTile], a
-	hlcoord 15, 4
-	lb bc, 5, 7
+	hlcoord 12, 4
+	lb bc, GENDER_MENU_PIC_WIDTH, 7
+	farcall PlaceGraphic
+	ld a, GENDER_MENU_PIC_TILES
+	ldh [hGraphicStartTile], a
+	hlcoord 16, 4
+	lb bc, GENDER_MENU_PIC_WIDTH, 7
 	farjp PlaceGraphic
 
 .DecompressRequestPicSlice:
 	push de
 	call FarDecompressWRA6InB
 	pop hl
-	ld de, wDecompressScratch tile $07
-	ld c, 5 * 7
+	ld de, wDecompressScratch tile (2 * 7) ; skip the first two columns
+	ld c, GENDER_MENU_PIC_TILES
 	jmp Request2bppInWRA6
+
+GenderMenuChoicePals:
+; BG palette of each choice in the "Are you a boy or a girl?" menu
+; (palette 1 is the intro gradient)
+	table_width 1
+	db 0 ; PLAYER_MALE
+	db 2 ; PLAYER_FEMALE
+	db 3 ; PLAYER_ENBY
+	db 4 ; PLAYER_BETA
+	db 5 ; PLAYER_DAWN
+	assert_table_length NUM_PLAYER_GENDERS
 
 NamePlayer:
 	ld b, $1 ; player
@@ -1091,11 +1090,7 @@ DrawIntroPlayerPic:
 	xor a
 	ld [wCurPartySpecies], a
 	ld a, [wPlayerGender]
-	assert PLAYER_MALE + 1 == CAL
-	assert PLAYER_FEMALE + 1 == CARRIE
-	assert PLAYER_ENBY + 1 == JACKY
-	assert PLAYER_BETA + 1 == EUNA
-	inc a
+	player_gender_to_trainer_class
 	ld [wTrainerClass], a
 Intro_PrepTrainerPic:
 	ld de, vTiles2
@@ -1135,7 +1130,8 @@ Intro_PlacePlayerSprite:
 	ld a, [de]
 	inc de
 	ld [hli], a
-	ld a, [wPlayerGender] ; 0=male, 1=female, or 2=enby
+	ld a, [wPlayerGender]
+	player_gender_to_ow_pal ; same order as the icon palettes
 	ld [hli], a
 	dec c
 	jr nz, .loop

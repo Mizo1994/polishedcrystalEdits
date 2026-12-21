@@ -169,4 +169,5 @@ TrainerClassNames::
 	li "<PK><MN> Breeder" ; BREEDER_F
 	li "Scientist"        ; SCIENTIST_F
 	li "Maid"             ; MAID
+	li "<PK><MN> Trainer" ; HIKARI
 	assert_list_length NUM_TRAINER_CLASSES

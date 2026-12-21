@@ -78,3 +78,31 @@ MACRO changebridgeblock
 	; hard-coding the above calculation for efficiency
 	ld [hl], \3
 ENDM
+
+MACRO player_gender_to_trainer_class
+; a = a player gender (PLAYER_* constant) -> a = that character's trainer class
+	assert PLAYER_MALE + 1 == CAL
+	assert PLAYER_FEMALE + 1 == CARRIE
+	assert PLAYER_ENBY + 1 == JACKY
+	assert PLAYER_BETA + 1 == EUNA
+	assert PLAYER_DAWN == NUM_PLAYER_GENDERS - 1
+	inc a
+	cp PLAYER_DAWN + 1
+	jr nz, .not_dawn\@
+	ld a, HIKARI
+.not_dawn\@
+ENDM
+
+MACRO player_gender_to_ow_pal
+; a = a player gender (PLAYER_* constant) -> a = that character's PAL_OW_* palette
+; (also the index of that color in gfx/icons/icons.pal)
+	assert PLAYER_MALE == PAL_OW_RED
+	assert PLAYER_FEMALE == PAL_OW_BLUE
+	assert PLAYER_ENBY == PAL_OW_GREEN
+	assert PLAYER_BETA == PAL_OW_PURPLE
+	assert PLAYER_DAWN == NUM_PLAYER_GENDERS - 1
+	cp PLAYER_DAWN
+	jr nz, .not_dawn\@
+	ld a, PAL_OW_PINK
+.not_dawn\@
+ENDM

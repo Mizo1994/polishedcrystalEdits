@@ -228,6 +228,10 @@
 	const SPRITE_SOCIALITE ; e0
 	const SPRITE_LINEBACKER ; e1
 	const SPRITE_MUSICIAN ; e2
+	const SPRITE_DAWN ; e3
+	const SPRITE_DAWN_BIKE ; e4
+	const SPRITE_DAWN_SURF ; e5
+	const SPRITE_DAWN_RUN ; e6
 DEF NUM_OVERWORLD_SPRITES EQU const_value - 1
 
 ; special GetMonSprite values (see engine/overworld/overworld.asm)

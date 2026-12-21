@@ -172,4 +172,5 @@ TrainerClassDVsAndPersonality:
 	db  64, $CC, $CC, $CC, FEMALE ; pkmn_breeder_f
 	db  64, $CC, $CC, $CC, FEMALE ; scientist_f
 	db  64, $CC, $CC, $CC, FEMALE ; maid
+	db 252, PERFECT_DVS,   FEMALE ; hikari
 	assert_table_length NUM_TRAINER_CLASSES

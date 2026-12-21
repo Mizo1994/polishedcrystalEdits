@@ -170,6 +170,7 @@ TrainerPicPointers::
 	dba BreederFPic
 	dba ScientistFPic
 	dba MaidPic
+	dba HikariPic
 	assert_table_length NUM_TRAINER_CLASSES
 	dba OmastarFossilPic
 	dba KabutopsFossilPic

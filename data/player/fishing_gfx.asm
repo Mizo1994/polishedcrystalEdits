@@ -5,6 +5,7 @@ FishingGFXTable:
 	fardw KrisFishingGFX  ; PLAYER_FEMALE
 	fardw CrysFishingGFX  ; PLAYER_ENBY
 	fardw BetaFishingGFX  ; PLAYER_BETA
+	fardw DawnFishingGFX  ; PLAYER_DAWN
 	assert_table_length NUM_PLAYER_GENDERS
 
 SurfFishingGFXTable:
@@ -14,4 +15,5 @@ SurfFishingGFXTable:
 	fardw KrisSurfFishingGFX  ; PLAYER_FEMALE
 	fardw CrysSurfFishingGFX  ; PLAYER_ENBY
 	fardw BetaSurfFishingGFX  ; PLAYER_BETA
+	fardw DawnSurfFishingGFX  ; PLAYER_DAWN
 	assert_table_length NUM_PLAYER_GENDERS

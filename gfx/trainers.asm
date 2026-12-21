@@ -523,3 +523,6 @@ ScientistFPic: INCBIN "gfx/trainers/scientist_f.2bpp.lzp"
 
 SECTION "MaidPic", ROMX
 MaidPic: INCBIN "gfx/trainers/maid.2bpp.lzp"
+
+SECTION "HikariPic", ROMX
+HikariPic: INCBIN "gfx/trainers/hikari.2bpp.lzp"

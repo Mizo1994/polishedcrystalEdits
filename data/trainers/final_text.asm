@@ -116,5 +116,6 @@ FinalText_SinglePhrases:
 	rept 20 ; Olivine Cafe tourist classes (ACE_TRAINER_U_M to MAID)
 		dw NULL
 	endr
+	dw HikariFinalPkmnText
 	; all trainers between LEAF and PROF_OAK are omitted
 	assert_table_length NUM_TRAINER_CLASSES - (PROF_OAK - LEAF - 1)

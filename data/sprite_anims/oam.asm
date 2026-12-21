@@ -111,6 +111,8 @@ SpriteAnimOAMData:
 	spriteanimoam $04, .OAMData_FlyMon2                ; SPRITE_ANIM_OAMSET_FLY_MON_3
 	spriteanimoam $00, .OAMData_PurpleWalk             ; SPRITE_ANIM_OAMSET_PURPLE_WALK_1
 	spriteanimoam $04, .OAMData_PurpleWalk             ; SPRITE_ANIM_OAMSET_PURPLE_WALK_2
+	spriteanimoam $00, .OAMData_PinkWalk               ; SPRITE_ANIM_OAMSET_PINK_WALK_1
+	spriteanimoam $04, .OAMData_PinkWalk               ; SPRITE_ANIM_OAMSET_PINK_WALK_2
 	assert_table_length NUM_SPRITE_ANIM_OAMSETS
 
 .OAMData_1x1_Palette0:
@@ -843,10 +845,10 @@ SpriteAnimOAMData:
 
 .OAMData_TownMapFly:
 	db 4
-	dsprite  0,  0,  0,  0, $00, NUM_PLAYER_GENDERS
-	dsprite  0,  0,  1,  0, $01, NUM_PLAYER_GENDERS
-	dsprite  0,  0,  2,  0, $02, NUM_PLAYER_GENDERS
-	dsprite  0,  0,  3,  0, $03, NUM_PLAYER_GENDERS
+	dsprite  0,  0,  0,  0, $00, POKEGEAR_FLY_OBJ_PAL
+	dsprite  0,  0,  1,  0, $01, POKEGEAR_FLY_OBJ_PAL
+	dsprite  0,  0,  2,  0, $02, POKEGEAR_FLY_OBJ_PAL
+	dsprite  0,  0,  3,  0, $03, POKEGEAR_FLY_OBJ_PAL
 
 .OAMData_GreenWalk:
 	db 4
@@ -861,3 +863,10 @@ SpriteAnimOAMData:
 	dsprite -1,  0,  0,  0, $01, $3
 	dsprite  0,  0, -1,  0, $02, $3
 	dsprite  0,  0,  0,  0, $03, $3
+
+.OAMData_PinkWalk:
+	db 4
+	dsprite -1,  0, -1,  0, $00, PAL_OW_PINK
+	dsprite -1,  0,  0,  0, $01, PAL_OW_PINK
+	dsprite  0,  0, -1,  0, $02, PAL_OW_PINK
+	dsprite  0,  0,  0,  0, $03, PAL_OW_PINK

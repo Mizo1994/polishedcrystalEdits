@@ -221,6 +221,7 @@ PokeCenter2F_EnterRoom:
 	dw .Female
 	dw .Enby
 	dw .Beta
+	dw .Dawn
 	assert_table_length NUM_PLAYER_GENDERS
 .Male:
 	variablesprite SPRITE_LINK_TRAINER, SPRITE_CHRIS
@@ -233,6 +234,9 @@ PokeCenter2F_EnterRoom:
 	end
 .Beta:
 	variablesprite SPRITE_LINK_TRAINER, SPRITE_BETA
+	end
+.Dawn:
+	variablesprite SPRITE_LINK_TRAINER, SPRITE_DAWN
 	end
 
 PokeCenter2FMovementData_ReceptionistWalksUpAndLeft_LookRight:
