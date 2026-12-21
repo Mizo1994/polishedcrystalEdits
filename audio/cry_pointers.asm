@@ -115,4 +115,6 @@ Cries:
 	dba Cry_Camerupt
 	dba Cry_Cottonee
 	dba Cry_Whimsicott
+	dba Cry_Poochyena
+	dba Cry_Mightyena
 	assert_table_length NUM_CRIES
