@@ -9808,6 +9808,10 @@ endc
 
 	evos_attacks Floette
 	evo_data EVOLVE_ITEM, SHINY_STONE, FLORGES
+	evo_data EVOLVE_LOCATION, RUGGED_ROAD, FLOETTE, FLOETTE_ETERNAL_FORM
+	evo_data EVOLVE_LOCATION, SNOWTOP_MOUNTAIN, FLOETTE, FLOETTE_ETERNAL_FORM
+	evo_data EVOLVE_LOCATION, SINJOH_RUINS, FLOETTE, FLOETTE_ETERNAL_FORM
+	evo_data EVOLVE_LOCATION, MYSTRI_STAGE, FLOETTE, FLOETTE_ETERNAL_FORM
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, ROCK_THROW_VINE_WHIP
 	learnset 1, DISARM_VOICE
@@ -10225,6 +10229,21 @@ endc
 	learnset 50, STONE_EDGE
 	learnset 53, DRILL_RUN
 	learnset 56, EARTHQUAKE
+
+	evos_attacks FloetteEternal
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, ROCK_THROW_VINE_WHIP
+	learnset 1, DISARM_VOICE
+	learnset 10, RAZOR_LEAF
+	learnset 15, WISH
+	learnset 18, CAPTIVATE ; new move
+	learnset 20, DRAINING_KISS
+	learnset 25, MEGA_DRAIN
+	learnset 29, HEAL_BELL
+	learnset 34, DRAGON_PULSE_POLLEN_PUFF
+	learnset 38, PETAL_DANCE
+	learnset 43, MOONBLAST
+	learnset 48, SOLAR_BEAM
 
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:

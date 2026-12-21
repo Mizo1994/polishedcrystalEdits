@@ -518,5 +518,6 @@ EggSpeciesMovesPointers::
 	dw EspurrEggSpeciesMoves             ; Meowstic (Female Form)
 	dw RockruffEggSpeciesMoves             ; Lycanroc (Midnight Form)
 	dw RockruffEggSpeciesMoves             ; Lycanroc (Dusk Form)
+	dw FlabebeEggSpeciesMoves              ; Floette (Eternal Flower)
 
 	assert_table_length NUM_EXT_POKEMON

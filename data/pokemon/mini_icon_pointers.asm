@@ -573,5 +573,6 @@ endr
 	mini_icon MeowsticFemale
 	mini_icon LycanrocMidnight
 	mini_icon LycanrocDusk
+	mini_icon FloetteEternal
 
 	assert_table_length NUM_UNIQUE_POKEMON

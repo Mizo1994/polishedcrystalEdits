@@ -588,5 +588,6 @@ PokemonPicPointers::
 	pics MeowsticFemale
 	pics LycanrocMidnight
 	pics LycanrocDusk
+	pics FloetteEternal
 
 	assert_table_length NUM_UNIQUE_POKEMON

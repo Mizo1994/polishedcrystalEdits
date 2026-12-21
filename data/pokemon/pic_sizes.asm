@@ -602,6 +602,7 @@ INCLUDE "gfx/pokemon/ursaluna_bloodmoon/front.dimensions"
 INCLUDE "gfx/pokemon/meowstic_female/front.dimensions"
 INCLUDE "gfx/pokemon/lycanroc_midnight/front.dimensions"
 INCLUDE "gfx/pokemon/lycanroc_dusk/front.dimensions"
+INCLUDE "gfx/pokemon/floette_eternal/front.dimensions"
 
 	if list_index % 2
 		db size_value << 4

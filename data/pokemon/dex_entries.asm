@@ -5075,3 +5075,13 @@ LycanrocDuskPokedexEntry::
 	page "rocks glow when"
 	next "the sun sets and"
 	next "its spirit soars.@"
+
+SECTION "FloetteEternalPokedexEntry", ROMX
+FloetteEternalPokedexEntry::
+	db "Single Bloom@"
+	text "The flower it"
+	next "holds was said to"
+	next "be from a plant"
+	page "that was given the"
+	next "power of an anci-"
+	next "ent weapon.@"

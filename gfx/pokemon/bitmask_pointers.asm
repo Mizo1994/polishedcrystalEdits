@@ -584,5 +584,6 @@ BitmasksPointers:
 	dw MeowsticFemaleBitmasks
 	dw LycanrocMidnightBitmasks
 	dw LycanrocDuskBitmasks
+	dw FloetteEternalBitmasks
 
 	assert_table_length NUM_UNIQUE_POKEMON
