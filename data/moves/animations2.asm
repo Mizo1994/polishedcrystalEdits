@@ -172,7 +172,7 @@ BattleAnim2_MeteorAssault:
 
 BattleAnim2_GrassWhistle:
 	; Sing's drifting notes, tinted green
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GREEN
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GRASSWHISTLE
 	anim_1gfx ANIM_GFX_NOISE
 	anim_sound 16, 2, SFX_SING
 .loop

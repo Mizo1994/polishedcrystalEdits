@@ -297,6 +297,11 @@ if !DEF(MONOCHROME)
 	RGB 31, 05, 11
 	RGB 07, 20, 11
 	RGB 00, 00, 00
+; grasswhistle (the notes' outline is the last color)
+	RGB 31, 31, 31
+	RGB 20, 31, 12
+	RGB 10, 25, 06
+	RGB 03, 18, 05
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR
