@@ -2227,7 +2227,7 @@ BattleAnim2_LuminaCrash:
 	anim_ret
 
 BattleAnim2_ParabolicCharge:
-	; the user crackles with sparks and sends a bolt into the target, then
+	; the user crackles with sparks, a lightning bolt strikes the target, then
 	; glowing orbs of stolen electricity flow back to the user
 	anim_3gfx ANIM_GFX_LIGHTNING, ANIM_GFX_EXPLOSION, ANIM_GFX_CHARGE
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
@@ -2235,12 +2235,13 @@ BattleAnim2_ParabolicCharge:
 	anim_obj ANIM_OBJ_SPARKS_CIRCLE, 44, 88, $0
 	anim_wait 32
 	anim_clearobjs
-	anim_obj ANIM_OBJ_THUNDERBOLT_BALL, 132, 52, $2
-	anim_wait 16
-	anim_obj ANIM_OBJ_SPARKS_CIRCLE_BIG, 132, 52, $0
-	anim_sound 0, 1, SFX_THUNDERBOLT
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
-	anim_wait 40
+	anim_sound 0, 1, SFX_THUNDER
+	anim_obj ANIM_OBJ_THUNDER1, -15, 0,   8, 4, $0
+	anim_wait 24
+	anim_sound 0, 1, SFX_THUNDERSHOCK
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE, -15, 0,   7, 0, $0
+	anim_wait 32
 	anim_clearobjs
 	anim_sound 6, 3, SFX_GIGA_DRAIN
 .loop
