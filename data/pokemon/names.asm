@@ -470,4 +470,7 @@ PokemonNames::
 	rawchar "Seviper@@@"
 	rawchar "Stufful@@@"
 	rawchar "Bewear@@@@"
+	rawchar "Smoliv@@@@"
+	rawchar "Dolliv@@@@"
+	rawchar "Arboliva@@"
 	assert_table_length NUM_SPECIES + 1

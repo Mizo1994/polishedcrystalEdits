@@ -469,6 +469,9 @@ AnimationExtraPointers:
 	dw SeviperAnimationExtra
 	dw StuffulAnimationExtra
 	dw BewearAnimationExtra
+	dw SmolivAnimationExtra
+	dw DollivAnimationExtra
+	dw ArbolivaAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

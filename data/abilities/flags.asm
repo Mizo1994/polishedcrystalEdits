@@ -196,4 +196,5 @@ AbilityFlags:
 	abilflag DRAGON_MAW
 	abilflag GALE_WINGS
 	abilflag WATER_BUBBLE, IGNORABLE
+	abilflag SUSTAINABILITY
 	assert_table_length NUM_ABILITIES

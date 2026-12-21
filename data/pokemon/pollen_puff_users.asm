@@ -22,4 +22,5 @@ PollenPuffUsers:
 	dp FLORGES
 	dp PETILIL
 	dp LILLIGANT
+	dp ARBOLIVA
 	dw 0

@@ -180,6 +180,7 @@ AbilityDescriptions:
 	dw DragonMawDescription
 	dw GaleWingsDescription
 	dw WaterBubbleDescription
+	dw SustainabilityDescription
 	assert_table_length NUM_ABILITIES
 
 NoAbilityDescription:
@@ -1058,4 +1059,9 @@ GaleWingsDescription:
 WaterBubbleDescription:
 	text "Ups Water, halves"
 	next "Fire. Stops burns."
+	done
+
+SustainabilityDescription:
+	text "Restores some HP"
+	next "every turn."
 	done

@@ -2747,6 +2747,21 @@ BewearFrontpic: INCBIN "gfx/pokemon/bewear/front.animated.2bpp.lzp"
 BewearBackpic:  INCBIN "gfx/pokemon/bewear/back.2bpp.lzp"
 BewearFrames:   INCLUDE "gfx/pokemon/bewear/frames.asm"
 
+SECTION "Smoliv Pics", ROMX
+SmolivFrontpic: INCBIN "gfx/pokemon/smoliv/front.animated.2bpp.lzp"
+SmolivBackpic:  INCBIN "gfx/pokemon/smoliv/back.2bpp.lzp"
+SmolivFrames:   INCLUDE "gfx/pokemon/smoliv/frames.asm"
+
+SECTION "Dolliv Pics", ROMX
+DollivFrontpic: INCBIN "gfx/pokemon/dolliv/front.animated.2bpp.lzp"
+DollivBackpic:  INCBIN "gfx/pokemon/dolliv/back.2bpp.lzp"
+DollivFrames:   INCLUDE "gfx/pokemon/dolliv/frames.asm"
+
+SECTION "Arboliva Pics", ROMX
+ArbolivaFrontpic: INCBIN "gfx/pokemon/arboliva/front.animated.2bpp.lzp"
+ArbolivaBackpic:  INCBIN "gfx/pokemon/arboliva/back.2bpp.lzp"
+ArbolivaFrames:   INCLUDE "gfx/pokemon/arboliva/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"

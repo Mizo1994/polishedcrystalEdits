@@ -18,6 +18,7 @@ AlphabeticalPokedexOrder:
 	dp APPLIN
 	dp ARAQUANID
 	dp ARBOK
+	dp ARBOLIVA
 	dp ARCANINE
 	dp ARCTIBAX
 	dp ARIADOS
@@ -91,6 +92,7 @@ AlphabeticalPokedexOrder:
 	dp DITTO
 	dp DODRIO
 	dp DODUO
+	dp DOLLIV
 	dp DONPHAN
 	dp DRAGALGE
 	dp DRAGAPULT
@@ -376,6 +378,7 @@ AlphabeticalPokedexOrder:
 	dp SLOWPOKE
 	dp SLUGMA
 	dp SMEARGLE
+	dp SMOLIV
 	dp SMOOCHUM
 	dp SNEASEL
 	dp SNEASLER

@@ -474,4 +474,7 @@ endc
 	db  10, 100 ; Seviper
 	db   5,  26 ; Stufful
 	db  27, 100 ; Bewear
+	db   5,  24 ; Smoliv
+	db  25,  34 ; Dolliv
+	db  35, 100 ; Arboliva
 	assert_table_length NUM_SPECIES

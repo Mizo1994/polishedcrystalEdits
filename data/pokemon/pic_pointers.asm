@@ -473,6 +473,9 @@ PokemonPicPointers::
 	pics Seviper
 	pics Stufful
 	pics Bewear
+	pics Smoliv
+	pics Dolliv
+	pics Arboliva
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

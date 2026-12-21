@@ -470,6 +470,9 @@ PokedexDataPointerTable:
 	dba SeviperPokedexEntry
 	dba StuffulPokedexEntry
 	dba BewearPokedexEntry
+	dba SmolivPokedexEntry
+	dba DollivPokedexEntry
+	dba ArbolivaPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

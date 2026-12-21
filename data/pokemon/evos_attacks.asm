@@ -10438,6 +10438,58 @@ endc
 	learnset 56, DOUBLE_EDGE
 	learnset 62, CLOSE_COMBAT ; Superpower → similar move
 
+	evos_attacks Smoliv
+	evo_data EVOLVE_LEVEL, 25, DOLLIV
+	learnset 1, TACKLE_SCRATCH ; Tackle
+	learnset 1, CHARM ; Sweet Scent → Charm
+	learnset 5, ABSORB
+	learnset 7, GROWTH_WORK_UP ; Growth
+	learnset 10, RAZOR_LEAF
+	learnset 13, ENCORE ; Helping Hand → Encore
+	learnset 16, REVERSAL ; Flail → similar move
+	learnset 20, MEGA_DRAIN
+	learnset 23, HEALINGLIGHT ; Grassy Terrain → Synthesis
+	learnset 27, SEED_BOMB
+	learnset 30, ENERGY_BALL
+	learnset 34, LEECH_SEED
+	learnset 38, TRI_ATTACK ; Terrain Pulse → Tri Attack
+
+	evos_attacks Dolliv
+	evo_data EVOLVE_LEVEL, 35, ARBOLIVA
+	learnset 1, TACKLE_SCRATCH ; Tackle
+	learnset 1, CHARM ; Sweet Scent → Charm
+	learnset 5, ABSORB
+	learnset 7, GROWTH_WORK_UP ; Growth
+	learnset 10, RAZOR_LEAF
+	learnset 13, ENCORE ; Helping Hand → Encore
+	learnset 16, REVERSAL ; Flail → similar move
+	learnset 20, MEGA_DRAIN
+	learnset 23, HEALINGLIGHT ; Grassy Terrain → Synthesis
+	learnset 29, SEED_BOMB
+	learnset 34, ENERGY_BALL
+	learnset 37, LEECH_SEED
+	learnset 42, TRI_ATTACK ; Terrain Pulse → Tri Attack
+
+	evos_attacks Arboliva
+	learnset 1, HYPER_VOICE ; evolution move
+	learnset 1, MIRROR_COAT
+	learnset 1, SAFEGUARD
+	learnset 1, TACKLE_SCRATCH ; Tackle
+	learnset 1, CHARM ; Sweet Scent → Charm
+	learnset 5, ABSORB
+	learnset 7, GROWTH_WORK_UP ; Growth
+	learnset 10, RAZOR_LEAF
+	learnset 13, ENCORE ; Helping Hand → Encore
+	learnset 16, REVERSAL ; Flail → similar move
+	learnset 20, MEGA_DRAIN
+	learnset 23, HEALINGLIGHT ; Grassy Terrain → Synthesis
+	learnset 29, SEED_BOMB
+	learnset 34, ENERGY_BALL
+	learnset 39, LEECH_SEED
+	learnset 46, TRI_ATTACK ; Terrain Pulse → Tri Attack
+	learnset 52, PETAL_DANCE ; Petal Blizzard → Petal Dance
+	learnset 58, OVERHEAT_LEAF_DRACO ; Leaf Storm
+
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER
 	learnset 1, REVERSAL

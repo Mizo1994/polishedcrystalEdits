@@ -469,4 +469,7 @@ NewPokedexOrder:
 	dp SEVIPER
 	dp STUFFUL
 	dp BEWEAR
+	dp SMOLIV
+	dp DOLLIV
+	dp ARBOLIVA
 	assert_table_length NUM_POKEMON

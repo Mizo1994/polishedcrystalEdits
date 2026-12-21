@@ -5116,6 +5116,36 @@ BewearPokedexEntry::
 	next "hug can crush the"
 	next "one it adores.@"
 
+SECTION "SmolivPokedexEntry", ROMX
+SmolivPokedexEntry::
+	db "Olive@"
+	text "The oil in its"
+	next "head fruit is so"
+	next "bitter that it can"
+	page "stop foes in their"
+	next "tracks. It sprays"
+	next "it, then flees.@"
+
+SECTION "DollivPokedexEntry", ROMX
+DollivPokedexEntry::
+	db "Olive@"
+	text "It shares its"
+	next "fresh, fragrant"
+	next "oil with people."
+	page "They have lived"
+	next "side by side since"
+	next "ancient times.@"
+
+SECTION "ArbolivaPokedexEntry", ROMX
+ArbolivaPokedexEntry::
+	db "Olive@"
+	text "This calm, kind"
+	next "#mon shares its"
+	next "rich oil with the"
+	page "weak. It drives"
+	next "foes away with a"
+	next "song of blooms.@"
+
 SECTION "LycanrocMidnightPokedexEntry", ROMX
 LycanrocMidnightPokedexEntry::
 	db "Wolf@"
