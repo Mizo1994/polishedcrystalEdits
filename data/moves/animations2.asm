@@ -170,6 +170,19 @@ BattleAnim2_MeteorAssault:
 	anim_wait 1
 	anim_ret
 
+BattleAnim2_PoisonGas:
+	; Gen 2's Poison Gas animation, tinted purple: puffs of gas drift from the
+	; user over to the target and settle around it.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_1gfx ANIM_GFX_HAZE
+	anim_sound 16, 2, SFX_BUBBLE_BEAM
+.loop
+	anim_obj ANIM_OBJ_POISON_GAS, 44, 80, $2
+	anim_wait 8
+	anim_loop 10, .loop
+	anim_wait 128
+	anim_ret
+
 BattleAnim2_TwinBeam:
 	; ported from Pokemon Coral: a psychic beam streaks from the user to the
 	; target and shakes the screen. Coral fires both beams in one animation;

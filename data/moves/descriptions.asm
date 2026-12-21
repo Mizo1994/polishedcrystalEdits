@@ -547,6 +547,11 @@ PoisonpowderDescription:
 	next "poison the foe."
 	done
 
+PoisonGasDescription:
+	text "A cloud of toxic"
+	next "gas that poisons."
+	done
+
 WillOWispDescription:
 	text "A move that may"
 	next "burn the foe."

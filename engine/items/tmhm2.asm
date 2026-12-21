@@ -624,6 +624,17 @@ GetMoveDesc:
 	ret
 
 .not_mud_slap
+	cp POISONPOWDER_POISON_GAS
+	jr nz, .not_poisonpowder
+	; PoisonPowder's slot doubles as Poison Gas
+	farcall GetPoisonPowderFormIndex
+	and a
+	ld hl, PoisonpowderDescription
+	ret z
+	ld hl, PoisonGasDescription
+	ret
+
+.not_poisonpowder
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

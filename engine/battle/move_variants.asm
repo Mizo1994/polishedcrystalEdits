@@ -60,6 +60,7 @@ INCLUDE "data/pokemon/wyvern_cry_users.asm"
 INCLUDE "data/pokemon/meteor_mash_users.asm"
 INCLUDE "data/pokemon/lumina_crash_users.asm"
 INCLUDE "data/pokemon/twin_beam_users.asm"
+INCLUDE "data/pokemon/poison_gas_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -581,6 +582,9 @@ MoveStatVariants:
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers
 	db PSYCHIC, 0
+	db POISONPOWDER_POISON_GAS
+	dw PoisonGasUsers
+	db POISON, 90
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
@@ -990,17 +994,27 @@ CheckUserMoveIsMirrorShot::
 
 CheckUserMoveIsPowder::
 ; Carry if the user's current move is a powder move. Sing is Spore (a powder
-; move) for the Pokemon in SporeUsers. Preserves bc, de and hl.
+; move) for the Pokemon in SporeUsers. PoisonPowder is Poison Gas (not a powder
+; move) for the Pokemon in PoisonGasUsers. Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
+	cp POISONPOWDER_POISON_GAS
+	jr z, .poisonpowder
 	cp SING_HYPNOSIS_SPORE
 	jr nz, .check_list
 	call CheckUserMoveIsSound.GetUserSpecies
 	ld hl, SporeUsers
 	call GetSpeciesAndFormIndexFromHL
+	jr .done
+
+.poisonpowder
+	call CheckUserMoveIsSound.GetUserSpecies
+	ld hl, PoisonGasUsers
+	call GetSpeciesAndFormIndexFromHL
+	ccf
 	jr .done
 
 .check_list
@@ -1366,6 +1380,8 @@ MoveNameVariants:
 	dw WyvernCryUsers, .WyvernCry
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers, .TwinBeam
+	db POISONPOWDER_POISON_GAS
+	dw PoisonGasUsers, .PoisonGas
 	db 0
 
 .Transform:   db "Transform@"
@@ -1433,6 +1449,7 @@ MoveNameVariants:
 .NoRetreat:   db "No Retreat@"
 .WyvernCry:   db "Wyvern Cry@"
 .TwinBeam:    db "Twin Beam@"
+.PoisonGas:   db "Poison Gas@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1644,6 +1661,11 @@ GetFieryDanceFormIndex::
 GetMudSlapFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Mud-Slap, 1 Twin Beam.
 	ld hl, TwinBeamUsers
+	jr GetListMovesFormIndex
+
+GetPoisonPowderFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 PoisonPowder, 1 Poison Gas.
+	ld hl, PoisonGasUsers
 	jr GetListMovesFormIndex
 
 GetFireSpinFormIndex::
@@ -1873,6 +1895,10 @@ CheckBattleAnimSubstitution::
 	cp MUD_SLAP_TWIN_BEAM
 	ld de, ANIM_TWIN_BEAM
 	ld hl, TwinBeamUsers
+	jp z, .check_species_list
+	cp POISONPOWDER_POISON_GAS
+	ld de, ANIM_POISON_GAS
+	ld hl, PoisonGasUsers
 	jp z, .check_species_list
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer

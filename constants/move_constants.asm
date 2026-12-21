@@ -82,7 +82,7 @@
 	const GROWTH_WORK_UP        ; $4a
 	const RAZOR_LEAF    ; $4b
 	const SOLAR_BEAM    ; $4c
-	const POISONPOWDER  ; $4d
+	const POISONPOWDER_POISON_GAS ; $4d (PoisonPowder; Poison Gas for some Pokemon)
 	const STUN_SPORE    ; $4e
 	const SLEEP_POWDER  ; $4f
 	const PETAL_DANCE   ; $50
@@ -332,6 +332,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_METEOR_MASH        ; (Drill Peck move ID, Meteor Mash users)
 	const ANIM_LUMINA_CRASH       ; (Fiery Dance move ID, Lumina Crash users)
 	const ANIM_TWIN_BEAM          ; (Mud-Slap move ID, Twin Beam users)
+	const ANIM_POISON_GAS         ; (PoisonPowder move ID, Poison Gas users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b
