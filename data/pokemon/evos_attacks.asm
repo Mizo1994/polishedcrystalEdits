@@ -10496,9 +10496,11 @@ endc
 	learnset 1, GROWL ; Play Nice → similar move
 	learnset 5, CHARM ; Life Dew → TM move
 	learnset 10, DISARM_VOICE
+	learnset 13, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Confuse Ray
 	learnset 15, HEAL_BELL ; Aromatherapy → similar move
 	learnset 18, DRAINING_KISS ; TM move
 	learnset 20, PSYBEAM
+	learnset 23, CAPTIVATE ; new move
 	learnset 25, WISH ; Heal Pulse → similar move
 	learnset 28, HEALINGLIGHT ; Moonlight
 	learnset 30, DAZZLINGLEAM
@@ -10518,9 +10520,11 @@ endc
 	learnset 1, GROWL ; Play Nice → similar move
 	learnset 5, CHARM ; Life Dew → TM move
 	learnset 10, DISARM_VOICE
+	learnset 13, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Confuse Ray
 	learnset 15, HEAL_BELL ; Aromatherapy → similar move
 	learnset 18, DRAINING_KISS ; TM move
 	learnset 20, PSYBEAM
+	learnset 23, CAPTIVATE ; new move
 	learnset 25, WISH ; Heal Pulse → similar move
 	learnset 28, HEALINGLIGHT ; Moonlight
 	learnset 30, DAZZLINGLEAM
@@ -10540,9 +10544,11 @@ endc
 	learnset 1, GROWL ; Play Nice → similar move
 	learnset 5, CHARM ; Life Dew → TM move
 	learnset 10, DISARM_VOICE
+	learnset 13, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Confuse Ray
 	learnset 15, HEAL_BELL ; Aromatherapy → similar move
 	learnset 18, DRAINING_KISS ; TM move
 	learnset 20, PSYBEAM
+	learnset 23, CAPTIVATE ; new move
 	learnset 25, WISH ; Heal Pulse → similar move
 	learnset 28, HEALINGLIGHT ; Moonlight
 	learnset 30, DAZZLINGLEAM
