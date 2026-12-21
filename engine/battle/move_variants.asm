@@ -972,17 +972,25 @@ CheckUserMoveIsSound::
 	ret
 
 CheckUserMoveIsMirrorShot::
-; Carry if the user's current move is Octazooka's slot used as Mirror Shot
-; (not a bullet/launcher move). Preserves bc, de and hl.
+; Carry if the user's current move is Octazooka's slot used as Mirror Shot,
+; or Zap Cannon's slot used as Light of Ruin (neither is a bullet/launcher
+; move, so Bulletproof doesn't block them and Mega Launcher doesn't boost
+; them). Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
+	ld de, MirrorShotUsers
 	cp OCTAZOOKA_MIRROR_SHOT
+	jr z, .check_users
+	ld de, LightOfRuinUsers
+	cp ZAP_CANNON_LIGHT_OF_RUIN
 	jr nz, .no
+.check_users
+	push de
 	call CheckUserMoveIsSound.GetUserSpecies
-	ld hl, MirrorShotUsers
+	pop hl
 	call GetSpeciesAndFormIndexFromHL
 	jr .done
 .no
