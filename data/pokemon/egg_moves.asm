@@ -1878,7 +1878,7 @@ SmolivEggSpeciesMoves:
 
 HatennaEggSpeciesMoves:
 	dp HATENNA, PLAIN_FORM
-	db MYSTIC_FIRE
+	db DESTINY_BOND ; new move
 	db THUNDER_WAVE_GLARE ; Nuzzle → similar move (Thunder Wave)
 	db WISH ; Aromatic Mist → similar move
 	db $ff

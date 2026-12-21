@@ -10500,10 +10500,14 @@ endc
 	learnset 18, DRAINING_KISS ; TM move
 	learnset 20, PSYBEAM
 	learnset 25, WISH ; Heal Pulse → similar move
+	learnset 28, HEALINGLIGHT ; Moonlight
 	learnset 30, DAZZLINGLEAM
+	learnset 33, SING_HYPNOSIS_SPORE ; Hypnosis
+	learnset 34, MYSTIC_FIRE ; TM move
 	learnset 35, CALM_MIND
 	learnset 38, PSYSHOCK ; TM move
 	learnset 40, PSYCHIC_M
+	learnset 42, ENERGY_BALL ; new move
 	learnset 45, MOONBLAST ; Healing Wish → new move
 
 	evos_attacks Hattrem
@@ -10517,10 +10521,14 @@ endc
 	learnset 18, DRAINING_KISS ; TM move
 	learnset 20, PSYBEAM
 	learnset 25, WISH ; Heal Pulse → similar move
+	learnset 28, HEALINGLIGHT ; Moonlight
 	learnset 30, DAZZLINGLEAM
+	learnset 33, SING_HYPNOSIS_SPORE ; Hypnosis
+	learnset 34, MYSTIC_FIRE ; TM move
 	learnset 37, CALM_MIND
 	learnset 41, PSYSHOCK ; TM move
 	learnset 44, PSYCHIC_M
+	learnset 47, ENERGY_BALL ; new move
 	learnset 51, MOONBLAST ; Healing Wish → new move
 
 	evos_attacks Hatterene
@@ -10534,11 +10542,16 @@ endc
 	learnset 18, DRAINING_KISS ; TM move
 	learnset 20, PSYBEAM
 	learnset 25, WISH ; Heal Pulse → similar move
+	learnset 28, HEALINGLIGHT ; Moonlight
 	learnset 30, DAZZLINGLEAM
+	learnset 33, SING_HYPNOSIS_SPORE ; Hypnosis
+	learnset 34, MYSTIC_FIRE ; TM move
 	learnset 37, CALM_MIND
 	learnset 41, PSYSHOCK ; TM move
 	learnset 46, PSYCHIC_M
+	learnset 50, ENERGY_BALL ; new move
 	learnset 55, MOONBLAST ; Healing Wish → new move
+	learnset 60, POWER_WHIP_WOOD_HAMMER ; Power Whip (TR move)
 	learnset 64, FUTURE_SIGHT_METEOR_SHOWER ; Magic Powder → TM move
 
 	evos_attacks LycanrocMidnight
