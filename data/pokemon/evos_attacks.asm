@@ -10287,10 +10287,12 @@ endc
 	learnset 15, HONE_CLAWS
 	learnset 19, SLASH
 	learnset 22, COUNTER
+	learnset 24, STOMP_DIRE_CLAW
 	learnset 26, NIGHT_SLASH
 	learnset 29, FOCUS_ENERGY
 	learnset 33, TAUNT
 	learnset 36, PROTECT
+	learnset 38, CEASELESS_EDGE_STONE_AXE
 	learnset 40, X_SCISSOR
 	learnset 43, DOUBLE_EDGE
 	learnset 47, SWORDS_DANCE
@@ -10299,17 +10301,23 @@ endc
 	evos_attacks Seviper
 	learnset 1, WRAP
 	learnset 1, SWAGGER
+	learnset 1, FELL_STINGER
 	learnset 4, BITE
 	learnset 7, LICK
 	learnset 10, POISON_STING
 	learnset 13, SCREECH
 	learnset 16, VENOSHOCK
 	learnset 19, THUNDER_WAVE_GLARE
+	learnset 20, SUPER_FANG
 	learnset 22, POISON_FANG
 	learnset 25, NIGHT_SLASH
+	learnset 26, FIRE_PUNCH_FIRE_FANG
+	learnset 26, ICE_PUNCH_ICE_FANG
+	learnset 26, THUNDERPUNCH_THUNDER_FANG
 	learnset 28, HAZE
 	learnset 31, POISON_JAB
 	learnset 34, CRUNCH
+	learnset 36, DRILL_RUN
 	learnset 38, SUCKER_PUNCH
 	learnset 42, GUNK_SHOT
 

@@ -68,4 +68,5 @@ ElemFangUsers:
 	dp LYCANROC
 	dp RATTATA
 	dp RATICATE
+	dp SEVIPER
 	dw 0

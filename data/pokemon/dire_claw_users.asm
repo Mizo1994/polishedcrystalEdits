@@ -10,4 +10,5 @@ DireClawUsers:
 	dp SNEASLER
 	dp ABSOL
 	dp GOLISOPOD
+	dp ZANGOOSE
 	dw 0

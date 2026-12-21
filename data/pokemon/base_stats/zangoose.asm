@@ -1,4 +1,4 @@
-	bst 458,  73, 115,  60,  60,  60,  90
+	bst 478,  73, 115,  70,  60,  70,  90
 	;   bst   hp  atk  def  sat  sdf  spe
 
 	db NORMAL, NORMAL ; type
@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
 
-	abilities_for ZANGOOSE, IMMUNITY, IMMUNITY, TOUGH_CLAWS
+	abilities_for ZANGOOSE, IMMUNITY, TOUGH_CLAWS, GUTS
 	db GROWTH_FAST ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 
