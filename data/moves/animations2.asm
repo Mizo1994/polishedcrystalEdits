@@ -210,6 +210,40 @@ BattleAnim2_PoisonGas:
 	anim_wait 128
 	anim_ret
 
+BattleAnim2_Spellbind:
+	; Purple sparks gather at the user like a wand being waved, streak over to
+	; the target, then burst and swirl around it.
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_PURPLE
+	anim_1gfx ANIM_GFX_SPEED
+	anim_sound 0, 0, SFX_METRONOME
+.wand
+	anim_obj ANIM_OBJ_METRONOME_SPARKLE, 72, 80, $0
+	anim_wait 8
+	anim_loop 5, .wand
+	anim_wait 24
+	anim_bgeffect ANIM_BG_ALTERNATE_HUES, $0, $2, $0
+.cast
+	anim_sound 6, 2, SFX_SHINE
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 64, 84, $4
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 64, 92, $4
+	anim_wait 4
+	anim_loop 4, .cast
+	anim_wait 16
+.burst
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $0
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $10
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $20
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $30
+	anim_wait 6
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $8
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $18
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $28
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $38
+	anim_wait 40
+	anim_ret
+
 BattleAnim2_SilverWind:
 	; AncientPower's slot for Silver Wind users: a silvery wind full of
 	; glittering scales streams from the user, then whirls around the target

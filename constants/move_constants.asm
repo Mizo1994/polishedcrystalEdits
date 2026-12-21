@@ -51,7 +51,7 @@
 	const LEER          ; $2b
 	const BITE          ; $2c
 	const GROWL         ; $2d
-	const ROAR          ; $2e
+	const ROAR_SPELLBIND ; $2e (Spellbind for some Pokemon)
 	const SING_HYPNOSIS_SPORE          ; $2f
 	const SUPERSONIC_CONFUSE_RAY_SWEET_KISS    ; $30
 	const FELL_STINGER  ; $31 (new move; uses the old Sonic Boom/Acid Armor free slot)
@@ -347,34 +347,35 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_GRASSWHISTLE       ; (Sing move ID, GrassWhistle users)
 	const ANIM_SACRED_FIRE        ; (Power Whip move ID, Sacred Fire users)
 	const ANIM_AEROBLAST          ; (Petal Dance move ID, Aeroblast users)
+	const ANIM_SPELLBIND          ; (Roar move ID, Spellbind users)
 
-	const ANIM_SLP                ; $10a
-	const ANIM_BRN                ; $10b
-	const ANIM_PSN                ; $10c
-	const ANIM_SAP                ; $10d
-	const ANIM_FRZ                ; $10e
-	const ANIM_PAR                ; $10f
-	const ANIM_IN_LOVE            ; $110
-	const ANIM_IN_SANDSTORM       ; $111
-	const ANIM_IN_HAIL            ; $112
-	const ANIM_UNDER_CURSE        ; $113
-	const ANIM_CONFUSED           ; $114
-	const ANIM_STAT_UP            ; $115
-	const ANIM_STAT_DOWN          ; $116
-	const ANIM_SHARPEN            ; $117
+	const ANIM_SLP                ; $10b
+	const ANIM_BRN                ; $10c
+	const ANIM_PSN                ; $10d
+	const ANIM_SAP                ; $10e
+	const ANIM_FRZ                ; $10f
+	const ANIM_PAR                ; $110
+	const ANIM_IN_LOVE            ; $111
+	const ANIM_IN_SANDSTORM       ; $112
+	const ANIM_IN_HAIL            ; $113
+	const ANIM_UNDER_CURSE        ; $114
+	const ANIM_CONFUSED           ; $115
+	const ANIM_STAT_UP            ; $116
+	const ANIM_STAT_DOWN          ; $117
+	const ANIM_SHARPEN            ; $118
 
 	; These animations play no matter the battle animation settings
-	const ANIM_THROW_POKE_BALL    ; $118
-	const ANIM_SEND_OUT_MON       ; $119
-	const ANIM_RETURN_MON         ; $11a
-	const ANIM_GHOST_TRANSFORM    ; $11b
+	const ANIM_THROW_POKE_BALL    ; $119
+	const ANIM_SEND_OUT_MON       ; $11a
+	const ANIM_RETURN_MON         ; $11b
+	const ANIM_GHOST_TRANSFORM    ; $11c
 
 	; Generic "hit" animations
-	const ANIM_MISS               ; $11c
-	const ANIM_ENEMY_DAMAGE       ; $11d
-	const ANIM_PLAYER_DAMAGE      ; $11e
-	const ANIM_HIT_CONFUSION      ; $11f
-	const ANIM_HELD_ITEM_TRIGGER  ; $120
+	const ANIM_MISS               ; $11d
+	const ANIM_ENEMY_DAMAGE       ; $11e
+	const ANIM_PLAYER_DAMAGE      ; $11f
+	const ANIM_HIT_CONFUSION      ; $120
+	const ANIM_HELD_ITEM_TRIGGER  ; $121
 
 DEF ANIM_AFFECTION EQU ANIM_IN_LOVE ; just an alias for now
 DEF NUM_BATTLE_ANIMS EQU const_value - 1

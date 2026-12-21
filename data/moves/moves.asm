@@ -66,7 +66,7 @@ endc
 	move LEER,            EFFECT_DEFENSE_DOWN,        0, NORMAL,    100, 30,   0, STATUS
 	move BITE,            EFFECT_FLINCH_HIT,         60, DARK,      100, 25,  30, PHYSICAL
 	move GROWL,           EFFECT_ATTACK_DOWN,         0, NORMAL,    100, 40,   0, STATUS
-	move ROAR,            EFFECT_ROAR,                0, NORMAL,     -1, 10,   0, STATUS
+	move ROAR_SPELLBIND,  EFFECT_ROAR,                0, NORMAL,     -1, 10,   0, STATUS
 if DEF(FAITHFUL)
 	move SING_HYPNOSIS_SPORE,            EFFECT_SLEEP,               0, NORMAL,     55, 15,   0, STATUS
 	move SUPERSONIC_CONFUSE_RAY_SWEET_KISS,      EFFECT_CONFUSE,             0, NORMAL,     55, 20,   0, STATUS

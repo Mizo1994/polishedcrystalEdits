@@ -50,6 +50,7 @@ BattleCommand_bounceback:
 	ld a, b
 	ld [wNamedObjectIndex], a
 	call GetMoveName
+	farcall AdjustBouncedMoveName
 	ld hl, BouncedBackText
 	call StdBattleTextbox
 	farcall EndAbility

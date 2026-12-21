@@ -520,6 +520,11 @@ MudSlapDescription:
 	next "lowers accuracy."
 	done
 
+SpellbindDescription:
+	text "A spell that brings"
+	next "a status next turn."
+	done
+
 SilverWindDescription:
 	text "Scales ride a wind"
 	next "that may up stats."

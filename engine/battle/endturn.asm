@@ -47,7 +47,7 @@ HandleBetweenTurnEffects:
 	; telekinesis
 	; heal block
 	; embargo
-	; yawn
+	call HandleSpellbind ; and yawn, if it existed
 	call HandlePerishSong
 	call CheckFaint
 	ret c
@@ -947,6 +947,122 @@ HandleTaunt:
 	jr z, EndturnEncoreDisable
 	ld hl, wEnemyTauntCount
 	jr EndturnEncoreDisable
+
+HandleSpellbind:
+	call SetFastestTurn
+	call .do_it
+	call SwitchTurn
+
+.do_it
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerSpellbindCount
+	jr z, .got_count
+	ld hl, wEnemySpellbindCount
+.got_count
+	ld a, [hl]
+	and a
+	ret z
+	dec [hl]
+	ret nz
+	call HasUserFainted
+	ret z
+
+	; Status functions work on the target, so invert turn
+	call SwitchTurn
+	call .take_hold
+	jmp SwitchTurn
+
+.take_hold
+	; bypass ineffectiveness checks to avoid residual results from last attack
+	ld a, EFFECTIVE
+	ld [wTypeModifier], a
+	xor a
+	ld [wEffectFailed], a
+
+	; Find which status problems the target can get: bit 0 = badly poisoned,
+	; 1 = paralyzed, 2 = asleep, 3 = frozen. Each has the same chance; ones the
+	; target is immune to are left out of the roll.
+	ld e, 0
+	push de
+	ld b, 1 ; ignore Substitute
+	farcall CanPoisonTarget
+	pop de
+	jr nz, .no_poison
+	set 0, e
+.no_poison
+	push de
+	ld b, 1
+	farcall CanParalyzeTarget
+	pop de
+	jr nz, .no_paralyze
+	set 1, e
+.no_paralyze
+	push de
+	ld b, 1
+	farcall CanSleepTarget
+	pop de
+	jr nz, .no_sleep
+	set 2, e
+.no_sleep
+	push de
+	ld b, 1
+	farcall CanFreezeTarget
+	pop de
+	jr nz, .no_freeze
+	set 3, e
+.no_freeze
+	ld a, e
+	and a
+	ld hl, SpellbindFizzledText
+	jmp z, StdBattleTextbox
+
+	push de
+	ld hl, SpellbindTookHoldText
+	call StdBattleTextbox
+	pop de
+
+.roll
+	ld a, 4
+	call BattleRandomRange
+	ld c, a
+	ld b, a
+	inc b
+	ld a, e
+.shift
+	rrca
+	dec b
+	jr nz, .shift
+	jr nc, .roll ; not possible, roll again
+
+	ld a, c
+	and a
+	jr z, .poison
+	ld b, 1 << PAR
+	dec a
+	jr z, .got_status
+	ld b, 1 << FRZ
+	dec a
+	jr nz, .got_status
+	; sleep for 1-6 turns, as in BattleCommand_sleep
+	ld a, 6
+	call BattleRandomRange
+	add 2
+	ld b, a
+	jr .got_status
+
+.poison
+	; fresh toxic counter (as in BattleCommand_toxic)
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wEnemyToxicCount
+	jr z, .got_toxic_count
+	ld hl, wPlayerToxicCount
+.got_toxic_count
+	ld [hl], 0
+	ld b, 1 << PSN | 1 << TOX
+.got_status
+	farjp StatusTarget
 
 HandlePerishSong:
 	call SetFastestTurn
