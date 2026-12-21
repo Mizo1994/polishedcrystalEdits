@@ -332,6 +332,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_METEOR_MASH        ; (Drill Peck move ID, Meteor Mash users)
 	const ANIM_LUMINA_CRASH       ; (Fiery Dance move ID, Lumina Crash users)
 	const ANIM_TWIN_BEAM          ; (Mud-Slap move ID, Twin Beam users)
+	const ANIM_TOXIC_THREAD       ; (Scary Face move ID, Toxic Thread users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

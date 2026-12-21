@@ -15,6 +15,7 @@ INCLUDE "data/pokemon/withdraw_harden_users.asm"
 INCLUDE "data/pokemon/work_up_users.asm"
 INCLUDE "data/pokemon/stone_axe_users.asm"
 INCLUDE "data/pokemon/string_shot_users.asm"
+INCLUDE "data/pokemon/toxic_thread_users.asm"
 INCLUDE "data/pokemon/spider_web_users.asm"
 INCLUDE "data/pokemon/draco_meteor_users.asm"
 INCLUDE "data/pokemon/leaf_storm_users.asm"
@@ -375,6 +376,9 @@ AdjustBattleMoveType:
 	cp FIERY_DANCE_LUMINA_CRASH
 	call z, .LuminaCrash
 	ld a, [wNamedObjectIndex]
+	cp SCARY_FACE_STRING_SHOT
+	call z, .ToxicThread
+	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
 	ld a, [wNamedObjectIndex]
@@ -416,6 +420,19 @@ AdjustBattleMoveType:
 .got_lumina_chance
 	ld [hl], 30
 	pop bc
+	ret
+
+.ToxicThread:
+; Scary Face's slot is Toxic Thread for ToxicThreadUsers: it sharply lowers
+; the target's Speed and also poisons it. Preserves bc.
+	push bc
+	ld hl, ToxicThreadUsers
+	call GetSpeciesAndFormIndexFromHL ; clobbers bc
+	pop bc
+	ret nc
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld [hl], EFFECT_TOXIC_THREAD
 	ret
 
 .TwinBeam:
@@ -461,6 +478,9 @@ MoveStatVariants:
 	db SCARY_FACE_STRING_SHOT
 	dw StringShotUsers
 	db BUG, 95
+	db SCARY_FACE_STRING_SHOT
+	dw ToxicThreadUsers
+	db POISON, 100
 	db MEAN_LOOK_SPIDER_WEB
 	dw SpiderWebUsers
 	db BUG, 0
@@ -1255,6 +1275,8 @@ MoveNameVariants:
 	dw StoneAxeUsers, .StoneAxe
 	db SCARY_FACE_STRING_SHOT
 	dw StringShotUsers, .StringShot
+	db SCARY_FACE_STRING_SHOT
+	dw ToxicThreadUsers, .ToxicThread
 	db MEAN_LOOK_SPIDER_WEB
 	dw SpiderWebUsers, .SpiderWeb
 	db OVERHEAT_LEAF_DRACO
@@ -1367,6 +1389,7 @@ MoveNameVariants:
 .WorkUp:      db "Work Up@"
 .StoneAxe:    db "Stone Axe@"
 .StringShot:  db "String Shot@"
+.ToxicThread: db "Toxic Thread@"
 .SpiderWeb:   db "Spider Web@"
 .DracoMeteor: db "Draco Meteor@"
 .LeafStorm:   db "Leaf Storm@"
@@ -1626,6 +1649,12 @@ GetFieryDanceFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fiery Dance, 1 Lumina Crash.
 	ld hl, LuminaCrashUsers
 	jr GetListMovesFormIndex
+GetScaryFaceFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Scary Face/String Shot,
+; 1 Toxic Thread.
+	ld hl, ToxicThreadUsers
+	jr GetListMovesFormIndex
+
 GetMudSlapFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Mud-Slap, 1 Twin Beam.
 	ld hl, TwinBeamUsers
@@ -1743,9 +1772,15 @@ CheckBattleAnimSubstitution::
 	ld hl, StoneAxeUsers
 	jp z, .check_species_list
 	cp SCARY_FACE_STRING_SHOT
+	jr nz, .not_scary_face
+	; Scary Face's slot is String Shot or Toxic Thread
+	ld de, ANIM_TOXIC_THREAD
+	ld hl, ToxicThreadUsers
+	call .check_species_list
 	ld de, ANIM_STRING_SHOT
 	ld hl, StringShotUsers
-	jp z, .check_species_list
+	jp .check_species_list
+.not_scary_face
 	cp MEAN_LOOK_SPIDER_WEB
 	ld de, ANIM_SPIDER_WEB
 	ld hl, SpiderWebUsers

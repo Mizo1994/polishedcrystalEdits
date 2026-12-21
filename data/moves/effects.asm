@@ -2398,3 +2398,17 @@ FakeOut:
 	flinchtarget
 	posthiteffects
 	endmove
+
+ToxicThreadEffect:
+; Scary Face's slot for Toxic Thread users (see AdjustBattleMoveType): sharply
+; lowers the target's Speed like String Shot, then poisons it.
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	bounceback
+	loweroppstat $10 | SPEED
+	toxicthread
+	endmove

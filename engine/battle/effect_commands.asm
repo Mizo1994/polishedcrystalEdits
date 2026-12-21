@@ -5137,6 +5137,8 @@ CanStatusTarget:
 	call GetBattleVar
 	cp EFFECT_POISON
 	jr z, .check_user_corrosion
+	cp EFFECT_TOXIC_THREAD
+	jr z, .check_user_corrosion
 	cp EFFECT_TOXIC
 	jr nz, .not_corrosive
 .check_user_corrosion
@@ -5344,6 +5346,13 @@ BurnTarget:
 	ret nz
 	ld b, 1 << BRN
 	jr StatusTarget
+BattleCommand_toxicthread:
+; Toxic Thread's poison, after its Speed drop: skipped if the move missed,
+; silent if the target can't be poisoned.
+	ld a, [wAttackMissed]
+	and a
+	ret nz
+	; fallthrough
 BattleCommand_poisontarget:
 	ld b, 0
 	call CanPoisonTarget

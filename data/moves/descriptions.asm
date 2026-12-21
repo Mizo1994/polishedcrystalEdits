@@ -1482,6 +1482,11 @@ FieryDanceDescription:
 	next "May raise Sp.Atk."
 	done
 
+ToxicThreadDescription:
+	text "Poisons the foe and"
+	next "harshly cuts Speed."
+	done
+
 LuminaCrashDescription:
 	text "Bright light. May"
 	next "harshly cut Sp.Def"
