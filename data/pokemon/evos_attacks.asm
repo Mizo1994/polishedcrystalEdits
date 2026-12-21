@@ -10298,9 +10298,6 @@ endc
 
 	evos_attacks Mightyena
 	learnset 1, SNARL
-	learnset 1, FIRE_PUNCH_FIRE_FANG
-	learnset 1, ICE_PUNCH_ICE_FANG
-	learnset 1, THUNDERPUNCH_THUNDER_FANG
 	learnset 1, TACKLE_SCRATCH
 	learnset 4, GROWTH_WORK_UP
 	learnset 7, MUD_SLAP_TWIN_BEAM
@@ -10308,13 +10305,20 @@ endc
 	learnset 13, FORESIGHT
 	learnset 16, ROAR
 	learnset 20, SWAGGER
+	learnset 22, POISON_FANG
 	learnset 24, FEINT_ATTACK
+	learnset 25, FIRE_PUNCH_FIRE_FANG
+	learnset 25, ICE_PUNCH_ICE_FANG
+	learnset 25, THUNDERPUNCH_THUNDER_FANG
 	learnset 28, SCARY_FACE_STRING_SHOT
+	learnset 30, NIGHT_SLASH
 	learnset 32, TAUNT
+	learnset 34, IRON_HEAD_HYPER_FANG ; Hyper Fang
 	learnset 36, PURSUIT
-	learnset 40, DOUBLE_EDGE
+	learnset 38, ZEN_HEADBUTT
+	learnset 40, CRUNCH
 	learnset 44, SUCKER_PUNCH
-	learnset 48, CRUNCH
+	learnset 48, DOUBLE_EDGE
 	learnset 53, PLAY_ROUGH
 
 	evos_attacks LycanrocMidnight
