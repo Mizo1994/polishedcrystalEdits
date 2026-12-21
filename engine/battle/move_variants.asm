@@ -21,6 +21,7 @@ INCLUDE "data/pokemon/draco_meteor_users.asm"
 INCLUDE "data/pokemon/leaf_storm_users.asm"
 INCLUDE "data/pokemon/glare_users.asm"
 INCLUDE "data/pokemon/spore_users.asm"
+INCLUDE "data/pokemon/grasswhistle_users.asm"
 INCLUDE "data/pokemon/flash_users.asm"
 INCLUDE "data/pokemon/night_shade_users.asm"
 INCLUDE "data/pokemon/rock_polish_users.asm"
@@ -602,6 +603,9 @@ MoveStatVariants:
 	db SING_HYPNOSIS_SPORE
 	dw SporeUsers
 	db GRASS, 100
+	db SING_HYPNOSIS_SPORE
+	dw GrassWhistleUsers
+	db GRASS, 75
 	db SEISMIC_TOSS_NIGHT_SHADE
 	dw NightShadeUsers
 	db GHOST, 0
@@ -1583,6 +1587,8 @@ MoveNameVariants:
 	dw GlareUsers, .Glare
 	db SING_HYPNOSIS_SPORE
 	dw SporeUsers, .Spore
+	db SING_HYPNOSIS_SPORE
+	dw GrassWhistleUsers, .GrassWhistle
 	db SMOKESCREEN_FLASH
 	dw FlashUsers, .Flash
 	db SEISMIC_TOSS_NIGHT_SHADE
@@ -1707,6 +1713,7 @@ MoveNameVariants:
 .LeafStorm:   db "Leaf Storm@"
 .Glare:       db "Glare@"
 .Spore:       db "Spore@"
+.GrassWhistle: db "GrassWhistle@"
 .Flash:       db "Flash@"
 .NightShade:  db "Night Shade@"
 .RockPolish:  db "Rock Polish@"
@@ -2393,6 +2400,10 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_SPORE
 	ld hl, SporeUsers
 	call z, .check_species_list
+	cp SING_HYPNOSIS_SPORE
+	ld de, ANIM_GRASSWHISTLE
+	ld hl, GrassWhistleUsers
+	jp z, .check_species_list
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
 	ld de, ANIM_IRON_DEFENSE
 	ld hl, IronDefenseUsers

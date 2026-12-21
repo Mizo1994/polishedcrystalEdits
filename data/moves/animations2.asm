@@ -170,6 +170,26 @@ BattleAnim2_MeteorAssault:
 	anim_wait 1
 	anim_ret
 
+BattleAnim2_GrassWhistle:
+	; Sing's drifting notes, tinted green
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GREEN
+	anim_1gfx ANIM_GFX_NOISE
+	anim_sound 16, 2, SFX_SING
+.loop
+	anim_obj ANIM_OBJ_SING,   8, 0,  11, 4, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_SING,   8, 0,  11, 4, $1
+	anim_wait 8
+	anim_obj ANIM_OBJ_SING,   8, 0,  11, 4, $2
+	anim_wait 8
+	anim_obj ANIM_OBJ_SING,   8, 0,  11, 4, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_SING,   8, 0,  11, 4, $2
+	anim_wait 8
+	anim_loop 4, .loop
+	anim_wait 64
+	anim_ret
+
 BattleAnim2_PoisonGas:
 	; Gen 2's Poison Gas animation, tinted purple: puffs of gas drift from the
 	; user over to the target and settle around it.

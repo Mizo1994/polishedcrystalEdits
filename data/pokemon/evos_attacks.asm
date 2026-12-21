@@ -4063,7 +4063,7 @@ endc
 	learnset 9, POISONPOWDER_POISON_GAS
 	learnset 12, HEALINGLIGHT ; Synthesis → similar move
 	learnset 14, FAKE_TEARS_METAL_SOUND ; Fake Tears
-	learnset 15, SING_HYPNOSIS_SPORE
+	learnset 15, SING_HYPNOSIS_SPORE ; GrassWhistle
 	learnset 17, REFLECT
 	learnset 17, LIGHT_SCREEN
 	learnset 20, DISARM_VOICE ; Magical Leaf → new move
@@ -4088,7 +4088,7 @@ endc
 	learnset 9, POISONPOWDER_POISON_GAS
 	learnset 12, HEALINGLIGHT ; Synthesis → similar move
 	learnset 14, FAKE_TEARS_METAL_SOUND ; Fake Tears
-	learnset 15, SING_HYPNOSIS_SPORE
+	learnset 15, SING_HYPNOSIS_SPORE ; GrassWhistle
 	learnset 18, REFLECT
 	learnset 18, LIGHT_SCREEN
 	learnset 22, DISARM_VOICE ; Magical Leaf → new move
@@ -4113,7 +4113,7 @@ endc
 	learnset 9, POISONPOWDER_POISON_GAS
 	learnset 12, HEALINGLIGHT ; Synthesis → similar move
 	learnset 14, FAKE_TEARS_METAL_SOUND ; Fake Tears
-	learnset 15, SING_HYPNOSIS_SPORE
+	learnset 15, SING_HYPNOSIS_SPORE ; GrassWhistle
 	learnset 18, REFLECT
 	learnset 18, LIGHT_SCREEN
 	learnset 22, DISARM_VOICE ; Magical Leaf → new move
@@ -4932,7 +4932,7 @@ endc
 	evo_data EVOLVE_ITEM, SUN_STONE, SUNFLORA
 	learnset 1, ABSORB
 	learnset 4, GROWTH_WORK_UP ; Ingrain → Growth
-	learnset 7, DEFENSE_CURL_WITHDRAW_HARDEN ; Grass Whistle → TM move
+	learnset 7, SING_HYPNOSIS_SPORE ; GrassWhistle
 	learnset 10, MEGA_DRAIN
 	learnset 13, LEECH_SEED
 	learnset 16, RAZOR_LEAF
@@ -4953,7 +4953,7 @@ if !DEF(FAITHFUL)
 	learnset 1, EMBER ; evolution move
 endc
 	learnset 4, GROWTH_WORK_UP ; Ingrain → Growth
-	learnset 7, DEFENSE_CURL_WITHDRAW_HARDEN ; Grass Whistle → TM move
+	learnset 7, SING_HYPNOSIS_SPORE ; GrassWhistle
 	learnset 10, MEGA_DRAIN
 	learnset 13, LEECH_SEED
 	learnset 16, RAZOR_LEAF
@@ -10284,6 +10284,7 @@ endc
 	learnset 5, BUG_BITE ; Fury Cutter → similar move
 	learnset 10, RAZOR_LEAF
 	learnset 14, GROWTH_WORK_UP
+	learnset 17, SING_HYPNOSIS_SPORE ; GrassWhistle
 	learnset 19, LEECH_SEED ; Ingrain → Leech Seed
 	learnset 23, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
 	learnset 28, HEALINGLIGHT ; Synthesis
@@ -10300,6 +10301,7 @@ endc
 	learnset 5, BUG_BITE ; Fury Cutter → similar move
 	learnset 10, RAZOR_LEAF
 	learnset 14, GROWTH_WORK_UP
+	learnset 17, SING_HYPNOSIS_SPORE ; GrassWhistle
 	learnset 19, LEECH_SEED ; Ingrain → Leech Seed
 	learnset 23, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
 	learnset 28, HEALINGLIGHT ; Synthesis
