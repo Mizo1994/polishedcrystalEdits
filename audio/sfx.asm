@@ -5871,7 +5871,7 @@ Sfx_SpellbindCast:
 
 
 Sfx_SpellbindSeal:
-; Four bells ring, one for each light that joins the magic circle (16 frames
+; Five bells ring, one for each light that joins the magic circle (13 frames
 ; apart), then the circle snaps shut in a shower of glitter.
 	channel_count 3
 	channel 5, .Ch5
@@ -5883,11 +5883,12 @@ Sfx_SpellbindSeal:
 	duty_cycle 1
 	note_type 1, 13, 3
 	octave 5
-	note C#, 16
-	note E_, 16
-	note G#, 16
+	note C#, 13
+	note E_, 13
+	note G#, 13
+	note A_, 13
 	octave 6
-	note C_, 16
+	note C_, 13
 	sound_call .Shimmer
 	volume_envelope 13, 1
 	octave 4
@@ -5926,11 +5927,12 @@ endr
 	note_type 1, 6, 4
 	rest 5
 	octave 6
-	note C#, 16
-	note E_, 16
-	note G#, 16
+	note C#, 13
+	note E_, 13
+	note G#, 13
+	note A_, 13
 	octave 7
-	note C_, 11
+	note C_, 8
 	; a low hum swells while the circle turns
 	duty_cycle 2
 	vibrato 0, 2, 2

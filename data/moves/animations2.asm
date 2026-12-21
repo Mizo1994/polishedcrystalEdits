@@ -212,12 +212,13 @@ BattleAnim2_PoisonGas:
 
 BattleAnim2_Spellbind:
 	; Night falls. The user waves a wand and casts two entwined trails of light,
-	; which open a magic circle around the target. Four lights join it, one for
+	; which open a magic circle around the target. Five lights join it, one for
 	; each status problem the spell may bring, and close in on the target.
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SPELLBIND
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_ACCURACY
 	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_PINK
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_ATTACK
 	anim_2gfx ANIM_GFX_SPELLBIND, ANIM_GFX_SPEED
 	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
 	anim_wait 24
@@ -247,17 +248,20 @@ BattleAnim2_Spellbind:
 	anim_wait 6
 	anim_sound 0, 1, SFX_SPELLBIND_SEAL
 	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_POISON, 132, 48, $1c
-	anim_wait 16
+	anim_wait 13
 	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_PARALYSIS, 132, 48, $1c
-	anim_wait 16
+	anim_wait 13
 	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_SLEEP, 132, 48, $1c
-	anim_wait 16
+	anim_wait 13
 	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_FREEZE, 132, 48, $1c
-	anim_wait 28
+	anim_wait 13
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_BURN, 132, 48, $1c
+	anim_wait 24
 	anim_incobj 24
 	anim_incobj 25
 	anim_incobj 26
 	anim_incobj 27
+	anim_incobj 28
 	anim_wait 28
 	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
 	anim_obj ANIM_OBJ_WIND_SPARKLE, 132, 48, $0

@@ -1,6 +1,6 @@
 ; Roar's slot is Spellbind (Psychic, 100% accurate, normal priority) for these
 ; magician-like Pokemon: at the end of the next turn, the target is badly
-; poisoned, paralyzed, put to sleep or frozen, with equal odds. None of them can
+; poisoned, paralyzed, asleep, frozen or burned, with equal odds. None of them can
 ; learn Roar.
 
 SpellbindUsers:

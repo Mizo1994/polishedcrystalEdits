@@ -981,8 +981,8 @@ HandleSpellbind:
 	ld [wEffectFailed], a
 
 	; Find which status problems the target can get: bit 0 = badly poisoned,
-	; 1 = paralyzed, 2 = asleep, 3 = frozen. Each has the same chance; ones the
-	; target is immune to are left out of the roll.
+	; 1 = paralyzed, 2 = asleep, 3 = frozen, 4 = burned. Each has the same
+	; chance; ones the target is immune to are left out of the roll.
 	ld e, 0
 	push de
 	ld b, 1 ; ignore Substitute
@@ -1012,6 +1012,13 @@ HandleSpellbind:
 	jr nz, .no_freeze
 	set 3, e
 .no_freeze
+	push de
+	ld b, 1
+	farcall CanBurnTarget
+	pop de
+	jr nz, .no_burn
+	set 4, e
+.no_burn
 	ld a, e
 	and a
 	ld hl, SpellbindFizzledText
@@ -1023,7 +1030,7 @@ HandleSpellbind:
 	pop de
 
 .roll
-	ld a, 4
+	ld a, 5
 	call BattleRandomRange
 	ld c, a
 	ld b, a
@@ -1041,9 +1048,15 @@ HandleSpellbind:
 	ld b, 1 << PAR
 	dec a
 	jr z, .got_status
+	dec a
+	jr z, .sleep
 	ld b, 1 << FRZ
 	dec a
-	jr nz, .got_status
+	jr z, .got_status
+	ld b, 1 << BRN
+	jr .got_status
+
+.sleep
 	; sleep for 1-6 turns, as in BattleCommand_sleep
 	ld a, 6
 	call BattleRandomRange
