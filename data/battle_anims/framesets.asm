@@ -137,7 +137,7 @@ BattleAnimFrameData:
 	dw .Frameset_8d ; 8d
 	dw .Frameset_8e ; 8e
 	dw .Frameset_8f ; 8f
-	dw .Frameset_90 ; 90
+	dw .Frameset_Gear ; 90 (Shift Gear)
 	dw .Frameset_91 ; 91
 	dw .Frameset_92 ; 92
 	dw .Frameset_ShockWaveSparks ; 93 (Shock Wave)
@@ -1122,9 +1122,39 @@ ENDR
 	battleoamframe BATTLEANIMOAMSET_B3,  8
 	battleoamend
 
-.Frameset_90:
-	battleoamframe BATTLEANIMOAMSET_B3,  8, B_OAM_XFLIP
-	battleoamend
+.Frameset_Gear:
+	; a gear turns by 1/32 per frame, slowly at first, then faster and faster
+	battleoamframe BATTLEANIMOAMSET_GEAR_1,  6
+	battleoamframe BATTLEANIMOAMSET_GEAR_2,  6
+	battleoamframe BATTLEANIMOAMSET_GEAR_3,  6
+	battleoamframe BATTLEANIMOAMSET_GEAR_2,  6, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_GEAR_1,  4
+	battleoamframe BATTLEANIMOAMSET_GEAR_2,  4
+	battleoamframe BATTLEANIMOAMSET_GEAR_3,  4
+	battleoamframe BATTLEANIMOAMSET_GEAR_2,  4, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_GEAR_1,  3
+	battleoamframe BATTLEANIMOAMSET_GEAR_2,  3
+	battleoamframe BATTLEANIMOAMSET_GEAR_3,  3
+	battleoamframe BATTLEANIMOAMSET_GEAR_2,  3, B_OAM_XFLIP
+rept 2
+	battleoamframe BATTLEANIMOAMSET_GEAR_1,  2
+	battleoamframe BATTLEANIMOAMSET_GEAR_2,  2
+	battleoamframe BATTLEANIMOAMSET_GEAR_3,  2
+	battleoamframe BATTLEANIMOAMSET_GEAR_2,  2, B_OAM_XFLIP
+endr
+rept 4
+	battleoamframe BATTLEANIMOAMSET_GEAR_1,  1
+	battleoamframe BATTLEANIMOAMSET_GEAR_2,  1
+	battleoamframe BATTLEANIMOAMSET_GEAR_3,  1
+	battleoamframe BATTLEANIMOAMSET_GEAR_2,  1, B_OAM_XFLIP
+endr
+rept 4
+	battleoamframe BATTLEANIMOAMSET_GEAR_1,  0
+	battleoamframe BATTLEANIMOAMSET_GEAR_2,  0
+	battleoamframe BATTLEANIMOAMSET_GEAR_3,  0
+	battleoamframe BATTLEANIMOAMSET_GEAR_2,  0, B_OAM_XFLIP
+endr
+	battleoamdelete
 
 .Frameset_91:
 	battleoamframe BATTLEANIMOAMSET_B3,  8, B_OAM_YFLIP

@@ -2444,6 +2444,43 @@ BattleAnim2_DragonCheer:
 	anim_wait 16
 	anim_ret
 
+BattleAnim2_ShiftGear:
+	; Quiver Dance's slot as Shift Gear: two meshed gears turn in front of the
+	; user, ticking faster and faster, until the user's body flashes like
+	; polished steel and it bursts with speed.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_METALLIC
+	anim_2gfx ANIM_GFX_GEAR, ANIM_GFX_SPEED
+	anim_sound 0, 0, SFX_STOP_SLOT
+	; placed so that the teeth of one gear fit the gaps of the other
+	anim_obj ANIM_OBJ_GEAR_CW,  32, 80, $0
+	anim_obj ANIM_OBJ_GEAR_CCW, 55, 95, $0
+	anim_wait 14
+	anim_sound 0, 0, SFX_SWITCH_POCKETS
+	anim_wait 14
+	anim_sound 0, 0, SFX_SWITCH_POCKETS
+	anim_wait 10
+	anim_sound 0, 0, SFX_SWITCH_POCKETS
+	anim_wait 10
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+.tick
+	anim_sound 0, 0, SFX_SWITCH_POCKETS
+	anim_wait 8
+	anim_loop 5, .tick
+.fast_tick
+	anim_sound 0, 0, SFX_SWITCH_POCKETS
+	anim_wait 4
+	anim_loop 12, .fast_tick
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 4
+	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_METALLIC
+	anim_sound 0, 0, SFX_SHARPEN
+	anim_call BattleAnim2_NoRetreatFocus
+	anim_call BattleAnim2_NoRetreatFocus
+	anim_wait 16
+	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_DEFAULT
+	anim_wait 8
+	anim_ret
+
 BattleAnim2_MysticFire:
 ; Psychic fire: the user focuses, psychic energy converges on the target,
 ; and the target bursts into mystic flames where it stands. No projectile.

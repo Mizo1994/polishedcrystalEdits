@@ -60,6 +60,7 @@ INCLUDE "data/pokemon/victory_dance_users.asm"
 INCLUDE "data/pokemon/no_retreat_users.asm"
 INCLUDE "data/pokemon/wyvern_cry_users.asm"
 INCLUDE "data/pokemon/dragon_cheer_users.asm"
+INCLUDE "data/pokemon/shift_gear_users.asm"
 INCLUDE "data/pokemon/meteor_mash_users.asm"
 INCLUDE "data/pokemon/raging_bull_users.asm"
 INCLUDE "data/pokemon/lumina_crash_users.asm"
@@ -791,18 +792,21 @@ MoveStatVariants:
 	db ICE_SHARD_BULLET_PUNCH
 	dw AccelerockUsers
 	db ROCK, 0
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw VictoryDanceUsers
 	db FIGHTING, 0
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw NoRetreatUsers
 	db FIGHTING, 0
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw WyvernCryUsers
 	db DRAGON, 0
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw DragonCheerUsers
 	db DRAGON, 0
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	dw ShiftGearUsers
+	db STEEL, 0
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers
 	db PSYCHIC, 0
@@ -1000,6 +1004,18 @@ CheckUserIsDragonCheerUser::
 	ld c, a
 	ld b, [hl]
 	ld hl, DragonCheerUsers
+	jmp GetSpeciesAndFormIndexFromHL
+
+CheckUserIsShiftGearUser::
+; Carry if the user's Quiver Dance is Shift Gear (Attack, Speed sharply).
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	ld hl, ShiftGearUsers
 	jmp GetSpeciesAndFormIndexFromHL
 
 CheckUserIsWorkUpUser::
@@ -1246,7 +1262,7 @@ CheckUserMoveIsSound::
 	jr z, .sing
 	cp FAKE_TEARS_METAL_SOUND
 	jr z, .fake_tears
-	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	jr nz, .not_quiver_dance
 	call .GetUserSpecies
 	ld hl, WyvernCryUsers
@@ -1756,14 +1772,16 @@ MoveNameVariants:
 	dw HyperFangUsers, .HyperFang
 	db FAKE_TEARS_METAL_SOUND
 	dw MetalSoundUsers, .MetalSound
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw VictoryDanceUsers, .VictoryDance
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw NoRetreatUsers, .NoRetreat
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw WyvernCryUsers, .WyvernCry
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw DragonCheerUsers, .DragonCheer
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	dw ShiftGearUsers, .ShiftGear
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers, .TwinBeam
 	db POISONPOWDER_POISON_GAS
@@ -1848,6 +1866,7 @@ MoveNameVariants:
 .NoRetreat:   db "No Retreat@"
 .WyvernCry:   db "Wyvern Cry@"
 .DragonCheer: db "Dragon Cheer@"
+.ShiftGear:   db "Shift Gear@"
 .TwinBeam:    db "Twin Beam@"
 .PoisonGas:   db "Poison Gas@"
 .SilverWind:  db "Silver Wind@"
@@ -2129,7 +2148,12 @@ GetFireSpinFormIndex::
 
 GetQuiverDanceFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Quiver Dance, 1 Victory Dance,
-; 2 No Retreat, 3 Wyvern Cry, 4 Dragon Cheer.
+; 2 No Retreat, 3 Wyvern Cry, 4 Dragon Cheer, 5 Shift Gear.
+	ld hl, ShiftGearUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 5
+	ret nz
 	ld hl, DragonCheerUsers
 	call GetListMovesFormIndex
 	and a
@@ -2145,7 +2169,7 @@ GetQuiverDanceFormIndex::
 	add a
 	ret nz
 	ld hl, VictoryDanceUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetGigatonHammerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Gigaton Hammer, 1 Meteor Assault,
@@ -2348,7 +2372,7 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_WAVE_CRASH
 	ld hl, WaveCrashUsers
 	jp z, .check_species_list
-	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	jr nz, .not_quiver_dance
 	ld de, ANIM_VICTORY_DANCE
 	ld hl, VictoryDanceUsers
@@ -2361,6 +2385,9 @@ CheckBattleAnimSubstitution::
 	call .check_species_list
 	ld de, ANIM_DRAGON_CHEER
 	ld hl, DragonCheerUsers
+	call .check_species_list
+	ld de, ANIM_SHIFT_GEAR
+	ld hl, ShiftGearUsers
 	jp .check_species_list
 .not_quiver_dance
 	cp FIERY_DANCE_LUMINA_CRASH

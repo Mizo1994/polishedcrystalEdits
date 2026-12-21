@@ -105,6 +105,7 @@ AnimObjGFX:
 	battleanimgfx 16, AnimObjHugeRockGFX
 	battleanimgfx  2, AnimObjInfestationGFX
 	battleanimgfx  8, AnimObjLuminaCrashGFX
+	battleanimgfx 16, AnimObjGearGFX
 	assert_table_length NUM_ANIM_GFX + 1
 
 AnimBallObjGFX:

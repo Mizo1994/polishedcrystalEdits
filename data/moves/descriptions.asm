@@ -1521,6 +1521,11 @@ DragonCheerDescription:
 	next "stats for 4 turns."
 	done
 
+ShiftGearDescription:
+	text "Raises Attack and"
+	next "sharply ups Speed."
+	done
+
 FieryDanceDescription:
 	text "A dance of flames."
 	next "May raise Sp.Atk."

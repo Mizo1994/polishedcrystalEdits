@@ -326,6 +326,7 @@ endc
 	fardw2 BattleAnim2_NoRetreat
 	fardw2 BattleAnim2_WyvernCry
 	fardw2 BattleAnim2_DragonCheer
+	fardw2 BattleAnim2_ShiftGear
 	fardw2 BattleAnim2_MeteorMash
 	fardw2 BattleAnim2_RagingBull
 	fardw2 BattleAnim2_RagingBullFighting

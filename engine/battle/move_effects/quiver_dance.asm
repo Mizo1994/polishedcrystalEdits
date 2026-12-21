@@ -6,11 +6,14 @@ BattleCommand_quiverdance:
 ; switching out or fleeing. It is Dragon Cheer (Dragon) for DragonCheerUsers:
 ; for 1/4 of the user's max HP, it raises a random stat of the user, then
 ; whichever Pokemon is in on the user's side gets another random stat raise at
-; the end of each of the next DRAGON_CHEER_TURNS turns.
+; the end of each of the next DRAGON_CHEER_TURNS turns. It is Shift Gear (Steel)
+; for ShiftGearUsers, which raises Attack by one stage and Speed by two.
 	farcall CheckUserIsDragonCheerUser
 	jr c, .dragon_cheer
 	farcall CheckUserIsNoRetreatUser
 	jr c, .no_retreat
+	farcall CheckUserIsShiftGearUser
+	jr c, .shift_gear
 	farcall CheckUserIsVictoryDanceUser
 	lb bc, SP_ATTACK, SP_DEFENSE
 	jr nc, .got_stats_to_raise
@@ -22,6 +25,12 @@ BattleCommand_quiverdance:
 	ld b, c
 	call ForceRaiseStat
 	ld b, SPEED
+	jmp ForceRaiseStat
+
+.shift_gear
+	ld b, ATTACK
+	call ForceRaiseStat
+	ld b, $10 | SPEED
 	jmp ForceRaiseStat
 
 .no_retreat
