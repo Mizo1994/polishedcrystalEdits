@@ -116,6 +116,7 @@ Pokémon Polished Crystal would never have been finished without the help of man
 * ShadowOne333 and JaceDeane for Jessie & James' sprite.
 * Mmmmmm, bloodless, and Kuroko Aizawa for help with Valerie's sprite.
 * Kuroko Aizawa, bloodless, and metalflygon08 for help with Pikachu's sprites.
+* The Smogon Sprite Project and Pokémon Showdown for the Gen 5-style back sprites that Fomantis and Lurantis's are based on.
 * jpmac26 for editing the Pokémon Center signs and fixing a typo.
 
 

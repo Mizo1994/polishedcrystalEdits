@@ -135,6 +135,7 @@ AlphabeticalPokedexOrder:
 	dp FLOETTE
 	dp FLORGES
 	dp FLYGON
+	dp FOMANTIS
 	dp FORRETRESS
 	dp FRAXURE
 	dp FROSLASS
@@ -227,6 +228,7 @@ AlphabeticalPokedexOrder:
 	dp LOPUNNY
 	dp LUCARIO
 	dp LUGIA
+	dp LURANTIS
 	dp LUXIO
 	dp LUXRAY
 	dp LYCANROC

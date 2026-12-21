@@ -2707,6 +2707,16 @@ AraquanidFrontpic: INCBIN "gfx/pokemon/araquanid/front.animated.2bpp.lzp"
 AraquanidBackpic:  INCBIN "gfx/pokemon/araquanid/back.2bpp.lzp"
 AraquanidFrames:   INCLUDE "gfx/pokemon/araquanid/frames.asm"
 
+SECTION "Fomantis Pics", ROMX
+FomantisFrontpic: INCBIN "gfx/pokemon/fomantis/front.animated.2bpp.lzp"
+FomantisBackpic:  INCBIN "gfx/pokemon/fomantis/back.2bpp.lzp"
+FomantisFrames:   INCLUDE "gfx/pokemon/fomantis/frames.asm"
+
+SECTION "Lurantis Pics", ROMX
+LurantisFrontpic: INCBIN "gfx/pokemon/lurantis/front.animated.2bpp.lzp"
+LurantisBackpic:  INCBIN "gfx/pokemon/lurantis/back.2bpp.lzp"
+LurantisFrames:   INCLUDE "gfx/pokemon/lurantis/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"

@@ -5076,6 +5076,26 @@ AraquanidPokedexEntry::
 	next "weak, sheltering"
 	next "them in bubbles.@"
 
+SECTION "FomantisPokedexEntry", ROMX
+FomantisPokedexEntry::
+	db "Sickle Grass@"
+	text "It sleeps all day"
+	next "soaking up the"
+	next "sun. At night it"
+	page "wakes and looks"
+	next "for a safe place"
+	next "to nap again.@"
+
+SECTION "LurantisPokedexEntry", ROMX
+LurantisPokedexEntry::
+	db "Bloom Sickle@"
+	text "It poses as a"
+	next "flower to lure in"
+	next "prey, then cuts"
+	page "it down with the"
+	next "sharp sickles on"
+	next "its arms.@"
+
 SECTION "LycanrocMidnightPokedexEntry", ROMX
 LycanrocMidnightPokedexEntry::
 	db "Wolf@"

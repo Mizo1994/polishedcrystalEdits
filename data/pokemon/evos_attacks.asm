@@ -10278,6 +10278,38 @@ endc
 	learnset 57, AQUA_TAIL ; Liquidation
 	learnset 62, STICKY_WEB ; Entrainment
 
+	evos_attacks Fomantis
+	evo_data EVOLVE_LEVEL, 34, LURANTIS
+	learnset 1, ABSORB ; Leafage → Absorb
+	learnset 5, BUG_BITE ; Fury Cutter → similar move
+	learnset 10, RAZOR_LEAF
+	learnset 14, GROWTH_WORK_UP
+	learnset 19, LEECH_SEED ; Ingrain → Leech Seed
+	learnset 23, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
+	learnset 28, HEALINGLIGHT ; Synthesis
+	learnset 32, SLASH
+	learnset 37, CHARM ; Sweet Scent → Charm
+	learnset 41, SOLAR_BEAM
+	learnset 46, SUNNY_DAY
+
+	evos_attacks Lurantis
+	learnset 1, CROSS_CHOP ; evolution move (non-canon)
+	learnset 1, NIGHT_SLASH
+	learnset 1, X_SCISSOR
+	learnset 1, ABSORB ; Leafage → Absorb
+	learnset 5, BUG_BITE ; Fury Cutter → similar move
+	learnset 10, RAZOR_LEAF
+	learnset 14, GROWTH_WORK_UP
+	learnset 19, LEECH_SEED ; Ingrain → Leech Seed
+	learnset 23, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
+	learnset 28, HEALINGLIGHT ; Synthesis
+	learnset 32, SLASH
+	learnset 36, SUNNY_DAY
+	learnset 40, CHARM ; Sweet Scent → Charm
+	learnset 45, CLOSE_COMBAT ; Superpower → similar move
+	learnset 50, SOLAR_BEAM ; Solar Blade → Solar Beam
+	learnset 55, OVERHEAT_LEAF_DRACO ; Leaf Storm (egg move)
+
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER
 	learnset 1, REVERSAL

@@ -468,4 +468,6 @@ PokemonCries::
 	mon_cry CRY_BELLOSSOM,     $020,   $120 ; Lilligant
 	mon_cry CRY_SPINARAK,      $0c0,   $0a0 ; Dewpider
 	mon_cry CRY_SPINARAK,     -$080,   $140 ; Araquanid
+	mon_cry CRY_PARAS,         $0e0,   $0a0 ; Fomantis
+	mon_cry CRY_PARAS,         $040,   $140 ; Lurantis
 	assert_table_length NUM_SPECIES

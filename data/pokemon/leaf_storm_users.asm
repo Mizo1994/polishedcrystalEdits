@@ -36,4 +36,6 @@ LeafStormUsers:
 	dp VILEPLUME
 	dp VOLTORB, HISUIAN_FORM
 	dp WEEPINBELL
+	dp FOMANTIS
+	dp LURANTIS
 	dw 0

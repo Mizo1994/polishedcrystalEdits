@@ -461,6 +461,8 @@ AnimationExtraPointers:
 	dw LilligantAnimationExtra
 	dw DewpiderAnimationExtra
 	dw AraquanidAnimationExtra
+	dw FomantisAnimationExtra
+	dw LurantisAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

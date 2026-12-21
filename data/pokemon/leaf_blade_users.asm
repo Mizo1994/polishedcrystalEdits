@@ -21,4 +21,6 @@ LeafBladeUsers:
 	dp SKIDDO
 	dp GOGOAT
 	dp LILLIGANT, HISUIAN_FORM
+	dp FOMANTIS
+	dp LURANTIS
 	dw 0
