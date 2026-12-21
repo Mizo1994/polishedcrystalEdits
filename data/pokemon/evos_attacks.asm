@@ -126,7 +126,7 @@ EvosAttacks::
 	learnset 60, POWER_WHIP_WOOD_HAMMER
 
 	evos_attacks Venusaur
-	learnset 1, PETAL_DANCE ; evolution move
+	learnset 1, PETAL_DANCE_AEROBLAST ; evolution move
 	learnset 1, OUTRAGE ; HGSS tutor move
 	learnset 1, OVERHEAT_LEAF_DRACO
 	learnset 1, TACKLE_SCRATCH
@@ -1087,7 +1087,7 @@ endc
 	learnset 41, DARK_PULSE
 	learnset 43, MOONBLAST
 	learnset 47, GROWTH_WORK_UP ; Grassy Terrain → GSC move
-	learnset 51, PETAL_DANCE
+	learnset 51, PETAL_DANCE_AEROBLAST
 	learnset 57, OVERHEAT_LEAF_DRACO
 
 	evos_attacks Gloom
@@ -1114,7 +1114,7 @@ endc
 	learnset 48, DARK_PULSE
 	learnset 50, MOONBLAST
 	learnset 54, GROWTH_WORK_UP ; Grassy Terrain → GSC move
-	learnset 59, PETAL_DANCE
+	learnset 59, PETAL_DANCE_AEROBLAST
 
 	evos_attacks Vileplume
 	learnset 1, MEGA_DRAIN
@@ -1130,7 +1130,7 @@ endc
 	learnset 41, EARTH_POWER
 	learnset 47, DARK_PULSE
 	learnset 51, MOONBLAST ; Petal Blizzard → Gloom move
-	learnset 59, PETAL_DANCE
+	learnset 59, PETAL_DANCE_AEROBLAST
 	learnset 69, SOLAR_BEAM
 
 	evos_attacks Paras
@@ -1435,7 +1435,7 @@ endc
 	learnset 43, NASTY_PLOT ; Wonder Room → SV TM move
 	learnset 46, PSYCHIC_M ; TM move
 	learnset 50, SING_HYPNOSIS_SPORE
-	learnset 55, PETAL_DANCE
+	learnset 55, PETAL_DANCE_AEROBLAST
 
 	evos_attacks Golduck
 	learnset 1, TACKLE_SCRATCH
@@ -1461,7 +1461,7 @@ endc
 	learnset 51, NASTY_PLOT ; Wonder Room → SV TM move
 	learnset 56, PSYCHIC_M ; TM move
 	learnset 60, SING_HYPNOSIS_SPORE
-	learnset 68, PETAL_DANCE
+	learnset 68, PETAL_DANCE_AEROBLAST
 
 	evos_attacks Mankey
 	evo_data EVOLVE_LEVEL, 28, PRIMEAPE
@@ -2834,7 +2834,7 @@ endc
 	learnset 27, ZEN_HEADBUTT ; Egg Bomb → tutor move
 	learnset 32, PSYCHO_CUT
 	learnset 37, POWER_WHIP_WOOD_HAMMER ; Wood Hammer
-	learnset 47, PETAL_DANCE ; Leaf Storm → new move
+	learnset 47, PETAL_DANCE_AEROBLAST ; Leaf Storm → new move
 	learnset 50, EARTH_POWER ; Leaf Storm → new move
 	learnset 57, SOLAR_BEAM
 	learnset 67, PSYCHIC_M
@@ -3348,7 +3348,7 @@ endc
 	learnset 57, SWORDS_DANCE
 
 	evos_attacks Jynx
-	learnset 1, PETAL_DANCE ; event move
+	learnset 1, PETAL_DANCE_AEROBLAST ; event move
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, LICK
 	learnset 1, CONFUSION ; Smoochum move
@@ -3845,7 +3845,7 @@ endc
 	learnset 78, BRAVE_BIRD ; Sheer Cold → new move
 	learnset 85, ROOST
 	learnset 92, HURRICANE
-	learnset 99, AEROBLAST ; new move
+	learnset 99, PETAL_DANCE_AEROBLAST ; Aeroblast
 
 	evos_attacks ArticunoGalarian
 	learnset 1, GUST
@@ -3866,7 +3866,7 @@ endc
 	learnset 78, BRAVE_BIRD ; Sheer Cold → TR move
 	learnset 85, FRESH_SNACK_RECOVER
 	learnset 92, HURRICANE
-	learnset 99, AEROBLAST ; new move
+	learnset 99, PETAL_DANCE_AEROBLAST ; Aeroblast
 
 	evos_attacks ZapdosPlain
 	learnset 1, PECK
@@ -4106,7 +4106,7 @@ endc
 	learnset 64, MOONBLAST ; new move
 
 	evos_attacks Meganium
-	learnset 1, PETAL_DANCE ; evolution move
+	learnset 1, PETAL_DANCE_AEROBLAST ; evolution move
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 6, RAZOR_LEAF
@@ -4557,7 +4557,7 @@ EvosAttacks2::
 	learnset 18, THUNDER_WAVE_GLARE
 	learnset 23, SCARY_FACE_STRING_SHOT ; event move
 	learnset 28, HEAL_BELL ; new move (replaces previous event move Sing)
-	learnset 33, PETAL_DANCE ; event move
+	learnset 33, PETAL_DANCE_AEROBLAST ; event move
 	learnset 38, DIZZY_PUNCH
 
 	evos_attacks Cleffa
@@ -4763,7 +4763,7 @@ endc
 	learnset 44, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	learnset 49, MOONBLAST ; Petal Blizzard → Gloom move
 	learnset 54, OVERHEAT_LEAF_DRACO
-	learnset 59, PETAL_DANCE ; evolution move
+	learnset 59, PETAL_DANCE_AEROBLAST ; evolution move
 	learnset 69, PLAY_ROUGH ; Leaf Storm → Sw/Sh move
 	learnset 71, DRAGON_DANCE
 
@@ -4960,7 +4960,7 @@ endc
 	learnset 19, PROTECT ; Worry Seed → TM move
 	learnset 22, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 25, AGILITY_ROCK_POLISH ; Bullet Seed → TM move
-	learnset 28, PETAL_DANCE
+	learnset 28, PETAL_DANCE_AEROBLAST
 if DEF(FAITHFUL)
 	learnset 31, EARTH_POWER ; Natural Gift → tutor move
 else
@@ -6195,7 +6195,7 @@ evos_attacks Smeargle
 	learnset 71, FIRE_BLAST
 	learnset 78, CALM_MIND
 	learnset 85, FLARE_BLITZ_WAVE_CRASH ; Eruption → event move
-	learnset 92, SACRED_FIRE
+	learnset 92, POWER_WHIP_WOOD_HAMMER ; Sacred Fire
 	learnset 99, HIDDEN_POWER ; TM move
 
 	evos_attacks Suicune
@@ -6303,7 +6303,7 @@ evos_attacks Smeargle
 	learnset 43, DRAGON_PULSE_POLLEN_PUFF ; Aeroblast → TM move
 	learnset 47, CAPTIVATE
 	learnset 47, PSYSHOCK
-	learnset 50, AEROBLAST ; Punishment → Aeroblast
+	learnset 50, PETAL_DANCE_AEROBLAST ; Aeroblast
 	learnset 57, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 61, HEALINGLIGHT ; new move
 	learnset 65, SAFEGUARD
@@ -6323,7 +6323,7 @@ evos_attacks Smeargle
 	learnset 37, FIRE_BLAST
 	learnset 43, SOLAR_BEAM ; Sacred Fire → Solar Beam
 	learnset 47, CAPTIVATE
-	learnset 50, SACRED_FIRE ; Punishment → Sacred Fire
+	learnset 50, POWER_WHIP_WOOD_HAMMER ; Sacred Fire
 	learnset 57, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 61, HEALINGLIGHT ; new move
 	learnset 65, SAFEGUARD
@@ -8724,7 +8724,7 @@ endc
 	learnset 28, WING_ATTACK
 	learnset 38, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Triple Arrows
 	learnset 44, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
-	learnset 45, PETAL_DANCE
+	learnset 45, PETAL_DANCE_AEROBLAST
 	learnset 49, AIR_SLASH
 	learnset 51, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Victory Dance
 	learnset 53, AURA_SPHERE
@@ -9864,7 +9864,7 @@ endc
 	learnset 24, MEGA_DRAIN
 	learnset 28, HEAL_BELL
 	learnset 33, DRAGON_PULSE_POLLEN_PUFF
-	learnset 37, PETAL_DANCE
+	learnset 37, PETAL_DANCE_AEROBLAST
 	learnset 41, MOONBLAST
 	learnset 45, SOLAR_BEAM
 
@@ -9884,12 +9884,12 @@ endc
 	learnset 25, MEGA_DRAIN
 	learnset 29, HEAL_BELL
 	learnset 34, DRAGON_PULSE_POLLEN_PUFF
-	learnset 38, PETAL_DANCE
+	learnset 38, PETAL_DANCE_AEROBLAST
 	learnset 43, MOONBLAST
 	learnset 48, SOLAR_BEAM
 
 	evos_attacks Florges
-	learnset 1, PETAL_DANCE
+	learnset 1, PETAL_DANCE_AEROBLAST
 	learnset 1, MOONBLAST
 	learnset 1, DISARM_VOICE
 	learnset 1, WISH
@@ -10490,7 +10490,7 @@ endc
 	learnset 34, ENERGY_BALL
 	learnset 39, LEECH_SEED
 	learnset 46, TRI_ATTACK ; Terrain Pulse → Tri Attack
-	learnset 52, PETAL_DANCE ; Petal Blizzard → Petal Dance
+	learnset 52, PETAL_DANCE_AEROBLAST ; Petal Blizzard → Petal Dance
 	learnset 58, OVERHEAT_LEAF_DRACO ; Leaf Storm
 
 	evos_attacks Hatenna
@@ -10696,7 +10696,7 @@ endc
 
 	evos_attacks LilligantPlain
 	learnset 1, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Quiver Dance
-	learnset 1, PETAL_DANCE
+	learnset 1, PETAL_DANCE_AEROBLAST
 	learnset 1, ABSORB
 	learnset 1, GROWTH_WORK_UP
 	learnset 1, LEECH_SEED
@@ -10713,7 +10713,7 @@ endc
 	learnset 36, DRAGON_PULSE_POLLEN_PUFF ; Pollen Puff
 	learnset 40, DAZZLINGLEAM ; Alluring Voice → Dazzling Gleam
 	learnset 44, OVERHEAT_LEAF_DRACO ; Leaf Storm
-	learnset 50, PETAL_DANCE
+	learnset 50, PETAL_DANCE_AEROBLAST
 
 	evos_attacks LilligantHisuian
 	learnset 1, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Victory Dance
@@ -10749,7 +10749,7 @@ endc
 	learnset 25, MEGA_DRAIN
 	learnset 29, HEAL_BELL
 	learnset 34, DRAGON_PULSE_POLLEN_PUFF
-	learnset 38, PETAL_DANCE
+	learnset 38, PETAL_DANCE_AEROBLAST
 	learnset 43, MOONBLAST
 	learnset 48, SOLAR_BEAM
 

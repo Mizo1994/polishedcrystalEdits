@@ -3,7 +3,7 @@ _CheckContactMove::
 	farcall GetUserItemAfterUnnerve
 	ld a, b
 	cp HELD_PROTECTIVE_PADS
-	jr z, .protective_pads
+	jmp z, .protective_pads
 	cp HELD_PUNCHING_GLOVE
 	jr nz, .not_punching_glove
 	farcall IsPunchingMove
@@ -51,6 +51,22 @@ _CheckContactMove::
 	ld a, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jr .not_shadow_bone
 .not_crabhammer
+	cp PETAL_DANCE_AEROBLAST
+	jr nz, .not_petal_dance
+	; Petal Dance makes contact, Aeroblast (its slot for AeroblastUsers) doesn't
+	farcall CheckUserIsAeroblastUser
+	ret c
+	ld a, PETAL_DANCE_AEROBLAST
+	jr .not_shadow_bone
+.not_petal_dance
+	cp POWER_WHIP_WOOD_HAMMER
+	jr nz, .not_power_whip
+	; Sacred Fire (Power Whip's slot for SacredFireUsers) doesn't make contact
+	farcall CheckUserIsSacredFireUser
+	ret c
+	ld a, POWER_WHIP_WOOD_HAMMER
+	jr .not_shadow_bone
+.not_power_whip
 	cp SEISMIC_TOSS_NIGHT_SHADE
 	jr nz, .not_seismic_toss
 	; Night Shade (Seismic Toss's slot for NightShadeUsers) doesn't make contact

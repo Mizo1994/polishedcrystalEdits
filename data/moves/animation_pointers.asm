@@ -179,7 +179,7 @@ BattleAnimations::
 	fardw BattleAnim_Curse
 	fardw BattleAnim_GyroBall
 	fardw BattleAnim_EnergyBall
-	fardw BattleAnim_Aeroblast
+	fardw BattleAnim_Tackle ; FREE_SLOT_1
 	fardw BattleAnim_SeedBomb
 	fardw BattleAnim_Reversal
 	fardw BattleAnim_ShadowSneak
@@ -223,7 +223,7 @@ BattleAnimations::
 	fardw BattleAnim_BugBuzz
 	fardw BattleAnim_Safeguard
 	fardw BattleAnim_PainSplit
-	fardw BattleAnim_SacredFire
+	fardw BattleAnim_Tackle ; FREE_SLOT_2
 	fardw BattleAnim_Magnitude
 	fardw BattleAnim_Dynamicpunch
 	fardw2 BattleAnim2_MysticFire
@@ -341,6 +341,8 @@ endc
 	fardw2 BattleAnim2_ParabolicCharge
 	fardw2 BattleAnim2_LightOfRuin
 	fardw2 BattleAnim2_GrassWhistle
+	fardw BattleAnim_SacredFire
+	fardw BattleAnim_Aeroblast
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

@@ -445,7 +445,7 @@ GetMoveDesc:
 .not_hydro_pump
 	cp POWER_WHIP_WOOD_HAMMER
 	jr nz, .not_power_whip
-	; Power Whip's slot doubles as Wood Hammer
+	; Power Whip's slot doubles as Wood Hammer, Megahorn and Sacred Fire
 	farcall GetPowerWhipFormIndex
 	and a
 	ld hl, PowerWhipDescription
@@ -453,7 +453,10 @@ GetMoveDesc:
 	dec a
 	ld hl, WoodHammerDescription
 	ret z
+	dec a
 	ld hl, MegahornDescription
+	ret z
+	ld hl, SacredFireDescription
 	ret
 
 .not_power_whip
@@ -700,6 +703,17 @@ GetMoveDesc:
 	ret
 
 .not_zap_cannon
+	cp PETAL_DANCE_AEROBLAST
+	jr nz, .not_petal_dance
+	; Petal Dance's slot doubles as Aeroblast
+	farcall GetPetalDanceFormIndex
+	and a
+	ld hl, PetalDanceDescription
+	ret z
+	ld hl, AeroblastDescription
+	ret
+
+.not_petal_dance
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

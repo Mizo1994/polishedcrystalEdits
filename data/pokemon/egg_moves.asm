@@ -7,7 +7,7 @@ EggSpeciesMoves::
 BulbasaurEggSpeciesMoves:
 	dp BULBASAUR, PLAIN_FORM
 	db CHARM
-	db PETAL_DANCE
+	db PETAL_DANCE_AEROBLAST
 	db LIGHT_SCREEN
 	db SAFEGUARD
 	db POWER_WHIP_WOOD_HAMMER

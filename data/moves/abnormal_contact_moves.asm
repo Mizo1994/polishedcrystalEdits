@@ -3,7 +3,7 @@
 AbnormalContactMoves:
 	; Special moves that make contact
 	db DRAINING_KISS
-	db PETAL_DANCE
+	db PETAL_DANCE_AEROBLAST
 	; Physical moves that don't make contact
 	db BONEMERANG_DRAGON_DARTS
 	db BULLDOZE
@@ -23,7 +23,6 @@ AbnormalContactMoves:
 	db ROCK_BLAST
 	db ROCK_SLIDE
 	db ROCK_THROW_VINE_WHIP
-	db SACRED_FIRE
 	db SEED_BOMB
 	db STONE_EDGE
 	db -1 ; Terminator only, Struggle makes contact. Checked for directly.

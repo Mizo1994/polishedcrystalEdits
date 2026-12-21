@@ -109,7 +109,7 @@ endc
 	move POISONPOWDER_POISON_GAS, EFFECT_POISON,              0, POISON,     80, 25,   0, STATUS
 	move STUN_SPORE,      EFFECT_PARALYZE,            0, GRASS,      80, 25,   0, STATUS
 	move SLEEP_POWDER,    EFFECT_SLEEP,               0, GRASS,      75, 15,   0, STATUS
-	move PETAL_DANCE,     EFFECT_RAMPAGE,           120, GRASS,     100, 10,   0, SPECIAL
+	move PETAL_DANCE_AEROBLAST,     EFFECT_RAMPAGE,           120, GRASS,     100, 10,   0, SPECIAL
 	move DRILL_RUN,       EFFECT_NORMAL_HIT,         80, GROUND,     95, 10,   0, PHYSICAL
 	move DRAGON_RAGE,     EFFECT_STATIC_DAMAGE,      40, DRAGON,    100, 10,   0, SPECIAL
 if DEF(FAITHFUL)
@@ -226,7 +226,7 @@ endc
 	move CURSE,           EFFECT_CURSE,               0, GHOST,      -1, 10,   0, STATUS
 	move GYRO_BALL,       EFFECT_GYRO_BALL,           1, STEEL,     100,  5,   0, PHYSICAL
 	move ENERGY_BALL,     EFFECT_SP_DEF_DOWN_HIT,    90, GRASS,     100, 10,  30, SPECIAL
-	move AEROBLAST,       EFFECT_NORMAL_HIT,        100, FLYING,     95,  5,   0, SPECIAL
+	move FREE_SLOT_1,     EFFECT_NORMAL_HIT,         40, NORMAL,    100, 35,   0, PHYSICAL ; unused
 	move SEED_BOMB,       EFFECT_NORMAL_HIT,         80, GRASS,     100, 15,   0, PHYSICAL
 	move REVERSAL,        EFFECT_REVERSAL,            1, FIGHTING,  100, 15,   0, PHYSICAL
 	move SHADOW_SNEAK_MACH_PUNCH, EFFECT_PRIORITY_HIT,       40, GHOST,     100, 30,   0, PHYSICAL
@@ -278,7 +278,7 @@ if DEF(FAITHFUL)
 else
 	move PAIN_SPLIT,      EFFECT_PAIN_SPLIT,          0, GHOST,      -1, 20,   0, STATUS
 endc
-	move SACRED_FIRE,     EFFECT_SACRED_FIRE,       100, FIRE,       95,  5,  50, PHYSICAL
+	move FREE_SLOT_2,     EFFECT_NORMAL_HIT,         40, NORMAL,    100, 35,   0, PHYSICAL ; unused
 	move MAGNITUDE,       EFFECT_MAGNITUDE,           1, GROUND,    100, 30,   0, PHYSICAL
 	move DYNAMICPUNCH,    EFFECT_CONFUSE_HIT,       100, FIGHTING,   70,  5, 100, PHYSICAL
 	move MYSTIC_FIRE,     EFFECT_SP_ATK_DOWN_HIT,    75, FIRE,      100, 15, 100, SPECIAL

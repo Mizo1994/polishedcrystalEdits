@@ -1087,7 +1087,7 @@ AI_Smart_Counter:
 	and a
 	jr z, .skipmove
 
-	call AIGetEnemyMove
+	call AIGetPlayerMove
 
 	ld a, [wEnemyMoveStruct + MOVE_POWER]
 	and a
@@ -1115,7 +1115,7 @@ AI_Smart_Counter:
 	and a
 	jr z, .done
 
-	call AIGetEnemyMove
+	call AIGetPlayerMove
 
 	ld a, [wEnemyMoveStruct + MOVE_POWER]
 	and a
@@ -1150,7 +1150,7 @@ AI_Smart_Encore:
 	and a
 	jmp z, AIDiscourageMove
 
-	call AIGetEnemyMove
+	call AIGetPlayerMove
 
 	ld a, [wEnemyMoveStruct + MOVE_POWER]
 	and a
@@ -2787,7 +2787,19 @@ AIGetOpponentIgnorableAbility:
 	ret
 
 AIGetEnemyMove:
-; Load attributes of move a into ram
+; Load attributes of move a into ram, as the variant that the enemy uses
+	push hl
+	push de
+	push bc
+	push af
+	ld de, wEnemyMoveStruct
+	call GetFixedMoveStruct
+	pop bc ; b = move
+	farcall AdjustLoadedMoveStruct
+	jmp PopBCDEHL
+
+AIGetPlayerMove:
+; Load the base attributes of the player's move a into wEnemyMoveStruct
 	push hl
 	push de
 	push bc
