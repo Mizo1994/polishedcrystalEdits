@@ -28,7 +28,7 @@
 	const DAZZLINGLEAM  ; $14
 	const VOLT_SWITCH   ; $15
 	const GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; $16 (Meteor Assault or Rock Wrecker for some Pokemon)
-	const STOMP         ; $17
+	const STOMP_DIRE_CLAW ; $17 (Stomp; Dire Claw for some Pokemon)
 	const DOUBLE_KICK   ; $18
 	const FLARE_BLITZ_WAVE_CRASH ; $19
 	const STONE_EDGE    ; $1a
@@ -335,6 +335,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_POISON_GAS         ; (PoisonPowder move ID, Poison Gas users)
 	const ANIM_SILVER_WIND        ; (AncientPower move ID, Silver Wind users)
 	const ANIM_OMINOUS_WIND       ; (AncientPower move ID, Ominous Wind users)
+	const ANIM_DIRE_CLAW          ; (Stomp move ID, Dire Claw users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

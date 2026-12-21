@@ -649,6 +649,17 @@ GetMoveDesc:
 	ret
 
 .not_ancientpower
+	cp STOMP_DIRE_CLAW
+	jr nz, .not_stomp
+	; Stomp's slot doubles as Dire Claw
+	farcall GetStompFormIndex
+	and a
+	ld hl, StompDescription
+	ret z
+	ld hl, DireClawDescription
+	ret
+
+.not_stomp
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

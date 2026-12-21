@@ -102,7 +102,7 @@ EvolutionMoves::
 	db NO_MOVE      ; VOLTORB
 	db NO_MOVE      ; ELECTRODE
 	db NO_MOVE      ; EXEGGCUTE
-	db STOMP        ; EXEGGUTOR
+	db STOMP_DIRE_CLAW        ; EXEGGUTOR
 	db NO_MOVE      ; CUBONE
 	db SWORDS_DANCE ; MAROWAK
 	db DOUBLE_KICK  ; HITMONLEE
@@ -251,7 +251,7 @@ endc
 	db NO_MOVE      ; SUICUNE
 	db NO_MOVE      ; LARVITAR
 	db DEFENSE_CURL_WITHDRAW_HARDEN ; PUPITAR
-	db STOMP        ; TYRANITAR
+	db STOMP_DIRE_CLAW        ; TYRANITAR
 	db NO_MOVE      ; LUGIA
 	db NO_MOVE      ; HO_OH
 	db NO_MOVE      ; CELEBI

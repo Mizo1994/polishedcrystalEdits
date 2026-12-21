@@ -526,6 +526,11 @@ TwinBeamDescription:
 	next "crit ratio."
 	done
 
+DireClawDescription:
+	text "Vicious claws. May"
+	next "PAR, FRZ or SLP."
+	done
+
 OctazookaDescription:
 	text "A blinding attack."
 	next "Lowers accuracy."

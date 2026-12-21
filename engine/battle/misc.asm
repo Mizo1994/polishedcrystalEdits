@@ -21,7 +21,7 @@ _CheckContactMove::
 	farcall CheckUserIsVineWhipUser
 	ld a, ROCK_THROW_VINE_WHIP
 	jr nc, .not_shadow_bone
-	ld a, STOMP
+	ld a, STOMP_DIRE_CLAW
 	jr .not_shadow_bone
 .not_rock_throw
 	cp ICE_SHARD_BULLET_PUNCH
@@ -35,7 +35,7 @@ _CheckContactMove::
 .ice_shard_contact
 	ld a, ICE_SHARD_BULLET_PUNCH
 	jr nc, .not_shadow_bone
-	ld a, STOMP
+	ld a, STOMP_DIRE_CLAW
 	jr .not_shadow_bone
 .not_ice_shard
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER

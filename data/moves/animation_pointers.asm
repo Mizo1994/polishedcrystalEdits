@@ -331,6 +331,7 @@ endc
 	fardw2 BattleAnim2_PoisonGas
 	fardw2 BattleAnim2_SilverWind
 	fardw2 BattleAnim2_OminousWind
+	fardw2 BattleAnim2_DireClaw
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn
