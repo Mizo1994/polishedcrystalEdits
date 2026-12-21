@@ -454,6 +454,9 @@ AnimationExtraPointers:
 	dw TinkatonAnimationExtra
 	dw RockruffAnimationExtra
 	dw LycanrocAnimationExtra
+	dw JangmoOAnimationExtra
+	dw HakamoOAnimationExtra
+	dw KommoOAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

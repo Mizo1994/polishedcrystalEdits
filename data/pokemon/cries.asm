@@ -461,4 +461,7 @@ PokemonCries::
 	mon_cry CRY_CLEFAIRY,       $040,   $0c0 ; Tinkaton
 	mon_cry CRY_GROWLITHE,     $0a0,   $0c0 ; Rockruff
 	mon_cry CRY_GROWLITHE,    -$040,   $140 ; Lycanroc
+	mon_cry CRY_RAIKOU,      $0a0,   $0b0 ; Jangmo-o
+	mon_cry CRY_RAIKOU,      $040,   $0e0 ; Hakamo-o
+	mon_cry CRY_RAIKOU,     -$020,   $120 ; Kommo-o
 	assert_table_length NUM_SPECIES

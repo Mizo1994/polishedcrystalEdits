@@ -10270,6 +10270,61 @@ endc
 	learnset 53, DRILL_RUN
 	learnset 56, EARTHQUAKE
 
+	evos_attacks JangmoO
+	evo_data EVOLVE_LEVEL, 35, HAKAMO_O
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 4, PROTECT
+	learnset 8, DRAGONBREATH ; Dragon Tail → similar move
+	learnset 12, SCARY_FACE_STRING_SHOT ; Scary Face
+	learnset 16, HEADBUTT
+	learnset 20, GROWTH_WORK_UP ; Work Up
+	learnset 24, SCREECH
+	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense
+	learnset 32, DRAGON_CLAW
+	learnset 36, ROAR ; Noble Roar → similar move
+	learnset 40, DRAGON_DANCE
+	learnset 44, OUTRAGE
+
+	evos_attacks HakamoO
+	evo_data EVOLVE_LEVEL, 45, KOMMO_O
+	learnset 1, DRAIN_PUNCH ; Sky Uppercut → punching move
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 1, PROTECT
+	learnset 1, DRAGONBREATH
+	learnset 12, SCARY_FACE_STRING_SHOT
+	learnset 16, HEADBUTT
+	learnset 20, GROWTH_WORK_UP
+	learnset 24, SCREECH
+	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
+	learnset 32, DRAGON_CLAW
+	learnset 38, ROAR
+	learnset 44, DRAGON_DANCE
+	learnset 50, OUTRAGE
+	learnset 56, CLOSE_COMBAT
+
+	evos_attacks KommoO
+	learnset 1, DRAGON_PULSE_POLLEN_PUFF ; Clanging Scales → Dragon Pulse
+	learnset 1, BELLY_DRUM
+	learnset 1, DRAIN_PUNCH
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 1, PROTECT
+	learnset 1, DRAGONBREATH
+	learnset 12, SCARY_FACE_STRING_SHOT
+	learnset 16, HEADBUTT
+	learnset 20, GROWTH_WORK_UP
+	learnset 24, SCREECH
+	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
+	learnset 32, DRAGON_CLAW
+	learnset 38, ROAR
+	learnset 44, DRAGON_DANCE
+	learnset 52, OUTRAGE
+	learnset 60, CLOSE_COMBAT
+	learnset 68, BULK_UP ; Clangorous Soul → stat boost
+	learnset 76, HYPER_VOICE ; Boomburst
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

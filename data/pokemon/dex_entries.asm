@@ -5075,3 +5075,33 @@ LycanrocDuskPokedexEntry::
 	page "rocks glow when"
 	next "the sun sets and"
 	next "its spirit soars.@"
+
+SECTION "JangmoOPokedexEntry", ROMX
+JangmoOPokedexEntry::
+	db "Scaly@"
+	text "It trains alone"
+	next "in the mountains."
+	next "It clangs its head"
+	page "scales together to"
+	next "warn others that"
+	next "it wants a fight.@"
+
+SECTION "HakamoOPokedexEntry", ROMX
+HakamoOPokedexEntry::
+	db "Scaly@"
+	text "It leaps at foes"
+	next "with a battle cry."
+	next "Its scales clang"
+	page "with every punch."
+	next "It sheds them as"
+	next "it grows stronger.@"
+
+SECTION "KommoOPokedexEntry", ROMX
+KommoOPokedexEntry::
+	db "Scaly@"
+	text "Its tail scales"
+	next "clatter when it"
+	next "spots a foe. Its"
+	page "shed scales were"
+	next "once prized for"
+	next "making jewelry.@"

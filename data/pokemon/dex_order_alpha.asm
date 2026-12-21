@@ -172,6 +172,7 @@ AlphabeticalPokedexOrder:
 	dp GROWLITHE
 	dp GRUBBIN
 	dp GYARADOS
+	dp HAKAMO_O
 	dp HAPPINY
 	dp HAUNTER
 	dp HAXORUS
@@ -191,6 +192,7 @@ AlphabeticalPokedexOrder:
 	dp IGGLYBUFF
 	dp INCINEROAR
 	dp IVYSAUR
+	dp JANGMO_O
 	dp JIGGLYPUFF
 	dp JOLTEON
 	dp JOLTIK
@@ -206,6 +208,7 @@ AlphabeticalPokedexOrder:
 	dp KIRLIA
 	dp KLEAVOR
 	dp KOFFING
+	dp KOMMO_O
 	dp KRABBY
 	dp LAIRON
 	dp LANTURN

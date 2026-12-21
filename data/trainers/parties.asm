@@ -7251,6 +7251,7 @@ HikerGroup:
 	tr_mon LEVEL_FROM_BADGES + 19, AVALUGG, HISUIAN_FORM
 	tr_mon LEVEL_FROM_BADGES + 17, GLIMMORA
 	tr_mon LEVEL_FROM_BADGES + 18, TYRANTRUM
+	tr_mon LEVEL_FROM_BADGES + 17, JANGMO_O
 	end_trainer
 
 	def_trainer GRADY, "Grady"
@@ -10016,11 +10017,13 @@ BlackbeltGroup:
 	tr_mon 59, PANGORO
 	tr_mon 59, FALINKS
 	tr_mon 60, MACHAMP
+	tr_mon 60, KOMMO_O
 	end_trainer
 
 	def_trainer MANFORD, "Manford"
 	tr_mon 63, POLIWRATH
 	tr_mon 62, FALINKS
+	tr_mon 61, HAKAMO_O
 	end_trainer
 
 	def_trainer ANDER, "Ander"
@@ -10079,6 +10082,7 @@ BattleGirlGroup:
 	tr_mon LEVEL_FROM_BADGES + 7, HITMONLEE
 	tr_mon LEVEL_FROM_BADGES + 8, HITMONCHAN
 	tr_mon LEVEL_FROM_BADGES + 9, HITMONTOP
+	tr_mon LEVEL_FROM_BADGES + 9, KOMMO_O
 	end_trainer
 
 	def_trainer EMY, "Emy"
@@ -10469,6 +10473,7 @@ TamerGroup:
 	tr_mon LEVEL_FROM_BADGES + 20, LUXRAY
 	tr_mon LEVEL_FROM_BADGES + 22, AVALUGG, HISUIAN_FORM
 	tr_mon LEVEL_FROM_BADGES + 21, ZOROARK
+	tr_mon LEVEL_FROM_BADGES + 22, KOMMO_O
 	end_trainer
 
 	def_trainer JORDAN, "Jordan"
@@ -10476,6 +10481,7 @@ TamerGroup:
 	tr_mon LEVEL_FROM_BADGES + 18, BRAVIARY, HISUIAN_FORM
 	tr_mon LEVEL_FROM_BADGES + 19, ARBOK, ARBOK_ORANGE_FORM
 	tr_mon LEVEL_FROM_BADGES + 20, INCINEROAR
+	tr_mon LEVEL_FROM_BADGES + 19, HAKAMO_O
 	end_trainer
 
 

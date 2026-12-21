@@ -465,6 +465,9 @@ EvosAttacksPointers::
 	evos_attacks_ptr TinkatonEvosAttacks
 	evos_attacks_ptr RockruffEvosAttacks
 	evos_attacks_ptr LycanrocEvosAttacks
+	evos_attacks_ptr JangmoOEvosAttacks
+	evos_attacks_ptr HakamoOEvosAttacks
+	evos_attacks_ptr KommoOEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks

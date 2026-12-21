@@ -455,4 +455,7 @@ PokemonNames::
 	rawchar "Tinkaton@@"
 	rawchar "Rockruff@@"
 	rawchar "Lycanroc@@"
+	rawchar "Jangmo-o@@"
+	rawchar "Hakamo-o@@"
+	rawchar "Kommo-o@@@"
 	assert_table_length NUM_SPECIES + 1

@@ -1803,5 +1803,12 @@ ScraggyEggSpeciesMoves:
 	db FAKE_OUT
 	db $ff
 
+JangmoOEggSpeciesMoves:
+	dp JANGMO_O, PLAIN_FORM
+	db COUNTER
+	db REVERSAL
+	db DYNAMICPUNCH ; Focus Punch → punching move
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff
