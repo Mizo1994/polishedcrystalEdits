@@ -461,4 +461,16 @@ PokemonCries::
 	mon_cry CRY_CLEFAIRY,       $040,   $0c0 ; Tinkaton
 	mon_cry CRY_GROWLITHE,     $0a0,   $0c0 ; Rockruff
 	mon_cry CRY_GROWLITHE,    -$040,   $140 ; Lycanroc
+	mon_cry CRY_CHIKORITA,     $0c0,   $0a0 ; Treecko
+	mon_cry CRY_CHIKORITA,     $060,   $0d0 ; Grovyle
+	mon_cry CRY_CHIKORITA,     -$020,  $120 ; Sceptile
+	mon_cry CRY_TOTODILE,      $0b0,   $0b0 ; Mudkip
+	mon_cry CRY_TOTODILE,      $040,   $0e0 ; Marshtomp
+	mon_cry CRY_TOTODILE,      -$040,  $140 ; Swampert
+	mon_cry CRY_GROWLITHE,     $0e0,   $0a0 ; Poochyena
+	mon_cry CRY_GROWLITHE,     -$080,  $140 ; Mightyena
+	mon_cry CRY_REMORAID,      $080,   $0c0 ; Carvanha
+	mon_cry CRY_REMORAID,      -$060,  $140 ; Sharpedo
+	mon_cry CRY_TEDDIURSA,     $060,   $100 ; Zangoose
+	mon_cry CRY_EKANS,         -$040,  $140 ; Seviper
 	assert_table_length NUM_SPECIES

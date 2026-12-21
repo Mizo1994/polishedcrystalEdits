@@ -5075,3 +5075,123 @@ LycanrocDuskPokedexEntry::
 	page "rocks glow when"
 	next "the sun sets and"
 	next "its spirit soars.@"
+
+SECTION "TreeckoPokedexEntry", ROMX
+TreeckoPokedexEntry::
+	db "Wood Gecko@"
+	text "Hooks on its feet"
+	next "let it cling to"
+	next "walls. It stays"
+	page "calm and cool no"
+	next "matter what foe"
+	next "it must face.@"
+
+SECTION "GrovylePokedexEntry", ROMX
+GrovylePokedexEntry::
+	db "Wood Gecko@"
+	text "It leaps from"
+	next "branch to branch"
+	next "in the forest."
+	page "Its arm leaves"
+	next "are sharp enough"
+	next "to slice trees.@"
+
+SECTION "SceptilePokedexEntry", ROMX
+SceptilePokedexEntry::
+	db "Forest@"
+	text "The seeds on its"
+	next "back carry the"
+	next "power of dragons."
+	page "It fells foes in"
+	next "the jungle with"
+	next "its leaf blades.@"
+
+SECTION "MudkipPokedexEntry", ROMX
+MudkipPokedexEntry::
+	db "Mud Fish@"
+	text "The fin on its"
+	next "head senses the"
+	next "flow of air and"
+	page "water. It can lift"
+	next "boulders far"
+	next "larger than it.@"
+
+SECTION "MarshtompPokedexEntry", ROMX
+MarshtompPokedexEntry::
+	db "Mud Fish@"
+	text "Its sturdy legs"
+	next "let it walk on"
+	next "land. It loves to"
+	page "play in the mud"
+	next "and gets stronger"
+	next "the dirtier it is.@"
+
+SECTION "SwampertPokedexEntry", ROMX
+SwampertPokedexEntry::
+	db "Mud Fish@"
+	text "It can tow a ship"
+	next "while swimming."
+	next "It senses storms"
+	page "by the sound of"
+	next "the waves and"
+	next "builds rock nests.@"
+
+SECTION "PoochyenaPokedexEntry", ROMX
+PoochyenaPokedexEntry::
+	db "Bite@"
+	text "It chases any"
+	next "moving thing and"
+	next "bites it. If the"
+	page "foe fights back,"
+	next "it turns tail and"
+	next "runs right away.@"
+
+SECTION "MightyenaPokedexEntry", ROMX
+MightyenaPokedexEntry::
+	db "Bite@"
+	text "It hunts in packs"
+	next "and obeys only a"
+	next "strong leader."
+	page "It howls before"
+	next "it attacks to"
+	next "cow its prey.@"
+
+SECTION "CarvanhaPokedexEntry", ROMX
+CarvanhaPokedexEntry::
+	db "Savage@"
+	text "Its fangs can"
+	next "tear through a"
+	next "boat's hull. It"
+	page "hunts in schools"
+	next "in rivers deep"
+	next "in the jungle.@"
+
+SECTION "SharpedoPokedexEntry", ROMX
+SharpedoPokedexEntry::
+	db "Brutal@"
+	text "It shoots sea"
+	next "water from its"
+	next "rear to swim as"
+	page "fast as a boat."
+	next "Its fangs grow"
+	next "back if broken.@"
+
+SECTION "ZangoosePokedexEntry", ROMX
+ZangoosePokedexEntry::
+	db "Cat Ferret@"
+	text "It has fought"
+	next "Seviper for ages."
+	next "The scars from"
+	page "those battles"
+	next "drive it to rise"
+	next "up on its legs.@"
+
+SECTION "SeviperPokedexEntry", ROMX
+SeviperPokedexEntry::
+	db "Fang Snake@"
+	text "It whets its"
+	next "bladed tail on"
+	next "rocks. It shares"
+	page "a bitter feud"
+	next "with Zangoose"
+	next "that never ends.@"

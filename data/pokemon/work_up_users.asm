@@ -49,4 +49,6 @@ WorkUpUsers:
 	dp DELPHOX
 	dp PANCHAM
 	dp PANGORO
+	dp POOCHYENA
+	dp MIGHTYENA
 	dw 0

@@ -455,6 +455,18 @@ PokedexDataPointerTable:
 	dba TinkatonPokedexEntry
 	dba RockruffPokedexEntry
 	dba LycanrocPokedexEntry
+	dba TreeckoPokedexEntry
+	dba GrovylePokedexEntry
+	dba SceptilePokedexEntry
+	dba MudkipPokedexEntry
+	dba MarshtompPokedexEntry
+	dba SwampertPokedexEntry
+	dba PoochyenaPokedexEntry
+	dba MightyenaPokedexEntry
+	dba CarvanhaPokedexEntry
+	dba SharpedoPokedexEntry
+	dba ZangoosePokedexEntry
+	dba SeviperPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

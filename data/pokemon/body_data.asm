@@ -461,6 +461,18 @@ PokemonBodyData:
 	body_data   7, 1128, BIPEDAL,      PINK   ; TINKATON
 	body_data   5,   92, QUADRUPED,    BROWN  ; ROCKRUFF
 	body_data   8,  250, QUADRUPED,    BROWN  ; LYCANROC
+	body_data   5,   50, BIPEDAL_TAIL, GREEN  ; TREECKO
+	body_data   9,  216, BIPEDAL_TAIL, GREEN  ; GROVYLE
+	body_data  17,  522, BIPEDAL_TAIL, GREEN  ; SCEPTILE
+	body_data   4,   76, QUADRUPED,    BLUE   ; MUDKIP
+	body_data   7,  280, BIPEDAL_TAIL, BLUE   ; MARSHTOMP
+	body_data  15,  819, BIPEDAL_TAIL, BLUE   ; SWAMPERT
+	body_data   5,  136, QUADRUPED,    GRAY   ; POOCHYENA
+	body_data  10,  370, QUADRUPED,    GRAY   ; MIGHTYENA
+	body_data   8,  208, FINS,         RED    ; CARVANHA
+	body_data  18,  888, FINS,         BLUE   ; SHARPEDO
+	body_data  13,  403, BIPEDAL_TAIL, WHITE  ; ZANGOOSE
+	body_data  27,  525, SERPENTINE,   BLACK  ; SEVIPER
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

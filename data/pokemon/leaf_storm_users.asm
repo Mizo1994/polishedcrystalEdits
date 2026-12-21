@@ -34,4 +34,7 @@ LeafStormUsers:
 	dp VILEPLUME
 	dp VOLTORB, HISUIAN_FORM
 	dp WEEPINBELL
+	dp TREECKO
+	dp GROVYLE
+	dp SCEPTILE
 	dw 0

@@ -1,0 +1,18 @@
+	bst 305,  45,  90,  20,  65,  20,  65
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db WATER, DARK ; type
+	db 225 ; catch rate
+	db 61 ; base exp
+	db NO_ITEM, NO_ITEM ; held items
+	dn GENDER_F50, HATCH_SLOWER ; gender ratio, step cycles to hatch
+
+	abilities_for CARVANHA, IRON_BARBS, IRON_BARBS, SPEED_BOOST
+	db GROWTH_SLOW ; growth rate
+	dn EGG_WATER_2, EGG_WATER_2 ; egg groups
+
+	ev_yield 1 Atk
+
+	; tm/hm learnset
+	tmhm TOXIC, HAIL, HIDDEN_POWER, ICE_BEAM, BLIZZARD, PROTECT, RAIN_DANCE, RETURN, DIG_PHANTOM_FORCE_DIVE, DOUBLE_TEAM, SWIFT, SUBSTITUTE, FACADE, REST, ATTRACT, THIEF, SNARL, SCALD, DARK_PULSE, WATER_PULSE, POISON_JAB, AVALANCHE, SURF, WHIRLPOOL, WATERFALL, AQUA_TAIL, DOUBLE_EDGE, ENDURE, HEADBUTT, ICE_PUNCH_ICE_FANG, ICY_WIND, KNOCK_OFF, SLEEP_TALK, SUCKER_PUNCH, SWAGGER
+	; end

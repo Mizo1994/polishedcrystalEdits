@@ -2207,6 +2207,66 @@ LycanrocMini::     INCBIN "gfx/minis/lycanroc.2bpp.lzp"
 LycanrocMiniMask:: INCBIN "gfx/minis/lycanroc_mask.1bpp.lzp"
 LycanrocIcon::     INCBIN "gfx/icons/lycanroc.2bpp.lzp"
 
+SECTION "Treecko Mini Icon", ROMX
+TreeckoMini::     INCBIN "gfx/minis/treecko.2bpp.lzp"
+TreeckoMiniMask:: INCBIN "gfx/minis/treecko_mask.1bpp.lzp"
+TreeckoIcon::     INCBIN "gfx/icons/treecko.2bpp.lzp"
+
+SECTION "Grovyle Mini Icon", ROMX
+GrovyleMini::     INCBIN "gfx/minis/grovyle.2bpp.lzp"
+GrovyleMiniMask:: INCBIN "gfx/minis/grovyle_mask.1bpp.lzp"
+GrovyleIcon::     INCBIN "gfx/icons/grovyle.2bpp.lzp"
+
+SECTION "Sceptile Mini Icon", ROMX
+SceptileMini::     INCBIN "gfx/minis/sceptile.2bpp.lzp"
+SceptileMiniMask:: INCBIN "gfx/minis/sceptile_mask.1bpp.lzp"
+SceptileIcon::     INCBIN "gfx/icons/sceptile.2bpp.lzp"
+
+SECTION "Mudkip Mini Icon", ROMX
+MudkipMini::     INCBIN "gfx/minis/mudkip.2bpp.lzp"
+MudkipMiniMask:: INCBIN "gfx/minis/mudkip_mask.1bpp.lzp"
+MudkipIcon::     INCBIN "gfx/icons/mudkip.2bpp.lzp"
+
+SECTION "Marshtomp Mini Icon", ROMX
+MarshtompMini::     INCBIN "gfx/minis/marshtomp.2bpp.lzp"
+MarshtompMiniMask:: INCBIN "gfx/minis/marshtomp_mask.1bpp.lzp"
+MarshtompIcon::     INCBIN "gfx/icons/marshtomp.2bpp.lzp"
+
+SECTION "Swampert Mini Icon", ROMX
+SwampertMini::     INCBIN "gfx/minis/swampert.2bpp.lzp"
+SwampertMiniMask:: INCBIN "gfx/minis/swampert_mask.1bpp.lzp"
+SwampertIcon::     INCBIN "gfx/icons/swampert.2bpp.lzp"
+
+SECTION "Poochyena Mini Icon", ROMX
+PoochyenaMini::     INCBIN "gfx/minis/poochyena.2bpp.lzp"
+PoochyenaMiniMask:: INCBIN "gfx/minis/poochyena_mask.1bpp.lzp"
+PoochyenaIcon::     INCBIN "gfx/icons/poochyena.2bpp.lzp"
+
+SECTION "Mightyena Mini Icon", ROMX
+MightyenaMini::     INCBIN "gfx/minis/mightyena.2bpp.lzp"
+MightyenaMiniMask:: INCBIN "gfx/minis/mightyena_mask.1bpp.lzp"
+MightyenaIcon::     INCBIN "gfx/icons/mightyena.2bpp.lzp"
+
+SECTION "Carvanha Mini Icon", ROMX
+CarvanhaMini::     INCBIN "gfx/minis/carvanha.2bpp.lzp"
+CarvanhaMiniMask:: INCBIN "gfx/minis/carvanha_mask.1bpp.lzp"
+CarvanhaIcon::     INCBIN "gfx/icons/carvanha.2bpp.lzp"
+
+SECTION "Sharpedo Mini Icon", ROMX
+SharpedoMini::     INCBIN "gfx/minis/sharpedo.2bpp.lzp"
+SharpedoMiniMask:: INCBIN "gfx/minis/sharpedo_mask.1bpp.lzp"
+SharpedoIcon::     INCBIN "gfx/icons/sharpedo.2bpp.lzp"
+
+SECTION "Zangoose Mini Icon", ROMX
+ZangooseMini::     INCBIN "gfx/minis/zangoose.2bpp.lzp"
+ZangooseMiniMask:: INCBIN "gfx/minis/zangoose_mask.1bpp.lzp"
+ZangooseIcon::     INCBIN "gfx/icons/zangoose.2bpp.lzp"
+
+SECTION "Seviper Mini Icon", ROMX
+SeviperMini::     INCBIN "gfx/minis/seviper.2bpp.lzp"
+SeviperMiniMask:: INCBIN "gfx/minis/seviper_mask.1bpp.lzp"
+SeviperIcon::     INCBIN "gfx/icons/seviper.2bpp.lzp"
+
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"

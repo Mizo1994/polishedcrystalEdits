@@ -68,4 +68,8 @@ ElemFangUsers:
 	dp LYCANROC
 	dp RATTATA
 	dp RATICATE
+	dp POOCHYENA
+	dp MIGHTYENA
+	dp CARVANHA
+	dp SHARPEDO
 	dw 0

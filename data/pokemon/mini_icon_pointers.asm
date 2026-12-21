@@ -458,6 +458,18 @@ MiniIconPointers:
 	mini_icon Tinkaton
 	mini_icon Rockruff
 	mini_icon Lycanroc
+	mini_icon Treecko
+	mini_icon Grovyle
+	mini_icon Sceptile
+	mini_icon Mudkip
+	mini_icon Marshtomp
+	mini_icon Swampert
+	mini_icon Poochyena
+	mini_icon Mightyena
+	mini_icon Carvanha
+	mini_icon Sharpedo
+	mini_icon Zangoose
+	mini_icon Seviper
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

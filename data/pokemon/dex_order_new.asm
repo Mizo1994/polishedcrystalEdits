@@ -454,4 +454,16 @@ NewPokedexOrder:
 	dp TINKATON
 	dp ROCKRUFF
 	dp LYCANROC
+	dp TREECKO
+	dp GROVYLE
+	dp SCEPTILE
+	dp MUDKIP
+	dp MARSHTOMP
+	dp SWAMPERT
+	dp POOCHYENA
+	dp MIGHTYENA
+	dp CARVANHA
+	dp SHARPEDO
+	dp ZANGOOSE
+	dp SEVIPER
 	assert_table_length NUM_POKEMON

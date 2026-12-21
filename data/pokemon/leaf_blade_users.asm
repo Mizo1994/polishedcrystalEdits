@@ -20,4 +20,7 @@ LeafBladeUsers:
 	dp CELEBI
 	dp SKIDDO
 	dp GOGOAT
+	dp TREECKO
+	dp GROVYLE
+	dp SCEPTILE
 	dw 0

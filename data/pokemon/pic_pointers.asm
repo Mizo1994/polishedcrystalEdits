@@ -458,6 +458,18 @@ PokemonPicPointers::
 	pics Tinkaton
 	pics Rockruff
 	pics Lycanroc
+	pics Treecko
+	pics Grovyle
+	pics Sceptile
+	pics Mudkip
+	pics Marshtomp
+	pics Swampert
+	pics Poochyena
+	pics Mightyena
+	pics Carvanha
+	pics Sharpedo
+	pics Zangoose
+	pics Seviper
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

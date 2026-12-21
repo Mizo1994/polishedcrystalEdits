@@ -454,6 +454,18 @@ BitmasksPointers:
 	dw TinkatonBitmasks
 	dw RockruffBitmasks
 	dw LycanrocBitmasks
+	dw TreeckoBitmasks
+	dw GrovyleBitmasks
+	dw SceptileBitmasks
+	dw MudkipBitmasks
+	dw MarshtompBitmasks
+	dw SwampertBitmasks
+	dw PoochyenaBitmasks
+	dw MightyenaBitmasks
+	dw CarvanhaBitmasks
+	dw SharpedoBitmasks
+	dw ZangooseBitmasks
+	dw SeviperBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

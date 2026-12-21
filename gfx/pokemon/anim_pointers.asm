@@ -454,6 +454,18 @@ AnimationPointers:
 	dw TinkatonAnimation
 	dw RockruffAnimation
 	dw LycanrocAnimation
+	dw TreeckoAnimation
+	dw GrovyleAnimation
+	dw SceptileAnimation
+	dw MudkipAnimation
+	dw MarshtompAnimation
+	dw SwampertAnimation
+	dw PoochyenaAnimation
+	dw MightyenaAnimation
+	dw CarvanhaAnimation
+	dw SharpedoAnimation
+	dw ZangooseAnimation
+	dw SeviperAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation

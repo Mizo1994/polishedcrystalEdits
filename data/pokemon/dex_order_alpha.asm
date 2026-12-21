@@ -49,6 +49,7 @@ AlphabeticalPokedexOrder:
 	dp BUNEARY
 	dp BUTTERFREE
 	dp CAMERUPT
+	dp CARVANHA
 	dp CATERPIE
 	dp CELEBI
 	dp CERULEDGE
@@ -117,8 +118,8 @@ AlphabeticalPokedexOrder:
 	dp EXEGGCUTE
 	dp EXEGGUTOR
 	dp FALINKS
-	dp FARIGIRAF
 	dp FARFETCH_D
+	dp FARIGIRAF
 	dp FEAROW
 	dp FEEBAS
 	dp FENNEKIN
@@ -169,6 +170,7 @@ AlphabeticalPokedexOrder:
 	dp GRANBULL
 	dp GRAVELER
 	dp GRIMER
+	dp GROVYLE
 	dp GROWLITHE
 	dp GRUBBIN
 	dp GYARADOS
@@ -179,8 +181,8 @@ AlphabeticalPokedexOrder:
 	dp HITMONCHAN
 	dp HITMONLEE
 	dp HITMONTOP
-	dp HO_OH
 	dp HONCHKROW
+	dp HO_OH
 	dp HOOTHOOT
 	dp HOPPIP
 	dp HORSEA
@@ -243,6 +245,7 @@ AlphabeticalPokedexOrder:
 	dp MAREEP
 	dp MARILL
 	dp MAROWAK
+	dp MARSHTOMP
 	dp MAWILE
 	dp MEGANIUM
 	dp MEOWSTIC
@@ -252,6 +255,7 @@ AlphabeticalPokedexOrder:
 	dp METAPOD
 	dp MEW
 	dp MEWTWO
+	dp MIGHTYENA
 	dp MILOTIC
 	dp MILTANK
 	dp MIME_JR_
@@ -263,6 +267,7 @@ AlphabeticalPokedexOrder:
 	dp MR__MIME
 	dp MR__RIME
 	dp MUDBRAY
+	dp MUDKIP
 	dp MUDSDALE
 	dp MUK
 	dp MUNCHLAX
@@ -307,10 +312,11 @@ AlphabeticalPokedexOrder:
 	dp POLIWHIRL
 	dp POLIWRATH
 	dp PONYTA
+	dp POOCHYENA
 	dp POPPLIO
 	dp PORYGON
-	dp PORYGON_Z
 	dp PORYGON2
+	dp PORYGON_Z
 	dp PRIMARINA
 	dp PRIMEAPE
 	dp PSYDUCK
@@ -339,6 +345,7 @@ AlphabeticalPokedexOrder:
 	dp SANDSHREW
 	dp SANDSLASH
 	dp SCATTERBUG
+	dp SCEPTILE
 	dp SCIZOR
 	dp SCOLIPEDE
 	dp SCRAFTY
@@ -348,6 +355,8 @@ AlphabeticalPokedexOrder:
 	dp SEAKING
 	dp SEEL
 	dp SENTRET
+	dp SEVIPER
+	dp SHARPEDO
 	dp SHELLDER
 	dp SHINX
 	dp SHROOMISH
@@ -388,6 +397,7 @@ AlphabeticalPokedexOrder:
 	dp SUNFLORA
 	dp SUNKERN
 	dp SWABLU
+	dp SWAMPERT
 	dp SWINUB
 	dp SYLVEON
 	dp TALONFLAME
@@ -410,6 +420,7 @@ AlphabeticalPokedexOrder:
 	dp TOXAPEX
 	dp TOXICROAK
 	dp TRAPINCH
+	dp TREECKO
 	dp TREVENANT
 	dp TYPHLOSION
 	dp TYRANITAR
@@ -449,6 +460,7 @@ AlphabeticalPokedexOrder:
 	dp XATU
 	dp YANMA
 	dp YANMEGA
+	dp ZANGOOSE
 	dp ZAPDOS
 	dp ZOROARK
 	dp ZORUA

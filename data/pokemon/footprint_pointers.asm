@@ -455,6 +455,18 @@ FootprintPointers::
 	fardw LaprasFootprint
 	fardw GrowlitheFootprint
 	fardw ArcanineFootprint
+	fardw CharmanderFootprint
+	fardw CharmeleonFootprint
+	fardw CharizardFootprint
+	fardw SquirtleFootprint
+	fardw WartortleFootprint
+	fardw BlastoiseFootprint
+	fardw GrowlitheFootprint
+	fardw ArcanineFootprint
+	fardw MagikarpFootprint
+	fardw GyaradosFootprint
+	fardw SandslashFootprint
+	fardw ArbokFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

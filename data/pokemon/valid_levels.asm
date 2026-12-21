@@ -459,4 +459,16 @@ endc
 	db  38, 100 ; Tinkaton
 	db   5,  24 ; Rockruff
 	db  25, 100 ; Lycanroc
+	db   5,  15 ; Treecko
+	db  16,  35 ; Grovyle
+	db  36, 100 ; Sceptile
+	db   5,  15 ; Mudkip
+	db  16,  35 ; Marshtomp
+	db  36, 100 ; Swampert
+	db   2,  17 ; Poochyena
+	db  18, 100 ; Mightyena
+	db   5,  29 ; Carvanha
+	db  30, 100 ; Sharpedo
+	db  10, 100 ; Zangoose
+	db  10, 100 ; Seviper
 	assert_table_length NUM_SPECIES

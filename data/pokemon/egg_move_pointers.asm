@@ -454,6 +454,18 @@ EggSpeciesMovesPointers::
 	dw TinkatinkEggSpeciesMoves            ; Tinkaton
 	dw RockruffEggSpeciesMoves             ; Rockruff
 	dw RockruffEggSpeciesMoves             ; Lycanroc
+	dw TreeckoEggSpeciesMoves             ; Treecko
+	dw TreeckoEggSpeciesMoves             ; Grovyle
+	dw TreeckoEggSpeciesMoves             ; Sceptile
+	dw MudkipEggSpeciesMoves              ; Mudkip
+	dw MudkipEggSpeciesMoves              ; Marshtomp
+	dw MudkipEggSpeciesMoves              ; Swampert
+	dw PoochyenaEggSpeciesMoves           ; Poochyena
+	dw PoochyenaEggSpeciesMoves           ; Mightyena
+	dw CarvanhaEggSpeciesMoves            ; Carvanha
+	dw CarvanhaEggSpeciesMoves            ; Sharpedo
+	dw ZangooseEggSpeciesMoves            ; Zangoose
+	dw SeviperEggSpeciesMoves             ; Seviper
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

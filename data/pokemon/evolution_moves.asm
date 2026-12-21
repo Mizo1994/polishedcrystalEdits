@@ -458,6 +458,18 @@ endc
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; TINKATON
 	db NO_MOVE      ; ROCKRUFF
 	db QUICK_ATTACK ; LYCANROC
+	db NO_MOVE      ; TREECKO
+	db NO_MOVE      ; GROVYLE
+	db DRAGON_CLAW  ; SCEPTILE (for Dual Chop)
+	db NO_MOVE      ; MUDKIP
+	db BULLDOZE     ; MARSHTOMP (for Mud Shot)
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; SWAMPERT (Crabhammer for Hammer Arm)
+	db NO_MOVE      ; POOCHYENA
+	db SNARL        ; MIGHTYENA
+	db NO_MOVE      ; CARVANHA
+	db SLASH        ; SHARPEDO
+	db NO_MOVE      ; ZANGOOSE
+	db NO_MOVE      ; SEVIPER
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

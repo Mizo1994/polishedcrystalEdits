@@ -496,6 +496,18 @@ INCLUDE "data/pokemon/base_stats/tinkatuff.asm"
 INCLUDE "data/pokemon/base_stats/tinkaton.asm"
 INCLUDE "data/pokemon/base_stats/rockruff.asm"
 INCLUDE "data/pokemon/base_stats/lycanroc.asm"
+INCLUDE "data/pokemon/base_stats/treecko.asm"
+INCLUDE "data/pokemon/base_stats/grovyle.asm"
+INCLUDE "data/pokemon/base_stats/sceptile.asm"
+INCLUDE "data/pokemon/base_stats/mudkip.asm"
+INCLUDE "data/pokemon/base_stats/marshtomp.asm"
+INCLUDE "data/pokemon/base_stats/swampert.asm"
+INCLUDE "data/pokemon/base_stats/poochyena.asm"
+INCLUDE "data/pokemon/base_stats/mightyena.asm"
+INCLUDE "data/pokemon/base_stats/carvanha.asm"
+INCLUDE "data/pokemon/base_stats/sharpedo.asm"
+INCLUDE "data/pokemon/base_stats/zangoose.asm"
+INCLUDE "data/pokemon/base_stats/seviper.asm"
 	assert_table_length NUM_SPECIES
 
 ; the variant forms do not fit in the same bank (see GetBaseDataPointer)

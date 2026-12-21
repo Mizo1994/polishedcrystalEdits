@@ -477,6 +477,18 @@
 	const TINKATON
 	const ROCKRUFF
 	const LYCANROC
+	const TREECKO
+	const GROVYLE
+	const SCEPTILE
+	const MUDKIP
+	const MARSHTOMP
+	const SWAMPERT
+	const POOCHYENA
+	const MIGHTYENA
+	const CARVANHA
+	const SHARPEDO
+	const ZANGOOSE
+	const SEVIPER
 DEF NUM_SPECIES EQU const_value - 1 ; 188
 DEF NUM_POKEMON EQU NUM_SPECIES - (2 * HIGH(NUM_SPECIES)) ; 390
 

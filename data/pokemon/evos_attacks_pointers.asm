@@ -465,6 +465,18 @@ EvosAttacksPointers::
 	evos_attacks_ptr TinkatonEvosAttacks
 	evos_attacks_ptr RockruffEvosAttacks
 	evos_attacks_ptr LycanrocEvosAttacks
+	evos_attacks_ptr TreeckoEvosAttacks
+	evos_attacks_ptr GrovyleEvosAttacks
+	evos_attacks_ptr SceptileEvosAttacks
+	evos_attacks_ptr MudkipEvosAttacks
+	evos_attacks_ptr MarshtompEvosAttacks
+	evos_attacks_ptr SwampertEvosAttacks
+	evos_attacks_ptr PoochyenaEvosAttacks
+	evos_attacks_ptr MightyenaEvosAttacks
+	evos_attacks_ptr CarvanhaEvosAttacks
+	evos_attacks_ptr SharpedoEvosAttacks
+	evos_attacks_ptr ZangooseEvosAttacks
+	evos_attacks_ptr SeviperEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks

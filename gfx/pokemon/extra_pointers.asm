@@ -454,6 +454,18 @@ AnimationExtraPointers:
 	dw TinkatonAnimationExtra
 	dw RockruffAnimationExtra
 	dw LycanrocAnimationExtra
+	dw TreeckoAnimationExtra
+	dw GrovyleAnimationExtra
+	dw SceptileAnimationExtra
+	dw MudkipAnimationExtra
+	dw MarshtompAnimationExtra
+	dw SwampertAnimationExtra
+	dw PoochyenaAnimationExtra
+	dw MightyenaAnimationExtra
+	dw CarvanhaAnimationExtra
+	dw SharpedoAnimationExtra
+	dw ZangooseAnimationExtra
+	dw SeviperAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

@@ -2667,6 +2667,66 @@ LycanrocFrontpic: INCBIN "gfx/pokemon/lycanroc/front.animated.2bpp.lzp"
 LycanrocBackpic:  INCBIN "gfx/pokemon/lycanroc/back.2bpp.lzp"
 LycanrocFrames:   INCLUDE "gfx/pokemon/lycanroc/frames.asm"
 
+SECTION "Treecko Pics", ROMX
+TreeckoFrontpic: INCBIN "gfx/pokemon/treecko/front.animated.2bpp.lzp"
+TreeckoBackpic:  INCBIN "gfx/pokemon/treecko/back.2bpp.lzp"
+TreeckoFrames:   INCLUDE "gfx/pokemon/treecko/frames.asm"
+
+SECTION "Grovyle Pics", ROMX
+GrovyleFrontpic: INCBIN "gfx/pokemon/grovyle/front.animated.2bpp.lzp"
+GrovyleBackpic:  INCBIN "gfx/pokemon/grovyle/back.2bpp.lzp"
+GrovyleFrames:   INCLUDE "gfx/pokemon/grovyle/frames.asm"
+
+SECTION "Sceptile Pics", ROMX
+SceptileFrontpic: INCBIN "gfx/pokemon/sceptile/front.animated.2bpp.lzp"
+SceptileBackpic:  INCBIN "gfx/pokemon/sceptile/back.2bpp.lzp"
+SceptileFrames:   INCLUDE "gfx/pokemon/sceptile/frames.asm"
+
+SECTION "Mudkip Pics", ROMX
+MudkipFrontpic: INCBIN "gfx/pokemon/mudkip/front.animated.2bpp.lzp"
+MudkipBackpic:  INCBIN "gfx/pokemon/mudkip/back.2bpp.lzp"
+MudkipFrames:   INCLUDE "gfx/pokemon/mudkip/frames.asm"
+
+SECTION "Marshtomp Pics", ROMX
+MarshtompFrontpic: INCBIN "gfx/pokemon/marshtomp/front.animated.2bpp.lzp"
+MarshtompBackpic:  INCBIN "gfx/pokemon/marshtomp/back.2bpp.lzp"
+MarshtompFrames:   INCLUDE "gfx/pokemon/marshtomp/frames.asm"
+
+SECTION "Swampert Pics", ROMX
+SwampertFrontpic: INCBIN "gfx/pokemon/swampert/front.animated.2bpp.lzp"
+SwampertBackpic:  INCBIN "gfx/pokemon/swampert/back.2bpp.lzp"
+SwampertFrames:   INCLUDE "gfx/pokemon/swampert/frames.asm"
+
+SECTION "Poochyena Pics", ROMX
+PoochyenaFrontpic: INCBIN "gfx/pokemon/poochyena/front.animated.2bpp.lzp"
+PoochyenaBackpic:  INCBIN "gfx/pokemon/poochyena/back.2bpp.lzp"
+PoochyenaFrames:   INCLUDE "gfx/pokemon/poochyena/frames.asm"
+
+SECTION "Mightyena Pics", ROMX
+MightyenaFrontpic: INCBIN "gfx/pokemon/mightyena/front.animated.2bpp.lzp"
+MightyenaBackpic:  INCBIN "gfx/pokemon/mightyena/back.2bpp.lzp"
+MightyenaFrames:   INCLUDE "gfx/pokemon/mightyena/frames.asm"
+
+SECTION "Carvanha Pics", ROMX
+CarvanhaFrontpic: INCBIN "gfx/pokemon/carvanha/front.animated.2bpp.lzp"
+CarvanhaBackpic:  INCBIN "gfx/pokemon/carvanha/back.2bpp.lzp"
+CarvanhaFrames:   INCLUDE "gfx/pokemon/carvanha/frames.asm"
+
+SECTION "Sharpedo Pics", ROMX
+SharpedoFrontpic: INCBIN "gfx/pokemon/sharpedo/front.animated.2bpp.lzp"
+SharpedoBackpic:  INCBIN "gfx/pokemon/sharpedo/back.2bpp.lzp"
+SharpedoFrames:   INCLUDE "gfx/pokemon/sharpedo/frames.asm"
+
+SECTION "Zangoose Pics", ROMX
+ZangooseFrontpic: INCBIN "gfx/pokemon/zangoose/front.animated.2bpp.lzp"
+ZangooseBackpic:  INCBIN "gfx/pokemon/zangoose/back.2bpp.lzp"
+ZangooseFrames:   INCLUDE "gfx/pokemon/zangoose/frames.asm"
+
+SECTION "Seviper Pics", ROMX
+SeviperFrontpic: INCBIN "gfx/pokemon/seviper/front.animated.2bpp.lzp"
+SeviperBackpic:  INCBIN "gfx/pokemon/seviper/back.2bpp.lzp"
+SeviperFrames:   INCLUDE "gfx/pokemon/seviper/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"
