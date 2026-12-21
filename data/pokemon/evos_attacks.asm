@@ -2531,7 +2531,7 @@ endc
 	learnset 29, SHADOW_BALL
 	learnset 30, TAUNT
 	learnset 31, ICY_WIND
-	learnset 33, DREAM_EATER
+	learnset 33, DREAM_EATER_AEROBLAST
 	learnset 36, DARK_PULSE
 	learnset 40, DESTINY_BOND
 	learnset 43, HEX
@@ -2555,7 +2555,7 @@ endc
 	learnset 30, TAUNT
 	learnset 33, SHADOW_BALL
 	learnset 35, ICY_WIND
-	learnset 39, DREAM_EATER
+	learnset 39, DREAM_EATER_AEROBLAST
 	learnset 44, DARK_PULSE
 	learnset 50, DESTINY_BOND
 	learnset 55, HEX
@@ -2579,7 +2579,7 @@ endc
 	learnset 30, TAUNT
 	learnset 33, SHADOW_BALL
 	learnset 35, ICY_WIND
-	learnset 39, DREAM_EATER
+	learnset 39, DREAM_EATER_AEROBLAST
 	learnset 44, DARK_PULSE
 	learnset 50, DESTINY_BOND
 	learnset 55, HEX
@@ -2621,7 +2621,7 @@ endc
 	learnset 5, DISABLE
 	learnset 9, CONFUSION
 	learnset 13, HEADBUTT
-	learnset 15, DREAM_EATER
+	learnset 15, DREAM_EATER_AEROBLAST
 	learnset 17, POISONPOWDER_POISON_GAS ; Poison Gas
 	learnset 17, LOW_KICK ; HGSS tutor move
 	learnset 21, CALM_MIND ; Meditate → TM move
@@ -2646,7 +2646,7 @@ endc
 	learnset 5, DISABLE
 	learnset 9, CONFUSION
 	learnset 13, HEADBUTT
-	learnset 15, DREAM_EATER
+	learnset 15, DREAM_EATER_AEROBLAST
 	learnset 17, POISONPOWDER_POISON_GAS ; Poison Gas
 	learnset 17, LOW_KICK ; HGSS tutor move
 	learnset 21, CALM_MIND ; Meditate → TM move
@@ -3845,7 +3845,7 @@ endc
 	learnset 78, BRAVE_BIRD ; Sheer Cold → new move
 	learnset 85, ROOST
 	learnset 92, HURRICANE
-	learnset 99, AEROBLAST ; new move
+	learnset 99, DREAM_EATER_AEROBLAST ; Aeroblast
 
 	evos_attacks ArticunoGalarian
 	learnset 1, GUST
@@ -3860,13 +3860,13 @@ endc
 	learnset 39, PSYSHOCK
 	learnset 43, PSYCHIC_M ; Freezing Glare → TM move
 	learnset 50, AIR_SLASH ; Reflect → new move
-	learnset 57, DREAM_EATER
+	learnset 57, TRICK_ROOM ; Dream Eater shares Aeroblast's slot
 	learnset 64, REFLECT ; Tailwind → Reflect
 	learnset 71, FUTURE_SIGHT_METEOR_SHOWER
 	learnset 78, BRAVE_BIRD ; Sheer Cold → TR move
 	learnset 85, FRESH_SNACK_RECOVER
 	learnset 92, HURRICANE
-	learnset 99, AEROBLAST ; new move
+	learnset 99, DREAM_EATER_AEROBLAST ; Aeroblast
 
 	evos_attacks ZapdosPlain
 	learnset 1, PECK
@@ -4343,11 +4343,11 @@ endc
 	learnset 37, ROOST
 	learnset 40, HYPER_VOICE ; Moonblast → tutor move
 	learnset 43, MOONBLAST ; Synchronoise → Moonblast
-	learnset 46, DREAM_EATER
+	learnset 46, DREAM_EATER_AEROBLAST
 	learnset 53, NASTY_PLOT
 
 	evos_attacks Noctowl
-	learnset 1, DREAM_EATER
+	learnset 1, DREAM_EATER_AEROBLAST
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 1, FORESIGHT
@@ -4368,7 +4368,7 @@ endc
 	learnset 45, DARK_PULSE
 	learnset 47, HYPER_VOICE ; Moonblast → tutor move
 	learnset 51, MOONBLAST ; Synchronoise → Moonblast
-	learnset 55, DREAM_EATER
+	learnset 55, DREAM_EATER_AEROBLAST
 	learnset 58, NASTY_PLOT
 
 	evos_attacks Ledyba
@@ -5000,7 +5000,7 @@ endc
 	learnset 49, U_TURN
 	learnset 54, AIR_SLASH
 	learnset 57, BUG_BUZZ
-	learnset 62, DREAM_EATER ; event move
+	learnset 62, DREAM_EATER_AEROBLAST ; event move
 
 	evos_attacks WooperPlain
 	evo_data EVOLVE_LEVEL, 20, QUAGSIRE
@@ -6195,7 +6195,7 @@ evos_attacks Smeargle
 	learnset 71, FIRE_BLAST
 	learnset 78, CALM_MIND
 	learnset 85, FLARE_BLITZ_WAVE_CRASH ; Eruption → event move
-	learnset 92, SACRED_FIRE
+	learnset 92, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Sacred Fire
 	learnset 99, HIDDEN_POWER ; TM move
 
 	evos_attacks Suicune
@@ -6303,7 +6303,7 @@ evos_attacks Smeargle
 	learnset 43, DRAGON_PULSE_POLLEN_PUFF ; Aeroblast → TM move
 	learnset 47, CAPTIVATE
 	learnset 47, PSYSHOCK
-	learnset 50, AEROBLAST ; Punishment → Aeroblast
+	learnset 50, DREAM_EATER_AEROBLAST ; Aeroblast
 	learnset 57, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 61, HEALINGLIGHT ; new move
 	learnset 65, SAFEGUARD
@@ -6323,7 +6323,7 @@ evos_attacks Smeargle
 	learnset 37, FIRE_BLAST
 	learnset 43, SOLAR_BEAM ; Sacred Fire → Solar Beam
 	learnset 47, CAPTIVATE
-	learnset 50, SACRED_FIRE ; Punishment → Sacred Fire
+	learnset 50, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Sacred Fire
 	learnset 57, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 61, HEALINGLIGHT ; new move
 	learnset 65, SAFEGUARD
@@ -7789,7 +7789,7 @@ endc
 	learnset 45, DIG_PHANTOM_FORCE_DIVE
 	learnset 50, DARK_PULSE
 	learnset 55, SING_HYPNOSIS_SPORE
-	learnset 60, DREAM_EATER
+	learnset 60, DREAM_EATER_AEROBLAST
 
 	evos_attacks Popplio
 	evo_data EVOLVE_LEVEL, 17, BRIONNE
@@ -8433,7 +8433,7 @@ endc
 	learnset 40, MOONBLAST
 	learnset 44, CAPTIVATE
 	learnset 45, ENERGY_BALL
-	learnset 50, DREAM_EATER
+	learnset 50, DREAM_EATER_AEROBLAST
 	learnset 55, CHARM
 
 	evos_attacks Gallade

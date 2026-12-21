@@ -3,7 +3,7 @@ _CheckContactMove::
 	farcall GetUserItemAfterUnnerve
 	ld a, b
 	cp HELD_PROTECTIVE_PADS
-	jr z, .protective_pads
+	jmp z, .protective_pads
 	cp HELD_PUNCHING_GLOVE
 	jr nz, .not_punching_glove
 	farcall IsPunchingMove
@@ -40,13 +40,15 @@ _CheckContactMove::
 .not_ice_shard
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jr nz, .not_crabhammer
-	; Shadow Bone, Triple Arrows and Aqua Cutter (Crabhammer's slot for their
-	; users) don't make contact
+	; Shadow Bone, Triple Arrows, Aqua Cutter and Sacred Fire (Crabhammer's
+	; slot for their users) don't make contact
 	farcall CheckUserIsShadowBoneUser
 	ret c
 	farcall CheckUserIsTripleArrowsUser
 	ret c
 	farcall CheckUserIsAquaCutterUser
+	ret c
+	farcall CheckUserIsSacredFireUser
 	ret c
 	ld a, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jr .not_shadow_bone

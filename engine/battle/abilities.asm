@@ -363,7 +363,10 @@ AnticipationAbility:
 	ld de, wEnemyMoveStruct
 .got_move_struct
 	pop af
+	push af
 	call GetFixedMoveStruct
+	pop bc ; b = move
+	farcall AdjustLoadedMoveStruct
 	; Ignore status moves. Don't ignore Counter/Mirror Coat (counterintuitive)
 	ld a, BATTLE_VARS_MOVE_CATEGORY
 	call GetBattleVar

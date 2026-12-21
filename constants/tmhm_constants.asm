@@ -130,7 +130,7 @@ ENDM
 	add_mt COUNTER      ; $56
 	add_mt DEFENSE_CURL_WITHDRAW_HARDEN ; $57
 	add_mt DOUBLE_EDGE  ; $58
-	add_mt DREAM_EATER  ; $59
+	add_mt DREAM_EATER_AEROBLAST  ; $59
 	add_mt EARTH_POWER  ; $5a
 	add_mt ENDURE       ; $5b
 	add_mt FIRE_PUNCH_FIRE_FANG   ; $5c

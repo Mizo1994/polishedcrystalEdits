@@ -459,8 +459,8 @@ GetMoveDesc:
 .not_power_whip
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jr nz, .not_crabhammer
-	; Crabhammer's slot doubles as Triple Arrows, Shadow Bone, Aqua Cutter and
-	; High Horsepower
+	; Crabhammer's slot doubles as Triple Arrows, Shadow Bone, Aqua Cutter,
+	; High Horsepower and Sacred Fire
 	farcall GetCrabhammerFormIndex
 	and a
 	ld hl, CrabhammerDescription
@@ -474,7 +474,10 @@ GetMoveDesc:
 	dec a
 	ld hl, AquaCutterDescription
 	ret z
+	dec a
 	ld hl, HighHorsepowerDescription
+	ret z
+	ld hl, SacredFireDescription
 	ret
 
 .not_crabhammer
@@ -700,6 +703,17 @@ GetMoveDesc:
 	ret
 
 .not_zap_cannon
+	cp DREAM_EATER_AEROBLAST
+	jr nz, .not_dream_eater
+	; Dream Eater's slot doubles as Aeroblast
+	farcall GetDreamEaterFormIndex
+	and a
+	ld hl, DreamEaterDescription
+	ret z
+	ld hl, AeroblastDescription
+	ret
+
+.not_dream_eater
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

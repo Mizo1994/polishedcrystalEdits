@@ -70,6 +70,8 @@ INCLUDE "data/pokemon/ominous_wind_users.asm"
 INCLUDE "data/pokemon/dire_claw_users.asm"
 INCLUDE "data/pokemon/parabolic_charge_users.asm"
 INCLUDE "data/pokemon/light_of_ruin_users.asm"
+INCLUDE "data/pokemon/sacred_fire_users.asm"
+INCLUDE "data/pokemon/aeroblast_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -290,6 +292,34 @@ CheckUserIsHighHorsepowerUser::
 	pop hl
 	ret
 
+CheckUserIsSacredFireUser::
+; Carry if the Pokemon using the current move is a Sacred Fire user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, SacredFireUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserIsAeroblastUser::
+; Carry if the Pokemon using the current move is an Aeroblast user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, AeroblastUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 CheckUserIsBitterMaliceUser::
 ; Carry if the Pokemon using the current move is a Bitter Malice user.
 ; Preserves bc, de and hl.
@@ -415,6 +445,21 @@ CheckDireClawSleep::
 	and a
 	ret
 
+AdjustLoadedMoveStruct::
+; Apply AdjustBattleMoveType to a move struct that was just loaded with
+; GetFixedMoveStruct for the Pokemon whose turn it is (AI scoring,
+; Anticipation), so shared slots are judged as the variant it really uses.
+; input: b = move. Preserves [wNamedObjectIndex].
+	ld a, [wNamedObjectIndex]
+	push af
+	ld a, b
+	ld [wNamedObjectIndex], a
+	call GetMoveUserSpeciesForm
+	call AdjustBattleMoveType
+	pop af
+	ld [wNamedObjectIndex], a
+	ret
+
 AdjustBattleMoveType:
 ; Some moves have a different type and accuracy depending on the Pokemon using
 ; them (see MoveStatVariants). Update the move struct being built.
@@ -440,6 +485,12 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp ZAP_CANNON_LIGHT_OF_RUIN
 	call z, .LightOfRuin
+	ld a, [wNamedObjectIndex]
+	cp DREAM_EATER_AEROBLAST
+	call z, .Aeroblast
+	ld a, [wNamedObjectIndex]
+	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	call z, .SacredFire
 	ld a, [wNamedObjectIndex]
 	cp SEISMIC_TOSS_NIGHT_SHADE
 	call z, .NightShade
@@ -532,6 +583,24 @@ AdjustBattleMoveType:
 	add hl, de
 	ld [hl], 0
 	pop de
+	ret
+
+.Aeroblast:
+; Dream Eater's slot used as Aeroblast: a plain hit that works on awake targets
+; and doesn't drain HP. Preserves de.
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld [hl], EFFECT_NORMAL_HIT
+	ret
+
+.SacredFire:
+; Crabhammer's slot used as Sacred Fire: burns with the slot's 50% chance. The
+; slot's other variants also get here and keep their effect. Preserves de.
+	call CheckUserIsSacredFireUser
+	ret nc
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld [hl], EFFECT_SACRED_FIRE
 	ret
 
 .TwinBeam:
@@ -669,6 +738,12 @@ MoveStatVariants:
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw HighHorsepowerUsers
 	db GROUND, 95
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	dw SacredFireUsers
+	db FIRE, 95
+	db DREAM_EATER_AEROBLAST
+	dw AeroblastUsers
+	db FLYING, 95
 	db HYDRO_PUMP_ARMOR_CANNON
 	dw ArmorCannonUsers
 	db FIRE, 100
@@ -938,15 +1013,18 @@ INCLUDE "data/moves/critical_hit_moves.asm"
 
 CheckHighCritMove::
 ; Carry if the current move has a high critical hit ratio. Crabhammer's slot
-; does, except as Shadow Bone or High Horsepower; Drill Peck's slot does,
-; except as Meteor Mash or Raging Bull; Flame Charge's slot does only as
-; Esper Wing; Mud-Slap's slot does only as Twin Beam.
+; does, except as Shadow Bone, High Horsepower or Sacred Fire; Dream Eater's
+; slot does only as Aeroblast; Drill Peck's slot does, except as Meteor Mash or
+; Raging Bull; Flame Charge's slot does only as Esper Wing; Mud-Slap's slot
+; does only as Twin Beam.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp FLAME_CHARGE_ESPER_WING
 	jmp z, CheckUserIsEsperWingUser
 	cp MUD_SLAP_TWIN_BEAM
 	jmp z, CheckUserIsTwinBeamUser
+	cp DREAM_EATER_AEROBLAST
+	jmp z, CheckUserIsAeroblastUser
 	push af
 	ld hl, CriticalHitMoves
 	call IsInByteArray
@@ -970,13 +1048,16 @@ CheckHighCritMove::
 	ret nc
 	call CheckUserIsHighHorsepowerUser
 	ccf
+	ret nc
+	call CheckUserIsSacredFireUser
+	ccf
 	ret
 
 CheckUserUsesTripleArrows:
 ; Carry if the current move is Crabhammer's slot used for a move with the 30%
-; flinch chance: Triple Arrows and plain Crabhammer, but not Shadow Bone or
-; Aqua Cutter. High Horsepower users also get carry here; their chance is 20%
-; (see BattleCommand_posthiteffects).
+; flinch chance: Triple Arrows and plain Crabhammer, but not Shadow Bone,
+; Aqua Cutter or Sacred Fire. High Horsepower users also get carry here;
+; their chance is 20% (see BattleCommand_posthiteffects).
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
@@ -993,6 +1074,11 @@ CheckUserUsesTripleArrows:
 	pop bc
 	jr c, .no
 	ld hl, AquaCutterUsers
+	push bc
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	jr c, .no
+	ld hl, SacredFireUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr c, .no
 	scf
@@ -1631,6 +1717,10 @@ MoveNameVariants:
 	dw TripleArrowsUsers, .TripleArrows
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw HighHorsepowerUsers, .HighHorsepower
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	dw SacredFireUsers, .SacredFire
+	db DREAM_EATER_AEROBLAST
+	dw AeroblastUsers, .Aeroblast
 	db HYDRO_PUMP_ARMOR_CANNON
 	dw ArmorCannonUsers, .ArmorCannon
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
@@ -1768,6 +1858,8 @@ MoveNameVariants:
 .DireClaw:    db "Dire Claw@"
 .ParabolicCharge: db "ParabolicZap@"
 .LightOfRuin: db "LightofRuin@"
+.SacredFire:  db "Sacred Fire@"
+.Aeroblast:   db "Aeroblast@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1863,7 +1955,7 @@ GetDrillPeckFormIndex::
 	add a
 	ret nz
 	ld hl, LeafBladeUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetLeechLifeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Leech Life, 1 Horn Leech,
@@ -1897,7 +1989,7 @@ GetFlameChargeFormIndex::
 
 GetCrabhammerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Crabhammer, 1 Triple Arrows,
-; 2 Shadow Bone, 3 Aqua Cutter, 4 High Horsepower.
+; 2 Shadow Bone, 3 Aqua Cutter, 4 High Horsepower, 5 Sacred Fire.
 	ld a, [wListMovesSpecies]
 	ld c, a
 	ld a, [wListMovesForm]
@@ -1920,9 +2012,15 @@ GetCrabhammerFormIndex::
 	pop bc
 	ld a, 3
 	ret c
+	push bc
 	ld hl, HighHorsepowerUsers
 	call GetSpeciesAndFormIndexFromHL
+	pop bc
 	ld a, 4
+	ret c
+	ld hl, SacredFireUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 5
 	ret c
 	xor a
 	ret
@@ -2000,6 +2098,11 @@ GetScaryFaceFormIndex::
 GetZapCannonFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Zap Cannon, 1 Light of Ruin.
 	ld hl, LightOfRuinUsers
+	jr GetListMovesFormIndex
+
+GetDreamEaterFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Dream Eater, 1 Aeroblast.
+	ld hl, AeroblastUsers
 	jr GetListMovesFormIndex
 
 GetMudSlapFormIndex::
@@ -2184,8 +2287,15 @@ CheckBattleAnimSubstitution::
 	call .check_species_list
 	ld de, ANIM_HIGH_HORSEPOWER
 	ld hl, HighHorsepowerUsers
+	call .check_species_list
+	ld de, ANIM_SACRED_FIRE
+	ld hl, SacredFireUsers
 	jp .check_species_list
 .not_crabhammer
+	cp DREAM_EATER_AEROBLAST
+	ld de, ANIM_AEROBLAST
+	ld hl, AeroblastUsers
+	jp z, .check_species_list
 	cp DIG_PHANTOM_FORCE_DIVE
 	jr nz, .not_dig
 	ld de, ANIM_PHANTOM_FORCE
