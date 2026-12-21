@@ -384,6 +384,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp ZAP_CANNON_LIGHT_OF_RUIN
 	call z, .LightOfRuin
+	ld a, [wNamedObjectIndex]
+	cp SEISMIC_TOSS_NIGHT_SHADE
+	call z, .NightShade
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVarAddr
@@ -420,6 +423,15 @@ AdjustBattleMoveType:
 .got_lumina_chance
 	ld [hl], 30
 	pop bc
+	ret
+
+.NightShade:
+; Seismic Toss's slot used as Night Shade is a special move (it was already
+; shown as one), so abilities that react to physical hits ignore it. Damage
+; is level-based either way. Preserves de.
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVarAddr
+	ld [hl], SPECIAL
 	ret
 
 .LightOfRuin:
@@ -882,6 +894,32 @@ CheckTripleArrowsFlinch::
 	and a
 	ret
 
+CheckUserIsAquaCutterUser::
+; Carry if the user's Crabhammer is Aqua Cutter. Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, AquaCutterUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserIsNightShadeUser::
+; Carry if the user's Seismic Toss is Night Shade. Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, NightShadeUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 CheckUserIsEsperWingUser::
 ; Carry if the user's Flame Charge is Esper Wing (high critical hit ratio).
 	ld hl, wBattleMonSpecies
@@ -973,9 +1011,9 @@ CheckUserMoveIsSound::
 
 CheckUserMoveIsMirrorShot::
 ; Carry if the user's current move is Octazooka's slot used as Mirror Shot,
-; or Zap Cannon's slot used as Light of Ruin (neither is a bullet/launcher
-; move, so Bulletproof doesn't block them and Mega Launcher doesn't boost
-; them). Preserves bc, de and hl.
+; Zap Cannon's slot used as Light of Ruin or Dragon Pulse's slot used as
+; Pollen Puff (none is a bullet/launcher move, so Bulletproof doesn't block
+; them and Mega Launcher doesn't boost them). Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
@@ -986,6 +1024,9 @@ CheckUserMoveIsMirrorShot::
 	jr z, .check_users
 	ld de, LightOfRuinUsers
 	cp ZAP_CANNON_LIGHT_OF_RUIN
+	jr z, .check_users
+	ld de, PollenPuffUsers
+	cp DRAGON_PULSE_POLLEN_PUFF
 	jr nz, .no
 .check_users
 	push de

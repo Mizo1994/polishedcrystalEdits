@@ -1928,9 +1928,16 @@ IsPunchingMove:
 ; Returns z if the used move is a punching move, otherwise nz|nc.
 ; Fury Strikes counts as one (Comet Punch) for CometPunchUsers, Ice Shard
 ; (Bullet Punch) for BulletPunchUsers, Shadow Sneak (Mach Punch) for
-; MachPunchUsers and Drill Peck (Meteor Mash) for MeteorMashUsers.
+; MachPunchUsers and Drill Peck (Meteor Mash) for MeteorMashUsers. The
+; elemental punches are not punches for ElemFangUsers (they're fangs).
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
+	cp FIRE_PUNCH_FIRE_FANG
+	jr z, .elem_punch
+	cp ICE_PUNCH_ICE_FANG
+	jr z, .elem_punch
+	cp THUNDERPUNCH_THUNDER_FANG
+	jr z, .elem_punch
 	cp FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	jr z, .fury_strikes
 	cp ICE_SHARD_BULLET_PUNCH
@@ -1943,6 +1950,19 @@ IsPunchingMove:
 	call IsInByteArray
 	sbc a
 	inc a
+	ret
+
+.elem_punch
+	push bc
+	push de
+	call GetMoveUserSpeciesForm
+	ld hl, ElemFangUsers
+	farcall CheckSpeciesInList
+	pop de
+	pop bc
+	; z (punch) if not a fang user, nz|nc if a fang user
+	sbc a
+	and a
 	ret
 
 .bullet_punch
@@ -2021,15 +2041,14 @@ StrongJawAbility:
 	jr c, .boost
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
-	cp IRON_HEAD_HYPER_FANG
-	jr z, .hyper_fang
 	cp THUNDERPUNCH_THUNDER_FANG
 	jr z, .elem_fang
 	cp FIRE_PUNCH_FIRE_FANG
 	jr z, .elem_fang
 	cp ICE_PUNCH_ICE_FANG
+	jr z, .elem_fang
+	cp IRON_HEAD_HYPER_FANG
 	ret nz
-.hyper_fang
 	ld hl, HyperFangUsers
 	jr .check_users
 .elem_fang
