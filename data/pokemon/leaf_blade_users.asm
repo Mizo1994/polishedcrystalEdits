@@ -20,4 +20,5 @@ LeafBladeUsers:
 	dp CELEBI
 	dp SKIDDO
 	dp GOGOAT
+	dp LILLIGANT, HISUIAN_FORM
 	dw 0

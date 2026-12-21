@@ -7,4 +7,5 @@ VictoryDanceUsers:
 	dp LOPUNNY
 	dp HITMONTOP
 	dp DECIDUEYE, HISUIAN_FORM
+	dp LILLIGANT, HISUIAN_FORM
 	dw 0

@@ -458,6 +458,8 @@ PokedexDataPointerTable:
 	dba JangmoOPokedexEntry
 	dba HakamoOPokedexEntry
 	dba KommoOPokedexEntry
+	dba PetililPokedexEntry
+	dba LilligantPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry
@@ -512,6 +514,7 @@ PokedexDataPointerTable:
 	dba DecidueyeHisuianPokedexEntry
 	dba BraviaryHisuianPokedexEntry
 	dba AvaluggHisuianPokedexEntry
+	dba LilligantHisuianPokedexEntry
 
 	dba WooperPaldeanPokedexEntry
 	dba TaurosPaldeanPokedexEntry

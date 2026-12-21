@@ -457,4 +457,6 @@ NewPokedexOrder:
 	dp JANGMO_O
 	dp HAKAMO_O
 	dp KOMMO_O
+	dp PETILIL
+	dp LILLIGANT
 	assert_table_length NUM_POKEMON

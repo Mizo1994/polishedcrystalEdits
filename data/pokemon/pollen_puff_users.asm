@@ -20,4 +20,6 @@ PollenPuffUsers:
 	dp FLABEBE
 	dp FLOETTE
 	dp FLORGES
+	dp PETILIL
+	dp LILLIGANT
 	dw 0

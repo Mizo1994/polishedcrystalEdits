@@ -457,6 +457,8 @@ BitmasksPointers:
 	dw JangmoOBitmasks
 	dw HakamoOBitmasks
 	dw KommoOBitmasks
+	dw PetililBitmasks
+	dw LilligantBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks
@@ -577,6 +579,7 @@ BitmasksPointers:
 	dw DecidueyeHisuianBitmasks
 	dw BraviaryHisuianBitmasks
 	dw AvaluggHisuianBitmasks
+	dw LilligantHisuianBitmasks
 
 	dw WooperPaldeanBitmasks
 	dw TaurosPaldeanBitmasks

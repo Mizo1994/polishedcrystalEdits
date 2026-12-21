@@ -461,6 +461,8 @@ MiniIconPointers:
 	mini_icon JangmoO
 	mini_icon HakamoO
 	mini_icon KommoO
+	mini_icon Petilil
+	mini_icon Lilligant
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB
@@ -566,6 +568,7 @@ endr
 	mini_icon DecidueyeHisuian
 	mini_icon BraviaryHisuian
 	mini_icon AvaluggHisuian
+	mini_icon LilligantHisuian
 
 	mini_icon WooperPaldean
 	mini_icon TaurosPaldean

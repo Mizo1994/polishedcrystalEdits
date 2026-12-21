@@ -6,6 +6,8 @@ FlashUsers:
 	dp AMPHAROS
 	dp BAYLEEF
 	dp BELLOSSOM
+	dp PETILIL
+	dp LILLIGANT
 	dp BLISSEY
 	dp BULBASAUR
 	dp CHANSEY

@@ -10329,6 +10329,66 @@ endc
 	learnset 68, BULK_UP ; Clangorous Soul → stat boost
 	learnset 76, HYPER_VOICE ; Boomburst
 
+	evos_attacks Petilil
+	evo_data EVOLVE_ITEM, SUN_STONE, LILLIGANT, PLAIN_FORM
+	evo_data EVOLVE_ITEM, SHINY_STONE, LILLIGANT, HISUIAN_FORM
+	learnset 1, ABSORB
+	learnset 1, GROWTH_WORK_UP
+	learnset 4, LEECH_SEED
+	learnset 8, SLEEP_POWDER
+	learnset 10, MEGA_DRAIN
+	learnset 13, HEALINGLIGHT ; Synthesis
+	learnset 16, RAZOR_LEAF ; Magical Leaf → Razor Leaf
+	learnset 19, STUN_SPORE
+	learnset 22, CHARM
+	learnset 25, GIGA_DRAIN
+	learnset 28, HEAL_BELL ; Aromatherapy → Heal Bell
+	learnset 32, ENERGY_BALL
+	learnset 36, SUNNY_DAY
+	learnset 40, ENCORE ; Entrainment/After You → Encore
+	learnset 44, OVERHEAT_LEAF_DRACO ; Leaf Storm
+
+	evos_attacks LilligantPlain
+	learnset 1, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY ; Quiver Dance
+	learnset 1, PETAL_DANCE
+	learnset 1, ABSORB
+	learnset 1, GROWTH_WORK_UP
+	learnset 1, LEECH_SEED
+	learnset 1, SLEEP_POWDER
+	learnset 10, MEGA_DRAIN
+	learnset 13, HEALINGLIGHT ; Synthesis
+	learnset 16, RAZOR_LEAF
+	learnset 19, STUN_SPORE
+	learnset 22, CHARM
+	learnset 25, GIGA_DRAIN
+	learnset 28, HEAL_BELL
+	learnset 32, ENERGY_BALL
+	learnset 36, DRAGON_PULSE_POLLEN_PUFF ; Pollen Puff
+	learnset 40, DAZZLINGLEAM ; Alluring Voice → Dazzling Gleam
+	learnset 44, OVERHEAT_LEAF_DRACO ; Leaf Storm
+	learnset 50, PETAL_DANCE
+
+	evos_attacks LilligantHisuian
+	learnset 1, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY ; Victory Dance
+	learnset 1, DOUBLE_KICK
+	learnset 1, ABSORB
+	learnset 1, GROWTH_WORK_UP
+	learnset 1, LEECH_SEED
+	learnset 1, SLEEP_POWDER
+	learnset 10, MEGA_DRAIN
+	learnset 13, HEALINGLIGHT ; Synthesis
+	learnset 16, LOW_KICK
+	learnset 19, STUN_SPORE
+	learnset 22, AERIAL_ACE ; Acrobatics-style kick → Aerial Ace
+	learnset 25, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Leaf Blade
+	learnset 29, DRAIN_PUNCH
+	learnset 33, HI_JUMP_KICK ; Axe Kick → Hi Jump Kick
+	learnset 37, SUNNY_DAY
+	learnset 41, SWORDS_DANCE
+	learnset 45, CLOSE_COMBAT
+	learnset 50, POWER_WHIP_WOOD_HAMMER ; Power Whip
+	learnset 55, OVERHEAT_LEAF_DRACO ; Leaf Storm
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

@@ -462,4 +462,6 @@ endc
 	db   5,  34 ; Jangmo-o
 	db  35,  44 ; Hakamo-o
 	db  45, 100 ; Kommo-o
+	db   5,  40 ; Petilil
+	db  20, 100 ; Lilligant
 	assert_table_length NUM_SPECIES

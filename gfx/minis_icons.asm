@@ -2222,6 +2222,21 @@ KommoOMini::     INCBIN "gfx/minis/kommo_o.2bpp.lzp"
 KommoOMiniMask:: INCBIN "gfx/minis/kommo_o_mask.1bpp.lzp"
 KommoOIcon::     INCBIN "gfx/icons/kommo_o.2bpp.lzp"
 
+SECTION "Petilil Mini Icon", ROMX
+PetililMini::     INCBIN "gfx/minis/petilil.2bpp.lzp"
+PetililMiniMask:: INCBIN "gfx/minis/petilil_mask.1bpp.lzp"
+PetililIcon::     INCBIN "gfx/icons/petilil.2bpp.lzp"
+
+SECTION "Lilligant Mini Icon", ROMX
+LilligantMini::     INCBIN "gfx/minis/lilligant.2bpp.lzp"
+LilligantMiniMask:: INCBIN "gfx/minis/lilligant_mask.1bpp.lzp"
+LilligantIcon::     INCBIN "gfx/icons/lilligant.2bpp.lzp"
+
+SECTION "LilligantHisuian Mini Icon", ROMX
+LilligantHisuianMini::     INCBIN "gfx/minis/lilligant_hisuian.2bpp.lzp"
+LilligantHisuianMiniMask:: INCBIN "gfx/minis/lilligant_hisuian_mask.1bpp.lzp"
+LilligantHisuianIcon::     INCBIN "gfx/icons/lilligant_hisuian.2bpp.lzp"
+
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"

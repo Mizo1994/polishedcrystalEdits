@@ -461,6 +461,8 @@ PokemonPicPointers::
 	pics JangmoO
 	pics HakamoO
 	pics KommoO
+	pics Petilil
+	pics Lilligant
 	assert_table_length NUM_SPECIES
 
 	pics UnownB
@@ -581,6 +583,7 @@ PokemonPicPointers::
 	pics DecidueyeHisuian
 	pics BraviaryHisuian
 	pics AvaluggHisuian
+	pics LilligantHisuian
 
 	pics WooperPaldean
 	pics TaurosPaldean

@@ -458,4 +458,6 @@ PokemonNames::
 	rawchar "Jangmo-o@@"
 	rawchar "Hakamo-o@@"
 	rawchar "Kommo-o@@@"
+	rawchar "Petilil@@@"
+	rawchar "Lilligant@"
 	assert_table_length NUM_SPECIES + 1

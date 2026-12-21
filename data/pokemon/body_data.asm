@@ -464,6 +464,8 @@ PokemonBodyData:
 	body_data   6,  297, QUADRUPED,    GRAY   ; JANGMO_O
 	body_data  12,  470, BIPEDAL_TAIL, GRAY   ; HAKAMO_O
 	body_data  16,  782, BIPEDAL_TAIL, GRAY   ; KOMMO_O
+	body_data   5,   66, HEAD_LEGS,    GREEN  ; PETILIL
+	body_data  11,  163, BIPEDAL,      GREEN  ; LILLIGANT
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)
@@ -518,6 +520,7 @@ PokemonBodyData:
 	body_data  16,  370, WINGS,       RED    ; DECIDUEYE (HISUIAN_FORM)
 	body_data  17,  434, WINGS,       RED    ; BRAVIARY (HISUIAN_FORM)
 	body_data  14, 2624, QUADRUPED,   BLUE   ; AVALUGG (HISUIAN_FORM)
+	body_data  12,  192, BIPEDAL,      GREEN  ; LILLIGANT (HISUIAN_FORM)
 
 	body_data   4,  110, HEAD_LEGS,    BROWN  ; WOOPER (PALDEAN_FORM)
 	body_data  14, 1150, QUADRUPED,    BLACK  ; TAUROS (PALDEAN_FORM)

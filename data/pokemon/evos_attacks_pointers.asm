@@ -468,6 +468,8 @@ EvosAttacksPointers::
 	evos_attacks_ptr JangmoOEvosAttacks
 	evos_attacks_ptr HakamoOEvosAttacks
 	evos_attacks_ptr KommoOEvosAttacks
+	evos_attacks_ptr PetililEvosAttacks
+	evos_attacks_ptr LilligantPlainEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks
@@ -522,6 +524,7 @@ EvosAttacksPointers::
 	evos_attacks_ptr DecidueyeHisuianEvosAttacks
 	evos_attacks_ptr BraviaryHisuianEvosAttacks
 	evos_attacks_ptr AvaluggHisuianEvosAttacks
+	evos_attacks_ptr LilligantHisuianEvosAttacks
 
 	evos_attacks_ptr WooperPaldeanEvosAttacks
 	evos_attacks_ptr TaurosPaldeanEvosAttacks

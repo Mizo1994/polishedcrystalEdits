@@ -464,4 +464,6 @@ PokemonCries::
 	mon_cry CRY_RAIKOU,      $0a0,   $0b0 ; Jangmo-o
 	mon_cry CRY_RAIKOU,      $040,   $0e0 ; Hakamo-o
 	mon_cry CRY_RAIKOU,     -$020,   $120 ; Kommo-o
+	mon_cry CRY_BELLOSSOM,     $0c0,   $0a0 ; Petilil
+	mon_cry CRY_BELLOSSOM,     $020,   $120 ; Lilligant
 	assert_table_length NUM_SPECIES
