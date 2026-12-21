@@ -14,7 +14,6 @@ BattleAnimFrameData:
 	dw .Frameset_0b ; 0b
 	dw .Frameset_0c ; 0c
 	dw .Frameset_0d ; 0d
-	dw .Frameset_0e ; 0e
 	dw .Frameset_0f ; 0f
 	dw .Frameset_10 ; 10
 	dw .Frameset_Burned                  ; BATTLEANIMFRAMESET_BURNED
@@ -39,7 +38,6 @@ BattleAnimFrameData:
 	dw .Frameset_24 ; 24
 	dw .Frameset_25 ; 25
 	dw .Frameset_26 ; 26
-	dw .Frameset_27 ; 27
 	dw .Frameset_28 ; 28
 	dw .Frameset_29 ; 29
 	dw .Frameset_2a ; 2a
@@ -72,9 +70,7 @@ BattleAnimFrameData:
 	dw .Frameset_45 ; 45
 	dw .Frameset_46 ; 46
 	dw .Frameset_47 ; 47
-	dw .Frameset_RazorWind1 ; 48
 	dw .Frameset_RazorWind2 ; 49
-	dw .Frameset_4a ; 4a
 	dw .Frameset_4b ; 4b
 	dw .Frameset_4c ; 4c
 	dw .Frameset_4d ; 4d
@@ -156,7 +152,6 @@ BattleAnimFrameData:
 	dw .Frameset_CutLongUpRight ; 9b (Leaf Blade)
 	dw .Frameset_Imp                     ; BATTLEANIMFRAMESET_IMP
 	dw .Frameset_ImpFlipped              ; BATTLEANIMFRAMESET_IMP_FLIPPED
-	dw .Frameset_Cherub                  ; BATTLEANIMFRAMESET_CHERUB
 	dw .Frameset_9f ; 9f
 	dw .Frameset_a0 ; a0
 	dw .Frameset_a1 ; a1
@@ -215,7 +210,6 @@ BattleAnimFrameData:
 	dw .Frameset_Berry ; d3
 	dw .Frameset_StatUp ; d4
 	dw .Frameset_StatDown ; d5
-	dw .Frameset_SparkleLong             ; BATTLEANIMFRAMESET_SPARKLE_LONG
 	dw .Frameset_FlashCannonChargeOrb    ; BATTLEANIMFRAMESET_FLASH_CANNON_CHARGE_ORB
 	dw .Frameset_SlowGrowingGlow         ; BATTLEANIMFRAMESET_SLOW_GROWING_GLOW
 	dw .Frameset_FlashCannonSparks       ; BATTLEANIMFRAMESET_FLASH_CANNON_SPARKS
@@ -231,7 +225,6 @@ BattleAnimFrameData:
 	dw .Frameset_BouncingMushroom        ; BATTLEANIMFRAMESET_BOUNCING_MUSHROOM
 	dw .Frameset_MediumHorn              ; BATTLEANIMFRAMESET_MEDIUM_HORN
 	dw .Frameset_Minimize                ; BATTLEANIMFRAMESET_MINIMIZE
-	dw .Frameset_IcicleCrash             ; BATTLEANIMFRAMESET_ICICLE_CRASH
 	dw .Frameset_EnergyOrbLong           ; BATTLEANIMFRAMESET_ENERGY_ORB_LONG
 	dw .Frameset_VoltSwitch              ; BATTLEANIMFRAMESET_VOLT_SWITCH
 	dw .Frameset_DischargeSparksN        ; BATTLEANIMFRAMESET_DISCHARGE_SPARKS_N
@@ -247,7 +240,6 @@ BattleAnimFrameData:
 	dw .Frameset_RockPolish5DegRYFlip ; BATTLEANIMFRAMESET_ROCK_POLISH_5_DEG_R_Y_FLIP
 	dw .Frameset_RockPolish45DegRYFlip ; BATTLEANIMFRAMESET_ROCK_POLISH_45_DEG_R_Y_FLIP
 	dw .Frameset_RockPolish85DegRYFlip ; BATTLEANIMFRAMESET_ROCK_POLISH_85_DEG_R_Y_FLIP
-	dw .Frameset_SteamPuffSmall ; BATTLEANIMFRAMESET_STEAM_PUFF_SMALL
 	dw .Frameset_RockPolish5DegR ; BATTLEANIMFRAMESET_ROCK_POLISH_5DEG_R
 	dw .Frameset_RockPolish45DegR ; BATTLEANIMFRAMESET_ROCK_POLISH_45DEG_R
 	dw .Frameset_RockPolish85DegR ; BATTLEANIMFRAMESET_ROCK_POLISH_85DEG_R
@@ -413,10 +405,6 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_0A,  7
 	battleoamend
 
-.Frameset_0e:
-	battleoamframe BATTLEANIMOAMSET_0A,  8
-	battleoamend
-
 .Frameset_0f:
 	battleoamframe BATTLEANIMOAMSET_0A,  4
 	battleoamframe BATTLEANIMOAMSET_0E,  4
@@ -570,10 +558,6 @@ BattleAnimFrameData:
 
 .Frameset_26:
 	battleoamframe BATTLEANIMOAMSET_24,  8
-	battleoamend
-
-.Frameset_27:
-	battleoamframe BATTLEANIMOAMSET_25,  8
 	battleoamend
 
 .Frameset_28:
@@ -761,15 +745,6 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_57,  4, B_OAM_XFLIP, B_OAM_YFLIP
 	battleoamdelete
 
-.Frameset_RazorWind1:
-	battleoamframe BATTLEANIMOAMSET_56,  1
-	battleoamframe BATTLEANIMOAMSET_57,  1
-	battleoamframe BATTLEANIMOAMSET_58,  1
-	battleoamframe BATTLEANIMOAMSET_57,  1, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLEANIMOAMSET_58,  1, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLEANIMOAMSET_57,  2
-	battleoamdelete
-
 .Frameset_RazorWind2:
 	battleoamframe BATTLEANIMOAMSET_56,  1, B_OAM_XFLIP, B_OAM_YFLIP
 	battleoamframe BATTLEANIMOAMSET_57,  1, B_OAM_XFLIP, B_OAM_YFLIP
@@ -778,13 +753,6 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_58,  1
 	battleoamframe BATTLEANIMOAMSET_57,  2, B_OAM_XFLIP, B_OAM_YFLIP
 	battleoamdelete
-
-.Frameset_4a:
-	battleoamframe BATTLEANIMOAMSET_57,  1, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLEANIMOAMSET_58,  1, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLEANIMOAMSET_57,  1
-	battleoamframe BATTLEANIMOAMSET_58,  1
-	battleoamrestart
 
 .Frameset_4b:
 	battleoamframe BATTLEANIMOAMSET_59,  1
@@ -1219,10 +1187,6 @@ ENDR
 	battleoamframe BATTLEANIMOAMSET_B8, 32, B_OAM_XFLIP
 	battleoamend
 
-.Frameset_Cherub:
-	battleoamframe BATTLEANIMOAMSET_A3, 32
-	battleoamend
-
 .Frameset_9f:
 	battleoamframe BATTLEANIMOAMSET_BA, 32
 	battleoamend
@@ -1586,11 +1550,6 @@ ENDR
 	battleoamframe BATTLEANIMOAMSET_STAT, 16, B_OAM_YFLIP
 	battleoamdelete
 
-.Frameset_SparkleLong:
-	battleoamframe BATTLEANIMOAMSET_14,  3
-	battleoamframe BATTLEANIMOAMSET_15,  3
-	battleoamrestart
-
 .Frameset_FlashCannonChargeOrb:
 	battleoamwait 24
 	battleoamframe BATTLEANIMOAMSET_20,  4
@@ -1710,10 +1669,6 @@ ENDR
 
 .Frameset_Minimize:
 	battleoamframe BATTLEANIMOAMSET_14,  6
-	battleoamdelete
-
-.Frameset_IcicleCrash:
-	battleoamframe BATTLEANIMOAMSET_ICICLE_CRASH, 32
 	battleoamdelete
 
 .Frameset_EnergyOrbLong:
@@ -1852,10 +1807,6 @@ ENDR
 
 .Frameset_ShockWaveSparks:
 	battleoamframe BATTLEANIMOAMSET_82,  8
-	battleoamend
-
-.Frameset_SteamPuffSmall:
-	battleoamframe BATTLEANIMOAMSET_20,  2
 	battleoamend
 
 .Frameset_RockPolish5DegR:
