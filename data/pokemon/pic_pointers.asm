@@ -469,6 +469,8 @@ PokemonPicPointers::
 	pics Lurantis
 	pics Poochyena
 	pics Mightyena
+	pics Zangoose
+	pics Seviper
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

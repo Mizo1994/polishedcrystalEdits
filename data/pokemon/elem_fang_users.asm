@@ -70,4 +70,5 @@ ElemFangUsers:
 	dp RATICATE
 	dp POOCHYENA
 	dp MIGHTYENA
+	dp SEVIPER
 	dw 0

@@ -1520,7 +1520,7 @@
 	wildmon 55, PARASECT
 	wildmon 59, TAUROS, PALDEAN_FORM
 	wildmon 60, NIDOKING
-	wildmon 58, FALINKS
+	wildmon 58, ZANGOOSE
 	wildmon 57, HAKAMO_O
 	; day
 	wildmon 55, PARAS
@@ -1528,7 +1528,7 @@
 	wildmon 55, PARASECT
 	wildmon 59, TAUROS, PALDEAN_FORM
 	wildmon 60, NIDOKING
-	wildmon 58, FALINKS
+	wildmon 58, ZANGOOSE
 	wildmon 60, LUCARIO
 	; nite
 	wildmon 55, PARAS
@@ -1536,7 +1536,7 @@
 	wildmon 55, PARASECT
 	wildmon 59, TAUROS, PALDEAN_FORM
 	wildmon 60, NIDOKING
-	wildmon 58, FALINKS
+	wildmon 58, ZANGOOSE
 	wildmon 60, KOMMO_O
 	end_grass_wildmons
 
@@ -1548,7 +1548,7 @@
 	wildmon 60, RHYDON
 	wildmon 60, CHANSEY
 	wildmon 59, PINSIR
-	wildmon 60, GOLISOPOD
+	wildmon 58, SEVIPER
 	wildmon 58, METANG
 	; day
 	wildmon 55, VENONAT
@@ -1556,7 +1556,7 @@
 	wildmon 60, RHYDON
 	wildmon 60, CHANSEY
 	wildmon 59, PINSIR
-	wildmon 60, GOLISOPOD
+	wildmon 58, SEVIPER
 	wildmon 58, METANG
 	; nite
 	wildmon 55, VENONAT
@@ -1564,7 +1564,7 @@
 	wildmon 60, RHYDON
 	wildmon 60, KANGASKHAN
 	wildmon 59, PINSIR
-	wildmon 60, GOLISOPOD
+	wildmon 58, SEVIPER
 	wildmon 58, METANG
 	end_grass_wildmons
 

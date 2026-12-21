@@ -469,6 +469,8 @@ OverworldMonIconColors::
 	iconpal PINK_RED, ORANGE_RED ; LURANTIS
 	iconpal TAN_GRAY, TAN_BROWN ; POOCHYENA
 	iconpal TAN_GRAY, TAN_BROWN ; MIGHTYENA
+	iconpal WHITE_RED, WHITE_BLUE ; ZANGOOSE
+	iconpal YELLOW_BLACK, YELLOW_TEAL ; SEVIPER
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1

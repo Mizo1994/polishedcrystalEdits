@@ -5206,3 +5206,23 @@ MightyenaPokedexEntry::
 	page "It howls before"
 	next "it attacks to"
 	next "cow its prey.@"
+
+SECTION "ZangoosePokedexEntry", ROMX
+ZangoosePokedexEntry::
+	db "Cat Ferret@"
+	text "It has fought"
+	next "Seviper for ages."
+	next "The scars from"
+	page "those battles"
+	next "drive it to rise"
+	next "up on its legs.@"
+
+SECTION "SeviperPokedexEntry", ROMX
+SeviperPokedexEntry::
+	db "Fang Snake@"
+	text "It whets its"
+	next "bladed tail on"
+	next "rocks. It shares"
+	page "a bitter feud"
+	next "with Zangoose"
+	next "that never ends.@"

@@ -359,6 +359,7 @@ AlphabeticalPokedexOrder:
 	dp SEAKING
 	dp SEEL
 	dp SENTRET
+	dp SEVIPER
 	dp SHELLDER
 	dp SHINX
 	dp SHROOMISH
@@ -460,6 +461,7 @@ AlphabeticalPokedexOrder:
 	dp XATU
 	dp YANMA
 	dp YANMEGA
+	dp ZANGOOSE
 	dp ZAPDOS
 	dp ZOROARK
 	dp ZORUA

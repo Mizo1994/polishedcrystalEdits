@@ -466,6 +466,8 @@ PokedexDataPointerTable:
 	dba LurantisPokedexEntry
 	dba PoochyenaPokedexEntry
 	dba MightyenaPokedexEntry
+	dba ZangoosePokedexEntry
+	dba SeviperPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

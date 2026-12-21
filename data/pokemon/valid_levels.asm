@@ -470,4 +470,6 @@ endc
 	db  34, 100 ; Lurantis
 	db   2,  17 ; Poochyena
 	db  18, 100 ; Mightyena
+	db  10, 100 ; Zangoose
+	db  10, 100 ; Seviper
 	assert_table_length NUM_SPECIES
