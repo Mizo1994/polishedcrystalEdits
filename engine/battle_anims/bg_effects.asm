@@ -6,6 +6,9 @@
 	const BGSQUARE_FIVE
 	const BGSQUARE_THREE
 
+DEF GREEN_OVERLAY_STRENGTH EQU 8 ; in 32nds
+DEF GREEN_OVERLAY_SPEED EQU 2 ; frames per step, must be a power of 2
+
 ; BG effects for use in battle animations.
 
 ExecuteBGEffects:
@@ -130,6 +133,7 @@ DoBattleBGEffectFunction:
 	dw BattleBGEffect_ShakeMonX
 	dw BattleBGEffect_ShakeMonY
 	dw BattleBGEffect_SquashMon
+	dw BattleBGEffect_GreenOverlay
 
 BattleBGEffects_AnonJumptable:
 	ld hl, BG_EFFECT_STRUCT_JT_INDEX
@@ -2162,6 +2166,114 @@ BattleBGEffect_SquashMon:
 .Steps:
 	db 3, 4, 5, 5, 4
 .StepsEnd:
+
+BattleBGEffect_GreenOverlay:
+; Fades a light green tint in over the whole screen, and holds it until
+; anim_incbgeffect fades it back out. Only the displayed palettes (wBGPals2) are
+; tinted, so everything keeps its own colors underneath.
+	call BattleBGEffects_AnonJumptable
+.anon_dw
+	dw .fade_in
+	dw DoNothing
+	dw .fade_out
+
+.fade_in
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	inc [hl]
+	ld a, [hl]
+	cp GREEN_OVERLAY_STRENGTH * GREEN_OVERLAY_SPEED
+	call nc, BattleBGEffects_IncrementJumptable
+	jr .apply
+
+.fade_out
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	dec [hl]
+	call z, EndBattleBGEffect
+.apply
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	ld c, a
+	and GREEN_OVERLAY_SPEED - 1
+	ret nz
+	ld a, c
+	rept TZCOUNT(GREEN_OVERLAY_SPEED)
+		srl a
+	endr
+	ld c, a
+
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wBGPals1)
+	ldh [rWBK], a
+	ld de, wBGPals1
+	ld hl, wBGPals2
+	ld b, 8 palettes / 2
+.color
+	push bc
+	push hl
+	ld a, [de]
+	inc de
+	ld l, a
+	ld a, [de]
+	inc de
+	ld h, a
+	; dim red by up to 1/4
+	ld a, l
+	and %11111
+	call .GetShare
+	ld a, l
+	sub b
+	ld l, a
+	; dim blue by up to 3/8
+	ld a, h
+	rrca
+	rrca
+	and %11111
+	call .GetShare
+	ld a, b
+	srl a
+	add b
+	add a
+	add a
+	ld b, a
+	ld a, h
+	sub b
+	ld b, l
+	pop hl
+	ld [hl], b
+	inc hl
+	ld [hli], a
+	pop bc
+	dec b
+	jr nz, .color
+	pop af
+	ldh [rWBK], a
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	ret
+
+.GetShare:
+; b = a * c / 32
+	push de
+	ld d, a
+	ld e, c
+	inc e
+	xor a
+.multiply
+	dec e
+	jr z, .multiplied
+	add d
+	jr .multiply
+.multiplied
+	swap a
+	and $f
+	srl a
+	ld b, a
+	pop de
+	ret
 
 BattleBGEffect_ShakeMonX:
 ; Oscillates a mon between -x and +x pixels in the X axis, where x is

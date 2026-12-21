@@ -37,8 +37,8 @@ BattleAnimFrameData:
 	dw .Frameset_22 ; 22
 	dw .Frameset_23 ; 23
 	dw .Frameset_24 ; 24
-	dw .Frameset_BurnedShort            ; BATTLEANIMFRAMESET_BURNED_SHORT
-	dw .Frameset_ShockWaveSparks        ; BATTLEANIMFRAMESET_SHOCK_WAVE_SPARKS
+	dw .Frameset_25 ; 25
+	dw .Frameset_26 ; 26
 	dw .Frameset_27 ; 27
 	dw .Frameset_28 ; 28
 	dw .Frameset_29 ; 29
@@ -121,7 +121,7 @@ BattleAnimFrameData:
 	dw .Frameset_Heart_Short             ; BATTLEANIMFRAMESET_HEART_SHORT
 	dw .Frameset_77 ; 77
 	dw .Frameset_78 ; 78
-	dw .Frameset_79 ; 79
+	dw .Frameset_BurnedShort ; 79 (Overheat)
 	dw .Frameset_7a ; 7a
 	dw .Frameset_7b ; 7b
 	dw .Frameset_7c ; 7c
@@ -145,7 +145,7 @@ BattleAnimFrameData:
 	dw .Frameset_90 ; 90
 	dw .Frameset_91 ; 91
 	dw .Frameset_92 ; 92
-	dw .Frameset_93 ; 93
+	dw .Frameset_ShockWaveSparks ; 93 (Shock Wave)
 	dw .Frameset_CosmicPowerBG ; 94 (Wish)
 	dw .Frameset_Taunt ; 95 (Taunt)
 	dw .Frameset_DragonDarts ; 96 (Dragon Darts)
@@ -175,7 +175,7 @@ BattleAnimFrameData:
 	dw .Frameset_ae ; ae
 	dw .Frameset_af ; af
 	dw .Frameset_b0 ; b0
-	dw .Frameset_b1 ; b1
+	dw .Frameset_GrassWhistleLeaf ; b1 (GrassWhistle)
 	dw .Frameset_WoodHammer ; BATTLEANIMFRAMESET_WOOD_HAMMER (was unused b2)
 	dw .Frameset_b3 ; b3
 	dw .Frameset_b4 ; b4
@@ -1824,6 +1824,15 @@ ENDR
 	battleoamframe BATTLEANIMOAMSET_0F,  1, B_OAM_XFLIP
 	battleoamframe BATTLEANIMOAMSET_0F,  1, B_OAM_XFLIP, B_OAM_YFLIP
 	battleoamframe BATTLEANIMOAMSET_0F,  1, B_OAM_YFLIP
+	battleoamrestart
+
+.Frameset_GrassWhistleLeaf:
+	battleoamframe BATTLEANIMOAMSET_14,  7
+	battleoamframe BATTLEANIMOAMSET_15,  4
+	battleoamframe BATTLEANIMOAMSET_14,  7, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_17,  4
+	battleoamframe BATTLEANIMOAMSET_14,  7, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_16,  4, B_OAM_XFLIP
 	battleoamrestart
 
 .Frameset_BurnedShort:

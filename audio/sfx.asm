@@ -5770,4 +5770,43 @@ Sfx_Infestation:
 	noise_note 6, 4, 1, 52
 	sound_ret
 
+
+Sfx_GrassWhistle:
+; Gen 3's Grass Whistle melody: a high whistle slides up into G, steps to A
+; and E, then slides up into a long, fading G. A quieter echo trails behind.
+	channel_count 2
+	channel 5, .Ch5
+	channel 6, .Ch6
+
+.Ch5:
+	toggle_sfx
+	duty_cycle 2
+	vibrato 12, 1, 3
+	note_type 6, 11, 0
+	sound_call .Melody
+	volume_envelope 11, 3
+	note G_, 6
+	sound_ret
+
+.Ch6:
+	toggle_sfx
+	duty_cycle 2
+	vibrato 12, 1, 3
+	note_type 6, 4, 0
+	rest 3
+	sound_call .Melody
+	volume_envelope 4, 7
+	note G_, 6
+	sound_ret
+
+.Melody:
+	octave 5
+	pitch_slide 26, 5, G_
+	note F#, 6
+	note A_, 3
+	note E_, 3
+	pitch_slide 50, 5, G_
+	note F#, 12
+	sound_ret
+
 ENDSECTION

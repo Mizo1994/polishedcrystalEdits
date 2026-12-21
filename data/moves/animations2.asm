@@ -171,23 +171,30 @@ BattleAnim2_MeteorAssault:
 	anim_ret
 
 BattleAnim2_GrassWhistle:
-	; Sing's drifting notes, tinted green
+	; Sing's drifting notes, tinted green, carried over by leaves on the wind
+	; while the screen turns light green
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GRASSWHISTLE
-	anim_1gfx ANIM_GFX_NOISE
-	anim_sound 16, 2, SFX_SING
+	anim_2gfx ANIM_GFX_NOISE, ANIM_GFX_PLANT
+	anim_bgeffect ANIM_BG_GREEN_OVERLAY, $0, $0, $0
+	anim_wait 16
+	anim_sound 16, 2, SFX_GRASSWHISTLE
 .loop
 	anim_obj ANIM_OBJ_SING,   8, 0,  11, 4, $0
-	anim_wait 8
+	anim_wait 6
+	anim_obj ANIM_OBJ_GRASSWHISTLE_LEAF, 44, 92, $23
+	anim_wait 6
 	anim_obj ANIM_OBJ_SING,   8, 0,  11, 4, $1
-	anim_wait 8
+	anim_wait 6
+	anim_obj ANIM_OBJ_GRASSWHISTLE_LEAF, 44, 108, $23
+	anim_wait 6
 	anim_obj ANIM_OBJ_SING,   8, 0,  11, 4, $2
-	anim_wait 8
-	anim_obj ANIM_OBJ_SING,   8, 0,  11, 4, $0
-	anim_wait 8
-	anim_obj ANIM_OBJ_SING,   8, 0,  11, 4, $2
-	anim_wait 8
+	anim_wait 6
+	anim_obj ANIM_OBJ_GRASSWHISTLE_LEAF, 44, 76, $23
+	anim_wait 6
 	anim_loop 4, .loop
-	anim_wait 64
+	anim_wait 48
+	anim_incbgeffect ANIM_BG_GREEN_OVERLAY
+	anim_wait 24
 	anim_ret
 
 BattleAnim2_PoisonGas:

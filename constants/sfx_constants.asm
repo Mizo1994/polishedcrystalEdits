@@ -219,4 +219,5 @@
 	const SFX_THUNDERBOLT                 ; d5
 	const SFX_DEEP_POISON_STING           ; d6
 	const SFX_INFESTATION                 ; d7
+	const SFX_GRASSWHISTLE                ; d8
 DEF NUM_SFX EQU const_value
