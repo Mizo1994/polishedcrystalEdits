@@ -85,7 +85,7 @@
 	const POISONPOWDER_POISON_GAS ; $4d (PoisonPowder; Poison Gas for some Pokemon)
 	const STUN_SPORE    ; $4e
 	const SLEEP_POWDER  ; $4f
-	const PETAL_DANCE   ; $50
+	const PETAL_DANCE_AEROBLAST ; $50 (Aeroblast for some Pokemon)
 	const DRILL_RUN     ; $51
 	const DRAGON_RAGE   ; $52
 	const FIRE_SPIN_INFESTATION ; $53
@@ -143,7 +143,7 @@
 	const TAUNT         ; $87 (new move; uses the old Fresh Snack slot, Fresh Snack is now FRESH_SNACK_RECOVER)
 	const HI_JUMP_KICK  ; $88
 	const WISH          ; $89 (was a free slot; Mirror Shot is now OCTAZOOKA_MIRROR_SHOT for Mirror Shot users)
-	const DREAM_EATER_AEROBLAST ; $8a (Aeroblast for some Pokemon)
+	const DREAM_EATER   ; $8a
 	const POISON_JAB    ; $8b
 	const FAKE_TEARS_METAL_SOUND ; $8c (Metal Sound for some Pokemon)
 	const LEECH_LIFE_HORN_LEECH_BITTER_BLADE    ; $8d
@@ -182,7 +182,7 @@
 	const CURSE         ; $ae
 	const GYRO_BALL     ; $af
 	const ENERGY_BALL   ; $b0
-	const FREE_SLOT_1   ; $b1 (unused; was Aeroblast, now in Dream Eater's slot)
+	const FREE_SLOT_1   ; $b1 (unused; was Aeroblast, now in Petal Dance's slot)
 	const SEED_BOMB     ; $b2
 	const REVERSAL      ; $b3
 	const SHADOW_SNEAK_MACH_PUNCH ; $b4 (Mach Punch for some Pokemon)
@@ -346,7 +346,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_LIGHT_OF_RUIN      ; (Zap Cannon move ID, Light of Ruin users)
 	const ANIM_GRASSWHISTLE       ; (Sing move ID, GrassWhistle users)
 	const ANIM_SACRED_FIRE        ; (Crabhammer move ID, Sacred Fire users)
-	const ANIM_AEROBLAST          ; (Dream Eater move ID, Aeroblast users)
+	const ANIM_AEROBLAST          ; (Petal Dance move ID, Aeroblast users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

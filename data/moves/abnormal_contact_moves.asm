@@ -3,7 +3,7 @@
 AbnormalContactMoves:
 	; Special moves that make contact
 	db DRAINING_KISS
-	db PETAL_DANCE
+	db PETAL_DANCE_AEROBLAST
 	; Physical moves that don't make contact
 	db BONEMERANG_DRAGON_DARTS
 	db BULLDOZE

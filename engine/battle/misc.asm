@@ -53,6 +53,14 @@ _CheckContactMove::
 	ld a, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jr .not_shadow_bone
 .not_crabhammer
+	cp PETAL_DANCE_AEROBLAST
+	jr nz, .not_petal_dance
+	; Petal Dance makes contact, Aeroblast (its slot for AeroblastUsers) doesn't
+	farcall CheckUserIsAeroblastUser
+	ret c
+	ld a, PETAL_DANCE_AEROBLAST
+	jr .not_shadow_bone
+.not_petal_dance
 	cp SEISMIC_TOSS_NIGHT_SHADE
 	jr nz, .not_seismic_toss
 	; Night Shade (Seismic Toss's slot for NightShadeUsers) doesn't make contact

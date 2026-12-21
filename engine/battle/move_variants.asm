@@ -486,7 +486,7 @@ AdjustBattleMoveType:
 	cp ZAP_CANNON_LIGHT_OF_RUIN
 	call z, .LightOfRuin
 	ld a, [wNamedObjectIndex]
-	cp DREAM_EATER_AEROBLAST
+	cp PETAL_DANCE_AEROBLAST
 	call z, .Aeroblast
 	ld a, [wNamedObjectIndex]
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
@@ -586,8 +586,8 @@ AdjustBattleMoveType:
 	ret
 
 .Aeroblast:
-; Dream Eater's slot used as Aeroblast: a plain hit that works on awake targets
-; and doesn't drain HP. Preserves de.
+; Petal Dance's slot used as Aeroblast: a plain single hit, with no rampage or
+; confusion. Preserves de.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVarAddr
 	ld [hl], EFFECT_NORMAL_HIT
@@ -741,7 +741,7 @@ MoveStatVariants:
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw SacredFireUsers
 	db FIRE, 95
-	db DREAM_EATER_AEROBLAST
+	db PETAL_DANCE_AEROBLAST
 	dw AeroblastUsers
 	db FLYING, 95
 	db HYDRO_PUMP_ARMOR_CANNON
@@ -1013,7 +1013,7 @@ INCLUDE "data/moves/critical_hit_moves.asm"
 
 CheckHighCritMove::
 ; Carry if the current move has a high critical hit ratio. Crabhammer's slot
-; does, except as Shadow Bone, High Horsepower or Sacred Fire; Dream Eater's
+; does, except as Shadow Bone, High Horsepower or Sacred Fire; Petal Dance's
 ; slot does only as Aeroblast; Drill Peck's slot does, except as Meteor Mash or
 ; Raging Bull; Flame Charge's slot does only as Esper Wing; Mud-Slap's slot
 ; does only as Twin Beam.
@@ -1023,7 +1023,7 @@ CheckHighCritMove::
 	jmp z, CheckUserIsEsperWingUser
 	cp MUD_SLAP_TWIN_BEAM
 	jmp z, CheckUserIsTwinBeamUser
-	cp DREAM_EATER_AEROBLAST
+	cp PETAL_DANCE_AEROBLAST
 	jmp z, CheckUserIsAeroblastUser
 	push af
 	ld hl, CriticalHitMoves
@@ -1719,7 +1719,7 @@ MoveNameVariants:
 	dw HighHorsepowerUsers, .HighHorsepower
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw SacredFireUsers, .SacredFire
-	db DREAM_EATER_AEROBLAST
+	db PETAL_DANCE_AEROBLAST
 	dw AeroblastUsers, .Aeroblast
 	db HYDRO_PUMP_ARMOR_CANNON
 	dw ArmorCannonUsers, .ArmorCannon
@@ -2100,8 +2100,8 @@ GetZapCannonFormIndex::
 	ld hl, LightOfRuinUsers
 	jr GetListMovesFormIndex
 
-GetDreamEaterFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Dream Eater, 1 Aeroblast.
+GetPetalDanceFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Petal Dance, 1 Aeroblast.
 	ld hl, AeroblastUsers
 	jr GetListMovesFormIndex
 
@@ -2292,7 +2292,7 @@ CheckBattleAnimSubstitution::
 	ld hl, SacredFireUsers
 	jp .check_species_list
 .not_crabhammer
-	cp DREAM_EATER_AEROBLAST
+	cp PETAL_DANCE_AEROBLAST
 	ld de, ANIM_AEROBLAST
 	ld hl, AeroblastUsers
 	jp z, .check_species_list

@@ -703,17 +703,17 @@ GetMoveDesc:
 	ret
 
 .not_zap_cannon
-	cp DREAM_EATER_AEROBLAST
-	jr nz, .not_dream_eater
-	; Dream Eater's slot doubles as Aeroblast
-	farcall GetDreamEaterFormIndex
+	cp PETAL_DANCE_AEROBLAST
+	jr nz, .not_petal_dance
+	; Petal Dance's slot doubles as Aeroblast
+	farcall GetPetalDanceFormIndex
 	and a
-	ld hl, DreamEaterDescription
+	ld hl, PetalDanceDescription
 	ret z
 	ld hl, AeroblastDescription
 	ret
 
-.not_dream_eater
+.not_petal_dance
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

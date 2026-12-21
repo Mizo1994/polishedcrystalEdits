@@ -92,7 +92,7 @@ TMHMMoves:
 	db COUNTER      ; MT06 (Celadon Dept. Store)
 	db DEFENSE_CURL_WITHDRAW_HARDEN ; MT07 (Mount Mortar)
 	db DOUBLE_EDGE  ; MT08 (Safari Zone)
-	db DREAM_EATER_AEROBLAST  ; MT09 (Viridian City)
+	db DREAM_EATER  ; MT09 (Viridian City)
 	db EARTH_POWER  ; MT10 (Cherrygrove Bay)
 	db ENDURE       ; MT11 (Warm Beach)
 	db FIRE_PUNCH_FIRE_FANG   ; MT12 (Goldenrod City)

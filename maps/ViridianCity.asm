@@ -84,7 +84,7 @@ ViridianCityTutorDreamEaterScript:
 	writetext Text_ViridianCityTutorQuestion
 	yesorno
 	iffalsefwd .TutorRefused
-	setval DREAM_EATER_AEROBLAST
+	setval DREAM_EATER
 	writetext ClearText
 	special Special_MoveTutor
 	ifequalfwd $0, .TeachMove
