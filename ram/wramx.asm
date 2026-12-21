@@ -514,7 +514,7 @@ wOptionsMenuIsInitial:: db
 wResurrectFossilScriptBank:: db
 wResurrectFossilScript:: dw
 
-	ds 5 ; unused
+	ds 3 ; unused
 
 wMapTileset:: db
 wEnvironment:: db
@@ -840,7 +840,7 @@ wBaseEVYield2:: db
 wBaseTMHM:: flag_array NUM_TM_HM_TUTOR
 wCurBaseDataEnd::
 
-	ds 4 ; unused
+	ds 2 ; unused
 
 wCurDamage:: dw
 
@@ -883,8 +883,6 @@ wTrainerGroupBank:: db
 
 
 SECTION "Enemy Party", WRAMX
-
-	ds 2 ; unused
 
 wEnemyFleeing:: db
 wNumFleeAttempts:: db

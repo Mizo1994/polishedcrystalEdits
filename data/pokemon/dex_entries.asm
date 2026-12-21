@@ -5056,6 +5056,26 @@ LycanrocPokedexEntry::
 	next "rocks in its mane"
 	next "like blades.@"
 
+SECTION "DewpiderPokedexEntry", ROMX
+DewpiderPokedexEntry::
+	db "Water Bubble@"
+	text "It wears a bubble"
+	next "of water on its"
+	next "head as armor."
+	page "It brings food up"
+	next "onto land, where"
+	next "it eats.@"
+
+SECTION "AraquanidPokedexEntry", ROMX
+AraquanidPokedexEntry::
+	db "Water Bubble@"
+	text "It traps foes in"
+	next "its water bubble"
+	next "and drowns them."
+	page "It looks after the"
+	next "weak, sheltering"
+	next "them in bubbles.@"
+
 SECTION "LycanrocMidnightPokedexEntry", ROMX
 LycanrocMidnightPokedexEntry::
 	db "Wolf@"
@@ -5075,3 +5095,73 @@ LycanrocDuskPokedexEntry::
 	page "rocks glow when"
 	next "the sun sets and"
 	next "its spirit soars.@"
+
+SECTION "JangmoOPokedexEntry", ROMX
+JangmoOPokedexEntry::
+	db "Scaly@"
+	text "It trains alone"
+	next "in the mountains."
+	next "It clangs its head"
+	page "scales together to"
+	next "warn others that"
+	next "it wants a fight.@"
+
+SECTION "HakamoOPokedexEntry", ROMX
+HakamoOPokedexEntry::
+	db "Scaly@"
+	text "It leaps at foes"
+	next "with a battle cry."
+	next "Its scales clang"
+	page "with every punch."
+	next "It sheds them as"
+	next "it grows stronger.@"
+
+SECTION "KommoOPokedexEntry", ROMX
+KommoOPokedexEntry::
+	db "Scaly@"
+	text "Its tail scales"
+	next "clatter when it"
+	next "spots a foe. Its"
+	page "shed scales were"
+	next "once prized for"
+	next "making jewelry.@"
+
+SECTION "PetililPokedexEntry", ROMX
+PetililPokedexEntry::
+	db "Bulb@"
+	text "The leaves on its"
+	next "head are very"
+	next "bitter. Eating one"
+	page "is said to refresh"
+	next "a tired body and"
+	next "clear the mind.@"
+
+SECTION "LilligantPokedexEntry", ROMX
+LilligantPokedexEntry::
+	db "Flowering@"
+	text "Even skilled"
+	next "trainers struggle"
+	next "to make its head"
+	page "flower bloom. It"
+	next "is a favorite of"
+	next "celebrities.@"
+
+SECTION "LilligantHisuianPokedexEntry", ROMX
+LilligantHisuianPokedexEntry::
+	db "Spinning@"
+	text "Its legs grew"
+	next "strong from life"
+	next "in the mountains."
+	page "It spins as it"
+	next "kicks, felling"
+	next "foes with grace.@"
+
+SECTION "FloetteEternalPokedexEntry", ROMX
+FloetteEternalPokedexEntry::
+	db "Single Bloom@"
+	text "The flower it"
+	next "holds was said to"
+	next "be from a plant"
+	page "that was given the"
+	next "power of an anci-"
+	next "ent weapon.@"

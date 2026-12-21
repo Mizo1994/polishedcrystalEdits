@@ -16,4 +16,6 @@ AquaCutterUsers:
 	dp DEWOTT
 	dp SAMUROTT
 	dp SAMUROTT, HISUIAN_FORM
+	dp DEWPIDER
+	dp ARAQUANID
 	dw 0

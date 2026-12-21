@@ -1884,7 +1884,7 @@ BattleCommand_checkpowder:
 	jr z, BattleCommand_resettypematchup
 	cp TOXIC
 	jr z, .check_corrosion
-	cp POISONPOWDER
+	cp POISONPOWDER_POISON_GAS
 	jr nz, .powder
 .check_corrosion
 	ld b, a
@@ -2380,8 +2380,13 @@ BattleCommand_checkhit:
 	call GetBattleVar
 	cp BODY_SLAM
 	ret z
-	cp STOMP
-	ret z
+	cp STOMP_DIRE_CLAW
+	jr nz, .no_minimize
+	; Dire Claw (Stomp's slot for DireClawUsers) has no anti-Minimize effect
+	farcall CheckUserIsDireClawUser
+	jr c, .no_minimize
+	xor a ; z
+	ret
 .no_minimize
 	or 1
 	ret
@@ -4135,10 +4140,16 @@ GetOpponentActiveScreens:
 ; Returns the opponent screens after Infiltrator, crits and Brick Break.
 	; Brick Break screen breaking is handled later, so that we can avoid it
 	; if the attack is ineffective. Thus, make it ignore screens here.
+	; Drill Peck's slot used as Raging Bull breaks screens too.
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
-	xor EFFECT_BRICK_BREAK
+	cp EFFECT_BRICK_BREAK
+	jr z, .brick_break
+	cp EFFECT_DRILL_PECK
 	jr nz, .no_brick_break
+	farcall CheckUserIsRagingBullUser
+	jr nc, .no_brick_break
+.brick_break
 
 	; Set move anim param to notify that we are breaking screens.
 	call .GetScreen
@@ -5137,6 +5148,8 @@ CanStatusTarget:
 	call GetBattleVar
 	cp EFFECT_POISON
 	jr z, .check_user_corrosion
+	cp EFFECT_TOXIC_THREAD
+	jr z, .check_user_corrosion
 	cp EFFECT_TOXIC
 	jr nz, .not_corrosive
 .check_user_corrosion
@@ -5193,6 +5206,9 @@ CanStatusTarget:
 	jr z, .ability_replace
 	cp THERMAL_EXCHANGE
 	ld e, WATER_VEIL
+	jr z, .ability_replace
+	; Water Bubble also prevents burns
+	cp WATER_BUBBLE
 	jr nz, .replace_done
 .ability_replace
 	ld a, e
@@ -5344,6 +5360,13 @@ BurnTarget:
 	ret nz
 	ld b, 1 << BRN
 	jr StatusTarget
+BattleCommand_toxicthread:
+; Toxic Thread's poison, after its Speed drop: skipped if the move missed,
+; silent if the target can't be poisoned.
+	ld a, [wAttackMissed]
+	and a
+	ret nz
+	; fallthrough
 BattleCommand_poisontarget:
 	ld b, 0
 	call CanPoisonTarget
@@ -5365,6 +5388,16 @@ BattleCommand_toxictarget:
 .ok
 	ld [hl], 0
 	ret
+SleepTarget:
+; Added-effect sleep (Dire Claw): 1-6 turns, as in BattleCommand_sleep.
+	ld b, 0
+	call CanSleepTarget
+	ret nz
+	ld a, 6
+	call BattleRandomRange
+	add 2
+	ld b, a
+	jr StatusTarget
 BattleCommand_paralyzetarget:
 	ld b, 0
 	call CanParalyzeTarget
@@ -6172,6 +6205,8 @@ BattleCommand_recoil:
 	jr z, .OneThirdRecoil
 	cp HEAD_SMASH
 	jr z, .OneThirdRecoil
+	cp ZAP_CANNON_LIGHT_OF_RUIN
+	jr z, .HalfRecoil ; only Light of Ruin gets here (Zap Cannon has no recoil)
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	ld d, a
@@ -6191,6 +6226,15 @@ BattleCommand_recoil:
 
 .StruggleRecoil
 	call GetQuarterMaxHP
+	jr .recoil_floor
+
+.HalfRecoil
+; get 1/2 damage or 1 HP, whichever is higher
+	ld a, [wCurDamage]
+	ld b, a
+	ld a, [wCurDamage + 1]
+	ld c, a
+	call HalveBC
 	jr .recoil_floor
 
 .OneThirdRecoil
@@ -6945,6 +6989,21 @@ GetMoveScript:
 	ld a, BANK(MoveEffectsPointers)
 	jmp GetFarWord
 
+BattleCommand_ragingbullgate:
+; Only Raging Bull users get Drill Peck's slot's chance to make the target
+; flinch. For everyone else, skip ahead to the Meteor Mash part.
+	farcall CheckUserIsRagingBullUser
+	ret c
+	lb bc, meteormashgate_command, 1
+	jmp BattleCommandJump
+
+BattleCommand_ragingbullbrickbreak:
+; Drill Peck's slot used as Raging Bull breaks the target's screens, like
+; Brick Break.
+	farcall CheckUserIsRagingBullUser
+	ret nc
+	jmp BattleCommand_brickbreak
+
 CheckSheerForceNegation:
 ; Check if a secondary effect is suppressed due to Sheer Force.
 ; Most likely a bug introduced in Gen V, it is an established
@@ -6954,12 +7013,15 @@ CheckSheerForceNegation:
 	call GetTrueUserIgnorableAbility
 	cp SHEER_FORCE
 	ret nz
-	; Drill Peck's slot only has a secondary effect as Meteor Mash
+	; Drill Peck's slot only has a secondary effect as Meteor Mash or
+	; Raging Bull
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
-	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr nz, .not_drill_peck
 	farcall CheckUserIsMeteorMashUser
+	jr c, .not_drill_peck
+	farcall CheckUserIsRagingBullUser
 	jr c, .not_drill_peck
 	or 1 ; nz: nothing to negate
 	ret

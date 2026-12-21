@@ -2667,6 +2667,46 @@ LycanrocFrontpic: INCBIN "gfx/pokemon/lycanroc/front.animated.2bpp.lzp"
 LycanrocBackpic:  INCBIN "gfx/pokemon/lycanroc/back.2bpp.lzp"
 LycanrocFrames:   INCLUDE "gfx/pokemon/lycanroc/frames.asm"
 
+SECTION "JangmoO Pics", ROMX
+JangmoOFrontpic: INCBIN "gfx/pokemon/jangmo_o/front.animated.2bpp.lzp"
+JangmoOBackpic:  INCBIN "gfx/pokemon/jangmo_o/back.2bpp.lzp"
+JangmoOFrames:   INCLUDE "gfx/pokemon/jangmo_o/frames.asm"
+
+SECTION "HakamoO Pics", ROMX
+HakamoOFrontpic: INCBIN "gfx/pokemon/hakamo_o/front.animated.2bpp.lzp"
+HakamoOBackpic:  INCBIN "gfx/pokemon/hakamo_o/back.2bpp.lzp"
+HakamoOFrames:   INCLUDE "gfx/pokemon/hakamo_o/frames.asm"
+
+SECTION "KommoO Pics", ROMX
+KommoOFrontpic: INCBIN "gfx/pokemon/kommo_o/front.animated.2bpp.lzp"
+KommoOBackpic:  INCBIN "gfx/pokemon/kommo_o/back.2bpp.lzp"
+KommoOFrames:   INCLUDE "gfx/pokemon/kommo_o/frames.asm"
+
+SECTION "Petilil Pics", ROMX
+PetililFrontpic: INCBIN "gfx/pokemon/petilil/front.animated.2bpp.lzp"
+PetililBackpic:  INCBIN "gfx/pokemon/petilil/back.2bpp.lzp"
+PetililFrames:   INCLUDE "gfx/pokemon/petilil/frames.asm"
+
+SECTION "Lilligant Pics", ROMX
+LilligantFrontpic: INCBIN "gfx/pokemon/lilligant/front.animated.2bpp.lzp"
+LilligantBackpic:  INCBIN "gfx/pokemon/lilligant/back.2bpp.lzp"
+LilligantFrames:   INCLUDE "gfx/pokemon/lilligant/frames.asm"
+
+SECTION "LilligantHisuian Pics", ROMX
+LilligantHisuianFrontpic: INCBIN "gfx/pokemon/lilligant_hisuian/front.animated.2bpp.lzp"
+LilligantHisuianBackpic:  INCBIN "gfx/pokemon/lilligant_hisuian/back.2bpp.lzp"
+LilligantHisuianFrames:   INCLUDE "gfx/pokemon/lilligant_hisuian/frames.asm"
+
+SECTION "Dewpider Pics", ROMX
+DewpiderFrontpic: INCBIN "gfx/pokemon/dewpider/front.animated.2bpp.lzp"
+DewpiderBackpic:  INCBIN "gfx/pokemon/dewpider/back.2bpp.lzp"
+DewpiderFrames:   INCLUDE "gfx/pokemon/dewpider/frames.asm"
+
+SECTION "Araquanid Pics", ROMX
+AraquanidFrontpic: INCBIN "gfx/pokemon/araquanid/front.animated.2bpp.lzp"
+AraquanidBackpic:  INCBIN "gfx/pokemon/araquanid/back.2bpp.lzp"
+AraquanidFrames:   INCLUDE "gfx/pokemon/araquanid/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"
@@ -2676,6 +2716,11 @@ SECTION "LycanrocDusk Pics", ROMX
 LycanrocDuskFrontpic: INCBIN "gfx/pokemon/lycanroc_dusk/front.animated.2bpp.lzp"
 LycanrocDuskBackpic:  INCBIN "gfx/pokemon/lycanroc_dusk/back.2bpp.lzp"
 LycanrocDuskFrames:   INCLUDE "gfx/pokemon/lycanroc_dusk/frames.asm"
+
+SECTION "FloetteEternal Pics", ROMX
+FloetteEternalFrontpic: INCBIN "gfx/pokemon/floette_eternal/front.animated.2bpp.lzp"
+FloetteEternalBackpic:  INCBIN "gfx/pokemon/floette_eternal/back.2bpp.lzp"
+FloetteEternalFrames:   INCLUDE "gfx/pokemon/floette_eternal/frames.asm"
 
 SECTION "Goomy Pics", ROMX
 GoomyFrontpic: INCBIN "gfx/pokemon/goomy/front.animated.2bpp.lzp"

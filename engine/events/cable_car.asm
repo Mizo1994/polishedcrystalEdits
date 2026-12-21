@@ -121,10 +121,7 @@ Special_CableCar::
 	ld a, BANK(wPlayerGender)
 	ldh [rWBK], a
 	ld a, [wPlayerGender]
-	assert PLAYER_MALE   == PAL_OW_RED
-	assert PLAYER_FEMALE == PAL_OW_BLUE
-	assert PLAYER_ENBY   == PAL_OW_GREEN
-	assert PLAYER_BETA   == PAL_OW_PURPLE
+	player_gender_to_ow_pal
 	farcall LookupOBPalette
 	ld de, wOBPals1 palette OBPAL_PLAYER
 	ld bc, 1 palettes

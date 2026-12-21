@@ -346,6 +346,10 @@ _CGB_FlyMap:
 	ld de, wOBPals1
 	ld c, 3 palettes
 	call LoadPalettes
+	; Dawn's icon uses the pink icon palette
+	ld hl, PokegearOBPals + PAL_OW_PINK palettes
+	ld de, wOBPals1 palette PAL_OW_PINK
+	call LoadOnePalette
 	; fallthrough
 
 _CGB_PokegearPals:
@@ -809,14 +813,16 @@ _CGB_PackPals:
 	jr z, .got_gender
 
 	ld a, [wPlayerGender]
-	assert NUM_PLAYER_GENDERS <= 4 ; since `rrca :: rrca` only works for up to 2 bits
-	rrca ; * 128
-	rrca ; * 64 (8 palettes)
-	add LOW(PackPals)
 	ld l, a
-	adc HIGH(PackPals)
-	sub l
-	ld h, a
+	ld h, 0
+	add hl, hl ; * 2
+	add hl, hl ; * 4
+	add hl, hl ; * 8
+	add hl, hl ; * 16
+	add hl, hl ; * 32
+	add hl, hl ; * 64 (8 palettes)
+	ld de, PackPals
+	add hl, de
 
 .got_gender
 	ld de, wBGPals1
@@ -1057,11 +1063,7 @@ LoadFirstTwoTrainerCardPals:
 
 	; player sprite
 	ld a, [wPlayerGender]
-	assert PLAYER_MALE + 1 == CHRIS
-	assert PLAYER_FEMALE + 1 == KRIS
-	assert PLAYER_ENBY + 1 == CRYS
-	assert PLAYER_BETA + 1 == BETA
-	inc a
+	player_gender_to_trainer_class
 	call GetTrainerPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
 
@@ -1330,16 +1332,19 @@ _CGB_IntroPals:
 	jmp ApplyPals
 
 _CGB_IntroGenderPals:
+; BG palettes follow GenderMenuChoicePals (see engine/menus/intro_menu.asm)
 	ld de, wBGPals1
-	ld hl, TrainerPalettes + (CHRIS - 1) * 2 colors
+	ld hl, TrainerPalettes + (CAL - 1) * 2 colors
 	call LoadPalette_White_Col1_Col2_Black
 	ld hl, IntroGradientPalette
 	call LoadOnePalette
-	ld hl, TrainerPalettes + (KRIS - 1) * 2 colors
+	ld hl, TrainerPalettes + (CARRIE - 1) * 2 colors
 	call LoadPalette_White_Col1_Col2_Black
-	ld hl, TrainerPalettes + (CRYS - 1) * 2 colors
+	ld hl, TrainerPalettes + (JACKY - 1) * 2 colors
 	call LoadPalette_White_Col1_Col2_Black
-	ld hl, TrainerPalettes + (BETA - 1) * 2 colors
+	ld hl, TrainerPalettes + (EUNA - 1) * 2 colors
+	call LoadPalette_White_Col1_Col2_Black
+	ld hl, TrainerPalettes + (HIKARI - 1) * 2 colors
 	call LoadPalette_White_Col1_Col2_Black
 
 	call WipeAttrMap
@@ -1349,21 +1354,34 @@ _CGB_IntroGenderPals:
 	ld a, $1
 	call FillBoxWithByte
 
-	hlcoord 5, 3, wAttrmap
-	lb bc, 8, 5
+	; each choice: its cursor row and its 4x7 pic (rows 3 to 10)
+	hlcoord 4, 3, wAttrmap
+	lb bc, 8, GENDER_MENU_PIC_WIDTH
 	ld a, $2
 	call FillBoxWithByte
 
-	hlcoord 10, 3, wAttrmap
-	lb bc, 8, 5
+	hlcoord 8, 3, wAttrmap
+	lb bc, 8, GENDER_MENU_PIC_WIDTH
 	ld a, $3
 	call FillBoxWithByte
 
+	; the last two pics are in VRAM bank 1
+	hlcoord 12, 3, wAttrmap
+	lb bc, 1, GENDER_MENU_PIC_WIDTH
 	ld a, $4
-	ldcoord_a 17, 3, wAttrmap
-	hlcoord 15, 4, wAttrmap
-	lb bc, 7, 5
+	call FillBoxWithByte
+	hlcoord 12, 4, wAttrmap
+	lb bc, 7, GENDER_MENU_PIC_WIDTH
 	ld a, $4 | BG_BANK1
+	call FillBoxWithByte
+
+	hlcoord 16, 3, wAttrmap
+	lb bc, 1, GENDER_MENU_PIC_WIDTH
+	ld a, $5
+	call FillBoxWithByte
+	hlcoord 16, 4, wAttrmap
+	lb bc, 7, GENDER_MENU_PIC_WIDTH
+	ld a, $5 | BG_BANK1
 	call FillBoxWithByte
 
 	call ApplyAttrMap

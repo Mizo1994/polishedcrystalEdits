@@ -455,4 +455,11 @@ PokemonNames::
 	rawchar "Tinkaton@@"
 	rawchar "Rockruff@@"
 	rawchar "Lycanroc@@"
+	rawchar "Jangmo-o@@"
+	rawchar "Hakamo-o@@"
+	rawchar "Kommo-o@@@"
+	rawchar "Petilil@@@"
+	rawchar "Lilligant@"
+	rawchar "Dewpider@@"
+	rawchar "Araquanid@"
 	assert_table_length NUM_SPECIES + 1

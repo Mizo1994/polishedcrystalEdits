@@ -29,6 +29,7 @@ Route10North_MapScriptHeader:
 	object_event 12, 52, SPRITE_KRIS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_KRIS_IN_NAVEL_ROCK
 	object_event 12, 52, SPRITE_CRYS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CRYS_IN_NAVEL_ROCK
 	object_event 12, 52, SPRITE_BETA, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BETA_IN_NAVEL_ROCK
+	object_event 12, 52, SPRITE_DAWN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DAWN_IN_NAVEL_ROCK
 	itemball_event 11,  3, FULL_RESTORE, 1, EVENT_ROUTE_10_FULL_RESTORE
 	cuttree_event 11, 21, EVENT_ROUTE_10_CUT_TREE_1
 	cuttree_event 14, 21, EVENT_ROUTE_10_CUT_TREE_2
@@ -42,12 +43,16 @@ Route10North_MapScriptHeader:
 	const ROUTE10_KRIS
 	const ROUTE10_CRYS
 	const ROUTE10_BETA
+	const ROUTE10_DAWN
 
 Route10NorthFlyPoint:
 	setflag ENGINE_FLYPOINT_ROCK_TUNNEL
 	endcallback
 
 Route10NorthZapdosCallback:
+	; Dawn's stand-in only shows up during Lawrence's scene, and older saves
+	; may not have its event flag set yet.
+	disappear ROUTE10_DAWN
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iffalsefwd .NoAppear
 	checkevent EVENT_ZAPDOS_GONE
@@ -117,6 +122,7 @@ Route10NorthPanTable:
 	dw .Female
 	dw .Enby
 	dw .Beta
+	dw .Dawn
 	assert_table_length NUM_PLAYER_GENDERS
 
 .Male:
@@ -141,6 +147,12 @@ Route10NorthPanTable:
 	appear ROUTE10_BETA
 	scall .PanUpAndDown
 	disappear ROUTE10_BETA
+	end
+
+.Dawn:
+	appear ROUTE10_DAWN
+	scall .PanUpAndDown
+	disappear ROUTE10_DAWN
 	end
 
 .PanUpAndDown:

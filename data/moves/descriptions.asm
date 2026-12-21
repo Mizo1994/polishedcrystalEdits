@@ -313,6 +313,11 @@ DrainPunchDescription:
 	next "damage inflicted."
 	done
 
+ParabolicChargeDescription:
+	text "Shocks to steal"
+	next "1/2 of the damage."
+	done
+
 DrainKissDescription:
 	text "Steals 3/4 of the"
 	next "damage inflicted."
@@ -511,9 +516,29 @@ MudSlapDescription:
 	next "lowers accuracy."
 	done
 
+SilverWindDescription:
+	text "Scales ride a wind"
+	next "that may up stats."
+	done
+
+OminousWindDescription:
+	text "A repulsive wind"
+	next "that may up stats."
+	done
+
 TwinBeamDescription:
-	text "Fires mystical"
-	next "beams. Hits twice."
+	text "Hits twice. High"
+	next "crit ratio."
+	done
+
+DireClawDescription:
+	text "Vicious claws. May"
+	next "PAR, FRZ or SLP."
+	done
+
+LightOfRuinDescription:
+	text "Eternal Flower's"
+	next "power. Big recoil."
 	done
 
 OctazookaDescription:
@@ -545,6 +570,11 @@ NightShadeDescription:
 PoisonpowderDescription:
 	text "A move that may"
 	next "poison the foe."
+	done
+
+PoisonGasDescription:
+	text "A cloud of toxic"
+	next "gas that poisons."
 	done
 
 WillOWispDescription:
@@ -742,8 +772,8 @@ CrabhammerDescription:
 	done
 
 ShadowBoneDescription:
-	text "Bone strike, high"
-	next "crit. May cut Def."
+	text "Bone strike. May"
+	next "lower Defense."
 	done
 
 AquaCutterDescription:
@@ -752,8 +782,8 @@ AquaCutterDescription:
 	done
 
 TripleArrowsDescription:
-	text "Arrow volley. May"
-	next "cut Def. or flinch."
+	text "High crit. May cut"
+	next "Def. or flinch."
 	done
 
 HighHorsepowerDescription:
@@ -1093,6 +1123,11 @@ ArmorCannonDescription:
 MeteorMashDescription:
 	text "Steel punch. May"
 	next "raise user's Atk."
+	done
+
+RagingBullDescription:
+	text "Breaks barriers."
+	next "May cause flinch."
 	done
 
 LeafBladeDescription:
@@ -1477,9 +1512,19 @@ WyvernCryDescription:
 	next "user can't escape."
 	done
 
+DragonCheerDescription:
+	text "Costs 1/4 HP. Ups"
+	next "stats for 4 turns."
+	done
+
 FieryDanceDescription:
 	text "A dance of flames."
 	next "May raise Sp.Atk."
+	done
+
+ToxicThreadDescription:
+	text "Poisons the foe and"
+	next "harshly cuts Speed."
 	done
 
 LuminaCrashDescription:

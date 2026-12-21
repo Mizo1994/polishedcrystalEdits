@@ -20,7 +20,7 @@
 	db 6 percent ; encounter rate
 	wildmon LEVEL_FROM_BADGES - 2, BASCULIN
 	wildmon LEVEL_FROM_BADGES + 0, SEADRA
-	wildmon LEVEL_FROM_BADGES + 2, MAREANIE
+	wildmon LEVEL_FROM_BADGES + 2, ARAQUANID
 	wildmon LEVEL_FROM_BADGES + 2, TOXAPEX
 	end_water_wildmons
 
@@ -42,7 +42,7 @@
 
 	def_water_wildmons SHAMOUTI_SHRINE_RUINS
 	db 6 percent ; encounter rate
-	wildmon LEVEL_FROM_BADGES - 2, BASCULIN
+	wildmon LEVEL_FROM_BADGES - 2, DEWPIDER
 	wildmon LEVEL_FROM_BADGES + 3, TENTACRUEL
 	wildmon LEVEL_FROM_BADGES + 2, FEEBAS
 	wildmon LEVEL_FROM_BADGES + 2, MILOTIC

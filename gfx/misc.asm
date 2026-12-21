@@ -49,6 +49,8 @@ ChrisSurfFishingGFX:: INCBIN "gfx/overworld/chris_surf_fish.2bpp"
 KrisSurfFishingGFX::  INCBIN "gfx/overworld/kris_surf_fish.2bpp"
 CrysSurfFishingGFX::  INCBIN "gfx/overworld/crys_surf_fish.2bpp"
 BetaSurfFishingGFX::  INCBIN "gfx/overworld/beta_surf_fish.2bpp"
+DawnFishingGFX::      INCBIN "gfx/overworld/dawn_fish.2bpp"
+DawnSurfFishingGFX::  INCBIN "gfx/overworld/dawn_surf_fish.2bpp"
 
 
 SECTION "Copyright Graphics", ROMX
@@ -136,6 +138,7 @@ ChrisBackpic:: INCBIN "gfx/player/chris_back.2bpp.lzp"
 KrisBackpic::  INCBIN "gfx/player/kris_back.2bpp.lzp"
 CrysBackpic::  INCBIN "gfx/player/crys_back.2bpp.lzp"
 BetaBackpic::  INCBIN "gfx/player/beta_back.2bpp.lzp"
+DawnBackpic::  INCBIN "gfx/player/dawn_back.2bpp.lzp"
 LyraBackpic::  INCBIN "gfx/battle/lyra_back.2bpp.lzp"
 
 

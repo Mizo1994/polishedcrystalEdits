@@ -461,6 +461,13 @@ PokemonBodyData:
 	body_data   7, 1128, BIPEDAL,      PINK   ; TINKATON
 	body_data   5,   92, QUADRUPED,    BROWN  ; ROCKRUFF
 	body_data   8,  250, QUADRUPED,    BROWN  ; LYCANROC
+	body_data   6,  297, QUADRUPED,    GRAY   ; JANGMO_O
+	body_data  12,  470, BIPEDAL_TAIL, GRAY   ; HAKAMO_O
+	body_data  16,  782, BIPEDAL_TAIL, GRAY   ; KOMMO_O
+	body_data   5,   66, HEAD_LEGS,    GREEN  ; PETILIL
+	body_data  11,  163, BIPEDAL,      GREEN  ; LILLIGANT
+	body_data   3,   40, HEAD_LEGS,    GREEN  ; DEWPIDER
+	body_data  18,  820, INSECTOID,    GREEN  ; ARAQUANID
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)
@@ -515,6 +522,7 @@ PokemonBodyData:
 	body_data  16,  370, WINGS,       RED    ; DECIDUEYE (HISUIAN_FORM)
 	body_data  17,  434, WINGS,       RED    ; BRAVIARY (HISUIAN_FORM)
 	body_data  14, 2624, QUADRUPED,   BLUE   ; AVALUGG (HISUIAN_FORM)
+	body_data  12,  192, BIPEDAL,      GREEN  ; LILLIGANT (HISUIAN_FORM)
 
 	body_data   4,  110, HEAD_LEGS,    BROWN  ; WOOPER (PALDEAN_FORM)
 	body_data  14, 1150, QUADRUPED,    BLACK  ; TAUROS (PALDEAN_FORM)
@@ -525,5 +533,6 @@ PokemonBodyData:
 	body_data   6,  85, BIPEDAL_TAIL, WHITE  ; MEOWSTIC (MEOWSTIC_FEMALE_FORM)
 	body_data  11,  250, BIPEDAL_TAIL, RED    ; LYCANROC (LYCANROC_MIDNIGHT_FORM)
 	body_data   8,  250, QUADRUPED,    BROWN  ; LYCANROC (LYCANROC_DUSK_FORM)
+	body_data   2,    9, HEAD_ARMS,    WHITE  ; FLOETTE (FLOETTE_ETERNAL_FORM)
 
 	assert_table_length NUM_EXT_POKEMON

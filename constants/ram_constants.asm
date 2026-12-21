@@ -210,7 +210,16 @@ DEF PLAYERSPRITESETUP_RESET_ACTION_F    EQU 7
 	const PLAYER_FEMALE ; 1
 	const PLAYER_ENBY   ; 2
 	const PLAYER_BETA   ; 3
+	const PLAYER_DAWN   ; 4
 DEF NUM_PLAYER_GENDERS EQU const_value
+
+; OBJ palette used for the Fly destination cursor in the Pokégear
+; (after the first four player icon palettes; Dawn's icon uses PAL_OW_PINK)
+DEF POKEGEAR_FLY_OBJ_PAL EQU PLAYER_BETA + 1
+
+; "Are you a boy or a girl?" menu: each choice shows a 4x7-tile slice of its pic
+DEF GENDER_MENU_PIC_WIDTH EQU 4
+DEF GENDER_MENU_PIC_TILES EQU GENDER_MENU_PIC_WIDTH * 7
 
 ; wMapStatus::
 	const_def

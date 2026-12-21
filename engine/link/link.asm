@@ -228,11 +228,7 @@ Gen2ToGen2LinkComms:
 	jr nz, .ready_to_trade
 
 	ld a, [wLinkOtherPlayerGender]
-	assert PLAYER_MALE + 1 == CAL
-	assert PLAYER_FEMALE + 1 == CARRIE
-	assert PLAYER_ENBY + 1 == JACKY
-	assert PLAYER_BETA + 1 == EUNA
-	inc a
+	player_gender_to_trainer_class
 	ld [wOtherTrainerClass], a
 	xor a ; TRAINERPAL_NONE
 	ld [wTrainerPal], a
@@ -2222,7 +2218,7 @@ PerformLinkChecks:
 	; Check correct room
 	ld a, [wChosenCableClubRoom]
 	cp b
-	jr nz, .WrongRoom
+	jp nz, .WrongRoom
 	inc a
 	ld [wLinkMode], a
 	; Check version
@@ -2273,6 +2269,10 @@ PerformLinkChecks:
 	; Process link opponent gender
 	ld a, [wPlayerGender]
 	call Link_ExchangeNybble
+	cp NUM_PLAYER_GENDERS
+	jr c, .valid_other_gender
+	xor a ; PLAYER_MALE
+.valid_other_gender
 	ld [wLinkOtherPlayerGender], a
 	xor a
 	ldh [hVBlank], a

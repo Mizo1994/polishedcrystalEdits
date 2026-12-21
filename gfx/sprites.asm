@@ -673,3 +673,15 @@ LinebackerSpriteGFX:: INCBIN "gfx/sprites/linebacker.2bpp.lzp"
 
 SECTION "MusicianSpriteGFX", ROMX
 MusicianSpriteGFX:: INCBIN "gfx/sprites/musician.2bpp.lzp"
+
+SECTION "DawnSpriteGFX", ROMX
+DawnSpriteGFX:: INCBIN "gfx/sprites/dawn.2bpp.lzp"
+
+SECTION "DawnBikeSpriteGFX", ROMX
+DawnBikeSpriteGFX:: INCBIN "gfx/sprites/dawn_bike.2bpp.lzp"
+
+SECTION "DawnSurfSpriteGFX", ROMX
+DawnSurfSpriteGFX:: INCBIN "gfx/sprites/dawn_surf.2bpp.lzp"
+
+SECTION "DawnRunSpriteGFX", ROMX
+DawnRunSpriteGFX:: INCBIN "gfx/sprites/dawn_run.2bpp.lzp"

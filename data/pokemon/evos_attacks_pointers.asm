@@ -465,6 +465,13 @@ EvosAttacksPointers::
 	evos_attacks_ptr TinkatonEvosAttacks
 	evos_attacks_ptr RockruffEvosAttacks
 	evos_attacks_ptr LycanrocEvosAttacks
+	evos_attacks_ptr JangmoOEvosAttacks
+	evos_attacks_ptr HakamoOEvosAttacks
+	evos_attacks_ptr KommoOEvosAttacks
+	evos_attacks_ptr PetililEvosAttacks
+	evos_attacks_ptr LilligantPlainEvosAttacks
+	evos_attacks_ptr DewpiderEvosAttacks
+	evos_attacks_ptr AraquanidEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks
@@ -519,6 +526,7 @@ EvosAttacksPointers::
 	evos_attacks_ptr DecidueyeHisuianEvosAttacks
 	evos_attacks_ptr BraviaryHisuianEvosAttacks
 	evos_attacks_ptr AvaluggHisuianEvosAttacks
+	evos_attacks_ptr LilligantHisuianEvosAttacks
 
 	evos_attacks_ptr WooperPaldeanEvosAttacks
 	evos_attacks_ptr TaurosPaldeanEvosAttacks
@@ -529,5 +537,6 @@ EvosAttacksPointers::
 	evos_attacks_ptr MeowsticFemaleEvosAttacks
 	evos_attacks_ptr LycanrocMidnightEvosAttacks
 	evos_attacks_ptr LycanrocDuskEvosAttacks
+	evos_attacks_ptr FloetteEternalEvosAttacks
 
 	assert_table_length NUM_EXT_POKEMON

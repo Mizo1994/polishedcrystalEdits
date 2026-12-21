@@ -20,6 +20,7 @@ endc
 	object_event  8,  8, SPRITE_KRIS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_KRIS_IN_NAVEL_ROCK
 	object_event  8,  8, SPRITE_CRYS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CRYS_IN_NAVEL_ROCK
 	object_event  8,  8, SPRITE_BETA, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BETA_IN_NAVEL_ROCK
+	object_event  8,  8, SPRITE_DAWN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DAWN_IN_NAVEL_ROCK
 
 	object_const_def
 	const NAVELROCKROOF_GREEN
@@ -27,8 +28,12 @@ endc
 	const NAVELROCKROOF_KRIS
 	const NAVELROCKROOF_CRYS
 	const NAVELROCKROOF_BETA
+	const NAVELROCKROOF_DAWN
 
 NavelRockRoofDailyLeafRematchCallback:
+	; Dawn's stand-in only shows up during the ending scene, and older saves
+	; may not have its event flag set yet.
+	disappear NAVELROCKROOF_DAWN
 	disappear NAVELROCKROOF_GREEN
 	checkevent EVENT_BEAT_RED
 	iffalsefwd .Disappear ; we last beat Leaf (or haven't yet beaten Red)
@@ -84,6 +89,7 @@ Leaf:
 	iffalsefwd .MaleEndingSequence
 	ifequalfwd PLAYER_FEMALE, .FemaleEndingSequence
 	ifequalfwd PLAYER_BETA, .BetaEndingSequence
+	ifequalfwd PLAYER_DAWN, .DawnEndingSequence
 ; enby ending sequence
 	readvar VAR_FACING
 	ifequalfwd UP, .RightEnbyEndingSequence
@@ -108,6 +114,19 @@ Leaf:
 .RightMaleEndingSequence:
 	applyonemovement PLAYER, slow_step_up
 	appear NAVELROCKROOF_CHRIS
+	sjumpfwd .EndingSequence
+
+.DawnEndingSequence:
+	readvar VAR_FACING
+	ifequalfwd UP, .RightDawnEndingSequence
+	turnobject PLAYER, UP
+	moveobject NAVELROCKROOF_DAWN, 7, 8
+	appear NAVELROCKROOF_DAWN
+	sjumpfwd .EndingSequence
+
+.RightDawnEndingSequence:
+	applyonemovement PLAYER, slow_step_up
+	appear NAVELROCKROOF_DAWN
 	sjumpfwd .EndingSequence
 
 .BetaEndingSequence:

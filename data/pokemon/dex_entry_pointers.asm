@@ -455,6 +455,13 @@ PokedexDataPointerTable:
 	dba TinkatonPokedexEntry
 	dba RockruffPokedexEntry
 	dba LycanrocPokedexEntry
+	dba JangmoOPokedexEntry
+	dba HakamoOPokedexEntry
+	dba KommoOPokedexEntry
+	dba PetililPokedexEntry
+	dba LilligantPokedexEntry
+	dba DewpiderPokedexEntry
+	dba AraquanidPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry
@@ -509,6 +516,7 @@ PokedexDataPointerTable:
 	dba DecidueyeHisuianPokedexEntry
 	dba BraviaryHisuianPokedexEntry
 	dba AvaluggHisuianPokedexEntry
+	dba LilligantHisuianPokedexEntry
 
 	dba WooperPaldeanPokedexEntry
 	dba TaurosPaldeanPokedexEntry
@@ -519,5 +527,6 @@ PokedexDataPointerTable:
 	dba MeowsticFemalePokedexEntry
 	dba LycanrocMidnightPokedexEntry
 	dba LycanrocDuskPokedexEntry
+	dba FloetteEternalPokedexEntry
 
 	assert_table_length NUM_EXT_POKEMON

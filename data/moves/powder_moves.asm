@@ -1,5 +1,5 @@
 PowderMoves::
-	db POISONPOWDER
+	db POISONPOWDER_POISON_GAS
 	db SLEEP_POWDER
 	db STUN_SPORE
 	db -1

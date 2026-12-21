@@ -16,6 +16,7 @@ AlphabeticalPokedexOrder:
 	dp ANNIHILAPE
 	dp APPLETUN
 	dp APPLIN
+	dp ARAQUANID
 	dp ARBOK
 	dp ARCANINE
 	dp ARCTIBAX
@@ -84,6 +85,7 @@ AlphabeticalPokedexOrder:
 	dp DELPHOX
 	dp DEWGONG
 	dp DEWOTT
+	dp DEWPIDER
 	dp DIGLETT
 	dp DITTO
 	dp DODRIO
@@ -172,6 +174,7 @@ AlphabeticalPokedexOrder:
 	dp GROWLITHE
 	dp GRUBBIN
 	dp GYARADOS
+	dp HAKAMO_O
 	dp HAPPINY
 	dp HAUNTER
 	dp HAXORUS
@@ -191,6 +194,7 @@ AlphabeticalPokedexOrder:
 	dp IGGLYBUFF
 	dp INCINEROAR
 	dp IVYSAUR
+	dp JANGMO_O
 	dp JIGGLYPUFF
 	dp JOLTEON
 	dp JOLTIK
@@ -206,6 +210,7 @@ AlphabeticalPokedexOrder:
 	dp KIRLIA
 	dp KLEAVOR
 	dp KOFFING
+	dp KOMMO_O
 	dp KRABBY
 	dp LAIRON
 	dp LANTURN
@@ -217,6 +222,7 @@ AlphabeticalPokedexOrder:
 	dp LEDYBA
 	dp LICKILICKY
 	dp LICKITUNG
+	dp LILLIGANT
 	dp LITTEN
 	dp LOPUNNY
 	dp LUCARIO
@@ -292,6 +298,7 @@ AlphabeticalPokedexOrder:
 	dp PARASECT
 	dp PERRSERKER
 	dp PERSIAN
+	dp PETILIL
 	dp PHANPY
 	dp PHANTUMP
 	dp PICHU

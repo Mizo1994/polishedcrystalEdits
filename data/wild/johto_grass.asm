@@ -370,7 +370,7 @@
 	wildmon 12, NIDORAN_M
 	wildmon 13, NIDORAN_F
 	wildmon 14, LEDYBA
-	wildmon 15, PIDGEY
+	wildmon 14, PETILIL
 	wildmon 12, COTTONEE
 	wildmon 12, TORCHIC
 	wildmon 12, MIME_JR_
@@ -378,7 +378,7 @@
 	wildmon 12, NIDORAN_F
 	wildmon 13, NIDORAN_M
 	wildmon 14, SUNKERN
-	wildmon 15, PIDGEY
+	wildmon 14, PETILIL
 	wildmon 12, COTTONEE
 	wildmon 12, TORCHIC
 	wildmon 12, BUNEARY

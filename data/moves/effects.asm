@@ -1682,7 +1682,9 @@ CrabhammerEffect:
 
 DrillPeckEffect:
 	; Drill Peck's slot: only Meteor Mash users get the chance to raise their
-	; Attack (meteormashgate skips it for everyone else)
+	; Attack (meteormashgate skips it for everyone else). Raging Bull users
+	; break the target's screens and get a chance to make it flinch
+	; (ragingbullbrickbreak and ragingbullgate skip those for everyone else).
 	checkobedience
 	usedmovetext
 	doturn
@@ -1698,8 +1700,12 @@ DrillPeckEffect:
 	failuretext
 	applydamage
 	criticaltext
+	ragingbullbrickbreak
 	supereffectivetext
 	postfainteffects
+	ragingbullgate
+	effectchance
+	flinchtarget
 	meteormashgate
 	selfeffectchance
 	raisestathit ATTACK
@@ -2397,4 +2403,18 @@ FakeOut:
 	effectchance
 	flinchtarget
 	posthiteffects
+	endmove
+
+ToxicThreadEffect:
+; Scary Face's slot for Toxic Thread users (see AdjustBattleMoveType): sharply
+; lowers the target's Speed like String Shot, then poisons it.
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	bounceback
+	loweroppstat $10 | SPEED
+	toxicthread
 	endmove

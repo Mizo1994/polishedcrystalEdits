@@ -544,11 +544,17 @@ InitPokegearPalettes:
 ; This is needed because the regular palette is dark at night.
 	ld hl, PokegearOBPals
 	ld de, wOBPals1
-	ld bc, NUM_PLAYER_GENDERS palettes
+	ld bc, POKEGEAR_FLY_OBJ_PAL palettes
+	call FarCopyColorWRAM
+
+	; Dawn's icon uses the pink icon palette
+	ld hl, PokegearOBPals + PAL_OW_PINK palettes
+	ld de, wOBPals1 palette PAL_OW_PINK
+	ld bc, 1 palettes
 	call FarCopyColorWRAM
 
 	ld hl, PokegearFlyPalette
-	ld de, wOBPals1 palette NUM_PLAYER_GENDERS
+	ld de, wOBPals1 palette POKEGEAR_FLY_OBJ_PAL
 	ld bc, 1 palettes
 	jmp FarCopyColorWRAM
 
@@ -587,19 +593,12 @@ GetPlayerOrMonPalettePointer:
 	cp BATTLETYPE_TUTORIAL
 	ret z
 
-	; hl = TrainerPalettes + [wPlayerGender] * 2 colors
+	; hl = TrainerPalettes + (player trainer class - 1) * 2 colors
 	ld a, [wPlayerGender]
-	assert PLAYER_MALE == CHRIS - 1
-	assert PLAYER_FEMALE == KRIS - 1
-	assert PLAYER_ENBY == CRYS - 1
-	assert PLAYER_BETA == BETA - 1
-	add a ; * 2
-	add a ; * 4 (2 colors)
-	add LOW(TrainerPalettes)
-	ld l, a
-	adc HIGH(TrainerPalettes)
-	sub l
-	ld h, a
+	player_gender_to_trainer_class
+	push bc
+	call GetTrainerPalettePointer
+	pop bc
 	ret
 
 GetFrontpicPalettePointer:

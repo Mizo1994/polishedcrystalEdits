@@ -477,6 +477,13 @@
 	const TINKATON
 	const ROCKRUFF
 	const LYCANROC
+	const JANGMO_O
+	const HAKAMO_O
+	const KOMMO_O
+	const PETILIL
+	const LILLIGANT
+	const DEWPIDER
+	const ARAQUANID
 DEF NUM_SPECIES EQU const_value - 1 ; 188
 DEF NUM_POKEMON EQU NUM_SPECIES - (2 * HIGH(NUM_SPECIES)) ; 390
 
@@ -662,6 +669,7 @@ DEF HISUIAN_FORM EQU 4
 	const_skip ; xxx decidueye
 	const_skip ; xxx braviary
 	const_skip ; xxx avalugg
+	const_skip ; xxx lilligant
 
 ; paldean forms
 DEF PALDEAN_FORM EQU 5
@@ -685,6 +693,10 @@ DEF PALDEAN_FORM EQU 5
 	ext_const_def 2
 	ext_const LYCANROC_MIDNIGHT_FORM ; (2)
 	ext_const LYCANROC_DUSK_FORM     ; (3)
+
+; floette
+	ext_const_def 2
+	ext_const FLOETTE_ETERNAL_FORM ; (2)
 
 DEF NUM_VARIANT_FORMS EQU const_value - FIRST_VARIANT_FORM_MON ; 2f
 

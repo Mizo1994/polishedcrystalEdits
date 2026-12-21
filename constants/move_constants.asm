@@ -28,7 +28,7 @@
 	const DAZZLINGLEAM  ; $14
 	const VOLT_SWITCH   ; $15
 	const GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; $16 (Meteor Assault or Rock Wrecker for some Pokemon)
-	const STOMP         ; $17
+	const STOMP_DIRE_CLAW ; $17 (Stomp; Dire Claw for some Pokemon)
 	const DOUBLE_KICK   ; $18
 	const FLARE_BLITZ_WAVE_CRASH ; $19
 	const STONE_EDGE    ; $1a
@@ -41,7 +41,7 @@
 	const TACKLE_SCRATCH ; $21 (Tackle, or Scratch for ScratchUsers)
 	const BODY_SLAM     ; $22
 	const WRAP          ; $23
-	const QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY ; $24 (Victory Dance, No Retreat or Wyvern Cry for some Pokemon)
+	const QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; $24 (Victory Dance, No Retreat, Wyvern Cry or Dragon Cheer for some Pokemon)
 	const THRASH        ; $25
 	const DOUBLE_EDGE   ; $26
 	const HAIL          ; $27
@@ -70,7 +70,7 @@
 	const AURORA_BEAM   ; $3e
 	const HYPER_BEAM    ; $3f
 	const PECK          ; $40
-	const DRILL_PECK_LEAF_BLADE_METEOR_MASH ; $41 (Leaf Blade or Meteor Mash for some Pokemon)
+	const DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; $41 (Leaf Blade, Meteor Mash or Raging Bull for some Pokemon)
 	const CLOSE_COMBAT  ; $42
 	const LOW_KICK      ; $43
 	const COUNTER       ; $44
@@ -82,7 +82,7 @@
 	const GROWTH_WORK_UP        ; $4a
 	const RAZOR_LEAF    ; $4b
 	const SOLAR_BEAM    ; $4c
-	const POISONPOWDER  ; $4d
+	const POISONPOWDER_POISON_GAS ; $4d (PoisonPowder; Poison Gas for some Pokemon)
 	const STUN_SPORE    ; $4e
 	const SLEEP_POWDER  ; $4f
 	const PETAL_DANCE   ; $50
@@ -197,7 +197,7 @@
 	const MUD_SLAP_TWIN_BEAM ; $bd (Mud-Slap; Twin Beam for some Pokemon)
 	const OCTAZOOKA_MIRROR_SHOT     ; $be
 	const SPIKES        ; $bf
-	const ZAP_CANNON    ; $c0
+	const ZAP_CANNON_LIGHT_OF_RUIN    ; $c0
 	const FORESIGHT     ; $c1
 	const DESTINY_BOND  ; $c2
 	const PERISH_SONG   ; $c3
@@ -207,7 +207,7 @@
 	const POWER_WHIP_WOOD_HAMMER    ; $c7
 	const OUTRAGE       ; $c8
 	const SANDSTORM     ; $c9
-	const GIGA_DRAIN    ; $ca
+	const GIGA_DRAIN_PARABOLIC_CHARGE ; $ca (Giga Drain; Parabolic Charge for some Pokemon)
 	const ENDURE        ; $cb
 	const CHARM         ; $cc
 	const ROLLOUT       ; $cd
@@ -251,7 +251,7 @@
 	const MIRROR_COAT   ; $f3
 	const NASTY_PLOT    ; $f4
 	const EXTREMESPEED  ; $f5
-	const ANCIENTPOWER  ; $f6
+	const ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; $f6 (Silver Wind or Ominous Wind for some Pokemon)
 	const SHADOW_BALL   ; $f7
 	const FUTURE_SIGHT_METEOR_SHOWER  ; $f8
 	const ROCK_SMASH    ; $f9
@@ -329,9 +329,21 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_VICTORY_DANCE      ; (Quiver Dance move ID, Victory Dance users)
 	const ANIM_NO_RETREAT         ; (Quiver Dance move ID, No Retreat users)
 	const ANIM_WYVERN_CRY         ; (Quiver Dance move ID, Wyvern Cry users)
+	const ANIM_DRAGON_CHEER       ; (Quiver Dance move ID, Dragon Cheer users)
 	const ANIM_METEOR_MASH        ; (Drill Peck move ID, Meteor Mash users)
+	const ANIM_RAGING_BULL        ; (Drill Peck move ID, Raging Bull users: Normal)
+	const ANIM_RAGING_BULL_FIGHTING ; (Drill Peck move ID, Paldean Combat Tauros)
+	const ANIM_RAGING_BULL_FIRE   ; (Drill Peck move ID, Paldean Blaze Tauros)
+	const ANIM_RAGING_BULL_WATER  ; (Drill Peck move ID, Paldean Aqua Tauros)
 	const ANIM_LUMINA_CRASH       ; (Fiery Dance move ID, Lumina Crash users)
 	const ANIM_TWIN_BEAM          ; (Mud-Slap move ID, Twin Beam users)
+	const ANIM_POISON_GAS         ; (PoisonPowder move ID, Poison Gas users)
+	const ANIM_SILVER_WIND        ; (AncientPower move ID, Silver Wind users)
+	const ANIM_OMINOUS_WIND       ; (AncientPower move ID, Ominous Wind users)
+	const ANIM_DIRE_CLAW          ; (Stomp move ID, Dire Claw users)
+	const ANIM_TOXIC_THREAD       ; (Scary Face move ID, Toxic Thread users)
+	const ANIM_PARABOLIC_CHARGE   ; (Giga Drain move ID, Parabolic Charge users)
+	const ANIM_LIGHT_OF_RUIN      ; (Zap Cannon move ID, Light of Ruin users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

@@ -390,9 +390,9 @@ GetMoveDesc:
 	ret
 
 .not_recover
-	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr nz, .not_drill_peck
-	; Drill Peck's slot doubles as Leaf Blade and Meteor Mash
+	; Drill Peck's slot doubles as Leaf Blade, Meteor Mash and Raging Bull
 	farcall GetDrillPeckFormIndex
 	and a
 	ld hl, DrillPeckDescription
@@ -400,7 +400,10 @@ GetMoveDesc:
 	dec a
 	ld hl, LeafBladeDescription
 	ret z
+	dec a
 	ld hl, MeteorMashDescription
+	ret z
+	ld hl, RagingBullDescription
 	ret
 
 .not_drill_peck
@@ -558,9 +561,10 @@ GetMoveDesc:
 	ret
 
 .not_gigaton_hammer
-	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	jr nz, .not_quiver_dance
-	; Quiver Dance's slot doubles as Victory Dance, No Retreat and Wyvern Cry
+	; Quiver Dance's slot doubles as Victory Dance, No Retreat, Wyvern Cry and
+	; Dragon Cheer
 	farcall GetQuiverDanceFormIndex
 	and a
 	ld hl, QuiverDanceDescription
@@ -571,7 +575,10 @@ GetMoveDesc:
 	dec a
 	ld hl, NoRetreatDescription
 	ret z
+	dec a
 	ld hl, WyvernCryDescription
+	ret z
+	ld hl, DragonCheerDescription
 	ret
 
 .not_quiver_dance
@@ -599,7 +606,7 @@ GetMoveDesc:
 
 .elem_punch
 	pop af
-	jr .regular
+	jmp .regular
 
 .not_elem_punch
 	cp FIERY_DANCE_LUMINA_CRASH
@@ -613,6 +620,17 @@ GetMoveDesc:
 	ret
 
 .not_fiery_dance
+	cp SCARY_FACE_STRING_SHOT
+	jr nz, .not_scary_face
+	; Scary Face's slot doubles as Toxic Thread
+	farcall GetScaryFaceFormIndex
+	and a
+	ld hl, ScaryFaceDescription
+	ret z
+	ld hl, ToxicThreadDescription
+	ret
+
+.not_scary_face
 	cp MUD_SLAP_TWIN_BEAM
 	jr nz, .not_mud_slap
 	; Mud-Slap's slot doubles as Twin Beam
@@ -624,6 +642,64 @@ GetMoveDesc:
 	ret
 
 .not_mud_slap
+	cp POISONPOWDER_POISON_GAS
+	jr nz, .not_poisonpowder
+	; PoisonPowder's slot doubles as Poison Gas
+	farcall GetPoisonPowderFormIndex
+	and a
+	ld hl, PoisonpowderDescription
+	ret z
+	ld hl, PoisonGasDescription
+	ret
+
+.not_poisonpowder
+	cp ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	jr nz, .not_ancientpower
+	; AncientPower's slot doubles as Silver Wind and Ominous Wind
+	farcall GetAncientPowerFormIndex
+	and a
+	ld hl, AncientpowerDescription
+	ret z
+	dec a
+	ld hl, SilverWindDescription
+	ret z
+	ld hl, OminousWindDescription
+	ret
+
+.not_ancientpower
+	cp STOMP_DIRE_CLAW
+	jr nz, .not_stomp
+	; Stomp's slot doubles as Dire Claw
+	farcall GetStompFormIndex
+	and a
+	ld hl, StompDescription
+	ret z
+	ld hl, DireClawDescription
+	ret
+
+.not_stomp
+	cp GIGA_DRAIN_PARABOLIC_CHARGE
+	jr nz, .not_giga_drain
+	; Giga Drain's slot doubles as Parabolic Charge
+	farcall GetGigaDrainFormIndex
+	and a
+	ld hl, GigaDrainDescription
+	ret z
+	ld hl, ParabolicChargeDescription
+	ret
+
+.not_giga_drain
+	cp ZAP_CANNON_LIGHT_OF_RUIN
+	jr nz, .not_zap_cannon
+	; Zap Cannon's slot doubles as Light of Ruin
+	farcall GetZapCannonFormIndex
+	and a
+	ld hl, ZapCannonDescription
+	ret z
+	ld hl, LightOfRuinDescription
+	ret
+
+.not_zap_cannon
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

@@ -72,6 +72,7 @@ StatusHealAbilities:
 	dbw MAGMA_ARMOR, MagmaArmorAbility
 	dbw WATER_VEIL, WaterVeilAbility
 	dbw THERMAL_EXCHANGE, WaterVeilAbility
+	dbw WATER_BUBBLE, WaterVeilAbility
 	dbw INSOMNIA, InsomniaAbility
 	dbw VITAL_SPIRIT, VitalSpiritAbility
 	dbw OWN_TEMPO, OwnTempoAbility
@@ -983,12 +984,17 @@ CheckNullificationAbilities:
 	ret
 
 .wind_rider
+	; AncientPower's slot is a wind move only as Silver Wind or Ominous Wind
+	farcall CheckUserMoveIsWindVariant
+	jr c, .ability_ok
 	ld hl, WindMoves
-	jr z, .movelist_nullification
+	jr .movelist_nullification
 
 .bulletproof
 	farcall CheckUserMoveIsMirrorShot
 	ret c
+	farcall CheckUserMoveIsBulletVariant
+	jr c, .ability_ok
 	ld hl, BulletMoves
 	jr .movelist_nullification
 
@@ -1751,6 +1757,7 @@ OffensiveDamageAbilities:
 	dbw FIGHTING_SPIRIT, FightingSpiritAbility
 	dbw NIGHTSTALKER, NightstalkerAbility
 	dbw DRAGON_MAW, DragonMawAbility
+	dbw WATER_BUBBLE, WaterBubbleAbility
 	dbw GORILLA_TACTICS, GorillaTacticsAbility
 	dbw STEELY_SPIRIT, SteelySpiritAbility
 	dbw SHARPNESS, SharpnessAbility
@@ -1765,6 +1772,7 @@ DefensiveDamageAbilities:
 	dbw FUR_COAT, EnemyFurCoatAbility
 	dbw FLUFFY, EnemyFluffyAbility
 	dbw ICE_SCALES, EnemyIceScalesAbility
+	dbw WATER_BUBBLE, EnemyWaterBubbleAbility
 	dbw -1, -1
 
 TechnicianAbility:
@@ -1844,6 +1852,16 @@ BloodlustAbility:
 	ld b, ATTACK
 	jmp StatUpAbility
 
+WaterBubbleAbility:
+; Doubles the power of Water-type moves. Its Fire resistance and burn
+; immunity are handled by EnemyWaterBubbleAbility and the burn checks.
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp WATER
+	ret nz
+	ln a, 2, 1 ; x2
+	jmp MultiplyAndDivide
+
 SteelySpiritAbility:
 	ld b, STEEL
 TypeDependentAbility:
@@ -1910,6 +1928,8 @@ ToughClawsAbility:
 MegaLauncherAbility:
 	farcall CheckUserMoveIsMirrorShot
 	ret c
+	farcall CheckUserMoveIsPollenPuff
+	ret c
 	ld hl, LauncherMoves
 	ln b, 3, 2 ; x1.5
 	jp MoveBoostAbility
@@ -1928,21 +1948,41 @@ IsPunchingMove:
 ; Returns z if the used move is a punching move, otherwise nz|nc.
 ; Fury Strikes counts as one (Comet Punch) for CometPunchUsers, Ice Shard
 ; (Bullet Punch) for BulletPunchUsers, Shadow Sneak (Mach Punch) for
-; MachPunchUsers and Drill Peck (Meteor Mash) for MeteorMashUsers.
+; MachPunchUsers and Drill Peck (Meteor Mash) for MeteorMashUsers. The
+; elemental punches are not punches for ElemFangUsers (they're fangs).
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
+	cp FIRE_PUNCH_FIRE_FANG
+	jr z, .elem_punch
+	cp ICE_PUNCH_ICE_FANG
+	jr z, .elem_punch
+	cp THUNDERPUNCH_THUNDER_FANG
+	jr z, .elem_punch
 	cp FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	jr z, .fury_strikes
 	cp ICE_SHARD_BULLET_PUNCH
 	jr z, .bullet_punch
 	cp SHADOW_SNEAK_MACH_PUNCH
 	jr z, .mach_punch
-	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr z, .drill_peck
 	ld hl, PunchingMoves
 	call IsInByteArray
 	sbc a
 	inc a
+	ret
+
+.elem_punch
+	push bc
+	push de
+	call GetMoveUserSpeciesForm
+	ld hl, ElemFangUsers
+	farcall CheckSpeciesInList
+	pop de
+	pop bc
+	; z (punch) if not a fang user, nz|nc if a fang user
+	sbc a
+	and a
 	ret
 
 .bullet_punch
@@ -1975,15 +2015,30 @@ IsPunchingMove:
 INCLUDE "data/moves/punching_moves.asm"
 
 SharpnessAbility:
-; 150% damage for slicing moves (and Leech Life's slot for BitterBladeUsers)
+; 150% damage for slicing moves (and Leech Life's slot for BitterBladeUsers,
+; Stomp's for DireClawUsers, Crabhammer's for AquaCutterUsers, Drill Peck's
+; for LeafBladeUsers)
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
+	ld hl, BitterBladeUsers
 	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	jr z, .slot_variant
+	ld hl, DireClawUsers
+	cp STOMP_DIRE_CLAW
+	jr z, .check_users
+	ld hl, AquaCutterUsers
+	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	jr z, .check_users
+	ld hl, LeafBladeUsers
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr nz, .slicing_list
+.slot_variant
+.check_users
 	push bc
 	push de
+	push hl
 	call GetMoveUserSpeciesForm
-	ld hl, BitterBladeUsers
+	pop hl
 	farcall CheckSpeciesInList
 	pop de
 	pop bc
@@ -2021,15 +2076,14 @@ StrongJawAbility:
 	jr c, .boost
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
-	cp IRON_HEAD_HYPER_FANG
-	jr z, .hyper_fang
 	cp THUNDERPUNCH_THUNDER_FANG
 	jr z, .elem_fang
 	cp FIRE_PUNCH_FIRE_FANG
 	jr z, .elem_fang
 	cp ICE_PUNCH_ICE_FANG
+	jr z, .elem_fang
+	cp IRON_HEAD_HYPER_FANG
 	ret nz
-.hyper_fang
 	ld hl, HyperFangUsers
 	jr .check_users
 .elem_fang
@@ -2164,6 +2218,15 @@ EnemyThickFatAbility:
 	cp ICE
 	ret nz
 .ok
+	ln a, 1, 2 ; x0.5
+	jmp MultiplyAndDivide
+
+EnemyWaterBubbleAbility:
+; 50% damage from Fire-type moves
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp FIRE
+	ret nz
 	ln a, 1, 2 ; x0.5
 	jmp MultiplyAndDivide
 

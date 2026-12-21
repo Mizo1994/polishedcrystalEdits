@@ -145,6 +145,8 @@ BattleCommandPointers:
 	command crabhammergate
 	command raiserandomstathit
 	command meteormashgate
+	command ragingbullgate
+	command ragingbullbrickbreak
 	command roost
 	command skillswap
 	command trick
@@ -156,6 +158,7 @@ BattleCommandPointers:
 	command brickbreak
 	command trickroom
 	command fakeout
+	command toxicthread
 
 	; The following commands have an argument
 	; Argument: check if possible (false) vs perform the action (true)

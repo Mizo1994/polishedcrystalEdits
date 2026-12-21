@@ -43,7 +43,7 @@ endc
 	move DAZZLINGLEAM,    EFFECT_NORMAL_HIT,         80, FAIRY,     100, 15,   0, SPECIAL
 	move VOLT_SWITCH,     EFFECT_SWITCH_HIT,         70, ELECTRIC,  100, 20,   0, SPECIAL
 	move GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER,  EFFECT_NORMAL_HIT,        160, STEEL,      95,  5,   0, PHYSICAL ; can't be used twice in a row
-	move STOMP,           EFFECT_STOMP,              65, NORMAL,    100, 20,  30, PHYSICAL
+	move STOMP_DIRE_CLAW,           EFFECT_STOMP,              65, NORMAL,    100, 20,  30, PHYSICAL
 	move DOUBLE_KICK,     EFFECT_DOUBLE_HIT,         30, FIGHTING,  100, 30,   0, PHYSICAL
 	move FLARE_BLITZ_WAVE_CRASH, EFFECT_FLARE_BLITZ,        120, FIRE,      100, 15,  30, PHYSICAL
 	move STONE_EDGE,      EFFECT_NORMAL_HIT,        100, ROCK,       85,  5,   0, PHYSICAL
@@ -56,7 +56,7 @@ endc
 	move TACKLE_SCRATCH,  EFFECT_NORMAL_HIT,         40, NORMAL,    100, 35,   0, PHYSICAL
 	move BODY_SLAM,       EFFECT_BODY_SLAM,          85, NORMAL,    100, 15,  30, PHYSICAL
 	move WRAP,            EFFECT_TRAP,               55, NORMAL,     95, 20,   0, PHYSICAL
-	move QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY,    EFFECT_QUIVER_DANCE,        0, BUG,        -1, 15,   0, STATUS
+	move QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER,    EFFECT_QUIVER_DANCE,        0, BUG,        -1, 15,   0, STATUS
 	move THRASH,          EFFECT_RAMPAGE,           120, NORMAL,    100, 10,   0, PHYSICAL
 	move DOUBLE_EDGE,     EFFECT_RECOIL_HIT,        120, NORMAL,    100, 15,   0, PHYSICAL
 	move HAIL,            EFFECT_HAIL,                0, ICE,        -1, 10,   0, STATUS
@@ -90,7 +90,7 @@ endc
 	move AURORA_BEAM,     EFFECT_ATTACK_DOWN_HIT,    65, ICE,       100, 20,  30, SPECIAL
 	move HYPER_BEAM,      EFFECT_HYPER_BEAM,        150, NORMAL,     90,  5,   0, SPECIAL
 	move PECK,            EFFECT_NORMAL_HIT,         40, FLYING,    100, 35,   0, PHYSICAL
-	move DRILL_PECK_LEAF_BLADE_METEOR_MASH, EFFECT_DRILL_PECK,      90, FLYING,    100, 15,  20, PHYSICAL ; 20% Attack up for Meteor Mash users only
+	move DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, EFFECT_DRILL_PECK,      90, FLYING,    100, 15,  20, PHYSICAL ; 20% Attack up for Meteor Mash users only (Raging Bull: 30% flinch, set in AdjustBattleMoveType)
 	move CLOSE_COMBAT,    EFFECT_CLOSE_COMBAT,      120, FIGHTING,  100,  5,   0, PHYSICAL
 	move LOW_KICK,        EFFECT_SPEED_DOWN_HIT,     60, FIGHTING,  100, 20, 100, PHYSICAL
 	move COUNTER,         EFFECT_COUNTER,             1, FIGHTING,   -1, 20,   0, PHYSICAL
@@ -106,7 +106,7 @@ endc
 	move GROWTH_WORK_UP,          EFFECT_GROWTH,              0, GRASS,      -1, 20,   0, STATUS
 	move RAZOR_LEAF,      EFFECT_NORMAL_HIT,         70, GRASS,     100, 20,   0, PHYSICAL
 	move SOLAR_BEAM,      EFFECT_SOLAR_BEAM,        120, GRASS,     100, 10,   0, SPECIAL
-	move POISONPOWDER,    EFFECT_POISON,              0, POISON,     80, 25,   0, STATUS
+	move POISONPOWDER_POISON_GAS, EFFECT_POISON,              0, POISON,     80, 25,   0, STATUS
 	move STUN_SPORE,      EFFECT_PARALYZE,            0, GRASS,      80, 25,   0, STATUS
 	move SLEEP_POWDER,    EFFECT_SLEEP,               0, GRASS,      75, 15,   0, STATUS
 	move PETAL_DANCE,     EFFECT_RAMPAGE,           120, GRASS,     100, 10,   0, SPECIAL
@@ -245,7 +245,7 @@ else
 	move OCTAZOOKA_MIRROR_SHOT,       EFFECT_ACCURACY_DOWN_HIT,  65, WATER,     100, 15, 100, SPECIAL
 endc
 	move SPIKES,          EFFECT_SPIKES,              0, GROUND,     -1, 20,   0, STATUS
-	move ZAP_CANNON,      EFFECT_PARALYZE_HIT,      120, ELECTRIC,   70,  5, 100, SPECIAL
+	move ZAP_CANNON_LIGHT_OF_RUIN,      EFFECT_PARALYZE_HIT,      120, ELECTRIC,   70,  5, 100, SPECIAL
 	move FORESIGHT,       EFFECT_FORESIGHT,           0, NORMAL,     -1, 20,   0, STATUS
 	move DESTINY_BOND,    EFFECT_DESTINY_BOND,        0, GHOST,      -1,  5,   0, STATUS
 	move PERISH_SONG,     EFFECT_PERISH_SONG,         0, NORMAL,     -1,  5,   0, STATUS
@@ -255,7 +255,7 @@ endc
 	move POWER_WHIP_WOOD_HAMMER,      EFFECT_NORMAL_HIT,        120, GRASS,      85, 10,   0, PHYSICAL
 	move OUTRAGE,         EFFECT_RAMPAGE,           120, DRAGON,    100, 10,   0, PHYSICAL
 	move SANDSTORM,       EFFECT_SANDSTORM,           0, ROCK,       -1, 10,   0, STATUS
-	move GIGA_DRAIN,      EFFECT_LEECH_HIT,          75, GRASS,     100, 10,   0, SPECIAL
+	move GIGA_DRAIN_PARABOLIC_CHARGE,      EFFECT_LEECH_HIT,          75, GRASS,     100, 10,   0, SPECIAL
 	move ENDURE,          EFFECT_ENDURE,              0, NORMAL,     -1, 10,   0, STATUS
 	move CHARM,           EFFECT_ATTACK_DOWN_2,       0, FAIRY,     100, 20,   0, STATUS
 	move ROLLOUT,         EFFECT_ROLLOUT,            30, ROCK,       90, 20,   0, PHYSICAL
@@ -315,7 +315,7 @@ endc
 	move MIRROR_COAT,     EFFECT_COUNTER,             1, PSYCHIC,    -1, 20,   0, SPECIAL
 	move NASTY_PLOT,      EFFECT_SP_ATK_UP_2,         0, DARK,       -1, 20,   0, STATUS
 	move EXTREMESPEED,    EFFECT_PRIORITY_HIT,       80, NORMAL,    100,  5,   0, PHYSICAL
-	move ANCIENTPOWER,    EFFECT_ALL_UP_HIT,         70, ROCK,      100,  5,  15, SPECIAL
+	move ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, EFFECT_ALL_UP_HIT,         70, ROCK,      100,  5,  15, SPECIAL
 	move SHADOW_BALL,     EFFECT_SP_DEF_DOWN_HIT,    80, GHOST,     100, 15,  30, SPECIAL
 	move FUTURE_SIGHT_METEOR_SHOWER,    EFFECT_FUTURE_SIGHT,      140, PSYCHIC,   100, 10,   0, SPECIAL
 if DEF(FAITHFUL)

@@ -182,4 +182,5 @@
 	const NIGHTSTALKER
 	const DRAGON_MAW
 	const GALE_WINGS
+	const WATER_BUBBLE
 DEF NUM_ABILITIES EQU const_value

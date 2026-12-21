@@ -170,6 +170,130 @@ BattleAnim2_MeteorAssault:
 	anim_wait 1
 	anim_ret
 
+BattleAnim2_PoisonGas:
+	; Gen 2's Poison Gas animation, tinted purple: puffs of gas drift from the
+	; user over to the target and settle around it.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_1gfx ANIM_GFX_HAZE
+	anim_sound 16, 2, SFX_BUBBLE_BEAM
+.loop
+	anim_obj ANIM_OBJ_POISON_GAS, 44, 80, $2
+	anim_wait 8
+	anim_loop 10, .loop
+	anim_wait 128
+	anim_ret
+
+BattleAnim2_SilverWind:
+	; AncientPower's slot for Silver Wind users: a silvery wind full of
+	; glittering scales streams from the user, then whirls around the target
+	; as the scales glint.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_METALLIC
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGON_PULSE
+	anim_3gfx ANIM_GFX_SPEED, ANIM_GFX_HAZE, ANIM_GFX_WIND
+	anim_sound 0, 0, SFX_RAZOR_WIND
+.loop
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 76, $4
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 56, 92, $5
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 64, 84, $4
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 96, $4
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 56, 76, $5
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 64, 100, $4
+	anim_wait 4
+	anim_loop 3, .loop
+	anim_wait 8
+.gust
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_GUST, -15, 0,   9, 0, $0
+	anim_wait 6
+	anim_loop 5, .gust
+	; the scales scatter from the target
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $0
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $28
+	anim_wait 2
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $30
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $38
+	anim_wait 2
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $20
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $18
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 56, $10
+	anim_wait 32
+	anim_ret
+
+BattleAnim2_OminousWind:
+	; AncientPower's slot for Ominous Wind users: the scene darkens and a
+	; purple wind carrying ghostly wisps sweeps over the target, where the
+	; spirits circle it.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_PAYBACK
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_PAYBACK
+	anim_4gfx ANIM_GFX_SPEED, ANIM_GFX_HAZE, ANIM_GFX_WIND, ANIM_GFX_FIRE
+	anim_bgp $1b
+	anim_sound 0, 0, SFX_SPITE
+.loop
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 80, $3
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 64, 92, $3
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 100, $3
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 64, 76, $3
+	anim_wait 4
+	anim_loop 3, .loop
+	anim_sound 0, 1, SFX_CURSE
+	anim_obj ANIM_OBJ_BURNED, 116, 52, $10
+	anim_obj ANIM_OBJ_BURNED, 148, 52, $90
+.gust
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_GUST, -15, 0,   9, 0, $0
+	anim_wait 6
+	anim_loop 6, .gust
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
+	anim_wait 24
+	anim_ret
+
+BattleAnim2_ToxicThread:
+	; String Shot's threads tinted poison purple, ending in a burst of
+	; toxic bubbles on the target.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_2gfx ANIM_GFX_WEB, ANIM_GFX_POISON
+	anim_sound 6, 2, SFX_MENU
+	anim_obj ANIM_OBJ_STRING_SHOT,   8, 0,  10, 0, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_MENU
+	anim_obj ANIM_OBJ_STRING_SHOT, -16, 4,   6, 0, $1
+	anim_wait 4
+	anim_sound 6, 2, SFX_MENU
+	anim_obj ANIM_OBJ_STRING_SHOT,   8, 0,  11, 0, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_MENU
+	anim_obj ANIM_OBJ_STRING_SHOT, -16, 4,   8, 0, $1
+	anim_wait 4
+	anim_sound 6, 2, SFX_MENU
+	anim_obj ANIM_OBJ_STRING_SHOT,   8, 0,  10, 4, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_MENU
+	anim_obj ANIM_OBJ_STRING_SHOT, -16, 4,   7, 0, $2
+	anim_wait 32
+.loop
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE, -16, 4,   9, 0, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE,  14, 4,   9, 0, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE, -14, 4,   9, 0, $0
+	anim_wait 8
+	anim_loop 2, .loop
+	anim_wait 32
+	anim_ret
+
 BattleAnim2_TwinBeam:
 	; ported from Pokemon Coral: a psychic beam streaks from the user to the
 	; target and shakes the screen. Coral fires both beams in one animation;
@@ -320,6 +444,140 @@ BattleAnim2_MeteorMash:
 	anim_wait 2
 	anim_loop 2, .loop
 	anim_wait 24
+	anim_ret
+
+BattleAnim2_RagingBull:
+	; Kantonian Tauros (Normal): the charge ends in one heavy blow that flashes
+	; and shakes the screen.
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GRAY
+	anim_2gfx ANIM_GFX_HORN, ANIM_GFX_HIT
+	anim_call BattleAnim2_RagingBullCharge
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $4, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_wait 16
+	anim_call BattleAnim2_RagingBullEnd
+	anim_ret
+
+BattleAnim2_RagingBullFighting:
+	; Paldean Combat Tauros (Fighting): the horn skewers the target, then a
+	; burst of smaller Rock Smash-style hits rattles around the impact.
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GRAY
+	anim_3gfx ANIM_GFX_HORN, ANIM_GFX_HIT, ANIM_GFX_ROCKS
+	anim_call BattleAnim2_RagingBullCharge
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_SPARK
+	anim_obj ANIM_OBJ_HIT_YFIX, 124, 44, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 124, 44, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 124, 44, $9c
+	anim_wait 4
+	anim_sound 0, 1, SFX_SPARK
+	anim_obj ANIM_OBJ_HIT_YFIX, 148, 66, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 148, 66, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 148, 66, $d0
+	anim_wait 4
+	anim_sound 0, 1, SFX_SPARK
+	anim_obj ANIM_OBJ_HIT_YFIX, 146, 42, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 146, 42, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 146, 42, $e8
+	anim_wait 4
+	anim_sound 0, 1, SFX_SPARK
+	anim_obj ANIM_OBJ_HIT_YFIX, 126, 66, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 126, 66, $1c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 126, 66, $90
+	anim_wait 8
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $3, $0
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_wait 20
+	anim_call BattleAnim2_RagingBullEnd
+	anim_ret
+
+BattleAnim2_RagingBullFire:
+	; Paldean Blaze Tauros (Fire): the impact bursts into flames that swirl
+	; around the target.
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GRAY
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
+	anim_3gfx ANIM_GFX_HORN, ANIM_GFX_HIT, ANIM_GFX_FIRE
+	anim_call BattleAnim2_RagingBullCharge
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $3, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_EMBER
+.fire_loop
+	anim_obj ANIM_OBJ_BURNED, 136, 56, $10
+	anim_obj ANIM_OBJ_BURNED, 136, 56, $90
+	anim_wait 4
+	anim_loop 4, .fire_loop
+	anim_sound 0, 1, SFX_EMBER
+	anim_wait 20
+	anim_call BattleAnim2_RagingBullEnd
+	anim_ret
+
+BattleAnim2_RagingBullWater:
+	; Paldean Aqua Tauros (Water): the impact bursts into a ring of water
+	; splashes while the target shakes.
+	; the horn and the splashes share a palette: keep the horn gray, and only
+	; turn the palette blue once the horn is gone
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GRAY
+	anim_3gfx ANIM_GFX_HORN, ANIM_GFX_HIT, ANIM_GFX_BUBBLE
+	anim_call BattleAnim2_RagingBullCharge
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $20, $2, $0
+	anim_wait 4
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
+	anim_sound 0, 1, SFX_BUBBLE_BEAM
+.water_loop
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $5c
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $e8
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $d0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $1c
+	anim_wait 6
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $50
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $90
+	anim_wait 6
+	anim_loop 2, .water_loop
+	anim_sound 0, 1, SFX_BUBBLE_BEAM
+	anim_wait 20
+	anim_call BattleAnim2_RagingBullEnd
+	anim_ret
+
+BattleAnim2_RagingBullCharge:
+	; shared start: the user stamps twice, then lunges horn-first
+	anim_sound 0, 0, SFX_STOMP
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $c, $3, $0
+	anim_wait 12
+	anim_sound 0, 0, SFX_STOMP
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $c, $3, $0
+	anim_wait 16
+	anim_battlergfx_2row
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $0, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
+	anim_obj ANIM_OBJ_HORN,   9, 0,  10, 0, $1
+	anim_wait 10
+	; Put the target's feet back into the background and drop the horn
+	; before the impact. The feet are a row of 7 sprites on the same lines as
+	; the impact; with the horn too, the 10-sprites-per-line limit cut off
+	; the bottom of the impact.
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
+	anim_wait 5
+	anim_incobj 1
+	anim_incobj 2
+	anim_wait 1
+	anim_ret
+
+BattleAnim2_RagingBullEnd:
+	; shared end: clear the effects
+	anim_clearobjs
+	anim_wait 12
 	anim_ret
 
 BattleAnim2_FellStinger:
@@ -2012,12 +2270,13 @@ BattleAnim2_Captivate:
 BattleAnim2_FakeOut:
 	; Two hands clap right in front of the target, which flinches
 	anim_2gfx ANIM_GFX_OBJECTS, ANIM_GFX_HIT
+	; the target's battler object must be object 1, for ShowMon's incobj 1
+	anim_call BattleAnim2_TargetObj_1Row
 	anim_obj ANIM_OBJ_ENCORE_HAND, 128, 48, $90
 	anim_obj ANIM_OBJ_ENCORE_HAND, 128, 48, $10
 	anim_sound 0, 1, SFX_ENCORE
 	anim_wait 16
 	anim_obj ANIM_OBJ_HIT_YFIX, 128, 48, $0
-	anim_call BattleAnim2_TargetObj_1Row
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $1, $0
 	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
 	anim_sound 0, 1, SFX_DOUBLE_SLAP
@@ -2119,6 +2378,42 @@ BattleAnim2_WyvernCry:
 	anim_obj ANIM_OBJ_SOUND,   8, 0,  12, 4, $2
 	anim_wait 16
 	anim_loop 3, .roar
+	anim_wait 16
+	anim_ret
+
+BattleAnim2_DragonCheer:
+	; Quiver Dance's slot as Dragon Cheer: the user darkens as it pays with
+	; its own HP, then dragon energy swirls up around it and it lets out a
+	; rallying cry among draconic sparkles.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGONBREATH
+	anim_2gfx ANIM_GFX_CHARGE, ANIM_GFX_SHINE
+	anim_bgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING, $0, $1, $40
+	anim_sound 0, 0, SFX_SHARPEN
+	anim_wait 40
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING
+	anim_wait 1
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+.loop
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_DRAGON_DANCE, 48, 104, $0
+	anim_wait 8
+	anim_loop 5, .loop
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 24
+	anim_cry $0
+.sparkle
+	anim_sound 0, 0, SFX_METRONOME
+	anim_obj ANIM_OBJ_GLIMMER,   3, 0,   8, 0, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER,   7, 0,  13, 0, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER,   3, 0,  13, 0, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER,   7, 0,   8, 0, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER,   5, 0,  10, 4, $0
+	anim_wait 5
+	anim_loop 2, .sparkle
 	anim_wait 16
 	anim_ret
 
@@ -2224,4 +2519,150 @@ BattleAnim2_LuminaCrash:
 	anim_wait 2
 	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $4
 	anim_wait 64
+	anim_ret
+
+BattleAnim2_DireClaw:
+	; poison claws rake the target in an X, then toxic bubbles rise from it
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE
+	anim_3gfx ANIM_GFX_CUT, ANIM_GFX_TEAR, ANIM_GFX_POISON
+	anim_sound 0, 1, SFX_SCRATCH
+	anim_obj ANIM_OBJ_CUT_DOWN_LEFT, 144, 48, $0
+	anim_obj ANIM_OBJ_CUT_DOWN_LEFT, 140, 44, $0
+	anim_obj ANIM_OBJ_CUT_DOWN_LEFT, 136, 40, $0
+	anim_wait 12
+	anim_sound 0, 1, SFX_CUT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $14, $2, $0
+	anim_obj ANIM_OBJ_CUT_DOWN_RIGHT, 120, 48, $0
+	anim_obj ANIM_OBJ_CUT_DOWN_RIGHT, 124, 44, $0
+	anim_obj ANIM_OBJ_CUT_DOWN_RIGHT, 128, 40, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_CLAW_TEAR, 136, 48, $0
+	anim_wait 24
+	anim_clearobjs
+.loop
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE, 132, 72, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE, 116, 72, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE, 148, 72, $0
+	anim_wait 8
+	anim_loop 2, .loop
+	anim_wait 32
+	anim_ret
+
+BattleAnim2_ParabolicCharge:
+	; the user crackles with sparks, a lightning bolt strikes the target, then
+	; glowing orbs of stolen electricity flow back to the user
+	anim_3gfx ANIM_GFX_LIGHTNING, ANIM_GFX_EXPLOSION, ANIM_GFX_CHARGE
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_sound 0, 0, SFX_THUNDERSHOCK
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE, 44, 88, $0
+	anim_wait 32
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_sound 0, 1, SFX_THUNDER
+	anim_obj ANIM_OBJ_THUNDER1, -15, 0,   8, 4, $0
+	anim_wait 24
+	anim_sound 0, 1, SFX_THUNDERSHOCK
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE, -15, 0,   7, 0, $0
+	anim_wait 32
+	anim_clearobjs
+	anim_sound 6, 3, SFX_GIGA_DRAIN
+.loop
+	anim_obj ANIM_OBJ_ABSORB, 128, 48, $2
+	anim_wait 3
+	anim_obj ANIM_OBJ_ABSORB, 136, 64, $3
+	anim_wait 4
+	anim_obj ANIM_OBJ_ABSORB, 136, 32, $4
+	anim_wait 3
+	anim_loop 6, .loop
+	anim_wait 32
+	anim_ret
+
+BattleAnim2_LightOfRuin:
+	; The Eternal Flower gathers light, then fires a huge ray of ruinous light
+	; that engulfs the target and erupts in a chain of explosions
+	anim_3gfx ANIM_GFX_CHARGE, ANIM_GFX_BEAM, ANIM_GFX_EXPLOSION
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_PINK
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BRIGHT_PINK
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
+	; gather light
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+	anim_sound 0, 0, SFX_CHARGE
+	anim_obj ANIM_OBJ_ABSORB_CENTER,   6, 0,  10, 4, $0
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE,   6, 0,  10, 4, $0
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE,   6, 0,  10, 4, $8
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE,   6, 0,  10, 4, $10
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE,   6, 0,  10, 4, $18
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE,   6, 0,  10, 4, $20
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE,   6, 0,  10, 4, $28
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE,   6, 0,  10, 4, $30
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE,   6, 0,  10, 4, $38
+	anim_wait 72
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_FLASH_WHITE, $0, $4, $2
+	anim_wait 12
+	; the ray: the screen goes dark and shakes as the beam tears across it
+	anim_bgp $1b
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $4, $10
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM,   8, 0,  11, 4, $0
+	anim_wait 3
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM,  10, 0,  10, 4, $0
+	anim_wait 3
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM,  12, 0,   9, 4, $0
+	anim_wait 3
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM,  14, 0,   8, 4, $0
+	anim_obj ANIM_OBJ_BEAM_TIP,  15, 6,   7, 6, $0
+	anim_wait 3
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_wait 6
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_wait 24
+	; ruin: the light breaks and the target erupts in a chain of blasts
+	anim_bgp $e4
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $6, $18
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1,  15, 4,   4, 0, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1,  17, 0,   7, 4, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1,  14, 0,   7, 0, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1,  16, 4,   5, 0, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1,  15, 0,   8, 4, $0
+	anim_wait 5
+	anim_clearobjs
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1,  17, 4,   4, 4, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1,  14, 4,   5, 4, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1,  16, 0,   7, 0, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1,  15, 4,   6, 0, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1,  16, 4,   6, 4, $0
+	anim_wait 5
+	anim_wait 16
+	anim_bgeffect ANIM_BG_FLASH_WHITE, $0, $4, $2
+	anim_wait 32
 	anim_ret

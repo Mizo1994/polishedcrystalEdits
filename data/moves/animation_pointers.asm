@@ -325,9 +325,21 @@ endc
 	fardw2 BattleAnim2_VictoryDance
 	fardw2 BattleAnim2_NoRetreat
 	fardw2 BattleAnim2_WyvernCry
+	fardw2 BattleAnim2_DragonCheer
 	fardw2 BattleAnim2_MeteorMash
+	fardw2 BattleAnim2_RagingBull
+	fardw2 BattleAnim2_RagingBullFighting
+	fardw2 BattleAnim2_RagingBullFire
+	fardw2 BattleAnim2_RagingBullWater
 	fardw2 BattleAnim2_LuminaCrash
 	fardw2 BattleAnim2_TwinBeam
+	fardw2 BattleAnim2_PoisonGas
+	fardw2 BattleAnim2_SilverWind
+	fardw2 BattleAnim2_OminousWind
+	fardw2 BattleAnim2_DireClaw
+	fardw2 BattleAnim2_ToxicThread
+	fardw2 BattleAnim2_ParabolicCharge
+	fardw2 BattleAnim2_LightOfRuin
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

@@ -455,6 +455,13 @@ FootprintPointers::
 	fardw LaprasFootprint
 	fardw GrowlitheFootprint
 	fardw ArcanineFootprint
+	fardw LarvitarFootprint
+	fardw PupitarFootprint
+	fardw TyranitarFootprint
+	fardw SunkernFootprint
+	fardw BellossomFootprint
+	fardw SpinarakFootprint
+	fardw AriadosFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint
@@ -509,6 +516,7 @@ FootprintPointers::
 	fardw DecidueyeFootprint
 	fardw BraviaryFootprint
 	fardw AvaluggFootprint
+	fardw BellossomFootprint
 
 	fardw WooperFootprint
 	fardw TaurosFootprint
@@ -520,5 +528,6 @@ FootprintPointers::
 
 	fardw ArcanineFootprint
 	fardw ArcanineFootprint
+	fardw SkiploomFootprint
 
 	assert_table_length NUM_EXT_POKEMON

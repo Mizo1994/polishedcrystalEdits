@@ -34,4 +34,12 @@ PlayerPackGFX:
 	fardw PackB4GFX ; BERRIES
 	fardw PackB5GFX ; KEY_ITEM
 
+; PLAYER_DAWN (reuses Kris's bag art with her own colors; see pack_d.pal)
+	fardw PackF0GFX ; ITEM
+	fardw PackF1GFX ; MEDICINE
+	fardw PackF2GFX ; BALL
+	fardw PackF3GFX ; TM_HM
+	fardw PackF4GFX ; BERRIES
+	fardw PackF5GFX ; KEY_ITEM
+
 	assert_table_length NUM_PLAYER_GENDERS * NUM_POCKETS

@@ -1353,6 +1353,24 @@ NoRetreatTrappedText:
 	line "longer escape!"
 	prompt
 
+DragonCheerText:
+	text "<USER> cut its"
+	line "HP to cheer on"
+	cont "its team!"
+	prompt
+
+DragonCheerBoostText:
+	text_ram wStringBuffer1
+	text " team is"
+	line "cheered on!"
+	prompt
+
+BattleText_DragonCheerEnded:
+	text_ram wStringBuffer1
+	text " team's Dragon"
+	line "Cheer wore off!"
+	prompt
+
 PutACurseText:
 	text "<USER>"
 	line "cut its own HP and"
@@ -1736,6 +1754,7 @@ CalFinalPkmnText:
 CarrieFinalPkmnText:
 JackyFinalPkmnText:
 EunaFinalPkmnText:
+HikariFinalPkmnText:
 	text "I still have one"
 	line "#mon!"
 	prompt

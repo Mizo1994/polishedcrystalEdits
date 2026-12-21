@@ -36,7 +36,7 @@ ENDM
 	add_tm LIGHT_SCREEN ; $0f
 	add_tm PROTECT      ; $10
 	add_tm RAIN_DANCE   ; $11
-	add_tm GIGA_DRAIN   ; $12
+	add_tm GIGA_DRAIN_PARABOLIC_CHARGE   ; $12
 	add_tm SAFEGUARD    ; $13
 	add_tm BULLDOZE     ; $14
 	add_tm SOLAR_BEAM   ; $15
@@ -151,7 +151,7 @@ ENDM
 	add_mt THUNDERPUNCH_THUNDER_FANG ; $6b
 	add_mt TRICK        ; $6c
 	add_mt TRICK_ROOM   ; $6d
-	add_mt ZAP_CANNON   ; $6e
+	add_mt ZAP_CANNON_LIGHT_OF_RUIN   ; $6e
 	add_mt ZEN_HEADBUTT ; $6f
 DEF NUM_TUTORS = __tmhm_value__ - NUM_TMS - NUM_HMS - 1
 

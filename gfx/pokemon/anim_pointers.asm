@@ -454,6 +454,13 @@ AnimationPointers:
 	dw TinkatonAnimation
 	dw RockruffAnimation
 	dw LycanrocAnimation
+	dw JangmoOAnimation
+	dw HakamoOAnimation
+	dw KommoOAnimation
+	dw PetililAnimation
+	dw LilligantAnimation
+	dw DewpiderAnimation
+	dw AraquanidAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation
@@ -574,6 +581,7 @@ AnimationPointers:
 	dw DecidueyeHisuianAnimation
 	dw BraviaryHisuianAnimation
 	dw AvaluggHisuianAnimation
+	dw LilligantHisuianAnimation
 
 	dw WooperPaldeanAnimation
 	dw TaurosPaldeanAnimation
@@ -584,5 +592,6 @@ AnimationPointers:
 	dw MeowsticFemaleAnimation
 	dw LycanrocMidnightAnimation
 	dw LycanrocDuskAnimation
+	dw FloetteEternalAnimation
 
 	assert_table_length NUM_UNIQUE_POKEMON

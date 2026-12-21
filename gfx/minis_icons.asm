@@ -2207,6 +2207,46 @@ LycanrocMini::     INCBIN "gfx/minis/lycanroc.2bpp.lzp"
 LycanrocMiniMask:: INCBIN "gfx/minis/lycanroc_mask.1bpp.lzp"
 LycanrocIcon::     INCBIN "gfx/icons/lycanroc.2bpp.lzp"
 
+SECTION "JangmoO Mini Icon", ROMX
+JangmoOMini::     INCBIN "gfx/minis/jangmo_o.2bpp.lzp"
+JangmoOMiniMask:: INCBIN "gfx/minis/jangmo_o_mask.1bpp.lzp"
+JangmoOIcon::     INCBIN "gfx/icons/jangmo_o.2bpp.lzp"
+
+SECTION "HakamoO Mini Icon", ROMX
+HakamoOMini::     INCBIN "gfx/minis/hakamo_o.2bpp.lzp"
+HakamoOMiniMask:: INCBIN "gfx/minis/hakamo_o_mask.1bpp.lzp"
+HakamoOIcon::     INCBIN "gfx/icons/hakamo_o.2bpp.lzp"
+
+SECTION "KommoO Mini Icon", ROMX
+KommoOMini::     INCBIN "gfx/minis/kommo_o.2bpp.lzp"
+KommoOMiniMask:: INCBIN "gfx/minis/kommo_o_mask.1bpp.lzp"
+KommoOIcon::     INCBIN "gfx/icons/kommo_o.2bpp.lzp"
+
+SECTION "Petilil Mini Icon", ROMX
+PetililMini::     INCBIN "gfx/minis/petilil.2bpp.lzp"
+PetililMiniMask:: INCBIN "gfx/minis/petilil_mask.1bpp.lzp"
+PetililIcon::     INCBIN "gfx/icons/petilil.2bpp.lzp"
+
+SECTION "Lilligant Mini Icon", ROMX
+LilligantMini::     INCBIN "gfx/minis/lilligant.2bpp.lzp"
+LilligantMiniMask:: INCBIN "gfx/minis/lilligant_mask.1bpp.lzp"
+LilligantIcon::     INCBIN "gfx/icons/lilligant.2bpp.lzp"
+
+SECTION "LilligantHisuian Mini Icon", ROMX
+LilligantHisuianMini::     INCBIN "gfx/minis/lilligant_hisuian.2bpp.lzp"
+LilligantHisuianMiniMask:: INCBIN "gfx/minis/lilligant_hisuian_mask.1bpp.lzp"
+LilligantHisuianIcon::     INCBIN "gfx/icons/lilligant_hisuian.2bpp.lzp"
+
+SECTION "Dewpider Mini Icon", ROMX
+DewpiderMini::     INCBIN "gfx/minis/dewpider.2bpp.lzp"
+DewpiderMiniMask:: INCBIN "gfx/minis/dewpider_mask.1bpp.lzp"
+DewpiderIcon::     INCBIN "gfx/icons/dewpider.2bpp.lzp"
+
+SECTION "Araquanid Mini Icon", ROMX
+AraquanidMini::     INCBIN "gfx/minis/araquanid.2bpp.lzp"
+AraquanidMiniMask:: INCBIN "gfx/minis/araquanid_mask.1bpp.lzp"
+AraquanidIcon::     INCBIN "gfx/icons/araquanid.2bpp.lzp"
+
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"
@@ -2216,6 +2256,11 @@ SECTION "LycanrocDusk Mini Icon", ROMX
 LycanrocDuskMini::     INCBIN "gfx/minis/lycanroc_dusk.2bpp.lzp"
 LycanrocDuskMiniMask:: INCBIN "gfx/minis/lycanroc_dusk_mask.1bpp.lzp"
 LycanrocDuskIcon::     INCBIN "gfx/icons/lycanroc_dusk.2bpp.lzp"
+
+SECTION "FloetteEternal Mini Icon", ROMX
+FloetteEternalMini::     INCBIN "gfx/minis/floette_eternal.2bpp.lzp"
+FloetteEternalMiniMask:: INCBIN "gfx/minis/floette_eternal_mask.1bpp.lzp"
+FloetteEternalIcon::     INCBIN "gfx/icons/floette_eternal.2bpp.lzp"
 
 SECTION "Goomy Mini Icon", ROMX
 GoomyMini::     INCBIN "gfx/minis/goomy.2bpp.lzp"

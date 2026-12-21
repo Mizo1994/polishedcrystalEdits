@@ -458,6 +458,13 @@ MiniIconPointers:
 	mini_icon Tinkaton
 	mini_icon Rockruff
 	mini_icon Lycanroc
+	mini_icon JangmoO
+	mini_icon HakamoO
+	mini_icon KommoO
+	mini_icon Petilil
+	mini_icon Lilligant
+	mini_icon Dewpider
+	mini_icon Araquanid
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB
@@ -563,6 +570,7 @@ endr
 	mini_icon DecidueyeHisuian
 	mini_icon BraviaryHisuian
 	mini_icon AvaluggHisuian
+	mini_icon LilligantHisuian
 
 	mini_icon WooperPaldean
 	mini_icon TaurosPaldean
@@ -573,5 +581,6 @@ endr
 	mini_icon MeowsticFemale
 	mini_icon LycanrocMidnight
 	mini_icon LycanrocDusk
+	mini_icon FloetteEternal
 
 	assert_table_length NUM_UNIQUE_POKEMON

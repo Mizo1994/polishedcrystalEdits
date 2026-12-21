@@ -15,6 +15,7 @@ INCLUDE "data/pokemon/withdraw_harden_users.asm"
 INCLUDE "data/pokemon/work_up_users.asm"
 INCLUDE "data/pokemon/stone_axe_users.asm"
 INCLUDE "data/pokemon/string_shot_users.asm"
+INCLUDE "data/pokemon/toxic_thread_users.asm"
 INCLUDE "data/pokemon/spider_web_users.asm"
 INCLUDE "data/pokemon/draco_meteor_users.asm"
 INCLUDE "data/pokemon/leaf_storm_users.asm"
@@ -57,9 +58,17 @@ INCLUDE "data/pokemon/metal_sound_users.asm"
 INCLUDE "data/pokemon/victory_dance_users.asm"
 INCLUDE "data/pokemon/no_retreat_users.asm"
 INCLUDE "data/pokemon/wyvern_cry_users.asm"
+INCLUDE "data/pokemon/dragon_cheer_users.asm"
 INCLUDE "data/pokemon/meteor_mash_users.asm"
+INCLUDE "data/pokemon/raging_bull_users.asm"
 INCLUDE "data/pokemon/lumina_crash_users.asm"
 INCLUDE "data/pokemon/twin_beam_users.asm"
+INCLUDE "data/pokemon/poison_gas_users.asm"
+INCLUDE "data/pokemon/silver_wind_users.asm"
+INCLUDE "data/pokemon/ominous_wind_users.asm"
+INCLUDE "data/pokemon/dire_claw_users.asm"
+INCLUDE "data/pokemon/parabolic_charge_users.asm"
+INCLUDE "data/pokemon/light_of_ruin_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -252,6 +261,20 @@ CheckUserIsMeteorMashUser::
 	pop hl
 	ret
 
+CheckUserIsRagingBullUser::
+; Carry if the Pokemon using the current move is a Raging Bull user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, RagingBullUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 CheckUserIsHighHorsepowerUser::
 ; Carry if the Pokemon using the current move is a High Horsepower user.
 ; Preserves bc, de and hl.
@@ -367,6 +390,30 @@ CheckBitterMaliceFreeze::
 	and a
 	ret
 
+CheckUserIsDireClawUser::
+; Carry if the Pokemon using the current move is a Dire Claw user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, DireClawUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckDireClawSleep::
+; Carry if the current move is Stomp's slot used as Dire Claw (its three-way
+; status chance puts to sleep instead of burning).
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp STOMP_DIRE_CLAW
+	jr z, CheckUserIsDireClawUser
+	and a
+	ret
+
 AdjustBattleMoveType:
 ; Some moves have a different type and accuracy depending on the Pokemon using
 ; them (see MoveStatVariants). Update the move struct being built.
@@ -375,11 +422,26 @@ AdjustBattleMoveType:
 	cp FIERY_DANCE_LUMINA_CRASH
 	call z, .LuminaCrash
 	ld a, [wNamedObjectIndex]
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	call z, .RagingBull
+	ld a, [wNamedObjectIndex]
+	cp SCARY_FACE_STRING_SHOT
+	call z, .ToxicThread
+	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
 	ld a, [wNamedObjectIndex]
 	cp MUD_SLAP_TWIN_BEAM
 	call z, .TwinBeam
+	ld a, [wNamedObjectIndex]
+	cp STOMP_DIRE_CLAW
+	call z, .DireClaw
+	ld a, [wNamedObjectIndex]
+	cp ZAP_CANNON_LIGHT_OF_RUIN
+	call z, .LightOfRuin
+	ld a, [wNamedObjectIndex]
+	cp SEISMIC_TOSS_NIGHT_SHADE
+	call z, .NightShade
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVarAddr
@@ -418,6 +480,59 @@ AdjustBattleMoveType:
 	pop bc
 	ret
 
+.RagingBull:
+; Drill Peck's slot is Raging Bull for RagingBullUsers: its added effect is a
+; 30% flinch chance (Drill Peck's 20% is Meteor Mash's Attack boost; see
+; DrillPeckEffect). Preserves bc.
+	push bc
+	ld hl, RagingBullUsers
+	call GetSpeciesAndFormIndexFromHL ; clobbers bc
+	pop bc
+	ret nc
+	ld hl, wPlayerMoveStruct + MOVE_CHANCE
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_raging_bull_chance
+	ld hl, wEnemyMoveStruct + MOVE_CHANCE
+.got_raging_bull_chance
+	ld [hl], 30
+	ret
+
+.ToxicThread:
+; Scary Face's slot is Toxic Thread for ToxicThreadUsers: it sharply lowers
+; the target's Speed and also poisons it. Preserves bc.
+	push bc
+	ld hl, ToxicThreadUsers
+	call GetSpeciesAndFormIndexFromHL ; clobbers bc
+	pop bc
+	ret nc
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld [hl], EFFECT_TOXIC_THREAD
+	ret
+
+.NightShade:
+; Seismic Toss's slot used as Night Shade is a special move (it was already
+; shown as one), so abilities that react to physical hits ignore it. Damage
+; is level-based either way. Preserves de.
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVarAddr
+	ld [hl], SPECIAL
+	ret
+
+.LightOfRuin:
+; Zap Cannon's slot used as Light of Ruin: no paralysis, and the user takes
+; 1/2 of the damage dealt as recoil (see BattleCommand_recoil). Preserves de.
+	push de
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld [hl], EFFECT_RECOIL_HIT
+	ld de, MOVE_CHANCE - MOVE_EFFECT
+	add hl, de
+	ld [hl], 0
+	pop de
+	ret
+
 .TwinBeam:
 ; Mud-Slap's slot used as Twin Beam: a special move that hits twice, with no
 ; accuracy drop. Preserves de.
@@ -433,6 +548,14 @@ AdjustBattleMoveType:
 	call GetBattleVarAddr
 	ld [hl], SPECIAL
 	pop de
+	ret
+
+.DireClaw:
+; Stomp's slot used as Dire Claw: Tri Attack's effect (Stomp's 30% chance),
+; which paralyzes, freezes or puts to sleep for this slot. Preserves de.
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld [hl], EFFECT_TRI_ATTACK
 	ret
 
 MoveStatVariants:
@@ -461,6 +584,9 @@ MoveStatVariants:
 	db SCARY_FACE_STRING_SHOT
 	dw StringShotUsers
 	db BUG, 95
+	db SCARY_FACE_STRING_SHOT
+	dw ToxicThreadUsers
+	db POISON, 100
 	db MEAN_LOOK_SPIDER_WEB
 	dw SpiderWebUsers
 	db BUG, 0
@@ -509,12 +635,24 @@ MoveStatVariants:
 	db FLAME_CHARGE_ESPER_WING
 	dw EsperWingUsers
 	db PSYCHIC, 0
-	db DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	dw LeafBladeUsers
 	db GRASS, 0
-	db DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	dw MeteorMashUsers
 	db STEEL, 90
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw RagingBullFireUsers
+	db FIRE, 0
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw RagingBullWaterUsers
+	db WATER, 0
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw RagingBullFightingUsers
+	db FIGHTING, 0
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw RagingBullUsers
+	db NORMAL, 0
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers
 	db GHOST, 100
@@ -569,18 +707,39 @@ MoveStatVariants:
 	db ICE_SHARD_BULLET_PUNCH
 	dw AccelerockUsers
 	db ROCK, 0
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	dw VictoryDanceUsers
 	db FIGHTING, 0
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	dw NoRetreatUsers
 	db FIGHTING, 0
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	dw WyvernCryUsers
+	db DRAGON, 0
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	dw DragonCheerUsers
 	db DRAGON, 0
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers
 	db PSYCHIC, 0
+	db POISONPOWDER_POISON_GAS
+	dw PoisonGasUsers
+	db POISON, 90
+	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	dw SilverWindUsers
+	db BUG, 0
+	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	dw OminousWindUsers
+	db GHOST, 0
+	db STOMP_DIRE_CLAW
+	dw DireClawUsers
+	db POISON, 0
+	db GIGA_DRAIN_PARABOLIC_CHARGE
+	dw ParabolicChargeUsers
+	db ELECTRIC, 0
+	db ZAP_CANNON_LIGHT_OF_RUIN
+	dw LightOfRuinUsers
+	db FAIRY, 85
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
@@ -746,6 +905,19 @@ CheckUserIsWyvernCryUser::
 	ld hl, WyvernCryUsers
 	jmp GetSpeciesAndFormIndexFromHL
 
+CheckUserIsDragonCheerUser::
+; Carry if the user's Quiver Dance is Dragon Cheer (random stat raises for the
+; user's side).
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	ld hl, DragonCheerUsers
+	jmp GetSpeciesAndFormIndexFromHL
+
 CheckUserIsWorkUpUser::
 ; Carry if the user's Growth is Work Up (no Sun boost).
 	ld hl, wBattleMonSpecies
@@ -762,28 +934,34 @@ INCLUDE "data/moves/critical_hit_moves.asm"
 
 CheckHighCritMove::
 ; Carry if the current move has a high critical hit ratio. Crabhammer's slot
-; does, except as Triple Arrows or High Horsepower; Drill Peck's slot does,
-; except as Meteor Mash; Flame Charge's slot does only as Esper Wing.
+; does, except as Shadow Bone or High Horsepower; Drill Peck's slot does,
+; except as Meteor Mash or Raging Bull; Flame Charge's slot does only as
+; Esper Wing; Mud-Slap's slot does only as Twin Beam.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp FLAME_CHARGE_ESPER_WING
 	jmp z, CheckUserIsEsperWingUser
+	cp MUD_SLAP_TWIN_BEAM
+	jmp z, CheckUserIsTwinBeamUser
 	push af
 	ld hl, CriticalHitMoves
 	call IsInByteArray
 	pop bc ; b = move
 	ret nc
 	ld a, b
-	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr nz, .not_drill_peck
 	call CheckUserIsMeteorMashUser
+	ccf
+	ret nc
+	call CheckUserIsRagingBullUser
 	ccf
 	ret
 .not_drill_peck
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	scf
 	ret nz
-	call CheckUserIsTripleArrowsUser
+	call CheckUserIsShadowBoneUser
 	ccf
 	ret nc
 	call CheckUserIsHighHorsepowerUser
@@ -862,6 +1040,87 @@ CheckTripleArrowsFlinch::
 	and a
 	ret
 
+CheckUserMoveIsPollenPuff::
+; Carry if the user's current move is Dragon Pulse's slot used as Pollen Puff
+; (not a pulse move, so Mega Launcher doesn't boost it). Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp DRAGON_PULSE_POLLEN_PUFF
+	jr nz, CheckUserMoveIsBulletVariant.no
+	ld hl, PollenPuffUsers
+	jr CheckUserMoveIsBulletVariant.check_users
+
+CheckUserMoveIsBulletVariant::
+; Carry if the user's current move is a ball/bomb move only as a variant:
+; Dragon Pulse's slot as Pollen Puff, or Gigaton Hammer's slot as Rock
+; Wrecker (Bulletproof blocks them). Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	ld hl, PollenPuffUsers
+	cp DRAGON_PULSE_POLLEN_PUFF
+	jr z, .check_users
+	ld hl, RockWreckerUsers
+	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	jr nz, .no
+.check_users
+	push hl
+	call GetMoveUserSpeciesForm
+	pop hl
+	call GetSpeciesAndFormIndexFromHL
+	jr .done
+.no
+	and a
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserIsLeafBladeUser::
+; Carry if the user's Drill Peck is Leaf Blade. Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, LeafBladeUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserIsAquaCutterUser::
+; Carry if the user's Crabhammer is Aqua Cutter. Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, AquaCutterUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserIsNightShadeUser::
+; Carry if the user's Seismic Toss is Night Shade. Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, NightShadeUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 CheckUserIsEsperWingUser::
 ; Carry if the user's Flame Charge is Esper Wing (high critical hit ratio).
 	ld hl, wBattleMonSpecies
@@ -872,6 +1131,18 @@ CheckUserIsEsperWingUser::
 	ld c, a
 	ld b, [hl]
 	ld hl, EsperWingUsers
+	jmp GetSpeciesAndFormIndexFromHL
+
+CheckUserIsTwinBeamUser::
+; Carry if the user's Mud-Slap is Twin Beam (high critical hit ratio).
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	ld hl, TwinBeamUsers
 	jmp GetSpeciesAndFormIndexFromHL
 
 CheckUserMoveIsSound::
@@ -888,7 +1159,7 @@ CheckUserMoveIsSound::
 	jr z, .sing
 	cp FAKE_TEARS_METAL_SOUND
 	jr z, .fake_tears
-	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	jr nz, .not_quiver_dance
 	call .GetUserSpecies
 	ld hl, WyvernCryUsers
@@ -953,16 +1224,51 @@ CheckUserMoveIsSound::
 
 CheckUserMoveIsMirrorShot::
 ; Carry if the user's current move is Octazooka's slot used as Mirror Shot
-; (not a bullet/launcher move). Preserves bc, de and hl.
+; or Zap Cannon's slot used as Light of Ruin (neither is a bullet/launcher
+; move, so Bulletproof doesn't block them and Mega Launcher doesn't boost
+; them). Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
+	ld de, MirrorShotUsers
 	cp OCTAZOOKA_MIRROR_SHOT
+	jr z, .check_users
+	ld de, LightOfRuinUsers
+	cp ZAP_CANNON_LIGHT_OF_RUIN
+	jr nz, .no
+.check_users
+	push de
+	call CheckUserMoveIsSound.GetUserSpecies
+	pop hl
+	call GetSpeciesAndFormIndexFromHL
+	jr .done
+.no
+	and a
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserMoveIsWindVariant::
+; Carry if the user's current move is AncientPower's slot used as Silver Wind
+; or Ominous Wind (wind moves; see WindMoves). Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	jr nz, .no
 	call CheckUserMoveIsSound.GetUserSpecies
-	ld hl, MirrorShotUsers
+	push bc
+	ld hl, SilverWindUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	jr c, .done
+	ld hl, OminousWindUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr .done
 .no
@@ -975,17 +1281,27 @@ CheckUserMoveIsMirrorShot::
 
 CheckUserMoveIsPowder::
 ; Carry if the user's current move is a powder move. Sing is Spore (a powder
-; move) for the Pokemon in SporeUsers. Preserves bc, de and hl.
+; move) for the Pokemon in SporeUsers. PoisonPowder is Poison Gas (not a powder
+; move) for the Pokemon in PoisonGasUsers. Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
+	cp POISONPOWDER_POISON_GAS
+	jr z, .poisonpowder
 	cp SING_HYPNOSIS_SPORE
 	jr nz, .check_list
 	call CheckUserMoveIsSound.GetUserSpecies
 	ld hl, SporeUsers
 	call GetSpeciesAndFormIndexFromHL
+	jr .done
+
+.poisonpowder
+	call CheckUserMoveIsSound.GetUserSpecies
+	ld hl, PoisonGasUsers
+	call GetSpeciesAndFormIndexFromHL
+	ccf
 	jr .done
 
 .check_list
@@ -1255,6 +1571,8 @@ MoveNameVariants:
 	dw StoneAxeUsers, .StoneAxe
 	db SCARY_FACE_STRING_SHOT
 	dw StringShotUsers, .StringShot
+	db SCARY_FACE_STRING_SHOT
+	dw ToxicThreadUsers, .ToxicThread
 	db MEAN_LOOK_SPIDER_WEB
 	dw SpiderWebUsers, .SpiderWeb
 	db OVERHEAT_LEAF_DRACO
@@ -1293,10 +1611,12 @@ MoveNameVariants:
 	dw PsyshieldBashUsers, .PsyshieldBash
 	db FLAME_CHARGE_ESPER_WING
 	dw EsperWingUsers, .EsperWing
-	db DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	dw LeafBladeUsers, .LeafBlade
-	db DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	dw MeteorMashUsers, .MeteorMash
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw RagingBullUsers, .RagingBull
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers, .ShadowBone
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
@@ -1343,14 +1663,28 @@ MoveNameVariants:
 	dw HyperFangUsers, .HyperFang
 	db FAKE_TEARS_METAL_SOUND
 	dw MetalSoundUsers, .MetalSound
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	dw VictoryDanceUsers, .VictoryDance
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	dw NoRetreatUsers, .NoRetreat
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	dw WyvernCryUsers, .WyvernCry
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	dw DragonCheerUsers, .DragonCheer
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers, .TwinBeam
+	db POISONPOWDER_POISON_GAS
+	dw PoisonGasUsers, .PoisonGas
+	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	dw SilverWindUsers, .SilverWind
+	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	dw OminousWindUsers, .OminousWind
+	db STOMP_DIRE_CLAW
+	dw DireClawUsers, .DireClaw
+	db GIGA_DRAIN_PARABOLIC_CHARGE
+	dw ParabolicChargeUsers, .ParabolicCharge
+	db ZAP_CANNON_LIGHT_OF_RUIN
+	dw LightOfRuinUsers, .LightOfRuin
 	db 0
 
 .Transform:   db "Transform@"
@@ -1367,6 +1701,7 @@ MoveNameVariants:
 .WorkUp:      db "Work Up@"
 .StoneAxe:    db "Stone Axe@"
 .StringShot:  db "String Shot@"
+.ToxicThread: db "Toxic Thread@"
 .SpiderWeb:   db "Spider Web@"
 .DracoMeteor: db "Draco Meteor@"
 .LeafStorm:   db "Leaf Storm@"
@@ -1390,6 +1725,7 @@ MoveNameVariants:
 .Megahorn:    db "Megahorn@"
 .LeafBlade:   db "Leaf Blade@"
 .MeteorMash:  db "Meteor Mash@"
+.RagingBull:  db "Raging Bull@"
 .ShadowBone:  db "Shadow Bone@"
 .AquaCutter:  db "Aqua Cutter@"
 .TripleArrows: db "TripleArrows@"
@@ -1417,7 +1753,14 @@ MoveNameVariants:
 .VictoryDance: db "VictoryDance@"
 .NoRetreat:   db "No Retreat@"
 .WyvernCry:   db "Wyvern Cry@"
+.DragonCheer: db "Dragon Cheer@"
 .TwinBeam:    db "Twin Beam@"
+.PoisonGas:   db "Poison Gas@"
+.SilverWind:  db "Silver Wind@"
+.OminousWind: db "Ominous Wind@"
+.DireClaw:    db "Dire Claw@"
+.ParabolicCharge: db "ParabolicZap@"
+.LightOfRuin: db "LightofRuin@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1502,7 +1845,12 @@ GetBarrierFormIndex::
 
 GetDrillPeckFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Drill Peck, 1 Leaf Blade,
-; 2 Meteor Mash.
+; 2 Meteor Mash, 3 Raging Bull.
+	ld hl, RagingBullUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 3
+	ret nz
 	ld hl, MeteorMashUsers
 	call GetListMovesFormIndex
 	add a
@@ -1626,9 +1974,45 @@ GetFieryDanceFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fiery Dance, 1 Lumina Crash.
 	ld hl, LuminaCrashUsers
 	jr GetListMovesFormIndex
+GetAncientPowerFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 AncientPower, 1 Silver Wind,
+; 2 Ominous Wind.
+	ld hl, OminousWindUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
+	ld hl, SilverWindUsers
+	jr GetListMovesFormIndex
+
+GetScaryFaceFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Scary Face/String Shot,
+; 1 Toxic Thread.
+	ld hl, ToxicThreadUsers
+	jr GetListMovesFormIndex
+
+GetZapCannonFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Zap Cannon, 1 Light of Ruin.
+	ld hl, LightOfRuinUsers
+	jr GetListMovesFormIndex
+
 GetMudSlapFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Mud-Slap, 1 Twin Beam.
 	ld hl, TwinBeamUsers
+	jr GetListMovesFormIndex
+
+GetPoisonPowderFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 PoisonPowder, 1 Poison Gas.
+	ld hl, PoisonGasUsers
+	jr GetListMovesFormIndex
+
+GetStompFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Stomp, 1 Dire Claw.
+	ld hl, DireClawUsers
+	jr GetListMovesFormIndex
+
+GetGigaDrainFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Giga Drain, 1 Parabolic Charge.
+	ld hl, ParabolicChargeUsers
 	jr GetListMovesFormIndex
 
 GetFireSpinFormIndex::
@@ -1638,7 +2022,12 @@ GetFireSpinFormIndex::
 
 GetQuiverDanceFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Quiver Dance, 1 Victory Dance,
-; 2 No Retreat, 3 Wyvern Cry.
+; 2 No Retreat, 3 Wyvern Cry, 4 Dragon Cheer.
+	ld hl, DragonCheerUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 4
+	ret nz
 	ld hl, WyvernCryUsers
 	call GetListMovesFormIndex
 	and a
@@ -1659,7 +2048,7 @@ GetGigatonHammerFormIndex::
 	add a
 	ret nz
 	ld hl, MeteorAssaultUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetIceShardFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Ice Shard, 1 Bullet Punch,
@@ -1669,17 +2058,17 @@ GetIceShardFormIndex::
 	add a
 	ret nz
 	ld hl, BulletPunchUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetShadowSneakFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Shadow Sneak, 1 Mach Punch.
 	ld hl, MachPunchUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetFakeTearsFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fake Tears, 1 Metal Sound.
 	ld hl, MetalSoundUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 
 _BattleCommand_taunt:
@@ -1743,9 +2132,15 @@ CheckBattleAnimSubstitution::
 	ld hl, StoneAxeUsers
 	jp z, .check_species_list
 	cp SCARY_FACE_STRING_SHOT
+	jr nz, .not_scary_face
+	; Scary Face's slot is String Shot or Toxic Thread
+	ld de, ANIM_TOXIC_THREAD
+	ld hl, ToxicThreadUsers
+	call .check_species_list
 	ld de, ANIM_STRING_SHOT
 	ld hl, StringShotUsers
-	jp z, .check_species_list
+	jp .check_species_list
+.not_scary_face
 	cp MEAN_LOOK_SPIDER_WEB
 	ld de, ANIM_SPIDER_WEB
 	ld hl, SpiderWebUsers
@@ -1839,7 +2234,7 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_WAVE_CRASH
 	ld hl, WaveCrashUsers
 	jp z, .check_species_list
-	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	jr nz, .not_quiver_dance
 	ld de, ANIM_VICTORY_DANCE
 	ld hl, VictoryDanceUsers
@@ -1849,6 +2244,9 @@ CheckBattleAnimSubstitution::
 	call .check_species_list
 	ld de, ANIM_WYVERN_CRY
 	ld hl, WyvernCryUsers
+	call .check_species_list
+	ld de, ANIM_DRAGON_CHEER
+	ld hl, DragonCheerUsers
 	jp .check_species_list
 .not_quiver_dance
 	cp FIERY_DANCE_LUMINA_CRASH
@@ -1858,6 +2256,31 @@ CheckBattleAnimSubstitution::
 	cp MUD_SLAP_TWIN_BEAM
 	ld de, ANIM_TWIN_BEAM
 	ld hl, TwinBeamUsers
+	jp z, .check_species_list
+	cp POISONPOWDER_POISON_GAS
+	ld de, ANIM_POISON_GAS
+	ld hl, PoisonGasUsers
+	jp z, .check_species_list
+	cp ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	jr nz, .not_ancientpower
+	ld de, ANIM_SILVER_WIND
+	ld hl, SilverWindUsers
+	call .check_species_list
+	ld de, ANIM_OMINOUS_WIND
+	ld hl, OminousWindUsers
+	jp .check_species_list
+.not_ancientpower
+	cp STOMP_DIRE_CLAW
+	ld de, ANIM_DIRE_CLAW
+	ld hl, DireClawUsers
+	jp z, .check_species_list
+	cp GIGA_DRAIN_PARABOLIC_CHARGE
+	ld de, ANIM_PARABOLIC_CHARGE
+	ld hl, ParabolicChargeUsers
+	jp z, .check_species_list
+	cp ZAP_CANNON_LIGHT_OF_RUIN
+	ld de, ANIM_LIGHT_OF_RUIN
+	ld hl, LightOfRuinUsers
 	jp z, .check_species_list
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer
@@ -1936,7 +2359,7 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_ESPER_WING
 	ld hl, EsperWingUsers
 	call z, .check_species_list
-	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr nz, .not_drill_peck
 	ld de, ANIM_LEAF_BLADE
 	ld hl, LeafBladeUsers
@@ -1944,6 +2367,19 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_METEOR_MASH
 	ld hl, MeteorMashUsers
 	call .check_species_list
+	ld de, ANIM_RAGING_BULL
+	ld hl, RagingBullUsers
+	call .check_species_list
+	; each Paldean breed's Raging Bull has its own impact
+	ld de, ANIM_RAGING_BULL_FIGHTING
+	ld hl, RagingBullFightingUsers
+	call .check_species_list
+	ld de, ANIM_RAGING_BULL_FIRE
+	ld hl, RagingBullFireUsers
+	call .check_species_list
+	ld de, ANIM_RAGING_BULL_WATER
+	ld hl, RagingBullWaterUsers
+	jp .check_species_list ; no other move can match after Drill Peck's slot
 .not_drill_peck
 	cp AGILITY_ROCK_POLISH
 	ld de, ANIM_ROCK_POLISH

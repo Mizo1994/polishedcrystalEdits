@@ -19,7 +19,7 @@ TMHMMoves:
 	db LIGHT_SCREEN ; TM16 (Goldenrod Dept. Store)
 	db PROTECT      ; TM17 (Goldenrod Dept. Store)
 	db RAIN_DANCE   ; TM18 (Celadon Dept. Store)
-	db GIGA_DRAIN   ; TM19 (Erika)
+	db GIGA_DRAIN_PARABOLIC_CHARGE   ; TM19 (Erika)
 	db SAFEGUARD    ; TM20 (Celadon Dept. Store)
 	db BULLDOZE     ; TM21 (Route 39)
 	db SOLAR_BEAM   ; TM22 (Goldenrod Dept. Store)
@@ -113,7 +113,7 @@ TMHMMoves:
 	db THUNDERPUNCH_THUNDER_FANG ; MT27 (Goldenrod City)
 	db TRICK        ; MT28 (Battle Tower)
 	db TRICK_ROOM   ; MT29 (Route 17 North Gate)
-	db ZAP_CANNON   ; MT30 (Power Plant)
+	db ZAP_CANNON_LIGHT_OF_RUIN   ; MT30 (Power Plant)
 	db ZEN_HEADBUTT ; MT31 (Saffron City)
 	assert_table_length NUM_TM_HM_TUTOR
 	db 0 ; end
