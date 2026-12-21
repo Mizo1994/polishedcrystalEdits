@@ -68,6 +68,7 @@ INCLUDE "data/pokemon/silver_wind_users.asm"
 INCLUDE "data/pokemon/ominous_wind_users.asm"
 INCLUDE "data/pokemon/dire_claw_users.asm"
 INCLUDE "data/pokemon/parabolic_charge_users.asm"
+INCLUDE "data/pokemon/light_of_ruin_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -435,6 +436,12 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp STOMP_DIRE_CLAW
 	call z, .DireClaw
+	ld a, [wNamedObjectIndex]
+	cp ZAP_CANNON_LIGHT_OF_RUIN
+	call z, .LightOfRuin
+	ld a, [wNamedObjectIndex]
+	cp SEISMIC_TOSS_NIGHT_SHADE
+	call z, .NightShade
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVarAddr
@@ -502,6 +509,28 @@ AdjustBattleMoveType:
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVarAddr
 	ld [hl], EFFECT_TOXIC_THREAD
+	ret
+
+.NightShade:
+; Seismic Toss's slot used as Night Shade is a special move (it was already
+; shown as one), so abilities that react to physical hits ignore it. Damage
+; is level-based either way. Preserves de.
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVarAddr
+	ld [hl], SPECIAL
+	ret
+
+.LightOfRuin:
+; Zap Cannon's slot used as Light of Ruin: no paralysis, and the user takes
+; 1/2 of the damage dealt as recoil (see BattleCommand_recoil). Preserves de.
+	push de
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld [hl], EFFECT_RECOIL_HIT
+	ld de, MOVE_CHANCE - MOVE_EFFECT
+	add hl, de
+	ld [hl], 0
+	pop de
 	ret
 
 .TwinBeam:
@@ -708,6 +737,9 @@ MoveStatVariants:
 	db GIGA_DRAIN_PARABOLIC_CHARGE
 	dw ParabolicChargeUsers
 	db ELECTRIC, 0
+	db ZAP_CANNON_LIGHT_OF_RUIN
+	dw LightOfRuinUsers
+	db FAIRY, 85
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers
 	db NORMAL, 0
@@ -902,7 +934,7 @@ INCLUDE "data/moves/critical_hit_moves.asm"
 
 CheckHighCritMove::
 ; Carry if the current move has a high critical hit ratio. Crabhammer's slot
-; does, except as Triple Arrows or High Horsepower; Drill Peck's slot does,
+; does, except as Shadow Bone or High Horsepower; Drill Peck's slot does,
 ; except as Meteor Mash or Raging Bull; Flame Charge's slot does only as
 ; Esper Wing; Mud-Slap's slot does only as Twin Beam.
 	ld a, BATTLE_VARS_MOVE_ANIM
@@ -929,7 +961,7 @@ CheckHighCritMove::
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	scf
 	ret nz
-	call CheckUserIsTripleArrowsUser
+	call CheckUserIsShadowBoneUser
 	ccf
 	ret nc
 	call CheckUserIsHighHorsepowerUser
@@ -1006,6 +1038,87 @@ CheckTripleArrowsFlinch::
 	ret
 .no
 	and a
+	ret
+
+CheckUserMoveIsPollenPuff::
+; Carry if the user's current move is Dragon Pulse's slot used as Pollen Puff
+; (not a pulse move, so Mega Launcher doesn't boost it). Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp DRAGON_PULSE_POLLEN_PUFF
+	jr nz, CheckUserMoveIsBulletVariant.no
+	ld hl, PollenPuffUsers
+	jr CheckUserMoveIsBulletVariant.check_users
+
+CheckUserMoveIsBulletVariant::
+; Carry if the user's current move is a ball/bomb move only as a variant:
+; Dragon Pulse's slot as Pollen Puff, or Gigaton Hammer's slot as Rock
+; Wrecker (Bulletproof blocks them). Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	ld hl, PollenPuffUsers
+	cp DRAGON_PULSE_POLLEN_PUFF
+	jr z, .check_users
+	ld hl, RockWreckerUsers
+	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	jr nz, .no
+.check_users
+	push hl
+	call GetMoveUserSpeciesForm
+	pop hl
+	call GetSpeciesAndFormIndexFromHL
+	jr .done
+.no
+	and a
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserIsLeafBladeUser::
+; Carry if the user's Drill Peck is Leaf Blade. Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, LeafBladeUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserIsAquaCutterUser::
+; Carry if the user's Crabhammer is Aqua Cutter. Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, AquaCutterUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserIsNightShadeUser::
+; Carry if the user's Seismic Toss is Night Shade. Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, NightShadeUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
 	ret
 
 CheckUserIsEsperWingUser::
@@ -1111,16 +1224,24 @@ CheckUserMoveIsSound::
 
 CheckUserMoveIsMirrorShot::
 ; Carry if the user's current move is Octazooka's slot used as Mirror Shot
-; (not a bullet/launcher move). Preserves bc, de and hl.
+; or Zap Cannon's slot used as Light of Ruin (neither is a bullet/launcher
+; move, so Bulletproof doesn't block them and Mega Launcher doesn't boost
+; them). Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
+	ld de, MirrorShotUsers
 	cp OCTAZOOKA_MIRROR_SHOT
+	jr z, .check_users
+	ld de, LightOfRuinUsers
+	cp ZAP_CANNON_LIGHT_OF_RUIN
 	jr nz, .no
+.check_users
+	push de
 	call CheckUserMoveIsSound.GetUserSpecies
-	ld hl, MirrorShotUsers
+	pop hl
 	call GetSpeciesAndFormIndexFromHL
 	jr .done
 .no
@@ -1562,6 +1683,8 @@ MoveNameVariants:
 	dw DireClawUsers, .DireClaw
 	db GIGA_DRAIN_PARABOLIC_CHARGE
 	dw ParabolicChargeUsers, .ParabolicCharge
+	db ZAP_CANNON_LIGHT_OF_RUIN
+	dw LightOfRuinUsers, .LightOfRuin
 	db 0
 
 .Transform:   db "Transform@"
@@ -1637,6 +1760,7 @@ MoveNameVariants:
 .OminousWind: db "Ominous Wind@"
 .DireClaw:    db "Dire Claw@"
 .ParabolicCharge: db "ParabolicZap@"
+.LightOfRuin: db "LightofRuin@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1864,6 +1988,11 @@ GetScaryFaceFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Scary Face/String Shot,
 ; 1 Toxic Thread.
 	ld hl, ToxicThreadUsers
+	jr GetListMovesFormIndex
+
+GetZapCannonFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Zap Cannon, 1 Light of Ruin.
+	ld hl, LightOfRuinUsers
 	jr GetListMovesFormIndex
 
 GetMudSlapFormIndex::
@@ -2148,6 +2277,10 @@ CheckBattleAnimSubstitution::
 	cp GIGA_DRAIN_PARABOLIC_CHARGE
 	ld de, ANIM_PARABOLIC_CHARGE
 	ld hl, ParabolicChargeUsers
+	jp z, .check_species_list
+	cp ZAP_CANNON_LIGHT_OF_RUIN
+	ld de, ANIM_LIGHT_OF_RUIN
+	ld hl, LightOfRuinUsers
 	jp z, .check_species_list
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer

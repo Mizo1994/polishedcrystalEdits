@@ -993,6 +993,8 @@ CheckNullificationAbilities:
 .bulletproof
 	farcall CheckUserMoveIsMirrorShot
 	ret c
+	farcall CheckUserMoveIsBulletVariant
+	jr c, .ability_ok
 	ld hl, BulletMoves
 	jr .movelist_nullification
 
@@ -1926,6 +1928,8 @@ ToughClawsAbility:
 MegaLauncherAbility:
 	farcall CheckUserMoveIsMirrorShot
 	ret c
+	farcall CheckUserMoveIsPollenPuff
+	ret c
 	ld hl, LauncherMoves
 	ln b, 3, 2 ; x1.5
 	jp MoveBoostAbility
@@ -1944,9 +1948,16 @@ IsPunchingMove:
 ; Returns z if the used move is a punching move, otherwise nz|nc.
 ; Fury Strikes counts as one (Comet Punch) for CometPunchUsers, Ice Shard
 ; (Bullet Punch) for BulletPunchUsers, Shadow Sneak (Mach Punch) for
-; MachPunchUsers and Drill Peck (Meteor Mash) for MeteorMashUsers.
+; MachPunchUsers and Drill Peck (Meteor Mash) for MeteorMashUsers. The
+; elemental punches are not punches for ElemFangUsers (they're fangs).
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
+	cp FIRE_PUNCH_FIRE_FANG
+	jr z, .elem_punch
+	cp ICE_PUNCH_ICE_FANG
+	jr z, .elem_punch
+	cp THUNDERPUNCH_THUNDER_FANG
+	jr z, .elem_punch
 	cp FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	jr z, .fury_strikes
 	cp ICE_SHARD_BULLET_PUNCH
@@ -1959,6 +1970,19 @@ IsPunchingMove:
 	call IsInByteArray
 	sbc a
 	inc a
+	ret
+
+.elem_punch
+	push bc
+	push de
+	call GetMoveUserSpeciesForm
+	ld hl, ElemFangUsers
+	farcall CheckSpeciesInList
+	pop de
+	pop bc
+	; z (punch) if not a fang user, nz|nc if a fang user
+	sbc a
+	and a
 	ret
 
 .bullet_punch
@@ -1992,7 +2016,8 @@ INCLUDE "data/moves/punching_moves.asm"
 
 SharpnessAbility:
 ; 150% damage for slicing moves (and Leech Life's slot for BitterBladeUsers,
-; Stomp's slot for DireClawUsers)
+; Stomp's for DireClawUsers, Crabhammer's for AquaCutterUsers, Drill Peck's
+; for LeafBladeUsers)
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	ld hl, BitterBladeUsers
@@ -2000,8 +2025,15 @@ SharpnessAbility:
 	jr z, .slot_variant
 	ld hl, DireClawUsers
 	cp STOMP_DIRE_CLAW
+	jr z, .check_users
+	ld hl, AquaCutterUsers
+	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	jr z, .check_users
+	ld hl, LeafBladeUsers
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr nz, .slicing_list
 .slot_variant
+.check_users
 	push bc
 	push de
 	push hl
@@ -2044,15 +2076,14 @@ StrongJawAbility:
 	jr c, .boost
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
-	cp IRON_HEAD_HYPER_FANG
-	jr z, .hyper_fang
 	cp THUNDERPUNCH_THUNDER_FANG
 	jr z, .elem_fang
 	cp FIRE_PUNCH_FIRE_FANG
 	jr z, .elem_fang
 	cp ICE_PUNCH_ICE_FANG
+	jr z, .elem_fang
+	cp IRON_HEAD_HYPER_FANG
 	ret nz
-.hyper_fang
 	ld hl, HyperFangUsers
 	jr .check_users
 .elem_fang

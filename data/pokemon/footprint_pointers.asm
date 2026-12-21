@@ -528,5 +528,6 @@ FootprintPointers::
 
 	fardw ArcanineFootprint
 	fardw ArcanineFootprint
+	fardw SkiploomFootprint
 
 	assert_table_length NUM_EXT_POKEMON

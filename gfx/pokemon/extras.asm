@@ -622,3 +622,4 @@ UrsalunaBloodmoonAnimationExtra: INCLUDE "gfx/pokemon/ursaluna_bloodmoon/anim_id
 MeowsticFemaleAnimationExtra: INCLUDE "gfx/pokemon/meowstic_female/anim_idle.asm"
 LycanrocMidnightAnimationExtra: INCLUDE "gfx/pokemon/lycanroc_midnight/anim_idle.asm"
 LycanrocDuskAnimationExtra: INCLUDE "gfx/pokemon/lycanroc_dusk/anim_idle.asm"
+FloetteEternalAnimationExtra: INCLUDE "gfx/pokemon/floette_eternal/anim_idle.asm"

@@ -257,7 +257,7 @@ EvosAttacks::
 	evos_attacks Blastoise
 	learnset 1, FLASH_CANNON ; evolution move
 	learnset 1, AURA_SPHERE ; new move
-	learnset 1, ZAP_CANNON ; event move
+	learnset 1, ZAP_CANNON_LIGHT_OF_RUIN ; event move
 	learnset 1, OUTRAGE ; HGSS tutor move
 	learnset 1, TACKLE_SCRATCH
 	learnset 4, LEER ; Tail Whip → similar move
@@ -2208,7 +2208,7 @@ endc
 	learnset 41, AGILITY_ROCK_POLISH ; Lock-On → event move
 	learnset 43, GYRO_BALL ; Magnet Rise → Gyro Ball
 	learnset 47, THUNDER ; Gyro Ball → TM move
-	learnset 49, ZAP_CANNON
+	learnset 49, ZAP_CANNON_LIGHT_OF_RUIN
 
 	evos_attacks Magneton
 	evo_data EVOLVE_ITEM, THUNDERSTONE, MAGNEZONE
@@ -2236,7 +2236,7 @@ endc
 	learnset 49, AGILITY_ROCK_POLISH ; Lock-On → event move
 	learnset 53, GYRO_BALL ; Magnet Rise → Gyro Ball
 	learnset 59, THUNDER ; Gyro Ball → TM move
-	learnset 63, ZAP_CANNON
+	learnset 63, ZAP_CANNON_LIGHT_OF_RUIN
 
 	evos_attacks FarfetchDPlain
 	learnset 1, POISON_JAB
@@ -3702,7 +3702,7 @@ endc
 	learnset 45, THUNDERBOLT ; Lock-On → TM move
 	learnset 50, TRI_ATTACK
 	learnset 56, MIRROR_COAT ; Magic Coat → new move
-	learnset 62, ZAP_CANNON
+	learnset 62, ZAP_CANNON_LIGHT_OF_RUIN
 
 	evos_attacks Omanyte
 	evo_data EVOLVE_LEVEL, 36, OMASTAR
@@ -3888,7 +3888,7 @@ endc
 	learnset 78, BRAVE_BIRD ; Thunder → new move
 	learnset 85, ROOST
 	learnset 92, HURRICANE ; Zap Cannon → new move
-	learnset 99, ZAP_CANNON
+	learnset 99, ZAP_CANNON_LIGHT_OF_RUIN
 
 	evos_attacks ZapdosGalarian
 	learnset 1, PECK
@@ -5270,7 +5270,7 @@ endc
 	learnset 42, REFLECT ; Iron Defense → egg move
 	learnset 46, GYRO_BALL
 	learnset 50, DOUBLE_EDGE
-	learnset 56, ZAP_CANNON
+	learnset 56, ZAP_CANNON_LIGHT_OF_RUIN
 	learnset 60, IRON_HEAD_HYPER_FANG ; Heavy Slam → new move
 	learnset 68, COUNTER
 
@@ -5976,7 +5976,7 @@ endc
 	learnset 45, THUNDERBOLT ; Lock-On → TM move
 	learnset 50, TRI_ATTACK
 	learnset 56, MIRROR_COAT ; Magic Coat → new move
-	learnset 62, ZAP_CANNON
+	learnset 62, ZAP_CANNON_LIGHT_OF_RUIN
 	learnset 67, HYPER_BEAM
 
 	evos_attacks Stantler
@@ -6582,7 +6582,7 @@ evos_attacks Smeargle
 	learnset 49, AGILITY_ROCK_POLISH ; Lock-On → event move
 	learnset 53, GYRO_BALL ; Magnet Rise → Gyro Ball
 	learnset 59, THUNDER ; Gyro Ball → TM move
-	learnset 63, ZAP_CANNON
+	learnset 63, ZAP_CANNON_LIGHT_OF_RUIN
 
 	evos_attacks Lickilicky
 	learnset 1, LICK
@@ -6820,7 +6820,7 @@ endc
 	learnset 45, THUNDERBOLT ; Lock-On → TM move
 	learnset 50, TRI_ATTACK
 	learnset 56, MIRROR_COAT ; Magic Coat → new move
-	learnset 62, ZAP_CANNON
+	learnset 62, ZAP_CANNON_LIGHT_OF_RUIN
 	learnset 67, HYPER_BEAM
 
 	evos_attacks Sylveon
@@ -7614,7 +7614,7 @@ endc
 	learnset 45, SIGNAL_BEAM
 	learnset 50, FLY
 	learnset 57, AGILITY_ROCK_POLISH
-	learnset 64, ZAP_CANNON
+	learnset 64, ZAP_CANNON_LIGHT_OF_RUIN
 
 	evos_attacks Rowlet
 	evo_data EVOLVE_LEVEL, 17, DARTRIX
@@ -9870,6 +9870,10 @@ endc
 
 	evos_attacks Floette
 	evo_data EVOLVE_ITEM, SHINY_STONE, FLORGES
+	evo_data EVOLVE_LOCATION, RUGGED_ROAD, FLOETTE, FLOETTE_ETERNAL_FORM
+	evo_data EVOLVE_LOCATION, SNOWTOP_MOUNTAIN, FLOETTE, FLOETTE_ETERNAL_FORM
+	evo_data EVOLVE_LOCATION, SINJOH_RUINS, FLOETTE, FLOETTE_ETERNAL_FORM
+	evo_data EVOLVE_LOCATION, MYSTRI_STAGE, FLOETTE, FLOETTE_ETERNAL_FORM
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, ROCK_THROW_VINE_WHIP
 	learnset 1, DISARM_VOICE
@@ -10433,7 +10437,7 @@ endc
 	learnset 16, LOW_KICK
 	learnset 19, STUN_SPORE
 	learnset 22, AERIAL_ACE ; Acrobatics-style kick → Aerial Ace
-	learnset 25, DRILL_PECK_LEAF_BLADE_METEOR_MASH ; Leaf Blade
+	learnset 25, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
 	learnset 29, DRAIN_PUNCH
 	learnset 33, HI_JUMP_KICK ; Axe Kick → Hi Jump Kick
 	learnset 37, SUNNY_DAY
@@ -10441,6 +10445,22 @@ endc
 	learnset 45, CLOSE_COMBAT
 	learnset 50, POWER_WHIP_WOOD_HAMMER ; Power Whip
 	learnset 55, OVERHEAT_LEAF_DRACO ; Leaf Storm
+
+	evos_attacks FloetteEternal
+	learnset 1, ZAP_CANNON_LIGHT_OF_RUIN ; Light of Ruin (also on evolving)
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, ROCK_THROW_VINE_WHIP
+	learnset 1, DISARM_VOICE
+	learnset 10, RAZOR_LEAF
+	learnset 15, WISH
+	learnset 18, CAPTIVATE ; new move
+	learnset 20, DRAINING_KISS
+	learnset 25, MEGA_DRAIN
+	learnset 29, HEAL_BELL
+	learnset 34, DRAGON_PULSE_POLLEN_PUFF
+	learnset 38, PETAL_DANCE
+	learnset 43, MOONBLAST
+	learnset 48, SOLAR_BEAM
 
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:

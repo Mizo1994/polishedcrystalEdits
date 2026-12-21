@@ -39,14 +39,34 @@ _CheckContactMove::
 	jr .not_shadow_bone
 .not_ice_shard
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
-	jr nz, .not_shadow_bone
-	; Shadow Bone and Triple Arrows (Crabhammer's slot for ShadowBoneUsers and
-	; TripleArrowsUsers) don't make contact
+	jr nz, .not_crabhammer
+	; Shadow Bone, Triple Arrows and Aqua Cutter (Crabhammer's slot for their
+	; users) don't make contact
 	farcall CheckUserIsShadowBoneUser
 	ret c
 	farcall CheckUserIsTripleArrowsUser
 	ret c
+	farcall CheckUserIsAquaCutterUser
+	ret c
 	ld a, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	jr .not_shadow_bone
+.not_crabhammer
+	cp SEISMIC_TOSS_NIGHT_SHADE
+	jr nz, .not_seismic_toss
+	; Night Shade (Seismic Toss's slot for NightShadeUsers) doesn't make contact
+	farcall CheckUserIsNightShadeUser
+	ret c
+	ld a, SEISMIC_TOSS_NIGHT_SHADE
+	jr .not_shadow_bone
+.not_seismic_toss
+	cp FLAME_CHARGE_ESPER_WING
+	jr nz, .not_shadow_bone
+	; Esper Wing (Flame Charge's slot for EsperWingUsers) doesn't make contact
+	push af
+	farcall CheckUserIsEsperWingUser
+	pop bc
+	ret c
+	ld a, b
 .not_shadow_bone
 	push af
 	ld hl, AbnormalContactMoves

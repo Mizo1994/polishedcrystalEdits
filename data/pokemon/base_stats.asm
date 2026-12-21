@@ -573,5 +573,6 @@ INCLUDE "data/pokemon/base_stats/ursaluna_bloodmoon.asm"
 INCLUDE "data/pokemon/base_stats/meowstic_female.asm"
 INCLUDE "data/pokemon/base_stats/lycanroc_midnight.asm"
 INCLUDE "data/pokemon/base_stats/lycanroc_dusk.asm"
+INCLUDE "data/pokemon/base_stats/floette_eternal.asm"
 
 	assert_table_length NUM_EXT_POKEMON - NUM_SPECIES

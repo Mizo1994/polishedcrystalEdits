@@ -537,5 +537,6 @@ EvosAttacksPointers::
 	evos_attacks_ptr MeowsticFemaleEvosAttacks
 	evos_attacks_ptr LycanrocMidnightEvosAttacks
 	evos_attacks_ptr LycanrocDuskEvosAttacks
+	evos_attacks_ptr FloetteEternalEvosAttacks
 
 	assert_table_length NUM_EXT_POKEMON

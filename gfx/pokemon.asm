@@ -2717,6 +2717,11 @@ LycanrocDuskFrontpic: INCBIN "gfx/pokemon/lycanroc_dusk/front.animated.2bpp.lzp"
 LycanrocDuskBackpic:  INCBIN "gfx/pokemon/lycanroc_dusk/back.2bpp.lzp"
 LycanrocDuskFrames:   INCLUDE "gfx/pokemon/lycanroc_dusk/frames.asm"
 
+SECTION "FloetteEternal Pics", ROMX
+FloetteEternalFrontpic: INCBIN "gfx/pokemon/floette_eternal/front.animated.2bpp.lzp"
+FloetteEternalBackpic:  INCBIN "gfx/pokemon/floette_eternal/back.2bpp.lzp"
+FloetteEternalFrames:   INCLUDE "gfx/pokemon/floette_eternal/frames.asm"
+
 SECTION "Goomy Pics", ROMX
 GoomyFrontpic: INCBIN "gfx/pokemon/goomy/front.animated.2bpp.lzp"
 GoomyBackpic:  INCBIN "gfx/pokemon/goomy/back.2bpp.lzp"

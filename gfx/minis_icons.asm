@@ -2257,6 +2257,11 @@ LycanrocDuskMini::     INCBIN "gfx/minis/lycanroc_dusk.2bpp.lzp"
 LycanrocDuskMiniMask:: INCBIN "gfx/minis/lycanroc_dusk_mask.1bpp.lzp"
 LycanrocDuskIcon::     INCBIN "gfx/icons/lycanroc_dusk.2bpp.lzp"
 
+SECTION "FloetteEternal Mini Icon", ROMX
+FloetteEternalMini::     INCBIN "gfx/minis/floette_eternal.2bpp.lzp"
+FloetteEternalMiniMask:: INCBIN "gfx/minis/floette_eternal_mask.1bpp.lzp"
+FloetteEternalIcon::     INCBIN "gfx/icons/floette_eternal.2bpp.lzp"
+
 SECTION "Goomy Mini Icon", ROMX
 GoomyMini::     INCBIN "gfx/minis/goomy.2bpp.lzp"
 GoomyMiniMask:: INCBIN "gfx/minis/goomy_mask.1bpp.lzp"

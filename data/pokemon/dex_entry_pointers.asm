@@ -527,5 +527,6 @@ PokedexDataPointerTable:
 	dba MeowsticFemalePokedexEntry
 	dba LycanrocMidnightPokedexEntry
 	dba LycanrocDuskPokedexEntry
+	dba FloetteEternalPokedexEntry
 
 	assert_table_length NUM_EXT_POKEMON

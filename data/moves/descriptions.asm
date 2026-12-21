@@ -536,6 +536,11 @@ DireClawDescription:
 	next "PAR, FRZ or SLP."
 	done
 
+LightOfRuinDescription:
+	text "Eternal Flower's"
+	next "power. Big recoil."
+	done
+
 OctazookaDescription:
 	text "A blinding attack."
 	next "Lowers accuracy."
@@ -767,8 +772,8 @@ CrabhammerDescription:
 	done
 
 ShadowBoneDescription:
-	text "Bone strike, high"
-	next "crit. May cut Def."
+	text "Bone strike. May"
+	next "lower Defense."
 	done
 
 AquaCutterDescription:
@@ -777,8 +782,8 @@ AquaCutterDescription:
 	done
 
 TripleArrowsDescription:
-	text "Arrow volley. May"
-	next "cut Def. or flinch."
+	text "High crit. May cut"
+	next "Def. or flinch."
 	done
 
 HighHorsepowerDescription:

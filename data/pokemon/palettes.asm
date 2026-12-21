@@ -1054,6 +1054,8 @@ INCLUDE "gfx/pokemon/lycanroc_midnight/normal.pal"
 INCLUDE "gfx/pokemon/lycanroc_midnight/shiny.pal"
 INCLUDE "gfx/pokemon/lycanroc_dusk/normal.pal"
 INCLUDE "gfx/pokemon/lycanroc_dusk/shiny.pal"
+INCLUDE "gfx/pokemon/floette_eternal/normal.pal"
+INCLUDE "gfx/pokemon/floette_eternal/shiny.pal"
 
 	assert_table_length NUM_EXT_POKEMON + 1
 

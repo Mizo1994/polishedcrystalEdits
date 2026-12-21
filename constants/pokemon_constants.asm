@@ -694,6 +694,10 @@ DEF PALDEAN_FORM EQU 5
 	ext_const LYCANROC_MIDNIGHT_FORM ; (2)
 	ext_const LYCANROC_DUSK_FORM     ; (3)
 
+; floette
+	ext_const_def 2
+	ext_const FLOETTE_ETERNAL_FORM ; (2)
+
 DEF NUM_VARIANT_FORMS EQU const_value - FIRST_VARIANT_FORM_MON ; 2f
 
 ; these constants include EGG and a dummy entry as species

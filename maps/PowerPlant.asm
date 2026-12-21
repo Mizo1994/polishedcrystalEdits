@@ -181,7 +181,7 @@ PowerPlantTutorZapCannonScript:
 	writetext Text_PowerPlantTutorZapCannon
 	yesorno
 	iffalsefwd .TutorRefused
-	setval ZAP_CANNON
+	setval ZAP_CANNON_LIGHT_OF_RUIN
 	writetext ClearText
 	special Special_MoveTutor
 	ifequalfwd $0, .TeachMove

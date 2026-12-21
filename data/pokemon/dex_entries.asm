@@ -5155,3 +5155,13 @@ LilligantHisuianPokedexEntry::
 	page "It spins as it"
 	next "kicks, felling"
 	next "foes with grace.@"
+
+SECTION "FloetteEternalPokedexEntry", ROMX
+FloetteEternalPokedexEntry::
+	db "Single Bloom@"
+	text "The flower it"
+	next "holds was said to"
+	next "be from a plant"
+	page "that was given the"
+	next "power of an anci-"
+	next "ent weapon.@"
