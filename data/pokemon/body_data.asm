@@ -476,6 +476,9 @@ PokemonBodyData:
 	body_data  27,  525, SERPENTINE,   BLACK  ; SEVIPER
 	body_data   5,   68, BIPEDAL_TAIL, PINK   ; STUFFUL
 	body_data  21, 1350, BIPEDAL_TAIL, PINK   ; BEWEAR
+	body_data   3,   65, HEAD_LEGS,    GREEN  ; SMOLIV
+	body_data   6,  119, BIPEDAL,      GREEN  ; DOLLIV
+	body_data  14,  482, BIPEDAL,      GREEN  ; ARBOLIVA
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

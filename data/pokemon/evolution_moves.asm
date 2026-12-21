@@ -473,6 +473,9 @@ endc
 	db NO_MOVE      ; SEVIPER
 	db NO_MOVE      ; STUFFUL
 	db SHADOW_SNEAK_MACH_PUNCH ; BEWEAR (Mach Punch)
+	db NO_MOVE      ; SMOLIV
+	db NO_MOVE      ; DOLLIV
+	db HYPER_VOICE  ; ARBOLIVA
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

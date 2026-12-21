@@ -38,4 +38,7 @@ LeafStormUsers:
 	dp WEEPINBELL
 	dp FOMANTIS
 	dp LURANTIS
+	dp SMOLIV
+	dp DOLLIV
+	dp ARBOLIVA
 	dw 0

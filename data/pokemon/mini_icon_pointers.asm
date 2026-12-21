@@ -473,6 +473,9 @@ MiniIconPointers:
 	mini_icon Seviper
 	mini_icon Stufful
 	mini_icon Bewear
+	mini_icon Smoliv
+	mini_icon Dolliv
+	mini_icon Arboliva
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

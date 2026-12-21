@@ -1869,5 +1869,12 @@ StuffulEggSpeciesMoves:
 	db THUNDERPUNCH_THUNDER_FANG
 	db $ff
 
+SmolivEggSpeciesMoves:
+	dp SMOLIV, PLAIN_FORM
+	db HEALINGLIGHT ; Synthesis
+	db GIGA_DRAIN_PARABOLIC_CHARGE ; Strength Sap → similar move
+	db OVERHEAT_LEAF_DRACO ; Leaf Storm
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

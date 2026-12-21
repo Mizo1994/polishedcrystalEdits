@@ -2287,6 +2287,21 @@ BewearMini::     INCBIN "gfx/minis/bewear.2bpp.lzp"
 BewearMiniMask:: INCBIN "gfx/minis/bewear_mask.1bpp.lzp"
 BewearIcon::     INCBIN "gfx/icons/bewear.2bpp.lzp"
 
+SECTION "Smoliv Mini Icon", ROMX
+SmolivMini::     INCBIN "gfx/minis/smoliv.2bpp.lzp"
+SmolivMiniMask:: INCBIN "gfx/minis/smoliv_mask.1bpp.lzp"
+SmolivIcon::     INCBIN "gfx/icons/smoliv.2bpp.lzp"
+
+SECTION "Dolliv Mini Icon", ROMX
+DollivMini::     INCBIN "gfx/minis/dolliv.2bpp.lzp"
+DollivMiniMask:: INCBIN "gfx/minis/dolliv_mask.1bpp.lzp"
+DollivIcon::     INCBIN "gfx/icons/dolliv.2bpp.lzp"
+
+SECTION "Arboliva Mini Icon", ROMX
+ArbolivaMini::     INCBIN "gfx/minis/arboliva.2bpp.lzp"
+ArbolivaMiniMask:: INCBIN "gfx/minis/arboliva_mask.1bpp.lzp"
+ArbolivaIcon::     INCBIN "gfx/icons/arboliva.2bpp.lzp"
+
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"

@@ -469,6 +469,9 @@ EggSpeciesMovesPointers::
 	dw SeviperEggSpeciesMoves             ; Seviper
 	dw StuffulEggSpeciesMoves              ; Stufful
 	dw StuffulEggSpeciesMoves              ; Bewear
+	dw SmolivEggSpeciesMoves               ; Smoliv
+	dw SmolivEggSpeciesMoves               ; Dolliv
+	dw SmolivEggSpeciesMoves               ; Arboliva
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

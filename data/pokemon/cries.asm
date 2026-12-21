@@ -476,4 +476,7 @@ PokemonCries::
 	mon_cry CRY_EKANS,         -$040,  $140 ; Seviper
 	mon_cry CRY_TEDDIURSA,      $120,   $0a0 ; Stufful
 	mon_cry CRY_TEDDIURSA,     -$080,   $160 ; Bewear
+	mon_cry CRY_ODDISH,        $0e0,   $080 ; Smoliv
+	mon_cry CRY_COTTONEE,      $060,   $0e0 ; Dolliv
+	mon_cry CRY_WHIMSICOTT,   -$060,   $160 ; Arboliva
 	assert_table_length NUM_SPECIES

@@ -480,6 +480,9 @@ EvosAttacksPointers::
 	evos_attacks_ptr SeviperEvosAttacks
 	evos_attacks_ptr StuffulEvosAttacks
 	evos_attacks_ptr BewearEvosAttacks
+	evos_attacks_ptr SmolivEvosAttacks
+	evos_attacks_ptr DollivEvosAttacks
+	evos_attacks_ptr ArbolivaEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks

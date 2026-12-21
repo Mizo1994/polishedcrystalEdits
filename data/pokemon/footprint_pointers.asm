@@ -470,6 +470,9 @@ FootprintPointers::
 	fardw ArbokFootprint
 	fardw TeddiursaFootprint
 	fardw UrsaringFootprint
+	fardw OddishFootprint
+	fardw BellossomFootprint
+	fardw SudowoodoFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint
