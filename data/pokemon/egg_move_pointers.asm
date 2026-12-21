@@ -463,6 +463,10 @@ EggSpeciesMovesPointers::
 	dw DewpiderEggSpeciesMoves             ; Araquanid
 	dw FomantisEggSpeciesMoves             ; Fomantis
 	dw FomantisEggSpeciesMoves             ; Lurantis
+	dw PoochyenaEggSpeciesMoves           ; Poochyena
+	dw PoochyenaEggSpeciesMoves           ; Mightyena
+	dw ZangooseEggSpeciesMoves            ; Zangoose
+	dw SeviperEggSpeciesMoves             ; Seviper
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

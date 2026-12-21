@@ -463,4 +463,8 @@ NewPokedexOrder:
 	dp ARAQUANID
 	dp FOMANTIS
 	dp LURANTIS
+	dp POOCHYENA
+	dp MIGHTYENA
+	dp ZANGOOSE
+	dp SEVIPER
 	assert_table_length NUM_POKEMON

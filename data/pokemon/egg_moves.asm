@@ -1835,5 +1835,31 @@ FomantisEggSpeciesMoves:
 	db OVERHEAT_LEAF_DRACO ; Leaf Storm
 	db $ff
 
+PoochyenaEggSpeciesMoves:
+	dp POOCHYENA, PLAIN_FORM
+	db POISON_FANG
+	db LEER
+	db FIRE_PUNCH_FIRE_FANG
+	db ICE_PUNCH_ICE_FANG
+	db THUNDERPUNCH_THUNDER_FANG
+	db $ff
+
+ZangooseEggSpeciesMoves:
+	dp ZANGOOSE, PLAIN_FORM
+	db DOUBLE_KICK
+	db COUNTER
+	db CURSE
+	db DISABLE
+	db REVERSAL
+	db $ff
+
+SeviperEggSpeciesMoves:
+	dp SEVIPER, PLAIN_FORM
+	db IRON_TAIL
+	db FEINT_ATTACK
+	db BODY_SLAM
+	db SCARY_FACE_STRING_SHOT
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

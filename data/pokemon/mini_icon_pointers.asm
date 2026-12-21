@@ -467,6 +467,10 @@ MiniIconPointers:
 	mini_icon Araquanid
 	mini_icon Fomantis
 	mini_icon Lurantis
+	mini_icon Poochyena
+	mini_icon Mightyena
+	mini_icon Zangoose
+	mini_icon Seviper
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

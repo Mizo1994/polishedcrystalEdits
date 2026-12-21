@@ -464,6 +464,10 @@ FootprintPointers::
 	fardw AriadosFootprint
 	fardw CutieflyFootprint
 	fardw ScytherFootprint
+	fardw GrowlitheFootprint
+	fardw ArcanineFootprint
+	fardw SandslashFootprint
+	fardw ArbokFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

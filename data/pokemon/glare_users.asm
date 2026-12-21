@@ -6,6 +6,8 @@ GlareUsers:
 	dp ARBOK
 	dp ARIADOS
 	dp CHARJABUG
+	dp MIGHTYENA
+	dp POOCHYENA
 	dp DUDUNSPARCE
 	dp DUNSPARCE
 	dp EKANS
@@ -17,4 +19,5 @@ GlareUsers:
 	dp SCIZOR
 	dp SPINARAK
 	dp VIKAVOLT
+	dp SEVIPER
 	dw 0

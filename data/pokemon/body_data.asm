@@ -470,6 +470,10 @@ PokemonBodyData:
 	body_data  18,  820, INSECTOID,    GREEN  ; ARAQUANID
 	body_data   3,   15, HEAD_LEGS,    PINK   ; FOMANTIS
 	body_data   9,  185, INSECTOID,    PINK   ; LURANTIS
+	body_data   5,  136, QUADRUPED,    GRAY   ; POOCHYENA
+	body_data  10,  370, QUADRUPED,    GRAY   ; MIGHTYENA
+	body_data  13,  403, BIPEDAL_TAIL, WHITE  ; ZANGOOSE
+	body_data  27,  525, SERPENTINE,   BLACK  ; SEVIPER
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

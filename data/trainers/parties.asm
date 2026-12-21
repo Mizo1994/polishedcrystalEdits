@@ -1377,7 +1377,7 @@ endc
 		tr_moves STONE_EDGE, CRUNCH, EARTHQUAKE, AVALANCHE
 	tr_mon 68, ARCANINE @ CHARCOAL, MALE
 		tr_extra INTIMIDATE
-		tr_evs 252 Atk, 4 SAt, 252 Spe
+		tr_evs 252 Atk, 4 SDf, 252 Spe
 		tr_moves FLAMETHROWER, WILD_CHARGE, EXTREMESPEED, FLAME_CHARGE_ESPER_WING
 	tr_mon 70, BLASTOISE @ MYSTIC_WATER, MALE
 		tr_extra TORRENT
@@ -5790,7 +5790,7 @@ YoungsterGroup:
 	tr_mon LEVEL_FROM_BADGES + 8, RATICATE @ SITRUS_BERRY, MALE
 		tr_extra GUTS, ATK_UP_SATK_DOWN
 		tr_dvs 15 All
-		tr_evs 252 Atk, 252 Spe
+		tr_evs 252 Atk, 4 SDf, 252 Spe
 		tr_moves HYPER_BEAM, QUICK_ATTACK, IRON_HEAD_HYPER_FANG, PURSUIT
 	end_trainer
 
@@ -7298,12 +7298,14 @@ GruntMGroup:
 	tr_mon 8, RATTATA
 	tr_mon 10, ZUBAT
 	tr_mon 10, VENIPEDE
+	tr_mon 9, POOCHYENA
 	end_trainer
 
 	def_trainer 3, "Grunt"
 	tr_mon 33, RATICATE, MALE | ALOLAN_FORM
 		tr_extra GLUTTONY
 	tr_mon 33, SNEASEL, MALE
+	tr_mon 33, MIGHTYENA
 	end_trainer
 
 	def_trainer 4, "Grunt"
@@ -7323,6 +7325,7 @@ GruntMGroup:
 	def_trainer 6, "Grunt"
 	tr_mon 34, SCRAFTY
 	tr_mon 34, VENOMOTH
+	tr_mon 34, MIGHTYENA
 	end_trainer
 
 	def_trainer 7, "Grunt"
@@ -7356,6 +7359,7 @@ GruntMGroup:
 	def_trainer 12, "Grunt"
 	tr_mon 23, RATICATE, MALE
 	tr_mon 24, PERSIAN, MALE | ALOLAN_FORM
+	tr_mon 23, MIGHTYENA
 	end_trainer
 
 	def_trainer 13, "Grunt"
@@ -7365,6 +7369,7 @@ GruntMGroup:
 	def_trainer 14, "Grunt"
 	tr_mon 35, SNEASEL
 	tr_mon 35, GOLBAT
+	tr_mon 35, MIGHTYENA
 	end_trainer
 
 	def_trainer 15, "Grunt"
@@ -7387,6 +7392,7 @@ GruntMGroup:
 	tr_mon 27, HOUNDOUR
 	tr_mon 28, GOTHITA
 	tr_mon 28, RATICATE
+	tr_mon 27, MIGHTYENA
 	end_trainer
 
 	def_trainer 19, "Grunt"
@@ -7410,6 +7416,7 @@ GruntMGroup:
 	tr_mon 23, GOLBAT
 	tr_mon 23, HAUNTER
 	tr_mon 23, ZORUA
+	tr_mon 23, MIGHTYENA
 	end_trainer
 
 	def_trainer 23, "Grunt"
@@ -7445,12 +7452,14 @@ GruntMGroup:
 	def_trainer 29, "Grunt"
 	tr_mon 10, RATTATA
 	tr_mon 10, MEOWTH
+	tr_mon 10, POOCHYENA
 	end_trainer
 
 	def_trainer 30, "Grunt"
 	tr_mon 25, CROAGUNK
 	tr_mon 25, GOLBAT
 	tr_mon 30, ARBOK
+	tr_mon 26, MIGHTYENA
 	end_trainer
 
 	def_trainer 31, "Grunt"
@@ -7476,6 +7485,7 @@ GruntFGroup:
 	def_trainer 3, "Grunt"
 	tr_mon 36, UMBREON
 	tr_mon 35, MAWILE
+	tr_mon 35, MIGHTYENA
 	end_trainer
 
 	def_trainer 4, "Grunt"
@@ -7492,12 +7502,15 @@ GruntFGroup:
 		tr_moves DEFENSE_CURL_WITHDRAW_HARDEN, MINIMIZE, WATER_GUN, ROLLOUT
 	tr_mon 28, GLOOM
 		tr_moves GROWTH_WORK_UP, STUN_SPORE, SLEEP_POWDER, MEGA_DRAIN
+	tr_mon 28, MIGHTYENA
+		tr_moves BITE, SWAGGER, POISON_FANG, SCARY_FACE_STRING_SHOT
 	end_trainer
 
 	def_trainer 6, "Grunt"
 	tr_mon 22, SALANDIT
 	tr_mon 23, ARBOK
 	tr_mon 23, GLOOM
+	tr_mon 22, MIGHTYENA
 	end_trainer
 
 
@@ -8376,6 +8389,7 @@ FirebreatherGroup:
 	def_trainer TALA, "Tala"
 	tr_mon LEVEL_FROM_BADGES + 21, SALAZZLE
 	tr_mon LEVEL_FROM_BADGES + 22, TORKOAL
+	tr_mon LEVEL_FROM_BADGES + 21, SEVIPER
 	end_trainer
 
 	def_trainer CYD, "Cyd"
@@ -9228,6 +9242,7 @@ BreederGroup:
 	tr_mon LEVEL_FROM_BADGES + 19, ALTARIA @ SITRUS_BERRY
 	tr_mon LEVEL_FROM_BADGES + 20, GOODRA @ LEFTOVERS
 	tr_mon LEVEL_FROM_BADGES + 20, TINKATON @ LEFTOVERS
+	tr_mon LEVEL_FROM_BADGES + 19, MIGHTYENA @ SITRUS_BERRY
 	end_trainer
 
 
@@ -10035,6 +10050,7 @@ BlackbeltGroup:
 	tr_mon 61, PRIMEAPE
 	tr_mon 57, FALINKS
 	tr_mon 62, MACHOKE
+	tr_mon 61, ZANGOOSE
 	end_trainer
 
 	def_trainer TAKEO, "Takeo"
@@ -10316,6 +10332,7 @@ GuitaristMGroup:
 
 	def_trainer EZEKIEL, "Ezekiel"
 	tr_mon LEVEL_FROM_BADGES + 22, GALVANTULA
+	tr_mon LEVEL_FROM_BADGES + 21, ZANGOOSE
 	end_trainer
 
 	def_trainer BIFF, "Biff"
@@ -10326,6 +10343,7 @@ GuitaristMGroup:
 
 	def_trainer GEDDY, "Geddy"
 	tr_mon LEVEL_FROM_BADGES + 22, VIKAVOLT
+	tr_mon LEVEL_FROM_BADGES + 21, SEVIPER
 	end_trainer
 
 
@@ -10428,6 +10446,7 @@ BikerGroup:
 
 	def_trainer TEDDY, "Teddy"
 	tr_mon 58, ARBOK
+	tr_mon 58, SEVIPER
 	end_trainer
 
 	def_trainer TYRONE, "Tyrone"
@@ -10467,11 +10486,15 @@ TamerGroup:
 	tr_mon LEVEL_FROM_BADGES + 8, ARBOK
 	tr_mon LEVEL_FROM_BADGES + 8, TAUROS
 	tr_mon LEVEL_FROM_BADGES + 9, URSARING
+	tr_mon LEVEL_FROM_BADGES + 9, ZANGOOSE
+	tr_mon LEVEL_FROM_BADGES + 8, SEVIPER
 	end_trainer
 
 	def_trainer VINCE, "Vince"
 	tr_mon LEVEL_FROM_BADGES + 18, BRAVIARY, HISUIAN_FORM
 	tr_mon LEVEL_FROM_BADGES + 20, PANGORO
+	tr_mon LEVEL_FROM_BADGES + 19, MIGHTYENA
+	tr_mon LEVEL_FROM_BADGES + 19, ZANGOOSE
 	end_trainer
 
 	def_trainer OSWALD, "Oswald"
@@ -10589,6 +10612,9 @@ SightseerMGroup:
 	tr_mon LEVEL_FROM_BADGES + 22, TOGEKISS @ SCOPE_LENS, MALE
 		tr_extra SUPER_LUCK, SATK_UP_ATK_DOWN
 		tr_moves AIR_SLASH, DAZZLINGLEAM, AURA_SPHERE, ROOST
+	tr_mon LEVEL_FROM_BADGES + 21, MIGHTYENA @ SCOPE_LENS, MALE
+		tr_extra MOXIE, ATK_UP_SATK_DOWN
+		tr_moves NIGHT_SLASH, PLAY_ROUGH, IRON_HEAD_HYPER_FANG, SUCKER_PUNCH
 	end_trainer
 
 	def_trainer BLAISE, "Blaise"
@@ -10627,6 +10653,9 @@ SightseerMGroup:
 	tr_mon LEVEL_FROM_BADGES + 24, GLISCOR @ TOXIC_ORB, MALE
 		tr_extra POISON_HEAL, DEF_UP_SATK_DOWN
 		tr_moves EARTHQUAKE, KNOCK_OFF, ROOST, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 23, MIGHTYENA @ ROCKY_HELMET, MALE
+		tr_extra INTIMIDATE, DEF_UP_ATK_DOWN
+		tr_moves THUNDER_WAVE_GLARE, TAUNT, SNARL, ROAR
 	end_trainer
 
 	def_trainer CHESTER, "Chester"
@@ -10804,6 +10833,10 @@ SightseerFGroup:
 		tr_extra QUICK_FEET, SATK_UP_ATK_DOWN
 		tr_evs 168 SAt
 		tr_moves THUNDERBOLT, QUICK_ATTACK, HP_ICE, SHADOW_BALL
+	tr_mon LEVEL_FROM_BADGES + 6, MIGHTYENA @ FLAME_ORB, FEMALE
+		tr_extra QUICK_FEET, ATK_UP_SATK_DOWN
+		tr_evs 168 Atk
+		tr_moves FACADE, CRUNCH, ICE_PUNCH_ICE_FANG, SUCKER_PUNCH
 	end_trainer
 
 	; Olivine Cafe tourist
@@ -10831,14 +10864,14 @@ SightseerFGroup:
 		tr_extra MARVEL_SCALE, DEF_UP_ATK_DOWN
 		tr_evs 252 HP, 252 Def, 4 SDf
 		tr_moves SCALD, ICE_BEAM, FRESH_SNACK_RECOVER, TOXIC
-	tr_mon LEVEL_FROM_BADGES + 10, METAGROSS @ LIFE_ORB, GENDERLESS
-		tr_extra CLEAR_BODY, ATK_UP_SATK_DOWN
+	tr_mon LEVEL_FROM_BADGES + 10, ZANGOOSE @ FLAME_ORB, FEMALE
+		tr_extra GUTS, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 SDf, 252 Spe
-		tr_moves IRON_HEAD_HYPER_FANG, STEEL_WING_PSYSHIELD_BASH, EARTHQUAKE, ICE_SHARD_BULLET_PUNCH
-	tr_mon LEVEL_FROM_BADGES + 10, FLYGON @ CHOICE_SCARF, FEMALE
-		tr_extra LEVITATE, SPE_UP_SATK_DOWN
+		tr_moves FACADE, CLOSE_COMBAT, NIGHT_SLASH, QUICK_ATTACK
+	tr_mon LEVEL_FROM_BADGES + 10, SEVIPER @ LIFE_ORB, FEMALE
+		tr_extra STRONG_JAW, ATK_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 SDf, 252 Spe
-		tr_moves EARTHQUAKE, DRAGON_CLAW, U_TURN, FIRE_PUNCH_FIRE_FANG
+		tr_moves POISON_FANG, CRUNCH, FIRE_PUNCH_FIRE_FANG, ICE_PUNCH_ICE_FANG
 	end_trainer
 
 
@@ -11731,6 +11764,10 @@ PetrelGroup:
 		tr_extra LEVITATE
 		tr_evs 108 Atk, 108 SAt
 		tr_moves ENDURE, WILL_O_WISP, SLUDGE_BOMB, EXPLOSION
+	tr_mon 35, MIGHTYENA @ LEFTOVERS, MALE
+		tr_extra INTIMIDATE
+		tr_evs 108 HP, 108 Def
+		tr_moves THUNDER_WAVE_GLARE, TAUNT, ROAR, SNARL
 	end_trainer
 
 
@@ -11778,6 +11815,10 @@ ArcherGroup:
 		tr_extra FLASH_FIRE
 		tr_evs 88 Spe, 88 SAt
 		tr_moves FLAMETHROWER, SMOKESCREEN_FLASH, FEINT_ATTACK, SUPER_FANG
+	tr_mon 31, MIGHTYENA @ SITRUS_BERRY, MALE
+		tr_extra INTIMIDATE
+		tr_evs 88 HP, 88 Def
+		tr_moves THUNDER_WAVE_GLARE, TAUNT, SNARL, CRUNCH
 	end_trainer
 
 
@@ -11798,6 +11839,10 @@ ArianaGroup:
 		tr_extra INSOMNIA
 		tr_evs 252 Atk
 		tr_moves WING_ATTACK, SEISMIC_TOSS_NIGHT_SHADE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, FEINT_ATTACK
+	tr_mon 41, MIGHTYENA @ LEFTOVERS, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 252 HP
+		tr_moves THUNDER_WAVE_GLARE, TAUNT, ROAR, SNARL
 	end_trainer
 
 	def_trainer ARIANA2, "Ariana"
@@ -13892,10 +13937,10 @@ AceTrainerUFDGroup:
 		tr_extra CORROSION, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 4 SDf, 252 Spe
 		tr_moves FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT, DRAGON_PULSE_POLLEN_PUFF
-	tr_mon LEVEL_FROM_BADGES + 10, MAWILE @ SITRUS_BERRY, FEMALE
-		tr_extra HUGE_POWER, ATK_UP_SATK_DOWN
+	tr_mon LEVEL_FROM_BADGES + 10, SEVIPER @ BLACK_SLUDGE, FEMALE
+		tr_extra SHED_SKIN, ATK_UP_SATK_DOWN
 		tr_evs 252 HP, 252 Atk, 4 SDf
-		tr_moves PLAY_ROUGH, IRON_HEAD_HYPER_FANG, SUCKER_PUNCH, SWORDS_DANCE
+		tr_moves GUNK_SHOT, CRUNCH, THUNDER_WAVE_GLARE, SUCKER_PUNCH
 	tr_mon LEVEL_FROM_BADGES + 10, DRAGAPULT @ CHOICE_BAND, FEMALE
 		tr_extra CLEAR_BODY, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 SDf, 252 Spe
@@ -14359,10 +14404,10 @@ SmasherGroup:
 		tr_extra SHARPNESS, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 4 SDf, 252 Spe
 		tr_moves CEASELESS_EDGE_STONE_AXE, X_SCISSOR, CLOSE_COMBAT, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 10, MAWILE @ SITRUS_BERRY, FEMALE
-		tr_extra HUGE_POWER, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 252 Atk, 4 SDf
-		tr_moves PLAY_ROUGH, IRON_HEAD_HYPER_FANG, SUCKER_PUNCH, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 10, ZANGOOSE @ LIFE_ORB, FEMALE
+		tr_extra TOUGH_CLAWS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves STOMP_DIRE_CLAW, CLOSE_COMBAT, NIGHT_SLASH, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES + 10, FROSMOTH @ LEFTOVERS, FEMALE
 		tr_extra ICE_SCALES, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 4 SDf, 252 Spe

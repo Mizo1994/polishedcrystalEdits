@@ -474,6 +474,10 @@ EvosAttacksPointers::
 	evos_attacks_ptr AraquanidEvosAttacks
 	evos_attacks_ptr FomantisEvosAttacks
 	evos_attacks_ptr LurantisEvosAttacks
+	evos_attacks_ptr PoochyenaEvosAttacks
+	evos_attacks_ptr MightyenaEvosAttacks
+	evos_attacks_ptr ZangooseEvosAttacks
+	evos_attacks_ptr SeviperEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks

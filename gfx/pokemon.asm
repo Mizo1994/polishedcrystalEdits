@@ -2717,6 +2717,26 @@ LurantisFrontpic: INCBIN "gfx/pokemon/lurantis/front.animated.2bpp.lzp"
 LurantisBackpic:  INCBIN "gfx/pokemon/lurantis/back.2bpp.lzp"
 LurantisFrames:   INCLUDE "gfx/pokemon/lurantis/frames.asm"
 
+SECTION "Poochyena Pics", ROMX
+PoochyenaFrontpic: INCBIN "gfx/pokemon/poochyena/front.animated.2bpp.lzp"
+PoochyenaBackpic:  INCBIN "gfx/pokemon/poochyena/back.2bpp.lzp"
+PoochyenaFrames:   INCLUDE "gfx/pokemon/poochyena/frames.asm"
+
+SECTION "Mightyena Pics", ROMX
+MightyenaFrontpic: INCBIN "gfx/pokemon/mightyena/front.animated.2bpp.lzp"
+MightyenaBackpic:  INCBIN "gfx/pokemon/mightyena/back.2bpp.lzp"
+MightyenaFrames:   INCLUDE "gfx/pokemon/mightyena/frames.asm"
+
+SECTION "Zangoose Pics", ROMX
+ZangooseFrontpic: INCBIN "gfx/pokemon/zangoose/front.animated.2bpp.lzp"
+ZangooseBackpic:  INCBIN "gfx/pokemon/zangoose/back.2bpp.lzp"
+ZangooseFrames:   INCLUDE "gfx/pokemon/zangoose/frames.asm"
+
+SECTION "Seviper Pics", ROMX
+SeviperFrontpic: INCBIN "gfx/pokemon/seviper/front.animated.2bpp.lzp"
+SeviperBackpic:  INCBIN "gfx/pokemon/seviper/back.2bpp.lzp"
+SeviperFrames:   INCLUDE "gfx/pokemon/seviper/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"

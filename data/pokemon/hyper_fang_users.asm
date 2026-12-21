@@ -14,4 +14,5 @@ HyperFangUsers:
 	dp GRUBBIN
 	dp CHARJABUG
 	dp VIKAVOLT
+	dp MIGHTYENA
 	dw 0
