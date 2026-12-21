@@ -472,6 +472,9 @@ AnimationPointers:
 	dw SmolivAnimation
 	dw DollivAnimation
 	dw ArbolivaAnimation
+	dw HatennaAnimation
+	dw HattremAnimation
+	dw HattereneAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation

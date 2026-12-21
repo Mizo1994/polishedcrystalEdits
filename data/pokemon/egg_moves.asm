@@ -1876,5 +1876,12 @@ SmolivEggSpeciesMoves:
 	db OVERHEAT_LEAF_DRACO ; Leaf Storm
 	db $ff
 
+HatennaEggSpeciesMoves:
+	dp HATENNA, PLAIN_FORM
+	db MYSTIC_FIRE
+	db THUNDER_WAVE_GLARE ; Nuzzle → similar move (Thunder Wave)
+	db WISH ; Aromatic Mist → similar move
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

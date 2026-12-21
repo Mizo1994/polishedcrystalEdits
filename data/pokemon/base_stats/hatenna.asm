@@ -1,0 +1,18 @@
+	bst 265,  42,  30,  45,  56,  53,  39
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db PSYCHIC, PSYCHIC ; type
+	db 235 ; catch rate
+	db 53 ; base exp
+	db NO_ITEM, NO_ITEM ; held items
+	dn GENDER_F100, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
+
+	abilities_for HATENNA, NATURAL_CURE, ANTICIPATION, MAGIC_BOUNCE
+	db GROWTH_SLOW ; growth rate
+	dn EGG_FAIRY, EGG_FAIRY ; egg groups
+
+	ev_yield 1 SAt
+
+	; tm/hm learnset
+	tmhm CALM_MIND, TOXIC, HIDDEN_POWER, LIGHT_SCREEN, PROTECT, GIGA_DRAIN_PARABOLIC_CHARGE, SAFEGUARD, RETURN, PSYCHIC, DOUBLE_TEAM, REFLECT, SWIFT, SUBSTITUTE, FACADE, REST, ATTRACT, DAZZLINGLEAM, DARK_PULSE, BATON_PASS, CHARM, ENDURE, SKILL_SWAP, SLEEP_TALK, SWAGGER, TRICK, TRICK_ROOM
+	; end

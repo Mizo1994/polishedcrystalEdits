@@ -2302,6 +2302,21 @@ ArbolivaMini::     INCBIN "gfx/minis/arboliva.2bpp.lzp"
 ArbolivaMiniMask:: INCBIN "gfx/minis/arboliva_mask.1bpp.lzp"
 ArbolivaIcon::     INCBIN "gfx/icons/arboliva.2bpp.lzp"
 
+SECTION "Hatenna Mini Icon", ROMX
+HatennaMini::     INCBIN "gfx/minis/hatenna.2bpp.lzp"
+HatennaMiniMask:: INCBIN "gfx/minis/hatenna_mask.1bpp.lzp"
+HatennaIcon::     INCBIN "gfx/icons/hatenna.2bpp.lzp"
+
+SECTION "Hattrem Mini Icon", ROMX
+HattremMini::     INCBIN "gfx/minis/hattrem.2bpp.lzp"
+HattremMiniMask:: INCBIN "gfx/minis/hattrem_mask.1bpp.lzp"
+HattremIcon::     INCBIN "gfx/icons/hattrem.2bpp.lzp"
+
+SECTION "Hatterene Mini Icon", ROMX
+HattereneMini::     INCBIN "gfx/minis/hatterene.2bpp.lzp"
+HattereneMiniMask:: INCBIN "gfx/minis/hatterene_mask.1bpp.lzp"
+HattereneIcon::     INCBIN "gfx/icons/hatterene.2bpp.lzp"
+
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"

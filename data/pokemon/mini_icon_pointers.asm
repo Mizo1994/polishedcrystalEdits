@@ -476,6 +476,9 @@ MiniIconPointers:
 	mini_icon Smoliv
 	mini_icon Dolliv
 	mini_icon Arboliva
+	mini_icon Hatenna
+	mini_icon Hattrem
+	mini_icon Hatterene
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

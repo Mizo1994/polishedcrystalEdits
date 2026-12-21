@@ -1489,7 +1489,7 @@
 	; morn
 	wildmon 12, SNUBBULL
 	wildmon 12, RATTATA, ALOLAN_FORM
-	wildmon 12, FLABEBE
+	wildmon 12, HATENNA
 	wildmon 10, ABRA
 	wildmon 12, DEDENNE
 	wildmon 10, DITTO
@@ -1497,7 +1497,7 @@
 	; day
 	wildmon 12, SNUBBULL
 	wildmon 12, RATTATA, ALOLAN_FORM
-	wildmon 12, FLABEBE
+	wildmon 12, HATENNA
 	wildmon 10, ABRA
 	wildmon 12, DEDENNE
 	wildmon 10, DITTO

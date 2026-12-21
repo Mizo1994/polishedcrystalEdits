@@ -180,6 +180,9 @@ AlphabeticalPokedexOrder:
 	dp GYARADOS
 	dp HAKAMO_O
 	dp HAPPINY
+	dp HATENNA
+	dp HATTERENE
+	dp HATTREM
 	dp HAUNTER
 	dp HAXORUS
 	dp HERACROSS

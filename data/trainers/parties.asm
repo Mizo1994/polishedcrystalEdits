@@ -8207,7 +8207,7 @@ BeautyGroup:
 	def_trainer IOANA, "Ioana"
 	tr_mon LEVEL_FROM_BADGES + 16, BUNEARY
 	tr_mon LEVEL_FROM_BADGES + 19, LOPUNNY
-	tr_mon LEVEL_FROM_BADGES + 16, MEOWSTIC
+	tr_mon LEVEL_FROM_BADGES + 16, HATTERENE
 	tr_mon LEVEL_FROM_BADGES + 18, CINCCINO
 	tr_mon LEVEL_FROM_BADGES + 17, TINKATUFF
 	end_trainer
@@ -8731,7 +8731,7 @@ PsychicGroup:
 
 	def_trainer PHIL, "Phil"
 	tr_mon 36, KADABRA
-	tr_mon 35, XATU
+	tr_mon 35, HATTREM
 	end_trainer
 
 	def_trainer RICHARD, "Vernon" ; MISMATCH
@@ -8777,7 +8777,7 @@ HexManiacGroup:
 
 	def_trainer_class HEX_MANIAC
 	def_trainer TAMARA, "Tamara"
-	tr_mon 16, GASTLY
+	tr_mon 16, HATENNA
 	tr_mon 18, MISDREAVUS
 	end_trainer
 
@@ -8802,7 +8802,7 @@ HexManiacGroup:
 
 	def_trainer NATALIE, "Natalie"
 	tr_mon 54, DROWZEE
-	tr_mon 54, DROWZEE
+	tr_mon 54, HATTERENE
 	tr_mon 56, HYPNO
 	end_trainer
 
@@ -8832,7 +8832,7 @@ HexManiacGroup:
 
 	def_trainer CORYN, "Coryn"
 	tr_mon 53, MISMAGIUS
-	tr_mon 52, ESPEON
+	tr_mon 52, HATTERENE
 	tr_mon 55, GENGAR
 	end_trainer
 

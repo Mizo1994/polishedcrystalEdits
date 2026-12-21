@@ -473,4 +473,7 @@ PokemonNames::
 	rawchar "Smoliv@@@@"
 	rawchar "Dolliv@@@@"
 	rawchar "Arboliva@@"
+	rawchar "Hatenna@@@"
+	rawchar "Hattrem@@@"
+	rawchar "Hatterene@"
 	assert_table_length NUM_SPECIES + 1

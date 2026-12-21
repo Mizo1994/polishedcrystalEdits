@@ -476,6 +476,9 @@ endc
 	db NO_MOVE      ; SMOLIV
 	db NO_MOVE      ; DOLLIV
 	db HYPER_VOICE  ; ARBOLIVA
+	db NO_MOVE      ; HATENNA
+	db FEINT_ATTACK ; HATTREM
+	db PSYCHO_CUT   ; HATTERENE
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

@@ -479,4 +479,7 @@ PokemonCries::
 	mon_cry CRY_ODDISH,        $0e0,   $080 ; Smoliv
 	mon_cry CRY_COTTONEE,      $060,   $0e0 ; Dolliv
 	mon_cry CRY_WHIMSICOTT,   -$060,   $160 ; Arboliva
+	mon_cry CRY_BELLOSSOM,      $120,   $090 ; Hatenna
+	mon_cry CRY_MIME_JR_,       $040,   $100 ; Hattrem
+	mon_cry CRY_MISMAGIUS,     -$060,   $140 ; Hatterene
 	assert_table_length NUM_SPECIES

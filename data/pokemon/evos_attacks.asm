@@ -10490,6 +10490,57 @@ endc
 	learnset 52, PETAL_DANCE ; Petal Blizzard → Petal Dance
 	learnset 58, OVERHEAT_LEAF_DRACO ; Leaf Storm
 
+	evos_attacks Hatenna
+	evo_data EVOLVE_LEVEL, 32, HATTREM
+	learnset 1, CONFUSION
+	learnset 1, GROWL ; Play Nice → similar move
+	learnset 5, CHARM ; Life Dew → TM move
+	learnset 10, DISARM_VOICE
+	learnset 15, HEAL_BELL ; Aromatherapy → similar move
+	learnset 18, DRAINING_KISS ; TM move
+	learnset 20, PSYBEAM
+	learnset 25, WISH ; Heal Pulse → similar move
+	learnset 30, DAZZLINGLEAM
+	learnset 35, CALM_MIND
+	learnset 38, PSYSHOCK ; TM move
+	learnset 40, PSYCHIC_M
+	learnset 45, MOONBLAST ; Healing Wish → new move
+
+	evos_attacks Hattrem
+	evo_data EVOLVE_LEVEL, 42, HATTERENE
+	learnset 1, FEINT_ATTACK ; evolution move; Brutal Swing → similar move
+	learnset 1, CONFUSION
+	learnset 1, GROWL ; Play Nice → similar move
+	learnset 5, CHARM ; Life Dew → TM move
+	learnset 10, DISARM_VOICE
+	learnset 15, HEAL_BELL ; Aromatherapy → similar move
+	learnset 18, DRAINING_KISS ; TM move
+	learnset 20, PSYBEAM
+	learnset 25, WISH ; Heal Pulse → similar move
+	learnset 30, DAZZLINGLEAM
+	learnset 37, CALM_MIND
+	learnset 41, PSYSHOCK ; TM move
+	learnset 44, PSYCHIC_M
+	learnset 51, MOONBLAST ; Healing Wish → new move
+
+	evos_attacks Hatterene
+	learnset 1, PSYCHO_CUT ; evolution move
+	learnset 1, FEINT_ATTACK ; Brutal Swing → similar move
+	learnset 1, CONFUSION
+	learnset 1, GROWL ; Play Nice → similar move
+	learnset 5, CHARM ; Life Dew → TM move
+	learnset 10, DISARM_VOICE
+	learnset 15, HEAL_BELL ; Aromatherapy → similar move
+	learnset 18, DRAINING_KISS ; TM move
+	learnset 20, PSYBEAM
+	learnset 25, WISH ; Heal Pulse → similar move
+	learnset 30, DAZZLINGLEAM
+	learnset 37, CALM_MIND
+	learnset 41, PSYSHOCK ; TM move
+	learnset 46, PSYCHIC_M
+	learnset 55, MOONBLAST ; Healing Wish → new move
+	learnset 64, FUTURE_SIGHT_METEOR_SHOWER ; Magic Powder → TM move
+
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER
 	learnset 1, REVERSAL

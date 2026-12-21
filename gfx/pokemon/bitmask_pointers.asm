@@ -472,6 +472,9 @@ BitmasksPointers:
 	dw SmolivBitmasks
 	dw DollivBitmasks
 	dw ArbolivaBitmasks
+	dw HatennaBitmasks
+	dw HattremBitmasks
+	dw HattereneBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks
