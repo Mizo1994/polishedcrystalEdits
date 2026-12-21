@@ -120,5 +120,7 @@
 	const CRY_CAMERUPT
 	const CRY_COTTONEE
 	const CRY_WHIMSICOTT
+	const CRY_POOCHYENA
+	const CRY_MIGHTYENA
 
 DEF NUM_CRIES EQU const_value

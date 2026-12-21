@@ -1450,7 +1450,7 @@
 	wildmon 5, WOOPER
 	wildmon 6, RATTATA
 	wildmon 8, BELLSPROUT
-	wildmon 8, HOOTHOOT
+	wildmon 7, POOCHYENA
 	wildmon 7, WOOPER, PALDEAN_FORM
 	wildmon 7, MAREEP
 	wildmon 7, GASTLY
@@ -1479,7 +1479,7 @@
 	wildmon 9, ZUBAT
 	wildmon 9, GEODUDE
 	wildmon 10, ZUBAT
-	wildmon 10, RATTATA
+	wildmon 9, POOCHYENA
 	wildmon 9, ODDISH
 	wildmon 10, SLOWPOKE
 	end_grass_wildmons
@@ -1590,7 +1590,7 @@
 	wildmon 13, SPINARAK
 	wildmon 15, STANTLER
 	wildmon 14, HOOTHOOT
-	wildmon 16, STANTLER
+	wildmon 16, POOCHYENA
 	wildmon 16, ARIADOS
 	wildmon 15, ZORUA
 	wildmon 16, CUBONE
@@ -1674,7 +1674,7 @@
 	wildmon 20, RATTATA
 	wildmon 22, ZUBAT
 	wildmon 22, RATICATE
-	wildmon 23, GOLBAT
+	wildmon 23, MIGHTYENA
 	wildmon 21, MARILL
 	wildmon 24, GLIGAR
 	wildmon 22, TINKATINK
@@ -1703,7 +1703,7 @@
 	wildmon 23, GIRAFARIG
 	wildmon 23, FLAAFFY
 	wildmon 24, NOCTOWL
-	wildmon 23, VENOMOTH
+	wildmon 24, MIGHTYENA
 	wildmon 23, MAREEP
 	wildmon 23, FARFETCH_D, GALARIAN_FORM
 	end_grass_wildmons
@@ -1732,7 +1732,7 @@
 	wildmon 30, ODDISH
 	wildmon 32, GLOOM
 	wildmon 32, POLIWHIRL
-	wildmon 34, GLIGAR
+	wildmon 33, MIGHTYENA
 	wildmon 34, GLIGAR
 	end_grass_wildmons
 

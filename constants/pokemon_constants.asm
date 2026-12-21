@@ -486,6 +486,10 @@
 	const ARAQUANID
 	const FOMANTIS
 	const LURANTIS
+	const POOCHYENA
+	const MIGHTYENA
+	const ZANGOOSE
+	const SEVIPER
 	const STUFFUL
 	const BEWEAR
 DEF NUM_SPECIES EQU const_value - 1 ; 188

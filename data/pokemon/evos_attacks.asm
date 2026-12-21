@@ -10312,6 +10312,94 @@ endc
 	learnset 50, SOLAR_BEAM ; Solar Blade → Solar Beam
 	learnset 55, OVERHEAT_LEAF_DRACO ; Leaf Storm (egg move)
 
+	evos_attacks Poochyena
+	evo_data EVOLVE_LEVEL, 18, MIGHTYENA
+	learnset 1, TACKLE_SCRATCH
+	learnset 4, GROWTH_WORK_UP
+	learnset 7, MUD_SLAP_TWIN_BEAM
+	learnset 10, BITE
+	learnset 13, FORESIGHT
+	learnset 14, THUNDER_WAVE_GLARE ; Glare
+	learnset 16, ROAR
+	learnset 19, SWAGGER
+	learnset 22, FEINT_ATTACK
+	learnset 25, SCARY_FACE_STRING_SHOT
+	learnset 28, TAUNT
+	learnset 31, PURSUIT
+	learnset 34, DOUBLE_EDGE
+	learnset 37, SUCKER_PUNCH
+	learnset 40, CRUNCH
+	learnset 44, PLAY_ROUGH
+
+	evos_attacks Mightyena
+	learnset 1, SNARL
+	learnset 1, TACKLE_SCRATCH
+	learnset 4, GROWTH_WORK_UP
+	learnset 7, MUD_SLAP_TWIN_BEAM
+	learnset 10, BITE
+	learnset 13, FORESIGHT
+	learnset 14, THUNDER_WAVE_GLARE ; Glare
+	learnset 16, ROAR
+	learnset 20, SWAGGER
+	learnset 22, POISON_FANG
+	learnset 24, FEINT_ATTACK
+	learnset 25, FIRE_PUNCH_FIRE_FANG
+	learnset 25, ICE_PUNCH_ICE_FANG
+	learnset 25, THUNDERPUNCH_THUNDER_FANG
+	learnset 28, SCARY_FACE_STRING_SHOT
+	learnset 30, NIGHT_SLASH
+	learnset 32, TAUNT
+	learnset 34, IRON_HEAD_HYPER_FANG ; Hyper Fang
+	learnset 36, PURSUIT
+	learnset 38, ZEN_HEADBUTT
+	learnset 40, CRUNCH
+	learnset 44, SUCKER_PUNCH
+	learnset 48, DOUBLE_EDGE
+	learnset 53, PLAY_ROUGH
+
+	evos_attacks Zangoose
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 5, QUICK_ATTACK
+	learnset 8, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
+	learnset 12, METAL_CLAW
+	learnset 15, HONE_CLAWS
+	learnset 19, SLASH
+	learnset 22, COUNTER
+	learnset 26, NIGHT_SLASH
+	learnset 29, FOCUS_ENERGY
+	learnset 31, STOMP_DIRE_CLAW
+	learnset 33, TAUNT
+	learnset 36, PROTECT
+	learnset 38, CEASELESS_EDGE_STONE_AXE
+	learnset 40, X_SCISSOR
+	learnset 43, DOUBLE_EDGE
+	learnset 47, SWORDS_DANCE
+	learnset 50, CLOSE_COMBAT
+
+	evos_attacks Seviper
+	learnset 1, WRAP
+	learnset 1, SWAGGER
+	learnset 1, FELL_STINGER
+	learnset 4, BITE
+	learnset 7, LICK
+	learnset 10, POISON_STING
+	learnset 13, SCREECH
+	learnset 16, VENOSHOCK
+	learnset 19, THUNDER_WAVE_GLARE
+	learnset 22, POISON_FANG
+	learnset 25, NIGHT_SLASH
+	learnset 26, FIRE_PUNCH_FIRE_FANG
+	learnset 26, ICE_PUNCH_ICE_FANG
+	learnset 26, THUNDERPUNCH_THUNDER_FANG
+	learnset 28, HAZE
+	learnset 29, SUPER_FANG
+	learnset 31, POISON_JAB
+	learnset 34, CRUNCH
+	learnset 36, DRILL_RUN
+	learnset 38, SUCKER_PUNCH
+	learnset 42, GUNK_SHOT
+
 	evos_attacks Stufful
 	evo_data EVOLVE_LEVEL, 27, BEWEAR
 	learnset 1, TACKLE_SCRATCH

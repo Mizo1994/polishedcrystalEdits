@@ -470,6 +470,10 @@ PokemonCries::
 	mon_cry CRY_SPINARAK,     -$080,   $140 ; Araquanid
 	mon_cry CRY_PARAS,         $0e0,   $0a0 ; Fomantis
 	mon_cry CRY_PARAS,         $040,   $140 ; Lurantis
+	mon_cry CRY_POOCHYENA,     $030,   $0e0 ; Poochyena
+	mon_cry CRY_MIGHTYENA,    -$060,   $140 ; Mightyena
+	mon_cry CRY_TEDDIURSA,     $060,   $100 ; Zangoose
+	mon_cry CRY_EKANS,         -$040,  $140 ; Seviper
 	mon_cry CRY_TEDDIURSA,      $120,   $0a0 ; Stufful
 	mon_cry CRY_TEDDIURSA,     -$080,   $160 ; Bewear
 	assert_table_length NUM_SPECIES

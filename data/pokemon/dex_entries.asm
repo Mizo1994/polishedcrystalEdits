@@ -5205,3 +5205,44 @@ FloetteEternalPokedexEntry::
 	page "that was given the"
 	next "power of an anci-"
 	next "ent weapon.@"
+
+
+SECTION "PoochyenaPokedexEntry", ROMX
+PoochyenaPokedexEntry::
+	db "Bite@"
+	text "It chases any"
+	next "moving thing and"
+	next "bites it. If the"
+	page "foe fights back,"
+	next "it turns tail and"
+	next "runs right away.@"
+
+SECTION "MightyenaPokedexEntry", ROMX
+MightyenaPokedexEntry::
+	db "Bite@"
+	text "It hunts in packs"
+	next "and obeys only a"
+	next "strong leader."
+	page "It howls before"
+	next "it attacks to"
+	next "cow its prey.@"
+
+SECTION "ZangoosePokedexEntry", ROMX
+ZangoosePokedexEntry::
+	db "Cat Ferret@"
+	text "It has fought"
+	next "Seviper for ages."
+	next "The scars from"
+	page "those battles"
+	next "drive it to rise"
+	next "up on its legs.@"
+
+SECTION "SeviperPokedexEntry", ROMX
+SeviperPokedexEntry::
+	db "Fang Snake@"
+	text "It whets its"
+	next "bladed tail on"
+	next "rocks. It shares"
+	page "a bitter feud"
+	next "with Zangoose"
+	next "that never ends.@"

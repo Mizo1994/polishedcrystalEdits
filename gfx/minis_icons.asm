@@ -2257,6 +2257,26 @@ LurantisMini::     INCBIN "gfx/minis/lurantis.2bpp.lzp"
 LurantisMiniMask:: INCBIN "gfx/minis/lurantis_mask.1bpp.lzp"
 LurantisIcon::     INCBIN "gfx/icons/lurantis.2bpp.lzp"
 
+SECTION "Poochyena Mini Icon", ROMX
+PoochyenaMini::     INCBIN "gfx/minis/poochyena.2bpp.lzp"
+PoochyenaMiniMask:: INCBIN "gfx/minis/poochyena_mask.1bpp.lzp"
+PoochyenaIcon::     INCBIN "gfx/icons/poochyena.2bpp.lzp"
+
+SECTION "Mightyena Mini Icon", ROMX
+MightyenaMini::     INCBIN "gfx/minis/mightyena.2bpp.lzp"
+MightyenaMiniMask:: INCBIN "gfx/minis/mightyena_mask.1bpp.lzp"
+MightyenaIcon::     INCBIN "gfx/icons/mightyena.2bpp.lzp"
+
+SECTION "Zangoose Mini Icon", ROMX
+ZangooseMini::     INCBIN "gfx/minis/zangoose.2bpp.lzp"
+ZangooseMiniMask:: INCBIN "gfx/minis/zangoose_mask.1bpp.lzp"
+ZangooseIcon::     INCBIN "gfx/icons/zangoose.2bpp.lzp"
+
+SECTION "Seviper Mini Icon", ROMX
+SeviperMini::     INCBIN "gfx/minis/seviper.2bpp.lzp"
+SeviperMiniMask:: INCBIN "gfx/minis/seviper_mask.1bpp.lzp"
+SeviperIcon::     INCBIN "gfx/icons/seviper.2bpp.lzp"
+
 SECTION "Stufful Mini Icon", ROMX
 StuffulMini::     INCBIN "gfx/minis/stufful.2bpp.lzp"
 StuffulMiniMask:: INCBIN "gfx/minis/stufful_mask.1bpp.lzp"

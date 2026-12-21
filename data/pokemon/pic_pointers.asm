@@ -467,6 +467,10 @@ PokemonPicPointers::
 	pics Araquanid
 	pics Fomantis
 	pics Lurantis
+	pics Poochyena
+	pics Mightyena
+	pics Zangoose
+	pics Seviper
 	pics Stufful
 	pics Bewear
 	assert_table_length NUM_SPECIES
