@@ -57,6 +57,7 @@ INCLUDE "data/pokemon/metal_sound_users.asm"
 INCLUDE "data/pokemon/victory_dance_users.asm"
 INCLUDE "data/pokemon/no_retreat_users.asm"
 INCLUDE "data/pokemon/wyvern_cry_users.asm"
+INCLUDE "data/pokemon/dragon_cheer_users.asm"
 INCLUDE "data/pokemon/meteor_mash_users.asm"
 INCLUDE "data/pokemon/lumina_crash_users.asm"
 INCLUDE "data/pokemon/twin_beam_users.asm"
@@ -569,14 +570,17 @@ MoveStatVariants:
 	db ICE_SHARD_BULLET_PUNCH
 	dw AccelerockUsers
 	db ROCK, 0
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	dw VictoryDanceUsers
 	db FIGHTING, 0
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	dw NoRetreatUsers
 	db FIGHTING, 0
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	dw WyvernCryUsers
+	db DRAGON, 0
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	dw DragonCheerUsers
 	db DRAGON, 0
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers
@@ -746,6 +750,19 @@ CheckUserIsWyvernCryUser::
 	ld hl, WyvernCryUsers
 	jmp GetSpeciesAndFormIndexFromHL
 
+CheckUserIsDragonCheerUser::
+; Carry if the user's Quiver Dance is Dragon Cheer (costs 1/3 of max HP, raises
+; all five stats, once per switch-in).
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	ld hl, DragonCheerUsers
+	jmp GetSpeciesAndFormIndexFromHL
+
 CheckUserIsWorkUpUser::
 ; Carry if the user's Growth is Work Up (no Sun boost).
 	ld hl, wBattleMonSpecies
@@ -888,7 +905,7 @@ CheckUserMoveIsSound::
 	jr z, .sing
 	cp FAKE_TEARS_METAL_SOUND
 	jr z, .fake_tears
-	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	jr nz, .not_quiver_dance
 	call .GetUserSpecies
 	ld hl, WyvernCryUsers
@@ -1343,12 +1360,14 @@ MoveNameVariants:
 	dw HyperFangUsers, .HyperFang
 	db FAKE_TEARS_METAL_SOUND
 	dw MetalSoundUsers, .MetalSound
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	dw VictoryDanceUsers, .VictoryDance
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	dw NoRetreatUsers, .NoRetreat
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	dw WyvernCryUsers, .WyvernCry
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	dw DragonCheerUsers, .DragonCheer
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers, .TwinBeam
 	db 0
@@ -1417,6 +1436,7 @@ MoveNameVariants:
 .VictoryDance: db "VictoryDance@"
 .NoRetreat:   db "No Retreat@"
 .WyvernCry:   db "Wyvern Cry@"
+.DragonCheer: db "Dragon Cheer@"
 .TwinBeam:    db "Twin Beam@"
 
 GetMetronomeFormIndex::
@@ -1638,7 +1658,12 @@ GetFireSpinFormIndex::
 
 GetQuiverDanceFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Quiver Dance, 1 Victory Dance,
-; 2 No Retreat, 3 Wyvern Cry.
+; 2 No Retreat, 3 Wyvern Cry, 4 Dragon Cheer.
+	ld hl, DragonCheerUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 4
+	ret nz
 	ld hl, WyvernCryUsers
 	call GetListMovesFormIndex
 	and a
@@ -1839,7 +1864,7 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_WAVE_CRASH
 	ld hl, WaveCrashUsers
 	jp z, .check_species_list
-	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY
+	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
 	jr nz, .not_quiver_dance
 	ld de, ANIM_VICTORY_DANCE
 	ld hl, VictoryDanceUsers
@@ -1849,6 +1874,9 @@ CheckBattleAnimSubstitution::
 	call .check_species_list
 	ld de, ANIM_WYVERN_CRY
 	ld hl, WyvernCryUsers
+	call .check_species_list
+	ld de, ANIM_DRAGON_CHEER
+	ld hl, DragonCheerUsers
 	jp .check_species_list
 .not_quiver_dance
 	cp FIERY_DANCE_LUMINA_CRASH

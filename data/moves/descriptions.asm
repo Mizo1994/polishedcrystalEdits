@@ -1477,6 +1477,11 @@ WyvernCryDescription:
 	next "user can't escape."
 	done
 
+DragonCheerDescription:
+	text "Cuts 1/3 of HP to"
+	next "raise all stats."
+	done
+
 FieryDanceDescription:
 	text "A dance of flames."
 	next "May raise Sp.Atk."

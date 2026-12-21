@@ -1353,6 +1353,12 @@ NoRetreatTrappedText:
 	line "longer escape!"
 	prompt
 
+DragonCheerHPText:
+	text "<USER> cut its"
+	line "HP to rally its"
+	cont "draconic spirit!"
+	prompt
+
 PutACurseText:
 	text "<USER>"
 	line "cut its own HP and"

@@ -106,6 +106,19 @@ AI_Redundant:
 	ret
 
 .QuiverDance:
+	; As Dragon Cheer, it fails if the user already used it since switching in
+	; or can't pay 1/3 of its max HP.
+	farcall CheckUserIsDragonCheerUser
+	jr nc, .not_dragon_cheer
+	ld a, [wEnemySubStatus1]
+	bit SUBSTATUS_DRAGON_CHEER, a
+	ret nz
+	call GetThirdMaxHP
+	call CompareHP
+	jr c, .quiver_dance_fails
+	jr z, .quiver_dance_fails
+	jr .quiver_dance_ok
+.not_dragon_cheer
 	; As No Retreat or Wyvern Cry, it fails if the user already used it.
 	ld a, [wEnemySubStatus2]
 	bit SUBSTATUS_NO_RETREAT, a
