@@ -10287,9 +10287,9 @@ endc
 	learnset 15, HONE_CLAWS
 	learnset 19, SLASH
 	learnset 22, COUNTER
-	learnset 24, STOMP_DIRE_CLAW
 	learnset 26, NIGHT_SLASH
 	learnset 29, FOCUS_ENERGY
+	learnset 31, STOMP_DIRE_CLAW
 	learnset 33, TAUNT
 	learnset 36, PROTECT
 	learnset 38, CEASELESS_EDGE_STONE_AXE
@@ -10308,13 +10308,13 @@ endc
 	learnset 13, SCREECH
 	learnset 16, VENOSHOCK
 	learnset 19, THUNDER_WAVE_GLARE
-	learnset 20, SUPER_FANG
 	learnset 22, POISON_FANG
 	learnset 25, NIGHT_SLASH
 	learnset 26, FIRE_PUNCH_FIRE_FANG
 	learnset 26, ICE_PUNCH_ICE_FANG
 	learnset 26, THUNDERPUNCH_THUNDER_FANG
 	learnset 28, HAZE
+	learnset 29, SUPER_FANG
 	learnset 31, POISON_JAB
 	learnset 34, CRUNCH
 	learnset 36, DRILL_RUN
