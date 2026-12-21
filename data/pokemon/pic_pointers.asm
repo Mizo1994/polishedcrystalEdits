@@ -463,6 +463,8 @@ PokemonPicPointers::
 	pics KommoO
 	pics Petilil
 	pics Lilligant
+	pics Dewpider
+	pics Araquanid
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

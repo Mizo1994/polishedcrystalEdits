@@ -65,4 +65,6 @@ InfestationUsers:
 	dp DREEPY
 	dp DRAKLOAK
 	dp DRAGAPULT
+	dp DEWPIDER
+	dp ARAQUANID
 	dw 0

@@ -6,4 +6,6 @@ SpiderWebUsers:
 	dp ARIADOS
 	dp JOLTIK
 	dp GALVANTULA
+	dp DEWPIDER
+	dp ARAQUANID
 	dw 0

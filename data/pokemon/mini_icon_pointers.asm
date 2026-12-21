@@ -463,6 +463,8 @@ MiniIconPointers:
 	mini_icon KommoO
 	mini_icon Petilil
 	mini_icon Lilligant
+	mini_icon Dewpider
+	mini_icon Araquanid
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

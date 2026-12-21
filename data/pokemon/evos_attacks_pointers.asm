@@ -470,6 +470,8 @@ EvosAttacksPointers::
 	evos_attacks_ptr KommoOEvosAttacks
 	evos_attacks_ptr PetililEvosAttacks
 	evos_attacks_ptr LilligantPlainEvosAttacks
+	evos_attacks_ptr DewpiderEvosAttacks
+	evos_attacks_ptr AraquanidEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks

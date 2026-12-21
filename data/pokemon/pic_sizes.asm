@@ -477,6 +477,8 @@ INCLUDE "gfx/pokemon/hakamo_o/front.dimensions"
 INCLUDE "gfx/pokemon/kommo_o/front.dimensions"
 INCLUDE "gfx/pokemon/petilil/front.dimensions"
 INCLUDE "gfx/pokemon/lilligant/front.dimensions"
+INCLUDE "gfx/pokemon/dewpider/front.dimensions"
+INCLUDE "gfx/pokemon/araquanid/front.dimensions"
 	assert_list_length NUM_SPECIES
 
 INCLUDE "gfx/pokemon/unown_b/front.dimensions"

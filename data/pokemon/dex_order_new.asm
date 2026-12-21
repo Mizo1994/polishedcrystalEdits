@@ -459,4 +459,6 @@ NewPokedexOrder:
 	dp KOMMO_O
 	dp PETILIL
 	dp LILLIGANT
+	dp DEWPIDER
+	dp ARAQUANID
 	assert_table_length NUM_POKEMON

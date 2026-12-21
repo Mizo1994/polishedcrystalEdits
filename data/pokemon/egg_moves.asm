@@ -1780,6 +1780,15 @@ RockruffEggSpeciesMoves:
 	db ENDURE
 	db $ff
 
+DewpiderEggSpeciesMoves:
+	dp DEWPIDER, PLAIN_FORM
+	db BARRIER_IRON_DEFENSE_ACID_ARMOR
+	db AURORA_BEAM
+	db STICKY_WEB
+	db HAZE
+	db AQUA_JET
+	db $ff
+
 TinkatinkEggSpeciesMoves:
 	dp TINKATINK, PLAIN_FORM
 	db FAKE_TEARS_METAL_SOUND

@@ -460,6 +460,8 @@ FootprintPointers::
 	fardw TyranitarFootprint
 	fardw SunkernFootprint
 	fardw BellossomFootprint
+	fardw SpinarakFootprint
+	fardw AriadosFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

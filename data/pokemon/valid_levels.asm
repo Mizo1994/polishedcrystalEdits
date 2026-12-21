@@ -464,4 +464,6 @@ endc
 	db  45, 100 ; Kommo-o
 	db   5,  40 ; Petilil
 	db  20, 100 ; Lilligant
+	db   5,  21 ; Dewpider
+	db  22, 100 ; Araquanid
 	assert_table_length NUM_SPECIES

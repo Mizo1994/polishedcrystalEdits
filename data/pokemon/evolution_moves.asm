@@ -463,6 +463,8 @@ endc
 	db DRAGON_PULSE_POLLEN_PUFF ; KOMMO_O (Dragon Pulse for Clanging Scales)
 	db NO_MOVE      ; PETILIL
 	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY ; LILLIGANT (Quiver Dance)
+	db NO_MOVE      ; DEWPIDER
+	db NO_MOVE      ; ARAQUANID
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

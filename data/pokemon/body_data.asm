@@ -466,6 +466,8 @@ PokemonBodyData:
 	body_data  16,  782, BIPEDAL_TAIL, GRAY   ; KOMMO_O
 	body_data   5,   66, HEAD_LEGS,    GREEN  ; PETILIL
 	body_data  11,  163, BIPEDAL,      GREEN  ; LILLIGANT
+	body_data   3,   40, HEAD_LEGS,    GREEN  ; DEWPIDER
+	body_data  18,  820, INSECTOID,    GREEN  ; ARAQUANID
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

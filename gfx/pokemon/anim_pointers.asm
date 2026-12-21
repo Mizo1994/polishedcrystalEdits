@@ -459,6 +459,8 @@ AnimationPointers:
 	dw KommoOAnimation
 	dw PetililAnimation
 	dw LilligantAnimation
+	dw DewpiderAnimation
+	dw AraquanidAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation

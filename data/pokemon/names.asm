@@ -460,4 +460,6 @@ PokemonNames::
 	rawchar "Kommo-o@@@"
 	rawchar "Petilil@@@"
 	rawchar "Lilligant@"
+	rawchar "Dewpider@@"
+	rawchar "Araquanid@"
 	assert_table_length NUM_SPECIES + 1

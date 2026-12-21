@@ -2697,6 +2697,16 @@ LilligantHisuianFrontpic: INCBIN "gfx/pokemon/lilligant_hisuian/front.animated.2
 LilligantHisuianBackpic:  INCBIN "gfx/pokemon/lilligant_hisuian/back.2bpp.lzp"
 LilligantHisuianFrames:   INCLUDE "gfx/pokemon/lilligant_hisuian/frames.asm"
 
+SECTION "Dewpider Pics", ROMX
+DewpiderFrontpic: INCBIN "gfx/pokemon/dewpider/front.animated.2bpp.lzp"
+DewpiderBackpic:  INCBIN "gfx/pokemon/dewpider/back.2bpp.lzp"
+DewpiderFrames:   INCLUDE "gfx/pokemon/dewpider/frames.asm"
+
+SECTION "Araquanid Pics", ROMX
+AraquanidFrontpic: INCBIN "gfx/pokemon/araquanid/front.animated.2bpp.lzp"
+AraquanidBackpic:  INCBIN "gfx/pokemon/araquanid/back.2bpp.lzp"
+AraquanidFrames:   INCLUDE "gfx/pokemon/araquanid/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"

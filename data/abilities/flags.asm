@@ -195,4 +195,5 @@ AbilityFlags:
 	abilflag NIGHTSTALKER
 	abilflag DRAGON_MAW
 	abilflag GALE_WINGS
+	abilflag WATER_BUBBLE, IGNORABLE
 	assert_table_length NUM_ABILITIES
