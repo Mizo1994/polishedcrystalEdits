@@ -8,6 +8,8 @@ GrassWhistleUsers:
 	dp MEGANIUM
 	dp SUNKERN
 	dp SUNFLORA
+	dp PETILIL
+	dp LILLIGANT
 	dp FOMANTIS
 	dp LURANTIS
 	dw 0

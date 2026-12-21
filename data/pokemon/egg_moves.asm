@@ -1822,7 +1822,7 @@ JangmoOEggSpeciesMoves:
 PetililEggSpeciesMoves:
 	dp PETILIL, PLAIN_FORM
 	db ENCORE
-	db SING_HYPNOSIS_SPORE ; Grass Whistle → Sing
+	db SING_HYPNOSIS_SPORE ; GrassWhistle
 	db WISH ; Healing Wish → Wish
 	db CHARM
 	db ENDURE
