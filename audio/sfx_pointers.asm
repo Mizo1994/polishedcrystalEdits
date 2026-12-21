@@ -220,4 +220,5 @@ SFX:
 	fardw Sfx_Thunderbolt
 	fardw Sfx_DeepPoisonSting
 	fardw Sfx_Infestation
+	fardw Sfx_GrassWhistle
 	assert_table_length NUM_SFX

@@ -466,4 +466,6 @@ endc
 	db  20, 100 ; Lilligant
 	db   5,  21 ; Dewpider
 	db  22, 100 ; Araquanid
+	db   5,  33 ; Fomantis
+	db  34, 100 ; Lurantis
 	assert_table_length NUM_SPECIES

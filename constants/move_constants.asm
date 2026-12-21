@@ -344,6 +344,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_TOXIC_THREAD       ; (Scary Face move ID, Toxic Thread users)
 	const ANIM_PARABOLIC_CHARGE   ; (Giga Drain move ID, Parabolic Charge users)
 	const ANIM_LIGHT_OF_RUIN      ; (Zap Cannon move ID, Light of Ruin users)
+	const ANIM_GRASSWHISTLE       ; (Sing move ID, GrassWhistle users)
 
 	const ANIM_SLP                ; $10a
 	const ANIM_BRN                ; $10b

@@ -1822,10 +1822,17 @@ JangmoOEggSpeciesMoves:
 PetililEggSpeciesMoves:
 	dp PETILIL, PLAIN_FORM
 	db ENCORE
-	db SING_HYPNOSIS_SPORE ; Grass Whistle → Sing
+	db SING_HYPNOSIS_SPORE ; GrassWhistle
 	db WISH ; Healing Wish → Wish
 	db CHARM
 	db ENDURE
+	db $ff
+
+FomantisEggSpeciesMoves:
+	dp FOMANTIS, PLAIN_FORM
+	db HEAL_BELL ; Aromatherapy → Heal Bell
+	db GIGA_DRAIN_PARABOLIC_CHARGE
+	db OVERHEAT_LEAF_DRACO ; Leaf Storm
 	db $ff
 
 NoEggSpeciesMoves:

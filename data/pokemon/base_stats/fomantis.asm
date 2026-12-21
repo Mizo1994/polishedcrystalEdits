@@ -1,0 +1,18 @@
+	bst 250,  40,  55,  35,  50,  35,  35
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db GRASS, GRASS ; type
+	db 190 ; catch rate
+	db 50 ; base exp
+	db NO_ITEM, MIRACLE_SEED ; held items
+	dn GENDER_F50, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
+
+	abilities_for FOMANTIS, LEAF_GUARD, FIGHTING_SPIRIT, CONTRARY
+	db GROWTH_MEDIUM_FAST ; growth rate
+	dn EGG_PLANT, EGG_PLANT ; egg groups
+
+	ev_yield 1 Atk
+
+	; tm/hm learnset
+	tmhm TOXIC, HIDDEN_POWER, SUNNY_DAY, PROTECT, GIGA_DRAIN_PARABOLIC_CHARGE, SAFEGUARD, SOLAR_BEAM, RETURN, DOUBLE_TEAM, SUBSTITUTE, FACADE, REST, ATTRACT, ENERGY_BALL, SWORDS_DANCE, X_SCISSOR, AERIAL_ACE, POISON_JAB, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, CUT, CHARM, ENDURE, SEED_BOMB, SLEEP_TALK, SWAGGER
+	; end

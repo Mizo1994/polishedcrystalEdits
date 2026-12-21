@@ -340,6 +340,7 @@ endc
 	fardw2 BattleAnim2_ToxicThread
 	fardw2 BattleAnim2_ParabolicCharge
 	fardw2 BattleAnim2_LightOfRuin
+	fardw2 BattleAnim2_GrassWhistle
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn
