@@ -5146,6 +5146,36 @@ ArbolivaPokedexEntry::
 	next "foes away with a"
 	next "song of blooms.@"
 
+SECTION "HatennaPokedexEntry", ROMX
+HatennaPokedexEntry::
+	db "Calm@"
+	text "It senses feelings"
+	next "with the tuft on"
+	next "its head. If they"
+	page "are not calm, it"
+	next "keeps its distance"
+	next "from them.@"
+
+SECTION "HattremPokedexEntry", ROMX
+HattremPokedexEntry::
+	db "Serene@"
+	text "It uses its strong"
+	next "braids to pummel"
+	next "foes. It silences"
+	page "anyone with strong"
+	next "emotions, by any"
+	next "means it can.@"
+
+SECTION "HatterenePokedexEntry", ROMX
+HatterenePokedexEntry::
+	db "Silent@"
+	text "Known as the witch"
+	next "of the forest, it"
+	next "hates noise. The"
+	page "claw on its head"
+	next "tentacle tears"
+	next "loud foes apart.@"
+
 SECTION "LycanrocMidnightPokedexEntry", ROMX
 LycanrocMidnightPokedexEntry::
 	db "Wolf@"

@@ -5,6 +5,8 @@ MetronomeExcepts:
 	db COUNTER
 	db DESTINY_BOND
 	db ENDURE
+	db FREE_SLOT_1
+	db FREE_SLOT_2
 	db METRO_TRANSFORM
 	db MIRROR_COAT
 	db PROTECT

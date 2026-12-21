@@ -57,4 +57,7 @@ HypnosisUsers:
 	dp BRAIXEN
 	dp DELPHOX
 	dp MEOWSTIC
+	dp HATENNA
+	dp HATTREM
+	dp HATTERENE
 	dw 0

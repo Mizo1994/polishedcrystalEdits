@@ -476,6 +476,9 @@ PokemonPicPointers::
 	pics Smoliv
 	pics Dolliv
 	pics Arboliva
+	pics Hatenna
+	pics Hattrem
+	pics Hatterene
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

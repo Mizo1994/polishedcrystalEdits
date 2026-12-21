@@ -67,6 +67,9 @@ ConfuseRayUsers:
 	dp CHARCADET
 	dp ARMAROUGE
 	dp CERULEDGE
+	dp HATENNA
+	dp HATTREM
+	dp HATTERENE
 	dw 0
 
 SweetKissUsers:

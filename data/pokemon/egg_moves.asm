@@ -7,7 +7,7 @@ EggSpeciesMoves::
 BulbasaurEggSpeciesMoves:
 	dp BULBASAUR, PLAIN_FORM
 	db CHARM
-	db PETAL_DANCE
+	db PETAL_DANCE_AEROBLAST
 	db LIGHT_SCREEN
 	db SAFEGUARD
 	db POWER_WHIP_WOOD_HAMMER
@@ -1874,6 +1874,13 @@ SmolivEggSpeciesMoves:
 	db HEALINGLIGHT ; Synthesis
 	db GIGA_DRAIN_PARABOLIC_CHARGE ; Strength Sap → similar move
 	db OVERHEAT_LEAF_DRACO ; Leaf Storm
+	db $ff
+
+HatennaEggSpeciesMoves:
+	dp HATENNA, PLAIN_FORM
+	db DESTINY_BOND ; new move
+	db THUNDER_WAVE_GLARE ; Nuzzle → similar move (Thunder Wave)
+	db WISH ; Aromatic Mist → similar move
 	db $ff
 
 NoEggSpeciesMoves:

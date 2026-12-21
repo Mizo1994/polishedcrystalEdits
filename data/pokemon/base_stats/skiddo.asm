@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for SKIDDO, SAP_SIPPER, SAP_SIPPER, LEAF_GUARD
+	abilities_for SKIDDO, SAP_SIPPER, SUSTAINABILITY, LEAF_GUARD
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 

@@ -472,6 +472,9 @@ EggSpeciesMovesPointers::
 	dw SmolivEggSpeciesMoves               ; Smoliv
 	dw SmolivEggSpeciesMoves               ; Dolliv
 	dw SmolivEggSpeciesMoves               ; Arboliva
+	dw HatennaEggSpeciesMoves              ; Hatenna
+	dw HatennaEggSpeciesMoves              ; Hattrem
+	dw HatennaEggSpeciesMoves              ; Hatterene
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

@@ -70,6 +70,8 @@ INCLUDE "data/pokemon/ominous_wind_users.asm"
 INCLUDE "data/pokemon/dire_claw_users.asm"
 INCLUDE "data/pokemon/parabolic_charge_users.asm"
 INCLUDE "data/pokemon/light_of_ruin_users.asm"
+INCLUDE "data/pokemon/sacred_fire_users.asm"
+INCLUDE "data/pokemon/aeroblast_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -290,6 +292,34 @@ CheckUserIsHighHorsepowerUser::
 	pop hl
 	ret
 
+CheckUserIsSacredFireUser::
+; Carry if the Pokemon using the current move is a Sacred Fire user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, SacredFireUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserIsAeroblastUser::
+; Carry if the Pokemon using the current move is an Aeroblast user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, AeroblastUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 CheckUserIsBitterMaliceUser::
 ; Carry if the Pokemon using the current move is a Bitter Malice user.
 ; Preserves bc, de and hl.
@@ -415,6 +445,21 @@ CheckDireClawSleep::
 	and a
 	ret
 
+AdjustLoadedMoveStruct::
+; Apply AdjustBattleMoveType to a move struct that was just loaded with
+; GetFixedMoveStruct for the Pokemon whose turn it is (AI scoring,
+; Anticipation), so shared slots are judged as the variant it really uses.
+; input: b = move. Preserves [wNamedObjectIndex].
+	ld a, [wNamedObjectIndex]
+	push af
+	ld a, b
+	ld [wNamedObjectIndex], a
+	call GetMoveUserSpeciesForm
+	call AdjustBattleMoveType
+	pop af
+	ld [wNamedObjectIndex], a
+	ret
+
 AdjustBattleMoveType:
 ; Some moves have a different type and accuracy depending on the Pokemon using
 ; them (see MoveStatVariants). Update the move struct being built.
@@ -440,6 +485,12 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp ZAP_CANNON_LIGHT_OF_RUIN
 	call z, .LightOfRuin
+	ld a, [wNamedObjectIndex]
+	cp PETAL_DANCE_AEROBLAST
+	call z, .Aeroblast
+	ld a, [wNamedObjectIndex]
+	cp POWER_WHIP_WOOD_HAMMER
+	call z, .SacredFire
 	ld a, [wNamedObjectIndex]
 	cp SEISMIC_TOSS_NIGHT_SHADE
 	call z, .NightShade
@@ -531,6 +582,29 @@ AdjustBattleMoveType:
 	ld de, MOVE_CHANCE - MOVE_EFFECT
 	add hl, de
 	ld [hl], 0
+	pop de
+	ret
+
+.Aeroblast:
+; Petal Dance's slot used as Aeroblast: a plain single hit, with no rampage or
+; confusion. Preserves de.
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld [hl], EFFECT_NORMAL_HIT
+	ret
+
+.SacredFire:
+; Power Whip's slot used as Sacred Fire: a 50% chance to burn. Megahorn users
+; also get here and keep the slot's plain hit. Preserves de.
+	call CheckUserIsSacredFireUser
+	ret nc
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld [hl], EFFECT_SACRED_FIRE
+	push de
+	ld de, MOVE_CHANCE - MOVE_EFFECT
+	add hl, de
+	ld [hl], 50
 	pop de
 	ret
 
@@ -669,6 +743,9 @@ MoveStatVariants:
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw HighHorsepowerUsers
 	db GROUND, 95
+	db PETAL_DANCE_AEROBLAST
+	dw AeroblastUsers
+	db FLYING, 90
 	db HYDRO_PUMP_ARMOR_CANNON
 	dw ArmorCannonUsers
 	db FIRE, 100
@@ -678,6 +755,9 @@ MoveStatVariants:
 	db POWER_WHIP_WOOD_HAMMER
 	dw MegahornUsers
 	db BUG, 0
+	db POWER_WHIP_WOOD_HAMMER
+	dw SacredFireUsers
+	db FIRE, 90
 	db FIRE_SPIN_INFESTATION
 	dw InfestationUsers
 	db BUG, 100
@@ -938,15 +1018,18 @@ INCLUDE "data/moves/critical_hit_moves.asm"
 
 CheckHighCritMove::
 ; Carry if the current move has a high critical hit ratio. Crabhammer's slot
-; does, except as Shadow Bone or High Horsepower; Drill Peck's slot does,
-; except as Meteor Mash or Raging Bull; Flame Charge's slot does only as
-; Esper Wing; Mud-Slap's slot does only as Twin Beam.
+; does, except as Shadow Bone or High Horsepower; Petal Dance's
+; slot does only as Aeroblast; Drill Peck's slot does, except as Meteor Mash or
+; Raging Bull; Flame Charge's slot does only as Esper Wing; Mud-Slap's slot
+; does only as Twin Beam.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp FLAME_CHARGE_ESPER_WING
 	jmp z, CheckUserIsEsperWingUser
 	cp MUD_SLAP_TWIN_BEAM
 	jmp z, CheckUserIsTwinBeamUser
+	cp PETAL_DANCE_AEROBLAST
+	jmp z, CheckUserIsAeroblastUser
 	push af
 	ld hl, CriticalHitMoves
 	call IsInByteArray
@@ -975,8 +1058,8 @@ CheckHighCritMove::
 CheckUserUsesTripleArrows:
 ; Carry if the current move is Crabhammer's slot used for a move with the 30%
 ; flinch chance: Triple Arrows and plain Crabhammer, but not Shadow Bone or
-; Aqua Cutter. High Horsepower users also get carry here; their chance is 20%
-; (see BattleCommand_posthiteffects).
+; Aqua Cutter. High Horsepower users also get carry here;
+; their chance is 20% (see BattleCommand_posthiteffects).
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
@@ -1631,6 +1714,8 @@ MoveNameVariants:
 	dw TripleArrowsUsers, .TripleArrows
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw HighHorsepowerUsers, .HighHorsepower
+	db PETAL_DANCE_AEROBLAST
+	dw AeroblastUsers, .Aeroblast
 	db HYDRO_PUMP_ARMOR_CANNON
 	dw ArmorCannonUsers, .ArmorCannon
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
@@ -1639,6 +1724,8 @@ MoveNameVariants:
 	dw WoodHammerUsers, .WoodHammer
 	db POWER_WHIP_WOOD_HAMMER
 	dw MegahornUsers, .Megahorn
+	db POWER_WHIP_WOOD_HAMMER
+	dw SacredFireUsers, .SacredFire
 	db FIRE_PUNCH_FIRE_FANG
 	dw ElemFangUsers, .FireFang
 	db ICE_PUNCH_ICE_FANG
@@ -1768,6 +1855,8 @@ MoveNameVariants:
 .DireClaw:    db "Dire Claw@"
 .ParabolicCharge: db "ParabolicZap@"
 .LightOfRuin: db "LightofRuin@"
+.SacredFire:  db "Sacred Fire@"
+.Aeroblast:   db "Aeroblast@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -1863,7 +1952,7 @@ GetDrillPeckFormIndex::
 	add a
 	ret nz
 	ld hl, LeafBladeUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetLeechLifeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Leech Life, 1 Horn Leech,
@@ -1929,7 +2018,7 @@ GetCrabhammerFormIndex::
 
 GetPowerWhipFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Power Whip, 1 Wood Hammer,
-; 2 Megahorn.
+; 2 Megahorn, 3 Sacred Fire.
 	ld a, [wListMovesSpecies]
 	ld c, a
 	ld a, [wListMovesForm]
@@ -1940,9 +2029,15 @@ GetPowerWhipFormIndex::
 	pop bc
 	ld a, 1
 	ret c
+	push bc
 	ld hl, MegahornUsers
 	call GetSpeciesAndFormIndexFromHL
+	pop bc
 	ld a, 2
+	ret c
+	ld hl, SacredFireUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 3
 	ret c
 	xor a
 	ret
@@ -2000,6 +2095,11 @@ GetScaryFaceFormIndex::
 GetZapCannonFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Zap Cannon, 1 Light of Ruin.
 	ld hl, LightOfRuinUsers
+	jr GetListMovesFormIndex
+
+GetPetalDanceFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Petal Dance, 1 Aeroblast.
+	ld hl, AeroblastUsers
 	jr GetListMovesFormIndex
 
 GetMudSlapFormIndex::
@@ -2186,6 +2286,10 @@ CheckBattleAnimSubstitution::
 	ld hl, HighHorsepowerUsers
 	jp .check_species_list
 .not_crabhammer
+	cp PETAL_DANCE_AEROBLAST
+	ld de, ANIM_AEROBLAST
+	ld hl, AeroblastUsers
+	jp z, .check_species_list
 	cp DIG_PHANTOM_FORCE_DIVE
 	jr nz, .not_dig
 	ld de, ANIM_PHANTOM_FORCE
@@ -2202,6 +2306,9 @@ CheckBattleAnimSubstitution::
 	call .check_species_list
 	ld de, ANIM_MEGAHORN
 	ld hl, MegahornUsers
+	call .check_species_list
+	ld de, ANIM_SACRED_FIRE
+	ld hl, SacredFireUsers
 	jp .check_species_list
 .not_power_whip
 	cp INFERNAL_PARADE_BITTER_MALICE

@@ -477,4 +477,7 @@ endc
 	db   5,  24 ; Smoliv
 	db  25,  34 ; Dolliv
 	db  35, 100 ; Arboliva
+	db   5,  31 ; Hatenna
+	db  32,  41 ; Hattrem
+	db  42, 100 ; Hatterene
 	assert_table_length NUM_SPECIES

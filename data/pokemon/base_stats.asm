@@ -514,6 +514,9 @@ INCLUDE "data/pokemon/base_stats/bewear.asm"
 INCLUDE "data/pokemon/base_stats/smoliv.asm"
 INCLUDE "data/pokemon/base_stats/dolliv.asm"
 INCLUDE "data/pokemon/base_stats/arboliva.asm"
+INCLUDE "data/pokemon/base_stats/hatenna.asm"
+INCLUDE "data/pokemon/base_stats/hattrem.asm"
+INCLUDE "data/pokemon/base_stats/hatterene.asm"
 	assert_table_length NUM_SPECIES
 
 ; the variant forms do not fit in the same bank (see GetBaseDataPointer)

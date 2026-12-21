@@ -1,0 +1,18 @@
+	bst 370,  57,  40,  65,  86,  73,  49
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db PSYCHIC, PSYCHIC ; type
+	db 120 ; catch rate
+	db 130 ; base exp
+	db NO_ITEM, NO_ITEM ; held items
+	dn GENDER_F100, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
+
+	abilities_for HATTREM, NATURAL_CURE, ANTICIPATION, MAGIC_BOUNCE
+	db GROWTH_SLOW ; growth rate
+	dn EGG_FAIRY, EGG_FAIRY ; egg groups
+
+	ev_yield 2 SAt
+
+	; tm/hm learnset
+	tmhm CALM_MIND, TOXIC, HIDDEN_POWER, LIGHT_SCREEN, PROTECT, GIGA_DRAIN_PARABOLIC_CHARGE, SAFEGUARD, RETURN, PSYCHIC, DOUBLE_TEAM, REFLECT, SWIFT, SUBSTITUTE, FACADE, REST, ATTRACT, DAZZLINGLEAM, DARK_PULSE, BATON_PASS, CHARM, ENDURE, SKILL_SWAP, SLEEP_TALK, SWAGGER, TRICK, TRICK_ROOM, SMOKESCREEN_FLASH
+	; end

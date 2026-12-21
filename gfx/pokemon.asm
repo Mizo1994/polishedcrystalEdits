@@ -2762,6 +2762,21 @@ ArbolivaFrontpic: INCBIN "gfx/pokemon/arboliva/front.animated.2bpp.lzp"
 ArbolivaBackpic:  INCBIN "gfx/pokemon/arboliva/back.2bpp.lzp"
 ArbolivaFrames:   INCLUDE "gfx/pokemon/arboliva/frames.asm"
 
+SECTION "Hatenna Pics", ROMX
+HatennaFrontpic: INCBIN "gfx/pokemon/hatenna/front.animated.2bpp.lzp"
+HatennaBackpic:  INCBIN "gfx/pokemon/hatenna/back.2bpp.lzp"
+HatennaFrames:   INCLUDE "gfx/pokemon/hatenna/frames.asm"
+
+SECTION "Hattrem Pics", ROMX
+HattremFrontpic: INCBIN "gfx/pokemon/hattrem/front.animated.2bpp.lzp"
+HattremBackpic:  INCBIN "gfx/pokemon/hattrem/back.2bpp.lzp"
+HattremFrames:   INCLUDE "gfx/pokemon/hattrem/frames.asm"
+
+SECTION "Hatterene Pics", ROMX
+HattereneFrontpic: INCBIN "gfx/pokemon/hatterene/front.animated.2bpp.lzp"
+HattereneBackpic:  INCBIN "gfx/pokemon/hatterene/back.2bpp.lzp"
+HattereneFrames:   INCLUDE "gfx/pokemon/hatterene/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"

@@ -472,4 +472,7 @@ NewPokedexOrder:
 	dp SMOLIV
 	dp DOLLIV
 	dp ARBOLIVA
+	dp HATENNA
+	dp HATTREM
+	dp HATTERENE
 	assert_table_length NUM_POKEMON

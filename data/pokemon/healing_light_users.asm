@@ -63,6 +63,9 @@ MoonlightUsers:
 	dp POPPLIO
 	dp BRIONNE
 	dp PRIMARINA
+	dp HATENNA
+	dp HATTREM
+	dp HATTERENE
 	dw 0
 
 SynthesisUsers:

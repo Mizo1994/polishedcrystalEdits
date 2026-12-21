@@ -176,7 +176,7 @@ MoveNames::
 	li "Curse"
 	li "Gyro Ball"
 	li "Energy Ball"
-	li "Aeroblast"
+	li "-" ; FREE_SLOT_1
 	li "Seed Bomb"
 	li "Reversal"
 	li "Shadow Sneak"
@@ -220,7 +220,7 @@ MoveNames::
 	li "Bug Buzz"
 	li "Safeguard"
 	li "Pain Split"
-	li "Sacred Fire"
+	li "-" ; FREE_SLOT_2
 	li "Magnitude"
 	li "DynamicPunch"
 	li "Mystic Fire"

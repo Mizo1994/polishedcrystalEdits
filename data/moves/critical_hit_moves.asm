@@ -9,7 +9,6 @@ CriticalHitMoves:
 	db CEASELESS_EDGE_STONE_AXE
 	db CUT
 	db SLASH
-	db AEROBLAST
 	db CROSS_CHOP
 	db SHADOW_CLAW
 	db STONE_EDGE

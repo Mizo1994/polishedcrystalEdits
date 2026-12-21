@@ -483,6 +483,9 @@ EvosAttacksPointers::
 	evos_attacks_ptr SmolivEvosAttacks
 	evos_attacks_ptr DollivEvosAttacks
 	evos_attacks_ptr ArbolivaEvosAttacks
+	evos_attacks_ptr HatennaEvosAttacks
+	evos_attacks_ptr HattremEvosAttacks
+	evos_attacks_ptr HattereneEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks

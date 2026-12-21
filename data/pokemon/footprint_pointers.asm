@@ -473,6 +473,9 @@ FootprintPointers::
 	fardw OddishFootprint
 	fardw BellossomFootprint
 	fardw SudowoodoFootprint
+	fardw CleffaFootprint
+	fardw MismagiusFootprint
+	fardw GardevoirFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

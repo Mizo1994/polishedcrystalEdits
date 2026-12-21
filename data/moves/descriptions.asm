@@ -177,7 +177,7 @@ MoveDescriptions::
 	dw CurseDescription
 	dw GyroBallDescription
 	dw EnergyBallDescription
-	dw AeroblastDescription
+	dw FreeSlotDescription ; FREE_SLOT_1
 	dw SeedBombDescription
 	dw ReversalDescription
 	dw ShadowSneakDescription
@@ -221,7 +221,7 @@ MoveDescriptions::
 	dw BugBuzzDescription
 	dw SafeguardDescription
 	dw PainSplitDescription
-	dw SacredFireDescription
+	dw FreeSlotDescription ; FREE_SLOT_2
 	dw MagnitudeDescription
 	dw DynamicpunchDescription
 	dw MysticFireDescription
@@ -272,6 +272,10 @@ LowKickDescription:
 KarateChopDescription:
 RazorLeafDescription:
 SlashDescription:
+FreeSlotDescription:
+	text "An unused move."
+	done
+
 AeroblastDescription:
 CrossChopDescription:
 CutDescription:
