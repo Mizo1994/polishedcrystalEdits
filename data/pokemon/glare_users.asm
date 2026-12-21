@@ -6,6 +6,8 @@ GlareUsers:
 	dp ARBOK
 	dp ARIADOS
 	dp CHARJABUG
+	dp MIGHTYENA
+	dp POOCHYENA
 	dp DUDUNSPARCE
 	dp DUNSPARCE
 	dp EKANS

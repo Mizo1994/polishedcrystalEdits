@@ -10645,6 +10645,9 @@ SightseerMGroup:
 	tr_mon LEVEL_FROM_BADGES + 24, GLISCOR @ TOXIC_ORB, MALE
 		tr_extra POISON_HEAL, DEF_UP_SATK_DOWN
 		tr_moves EARTHQUAKE, KNOCK_OFF, ROOST, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 23, MIGHTYENA @ ROCKY_HELMET, MALE
+		tr_extra INTIMIDATE, DEF_UP_ATK_DOWN
+		tr_moves THUNDER_WAVE_GLARE, TAUNT, SNARL, ROAR
 	end_trainer
 
 	def_trainer CHESTER, "Chester"
@@ -11753,6 +11756,10 @@ PetrelGroup:
 		tr_extra LEVITATE
 		tr_evs 108 Atk, 108 SAt
 		tr_moves ENDURE, WILL_O_WISP, SLUDGE_BOMB, EXPLOSION
+	tr_mon 35, MIGHTYENA @ LEFTOVERS, MALE
+		tr_extra INTIMIDATE
+		tr_evs 108 HP, 108 Def
+		tr_moves THUNDER_WAVE_GLARE, TAUNT, ROAR, SNARL
 	end_trainer
 
 
@@ -11800,6 +11807,10 @@ ArcherGroup:
 		tr_extra FLASH_FIRE
 		tr_evs 88 Spe, 88 SAt
 		tr_moves FLAMETHROWER, SMOKESCREEN_FLASH, FEINT_ATTACK, SUPER_FANG
+	tr_mon 31, MIGHTYENA @ SITRUS_BERRY, MALE
+		tr_extra INTIMIDATE
+		tr_evs 88 HP, 88 Def
+		tr_moves THUNDER_WAVE_GLARE, TAUNT, SNARL, CRUNCH
 	end_trainer
 
 
@@ -11820,6 +11831,10 @@ ArianaGroup:
 		tr_extra INSOMNIA
 		tr_evs 252 Atk
 		tr_moves WING_ATTACK, SEISMIC_TOSS_NIGHT_SHADE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, FEINT_ATTACK
+	tr_mon 41, MIGHTYENA @ LEFTOVERS, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 252 HP
+		tr_moves THUNDER_WAVE_GLARE, TAUNT, ROAR, SNARL
 	end_trainer
 
 	def_trainer ARIANA2, "Ariana"

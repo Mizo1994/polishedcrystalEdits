@@ -10285,6 +10285,7 @@ endc
 	learnset 7, MUD_SLAP_TWIN_BEAM
 	learnset 10, BITE
 	learnset 13, FORESIGHT
+	learnset 14, THUNDER_WAVE_GLARE ; Glare
 	learnset 16, ROAR
 	learnset 19, SWAGGER
 	learnset 22, FEINT_ATTACK
@@ -10303,6 +10304,7 @@ endc
 	learnset 7, MUD_SLAP_TWIN_BEAM
 	learnset 10, BITE
 	learnset 13, FORESIGHT
+	learnset 14, THUNDER_WAVE_GLARE ; Glare
 	learnset 16, ROAR
 	learnset 20, SWAGGER
 	learnset 22, POISON_FANG
