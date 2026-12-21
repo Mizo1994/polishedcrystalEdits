@@ -100,4 +100,7 @@ FlashUsers:
 	dp FLORGES
 	dp ESPURR
 	dp MEOWSTIC
+	dp HATENNA
+	dp HATTREM
+	dp HATTERENE
 	dw 0
