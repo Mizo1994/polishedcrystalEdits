@@ -1034,8 +1034,9 @@ BattleAnimFunction_RockSmash:
 	and $40
 	rlca
 	rlca
-	assert BATTLEANIMFRAMESET_BIG_ROCK_STAR_HEART + 1 == BATTLEANIMFRAMESET_SMALL_ROCK_STAR_HEART
-	add BATTLEANIMFRAMESET_BIG_ROCK_STAR_HEART
+	xor 1
+	assert BATTLEANIMFRAMESET_SMALL_ROCK_STAR_HEART + 1 == BATTLEANIMFRAMESET_BIG_ROCK_STAR_HEART
+	add BATTLEANIMFRAMESET_SMALL_ROCK_STAR_HEART
 	ld hl, BATTLEANIMSTRUCT_FRAMESET_ID
 	add hl, bc
 	ld [hl], a
@@ -1287,6 +1288,8 @@ BattleAnimFunction_Sing:
 	call BattleAnim_IncAnonJumptableIndex
 	ld hl, BATTLEANIMSTRUCT_PARAM
 	add hl, bc
+	assert BATTLEANIMFRAMESET_24 + 1 == BATTLEANIMFRAMESET_25
+	assert BATTLEANIMFRAMESET_24 + 2 == BATTLEANIMFRAMESET_26
 	ld a, BATTLEANIMFRAMESET_24
 	add [hl] ; offset
 	call FarReinitBattleAnimFrameset
@@ -2418,6 +2421,8 @@ BattleAnimFunction_Sound:
 	ld [hl], $8
 	ld hl, BATTLEANIMSTRUCT_PARAM
 	add hl, bc
+	assert BATTLEANIMFRAMESET_59 + 1 == BATTLEANIMFRAMESET_5A
+	assert BATTLEANIMFRAMESET_59 + 2 == BATTLEANIMFRAMESET_5B
 	ld a, BATTLEANIMFRAMESET_59
 	add [hl]
 	jmp FarReinitBattleAnimFrameset
@@ -2482,7 +2487,11 @@ BattleAnimFunction_ConfuseRay:
 	and $80
 	rlca
 	ld [hl], a
-	add BATTLEANIMFRAMESET_5D
+	and a
+	ld a, BATTLEANIMFRAMESET_5D
+	jr z, .got_frameset
+	ld a, BATTLEANIMFRAMESET_RAZOR_LEAF_1 ; a single sparkle, with this object's graphics
+.got_frameset
 	jmp FarReinitBattleAnimFrameset
 
 .one:

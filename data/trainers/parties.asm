@@ -1377,7 +1377,7 @@ endc
 		tr_moves STONE_EDGE, CRUNCH, EARTHQUAKE, AVALANCHE
 	tr_mon 68, ARCANINE @ CHARCOAL, MALE
 		tr_extra INTIMIDATE
-		tr_evs 252 Atk, 4 SAt, 252 Spe
+		tr_evs 252 Atk, 4 SDf, 252 Spe
 		tr_moves FLAMETHROWER, WILD_CHARGE, EXTREMESPEED, FLAME_CHARGE_ESPER_WING
 	tr_mon 70, BLASTOISE @ MYSTIC_WATER, MALE
 		tr_extra TORRENT
@@ -5790,7 +5790,7 @@ YoungsterGroup:
 	tr_mon LEVEL_FROM_BADGES + 8, RATICATE @ SITRUS_BERRY, MALE
 		tr_extra GUTS, ATK_UP_SATK_DOWN
 		tr_dvs 15 All
-		tr_evs 252 Atk, 252 Spe
+		tr_evs 252 Atk, 4 SDf, 252 Spe
 		tr_moves HYPER_BEAM, QUICK_ATTACK, IRON_HEAD_HYPER_FANG, PURSUIT
 	end_trainer
 

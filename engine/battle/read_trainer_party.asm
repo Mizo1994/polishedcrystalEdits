@@ -561,6 +561,7 @@ DVSpreads:
 		endr
 	endr
 	assert_table_length NUM_DV_SPREADS
+	assert NUM_DV_SPREADS <= $100, "DV spread indexes must fit in one byte"
 
 EVSpreads:
 	table_width NUM_STATS - 1
@@ -576,5 +577,6 @@ EVSpreads:
 		db EV_SPREAD_{d:n}_{STATS$6}
 	endr
 	assert_table_length NUM_EV_SPREADS
+	assert NUM_EV_SPREADS <= $100, "EV spread indexes must fit in one byte"
 
 ENDSECTION

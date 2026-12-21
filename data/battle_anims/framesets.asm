@@ -24,8 +24,10 @@ BattleAnimFrameData:
 	dw .Frameset_16 ; 16                 ; BATTLEANIMFRAMESET_RAZOR_LEAF_1
 	dw .Frameset_17 ; 17
 	dw .Frameset_18 ; 18
-	dw .Frameset_BigRockStarHeart ; 19
 	dw .Frameset_SmallRockStarHeart ; 1a
+	dw .Frameset_BigRockStarHeart ; 19, 24
+	dw .Frameset_25 ; 25
+	dw .Frameset_26 ; 26
 	dw .Frameset_1b ; 1b
 	dw .Frameset_1c ; 1c
 	dw .Frameset_1d ; 1d
@@ -35,9 +37,6 @@ BattleAnimFrameData:
 	dw .Frameset_SmallBubble ; 21
 	dw .Frameset_22 ; 22
 	dw .Frameset_23 ; 23
-	dw .Frameset_24 ; 24
-	dw .Frameset_25 ; 25
-	dw .Frameset_26 ; 26
 	dw .Frameset_28 ; 28
 	dw .Frameset_29 ; 29
 	dw .Frameset_2a ; 2a
@@ -86,8 +85,8 @@ BattleAnimFrameData:
 	dw .Frameset_57 ; 57
 	dw .Frameset_58 ; 58
 	dw .Frameset_59 ; 59
-	dw .Frameset_RockWreckerGrow ; BATTLEANIMFRAMESET_ROCK_WRECKER_GROW (was unused 5a)
-	dw .Frameset_LuminaCrash ; BATTLEANIMFRAMESET_LUMINA_CRASH (was unused 5b)
+	dw .Frameset_5a ; 5a
+	dw .Frameset_5b ; 5b
 	dw .Frameset_5c ; 5c
 	dw .Frameset_5d ; 5d
 	dw .Frameset_LuminaCrashTiny ; BATTLEANIMFRAMESET_LUMINA_CRASH_TINY (was unused 5e)
@@ -184,7 +183,7 @@ BattleAnimFrameData:
 	dw .Frameset_AquaJet
 	dw .Frameset_BrickBreak ; bc
 	dw .Frameset_HyperVoice ; bd
-	dw .Frameset_SeedBomb                ; BATTLEANIMFRAMESET_SEED_BOMB
+	dw .Frameset_IcicleCrash             ; BATTLEANIMFRAMESET_ICICLE_CRASH
 	dw .Frameset_MidGlowShrinking ; bf
 	dw .Frameset_DragonPulse ; c0
 	dw .Frameset_BulletPunch ; c1
@@ -201,7 +200,6 @@ BattleAnimFrameData:
 	dw .Frameset_ShrinkingRingBig ; ca
 	dw .Frameset_PulsingEnergyOrbBig ; cb
 	dw .Frameset_GyroBall                ; BATTLEANIMFRAMESET_GYRO_BALL
-	dw .Frameset_RedStar ; cc
 	dw .Frameset_UTurn_Fall ; ce
 	dw .Frameset_BigWhip                 ; BATTLEANIMFRAMESET_BIG_WHIP
 	dw .Frameset_SwirlShort ; d0
@@ -248,6 +246,8 @@ BattleAnimFrameData:
 	dw .Frameset_RockPolish45DegLYFlip ; BATTLEANIMFRAMESET_ROCK_POLISH_45DEG_L_Y_FLIP
 	dw .Frameset_RockPolish85DegLYFlip ; BATTLEANIMFRAMESET_ROCK_POLISH_85DEG_L_Y_FLIP
 ; VAR3 animations start here -------
+	dw .Frameset_RockWreckerGrow         ; BATTLEANIMFRAMESET_ROCK_WRECKER_GROW
+	dw .Frameset_LuminaCrash             ; BATTLEANIMFRAMESET_LUMINA_CRASH
 	dw .Frameset_BugBuzz                 ; BATTLEANIMFRAMESET_BUG_BUZZ
 	dw .Frameset_PoisonJab               ; BATTLEANIMFRAMESET_POISON_JAB
 	dw .Frameset_CutHorizontal           ; BATTLEANIMFRAMESET_CUT_HORIZONTAL
@@ -548,10 +548,6 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_22,  8
 	battleoamend
 
-.Frameset_24:
-	battleoamframe BATTLEANIMOAMSET_1B,  8
-	battleoamend
-
 .Frameset_25:
 	battleoamframe BATTLEANIMOAMSET_23,  8
 	battleoamend
@@ -818,6 +814,14 @@ BattleAnimFrameData:
 
 .Frameset_59:
 	battleoamframe BATTLEANIMOAMSET_6E,  8
+	battleoamend
+
+.Frameset_5a:
+	battleoamframe BATTLEANIMOAMSET_6F,  8
+	battleoamend
+
+.Frameset_5b:
+	battleoamframe BATTLEANIMOAMSET_6E,  8, B_OAM_YFLIP
 	battleoamend
 
 .Frameset_RockWreckerGrow:
@@ -1380,8 +1384,8 @@ ENDR
 	battleoamframe BATTLEANIMOAMSET_HYPER_VOICE,  0
 	battleoamdelete
 
-.Frameset_SeedBomb:
-	battleoamframe BATTLEANIMOAMSET_69,  40
+.Frameset_IcicleCrash:
+	battleoamframe BATTLEANIMOAMSET_ICICLE_CRASH, 32
 	battleoamdelete
 
 .Frameset_MidGlowShrinking:
@@ -1491,10 +1495,6 @@ ENDR
 	battleoamframe BATTLEANIMOAMSET_B9,  1, B_OAM_XFLIP, B_OAM_YFLIP
 	battleoamframe BATTLEANIMOAMSET_BD,  1, B_OAM_XFLIP, B_OAM_YFLIP
 	battleoamrestart
-
-.Frameset_RedStar:
-	battleoamframe BATTLEANIMOAMSET_14, 30
-	battleoamdelete
 
 .Frameset_Hail:
 	battleoamframe BATTLEANIMOAMSET_0F,  2

@@ -2292,10 +2292,6 @@ BattleAnim_Snarl:
 .loop
 	anim_sound 6, 2, SFX_LEER
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $1, $0
-	; Use the existing sound-wave object in this branch in place of Uproar's
-	; separate note object, which is not defined in this repository.
-	anim_obj ANIM_OBJ_SOUND, 48, 96, $2a
-	anim_obj ANIM_OBJ_SOUND, 48, 96, $3a
 	anim_obj ANIM_OBJ_SOUND, 64, 76, $0
 	anim_obj ANIM_OBJ_SOUND, 64, 88, $1
 	anim_obj ANIM_OBJ_SOUND, 64, 100, $2
