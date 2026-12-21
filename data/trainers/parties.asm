@@ -11034,6 +11034,8 @@ CooltrainerMGroup:
 	def_trainer RYAN, "Ryan"
 	tr_mon 35, PIDGEOT
 		tr_moves MUD_SLAP_TWIN_BEAM, QUICK_ATTACK, ROAR, AERIAL_ACE
+	tr_mon 36, BEWEAR
+		tr_moves SHADOW_SNEAK_MACH_PUNCH, BODY_SLAM, CROSS_CHOP, BITE
 	tr_mon 37, ELECTABUZZ
 		tr_moves THUNDERPUNCH_THUNDER_FANG, LIGHT_SCREEN, SWIFT, SCREECH
 	end_trainer
@@ -11091,7 +11093,7 @@ CooltrainerMGroup:
 
 	def_trainer KIERAN, "Kieran"
 	tr_mon 52, HYPNO
-	tr_mon 53, RHYHORN
+	tr_mon 53, BEWEAR
 	tr_mon 55, PRIMEAPE
 	end_trainer
 
@@ -11374,6 +11376,7 @@ endc
 	end_trainer
 
 	def_trainer EMMA, "Emma"
+	tr_mon 26, STUFFUL
 	tr_mon 28, POLIWHIRL
 	end_trainer
 
@@ -11393,6 +11396,7 @@ endc
 
 	def_trainer SALMA, "Salma"
 	tr_mon 62, SLOWKING
+	tr_mon 63, BEWEAR
 	tr_mon 65, KANGASKHAN
 	end_trainer
 
