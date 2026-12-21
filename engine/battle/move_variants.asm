@@ -1424,7 +1424,7 @@ MoveNameVariants:
 .NoRetreat:   db "No Retreat@"
 .WyvernCry:   db "Wyvern Cry@"
 .TwinBeam:    db "Twin Beam@"
-.ParabolicCharge: db "ParabolicChg@"
+.ParabolicCharge: db "ParabolicZap@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
