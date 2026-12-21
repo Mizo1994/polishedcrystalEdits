@@ -463,6 +463,8 @@ BitmasksPointers:
 	dw AraquanidBitmasks
 	dw FomantisBitmasks
 	dw LurantisBitmasks
+	dw StuffulBitmasks
+	dw BewearBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

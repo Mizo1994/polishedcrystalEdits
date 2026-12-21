@@ -10312,6 +10312,38 @@ endc
 	learnset 50, SOLAR_BEAM ; Solar Blade → Solar Beam
 	learnset 55, OVERHEAT_LEAF_DRACO ; Leaf Storm (egg move)
 
+	evos_attacks Stufful
+	evo_data EVOLVE_LEVEL, 27, BEWEAR
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 5, DEFENSE_CURL_WITHDRAW_HARDEN ; Bide → Defense Curl
+	learnset 10, GROWL ; Baby-Doll Eyes → similar move
+	learnset 14, BITE ; Brutal Swing → similar move
+	learnset 19, REVERSAL ; Flail → similar move
+	learnset 23, PURSUIT ; Payback → similar move
+	learnset 28, BODY_SLAM ; Take Down → similar move
+	learnset 32, CROSS_CHOP ; Hammer Arm → similar move
+	learnset 37, THRASH
+	learnset 41, PAIN_SPLIT
+	learnset 46, DOUBLE_EDGE
+	learnset 50, CLOSE_COMBAT ; Superpower → similar move
+
+	evos_attacks Bewear
+	learnset 1, WRAP ; Bind → Wrap
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 5, DEFENSE_CURL_WITHDRAW_HARDEN ; Bide → Defense Curl
+	learnset 10, GROWL ; Baby-Doll Eyes → similar move
+	learnset 14, BITE ; Brutal Swing → similar move
+	learnset 19, REVERSAL ; Flail → similar move
+	learnset 23, PURSUIT ; Payback → similar move
+	learnset 30, BODY_SLAM ; Take Down → similar move
+	learnset 36, CROSS_CHOP ; Hammer Arm → similar move
+	learnset 43, THRASH
+	learnset 49, PAIN_SPLIT
+	learnset 56, DOUBLE_EDGE
+	learnset 62, CLOSE_COMBAT ; Superpower → similar move
+
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER
 	learnset 1, REVERSAL

@@ -467,6 +467,8 @@ PokemonPicPointers::
 	pics Araquanid
 	pics Fomantis
 	pics Lurantis
+	pics Stufful
+	pics Bewear
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

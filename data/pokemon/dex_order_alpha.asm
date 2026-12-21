@@ -38,6 +38,7 @@ AlphabeticalPokedexOrder:
 	dp BELLOSSOM
 	dp BELLSPROUT
 	dp BERGMITE
+	dp BEWEAR
 	dp BLASTOISE
 	dp BLAZIKEN
 	dp BLISSEY
@@ -392,6 +393,7 @@ AlphabeticalPokedexOrder:
 	dp STARMIE
 	dp STARYU
 	dp STEELIX
+	dp STUFFUL
 	dp SUDOWOODO
 	dp SUICUNE
 	dp SUNFLORA

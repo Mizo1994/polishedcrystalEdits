@@ -463,4 +463,6 @@ NewPokedexOrder:
 	dp ARAQUANID
 	dp FOMANTIS
 	dp LURANTIS
+	dp STUFFUL
+	dp BEWEAR
 	assert_table_length NUM_POKEMON

@@ -468,4 +468,6 @@ endc
 	db  22, 100 ; Araquanid
 	db   5,  33 ; Fomantis
 	db  34, 100 ; Lurantis
+	db   5,  26 ; Stufful
+	db  27, 100 ; Bewear
 	assert_table_length NUM_SPECIES

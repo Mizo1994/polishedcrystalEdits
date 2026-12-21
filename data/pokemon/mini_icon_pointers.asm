@@ -467,6 +467,8 @@ MiniIconPointers:
 	mini_icon Araquanid
 	mini_icon Fomantis
 	mini_icon Lurantis
+	mini_icon Stufful
+	mini_icon Bewear
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

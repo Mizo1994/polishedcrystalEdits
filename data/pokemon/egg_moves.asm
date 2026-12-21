@@ -1835,5 +1835,12 @@ FomantisEggSpeciesMoves:
 	db OVERHEAT_LEAF_DRACO ; Leaf Storm
 	db $ff
 
+StuffulEggSpeciesMoves:
+	dp STUFFUL, PLAIN_FORM
+	db ENDURE
+	db ICE_PUNCH_ICE_FANG
+	db THUNDERPUNCH_THUNDER_FANG
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff
