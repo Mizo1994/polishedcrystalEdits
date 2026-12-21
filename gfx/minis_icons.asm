@@ -2277,6 +2277,16 @@ SeviperMini::     INCBIN "gfx/minis/seviper.2bpp.lzp"
 SeviperMiniMask:: INCBIN "gfx/minis/seviper_mask.1bpp.lzp"
 SeviperIcon::     INCBIN "gfx/icons/seviper.2bpp.lzp"
 
+SECTION "Stufful Mini Icon", ROMX
+StuffulMini::     INCBIN "gfx/minis/stufful.2bpp.lzp"
+StuffulMiniMask:: INCBIN "gfx/minis/stufful_mask.1bpp.lzp"
+StuffulIcon::     INCBIN "gfx/icons/stufful.2bpp.lzp"
+
+SECTION "Bewear Mini Icon", ROMX
+BewearMini::     INCBIN "gfx/minis/bewear.2bpp.lzp"
+BewearMiniMask:: INCBIN "gfx/minis/bewear_mask.1bpp.lzp"
+BewearIcon::     INCBIN "gfx/icons/bewear.2bpp.lzp"
+
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"

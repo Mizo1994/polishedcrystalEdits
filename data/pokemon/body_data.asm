@@ -474,6 +474,8 @@ PokemonBodyData:
 	body_data  10,  370, QUADRUPED,    GRAY   ; MIGHTYENA
 	body_data  13,  403, BIPEDAL_TAIL, WHITE  ; ZANGOOSE
 	body_data  27,  525, SERPENTINE,   BLACK  ; SEVIPER
+	body_data   5,   68, BIPEDAL_TAIL, PINK   ; STUFFUL
+	body_data  21, 1350, BIPEDAL_TAIL, PINK   ; BEWEAR
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

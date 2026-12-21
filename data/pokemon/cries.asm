@@ -474,4 +474,6 @@ PokemonCries::
 	mon_cry CRY_MIGHTYENA,    -$060,   $140 ; Mightyena
 	mon_cry CRY_TEDDIURSA,     $060,   $100 ; Zangoose
 	mon_cry CRY_EKANS,         -$040,  $140 ; Seviper
+	mon_cry CRY_TEDDIURSA,      $120,   $0a0 ; Stufful
+	mon_cry CRY_TEDDIURSA,     -$080,   $160 ; Bewear
 	assert_table_length NUM_SPECIES

@@ -471,6 +471,8 @@ MiniIconPointers:
 	mini_icon Mightyena
 	mini_icon Zangoose
 	mini_icon Seviper
+	mini_icon Stufful
+	mini_icon Bewear
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

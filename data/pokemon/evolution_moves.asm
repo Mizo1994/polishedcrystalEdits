@@ -471,6 +471,8 @@ endc
 	db SNARL        ; MIGHTYENA
 	db NO_MOVE      ; ZANGOOSE
 	db NO_MOVE      ; SEVIPER
+	db NO_MOVE      ; STUFFUL
+	db SHADOW_SNEAK_MACH_PUNCH ; BEWEAR (Mach Punch)
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

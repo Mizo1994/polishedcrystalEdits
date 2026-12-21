@@ -468,6 +468,8 @@ PokedexDataPointerTable:
 	dba MightyenaPokedexEntry
 	dba ZangoosePokedexEntry
 	dba SeviperPokedexEntry
+	dba StuffulPokedexEntry
+	dba BewearPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

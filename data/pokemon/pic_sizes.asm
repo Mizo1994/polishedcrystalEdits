@@ -485,6 +485,8 @@ INCLUDE "gfx/pokemon/poochyena/front.dimensions"
 INCLUDE "gfx/pokemon/mightyena/front.dimensions"
 INCLUDE "gfx/pokemon/zangoose/front.dimensions"
 INCLUDE "gfx/pokemon/seviper/front.dimensions"
+INCLUDE "gfx/pokemon/stufful/front.dimensions"
+INCLUDE "gfx/pokemon/bewear/front.dimensions"
 	assert_list_length NUM_SPECIES
 
 INCLUDE "gfx/pokemon/unown_b/front.dimensions"

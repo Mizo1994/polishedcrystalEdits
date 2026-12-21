@@ -478,6 +478,8 @@ EvosAttacksPointers::
 	evos_attacks_ptr MightyenaEvosAttacks
 	evos_attacks_ptr ZangooseEvosAttacks
 	evos_attacks_ptr SeviperEvosAttacks
+	evos_attacks_ptr StuffulEvosAttacks
+	evos_attacks_ptr BewearEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks

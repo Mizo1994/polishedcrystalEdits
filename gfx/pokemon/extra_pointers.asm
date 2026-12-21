@@ -467,6 +467,8 @@ AnimationExtraPointers:
 	dw MightyenaAnimationExtra
 	dw ZangooseAnimationExtra
 	dw SeviperAnimationExtra
+	dw StuffulAnimationExtra
+	dw BewearAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

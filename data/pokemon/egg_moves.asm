@@ -1861,5 +1861,13 @@ SeviperEggSpeciesMoves:
 	db SCARY_FACE_STRING_SHOT
 	db $ff
 
+StuffulEggSpeciesMoves:
+	dp STUFFUL, PLAIN_FORM
+	db BELLY_DRUM ; non-canon
+	db ENDURE
+	db ICE_PUNCH_ICE_FANG
+	db THUNDERPUNCH_THUNDER_FANG
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

@@ -471,6 +471,8 @@ PokemonPicPointers::
 	pics Mightyena
 	pics Zangoose
 	pics Seviper
+	pics Stufful
+	pics Bewear
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

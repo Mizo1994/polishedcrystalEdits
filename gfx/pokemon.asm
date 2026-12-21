@@ -2737,6 +2737,16 @@ SeviperFrontpic: INCBIN "gfx/pokemon/seviper/front.animated.2bpp.lzp"
 SeviperBackpic:  INCBIN "gfx/pokemon/seviper/back.2bpp.lzp"
 SeviperFrames:   INCLUDE "gfx/pokemon/seviper/frames.asm"
 
+SECTION "Stufful Pics", ROMX
+StuffulFrontpic: INCBIN "gfx/pokemon/stufful/front.animated.2bpp.lzp"
+StuffulBackpic:  INCBIN "gfx/pokemon/stufful/back.2bpp.lzp"
+StuffulFrames:   INCLUDE "gfx/pokemon/stufful/frames.asm"
+
+SECTION "Bewear Pics", ROMX
+BewearFrontpic: INCBIN "gfx/pokemon/bewear/front.animated.2bpp.lzp"
+BewearBackpic:  INCBIN "gfx/pokemon/bewear/back.2bpp.lzp"
+BewearFrames:   INCLUDE "gfx/pokemon/bewear/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"

@@ -468,6 +468,8 @@ FootprintPointers::
 	fardw ArcanineFootprint
 	fardw SandslashFootprint
 	fardw ArbokFootprint
+	fardw TeddiursaFootprint
+	fardw UrsaringFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

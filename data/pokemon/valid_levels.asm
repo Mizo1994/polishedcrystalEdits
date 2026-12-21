@@ -472,4 +472,6 @@ endc
 	db  18, 100 ; Mightyena
 	db  10, 100 ; Zangoose
 	db  10, 100 ; Seviper
+	db   5,  26 ; Stufful
+	db  27, 100 ; Bewear
 	assert_table_length NUM_SPECIES

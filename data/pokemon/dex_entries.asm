@@ -5096,6 +5096,26 @@ LurantisPokedexEntry::
 	next "sharp sickles on"
 	next "its arms.@"
 
+SECTION "StuffulPokedexEntry", ROMX
+StuffulPokedexEntry::
+	db "Flailing@"
+	text "It looks cuddly,"
+	next "but if anyone pets"
+	next "it, it flails its"
+	page "limbs with enough"
+	next "force to knock out"
+	next "a pro wrestler.@"
+
+SECTION "BewearPokedexEntry", ROMX
+BewearPokedexEntry::
+	db "Strong Arm@"
+	text "It hugs those it"
+	next "likes. Its arms"
+	next "are so mighty that"
+	page "even a friendly"
+	next "hug can crush the"
+	next "one it adores.@"
+
 SECTION "LycanrocMidnightPokedexEntry", ROMX
 LycanrocMidnightPokedexEntry::
 	db "Wolf@"
