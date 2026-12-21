@@ -6189,26 +6189,26 @@ PicnickerGroup:
 	end_trainer
 
 	def_trainer GINA1, "Gina"
-	tr_mon LEVEL_FROM_BADGES - 3, SUNKERN
+	tr_mon LEVEL_FROM_BADGES - 3, SMOLIV
 	tr_mon LEVEL_FROM_BADGES - 3, FLABEBE
 	tr_mon LEVEL_FROM_BADGES + 1, BULBASAUR
 	end_trainer
 
 	def_trainer GINA2, "Gina"
-	tr_mon LEVEL_FROM_BADGES + 3, SUNKERN
+	tr_mon LEVEL_FROM_BADGES + 3, SMOLIV
 	tr_mon LEVEL_FROM_BADGES + 3, HOPPIP
 	tr_mon LEVEL_FROM_BADGES + 5, IVYSAUR
 	end_trainer
 
 	def_trainer GINA3, "Gina"
-	tr_mon LEVEL_FROM_BADGES + 4, SUNFLORA
+	tr_mon LEVEL_FROM_BADGES + 4, DOLLIV
 	tr_mon LEVEL_FROM_BADGES + 4, SKIPLOOM
 	tr_mon LEVEL_FROM_BADGES + 4, BELLSPROUT
 	tr_mon LEVEL_FROM_BADGES + 6, IVYSAUR
 	end_trainer
 
 	def_trainer GINA4, "Gina"
-	tr_mon LEVEL_FROM_BADGES + 5, SUNFLORA
+	tr_mon LEVEL_FROM_BADGES + 5, DOLLIV
 	tr_mon LEVEL_FROM_BADGES + 5, SKIPLOOM
 	tr_mon LEVEL_FROM_BADGES + 5, WEEPINBELL
 	tr_mon LEVEL_FROM_BADGES + 5, TANGELA
@@ -6216,12 +6216,8 @@ PicnickerGroup:
 	end_trainer
 
 	def_trainer GINA5, "Gina"
-	tr_mon LEVEL_FROM_BADGES + 6, SUNFLORA
-if DEF(FAITHFUL)
-		tr_moves LEECH_SEED, GIGA_DRAIN_PARABOLIC_CHARGE, SUNNY_DAY, EARTH_POWER
-else
-		tr_moves LEECH_SEED, GIGA_DRAIN_PARABOLIC_CHARGE, SUNNY_DAY, FLAMETHROWER
-endc
+	tr_mon LEVEL_FROM_BADGES + 6, ARBOLIVA
+		tr_moves LEECH_SEED, GIGA_DRAIN_PARABOLIC_CHARGE, SUNNY_DAY, HYPER_VOICE
 	tr_mon LEVEL_FROM_BADGES + 6, JUMPLUFF
 		tr_moves ACROBATICS, SLEEP_POWDER, STUN_SPORE, MEGA_DRAIN
 	tr_mon LEVEL_FROM_BADGES + 6, VICTREEBEL
@@ -8016,7 +8012,7 @@ LassGroup:
 	end_trainer
 
 	def_trainer KRISE, "Krise"
-	tr_mon 14, ODDISH
+	tr_mon 14, SMOLIV
 	tr_mon 17, CUBONE
 	end_trainer
 
@@ -8046,7 +8042,7 @@ LassGroup:
 
 	def_trainer MICHELLE, "Michelle"
 	tr_mon 56, LEAFEON
-	tr_mon 57, TANGELA
+	tr_mon 57, ARBOLIVA
 	tr_mon 58, JUMPLUFF
 	end_trainer
 
@@ -8185,7 +8181,7 @@ BeautyGroup:
 
 	def_trainer BRIDGET, "Bridget"
 	tr_mon 55, CORSOLA
-	tr_mon 55, SUNFLORA
+	tr_mon 55, ARBOLIVA
 	end_trainer
 
 	def_trainer VERONICA, "Veronica"
@@ -10275,7 +10271,7 @@ TeacherFGroup:
 
 	def_trainer HILLARY, "Hillary"
 	tr_mon 58, AIPOM
-	tr_mon 56, SUNFLORA
+	tr_mon 56, ARBOLIVA
 	tr_mon 59, MAROWAK
 	end_trainer
 
@@ -10552,7 +10548,7 @@ AromaLadyGroup:
 	def_trainer BRYONY, "Bryony"
 	tr_mon LEVEL_FROM_BADGES + 19, APPLETUN
 	tr_mon LEVEL_FROM_BADGES + 20, FLAPPLE
-	tr_mon LEVEL_FROM_BADGES + 21, DECIDUEYE
+	tr_mon LEVEL_FROM_BADGES + 21, ARBOLIVA
 	end_trainer
 
 	def_trainer HEATHER, "Heather"
@@ -10562,9 +10558,15 @@ AromaLadyGroup:
 	end_trainer
 
 	def_trainer HOLLY, "Holly"
-	tr_mon LEVEL_FROM_BADGES + 22, RIBOMBEE
-	tr_mon LEVEL_FROM_BADGES + 23, FLORGES
-	tr_mon LEVEL_FROM_BADGES + 24, TREVENANT
+	tr_mon LEVEL_FROM_BADGES + 22, RIBOMBEE, FEMALE
+		tr_moves DRAGON_PULSE_POLLEN_PUFF, DAZZLINGLEAM, STUN_SPORE, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	tr_mon LEVEL_FROM_BADGES + 23, FLORGES, FEMALE
+		tr_moves MOONBLAST, ENERGY_BALL, CALM_MIND, WISH
+	tr_mon LEVEL_FROM_BADGES + 24, TREVENANT, FEMALE
+		tr_moves POWER_WHIP_WOOD_HAMMER, SHADOW_CLAW, WILL_O_WISP, LEECH_SEED
+	tr_mon LEVEL_FROM_BADGES + 24, ARBOLIVA @ LEFTOVERS, FEMALE
+		tr_extra SUSTAINABILITY, SATK_UP_ATK_DOWN
+		tr_moves HYPER_VOICE, ENERGY_BALL, EARTH_POWER, LEECH_SEED
 	end_trainer
 
 	def_trainer PEONY, "Peony"
@@ -11347,7 +11349,7 @@ endc
 	end_trainer
 
 	def_trainer LOIS, "Lois"
-	tr_mon 29, JUMPLUFF
+	tr_mon 29, DOLLIV
 	tr_mon 29, NINETALES
 	end_trainer
 
