@@ -5109,6 +5109,10 @@ BattleAnim_Megahorn:
 	anim_wait 11
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_TARGET, $0
 	anim_incobj 1
+	; drop the horn as well: with it and the target's feet (a row of 7
+	; sprites) on the same lines, the impact went over the 10-sprites-per-line
+	; limit and lost its bottom
+	anim_incobj 2
 	anim_sound 0, 1, SFX_KARATE_CHOP
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $10
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $3, $0

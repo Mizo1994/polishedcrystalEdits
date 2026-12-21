@@ -58,6 +58,7 @@ INCLUDE "data/pokemon/victory_dance_users.asm"
 INCLUDE "data/pokemon/no_retreat_users.asm"
 INCLUDE "data/pokemon/wyvern_cry_users.asm"
 INCLUDE "data/pokemon/meteor_mash_users.asm"
+INCLUDE "data/pokemon/raging_bull_users.asm"
 INCLUDE "data/pokemon/lumina_crash_users.asm"
 INCLUDE "data/pokemon/twin_beam_users.asm"
 INCLUDE "data/pokemon/poison_gas_users.asm"
@@ -256,6 +257,20 @@ CheckUserIsMeteorMashUser::
 	pop hl
 	ret
 
+CheckUserIsRagingBullUser::
+; Carry if the Pokemon using the current move is a Raging Bull user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, RagingBullUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 CheckUserIsHighHorsepowerUser::
 ; Carry if the Pokemon using the current move is a High Horsepower user.
 ; Preserves bc, de and hl.
@@ -403,6 +418,9 @@ AdjustBattleMoveType:
 	cp FIERY_DANCE_LUMINA_CRASH
 	call z, .LuminaCrash
 	ld a, [wNamedObjectIndex]
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	call z, .RagingBull
+	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
 	ld a, [wNamedObjectIndex]
@@ -447,6 +465,24 @@ AdjustBattleMoveType:
 .got_lumina_chance
 	ld [hl], 30
 	pop bc
+	ret
+
+.RagingBull:
+; Drill Peck's slot is Raging Bull for RagingBullUsers: its added effect is a
+; 30% flinch chance (Drill Peck's 20% is Meteor Mash's Attack boost; see
+; DrillPeckEffect). Preserves bc.
+	push bc
+	ld hl, RagingBullUsers
+	call GetSpeciesAndFormIndexFromHL ; clobbers bc
+	pop bc
+	ret nc
+	ld hl, wPlayerMoveStruct + MOVE_CHANCE
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_raging_bull_chance
+	ld hl, wEnemyMoveStruct + MOVE_CHANCE
+.got_raging_bull_chance
+	ld [hl], 30
 	ret
 
 .TwinBeam:
@@ -548,12 +584,24 @@ MoveStatVariants:
 	db FLAME_CHARGE_ESPER_WING
 	dw EsperWingUsers
 	db PSYCHIC, 0
-	db DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	dw LeafBladeUsers
 	db GRASS, 0
-	db DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	dw MeteorMashUsers
 	db STEEL, 90
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw RagingBullFireUsers
+	db FIRE, 0
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw RagingBullWaterUsers
+	db WATER, 0
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw RagingBullFightingUsers
+	db FIGHTING, 0
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw RagingBullUsers
+	db NORMAL, 0
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers
 	db GHOST, 100
@@ -814,8 +862,8 @@ INCLUDE "data/moves/critical_hit_moves.asm"
 CheckHighCritMove::
 ; Carry if the current move has a high critical hit ratio. Crabhammer's slot
 ; does, except as Triple Arrows or High Horsepower; Drill Peck's slot does,
-; except as Meteor Mash; Flame Charge's slot does only as Esper Wing; Mud-Slap's
-; slot does only as Twin Beam.
+; except as Meteor Mash or Raging Bull; Flame Charge's slot does only as
+; Esper Wing; Mud-Slap's slot does only as Twin Beam.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp FLAME_CHARGE_ESPER_WING
@@ -828,9 +876,12 @@ CheckHighCritMove::
 	pop bc ; b = move
 	ret nc
 	ld a, b
-	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr nz, .not_drill_peck
 	call CheckUserIsMeteorMashUser
+	ccf
+	ret nc
+	call CheckUserIsRagingBullUser
 	ccf
 	ret
 .not_drill_peck
@@ -1396,10 +1447,12 @@ MoveNameVariants:
 	dw PsyshieldBashUsers, .PsyshieldBash
 	db FLAME_CHARGE_ESPER_WING
 	dw EsperWingUsers, .EsperWing
-	db DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	dw LeafBladeUsers, .LeafBlade
-	db DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	dw MeteorMashUsers, .MeteorMash
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw RagingBullUsers, .RagingBull
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers, .ShadowBone
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
@@ -1501,6 +1554,7 @@ MoveNameVariants:
 .Megahorn:    db "Megahorn@"
 .LeafBlade:   db "Leaf Blade@"
 .MeteorMash:  db "Meteor Mash@"
+.RagingBull:  db "Raging Bull@"
 .ShadowBone:  db "Shadow Bone@"
 .AquaCutter:  db "Aqua Cutter@"
 .TripleArrows: db "TripleArrows@"
@@ -1617,7 +1671,12 @@ GetBarrierFormIndex::
 
 GetDrillPeckFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Drill Peck, 1 Leaf Blade,
-; 2 Meteor Mash.
+; 2 Meteor Mash, 3 Raging Bull.
+	ld hl, RagingBullUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 3
+	ret nz
 	ld hl, MeteorMashUsers
 	call GetListMovesFormIndex
 	add a
@@ -2088,7 +2147,7 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_ESPER_WING
 	ld hl, EsperWingUsers
 	call z, .check_species_list
-	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr nz, .not_drill_peck
 	ld de, ANIM_LEAF_BLADE
 	ld hl, LeafBladeUsers
@@ -2096,6 +2155,19 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_METEOR_MASH
 	ld hl, MeteorMashUsers
 	call .check_species_list
+	ld de, ANIM_RAGING_BULL
+	ld hl, RagingBullUsers
+	call .check_species_list
+	; each Paldean breed's Raging Bull has its own impact
+	ld de, ANIM_RAGING_BULL_FIGHTING
+	ld hl, RagingBullFightingUsers
+	call .check_species_list
+	ld de, ANIM_RAGING_BULL_FIRE
+	ld hl, RagingBullFireUsers
+	call .check_species_list
+	ld de, ANIM_RAGING_BULL_WATER
+	ld hl, RagingBullWaterUsers
+	jp .check_species_list ; no other move can match after Drill Peck's slot
 .not_drill_peck
 	cp AGILITY_ROCK_POLISH
 	ld de, ANIM_ROCK_POLISH

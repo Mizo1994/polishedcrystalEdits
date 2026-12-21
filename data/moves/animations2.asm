@@ -409,6 +409,140 @@ BattleAnim2_MeteorMash:
 	anim_wait 24
 	anim_ret
 
+BattleAnim2_RagingBull:
+	; Kantonian Tauros (Normal): the charge ends in one heavy blow that flashes
+	; and shakes the screen.
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GRAY
+	anim_2gfx ANIM_GFX_HORN, ANIM_GFX_HIT
+	anim_call BattleAnim2_RagingBullCharge
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $4, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_wait 16
+	anim_call BattleAnim2_RagingBullEnd
+	anim_ret
+
+BattleAnim2_RagingBullFighting:
+	; Paldean Combat Tauros (Fighting): the horn skewers the target, then a
+	; burst of smaller Rock Smash-style hits rattles around the impact.
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GRAY
+	anim_3gfx ANIM_GFX_HORN, ANIM_GFX_HIT, ANIM_GFX_ROCKS
+	anim_call BattleAnim2_RagingBullCharge
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_SPARK
+	anim_obj ANIM_OBJ_HIT_YFIX, 124, 44, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 124, 44, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 124, 44, $9c
+	anim_wait 4
+	anim_sound 0, 1, SFX_SPARK
+	anim_obj ANIM_OBJ_HIT_YFIX, 148, 66, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 148, 66, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 148, 66, $d0
+	anim_wait 4
+	anim_sound 0, 1, SFX_SPARK
+	anim_obj ANIM_OBJ_HIT_YFIX, 146, 42, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 146, 42, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 146, 42, $e8
+	anim_wait 4
+	anim_sound 0, 1, SFX_SPARK
+	anim_obj ANIM_OBJ_HIT_YFIX, 126, 66, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 126, 66, $1c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 126, 66, $90
+	anim_wait 8
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $3, $0
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_wait 20
+	anim_call BattleAnim2_RagingBullEnd
+	anim_ret
+
+BattleAnim2_RagingBullFire:
+	; Paldean Blaze Tauros (Fire): the impact bursts into flames that swirl
+	; around the target.
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GRAY
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
+	anim_3gfx ANIM_GFX_HORN, ANIM_GFX_HIT, ANIM_GFX_FIRE
+	anim_call BattleAnim2_RagingBullCharge
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $3, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_EMBER
+.fire_loop
+	anim_obj ANIM_OBJ_BURNED, 136, 56, $10
+	anim_obj ANIM_OBJ_BURNED, 136, 56, $90
+	anim_wait 4
+	anim_loop 4, .fire_loop
+	anim_sound 0, 1, SFX_EMBER
+	anim_wait 20
+	anim_call BattleAnim2_RagingBullEnd
+	anim_ret
+
+BattleAnim2_RagingBullWater:
+	; Paldean Aqua Tauros (Water): the impact bursts into a ring of water
+	; splashes while the target shakes.
+	; the horn and the splashes share a palette: keep the horn gray, and only
+	; turn the palette blue once the horn is gone
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GRAY
+	anim_3gfx ANIM_GFX_HORN, ANIM_GFX_HIT, ANIM_GFX_BUBBLE
+	anim_call BattleAnim2_RagingBullCharge
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $20, $2, $0
+	anim_wait 4
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
+	anim_sound 0, 1, SFX_BUBBLE_BEAM
+.water_loop
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $5c
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $e8
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $d0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $1c
+	anim_wait 6
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $50
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $90
+	anim_wait 6
+	anim_loop 2, .water_loop
+	anim_sound 0, 1, SFX_BUBBLE_BEAM
+	anim_wait 20
+	anim_call BattleAnim2_RagingBullEnd
+	anim_ret
+
+BattleAnim2_RagingBullCharge:
+	; shared start: the user stamps twice, then lunges horn-first
+	anim_sound 0, 0, SFX_STOMP
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $c, $3, $0
+	anim_wait 12
+	anim_sound 0, 0, SFX_STOMP
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $c, $3, $0
+	anim_wait 16
+	anim_battlergfx_2row
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $0, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
+	anim_obj ANIM_OBJ_HORN,   9, 0,  10, 0, $1
+	anim_wait 10
+	; Put the target's feet back into the background and drop the horn
+	; before the impact. The feet are a row of 7 sprites on the same lines as
+	; the impact; with the horn too, the 10-sprites-per-line limit cut off
+	; the bottom of the impact.
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
+	anim_wait 5
+	anim_incobj 1
+	anim_incobj 2
+	anim_wait 1
+	anim_ret
+
+BattleAnim2_RagingBullEnd:
+	; shared end: clear the effects
+	anim_clearobjs
+	anim_wait 12
+	anim_ret
+
 BattleAnim2_FellStinger:
 	; Poison Sting with a large stinger. Once it lands in the target, a band of
 	; paralysis lightning wraps around the target and crackles while it shakes.

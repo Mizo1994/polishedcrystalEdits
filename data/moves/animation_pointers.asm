@@ -326,6 +326,10 @@ endc
 	fardw2 BattleAnim2_NoRetreat
 	fardw2 BattleAnim2_WyvernCry
 	fardw2 BattleAnim2_MeteorMash
+	fardw2 BattleAnim2_RagingBull
+	fardw2 BattleAnim2_RagingBullFighting
+	fardw2 BattleAnim2_RagingBullFire
+	fardw2 BattleAnim2_RagingBullWater
 	fardw2 BattleAnim2_LuminaCrash
 	fardw2 BattleAnim2_TwinBeam
 	fardw2 BattleAnim2_PoisonGas
