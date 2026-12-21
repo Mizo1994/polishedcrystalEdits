@@ -461,4 +461,6 @@ NewPokedexOrder:
 	dp LILLIGANT
 	dp DEWPIDER
 	dp ARAQUANID
+	dp POOCHYENA
+	dp MIGHTYENA
 	assert_table_length NUM_POKEMON

@@ -1828,5 +1828,14 @@ PetililEggSpeciesMoves:
 	db ENDURE
 	db $ff
 
+PoochyenaEggSpeciesMoves:
+	dp POOCHYENA, PLAIN_FORM
+	db POISON_FANG
+	db LEER
+	db FIRE_PUNCH_FIRE_FANG
+	db ICE_PUNCH_ICE_FANG
+	db THUNDERPUNCH_THUNDER_FANG
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

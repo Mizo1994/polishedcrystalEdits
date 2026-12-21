@@ -52,4 +52,6 @@ WorkUpUsers:
 	dp JANGMO_O
 	dp HAKAMO_O
 	dp KOMMO_O
+	dp POOCHYENA
+	dp MIGHTYENA
 	dw 0

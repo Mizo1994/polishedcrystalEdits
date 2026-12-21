@@ -465,6 +465,8 @@ PokemonPicPointers::
 	pics Lilligant
 	pics Dewpider
 	pics Araquanid
+	pics Poochyena
+	pics Mightyena
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

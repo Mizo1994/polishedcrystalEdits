@@ -462,4 +462,6 @@ PokemonNames::
 	rawchar "Lilligant@"
 	rawchar "Dewpider@@"
 	rawchar "Araquanid@"
+	rawchar "Poochyena@"
+	rawchar "Mightyena@"
 	assert_table_length NUM_SPECIES + 1

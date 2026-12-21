@@ -10278,6 +10278,45 @@ endc
 	learnset 57, AQUA_TAIL ; Liquidation
 	learnset 62, STICKY_WEB ; Entrainment
 
+	evos_attacks Poochyena
+	evo_data EVOLVE_LEVEL, 18, MIGHTYENA
+	learnset 1, TACKLE_SCRATCH
+	learnset 4, GROWTH_WORK_UP
+	learnset 7, MUD_SLAP_TWIN_BEAM
+	learnset 10, BITE
+	learnset 13, FORESIGHT
+	learnset 16, ROAR
+	learnset 19, SWAGGER
+	learnset 22, FEINT_ATTACK
+	learnset 25, SCARY_FACE_STRING_SHOT
+	learnset 28, TAUNT
+	learnset 31, PURSUIT
+	learnset 34, DOUBLE_EDGE
+	learnset 37, SUCKER_PUNCH
+	learnset 40, CRUNCH
+	learnset 44, PLAY_ROUGH
+
+	evos_attacks Mightyena
+	learnset 1, SNARL
+	learnset 1, FIRE_PUNCH_FIRE_FANG
+	learnset 1, ICE_PUNCH_ICE_FANG
+	learnset 1, THUNDERPUNCH_THUNDER_FANG
+	learnset 1, TACKLE_SCRATCH
+	learnset 4, GROWTH_WORK_UP
+	learnset 7, MUD_SLAP_TWIN_BEAM
+	learnset 10, BITE
+	learnset 13, FORESIGHT
+	learnset 16, ROAR
+	learnset 20, SWAGGER
+	learnset 24, FEINT_ATTACK
+	learnset 28, SCARY_FACE_STRING_SHOT
+	learnset 32, TAUNT
+	learnset 36, PURSUIT
+	learnset 40, DOUBLE_EDGE
+	learnset 44, SUCKER_PUNCH
+	learnset 48, CRUNCH
+	learnset 53, PLAY_ROUGH
+
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER
 	learnset 1, REVERSAL

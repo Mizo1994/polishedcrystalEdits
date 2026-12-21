@@ -2707,6 +2707,16 @@ AraquanidFrontpic: INCBIN "gfx/pokemon/araquanid/front.animated.2bpp.lzp"
 AraquanidBackpic:  INCBIN "gfx/pokemon/araquanid/back.2bpp.lzp"
 AraquanidFrames:   INCLUDE "gfx/pokemon/araquanid/frames.asm"
 
+SECTION "Poochyena Pics", ROMX
+PoochyenaFrontpic: INCBIN "gfx/pokemon/poochyena/front.animated.2bpp.lzp"
+PoochyenaBackpic:  INCBIN "gfx/pokemon/poochyena/back.2bpp.lzp"
+PoochyenaFrames:   INCLUDE "gfx/pokemon/poochyena/frames.asm"
+
+SECTION "Mightyena Pics", ROMX
+MightyenaFrontpic: INCBIN "gfx/pokemon/mightyena/front.animated.2bpp.lzp"
+MightyenaBackpic:  INCBIN "gfx/pokemon/mightyena/back.2bpp.lzp"
+MightyenaFrames:   INCLUDE "gfx/pokemon/mightyena/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"

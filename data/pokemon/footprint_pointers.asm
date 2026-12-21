@@ -462,6 +462,8 @@ FootprintPointers::
 	fardw BellossomFootprint
 	fardw SpinarakFootprint
 	fardw AriadosFootprint
+	fardw GrowlitheFootprint
+	fardw ArcanineFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint
