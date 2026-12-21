@@ -10321,14 +10321,18 @@ endc
 	learnset 14, BITE ; Brutal Swing → similar move
 	learnset 19, REVERSAL ; Flail → similar move
 	learnset 23, PURSUIT ; Payback → similar move
+	learnset 24, SHADOW_SNEAK_MACH_PUNCH ; Mach Punch (non-canon)
 	learnset 28, BODY_SLAM ; Take Down → similar move
 	learnset 32, CROSS_CHOP ; Hammer Arm → similar move
+	learnset 35, CRUNCH ; non-canon
 	learnset 37, THRASH
+	learnset 39, PLAY_ROUGH ; non-canon
 	learnset 41, PAIN_SPLIT
 	learnset 46, DOUBLE_EDGE
 	learnset 50, CLOSE_COMBAT ; Superpower → similar move
 
 	evos_attacks Bewear
+	learnset 1, SHADOW_SNEAK_MACH_PUNCH ; evolution move, Mach Punch (non-canon)
 	learnset 1, WRAP ; Bind → Wrap
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
@@ -10339,7 +10343,9 @@ endc
 	learnset 23, PURSUIT ; Payback → similar move
 	learnset 30, BODY_SLAM ; Take Down → similar move
 	learnset 36, CROSS_CHOP ; Hammer Arm → similar move
+	learnset 40, CRUNCH ; non-canon
 	learnset 43, THRASH
+	learnset 46, PLAY_ROUGH ; non-canon
 	learnset 49, PAIN_SPLIT
 	learnset 56, DOUBLE_EDGE
 	learnset 62, CLOSE_COMBAT ; Superpower → similar move

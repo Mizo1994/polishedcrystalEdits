@@ -468,7 +468,7 @@ endc
 	db NO_MOVE      ; FOMANTIS
 	db CROSS_CHOP   ; LURANTIS
 	db NO_MOVE      ; STUFFUL
-	db NO_MOVE      ; BEWEAR
+	db SHADOW_SNEAK_MACH_PUNCH ; BEWEAR (Mach Punch)
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

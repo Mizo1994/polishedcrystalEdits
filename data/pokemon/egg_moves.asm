@@ -1837,6 +1837,7 @@ FomantisEggSpeciesMoves:
 
 StuffulEggSpeciesMoves:
 	dp STUFFUL, PLAIN_FORM
+	db BELLY_DRUM ; non-canon
 	db ENDURE
 	db ICE_PUNCH_ICE_FANG
 	db THUNDERPUNCH_THUNDER_FANG

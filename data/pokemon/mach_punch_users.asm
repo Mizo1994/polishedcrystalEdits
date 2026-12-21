@@ -28,4 +28,6 @@ MachPunchUsers:
 	dp LOPUNNY
 	dp PANCHAM
 	dp PANGORO
+	dp STUFFUL
+	dp BEWEAR
 	dw 0
