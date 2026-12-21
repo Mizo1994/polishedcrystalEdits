@@ -10505,6 +10505,7 @@ endc
 	learnset 33, SING_HYPNOSIS_SPORE ; Hypnosis
 	learnset 34, MYSTIC_FIRE ; TM move
 	learnset 35, CALM_MIND
+	learnset 36, HEX ; new move
 	learnset 38, PSYSHOCK ; TM move
 	learnset 40, PSYCHIC_M
 	learnset 42, ENERGY_BALL ; new move
@@ -10525,6 +10526,7 @@ endc
 	learnset 30, DAZZLINGLEAM
 	learnset 33, SING_HYPNOSIS_SPORE ; Hypnosis
 	learnset 34, MYSTIC_FIRE ; TM move
+	learnset 36, HEX ; new move
 	learnset 37, CALM_MIND
 	learnset 41, PSYSHOCK ; TM move
 	learnset 44, PSYCHIC_M
@@ -10546,6 +10548,7 @@ endc
 	learnset 30, DAZZLINGLEAM
 	learnset 33, SING_HYPNOSIS_SPORE ; Hypnosis
 	learnset 34, MYSTIC_FIRE ; TM move
+	learnset 36, HEX ; new move
 	learnset 37, CALM_MIND
 	learnset 41, PSYSHOCK ; TM move
 	learnset 46, PSYCHIC_M
