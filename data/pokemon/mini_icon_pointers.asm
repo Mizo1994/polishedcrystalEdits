@@ -465,6 +465,8 @@ MiniIconPointers:
 	mini_icon Lilligant
 	mini_icon Dewpider
 	mini_icon Araquanid
+	mini_icon Zangoose
+	mini_icon Seviper
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

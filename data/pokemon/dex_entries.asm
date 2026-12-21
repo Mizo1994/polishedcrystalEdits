@@ -5165,3 +5165,23 @@ FloetteEternalPokedexEntry::
 	page "that was given the"
 	next "power of an anci-"
 	next "ent weapon.@"
+
+SECTION "ZangoosePokedexEntry", ROMX
+ZangoosePokedexEntry::
+	db "Cat Ferret@"
+	text "It has fought"
+	next "Seviper for ages."
+	next "The scars from"
+	page "those battles"
+	next "drive it to rise"
+	next "up on its legs.@"
+
+SECTION "SeviperPokedexEntry", ROMX
+SeviperPokedexEntry::
+	db "Fang Snake@"
+	text "It whets its"
+	next "bladed tail on"
+	next "rocks. It shares"
+	page "a bitter feud"
+	next "with Zangoose"
+	next "that never ends.@"

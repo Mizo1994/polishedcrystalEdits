@@ -466,4 +466,6 @@ endc
 	db  20, 100 ; Lilligant
 	db   5,  21 ; Dewpider
 	db  22, 100 ; Araquanid
+	db  10, 100 ; Zangoose
+	db  10, 100 ; Seviper
 	assert_table_length NUM_SPECIES

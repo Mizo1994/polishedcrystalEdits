@@ -54,4 +54,5 @@ ScratchUsers:
 	dp DELPHOX
 	dp ESPURR
 	dp MEOWSTIC
+	dp ZANGOOSE
 	dw 0

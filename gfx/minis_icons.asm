@@ -2247,6 +2247,16 @@ AraquanidMini::     INCBIN "gfx/minis/araquanid.2bpp.lzp"
 AraquanidMiniMask:: INCBIN "gfx/minis/araquanid_mask.1bpp.lzp"
 AraquanidIcon::     INCBIN "gfx/icons/araquanid.2bpp.lzp"
 
+SECTION "Zangoose Mini Icon", ROMX
+ZangooseMini::     INCBIN "gfx/minis/zangoose.2bpp.lzp"
+ZangooseMiniMask:: INCBIN "gfx/minis/zangoose_mask.1bpp.lzp"
+ZangooseIcon::     INCBIN "gfx/icons/zangoose.2bpp.lzp"
+
+SECTION "Seviper Mini Icon", ROMX
+SeviperMini::     INCBIN "gfx/minis/seviper.2bpp.lzp"
+SeviperMiniMask:: INCBIN "gfx/minis/seviper_mask.1bpp.lzp"
+SeviperIcon::     INCBIN "gfx/icons/seviper.2bpp.lzp"
+
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"

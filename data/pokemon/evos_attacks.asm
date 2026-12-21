@@ -10278,6 +10278,41 @@ endc
 	learnset 57, AQUA_TAIL ; Liquidation
 	learnset 62, STICKY_WEB ; Entrainment
 
+	evos_attacks Zangoose
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 5, QUICK_ATTACK
+	learnset 8, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
+	learnset 12, METAL_CLAW
+	learnset 15, HONE_CLAWS
+	learnset 19, SLASH
+	learnset 22, COUNTER
+	learnset 26, NIGHT_SLASH
+	learnset 29, FOCUS_ENERGY
+	learnset 33, TAUNT
+	learnset 36, PROTECT
+	learnset 40, X_SCISSOR
+	learnset 43, DOUBLE_EDGE
+	learnset 47, SWORDS_DANCE
+	learnset 50, CLOSE_COMBAT
+
+	evos_attacks Seviper
+	learnset 1, WRAP
+	learnset 1, SWAGGER
+	learnset 4, BITE
+	learnset 7, LICK
+	learnset 10, POISON_STING
+	learnset 13, SCREECH
+	learnset 16, VENOSHOCK
+	learnset 19, THUNDER_WAVE_GLARE
+	learnset 22, POISON_FANG
+	learnset 25, NIGHT_SLASH
+	learnset 28, HAZE
+	learnset 31, POISON_JAB
+	learnset 34, CRUNCH
+	learnset 38, SUCKER_PUNCH
+	learnset 42, GUNK_SHOT
+
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER
 	learnset 1, REVERSAL

@@ -620,6 +620,8 @@ TaurosPaldeanWaterBitmasks: INCLUDE "gfx/pokemon/tauros_paldean_water/bitmask.as
 UrsalunaPlainBitmasks:     INCLUDE "gfx/pokemon/ursaluna_plain/bitmask.asm"
 UrsalunaBloodmoonBitmasks: INCLUDE "gfx/pokemon/ursaluna_bloodmoon/bitmask.asm"
 MeowsticFemaleBitmasks: INCLUDE "gfx/pokemon/meowstic_female/bitmask.asm"
+ZangooseBitmasks: INCLUDE "gfx/pokemon/zangoose/bitmask.asm"
+SeviperBitmasks: INCLUDE "gfx/pokemon/seviper/bitmask.asm"
 LycanrocMidnightBitmasks: INCLUDE "gfx/pokemon/lycanroc_midnight/bitmask.asm"
 LycanrocDuskBitmasks: INCLUDE "gfx/pokemon/lycanroc_dusk/bitmask.asm"
 FloetteEternalBitmasks: INCLUDE "gfx/pokemon/floette_eternal/bitmask.asm"

@@ -465,6 +465,8 @@ OverworldMonIconColors::
 	iconpal ORANGE_GREEN, PINK_GREEN ; LILLIGANT
 	iconpal GREEN_BLUE, PURPLE_RED ; DEWPIDER
 	iconpal GREEN_BLUE, PURPLE_RED ; ARAQUANID
+	iconpal TAN_WHITE, TAN_AZURE ; ZANGOOSE
+	iconpal TAN_PURPLE, TAN_BLUE ; SEVIPER
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1
