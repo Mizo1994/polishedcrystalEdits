@@ -40,15 +40,13 @@ _CheckContactMove::
 .not_ice_shard
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jr nz, .not_crabhammer
-	; Shadow Bone, Triple Arrows, Aqua Cutter and Sacred Fire (Crabhammer's
-	; slot for their users) don't make contact
+	; Shadow Bone, Triple Arrows and Aqua Cutter (Crabhammer's slot for their
+	; users) don't make contact
 	farcall CheckUserIsShadowBoneUser
 	ret c
 	farcall CheckUserIsTripleArrowsUser
 	ret c
 	farcall CheckUserIsAquaCutterUser
-	ret c
-	farcall CheckUserIsSacredFireUser
 	ret c
 	ld a, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jr .not_shadow_bone
@@ -61,6 +59,14 @@ _CheckContactMove::
 	ld a, PETAL_DANCE_AEROBLAST
 	jr .not_shadow_bone
 .not_petal_dance
+	cp POWER_WHIP_WOOD_HAMMER
+	jr nz, .not_power_whip
+	; Sacred Fire (Power Whip's slot for SacredFireUsers) doesn't make contact
+	farcall CheckUserIsSacredFireUser
+	ret c
+	ld a, POWER_WHIP_WOOD_HAMMER
+	jr .not_shadow_bone
+.not_power_whip
 	cp SEISMIC_TOSS_NIGHT_SHADE
 	jr nz, .not_seismic_toss
 	; Night Shade (Seismic Toss's slot for NightShadeUsers) doesn't make contact

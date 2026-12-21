@@ -445,7 +445,7 @@ GetMoveDesc:
 .not_hydro_pump
 	cp POWER_WHIP_WOOD_HAMMER
 	jr nz, .not_power_whip
-	; Power Whip's slot doubles as Wood Hammer
+	; Power Whip's slot doubles as Wood Hammer, Megahorn and Sacred Fire
 	farcall GetPowerWhipFormIndex
 	and a
 	ld hl, PowerWhipDescription
@@ -453,14 +453,17 @@ GetMoveDesc:
 	dec a
 	ld hl, WoodHammerDescription
 	ret z
+	dec a
 	ld hl, MegahornDescription
+	ret z
+	ld hl, SacredFireDescription
 	ret
 
 .not_power_whip
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jr nz, .not_crabhammer
-	; Crabhammer's slot doubles as Triple Arrows, Shadow Bone, Aqua Cutter,
-	; High Horsepower and Sacred Fire
+	; Crabhammer's slot doubles as Triple Arrows, Shadow Bone, Aqua Cutter and
+	; High Horsepower
 	farcall GetCrabhammerFormIndex
 	and a
 	ld hl, CrabhammerDescription
@@ -474,10 +477,7 @@ GetMoveDesc:
 	dec a
 	ld hl, AquaCutterDescription
 	ret z
-	dec a
 	ld hl, HighHorsepowerDescription
-	ret z
-	ld hl, SacredFireDescription
 	ret
 
 .not_crabhammer

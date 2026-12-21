@@ -489,7 +489,7 @@ AdjustBattleMoveType:
 	cp PETAL_DANCE_AEROBLAST
 	call z, .Aeroblast
 	ld a, [wNamedObjectIndex]
-	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	cp POWER_WHIP_WOOD_HAMMER
 	call z, .SacredFire
 	ld a, [wNamedObjectIndex]
 	cp SEISMIC_TOSS_NIGHT_SHADE
@@ -594,13 +594,18 @@ AdjustBattleMoveType:
 	ret
 
 .SacredFire:
-; Crabhammer's slot used as Sacred Fire: burns with the slot's 50% chance. The
-; slot's other variants also get here and keep their effect. Preserves de.
+; Power Whip's slot used as Sacred Fire: a 50% chance to burn. Megahorn users
+; also get here and keep the slot's plain hit. Preserves de.
 	call CheckUserIsSacredFireUser
 	ret nc
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVarAddr
 	ld [hl], EFFECT_SACRED_FIRE
+	push de
+	ld de, MOVE_CHANCE - MOVE_EFFECT
+	add hl, de
+	ld [hl], 50
+	pop de
 	ret
 
 .TwinBeam:
@@ -738,12 +743,9 @@ MoveStatVariants:
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw HighHorsepowerUsers
 	db GROUND, 95
-	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
-	dw SacredFireUsers
-	db FIRE, 95
 	db PETAL_DANCE_AEROBLAST
 	dw AeroblastUsers
-	db FLYING, 95
+	db FLYING, 90
 	db HYDRO_PUMP_ARMOR_CANNON
 	dw ArmorCannonUsers
 	db FIRE, 100
@@ -753,6 +755,9 @@ MoveStatVariants:
 	db POWER_WHIP_WOOD_HAMMER
 	dw MegahornUsers
 	db BUG, 0
+	db POWER_WHIP_WOOD_HAMMER
+	dw SacredFireUsers
+	db FIRE, 90
 	db FIRE_SPIN_INFESTATION
 	dw InfestationUsers
 	db BUG, 100
@@ -1013,7 +1018,7 @@ INCLUDE "data/moves/critical_hit_moves.asm"
 
 CheckHighCritMove::
 ; Carry if the current move has a high critical hit ratio. Crabhammer's slot
-; does, except as Shadow Bone, High Horsepower or Sacred Fire; Petal Dance's
+; does, except as Shadow Bone or High Horsepower; Petal Dance's
 ; slot does only as Aeroblast; Drill Peck's slot does, except as Meteor Mash or
 ; Raging Bull; Flame Charge's slot does only as Esper Wing; Mud-Slap's slot
 ; does only as Twin Beam.
@@ -1048,15 +1053,12 @@ CheckHighCritMove::
 	ret nc
 	call CheckUserIsHighHorsepowerUser
 	ccf
-	ret nc
-	call CheckUserIsSacredFireUser
-	ccf
 	ret
 
 CheckUserUsesTripleArrows:
 ; Carry if the current move is Crabhammer's slot used for a move with the 30%
-; flinch chance: Triple Arrows and plain Crabhammer, but not Shadow Bone,
-; Aqua Cutter or Sacred Fire. High Horsepower users also get carry here;
+; flinch chance: Triple Arrows and plain Crabhammer, but not Shadow Bone or
+; Aqua Cutter. High Horsepower users also get carry here;
 ; their chance is 20% (see BattleCommand_posthiteffects).
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
@@ -1074,11 +1076,6 @@ CheckUserUsesTripleArrows:
 	pop bc
 	jr c, .no
 	ld hl, AquaCutterUsers
-	push bc
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	jr c, .no
-	ld hl, SacredFireUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr c, .no
 	scf
@@ -1717,8 +1714,6 @@ MoveNameVariants:
 	dw TripleArrowsUsers, .TripleArrows
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw HighHorsepowerUsers, .HighHorsepower
-	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
-	dw SacredFireUsers, .SacredFire
 	db PETAL_DANCE_AEROBLAST
 	dw AeroblastUsers, .Aeroblast
 	db HYDRO_PUMP_ARMOR_CANNON
@@ -1729,6 +1724,8 @@ MoveNameVariants:
 	dw WoodHammerUsers, .WoodHammer
 	db POWER_WHIP_WOOD_HAMMER
 	dw MegahornUsers, .Megahorn
+	db POWER_WHIP_WOOD_HAMMER
+	dw SacredFireUsers, .SacredFire
 	db FIRE_PUNCH_FIRE_FANG
 	dw ElemFangUsers, .FireFang
 	db ICE_PUNCH_ICE_FANG
@@ -1989,7 +1986,7 @@ GetFlameChargeFormIndex::
 
 GetCrabhammerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Crabhammer, 1 Triple Arrows,
-; 2 Shadow Bone, 3 Aqua Cutter, 4 High Horsepower, 5 Sacred Fire.
+; 2 Shadow Bone, 3 Aqua Cutter, 4 High Horsepower.
 	ld a, [wListMovesSpecies]
 	ld c, a
 	ld a, [wListMovesForm]
@@ -2012,22 +2009,16 @@ GetCrabhammerFormIndex::
 	pop bc
 	ld a, 3
 	ret c
-	push bc
 	ld hl, HighHorsepowerUsers
 	call GetSpeciesAndFormIndexFromHL
-	pop bc
 	ld a, 4
-	ret c
-	ld hl, SacredFireUsers
-	call GetSpeciesAndFormIndexFromHL
-	ld a, 5
 	ret c
 	xor a
 	ret
 
 GetPowerWhipFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Power Whip, 1 Wood Hammer,
-; 2 Megahorn.
+; 2 Megahorn, 3 Sacred Fire.
 	ld a, [wListMovesSpecies]
 	ld c, a
 	ld a, [wListMovesForm]
@@ -2038,9 +2029,15 @@ GetPowerWhipFormIndex::
 	pop bc
 	ld a, 1
 	ret c
+	push bc
 	ld hl, MegahornUsers
 	call GetSpeciesAndFormIndexFromHL
+	pop bc
 	ld a, 2
+	ret c
+	ld hl, SacredFireUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 3
 	ret c
 	xor a
 	ret
@@ -2287,9 +2284,6 @@ CheckBattleAnimSubstitution::
 	call .check_species_list
 	ld de, ANIM_HIGH_HORSEPOWER
 	ld hl, HighHorsepowerUsers
-	call .check_species_list
-	ld de, ANIM_SACRED_FIRE
-	ld hl, SacredFireUsers
 	jp .check_species_list
 .not_crabhammer
 	cp PETAL_DANCE_AEROBLAST
@@ -2312,6 +2306,9 @@ CheckBattleAnimSubstitution::
 	call .check_species_list
 	ld de, ANIM_MEGAHORN
 	ld hl, MegahornUsers
+	call .check_species_list
+	ld de, ANIM_SACRED_FIRE
+	ld hl, SacredFireUsers
 	jp .check_species_list
 .not_power_whip
 	cp INFERNAL_PARADE_BITTER_MALICE

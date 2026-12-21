@@ -6195,7 +6195,7 @@ evos_attacks Smeargle
 	learnset 71, FIRE_BLAST
 	learnset 78, CALM_MIND
 	learnset 85, FLARE_BLITZ_WAVE_CRASH ; Eruption → event move
-	learnset 92, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Sacred Fire
+	learnset 92, POWER_WHIP_WOOD_HAMMER ; Sacred Fire
 	learnset 99, HIDDEN_POWER ; TM move
 
 	evos_attacks Suicune
@@ -6323,7 +6323,7 @@ evos_attacks Smeargle
 	learnset 37, FIRE_BLAST
 	learnset 43, SOLAR_BEAM ; Sacred Fire → Solar Beam
 	learnset 47, CAPTIVATE
-	learnset 50, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Sacred Fire
+	learnset 50, POWER_WHIP_WOOD_HAMMER ; Sacred Fire
 	learnset 57, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 61, HEALINGLIGHT ; new move
 	learnset 65, SAFEGUARD

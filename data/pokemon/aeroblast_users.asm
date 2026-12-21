@@ -1,4 +1,4 @@
-; Petal Dance's slot is Aeroblast (Flying, 95% accurate, high crit ratio, a
+; Petal Dance's slot is Aeroblast (Flying, 90% accurate, high crit ratio, a
 ; single hit without rampaging, no contact) for these Pokemon. None of them can
 ; learn Petal Dance. The whole Togepi line is here so the move survives
 ; evolution.

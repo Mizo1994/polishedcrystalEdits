@@ -226,7 +226,7 @@
 	const BUG_BUZZ      ; $da
 	const SAFEGUARD     ; $db
 	const PAIN_SPLIT    ; $dc
-	const FREE_SLOT_2   ; $dd (unused; was Sacred Fire, now in Crabhammer's slot)
+	const FREE_SLOT_2   ; $dd (unused; was Sacred Fire, now in Power Whip's slot)
 	const MAGNITUDE     ; $de
 	const DYNAMICPUNCH  ; $df
 	const MYSTIC_FIRE   ; $e0 (was Megahorn, which now shares Power Whip's slot)
@@ -345,7 +345,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_PARABOLIC_CHARGE   ; (Giga Drain move ID, Parabolic Charge users)
 	const ANIM_LIGHT_OF_RUIN      ; (Zap Cannon move ID, Light of Ruin users)
 	const ANIM_GRASSWHISTLE       ; (Sing move ID, GrassWhistle users)
-	const ANIM_SACRED_FIRE        ; (Crabhammer move ID, Sacred Fire users)
+	const ANIM_SACRED_FIRE        ; (Power Whip move ID, Sacred Fire users)
 	const ANIM_AEROBLAST          ; (Petal Dance move ID, Aeroblast users)
 
 	const ANIM_SLP                ; $10a
