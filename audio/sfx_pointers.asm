@@ -229,4 +229,5 @@ SFX:
 	fardw Sfx_BoomburstRoar
 	fardw Sfx_BoomburstBlast
 	fardw Sfx_Tailwind
+	fardw Sfx_WyvernCry
 	assert_table_length NUM_SFX

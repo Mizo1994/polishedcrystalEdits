@@ -107,6 +107,7 @@ AnimObjGFX:
 	battleanimgfx  8, AnimObjLuminaCrashGFX
 	battleanimgfx 31, AnimObjSpellbindGFX
 	battleanimgfx 16, AnimObjGearGFX
+	battleanimgfx 43, AnimObjWyvernWingsGFX
 	battleanimgfx 16, AnimObjBigBubbleGFX
 	battleanimgfx  4, AnimObjExclamationGFX
 	battleanimgfx  4, AnimObjCottonGFX

@@ -228,4 +228,5 @@
 	const SFX_BOOMBURST_ROAR              ; de
 	const SFX_BOOMBURST_BLAST             ; df
 	const SFX_TAILWIND                    ; e0
+	const SFX_WYVERN_CRY                  ; e1
 DEF NUM_SFX EQU const_value

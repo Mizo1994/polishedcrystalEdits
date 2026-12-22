@@ -316,6 +316,9 @@ BattleAnimOAMData:
 	battleanimoam $08, 16, .OAMData_Gear1         ; BATTLEANIMOAMSET_GEAR_1
 	battleanimoam $00, 16, .OAMData_Gear2         ; BATTLEANIMOAMSET_GEAR_2
 	battleanimoam $0c, 16, .OAMData_Gear1         ; BATTLEANIMOAMSET_GEAR_3
+	battleanimoam $00, 13, .OAMData_WyvernWings1 ; BATTLEANIMOAMSET_WYVERN_WINGS_1
+	battleanimoam $0d, 15, .OAMData_WyvernWings2 ; BATTLEANIMOAMSET_WYVERN_WINGS_2
+	battleanimoam $1c, 15, .OAMData_WyvernWings3 ; BATTLEANIMOAMSET_WYVERN_WINGS_3
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
@@ -2035,3 +2038,52 @@ BattleAnimOAMData:
 	dbsprite  -1,   1, 0, 0, $02, OAM_XFLIP | OAM_YFLIP
 	dbsprite   0,   1, 0, 0, $01, OAM_XFLIP | OAM_YFLIP
 	dbsprite   1,   1, 0, 0, $00, OAM_XFLIP | OAM_YFLIP
+
+.OAMData_WyvernWings1:
+	dbsprite   1,  -3, 0, 4, $00, $0
+	dbsprite   2,  -3, 0, 4, $01, $0
+	dbsprite   0,  -2, 0, 4, $02, $0
+	dbsprite   1,  -2, 0, 4, $03, $0
+	dbsprite   2,  -2, 0, 4, $04, $0
+	dbsprite   0,  -1, 0, 4, $05, $0
+	dbsprite   1,  -1, 0, 4, $06, $0
+	dbsprite   2,  -1, 0, 4, $07, $0
+	dbsprite   3,  -1, 0, 4, $08, $0
+	dbsprite   0,   0, 0, 4, $09, $0
+	dbsprite   1,   0, 0, 4, $0a, $0
+	dbsprite   2,   0, 0, 4, $0b, $0
+	dbsprite   0,   1, 0, 4, $0c, $0
+
+.OAMData_WyvernWings2:
+	dbsprite   2,  -3, 0, 4, $00, $0
+	dbsprite   3,  -3, 0, 4, $01, $0
+	dbsprite   4,  -3, 0, 4, $02, $0
+	dbsprite   1,  -2, 0, 4, $03, $0
+	dbsprite   2,  -2, 0, 4, $04, $0
+	dbsprite   3,  -2, 0, 4, $05, $0
+	dbsprite   4,  -2, 0, 4, $06, $0
+	dbsprite   0,  -1, 0, 4, $07, $0
+	dbsprite   1,  -1, 0, 4, $08, $0
+	dbsprite   2,  -1, 0, 4, $09, $0
+	dbsprite   3,  -1, 0, 4, $0a, $0
+	dbsprite   0,   0, 0, 4, $0b, $0
+	dbsprite   1,   0, 0, 4, $0c, $0
+	dbsprite   2,   0, 0, 4, $0d, $0
+	dbsprite   0,   1, 0, 4, $0e, $0
+
+.OAMData_WyvernWings3:
+	dbsprite   1,  -2, 0, 4, $00, $0
+	dbsprite   2,  -2, 0, 4, $01, $0
+	dbsprite   3,  -2, 0, 4, $02, $0
+	dbsprite   0,  -1, 0, 4, $03, $0
+	dbsprite   1,  -1, 0, 4, $04, $0
+	dbsprite   2,  -1, 0, 4, $05, $0
+	dbsprite   3,  -1, 0, 4, $06, $0
+	dbsprite   4,  -1, 0, 4, $07, $0
+	dbsprite   0,   0, 0, 4, $08, $0
+	dbsprite   1,   0, 0, 4, $09, $0
+	dbsprite   2,   0, 0, 4, $0a, $0
+	dbsprite   3,   0, 0, 4, $0b, $0
+	dbsprite   4,   0, 0, 4, $0c, $0
+	dbsprite   1,   1, 0, 4, $0d, $0
+	dbsprite   3,   1, 0, 4, $0e, $0

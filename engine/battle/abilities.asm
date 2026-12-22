@@ -1196,7 +1196,7 @@ WindRiderTailwindAbility:
 	ld a, [wEnemyTailwindCount]
 	ld hl, wEnemyAtkLevel
 .got_tailwind
-	and a
+	and SIDE_TAILWIND
 	ret z
 	ld a, [hl]
 	cp MAX_STAT_LEVEL

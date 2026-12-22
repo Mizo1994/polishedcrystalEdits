@@ -390,7 +390,7 @@ GetSpeed::
 	jr z, .got_tailwind
 	ld a, [wEnemyTailwindCount]
 .got_tailwind
-	and a
+	and SIDE_TAILWIND
 	ln a, 2, 1 ; x2
 	call nz, MultiplyAndDivide
 
