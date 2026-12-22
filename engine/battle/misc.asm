@@ -95,6 +95,15 @@ _CheckContactMove::
 	ld a, ICICLE_CRASH
 	jr .not_shadow_bone
 .not_icicle_crash
+	cp FIRE_SPIN_INFESTATION
+	jr nz, .not_fire_spin
+	; Infestation (Fire Spin's slot for InfestationUsers) makes contact
+	farcall CheckUserIsInfestationUser
+	ccf
+	ret nc
+	ld a, FIRE_SPIN_INFESTATION
+	jr .not_shadow_bone
+.not_fire_spin
 	cp FLAME_CHARGE_ESPER_WING
 	jr nz, .not_shadow_bone
 	; Esper Wing (Flame Charge's slot for EsperWingUsers) doesn't make contact

@@ -329,6 +329,13 @@ CheckUserIsBlazeKickUser::
 	ld hl, BlazeKickUsers
 	jr _CheckMoveUserInList
 
+CheckUserIsInfestationUser::
+; Carry if the Pokemon using the current move is an Infestation user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, InfestationUsers
+	jr _CheckMoveUserInList
+
 CheckUserIsTropKickUser::
 ; Carry if the Pokemon using the current move is a Trop Kick user.
 ; Preserves bc, de and hl.
@@ -1707,7 +1714,8 @@ CheckUserMoveIsSound::
 ; sound moves unless the user uses them as Hypnosis, Confuse Ray or Sweet Kiss.
 ; Quiver Dance's slot is a sound move only as Wyvern Cry, Fiery Dance's only as
 ; Overdrive, and Future Sight's only as Boomburst.
-; Roar's slot is one except as Spellbind.
+; Roar's slot is one except as Spellbind, and Infernal Parade's is one only as
+; Buzzy Buzz.
 ; Preserves bc, de and hl.
 	push hl
 	push de
@@ -1724,6 +1732,8 @@ CheckUserMoveIsSound::
 	jr z, .roar
 	cp FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	jr z, .future_sight
+	cp INFERNAL_PARADE_BITTER_MALICE
+	jr z, .infernal_parade
 	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	jr nz, .not_quiver_dance
 	call .GetUserSpecies
@@ -1756,6 +1766,13 @@ CheckUserMoveIsSound::
 .future_sight
 	call .GetUserSpecies
 	ld hl, BoomburstUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr .done
+
+.infernal_parade
+	; Infernal Parade's slot is a sound move only as Buzzy Buzz
+	call .GetUserSpecies
+	ld hl, EeveePartnerMoveUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr .done
 

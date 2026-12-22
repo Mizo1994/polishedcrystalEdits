@@ -1614,8 +1614,8 @@ BouncyBubbleDescription:
 	done
 
 BuzzyBuzzDescription:
-	text "A jolt that always"
-	next "paralyzes."
+	text "A buzzing jolt that"
+	next "always paralyzes."
 	done
 
 SizzlySlideDescription:
