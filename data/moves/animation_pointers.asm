@@ -387,6 +387,7 @@ endc
 	fardw2 BattleAnim2_NobleRoar
 	fardw2 BattleAnim2_MagnetRise
 	fardw2 BattleAnim2_Aromatherapy
+	fardw2 BattleAnim2_PlasmaFists
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

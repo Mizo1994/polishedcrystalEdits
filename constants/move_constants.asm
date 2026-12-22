@@ -70,7 +70,7 @@
 	const AURORA_BEAM   ; $3e
 	const HYPER_BEAM    ; $3f
 	const PECK          ; $40
-	const DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; $41 (Leaf Blade, Meteor Mash or Raging Bull for some Pokemon)
+	const DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; $41 (Leaf Blade, Meteor Mash, Raging Bull or Plasma Fists for some Pokemon)
 	const CLOSE_COMBAT  ; $42
 	const LOW_KICK      ; $43
 	const COUNTER       ; $44
@@ -392,6 +392,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_NOBLE_ROAR         ; (Growl move ID, Noble Roar users)
 	const ANIM_MAGNET_RISE        ; (Tailwind move ID, Magnet Rise users)
 	const ANIM_AROMATHERAPY       ; (Heal Bell move ID, Aromatherapy users)
+	const ANIM_PLASMA_FISTS       ; (Drill Peck move ID, Plasma Fists users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e
