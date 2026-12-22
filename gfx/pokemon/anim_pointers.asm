@@ -486,6 +486,9 @@ AnimationPointers:
 	dw PawmiAnimation
 	dw PawmoAnimation
 	dw PawmotAnimation
+	dw SprigatitoAnimation
+	dw FloragatoAnimation
+	dw MeowscaradaAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation

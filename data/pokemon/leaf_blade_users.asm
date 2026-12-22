@@ -26,4 +26,5 @@ LeafBladeUsers:
 	dp TREECKO
 	dp GROVYLE
 	dp SCEPTILE
+	dp MEOWSCARADA
 	dw 0

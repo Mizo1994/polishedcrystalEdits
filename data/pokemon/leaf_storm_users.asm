@@ -44,4 +44,7 @@ LeafStormUsers:
 	dp TREECKO
 	dp GROVYLE
 	dp SCEPTILE
+	dp SPRIGATITO
+	dp FLORAGATO
+	dp MEOWSCARADA
 	dw 0

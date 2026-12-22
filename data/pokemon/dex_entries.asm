@@ -5286,6 +5286,36 @@ PawmotPokedexEntry::
 	next "restart a fallen"
 	next "friend's heart.@"
 
+SECTION "SprigatitoPokedexEntry", ROMX
+SprigatitoPokedexEntry::
+	db "Grass Cat@"
+	text "Its fluffy fur is"
+	next "much like plants."
+	next "Kneading with its"
+	page "paws gives off a"
+	next "sweet scent that"
+	next "dazes those near.@"
+
+SECTION "FloragatoPokedexEntry", ROMX
+FloragatoPokedexEntry::
+	db "Grass Cat@"
+	text "It hides a vine in"
+	next "its long fur, and"
+	next "swings the flower"
+	page "bud at the end to"
+	next "pummel its foes."
+	next "It's very fickle.@"
+
+SECTION "MeowscaradaPokedexEntry", ROMX
+MeowscaradaPokedexEntry::
+	db "Magician@"
+	text "Light bending off"
+	next "its cape makes the"
+	next "flower look like"
+	page "it's floating. It"
+	next "sticks this bomb"
+	next "on foes unseen.@"
+
 SECTION "LycanrocMidnightPokedexEntry", ROMX
 LycanrocMidnightPokedexEntry::
 	db "Wolf@"

@@ -497,6 +497,9 @@ EvosAttacksPointers::
 	evos_attacks_ptr PawmiEvosAttacks
 	evos_attacks_ptr PawmoEvosAttacks
 	evos_attacks_ptr PawmotEvosAttacks
+	evos_attacks_ptr SprigatitoEvosAttacks
+	evos_attacks_ptr FloragatoEvosAttacks
+	evos_attacks_ptr MeowscaradaEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks

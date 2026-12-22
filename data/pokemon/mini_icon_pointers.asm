@@ -490,6 +490,9 @@ MiniIconPointers:
 	mini_icon Pawmi
 	mini_icon Pawmo
 	mini_icon Pawmot
+	mini_icon Sprigatito
+	mini_icon Floragato
+	mini_icon Meowscarada
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

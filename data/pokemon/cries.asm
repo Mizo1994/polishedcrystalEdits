@@ -493,4 +493,7 @@ PokemonCries::
 	mon_cry CRY_PICHU,         $040,   $100 ; Pawmi
 	mon_cry CRY_RAICHU,        $0a0,   $090 ; Pawmo
 	mon_cry CRY_RAICHU,        -$020,  $0c0 ; Pawmot
+	mon_cry CRY_GLACEON,       $0c0,   $0a0 ; Sprigatito
+	mon_cry CRY_LEAFEON,       $080,   $180 ; Floragato
+	mon_cry CRY_LEAFEON,       -$060,  $240 ; Meowscarada
 	assert_table_length NUM_SPECIES

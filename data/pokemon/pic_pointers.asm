@@ -490,6 +490,9 @@ PokemonPicPointers::
 	pics Pawmi
 	pics Pawmo
 	pics Pawmot
+	pics Sprigatito
+	pics Floragato
+	pics Meowscarada
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

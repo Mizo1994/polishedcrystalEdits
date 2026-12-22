@@ -11641,6 +11641,64 @@ endc
 	learnset 60, THUNDER ; Double Shock → Thunder
 	learnset 62, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Plasma Fists (non-canon)
 
+	evos_attacks Sprigatito
+	evo_data EVOLVE_LEVEL, 16, FLORAGATO
+	learnset 1, TACKLE_SCRATCH ; Scratch
+	learnset 1, LEER ; Tail Whip → similar move
+	learnset 1, ABSORB ; Leafage → similar move
+	learnset 7, BITE
+	learnset 10, HONE_CLAWS
+	learnset 13, RAZOR_LEAF ; Magical Leaf → similar move
+	learnset 15, QUICK_ATTACK
+	learnset 17, SEED_BOMB
+	learnset 19, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 21, U_TURN
+	learnset 25, LEECH_SEED ; Worry Seed → egg move
+	learnset 28, SLASH
+	learnset 32, ENERGY_BALL
+	learnset 36, PLAY_ROUGH
+
+	evos_attacks Floragato
+	evo_data EVOLVE_LEVEL, 36, MEOWSCARADA
+	learnset 1, TACKLE_SCRATCH ; Scratch
+	learnset 1, LEER ; Tail Whip → similar move
+	learnset 1, ABSORB ; Leafage → similar move
+	learnset 7, BITE
+	learnset 10, HONE_CLAWS
+	learnset 13, RAZOR_LEAF ; Magical Leaf → similar move
+	learnset 15, QUICK_ATTACK
+	learnset 18, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 20, SEED_BOMB
+	learnset 24, U_TURN
+	learnset 28, LEECH_SEED ; Worry Seed → egg move
+	learnset 33, SLASH
+	learnset 38, ENERGY_BALL
+	learnset 42, PLAY_ROUGH
+	learnset 46, OVERHEAT_LEAF_DRACO ; Leaf Storm
+
+	evos_attacks Meowscarada
+	learnset 1, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; evolution move (Flower Trick → Leaf Blade)
+	learnset 1, TRICK
+	learnset 1, DOUBLE_TEAM
+	learnset 1, TACKLE_SCRATCH ; Scratch
+	learnset 1, LEER ; Tail Whip → similar move
+	learnset 1, ABSORB ; Leafage → similar move
+	learnset 7, BITE
+	learnset 10, HONE_CLAWS
+	learnset 13, RAZOR_LEAF ; Magical Leaf → similar move
+	learnset 15, QUICK_ATTACK
+	learnset 18, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 20, SEED_BOMB
+	learnset 24, U_TURN
+	learnset 29, LEECH_SEED ; Worry Seed → egg move
+	learnset 33, SLASH
+	learnset 38, NIGHT_SLASH
+	learnset 42, ENERGY_BALL
+	learnset 47, PLAY_ROUGH
+	learnset 52, KNOCK_OFF
+	learnset 58, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade (for Grassy Terrain)
+	learnset 64, OVERHEAT_LEAF_DRACO ; Leaf Storm
+
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER
 	learnset 1, REVERSAL

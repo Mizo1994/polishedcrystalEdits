@@ -490,6 +490,9 @@ endc
 	db NO_MOVE      ; PAWMI
 	db FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; PAWMO (Comet Punch for Arm Thrust)
 	db DRAIN_PUNCH  ; PAWMOT (for Revival Blessing)
+	db NO_MOVE      ; SPRIGATITO
+	db NO_MOVE      ; FLORAGATO
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; MEOWSCARADA (Leaf Blade for Flower Trick)
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

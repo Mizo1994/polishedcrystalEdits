@@ -487,6 +487,9 @@ FootprintPointers::
 	fardw PichuFootprint
 	fardw PikachuFootprint
 	fardw RaichuFootprint
+	fardw MeowthFootprint
+	fardw MeowthFootprint
+	fardw PersianFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint
