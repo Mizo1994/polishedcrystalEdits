@@ -828,6 +828,13 @@ DefenseUp2:
 	forceraisestat $10 | DEFENSE
 	endmove
 
+DefenseUp3:
+	checkobedience
+	usedmovetext
+	doturn
+	forceraisestat $20 | DEFENSE
+	endmove
+
 SpeedUp2:
 	checkobedience
 	usedmovetext
@@ -840,6 +847,13 @@ SpecialAttackUp2:
 	usedmovetext
 	doturn
 	forceraisestat $10 | SP_ATTACK
+	endmove
+
+SpecialAttackUp3:
+	checkobedience
+	usedmovetext
+	doturn
+	forceraisestat $20 | SP_ATTACK
 	endmove
 
 SpecialDefenseUp2:

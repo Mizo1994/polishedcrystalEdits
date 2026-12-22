@@ -1,5 +1,5 @@
 ; Captivate is a shared move slot: Eerie Impulse (Electric, otherwise the same
-; move) for these Pokemon. Mew is left out because it learns Captivate.
+; move, but a sound move) for these Pokemon. Mew is left out because it learns Captivate.
 
 EerieImpulseUsers:
 	dp PIKACHU
@@ -32,5 +32,6 @@ EerieImpulseUsers:
 	dp LUXRAY
 	dp EMOLGA
 	dp DEDENNE
-	dp TOXTRICITY
+	dp TOXEL
+	dp TOXTRICITY ; both forms
 	dw 0

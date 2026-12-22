@@ -4728,6 +4728,7 @@ EvosAttacks2::
 	learnset 45, ICE_BEAM ; Hydro Pump → TM move
 	learnset 47, HYDRO_PUMP_ARMOR_CANNON ; Ion Deluge → Hydro Pump
 	learnset 50, LIGHT_SCREEN ; Charge → event move
+	learnset 54, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Tail Glow; new move
 
 	evos_attacks Lanturn
 	learnset 1, WATER_GUN ; Bubble → Water Gun
@@ -4751,6 +4752,7 @@ EvosAttacks2::
 	learnset 51, ICE_BEAM ; Hydro Pump → TM move
 	learnset 54, HYDRO_PUMP_ARMOR_CANNON ; Ion Deluge → Hydro Pump
 	learnset 58, LIGHT_SCREEN ; Charge → event move
+	learnset 62, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Tail Glow; new move
 
 	evos_attacks Pichu
 	evo_data EVOLVE_HAPPINESS, TR_ANYTIME, PIKACHU
@@ -4912,11 +4914,12 @@ EvosAttacks2::
 	learnset 28, CAPTIVATE ; Eerie Impulse (egg move)
 	learnset 29, POWER_GEM
 	learnset 32, THUNDERBOLT ; Discharge → TM move
-	learnset 36, SAFEGUARD ; Cotton Guard → egg move
+	learnset 36, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Cotton Guard
 	learnset 38, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 39, DAZZLINGLEAM ; Signal Beam → new move
 	learnset 43, LIGHT_SCREEN
 	learnset 46, THUNDER
+	learnset 52, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Tail Glow; new move
 
 	evos_attacks Flaaffy
 if DEF(FAITHFUL)
@@ -4938,10 +4941,11 @@ endc
 	learnset 34, POWER_GEM
 	learnset 38, THUNDERBOLT ; Discharge → TM move
 	learnset 40, SIGNAL_BEAM ; SIGNAL BEAM
-	learnset 43, SAFEGUARD ; Cotton Guard → egg move
+	learnset 43, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Cotton Guard
 	learnset 47, DAZZLINGLEAM ; Signal Beam → new move
 	learnset 52, LIGHT_SCREEN
 	learnset 56, THUNDER
+	learnset 60, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Tail Glow; new move
 
 	evos_attacks Ampharos
 	learnset 1, THUNDERPUNCH_THUNDER_FANG ; evolution move
@@ -4961,11 +4965,12 @@ endc
 	learnset 36, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 40, THUNDERBOLT ; Discharge → TM move
 	learnset 43, SIGNAL_BEAM ; SIGNAL BEAM
-	learnset 46, SAFEGUARD ; Cotton Guard → egg move
+	learnset 46, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Cotton Guard
 	learnset 51, DAZZLINGLEAM ; Signal Beam → new move
 	learnset 57, LIGHT_SCREEN
 	learnset 62, THUNDER
 	learnset 65, DRAGON_PULSE_POLLEN_PUFF
+	learnset 68, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Tail Glow; new move
 	learnset 71, OUTRAGE ; HGSS tutor move
 	learnset 78, OVERHEAT_LEAF_DRACO
 
@@ -5141,6 +5146,7 @@ endc
 	learnset 39, ENCORE ; Rage Powder → egg move
 	learnset 44, AGILITY_ROCK_POLISH ; Cotton Spore → GSC event move
 	learnset 45, OVERHEAT_LEAF_DRACO
+	learnset 47, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Cotton Guard
 	learnset 49, U_TURN
 	learnset 54, AMNESIA ; Worry Seed → egg move
 	learnset 59, GIGA_DRAIN_PARABOLIC_CHARGE
@@ -9204,6 +9210,7 @@ endc
 	learnset 19, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 22, HAZE
 	learnset 28, HEAL_BELL
+	learnset 31, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Cotton Guard
 	learnset 34, TAILWIND ; new move
 	learnset 37, DRAGON_PULSE_POLLEN_PUFF
 	learnset 40, PERISH_SONG
@@ -9221,6 +9228,7 @@ endc
 	learnset 1, HEAL_BELL
 	learnset 19, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 36, TAILWIND ; new move
+	learnset 38, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Cotton Guard
 	learnset 40, DRAGON_PULSE_POLLEN_PUFF
 	learnset 46, PERISH_SONG
 	learnset 52, MOONBLAST
@@ -9270,6 +9278,7 @@ endc
 	learnset 33, AGILITY_ROCK_POLISH
 	learnset 36, DOUBLE_KICK
 	learnset 39, DIZZY_PUNCH ; Trop Kick (non-canon)
+	learnset 41, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Cotton Guard
 	learnset 43, CHARM
 	learnset 46, ATTRACT
 	learnset 53, ACROBATICS
@@ -9288,6 +9297,7 @@ endc
 	learnset 33, AGILITY_ROCK_POLISH
 	learnset 36, DOUBLE_KICK
 	learnset 39, DIZZY_PUNCH ; Trop Kick (non-canon)
+	learnset 41, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Cotton Guard
 	learnset 43, CHARM
 	learnset 46, ATTRACT
 	learnset 48, PLAY_ROUGH ; Thunder Kick (non-canon)
@@ -10211,7 +10221,7 @@ endc
 	learnset 27, CHARM
 	learnset 30, DRAINING_KISS
 	learnset 33, ENERGY_BALL
-	learnset 36, BARRIER_IRON_DEFENSE_ACID_ARMOR
+	learnset 36, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Cotton Guard
 	learnset 39, SUNNY_DAY
 	learnset 42, MOONBLAST
 	learnset 45, SOLAR_BEAM
@@ -10234,6 +10244,7 @@ endc
 	learnset 28, DRAINING_KISS
 	learnset 28, TAILWIND ; new move
 	learnset 37, ENERGY_BALL
+	learnset 42, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Cotton Guard
 	learnset 46, HURRICANE
 	learnset 50, MOONBLAST
 
@@ -11165,11 +11176,13 @@ endc
 	learnset 8, THUNDER_WAVE_GLARE ; Nuzzle → similar move
 	learnset 10, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Supersonic; new move
 	learnset 12, REVERSAL ; Flail → similar move
+	learnset 14, CAPTIVATE ; Eerie Impulse; evolution's move
 	learnset 16, CHARM ; Tearful Look → TM move
 	learnset 20, SPARK ; new move
 	learnset 24, ENCORE ; TM move
 	learnset 28, SING_HYPNOSIS_SPORE ; Sing; new move
 	learnset 34, HEX ; new move
+	learnset 38, TELEPORT ; Parting Shot; new move
 	learnset 42, SLUDGE_BOMB ; new move
 	learnset 48, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear; new move
 	learnset 54, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst; new move
@@ -11192,6 +11205,7 @@ endc
 	learnset 24, SCREECH
 	learnset 26, ENCORE ; TM move
 	learnset 28, SWAGGER
+	learnset 30, TELEPORT ; Parting Shot; new move
 	learnset 32, TOXIC
 	learnset 34, HEX ; TR move
 	learnset 36, VOLT_SWITCH ; Discharge → TM move
@@ -11521,6 +11535,7 @@ endc
 	learnset 24, SCREECH
 	learnset 26, ENCORE ; TM move
 	learnset 28, SWAGGER
+	learnset 30, TELEPORT ; Parting Shot; new move
 	learnset 32, TOXIC
 	learnset 34, HEX ; TR move
 	learnset 36, VOLT_SWITCH ; Discharge → TM move

@@ -594,7 +594,7 @@ GetMoveDesc:
 	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	jr nz, .not_quiver_dance
 	; Quiver Dance's slot doubles as Victory Dance, No Retreat, Wyvern Cry,
-	; Dragon Cheer and Shift Gear
+	; Dragon Cheer, Shift Gear and Tail Glow
 	farcall GetQuiverDanceFormIndex
 	and a
 	ld hl, QuiverDanceDescription
@@ -611,7 +611,10 @@ GetMoveDesc:
 	dec a
 	ld hl, DragonCheerDescription
 	ret z
+	dec a
 	ld hl, ShiftGearDescription
+	ret z
+	ld hl, TailGlowDescription
 	ret
 
 .not_quiver_dance
@@ -927,13 +930,16 @@ GetMoveDesc:
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
 	jr nz, .regular
-	; Barrier's slot doubles as Iron Defense and Acid Armor
+	; Barrier's slot doubles as Iron Defense, Acid Armor and Cotton Guard
 	farcall GetBarrierFormIndex
 	dec a
 	ld hl, IronDefenseDescription
 	ret z
 	dec a
 	ld hl, AcidArmorDescription
+	ret z
+	dec a
+	ld hl, CottonGuardDescription
 	ret z
 	ld hl, BarrierDescription
 	ret

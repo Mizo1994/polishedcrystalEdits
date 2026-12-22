@@ -656,6 +656,11 @@ BarrierDescription:
 	next "user's Defense."
 	done
 
+CottonGuardDescription:
+	text "Fluffy cotton that"
+	next "vastly ups Defense."
+	done
+
 AgilityDescription:
 	text "Sharply raises the"
 	next "user's Speed."
@@ -1515,6 +1520,11 @@ InfestationDescription:
 QuiverDanceDescription:
 	text "Raises Sp.Atk,"
 	next "Sp.Def, and Speed."
+	done
+
+TailGlowDescription:
+	text "Flashing light that"
+	next "vastly ups Sp.Atk."
 	done
 
 VictoryDanceDescription:

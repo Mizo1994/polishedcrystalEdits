@@ -377,6 +377,8 @@ endc
 	fardw2 BattleAnim2_BodyPress
 	fardw2 BattleAnim2_StrengthSap
 	fardw2 BattleAnim2_EerieImpulse
+	fardw2 BattleAnim2_CottonGuard
+	fardw2 BattleAnim2_TailGlow
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

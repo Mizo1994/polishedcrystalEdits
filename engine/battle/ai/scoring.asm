@@ -100,6 +100,10 @@ AI_Setup:
 	jr .statup
 
 .not_curse
+	cp EFFECT_DEFENSE_UP_3
+	jr z, .statup
+	cp EFFECT_SP_ATK_UP_3
+	jr z, .statup
 	cp EFFECT_ATTACK_UP
 	jr c, .checkmove
 	cp EFFECT_ATTACK_DOWN

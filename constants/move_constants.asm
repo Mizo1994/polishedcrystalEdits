@@ -382,6 +382,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_BODY_PRESS         ; (FOUL_PLAY move ID, BodyPress users)
 	const ANIM_STRENGTH_SAP       ; (TRICK move ID, StrengthSap users)
 	const ANIM_EERIE_IMPULSE      ; (CAPTIVATE move ID, EerieImpulse users)
+	const ANIM_COTTON_GUARD       ; (Barrier move ID, Cotton Guard users)
+	const ANIM_TAIL_GLOW          ; (Quiver Dance move ID, Tail Glow users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

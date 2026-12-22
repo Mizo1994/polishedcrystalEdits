@@ -3924,3 +3924,93 @@ BattleAnim2_EerieImpulse:
 	anim_bgp $e4
 	anim_wait 8
 	anim_ret
+
+BattleAnim2_CottonGuard:
+	; Barrier's slot for Cotton Guard users: tufts of cotton drift down onto the
+	; user and pile up around it, then it glints from inside the padding
+	anim_2gfx ANIM_GFX_COTTON, ANIM_GFX_SHINE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_COTTON
+	anim_sound 0, 0, SFX_SWEET_SCENT
+	anim_obj ANIM_OBJ_COTTON_FALL, 32, 72, $0
+	anim_wait 12
+	anim_obj ANIM_OBJ_COTTON_FALL, 64, 68, $0
+	anim_wait 12
+	anim_obj ANIM_OBJ_COTTON_FALL, 48, 64, $0
+	anim_wait 32
+	anim_clearobjs
+	anim_sound 0, 0, SFX_POWDER
+	anim_obj ANIM_OBJ_COTTON_GUARD, 48, 72, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_POWDER
+	anim_obj ANIM_OBJ_COTTON_GUARD, 32, 76, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_POWDER
+	anim_obj ANIM_OBJ_COTTON_GUARD, 64, 78, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_POWDER
+	anim_obj ANIM_OBJ_COTTON_GUARD, 28, 92, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_POWDER
+	anim_obj ANIM_OBJ_COTTON_GUARD, 68, 94, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_POWDER
+	anim_obj ANIM_OBJ_COTTON_GUARD, 48, 88, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_POWDER
+	anim_obj ANIM_OBJ_COTTON_GUARD, 34, 108, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_POWDER
+	anim_obj ANIM_OBJ_COTTON_GUARD, 62, 108, $0
+	anim_wait 6
+	anim_wait 8
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $1, $0
+	anim_sound 0, 0, SFX_MENU
+	anim_wait 24
+	anim_clearobjs
+	anim_wait 1
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GRAY
+	anim_bgeffect ANIM_BG_CYCLE_MID_OBPALS_GRAY_AND_YELLOW, $0, $0, $0
+	anim_sound 0, 0, SFX_METRONOME
+	anim_obj ANIM_OBJ_GLIMMER, 24, 64, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 56, 104, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 24, 104, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 56, 64, $0
+	anim_wait 32
+	anim_ret
+
+BattleAnim2_TailGlow:
+	; Quiver Dance's slot for Tail Glow users: in the dark, a light on the user
+	; blinks three times, then stays lit as energy rises from its flashing body
+	anim_3gfx ANIM_GFX_GLOW, ANIM_GFX_CHARGE, ANIM_GFX_SHINE
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_GLOW_YELLOW
+	anim_bgp $1b
+	anim_wait 8
+.blink
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_SMALL_GLOW, 24, 96, $0
+	anim_wait 18
+	anim_clearobjs
+	anim_wait 10
+	anim_loop 3, .blink
+	anim_bgp $e4
+	anim_wait 4
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+	anim_sound 63, 1, SFX_GAME_FREAK_LOGO_GS
+	anim_obj ANIM_OBJ_SMALL_GLOW, 24, 96, $0
+.loop
+	anim_obj ANIM_OBJ_TINY_RISING_ORB, 56, 90, $30
+	anim_wait 4
+	anim_obj ANIM_OBJ_TINY_RISING_ORB, 40, 90, $20
+	anim_wait 4
+	anim_obj ANIM_OBJ_TINY_RISING_ORB, 60, 106, $10
+	anim_wait 4
+	anim_obj ANIM_OBJ_TINY_RISING_ORB, 36, 106, $0
+	anim_wait 4
+	anim_loop 4, .loop
+	anim_wait 16
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 16
+	anim_ret

@@ -94,6 +94,7 @@ INCLUDE "data/pokemon/first_impression_users.asm"
 INCLUDE "data/pokemon/body_press_users.asm"
 INCLUDE "data/pokemon/strength_sap_users.asm"
 INCLUDE "data/pokemon/eerie_impulse_users.asm"
+INCLUDE "data/pokemon/tail_glow_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -563,6 +564,9 @@ AdjustBattleMoveType:
 	cp TRICK
 	call z, .GetCaster ; Strength Sap; may change bc
 	ld a, [wNamedObjectIndex]
+	cp CAPTIVATE
+	call z, .GetCaster ; Eerie Impulse; may change bc
+	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
 	ld a, [wNamedObjectIndex]
@@ -631,6 +635,12 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp FOUL_PLAY
 	call z, .BodyPress
+	ld a, [wNamedObjectIndex]
+	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
+	call z, .CottonGuard
+	ld a, [wNamedObjectIndex]
+	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	call z, .TailGlow
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -867,6 +877,26 @@ AdjustBattleMoveType:
 	ld e, 0
 	jr .SetEffect
 
+.CottonGuard:
+; Barrier's slot used as Cotton Guard (the Grass-type variant): raises Defense by
+; three stages.
+	ld a, d
+	cp GRASS
+	ret nz
+	push de
+	lb de, EFFECT_DEFENSE_UP_3, 0
+	jr .SetEffect
+
+.TailGlow:
+; Quiver Dance's slot used as Tail Glow (the Bug-type variant): raises Sp. Atk by
+; three stages.
+	ld a, d
+	cp BUG
+	ret nz
+	push de
+	lb de, EFFECT_SP_ATK_UP_3, 0
+	jr .SetEffect
+
 .PowderSnow:
 ; Ember's slot used as Powder Snow: freezes 40% of the time.
 	push de
@@ -973,6 +1003,9 @@ MoveStatVariants:
 	db BARRIER_IRON_DEFENSE_ACID_ARMOR
 	dw AcidArmorUsers
 	db POISON, 0
+	db BARRIER_IRON_DEFENSE_ACID_ARMOR
+	dw CottonGuardUsers
+	db GRASS, 0
 	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	dw ConfuseRayUsers
 	db GHOST, 100
@@ -1147,6 +1180,9 @@ MoveStatVariants:
 	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw ShiftGearUsers
 	db STEEL, 0
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	dw TailGlowUsers
+	db BUG, 0
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers
 	db PSYCHIC, 0
@@ -1815,7 +1851,7 @@ CheckUserMoveIsSound::
 ; Quiver Dance's slot is a sound move only as Wyvern Cry, Fiery Dance's only as
 ; Overdrive, and Future Sight's only as Boomburst.
 ; Roar's slot is one except as Spellbind, Infernal Parade's is one only as Buzzy
-; Buzz, and Teleport's only as Parting Shot.
+; Buzz, Teleport's only as Parting Shot, and Captivate's only as Eerie Impulse.
 ; Preserves bc, de and hl.
 	push hl
 	push de
@@ -1829,9 +1865,11 @@ CheckUserMoveIsSound::
 	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	jr z, .fiery_dance
 	cp ROAR_SPELLBIND
-	jr z, .roar
+	jp z, .roar
 	cp TELEPORT
 	jr z, .teleport
+	cp CAPTIVATE
+	jr z, .captivate
 	cp FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	jr z, .future_sight
 	cp INFERNAL_PARADE_BITTER_MALICE
@@ -1845,7 +1883,7 @@ CheckUserMoveIsSound::
 
 .not_quiver_dance
 	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	jr nz, .check_list
+	jp nz, .check_list
 	call .GetUserSpecies
 	push bc
 	ld hl, ConfuseRayUsers
@@ -1882,6 +1920,15 @@ CheckUserMoveIsSound::
 	; Fiery Dance's slot is a sound move only as Overdrive
 	call .GetUserSpecies
 	ld hl, OverdriveUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr .done
+
+.captivate
+	; Captivate's slot is a sound move only as Eerie Impulse, also when it was
+	; bounced with Magic Bounce
+	call .GetUserSpecies
+	call AdjustBattleMoveType.GetCaster
+	ld hl, EerieImpulseUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr .done
 
@@ -2348,6 +2395,8 @@ MoveNameVariants:
 	dw IronDefenseUsers, .IronDefense
 	db BARRIER_IRON_DEFENSE_ACID_ARMOR
 	dw AcidArmorUsers, .AcidArmor
+	db BARRIER_IRON_DEFENSE_ACID_ARMOR
+	dw CottonGuardUsers, .CottonGuard
 	db TACKLE_SCRATCH
 	dw ScratchUsers, .Scratch
 	db FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
@@ -2478,6 +2527,8 @@ MoveNameVariants:
 	dw DragonCheerUsers, .DragonCheer
 	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw ShiftGearUsers, .ShiftGear
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	dw TailGlowUsers, .TailGlow
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers, .TwinBeam
 	db POISONPOWDER_POISON_GAS
@@ -2637,6 +2688,8 @@ MoveNameVariants:
 .BodyPress:   db "Body Press@"
 .StrengthSap: db "Strength Sap@"
 .EerieImpulse: db "EerieImpulse@"
+.CottonGuard: db "Cotton Guard@"
+.TailGlow:    db "Tail Glow@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
 .BulletPunch: db "Bullet Punch@"
@@ -2727,7 +2780,8 @@ GetDigFormIndex::
 	ret
 
 GetBarrierFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Barrier, 1 Iron Defense, 2 Acid Armor.
+; Uses wListMovesSpecies/Form. Returns a = 0 Barrier, 1 Iron Defense, 2 Acid Armor,
+; 3 Cotton Guard.
 	ld a, [wListMovesSpecies]
 	ld c, a
 	ld a, [wListMovesForm]
@@ -2738,9 +2792,15 @@ GetBarrierFormIndex::
 	pop bc
 	ld a, 1
 	ret c
+	push bc
 	ld hl, AcidArmorUsers
 	call GetSpeciesAndFormIndexFromHL
+	pop bc
 	ld a, 2
+	ret c
+	ld hl, CottonGuardUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 3
 	ret c
 	xor a
 	ret
@@ -2999,7 +3059,12 @@ GetFireSpinFormIndex::
 
 GetQuiverDanceFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Quiver Dance, 1 Victory Dance,
-; 2 No Retreat, 3 Wyvern Cry, 4 Dragon Cheer, 5 Shift Gear.
+; 2 No Retreat, 3 Wyvern Cry, 4 Dragon Cheer, 5 Shift Gear, 6 Tail Glow.
+	ld hl, TailGlowUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 6
+	ret nz
 	ld hl, ShiftGearUsers
 	call GetListMovesFormIndex
 	and a
@@ -3362,6 +3427,9 @@ CheckBattleAnimSubstitution::
 	call .check_species_list
 	ld de, ANIM_SHIFT_GEAR
 	ld hl, ShiftGearUsers
+	call .check_species_list
+	ld de, ANIM_TAIL_GLOW
+	ld hl, TailGlowUsers
 	jp .check_species_list
 .not_quiver_dance
 	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
@@ -3572,6 +3640,10 @@ CheckBattleAnimSubstitution::
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
 	ld de, ANIM_ACID_ARMOR
 	ld hl, AcidArmorUsers
+	call z, .check_species_list
+	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
+	ld de, ANIM_COTTON_GUARD
+	ld hl, CottonGuardUsers
 	jp z, .check_species_list
 	cp OVERHEAT_LEAF_DRACO
 	ld de, ANIM_DRACO_METEOR

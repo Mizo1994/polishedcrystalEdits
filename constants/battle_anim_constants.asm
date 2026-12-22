@@ -429,6 +429,8 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_BODY_PRESS
 	const ANIM_OBJ_BULK_DOWN
 	const ANIM_OBJ_USER_ANGER
+	const ANIM_OBJ_COTTON_FALL
+	const ANIM_OBJ_COTTON_GUARD
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -1324,6 +1326,7 @@ DEF NUM_ANIM_BGS EQU const_value - 1
 	const ANIM_GFX_GEAR
 	const ANIM_GFX_BIG_BUBBLE
 	const ANIM_GFX_EXCLAMATION
+	const ANIM_GFX_COTTON
 DEF NUM_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)
@@ -1437,6 +1440,7 @@ DEF NUM_BG_EFFECTS EQU 5 ; see wActiveBGEffects
 	const PAL_BTLCUSTOM_GRASSWHISTLE     ; 47
 	const PAL_BTLCUSTOM_SPELLBIND        ; 48
 	const PAL_BTLCUSTOM_EXCLAMATION      ; 49
+	const PAL_BTLCUSTOM_COTTON           ; 4a
 DEF NUM_CUSTOM_BATTLE_PALETTES EQU const_value
 
 DEF PAL_BTLCUSTOM_DEFAULT EQU -1
