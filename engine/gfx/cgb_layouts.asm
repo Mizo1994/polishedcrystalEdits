@@ -1361,9 +1361,31 @@ _CGB_IntroGenderPals:
 	ldh [rWBK], a
 .no_custom_colors
 
+	; the knobs of the custom color editor's red, green and blue sliders
+	ld hl, ColorSliderOBPals
+	ld de, wOBPals1 + 1 palettes
+	ld c, 3 palettes
+	call LoadPalettes
+
 	call WipeAttrMap
 	call ApplyAttrMap
 	jmp ApplyPals
+
+ColorSliderOBPals:
+	RGB 31, 31, 31
+	RGB 31, 00, 00
+	RGB 16, 00, 00
+	RGB 00, 00, 00
+
+	RGB 31, 31, 31
+	RGB 00, 28, 00
+	RGB 00, 14, 00
+	RGB 00, 00, 00
+
+	RGB 31, 31, 31
+	RGB 06, 12, 31
+	RGB 03, 06, 16
+	RGB 00, 00, 00
 
 IntroGradientPalette:
 INCLUDE "gfx/new_game/intro_gradient.pal"

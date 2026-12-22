@@ -1130,6 +1130,9 @@ for n, 1, NUM_SKIN_TONES + 1
 	db "Tone {d:n}@@"
 endr
 
+DEF COLOR_SLIDER_BAR_TILE EQU $40 ; in vTiles2, after the 7x7 trainer pic
+DEF COLOR_SLIDER_KNOB_TILE EQU 4 ; in vTiles0, after the 4 overworld sprite tiles
+DEF COLOR_SLIDER_FIRST_OAM EQU 4 ; after the 4 overworld sprite entries
 DEF CUSTOM_OUTFIT_COLOR EQU 16 ; "Default", 15 presets, then "Custom"
 DEF NUM_OUTFIT_COLOR_ENTRIES EQU CUSTOM_OUTFIT_COLOR + 1
 DEF wCustomOutfitRGB EQUS "wStringBuffer4" ; red, green, blue (0-31)
@@ -1258,6 +1261,15 @@ CustomOutfitColorEditor:
 	xor a
 	ld [wCustomOutfitCursor], a
 	ld [wCustomOutfitHold], a
+	; slider bar (BG) and knob (OBJ) tiles
+	ld de, ColorSliderGFX
+	ld hl, vTiles2 tile COLOR_SLIDER_BAR_TILE
+	lb bc, BANK(ColorSliderGFX), 1
+	call Request2bpp
+	ld de, ColorSliderGFX + 1 tiles
+	ld hl, vTiles0 tile COLOR_SLIDER_KNOB_TILE
+	lb bc, BANK(ColorSliderGFX), 1
+	call Request2bpp
 	ld de, .Prompt
 	call PlaceCharacterPickerPrompt
 .redraw
@@ -1340,15 +1352,27 @@ CustomOutfitColorEditor:
 	jr .loop
 
 .done
+	call .HideKnobs
 	ld de, SFX_READ_TEXT_2
 	call PlaySFX
 	and a
 	ret
 
 .cancel
+	call .HideKnobs
 	ld de, SFX_READ_TEXT_2
 	call PlaySFX
 	scf
+	ret
+
+.HideKnobs:
+	xor a
+	ld hl, wShadowOAM + COLOR_SLIDER_FIRST_OAM * OBJ_SIZE
+	ld [hl], a
+	ld hl, wShadowOAM + (COLOR_SLIDER_FIRST_OAM + 1) * OBJ_SIZE
+	ld [hl], a
+	ld hl, wShadowOAM + (COLOR_SLIDER_FIRST_OAM + 2) * OBJ_SIZE
+	ld [hl], a
 	ret
 
 .Draw:
@@ -1371,18 +1395,55 @@ CustomOutfitColorEditor:
 	hlcoord 2, 8
 	rst PlaceString
 	ld de, wCustomOutfitRGB
-	hlcoord 6, 3
+	hlcoord 7, 3
 	call .PrintValue
-	hlcoord 6, 6
+	hlcoord 7, 6
 	call .PrintValue
-	hlcoord 6, 9
+	hlcoord 7, 9
 	call .PrintValue
+
+	; a slider for each color: a 32-pixel bar and a knob at the value
+	hlcoord 2, 3
+	call .PlaceBar
+	hlcoord 2, 6
+	call .PlaceBar
+	hlcoord 2, 9
+	call .PlaceBar
+	ld hl, wShadowOAM + COLOR_SLIDER_FIRST_OAM * OBJ_SIZE
+	ld de, wCustomOutfitRGB
+	lb bc, 3 * TILE_WIDTH + OAM_Y_OFS, 1 ; y, OBJ palette (red)
+.knob_loop
+	ld a, b
+	ld [hli], a ; y
+	ld a, [de]
+	inc de
+	add 2 * TILE_WIDTH + OAM_X_OFS - 3 ; the knob's middle is 3 pixels in
+	ld [hli], a ; x
+	ld a, COLOR_SLIDER_KNOB_TILE
+	ld [hli], a
+	ld a, c
+	ld [hli], a ; attributes
+	ld a, b
+	add 3 * TILE_WIDTH
+	ld b, a
+	inc c
+	ld a, c
+	cp 4
+	jr c, .knob_loop
 	; cursor
 	hlcoord 1, 2
 	ld bc, 3 * SCREEN_WIDTH
 	ld a, [wCustomOutfitCursor]
 	rst AddNTimes
 	ld [hl], '▶'
+	ret
+
+.PlaceBar:
+	ld a, COLOR_SLIDER_BAR_TILE
+	ld [hli], a
+	ld [hli], a
+	ld [hli], a
+	ld [hl], a
 	ret
 
 .PrintValue:
@@ -1398,6 +1459,8 @@ CustomOutfitColorEditor:
 .Green:  db "Green@"
 .Blue:   db "Blue@"
 .Prompt: db "◀▶ Change color.@"
+
+ColorSliderGFX: INCBIN "gfx/new_game/color_slider.2bpp"
 
 SplitOutfitColor:
 ; Split RGB color de into wCustomOutfitRGB (bit 15 is ignored).
