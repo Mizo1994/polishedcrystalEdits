@@ -3721,20 +3721,43 @@ BattleAnim2_SparklySwirl:
 	anim_ret
 
 BattleAnim2_PartingShot:
-	; Teleport's slot for Parting Shot users: the user cries out and hurls a few last
-	; insults in dark waves, which shake the target
+	; Teleport's slot for Parting Shot users: the user wags a finger, cries out in
+	; dark waves, and leaves the target with a dark shot that bursts into smoke
+	anim_2gfx ANIM_GFX_TAUNT, ANIM_GFX_NOISE
+	anim_obj ANIM_OBJ_TAUNT, 72, 76, $0
+	anim_sound 0, 0, SFX_SQUEAK
+	anim_wait 30
+	anim_sound 0, 0, SFX_SQUEAK
+	anim_wait 24
+	anim_clearobjs
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DARK_PULSE
-	anim_1gfx ANIM_GFX_NOISE
 	anim_cry $0
 .taunt
-	anim_sound 6, 2, SFX_LEER
 	anim_obj ANIM_OBJ_SOUND, 64, 76, $0
 	anim_obj ANIM_OBJ_SOUND, 64, 88, $1
 	anim_obj ANIM_OBJ_SOUND, 64, 100, $2
 	anim_wait 16
-	anim_loop 3, .taunt
+	anim_loop 2, .taunt
+	anim_wait 8
+	anim_clearobjs
+	anim_wait 1
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_SHADOW_BALL
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_CHARRED
+	anim_3gfx ANIM_GFX_GLOW_SHADOW, ANIM_GFX_SMOKE, ANIM_GFX_MISC
+	anim_wait 1
+	anim_sound 6, 2, SFX_SLUDGE_BOMB
+	anim_obj ANIM_OBJ_SHADOW_BALL, 64, 92, $2
+	anim_wait 38
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $2, $0
 	anim_sound 0, 1, SFX_SPITE
+	anim_obj ANIM_OBJ_BALL_POOF, 124, 60, $10
+	anim_wait 4
+	anim_obj ANIM_OBJ_BALL_POOF, 144, 52, $10
+	anim_wait 4
+	anim_obj ANIM_OBJ_BALL_POOF, 134, 44, $10
+	anim_wait 20
+	anim_sound 0, 1, SFX_KINESIS_2
+	anim_obj ANIM_OBJ_ANGER, 148, 36, $0
 	anim_wait 32
 	anim_ret
 
@@ -3778,8 +3801,15 @@ BattleAnim2_FlipTurn:
 	anim_ret
 
 BattleAnim2_FirstImpression:
-	; Fake Out's slot for First Impression users: the user is gone in a flash, and
-	; lands one heavy blow before the target can react
+	; Fake Out's slot for First Impression users: the user spots its chance, is gone
+	; in a flash, and lands one heavy blow before the target can react
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_EXCLAMATION
+	anim_1gfx ANIM_GFX_EXCLAMATION
+	anim_sound 0, 0, SFX_FORESIGHT
+	anim_obj ANIM_OBJ_EXCLAMATION, 72, 64, $0
+	anim_wait 32
+	anim_clearobjs
+	anim_wait 1
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GREEN
 	anim_2gfx ANIM_GFX_SPEED, ANIM_GFX_HIT
 	anim_sound 0, 0, SFX_MENU
@@ -3800,30 +3830,59 @@ BattleAnim2_FirstImpression:
 	anim_ret
 
 BattleAnim2_BodyPress:
-	; Foul Play's slot for Body Press users: the user jumps up and slams its whole
-	; weight down on the target
-	anim_1gfx ANIM_GFX_HIT
-	anim_call BattleAnim2_TargetObj_2Row
-	anim_bgeffect ANIM_BG_BOUNCE_DOWN, $0, $1, $0
-	anim_wait 32
-	anim_incbgeffect ANIM_BG_BOUNCE_DOWN
-	anim_wait 4
-	anim_bgeffect ANIM_BG_BODY_SLAM, $0, $1, $0
-	anim_wait 3
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $30, $3, $0
+	; Foul Play's slot for Body Press users: the user leaps out of sight, comes down
+	; slowly from above, and squashes the target under its whole weight
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BROWN
+	anim_1gfx ANIM_GFX_U_TURN
+	anim_sound 0, 0, SFX_RETURN
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, $1, $0
+	anim_obj ANIM_OBJ_BLUR_VERTICAL_UP, 48, 92, $30
+	anim_wait 24
+	anim_clearobjs
+	anim_wait 8
+	anim_clearopponenthud ; the HUD shares the squashed lines; it comes back after the animation
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_BODY_PRESS, 136, 0, -32
+	anim_wait 36
+	anim_bgeffect ANIM_BG_SQUASH_MON, $0, BG_EFFECT_TARGET, $a
 	anim_sound 0, 1, SFX_STRENGTH
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_wait 24
+	anim_clearobjs
+	anim_wait 1
+	anim_1gfx ANIM_GFX_HIT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $3, $0
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 60, $0
 	anim_wait 8
 	anim_sound 0, 1, SFX_MEGA_PUNCH
-	anim_obj ANIM_OBJ_HIT_YFIX, 120, 60, $0
-	anim_obj ANIM_OBJ_HIT_YFIX, 152, 60, $0
-	anim_wait 24
-	anim_call BattleAnim2_ShowMon_0
+	anim_obj ANIM_OBJ_HIT_YFIX, 116, 64, $0
+	anim_obj ANIM_OBJ_HIT_YFIX, 156, 64, $0
+	anim_wait 32
+	anim_incbgeffect ANIM_BG_SQUASH_MON
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
+	anim_wait 8
 	anim_ret
 
 BattleAnim2_StrengthSap:
-	; Trick's slot for Strength Sap users: the target's strength is drawn out of it,
-	; and the user soaks it up
+	; Trick's slot for Strength Sap users: the target's strength shows as a flexed
+	; arm, a blow breaks it, and the user soaks it up as the target turns pale
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ATTACK
+	anim_2gfx ANIM_GFX_BULK_UP, ANIM_GFX_HIT
+	anim_sound 0, 1, SFX_SQUEAK
+	anim_obj ANIM_OBJ_BULK_UP, 136, 52, $0
+	anim_wait 32
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_wait 16
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $6, $2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $2, $0
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_wait 16
+	anim_clearobjs
+	anim_wait 1
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_METALLIC
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_ATTACK
 	anim_2gfx ANIM_GFX_CHARGE, ANIM_GFX_SHINE
 	anim_sound 6, 3, SFX_GIGA_DRAIN
@@ -3838,6 +3897,7 @@ BattleAnim2_StrengthSap:
 	anim_loop 5, .drain
 	anim_wait 32
 	anim_clearobjs
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_DEFAULT
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GREEN
 	anim_sound 0, 0, SFX_METRONOME
 	anim_obj ANIM_OBJ_GLIMMER, 24, 64, $0
@@ -3852,7 +3912,7 @@ BattleAnim2_StrengthSap:
 
 BattleAnim2_EerieImpulse:
 	; Captivate's slot for Eerie Impulse users: the user crackles in the dark and
-	; sends out slow, unsettling pulses that cling to the target
+	; sends out slow, unsettling pulses
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_YELLOW
 	anim_2gfx ANIM_GFX_LIGHTNING, ANIM_GFX_PSYCHIC
 	anim_bgp $1b
@@ -3865,9 +3925,7 @@ BattleAnim2_EerieImpulse:
 	anim_wait 12
 	anim_loop 4, .pulse
 	anim_wait 24
-	anim_sound 0, 1, SFX_THUNDERSHOCK
-	anim_obj ANIM_OBJ_SPARKS_CIRCLE, 136, 52, $0
-	anim_wait 48
+	anim_wait 16
 	anim_bgp $e4
 	anim_wait 8
 	anim_ret

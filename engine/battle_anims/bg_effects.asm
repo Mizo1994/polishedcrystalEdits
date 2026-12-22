@@ -2076,6 +2076,8 @@ BattleBGEffect_SquashMon:
 ; each line of the mon's area shows a line further up, keeping the bottom in
 ; place. It squashes quickly, overshoots, then holds at half height until
 ; anim_incbgeffect ends it.
+; With a nonzero BG_EFFECT_STRUCT_PARAM, it is pressed down slowly instead (Body
+; Press): each frame adds that many 256ths of a line to skip per line shown.
 	call BattleBGEffects_AnonJumptable
 .anon_dw
 	dw .zero
@@ -2104,6 +2106,11 @@ BattleBGEffect_SquashMon:
 	ret
 
 .one
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	and a
+	jr nz, .slow
 	; get this frame's squash step (in half lines per line)
 	ld hl, BG_EFFECT_STRUCT_BATTLE_TURN
 	add hl, bc
@@ -2162,6 +2169,58 @@ BattleBGEffect_SquashMon:
 	jr .loop
 
 .done
+	pop bc
+	ret
+
+.slow
+	; BG_EFFECT_STRUCT_BATTLE_TURN = lines skipped per line shown, in 256ths
+	ld hl, BG_EFFECT_STRUCT_BATTLE_TURN
+	add hl, bc
+	add [hl]
+	jr c, .pressed ; fully pressed down
+	ld [hl], a
+.pressed
+	ld a, [hl]
+	cp $28
+	jr c, .got_skip ; the tilemap is still being sent
+	xor a
+	assert NO_BG_MAP_TRANSFER == 0
+	ldh [hBGMapMode], a
+.got_skip
+	push bc
+	ld b, [hl]
+	ld c, 0 ; fraction of a line skipped
+	ld d, 0 ; SCY = -(lines skipped so far)
+	ldh a, [hLYOverrideStart]
+	ld e, a
+	ldh a, [hLYOverrideEnd]
+	dec a
+	ld l, a
+	ld h, HIGH(wLYOverridesBackup)
+.slow_loop
+	ld a, l
+	add d ; source line
+	cp $90
+	jr nc, .slow_blank ; went past the top of the screen
+	cp e
+	ld a, d
+	jr nc, .slow_write
+.slow_blank
+	ld a, $90 ; above the squashed mon: show a blank part of the BG map
+.slow_write
+	ld [hl], a
+	ld a, l
+	cp e
+	jr z, .slow_done
+	dec l
+	ld a, c
+	add b
+	ld c, a
+	jr nc, .slow_loop
+	dec d
+	jr .slow_loop
+
+.slow_done
 	pop bc
 	ret
 

@@ -122,6 +122,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_MoveWaveToTargetFromParam
 	dw BattleAnimFunction_TailwindFeather
 	dw BattleAnimFunction_SwayToTarget
+	dw BattleAnimFunction_PressDown
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -3724,6 +3725,32 @@ BattleAnimFunction_SwayToTarget:
 	ld hl, BATTLEANIMSTRUCT_YOFFSET
 	add hl, bc
 	ld [hl], a
+	ret
+
+BattleAnimFunction_PressDown:
+; Comes down slowly (1.5 pixels per frame) until the animation clears it, starting
+; at the Y offset given by the param
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	and a
+	jr nz, .fall
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	ret
+
+.fall
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	inc [hl]
+	rrca
+	ret nc
+	inc [hl]
 	ret
 
 BattleAnimFunction_SafeguardProtect:
