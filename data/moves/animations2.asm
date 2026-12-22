@@ -4281,41 +4281,35 @@ BattleAnim2_FlowerTrick:
 
 BattleAnim2_ThroatChop:
 	; Octazooka's slot for Throat Chop users: in the dark, like Night Slash, a hand
-	; comes down on the target's throat. For a moment, nothing happens. Then a red
-	; line crosses the throat, the neck snaps, and the head drops to the side.
+	; comes down on the target's throat. A red line crosses it and the neck snaps.
+	; The hand and the line stay there, shaking, while the head drops to the side.
 	anim_3gfx ANIM_GFX_HIT, ANIM_GFX_CUT, ANIM_GFX_WIND_BG
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_THROAT_CHOP
 	anim_bgp $1b
 	anim_obp0 $1b
+	; the player's side shares a row with the foe, so the user is kept in place as objects
+	anim_battlergfx_2row
+	anim_obp1 $1b
+	anim_clearopponenthud ; the HUD shares the moved lines; it comes back after the animation
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, BG_EFFECT_USER, $0
+	anim_wait 6
 	anim_obj ANIM_OBJ_AGILITY, 8, 24, $10
 	anim_obj ANIM_OBJ_AGILITY, 8, 88, $8
 	anim_wait 4
 	anim_obj ANIM_OBJ_AGILITY, 8, 32, $6
 	anim_obj ANIM_OBJ_AGILITY, 8, 80, $4
 	anim_wait 12
-	anim_obj ANIM_OBJ_VERTICAL_CHOP, 136, 44, $30
-	anim_wait 14
-	anim_sound 0, 1, SFX_KARATE_CHOP
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $6, $2, $0
-	anim_wait 10
-	anim_clearobjs
-	anim_wait 1
-	; the player's side shares a row with the foe, so the user is kept in place as objects
-	anim_battlergfx_2row
-	anim_obp1 $1b
-	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, BG_EFFECT_USER, $0
-	anim_wait 6
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SIGNAL_BEAM_RED
-	anim_clearopponenthud ; the HUD shares the moved lines; it comes back after the animation
-	anim_wait 14
+	anim_obj ANIM_OBJ_THROAT_CHOP_HAND, 136, 44, $30
+	anim_wait 15
 	anim_sound 0, 1, SFX_CUT
-	anim_obj ANIM_OBJ_CUT_HORIZONTAL, 112, 44, $0
-	anim_wait 12
+	anim_obj ANIM_OBJ_THROAT_CHOP_LINE, 112, 44, $0
+	anim_wait 8
 	anim_sound 0, 1, SFX_EGG_CRACK
 	anim_bgeffect ANIM_BG_BREAK_NECK, $0, BG_EFFECT_TARGET, $0
-	anim_wait 36
-	anim_sound 0, 1, SFX_BITE
-	anim_obj ANIM_OBJ_CUT_HORIZONTAL, 112, 44, $0
-	anim_wait 66
+	anim_wait 72
+	anim_incobj 6 ; hand
+	anim_incobj 7 ; line
+	anim_wait 28
 	anim_incbgeffect ANIM_BG_BREAK_NECK
 	anim_wait 1
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
