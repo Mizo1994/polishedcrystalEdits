@@ -487,6 +487,9 @@ PokemonPicPointers::
 	pics Mudkip
 	pics Marshtomp
 	pics Swampert
+	pics Pawmi
+	pics Pawmo
+	pics Pawmot
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

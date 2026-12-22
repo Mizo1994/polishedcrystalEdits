@@ -488,4 +488,7 @@ endc
 	db   5,  15 ; Mudkip
 	db  16,  35 ; Marshtomp
 	db  36, 100 ; Swampert
+	db   5,  17 ; Pawmi
+	db  18, 100 ; Pawmo
+	db  32, 100 ; Pawmot
 	assert_table_length NUM_SPECIES

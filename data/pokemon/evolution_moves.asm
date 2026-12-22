@@ -487,6 +487,9 @@ endc
 	db NO_MOVE      ; MUDKIP
 	db BULLDOZE     ; MARSHTOMP (for Mud Shot)
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; SWAMPERT (Crabhammer for Hammer Arm)
+	db NO_MOVE      ; PAWMI
+	db FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; PAWMO (Comet Punch for Arm Thrust)
+	db DRAIN_PUNCH  ; PAWMOT (for Revival Blessing)
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

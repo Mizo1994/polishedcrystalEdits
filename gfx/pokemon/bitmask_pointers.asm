@@ -483,6 +483,9 @@ BitmasksPointers:
 	dw MudkipBitmasks
 	dw MarshtompBitmasks
 	dw SwampertBitmasks
+	dw PawmiBitmasks
+	dw PawmoBitmasks
+	dw PawmotBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

@@ -11576,6 +11576,65 @@ endc
 	learnset 51, REVERSAL
 	learnset 52, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 
+	evos_attacks Pawmi
+	evo_data EVOLVE_LEVEL, 18, PAWMO
+	learnset 1, TACKLE_SCRATCH ; Scratch
+	learnset 1, GROWL
+	learnset 3, THUNDERSHOCK
+	learnset 6, QUICK_ATTACK
+	learnset 12, THUNDER_WAVE_GLARE ; Nuzzle → Thunder Wave
+	learnset 15, DIG_PHANTOM_FORCE_DIVE ; Dig
+	learnset 19, BITE
+	learnset 23, SPARK
+	learnset 27, THUNDERPUNCH_THUNDER_FANG ; Thunder Fang (TM move) → ThunderPunch
+	learnset 31, ENCORE ; Entrainment → Encore
+	learnset 35, BODY_SLAM ; Slam → similar move
+	learnset 38, THUNDERBOLT ; Discharge → similar move
+	learnset 40, AGILITY_ROCK_POLISH ; Agility
+	learnset 44, WILD_CHARGE
+
+	evos_attacks Pawmo
+	evo_data EVOLVE_HAPPINESS, TR_ANYTIME, PAWMOT ; walk 1000 steps → friendship
+	learnset 1, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; evolution move (Arm Thrust → Comet Punch)
+	learnset 1, TACKLE_SCRATCH ; Scratch
+	learnset 1, GROWL
+	learnset 3, THUNDERSHOCK
+	learnset 6, QUICK_ATTACK
+	learnset 12, THUNDER_WAVE_GLARE ; Nuzzle → Thunder Wave
+	learnset 15, DIG_PHANTOM_FORCE_DIVE ; Dig
+	learnset 19, BITE
+	learnset 23, SPARK
+	learnset 25, SHADOW_SNEAK_MACH_PUNCH ; Mach Punch (egg move)
+	learnset 27, THUNDERPUNCH_THUNDER_FANG ; ThunderPunch (TM move)
+	learnset 32, BODY_SLAM ; Slam → similar move
+	learnset 38, ENCORE ; Entrainment → Encore
+	learnset 42, THUNDERBOLT ; Discharge → similar move
+	learnset 46, AGILITY_ROCK_POLISH ; Agility
+	learnset 52, WILD_CHARGE
+	learnset 57, CEASELESS_EDGE_STONE_AXE ; Focus Punch (TM move)
+
+	evos_attacks Pawmot
+	learnset 1, DRAIN_PUNCH ; evolution move (Revival Blessing → Drain Punch)
+	learnset 1, WILD_CHARGE
+	learnset 1, TACKLE_SCRATCH ; Scratch
+	learnset 1, GROWL
+	learnset 3, THUNDERSHOCK
+	learnset 6, QUICK_ATTACK
+	learnset 12, THUNDER_WAVE_GLARE ; Nuzzle → Thunder Wave
+	learnset 15, DIG_PHANTOM_FORCE_DIVE ; Dig
+	learnset 19, BITE
+	learnset 23, SPARK
+	learnset 25, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Arm Thrust → Comet Punch
+	learnset 27, SHADOW_SNEAK_MACH_PUNCH ; Mach Punch (egg move)
+	learnset 29, THUNDERPUNCH_THUNDER_FANG ; ThunderPunch (TM move)
+	learnset 33, BODY_SLAM ; Slam → similar move
+	learnset 39, ENCORE ; Entrainment → Encore
+	learnset 44, CLOSE_COMBAT
+	learnset 49, THUNDERBOLT ; Discharge → similar move
+	learnset 54, AGILITY_ROCK_POLISH ; Agility
+	learnset 57, CEASELESS_EDGE_STONE_AXE ; Focus Punch (TM move)
+	learnset 60, THUNDER ; Double Shock → Thunder
+
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER
 	learnset 1, REVERSAL

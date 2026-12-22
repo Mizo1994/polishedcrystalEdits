@@ -483,4 +483,7 @@ NewPokedexOrder:
 	dp MUDKIP
 	dp MARSHTOMP
 	dp SWAMPERT
+	dp PAWMI
+	dp PAWMO
+	dp PAWMOT
 	assert_table_length NUM_POKEMON

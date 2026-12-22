@@ -1,0 +1,18 @@
+	bst 240,  45,  50,  20,  40,  25,  60
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db ELECTRIC, ELECTRIC ; type
+	db 190 ; catch rate
+	db 48 ; base exp
+	db NO_ITEM, NO_ITEM ; held items
+	dn GENDER_F50, HATCH_FAST ; gender ratio, step cycles to hatch
+
+	abilities_for PAWMI, STATIC, NATURAL_CURE, IRON_FIST
+	db GROWTH_MEDIUM_FAST ; growth rate
+	dn EGG_GROUND, EGG_GROUND ; egg groups
+
+	ev_yield 1 Spe
+
+	; tm/hm learnset
+	tmhm TOXIC, HIDDEN_POWER, SUNNY_DAY, PROTECT, RAIN_DANCE, THUNDERBOLT, THUNDER, RETURN, DIG_PHANTOM_FORCE_DIVE, ROCK_SMASH, DOUBLE_TEAM, SWIFT, SUBSTITUTE, FACADE, REST, ATTRACT, THIEF, WILD_CHARGE, VOLT_SWITCH, SHOCKWAVE, AGILITY_ROCK_POLISH, BATON_PASS, BODY_SLAM, CHARM, ENDURE, HEADBUTT, SLEEP_TALK, SWAGGER, THUNDERPUNCH_THUNDER_FANG
+	; end

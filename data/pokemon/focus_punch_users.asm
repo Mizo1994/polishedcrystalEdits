@@ -109,4 +109,7 @@ FocusPunchUsers:
 	dp HAKAMO_O
 	dp KOMMO_O
 	dp POLITOED
+	dp PAWMI
+	dp PAWMO
+	dp PAWMOT
 	dw 0

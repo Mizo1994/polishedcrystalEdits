@@ -483,6 +483,9 @@ EggSpeciesMovesPointers::
 	dw MudkipEggSpeciesMoves              ; Mudkip
 	dw MudkipEggSpeciesMoves              ; Marshtomp
 	dw MudkipEggSpeciesMoves              ; Swampert
+	dw PawmiEggSpeciesMoves                ; Pawmi
+	dw PawmiEggSpeciesMoves                ; Pawmo
+	dw PawmiEggSpeciesMoves                ; Pawmot
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

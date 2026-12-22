@@ -490,4 +490,7 @@ PokemonCries::
 	mon_cry CRY_TOTODILE,      $0b0,   $0b0 ; Mudkip
 	mon_cry CRY_TOTODILE,      $040,   $0e0 ; Marshtomp
 	mon_cry CRY_TOTODILE,      -$040,  $140 ; Swampert
+	mon_cry CRY_PICHU,         $040,   $100 ; Pawmi
+	mon_cry CRY_RAICHU,        $0a0,   $090 ; Pawmo
+	mon_cry CRY_RAICHU,        -$020,  $0c0 ; Pawmot
 	assert_table_length NUM_SPECIES

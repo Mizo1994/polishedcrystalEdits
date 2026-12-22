@@ -2817,6 +2817,21 @@ SwampertFrontpic: INCBIN "gfx/pokemon/swampert/front.animated.2bpp.lzp"
 SwampertBackpic:  INCBIN "gfx/pokemon/swampert/back.2bpp.lzp"
 SwampertFrames:   INCLUDE "gfx/pokemon/swampert/frames.asm"
 
+SECTION "Pawmi Pics", ROMX
+PawmiFrontpic: INCBIN "gfx/pokemon/pawmi/front.animated.2bpp.lzp"
+PawmiBackpic:  INCBIN "gfx/pokemon/pawmi/back.2bpp.lzp"
+PawmiFrames:   INCLUDE "gfx/pokemon/pawmi/frames.asm"
+
+SECTION "Pawmo Pics", ROMX
+PawmoFrontpic: INCBIN "gfx/pokemon/pawmo/front.animated.2bpp.lzp"
+PawmoBackpic:  INCBIN "gfx/pokemon/pawmo/back.2bpp.lzp"
+PawmoFrames:   INCLUDE "gfx/pokemon/pawmo/frames.asm"
+
+SECTION "Pawmot Pics", ROMX
+PawmotFrontpic: INCBIN "gfx/pokemon/pawmot/front.animated.2bpp.lzp"
+PawmotBackpic:  INCBIN "gfx/pokemon/pawmot/back.2bpp.lzp"
+PawmotFrames:   INCLUDE "gfx/pokemon/pawmot/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"
