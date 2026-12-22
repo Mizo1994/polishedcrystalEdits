@@ -776,6 +776,16 @@ ReflectDescription:
 	next "with a barrier."
 	done
 
+SpellWardDescription:
+	text "Ups special damage,"
+	next "resists it 5 turns."
+	done
+
+AuroraVeilDescription:
+	text "In hail, weakens"
+	next "all foes' attacks."
+	done
+
 LightScreenDescription:
 	text "Raises Sp.Def with"
 	next "a wall of light."

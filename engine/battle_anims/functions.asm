@@ -124,6 +124,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_SwayToTarget
 	dw BattleAnimFunction_PressDown
 	dw BattleAnimFunction_UserAnger
+	dw BattleAnimFunction_SpellWardWand
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -4724,6 +4725,41 @@ BattleAnimFunction_CircleThenCloseIn:
 	inc [hl]
 	inc [hl]
 	jmp BattleAnimFunction_MoveInCircle.one
+
+BattleAnimFunction_SpellWardWand:
+; Flies a lap around the spot it spawned on (one loop every 64 frames), without
+; dipping far into the text box. The foe's lap is upside down, like its objects.
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	push af
+	ld d, $18
+	farcall Sine
+	bit 7, a
+	jr nz, .got_y
+	cp 12
+	jr c, .got_y
+	ld a, 12
+.got_y
+	ld e, a
+	ldh a, [hBattleTurn]
+	and a
+	ld a, e
+	jr z, .set_y
+	cpl
+	inc a
+.set_y
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	pop af
+	ld d, $13
+	farcall Cosine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	ret
 
 BattleAnimFunction_MoveWaveToTargetFromParam:
 ; BattleAnimFunction_MoveWaveToTarget, with a starting point in the wave.

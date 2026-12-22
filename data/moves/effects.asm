@@ -1127,6 +1127,13 @@ Tailwind:
 	tailwind
 	endmove
 
+Ward:
+	checkobedience
+	usedmovetext
+	doturn
+	ward
+	endmove
+
 Screen:
 	checkobedience
 	usedmovetext

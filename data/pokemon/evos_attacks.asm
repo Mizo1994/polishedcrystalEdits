@@ -726,6 +726,7 @@ endc
 	learnset 34, GYRO_BALL
 	learnset 38, SWORDS_DANCE
 	learnset 42, HAIL
+	learnset 44, FORESIGHT ; Aurora Veil; new move
 	learnset 46, BLIZZARD
 	learnset 50, NIGHT_SLASH
 
@@ -769,6 +770,7 @@ endc
 	learnset 38, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense → TM move
 	learnset 48, HAIL
 	learnset 50, NIGHT_SLASH
+	learnset 51, FORESIGHT ; Aurora Veil; new move
 	learnset 53, BLIZZARD
 
 	evos_attacks NidoranF
@@ -981,6 +983,7 @@ endc
 	learnset 39, SING_HYPNOSIS_SPORE ; Imprison → egg move
 	learnset 42, BLIZZARD
 	learnset 44, SHADOW_BALL ; Grudge → TM move
+	learnset 44, FORESIGHT ; Aurora Veil
 	learnset 47, DISABLE ; Captivate → egg move
 	learnset 47, CAPTIVATE
 	learnset 50, MOONBLAST ; Sheer Cold → egg move
@@ -1014,6 +1017,7 @@ endc
 	learnset 1, CAPTIVATE ; pre-evolution move
 	learnset 1, PSYSHOCK
 	learnset 1, WING_ATTACK ; Covet (tutor or egg move)
+	learnset 1, FORESIGHT ; Aurora Veil
 	learnset 17, ICE_SHARD_BULLET_PUNCH
 	learnset 32, AURORA_BEAM
 	learnset 40, STRANGE_STEAM ; Freezing Glare (non-canon)
@@ -1724,6 +1728,7 @@ endc
 	learnset 30, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 30, PSYSHOCK
 	learnset 35, ROAR_SPELLBIND ; new move (Spellbind)
+	learnset 40, AMNESIA ; Spell Ward; new move
 
 	evos_attacks Kadabra
 	evo_data EVOLVE_TRADE, LINKING_CORD, ALAKAZAM
@@ -1744,6 +1749,7 @@ endc
 	learnset 35, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, BATON_PASS ; Ally Switch → new move
 	learnset 38, PSYCHIC_M
+	learnset 40, AMNESIA ; Spell Ward; new move
 	learnset 41, CALM_MIND
 	learnset 43, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Role Play → new move
 	learnset 46, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
@@ -1767,6 +1773,7 @@ endc
 	learnset 35, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, BATON_PASS ; Ally Switch → new move
 	learnset 38, PSYCHIC_M
+	learnset 40, AMNESIA ; Spell Ward; new move
 	learnset 41, CALM_MIND
 	learnset 43, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Role Play → new move
 	learnset 46, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
@@ -2744,6 +2751,7 @@ endc
 	learnset 41, ZEN_HEADBUTT
 	learnset 43, TAUNT
 	learnset 45, SWAGGER
+	learnset 47, AMNESIA ; Spell Ward; new move
 	learnset 49, PSYCHIC_M
 	learnset 53, NASTY_PLOT
 	learnset 57, PSYSHOCK
@@ -2772,6 +2780,7 @@ endc
 	learnset 41, ZEN_HEADBUTT
 	learnset 43, TAUNT
 	learnset 45, SWAGGER
+	learnset 47, AMNESIA ; Spell Ward; new move
 	learnset 49, PSYCHIC_M
 	learnset 53, NASTY_PLOT
 	learnset 57, PSYSHOCK
@@ -3452,6 +3461,7 @@ endc
 	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, TRICK
 	learnset 39, PSYCHIC_M
+	learnset 41, AMNESIA ; Spell Ward; new move
 	learnset 43, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Role Play → egg move
 	learnset 46, BATON_PASS
 	learnset 50, SAFEGUARD
@@ -3504,7 +3514,9 @@ endc
 	learnset 39, AVALANCHE
 	learnset 42, PSYSHOCK
 	learnset 44, BODY_SLAM
+	learnset 47, AMNESIA ; Spell Ward; new move
 	learnset 49, NASTY_PLOT ; Wring Out → egg move
+	learnset 52, FORESIGHT ; Aurora Veil; new move
 	learnset 55, PERISH_SONG
 	learnset 60, BLIZZARD
 	learnset 66, AURA_SPHERE
@@ -4011,6 +4023,7 @@ endc
 	learnset 43, ICE_BEAM
 	learnset 50, AIR_SLASH ; Reflect → new move
 	learnset 57, HAIL
+	learnset 60, FORESIGHT ; Aurora Veil; new move
 	learnset 64, REFLECT ; Tailwind → Reflect
 	learnset 71, BLIZZARD
 	learnset 78, BRAVE_BIRD ; Sheer Cold → new move
@@ -5451,6 +5464,7 @@ endc
 	learnset 37, DESTINY_BOND ; Payback → egg move
 	learnset 39, PSYSHOCK
 	learnset 41, SHADOW_BALL
+	learnset 43, AMNESIA ; Spell Ward; new move
 	learnset 45, DIG_PHANTOM_FORCE_DIVE
 	learnset 46, PERISH_SONG
 	learnset 50, DAZZLINGLEAM ; Grudge → TM move
@@ -6111,6 +6125,7 @@ endc
 	learnset 41, ROOST
 	learnset 43, SEED_BOMB
 	learnset 45, FLY
+	learnset 47, FORESIGHT ; Aurora Veil; new move
 	learnset 49, BELLY_DRUM
 	learnset 51, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 53, HURRICANE
@@ -6389,7 +6404,9 @@ evos_attacks Smeargle
 	learnset 32, PSYCHIC_M
 	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 38, AMNESIA ; Spell Ward; new move
 	learnset 40, NASTY_PLOT ; Mean Look → egg move
+	learnset 42, FORESIGHT ; Aurora Veil; new move
 	learnset 44, PERISH_SONG
 	learnset 48, BLIZZARD
 
@@ -6749,6 +6766,7 @@ evos_attacks Smeargle
 	learnset 37, DESTINY_BOND ; Payback → egg move
 	learnset 39, PSYSHOCK
 	learnset 41, SHADOW_BALL
+	learnset 43, AMNESIA ; Spell Ward; new move
 	learnset 46, PERISH_SONG
 	learnset 50, DAZZLINGLEAM ; Grudge → TM move
 	learnset 55, POWER_GEM
@@ -6816,6 +6834,7 @@ evos_attacks Smeargle
 	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, TRICK
 	learnset 39, PSYCHIC_M
+	learnset 41, AMNESIA ; Spell Ward; new move
 	learnset 43, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Role Play → egg move
 	learnset 46, BATON_PASS
 	learnset 50, SAFEGUARD
@@ -7136,6 +7155,7 @@ endc
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, ICE_BEAM ; Hail → TM move
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
+	learnset 43, FORESIGHT ; Aurora Veil; new move
 	learnset 45, BLIZZARD
 
 	evos_attacks Mamoswine
@@ -7314,6 +7334,7 @@ endc
 	learnset 38, TAUNT
 	learnset 38, PSYSHOCK
 	learnset 40, SUCKER_PUNCH
+	learnset 42, AMNESIA ; Spell Ward; new move
 	learnset 44, ICE_BEAM ; Freeze-Dry → TR move
 	learnset 48, PSYCHIC_M
 	learnset 52, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Teeter Dance → egg move
@@ -8406,6 +8427,7 @@ endc
 	learnset 32, BUG_BUZZ
 	learnset 36, REFLECT
 	learnset 36, LIGHT_SCREEN
+	learnset 36, FORESIGHT ; Aurora Veil
 	learnset 40, BLIZZARD
 	learnset 44, AGILITY_ROCK_POLISH
 	learnset 44, BATON_PASS
@@ -8729,6 +8751,7 @@ endc
 	learnset 35, RAZOR_LEAF
 	learnset 39, ICICLE_CRASH
 	learnset 40, FOUL_PLAY ; Body Press (TM move)
+	learnset 43, FORESIGHT ; Aurora Veil; new move
 	learnset 45, SEED_BOMB
 	learnset 47, POWER_WHIP_WOOD_HAMMER ; Wood Hammer
 	learnset 50, BLIZZARD
@@ -8784,6 +8807,7 @@ endc
 	learnset 44, SHADOW_BALL
 	learnset 49, WILL_O_WISP
 	learnset 52, STRANGE_STEAM ; Freezing Glare (non-canon)
+	learnset 54, FORESIGHT ; Aurora Veil
 	learnset 56, BLIZZARD
 
 	evos_attacks Duskull
@@ -9079,6 +9103,7 @@ endc
 	learnset 24, FRESH_SNACK_RECOVER
 	learnset 27, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 30, ICE_SHARD_BULLET_PUNCH
+	learnset 35, FORESIGHT ; Aurora Veil; new move
 	learnset 40, ICICLE_CRASH
 	learnset 43, ROCK_SLIDE
 	learnset 46, CRUNCH
@@ -9099,6 +9124,7 @@ endc
 	learnset 27, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 30, ICE_SHARD_BULLET_PUNCH
 	learnset 35, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
+	learnset 35, FORESIGHT ; Aurora Veil; new move
 	learnset 40, ICICLE_CRASH
 	learnset 40, FOUL_PLAY ; Body Press (TM move)
 	learnset 43, ROCK_SLIDE
@@ -9119,6 +9145,7 @@ endc
 	learnset 24, FRESH_SNACK_RECOVER
 	learnset 27, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 30, ICE_SHARD_BULLET_PUNCH
+	learnset 35, FORESIGHT ; Aurora Veil; new move
 	learnset 37, BODY_SLAM
 	learnset 40, FOUL_PLAY ; Body Press (TM move)
 	learnset 42, ICICLE_CRASH
@@ -9730,6 +9757,7 @@ endc
 	learnset 35, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 37, PSYCHIC_M
 	learnset 40, DARK_PULSE
+	learnset 43, AMNESIA ; Spell Ward; new move
 	learnset 46, CHARM
 	learnset 48, NASTY_PLOT
 
@@ -9753,6 +9781,7 @@ endc
 	learnset 36, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 39, PSYCHIC_M
 	learnset 43, DARK_PULSE
+	learnset 46, AMNESIA ; Spell Ward; new move
 	learnset 50, CHARM
 	learnset 53, NASTY_PLOT
 
@@ -9775,6 +9804,7 @@ endc
 	learnset 37, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 39, PSYCHIC_M
 	learnset 45, DARK_PULSE
+	learnset 49, AMNESIA ; Spell Ward; new move
 	learnset 54, CHARM
 	learnset 59, NASTY_PLOT
 
@@ -10270,6 +10300,7 @@ endc
 	learnset 33, FLAMETHROWER
 	learnset 35, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 37, CALM_MIND
+	learnset 39, AMNESIA ; Spell Ward; new move
 	learnset 41, PSYCHIC_M
 	learnset 45, FIRE_BLAST
 
@@ -10290,6 +10321,7 @@ endc
 	learnset 36, PSYSHOCK
 	learnset 39, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 41, CALM_MIND
+	learnset 43, AMNESIA ; Spell Ward; new move
 	learnset 46, PSYCHIC_M
 	learnset 51, FIRE_BLAST
 
@@ -10311,6 +10343,7 @@ endc
 	learnset 38, PSYSHOCK
 	learnset 40, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 42, CALM_MIND
+	learnset 44, AMNESIA ; Spell Ward; new move
 	learnset 47, PSYCHIC_M
 	learnset 51, TRICK_ROOM
 	learnset 57, FIRE_BLAST
@@ -10558,6 +10591,7 @@ endc
 	learnset 29, SKILL_SWAP
 	learnset 31, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 33, PSYCHIC_M
+	learnset 37, AMNESIA ; Spell Ward; new move
 
 	evos_attacks Meowstic
 	learnset 1, TACKLE_SCRATCH
@@ -10578,6 +10612,7 @@ endc
 	learnset 31, SKILL_SWAP
 	learnset 33, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 35, PSYCHIC_M
+	learnset 37, AMNESIA ; Spell Ward; new move
 	learnset 40, CALM_MIND
 	learnset 44, EXTRASENSORY
 	learnset 48, TRICK_ROOM
@@ -10601,6 +10636,7 @@ endc
 	learnset 31, ENERGY_BALL
 	learnset 33, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 35, PSYCHIC_M
+	learnset 37, AMNESIA ; Spell Ward; new move
 	learnset 40, CALM_MIND
 	learnset 44, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 48, EXTRASENSORY
@@ -10701,6 +10737,7 @@ endc
 	learnset 33, LIGHT_SCREEN
 	learnset 33, REFLECT
 	learnset 38, HAIL
+	learnset 40, FORESIGHT ; Aurora Veil; new move
 	learnset 41, ICE_BEAM
 	learnset 44, POWER_GEM
 	learnset 47, BLIZZARD
@@ -10721,6 +10758,7 @@ endc
 	learnset 33, LIGHT_SCREEN
 	learnset 33, REFLECT
 	learnset 38, HAIL
+	learnset 40, FORESIGHT ; Aurora Veil; new move
 	learnset 43, ICE_BEAM
 	learnset 46, POWER_GEM
 	learnset 50, BLIZZARD
@@ -11120,6 +11158,7 @@ endc
 	learnset 38, PSYSHOCK ; TM move
 	learnset 40, PSYCHIC_M
 	learnset 42, ENERGY_BALL ; new move
+	learnset 43, AMNESIA ; Spell Ward; new move
 	learnset 45, MOONBLAST ; Healing Wish → new move
 
 	evos_attacks Hattrem
@@ -11145,6 +11184,7 @@ endc
 	learnset 41, PSYSHOCK ; TM move
 	learnset 44, PSYCHIC_M
 	learnset 47, ENERGY_BALL ; new move
+	learnset 49, AMNESIA ; Spell Ward; new move
 	learnset 51, MOONBLAST ; Healing Wish → new move
 
 	evos_attacks Hatterene
@@ -11170,6 +11210,7 @@ endc
 	learnset 41, PSYSHOCK ; TM move
 	learnset 46, PSYCHIC_M
 	learnset 50, ENERGY_BALL ; new move
+	learnset 52, AMNESIA ; Spell Ward; new move
 	learnset 55, MOONBLAST ; Healing Wish → new move
 	learnset 60, POWER_WHIP_WOOD_HAMMER ; Power Whip (TR move)
 	learnset 64, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Magic Powder → TM move

@@ -503,11 +503,14 @@ FriskAbility:
 	jmp EndAbility
 
 ScreenCleanerAbility:
-	ld a, [wPlayerScreens]
-	and a
-	jr nz, .screens_up
+	ld hl, wPlayerScreens
 	ld a, [wEnemyScreens]
-	and a
+	or [hl]
+	jr nz, .screens_up
+	ld hl, wPlayerWards
+	ld a, [wEnemyWards]
+	or [hl]
+	and WARDS_AURORA_VEIL
 	ret z
 .screens_up
 	call BeginAndShowUserAbility
@@ -536,8 +539,22 @@ ScreenCleanerAbility:
 .no_reflect
 	pop af
 	and SCREENS_LIGHT_SCREEN
-	ret z
+	jr z, .no_light_screen
 	ld hl, BattleText_LightScreenFell
+	call StdBattleTextbox
+.no_light_screen
+	ld hl, wPlayerWards
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_wards
+	ld hl, wEnemyWards
+.got_wards
+	ld a, [hl]
+	and WARDS_AURORA_VEIL
+	ret z
+	xor [hl] ; leaves Spell Ward up
+	ld [hl], a
+	ld hl, BattleText_AuroraVeilFaded
 	jmp StdBattleTextbox
 
 RunEnemySynchronizeAbility:
@@ -1764,7 +1781,34 @@ ApplyDamageAbilities:
 	call UserIgnorableAbilityJumptable
 	call GetOpponentIgnorableAbility
 	ld hl, DefensiveDamageAbilities
-	jmp AbilityJumptable
+	call AbilityJumptable
+	; fallthrough
+
+ApplySpellWards:
+; Special moves deal 20% more damage if a Spell Ward is up on the user's side,
+; and 20% less if one is up on the target's side.
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVar
+	cp SPECIAL
+	ret nz
+	ld hl, wPlayerWards
+	ld de, wEnemyWards
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_wards
+	ld h, d
+	ld l, e
+	ld de, wPlayerWards
+.got_wards
+	ld a, [hl]
+	and WARDS_SPELL_WARD
+	ln a, 6, 5 ; x1.2
+	call nz, MultiplyAndDivide
+	ld a, [de]
+	and WARDS_SPELL_WARD
+	ret z
+	ln a, 4, 5 ; x0.8
+	jmp MultiplyAndDivide
 
 OffensiveDamageAbilities:
 	dbw TECHNICIAN, TechnicianAbility

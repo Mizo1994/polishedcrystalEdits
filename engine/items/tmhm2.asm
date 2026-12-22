@@ -937,6 +937,28 @@ GetMoveDesc:
 	ret
 
 .not_roar
+	cp AMNESIA
+	jr nz, .not_amnesia
+	; Amnesia's slot doubles as Spell Ward
+	farcall GetRoarFormIndex ; Spell Ward users are the Spellbind users
+	and a
+	ld hl, AmnesiaDescription
+	ret z
+	ld hl, SpellWardDescription
+	ret
+
+.not_amnesia
+	cp FORESIGHT
+	jr nz, .not_foresight
+	; Foresight's slot doubles as Aurora Veil
+	farcall GetForesightFormIndex
+	and a
+	ld hl, ForesightDescription
+	ret z
+	ld hl, AuroraVeilDescription
+	ret
+
+.not_foresight
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

@@ -95,6 +95,7 @@ INCLUDE "data/pokemon/body_press_users.asm"
 INCLUDE "data/pokemon/strength_sap_users.asm"
 INCLUDE "data/pokemon/eerie_impulse_users.asm"
 INCLUDE "data/pokemon/tail_glow_users.asm"
+INCLUDE "data/pokemon/aurora_veil_users.asm"
 INCLUDE "data/pokemon/coil_users.asm"
 
 MilkDrinkUsers:
@@ -643,6 +644,12 @@ AdjustBattleMoveType:
 	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	call z, .TailGlow
 	ld a, [wNamedObjectIndex]
+	cp AMNESIA
+	call z, .SpellWard
+	ld a, [wNamedObjectIndex]
+	cp FORESIGHT
+	call z, .AuroraVeil
+	ld a, [wNamedObjectIndex]
 	cp BULK_UP
 	call z, .Coil
 .set_type
@@ -899,6 +906,19 @@ AdjustBattleMoveType:
 	ret nz
 	push de
 	lb de, EFFECT_SP_ATK_UP_3, 0
+	jr .SetEffect
+
+.SpellWard:
+; Amnesia's slot used as Spell Ward: strengthens the team's special moves and
+; weakens the ones used on it.
+	push de
+	lb de, EFFECT_SPELL_WARD, 0
+	jr .SetEffect
+
+.AuroraVeil:
+; Foresight's slot used as Aurora Veil: halves the damage the team takes.
+	push de
+	lb de, EFFECT_AURORA_VEIL, 0
 	jr .SetEffect
 
 .Coil:
@@ -1193,6 +1213,12 @@ MoveStatVariants:
 	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw TailGlowUsers
 	db BUG, 0
+	db AMNESIA
+	dw SpellbindUsers ; Spell Ward
+	db PSYCHIC, 0
+	db FORESIGHT
+	dw AuroraVeilUsers
+	db ICE, 0
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers
 	db PSYCHIC, 0
@@ -2538,6 +2564,10 @@ MoveNameVariants:
 	dw ShiftGearUsers, .ShiftGear
 	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw TailGlowUsers, .TailGlow
+	db AMNESIA
+	dw SpellbindUsers, .SpellWard
+	db FORESIGHT
+	dw AuroraVeilUsers, .AuroraVeil
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers, .TwinBeam
 	db POISONPOWDER_POISON_GAS
@@ -2701,6 +2731,8 @@ MoveNameVariants:
 .EerieImpulse: db "EerieImpulse@"
 .CottonGuard: db "Cotton Guard@"
 .TailGlow:    db "Tail Glow@"
+.SpellWard:   db "Spell Ward@"
+.AuroraVeil:  db "Aurora Veil@"
 .Coil:        db "Coil@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
@@ -3129,6 +3161,11 @@ GetRoarFormIndex::
 	ld hl, SpellbindUsers
 	jmp GetListMovesFormIndex
 
+GetForesightFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Foresight, 1 Aurora Veil.
+	ld hl, AuroraVeilUsers
+	jmp GetListMovesFormIndex
+
 GetFakeTearsFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fake Tears, 1 Metal Sound.
 	ld hl, MetalSoundUsers
@@ -3382,6 +3419,14 @@ CheckBattleAnimSubstitution::
 	ld hl, StringShotUsers
 	jp .check_species_list
 .not_scary_face
+	cp AMNESIA
+	ld de, ANIM_SPELL_WARD
+	ld hl, SpellbindUsers
+	jp z, .check_species_list
+	cp FORESIGHT
+	ld de, ANIM_AURORA_VEIL
+	ld hl, AuroraVeilUsers
+	jp z, .check_species_list
 	cp MEAN_LOOK_SPIDER_WEB
 	ld de, ANIM_SPIDER_WEB
 	ld hl, SpiderWebUsers

@@ -183,5 +183,7 @@ MoveEffectsPointers:
 	dw StrengthSap
 	dw DefenseUp3
 	dw SpecialAttackUp3
+	dw Ward ; EFFECT_SPELL_WARD
+	dw Ward ; EFFECT_AURORA_VEIL
 	dw Coil
 	assert_table_length NUM_MOVE_EFECTS

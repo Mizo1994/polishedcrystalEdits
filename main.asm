@@ -186,6 +186,7 @@ SECTION "Stealth Rock", ROMX
 
 INCLUDE "engine/battle/move_effects/stealth_rock.asm"
 INCLUDE "engine/battle/move_effects/partner_hit.asm"
+INCLUDE "engine/battle/move_effects/ward_effects.asm"
 INCLUDE "engine/battle/move_effects/parting_shot.asm"
 INCLUDE "engine/battle/move_effects/strength_sap.asm"
 INCLUDE "engine/battle/move_effects/trick_room_effect.asm"
@@ -532,6 +533,10 @@ INCLUDE "data/battle_anims/objects.asm"
 INCLUDE "engine/battle_anims/helpers.asm"
 INCLUDE "data/battle_anims/framesets.asm"
 INCLUDE "data/battle_anims/oam.asm"
+
+
+SECTION "Battle Anim Object Graphics Pointers", ROMX
+
 INCLUDE "data/battle_anims/object_gfx.asm"
 
 

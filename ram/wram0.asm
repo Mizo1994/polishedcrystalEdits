@@ -572,7 +572,14 @@ wEnemyUsingItem:: db
 
 wPlayerFutureSightCount:: db
 wEnemyFutureSightCount:: db
-	ds 2 ; unused
+wPlayerWards::
+; bit
+; 4-7 aurora veil
+; 0-3 spell ward
+	db
+wEnemyWards::
+; see wPlayerWards
+	db
 wPlayerTailwindCount:: db ; turns of Tailwind left on this side (0 = none)
 wEnemyTailwindCount:: db
 wPlayerTrappingMove:: db

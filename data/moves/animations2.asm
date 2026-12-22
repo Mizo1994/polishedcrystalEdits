@@ -4117,6 +4117,94 @@ BattleAnim2_TailGlow:
 	anim_wait 16
 	anim_ret
 
+BattleAnim2_SpellWard:
+	; Amnesia's slot for Spellbind users: night falls and the user gives its wand
+	; a wave. The wand flies a lap around the user, leaving a star at each corner
+	; of a six-sided ward, which then springs up and glints.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SPELLBIND
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_PINK
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_3gfx ANIM_GFX_SPELLBIND, ANIM_GFX_SPEED, ANIM_GFX_SPELL_WARD
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_wait 24
+	anim_obj ANIM_OBJ_SPELLBIND_WAND, 64, 88, $0
+	anim_wait 4
+	anim_sound 0, 0, SFX_SPELLBIND_CAST
+.wave
+	anim_obj ANIM_OBJ_SPELLBIND_GLINT, 78, 78, $3c
+	anim_wait 6
+	anim_obj ANIM_OBJ_SPELLBIND_GLINT, 78, 78, $28
+	anim_wait 6
+	anim_obj ANIM_OBJ_SPELLBIND_GLINT, 78, 78, $34
+	anim_wait 6
+	anim_loop 2, .wave
+	anim_clearobjs
+	; the wand's lap takes 64 frames
+	anim_obj ANIM_OBJ_SPELL_WARD_WAND, 34, 98, $0
+	anim_wait 5
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_SPELL_WARD_STAR_GOLD, 67, 100, $0
+	anim_wait 11
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_SPELL_WARD_STAR_PINK, 48, 112, $0
+	anim_wait 11
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_SPELL_WARD_STAR_BLUE, 29, 100, $0
+	anim_wait 10
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_SPELL_WARD_STAR_GOLD, 29, 76, $0
+	anim_wait 11
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_SPELL_WARD_STAR_PINK, 48, 64, $0
+	anim_wait 11
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_SPELL_WARD_STAR_BLUE, 67, 76, $0
+	anim_wait 5
+	anim_clearobjs
+	; the stars join up into the ward
+	anim_sound 0, 0, SFX_PROTECT
+	anim_obj ANIM_OBJ_SPELL_WARD_HEX, 48, 88, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 48, 88, $5
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 48, 88, $10
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 48, 88, $1b
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 48, 88, $25
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 48, 88, $30
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 48, 88, $3b
+	anim_wait 60
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_wait 24
+	anim_ret
+
+BattleAnim2_AuroraVeil:
+	; Foresight's slot for Aurora Veil users: night falls and curtains of green, blue
+	; and pink light ripple down in front of the user, glittering with ice
+	anim_2gfx ANIM_GFX_SPEED, ANIM_GFX_REFLECT
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_EVASION
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_MOONBLAST
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_SP_ATTACK
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_ICE
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_wait 24
+	anim_sound 0, 0, SFX_GAME_FREAK_LOGO_GS
+.loop
+	anim_obj ANIM_OBJ_AURORA_GREEN, 72, 80, $0
+	anim_wait 10
+	anim_obj ANIM_OBJ_AURORA_BLUE, 80, 80, $0
+	anim_wait 10
+	anim_obj ANIM_OBJ_AURORA_PINK, 64, 80, $0
+	anim_wait 10
+	anim_loop 4, .loop
+	anim_wait 8
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_AURORA_GREEN, 72, 80, $0
+	anim_wait 4
+	anim_call BattleAnimSub2_ScreenSparkle
+	anim_wait 40
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_wait 24
+	anim_ret
+
 BattleAnim2_Coil:
 	; Bulk Up's slot for Coil users: Wrap's coils close around the user one by
 	; one and squeeze tight, then its body flashes as strength rises from it

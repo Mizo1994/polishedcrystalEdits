@@ -28,7 +28,7 @@ BattleAnimFrameData:
 	dw .Frameset_BigRockStarHeart ; 19, 24
 	dw .Frameset_25 ; 25
 	dw .Frameset_26 ; 26
-	dw .Frameset_1b ; 1b
+	dw .Frameset_SpellWardHex ; 1b (Spell Ward)
 	dw .Frameset_1c ; 1c
 	dw .Frameset_1d ; 1d
 	dw .Frameset_PoisonDroplet ; 1e
@@ -506,9 +506,17 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_0F,  8
 	battleoamend
 
-.Frameset_1b:
-	battleoamframe BATTLEANIMOAMSET_1C,  8
-	battleoamend
+.Frameset_SpellWardHex:
+	; a six-sided ward springs open, glints, then snaps shut
+	battleoamframe BATTLEANIMOAMSET_SPELL_WARD_HEX_SMALL,  2
+	battleoamframe BATTLEANIMOAMSET_SPELL_WARD_HEX_MEDIUM,  3
+rept 6
+	battleoamframe BATTLEANIMOAMSET_SPELL_WARD_HEX_2,  4
+	battleoamframe BATTLEANIMOAMSET_SPELL_WARD_HEX_1,  8
+endr
+	battleoamframe BATTLEANIMOAMSET_SPELL_WARD_HEX_MEDIUM,  3
+	battleoamframe BATTLEANIMOAMSET_SPELL_WARD_HEX_SMALL,  3
+	battleoamdelete
 
 .Frameset_1c:
 	battleoamframe BATTLEANIMOAMSET_0A,  8
