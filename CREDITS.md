@@ -77,6 +77,7 @@ Pokémon Polished Crystal would never have been finished without the help of man
 * ShadowOne333 for sprites and animations including Gengar (front and back), Alolan Grimer (back), Hitmonchan (front and back), Raichu (plain front), Suicune (back), the Alolan/Galarian/Hisuian mini icons, many new Pokémon animations, and Chris's overworld sprites.
 * Avoman for Galarian Slowpoke's sprites and Crys's back sprite.
 * octorox for Galarian Rapidash and Galarian Slowking's backpics.
+* The Smogon sprite project (via Pokémon Showdown) for the back sprites that Jangmo-o, Hakamo-o and Kommo-o are based on.
 * Cure for front sprites of Ursaluna, Hisuian Growlithe, and Hisuian Arcanine.
 * mauvesea for sprites and animations including Hisuian Arcanine, Hisuian Growlithe (animation and back sprite), Alolan Raticate (back), Alolan Rattata (back), Alolan Sandshrew (front, back, animation), Paldean Wooper (back), the Pokédex icon and overworld sprite, Crys's fishing sprites and DJ Mary's overworld sprite.
 * ShadowOne333 for Hitmonchan's and Gengar's front sprite and animations, and back sprites of Hitmonchan, Gengar, Suicune, and Alolan Grimer.
