@@ -499,6 +499,9 @@ PokemonBodyData:
 	body_data   3,   50, BIPEDAL_TAIL, GREEN  ; GROOKEY
 	body_data   7,  140, BIPEDAL_TAIL, GREEN  ; THWACKEY
 	body_data  21,  900, BIPEDAL,      GREEN  ; RILLABOOM
+	body_data   4,   98, BIPEDAL_TAIL, RED    ; FUECOCO
+	body_data  10,  307, BIPEDAL_TAIL, RED    ; CROCALOR
+	body_data  16, 3265, QUADRUPED,    RED    ; SKELEDIRGE
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

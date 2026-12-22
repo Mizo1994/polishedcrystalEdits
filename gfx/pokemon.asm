@@ -2862,6 +2862,20 @@ RillaboomFrontpic: INCBIN "gfx/pokemon/rillaboom/front.animated.2bpp.lzp"
 RillaboomBackpic:  INCBIN "gfx/pokemon/rillaboom/back.2bpp.lzp"
 RillaboomFrames:   INCLUDE "gfx/pokemon/rillaboom/frames.asm"
 
+SECTION "Fuecoco Pics", ROMX
+FuecocoFrontpic: INCBIN "gfx/pokemon/fuecoco/front.animated.2bpp.lzp"
+FuecocoBackpic:  INCBIN "gfx/pokemon/fuecoco/back.2bpp.lzp"
+FuecocoFrames:   INCLUDE "gfx/pokemon/fuecoco/frames.asm"
+
+SECTION "Crocalor Pics", ROMX
+CrocalorFrontpic: INCBIN "gfx/pokemon/crocalor/front.animated.2bpp.lzp"
+CrocalorBackpic:  INCBIN "gfx/pokemon/crocalor/back.2bpp.lzp"
+CrocalorFrames:   INCLUDE "gfx/pokemon/crocalor/frames.asm"
+
+SECTION "Skeledirge Pics", ROMX
+SkeledirgeFrontpic: INCBIN "gfx/pokemon/skeledirge/front.animated.2bpp.lzp"
+SkeledirgeBackpic:  INCBIN "gfx/pokemon/skeledirge/back.2bpp.lzp"
+SkeledirgeFrames:   INCLUDE "gfx/pokemon/skeledirge/frames.asm"
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"

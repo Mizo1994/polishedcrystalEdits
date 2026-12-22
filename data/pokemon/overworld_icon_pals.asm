@@ -496,6 +496,9 @@ OverworldMonIconColors::
 	iconpal TAN_GREEN, TAN_BROWN ; GROOKEY
 	iconpal TAN_GREEN, TAN_BROWN ; THWACKEY
 	iconpal TAN_GREEN, TAN_BROWN ; RILLABOOM
+	iconpal TAN_RED, TAN_PINK ; FUECOCO
+	iconpal TAN_RED, TAN_PINK ; CROCALOR
+	iconpal TAN_RED, TAN_PINK ; SKELEDIRGE
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1

@@ -499,4 +499,7 @@ PokemonCries::
 	mon_cry CRY_TYROGUE,       $040,   $0c0 ; Grookey
 	mon_cry CRY_NIDOQUEEN,     $0c0,   $0b0 ; Thwackey
 	mon_cry CRY_NIDOQUEEN,     -$040,  $180 ; Rillaboom
+	mon_cry CRY_TOTODILE,      $5c0,   $0b0 ; Fuecoco
+	mon_cry CRY_TOTODILE,      $340,   $130 ; Crocalor
+	mon_cry CRY_MAGCARGO,      -$080,  $1c0 ; Skeledirge
 	assert_table_length NUM_SPECIES

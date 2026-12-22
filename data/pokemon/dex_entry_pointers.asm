@@ -493,6 +493,9 @@ PokedexDataPointerTable:
 	dba GrookeyPokedexEntry
 	dba ThwackeyPokedexEntry
 	dba RillaboomPokedexEntry
+	dba FuecocoPokedexEntry
+	dba CrocalorPokedexEntry
+	dba SkeledirgePokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

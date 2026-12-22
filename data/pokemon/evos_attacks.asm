@@ -11874,6 +11874,60 @@ endc
 	learnset 54, REVERSAL ; Endeavor → new move
 	learnset 62, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
+	evos_attacks Fuecoco
+	evo_data EVOLVE_LEVEL, 16, CROCALOR
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 1, EMBER
+	learnset 7, DISARM_VOICE ; Round → TM move
+	learnset 12, BITE
+	learnset 15, FIRE_SPIN_INFESTATION ; Incinerate → TM move
+	learnset 17, SING_HYPNOSIS_SPORE ; Yawn → similar move
+	learnset 21, SNARL
+	learnset 25, ROAR_SPELLBIND
+	learnset 28, FLAMETHROWER
+	learnset 32, HYPER_VOICE
+	learnset 36, FIRE_BLAST
+	learnset 40, PETAL_DANCE_AEROBLAST ; Heat Wave (TM move)
+
+	evos_attacks Crocalor
+	evo_data EVOLVE_LEVEL, 36, SKELEDIRGE
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 1, EMBER
+	learnset 7, LICK
+	learnset 10, DISARM_VOICE ; Round → TM move
+	learnset 12, BITE
+	learnset 15, SING_HYPNOSIS_SPORE ; Yawn → similar move
+	learnset 17, FIRE_SPIN_INFESTATION ; Incinerate → TM move
+	learnset 24, SNARL
+	learnset 28, ROAR_SPELLBIND
+	learnset 32, FLAMETHROWER
+	learnset 38, HYPER_VOICE
+	learnset 42, WILL_O_WISP
+	learnset 47, FIRE_BLAST
+	learnset 52, PETAL_DANCE_AEROBLAST ; Heat Wave (TM move)
+
+	evos_attacks Skeledirge
+	learnset 1, SING_HYPNOSIS_SPORE
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 1, EMBER
+	learnset 7, LICK
+	learnset 10, DISARM_VOICE ; Round → TM move
+	learnset 12, SCARY_FACE_STRING_SHOT
+	learnset 15, BITE
+	learnset 17, FIRE_SPIN_INFESTATION ; Incinerate → TM move
+	learnset 24, SNARL
+	learnset 28, ROAR_SPELLBIND
+	learnset 32, FLAMETHROWER
+	learnset 38, SHADOW_BALL
+	learnset 42, HYPER_VOICE
+	learnset 47, HEX
+	learnset 47, WILL_O_WISP
+	learnset 52, PETAL_DANCE_AEROBLAST ; Heat Wave (TM move)
+	learnset 58, FIRE_BLAST
+	learnset 64, OVERHEAT_LEAF_DRACO ; Overheat
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER
 	learnset 1, REVERSAL
