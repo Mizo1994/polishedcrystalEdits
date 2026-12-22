@@ -427,6 +427,7 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_FALLING_ICE
 	const ANIM_OBJ_EXCLAMATION
 	const ANIM_OBJ_BODY_PRESS
+	const ANIM_OBJ_BULK_DOWN
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -822,8 +823,9 @@ DEF BATTLEANIMFRAMESET_GRASSWHISTLE_LEAF EQU BATTLEANIMFRAMESET_B1
 DEF BATTLEANIMFRAMESET_SPELLBIND_WAND EQU BATTLEANIMFRAMESET_53
 DEF BATTLEANIMFRAMESET_SPELLBIND_CIRCLE EQU BATTLEANIMFRAMESET_55
 DEF BATTLEANIMFRAMESET_SPELLBIND_LIGHT EQU BATTLEANIMFRAMESET_62
-; 90 was only reachable from the unused Lock-On object
+; 90 and 91 were only reachable from the unused Lock-On object
 DEF BATTLEANIMFRAMESET_GEAR EQU BATTLEANIMFRAMESET_90
+DEF BATTLEANIMFRAMESET_BULK_DOWN EQU BATTLEANIMFRAMESET_91
 
 ; Frameset IDs must fit in one byte. These framesets had the same frames as an
 ; existing one, so they share its ID instead of taking a slot of their own.

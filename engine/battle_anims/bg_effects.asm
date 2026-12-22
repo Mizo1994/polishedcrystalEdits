@@ -2181,7 +2181,7 @@ BattleBGEffect_SquashMon:
 	ld [hl], a
 .pressed
 	ld a, [hl]
-	cp $28
+	cp $40
 	jr c, .got_skip ; the tilemap is still being sent
 	xor a
 	assert NO_BG_MAP_TRANSFER == 0

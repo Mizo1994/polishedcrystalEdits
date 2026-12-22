@@ -3728,7 +3728,7 @@ BattleAnimFunction_SwayToTarget:
 	ret
 
 BattleAnimFunction_PressDown:
-; Comes down slowly (1.5 pixels per frame) until the animation clears it, starting
+; Comes down steadily (2.5 pixels per frame) until the animation clears it, starting
 ; at the Y offset given by the param
 	ld hl, BATTLEANIMSTRUCT_VAR1
 	add hl, bc
@@ -3747,6 +3747,7 @@ BattleAnimFunction_PressDown:
 .fall
 	ld hl, BATTLEANIMSTRUCT_YOFFSET
 	add hl, bc
+	inc [hl]
 	inc [hl]
 	rrca
 	ret nc
