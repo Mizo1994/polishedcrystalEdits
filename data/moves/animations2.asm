@@ -4376,7 +4376,7 @@ BattleAnim2_MagnetRise:
 	; user into orbs, then it bobs up and down as magnetic rings circle up past it
 	anim_2gfx ANIM_GFX_CHARGE, ANIM_GFX_PSYCHIC
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $4, $0
-	anim_sound 0, 0, SFX_MAGNET_RISE
+	anim_sound 0, 0, SFX_MAGNET_PULL
 	anim_obj ANIM_OBJ_MAGNET_RISE_ORB, 44, 92, $0
 	anim_obj ANIM_OBJ_MAGNET_RISE_ORB, 44, 92, $8
 	anim_obj ANIM_OBJ_MAGNET_RISE_ORB, 44, 92, $10
@@ -4389,6 +4389,7 @@ BattleAnim2_MagnetRise:
 	anim_clearobjs
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_MAGNET_RING
 	anim_call BattleAnim2_UserObj_1Row
+	anim_sound 0, 0, SFX_MAGNET_RISE
 	anim_bgeffect ANIM_BG_FLOAT_MON, $0, BG_EFFECT_USER, $0
 .rise
 	anim_obj ANIM_OBJ_MAGNET_RISE, 44, 108, $18
