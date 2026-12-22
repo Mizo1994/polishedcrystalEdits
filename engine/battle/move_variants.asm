@@ -95,6 +95,7 @@ INCLUDE "data/pokemon/body_press_users.asm"
 INCLUDE "data/pokemon/strength_sap_users.asm"
 INCLUDE "data/pokemon/eerie_impulse_users.asm"
 INCLUDE "data/pokemon/tail_glow_users.asm"
+INCLUDE "data/pokemon/coil_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -641,6 +642,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	call z, .TailGlow
+	ld a, [wNamedObjectIndex]
+	cp BULK_UP
+	call z, .Coil
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -895,6 +899,12 @@ AdjustBattleMoveType:
 	ret nz
 	push de
 	lb de, EFFECT_SP_ATK_UP_3, 0
+	jr .SetEffect
+
+.Coil:
+; Bulk Up's slot used as Coil: raises accuracy too.
+	push de
+	lb de, EFFECT_COIL, 0
 	jr .SetEffect
 
 .PowderSnow:
@@ -1291,6 +1301,9 @@ MoveStatVariants:
 	db CAPTIVATE
 	dw EerieImpulseUsers
 	db ELECTRIC, 0
+	db BULK_UP
+	dw CoilUsers
+	db POISON, 0
 	db 0
 
 GetMoveVariantStats::
@@ -2595,6 +2608,8 @@ MoveNameVariants:
 	dw StrengthSapUsers, .StrengthSap
 	db CAPTIVATE
 	dw EerieImpulseUsers, .EerieImpulse
+	db BULK_UP
+	dw CoilUsers, .Coil
 	db 0
 
 .Transform:   db "Transform@"
@@ -2686,6 +2701,7 @@ MoveNameVariants:
 .EerieImpulse: db "EerieImpulse@"
 .CottonGuard: db "Cotton Guard@"
 .TailGlow:    db "Tail Glow@"
+.Coil:        db "Coil@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
 .BulletPunch: db "Bullet Punch@"
@@ -3133,6 +3149,11 @@ GetFoulPlayFormIndex::
 	ld hl, BodyPressUsers
 	jmp GetListMovesFormIndex
 
+GetBulkUpFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Bulk Up, 1 Coil.
+	ld hl, CoilUsers
+	jmp GetListMovesFormIndex
+
 GetTrickFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Trick, 1 Strength Sap.
 	ld hl, StrengthSapUsers
@@ -3507,6 +3528,10 @@ CheckBattleAnimSubstitution::
 	cp CAPTIVATE
 	ld de, ANIM_EERIE_IMPULSE
 	ld hl, EerieImpulseUsers
+	jp z, .check_species_list
+	cp BULK_UP
+	ld de, ANIM_COIL
+	ld hl, CoilUsers
 	jp z, .check_species_list
 	cp FLARE_BLITZ_WAVE_CRASH
 	ld de, ANIM_WAVE_CRASH

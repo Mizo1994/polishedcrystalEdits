@@ -885,6 +885,15 @@ BulkUp:
 	forceraisestat DEFENSE
 	endmove
 
+Coil:
+	checkobedience
+	usedmovetext
+	doturn
+	forceraisestat ATTACK
+	forceraisestat DEFENSE
+	forceraisestat ACCURACY
+	endmove
+
 CalmMind:
 	checkobedience
 	usedmovetext
