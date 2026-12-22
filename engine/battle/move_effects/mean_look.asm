@@ -27,3 +27,20 @@ BattleCommand_arenatrap:
 .failed
 	call AnimateFailedMove
 	jmp PrintButItFailed
+
+BattleCommand_arenatraphit:
+; Added effect of Shackle Shot: trap the target like Mean Look does, but even
+; if it's a Ghost type. Says nothing if it is already trapped.
+	ld a, [wEffectFailed]
+	and a
+	ret nz
+	ld a, BATTLE_VARS_SUBSTATUS1_OPP
+	call GetBattleVarAddr
+	set SUBSTATUS_SHACKLED, [hl]
+	ld a, BATTLE_VARS_SUBSTATUS2
+	call GetBattleVarAddr
+	bit SUBSTATUS_CANT_RUN, [hl]
+	ret nz
+	set SUBSTATUS_CANT_RUN, [hl]
+	ld hl, CantEscapeNowText
+	jmp StdBattleTextbox

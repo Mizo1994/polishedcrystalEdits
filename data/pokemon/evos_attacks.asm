@@ -8242,7 +8242,7 @@ endc
 	learnset 50, BRAVE_BIRD
 
 	evos_attacks DecidueyePlain
-	learnset 1, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Shadow Bone
+	learnset 1, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Shackle Shot
 	learnset 1, SHADOW_SNEAK_MACH_PUNCH
 	learnset 1, GROWL
 	learnset 1, MEAN_LOOK_SPIDER_WEB
@@ -8262,7 +8262,7 @@ endc
 	learnset 32, TAILWIND ; new move
 	learnset 34, DIG_PHANTOM_FORCE_DIVE
 	learnset 37, SUCKER_PUNCH
-	learnset 40, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Shadow Bone
+	learnset 40, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Shackle Shot
 	learnset 42, DIZZY_PUNCH ; Trop Kick (non-canon)
 	learnset 44, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	learnset 47, OVERHEAT_LEAF_DRACO

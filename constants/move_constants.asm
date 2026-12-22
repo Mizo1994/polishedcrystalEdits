@@ -393,6 +393,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_MAGNET_RISE        ; (Tailwind move ID, Magnet Rise users)
 	const ANIM_AROMATHERAPY       ; (Heal Bell move ID, Aromatherapy users)
 	const ANIM_PLASMA_FISTS       ; (Drill Peck move ID, Plasma Fists users)
+	const ANIM_SHACKLE_SHOT       ; (Crabhammer move ID, Shackle Shot users)
+	const ANIM_SHACKLE_SHOT_HURT  ; Shackle Shot's chains hurting each turn
 	const ANIM_FLOWER_TRICK       ; (Feint Attack move ID, Flower Trick users)
 
 	const ANIM_SLP                ; $10d

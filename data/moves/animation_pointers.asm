@@ -388,6 +388,8 @@ endc
 	fardw2 BattleAnim2_MagnetRise
 	fardw2 BattleAnim2_Aromatherapy
 	fardw2 BattleAnim2_PlasmaFists
+	fardw2 BattleAnim2_ShackleShot
+	fardw2 BattleAnim2_ShackleShotHurt
 	fardw2 BattleAnim2_FlowerTrick
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn

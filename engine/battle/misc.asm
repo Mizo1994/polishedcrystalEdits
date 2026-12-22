@@ -40,11 +40,13 @@ _CheckContactMove::
 .not_ice_shard
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jr nz, .not_crabhammer
-	; Shadow Bone, Triple Arrows, Aqua Cutter and Sappy Seed (Crabhammer's slot
-	; for their users) don't make contact
+	; Shadow Bone, Shackle Shot, Triple Arrows, Aqua Cutter and Sappy Seed
+	; (Crabhammer's slot for their users) don't make contact
 	farcall CheckUserMoveIsPartnerMove
 	ret c
 	farcall CheckUserIsShadowBoneUser
+	ret c
+	farcall CheckUserIsShackleShotUser
 	ret c
 	farcall CheckUserIsTripleArrowsUser
 	ret c

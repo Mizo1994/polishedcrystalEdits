@@ -803,7 +803,12 @@ HandleWrap:
 
 	ld [hl], a
 	ld hl, BattleText_UserWasReleasedFromStringBuffer1
-	jr z, .print_text
+	ld a, [de]
+	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	jr nz, .print_text
+	; Shackle Shot stops hurting, but still holds the target
+	ld hl, BattleText_ChainsStoppedHurtingUser
+	jr .print_text
 
 .still_wrapped
 	push hl
@@ -820,6 +825,15 @@ HandleWrap:
 	xor a
 	ld [wNumHits], a
 	ld [wFXAnimIDHi], a
+	ld a, [wFXAnimIDLo]
+	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	jr nz, .play_anim
+	; Shackle Shot: only the chains, not the whole move
+	ld a, LOW(ANIM_SHACKLE_SHOT_HURT)
+	ld [wFXAnimIDLo], a
+	ld a, HIGH(ANIM_SHACKLE_SHOT_HURT)
+	ld [wFXAnimIDHi], a
+.play_anim
 	farcall PlayBattleAnim
 	call SwitchTurn
 

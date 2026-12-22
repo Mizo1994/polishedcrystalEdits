@@ -620,7 +620,7 @@ EnemyCanFlee:
 
 .no_gas
 	call SetEnemyTurn
-	call CheckIfUserIsGhostType
+	call CheckIfUserIgnoresTraps
 	jr z, .skip_traps
 	farcall CheckIfTrappedByAbility
 	jr nz, .not_ability_trapped
@@ -3353,8 +3353,10 @@ endr
 BreakAttractionAndResetMirrorHerb:
 	ld hl, wPlayerSubStatus1
 	res SUBSTATUS_IN_LOVE, [hl]
+	res SUBSTATUS_SHACKLED, [hl]
 	ld hl, wEnemySubStatus1
 	res SUBSTATUS_IN_LOVE, [hl]
+	res SUBSTATUS_SHACKLED, [hl]
 	; fallthrough
 ResetMirrorHerb:
 	ld hl, wMirrorHerbPendingBoosts
@@ -4772,6 +4774,15 @@ BattleMenuPKMN_Loop:
 	db "Summary@"
 	db "Cancel@"
 
+CheckIfUserIgnoresTraps:
+; Returns z if the user is a Ghost type, which nothing but Shackle Shot can trap.
+	call CheckIfUserIsGhostType
+	ret nz
+	ld a, BATTLE_VARS_SUBSTATUS1
+	call GetBattleVar
+	bit SUBSTATUS_SHACKLED, a
+	ret
+
 AI_UserCanSwitch:
 ; Wrapper around UserCanSwitch that also checks if we have any non-fainted in
 ; the party. Doesn't have a proper message for that case.
@@ -4789,7 +4800,7 @@ UserCanSwitch:
 	call GetTrueUserIgnorableAbility
 	cp RUN_AWAY
 	ret z
-	call CheckIfUserIsGhostType
+	call CheckIfUserIgnoresTraps
 	ret z
 	ld a, BATTLE_VARS_SUBSTATUS2
 	call GetBattleVar
@@ -4952,7 +4963,7 @@ CheckRunSpeed:
 	push hl
 	push de
 	push bc
-	call CheckIfUserIsGhostType
+	call CheckIfUserIgnoresTraps
 	pop bc
 	pop de
 	pop hl
