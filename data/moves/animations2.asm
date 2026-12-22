@@ -4302,49 +4302,94 @@ BattleAnim2_ShackleShotHurt:
 	anim_ret
 
 BattleAnim2_SparklingAria:
-	; Bug Buzz's slot for Sparkling Aria users: the user sings, and notes and
-	; bubbles drift over to the target on its song. They gather into one huge
-	; bubble, which bursts over the target in a shower of water and sparkles.
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BUBBLE
+	; Bug Buzz's slot for Sparkling Aria users: on the user's song, bubbles and a few
+	; notes rise off the screen. They come down on the target: the bubbles merge into
+	; one big bubble while the notes circle it. It glimmers until it pops.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ARIA
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
-	anim_3gfx ANIM_GFX_NOISE, ANIM_GFX_BUBBLE, ANIM_GFX_SHINE
+	; the notes and the big bubble have to stay first, since they are still in use
+	; when the glimmers replace the small bubbles
+	anim_3gfx ANIM_GFX_NOISE, ANIM_GFX_BIG_BUBBLE, ANIM_GFX_BUBBLE
 	anim_sound 16, 2, SFX_SING
-.sing
-	anim_obj ANIM_OBJ_SING,   8, 0,  11, 4, $0
-	anim_obj ANIM_OBJ_GLIMMER, 24, 72, $0
+.rise
+	anim_obj ANIM_OBJ_ARIA_RISING_BUBBLE, 48, 92, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_ARIA_RISING_BUBBLE_SMALL, 28, 92, $10
+	anim_wait 5
+	anim_obj ANIM_OBJ_ARIA_RISING_NOTE2, 64, 92, $20
+	anim_wait 5
+	anim_obj ANIM_OBJ_ARIA_RISING_BUBBLE, 36, 92, $30
+	anim_wait 5
+	anim_obj ANIM_OBJ_ARIA_RISING_BUBBLE_SMALL, 68, 92, $8
+	anim_wait 5
+	anim_obj ANIM_OBJ_ARIA_RISING_BUBBLE, 58, 92, $18
+	anim_wait 5
+	anim_obj ANIM_OBJ_ARIA_RISING_NOTE, 32, 92, $28
+	anim_wait 5
+	anim_obj ANIM_OBJ_ARIA_RISING_BUBBLE_SMALL, 44, 92, $38
+	anim_wait 5
+	anim_loop 2, .rise
+	anim_wait 12
+	anim_sound 16, 2, SFX_BUBBLE_BEAM
+	anim_obj ANIM_OBJ_ARIA_FALLING_BUBBLE, 136, 56, $30
+	anim_wait 6
+	anim_obj ANIM_OBJ_ARIA_FALLING_BUBBLE_SMALL, 136, 56, $2a
+	anim_wait 6
+	anim_obj ANIM_OBJ_ARIA_FALLING_BUBBLE, 136, 56, $36
+	anim_wait 6
+	anim_obj ANIM_OBJ_ARIA_FALLING_BUBBLE_SMALL, 136, 56, $33
+	anim_wait 6
+	anim_sound 16, 2, SFX_BUBBLE_BEAM
+	anim_obj ANIM_OBJ_ARIA_FALLING_BUBBLE, 136, 56, $2c
+	anim_wait 6
+	anim_obj ANIM_OBJ_ARIA_FALLING_BUBBLE_SMALL, 136, 56, $38
+	anim_obj ANIM_OBJ_ARIA_CIRCLING_NOTE, 136, 56, $28
+	anim_wait 4
+	anim_obj ANIM_OBJ_ARIA_FORMING_BUBBLE, 136, 56, $32
+	anim_wait 4
+	anim_obj ANIM_OBJ_ARIA_FALLING_BUBBLE, 136, 56, $2e
 	anim_wait 8
-	anim_obj ANIM_OBJ_BUBBLE, 64, 92, $92
+	anim_obj ANIM_OBJ_ARIA_FALLING_BUBBLE_SMALL, 136, 56, $34
+	anim_wait 2
+	anim_sound 16, 2, SFX_BUBBLE_BEAM
+	anim_wait 3
+	anim_obj ANIM_OBJ_ARIA_CIRCLING_NOTE2, 136, 56, $28
+	anim_wait 3
+	anim_obj ANIM_OBJ_ARIA_FALLING_BUBBLE, 136, 56, $29
 	anim_wait 8
-	anim_obj ANIM_OBJ_SING,   8, 0,  11, 4, $1
-	anim_obj ANIM_OBJ_GLIMMER, 60, 104, $0
+	anim_obj ANIM_OBJ_ARIA_FALLING_BUBBLE_SMALL, 136, 56, $31
 	anim_wait 8
-	anim_obj ANIM_OBJ_BUBBLE, 64, 92, $b3
+	anim_obj ANIM_OBJ_ARIA_FALLING_BUBBLE, 136, 56, $36
+	anim_wait 2
+	anim_obj ANIM_OBJ_ARIA_CIRCLING_NOTE, 136, 56, $28
+	anim_wait 6
+	anim_obj ANIM_OBJ_ARIA_FALLING_BUBBLE_SMALL, 136, 56, $2d
+	anim_wait 6
+	anim_obj ANIM_OBJ_ARIA_BIG_BUBBLE, 136, 56, $0
+	anim_wait 2
+	anim_obj ANIM_OBJ_ARIA_FALLING_BUBBLE, 136, 56, $32
 	anim_wait 8
-	anim_obj ANIM_OBJ_SING,   8, 0,  11, 4, $2
-	anim_obj ANIM_OBJ_GLIMMER, 56, 68, $0
-	anim_wait 8
-	anim_obj ANIM_OBJ_BUBBLE, 64, 92, $f4
-	anim_wait 8
-	anim_loop 3, .sing
-	anim_wait 64
+	anim_obj ANIM_OBJ_ARIA_FALLING_BUBBLE_SMALL, 136, 56, $2b
+	anim_wait 36
+	anim_3gfx ANIM_GFX_NOISE, ANIM_GFX_BIG_BUBBLE, ANIM_GFX_SHINE
+	; one glimmer at a time, or there would be too many sprites for the big bubble
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER_YFIX, 124, 46, $0
+	anim_wait 15
+	anim_obj ANIM_OBJ_GLIMMER_YFIX, 148, 64, $0
+	anim_wait 15
+	anim_obj ANIM_OBJ_GLIMMER_YFIX, 140, 42, $0
+	anim_wait 15
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER_YFIX, 124, 64, $0
+	anim_wait 15
+	anim_obj ANIM_OBJ_GLIMMER_YFIX, 148, 48, $0
+	anim_wait 15
+	anim_obj ANIM_OBJ_GLIMMER_YFIX, 136, 56, $0
+	anim_wait 15
 	anim_clearobjs
 	anim_wait 1
-	anim_3gfx ANIM_GFX_BIG_BUBBLE, ANIM_GFX_BUBBLE, ANIM_GFX_SHINE
-	anim_sound 16, 2, SFX_BUBBLE_BEAM
-	anim_obj ANIM_OBJ_BIG_BUBBLE, 64, 92, $0
-	anim_wait 12
-	anim_obj ANIM_OBJ_GLIMMER, 72, 72, $0
-	anim_wait 12
-	anim_sound 16, 2, SFX_BUBBLE_BEAM
-	anim_obj ANIM_OBJ_GLIMMER, 92, 88, $0
-	anim_wait 12
-	anim_obj ANIM_OBJ_GLIMMER, 104, 60, $0
-	anim_wait 12
-	anim_sound 0, 1, SFX_TWINKLE
-	anim_obj ANIM_OBJ_GLIMMER, 124, 44, $0
-	anim_wait 12
-	anim_obj ANIM_OBJ_GLIMMER, 148, 60, $0
-	anim_wait 12
+	anim_2gfx ANIM_GFX_BUBBLE, ANIM_GFX_SHINE
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
 	anim_sound 0, 1, SFX_HYDRO_PUMP
@@ -4359,21 +4404,7 @@ BattleAnim2_SparklingAria:
 	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 48, $e4
 	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 48, $54
 	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 48, $9c
-	anim_wait 10
-	anim_sound 0, 1, SFX_SHINE
-.sparkle
-	anim_obj ANIM_OBJ_GLIMMER, 120, 40, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_GLIMMER, 152, 64, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_GLIMMER, 144, 36, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_GLIMMER, 124, 68, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_GLIMMER, 136, 52, $0
-	anim_wait 5
-	anim_loop 2, .sparkle
-	anim_wait 24
+	anim_wait 32
 	anim_ret
 
 BattleAnim2_FlowerTrick:

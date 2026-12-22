@@ -348,6 +348,11 @@ if !DEF(MONOCHROME)
 	RGB 29, 29, 18
 	RGB 31, 31, 25
 	RGB 00, 00, 00
+; sparkling aria (glimmers are the second color, and notes the last)
+	RGB 31, 31, 31
+	RGB 09, 20, 31
+	RGB 00, 23, 28
+	RGB 03, 10, 30
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR
