@@ -105,6 +105,7 @@ DEF NUM_OW_PALS EQU const_value
 	const PLAYER_OBPAL_DIM_NITE
 	const PLAYER_OBPAL_DIM_OVERCAST
 	const PLAYER_OBPAL_DIM_DARKNESS ; custom colors are not used
+	const PLAYER_OBPAL_DIM_SLIGHT   ; light skin tones at night and in overcast weather
 
 ; used by wLoadedObjPal0-7 to mark that no palette is loaded
 DEF NO_PAL_LOADED EQU -1

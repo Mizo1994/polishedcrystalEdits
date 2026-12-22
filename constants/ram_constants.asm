@@ -231,6 +231,7 @@ DEF NUM_PLAYER_MODELS EQU NUM_PLAYER_GENDERS - FIRST_PLAYER_MODEL
 
 ; wPlayerSkinTone:: (0 = the character's own skin color)
 DEF NUM_SKIN_TONES EQU 7
+DEF FIRST_DARK_SKIN_TONE EQU 6 ; tones 6 and 7 don't get darker at night
 
 ; wPlayerOutfitColor:: (high byte)
 DEF OUTFIT_COLOR_SET_F EQU 7 ; bit 15 of the RGB color; clear = the character's own color

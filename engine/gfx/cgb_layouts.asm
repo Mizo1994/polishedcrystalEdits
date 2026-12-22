@@ -371,8 +371,18 @@ _CGB_PokegearPals:
 	call LoadOnePalette
 
 	; the player's map icon, with their skin tone and outfit color
+	call ApplyPlayerColorsToIconPal
+
+	call ApplyPals
+	ld a, $1
+	ldh [hCGBPalUpdate], a
+	ret
+
+ApplyPlayerColorsToIconPal:
+; Put the player's skin tone and outfit color in their icon's OBJ palette,
+; wOBPals1 palette [their usual PAL_OW_* palette].
 	call GetPlayerCustomColors
-	jr z, .no_custom_colors
+	ret z
 	push bc
 	ld a, [wPlayerGender]
 	player_gender_to_ow_pal
@@ -391,11 +401,6 @@ _CGB_PokegearPals:
 	call WritePlayerCustomColors
 	pop af
 	ldh [rWBK], a
-.no_custom_colors
-
-	call ApplyPals
-	ld a, $1
-	ldh [hCGBPalUpdate], a
 	ret
 
 PokegearPals:
@@ -560,6 +565,10 @@ _CGB_NamingScreen:
 
 	pop af
 	ldh [rWBK], a
+
+	ld a, [wNamingScreenType]
+	cp NAME_PLAYER
+	call z, ApplyPlayerColorsToIconPal
 
 	ld a, [wNamingScreenType]
 	and a
