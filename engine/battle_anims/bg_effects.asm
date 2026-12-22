@@ -9,6 +9,7 @@
 DEF GREEN_OVERLAY_STRENGTH EQU 8 ; in 32nds
 DEF GREEN_OVERLAY_SPEED EQU 2 ; frames per step, must be a power of 2
 DEF NIGHT_OVERLAY_STRENGTH EQU 24 ; in 32nds, one step per frame
+DEF HEAT_OVERLAY_STRENGTH EQU 11 ; in 32nds, one step per frame
 
 ; BG effects for use in battle animations.
 
@@ -136,6 +137,7 @@ DoBattleBGEffectFunction:
 	dw BattleBGEffect_SquashMon
 	dw BattleBGEffect_GreenOverlay
 	dw BattleBGEffect_NightOverlay
+	dw BattleBGEffect_HeatOverlay
 
 BattleBGEffects_AnonJumptable:
 	ld hl, BG_EFFECT_STRUCT_JT_INDEX
@@ -2473,6 +2475,101 @@ BattleBGEffect_NightOverlay:
 	ld b, h
 	pop de
 	pop hl
+	ret
+
+BattleBGEffect_HeatOverlay:
+; Like BattleBGEffect_GreenOverlay, but reddens the whole screen.
+	call BattleBGEffects_AnonJumptable
+.anon_dw
+	dw .fade_in
+	dw DoNothing
+	dw .fade_out
+
+.fade_in
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	inc [hl]
+	ld a, [hl]
+	cp HEAT_OVERLAY_STRENGTH
+	call nc, BattleBGEffects_IncrementJumptable
+	jr .apply
+
+.fade_out
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	dec [hl]
+	call z, EndBattleBGEffect
+.apply
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	ld c, [hl]
+
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wBGPals1)
+	ldh [rWBK], a
+	ld de, wBGPals1
+	ld hl, wBGPals2
+	ld b, 8 palettes / 2
+.color
+	push bc
+	push hl
+	ld a, [de]
+	inc de
+	ld l, a
+	ld a, [de]
+	inc de
+	ld h, a
+	; dim blue
+	rrca
+	rrca
+	and %11111
+	push af
+	call BattleBGEffect_NightOverlay.GetShare
+	pop af
+	sub b
+	add a
+	add a
+	push af
+	; dim green just as much, and leave red alone
+	ld a, l
+	and %11100000
+	ld b, a
+	ld a, h
+	and %11
+	or b
+	swap a
+	rrca
+	ld h, a ; green
+	call BattleBGEffect_NightOverlay.GetShare
+	ld a, h
+	sub b
+	; put the color back together
+	swap a
+	rlca
+	ld h, a
+	and %11100000
+	ld b, a
+	ld a, l
+	and %11111
+	or b
+	ld b, a
+	ld a, h
+	and %11
+	ld h, a
+	pop af
+	or h
+	pop hl
+	ld [hl], b
+	inc hl
+	ld [hli], a
+	pop bc
+	dec b
+	jr nz, .color
+	pop af
+	ldh [rWBK], a
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
 	ret
 
 BattleBGEffect_ShakeMonX:

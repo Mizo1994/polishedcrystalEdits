@@ -4084,46 +4084,61 @@ BattleAnim2_CottonGuard:
 	anim_ret
 
 BattleAnim2_HeatWave:
-	; Petal Dance's slot for Heat Wave users: a scorching wind streams from the
-	; user, then whirls around the target and burns it
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ATTACK ; orange to dark red
-	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_FIRE
+	; Petal Dance's slot for Heat Wave users: the screen reddens in the heat as a
+	; burning wind streams from the user, then flames engulf the target
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_FIRE
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
-	anim_4gfx ANIM_GFX_SPEED, ANIM_GFX_HAZE, ANIM_GFX_WIND, ANIM_GFX_FIRE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_HEAT_STREAK
+	anim_3gfx ANIM_GFX_HAZE, ANIM_GFX_FIRE, ANIM_GFX_WIND_BG
+	anim_bgeffect ANIM_BG_HEAT_OVERLAY, $0, $0, $0
 	anim_sound 0, 0, SFX_RAZOR_WIND
+	; red streaks, which keep blowing across the screen
+	anim_obj ANIM_OBJ_AGILITY, 8, 24, $10
+	anim_obj ANIM_OBJ_AGILITY, 8, 56, $c
+	anim_obj ANIM_OBJ_AGILITY, 8, 88, $8
+	anim_wait 14
 .loop
-	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 76, $4
-	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 56, 92, $5
-	anim_wait 4
 	anim_sound 6, 2, SFX_EMBER
-	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 64, 84, $4
-	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 76, $4
+	anim_obj ANIM_OBJ_DRAGONBREATH, 64, 92, $4
+	anim_wait 6
+	anim_obj ANIM_OBJ_DRAGONBREATH, 56, 80, $4
+	anim_wait 6
+	anim_sound 6, 2, SFX_EMBER
 	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 96, $4
-	anim_wait 4
-	anim_obj ANIM_OBJ_SHOOTING_MIST, 56, 86, $5
-	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 64, 100, $4
-	anim_wait 4
+	anim_obj ANIM_OBJ_DRAGONBREATH, 64, 84, $4
+	anim_wait 6
+	anim_obj ANIM_OBJ_DRAGONBREATH, 56, 98, $4
+	anim_wait 6
 	anim_loop 4, .loop
 	anim_wait 8
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $1, $0
+.engulf
 	anim_sound 0, 1, SFX_EMBER
-	anim_obj ANIM_OBJ_BURNED, 116, 52, $10
-	anim_obj ANIM_OBJ_BURNED, 148, 52, $90
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $1, $0
-.gust
-	anim_sound 0, 1, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_GUST, -15, 0,   9, 0, $0
-	anim_wait 3
+	anim_obj ANIM_OBJ_ENGULFING_FLAME, 136, 72, $1
+	anim_wait 5
+	anim_obj ANIM_OBJ_ENGULFING_FLAME, 120, 72, $1
+	anim_wait 5
+	anim_obj ANIM_OBJ_ENGULFING_FLAME, 152, 72, $1
+	anim_wait 5
 	anim_sound 0, 1, SFX_EMBER
-	anim_wait 3
-	anim_loop 6, .gust
+	anim_obj ANIM_OBJ_ENGULFING_FLAME, 128, 72, $1
+	anim_wait 5
+	anim_obj ANIM_OBJ_ENGULFING_FLAME, 144, 72, $1
+	anim_wait 5
+	anim_loop 4, .engulf
 	anim_wait 24
+	anim_incbgeffect ANIM_BG_HEAT_OVERLAY
+	anim_wait 18
 	anim_ret
 
 BattleAnim2_FocusPunch:
-	; Ceaseless Edge's slot for Focus Punch users: energy gathers in the user,
-	; then everything goes into a single blow
-	anim_2gfx ANIM_GFX_CHARGE, ANIM_GFX_HIT
-	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+	; Ceaseless Edge's slot for Focus Punch users: in the dark, energy pours into
+	; a glowing fist, then bursts out of it as the blow lands
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_FOCUS_PUNCH
+	anim_3gfx ANIM_GFX_CHARGE, ANIM_GFX_HIT, ANIM_GFX_LIGHTNING
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
 	anim_sound 0, 0, SFX_SWORDS_DANCE
 .focus
 	anim_obj ANIM_OBJ_TINY_RISING_ORB, 56, 90, $30
@@ -4134,20 +4149,36 @@ BattleAnim2_FocusPunch:
 	anim_wait 4
 	anim_loop 2, .focus
 	anim_wait 8
-	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
 	anim_clearobjs
-	anim_wait 8
-	anim_sound 0, 1, SFX_COMET_PUNCH
-	anim_obj ANIM_OBJ_PUNCH, 136, 56, $0
-	anim_wait 6
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $6, $2
+	anim_sound 0, 1, SFX_ZAP_CANNON
+	anim_obj ANIM_OBJ_LONG_PUNCH, 136, 56, $13
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE_BIG, 136, 56, $0
+.charge
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 56, $38
+	anim_wait 3
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 56, $18
+	anim_wait 3
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 56, $28
+	anim_wait 3
+	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 56, $8
+	anim_wait 3
+	anim_loop 4, .charge
+	anim_wait 16
+	anim_clearobjs
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $38, $4, $0
 	anim_sound 0, 1, SFX_MEGA_PUNCH
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_obj ANIM_OBJ_ENERGY_ORB_OUT, 136, 56, $0
+	anim_obj ANIM_OBJ_ENERGY_ORB_OUT, 136, 56, $8
+	anim_obj ANIM_OBJ_ENERGY_ORB_OUT, 136, 56, $10
+	anim_obj ANIM_OBJ_ENERGY_ORB_OUT, 136, 56, $18
+	anim_obj ANIM_OBJ_ENERGY_ORB_OUT, 136, 56, $20
+	anim_obj ANIM_OBJ_ENERGY_ORB_OUT, 136, 56, $28
+	anim_obj ANIM_OBJ_ENERGY_ORB_OUT, 136, 56, $30
+	anim_obj ANIM_OBJ_ENERGY_ORB_OUT, 136, 56, $38
 	anim_wait 16
 	anim_sound 0, 1, SFX_EGG_BOMB
-	anim_obj ANIM_OBJ_HIT_YFIX, 116, 64, $0
-	anim_obj ANIM_OBJ_HIT_YFIX, 156, 48, $0
 	anim_wait 32
 	anim_ret
 
