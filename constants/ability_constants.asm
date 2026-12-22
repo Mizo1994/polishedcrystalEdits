@@ -184,4 +184,5 @@
 	const GALE_WINGS
 	const WATER_BUBBLE
 	const SUSTAINABILITY
+	const PUNK_ROCK
 DEF NUM_ABILITIES EQU const_value
