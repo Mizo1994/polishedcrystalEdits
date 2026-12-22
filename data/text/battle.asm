@@ -500,6 +500,12 @@ BattleText_UserHurtBySpikes:
 	line "hurt by spikes!"
 	prompt
 
+BattleText_UserHurtByStealthRock:
+	text "Pointed stones"
+	line "dug into"
+	cont "<USER>!"
+	prompt
+
 RecoveredUsingText:
 	text "<USER>"
 	line "recovered using a"
@@ -1432,6 +1438,12 @@ SpikesText:
 	cont "<TARGET>!"
 	prompt
 
+StealthRockText:
+	text "Pointed stones"
+	line "float all around"
+	cont "<TARGET>!"
+	prompt
+
 ToxicSpikesText:
 	text "Toxic spikes"
 	line "scattered around"
@@ -1512,6 +1524,12 @@ ShedLeechSeedText:
 BlewSpikesText:
 	text "<USER>"
 	line "blew away Spikes!"
+	prompt
+
+BlewStealthRockText:
+	text "<USER>"
+	line "blew away Stealth"
+	cont "Rock!"
 	prompt
 
 BlewToxicSpikesText:

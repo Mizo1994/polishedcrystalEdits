@@ -3454,6 +3454,18 @@ SpikesDamage_GotAbility:
 	push de
 	push bc
 	call SetParticipant
+	pop bc
+
+	; Unlike the other hazards, Stealth Rock also hits airborne Pokémon.
+	push bc
+	call .StealthRock
+	call HasUserFainted
+	pop bc
+	pop de
+	ret z
+
+	push de
+	push bc
 	ld d, 0
 	farcall CheckAirborne
 	pop bc
@@ -3482,6 +3494,16 @@ SpikesDamage_GotAbility:
 	call .StickyWeb
 .end_hazards
 	jmp HandleEntryItems
+
+.StealthRock:
+	ld a, b
+	cp MAGIC_GUARD
+	ret z
+	farcall GetUserItemAfterUnnerve
+	ld a, b
+	cp HELD_HEAVY_BOOTS
+	ret z
+	farjp StealthRockDamage
 
 .Spikes:
 	ld a, b

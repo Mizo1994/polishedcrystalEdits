@@ -16,6 +16,9 @@ BattleCommand_clearhazards:
 	ld de, wEnemyWrapCount
 .got_screens_wrap
 	push de
+	push hl
+	farcall ClearStealthRock
+	pop hl
 	ld a, [hl]
 	and HAZARDS_SPIKES
 	jr z, .no_spikes
