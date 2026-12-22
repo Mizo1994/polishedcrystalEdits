@@ -47,7 +47,7 @@ For the authoritative, per-species rules and the complete list of included Poké
 * Fire-type Pokémon are immune to burns, even from Tri Attack.
 * Steel-type Pokémon are immune to poisoning.
 * Poison-type Pokémon always hit with Toxic.
-* Curse is Ghost-type.
+* Curse is Ghost-type. When a Ghost-type uses it, the curse is put on the foe's side for 5 turns: it stays through switches and hurts whichever Pokémon is out for 1/4 of its max HP each turn.
 * Roar, Whirlwind, and Struggle are unaffected by accuracy or evasion, like Swift.
 * Growth raises Attack and Special Attack, by two stages in sunlight.
 * Hidden Power is always 70 power.

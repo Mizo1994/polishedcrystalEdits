@@ -1460,10 +1460,18 @@ BattleText_DragonCheerEnded:
 
 PutACurseText:
 	text "<USER>"
-	line "cut its own HP and"
+	line "cut its own HP!"
 
-	para "put a curse on"
-	line "<TARGET>!"
+	para ""
+	text_ram wStringBuffer1
+	text " team was"
+	line "put under a curse!"
+	prompt
+
+BattleText_CurseEnded:
+	text_ram wStringBuffer1
+	text " team's"
+	line "curse was lifted!"
 	prompt
 
 ProtectedItselfText:

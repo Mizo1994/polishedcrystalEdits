@@ -12,6 +12,7 @@ DEF MAX_STAT_LEVEL EQU 13
 
 DEF TAILWIND_TURNS EQU 4 ; including the turn it is used
 DEF WYVERN_CRY_TURNS EQU 5 ; including the turn it is used
+DEF CURSE_TURNS EQU 5 ; including the turn it is used
 DEF DRAGON_CHEER_TURNS EQU 3 ; turns of random stat raises after Dragon Cheer
 
 ; turns that sleep lasts
@@ -253,7 +254,7 @@ DEF ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | (1 << TOX
 ; wPlayerSubStatus1 or wEnemySubStatus1 bit flags
 	const_def
 	const SUBSTATUS_UNBURDEN
-	const SUBSTATUS_CURSE
+	const_skip
 	const SUBSTATUS_PROTECT
 	const SUBSTATUS_IDENTIFIED
 	const_skip
@@ -319,6 +320,11 @@ DEF GUARD_MIST      EQU %11110000
 ; wPlayerTailwindCount or wEnemyTailwindCount bit masks (stackable): turns left
 DEF SIDE_TAILWIND   EQU %00001111
 DEF SIDE_WYVERN_CRY EQU %11110000
+
+; wPlayerSideStatus or wEnemySideStatus bit masks
+DEF SIDE_CURSE          EQU %00001111 ; turns left of a Ghost-type's Curse
+DEF SIDE_STEALTH_ROCK_F EQU 7
+DEF SIDE_STEALTH_ROCK   EQU 1 << SIDE_STEALTH_ROCK_F
 
 ; values in wBattleWeather
 	const_def

@@ -29,14 +29,13 @@ SetStealthRock:
 ; Does nothing (and plays no animation) if the foe's side already has it.
 	ldh a, [hBattleTurn]
 	and a
-	ld hl, wEnemyStealthRock
+	ld hl, wEnemySideStatus
 	jr z, .got_side
-	ld hl, wPlayerStealthRock
+	ld hl, wPlayerSideStatus
 .got_side
-	ld a, [hl]
-	and a
+	bit SIDE_STEALTH_ROCK_F, [hl]
 	ret nz
-	inc [hl]
+	set SIDE_STEALTH_ROCK_F, [hl]
 
 	xor a
 	ld [wNumHits], a
@@ -51,14 +50,13 @@ ClearStealthRock:
 ; Removes Stealth Rock from the user's side.
 	ldh a, [hBattleTurn]
 	and a
-	ld hl, wPlayerStealthRock
+	ld hl, wPlayerSideStatus
 	jr z, .got_side
-	ld hl, wEnemyStealthRock
+	ld hl, wEnemySideStatus
 .got_side
-	ld a, [hl]
-	and a
+	bit SIDE_STEALTH_ROCK_F, [hl]
 	ret z
-	ld [hl], 0
+	res SIDE_STEALTH_ROCK_F, [hl]
 	ld hl, BlewStealthRockText
 	jmp StdBattleTextbox
 
@@ -67,11 +65,11 @@ StealthRockDamage:
 ; scaled by how effective Rock is against its types (1/32 to 1/2).
 	ldh a, [hBattleTurn]
 	and a
-	ld a, [wPlayerStealthRock]
+	ld a, [wPlayerSideStatus]
 	jr z, .got_side
-	ld a, [wEnemyStealthRock]
+	ld a, [wEnemySideStatus]
 .got_side
-	and a
+	and SIDE_STEALTH_ROCK
 	ret z
 
 	ld hl, wBattleMonType1
