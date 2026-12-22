@@ -33,7 +33,7 @@ else
 	move CUT,             EFFECT_NORMAL_HIT,         60, STEEL,     100, 25,   0, PHYSICAL
 endc
 	move GUST,            EFFECT_GUST,               40, FLYING,    100, 35,   0, SPECIAL
-	move WING_ATTACK,     EFFECT_NORMAL_HIT,         60, FLYING,    100, 30,   0, PHYSICAL
+	move WING_ATTACK,     EFFECT_NORMAL_HIT,         60, FLYING,    100, 25,   0, PHYSICAL
 	move SUCKER_PUNCH,    EFFECT_SUCKER_PUNCH,       70, DARK,      100,  5,   0, PHYSICAL
 if DEF(FAITHFUL)
 	move FLY,             EFFECT_FLY,                90, FLYING,     95, 15,   0, PHYSICAL
@@ -278,7 +278,7 @@ if DEF(FAITHFUL)
 else
 	move PAIN_SPLIT,      EFFECT_PAIN_SPLIT,          0, GHOST,      -1, 20,   0, STATUS
 endc
-	move FREE_SLOT_2,     EFFECT_NORMAL_HIT,         40, NORMAL,    100, 35,   0, PHYSICAL ; unused
+	move FOUL_PLAY,       EFFECT_FOUL_PLAY,          95, DARK,      100, 15,   0, PHYSICAL
 	move MAGNITUDE,       EFFECT_MAGNITUDE,           1, GROUND,    100, 30,   0, PHYSICAL
 	move DYNAMICPUNCH,    EFFECT_CONFUSE_HIT,       100, FIGHTING,   70,  5, 100, PHYSICAL
 	move MYSTIC_FIRE,     EFFECT_SP_ATK_DOWN_HIT,    75, FIRE,      100, 15, 100, SPECIAL

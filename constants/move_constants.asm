@@ -22,7 +22,7 @@
 	const SWORDS_DANCE  ; $0e
 	const CUT           ; $0f
 	const GUST          ; $10
-	const WING_ATTACK   ; $11
+	const WING_ATTACK   ; $11 (Covet for CovetUsers)
 	const SUCKER_PUNCH  ; $12
 	const FLY           ; $13
 	const DAZZLINGLEAM  ; $14
@@ -124,7 +124,7 @@
 	const FOCUS_ENERGY  ; $74
 	const FLASH_CANNON  ; $75
 	const METRO_TRANSFORM     ; $76
-	const SCALD         ; $77
+	const SCALD         ; $77 (Scorching Sands for ScorchingSandsUsers)
 	const TRICK_ROOM    ; $78
 	const SKILL_SWAP    ; $79
 	const LICK          ; $7a
@@ -133,7 +133,7 @@
 	const EARTH_POWER   ; $7d
 	const FIRE_BLAST    ; $7e
 	const WATERFALL     ; $7f
-	const ICICLE_CRASH  ; $80
+	const ICICLE_CRASH  ; $80 (Blaze Kick for BlazeKickUsers)
 	const SWIFT         ; $81
 	const IRON_HEAD_HYPER_FANG ; $82 (Hyper Fang for some Pokemon)
 	const ICICLE_SPEAR  ; $83
@@ -151,9 +151,9 @@
 	const BRAVE_BIRD    ; $8f
 	const FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; $90
 	const WATER_PULSE   ; $91
-	const DIZZY_PUNCH   ; $92
+	const DIZZY_PUNCH   ; $92 (Trop Kick for TropKickUsers)
 	const POISON_FANG   ; $93
-	const STRANGE_STEAM ; $94
+	const STRANGE_STEAM ; $94 (Freeze Glare for FreezingGlareUsers)
 	const EXTRASENSORY  ; $95
 	const SIGNAL_BEAM  ; $96
 	const DRAGON_DANCE  ; $97
@@ -166,7 +166,7 @@
 	const CAPTIVATE     ; $9e
 	const BULK_UP       ; $9f
 	const OVERHEAT_LEAF_DRACO ; $a0 (Overheat; Leaf Storm for Grass, Draco Meteor for Dragon)
-	const TRI_ATTACK    ; $a1
+	const TRI_ATTACK    ; $a1 (Night Daze for NightDazeUsers)
 	const SUPER_FANG    ; $a2
 	const SLASH         ; $a3
 	const SUBSTITUTE    ; $a4
@@ -202,7 +202,7 @@
 	const DESTINY_BOND  ; $c2
 	const PERISH_SONG   ; $c3
 	const ICY_WIND      ; $c4
-	const POWER_GEM     ; $c5
+	const POWER_GEM     ; $c5 (Fiery Wrath for FieryWrathUsers)
 	const WILD_CHARGE   ; $c6
 	const POWER_WHIP_WOOD_HAMMER    ; $c7
 	const OUTRAGE       ; $c8
@@ -226,10 +226,10 @@
 	const BUG_BUZZ      ; $da
 	const SAFEGUARD     ; $db
 	const PAIN_SPLIT    ; $dc
-	const FREE_SLOT_2   ; $dd (unused; was Sacred Fire, now in Power Whip's slot)
+	const FOUL_PLAY     ; $dd (was Sacred Fire, now in Power Whip's slot)
 	const MAGNITUDE     ; $de
 	const DYNAMICPUNCH  ; $df
-	const MYSTIC_FIRE   ; $e0 (was Megahorn, which now shares Power Whip's slot)
+	const MYSTIC_FIRE   ; $e0 (Spirit Break for SpiritBreakUsers; was Megahorn, which now shares Power Whip's slot)
 	const DRAGONBREATH  ; $e1
 	const BATON_PASS    ; $e2
 	const ENCORE        ; $e3
@@ -261,7 +261,7 @@ endc
 	const WHIRLPOOL     ; $fa
 	const DARK_PULSE    ; $fb
 	const MOONBLAST     ; $fc
-	const PLAY_ROUGH    ; $fd
+	const PLAY_ROUGH    ; $fd (Thunder Kick for ThunderKickUsers)
 	const DISARM_VOICE  ; $fe
 	const STRUGGLE      ; $ff
 DEF NUM_ATTACKS EQU const_value - 1
@@ -353,6 +353,15 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SPELLBIND          ; (Roar move ID, Spellbind users)
 	const ANIM_SPELLBIND_HURT     ; Spellbind taking hold of its target
 	const ANIM_STEALTH_ROCK       ; Stone Axe setting Stealth Rock
+	const ANIM_SCORCHING_SANDS    ; (Scald move ID, Scorching Sands users)
+	const ANIM_SPIRIT_BREAK       ; (Mystic Fire move ID, Spirit Break users)
+	const ANIM_FIERY_WRATH        ; (Power Gem move ID, Fiery Wrath users)
+	const ANIM_COVET              ; (Wing Attack move ID, Covet users)
+	const ANIM_NIGHT_DAZE         ; (Tri Attack move ID, Night Daze users)
+	const ANIM_FREEZING_GLARE     ; (Strange Steam move ID, Freeze Glare users)
+	const ANIM_THUNDER_KICK       ; (Play Rough move ID, Thunder Kick users)
+	const ANIM_TROP_KICK          ; (Dizzy Punch move ID, Trop Kick users)
+	const ANIM_BLAZE_KICK         ; (Icicle Crash move ID, Blaze Kick users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

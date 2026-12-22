@@ -171,4 +171,5 @@ MoveEffectsPointers:
 	dw ToxicThreadEffect
 	dw Spellbind
 	dw Tailwind
+	dw NormalHit ; EFFECT_FOUL_PLAY
 	assert_table_length NUM_MOVE_EFECTS

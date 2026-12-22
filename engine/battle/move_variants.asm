@@ -76,6 +76,15 @@ INCLUDE "data/pokemon/light_of_ruin_users.asm"
 INCLUDE "data/pokemon/sacred_fire_users.asm"
 INCLUDE "data/pokemon/aeroblast_users.asm"
 INCLUDE "data/pokemon/spellbind_users.asm"
+INCLUDE "data/pokemon/scorching_sands_users.asm"
+INCLUDE "data/pokemon/spirit_break_users.asm"
+INCLUDE "data/pokemon/fiery_wrath_users.asm"
+INCLUDE "data/pokemon/covet_users.asm"
+INCLUDE "data/pokemon/night_daze_users.asm"
+INCLUDE "data/pokemon/freezing_glare_users.asm"
+INCLUDE "data/pokemon/thunder_kick_users.asm"
+INCLUDE "data/pokemon/trop_kick_users.asm"
+INCLUDE "data/pokemon/blaze_kick_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -310,6 +319,41 @@ CheckUserIsSacredFireUser::
 	pop hl
 	ret
 
+CheckUserIsBlazeKickUser::
+; Carry if the Pokemon using the current move is a Blaze Kick user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, BlazeKickUsers
+	jr _CheckMoveUserInList
+
+CheckUserIsTropKickUser::
+; Carry if the Pokemon using the current move is a Trop Kick user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, TropKickUsers
+	jr _CheckMoveUserInList
+
+CheckUserIsSpiritBreakUser::
+; Carry if the Pokemon using the current move is a Spirit Break user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, SpiritBreakUsers
+	; fallthrough
+
+_CheckMoveUserInList:
+; Carry if the Pokemon using the current move is in the list at hl. Preserves bc
+; and de, and pops hl.
+	push de
+	push bc
+	push hl
+	call GetMoveUserSpeciesForm
+	pop hl
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 CheckUserIsAeroblastUser::
 ; Carry if the Pokemon using the current move is an Aeroblast user.
 ; Preserves bc, de and hl.
@@ -507,6 +551,30 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp SEISMIC_TOSS_NIGHT_SHADE
 	call z, .NightShade
+	ld a, [wNamedObjectIndex]
+	cp MYSTIC_FIRE
+	call z, .SpiritBreak
+	ld a, [wNamedObjectIndex]
+	cp POWER_GEM
+	call z, .FieryWrath
+	ld a, [wNamedObjectIndex]
+	cp WING_ATTACK
+	call z, .Covet
+	ld a, [wNamedObjectIndex]
+	cp TRI_ATTACK
+	call z, .NightDaze
+	ld a, [wNamedObjectIndex]
+	cp STRANGE_STEAM
+	call z, .FreezingGlare
+	ld a, [wNamedObjectIndex]
+	cp PLAY_ROUGH
+	call z, .ThunderKick
+	ld a, [wNamedObjectIndex]
+	cp DIZZY_PUNCH
+	call z, .TropKick
+	ld a, [wNamedObjectIndex]
+	cp ICICLE_CRASH
+	call z, .BlazeKick
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVarAddr
@@ -627,6 +695,73 @@ AdjustBattleMoveType:
 	ld a, BATTLE_VARS_MOVE_CATEGORY
 	call GetBattleVarAddr
 	ld [hl], SPECIAL
+	ret
+
+.SpiritBreak:
+; Mystic Fire's slot used as Spirit Break is a physical move. With the physical/
+; special split off, its type decides: Fairy is special. Preserves de.
+	ld a, [wInitialOptions]
+	bit PSS_OPT, a
+	ret z
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVarAddr
+	ld [hl], PHYSICAL
+	ret
+
+.FieryWrath:
+; Power Gem's slot used as Fiery Wrath: a 20% chance to make the target flinch.
+	push de
+	lb de, EFFECT_FLINCH_HIT, 20
+	jr .SetEffect
+
+.Covet:
+; Wing Attack's slot used as Covet: Thief's effect.
+	push de
+	lb de, EFFECT_THIEF, 100
+	jr .SetEffect
+
+.NightDaze:
+; Tri Attack's slot used as Night Daze: lowers accuracy 50% of the time.
+	push de
+	lb de, EFFECT_ACCURACY_DOWN_HIT, 50
+	jr .SetEffect
+
+.FreezingGlare:
+; Strange Steam's slot used as Freezing Glare: freezes 30% of the time.
+	push de
+	lb de, EFFECT_FREEZE_HIT, 30
+	jr .SetEffect
+
+.ThunderKick:
+; Play Rough's slot used as Thunder Kick: always lowers Defense.
+	push de
+	lb de, EFFECT_DEFENSE_DOWN_HIT, 100
+	jr .SetEffect
+
+.TropKick:
+; Dizzy Punch's slot used as Trop Kick: always lowers Attack.
+	push de
+	lb de, EFFECT_ATTACK_DOWN_HIT, 100
+	jr .SetEffect
+
+.BlazeKick:
+; Icicle Crash's slot used as Blaze Kick: burns 10% of the time.
+	push de
+	lb de, EFFECT_BURN_HIT, 10
+	; fallthrough
+
+.SetEffect:
+; Set the move's effect to d and its chance to e, then pop de.
+	push de
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	pop de
+	ld [hl], d
+	ld a, e
+	ld de, MOVE_CHANCE - MOVE_EFFECT
+	add hl, de
+	ld [hl], a
+	pop de
 	ret
 
 .LightOfRuin:
@@ -907,6 +1042,33 @@ MoveStatVariants:
 	db FRESH_SNACK_RECOVER
 	dw FreshSnackUsers
 	db NORMAL, 0
+	db SCALD
+	dw ScorchingSandsUsers
+	db GROUND, 0
+	db MYSTIC_FIRE
+	dw SpiritBreakUsers
+	db FAIRY, 0
+	db POWER_GEM
+	dw FieryWrathUsers
+	db DARK, 0
+	db WING_ATTACK
+	dw CovetUsers
+	db FAIRY, 0
+	db TRI_ATTACK
+	dw NightDazeUsers
+	db DARK, 95
+	db STRANGE_STEAM
+	dw FreezingGlareUsers
+	db PSYCHIC, 100
+	db PLAY_ROUGH
+	dw ThunderKickUsers
+	db ELECTRIC, 100
+	db DIZZY_PUNCH
+	dw TropKickUsers
+	db GRASS, 100
+	db ICICLE_CRASH
+	dw BlazeKickUsers
+	db FIRE, 0
 	db 0
 
 GetMoveVariantStats::
@@ -1110,13 +1272,15 @@ CheckHighCritMove::
 ; does, except as Shadow Bone or High Horsepower; Petal Dance's
 ; slot does only as Aeroblast; Drill Peck's slot does, except as Meteor Mash or
 ; Raging Bull; Flame Charge's slot does only as Esper Wing; Mud-Slap's slot
-; does only as Twin Beam.
+; does only as Twin Beam; Icicle Crash's slot does only as Blaze Kick.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp FLAME_CHARGE_ESPER_WING
 	jmp z, CheckUserIsEsperWingUser
 	cp MUD_SLAP_TWIN_BEAM
 	jmp z, CheckUserIsTwinBeamUser
+	cp ICICLE_CRASH
+	jmp z, CheckUserIsBlazeKickUser
 	cp PETAL_DANCE_AEROBLAST
 	jmp z, CheckUserIsAeroblastUser
 	push af
@@ -1528,19 +1692,29 @@ CheckUserMoveIsPowder::
 GetPlayerMoveDisplayCategory::
 ; Category icon shown for the move in wPlayerMoveStruct. Seismic Toss is
 ; shown as a special move for Night Shade users (damage is unaffected, since
-; both are level-based). Expects the player's turn. Preserves bc and hl.
-	ld a, [wPlayerMoveStruct + MOVE_ANIM]
-	cp SEISMIC_TOSS_NIGHT_SHADE
-	ld a, [wPlayerMoveStruct + MOVE_CATEGORY]
-	ret nz
+; both are level-based) and Mystic Fire as a physical one for Spirit Break
+; users. Expects the player's turn. Preserves bc and hl.
 	push bc
 	push hl
-	call CheckUserMoveIsSound.GetUserSpecies
+	ld a, [wPlayerMoveStruct + MOVE_ANIM]
 	ld hl, NightShadeUsers
+	lb de, SEISMIC_TOSS_NIGHT_SHADE, SPECIAL
+	cp d
+	jr z, .check
+	call GetSpiritBreakCategory
+	ld hl, SpiritBreakUsers
+	jr nz, .keep
+.check
+	push de
+	push hl
+	call CheckUserMoveIsSound.GetUserSpecies
+	pop hl
 	call GetSpeciesAndFormIndexFromHL
+	pop de
+	ld a, e
+	jr c, .done
+.keep
 	ld a, [wPlayerMoveStruct + MOVE_CATEGORY]
-	jr nc, .done
-	ld a, SPECIAL
 .done
 	pop hl
 	pop bc
@@ -1548,20 +1722,42 @@ GetPlayerMoveDisplayCategory::
 
 GetTempMonMoveCategory::
 ; a = category of [wCurMove] as shown for the Pokemon in wTempMon: special for
-; Night Shade users' Seismic Toss. Preserves everything except a.
+; Night Shade users' Seismic Toss, physical for Spirit Break users' Mystic Fire.
+; Preserves everything except a.
 	push bc
 	push de
-	ld b, a
+	push af
 	ld a, [wCurMove]
+	ld e, SPECIAL
 	cp SEISMIC_TOSS_NIGHT_SHADE
+	jr z, .check
+	call GetSpiritBreakCategory
 	jr nz, .keep
+.check
+	push de
 	call GetTempMonMoveVariant
+	pop de
 	jr nc, .keep
-	ld b, SPECIAL
+	pop af
+	ld a, e
+	jr .done
 .keep
-	ld a, b
+	pop af
+.done
 	pop de
 	pop bc
+	ret
+
+GetSpiritBreakCategory:
+; input: a = move
+; output: z and e = PHYSICAL if the move is Mystic Fire and the physical/special
+; split is on (with it off, Fairy moves are special like Fire ones)
+	cp MYSTIC_FIRE
+	ret nz
+	ld e, PHYSICAL
+	ld a, [wInitialOptions]
+	cpl
+	bit PSS_OPT, a
 	ret
 
 GetTempMonMoveVariant:
@@ -1930,6 +2126,24 @@ MoveNameVariants:
 	dw LightOfRuinUsers, .LightOfRuin
 	db ROAR_SPELLBIND
 	dw SpellbindUsers, .Spellbind
+	db SCALD
+	dw ScorchingSandsUsers, .ScorchingSands
+	db MYSTIC_FIRE
+	dw SpiritBreakUsers, .SpiritBreak
+	db POWER_GEM
+	dw FieryWrathUsers, .FieryWrath
+	db WING_ATTACK
+	dw CovetUsers, .Covet
+	db TRI_ATTACK
+	dw NightDazeUsers, .NightDaze
+	db STRANGE_STEAM
+	dw FreezingGlareUsers, .FreezingGlare
+	db PLAY_ROUGH
+	dw ThunderKickUsers, .ThunderKick
+	db DIZZY_PUNCH
+	dw TropKickUsers, .TropKick
+	db ICICLE_CRASH
+	dw BlazeKickUsers, .BlazeKick
 	db 0
 
 .Transform:   db "Transform@"
@@ -1991,6 +2205,15 @@ MoveNameVariants:
 .WaveCrash:   db "Wave Crash@"
 .LuminaCrash: db "Lumina Crash@"
 .Overdrive:   db "Overdrive@"
+.ScorchingSands: db "Scorch Sands@"
+.SpiritBreak: db "Spirit Break@"
+.FieryWrath:  db "Fiery Wrath@"
+.Covet:       db "Covet@"
+.NightDaze:   db "Night Daze@"
+.FreezingGlare: db "Freeze Glare@"
+.ThunderKick: db "Thunder Kick@"
+.TropKick:    db "Trop Kick@"
+.BlazeKick:   db "Blaze Kick@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
 .BulletPunch: db "Bullet Punch@"
@@ -2289,15 +2512,55 @@ GetStompFormIndex::
 	ld hl, DireClawUsers
 	jr GetListMovesFormIndex
 
+GetMysticFireFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Mystic Fire, 1 Spirit Break.
+	ld hl, SpiritBreakUsers
+	jr GetListMovesFormIndex
+
+GetWingAttackFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Wing Attack, 1 Covet.
+	ld hl, CovetUsers
+	jr GetListMovesFormIndex
+
+GetTriAttackFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Tri Attack, 1 Night Daze.
+	ld hl, NightDazeUsers
+	jmp GetListMovesFormIndex
+
+GetStrangeSteamFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Strange Steam, 1 Freeze Glare.
+	ld hl, FreezingGlareUsers
+	jmp GetListMovesFormIndex
+
+GetPlayRoughFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Play Rough, 1 Thunder Kick.
+	ld hl, ThunderKickUsers
+	jmp GetListMovesFormIndex
+
+GetDizzyPunchFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Dizzy Punch, 1 Trop Kick.
+	ld hl, TropKickUsers
+	jmp GetListMovesFormIndex
+
+GetIcicleCrashFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Icicle Crash, 1 Blaze Kick.
+	ld hl, BlazeKickUsers
+	jmp GetListMovesFormIndex
+
+GetPowerGemFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Power Gem, 1 Fiery Wrath.
+	ld hl, FieryWrathUsers
+	jmp GetListMovesFormIndex
+
 GetGigaDrainFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Giga Drain, 1 Parabolic Charge.
 	ld hl, ParabolicChargeUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetFireSpinFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fire Spin, 1 Infestation.
 	ld hl, InfestationUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetQuiverDanceFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Quiver Dance, 1 Victory Dance,
@@ -2601,6 +2864,42 @@ CheckBattleAnimSubstitution::
 	ld hl, OverdriveUsers
 	jp .check_species_list
 .not_fiery_dance
+	cp SCALD
+	ld de, ANIM_SCORCHING_SANDS
+	ld hl, ScorchingSandsUsers
+	jp z, .check_species_list
+	cp MYSTIC_FIRE
+	ld de, ANIM_SPIRIT_BREAK
+	ld hl, SpiritBreakUsers
+	jp z, .check_species_list
+	cp POWER_GEM
+	ld de, ANIM_FIERY_WRATH
+	ld hl, FieryWrathUsers
+	jp z, .check_species_list
+	cp WING_ATTACK
+	ld de, ANIM_COVET
+	ld hl, CovetUsers
+	jp z, .check_species_list
+	cp TRI_ATTACK
+	ld de, ANIM_NIGHT_DAZE
+	ld hl, NightDazeUsers
+	jp z, .check_species_list
+	cp STRANGE_STEAM
+	ld de, ANIM_FREEZING_GLARE
+	ld hl, FreezingGlareUsers
+	jp z, .check_species_list
+	cp PLAY_ROUGH
+	ld de, ANIM_THUNDER_KICK
+	ld hl, ThunderKickUsers
+	jp z, .check_species_list
+	cp DIZZY_PUNCH
+	ld de, ANIM_TROP_KICK
+	ld hl, TropKickUsers
+	jp z, .check_species_list
+	cp ICICLE_CRASH
+	ld de, ANIM_BLAZE_KICK
+	ld hl, BlazeKickUsers
+	jp z, .check_species_list
 	cp MUD_SLAP_TWIN_BEAM
 	ld de, ANIM_TWIN_BEAM
 	ld hl, TwinBeamUsers
