@@ -38,6 +38,7 @@ GoldenrodUnderground_MapScriptHeader:
 	object_event  8, 31, SPRITE_COSPLAYER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerCosplayerClara, -1
 	object_event 14, 29, SPRITE_PIDGEOTTO_SIDE, SPRITEMOVEDATA_MICROPHONE, 0, 0, -1, PAL_NPC_EMOTE_GRAY, OBJECTTYPE_COMMAND, jumptextfaceplayer, PiersMicrophoneText, -1
 	object_event  5, 11, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_BLACK, OBJECTTYPE_SCRIPT, 0, GoldenrodUndergroundCandyManScript, -1
+	object_event  5, 22, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_PINK, OBJECTTYPE_SCRIPT, 0, GoldenrodUndergroundStylistScript, -1
 	keyitemball_event  5, 28, COIN_CASE, EVENT_GOLDENROD_UNDERGROUND_COIN_CASE
 
 	object_const_def
@@ -290,6 +291,38 @@ OlderHaircutBrotherScript:
 	text "I do only one"
 	line "haircut a day. I'm"
 	cont "done for today."
+	done
+
+GoldenrodUndergroundStylistScript:
+	faceplayer
+	opentext
+	writetext GoldenrodUndergroundStylistIntroText
+	yesorno
+	iffalse_jumpopenedtext GoldenrodUndergroundStylistNoText
+	reanchormap
+	special Special_ChangePlayerLook
+	closetext
+	jumpthistext
+
+	text "There! You look"
+	line "fabulous!"
+	done
+
+GoldenrodUndergroundStylistIntroText:
+	text "Hi! I'm a stylist."
+
+	para "Your #mon get"
+	line "haircuts here, so"
+	cont "why not you?"
+
+	para "Want me to give"
+	line "you a new look?"
+	done
+
+GoldenrodUndergroundStylistNoText:
+	text "OK! Come back"
+	line "anytime you want"
+	cont "a change."
 	done
 
 YoungerHaircutBrotherScript:

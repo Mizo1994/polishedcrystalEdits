@@ -104,6 +104,12 @@ Special_TownMap:
 	farcall _TownMap
 	jmp ExitAllMenus
 
+Special_ChangePlayerLook:
+	call FadeToMenu_BackupSprites
+	farcall ChangePlayerLook
+	call ExitAllMenus
+	farjp RefreshSprites
+
 Special_DisplayLinkRecord:
 	call FadeToMenu_BackupSprites
 	farcall DisplayLinkRecord

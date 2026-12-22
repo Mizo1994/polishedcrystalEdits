@@ -1,3 +1,9 @@
+DEF wCustomOutfitRGB EQUS "wStringBuffer4" ; red, green, blue (0-31)
+DEF wCustomOutfitCursor EQUS "wStringBuffer4 + 3" ; 0-2
+DEF wCustomOutfitHold EQUS "wStringBuffer4 + 4" ; frames left/right was held
+DEF wCharacterPickerLocked EQUS "wStringBuffer4 + 5" ; nonzero for the stylist
+DEF wOldPlayerLook EQUS "wStringBuffer3" ; the stylist: gender, skin tone, outfit color (2)
+
 InitIntroGradient::
 	; top stripe
 	hlcoord 0, 0
@@ -781,6 +787,8 @@ ElmText6:
 ElmText7:
 	text_farend _ElmText7
 InitGender:
+	xor a
+	ld [wCharacterPickerLocked], a
 	ld c, 15
 	call FadeToWhite
 	call ClearTileMap
@@ -849,7 +857,16 @@ CharacterPicker:
 	ldh a, [hJoyPressed]
 	ld b, a
 	bit B_PAD_A, b
-	ret nz
+	jr nz, .done
+	ld a, [wCharacterPickerLocked]
+	and a
+	jr z, .not_locked
+	; the stylist: B cancels, and the Boy/Girl list can't change
+	bit B_PAD_B, b
+	jr nz, .cancel
+	res B_PAD_LEFT, b
+	res B_PAD_RIGHT, b
+.not_locked
 	push bc
 	call GetCharacterPickerPosition
 	pop bc
@@ -905,6 +922,18 @@ CharacterPicker:
 	call DrawCharacterPicker
 	jr CharacterPicker
 
+.done
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	and a
+	ret
+
+.cancel
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	scf
+	ret
+
 GetCharacterPickerPosition:
 ; Output: hl = the list holding [wPlayerGender] (CharacterPickerBoys or
 ; CharacterPickerGirls), d = 0 for the Boy list or 1 for the Girl list,
@@ -955,11 +984,20 @@ DrawCharacterPicker:
 	push hl
 
 	; Boy/Girl header
-	ld a, d
+	ld a, [wCharacterPickerLocked]
 	and a
-	ld de, .BoysString
-	jr z, .got_header
-	ld de, .GirlsString
+	ld a, d
+	jr z, .got_header_set
+	add 2 ; the stylist can't switch lists: no arrows
+.got_header_set
+	ld e, a
+	ld d, 0
+	ld hl, .HeaderStrings
+	add hl, de
+	add hl, de
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
 .got_header
 	hlcoord 1, 1
 	rst PlaceString
@@ -1048,8 +1086,12 @@ DrawCharacterPicker:
 	db 10 * 8 + 16, 14 * 8 + 4 + 8, 2
 	db 10 * 8 + 16, 15 * 8 + 4 + 8, 3
 
+.HeaderStrings:
+	dw .BoysString, .GirlsString, .BoysLockedString, .GirlsLockedString
 .BoysString:  db "◀ Boys ▶@"
 .GirlsString: db "◀ Girls▶@"
+.BoysLockedString:  db "  Boys@"
+.GirlsLockedString: db "  Girls@"
 
 CharacterPickerBoys:
 	db PLAYER_MALE
@@ -1135,9 +1177,6 @@ DEF COLOR_SLIDER_KNOB_TILE EQU 4 ; in vTiles0, after the 4 overworld sprite tile
 DEF COLOR_SLIDER_FIRST_OAM EQU 4 ; after the 4 overworld sprite entries
 DEF CUSTOM_OUTFIT_COLOR EQU 16 ; "Default", 15 presets, then "Custom"
 DEF NUM_OUTFIT_COLOR_ENTRIES EQU CUSTOM_OUTFIT_COLOR + 1
-DEF wCustomOutfitRGB EQUS "wStringBuffer4" ; red, green, blue (0-31)
-DEF wCustomOutfitCursor EQUS "wStringBuffer4 + 3" ; 0-2
-DEF wCustomOutfitHold EQUS "wStringBuffer4 + 4" ; frames left/right was held
 
 OutfitColorPicker:
 ; Pick wPlayerOutfitColor from a list: "Default", Prism's 15 colors, or a
@@ -1202,7 +1241,11 @@ OutfitColorPicker:
 	; A: done, unless this is "Custom"
 	ld a, [wMenuSelection]
 	cp CUSTOM_OUTFIT_COLOR
-	ret c ; no carry: done
+	jr nc, .custom_editor
+	and a ; done (no carry)
+	ret
+
+.custom_editor
 	ld de, SFX_READ_TEXT_2
 	call PlaySFX
 	call CustomOutfitColorEditor
@@ -1709,6 +1752,58 @@ PlaceCharacterPickerPrompt:
 	hlcoord TEXTBOX_INNERX, TEXTBOX_INNERY
 	rst PlaceString
 	ret
+
+ChangePlayerLook::
+; The stylist: pick a new character from your own Boy or Girl list, then a
+; skin tone and outfit color. B on the character list keeps your old look.
+	ld hl, wOldPlayerLook
+	ld a, [wPlayerGender]
+	ld [hli], a
+	ld a, [wPlayerSkinTone]
+	ld [hli], a
+	ld a, [wPlayerOutfitColor]
+	ld [hli], a
+	ld a, [wPlayerOutfitColor + 1]
+	ld [hl], a
+	ld a, TRUE
+	ld [wCharacterPickerLocked], a
+
+	call ClearTileMap
+	call ClearSprites
+	call DrawCharacterPicker
+.prompt
+	ld de, .Prompt
+	call PlaceCharacterPickerPrompt
+.pick_character
+	call CharacterPicker
+	jr c, .cancel
+.pick_skin_tone
+	call SkinTonePicker
+	jr c, .back_to_character
+	call OutfitColorPicker
+	jr c, .pick_skin_tone
+	jr .done
+
+.back_to_character
+	call DrawCharacterPicker
+	jr .prompt
+
+.cancel
+	ld hl, wOldPlayerLook
+	ld a, [hli]
+	ld [wPlayerGender], a
+	ld a, [hli]
+	ld [wPlayerSkinTone], a
+	ld a, [hli]
+	ld [wPlayerOutfitColor], a
+	ld a, [hl]
+	ld [wPlayerOutfitColor + 1], a
+.done
+	xor a
+	ld [wCharacterPickerLocked], a
+	jmp ClearSprites
+
+.Prompt: db "Pick a new look.@"
 
 AreYouABoyOrAreYouAGirlText:
 	; Are you a boy? Or are you a girl?

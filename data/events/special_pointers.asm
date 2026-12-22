@@ -189,3 +189,6 @@ SpecialsPointers::
 	add_special ExtraStarterMenu
 	add_special ExtraStarterPokepic
 	add_special GiveExtraStarter
+
+; the stylist
+	add_special Special_ChangePlayerLook
