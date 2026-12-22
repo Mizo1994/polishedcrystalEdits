@@ -487,6 +487,9 @@ MiniIconPointers:
 	mini_icon Mudkip
 	mini_icon Marshtomp
 	mini_icon Swampert
+	mini_icon Pawmi
+	mini_icon Pawmo
+	mini_icon Pawmot
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

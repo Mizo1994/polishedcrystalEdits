@@ -92,6 +92,9 @@ SweetKissUsers:
 	dp NIDORINO
 	dp PICHU
 	dp PIKACHU
+	dp PAWMI
+	dp PAWMO
+	dp PAWMOT
 	dp POLITOED
 	dp POLIWAG
 	dp POLIWHIRL

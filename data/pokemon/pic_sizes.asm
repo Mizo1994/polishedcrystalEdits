@@ -501,6 +501,9 @@ INCLUDE "gfx/pokemon/sceptile/front.dimensions"
 INCLUDE "gfx/pokemon/mudkip/front.dimensions"
 INCLUDE "gfx/pokemon/marshtomp/front.dimensions"
 INCLUDE "gfx/pokemon/swampert/front.dimensions"
+INCLUDE "gfx/pokemon/pawmi/front.dimensions"
+INCLUDE "gfx/pokemon/pawmo/front.dimensions"
+INCLUDE "gfx/pokemon/pawmot/front.dimensions"
 	assert_list_length NUM_SPECIES
 
 INCLUDE "gfx/pokemon/unown_b/front.dimensions"

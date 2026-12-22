@@ -483,6 +483,9 @@ AnimationExtraPointers:
 	dw MudkipAnimationExtra
 	dw MarshtompAnimationExtra
 	dw SwampertAnimationExtra
+	dw PawmiAnimationExtra
+	dw PawmoAnimationExtra
+	dw PawmotAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

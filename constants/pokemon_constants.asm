@@ -506,6 +506,9 @@
 	const MUDKIP
 	const MARSHTOMP
 	const SWAMPERT
+	const PAWMI
+	const PAWMO
+	const PAWMOT
 DEF NUM_SPECIES EQU const_value - 1 ; 188
 DEF NUM_POKEMON EQU NUM_SPECIES - (2 * HIGH(NUM_SPECIES)) ; 390
 

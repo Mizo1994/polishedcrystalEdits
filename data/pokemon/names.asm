@@ -484,4 +484,7 @@ PokemonNames::
 	rawchar "Mudkip@@@@"
 	rawchar "Marshtomp@"
 	rawchar "Swampert@@"
+	rawchar "Pawmi@@@@@"
+	rawchar "Pawmo@@@@@"
+	rawchar "Pawmot@@@@"
 	assert_table_length NUM_SPECIES + 1

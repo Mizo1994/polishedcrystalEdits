@@ -55,4 +55,7 @@ ScratchUsers:
 	dp ESPURR
 	dp MEOWSTIC
 	dp ZANGOOSE
+	dp PAWMI
+	dp PAWMO
+	dp PAWMOT
 	dw 0

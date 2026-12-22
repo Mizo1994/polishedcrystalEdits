@@ -484,6 +484,9 @@ PokedexDataPointerTable:
 	dba MudkipPokedexEntry
 	dba MarshtompPokedexEntry
 	dba SwampertPokedexEntry
+	dba PawmiPokedexEntry
+	dba PawmoPokedexEntry
+	dba PawmotPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

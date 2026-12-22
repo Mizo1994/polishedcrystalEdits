@@ -487,6 +487,9 @@ OverworldMonIconColors::
 	iconpal TAN_BLUE, TAN_PURPLE ; MUDKIP
 	iconpal TAN_BLUE, TAN_PURPLE ; MARSHTOMP
 	iconpal TAN_BLUE, TAN_PURPLE ; SWAMPERT
+	iconpal TAN_ORANGE, TAN_PINK ; PAWMI
+	iconpal TAN_ORANGE, TAN_PINK ; PAWMO
+	iconpal TAN_ORANGE, TAN_PINK ; PAWMOT
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1

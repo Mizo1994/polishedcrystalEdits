@@ -1917,5 +1917,13 @@ MudkipEggSpeciesMoves:
 	db BITE
 	db $ff
 
+PawmiEggSpeciesMoves:
+	dp PAWMI, PLAIN_FORM
+	db FAKE_OUT
+	db SHADOW_SNEAK_MACH_PUNCH ; Mach Punch
+	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Kiss
+	db WISH
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

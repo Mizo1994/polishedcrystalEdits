@@ -30,4 +30,7 @@ MachPunchUsers:
 	dp PANGORO
 	dp STUFFUL
 	dp BEWEAR
+	dp PAWMI
+	dp PAWMO
+	dp PAWMOT
 	dw 0

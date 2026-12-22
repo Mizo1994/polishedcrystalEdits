@@ -531,6 +531,9 @@ INCLUDE "data/pokemon/base_stats/sceptile.asm"
 INCLUDE "data/pokemon/base_stats/mudkip.asm"
 INCLUDE "data/pokemon/base_stats/marshtomp.asm"
 INCLUDE "data/pokemon/base_stats/swampert.asm"
+INCLUDE "data/pokemon/base_stats/pawmi.asm"
+INCLUDE "data/pokemon/base_stats/pawmo.asm"
+INCLUDE "data/pokemon/base_stats/pawmot.asm"
 
 ; variant forms
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red

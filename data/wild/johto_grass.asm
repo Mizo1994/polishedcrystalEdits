@@ -1462,7 +1462,7 @@
 	wildmon 9, RATTATA
 	wildmon 9, SPEAROW
 	wildmon 9, GEODUDE
-	wildmon 10, HOPPIP
+	wildmon 10, PAWMI
 	wildmon 10, EKANS, ARBOK_JOHTO_FORM
 	wildmon 9, FLETCHLING
 	wildmon 10, MARILL
@@ -1470,7 +1470,7 @@
 	wildmon 9, RATTATA
 	wildmon 9, SPEAROW
 	wildmon 9, GEODUDE
-	wildmon 10, HOPPIP
+	wildmon 10, PAWMI
 	wildmon 10, EKANS, ARBOK_JOHTO_FORM
 	wildmon 9, FLETCHLING
 	wildmon 10, SWABLU
@@ -1641,7 +1641,7 @@
 	wildmon 15, SKIDDO
 	wildmon 15, MILTANK
 	wildmon 15, MUDBRAY
-	wildmon 15, TAUROS
+	wildmon 18, PAWMO
 	; nite
 	wildmon 16, MEOWTH
 	wildmon 16, RATICATE, ALOLAN_FORM

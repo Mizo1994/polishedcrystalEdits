@@ -490,6 +490,9 @@ PokemonBodyData:
 	body_data   4,   76, QUADRUPED,    BLUE   ; MUDKIP
 	body_data   7,  280, BIPEDAL_TAIL, BLUE   ; MARSHTOMP
 	body_data  15,  819, BIPEDAL_TAIL, BLUE   ; SWAMPERT
+	body_data   3,   25, QUADRUPED,    YELLOW ; PAWMI
+	body_data   4,   65, BIPEDAL_TAIL, YELLOW ; PAWMO
+	body_data   9,  410, BIPEDAL_TAIL, YELLOW ; PAWMOT
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)
