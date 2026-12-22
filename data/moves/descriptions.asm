@@ -1737,3 +1737,8 @@ TailwindDescription:
 	text "Doubles your team's"
 	next "Speed for 4 turns."
 	done
+
+MagnetRiseDescription:
+	text "No Ground damage to"
+	next "Electrics, 5 turns."
+	done

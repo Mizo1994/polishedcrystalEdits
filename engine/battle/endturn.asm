@@ -43,7 +43,6 @@ HandleBetweenTurnEffects:
 	call HandleEncore
 	call HandleDisable
 	call HandleTaunt
-	; magnet rise
 	; telekinesis
 	; heal block
 	; embargo
@@ -61,6 +60,7 @@ HandleBetweenTurnEffects:
 	call HandleDragonCheer
 	call HandleTailwind
 	call HandleWyvernCry
+	call HandleMagnetRise
 	; lucky chant
 	; rainbow dissipating (water+fire pledge)
 	; sea of fire dissipating (grass+fire pledge)
@@ -1098,6 +1098,71 @@ CheckFlyingWeaknessRemoved:
 	ret
 
 .no
+	xor a
+	ret
+
+GetSideStatusAddr:
+; hl = the user's side status
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerSideStatus
+	ret z
+	ld hl, wEnemySideStatus
+	ret
+
+StartMagnetRise:
+; Magnet Rise's move effect (see BattleCommand_magnetrise). Holds the Electric
+; types on the user's side above the ground for MAGNET_RISE_TURNS turns (see
+; CheckAirborne).
+	call GetSideStatusAddr
+	ld a, [hl]
+	and SIDE_MAGNET_RISE
+	jr nz, .failed
+	ld a, [hl]
+	or MAGNET_RISE_TURNS << 4
+	ld [hl], a
+	farcall AnimateCurrentMove
+	call GetTurnAndPlacePrefix
+	ld hl, MagnetRiseText
+	jmp StdBattleTextbox
+
+.failed
+	farjp AnimateAndPrintFailedMove
+
+HandleMagnetRise:
+	call SetFastestTurn
+	call .do_it
+	call SwitchTurn
+
+.do_it
+	call GetSideStatusAddr
+	ld a, [hl]
+	and SIDE_MAGNET_RISE
+	ret z
+	ld a, [hl]
+	sub 1 << 4
+	ld [hl], a
+	and SIDE_MAGNET_RISE
+	ret nz
+	call GetTurnAndPlacePrefix
+	ld hl, BattleText_MagnetRiseEnded
+	jmp StdBattleTextbox
+
+CheckMagnetRise:
+; Returns a = ATKFAIL_IMMUNE if the user is an Electric type held up by Magnet
+; Rise on its side, or 0 if not. Clobbers hl.
+	call GetSideStatusAddr
+	ld a, [hl]
+	and SIDE_MAGNET_RISE
+	ret z
+	push bc
+	push de
+	ld a, ELECTRIC
+	call CheckIfUserIsSomeType
+	pop de
+	pop bc
+	ld a, ATKFAIL_IMMUNE
+	ret z
 	xor a
 	ret
 

@@ -100,6 +100,7 @@ INCLUDE "data/pokemon/focus_punch_users.asm"
 INCLUDE "data/pokemon/aurora_veil_users.asm"
 INCLUDE "data/pokemon/coil_users.asm"
 INCLUDE "data/pokemon/noble_roar_users.asm"
+INCLUDE "data/pokemon/magnet_rise_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -691,6 +692,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp GROWL
 	call z, .NobleRoar
+	ld a, [wNamedObjectIndex]
+	cp TAILWIND
+	call z, .MagnetRise
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -970,6 +974,12 @@ AdjustBattleMoveType:
 ; Growl's slot used as Noble Roar: lowers Sp. Atk too.
 	push de
 	lb de, EFFECT_NOBLE_ROAR, 0
+	jr .SetEffect
+
+.MagnetRise:
+; Tailwind's slot used as Magnet Rise: lifts the team's Electric types.
+	push de
+	lb de, EFFECT_MAGNET_RISE, 0
 	jr .SetEffect
 
 .PowderSnow:
@@ -1413,6 +1423,9 @@ MoveStatVariants:
 	db GROWL
 	dw NobleRoarUsers
 	db NORMAL, 0
+	db TAILWIND
+	dw MagnetRiseUsers
+	db ELECTRIC, 0
 	db 0
 
 GetMoveVariantStats::
@@ -2762,6 +2775,8 @@ MoveNameVariants:
 	dw CoilUsers, .Coil
 	db GROWL
 	dw NobleRoarUsers, .NobleRoar
+	db TAILWIND
+	dw MagnetRiseUsers, .MagnetRise
 	db 0
 
 .Transform:   db "Transform@"
@@ -2859,6 +2874,7 @@ MoveNameVariants:
 .AuroraVeil:  db "Aurora Veil@"
 .Coil:        db "Coil@"
 .NobleRoar:   db "Noble Roar@"
+.MagnetRise:  db "Magnet Rise@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
 .BulletPunch: db "Bullet Punch@"
@@ -3331,6 +3347,11 @@ GetGrowlFormIndex::
 	ld hl, NobleRoarUsers
 	jmp GetListMovesFormIndex
 
+GetTailwindFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Tailwind, 1 Magnet Rise.
+	ld hl, MagnetRiseUsers
+	jmp GetListMovesFormIndex
+
 GetTrickFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Trick, 1 Strength Sap.
 	ld hl, StrengthSapUsers
@@ -3571,6 +3592,10 @@ CheckBattleAnimSubstitution::
 	cp FORESIGHT
 	ld de, ANIM_AURORA_VEIL
 	ld hl, AuroraVeilUsers
+	jp z, .check_species_list
+	cp TAILWIND
+	ld de, ANIM_MAGNET_RISE
+	ld hl, MagnetRiseUsers
 	jp z, .check_species_list
 	cp MEAN_LOOK_SPIDER_WEB
 	ld de, ANIM_SPIDER_WEB

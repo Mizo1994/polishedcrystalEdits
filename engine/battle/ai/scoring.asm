@@ -372,6 +372,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_ROOST,             AI_Smart_Roost
 	dbw EFFECT_TRICK_ROOM,        AI_Smart_TrickRoom
 	dbw EFFECT_TAILWIND,          AI_Smart_Tailwind
+	dbw EFFECT_MAGNET_RISE,       AI_Smart_MagnetRise
 	dbw EFFECT_SPELL_WARD,        AI_Smart_SpellWard
 	dbw EFFECT_AURORA_VEIL,       AI_Smart_AuroraVeil
 	dbw EFFECT_FAKE_OUT,          AI_Smart_FakeOut
@@ -993,6 +994,31 @@ AI_Smart_Tailwind:
 	jmp nz, AIDiscourageMove
 	call AICompareSpeed
 	jmp c, AIDiscourageMove
+	call AICheckEnemyQuarterHP
+	jmp nc, AIDiscourageMove
+	call AI_80_20
+	ret c
+	dec [hl]
+	dec [hl]
+	ret
+
+AI_Smart_MagnetRise:
+; Discourage this move unless we're an Electric type facing a Ground type, and
+; not about to faint. Otherwise, 80% chance to greatly encourage it.
+	ld a, [wEnemyMonType1]
+	cp ELECTRIC
+	jr z, .electric
+	ld a, [wEnemyMonType2]
+	cp ELECTRIC
+	jmp nz, AIDiscourageMove
+.electric
+	ld a, [wBattleMonType1]
+	cp GROUND
+	jr z, .ground
+	ld a, [wBattleMonType2]
+	cp GROUND
+	jmp nz, AIDiscourageMove
+.ground
 	call AICheckEnemyQuarterHP
 	jmp nc, AIDiscourageMove
 	call AI_80_20

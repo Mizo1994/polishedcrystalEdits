@@ -4366,3 +4366,34 @@ BattleAnim2_NobleRoar:
 	anim_loop 5, .roar
 	anim_wait 16
 	anim_ret
+
+BattleAnim2_MagnetRise:
+	; Tailwind's slot for Magnet Rise users: electricity crackles around the user
+	; in the dark and charges the ground below it. Then rings of sparks and
+	; streaks of magnetic force rise past it as it glows.
+	anim_2gfx ANIM_GFX_LIGHTNING, ANIM_GFX_SPEED
+	anim_bgp $1b
+	anim_sound 0, 0, SFX_ZAP_CANNON
+	anim_obj ANIM_OBJ_THUNDER_WAVE, 48, 92, $0
+	anim_wait 24
+	anim_setobj $1, $3
+	anim_wait 24
+	anim_clearobjs
+	anim_bgp $e4
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+.rise
+	anim_sound 0, 0, SFX_THUNDERSHOCK
+	anim_obj ANIM_OBJ_MAGNET_RISE, 44, 96, $2
+	anim_obj ANIM_OBJ_FOCUS, 28, 108, $6
+	anim_wait 5
+	anim_obj ANIM_OBJ_FOCUS, 60, 108, $6
+	anim_wait 5
+	anim_obj ANIM_OBJ_FOCUS, 20, 108, $8
+	anim_wait 5
+	anim_obj ANIM_OBJ_FOCUS, 68, 108, $8
+	anim_wait 5
+	anim_loop 5, .rise
+	anim_wait 24
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 8
+	anim_ret

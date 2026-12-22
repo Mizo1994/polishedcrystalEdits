@@ -1140,6 +1140,14 @@ Tailwind:
 	tailwind
 	endmove
 
+MagnetRise:
+; Tailwind's slot for Magnet Rise users
+	checkobedience
+	usedmovetext
+	doturn
+	magnetrise
+	endmove
+
 Ward:
 	checkobedience
 	usedmovetext

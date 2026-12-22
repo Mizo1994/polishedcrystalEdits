@@ -965,6 +965,17 @@ GetMoveDesc:
 	ret
 
 .not_amnesia
+	cp TAILWIND
+	jr nz, .not_tailwind
+	; Tailwind's slot doubles as Magnet Rise
+	farcall GetTailwindFormIndex
+	and a
+	ld hl, TailwindDescription
+	ret z
+	ld hl, MagnetRiseDescription
+	ret
+
+.not_tailwind
 	cp FORESIGHT
 	jr nz, .not_foresight
 	; Foresight's slot doubles as Aurora Veil

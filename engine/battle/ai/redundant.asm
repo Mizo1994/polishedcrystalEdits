@@ -50,6 +50,7 @@ AI_Redundant:
 	dbw EFFECT_ROOST,         .Roost
 	dbw EFFECT_TRICK_ROOM,    .TrickRoom
 	dbw EFFECT_TAILWIND,      .Tailwind
+	dbw EFFECT_MAGNET_RISE,   .MagnetRise
 	dbw EFFECT_SPELL_WARD,    .SpellWard
 	dbw EFFECT_AURORA_VEIL,   .AuroraVeil
 	dbw EFFECT_DESTINY_BOND,  .DestinyBond
@@ -174,6 +175,11 @@ AI_Redundant:
 .Tailwind:
 	ld a, [wEnemyTailwindCount]
 	and SIDE_TAILWIND
+	ret
+
+.MagnetRise:
+	ld a, [wEnemySideStatus]
+	and SIDE_MAGNET_RISE
 	ret
 
 .SpellWard:
