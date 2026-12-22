@@ -198,4 +198,5 @@ AbilityFlags:
 	abilflag WATER_BUBBLE, IGNORABLE
 	abilflag SUSTAINABILITY
 	abilflag PUNK_ROCK, IGNORABLE
+	abilflag PROTEAN
 	assert_table_length NUM_ABILITIES

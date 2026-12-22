@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F12_5, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for SPRIGATITO, OVERGROW, OVERGROW, ADAPTABILITY
+	abilities_for SPRIGATITO, OVERGROW, OVERGROW, PROTEAN
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_GROUND, EGG_PLANT ; egg groups
 

@@ -1435,6 +1435,57 @@ WeatherRecoveryAbility:
 	call StdBattleTextbox
 	jmp EndAbility
 
+ProteanAbility:
+; Changes the user into the type of the move it's using. Called right after
+; "<USER> used <MOVE>!", for every move (gen 6-8 behaviour).
+	call GetTrueUserAbility
+	cp PROTEAN
+	ret nz
+
+	; Struggle is typeless
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	inc a ; cp STRUGGLE
+	ret z
+
+	; Hidden Power's type isn't set until later
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_HIDDEN_POWER
+	jr nz, .type_ok
+	farcall SetHiddenPowerType
+.type_ok
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp UNKNOWN_T
+	ret z
+	ld b, a
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wBattleMonType1
+	jr z, .got_types
+	ld hl, wEnemyMonType1
+.got_types
+	; Do nothing if we're already purely this type
+	ld a, [hli]
+	cp b
+	ld a, [hld]
+	jr nz, .change_type
+	cp b
+	ret z
+.change_type
+	ld a, b
+	ld [hli], a
+	ld [hl], a
+	push af
+	call BeginAndShowUserAbility
+	pop af
+	ld [wNamedObjectIndex], a
+	farcall GetTypeName
+	ld hl, TransformedTypeText
+	call StdBattleTextbox
+	jmp EndAbility
+
 SustainabilityAbility:
 ; Restores 1/16 of max HP at the end of every turn. This is separate from
 ; HandleLeftovers, so it stacks with Leftovers and Black Sludge.

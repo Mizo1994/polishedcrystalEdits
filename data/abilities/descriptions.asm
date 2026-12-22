@@ -182,6 +182,7 @@ AbilityDescriptions:
 	dw WaterBubbleDescription
 	dw SustainabilityDescription
 	dw PunkRockDescription
+	dw ProteanDescription
 	assert_table_length NUM_ABILITIES
 
 NoAbilityDescription:
@@ -1070,4 +1071,9 @@ SustainabilityDescription:
 PunkRockDescription:
 	text "Ups sound moves"
 	next "and resists them."
+	done
+
+ProteanDescription:
+	text "Becomes the type"
+	next "of the move used."
 	done

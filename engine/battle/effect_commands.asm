@@ -1570,6 +1570,11 @@ BattleCommand_stab:
 	jr z, .stab
 	ld a, [hl]
 	cp b
+	jr z, .stab
+	; Protean always matches the move's type by the time it hits. Checking it
+	; here lets the AI, which runs this before the type change, count it too.
+	call GetTrueUserAbility
+	cp PROTEAN
 	jr nz, .stab_done
 .stab
 	; Adaptability gives 2x, otherwise STAB is 1.5x
