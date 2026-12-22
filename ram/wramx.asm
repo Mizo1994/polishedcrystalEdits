@@ -1027,7 +1027,11 @@ wStartSecond:: db
 
 wRTC:: ds 4 ; in-game wall clock time at save
 
-	ds 4 ; unused
+; chosen in the character picker; 0 means the character's own colors
+wPlayerSkinTone:: db ; 0 or 1 to NUM_SKIN_TONES
+wPlayerOutfitColor:: dw ; 0 or an RGB color with bit 15 (OUTFIT_COLOR_SET_F) set
+
+	ds 1 ; unused
 
 wDST::
 ; bit 7: dst
@@ -1904,7 +1908,12 @@ wPalGlowRedAdjustment:: db
 wPalGlowGreenAdjustment:: db
 wPalGlowBlueAdjustment:: db
 
-	ds 94 ; unused
+; the player's palettes with their custom skin tone and outfit color
+; (see ApplyPlayerColorsToPicPal and LookupPlayerOBPalette)
+wPlayerPicPalBuffer:: ds 2 colors
+wPlayerOBPalBuffer:: ds 1 palettes
+
+	ds 82 ; unused
 
 	align 8
 wLYOverridesBackup:: ds SCREEN_HEIGHT_PX

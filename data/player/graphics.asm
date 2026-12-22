@@ -5,6 +5,18 @@ PlayerSpritePointers:
 	dba CrysSpriteGFX  ; PLAYER_ENBY
 	dba BetaSpriteGFX  ; PLAYER_BETA
 	dba DawnSpriteGFX  ; PLAYER_DAWN
+	dba ModelBoy1SpriteGFX ; PLAYER_MODEL_BOY1
+	dba ModelGirl1SpriteGFX ; PLAYER_MODEL_GIRL1
+	dba ModelBoy2SpriteGFX ; PLAYER_MODEL_BOY2
+	dba ModelGirl2SpriteGFX ; PLAYER_MODEL_GIRL2
+	dba ModelBoy3SpriteGFX ; PLAYER_MODEL_BOY3
+	dba ModelGirl3SpriteGFX ; PLAYER_MODEL_GIRL3
+	dba ModelBoy4SpriteGFX ; PLAYER_MODEL_BOY4
+	dba ModelGirl4SpriteGFX ; PLAYER_MODEL_GIRL4
+	dba ModelBoy5SpriteGFX ; PLAYER_MODEL_BOY5
+	dba ModelGirl5SpriteGFX ; PLAYER_MODEL_GIRL5
+	dba ModelBoy6SpriteGFX ; PLAYER_MODEL_BOY6
+	dba ModelGirl6SpriteGFX ; PLAYER_MODEL_GIRL6
 	assert_table_length NUM_PLAYER_GENDERS
 
 PlayerCardPicPointers:
@@ -14,6 +26,18 @@ PlayerCardPicPointers:
 	dba JackyPic  ; PLAYER_ENBY
 	dba EunaPic   ; PLAYER_BETA
 	dba HikariPic ; PLAYER_DAWN
+	dba ModelBoy1Pic ; PLAYER_MODEL_BOY1
+	dba ModelGirl1Pic ; PLAYER_MODEL_GIRL1
+	dba ModelBoy2Pic ; PLAYER_MODEL_BOY2
+	dba ModelGirl2Pic ; PLAYER_MODEL_GIRL2
+	dba ModelBoy3Pic ; PLAYER_MODEL_BOY3
+	dba ModelGirl3Pic ; PLAYER_MODEL_GIRL3
+	dba ModelBoy4Pic ; PLAYER_MODEL_BOY4
+	dba ModelGirl4Pic ; PLAYER_MODEL_GIRL4
+	dba ModelBoy5Pic ; PLAYER_MODEL_BOY5
+	dba ModelGirl5Pic ; PLAYER_MODEL_GIRL5
+	dba ModelBoy6Pic ; PLAYER_MODEL_BOY6
+	dba ModelGirl6Pic ; PLAYER_MODEL_GIRL6
 	assert_table_length NUM_PLAYER_GENDERS
 
 PlayerBackpicPointers:
@@ -24,4 +48,16 @@ PlayerBackpicPointers:
 	fardw CrysBackpic  ; PLAYER_ENBY
 	fardw BetaBackpic  ; PLAYER_BETA
 	fardw DawnBackpic  ; PLAYER_DAWN
+	fardw ModelBoy1Backpic ; PLAYER_MODEL_BOY1
+	fardw ModelGirl1Backpic ; PLAYER_MODEL_GIRL1
+	fardw ModelBoy2Backpic ; PLAYER_MODEL_BOY2
+	fardw ModelGirl2Backpic ; PLAYER_MODEL_GIRL2
+	fardw ModelBoy3Backpic ; PLAYER_MODEL_BOY3
+	fardw ModelGirl3Backpic ; PLAYER_MODEL_GIRL3
+	fardw ModelBoy4Backpic ; PLAYER_MODEL_BOY4
+	fardw ModelGirl4Backpic ; PLAYER_MODEL_GIRL4
+	fardw ModelBoy5Backpic ; PLAYER_MODEL_BOY5
+	fardw ModelGirl5Backpic ; PLAYER_MODEL_GIRL5
+	fardw ModelBoy6Backpic ; PLAYER_MODEL_BOY6
+	fardw ModelGirl6Backpic ; PLAYER_MODEL_GIRL6
 	assert_table_length NUM_PLAYER_GENDERS

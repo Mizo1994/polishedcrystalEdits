@@ -1253,6 +1253,20 @@ DEF BETA EQU __trainer_class__
 ; fifth player character's link-battle class (see PLAYER_DAWN)
 	trainerclass HIKARI
 
+; Prism character models' link-battle classes (see PLAYER_MODEL_BOY1)
+	trainerclass MODEL_BOY1
+	trainerclass MODEL_GIRL1
+	trainerclass MODEL_BOY2
+	trainerclass MODEL_GIRL2
+	trainerclass MODEL_BOY3
+	trainerclass MODEL_GIRL3
+	trainerclass MODEL_BOY4
+	trainerclass MODEL_GIRL4
+	trainerclass MODEL_BOY5
+	trainerclass MODEL_GIRL5
+	trainerclass MODEL_BOY6
+	trainerclass MODEL_GIRL6
+
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1
 
 	trainerclass OMASTAR_FOSSIL

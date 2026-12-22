@@ -356,6 +356,8 @@ LookupOBPalette:
 ; Input: a = palette index (< FIRST_COPY_BG_PAL)
 ; Output: hl = pointer to palette data
 ; Clobbers: a, bc
+	cp PAL_OW_PLAYER
+	jr z, LookupPlayerOBPalette
 	ld c, a
 	; skip darkness/overcast if USE_DAYTIME_PAL_F
 	ld a, [wPalFlags]
@@ -430,6 +432,174 @@ LookupOBPalette:
 	maskbits NUM_DAYTIMES
 	ld bc, NUM_OW_TIME_OF_DAY_PALS palettes
 	rst AddNTimes
+	ret
+
+LookupPlayerOBPalette:
+; PAL_OW_PLAYER is the player character's own overworld palette, with the
+; skin tone and outfit color they picked, dimmed like the other palettes
+; at night and in overcast weather.
+; Output: hl = wPlayerOBPalBuffer (in the "GBC Video" WRAM bank)
+	push de
+	; hl = the character's usual palette, for the current time and weather
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wPlayerGender)
+	ldh [rWBK], a
+	ld a, [wPlayerGender]
+	ld c, a
+	pop af
+	ldh [rWBK], a
+	ld a, c
+	player_gender_to_ow_pal
+	call LookupOBPalette
+
+	; b = how to dim the custom colors
+	ld b, PLAYER_OBPAL_DIM_NONE
+	push hl
+	ld de, -DarknessOBPalette
+	add hl, de
+	pop hl
+	jr nc, .got_dimming ; MapObjectPals
+	ld b, PLAYER_OBPAL_DIM_DARKNESS
+	push hl
+	ld de, -OvercastOBPalette
+	add hl, de
+	pop hl
+	jr nc, .got_dimming
+	ld b, PLAYER_OBPAL_DIM_OVERCAST
+.got_dimming
+	ld a, b
+	cp PLAYER_OBPAL_DIM_NONE
+	jr nz, .not_nite
+	; MapObjectPals: is this the NITE block?
+	push hl
+	ld de, -(MapObjectPals + NITE * NUM_OW_TIME_OF_DAY_PALS palettes)
+	add hl, de
+	jr nc, .not_nite_pop ; before the NITE block
+	ld de, -(NUM_OW_TIME_OF_DAY_PALS palettes)
+	add hl, de
+	jr c, .not_nite_pop ; after the NITE block
+	ld b, PLAYER_OBPAL_DIM_NITE
+.not_nite_pop
+	pop hl
+.not_nite
+
+	; copy the usual palette to wPlayerOBPalBuffer
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wPlayerOBPalBuffer)
+	ldh [rWBK], a
+	ld de, wPlayerOBPalBuffer
+	ld c, 1 palettes
+.copy
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec c
+	jr nz, .copy
+
+	; replace colors 1 and 2 with the custom ones (except in darkness)
+	ld a, b
+	cp PLAYER_OBPAL_DIM_DARKNESS
+	jr z, .done
+	push bc
+	call GetPlayerCustomColors
+	pop bc
+	jr z, .done
+	push bc
+	ld hl, wPlayerOBPalBuffer color 1
+	call WritePlayerCustomColors
+	pop bc
+	; dim the colors that were replaced
+	ld a, b
+	cp PLAYER_OBPAL_DIM_NONE
+	jr z, .done
+	ld hl, wPlayerOBPalBuffer color 1
+	call .DimColor
+	ld hl, wPlayerOBPalBuffer color 2
+	call .DimColor
+
+.done
+	pop af
+	ldh [rWBK], a
+	ld hl, wPlayerOBPalBuffer
+	pop de
+	ret
+
+.DimColor:
+; Dim the color at hl: at night red and green are halved and blue is 3/4,
+; in overcast weather all three are 3/4. (b = PLAYER_OBPAL_DIM_*)
+	push bc
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	; c = red
+	and %11111
+	ld c, a
+	; e = green
+	ld a, e
+	and %11100000
+	ld e, a
+	ld a, d
+	and %11
+	or e
+	rlca
+	rlca
+	rlca
+	ld e, a
+	; d = blue
+	ld a, d
+	and %1111100
+	rrca
+	rrca
+	ld d, a
+	; dim them
+	ld a, b
+	cp PLAYER_OBPAL_DIM_NITE
+	jr nz, .overcast
+	srl c
+	srl e
+	jr .dim_blue
+.overcast
+	ld a, c
+	call .ThreeQuarters
+	ld c, a
+	ld a, e
+	call .ThreeQuarters
+	ld e, a
+.dim_blue
+	ld a, d
+	call .ThreeQuarters
+	ld d, a
+	; hl = ((blue << 10) | (green << 5) | red)
+	ld a, e
+	rrca
+	rrca
+	rrca
+	ld b, a ; green << 5, rotated
+	and %11100000
+	or c
+	dec hl
+	ld [hli], a
+	ld a, b
+	and %11
+	ld b, a
+	ld a, d
+	add a
+	add a
+	or b
+	ld [hl], a
+	pop bc
+	ret
+
+.ThreeQuarters:
+; a = a * 3 / 4
+	push bc
+	srl a
+	ld c, a
+	srl a
+	add c
+	pop bc
 	ret
 
 ApplyWeatherPal:

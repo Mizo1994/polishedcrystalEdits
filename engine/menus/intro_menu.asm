@@ -1,3 +1,9 @@
+DEF wCustomOutfitRGB EQUS "wStringBuffer4" ; red, green, blue (0-31)
+DEF wCustomOutfitCursor EQUS "wStringBuffer4 + 3" ; 0-2
+DEF wCustomOutfitHold EQUS "wStringBuffer4 + 4" ; frames left/right was held
+DEF wCharacterPickerLocked EQUS "wStringBuffer4 + 5" ; nonzero for the stylist
+DEF wOldPlayerLook EQUS "wStringBuffer3" ; the stylist: gender, skin tone, outfit color (2)
+
 InitIntroGradient::
 	; top stripe
 	hlcoord 0, 0
@@ -781,25 +787,34 @@ ElmText6:
 ElmText7:
 	text_farend _ElmText7
 InitGender:
+	xor a
+	ld [wCharacterPickerLocked], a
 	ld c, 15
 	call FadeToWhite
 	call ClearTileMap
+	call ClearSprites
 
-	call InitGenderGraphics
+	call DrawCharacterPicker
 
 	ld a, CGB_INTRO_GENDER_PALS
 	call GetCGBLayout
-	call InitIntroGradient
 	call Intro_RotatePalettesLeftFrontpic
 
 	ld hl, AreYouABoyOrAreYouAGirlText
 	call PrintText
 
 	call ApplyAttrAndTilemapInVBlank
-	call GenderMenu
+.pick_character
+	call CharacterPicker
+.pick_skin_tone
+	call SkinTonePicker
+	jr c, .back_to_character
+	call OutfitColorPicker
+	jr c, .pick_skin_tone
 
 	ld c, 15
 	call FadeToWhite
+	call ClearSprites
 	call ClearTileMap
 	call ClearTileMap
 
@@ -817,110 +832,987 @@ InitGender:
 	jr c, InitGender
 	ret
 
-GenderMenu::
-; Five choices side by side, each one 4 tiles wide: the selected one is
-; drawn with its normal palette and the others are faded out.
-	; erase previous cursors
-	ld a, ' '
-for _gender_cursor_x, 2, SCREEN_WIDTH, GENDER_MENU_PIC_WIDTH
-	ldcoord_a _gender_cursor_x, 3
-endr
+.back_to_character
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	call DrawCharacterPicker
+	ld de, .CharacterPrompt
+	call PlaceCharacterPickerPrompt
+	jr .pick_character
 
-	; place cursor
-	ld a, [wPlayerGender]
-	add a ; * 2
-	add a ; * 4
-	add 2
-	ld e, a
-	ld d, 0
-	hlcoord 0, 3
-	add hl, de
-	ld [hl], '▼'
+.CharacterPrompt:
+	db "Pick a character.@"
 
-	; load opaque palettes
+CharacterPicker:
+; Prism-style character picker: Left/Right switches between the Boy and Girl
+; lists, Up/Down picks a character in the list, and A confirms.
+	ld a, CGB_INTRO_GENDER_PALS
+	call GetCGBLayout
 	call SetDefaultBGPAndOBP
-
-	; make the other choices' palettes transparent
-	ld a, [wPlayerGender]
-	ld b, a
-	ld c, 0
-.transparent_loop
-	ld a, c
-	cp b
-	jr z, .next_choice
-	push bc
-	ld hl, GenderMenuChoicePals
-	ld b, 0
-	add hl, bc
-	ld a, [hl]
-	; hl = wBGPals2 palette a + 2
-	add a ; * 2
-	add a ; * 4
-	add a ; * 8 (1 palette)
-	add LOW(wBGPals2 + 2)
-	ld l, a
-	adc HIGH(wBGPals2 + 2)
-	sub l
-	ld h, a
-	call .MakeTransparent
-	ld a, BANK(wPlayerGender)
-	ldh [rWBK], a
-	pop bc
-.next_choice
-	inc c
-	ld a, c
-	cp NUM_PLAYER_GENDERS
-	jr c, .transparent_loop
-
-	ld a, BANK(wPlayerGender)
-	ldh [rWBK], a
-
-	ld b, MAPS_COPY_SET_PALS
-	call SafeCopyTilemapAtOnce
+	call ApplyAttrAndTilemapInVBlank
 
 .loop
 	call DelayFrame
 	call GetJoypad
 	ldh a, [hJoyPressed]
-	bit B_PAD_A, a
-	ret nz
-	bit B_PAD_RIGHT, a
-	jr nz, .d_right
-	bit B_PAD_LEFT, a
+	ld b, a
+	bit B_PAD_A, b
+	jr nz, .done
+	ld a, [wCharacterPickerLocked]
+	and a
+	jr z, .not_locked
+	; the stylist: B cancels, and the Boy/Girl list can't change
+	bit B_PAD_B, b
+	jr nz, .cancel
+	res B_PAD_LEFT, b
+	res B_PAD_RIGHT, b
+.not_locked
+	push bc
+	call GetCharacterPickerPosition
+	pop bc
+	bit B_PAD_UP, b
+	jr nz, .up
+	bit B_PAD_DOWN, b
+	jr nz, .down
+	ld a, b
+	and PAD_LEFT | PAD_RIGHT
 	jr z, .loop
 
-	ld a, [wPlayerGender]
-	and a ; first gender
-	jr z, .got_gender
-	dec a
-	jr .got_gender
+	; switch lists, keeping the cursor row if the other list is long enough
+	ld a, d
+	xor 1
+	ld hl, CharacterPickerBoys
+	jr z, .got_list
+	ld hl, CharacterPickerGirls
+.got_list
+	ld d, 0
+	push hl
+	add hl, de
+	ld a, [hl]
+	pop hl
+	inc a ; past the end of the list?
+	jr nz, .set
+	dec e
+	jr .set
 
-.d_right
-	ld a, [wPlayerGender]
-	cp NUM_PLAYER_GENDERS - 1 ; last gender
-	jr z, .got_gender
-	inc a
-.got_gender
+.up
+	ld a, e
+	and a
+	jr z, .loop
+	dec e
+	jr .set
+
+.down
+	inc e
+	ld d, 0
+	push hl
+	add hl, de
+	ld a, [hl]
+	pop hl
+	inc a ; past the end of the list?
+	jr z, .loop
+
+.set
+	ld d, 0
+	add hl, de
+	ld a, [hl]
 	ld [wPlayerGender], a
-	jmp GenderMenu
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	call DrawCharacterPicker
+	jr CharacterPicker
 
-.MakeTransparent:
-	ld a, BANK(wBGPals2)
-	ldh [rWBK], a
-	ld d, 3
-.transparency_loop
-	ld a, [hli]
-	ld c, a
-	ld a, [hld]
-	ld b, a
-	farcall ApplyWhiteTransparency
-	ld a, c
-	ld [hli], a
-	ld a, b
-	ld [hli], a
-	dec d
-	jr nz, .transparency_loop
+.done
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	and a
 	ret
+
+.cancel
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	scf
+	ret
+
+GetCharacterPickerPosition:
+; Output: hl = the list holding [wPlayerGender] (CharacterPickerBoys or
+; CharacterPickerGirls), d = 0 for the Boy list or 1 for the Girl list,
+; e = the position of [wPlayerGender] in that list
+	ld a, [wPlayerGender]
+	ld c, a
+	ld d, 0
+	ld hl, CharacterPickerBoys
+	call .Find
+	ret c
+	inc d
+	ld hl, CharacterPickerGirls
+.Find:
+	ld e, 0
+	push hl
+.find_loop
+	ld a, [hli]
+	cp -1
+	jr z, .not_found
+	cp c
+	jr z, .found
+	inc e
+	jr .find_loop
+
+.found
+	pop hl
+	scf
+	ret
+
+.not_found
+	pop hl
+	ld e, 0
+	and a
+	ret
+
+DrawCharacterPicker:
+	xor a
+	assert NO_BG_MAP_TRANSFER == 0
+	ldh [hBGMapMode], a
+
+	; list box
+	hlcoord 0, 0
+	lb bc, 10, 8
+	call TextboxBorder
+
+	call GetCharacterPickerPosition
+	push de
+	push hl
+
+	; Boy/Girl header
+	ld a, [wCharacterPickerLocked]
+	and a
+	ld a, d
+	jr z, .got_header_set
+	add 2 ; the stylist can't switch lists: no arrows
+.got_header_set
+	ld e, a
+	ld d, 0
+	ld hl, .HeaderStrings
+	add hl, de
+	add hl, de
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+.got_header
+	hlcoord 1, 1
+	rst PlaceString
+
+	; character names
+	pop hl
+	decoord 2, 2
+.names_loop
+	ld a, [hli]
+	cp -1
+	jr z, .names_done
+	push hl
+	push de
+	; de = CharacterPickerNames + a * 8
+	ld l, a
+	ld h, 0
+	add hl, hl ; * 2
+	add hl, hl ; * 4
+	add hl, hl ; * 8
+	ld bc, CharacterPickerNames
+	add hl, bc
+	ld d, h
+	ld e, l
+	pop hl
+	push hl
+	rst PlaceString
+	pop hl
+	ld bc, SCREEN_WIDTH
+	add hl, bc
+	ld d, h
+	ld e, l
+	pop hl
+	jr .names_loop
+
+.names_done
+	; cursor
+	pop de
+	hlcoord 1, 2
+	ld bc, SCREEN_WIDTH
+	ld a, e
+	rst AddNTimes
+	ld [hl], '▶'
+
+	; trainer pic
+	xor a
+	ld [wCurPartySpecies], a
+	ld a, [wPlayerGender]
+	player_gender_to_trainer_class
+	ld [wTrainerClass], a
+	ld de, vTiles2
+	farcall GetTrainerPic
+	xor a
+	ldh [hGraphicStartTile], a
+	hlcoord 12, 1
+	lb bc, 7, 7
+	farcall PlaceGraphic
+
+	; overworld sprite, standing and facing down
+	farcall GetPlayerIcon
+	ld c, 4
+	ld hl, vTiles0
+	call Request2bppInWRA6
+	ld hl, wShadowOAM
+	ld de, .SpriteOAM
+	ld c, 4
+.oam_loop
+	ld a, [de] ; y
+	inc de
+	ld [hli], a
+	ld a, [de] ; x
+	inc de
+	ld [hli], a
+	ld a, [de] ; tile
+	inc de
+	ld [hli], a
+	xor a ; OBJ palette 0 (see _CGB_IntroGenderPals)
+	ld [hli], a
+	dec c
+	jr nz, .oam_loop
+	ret
+
+.SpriteOAM:
+	; y, x, tile: below the pic, centered on it
+	db  9 * 8 + 16, 14 * 8 + 4 + 8, 0
+	db  9 * 8 + 16, 15 * 8 + 4 + 8, 1
+	db 10 * 8 + 16, 14 * 8 + 4 + 8, 2
+	db 10 * 8 + 16, 15 * 8 + 4 + 8, 3
+
+.HeaderStrings:
+	dw .BoysString, .GirlsString, .BoysLockedString, .GirlsLockedString
+.BoysString:  db "◀ Boys ▶@"
+.GirlsString: db "◀ Girls▶@"
+.BoysLockedString:  db "  Boys@"
+.GirlsLockedString: db "  Girls@"
+
+CharacterPickerBoys:
+	db PLAYER_MALE
+	db PLAYER_ENBY
+	db PLAYER_MODEL_BOY1
+	db PLAYER_MODEL_BOY2
+	db PLAYER_MODEL_BOY3
+	db PLAYER_MODEL_BOY4
+	db PLAYER_MODEL_BOY5
+	db PLAYER_MODEL_BOY6
+	db -1 ; end
+
+CharacterPickerGirls:
+	db PLAYER_FEMALE
+	db PLAYER_BETA
+	db PLAYER_DAWN
+	db PLAYER_MODEL_GIRL1
+	db PLAYER_MODEL_GIRL2
+	db PLAYER_MODEL_GIRL3
+	db PLAYER_MODEL_GIRL4
+	db PLAYER_MODEL_GIRL5
+	db PLAYER_MODEL_GIRL6
+	db -1 ; end
+
+CharacterPickerNames:
+; each list is numbered Model 1 to N, in CharacterPickerBoys/Girls order
+	table_width 8
+	db "Model 1@" ; PLAYER_MALE
+	db "Model 1@" ; PLAYER_FEMALE
+	db "Model 2@" ; PLAYER_ENBY
+	db "Model 2@" ; PLAYER_BETA
+	db "Model 3@" ; PLAYER_DAWN
+	db "Model 3@" ; PLAYER_MODEL_BOY1
+	db "Model 4@" ; PLAYER_MODEL_GIRL1
+	db "Model 4@" ; PLAYER_MODEL_BOY2
+	db "Model 5@" ; PLAYER_MODEL_GIRL2
+	db "Model 5@" ; PLAYER_MODEL_BOY3
+	db "Model 6@" ; PLAYER_MODEL_GIRL3
+	db "Model 6@" ; PLAYER_MODEL_BOY4
+	db "Model 7@" ; PLAYER_MODEL_GIRL4
+	db "Model 7@" ; PLAYER_MODEL_BOY5
+	db "Model 8@" ; PLAYER_MODEL_GIRL5
+	db "Model 8@" ; PLAYER_MODEL_BOY6
+	db "Model 9@" ; PLAYER_MODEL_GIRL6
+	assert_table_length NUM_PLAYER_GENDERS
+
+DEF COLOR_LIST_ROWS EQU 9 ; visible list entries
+
+SkinTonePicker:
+; Pick wPlayerSkinTone from a list: "Default", then Prism's skin tones.
+; Returns carry if B was pressed.
+	ld a, [wPlayerSkinTone]
+	ld [wMenuSelection], a
+	xor a
+	ld [wMenuScrollPosition], a
+	ld de, .Prompt
+	call PlaceCharacterPickerPrompt
+.redraw
+	ld de, .Header
+	ld hl, SkinToneNames
+	ld b, NUM_SKIN_TONES + 1
+	call DrawColorList
+	call UpdateCharacterPickerPals
+.loop
+	ld b, NUM_SKIN_TONES + 1
+	call ColorListJoypad
+	and a
+	jr z, .loop
+	dec a
+	jr z, .moved
+	dec a
+	ret z ; A (no carry)
+	scf ; B
+	ret
+
+.moved
+	ld a, [wMenuSelection]
+	ld [wPlayerSkinTone], a
+	jr .redraw
+
+.Header: db "Skin@"
+.Prompt: db "Pick a skin tone.@"
+
+SkinToneNames:
+	db "Default@"
+for n, 1, NUM_SKIN_TONES + 1
+	db "Tone {d:n}@@"
+endr
+
+DEF COLOR_SLIDER_BAR_TILE EQU $40 ; in vTiles2, after the 7x7 trainer pic
+DEF COLOR_SLIDER_KNOB_TILE EQU 4 ; in vTiles0, after the 4 overworld sprite tiles
+DEF COLOR_SLIDER_FIRST_OAM EQU 4 ; after the 4 overworld sprite entries
+DEF CUSTOM_OUTFIT_COLOR EQU 16 ; "Default", 15 presets, then "Custom"
+DEF NUM_OUTFIT_COLOR_ENTRIES EQU CUSTOM_OUTFIT_COLOR + 1
+
+OutfitColorPicker:
+; Pick wPlayerOutfitColor from a list: "Default", Prism's 15 colors, or a
+; custom RGB color. Returns carry if B was pressed.
+	; the list entry and custom color for the current wPlayerOutfitColor
+	xor a
+	ld [wMenuSelection], a
+	ld hl, wCustomOutfitRGB
+	ld a, 16
+	ld [hli], a
+	ld [hli], a
+	ld [hl], a
+	ld a, [wPlayerOutfitColor]
+	ld e, a
+	ld a, [wPlayerOutfitColor + 1]
+	ld d, a
+	bit OUTFIT_COLOR_SET_F, d
+	jr z, .got_entry
+	call SplitOutfitColor
+	ld a, CUSTOM_OUTFIT_COLOR
+	ld [wMenuSelection], a
+	res OUTFIT_COLOR_SET_F, d
+	ld hl, OutfitColorPresets
+	ld c, 1
+.find
+	ld a, [hli]
+	cp e
+	ld a, [hli]
+	jr nz, .next
+	cp d
+	jr nz, .next
+	ld a, c
+	ld [wMenuSelection], a
+	jr .got_entry
+.next
+	inc c
+	ld a, c
+	cp CUSTOM_OUTFIT_COLOR
+	jr c, .find
+.got_entry
+	call .ScrollToCursor
+
+.list
+	ld de, .Prompt
+	call PlaceCharacterPickerPrompt
+.redraw
+	call .SetColor
+	ld de, .Header
+	ld hl, OutfitColorNames
+	ld b, NUM_OUTFIT_COLOR_ENTRIES
+	call DrawColorList
+	call UpdateCharacterPickerPals
+.loop
+	ld b, NUM_OUTFIT_COLOR_ENTRIES
+	call ColorListJoypad
+	and a
+	jr z, .loop
+	dec a
+	jr z, .redraw
+	dec a
+	jr nz, .cancel
+	; A: done, unless this is "Custom"
+	ld a, [wMenuSelection]
+	cp CUSTOM_OUTFIT_COLOR
+	jr nc, .custom_editor
+	and a ; done (no carry)
+	ret
+
+.custom_editor
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	call CustomOutfitColorEditor
+	jr c, .list
+	and a
+	ret
+
+.cancel
+	scf
+	ret
+
+.ScrollToCursor:
+; keep the cursor in the 9 visible rows
+	ld a, [wMenuSelection]
+	sub COLOR_LIST_ROWS - 1
+	jr nc, .got_scroll
+	xor a
+.got_scroll
+	ld [wMenuScrollPosition], a
+	ret
+
+.SetColor:
+; wPlayerOutfitColor = the color of list entry [wMenuSelection]
+	ld a, [wMenuSelection]
+	and a
+	ld de, 0
+	jr z, .got_color
+	cp CUSTOM_OUTFIT_COLOR
+	jr z, .custom
+	dec a
+	add a
+	ld e, a
+	ld d, 0
+	ld hl, OutfitColorPresets
+	add hl, de
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	set OUTFIT_COLOR_SET_F, d
+	jr .got_color
+.custom
+	call JoinOutfitColor
+.got_color
+	ld a, e
+	ld [wPlayerOutfitColor], a
+	ld a, d
+	ld [wPlayerOutfitColor + 1], a
+	ret
+
+.Header: db "Outfit@"
+.Prompt: db "Pick a color.@"
+
+CustomOutfitColorEditor:
+; Up/Down picks red, green or blue; Left/Right changes it.
+; Returns carry if B was pressed.
+	xor a
+	ld [wCustomOutfitCursor], a
+	ld [wCustomOutfitHold], a
+	; slider bar (BG) and knob (OBJ) tiles
+	ld de, ColorSliderGFX
+	ld hl, vTiles2 tile COLOR_SLIDER_BAR_TILE
+	lb bc, BANK(ColorSliderGFX), 1
+	call Request2bpp
+	ld de, ColorSliderGFX + 1 tiles
+	ld hl, vTiles0 tile COLOR_SLIDER_KNOB_TILE
+	lb bc, BANK(ColorSliderGFX), 1
+	call Request2bpp
+	ld de, .Prompt
+	call PlaceCharacterPickerPrompt
+.redraw
+	call JoinOutfitColor
+	ld a, e
+	ld [wPlayerOutfitColor], a
+	ld a, d
+	ld [wPlayerOutfitColor + 1], a
+	call .Draw
+	call UpdateCharacterPickerPals
+.loop
+	call DelayFrame
+	call GetJoypad
+	ldh a, [hJoyPressed]
+	bit B_PAD_A, a
+	jr nz, .done
+	bit B_PAD_B, a
+	jr nz, .cancel
+	ld hl, wCustomOutfitCursor
+	bit B_PAD_UP, a
+	jr nz, .up
+	bit B_PAD_DOWN, a
+	jr nz, .down
+	; Left/Right: one step when pressed, then repeat while held
+	ld b, a
+	ldh a, [hJoyDown]
+	and PAD_LEFT | PAD_RIGHT
+	ld c, a
+	ld hl, wCustomOutfitHold
+	jr nz, .held
+	ld [hl], a
+	jr .loop
+.held
+	ld a, b
+	and PAD_LEFT | PAD_RIGHT
+	jr nz, .step
+	inc [hl]
+	ld a, [hl]
+	cp 12
+	jr c, .loop
+	dec [hl] ; then every frame
+	ld a, c
+.step
+	ld c, a
+	ld a, [wCustomOutfitCursor]
+	ld e, a
+	ld d, 0
+	ld hl, wCustomOutfitRGB
+	add hl, de
+	bit B_PAD_LEFT, c
+	jr nz, .left
+	ld a, [hl]
+	cp 31
+	jr nc, .loop
+	inc [hl]
+	jr .redraw
+.left
+	ld a, [hl]
+	and a
+	jr z, .loop
+	dec [hl]
+	jr .redraw
+
+.up
+	ld a, [hl]
+	and a
+	jr z, .loop
+	dec [hl]
+	jr .moved
+.down
+	ld a, [hl]
+	cp 2
+	jr nc, .loop
+	inc [hl]
+.moved
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	call .Draw
+	call ApplyAttrAndTilemapInVBlank
+	jr .loop
+
+.done
+	call .HideKnobs
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	and a
+	ret
+
+.cancel
+	call .HideKnobs
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	scf
+	ret
+
+.HideKnobs:
+	xor a
+	ld hl, wShadowOAM + COLOR_SLIDER_FIRST_OAM * OBJ_SIZE
+	ld [hl], a
+	ld hl, wShadowOAM + (COLOR_SLIDER_FIRST_OAM + 1) * OBJ_SIZE
+	ld [hl], a
+	ld hl, wShadowOAM + (COLOR_SLIDER_FIRST_OAM + 2) * OBJ_SIZE
+	ld [hl], a
+	ret
+
+.Draw:
+	xor a
+	assert NO_BG_MAP_TRANSFER == 0
+	ldh [hBGMapMode], a
+	hlcoord 0, 0
+	lb bc, COLOR_LIST_ROWS + 1, 8
+	call TextboxBorder
+	ld de, .Header
+	hlcoord 1, 1
+	rst PlaceString
+	ld de, .Red
+	hlcoord 2, 2
+	rst PlaceString
+	ld de, .Green
+	hlcoord 2, 5
+	rst PlaceString
+	ld de, .Blue
+	hlcoord 2, 8
+	rst PlaceString
+	ld de, wCustomOutfitRGB
+	hlcoord 7, 3
+	call .PrintValue
+	hlcoord 7, 6
+	call .PrintValue
+	hlcoord 7, 9
+	call .PrintValue
+
+	; a slider for each color: a 32-pixel bar and a knob at the value
+	hlcoord 2, 3
+	call .PlaceBar
+	hlcoord 2, 6
+	call .PlaceBar
+	hlcoord 2, 9
+	call .PlaceBar
+	ld hl, wShadowOAM + COLOR_SLIDER_FIRST_OAM * OBJ_SIZE
+	ld de, wCustomOutfitRGB
+	lb bc, 3 * TILE_WIDTH + OAM_Y_OFS, 1 ; y, OBJ palette (red)
+.knob_loop
+	ld a, b
+	ld [hli], a ; y
+	ld a, [de]
+	inc de
+	add 2 * TILE_WIDTH + OAM_X_OFS - 3 ; the knob's middle is 3 pixels in
+	ld [hli], a ; x
+	ld a, COLOR_SLIDER_KNOB_TILE
+	ld [hli], a
+	ld a, c
+	ld [hli], a ; attributes
+	ld a, b
+	add 3 * TILE_WIDTH
+	ld b, a
+	inc c
+	ld a, c
+	cp 4
+	jr c, .knob_loop
+	; cursor
+	hlcoord 1, 2
+	ld bc, 3 * SCREEN_WIDTH
+	ld a, [wCustomOutfitCursor]
+	rst AddNTimes
+	ld [hl], '▶'
+	ret
+
+.PlaceBar:
+	ld a, COLOR_SLIDER_BAR_TILE
+	ld [hli], a
+	ld [hli], a
+	ld [hli], a
+	ld [hl], a
+	ret
+
+.PrintValue:
+	push de
+	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
+	call PrintNum
+	pop de
+	inc de
+	ret
+
+.Header: db "Custom@"
+.Red:    db "Red@"
+.Green:  db "Green@"
+.Blue:   db "Blue@"
+.Prompt: db "◀▶ Change color.@"
+
+ColorSliderGFX: INCBIN "gfx/new_game/color_slider.2bpp"
+
+SplitOutfitColor:
+; Split RGB color de into wCustomOutfitRGB (bit 15 is ignored).
+	ld hl, wCustomOutfitRGB
+	ld a, e
+	and %11111
+	ld [hli], a
+	ld a, d
+	and %11
+	ld b, a
+	ld a, e
+	and %11100000
+	or b
+	swap a
+	rrca
+	ld [hli], a
+	ld a, d
+	rrca
+	rrca
+	and %11111
+	ld [hl], a
+	ret
+
+JoinOutfitColor:
+; de = the color in wCustomOutfitRGB, with OUTFIT_COLOR_SET_F set
+	ld hl, wCustomOutfitRGB
+	ld a, [hli]
+	ld e, a
+	ld a, [hl]
+	and %111
+	swap a
+	add a
+	or e
+	ld e, a
+	ld a, [hli]
+	srl a
+	srl a
+	srl a
+	ld d, a
+	ld a, [hl]
+	add a
+	add a
+	or d
+	set OUTFIT_COLOR_SET_F, a
+	ld d, a
+	ret
+
+OutfitColorPresets:
+; Pokémon Prism's outfit colors
+	table_width 2
+	RGB 00, 00, 31
+	RGB 31, 15, 10
+	RGB 03, 18, 31
+	RGB 00, 31, 15
+	RGB 19, 25, 06
+	RGB 00, 16, 00
+	RGB 31, 08, 00
+	RGB 31, 00, 00
+	RGB 27, 20, 04
+	RGB 31, 13, 22
+	RGB 11, 19, 20
+	RGB 05, 17, 10
+	RGB 26, 13, 03
+	RGB 17, 05, 28
+	RGB 22, 04, 04
+	assert_table_length CUSTOM_OUTFIT_COLOR - 1
+
+OutfitColorNames:
+	db "Default@"
+	db "Blue@@@@"
+	db "Coral@@@"
+	db "Sky@@@@@"
+	db "Mint@@@@"
+	db "Lime@@@@"
+	db "Green@@@"
+	db "Orange@@"
+	db "Red@@@@@"
+	db "Gold@@@@"
+	db "Pink@@@@"
+	db "Teal@@@@"
+	db "Sea@@@@@"
+	db "Brown@@@"
+	db "Violet@@"
+	db "Crimson@"
+	db "Custom@@"
+
+DrawColorList:
+; Draw list box with header de and b entries of 8 bytes at hl,
+; scrolled by [wMenuScrollPosition], with the cursor at [wMenuSelection].
+	push bc
+	push hl
+	push de
+	xor a
+	assert NO_BG_MAP_TRANSFER == 0
+	ldh [hBGMapMode], a
+	hlcoord 0, 0
+	lb bc, COLOR_LIST_ROWS + 1, 8
+	call TextboxBorder
+	pop de
+	hlcoord 1, 1
+	rst PlaceString
+	pop hl
+	pop bc
+
+	; hl = the first visible name
+	ld a, [wMenuScrollPosition]
+	ld c, a
+	add a
+	add a
+	add a
+	ld e, a
+	ld d, 0
+	add hl, de
+
+	; arrows if there is more above or below
+	ld a, c
+	and a
+	jr z, .no_up_arrow
+	ld a, '▲'
+	ldcoord_a 8, 1
+.no_up_arrow
+	ld a, b
+	sub c
+	cp COLOR_LIST_ROWS + 1
+	jr c, .got_rows
+	ld a, '▼'
+	ldcoord_a 8, COLOR_LIST_ROWS + 2
+	ld a, COLOR_LIST_ROWS
+.got_rows
+	ld b, a
+	decoord 2, 2
+.names_loop
+	push bc
+	push hl
+	push de
+	ld d, h
+	ld e, l
+	pop hl
+	push hl
+	rst PlaceString
+	pop hl
+	ld bc, SCREEN_WIDTH
+	add hl, bc
+	ld d, h
+	ld e, l
+	pop hl
+	ld bc, 8
+	add hl, bc
+	pop bc
+	dec b
+	jr nz, .names_loop
+
+	; cursor
+	ld a, [wMenuScrollPosition]
+	ld b, a
+	ld a, [wMenuSelection]
+	sub b
+	hlcoord 1, 2
+	ld bc, SCREEN_WIDTH
+	rst AddNTimes
+	ld [hl], '▶'
+	ret
+
+ColorListJoypad:
+; b = the number of list entries. Moves the cursor (and the scroll) on Up and
+; Down. Returns a = 0 if nothing happened, 1 if the cursor moved, 2 for A, 3 for B.
+	call DelayFrame
+	call GetJoypad
+	ldh a, [hJoyPressed]
+	bit B_PAD_A, a
+	jr nz, .a_button
+	bit B_PAD_B, a
+	jr nz, .b_button
+	ld hl, wMenuSelection
+	bit B_PAD_UP, a
+	jr nz, .up
+	bit B_PAD_DOWN, a
+	jr nz, .down
+	xor a
+	ret
+
+.up
+	ld a, [hl]
+	and a
+	jr z, .nothing
+	dec [hl]
+	jr .moved
+
+.down
+	ld a, [hl]
+	inc a
+	cp b
+	jr nc, .nothing
+	ld [hl], a
+
+.moved
+	; scroll to keep the cursor visible
+	ld a, [wMenuScrollPosition]
+	ld c, a
+	ld a, [hl]
+	cp c
+	jr nc, .not_above
+	ld [wMenuScrollPosition], a
+	jr .scrolled
+.not_above
+	sub COLOR_LIST_ROWS - 1
+	jr c, .scrolled
+	cp c
+	jr c, .scrolled
+	ld [wMenuScrollPosition], a
+.scrolled
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	ld a, 1
+	ret
+
+.nothing
+	xor a
+	ret
+
+.a_button
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	ld a, 2
+	ret
+
+.b_button
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	ld a, 3
+	ret
+
+UpdateCharacterPickerPals:
+	ld a, CGB_INTRO_GENDER_PALS
+	call GetCGBLayout
+	call SetDefaultBGPAndOBP
+	jmp ApplyAttrAndTilemapInVBlank
+
+PlaceCharacterPickerPrompt:
+; Show the one-line prompt de in the text box.
+	push de
+	hlcoord TEXTBOX_X, TEXTBOX_Y
+	lb bc, TEXTBOX_INNERH, TEXTBOX_INNERW
+	call TextboxBorder
+	pop de
+	hlcoord TEXTBOX_INNERX, TEXTBOX_INNERY
+	rst PlaceString
+	ret
+
+ChangePlayerLook::
+; The stylist: pick a new character from your own Boy or Girl list, then a
+; skin tone and outfit color. B on the character list keeps your old look.
+	ld hl, wOldPlayerLook
+	ld a, [wPlayerGender]
+	ld [hli], a
+	ld a, [wPlayerSkinTone]
+	ld [hli], a
+	ld a, [wPlayerOutfitColor]
+	ld [hli], a
+	ld a, [wPlayerOutfitColor + 1]
+	ld [hl], a
+	ld a, TRUE
+	ld [wCharacterPickerLocked], a
+
+	call ClearTileMap
+	call ClearSprites
+	call DrawCharacterPicker
+.prompt
+	ld de, .Prompt
+	call PlaceCharacterPickerPrompt
+.pick_character
+	call CharacterPicker
+	jr c, .cancel
+.pick_skin_tone
+	call SkinTonePicker
+	jr c, .back_to_character
+	call OutfitColorPicker
+	jr c, .pick_skin_tone
+	jr .done
+
+.back_to_character
+	call DrawCharacterPicker
+	jr .prompt
+
+.cancel
+	ld hl, wOldPlayerLook
+	ld a, [hli]
+	ld [wPlayerGender], a
+	ld a, [hli]
+	ld [wPlayerSkinTone], a
+	ld a, [hli]
+	ld [wPlayerOutfitColor], a
+	ld a, [hl]
+	ld [wPlayerOutfitColor + 1], a
+.done
+	xor a
+	ld [wCharacterPickerLocked], a
+	jmp ClearSprites
+
+.Prompt: db "Pick a new look.@"
 
 AreYouABoyOrAreYouAGirlText:
 	; Are you a boy? Or are you a girl?
@@ -928,77 +1820,6 @@ AreYouABoyOrAreYouAGirlText:
 SoThisIsYouText:
 	; So this is you?
 	text_farend Text_SoThisIsYou
-InitGenderGraphics:
-; Each choice shows the middle 4 tile columns of that character's 7x7 pic.
-	ld hl, CalPic
-	ld de, vTiles2 tile $00
-	ld b, BANK(CalPic)
-	call .DecompressRequestPicSlice
-	ld hl, CarriePic
-	ld de, vTiles2 tile GENDER_MENU_PIC_TILES
-	ld b, BANK(CarriePic)
-	call .DecompressRequestPicSlice
-	ld hl, JackyPic
-	ld de, vTiles2 tile GENDER_MENU_PIC_TILES * 2
-	ld b, BANK(JackyPic)
-	call .DecompressRequestPicSlice
-	ld a, 1
-	ldh [rVBK], a
-	ld hl, EunaPic
-	ld de, vTiles5 tile $00
-	ld b, BANK(EunaPic)
-	call .DecompressRequestPicSlice
-	ld hl, HikariPic
-	ld de, vTiles5 tile GENDER_MENU_PIC_TILES
-	ld b, BANK(HikariPic)
-	call .DecompressRequestPicSlice
-	xor a
-	ldh [rVBK], a
-
-	xor a
-	ldh [hGraphicStartTile], a
-	hlcoord 0, 4
-	lb bc, GENDER_MENU_PIC_WIDTH, 7
-	farcall PlaceGraphic
-	ld a, GENDER_MENU_PIC_TILES
-	ldh [hGraphicStartTile], a
-	hlcoord 4, 4
-	lb bc, GENDER_MENU_PIC_WIDTH, 7
-	farcall PlaceGraphic
-	ld a, GENDER_MENU_PIC_TILES * 2
-	ldh [hGraphicStartTile], a
-	hlcoord 8, 4
-	lb bc, GENDER_MENU_PIC_WIDTH, 7
-	farcall PlaceGraphic
-	xor a
-	ldh [hGraphicStartTile], a
-	hlcoord 12, 4
-	lb bc, GENDER_MENU_PIC_WIDTH, 7
-	farcall PlaceGraphic
-	ld a, GENDER_MENU_PIC_TILES
-	ldh [hGraphicStartTile], a
-	hlcoord 16, 4
-	lb bc, GENDER_MENU_PIC_WIDTH, 7
-	farjp PlaceGraphic
-
-.DecompressRequestPicSlice:
-	push de
-	call FarDecompressWRA6InB
-	pop hl
-	ld de, wDecompressScratch tile (2 * 7) ; skip the first two columns
-	ld c, GENDER_MENU_PIC_TILES
-	jmp Request2bppInWRA6
-
-GenderMenuChoicePals:
-; BG palette of each choice in the "Are you a boy or a girl?" menu
-; (palette 1 is the intro gradient)
-	table_width 1
-	db 0 ; PLAYER_MALE
-	db 2 ; PLAYER_FEMALE
-	db 3 ; PLAYER_ENBY
-	db 4 ; PLAYER_BETA
-	db 5 ; PLAYER_DAWN
-	assert_table_length NUM_PLAYER_GENDERS
 
 NamePlayer:
 	ld b, $1 ; player

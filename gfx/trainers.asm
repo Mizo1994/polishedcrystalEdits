@@ -526,3 +526,39 @@ MaidPic: INCBIN "gfx/trainers/maid.2bpp.lzp"
 
 SECTION "HikariPic", ROMX
 HikariPic: INCBIN "gfx/trainers/hikari.2bpp.lzp"
+
+SECTION "ModelBoy1Pic", ROMX
+ModelBoy1Pic: INCBIN "gfx/trainers/model_boy1.2bpp.lzp"
+
+SECTION "ModelGirl1Pic", ROMX
+ModelGirl1Pic: INCBIN "gfx/trainers/model_girl1.2bpp.lzp"
+
+SECTION "ModelBoy2Pic", ROMX
+ModelBoy2Pic: INCBIN "gfx/trainers/model_boy2.2bpp.lzp"
+
+SECTION "ModelGirl2Pic", ROMX
+ModelGirl2Pic: INCBIN "gfx/trainers/model_girl2.2bpp.lzp"
+
+SECTION "ModelBoy3Pic", ROMX
+ModelBoy3Pic: INCBIN "gfx/trainers/model_boy3.2bpp.lzp"
+
+SECTION "ModelGirl3Pic", ROMX
+ModelGirl3Pic: INCBIN "gfx/trainers/model_girl3.2bpp.lzp"
+
+SECTION "ModelBoy4Pic", ROMX
+ModelBoy4Pic: INCBIN "gfx/trainers/model_boy4.2bpp.lzp"
+
+SECTION "ModelGirl4Pic", ROMX
+ModelGirl4Pic: INCBIN "gfx/trainers/model_girl4.2bpp.lzp"
+
+SECTION "ModelBoy5Pic", ROMX
+ModelBoy5Pic: INCBIN "gfx/trainers/model_boy5.2bpp.lzp"
+
+SECTION "ModelGirl5Pic", ROMX
+ModelGirl5Pic: INCBIN "gfx/trainers/model_girl5.2bpp.lzp"
+
+SECTION "ModelBoy6Pic", ROMX
+ModelBoy6Pic: INCBIN "gfx/trainers/model_boy6.2bpp.lzp"
+
+SECTION "ModelGirl6Pic", ROMX
+ModelGirl6Pic: INCBIN "gfx/trainers/model_girl6.2bpp.lzp"

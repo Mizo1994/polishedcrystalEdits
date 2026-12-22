@@ -170,4 +170,16 @@ TrainerClassNames::
 	li "Scientist"        ; SCIENTIST_F
 	li "Maid"             ; MAID
 	li "<PK><MN> Trainer" ; HIKARI
+	li "<PK><MN> Trainer" ; MODEL_BOY1
+	li "<PK><MN> Trainer" ; MODEL_GIRL1
+	li "<PK><MN> Trainer" ; MODEL_BOY2
+	li "<PK><MN> Trainer" ; MODEL_GIRL2
+	li "<PK><MN> Trainer" ; MODEL_BOY3
+	li "<PK><MN> Trainer" ; MODEL_GIRL3
+	li "<PK><MN> Trainer" ; MODEL_BOY4
+	li "<PK><MN> Trainer" ; MODEL_GIRL4
+	li "<PK><MN> Trainer" ; MODEL_BOY5
+	li "<PK><MN> Trainer" ; MODEL_GIRL5
+	li "<PK><MN> Trainer" ; MODEL_BOY6
+	li "<PK><MN> Trainer" ; MODEL_GIRL6
 	assert_list_length NUM_TRAINER_CLASSES

@@ -40,7 +40,7 @@ ValenciaIslandCooltrainermText:
 	done
 
 ValenciaIslandYoungsterScript:
-	readvar VAR_PLAYERGENDER
+	readvar VAR_PLAYERBASEGENDER
 	iftrue_jumptextfaceplayer .Text2
 	jumpthistextfaceplayer
 

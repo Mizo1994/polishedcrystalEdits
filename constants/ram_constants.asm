@@ -211,15 +211,33 @@ DEF PLAYERSPRITESETUP_RESET_ACTION_F    EQU 7
 	const PLAYER_ENBY   ; 2
 	const PLAYER_BETA   ; 3
 	const PLAYER_DAWN   ; 4
+; Pokémon Prism's character models, picked on the "Boy"/"Girl" lists
+; (boys are odd and girls are even, as in Prism's p0-p11 order)
+DEF FIRST_PLAYER_MODEL EQU const_value
+	const PLAYER_MODEL_BOY1  ;  5
+	const PLAYER_MODEL_GIRL1 ;  6
+	const PLAYER_MODEL_BOY2  ;  7
+	const PLAYER_MODEL_GIRL2 ;  8
+	const PLAYER_MODEL_BOY3  ;  9
+	const PLAYER_MODEL_GIRL3 ; 10
+	const PLAYER_MODEL_BOY4  ; 11
+	const PLAYER_MODEL_GIRL4 ; 12
+	const PLAYER_MODEL_BOY5  ; 13
+	const PLAYER_MODEL_GIRL5 ; 14
+	const PLAYER_MODEL_BOY6  ; 15
+	const PLAYER_MODEL_GIRL6 ; 16
 DEF NUM_PLAYER_GENDERS EQU const_value
+DEF NUM_PLAYER_MODELS EQU NUM_PLAYER_GENDERS - FIRST_PLAYER_MODEL
+
+; wPlayerSkinTone:: (0 = the character's own skin color)
+DEF NUM_SKIN_TONES EQU 7
+
+; wPlayerOutfitColor:: (high byte)
+DEF OUTFIT_COLOR_SET_F EQU 7 ; bit 15 of the RGB color; clear = the character's own color
 
 ; OBJ palette used for the Fly destination cursor in the Pokégear
 ; (after the first four player icon palettes; Dawn's icon uses PAL_OW_PINK)
 DEF POKEGEAR_FLY_OBJ_PAL EQU PLAYER_BETA + 1
-
-; "Are you a boy or a girl?" menu: each choice shows a 4x7-tile slice of its pic
-DEF GENDER_MENU_PIC_WIDTH EQU 4
-DEF GENDER_MENU_PIC_TILES EQU GENDER_MENU_PIC_WIDTH * 7
 
 ; wMapStatus::
 	const_def

@@ -34,6 +34,7 @@ VarActionTable:
 	dw Var_CountTrainerStars ; execute
 	dw Var_Landmark ; execute
 	dw wPlayerGender ; in de
+	dw Var_PlayerBaseGender ; execute
 	assert_table_length NUM_VARS
 
 _GetVarAction::
@@ -68,6 +69,12 @@ Var_PlayerFacing:
 	and $c
 	rrca
 	rrca
+	jr _Var_loadstringbuffer2
+
+Var_PlayerBaseGender:
+; PLAYER_MALE, PLAYER_FEMALE, PLAYER_ENBY or PLAYER_BETA (see player_gender_to_base)
+	ld a, [wPlayerGender]
+	player_gender_to_base
 	jr _Var_loadstringbuffer2
 
 Var_DayOfWeek:

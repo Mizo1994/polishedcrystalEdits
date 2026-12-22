@@ -33,7 +33,7 @@ CinnabarLab_MapScriptHeader:
 	object_event 15,  8, SPRITE_KRIS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CINNABAR_LAB_KRIS
 	object_event 15,  8, SPRITE_CRYS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CINNABAR_LAB_CRYS
 	object_event 15,  8, SPRITE_BETA, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CINNABAR_LAB_BETA
-	object_event 15,  8, SPRITE_DAWN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CINNABAR_LAB_DAWN
+	object_event 15,  8, SPRITE_PLAYER_WALK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CINNABAR_LAB_DAWN
 
 	object_const_def
 	const CINNABARLAB_GIOVANNI
@@ -50,8 +50,8 @@ CinnabarLab_MapScriptHeader:
 	const CINNABARLAB_DAWN
 
 CinnabarLabHideDawnCallback:
-	; Dawn's stand-in only shows up during the Celebi scene, and older saves
-	; may not have its event flag set yet.
+	; The stand-in for Dawn and the Prism character models only shows up
+	; during the Celebi scene, and older saves may not have its event flag set yet.
 	disappear CINNABARLAB_DAWN
 	endcallback
 
@@ -234,6 +234,9 @@ CinnabarLabHidePlayer:
 	dw .Enby
 	dw .Beta
 	dw .Dawn
+	rept NUM_PLAYER_MODELS
+		dw .Dawn ; the stand-in looks like the player
+	endr
 	assert_table_length NUM_PLAYER_GENDERS
 .Male:
 	appear CINNABARLAB_CHRIS

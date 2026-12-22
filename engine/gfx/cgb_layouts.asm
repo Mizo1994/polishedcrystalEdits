@@ -1062,9 +1062,7 @@ LoadFirstTwoTrainerCardPals:
 	call LoadPalette_White_Col1_Col2_Black
 
 	; player sprite
-	ld a, [wPlayerGender]
-	player_gender_to_trainer_class
-	call GetTrainerPalettePointer
+	call GetPlayerPicPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
 
 	push de
@@ -1332,60 +1330,62 @@ _CGB_IntroPals:
 	jmp ApplyPals
 
 _CGB_IntroGenderPals:
-; BG palettes follow GenderMenuChoicePals (see engine/menus/intro_menu.asm)
+; the character picker (see CharacterPicker in engine/menus/intro_menu.asm):
+; BG palette 0 is the chosen character's pic, OBJ palette 0 their overworld sprite
 	ld de, wBGPals1
-	ld hl, TrainerPalettes + (CAL - 1) * 2 colors
+	call GetPlayerPicPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
-	ld hl, IntroGradientPalette
+
+	ld a, [wPlayerGender]
+	player_gender_to_ow_pal
+	ld l, a
+	ld h, 0
+	add hl, hl ; * 2
+	add hl, hl ; * 4
+	add hl, hl ; * 8 (1 palette)
+	ld de, PokegearOBPals
+	add hl, de
+	ld de, wOBPals1
 	call LoadOnePalette
-	ld hl, TrainerPalettes + (CARRIE - 1) * 2 colors
-	call LoadPalette_White_Col1_Col2_Black
-	ld hl, TrainerPalettes + (JACKY - 1) * 2 colors
-	call LoadPalette_White_Col1_Col2_Black
-	ld hl, TrainerPalettes + (EUNA - 1) * 2 colors
-	call LoadPalette_White_Col1_Col2_Black
-	ld hl, TrainerPalettes + (HIKARI - 1) * 2 colors
-	call LoadPalette_White_Col1_Col2_Black
+
+	; with the chosen skin tone and outfit color
+	call GetPlayerCustomColors
+	jr z, .no_custom_colors
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wOBPals1)
+	ldh [rWBK], a
+	ld hl, wOBPals1 + 1 colors
+	call WritePlayerCustomColors
+	pop af
+	ldh [rWBK], a
+.no_custom_colors
+
+	; the knobs of the custom color editor's red, green and blue sliders
+	ld hl, ColorSliderOBPals
+	ld de, wOBPals1 + 1 palettes
+	ld c, 3 palettes
+	call LoadPalettes
 
 	call WipeAttrMap
-
-	hlcoord 0, 0, wAttrmap
-	lb bc, 3, 20
-	ld a, $1
-	call FillBoxWithByte
-
-	; each choice: its cursor row and its 4x7 pic (rows 3 to 10)
-	hlcoord 4, 3, wAttrmap
-	lb bc, 8, GENDER_MENU_PIC_WIDTH
-	ld a, $2
-	call FillBoxWithByte
-
-	hlcoord 8, 3, wAttrmap
-	lb bc, 8, GENDER_MENU_PIC_WIDTH
-	ld a, $3
-	call FillBoxWithByte
-
-	; the last two pics are in VRAM bank 1
-	hlcoord 12, 3, wAttrmap
-	lb bc, 1, GENDER_MENU_PIC_WIDTH
-	ld a, $4
-	call FillBoxWithByte
-	hlcoord 12, 4, wAttrmap
-	lb bc, 7, GENDER_MENU_PIC_WIDTH
-	ld a, $4 | BG_BANK1
-	call FillBoxWithByte
-
-	hlcoord 16, 3, wAttrmap
-	lb bc, 1, GENDER_MENU_PIC_WIDTH
-	ld a, $5
-	call FillBoxWithByte
-	hlcoord 16, 4, wAttrmap
-	lb bc, 7, GENDER_MENU_PIC_WIDTH
-	ld a, $5 | BG_BANK1
-	call FillBoxWithByte
-
 	call ApplyAttrMap
 	jmp ApplyPals
+
+ColorSliderOBPals:
+	RGB 31, 31, 31
+	RGB 31, 00, 00
+	RGB 16, 00, 00
+	RGB 00, 00, 00
+
+	RGB 31, 31, 31
+	RGB 00, 28, 00
+	RGB 00, 14, 00
+	RGB 00, 00, 00
+
+	RGB 31, 31, 31
+	RGB 06, 12, 31
+	RGB 03, 06, 16
+	RGB 00, 00, 00
 
 IntroGradientPalette:
 INCLUDE "gfx/new_game/intro_gradient.pal"

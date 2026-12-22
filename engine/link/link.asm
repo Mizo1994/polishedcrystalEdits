@@ -2268,8 +2268,13 @@ PerformLinkChecks:
 
 	; Process link opponent gender
 	ld a, [wPlayerGender]
+	cp FIRST_PLAYER_MODEL
+	jr c, .send_gender
+	; the Prism character models don't fit in a nybble
+	player_gender_to_base
+.send_gender
 	call Link_ExchangeNybble
-	cp NUM_PLAYER_GENDERS
+	cp FIRST_PLAYER_MODEL
 	jr c, .valid_other_gender
 	xor a ; PLAYER_MALE
 .valid_other_gender

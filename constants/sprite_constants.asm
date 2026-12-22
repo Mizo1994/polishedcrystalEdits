@@ -232,6 +232,14 @@
 	const SPRITE_DAWN_BIKE ; e4
 	const SPRITE_DAWN_SURF ; e5
 	const SPRITE_DAWN_RUN ; e6
+; the player character's own sprites, looked up from wPlayerGender
+; (see GetSprite and data/player/overworld_sprites.asm)
+DEF SPRITE_PLAYER_GFX EQU const_value
+	const SPRITE_PLAYER_WALK ; e7
+	const SPRITE_PLAYER_RUN ; e8
+	const SPRITE_PLAYER_BIKE ; e9
+	const SPRITE_PLAYER_SURF ; ea
+DEF NUM_PLAYER_GFX_SPRITES EQU const_value - SPRITE_PLAYER_GFX
 DEF NUM_OVERWORLD_SPRITES EQU const_value - 1
 
 ; special GetMonSprite values (see engine/overworld/overworld.asm)
