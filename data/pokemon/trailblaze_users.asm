@@ -1,45 +1,157 @@
 ; Flame Charge is a shared move slot: Trailblaze (Grass, otherwise the same move)
-; for these Pokemon, Flame Charge (Fire) for everyone else. TM43 teaches them
-; Trailblaze too. Eevee is left out because it can evolve into Flareon.
+; for these Pokemon, Flame Charge (Fire) for everyone else. They learn it only by
+; level: keep Flame Charge's TM off their TM lists, as for Esper Wing's users.
+; Eevee is left out because it can evolve into Flareon.
 
 TrailblazeUsers:
 	dp BULBASAUR
 	dp IVYSAUR
 	dp VENUSAUR
+	dp EKANS
+	dp ARBOK
+	dp PIKACHU
+	dp RAICHU
+	dp JIGGLYPUFF
+	dp WIGGLYTUFF
 	dp ODDISH
 	dp GLOOM
 	dp VILEPLUME
+	dp MEOWTH
+	dp PERSIAN
+	dp PSYDUCK
+	dp GOLDUCK
 	dp BELLSPROUT
 	dp WEEPINBELL
 	dp VICTREEBEL
+	dp DODRIO
+	dp DROWZEE
+	dp HYPNO
+	dp HITMONCHAN
+	dp CHANSEY
+	dp SCYTHER
+	dp ELECTABUZZ
+	dp TAUROS, PLAIN_FORM
+	dp VAPOREON
+	dp JOLTEON
+	dp SNORLAX
+	dp MEWTWO
 	dp CHIKORITA
 	dp BAYLEEF
 	dp MEGANIUM
+	dp TOTODILE
+	dp CROCONAW
+	dp FERALIGATR
+	dp SENTRET
+	dp FURRET
+	dp SPINARAK
+	dp ARIADOS
+	dp PICHU
+	dp IGGLYBUFF
+	dp MAREEP
+	dp FLAAFFY
+	dp AMPHAROS
 	dp BELLOSSOM
+	dp MARILL
+	dp AZUMARILL
+	dp SUDOWOODO
 	dp HOPPIP
 	dp SKIPLOOM
 	dp JUMPLUFF
+	dp AIPOM
 	dp SUNKERN
 	dp SUNFLORA
+	dp WOOPER
+	dp QUAGSIRE
+	dp ESPEON
+	dp UMBREON
+	dp GIRAFARIG
+	dp SNUBBULL
+	dp GRANBULL
+	dp SCIZOR
+	dp HERACROSS
+	dp SNEASEL
+	dp TEDDIURSA
+	dp URSARING
+	dp SWINUB
+	dp PILOSWINE
+	dp DELIBIRD
+	dp PHANPY
+	dp DONPHAN
+	dp STANTLER
+	dp ELEKID
+	dp BLISSEY
+	dp RAIKOU
+	dp SUICUNE
+	dp AMBIPOM
+	dp BONSLY
+	dp MUNCHLAX
+	dp WEAVILE
+	dp ELECTIVIRE
 	dp LEAFEON
+	dp GLACEON
+	dp MAMOSWINE
+	dp SYLVEON
+	dp PERRSERKER
+	dp WYRDEER
+	dp KLEAVOR
+	dp URSALUNA
+	dp SNEASLER
+	dp FARIGIRAF
+	dp CLODSIRE
+	dp METANG
+	dp METAGROSS
+	dp RIOLU
+	dp LUCARIO
 	dp FLAPPLE
 	dp APPLETUN
 	dp ROWLET
 	dp DARTRIX
 	dp DECIDUEYE
+	dp CUTIEFLY
+	dp RIBOMBEE
+	dp FALINKS
 	dp SNOVER
 	dp ABOMASNOW
+	dp SNORUNT
+	dp GLALIE
+	dp FROSLASS
+	dp SWABLU
+	dp ALTARIA
+	dp BRELOOM
+	dp MIMIKYU
 	dp PHANTUMP
 	dp TREVENANT
+	dp SCRAGGY
+	dp SCRAFTY
+	dp MINCCINO
+	dp CINCCINO
+	dp AXEW
+	dp FRAXURE
+	dp HAXORUS
+	dp DEDENNE
+	dp FLABEBE
+	dp FLOETTE
+	dp FLORGES
 	dp SKIDDO
 	dp GOGOAT
+	dp MEOWSTIC
+	dp ROCKRUFF
+	dp LYCANROC
 	dp PETILIL
 	dp LILLIGANT
+	dp DEWPIDER
+	dp ARAQUANID
 	dp FOMANTIS
 	dp LURANTIS
+	dp POOCHYENA
+	dp MIGHTYENA
+	dp SEVIPER
 	dp SMOLIV
 	dp DOLLIV
 	dp ARBOLIVA
+	dp TOXTRICITY
 	dp EXEGGUTOR, ALOLAN_FORM
-	dp BRELOOM
+	dp ZAPDOS, GALARIAN_FORM
+	dp TAUROS, PALDEAN_FORM
+	dp TAUROS, TAUROS_PALDEAN_WATER_FORM
 	dw 0
