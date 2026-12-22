@@ -1,4 +1,4 @@
-; Strange Steam is a shared move slot: Freezing Glare (Psychic, 100% accurate, 10%
+; Strange Steam is a shared move slot: Freezing Glare (Psychic, 100% accurate, 30%
 ; chance to freeze) for these Pokemon, Strange Steam (Fairy) for everyone else.
 
 FreezingGlareUsers:

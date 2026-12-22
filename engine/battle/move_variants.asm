@@ -721,15 +721,15 @@ AdjustBattleMoveType:
 	jr .SetEffect
 
 .NightDaze:
-; Tri Attack's slot used as Night Daze: lowers accuracy 40% of the time.
+; Tri Attack's slot used as Night Daze: lowers accuracy 50% of the time.
 	push de
-	lb de, EFFECT_ACCURACY_DOWN_HIT, 40
+	lb de, EFFECT_ACCURACY_DOWN_HIT, 50
 	jr .SetEffect
 
 .FreezingGlare:
-; Strange Steam's slot used as Freezing Glare: freezes 10% of the time.
+; Strange Steam's slot used as Freezing Glare: freezes 30% of the time.
 	push de
-	lb de, EFFECT_FREEZE_HIT, 10
+	lb de, EFFECT_FREEZE_HIT, 30
 	jr .SetEffect
 
 .ThunderKick:

@@ -1,4 +1,4 @@
-; Tri Attack is a shared move slot: Night Daze (Dark, 95% accurate, 40% chance to
+; Tri Attack is a shared move slot: Night Daze (Dark, 95% accurate, 50% chance to
 ; lower accuracy) for these Pokemon, Tri Attack (Normal) for everyone else.
 
 NightDazeUsers:
