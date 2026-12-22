@@ -5998,8 +5998,9 @@ Sfx_SpellbindHurt:
 
 
 Sfx_OverdriveRiff:
-; Punk rock at full volume: a distorted power chord riff (root, fifth and a bass
-; an octave down) hammered over a fast beat. Every step is six frames.
+; A punk riff on an overdriven electric guitar: distorted power chords (root and
+; fifth, with a fuzzy third string) over crackling amp static. No drums. Every
+; step is six frames.
 	channel_count 4
 	channel 5, .Ch5
 	channel 6, .Ch6
@@ -6026,8 +6027,8 @@ Sfx_OverdriveRiff:
 
 .Ch7:
 	toggle_sfx
-	note_type 1, 1, 5
-	octave 2
+	note_type 1, 1, 7
+	octave 3
 	sound_call .Riff
 	sound_ret
 
@@ -6047,21 +6048,20 @@ Sfx_OverdriveRiff:
 	sound_ret
 
 .Ch8:
-	sound_call .Beat
-	sound_call .Beat
-.Beat:
-	noise_note 5, 15, 1, 108 ; kick
-	noise_note 5, 11, 1, 17  ; hi-hat
-	noise_note 5, 15, 2, 65  ; snare
-	noise_note 5, 15, 1, 108 ; kick
-	noise_note 5, 15, 1, 108 ; kick
-	noise_note 5, 15, 2, 65  ; snare
+	; crackling static
+	noise_note 0, 8, 0, 16
+	noise_note 2, 4, 0, 0
+	noise_note 0, 7, 0, 33
+	noise_note 1, 3, 0, 16
+	noise_note 0, 9, 0, 17
+	noise_note 3, 4, 0, 1
+	sound_loop 9, .Ch8
 	sound_ret
 
 
 Sfx_OverdriveSlam:
-; The last chord of the riff: six drum hits, then a crash cymbal, while the
-; guitars ring out and slide down the neck.
+; The last chord of the riff rings out through the static, then slides down the
+; neck as the amp fades.
 	channel_count 4
 	channel 5, .Ch5
 	channel 6, .Ch6
@@ -6094,8 +6094,8 @@ Sfx_OverdriveSlam:
 
 .Ch7:
 	toggle_sfx
-	note_type 1, 1, 5
-	octave 2
+	note_type 1, 1, 7
+	octave 3
 	note E_, 16
 	note E_, 16
 	note E_, 4
@@ -6103,10 +6103,11 @@ Sfx_OverdriveSlam:
 	note D#, 4
 	note D_, 4
 	note C#, 4
-	volume_envelope 2, 5
+	volume_envelope 2, 7
 	note C_, 4
-	octave 1
+	octave 2
 	note B_, 4
+	volume_envelope 3, 7
 	note A#, 4
 	note A_, 4
 	sound_ret
@@ -6128,13 +6129,15 @@ Sfx_OverdriveSlam:
 	sound_ret
 
 .Ch8:
-	noise_note 5, 15, 1, 108
-	noise_note 5, 15, 2, 65
-	noise_note 5, 15, 1, 108
-	noise_note 5, 15, 2, 65
-	noise_note 5, 15, 1, 108
-	noise_note 5, 15, 2, 65
-	noise_note 40, 15, 5, 17 ; crash
+	; crackling static, fading out with the slide
+	noise_note 0, 9, 0, 16
+	noise_note 2, 5, 0, 0
+	noise_note 0, 8, 0, 33
+	noise_note 1, 4, 0, 16
+	noise_note 0, 10, 0, 17
+	noise_note 3, 5, 0, 1
+	sound_loop 4, .Ch8
+	noise_note 20, 5, 7, 0
 	sound_ret
 
 

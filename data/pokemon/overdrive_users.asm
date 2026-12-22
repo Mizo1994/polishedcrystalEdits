@@ -4,4 +4,6 @@
 
 OverdriveUsers:
 	dp TOXTRICITY ; both forms
+	dp NOIBAT
+	dp NOIVERN
 	dw 0

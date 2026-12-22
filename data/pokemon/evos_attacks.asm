@@ -9004,6 +9004,7 @@ endc
 	learnset 43, CRUNCH
 	learnset 57, HURRICANE
 	learnset 62, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
+	learnset 66, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Overdrive; new move
 
 	evos_attacks Noivern
 	learnset 1, DRAGON_PULSE_POLLEN_PUFF
@@ -9022,6 +9023,7 @@ endc
 	learnset 56, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Wyvern Cry
 	learnset 62, HURRICANE
 	learnset 68, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
+	learnset 72, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Overdrive; new move
 
 	evos_attacks Flittle
 	evo_data EVOLVE_LEVEL, 35, ESPATHRA
