@@ -1105,14 +1105,18 @@ AdjustBattleMoveType:
 	jp .SetEffect
 
 .ShackleShot:
-; Crabhammer's slot used as Shackle Shot: always traps the target instead of
-; maybe lowering its Defense. The other Ghost-type variant is Shadow Bone.
+; Crabhammer's slot used as Shackle Shot: weaker, but always traps the target
+; instead of maybe lowering its Defense. The other Ghost-type variant is Shadow
+; Bone.
 	ld a, d
 	cp GHOST
 	ret nz
 	call CheckUserIsShackleShotUser
 	ret nc
 	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], SHACKLE_SHOT_POWER
 	lb de, EFFECT_TRAP_TARGET_HIT, 100
 	jp .SetEffect
 
@@ -2527,6 +2531,8 @@ GetTempMonMovePower::
 	jr z, .variant
 	cp PETAL_DANCE_AEROBLAST
 	jr z, .petal_dance
+	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	jr z, .crabhammer
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr z, .drill_peck
 	cp CEASELESS_EDGE_STONE_AXE
@@ -2547,6 +2553,17 @@ GetTempMonMovePower::
 	cp FIRE ; Aeroblast is as strong as Petal Dance
 	ld b, HEAT_WAVE_POWER
 	jr z, .variant
+	jr .base
+.crabhammer
+	; the other variants are as strong as Crabhammer
+	ld a, [wTempMonSpecies]
+	ld c, a
+	ld a, [wTempMonForm]
+	ld b, a
+	ld hl, ShackleShotUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld b, SHACKLE_SHOT_POWER
+	jr c, .variant
 .base
 	ld hl, Moves + MOVE_POWER
 	call GetCurMoveProperty

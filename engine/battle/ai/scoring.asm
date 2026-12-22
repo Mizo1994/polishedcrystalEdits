@@ -1698,8 +1698,12 @@ AI_Smart_PerishSong:
 	jr z, .yes
 
 	call CheckIfTargetIsGhostType
+	jr nz, .can_be_trapped
+	ld a, [wPlayerSubStatus1]
+	bit SUBSTATUS_SHACKLED, a
 	jr z, .neutral
 
+.can_be_trapped
 	farcall GetOpponentItemAfterUnnerve
 	ld a, b
 	cp HELD_SHED_SHELL

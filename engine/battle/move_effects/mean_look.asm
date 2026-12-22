@@ -29,13 +29,14 @@ BattleCommand_arenatrap:
 	jmp PrintButItFailed
 
 BattleCommand_arenatraphit:
-; Added effect of a damaging move: trap the target like Mean Look does. Says
-; nothing if it is already trapped or can't be.
+; Added effect of Shackle Shot: trap the target like Mean Look does, but even
+; if it's a Ghost type. Says nothing if it is already trapped.
 	ld a, [wEffectFailed]
 	and a
 	ret nz
-	call CheckIfTargetIsGhostType
-	ret z
+	ld a, BATTLE_VARS_SUBSTATUS1_OPP
+	call GetBattleVarAddr
+	set SUBSTATUS_SHACKLED, [hl]
 	ld a, BATTLE_VARS_SUBSTATUS2
 	call GetBattleVarAddr
 	bit SUBSTATUS_CANT_RUN, [hl]

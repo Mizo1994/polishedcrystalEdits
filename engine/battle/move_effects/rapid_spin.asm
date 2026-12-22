@@ -66,6 +66,9 @@ BattleCommand_clearhazards:
 	ld a, BATTLE_VARS_SUBSTATUS2_OPP
 	call GetBattleVarAddr
 	res SUBSTATUS_CANT_RUN, [hl]
+	ld a, BATTLE_VARS_SUBSTATUS1
+	call GetBattleVarAddr
+	res SUBSTATUS_SHACKLED, [hl]
 .released
 	ld hl, ReleasedByText
 	jmp StdBattleTextbox
