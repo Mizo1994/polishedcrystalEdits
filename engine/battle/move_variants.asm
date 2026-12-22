@@ -771,8 +771,8 @@ AdjustBattleMoveType:
 	ret
 
 .Spellbind:
-; Roar's slot is Spellbind for SpellbindUsers: a random status problem at the
-; end of the next turn.
+; Roar's slot is Spellbind for SpellbindUsers: a random status problem and 1/3
+; of the target's max HP.
 ; Returns the species and form that decide the variant in bc.
 	call .GetCaster
 	push bc
@@ -3190,31 +3190,136 @@ _BattleCommand_taunt:
 	farjp PrintButItFailed
 
 _BattleCommand_spellbind:
-; Casts a delayed spell on the target: it gets a random status problem at the
-; end of the next turn (see HandleSpellbind). Fails if the target is behind a
-; Substitute, already has a status problem or is already spellbound.
+; Gives the target a random status problem and takes 1/3 of its max HP. Fails if
+; the target is behind a Substitute, already has a status problem or is immune
+; to all of them.
 	ld a, [wAttackMissed]
 	and a
-	jr nz, .failed
+	jmp nz, .failed
 	farcall CheckSubstituteOpp
-	jr nz, .failed
+	jmp nz, .failed
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVar
 	and a
-	jr nz, .failed
+	jmp nz, .failed
+
+	; bypass ineffectiveness checks to avoid residual results from last attack
+	ld a, EFFECTIVE
+	ld [wTypeModifier], a
+	xor a
+	ld [wEffectFailed], a
+
+	; Find which status problems the target can get: bit 0 = badly poisoned,
+	; 1 = paralyzed, 2 = asleep, 3 = frozen, 4 = burned. Each has the same
+	; chance; ones the target is immune to are left out of the roll.
+	ld e, 0
+	push de
+	ld b, 1 ; ignore Substitute
+	farcall CanPoisonTarget
+	pop de
+	jr nz, .no_poison
+	set 0, e
+.no_poison
+	push de
+	ld b, 1
+	farcall CanParalyzeTarget
+	pop de
+	jr nz, .no_paralyze
+	set 1, e
+.no_paralyze
+	push de
+	ld b, 1
+	farcall CanSleepTarget
+	pop de
+	jr nz, .no_sleep
+	set 2, e
+.no_sleep
+	push de
+	ld b, 1
+	farcall CanFreezeTarget
+	pop de
+	jr nz, .no_freeze
+	set 3, e
+.no_freeze
+	push de
+	ld b, 1
+	farcall CanBurnTarget
+	pop de
+	jr nz, .no_burn
+	set 4, e
+.no_burn
+	ld a, e
+	and a
+	jmp z, .failed
+
+	push de
+	farcall AnimateCurrentMove
+	pop de
+
+.roll
+	ld a, 5
+	call BattleRandomRange
+	ld c, a
+	ld b, a
+	inc b
+	ld a, e
+.shift
+	rrca
+	dec b
+	jr nz, .shift
+	jr nc, .roll ; not possible, roll again
+
+	ld a, c
+	and a
+	jr z, .poison
+	ld b, 1 << PAR
+	dec a
+	jr z, .got_status
+	dec a
+	jr z, .sleep
+	ld b, 1 << FRZ
+	dec a
+	jr z, .got_status
+	ld b, 1 << BRN
+	jr .got_status
+
+.sleep
+	; sleep for 1-6 turns, as in BattleCommand_sleep
+	ld a, 6
+	call BattleRandomRange
+	add 2
+	ld b, a
+	jr .got_status
+
+.poison
+	; fresh toxic counter (as in BattleCommand_toxic)
 	ldh a, [hBattleTurn]
 	and a
-	ld hl, wEnemySpellbindCount
-	jr z, .got_count
-	ld hl, wPlayerSpellbindCount
-.got_count
-	ld a, [hl]
-	and a
-	jr nz, .failed
-	ld [hl], 2 ; ticks at the end of this turn and the next
-	farcall AnimateCurrentMove
-	ld hl, SpellbindCastText
-	jmp StdBattleTextbox
+	ld hl, wEnemyToxicCount
+	jr z, .got_toxic_count
+	ld hl, wPlayerToxicCount
+.got_toxic_count
+	ld [hl], 0
+	ld b, 1 << PSN | 1 << TOX
+.got_status
+	farcall StatusTarget
+
+	; Magic Guard only blocks the damage
+	call SwitchTurn
+	call GetTrueUserIgnorableAbility
+	cp MAGIC_GUARD
+	jmp z, SwitchTurn
+	call SwitchTurn
+	xor a
+	ld [wNumHits], a
+	ld de, ANIM_SPELLBIND_HURT
+	farcall PlayBattleAnimDE_OnlyIfVisible
+	call SwitchTurn
+	call GetThirdMaxHP
+	farcall SubtractHPFromUser
+	ld hl, HurtBySpellbindText
+	call StdBattleTextbox
+	jmp SwitchTurn
 
 .failed
 	farcall AnimateFailedMove

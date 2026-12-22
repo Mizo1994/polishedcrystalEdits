@@ -351,7 +351,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_AEROBLAST          ; (Petal Dance move ID, Aeroblast users)
 	const ANIM_OVERDRIVE          ; (Fiery Dance move ID, Overdrive users)
 	const ANIM_SPELLBIND          ; (Roar move ID, Spellbind users)
-	const ANIM_SPELLBIND_HURT     ; Spellbind taking hold of its target
+	const ANIM_SPELLBIND_HURT     ; Spellbind's damage
 	const ANIM_STEALTH_ROCK       ; Stone Axe setting Stealth Rock
 	const ANIM_SCORCHING_SANDS    ; (Scald move ID, Scorching Sands users)
 	const ANIM_SPIRIT_BREAK       ; (Mystic Fire move ID, Spirit Break users)

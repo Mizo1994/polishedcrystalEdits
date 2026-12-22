@@ -1272,13 +1272,6 @@ SendInUserPkmn:
 
 	ldh a, [hBattleTurn]
 	and a
-	ld hl, wPlayerSpellbindCount
-	jr z, .got_spellbind_count
-	inc hl ; wEnemySpellbindCount
-.got_spellbind_count
-	ld [hl], 0
-
-	and a
 	jr nz, .reset_used_moves_done
 	ld hl, wPlayerUsedMoves
 rept NUM_MOVES - 1
@@ -3165,7 +3158,6 @@ NewEnemyMonStatus:
 	ld [wEnemyDisableCount], a
 	ld [wEnemyEncoreCount], a
 	ld [wEnemyTauntCount], a
-	ld [wEnemySpellbindCount], a
 	ld [wEnemyProtectCount], a
 	ld [wEnemyToxicCount], a
 	ld [wEnemyPerishCount], a
@@ -3347,7 +3339,6 @@ endr
 	ld [wPlayerDisableCount], a
 	ld [wPlayerEncoreCount], a
 	ld [wPlayerTauntCount], a
-	ld [wPlayerSpellbindCount], a
 	ld [wPlayerProtectCount], a
 	ld [wPlayerToxicCount], a
 	ld [wPlayerPerishCount], a
