@@ -1257,6 +1257,7 @@ DEF NUM_BATTLEANIMOAMSETS EQU const_value
 	const ANIM_BG_GREEN_OVERLAY
 	const ANIM_BG_NIGHT_OVERLAY
 	const ANIM_BG_HEAT_OVERLAY
+	const ANIM_BG_FLOAT_MON
 DEF NUM_ANIM_BGS EQU const_value - 1
 
 ; wBattleAnimTileDict keys (see wram.asm)

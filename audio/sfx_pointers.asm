@@ -230,4 +230,6 @@ SFX:
 	fardw Sfx_BoomburstBlast
 	fardw Sfx_Tailwind
 	fardw Sfx_WyvernCry
+	fardw Sfx_MagnetRise
+	fardw Sfx_Aromatherapy
 	assert_table_length NUM_SFX

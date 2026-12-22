@@ -2663,7 +2663,8 @@ BattleAnim2_ShiftGear:
 	anim_call BattleAnim2_NoRetreatFocus
 	anim_wait 16
 	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_DEFAULT
-	anim_wait 8
+	anim_incbgeffect ANIM_BG_GREEN_OVERLAY
+	anim_wait 28
 	anim_ret
 
 BattleAnim2_MysticFire:
@@ -4134,62 +4135,41 @@ BattleAnim2_HeatWave:
 
 BattleAnim2_FocusPunch:
 	; Ceaseless Edge's slot for Focus Punch users: in the dark, energy pours into
-	; a glowing fist. Two quick jabs follow, then the real blow lands: the screen
-	; inverts and shakes as the fist keeps flashing in a fiery burst.
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_FOCUS_PUNCH
-	anim_3gfx ANIM_GFX_CHARGE, ANIM_GFX_HIT, ANIM_GFX_LIGHTNING
+	; the user as it focuses. Then the punch lands: the screen inverts and shakes
+	; as the fist keeps flashing in a fiery burst.
+	anim_3gfx ANIM_GFX_CHARGE, ANIM_GFX_HIT, ANIM_GFX_GLOW
 	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
 	anim_sound 0, 0, SFX_SWORDS_DANCE
 .focus
+	; the energy flashes. This doesn't use ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW,
+	; because that can't be stopped before the punch.
 	anim_obp0 $90
 	anim_obj ANIM_OBJ_TINY_RISING_ORB, 56, 90, $30
+	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 88, $38
 	anim_wait 4
 	anim_obp0 $e4
+	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 88, $18
+	anim_wait 4
+	anim_obp0 $90
 	anim_obj ANIM_OBJ_TINY_RISING_ORB, 40, 90, $20
-	anim_wait 4
-	anim_obp0 $90
-	anim_obj ANIM_OBJ_TINY_RISING_ORB, 60, 106, $10
+	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 88, $28
 	anim_wait 4
 	anim_obp0 $e4
-	anim_loop 2, .focus
-	anim_wait 8
-	anim_clearobjs
-	anim_sound 0, 1, SFX_ZAP_CANNON
-	anim_obj ANIM_OBJ_LONG_PUNCH, 136, 56, $13
-	anim_obj ANIM_OBJ_SPARKS_CIRCLE_BIG, 136, 56, $0
-.charge
-	; the energy flashes. This doesn't use ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW,
-	; because that can't be stopped before the punches.
-	anim_obp0 $90
-	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 56, $38
-	anim_wait 3
-	anim_obp0 $e4
-	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 56, $18
-	anim_wait 3
-	anim_obp0 $90
-	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 56, $28
-	anim_wait 3
-	anim_obp0 $e4
-	anim_obj ANIM_OBJ_ENERGY_ORB, 136, 56, $8
-	anim_wait 3
-	anim_loop 4, .charge
-.flash
+	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 88, $8
+	anim_wait 4
+	anim_loop 5, .focus
+	; a glow builds up in the user
+	anim_sound 0, 0, SFX_SWORDS_DANCE
+	anim_obj ANIM_OBJ_SLOW_GROWING_GLOW, 44, 92, $0
+.glow
 	anim_obp0 $90
 	anim_wait 3
 	anim_obp0 $e4
 	anim_wait 3
-	anim_loop 3, .flash
+	anim_loop 6, .glow
 	anim_clearobjs
 	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
-	anim_wait 24
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GRAY
-.jab
-	anim_sound 0, 1, SFX_COMET_PUNCH
-	anim_obj ANIM_OBJ_PUNCH, 136, 56, $0
-	anim_wait 6
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
-	anim_wait 12
-	anim_loop 2, .jab
+	anim_wait 28
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_FIRE
 	anim_bgp $1b
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $2, $0
@@ -4393,10 +4373,10 @@ BattleAnim2_NobleRoar:
 
 BattleAnim2_MagnetRise:
 	; Tailwind's slot for Magnet Rise users: a ring of sparks grows around the
-	; user into orbs, then magnetic rings circle up past it
+	; user into orbs, then it bobs up and down as magnetic rings circle up past it
 	anim_2gfx ANIM_GFX_CHARGE, ANIM_GFX_PSYCHIC
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $4, $0
-	anim_sound 0, 0, SFX_ZAP_CANNON
+	anim_sound 0, 0, SFX_MAGNET_RISE
 	anim_obj ANIM_OBJ_MAGNET_RISE_ORB, 44, 92, $0
 	anim_obj ANIM_OBJ_MAGNET_RISE_ORB, 44, 92, $8
 	anim_obj ANIM_OBJ_MAGNET_RISE_ORB, 44, 92, $10
@@ -4408,25 +4388,32 @@ BattleAnim2_MagnetRise:
 	anim_wait 68
 	anim_clearobjs
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_MAGNET_RING
-	anim_wait 4
+	anim_call BattleAnim2_UserObj_1Row
+	anim_bgeffect ANIM_BG_FLOAT_MON, $0, BG_EFFECT_USER, $0
 .rise
-	anim_sound 0, 0, SFX_THUNDERSHOCK
 	anim_obj ANIM_OBJ_MAGNET_RISE, 44, 108, $18
 	anim_wait 16
-	anim_loop 7, .rise
-	anim_wait 40
+	anim_loop 6, .rise
+	anim_wait 33
+	anim_incbgeffect ANIM_BG_FLOAT_MON
+	anim_call BattleAnim2_ShowMon_1
 	anim_ret
 
 BattleAnim2_Aromatherapy:
 	; Heal Bell's slot for Aromatherapy users: flowers and sparkles drift over to
-	; the user on the scent as it glows yellow and green
+	; the user on the scent as it glows yellow and green, and the screen turns
+	; light green
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_PINK
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
 	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_GRASSWHISTLE
 	anim_3gfx ANIM_GFX_FLOWER, ANIM_GFX_SPEED, ANIM_GFX_SHINE
+	anim_sound 0, 0, SFX_AROMATHERAPY
+	anim_bgeffect ANIM_BG_GREEN_OVERLAY, $0, $5, $0
+	; anim_setbgpal resets the displayed palettes, so it has to be on the same
+	; frame as a step of the overlay (here, the last one of its fade in)
+	anim_wait 8
 	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_AROMATHERAPY
 	anim_bgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING, $0, BG_EFFECT_USER, $40
-	anim_sound 0, 0, SFX_SWEET_SCENT
 .loop
 	anim_obj ANIM_OBJ_AROMATHERAPY_FLOWER, 145, 88, $20
 	anim_wait 8
@@ -4446,7 +4433,6 @@ BattleAnim2_Aromatherapy:
 	anim_wait 8
 	anim_loop 2, .loop
 	anim_wait 68
-	anim_sound 0, 0, SFX_METRONOME
 	anim_obj ANIM_OBJ_GLIMMER, 44, 64, $0
 	anim_wait 5
 	anim_obj ANIM_OBJ_GLIMMER, 24, 96, $0
@@ -4455,6 +4441,8 @@ BattleAnim2_Aromatherapy:
 	anim_wait 24
 	anim_incbgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING
 	anim_wait 1
+	anim_incbgeffect ANIM_BG_GREEN_OVERLAY
+	anim_wait 0
 	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_DEFAULT
-	anim_wait 8
+	anim_wait 16
 	anim_ret

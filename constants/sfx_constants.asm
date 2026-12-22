@@ -229,4 +229,6 @@
 	const SFX_BOOMBURST_BLAST             ; df
 	const SFX_TAILWIND                    ; e0
 	const SFX_WYVERN_CRY                  ; e1
+	const SFX_MAGNET_RISE                 ; e2
+	const SFX_AROMATHERAPY                ; e3
 DEF NUM_SFX EQU const_value

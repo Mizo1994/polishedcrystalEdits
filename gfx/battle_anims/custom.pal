@@ -327,8 +327,9 @@ if !DEF(MONOCHROME)
 	RGB 31, 06, 02
 	RGB 26, 00, 02
 	RGB 00, 00, 00
-; aromatherapy (the user, from yellow to green)
-	RGB 31, 31, 31
+; aromatherapy (the user, from yellow to green; the background is what
+; ANIM_BG_GREEN_OVERLAY makes of white at a strength of 5)
+	RGB 27, 31, 25
 	RGB 31, 31, 06
 	RGB 12, 25, 01
 	RGB 04, 13, 00
