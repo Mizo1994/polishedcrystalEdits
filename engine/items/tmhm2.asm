@@ -412,12 +412,13 @@ GetMoveDesc:
 .not_drill_peck
 	cp FLAME_CHARGE_ESPER_WING
 	jr nz, .not_flame_charge
-	; Flame Charge's slot doubles as Esper Wing
+	; Flame Charge's slot doubles as Esper Wing and Trailblaze
 	farcall GetFlameChargeFormIndex
-	and a
-	ld hl, FlameChargeDescription
-	ret z
+	dec a
 	ld hl, EsperWingDescription
+	ret z
+	; Trailblaze shares Flame Charge's description
+	ld hl, FlameChargeDescription
 	ret
 
 .not_flame_charge

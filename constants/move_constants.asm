@@ -363,6 +363,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_TROP_KICK          ; (Dizzy Punch move ID, Trop Kick users)
 	const ANIM_BLAZE_KICK         ; (Icicle Crash move ID, Blaze Kick users)
 	const ANIM_POWDER_SNOW        ; (Ember move ID, Powder Snow users)
+	const ANIM_TRAILBLAZE         ; (Flame Charge move ID, Trailblaze users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

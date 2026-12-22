@@ -86,6 +86,7 @@ INCLUDE "data/pokemon/thunder_kick_users.asm"
 INCLUDE "data/pokemon/trop_kick_users.asm"
 INCLUDE "data/pokemon/blaze_kick_users.asm"
 INCLUDE "data/pokemon/powder_snow_users.asm"
+INCLUDE "data/pokemon/trailblaze_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -929,6 +930,9 @@ MoveStatVariants:
 	db FLAME_CHARGE_ESPER_WING
 	dw EsperWingUsers
 	db PSYCHIC, 0
+	db FLAME_CHARGE_ESPER_WING
+	dw TrailblazeUsers
+	db GRASS, 0
 	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	dw LeafBladeUsers
 	db GRASS, 0
@@ -2055,6 +2059,8 @@ MoveNameVariants:
 	dw PsyshieldBashUsers, .PsyshieldBash
 	db FLAME_CHARGE_ESPER_WING
 	dw EsperWingUsers, .EsperWing
+	db FLAME_CHARGE_ESPER_WING
+	dw TrailblazeUsers, .Trailblaze
 	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	dw LeafBladeUsers, .LeafBlade
 	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
@@ -2197,6 +2203,7 @@ MoveNameVariants:
 .PollenPuff:  db "Pollen Puff@"
 .PsyshieldBash: db "Psyshld Bash@"
 .EsperWing:   db "Esper Wing@"
+.Trailblaze:  db "Trailblaze@"
 .WoodHammer:  db "Wood Hammer@"
 .Megahorn:    db "Megahorn@"
 .LeafBlade:   db "Leaf Blade@"
@@ -2380,9 +2387,16 @@ GetHydroPumpFormIndex::
 	jr GetListMovesFormIndex
 
 GetFlameChargeFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Flame Charge, 1 Esper Wing.
+; Uses wListMovesSpecies/Form. Returns a = 0 Flame Charge, 1 Esper Wing,
+; 2 Trailblaze.
 	ld hl, EsperWingUsers
-	jr GetListMovesFormIndex
+	call GetListMovesFormIndex
+	and a
+	ret nz
+	ld hl, TrailblazeUsers
+	call GetListMovesFormIndex
+	add a
+	ret
 
 GetCrabhammerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Crabhammer, 1 Triple Arrows,
@@ -3034,6 +3048,10 @@ CheckBattleAnimSubstitution::
 	cp FLAME_CHARGE_ESPER_WING
 	ld de, ANIM_ESPER_WING
 	ld hl, EsperWingUsers
+	call z, .check_species_list
+	cp FLAME_CHARGE_ESPER_WING
+	ld de, ANIM_TRAILBLAZE
+	ld hl, TrailblazeUsers
 	call z, .check_species_list
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr nz, .not_drill_peck
