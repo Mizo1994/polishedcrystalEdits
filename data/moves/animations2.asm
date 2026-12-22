@@ -3720,6 +3720,67 @@ BattleAnim2_SparklySwirl:
 	anim_wait 32
 	anim_ret
 
+BattleAnim2_Strength:
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SIGNAL_BEAM_RED
+	anim_2gfx ANIM_GFX_BULK_UP, ANIM_GFX_HIT
+	anim_battlergfx_2row
+; the user bulks up
+	anim_sound 0, 0, SFX_SQUEAK
+	anim_obj ANIM_OBJ_BULK_UP, 48, 88, $0
+	anim_wait 32
+.flex
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
+	anim_sound 0, 0, SFX_HORN_ATTACK
+	anim_wait 20
+	anim_loop 2, .flex
+	anim_clearobjs
+; then charges in with a flurry of blows
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, BG_EFFECT_TARGET, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_TACKLE, $0, BG_EFFECT_USER, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_PUNCH, 124, 44, $0
+	anim_wait 3
+	anim_obj ANIM_OBJ_HIT_YFIX, 124, 44, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_TACKLE, $0, BG_EFFECT_USER, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_PUNCH, 146, 60, $0
+	anim_wait 3
+	anim_obj ANIM_OBJ_HIT_YFIX, 146, 60, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_TACKLE, $0, BG_EFFECT_USER, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_PUNCH, 146, 40, $0
+	anim_wait 3
+	anim_obj ANIM_OBJ_HIT_YFIX, 146, 40, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_TACKLE, $0, BG_EFFECT_USER, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_PUNCH, 124, 60, $0
+	anim_wait 3
+	anim_obj ANIM_OBJ_HIT_YFIX, 124, 60, $0
+	anim_wait 16
+; and finishes with a heavy punch
+	anim_bgeffect ANIM_BG_TACKLE, $0, BG_EFFECT_USER, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $4, $0
+	anim_obj ANIM_OBJ_PUNCH, 136, 52, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_wait 20
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_TARGET, $0
+	anim_wait 5
+	anim_incobj 2 ; the target's lower row
+	anim_wait 1
+	anim_ret
+
 BattleAnim2_PartingShot:
 	; Teleport's slot for Parting Shot users: the user wags a finger, then rants in
 	; dark waves, fuming, which leaves the target fuming too
