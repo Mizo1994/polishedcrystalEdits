@@ -1577,6 +1577,11 @@ BlazeKickDescription:
 	next "ratio. May burn."
 	done
 
+PowderSnowDescription:
+	text "Powdery snow that"
+	next "may freeze."
+	done
+
 SpiritBreakDescription:
 	text "Breaks the spirit."
 	next "Lowers Sp. Atk."

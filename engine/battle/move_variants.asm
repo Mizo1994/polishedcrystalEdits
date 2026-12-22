@@ -85,6 +85,7 @@ INCLUDE "data/pokemon/freezing_glare_users.asm"
 INCLUDE "data/pokemon/thunder_kick_users.asm"
 INCLUDE "data/pokemon/trop_kick_users.asm"
 INCLUDE "data/pokemon/blaze_kick_users.asm"
+INCLUDE "data/pokemon/powder_snow_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -575,6 +576,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp ICICLE_CRASH
 	call z, .BlazeKick
+	ld a, [wNamedObjectIndex]
+	cp EMBER
+	call z, .PowderSnow
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVarAddr
@@ -742,6 +746,12 @@ AdjustBattleMoveType:
 ; Dizzy Punch's slot used as Trop Kick: always lowers Attack.
 	push de
 	lb de, EFFECT_ATTACK_DOWN_HIT, 100
+	jr .SetEffect
+
+.PowderSnow:
+; Ember's slot used as Powder Snow: freezes 40% of the time.
+	push de
+	lb de, EFFECT_FREEZE_HIT, 40
 	jr .SetEffect
 
 .BlazeKick:
@@ -1069,6 +1079,9 @@ MoveStatVariants:
 	db ICICLE_CRASH
 	dw BlazeKickUsers
 	db FIRE, 0
+	db EMBER
+	dw PowderSnowUsers
+	db ICE, 0
 	db 0
 
 GetMoveVariantStats::
@@ -2144,6 +2157,8 @@ MoveNameVariants:
 	dw TropKickUsers, .TropKick
 	db ICICLE_CRASH
 	dw BlazeKickUsers, .BlazeKick
+	db EMBER
+	dw PowderSnowUsers, .PowderSnow
 	db 0
 
 .Transform:   db "Transform@"
@@ -2214,6 +2229,7 @@ MoveNameVariants:
 .ThunderKick: db "Thunder Kick@"
 .TropKick:    db "Trop Kick@"
 .BlazeKick:   db "Blaze Kick@"
+.PowderSnow:  db "Powder Snow@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
 .BulletPunch: db "Bullet Punch@"
@@ -2545,6 +2561,11 @@ GetDizzyPunchFormIndex::
 GetIcicleCrashFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Icicle Crash, 1 Blaze Kick.
 	ld hl, BlazeKickUsers
+	jmp GetListMovesFormIndex
+
+GetEmberFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Ember, 1 Powder Snow.
+	ld hl, PowderSnowUsers
 	jmp GetListMovesFormIndex
 
 GetPowerGemFormIndex::
@@ -2899,6 +2920,10 @@ CheckBattleAnimSubstitution::
 	cp ICICLE_CRASH
 	ld de, ANIM_BLAZE_KICK
 	ld hl, BlazeKickUsers
+	jp z, .check_species_list
+	cp EMBER
+	ld de, ANIM_POWDER_SNOW
+	ld hl, PowderSnowUsers
 	jp z, .check_species_list
 	cp MUD_SLAP_TWIN_BEAM
 	ld de, ANIM_TWIN_BEAM

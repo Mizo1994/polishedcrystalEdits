@@ -358,6 +358,7 @@ endc
 	fardw2 BattleAnim2_ThunderKick
 	fardw2 BattleAnim2_TropKick
 	fardw2 BattleAnim2_BlazeKick
+	fardw2 BattleAnim2_PowderSnow
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

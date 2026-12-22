@@ -3081,36 +3081,47 @@ BattleAnim2_Covet:
 	anim_ret
 
 BattleAnim2_NightDaze:
-	; Tri Attack's slot for Night Daze users: the scene goes pitch black and a
-	; dark shock wave bursts out of the user and over the target
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DARK_PULSE
-	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DARK_PULSE
-	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_DARK_PULSE
-	anim_2gfx ANIM_GFX_OBJECTS_2, ANIM_GFX_CHARGE
-	anim_bgp $1b
-	anim_sound 0, 0, SFX_SPITE
-	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 88, $0
-	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 88, $10
-	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 88, $20
-	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 88, $30
-	anim_wait 8
-	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 88, $8
-	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 88, $18
-	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 88, $28
-	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 88, $38
+	; Tri Attack's slot for Night Daze users: night falls and a blood-red moon
+	; rises, the user glimmers in its light, and then a crimson and violet
+	; darkness closes in around the target
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_RED
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_VERY_BRIGHT
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_PURPLE
+	anim_3gfx ANIM_GFX_MOON, ANIM_GFX_SHINE, ANIM_GFX_SMOKE_PUFF
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_sound 0, 1, SFX_MOONLIGHT
+	anim_wait 16
+	anim_obj ANIM_OBJ_RISING_MOON, 90, 84, $30
+	anim_wait 56
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER, 36, 80, $0
+	anim_wait 10
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER, 58, 92, $0
+	anim_wait 10
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER, 44, 100, $0
+	anim_wait 10
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER, 62, 76, $0
+	anim_wait 10
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER, 46, 84, $0
 	anim_wait 32
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $0
 	anim_sound 0, 1, SFX_OUTRAGE
-	anim_obj ANIM_OBJ_DARK_PULSE_E,  52, 92, $0
-	anim_obj ANIM_OBJ_DARK_PULSE_SE, 48, 96, $8
-	anim_obj ANIM_OBJ_DARK_PULSE_S,  44, 96, $10
-	anim_obj ANIM_OBJ_DARK_PULSE_SW, 40, 96, $18
-	anim_obj ANIM_OBJ_DARK_PULSE_W,  36, 92, $20
-	anim_obj ANIM_OBJ_DARK_PULSE_NW, 40, 88, $28
-	anim_obj ANIM_OBJ_DARK_PULSE_N,  44, 88, $30
-	anim_obj ANIM_OBJ_DARK_PULSE_NE, 48, 88, $38
-	anim_wait 72
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $4, $0
+.engulf
+	anim_obj ANIM_OBJ_STEAM_ENGULF_RED, 132, 68, $0
+	anim_wait 3
+	anim_obj ANIM_OBJ_STEAM_ENGULF_GREEN, 132, 68, $15
+	anim_wait 3
+	anim_obj ANIM_OBJ_STEAM_ENGULF_RED, 132, 68, $2a
+	anim_wait 3
+	anim_loop 6, .engulf
+	anim_wait 32
+	anim_clearobjs
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_wait 24
 	anim_ret
 
 BattleAnim2_FreezingGlare:
@@ -3139,8 +3150,8 @@ BattleAnim2_FreezingGlare:
 	anim_ret
 
 BattleAnim2_ThunderKick:
-	; Play Rough's slot for Thunder Kick users: a kick that lands with a bolt of
-	; lightning
+	; Play Rough's slot for Thunder Kick users: a kick that lands with two bolts
+	; of lightning
 	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_LIGHTNING
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
 	anim_sound 0, 1, SFX_JUMP_KICK
@@ -3151,9 +3162,13 @@ BattleAnim2_ThunderKick:
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
 	anim_wait 8
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $2
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $2, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $38, $2, $0
 	anim_sound 0, 1, SFX_THUNDER
 	anim_obj ANIM_OBJ_THUNDER3, 152, 68, $0
+	anim_wait 24
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $2
+	anim_sound 0, 1, SFX_THUNDER
+	anim_obj ANIM_OBJ_THUNDER1, 120, 68, $0
 	anim_wait 64
 	anim_ret
 
@@ -3161,7 +3176,8 @@ BattleAnim2_TropKick:
 	; Dizzy Punch's slot for Trop Kick users: a kick that sends petals and leaves
 	; flying
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GREEN
-	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_PLANT
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_PINK
+	anim_3gfx ANIM_GFX_HIT, ANIM_GFX_PLANT, ANIM_GFX_PETALS
 	anim_sound 0, 1, SFX_JUMP_KICK
 	anim_obj ANIM_OBJ_KICK, 112, 44, $0
 	anim_setobj $1, $2
@@ -3172,32 +3188,39 @@ BattleAnim2_TropKick:
 	anim_wait 4
 	anim_sound 0, 1, SFX_VINE_WHIP
 	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $28
-	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $d0
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 52, $d0
 	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $10
-	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $dc
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 52, $dc
 	anim_wait 4
-	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $5c
+	anim_sound 0, 1, SFX_SWEET_SCENT
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 52, $5c
 	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $90
-	anim_wait 48
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 52, $1c
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $e8
+	anim_wait 56
 	anim_ret
 
 BattleAnim2_BlazeKick:
-	; Icicle Crash's slot for Blaze Kick users: a burning kick, then flames burst
-	; out of the target
+	; Icicle Crash's slot for Blaze Kick users: the kick lands, the target catches
+	; fire, and then the flames burst out of it
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_FIRE
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_FIRE
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
 	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_FIRE
-	anim_sound 0, 1, SFX_EMBER
+	anim_sound 0, 1, SFX_JUMP_KICK
 	anim_obj ANIM_OBJ_KICK, 112, 44, $0
 	anim_setobj $1, $2
-	anim_obj ANIM_OBJ_BURNED, 116, 52, $10
 	anim_wait 14
 	anim_sound 0, 1, SFX_MEGA_KICK
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $2, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
-	anim_wait 6
+	anim_wait 24
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_BURNED, 136, 56, $10
+	anim_obj ANIM_OBJ_BURNED, 136, 56, $90
+	anim_wait 24
 	anim_sound 0, 1, SFX_BURN
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
 	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $0
 	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $8
 	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $18
@@ -3206,4 +3229,27 @@ BattleAnim2_BlazeKick:
 	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $30
 	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $38
 	anim_wait 48
+	anim_ret
+
+BattleAnim2_PowderSnow:
+	; Ember's slot for Powder Snow users: a spray of snow blows at the target and
+	; frosts it over
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ICE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_1gfx ANIM_GFX_ICE
+.loop
+	anim_sound 6, 2, SFX_SHINE
+	anim_obj ANIM_OBJ_POWDER_SNOW, 64, 88, $23
+	anim_wait 2
+	anim_sound 6, 2, SFX_SHINE
+	anim_obj ANIM_OBJ_POWDER_SNOW, 64, 80, $24
+	anim_wait 2
+	anim_sound 6, 2, SFX_SHINE
+	anim_obj ANIM_OBJ_POWDER_SNOW, 64, 96, $23
+	anim_wait 2
+	anim_loop 2, .loop
+	anim_bgeffect ANIM_BG_WHITE_HUES, $0, $8, $0
+	anim_wait 40
+	anim_obj ANIM_OBJ_ICE_BUILDUP, 136, 74, $10
+	anim_wait 64
 	anim_ret
