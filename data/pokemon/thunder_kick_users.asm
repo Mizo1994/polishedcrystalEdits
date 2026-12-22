@@ -4,5 +4,8 @@
 
 ThunderKickUsers:
 	dp HITMONLEE
+	dp HITMONTOP
+	dp ELECTIVIRE
+	dp LOPUNNY
 	dp ZAPDOS, GALARIAN_FORM
 	dw 0

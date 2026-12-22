@@ -627,6 +627,7 @@ endc
 	learnset 31, SIGNAL_BEAM
 	learnset 34, EXTREMESPEED ; Discharge → event move
 	learnset 37, BODY_SLAM ; Slam → TM move
+	learnset 40, PLAY_ROUGH ; TM move
 	learnset 42, THUNDERBOLT
 	learnset 45, AGILITY_ROCK_POLISH
 	learnset 50, WILD_CHARGE
@@ -639,6 +640,7 @@ endc
 	learnset 1, QUICK_ATTACK
 	learnset 1, THUNDERBOLT ; evolution move
 	learnset 1, REVERSAL ; Sw/Sh move
+	learnset 40, PLAY_ROUGH ; TM move
 	learnset 44, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 50, WILD_CHARGE
 	learnset 53, LIGHT_SCREEN
@@ -652,6 +654,7 @@ endc
 	learnset 1, PSYCHIC_M ; evolution move
 	learnset 1, REVERSAL ; Sw/Sh move
 	learnset 1, PSYSHOCK
+	learnset 40, PLAY_ROUGH ; TM move
 	learnset 44, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 50, WILD_CHARGE
 	learnset 53, LIGHT_SCREEN
@@ -6150,6 +6153,7 @@ evos_attacks Smeargle
 	learnset 46, FORESIGHT ; Wide Guard + Quick Guard → new move
 	learnset 48, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Victory Dance
 	learnset 50, PROTECT ; Detect → similar move
+	learnset 52, PLAY_ROUGH ; Thunder Kick (non-canon)
 	learnset 55, CLOSE_COMBAT
 	learnset 60, REVERSAL ; Endeavor → new move
 
@@ -6775,6 +6779,7 @@ evos_attacks Smeargle
 	learnset 36, SCREECH ; Discharge → Screech
 	learnset 39, SIGNAL_BEAM
 	learnset 42, CROSS_CHOP ; Screech → new move
+	learnset 46, PLAY_ROUGH ; Thunder Kick (non-canon)
 	learnset 49, THUNDERBOLT
 	learnset 55, THUNDER
 	learnset 62, GIGA_IMPACT
@@ -6865,6 +6870,7 @@ endc
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, SEED_BOMB ; Sunny Day → tutor move
+	learnset 39, DIZZY_PUNCH ; Trop Kick (non-canon)
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
 	learnset 45, SUNNY_DAY ; Leaf Blade → Sunny Day
 	learnset 45, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
@@ -7805,6 +7811,7 @@ endc
 	learnset 34, DIG_PHANTOM_FORCE_DIVE
 	learnset 37, SUCKER_PUNCH
 	learnset 40, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Shadow Bone
+	learnset 42, DIZZY_PUNCH ; Trop Kick (non-canon)
 	learnset 44, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	learnset 47, OVERHEAT_LEAF_DRACO
 	learnset 51, CHARM
@@ -8871,6 +8878,7 @@ endc
 	learnset 25, TAUNT
 	learnset 28, WING_ATTACK
 	learnset 32, TAILWIND ; new move
+	learnset 35, DIZZY_PUNCH ; Trop Kick (non-canon)
 	learnset 38, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Triple Arrows
 	learnset 44, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	learnset 45, PETAL_DANCE_AEROBLAST
@@ -8935,6 +8943,7 @@ endc
 	learnset 1, GROWTH_WORK_UP
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 28, REVERSAL
+	learnset 34, DIZZY_PUNCH ; Trop Kick (non-canon)
 	learnset 40, SING_HYPNOSIS_SPORE
 	learnset 41, DRAIN_PUNCH
 	learnset 45, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade (non-canon)
@@ -8973,6 +8982,7 @@ endc
 	learnset 39, DIZZY_PUNCH ; Trop Kick (non-canon)
 	learnset 43, CHARM
 	learnset 46, ATTRACT
+	learnset 48, PLAY_ROUGH ; Thunder Kick (non-canon)
 	learnset 50, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Victory Dance
 	learnset 53, ACROBATICS
 	learnset 56, HI_JUMP_KICK

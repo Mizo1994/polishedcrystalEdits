@@ -6,5 +6,8 @@ TropKickUsers:
 	dp HITMONLEE
 	dp BUNEARY
 	dp LOPUNNY
+	dp BRELOOM
+	dp LEAFEON
+	dp DECIDUEYE
 	dp LILLIGANT, HISUIAN_FORM
 	dw 0
