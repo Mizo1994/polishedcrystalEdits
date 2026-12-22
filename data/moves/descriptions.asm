@@ -1182,7 +1182,7 @@ PlasmaFistsDescription:
 
 SparklingAriaDescription:
 	text "Attacks by singing."
-	next "Heals foe's burn."
+	next "Cures team's status."
 	done
 
 FlowerTrickDescription:

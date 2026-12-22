@@ -1156,11 +1156,6 @@ WasBurnedText:
 	line "was burned!"
 	prompt
 
-BurnHealedText:
-	text "<TARGET>'s"
-	line "burn was healed!"
-	prompt
-
 AlreadyBurnedText:
 	text "<TARGET> is"
 	line "already burned!"

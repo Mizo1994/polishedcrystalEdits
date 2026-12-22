@@ -1125,10 +1125,10 @@ AdjustBattleMoveType:
 	jp .SetEffect
 
 .SparklingAria:
-; Bug Buzz's slot used as Sparkling Aria: heals the target's burn instead of
-; lowering its Special Defense.
+; Bug Buzz's slot used as Sparkling Aria: cures the status of the user's team, like
+; Sparkly Swirl, instead of lowering the target's Special Defense.
 	push de
-	lb de, EFFECT_SPARKLING_ARIA, 100
+	lb de, EFFECT_SPARKLY_SWIRL, 0
 	jp .SetEffect
 
 .FlowerTrick:
@@ -3601,21 +3601,6 @@ _BattleCommand_taunt:
 .failed
 	farcall AnimateFailedMove
 	farjp PrintButItFailed
-
-_BattleCommand_healburn:
-; Heals the target's burn.
-	ld a, [wEffectFailed]
-	and a
-	ret nz
-	ld a, BATTLE_VARS_STATUS_OPP
-	call GetBattleVarAddr
-	bit BRN, [hl]
-	ret z
-	ld [hl], 0
-	call UpdateOpponentInParty
-	call RefreshBattleHuds
-	ld hl, BurnHealedText
-	jmp StdBattleTextbox
 
 _BattleCommand_spellbind:
 ; Gives the target a random status problem and takes 1/3 of its max HP. Fails if
