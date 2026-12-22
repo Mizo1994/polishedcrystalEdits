@@ -165,12 +165,12 @@ BattleAnimFunction_Spotlight:
 BattleAnimFunction_ThroatChop:
 ; Throat Chop's hand and the line it leaves: they stay on the throat, shaking up
 ; and down, until anim_incobj removes them.
-; With a nonzero param (the hand), first come down from above, starting that far
-; into the sine wave; it lands $40 - param frames later.
+; With a nonzero param (the hand), first fly in from the user's side: it takes
+; that many frames, at 8 pixels per frame.
 	call BattleAnim_AnonJumptable
 .anon_dw
 	dw .zero
-	dw .fall
+	dw .fly_in
 	dw .shake
 	dw FarDeinitBattleAnimation
 
@@ -184,25 +184,33 @@ BattleAnimFunction_ThroatChop:
 	ld [hl], a
 	and a
 	jr z, .land
-.fall
+.fly_in
 	ld hl, BATTLEANIMSTRUCT_VAR1
 	add hl, bc
 	ld a, [hl]
-	inc [hl]
-	cp $40
+	and a
 	jr z, .land
-	ld d, $48
-	farcall Sine
-	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	dec [hl]
+	; 8 pixels to the side for each frame left
+	add a
+	add a
+	add a
+	cpl
+	inc a
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
 	add hl, bc
 	ld [hl], a
 	ret
 
 .land
 	call BattleAnim_IncAnonJumptableIndex
+	xor a
 	ld hl, BATTLEANIMSTRUCT_VAR1
 	add hl, bc
-	ld [hl], 0
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
 .shake
 	; keep the line's last frame from flickering away (the hand only has one)
 	ld hl, BATTLEANIMSTRUCT_FRAME

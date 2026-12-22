@@ -4345,7 +4345,7 @@ BattleAnim2_FlowerTrick:
 
 BattleAnim2_ThroatChop:
 	; Octazooka's slot for Throat Chop users: in the dark, like Night Slash, a hand
-	; comes down on the target's throat. A red line crosses it and the neck snaps.
+	; flies sideways into the target's throat. A red line crosses it and the neck snaps.
 	; The hand and the line stay there, shaking, while the head drops to the side.
 	anim_3gfx ANIM_GFX_HIT, ANIM_GFX_CUT, ANIM_GFX_WIND_BG
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_THROAT_CHOP
@@ -4363,7 +4363,7 @@ BattleAnim2_ThroatChop:
 	anim_obj ANIM_OBJ_AGILITY, 8, 32, $6
 	anim_obj ANIM_OBJ_AGILITY, 8, 80, $4
 	anim_wait 12
-	anim_obj ANIM_OBJ_THROAT_CHOP_HAND, 136, 44, $30
+	anim_obj ANIM_OBJ_THROAT_CHOP_HAND, 136, 44, $10
 	anim_wait 15
 	anim_sound 0, 1, SFX_CUT
 	anim_obj ANIM_OBJ_THROAT_CHOP_LINE, 112, 44, $0
