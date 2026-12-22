@@ -2518,10 +2518,9 @@ BattleAnim2_NoRetreatFocus:
 BattleAnim2_WyvernCry:
 	; Quiver Dance's slot as Wyvern Cry: night falls as wind rushes past and
 	; dragon energy swirls up around the user. A pair of spectral wyvern wings
-	; opens behind it, and it lets out a roar that shakes the screen, each beat
-	; of the wings throwing off rings of sound. Then sparkles rise around it as
-	; the night lifts.
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_OUTRAGE
+	; opens over it and beats as it lets out a piercing cry that shakes the
+	; screen. Then sparkles burst out around it as the night lifts.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SPELLBIND
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_SPEED
 	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_ACCURACY
 	anim_2gfx ANIM_GFX_CHARGE, ANIM_GFX_WIND_BG
@@ -2540,19 +2539,24 @@ BattleAnim2_WyvernCry:
 	anim_wait 40
 	anim_clearobjs
 	anim_wait 1
-	anim_3gfx ANIM_GFX_WYVERN_WINGS, ANIM_GFX_PSYCHIC, ANIM_GFX_SPEED
-	anim_cry $1
+	anim_3gfx ANIM_GFX_WYVERN_WINGS, ANIM_GFX_NOISE, ANIM_GFX_SPEED
+	anim_sound 0, 0, SFX_FLY
 	anim_obj ANIM_OBJ_WYVERN_WING_RIGHT, 44, 77, $0
 	anim_obj ANIM_OBJ_WYVERN_WING_LEFT, 44, 77, $0
 	anim_wait 18
-	anim_sound 63, 0, SFX_BOOMBURST_ROAR
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $58, $4, $0
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $20, $4, $0
-.beat
-	anim_obj ANIM_OBJ_HYPER_VOICE, 64, 88, $4
-	anim_wait 13
-	anim_loop 8, .beat
-	anim_wait 8
+	anim_clearobjs
+	anim_sound 63, 0, SFX_WYVERN_CRY
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $2, $0
+	; The speech lines come first, so that they are drawn over the wings. They
+	; show while the wings are raised, to keep within 10 sprites per scanline.
+	anim_call BattleAnim2_WyvernCryLines
+	anim_obj ANIM_OBJ_WYVERN_WING_RIGHT, 44, 77, $0
+	anim_obj ANIM_OBJ_WYVERN_WING_LEFT, 44, 77, $0
+.cry
+	anim_wait 18
+	anim_call BattleAnim2_WyvernCryLines
+	anim_loop 5, .cry
+	anim_wait 18
 	anim_clearobjs
 	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
 	anim_sound 0, 0, SFX_SHINE
@@ -2565,6 +2569,12 @@ BattleAnim2_WyvernCry:
 	anim_obj ANIM_OBJ_WIND_SPARKLE, 44, 88, $30
 	anim_obj ANIM_OBJ_WIND_SPARKLE, 44, 88, $38
 	anim_wait 48
+	anim_ret
+
+BattleAnim2_WyvernCryLines:
+	anim_obj ANIM_OBJ_SOUND, 64, 76, $0
+	anim_obj ANIM_OBJ_SOUND, 64, 88, $1
+	anim_obj ANIM_OBJ_SOUND, 64, 100, $2
 	anim_ret
 
 BattleAnim2_DragonCheer:

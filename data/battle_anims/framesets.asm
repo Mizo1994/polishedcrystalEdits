@@ -1070,11 +1070,11 @@ ENDR
 	battleoamdelete
 
 .Frameset_WyvernWings:
-	; a wing beats until the animation clears it
+	; a wing beats every 18 frames until the animation clears it
 	battleoamframe BATTLEANIMOAMSET_WYVERN_WINGS_1,  7
-	battleoamframe BATTLEANIMOAMSET_WYVERN_WINGS_2,  2
-	battleoamframe BATTLEANIMOAMSET_WYVERN_WINGS_3, 10
-	battleoamframe BATTLEANIMOAMSET_WYVERN_WINGS_2,  3
+	battleoamframe BATTLEANIMOAMSET_WYVERN_WINGS_2,  1
+	battleoamframe BATTLEANIMOAMSET_WYVERN_WINGS_3,  5
+	battleoamframe BATTLEANIMOAMSET_WYVERN_WINGS_2,  1
 	battleoamrestart
 
 .Frameset_SeismicToss:
