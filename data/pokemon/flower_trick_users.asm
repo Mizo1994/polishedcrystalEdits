@@ -5,4 +5,7 @@
 
 FlowerTrickUsers:
 	dp BELLOSSOM
+	dp SPRIGATITO
+	dp FLORAGATO
+	dp MEOWSCARADA
 	dw 0

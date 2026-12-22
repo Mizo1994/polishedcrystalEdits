@@ -47,7 +47,8 @@ DisplayUsedMoveText:
 	ld hl, UsedMoveInsteadText
 .ok
 	call StdBattleTextbox
-	jmp ApplyTilemapInVBlank
+	call ApplyTilemapInVBlank
+	farjp ProteanAbility
 
 UpdateUsedMoves:
 ; append move a to wPlayerUsedMoves unless it has already been used

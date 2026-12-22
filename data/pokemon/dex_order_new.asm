@@ -486,4 +486,7 @@ NewPokedexOrder:
 	dp PAWMI
 	dp PAWMO
 	dp PAWMOT
+	dp SPRIGATITO
+	dp FLORAGATO
+	dp MEOWSCARADA
 	assert_table_length NUM_POKEMON

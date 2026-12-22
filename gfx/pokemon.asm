@@ -2832,6 +2832,21 @@ PawmotFrontpic: INCBIN "gfx/pokemon/pawmot/front.animated.2bpp.lzp"
 PawmotBackpic:  INCBIN "gfx/pokemon/pawmot/back.2bpp.lzp"
 PawmotFrames:   INCLUDE "gfx/pokemon/pawmot/frames.asm"
 
+SECTION "Sprigatito Pics", ROMX
+SprigatitoFrontpic: INCBIN "gfx/pokemon/sprigatito/front.animated.2bpp.lzp"
+SprigatitoBackpic:  INCBIN "gfx/pokemon/sprigatito/back.2bpp.lzp"
+SprigatitoFrames:   INCLUDE "gfx/pokemon/sprigatito/frames.asm"
+
+SECTION "Floragato Pics", ROMX
+FloragatoFrontpic: INCBIN "gfx/pokemon/floragato/front.animated.2bpp.lzp"
+FloragatoBackpic:  INCBIN "gfx/pokemon/floragato/back.2bpp.lzp"
+FloragatoFrames:   INCLUDE "gfx/pokemon/floragato/frames.asm"
+
+SECTION "Meowscarada Pics", ROMX
+MeowscaradaFrontpic: INCBIN "gfx/pokemon/meowscarada/front.animated.2bpp.lzp"
+MeowscaradaBackpic:  INCBIN "gfx/pokemon/meowscarada/back.2bpp.lzp"
+MeowscaradaFrames:   INCLUDE "gfx/pokemon/meowscarada/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"

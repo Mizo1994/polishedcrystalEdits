@@ -23,4 +23,5 @@ PollenPuffUsers:
 	dp PETILIL
 	dp LILLIGANT
 	dp ARBOLIVA
+	dp MEOWSCARADA
 	dw 0
