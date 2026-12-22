@@ -1230,6 +1230,9 @@ BattleCommand_critical:
 	ret z
 	cp SHELL_ARMOR
 	ret z
+	; Safeguard prevents critical hits, even guaranteed ones
+	call SafeCheckSafeguard
+	ret nz
 	call GetFutureSightUser
 	ld c, 0
 	jr nz, .Ability

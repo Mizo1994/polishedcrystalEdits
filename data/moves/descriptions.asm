@@ -772,8 +772,8 @@ HazeDescription:
 	done
 
 SafeguardDescription:
-	text "Prevents all"
-	next "status problems."
+	text "Blocks status"
+	next "problems and crits."
 	done
 
 ReflectDescription:
