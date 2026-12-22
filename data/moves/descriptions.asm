@@ -1548,8 +1548,8 @@ NoRetreatDescription:
 	done
 
 WyvernCryDescription:
-	text "Roars to up stats,"
-	next "user can't escape."
+	text "Ups Atk,Sp.Atk,Spd"
+	next "No Flying weakness"
 	done
 
 DragonCheerDescription:

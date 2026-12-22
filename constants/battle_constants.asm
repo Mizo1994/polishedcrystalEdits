@@ -11,6 +11,7 @@ DEF BASE_STAT_LEVEL EQU 7
 DEF MAX_STAT_LEVEL EQU 13
 
 DEF TAILWIND_TURNS EQU 4 ; including the turn it is used
+DEF WYVERN_CRY_TURNS EQU 5 ; including the turn it is used
 DEF DRAGON_CHEER_TURNS EQU 3 ; turns of random stat raises after Dragon Cheer
 
 ; turns that sleep lasts
@@ -312,6 +313,10 @@ DEF SPELL_WARD_TURNS EQU 5 ; including the turn it is used
 ; wPlayerGuards or wEnemyGuards bit masks (stackable)
 DEF GUARD_SAFEGUARD EQU %00001111
 DEF GUARD_MIST      EQU %11110000
+
+; wPlayerTailwindCount or wEnemyTailwindCount bit masks (stackable): turns left
+DEF SIDE_TAILWIND   EQU %00001111
+DEF SIDE_WYVERN_CRY EQU %11110000
 
 ; values in wBattleWeather
 	const_def

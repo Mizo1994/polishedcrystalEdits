@@ -60,6 +60,7 @@ HandleBetweenTurnEffects:
 	call HandleMist
 	call HandleDragonCheer
 	call HandleTailwind
+	call HandleWyvernCry
 	; lucky chant
 	; rainbow dissipating (water+fire pledge)
 	; sea of fire dissipating (grass+fire pledge)
@@ -985,9 +986,11 @@ StartTailwind:
 ; Tailwind's move effect (see BattleCommand_tailwind)
 	call GetTailwindCountAddr
 	ld a, [hl]
-	and a
+	and SIDE_TAILWIND
 	jr nz, .failed
-	ld [hl], TAILWIND_TURNS
+	ld a, [hl]
+	or TAILWIND_TURNS
+	ld [hl], a
 	farcall AnimateCurrentMove
 	call GetTurnAndPlacePrefix
 	ld hl, TailwindText
@@ -1003,24 +1006,72 @@ HandleTailwind:
 	call SwitchTurn
 
 .do_it
-	call GetTailwindCountAddr
-	ld a, [hl]
-	and a
-	ret z
-	dec [hl]
-	ret nz
 	call GetTurnAndPlacePrefix
-	ld hl, BattleText_TailwindEnded
-	jmp StdBattleTextbox
+	call GetTailwindCountAddr
+	ld de, BattleText_TailwindEnded
+	jmp DecrementLowNibble
 
 GetTailwindCountAddr:
-; hl = the turns of Tailwind left on the user's side
+; hl = the turns of Tailwind and Wyvern Cry left on the user's side
 	ldh a, [hBattleTurn]
 	and a
 	ld hl, wPlayerTailwindCount
 	ret z
 	inc hl
 	assert wPlayerTailwindCount + 1 == wEnemyTailwindCount
+	ret
+
+StartWyvernCry:
+; Wyvern Cry's move effect (see BattleCommand_quiverdance). Raises the user's
+; Attack, Sp.Atk and Speed, then takes away the Flying type's weaknesses on the
+; user's side for WYVERN_CRY_TURNS turns. Using it again starts the count over.
+	farcall AnimateCurrentMove
+	; the move's animation has played: don't replay it for the stat raises
+	ld a, 1
+	ld [wAlreadyExecuted], a
+	ld b, ATTACK
+	farcall ForceRaiseStat
+	ld b, SP_ATTACK
+	farcall ForceRaiseStat
+	ld b, SPEED
+	farcall ForceRaiseStat
+	call GetTailwindCountAddr
+	ld a, [hl]
+	and ~SIDE_WYVERN_CRY
+	or WYVERN_CRY_TURNS << 4
+	ld [hl], a
+	call GetTurnAndPlacePrefix
+	ld hl, WyvernCryText
+	jmp StdBattleTextbox
+
+HandleWyvernCry:
+	call SetFastestTurn
+	call .do_it
+	call SwitchTurn
+
+.do_it
+	call GetTurnAndPlacePrefix
+	call GetTailwindCountAddr
+	ld de, BattleText_WyvernCryEnded
+	jmp DecrementHighNibble
+
+CheckFlyingWeaknessRemoved:
+; Returns nz if e is the Flying type and Wyvern Cry is active on the side of the
+; target of the current turn. Preserves bc, de and hl.
+	ld a, e
+	cp FLYING
+	jr nz, .no
+	push hl
+	call SwitchTurn
+	call GetTailwindCountAddr
+	call SwitchTurn
+	ld a, [hl]
+	pop hl
+	and SIDE_WYVERN_CRY
+	ret
+
+.no
+	xor a
 	ret
 
 HandleTrickRoom:

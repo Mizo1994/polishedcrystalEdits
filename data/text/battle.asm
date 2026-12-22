@@ -361,6 +361,20 @@ BattleText_AuroraVeilFaded:
 	line "Aurora Veil faded!"
 	prompt
 
+WyvernCryText:
+	text_ram wStringBuffer1
+	text " team lost"
+	line "its Flying-type"
+	cont "weaknesses!"
+	prompt
+
+BattleText_WyvernCryEnded:
+	text_ram wStringBuffer1
+	text " team's"
+	line "Flying weaknesses"
+	cont "came back!"
+	prompt
+
 BattleText_LightScreenFell:
 	text_ram wStringBuffer1
 	text " #mon's"

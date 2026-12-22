@@ -6292,4 +6292,140 @@ Sfx_Tailwind:
 	noise_note 32, 6, 6, 69
 	sound_ret
 
+Sfx_WyvernCry:
+; A wyvern's piercing cry: a short yelp, then a long shriek that climbs high and
+; falls away. The two pulse channels warble out of tune with each other, over a
+; rasp of noise.
+	channel_count 3
+	channel 5, .Ch5
+	channel 6, .Ch6
+	channel 8, .Ch8
+
+.Ch5:
+	duty_cycle 1
+	square_note 1, 12, 0, 1833
+	square_note 1, 12, 0, 1893
+	square_note 1, 12, 0, 1929
+	square_note 1, 12, 0, 1962
+	square_note 1, 12, 0, 1948
+	square_note 1, 12, 0, 1939
+	square_note 1, 12, 0, 1921
+	square_note 1, 12, 0, 1915
+	square_note 1, 12, 0, 1898
+	square_note 1, 9, 0, 1891
+	square_note 1, 9, 0, 1893
+	square_note 1, 15, 0, 1905
+	square_note 1, 15, 0, 1925
+	square_note 1, 15, 0, 1950
+	square_note 1, 15, 0, 1964
+	square_note 1, 15, 0, 1980
+	square_note 1, 15, 0, 1989
+	square_note 1, 15, 0, 1993
+	square_note 1, 15, 0, 1988
+	square_note 1, 15, 0, 1992
+	square_note 1, 15, 0, 1988
+	square_note 1, 15, 0, 1991
+	square_note 1, 15, 0, 1987
+	square_note 1, 15, 0, 1991
+	square_note 1, 15, 0, 1986
+	square_note 1, 15, 0, 1990
+	square_note 1, 15, 0, 1986
+	square_note 1, 15, 0, 1990
+	square_note 1, 15, 0, 1985
+	square_note 1, 15, 0, 1989
+	square_note 1, 15, 0, 1982
+	square_note 1, 15, 0, 1983
+	square_note 1, 15, 0, 1975
+	square_note 1, 15, 0, 1977
+	square_note 1, 15, 0, 1968
+	square_note 1, 14, 0, 1969
+	square_note 1, 14, 0, 1960
+	square_note 1, 14, 0, 1961
+	square_note 1, 14, 0, 1951
+	square_note 1, 14, 0, 1953
+	square_note 1, 14, 0, 1941
+	square_note 1, 14, 0, 1943
+	square_note 1, 12, 0, 1930
+	square_note 1, 12, 0, 1930
+	square_note 1, 12, 0, 1912
+	square_note 1, 12, 0, 1911
+	square_note 1, 9, 0, 1890
+	square_note 1, 9, 0, 1890
+	square_note 1, 9, 0, 1866
+	square_note 1, 6, 0, 1866
+	square_note 1, 6, 0, 1838
+	square_note 1, 6, 0, 1838
+	square_note 6, 4, 1, 1786
+	sound_ret
+
+.Ch6:
+	duty_cycle 2
+	square_note 1, 9, 0, 1769
+	square_note 1, 9, 0, 1830
+	square_note 1, 9, 0, 1893
+	square_note 1, 9, 0, 1927
+	square_note 1, 9, 0, 1918
+	square_note 1, 9, 0, 1894
+	square_note 1, 9, 0, 1883
+	square_note 1, 9, 0, 1860
+	square_note 1, 9, 0, 1854
+	square_note 1, 6, 0, 1826
+	square_note 1, 6, 0, 1847
+	square_note 1, 12, 0, 1846
+	square_note 1, 12, 0, 1889
+	square_note 1, 12, 0, 1909
+	square_note 1, 12, 0, 1939
+	square_note 1, 12, 0, 1953
+	square_note 1, 12, 0, 1975
+	square_note 1, 12, 0, 1967
+	square_note 1, 12, 0, 1974
+	square_note 1, 12, 0, 1966
+	square_note 1, 12, 0, 1973
+	square_note 1, 12, 0, 1965
+	square_note 1, 12, 0, 1972
+	square_note 1, 12, 0, 1964
+	square_note 1, 12, 0, 1972
+	square_note 1, 12, 0, 1963
+	square_note 1, 12, 0, 1971
+	square_note 1, 12, 0, 1962
+	square_note 1, 12, 0, 1970
+	square_note 1, 12, 0, 1961
+	square_note 1, 12, 0, 1966
+	square_note 1, 12, 0, 1953
+	square_note 1, 12, 0, 1957
+	square_note 1, 12, 0, 1943
+	square_note 1, 12, 0, 1948
+	square_note 1, 11, 0, 1932
+	square_note 1, 11, 0, 1938
+	square_note 1, 11, 0, 1921
+	square_note 1, 11, 0, 1927
+	square_note 1, 11, 0, 1908
+	square_note 1, 11, 0, 1915
+	square_note 1, 11, 0, 1893
+	square_note 1, 9, 0, 1901
+	square_note 1, 9, 0, 1874
+	square_note 1, 9, 0, 1879
+	square_note 1, 9, 0, 1847
+	square_note 1, 6, 0, 1852
+	square_note 1, 6, 0, 1816
+	square_note 1, 6, 0, 1822
+	square_note 1, 3, 0, 1780
+	square_note 1, 3, 0, 1787
+	square_note 1, 3, 0, 1738
+	square_note 6, 3, 1, 1694
+	sound_ret
+
+.Ch8:
+	noise_note 5, 8, 2, 52
+	noise_note 11, 6, 2, 67
+	noise_note 3, 5, 0, 52
+	noise_note 5, 7, 0, 35
+.rasp
+	noise_note 1, 10, 1, 34
+	noise_note 1, 7, 1, 51
+	sound_loop 11, .rasp
+	noise_note 11, 8, 0, 51
+	noise_note 25, 7, 4, 67
+	sound_ret
+
 ENDSECTION

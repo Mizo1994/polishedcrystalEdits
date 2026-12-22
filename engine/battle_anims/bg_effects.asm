@@ -2091,6 +2091,13 @@ BattleBGEffect_SquashMon:
 	set B_IE_STAT, [hl]
 	ld a, LOW(rSCY)
 	call BattleBGEffect_SetLCDStatCustoms2
+	; the player's area starts two lines early, on the enemy's pic: skip them
+	ldh a, [hLYOverrideStart]
+	and a
+	jr z, .got_start
+	add 2
+	ldh [hLYOverrideStart], a
+.got_start
 	ldh a, [hLYOverrideEnd]
 	inc a
 	ldh [hLYOverrideEnd], a
