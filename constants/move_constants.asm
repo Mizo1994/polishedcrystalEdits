@@ -220,7 +220,7 @@
 	const MEAN_LOOK_SPIDER_WEB ; $d4 (Spider Web for the Spinarak line)
 	const ATTRACT       ; $d5
 	const SLEEP_TALK    ; $d6
-	const HEAL_BELL     ; $d7
+	const HEAL_BELL     ; $d7 (Aromatherapy for AromatherapyUsers)
 	const RETURN        ; $d8
 	const PSYSHOCK     ; $d9
 	const BUG_BUZZ      ; $da
@@ -391,6 +391,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_COIL               ; (Bulk Up move ID, Coil users)
 	const ANIM_NOBLE_ROAR         ; (Growl move ID, Noble Roar users)
 	const ANIM_MAGNET_RISE        ; (Tailwind move ID, Magnet Rise users)
+	const ANIM_AROMATHERAPY       ; (Heal Bell move ID, Aromatherapy users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

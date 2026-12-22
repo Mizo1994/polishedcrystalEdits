@@ -327,6 +327,16 @@ if !DEF(MONOCHROME)
 	RGB 31, 06, 02
 	RGB 26, 00, 02
 	RGB 00, 00, 00
+; aromatherapy (the user, from yellow to green)
+	RGB 31, 31, 31
+	RGB 31, 31, 06
+	RGB 12, 25, 01
+	RGB 04, 13, 00
+; magnet ring
+	RGB 31, 31, 31
+	RGB 31, 23, 03
+	RGB 13, 05, 00
+	RGB 00, 00, 00
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR

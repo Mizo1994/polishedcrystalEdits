@@ -1382,6 +1382,11 @@ HealBellDescription:
 	next "status problems."
 	done
 
+AromatherapyDescription:
+	text "A soothing scent"
+	next "cures team status."
+	done
+
 ReturnDescription:
 	text "An attack that is"
 	next "based on loyalty."
@@ -1740,5 +1745,5 @@ TailwindDescription:
 
 MagnetRiseDescription:
 	text "Team is immune to"
-	next "Ground for 5 turns."
+	next "Ground for 4 turns."
 	done

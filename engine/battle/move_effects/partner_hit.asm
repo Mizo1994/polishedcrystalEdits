@@ -108,7 +108,11 @@ PartnerHitEffect:
 HealBellEffect:
 	call CureTeamStatus
 	farcall AnimateCurrentMove
+	farcall CheckUserIsAromatherapyUser
+	ld hl, SoothingAromaText
+	jr c, .got_text
 	ld hl, BellChimedText
+.got_text
 	jmp StdBattleTextbox
 
 CureTeamStatus:

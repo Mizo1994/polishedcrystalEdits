@@ -1838,7 +1838,7 @@ PetililEggSpeciesMoves:
 
 FomantisEggSpeciesMoves:
 	dp FOMANTIS, PLAIN_FORM
-	db HEAL_BELL ; Aromatherapy → Heal Bell
+	db HEAL_BELL ; Aromatherapy
 	db GIGA_DRAIN_PARABOLIC_CHARGE
 	db OVERHEAT_LEAF_DRACO ; Leaf Storm
 	db $ff

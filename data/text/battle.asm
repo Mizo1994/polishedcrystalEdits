@@ -1099,6 +1099,12 @@ BellChimedText:
 	line ""
 	prompt
 
+SoothingAromaText:
+	text "A soothing aroma"
+	line "wafted through the"
+	cont "area!"
+	prompt
+
 FellAsleepText:
 	text "<TARGET>"
 	line "fell asleep!"

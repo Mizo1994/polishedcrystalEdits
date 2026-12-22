@@ -682,7 +682,7 @@ endr
 	battleoamrestart
 
 .Frameset_3a:
-	battleoamframe BATTLEANIMOAMSET_48,  8
+	battleoamframe BATTLEANIMOAMSET_18,  8
 	battleoamend
 
 .Frameset_3b:

@@ -125,6 +125,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_PressDown
 	dw BattleAnimFunction_UserAnger
 	dw BattleAnimFunction_SpellWardWand
+	dw BattleAnimFunction_Aromatherapy
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -4704,6 +4705,40 @@ BattleAnimFunction_BugSwarm:
 	add hl, bc
 	ld [hl], a
 	ret
+
+BattleAnimFunction_Aromatherapy:
+; Drifts toward the user at 1.5 pixels per frame, along one slow wave, and
+; disappears behind it.
+; Obj Param: where on the wave it starts ($0: dips first, $20: rises first)
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	push af
+	rrca
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	ld a, [hl]
+	sbc 1 ; 2 pixels every other frame
+	ld [hl], a
+	cp $1c
+	jr c, .done
+	pop af
+	srl a
+	srl a
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	add [hl]
+	ld d, $11
+	farcall Sine
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	ret
+
+.done
+	pop af
+	jmp FarDeinitBattleAnimation
 
 BattleAnimFunction_CircleThenCloseIn:
 ; Circles around the spot it spawned on (one loop every 64 frames). After
