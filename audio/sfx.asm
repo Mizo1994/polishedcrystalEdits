@@ -6428,4 +6428,175 @@ Sfx_WyvernCry:
 	noise_note 25, 7, 4, 67
 	sound_ret
 
+Sfx_MagnetPull:
+; A magnet switches on: low throbs come faster, higher and louder over a swelling
+; hum, until it locks on with a clank.
+	channel_count 3
+	channel 5, .Ch5
+	channel 6, .Ch6
+	channel 8, .Ch8
+
+.Ch5:
+; see Sfx_MagnetRise about the slides
+	toggle_sfx
+	duty_cycle 2
+	note_type 1, 7, 3
+	volume_envelope 7, 3
+	octave 3
+	pitch_slide 1, 2, D_
+	note D_, 14
+	volume_envelope 8, 3
+	octave 3
+	pitch_slide 1, 2, D_
+	note E_, 12
+	volume_envelope 9, 3
+	octave 3
+	pitch_slide 1, 2, D_
+	note F_, 10
+	volume_envelope 10, 3
+	octave 3
+	pitch_slide 1, 2, D_
+	note G_, 8
+	volume_envelope 11, 3
+	octave 3
+	pitch_slide 1, 2, D_
+	note A_, 6
+	volume_envelope 12, 3
+	octave 3
+	pitch_slide 1, 2, D_
+	note A#, 5
+; lock on
+	volume_envelope 14, 2
+	octave 3
+	pitch_slide 1, 2, D_
+	note A#, 13
+	sound_ret
+
+.Ch6:
+	toggle_sfx
+	duty_cycle 2
+	vibrato 0, 2, 2
+	note_type 5, 1, -5
+	octave 2
+	note D_, 11
+	note_type 1, 10, 2
+	octave 1
+	note D_, 13
+	sound_ret
+
+.Ch8:
+	noise_note 55, 0, 0, 0
+	noise_note 3, 11, 1, 76
+	noise_note 10, 8, 2, 92
+	sound_ret
+
+Sfx_MagnetRise:
+; A flying saucer lifts off: the pitch swoops up, hovers with a steady wobble and
+; sinks away, over a low hum.
+	channel_count 2
+	channel 5, .Ch5
+	channel 6, .Ch6
+
+.Ch5:
+; "pitch_slide 1" slides over the whole length of the next note. Only channel 5
+; can slide, and upward slides jump if the low byte of the frequency would wrap
+; around.
+	toggle_sfx
+	duty_cycle 2
+	note_type 1, 11, 0
+; lift off
+	octave 3
+	pitch_slide 1, 4, F_
+	note D_, 16
+; hover
+.hover
+	octave 4
+	pitch_slide 1, 4, C_
+	note F_, 10
+	pitch_slide 1, 4, F_
+	note C_, 10
+	sound_loop 5, .hover
+; sink away
+	volume_envelope 11, 5
+	pitch_slide 1, 3, D_
+	note F_, 16
+	sound_ret
+
+.Ch6:
+	toggle_sfx
+	duty_cycle 2
+	vibrato 0, 2, 2
+	note_type 8, 6, 0
+	octave 2
+	note D_, 2
+	note F_, 13
+	volume_envelope 6, 3
+	note D_, 2
+	sound_ret
+
+Sfx_Aromatherapy:
+; Soft chimes drift up on a breeze, with a quieter echo behind them.
+	channel_count 3
+	channel 5, .Ch5
+	channel 6, .Ch6
+	channel 8, .Ch8
+
+.Ch5:
+	toggle_sfx
+	duty_cycle 2
+	vibrato 8, 1, 3
+	note_type 6, 12, 4
+	sound_call .Melody
+	volume_envelope 12, 7
+	octave 5
+	note G_, 12
+	sound_ret
+
+.Ch6:
+	toggle_sfx
+	duty_cycle 2
+	vibrato 8, 1, 3
+	note_type 6, 6, 4
+	rest 3
+	sound_call .Melody
+	volume_envelope 7, 7
+	octave 5
+	note D_, 9
+	sound_ret
+
+.Melody:
+	octave 4
+	note G_, 2
+	note B_, 2
+	octave 5
+	note D_, 2
+	note G_, 4
+	octave 4
+	note A_, 2
+	octave 5
+	note D_, 2
+	note E_, 2
+	note A_, 4
+	octave 4
+	note B_, 2
+	octave 5
+	note D_, 2
+	note G_, 2
+	note B_, 4
+	note A_, 2
+	note E_, 2
+	note D_, 2
+	sound_ret
+
+.Ch8:
+	noise_note 28, 1, -6, 53
+	noise_note 28, 5, 6, 52
+	noise_note 28, 1, -5, 53
+	noise_note 32, 6, 6, 52
+	noise_note 28, 1, -5, 53
+	noise_note 32, 6, 6, 52
+	noise_note 28, 1, -6, 53
+	noise_note 48, 5, 7, 53
+	sound_ret
+
 ENDSECTION

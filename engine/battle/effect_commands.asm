@@ -1663,8 +1663,8 @@ BattleCommand_stab:
 CheckAirborne:
 ; d=1: Skip type checks (used for Inverse Battle Ground->Flying matchup)
 ; Returns a=0 and z if grounded. Returns nz if not.
-; a contains ATKFAIL_MISSED for air balloon, ATKFAIL_IMMUNE for flying type,
-; ATKFAIL_ABILITY for Levitate.
+; a contains ATKFAIL_MISSED for air balloon, ATKFAIL_IMMUNE for flying type and
+; Magnet Rise, ATKFAIL_ABILITY for Levitate.
 	call GetTrueUserIgnorableAbility
 	ld b, a
 
@@ -1697,7 +1697,7 @@ CheckAirborne:
 	cp LEVITATE
 	ld a, ATKFAIL_ABILITY
 	jr z, .airborne
-	xor a
+	farcall CheckMagnetRise
 .airborne
 	and a
 	ret

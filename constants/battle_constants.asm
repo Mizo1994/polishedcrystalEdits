@@ -11,7 +11,8 @@ DEF BASE_STAT_LEVEL EQU 7
 DEF MAX_STAT_LEVEL EQU 13
 
 DEF TAILWIND_TURNS EQU 4 ; including the turn it is used
-DEF WYVERN_CRY_TURNS EQU 5 ; including the turn it is used
+DEF WYVERN_CRY_TURNS EQU 4 ; including the turn it is used
+DEF MAGNET_RISE_TURNS EQU 4 ; including the turn it is used
 DEF CURSE_TURNS EQU 5 ; including the turn it is used
 DEF DRAGON_CHEER_TURNS EQU 3 ; turns of random stat raises after Dragon Cheer
 
@@ -311,7 +312,7 @@ DEF SCREENS_LIGHT_SCREEN EQU %11110000
 DEF WARDS_SPELL_WARD  EQU %00001111
 DEF WARDS_AURORA_VEIL EQU %11110000
 
-DEF SPELL_WARD_TURNS EQU 5 ; including the turn it is used
+DEF SPELL_WARD_TURNS EQU 4 ; including the turn it is used
 
 ; wPlayerGuards or wEnemyGuards bit masks (stackable)
 DEF GUARD_SAFEGUARD EQU %00001111
@@ -323,6 +324,7 @@ DEF SIDE_WYVERN_CRY EQU %11110000
 
 ; wPlayerSideStatus or wEnemySideStatus bit masks
 DEF SIDE_CURSE          EQU %00001111 ; turns left of a Ghost-type's Curse
+DEF SIDE_MAGNET_RISE    EQU %01110000 ; turns left of Magnet Rise
 DEF SIDE_STEALTH_ROCK_F EQU 7
 DEF SIDE_STEALTH_ROCK   EQU 1 << SIDE_STEALTH_ROCK_F
 

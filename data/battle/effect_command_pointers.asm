@@ -144,6 +144,7 @@ BattleCommandPointers:
 	command spellbind
 	command tailwind
 	command ward
+	command magnetrise
 	command armorcannondrop
 	command crabhammergate
 	command raiserandomstathit

@@ -138,6 +138,7 @@ DoBattleBGEffectFunction:
 	dw BattleBGEffect_GreenOverlay
 	dw BattleBGEffect_NightOverlay
 	dw BattleBGEffect_HeatOverlay
+	dw BattleBGEffect_FloatMon
 
 BattleBGEffects_AnonJumptable:
 	ld hl, BG_EFFECT_STRUCT_JT_INDEX
@@ -1556,6 +1557,18 @@ WobbleMon_MoveBattlerObj:
 	cpl
 	inc a
 	ld e, a ; scrolling the background right moves the picture left
+	ld a, BATTLEANIMSTRUCT_XOFFSET
+	call SetBattlerObjOffset
+.done
+	pop bc
+	pop af
+	ret
+
+SetBattlerObjOffset:
+; Sets the X or Y offset (a = BATTLEANIMSTRUCT_XOFFSET or _YOFFSET) of the sprite
+; copy of a Pokemon's rows (see BattleBGEffect_BattlerObj_1Row) to e.
+; Clobbers everything but e.
+	ld [wBattleAnimTemp0], a
 	ld hl, wActiveAnimObjects
 	ld d, NUM_ANIM_OBJECTS
 .loop
@@ -1572,7 +1585,9 @@ WobbleMon_MoveBattlerObj:
 	cp BATTLEANIMFRAMESET_B8 + 1
 	jr nc, .next
 	push hl
-	ld bc, BATTLEANIMSTRUCT_XOFFSET
+	ld a, [wBattleAnimTemp0]
+	ld c, a
+	ld b, 0
 	add hl, bc
 	ld [hl], e
 	pop hl
@@ -1581,9 +1596,106 @@ WobbleMon_MoveBattlerObj:
 	add hl, bc
 	dec d
 	jr nz, .loop
-.done
-	pop bc
+	ret
+
+BattleBGEffect_FloatMon:
+; Bobs the user slowly up and down (one bob every 64 frames) until
+; anim_incbgeffect. First, turn the row of the user that shares scanlines with
+; the other Pokemon into a sprite copy (see BattleAnim2_UserObj_1Row), so that
+; only the user moves: the copy bobs along with the rest of it.
+	call BattleBGEffects_AnonJumptable
+.anon_dw
+	dw .zero
+	dw .one
+	dw .two
+
+.two
+	ld e, 0
+	call .MoveCopy
+	jmp BattleAnim_ResetLCDStatCustom
+
+.zero
+	call BattleBGEffects_IncrementJumptable
+	call BattleBGEffects_ClearLYOverrides
+	ld hl, rIE
+	set B_IE_STAT, [hl]
+	ld a, LOW(rSCY)
+	ldh [hLCDCPointer], a
+	; the user's rows, without the shared one
+	call BGEffect_CheckBattleTurn
+	lb de, $37, $5f
+	jr nz, .got_rows
+	lb de, $00, $2f
+.got_rows
+	ld a, d
+	ldh [hLYOverrideStart], a
+	ld a, e
+	ldh [hLYOverrideEnd], a
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	ld [hl], 0
+	ret
+
+.one
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	ld d, 5
+	farcall Cosine
+	ld e, a
+	ld a, 5
+	sub e
+	ld e, a ; 0 to 10 pixels
+	call BGEffect_CheckBattleTurn
+	jr z, .foe
+
+	; the player's back sprite dips behind the text box
+	call .MoveCopy
+	xor a
+	sub e
+	call BGEffect_FillLYOverridesBackup
+	; leave the rows that it sank from blank
+	ld a, e
+	and a
+	ret z
+	ldh a, [hLYOverrideStart]
+	ld l, a
+	ld a, $90
+.blank_top
+	ld [hli], a
+	dec e
+	jr nz, .blank_top
+	ret
+
+.foe
+	; the foe has no text box to dip behind, so it rises instead
+	ld a, e
+	push af
+	xor a
+	sub e
+	ld e, a
+	call .MoveCopy
 	pop af
+	ld e, a
+	call BGEffect_FillLYOverridesBackup
+	; leave the rows that it rose from blank
+	ld a, e
+	and a
+	ret z
+	ld a, $90
+.blank_bottom
+	dec l
+	ld [hl], a
+	dec e
+	jr nz, .blank_bottom
+	ret
+
+.MoveCopy:
+	push bc
+	ld a, BATTLEANIMSTRUCT_YOFFSET
+	call SetBattlerObjOffset
+	pop bc
 	ret
 
 BattleBGEffect_Flail:
@@ -2241,6 +2353,8 @@ BattleBGEffect_GreenOverlay:
 ; Fades a light green tint in over the whole screen, and holds it until
 ; anim_incbgeffect fades it back out. Only the displayed palettes (wBGPals2) are
 ; tinted, so everything keeps its own colors underneath.
+; The BG effect's "battle turn" argument is the strength in 32nds, or 0 for
+; GREEN_OVERLAY_STRENGTH.
 	call BattleBGEffects_AnonJumptable
 .anon_dw
 	dw .fade_in
@@ -2251,9 +2365,20 @@ BattleBGEffect_GreenOverlay:
 	ld hl, BG_EFFECT_STRUCT_PARAM
 	add hl, bc
 	inc [hl]
+	ld e, [hl]
+	; the strength defaults to GREEN_OVERLAY_STRENGTH
+	ld hl, BG_EFFECT_STRUCT_BATTLE_TURN
+	add hl, bc
 	ld a, [hl]
-	cp GREEN_OVERLAY_STRENGTH * GREEN_OVERLAY_SPEED
-	call nc, BattleBGEffects_IncrementJumptable
+	and a
+	jr nz, .got_strength
+	ld a, GREEN_OVERLAY_STRENGTH
+.got_strength
+	assert GREEN_OVERLAY_SPEED == 2
+	add a
+	dec a
+	cp e
+	call c, BattleBGEffects_IncrementJumptable
 	jr .apply
 
 .fade_out

@@ -375,6 +375,18 @@ BattleText_WyvernCryEnded:
 	cont "came back!"
 	prompt
 
+MagnetRiseText:
+	text_ram wStringBuffer1
+	text " team is"
+	line "floating!"
+	prompt
+
+BattleText_MagnetRiseEnded:
+	text_ram wStringBuffer1
+	text " team"
+	line "came back down!"
+	prompt
+
 BattleText_LightScreenFell:
 	text_ram wStringBuffer1
 	text " #mon's"
@@ -1085,6 +1097,12 @@ TeamStatusCuredText:
 BellChimedText:
 	text "A bell chimed!"
 	line ""
+	prompt
+
+SoothingAromaText:
+	text "A soothing aroma"
+	line "wafted through the"
+	cont "area!"
 	prompt
 
 FellAsleepText:

@@ -783,7 +783,7 @@ ReflectDescription:
 
 SpellWardDescription:
 	text "Ups special damage,"
-	next "resists it 5 turns."
+	next "resists it 4 turns."
 	done
 
 AuroraVeilDescription:
@@ -1382,6 +1382,11 @@ HealBellDescription:
 	next "status problems."
 	done
 
+AromatherapyDescription:
+	text "A soothing scent"
+	next "cures team status."
+	done
+
 ReturnDescription:
 	text "An attack that is"
 	next "based on loyalty."
@@ -1736,4 +1741,9 @@ LuminaCrashDescription:
 TailwindDescription:
 	text "Doubles your team's"
 	next "Speed for 4 turns."
+	done
+
+MagnetRiseDescription:
+	text "Team is immune to"
+	next "Ground for 4 turns."
 	done

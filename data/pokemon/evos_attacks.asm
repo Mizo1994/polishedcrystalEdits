@@ -1214,7 +1214,7 @@ endc
 
 	evos_attacks Vileplume
 	learnset 1, MEGA_DRAIN
-	learnset 1, HEAL_BELL ; Aromatherapy → similar move
+	learnset 1, HEAL_BELL ; Aromatherapy
 	learnset 1, POISONPOWDER_POISON_GAS
 	learnset 1, STUN_SPORE
 	learnset 1, OVERHEAT_LEAF_DRACO
@@ -2356,6 +2356,7 @@ endc
 	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, EXPLOSION ; Screech → TM move
 	learnset 37, HIDDEN_POWER ; Discharge → TM move
+	learnset 39, TAILWIND ; Magnet Rise
 	learnset 41, AGILITY_ROCK_POLISH ; Lock-On → event move
 	learnset 43, GYRO_BALL ; Magnet Rise → Gyro Ball
 	learnset 47, THUNDER ; Gyro Ball → TM move
@@ -2386,6 +2387,7 @@ endc
 	learnset 36, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 39, EXPLOSION ; Screech → TM move
 	learnset 43, HIDDEN_POWER ; Discharge → TM move
+	learnset 46, TAILWIND ; Magnet Rise
 	learnset 49, AGILITY_ROCK_POLISH ; Lock-On → event move
 	learnset 53, GYRO_BALL ; Magnet Rise → Gyro Ball
 	learnset 56, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear
@@ -2904,6 +2906,7 @@ endc
 	learnset 29, LIGHT_SCREEN
 	learnset 31, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 34, EXPLOSION ; Magnet Rise → Explosion
+	learnset 35, TAILWIND ; Magnet Rise
 	learnset 37, THUNDER ; Discharge → TM move
 	learnset 41, BUG_BUZZ ; Explosion → new move
 	learnset 46, GYRO_BALL
@@ -2928,6 +2931,7 @@ endc
 	learnset 29, LIGHT_SCREEN
 	learnset 31, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 36, EXPLOSION ; Magnet Rise → Explosion
+	learnset 38, TAILWIND ; Magnet Rise
 	learnset 41, THUNDER ; Discharge → TM move
 	learnset 47, BUG_BUZZ ; Explosion → new move
 	learnset 54, GYRO_BALL
@@ -3940,6 +3944,7 @@ endc
 	learnset 18, FRESH_SNACK_RECOVER
 	learnset 20, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 23, GROWTH_WORK_UP ; Magnet Rise → new move
+	learnset 24, TAILWIND ; Magnet Rise
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 28, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
@@ -4343,7 +4348,7 @@ endc
 	learnset 39, SAFEGUARD
 	learnset 42, PLAY_ROUGH ; Aromatherapy → new move
 	learnset 45, SOLAR_BEAM
-	learnset 48, HEAL_BELL ; Aromatherapy → similar move
+	learnset 48, HEAL_BELL ; Aromatherapy
 	learnset 51, OUTRAGE ; HGSS tutor move
 	learnset 53, OVERHEAT_LEAF_DRACO
 	learnset 56, MOONBLAST ; new move
@@ -4369,7 +4374,7 @@ endc
 	learnset 43, SAFEGUARD
 	learnset 47, PLAY_ROUGH ; Aromatherapy → new move
 	learnset 51, SOLAR_BEAM
-	learnset 54, HEAL_BELL ; Aromatherapy → similar move
+	learnset 54, HEAL_BELL ; Aromatherapy
 	learnset 58, OUTRAGE ; HGSS tutor move
 	learnset 60, OVERHEAT_LEAF_DRACO
 	learnset 64, MOONBLAST ; new move
@@ -4397,7 +4402,7 @@ endc
 	learnset 50, SAFEGUARD
 	learnset 56, PLAY_ROUGH ; Aromatherapy → new move
 	learnset 62, SOLAR_BEAM
-	learnset 66, HEAL_BELL ; Aromatherapy → similar move
+	learnset 66, HEAL_BELL ; Aromatherapy
 	learnset 72, OUTRAGE ; HGSS tutor move
 	learnset 76, OVERHEAT_LEAF_DRACO
 	learnset 80, MOONBLAST ; new move
@@ -5658,6 +5663,7 @@ endc
 	learnset 50, DOUBLE_EDGE
 	learnset 53, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear
 	learnset 56, ZAP_CANNON_LIGHT_OF_RUIN
+	learnset 58, TAILWIND ; Magnet Rise
 	learnset 60, IRON_HEAD_HYPER_FANG ; Heavy Slam → new move
 	learnset 68, COUNTER
 
@@ -5765,6 +5771,7 @@ endc
 	learnset 52, EARTHQUAKE ; Sandstorm → TM move
 	learnset 55, HEAD_SMASH
 	learnset 58, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear
+	learnset 60, TAILWIND ; Magnet Rise
 
 	evos_attacks Snubbull
 	evo_data EVOLVE_LEVEL, 23, GRANBULL
@@ -6409,6 +6416,7 @@ endc
 	learnset 18, FRESH_SNACK_RECOVER
 	learnset 20, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 23, GROWTH_WORK_UP ; Magnet Rise → new move
+	learnset 24, TAILWIND ; Magnet Rise
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
@@ -7065,6 +7073,7 @@ evos_attacks Smeargle
 	learnset 39, EXPLOSION ; Screech → TM move
 	learnset 43, HIDDEN_POWER ; Discharge → TM move
 	learnset 44, FOUL_PLAY ; Body Press (TM move)
+	learnset 46, TAILWIND ; Magnet Rise
 	learnset 49, AGILITY_ROCK_POLISH ; Lock-On → event move
 	learnset 53, GYRO_BALL ; Magnet Rise → Gyro Ball
 	learnset 56, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear
@@ -7323,6 +7332,7 @@ endc
 	learnset 18, FRESH_SNACK_RECOVER
 	learnset 20, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 23, GROWTH_WORK_UP ; Magnet Rise → new move
+	learnset 24, TAILWIND ; Magnet Rise
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 34, PAIN_SPLIT ; Embargo → HGSS tutor move
@@ -7777,6 +7787,7 @@ endc
 	learnset 22, PURSUIT
 	learnset 24, STEEL_WING_PSYSHIELD_BASH
 	learnset 26, DOUBLE_EDGE
+	learnset 28, TAILWIND ; Magnet Rise
 	learnset 29, FORESIGHT ; Miracle Eye → similar move
 	learnset 30, PSYCHO_CUT
 	learnset 32, PSYSHOCK
@@ -7807,6 +7818,7 @@ endc
 	learnset 22, PURSUIT
 	learnset 24, STEEL_WING_PSYSHIELD_BASH
 	learnset 26, DOUBLE_EDGE
+	learnset 28, TAILWIND ; Magnet Rise
 	learnset 29, FORESIGHT ; Miracle Eye → similar move
 	learnset 30, PSYCHO_CUT
 	learnset 32, PSYSHOCK
@@ -11339,7 +11351,7 @@ endc
 	learnset 5, CHARM ; Life Dew → TM move
 	learnset 10, DISARM_VOICE
 	learnset 13, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Confuse Ray
-	learnset 15, HEAL_BELL ; Aromatherapy → similar move
+	learnset 15, HEAL_BELL ; Aromatherapy
 	learnset 18, DRAINING_KISS ; TM move
 	learnset 20, PSYBEAM
 	learnset 23, CAPTIVATE ; new move
@@ -11365,7 +11377,7 @@ endc
 	learnset 5, CHARM ; Life Dew → TM move
 	learnset 10, DISARM_VOICE
 	learnset 13, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Confuse Ray
-	learnset 15, HEAL_BELL ; Aromatherapy → similar move
+	learnset 15, HEAL_BELL ; Aromatherapy
 	learnset 18, DRAINING_KISS ; TM move
 	learnset 20, PSYBEAM
 	learnset 23, CAPTIVATE ; new move
@@ -11391,7 +11403,7 @@ endc
 	learnset 5, CHARM ; Life Dew → TM move
 	learnset 10, DISARM_VOICE
 	learnset 13, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Confuse Ray
-	learnset 15, HEAL_BELL ; Aromatherapy → similar move
+	learnset 15, HEAL_BELL ; Aromatherapy
 	learnset 18, DRAINING_KISS ; TM move
 	learnset 20, PSYBEAM
 	learnset 23, CAPTIVATE ; new move
@@ -11696,7 +11708,7 @@ endc
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 22, CHARM
 	learnset 25, GIGA_DRAIN_PARABOLIC_CHARGE
-	learnset 28, HEAL_BELL ; Aromatherapy → Heal Bell
+	learnset 28, HEAL_BELL ; Aromatherapy
 	learnset 32, ENERGY_BALL
 	learnset 36, SUNNY_DAY
 	learnset 40, ENCORE ; Entrainment/After You → Encore

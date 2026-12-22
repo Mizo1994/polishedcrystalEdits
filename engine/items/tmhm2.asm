@@ -965,6 +965,28 @@ GetMoveDesc:
 	ret
 
 .not_amnesia
+	cp TAILWIND
+	jr nz, .not_tailwind
+	; Tailwind's slot doubles as Magnet Rise
+	farcall GetTailwindFormIndex
+	and a
+	ld hl, TailwindDescription
+	ret z
+	ld hl, MagnetRiseDescription
+	ret
+
+.not_tailwind
+	cp HEAL_BELL
+	jr nz, .not_heal_bell
+	; Heal Bell's slot doubles as Aromatherapy
+	farcall GetHealBellFormIndex
+	and a
+	ld hl, HealBellDescription
+	ret z
+	ld hl, AromatherapyDescription
+	ret
+
+.not_heal_bell
 	cp FORESIGHT
 	jr nz, .not_foresight
 	; Foresight's slot doubles as Aurora Veil

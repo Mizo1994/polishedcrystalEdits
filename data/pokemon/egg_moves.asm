@@ -375,6 +375,7 @@ GeodudeAlolanEggSpeciesMoves:
 	dp GEODUDE, ALOLAN_FORM
 	db ROCK_SLIDE
 	db THUNDER_WAVE_GLARE
+	db TAILWIND ; Magnet Rise
 	db $ff
 
 PonytaPlainEggSpeciesMoves:
@@ -1649,6 +1650,7 @@ CharcadetEggSpeciesMoves:
 
 DedenneEggSpeciesMoves:
 	dp DEDENNE, PLAIN_FORM
+	db TAILWIND ; Magnet Rise
 	db THIEF
 	db DISARM_VOICE
 	db AGILITY_ROCK_POLISH
@@ -1836,7 +1838,7 @@ PetililEggSpeciesMoves:
 
 FomantisEggSpeciesMoves:
 	dp FOMANTIS, PLAIN_FORM
-	db HEAL_BELL ; Aromatherapy → Heal Bell
+	db HEAL_BELL ; Aromatherapy
 	db GIGA_DRAIN_PARABOLIC_CHARGE
 	db OVERHEAT_LEAF_DRACO ; Leaf Storm
 	db $ff

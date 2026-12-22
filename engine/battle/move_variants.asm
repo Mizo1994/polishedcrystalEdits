@@ -100,6 +100,8 @@ INCLUDE "data/pokemon/focus_punch_users.asm"
 INCLUDE "data/pokemon/aurora_veil_users.asm"
 INCLUDE "data/pokemon/coil_users.asm"
 INCLUDE "data/pokemon/noble_roar_users.asm"
+INCLUDE "data/pokemon/magnet_rise_users.asm"
+INCLUDE "data/pokemon/aromatherapy_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -691,6 +693,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp GROWL
 	call z, .NobleRoar
+	ld a, [wNamedObjectIndex]
+	cp TAILWIND
+	call z, .MagnetRise
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -970,6 +975,12 @@ AdjustBattleMoveType:
 ; Growl's slot used as Noble Roar: lowers Sp. Atk too.
 	push de
 	lb de, EFFECT_NOBLE_ROAR, 0
+	jr .SetEffect
+
+.MagnetRise:
+; Tailwind's slot used as Magnet Rise: lifts the user's whole team.
+	push de
+	lb de, EFFECT_MAGNET_RISE, 0
 	jr .SetEffect
 
 .PowderSnow:
@@ -1413,6 +1424,12 @@ MoveStatVariants:
 	db GROWL
 	dw NobleRoarUsers
 	db NORMAL, 0
+	db TAILWIND
+	dw MagnetRiseUsers
+	db ELECTRIC, 0
+	db HEAL_BELL
+	dw AromatherapyUsers
+	db GRASS, 0
 	db 0
 
 GetMoveVariantStats::
@@ -1946,6 +1963,12 @@ CheckUserIsNightShadeUser::
 	pop hl
 	ret
 
+CheckUserIsAromatherapyUser::
+; Carry if the user's Heal Bell is Aromatherapy.
+	call CheckUserMoveIsSound.GetUserSpecies
+	ld hl, AromatherapyUsers
+	jmp GetSpeciesAndFormIndexFromHL
+
 CheckUserIsEsperWingUser::
 ; Carry if the user's Flame Charge is Esper Wing (high critical hit ratio).
 	ld hl, wBattleMonSpecies
@@ -1977,6 +2000,7 @@ CheckUserMoveIsSound::
 ; Overdrive, and Future Sight's only as Boomburst.
 ; Roar's slot is one except as Spellbind, Infernal Parade's is one only as Buzzy
 ; Buzz, Teleport's only as Parting Shot, and Captivate's only as Eerie Impulse.
+; Heal Bell's is one except as Aromatherapy.
 ; Preserves bc, de and hl.
 	push hl
 	push de
@@ -1985,6 +2009,8 @@ CheckUserMoveIsSound::
 	call GetBattleVar
 	cp SING_HYPNOSIS_SPORE
 	jp z, .sing
+	cp HEAL_BELL
+	jr z, .heal_bell
 	cp FAKE_TEARS_METAL_SOUND
 	jr z, .fake_tears
 	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
@@ -2014,11 +2040,17 @@ CheckUserMoveIsSound::
 	ld hl, ConfuseRayUsers
 	call GetSpeciesAndFormIndexFromHL
 	pop bc
-	jr c, .not_sound
+	jp c, .not_sound
 	ld hl, SweetKissUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr c, .not_sound
 	ld a, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	jr .check_list
+
+.heal_bell
+	call CheckUserIsAromatherapyUser
+	jr c, .not_sound
+	ld a, HEAL_BELL
 	jr .check_list
 
 .fake_tears
@@ -2762,6 +2794,10 @@ MoveNameVariants:
 	dw CoilUsers, .Coil
 	db GROWL
 	dw NobleRoarUsers, .NobleRoar
+	db TAILWIND
+	dw MagnetRiseUsers, .MagnetRise
+	db HEAL_BELL
+	dw AromatherapyUsers, .Aromatherapy
 	db 0
 
 .Transform:   db "Transform@"
@@ -2859,6 +2895,8 @@ MoveNameVariants:
 .AuroraVeil:  db "Aurora Veil@"
 .Coil:        db "Coil@"
 .NobleRoar:   db "Noble Roar@"
+.MagnetRise:  db "Magnet Rise@"
+.Aromatherapy: db "Aromatherapy@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
 .BulletPunch: db "Bullet Punch@"
@@ -3331,6 +3369,16 @@ GetGrowlFormIndex::
 	ld hl, NobleRoarUsers
 	jmp GetListMovesFormIndex
 
+GetTailwindFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Tailwind, 1 Magnet Rise.
+	ld hl, MagnetRiseUsers
+	jmp GetListMovesFormIndex
+
+GetHealBellFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Heal Bell, 1 Aromatherapy.
+	ld hl, AromatherapyUsers
+	jmp GetListMovesFormIndex
+
 GetTrickFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Trick, 1 Strength Sap.
 	ld hl, StrengthSapUsers
@@ -3571,6 +3619,14 @@ CheckBattleAnimSubstitution::
 	cp FORESIGHT
 	ld de, ANIM_AURORA_VEIL
 	ld hl, AuroraVeilUsers
+	jp z, .check_species_list
+	cp TAILWIND
+	ld de, ANIM_MAGNET_RISE
+	ld hl, MagnetRiseUsers
+	jp z, .check_species_list
+	cp HEAL_BELL
+	ld de, ANIM_AROMATHERAPY
+	ld hl, AromatherapyUsers
 	jp z, .check_species_list
 	cp MEAN_LOOK_SPIDER_WEB
 	ld de, ANIM_SPIDER_WEB
