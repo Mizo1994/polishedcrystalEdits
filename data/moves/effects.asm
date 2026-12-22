@@ -2461,3 +2461,51 @@ PartnerHit:
 	postfainteffects
 	posthiteffects
 	endmove
+
+PartingShot:
+; Teleport's slot for Parting Shot users
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	bounceback
+	partingshot
+	endmove
+
+StrengthSap:
+; Trick's slot for Strength Sap users
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	bounceback
+	strengthsap
+	endmove
+
+FirstImpression:
+; Fake Out's slot for First Impression users: also fails unless it's the user's
+; first turn since entering battle, but doesn't make the target flinch
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	fakeout
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	posthiteffects
+	endmove

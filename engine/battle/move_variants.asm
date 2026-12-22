@@ -88,6 +88,12 @@ INCLUDE "data/pokemon/blaze_kick_users.asm"
 INCLUDE "data/pokemon/powder_snow_users.asm"
 INCLUDE "data/pokemon/trailblaze_users.asm"
 INCLUDE "data/pokemon/partner_move_users.asm"
+INCLUDE "data/pokemon/parting_shot_users.asm"
+INCLUDE "data/pokemon/flip_turn_users.asm"
+INCLUDE "data/pokemon/first_impression_users.asm"
+INCLUDE "data/pokemon/body_press_users.asm"
+INCLUDE "data/pokemon/strength_sap_users.asm"
+INCLUDE "data/pokemon/eerie_impulse_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -152,6 +158,22 @@ CheckCurPartyMonIsPhantomForceUser::
 	ld c, [hl]
 	ld b, d
 	ld hl, PhantomForceUsers
+	jmp CheckSpeciesInList
+
+CheckCurPartyMonIsPartingShotUser::
+; input: wCurPartyMon = party index
+; output: carry if that Pokemon is in PartingShotUsers
+	ld a, [wCurPartyMon]
+	ld hl, wPartyMon1IsEgg
+	call GetPartyLocation
+	ld a, [hl]
+	and SPECIESFORM_MASK
+	ld d, a
+	ld bc, MON_SPECIES - MON_FORM
+	add hl, bc
+	ld c, [hl]
+	ld b, d
+	ld hl, PartingShotUsers
 	jmp CheckSpeciesInList
 
 CheckCurPartyMonIsDiveUser::
@@ -535,6 +557,12 @@ AdjustBattleMoveType:
 	cp ROAR_SPELLBIND
 	call z, .Spellbind ; may change bc
 	ld a, [wNamedObjectIndex]
+	cp TELEPORT
+	call z, .GetCaster ; Parting Shot; may change bc
+	ld a, [wNamedObjectIndex]
+	cp TRICK
+	call z, .GetCaster ; Strength Sap; may change bc
+	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
 	ld a, [wNamedObjectIndex]
@@ -591,6 +619,18 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp EMBER
 	call z, .PowderSnow
+	ld a, [wNamedObjectIndex]
+	cp TELEPORT
+	call z, .PartingShot
+	ld a, [wNamedObjectIndex]
+	cp TRICK
+	call z, .StrengthSap
+	ld a, [wNamedObjectIndex]
+	cp FAKE_OUT
+	call z, .FirstImpression
+	ld a, [wNamedObjectIndex]
+	cp FOUL_PLAY
+	call z, .BodyPress
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -701,10 +741,9 @@ AdjustBattleMoveType:
 	ld [hl], EFFECT_TOXIC_THREAD
 	ret
 
-.Spellbind:
-; Roar's slot is Spellbind for SpellbindUsers: a random status problem at the
-; end of the next turn. A move bounced back with Magic Bounce stays what its
-; original user cast, so go by that Pokemon's species then.
+.GetCaster:
+; A move bounced back with Magic Bounce stays what its original user cast, so go
+; by that Pokemon's species then.
 ; Returns the species and form that decide the variant in bc.
 	push bc
 	ld a, BATTLE_VARS_SUBSTATUS2
@@ -719,6 +758,13 @@ AdjustBattleMoveType:
 	push bc
 .got_caster
 	pop bc
+	ret
+
+.Spellbind:
+; Roar's slot is Spellbind for SpellbindUsers: a random status problem at the
+; end of the next turn.
+; Returns the species and form that decide the variant in bc.
+	call .GetCaster
 	push bc
 	ld hl, SpellbindUsers
 	call GetSpeciesAndFormIndexFromHL ; clobbers bc
@@ -783,6 +829,42 @@ AdjustBattleMoveType:
 ; Dizzy Punch's slot used as Trop Kick: always lowers Attack.
 	push de
 	lb de, EFFECT_ATTACK_DOWN_HIT, 100
+	jr .SetEffect
+
+.PartingShot:
+; Teleport's slot used as Parting Shot: lowers the target's Attack and Sp. Atk,
+; then switches out.
+	push de
+	lb de, EFFECT_PARTING_SHOT, 0
+	jr .SetEffect
+
+.StrengthSap:
+; Trick's slot used as Strength Sap: lowers the target's Attack and heals the
+; user by what it was.
+	push de
+	lb de, EFFECT_STRENGTH_SAP, 0
+	jr .SetEffect
+
+.FirstImpression:
+; Fake Out's slot used as First Impression: stronger, with no flinch.
+	push de
+	lb de, EFFECT_FIRST_IMPRESSION, FIRST_IMPRESSION_POWER
+	jr .SetEffectAndPower
+
+.BodyPress:
+; Foul Play's slot used as Body Press: goes by the user's Defense.
+	push de
+	lb de, EFFECT_BODY_PRESS, BODY_PRESS_POWER
+	; fallthrough
+.SetEffectAndPower:
+; Set the move's effect to d with no added effect chance and its power to e,
+; then pop de.
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	pop de
+	ld [hl], e
+	ld e, 0
 	jr .SetEffect
 
 .PowderSnow:
@@ -1155,6 +1237,24 @@ MoveStatVariants:
 	db STRANGE_STEAM
 	dw EeveePartnerMoveUsers
 	db FAIRY, 0
+	db TELEPORT
+	dw PartingShotUsers
+	db DARK, 100
+	db U_TURN
+	dw FlipTurnUsers
+	db WATER, 0
+	db FAKE_OUT
+	dw FirstImpressionUsers
+	db BUG, 0
+	db FOUL_PLAY
+	dw BodyPressUsers
+	db FIGHTING, 0
+	db TRICK
+	dw StrengthSapUsers
+	db GRASS, 0
+	db CAPTIVATE
+	dw EerieImpulseUsers
+	db ELECTRIC, 0
 	db 0
 
 GetMoveVariantStats::
@@ -1714,8 +1814,8 @@ CheckUserMoveIsSound::
 ; sound moves unless the user uses them as Hypnosis, Confuse Ray or Sweet Kiss.
 ; Quiver Dance's slot is a sound move only as Wyvern Cry, Fiery Dance's only as
 ; Overdrive, and Future Sight's only as Boomburst.
-; Roar's slot is one except as Spellbind, and Infernal Parade's is one only as
-; Buzzy Buzz.
+; Roar's slot is one except as Spellbind, Infernal Parade's is one only as Buzzy
+; Buzz, and Teleport's only as Parting Shot.
 ; Preserves bc, de and hl.
 	push hl
 	push de
@@ -1723,13 +1823,15 @@ CheckUserMoveIsSound::
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp SING_HYPNOSIS_SPORE
-	jr z, .sing
+	jp z, .sing
 	cp FAKE_TEARS_METAL_SOUND
 	jr z, .fake_tears
 	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	jr z, .fiery_dance
 	cp ROAR_SPELLBIND
 	jr z, .roar
+	cp TELEPORT
+	jr z, .teleport
 	cp FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	jr z, .future_sight
 	cp INFERNAL_PARADE_BITTER_MALICE
@@ -1739,7 +1841,7 @@ CheckUserMoveIsSound::
 	call .GetUserSpecies
 	ld hl, WyvernCryUsers
 	call GetSpeciesAndFormIndexFromHL
-	jr .done
+	jp .done
 
 .not_quiver_dance
 	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
@@ -1781,6 +1883,15 @@ CheckUserMoveIsSound::
 	call .GetUserSpecies
 	ld hl, OverdriveUsers
 	call GetSpeciesAndFormIndexFromHL
+	jr .done
+
+.teleport
+	; Go by the effect, so a Parting Shot bounced with Magic Bounce still counts
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_PARTING_SHOT
+	jr nz, .not_sound
+	scf
 	jr .done
 
 .roar
@@ -2078,6 +2189,33 @@ GetTempMonMoveAccuracy::
 .variant
 	and a
 	jr z, .base
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+GetTempMonMovePower::
+; Power of [wCurMove] as shown for the Pokemon in wTempMon.
+; Preserves everything except a.
+	push hl
+	push de
+	push bc
+	call GetTempMonMoveVariant
+	jr nc, .base
+	ld a, [wCurMove]
+	cp FAKE_OUT
+	ld b, FIRST_IMPRESSION_POWER
+	jr z, .variant
+	cp FOUL_PLAY
+	ld b, BODY_PRESS_POWER
+	jr z, .variant
+.base
+	ld hl, Moves + MOVE_POWER
+	call GetCurMoveProperty
+	jr .done
+.variant
+	ld a, b
 .done
 	pop bc
 	pop de
@@ -2398,6 +2536,18 @@ MoveNameVariants:
 	dw EeveePartnerMoveUsers, .FreezyFrost
 	db STRANGE_STEAM
 	dw EeveePartnerMoveUsers, .SparklySwirl
+	db TELEPORT
+	dw PartingShotUsers, .PartingShot
+	db U_TURN
+	dw FlipTurnUsers, .FlipTurn
+	db FAKE_OUT
+	dw FirstImpressionUsers, .FirstImpression
+	db FOUL_PLAY
+	dw BodyPressUsers, .BodyPress
+	db TRICK
+	dw StrengthSapUsers, .StrengthSap
+	db CAPTIVATE
+	dw EerieImpulseUsers, .EerieImpulse
 	db 0
 
 .Transform:   db "Transform@"
@@ -2481,6 +2631,12 @@ MoveNameVariants:
 .SappySeed: db "Sappy Seed@"
 .FreezyFrost: db "Freezy Frost@"
 .SparklySwirl: db "SparklySwirl@"
+.PartingShot: db "Parting Shot@"
+.FlipTurn:    db "Flip Turn@"
+.FirstImpression: db "FirstImpress@"
+.BodyPress:   db "Body Press@"
+.StrengthSap: db "Strength Sap@"
+.EerieImpulse: db "EerieImpulse@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
 .BulletPunch: db "Bullet Punch@"
@@ -2901,6 +3057,30 @@ GetFakeTearsFormIndex::
 	ld hl, MetalSoundUsers
 	jmp GetListMovesFormIndex
 
+GetTeleportFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Teleport, 1 Parting Shot.
+	ld hl, PartingShotUsers
+	jmp GetListMovesFormIndex
+
+GetFakeOutFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Fake Out, 1 First Impression.
+	ld hl, FirstImpressionUsers
+	jmp GetListMovesFormIndex
+
+GetFoulPlayFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Foul Play, 1 Body Press.
+	ld hl, BodyPressUsers
+	jmp GetListMovesFormIndex
+
+GetTrickFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Trick, 1 Strength Sap.
+	ld hl, StrengthSapUsers
+	jmp GetListMovesFormIndex
+
+GetCaptivateFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Captivate, 1 Eerie Impulse.
+	ld hl, EerieImpulseUsers
+	jmp GetListMovesFormIndex
 
 _BattleCommand_taunt:
 ; The target can only use damaging moves for 3 turns (4 if it already moved
@@ -3124,6 +3304,44 @@ CheckBattleAnimSubstitution::
 	ld [wFXAnimIDHi], a
 	ret
 .not_roar
+	cp TELEPORT
+	jr nz, .not_teleport
+	; go by the effect here too, and for Trick's slot
+	ld b, EFFECT_PARTING_SHOT
+	ld de, ANIM_PARTING_SHOT
+	jr .check_effect
+.not_teleport
+	cp TRICK
+	jr nz, .not_trick
+	ld b, EFFECT_STRENGTH_SAP
+	ld de, ANIM_STRENGTH_SAP
+.check_effect
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp b
+	ret nz
+	ld a, e
+	ld [wFXAnimIDLo], a
+	ld a, d
+	ld [wFXAnimIDHi], a
+	ret
+.not_trick
+	cp U_TURN
+	ld de, ANIM_FLIP_TURN
+	ld hl, FlipTurnUsers
+	jp z, .check_species_list
+	cp FAKE_OUT
+	ld de, ANIM_FIRST_IMPRESSION
+	ld hl, FirstImpressionUsers
+	jp z, .check_species_list
+	cp FOUL_PLAY
+	ld de, ANIM_BODY_PRESS
+	ld hl, BodyPressUsers
+	jp z, .check_species_list
+	cp CAPTIVATE
+	ld de, ANIM_EERIE_IMPULSE
+	ld hl, EerieImpulseUsers
+	jp z, .check_species_list
 	cp FLARE_BLITZ_WAVE_CRASH
 	ld de, ANIM_WAVE_CRASH
 	ld hl, WaveCrashUsers

@@ -1648,6 +1648,31 @@ SparklySwirlDescription:
 	next "for the whole team."
 	done
 
+PartingShotDescription:
+	text "Cuts Atk and Sp.Atk"
+	next "then switches out."
+	done
+
+FirstImpressionDescription:
+	text "1st turn only. A"
+	next "strong first strike."
+	done
+
+BodyPressDescription:
+	text "The higher its Def.,"
+	next "the harder it hits."
+	done
+
+StrengthSapDescription:
+	text "Cuts foe's Attack,"
+	next "healing as much HP."
+	done
+
+EerieImpulseDescription:
+	text "An odd pulse to"
+	next "sharply cut Sp.Atk."
+	done
+
 PowderSnowDescription:
 	text "Powdery snow that"
 	next "may freeze."

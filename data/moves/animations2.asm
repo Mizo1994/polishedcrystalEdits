@@ -3719,3 +3719,158 @@ BattleAnim2_SparklySwirl:
 	anim_loop 2, .soothe
 	anim_wait 32
 	anim_ret
+
+BattleAnim2_PartingShot:
+	; Teleport's slot for Parting Shot users: the scene darkens as the user hurls a
+	; few last insults, which shake the target
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DARK_PULSE
+	anim_1gfx ANIM_GFX_NOISE
+	anim_bgp $1b
+	anim_cry $0
+.taunt
+	anim_sound 6, 2, SFX_LEER
+	anim_obj ANIM_OBJ_SOUND, 64, 76, $0
+	anim_obj ANIM_OBJ_SOUND, 64, 88, $1
+	anim_obj ANIM_OBJ_SOUND, 64, 100, $2
+	anim_wait 16
+	anim_loop 3, .taunt
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $2, $0
+	anim_sound 0, 1, SFX_SPITE
+	anim_wait 32
+	anim_bgp $e4
+	anim_wait 8
+	anim_ret
+
+BattleAnim2_FlipTurn:
+	; U-turn's slot for Flip Turn users: the user darts over, bursts against the
+	; target in a splash of water, and flips back
+	anim_1gfx ANIM_GFX_SPEED
+	anim_sound 0, 0, SFX_SURF
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, $1, $0
+	anim_call BattleAnimSub2_QuickAttack
+	anim_wait 12
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_WATER
+	anim_1gfx ANIM_GFX_U_TURN
+	anim_obj ANIM_OBJ_BLUR_DIAGONAL, 64, 92, $18
+	anim_wait 8
+	anim_clearobjs
+	anim_wait 1
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_BUBBLE
+	anim_wait 1
+	anim_sound 0, 1, SFX_WATER_GUN
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 132, 56, $0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $10
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $d0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $5c
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $90
+	anim_wait 20
+	anim_clearobjs
+	anim_wait 1
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_WATER
+	anim_1gfx ANIM_GFX_U_TURN
+	anim_wait 1
+	anim_sound 0, 0, SFX_RETURN
+	anim_obj ANIM_OBJ_BLUR_VERTICAL_UP, 132, 30, $30
+	anim_wait 32
+	anim_clearobjs
+	anim_obj ANIM_OBJ_BLUR_VERTICAL_DOWN, 48, 0, $10
+	anim_wait 16
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
+	anim_ret
+
+BattleAnim2_FirstImpression:
+	; Fake Out's slot for First Impression users: the user is gone in a flash, and
+	; lands one heavy blow before the target can react
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GREEN
+	anim_2gfx ANIM_GFX_SPEED, ANIM_GFX_HIT
+	anim_sound 0, 0, SFX_MENU
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, $1, $0
+	anim_call BattleAnimSub2_QuickAttack
+	anim_wait 16
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $3, $0
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_obj ANIM_OBJ_HIT_YFIX, 124, 44, $0
+	anim_obj ANIM_OBJ_HIT_YFIX, 148, 60, $0
+	anim_wait 24
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
+	anim_wait 8
+	anim_ret
+
+BattleAnim2_BodyPress:
+	; Foul Play's slot for Body Press users: the user jumps up and slams its whole
+	; weight down on the target
+	anim_1gfx ANIM_GFX_HIT
+	anim_call BattleAnim2_TargetObj_2Row
+	anim_bgeffect ANIM_BG_BOUNCE_DOWN, $0, $1, $0
+	anim_wait 32
+	anim_incbgeffect ANIM_BG_BOUNCE_DOWN
+	anim_wait 4
+	anim_bgeffect ANIM_BG_BODY_SLAM, $0, $1, $0
+	anim_wait 3
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $30, $3, $0
+	anim_sound 0, 1, SFX_STRENGTH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_HIT_YFIX, 120, 60, $0
+	anim_obj ANIM_OBJ_HIT_YFIX, 152, 60, $0
+	anim_wait 24
+	anim_call BattleAnim2_ShowMon_0
+	anim_ret
+
+BattleAnim2_StrengthSap:
+	; Trick's slot for Strength Sap users: the target's strength is drawn out of it,
+	; and the user soaks it up
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_ATTACK
+	anim_2gfx ANIM_GFX_CHARGE, ANIM_GFX_SHINE
+	anim_sound 6, 3, SFX_GIGA_DRAIN
+	anim_obj ANIM_OBJ_ABSORB_CENTER, 44, 88, $0
+.drain
+	anim_obj ANIM_OBJ_ABSORB, 128, 48, $2
+	anim_wait 5
+	anim_obj ANIM_OBJ_ABSORB, 136, 64, $3
+	anim_wait 5
+	anim_obj ANIM_OBJ_ABSORB, 136, 32, $4
+	anim_wait 5
+	anim_loop 5, .drain
+	anim_wait 32
+	anim_clearobjs
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GREEN
+	anim_sound 0, 0, SFX_METRONOME
+	anim_obj ANIM_OBJ_GLIMMER, 24, 64, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 56, 104, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 24, 104, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 56, 64, $0
+	anim_wait 32
+	anim_ret
+
+BattleAnim2_EerieImpulse:
+	; Captivate's slot for Eerie Impulse users: the user crackles in the dark and
+	; sends out slow, unsettling pulses that cling to the target
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_YELLOW
+	anim_2gfx ANIM_GFX_LIGHTNING, ANIM_GFX_PSYCHIC
+	anim_bgp $1b
+	anim_sound 0, 0, SFX_THUNDERSHOCK
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE, 44, 88, $0
+	anim_wait 24
+.pulse
+	anim_sound 6, 2, SFX_KINESIS_2
+	anim_obj ANIM_OBJ_WAVE, 64, 88, $2
+	anim_wait 12
+	anim_loop 4, .pulse
+	anim_wait 24
+	anim_sound 0, 1, SFX_THUNDERSHOCK
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE, 136, 52, $0
+	anim_wait 48
+	anim_bgp $e4
+	anim_wait 8
+	anim_ret
