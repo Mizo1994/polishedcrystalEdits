@@ -3082,37 +3082,40 @@ BattleAnim2_Covet:
 
 BattleAnim2_NightDaze:
 	; Tri Attack's slot for Night Daze users: night falls and a blood-red moon
-	; rises, then a crimson and violet wave surges from the user and swallows
-	; the target
+	; rises, the user glimmers in its light, and then a crimson and violet
+	; darkness closes in around the target
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_RED
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_RED_SMOKE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_VERY_BRIGHT
 	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_PURPLE
-	anim_2gfx ANIM_GFX_MOON, ANIM_GFX_SMOKE_PUFF
+	anim_3gfx ANIM_GFX_MOON, ANIM_GFX_SHINE, ANIM_GFX_SMOKE_PUFF
 	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
 	anim_sound 0, 1, SFX_MOONLIGHT
 	anim_wait 16
 	anim_obj ANIM_OBJ_RISING_MOON, 90, 84, $30
 	anim_wait 56
-	anim_sound 0, 0, SFX_SPITE
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $2, $0
-.surge
-	anim_sound 6, 2, SFX_WHIRLWIND
-	anim_obj ANIM_OBJ_STEAM_WAVE, 64, 88, $4
-	anim_wait 5
-	anim_obj ANIM_OBJ_STEAM_WAVE_GREEN, 64, 96, $4
-	anim_wait 5
-	anim_obj ANIM_OBJ_STEAM_WAVE, 64, 80, $4
-	anim_wait 5
-	anim_loop 3, .surge
-	anim_wait 24
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER, 36, 80, $0
+	anim_wait 10
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER, 58, 92, $0
+	anim_wait 10
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER, 44, 100, $0
+	anim_wait 10
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER, 62, 76, $0
+	anim_wait 10
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER, 46, 84, $0
+	anim_wait 32
 	anim_sound 0, 1, SFX_OUTRAGE
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $4, $0
 .engulf
-	anim_obj ANIM_OBJ_STEAM_ENGULF, 132, 68, $0
+	anim_obj ANIM_OBJ_STEAM_ENGULF_RED, 132, 68, $0
 	anim_wait 3
 	anim_obj ANIM_OBJ_STEAM_ENGULF_GREEN, 132, 68, $15
 	anim_wait 3
-	anim_obj ANIM_OBJ_STEAM_ENGULF, 132, 68, $2a
+	anim_obj ANIM_OBJ_STEAM_ENGULF_RED, 132, 68, $2a
 	anim_wait 3
 	anim_loop 6, .engulf
 	anim_wait 32
