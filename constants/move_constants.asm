@@ -138,7 +138,7 @@
 	const IRON_HEAD_HYPER_FANG ; $82 (Hyper Fang for some Pokemon)
 	const ICICLE_SPEAR  ; $83
 	const BULLDOZE      ; $84
-	const AMNESIA       ; $85
+	const AMNESIA       ; $85 (Spell Ward for SpellbindUsers)
 	const ROOST         ; $86
 	const TAUNT         ; $87 (new move; uses the old Fresh Snack slot, Fresh Snack is now FRESH_SNACK_RECOVER)
 	const HI_JUMP_KICK  ; $88
@@ -198,7 +198,7 @@
 	const OCTAZOOKA_MIRROR_SHOT     ; $be
 	const SPIKES        ; $bf
 	const ZAP_CANNON_LIGHT_OF_RUIN    ; $c0
-	const FORESIGHT     ; $c1
+	const FORESIGHT     ; $c1 (Aurora Veil for AuroraVeilUsers)
 	const DESTINY_BOND  ; $c2
 	const PERISH_SONG   ; $c3
 	const ICY_WIND      ; $c4
@@ -384,6 +384,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_EERIE_IMPULSE      ; (CAPTIVATE move ID, EerieImpulse users)
 	const ANIM_COTTON_GUARD       ; (Barrier move ID, Cotton Guard users)
 	const ANIM_TAIL_GLOW          ; (Quiver Dance move ID, Tail Glow users)
+	const ANIM_SPELL_WARD         ; (AMNESIA move ID, Spellbind users)
+	const ANIM_AURORA_VEIL        ; (FORESIGHT move ID, Aurora Veil users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

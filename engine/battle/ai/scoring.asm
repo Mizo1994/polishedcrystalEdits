@@ -368,6 +368,8 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_ROOST,             AI_Smart_Roost
 	dbw EFFECT_TRICK_ROOM,        AI_Smart_TrickRoom
 	dbw EFFECT_TAILWIND,          AI_Smart_Tailwind
+	dbw EFFECT_SPELL_WARD,        AI_Smart_SpellWard
+	dbw EFFECT_AURORA_VEIL,       AI_Smart_AuroraVeil
 	dbw EFFECT_FAKE_OUT,          AI_Smart_FakeOut
 	dbw EFFECT_FIRST_IMPRESSION,  AI_Smart_FirstImpression
 	dbw EFFECT_STRENGTH_SAP,      AI_Smart_Heal
@@ -828,6 +830,8 @@ AI_Smart_LeechSeed:
 
 AI_Smart_LightScreen:
 AI_Smart_Reflect:
+AI_Smart_SpellWard:
+AI_Smart_AuroraVeil:
 ; Over 90% chance to discourage this move unless enemy's HP is full.
 
 	call AICheckEnemyMaxHP

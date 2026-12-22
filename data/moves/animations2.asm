@@ -4062,3 +4062,75 @@ BattleAnim2_TailGlow:
 	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
 	anim_wait 16
 	anim_ret
+
+BattleAnim2_SpellWard:
+	; Amnesia's slot for Spellbind users: night falls and a magic circle opens
+	; around the user. Five lights circle it and close in, then a wall of light rises.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SPELLBIND
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_ACCURACY
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_PINK
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_ATTACK
+	anim_2gfx ANIM_GFX_SPELLBIND, ANIM_GFX_SPEED
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_wait 24
+	anim_obj ANIM_OBJ_SPELLBIND_CIRCLE, 48, 88, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_SPELLBIND_SEAL
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_POISON, 48, 88, $1c
+	anim_wait 13
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_PARALYSIS, 48, 88, $1c
+	anim_wait 13
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_SLEEP, 48, 88, $1c
+	anim_wait 13
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_FREEZE, 48, 88, $1c
+	anim_wait 13
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_BURN, 48, 88, $1c
+	anim_wait 24
+	anim_incobj 2
+	anim_incobj 3
+	anim_incobj 4
+	anim_incobj 5
+	anim_incobj 6
+	anim_wait 28
+	anim_clearobjs
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_wait 24
+	anim_2gfx ANIM_GFX_SPEED, ANIM_GFX_REFLECT
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ACCURACY
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_YELLOW
+	anim_sound 0, 0, SFX_PROTECT
+	anim_obj ANIM_OBJ_SCREEN, 72, 80, $0
+	anim_wait 4
+	anim_call BattleAnimSub2_ScreenSparkle
+	anim_wait 56
+	anim_ret
+
+BattleAnim2_AuroraVeil:
+	; Foresight's slot for Aurora Veil users: night falls and curtains of green, blue
+	; and pink light ripple down in front of the user, glittering with ice
+	anim_2gfx ANIM_GFX_SPEED, ANIM_GFX_REFLECT
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_EVASION
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_MOONBLAST
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_SP_ATTACK
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_ICE
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_wait 24
+	anim_sound 0, 0, SFX_GAME_FREAK_LOGO_GS
+.loop
+	anim_obj ANIM_OBJ_AURORA_GREEN, 72, 80, $0
+	anim_wait 10
+	anim_obj ANIM_OBJ_AURORA_BLUE, 80, 80, $0
+	anim_wait 10
+	anim_obj ANIM_OBJ_AURORA_PINK, 64, 80, $0
+	anim_wait 10
+	anim_loop 4, .loop
+	anim_wait 8
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_AURORA_GREEN, 72, 80, $0
+	anim_wait 4
+	anim_call BattleAnimSub2_ScreenSparkle
+	anim_wait 40
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_wait 24
+	anim_ret

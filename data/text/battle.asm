@@ -197,6 +197,12 @@ BrokeReflectText:
 	cont "Reflect!"
 	prompt
 
+BrokeAuroraVeilText:
+	text "<USER>"
+	line "broke the target's"
+	cont "Aurora Veil!"
+	prompt
+
 BattleText_ItemLowered:
 	text "The "
 	text_ram wStringBuffer1
@@ -328,6 +334,31 @@ BattleText_TailwindEnded:
 	text_ram wStringBuffer1
 	text " team's"
 	line "tailwind ended!"
+	prompt
+
+SpellWardText:
+	text_ram wStringBuffer1
+	text " team is"
+	line "guarded by a ward!"
+	prompt
+
+BattleText_SpellWardFaded:
+	text_ram wStringBuffer1
+	text " #mon's"
+	line "Spell Ward faded!"
+	prompt
+
+AuroraVeilText:
+	text_ram wStringBuffer1
+	text " team is"
+	line "protected by an"
+	cont "Aurora Veil!"
+	prompt
+
+BattleText_AuroraVeilFaded:
+	text_ram wStringBuffer1
+	text " #mon's"
+	line "Aurora Veil faded!"
 	prompt
 
 BattleText_LightScreenFell:

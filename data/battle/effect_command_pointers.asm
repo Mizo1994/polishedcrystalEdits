@@ -143,6 +143,7 @@ BattleCommandPointers:
 	command taunt
 	command spellbind
 	command tailwind
+	command ward
 	command armorcannondrop
 	command crabhammergate
 	command raiserandomstathit

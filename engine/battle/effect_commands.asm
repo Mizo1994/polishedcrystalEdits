@@ -4182,6 +4182,20 @@ GetOpponentActiveScreens:
 	jr nz, .ret_z
 	; fallthrough
 .GetScreen:
+	; Aurora Veil acts as both screens
+	push hl
+	ld hl, wEnemyWards
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_wards
+	dec hl
+	assert wEnemyWards - 1 == wPlayerWards
+.got_wards
+	ld a, [hl]
+	pop hl
+	and WARDS_AURORA_VEIL
+	ld a, SCREENS_REFLECT | SCREENS_LIGHT_SCREEN
+	ret nz
 	ldh a, [hBattleTurn]
 	and a
 	ld a, [wEnemyScreens]
