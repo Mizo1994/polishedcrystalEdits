@@ -4374,7 +4374,7 @@ BattleAnim2_NobleRoar:
 BattleAnim2_MagnetRise:
 	; Tailwind's slot for Magnet Rise users: a ring of sparks grows around the
 	; user into orbs, then it bobs up and down as magnetic rings circle up and wind
-	; streaks rush down past it
+	; streaks rush up past it
 	anim_3gfx ANIM_GFX_CHARGE, ANIM_GFX_PSYCHIC, ANIM_GFX_SPEED
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $4, $0
 	anim_sound 0, 0, SFX_MAGNET_PULL
@@ -4404,13 +4404,13 @@ BattleAnim2_MagnetRise:
 	anim_ret
 
 .Streaks:
-	anim_obj ANIM_OBJ_WIND_STREAK, 24, 48, $6
+	anim_obj ANIM_OBJ_WIND_STREAK, 24, 102, $6
 	anim_wait 3
-	anim_obj ANIM_OBJ_WIND_STREAK, 60, 48, $5
+	anim_obj ANIM_OBJ_WIND_STREAK, 60, 102, $5
 	anim_wait 3
-	anim_obj ANIM_OBJ_WIND_STREAK, 38, 48, $6
+	anim_obj ANIM_OBJ_WIND_STREAK, 38, 102, $6
 	anim_wait 3
-	anim_obj ANIM_OBJ_WIND_STREAK, 72, 48, $5
+	anim_obj ANIM_OBJ_WIND_STREAK, 72, 102, $5
 	anim_wait 3
 	anim_ret
 

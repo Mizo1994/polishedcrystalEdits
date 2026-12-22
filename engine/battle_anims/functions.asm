@@ -3759,17 +3759,18 @@ BattleAnimFunction_PressDown:
 	ret
 
 BattleAnimFunction_WindStreak:
-; Rushes straight down past the user, then disappears
+; Rushes straight up past the user, then disappears
 ; Obj Param: Movement speed
 	ld hl, BATTLEANIMSTRUCT_PARAM
 	add hl, bc
-	ld a, [hl]
+	ld d, [hl]
 	ld hl, BATTLEANIMSTRUCT_YOFFSET
 	add hl, bc
-	add [hl]
+	ld a, [hl]
+	sub d
 	ld [hl], a
-	cp 54
-	ret c
+	cp -54
+	ret nc
 	jmp FarDeinitBattleAnimation
 
 BattleAnimFunction_UserAnger:
