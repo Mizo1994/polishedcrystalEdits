@@ -29,7 +29,7 @@ Route10North_MapScriptHeader:
 	object_event 12, 52, SPRITE_KRIS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_KRIS_IN_NAVEL_ROCK
 	object_event 12, 52, SPRITE_CRYS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CRYS_IN_NAVEL_ROCK
 	object_event 12, 52, SPRITE_BETA, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BETA_IN_NAVEL_ROCK
-	object_event 12, 52, SPRITE_DAWN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DAWN_IN_NAVEL_ROCK
+	object_event 12, 52, SPRITE_PLAYER_WALK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DAWN_IN_NAVEL_ROCK
 	itemball_event 11,  3, FULL_RESTORE, 1, EVENT_ROUTE_10_FULL_RESTORE
 	cuttree_event 11, 21, EVENT_ROUTE_10_CUT_TREE_1
 	cuttree_event 14, 21, EVENT_ROUTE_10_CUT_TREE_2
@@ -50,8 +50,8 @@ Route10NorthFlyPoint:
 	endcallback
 
 Route10NorthZapdosCallback:
-	; Dawn's stand-in only shows up during Lawrence's scene, and older saves
-	; may not have its event flag set yet.
+	; The stand-in for Dawn and the Prism character models only shows up
+	; during Lawrence's scene, and older saves may not have its event flag set yet.
 	disappear ROUTE10_DAWN
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iffalsefwd .NoAppear
@@ -123,6 +123,9 @@ Route10NorthPanTable:
 	dw .Enby
 	dw .Beta
 	dw .Dawn
+	rept NUM_PLAYER_MODELS
+		dw .Dawn ; the stand-in looks like the player
+	endr
 	assert_table_length NUM_PLAYER_GENDERS
 
 .Male:

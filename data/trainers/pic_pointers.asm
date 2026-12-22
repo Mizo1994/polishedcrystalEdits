@@ -171,6 +171,18 @@ TrainerPicPointers::
 	dba ScientistFPic
 	dba MaidPic
 	dba HikariPic
+	dba ModelBoy1Pic
+	dba ModelGirl1Pic
+	dba ModelBoy2Pic
+	dba ModelGirl2Pic
+	dba ModelBoy3Pic
+	dba ModelGirl3Pic
+	dba ModelBoy4Pic
+	dba ModelGirl4Pic
+	dba ModelBoy5Pic
+	dba ModelGirl5Pic
+	dba ModelBoy6Pic
+	dba ModelGirl6Pic
 	assert_table_length NUM_TRAINER_CLASSES
 	dba OmastarFossilPic
 	dba KabutopsFossilPic

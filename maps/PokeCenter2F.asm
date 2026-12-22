@@ -222,6 +222,10 @@ PokeCenter2F_EnterRoom:
 	dw .Enby
 	dw .Beta
 	dw .Dawn
+	rept NUM_PLAYER_MODELS / 2 ; never sent by link (see Link_ExchangeNybble)
+		dw .Male
+		dw .Female
+	endr
 	assert_table_length NUM_PLAYER_GENDERS
 .Male:
 	variablesprite SPRITE_LINK_TRAINER, SPRITE_CHRIS

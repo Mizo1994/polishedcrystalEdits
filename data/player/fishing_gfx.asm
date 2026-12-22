@@ -6,6 +6,18 @@ FishingGFXTable:
 	fardw CrysFishingGFX  ; PLAYER_ENBY
 	fardw BetaFishingGFX  ; PLAYER_BETA
 	fardw DawnFishingGFX  ; PLAYER_DAWN
+	fardw ModelBoy1FishingGFX ; PLAYER_MODEL_BOY1
+	fardw ModelGirl1FishingGFX ; PLAYER_MODEL_GIRL1
+	fardw ModelBoy2FishingGFX ; PLAYER_MODEL_BOY2
+	fardw ModelGirl2FishingGFX ; PLAYER_MODEL_GIRL2
+	fardw ModelBoy3FishingGFX ; PLAYER_MODEL_BOY3
+	fardw ModelGirl3FishingGFX ; PLAYER_MODEL_GIRL3
+	fardw ModelBoy4FishingGFX ; PLAYER_MODEL_BOY4
+	fardw ModelGirl4FishingGFX ; PLAYER_MODEL_GIRL4
+	fardw ModelBoy5FishingGFX ; PLAYER_MODEL_BOY5
+	fardw ModelGirl5FishingGFX ; PLAYER_MODEL_GIRL5
+	fardw ModelBoy6FishingGFX ; PLAYER_MODEL_BOY6
+	fardw ModelGirl6FishingGFX ; PLAYER_MODEL_GIRL6
 	assert_table_length NUM_PLAYER_GENDERS
 
 SurfFishingGFXTable:
@@ -16,4 +28,16 @@ SurfFishingGFXTable:
 	fardw CrysSurfFishingGFX  ; PLAYER_ENBY
 	fardw BetaSurfFishingGFX  ; PLAYER_BETA
 	fardw DawnSurfFishingGFX  ; PLAYER_DAWN
+	fardw ModelBoy1SurfFishingGFX ; PLAYER_MODEL_BOY1
+	fardw ModelGirl1SurfFishingGFX ; PLAYER_MODEL_GIRL1
+	fardw ModelBoy2SurfFishingGFX ; PLAYER_MODEL_BOY2
+	fardw ModelGirl2SurfFishingGFX ; PLAYER_MODEL_GIRL2
+	fardw ModelBoy3SurfFishingGFX ; PLAYER_MODEL_BOY3
+	fardw ModelGirl3SurfFishingGFX ; PLAYER_MODEL_GIRL3
+	fardw ModelBoy4SurfFishingGFX ; PLAYER_MODEL_BOY4
+	fardw ModelGirl4SurfFishingGFX ; PLAYER_MODEL_GIRL4
+	fardw ModelBoy5SurfFishingGFX ; PLAYER_MODEL_BOY5
+	fardw ModelGirl5SurfFishingGFX ; PLAYER_MODEL_GIRL5
+	fardw ModelBoy6SurfFishingGFX ; PLAYER_MODEL_BOY6
+	fardw ModelGirl6SurfFishingGFX ; PLAYER_MODEL_GIRL6
 	assert_table_length NUM_PLAYER_GENDERS

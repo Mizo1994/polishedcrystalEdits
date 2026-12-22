@@ -237,4 +237,9 @@ SpriteHeaders:
 	overworld_sprite DawnBikeSpriteGFX, WALKING_SPRITE, PAL_OW_PINK
 	overworld_sprite DawnSurfSpriteGFX, WALKING_SPRITE, PAL_OW_PINK
 	overworld_sprite DawnRunSpriteGFX, WALKING_SPRITE, PAL_OW_PINK
+	; SPRITE_PLAYER_* graphics and palettes depend on wPlayerGender
+	overworld_sprite ChrisSpriteGFX, WALKING_SPRITE, PAL_OW_RED
+	overworld_sprite ChrisRunSpriteGFX, WALKING_SPRITE, PAL_OW_RED
+	overworld_sprite ChrisBikeSpriteGFX, WALKING_SPRITE, PAL_OW_RED
+	overworld_sprite ChrisSurfSpriteGFX, WALKING_SPRITE, PAL_OW_RED
 	assert_table_length NUM_OVERWORLD_SPRITES

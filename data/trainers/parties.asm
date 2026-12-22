@@ -14582,3 +14582,39 @@ HikariGroup:
 ; Dawn's link-battle class; it has no in-game trainers of its own.
 
 	def_trainer_class HIKARI
+
+ModelBoy1Group:
+	def_trainer_class MODEL_BOY1
+
+ModelGirl1Group:
+	def_trainer_class MODEL_GIRL1
+
+ModelBoy2Group:
+	def_trainer_class MODEL_BOY2
+
+ModelGirl2Group:
+	def_trainer_class MODEL_GIRL2
+
+ModelBoy3Group:
+	def_trainer_class MODEL_BOY3
+
+ModelGirl3Group:
+	def_trainer_class MODEL_GIRL3
+
+ModelBoy4Group:
+	def_trainer_class MODEL_BOY4
+
+ModelGirl4Group:
+	def_trainer_class MODEL_GIRL4
+
+ModelBoy5Group:
+	def_trainer_class MODEL_BOY5
+
+ModelGirl5Group:
+	def_trainer_class MODEL_GIRL5
+
+ModelBoy6Group:
+	def_trainer_class MODEL_BOY6
+
+ModelGirl6Group:
+	def_trainer_class MODEL_GIRL6

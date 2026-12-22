@@ -784,22 +784,23 @@ InitGender:
 	ld c, 15
 	call FadeToWhite
 	call ClearTileMap
+	call ClearSprites
 
-	call InitGenderGraphics
+	call DrawCharacterPicker
 
 	ld a, CGB_INTRO_GENDER_PALS
 	call GetCGBLayout
-	call InitIntroGradient
 	call Intro_RotatePalettesLeftFrontpic
 
 	ld hl, AreYouABoyOrAreYouAGirlText
 	call PrintText
 
 	call ApplyAttrAndTilemapInVBlank
-	call GenderMenu
+	call CharacterPicker
 
 	ld c, 15
 	call FadeToWhite
+	call ClearSprites
 	call ClearTileMap
 	call ClearTileMap
 
@@ -817,110 +818,257 @@ InitGender:
 	jr c, InitGender
 	ret
 
-GenderMenu::
-; Five choices side by side, each one 4 tiles wide: the selected one is
-; drawn with its normal palette and the others are faded out.
-	; erase previous cursors
-	ld a, ' '
-for _gender_cursor_x, 2, SCREEN_WIDTH, GENDER_MENU_PIC_WIDTH
-	ldcoord_a _gender_cursor_x, 3
-endr
-
-	; place cursor
-	ld a, [wPlayerGender]
-	add a ; * 2
-	add a ; * 4
-	add 2
-	ld e, a
-	ld d, 0
-	hlcoord 0, 3
-	add hl, de
-	ld [hl], '▼'
-
-	; load opaque palettes
+CharacterPicker:
+; Prism-style character picker: Left/Right switches between the Boy and Girl
+; lists, Up/Down picks a character in the list, and A confirms.
+	ld a, CGB_INTRO_GENDER_PALS
+	call GetCGBLayout
 	call SetDefaultBGPAndOBP
-
-	; make the other choices' palettes transparent
-	ld a, [wPlayerGender]
-	ld b, a
-	ld c, 0
-.transparent_loop
-	ld a, c
-	cp b
-	jr z, .next_choice
-	push bc
-	ld hl, GenderMenuChoicePals
-	ld b, 0
-	add hl, bc
-	ld a, [hl]
-	; hl = wBGPals2 palette a + 2
-	add a ; * 2
-	add a ; * 4
-	add a ; * 8 (1 palette)
-	add LOW(wBGPals2 + 2)
-	ld l, a
-	adc HIGH(wBGPals2 + 2)
-	sub l
-	ld h, a
-	call .MakeTransparent
-	ld a, BANK(wPlayerGender)
-	ldh [rWBK], a
-	pop bc
-.next_choice
-	inc c
-	ld a, c
-	cp NUM_PLAYER_GENDERS
-	jr c, .transparent_loop
-
-	ld a, BANK(wPlayerGender)
-	ldh [rWBK], a
-
-	ld b, MAPS_COPY_SET_PALS
-	call SafeCopyTilemapAtOnce
+	call ApplyAttrAndTilemapInVBlank
 
 .loop
 	call DelayFrame
 	call GetJoypad
 	ldh a, [hJoyPressed]
-	bit B_PAD_A, a
+	ld b, a
+	bit B_PAD_A, b
 	ret nz
-	bit B_PAD_RIGHT, a
-	jr nz, .d_right
-	bit B_PAD_LEFT, a
+	push bc
+	call GetCharacterPickerPosition
+	pop bc
+	bit B_PAD_UP, b
+	jr nz, .up
+	bit B_PAD_DOWN, b
+	jr nz, .down
+	ld a, b
+	and PAD_LEFT | PAD_RIGHT
 	jr z, .loop
 
-	ld a, [wPlayerGender]
-	and a ; first gender
-	jr z, .got_gender
-	dec a
-	jr .got_gender
+	; switch lists, keeping the cursor row if the other list is long enough
+	ld a, d
+	xor 1
+	ld hl, CharacterPickerBoys
+	jr z, .got_list
+	ld hl, CharacterPickerGirls
+.got_list
+	ld d, 0
+	push hl
+	add hl, de
+	ld a, [hl]
+	pop hl
+	inc a ; past the end of the list?
+	jr nz, .set
+	dec e
+	jr .set
 
-.d_right
-	ld a, [wPlayerGender]
-	cp NUM_PLAYER_GENDERS - 1 ; last gender
-	jr z, .got_gender
-	inc a
-.got_gender
+.up
+	ld a, e
+	and a
+	jr z, .loop
+	dec e
+	jr .set
+
+.down
+	inc e
+	ld d, 0
+	push hl
+	add hl, de
+	ld a, [hl]
+	pop hl
+	inc a ; past the end of the list?
+	jr z, .loop
+
+.set
+	ld d, 0
+	add hl, de
+	ld a, [hl]
 	ld [wPlayerGender], a
-	jmp GenderMenu
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	call DrawCharacterPicker
+	jr CharacterPicker
 
-.MakeTransparent:
-	ld a, BANK(wBGPals2)
-	ldh [rWBK], a
-	ld d, 3
-.transparency_loop
-	ld a, [hli]
+GetCharacterPickerPosition:
+; Output: hl = the list holding [wPlayerGender] (CharacterPickerBoys or
+; CharacterPickerGirls), d = 0 for the Boy list or 1 for the Girl list,
+; e = the position of [wPlayerGender] in that list
+	ld a, [wPlayerGender]
 	ld c, a
-	ld a, [hld]
-	ld b, a
-	farcall ApplyWhiteTransparency
-	ld a, c
-	ld [hli], a
-	ld a, b
-	ld [hli], a
-	dec d
-	jr nz, .transparency_loop
+	ld d, 0
+	ld hl, CharacterPickerBoys
+	call .Find
+	ret c
+	inc d
+	ld hl, CharacterPickerGirls
+.Find:
+	ld e, 0
+	push hl
+.find_loop
+	ld a, [hli]
+	cp -1
+	jr z, .not_found
+	cp c
+	jr z, .found
+	inc e
+	jr .find_loop
+
+.found
+	pop hl
+	scf
 	ret
+
+.not_found
+	pop hl
+	ld e, 0
+	and a
+	ret
+
+DrawCharacterPicker:
+	xor a
+	assert NO_BG_MAP_TRANSFER == 0
+	ldh [hBGMapMode], a
+
+	; list box
+	hlcoord 0, 0
+	lb bc, 10, 8
+	call TextboxBorder
+
+	call GetCharacterPickerPosition
+	push de
+	push hl
+
+	; Boy/Girl header
+	ld a, d
+	and a
+	ld de, .BoysString
+	jr z, .got_header
+	ld de, .GirlsString
+.got_header
+	hlcoord 1, 1
+	rst PlaceString
+
+	; character names
+	pop hl
+	decoord 2, 2
+.names_loop
+	ld a, [hli]
+	cp -1
+	jr z, .names_done
+	push hl
+	push de
+	; de = CharacterPickerNames + a * 8
+	ld l, a
+	ld h, 0
+	add hl, hl ; * 2
+	add hl, hl ; * 4
+	add hl, hl ; * 8
+	ld bc, CharacterPickerNames
+	add hl, bc
+	ld d, h
+	ld e, l
+	pop hl
+	push hl
+	rst PlaceString
+	pop hl
+	ld bc, SCREEN_WIDTH
+	add hl, bc
+	ld d, h
+	ld e, l
+	pop hl
+	jr .names_loop
+
+.names_done
+	; cursor
+	pop de
+	hlcoord 1, 2
+	ld bc, SCREEN_WIDTH
+	ld a, e
+	rst AddNTimes
+	ld [hl], '▶'
+
+	; trainer pic
+	xor a
+	ld [wCurPartySpecies], a
+	ld a, [wPlayerGender]
+	player_gender_to_trainer_class
+	ld [wTrainerClass], a
+	ld de, vTiles2
+	farcall GetTrainerPic
+	xor a
+	ldh [hGraphicStartTile], a
+	hlcoord 12, 1
+	lb bc, 7, 7
+	farcall PlaceGraphic
+
+	; overworld sprite, standing and facing down
+	farcall GetPlayerIcon
+	ld c, 4
+	ld hl, vTiles0
+	call Request2bppInWRA6
+	ld hl, wShadowOAM
+	ld de, .SpriteOAM
+	ld c, 4
+.oam_loop
+	ld a, [de] ; y
+	inc de
+	ld [hli], a
+	ld a, [de] ; x
+	inc de
+	ld [hli], a
+	ld a, [de] ; tile
+	inc de
+	ld [hli], a
+	xor a ; OBJ palette 0 (see _CGB_IntroGenderPals)
+	ld [hli], a
+	dec c
+	jr nz, .oam_loop
+	ret
+
+.SpriteOAM:
+	; y, x, tile: below the pic, centered on it
+	db  9 * 8 + 16, 14 * 8 + 4 + 8, 0
+	db  9 * 8 + 16, 15 * 8 + 4 + 8, 1
+	db 10 * 8 + 16, 14 * 8 + 4 + 8, 2
+	db 10 * 8 + 16, 15 * 8 + 4 + 8, 3
+
+.BoysString:  db "◀ Boys ▶@"
+.GirlsString: db "◀ Girls▶@"
+
+CharacterPickerBoys:
+	db PLAYER_MALE
+	db PLAYER_ENBY
+	db PLAYER_MODEL_BOY1
+	db PLAYER_MODEL_BOY2
+	db PLAYER_MODEL_BOY3
+	db PLAYER_MODEL_BOY4
+	db PLAYER_MODEL_BOY5
+	db PLAYER_MODEL_BOY6
+	db -1 ; end
+
+CharacterPickerGirls:
+	db PLAYER_FEMALE
+	db PLAYER_BETA
+	db PLAYER_DAWN
+	db PLAYER_MODEL_GIRL1
+	db PLAYER_MODEL_GIRL2
+	db PLAYER_MODEL_GIRL3
+	db PLAYER_MODEL_GIRL4
+	db PLAYER_MODEL_GIRL5
+	db PLAYER_MODEL_GIRL6
+	db -1 ; end
+
+CharacterPickerNames:
+	table_width 8
+	db "Chris@@@" ; PLAYER_MALE
+	db "Kris@@@@" ; PLAYER_FEMALE
+	db "Crys@@@@" ; PLAYER_ENBY
+	db "Krys@@@@" ; PLAYER_BETA
+	db "Dawn@@@@" ; PLAYER_DAWN
+for n, 1, NUM_PLAYER_MODELS / 2 + 1
+	db "Model {d:n}@" ; PLAYER_MODEL_BOY<n>
+	db "Model {d:n}@" ; PLAYER_MODEL_GIRL<n>
+endr
+	assert_table_length NUM_PLAYER_GENDERS
 
 AreYouABoyOrAreYouAGirlText:
 	; Are you a boy? Or are you a girl?
@@ -928,77 +1076,6 @@ AreYouABoyOrAreYouAGirlText:
 SoThisIsYouText:
 	; So this is you?
 	text_farend Text_SoThisIsYou
-InitGenderGraphics:
-; Each choice shows the middle 4 tile columns of that character's 7x7 pic.
-	ld hl, CalPic
-	ld de, vTiles2 tile $00
-	ld b, BANK(CalPic)
-	call .DecompressRequestPicSlice
-	ld hl, CarriePic
-	ld de, vTiles2 tile GENDER_MENU_PIC_TILES
-	ld b, BANK(CarriePic)
-	call .DecompressRequestPicSlice
-	ld hl, JackyPic
-	ld de, vTiles2 tile GENDER_MENU_PIC_TILES * 2
-	ld b, BANK(JackyPic)
-	call .DecompressRequestPicSlice
-	ld a, 1
-	ldh [rVBK], a
-	ld hl, EunaPic
-	ld de, vTiles5 tile $00
-	ld b, BANK(EunaPic)
-	call .DecompressRequestPicSlice
-	ld hl, HikariPic
-	ld de, vTiles5 tile GENDER_MENU_PIC_TILES
-	ld b, BANK(HikariPic)
-	call .DecompressRequestPicSlice
-	xor a
-	ldh [rVBK], a
-
-	xor a
-	ldh [hGraphicStartTile], a
-	hlcoord 0, 4
-	lb bc, GENDER_MENU_PIC_WIDTH, 7
-	farcall PlaceGraphic
-	ld a, GENDER_MENU_PIC_TILES
-	ldh [hGraphicStartTile], a
-	hlcoord 4, 4
-	lb bc, GENDER_MENU_PIC_WIDTH, 7
-	farcall PlaceGraphic
-	ld a, GENDER_MENU_PIC_TILES * 2
-	ldh [hGraphicStartTile], a
-	hlcoord 8, 4
-	lb bc, GENDER_MENU_PIC_WIDTH, 7
-	farcall PlaceGraphic
-	xor a
-	ldh [hGraphicStartTile], a
-	hlcoord 12, 4
-	lb bc, GENDER_MENU_PIC_WIDTH, 7
-	farcall PlaceGraphic
-	ld a, GENDER_MENU_PIC_TILES
-	ldh [hGraphicStartTile], a
-	hlcoord 16, 4
-	lb bc, GENDER_MENU_PIC_WIDTH, 7
-	farjp PlaceGraphic
-
-.DecompressRequestPicSlice:
-	push de
-	call FarDecompressWRA6InB
-	pop hl
-	ld de, wDecompressScratch tile (2 * 7) ; skip the first two columns
-	ld c, GENDER_MENU_PIC_TILES
-	jmp Request2bppInWRA6
-
-GenderMenuChoicePals:
-; BG palette of each choice in the "Are you a boy or a girl?" menu
-; (palette 1 is the intro gradient)
-	table_width 1
-	db 0 ; PLAYER_MALE
-	db 2 ; PLAYER_FEMALE
-	db 3 ; PLAYER_ENBY
-	db 4 ; PLAYER_BETA
-	db 5 ; PLAYER_DAWN
-	assert_table_length NUM_PLAYER_GENDERS
 
 NamePlayer:
 	ld b, $1 ; player

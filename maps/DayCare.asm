@@ -80,10 +80,8 @@ DayCare_MeetGrandma:
 	assert PLAYER_FEMALE & 1 == 1
 	assert PLAYER_ENBY & 1 == 0
 	assert PLAYER_BETA & 1 == 1
-	assert PLAYER_DAWN == NUM_PLAYER_GENDERS - 1
 	ld a, [wPlayerGender]
-	cp PLAYER_DAWN
-	jr z, .female
+	player_gender_to_base
 	and 1
 	jr nz, .female
 	ld de, .boy

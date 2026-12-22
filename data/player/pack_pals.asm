@@ -5,4 +5,8 @@ INCLUDE "gfx/pack/pack_f.pal" ; PLAYER_FEMALE
 INCLUDE "gfx/pack/pack_x.pal" ; PLAYER_ENBY
 INCLUDE "gfx/pack/pack_b.pal" ; PLAYER_BETA
 INCLUDE "gfx/pack/pack_d.pal" ; PLAYER_DAWN
+rept NUM_PLAYER_MODELS / 2
+INCLUDE "gfx/pack/pack.pal"   ; PLAYER_MODEL_BOY*
+INCLUDE "gfx/pack/pack_f.pal" ; PLAYER_MODEL_GIRL*
+endr
 	assert_table_length NUM_PLAYER_GENDERS

@@ -20,7 +20,7 @@ endc
 	object_event  8,  8, SPRITE_KRIS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_KRIS_IN_NAVEL_ROCK
 	object_event  8,  8, SPRITE_CRYS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CRYS_IN_NAVEL_ROCK
 	object_event  8,  8, SPRITE_BETA, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BETA_IN_NAVEL_ROCK
-	object_event  8,  8, SPRITE_DAWN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DAWN_IN_NAVEL_ROCK
+	object_event  8,  8, SPRITE_PLAYER_WALK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DAWN_IN_NAVEL_ROCK
 
 	object_const_def
 	const NAVELROCKROOF_GREEN
@@ -31,8 +31,8 @@ endc
 	const NAVELROCKROOF_DAWN
 
 NavelRockRoofDailyLeafRematchCallback:
-	; Dawn's stand-in only shows up during the ending scene, and older saves
-	; may not have its event flag set yet.
+	; The stand-in for Dawn and the Prism character models only shows up
+	; during the ending scene, and older saves may not have its event flag set yet.
 	disappear NAVELROCKROOF_DAWN
 	disappear NAVELROCKROOF_GREEN
 	checkevent EVENT_BEAT_RED
@@ -89,7 +89,7 @@ Leaf:
 	iffalsefwd .MaleEndingSequence
 	ifequalfwd PLAYER_FEMALE, .FemaleEndingSequence
 	ifequalfwd PLAYER_BETA, .BetaEndingSequence
-	ifequalfwd PLAYER_DAWN, .DawnEndingSequence
+	ifgreater PLAYER_DAWN - 1, .DawnEndingSequence ; also the Prism character models
 ; enby ending sequence
 	readvar VAR_FACING
 	ifequalfwd UP, .RightEnbyEndingSequence

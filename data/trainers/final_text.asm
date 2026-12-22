@@ -117,5 +117,8 @@ FinalText_SinglePhrases:
 		dw NULL
 	endr
 	dw HikariFinalPkmnText
+	rept NUM_PLAYER_MODELS
+		dw HikariFinalPkmnText
+	endr
 	; all trainers between LEAF and PROF_OAK are omitted
 	assert_table_length NUM_TRAINER_CLASSES - (PROF_OAK - LEAF - 1)

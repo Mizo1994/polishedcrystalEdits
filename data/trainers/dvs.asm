@@ -173,4 +173,16 @@ TrainerClassDVsAndPersonality:
 	db  64, $CC, $CC, $CC, FEMALE ; scientist_f
 	db  64, $CC, $CC, $CC, FEMALE ; maid
 	db 252, PERFECT_DVS,   FEMALE ; hikari
+	db 252, PERFECT_DVS,   MALE   ; model_boy1
+	db 252, PERFECT_DVS,   FEMALE ; model_girl1
+	db 252, PERFECT_DVS,   MALE   ; model_boy2
+	db 252, PERFECT_DVS,   FEMALE ; model_girl2
+	db 252, PERFECT_DVS,   MALE   ; model_boy3
+	db 252, PERFECT_DVS,   FEMALE ; model_girl3
+	db 252, PERFECT_DVS,   MALE   ; model_boy4
+	db 252, PERFECT_DVS,   FEMALE ; model_girl4
+	db 252, PERFECT_DVS,   MALE   ; model_boy5
+	db 252, PERFECT_DVS,   FEMALE ; model_girl5
+	db 252, PERFECT_DVS,   MALE   ; model_boy6
+	db 252, PERFECT_DVS,   FEMALE ; model_girl6
 	assert_table_length NUM_TRAINER_CLASSES

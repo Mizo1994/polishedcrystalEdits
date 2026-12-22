@@ -34,6 +34,8 @@ GetPlayerSprite:
 
 INCLUDE "data/player/state_sprites.asm"
 
+INCLUDE "data/player/overworld_sprites.asm"
+
 RefreshSprites::
 	push hl
 	push de
@@ -102,6 +104,9 @@ GetSprite::
 	call GetMonSprite
 	ret c
 
+	call IsPlayerGFXSprite
+	jr c, .player_gfx
+
 	ld hl, SpriteHeaders ; address
 	dec a
 	ld c, a
@@ -132,6 +137,41 @@ GetSprite::
 	cp BIG_GYARADOS_SPRITE
 	ret z
 	ld c, 12
+	ret
+
+.player_gfx
+; hl = PlayerOverworldSprites + ([wPlayerGender] * NUM_PLAYER_GFX_SPRITES + a) * 3
+	ld c, a
+	ld a, [wPlayerGender]
+	assert NUM_PLAYER_GFX_SPRITES == 4
+	add a ; * 2
+	add a ; * 4
+	add c
+	ld c, a
+	ld b, 0
+	ld hl, PlayerOverworldSprites
+	add hl, bc
+	add hl, bc
+	add hl, bc
+	; load the sprite bank into b and h, and the address into de
+	ld a, [hli]
+	ld b, a
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	ld h, b
+	ld l, WALKING_SPRITE
+	ld c, 12
+	ret
+
+IsPlayerGFXSprite:
+; Return carry and a = a - SPRITE_PLAYER_GFX if a is one of the SPRITE_PLAYER_* sprites,
+; whose graphics and palette depend on wPlayerGender.
+	sub SPRITE_PLAYER_GFX
+	cp NUM_PLAYER_GFX_SPRITES
+	ret c
+	add SPRITE_PLAYER_GFX
+	and a
 	ret
 
 GetMonSprite:
@@ -264,6 +304,8 @@ _GetSpritePalette::
 	farjp GetOverworldMonIconPalette
 
 .standard_palette
+	call IsPlayerGFXSprite
+	jr c, .player_palette
 	ld hl, SpriteHeaders + SPRITEDATA_TYPE_PAL - SPRITEDATA_LENGTH
 	ld c, a
 	ld b, 0
@@ -271,6 +313,11 @@ _GetSpritePalette::
 	rst AddNTimes
 	ld a, [hl]
 	and SPRITEDATA_PALETTE_MASK
+	ret
+
+.player_palette
+	ld a, [wPlayerGender]
+	player_gender_to_ow_pal
 	ret
 
 .aquarium_mon

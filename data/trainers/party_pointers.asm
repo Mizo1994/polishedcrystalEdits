@@ -173,4 +173,16 @@ TrainerGroups:
 	dba ScientistFGroup
 	dba MaidGroup
 	dba HikariGroup
+	dba ModelBoy1Group
+	dba ModelGirl1Group
+	dba ModelBoy2Group
+	dba ModelGirl2Group
+	dba ModelBoy3Group
+	dba ModelGirl3Group
+	dba ModelBoy4Group
+	dba ModelGirl4Group
+	dba ModelBoy5Group
+	dba ModelGirl5Group
+	dba ModelBoy6Group
+	dba ModelGirl6Group
 	assert_table_length NUM_TRAINER_CLASSES

@@ -1332,58 +1332,27 @@ _CGB_IntroPals:
 	jmp ApplyPals
 
 _CGB_IntroGenderPals:
-; BG palettes follow GenderMenuChoicePals (see engine/menus/intro_menu.asm)
+; the character picker (see CharacterPicker in engine/menus/intro_menu.asm):
+; BG palette 0 is the chosen character's pic, OBJ palette 0 their overworld sprite
 	ld de, wBGPals1
-	ld hl, TrainerPalettes + (CAL - 1) * 2 colors
+	ld a, [wPlayerGender]
+	player_gender_to_trainer_class
+	call GetTrainerPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
-	ld hl, IntroGradientPalette
+
+	ld a, [wPlayerGender]
+	player_gender_to_ow_pal
+	ld l, a
+	ld h, 0
+	add hl, hl ; * 2
+	add hl, hl ; * 4
+	add hl, hl ; * 8 (1 palette)
+	ld de, PokegearOBPals
+	add hl, de
+	ld de, wOBPals1
 	call LoadOnePalette
-	ld hl, TrainerPalettes + (CARRIE - 1) * 2 colors
-	call LoadPalette_White_Col1_Col2_Black
-	ld hl, TrainerPalettes + (JACKY - 1) * 2 colors
-	call LoadPalette_White_Col1_Col2_Black
-	ld hl, TrainerPalettes + (EUNA - 1) * 2 colors
-	call LoadPalette_White_Col1_Col2_Black
-	ld hl, TrainerPalettes + (HIKARI - 1) * 2 colors
-	call LoadPalette_White_Col1_Col2_Black
 
 	call WipeAttrMap
-
-	hlcoord 0, 0, wAttrmap
-	lb bc, 3, 20
-	ld a, $1
-	call FillBoxWithByte
-
-	; each choice: its cursor row and its 4x7 pic (rows 3 to 10)
-	hlcoord 4, 3, wAttrmap
-	lb bc, 8, GENDER_MENU_PIC_WIDTH
-	ld a, $2
-	call FillBoxWithByte
-
-	hlcoord 8, 3, wAttrmap
-	lb bc, 8, GENDER_MENU_PIC_WIDTH
-	ld a, $3
-	call FillBoxWithByte
-
-	; the last two pics are in VRAM bank 1
-	hlcoord 12, 3, wAttrmap
-	lb bc, 1, GENDER_MENU_PIC_WIDTH
-	ld a, $4
-	call FillBoxWithByte
-	hlcoord 12, 4, wAttrmap
-	lb bc, 7, GENDER_MENU_PIC_WIDTH
-	ld a, $4 | BG_BANK1
-	call FillBoxWithByte
-
-	hlcoord 16, 3, wAttrmap
-	lb bc, 1, GENDER_MENU_PIC_WIDTH
-	ld a, $5
-	call FillBoxWithByte
-	hlcoord 16, 4, wAttrmap
-	lb bc, 7, GENDER_MENU_PIC_WIDTH
-	ld a, $5 | BG_BANK1
-	call FillBoxWithByte
-
 	call ApplyAttrMap
 	jmp ApplyPals
 

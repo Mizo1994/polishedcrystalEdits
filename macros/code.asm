@@ -85,12 +85,16 @@ MACRO player_gender_to_trainer_class
 	assert PLAYER_FEMALE + 1 == CARRIE
 	assert PLAYER_ENBY + 1 == JACKY
 	assert PLAYER_BETA + 1 == EUNA
-	assert PLAYER_DAWN == NUM_PLAYER_GENDERS - 1
+	assert PLAYER_DAWN + 1 == FIRST_PLAYER_MODEL
+	assert MODEL_BOY1 == HIKARI + 1 && MODEL_GIRL6 == HIKARI + NUM_PLAYER_MODELS
+	assert PLAYER_MODEL_GIRL6 == NUM_PLAYER_GENDERS - 1
+	cp PLAYER_DAWN
+	jr nc, .new_character\@
 	inc a
-	cp PLAYER_DAWN + 1
-	jr nz, .not_dawn\@
-	ld a, HIKARI
-.not_dawn\@
+	jr .done\@
+.new_character\@
+	add HIKARI - PLAYER_DAWN
+.done\@
 ENDM
 
 MACRO player_gender_to_ow_pal
@@ -100,9 +104,29 @@ MACRO player_gender_to_ow_pal
 	assert PLAYER_FEMALE == PAL_OW_BLUE
 	assert PLAYER_ENBY == PAL_OW_GREEN
 	assert PLAYER_BETA == PAL_OW_PURPLE
-	assert PLAYER_DAWN == NUM_PLAYER_GENDERS - 1
+	assert PLAYER_DAWN + 1 == FIRST_PLAYER_MODEL
 	cp PLAYER_DAWN
-	jr nz, .not_dawn\@
+	jr c, .done\@
 	ld a, PAL_OW_PINK
-.not_dawn\@
+	jr z, .done\@
+	ld a, PAL_OW_BLUE ; Prism character models
+.done\@
+ENDM
+
+MACRO player_gender_to_base
+; a = a player gender (PLAYER_* constant) -> a = PLAYER_MALE, PLAYER_FEMALE,
+; PLAYER_ENBY or PLAYER_BETA, for things that only the first four characters have
+; (Dawn and the girl models use Kris's, the boy models use Chris's)
+	assert PLAYER_DAWN + 1 == FIRST_PLAYER_MODEL
+	assert PLAYER_MODEL_BOY1 & 1 == 1 && PLAYER_MODEL_GIRL1 & 1 == 0
+	cp PLAYER_DAWN
+	jr c, .done\@
+	jr z, .female\@
+	and 1 ; boys are odd, girls are even
+	xor 1
+	assert PLAYER_MALE == 0 && PLAYER_FEMALE == 1
+	jr .done\@
+.female\@
+	ld a, PLAYER_FEMALE
+.done\@
 ENDM

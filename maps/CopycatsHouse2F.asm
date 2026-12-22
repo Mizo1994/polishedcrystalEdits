@@ -31,7 +31,7 @@ CopycatScript:
 	ifequalfwd PLAYER_FEMALE, CopycatFemaleScript
 	ifequalfwd PLAYER_ENBY, CopycatEnbyScript
 	ifequalfwd PLAYER_BETA, CopycatBetaScript
-	ifequal PLAYER_DAWN, CopycatDawnScript
+	ifgreater PLAYER_DAWN - 1, CopycatDawnScript ; also the Prism character models
 	; fallthrough
 
 CopycatMaleScript:
@@ -181,7 +181,7 @@ CopycatDawnScript:
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
 	faceplayer
 	loadmem wObject1Palette, 0
-	variablesprite SPRITE_COPYCAT, SPRITE_DAWN
+	variablesprite SPRITE_COPYCAT, SPRITE_PLAYER_WALK
 	special RefreshSprites
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftruefwd .ReturnedMachinePart
@@ -198,7 +198,7 @@ CopycatDawnScript:
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
 	faceplayer
 	loadmem wObject1Palette, 0
-	variablesprite SPRITE_COPYCAT, SPRITE_DAWN
+	variablesprite SPRITE_COPYCAT, SPRITE_PLAYER_WALK
 	special RefreshSprites
 	showtext CopycatThanks2Text
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
