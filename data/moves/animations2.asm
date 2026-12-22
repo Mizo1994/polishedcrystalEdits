@@ -3927,8 +3927,8 @@ BattleAnim2_EerieImpulse:
 
 BattleAnim2_CottonGuard:
 	; Barrier's slot for Cotton Guard users: tufts of cotton drift down onto the
-	; user and pile up around it, then it glints from inside the padding
-	anim_2gfx ANIM_GFX_COTTON, ANIM_GFX_SHINE
+	; user and pile up around it into thick padding
+	anim_1gfx ANIM_GFX_COTTON
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_COTTON
 	anim_sound 0, 0, SFX_SWEET_SCENT
 	anim_obj ANIM_OBJ_COTTON_FALL, 32, 72, $0
@@ -3965,20 +3965,7 @@ BattleAnim2_CottonGuard:
 	anim_wait 8
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $1, $0
 	anim_sound 0, 0, SFX_MENU
-	anim_wait 24
-	anim_clearobjs
-	anim_wait 1
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GRAY
-	anim_bgeffect ANIM_BG_CYCLE_MID_OBPALS_GRAY_AND_YELLOW, $0, $0, $0
-	anim_sound 0, 0, SFX_METRONOME
-	anim_obj ANIM_OBJ_GLIMMER, 24, 64, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_GLIMMER, 56, 104, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_GLIMMER, 24, 104, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_GLIMMER, 56, 64, $0
-	anim_wait 32
+	anim_wait 40
 	anim_ret
 
 BattleAnim2_TailGlow:
