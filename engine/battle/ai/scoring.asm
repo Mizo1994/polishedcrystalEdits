@@ -100,6 +100,10 @@ AI_Setup:
 	jr .statup
 
 .not_curse
+	cp EFFECT_DEFENSE_UP_3
+	jr z, .statup
+	cp EFFECT_SP_ATK_UP_3
+	jr z, .statup
 	cp EFFECT_ATTACK_UP
 	jr c, .checkmove
 	cp EFFECT_ATTACK_DOWN
@@ -365,6 +369,8 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_TRICK_ROOM,        AI_Smart_TrickRoom
 	dbw EFFECT_TAILWIND,          AI_Smart_Tailwind
 	dbw EFFECT_FAKE_OUT,          AI_Smart_FakeOut
+	dbw EFFECT_FIRST_IMPRESSION,  AI_Smart_FirstImpression
+	dbw EFFECT_STRENGTH_SAP,      AI_Smart_Heal
 	db -1 ; end
 
 AI_Smart_Sleep:
@@ -1373,6 +1379,20 @@ AI_Smart_FakeOut:
 
 	dec [hl]
 	dec [hl]
+	dec [hl]
+	ret
+
+AI_Smart_FirstImpression:
+; Like Fake Out, it only works on the first turn after entering battle. Encourage
+; it then, unless the player is out of reach.
+	ld a, [wEnemyTurnsTaken]
+	cp 2
+	jmp nc, AIDiscourageMove
+
+	ld a, [wPlayerSubStatus3]
+	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
+	jmp nz, AIDiscourageMove
+
 	dec [hl]
 	ret
 

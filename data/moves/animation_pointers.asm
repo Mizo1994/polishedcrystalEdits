@@ -371,6 +371,14 @@ endc
 	fardw2 BattleAnim2_SappySeed
 	fardw2 BattleAnim2_FreezyFrost
 	fardw2 BattleAnim2_SparklySwirl
+	fardw2 BattleAnim2_PartingShot
+	fardw2 BattleAnim2_FlipTurn
+	fardw2 BattleAnim2_FirstImpression
+	fardw2 BattleAnim2_BodyPress
+	fardw2 BattleAnim2_StrengthSap
+	fardw2 BattleAnim2_EerieImpulse
+	fardw2 BattleAnim2_CottonGuard
+	fardw2 BattleAnim2_TailGlow
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

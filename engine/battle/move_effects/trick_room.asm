@@ -1,25 +1,5 @@
 BattleCommand_trickroom:
-	call AnimateCurrentMove
-
-	ld hl, wTrickRoom
-	ld a, [hl]
-	and a
-	ld [hl], 5
-	jr z, .new_trick_room
-	ld [hl], 0
-
-	ld hl, TrickRoomEndedText
-	jmp StdBattleTextbox
-
-.new_trick_room
-	ld hl, TrickRoomText
-	call StdBattleTextbox
-	ldh a, [hBattleTurn]
-	push af
-	call HandleRoomService
-	pop af
-	ldh [hBattleTurn], a
-	ret
+	farjp TrickRoomEffect
 
 HandleRoomService:
 	call SetFastestTurn

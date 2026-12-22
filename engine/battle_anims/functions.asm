@@ -122,6 +122,8 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_MoveWaveToTargetFromParam
 	dw BattleAnimFunction_TailwindFeather
 	dw BattleAnimFunction_SwayToTarget
+	dw BattleAnimFunction_PressDown
+	dw BattleAnimFunction_UserAnger
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -3724,6 +3726,46 @@ BattleAnimFunction_SwayToTarget:
 	ld hl, BATTLEANIMSTRUCT_YOFFSET
 	add hl, bc
 	ld [hl], a
+	ret
+
+BattleAnimFunction_PressDown:
+; Comes down steadily (2.5 pixels per frame) until the animation clears it, starting
+; at the Y offset given by the param
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	and a
+	jr nz, .fall
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	ret
+
+.fall
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	inc [hl]
+	inc [hl]
+	rrca
+	ret nc
+	inc [hl]
+	ret
+
+BattleAnimFunction_UserAnger:
+; Stays where it was placed for the player, but at the top left of the enemy,
+; since mirroring the player's position would put it behind the enemy
+	ldh a, [hBattleTurn]
+	and a
+	ret z
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	ld a, 78 ; mirrored on the enemy's turn
+	ld [hli], a
+	ld [hl], 100 ; BATTLEANIMSTRUCT_YCOORD
 	ret
 
 BattleAnimFunction_SafeguardProtect:
