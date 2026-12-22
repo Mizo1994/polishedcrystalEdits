@@ -4062,6 +4062,11 @@ BattleCommand_damagestats:
 	call GetBattleVar
 	cp EFFECT_FOUL_PLAY
 	jr z, .foul_play
+	; Body Press uses the user's Defense
+	cp EFFECT_BODY_PRESS
+	jr nz, .not_body_press
+	ld hl, wBattleMonDefense
+.not_body_press
 	call GetUserMonAttr
 	call GetFutureSightUser
 	jr z, .atk_ok
@@ -4428,6 +4433,8 @@ BattleCommand_damagecalc:
 	jr z, .psyshock_mod
 	cp EFFECT_FOUL_PLAY
 	jr z, .foul_play_mod
+	cp EFFECT_BODY_PRESS
+	jr z, .body_press_mod
 	ld a, BATTLE_VARS_MOVE_CATEGORY
 	call GetBattleVar
 	cp SPECIAL
@@ -4445,6 +4452,12 @@ BattleCommand_damagecalc:
 	ld hl, wEnemyAtkLevel
 	ld de, wPlayerAtkLevel
 	call ApplyStatBoostDamage
+	jr .defense_mod
+.body_press_mod
+	; The user's own Defense stages count instead of its Attack stages
+	ld hl, wPlayerDefLevel
+	ld de, wEnemyDefLevel
+	call ApplyStatBoostDamageAfterUnaware
 	jr .defense_mod
 .psyshock_mod
 	call ApplySpecialAttackBoosts

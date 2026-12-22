@@ -1,0 +1,60 @@
+; Foul Play is a shared move slot: Body Press (Fighting, 80 power) for these
+; Pokemon. It uses the user's Defense instead of its Attack.
+
+BodyPressUsers:
+	dp BLASTOISE
+	dp NIDOQUEEN
+	dp NIDOKING
+	dp JIGGLYPUFF
+	dp WIGGLYTUFF
+	dp GRAVELER, PLAIN_FORM
+	dp GOLEM
+	dp SLOWBRO
+	dp ONIX
+	dp HYPNO
+	dp LICKITUNG
+	dp RHYHORN
+	dp RHYDON
+	dp TAUROS, PALDEAN_FORM
+	dp TAUROS, TAUROS_PALDEAN_FIRE_FORM
+	dp TAUROS, TAUROS_PALDEAN_WATER_FORM
+	dp LAPRAS
+	dp SNORLAX
+	dp DRAGONITE
+	dp MEW
+	dp MEGANIUM
+	dp SUDOWOODO
+	dp WOOPER, PALDEAN_FORM
+	dp QUAGSIRE
+	dp FORRETRESS
+	dp STEELIX
+	dp MANTINE
+	dp SKARMORY
+	dp DONPHAN
+	dp MILTANK
+	dp TYRANITAR
+	dp MAGNEZONE
+	dp LICKILICKY
+	dp RHYPERIOR
+	dp MAMOSWINE
+	dp URSALUNA
+	dp DUDUNSPARCE
+	dp CLODSIRE
+	dp TORKOAL
+	dp METAGROSS
+	dp BAXCALIBUR
+	dp APPLETUN
+	dp FALINKS
+	dp GOODRA
+	dp ABOMASNOW
+	dp AVALUGG
+	dp MUDSDALE
+	dp ARON
+	dp LAIRON
+	dp AGGRON
+	dp NUMEL
+	dp CAMERUPT
+	dp BEWEAR
+	dp SWAMPERT
+	dp KOMMO_O
+	dw 0

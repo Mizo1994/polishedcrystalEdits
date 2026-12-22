@@ -162,6 +162,17 @@ GetMonSubmenuItems:
 	jr nc, .next
 	jr .add_item
 .not_fresh_snack
+	; Teleport is not a field move for Parting Shot users
+	cp TELEPORT
+	jr nz, .not_teleport
+	push bc
+	push hl
+	farcall CheckCurPartyMonIsPartingShotUser
+	pop hl
+	pop bc
+	jr c, .next
+	jr .add_item
+.not_teleport
 	; Dig is not a field move for Phantom Force users
 	cp DIG_PHANTOM_FORCE_DIVE
 	jr nz, .add_item

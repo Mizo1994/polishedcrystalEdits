@@ -1,5 +1,6 @@
 ; Barrier is a shared move slot: "Iron Defense" (Steel animation) for the first
-; list, "Acid Armor" for the second, plain Barrier for everyone else.
+; list, "Acid Armor" for the second, "Cotton Guard" (Grass, raises Defense by
+; three stages) for the third, plain Barrier for everyone else.
 
 IronDefenseUsers:
 	dp MAWILE
@@ -98,4 +99,17 @@ AcidArmorUsers:
 	dp GLIMMET
 	dp GLIMMORA
 	dp TOXTRICITY ; only the Low Key Form learns it
+	dw 0
+
+CottonGuardUsers:
+	dp MAREEP
+	dp FLAAFFY
+	dp AMPHAROS
+	dp BUNEARY
+	dp LOPUNNY
+	dp JUMPLUFF ; not Hoppip or Skiploom
+	dp SWABLU
+	dp ALTARIA
+	dp COTTONEE
+	dp WHIMSICOTT
 	dw 0

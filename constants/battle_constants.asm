@@ -86,6 +86,11 @@ DEF MOVE_CHANCE   rb ; 6
 DEF MOVE_CATEGORY rb ; 7
 DEF MOVE_LENGTH EQU _RS
 
+; power of moves that differ from the one whose slot they share (see
+; AdjustBattleMoveType and GetTempMonMovePower)
+DEF FIRST_IMPRESSION_POWER EQU 90 ; Fake Out's slot
+DEF BODY_PRESS_POWER       EQU 80 ; Foul Play's slot
+
 ; stat constants
 ; indexes for:
 ; - wPlayerStats and wEnemyStats (see wram.asm)

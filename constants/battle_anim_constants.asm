@@ -425,6 +425,12 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_BIG_BUBBLE
 	const ANIM_OBJ_FROST_CLOUD
 	const ANIM_OBJ_FALLING_ICE
+	const ANIM_OBJ_EXCLAMATION
+	const ANIM_OBJ_BODY_PRESS
+	const ANIM_OBJ_BULK_DOWN
+	const ANIM_OBJ_USER_ANGER
+	const ANIM_OBJ_COTTON_FALL
+	const ANIM_OBJ_COTTON_GUARD
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -538,6 +544,8 @@ DEF NUM_ANIM_OBJS EQU const_value
 	const BATTLEANIMFUNC_WAVE_TO_TARGET_FROM_PARAM
 	const BATTLEANIMFUNC_TAILWIND_FEATHER
 	const BATTLEANIMFUNC_SWAY_TO_TARGET
+	const BATTLEANIMFUNC_PRESS_DOWN
+	const BATTLEANIMFUNC_USER_ANGER
 DEF NUM_BATTLEANIMFUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)
@@ -819,8 +827,9 @@ DEF BATTLEANIMFRAMESET_GRASSWHISTLE_LEAF EQU BATTLEANIMFRAMESET_B1
 DEF BATTLEANIMFRAMESET_SPELLBIND_WAND EQU BATTLEANIMFRAMESET_53
 DEF BATTLEANIMFRAMESET_SPELLBIND_CIRCLE EQU BATTLEANIMFRAMESET_55
 DEF BATTLEANIMFRAMESET_SPELLBIND_LIGHT EQU BATTLEANIMFRAMESET_62
-; 90 was only reachable from the unused Lock-On object
+; 90 and 91 were only reachable from the unused Lock-On object
 DEF BATTLEANIMFRAMESET_GEAR EQU BATTLEANIMFRAMESET_90
+DEF BATTLEANIMFRAMESET_BULK_DOWN EQU BATTLEANIMFRAMESET_91
 
 ; Frameset IDs must fit in one byte. These framesets had the same frames as an
 ; existing one, so they share its ID instead of taking a slot of their own.
@@ -1316,6 +1325,8 @@ DEF NUM_ANIM_BGS EQU const_value - 1
 	const ANIM_GFX_SPELLBIND
 	const ANIM_GFX_GEAR
 	const ANIM_GFX_BIG_BUBBLE
+	const ANIM_GFX_EXCLAMATION
+	const ANIM_GFX_COTTON
 DEF NUM_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)
@@ -1428,6 +1439,8 @@ DEF NUM_BG_EFFECTS EQU 5 ; see wActiveBGEffects
 	const PAL_BTLCUSTOM_DREEPY           ; 46
 	const PAL_BTLCUSTOM_GRASSWHISTLE     ; 47
 	const PAL_BTLCUSTOM_SPELLBIND        ; 48
+	const PAL_BTLCUSTOM_EXCLAMATION      ; 49
+	const PAL_BTLCUSTOM_COTTON           ; 4a
 DEF NUM_CUSTOM_BATTLE_PALETTES EQU const_value
 
 DEF PAL_BTLCUSTOM_DEFAULT EQU -1

@@ -215,8 +215,7 @@ endr
 	inc a
 	ld [hl], a
 
-	ld hl, Moves + MOVE_POWER
-	call GetCurMoveProperty
+	farcall GetTempMonMovePower
 	hlcoord 3, 13
 	cp 2
 	jr c, .no_power
