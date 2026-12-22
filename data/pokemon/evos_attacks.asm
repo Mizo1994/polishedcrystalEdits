@@ -3774,7 +3774,7 @@ endc
 	learnset 1, WATER_GUN ; evolution move
 	learnset 1, GROWTH_WORK_UP
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
-	learnset 1, CAPTIVATE ; egg move of its line
+	learnset 1, CAPTIVATE ; relearnable only
 	learnset 1, WING_ATTACK ; Covet
 	learnset 5, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 9, DOUBLE_KICK ; Baby-Doll Eyes → LGPE move
@@ -3828,7 +3828,7 @@ endc
 	learnset 1, EMBER ; evolution move
 	learnset 1, GROWTH_WORK_UP
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
-	learnset 1, CAPTIVATE ; egg move of its line
+	learnset 1, CAPTIVATE ; relearnable only
 	learnset 1, WING_ATTACK ; Covet
 	learnset 5, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 9, DOUBLE_KICK ; Baby-Doll Eyes → LGPE move
@@ -5306,7 +5306,7 @@ endc
 	learnset 1, CONFUSION ; evolution move
 	learnset 1, GROWTH_WORK_UP
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
-	learnset 1, CAPTIVATE ; egg move of its line
+	learnset 1, CAPTIVATE ; relearnable only
 	learnset 1, WING_ATTACK ; Covet
 	learnset 5, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 9, DOUBLE_KICK ; Baby-Doll Eyes → LGPE move
@@ -5335,7 +5335,7 @@ endc
 	learnset 1, GROWTH_WORK_UP
 	learnset 1, TAUNT
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
-	learnset 1, CAPTIVATE ; egg move of its line
+	learnset 1, CAPTIVATE ; relearnable only
 	learnset 1, WING_ATTACK ; Covet
 	learnset 5, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 9, DOUBLE_KICK ; Baby-Doll Eyes → LGPE move
@@ -7080,7 +7080,7 @@ endc
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 1, RAZOR_LEAF ; evolution move
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
-	learnset 1, CAPTIVATE ; egg move of its line
+	learnset 1, CAPTIVATE ; relearnable only
 	learnset 1, WING_ATTACK ; Covet
 	learnset 5, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 9, DOUBLE_KICK ; Baby-Doll Eyes → LGPE move
@@ -7109,7 +7109,7 @@ endc
 	learnset 1, ICY_WIND ; evolution move
 	learnset 1, GROWTH_WORK_UP
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
-	learnset 1, CAPTIVATE ; egg move of its line
+	learnset 1, CAPTIVATE ; relearnable only
 	learnset 1, WING_ATTACK ; Covet
 	learnset 5, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 9, DOUBLE_KICK ; Baby-Doll Eyes → LGPE move
