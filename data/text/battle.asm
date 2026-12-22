@@ -619,6 +619,18 @@ BattleText_TheMoveIsTaunted:
 	cont "taunt!"
 	prompt
 
+TighteningFocusText:
+	text "<USER>"
+	line "is tightening its"
+	cont "focus!"
+	prompt
+
+LostFocusText:
+	text "<USER>"
+	line "lost its focus and"
+	cont "couldn't move!"
+	prompt
+
 HurtBySpellbindText:
 	text "<USER>"
 	line "was hurt by the"

@@ -34,7 +34,7 @@ _CheckContactMove::
 	farcall CheckUserIsAccelerockUser
 .ice_shard_contact
 	ld a, ICE_SHARD_BULLET_PUNCH
-	jr nc, .not_shadow_bone
+	jmp nc, .not_shadow_bone
 	ld a, STOMP_DIRE_CLAW
 	jr .not_shadow_bone
 .not_ice_shard
@@ -55,8 +55,11 @@ _CheckContactMove::
 .not_crabhammer
 	cp PETAL_DANCE_AEROBLAST
 	jr nz, .not_petal_dance
-	; Petal Dance makes contact, Aeroblast (its slot for AeroblastUsers) doesn't
+	; Petal Dance makes contact, Aeroblast and Heat Wave (its slot for
+	; AeroblastUsers and HeatWaveUsers) don't
 	farcall CheckUserIsAeroblastUser
+	ret c
+	farcall CheckUserIsHeatWaveUser
 	ret c
 	ld a, PETAL_DANCE_AEROBLAST
 	jr .not_shadow_bone

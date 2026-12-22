@@ -1,6 +1,7 @@
 WindMoves::
-; Silver Wind and Ominous Wind share AncientPower's slot, so they are
-; checked by species in CheckUserMoveIsWindVariant instead of listed here.
+; Silver Wind and Ominous Wind share AncientPower's slot and Heat Wave shares
+; Petal Dance's, so they are checked by species in CheckUserMoveIsWindVariant
+; instead of listed here.
 	db BLIZZARD
 	db GUST
 	db HURRICANE

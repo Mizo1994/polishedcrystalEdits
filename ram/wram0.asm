@@ -568,7 +568,7 @@ wEnemyStealthRock:: db ; see wPlayerStealthRock
 wLastPlayerMove:: db
 wLastEnemyMove:: db
 
-wEnemyUsingItem:: db
+wTookAttackDamage:: db ; nonzero if an attack took HP this turn (see FocusPunchEffect)
 
 wPlayerFutureSightCount:: db
 wEnemyFutureSightCount:: db

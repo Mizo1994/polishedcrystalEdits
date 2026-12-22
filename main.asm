@@ -188,6 +188,7 @@ INCLUDE "engine/battle/move_effects/stealth_rock.asm"
 INCLUDE "engine/battle/move_effects/partner_hit.asm"
 INCLUDE "engine/battle/move_effects/parting_shot.asm"
 INCLUDE "engine/battle/move_effects/strength_sap.asm"
+INCLUDE "engine/battle/move_effects/focus_punch.asm"
 INCLUDE "engine/battle/move_effects/trick_room_effect.asm"
 
 

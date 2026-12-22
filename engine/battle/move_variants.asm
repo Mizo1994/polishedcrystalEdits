@@ -95,6 +95,8 @@ INCLUDE "data/pokemon/body_press_users.asm"
 INCLUDE "data/pokemon/strength_sap_users.asm"
 INCLUDE "data/pokemon/eerie_impulse_users.asm"
 INCLUDE "data/pokemon/tail_glow_users.asm"
+INCLUDE "data/pokemon/heat_wave_users.asm"
+INCLUDE "data/pokemon/focus_punch_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -366,6 +368,20 @@ CheckUserIsTropKickUser::
 	ld hl, TropKickUsers
 	jr _CheckMoveUserInList
 
+CheckUserIsHeatWaveUser::
+; Carry if the Pokemon using the current move is a Heat Wave user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, HeatWaveUsers
+	jr _CheckMoveUserInList
+
+CheckUserIsFocusPunchUser::
+; Carry if the Pokemon using the current move is a Focus Punch user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, FocusPunchUsers
+	jr _CheckMoveUserInList
+
 CheckUserIsSpiritBreakUser::
 ; Carry if the Pokemon using the current move is a Spirit Break user.
 ; Preserves bc, de and hl.
@@ -386,6 +402,19 @@ _CheckMoveUserInList:
 	pop de
 	pop hl
 	ret
+
+GetUserMoveEffect::
+; Effect of move a as used by the Pokemon whose turn it is, for Sleep Talk.
+; Only variants with an effect in SleepTalkExcepts matter.
+	cp CEASELESS_EDGE_STONE_AXE
+	jr nz, .base
+	call CheckUserIsFocusPunchUser
+	ld a, EFFECT_FOCUS_PUNCH
+	ret c
+	ld a, CEASELESS_EDGE_STONE_AXE
+.base
+	ld hl, Moves + MOVE_EFFECT
+	jmp GetMoveProperty
 
 CheckUserIsAeroblastUser::
 ; Carry if the Pokemon using the current move is an Aeroblast user.
@@ -587,6 +616,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp PETAL_DANCE_AEROBLAST
 	call z, .Aeroblast
+	ld a, [wNamedObjectIndex]
+	cp CEASELESS_EDGE_STONE_AXE
+	call z, .FocusPunch
 	ld a, [wNamedObjectIndex]
 	cp FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	call z, .Boomburst
@@ -947,10 +979,39 @@ AdjustBattleMoveType:
 .Aeroblast:
 ; Petal Dance's slot used as Aeroblast: a plain single hit, with no rampage or
 ; confusion. Preserves de.
+	ld a, d
+	cp FIRE
+	jr z, .HeatWave
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVarAddr
 	ld [hl], EFFECT_NORMAL_HIT
 	ret
+
+.HeatWave:
+; Petal Dance's slot used as Heat Wave (the Fire-type variant): weaker, but burns
+; 10% of the time.
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], HEAT_WAVE_POWER
+	lb de, EFFECT_BURN_HIT, 10
+	jp .SetEffect
+
+.FocusPunch:
+; Ceaseless Edge's slot used as Focus Punch (the Fighting-type variant) has its
+; own effect and power. Neither that nor Stone Axe is special like Dark-type moves
+; are with the physical/special split off.
+	push de
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVarAddr
+	pop de
+	ld [hl], PHYSICAL
+	ld a, d
+	cp FIGHTING
+	ret nz
+	push de
+	lb de, EFFECT_FOCUS_PUNCH, FOCUS_PUNCH_POWER
+	jp .SetEffectAndPower
 
 .SacredFire:
 ; Power Whip's slot used as Sacred Fire: a 50% chance to burn. Megahorn users
@@ -1018,6 +1079,9 @@ MoveStatVariants:
 	db CEASELESS_EDGE_STONE_AXE
 	dw StoneAxeUsers
 	db ROCK, 0
+	db CEASELESS_EDGE_STONE_AXE
+	dw FocusPunchUsers
+	db FIGHTING, 100
 	db SCARY_FACE_STRING_SHOT
 	dw StringShotUsers
 	db BUG, 95
@@ -1117,6 +1181,9 @@ MoveStatVariants:
 	db PETAL_DANCE_AEROBLAST
 	dw AeroblastUsers
 	db FLYING, 90
+	db PETAL_DANCE_AEROBLAST
+	dw HeatWaveUsers
+	db FIRE, 90
 	db HYDRO_PUMP_ARMOR_CANNON
 	dw ArmorCannonUsers
 	db FIRE, 100
@@ -1615,7 +1682,8 @@ CheckHighCritMove::
 ; does, except as Shadow Bone or High Horsepower; Petal Dance's
 ; slot does only as Aeroblast; Drill Peck's slot does, except as Meteor Mash or
 ; Raging Bull; Flame Charge's slot does only as Esper Wing; Mud-Slap's slot
-; does only as Twin Beam; Icicle Crash's slot does only as Blaze Kick.
+; does only as Twin Beam; Icicle Crash's slot does only as Blaze Kick;
+; Ceaseless Edge's slot does, except as Focus Punch.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp FLAME_CHARGE_ESPER_WING
@@ -1646,6 +1714,12 @@ CheckHighCritMove::
 	ccf
 	ret
 .not_drill_peck
+	cp CEASELESS_EDGE_STONE_AXE
+	jr nz, .not_ceaseless_edge
+	call CheckUserIsFocusPunchUser
+	ccf
+	ret
+.not_ceaseless_edge
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	scf
 	ret nz
@@ -2012,12 +2086,15 @@ CheckUserMoveIsMirrorShot::
 
 CheckUserMoveIsWindVariant::
 ; Carry if the user's current move is AncientPower's slot used as Silver Wind
-; or Ominous Wind (wind moves; see WindMoves). Preserves bc, de and hl.
+; or Ominous Wind, or Petal Dance's slot used as Heat Wave (wind moves; see
+; WindMoves). Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
+	cp PETAL_DANCE_AEROBLAST
+	jr z, .petal_dance
 	cp ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	jr nz, .no
 	call CheckUserMoveIsSound.GetUserSpecies
@@ -2027,6 +2104,11 @@ CheckUserMoveIsWindVariant::
 	pop bc
 	jr c, .done
 	ld hl, OminousWindUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr .done
+.petal_dance
+	call CheckUserMoveIsSound.GetUserSpecies
+	ld hl, HeatWaveUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr .done
 .no
@@ -2112,6 +2194,10 @@ GetTempMonMoveCategory::
 	ld a, [wCurMove]
 	ld e, SPECIAL
 	cp SEISMIC_TOSS_NIGHT_SHADE
+	jr z, .check
+	; Stone Axe and Focus Punch, even with the physical/special split off
+	ld e, PHYSICAL
+	cp CEASELESS_EDGE_STONE_AXE
 	jr z, .check
 	call GetSpiritBreakCategory
 	jr nz, .keep
@@ -2252,6 +2338,20 @@ GetTempMonMovePower::
 	jr z, .variant
 	cp FOUL_PLAY
 	ld b, BODY_PRESS_POWER
+	jr z, .variant
+	cp PETAL_DANCE_AEROBLAST
+	jr z, .petal_dance
+	cp CEASELESS_EDGE_STONE_AXE
+	jr nz, .base
+	ld a, d
+	cp FIGHTING ; Stone Axe is as strong as Ceaseless Edge
+	ld b, FOCUS_PUNCH_POWER
+	jr z, .variant
+	jr .base
+.petal_dance
+	ld a, d
+	cp FIRE ; Aeroblast is as strong as Petal Dance
+	ld b, HEAT_WAVE_POWER
 	jr z, .variant
 .base
 	ld hl, Moves + MOVE_POWER
@@ -2407,6 +2507,8 @@ MoveNameVariants:
 	dw WorkUpUsers, .WorkUp
 	db CEASELESS_EDGE_STONE_AXE
 	dw StoneAxeUsers, .StoneAxe
+	db CEASELESS_EDGE_STONE_AXE
+	dw FocusPunchUsers, .FocusPunch
 	db SCARY_FACE_STRING_SHOT
 	dw StringShotUsers, .StringShot
 	db SCARY_FACE_STRING_SHOT
@@ -2471,6 +2573,8 @@ MoveNameVariants:
 	dw HighHorsepowerUsers, .HighHorsepower
 	db PETAL_DANCE_AEROBLAST
 	dw AeroblastUsers, .Aeroblast
+	db PETAL_DANCE_AEROBLAST
+	dw HeatWaveUsers, .HeatWave
 	db HYDRO_PUMP_ARMOR_CANNON
 	dw ArmorCannonUsers, .ArmorCannon
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
@@ -2686,6 +2790,8 @@ MoveNameVariants:
 .EerieImpulse: db "EerieImpulse@"
 .CottonGuard: db "Cotton Guard@"
 .TailGlow:    db "Tail Glow@"
+.HeatWave:    db "Heat Wave@"
+.FocusPunch:  db "Focus Punch@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
 .BulletPunch: db "Bullet Punch@"
@@ -2969,7 +3075,12 @@ GetScaryFaceFormIndex::
 	jr GetListMovesFormIndex
 
 GetCeaselessEdgeFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Ceaseless Edge, 1 Stone Axe.
+; Uses wListMovesSpecies/Form. Returns a = 0 Ceaseless Edge, 1 Stone Axe,
+; 2 Focus Punch.
+	ld hl, FocusPunchUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
 	ld hl, StoneAxeUsers
 	jr GetListMovesFormIndex
 
@@ -2979,7 +3090,12 @@ GetZapCannonFormIndex::
 	jr GetListMovesFormIndex
 
 GetPetalDanceFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Petal Dance, 1 Aeroblast.
+; Uses wListMovesSpecies/Form. Returns a = 0 Petal Dance, 1 Aeroblast,
+; 2 Heat Wave.
+	ld hl, HeatWaveUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
 	ld hl, AeroblastUsers
 	jr GetListMovesFormIndex
 
@@ -3348,9 +3464,14 @@ CheckBattleAnimSubstitution::
 	ld hl, WorkUpUsers
 	jp z, .check_species_list
 	cp CEASELESS_EDGE_STONE_AXE
+	jr nz, .not_ceaseless_edge
 	ld de, ANIM_STONE_AXE
 	ld hl, StoneAxeUsers
-	jp z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_FOCUS_PUNCH
+	ld hl, FocusPunchUsers
+	jp .check_species_list
+.not_ceaseless_edge
 	cp SCARY_FACE_STRING_SHOT
 	jr nz, .not_scary_face
 	; Scary Face's slot is String Shot or Toxic Thread
@@ -3400,9 +3521,14 @@ CheckBattleAnimSubstitution::
 	jp .check_species_list
 .not_crabhammer
 	cp PETAL_DANCE_AEROBLAST
+	jr nz, .not_petal_dance
 	ld de, ANIM_AEROBLAST
 	ld hl, AeroblastUsers
-	jp z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_HEAT_WAVE
+	ld hl, HeatWaveUsers
+	jp .check_species_list
+.not_petal_dance
 	cp DIG_PHANTOM_FORCE_DIVE
 	jr nz, .not_dig
 	ld de, ANIM_PHANTOM_FORCE

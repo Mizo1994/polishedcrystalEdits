@@ -2523,3 +2523,27 @@ FirstImpression:
 	postfainteffects
 	posthiteffects
 	endmove
+
+FocusPunch:
+; Ceaseless Edge's slot for Focus Punch users: the user loses its focus if it was
+; hit earlier in the turn
+	checkobedience
+	focuspunch
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	posthiteffects
+	endmove

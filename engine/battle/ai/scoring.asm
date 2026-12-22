@@ -371,6 +371,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_FAKE_OUT,          AI_Smart_FakeOut
 	dbw EFFECT_FIRST_IMPRESSION,  AI_Smart_FirstImpression
 	dbw EFFECT_STRENGTH_SAP,      AI_Smart_Heal
+	dbw EFFECT_FOCUS_PUNCH,       AI_Smart_FocusPunch
 	db -1 ; end
 
 AI_Smart_Sleep:
@@ -1393,6 +1394,25 @@ AI_Smart_FirstImpression:
 	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
 	jmp nz, AIDiscourageMove
 
+	dec [hl]
+	ret
+
+AI_Smart_FocusPunch:
+; Focus Punch fails if the player hits us first, so only use it if we're behind a
+; Substitute or the player is unlikely to act this turn. Greatly encourage it then.
+	ld a, [wEnemySubStatus4]
+	bit SUBSTATUS_SUBSTITUTE, a
+	jr nz, .encourage
+	ld a, [wPlayerSubStatus4]
+	bit SUBSTATUS_RECHARGE, a
+	jr nz, .encourage
+	ld a, [wBattleMonStatus]
+	and 1 << FRZ | SLP_MASK
+	jmp z, AIDiscourageMove
+
+.encourage
+	dec [hl]
+	dec [hl]
 	dec [hl]
 	ret
 

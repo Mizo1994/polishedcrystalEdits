@@ -6,4 +6,5 @@ SleepTalkExcepts:
 	db EFFECT_SLEEP_TALK
 	db EFFECT_SOLAR_BEAM
 	db EFFECT_FLY
+	db EFFECT_FOCUS_PUNCH
 	db -1

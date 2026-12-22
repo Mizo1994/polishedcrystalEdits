@@ -4083,6 +4083,74 @@ BattleAnim2_CottonGuard:
 	anim_wait 40
 	anim_ret
 
+BattleAnim2_HeatWave:
+	; Petal Dance's slot for Heat Wave users: a scorching wind streams from the
+	; user, then whirls around the target and burns it
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ATTACK ; orange to dark red
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_FIRE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
+	anim_4gfx ANIM_GFX_SPEED, ANIM_GFX_HAZE, ANIM_GFX_WIND, ANIM_GFX_FIRE
+	anim_sound 0, 0, SFX_RAZOR_WIND
+.loop
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 76, $4
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 56, 92, $5
+	anim_wait 4
+	anim_sound 6, 2, SFX_EMBER
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 64, 84, $4
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 96, $4
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 56, 86, $5
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 64, 100, $4
+	anim_wait 4
+	anim_loop 4, .loop
+	anim_wait 8
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_BURNED, 116, 52, $10
+	anim_obj ANIM_OBJ_BURNED, 148, 52, $90
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $1, $0
+.gust
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_GUST, -15, 0,   9, 0, $0
+	anim_wait 3
+	anim_sound 0, 1, SFX_EMBER
+	anim_wait 3
+	anim_loop 6, .gust
+	anim_wait 24
+	anim_ret
+
+BattleAnim2_FocusPunch:
+	; Ceaseless Edge's slot for Focus Punch users: energy gathers in the user,
+	; then everything goes into a single blow
+	anim_2gfx ANIM_GFX_CHARGE, ANIM_GFX_HIT
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+	anim_sound 0, 0, SFX_SWORDS_DANCE
+.focus
+	anim_obj ANIM_OBJ_TINY_RISING_ORB, 56, 90, $30
+	anim_wait 4
+	anim_obj ANIM_OBJ_TINY_RISING_ORB, 40, 90, $20
+	anim_wait 4
+	anim_obj ANIM_OBJ_TINY_RISING_ORB, 60, 106, $10
+	anim_wait 4
+	anim_loop 2, .focus
+	anim_wait 8
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_clearobjs
+	anim_wait 8
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_PUNCH, 136, 56, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $6, $2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $38, $4, $0
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_wait 16
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_HIT_YFIX, 116, 64, $0
+	anim_obj ANIM_OBJ_HIT_YFIX, 156, 48, $0
+	anim_wait 32
+	anim_ret
+
 BattleAnim2_TailGlow:
 	; Quiver Dance's slot for Tail Glow users: in the dark, a light on the user
 	; blinks three times, then stays lit as energy rises from its flashing body

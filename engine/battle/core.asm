@@ -152,7 +152,7 @@ BattleTurn:
 	ld [wBattlePlayerAction], a
 	ld [wPlayerSwitchTarget], a
 	ld [wEnemySwitchTarget], a
-	ld [wEnemyUsingItem], a
+	ld [wTookAttackDamage], a
 	ld [wCurDamage], a
 	ld [wCurDamage + 1], a
 
@@ -193,6 +193,7 @@ BattleTurn:
 	inc a
 	ldh [hBattleTurn], a
 	ld [wEnemyGoesFirst], a
+	farcall StartFocusPunches
 	call .do_move
 	ret nz
 	ld a, [wEnemyGoesFirst]
@@ -1844,6 +1845,8 @@ LeppaRestorePP:
 
 DealDamageToOpponent:
 ; ONLY runs from attacking damage.
+	ld a, TRUE
+	ld [wTookAttackDamage], a
 	call GetOpponentIgnorableAbility
 	cp BERSERK
 	jr z, .berserk

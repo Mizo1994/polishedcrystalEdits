@@ -1,0 +1,76 @@
+; Petal Dance is a shared move slot: Heat Wave (Fire, 95 power, 90% accurate, may
+; burn) for these Pokemon. None of them can learn Petal Dance. See also
+; AeroblastUsers.
+
+HeatWaveUsers:
+	dp PIDGEY
+	dp PIDGEOTTO
+	dp PIDGEOT
+	dp CHARMANDER
+	dp CHARMELEON
+	dp CHARIZARD
+	dp KOFFING
+	dp WEEZING ; all forms
+	dp MOLTRES, PLAIN_FORM
+	dp VOLCARONA
+	dp TORKOAL
+	dp VULPIX, PLAIN_FORM
+	dp NINETALES, PLAIN_FORM
+	dp PONYTA, PLAIN_FORM
+	dp RAPIDASH, PLAIN_FORM
+	dp FARFETCH_D, PLAIN_FORM
+	dp MAGBY
+	dp MAGMAR
+	dp MAGMORTAR
+	dp CYNDAQUIL
+	dp QUILAVA
+	dp TYPHLOSION ; all forms
+	dp HOOTHOOT
+	dp NOCTOWL
+	dp ZUBAT
+	dp GOLBAT
+	dp CROBAT
+	dp TOGETIC
+	dp TOGEKISS
+	dp NATU
+	dp XATU
+	dp MURKROW
+	dp HONCHKROW
+	dp SLUGMA
+	dp MAGCARGO
+	dp HOUNDOUR
+	dp HOUNDOOM
+	dp TORCHIC
+	dp COMBUSKEN
+	dp BLAZIKEN
+	dp ENTEI
+	dp HO_OH
+	dp VIBRAVA
+	dp FLYGON
+	dp SWABLU
+	dp ALTARIA
+	dp STARLY
+	dp STARAVIA
+	dp STARAPTOR
+	dp RUFFLET
+	dp BRAVIARY ; all forms
+	dp HYDREIGON
+	dp FENNEKIN
+	dp BRAIXEN
+	dp DELPHOX
+	dp FLETCHLING
+	dp FLETCHINDER
+	dp TALONFLAME
+	dp NOIBAT
+	dp NOIVERN
+	dp LITTEN
+	dp TORRACAT
+	dp INCINEROAR
+	dp SALANDIT
+	dp SALAZZLE
+	dp NUMEL
+	dp CAMERUPT
+	dp CHARCADET
+	dp ARMAROUGE
+	dp CERULEDGE
+	dw 0
