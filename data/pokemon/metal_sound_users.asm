@@ -28,4 +28,6 @@ MetalSoundUsers:
 	dp ELECTABUZZ
 	dp ELECTIVIRE
 	dp ZAPDOS, PLAIN_FORM
+	dp TOXEL
+	dp TOXTRICITY ; both forms
 	dw 0

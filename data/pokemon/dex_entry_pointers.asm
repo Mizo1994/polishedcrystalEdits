@@ -476,6 +476,8 @@ PokedexDataPointerTable:
 	dba HatennaPokedexEntry
 	dba HattremPokedexEntry
 	dba HatterenePokedexEntry
+	dba ToxelPokedexEntry
+	dba ToxtricityPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry
@@ -542,5 +544,6 @@ PokedexDataPointerTable:
 	dba LycanrocMidnightPokedexEntry
 	dba LycanrocDuskPokedexEntry
 	dba FloetteEternalPokedexEntry
+	dba ToxtricityLowKeyPokedexEntry
 
 	assert_table_length NUM_EXT_POKEMON

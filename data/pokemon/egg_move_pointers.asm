@@ -475,6 +475,8 @@ EggSpeciesMovesPointers::
 	dw HatennaEggSpeciesMoves              ; Hatenna
 	dw HatennaEggSpeciesMoves              ; Hattrem
 	dw HatennaEggSpeciesMoves              ; Hatterene
+	dw ToxelEggSpeciesMoves                ; Toxel
+	dw ToxelEggSpeciesMoves                ; Toxtricity
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)
@@ -541,5 +543,6 @@ EggSpeciesMovesPointers::
 	dw RockruffEggSpeciesMoves             ; Lycanroc (Midnight Form)
 	dw RockruffEggSpeciesMoves             ; Lycanroc (Dusk Form)
 	dw FlabebeEggSpeciesMoves              ; Floette (Eternal Flower)
+	dw ToxelEggSpeciesMoves                ; Toxtricity (Low Key)
 
 	assert_table_length NUM_EXT_POKEMON

@@ -5176,6 +5176,26 @@ HatterenePokedexEntry::
 	next "tentacle tears"
 	next "loud foes apart.@"
 
+SECTION "ToxelPokedexEntry", ROMX
+ToxelPokedexEntry::
+	db "Baby@"
+	text "It stores poison in"
+	next "a sac and lets it"
+	next "out from its skin."
+	page "Touching it makes"
+	next "your body tingle"
+	next "and go numb.@"
+
+SECTION "ToxtricityPokedexEntry", ROMX
+ToxtricityPokedexEntry::
+	db "Punk@"
+	text "It strums the claws"
+	next "on its chest like a"
+	next "guitar to make its"
+	page "electricity. It is"
+	next "short-tempered and"
+	next "quick to attack.@"
+
 SECTION "LycanrocMidnightPokedexEntry", ROMX
 LycanrocMidnightPokedexEntry::
 	db "Wolf@"
@@ -5306,3 +5326,13 @@ SeviperPokedexEntry::
 	page "a bitter feud"
 	next "with Zangoose"
 	next "that never ends.@"
+
+SECTION "ToxtricityLowKeyPokedexEntry", ROMX
+ToxtricityLowKeyPokedexEntry::
+	db "Punk@"
+	text "A cool-headed form"
+	next "that looks down on"
+	next "any challenger. It"
+	page "plucks its chest"
+	next "to play deep notes"
+	next "and 15,000 volts.@"

@@ -97,4 +97,5 @@ AcidArmorUsers:
 	dp GOODRA
 	dp GLIMMET
 	dp GLIMMORA
+	dp TOXTRICITY ; only the Low Key Form learns it
 	dw 0

@@ -1883,5 +1883,12 @@ HatennaEggSpeciesMoves:
 	db WISH ; Aromatic Mist → similar move
 	db $ff
 
+ToxelEggSpeciesMoves:
+	dp TOXEL, PLAIN_FORM
+	db FAKE_TEARS_METAL_SOUND ; Metal Sound
+	db PAIN_SPLIT ; Endeavor → similar move
+	db TOXIC_SPIKES ; TM move
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

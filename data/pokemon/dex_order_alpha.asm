@@ -428,7 +428,9 @@ AlphabeticalPokedexOrder:
 	dp TORRACAT
 	dp TOTODILE
 	dp TOXAPEX
+	dp TOXEL
 	dp TOXICROAK
+	dp TOXTRICITY
 	dp TRAPINCH
 	dp TREVENANT
 	dp TYPHLOSION

@@ -2777,6 +2777,16 @@ HattereneFrontpic: INCBIN "gfx/pokemon/hatterene/front.animated.2bpp.lzp"
 HattereneBackpic:  INCBIN "gfx/pokemon/hatterene/back.2bpp.lzp"
 HattereneFrames:   INCLUDE "gfx/pokemon/hatterene/frames.asm"
 
+SECTION "Toxel Pics", ROMX
+ToxelFrontpic: INCBIN "gfx/pokemon/toxel/front.animated.2bpp.lzp"
+ToxelBackpic:  INCBIN "gfx/pokemon/toxel/back.2bpp.lzp"
+ToxelFrames:   INCLUDE "gfx/pokemon/toxel/frames.asm"
+
+SECTION "Toxtricity Pics", ROMX
+ToxtricityFrontpic: INCBIN "gfx/pokemon/toxtricity/front.animated.2bpp.lzp"
+ToxtricityBackpic:  INCBIN "gfx/pokemon/toxtricity/back.2bpp.lzp"
+ToxtricityFrames:   INCLUDE "gfx/pokemon/toxtricity/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"
@@ -2791,6 +2801,11 @@ SECTION "FloetteEternal Pics", ROMX
 FloetteEternalFrontpic: INCBIN "gfx/pokemon/floette_eternal/front.animated.2bpp.lzp"
 FloetteEternalBackpic:  INCBIN "gfx/pokemon/floette_eternal/back.2bpp.lzp"
 FloetteEternalFrames:   INCLUDE "gfx/pokemon/floette_eternal/frames.asm"
+
+SECTION "ToxtricityLowKey Pics", ROMX
+ToxtricityLowKeyFrontpic: INCBIN "gfx/pokemon/toxtricity_low_key/front.animated.2bpp.lzp"
+ToxtricityLowKeyBackpic:  INCBIN "gfx/pokemon/toxtricity_low_key/back.2bpp.lzp"
+ToxtricityLowKeyFrames:   INCLUDE "gfx/pokemon/toxtricity_low_key/frames.asm"
 
 SECTION "Goomy Pics", ROMX
 GoomyFrontpic: INCBIN "gfx/pokemon/goomy/front.animated.2bpp.lzp"

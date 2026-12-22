@@ -517,6 +517,8 @@ INCLUDE "data/pokemon/base_stats/arboliva.asm"
 INCLUDE "data/pokemon/base_stats/hatenna.asm"
 INCLUDE "data/pokemon/base_stats/hattrem.asm"
 INCLUDE "data/pokemon/base_stats/hatterene.asm"
+INCLUDE "data/pokemon/base_stats/toxel.asm"
+INCLUDE "data/pokemon/base_stats/toxtricity.asm"
 	assert_table_length NUM_SPECIES
 
 ; the variant forms do not fit in the same bank (see GetBaseDataPointer)
@@ -588,5 +590,6 @@ INCLUDE "data/pokemon/base_stats/meowstic_female.asm"
 INCLUDE "data/pokemon/base_stats/lycanroc_midnight.asm"
 INCLUDE "data/pokemon/base_stats/lycanroc_dusk.asm"
 INCLUDE "data/pokemon/base_stats/floette_eternal.asm"
+INCLUDE "data/pokemon/base_stats/toxtricity_low_key.asm"
 
 	assert_table_length NUM_EXT_POKEMON - NUM_SPECIES

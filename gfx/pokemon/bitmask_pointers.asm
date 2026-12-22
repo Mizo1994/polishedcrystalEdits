@@ -475,6 +475,8 @@ BitmasksPointers:
 	dw HatennaBitmasks
 	dw HattremBitmasks
 	dw HattereneBitmasks
+	dw ToxelBitmasks
+	dw ToxtricityBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks
@@ -607,5 +609,6 @@ BitmasksPointers:
 	dw LycanrocMidnightBitmasks
 	dw LycanrocDuskBitmasks
 	dw FloetteEternalBitmasks
+	dw ToxtricityLowKeyBitmasks
 
 	assert_table_length NUM_UNIQUE_POKEMON

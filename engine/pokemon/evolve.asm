@@ -306,6 +306,7 @@ endr
 
 	call SetFemaleMeowsticForm
 	call SetLycanrocForm
+	call SetToxtricityForm
 	ld a, [wCurPartyMon]
 	ld hl, wPartyMonNicknames
 	call GetNickname
@@ -728,6 +729,63 @@ SetLycanrocForm:
 	or c
 	ld [wEvolutionNewForm], a
 	ret
+
+SetToxtricityForm:
+; Toxel evolves into Amped (plain) or Low Key Toxtricity depending on its nature
+	ld a, [wEvolutionNewSpecies]
+	cp LOW(TOXTRICITY)
+	ret nz
+	assert HIGH(TOXTRICITY) == 1
+	ld a, [wEvolutionNewForm]
+	bit MON_EXTSPECIES_F, a
+	ret z
+	push hl
+	push bc
+	ld a, [wTempMonNature]
+	and NATURE_MASK
+	ld c, a
+	ld b, 0
+	ld hl, .LowKeyNatures
+	add hl, bc
+	ld a, [hl]
+	pop bc
+	pop hl
+	and a
+	ret z ; Amped Form
+	ld a, [wEvolutionNewForm]
+	and ~FORM_MASK
+	or TOXTRICITY_LOW_KEY_FORM
+	ld [wEvolutionNewForm], a
+	ret
+
+.LowKeyNatures:
+	table_width 1
+	db FALSE ; Hardy
+	db TRUE  ; Lonely
+	db FALSE ; Brave
+	db FALSE ; Adamant
+	db FALSE ; Naughty
+	db TRUE  ; Bold
+	db FALSE ; Docile
+	db TRUE  ; Relaxed
+	db FALSE ; Impish
+	db FALSE ; Lax
+	db TRUE  ; Timid
+	db FALSE ; Hasty
+	db TRUE  ; Serious
+	db FALSE ; Jolly
+	db FALSE ; Naive
+	db TRUE  ; Modest
+	db TRUE  ; Mild
+	db TRUE  ; Quiet
+	db TRUE  ; Bashful
+	db FALSE ; Rash
+	db TRUE  ; Calm
+	db TRUE  ; Gentle
+	db FALSE ; Sassy
+	db TRUE  ; Careful
+	db FALSE ; Quirky
+	assert_table_length NUM_NATURES
 
 SetFemaleMeowsticForm:
 ; a female Espurr evolves into the female form of Meowstic

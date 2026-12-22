@@ -476,4 +476,6 @@ PokemonNames::
 	rawchar "Hatenna@@@"
 	rawchar "Hattrem@@@"
 	rawchar "Hatterene@"
+	rawchar "Toxel@@@@@"
+	rawchar "Toxtricity"
 	assert_table_length NUM_SPECIES + 1

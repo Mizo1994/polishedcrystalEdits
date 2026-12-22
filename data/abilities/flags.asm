@@ -197,4 +197,5 @@ AbilityFlags:
 	abilflag GALE_WINGS
 	abilflag WATER_BUBBLE, IGNORABLE
 	abilflag SUSTAINABILITY
+	abilflag PUNK_ROCK, IGNORABLE
 	assert_table_length NUM_ABILITIES

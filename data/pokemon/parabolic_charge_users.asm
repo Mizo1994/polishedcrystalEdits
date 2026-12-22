@@ -11,4 +11,5 @@ ParabolicChargeUsers:
 	dp GALVANTULA
 	dp CHINCHOU
 	dp LANTURN
+	dp TOXTRICITY ; only the Low Key Form learns it
 	dw 0

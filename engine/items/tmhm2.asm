@@ -612,14 +612,17 @@ GetMoveDesc:
 	jmp .regular
 
 .not_elem_punch
-	cp FIERY_DANCE_LUMINA_CRASH
+	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	jr nz, .not_fiery_dance
-	; Fiery Dance's slot doubles as Lumina Crash
+	; Fiery Dance's slot doubles as Lumina Crash and Overdrive
 	farcall GetFieryDanceFormIndex
 	and a
 	ld hl, FieryDanceDescription
 	ret z
+	dec a
 	ld hl, LuminaCrashDescription
+	ret z
+	ld hl, OverdriveDescription
 	ret
 
 .not_fiery_dance

@@ -482,4 +482,6 @@ PokemonCries::
 	mon_cry CRY_BELLOSSOM,      $120,   $090 ; Hatenna
 	mon_cry CRY_MIME_JR_,       $040,   $100 ; Hattrem
 	mon_cry CRY_MISMAGIUS,     -$060,   $140 ; Hatterene
+	mon_cry CRY_PICHU,         -$040,   $0c0 ; Toxel
+	mon_cry CRY_ELECTIVIRE,     $080,   $120 ; Toxtricity
 	assert_table_length NUM_SPECIES

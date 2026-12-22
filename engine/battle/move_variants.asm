@@ -63,6 +63,7 @@ INCLUDE "data/pokemon/dragon_cheer_users.asm"
 INCLUDE "data/pokemon/meteor_mash_users.asm"
 INCLUDE "data/pokemon/raging_bull_users.asm"
 INCLUDE "data/pokemon/lumina_crash_users.asm"
+INCLUDE "data/pokemon/overdrive_users.asm"
 INCLUDE "data/pokemon/twin_beam_users.asm"
 INCLUDE "data/pokemon/poison_gas_users.asm"
 INCLUDE "data/pokemon/silver_wind_users.asm"
@@ -466,7 +467,7 @@ AdjustBattleMoveType:
 ; them (see MoveStatVariants). Update the move struct being built.
 ; input: [wNamedObjectIndex] = move, c = species, b = form
 	ld a, [wNamedObjectIndex]
-	cp FIERY_DANCE_LUMINA_CRASH
+	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	call z, .LuminaCrash
 	ld a, [wNamedObjectIndex]
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
@@ -480,6 +481,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
+	ld a, [wNamedObjectIndex]
+	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
+	call z, .Overdrive
 	ld a, [wNamedObjectIndex]
 	cp MUD_SLAP_TWIN_BEAM
 	call z, .TwinBeam
@@ -534,6 +538,22 @@ AdjustBattleMoveType:
 .got_lumina_chance
 	ld [hl], 30
 	pop bc
+	ret
+
+.Overdrive:
+; Fiery Dance's slot used as Overdrive: a plain hit with no added effect. Lumina
+; Crash users also get here and keep the effect set above. Preserves de.
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld a, [hl]
+	cp EFFECT_LUMINA_CRASH
+	ret z
+	ld [hl], EFFECT_NORMAL_HIT
+	push de
+	ld de, MOVE_CHANCE - MOVE_EFFECT
+	add hl, de
+	ld [hl], 0
+	pop de
 	ret
 
 .RagingBull:
@@ -814,9 +834,12 @@ MoveStatVariants:
 	db FLARE_BLITZ_WAVE_CRASH
 	dw WaveCrashUsers
 	db WATER, 0
-	db FIERY_DANCE_LUMINA_CRASH
+	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	dw LuminaCrashUsers
 	db PSYCHIC, 0
+	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
+	dw OverdriveUsers
+	db ELECTRIC, 0
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw MeteorAssaultUsers
 	db FIGHTING, 95
@@ -1270,8 +1293,9 @@ CheckUserIsTwinBeamUser::
 CheckUserMoveIsSound::
 ; Carry if the user's current move is a sound move. Sing and Supersonic are
 ; sound moves unless the user uses them as Hypnosis, Confuse Ray or Sweet Kiss.
-; Quiver Dance's slot is a sound move only as Wyvern Cry. Roar's slot is one
-; except as Spellbind.
+; Quiver Dance's slot is a sound move only as Wyvern Cry, and Fiery Dance's only
+; as Overdrive.
+; Roar's slot is one except as Spellbind.
 ; Preserves bc, de and hl.
 	push hl
 	push de
@@ -1282,6 +1306,8 @@ CheckUserMoveIsSound::
 	jr z, .sing
 	cp FAKE_TEARS_METAL_SOUND
 	jr z, .fake_tears
+	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
+	jr z, .fiery_dance
 	cp ROAR_SPELLBIND
 	jr z, .roar
 	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
@@ -1310,6 +1336,13 @@ CheckUserMoveIsSound::
 	; Fake Tears' slot is a sound move only as Metal Sound
 	call .GetUserSpecies
 	ld hl, MetalSoundUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr .done
+
+.fiery_dance
+	; Fiery Dance's slot is a sound move only as Overdrive
+	call .GetUserSpecies
+	ld hl, OverdriveUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr .done
 
@@ -1806,8 +1839,10 @@ MoveNameVariants:
 	dw VineWhipUsers, .VineWhip
 	db FLARE_BLITZ_WAVE_CRASH
 	dw WaveCrashUsers, .WaveCrash
-	db FIERY_DANCE_LUMINA_CRASH
+	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	dw LuminaCrashUsers, .LuminaCrash
+	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
+	dw OverdriveUsers, .Overdrive
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw MeteorAssaultUsers, .MeteorAssault
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
@@ -1905,6 +1940,7 @@ MoveNameVariants:
 .VineWhip:    db "Vine Whip@"
 .WaveCrash:   db "Wave Crash@"
 .LuminaCrash: db "Lumina Crash@"
+.Overdrive:   db "Overdrive@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
 .BulletPunch: db "Bullet Punch@"
@@ -2142,9 +2178,15 @@ GetElemFangFormIndex::
 	jr GetListMovesFormIndex
 
 GetFieryDanceFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Fiery Dance, 1 Lumina Crash.
+; Uses wListMovesSpecies/Form. Returns a = 0 Fiery Dance, 1 Lumina Crash,
+; 2 Overdrive.
+	ld hl, OverdriveUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
 	ld hl, LuminaCrashUsers
 	jr GetListMovesFormIndex
+
 GetAncientPowerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 AncientPower, 1 Silver Wind,
 ; 2 Ominous Wind.
@@ -2214,7 +2256,7 @@ GetQuiverDanceFormIndex::
 	add a
 	ret nz
 	ld hl, VictoryDanceUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetGigatonHammerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Gigaton Hammer, 1 Meteor Assault,
@@ -2481,10 +2523,15 @@ CheckBattleAnimSubstitution::
 	ld hl, DragonCheerUsers
 	jp .check_species_list
 .not_quiver_dance
-	cp FIERY_DANCE_LUMINA_CRASH
+	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
+	jr nz, .not_fiery_dance
 	ld de, ANIM_LUMINA_CRASH
 	ld hl, LuminaCrashUsers
-	jp z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_OVERDRIVE
+	ld hl, OverdriveUsers
+	jp .check_species_list
+.not_fiery_dance
 	cp MUD_SLAP_TWIN_BEAM
 	ld de, ANIM_TWIN_BEAM
 	ld hl, TwinBeamUsers

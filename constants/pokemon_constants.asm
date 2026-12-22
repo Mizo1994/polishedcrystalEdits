@@ -498,6 +498,8 @@
 	const HATENNA
 	const HATTREM
 	const HATTERENE
+	const TOXEL
+	const TOXTRICITY
 DEF NUM_SPECIES EQU const_value - 1 ; 188
 DEF NUM_POKEMON EQU NUM_SPECIES - (2 * HIGH(NUM_SPECIES)) ; 390
 
@@ -711,6 +713,10 @@ DEF PALDEAN_FORM EQU 5
 ; floette
 	ext_const_def 2
 	ext_const FLOETTE_ETERNAL_FORM ; (2)
+
+; toxtricity (the plain form is Amped)
+	ext_const_def 2
+	ext_const TOXTRICITY_LOW_KEY_FORM ; (2)
 
 DEF NUM_VARIANT_FORMS EQU const_value - FIRST_VARIANT_FORM_MON ; 2f
 

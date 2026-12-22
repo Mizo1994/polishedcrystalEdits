@@ -1291,7 +1291,7 @@ wWiseTriosRoomSceneID:: db
 wYellowForestSceneID:: db
 
 ; formerly rematch fight counts (rematch teams now follow badge count)
-	ds 28 ; unused
+	ds 18 ; unused
 
 wEventFlags:: flag_array NUM_EVENTS
 
