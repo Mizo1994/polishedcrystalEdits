@@ -69,6 +69,7 @@ BattleAnim2_GigatonHammer:
 	; shakes, the target is flattened, and steel shards fly off
 	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_GRAY
 	anim_3gfx ANIM_GFX_REFLECT, ANIM_GFX_HIT, ANIM_GFX_ROCKS
+	anim_battlergfx_2row
 	anim_obp0 $0
 	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_METALLIC
 	anim_sound 0, 0, SFX_SHINE
@@ -93,6 +94,9 @@ BattleAnim2_GigatonHammer:
 	anim_obj ANIM_OBJ_HIT_YFIX, 136, 48, $0
 	anim_wait 2
 	anim_clearobjs
+	; the user shares a row with the squashed lines, so it is kept in place as objects
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, BG_EFFECT_USER, $0
+	anim_wait 6
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $3
 	anim_clearopponenthud ; the HUD shares the squashed lines; it comes back after the animation
 	anim_bgeffect ANIM_BG_SQUASH_MON, $0, BG_EFFECT_TARGET, $0
@@ -115,6 +119,8 @@ BattleAnim2_GigatonHammer:
 	anim_wait 40
 	anim_incbgeffect ANIM_BG_SQUASH_MON
 	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 4
 	anim_ret
 
 BattleAnim2_MeteorAssault:
@@ -488,8 +494,12 @@ BattleAnim2_RockWrecker:
 	anim_incobj 39 ; the boulder: the 39th object this animation spawned
 	anim_sound 0, 1, SFX_RAZOR_WIND
 	anim_wait 10
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $3
 	anim_clearobjs
+	anim_battlergfx_2row
+	; the user shares a row with the squashed lines, so it is kept in place as objects
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, BG_EFFECT_USER, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $3
 	anim_clearopponenthud ; the HUD shares the squashed lines; it comes back after the animation
 	anim_bgeffect ANIM_BG_SQUASH_MON, $0, BG_EFFECT_TARGET, $0
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $4, $10
@@ -508,6 +518,8 @@ BattleAnim2_RockWrecker:
 	anim_wait 32
 	anim_incbgeffect ANIM_BG_SQUASH_MON
 	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 4
 	anim_ret
 
 
@@ -752,7 +764,8 @@ BattleAnim2_TargetObj_2Row:
 BattleAnim2_WorkUp:
 	; Growth's shared-slot variant (see WorkUpUsers)
 	anim_1gfx ANIM_GFX_WIND
-	anim_call BattleAnim2_UserObj_2Row
+	; the target shares lines with the shaking user, so it is kept in place as objects
+	anim_call BattleAnim2_TargetObj_2Row
 	anim_bgeffect ANIM_BG_SHAKE_MON_Y, $0, $11, $4
 .loop
 	anim_sound 63, 1, SFX_AEROBLAST
@@ -760,7 +773,7 @@ BattleAnim2_WorkUp:
 	anim_loop 6, .loop
 	anim_wait 16
 	anim_incbgeffect ANIM_BG_SHAKE_MON_Y
-	anim_call BattleAnim2_ShowMon_1
+	anim_call BattleAnim2_ShowMon_0
 	anim_bgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING, $0, $1, $20
 	anim_sound 63, 1, SFX_MENU
 	anim_obj ANIM_OBJ_SWAGGER, 9, 0, 11, 0, $44
@@ -1677,6 +1690,8 @@ BattleAnim2_PhantomForce:
 	anim_obj ANIM_OBJ_HIT_YFIX, 136, 56, $0
 	anim_wait 32
 	anim_bgp $e4
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
+	anim_wait 4
 .miss
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
 	anim_wait 32
@@ -1786,7 +1801,8 @@ BattleAnim2_DragonDarts:
 BattleAnim2_PsyshieldBash:
 	; ported from Pokemon Coral (Protect shield, then Zen Headbutt's strike)
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_AURORA
-	anim_1gfx ANIM_GFX_OBJECTS
+	; two sets, like the later anim_2gfx, so that it keeps the battler graphics
+	anim_2gfx ANIM_GFX_OBJECTS, ANIM_GFX_STARS
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW_FULL_SHIFT, $0, $2, $0
 	anim_battlergfx_2row
 	anim_bgp $1b

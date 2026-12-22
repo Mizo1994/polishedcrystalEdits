@@ -1538,7 +1538,7 @@ NoRetreatDescription:
 	done
 
 WyvernCryDescription:
-	text "Ups Atk and Speed."
+	text "Ups Atk,Sp.Atk,Spd"
 	next "No Flying weakness"
 	done
 

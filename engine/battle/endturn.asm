@@ -1021,13 +1021,15 @@ GetTailwindCountAddr:
 
 StartWyvernCry:
 ; Wyvern Cry's move effect (see BattleCommand_quiverdance). Raises the user's
-; Attack and Speed, then takes away the Flying type's weaknesses on the user's
-; side for WYVERN_CRY_TURNS turns. Using it again starts the count over.
+; Attack, Sp.Atk and Speed, then takes away the Flying type's weaknesses on the
+; user's side for WYVERN_CRY_TURNS turns. Using it again starts the count over.
 	farcall AnimateCurrentMove
 	; the move's animation has played: don't replay it for the stat raises
 	ld a, 1
 	ld [wAlreadyExecuted], a
 	ld b, ATTACK
+	farcall ForceRaiseStat
+	ld b, SP_ATTACK
 	farcall ForceRaiseStat
 	ld b, SPEED
 	farcall ForceRaiseStat

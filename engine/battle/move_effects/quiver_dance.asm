@@ -3,8 +3,8 @@ BattleCommand_quiverdance:
 ; VictoryDanceUsers, which raises Attack, Defense and Speed instead. It is No
 ; Retreat (Fighting) for NoRetreatUsers, which raises all five stats and then
 ; stops the user from switching out or fleeing. It is Wyvern Cry (Dragon) for
-; WyvernCryUsers, which raises Attack and Speed, then takes away the Flying
-; type's weaknesses on the user's side for WYVERN_CRY_TURNS turns (see
+; WyvernCryUsers, which raises Attack, Sp.Atk and Speed, then takes away the
+; Flying type's weaknesses on the user's side for WYVERN_CRY_TURNS turns (see
 ; _CheckTypeMatchup). It is Dragon Cheer (Dragon) for DragonCheerUsers:
 ; for 1/4 of the user's max HP, it raises a random stat of the user, then
 ; whichever Pokemon is in on the user's side gets another random stat raise at

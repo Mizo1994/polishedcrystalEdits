@@ -78,8 +78,8 @@ BattleAnimFrameData:
 	dw .Frameset_50 ; 50
 	dw .Frameset_51 ; 51
 	dw .Frameset_52 ; 52
-	dw .Frameset_SpellbindWand ; 53 (Spellbind)
-	dw .Frameset_54 ; 54
+	dw .Frameset_53 ; 53
+	dw .Frameset_SpellbindWand ; 54 (Spellbind)
 	dw .Frameset_SpellbindCircle ; 55 (Spellbind)
 	dw .Frameset_56 ; 56
 	dw .Frameset_57 ; 57
@@ -93,7 +93,7 @@ BattleAnimFrameData:
 	dw .Frameset_5f ; 5f
 	dw .Frameset_60 ; 60
 	dw .Frameset_61 ; 61
-	dw .Frameset_SpellbindLight ; 62 (Spellbind)
+	dw .Frameset_62 ; 62
 	dw .Frameset_Amnesia1                ; BATTLEANIMFRAMESET_AMNESIA_1
 	dw .Frameset_Amnesia2                ; BATTLEANIMFRAMESET_AMNESIA_2
 	dw .Frameset_Amnesia3_Recover        ; BATTLEANIMFRAMESET_AMNESIA_3_RECOVER
@@ -124,7 +124,7 @@ BattleAnimFrameData:
 	dw .Frameset_7e ; 7e
 	dw .Frameset_80 ; 80
 	dw .Frameset_81 ; 81
-	dw .Frameset_WyvernWings ; 82 (Wyvern Cry)
+	dw .Frameset_82 ; 82
 	dw .Frameset_83 ; 83
 	dw .Frameset_SeismicToss             ; BATTLEANIMFRAMESET_SEISMIC_TOSS
 	dw .Frameset_85 ; 85
@@ -136,10 +136,10 @@ BattleAnimFrameData:
 	dw .Frameset_8c ; 8c
 	dw .Frameset_8d ; 8d
 	dw .Frameset_8e ; 8e
-	dw .Frameset_8f ; 8f
+	dw .Frameset_SpellbindLight ; 8f (Spellbind)
 	dw .Frameset_Gear ; 90 (Shift Gear)
 	dw .Frameset_BulkDown ; 91 (Strength Sap)
-	dw .Frameset_92 ; 92
+	dw .Frameset_WyvernWings ; 92 (Wyvern Cry)
 	dw .Frameset_ShockWaveSparks ; 93 (Shock Wave)
 	dw .Frameset_CosmicPowerBG ; 94 (Wish)
 	dw .Frameset_Taunt ; 95 (Taunt)
@@ -796,14 +796,13 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_63,  1
 	battleoamend
 
+.Frameset_53:
+	battleoamframe BATTLEANIMOAMSET_63,  7
+	battleoamframe BATTLEANIMOAMSET_64,  7
+	battleoamrestart
+
 .Frameset_SpellbindWand:
 	battleoamframe BATTLEANIMOAMSET_SPELLBIND_WAND, 32
-	battleoamend
-
-.Frameset_54:
-	battleoamframe BATTLEANIMOAMSET_65,  1
-	battleoamframe BATTLEANIMOAMSET_66,  1
-	battleoamframe BATTLEANIMOAMSET_67,  1
 	battleoamend
 
 .Frameset_SpellbindCircle:
@@ -907,9 +906,9 @@ ENDR
 	battleoamframe BATTLEANIMOAMSET_7E,  4
 	battleoamrestart
 
-.Frameset_SpellbindLight:
-	battleoamframe BATTLEANIMOAMSET_SPELLBIND_STAR,  3
-	battleoamframe BATTLEANIMOAMSET_SPELLBIND_ORB,  3
+.Frameset_62:
+	battleoamframe BATTLEANIMOAMSET_1B,  4, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_7E,  4, B_OAM_XFLIP
 	battleoamrestart
 
 .Frameset_Amnesia1:
@@ -1064,18 +1063,11 @@ ENDR
 
 .Frameset_81:
 	battleoamframe BATTLEANIMOAMSET_A0,  1 ; fallthrough
+.Frameset_82:
 	battleoamframe BATTLEANIMOAMSET_A1,  1 ; fallthrough
 .Frameset_83:
 	battleoamframe BATTLEANIMOAMSET_A2,  1
 	battleoamdelete
-
-.Frameset_WyvernWings:
-	; a wing beats every 18 frames until the animation clears it
-	battleoamframe BATTLEANIMOAMSET_WYVERN_WINGS_1,  7
-	battleoamframe BATTLEANIMOAMSET_WYVERN_WINGS_2,  1
-	battleoamframe BATTLEANIMOAMSET_WYVERN_WINGS_3,  5
-	battleoamframe BATTLEANIMOAMSET_WYVERN_WINGS_2,  1
-	battleoamrestart
 
 .Frameset_SeismicToss:
 	battleoamframe BATTLEANIMOAMSET_A3,  8
@@ -1132,9 +1124,10 @@ ENDR
 	battleoamframe BATTLEANIMOAMSET_B2,  8
 	battleoamend
 
-.Frameset_8f:
-	battleoamframe BATTLEANIMOAMSET_B3,  8
-	battleoamend
+.Frameset_SpellbindLight:
+	battleoamframe BATTLEANIMOAMSET_SPELLBIND_STAR,  3
+	battleoamframe BATTLEANIMOAMSET_SPELLBIND_ORB,  3
+	battleoamrestart
 
 .Frameset_Gear:
 	; a gear turns by 1/32 per frame, slowly at first, then faster and faster
@@ -1176,9 +1169,13 @@ endr
 	battleoamframe BATTLEANIMOAMSET_EF,  32
 	battleoamend
 
-.Frameset_92:
-	battleoamframe BATTLEANIMOAMSET_B3,  8, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamend
+.Frameset_WyvernWings:
+	; a wing beats every 18 frames until the animation clears it
+	battleoamframe BATTLEANIMOAMSET_WYVERN_WINGS_1,  7
+	battleoamframe BATTLEANIMOAMSET_WYVERN_WINGS_2,  1
+	battleoamframe BATTLEANIMOAMSET_WYVERN_WINGS_3,  5
+	battleoamframe BATTLEANIMOAMSET_WYVERN_WINGS_2,  1
+	battleoamrestart
 
 .Frameset_93:
 	battleoamframe BATTLEANIMOAMSET_B5,  8

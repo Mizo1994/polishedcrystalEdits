@@ -1434,8 +1434,8 @@ CheckUserIsNoRetreatUser::
 	jmp GetSpeciesAndFormIndexFromHL
 
 CheckUserIsWyvernCryUser::
-; Carry if the user's Quiver Dance is Wyvern Cry (Attack and Speed, then
-; the user's side loses the Flying type's weaknesses).
+; Carry if the user's Quiver Dance is Wyvern Cry (Attack, Sp.Atk and Speed,
+; then the user's side loses the Flying type's weaknesses).
 	ld hl, wBattleMonSpecies
 	call GetUserMonAttr
 	ld a, [hl]
