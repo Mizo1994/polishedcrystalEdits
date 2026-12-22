@@ -2880,3 +2880,31 @@ BattleAnim2_Overdrive:
 	anim_obj ANIM_OBJ_SPARKS_CIRCLE_BIG, 136, 56, $0
 	anim_wait 64
 	anim_ret
+
+BattleAnim2_Tailwind:
+	; a strong wind rises behind the user and streams past it toward the foe,
+	; carrying feathers and mist along, while the user gleams with speed
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_METALLIC
+	anim_4gfx ANIM_GFX_WIND_BG, ANIM_GFX_SPEED, ANIM_GFX_HAZE, ANIM_GFX_MISC
+	anim_sound 0, 0, SFX_TAILWIND
+	anim_obj ANIM_OBJ_AGILITY, 8, 72, $4
+	anim_wait 12
+	anim_obj ANIM_OBJ_TAILWIND_FEATHER, 8, 88, $3
+	anim_obj ANIM_OBJ_AGILITY, 8, 100, $6
+	anim_wait 16
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+	anim_obj ANIM_OBJ_AGILITY, 8, 48, $a
+	anim_obj ANIM_OBJ_TAILWIND_FEATHER, 8, 60, $5
+	anim_wait 4
+	anim_obj ANIM_OBJ_AGILITY, 8, 84, $e
+.loop
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 24, 104, $4
+	anim_wait 10
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 32, 88, $5
+	anim_wait 10
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 24, 84, $5
+	anim_wait 12
+	anim_loop 4, .loop
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 24
+	anim_ret

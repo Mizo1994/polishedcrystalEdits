@@ -170,4 +170,5 @@ MoveEffectsPointers:
 	dw LuminaCrashEffect
 	dw ToxicThreadEffect
 	dw Spellbind
+	dw Tailwind
 	assert_table_length NUM_MOVE_EFECTS

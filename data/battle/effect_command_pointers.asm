@@ -142,6 +142,7 @@ BattleCommandPointers:
 	command wish
 	command taunt
 	command spellbind
+	command tailwind
 	command armorcannondrop
 	command crabhammergate
 	command raiserandomstathit

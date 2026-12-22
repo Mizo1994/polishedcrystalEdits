@@ -120,6 +120,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_BugSwarm
 	dw BattleAnimFunction_CircleThenCloseIn
 	dw BattleAnimFunction_MoveWaveToTargetFromParam
+	dw BattleAnimFunction_TailwindFeather
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -3671,6 +3672,28 @@ BattleAnimFunction_Agility:
 	ld hl, BATTLEANIMSTRUCT_XCOORD
 	add hl, bc
 	add [hl]
+	ld [hl], a
+	ret
+
+BattleAnimFunction_TailwindFeather:
+; Carried across the screen by the wind, bobbing up and down
+; Obj Param: Defines horizontal speed
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	add [hl]
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	inc [hl]
+	ld d, $8
+	farcall Sine
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
 	ld [hl], a
 	ret
 

@@ -49,6 +49,7 @@ AI_Redundant:
 	dbw EFFECT_BATON_PASS,    .BatonPass
 	dbw EFFECT_ROOST,         .Roost
 	dbw EFFECT_TRICK_ROOM,    .TrickRoom
+	dbw EFFECT_TAILWIND,      .Tailwind
 	dbw EFFECT_DESTINY_BOND,  .DestinyBond
 	dbw EFFECT_FAKE_OUT,      .FakeOut
 	db -1
@@ -174,6 +175,11 @@ AI_Redundant:
 	pop de
 	pop hl
 	jmp .InvertZero
+
+.Tailwind:
+	ld a, [wEnemyTailwindCount]
+	and a
+	ret
 
 .Safeguard:
 	ld a, [wEnemyGuards]

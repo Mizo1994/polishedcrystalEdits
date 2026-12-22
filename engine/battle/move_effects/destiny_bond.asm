@@ -10,5 +10,4 @@ BattleCommand_destinybond:
 	jmp StdBattleTextbox
 
 .failed
-	call AnimateFailedMove
-	jmp PrintButItFailed
+	jmp AnimateAndPrintFailedMove

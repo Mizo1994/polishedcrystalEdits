@@ -10,6 +10,7 @@ DEF NUM_MOVES EQU 4
 DEF BASE_STAT_LEVEL EQU 7
 DEF MAX_STAT_LEVEL EQU 13
 
+DEF TAILWIND_TURNS EQU 4 ; including the turn it is used
 DEF DRAGON_CHEER_TURNS EQU 3 ; turns of random stat raises after Dragon Cheer
 
 ; turns that sleep lasts

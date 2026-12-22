@@ -420,6 +420,7 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_SPELLBIND_LIGHT_BURN
 	const ANIM_OBJ_GEAR_CW
 	const ANIM_OBJ_GEAR_CCW
+	const ANIM_OBJ_TAILWIND_FEATHER
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -531,6 +532,7 @@ DEF NUM_ANIM_OBJS EQU const_value
 	const BATTLEANIMFUNC_BUG_SWARM
 	const BATTLEANIMFUNC_CIRCLE_THEN_CLOSE_IN
 	const BATTLEANIMFUNC_WAVE_TO_TARGET_FROM_PARAM
+	const BATTLEANIMFUNC_TAILWIND_FEATHER
 DEF NUM_BATTLEANIMFUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)

@@ -16,8 +16,7 @@ BattleCommand_safeguard:
 	jmp StdBattleTextbox
 
 .failed
-	call AnimateFailedMove
-	jmp PrintButItFailed
+	jmp AnimateAndPrintFailedMove
 
 SafeCheckSafeguard:
 	ldh a, [hBattleTurn]

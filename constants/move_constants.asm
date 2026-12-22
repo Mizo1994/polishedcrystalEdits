@@ -182,7 +182,7 @@
 	const CURSE         ; $ae
 	const GYRO_BALL     ; $af
 	const ENERGY_BALL   ; $b0
-	const FREE_SLOT_1   ; $b1 (unused; was Aeroblast, now in Petal Dance's slot)
+	const TAILWIND      ; $b1 (new move; uses the old Aeroblast slot)
 	const SEED_BOMB     ; $b2
 	const REVERSAL      ; $b3
 	const SHADOW_SNEAK_MACH_PUNCH ; $b4 (Mach Punch for some Pokemon)

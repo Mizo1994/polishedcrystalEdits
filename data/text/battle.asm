@@ -317,6 +317,19 @@ BattleText_SafeguardFaded:
 	line "Safeguard faded!"
 	prompt
 
+TailwindText:
+	text_ram wStringBuffer1
+	text " team is"
+	line "backed by a strong"
+	cont "tailwind!"
+	prompt
+
+BattleText_TailwindEnded:
+	text_ram wStringBuffer1
+	text " team's"
+	line "tailwind ended!"
+	prompt
+
 BattleText_LightScreenFell:
 	text_ram wStringBuffer1
 	text " #mon's"

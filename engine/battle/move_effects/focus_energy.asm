@@ -9,5 +9,4 @@ BattleCommand_focusenergy:
 	jmp StdBattleTextbox
 
 .already_pumped
-	call AnimateFailedMove
-	jmp PrintButItFailed
+	jmp AnimateAndPrintFailedMove

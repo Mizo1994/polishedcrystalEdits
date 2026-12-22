@@ -177,7 +177,7 @@ MoveDescriptions::
 	dw CurseDescription
 	dw GyroBallDescription
 	dw EnergyBallDescription
-	dw FreeSlotDescription ; FREE_SLOT_1
+	dw TailwindDescription
 	dw SeedBombDescription
 	dw ReversalDescription
 	dw ShadowSneakDescription
@@ -1554,4 +1554,9 @@ OverdriveDescription:
 LuminaCrashDescription:
 	text "Bright light. May"
 	next "harshly cut Sp.Def"
+	done
+
+TailwindDescription:
+	text "Doubles your team's"
+	next "Speed for 4 turns."
 	done

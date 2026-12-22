@@ -59,7 +59,7 @@ HandleBetweenTurnEffects:
 	call HandleSafeguard
 	call HandleMist
 	call HandleDragonCheer
-	; tailwind
+	call HandleTailwind
 	; lucky chant
 	; rainbow dissipating (water+fire pledge)
 	; sea of fire dissipating (grass+fire pledge)
@@ -1130,6 +1130,48 @@ HandlePerishSong:
 
 	call GetMaxHP
 	farjp SubtractHPFromUser
+
+StartTailwind:
+; Tailwind's move effect (see BattleCommand_tailwind)
+	call GetTailwindCountAddr
+	ld a, [hl]
+	and a
+	jr nz, .failed
+	ld [hl], TAILWIND_TURNS
+	farcall AnimateCurrentMove
+	call GetTurnAndPlacePrefix
+	ld hl, TailwindText
+	call StdBattleTextbox
+	farjp WindRiderTailwindAbility
+
+.failed
+	farjp AnimateAndPrintFailedMove
+
+HandleTailwind:
+	call SetFastestTurn
+	call .do_it
+	call SwitchTurn
+
+.do_it
+	call GetTailwindCountAddr
+	ld a, [hl]
+	and a
+	ret z
+	dec [hl]
+	ret nz
+	call GetTurnAndPlacePrefix
+	ld hl, BattleText_TailwindEnded
+	jmp StdBattleTextbox
+
+GetTailwindCountAddr:
+; hl = the turns of Tailwind left on the user's side
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerTailwindCount
+	ret z
+	inc hl
+	assert wPlayerTailwindCount + 1 == wEnemyTailwindCount
+	ret
 
 HandleTrickRoom:
 	ld hl, wTrickRoom

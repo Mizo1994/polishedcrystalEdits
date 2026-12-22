@@ -1,0 +1,3 @@
+BattleCommand_tailwind:
+; Doubles the Speed of the user's side (see GetSpeed) for TAILWIND_TURNS turns.
+	farjp StartTailwind

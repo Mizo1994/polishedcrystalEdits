@@ -58,6 +58,7 @@ INCLUDE "engine/battle/move_effects/sleep_talk.asm"
 INCLUDE "engine/battle/move_effects/spikes.asm"
 INCLUDE "engine/battle/move_effects/splash.asm"
 INCLUDE "engine/battle/move_effects/substitute.asm"
+INCLUDE "engine/battle/move_effects/tailwind.asm"
 INCLUDE "engine/battle/move_effects/taunt.asm"
 INCLUDE "engine/battle/move_effects/sucker_punch.asm"
 INCLUDE "engine/battle/move_effects/teleport.asm"
@@ -6518,6 +6519,10 @@ PrintNothingHappened:
 ; 'but nothing happened!'
 	ld hl, NothingHappenedText
 	jmp StdBattleTextbox
+
+AnimateAndPrintFailedMove:
+	call AnimateFailedMove
+	jr PrintButItFailed
 
 TryPrintButItFailed:
 	call CheckAlreadyExecuted

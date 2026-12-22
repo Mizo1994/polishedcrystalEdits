@@ -227,4 +227,5 @@
 	const SFX_OVERDRIVE_SLAM              ; dd
 	const SFX_BOOMBURST_ROAR              ; de
 	const SFX_BOOMBURST_BLAST             ; df
+	const SFX_TAILWIND                    ; e0
 DEF NUM_SFX EQU const_value
