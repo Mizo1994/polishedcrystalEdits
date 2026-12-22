@@ -4120,7 +4120,7 @@ BattleAnim2_TailGlow:
 BattleAnim2_Coil:
 	; Bulk Up's slot for Coil users: Wrap's coils close around the user one by
 	; one and squeeze tight, then its body flashes as strength rises from it
-	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_PURPLE
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_GRAY
 	anim_2gfx ANIM_GFX_ROPE, ANIM_GFX_SPEED
 	; these heights mirror each other, so the coils fit either side's user
 	anim_sound 0, 0, SFX_MENU
