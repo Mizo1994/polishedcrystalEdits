@@ -7,4 +7,6 @@ FreezingGlareUsers:
 	dp MEWTWO ; all forms
 	dp MEW
 	dp FROSLASS
+	dp ESPURR
+	dp MEOWSTIC ; all forms
 	dw 0
