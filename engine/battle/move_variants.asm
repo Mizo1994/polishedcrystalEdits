@@ -69,6 +69,7 @@ INCLUDE "data/pokemon/plasma_fists_users.asm"
 INCLUDE "data/pokemon/throat_chop_users.asm"
 INCLUDE "data/pokemon/lumina_crash_users.asm"
 INCLUDE "data/pokemon/overdrive_users.asm"
+INCLUDE "data/pokemon/torch_song_users.asm"
 INCLUDE "data/pokemon/twin_beam_users.asm"
 INCLUDE "data/pokemon/poison_gas_users.asm"
 INCLUDE "data/pokemon/silver_wind_users.asm"
@@ -816,7 +817,12 @@ AdjustBattleMoveType:
 
 .Overdrive:
 ; Fiery Dance's slot used as Overdrive: a plain hit with no added effect. Lumina
-; Crash users also get here and keep the effect set above. Preserves de.
+; Crash users also get here and keep the effect set above. Torch Song (the
+; Fire-type variant) keeps Fiery Dance's effect, but it always happens.
+; Preserves de.
+	ld a, d
+	cp FIRE
+	jr z, .TorchSong
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVarAddr
 	ld a, [hl]
@@ -829,6 +835,11 @@ AdjustBattleMoveType:
 	ld [hl], 0
 	pop de
 	ret
+
+.TorchSong:
+	push de
+	lb de, EFFECT_SP_ATK_UP_HIT, 100
+	jp .SetEffect
 
 .RagingBull:
 ; Drill Peck's slot is Raging Bull for RagingBullUsers: its added effect is a
@@ -1401,6 +1412,9 @@ MoveStatVariants:
 	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	dw OverdriveUsers
 	db ELECTRIC, 0
+	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
+	dw TorchSongUsers
+	db FIRE, 0
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw MeteorAssaultUsers
 	db FIGHTING, 95
@@ -2139,7 +2153,7 @@ CheckUserMoveIsSound::
 ; Carry if the user's current move is a sound move. Sing and Supersonic are
 ; sound moves unless the user uses them as Hypnosis, Confuse Ray or Sweet Kiss.
 ; Quiver Dance's slot is a sound move only as Wyvern Cry, Fiery Dance's only as
-; Overdrive, and Future Sight's only as Boomburst.
+; Overdrive or Torch Song, and Future Sight's only as Boomburst.
 ; Roar's slot is one except as Spellbind, Infernal Parade's is one only as Buzzy
 ; Buzz, Teleport's only as Parting Shot, and Captivate's only as Eerie Impulse.
 ; Heal Bell's is one except as Aromatherapy.
@@ -2160,9 +2174,9 @@ CheckUserMoveIsSound::
 	cp ROAR_SPELLBIND
 	jp z, .roar
 	cp TELEPORT
-	jr z, .teleport
+	jp z, .teleport
 	cp CAPTIVATE
-	jr z, .captivate
+	jp z, .captivate
 	cp FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	jr z, .future_sight
 	cp INFERNAL_PARADE_BITTER_MALICE
@@ -2216,8 +2230,13 @@ CheckUserMoveIsSound::
 	jr .done
 
 .fiery_dance
-	; Fiery Dance's slot is a sound move only as Overdrive
+	; Fiery Dance's slot is a sound move only as Overdrive or Torch Song
 	call .GetUserSpecies
+	push bc
+	ld hl, TorchSongUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	jr c, .done
 	ld hl, OverdriveUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr .done
@@ -2969,6 +2988,8 @@ MoveNameVariants:
 	dw LuminaCrashUsers, .LuminaCrash
 	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	dw OverdriveUsers, .Overdrive
+	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
+	dw TorchSongUsers, .TorchSong
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw MeteorAssaultUsers, .MeteorAssault
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
@@ -3148,6 +3169,7 @@ MoveNameVariants:
 .WaveCrash:   db "Wave Crash@"
 .LuminaCrash: db "Lumina Crash@"
 .Overdrive:   db "Overdrive@"
+.TorchSong:   db "Torch Song@"
 .ScorchingSands: db "Scorch Sands@"
 .SpiritBreak: db "Spirit Break@"
 .FieryWrath:  db "Fiery Wrath@"
@@ -3454,7 +3476,12 @@ GetElemFangFormIndex::
 
 GetFieryDanceFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fiery Dance, 1 Lumina Crash,
-; 2 Overdrive.
+; 2 Overdrive, 3 Torch Song.
+	ld hl, TorchSongUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 3
+	ret nz
 	ld hl, OverdriveUsers
 	call GetListMovesFormIndex
 	add a
@@ -4161,6 +4188,9 @@ CheckBattleAnimSubstitution::
 	call .check_species_list
 	ld de, ANIM_OVERDRIVE
 	ld hl, OverdriveUsers
+	call .check_species_list
+	ld de, ANIM_TORCH_SONG
+	ld hl, TorchSongUsers
 	jp .check_species_list
 .not_fiery_dance
 	cp FEINT_ATTACK

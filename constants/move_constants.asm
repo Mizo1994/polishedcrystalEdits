@@ -149,7 +149,7 @@
 	const LEECH_LIFE_HORN_LEECH_BITTER_BLADE    ; $8d
 	const DRAINING_KISS ; $8e
 	const BRAVE_BIRD    ; $8f
-	const FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; $90
+	const FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; $90 (Lumina Crash, Overdrive or Torch Song for some Pokemon)
 	const WATER_PULSE   ; $91
 	const DIZZY_PUNCH   ; $92 (Trop Kick for TropKickUsers)
 	const POISON_FANG   ; $93
@@ -398,6 +398,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_FLOWER_TRICK       ; (Feint Attack move ID, Flower Trick users)
 	const ANIM_THROAT_CHOP        ; (Octazooka move ID, Throat Chop users)
 	const ANIM_SPARKLING_ARIA     ; (Bug Buzz move ID, Sparkling Aria users)
+	const ANIM_TORCH_SONG         ; (Fiery Dance move ID, Torch Song users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e
