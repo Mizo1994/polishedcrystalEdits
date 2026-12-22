@@ -10596,10 +10596,12 @@ endc
 	learnset 1, GROWL
 	learnset 4, THUNDERSHOCK ; Nuzzle → similar move
 	learnset 8, THUNDER_WAVE_GLARE ; Nuzzle → similar move
+	learnset 10, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Supersonic; new move
 	learnset 12, REVERSAL ; Flail → similar move
 	learnset 16, CHARM ; Tearful Look → TM move
 	learnset 20, SPARK ; new move
 	learnset 24, ENCORE ; TM move
+	learnset 28, SING_HYPNOSIS_SPORE ; Sing; new move
 
 	evos_attacks Toxtricity
 	learnset 1, SPARK ; evolution move
@@ -10608,18 +10610,24 @@ endc
 	learnset 1, LEER
 	learnset 4, THUNDERSHOCK
 	learnset 8, SHOCKWAVE
+	learnset 10, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Supersonic; new move
 	learnset 12, SCARY_FACE_STRING_SHOT
 	learnset 16, TAUNT
+	learnset 18, SING_HYPNOSIS_SPORE ; Sing; new move
 	learnset 20, VENOSHOCK
 	learnset 24, SCREECH
+	learnset 26, ENCORE ; TM move
 	learnset 28, SWAGGER
 	learnset 32, TOXIC
-	learnset 36, THUNDERBOLT ; Discharge → similar move
+	learnset 34, HEX ; TR move
+	learnset 36, VOLT_SWITCH ; Discharge → TM move
 	learnset 40, POISON_JAB
+	learnset 42, SLUDGE_BOMB ; TM move
 	learnset 44, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Overdrive
 	learnset 48, HYPER_VOICE ; Boomburst → similar move
 	learnset 52, AGILITY_ROCK_POLISH ; Shift Gear → similar move
 	learnset 56, ZAP_CANNON_LIGHT_OF_RUIN ; Zap Cannon
+	learnset 60, GUNK_SHOT ; TM move
 
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER
@@ -10815,18 +10823,24 @@ endc
 	learnset 1, LEER
 	learnset 4, THUNDERSHOCK
 	learnset 8, SHOCKWAVE
+	learnset 10, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Supersonic; new move
 	learnset 12, SCARY_FACE_STRING_SHOT
 	learnset 16, TAUNT
+	learnset 18, SING_HYPNOSIS_SPORE ; Sing; new move
 	learnset 20, VENOSHOCK
 	learnset 24, SCREECH
+	learnset 26, ENCORE ; TM move
 	learnset 28, SWAGGER
 	learnset 32, TOXIC
-	learnset 36, THUNDERBOLT ; Discharge → similar move
+	learnset 34, HEX ; TR move
+	learnset 36, VOLT_SWITCH ; Discharge → TM move
 	learnset 40, POISON_JAB
+	learnset 42, SLUDGE_BOMB ; TM move
 	learnset 44, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Overdrive
 	learnset 48, HYPER_VOICE ; Boomburst → similar move
 	learnset 52, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Magnetic Flux → similar move (Acid Armor)
 	learnset 56, GIGA_DRAIN_PARABOLIC_CHARGE ; Parabolic Charge
+	learnset 60, GUNK_SHOT ; TM move
 
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
