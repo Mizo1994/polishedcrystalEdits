@@ -162,6 +162,7 @@ EvosAttacks::
 	learnset 28, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
 	learnset 34, SLASH
 	learnset 37, FLAMETHROWER
+	learnset 40, ICICLE_CRASH ; Blaze Kick (non-canon)
 	learnset 43, FIRE_SPIN_INFESTATION
 	learnset 46, CRUNCH
 	learnset 50, BELLY_DRUM
@@ -180,6 +181,7 @@ EvosAttacks::
 	learnset 32, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
 	learnset 39, SLASH
 	learnset 43, FLAMETHROWER
+	learnset 47, ICICLE_CRASH ; Blaze Kick (non-canon)
 	learnset 50, FIRE_SPIN_INFESTATION
 	learnset 54, CRUNCH
 	learnset 58, BELLY_DRUM
@@ -204,6 +206,7 @@ EvosAttacks::
 	learnset 32, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
 	learnset 41, SLASH
 	learnset 47, FLAMETHROWER
+	learnset 52, ICICLE_CRASH ; Blaze Kick (non-canon)
 	learnset 56, FIRE_SPIN_INFESTATION
 	learnset 60, OUTRAGE
 	learnset 62, CRUNCH
@@ -980,6 +983,7 @@ endc
 	learnset 1, WING_ATTACK ; Covet (tutor or egg move)
 	learnset 17, ICE_SHARD_BULLET_PUNCH
 	learnset 32, AURORA_BEAM
+	learnset 40, STRANGE_STEAM ; Freezing Glare (non-canon)
 	learnset 50, BLIZZARD
 	learnset 60, MOONBLAST
 
@@ -2043,6 +2047,7 @@ endc
 	learnset 33, BITE ; Inferno → egg move
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 37, AGILITY_ROCK_POLISH
+	learnset 39, ICICLE_CRASH ; Blaze Kick (non-canon)
 	learnset 41, FIRE_BLAST
 	learnset 45, EXTREMESPEED ; Bounce → new move
 	learnset 49, FLARE_BLITZ_WAVE_CRASH
@@ -2090,6 +2095,7 @@ endc
 	learnset 33, BITE ; Inferno → egg move
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 37, AGILITY_ROCK_POLISH
+	learnset 39, ICICLE_CRASH ; Blaze Kick (non-canon)
 	learnset 40, DRILL_RUN
 	learnset 41, FIRE_BLAST
 	learnset 45, EXTREMESPEED ; Bounce → new move
@@ -2969,13 +2975,15 @@ else
 	learnset 21, ROCK_SMASH ; Focus Energy → "Brick Break"
 endc
 	learnset 25, AERIAL_ACE ; Feint → new move
+	learnset 27, DIZZY_PUNCH ; Trop Kick (non-canon)
 	learnset 29, HI_JUMP_KICK
 	learnset 33, DOUBLE_TEAM ; Mind Reader → TM move
 	learnset 35, TAUNT
 	learnset 37, FORESIGHT
 	learnset 41, FOCUS_ENERGY ; Wide Guard → LGPE move
-	learnset 45, REVERSAL ; Blaze Kick → Reversal
+	learnset 45, ICICLE_CRASH ; Blaze Kick
 	learnset 49, ENDURE
+	learnset 51, PLAY_ROUGH ; Thunder Kick (non-canon)
 	learnset 53, FOCUS_BLAST ; Mega Kick → TM move
 	learnset 57, CLOSE_COMBAT
 	learnset 61, COUNTER ; Reversal → TM move
@@ -3717,6 +3725,7 @@ endc
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 37, FLAMETHROWER ; Lava Plume → new move
+	learnset 39, ICICLE_CRASH ; Blaze Kick (non-canon)
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
 	learnset 45, FLARE_BLITZ_WAVE_CRASH
 
@@ -3897,7 +3906,7 @@ endc
 	learnset 36, AGILITY_ROCK_POLISH
 	learnset 36, PSYCHO_CUT
 	learnset 39, PSYSHOCK
-	learnset 43, PSYCHIC_M ; Freezing Glare → TM move
+	learnset 43, STRANGE_STEAM ; Freezing Glare
 	learnset 50, AIR_SLASH ; Reflect → new move
 	learnset 57, DREAM_EATER
 	learnset 64, REFLECT ; Tailwind → Reflect
@@ -3943,7 +3952,9 @@ endc
 	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Discharge → Drill Peck
 	learnset 57, BULK_UP
 	learnset 64, LIGHT_SCREEN
+	learnset 64, PLAY_ROUGH ; Thunder Kick (Thunderous Kick)
 	learnset 71, CLOSE_COMBAT
+	learnset 75, ICICLE_CRASH ; Blaze Kick (non-canon)
 	learnset 78, BRAVE_BIRD ; Counter → TR move
 	learnset 85, HI_JUMP_KICK ; Quick Guard → new move
 	learnset 92, HURRICANE
@@ -4071,6 +4082,7 @@ endc
 	learnset 41, PSYSHOCK
 	learnset 46, FRESH_SNACK_RECOVER
 	learnset 55, PSYCHIC_M
+	learnset 60, STRANGE_STEAM ; Freezing Glare (non-canon)
 	learnset 64, POWER_GEM ; Barrier → SV TM move
 	learnset 73, AURA_SPHERE
 	learnset 82, AMNESIA
@@ -4090,6 +4102,7 @@ endc
 	learnset 40, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 50, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 60, BATON_PASS ; Amnesia → Baton Pass
+	learnset 65, STRANGE_STEAM ; Freezing Glare (non-canon)
 	learnset 70, SAFEGUARD ; Me First → Mewtwo move
 	learnset 80, AMNESIA ; Baton Pass → Amnesia
 	learnset 90, NASTY_PLOT
@@ -4407,6 +4420,7 @@ endc
 	learnset 43, ROOST
 	learnset 45, DARK_PULSE
 	learnset 47, HYPER_VOICE ; Moonblast → tutor move
+	learnset 49, TRI_ATTACK ; Night Daze (non-canon)
 	learnset 51, MOONBLAST ; Synchronoise → Moonblast
 	learnset 55, DREAM_EATER
 	learnset 58, NASTY_PLOT
@@ -6132,6 +6146,7 @@ evos_attacks Smeargle
 	learnset 37, AGILITY_ROCK_POLISH
 	learnset 38, DRILL_RUN
 	learnset 42, GYRO_BALL
+	learnset 44, ICICLE_CRASH ; Blaze Kick (non-canon)
 	learnset 46, FORESIGHT ; Wide Guard + Quick Guard → new move
 	learnset 48, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Victory Dance
 	learnset 50, PROTECT ; Detect → similar move
@@ -7475,6 +7490,7 @@ endc
 	learnset 36, DOUBLE_KICK ; Bone Rush → new move
 	learnset 40, SWORDS_DANCE
 	learnset 44, HEAL_BELL ; Heal Pulse → new move
+	learnset 46, ICICLE_CRASH ; Blaze Kick (non-canon)
 	learnset 48, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Meteor Mash
 	learnset 50, IRON_TAIL ; TM move
 	learnset 52, DRAGON_PULSE_POLLEN_PUFF
@@ -7878,6 +7894,7 @@ endc
 	learnset 30, SCARY_FACE_STRING_SHOT
 	learnset 30, TAUNT
 	learnset 32, SWAGGER
+	learnset 40, ICICLE_CRASH ; Blaze Kick (non-canon)
 	learnset 44, FLAMETHROWER
 	learnset 51, THRASH
 	learnset 55, CRUNCH
@@ -8304,6 +8321,7 @@ endc
 	learnset 30, AIR_SLASH
 	learnset 33, CLOSE_COMBAT
 	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	learnset 37, ICICLE_CRASH ; Blaze Kick (non-canon)
 	learnset 40, DOUBLE_EDGE
 	learnset 45, BRAVE_BIRD
 
@@ -8454,6 +8472,7 @@ endc
 	learnset 40, ICE_BEAM
 	learnset 44, SHADOW_BALL
 	learnset 49, WILL_O_WISP
+	learnset 52, STRANGE_STEAM ; Freezing Glare (non-canon)
 	learnset 56, BLIZZARD
 
 	evos_attacks Duskull
@@ -8658,6 +8677,7 @@ endc
 	learnset 44, NASTY_PLOT
 	learnset 46, FOUL_PLAY
 	learnset 48, EXTRASENSORY
+	learnset 52, TRI_ATTACK ; Night Daze
 
 	evos_attacks Zoroark
 	learnset 1, TACKLE_SCRATCH
@@ -8678,6 +8698,7 @@ endc
 	learnset 46, FOUL_PLAY
 	learnset 48, EXTRASENSORY
 	learnset 55, DARK_PULSE
+	learnset 60, TRI_ATTACK ; Night Daze
 
 	evos_attacks Rufflet
 	evo_data EVOLVE_LOCATION, SINJOH_RUINS, BRAVIARY, HISUIAN_FORM
@@ -8931,6 +8952,7 @@ endc
 	learnset 26, BATON_PASS
 	learnset 33, AGILITY_ROCK_POLISH
 	learnset 36, DOUBLE_KICK
+	learnset 39, DIZZY_PUNCH ; Trop Kick (non-canon)
 	learnset 43, CHARM
 	learnset 46, ATTRACT
 	learnset 53, ACROBATICS
@@ -8948,6 +8970,7 @@ endc
 	learnset 26, BATON_PASS
 	learnset 33, AGILITY_ROCK_POLISH
 	learnset 36, DOUBLE_KICK
+	learnset 39, DIZZY_PUNCH ; Trop Kick (non-canon)
 	learnset 43, CHARM
 	learnset 46, ATTRACT
 	learnset 50, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Victory Dance
@@ -9680,6 +9703,7 @@ endc
 	learnset 25, QUICK_ATTACK
 	learnset 30, BULK_UP
 	learnset 35, SLASH
+	learnset 36, ICICLE_CRASH ; Blaze Kick
 	learnset 42, BRAVE_BIRD
 	learnset 48, FLARE_BLITZ_WAVE_CRASH
 	learnset 54, CLOSE_COMBAT
@@ -9981,6 +10005,7 @@ endc
 	learnset 24, ROOST
 	learnset 28, AERIAL_ACE
 	learnset 32, STEEL_WING_PSYSHIELD_BASH
+	learnset 35, ICICLE_CRASH ; Blaze Kick (non-canon)
 	learnset 38, FLAMETHROWER
 	learnset 43, DOUBLE_EDGE
 	learnset 47, TAILWIND ; new move
@@ -10970,6 +10995,7 @@ endc
 	learnset 19, STUN_SPORE
 	learnset 22, AERIAL_ACE ; Acrobatics-style kick → Aerial Ace
 	learnset 25, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
+	learnset 27, DIZZY_PUNCH ; Trop Kick (non-canon)
 	learnset 29, DRAIN_PUNCH
 	learnset 33, HI_JUMP_KICK ; Axe Kick → Hi Jump Kick
 	learnset 37, SUNNY_DAY

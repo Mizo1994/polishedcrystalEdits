@@ -1552,6 +1552,31 @@ ToxicThreadDescription:
 	next "harshly cuts Speed."
 	done
 
+NightDazeDescription:
+	text "A pitch-dark wave."
+	next "May cut accuracy."
+	done
+
+FreezingGlareDescription:
+	text "Psychic glare that"
+	next "may freeze."
+	done
+
+ThunderKickDescription:
+	text "An electric kick."
+	next "Lowers Defense."
+	done
+
+TropKickDescription:
+	text "A tropical kick."
+	next "Lowers Attack."
+	done
+
+BlazeKickDescription:
+	text "High critical-hit"
+	next "ratio. May burn."
+	done
+
 SpiritBreakDescription:
 	text "Breaks the spirit."
 	next "Lowers Sp. Atk."

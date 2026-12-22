@@ -20,7 +20,7 @@ _CheckContactMove::
 	; it as Stomp, which is physical and not listed below
 	farcall CheckUserIsVineWhipUser
 	ld a, ROCK_THROW_VINE_WHIP
-	jr nc, .not_shadow_bone
+	jmp nc, .not_shadow_bone
 	ld a, STOMP_DIRE_CLAW
 	jr .not_shadow_bone
 .not_rock_throw
@@ -84,6 +84,15 @@ _CheckContactMove::
 	ld a, MYSTIC_FIRE
 	jr .not_shadow_bone
 .not_mystic_fire
+	cp ICICLE_CRASH
+	jr nz, .not_icicle_crash
+	; Blaze Kick (Icicle Crash's slot for BlazeKickUsers) makes contact
+	farcall CheckUserIsBlazeKickUser
+	ccf
+	ret nc
+	ld a, ICICLE_CRASH
+	jr .not_shadow_bone
+.not_icicle_crash
 	cp FLAME_CHARGE_ESPER_WING
 	jr nz, .not_shadow_bone
 	; Esper Wing (Flame Charge's slot for EsperWingUsers) doesn't make contact

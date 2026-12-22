@@ -2011,10 +2011,19 @@ IsPunchingMove:
 	jr z, .mach_punch
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr z, .drill_peck
+	cp DIZZY_PUNCH
+	jr z, .dizzy_punch
 	ld hl, PunchingMoves
 	call IsInByteArray
 	sbc a
 	inc a
+	ret
+
+.dizzy_punch
+	farcall CheckUserIsTropKickUser
+	; z (punch) if not a Trop Kick user, nz if one
+	sbc a
+	and a
 	ret
 
 .elem_punch

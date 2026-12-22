@@ -353,6 +353,11 @@ endc
 	fardw2 BattleAnim2_SpiritBreak
 	fardw2 BattleAnim2_FieryWrath
 	fardw2 BattleAnim2_Covet
+	fardw2 BattleAnim2_NightDaze
+	fardw2 BattleAnim2_FreezingGlare
+	fardw2 BattleAnim2_ThunderKick
+	fardw2 BattleAnim2_TropKick
+	fardw2 BattleAnim2_BlazeKick
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

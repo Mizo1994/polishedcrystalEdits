@@ -1,0 +1,8 @@
+; Play Rough is a shared move slot: Thunder Kick (Electric, 100% accurate, always
+; lowers Defense) for these Pokemon, Play Rough (Fairy) for everyone else. It is
+; Galarian Zapdos's Thunderous Kick with another type.
+
+ThunderKickUsers:
+	dp HITMONLEE
+	dp ZAPDOS, GALARIAN_FORM
+	dw 0
