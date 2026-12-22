@@ -522,8 +522,8 @@ MudSlapDescription:
 	done
 
 SpellbindDescription:
-	text "Status and damage"
-	next "strike next turn."
+	text "Causes a random"
+	next "status and damage."
 	done
 
 SilverWindDescription:

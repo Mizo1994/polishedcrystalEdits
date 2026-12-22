@@ -78,10 +78,7 @@ AI_Redundant:
 	ret
 
 .Spellbind:
-	; fails if already spellbound, statused, or behind a Substitute or Safeguard
-	ld a, [wPlayerSpellbindCount]
-	and a
-	ret nz
+	; fails if already statused, or behind a Substitute or Safeguard
 	ld a, [wBattleMonStatus]
 	and a
 	ret nz
