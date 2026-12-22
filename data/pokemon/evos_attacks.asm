@@ -8676,6 +8676,7 @@ endc
 	learnset 40, FLASH_CANNON
 	learnset 41, CURSE
 	learnset 45, BODY_SLAM
+	learnset 48, SHELL_SMASH ; new move
 
 	evos_attacks GoodraHisuian
 	learnset 1, ABSORB
@@ -8700,6 +8701,7 @@ endc
 	learnset 41, CURSE
 	learnset 44, FOUL_PLAY ; Body Press (TM move)
 	learnset 45, BODY_SLAM
+	learnset 48, SHELL_SMASH ; new move
 	learnset 55, OUTRAGE
 	learnset 55, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Dragon Cheer
 	learnset 60, OVERHEAT_LEAF_DRACO
