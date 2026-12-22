@@ -702,7 +702,7 @@ AdjustBattleMoveType:
 	ret
 
 .Spellbind:
-; Roar's slot is Spellbind for SpellbindUsers: a random status problem and 1/4
+; Roar's slot is Spellbind for SpellbindUsers: a random status problem and 1/3
 ; of the target's max HP. A move bounced back with Magic Bounce stays what its
 ; original user cast, so go by that Pokemon's species then.
 ; Returns the species and form that decide the variant in bc.
@@ -2945,7 +2945,7 @@ _BattleCommand_taunt:
 	farjp PrintButItFailed
 
 _BattleCommand_spellbind:
-; Gives the target a random status problem and takes 1/4 of its max HP. Fails if
+; Gives the target a random status problem and takes 1/3 of its max HP. Fails if
 ; the target is behind a Substitute, already has a status problem or is immune
 ; to all of them.
 	ld a, [wAttackMissed]
@@ -3070,7 +3070,7 @@ _BattleCommand_spellbind:
 	ld de, ANIM_SPELLBIND_HURT
 	farcall PlayBattleAnimDE_OnlyIfVisible
 	call SwitchTurn
-	call GetQuarterMaxHP
+	call GetThirdMaxHP
 	farcall SubtractHPFromUser
 	ld hl, HurtBySpellbindText
 	call StdBattleTextbox
