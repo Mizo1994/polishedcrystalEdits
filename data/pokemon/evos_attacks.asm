@@ -10592,6 +10592,7 @@ endc
 	learnset 31, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 33, PSYCHIC_M
 	learnset 37, AMNESIA ; Spell Ward; new move
+	learnset 41, STRANGE_STEAM ; Freezing Glare (non-canon)
 
 	evos_attacks Meowstic
 	learnset 1, TACKLE_SCRATCH
@@ -10615,6 +10616,7 @@ endc
 	learnset 37, AMNESIA ; Spell Ward; new move
 	learnset 40, CALM_MIND
 	learnset 44, EXTRASENSORY
+	learnset 46, STRANGE_STEAM ; Freezing Glare (non-canon)
 	learnset 48, TRICK_ROOM
 
 	evos_attacks MeowsticFemale
@@ -10639,6 +10641,7 @@ endc
 	learnset 37, AMNESIA ; Spell Ward; new move
 	learnset 40, CALM_MIND
 	learnset 44, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
+	learnset 46, STRANGE_STEAM ; Freezing Glare (non-canon)
 	learnset 48, EXTRASENSORY
 
 	evos_attacks Skrelp
