@@ -838,6 +838,17 @@ FireSpinTrapText:
 	line "was trapped!"
 	prompt
 
+ShackleShotTrapText:
+	text "<TARGET>"
+	line "was chained up!"
+	prompt
+
+BattleText_ChainsStoppedHurtingUser:
+	text "The chains stopped"
+	line "hurting"
+	cont "<USER>!"
+	prompt
+
 WrappedByText:
 	text "<TARGET>"
 	line "was wrapped by"

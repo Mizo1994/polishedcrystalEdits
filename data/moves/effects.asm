@@ -1807,6 +1807,33 @@ LuminaCrashEffect:
 	posthiteffects
 	endmove
 
+TrapTargetHit:
+; Crabhammer's slot for Shackle Shot users (see AdjustBattleMoveType): the
+; target can't flee or switch out afterwards. Its chains also hurt it
+; each turn for as long as Wrap does.
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	traptarget
+	effectchance
+	arenatraphit
+	posthiteffects
+	endmove
+
 ThroatChopEffect:
 ; Octazooka's slot for Throat Chop users (see AdjustBattleMoveType): the target
 ; can't use sound moves for 2 turns.

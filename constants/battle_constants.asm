@@ -97,6 +97,7 @@ DEF HEAT_WAVE_POWER        EQU 95 ; Petal Dance's slot
 DEF FOCUS_PUNCH_POWER      EQU 150 ; Ceaseless Edge's slot
 DEF PLASMA_FISTS_POWER     EQU 100 ; Drill Peck's slot
 DEF FLOWER_TRICK_POWER     EQU 70 ; Feint Attack's slot
+DEF SHACKLE_SHOT_POWER     EQU 80 ; Crabhammer's slot
 DEF THROAT_CHOP_POWER      EQU 80 ; Octazooka's slot
 
 ; wPlayerTauntCount and wEnemyTauntCount
@@ -263,7 +264,7 @@ DEF ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | (1 << TOX
 ; wPlayerSubStatus1 or wEnemySubStatus1 bit flags
 	const_def
 	const SUBSTATUS_UNBURDEN
-	const_skip
+	const SUBSTATUS_SHACKLED ; held by Shackle Shot, even as a Ghost type
 	const SUBSTATUS_PROTECT
 	const SUBSTATUS_IDENTIFIED
 	const_skip

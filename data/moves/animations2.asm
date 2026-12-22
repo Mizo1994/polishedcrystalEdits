@@ -4237,6 +4237,70 @@ BattleAnim2_PlasmaFists:
 	anim_wait 40
 	anim_ret
 
+BattleAnim2_ShackleShot:
+	; Crabhammer's slot for Shackle Shot users: in the dark, ghostly flames
+	; gather around the user, which looses an arrow of shadow; where it strikes,
+	; chains rise around the target one by one and pull tight
+	anim_4gfx ANIM_GFX_HORN, ANIM_GFX_HIT, ANIM_GFX_FIRE, ANIM_GFX_CHAIN
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_PURPLE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_WILL_O_WISP
+	anim_bgp $1b
+	anim_sound 0, 0, SFX_SPITE
+	anim_obj ANIM_OBJ_BURNED, 32, 88, $10
+	anim_obj ANIM_OBJ_BURNED, 64, 88, $90
+	anim_wait 36
+	anim_clearobjs
+	; the arrow flies
+	anim_sound 6, 2, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_SHACKLE_ARROW, 64, 84, $28
+	anim_wait 12
+	anim_clearobjs
+	; and strikes
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 56, $0
+	anim_obj ANIM_OBJ_BURNED, 116, 56, $10
+	anim_obj ANIM_OBJ_BURNED, 148, 56, $90
+	anim_wait 24
+	anim_clearobjs
+	; objects 1-6 are gone, so the chains are 7-9
+	anim_sound 0, 1, SFX_SHARPEN
+	anim_obj ANIM_OBJ_SHACKLE_CHAIN, 132, 68, $0
+	anim_wait 10
+	anim_sound 0, 1, SFX_SHARPEN
+	anim_obj ANIM_OBJ_SHACKLE_CHAIN, 132, 58, $0
+	anim_wait 10
+	anim_sound 0, 1, SFX_SHARPEN
+	anim_obj ANIM_OBJ_SHACKLE_CHAIN, 132, 48, $0
+	anim_wait 14
+	anim_sound 0, 1, SFX_BIND
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
+	anim_incobj 7
+	anim_incobj 8
+	anim_incobj 9
+	anim_wait 48
+	anim_bgp $e4
+	anim_ret
+
+BattleAnim2_ShackleShotHurt:
+	; the chains appear around the target and pull tight
+	anim_1gfx ANIM_GFX_CHAIN
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_PURPLE
+	anim_sound 0, 1, SFX_SHARPEN
+	anim_obj ANIM_OBJ_SHACKLE_CHAIN, 132, 68, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_SHACKLE_CHAIN, 132, 58, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_SHACKLE_CHAIN, 132, 48, $0
+	anim_wait 10
+	anim_sound 0, 1, SFX_BIND
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
+	anim_incobj 1
+	anim_incobj 2
+	anim_incobj 3
+	anim_wait 40
+	anim_ret
+
 BattleAnim2_FlowerTrick:
 	; Feint Attack's slot for Flower Trick users: the user tosses a bouquet, the
 	; lights go down, and a spotlight falls on the target as it gets the flowers,

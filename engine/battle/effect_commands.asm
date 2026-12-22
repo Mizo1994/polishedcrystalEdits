@@ -6258,6 +6258,7 @@ BattleCommand_traptarget:
 	dbw WRAP,      WrappedByText     ; 'was WRAPPED by'
 	dbw FIRE_SPIN_INFESTATION, FireSpinTrapText  ; 'was trapped!'
 	dbw WHIRLPOOL, WhirlpoolTrapText ; 'was trapped!'
+	dbw CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, ShackleShotTrapText ; 'was chained up!'
 
 BattleCommand_recoil:
 	ld a, BATTLE_VARS_MOVE_ANIM

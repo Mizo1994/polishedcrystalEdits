@@ -811,6 +811,11 @@ ShadowBoneDescription:
 	next "lower Defense."
 	done
 
+ShackleShotDescription:
+	text "Chains hurt and"
+	next "bind for good."
+	done
+
 AquaCutterDescription:
 	text "Water slash with a"
 	next "high crit ratio."
