@@ -10608,12 +10608,12 @@ endc
 	learnset 21, CHARM
 	learnset 23, THUNDER_WAVE_GLARE ; TM move
 	learnset 25, SAFEGUARD
+	learnset 27, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 28, PSYSHOCK
 	learnset 29, HEAL_BELL ; tutor move
+	learnset 30, AMNESIA ; Spell Ward; new move
 	learnset 31, SKILL_SWAP
-	learnset 33, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 35, PSYCHIC_M
-	learnset 37, AMNESIA ; Spell Ward; new move
 	learnset 40, TRICK_ROOM
 	learnset 44, WISH ; non-canon; Espurr egg move
 	learnset 46, STRANGE_STEAM ; Freezing Glare (non-canon)
@@ -10636,11 +10636,11 @@ endc
 	learnset 31, ENERGY_BALL
 	learnset 33, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 35, PSYCHIC_M
-	learnset 37, AMNESIA ; Spell Ward; new move
 	learnset 40, NASTY_PLOT ; TM move
 	learnset 44, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 46, STRANGE_STEAM ; Freezing Glare (non-canon)
 	learnset 48, THUNDERBOLT ; TM move
+	learnset 52, AMNESIA ; Spell Ward; new move
 
 	evos_attacks Skrelp
 	evo_data EVOLVE_LEVEL, 48, DRAGALGE
