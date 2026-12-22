@@ -23,4 +23,7 @@ LeafBladeUsers:
 	dp LILLIGANT, HISUIAN_FORM
 	dp FOMANTIS
 	dp LURANTIS
+	dp TREECKO
+	dp GROVYLE
+	dp SCEPTILE
 	dw 0

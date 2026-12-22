@@ -481,6 +481,12 @@ endc
 	db PSYCHO_CUT   ; HATTERENE
 	db NO_MOVE      ; TOXEL
 	db SPARK        ; TOXTRICITY
+	db NO_MOVE      ; TREECKO
+	db NO_MOVE      ; GROVYLE
+	db DRAGON_CLAW  ; SCEPTILE (for Dual Chop)
+	db NO_MOVE      ; MUDKIP
+	db BULLDOZE     ; MARSHTOMP (for Mud Shot)
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; SWAMPERT (Crabhammer for Hammer Arm)
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

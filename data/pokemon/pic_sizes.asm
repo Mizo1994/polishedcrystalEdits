@@ -495,6 +495,12 @@ INCLUDE "gfx/pokemon/hattrem/front.dimensions"
 INCLUDE "gfx/pokemon/hatterene/front.dimensions"
 INCLUDE "gfx/pokemon/toxel/front.dimensions"
 INCLUDE "gfx/pokemon/toxtricity/front.dimensions"
+INCLUDE "gfx/pokemon/treecko/front.dimensions"
+INCLUDE "gfx/pokemon/grovyle/front.dimensions"
+INCLUDE "gfx/pokemon/sceptile/front.dimensions"
+INCLUDE "gfx/pokemon/mudkip/front.dimensions"
+INCLUDE "gfx/pokemon/marshtomp/front.dimensions"
+INCLUDE "gfx/pokemon/swampert/front.dimensions"
 	assert_list_length NUM_SPECIES
 
 INCLUDE "gfx/pokemon/unown_b/front.dimensions"

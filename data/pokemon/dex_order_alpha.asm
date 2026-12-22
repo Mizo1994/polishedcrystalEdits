@@ -175,6 +175,7 @@ AlphabeticalPokedexOrder:
 	dp GRANBULL
 	dp GRAVELER
 	dp GRIMER
+	dp GROVYLE
 	dp GROWLITHE
 	dp GRUBBIN
 	dp GYARADOS
@@ -257,6 +258,7 @@ AlphabeticalPokedexOrder:
 	dp MAREEP
 	dp MARILL
 	dp MAROWAK
+	dp MARSHTOMP
 	dp MAWILE
 	dp MEGANIUM
 	dp MEOWSTIC
@@ -278,6 +280,7 @@ AlphabeticalPokedexOrder:
 	dp MR__MIME
 	dp MR__RIME
 	dp MUDBRAY
+	dp MUDKIP
 	dp MUDSDALE
 	dp MUK
 	dp MUNCHLAX
@@ -356,6 +359,7 @@ AlphabeticalPokedexOrder:
 	dp SANDSHREW
 	dp SANDSLASH
 	dp SCATTERBUG
+	dp SCEPTILE
 	dp SCIZOR
 	dp SCOLIPEDE
 	dp SCRAFTY
@@ -408,6 +412,7 @@ AlphabeticalPokedexOrder:
 	dp SUNFLORA
 	dp SUNKERN
 	dp SWABLU
+	dp SWAMPERT
 	dp SWINUB
 	dp SYLVEON
 	dp TALONFLAME
@@ -432,6 +437,7 @@ AlphabeticalPokedexOrder:
 	dp TOXICROAK
 	dp TOXTRICITY
 	dp TRAPINCH
+	dp TREECKO
 	dp TREVENANT
 	dp TYPHLOSION
 	dp TYRANITAR

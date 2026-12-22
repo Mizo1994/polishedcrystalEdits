@@ -477,6 +477,12 @@ EggSpeciesMovesPointers::
 	dw HatennaEggSpeciesMoves              ; Hatterene
 	dw ToxelEggSpeciesMoves                ; Toxel
 	dw ToxelEggSpeciesMoves                ; Toxtricity
+	dw TreeckoEggSpeciesMoves             ; Treecko
+	dw TreeckoEggSpeciesMoves             ; Grovyle
+	dw TreeckoEggSpeciesMoves             ; Sceptile
+	dw MudkipEggSpeciesMoves              ; Mudkip
+	dw MudkipEggSpeciesMoves              ; Marshtomp
+	dw MudkipEggSpeciesMoves              ; Swampert
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

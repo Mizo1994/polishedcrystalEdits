@@ -5196,6 +5196,66 @@ ToxtricityPokedexEntry::
 	next "short-tempered and"
 	next "quick to attack.@"
 
+SECTION "TreeckoPokedexEntry", ROMX
+TreeckoPokedexEntry::
+	db "Wood Gecko@"
+	text "Hooks on its feet"
+	next "let it cling to"
+	next "walls. It stays"
+	page "calm and cool no"
+	next "matter what foe"
+	next "it must face.@"
+
+SECTION "GrovylePokedexEntry", ROMX
+GrovylePokedexEntry::
+	db "Wood Gecko@"
+	text "It leaps from"
+	next "branch to branch"
+	next "in the forest."
+	page "Its arm leaves"
+	next "are sharp enough"
+	next "to slice trees.@"
+
+SECTION "SceptilePokedexEntry", ROMX
+SceptilePokedexEntry::
+	db "Forest@"
+	text "The seeds on its"
+	next "back carry the"
+	next "power of dragons."
+	page "It fells foes in"
+	next "the jungle with"
+	next "its leaf blades.@"
+
+SECTION "MudkipPokedexEntry", ROMX
+MudkipPokedexEntry::
+	db "Mud Fish@"
+	text "The fin on its"
+	next "head senses the"
+	next "flow of air and"
+	page "water. It can lift"
+	next "boulders far"
+	next "larger than it.@"
+
+SECTION "MarshtompPokedexEntry", ROMX
+MarshtompPokedexEntry::
+	db "Mud Fish@"
+	text "Its sturdy legs"
+	next "let it walk on"
+	next "land. It loves to"
+	page "play in the mud"
+	next "and gets stronger"
+	next "the dirtier it is.@"
+
+SECTION "SwampertPokedexEntry", ROMX
+SwampertPokedexEntry::
+	db "Mud Fish@"
+	text "It can tow a ship"
+	next "while swimming."
+	next "It senses storms"
+	page "by the sound of"
+	next "the waves and"
+	next "builds rock nests.@"
+
 SECTION "LycanrocMidnightPokedexEntry", ROMX
 LycanrocMidnightPokedexEntry::
 	db "Wolf@"

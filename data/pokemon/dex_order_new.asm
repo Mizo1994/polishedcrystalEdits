@@ -477,4 +477,10 @@ NewPokedexOrder:
 	dp HATTERENE
 	dp TOXEL
 	dp TOXTRICITY
+	dp TREECKO
+	dp GROVYLE
+	dp SCEPTILE
+	dp MUDKIP
+	dp MARSHTOMP
+	dp SWAMPERT
 	assert_table_length NUM_POKEMON

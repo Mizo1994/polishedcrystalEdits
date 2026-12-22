@@ -298,6 +298,12 @@ INCLUDE "data/pokemon/base_stats/wynaut.asm"
 INCLUDE "data/pokemon/base_stats/ambipom.asm"
 INCLUDE "data/pokemon/base_stats/egg.asm"
 INCLUDE "data/pokemon/base_stats/egg.asm"
+	assert_table_length $100
+
+; the rest do not fit in the same bank (see GetBaseDataPointer)
+SECTION "Base Data 2", ROMX
+BaseData2::
+	table_width BASE_DATA_SIZE
 INCLUDE "data/pokemon/base_stats/mismagius.asm"
 INCLUDE "data/pokemon/base_stats/honchkrow.asm"
 INCLUDE "data/pokemon/base_stats/bonsly.asm"
@@ -519,13 +525,14 @@ INCLUDE "data/pokemon/base_stats/hattrem.asm"
 INCLUDE "data/pokemon/base_stats/hatterene.asm"
 INCLUDE "data/pokemon/base_stats/toxel.asm"
 INCLUDE "data/pokemon/base_stats/toxtricity.asm"
-	assert_table_length NUM_SPECIES
+INCLUDE "data/pokemon/base_stats/treecko.asm"
+INCLUDE "data/pokemon/base_stats/grovyle.asm"
+INCLUDE "data/pokemon/base_stats/sceptile.asm"
+INCLUDE "data/pokemon/base_stats/mudkip.asm"
+INCLUDE "data/pokemon/base_stats/marshtomp.asm"
+INCLUDE "data/pokemon/base_stats/swampert.asm"
 
-; the variant forms do not fit in the same bank (see GetBaseDataPointer)
-SECTION "Base Data 2", ROMX
-BaseData2::
-	table_width BASE_DATA_SIZE
-
+; variant forms
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red
 
 INCLUDE "data/pokemon/base_stats/mewtwo_armored.asm"
@@ -592,4 +599,4 @@ INCLUDE "data/pokemon/base_stats/lycanroc_dusk.asm"
 INCLUDE "data/pokemon/base_stats/floette_eternal.asm"
 INCLUDE "data/pokemon/base_stats/toxtricity_low_key.asm"
 
-	assert_table_length NUM_EXT_POKEMON - NUM_SPECIES
+	assert_table_length NUM_EXT_POKEMON - $100

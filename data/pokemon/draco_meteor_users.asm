@@ -1,6 +1,6 @@
 ; Overheat is a shared move slot: Draco Meteor (Dragon) for Dragon-types,
 ; Leaf Storm (Grass) for Grass-types, and Overheat (Fire) for everyone else.
-; Dragon wins for Grass/Dragon dual types.
+; Dragon wins for Grass/Dragon dual types, except Sceptile (Leaf Storm).
 
 DracoMeteorUsers:
 	dp APPLETUN

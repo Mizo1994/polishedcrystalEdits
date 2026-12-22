@@ -1897,5 +1897,24 @@ ToxelEggSpeciesMoves:
 	db TOXIC_SPIKES ; TM move
 	db $ff
 
+TreeckoEggSpeciesMoves:
+	dp TREECKO, PLAIN_FORM
+	db LEECH_SEED
+	db DRAGONBREATH
+	db CRUNCH
+	db DRAGON_DANCE
+	db $ff
+
+MudkipEggSpeciesMoves:
+	dp MUDKIP, PLAIN_FORM
+	db CURSE
+	db STOMP_DIRE_CLAW ; Stomp
+	db MIRROR_COAT
+	db COUNTER
+	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; AncientPower
+	db AVALANCHE
+	db BITE
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

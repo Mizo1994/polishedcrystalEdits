@@ -11044,6 +11044,104 @@ endc
 	learnset 56, ZAP_CANNON_LIGHT_OF_RUIN ; Zap Cannon
 	learnset 60, GUNK_SHOT ; TM move
 
+	evos_attacks Treecko
+	evo_data EVOLVE_LEVEL, 16, GROVYLE
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 5, ABSORB
+	learnset 9, QUICK_ATTACK
+	learnset 13, MEGA_DRAIN
+	learnset 15, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 17, PURSUIT
+	learnset 21, GIGA_DRAIN_PARABOLIC_CHARGE
+	learnset 25, AGILITY_ROCK_POLISH
+	learnset 29, SLASH
+	learnset 33, ENERGY_BALL
+	learnset 37, SCREECH
+	learnset 41, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
+
+	evos_attacks Grovyle
+	evo_data EVOLVE_LEVEL, 36, SCEPTILE
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 5, ABSORB
+	learnset 9, QUICK_ATTACK
+	learnset 13, MEGA_DRAIN
+	learnset 15, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 18, PURSUIT
+	learnset 23, GIGA_DRAIN_PARABOLIC_CHARGE
+	learnset 28, AGILITY_ROCK_POLISH
+	learnset 33, SLASH
+	learnset 38, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
+	learnset 43, X_SCISSOR
+	learnset 48, ENERGY_BALL
+
+	evos_attacks Sceptile
+	learnset 1, DRAGON_CLAW
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 5, ABSORB
+	learnset 9, QUICK_ATTACK
+	learnset 13, MEGA_DRAIN
+	learnset 15, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 18, PURSUIT
+	learnset 23, GIGA_DRAIN_PARABOLIC_CHARGE
+	learnset 28, AGILITY_ROCK_POLISH
+	learnset 33, SLASH
+	learnset 39, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
+	learnset 44, DRAGON_PULSE_POLLEN_PUFF
+	learnset 49, X_SCISSOR
+	learnset 54, OVERHEAT_LEAF_DRACO ; Leaf Storm
+
+	evos_attacks Mudkip
+	evo_data EVOLVE_LEVEL, 16, MARSHTOMP
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, GROWL
+	learnset 4, WATER_GUN
+	learnset 9, MUD_SLAP_TWIN_BEAM
+	learnset 12, FORESIGHT
+	learnset 17, ROCK_THROW_VINE_WHIP
+	learnset 21, WATER_PULSE
+	learnset 25, PROTECT
+	learnset 28, WHIRLPOOL
+	learnset 33, DOUBLE_EDGE
+	learnset 37, HYDRO_PUMP_ARMOR_CANNON
+	learnset 41, REVERSAL
+
+	evos_attacks Marshtomp
+	evo_data EVOLVE_LEVEL, 36, SWAMPERT
+	learnset 1, BULLDOZE
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, GROWL
+	learnset 4, WATER_GUN
+	learnset 9, MUD_SLAP_TWIN_BEAM
+	learnset 12, FORESIGHT
+	learnset 18, ROCK_THROW_VINE_WHIP
+	learnset 22, WATER_PULSE
+	learnset 26, PROTECT
+	learnset 30, WHIRLPOOL
+	learnset 34, DOUBLE_EDGE
+	learnset 38, EARTHQUAKE
+	learnset 43, HYDRO_PUMP_ARMOR_CANNON
+	learnset 48, REVERSAL
+
+	evos_attacks Swampert
+	learnset 1, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	learnset 1, BULLDOZE
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, GROWL
+	learnset 4, WATER_GUN
+	learnset 9, MUD_SLAP_TWIN_BEAM
+	learnset 12, FORESIGHT
+	learnset 18, ROCK_THROW_VINE_WHIP
+	learnset 22, WATER_PULSE
+	learnset 26, PROTECT
+	learnset 30, WHIRLPOOL
+	learnset 34, DOUBLE_EDGE
+	learnset 39, EARTHQUAKE
+	learnset 45, HYDRO_PUMP_ARMOR_CANNON
+	learnset 51, REVERSAL
+
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER
 	learnset 1, REVERSAL

@@ -478,6 +478,12 @@ PokedexDataPointerTable:
 	dba HatterenePokedexEntry
 	dba ToxelPokedexEntry
 	dba ToxtricityPokedexEntry
+	dba TreeckoPokedexEntry
+	dba GrovylePokedexEntry
+	dba SceptilePokedexEntry
+	dba MudkipPokedexEntry
+	dba MarshtompPokedexEntry
+	dba SwampertPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry
