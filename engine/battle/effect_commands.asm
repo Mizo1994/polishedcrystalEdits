@@ -5313,6 +5313,15 @@ SapHealth:
 	ld c, l
 
 .skip_draining_kiss
+	; Bouncy Bubble (Mega Drain's slot) drains 100%
+	cp MEGA_DRAIN
+	jr nz, .skip_bouncy_bubble
+	farcall CheckUserMoveIsPartnerMove
+	jr nc, .skip_bouncy_bubble
+	sla c
+	rl b
+
+.skip_bouncy_bubble
 	call GetHPAbsorption
 
 	; check for Liquid Ooze

@@ -3695,8 +3695,8 @@ endc
 	learnset 8, DOUBLE_KICK ; Baby-Doll Eyes → LGPE move
 	learnset 11, BITE
 	learnset 13, QUICK_ATTACK
-	learnset 15, MEGA_DRAIN ; Bouncy Bubble (LGPE move)
 	learnset 17, SWIFT
+	learnset 18, MEGA_DRAIN ; Bouncy Bubble (LGPE move)
 	learnset 19, WING_ATTACK ; Covet
 	learnset 20, HEAL_BELL ; Refresh → HGSS tutor move
 	learnset 21, INFERNAL_PARADE_BITTER_MALICE ; Buzzy Buzz (LGPE move)

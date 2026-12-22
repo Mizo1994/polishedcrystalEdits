@@ -1609,8 +1609,8 @@ SplishySplashDescription:
 	done
 
 BouncyBubbleDescription:
-	text "Steals half of the"
-	next "damage inflicted."
+	text "Heals the user by"
+	next "all damage dealt."
 	done
 
 BuzzyBuzzDescription:
