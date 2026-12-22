@@ -3729,12 +3729,12 @@ endc
 	learnset 9, DOUBLE_KICK ; Baby-Doll Eyes → LGPE move
 	learnset 11, BITE
 	learnset 13, QUICK_ATTACK
-	learnset 15, MEGA_DRAIN ; Bouncy Bubble (LGPE move)
 	learnset 17, WATER_PULSE
 	learnset 20, AURORA_BEAM
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 25, FRESH_SNACK_RECOVER ; Aqua Ring → similar move
 	learnset 29, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Acid Armor → similar move
+	learnset 30, MEGA_DRAIN ; Bouncy Bubble (LGPE move)
 	learnset 33, HAZE
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, SING_HYPNOSIS_SPORE
@@ -3758,10 +3758,10 @@ endc
 	learnset 17, SPARK ; Double Kick → new move
 	learnset 20, LIGHT_SCREEN ; Thunder Fang → TM move
 	learnset 20, THUNDERPUNCH_THUNDER_FANG ; Thunder Fang
-	learnset 21, INFERNAL_PARADE_BITTER_MALICE ; Buzzy Buzz (LGPE move)
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 25, PIN_MISSILE
 	learnset 29, AGILITY_ROCK_POLISH
+	learnset 30, INFERNAL_PARADE_BITTER_MALICE ; Buzzy Buzz (LGPE move)
 	learnset 33, THUNDER_WAVE_GLARE
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, SING_HYPNOSIS_SPORE
@@ -3786,8 +3786,8 @@ endc
 	learnset 20, FIRE_SPIN_INFESTATION ; Fire Fang → Fire Spin
 	learnset 20, FIRE_PUNCH_FIRE_FANG ; Fire Fang
 	learnset 25, FLAME_CHARGE_ESPER_WING ; Fire Spin → TM move
-	learnset 27, LOW_KICK ; Sizzly Slide (LGPE move)
 	learnset 29, SCARY_FACE_STRING_SHOT
+	learnset 30, LOW_KICK ; Sizzly Slide (LGPE move)
 	learnset 33, SMOKESCREEN_FLASH ; Smog → new move
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, SING_HYPNOSIS_SPORE
@@ -5269,8 +5269,8 @@ endc
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 25, TOXIC ; Assurance → TM move
 	learnset 29, SCREECH
+	learnset 30, AIR_SLASH ; Baddy Bad (LGPE move)
 	learnset 33, HEALINGLIGHT ; Moonlight → similar move
-	learnset 34, AIR_SLASH ; Baddy Bad (LGPE move)
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, SUCKER_PUNCH ; Mean Look → tutor move
@@ -6995,6 +6995,7 @@ endc
 	learnset 23, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 25, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 29, SWORDS_DANCE
+	learnset 30, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Sappy Seed (LGPE move)
 	learnset 33, HEALINGLIGHT ; Synthesis → similar move
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
@@ -7003,7 +7004,6 @@ endc
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
 	learnset 45, SUNNY_DAY ; Leaf Blade → Sunny Day
 	learnset 45, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
-	learnset 47, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Sappy Seed (LGPE move)
 	learnset 50, OVERHEAT_LEAF_DRACO
 
 	evos_attacks Glaceon
@@ -7025,11 +7025,11 @@ endc
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 25, HAIL ; Ice Shard → Hail
 	learnset 29, BARRIER_IRON_DEFENSE_ACID_ARMOR
+	learnset 30, FLASH_CANNON ; Freezy Frost (LGPE move)
 	learnset 33, MIRROR_COAT
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, ICE_BEAM ; Hail → TM move
-	learnset 39, FLASH_CANNON ; Freezy Frost (LGPE move)
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
 	learnset 45, BLIZZARD
 
@@ -7094,6 +7094,7 @@ endc
 	learnset 25, SKILL_SWAP
 	learnset 27, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 29, HEAL_BELL ; Misty Terrain → HGSS tutor move
+	learnset 30, STRANGE_STEAM ; Sparkly Swirl (LGPE move)
 	learnset 33, LIGHT_SCREEN
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
@@ -7101,7 +7102,6 @@ endc
 	learnset 39, MYSTIC_FIRE
 	learnset 39, PSYSHOCK
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
-	learnset 43, STRANGE_STEAM ; Sparkly Swirl (LGPE move)
 	learnset 45, PLAY_ROUGH ; Psych Up → new move
 
 	evos_attacks Perrserker
