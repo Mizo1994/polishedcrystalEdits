@@ -537,6 +537,9 @@ INCLUDE "data/pokemon/base_stats/pawmot.asm"
 INCLUDE "data/pokemon/base_stats/sprigatito.asm"
 INCLUDE "data/pokemon/base_stats/floragato.asm"
 INCLUDE "data/pokemon/base_stats/meowscarada.asm"
+INCLUDE "data/pokemon/base_stats/grookey.asm"
+INCLUDE "data/pokemon/base_stats/thwackey.asm"
+INCLUDE "data/pokemon/base_stats/rillaboom.asm"
 
 ; variant forms
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red

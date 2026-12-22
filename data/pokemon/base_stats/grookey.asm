@@ -1,0 +1,18 @@
+	bst 310,  50,  65,  50,  40,  40,  65
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db GRASS, GRASS ; type
+	db 45 ; catch rate
+	db 62 ; base exp
+	db NO_ITEM, NO_ITEM ; held items
+	dn GENDER_F12_5, HATCH_FASTEST ; gender ratio, step cycles to hatch
+
+	abilities_for GROOKEY, OVERGROW, OVERGROW, PUNK_ROCK
+	db GROWTH_MEDIUM_SLOW ; growth rate
+	dn EGG_GROUND, EGG_PLANT ; egg groups
+
+	ev_yield 1 Atk
+
+	; tm/hm learnset
+	tmhm TOXIC, HIDDEN_POWER, SUNNY_DAY, PROTECT, GIGA_DRAIN_PARABOLIC_CHARGE, SOLAR_BEAM, RETURN, ROCK_SMASH, DOUBLE_TEAM, SWIFT, SUBSTITUTE, FACADE, FLAME_CHARGE_ESPER_WING, REST, ATTRACT, ENERGY_BALL, DRAIN_PUNCH, ACROBATICS, U_TURN, SWORDS_DANCE, CUT, STRENGTH, BODY_SLAM, ENDURE, HEADBUTT, KNOCK_OFF, SEED_BOMB, SLEEP_TALK, SUCKER_PUNCH, SWAGGER
+	; end

@@ -2847,6 +2847,21 @@ MeowscaradaFrontpic: INCBIN "gfx/pokemon/meowscarada/front.animated.2bpp.lzp"
 MeowscaradaBackpic:  INCBIN "gfx/pokemon/meowscarada/back.2bpp.lzp"
 MeowscaradaFrames:   INCLUDE "gfx/pokemon/meowscarada/frames.asm"
 
+SECTION "Grookey Pics", ROMX
+GrookeyFrontpic: INCBIN "gfx/pokemon/grookey/front.animated.2bpp.lzp"
+GrookeyBackpic:  INCBIN "gfx/pokemon/grookey/back.2bpp.lzp"
+GrookeyFrames:   INCLUDE "gfx/pokemon/grookey/frames.asm"
+
+SECTION "Thwackey Pics", ROMX
+ThwackeyFrontpic: INCBIN "gfx/pokemon/thwackey/front.animated.2bpp.lzp"
+ThwackeyBackpic:  INCBIN "gfx/pokemon/thwackey/back.2bpp.lzp"
+ThwackeyFrames:   INCLUDE "gfx/pokemon/thwackey/frames.asm"
+
+SECTION "Rillaboom Pics", ROMX
+RillaboomFrontpic: INCBIN "gfx/pokemon/rillaboom/front.animated.2bpp.lzp"
+RillaboomBackpic:  INCBIN "gfx/pokemon/rillaboom/back.2bpp.lzp"
+RillaboomFrames:   INCLUDE "gfx/pokemon/rillaboom/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"

@@ -489,4 +489,7 @@ NewPokedexOrder:
 	dp SPRIGATITO
 	dp FLORAGATO
 	dp MEOWSCARADA
+	dp GROOKEY
+	dp THWACKEY
+	dp RILLABOOM
 	assert_table_length NUM_POKEMON

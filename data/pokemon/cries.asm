@@ -496,4 +496,7 @@ PokemonCries::
 	mon_cry CRY_GLACEON,       $0c0,   $0a0 ; Sprigatito
 	mon_cry CRY_LEAFEON,       $080,   $180 ; Floragato
 	mon_cry CRY_LEAFEON,       -$060,  $240 ; Meowscarada
+	mon_cry CRY_TYROGUE,       $040,   $0c0 ; Grookey
+	mon_cry CRY_NIDOQUEEN,     $0c0,   $0b0 ; Thwackey
+	mon_cry CRY_NIDOQUEEN,     -$040,  $180 ; Rillaboom
 	assert_table_length NUM_SPECIES

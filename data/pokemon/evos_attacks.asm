@@ -11825,6 +11825,55 @@ endc
 	learnset 58, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade (for Grassy Terrain)
 	learnset 64, OVERHEAT_LEAF_DRACO ; Leaf Storm
 
+	evos_attacks Grookey
+	evo_data EVOLVE_LEVEL, 16, THWACKEY
+	learnset 1, TACKLE_SCRATCH ; Scratch
+	learnset 1, GROWL
+	learnset 6, ROCK_THROW_VINE_WHIP ; Vine Whip (for Branch Poke)
+	learnset 8, TAUNT
+	learnset 12, RAZOR_LEAF
+	learnset 15, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 17, SCREECH
+	learnset 20, KNOCK_OFF
+	learnset 24, BODY_SLAM ; Slam → similar move
+	learnset 28, HYPER_VOICE ; Uproar → similar move
+	learnset 32, POWER_WHIP_WOOD_HAMMER ; Wood Hammer
+	learnset 36, REVERSAL ; Endeavor → new move
+
+	evos_attacks Thwackey
+	evo_data EVOLVE_LEVEL, 35, RILLABOOM
+	learnset 1, DOUBLE_KICK ; evolution move (Double Hit → similar move)
+	learnset 1, TACKLE_SCRATCH ; Scratch
+	learnset 1, GROWL
+	learnset 1, ROCK_THROW_VINE_WHIP ; Vine Whip (for Branch Poke)
+	learnset 1, TAUNT
+	learnset 12, RAZOR_LEAF
+	learnset 15, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 19, SCREECH
+	learnset 24, KNOCK_OFF
+	learnset 30, BODY_SLAM ; Slam → similar move
+	learnset 36, HYPER_VOICE ; Uproar → similar move
+	learnset 42, POWER_WHIP_WOOD_HAMMER ; Wood Hammer
+	learnset 48, REVERSAL ; Endeavor → new move
+
+	evos_attacks Rillaboom
+	learnset 1, SEED_BOMB ; evolution move (Drum Beating → similar move)
+	learnset 1, GROWL ; Noble Roar
+	learnset 1, DOUBLE_KICK ; Double Hit → similar move
+	learnset 1, TACKLE_SCRATCH ; Scratch
+	learnset 1, ROCK_THROW_VINE_WHIP ; Vine Whip (for Branch Poke)
+	learnset 1, TAUNT
+	learnset 12, RAZOR_LEAF
+	learnset 15, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 19, SCREECH
+	learnset 24, KNOCK_OFF
+	learnset 30, BODY_SLAM ; Slam → similar move
+	learnset 38, HYPER_VOICE ; Uproar → similar move
+	learnset 42, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower (TM move)
+	learnset 46, POWER_WHIP_WOOD_HAMMER ; Wood Hammer
+	learnset 54, REVERSAL ; Endeavor → new move
+	learnset 62, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
+
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER
 	learnset 1, REVERSAL

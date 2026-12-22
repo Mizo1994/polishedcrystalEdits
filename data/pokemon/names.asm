@@ -490,4 +490,7 @@ PokemonNames::
 	rawchar "Sprigatito"
 	rawchar "Floragato@"
 	rawchar "Meowscarda"
+	rawchar "Grookey@@@"
+	rawchar "Thwackey@@"
+	rawchar "Rillaboom@"
 	assert_table_length NUM_SPECIES + 1

@@ -490,6 +490,9 @@ FootprintPointers::
 	fardw MeowthFootprint
 	fardw MeowthFootprint
 	fardw PersianFootprint
+	fardw MankeyFootprint
+	fardw MankeyFootprint
+	fardw PrimeapeFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

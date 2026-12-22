@@ -55,4 +55,5 @@ HighHorsepowerUsers:
 	dp FALINKS
 	dp ARCTIBAX
 	dp BAXCALIBUR
+	dp RILLABOOM
 	dw 0

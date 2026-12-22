@@ -10,4 +10,7 @@ WoodHammerUsers:
 	dp ABOMASNOW
 	dp SUDOWOODO
 	dp MIMIKYU
+	dp GROOKEY
+	dp THWACKEY
+	dp RILLABOOM
 	dw 0

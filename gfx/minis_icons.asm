@@ -2387,6 +2387,21 @@ MeowscaradaMini::     INCBIN "gfx/minis/meowscarada.2bpp.lzp"
 MeowscaradaMiniMask:: INCBIN "gfx/minis/meowscarada_mask.1bpp.lzp"
 MeowscaradaIcon::     INCBIN "gfx/icons/meowscarada.2bpp.lzp"
 
+SECTION "Grookey Mini Icon", ROMX
+GrookeyMini::     INCBIN "gfx/minis/grookey.2bpp.lzp"
+GrookeyMiniMask:: INCBIN "gfx/minis/grookey_mask.1bpp.lzp"
+GrookeyIcon::     INCBIN "gfx/icons/grookey.2bpp.lzp"
+
+SECTION "Thwackey Mini Icon", ROMX
+ThwackeyMini::     INCBIN "gfx/minis/thwackey.2bpp.lzp"
+ThwackeyMiniMask:: INCBIN "gfx/minis/thwackey_mask.1bpp.lzp"
+ThwackeyIcon::     INCBIN "gfx/icons/thwackey.2bpp.lzp"
+
+SECTION "Rillaboom Mini Icon", ROMX
+RillaboomMini::     INCBIN "gfx/minis/rillaboom.2bpp.lzp"
+RillaboomMiniMask:: INCBIN "gfx/minis/rillaboom_mask.1bpp.lzp"
+RillaboomIcon::     INCBIN "gfx/icons/rillaboom.2bpp.lzp"
+
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"

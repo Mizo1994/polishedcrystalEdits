@@ -493,6 +493,9 @@ PokemonPicPointers::
 	pics Sprigatito
 	pics Floragato
 	pics Meowscarada
+	pics Grookey
+	pics Thwackey
+	pics Rillaboom
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

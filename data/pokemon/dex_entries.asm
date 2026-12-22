@@ -5316,6 +5316,36 @@ MeowscaradaPokedexEntry::
 	next "sticks this bomb"
 	next "on foes unseen.@"
 
+SECTION "GrookeyPokedexEntry", ROMX
+GrookeyPokedexEntry::
+	db "Chimp@"
+	text "Restless and fond"
+	next "of rhythm, it taps"
+	next "on roots and rocks"
+	page "until the whole"
+	next "grove is tapping"
+	next "along with it.@"
+
+SECTION "ThwackeyPokedexEntry", ROMX
+ThwackeyPokedexEntry::
+	db "Beat@"
+	text "It keeps a stick"
+	next "in each hand and"
+	next "practices all day."
+	page "Rivals settle old"
+	next "quarrels by seeing"
+	next "who tires first.@"
+
+SECTION "RillaboomPokedexEntry", ROMX
+RillaboomPokedexEntry::
+	db "Drummer@"
+	text "Calm until its"
+	next "troop needs help."
+	next "Then it pounds the"
+	page "ground so hard the"
+	next "trees nearby shed"
+	next "all their leaves.@"
+
 SECTION "LycanrocMidnightPokedexEntry", ROMX
 LycanrocMidnightPokedexEntry::
 	db "Wolf@"

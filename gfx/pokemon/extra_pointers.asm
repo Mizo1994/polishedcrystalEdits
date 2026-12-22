@@ -489,6 +489,9 @@ AnimationExtraPointers:
 	dw SprigatitoAnimationExtra
 	dw FloragatoAnimationExtra
 	dw MeowscaradaAnimationExtra
+	dw GrookeyAnimationExtra
+	dw ThwackeyAnimationExtra
+	dw RillaboomAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

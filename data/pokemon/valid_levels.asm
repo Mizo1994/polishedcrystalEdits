@@ -494,4 +494,7 @@ endc
 	db   5,  15 ; Sprigatito
 	db  16,  35 ; Floragato
 	db  36, 100 ; Meowscarada
+	db   5,  15 ; Grookey
+	db  16,  34 ; Thwackey
+	db  35, 100 ; Rillaboom
 	assert_table_length NUM_SPECIES
