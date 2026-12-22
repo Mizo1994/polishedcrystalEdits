@@ -358,6 +358,11 @@ if !DEF(MONOCHROME)
 	RGB 09, 20, 31
 	RGB 00, 23, 28
 	RGB 03, 10, 30
+; drum beating (the drum, drumsticks and roots)
+	RGB 31, 31, 31
+	RGB 29, 22, 12
+	RGB 17, 10, 04
+	RGB 00, 00, 00
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR

@@ -505,6 +505,20 @@ BattleAnimFrameData:
 	; No frameset IDs are left, so BattleAnimFunction_Spotlight skips ahead to here
 	battleoamframe BATTLEANIMOAMSET_SPOTLIGHT,  8
 	battleoamend
+	db 0 ; padding
+	; Drum Beating's frames, picked by BattleAnimFunction_Drum and
+	; BattleAnimFunction_DrumRoot (see DRUM_FRAME and DRUM_ROOT_FRAME)
+	battleoamframe BATTLEANIMOAMSET_CD,  8
+	battleoamframe BATTLEANIMOAMSET_DRUM_ROOT_1,  8
+	battleoamframe BATTLEANIMOAMSET_DRUM_ROOT_2,  8
+	battleoamframe BATTLEANIMOAMSET_DRUM_ROOT_3,  8
+	battleoamframe BATTLEANIMOAMSET_DRUM_ROOT_4,  8
+	battleoamframe BATTLEANIMOAMSET_DRUM_ROOT_5,  8
+	battleoamframe BATTLEANIMOAMSET_DRUM_ROOT_1,  8, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_DRUM_ROOT_2,  8, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_DRUM_ROOT_3,  8, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_DRUM_ROOT_4,  8, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_DRUM_ROOT_5,  8, B_OAM_XFLIP
 
 .Frameset_SmallRockStarHeart:
 	battleoamframe BATTLEANIMOAMSET_0F,  8

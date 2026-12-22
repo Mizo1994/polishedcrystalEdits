@@ -4301,6 +4301,59 @@ BattleAnim2_ShackleShotHurt:
 	anim_wait 40
 	anim_ret
 
+BattleAnim2_DrumBeating:
+	; Leech Life's slot for Drum Beating users: the user beats its stump drum, and
+	; the beat drives roots out of the ground under the target, one by one and
+	; then all at once
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_DRUM
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GREEN
+	anim_4gfx ANIM_GFX_DRUM, ANIM_GFX_DRUMSTICK, ANIM_GFX_DRUM_ROOT, ANIM_GFX_NOISE
+	; the drumsticks have to come before the drum to be drawn in front of it
+	anim_obj ANIM_OBJ_DRUMSTICK_LEFT, 64, 88, 12
+	anim_obj ANIM_OBJ_DRUMSTICK_RIGHT, 80, 88, 0
+	anim_obj ANIM_OBJ_DRUM, 72, 104, $0
+.intro
+	anim_sound 0, 0, SFX_BELLY_DRUM
+	anim_obj ANIM_OBJ_BELLY_DRUM_NOTE, 72, 92, $f8
+	anim_wait 12
+	anim_sound 0, 0, SFX_BELLY_DRUM
+	anim_obj ANIM_OBJ_BELLY_DRUM_NOTE, 72, 92, $e8
+	anim_wait 12
+	anim_loop 2, .intro
+	anim_sound 0, 0, SFX_BELLY_DRUM
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $2, $0
+	anim_obj ANIM_OBJ_DRUM_ROOT, 124, 72, $3
+	anim_wait 12
+	anim_sound 0, 0, SFX_BELLY_DRUM
+	anim_wait 12
+	anim_sound 0, 0, SFX_BELLY_DRUM
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $2, $0
+	anim_obj ANIM_OBJ_DRUM_ROOT, 148, 72, $83
+	anim_wait 12
+	anim_sound 0, 0, SFX_BELLY_DRUM
+	anim_wait 12
+	anim_sound 0, 0, SFX_BELLY_DRUM
+	anim_wait 12
+	anim_clearobjs
+	anim_wait 1
+	anim_4gfx ANIM_GFX_DRUM_ROOT, ANIM_GFX_PLANT, ANIM_GFX_EXPLOSION, ANIM_GFX_SPEED
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $3, $0
+	anim_obj ANIM_OBJ_DRUM_ROOT, 120, 72, $4
+	anim_obj ANIM_OBJ_DRUM_ROOT, 152, 72, $84
+	anim_wait 4
+	anim_obj ANIM_OBJ_DRUM_ROOT, 136, 76, $5
+	anim_wait 6
+	anim_sound 0, 1, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $28
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $d0
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $10
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $dc
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $5c
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $90
+	anim_wait 56
+	anim_ret
+
 BattleAnim2_SparklingAria:
 	; Bug Buzz's slot for Sparkling Aria users: on the user's song, bubbles and a few
 	; notes rise off the screen. They come down on the target: the bubbles merge into

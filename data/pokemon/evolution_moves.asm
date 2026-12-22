@@ -495,7 +495,7 @@ endc
 	db FEINT_ATTACK ; MEOWSCARADA (Flower Trick)
 	db NO_MOVE      ; GROOKEY
 	db DOUBLE_KICK  ; THWACKEY (for Double Hit)
-	db SEED_BOMB    ; RILLABOOM (for Drum Beating)
+	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; RILLABOOM (Drum Beating)
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM
