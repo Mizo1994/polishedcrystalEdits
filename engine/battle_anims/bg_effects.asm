@@ -140,6 +140,7 @@ DoBattleBGEffectFunction:
 	dw BattleBGEffect_NightOverlay
 	dw BattleBGEffect_HeatOverlay
 	dw BattleBGEffect_FloatMon
+	dw BattleBGEffect_BreakNeck
 
 BattleBGEffects_AnonJumptable:
 	ld hl, BG_EFFECT_STRUCT_JT_INDEX
@@ -2185,6 +2186,133 @@ BattleBGEffect_ShakeMonY:
 	xor a
 .got_distance
 	jmp BGEffect_DisplaceLYOverridesBackup
+
+BattleBGEffect_BreakNeck:
+; Knocks a mon's head sideways off its neck (Throat Chop). It stays like that for
+; a moment, then drops to the side and hangs there, twitching, until
+; anim_incbgeffect ends it.
+	call BattleBGEffects_AnonJumptable
+.anon_dw
+	dw .zero
+	dw .one
+	dw BattleAnim_ResetLCDStatCustom
+
+.zero
+	call BattleBGEffects_IncrementJumptable
+	call BattleBGEffects_ClearLYOverrides
+	ld hl, rIE
+	set B_IE_STAT, [hl]
+	ld a, LOW(rSCX)
+	ldh [hLCDCPointer], a
+	; only the lines above the neck move
+	call BGEffect_CheckBattleTurn
+	lb de, $2f, $47
+	jr nz, .got_rows
+	lb de, $00, $1b
+.got_rows
+	ld a, d
+	ldh [hLYOverrideStart], a
+	ld a, e
+	ldh [hLYOverrideEnd], a
+	; hide a HUD cleared by anim_clearopponenthud (it shares the moved lines)
+	xor a
+	ldh [hBGMapHalf], a
+	ld a, TRANSFER_TILEMAP
+	ldh [hBGMapMode], a
+	; from now on, BG_EFFECT_STRUCT_PARAM counts frames
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	ld [hl], 0
+	ret
+
+.one
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	cp (.StepsEnd - .Steps) / 2 * 4 - 1
+	jr nc, .got_frame
+	inc [hl]
+	cp 8
+	jr nz, .got_frame
+	; the tilemap has been sent by now
+	push af
+	xor a
+	assert NO_BG_MAP_TRANSFER == 0
+	ldh [hBGMapMode], a
+	pop af
+.got_frame
+	; each step lasts 4 frames
+	and %11111100
+	rrca
+	push bc
+	push af
+	call BGEffect_CheckBattleTurn
+	ld b, a ; 0 = foe's head, knocked to the left
+	pop af
+	ld e, a
+	ld d, 0
+	ld hl, .Steps
+	add hl, de
+	ld a, [hli]
+	ld c, [hl]
+	ld d, a
+	ld e, 0 ; de = pixels to move the current line by, in 256ths
+	ldh a, [hLYOverrideEnd]
+	ld l, a
+	ld h, HIGH(wLYOverridesBackup)
+.loop
+	ld a, b
+	and a
+	ld a, d
+	jr z, .got_offset
+	cpl
+	inc a
+.got_offset
+	ld [hl], a
+	ldh a, [hLYOverrideStart]
+	cp l
+	jr z, .done
+	dec l
+	ld a, e
+	add c
+	ld e, a
+	jr nc, .loop
+	inc d
+	jr .loop
+
+.done
+	pop bc
+	ret
+
+.Steps:
+; pixels to move the head by, 256ths of a pixel more for each line above the neck
+	db 9, 0 ; the neck snaps
+	db 5, 0
+	db 6, 0
+	db 6, 0
+	db 6, 0
+	db 6, 0
+	db 6, 0
+	db 6, 0
+	db 6, 0
+	db 6, 48 ; the head drops to the side
+	db 6, 104
+	db 6, 136
+	db 6, 112
+	db 6, 120
+	db 6, 120
+	db 6, 120
+	db 6, 120
+	db 6, 136 ; twitches
+	db 6, 116
+	db 6, 120
+	db 6, 120
+	db 6, 120
+	db 6, 120
+	db 6, 120
+	db 6, 132
+	db 6, 120
+.StepsEnd:
 
 BattleBGEffect_SquashMon:
 ; Flattens a mon against the ground, as if crushed from above (Gigaton Hammer):

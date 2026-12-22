@@ -4280,36 +4280,46 @@ BattleAnim2_FlowerTrick:
 	anim_ret
 
 BattleAnim2_ThroatChop:
-	; Octazooka's slot for Throat Chop users: in the dark, the user rushes up and
-	; brings the side of its hand down on the target's throat, then black energy
-	; bursts from the blow and chokes it
-	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_OBJECTS_2
-	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DARK_PULSE
+	; Octazooka's slot for Throat Chop users: in the dark, like Night Slash, a hand
+	; comes down on the target's throat. For a moment, nothing happens. Then a red
+	; line crosses the throat, the neck snaps, and the head drops to the side.
+	anim_3gfx ANIM_GFX_HIT, ANIM_GFX_CUT, ANIM_GFX_WIND_BG
 	anim_bgp $1b
-	anim_sound 0, 0, SFX_CURSE
-	anim_call BattleAnim2_TargetObj_1Row
-	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
-	anim_wait 16
-	anim_sound 3, 0, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_VERTICAL_CHOP, 136, 48, $30
+	anim_obp0 $1b
+	anim_obj ANIM_OBJ_AGILITY, 8, 24, $10
+	anim_obj ANIM_OBJ_AGILITY, 8, 88, $8
+	anim_wait 4
+	anim_obj ANIM_OBJ_AGILITY, 8, 32, $6
+	anim_obj ANIM_OBJ_AGILITY, 8, 80, $4
+	anim_wait 12
+	anim_obj ANIM_OBJ_VERTICAL_CHOP, 136, 44, $30
 	anim_wait 14
 	anim_sound 0, 1, SFX_KARATE_CHOP
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $2
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $3, $0
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 48, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $6, $2, $0
+	anim_wait 10
+	anim_clearobjs
+	anim_wait 1
+	; the player's side shares a row with the foe, so the user is kept in place as objects
+	anim_battlergfx_2row
+	anim_obp1 $1b
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, BG_EFFECT_USER, $0
 	anim_wait 6
-	anim_sound 0, 1, SFX_SPITE
-	anim_obj ANIM_OBJ_DARK_PULSE_E,  144, 52, $0
-	anim_obj ANIM_OBJ_DARK_PULSE_SE, 140, 56, $8
-	anim_obj ANIM_OBJ_DARK_PULSE_S,  136, 56, $10
-	anim_obj ANIM_OBJ_DARK_PULSE_SW, 132, 56, $18
-	anim_obj ANIM_OBJ_DARK_PULSE_W,  128, 52, $20
-	anim_obj ANIM_OBJ_DARK_PULSE_NW, 132, 48, $28
-	anim_obj ANIM_OBJ_DARK_PULSE_N,  136, 48, $30
-	anim_obj ANIM_OBJ_DARK_PULSE_NE, 140, 48, $38
-	anim_wait 40
-	anim_call BattleAnim2_ShowMon_0
-	anim_wait 8
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SIGNAL_BEAM_RED
+	anim_clearopponenthud ; the HUD shares the moved lines; it comes back after the animation
+	anim_wait 14
+	anim_sound 0, 1, SFX_CUT
+	anim_obj ANIM_OBJ_CUT_HORIZONTAL, 112, 44, $0
+	anim_wait 12
+	anim_sound 0, 1, SFX_EGG_CRACK
+	anim_bgeffect ANIM_BG_BREAK_NECK, $0, BG_EFFECT_TARGET, $0
+	anim_wait 36
+	anim_sound 0, 1, SFX_BITE
+	anim_obj ANIM_OBJ_CUT_HORIZONTAL, 112, 44, $0
+	anim_wait 66
+	anim_incbgeffect ANIM_BG_BREAK_NECK
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 4
 	anim_ret
 
 BattleAnim2_TailGlow:
