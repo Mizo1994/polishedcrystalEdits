@@ -10602,6 +10602,9 @@ endc
 	learnset 20, SPARK ; new move
 	learnset 24, ENCORE ; TM move
 	learnset 28, SING_HYPNOSIS_SPORE ; Sing; new move
+	learnset 34, HEX ; new move
+	learnset 42, SLUDGE_BOMB ; new move
+	learnset 60, GUNK_SHOT ; new move
 
 	evos_attacks Toxtricity
 	learnset 1, SPARK ; evolution move
