@@ -480,4 +480,6 @@ endc
 	db   5,  31 ; Hatenna
 	db  32,  41 ; Hattrem
 	db  42, 100 ; Hatterene
+	db   5,  29 ; Toxel
+	db  30, 100 ; Toxtricity
 	assert_table_length NUM_SPECIES

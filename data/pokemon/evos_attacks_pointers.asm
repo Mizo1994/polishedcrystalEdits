@@ -486,6 +486,8 @@ EvosAttacksPointers::
 	evos_attacks_ptr HatennaEvosAttacks
 	evos_attacks_ptr HattremEvosAttacks
 	evos_attacks_ptr HattereneEvosAttacks
+	evos_attacks_ptr ToxelEvosAttacks
+	evos_attacks_ptr ToxtricityEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks
@@ -552,5 +554,6 @@ EvosAttacksPointers::
 	evos_attacks_ptr LycanrocMidnightEvosAttacks
 	evos_attacks_ptr LycanrocDuskEvosAttacks
 	evos_attacks_ptr FloetteEternalEvosAttacks
+	evos_attacks_ptr ToxtricityLowKeyEvosAttacks
 
 	assert_table_length NUM_EXT_POKEMON

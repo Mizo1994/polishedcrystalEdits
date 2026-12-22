@@ -345,6 +345,7 @@ endc
 	fardw2 BattleAnim2_GrassWhistle
 	fardw BattleAnim_SacredFire
 	fardw BattleAnim_Aeroblast
+	fardw2 BattleAnim2_Overdrive
 	fardw2 BattleAnim2_Spellbind
 	fardw2 BattleAnim2_SpellbindHurt
 	fardw BattleAnim_Slp

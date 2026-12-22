@@ -1546,6 +1546,11 @@ ToxicThreadDescription:
 	next "harshly cuts Speed."
 	done
 
+OverdriveDescription:
+	text "Twangs a guitar-"
+	next "like, loud jolt."
+	done
+
 LuminaCrashDescription:
 	text "Bright light. May"
 	next "harshly cut Sp.Def"

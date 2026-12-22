@@ -482,6 +482,8 @@ PokemonBodyData:
 	body_data   4,   34, HEAD_LEGS,    PINK   ; HATENNA
 	body_data   6,   48, HEAD_ARMS,    PINK   ; HATTREM
 	body_data  21,   51, HEAD_BASE,    PINK   ; HATTERENE
+	body_data   4,  110, BIPEDAL_TAIL, PURPLE ; TOXEL
+	body_data  16,  400, BIPEDAL,      PURPLE ; TOXTRICITY
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)
@@ -548,5 +550,6 @@ PokemonBodyData:
 	body_data  11,  250, BIPEDAL_TAIL, RED    ; LYCANROC (LYCANROC_MIDNIGHT_FORM)
 	body_data   8,  250, QUADRUPED,    BROWN  ; LYCANROC (LYCANROC_DUSK_FORM)
 	body_data   2,    9, HEAD_ARMS,    WHITE  ; FLOETTE (FLOETTE_ETERNAL_FORM)
+	body_data  16,  400, BIPEDAL,      PURPLE ; TOXTRICITY (TOXTRICITY_LOW_KEY_FORM)
 
 	assert_table_length NUM_EXT_POKEMON

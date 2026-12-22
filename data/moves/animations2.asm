@@ -2850,3 +2850,28 @@ BattleAnim2_LightOfRuin:
 	anim_bgeffect ANIM_BG_FLASH_WHITE, $0, $4, $2
 	anim_wait 32
 	anim_ret
+
+BattleAnim2_Overdrive:
+	; loud riffs of sound waves and sparks, then the jolt hits
+	anim_3gfx ANIM_GFX_NOISE, ANIM_GFX_LIGHTNING, ANIM_GFX_EXPLOSION
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_cry $0
+.loop
+	anim_sound 0, 0, SFX_THUNDERSHOCK
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE, 48, 92, $0
+	anim_obj ANIM_OBJ_SOUND, 64, 76, $0
+	anim_obj ANIM_OBJ_SOUND, 64, 88, $1
+	anim_obj ANIM_OBJ_SOUND, 64, 100, $2
+	anim_wait 20
+	anim_loop 3, .loop
+	anim_wait 8
+	anim_clearobjs
+	anim_sound 0, 1, SFX_THUNDERBOLT
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $4
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $2, $0
+	anim_obj ANIM_OBJ_THUNDERBOLT_BALL, 136, 56, $2
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE_BIG, 136, 56, $0
+	anim_wait 64
+	anim_ret

@@ -476,6 +476,8 @@ FootprintPointers::
 	fardw CleffaFootprint
 	fardw MismagiusFootprint
 	fardw GardevoirFootprint
+	fardw PichuFootprint
+	fardw ElectabuzzFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint
@@ -543,5 +545,7 @@ FootprintPointers::
 	fardw ArcanineFootprint
 	fardw ArcanineFootprint
 	fardw SkiploomFootprint
+
+	fardw ElectabuzzFootprint
 
 	assert_table_length NUM_EXT_POKEMON

@@ -479,6 +479,8 @@ MiniIconPointers:
 	mini_icon Hatenna
 	mini_icon Hattrem
 	mini_icon Hatterene
+	mini_icon Toxel
+	mini_icon Toxtricity
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB
@@ -596,5 +598,6 @@ endr
 	mini_icon LycanrocMidnight
 	mini_icon LycanrocDusk
 	mini_icon FloetteEternal
+	mini_icon ToxtricityLowKey
 
 	assert_table_length NUM_UNIQUE_POKEMON

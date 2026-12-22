@@ -5083,7 +5083,7 @@ endc
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, PSYCHIC_M
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
-	learnset 43, FIERY_DANCE_LUMINA_CRASH ; Lumina Crash
+	learnset 43, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Lumina Crash
 	learnset 45, POWER_GEM ; Power Swap → SV TM move
 
 	evos_attacks Umbreon
@@ -7055,7 +7055,7 @@ endc
 	learnset 29, SLASH
 	learnset 34, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 38, SCARY_FACE_STRING_SHOT
-	learnset 43, FIERY_DANCE_LUMINA_CRASH ; Lumina Crash
+	learnset 43, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Lumina Crash
 	learnset 47, REST
 	learnset 49, EARTH_POWER
 	learnset 58, MOONBLAST
@@ -7443,7 +7443,7 @@ endc
 
 	evos_attacks Volcarona
 	learnset 1, EMBER
-	learnset 1, FIERY_DANCE_LUMINA_CRASH
+	learnset 1, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	learnset 1, SCARY_FACE_STRING_SHOT
 	learnset 10, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 20, GUST
@@ -9033,11 +9033,11 @@ endc
 	learnset 19, PSYBEAM
 	learnset 29, AGILITY_ROCK_POLISH
 	learnset 29, PSYSHOCK
-	learnset 32, FIERY_DANCE_LUMINA_CRASH ; Lumina Crash
+	learnset 32, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Lumina Crash
 	learnset 34, HYPER_VOICE
 
 	evos_attacks Espathra
-	learnset 1, FIERY_DANCE_LUMINA_CRASH ; Lumina Crash, evolution move
+	learnset 1, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Lumina Crash, evolution move
 	learnset 1, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	learnset 1, CHARM
 	learnset 1, PECK
@@ -9047,7 +9047,7 @@ endc
 	learnset 19, PSYBEAM
 	learnset 29, AGILITY_ROCK_POLISH
 	learnset 29, PSYSHOCK
-	learnset 32, FIERY_DANCE_LUMINA_CRASH ; Lumina Crash
+	learnset 32, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Lumina Crash
 	learnset 34, HYPER_VOICE
 	learnset 43, DAZZLINGLEAM
 	learnset 49, PSYCHIC_M
@@ -9456,7 +9456,7 @@ endc
 	learnset 32, FLAMETHROWER
 
 	evos_attacks Armarouge
-	learnset 1, FIERY_DANCE_LUMINA_CRASH
+	learnset 1, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	learnset 1, PROTECT
 	learnset 1, LEER
 	learnset 1, EMBER
@@ -10608,6 +10608,50 @@ endc
 	learnset 60, POWER_WHIP_WOOD_HAMMER ; Power Whip (TR move)
 	learnset 64, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Magic Powder → TM move
 
+	evos_attacks Toxel
+	evo_data EVOLVE_LEVEL, 30, TOXTRICITY ; Amped or Low Key, by nature
+	learnset 1, ACID
+	learnset 1, GROWL
+	learnset 4, THUNDERSHOCK ; Nuzzle → similar move
+	learnset 8, THUNDER_WAVE_GLARE ; Nuzzle → similar move
+	learnset 10, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Supersonic; new move
+	learnset 12, REVERSAL ; Flail → similar move
+	learnset 16, CHARM ; Tearful Look → TM move
+	learnset 20, SPARK ; new move
+	learnset 24, ENCORE ; TM move
+	learnset 28, SING_HYPNOSIS_SPORE ; Sing; new move
+	learnset 34, HEX ; new move
+	learnset 42, SLUDGE_BOMB ; new move
+	learnset 48, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear; new move
+	learnset 54, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst; new move
+	learnset 60, GUNK_SHOT ; new move
+
+	evos_attacks Toxtricity
+	learnset 1, SPARK ; evolution move
+	learnset 1, ACID
+	learnset 1, GROWL
+	learnset 1, LEER
+	learnset 4, THUNDERSHOCK
+	learnset 8, SHOCKWAVE
+	learnset 10, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Supersonic; new move
+	learnset 12, SCARY_FACE_STRING_SHOT
+	learnset 16, TAUNT
+	learnset 18, SING_HYPNOSIS_SPORE ; Sing; new move
+	learnset 20, VENOSHOCK
+	learnset 24, SCREECH
+	learnset 26, ENCORE ; TM move
+	learnset 28, SWAGGER
+	learnset 32, TOXIC
+	learnset 34, HEX ; TR move
+	learnset 36, VOLT_SWITCH ; Discharge → TM move
+	learnset 40, POISON_JAB
+	learnset 42, SLUDGE_BOMB ; TM move
+	learnset 44, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Overdrive
+	learnset 48, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
+	learnset 52, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear
+	learnset 56, ZAP_CANNON_LIGHT_OF_RUIN ; Zap Cannon
+	learnset 60, GUNK_SHOT ; TM move
+
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER
 	learnset 1, REVERSAL
@@ -10796,6 +10840,33 @@ endc
 	learnset 38, PETAL_DANCE_AEROBLAST
 	learnset 43, MOONBLAST
 	learnset 48, SOLAR_BEAM
+
+	evos_attacks ToxtricityLowKey
+	learnset 1, SPARK ; evolution move
+	learnset 1, ACID
+	learnset 1, GROWL
+	learnset 1, LEER
+	learnset 4, THUNDERSHOCK
+	learnset 8, SHOCKWAVE
+	learnset 10, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Supersonic; new move
+	learnset 12, SCARY_FACE_STRING_SHOT
+	learnset 16, TAUNT
+	learnset 18, SING_HYPNOSIS_SPORE ; Sing; new move
+	learnset 20, VENOSHOCK
+	learnset 24, SCREECH
+	learnset 26, ENCORE ; TM move
+	learnset 28, SWAGGER
+	learnset 32, TOXIC
+	learnset 34, HEX ; TR move
+	learnset 36, VOLT_SWITCH ; Discharge → TM move
+	learnset 40, POISON_JAB
+	learnset 42, SLUDGE_BOMB ; TM move
+	learnset 44, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Overdrive
+	learnset 48, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
+	learnset 52, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Magnetic Flux → similar move (Acid Armor)
+	learnset 54, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear; new move
+	learnset 56, GIGA_DRAIN_PARABOLIC_CHARGE ; Parabolic Charge
+	learnset 60, GUNK_SHOT ; TM move
 
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:

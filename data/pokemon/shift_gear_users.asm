@@ -13,4 +13,6 @@ ShiftGearUsers:
 	dp ARON
 	dp LAIRON
 	dp AGGRON
+	dp TOXEL
+	dp TOXTRICITY ; both forms
 	dw 0

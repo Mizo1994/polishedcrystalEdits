@@ -181,6 +181,7 @@ AbilityDescriptions:
 	dw GaleWingsDescription
 	dw WaterBubbleDescription
 	dw SustainabilityDescription
+	dw PunkRockDescription
 	assert_table_length NUM_ABILITIES
 
 NoAbilityDescription:
@@ -1064,4 +1065,9 @@ WaterBubbleDescription:
 SustainabilityDescription:
 	text "Restores some HP"
 	next "every turn."
+	done
+
+PunkRockDescription:
+	text "Ups sound moves"
+	next "and resists them."
 	done

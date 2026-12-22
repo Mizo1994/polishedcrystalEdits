@@ -2317,6 +2317,16 @@ HattereneMini::     INCBIN "gfx/minis/hatterene.2bpp.lzp"
 HattereneMiniMask:: INCBIN "gfx/minis/hatterene_mask.1bpp.lzp"
 HattereneIcon::     INCBIN "gfx/icons/hatterene.2bpp.lzp"
 
+SECTION "Toxel Mini Icon", ROMX
+ToxelMini::     INCBIN "gfx/minis/toxel.2bpp.lzp"
+ToxelMiniMask:: INCBIN "gfx/minis/toxel_mask.1bpp.lzp"
+ToxelIcon::     INCBIN "gfx/icons/toxel.2bpp.lzp"
+
+SECTION "Toxtricity Mini Icon", ROMX
+ToxtricityMini::     INCBIN "gfx/minis/toxtricity.2bpp.lzp"
+ToxtricityMiniMask:: INCBIN "gfx/minis/toxtricity_mask.1bpp.lzp"
+ToxtricityIcon::     INCBIN "gfx/icons/toxtricity.2bpp.lzp"
+
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"
@@ -2331,6 +2341,11 @@ SECTION "FloetteEternal Mini Icon", ROMX
 FloetteEternalMini::     INCBIN "gfx/minis/floette_eternal.2bpp.lzp"
 FloetteEternalMiniMask:: INCBIN "gfx/minis/floette_eternal_mask.1bpp.lzp"
 FloetteEternalIcon::     INCBIN "gfx/icons/floette_eternal.2bpp.lzp"
+
+SECTION "ToxtricityLowKey Mini Icon", ROMX
+ToxtricityLowKeyMini::     INCBIN "gfx/minis/toxtricity_low_key.2bpp.lzp"
+ToxtricityLowKeyMiniMask:: INCBIN "gfx/minis/toxtricity_low_key_mask.1bpp.lzp"
+ToxtricityLowKeyIcon::     INCBIN "gfx/icons/toxtricity_low_key.2bpp.lzp"
 
 SECTION "Goomy Mini Icon", ROMX
 GoomyMini::     INCBIN "gfx/minis/goomy.2bpp.lzp"

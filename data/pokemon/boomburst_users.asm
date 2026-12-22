@@ -14,4 +14,6 @@ BoomburstUsers:
 	dp JANGMO_O
 	dp HAKAMO_O
 	dp KOMMO_O
+	dp TOXEL
+	dp TOXTRICITY ; both forms
 	dw 0

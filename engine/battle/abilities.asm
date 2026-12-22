@@ -1775,6 +1775,7 @@ OffensiveDamageAbilities:
 	dbw STEELY_SPIRIT, SteelySpiritAbility
 	dbw SHARPNESS, SharpnessAbility
 	dbw STRONG_JAW, StrongJawAbility
+	dbw PUNK_ROCK, PunkRockAbility
 	dbw -1, -1
 
 DefensiveDamageAbilities:
@@ -1786,6 +1787,7 @@ DefensiveDamageAbilities:
 	dbw FLUFFY, EnemyFluffyAbility
 	dbw ICE_SCALES, EnemyIceScalesAbility
 	dbw WATER_BUBBLE, EnemyWaterBubbleAbility
+	dbw PUNK_ROCK, EnemyPunkRockAbility
 	dbw -1, -1
 
 TechnicianAbility:
@@ -1873,6 +1875,13 @@ WaterBubbleAbility:
 	cp WATER
 	ret nz
 	ln a, 2, 1 ; x2
+	jmp MultiplyAndDivide
+
+PunkRockAbility:
+; 130% damage for sound moves
+	farcall CheckUserMoveIsSound
+	ret nc
+	ln a, 13, 10 ; x1.3
 	jmp MultiplyAndDivide
 
 SteelySpiritAbility:
@@ -2258,6 +2267,13 @@ EnemyFurCoatAbility:
 ; Doubles physical Defense
 	ln a, 1, 2 ; 1/2 = 50%
 	jmp ApplyPhysicalDefenseDamageMod
+
+EnemyPunkRockAbility:
+; 50% damage taken from sound moves
+	farcall CheckUserMoveIsSound
+	ret nc
+	ln a, 1, 2 ; x0.5
+	jmp MultiplyAndDivide
 
 EnemyIceScalesAbility:
 ; Doubles special Defense
