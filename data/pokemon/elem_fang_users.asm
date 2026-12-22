@@ -71,4 +71,7 @@ ElemFangUsers:
 	dp POOCHYENA
 	dp MIGHTYENA
 	dp SEVIPER
+	dp FUECOCO
+	dp CROCALOR
+	dp SKELEDIRGE
 	dw 0

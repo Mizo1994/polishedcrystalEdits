@@ -1546,7 +1546,7 @@
 	wildmon 5, LEDYBA
 	wildmon 6, PIDGEY
 	wildmon 6, BELLSPROUT
-	wildmon 7, GROWLITHE
+	wildmon 7, FUECOCO
 	wildmon 6, PONYTA, GALARIAN_FORM
 	wildmon 7, PIDGEY
 	wildmon 7, SCYTHER

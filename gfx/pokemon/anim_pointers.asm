@@ -492,6 +492,9 @@ AnimationPointers:
 	dw GrookeyAnimation
 	dw ThwackeyAnimation
 	dw RillaboomAnimation
+	dw FuecocoAnimation
+	dw CrocalorAnimation
+	dw SkeledirgeAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation

@@ -27,4 +27,5 @@ NightShadeUsers:
 	dp CHARCADET
 	dp ARMAROUGE
 	dp CERULEDGE
+	dp SKELEDIRGE
 	dw 0

@@ -496,6 +496,9 @@ MiniIconPointers:
 	mini_icon Grookey
 	mini_icon Thwackey
 	mini_icon Rillaboom
+	mini_icon Fuecoco
+	mini_icon Crocalor
+	mini_icon Skeledirge
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

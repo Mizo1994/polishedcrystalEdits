@@ -493,6 +493,9 @@ FootprintPointers::
 	fardw MankeyFootprint
 	fardw MankeyFootprint
 	fardw PrimeapeFootprint
+	fardw TotodileFootprint
+	fardw CroconawFootprint
+	fardw FeraligatrFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

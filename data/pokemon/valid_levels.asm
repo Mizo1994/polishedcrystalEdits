@@ -497,4 +497,7 @@ endc
 	db   5,  15 ; Grookey
 	db  16,  34 ; Thwackey
 	db  35, 100 ; Rillaboom
+	db   5,  15 ; Fuecoco
+	db  16,  35 ; Crocalor
+	db  36, 100 ; Skeledirge
 	assert_table_length NUM_SPECIES

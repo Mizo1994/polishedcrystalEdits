@@ -492,6 +492,9 @@ EggSpeciesMovesPointers::
 	dw GrookeyEggSpeciesMoves              ; Grookey
 	dw GrookeyEggSpeciesMoves              ; Thwackey
 	dw GrookeyEggSpeciesMoves              ; Rillaboom
+	dw FuecocoEggSpeciesMoves              ; Fuecoco
+	dw FuecocoEggSpeciesMoves              ; Crocalor
+	dw FuecocoEggSpeciesMoves              ; Skeledirge
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)
