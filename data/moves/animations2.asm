@@ -795,7 +795,8 @@ BattleAnim2_CeaselessEdge:
 	anim_ret
 
 BattleAnim2_StoneAxe:
-	; Crabhammer-style hits overlapped with Rock Smash, then Spikes scatter.
+	; Crabhammer-style hits overlapped with Rock Smash. If this sets Stealth
+	; Rock, BattleAnim2_StealthRock plays after the damage.
 	anim_2gfx ANIM_GFX_ROCKS, ANIM_GFX_HIT
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $2, $0
 	anim_wait 28
@@ -819,7 +820,20 @@ BattleAnim2_StoneAxe:
 	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $dc
 	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $90
 	anim_wait 24
-	anim_call BattleAnim2_SpikesScatter
+	anim_ret
+
+BattleAnim2_StealthRock:
+	; Small rocks are scattered around the target, like Spikes.
+	anim_1gfx ANIM_GFX_ROCKS
+	anim_sound 63, 1, SFX_MENU
+	anim_obj ANIM_OBJ_STEALTH_ROCK,   6, 0,  11, 0, $20
+	anim_wait 8
+	anim_sound 63, 1, SFX_MENU
+	anim_obj ANIM_OBJ_STEALTH_ROCK,   6, 0,  11, 0, $30
+	anim_wait 8
+	anim_sound 63, 1, SFX_MENU
+	anim_obj ANIM_OBJ_STEALTH_ROCK,   6, 0,  11, 0, $28
+	anim_wait 64
 	anim_ret
 
 BattleAnim2_SpikesScatter:

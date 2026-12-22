@@ -643,6 +643,17 @@ GetMoveDesc:
 	ret
 
 .not_scary_face
+	cp CEASELESS_EDGE_STONE_AXE
+	jr nz, .not_ceaseless_edge
+	; Ceaseless Edge's slot doubles as Stone Axe
+	farcall GetCeaselessEdgeFormIndex
+	and a
+	ld hl, CeaselessEdgeDescription
+	ret z
+	ld hl, StoneAxeDescription
+	ret
+
+.not_ceaseless_edge
 	cp MUD_SLAP_TWIN_BEAM
 	jr nz, .not_mud_slap
 	; Mud-Slap's slot doubles as Twin Beam

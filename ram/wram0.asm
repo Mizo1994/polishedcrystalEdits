@@ -460,7 +460,7 @@ wPlayerTurnsTaken:: db
 wPlayerSubstituteHP:: dw
 wEnemySubstituteHP:: dw
 
-wBackupEnemyMonBaseExp:: db
+wPlayerStealthRock:: db ; nonzero if Stealth Rock is set on this side
 
 wCurPlayerMove:: db
 wCurEnemyMove:: db
@@ -563,7 +563,7 @@ wEnemySwitchMonIndex:: db
 
 wTempLevel:: db
 
-wLastPlayerMon:: db
+wEnemyStealthRock:: db ; see wPlayerStealthRock
 
 wLastPlayerMove:: db
 wLastEnemyMove:: db

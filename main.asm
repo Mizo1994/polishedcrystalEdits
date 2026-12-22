@@ -182,6 +182,11 @@ SECTION "Move Variants", ROMX
 INCLUDE "engine/battle/move_variants.asm"
 
 
+SECTION "Stealth Rock", ROMX
+
+INCLUDE "engine/battle/move_effects/stealth_rock.asm"
+
+
 SECTION "Enemy Trainers", ROMX
 
 INCLUDE "engine/battle/ai/items.asm"

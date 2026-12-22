@@ -1860,7 +1860,7 @@ AI_Smart_Pursuit:
 
 AI_Smart_RapidSpin:
 ; 80% chance to greatly encourage this move if the enemy is
-; trapped (Bind effect), seeded, or scattered with spikes.
+; trapped (Bind effect), seeded, or scattered with spikes or Stealth Rock.
 
 	ld a, [wEnemyWrapCount]
 	and a
@@ -1868,6 +1868,10 @@ AI_Smart_RapidSpin:
 
 	ld a, [wEnemySubStatus4]
 	bit SUBSTATUS_LEECH_SEED, a
+	jr nz, .encourage
+
+	ld a, [wEnemyStealthRock]
+	and a
 	jr nz, .encourage
 
 	ld a, [wEnemyHazards]

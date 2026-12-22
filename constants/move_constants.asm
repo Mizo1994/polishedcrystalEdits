@@ -352,6 +352,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_OVERDRIVE          ; (Fiery Dance move ID, Overdrive users)
 	const ANIM_SPELLBIND          ; (Roar move ID, Spellbind users)
 	const ANIM_SPELLBIND_HURT     ; Spellbind taking hold of its target
+	const ANIM_STEALTH_ROCK       ; Stone Axe setting Stealth Rock
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

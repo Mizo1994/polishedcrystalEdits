@@ -348,6 +348,7 @@ endc
 	fardw2 BattleAnim2_Overdrive
 	fardw2 BattleAnim2_Spellbind
 	fardw2 BattleAnim2_SpellbindHurt
+	fardw2 BattleAnim2_StealthRock
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

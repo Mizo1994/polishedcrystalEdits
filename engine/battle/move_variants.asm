@@ -1284,6 +1284,12 @@ CheckUserIsAquaCutterUser::
 	pop hl
 	ret
 
+CheckUserIsStoneAxeUser::
+; Carry if the user's Ceaseless Edge is Stone Axe (sets Stealth Rock).
+	call GetMoveUserSpeciesForm
+	ld hl, StoneAxeUsers
+	jmp GetSpeciesAndFormIndexFromHL
+
 CheckUserIsNightShadeUser::
 ; Carry if the user's Seismic Toss is Night Shade. Preserves bc, de and hl.
 	push hl
@@ -2251,6 +2257,11 @@ GetScaryFaceFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Scary Face/String Shot,
 ; 1 Toxic Thread.
 	ld hl, ToxicThreadUsers
+	jr GetListMovesFormIndex
+
+GetCeaselessEdgeFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Ceaseless Edge, 1 Stone Axe.
+	ld hl, StoneAxeUsers
 	jr GetListMovesFormIndex
 
 GetZapCannonFormIndex::

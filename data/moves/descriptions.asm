@@ -848,6 +848,11 @@ CeaselessEdgeDescription:
 	next "high crit rate."
 	done
 
+StoneAxeDescription:
+	text "Sets Stealth Rock."
+	next "High crit rate."
+	done
+
 SolarBeamDescription:
 	text "1st turn: Prepare"
 	next "2nd turn: Attack"
