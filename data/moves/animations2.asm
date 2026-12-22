@@ -2357,13 +2357,7 @@ BattleAnim2_Accelerock:
 	anim_3gfx ANIM_GFX_SPEED, ANIM_GFX_HIT, ANIM_GFX_ROCKS
 	anim_sound 0, 0, SFX_MENU
 	anim_bgeffect ANIM_BG_HIDE_MON, $0, $1, $0
-	; Quick Attack's speed lines (BattleAnimSub_QuickAttack is in another bank)
-	anim_obj ANIM_OBJ_SPEED_LINE, 24, 88, $2
-	anim_obj ANIM_OBJ_SPEED_LINE, 32, 88, $1
-	anim_obj ANIM_OBJ_SPEED_LINE, 40, 88, $0
-	anim_obj ANIM_OBJ_SPEED_LINE, 48, 88, $80
-	anim_obj ANIM_OBJ_SPEED_LINE, 56, 88, $81
-	anim_obj ANIM_OBJ_SPEED_LINE, 64, 88, $82
+	anim_call BattleAnimSub2_QuickAttack
 	anim_wait 12
 	anim_sound 0, 1, SFX_STRENGTH
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
@@ -3254,11 +3248,21 @@ BattleAnim2_PowderSnow:
 	anim_wait 64
 	anim_ret
 
+BattleAnimSub2_QuickAttack:
+	; Quick Attack's speed lines (BattleAnimSub_QuickAttack is in another bank)
+	anim_obj ANIM_OBJ_SPEED_LINE, 24, 88, $2
+	anim_obj ANIM_OBJ_SPEED_LINE, 32, 88, $1
+	anim_obj ANIM_OBJ_SPEED_LINE, 40, 88, $0
+	anim_obj ANIM_OBJ_SPEED_LINE, 48, 88, $80
+	anim_obj ANIM_OBJ_SPEED_LINE, 56, 88, $81
+	anim_obj ANIM_OBJ_SPEED_LINE, 64, 88, $82
+	anim_ret
+
 BattleAnim2_Trailblaze:
 	; Flame Charge's slot for Trailblaze users: leaves rustle up around the user,
-	; which bursts out of them and strikes the target
+	; which dashes out of them like Quick Attack and strikes the target
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GREEN
-	anim_2gfx ANIM_GFX_PLANT, ANIM_GFX_HIT
+	anim_3gfx ANIM_GFX_PLANT, ANIM_GFX_HIT, ANIM_GFX_SPEED
 	anim_sound 0, 0, SFX_GRASS_RUSTLE
 	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 100, $28
 	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 100, $d0
@@ -3272,10 +3276,10 @@ BattleAnim2_Trailblaze:
 	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 100, $e8
 	anim_wait 40
 	anim_clearobjs
-	anim_sound 0, 0, SFX_RAZOR_WIND
-	anim_call BattleAnim2_TargetObj_1Row
-	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
-	anim_wait 8
+	anim_sound 0, 0, SFX_MENU
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, $1, $0
+	anim_call BattleAnimSub2_QuickAttack
+	anim_wait 12
 	anim_sound 0, 1, SFX_MEGA_KICK
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $2, $0
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
@@ -3288,6 +3292,6 @@ BattleAnim2_Trailblaze:
 	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $5c
 	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $90
 	anim_wait 8
-	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
 	anim_wait 48
 	anim_ret
