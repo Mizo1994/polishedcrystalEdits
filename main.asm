@@ -533,6 +533,10 @@ INCLUDE "data/battle_anims/objects.asm"
 INCLUDE "engine/battle_anims/helpers.asm"
 INCLUDE "data/battle_anims/framesets.asm"
 INCLUDE "data/battle_anims/oam.asm"
+
+
+SECTION "Battle Anim Object Graphics Pointers", ROMX
+
 INCLUDE "data/battle_anims/object_gfx.asm"
 
 

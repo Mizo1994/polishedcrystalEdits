@@ -319,6 +319,10 @@ BattleAnimOAMData:
 	battleanimoam $00, 13, .OAMData_WyvernWings1 ; BATTLEANIMOAMSET_WYVERN_WINGS_1
 	battleanimoam $0d, 15, .OAMData_WyvernWings2 ; BATTLEANIMOAMSET_WYVERN_WINGS_2
 	battleanimoam $1c, 15, .OAMData_WyvernWings3 ; BATTLEANIMOAMSET_WYVERN_WINGS_3
+	battleanimoam $00, 12, .OAMData_SpellWardHexSmall ; BATTLEANIMOAMSET_SPELL_WARD_HEX_SMALL
+	battleanimoam $00, 16, .OAMData_SpellWardHexMedium ; BATTLEANIMOAMSET_SPELL_WARD_HEX_MEDIUM
+	battleanimoam $00, 20, .OAMData_SpellWardHexBig ; BATTLEANIMOAMSET_SPELL_WARD_HEX_1
+	battleanimoam $05, 20, .OAMData_SpellWardHexBig ; BATTLEANIMOAMSET_SPELL_WARD_HEX_2
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
@@ -2002,6 +2006,60 @@ BattleAnimOAMData:
 
 .OAMData_SpellbindStar:
 	dbsprite  -1,  -1, 4, 4, $1e, $0
+
+.OAMData_SpellWardHexBig:
+	dbsprite  -2,  -3, 0, 0, $00, $0
+	dbsprite  -1,  -3, 0, 0, $01, $0
+	dbsprite   0,  -3, 0, 0, $01, OAM_XFLIP
+	dbsprite   1,  -3, 0, 0, $00, OAM_XFLIP
+	dbsprite  -3,  -2, 0, 0, $02, $0
+	dbsprite  -2,  -2, 0, 0, $03, $0
+	dbsprite   1,  -2, 0, 0, $03, OAM_XFLIP
+	dbsprite   2,  -2, 0, 0, $02, OAM_XFLIP
+	dbsprite  -3,  -1, 0, 0, $04, $0
+	dbsprite   2,  -1, 0, 0, $04, OAM_XFLIP
+	dbsprite  -3,   0, 0, 0, $04, $0
+	dbsprite   2,   0, 0, 0, $04, OAM_XFLIP
+	dbsprite  -3,   1, 0, 0, $02, OAM_YFLIP
+	dbsprite  -2,   1, 0, 0, $03, OAM_YFLIP
+	dbsprite   1,   1, 0, 0, $03, OAM_XFLIP | OAM_YFLIP
+	dbsprite   2,   1, 0, 0, $02, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -2,   2, 0, 0, $00, OAM_YFLIP
+	dbsprite  -1,   2, 0, 0, $01, OAM_YFLIP
+	dbsprite   0,   2, 0, 0, $01, OAM_XFLIP | OAM_YFLIP
+	dbsprite   1,   2, 0, 0, $00, OAM_XFLIP | OAM_YFLIP
+
+.OAMData_SpellWardHexMedium:
+	dbsprite  -1,  -3, 0, 0, $0a, $0
+	dbsprite   0,  -3, 0, 0, $0a, OAM_XFLIP
+	dbsprite  -2,  -2, 0, 0, $0b, $0
+	dbsprite  -1,  -2, 0, 0, $0c, $0
+	dbsprite   0,  -2, 0, 0, $0c, OAM_XFLIP
+	dbsprite   1,  -2, 0, 0, $0b, OAM_XFLIP
+	dbsprite  -2,  -1, 0, 0, $0d, $0
+	dbsprite   1,  -1, 0, 0, $0d, OAM_XFLIP
+	dbsprite  -2,   0, 0, 0, $0d, OAM_YFLIP
+	dbsprite   1,   0, 0, 0, $0d, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -2,   1, 0, 0, $0b, OAM_YFLIP
+	dbsprite  -1,   1, 0, 0, $0c, OAM_YFLIP
+	dbsprite   0,   1, 0, 0, $0c, OAM_XFLIP | OAM_YFLIP
+	dbsprite   1,   1, 0, 0, $0b, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -1,   2, 0, 0, $0a, OAM_YFLIP
+	dbsprite   0,   2, 0, 0, $0a, OAM_XFLIP | OAM_YFLIP
+
+.OAMData_SpellWardHexSmall:
+	dbsprite  -1,  -2, 0, 0, $0e, $0
+	dbsprite   0,  -2, 0, 0, $0e, OAM_XFLIP
+	dbsprite  -2,  -1, 0, 0, $0f, $0
+	dbsprite  -1,  -1, 0, 0, $10, $0
+	dbsprite   0,  -1, 0, 0, $10, OAM_XFLIP
+	dbsprite   1,  -1, 0, 0, $0f, OAM_XFLIP
+	dbsprite  -2,   0, 0, 0, $0f, OAM_YFLIP
+	dbsprite  -1,   0, 0, 0, $10, OAM_YFLIP
+	dbsprite   0,   0, 0, 0, $10, OAM_XFLIP | OAM_YFLIP
+	dbsprite   1,   0, 0, 0, $0f, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -1,   1, 0, 0, $0e, OAM_YFLIP
+	dbsprite   0,   1, 0, 0, $0e, OAM_XFLIP | OAM_YFLIP
 
 .OAMData_Gear1:
 	dbsprite  -2,  -2, 0, 0, $00, $0

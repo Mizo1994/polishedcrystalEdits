@@ -123,11 +123,13 @@ LoadBattleAnimGFX:
 	add hl, de
 	add hl, de
 	add hl, de
-	ld a, [hli]
+	ld a, BANK(AnimObjGFX)
+	call GetFarByte
 	ld c, a
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
+	inc hl
+	ld a, BANK(AnimObjGFX)
+	call GetFarWord
+	ld a, l
 	or h ; NULL means it's a poke ball
 	call z, .GetBall
 	pop de
@@ -185,7 +187,5 @@ endc
 	ld hl, AnimBallObjGFX
 	add hl, de
 	add hl, de
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	ret
+	ld a, BANK(AnimBallObjGFX)
+	jmp GetFarWord
