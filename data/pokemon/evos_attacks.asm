@@ -2375,6 +2375,7 @@ endc
 	evo_data EVOLVE_LEVEL, 34, DEWGONG
 	learnset 1, HEADBUTT
 	learnset 3, GROWL
+	learnset 5, EMBER ; Powder Snow (non-canon)
 	learnset 7, WATER_GUN ; Water Sport → RBY TM move
 	learnset 11, ICY_WIND
 	learnset 13, ENCORE
@@ -2397,6 +2398,7 @@ endc
 	learnset 1, ICICLE_SPEAR ; Sheer Cold → egg move ; evolution move
 	learnset 1, HEADBUTT
 	learnset 3, GROWL
+	learnset 5, EMBER ; Powder Snow (non-canon)
 	learnset 7, WATER_GUN ; Signal Beam → RBY TM move
 	learnset 11, ICY_WIND
 	learnset 13, ENCORE
@@ -3610,6 +3612,7 @@ endc
 	learnset 1, GROWL
 	learnset 1, WATER_GUN
 	learnset 4, BITE ; Mist → event move
+	learnset 6, EMBER ; Powder Snow (non-canon)
 	learnset 7, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 10, ICE_SHARD_BULLET_PUNCH
 	learnset 14, WATER_PULSE
@@ -5899,6 +5902,7 @@ endc
 	learnset 1, PECK
 	learnset 1, PAY_DAY ; moved from level 9
 	learnset 5, GROWL
+	learnset 9, EMBER ; Powder Snow (non-canon)
 	learnset 13, SING_HYPNOSIS_SPORE
 	learnset 17, ICY_WIND
 	learnset 21, WING_ATTACK

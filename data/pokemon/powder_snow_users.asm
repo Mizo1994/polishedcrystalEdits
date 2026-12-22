@@ -3,9 +3,13 @@
 ; accurate, 25 PP.
 
 PowderSnowUsers:
+	dp SEEL
+	dp DEWGONG
 	dp JYNX
+	dp LAPRAS
 	dp SMOOCHUM
 	dp ARTICUNO, PLAIN_FORM
+	dp DELIBIRD
 	dp SWINUB
 	dp PILOSWINE
 	dp MAMOSWINE
