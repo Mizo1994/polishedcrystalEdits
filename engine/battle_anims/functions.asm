@@ -123,6 +123,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_TailwindFeather
 	dw BattleAnimFunction_SwayToTarget
 	dw BattleAnimFunction_PressDown
+	dw BattleAnimFunction_UserAnger
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -3752,6 +3753,19 @@ BattleAnimFunction_PressDown:
 	rrca
 	ret nc
 	inc [hl]
+	ret
+
+BattleAnimFunction_UserAnger:
+; Stays where it was placed for the player, but at the top left of the enemy,
+; since mirroring the player's position would put it behind the enemy
+	ldh a, [hBattleTurn]
+	and a
+	ret z
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	ld a, 78 ; mirrored on the enemy's turn
+	ld [hli], a
+	ld [hl], 100 ; BATTLEANIMSTRUCT_YCOORD
 	ret
 
 BattleAnimFunction_SafeguardProtect:

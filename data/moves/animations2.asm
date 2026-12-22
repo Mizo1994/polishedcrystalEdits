@@ -3733,7 +3733,7 @@ BattleAnim2_PartingShot:
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DARK_PULSE
 	anim_cry $0
 .rant
-	anim_obj ANIM_OBJ_ANGER, 20, 72, $0
+	anim_obj ANIM_OBJ_USER_ANGER, 20, 72, $0
 	anim_sound 6, 2, SFX_LEER
 	anim_obj ANIM_OBJ_SOUND, 64, 76, $0
 	anim_obj ANIM_OBJ_SOUND, 64, 88, $1
