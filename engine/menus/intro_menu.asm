@@ -1117,16 +1117,25 @@ CharacterPickerGirls:
 	db -1 ; end
 
 CharacterPickerNames:
+; each list is numbered Model 1 to N, in CharacterPickerBoys/Girls order
 	table_width 8
-	db "Chris@@@" ; PLAYER_MALE
-	db "Kris@@@@" ; PLAYER_FEMALE
-	db "Crys@@@@" ; PLAYER_ENBY
-	db "Krys@@@@" ; PLAYER_BETA
-	db "Dawn@@@@" ; PLAYER_DAWN
-for n, 1, NUM_PLAYER_MODELS / 2 + 1
-	db "Model {d:n}@" ; PLAYER_MODEL_BOY<n>
-	db "Model {d:n}@" ; PLAYER_MODEL_GIRL<n>
-endr
+	db "Model 1@" ; PLAYER_MALE
+	db "Model 1@" ; PLAYER_FEMALE
+	db "Model 2@" ; PLAYER_ENBY
+	db "Model 2@" ; PLAYER_BETA
+	db "Model 3@" ; PLAYER_DAWN
+	db "Model 3@" ; PLAYER_MODEL_BOY1
+	db "Model 4@" ; PLAYER_MODEL_GIRL1
+	db "Model 4@" ; PLAYER_MODEL_BOY2
+	db "Model 5@" ; PLAYER_MODEL_GIRL2
+	db "Model 5@" ; PLAYER_MODEL_BOY3
+	db "Model 6@" ; PLAYER_MODEL_GIRL3
+	db "Model 6@" ; PLAYER_MODEL_BOY4
+	db "Model 7@" ; PLAYER_MODEL_GIRL4
+	db "Model 7@" ; PLAYER_MODEL_BOY5
+	db "Model 8@" ; PLAYER_MODEL_GIRL5
+	db "Model 8@" ; PLAYER_MODEL_BOY6
+	db "Model 9@" ; PLAYER_MODEL_GIRL6
 	assert_table_length NUM_PLAYER_GENDERS
 
 DEF COLOR_LIST_ROWS EQU 9 ; visible list entries
