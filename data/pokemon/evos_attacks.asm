@@ -11909,6 +11909,7 @@ endc
 	learnset 52, PETAL_DANCE_AEROBLAST ; Heat Wave (TM move)
 
 	evos_attacks Skeledirge
+	learnset 1, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Torch Song, evolution move
 	learnset 1, SING_HYPNOSIS_SPORE
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER

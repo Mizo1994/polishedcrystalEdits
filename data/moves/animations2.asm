@@ -4434,13 +4434,21 @@ BattleAnim2_TorchSong:
 	anim_wait 6
 	anim_obj ANIM_OBJ_DRAGONBREATH, 64, 98, $4
 	anim_wait 6
-	anim_loop 3, .sing
+	anim_loop 2, .sing
+	; the last notes go on to circle the target
 	anim_obj ANIM_OBJ_ARIA_CIRCLING_NOTE, 136, 56, $28
-	anim_wait 21
+	anim_obj ANIM_OBJ_DRAGONBREATH, 64, 92, $4
+	anim_wait 11
+	anim_obj ANIM_OBJ_SING, 64, 92, $1
+	anim_wait 10
 	anim_obj ANIM_OBJ_ARIA_CIRCLING_NOTE2, 136, 56, $28
-	anim_wait 21
+	anim_obj ANIM_OBJ_DRAGONBREATH, 64, 84, $4
+	anim_wait 11
+	anim_obj ANIM_OBJ_SING, 64, 92, $2
+	anim_wait 10
 	anim_obj ANIM_OBJ_ARIA_CIRCLING_NOTE, 136, 56, $28
-	anim_wait 8
+	anim_obj ANIM_OBJ_DRAGONBREATH, 64, 98, $4
+	anim_wait 16
 .engulf
 	anim_sound 0, 1, SFX_EMBER
 	anim_obj ANIM_OBJ_ENGULFING_FLAME, 136, 72, $1
@@ -4452,6 +4460,7 @@ BattleAnim2_TorchSong:
 	anim_loop 4, .engulf
 	anim_wait 16
 	anim_clearobjs
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_FIRE
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $2, $0
 	anim_sound 0, 1, SFX_EGG_BOMB

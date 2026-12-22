@@ -2205,7 +2205,7 @@ CheckUserMoveIsSound::
 
 .heal_bell
 	call CheckUserIsAromatherapyUser
-	jr c, .not_sound
+	jp c, .not_sound
 	ld a, HEAL_BELL
 	jr .check_list
 
