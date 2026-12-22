@@ -460,7 +460,11 @@ wPlayerTurnsTaken:: db
 wPlayerSubstituteHP:: dw
 wEnemySubstituteHP:: dw
 
-wPlayerStealthRock:: db ; nonzero if Stealth Rock is set on this side
+wPlayerSideStatus::
+; bit
+; 7   stealth rock
+; 0-3 turns of a Ghost-type's Curse left
+	db
 
 wCurPlayerMove:: db
 wCurEnemyMove:: db
@@ -563,7 +567,7 @@ wEnemySwitchMonIndex:: db
 
 wTempLevel:: db
 
-wEnemyStealthRock:: db ; see wPlayerStealthRock
+wEnemySideStatus:: db ; see wPlayerSideStatus
 
 wLastPlayerMove:: db
 wLastEnemyMove:: db

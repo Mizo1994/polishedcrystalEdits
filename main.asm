@@ -191,6 +191,7 @@ INCLUDE "engine/battle/move_effects/parting_shot.asm"
 INCLUDE "engine/battle/move_effects/strength_sap.asm"
 INCLUDE "engine/battle/move_effects/focus_punch.asm"
 INCLUDE "engine/battle/move_effects/trick_room_effect.asm"
+INCLUDE "engine/battle/move_effects/ghost_curse.asm"
 
 
 SECTION "Enemy Trainers", ROMX

@@ -1541,8 +1541,8 @@ AI_Smart_Curse:
 	call CheckIfUserIsGhostType
 	ret nz
 
-	ld a, [wPlayerSubStatus1]
-	bit SUBSTATUS_CURSE, a
+	ld a, [wPlayerSideStatus]
+	and SIDE_CURSE
 	jmp nz, AIDiscourageMove
 
 	push hl
@@ -1554,15 +1554,7 @@ AI_Smart_Curse:
 	dec [hl]
 
 .last_enemy
-	push hl
-	farcall AI_OpponentCanSwitch
-	pop hl
-	jr nz, .player_cant_switch
-
-	; Discourage the move a bit.
-	inc [hl]
-
-.player_cant_switch
+	; The player switching out doesn't matter: the curse stays on their side.
 	call AICheckEnemyQuarterHP
 	ret c
 
@@ -1602,8 +1594,8 @@ AI_Smart_Protect:
 	ld a, [wPlayerSubStatus4]
 	bit SUBSTATUS_LEECH_SEED, a
 	jr nz, .encourage
-	ld a, [wPlayerSubStatus1]
-	bit SUBSTATUS_CURSE, a
+	ld a, [wPlayerSideStatus]
+	and SIDE_CURSE
 	jr nz, .encourage
 
 	ld a, [wPlayerRolloutCount]
@@ -1936,8 +1928,8 @@ AI_Smart_RapidSpin:
 	bit SUBSTATUS_LEECH_SEED, a
 	jr nz, .encourage
 
-	ld a, [wEnemyStealthRock]
-	and a
+	ld a, [wEnemySideStatus]
+	and SIDE_STEALTH_ROCK
 	jr nz, .encourage
 
 	ld a, [wEnemyHazards]

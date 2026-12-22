@@ -1230,11 +1230,9 @@ SendInUserPkmn:
 	call BreakAttractionAndResetMirrorHerb
 	ld a, BATTLE_VARS_SUBSTATUS1
 	call GetBattleVarAddr
-	ld a, 1 << SUBSTATUS_CURSE
-	and [hl]
+	xor a
 	ld [hli], a
 	; substatus2
-	xor a
 	ld [hli], a
 	; substatus3
 	ld a, 1 << SUBSTATUS_CONFUSED ; only flag here that should be preserved
@@ -4774,8 +4772,6 @@ BattleMenuPKMN_Loop:
 	db "Summary@"
 	db "Cancel@"
 
-AI_OpponentCanSwitch:
-	call StackCallOpponentTurn
 AI_UserCanSwitch:
 ; Wrapper around UserCanSwitch that also checks if we have any non-fainted in
 ; the party. Doesn't have a proper message for that case.

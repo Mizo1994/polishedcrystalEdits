@@ -272,8 +272,8 @@ AI_Redundant:
 .Curse:
 	call CheckIfUserIsGhostType
 	jr nz, .NotRedundant
-	ld a, [wPlayerSubStatus1]
-	bit SUBSTATUS_CURSE, a
+	ld a, [wPlayerSideStatus]
+	and SIDE_CURSE
 	ret
 
 .RainDance:

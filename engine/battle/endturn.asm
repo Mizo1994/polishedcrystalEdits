@@ -729,17 +729,44 @@ HandleCurse:
 	call SwitchTurn
 
 .do_it
-	ld a, BATTLE_VARS_SUBSTATUS1
-	call GetBattleVarAddr
-	bit SUBSTATUS_CURSE, [hl]
-	call nz, PreventEndturnDamage
+; The curse is on the side, so the count ticks down even if the Pokemon that is
+; out takes no damage from it.
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerSideStatus
+	jr z, .got_side
+	ld hl, wEnemySideStatus
+.got_side
+	ld a, [hl]
+	and SIDE_CURSE
 	ret z
+	dec [hl]
+	dec a
+	push af
+	call PreventEndturnDamage
+	call nz, .damage
+	pop af
+	ret nz
+	call GetTurnAndPlacePrefix
+	ld hl, BattleText_CurseEnded
+	jmp StdBattleTextbox
 
+.damage
 	xor a
 	ld [wNumHits], a
 	ld de, ANIM_UNDER_CURSE
 	farcall PlayBattleAnimDE_OnlyIfVisible
-	call GetQuarterMaxHP
+	; bc = max(1, max HP / 5), assuming HP < 1280
+	call GetMaxHP
+	ld h, b
+	ld l, c
+	ld de, -5
+	lb bc, 0, -1
+.divide
+	inc c
+	add hl, de
+	jr c, .divide
+	call FloorBC
 	farcall SubtractHPFromUser
 	ld hl, HurtByCurseText
 	jmp StdBattleTextbox
