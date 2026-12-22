@@ -504,7 +504,9 @@ LookupPlayerOBPalette:
 	jr z, .done
 	push bc
 	call GetPlayerCustomColors
-	pop bc
+	ld a, c ; skin tone
+	pop bc ; b = how to dim
+	ld c, a
 	jr z, .done
 	push bc
 	ld hl, wPlayerOBPalBuffer color 1
@@ -514,9 +516,14 @@ LookupPlayerOBPalette:
 	ld a, b
 	cp PLAYER_OBPAL_DIM_NONE
 	jr z, .done
-	ld hl, wPlayerOBPalBuffer color 1
-	call .DimColor
 	ld hl, wPlayerOBPalBuffer color 2
+	call .DimColor
+	; the skin tone, like the outfit color
+	; (the character's own skin color was already dimmed)
+	ld a, c
+	and a
+	jr z, .done
+	ld hl, wPlayerOBPalBuffer color 1
 	call .DimColor
 
 .done
