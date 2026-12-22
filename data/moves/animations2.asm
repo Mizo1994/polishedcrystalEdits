@@ -4301,6 +4301,81 @@ BattleAnim2_ShackleShotHurt:
 	anim_wait 40
 	anim_ret
 
+BattleAnim2_SparklingAria:
+	; Bug Buzz's slot for Sparkling Aria users: the user sings, and notes and
+	; bubbles drift over to the target on its song. They gather into one huge
+	; bubble, which bursts over the target in a shower of water and sparkles.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BUBBLE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
+	anim_3gfx ANIM_GFX_NOISE, ANIM_GFX_BUBBLE, ANIM_GFX_SHINE
+	anim_sound 16, 2, SFX_SING
+.sing
+	anim_obj ANIM_OBJ_SING,   8, 0,  11, 4, $0
+	anim_obj ANIM_OBJ_GLIMMER, 24, 72, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_BUBBLE, 64, 92, $92
+	anim_wait 8
+	anim_obj ANIM_OBJ_SING,   8, 0,  11, 4, $1
+	anim_obj ANIM_OBJ_GLIMMER, 60, 104, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_BUBBLE, 64, 92, $b3
+	anim_wait 8
+	anim_obj ANIM_OBJ_SING,   8, 0,  11, 4, $2
+	anim_obj ANIM_OBJ_GLIMMER, 56, 68, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_BUBBLE, 64, 92, $f4
+	anim_wait 8
+	anim_loop 3, .sing
+	anim_wait 64
+	anim_clearobjs
+	anim_wait 1
+	anim_3gfx ANIM_GFX_BIG_BUBBLE, ANIM_GFX_BUBBLE, ANIM_GFX_SHINE
+	anim_sound 16, 2, SFX_BUBBLE_BEAM
+	anim_obj ANIM_OBJ_BIG_BUBBLE, 64, 92, $0
+	anim_wait 12
+	anim_obj ANIM_OBJ_GLIMMER, 72, 72, $0
+	anim_wait 12
+	anim_sound 16, 2, SFX_BUBBLE_BEAM
+	anim_obj ANIM_OBJ_GLIMMER, 92, 88, $0
+	anim_wait 12
+	anim_obj ANIM_OBJ_GLIMMER, 104, 60, $0
+	anim_wait 12
+	anim_sound 0, 1, SFX_TWINKLE
+	anim_obj ANIM_OBJ_GLIMMER, 124, 44, $0
+	anim_wait 12
+	anim_obj ANIM_OBJ_GLIMMER, 148, 60, $0
+	anim_wait 12
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
+	anim_sound 0, 1, SFX_HYDRO_PUMP
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $10
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $d0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $28
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $dc
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $5c
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $90
+	anim_wait 10
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 48, $1c
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 48, $e4
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 48, $54
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 48, $9c
+	anim_wait 10
+	anim_sound 0, 1, SFX_SHINE
+.sparkle
+	anim_obj ANIM_OBJ_GLIMMER, 120, 40, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 152, 64, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 144, 36, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 124, 68, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 136, 52, $0
+	anim_wait 5
+	anim_loop 2, .sparkle
+	anim_wait 24
+	anim_ret
+
 BattleAnim2_FlowerTrick:
 	; Feint Attack's slot for Flower Trick users: the user tosses a bouquet, the
 	; lights go down, and a spotlight falls on the target as it gets the flowers,

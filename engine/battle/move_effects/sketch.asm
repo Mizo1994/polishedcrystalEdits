@@ -1,16 +1,17 @@
-BattleCommand_sketch:
-	call ClearLastMove
+_BattleCommand_sketch:
+; In its own bank because the Effect Commands bank is full.
+	farcall ClearLastMove
 
 	; Don't sketch during a link battle
 	ld a, [wLinkMode]
 	and a
 	jr z, .not_linked
-	call AnimateFailedMove
-	jmp PrintNothingHappened
+	farcall AnimateFailedMove
+	farjp PrintNothingHappened
 
 .not_linked
 	; If the opponent has a substitute up, fail.
-	call CheckSubstituteOpp
+	farcall CheckSubstituteOpp
 	jmp nz, .fail
 
 	; If the user is transformed, fail.
@@ -105,7 +106,7 @@ BattleCommand_sketch:
 
 .finished_overwriting_sketch
 	call GetMoveName
-	call AnimateCurrentMove
+	farcall AnimateCurrentMove
 	pop de
 	farcall SetDisableEncoreMoves
 
@@ -115,8 +116,8 @@ BattleCommand_sketch:
 .pop_hl_and_fail
 	pop hl
 .fail
-	call AnimateFailedMove
-	jmp PrintDidntAffect
+	farcall AnimateFailedMove
+	farjp PrintDidntAffect
 
 .UserKnowsMove:
 ; Returns carry if user doesn't know the move.

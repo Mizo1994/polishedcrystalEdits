@@ -330,7 +330,7 @@ endc
 	db NO_MOVE      ; SPIRITOMB
 	db NO_MOVE      ; POPPLIO
 	db NO_MOVE      ; BRIONNE
-	db HYDRO_PUMP_ARMOR_CANNON  ; PRIMARINA
+	db BUG_BUZZ     ; PRIMARINA (Sparkling Aria)
 	db NO_MOVE      ; CUTIEFLY
 	db SIGNAL_BEAM      ; RIBOMBEE
 	db NO_MOVE      ; FALINKS

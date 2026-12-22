@@ -1180,6 +1180,11 @@ PlasmaFistsDescription:
 	next "High crits. Flinch."
 	done
 
+SparklingAriaDescription:
+	text "Attacks by singing."
+	next "Heals foe's burn."
+	done
+
 FlowerTrickDescription:
 	text "Never misses and"
 	next "always crits."

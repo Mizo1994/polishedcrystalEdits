@@ -223,7 +223,7 @@
 	const HEAL_BELL     ; $d7 (Aromatherapy for AromatherapyUsers)
 	const RETURN        ; $d8
 	const PSYSHOCK     ; $d9
-	const BUG_BUZZ      ; $da
+	const BUG_BUZZ      ; $da (Sparkling Aria for SparklingAriaUsers)
 	const SAFEGUARD     ; $db
 	const PAIN_SPLIT    ; $dc
 	const FOUL_PLAY     ; $dd (was Sacred Fire, now in Power Whip's slot)
@@ -396,6 +396,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SHACKLE_SHOT       ; (Crabhammer move ID, Shackle Shot users)
 	const ANIM_SHACKLE_SHOT_HURT  ; Shackle Shot's chains hurting each turn
 	const ANIM_FLOWER_TRICK       ; (Feint Attack move ID, Flower Trick users)
+	const ANIM_SPARKLING_ARIA     ; (Bug Buzz move ID, Sparkling Aria users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

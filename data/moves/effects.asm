@@ -1807,6 +1807,31 @@ LuminaCrashEffect:
 	posthiteffects
 	endmove
 
+SparklingAriaEffect:
+; Bug Buzz's slot for Sparkling Aria users (see AdjustBattleMoveType): heals the
+; target's burn.
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	healburn
+	posthiteffects
+	endmove
+
 TrapTargetHit:
 ; Crabhammer's slot for Shackle Shot users (see AdjustBattleMoveType): the
 ; target can't flee or switch out afterwards. Its chains also hurt it
