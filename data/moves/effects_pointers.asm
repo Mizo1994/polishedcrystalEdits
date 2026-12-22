@@ -183,4 +183,5 @@ MoveEffectsPointers:
 	dw StrengthSap
 	dw DefenseUp3
 	dw SpecialAttackUp3
+	dw Coil
 	assert_table_length NUM_MOVE_EFECTS

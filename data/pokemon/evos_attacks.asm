@@ -591,7 +591,7 @@ endc
 	learnset 36, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Gastro Acid → TM move
 	learnset 38, IRON_TAIL ; Belch → TM move
 	learnset 41, HAZE
-	learnset 44, BULK_UP ; Coil → TM move
+	learnset 44, BULK_UP ; Coil
 	learnset 49, GUNK_SHOT
 
 	evos_attacks Arbok
@@ -616,7 +616,7 @@ endc
 	learnset 44, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Gastro Acid → TM move
 	learnset 48, IRON_TAIL ; Belch → TM move
 	learnset 51, HAZE
-	learnset 56, BULK_UP ; Coil → TM move
+	learnset 56, BULK_UP ; Coil
 	learnset 63, GUNK_SHOT
 
 	evos_attacks Pikachu
@@ -4488,6 +4488,7 @@ endc
 	learnset 25, HEADBUTT ; Slam → tutor move
 	learnset 28, REST
 	learnset 31, SUCKER_PUNCH
+	learnset 34, BULK_UP ; Coil
 	learnset 36, AMNESIA
 	learnset 39, BATON_PASS
 	learnset 42, SLASH ; Me First → egg move
@@ -4510,6 +4511,7 @@ endc
 	learnset 28, HEADBUTT ; Slam → tutor move
 	learnset 32, REST
 	learnset 36, SUCKER_PUNCH
+	learnset 39, BULK_UP ; Coil
 	learnset 42, AMNESIA
 	learnset 46, BATON_PASS
 	learnset 50, SLASH ; Me First → egg move
@@ -5559,7 +5561,8 @@ endc
 	learnset 24, DRILL_RUN
 	learnset 26, ROOST
 	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	learnset 31, DRAGON_DANCE ; Coil → new move
+	learnset 31, DRAGON_DANCE ; new move
+	learnset 31, BULK_UP ; Coil
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 34, TAILWIND ; new move
 	learnset 36, THUNDER_WAVE_GLARE
@@ -7478,7 +7481,8 @@ endc
 	learnset 24, DRILL_RUN
 	learnset 26, ROOST
 	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	learnset 31, DRAGON_DANCE ; Coil → new move
+	learnset 31, DRAGON_DANCE ; new move
+	learnset 31, BULK_UP ; Coil
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 34, TAILWIND ; new move
 	learnset 36, THUNDER_WAVE_GLARE
@@ -7588,6 +7592,7 @@ endc
 	learnset 36, SAFEGUARD
 	learnset 40, HURRICANE ; Surf → new move
 	learnset 44, RAIN_DANCE
+	learnset 46, BULK_UP ; Coil
 	learnset 48, HYDRO_PUMP_ARMOR_CANNON
 	learnset 52, HYPER_BEAM
 	learnset 58, DAZZLINGLEAM
@@ -10991,6 +10996,7 @@ endc
 	learnset 36, DRILL_RUN
 	learnset 38, SUCKER_PUNCH
 	learnset 42, GUNK_SHOT
+	learnset 46, BULK_UP ; Coil
 
 	evos_attacks Stufful
 	evo_data EVOLVE_LEVEL, 27, BEWEAR

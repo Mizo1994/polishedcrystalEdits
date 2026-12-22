@@ -4116,3 +4116,32 @@ BattleAnim2_TailGlow:
 	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
 	anim_wait 16
 	anim_ret
+
+BattleAnim2_Coil:
+	; Bulk Up's slot for Coil users: Wrap's coils close around the user one by
+	; one and squeeze tight, then its body flashes as strength rises from it
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_PURPLE
+	anim_2gfx ANIM_GFX_ROPE, ANIM_GFX_SPEED
+	; these heights mirror each other, so the coils fit either side's user
+	anim_sound 0, 0, SFX_MENU
+	anim_obj ANIM_OBJ_COIL, 48, 104, $0
+	anim_wait 10
+	anim_sound 0, 0, SFX_MENU
+	anim_obj ANIM_OBJ_COIL, 48, 96, $0
+	anim_wait 10
+	anim_sound 0, 0, SFX_MENU
+	anim_obj ANIM_OBJ_COIL, 48, 88, $0
+	anim_wait 10
+	anim_sound 0, 0, SFX_BIND
+	anim_incobj 1
+	anim_incobj 2
+	anim_incobj 3
+	anim_wait 56
+	anim_clearobjs
+	anim_wait 4
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+	anim_call BattleAnim2_NoRetreatFocus
+	anim_call BattleAnim2_NoRetreatFocus
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 16
+	anim_ret
