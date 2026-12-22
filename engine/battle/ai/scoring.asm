@@ -1003,15 +1003,8 @@ AI_Smart_Tailwind:
 	ret
 
 AI_Smart_MagnetRise:
-; Discourage this move unless we're an Electric type facing a Ground type, and
-; not about to faint. Otherwise, 80% chance to greatly encourage it.
-	ld a, [wEnemyMonType1]
-	cp ELECTRIC
-	jr z, .electric
-	ld a, [wEnemyMonType2]
-	cp ELECTRIC
-	jmp nz, AIDiscourageMove
-.electric
+; Discourage this move unless we're facing a Ground type and not about to faint.
+; Otherwise, 80% chance to greatly encourage it.
 	ld a, [wBattleMonType1]
 	cp GROUND
 	jr z, .ground

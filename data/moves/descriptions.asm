@@ -1739,6 +1739,6 @@ TailwindDescription:
 	done
 
 MagnetRiseDescription:
-	text "No Ground damage to"
-	next "Electrics, 5 turns."
+	text "Team is immune to"
+	next "Ground for 5 turns."
 	done

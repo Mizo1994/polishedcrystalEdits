@@ -1111,8 +1111,8 @@ GetSideStatusAddr:
 	ret
 
 StartMagnetRise:
-; Magnet Rise's move effect (see BattleCommand_magnetrise). Holds the Electric
-; types on the user's side above the ground for MAGNET_RISE_TURNS turns (see
+; Magnet Rise's move effect (see BattleCommand_magnetrise). Holds everyone on
+; the user's side above the ground for MAGNET_RISE_TURNS turns (see
 ; CheckAirborne).
 	call GetSideStatusAddr
 	ld a, [hl]
@@ -1149,21 +1149,13 @@ HandleMagnetRise:
 	jmp StdBattleTextbox
 
 CheckMagnetRise:
-; Returns a = ATKFAIL_IMMUNE if the user is an Electric type held up by Magnet
-; Rise on its side, or 0 if not. Clobbers hl.
+; Returns a = ATKFAIL_IMMUNE if the user is held up by Magnet Rise on its side,
+; or 0 if not. Clobbers hl.
 	call GetSideStatusAddr
 	ld a, [hl]
 	and SIDE_MAGNET_RISE
 	ret z
-	push bc
-	push de
-	ld a, ELECTRIC
-	call CheckIfUserIsSomeType
-	pop de
-	pop bc
 	ld a, ATKFAIL_IMMUNE
-	ret z
-	xor a
 	ret
 
 HandleTrickRoom:

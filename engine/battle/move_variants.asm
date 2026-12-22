@@ -977,7 +977,7 @@ AdjustBattleMoveType:
 	jr .SetEffect
 
 .MagnetRise:
-; Tailwind's slot used as Magnet Rise: lifts the team's Electric types.
+; Tailwind's slot used as Magnet Rise: lifts the user's whole team.
 	push de
 	lb de, EFFECT_MAGNET_RISE, 0
 	jr .SetEffect

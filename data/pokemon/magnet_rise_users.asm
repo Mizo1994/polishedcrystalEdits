@@ -1,6 +1,6 @@
-; Tailwind is a shared move slot: "Magnet Rise" (Electric type, holds the
-; Electric types on the user's side above the ground for MAGNET_RISE_TURNS
-; turns, out of reach of Ground moves) for these Pokemon. None of them can
+; Tailwind is a shared move slot: "Magnet Rise" (Electric type, holds
+; the user's side above the ground for MAGNET_RISE_TURNS turns, out of reach of
+; Ground moves) for these Pokemon. None of them can
 ; learn Tailwind.
 
 MagnetRiseUsers:

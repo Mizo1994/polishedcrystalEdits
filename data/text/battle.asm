@@ -377,16 +377,14 @@ BattleText_WyvernCryEnded:
 
 MagnetRiseText:
 	text_ram wStringBuffer1
-	text " team's"
-	line "Electric-types are"
-	cont "floating!"
+	text " team is"
+	line "floating!"
 	prompt
 
 BattleText_MagnetRiseEnded:
 	text_ram wStringBuffer1
-	text " team's"
-	line "Electric-types"
-	cont "came back down!"
+	text " team"
+	line "came back down!"
 	prompt
 
 BattleText_LightScreenFell:
