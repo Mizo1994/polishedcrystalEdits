@@ -127,6 +127,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_SpellWardWand
 	dw BattleAnimFunction_Aromatherapy
 	dw BattleAnimFunction_WindStreak
+	dw BattleAnimFunction_Spotlight
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -144,6 +145,21 @@ BattleAnimFunction_Null:
 .anon_dw
 	dw DoNothing
 	dw FarDeinitBattleAnimation
+
+BattleAnimFunction_Spotlight:
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .zero
+	dw DoNothing
+
+.zero:
+; Go to the spotlight's frame, which is third in the frameset (the first two are
+; the frame that other objects use, and battleoamend).
+	call BattleAnim_IncAnonJumptableIndex
+	ld hl, BATTLEANIMSTRUCT_FRAME
+	add hl, bc
+	ld [hl], 2 - 1 ; about to be incremented
+	ret
 
 BattleAnimFunction_ThrowFromPlayerToEnemyAndDisappear:
 	call BattleAnimFunction_ThrowFromPlayerToEnemy

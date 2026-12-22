@@ -31,28 +31,24 @@ QueueBattleAnimation:
 rept 6
 	add hl, de
 endr
-	ld e, l
-	ld d, h
+	push bc
+	push hl
 	ld hl, BATTLEANIMSTRUCT_INDEX
 	add hl, bc
 	ld a, [wLastAnimObjectIndex]
 	ld [hli], a ; Index
-	ld a, [de]
-	inc de
-	ld [hli], a ; 01
-	ld a, [de]
-	inc de
-	ld [hli], a ; 02
-	ld a, [de]
-	inc de
-	ld [hli], a ; Frameset ID
-	ld a, [de]
-	inc de
-	ld [hli], a ; Function
-	ld a, [de]
-	inc de
-	ld [hli], a ; 05
-	ld a, [de]
+	ld e, l
+	ld d, h
+	pop hl
+	; 01, 02, Frameset ID, Function, 05, and the graphics ID
+	ld bc, BATTLEANIMOBJ_LENGTH
+	ld a, BANK(BattleAnimObjects)
+	call FarCopyBytes
+	pop bc
+	ld l, e
+	ld h, d
+	dec hl
+	ld a, [hl]
 	call GetBattleAnimTileOffset
 	ld [hli], a ; Tile ID
 	ld a, [wBattleAnimTemp1]

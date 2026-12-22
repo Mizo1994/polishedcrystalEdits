@@ -501,6 +501,10 @@ BattleAnimFrameData:
 .Frameset_BigRockStarHeart:
 	battleoamframe BATTLEANIMOAMSET_1B,  8
 	battleoamend
+	db 0 ; padding, since each frame takes 3 bytes
+	; No frameset IDs are left, so BattleAnimFunction_Spotlight skips ahead to here
+	battleoamframe BATTLEANIMOAMSET_SPOTLIGHT,  8
+	battleoamend
 
 .Frameset_SmallRockStarHeart:
 	battleoamframe BATTLEANIMOAMSET_0F,  8

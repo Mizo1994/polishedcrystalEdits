@@ -113,6 +113,7 @@ AnimObjGFX:
 	battleanimgfx  4, AnimObjCottonGFX
 	battleanimgfx 17, AnimObjSpellWardGFX
 	battleanimgfx  4, AnimObjBouquetGFX
+	battleanimgfx 18, AnimObjSpotlightGFX
 	assert_table_length NUM_ANIM_GFX + 1
 
 AnimBallObjGFX:
