@@ -963,6 +963,19 @@ AttackDown:
 	loweroppstat ATTACK
 	endmove
 
+NobleRoar:
+; Growl's slot for Noble Roar users
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	bounceback
+	loweroppstat ATTACK
+	loweroppstat SP_ATTACK
+	endmove
+
 DefenseDown:
 	checkobedience
 	usedmovetext

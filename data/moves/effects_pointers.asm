@@ -186,4 +186,5 @@ MoveEffectsPointers:
 	dw Ward ; EFFECT_SPELL_WARD
 	dw Ward ; EFFECT_AURORA_VEIL
 	dw Coil
+	dw NobleRoar
 	assert_table_length NUM_MOVE_EFECTS

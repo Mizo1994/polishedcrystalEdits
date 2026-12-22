@@ -716,6 +716,11 @@ GrowlDescription:
 	next "the foe's Attack."
 	done
 
+NobleRoarDescription:
+	text "Lowers the foe's"
+	next "Attack and Sp.Atk."
+	done
+
 LeerDescription:
 	text "A move that lowers"
 	next "the foe's Defense."
