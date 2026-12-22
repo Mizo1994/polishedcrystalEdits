@@ -856,6 +856,17 @@ GetMoveDesc:
 	ret
 
 .not_fake_out
+	cp FEINT_ATTACK
+	jr nz, .not_feint_attack
+	; Feint Attack's slot doubles as Flower Trick
+	farcall GetFeintAttackFormIndex
+	and a
+	ld hl, FeintAttackDescription
+	ret z
+	ld hl, FlowerTrickDescription
+	ret
+
+.not_feint_attack
 	cp FOUL_PLAY
 	jr nz, .not_foul_play
 	; Foul Play's slot doubles as Body Press

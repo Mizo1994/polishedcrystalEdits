@@ -9,6 +9,7 @@
 DEF GREEN_OVERLAY_STRENGTH EQU 8 ; in 32nds
 DEF GREEN_OVERLAY_SPEED EQU 2 ; frames per step, must be a power of 2
 DEF NIGHT_OVERLAY_STRENGTH EQU 24 ; in 32nds, one step per frame
+DEF NIGHT_OVERLAY_LIT_TARGET EQU 1 ; "battle turn" argument
 DEF HEAT_OVERLAY_STRENGTH EQU 11 ; in 32nds, one step per frame
 
 ; BG effects for use in battle animations.
@@ -2473,6 +2474,8 @@ BattleBGEffect_GreenOverlay:
 BattleBGEffect_NightOverlay:
 ; Like BattleBGEffect_GreenOverlay, but darkens the whole screen to a midnight
 ; blue, so that objects seem to glow.
+; If the BG effect's "battle turn" argument is NIGHT_OVERLAY_LIT_TARGET, the
+; target keeps its own colors, except for the background color.
 	call BattleBGEffects_AnonJumptable
 .anon_dw
 	dw .fade_in
@@ -2494,6 +2497,10 @@ BattleBGEffect_NightOverlay:
 	dec [hl]
 	call z, EndBattleBGEffect
 .apply
+	ld hl, BG_EFFECT_STRUCT_BATTLE_TURN
+	add hl, bc
+	ld a, [hl]
+	push af
 	ld hl, BG_EFFECT_STRUCT_PARAM
 	add hl, bc
 	ld c, [hl]
@@ -2572,9 +2579,43 @@ BattleBGEffect_NightOverlay:
 	dec b
 	jr nz, .color
 	pop af
+	ld d, a
+	pop af ; "battle turn" argument
+	assert NIGHT_OVERLAY_LIT_TARGET == 1
+	dec a
+	call z, .LightTarget
+	ld a, d
 	ldh [rWBK], a
 	ld a, TRUE
 	ldh [hCGBPalUpdate], a
+	ret
+
+.LightTarget:
+	push de
+	ld de, wBGPals1 palette PAL_BATTLE_BG_ENEMY + 2
+	ld hl, wBGPals2 palette PAL_BATTLE_BG_ENEMY + 2
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .copy
+	; part of the backpic uses the move info's palette
+	ld de, wBGPals1 palette PAL_BATTLE_BG_TYPE_CAT + 2
+	ld hl, wBGPals2 palette PAL_BATTLE_BG_TYPE_CAT + 2
+	call .copy_colors
+	ld de, wBGPals1 palette PAL_BATTLE_BG_PLAYER + 2
+	ld hl, wBGPals2 palette PAL_BATTLE_BG_PLAYER + 2
+.copy
+	call .copy_colors
+	pop de
+	ret
+
+.copy_colors
+	ld b, 1 palettes - 2
+.copy_loop
+	ld a, [de]
+	inc de
+	ld [hli], a
+	dec b
+	jr nz, .copy_loop
 	ret
 
 .GetShare:
