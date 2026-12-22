@@ -789,6 +789,17 @@ GetMoveDesc:
 	ret
 
 .not_icicle_crash
+	cp EMBER
+	jr nz, .not_ember
+	; Ember's slot doubles as Powder Snow
+	farcall GetEmberFormIndex
+	and a
+	ld hl, EmberDescription
+	ret z
+	ld hl, PowderSnowDescription
+	ret
+
+.not_ember
 	cp GIGA_DRAIN_PARABOLIC_CHARGE
 	jr nz, .not_giga_drain
 	; Giga Drain's slot doubles as Parabolic Charge

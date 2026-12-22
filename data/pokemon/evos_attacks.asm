@@ -687,10 +687,11 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
 	learnset 3, FOCUS_ENERGY ; Bide → new move
-	learnset 5, ICY_WIND ; Powder Snow → similar move
+	learnset 5, EMBER ; Powder Snow
 	learnset 7, DEFENSE_CURL_WITHDRAW_HARDEN ; Ice Ball → TM move
 	learnset 9, RAPID_SPIN
 	learnset 11, PIN_MISSILE ; Fury Cutter → new move
+	learnset 13, ICY_WIND
 	learnset 14, METAL_CLAW
 	learnset 17, SWIFT
 	learnset 20, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes → similar move
@@ -730,6 +731,7 @@ endc
 	learnset 53, EARTHQUAKE
 
 	evos_attacks SandslashAlolan
+	learnset 1, EMBER ; Powder Snow
 	learnset 1, ICICLE_SPEAR ; evolution move
 	learnset 1, COUNTER ; Metal Burst → similar move
 	learnset 1, MIRROR_COAT ; Metal Burst → similar move
@@ -932,7 +934,7 @@ endc
 
 	evos_attacks VulpixAlolan
 	evo_data EVOLVE_ITEM, ICE_STONE, NINETALES, ALOLAN_FORM
-	learnset 1, ICY_WIND ; Powder Snow → similar move
+	learnset 1, EMBER ; Powder Snow
 	learnset 4, GROWL ; Tail Whip → new move
 	learnset 7, ROAR_SPELLBIND
 	learnset 9, CHARM ; Baby-Doll Eyes → similar move
@@ -940,6 +942,7 @@ endc
 	learnset 12, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 13, WING_ATTACK ; Covet (tutor or egg move)
 	learnset 15, DISARM_VOICE ; Icy Wind → new move
+	learnset 16, ICY_WIND
 	learnset 18, SEISMIC_TOSS_NIGHT_SHADE ; Payback → new move
 	learnset 20, HAIL ; Mist → TM move
 	learnset 22, ICE_PUNCH_ICE_FANG ; Ice Fang
@@ -974,6 +977,7 @@ endc
 	learnset 64, INFERNAL_PARADE_BITTER_MALICE
 
 	evos_attacks NinetalesAlolan
+	learnset 1, EMBER ; Powder Snow
 	learnset 1, DAZZLINGLEAM ; evolution move
 	learnset 1, NASTY_PLOT
 	learnset 1, SING_HYPNOSIS_SPORE
@@ -3388,6 +3392,7 @@ endc
 	learnset 57, SWORDS_DANCE
 
 	evos_attacks Jynx
+	learnset 1, EMBER ; Powder Snow
 	learnset 1, PETAL_DANCE_AEROBLAST ; event move
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move
 	learnset 1, LICK
@@ -3396,7 +3401,7 @@ endc
 	learnset 1, CAPTIVATE ; egg move of its line
 	learnset 5, SING_HYPNOSIS_SPORE ; Lovely Kiss → Smoochum move
 	learnset 8, SCREECH ; Lovely Kiss → LGPE move
-	learnset 11, ICY_WIND ; Powder Snow → TM move
+	learnset 11, ICY_WIND
 	learnset 15, DOUBLE_SLAP
 	learnset 16, WING_ATTACK ; Covet
 	learnset 18, ICE_PUNCH_ICE_FANG
@@ -3878,9 +3883,10 @@ endc
 
 	evos_attacks ArticunoPlain
 	learnset 1, GUST
-	learnset 1, ICY_WIND ; Powder Snow → similar move
+	learnset 1, EMBER ; Powder Snow
 	learnset 1, LEER ; LGPE move
 	learnset 8, ICE_SHARD_BULLET_PUNCH ; Mist → Ice Shard
+	learnset 8, ICY_WIND
 	learnset 15, SAFEGUARD ; Ice Shard → new move
 	learnset 22, EXTRASENSORY ; Mind Reader → event move
 	learnset 29, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
@@ -5765,9 +5771,10 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, FORESIGHT ; Odor Sleuth → similar move
 	learnset 5, BITE ; Mud Sport → egg move
-	learnset 8, ICE_SHARD_BULLET_PUNCH ; Powder Snow → Ice Shard
+	learnset 8, EMBER ; Powder Snow
 	learnset 11, MUD_SLAP_TWIN_BEAM
 	learnset 14, ENDURE
+	learnset 15, ICE_SHARD_BULLET_PUNCH
 	learnset 18, MAGNITUDE ; Mud Bomb → new move
 	learnset 21, ICY_WIND
 	learnset 24, ICICLE_CRASH ; Ice Shard → egg move
@@ -5787,9 +5794,10 @@ endc
 	learnset 1, FORESIGHT ; Odor Sleuth → similar move
 	learnset 1, ICE_PUNCH_ICE_FANG ; Ice Fang; evolution move
 	learnset 5, BITE ; Mud Sport → egg move
-	learnset 8, ICE_SHARD_BULLET_PUNCH ; Powder Snow → Ice Shard
+	learnset 8, EMBER ; Powder Snow
 	learnset 11, MUD_SLAP_TWIN_BEAM
 	learnset 14, ENDURE
+	learnset 15, ICE_SHARD_BULLET_PUNCH
 	learnset 18, MAGNITUDE ; Mud Bomb → new move
 	learnset 21, ICY_WIND
 	learnset 24, ICICLE_CRASH ; Ice Fang → egg move
@@ -6161,8 +6169,9 @@ evos_attacks Smeargle
 	evo_data EVOLVE_LEVEL, 30, JYNX
 	learnset 1, LICK
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move
-	learnset 4, ICY_WIND ; Powder Snow → TM move
+	learnset 4, EMBER ; Powder Snow
 	learnset 8, METRO_TRANSFORM ; Copycat → Jynx RBY TM move
+	learnset 11, ICY_WIND
 	learnset 12, CONFUSION
 	learnset 14, WING_ATTACK ; Covet
 	learnset 16, THIEF ; Covet → similar move
@@ -6907,9 +6916,10 @@ endc
 	learnset 1, FORESIGHT ; Odor Sleuth → similar move
 	learnset 1, ICE_PUNCH_ICE_FANG ; Ice Fang
 	learnset 5, BITE ; Mud Sport → egg move
-	learnset 8, ICE_SHARD_BULLET_PUNCH ; Powder Snow → Ice Shard
+	learnset 8, EMBER ; Powder Snow
 	learnset 11, MUD_SLAP_TWIN_BEAM
 	learnset 14, ENDURE
+	learnset 15, ICE_SHARD_BULLET_PUNCH
 	learnset 18, MAGNITUDE ; Mud Bomb → new move
 	learnset 21, HAIL
 	learnset 24, AVALANCHE ; Ice Fang → egg move
@@ -8083,12 +8093,13 @@ endc
 
 	evos_attacks Snom
 	evo_data EVOLVE_HAPPINESS, TR_EVENITE, FROSMOTH
-	learnset 1, ICY_WIND
+	learnset 1, EMBER ; Powder Snow
 	learnset 1, SIGNAL_BEAM
 	learnset 4, STUN_SPORE
 	learnset 8, BUG_BITE
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, SMOKESCREEN_FLASH
+	learnset 14, ICY_WIND
 	learnset 16, HAZE
 	learnset 21, CHARM
 	learnset 24, AURORA_BEAM
@@ -8105,12 +8116,13 @@ endc
 	evos_attacks Frosmoth
 	learnset 1, ATTRACT
 	learnset 1, BATON_PASS
-	learnset 1, ICY_WIND
+	learnset 1, EMBER ; Powder Snow
 	learnset 1, SIGNAL_BEAM
 	learnset 4, STUN_SPORE
 	learnset 8, BUG_BITE
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, SMOKESCREEN_FLASH
+	learnset 14, ICY_WIND
 	learnset 16, HAZE
 	learnset 21, CHARM
 	learnset 24, AURORA_BEAM
@@ -8415,8 +8427,9 @@ endc
 	evo_data EVOLVE_LEVEL, 28, ABOMASNOW
 	learnset 1, LEER
 	learnset 1, HAIL
-	learnset 1, ICY_WIND
+	learnset 1, EMBER ; Powder Snow
 	learnset 1, ENERGY_BALL
+	learnset 13, ICY_WIND
 	learnset 35, RAZOR_LEAF
 	learnset 39, ICICLE_CRASH
 	learnset 44, SEED_BOMB
@@ -8427,8 +8440,9 @@ endc
 	evos_attacks Abomasnow
 	learnset 1, LEER
 	learnset 1, HAIL
-	learnset 1, ICY_WIND
+	learnset 1, EMBER ; Powder Snow
 	learnset 1, ENERGY_BALL
+	learnset 13, ICY_WIND
 	learnset 35, RAZOR_LEAF
 	learnset 39, ICICLE_CRASH
 	learnset 45, SEED_BOMB
@@ -8441,6 +8455,7 @@ endc
 	learnset 1, SHADOW_SNEAK_MACH_PUNCH
 	learnset 1, ICE_SHARD_BULLET_PUNCH
 	learnset 1, LEER
+	learnset 1, EMBER ; Powder Snow
 	learnset 10, DOUBLE_TEAM
 	learnset 18, PROTECT
 	learnset 25, ICY_WIND
@@ -8451,6 +8466,7 @@ endc
 	learnset 52, BLIZZARD
 
 	evos_attacks Glalie
+	learnset 1, EMBER ; Powder Snow
 	learnset 1, ICE_SHARD_BULLET_PUNCH
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
 	learnset 10, DOUBLE_TEAM
@@ -8464,6 +8480,7 @@ endc
 	learnset 52, BLIZZARD
 
 	evos_attacks Froslass
+	learnset 1, EMBER ; Powder Snow
 	learnset 1, BITE
 	learnset 1, ICE_SHARD_BULLET_PUNCH
 	learnset 1, HEX
@@ -8763,6 +8780,7 @@ endc
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
 	learnset 1, TACKLE_SCRATCH
 	learnset 6, RAPID_SPIN
+	learnset 6, EMBER ; Powder Snow
 	learnset 9, CURSE
 	learnset 12, ICY_WIND
 	learnset 15, PROTECT
@@ -8781,6 +8799,7 @@ endc
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
 	learnset 1, TACKLE_SCRATCH
 	learnset 6, RAPID_SPIN
+	learnset 6, EMBER ; Powder Snow
 	learnset 9, CURSE
 	learnset 12, ICY_WIND
 	learnset 15, PROTECT
@@ -8800,6 +8819,7 @@ endc
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
 	learnset 1, TACKLE_SCRATCH
 	learnset 6, RAPID_SPIN
+	learnset 6, EMBER ; Powder Snow
 	learnset 9, CURSE
 	learnset 12, ICY_WIND
 	learnset 15, PROTECT
@@ -10327,8 +10347,9 @@ endc
 	evos_attacks Amaura
 	evo_data EVOLVE_LEVEL, 39, AURORUS
 	learnset 1, GROWL
-	learnset 1, ICY_WIND
+	learnset 1, EMBER ; Powder Snow
 	learnset 5, ROCK_THROW_VINE_WHIP
+	learnset 8, ICY_WIND
 	learnset 10, THUNDER_WAVE_GLARE
 	learnset 13, AURORA_BEAM
 	learnset 15, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
@@ -10346,9 +10367,10 @@ endc
 	evos_attacks Aurorus
 	learnset 1, BLIZZARD
 	learnset 1, GROWL
-	learnset 1, ICY_WIND
+	learnset 1, EMBER ; Powder Snow
 	learnset 1, ROCK_THROW_VINE_WHIP
 	learnset 1, THUNDER_WAVE_GLARE
+	learnset 8, ICY_WIND
 	learnset 13, AURORA_BEAM
 	learnset 15, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 20, ICE_SHARD_BULLET_PUNCH

@@ -57,7 +57,7 @@
 	const FELL_STINGER  ; $31 (new move; uses the old Sonic Boom/Acid Armor free slot)
 	const DISABLE       ; $32
 	const ACID          ; $33
-	const EMBER         ; $34
+	const EMBER         ; $34 (Powder Snow for PowderSnowUsers)
 	const FLAMETHROWER  ; $35
 	const CALM_MIND     ; $36
 	const WATER_GUN     ; $37
@@ -362,6 +362,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_THUNDER_KICK       ; (Play Rough move ID, Thunder Kick users)
 	const ANIM_TROP_KICK          ; (Dizzy Punch move ID, Trop Kick users)
 	const ANIM_BLAZE_KICK         ; (Icicle Crash move ID, Blaze Kick users)
+	const ANIM_POWDER_SNOW        ; (Ember move ID, Powder Snow users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e
