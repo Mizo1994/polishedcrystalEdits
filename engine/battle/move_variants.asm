@@ -26,6 +26,7 @@ INCLUDE "data/pokemon/flash_users.asm"
 INCLUDE "data/pokemon/night_shade_users.asm"
 INCLUDE "data/pokemon/rock_polish_users.asm"
 INCLUDE "data/pokemon/meteor_shower_users.asm"
+INCLUDE "data/pokemon/boomburst_users.asm"
 INCLUDE "data/pokemon/phantom_force_users.asm"
 INCLUDE "data/pokemon/dive_users.asm"
 INCLUDE "data/pokemon/horn_leech_users.asm"
@@ -494,6 +495,9 @@ AdjustBattleMoveType:
 	cp PETAL_DANCE_AEROBLAST
 	call z, .Aeroblast
 	ld a, [wNamedObjectIndex]
+	cp FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
+	call z, .Boomburst
+	ld a, [wNamedObjectIndex]
 	cp POWER_WHIP_WOOD_HAMMER
 	call z, .SacredFire
 	ld a, [wNamedObjectIndex]
@@ -618,6 +622,14 @@ AdjustBattleMoveType:
 	pop de
 	ret
 
+.Boomburst:
+; Future Sight's slot used as Boomburst (the Normal-type variant): a plain hit
+; right away, with no delay. Preserves de.
+	ld a, d
+	cp NORMAL
+	ret nz
+	; fallthrough
+
 .Aeroblast:
 ; Petal Dance's slot used as Aeroblast: a plain single hit, with no rampage or
 ; confusion. Preserves de.
@@ -722,9 +734,12 @@ MoveStatVariants:
 	db AGILITY_ROCK_POLISH
 	dw RockPolishUsers
 	db ROCK, 0
-	db FUTURE_SIGHT_METEOR_SHOWER
+	db FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	dw MeteorShowerUsers
 	db ROCK, 0
+	db FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
+	dw BoomburstUsers
+	db NORMAL, 0
 	db DIG_PHANTOM_FORCE_DIVE
 	dw PhantomForceUsers
 	db GHOST, 0
@@ -1287,7 +1302,7 @@ CheckUserMoveIsSound::
 ; Carry if the user's current move is a sound move. Sing and Supersonic are
 ; sound moves unless the user uses them as Hypnosis, Confuse Ray or Sweet Kiss.
 ; Quiver Dance's slot is a sound move only as Wyvern Cry. Roar's slot is one
-; except as Spellbind.
+; except as Spellbind. Future Sight's slot is one only as Boomburst.
 ; Preserves bc, de and hl.
 	push hl
 	push de
@@ -1300,6 +1315,8 @@ CheckUserMoveIsSound::
 	jr z, .fake_tears
 	cp ROAR_SPELLBIND
 	jr z, .roar
+	cp FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
+	jr z, .future_sight
 	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	jr nz, .not_quiver_dance
 	call .GetUserSpecies
@@ -1326,6 +1343,12 @@ CheckUserMoveIsSound::
 	; Fake Tears' slot is a sound move only as Metal Sound
 	call .GetUserSpecies
 	ld hl, MetalSoundUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr .done
+
+.future_sight
+	call .GetUserSpecies
+	ld hl, BoomburstUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr .done
 
@@ -1760,8 +1783,10 @@ MoveNameVariants:
 	dw NightShadeUsers, .NightShade
 	db AGILITY_ROCK_POLISH
 	dw RockPolishUsers, .RockPolish
-	db FUTURE_SIGHT_METEOR_SHOWER
+	db FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	dw MeteorShowerUsers, .MeteorShower
+	db FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
+	dw BoomburstUsers, .Boomburst
 	db DIG_PHANTOM_FORCE_DIVE
 	dw PhantomForceUsers, .PhantomForce
 	db DIG_PHANTOM_FORCE_DIVE
@@ -1891,6 +1916,7 @@ MoveNameVariants:
 .NightShade:  db "Night Shade@"
 .RockPolish:  db "Rock Polish@"
 .MeteorShower: db "MeteorShower@"
+.Boomburst:   db "Boomburst@"
 .PhantomForce: db "PhantomForce@"
 .Dive:        db "Dive@"
 .HornLeech:   db "Horn Leech@"
@@ -1962,7 +1988,12 @@ GetMetronomeFormIndex::
 	ret
 
 GetFutureSightFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Future Sight, 1 Meteor Shower.
+; Uses wListMovesSpecies/Form. Returns a = 0 Future Sight, 1 Meteor Shower,
+; 2 Boomburst.
+	ld hl, BoomburstUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
 	ld a, [wListMovesSpecies]
 	ld c, a
 	ld a, [wListMovesForm]
@@ -2586,9 +2617,13 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_NIGHT_SHADE
 	ld hl, NightShadeUsers
 	call z, .check_species_list
-	cp FUTURE_SIGHT_METEOR_SHOWER
+	cp FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	ld de, ANIM_METEOR_SHOWER
 	ld hl, MeteorShowerUsers
+	call z, .check_species_list
+	cp FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
+	ld de, ANIM_BOOMBURST
+	ld hl, BoomburstUsers
 	call z, .check_species_list
 	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	ld de, ANIM_HORN_LEECH

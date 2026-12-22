@@ -459,7 +459,7 @@ HandleFutureSight:
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVarAddr
 	push af
-	ld [hl], FUTURE_SIGHT_METEOR_SHOWER
+	ld [hl], FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	farcall UpdateMoveData
 
 	xor a

@@ -869,7 +869,7 @@ endc
 	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Meteor Mash
 	learnset 52, EXTRASENSORY ; new move
 	learnset 55, HEAL_BELL ; Healing Wish → HGSS tutor move
-	learnset 60, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 60, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 
 	evos_attacks Clefable
 	learnset 1, HEALINGLIGHT ; Moonlight → similar move
@@ -887,7 +887,7 @@ endc
 	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Meteor Mash
 	learnset 52, EXTRASENSORY ; new move
 	learnset 55, HEAL_BELL ; Healing Wish → HGSS tutor move
-	learnset 60, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 60, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	
 
 	evos_attacks VulpixPlain
@@ -997,6 +997,7 @@ endc
 	learnset 40, WISH
 	learnset 41, HYPER_VOICE
 	learnset 45, DOUBLE_EDGE
+	learnset 50, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
 	evos_attacks Wigglytuff
 	learnset 1, MINIMIZE ; LGPE move
@@ -1012,6 +1013,7 @@ endc
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
 	learnset 1, PSYSHOCK
 	learnset 50, PERISH_SONG
+	learnset 55, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 	learnset 60, MOONBLAST
 
 	evos_attacks Zubat
@@ -1672,7 +1674,7 @@ endc
 	learnset 38, PSYCHIC_M
 	learnset 41, CALM_MIND
 	learnset 43, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Role Play → new move
-	learnset 46, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 46, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 
 	evos_attacks Alakazam
 	learnset 1, TRI_ATTACK ; RBY TM move
@@ -1695,7 +1697,7 @@ endc
 	learnset 38, PSYCHIC_M
 	learnset 41, CALM_MIND
 	learnset 43, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Role Play → new move
-	learnset 46, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 46, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 52, AURA_SPHERE
 
 	evos_attacks Machop
@@ -2644,7 +2646,7 @@ endc
 	learnset 49, PSYCHIC_M
 	learnset 53, NASTY_PLOT
 	learnset 57, PSYSHOCK
-	learnset 61, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 61, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 
 	evos_attacks Hypno
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move
@@ -2670,7 +2672,7 @@ endc
 	learnset 49, PSYCHIC_M
 	learnset 53, NASTY_PLOT
 	learnset 57, PSYSHOCK
-	learnset 61, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 61, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 
 	evos_attacks Krabby
 	evo_data EVOLVE_LEVEL, 28, KINGLER
@@ -3330,7 +3332,7 @@ endc
 	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, TRICK
 	learnset 39, PSYCHIC_M
-	learnset 43, FUTURE_SIGHT_METEOR_SHOWER ; Role Play → egg move
+	learnset 43, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Role Play → egg move
 	learnset 46, BATON_PASS
 	learnset 50, SAFEGUARD
 
@@ -3581,7 +3583,7 @@ endc
 	learnset 32, ICE_BEAM
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, DIG_PHANTOM_FORCE_DIVE
-	learnset 37, FUTURE_SIGHT_METEOR_SHOWER ; Brine → event move
+	learnset 37, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Brine → event move
 	learnset 43, SAFEGUARD
 	learnset 45, DRAGON_DANCE
 	learnset 47, HYDRO_PUMP_ARMOR_CANNON
@@ -3728,7 +3730,7 @@ endc
 	learnset 34, DIG_PHANTOM_FORCE_DIVE
 	learnset 38, AURORA_BEAM ; Tickle → egg move
 	learnset 40, ROCK_BLAST
-	learnset 42, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 42, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 44, EARTH_POWER
 	learnset 48, SHELL_SMASH
 	learnset 51, HYDRO_PUMP_ARMOR_CANNON
@@ -3747,7 +3749,7 @@ endc
 	learnset 34, PROTECT
 	learnset 37, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 37, DIG_PHANTOM_FORCE_DIVE
-	learnset 45, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 45, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 48, SPIKES ; Tickle → new move
 	learnset 52, ROCK_BLAST
 	learnset 55, EARTH_POWER
@@ -3871,7 +3873,7 @@ endc
 	learnset 50, AIR_SLASH ; Reflect → new move
 	learnset 57, DREAM_EATER
 	learnset 64, REFLECT ; Tailwind → Reflect
-	learnset 71, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 71, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 78, BRAVE_BIRD ; Sheer Cold → TR move
 	learnset 85, FRESH_SNACK_RECOVER
 	learnset 92, HURRICANE
@@ -4035,7 +4037,7 @@ endc
 	learnset 10, THUNDER_WAVE_GLARE
 	learnset 19, SWIFT
 	learnset 23, PSYCHO_CUT
-	learnset 28, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 28, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 37, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Psych Up → Barrier
 	learnset 41, PSYSHOCK
 	learnset 46, FRESH_SNACK_RECOVER
@@ -4662,7 +4664,7 @@ EvosAttacks2::
 	learnset 36, ROOST ; Miracle Eye → egg move
 	learnset 39, HAZE ; Psycho Shift → egg move
 	learnset 41, SIGNAL_BEAM ; SIGNAL BEAM
-	learnset 44, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 44, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 47, HEX ; Power Swap + Guard Swap → new move
 	learnset 50, SUCKER_PUNCH ; Me First → HGSS tutor move
 	learnset 55, AIR_SLASH
@@ -4687,7 +4689,7 @@ EvosAttacks2::
 	learnset 39, ROOST ; Miracle Eye → egg move
 	learnset 41, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 43, HAZE ; Psycho Shift → egg move
-	learnset 49, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 49, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 53, HEX ; Power Swap + Guard Swap → new move
 	learnset 57, SUCKER_PUNCH ; Me First → HGSS tutor move
 	learnset 60, HURRICANE ; non-canon
@@ -5073,7 +5075,7 @@ endc
 	learnset 13, QUICK_ATTACK
 	learnset 17, SWIFT
 	learnset 20, PSYBEAM
-	learnset 25, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 25, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 29, REFLECT ; Psych Up → event move
 	learnset 29, PSYSHOCK
 	learnset 33, HEALINGLIGHT ; Morning Sun → similar move
@@ -5312,6 +5314,7 @@ endc
 	learnset 48, ENDURE
 	learnset 51, REVERSAL ; Flail → similar move
 	learnset 53, OUTRAGE ; new move
+	learnset 56, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
 	evos_attacks Gligar
 	evo_data EVOLVE_HOLDING, RAZOR_FANG, TR_EVENITE, GLISCOR
@@ -6321,7 +6324,7 @@ evos_attacks Smeargle
 	learnset 61, HEALINGLIGHT ; new move
 	learnset 65, SAFEGUARD
 	learnset 71, FRESH_SNACK_RECOVER
-	learnset 79, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 79, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 85, REFLECT ; Natural Gift → TM move
 	learnset 93, CALM_MIND
 	learnset 99, HURRICANE ; Sky Attack → new move
@@ -6341,7 +6344,7 @@ evos_attacks Smeargle
 	learnset 61, HEALINGLIGHT ; new move
 	learnset 65, SAFEGUARD
 	learnset 71, FRESH_SNACK_RECOVER
-	learnset 79, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 79, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 85, LIGHT_SCREEN ; Natural Gift → TM move
 	learnset 93, CALM_MIND
 	learnset 99, BRAVE_BIRD ; Sky Attack → Brave Bird
@@ -6361,7 +6364,7 @@ evos_attacks Smeargle
 	learnset 41, DRAGON_PULSE_POLLEN_PUFF
 	learnset 46, MOONBLAST ; Natural Gift → new move
 	learnset 55, LIGHT_SCREEN ; Heal Block → TM move
-	learnset 64, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 64, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 73, HEAL_BELL ; Healing Wish → Heal Bell
 	learnset 82, NASTY_PLOT ; Leaf Storm → event move
 	learnset 86, OVERHEAT_LEAF_DRACO
@@ -6498,7 +6501,7 @@ evos_attacks Smeargle
 	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, TRICK
 	learnset 39, PSYCHIC_M
-	learnset 43, FUTURE_SIGHT_METEOR_SHOWER ; Role Play → egg move
+	learnset 43, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Role Play → egg move
 	learnset 46, BATON_PASS
 	learnset 50, SAFEGUARD
 
@@ -6716,7 +6719,7 @@ evos_attacks Smeargle
 	learnset 1, AURA_SPHERE
 	learnset 1, AIR_SLASH
 	learnset 1, PLAY_ROUGH ; Sw/Sh move
-	learnset 1, FUTURE_SIGHT_METEOR_SHOWER ; Sw/Sh move
+	learnset 1, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Sw/Sh move
 	learnset 1, WISH
 	learnset 1, CAPTIVATE ; new move
 	learnset 1, PSYSHOCK
@@ -7131,7 +7134,7 @@ endc
 	learnset 48, ENDURE
 	learnset 51, REVERSAL ; Flail → similar move
 	learnset 53, HURRICANE
-	learnset 56, HYPER_VOICE ; Boomburst → similar move
+	learnset 56, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 	learnset 58, OUTRAGE ; new move
 
 	evos_attacks Clodsire
@@ -7411,7 +7414,7 @@ endc
 	learnset 33, DOUBLE_TEAM
 	learnset 36, SLASH
 	learnset 38, PSYCHO_CUT
-	learnset 41, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 41, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 44, SUCKER_PUNCH
 	learnset 46, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 49, PROTECT ; Detect → Protect
@@ -8414,7 +8417,7 @@ endc
 	learnset 30, PSYCHIC_M
 	learnset 32, PSYSHOCK
 	learnset 33, MYSTIC_FIRE
-	learnset 35, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 35, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 40, ENCORE
 	learnset 45, ENERGY_BALL
 
@@ -8432,7 +8435,7 @@ endc
 	learnset 30, PSYCHIC_M
 	learnset 32, PSYSHOCK
 	learnset 33, MYSTIC_FIRE
-	learnset 35, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 35, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 40, ENCORE
 	learnset 45, ENERGY_BALL
 
@@ -8448,7 +8451,7 @@ endc
 	learnset 30, PSYCHIC_M
 	learnset 32, PSYSHOCK
 	learnset 33, MYSTIC_FIRE
-	learnset 35, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 35, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 40, MOONBLAST
 	learnset 44, CAPTIVATE
 	learnset 45, ENERGY_BALL
@@ -9000,6 +9003,7 @@ endc
 	learnset 39, ROAR_SPELLBIND
 	learnset 43, CRUNCH
 	learnset 57, HURRICANE
+	learnset 62, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
 	evos_attacks Noivern
 	learnset 1, DRAGON_PULSE_POLLEN_PUFF
@@ -9017,6 +9021,7 @@ endc
 	learnset 49, CRUNCH
 	learnset 56, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Wyvern Cry
 	learnset 62, HURRICANE
+	learnset 68, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
 	evos_attacks Flittle
 	evo_data EVOLVE_LEVEL, 35, ESPATHRA
@@ -9230,7 +9235,7 @@ endc
 	learnset 25, PSYSHOCK
 	learnset 26, MYSTIC_FIRE
 	learnset 28, SWAGGER
-	learnset 31, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 31, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 33, SING_HYPNOSIS_SPORE
 	learnset 35, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 37, PSYCHIC_M
@@ -9253,7 +9258,7 @@ endc
 	learnset 25, PSYSHOCK
 	learnset 26, MYSTIC_FIRE
 	learnset 28, SWAGGER
-	learnset 31, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 31, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 34, SING_HYPNOSIS_SPORE
 	learnset 36, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 39, PSYCHIC_M
@@ -9275,7 +9280,7 @@ endc
 	learnset 25, PSYSHOCK
 	learnset 26, MYSTIC_FIRE
 	learnset 28, SWAGGER
-	learnset 31, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 31, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 34, SING_HYPNOSIS_SPORE
 	learnset 37, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 39, PSYCHIC_M
@@ -9377,6 +9382,7 @@ endc
 	learnset 36, SANDSTORM
 	learnset 40, HYPER_VOICE
 	learnset 43, HYPER_BEAM
+	learnset 50, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
 	evos_attacks Flygon
 	learnset 1, DRAGON_CLAW
@@ -9397,6 +9403,7 @@ endc
 	learnset 40, HYPER_VOICE
 	learnset 43, HYPER_BEAM
 	learnset 47, OUTRAGE
+	learnset 53, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
 	evos_attacks Mawile
 	learnset 1, GROWL
@@ -9771,7 +9778,7 @@ endc
 	evos_attacks Delphox
 	learnset 1, MYSTIC_FIRE
 	learnset 1, SHADOW_BALL
-	learnset 1, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 1, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 1, EMBER
@@ -10056,7 +10063,7 @@ endc
 	learnset 33, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 35, PSYCHIC_M
 	learnset 40, CALM_MIND
-	learnset 44, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 44, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 48, EXTRASENSORY
 
 	evos_attacks Skrelp
@@ -10599,7 +10606,7 @@ endc
 	learnset 50, ENERGY_BALL ; new move
 	learnset 55, MOONBLAST ; Healing Wish → new move
 	learnset 60, POWER_WHIP_WOOD_HAMMER ; Power Whip (TR move)
-	learnset 64, FUTURE_SIGHT_METEOR_SHOWER ; Magic Powder → TM move
+	learnset 64, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Magic Powder → TM move
 
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER
@@ -10669,6 +10676,7 @@ endc
 	learnset 36, ROAR_SPELLBIND ; Noble Roar → similar move
 	learnset 40, DRAGON_DANCE
 	learnset 44, OUTRAGE
+	learnset 52, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
 	evos_attacks HakamoO
 	evo_data EVOLVE_LEVEL, 45, KOMMO_O
@@ -10687,6 +10695,7 @@ endc
 	learnset 44, DRAGON_DANCE
 	learnset 50, OUTRAGE
 	learnset 56, CLOSE_COMBAT
+	learnset 64, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
 	evos_attacks KommoO
 	learnset 1, DRAGON_PULSE_POLLEN_PUFF ; Clanging Scales → Dragon Pulse
@@ -10707,7 +10716,7 @@ endc
 	learnset 52, OUTRAGE
 	learnset 60, CLOSE_COMBAT
 	learnset 68, BULK_UP ; Clangorous Soul → stat boost
-	learnset 76, HYPER_VOICE ; Boomburst
+	learnset 76, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
 	evos_attacks Petilil
 	evo_data EVOLVE_ITEM, SUN_STONE, LILLIGANT, PLAIN_FORM

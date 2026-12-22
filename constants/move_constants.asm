@@ -253,7 +253,7 @@
 	const EXTREMESPEED  ; $f5
 	const ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; $f6 (Silver Wind or Ominous Wind for some Pokemon)
 	const SHADOW_BALL   ; $f7
-	const FUTURE_SIGHT_METEOR_SHOWER  ; $f8
+	const FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST  ; $f8
 	const ROCK_SMASH    ; $f9
 if !DEF(FAITHFUL)
 DEF BRICK_BREAK EQU ROCK_SMASH
@@ -343,6 +343,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_OMINOUS_WIND       ; (AncientPower move ID, Ominous Wind users)
 	const ANIM_DIRE_CLAW          ; (Stomp move ID, Dire Claw users)
 	const ANIM_TOXIC_THREAD       ; (Scary Face move ID, Toxic Thread users)
+	const ANIM_BOOMBURST          ; (Future Sight move ID, Boomburst users)
 	const ANIM_PARABOLIC_CHARGE   ; (Giga Drain move ID, Parabolic Charge users)
 	const ANIM_LIGHT_OF_RUIN      ; (Zap Cannon move ID, Light of Ruin users)
 	const ANIM_GRASSWHISTLE       ; (Sing move ID, GrassWhistle users)

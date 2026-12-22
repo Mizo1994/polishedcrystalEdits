@@ -1126,6 +1126,49 @@ BattleAnim2_DracoMeteor:
 	anim_bgp $e4
 	anim_ret
 
+BattleAnim2_Boomburst:
+	; The user glows as it draws breath, then lets out a roar so loud that the
+	; whole screen quakes: sound waves and shock rings pour out, and the target
+	; is battered by blast after blast.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_3gfx ANIM_GFX_NOISE, ANIM_GFX_PSYCHIC, ANIM_GFX_EXPLOSION
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+	anim_sound 0, 0, SFX_MORNING_SUN
+	anim_wait 40
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 4
+	anim_cry $0
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $4
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $4, $0
+.roar
+	anim_obj ANIM_OBJ_SOUND, 64, 76, $0
+	anim_obj ANIM_OBJ_SOUND, 64, 88, $1
+	anim_obj ANIM_OBJ_SOUND, 64, 100, $2
+	anim_obj ANIM_OBJ_HYPER_VOICE, 64, 88, $2
+	anim_wait 8
+	anim_obj ANIM_OBJ_HYPER_VOICE, 64, 88, $2
+	anim_wait 16
+	anim_loop 4, .roar
+	anim_wait 8
+	anim_clearobjs
+	anim_cry $1
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $4
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $4, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $30, $4, $0
+.blast
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION2, 124, 44, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION2, 148, 60, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION2, 136, 52, $0
+	anim_wait 6
+	anim_loop 2, .blast
+	anim_wait 24
+	anim_ret
+
 BattleAnim2_MeteorShower:
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_METEOR_ROCK
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_METEOR_ROCK

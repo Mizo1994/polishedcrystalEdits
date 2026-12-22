@@ -368,14 +368,17 @@ GetMoveDesc:
 	ret
 
 .not_dig
-	cp FUTURE_SIGHT_METEOR_SHOWER
+	cp FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	jr nz, .not_future_sight
-	; Future Sight's slot doubles as Meteor Shower
+	; Future Sight's slot doubles as Meteor Shower and Boomburst
 	farcall GetFutureSightFormIndex
 	and a
 	ld hl, FutureSightDescription
 	ret z
+	dec a
 	ld hl, MeteorShowerDescription
+	ret z
+	ld hl, BoomburstDescription
 	ret
 
 .not_future_sight

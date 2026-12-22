@@ -1461,6 +1461,11 @@ PhantomForceDescription:
 	next "through Protect."
 	done
 
+BoomburstDescription:
+	text "An explosive blast"
+	next "of terrible sound."
+	done
+
 FutureSightDescription:
 	text "An attack that"
 	next "hits on 3rd turn."
