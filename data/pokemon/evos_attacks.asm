@@ -10778,7 +10778,7 @@ endc
 	learnset 37, AMNESIA ; Spell Ward; new move
 	learnset 41, STRANGE_STEAM ; Freezing Glare (non-canon)
 
-	evos_attacks Meowstic
+	evos_attacks Meowstic ; mostly support moves
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 1, CONFUSION
@@ -10790,43 +10790,41 @@ endc
 	learnset 17, PSYBEAM
 	learnset 18, WING_ATTACK ; Covet
 	learnset 21, CHARM
-	learnset 23, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 23, THUNDER_WAVE_GLARE ; TM move
 	learnset 25, SAFEGUARD
-	learnset 28, FEINT_ATTACK
+	learnset 27, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 28, PSYSHOCK
+	learnset 29, HEAL_BELL ; tutor move
+	learnset 30, AMNESIA ; Spell Ward; new move
 	learnset 31, SKILL_SWAP
-	learnset 33, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 35, PSYCHIC_M
-	learnset 37, AMNESIA ; Spell Ward; new move
-	learnset 40, CALM_MIND
-	learnset 44, EXTRASENSORY
+	learnset 40, TRICK_ROOM
+	learnset 44, WISH ; non-canon; Espurr egg move
 	learnset 46, STRANGE_STEAM ; Freezing Glare (non-canon)
-	learnset 48, TRICK_ROOM
 
-	evos_attacks MeowsticFemale
+	evos_attacks MeowsticFemale ; mostly attacks
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 1, CONFUSION
 	learnset 1, DISARM_VOICE
-	learnset 1, LIGHT_SCREEN
-	learnset 1, REFLECT
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 1, FAKE_OUT
 	learnset 17, PSYBEAM
 	learnset 18, WING_ATTACK ; Covet
-	learnset 21, CHARM
+	learnset 21, SIGNAL_BEAM
 	learnset 23, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 25, SUCKER_PUNCH
 	learnset 28, SHADOW_BALL
 	learnset 28, PSYSHOCK
+	learnset 30, EXTRASENSORY
 	learnset 31, ENERGY_BALL
 	learnset 33, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 35, PSYCHIC_M
-	learnset 37, AMNESIA ; Spell Ward; new move
-	learnset 40, CALM_MIND
+	learnset 40, NASTY_PLOT ; TM move
 	learnset 44, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 46, STRANGE_STEAM ; Freezing Glare (non-canon)
-	learnset 48, EXTRASENSORY
+	learnset 48, THUNDERBOLT ; TM move
+	learnset 52, AMNESIA ; Spell Ward; new move
 
 	evos_attacks Skrelp
 	evo_data EVOLVE_LEVEL, 48, DRAGALGE
