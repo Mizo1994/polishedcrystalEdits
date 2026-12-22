@@ -422,6 +422,9 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_GEAR_CW
 	const ANIM_OBJ_GEAR_CCW
 	const ANIM_OBJ_TAILWIND_FEATHER
+	const ANIM_OBJ_BIG_BUBBLE
+	const ANIM_OBJ_FROST_CLOUD
+	const ANIM_OBJ_FALLING_ICE
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -534,6 +537,7 @@ DEF NUM_ANIM_OBJS EQU const_value
 	const BATTLEANIMFUNC_CIRCLE_THEN_CLOSE_IN
 	const BATTLEANIMFUNC_WAVE_TO_TARGET_FROM_PARAM
 	const BATTLEANIMFUNC_TAILWIND_FEATHER
+	const BATTLEANIMFUNC_SWAY_TO_TARGET
 DEF NUM_BATTLEANIMFUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)
@@ -1311,6 +1315,7 @@ DEF NUM_ANIM_BGS EQU const_value - 1
 	const ANIM_GFX_LUMINA_CRASH
 	const ANIM_GFX_SPELLBIND
 	const ANIM_GFX_GEAR
+	const ANIM_GFX_BIG_BUBBLE
 DEF NUM_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)
