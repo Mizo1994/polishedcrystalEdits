@@ -176,7 +176,7 @@ MoveNames::
 	li "Curse"
 	li "Gyro Ball"
 	li "Energy Ball"
-	li "-" ; FREE_SLOT_1
+	li "Tailwind"
 	li "Seed Bomb"
 	li "Reversal"
 	li "Shadow Sneak"

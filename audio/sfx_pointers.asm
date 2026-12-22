@@ -228,4 +228,5 @@ SFX:
 	fardw Sfx_OverdriveSlam
 	fardw Sfx_BoomburstRoar
 	fardw Sfx_BoomburstBlast
+	fardw Sfx_Tailwind
 	assert_table_length NUM_SFX

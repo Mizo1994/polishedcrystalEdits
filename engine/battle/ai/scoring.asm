@@ -363,6 +363,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_FLY,               AI_Smart_Fly
 	dbw EFFECT_ROOST,             AI_Smart_Roost
 	dbw EFFECT_TRICK_ROOM,        AI_Smart_TrickRoom
+	dbw EFFECT_TAILWIND,          AI_Smart_Tailwind
 	dbw EFFECT_FAKE_OUT,          AI_Smart_FakeOut
 	db -1 ; end
 
@@ -964,6 +965,23 @@ AI_Smart_TrickRoom:
 	ret nz
 
 	dec [hl]
+	dec [hl]
+	dec [hl]
+	ret
+
+AI_Smart_Tailwind:
+; Discourage this move if we're already faster, if Trick Room would turn it
+; against us, or if we're about to faint. Otherwise, 80% chance to greatly
+; encourage it.
+	ld a, [wTrickRoom]
+	and a
+	jmp nz, AIDiscourageMove
+	call AICompareSpeed
+	jmp c, AIDiscourageMove
+	call AICheckEnemyQuarterHP
+	jmp nc, AIDiscourageMove
+	call AI_80_20
+	ret c
 	dec [hl]
 	dec [hl]
 	ret

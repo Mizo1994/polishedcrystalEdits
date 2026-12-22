@@ -179,7 +179,7 @@ BattleAnimations::
 	fardw BattleAnim_Curse
 	fardw BattleAnim_GyroBall
 	fardw BattleAnim_EnergyBall
-	fardw BattleAnim_Tackle ; FREE_SLOT_1
+	fardw2 BattleAnim2_Tailwind
 	fardw BattleAnim_SeedBomb
 	fardw BattleAnim_Reversal
 	fardw BattleAnim_ShadowSneak

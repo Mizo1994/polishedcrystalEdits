@@ -6271,4 +6271,25 @@ Sfx_BoomburstBlast:
 	noise_note 50, 15, 5, 99
 	sound_ret
 
+
+Sfx_Tailwind:
+; A wind that rises from afar, rushes past in three gusts and dies away.
+	channel_count 1
+	channel 8, .Ch8
+
+.Ch8:
+	noise_note 24, 3, -4, 69
+	noise_note 14, 7, -3, 68
+	noise_note 10, 11, -3, 53
+	noise_note 16, 14, 3, 52
+	noise_note 12, 8, -3, 68
+	noise_note 8, 11, -2, 53
+	noise_note 16, 15, 3, 51
+	noise_note 12, 8, -3, 68
+	noise_note 8, 12, -2, 52
+	noise_note 20, 15, 4, 50
+	noise_note 24, 10, 5, 53
+	noise_note 32, 6, 6, 69
+	sound_ret
+
 ENDSECTION

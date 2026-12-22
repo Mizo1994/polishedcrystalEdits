@@ -51,8 +51,7 @@ BattleCommand_quiverdance:
 	jmp StdBattleTextbox
 
 .failed
-	call AnimateFailedMove
-	jmp PrintButItFailed
+	jmp AnimateAndPrintFailedMove
 
 .RaiseAllStats:
 	ld b, ATTACK

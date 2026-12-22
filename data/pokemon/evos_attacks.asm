@@ -318,6 +318,7 @@ endc
 	learnset 33, BATON_PASS
 	learnset 35, EXTRASENSORY ; Rage Powder → RBY TM move
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF ; Pollen Puff
+	learnset 36, TAILWIND ; new move
 	learnset 37, AGILITY_ROCK_POLISH ; Captivate → new move
 	learnset 40, REFLECT ; Captivate → new move
 	learnset 40, CAPTIVATE
@@ -380,6 +381,7 @@ endc
 	learnset 33, STEEL_WING_PSYSHIELD_BASH
 	learnset 37, ROOST
 	learnset 41, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Tailwind → new move
+	learnset 43, TAILWIND ; new move
 	learnset 45, DOUBLE_EDGE ; Mirror Move → TM move
 	learnset 49, AIR_SLASH
 	learnset 52, STEEL_WING_PSYSHIELD_BASH
@@ -402,6 +404,7 @@ endc
 	learnset 36, STEEL_WING_PSYSHIELD_BASH
 	learnset 40, ROOST
 	learnset 44, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Tailwind → new move
+	learnset 45, TAILWIND ; new move
 	learnset 47, DOUBLE_EDGE ; Mirror Move → TM move
 	learnset 50, AIR_SLASH
 	learnset 56, STEEL_WING_PSYSHIELD_BASH
@@ -423,6 +426,7 @@ endc
 	learnset 38, STEEL_WING_PSYSHIELD_BASH
 	learnset 40, ROOST
 	learnset 44, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Tailwind → new move
+	learnset 45, TAILWIND ; new move
 	learnset 47, DOUBLE_EDGE ; Mirror Move → TM move
 	learnset 50, AIR_SLASH
 	learnset 60, STEEL_WING_PSYSHIELD_BASH
@@ -3846,6 +3850,7 @@ endc
 	learnset 15, SAFEGUARD ; Ice Shard → new move
 	learnset 22, EXTRASENSORY ; Mind Reader → event move
 	learnset 29, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	learnset 30, TAILWIND ; new move
 	learnset 36, AGILITY_ROCK_POLISH
 	learnset 40, CAPTIVATE
 	learnset 43, ICE_BEAM
@@ -3866,6 +3871,7 @@ endc
 	learnset 15, SING_HYPNOSIS_SPORE
 	learnset 22, EXTRASENSORY ; Mind Reader → event move
 	learnset 29, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	learnset 30, TAILWIND ; new move
 	learnset 36, AGILITY_ROCK_POLISH
 	learnset 36, PSYCHO_CUT
 	learnset 39, PSYSHOCK
@@ -4480,6 +4486,7 @@ endc
 
 	evos_attacks Crobat
 	learnset 1, X_SCISSOR ; evolution move
+	learnset 1, TAILWIND ; new move
 	learnset 1, SCREECH
 	learnset 1, ABSORB
 	learnset 1, CRUNCH ; LGPE move
@@ -4682,6 +4689,7 @@ EvosAttacks2::
 	learnset 20, PAIN_SPLIT ; Ominous Wind → HGSS tutor move
 	learnset 23, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 25, FLAME_CHARGE_ESPER_WING ; Esper Wing
+	learnset 27, TAILWIND ; new move
 	learnset 29, FRESH_SNACK_RECOVER ; Wish → similar move
 	learnset 31, WISH
 	learnset 33, PSYSHOCK
@@ -5128,6 +5136,7 @@ endc
 	learnset 41, MEAN_LOOK_SPIDER_WEB
 	learnset 45, BATON_PASS ; Foul Play → XD move
 	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Tailwind → egg move
+	learnset 52, TAILWIND ; new move
 	learnset 55, SUCKER_PUNCH
 	learnset 61, PERISH_SONG ; Torment → egg move
 	learnset 65, BRAVE_BIRD ; Quash → egg move
@@ -6228,6 +6237,7 @@ evos_attacks Smeargle
 	learnset 50, AIR_SLASH ; Ice Fang → event move
 	learnset 54, HEALINGLIGHT ; new move
 	learnset 57, EXTREMESPEED ; Tailwind → event move
+	learnset 60, TAILWIND ; new move
 	learnset 64, EXTRASENSORY
 	learnset 71, HYDRO_PUMP_ARMOR_CANNON
 	learnset 78, CALM_MIND
@@ -7998,6 +8008,7 @@ endc
 	learnset 40, BLIZZARD
 	learnset 44, AGILITY_ROCK_POLISH
 	learnset 44, BATON_PASS
+	learnset 46, TAILWIND ; new move
 	learnset 48, PROTECT
 	learnset 52, CALM_MIND
 	learnset 56, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
@@ -8589,6 +8600,7 @@ endc
 	learnset 24, HYPER_VOICE
 	learnset 30, AERIAL_ACE
 	learnset 36, SLASH
+	learnset 37, TAILWIND ; new move
 	learnset 41, AIR_SLASH
 	learnset 48, BRAVE_BIRD
 
@@ -8601,6 +8613,7 @@ endc
 	learnset 24, HYPER_VOICE
 	learnset 30, AERIAL_ACE
 	learnset 36, SLASH
+	learnset 37, TAILWIND ; new move
 	learnset 41, AIR_SLASH
 	learnset 45, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	learnset 48, BRAVE_BIRD
@@ -8616,6 +8629,7 @@ endc
 	learnset 30, AERIAL_ACE
 	learnset 36, SLASH
 	learnset 36, PSYBEAM
+	learnset 37, TAILWIND ; new move
 	learnset 38, FLAME_CHARGE_ESPER_WING
 	learnset 41, AIR_SLASH
 	learnset 41, PSYSHOCK
@@ -8999,6 +9013,7 @@ endc
 	learnset 20, AGILITY_ROCK_POLISH
 	learnset 22, TAUNT
 	learnset 25, HYPER_VOICE
+	learnset 35, TAILWIND ; new move
 	learnset 36, AIR_SLASH
 	learnset 39, ROAR_SPELLBIND
 	learnset 43, CRUNCH
@@ -9020,6 +9035,7 @@ endc
 	learnset 1, ROAR_SPELLBIND
 	learnset 1, TAUNT
 	learnset 49, CRUNCH
+	learnset 51, TAILWIND ; new move
 	learnset 56, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Wyvern Cry
 	learnset 62, HURRICANE
 	learnset 68, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
@@ -9735,6 +9751,7 @@ endc
 	learnset 10, RAZOR_LEAF
 	learnset 19, POISONPOWDER_POISON_GAS
 	learnset 28, DRAINING_KISS
+	learnset 28, TAILWIND ; new move
 	learnset 37, ENERGY_BALL
 	learnset 46, HURRICANE
 	learnset 50, MOONBLAST
@@ -9812,6 +9829,7 @@ endc
 	learnset 25, AERIAL_ACE
 	learnset 29, STEEL_WING_PSYSHIELD_BASH
 	learnset 34, DOUBLE_EDGE
+	learnset 35, TAILWIND ; new move
 	learnset 39, BRAVE_BIRD
 
 	evos_attacks Fletchinder
@@ -9830,6 +9848,7 @@ endc
 	learnset 32, STEEL_WING_PSYSHIELD_BASH
 	learnset 36, FLAMETHROWER
 	learnset 40, DOUBLE_EDGE
+	learnset 43, TAILWIND ; new move
 	learnset 45, BRAVE_BIRD
 
 	evos_attacks Talonflame
@@ -9849,6 +9868,7 @@ endc
 	learnset 32, STEEL_WING_PSYSHIELD_BASH
 	learnset 38, FLAMETHROWER
 	learnset 43, DOUBLE_EDGE
+	learnset 47, TAILWIND ; new move
 	learnset 49, BRAVE_BIRD
 	learnset 55, FLARE_BLITZ_WAVE_CRASH
 

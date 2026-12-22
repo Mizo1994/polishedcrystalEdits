@@ -1097,6 +1097,13 @@ Safeguard:
 	safeguard
 	endmove
 
+Tailwind:
+	checkobedience
+	usedmovetext
+	doturn
+	tailwind
+	endmove
+
 Screen:
 	checkobedience
 	usedmovetext

@@ -343,7 +343,7 @@ DetermineMoveOrder:
 
 GetSpeed::
 ; Sets bc to speed after items and stat changes.
-; Fainted mons use raw speed (Tailwind and Pledge swamp isn't implemented).
+; Fainted mons use raw speed (Pledge swamp isn't implemented).
 	push hl
 	push de
 	ldh a, [hBattleTurn]
@@ -382,6 +382,17 @@ GetSpeed::
 
 .paralyze_done
 	farcall ApplySpeedAbilities
+
+	; Double speed if a Tailwind is blowing on our side
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wPlayerTailwindCount]
+	jr z, .got_tailwind
+	ld a, [wEnemyTailwindCount]
+.got_tailwind
+	and a
+	ln a, 2, 1 ; x2
+	call nz, MultiplyAndDivide
 
 	; Apply item effects
 	farcall GetUserItemAfterUnnerve

@@ -712,6 +712,7 @@ AerodactylEggSpeciesMoves:
 	db PURSUIT
 	db STEEL_WING_PSYSHIELD_BASH
 	db ROOST
+	db TAILWIND
 	db $ff
 
 DratiniEggSpeciesMoves:
@@ -795,6 +796,7 @@ LedybaEggSpeciesMoves:
 	db LIGHT_SCREEN
 	db KNOCK_OFF
 	db DRAIN_PUNCH
+	db TAILWIND
 	db $ff
 
 SpinarakEggSpeciesMoves:
@@ -1308,6 +1310,7 @@ MantykeEggSpeciesMoves:
 	db HYDRO_PUMP_ARMOR_CANNON
 	db SIGNAL_BEAM
 	db GUNK_SHOT
+	db TAILWIND
 	db $ff
 
 MunchlaxEggSpeciesMoves:

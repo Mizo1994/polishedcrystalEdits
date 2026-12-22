@@ -226,7 +226,7 @@ endc
 	move CURSE,           EFFECT_CURSE,               0, GHOST,      -1, 10,   0, STATUS
 	move GYRO_BALL,       EFFECT_GYRO_BALL,           1, STEEL,     100,  5,   0, PHYSICAL
 	move ENERGY_BALL,     EFFECT_SP_DEF_DOWN_HIT,    90, GRASS,     100, 10,  30, SPECIAL
-	move FREE_SLOT_1,     EFFECT_NORMAL_HIT,         40, NORMAL,    100, 35,   0, PHYSICAL ; unused
+	move TAILWIND,        EFFECT_TAILWIND,            0, FLYING,     -1, 15,   0, STATUS
 	move SEED_BOMB,       EFFECT_NORMAL_HIT,         80, GRASS,     100, 15,   0, PHYSICAL
 	move REVERSAL,        EFFECT_REVERSAL,            1, FIGHTING,  100, 15,   0, PHYSICAL
 	move SHADOW_SNEAK_MACH_PUNCH, EFFECT_PRIORITY_HIT,       40, GHOST,     100, 30,   0, PHYSICAL

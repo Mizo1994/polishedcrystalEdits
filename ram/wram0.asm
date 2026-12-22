@@ -574,7 +574,8 @@ wPlayerFutureSightCount:: db
 wEnemyFutureSightCount:: db
 wPlayerSpellbindCount:: db ; end-of-turn ticks until Spellbind takes hold (0 = none)
 wEnemySpellbindCount:: db
-	ds 2 ; unused
+wPlayerTailwindCount:: db ; turns of Tailwind left on this side (0 = none)
+wEnemyTailwindCount:: db
 wPlayerTrappingMove:: db
 wEnemyTrappingMove:: db
 wPlayerWrapCount:: db

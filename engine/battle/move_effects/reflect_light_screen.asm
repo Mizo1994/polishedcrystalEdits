@@ -36,5 +36,4 @@ BattleCommand_screen:
 	jmp StdBattleTextbox
 
 .failed
-	call AnimateFailedMove
-	jmp PrintButItFailed
+	jmp AnimateAndPrintFailedMove

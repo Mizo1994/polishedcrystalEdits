@@ -25,5 +25,4 @@ BattleCommand_bellydrum:
 	farjp DoPrintStatChange
 
 .failed
-	call AnimateFailedMove
-	jmp PrintButItFailed
+	jmp AnimateAndPrintFailedMove

@@ -63,6 +63,7 @@ BattleEntryAbilities:
 	dbw MOLD_BREAKER, MoldBreakerAbility
 	dbw NEUTRALIZING_GAS, NeutralizingGasAbility
 	dbw SCREEN_CLEANER, ScreenCleanerAbility
+	dbw WIND_RIDER, WindRiderTailwindAbility.CheckTailwind
 	; fallthrough
 StatusHealAbilities:
 ; Status immunity abilities that autoproc if the user gets the status or the ability
@@ -1179,6 +1180,28 @@ StatUpAbility:
 .done
 	call EndAbility
 	farjp CheckMirrorHerb
+
+WindRiderTailwindAbility:
+; Wind Rider raises Attack when a Tailwind starts blowing on the user's side,
+; and when the user enters the battle during one.
+	call GetTrueUserAbility
+	cp WIND_RIDER
+	ret nz
+.CheckTailwind:
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wPlayerTailwindCount]
+	ld hl, wPlayerAtkLevel
+	jr z, .got_tailwind
+	ld a, [wEnemyTailwindCount]
+	ld hl, wEnemyAtkLevel
+.got_tailwind
+	and a
+	ret z
+	ld a, [hl]
+	cp MAX_STAT_LEVEL
+	ret nc
+	jmp AttackUpAbility
 
 WeakArmorAbility:
 	; only physical moves activate this
