@@ -381,6 +381,7 @@ endc
 	fardw2 BattleAnim2_TailGlow
 	fardw2 BattleAnim2_SpellWard
 	fardw2 BattleAnim2_AuroraVeil
+	fardw2 BattleAnim2_Coil
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

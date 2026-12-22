@@ -691,6 +691,11 @@ BulkUpDescription:
 	next "Atk and Def."
 	done
 
+CoilDescription:
+	text "Raises Attack,"
+	next "Defense, accuracy."
+	done
+
 CalmMindDescription:
 	text "Raises the user's"
 	next "Sp.Atk and Sp.Def."

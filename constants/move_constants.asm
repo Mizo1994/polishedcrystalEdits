@@ -164,7 +164,7 @@
 	const REST          ; $9c
 	const ROCK_SLIDE    ; $9d
 	const CAPTIVATE     ; $9e
-	const BULK_UP       ; $9f
+	const BULK_UP       ; $9f (Coil for CoilUsers)
 	const OVERHEAT_LEAF_DRACO ; $a0 (Overheat; Leaf Storm for Grass, Draco Meteor for Dragon)
 	const TRI_ATTACK    ; $a1 (Night Daze for NightDazeUsers)
 	const SUPER_FANG    ; $a2
@@ -386,6 +386,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_TAIL_GLOW          ; (Quiver Dance move ID, Tail Glow users)
 	const ANIM_SPELL_WARD         ; (AMNESIA move ID, Spellbind users)
 	const ANIM_AURORA_VEIL        ; (FORESIGHT move ID, Aurora Veil users)
+	const ANIM_COIL               ; (Bulk Up move ID, Coil users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

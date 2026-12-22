@@ -882,6 +882,17 @@ GetMoveDesc:
 	ret
 
 .not_captivate
+	cp BULK_UP
+	jr nz, .not_bulk_up
+	; Bulk Up's slot doubles as Coil
+	farcall GetBulkUpFormIndex
+	and a
+	ld hl, BulkUpDescription
+	ret z
+	ld hl, CoilDescription
+	ret
+
+.not_bulk_up
 	cp GIGA_DRAIN_PARABOLIC_CHARGE
 	jr nz, .not_giga_drain
 	; Giga Drain's slot doubles as Parabolic Charge
