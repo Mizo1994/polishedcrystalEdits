@@ -492,7 +492,7 @@ endc
 	db DRAIN_PUNCH  ; PAWMOT (for Revival Blessing)
 	db NO_MOVE      ; SPRIGATITO
 	db NO_MOVE      ; FLORAGATO
-	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; MEOWSCARADA (Leaf Blade for Flower Trick)
+	db FEINT_ATTACK ; MEOWSCARADA (Flower Trick)
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

@@ -11658,6 +11658,7 @@ endc
 	learnset 28, SLASH
 	learnset 32, ENERGY_BALL
 	learnset 36, PLAY_ROUGH
+	learnset 40, FEINT_ATTACK ; Flower Trick (non-canon)
 
 	evos_attacks Floragato
 	evo_data EVOLVE_LEVEL, 36, MEOWSCARADA
@@ -11676,9 +11677,10 @@ endc
 	learnset 38, ENERGY_BALL
 	learnset 42, PLAY_ROUGH
 	learnset 46, OVERHEAT_LEAF_DRACO ; Leaf Storm
+	learnset 50, FEINT_ATTACK ; Flower Trick (non-canon)
 
 	evos_attacks Meowscarada
-	learnset 1, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; evolution move (Flower Trick → Leaf Blade)
+	learnset 1, FEINT_ATTACK ; evolution move (Flower Trick)
 	learnset 1, TRICK
 	learnset 1, DOUBLE_TEAM
 	learnset 1, TACKLE_SCRATCH ; Scratch
