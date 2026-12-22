@@ -124,7 +124,7 @@
 	const FOCUS_ENERGY  ; $74
 	const FLASH_CANNON  ; $75
 	const METRO_TRANSFORM     ; $76
-	const SCALD         ; $77
+	const SCALD         ; $77 (Scorching Sands for ScorchingSandsUsers)
 	const TRICK_ROOM    ; $78
 	const SKILL_SWAP    ; $79
 	const LICK          ; $7a
@@ -173,7 +173,7 @@
 	const GIGA_IMPACT   ; $a5
 	const SKETCH        ; $a6
 	const DRAIN_PUNCH   ; $a7
-	const THIEF         ; $a8
+	const THIEF         ; $a8 (Covet for CovetUsers)
 	const WILL_O_WISP   ; $a9
 	const ZEN_HEADBUTT  ; $aa
 	const FACADE        ; $ab
@@ -202,7 +202,7 @@
 	const DESTINY_BOND  ; $c2
 	const PERISH_SONG   ; $c3
 	const ICY_WIND      ; $c4
-	const POWER_GEM     ; $c5
+	const POWER_GEM     ; $c5 (Fiery Wrath for FieryWrathUsers)
 	const WILD_CHARGE   ; $c6
 	const POWER_WHIP_WOOD_HAMMER    ; $c7
 	const OUTRAGE       ; $c8
@@ -226,10 +226,10 @@
 	const BUG_BUZZ      ; $da
 	const SAFEGUARD     ; $db
 	const PAIN_SPLIT    ; $dc
-	const FREE_SLOT_2   ; $dd (unused; was Sacred Fire, now in Power Whip's slot)
+	const FOUL_PLAY     ; $dd (was Sacred Fire, now in Power Whip's slot)
 	const MAGNITUDE     ; $de
 	const DYNAMICPUNCH  ; $df
-	const MYSTIC_FIRE   ; $e0 (was Megahorn, which now shares Power Whip's slot)
+	const MYSTIC_FIRE   ; $e0 (Spirit Break for SpiritBreakUsers; was Megahorn, which now shares Power Whip's slot)
 	const DRAGONBREATH  ; $e1
 	const BATON_PASS    ; $e2
 	const ENCORE        ; $e3
@@ -353,6 +353,10 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SPELLBIND          ; (Roar move ID, Spellbind users)
 	const ANIM_SPELLBIND_HURT     ; Spellbind taking hold of its target
 	const ANIM_STEALTH_ROCK       ; Stone Axe setting Stealth Rock
+	const ANIM_SCORCHING_SANDS    ; (Scald move ID, Scorching Sands users)
+	const ANIM_SPIRIT_BREAK       ; (Mystic Fire move ID, Spirit Break users)
+	const ANIM_FIERY_WRATH        ; (Power Gem move ID, Fiery Wrath users)
+	const ANIM_COVET              ; (Thief move ID, Covet users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

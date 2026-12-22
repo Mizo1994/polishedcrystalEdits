@@ -76,6 +76,10 @@ INCLUDE "data/pokemon/light_of_ruin_users.asm"
 INCLUDE "data/pokemon/sacred_fire_users.asm"
 INCLUDE "data/pokemon/aeroblast_users.asm"
 INCLUDE "data/pokemon/spellbind_users.asm"
+INCLUDE "data/pokemon/scorching_sands_users.asm"
+INCLUDE "data/pokemon/spirit_break_users.asm"
+INCLUDE "data/pokemon/fiery_wrath_users.asm"
+INCLUDE "data/pokemon/covet_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -310,6 +314,20 @@ CheckUserIsSacredFireUser::
 	pop hl
 	ret
 
+CheckUserIsSpiritBreakUser::
+; Carry if the Pokemon using the current move is a Spirit Break user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, SpiritBreakUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 CheckUserIsAeroblastUser::
 ; Carry if the Pokemon using the current move is an Aeroblast user.
 ; Preserves bc, de and hl.
@@ -507,6 +525,12 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp SEISMIC_TOSS_NIGHT_SHADE
 	call z, .NightShade
+	ld a, [wNamedObjectIndex]
+	cp MYSTIC_FIRE
+	call z, .SpiritBreak
+	ld a, [wNamedObjectIndex]
+	cp POWER_GEM
+	call z, .FieryWrath
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVarAddr
@@ -627,6 +651,30 @@ AdjustBattleMoveType:
 	ld a, BATTLE_VARS_MOVE_CATEGORY
 	call GetBattleVarAddr
 	ld [hl], SPECIAL
+	ret
+
+.SpiritBreak:
+; Mystic Fire's slot used as Spirit Break is a physical move. With the physical/
+; special split off, its type decides: Fairy is special. Preserves de.
+	ld a, [wInitialOptions]
+	bit PSS_OPT, a
+	ret z
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVarAddr
+	ld [hl], PHYSICAL
+	ret
+
+.FieryWrath:
+; Power Gem's slot used as Fiery Wrath: a 20% chance to make the target flinch.
+; Preserves de.
+	push de
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld [hl], EFFECT_FLINCH_HIT
+	ld de, MOVE_CHANCE - MOVE_EFFECT
+	add hl, de
+	ld [hl], 20
+	pop de
 	ret
 
 .LightOfRuin:
@@ -907,6 +955,18 @@ MoveStatVariants:
 	db FRESH_SNACK_RECOVER
 	dw FreshSnackUsers
 	db NORMAL, 0
+	db SCALD
+	dw ScorchingSandsUsers
+	db GROUND, 0
+	db MYSTIC_FIRE
+	dw SpiritBreakUsers
+	db FAIRY, 0
+	db POWER_GEM
+	dw FieryWrathUsers
+	db DARK, 0
+	db THIEF
+	dw CovetUsers
+	db FAIRY, 0
 	db 0
 
 GetMoveVariantStats::
@@ -1528,19 +1588,29 @@ CheckUserMoveIsPowder::
 GetPlayerMoveDisplayCategory::
 ; Category icon shown for the move in wPlayerMoveStruct. Seismic Toss is
 ; shown as a special move for Night Shade users (damage is unaffected, since
-; both are level-based). Expects the player's turn. Preserves bc and hl.
-	ld a, [wPlayerMoveStruct + MOVE_ANIM]
-	cp SEISMIC_TOSS_NIGHT_SHADE
-	ld a, [wPlayerMoveStruct + MOVE_CATEGORY]
-	ret nz
+; both are level-based) and Mystic Fire as a physical one for Spirit Break
+; users. Expects the player's turn. Preserves bc and hl.
 	push bc
 	push hl
-	call CheckUserMoveIsSound.GetUserSpecies
+	ld a, [wPlayerMoveStruct + MOVE_ANIM]
 	ld hl, NightShadeUsers
+	lb de, SEISMIC_TOSS_NIGHT_SHADE, SPECIAL
+	cp d
+	jr z, .check
+	call GetSpiritBreakCategory
+	ld hl, SpiritBreakUsers
+	jr nz, .keep
+.check
+	push de
+	push hl
+	call CheckUserMoveIsSound.GetUserSpecies
+	pop hl
 	call GetSpeciesAndFormIndexFromHL
+	pop de
+	ld a, e
+	jr c, .done
+.keep
 	ld a, [wPlayerMoveStruct + MOVE_CATEGORY]
-	jr nc, .done
-	ld a, SPECIAL
 .done
 	pop hl
 	pop bc
@@ -1548,20 +1618,42 @@ GetPlayerMoveDisplayCategory::
 
 GetTempMonMoveCategory::
 ; a = category of [wCurMove] as shown for the Pokemon in wTempMon: special for
-; Night Shade users' Seismic Toss. Preserves everything except a.
+; Night Shade users' Seismic Toss, physical for Spirit Break users' Mystic Fire.
+; Preserves everything except a.
 	push bc
 	push de
-	ld b, a
+	push af
 	ld a, [wCurMove]
+	ld e, SPECIAL
 	cp SEISMIC_TOSS_NIGHT_SHADE
+	jr z, .check
+	call GetSpiritBreakCategory
 	jr nz, .keep
+.check
+	push de
 	call GetTempMonMoveVariant
+	pop de
 	jr nc, .keep
-	ld b, SPECIAL
+	pop af
+	ld a, e
+	jr .done
 .keep
-	ld a, b
+	pop af
+.done
 	pop de
 	pop bc
+	ret
+
+GetSpiritBreakCategory:
+; input: a = move
+; output: z and e = PHYSICAL if the move is Mystic Fire and the physical/special
+; split is on (with it off, Fairy moves are special like Fire ones)
+	cp MYSTIC_FIRE
+	ret nz
+	ld e, PHYSICAL
+	ld a, [wInitialOptions]
+	cpl
+	bit PSS_OPT, a
 	ret
 
 GetTempMonMoveVariant:
@@ -1930,6 +2022,14 @@ MoveNameVariants:
 	dw LightOfRuinUsers, .LightOfRuin
 	db ROAR_SPELLBIND
 	dw SpellbindUsers, .Spellbind
+	db SCALD
+	dw ScorchingSandsUsers, .ScorchingSands
+	db MYSTIC_FIRE
+	dw SpiritBreakUsers, .SpiritBreak
+	db POWER_GEM
+	dw FieryWrathUsers, .FieryWrath
+	db THIEF
+	dw CovetUsers, .Covet
 	db 0
 
 .Transform:   db "Transform@"
@@ -1991,6 +2091,10 @@ MoveNameVariants:
 .WaveCrash:   db "Wave Crash@"
 .LuminaCrash: db "Lumina Crash@"
 .Overdrive:   db "Overdrive@"
+.ScorchingSands: db "Scorch Sands@"
+.SpiritBreak: db "Spirit Break@"
+.FieryWrath:  db "Fiery Wrath@"
+.Covet:       db "Covet@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
 .BulletPunch: db "Bullet Punch@"
@@ -2287,6 +2391,16 @@ GetPoisonPowderFormIndex::
 GetStompFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Stomp, 1 Dire Claw.
 	ld hl, DireClawUsers
+	jr GetListMovesFormIndex
+
+GetMysticFireFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Mystic Fire, 1 Spirit Break.
+	ld hl, SpiritBreakUsers
+	jr GetListMovesFormIndex
+
+GetPowerGemFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Power Gem, 1 Fiery Wrath.
+	ld hl, FieryWrathUsers
 	jr GetListMovesFormIndex
 
 GetGigaDrainFormIndex::
@@ -2601,6 +2715,22 @@ CheckBattleAnimSubstitution::
 	ld hl, OverdriveUsers
 	jp .check_species_list
 .not_fiery_dance
+	cp SCALD
+	ld de, ANIM_SCORCHING_SANDS
+	ld hl, ScorchingSandsUsers
+	jp z, .check_species_list
+	cp MYSTIC_FIRE
+	ld de, ANIM_SPIRIT_BREAK
+	ld hl, SpiritBreakUsers
+	jp z, .check_species_list
+	cp POWER_GEM
+	ld de, ANIM_FIERY_WRATH
+	ld hl, FieryWrathUsers
+	jp z, .check_species_list
+	cp THIEF
+	ld de, ANIM_COVET
+	ld hl, CovetUsers
+	jp z, .check_species_list
 	cp MUD_SLAP_TWIN_BEAM
 	ld de, ANIM_TWIN_BEAM
 	ld hl, TwinBeamUsers

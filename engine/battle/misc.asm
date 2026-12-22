@@ -75,6 +75,15 @@ _CheckContactMove::
 	ld a, SEISMIC_TOSS_NIGHT_SHADE
 	jr .not_shadow_bone
 .not_seismic_toss
+	cp MYSTIC_FIRE
+	jr nz, .not_mystic_fire
+	; Spirit Break (Mystic Fire's slot for SpiritBreakUsers) makes contact
+	farcall CheckUserIsSpiritBreakUser
+	ccf
+	ret nc
+	ld a, MYSTIC_FIRE
+	jr .not_shadow_bone
+.not_mystic_fire
 	cp FLAME_CHARGE_ESPER_WING
 	jr nz, .not_shadow_bone
 	; Esper Wing (Flame Charge's slot for EsperWingUsers) doesn't make contact

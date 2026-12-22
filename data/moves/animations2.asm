@@ -2922,3 +2922,160 @@ BattleAnim2_Tailwind:
 	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
 	anim_wait 24
 	anim_ret
+
+BattleAnim2_ScorchingSands:
+	; Scald's slot for Scorching Sands users: hot sand is hurled at the target,
+	; then keeps smouldering on it
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_FIRE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
+	anim_2gfx ANIM_GFX_SAND, ANIM_GFX_FIRE
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $0
+.loop
+	anim_sound 6, 2, SFX_EMBER
+	anim_obj ANIM_OBJ_SAND, 64, 92, $4
+	anim_wait 4
+	anim_sound 6, 2, SFX_MENU
+	anim_obj ANIM_OBJ_SAND, 64, 84, $4
+	anim_wait 4
+	anim_loop 6, .loop
+	anim_wait 16
+	anim_setobjpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_FIRE
+	anim_bgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING, $0, $0, $40
+.burn
+	anim_sound 0, 1, SFX_BURN
+	anim_obj ANIM_OBJ_EMBER, 120, 68, $30
+	anim_wait 6
+	anim_obj ANIM_OBJ_EMBER, 144, 68, $30
+	anim_wait 6
+	anim_obj ANIM_OBJ_EMBER, 132, 68, $30
+	anim_wait 6
+	anim_loop 3, .burn
+	anim_wait 16
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING
+	anim_wait 8
+	anim_ret
+
+BattleAnim2_SpiritBreak:
+	; Mystic Fire's slot for Spirit Break users: the user gleams, then rams the
+	; target, and a burst of pink stars breaks out of it
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BRIGHT_PINK
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_BRIGHT_PINK
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_BRIGHT_PINK
+	anim_1gfx ANIM_GFX_SHINE
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER, 44, 80, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_GLIMMER, 28, 96, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_GLIMMER, 56, 100, $0
+	anim_wait 24
+	anim_clearobjs
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_STARS
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
+	anim_wait 8
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_wait 8
+	anim_call BattleAnim2_ShowMon_0
+	anim_sound 0, 1, SFX_SHINE
+.loop
+	anim_obj ANIM_OBJ_STAR_BURST, 136, 52, $28
+	anim_obj ANIM_OBJ_STAR_BURST, 136, 52, $5c
+	anim_wait 2
+	anim_obj ANIM_OBJ_STAR_BURST, 136, 52, $10
+	anim_obj ANIM_OBJ_STAR_BURST, 136, 52, $e8
+	anim_wait 2
+	anim_obj ANIM_OBJ_STAR_BURST, 136, 52, $9c
+	anim_obj ANIM_OBJ_STAR_BURST, 136, 52, $d0
+	anim_wait 2
+	anim_loop 3, .loop
+	anim_wait 32
+	anim_ret
+
+BattleAnim2_FieryWrath:
+	; Power Gem's slot for Fiery Wrath users: the scene darkens and the user's
+	; rage, a black and purple blaze, bursts out and engulfs the target
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DARK_PULSE
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DARK_PULSE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_DARK_PULSE
+	anim_1gfx ANIM_GFX_FIRE
+	anim_bgp $1b
+	anim_sound 0, 0, SFX_CURSE
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $1, $0
+	anim_wait 48
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $0
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $8
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $18
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $20
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $28
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $30
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 44, 88, $38
+	anim_wait 24
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $0
+.loop
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $0
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $10
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $20
+	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $30
+	anim_wait 8
+	anim_loop 4, .loop
+	anim_wait 48
+	anim_ret
+
+BattleAnim2_FoulPlay:
+	; the user slips up to the target in the dark and turns its own strength
+	; against it: the target is thrown around by three blows
+	anim_1gfx ANIM_GFX_HIT
+	anim_bgp $1b
+	anim_sound 0, 0, SFX_CURSE
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
+	anim_wait 16
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $14, $2, $0
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_HIT_YFIX, 120, 44, $0
+	anim_wait 12
+	anim_call BattleAnim2_ShowMon_0
+	anim_sound 0, 1, SFX_THROW_BALL
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $18, $2, $20
+	anim_wait 16
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_HIT_YFIX, 148, 60, $0
+	anim_wait 16
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_wait 32
+	anim_ret
+
+BattleAnim2_Covet:
+	; Thief's slot for Covet users: the user endears itself with hearts, then
+	; snatches the item
+	anim_1gfx ANIM_GFX_OBJECTS
+.loop
+	anim_sound 0, 0, SFX_ATTRACT
+	anim_obj ANIM_OBJ_HEART, 52, 72, $0
+	anim_wait 24
+	anim_loop 2, .loop
+	anim_wait 16
+	anim_clearobjs
+	anim_1gfx ANIM_GFX_HIT
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
+	anim_wait 16
+	anim_sound 0, 1, SFX_THIEF
+	anim_obj ANIM_OBJ_HIT_YFIX, 128, 48, $0
+	anim_wait 16
+	anim_call BattleAnim2_ShowMon_0
+	anim_wait 1
+	anim_1gfx ANIM_GFX_STATUS
+	anim_sound 0, 1, SFX_THIEF_2
+	anim_obj ANIM_OBJ_THIEF, 120, 76, $1
+	anim_wait 64
+	anim_ret

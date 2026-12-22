@@ -221,7 +221,7 @@ MoveDescriptions::
 	dw BugBuzzDescription
 	dw SafeguardDescription
 	dw PainSplitDescription
-	dw FreeSlotDescription ; FREE_SLOT_2
+	dw FoulPlayDescription
 	dw MagnitudeDescription
 	dw DynamicpunchDescription
 	dw MysticFireDescription
@@ -272,8 +272,9 @@ LowKickDescription:
 KarateChopDescription:
 RazorLeafDescription:
 SlashDescription:
-FreeSlotDescription:
-	text "An unused move."
+FoulPlayDescription:
+	text "Turns the target's"
+	next "power against it."
 	done
 
 AeroblastDescription:
@@ -1549,6 +1550,11 @@ FieryDanceDescription:
 ToxicThreadDescription:
 	text "Poisons the foe and"
 	next "harshly cuts Speed."
+	done
+
+SpiritBreakDescription:
+	text "Breaks the spirit."
+	next "Lowers Sp. Atk."
 	done
 
 OverdriveDescription:

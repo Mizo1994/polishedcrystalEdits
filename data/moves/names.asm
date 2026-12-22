@@ -220,7 +220,7 @@ MoveNames::
 	li "Bug Buzz"
 	li "Safeguard"
 	li "Pain Split"
-	li "-" ; FREE_SLOT_2
+	li "Foul Play"
 	li "Magnitude"
 	li "DynamicPunch"
 	li "Mystic Fire"

@@ -223,7 +223,7 @@ BattleAnimations::
 	fardw BattleAnim_BugBuzz
 	fardw BattleAnim_Safeguard
 	fardw BattleAnim_PainSplit
-	fardw BattleAnim_Tackle ; FREE_SLOT_2
+	fardw2 BattleAnim2_FoulPlay
 	fardw BattleAnim_Magnitude
 	fardw BattleAnim_Dynamicpunch
 	fardw2 BattleAnim2_MysticFire
@@ -349,6 +349,10 @@ endc
 	fardw2 BattleAnim2_Spellbind
 	fardw2 BattleAnim2_SpellbindHurt
 	fardw2 BattleAnim2_StealthRock
+	fardw2 BattleAnim2_ScorchingSands
+	fardw2 BattleAnim2_SpiritBreak
+	fardw2 BattleAnim2_FieryWrath
+	fardw2 BattleAnim2_Covet
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

@@ -701,6 +701,28 @@ GetMoveDesc:
 	ret
 
 .not_stomp
+	cp MYSTIC_FIRE
+	jr nz, .not_mystic_fire
+	; Mystic Fire's slot doubles as Spirit Break
+	farcall GetMysticFireFormIndex
+	and a
+	ld hl, MysticFireDescription
+	ret z
+	ld hl, SpiritBreakDescription
+	ret
+
+.not_mystic_fire
+	cp POWER_GEM
+	jr nz, .not_power_gem
+	; Power Gem's slot doubles as Fiery Wrath (Dark Pulse's description)
+	farcall GetPowerGemFormIndex
+	and a
+	ld hl, PowerGemDescription
+	ret z
+	ld hl, DarkPulseDescription
+	ret
+
+.not_power_gem
 	cp GIGA_DRAIN_PARABOLIC_CHARGE
 	jr nz, .not_giga_drain
 	; Giga Drain's slot doubles as Parabolic Charge
