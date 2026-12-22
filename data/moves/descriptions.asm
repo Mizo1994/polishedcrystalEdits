@@ -1577,6 +1577,77 @@ BlazeKickDescription:
 	next "ratio. May burn."
 	done
 
+PartnerMoveDescriptions:
+; in the order of PartnerMoves
+	table_width 2
+	dw ZippyZapDescription
+	dw FloatyFallDescription
+	dw SplishySplashDescription
+	dw BouncyBubbleDescription
+	dw BuzzyBuzzDescription
+	dw SizzlySlideDescription
+	dw GlitzyGlowDescription
+	dw BaddyBadDescription
+	dw SappySeedDescription
+	dw FreezyFrostDescription
+	dw SparklySwirlDescription
+	assert_table_length NUM_PARTNER_MOVES
+
+ZippyZapDescription:
+	text "Strikes first with"
+	next "a sure critical."
+	done
+
+FloatyFallDescription:
+	text "A drop from above."
+	next "May flinch the foe."
+	done
+
+SplishySplashDescription:
+	text "A charged wave that"
+	next "may paralyze."
+	done
+
+BouncyBubbleDescription:
+	text "Steals half of the"
+	next "damage inflicted."
+	done
+
+BuzzyBuzzDescription:
+	text "A jolt that always"
+	next "paralyzes."
+	done
+
+SizzlySlideDescription:
+	text "A fiery slide that"
+	next "always burns."
+	done
+
+GlitzyGlowDescription:
+	text "An attack that sets"
+	next "up Light Screen."
+	done
+
+BaddyBadDescription:
+	text "An attack that sets"
+	next "up Reflect."
+	done
+
+SappySeedDescription:
+	text "An attack that also"
+	next "plants Leech Seed."
+	done
+
+FreezyFrostDescription:
+	text "An attack that also"
+	next "resets all stats."
+	done
+
+SparklySwirlDescription:
+	text "Also cures status"
+	next "for the whole team."
+	done
+
 PowderSnowDescription:
 	text "Powdery snow that"
 	next "may freeze."

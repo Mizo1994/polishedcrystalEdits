@@ -185,6 +185,7 @@ INCLUDE "engine/battle/move_variants.asm"
 SECTION "Stealth Rock", ROMX
 
 INCLUDE "engine/battle/move_effects/stealth_rock.asm"
+INCLUDE "engine/battle/move_effects/partner_hit.asm"
 
 
 SECTION "Enemy Trainers", ROMX

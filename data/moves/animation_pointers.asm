@@ -360,6 +360,17 @@ endc
 	fardw2 BattleAnim2_BlazeKick
 	fardw2 BattleAnim2_PowderSnow
 	fardw2 BattleAnim2_Trailblaze
+	fardw2 BattleAnim2_ZippyZap
+	fardw2 BattleAnim2_FloatyFall
+	fardw2 BattleAnim2_SplishySplash
+	fardw2 BattleAnim2_BouncyBubble
+	fardw2 BattleAnim2_BuzzyBuzz
+	fardw2 BattleAnim2_SizzlySlide
+	fardw2 BattleAnim2_GlitzyGlow
+	fardw2 BattleAnim2_BaddyBad
+	fardw2 BattleAnim2_SappySeed
+	fardw2 BattleAnim2_FreezyFrost
+	fardw2 BattleAnim2_SparklySwirl
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

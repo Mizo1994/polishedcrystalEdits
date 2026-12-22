@@ -22,7 +22,7 @@ _CheckContactMove::
 	ld a, ROCK_THROW_VINE_WHIP
 	jmp nc, .not_shadow_bone
 	ld a, STOMP_DIRE_CLAW
-	jr .not_shadow_bone
+	jp .not_shadow_bone
 .not_rock_throw
 	cp ICE_SHARD_BULLET_PUNCH
 	jr nz, .not_ice_shard
@@ -40,8 +40,10 @@ _CheckContactMove::
 .not_ice_shard
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jr nz, .not_crabhammer
-	; Shadow Bone, Triple Arrows and Aqua Cutter (Crabhammer's slot for their
-	; users) don't make contact
+	; Shadow Bone, Triple Arrows, Aqua Cutter and Sappy Seed (Crabhammer's slot
+	; for their users) don't make contact
+	farcall CheckUserMoveIsPartnerMove
+	ret c
 	farcall CheckUserIsShadowBoneUser
 	ret c
 	farcall CheckUserIsTripleArrowsUser

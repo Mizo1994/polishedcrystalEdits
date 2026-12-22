@@ -1975,6 +1975,8 @@ MegaLauncherAbility:
 	ret c
 	farcall CheckUserMoveIsPollenPuff
 	ret c
+	farcall CheckUserMoveIsPartnerMove ; Flash Cannon's slot
+	ret c
 	ld hl, LauncherMoves
 	ln b, 3, 2 ; x1.5
 	jp MoveBoostAbility
@@ -2101,6 +2103,8 @@ SharpnessAbility:
 	jmp MultiplyAndDivide
 
 .slicing_list
+	farcall CheckUserMoveIsPartnerMove ; Baddy Bad
+	ret c
 	ld hl, SlicingMoves
 	ln b, 3, 2 ; x1.5
 	jr MoveBoostAbility

@@ -3295,3 +3295,412 @@ BattleAnim2_Trailblaze:
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
 	anim_wait 48
 	anim_ret
+
+; Let's Go partner moves (see PartnerMoves in engine/battle/move_variants.asm)
+
+BattleAnim2_ZippyZap:
+	; Lick's slot: the user crackles with electricity, blinks across the field, and
+	; zaps the target from three sides before it can react
+	anim_2gfx ANIM_GFX_SPEED, ANIM_GFX_LIGHTNING
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_sound 0, 0, SFX_ZAP_CANNON
+	anim_obj ANIM_OBJ_THUNDER_WAVE, 48, 92, $0
+	anim_wait 20
+	anim_clearobjs
+	anim_sound 0, 0, SFX_MENU
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, $1, $0
+	anim_call BattleAnimSub2_QuickAttack
+	anim_wait 12
+	anim_clearobjs
+	anim_wait 1
+	anim_3gfx ANIM_GFX_HIT, ANIM_GFX_LIGHTNING, ANIM_GFX_EXPLOSION
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
+	anim_sound 0, 1, SFX_THUNDERSHOCK
+	anim_obj ANIM_OBJ_HIT_YFIX, 120, 44, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_THUNDERSHOCK
+	anim_obj ANIM_OBJ_HIT_YFIX, 148, 52, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_THUNDERSHOCK
+	anim_obj ANIM_OBJ_HIT_YFIX, 128, 64, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_sound 0, 1, SFX_SPARK
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE_BIG, 136, 56, $0
+	anim_wait 32
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
+	anim_wait 16
+	anim_ret
+
+BattleAnim2_FloatyFall:
+	; Drill Peck's slot: the user floats up out of sight among drifting feathers,
+	; then drops onto the target from high above
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_YELLOW
+	anim_2gfx ANIM_GFX_U_TURN, ANIM_GFX_MISC
+	anim_sound 0, 0, SFX_WING_ATTACK
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, $1, $0
+	anim_wait 8
+	anim_sound 0, 0, SFX_RETURN
+	anim_obj ANIM_OBJ_BLUR_VERTICAL_UP, 48, 84, $30
+	anim_wait 20
+	anim_obj ANIM_OBJ_ROOST, 32, 56, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_ROOST, 60, 48, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_ROOST, 46, 40, $0
+	anim_wait 48
+	anim_clearobjs
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_BLUR_VERTICAL_DOWN, 136, 0, $10
+	anim_wait 10
+	anim_clearobjs
+	anim_wait 1
+	anim_1gfx ANIM_GFX_HIT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $20, $2, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_WING_ATTACK
+	anim_obj ANIM_OBJ_HIT_YFIX, 120, 64, $0
+	anim_obj ANIM_OBJ_HIT_YFIX, 152, 64, $0
+	anim_wait 24
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
+	anim_wait 16
+	anim_ret
+
+BattleAnim2_SplishySplash:
+	; Flash Cannon's slot for Pikachu: a wave charged with electricity rolls over
+	; the target and crackles around it
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_WATER
+	anim_1gfx ANIM_GFX_BUBBLE
+	anim_bgeffect ANIM_BG_SURF, $0, $0, $0
+	anim_obj ANIM_OBJ_SURF,  11, 0,  13, 0, $88
+	anim_sound 0, 1, SFX_SURF
+	anim_wait 56
+	anim_incobj 1
+	anim_wait 28
+	anim_incbgeffect ANIM_BG_SURF
+	anim_wait 1
+	anim_clearobjs
+	anim_wait 1
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
+	anim_3gfx ANIM_GFX_BUBBLE, ANIM_GFX_LIGHTNING, ANIM_GFX_EXPLOSION
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
+	anim_sound 0, 1, SFX_HYDRO_PUMP
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $10
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $d0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $28
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $dc
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $5c
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $90
+	anim_wait 12
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_sound 0, 1, SFX_THUNDERSHOCK
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE_BIG, 136, 56, $0
+	anim_wait 56
+	anim_ret
+
+BattleAnim2_BouncyBubble:
+	; Mega Drain's slot: big bubbles bounce over to the target and burst, and the
+	; energy they soaked up flows back to the user
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
+	anim_1gfx ANIM_GFX_BUBBLE
+.bubbles
+	anim_sound 16, 2, SFX_BUBBLE_BEAM
+	anim_obj ANIM_OBJ_BUBBLE, 64, 92, $92
+	anim_wait 6
+	anim_sound 16, 2, SFX_BUBBLE_BEAM
+	anim_obj ANIM_OBJ_BUBBLE, 64, 92, $b3
+	anim_wait 6
+	anim_sound 16, 2, SFX_BUBBLE_BEAM
+	anim_obj ANIM_OBJ_BUBBLE, 64, 92, $f4
+	anim_wait 8
+	anim_loop 2, .bubbles
+	anim_wait 48
+	anim_clearobjs
+	anim_sound 0, 1, SFX_WATER_GUN
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $10
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $d0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $28
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $dc
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $5c
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $90
+	anim_wait 24
+	anim_clearobjs
+	anim_wait 1
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_BUBBLE
+	anim_1gfx ANIM_GFX_CHARGE
+	anim_sound 6, 3, SFX_GIGA_DRAIN
+.drain
+	anim_obj ANIM_OBJ_ABSORB, 128, 48, $2
+	anim_wait 3
+	anim_obj ANIM_OBJ_ABSORB, 136, 64, $3
+	anim_wait 4
+	anim_obj ANIM_OBJ_ABSORB, 136, 32, $4
+	anim_wait 3
+	anim_loop 6, .drain
+	anim_wait 32
+	anim_ret
+
+BattleAnim2_BuzzyBuzz:
+	; Infernal Parade's slot: the user shoots a jolt of electricity that clings to
+	; the target
+	anim_2gfx ANIM_GFX_LIGHTNING, ANIM_GFX_EXPLOSION
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_ZAP_CANNON
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_sound 0, 0, SFX_THUNDERSHOCK
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE, 44, 88, $0
+	anim_wait 32
+	anim_clearobjs
+	anim_sound 6, 2, SFX_ZAP_CANNON
+	anim_obj ANIM_OBJ_ZAP_CANNON, 64, 92, $4
+	anim_wait 24
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_sound 0, 1, SFX_THUNDERBOLT
+	anim_obj ANIM_OBJ_THUNDER_WAVE, 136, 52, $0
+	anim_wait 20
+	anim_bgp $1b
+	anim_incobj 3
+	anim_wait 64
+	anim_bgp $e4
+	anim_ret
+
+BattleAnim2_SizzlySlide:
+	; Low Kick's slot: the user wreathes itself in flames, slides into the target,
+	; and leaves it burning
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_FIRE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_FIRE
+	anim_2gfx ANIM_GFX_FIRE, ANIM_GFX_HIT
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+.flames
+	anim_sound 0, 0, SFX_EMBER
+	anim_obj ANIM_OBJ_SACRED_FIRE, 48, 104, $0
+	anim_wait 8
+	anim_loop 5, .flames
+	anim_wait 32
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 1
+	anim_clearobjs
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
+	anim_sound 0, 0, SFX_MENU
+	anim_wait 8
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_wait 8
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
+	anim_wait 4
+	anim_clearobjs
+	anim_sound 0, 1, SFX_BURN
+	anim_obj ANIM_OBJ_BURNED, 136, 56, $10
+	anim_obj ANIM_OBJ_BURNED, 136, 56, $90
+	anim_wait 24
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $0
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $8
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $18
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $20
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $28
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $30
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $38
+	anim_wait 40
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
+	anim_wait 4
+	anim_ret
+
+BattleAnim2_GlitzyGlow:
+	; Extrasensory's slot: waves of telekinetic light strike the target, and what
+	; remains of the light forms a screen in front of the user
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BRIGHT_PINK
+	anim_2gfx ANIM_GFX_PSYCHIC, ANIM_GFX_SHINE
+	anim_bgeffect ANIM_BG_ALTERNATE_HUES, $0, $2, $0
+.waves
+	anim_sound 6, 2, SFX_PSYCHIC
+	anim_obj ANIM_OBJ_WAVE, 64, 88, $2
+	anim_wait 8
+	anim_loop 5, .waves
+	anim_wait 24
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER_YFIX, 124, 40, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_GLIMMER_YFIX, 148, 60, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_GLIMMER_YFIX, 136, 48, $0
+	anim_wait 24
+	anim_incbgeffect ANIM_BG_ALTERNATE_HUES
+	anim_clearobjs
+	anim_wait 1
+	anim_2gfx ANIM_GFX_SPEED, ANIM_GFX_REFLECT
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_LIGHT_SCREEN
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_sound 0, 0, SFX_FLASH
+	anim_obj ANIM_OBJ_SCREEN, 72, 80, $0
+	anim_wait 4
+	anim_call BattleAnimSub2_ScreenSparkle
+	anim_wait 48
+	anim_ret
+
+BattleAnimSub2_ScreenSparkle:
+	anim_obj ANIM_OBJ_DAZZLE, 72, 80, $0
+	anim_obj ANIM_OBJ_DAZZLE, 72, 80, $8
+	anim_obj ANIM_OBJ_DAZZLE, 72, 80, $10
+	anim_obj ANIM_OBJ_DAZZLE, 72, 80, $18
+	anim_obj ANIM_OBJ_DAZZLE, 72, 80, $20
+	anim_obj ANIM_OBJ_DAZZLE, 72, 80, $28
+	anim_obj ANIM_OBJ_DAZZLE, 72, 80, $30
+	anim_obj ANIM_OBJ_DAZZLE, 72, 80, $38
+	anim_ret
+
+BattleAnim2_BaddyBad:
+	; Air Slash's slot: the field goes dark as the user acts up and lashes out with
+	; wicked energy, then it hides behind a reflecting wall
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DARK_PULSE
+	anim_2gfx ANIM_GFX_OBJECTS_2, ANIM_GFX_HIT
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_bgp $1b
+	anim_sound 0, 1, SFX_SPITE
+	anim_obj ANIM_OBJ_DARK_PULSE_E,  52, 92, $0
+	anim_obj ANIM_OBJ_DARK_PULSE_SE, 48, 96, $8
+	anim_obj ANIM_OBJ_DARK_PULSE_S,  44, 96, $10
+	anim_obj ANIM_OBJ_DARK_PULSE_SW, 40, 96, $18
+	anim_obj ANIM_OBJ_DARK_PULSE_W,  36, 92, $20
+	anim_obj ANIM_OBJ_DARK_PULSE_NW, 40, 88, $28
+	anim_obj ANIM_OBJ_DARK_PULSE_N,  44, 88, $30
+	anim_obj ANIM_OBJ_DARK_PULSE_NE, 48, 88, $38
+	anim_wait 48
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
+	anim_sound 0, 1, SFX_FAINT
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_wait 24
+	anim_bgp $e4
+	anim_clearobjs
+	anim_wait 1
+	anim_2gfx ANIM_GFX_SPEED, ANIM_GFX_REFLECT
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_REFLECT
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_YELLOW
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_SCREEN, 72, 80, $0
+	anim_wait 4
+	anim_call BattleAnimSub2_ScreenSparkle
+	anim_wait 48
+	anim_ret
+
+BattleAnim2_SappySeed:
+	; Crabhammer's slot: a giant stalk sprouts under the target amid flying leaves,
+	; scattering seeds that take root in it
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GREEN
+	anim_2gfx ANIM_GFX_PLANT, ANIM_GFX_HIT
+	anim_sound 16, 2, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_LEECH_SEED, 48, 80, $20
+	anim_wait 8
+	anim_sound 16, 2, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_LEECH_SEED, 48, 80, $30
+	anim_wait 8
+	anim_sound 16, 2, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_LEECH_SEED, 48, 80, $28
+	anim_wait 40
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $30, $2, $0
+	anim_sound 0, 1, SFX_STRENGTH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $28
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $5c
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $10
+	anim_wait 4
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $e8
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $9c
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $d0
+	anim_wait 24
+	anim_sound 0, 1, SFX_CHARGE
+	anim_wait 64
+	anim_ret
+
+BattleAnim2_FreezyFrost:
+	; Flash Cannon's slot for Eevee: a black haze of frozen crystals sweeps over the
+	; target and wipes every stat change off the field
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_1gfx ANIM_GFX_ICE
+	anim_bgeffect ANIM_BG_WHITE_HUES, $0, $8, $0
+.crystals
+	anim_sound 6, 2, SFX_SHINE
+	anim_obj ANIM_OBJ_BLIZZARD, 64, 88, $63
+	anim_wait 3
+	anim_sound 6, 2, SFX_SHINE
+	anim_obj ANIM_OBJ_BLIZZARD, 64, 80, $64
+	anim_wait 3
+	anim_sound 6, 2, SFX_SHINE
+	anim_obj ANIM_OBJ_BLIZZARD, 64, 96, $63
+	anim_wait 3
+	anim_loop 3, .crystals
+	anim_wait 24
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj ANIM_OBJ_ICE_SPLASH, 136, 56, $28
+	anim_obj ANIM_OBJ_ICE_SPLASH, 136, 56, $9c
+	anim_obj ANIM_OBJ_ICE_SPLASH, 136, 56, $10
+	anim_obj ANIM_OBJ_ICE_SPLASH, 136, 56, $d0
+	anim_wait 24
+	anim_clearobjs
+	anim_wait 1
+	anim_1gfx ANIM_GFX_HAZE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ICE
+	anim_sound 0, 1, SFX_SURF
+.haze
+	anim_obj ANIM_OBJ_HAZE, 48, 56, $0
+	anim_obj ANIM_OBJ_HAZE, 132, 16, $0
+	anim_wait 12
+	anim_loop 4, .haze
+	anim_wait 64
+	anim_ret
+
+BattleAnim2_SparklySwirl:
+	; Strange Steam's slot: a sparkling, scented whirlwind wraps the target, then
+	; its fragrance settles over the user's side and soothes it
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BRIGHT_PINK
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_BRIGHT_PINK
+	anim_2gfx ANIM_GFX_SMOKE_PUFF, ANIM_GFX_SHINE
+	anim_sound 0, 0, SFX_SWEET_SCENT
+.swirl
+	anim_obj ANIM_OBJ_STEAM_WAVE_RED, 64, 92, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_STEAM_WAVE_RED, 64, 92, $20
+	anim_wait 6
+	anim_loop 3, .swirl
+	anim_wait 28
+	anim_sound 6, 2, SFX_SWEET_SCENT
+.engulf
+	anim_obj ANIM_OBJ_STEAM_ENGULF_RED, 132, 68, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_STEAM_ENGULF_RED, 132, 68, $20
+	anim_wait 4
+	anim_obj ANIM_OBJ_GLIMMER_YFIX, 120, 40, $0
+	anim_obj ANIM_OBJ_STEAM_ENGULF_RED, 132, 68, $10
+	anim_wait 4
+	anim_obj ANIM_OBJ_STEAM_ENGULF_RED, 132, 68, $30
+	anim_wait 4
+	anim_obj ANIM_OBJ_GLIMMER_YFIX, 148, 60, $0
+	anim_loop 4, .engulf
+	anim_wait 24
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_CYCLE_MID_OBPALS_GRAY_AND_YELLOW, $0, $0, $0
+.soothe
+	anim_sound 0, 0, SFX_METRONOME
+	anim_obj ANIM_OBJ_GLIMMER, 24, 64, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 56, 104, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 24, 104, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 56, 64, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 40, 84, $0
+	anim_wait 5
+	anim_loop 2, .soothe
+	anim_wait 32
+	anim_ret
