@@ -3336,13 +3336,16 @@ BattleAnim2_FloatyFall:
 	; Drill Peck's slot: the user floats up out of sight among drifting feathers,
 	; then drops onto the target from high above
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_YELLOW
-	anim_2gfx ANIM_GFX_U_TURN, ANIM_GFX_MISC
+	anim_1gfx ANIM_GFX_U_TURN ; too big to load along with ANIM_GFX_MISC
 	anim_sound 0, 0, SFX_WING_ATTACK
 	anim_bgeffect ANIM_BG_HIDE_MON, $0, $1, $0
 	anim_wait 8
 	anim_sound 0, 0, SFX_RETURN
 	anim_obj ANIM_OBJ_BLUR_VERTICAL_UP, 48, 84, $30
 	anim_wait 20
+	anim_clearobjs
+	anim_wait 1
+	anim_1gfx ANIM_GFX_MISC
 	anim_obj ANIM_OBJ_ROOST, 32, 56, $0
 	anim_wait 8
 	anim_obj ANIM_OBJ_ROOST, 60, 48, $0
@@ -3350,6 +3353,8 @@ BattleAnim2_FloatyFall:
 	anim_obj ANIM_OBJ_ROOST, 46, 40, $0
 	anim_wait 48
 	anim_clearobjs
+	anim_wait 1
+	anim_1gfx ANIM_GFX_U_TURN
 	anim_sound 0, 1, SFX_RAZOR_WIND
 	anim_obj ANIM_OBJ_BLUR_VERTICAL_DOWN, 136, 0, $10
 	anim_wait 10
