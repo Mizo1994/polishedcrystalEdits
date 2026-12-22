@@ -2,7 +2,7 @@
 ; magician-like Pokemon: the target is badly
 ; poisoned, paralyzed, asleep, frozen or burned, with equal odds, and loses 1/3 of
 ; its max HP. None of them can learn Roar.
-; Amnesia's slot is Spell Ward for them too: for 5 turns, their team's special
+; Amnesia's slot is Spell Ward for them too: for 4 turns, their team's special
 ; moves deal 20% more damage and the ones used on it deal 20% less.
 
 SpellbindUsers:

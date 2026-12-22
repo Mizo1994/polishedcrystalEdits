@@ -783,7 +783,7 @@ ReflectDescription:
 
 SpellWardDescription:
 	text "Ups special damage,"
-	next "resists it 5 turns."
+	next "resists it 4 turns."
 	done
 
 AuroraVeilDescription:

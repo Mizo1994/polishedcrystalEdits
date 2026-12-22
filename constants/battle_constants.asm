@@ -312,7 +312,7 @@ DEF SCREENS_LIGHT_SCREEN EQU %11110000
 DEF WARDS_SPELL_WARD  EQU %00001111
 DEF WARDS_AURORA_VEIL EQU %11110000
 
-DEF SPELL_WARD_TURNS EQU 5 ; including the turn it is used
+DEF SPELL_WARD_TURNS EQU 4 ; including the turn it is used
 
 ; wPlayerGuards or wEnemyGuards bit masks (stackable)
 DEF GUARD_SAFEGUARD EQU %00001111
