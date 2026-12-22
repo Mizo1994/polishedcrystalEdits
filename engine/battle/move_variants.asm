@@ -1285,8 +1285,8 @@ CheckUserIsVictoryDanceUser::
 	jmp GetSpeciesAndFormIndexFromHL
 
 CheckUserIsNoRetreatUser::
-; Carry if the user's Quiver Dance is No Retreat or Wyvern Cry (all stats,
-; then the user is trapped).
+; Carry if the user's Quiver Dance is No Retreat (all stats, then the user
+; is trapped).
 	ld hl, wBattleMonSpecies
 	call GetUserMonAttr
 	ld a, [hl]
@@ -1294,16 +1294,12 @@ CheckUserIsNoRetreatUser::
 	add hl, bc
 	ld c, a
 	ld b, [hl]
-	push bc
 	ld hl, NoRetreatUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ret c
-	ld hl, WyvernCryUsers
 	jmp GetSpeciesAndFormIndexFromHL
 
 CheckUserIsWyvernCryUser::
-; Carry if the user's Quiver Dance is Wyvern Cry (a sound move).
+; Carry if the user's Quiver Dance is Wyvern Cry (Attack and Speed, then
+; the user's side loses the Flying type's weaknesses).
 	ld hl, wBattleMonSpecies
 	call GetUserMonAttr
 	ld a, [hl]

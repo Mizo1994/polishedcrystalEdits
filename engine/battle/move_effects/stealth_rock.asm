@@ -98,6 +98,7 @@ StealthRockDamage:
 	cp c
 	jr nz, .next
 .match
+	ld d, a ; the defending type that matched
 	inc hl
 	call .GetByte
 	inc hl
@@ -106,6 +107,19 @@ StealthRockDamage:
 	srl e
 	jr .loop
 .super_effective
+	; Wyvern Cry takes away the Flying type's weaknesses on the user's side
+	ld a, d
+	cp FLYING
+	jr nz, .weak
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wPlayerTailwindCount]
+	jr z, .got_wyvern_cry
+	ld a, [wEnemyTailwindCount]
+.got_wyvern_cry
+	and SIDE_WYVERN_CRY
+	jr nz, .loop
+.weak
 	sla e
 	jr .loop
 .next

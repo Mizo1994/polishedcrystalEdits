@@ -107,6 +107,7 @@ AnimObjGFX:
 	battleanimgfx  8, AnimObjLuminaCrashGFX
 	battleanimgfx 31, AnimObjSpellbindGFX
 	battleanimgfx 16, AnimObjGearGFX
+	battleanimgfx 43, AnimObjWyvernWingsGFX
 	battleanimgfx 16, AnimObjBigBubbleGFX
 	assert_table_length NUM_ANIM_GFX + 1
 

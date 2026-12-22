@@ -2516,27 +2516,55 @@ BattleAnim2_NoRetreatFocus:
 	anim_ret
 
 BattleAnim2_WyvernCry:
-	; Quiver Dance's slot as Wyvern Cry: dragon flames swirl up around the
-	; user, then it roars, sending sound waves out as the screen shakes.
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGONBREATH
-	anim_2gfx ANIM_GFX_CHARGE, ANIM_GFX_NOISE
-	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
-.loop
+	; Quiver Dance's slot as Wyvern Cry: night falls as wind rushes past and
+	; dragon energy swirls up around the user. A pair of spectral wyvern wings
+	; opens behind it, and it lets out a roar that shakes the screen, each beat
+	; of the wings throwing off rings of sound. Then sparkles rise around it as
+	; the night lifts.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_OUTRAGE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_SPEED
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_ACCURACY
+	anim_2gfx ANIM_GFX_CHARGE, ANIM_GFX_WIND_BG
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_sound 0, 0, SFX_WHIRLWIND
+	anim_wait 16
+	anim_obj ANIM_OBJ_AGILITY, 8, 72, $6
+	anim_obj ANIM_OBJ_AGILITY, 8, 104, $a
+	anim_wait 8
+.gather
 	anim_sound 0, 0, SFX_OUTRAGE
 	anim_obj ANIM_OBJ_DRAGON_DANCE, 48, 104, $0
-	anim_wait 8
-	anim_loop 6, .loop
-	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
-	anim_wait 48
+	anim_wait 6
+	anim_loop 6, .gather
+	anim_obj ANIM_OBJ_AGILITY, 8, 88, $8
+	anim_wait 40
+	anim_clearobjs
+	anim_wait 1
+	anim_3gfx ANIM_GFX_WYVERN_WINGS, ANIM_GFX_PSYCHIC, ANIM_GFX_SPEED
 	anim_cry $1
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
-.roar
-	anim_obj ANIM_OBJ_SOUND,   8, 0,   9, 4, $0
-	anim_obj ANIM_OBJ_SOUND,   8, 0,  11, 0, $1
-	anim_obj ANIM_OBJ_SOUND,   8, 0,  12, 4, $2
-	anim_wait 16
-	anim_loop 3, .roar
-	anim_wait 16
+	anim_obj ANIM_OBJ_WYVERN_WING_RIGHT, 44, 77, $0
+	anim_obj ANIM_OBJ_WYVERN_WING_LEFT, 44, 77, $0
+	anim_wait 18
+	anim_sound 63, 0, SFX_BOOMBURST_ROAR
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $58, $4, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $20, $4, $0
+.beat
+	anim_obj ANIM_OBJ_HYPER_VOICE, 64, 88, $4
+	anim_wait 13
+	anim_loop 8, .beat
+	anim_wait 8
+	anim_clearobjs
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 44, 88, $0
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 44, 88, $8
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 44, 88, $10
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 44, 88, $18
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 44, 88, $20
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 44, 88, $28
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 44, 88, $30
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 44, 88, $38
+	anim_wait 48
 	anim_ret
 
 BattleAnim2_DragonCheer:

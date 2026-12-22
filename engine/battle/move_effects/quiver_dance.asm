@@ -1,9 +1,11 @@
 BattleCommand_quiverdance:
 ; Quiver Dance raises Sp.Atk, Sp.Def and Speed. Its slot is Victory Dance for
 ; VictoryDanceUsers, which raises Attack, Defense and Speed instead. It is No
-; Retreat (Fighting) for NoRetreatUsers and Wyvern Cry (Dragon) for
-; WyvernCryUsers: both raise all five stats and then stop the user from
-; switching out or fleeing. It is Dragon Cheer (Dragon) for DragonCheerUsers:
+; Retreat (Fighting) for NoRetreatUsers, which raises all five stats and then
+; stops the user from switching out or fleeing. It is Wyvern Cry (Dragon) for
+; WyvernCryUsers, which raises Attack and Speed, then takes away the Flying
+; type's weaknesses on the user's side for WYVERN_CRY_TURNS turns (see
+; _CheckTypeMatchup). It is Dragon Cheer (Dragon) for DragonCheerUsers:
 ; for 1/4 of the user's max HP, it raises a random stat of the user, then
 ; whichever Pokemon is in on the user's side gets another random stat raise at
 ; the end of each of the next DRAGON_CHEER_TURNS turns. It is Shift Gear (Steel)
@@ -12,6 +14,8 @@ BattleCommand_quiverdance:
 	jr c, .dragon_cheer
 	farcall CheckUserIsNoRetreatUser
 	jr c, .no_retreat
+	farcall CheckUserIsWyvernCryUser
+	jr c, .wyvern_cry
 	farcall CheckUserIsShiftGearUser
 	jr c, .shift_gear
 	farcall CheckUserIsVictoryDanceUser
@@ -27,22 +31,15 @@ BattleCommand_quiverdance:
 	lb bc, ATTACK, ($10 | SPEED)
 	jmp RaiseTwoStats
 
+.wyvern_cry
+	farjp StartWyvernCry
+
 .no_retreat
-	; No Retreat/Wyvern Cry fails if the user is already under its effect.
+	; No Retreat fails if the user is already under its effect.
 	ld a, BATTLE_VARS_SUBSTATUS2
 	call GetBattleVarAddr
 	bit SUBSTATUS_NO_RETREAT, [hl]
 	jr nz, .failed
-	; Wyvern Cry is a sound move: Soundproof on the foe blocks it.
-	farcall CheckUserIsWyvernCryUser
-	jr nc, .not_blocked
-	call GetOpponentIgnorableAbility
-	cp SOUNDPROOF
-	jr nz, .not_blocked
-	call AnimateFailedMove
-	farjp RunEnemyNullificationAbilities
-
-.not_blocked
 	call .RaiseAllStats
 	ld a, BATTLE_VARS_SUBSTATUS2
 	call GetBattleVarAddr

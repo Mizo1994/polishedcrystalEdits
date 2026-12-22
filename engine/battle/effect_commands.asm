@@ -1780,7 +1780,7 @@ _CheckTypeMatchup:
 	jr nz, .skip_powder
 	ld a, ATKFAIL_ABILITY
 	ld [wAttackMissed], a
-	jr .Immune
+	jmp .Immune
 
 .skip_powder
 	pop hl
@@ -1838,6 +1838,7 @@ _CheckTypeMatchup:
 	jr .TypesLoop
 
 .Yup:
+	ld e, a ; the defending type that matched
 	; no need to continue if we encountered a 0x matchup
 	ld a, [hli]
 	and a
@@ -1848,6 +1849,11 @@ _CheckTypeMatchup:
 	jr z, .nve
 	jr .TypesLoop
 .se
+	; Wyvern Cry takes away the Flying type's weaknesses on the target's side
+	push hl
+	farcall CheckFlyingWeaknessRemoved
+	pop hl
+	jr nz, .TypesLoop
 	ld a, [wTypeMatchup]
 	add a
 	ld [wTypeMatchup], a

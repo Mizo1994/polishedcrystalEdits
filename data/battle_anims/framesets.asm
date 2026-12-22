@@ -124,7 +124,7 @@ BattleAnimFrameData:
 	dw .Frameset_7e ; 7e
 	dw .Frameset_80 ; 80
 	dw .Frameset_81 ; 81
-	dw .Frameset_82 ; 82
+	dw .Frameset_WyvernWings ; 82 (Wyvern Cry)
 	dw .Frameset_83 ; 83
 	dw .Frameset_SeismicToss             ; BATTLEANIMFRAMESET_SEISMIC_TOSS
 	dw .Frameset_85 ; 85
@@ -1064,11 +1064,18 @@ ENDR
 
 .Frameset_81:
 	battleoamframe BATTLEANIMOAMSET_A0,  1 ; fallthrough
-.Frameset_82:
 	battleoamframe BATTLEANIMOAMSET_A1,  1 ; fallthrough
 .Frameset_83:
 	battleoamframe BATTLEANIMOAMSET_A2,  1
 	battleoamdelete
+
+.Frameset_WyvernWings:
+	; a wing beats until the animation clears it
+	battleoamframe BATTLEANIMOAMSET_WYVERN_WINGS_1,  7
+	battleoamframe BATTLEANIMOAMSET_WYVERN_WINGS_2,  2
+	battleoamframe BATTLEANIMOAMSET_WYVERN_WINGS_3, 10
+	battleoamframe BATTLEANIMOAMSET_WYVERN_WINGS_2,  3
+	battleoamrestart
 
 .Frameset_SeismicToss:
 	battleoamframe BATTLEANIMOAMSET_A3,  8
