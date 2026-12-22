@@ -1211,6 +1211,7 @@ TyrogueEggSpeciesMoves:
 	db SHADOW_SNEAK_MACH_PUNCH
 	db PURSUIT
 	db RAPID_SPIN
+	db OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	db $ff
 
 SmoochumEggSpeciesMoves:

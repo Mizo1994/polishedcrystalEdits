@@ -6599,4 +6599,34 @@ Sfx_Aromatherapy:
 	noise_note 48, 5, 7, 53
 	sound_ret
 
+
+Sfx_ThroatChop:
+; A dry chop: a sharp crack of noise over a thud that drops in pitch. The other hit
+; sounds only use noise, which is hard to hear over the battle music.
+	channel_count 3
+	channel 5, .Ch5
+	channel 6, .Ch6
+	channel 8, .Ch8
+
+.Ch5:
+	duty_cycle 2
+	pitch_sweep 1, -3
+	square_note 14, 15, 2, 1800
+	pitch_sweep 0, 8
+	sound_ret
+
+.Ch6:
+	duty_cycle 1
+	square_note 1, 15, 1, 1820
+	square_note 1, 15, 1, 1700
+	square_note 2, 15, 1, 1500
+	square_note 8, 15, 2, 1300
+	sound_ret
+
+.Ch8:
+	noise_note 1, 15, 1, 33
+	noise_note 2, 15, 1, 66
+	noise_note 11, 15, 2, 83
+	sound_ret
+
 ENDSECTION

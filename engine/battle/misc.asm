@@ -99,6 +99,15 @@ _CheckContactMove::
 	ld a, MYSTIC_FIRE
 	jr .not_shadow_bone
 .not_mystic_fire
+	cp OCTAZOOKA_MIRROR_SHOT
+	jr nz, .not_octazooka
+	; Throat Chop (Octazooka's slot for ThroatChopUsers) makes contact
+	farcall CheckUserIsThroatChopUser
+	ccf
+	ret nc
+	ld a, OCTAZOOKA_MIRROR_SHOT
+	jr .not_shadow_bone
+.not_octazooka
 	cp ICICLE_CRASH
 	jr nz, .not_icicle_crash
 	; Blaze Kick (Icicle Crash's slot for BlazeKickUsers) makes contact

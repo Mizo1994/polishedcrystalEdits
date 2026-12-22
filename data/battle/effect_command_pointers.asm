@@ -141,6 +141,7 @@ BattleCommandPointers:
 	command stickyweb
 	command wish
 	command taunt
+	command throatchop
 	command spellbind
 	command tailwind
 	command ward

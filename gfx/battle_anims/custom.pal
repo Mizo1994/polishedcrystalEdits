@@ -348,6 +348,11 @@ if !DEF(MONOCHROME)
 	RGB 29, 29, 18
 	RGB 31, 31, 25
 	RGB 00, 00, 00
+; throat chop (the red line)
+	RGB 31, 31, 31
+	RGB 31, 05, 04
+	RGB 18, 00, 02
+	RGB 00, 00, 00
 ; sparkling aria (glimmers are the second color, and notes the last)
 	RGB 31, 31, 31
 	RGB 09, 20, 31

@@ -190,4 +190,5 @@ MoveEffectsPointers:
 	dw NobleRoar
 	dw MagnetRise
 	dw TrapTargetHit
+	dw ThroatChopEffect
 	assert_table_length NUM_MOVE_EFECTS
