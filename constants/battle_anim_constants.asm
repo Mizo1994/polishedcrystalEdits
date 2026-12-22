@@ -451,6 +451,8 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_WIND_STREAK
 	const ANIM_OBJ_SHACKLE_ARROW
 	const ANIM_OBJ_SHACKLE_CHAIN
+	const ANIM_OBJ_BOUQUET
+	const ANIM_OBJ_SPOTLIGHT
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -569,6 +571,7 @@ DEF NUM_ANIM_OBJS EQU const_value
 	const BATTLEANIMFUNC_SPELL_WARD_WAND
 	const BATTLEANIMFUNC_AROMATHERAPY
 	const BATTLEANIMFUNC_WIND_STREAK
+	const BATTLEANIMFUNC_SPOTLIGHT
 DEF NUM_BATTLEANIMFUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)
@@ -1197,6 +1200,7 @@ DEF BATTLEANIMFRAMESET_4A EQU BATTLEANIMFRAMESET_4B
 	const BATTLEANIMOAMSET_SPELL_WARD_HEX_MEDIUM
 	const BATTLEANIMOAMSET_SPELL_WARD_HEX_1
 	const BATTLEANIMOAMSET_SPELL_WARD_HEX_2
+	const BATTLEANIMOAMSET_SPOTLIGHT
 DEF NUM_BATTLEANIMOAMSETS EQU const_value
 
 ; DoBattleBGEffectFunction.BattleBGEffects indexes (see engine/battle_anims/bg_effects.asm)
@@ -1368,6 +1372,8 @@ DEF NUM_ANIM_BGS EQU const_value - 1
 	const ANIM_GFX_COTTON
 	const ANIM_GFX_SPELL_WARD
 	const ANIM_GFX_CHAIN
+	const ANIM_GFX_BOUQUET
+	const ANIM_GFX_SPOTLIGHT
 DEF NUM_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)
@@ -1486,6 +1492,8 @@ DEF NUM_BG_EFFECTS EQU 5 ; see wActiveBGEffects
 	const PAL_BTLCUSTOM_HEAT_STREAK      ; 4c
 	const PAL_BTLCUSTOM_AROMATHERAPY     ; 4d
 	const PAL_BTLCUSTOM_MAGNET_RING      ; 4e
+	const PAL_BTLCUSTOM_BOUQUET          ; 4f
+	const PAL_BTLCUSTOM_SPOTLIGHT        ; 50
 DEF NUM_CUSTOM_BATTLE_PALETTES EQU const_value
 
 DEF PAL_BTLCUSTOM_DEFAULT EQU -1
