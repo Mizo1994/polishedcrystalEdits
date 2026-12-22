@@ -676,7 +676,6 @@ EeveeEggSpeciesMoves:
 	db CHARM
 	db HEALINGLIGHT
 	db FAKE_TEARS_METAL_SOUND
-	db CAPTIVATE
 	db $ff
 
 PorygonEggSpeciesMoves:
