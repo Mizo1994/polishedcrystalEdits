@@ -185,4 +185,5 @@
 	const WATER_BUBBLE
 	const SUSTAINABILITY
 	const PUNK_ROCK
+	const PROTEAN
 DEF NUM_ABILITIES EQU const_value

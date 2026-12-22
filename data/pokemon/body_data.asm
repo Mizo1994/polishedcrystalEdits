@@ -493,6 +493,9 @@ PokemonBodyData:
 	body_data   3,   25, QUADRUPED,    YELLOW ; PAWMI
 	body_data   4,   65, BIPEDAL_TAIL, YELLOW ; PAWMO
 	body_data   9,  410, BIPEDAL_TAIL, YELLOW ; PAWMOT
+	body_data   4,   41, QUADRUPED,    GREEN  ; SPRIGATITO
+	body_data   9,  122, BIPEDAL_TAIL, GREEN  ; FLORAGATO
+	body_data  15,  312, BIPEDAL_TAIL, GREEN  ; MEOWSCARADA
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

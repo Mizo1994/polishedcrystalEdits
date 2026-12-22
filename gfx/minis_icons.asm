@@ -2372,6 +2372,21 @@ PawmotMini::     INCBIN "gfx/minis/pawmot.2bpp.lzp"
 PawmotMiniMask:: INCBIN "gfx/minis/pawmot_mask.1bpp.lzp"
 PawmotIcon::     INCBIN "gfx/icons/pawmot.2bpp.lzp"
 
+SECTION "Sprigatito Mini Icon", ROMX
+SprigatitoMini::     INCBIN "gfx/minis/sprigatito.2bpp.lzp"
+SprigatitoMiniMask:: INCBIN "gfx/minis/sprigatito_mask.1bpp.lzp"
+SprigatitoIcon::     INCBIN "gfx/icons/sprigatito.2bpp.lzp"
+
+SECTION "Floragato Mini Icon", ROMX
+FloragatoMini::     INCBIN "gfx/minis/floragato.2bpp.lzp"
+FloragatoMiniMask:: INCBIN "gfx/minis/floragato_mask.1bpp.lzp"
+FloragatoIcon::     INCBIN "gfx/icons/floragato.2bpp.lzp"
+
+SECTION "Meowscarada Mini Icon", ROMX
+MeowscaradaMini::     INCBIN "gfx/minis/meowscarada.2bpp.lzp"
+MeowscaradaMiniMask:: INCBIN "gfx/minis/meowscarada_mask.1bpp.lzp"
+MeowscaradaIcon::     INCBIN "gfx/icons/meowscarada.2bpp.lzp"
+
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"

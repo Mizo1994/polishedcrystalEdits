@@ -486,6 +486,9 @@ EggSpeciesMovesPointers::
 	dw PawmiEggSpeciesMoves                ; Pawmi
 	dw PawmiEggSpeciesMoves                ; Pawmo
 	dw PawmiEggSpeciesMoves                ; Pawmot
+	dw SprigatitoEggSpeciesMoves           ; Sprigatito
+	dw SprigatitoEggSpeciesMoves           ; Floragato
+	dw SprigatitoEggSpeciesMoves           ; Meowscarada
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

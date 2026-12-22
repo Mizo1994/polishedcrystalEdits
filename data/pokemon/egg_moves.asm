@@ -1926,5 +1926,11 @@ PawmiEggSpeciesMoves:
 	db WISH
 	db $ff
 
+SprigatitoEggSpeciesMoves:
+	dp SPRIGATITO, PLAIN_FORM
+	db SUCKER_PUNCH
+	db PETAL_DANCE_AEROBLAST ; Petal Blizzard → Petal Dance
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

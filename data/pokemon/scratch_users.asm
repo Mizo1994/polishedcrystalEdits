@@ -58,4 +58,7 @@ ScratchUsers:
 	dp PAWMI
 	dp PAWMO
 	dp PAWMOT
+	dp SPRIGATITO
+	dp FLORAGATO
+	dp MEOWSCARADA
 	dw 0

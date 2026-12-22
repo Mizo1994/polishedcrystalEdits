@@ -1584,7 +1584,7 @@
 	wildmon 15, PIDGEOTTO
 	wildmon 16, GROWLITHE
 	wildmon 14, SMEARGLE
-	wildmon 15, PIDGEY
+	wildmon 15, SPRIGATITO
 	wildmon 16, GROWLITHE, HISUIAN_FORM
 	; nite
 	wildmon 13, SPINARAK

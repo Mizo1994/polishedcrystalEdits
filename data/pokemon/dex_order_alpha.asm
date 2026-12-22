@@ -136,6 +136,7 @@ AlphabeticalPokedexOrder:
 	dp FLETCHLING
 	dp FLITTLE
 	dp FLOETTE
+	dp FLORAGATO
 	dp FLORGES
 	dp FLYGON
 	dp FOMANTIS
@@ -261,6 +262,7 @@ AlphabeticalPokedexOrder:
 	dp MARSHTOMP
 	dp MAWILE
 	dp MEGANIUM
+	dp MEOWSCARADA
 	dp MEOWSTIC
 	dp MEOWTH
 	dp METAGROSS
@@ -401,6 +403,7 @@ AlphabeticalPokedexOrder:
 	dp SPEWPA
 	dp SPINARAK
 	dp SPIRITOMB
+	dp SPRIGATITO
 	dp SQUIRTLE
 	dp STANTLER
 	dp STARAPTOR

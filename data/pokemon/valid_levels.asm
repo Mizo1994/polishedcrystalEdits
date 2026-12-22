@@ -491,4 +491,7 @@ endc
 	db   5,  17 ; Pawmi
 	db  18, 100 ; Pawmo
 	db  32, 100 ; Pawmot
+	db   5,  15 ; Sprigatito
+	db  16,  35 ; Floragato
+	db  36, 100 ; Meowscarada
 	assert_table_length NUM_SPECIES

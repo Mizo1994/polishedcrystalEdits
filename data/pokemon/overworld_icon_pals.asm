@@ -490,6 +490,9 @@ OverworldMonIconColors::
 	iconpal TAN_ORANGE, TAN_PINK ; PAWMI
 	iconpal TAN_ORANGE, TAN_PINK ; PAWMO
 	iconpal TAN_ORANGE, TAN_PINK ; PAWMOT
+	iconpal TAN_GREEN, TAN_TEAL ; SPRIGATITO
+	iconpal TAN_GREEN, TAN_TEAL ; FLORAGATO
+	iconpal TAN_GREEN, TAN_TEAL ; MEOWSCARADA
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1
