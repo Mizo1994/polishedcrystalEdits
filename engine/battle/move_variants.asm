@@ -106,6 +106,7 @@ INCLUDE "data/pokemon/noble_roar_users.asm"
 INCLUDE "data/pokemon/magnet_rise_users.asm"
 INCLUDE "data/pokemon/aromatherapy_users.asm"
 INCLUDE "data/pokemon/flower_trick_users.asm"
+INCLUDE "data/pokemon/sparkling_aria_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -747,6 +748,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp OCTAZOOKA_MIRROR_SHOT
 	call z, .ThroatChop
+	ld a, [wNamedObjectIndex]
+	cp BUG_BUZZ
+	call z, .SparklingAria
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -1129,6 +1133,13 @@ AdjustBattleMoveType:
 	call GetBattleVarAddr
 	ld [hl], SHACKLE_SHOT_POWER
 	lb de, EFFECT_TRAP_TARGET_HIT, 100
+	jp .SetEffect
+
+.SparklingAria:
+; Bug Buzz's slot used as Sparkling Aria: cures the status of the user's team, like
+; Sparkly Swirl, instead of lowering the target's Special Defense.
+	push de
+	lb de, EFFECT_SPARKLY_SWIRL, 0
 	jp .SetEffect
 
 .FlowerTrick:
@@ -1546,6 +1557,9 @@ MoveStatVariants:
 	db FEINT_ATTACK
 	dw FlowerTrickUsers
 	db GRASS, 0
+	db BUG_BUZZ
+	dw SparklingAriaUsers
+	db WATER, 0
 	db 0
 
 GetMoveVariantStats::
@@ -3065,6 +3079,8 @@ MoveNameVariants:
 	dw AromatherapyUsers, .Aromatherapy
 	db FEINT_ATTACK
 	dw FlowerTrickUsers, .FlowerTrick
+	db BUG_BUZZ
+	dw SparklingAriaUsers, .SparklingAria
 	db 0
 
 .Transform:   db "Transform@"
@@ -3112,6 +3128,7 @@ MoveNameVariants:
 .RagingBull:  db "Raging Bull@"
 .PlasmaFists: db "PlasmaFists@"
 .FlowerTrick: db "FlowerTrick@"
+.SparklingAria: db "Sparkle Aria@"
 .ShadowBone:  db "Shadow Bone@"
 .ShackleShot: db "Shackle Shot@"
 .AquaCutter:  db "Aqua Cutter@"
@@ -3647,6 +3664,11 @@ GetFeintAttackFormIndex::
 	ld hl, FlowerTrickUsers
 	jmp GetListMovesFormIndex
 
+GetBugBuzzFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Bug Buzz, 1 Sparkling Aria.
+	ld hl, SparklingAriaUsers
+	jmp GetListMovesFormIndex
+
 GetFoulPlayFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Foul Play, 1 Body Press.
 	ld hl, BodyPressUsers
@@ -4144,6 +4166,10 @@ CheckBattleAnimSubstitution::
 	cp FEINT_ATTACK
 	ld de, ANIM_FLOWER_TRICK
 	ld hl, FlowerTrickUsers
+	jp z, .check_species_list
+	cp BUG_BUZZ
+	ld de, ANIM_SPARKLING_ARIA
+	ld hl, SparklingAriaUsers
 	jp z, .check_species_list
 	cp SCALD
 	ld de, ANIM_SCORCHING_SANDS

@@ -129,6 +129,10 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_WindStreak
 	dw BattleAnimFunction_Spotlight
 	dw BattleAnimFunction_ThroatChop
+	dw BattleAnimFunction_AriaRise
+	dw BattleAnimFunction_AriaConverge
+	dw BattleAnimFunction_AriaCircle
+	dw BattleAnimFunction_AriaHold
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -5187,3 +5191,116 @@ BattleAnimFunction_NightSlash:
 	swap a
 	ld [hl], a
 	ret
+
+BattleAnimFunction_AriaRise:
+; Floats up, swaying from side to side, and disappears off the top of the screen
+; Obj Param: Where in the sway to start
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	inc [hl]
+	ld d, 8
+	farcall Sine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	dec [hl]
+	dec [hl]
+	ld d, [hl]
+	; get the current Y position, which is mirrored on the enemy's turn
+	ld hl, BATTLEANIMSTRUCT_YCOORD
+	add hl, bc
+	ld e, [hl]
+	ldh a, [hBattleTurn]
+	and a
+	ld a, e
+	jr z, .got_y
+	ld hl, BATTLEANIMSTRUCT_FIX_Y
+	add hl, bc
+	ld a, [hl]
+	sub e
+.got_y
+	add d
+	cp 8
+	ret nc
+	jmp FarDeinitBattleAnimation
+
+BattleAnimFunction_AriaConverge:
+; Comes in from off the screen straight to where it was placed, then disappears
+; Obj Param: Direction it comes from
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .zero
+	dw .one
+
+.zero
+	call BattleAnim_IncAnonJumptableIndex
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], 104
+.one
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	ld d, a
+	sub 3
+	jmp c, FarDeinitBattleAnimation
+	ld [hl], a
+	; fallthrough
+BattleAnim_SetAriaOffsets:
+; Move the object to distance d in the direction of its param
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	push af
+	push de
+	farcall Sine
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	pop de
+	pop af
+	farcall Cosine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	ret
+
+BattleAnimFunction_AriaCircle:
+; Spirals in from off the screen, then keeps circling where it was placed
+; Obj Param: Direction it comes from
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .zero
+	dw .one
+
+.zero
+	call BattleAnim_IncAnonJumptableIndex
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], 104
+.one
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	inc [hl]
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	ld d, a
+	cp 28 + 1
+	jr c, BattleAnim_SetAriaOffsets
+	dec [hl]
+	dec [hl]
+	jr BattleAnim_SetAriaOffsets
+
+BattleAnimFunction_AriaHold:
+; Stays where it was placed for a while, then disappears
+; Obj Param: Number of frames
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	dec [hl]
+	ret nz
+	jmp FarDeinitBattleAnimation

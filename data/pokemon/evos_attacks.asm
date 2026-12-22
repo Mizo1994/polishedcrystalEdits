@@ -3851,6 +3851,7 @@ endc
 	learnset 35, DIG_PHANTOM_FORCE_DIVE
 	learnset 36, FOUL_PLAY ; Body Press (TM move)
 	learnset 37, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Brine → event move
+	learnset 40, BUG_BUZZ ; Sparkling Aria (non-canon)
 	learnset 43, SAFEGUARD
 	learnset 45, DRAGON_DANCE
 	learnset 47, HYDRO_PUMP_ARMOR_CANNON
@@ -8520,6 +8521,7 @@ endc
 	learnset 52, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Primarina
+	learnset 1, BUG_BUZZ ; Sparkling Aria, evolution move
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 1, WATER_GUN

@@ -2,7 +2,7 @@
 ; Commands bank is full.
 
 PartnerHitEffect:
-; The extra effects of Eevee's partner moves, after the hit. They aren't added
+; The extra effects of Eevee's partner moves and Sparkling Aria, after the hit. They aren't added
 ; effects by chance, so Shield Dust and Sheer Force don't matter.
 	ld a, [wAttackMissed]
 	and a
@@ -18,7 +18,7 @@ PartnerHitEffect:
 	cp EFFECT_FREEZY_FROST
 	jr z, .FreezyFrost
 
-; Sparkly Swirl: cure the status of the user's team.
+; Sparkly Swirl and Sparkling Aria: cure the status of the user's team.
 	call CureTeamStatus
 	ret z
 	call UpdateBattleHuds

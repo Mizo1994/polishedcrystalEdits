@@ -1185,6 +1185,11 @@ PlasmaFistsDescription:
 	next "High crits. Flinch."
 	done
 
+SparklingAriaDescription:
+	text "Attacks by singing."
+	next "Cures team's status."
+	done
+
 FlowerTrickDescription:
 	text "Never misses and"
 	next "always crits."

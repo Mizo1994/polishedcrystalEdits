@@ -881,6 +881,17 @@ GetMoveDesc:
 	ret
 
 .not_feint_attack
+	cp BUG_BUZZ
+	jr nz, .not_bug_buzz
+	; Bug Buzz's slot doubles as Sparkling Aria
+	farcall GetBugBuzzFormIndex
+	and a
+	ld hl, BugBuzzDescription
+	ret z
+	ld hl, SparklingAriaDescription
+	ret
+
+.not_bug_buzz
 	cp FOUL_PLAY
 	jr nz, .not_foul_play
 	; Foul Play's slot doubles as Body Press

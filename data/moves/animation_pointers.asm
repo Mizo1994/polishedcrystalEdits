@@ -392,6 +392,7 @@ endc
 	fardw2 BattleAnim2_ShackleShotHurt
 	fardw2 BattleAnim2_FlowerTrick
 	fardw2 BattleAnim2_ThroatChop
+	fardw2 BattleAnim2_SparklingAria
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

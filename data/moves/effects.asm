@@ -2542,8 +2542,8 @@ ToxicThreadEffect:
 	endmove
 
 PartnerHit:
-; Eevee's partner moves that do something extra after the hit (see
-; PartnerHitEffect).
+; Eevee's partner moves that do something extra after the hit, and Sparkling
+; Aria (see PartnerHitEffect).
 	checkobedience
 	usedmovetext
 	doturn
