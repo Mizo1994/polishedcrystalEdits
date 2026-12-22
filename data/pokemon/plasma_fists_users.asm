@@ -7,4 +7,7 @@ PlasmaFistsUsers:
 	dp ELEKID
 	dp ELECTABUZZ
 	dp ELECTIVIRE
+	dp PAWMI
+	dp PAWMO
+	dp PAWMOT
 	dw 0

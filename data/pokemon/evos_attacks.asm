@@ -11595,6 +11595,7 @@ endc
 	learnset 38, THUNDERBOLT ; Discharge → similar move
 	learnset 40, AGILITY_ROCK_POLISH ; Agility
 	learnset 44, WILD_CHARGE
+	learnset 48, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Plasma Fists (non-canon)
 
 	evos_attacks Pawmo
 	evo_data EVOLVE_HAPPINESS, TR_ANYTIME, PAWMOT ; walk 1000 steps → friendship
@@ -11614,6 +11615,7 @@ endc
 	learnset 42, THUNDERBOLT ; Discharge → similar move
 	learnset 46, AGILITY_ROCK_POLISH ; Agility
 	learnset 52, WILD_CHARGE
+	learnset 54, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Plasma Fists (non-canon)
 	learnset 57, CEASELESS_EDGE_STONE_AXE ; Focus Punch (TM move)
 
 	evos_attacks Pawmot
@@ -11637,6 +11639,7 @@ endc
 	learnset 54, AGILITY_ROCK_POLISH ; Agility
 	learnset 57, CEASELESS_EDGE_STONE_AXE ; Focus Punch (TM move)
 	learnset 60, THUNDER ; Double Shock → Thunder
+	learnset 62, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Plasma Fists (non-canon)
 
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER
