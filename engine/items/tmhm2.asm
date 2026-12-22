@@ -418,7 +418,8 @@ GetMoveDesc:
 .not_recover
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr nz, .not_drill_peck
-	; Drill Peck's slot doubles as Leaf Blade, Meteor Mash and Raging Bull
+	; Drill Peck's slot doubles as Leaf Blade, Meteor Mash, Raging Bull and
+	; Plasma Fists
 	farcall GetDrillPeckFormIndex
 	and a
 	ld hl, DrillPeckDescription
@@ -429,7 +430,10 @@ GetMoveDesc:
 	dec a
 	ld hl, MeteorMashDescription
 	ret z
+	dec a
 	ld hl, RagingBullDescription
+	ret z
+	ld hl, PlasmaFistsDescription
 	ret
 
 .not_drill_peck

@@ -64,6 +64,7 @@ INCLUDE "data/pokemon/dragon_cheer_users.asm"
 INCLUDE "data/pokemon/shift_gear_users.asm"
 INCLUDE "data/pokemon/meteor_mash_users.asm"
 INCLUDE "data/pokemon/raging_bull_users.asm"
+INCLUDE "data/pokemon/plasma_fists_users.asm"
 INCLUDE "data/pokemon/lumina_crash_users.asm"
 INCLUDE "data/pokemon/overdrive_users.asm"
 INCLUDE "data/pokemon/twin_beam_users.asm"
@@ -696,6 +697,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp TAILWIND
 	call z, .MagnetRise
+	ld a, [wNamedObjectIndex]
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	call z, .PlasmaFists
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -1051,6 +1055,19 @@ AdjustBattleMoveType:
 	lb de, EFFECT_BURN_HIT, 10
 	jp .SetEffect
 
+.PlasmaFists:
+; Drill Peck's slot used as Plasma Fists (the Electric-type variant): stronger,
+; with a 30% chance to make the target flinch.
+	ld a, d
+	cp ELECTRIC
+	ret nz
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], PLASMA_FISTS_POWER
+	lb de, EFFECT_FLINCH_HIT, 30
+	jp .SetEffect
+
 .FocusPunch:
 ; Ceaseless Edge's slot used as Focus Punch (the Fighting-type variant) has its
 ; own effect and power. Neither that nor Stone Axe is special like Dark-type moves
@@ -1220,6 +1237,9 @@ MoveStatVariants:
 	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	dw RagingBullUsers
 	db NORMAL, 0
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw PlasmaFistsUsers
+	db ELECTRIC, 0
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers
 	db GHOST, 100
@@ -2428,11 +2448,19 @@ GetTempMonMovePower::
 	jr z, .variant
 	cp PETAL_DANCE_AEROBLAST
 	jr z, .petal_dance
+	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	jr z, .drill_peck
 	cp CEASELESS_EDGE_STONE_AXE
 	jr nz, .base
 	ld a, d
 	cp FIGHTING ; Stone Axe is as strong as Ceaseless Edge
 	ld b, FOCUS_PUNCH_POWER
+	jr z, .variant
+	jr .base
+.drill_peck
+	ld a, d
+	cp ELECTRIC ; the other variants are as strong as Drill Peck
+	ld b, PLASMA_FISTS_POWER
 	jr z, .variant
 	jr .base
 .petal_dance
@@ -2650,6 +2678,8 @@ MoveNameVariants:
 	dw MeteorMashUsers, .MeteorMash
 	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	dw RagingBullUsers, .RagingBull
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw PlasmaFistsUsers, .PlasmaFists
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers, .ShadowBone
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
@@ -2842,6 +2872,7 @@ MoveNameVariants:
 .LeafBlade:   db "Leaf Blade@"
 .MeteorMash:  db "Meteor Mash@"
 .RagingBull:  db "Raging Bull@"
+.PlasmaFists: db "PlasmaFists@"
 .ShadowBone:  db "Shadow Bone@"
 .AquaCutter:  db "Aqua Cutter@"
 .TripleArrows: db "TripleArrows@"
@@ -3015,7 +3046,12 @@ GetBarrierFormIndex::
 
 GetDrillPeckFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Drill Peck, 1 Leaf Blade,
-; 2 Meteor Mash, 3 Raging Bull.
+; 2 Meteor Mash, 3 Raging Bull, 4 Plasma Fists.
+	ld hl, PlasmaFistsUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 4
+	ret nz
 	ld hl, RagingBullUsers
 	call GetListMovesFormIndex
 	and a
@@ -3988,6 +4024,9 @@ CheckBattleAnimSubstitution::
 	call .check_species_list
 	ld de, ANIM_RAGING_BULL
 	ld hl, RagingBullUsers
+	call .check_species_list
+	ld de, ANIM_PLASMA_FISTS
+	ld hl, PlasmaFistsUsers
 	call .check_species_list
 	; each Paldean breed's Raging Bull has its own impact
 	ld de, ANIM_RAGING_BULL_FIGHTING

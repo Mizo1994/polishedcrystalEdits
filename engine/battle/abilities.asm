@@ -2039,8 +2039,9 @@ IsPunchingMove:
 ; Returns z if the used move is a punching move, otherwise nz|nc.
 ; Fury Strikes counts as one (Comet Punch) for CometPunchUsers, Ice Shard
 ; (Bullet Punch) for BulletPunchUsers, Shadow Sneak (Mach Punch) for
-; MachPunchUsers, Drill Peck (Meteor Mash) for MeteorMashUsers and Ceaseless
-; Edge (Focus Punch) for FocusPunchUsers. The elemental punches are not punches for ElemFangUsers (they're fangs).
+; MachPunchUsers, Drill Peck (Meteor Mash, Plasma Fists) for MeteorMashUsers and
+; PlasmaFistsUsers, and Ceaseless Edge (Focus Punch) for FocusPunchUsers. The
+; elemental punches are not punches for ElemFangUsers (they're fangs).
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	cp FIRE_PUNCH_FIRE_FANG
@@ -2096,6 +2097,9 @@ IsPunchingMove:
 	jr .check_users
 
 .drill_peck
+	ld hl, PlasmaFistsUsers
+	call .check_users
+	ret z
 	ld hl, MeteorMashUsers
 	jr .check_users
 
