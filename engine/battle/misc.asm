@@ -36,7 +36,7 @@ _CheckContactMove::
 	ld a, ICE_SHARD_BULLET_PUNCH
 	jmp nc, .not_shadow_bone
 	ld a, STOMP_DIRE_CLAW
-	jr .not_shadow_bone
+	jmp .not_shadow_bone
 .not_ice_shard
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jr nz, .not_crabhammer
@@ -89,6 +89,15 @@ _CheckContactMove::
 	ld a, MYSTIC_FIRE
 	jr .not_shadow_bone
 .not_mystic_fire
+	cp OCTAZOOKA_MIRROR_SHOT
+	jr nz, .not_octazooka
+	; Throat Chop (Octazooka's slot for ThroatChopUsers) makes contact
+	farcall CheckUserIsThroatChopUser
+	ccf
+	ret nc
+	ld a, OCTAZOOKA_MIRROR_SHOT
+	jr .not_shadow_bone
+.not_octazooka
 	cp ICICLE_CRASH
 	jr nz, .not_icicle_crash
 	; Blaze Kick (Icicle Crash's slot for BlazeKickUsers) makes contact

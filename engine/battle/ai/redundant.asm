@@ -79,7 +79,7 @@ AI_Redundant:
 
 .Taunt:
 	ld a, [wPlayerTauntCount]
-	and a
+	and TAUNT_COUNT_MASK
 	ret
 
 .Spellbind:

@@ -153,10 +153,11 @@ CheckMentalHerb:
 	ld hl, wEnemyTauntCount
 .got_taunt_count
 	ld a, [hl]
-	and a
+	and TAUNT_COUNT_MASK
 	jr z, .taunt_done
 	set 3, b
-	ld [hl], 0
+	xor [hl] ; keep Throat Chop's count
+	ld [hl], a
 
 .taunt_done
 	ld a, b

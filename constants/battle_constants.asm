@@ -96,6 +96,12 @@ DEF BODY_PRESS_POWER       EQU 80 ; Foul Play's slot
 DEF HEAT_WAVE_POWER        EQU 95 ; Petal Dance's slot
 DEF FOCUS_PUNCH_POWER      EQU 150 ; Ceaseless Edge's slot
 DEF PLASMA_FISTS_POWER     EQU 100 ; Drill Peck's slot
+DEF THROAT_CHOP_POWER      EQU 80 ; Octazooka's slot
+
+; wPlayerTauntCount and wEnemyTauntCount
+DEF TAUNT_COUNT_MASK       EQU %00001111
+DEF THROAT_CHOP_COUNT_MASK EQU %11110000
+DEF THROAT_CHOP_TURNS EQU 2 ; counts the turn it's used on
 
 ; stat constants
 ; indexes for:

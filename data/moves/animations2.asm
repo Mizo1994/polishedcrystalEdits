@@ -4237,6 +4237,39 @@ BattleAnim2_PlasmaFists:
 	anim_wait 40
 	anim_ret
 
+BattleAnim2_ThroatChop:
+	; Octazooka's slot for Throat Chop users: in the dark, the user rushes up and
+	; brings the side of its hand down on the target's throat, then black energy
+	; bursts from the blow and chokes it
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_OBJECTS_2
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DARK_PULSE
+	anim_bgp $1b
+	anim_sound 0, 0, SFX_CURSE
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
+	anim_wait 16
+	anim_sound 3, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_VERTICAL_CHOP, 136, 48, $30
+	anim_wait 14
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $3, $0
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 48, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_SPITE
+	anim_obj ANIM_OBJ_DARK_PULSE_E,  144, 52, $0
+	anim_obj ANIM_OBJ_DARK_PULSE_SE, 140, 56, $8
+	anim_obj ANIM_OBJ_DARK_PULSE_S,  136, 56, $10
+	anim_obj ANIM_OBJ_DARK_PULSE_SW, 132, 56, $18
+	anim_obj ANIM_OBJ_DARK_PULSE_W,  128, 52, $20
+	anim_obj ANIM_OBJ_DARK_PULSE_NW, 132, 48, $28
+	anim_obj ANIM_OBJ_DARK_PULSE_N,  136, 48, $30
+	anim_obj ANIM_OBJ_DARK_PULSE_NE, 140, 48, $38
+	anim_wait 40
+	anim_call BattleAnim2_ShowMon_0
+	anim_wait 8
+	anim_ret
+
 BattleAnim2_TailGlow:
 	; Quiver Dance's slot for Tail Glow users: in the dark, a light on the user
 	; blinks three times, then stays lit as energy rises from its flashing body

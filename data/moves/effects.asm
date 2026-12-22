@@ -1807,6 +1807,31 @@ LuminaCrashEffect:
 	posthiteffects
 	endmove
 
+ThroatChopEffect:
+; Octazooka's slot for Throat Chop users (see AdjustBattleMoveType): the target
+; can't use sound moves for 2 turns.
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	throatchop
+	posthiteffects
+	endmove
+
 StickyWeb:
 	checkobedience
 	usedmovetext

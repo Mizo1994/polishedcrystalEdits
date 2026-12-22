@@ -1170,6 +1170,11 @@ RagingBullDescription:
 	next "May cause flinch."
 	done
 
+ThroatChopDescription:
+	text "Stops foe's sound"
+	next "moves for 2 turns."
+	done
+
 PlasmaFistsDescription:
 	text "Electric punches."
 	next "High crits. Flinch."

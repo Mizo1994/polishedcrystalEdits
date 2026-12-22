@@ -424,7 +424,7 @@ endc
 	jr z, .got_taunt_count
 	ld a, [wEnemyTauntCount]
 .got_taunt_count
-	and a
+	and TAUNT_COUNT_MASK
 	jr z, .not_taunted
 	ld a, BATTLE_VARS_MOVE_CATEGORY
 	call GetBattleVar
@@ -435,6 +435,13 @@ endc
 	jmp EndTurn
 
 .not_taunted
+	; Are we using a sound move after Throat Chop?
+	farcall CheckThroatChopBlocksMove
+	jr nc, .not_throat_chopped
+	call CantMove
+	jr EndTurn
+
+.not_throat_chopped
 	ld a, BATTLE_VARS_STATUS
 	call GetBattleVarAddr
 	bit PAR, [hl]
