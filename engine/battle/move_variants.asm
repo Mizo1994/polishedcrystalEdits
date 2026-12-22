@@ -104,6 +104,7 @@ INCLUDE "data/pokemon/coil_users.asm"
 INCLUDE "data/pokemon/noble_roar_users.asm"
 INCLUDE "data/pokemon/magnet_rise_users.asm"
 INCLUDE "data/pokemon/aromatherapy_users.asm"
+INCLUDE "data/pokemon/flower_trick_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -569,6 +570,20 @@ CheckDireClawSleep::
 	and a
 	ret
 
+CheckUserIsFlowerTrickUser::
+; Carry if the Pokemon using the current move is a Flower Trick user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, FlowerTrickUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 AdjustLoadedMoveStruct::
 ; Apply AdjustBattleMoveType to a move struct that was just loaded with
 ; GetFixedMoveStruct for the Pokemon whose turn it is (AI scoring,
@@ -708,6 +723,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	call z, .PlasmaFists
+	ld a, [wNamedObjectIndex]
+	cp FEINT_ATTACK
+	call z, .FlowerTrick
 	ld a, [wNamedObjectIndex]
 	cp OCTAZOOKA_MIRROR_SHOT
 	call z, .ThroatChop
@@ -1078,6 +1096,16 @@ AdjustBattleMoveType:
 	ld [hl], PLASMA_FISTS_POWER
 	lb de, EFFECT_FLINCH_HIT, 30
 	jp .SetEffect
+
+.FlowerTrick:
+; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
+; critical hit (see AddHighCritStages). Preserves de.
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], FLOWER_TRICK_POWER
+	pop de
+	ret
 
 .ThroatChop:
 ; Octazooka's slot used as Throat Chop (the Dark-type variant): a stronger,
@@ -1478,6 +1506,9 @@ MoveStatVariants:
 	db HEAL_BELL
 	dw AromatherapyUsers
 	db GRASS, 0
+	db FEINT_ATTACK
+	dw FlowerTrickUsers
+	db GRASS, 0
 	db 0
 
 GetMoveVariantStats::
@@ -1772,7 +1803,8 @@ CheckUserIsZippyZapUser::
 
 AddHighCritStages::
 ; Add the move's own critical hit stages to c: 1 for a high critical hit ratio,
-; or enough to guarantee one for Zippy Zap. Preserves b, de and hl.
+; or enough to guarantee one for Zippy Zap and Flower Trick. Preserves b, de and
+; hl.
 	push hl
 	push de
 	push bc
@@ -1785,9 +1817,15 @@ AddHighCritStages::
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	pop bc
+	cp FEINT_ATTACK
+	jr z, .feint_attack
 	cp LICK
 	jr nz, .done
 	call CheckUserIsZippyZapUser
+	jr .check_guaranteed
+.feint_attack
+	call CheckUserIsFlowerTrickUser
+.check_guaranteed
 	jr nc, .done
 	ld c, 3
 .done
@@ -2573,6 +2611,9 @@ GetTempMonMovePower::
 	cp FOUL_PLAY
 	ld b, BODY_PRESS_POWER
 	jr z, .variant
+	cp FEINT_ATTACK
+	ld b, FLOWER_TRICK_POWER
+	jr z, .variant
 	cp PETAL_DANCE_AEROBLAST
 	jr z, .petal_dance
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
@@ -2965,6 +3006,8 @@ MoveNameVariants:
 	dw MagnetRiseUsers, .MagnetRise
 	db HEAL_BELL
 	dw AromatherapyUsers, .Aromatherapy
+	db FEINT_ATTACK
+	dw FlowerTrickUsers, .FlowerTrick
 	db 0
 
 .Transform:   db "Transform@"
@@ -3011,6 +3054,7 @@ MoveNameVariants:
 .MeteorMash:  db "Meteor Mash@"
 .RagingBull:  db "Raging Bull@"
 .PlasmaFists: db "PlasmaFists@"
+.FlowerTrick: db "FlowerTrick@"
 .ShadowBone:  db "Shadow Bone@"
 .AquaCutter:  db "Aqua Cutter@"
 .TripleArrows: db "TripleArrows@"
@@ -3534,6 +3578,11 @@ GetFakeOutFormIndex::
 	ld hl, FirstImpressionUsers
 	jmp GetListMovesFormIndex
 
+GetFeintAttackFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Feint Attack, 1 Flower Trick.
+	ld hl, FlowerTrickUsers
+	jmp GetListMovesFormIndex
+
 GetFoulPlayFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Foul Play, 1 Body Press.
 	ld hl, BodyPressUsers
@@ -4025,6 +4074,10 @@ CheckBattleAnimSubstitution::
 	ld hl, OverdriveUsers
 	jp .check_species_list
 .not_fiery_dance
+	cp FEINT_ATTACK
+	ld de, ANIM_FLOWER_TRICK
+	ld hl, FlowerTrickUsers
+	jp z, .check_species_list
 	cp SCALD
 	ld de, ANIM_SCORCHING_SANDS
 	ld hl, ScorchingSandsUsers

@@ -80,6 +80,14 @@ _CheckContactMove::
 	ld a, SEISMIC_TOSS_NIGHT_SHADE
 	jr .not_shadow_bone
 .not_seismic_toss
+	cp FEINT_ATTACK
+	jr nz, .not_feint_attack
+	; Flower Trick (Feint Attack's slot for FlowerTrickUsers) doesn't make contact
+	farcall CheckUserIsFlowerTrickUser
+	ret c
+	ld a, FEINT_ATTACK
+	jr .not_shadow_bone
+.not_feint_attack
 	cp MYSTIC_FIRE
 	jr nz, .not_mystic_fire
 	; Spirit Break (Mystic Fire's slot for SpiritBreakUsers) makes contact

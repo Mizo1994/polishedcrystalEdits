@@ -1180,6 +1180,11 @@ PlasmaFistsDescription:
 	next "High crits. Flinch."
 	done
 
+FlowerTrickDescription:
+	text "Never misses and"
+	next "always crits."
+	done
+
 LeafBladeDescription:
 	text "Slashes with a leaf"
 	next "blade. High crits."
