@@ -518,15 +518,11 @@ LookupPlayerOBPalette:
 	jr z, .done
 	ld hl, wPlayerOBPalBuffer color 2
 	call .DimColor
-	; the skin tone: light ones get slightly darker, dark ones stay as they are
-	; (and the character's own skin color was already dimmed)
-	call GetPlayerCustomColors
+	; the skin tone, like the outfit color
+	; (the character's own skin color was already dimmed)
 	ld a, c
 	and a
 	jr z, .done
-	cp FIRST_DARK_SKIN_TONE
-	jr nc, .done
-	ld b, PLAYER_OBPAL_DIM_SLIGHT
 	ld hl, wPlayerOBPalBuffer color 1
 	call .DimColor
 
@@ -539,8 +535,7 @@ LookupPlayerOBPalette:
 
 .DimColor:
 ; Dim the color at hl: at night red and green are halved and blue is 3/4,
-; in overcast weather all three are 3/4, and "slight" makes all three 7/8.
-; (b = PLAYER_OBPAL_DIM_*)
+; in overcast weather all three are 3/4. (b = PLAYER_OBPAL_DIM_*)
 	push bc
 	ld a, [hli]
 	ld e, a
@@ -568,20 +563,7 @@ LookupPlayerOBPalette:
 	; dim them
 	ld a, b
 	cp PLAYER_OBPAL_DIM_NITE
-	jr z, .nite
-	cp PLAYER_OBPAL_DIM_SLIGHT
 	jr nz, .overcast
-	ld a, c
-	call .SevenEighths
-	ld c, a
-	ld a, e
-	call .SevenEighths
-	ld e, a
-	ld a, d
-	call .SevenEighths
-	ld d, a
-	jr .join
-.nite
 	srl c
 	srl e
 	jr .dim_blue
@@ -596,7 +578,6 @@ LookupPlayerOBPalette:
 	ld a, d
 	call .ThreeQuarters
 	ld d, a
-.join
 	; hl = ((blue << 10) | (green << 5) | red)
 	ld a, e
 	rrca
@@ -615,19 +596,6 @@ LookupPlayerOBPalette:
 	add a
 	or b
 	ld [hl], a
-	pop bc
-	ret
-
-.SevenEighths:
-; a = a - a / 8
-	push bc
-	ld b, a
-	srl a
-	srl a
-	srl a
-	cpl
-	inc a
-	add b
 	pop bc
 	ret
 
