@@ -672,6 +672,14 @@ GetMovePriority:
 	jr z, .got_priority
 	ld a, ROAR_SPELLBIND
 .regular
+	; Lick's slot has increased priority as Zippy Zap
+	cp LICK
+	jr nz, .not_zippy_zap
+	farcall CheckUserIsZippyZapUser
+	ld a, 2
+	jr c, .got_priority
+	ld a, LICK
+.not_zippy_zap
 	ld hl, MovePriorities
 	ld de, 2
 	call IsInArray

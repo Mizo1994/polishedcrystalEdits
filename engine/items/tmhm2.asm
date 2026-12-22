@@ -354,6 +354,29 @@ PrintMoveDescInBattle:
 	jmp BattleTextbox
 
 GetMoveDesc:
+	; Let's Go partner moves share other moves' slots
+	push bc
+	push de
+	push af
+	farcall GetPartnerMoveIndex
+	jr nc, .not_partner_move
+	pop af
+	ld e, d
+	ld d, 0
+	ld hl, PartnerMoveDescriptions
+	add hl, de
+	add hl, de
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	pop de
+	pop bc
+	ret
+
+.not_partner_move
+	pop af
+	pop de
+	pop bc
 	cp DIG_PHANTOM_FORCE_DIVE
 	jr nz, .not_dig
 	; Dig's slot doubles as Phantom Force

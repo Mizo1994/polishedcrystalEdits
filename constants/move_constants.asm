@@ -364,6 +364,18 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_BLAZE_KICK         ; (Icicle Crash move ID, Blaze Kick users)
 	const ANIM_POWDER_SNOW        ; (Ember move ID, Powder Snow users)
 	const ANIM_TRAILBLAZE         ; (Flame Charge move ID, Trailblaze users)
+	; Let's Go partner moves (see PartnerMoves)
+	const ANIM_ZIPPY_ZAP          ; (LICK move ID)
+	const ANIM_FLOATY_FALL        ; (DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL move ID)
+	const ANIM_SPLISHY_SPLASH     ; (FLASH_CANNON move ID)
+	const ANIM_BOUNCY_BUBBLE      ; (MEGA_DRAIN move ID)
+	const ANIM_BUZZY_BUZZ         ; (INFERNAL_PARADE_BITTER_MALICE move ID)
+	const ANIM_SIZZLY_SLIDE       ; (LOW_KICK move ID)
+	const ANIM_GLITZY_GLOW        ; (EXTRASENSORY move ID)
+	const ANIM_BADDY_BAD          ; (AIR_SLASH move ID)
+	const ANIM_SAPPY_SEED         ; (CRABHAMMER_SHADOW_BONE_AQUA_CUTTER move ID)
+	const ANIM_FREEZY_FROST       ; (FLASH_CANNON move ID)
+	const ANIM_SPARKLY_SWIRL      ; (STRANGE_STEAM move ID)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

@@ -172,4 +172,9 @@ MoveEffectsPointers:
 	dw Spellbind
 	dw Tailwind
 	dw NormalHit ; EFFECT_FOUL_PLAY
+	dw PartnerHit ; EFFECT_GLITZY_GLOW
+	dw PartnerHit ; EFFECT_BADDY_BAD
+	dw PartnerHit ; EFFECT_SAPPY_SEED
+	dw PartnerHit ; EFFECT_FREEZY_FROST
+	dw PartnerHit ; EFFECT_SPARKLY_SWIRL
 	assert_table_length NUM_MOVE_EFECTS

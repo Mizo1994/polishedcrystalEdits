@@ -87,6 +87,7 @@ INCLUDE "data/pokemon/trop_kick_users.asm"
 INCLUDE "data/pokemon/blaze_kick_users.asm"
 INCLUDE "data/pokemon/powder_snow_users.asm"
 INCLUDE "data/pokemon/trailblaze_users.asm"
+INCLUDE "data/pokemon/partner_move_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -328,6 +329,13 @@ CheckUserIsBlazeKickUser::
 	ld hl, BlazeKickUsers
 	jr _CheckMoveUserInList
 
+CheckUserIsInfestationUser::
+; Carry if the Pokemon using the current move is an Infestation user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, InfestationUsers
+	jr _CheckMoveUserInList
+
 CheckUserIsTropKickUser::
 ; Carry if the Pokemon using the current move is a Trop Kick user.
 ; Preserves bc, de and hl.
@@ -530,6 +538,9 @@ AdjustBattleMoveType:
 	call GetMoveVariantStats
 	ret nc
 	ld a, [wNamedObjectIndex]
+	call .PartnerMove
+	jp c, .set_type
+	ld a, [wNamedObjectIndex]
 	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	call z, .Overdrive
 	ld a, [wNamedObjectIndex]
@@ -580,6 +591,7 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp EMBER
 	call z, .PowderSnow
+.set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVarAddr
@@ -593,6 +605,30 @@ AdjustBattleMoveType:
 	call GetBattleVarAddr
 	pop af
 	ld [hl], a
+	ret
+
+.PartnerMove:
+; Give a Let's Go partner move its own effect and chance. Returns carry if the
+; move is one. Preserves de.
+	push de
+	call FindPartnerMove
+	jr nc, .not_partner_move
+	ld a, [hli]
+	ld d, a
+	ld e, [hl]
+	push de
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	pop de
+	ld [hl], d
+	push de
+	ld de, MOVE_CHANCE - MOVE_EFFECT
+	add hl, de
+	pop de
+	ld [hl], e
+	scf
+.not_partner_move
+	pop de
 	ret
 
 .LuminaCrash:
@@ -1086,6 +1122,39 @@ MoveStatVariants:
 	db EMBER
 	dw PowderSnowUsers
 	db ICE, 0
+	db LICK
+	dw PikachuPartnerMoveUsers
+	db ELECTRIC, 0
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw PikachuPartnerMoveUsers
+	db FLYING, 95
+	db FLASH_CANNON
+	dw PikachuPartnerMoveUsers
+	db WATER, 0
+	db MEGA_DRAIN
+	dw EeveePartnerMoveUsers
+	db WATER, 0
+	db INFERNAL_PARADE_BITTER_MALICE
+	dw EeveePartnerMoveUsers
+	db ELECTRIC, 0
+	db LOW_KICK
+	dw EeveePartnerMoveUsers
+	db FIRE, 0
+	db EXTRASENSORY
+	dw EeveePartnerMoveUsers
+	db PSYCHIC, 0
+	db AIR_SLASH
+	dw EeveePartnerMoveUsers
+	db DARK, 0
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	dw EeveePartnerMoveUsers
+	db GRASS, 90
+	db FLASH_CANNON
+	dw EeveePartnerMoveUsers
+	db ICE, 0
+	db STRANGE_STEAM
+	dw EeveePartnerMoveUsers
+	db FAIRY, 0
 	db 0
 
 GetMoveVariantStats::
@@ -1282,6 +1351,131 @@ CheckUserIsWorkUpUser::
 	ld hl, WorkUpUsers
 	jmp GetSpeciesAndFormIndexFromHL
 
+PartnerMoves:
+; Let's Go partner moves. Their names, types and accuracies are in
+; MoveNameVariants and MoveStatVariants. In the order of
+; PartnerMoveDescriptions.
+	table_width PARTNER_MOVE_LENGTH
+MACRO partner_move
+; slot, users, effect, effect chance, animation
+	db \1
+	dw \2
+	db \3, \4
+	dw \5
+ENDM
+	partner_move LICK, PikachuPartnerMoveUsers, EFFECT_NORMAL_HIT, 0, ANIM_ZIPPY_ZAP
+	partner_move DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, PikachuPartnerMoveUsers, EFFECT_FLINCH_HIT, 30, ANIM_FLOATY_FALL
+	partner_move FLASH_CANNON, PikachuPartnerMoveUsers, EFFECT_PARALYZE_HIT, 30, ANIM_SPLISHY_SPLASH
+	partner_move MEGA_DRAIN, EeveePartnerMoveUsers, EFFECT_LEECH_HIT, 0, ANIM_BOUNCY_BUBBLE
+	partner_move INFERNAL_PARADE_BITTER_MALICE, EeveePartnerMoveUsers, EFFECT_PARALYZE_HIT, 100, ANIM_BUZZY_BUZZ
+	partner_move LOW_KICK, EeveePartnerMoveUsers, EFFECT_SACRED_FIRE, 100, ANIM_SIZZLY_SLIDE
+	partner_move EXTRASENSORY, EeveePartnerMoveUsers, EFFECT_GLITZY_GLOW, 0, ANIM_GLITZY_GLOW
+	partner_move AIR_SLASH, EeveePartnerMoveUsers, EFFECT_BADDY_BAD, 0, ANIM_BADDY_BAD
+	partner_move CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, EeveePartnerMoveUsers, EFFECT_SAPPY_SEED, 0, ANIM_SAPPY_SEED
+	partner_move FLASH_CANNON, EeveePartnerMoveUsers, EFFECT_FREEZY_FROST, 0, ANIM_FREEZY_FROST
+	partner_move STRANGE_STEAM, EeveePartnerMoveUsers, EFFECT_SPARKLY_SWIRL, 0, ANIM_SPARKLY_SWIRL
+	assert_table_length NUM_PARTNER_MOVES
+	db 0 ; end
+
+FindPartnerMove:
+; input: a = move, c = species, b = form
+; output: carry if this Pokemon uses the move as a Let's Go partner move, with
+; hl = its effect in PartnerMoves and d = its index there. Preserves bc.
+	ld hl, PartnerMoves
+	ld d, 0
+	ld e, a
+.next
+	ld a, [hl]
+	and a
+	ret z
+	cp e
+	jr nz, .skip
+	push hl
+	push bc
+	inc hl
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	call GetSpeciesAndFormIndexFromHL ; clobbers bc
+	pop bc
+	pop hl
+	jr c, .found
+.skip
+	inc d
+	ld a, PARTNER_MOVE_LENGTH
+	add l
+	ld l, a
+	jr nc, .next
+	inc h
+	jr .next
+.found
+	inc hl
+	inc hl
+	inc hl
+	scf
+	ret
+
+CheckUserMoveIsPartnerMove::
+; Carry if the current move is a Let's Go partner move for its user, so
+; properties of the slot's own move (a bullet, slicing or launcher move) don't
+; apply. Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld a, BATTLE_VARS_MOVE_ANIM
+	push bc
+	call GetBattleVar
+	pop bc
+	call FindPartnerMove
+	pop bc
+	pop de
+	pop hl
+	ret
+
+GetPartnerMoveIndex::
+; Uses wListMovesSpecies/Form. a = move. Returns carry if it's a Let's Go partner
+; move for that Pokemon, with d = its index in PartnerMoves.
+	push af
+	ld a, [wListMovesSpecies]
+	ld c, a
+	ld a, [wListMovesForm]
+	ld b, a
+	pop af
+	jr FindPartnerMove
+
+CheckUserIsZippyZapUser::
+; Carry if the Pokemon using the current move uses Lick's slot as Zippy Zap.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, PikachuPartnerMoveUsers
+	jmp _CheckMoveUserInList
+
+AddHighCritStages::
+; Add the move's own critical hit stages to c: 1 for a high critical hit ratio,
+; or enough to guarantee one for Zippy Zap. Preserves b, de and hl.
+	push hl
+	push de
+	push bc
+	call CheckHighCritMove
+	pop bc
+	jr nc, .not_high_crit
+	inc c
+.not_high_crit
+	push bc
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	pop bc
+	cp LICK
+	jr nz, .done
+	call CheckUserIsZippyZapUser
+	jr nc, .done
+	ld c, 3
+.done
+	pop de
+	pop hl
+	ret
+
 INCLUDE "data/moves/critical_hit_moves.asm"
 
 CheckHighCritMove::
@@ -1300,6 +1494,11 @@ CheckHighCritMove::
 	jmp z, CheckUserIsBlazeKickUser
 	cp PETAL_DANCE_AEROBLAST
 	jmp z, CheckUserIsAeroblastUser
+	call CheckUserMoveIsPartnerMove
+	ccf
+	ret nc
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
 	push af
 	ld hl, CriticalHitMoves
 	call IsInByteArray
@@ -1327,13 +1526,15 @@ CheckHighCritMove::
 
 CheckUserUsesTripleArrows:
 ; Carry if the current move is Crabhammer's slot used for a move with the 30%
-; flinch chance: Triple Arrows and plain Crabhammer, but not Shadow Bone or
-; Aqua Cutter. High Horsepower users also get carry here;
+; flinch chance: Triple Arrows and plain Crabhammer, but not Shadow Bone,
+; Aqua Cutter or Sappy Seed. High Horsepower users also get carry here;
 ; their chance is 20% (see BattleCommand_posthiteffects).
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jr nz, .no
+	call CheckUserMoveIsPartnerMove ; Sappy Seed
+	jr c, .no
 	call GetMoveUserSpeciesForm
 	ld hl, TripleArrowsUsers
 	push bc
@@ -1513,7 +1714,8 @@ CheckUserMoveIsSound::
 ; sound moves unless the user uses them as Hypnosis, Confuse Ray or Sweet Kiss.
 ; Quiver Dance's slot is a sound move only as Wyvern Cry, Fiery Dance's only as
 ; Overdrive, and Future Sight's only as Boomburst.
-; Roar's slot is one except as Spellbind.
+; Roar's slot is one except as Spellbind, and Infernal Parade's is one only as
+; Buzzy Buzz.
 ; Preserves bc, de and hl.
 	push hl
 	push de
@@ -1530,6 +1732,8 @@ CheckUserMoveIsSound::
 	jr z, .roar
 	cp FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	jr z, .future_sight
+	cp INFERNAL_PARADE_BITTER_MALICE
+	jr z, .infernal_parade
 	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	jr nz, .not_quiver_dance
 	call .GetUserSpecies
@@ -1562,6 +1766,13 @@ CheckUserMoveIsSound::
 .future_sight
 	call .GetUserSpecies
 	ld hl, BoomburstUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr .done
+
+.infernal_parade
+	; Infernal Parade's slot is a sound move only as Buzzy Buzz
+	call .GetUserSpecies
+	ld hl, EeveePartnerMoveUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr .done
 
@@ -2165,6 +2376,28 @@ MoveNameVariants:
 	dw BlazeKickUsers, .BlazeKick
 	db EMBER
 	dw PowderSnowUsers, .PowderSnow
+	db LICK
+	dw PikachuPartnerMoveUsers, .ZippyZap
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw PikachuPartnerMoveUsers, .FloatyFall
+	db FLASH_CANNON
+	dw PikachuPartnerMoveUsers, .SplishySplash
+	db MEGA_DRAIN
+	dw EeveePartnerMoveUsers, .BouncyBubble
+	db INFERNAL_PARADE_BITTER_MALICE
+	dw EeveePartnerMoveUsers, .BuzzyBuzz
+	db LOW_KICK
+	dw EeveePartnerMoveUsers, .SizzlySlide
+	db EXTRASENSORY
+	dw EeveePartnerMoveUsers, .GlitzyGlow
+	db AIR_SLASH
+	dw EeveePartnerMoveUsers, .BaddyBad
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	dw EeveePartnerMoveUsers, .SappySeed
+	db FLASH_CANNON
+	dw EeveePartnerMoveUsers, .FreezyFrost
+	db STRANGE_STEAM
+	dw EeveePartnerMoveUsers, .SparklySwirl
 	db 0
 
 .Transform:   db "Transform@"
@@ -2237,6 +2470,17 @@ MoveNameVariants:
 .TropKick:    db "Trop Kick@"
 .BlazeKick:   db "Blaze Kick@"
 .PowderSnow:  db "Powder Snow@"
+.ZippyZap: db "Zippy Zap@"
+.FloatyFall: db "Floaty Fall@"
+.SplishySplash: db "SplishSplash@"
+.BouncyBubble: db "BouncyBubble@"
+.BuzzyBuzz: db "Buzzy Buzz@"
+.SizzlySlide: db "Sizzly Slide@"
+.GlitzyGlow: db "Glitzy Glow@"
+.BaddyBad: db "Baddy Bad@"
+.SappySeed: db "Sappy Seed@"
+.FreezyFrost: db "Freezy Frost@"
+.SparklySwirl: db "SparklySwirl@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
 .BulletPunch: db "Bullet Punch@"
@@ -2740,6 +2984,18 @@ CheckBattleAnimSubstitution::
 	and a
 	ret nz
 
+	call GetMoveUserSpeciesForm
+	ld a, [wFXAnimIDLo]
+	call FindPartnerMove
+	jr nc, .not_partner_move
+	inc hl
+	inc hl
+	ld a, [hli]
+	ld [wFXAnimIDLo], a
+	ld a, [hl]
+	ld [wFXAnimIDHi], a
+	ret
+.not_partner_move
 	ld a, [wFXAnimIDLo]
 	cp GROWTH_WORK_UP
 	ld de, ANIM_WORK_UP

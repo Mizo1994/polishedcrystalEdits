@@ -1038,6 +1038,11 @@ DestinyBondEffectText:
 	cont "opponent with it!"
 	prompt
 
+TeamStatusCuredText:
+	text "The team's status"
+	line "was cured!"
+	prompt
+
 BellChimedText:
 	text "A bell chimed!"
 	line ""

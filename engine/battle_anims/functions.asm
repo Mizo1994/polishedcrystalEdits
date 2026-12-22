@@ -121,6 +121,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_CircleThenCloseIn
 	dw BattleAnimFunction_MoveWaveToTargetFromParam
 	dw BattleAnimFunction_TailwindFeather
+	dw BattleAnimFunction_SwayToTarget
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -3691,6 +3692,34 @@ BattleAnimFunction_TailwindFeather:
 	inc [hl]
 	inc [hl]
 	ld d, $8
+	farcall Sine
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	ret
+
+BattleAnimFunction_SwayToTarget:
+; Floats slowly from the user to the target, swaying up and down, and
+; disappears on arrival
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	ld a, [hl]
+	cp $88
+	jmp nc, FarDeinitBattleAnimation
+	inc [hl]
+	; move up 1 pixel every other frame
+	rrca
+	jr nc, .sway
+	ld hl, BATTLEANIMSTRUCT_YCOORD
+	add hl, bc
+	dec [hl]
+.sway
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	inc [hl]
+	ld d, $e
 	farcall Sine
 	ld hl, BATTLEANIMSTRUCT_YOFFSET
 	add hl, bc

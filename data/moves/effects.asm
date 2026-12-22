@@ -2437,3 +2437,27 @@ ToxicThreadEffect:
 	loweroppstat $10 | SPEED
 	toxicthread
 	endmove
+
+PartnerHit:
+; Eevee's partner moves that do something extra after the hit (see
+; PartnerHitEffect).
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	partnerhit
+	postfainteffects
+	posthiteffects
+	endmove

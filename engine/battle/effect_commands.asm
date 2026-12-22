@@ -1258,15 +1258,10 @@ BattleCommand_critical:
 	inc c
 
 .CheckCritical:
-	push bc
-	farcall CheckHighCritMove
-	pop bc
-	jr nc, .ScopeLens
+; +1 critical level for high crit moves, guaranteed for Zippy Zap
+	farcall AddHighCritStages
 
-; +1 critical level
-	inc c
-
-.ScopeLens:
+; Scope Lens
 	push bc
 	call GetUserItem
 	ld a, b
@@ -5318,6 +5313,15 @@ SapHealth:
 	ld c, l
 
 .skip_draining_kiss
+	; Bouncy Bubble (Mega Drain's slot) drains 100%
+	cp MEGA_DRAIN
+	jr nz, .skip_bouncy_bubble
+	farcall CheckUserMoveIsPartnerMove
+	jr nc, .skip_bouncy_bubble
+	sla c
+	rl b
+
+.skip_bouncy_bubble
 	call GetHPAbsorption
 
 	; check for Liquid Ooze
@@ -7041,11 +7045,11 @@ CheckSheerForceNegation:
 	call GetTrueUserIgnorableAbility
 	cp SHEER_FORCE
 	ret nz
-	; Drill Peck's slot only has a secondary effect as Meteor Mash or
+	; Drill Peck's effect only has a secondary effect as Meteor Mash or
 	; Raging Bull
-	ld a, BATTLE_VARS_MOVE
+	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
-	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	cp EFFECT_DRILL_PECK
 	jr nz, .not_drill_peck
 	farcall CheckUserIsMeteorMashUser
 	jr c, .not_drill_peck

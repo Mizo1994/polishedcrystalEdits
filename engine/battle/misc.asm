@@ -22,7 +22,7 @@ _CheckContactMove::
 	ld a, ROCK_THROW_VINE_WHIP
 	jmp nc, .not_shadow_bone
 	ld a, STOMP_DIRE_CLAW
-	jr .not_shadow_bone
+	jp .not_shadow_bone
 .not_rock_throw
 	cp ICE_SHARD_BULLET_PUNCH
 	jr nz, .not_ice_shard
@@ -40,8 +40,10 @@ _CheckContactMove::
 .not_ice_shard
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jr nz, .not_crabhammer
-	; Shadow Bone, Triple Arrows and Aqua Cutter (Crabhammer's slot for their
-	; users) don't make contact
+	; Shadow Bone, Triple Arrows, Aqua Cutter and Sappy Seed (Crabhammer's slot
+	; for their users) don't make contact
+	farcall CheckUserMoveIsPartnerMove
+	ret c
 	farcall CheckUserIsShadowBoneUser
 	ret c
 	farcall CheckUserIsTripleArrowsUser
@@ -93,6 +95,15 @@ _CheckContactMove::
 	ld a, ICICLE_CRASH
 	jr .not_shadow_bone
 .not_icicle_crash
+	cp FIRE_SPIN_INFESTATION
+	jr nz, .not_fire_spin
+	; Infestation (Fire Spin's slot for InfestationUsers) makes contact
+	farcall CheckUserIsInfestationUser
+	ccf
+	ret nc
+	ld a, FIRE_SPIN_INFESTATION
+	jr .not_shadow_bone
+.not_fire_spin
 	cp FLAME_CHARGE_ESPER_WING
 	jr nz, .not_shadow_bone
 	; Esper Wing (Flame Charge's slot for EsperWingUsers) doesn't make contact
