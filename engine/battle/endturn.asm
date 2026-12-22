@@ -54,6 +54,8 @@ HandleBetweenTurnEffects:
 	call HandleRoost
 	call HandleReflect
 	call HandleLightScreen
+	call HandleAuroraVeil
+	call HandleSpellWard
 	call HandleSafeguard
 	call HandleMist
 	call HandleDragonCheer
@@ -1116,6 +1118,20 @@ HandleReflect:
 	ld de, BattleText_ReflectFaded
 	jr DecrementLowNibble
 
+HandleSpellWard:
+	call SetFastestTurn
+	call .do_it
+	call SwitchTurn
+
+.do_it
+	call GetTurnAndPlacePrefix
+	ld hl, wPlayerWards
+	jr z, .got_wards
+	ld hl, wEnemyWards
+.got_wards
+	ld de, BattleText_SpellWardFaded
+	jr DecrementLowNibble
+
 HandleSafeguard:
 	call SetFastestTurn
 	call .do_it
@@ -1137,7 +1153,7 @@ DecrementLowNibble:
 	dec [hl]
 	dec a
 	ret nz
-	jr PrintTextAfterNibbleTick
+	jmp PrintTextAfterNibbleTick
 
 HandleDragonCheer:
 	call SetFastestTurn
@@ -1187,6 +1203,20 @@ HandleLightScreen:
 	ld hl, wEnemyScreens
 .got_screens
 	ld de, BattleText_LightScreenFell
+	jr DecrementHighNibble
+
+HandleAuroraVeil:
+	call SetFastestTurn
+	call .do_it
+	call SwitchTurn
+
+.do_it
+	call GetTurnAndPlacePrefix
+	ld hl, wPlayerWards
+	jr z, .got_wards
+	ld hl, wEnemyWards
+.got_wards
+	ld de, BattleText_AuroraVeilFaded
 	jr DecrementHighNibble
 
 HandleMist:

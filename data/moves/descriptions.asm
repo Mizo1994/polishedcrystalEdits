@@ -691,6 +691,11 @@ BulkUpDescription:
 	next "Atk and Def."
 	done
 
+CoilDescription:
+	text "Raises Attack,"
+	next "Defense, accuracy."
+	done
+
 CalmMindDescription:
 	text "Raises the user's"
 	next "Sp.Atk and Sp.Def."
@@ -769,6 +774,16 @@ SafeguardDescription:
 ReflectDescription:
 	text "Raises Defense"
 	next "with a barrier."
+	done
+
+SpellWardDescription:
+	text "Ups special damage,"
+	next "resists it 5 turns."
+	done
+
+AuroraVeilDescription:
+	text "In hail, weakens"
+	next "all foes' attacks."
 	done
 
 LightScreenDescription:

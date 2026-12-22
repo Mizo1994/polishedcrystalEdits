@@ -306,6 +306,12 @@ DEF HAZARDS_DRAGON_CHEER EQU %00000111 ; not a hazard: turns of Dragon Cheer lef
 DEF SCREENS_REFLECT      EQU %00001111
 DEF SCREENS_LIGHT_SCREEN EQU %11110000
 
+; wPlayerWards or wEnemyWards bit masks (stackable)
+DEF WARDS_SPELL_WARD  EQU %00001111
+DEF WARDS_AURORA_VEIL EQU %11110000
+
+DEF SPELL_WARD_TURNS EQU 5 ; including the turn it is used
+
 ; wPlayerGuards or wEnemyGuards bit masks (stackable)
 DEF GUARD_SAFEGUARD EQU %00001111
 DEF GUARD_MIST      EQU %11110000

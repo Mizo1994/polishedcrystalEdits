@@ -885,6 +885,15 @@ BulkUp:
 	forceraisestat DEFENSE
 	endmove
 
+Coil:
+	checkobedience
+	usedmovetext
+	doturn
+	forceraisestat ATTACK
+	forceraisestat DEFENSE
+	forceraisestat ACCURACY
+	endmove
+
 CalmMind:
 	checkobedience
 	usedmovetext
@@ -1116,6 +1125,13 @@ Tailwind:
 	usedmovetext
 	doturn
 	tailwind
+	endmove
+
+Ward:
+	checkobedience
+	usedmovetext
+	doturn
+	ward
 	endmove
 
 Screen:

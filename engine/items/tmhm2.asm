@@ -885,6 +885,17 @@ GetMoveDesc:
 	ret
 
 .not_captivate
+	cp BULK_UP
+	jr nz, .not_bulk_up
+	; Bulk Up's slot doubles as Coil
+	farcall GetBulkUpFormIndex
+	and a
+	ld hl, BulkUpDescription
+	ret z
+	ld hl, CoilDescription
+	ret
+
+.not_bulk_up
 	cp GIGA_DRAIN_PARABOLIC_CHARGE
 	jr nz, .not_giga_drain
 	; Giga Drain's slot doubles as Parabolic Charge
@@ -932,6 +943,28 @@ GetMoveDesc:
 	ret
 
 .not_roar
+	cp AMNESIA
+	jr nz, .not_amnesia
+	; Amnesia's slot doubles as Spell Ward
+	farcall GetRoarFormIndex ; Spell Ward users are the Spellbind users
+	and a
+	ld hl, AmnesiaDescription
+	ret z
+	ld hl, SpellWardDescription
+	ret
+
+.not_amnesia
+	cp FORESIGHT
+	jr nz, .not_foresight
+	; Foresight's slot doubles as Aurora Veil
+	farcall GetForesightFormIndex
+	and a
+	ld hl, ForesightDescription
+	ret z
+	ld hl, AuroraVeilDescription
+	ret
+
+.not_foresight
 	cp METRO_TRANSFORM
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR

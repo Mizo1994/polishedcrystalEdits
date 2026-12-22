@@ -50,6 +50,8 @@ AI_Redundant:
 	dbw EFFECT_ROOST,         .Roost
 	dbw EFFECT_TRICK_ROOM,    .TrickRoom
 	dbw EFFECT_TAILWIND,      .Tailwind
+	dbw EFFECT_SPELL_WARD,    .SpellWard
+	dbw EFFECT_AURORA_VEIL,   .AuroraVeil
 	dbw EFFECT_DESTINY_BOND,  .DestinyBond
 	dbw EFFECT_FAKE_OUT,      .FakeOut
 	dbw EFFECT_FIRST_IMPRESSION, .FakeOut
@@ -172,6 +174,20 @@ AI_Redundant:
 .Tailwind:
 	ld a, [wEnemyTailwindCount]
 	and SIDE_TAILWIND
+	ret
+
+.SpellWard:
+	ld a, [wEnemyWards]
+	and WARDS_SPELL_WARD
+	ret
+
+.AuroraVeil:
+	; only works in hail
+	call GetWeatherAfterCloudNine
+	cp WEATHER_HAIL
+	ret nz
+	ld a, [wEnemyWards]
+	and WARDS_AURORA_VEIL
 	ret
 
 .Safeguard:
