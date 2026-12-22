@@ -138,7 +138,7 @@ BattleAnimFrameData:
 	dw .Frameset_8e ; 8e
 	dw .Frameset_8f ; 8f
 	dw .Frameset_Gear ; 90 (Shift Gear)
-	dw .Frameset_SoundWave ; 91 (Boomburst)
+	dw .Frameset_91 ; 91
 	dw .Frameset_92 ; 92
 	dw .Frameset_ShockWaveSparks ; 93 (Shock Wave)
 	dw .Frameset_CosmicPowerBG ; 94 (Wish)
@@ -1163,11 +1163,8 @@ rept 4
 endr
 	battleoamdelete
 
-.Frameset_SoundWave:
-	; a wave of sound that grows as it travels
-	battleoamframe BATTLEANIMOAMSET_SOUND_WAVE_SMALL,  4
-	battleoamframe BATTLEANIMOAMSET_SOUND_WAVE_MEDIUM,  7
-	battleoamframe BATTLEANIMOAMSET_SOUND_WAVE_HUGE, 32
+.Frameset_91:
+	battleoamframe BATTLEANIMOAMSET_B3,  8, B_OAM_YFLIP
 	battleoamend
 
 .Frameset_92:

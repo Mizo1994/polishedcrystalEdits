@@ -5996,4 +5996,126 @@ Sfx_SpellbindHurt:
 	noise_note 24, 11, 2, 50
 	sound_ret
 
+
+Sfx_BoomburstRiff:
+; Punk rock at full volume: a distorted power chord riff (root, fifth and a bass
+; an octave down) hammered over a fast beat. Every step is six frames.
+	channel_count 4
+	channel 5, .Ch5
+	channel 6, .Ch6
+	channel 7, .Ch7
+	channel 8, .Ch8
+
+.Ch5:
+	toggle_sfx
+	duty_cycle_pattern 2, 1, 2, 0
+	note_type 1, 15, 7
+	octave 2
+	sound_call .Riff
+	sound_ret
+
+.Ch6:
+	toggle_sfx
+	duty_cycle_pattern 1, 2, 0, 2
+	pitch_offset 2
+	note_type 1, 15, 7
+	transpose 0, 7
+	octave 2
+	sound_call .Riff
+	sound_ret
+
+.Ch7:
+	toggle_sfx
+	note_type 1, 1, 5
+	octave 2
+	sound_call .Riff
+	sound_ret
+
+.Riff:
+	note E_, 6
+	note E_, 6
+	note E_, 6
+	note G_, 12
+	note E_, 6
+	note A_, 12
+	note E_, 6
+	note E_, 6
+	note E_, 6
+	note A#, 12
+	note A_, 6
+	note G_, 12
+	sound_ret
+
+.Ch8:
+	sound_call .Beat
+	sound_call .Beat
+.Beat:
+	noise_note 5, 15, 1, 108 ; kick
+	noise_note 5, 11, 1, 17  ; hi-hat
+	noise_note 5, 15, 2, 65  ; snare
+	noise_note 5, 15, 1, 108 ; kick
+	noise_note 5, 15, 1, 108 ; kick
+	noise_note 5, 15, 2, 65  ; snare
+	sound_ret
+
+
+Sfx_BoomburstSlam:
+; The last chord of the riff: six drum hits, one for each blast, then a crash
+; cymbal, while the guitars ring out and dive.
+	channel_count 4
+	channel 5, .Ch5
+	channel 6, .Ch6
+	channel 7, .Ch7
+	channel 8, .Ch8
+
+.Ch5:
+	toggle_sfx
+	duty_cycle_pattern 2, 1, 2, 0
+	note_type 1, 15, 0
+	octave 2
+	note E_, 16
+	note E_, 16
+	note E_, 4
+	volume_envelope 15, 5
+	pitch_slide 30, 1, E_
+	note E_, 16
+	note E_, 16
+	sound_ret
+
+.Ch6:
+	toggle_sfx
+	duty_cycle_pattern 1, 2, 0, 2
+	pitch_offset 2
+	note_type 1, 15, 0
+	octave 2
+	note B_, 16
+	note B_, 16
+	note B_, 4
+	volume_envelope 15, 5
+	pitch_slide 30, 1, B_
+	note B_, 16
+	note B_, 16
+	sound_ret
+
+.Ch7:
+	toggle_sfx
+	note_type 1, 1, 5
+	octave 2
+	note E_, 16
+	note E_, 16
+	note E_, 16
+	volume_envelope 2, 5
+	note E_, 12
+	sound_ret
+
+.Ch8:
+	noise_note 5, 15, 1, 108
+	noise_note 5, 15, 2, 65
+	noise_note 5, 15, 1, 108
+	noise_note 5, 15, 2, 65
+	noise_note 5, 15, 1, 108
+	noise_note 5, 15, 2, 65
+	noise_note 40, 15, 5, 17 ; crash
+	sound_ret
+
 ENDSECTION

@@ -420,7 +420,6 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_SPELLBIND_LIGHT_BURN
 	const ANIM_OBJ_GEAR_CW
 	const ANIM_OBJ_GEAR_CCW
-	const ANIM_OBJ_SOUND_WAVE
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -813,9 +812,8 @@ DEF BATTLEANIMFRAMESET_GRASSWHISTLE_LEAF EQU BATTLEANIMFRAMESET_B1
 DEF BATTLEANIMFRAMESET_SPELLBIND_WAND EQU BATTLEANIMFRAMESET_53
 DEF BATTLEANIMFRAMESET_SPELLBIND_CIRCLE EQU BATTLEANIMFRAMESET_55
 DEF BATTLEANIMFRAMESET_SPELLBIND_LIGHT EQU BATTLEANIMFRAMESET_62
-; 90 and 91 were only reachable from the unused Lock-On object
+; 90 was only reachable from the unused Lock-On object
 DEF BATTLEANIMFRAMESET_GEAR EQU BATTLEANIMFRAMESET_90
-DEF BATTLEANIMFRAMESET_SOUND_WAVE EQU BATTLEANIMFRAMESET_91
 
 ; Frameset IDs must fit in one byte. These framesets had the same frames as an
 ; existing one, so they share its ID instead of taking a slot of their own.
@@ -1147,9 +1145,6 @@ DEF BATTLEANIMFRAMESET_4A EQU BATTLEANIMFRAMESET_4B
 	const BATTLEANIMOAMSET_GEAR_1
 	const BATTLEANIMOAMSET_GEAR_2
 	const BATTLEANIMOAMSET_GEAR_3
-	const BATTLEANIMOAMSET_SOUND_WAVE_SMALL
-	const BATTLEANIMOAMSET_SOUND_WAVE_MEDIUM
-	const BATTLEANIMOAMSET_SOUND_WAVE_HUGE
 DEF NUM_BATTLEANIMOAMSETS EQU const_value
 
 ; DoBattleBGEffectFunction.BattleBGEffects indexes (see engine/battle_anims/bg_effects.asm)
@@ -1313,7 +1308,6 @@ DEF NUM_ANIM_BGS EQU const_value - 1
 	const ANIM_GFX_LUMINA_CRASH
 	const ANIM_GFX_SPELLBIND
 	const ANIM_GFX_GEAR
-	const ANIM_GFX_SOUND_WAVE
 DEF NUM_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)

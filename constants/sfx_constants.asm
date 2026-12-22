@@ -223,4 +223,6 @@
 	const SFX_SPELLBIND_CAST              ; d9
 	const SFX_SPELLBIND_SEAL              ; da
 	const SFX_SPELLBIND_HURT              ; db
+	const SFX_BOOMBURST_RIFF              ; dc
+	const SFX_BOOMBURST_SLAM              ; dd
 DEF NUM_SFX EQU const_value
