@@ -4282,6 +4282,25 @@ BattleAnim2_ShackleShot:
 	anim_bgp $e4
 	anim_ret
 
+BattleAnim2_ShackleShotHurt:
+	; the chains appear around the target and pull tight
+	anim_1gfx ANIM_GFX_CHAIN
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_PURPLE
+	anim_sound 0, 1, SFX_SHARPEN
+	anim_obj ANIM_OBJ_SHACKLE_CHAIN, 132, 68, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_SHACKLE_CHAIN, 132, 58, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_SHACKLE_CHAIN, 132, 48, $0
+	anim_wait 10
+	anim_sound 0, 1, SFX_BIND
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
+	anim_incobj 1
+	anim_incobj 2
+	anim_incobj 3
+	anim_wait 40
+	anim_ret
+
 BattleAnim2_TailGlow:
 	; Quiver Dance's slot for Tail Glow users: in the dark, a light on the user
 	; blinks three times, then stays lit as energy rises from its flashing body

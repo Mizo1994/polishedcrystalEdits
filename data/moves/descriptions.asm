@@ -812,8 +812,8 @@ ShadowBoneDescription:
 	done
 
 ShackleShotDescription:
-	text "Pins the shadow. No"
-	next "fleeing, switching."
+	text "Chains hurt and"
+	next "bind for good."
 	done
 
 AquaCutterDescription:

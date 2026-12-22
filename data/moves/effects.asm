@@ -1809,7 +1809,8 @@ LuminaCrashEffect:
 
 TrapTargetHit:
 ; Crabhammer's slot for Shackle Shot users (see AdjustBattleMoveType): the
-; target can't flee or switch out afterwards.
+; target can't flee or switch out afterwards. Its chains also hurt it
+; each turn for as long as Wrap does.
 	checkobedience
 	usedmovetext
 	doturn
@@ -1827,6 +1828,7 @@ TrapTargetHit:
 	criticaltext
 	supereffectivetext
 	postfainteffects
+	traptarget
 	effectchance
 	arenatraphit
 	posthiteffects

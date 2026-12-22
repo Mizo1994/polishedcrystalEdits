@@ -394,6 +394,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_AROMATHERAPY       ; (Heal Bell move ID, Aromatherapy users)
 	const ANIM_PLASMA_FISTS       ; (Drill Peck move ID, Plasma Fists users)
 	const ANIM_SHACKLE_SHOT       ; (Crabhammer move ID, Shackle Shot users)
+	const ANIM_SHACKLE_SHOT_HURT  ; Shackle Shot's chains hurting each turn
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

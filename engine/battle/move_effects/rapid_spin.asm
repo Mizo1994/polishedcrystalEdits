@@ -55,5 +55,17 @@ BattleCommand_clearhazards:
 	ret z
 	xor a
 	ld [de], a
+	; breaking out of Shackle Shot's chains also ends their hold
+	dec de
+	dec de
+	assert wPlayerWrapCount - 2 == wPlayerTrappingMove
+	assert wEnemyWrapCount - 2 == wEnemyTrappingMove
+	ld a, [de]
+	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	jr nz, .released
+	ld a, BATTLE_VARS_SUBSTATUS2_OPP
+	call GetBattleVarAddr
+	res SUBSTATUS_CANT_RUN, [hl]
+.released
 	ld hl, ReleasedByText
 	jmp StdBattleTextbox
