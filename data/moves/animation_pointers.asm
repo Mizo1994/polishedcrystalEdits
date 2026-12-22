@@ -72,7 +72,7 @@ BattleAnimations::
 	fardw BattleAnim_LowKick
 	fardw BattleAnim_Counter
 	fardw BattleAnim_SeismicToss
-	fardw BattleAnim_Strength
+	fardw2 BattleAnim2_Strength
 	fardw BattleAnim_Absorb
 	fardw BattleAnim_MegaDrain
 	fardw BattleAnim_LeechSeed
