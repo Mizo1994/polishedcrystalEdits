@@ -35,7 +35,7 @@ BattleCommand_sleeptalk:
 	push hl
 	push de
 	push bc
-	farcall GetMoveEffect
+	farcall GetUserMoveEffect
 	ld hl, SleepTalkExcepts
 	call IsInByteArray
 	pop bc

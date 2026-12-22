@@ -211,7 +211,6 @@ AI_TryItem:
 
 	inc a
 	ld [wEnemyGoesFirst], a
-	ld [wEnemyUsingItem], a
 
 	scf
 	ret

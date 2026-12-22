@@ -1537,6 +1537,16 @@ QuiverDanceDescription:
 	next "Sp.Def, and Speed."
 	done
 
+HeatWaveDescription:
+	text "Exhales hot breath"
+	next "that may burn."
+	done
+
+FocusPunchDescription:
+	text "Strikes last. Fails"
+	next "if the user is hit."
+	done
+
 TailGlowDescription:
 	text "Flashing light that"
 	next "vastly ups Sp.Atk."

@@ -9,3 +9,6 @@ BattleCommand_partingshot:
 
 BattleCommand_strengthsap:
 	farjp StrengthSapEffect
+
+BattleCommand_focuspunch:
+	farjp FocusPunchEffect

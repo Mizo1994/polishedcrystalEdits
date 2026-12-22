@@ -379,6 +379,8 @@ endc
 	fardw2 BattleAnim2_EerieImpulse
 	fardw2 BattleAnim2_CottonGuard
 	fardw2 BattleAnim2_TailGlow
+	fardw2 BattleAnim2_HeatWave
+	fardw2 BattleAnim2_FocusPunch
 	fardw2 BattleAnim2_SpellWard
 	fardw2 BattleAnim2_AuroraVeil
 	fardw2 BattleAnim2_Coil

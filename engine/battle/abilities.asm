@@ -2039,8 +2039,8 @@ IsPunchingMove:
 ; Returns z if the used move is a punching move, otherwise nz|nc.
 ; Fury Strikes counts as one (Comet Punch) for CometPunchUsers, Ice Shard
 ; (Bullet Punch) for BulletPunchUsers, Shadow Sneak (Mach Punch) for
-; MachPunchUsers and Drill Peck (Meteor Mash) for MeteorMashUsers. The
-; elemental punches are not punches for ElemFangUsers (they're fangs).
+; MachPunchUsers, Drill Peck (Meteor Mash) for MeteorMashUsers and Ceaseless
+; Edge (Focus Punch) for FocusPunchUsers. The elemental punches are not punches for ElemFangUsers (they're fangs).
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	cp FIRE_PUNCH_FIRE_FANG
@@ -2057,6 +2057,8 @@ IsPunchingMove:
 	jr z, .mach_punch
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr z, .drill_peck
+	cp CEASELESS_EDGE_STONE_AXE
+	jr z, .ceaseless_edge
 	cp DIZZY_PUNCH
 	jr z, .dizzy_punch
 	ld hl, PunchingMoves
@@ -2095,6 +2097,10 @@ IsPunchingMove:
 
 .drill_peck
 	ld hl, MeteorMashUsers
+	jr .check_users
+
+.ceaseless_edge
+	ld hl, FocusPunchUsers
 	jr .check_users
 
 .fury_strikes
@@ -2149,6 +2155,10 @@ SharpnessAbility:
 .slicing_list
 	farcall CheckUserMoveIsPartnerMove ; Baddy Bad
 	ret c
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_FOCUS_PUNCH ; shares Ceaseless Edge's slot
+	ret z
 	ld hl, SlicingMoves
 	ln b, 3, 2 ; x1.5
 	jr MoveBoostAbility

@@ -85,7 +85,7 @@
 	const POISONPOWDER_POISON_GAS ; $4d (PoisonPowder; Poison Gas for some Pokemon)
 	const STUN_SPORE    ; $4e
 	const SLEEP_POWDER  ; $4f
-	const PETAL_DANCE_AEROBLAST ; $50 (Aeroblast for some Pokemon)
+	const PETAL_DANCE_AEROBLAST ; $50 (Aeroblast or Heat Wave for some Pokemon)
 	const DRILL_RUN     ; $51
 	const DRAGON_RAGE   ; $52
 	const FIRE_SPIN_INFESTATION ; $53
@@ -211,7 +211,7 @@
 	const ENDURE        ; $cb
 	const CHARM         ; $cc
 	const ROLLOUT       ; $cd
-	const CEASELESS_EDGE_STONE_AXE ; $ce (Ceaseless Edge; Stone Axe for Kleavor)
+	const CEASELESS_EDGE_STONE_AXE ; $ce (Ceaseless Edge; Stone Axe or Focus Punch for some Pokemon)
 	const SWAGGER       ; $cf
 	const SHELL_SMASH   ; $d0
 	const SPARK         ; $d1
@@ -384,6 +384,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_EERIE_IMPULSE      ; (CAPTIVATE move ID, EerieImpulse users)
 	const ANIM_COTTON_GUARD       ; (Barrier move ID, Cotton Guard users)
 	const ANIM_TAIL_GLOW          ; (Quiver Dance move ID, Tail Glow users)
+	const ANIM_HEAT_WAVE          ; (Petal Dance move ID, Heat Wave users)
+	const ANIM_FOCUS_PUNCH        ; (Ceaseless Edge move ID, Focus Punch users)
 	const ANIM_SPELL_WARD         ; (AMNESIA move ID, Spellbind users)
 	const ANIM_AURORA_VEIL        ; (FORESIGHT move ID, Aurora Veil users)
 	const ANIM_COIL               ; (Bulk Up move ID, Coil users)

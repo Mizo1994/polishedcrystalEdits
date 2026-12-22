@@ -672,12 +672,15 @@ GetMoveDesc:
 .not_scary_face
 	cp CEASELESS_EDGE_STONE_AXE
 	jr nz, .not_ceaseless_edge
-	; Ceaseless Edge's slot doubles as Stone Axe
+	; Ceaseless Edge's slot doubles as Stone Axe and Focus Punch
 	farcall GetCeaselessEdgeFormIndex
 	and a
 	ld hl, CeaselessEdgeDescription
 	ret z
+	dec a
 	ld hl, StoneAxeDescription
+	ret z
+	ld hl, FocusPunchDescription
 	ret
 
 .not_ceaseless_edge
@@ -917,12 +920,15 @@ GetMoveDesc:
 .not_zap_cannon
 	cp PETAL_DANCE_AEROBLAST
 	jr nz, .not_petal_dance
-	; Petal Dance's slot doubles as Aeroblast
+	; Petal Dance's slot doubles as Aeroblast and Heat Wave
 	farcall GetPetalDanceFormIndex
 	and a
 	ld hl, PetalDanceDescription
 	ret z
+	dec a
 	ld hl, AeroblastDescription
+	ret z
+	ld hl, HeatWaveDescription
 	ret
 
 .not_petal_dance
