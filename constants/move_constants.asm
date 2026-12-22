@@ -195,7 +195,7 @@
 	const BELLY_DRUM    ; $bb
 	const SLUDGE_BOMB   ; $bc
 	const MUD_SLAP_TWIN_BEAM ; $bd (Mud-Slap; Twin Beam for some Pokemon)
-	const OCTAZOOKA_MIRROR_SHOT     ; $be
+	const OCTAZOOKA_MIRROR_SHOT     ; $be (Mirror Shot or Throat Chop for some Pokemon)
 	const SPIKES        ; $bf
 	const ZAP_CANNON_LIGHT_OF_RUIN    ; $c0
 	const FORESIGHT     ; $c1 (Aurora Veil for AuroraVeilUsers)
@@ -396,6 +396,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SHACKLE_SHOT       ; (Crabhammer move ID, Shackle Shot users)
 	const ANIM_SHACKLE_SHOT_HURT  ; Shackle Shot's chains hurting each turn
 	const ANIM_FLOWER_TRICK       ; (Feint Attack move ID, Flower Trick users)
+	const ANIM_THROAT_CHOP        ; (Octazooka move ID, Throat Chop users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

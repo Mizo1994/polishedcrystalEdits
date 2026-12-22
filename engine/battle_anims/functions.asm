@@ -128,6 +128,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_Aromatherapy
 	dw BattleAnimFunction_WindStreak
 	dw BattleAnimFunction_Spotlight
+	dw BattleAnimFunction_ThroatChop
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -159,6 +160,88 @@ BattleAnimFunction_Spotlight:
 	ld hl, BATTLEANIMSTRUCT_FRAME
 	add hl, bc
 	ld [hl], 2 - 1 ; about to be incremented
+	ret
+
+BattleAnimFunction_ThroatChop:
+; Throat Chop's hand and the line it leaves: they stay on the throat, shaking up
+; and down, until anim_incobj removes them.
+; With a nonzero param (the hand), first fly in from the user's side: it takes
+; that many frames, at 8 pixels per frame.
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .zero
+	dw .fly_in
+	dw .shake
+	dw FarDeinitBattleAnimation
+
+.zero
+	call BattleAnim_IncAnonJumptableIndex
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], a
+	and a
+	jr z, .land
+.fly_in
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	and a
+	jr z, .land
+	dec [hl]
+	; 8 pixels to the side for each frame left
+	add a
+	add a
+	add a
+	cpl
+	inc a
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	ret
+
+.land
+	call BattleAnim_IncAnonJumptableIndex
+	xor a
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+.shake
+	; keep the line's last frame from flickering away (the hand only has one)
+	ld hl, BATTLEANIMSTRUCT_FRAME
+	add hl, bc
+	ld a, [hl]
+	inc a ; before the first frame, this is -1
+	cp 7 + 1
+	jr c, .got_frame
+	ld hl, BATTLEANIMSTRUCT_DURATION
+	add hl, bc
+	ld [hl], 1
+.got_frame
+	; shake by 2 pixels for the first 16 frames, then by 1
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	ld d, 2
+	cp 16
+	jr c, .got_distance
+	dec d
+.got_distance
+	and %10 ; change direction every 2 frames
+	ld a, d
+	jr z, .got_offset
+	cpl
+	inc a
+.got_offset
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
 	ret
 
 BattleAnimFunction_ThrowFromPlayerToEnemyAndDisappear:

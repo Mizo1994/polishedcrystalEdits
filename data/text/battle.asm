@@ -662,6 +662,20 @@ BattleText_TheMoveIsTaunted:
 	cont "taunt!"
 	prompt
 
+BattleText_TheMoveIsThroatChopped:
+	text "Can't use sound"
+	line "moves after the"
+	cont "Throat Chop!"
+	prompt
+
+ThroatChoppedMoveText:
+	text "<USER>"
+	line "can't use"
+	cont ""
+	text_ram wStringBuffer1
+	cont "after Throat Chop!"
+	prompt
+
 TighteningFocusText:
 	text "<USER>"
 	line "is tightening its"

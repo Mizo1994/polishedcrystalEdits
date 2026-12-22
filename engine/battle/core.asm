@@ -1246,7 +1246,7 @@ SendInUserPkmn:
 	call GetTurnsTaken
 	ld [hl], 0
 
-	; Reset Disable, Encore, Taunt, and Cud Chew statuses
+	; Reset Disable, Encore, Taunt, Throat Chop, and Cud Chew statuses
 	ldh a, [hBattleTurn]
 	and a
 	ld hl, wPlayerDisableCount
@@ -5331,6 +5331,8 @@ MoveSelectionScreen:
 	jr z, .taunted
 	cp 8 - 4
 	jr z, .used_last_turn
+	cp 9 - 4
+	jr z, .throat_chopped
 	sub 3 ; 5 or 6 gives the same message
 	jr c, .encore_or_gorilla_tactics
 	ld b, 0
@@ -5364,6 +5366,10 @@ MoveSelectionScreen:
 
 .taunted
 	ld hl, BattleText_TheMoveIsTaunted
+	jr .place_textbox_start_over
+
+.throat_chopped
+	ld hl, BattleText_TheMoveIsThroatChopped
 	jr .place_textbox_start_over
 
 .encore_or_gorilla_tactics
@@ -5861,6 +5867,7 @@ CheckUsableMove:
 ; 6 - choiced ability
 ; 7 - status move while taunted
 ; 8 - Gigaton Hammer, used last turn
+; 9 - sound move after Throat Chop
 	push hl
 	push de
 	push bc
@@ -5874,6 +5881,7 @@ CheckUsableMove:
 	call nz, .CheckChoiceAbility
 	call nz, .CheckTaunt
 	call nz, .CheckGigatonHammer
+	call nz, .CheckThroatChop
 
 	; All failure conditions return z, but this function returns nz upon
 	; failure.
@@ -5936,14 +5944,14 @@ CheckUsableMove:
 .CheckEncored:
 	call .GetEncoreCount
 	and $f
-	jr z, .RetNZ
+	jmp z, .RetNZ
 	ld b, 5
 	; fallthrough
 .CheckEncoreVar:
 	call .GetEncoreCount
 	swap a
 	and $f
-	jr z, .RetNZ
+	jmp z, .RetNZ
 	dec a
 	cp c
 	jr z, .RetNZ
@@ -5959,7 +5967,7 @@ CheckUsableMove:
 	jr z, .got_taunt_count
 	ld a, [wEnemyTauntCount]
 .got_taunt_count
-	and a
+	and TAUNT_COUNT_MASK
 	jr z, .RetNZ
 	ld hl, wBattleMonMoves
 	call GetUserMonAttr
@@ -5986,6 +5994,27 @@ CheckUsableMove:
 	call GetBattleVar
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	ld a, 8
+	ret
+
+.CheckThroatChop:
+; Sound moves can't be used for a while after being hit by Throat Chop
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wPlayerTauntCount]
+	jr z, .got_throat_chop_count
+	ld a, [wEnemyTauntCount]
+.got_throat_chop_count
+	and THROAT_CHOP_COUNT_MASK
+	jr z, .RetNZ
+	ld hl, wBattleMonMoves
+	call GetUserMonAttr
+	ld b, 0
+	add hl, bc
+	ld a, [hl]
+	farcall CheckMoveIsSoundForUser
+	jr nc, .RetNZ
+	xor a
+	ld a, 9
 	ret
 
 .CheckChoiceAbility:

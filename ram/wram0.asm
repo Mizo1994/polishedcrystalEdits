@@ -500,7 +500,11 @@ wBattleLowHealthAlarm:: db
 
 wPlayerWishCount:: db
 wEnemyWishCount:: db
-wPlayerTauntCount:: db ; turns of Taunt left (0 = not taunted)
+wPlayerTauntCount::
+; bit
+; 4-7 turns left without sound moves after Throat Chop
+; 0-3 turns of Taunt
+	db
 
 wPlayerHazards::
 ; bit

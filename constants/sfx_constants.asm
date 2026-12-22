@@ -232,4 +232,5 @@
 	const SFX_MAGNET_RISE                 ; e2
 	const SFX_AROMATHERAPY                ; e3
 	const SFX_MAGNET_PULL                 ; e4
+	const SFX_THROAT_CHOP                 ; e5
 DEF NUM_SFX EQU const_value

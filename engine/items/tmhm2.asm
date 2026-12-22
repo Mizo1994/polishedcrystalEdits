@@ -749,6 +749,17 @@ GetMoveDesc:
 	ret
 
 .not_mystic_fire
+	cp OCTAZOOKA_MIRROR_SHOT
+	jr nz, .not_octazooka
+	; Octazooka's slot doubles as Throat Chop (Mirror Shot shares its description)
+	farcall GetOctazookaFormIndex
+	and a
+	ld hl, OctazookaDescription
+	ret z
+	ld hl, ThroatChopDescription
+	ret
+
+.not_octazooka
 	cp POWER_GEM
 	jr nz, .not_power_gem
 	; Power Gem's slot doubles as Fiery Wrath (Dark Pulse's description)

@@ -233,4 +233,5 @@ SFX:
 	fardw Sfx_MagnetRise
 	fardw Sfx_Aromatherapy
 	fardw Sfx_MagnetPull
+	fardw Sfx_ThroatChop
 	assert_table_length NUM_SFX

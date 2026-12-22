@@ -43,6 +43,7 @@ HandleBetweenTurnEffects:
 	call HandleEncore
 	call HandleDisable
 	call HandleTaunt
+	call HandleThroatChop
 	; telekinesis
 	; heal block
 	; embargo
@@ -988,9 +989,32 @@ HandleTaunt:
 	ldh a, [hBattleTurn]
 	and a
 	ld hl, wPlayerTauntCount
-	jr z, EndturnEncoreDisable
+	jr z, .got_count
 	ld hl, wEnemyTauntCount
-	jr EndturnEncoreDisable
+.got_count
+	ld a, [hl]
+	and TAUNT_COUNT_MASK
+	ret z
+	dec [hl]
+	dec a
+	ret nz
+	ld h, d
+	ld l, e
+	jmp StdBattleTextbox
+
+HandleThroatChop:
+; Tick down both sides' turns without sound moves. It ends without a message.
+	ld hl, wPlayerTauntCount
+	call .do_it
+	ld hl, wEnemyTauntCount
+.do_it
+	ld a, [hl]
+	and THROAT_CHOP_COUNT_MASK
+	ret z
+	ld a, [hl]
+	sub 1 << 4
+	ld [hl], a
+	ret
 
 HandlePerishSong:
 	call SetFastestTurn

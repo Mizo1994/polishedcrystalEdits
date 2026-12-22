@@ -66,6 +66,7 @@ INCLUDE "data/pokemon/shift_gear_users.asm"
 INCLUDE "data/pokemon/meteor_mash_users.asm"
 INCLUDE "data/pokemon/raging_bull_users.asm"
 INCLUDE "data/pokemon/plasma_fists_users.asm"
+INCLUDE "data/pokemon/throat_chop_users.asm"
 INCLUDE "data/pokemon/lumina_crash_users.asm"
 INCLUDE "data/pokemon/overdrive_users.asm"
 INCLUDE "data/pokemon/twin_beam_users.asm"
@@ -404,6 +405,13 @@ CheckUserIsFocusPunchUser::
 	ld hl, FocusPunchUsers
 	jr _CheckMoveUserInList
 
+CheckUserIsThroatChopUser::
+; Carry if the Pokemon using the current move is a Throat Chop user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, ThroatChopUsers
+	jr _CheckMoveUserInList
+
 CheckUserIsSpiritBreakUser::
 ; Carry if the Pokemon using the current move is a Spirit Break user.
 ; Preserves bc, de and hl.
@@ -736,6 +744,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp FEINT_ATTACK
 	call z, .FlowerTrick
+	ld a, [wNamedObjectIndex]
+	cp OCTAZOOKA_MIRROR_SHOT
+	call z, .ThroatChop
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -1130,6 +1141,20 @@ AdjustBattleMoveType:
 	pop de
 	ret
 
+.ThroatChop:
+; Octazooka's slot used as Throat Chop (the Dark-type variant): a stronger,
+; physical move that stops the target from using sound moves.
+	ld a, d
+	cp DARK
+	ret nz
+	call .SpiritBreak ; physical, unless the physical/special split is off
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], THROAT_CHOP_POWER
+	lb de, EFFECT_THROAT_CHOP, 100
+	jp .SetEffect
+
 .FocusPunch:
 ; Ceaseless Edge's slot used as Focus Punch (the Fighting-type variant) has its
 ; own effect and power. Neither that nor Stone Axe is special like Dark-type moves
@@ -1266,6 +1291,9 @@ MoveStatVariants:
 	db OCTAZOOKA_MIRROR_SHOT
 	dw MirrorShotUsers
 	db STEEL, 0
+	db OCTAZOOKA_MIRROR_SHOT
+	dw ThroatChopUsers
+	db DARK, 0
 	db BONEMERANG_DRAGON_DARTS
 	dw DragonDartsUsers
 	db DRAGON, 100
@@ -2143,7 +2171,7 @@ CheckUserMoveIsSound::
 	jp c, .not_sound
 	ld hl, SweetKissUsers
 	call GetSpeciesAndFormIndexFromHL
-	jr c, .not_sound
+	jp c, .not_sound
 	ld a, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	jr .check_list
 
@@ -2219,6 +2247,9 @@ CheckUserMoveIsSound::
 	jr c, .not_sound
 	ld a, SING_HYPNOSIS_SPORE
 .check_list
+	; Struggle has the same value as the end of the list
+	cp STRUGGLE
+	jr z, .not_sound
 	ld hl, SoundMoves
 	call IsInByteArray
 	jr .done
@@ -2241,9 +2272,84 @@ CheckUserMoveIsSound::
 	ld b, [hl]
 	ret
 
+CheckMoveIsSoundForUser::
+; Carry if move a is a sound move for the Pokemon whose turn it is. Works before
+; the move is chosen, by briefly putting it in the user's move struct.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	ld e, a
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVarAddr
+	ld d, [hl]
+	ld [hl], e
+	push hl
+	push de ; d = the move that was there
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld d, [hl]
+	push hl
+	push de ; d = the effect that was there
+	push hl
+	push de
+	call CheckUserMoveIsSound.GetUserSpecies
+	pop de
+	ld a, e
+	push af
+	call GetMoveVariantStats
+	pop de ; d = move
+	pop hl
+	; CheckUserMoveIsSound tells Parting Shot and Spellbind by their effects
+	ld [hl], EFFECT_NORMAL_HIT
+	jr nc, .got_effect
+	ld [hl], EFFECT_PARTING_SHOT
+	ld a, d
+	cp TELEPORT
+	jr z, .got_effect
+	ld [hl], EFFECT_SPELLBIND
+.got_effect
+	call CheckUserMoveIsSound
+	pop de
+	pop hl
+	ld [hl], d
+	pop de
+	pop hl
+	ld [hl], d
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckThroatChopBlocksMove::
+; Carry if the user can't use its current move because it's a sound move and the
+; user was hit by Throat Chop. Prints a message if so. This also blocks sound
+; moves called by another move.
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wPlayerTauntCount]
+	jr z, .got_count
+	ld a, [wEnemyTauntCount]
+.got_count
+	and THROAT_CHOP_COUNT_MASK
+	ret z
+	call CheckUserMoveIsSound
+	ret nc
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	ld [wNamedObjectIndex], a
+	call GetMoveName
+	call GetMoveUserSpeciesForm
+	ld de, wStringBuffer1
+	call AdjustMoveNameForSpecies
+	ld hl, ThroatChoppedMoveText
+	call StdBattleTextbox
+	scf
+	ret
+
 CheckUserMoveIsMirrorShot::
 ; Carry if the user's current move is Octazooka's slot used as Mirror Shot
-; or Zap Cannon's slot used as Light of Ruin (neither is a bullet/launcher
+; or Throat Chop, or Zap Cannon's slot used as Light of Ruin (none is a bullet/launcher
 ; move, so Bulletproof doesn't block them and Mega Launcher doesn't boost
 ; them). Preserves bc, de and hl.
 	push hl
@@ -2253,10 +2359,14 @@ CheckUserMoveIsMirrorShot::
 	call GetBattleVar
 	ld de, MirrorShotUsers
 	cp OCTAZOOKA_MIRROR_SHOT
-	jr z, .check_users
+	jr z, .octazooka
 	ld de, LightOfRuinUsers
 	cp ZAP_CANNON_LIGHT_OF_RUIN
 	jr nz, .no
+	jr .check_users
+.octazooka
+	call CheckUserIsThroatChopUser
+	jr c, .done
 .check_users
 	push de
 	call CheckUserMoveIsSound.GetUserSpecies
@@ -2353,8 +2463,12 @@ GetPlayerMoveDisplayCategory::
 	cp d
 	jr z, .check
 	call GetSpiritBreakCategory
-	ld hl, SpiritBreakUsers
 	jr nz, .keep
+	ld a, [wPlayerMoveStruct + MOVE_ANIM]
+	ld hl, SpiritBreakUsers
+	cp MYSTIC_FIRE
+	jr z, .check
+	ld hl, ThroatChopUsers
 .check
 	push de
 	push hl
@@ -2373,7 +2487,8 @@ GetPlayerMoveDisplayCategory::
 
 GetTempMonMoveCategory::
 ; a = category of [wCurMove] as shown for the Pokemon in wTempMon: special for
-; Night Shade users' Seismic Toss, physical for Spirit Break users' Mystic Fire.
+; Night Shade users' Seismic Toss, physical for Spirit Break users' Mystic Fire
+; and Throat Chop users' Octazooka.
 ; Preserves everything except a.
 	push bc
 	push de
@@ -2391,8 +2506,15 @@ GetTempMonMoveCategory::
 .check
 	push de
 	call GetTempMonMoveVariant
+	ld a, d
 	pop de
 	jr nc, .keep
+	cp STEEL ; Mirror Shot is special like Octazooka
+	jr nz, .variant_category
+	ld a, [wCurMove]
+	cp OCTAZOOKA_MIRROR_SHOT
+	jr z, .keep
+.variant_category
 	pop af
 	ld a, e
 	jr .done
@@ -2405,10 +2527,15 @@ GetTempMonMoveCategory::
 
 GetSpiritBreakCategory:
 ; input: a = move
-; output: z and e = PHYSICAL if the move is Mystic Fire and the physical/special
-; split is on (with it off, Fairy moves are special like Fire ones)
+; output: z and e = PHYSICAL if the move is Mystic Fire or Octazooka's slot
+; (Throat Chop) and the physical/special
+; split is on (with it off, Fairy and Dark moves are special like Fire and Water
+; ones)
+	cp OCTAZOOKA_MIRROR_SHOT
+	jr z, .ok
 	cp MYSTIC_FIRE
 	ret nz
+.ok
 	ld e, PHYSICAL
 	ld a, [wInitialOptions]
 	cpl
@@ -2535,11 +2662,19 @@ GetTempMonMovePower::
 	jr z, .crabhammer
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr z, .drill_peck
+	cp OCTAZOOKA_MIRROR_SHOT
+	jr z, .octazooka
 	cp CEASELESS_EDGE_STONE_AXE
 	jr nz, .base
 	ld a, d
 	cp FIGHTING ; Stone Axe is as strong as Ceaseless Edge
 	ld b, FOCUS_PUNCH_POWER
+	jr z, .variant
+	jr .base
+.octazooka
+	ld a, d
+	cp DARK ; Mirror Shot is as strong as Octazooka
+	ld b, THROAT_CHOP_POWER
 	jr z, .variant
 	jr .base
 .drill_peck
@@ -2754,6 +2889,8 @@ MoveNameVariants:
 	dw HornLeechUsers, .HornLeech
 	db OCTAZOOKA_MIRROR_SHOT
 	dw MirrorShotUsers, .MirrorShot
+	db OCTAZOOKA_MIRROR_SHOT
+	dw ThroatChopUsers, .ThroatChop
 	db FRESH_SNACK_RECOVER
 	dw MilkDrinkUsers, .MilkDrink
 	db FRESH_SNACK_RECOVER
@@ -2960,6 +3097,7 @@ MoveNameVariants:
 .Dive:        db "Dive@"
 .HornLeech:   db "Horn Leech@"
 .MirrorShot:  db "Mirror Shot@"
+.ThroatChop:  db "Throat Chop@"
 .MilkDrink:   db "Milk Drink@"
 .Softboiled:  db "Softboiled@"
 .DragonDarts: db "Dragon Darts@"
@@ -3403,6 +3541,12 @@ GetEmberFormIndex::
 	ld hl, PowderSnowUsers
 	jmp GetListMovesFormIndex
 
+GetOctazookaFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Octazooka or Mirror Shot, 1 Throat
+; Chop.
+	ld hl, ThroatChopUsers
+	jmp GetListMovesFormIndex
+
 GetPowerGemFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Power Gem, 1 Fiery Wrath.
 	ld hl, FieryWrathUsers
@@ -3551,7 +3695,7 @@ _BattleCommand_taunt:
 	ld hl, wPlayerTauntCount
 .got_count
 	ld a, [hl]
-	and a
+	and TAUNT_COUNT_MASK
 	jr nz, .failed
 	push hl
 	call GetOpponentIgnorableAbility
@@ -3564,6 +3708,7 @@ _BattleCommand_taunt:
 	ldh a, [hBattleTurn]
 	xor b
 	add 3
+	or [hl] ; keep Throat Chop's count
 	ld [hl], a
 	farcall AnimateCurrentMove
 	ld hl, TauntEffectText
@@ -3579,6 +3724,26 @@ _BattleCommand_taunt:
 .failed
 	farcall AnimateFailedMove
 	farjp PrintButItFailed
+
+_BattleCommand_throatchop:
+; The target can't use sound moves for the rest of this turn and the next one.
+; Doesn't start over if it's already in effect.
+	ld a, [wEffectFailed]
+	and a
+	ret nz
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wEnemyTauntCount
+	jr z, .got_count
+	ld hl, wPlayerTauntCount
+.got_count
+	ld a, [hl]
+	and THROAT_CHOP_COUNT_MASK
+	ret nz
+	ld a, [hl]
+	or THROAT_CHOP_TURNS << 4
+	ld [hl], a
+	ret
 
 _BattleCommand_spellbind:
 ; Gives the target a random status problem and takes 1/3 of its max HP. Fails if
@@ -4089,6 +4254,10 @@ CheckBattleAnimSubstitution::
 	cp OCTAZOOKA_MIRROR_SHOT
 	ld de, ANIM_MIRROR_SHOT
 	ld hl, MirrorShotUsers
+	call z, .check_species_list
+	cp OCTAZOOKA_MIRROR_SHOT
+	ld de, ANIM_THROAT_CHOP
+	ld hl, ThroatChopUsers
 	call z, .check_species_list
 	cp SEISMIC_TOSS_NIGHT_SHADE
 	ld de, ANIM_NIGHT_SHADE
