@@ -95,6 +95,7 @@ DEF FIRST_IMPRESSION_POWER EQU 90 ; Fake Out's slot
 DEF BODY_PRESS_POWER       EQU 80 ; Foul Play's slot
 DEF HEAT_WAVE_POWER        EQU 95 ; Petal Dance's slot
 DEF FOCUS_PUNCH_POWER      EQU 150 ; Ceaseless Edge's slot
+DEF PLASMA_FISTS_POWER     EQU 100 ; Drill Peck's slot
 
 ; stat constants
 ; indexes for:

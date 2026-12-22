@@ -3613,6 +3613,7 @@ endc
 	learnset 42, CROSS_CHOP ; Screech → new move
 	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 49, THUNDERBOLT
+	learnset 52, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Plasma Fists (non-canon)
 	learnset 55, THUNDER
 	learnset 62, WILD_CHARGE
 
@@ -6556,6 +6557,7 @@ evos_attacks Smeargle
 	learnset 40, THUNDERBOLT
 	learnset 43, THUNDER
 	learnset 44, CEASELESS_EDGE_STONE_AXE ; Focus Punch
+	learnset 47, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Plasma Fists (non-canon)
 
 	evos_attacks Magby
 	evo_data EVOLVE_LEVEL, 30, MAGMAR
@@ -7172,6 +7174,7 @@ evos_attacks Smeargle
 	learnset 49, THUNDERBOLT
 	learnset 52, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 55, THUNDER
+	learnset 58, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Plasma Fists (non-canon)
 	learnset 62, GIGA_IMPACT
 	learnset 70, WILD_CHARGE
 

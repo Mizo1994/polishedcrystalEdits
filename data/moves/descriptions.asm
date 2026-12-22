@@ -1170,6 +1170,11 @@ RagingBullDescription:
 	next "May cause flinch."
 	done
 
+PlasmaFistsDescription:
+	text "Electric punches."
+	next "High crits. Flinch."
+	done
+
 LeafBladeDescription:
 	text "Slashes with a leaf"
 	next "blade. High crits."
