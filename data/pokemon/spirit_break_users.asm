@@ -11,4 +11,5 @@ SpiritBreakUsers:
 	dp TINKATON
 	dp MARILL
 	dp AZUMARILL
+	dp ABSOL
 	dw 0

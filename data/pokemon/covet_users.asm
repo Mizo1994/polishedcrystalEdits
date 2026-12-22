@@ -1,6 +1,6 @@
-; Thief is a shared move slot: Covet (Fairy, otherwise the same move) for these
-; Pokemon, Thief (Dark) for everyone else. TM46 teaches them Covet too. Umbreon
-; keeps Thief, which its Dark type powers up.
+; Wing Attack is a shared move slot: Covet (Fairy, steals the target's item, same
+; power and accuracy) for these Pokemon, Wing Attack (Flying) for everyone else.
+; None of them can get Wing Attack. They can know Covet and Thief together.
 
 CovetUsers:
 	dp CLEFFA
@@ -45,6 +45,7 @@ CovetUsers:
 	dp JOLTEON
 	dp FLAREON
 	dp ESPEON
+	dp UMBREON
 	dp LEAFEON
 	dp GLACEON
 	dp SYLVEON
@@ -61,4 +62,6 @@ CovetUsers:
 	dp TINKATINK
 	dp TINKATUFF
 	dp TINKATON
+	dp ESPURR
+	dp MEOWSTIC ; all forms
 	dw 0

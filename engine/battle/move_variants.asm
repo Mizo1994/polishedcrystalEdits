@@ -531,6 +531,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp POWER_GEM
 	call z, .FieryWrath
+	ld a, [wNamedObjectIndex]
+	cp WING_ATTACK
+	call z, .Covet
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVarAddr
@@ -674,6 +677,18 @@ AdjustBattleMoveType:
 	ld de, MOVE_CHANCE - MOVE_EFFECT
 	add hl, de
 	ld [hl], 20
+	pop de
+	ret
+
+.Covet:
+; Wing Attack's slot used as Covet: Thief's effect. Preserves de.
+	push de
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVarAddr
+	ld [hl], EFFECT_THIEF
+	ld de, MOVE_CHANCE - MOVE_EFFECT
+	add hl, de
+	ld [hl], 100
 	pop de
 	ret
 
@@ -964,7 +979,7 @@ MoveStatVariants:
 	db POWER_GEM
 	dw FieryWrathUsers
 	db DARK, 0
-	db THIEF
+	db WING_ATTACK
 	dw CovetUsers
 	db FAIRY, 0
 	db 0
@@ -2028,7 +2043,7 @@ MoveNameVariants:
 	dw SpiritBreakUsers, .SpiritBreak
 	db POWER_GEM
 	dw FieryWrathUsers, .FieryWrath
-	db THIEF
+	db WING_ATTACK
 	dw CovetUsers, .Covet
 	db 0
 
@@ -2398,6 +2413,11 @@ GetMysticFireFormIndex::
 	ld hl, SpiritBreakUsers
 	jr GetListMovesFormIndex
 
+GetWingAttackFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Wing Attack, 1 Covet.
+	ld hl, CovetUsers
+	jr GetListMovesFormIndex
+
 GetPowerGemFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Power Gem, 1 Fiery Wrath.
 	ld hl, FieryWrathUsers
@@ -2727,7 +2747,7 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_FIERY_WRATH
 	ld hl, FieryWrathUsers
 	jp z, .check_species_list
-	cp THIEF
+	cp WING_ATTACK
 	ld de, ANIM_COVET
 	ld hl, CovetUsers
 	jp z, .check_species_list

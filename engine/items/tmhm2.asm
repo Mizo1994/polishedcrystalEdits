@@ -723,6 +723,17 @@ GetMoveDesc:
 	ret
 
 .not_power_gem
+	cp WING_ATTACK
+	jr nz, .not_wing_attack
+	; Wing Attack's slot doubles as Covet (Thief's description)
+	farcall GetWingAttackFormIndex
+	and a
+	ld hl, WingAttackDescription
+	ret z
+	ld hl, ThiefDescription
+	ret
+
+.not_wing_attack
 	cp GIGA_DRAIN_PARABOLIC_CHARGE
 	jr nz, .not_giga_drain
 	; Giga Drain's slot doubles as Parabolic Charge

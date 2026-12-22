@@ -22,7 +22,7 @@
 	const SWORDS_DANCE  ; $0e
 	const CUT           ; $0f
 	const GUST          ; $10
-	const WING_ATTACK   ; $11
+	const WING_ATTACK   ; $11 (Covet for CovetUsers)
 	const SUCKER_PUNCH  ; $12
 	const FLY           ; $13
 	const DAZZLINGLEAM  ; $14
@@ -173,7 +173,7 @@
 	const GIGA_IMPACT   ; $a5
 	const SKETCH        ; $a6
 	const DRAIN_PUNCH   ; $a7
-	const THIEF         ; $a8 (Covet for CovetUsers)
+	const THIEF         ; $a8
 	const WILL_O_WISP   ; $a9
 	const ZEN_HEADBUTT  ; $aa
 	const FACADE        ; $ab
@@ -356,7 +356,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SCORCHING_SANDS    ; (Scald move ID, Scorching Sands users)
 	const ANIM_SPIRIT_BREAK       ; (Mystic Fire move ID, Spirit Break users)
 	const ANIM_FIERY_WRATH        ; (Power Gem move ID, Fiery Wrath users)
-	const ANIM_COVET              ; (Thief move ID, Covet users)
+	const ANIM_COVET              ; (Wing Attack move ID, Covet users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

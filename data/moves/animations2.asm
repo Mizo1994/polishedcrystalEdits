@@ -3055,7 +3055,7 @@ BattleAnim2_FoulPlay:
 	anim_ret
 
 BattleAnim2_Covet:
-	; Thief's slot for Covet users: the user endears itself with hearts, then
+	; Wing Attack's slot for Covet users: the user endears itself with hearts, then
 	; snatches the item
 	anim_1gfx ANIM_GFX_OBJECTS
 .loop
