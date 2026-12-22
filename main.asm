@@ -531,10 +531,14 @@ SECTION "Move Animations", ROMX
 
 INCLUDE "engine/battle_anims/anim_commands.asm"
 INCLUDE "engine/battle_anims/core.asm"
-INCLUDE "data/battle_anims/objects.asm"
 INCLUDE "engine/battle_anims/helpers.asm"
 INCLUDE "data/battle_anims/framesets.asm"
 INCLUDE "data/battle_anims/oam.asm"
+
+
+SECTION "Battle Anim Objects", ROMX
+
+INCLUDE "data/battle_anims/objects.asm"
 
 
 SECTION "Battle Anim Object Graphics Pointers", ROMX

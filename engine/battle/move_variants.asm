@@ -38,6 +38,7 @@ INCLUDE "data/pokemon/psyshield_bash_users.asm"
 INCLUDE "data/pokemon/esper_wing_users.asm"
 INCLUDE "data/pokemon/leaf_blade_users.asm"
 INCLUDE "data/pokemon/shadow_bone_users.asm"
+INCLUDE "data/pokemon/shackle_shot_users.asm"
 INCLUDE "data/pokemon/aqua_cutter_users.asm"
 INCLUDE "data/pokemon/triple_arrows_users.asm"
 INCLUDE "data/pokemon/high_horsepower_users.asm"
@@ -277,6 +278,20 @@ CheckUserIsShadowBoneUser::
 	push bc
 	call GetMoveUserSpeciesForm
 	ld hl, ShadowBoneUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserIsShackleShotUser::
+; Carry if the Pokemon using the current move is a Shackle Shot user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, ShackleShotUsers
 	call GetSpeciesAndFormIndexFromHL
 	pop bc
 	pop de
@@ -700,6 +715,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	call z, .PlasmaFists
+	ld a, [wNamedObjectIndex]
+	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	call z, .ShackleShot
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -1068,6 +1086,18 @@ AdjustBattleMoveType:
 	lb de, EFFECT_FLINCH_HIT, 30
 	jp .SetEffect
 
+.ShackleShot:
+; Crabhammer's slot used as Shackle Shot: always traps the target instead of
+; maybe lowering its Defense. The other Ghost-type variant is Shadow Bone.
+	ld a, d
+	cp GHOST
+	ret nz
+	call CheckUserIsShackleShotUser
+	ret nc
+	push de
+	lb de, EFFECT_TRAP_TARGET_HIT, 100
+	jp .SetEffect
+
 .FocusPunch:
 ; Ceaseless Edge's slot used as Focus Punch (the Fighting-type variant) has its
 ; own effect and power. Neither that nor Stone Axe is special like Dark-type moves
@@ -1242,6 +1272,9 @@ MoveStatVariants:
 	db ELECTRIC, 0
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers
+	db GHOST, 100
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	dw ShackleShotUsers
 	db GHOST, 100
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw AquaCutterUsers
@@ -1818,6 +1851,9 @@ CheckHighCritMove::
 	call CheckUserIsShadowBoneUser
 	ccf
 	ret nc
+	call CheckUserIsShackleShotUser
+	ccf
+	ret nc
 	call CheckUserIsHighHorsepowerUser
 	ccf
 	ret
@@ -1825,8 +1861,8 @@ CheckHighCritMove::
 CheckUserUsesTripleArrows:
 ; Carry if the current move is Crabhammer's slot used for a move with the 30%
 ; flinch chance: Triple Arrows and plain Crabhammer, but not Shadow Bone,
-; Aqua Cutter or Sappy Seed. High Horsepower users also get carry here;
-; their chance is 20% (see BattleCommand_posthiteffects).
+; Shackle Shot, Aqua Cutter or Sappy Seed. High Horsepower users also get
+; carry here; their chance is 20% (see BattleCommand_posthiteffects).
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
@@ -1843,6 +1879,8 @@ CheckUserUsesTripleArrows:
 	push bc
 	call GetSpeciesAndFormIndexFromHL
 	pop bc
+	jr c, .no
+	call CheckUserIsShackleShotUser
 	jr c, .no
 	ld hl, AquaCutterUsers
 	call GetSpeciesAndFormIndexFromHL
@@ -2683,6 +2721,8 @@ MoveNameVariants:
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers, .ShadowBone
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	dw ShackleShotUsers, .ShackleShot
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw AquaCutterUsers, .AquaCutter
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw TripleArrowsUsers, .TripleArrows
@@ -2874,6 +2914,7 @@ MoveNameVariants:
 .RagingBull:  db "Raging Bull@"
 .PlasmaFists: db "PlasmaFists@"
 .ShadowBone:  db "Shadow Bone@"
+.ShackleShot: db "Shackle Shot@"
 .AquaCutter:  db "Aqua Cutter@"
 .TripleArrows: db "TripleArrows@"
 .HighHorsepower: db "HiHorsePower@"
@@ -3103,7 +3144,7 @@ GetFlameChargeFormIndex::
 
 GetCrabhammerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Crabhammer, 1 Triple Arrows,
-; 2 Shadow Bone, 3 Aqua Cutter, 4 High Horsepower.
+; 2 Shadow Bone, 3 Aqua Cutter, 4 High Horsepower, 5 Shackle Shot.
 	ld a, [wListMovesSpecies]
 	ld c, a
 	ld a, [wListMovesForm]
@@ -3126,9 +3167,15 @@ GetCrabhammerFormIndex::
 	pop bc
 	ld a, 3
 	ret c
+	push bc
 	ld hl, HighHorsepowerUsers
 	call GetSpeciesAndFormIndexFromHL
+	pop bc
 	ld a, 4
+	ret c
+	ld hl, ShackleShotUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 5
 	ret c
 	xor a
 	ret
@@ -3691,6 +3738,9 @@ CheckBattleAnimSubstitution::
 	jr nz, .not_crabhammer
 	ld de, ANIM_SHADOW_BONE
 	ld hl, ShadowBoneUsers
+	call .check_species_list
+	ld de, ANIM_SHACKLE_SHOT
+	ld hl, ShackleShotUsers
 	call .check_species_list
 	ld de, ANIM_AQUA_CUTTER
 	ld hl, AquaCutterUsers

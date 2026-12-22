@@ -167,6 +167,7 @@ BattleCommandPointers:
 	command partingshot
 	command strengthsap
 	command focuspunch
+	command arenatraphit
 
 	; The following commands have an argument
 	; Argument: check if possible (false) vs perform the action (true)

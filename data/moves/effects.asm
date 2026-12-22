@@ -1807,6 +1807,31 @@ LuminaCrashEffect:
 	posthiteffects
 	endmove
 
+TrapTargetHit:
+; Crabhammer's slot for Shackle Shot users (see AdjustBattleMoveType): the
+; target can't flee or switch out afterwards.
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	arenatraphit
+	posthiteffects
+	endmove
+
 StickyWeb:
 	checkobedience
 	usedmovetext

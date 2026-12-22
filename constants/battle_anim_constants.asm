@@ -449,6 +449,8 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_AROMATHERAPY_SPARKLE_BLUE
 	const ANIM_OBJ_AROMATHERAPY_SPARKLE_GREEN
 	const ANIM_OBJ_WIND_STREAK
+	const ANIM_OBJ_SHACKLE_ARROW
+	const ANIM_OBJ_SHACKLE_CHAIN
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -1365,6 +1367,7 @@ DEF NUM_ANIM_BGS EQU const_value - 1
 	const ANIM_GFX_EXCLAMATION
 	const ANIM_GFX_COTTON
 	const ANIM_GFX_SPELL_WARD
+	const ANIM_GFX_CHAIN
 DEF NUM_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)

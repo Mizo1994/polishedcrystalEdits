@@ -811,6 +811,11 @@ ShadowBoneDescription:
 	next "lower Defense."
 	done
 
+ShackleShotDescription:
+	text "Pins the shadow. No"
+	next "fleeing, switching."
+	done
+
 AquaCutterDescription:
 	text "Water slash with a"
 	next "high crit ratio."
