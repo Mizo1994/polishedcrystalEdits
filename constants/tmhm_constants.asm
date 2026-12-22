@@ -22,7 +22,7 @@ ENDM
 	add_tm DRAGON_CLAW  ; $01
 	add_tm CURSE        ; $02
 	add_tm CALM_MIND    ; $03
-	add_tm ROAR         ; $04
+	add_tm ROAR_SPELLBIND ; $04
 	add_tm TOXIC        ; $05
 	add_tm HAIL         ; $06
 	add_tm BULK_UP      ; $07

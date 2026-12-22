@@ -19,19 +19,13 @@ BattleCommand_quiverdance:
 	jr nc, .got_stats_to_raise
 	lb bc, ATTACK, DEFENSE
 .got_stats_to_raise
-	push bc
-	call ForceRaiseStat
-	pop bc
-	ld b, c
-	call ForceRaiseStat
+	call RaiseTwoStats
 	ld b, SPEED
 	jmp ForceRaiseStat
 
 .shift_gear
-	ld b, ATTACK
-	call ForceRaiseStat
-	ld b, $10 | SPEED
-	jmp ForceRaiseStat
+	lb bc, ATTACK, ($10 | SPEED)
+	jmp RaiseTwoStats
 
 .no_retreat
 	; No Retreat/Wyvern Cry fails if the user is already under its effect.

@@ -78,9 +78,9 @@ BattleAnimFrameData:
 	dw .Frameset_50 ; 50
 	dw .Frameset_51 ; 51
 	dw .Frameset_52 ; 52
-	dw .Frameset_53 ; 53
+	dw .Frameset_SpellbindWand ; 53 (Spellbind)
 	dw .Frameset_54 ; 54
-	dw .Frameset_55 ; 55
+	dw .Frameset_SpellbindCircle ; 55 (Spellbind)
 	dw .Frameset_56 ; 56
 	dw .Frameset_57 ; 57
 	dw .Frameset_58 ; 58
@@ -93,7 +93,7 @@ BattleAnimFrameData:
 	dw .Frameset_5f ; 5f
 	dw .Frameset_60 ; 60
 	dw .Frameset_61 ; 61
-	dw .Frameset_62 ; 62
+	dw .Frameset_SpellbindLight ; 62 (Spellbind)
 	dw .Frameset_Amnesia1                ; BATTLEANIMFRAMESET_AMNESIA_1
 	dw .Frameset_Amnesia2                ; BATTLEANIMFRAMESET_AMNESIA_2
 	dw .Frameset_Amnesia3_Recover        ; BATTLEANIMFRAMESET_AMNESIA_3_RECOVER
@@ -796,10 +796,9 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_63,  1
 	battleoamend
 
-.Frameset_53:
-	battleoamframe BATTLEANIMOAMSET_63,  7
-	battleoamframe BATTLEANIMOAMSET_64,  7
-	battleoamrestart
+.Frameset_SpellbindWand:
+	battleoamframe BATTLEANIMOAMSET_SPELLBIND_WAND, 32
+	battleoamend
 
 .Frameset_54:
 	battleoamframe BATTLEANIMOAMSET_65,  1
@@ -807,10 +806,18 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_67,  1
 	battleoamend
 
-.Frameset_55:
-	battleoamframe BATTLEANIMOAMSET_67,  7
-	battleoamframe BATTLEANIMOAMSET_68,  7
-	battleoamrestart
+.Frameset_SpellbindCircle:
+	; a magic circle opens, turns by 1/8 every 12 frames, then snaps shut
+	battleoamframe BATTLEANIMOAMSET_SPELLBIND_CIRCLE_SMALL,  2
+	battleoamframe BATTLEANIMOAMSET_SPELLBIND_CIRCLE_MEDIUM,  3
+rept 9
+	battleoamframe BATTLEANIMOAMSET_SPELLBIND_CIRCLE_1,  3
+	battleoamframe BATTLEANIMOAMSET_SPELLBIND_CIRCLE_2,  3
+	battleoamframe BATTLEANIMOAMSET_SPELLBIND_CIRCLE_2,  3, B_OAM_XFLIP
+endr
+	battleoamframe BATTLEANIMOAMSET_SPELLBIND_CIRCLE_MEDIUM,  3
+	battleoamframe BATTLEANIMOAMSET_SPELLBIND_CIRCLE_SMALL,  3
+	battleoamdelete
 
 .Frameset_59:
 	battleoamframe BATTLEANIMOAMSET_6E,  8
@@ -900,9 +907,9 @@ ENDR
 	battleoamframe BATTLEANIMOAMSET_7E,  4
 	battleoamrestart
 
-.Frameset_62:
-	battleoamframe BATTLEANIMOAMSET_1B,  4, B_OAM_XFLIP
-	battleoamframe BATTLEANIMOAMSET_7E,  4, B_OAM_XFLIP
+.Frameset_SpellbindLight:
+	battleoamframe BATTLEANIMOAMSET_SPELLBIND_STAR,  3
+	battleoamframe BATTLEANIMOAMSET_SPELLBIND_ORB,  3
 	battleoamrestart
 
 .Frameset_Amnesia1:

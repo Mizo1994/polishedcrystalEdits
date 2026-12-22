@@ -651,6 +651,16 @@ GetMovePriority:
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 
+	; Roar's slot has no negative priority as Spellbind
+	cp ROAR_SPELLBIND
+	jr nz, .regular
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_SPELLBIND
+	ld a, 0
+	jr z, .got_priority
+	ld a, ROAR_SPELLBIND
+.regular
 	ld hl, MovePriorities
 	ld de, 2
 	call IsInArray
@@ -1238,6 +1248,13 @@ SendInUserPkmn:
 	ld [hl], 0
 
 	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerSpellbindCount
+	jr z, .got_spellbind_count
+	inc hl ; wEnemySpellbindCount
+.got_spellbind_count
+	ld [hl], 0
+
 	and a
 	jr nz, .reset_used_moves_done
 	ld hl, wPlayerUsedMoves
@@ -3125,6 +3142,7 @@ NewEnemyMonStatus:
 	ld [wEnemyDisableCount], a
 	ld [wEnemyEncoreCount], a
 	ld [wEnemyTauntCount], a
+	ld [wEnemySpellbindCount], a
 	ld [wEnemyProtectCount], a
 	ld [wEnemyToxicCount], a
 	ld [wEnemyPerishCount], a
@@ -3306,6 +3324,7 @@ endr
 	ld [wPlayerDisableCount], a
 	ld [wPlayerEncoreCount], a
 	ld [wPlayerTauntCount], a
+	ld [wPlayerSpellbindCount], a
 	ld [wPlayerProtectCount], a
 	ld [wPlayerToxicCount], a
 	ld [wPlayerPerishCount], a

@@ -1632,6 +1632,18 @@ Taunt:
 	taunt
 	endmove
 
+Spellbind:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	bounceback
+	checksafeguard
+	spellbind
+	endmove
+
 ArmorCannonEffect:
 	checkobedience
 	usedmovetext

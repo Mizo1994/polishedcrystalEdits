@@ -220,4 +220,7 @@
 	const SFX_DEEP_POISON_STING           ; d6
 	const SFX_INFESTATION                 ; d7
 	const SFX_GRASSWHISTLE                ; d8
+	const SFX_SPELLBIND_CAST              ; d9
+	const SFX_SPELLBIND_SEAL              ; da
+	const SFX_SPELLBIND_HURT              ; db
 DEF NUM_SFX EQU const_value

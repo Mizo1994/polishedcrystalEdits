@@ -526,6 +526,14 @@ INCLUDE "data/battle_anims/oam.asm"
 INCLUDE "data/battle_anims/object_gfx.asm"
 
 
+SECTION "Custom Battle Palettes", ROMX
+
+CustomBattlePalettes:
+	table_width 1 palettes
+INCLUDE "gfx/battle_anims/custom.pal"
+	assert_table_length NUM_CUSTOM_BATTLE_PALETTES
+
+
 SECTION "Move Animation Functions", ROMX
 
 INCLUDE "engine/battle_anims/functions.asm"

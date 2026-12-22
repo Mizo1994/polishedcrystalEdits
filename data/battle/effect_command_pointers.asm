@@ -141,6 +141,7 @@ BattleCommandPointers:
 	command stickyweb
 	command wish
 	command taunt
+	command spellbind
 	command armorcannondrop
 	command crabhammergate
 	command raiserandomstathit

@@ -920,7 +920,7 @@ endc
 	evo_data EVOLVE_ITEM, ICE_STONE, NINETALES, ALOLAN_FORM
 	learnset 1, ICY_WIND ; Powder Snow → similar move
 	learnset 4, GROWL ; Tail Whip → new move
-	learnset 7, ROAR
+	learnset 7, ROAR_SPELLBIND
 	learnset 9, CHARM ; Baby-Doll Eyes → similar move
 	learnset 10, ICE_SHARD_BULLET_PUNCH
 	learnset 12, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
@@ -1515,7 +1515,7 @@ endc
 	evo_data EVOLVE_ITEM, FIRE_STONE, ARCANINE
 	learnset 1, GROWL
 	learnset 1, BITE
-	learnset 1, ROAR
+	learnset 1, ROAR_SPELLBIND
 	learnset 1, DOUBLE_KICK
 	learnset 6, EMBER
 	learnset 8, LEER
@@ -1540,7 +1540,7 @@ endc
 	learnset 1, CLOSE_COMBAT
 	learnset 1, GROWL
 	learnset 1, BITE
-	learnset 1, ROAR
+	learnset 1, ROAR_SPELLBIND
 	learnset 1, FLAME_CHARGE_ESPER_WING
 	learnset 1, EXTREMESPEED ; evolution move
 	learnset 24, FIRE_SPIN_INFESTATION
@@ -1555,7 +1555,7 @@ endc
 	learnset 1, GROWL
 	learnset 1, BITE
 	learnset 1, ROCK_THROW_VINE_WHIP
-	learnset 1, ROAR
+	learnset 1, ROAR_SPELLBIND
 	learnset 6, EMBER
 	learnset 8, LEER
 	learnset 10, SAFEGUARD ; Odor Sleuth → egg move
@@ -1581,7 +1581,7 @@ endc
 	learnset 1, CLOSE_COMBAT
 	learnset 1, BITE
 	learnset 1, ROCK_THROW_VINE_WHIP
-	learnset 1, ROAR
+	learnset 1, ROAR_SPELLBIND
 	learnset 1, FLAME_CHARGE_ESPER_WING
 	learnset 1, BODY_SLAM
 	learnset 1, EXTREMESPEED ; evolution move
@@ -1649,6 +1649,7 @@ endc
 	learnset 10, HIDDEN_POWER
 	learnset 30, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 30, PSYSHOCK
+	learnset 35, ROAR_SPELLBIND ; new move (Spellbind)
 
 	evos_attacks Kadabra
 	evo_data EVOLVE_TRADE, LINKING_CORD, ALAKAZAM
@@ -1666,6 +1667,7 @@ endc
 	learnset 30, PSYSHOCK
 	learnset 31, FRESH_SNACK_RECOVER
 	learnset 33, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Telekinesis → egg move
+	learnset 35, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, BATON_PASS ; Ally Switch → new move
 	learnset 38, PSYCHIC_M
 	learnset 41, CALM_MIND
@@ -1688,6 +1690,7 @@ endc
 	learnset 30, PSYSHOCK
 	learnset 31, FRESH_SNACK_RECOVER
 	learnset 33, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Telekinesis → egg move
+	learnset 35, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, BATON_PASS ; Ally Switch → new move
 	learnset 38, PSYCHIC_M
 	learnset 41, CALM_MIND
@@ -2634,6 +2637,7 @@ endc
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, BELLY_DRUM ; Synchronoise → event move
 	learnset 38, MUD_SLAP_TWIN_BEAM ; Twin Beam
+	learnset 39, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 41, ZEN_HEADBUTT
 	learnset 43, TAUNT
 	learnset 45, SWAGGER
@@ -2659,6 +2663,7 @@ endc
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, BELLY_DRUM ; Synchronoise → event move
 	learnset 38, MUD_SLAP_TWIN_BEAM ; Twin Beam
+	learnset 39, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 41, ZEN_HEADBUTT
 	learnset 43, TAUNT
 	learnset 45, SWAGGER
@@ -3322,6 +3327,7 @@ endc
 	learnset 32, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Recycle → egg move
 	learnset 32, PSYSHOCK
 	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
+	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, TRICK
 	learnset 39, PSYCHIC_M
 	learnset 43, FUTURE_SIGHT_METEOR_SHOWER ; Role Play → egg move
@@ -3368,6 +3374,7 @@ endc
 	learnset 28, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 30, PSYCHO_CUT
 	learnset 33, PSYBEAM ; Wake-Up Slap → new move
+	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 39, AVALANCHE
 	learnset 42, PSYSHOCK
@@ -3797,7 +3804,7 @@ endc
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, BITE
 	learnset 1, SCARY_FACE_STRING_SHOT
-	learnset 9, ROAR
+	learnset 9, ROAR_SPELLBIND
 	learnset 13, ROCK_THROW_VINE_WHIP ; LGPE move
 	learnset 17, AGILITY_ROCK_POLISH
 	learnset 25, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
@@ -5182,6 +5189,7 @@ endc
 	learnset 28, PSYBEAM
 	learnset 30, TAUNT
 	learnset 32, PAIN_SPLIT
+	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 35, MYSTIC_FIRE
 	learnset 37, DESTINY_BOND ; Payback → egg move
 	learnset 39, PSYSHOCK
@@ -5385,7 +5393,7 @@ endc
 	learnset 13, LICK
 	learnset 19, HEADBUTT
 	learnset 22, CAPTIVATE ; new move
-	learnset 25, ROAR
+	learnset 25, ROAR_SPELLBIND
 	learnset 31, RAGE
 	learnset 31, TAUNT
 	learnset 36, THUNDERPUNCH_THUNDER_FANG
@@ -5406,7 +5414,7 @@ endc
 	learnset 13, LICK
 	learnset 19, HEADBUTT
 	learnset 22, CAPTIVATE ; new move
-	learnset 27, ROAR
+	learnset 27, ROAR_SPELLBIND
 	learnset 35, RAGE
 	learnset 35, TAUNT
 	learnset 38, THUNDERPUNCH_THUNDER_FANG
@@ -5869,7 +5877,7 @@ endc
 	learnset 4, PURSUIT ; Howl → egg move
 	learnset 8, SMOKESCREEN_FLASH ; Smog → new move
 	learnset 11, BITE ; moved from level 16
-	learnset 15, ROAR
+	learnset 15, ROAR_SPELLBIND
 	learnset 17, FORESIGHT ; Odor Sleuth → similar move
 	learnset 20, TAUNT
 	learnset 22, SNARL ; SNARL
@@ -5890,7 +5898,7 @@ endc
 	learnset 4, PURSUIT ; Howl → egg move
 	learnset 8, SMOKESCREEN_FLASH ; Smog → new move
 	learnset 11, BITE ; moved from level 16
-	learnset 15, ROAR
+	learnset 15, ROAR_SPELLBIND
 	learnset 17, FORESIGHT ; Odor Sleuth → similar move
 	learnset 20, TAUNT
 	learnset 22, SNARL ; SNARL
@@ -6075,6 +6083,7 @@ evos_attacks Smeargle
 	learnset 28, ICE_PUNCH_ICE_FANG
 	learnset 28, PSYSHOCK
 	learnset 32, PSYCHIC_M
+	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 40, NASTY_PLOT ; Mean Look → egg move
 	learnset 44, PERISH_SONG
@@ -6161,7 +6170,7 @@ evos_attacks Smeargle
 	learnset 1, BITE
 	learnset 1, LEER
 	learnset 8, THUNDERSHOCK
-	learnset 15, ROAR
+	learnset 15, ROAR_SPELLBIND
 	learnset 20, THUNDER_WAVE_GLARE
 	learnset 22, QUICK_ATTACK
 	learnset 29, SPARK
@@ -6184,7 +6193,7 @@ evos_attacks Smeargle
 	learnset 1, BITE
 	learnset 1, LEER
 	learnset 8, EMBER
-	learnset 15, ROAR
+	learnset 15, ROAR_SPELLBIND
 	learnset 22, FIRE_SPIN_INFESTATION
 	learnset 29, STOMP_DIRE_CLAW
 	learnset 36, FLAMETHROWER
@@ -6296,7 +6305,7 @@ evos_attacks Smeargle
 	learnset 92, CLOSE_COMBAT ; new move
 
 	evos_attacks Lugia
-	learnset 1, ROAR ; Whirlwind → similar move
+	learnset 1, ROAR_SPELLBIND ; Whirlwind → similar move
 	learnset 9, GUST
 	learnset 15, DRAGONBREATH ; Dragon Rush → GSC TM move
 	learnset 20, THUNDER_WAVE_GLARE
@@ -6317,7 +6326,7 @@ evos_attacks Smeargle
 	learnset 99, HURRICANE ; Sky Attack → new move
 
 	evos_attacks HoOh
-	learnset 1, ROAR ; Whirlwind → similar move
+	learnset 1, ROAR_SPELLBIND ; Whirlwind → similar move
 	learnset 9, GUST
 	learnset 15, DRAGONBREATH ; Brave Bird → GSC TM move
 	learnset 20, THUNDER_WAVE_GLARE
@@ -6421,6 +6430,7 @@ evos_attacks Smeargle
 	learnset 26, INFERNAL_PARADE_BITTER_MALICE ; new move
 	learnset 28, PSYBEAM
 	learnset 32, PAIN_SPLIT
+	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 37, DESTINY_BOND ; Payback → egg move
 	learnset 39, PSYSHOCK
 	learnset 41, SHADOW_BALL
@@ -6484,6 +6494,7 @@ evos_attacks Smeargle
 	learnset 29, SUBSTITUTE
 	learnset 32, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Recycle → egg move
 	learnset 32, PSYSHOCK
+	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, TRICK
 	learnset 39, PSYCHIC_M
 	learnset 43, FUTURE_SIGHT_METEOR_SHOWER ; Role Play → egg move
@@ -6946,6 +6957,7 @@ endc
 	learnset 26, FIRE_SPIN_INFESTATION ; new move
 	learnset 28, PSYBEAM
 	learnset 32, SING_HYPNOSIS_SPORE
+	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, MIRROR_COAT
 	learnset 38, TAUNT
 	learnset 38, PSYSHOCK
@@ -7728,7 +7740,7 @@ endc
 	learnset 1, GROWL
 	learnset 3, EMBER
 	learnset 6, LICK
-	learnset 9, ROAR
+	learnset 9, ROAR_SPELLBIND
 	learnset 12, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	learnset 15, BITE
 	learnset 17, DOUBLE_KICK
@@ -7746,7 +7758,7 @@ endc
 	learnset 1, GROWL
 	learnset 1, EMBER
 	learnset 1, LICK
-	learnset 9, ROAR
+	learnset 9, ROAR_SPELLBIND
 	learnset 12, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	learnset 15, BITE
 	learnset 20, DOUBLE_KICK
@@ -7763,7 +7775,7 @@ endc
 	learnset 1, CROSS_CHOP
 	learnset 1, EMBER
 	learnset 1, LICK
-	learnset 9, ROAR
+	learnset 9, ROAR_SPELLBIND
 	learnset 12, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	learnset 15, BITE
 	learnset 20, DOUBLE_KICK
@@ -8984,7 +8996,7 @@ endc
 	learnset 22, TAUNT
 	learnset 25, HYPER_VOICE
 	learnset 36, AIR_SLASH
-	learnset 39, ROAR
+	learnset 39, ROAR_SPELLBIND
 	learnset 43, CRUNCH
 	learnset 57, HURRICANE
 
@@ -8999,7 +9011,7 @@ endc
 	learnset 1, AGILITY_ROCK_POLISH
 	learnset 1, HYPER_VOICE
 	learnset 1, AIR_SLASH
-	learnset 1, ROAR
+	learnset 1, ROAR_SPELLBIND
 	learnset 1, TAUNT
 	learnset 49, CRUNCH
 	learnset 56, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Wyvern Cry
@@ -9093,7 +9105,7 @@ endc
 	learnset 9, BITE
 	learnset 12, HEADBUTT
 	learnset 17, DRAGONBREATH
-	learnset 20, ROAR
+	learnset 20, ROAR_SPELLBIND
 	learnset 25, CRUNCH
 	learnset 28, BODY_SLAM
 	learnset 32, DRAGON_PULSE_POLLEN_PUFF
@@ -9112,7 +9124,7 @@ endc
 	learnset 9, BITE
 	learnset 12, HEADBUTT
 	learnset 17, DRAGONBREATH
-	learnset 20, ROAR
+	learnset 20, ROAR_SPELLBIND
 	learnset 25, CRUNCH
 	learnset 28, BODY_SLAM
 	learnset 32, DRAGON_PULSE_POLLEN_PUFF
@@ -9132,7 +9144,7 @@ endc
 	learnset 9, BITE
 	learnset 12, HEADBUTT
 	learnset 17, DRAGONBREATH
-	learnset 20, ROAR
+	learnset 20, ROAR_SPELLBIND
 	learnset 25, CRUNCH
 	learnset 28, BODY_SLAM
 	learnset 32, DRAGON_PULSE_POLLEN_PUFF
@@ -9219,6 +9231,7 @@ endc
 	learnset 28, SWAGGER
 	learnset 31, FUTURE_SIGHT_METEOR_SHOWER
 	learnset 33, SING_HYPNOSIS_SPORE
+	learnset 35, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 37, PSYCHIC_M
 	learnset 40, DARK_PULSE
 	learnset 46, CHARM
@@ -9241,6 +9254,7 @@ endc
 	learnset 28, SWAGGER
 	learnset 31, FUTURE_SIGHT_METEOR_SHOWER
 	learnset 34, SING_HYPNOSIS_SPORE
+	learnset 36, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 39, PSYCHIC_M
 	learnset 43, DARK_PULSE
 	learnset 50, CHARM
@@ -9262,6 +9276,7 @@ endc
 	learnset 28, SWAGGER
 	learnset 31, FUTURE_SIGHT_METEOR_SHOWER
 	learnset 34, SING_HYPNOSIS_SPORE
+	learnset 37, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 39, PSYCHIC_M
 	learnset 45, DARK_PULSE
 	learnset 54, CHARM
@@ -9576,7 +9591,7 @@ endc
 	learnset 10, METAL_CLAW
 	learnset 13, ROCK_THROW_VINE_WHIP
 	learnset 16, PROTECT
-	learnset 19, ROAR
+	learnset 19, ROAR_SPELLBIND
 	learnset 22, IRON_HEAD_HYPER_FANG
 	learnset 25, ROCK_SLIDE
 	learnset 28, BODY_SLAM
@@ -9598,7 +9613,7 @@ endc
 	learnset 10, METAL_CLAW
 	learnset 13, ROCK_THROW_VINE_WHIP
 	learnset 16, PROTECT
-	learnset 19, ROAR
+	learnset 19, ROAR_SPELLBIND
 	learnset 22, IRON_HEAD_HYPER_FANG
 	learnset 25, ROCK_SLIDE
 	learnset 28, BODY_SLAM
@@ -9619,7 +9634,7 @@ endc
 	learnset 10, METAL_CLAW
 	learnset 13, ROCK_THROW_VINE_WHIP
 	learnset 16, PROTECT
-	learnset 19, ROAR
+	learnset 19, ROAR_SPELLBIND
 	learnset 22, IRON_HEAD_HYPER_FANG
 	learnset 25, ROCK_SLIDE
 	learnset 28, BODY_SLAM
@@ -9724,6 +9739,7 @@ endc
 	learnset 29, MYSTIC_FIRE
 	learnset 31, PSYSHOCK
 	learnset 33, FLAMETHROWER
+	learnset 35, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 37, CALM_MIND
 	learnset 41, PSYCHIC_M
 	learnset 45, FIRE_BLAST
@@ -9742,6 +9758,7 @@ endc
 	learnset 31, MYSTIC_FIRE
 	learnset 36, FLAMETHROWER
 	learnset 36, PSYSHOCK
+	learnset 39, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 41, CALM_MIND
 	learnset 46, PSYCHIC_M
 	learnset 51, FIRE_BLAST
@@ -9761,6 +9778,7 @@ endc
 	learnset 31, MYSTIC_FIRE
 	learnset 38, FLAMETHROWER
 	learnset 38, PSYSHOCK
+	learnset 40, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 42, CALM_MIND
 	learnset 47, PSYCHIC_M
 	learnset 51, TRICK_ROOM
@@ -9991,6 +10009,7 @@ endc
 	learnset 25, FEINT_ATTACK
 	learnset 28, PSYSHOCK
 	learnset 29, SKILL_SWAP
+	learnset 31, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 33, PSYCHIC_M
 
 	evos_attacks Meowstic
@@ -10008,6 +10027,7 @@ endc
 	learnset 28, FEINT_ATTACK
 	learnset 28, PSYSHOCK
 	learnset 31, SKILL_SWAP
+	learnset 33, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 35, PSYCHIC_M
 	learnset 40, CALM_MIND
 	learnset 44, EXTRASENSORY
@@ -10028,6 +10048,7 @@ endc
 	learnset 28, SHADOW_BALL
 	learnset 28, PSYSHOCK
 	learnset 31, ENERGY_BALL
+	learnset 33, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 35, PSYCHIC_M
 	learnset 40, CALM_MIND
 	learnset 44, FUTURE_SIGHT_METEOR_SHOWER
@@ -10074,7 +10095,7 @@ endc
 	evo_data EVOLVE_LEVEL, 39, TYRANTRUM
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
-	learnset 6, ROAR
+	learnset 6, ROAR_SPELLBIND
 	learnset 10, STOMP_DIRE_CLAW
 	learnset 12, BITE
 	learnset 15, ROCK_THROW_VINE_WHIP
@@ -10094,7 +10115,7 @@ endc
 	learnset 1, HEAD_SMASH
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
-	learnset 1, ROAR
+	learnset 1, ROAR_SPELLBIND
 	learnset 1, STOMP_DIRE_CLAW
 	learnset 12, BITE
 	learnset 15, ROCK_THROW_VINE_WHIP
@@ -10214,7 +10235,7 @@ endc
 	learnset 16, HONE_CLAWS
 	learnset 20, BITE
 	learnset 24, ROCK_BLAST
-	learnset 28, ROAR
+	learnset 28, ROAR_SPELLBIND
 	learnset 32, ROCK_SLIDE
 	learnset 36, CRUNCH
 	learnset 40, SCARY_FACE_STRING_SHOT
@@ -10234,7 +10255,7 @@ endc
 	learnset 20, BITE
 	learnset 24, ROCK_BLAST
 	learnset 28, DOUBLE_KICK
-	learnset 31, ROAR
+	learnset 31, ROAR_SPELLBIND
 	learnset 34, ROCK_SLIDE
 	learnset 37, LOW_KICK
 	learnset 40, CRUNCH
@@ -10326,7 +10347,7 @@ endc
 	learnset 10, BITE
 	learnset 13, FORESIGHT
 	learnset 14, THUNDER_WAVE_GLARE ; Glare
-	learnset 16, ROAR
+	learnset 16, ROAR_SPELLBIND
 	learnset 19, SWAGGER
 	learnset 22, FEINT_ATTACK
 	learnset 25, SCARY_FACE_STRING_SHOT
@@ -10345,7 +10366,7 @@ endc
 	learnset 10, BITE
 	learnset 13, FORESIGHT
 	learnset 14, THUNDER_WAVE_GLARE ; Glare
-	learnset 16, ROAR
+	learnset 16, ROAR_SPELLBIND
 	learnset 20, SWAGGER
 	learnset 22, POISON_FANG
 	learnset 24, FEINT_ATTACK
@@ -10517,6 +10538,7 @@ endc
 	learnset 34, MYSTIC_FIRE ; TM move
 	learnset 35, CALM_MIND
 	learnset 36, HEX ; new move
+	learnset 37, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 38, PSYSHOCK ; TM move
 	learnset 40, PSYCHIC_M
 	learnset 42, ENERGY_BALL ; new move
@@ -10541,6 +10563,7 @@ endc
 	learnset 34, MYSTIC_FIRE ; TM move
 	learnset 36, HEX ; new move
 	learnset 37, CALM_MIND
+	learnset 39, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 41, PSYSHOCK ; TM move
 	learnset 44, PSYCHIC_M
 	learnset 47, ENERGY_BALL ; new move
@@ -10565,6 +10588,7 @@ endc
 	learnset 34, MYSTIC_FIRE ; TM move
 	learnset 36, HEX ; new move
 	learnset 37, CALM_MIND
+	learnset 39, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 41, PSYSHOCK ; TM move
 	learnset 46, PSYCHIC_M
 	learnset 50, ENERGY_BALL ; new move
@@ -10637,7 +10661,7 @@ endc
 	learnset 24, SCREECH
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense
 	learnset 32, DRAGON_CLAW
-	learnset 36, ROAR ; Noble Roar → similar move
+	learnset 36, ROAR_SPELLBIND ; Noble Roar → similar move
 	learnset 40, DRAGON_DANCE
 	learnset 44, OUTRAGE
 
@@ -10654,7 +10678,7 @@ endc
 	learnset 24, SCREECH
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 32, DRAGON_CLAW
-	learnset 38, ROAR
+	learnset 38, ROAR_SPELLBIND
 	learnset 44, DRAGON_DANCE
 	learnset 50, OUTRAGE
 	learnset 56, CLOSE_COMBAT
@@ -10673,7 +10697,7 @@ endc
 	learnset 24, SCREECH
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 32, DRAGON_CLAW
-	learnset 38, ROAR
+	learnset 38, ROAR_SPELLBIND
 	learnset 44, DRAGON_DANCE
 	learnset 52, OUTRAGE
 	learnset 60, CLOSE_COMBAT

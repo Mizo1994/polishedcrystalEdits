@@ -25,6 +25,7 @@ AI_Redundant:
 	dbw EFFECT_DISABLE,       .Disable
 	dbw EFFECT_ENCORE,        .Encore
 	dbw EFFECT_TAUNT,         .Taunt
+	dbw EFFECT_SPELLBIND,     .Spellbind
 	dbw EFFECT_SLEEP_TALK,    .SleepTalk
 	dbw EFFECT_MEAN_LOOK,     .MeanLook
 	dbw EFFECT_QUIVER_DANCE,  .QuiverDance
@@ -73,6 +74,21 @@ AI_Redundant:
 .Taunt:
 	ld a, [wPlayerTauntCount]
 	and a
+	ret
+
+.Spellbind:
+	; fails if already spellbound, statused, or behind a Substitute or Safeguard
+	ld a, [wPlayerSpellbindCount]
+	and a
+	ret nz
+	ld a, [wBattleMonStatus]
+	and a
+	ret nz
+	ld a, [wPlayerSubStatus4]
+	bit SUBSTATUS_SUBSTITUTE, a
+	ret nz
+	ld a, [wPlayerGuards]
+	and GUARD_SAFEGUARD
 	ret
 
 .FocusEnergy:
