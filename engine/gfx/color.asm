@@ -586,18 +586,54 @@ GetEnemyFrontpicPalettePointer:
 
 GetPlayerOrMonPalettePointer:
 	and a
-	jr nz, GetMonNormalOrShinyPalettePointer
+	jmp nz, GetMonNormalOrShinyPalettePointer
 
 	ld hl, TrainerPalettes + (LYRA1 - 1) * 2 colors
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
 	ret z
 
-	; hl = TrainerPalettes + (player trainer class - 1) * 2 colors
+	; fallthrough
+
+GetPlayerPicPalettePointer:
+; hl = the player's trainer pic palette, with their custom colors
 	ld a, [wPlayerGender]
 	player_gender_to_trainer_class
 	push bc
 	call GetTrainerPalettePointer
+	pop bc
+	; fallthrough
+
+ApplyPlayerColorsToPicPal:
+; If the player picked a skin tone or outfit color, copy the 2-color pic
+; palette at hl to wPlayerPicPalBuffer with those colors, and point hl there.
+	push bc
+	push de
+	push hl
+	call GetPlayerCustomColors
+	pop hl
+	jr z, .done
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wPlayerPicPalBuffer)
+	ldh [rWBK], a
+	push de
+	ld de, wPlayerPicPalBuffer
+	ld b, 2 colors
+.copy
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .copy
+	pop de
+	ld hl, wPlayerPicPalBuffer
+	call WritePlayerCustomColors
+	pop af
+	ldh [rWBK], a
+	ld hl, wPlayerPicPalBuffer
+.done
+	pop de
 	pop bc
 	ret
 
@@ -607,8 +643,21 @@ GetFrontpicPalettePointer:
 	ld a, [wTrainerPal]
 	and a
 	jr nz, GetCustomTrainerPalettePointer
+	; outside of battle, the player's own trainer class is the player
+	; (the "So this is you?" pic, the Hall of Fame)
+	ld a, [wBattleMode]
+	and a
 	ld a, [wTrainerClass]
-	; fallthrough
+	jr nz, GetTrainerPalettePointer
+	push bc
+	ld b, a
+	ld a, [wPlayerGender]
+	player_gender_to_trainer_class
+	cp b
+	ld a, b
+	pop bc
+	jr nz, GetTrainerPalettePointer
+	jr GetPlayerPicPalettePointer
 
 GetTrainerPalettePointer:
 	ld l, a

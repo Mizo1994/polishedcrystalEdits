@@ -316,8 +316,7 @@ _GetSpritePalette::
 	ret
 
 .player_palette
-	ld a, [wPlayerGender]
-	player_gender_to_ow_pal
+	get_player_ow_pal
 	ret
 
 .aquarium_mon

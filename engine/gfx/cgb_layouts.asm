@@ -1062,9 +1062,7 @@ LoadFirstTwoTrainerCardPals:
 	call LoadPalette_White_Col1_Col2_Black
 
 	; player sprite
-	ld a, [wPlayerGender]
-	player_gender_to_trainer_class
-	call GetTrainerPalettePointer
+	call GetPlayerPicPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
 
 	push de
@@ -1335,9 +1333,7 @@ _CGB_IntroGenderPals:
 ; the character picker (see CharacterPicker in engine/menus/intro_menu.asm):
 ; BG palette 0 is the chosen character's pic, OBJ palette 0 their overworld sprite
 	ld de, wBGPals1
-	ld a, [wPlayerGender]
-	player_gender_to_trainer_class
-	call GetTrainerPalettePointer
+	call GetPlayerPicPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
 
 	ld a, [wPlayerGender]
@@ -1351,6 +1347,19 @@ _CGB_IntroGenderPals:
 	add hl, de
 	ld de, wOBPals1
 	call LoadOnePalette
+
+	; with the chosen skin tone and outfit color
+	call GetPlayerCustomColors
+	jr z, .no_custom_colors
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wOBPals1)
+	ldh [rWBK], a
+	ld hl, wOBPals1 + 1 colors
+	call WritePlayerCustomColors
+	pop af
+	ldh [rWBK], a
+.no_custom_colors
 
 	call WipeAttrMap
 	call ApplyAttrMap

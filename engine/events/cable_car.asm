@@ -120,8 +120,7 @@ Special_CableCar::
 ; Load player palette.
 	ld a, BANK(wPlayerGender)
 	ldh [rWBK], a
-	ld a, [wPlayerGender]
-	player_gender_to_ow_pal
+	get_player_ow_pal
 	farcall LookupOBPalette
 	ld de, wOBPals1 palette OBPAL_PLAYER
 	ld bc, 1 palettes

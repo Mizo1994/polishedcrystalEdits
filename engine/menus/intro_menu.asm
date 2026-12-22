@@ -796,7 +796,13 @@ InitGender:
 	call PrintText
 
 	call ApplyAttrAndTilemapInVBlank
+.pick_character
 	call CharacterPicker
+.pick_skin_tone
+	call SkinTonePicker
+	jr c, .back_to_character
+	call OutfitColorPicker
+	jr c, .pick_skin_tone
 
 	ld c, 15
 	call FadeToWhite
@@ -817,6 +823,17 @@ InitGender:
 	call YesNoBox
 	jr c, InitGender
 	ret
+
+.back_to_character
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	call DrawCharacterPicker
+	ld de, .CharacterPrompt
+	call PlaceCharacterPickerPrompt
+	jr .pick_character
+
+.CharacterPrompt:
+	db "Pick a character.@"
 
 CharacterPicker:
 ; Prism-style character picker: Left/Right switches between the Boy and Girl
@@ -1069,6 +1086,566 @@ for n, 1, NUM_PLAYER_MODELS / 2 + 1
 	db "Model {d:n}@" ; PLAYER_MODEL_GIRL<n>
 endr
 	assert_table_length NUM_PLAYER_GENDERS
+
+DEF COLOR_LIST_ROWS EQU 9 ; visible list entries
+
+SkinTonePicker:
+; Pick wPlayerSkinTone from a list: "Default", then Prism's skin tones.
+; Returns carry if B was pressed.
+	ld a, [wPlayerSkinTone]
+	ld [wMenuSelection], a
+	xor a
+	ld [wMenuScrollPosition], a
+	ld de, .Prompt
+	call PlaceCharacterPickerPrompt
+.redraw
+	ld de, .Header
+	ld hl, SkinToneNames
+	ld b, NUM_SKIN_TONES + 1
+	call DrawColorList
+	call UpdateCharacterPickerPals
+.loop
+	ld b, NUM_SKIN_TONES + 1
+	call ColorListJoypad
+	and a
+	jr z, .loop
+	dec a
+	jr z, .moved
+	dec a
+	ret z ; A (no carry)
+	scf ; B
+	ret
+
+.moved
+	ld a, [wMenuSelection]
+	ld [wPlayerSkinTone], a
+	jr .redraw
+
+.Header: db "Skin@"
+.Prompt: db "Pick a skin tone.@"
+
+SkinToneNames:
+	db "Default@"
+for n, 1, NUM_SKIN_TONES + 1
+	db "Tone {d:n}@@"
+endr
+
+DEF CUSTOM_OUTFIT_COLOR EQU 16 ; "Default", 15 presets, then "Custom"
+DEF NUM_OUTFIT_COLOR_ENTRIES EQU CUSTOM_OUTFIT_COLOR + 1
+DEF wCustomOutfitRGB EQUS "wStringBuffer4" ; red, green, blue (0-31)
+DEF wCustomOutfitCursor EQUS "wStringBuffer4 + 3" ; 0-2
+DEF wCustomOutfitHold EQUS "wStringBuffer4 + 4" ; frames left/right was held
+
+OutfitColorPicker:
+; Pick wPlayerOutfitColor from a list: "Default", Prism's 15 colors, or a
+; custom RGB color. Returns carry if B was pressed.
+	; the list entry and custom color for the current wPlayerOutfitColor
+	xor a
+	ld [wMenuSelection], a
+	ld hl, wCustomOutfitRGB
+	ld a, 16
+	ld [hli], a
+	ld [hli], a
+	ld [hl], a
+	ld a, [wPlayerOutfitColor]
+	ld e, a
+	ld a, [wPlayerOutfitColor + 1]
+	ld d, a
+	bit OUTFIT_COLOR_SET_F, d
+	jr z, .got_entry
+	call SplitOutfitColor
+	ld a, CUSTOM_OUTFIT_COLOR
+	ld [wMenuSelection], a
+	res OUTFIT_COLOR_SET_F, d
+	ld hl, OutfitColorPresets
+	ld c, 1
+.find
+	ld a, [hli]
+	cp e
+	ld a, [hli]
+	jr nz, .next
+	cp d
+	jr nz, .next
+	ld a, c
+	ld [wMenuSelection], a
+	jr .got_entry
+.next
+	inc c
+	ld a, c
+	cp CUSTOM_OUTFIT_COLOR
+	jr c, .find
+.got_entry
+	call .ScrollToCursor
+
+.list
+	ld de, .Prompt
+	call PlaceCharacterPickerPrompt
+.redraw
+	call .SetColor
+	ld de, .Header
+	ld hl, OutfitColorNames
+	ld b, NUM_OUTFIT_COLOR_ENTRIES
+	call DrawColorList
+	call UpdateCharacterPickerPals
+.loop
+	ld b, NUM_OUTFIT_COLOR_ENTRIES
+	call ColorListJoypad
+	and a
+	jr z, .loop
+	dec a
+	jr z, .redraw
+	dec a
+	jr nz, .cancel
+	; A: done, unless this is "Custom"
+	ld a, [wMenuSelection]
+	cp CUSTOM_OUTFIT_COLOR
+	ret c ; no carry: done
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	call CustomOutfitColorEditor
+	jr c, .list
+	and a
+	ret
+
+.cancel
+	scf
+	ret
+
+.ScrollToCursor:
+; keep the cursor in the 9 visible rows
+	ld a, [wMenuSelection]
+	sub COLOR_LIST_ROWS - 1
+	jr nc, .got_scroll
+	xor a
+.got_scroll
+	ld [wMenuScrollPosition], a
+	ret
+
+.SetColor:
+; wPlayerOutfitColor = the color of list entry [wMenuSelection]
+	ld a, [wMenuSelection]
+	and a
+	ld de, 0
+	jr z, .got_color
+	cp CUSTOM_OUTFIT_COLOR
+	jr z, .custom
+	dec a
+	add a
+	ld e, a
+	ld d, 0
+	ld hl, OutfitColorPresets
+	add hl, de
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	set OUTFIT_COLOR_SET_F, d
+	jr .got_color
+.custom
+	call JoinOutfitColor
+.got_color
+	ld a, e
+	ld [wPlayerOutfitColor], a
+	ld a, d
+	ld [wPlayerOutfitColor + 1], a
+	ret
+
+.Header: db "Outfit@"
+.Prompt: db "Pick a color.@"
+
+CustomOutfitColorEditor:
+; Up/Down picks red, green or blue; Left/Right changes it.
+; Returns carry if B was pressed.
+	xor a
+	ld [wCustomOutfitCursor], a
+	ld [wCustomOutfitHold], a
+	ld de, .Prompt
+	call PlaceCharacterPickerPrompt
+.redraw
+	call JoinOutfitColor
+	ld a, e
+	ld [wPlayerOutfitColor], a
+	ld a, d
+	ld [wPlayerOutfitColor + 1], a
+	call .Draw
+	call UpdateCharacterPickerPals
+.loop
+	call DelayFrame
+	call GetJoypad
+	ldh a, [hJoyPressed]
+	bit B_PAD_A, a
+	jr nz, .done
+	bit B_PAD_B, a
+	jr nz, .cancel
+	ld hl, wCustomOutfitCursor
+	bit B_PAD_UP, a
+	jr nz, .up
+	bit B_PAD_DOWN, a
+	jr nz, .down
+	; Left/Right: one step when pressed, then repeat while held
+	ld b, a
+	ldh a, [hJoyDown]
+	and PAD_LEFT | PAD_RIGHT
+	ld c, a
+	ld hl, wCustomOutfitHold
+	jr nz, .held
+	ld [hl], a
+	jr .loop
+.held
+	ld a, b
+	and PAD_LEFT | PAD_RIGHT
+	jr nz, .step
+	inc [hl]
+	ld a, [hl]
+	cp 12
+	jr c, .loop
+	dec [hl] ; then every frame
+	ld a, c
+.step
+	ld c, a
+	ld a, [wCustomOutfitCursor]
+	ld e, a
+	ld d, 0
+	ld hl, wCustomOutfitRGB
+	add hl, de
+	bit B_PAD_LEFT, c
+	jr nz, .left
+	ld a, [hl]
+	cp 31
+	jr nc, .loop
+	inc [hl]
+	jr .redraw
+.left
+	ld a, [hl]
+	and a
+	jr z, .loop
+	dec [hl]
+	jr .redraw
+
+.up
+	ld a, [hl]
+	and a
+	jr z, .loop
+	dec [hl]
+	jr .moved
+.down
+	ld a, [hl]
+	cp 2
+	jr nc, .loop
+	inc [hl]
+.moved
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	call .Draw
+	call ApplyAttrAndTilemapInVBlank
+	jr .loop
+
+.done
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	and a
+	ret
+
+.cancel
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	scf
+	ret
+
+.Draw:
+	xor a
+	assert NO_BG_MAP_TRANSFER == 0
+	ldh [hBGMapMode], a
+	hlcoord 0, 0
+	lb bc, COLOR_LIST_ROWS + 1, 8
+	call TextboxBorder
+	ld de, .Header
+	hlcoord 1, 1
+	rst PlaceString
+	ld de, .Red
+	hlcoord 2, 2
+	rst PlaceString
+	ld de, .Green
+	hlcoord 2, 5
+	rst PlaceString
+	ld de, .Blue
+	hlcoord 2, 8
+	rst PlaceString
+	ld de, wCustomOutfitRGB
+	hlcoord 6, 3
+	call .PrintValue
+	hlcoord 6, 6
+	call .PrintValue
+	hlcoord 6, 9
+	call .PrintValue
+	; cursor
+	hlcoord 1, 2
+	ld bc, 3 * SCREEN_WIDTH
+	ld a, [wCustomOutfitCursor]
+	rst AddNTimes
+	ld [hl], '▶'
+	ret
+
+.PrintValue:
+	push de
+	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
+	call PrintNum
+	pop de
+	inc de
+	ret
+
+.Header: db "Custom@"
+.Red:    db "Red@"
+.Green:  db "Green@"
+.Blue:   db "Blue@"
+.Prompt: db "◀▶ Change color.@"
+
+SplitOutfitColor:
+; Split RGB color de into wCustomOutfitRGB (bit 15 is ignored).
+	ld hl, wCustomOutfitRGB
+	ld a, e
+	and %11111
+	ld [hli], a
+	ld a, d
+	and %11
+	ld b, a
+	ld a, e
+	and %11100000
+	or b
+	swap a
+	rrca
+	ld [hli], a
+	ld a, d
+	rrca
+	rrca
+	and %11111
+	ld [hl], a
+	ret
+
+JoinOutfitColor:
+; de = the color in wCustomOutfitRGB, with OUTFIT_COLOR_SET_F set
+	ld hl, wCustomOutfitRGB
+	ld a, [hli]
+	ld e, a
+	ld a, [hl]
+	and %111
+	swap a
+	add a
+	or e
+	ld e, a
+	ld a, [hli]
+	srl a
+	srl a
+	srl a
+	ld d, a
+	ld a, [hl]
+	add a
+	add a
+	or d
+	set OUTFIT_COLOR_SET_F, a
+	ld d, a
+	ret
+
+OutfitColorPresets:
+; Pokémon Prism's outfit colors
+	table_width 2
+	RGB 00, 00, 31
+	RGB 31, 15, 10
+	RGB 03, 18, 31
+	RGB 00, 31, 15
+	RGB 19, 25, 06
+	RGB 00, 16, 00
+	RGB 31, 08, 00
+	RGB 31, 00, 00
+	RGB 27, 20, 04
+	RGB 31, 13, 22
+	RGB 11, 19, 20
+	RGB 05, 17, 10
+	RGB 26, 13, 03
+	RGB 17, 05, 28
+	RGB 22, 04, 04
+	assert_table_length CUSTOM_OUTFIT_COLOR - 1
+
+OutfitColorNames:
+	db "Default@"
+	db "Blue@@@@"
+	db "Coral@@@"
+	db "Sky@@@@@"
+	db "Mint@@@@"
+	db "Lime@@@@"
+	db "Green@@@"
+	db "Orange@@"
+	db "Red@@@@@"
+	db "Gold@@@@"
+	db "Pink@@@@"
+	db "Teal@@@@"
+	db "Sea@@@@@"
+	db "Brown@@@"
+	db "Violet@@"
+	db "Crimson@"
+	db "Custom@@"
+
+DrawColorList:
+; Draw list box with header de and b entries of 8 bytes at hl,
+; scrolled by [wMenuScrollPosition], with the cursor at [wMenuSelection].
+	push bc
+	push hl
+	push de
+	xor a
+	assert NO_BG_MAP_TRANSFER == 0
+	ldh [hBGMapMode], a
+	hlcoord 0, 0
+	lb bc, COLOR_LIST_ROWS + 1, 8
+	call TextboxBorder
+	pop de
+	hlcoord 1, 1
+	rst PlaceString
+	pop hl
+	pop bc
+
+	; hl = the first visible name
+	ld a, [wMenuScrollPosition]
+	ld c, a
+	add a
+	add a
+	add a
+	ld e, a
+	ld d, 0
+	add hl, de
+
+	; arrows if there is more above or below
+	ld a, c
+	and a
+	jr z, .no_up_arrow
+	ld a, '▲'
+	ldcoord_a 8, 1
+.no_up_arrow
+	ld a, b
+	sub c
+	cp COLOR_LIST_ROWS + 1
+	jr c, .got_rows
+	ld a, '▼'
+	ldcoord_a 8, COLOR_LIST_ROWS + 2
+	ld a, COLOR_LIST_ROWS
+.got_rows
+	ld b, a
+	decoord 2, 2
+.names_loop
+	push bc
+	push hl
+	push de
+	ld d, h
+	ld e, l
+	pop hl
+	push hl
+	rst PlaceString
+	pop hl
+	ld bc, SCREEN_WIDTH
+	add hl, bc
+	ld d, h
+	ld e, l
+	pop hl
+	ld bc, 8
+	add hl, bc
+	pop bc
+	dec b
+	jr nz, .names_loop
+
+	; cursor
+	ld a, [wMenuScrollPosition]
+	ld b, a
+	ld a, [wMenuSelection]
+	sub b
+	hlcoord 1, 2
+	ld bc, SCREEN_WIDTH
+	rst AddNTimes
+	ld [hl], '▶'
+	ret
+
+ColorListJoypad:
+; b = the number of list entries. Moves the cursor (and the scroll) on Up and
+; Down. Returns a = 0 if nothing happened, 1 if the cursor moved, 2 for A, 3 for B.
+	call DelayFrame
+	call GetJoypad
+	ldh a, [hJoyPressed]
+	bit B_PAD_A, a
+	jr nz, .a_button
+	bit B_PAD_B, a
+	jr nz, .b_button
+	ld hl, wMenuSelection
+	bit B_PAD_UP, a
+	jr nz, .up
+	bit B_PAD_DOWN, a
+	jr nz, .down
+	xor a
+	ret
+
+.up
+	ld a, [hl]
+	and a
+	jr z, .nothing
+	dec [hl]
+	jr .moved
+
+.down
+	ld a, [hl]
+	inc a
+	cp b
+	jr nc, .nothing
+	ld [hl], a
+
+.moved
+	; scroll to keep the cursor visible
+	ld a, [wMenuScrollPosition]
+	ld c, a
+	ld a, [hl]
+	cp c
+	jr nc, .not_above
+	ld [wMenuScrollPosition], a
+	jr .scrolled
+.not_above
+	sub COLOR_LIST_ROWS - 1
+	jr c, .scrolled
+	cp c
+	jr c, .scrolled
+	ld [wMenuScrollPosition], a
+.scrolled
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	ld a, 1
+	ret
+
+.nothing
+	xor a
+	ret
+
+.a_button
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	ld a, 2
+	ret
+
+.b_button
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	ld a, 3
+	ret
+
+UpdateCharacterPickerPals:
+	ld a, CGB_INTRO_GENDER_PALS
+	call GetCGBLayout
+	call SetDefaultBGPAndOBP
+	jmp ApplyAttrAndTilemapInVBlank
+
+PlaceCharacterPickerPrompt:
+; Show the one-line prompt de in the text box.
+	push de
+	hlcoord TEXTBOX_X, TEXTBOX_Y
+	lb bc, TEXTBOX_INNERH, TEXTBOX_INNERW
+	call TextboxBorder
+	pop de
+	hlcoord TEXTBOX_INNERX, TEXTBOX_INNERY
+	rst PlaceString
+	ret
 
 AreYouABoyOrAreYouAGirlText:
 	; Are you a boy? Or are you a girl?

@@ -113,6 +113,24 @@ MACRO player_gender_to_ow_pal
 .done\@
 ENDM
 
+MACRO get_player_ow_pal
+; a = the player's PAL_OW_* palette: PAL_OW_PLAYER if they picked a skin tone
+; or outfit color, otherwise their character's usual palette
+; (wPlayerGender's WRAM bank must be loaded)
+	ld a, [wPlayerSkinTone]
+	and a
+	jr nz, .custom\@
+	ld a, [wPlayerOutfitColor + 1]
+	bit OUTFIT_COLOR_SET_F, a
+	jr nz, .custom\@
+	ld a, [wPlayerGender]
+	player_gender_to_ow_pal
+	jr .done\@
+.custom\@
+	ld a, PAL_OW_PLAYER
+.done\@
+ENDM
+
 MACRO player_gender_to_base
 ; a = a player gender (PLAYER_* constant) -> a = PLAYER_MALE, PLAYER_FEMALE,
 ; PLAYER_ENBY or PLAYER_BETA, for things that only the first four characters have

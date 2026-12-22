@@ -31,8 +31,7 @@ SpawnPlayer:
 	call GetMapObject
 	ld hl, MAPOBJECT_PALETTE
 	add hl, bc
-	ld a, [wPlayerGender]
-	player_gender_to_ow_pal
+	get_player_ow_pal
 	assert PAL_OW_PINK + 1 == PAL_NPC_PINK
 	inc a ; PAL_OW_* -> PAL_NPC_*
 	ld [hl], a

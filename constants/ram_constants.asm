@@ -229,6 +229,12 @@ DEF FIRST_PLAYER_MODEL EQU const_value
 DEF NUM_PLAYER_GENDERS EQU const_value
 DEF NUM_PLAYER_MODELS EQU NUM_PLAYER_GENDERS - FIRST_PLAYER_MODEL
 
+; wPlayerSkinTone:: (0 = the character's own skin color)
+DEF NUM_SKIN_TONES EQU 7
+
+; wPlayerOutfitColor:: (high byte)
+DEF OUTFIT_COLOR_SET_F EQU 7 ; bit 15 of the RGB color; clear = the character's own color
+
 ; OBJ palette used for the Fly destination cursor in the Pokégear
 ; (after the first four player icon palettes; Dawn's icon uses PAL_OW_PINK)
 DEF POKEGEAR_FLY_OBJ_PAL EQU PLAYER_BETA + 1
