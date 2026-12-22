@@ -1806,6 +1806,7 @@ endc
 	learnset 15, POISONPOWDER_POISON_GAS
 	learnset 17, STUN_SPORE
 	learnset 19, RAZOR_LEAF
+	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 23, ACID
 	learnset 27, MEGA_DRAIN
 	learnset 29, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Scent → event move
@@ -1827,6 +1828,7 @@ endc
 	learnset 15, POISONPOWDER_POISON_GAS
 	learnset 17, STUN_SPORE
 	learnset 19, RAZOR_LEAF
+	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, ACID
 	learnset 28, MEGA_DRAIN
 	learnset 30, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Scent → event move
@@ -1845,6 +1847,7 @@ endc
 	learnset 1, RAZOR_LEAF
 	learnset 1, CRUNCH
 	learnset 1, FIRE_SPIN_INFESTATION ; new move
+	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 32, SUCKER_PUNCH ; Leaf Storm → prior move
 	learnset 39, POWER_WHIP_WOOD_HAMMER
 	learnset 44, SWORDS_DANCE ; Leaf Blade → prior move
@@ -6877,6 +6880,7 @@ endc
 	learnset 13, QUICK_ATTACK
 	learnset 17, BITE ; Grass Whistle → new move
 	learnset 20, ENERGY_BALL ; Magical Leaf → TM move
+	learnset 23, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 25, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 29, SWORDS_DANCE
 	learnset 33, HEALINGLIGHT ; Synthesis → similar move
@@ -7673,6 +7677,7 @@ endc
 	learnset 12, LEECH_SEED
 	learnset 16, PROTECT
 	learnset 20, DRAGONBREATH
+	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, DRAGON_DANCE
 	learnset 28, DRAGON_PULSE_POLLEN_PUFF
 	learnset 32, SEED_BOMB
@@ -7770,6 +7775,7 @@ endc
 	learnset 6, SHADOW_SNEAK_MACH_PUNCH
 	learnset 9, PECK
 	learnset 12, QUICK_ATTACK
+	learnset 14, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 15, RAZOR_LEAF
 	learnset 18, HEALINGLIGHT
 	learnset 19, PSYCHO_CUT
@@ -7793,6 +7799,7 @@ endc
 	learnset 9, PECK
 	learnset 12, QUICK_ATTACK
 	learnset 15, RAZOR_LEAF
+	learnset 18, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 20, HEALINGLIGHT
 	learnset 22, PSYCHO_CUT
 	learnset 25, AERIAL_ACE
@@ -7817,6 +7824,7 @@ endc
 	learnset 9, PECK
 	learnset 12, QUICK_ATTACK
 	learnset 15, RAZOR_LEAF
+	learnset 18, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 20, HEALINGLIGHT
 	learnset 22, PSYCHO_CUT
 	learnset 25, AERIAL_ACE
@@ -8897,6 +8905,7 @@ endc
 	learnset 12, SHADOW_SNEAK_MACH_PUNCH
 	learnset 13, AERIAL_ACE
 	learnset 16, PSYCHO_CUT
+	learnset 18, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 19, ROOST
 	learnset 22, ENERGY_BALL
 	learnset 25, TAUNT
@@ -8966,6 +8975,7 @@ endc
 	learnset 1, MEGA_DRAIN
 	learnset 1, GROWTH_WORK_UP
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears
+	learnset 25, FLAME_CHARGE_ESPER_WING ; Trailblaze (non-canon)
 	learnset 28, REVERSAL
 	learnset 34, DIZZY_PUNCH ; Trop Kick (non-canon)
 	learnset 40, SING_HYPNOSIS_SPORE
@@ -9031,6 +9041,7 @@ endc
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 10, FEINT_ATTACK
 	learnset 19, HEX
+	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, LEECH_SEED
 	learnset 28, SHADOW_BALL
 	learnset 33, GROWTH_WORK_UP
@@ -9047,6 +9058,7 @@ endc
 	learnset 10, FEINT_ATTACK
 	learnset 15, WILL_O_WISP
 	learnset 19, HEX
+	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, LEECH_SEED
 	learnset 28, SHADOW_BALL
 	learnset 33, GROWTH_WORK_UP
@@ -10145,6 +10157,7 @@ endc
 	learnset 12, LEECH_SEED
 	learnset 13, RAZOR_LEAF
 	learnset 16, HEALINGLIGHT
+	learnset 18, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 20, BULLDOZE
 	learnset 22, DOUBLE_EDGE
 	learnset 26, BULK_UP
@@ -10164,6 +10177,7 @@ endc
 	learnset 12, LEECH_SEED
 	learnset 13, RAZOR_LEAF
 	learnset 16, HEALINGLIGHT
+	learnset 18, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 20, BULLDOZE
 	learnset 22, DOUBLE_EDGE
 	learnset 26, BULK_UP
@@ -10536,6 +10550,7 @@ endc
 	learnset 14, GROWTH_WORK_UP
 	learnset 17, SING_HYPNOSIS_SPORE ; GrassWhistle
 	learnset 19, LEECH_SEED ; Ingrain → Leech Seed
+	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 23, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
 	learnset 28, HEALINGLIGHT ; Synthesis
 	learnset 32, SLASH
@@ -10553,6 +10568,7 @@ endc
 	learnset 14, GROWTH_WORK_UP
 	learnset 17, SING_HYPNOSIS_SPORE ; GrassWhistle
 	learnset 19, LEECH_SEED ; Ingrain → Leech Seed
+	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 23, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
 	learnset 28, HEALINGLIGHT ; Synthesis
 	learnset 32, SLASH
@@ -11029,6 +11045,7 @@ endc
 	learnset 16, LOW_KICK
 	learnset 18, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 19, STUN_SPORE
+	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 22, AERIAL_ACE ; Acrobatics-style kick → Aerial Ace
 	learnset 25, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
 	learnset 27, DIZZY_PUNCH ; Trop Kick (non-canon)

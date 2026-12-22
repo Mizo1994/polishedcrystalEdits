@@ -3253,3 +3253,41 @@ BattleAnim2_PowderSnow:
 	anim_obj ANIM_OBJ_ICE_BUILDUP, 136, 74, $10
 	anim_wait 64
 	anim_ret
+
+BattleAnim2_Trailblaze:
+	; Flame Charge's slot for Trailblaze users: leaves rustle up around the user,
+	; which bursts out of them and strikes the target
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GREEN
+	anim_2gfx ANIM_GFX_PLANT, ANIM_GFX_HIT
+	anim_sound 0, 0, SFX_GRASS_RUSTLE
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 100, $28
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 100, $d0
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 100, $10
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 100, $dc
+	anim_wait 12
+	anim_sound 0, 0, SFX_GRASS_RUSTLE
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 100, $5c
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 100, $90
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 100, $1c
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 48, 100, $e8
+	anim_wait 40
+	anim_clearobjs
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $2, $0
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $28
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $d0
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $10
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $dc
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $5c
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $90
+	anim_wait 8
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
+	anim_wait 48
+	anim_ret
