@@ -324,7 +324,7 @@ endc
 	learnset 42, HEALINGLIGHT ; Tailwind → new move
 	learnset 44, AIR_SLASH
 	learnset 47, PSYCHIC_M ; Quiver Dance → TM move
-	learnset 53, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	learnset 53, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 
 	evos_attacks Weedle
 	evo_data EVOLVE_LEVEL, 7, KAKUNA
@@ -869,7 +869,7 @@ endc
 	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Meteor Mash
 	learnset 52, EXTRASENSORY ; new move
 	learnset 55, HEAL_BELL ; Healing Wish → HGSS tutor move
-	learnset 60, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 60, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 
 	evos_attacks Clefable
 	learnset 1, HEALINGLIGHT ; Moonlight → similar move
@@ -887,7 +887,7 @@ endc
 	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Meteor Mash
 	learnset 52, EXTRASENSORY ; new move
 	learnset 55, HEAL_BELL ; Healing Wish → HGSS tutor move
-	learnset 60, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 60, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	
 
 	evos_attacks VulpixPlain
@@ -997,6 +997,7 @@ endc
 	learnset 40, WISH
 	learnset 41, HYPER_VOICE
 	learnset 45, DOUBLE_EDGE
+	learnset 50, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
 	evos_attacks Wigglytuff
 	learnset 1, MINIMIZE ; LGPE move
@@ -1012,6 +1013,7 @@ endc
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
 	learnset 1, PSYSHOCK
 	learnset 50, PERISH_SONG
+	learnset 55, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 	learnset 60, MOONBLAST
 
 	evos_attacks Zubat
@@ -1220,7 +1222,7 @@ endc
 	learnset 42, GIGA_DRAIN_PARABOLIC_CHARGE ; Poison Fang → egg move
 	learnset 44, POISON_FANG
 	learnset 47, SLUDGE_BOMB ; Poison Fang → egg move
-	learnset 50, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	learnset 50, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	learnset 55, PSYCHIC_M
 	learnset 59, BUG_BUZZ
 
@@ -1672,7 +1674,7 @@ endc
 	learnset 38, PSYCHIC_M
 	learnset 41, CALM_MIND
 	learnset 43, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Role Play → new move
-	learnset 46, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 46, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 
 	evos_attacks Alakazam
 	learnset 1, TRI_ATTACK ; RBY TM move
@@ -1695,7 +1697,7 @@ endc
 	learnset 38, PSYCHIC_M
 	learnset 41, CALM_MIND
 	learnset 43, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Role Play → new move
-	learnset 46, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 46, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 52, AURA_SPHERE
 
 	evos_attacks Machop
@@ -2212,6 +2214,7 @@ endc
 	learnset 43, GYRO_BALL ; Magnet Rise → Gyro Ball
 	learnset 47, THUNDER ; Gyro Ball → TM move
 	learnset 49, ZAP_CANNON_LIGHT_OF_RUIN
+	learnset 52, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear
 
 	evos_attacks Magneton
 	evo_data EVOLVE_ITEM, THUNDERSTONE, MAGNEZONE
@@ -2238,6 +2241,7 @@ endc
 	learnset 43, HIDDEN_POWER ; Discharge → TM move
 	learnset 49, AGILITY_ROCK_POLISH ; Lock-On → event move
 	learnset 53, GYRO_BALL ; Magnet Rise → Gyro Ball
+	learnset 56, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear
 	learnset 59, THUNDER ; Gyro Ball → TM move
 	learnset 63, ZAP_CANNON_LIGHT_OF_RUIN
 
@@ -2292,7 +2296,7 @@ endc
 	learnset 55, POISON_JAB ; Leaf Blade → TR move
 	learnset 55, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
 	learnset 60, CLOSE_COMBAT ; Final Gambit → TR move
-	learnset 62, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; No Retreat
+	learnset 62, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; No Retreat
 	learnset 65, BRAVE_BIRD
 
 	evos_attacks Doduo
@@ -2642,7 +2646,7 @@ endc
 	learnset 49, PSYCHIC_M
 	learnset 53, NASTY_PLOT
 	learnset 57, PSYSHOCK
-	learnset 61, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 61, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 
 	evos_attacks Hypno
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move
@@ -2668,7 +2672,7 @@ endc
 	learnset 49, PSYCHIC_M
 	learnset 53, NASTY_PLOT
 	learnset 57, PSYSHOCK
-	learnset 61, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 61, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 
 	evos_attacks Krabby
 	evo_data EVOLVE_LEVEL, 28, KINGLER
@@ -3328,7 +3332,7 @@ endc
 	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, TRICK
 	learnset 39, PSYCHIC_M
-	learnset 43, FUTURE_SIGHT_METEOR_SHOWER ; Role Play → egg move
+	learnset 43, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Role Play → egg move
 	learnset 46, BATON_PASS
 	learnset 50, SAFEGUARD
 
@@ -3579,7 +3583,7 @@ endc
 	learnset 32, ICE_BEAM
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, DIG_PHANTOM_FORCE_DIVE
-	learnset 37, FUTURE_SIGHT_METEOR_SHOWER ; Brine → event move
+	learnset 37, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Brine → event move
 	learnset 43, SAFEGUARD
 	learnset 45, DRAGON_DANCE
 	learnset 47, HYDRO_PUMP_ARMOR_CANNON
@@ -3726,7 +3730,7 @@ endc
 	learnset 34, DIG_PHANTOM_FORCE_DIVE
 	learnset 38, AURORA_BEAM ; Tickle → egg move
 	learnset 40, ROCK_BLAST
-	learnset 42, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 42, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 44, EARTH_POWER
 	learnset 48, SHELL_SMASH
 	learnset 51, HYDRO_PUMP_ARMOR_CANNON
@@ -3745,7 +3749,7 @@ endc
 	learnset 34, PROTECT
 	learnset 37, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 37, DIG_PHANTOM_FORCE_DIVE
-	learnset 45, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 45, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 48, SPIKES ; Tickle → new move
 	learnset 52, ROCK_BLAST
 	learnset 55, EARTH_POWER
@@ -3810,7 +3814,7 @@ endc
 	learnset 33, CRUNCH
 	learnset 41, BODY_SLAM
 	learnset 49, BRAVE_BIRD ; Sky Drop → new move
-	learnset 53, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Wyvern Cry
+	learnset 53, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Wyvern Cry
 	learnset 57, IRON_HEAD_HYPER_FANG
 	learnset 65, HYPER_BEAM
 	learnset 73, ROCK_SLIDE
@@ -3869,7 +3873,7 @@ endc
 	learnset 50, AIR_SLASH ; Reflect → new move
 	learnset 57, DREAM_EATER
 	learnset 64, REFLECT ; Tailwind → Reflect
-	learnset 71, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 71, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 78, BRAVE_BIRD ; Sheer Cold → TR move
 	learnset 85, FRESH_SNACK_RECOVER
 	learnset 92, HURRICANE
@@ -4017,7 +4021,7 @@ endc
 	learnset 47, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Dragon Rush → event move
 	learnset 53, SAFEGUARD
 	learnset 61, DRAGON_DANCE
-	learnset 64, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Dragon Cheer
+	learnset 64, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Dragon Cheer
 	learnset 67, OUTRAGE
 	learnset 71, OVERHEAT_LEAF_DRACO
 	learnset 75, HYPER_BEAM
@@ -4033,7 +4037,7 @@ endc
 	learnset 10, THUNDER_WAVE_GLARE
 	learnset 19, SWIFT
 	learnset 23, PSYCHO_CUT
-	learnset 28, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 28, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 37, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Psych Up → Barrier
 	learnset 41, PSYSHOCK
 	learnset 46, FRESH_SNACK_RECOVER
@@ -4421,7 +4425,7 @@ endc
 	learnset 38, BUG_BUZZ
 	learnset 42, AIR_SLASH
 	learnset 47, DOUBLE_EDGE
-	learnset 53, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Victory Dance
+	learnset 53, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Victory Dance
 	learnset 58, DRAIN_PUNCH
 
 	evos_attacks Spinarak
@@ -4660,7 +4664,7 @@ EvosAttacks2::
 	learnset 36, ROOST ; Miracle Eye → egg move
 	learnset 39, HAZE ; Psycho Shift → egg move
 	learnset 41, SIGNAL_BEAM ; SIGNAL BEAM
-	learnset 44, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 44, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 47, HEX ; Power Swap + Guard Swap → new move
 	learnset 50, SUCKER_PUNCH ; Me First → HGSS tutor move
 	learnset 55, AIR_SLASH
@@ -4685,7 +4689,7 @@ EvosAttacks2::
 	learnset 39, ROOST ; Miracle Eye → egg move
 	learnset 41, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 43, HAZE ; Psycho Shift → egg move
-	learnset 49, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 49, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 53, HEX ; Power Swap + Guard Swap → new move
 	learnset 57, SUCKER_PUNCH ; Me First → HGSS tutor move
 	learnset 60, HURRICANE ; non-canon
@@ -4767,7 +4771,7 @@ endc
 	learnset 33, DRAGON_PULSE_POLLEN_PUFF
 	learnset 36, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	learnset 39, GROWTH_WORK_UP ; Quiver Dance → Growth
-	learnset 44, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	learnset 44, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	learnset 49, MOONBLAST ; Petal Blizzard → Gloom move
 	learnset 54, OVERHEAT_LEAF_DRACO
 	learnset 59, PETAL_DANCE_AEROBLAST ; evolution move
@@ -5071,7 +5075,7 @@ endc
 	learnset 13, QUICK_ATTACK
 	learnset 17, SWIFT
 	learnset 20, PSYBEAM
-	learnset 25, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 25, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 29, REFLECT ; Psych Up → event move
 	learnset 29, PSYSHOCK
 	learnset 33, HEALINGLIGHT ; Morning Sun → similar move
@@ -5278,6 +5282,7 @@ endc
 	learnset 42, REFLECT ; Iron Defense → egg move
 	learnset 46, GYRO_BALL
 	learnset 50, DOUBLE_EDGE
+	learnset 53, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear
 	learnset 56, ZAP_CANNON_LIGHT_OF_RUIN
 	learnset 60, IRON_HEAD_HYPER_FANG ; Heavy Slam → new move
 	learnset 68, COUNTER
@@ -5309,6 +5314,7 @@ endc
 	learnset 48, ENDURE
 	learnset 51, REVERSAL ; Flail → similar move
 	learnset 53, OUTRAGE ; new move
+	learnset 56, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
 	evos_attacks Gligar
 	evo_data EVOLVE_HOLDING, RAZOR_FANG, TR_EVENITE, GLISCOR
@@ -5379,6 +5385,7 @@ endc
 	learnset 49, DOUBLE_EDGE
 	learnset 52, EARTHQUAKE ; Sandstorm → TM move
 	learnset 55, HEAD_SMASH
+	learnset 58, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear
 
 	evos_attacks Snubbull
 	evo_data EVOLVE_LEVEL, 23, GRANBULL
@@ -6061,7 +6068,7 @@ evos_attacks Smeargle
 	learnset 38, DRILL_RUN
 	learnset 42, GYRO_BALL
 	learnset 46, FORESIGHT ; Wide Guard + Quick Guard → new move
-	learnset 48, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Victory Dance
+	learnset 48, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Victory Dance
 	learnset 50, PROTECT ; Detect → similar move
 	learnset 55, CLOSE_COMBAT
 	learnset 60, REVERSAL ; Endeavor → new move
@@ -6317,7 +6324,7 @@ evos_attacks Smeargle
 	learnset 61, HEALINGLIGHT ; new move
 	learnset 65, SAFEGUARD
 	learnset 71, FRESH_SNACK_RECOVER
-	learnset 79, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 79, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 85, REFLECT ; Natural Gift → TM move
 	learnset 93, CALM_MIND
 	learnset 99, HURRICANE ; Sky Attack → new move
@@ -6337,7 +6344,7 @@ evos_attacks Smeargle
 	learnset 61, HEALINGLIGHT ; new move
 	learnset 65, SAFEGUARD
 	learnset 71, FRESH_SNACK_RECOVER
-	learnset 79, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 79, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 85, LIGHT_SCREEN ; Natural Gift → TM move
 	learnset 93, CALM_MIND
 	learnset 99, BRAVE_BIRD ; Sky Attack → Brave Bird
@@ -6357,7 +6364,7 @@ evos_attacks Smeargle
 	learnset 41, DRAGON_PULSE_POLLEN_PUFF
 	learnset 46, MOONBLAST ; Natural Gift → new move
 	learnset 55, LIGHT_SCREEN ; Heal Block → TM move
-	learnset 64, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 64, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 73, HEAL_BELL ; Healing Wish → Heal Bell
 	learnset 82, NASTY_PLOT ; Leaf Storm → event move
 	learnset 86, OVERHEAT_LEAF_DRACO
@@ -6494,7 +6501,7 @@ evos_attacks Smeargle
 	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, TRICK
 	learnset 39, PSYCHIC_M
-	learnset 43, FUTURE_SIGHT_METEOR_SHOWER ; Role Play → egg move
+	learnset 43, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Role Play → egg move
 	learnset 46, BATON_PASS
 	learnset 50, SAFEGUARD
 
@@ -6592,6 +6599,7 @@ evos_attacks Smeargle
 	learnset 43, HIDDEN_POWER ; Discharge → TM move
 	learnset 49, AGILITY_ROCK_POLISH ; Lock-On → event move
 	learnset 53, GYRO_BALL ; Magnet Rise → Gyro Ball
+	learnset 56, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear
 	learnset 59, THUNDER ; Gyro Ball → TM move
 	learnset 63, ZAP_CANNON_LIGHT_OF_RUIN
 
@@ -6711,7 +6719,7 @@ evos_attacks Smeargle
 	learnset 1, AURA_SPHERE
 	learnset 1, AIR_SLASH
 	learnset 1, PLAY_ROUGH ; Sw/Sh move
-	learnset 1, FUTURE_SIGHT_METEOR_SHOWER ; Sw/Sh move
+	learnset 1, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Sw/Sh move
 	learnset 1, WISH
 	learnset 1, CAPTIVATE ; new move
 	learnset 1, PSYSHOCK
@@ -6927,7 +6935,7 @@ endc
 	learnset 55, POISON_JAB ; Leaf Blade → TR move
 	learnset 55, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
 	learnset 60, CLOSE_COMBAT ; Final Gambit → TR move
-	learnset 62, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; No Retreat
+	learnset 62, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; No Retreat
 	learnset 65, BRAVE_BIRD
 	learnset 70, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; Meteor Assault
 
@@ -7126,7 +7134,7 @@ endc
 	learnset 48, ENDURE
 	learnset 51, REVERSAL ; Flail → similar move
 	learnset 53, HURRICANE
-	learnset 56, HYPER_VOICE ; Boomburst → similar move
+	learnset 56, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 	learnset 58, OUTRAGE ; new move
 
 	evos_attacks Clodsire
@@ -7256,6 +7264,7 @@ endc
 	learnset 54, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 58, DEFENSE_CURL_WITHDRAW_HARDEN ; Iron Defense → similar move
 	learnset 66, AGILITY_ROCK_POLISH
+	learnset 70, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear
 	learnset 74, HYPER_BEAM
 
 	evos_attacks Metagross
@@ -7284,6 +7293,7 @@ endc
 	learnset 58, DEFENSE_CURL_WITHDRAW_HARDEN ; Iron Defense → similar move
 	learnset 62, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 66, AGILITY_ROCK_POLISH
+	learnset 70, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear
 	learnset 74, HYPER_BEAM
 
 	evos_attacks Gible
@@ -7336,7 +7346,7 @@ endc
 	learnset 48, DIG_PHANTOM_FORCE_DIVE
 	learnset 51, AQUA_TAIL ; TM move
 	learnset 55, OUTRAGE ; Dragon Rush → new move
-	learnset 58, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Dragon Cheer
+	learnset 58, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Dragon Cheer
 	learnset 60, OVERHEAT_LEAF_DRACO
 
 	evos_attacks Riolu
@@ -7404,7 +7414,7 @@ endc
 	learnset 33, DOUBLE_TEAM
 	learnset 36, SLASH
 	learnset 38, PSYCHO_CUT
-	learnset 41, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 41, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 44, SUCKER_PUNCH
 	learnset 46, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 49, PROTECT ; Detect → Protect
@@ -7445,7 +7455,7 @@ endc
 	learnset 52, MYSTIC_FIRE
 	learnset 55, FLAMETHROWER ; Heat Wave → Flamethrower
 	learnset 59, NASTY_PLOT ; Quiver Dance → Nasty Plot
-	learnset 62, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	learnset 62, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	learnset 68, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Rage Powder → Confuse Ray
 	learnset 75, FIRE_BLAST ; Fiery Dance → Fire Blast
 
@@ -7482,7 +7492,7 @@ endc
 	learnset 42, BODY_SLAM
 	learnset 48, ICE_BEAM
 	learnset 55, CRUNCH
-	learnset 55, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Dragon Cheer
+	learnset 55, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Dragon Cheer
 	learnset 58, OUTRAGE ; non-canon
 	learnset 62, ICICLE_CRASH
 	learnset 68, OVERHEAT_LEAF_DRACO
@@ -7872,7 +7882,7 @@ endc
 	learnset 37, AGILITY_ROCK_POLISH
 	learnset 44, DAZZLINGLEAM
 	learnset 47, BUG_BUZZ
-	learnset 52, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	learnset 52, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	learnset 55, CALM_MIND
 
 	evos_attacks Ribombee
@@ -7890,7 +7900,7 @@ endc
 	learnset 40, AGILITY_ROCK_POLISH
 	learnset 48, DAZZLINGLEAM
 	learnset 56, BUG_BUZZ
-	learnset 60, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	learnset 60, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	learnset 64, CALM_MIND
 
 	evos_attacks Falinks
@@ -7910,7 +7920,7 @@ endc
 	learnset 45, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 50, CLOSE_COMBAT
 	learnset 55, POWER_WHIP_WOOD_HAMMER
-	learnset 55, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; No Retreat
+	learnset 55, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; No Retreat
 	learnset 60, COUNTER
 
 	evos_attacks Mareanie
@@ -7990,7 +8000,7 @@ endc
 	learnset 44, BATON_PASS
 	learnset 48, PROTECT
 	learnset 52, CALM_MIND
-	learnset 56, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	learnset 56, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 
 	evos_attacks Goomy
 	evo_data EVOLVE_LOCATION, SINJOH_RUINS, SLIGGOO, HISUIAN_FORM
@@ -8057,7 +8067,7 @@ endc
 	learnset 41, CURSE
 	learnset 45, BODY_SLAM
 	learnset 55, OUTRAGE
-	learnset 55, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Dragon Cheer
+	learnset 55, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Dragon Cheer
 	learnset 60, OVERHEAT_LEAF_DRACO
 	learnset 67, POWER_WHIP_WOOD_HAMMER
 
@@ -8108,7 +8118,7 @@ endc
 	learnset 41, CURSE
 	learnset 45, BODY_SLAM
 	learnset 55, OUTRAGE
-	learnset 55, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Dragon Cheer
+	learnset 55, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Dragon Cheer
 	learnset 60, OVERHEAT_LEAF_DRACO
 	learnset 67, FLASH_CANNON
 
@@ -8407,7 +8417,7 @@ endc
 	learnset 30, PSYCHIC_M
 	learnset 32, PSYSHOCK
 	learnset 33, MYSTIC_FIRE
-	learnset 35, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 35, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 40, ENCORE
 	learnset 45, ENERGY_BALL
 
@@ -8425,7 +8435,7 @@ endc
 	learnset 30, PSYCHIC_M
 	learnset 32, PSYSHOCK
 	learnset 33, MYSTIC_FIRE
-	learnset 35, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 35, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 40, ENCORE
 	learnset 45, ENERGY_BALL
 
@@ -8441,7 +8451,7 @@ endc
 	learnset 30, PSYCHIC_M
 	learnset 32, PSYSHOCK
 	learnset 33, MYSTIC_FIRE
-	learnset 35, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 35, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 40, MOONBLAST
 	learnset 44, CAPTIVATE
 	learnset 45, ENERGY_BALL
@@ -8738,7 +8748,7 @@ endc
 	learnset 44, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	learnset 45, PETAL_DANCE_AEROBLAST
 	learnset 49, AIR_SLASH
-	learnset 51, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Victory Dance
+	learnset 51, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Victory Dance
 	learnset 53, AURA_SPHERE
 	learnset 55, OVERHEAT_LEAF_DRACO
 	learnset 57, SOLAR_BEAM
@@ -8830,7 +8840,7 @@ endc
 	learnset 36, DOUBLE_KICK
 	learnset 43, CHARM
 	learnset 46, ATTRACT
-	learnset 50, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Victory Dance
+	learnset 50, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Victory Dance
 	learnset 53, ACROBATICS
 	learnset 56, HI_JUMP_KICK
 
@@ -8993,6 +9003,8 @@ endc
 	learnset 39, ROAR_SPELLBIND
 	learnset 43, CRUNCH
 	learnset 57, HURRICANE
+	learnset 62, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
+	learnset 66, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Overdrive; new move
 
 	evos_attacks Noivern
 	learnset 1, DRAGON_PULSE_POLLEN_PUFF
@@ -9008,8 +9020,10 @@ endc
 	learnset 1, ROAR_SPELLBIND
 	learnset 1, TAUNT
 	learnset 49, CRUNCH
-	learnset 56, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Wyvern Cry
+	learnset 56, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Wyvern Cry
 	learnset 62, HURRICANE
+	learnset 68, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
+	learnset 72, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Overdrive; new move
 
 	evos_attacks Flittle
 	evo_data EVOLVE_LEVEL, 35, ESPATHRA
@@ -9086,7 +9100,7 @@ endc
 	learnset 39, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	learnset 42, DRAGON_DANCE
 	learnset 52, DIG_PHANTOM_FORCE_DIVE
-	learnset 55, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Dragon Cheer
+	learnset 55, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Dragon Cheer
 	learnset 56, DRAGON_CLAW
 	learnset 61, DOUBLE_EDGE
 	learnset 66, OVERHEAT_LEAF_DRACO
@@ -9149,7 +9163,7 @@ endc
 	learnset 52, SCARY_FACE_STRING_SHOT
 	learnset 58, NASTY_PLOT
 	learnset 64, HYPER_VOICE
-	learnset 68, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Dragon Cheer
+	learnset 68, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Dragon Cheer
 	learnset 72, OUTRAGE
 
 	evos_attacks Axew
@@ -9223,7 +9237,7 @@ endc
 	learnset 25, PSYSHOCK
 	learnset 26, MYSTIC_FIRE
 	learnset 28, SWAGGER
-	learnset 31, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 31, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 33, SING_HYPNOSIS_SPORE
 	learnset 35, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 37, PSYCHIC_M
@@ -9246,7 +9260,7 @@ endc
 	learnset 25, PSYSHOCK
 	learnset 26, MYSTIC_FIRE
 	learnset 28, SWAGGER
-	learnset 31, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 31, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 34, SING_HYPNOSIS_SPORE
 	learnset 36, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 39, PSYCHIC_M
@@ -9268,7 +9282,7 @@ endc
 	learnset 25, PSYSHOCK
 	learnset 26, MYSTIC_FIRE
 	learnset 28, SWAGGER
-	learnset 31, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 31, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 34, SING_HYPNOSIS_SPORE
 	learnset 37, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 39, PSYCHIC_M
@@ -9370,6 +9384,7 @@ endc
 	learnset 36, SANDSTORM
 	learnset 40, HYPER_VOICE
 	learnset 43, HYPER_BEAM
+	learnset 50, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
 	evos_attacks Flygon
 	learnset 1, DRAGON_CLAW
@@ -9390,6 +9405,7 @@ endc
 	learnset 40, HYPER_VOICE
 	learnset 43, HYPER_BEAM
 	learnset 47, OUTRAGE
+	learnset 53, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
 	evos_attacks Mawile
 	learnset 1, GROWL
@@ -9408,6 +9424,7 @@ endc
 	learnset 41, ICE_SHARD_BULLET_PUNCH
 	learnset 45, IRON_HEAD_HYPER_FANG
 	learnset 49, PLAY_ROUGH
+	learnset 53, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear
 
 	evos_attacks Emolga
 	learnset 1, THUNDERSHOCK
@@ -9597,6 +9614,7 @@ endc
 	learnset 43, AGILITY_ROCK_POLISH
 	learnset 46, GYRO_BALL
 	learnset 49, HEAD_SMASH
+	learnset 52, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear
 
 	evos_attacks Lairon
 	evo_data EVOLVE_LEVEL, 42, AGGRON
@@ -9617,6 +9635,7 @@ endc
 	learnset 45, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 50, DOUBLE_EDGE
 	learnset 55, AGILITY_ROCK_POLISH
+	learnset 58, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear
 	learnset 60, GYRO_BALL
 	learnset 65, HEAD_SMASH
 
@@ -9639,6 +9658,7 @@ endc
 	learnset 55, DOUBLE_EDGE
 	learnset 58, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	learnset 62, AGILITY_ROCK_POLISH
+	learnset 66, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear
 	learnset 69, GYRO_BALL
 	learnset 76, HEAD_SMASH
 
@@ -9760,7 +9780,7 @@ endc
 	evos_attacks Delphox
 	learnset 1, MYSTIC_FIRE
 	learnset 1, SHADOW_BALL
-	learnset 1, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 1, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 1, EMBER
@@ -9867,7 +9887,7 @@ endc
 	learnset 33, HEAL_BELL
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF
 	learnset 37, BUG_BUZZ
-	learnset 41, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	learnset 41, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	learnset 45, HURRICANE
 
 	evos_attacks Flabebe
@@ -10045,7 +10065,7 @@ endc
 	learnset 33, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 35, PSYCHIC_M
 	learnset 40, CALM_MIND
-	learnset 44, FUTURE_SIGHT_METEOR_SHOWER
+	learnset 44, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 48, EXTRASENSORY
 
 	evos_attacks Skrelp
@@ -10588,7 +10608,7 @@ endc
 	learnset 50, ENERGY_BALL ; new move
 	learnset 55, MOONBLAST ; Healing Wish → new move
 	learnset 60, POWER_WHIP_WOOD_HAMMER ; Power Whip (TR move)
-	learnset 64, FUTURE_SIGHT_METEOR_SHOWER ; Magic Powder → TM move
+	learnset 64, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Magic Powder → TM move
 
 	evos_attacks Toxel
 	evo_data EVOLVE_LEVEL, 30, TOXTRICITY ; Amped or Low Key, by nature
@@ -10604,6 +10624,8 @@ endc
 	learnset 28, SING_HYPNOSIS_SPORE ; Sing; new move
 	learnset 34, HEX ; new move
 	learnset 42, SLUDGE_BOMB ; new move
+	learnset 48, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear; new move
+	learnset 54, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst; new move
 	learnset 60, GUNK_SHOT ; new move
 
 	evos_attacks Toxtricity
@@ -10627,8 +10649,8 @@ endc
 	learnset 40, POISON_JAB
 	learnset 42, SLUDGE_BOMB ; TM move
 	learnset 44, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Overdrive
-	learnset 48, HYPER_VOICE ; Boomburst → similar move
-	learnset 52, AGILITY_ROCK_POLISH ; Shift Gear → similar move
+	learnset 48, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
+	learnset 52, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear
 	learnset 56, ZAP_CANNON_LIGHT_OF_RUIN ; Zap Cannon
 	learnset 60, GUNK_SHOT ; TM move
 
@@ -10700,6 +10722,7 @@ endc
 	learnset 36, ROAR_SPELLBIND ; Noble Roar → similar move
 	learnset 40, DRAGON_DANCE
 	learnset 44, OUTRAGE
+	learnset 52, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
 	evos_attacks HakamoO
 	evo_data EVOLVE_LEVEL, 45, KOMMO_O
@@ -10718,6 +10741,7 @@ endc
 	learnset 44, DRAGON_DANCE
 	learnset 50, OUTRAGE
 	learnset 56, CLOSE_COMBAT
+	learnset 64, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
 	evos_attacks KommoO
 	learnset 1, DRAGON_PULSE_POLLEN_PUFF ; Clanging Scales → Dragon Pulse
@@ -10738,7 +10762,7 @@ endc
 	learnset 52, OUTRAGE
 	learnset 60, CLOSE_COMBAT
 	learnset 68, BULK_UP ; Clangorous Soul → stat boost
-	learnset 76, HYPER_VOICE ; Boomburst
+	learnset 76, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
 	evos_attacks Petilil
 	evo_data EVOLVE_ITEM, SUN_STONE, LILLIGANT, PLAIN_FORM
@@ -10761,7 +10785,7 @@ endc
 	learnset 44, OVERHEAT_LEAF_DRACO ; Leaf Storm
 
 	evos_attacks LilligantPlain
-	learnset 1, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Quiver Dance
+	learnset 1, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Quiver Dance
 	learnset 1, PETAL_DANCE_AEROBLAST
 	learnset 1, ABSORB
 	learnset 1, GROWTH_WORK_UP
@@ -10782,7 +10806,7 @@ endc
 	learnset 50, PETAL_DANCE_AEROBLAST
 
 	evos_attacks LilligantHisuian
-	learnset 1, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER ; Victory Dance
+	learnset 1, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Victory Dance
 	learnset 1, DOUBLE_KICK
 	learnset 1, ABSORB
 	learnset 1, GROWTH_WORK_UP
@@ -10840,8 +10864,9 @@ endc
 	learnset 40, POISON_JAB
 	learnset 42, SLUDGE_BOMB ; TM move
 	learnset 44, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Overdrive
-	learnset 48, HYPER_VOICE ; Boomburst → similar move
+	learnset 48, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 	learnset 52, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Magnetic Flux → similar move (Acid Armor)
+	learnset 54, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear; new move
 	learnset 56, GIGA_DRAIN_PARABOLIC_CHARGE ; Parabolic Charge
 	learnset 60, GUNK_SHOT ; TM move
 

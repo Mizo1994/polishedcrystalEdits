@@ -26,6 +26,7 @@ INCLUDE "data/pokemon/flash_users.asm"
 INCLUDE "data/pokemon/night_shade_users.asm"
 INCLUDE "data/pokemon/rock_polish_users.asm"
 INCLUDE "data/pokemon/meteor_shower_users.asm"
+INCLUDE "data/pokemon/boomburst_users.asm"
 INCLUDE "data/pokemon/phantom_force_users.asm"
 INCLUDE "data/pokemon/dive_users.asm"
 INCLUDE "data/pokemon/horn_leech_users.asm"
@@ -60,6 +61,7 @@ INCLUDE "data/pokemon/victory_dance_users.asm"
 INCLUDE "data/pokemon/no_retreat_users.asm"
 INCLUDE "data/pokemon/wyvern_cry_users.asm"
 INCLUDE "data/pokemon/dragon_cheer_users.asm"
+INCLUDE "data/pokemon/shift_gear_users.asm"
 INCLUDE "data/pokemon/meteor_mash_users.asm"
 INCLUDE "data/pokemon/raging_bull_users.asm"
 INCLUDE "data/pokemon/lumina_crash_users.asm"
@@ -497,6 +499,9 @@ AdjustBattleMoveType:
 	cp PETAL_DANCE_AEROBLAST
 	call z, .Aeroblast
 	ld a, [wNamedObjectIndex]
+	cp FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
+	call z, .Boomburst
+	ld a, [wNamedObjectIndex]
 	cp POWER_WHIP_WOOD_HAMMER
 	call z, .SacredFire
 	ld a, [wNamedObjectIndex]
@@ -637,6 +642,14 @@ AdjustBattleMoveType:
 	pop de
 	ret
 
+.Boomburst:
+; Future Sight's slot used as Boomburst (the Normal-type variant): a plain hit
+; right away, with no delay. Preserves de.
+	ld a, d
+	cp NORMAL
+	ret nz
+	; fallthrough
+
 .Aeroblast:
 ; Petal Dance's slot used as Aeroblast: a plain single hit, with no rampage or
 ; confusion. Preserves de.
@@ -741,9 +754,12 @@ MoveStatVariants:
 	db AGILITY_ROCK_POLISH
 	dw RockPolishUsers
 	db ROCK, 0
-	db FUTURE_SIGHT_METEOR_SHOWER
+	db FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	dw MeteorShowerUsers
 	db ROCK, 0
+	db FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
+	dw BoomburstUsers
+	db NORMAL, 0
 	db DIG_PHANTOM_FORCE_DIVE
 	dw PhantomForceUsers
 	db GHOST, 0
@@ -849,18 +865,21 @@ MoveStatVariants:
 	db ICE_SHARD_BULLET_PUNCH
 	dw AccelerockUsers
 	db ROCK, 0
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw VictoryDanceUsers
 	db FIGHTING, 0
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw NoRetreatUsers
 	db FIGHTING, 0
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw WyvernCryUsers
 	db DRAGON, 0
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw DragonCheerUsers
 	db DRAGON, 0
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	dw ShiftGearUsers
+	db STEEL, 0
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers
 	db PSYCHIC, 0
@@ -1058,6 +1077,18 @@ CheckUserIsDragonCheerUser::
 	ld c, a
 	ld b, [hl]
 	ld hl, DragonCheerUsers
+	jmp GetSpeciesAndFormIndexFromHL
+
+CheckUserIsShiftGearUser::
+; Carry if the user's Quiver Dance is Shift Gear (Attack, Speed sharply).
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld a, [hl]
+	ld bc, wBattleMonForm - wBattleMonSpecies
+	add hl, bc
+	ld c, a
+	ld b, [hl]
+	ld hl, ShiftGearUsers
 	jmp GetSpeciesAndFormIndexFromHL
 
 CheckUserIsWorkUpUser::
@@ -1293,8 +1324,8 @@ CheckUserIsTwinBeamUser::
 CheckUserMoveIsSound::
 ; Carry if the user's current move is a sound move. Sing and Supersonic are
 ; sound moves unless the user uses them as Hypnosis, Confuse Ray or Sweet Kiss.
-; Quiver Dance's slot is a sound move only as Wyvern Cry, and Fiery Dance's only
-; as Overdrive.
+; Quiver Dance's slot is a sound move only as Wyvern Cry, Fiery Dance's only as
+; Overdrive, and Future Sight's only as Boomburst.
 ; Roar's slot is one except as Spellbind.
 ; Preserves bc, de and hl.
 	push hl
@@ -1310,7 +1341,9 @@ CheckUserMoveIsSound::
 	jr z, .fiery_dance
 	cp ROAR_SPELLBIND
 	jr z, .roar
-	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	cp FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
+	jr z, .future_sight
+	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	jr nz, .not_quiver_dance
 	call .GetUserSpecies
 	ld hl, WyvernCryUsers
@@ -1336,6 +1369,12 @@ CheckUserMoveIsSound::
 	; Fake Tears' slot is a sound move only as Metal Sound
 	call .GetUserSpecies
 	ld hl, MetalSoundUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr .done
+
+.future_sight
+	call .GetUserSpecies
+	ld hl, BoomburstUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr .done
 
@@ -1777,8 +1816,10 @@ MoveNameVariants:
 	dw NightShadeUsers, .NightShade
 	db AGILITY_ROCK_POLISH
 	dw RockPolishUsers, .RockPolish
-	db FUTURE_SIGHT_METEOR_SHOWER
+	db FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	dw MeteorShowerUsers, .MeteorShower
+	db FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
+	dw BoomburstUsers, .Boomburst
 	db DIG_PHANTOM_FORCE_DIVE
 	dw PhantomForceUsers, .PhantomForce
 	db DIG_PHANTOM_FORCE_DIVE
@@ -1857,14 +1898,16 @@ MoveNameVariants:
 	dw HyperFangUsers, .HyperFang
 	db FAKE_TEARS_METAL_SOUND
 	dw MetalSoundUsers, .MetalSound
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw VictoryDanceUsers, .VictoryDance
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw NoRetreatUsers, .NoRetreat
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw WyvernCryUsers, .WyvernCry
-	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw DragonCheerUsers, .DragonCheer
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	dw ShiftGearUsers, .ShiftGear
 	db MUD_SLAP_TWIN_BEAM
 	dw TwinBeamUsers, .TwinBeam
 	db POISONPOWDER_POISON_GAS
@@ -1908,6 +1951,7 @@ MoveNameVariants:
 .NightShade:  db "Night Shade@"
 .RockPolish:  db "Rock Polish@"
 .MeteorShower: db "MeteorShower@"
+.Boomburst:   db "Boomburst@"
 .PhantomForce: db "PhantomForce@"
 .Dive:        db "Dive@"
 .HornLeech:   db "Horn Leech@"
@@ -1952,6 +1996,7 @@ MoveNameVariants:
 .NoRetreat:   db "No Retreat@"
 .WyvernCry:   db "Wyvern Cry@"
 .DragonCheer: db "Dragon Cheer@"
+.ShiftGear:   db "Shift Gear@"
 .TwinBeam:    db "Twin Beam@"
 .PoisonGas:   db "Poison Gas@"
 .SilverWind:  db "Silver Wind@"
@@ -1979,7 +2024,12 @@ GetMetronomeFormIndex::
 	ret
 
 GetFutureSightFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Future Sight, 1 Meteor Shower.
+; Uses wListMovesSpecies/Form. Returns a = 0 Future Sight, 1 Meteor Shower,
+; 2 Boomburst.
+	ld hl, BoomburstUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
 	ld a, [wListMovesSpecies]
 	ld c, a
 	ld a, [wListMovesForm]
@@ -2240,7 +2290,12 @@ GetFireSpinFormIndex::
 
 GetQuiverDanceFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Quiver Dance, 1 Victory Dance,
-; 2 No Retreat, 3 Wyvern Cry, 4 Dragon Cheer.
+; 2 No Retreat, 3 Wyvern Cry, 4 Dragon Cheer, 5 Shift Gear.
+	ld hl, ShiftGearUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 5
+	ret nz
 	ld hl, DragonCheerUsers
 	call GetListMovesFormIndex
 	and a
@@ -2508,7 +2563,7 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_WAVE_CRASH
 	ld hl, WaveCrashUsers
 	jp z, .check_species_list
-	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER
+	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	jr nz, .not_quiver_dance
 	ld de, ANIM_VICTORY_DANCE
 	ld hl, VictoryDanceUsers
@@ -2521,6 +2576,9 @@ CheckBattleAnimSubstitution::
 	call .check_species_list
 	ld de, ANIM_DRAGON_CHEER
 	ld hl, DragonCheerUsers
+	call .check_species_list
+	ld de, ANIM_SHIFT_GEAR
+	ld hl, ShiftGearUsers
 	jp .check_species_list
 .not_quiver_dance
 	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
@@ -2606,9 +2664,13 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_NIGHT_SHADE
 	ld hl, NightShadeUsers
 	call z, .check_species_list
-	cp FUTURE_SIGHT_METEOR_SHOWER
+	cp FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	ld de, ANIM_METEOR_SHOWER
 	ld hl, MeteorShowerUsers
+	call z, .check_species_list
+	cp FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
+	ld de, ANIM_BOOMBURST
+	ld hl, BoomburstUsers
 	call z, .check_species_list
 	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	ld de, ANIM_HORN_LEECH

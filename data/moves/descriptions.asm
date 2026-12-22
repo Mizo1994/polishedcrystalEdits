@@ -1461,6 +1461,11 @@ PhantomForceDescription:
 	next "through Protect."
 	done
 
+BoomburstDescription:
+	text "An explosive blast"
+	next "of terrible sound."
+	done
+
 FutureSightDescription:
 	text "An attack that"
 	next "hits on 3rd turn."
@@ -1524,6 +1529,11 @@ WyvernCryDescription:
 DragonCheerDescription:
 	text "Costs 1/4 HP. Ups"
 	next "stats for 4 turns."
+	done
+
+ShiftGearDescription:
+	text "Raises Attack and"
+	next "sharply ups Speed."
 	done
 
 FieryDanceDescription:

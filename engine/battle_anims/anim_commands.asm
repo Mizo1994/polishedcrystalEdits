@@ -875,7 +875,8 @@ SetBattleAnimPal:
 	rst AddNTimes
 
 	; Write the palette.
-	call FarCopyColorWRAM
+	ld a, BANK(CustomBattlePalettes)
+	call FarCopyBytesToColorWRAM
 .done_setpal
 	pop bc
 	pop de
@@ -884,11 +885,6 @@ SetBattleAnimPal:
 .SetDefaultPal:
 	farcall GetDefaultBattlePalette
 	jr .done_setpal
-
-CustomBattlePalettes:
-	table_width 1 palettes
-INCLUDE "gfx/battle_anims/custom.pal"
-	assert_table_length NUM_CUSTOM_BATTLE_PALETTES
 
 BattleAnimCmd_RaiseSub:
 	ldh a, [rWBK]

@@ -224,4 +224,8 @@ SFX:
 	fardw Sfx_SpellbindCast
 	fardw Sfx_SpellbindSeal
 	fardw Sfx_SpellbindHurt
+	fardw Sfx_OverdriveRiff
+	fardw Sfx_OverdriveSlam
+	fardw Sfx_BoomburstRoar
+	fardw Sfx_BoomburstBlast
 	assert_table_length NUM_SFX

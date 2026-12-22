@@ -326,6 +326,7 @@ endc
 	fardw2 BattleAnim2_NoRetreat
 	fardw2 BattleAnim2_WyvernCry
 	fardw2 BattleAnim2_DragonCheer
+	fardw2 BattleAnim2_ShiftGear
 	fardw2 BattleAnim2_MeteorMash
 	fardw2 BattleAnim2_RagingBull
 	fardw2 BattleAnim2_RagingBullFighting
@@ -338,6 +339,7 @@ endc
 	fardw2 BattleAnim2_OminousWind
 	fardw2 BattleAnim2_DireClaw
 	fardw2 BattleAnim2_ToxicThread
+	fardw2 BattleAnim2_Boomburst
 	fardw2 BattleAnim2_ParabolicCharge
 	fardw2 BattleAnim2_LightOfRuin
 	fardw2 BattleAnim2_GrassWhistle

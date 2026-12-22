@@ -5996,4 +5996,279 @@ Sfx_SpellbindHurt:
 	noise_note 24, 11, 2, 50
 	sound_ret
 
+
+Sfx_OverdriveRiff:
+; A punk riff on an overdriven electric guitar: distorted power chords (root and
+; fifth, with a fuzzy third string) over crackling amp static. No drums. Every
+; step is six frames.
+	channel_count 4
+	channel 5, .Ch5
+	channel 6, .Ch6
+	channel 7, .Ch7
+	channel 8, .Ch8
+
+.Ch5:
+	toggle_sfx
+	duty_cycle_pattern 2, 1, 2, 0
+	note_type 1, 15, 7
+	octave 2
+	sound_call .Riff
+	sound_ret
+
+.Ch6:
+	toggle_sfx
+	duty_cycle_pattern 1, 2, 0, 2
+	pitch_offset 2
+	note_type 1, 15, 7
+	transpose 0, 7
+	octave 2
+	sound_call .Riff
+	sound_ret
+
+.Ch7:
+	toggle_sfx
+	note_type 1, 1, 7
+	octave 3
+	sound_call .Riff
+	sound_ret
+
+.Riff:
+	note E_, 6
+	note E_, 6
+	note E_, 6
+	note G_, 12
+	note E_, 6
+	note A_, 12
+	note E_, 6
+	note E_, 6
+	note E_, 6
+	note A#, 12
+	note A_, 6
+	note G_, 12
+	sound_ret
+
+.Ch8:
+	; crackling static
+	noise_note 0, 8, 0, 16
+	noise_note 2, 4, 0, 0
+	noise_note 0, 7, 0, 33
+	noise_note 1, 3, 0, 16
+	noise_note 0, 9, 0, 17
+	noise_note 3, 4, 0, 1
+	sound_loop 9, .Ch8
+	sound_ret
+
+
+Sfx_OverdriveSlam:
+; The last chord of the riff rings out through the static, then slides down the
+; neck as the amp fades.
+	channel_count 4
+	channel 5, .Ch5
+	channel 6, .Ch6
+	channel 7, .Ch7
+	channel 8, .Ch8
+
+.Ch5:
+	toggle_sfx
+	duty_cycle_pattern 2, 1, 2, 0
+	note_type 1, 15, 0
+	octave 2
+	note E_, 16
+	note E_, 16
+	note E_, 4
+	sound_call .Slide
+	sound_ret
+
+.Ch6:
+	toggle_sfx
+	duty_cycle_pattern 1, 2, 0, 2
+	pitch_offset 2
+	note_type 1, 15, 0
+	transpose 0, 7
+	octave 2
+	note E_, 16
+	note E_, 16
+	note E_, 4
+	sound_call .Slide
+	sound_ret
+
+.Ch7:
+	toggle_sfx
+	note_type 1, 1, 7
+	octave 3
+	note E_, 16
+	note E_, 16
+	note E_, 4
+	note E_, 4
+	note D#, 4
+	note D_, 4
+	note C#, 4
+	volume_envelope 2, 7
+	note C_, 4
+	octave 2
+	note B_, 4
+	volume_envelope 3, 7
+	note A#, 4
+	note A_, 4
+	sound_ret
+
+.Slide:
+	volume_envelope 14, 7
+	note E_, 4
+	note D#, 4
+	volume_envelope 12, 7
+	note D_, 4
+	note C#, 4
+	volume_envelope 9, 7
+	note C_, 4
+	octave 1
+	note B_, 4
+	volume_envelope 6, 7
+	note A#, 4
+	note A_, 4
+	sound_ret
+
+.Ch8:
+	; crackling static, fading out with the slide
+	noise_note 0, 9, 0, 16
+	noise_note 2, 5, 0, 0
+	noise_note 0, 8, 0, 33
+	noise_note 1, 4, 0, 16
+	noise_note 0, 10, 0, 17
+	noise_note 3, 5, 0, 1
+	sound_loop 4, .Ch8
+	noise_note 20, 5, 7, 0
+	sound_ret
+
+
+Sfx_BoomburstRoar:
+; Four sonic booms, one for each volley of shock rings: a crack of noise and a
+; roar that plunges two octaves. Each boom is 24 frames. Pitch slides only work
+; on channel 5, so the other channels step down instead.
+	channel_count 4
+	channel 5, .Ch5
+	channel 6, .Ch6
+	channel 7, .Ch7
+	channel 8, .Ch8
+
+.Ch5:
+	toggle_sfx
+	duty_cycle 2
+	note_type 2, 15, 0
+	octave 3
+.loop5
+	pitch_slide 1, 1, C_
+	note C_, 12
+	sound_loop 4, .loop5
+	sound_ret
+
+.Ch6:
+	toggle_sfx
+	duty_cycle_pattern 1, 2, 1, 2
+	note_type 1, 15, 0
+.loop6
+	octave 3
+	note F#, 3
+	note D_, 3
+	octave 2
+	note A#, 3
+	note F#, 3
+	note D_, 3
+	octave 1
+	note A#, 3
+	note F#, 6
+	sound_loop 4, .loop6
+	sound_ret
+
+.Ch7:
+	toggle_sfx
+	note_type 1, 1, 5
+.loop7
+	octave 4
+	note C_, 3
+	octave 3
+	note G#, 3
+	note E_, 3
+	note C_, 3
+	octave 2
+	note G#, 3
+	note E_, 3
+	note C_, 6
+	sound_loop 4, .loop7
+	sound_ret
+
+.Ch8:
+	noise_note 2, 15, 0, 33
+	noise_note 4, 15, 0, 67
+	noise_note 15, 15, 4, 98
+	sound_loop 4, .Ch8
+	sound_ret
+
+
+Sfx_BoomburstBlast:
+; The roar bursts: six battering blasts of noise, one for each explosion, while
+; the pitch plunges, then a long rumble dies away.
+	channel_count 4
+	channel 5, .Ch5
+	channel 6, .Ch6
+	channel 7, .Ch7
+	channel 8, .Ch8
+
+.Ch5:
+	toggle_sfx
+	duty_cycle 2
+	note_type 3, 15, 0
+	octave 4
+	pitch_slide 1, 1, C_
+	note C_, 12
+	volume_envelope 15, 4
+	octave 1
+	note C_, 12
+	sound_ret
+
+.Ch6:
+	toggle_sfx
+	duty_cycle_pattern 1, 2, 1, 2
+	note_type 4, 15, 0
+	octave 4
+	note F#, 1
+	note C_, 1
+	octave 3
+	note F#, 1
+	note C_, 1
+	octave 2
+	note F#, 1
+	note C_, 1
+	octave 1
+	note F#, 3
+	volume_envelope 15, 4
+	note F#, 9
+	sound_ret
+
+.Ch7:
+	toggle_sfx
+	note_type 4, 1, 5
+	octave 5
+	note C_, 1
+	octave 4
+	note F#, 1
+	note C_, 1
+	octave 3
+	note F#, 1
+	note C_, 1
+	octave 2
+	note F#, 1
+	note C_, 8
+	volume_envelope 2, 5
+	note C_, 4
+	sound_ret
+
+.Ch8:
+	noise_note 1, 15, 0, 33
+	noise_note 3, 15, 1, 83
+	sound_loop 6, .Ch8
+	noise_note 7, 15, 0, 83
+	noise_note 50, 15, 5, 99
+	sound_ret
+
 ENDSECTION

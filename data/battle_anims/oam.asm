@@ -313,6 +313,9 @@ BattleAnimOAMData:
 	battleanimoam $00,  6, .OAMData_SpellbindWand ; BATTLEANIMOAMSET_SPELLBIND_WAND
 	battleanimoam $00,  1, .OAMData_SpellbindOrb ; BATTLEANIMOAMSET_SPELLBIND_ORB
 	battleanimoam $00,  1, .OAMData_SpellbindStar ; BATTLEANIMOAMSET_SPELLBIND_STAR
+	battleanimoam $08, 16, .OAMData_Gear1         ; BATTLEANIMOAMSET_GEAR_1
+	battleanimoam $00, 16, .OAMData_Gear2         ; BATTLEANIMOAMSET_GEAR_2
+	battleanimoam $0c, 16, .OAMData_Gear1         ; BATTLEANIMOAMSET_GEAR_3
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
@@ -1996,3 +1999,39 @@ BattleAnimOAMData:
 
 .OAMData_SpellbindStar:
 	dbsprite  -1,  -1, 4, 4, $1e, $0
+
+.OAMData_Gear1:
+	dbsprite  -2,  -2, 0, 0, $00, $0
+	dbsprite  -1,  -2, 0, 0, $01, $0
+	dbsprite   0,  -2, 0, 0, $01, OAM_XFLIP
+	dbsprite   1,  -2, 0, 0, $00, OAM_XFLIP
+	dbsprite  -2,  -1, 0, 0, $02, $0
+	dbsprite  -1,  -1, 0, 0, $03, $0
+	dbsprite   0,  -1, 0, 0, $03, OAM_XFLIP
+	dbsprite   1,  -1, 0, 0, $02, OAM_XFLIP
+	dbsprite  -2,   0, 0, 0, $02, OAM_YFLIP
+	dbsprite  -1,   0, 0, 0, $03, OAM_YFLIP
+	dbsprite   0,   0, 0, 0, $03, OAM_XFLIP | OAM_YFLIP
+	dbsprite   1,   0, 0, 0, $02, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -2,   1, 0, 0, $00, OAM_YFLIP
+	dbsprite  -1,   1, 0, 0, $01, OAM_YFLIP
+	dbsprite   0,   1, 0, 0, $01, OAM_XFLIP | OAM_YFLIP
+	dbsprite   1,   1, 0, 0, $00, OAM_XFLIP | OAM_YFLIP
+
+.OAMData_Gear2:
+	dbsprite  -2,  -2, 0, 0, $00, $0
+	dbsprite  -1,  -2, 0, 0, $01, $0
+	dbsprite   0,  -2, 0, 0, $02, $0
+	dbsprite   1,  -2, 0, 0, $03, $0
+	dbsprite  -2,  -1, 0, 0, $04, $0
+	dbsprite  -1,  -1, 0, 0, $05, $0
+	dbsprite   0,  -1, 0, 0, $06, $0
+	dbsprite   1,  -1, 0, 0, $07, $0
+	dbsprite  -2,   0, 0, 0, $07, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -1,   0, 0, 0, $06, OAM_XFLIP | OAM_YFLIP
+	dbsprite   0,   0, 0, 0, $05, OAM_XFLIP | OAM_YFLIP
+	dbsprite   1,   0, 0, 0, $04, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -2,   1, 0, 0, $03, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -1,   1, 0, 0, $02, OAM_XFLIP | OAM_YFLIP
+	dbsprite   0,   1, 0, 0, $01, OAM_XFLIP | OAM_YFLIP
+	dbsprite   1,   1, 0, 0, $00, OAM_XFLIP | OAM_YFLIP

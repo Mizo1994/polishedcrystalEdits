@@ -1126,6 +1126,46 @@ BattleAnim2_DracoMeteor:
 	anim_bgp $e4
 	anim_ret
 
+BattleAnim2_Boomburst:
+	; The user glows as it draws breath, then lets out a roar so loud that the
+	; whole screen quakes: sound waves and shock rings pour out, and the target
+	; is battered by blast after blast.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_3gfx ANIM_GFX_NOISE, ANIM_GFX_PSYCHIC, ANIM_GFX_EXPLOSION
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+	anim_cry $0
+	anim_wait 40
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 4
+	anim_sound 63, 0, SFX_BOOMBURST_ROAR
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $4
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $4, $0
+.roar
+	anim_obj ANIM_OBJ_SOUND, 64, 76, $0
+	anim_obj ANIM_OBJ_SOUND, 64, 88, $1
+	anim_obj ANIM_OBJ_SOUND, 64, 100, $2
+	anim_obj ANIM_OBJ_HYPER_VOICE, 64, 88, $2
+	anim_wait 8
+	anim_obj ANIM_OBJ_HYPER_VOICE, 64, 88, $2
+	anim_wait 16
+	anim_loop 4, .roar
+	anim_wait 8
+	anim_clearobjs
+	anim_sound 63, 0, SFX_BOOMBURST_BLAST
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $4
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $4, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $30, $4, $0
+.blast
+	anim_obj ANIM_OBJ_EXPLOSION2, 124, 44, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_EXPLOSION2, 148, 60, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_EXPLOSION2, 136, 52, $0
+	anim_wait 6
+	anim_loop 2, .blast
+	anim_wait 36
+	anim_ret
+
 BattleAnim2_MeteorShower:
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_METEOR_ROCK
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_METEOR_ROCK
@@ -2527,6 +2567,43 @@ BattleAnim2_DragonCheer:
 	anim_wait 16
 	anim_ret
 
+BattleAnim2_ShiftGear:
+	; Quiver Dance's slot as Shift Gear: two meshed gears turn in front of the
+	; user, ticking faster and faster, until the user's body flashes like
+	; polished steel and it bursts with speed.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_METALLIC
+	anim_2gfx ANIM_GFX_GEAR, ANIM_GFX_SPEED
+	anim_sound 0, 0, SFX_STOP_SLOT
+	; placed so that the teeth of one gear fit the gaps of the other
+	anim_obj ANIM_OBJ_GEAR_CW,  32, 80, $0
+	anim_obj ANIM_OBJ_GEAR_CCW, 55, 95, $0
+	anim_wait 14
+	anim_sound 0, 0, SFX_SWITCH_POCKETS
+	anim_wait 14
+	anim_sound 0, 0, SFX_SWITCH_POCKETS
+	anim_wait 10
+	anim_sound 0, 0, SFX_SWITCH_POCKETS
+	anim_wait 10
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+.tick
+	anim_sound 0, 0, SFX_SWITCH_POCKETS
+	anim_wait 8
+	anim_loop 5, .tick
+.fast_tick
+	anim_sound 0, 0, SFX_SWITCH_POCKETS
+	anim_wait 4
+	anim_loop 12, .fast_tick
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 4
+	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_METALLIC
+	anim_sound 0, 0, SFX_SHARPEN
+	anim_call BattleAnim2_NoRetreatFocus
+	anim_call BattleAnim2_NoRetreatFocus
+	anim_wait 16
+	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_DEFAULT
+	anim_wait 8
+	anim_ret
+
 BattleAnim2_MysticFire:
 ; Psychic fire: the user focuses, psychic energy converges on the target,
 ; and the target bursts into mystic flames where it stands. No projectile.
@@ -2778,12 +2855,14 @@ BattleAnim2_LightOfRuin:
 	anim_ret
 
 BattleAnim2_Overdrive:
-	; loud riffs of sound waves and sparks, then the jolt hits
+	; a punk rock riff of sound waves and sparks, then the jolt hits on the
+	; last chord
 	anim_3gfx ANIM_GFX_NOISE, ANIM_GFX_LIGHTNING, ANIM_GFX_EXPLOSION
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
 	anim_cry $0
+	anim_wait 32
+	anim_sound 63, 0, SFX_OVERDRIVE_RIFF
 .loop
-	anim_sound 0, 0, SFX_THUNDERSHOCK
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
 	anim_obj ANIM_OBJ_SPARKS_CIRCLE, 48, 92, $0
@@ -2791,10 +2870,10 @@ BattleAnim2_Overdrive:
 	anim_obj ANIM_OBJ_SOUND, 64, 88, $1
 	anim_obj ANIM_OBJ_SOUND, 64, 100, $2
 	anim_wait 20
-	anim_loop 3, .loop
+	anim_loop 5, .loop
 	anim_wait 8
 	anim_clearobjs
-	anim_sound 0, 1, SFX_THUNDERBOLT
+	anim_sound 63, 0, SFX_OVERDRIVE_SLAM
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $4
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $2, $0
 	anim_obj ANIM_OBJ_THUNDERBOLT_BALL, 136, 56, $2
