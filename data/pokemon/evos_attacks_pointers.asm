@@ -488,6 +488,12 @@ EvosAttacksPointers::
 	evos_attacks_ptr HattereneEvosAttacks
 	evos_attacks_ptr ToxelEvosAttacks
 	evos_attacks_ptr ToxtricityEvosAttacks
+	evos_attacks_ptr TreeckoEvosAttacks
+	evos_attacks_ptr GrovyleEvosAttacks
+	evos_attacks_ptr SceptileEvosAttacks
+	evos_attacks_ptr MudkipEvosAttacks
+	evos_attacks_ptr MarshtompEvosAttacks
+	evos_attacks_ptr SwampertEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks

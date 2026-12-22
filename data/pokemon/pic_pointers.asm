@@ -481,6 +481,12 @@ PokemonPicPointers::
 	pics Hatterene
 	pics Toxel
 	pics Toxtricity
+	pics Treecko
+	pics Grovyle
+	pics Sceptile
+	pics Mudkip
+	pics Marshtomp
+	pics Swampert
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

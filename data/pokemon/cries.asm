@@ -484,4 +484,10 @@ PokemonCries::
 	mon_cry CRY_MISMAGIUS,     -$060,   $140 ; Hatterene
 	mon_cry CRY_PICHU,         -$040,   $0c0 ; Toxel
 	mon_cry CRY_ELECTIVIRE,     $080,   $120 ; Toxtricity
+	mon_cry CRY_CHIKORITA,     $0c0,   $0a0 ; Treecko
+	mon_cry CRY_CHIKORITA,     $060,   $0d0 ; Grovyle
+	mon_cry CRY_CHIKORITA,     -$020,  $120 ; Sceptile
+	mon_cry CRY_TOTODILE,      $0b0,   $0b0 ; Mudkip
+	mon_cry CRY_TOTODILE,      $040,   $0e0 ; Marshtomp
+	mon_cry CRY_TOTODILE,      -$040,  $140 ; Swampert
 	assert_table_length NUM_SPECIES

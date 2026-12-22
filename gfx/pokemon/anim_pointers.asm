@@ -477,6 +477,12 @@ AnimationPointers:
 	dw HattereneAnimation
 	dw ToxelAnimation
 	dw ToxtricityAnimation
+	dw TreeckoAnimation
+	dw GrovyleAnimation
+	dw SceptileAnimation
+	dw MudkipAnimation
+	dw MarshtompAnimation
+	dw SwampertAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation

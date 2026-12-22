@@ -481,6 +481,12 @@ MiniIconPointers:
 	mini_icon Hatterene
 	mini_icon Toxel
 	mini_icon Toxtricity
+	mini_icon Treecko
+	mini_icon Grovyle
+	mini_icon Sceptile
+	mini_icon Mudkip
+	mini_icon Marshtomp
+	mini_icon Swampert
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

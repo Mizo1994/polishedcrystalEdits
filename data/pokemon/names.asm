@@ -478,4 +478,10 @@ PokemonNames::
 	rawchar "Hatterene@"
 	rawchar "Toxel@@@@@"
 	rawchar "Toxtricity"
+	rawchar "Treecko@@@"
+	rawchar "Grovyle@@@"
+	rawchar "Sceptile@@"
+	rawchar "Mudkip@@@@"
+	rawchar "Marshtomp@"
+	rawchar "Swampert@@"
 	assert_table_length NUM_SPECIES + 1

@@ -2787,6 +2787,36 @@ ToxtricityFrontpic: INCBIN "gfx/pokemon/toxtricity/front.animated.2bpp.lzp"
 ToxtricityBackpic:  INCBIN "gfx/pokemon/toxtricity/back.2bpp.lzp"
 ToxtricityFrames:   INCLUDE "gfx/pokemon/toxtricity/frames.asm"
 
+SECTION "Treecko Pics", ROMX
+TreeckoFrontpic: INCBIN "gfx/pokemon/treecko/front.animated.2bpp.lzp"
+TreeckoBackpic:  INCBIN "gfx/pokemon/treecko/back.2bpp.lzp"
+TreeckoFrames:   INCLUDE "gfx/pokemon/treecko/frames.asm"
+
+SECTION "Grovyle Pics", ROMX
+GrovyleFrontpic: INCBIN "gfx/pokemon/grovyle/front.animated.2bpp.lzp"
+GrovyleBackpic:  INCBIN "gfx/pokemon/grovyle/back.2bpp.lzp"
+GrovyleFrames:   INCLUDE "gfx/pokemon/grovyle/frames.asm"
+
+SECTION "Sceptile Pics", ROMX
+SceptileFrontpic: INCBIN "gfx/pokemon/sceptile/front.animated.2bpp.lzp"
+SceptileBackpic:  INCBIN "gfx/pokemon/sceptile/back.2bpp.lzp"
+SceptileFrames:   INCLUDE "gfx/pokemon/sceptile/frames.asm"
+
+SECTION "Mudkip Pics", ROMX
+MudkipFrontpic: INCBIN "gfx/pokemon/mudkip/front.animated.2bpp.lzp"
+MudkipBackpic:  INCBIN "gfx/pokemon/mudkip/back.2bpp.lzp"
+MudkipFrames:   INCLUDE "gfx/pokemon/mudkip/frames.asm"
+
+SECTION "Marshtomp Pics", ROMX
+MarshtompFrontpic: INCBIN "gfx/pokemon/marshtomp/front.animated.2bpp.lzp"
+MarshtompBackpic:  INCBIN "gfx/pokemon/marshtomp/back.2bpp.lzp"
+MarshtompFrames:   INCLUDE "gfx/pokemon/marshtomp/frames.asm"
+
+SECTION "Swampert Pics", ROMX
+SwampertFrontpic: INCBIN "gfx/pokemon/swampert/front.animated.2bpp.lzp"
+SwampertBackpic:  INCBIN "gfx/pokemon/swampert/back.2bpp.lzp"
+SwampertFrames:   INCLUDE "gfx/pokemon/swampert/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"

@@ -477,6 +477,12 @@ BitmasksPointers:
 	dw HattereneBitmasks
 	dw ToxelBitmasks
 	dw ToxtricityBitmasks
+	dw TreeckoBitmasks
+	dw GrovyleBitmasks
+	dw SceptileBitmasks
+	dw MudkipBitmasks
+	dw MarshtompBitmasks
+	dw SwampertBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

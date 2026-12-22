@@ -178,22 +178,12 @@ _GetBaseData::
 GetBaseDataPointer::
 ; input: bc = index from GetSpeciesAndFormIndex
 ; output: hl = base data entry, a = its bank
-; Species are in BaseData; variant forms are in BaseData2.
+; The first $100 entries are in BaseData; the rest are in BaseData2.
 	ld a, b
-	cp HIGH(NUM_SPECIES)
-	jr c, .species
-	jr nz, .variant
-	ld a, c
-	cp LOW(NUM_SPECIES)
-	jr c, .species
-.variant
+	and a
+	jr z, .first_bank
 	push bc
-	ld a, c
-	sub LOW(NUM_SPECIES)
-	ld c, a
-	ld a, b
-	sbc HIGH(NUM_SPECIES)
-	ld b, a
+	dec b
 	ld hl, BaseData2
 	ld a, BASE_DATA_SIZE
 	rst AddNTimes
@@ -201,7 +191,7 @@ GetBaseDataPointer::
 	ld a, BANK(BaseData2)
 	ret
 
-.species
+.first_bank
 	ld hl, BaseData
 	ld a, BASE_DATA_SIZE
 	rst AddNTimes

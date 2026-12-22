@@ -482,4 +482,10 @@ endc
 	db  42, 100 ; Hatterene
 	db   5,  29 ; Toxel
 	db  30, 100 ; Toxtricity
+	db   5,  15 ; Treecko
+	db  16,  35 ; Grovyle
+	db  36, 100 ; Sceptile
+	db   5,  15 ; Mudkip
+	db  16,  35 ; Marshtomp
+	db  36, 100 ; Swampert
 	assert_table_length NUM_SPECIES

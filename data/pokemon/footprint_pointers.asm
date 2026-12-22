@@ -478,6 +478,12 @@ FootprintPointers::
 	fardw GardevoirFootprint
 	fardw PichuFootprint
 	fardw ElectabuzzFootprint
+	fardw CharmanderFootprint
+	fardw CharmeleonFootprint
+	fardw CharizardFootprint
+	fardw SquirtleFootprint
+	fardw WartortleFootprint
+	fardw BlastoiseFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

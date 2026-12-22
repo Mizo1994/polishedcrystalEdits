@@ -2327,6 +2327,36 @@ ToxtricityMini::     INCBIN "gfx/minis/toxtricity.2bpp.lzp"
 ToxtricityMiniMask:: INCBIN "gfx/minis/toxtricity_mask.1bpp.lzp"
 ToxtricityIcon::     INCBIN "gfx/icons/toxtricity.2bpp.lzp"
 
+SECTION "Treecko Mini Icon", ROMX
+TreeckoMini::     INCBIN "gfx/minis/treecko.2bpp.lzp"
+TreeckoMiniMask:: INCBIN "gfx/minis/treecko_mask.1bpp.lzp"
+TreeckoIcon::     INCBIN "gfx/icons/treecko.2bpp.lzp"
+
+SECTION "Grovyle Mini Icon", ROMX
+GrovyleMini::     INCBIN "gfx/minis/grovyle.2bpp.lzp"
+GrovyleMiniMask:: INCBIN "gfx/minis/grovyle_mask.1bpp.lzp"
+GrovyleIcon::     INCBIN "gfx/icons/grovyle.2bpp.lzp"
+
+SECTION "Sceptile Mini Icon", ROMX
+SceptileMini::     INCBIN "gfx/minis/sceptile.2bpp.lzp"
+SceptileMiniMask:: INCBIN "gfx/minis/sceptile_mask.1bpp.lzp"
+SceptileIcon::     INCBIN "gfx/icons/sceptile.2bpp.lzp"
+
+SECTION "Mudkip Mini Icon", ROMX
+MudkipMini::     INCBIN "gfx/minis/mudkip.2bpp.lzp"
+MudkipMiniMask:: INCBIN "gfx/minis/mudkip_mask.1bpp.lzp"
+MudkipIcon::     INCBIN "gfx/icons/mudkip.2bpp.lzp"
+
+SECTION "Marshtomp Mini Icon", ROMX
+MarshtompMini::     INCBIN "gfx/minis/marshtomp.2bpp.lzp"
+MarshtompMiniMask:: INCBIN "gfx/minis/marshtomp_mask.1bpp.lzp"
+MarshtompIcon::     INCBIN "gfx/icons/marshtomp.2bpp.lzp"
+
+SECTION "Swampert Mini Icon", ROMX
+SwampertMini::     INCBIN "gfx/minis/swampert.2bpp.lzp"
+SwampertMiniMask:: INCBIN "gfx/minis/swampert_mask.1bpp.lzp"
+SwampertIcon::     INCBIN "gfx/icons/swampert.2bpp.lzp"
+
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"

@@ -484,6 +484,12 @@ PokemonBodyData:
 	body_data  21,   51, HEAD_BASE,    PINK   ; HATTERENE
 	body_data   4,  110, BIPEDAL_TAIL, PURPLE ; TOXEL
 	body_data  16,  400, BIPEDAL,      PURPLE ; TOXTRICITY
+	body_data   5,   50, BIPEDAL_TAIL, GREEN  ; TREECKO
+	body_data   9,  216, BIPEDAL_TAIL, GREEN  ; GROVYLE
+	body_data  17,  522, BIPEDAL_TAIL, GREEN  ; SCEPTILE
+	body_data   4,   76, QUADRUPED,    BLUE   ; MUDKIP
+	body_data   7,  280, BIPEDAL_TAIL, BLUE   ; MARSHTOMP
+	body_data  15,  819, BIPEDAL_TAIL, BLUE   ; SWAMPERT
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)
