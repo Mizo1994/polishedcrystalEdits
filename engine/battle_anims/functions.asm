@@ -126,6 +126,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_UserAnger
 	dw BattleAnimFunction_SpellWardWand
 	dw BattleAnimFunction_Aromatherapy
+	dw BattleAnimFunction_WindStreak
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -3756,6 +3757,20 @@ BattleAnimFunction_PressDown:
 	ret nc
 	inc [hl]
 	ret
+
+BattleAnimFunction_WindStreak:
+; Rushes straight down past the user, then disappears
+; Obj Param: Movement speed
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	add [hl]
+	ld [hl], a
+	cp 54
+	ret c
+	jmp FarDeinitBattleAnimation
 
 BattleAnimFunction_UserAnger:
 ; Stays where it was placed for the player, but at the top left of the enemy,

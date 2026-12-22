@@ -4373,8 +4373,9 @@ BattleAnim2_NobleRoar:
 
 BattleAnim2_MagnetRise:
 	; Tailwind's slot for Magnet Rise users: a ring of sparks grows around the
-	; user into orbs, then it bobs up and down as magnetic rings circle up past it
-	anim_2gfx ANIM_GFX_CHARGE, ANIM_GFX_PSYCHIC
+	; user into orbs, then it bobs up and down as magnetic rings circle up and wind
+	; streaks rush down past it
+	anim_3gfx ANIM_GFX_CHARGE, ANIM_GFX_PSYCHIC, ANIM_GFX_SPEED
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $4, $0
 	anim_sound 0, 0, SFX_MAGNET_PULL
 	anim_obj ANIM_OBJ_MAGNET_RISE_ORB, 44, 92, $0
@@ -4388,16 +4389,29 @@ BattleAnim2_MagnetRise:
 	anim_wait 68
 	anim_clearobjs
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_MAGNET_RING
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_SPEED
 	anim_call BattleAnim2_UserObj_1Row
 	anim_sound 0, 0, SFX_MAGNET_RISE
 	anim_bgeffect ANIM_BG_FLOAT_MON, $0, BG_EFFECT_USER, $0
 .rise
 	anim_obj ANIM_OBJ_MAGNET_RISE, 44, 108, $18
-	anim_wait 16
+	anim_call .Streaks
 	anim_loop 6, .rise
-	anim_wait 33
+	anim_call .Streaks
+	anim_wait 23
 	anim_incbgeffect ANIM_BG_FLOAT_MON
 	anim_call BattleAnim2_ShowMon_1
+	anim_ret
+
+.Streaks:
+	anim_obj ANIM_OBJ_WIND_STREAK, 24, 48, $6
+	anim_wait 3
+	anim_obj ANIM_OBJ_WIND_STREAK, 60, 48, $5
+	anim_wait 3
+	anim_obj ANIM_OBJ_WIND_STREAK, 38, 48, $6
+	anim_wait 3
+	anim_obj ANIM_OBJ_WIND_STREAK, 72, 48, $5
+	anim_wait 3
 	anim_ret
 
 BattleAnim2_Aromatherapy:

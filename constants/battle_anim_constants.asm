@@ -448,6 +448,7 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_AROMATHERAPY_FLOWER
 	const ANIM_OBJ_AROMATHERAPY_SPARKLE_BLUE
 	const ANIM_OBJ_AROMATHERAPY_SPARKLE_GREEN
+	const ANIM_OBJ_WIND_STREAK
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -565,6 +566,7 @@ DEF NUM_ANIM_OBJS EQU const_value
 	const BATTLEANIMFUNC_USER_ANGER
 	const BATTLEANIMFUNC_SPELL_WARD_WAND
 	const BATTLEANIMFUNC_AROMATHERAPY
+	const BATTLEANIMFUNC_WIND_STREAK
 DEF NUM_BATTLEANIMFUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)
