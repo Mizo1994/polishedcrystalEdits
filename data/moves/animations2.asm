@@ -4365,12 +4365,13 @@ BattleAnim2_ThroatChop:
 	anim_wait 12
 	anim_obj ANIM_OBJ_THROAT_CHOP_HAND, 136, 44, $10
 	anim_wait 15
-	anim_sound 0, 1, SFX_CUT
+	anim_sound 63, 1, SFX_THROAT_CHOP ; on both speakers
 	anim_obj ANIM_OBJ_THROAT_CHOP_LINE, 112, 44, $0
 	anim_wait 8
-	anim_sound 0, 1, SFX_EGG_CRACK
 	anim_bgeffect ANIM_BG_BREAK_NECK, $0, BG_EFFECT_TARGET, $0
-	anim_wait 72
+	anim_wait 6 ; let the chop be heard before the crack
+	anim_sound 0, 1, SFX_EGG_CRACK
+	anim_wait 66
 	anim_incobj 6 ; hand
 	anim_incobj 7 ; line
 	anim_wait 28
