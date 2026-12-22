@@ -160,4 +160,7 @@ TrailblazeUsers:
 	dp SPRIGATITO
 	dp FLORAGATO
 	dp MEOWSCARADA
+	dp GROOKEY
+	dp THWACKEY
+	dp RILLABOOM
 	dw 0

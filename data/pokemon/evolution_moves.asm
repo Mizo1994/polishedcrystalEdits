@@ -493,6 +493,9 @@ endc
 	db NO_MOVE      ; SPRIGATITO
 	db NO_MOVE      ; FLORAGATO
 	db FEINT_ATTACK ; MEOWSCARADA (Flower Trick)
+	db NO_MOVE      ; GROOKEY
+	db DOUBLE_KICK  ; THWACKEY (for Double Hit)
+	db SEED_BOMB    ; RILLABOOM (for Drum Beating)
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

@@ -489,6 +489,9 @@ EggSpeciesMovesPointers::
 	dw SprigatitoEggSpeciesMoves           ; Sprigatito
 	dw SprigatitoEggSpeciesMoves           ; Floragato
 	dw SprigatitoEggSpeciesMoves           ; Meowscarada
+	dw GrookeyEggSpeciesMoves              ; Grookey
+	dw GrookeyEggSpeciesMoves              ; Thwackey
+	dw GrookeyEggSpeciesMoves              ; Rillaboom
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

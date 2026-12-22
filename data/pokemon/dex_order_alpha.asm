@@ -176,6 +176,7 @@ AlphabeticalPokedexOrder:
 	dp GRANBULL
 	dp GRAVELER
 	dp GRIMER
+	dp GROOKEY
 	dp GROVYLE
 	dp GROWLITHE
 	dp GRUBBIN
@@ -354,6 +355,7 @@ AlphabeticalPokedexOrder:
 	dp RHYHORN
 	dp RHYPERIOR
 	dp RIBOMBEE
+	dp RILLABOOM
 	dp RIOLU
 	dp ROCKRUFF
 	dp ROWLET
@@ -428,6 +430,7 @@ AlphabeticalPokedexOrder:
 	dp TEDDIURSA
 	dp TENTACOOL
 	dp TENTACRUEL
+	dp THWACKEY
 	dp TINKATINK
 	dp TINKATON
 	dp TINKATUFF

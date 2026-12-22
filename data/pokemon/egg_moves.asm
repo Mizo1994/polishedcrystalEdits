@@ -1931,5 +1931,12 @@ SprigatitoEggSpeciesMoves:
 	db PETAL_DANCE_AEROBLAST ; Petal Blizzard → Petal Dance
 	db $ff
 
+GrookeyEggSpeciesMoves:
+	dp GROOKEY, PLAIN_FORM
+	db FAKE_OUT
+	db GROWTH_WORK_UP
+	db LEECH_SEED
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

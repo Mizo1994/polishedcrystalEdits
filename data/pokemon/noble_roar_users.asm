@@ -17,4 +17,5 @@ NobleRoarUsers:
 	dp KOMMO_O
 	dp TOXEL
 	dp TOXTRICITY ; both forms
+	dp RILLABOOM
 	dw 0

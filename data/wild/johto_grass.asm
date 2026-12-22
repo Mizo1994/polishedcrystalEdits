@@ -1519,7 +1519,7 @@
 	wildmon 15, PIDGEY
 	wildmon 14, NIDORAN_F
 	wildmon 14, NIDORAN_M
-	wildmon 13, JIGGLYPUFF
+	wildmon 13, GROOKEY
 	wildmon 10, DITTO
 	wildmon 13, HAPPINY
 	; day

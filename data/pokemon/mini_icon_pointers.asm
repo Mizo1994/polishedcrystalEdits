@@ -493,6 +493,9 @@ MiniIconPointers:
 	mini_icon Sprigatito
 	mini_icon Floragato
 	mini_icon Meowscarada
+	mini_icon Grookey
+	mini_icon Thwackey
+	mini_icon Rillaboom
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

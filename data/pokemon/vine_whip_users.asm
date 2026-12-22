@@ -19,4 +19,7 @@ VineWhipUsers:
 	dp FLORGES
 	dp SKIDDO
 	dp GOGOAT
+	dp GROOKEY
+	dp THWACKEY
+	dp RILLABOOM
 	dw 0

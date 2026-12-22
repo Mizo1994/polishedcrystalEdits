@@ -493,6 +493,9 @@ OverworldMonIconColors::
 	iconpal TAN_GREEN, TAN_TEAL ; SPRIGATITO
 	iconpal TAN_GREEN, TAN_TEAL ; FLORAGATO
 	iconpal TAN_GREEN, TAN_TEAL ; MEOWSCARADA
+	iconpal TAN_GREEN, TAN_BROWN ; GROOKEY
+	iconpal TAN_GREEN, TAN_BROWN ; THWACKEY
+	iconpal TAN_GREEN, TAN_BROWN ; RILLABOOM
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1
