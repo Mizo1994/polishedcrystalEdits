@@ -96,6 +96,7 @@ DEF BODY_PRESS_POWER       EQU 80 ; Foul Play's slot
 DEF HEAT_WAVE_POWER        EQU 95 ; Petal Dance's slot
 DEF FOCUS_PUNCH_POWER      EQU 150 ; Ceaseless Edge's slot
 DEF PLASMA_FISTS_POWER     EQU 100 ; Drill Peck's slot
+DEF FLOWER_TRICK_POWER     EQU 70 ; Feint Attack's slot
 
 ; stat constants
 ; indexes for:
