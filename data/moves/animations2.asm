@@ -3721,11 +3721,10 @@ BattleAnim2_SparklySwirl:
 	anim_ret
 
 BattleAnim2_PartingShot:
-	; Teleport's slot for Parting Shot users: the scene darkens as the user hurls a
-	; few last insults, which shake the target
+	; Teleport's slot for Parting Shot users: the user cries out and hurls a few last
+	; insults in dark waves, which shake the target
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DARK_PULSE
 	anim_1gfx ANIM_GFX_NOISE
-	anim_bgp $1b
 	anim_cry $0
 .taunt
 	anim_sound 6, 2, SFX_LEER
@@ -3737,8 +3736,6 @@ BattleAnim2_PartingShot:
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $2, $0
 	anim_sound 0, 1, SFX_SPITE
 	anim_wait 32
-	anim_bgp $e4
-	anim_wait 8
 	anim_ret
 
 BattleAnim2_FlipTurn:
