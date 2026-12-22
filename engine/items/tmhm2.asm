@@ -701,6 +701,94 @@ GetMoveDesc:
 	ret
 
 .not_stomp
+	cp MYSTIC_FIRE
+	jr nz, .not_mystic_fire
+	; Mystic Fire's slot doubles as Spirit Break
+	farcall GetMysticFireFormIndex
+	and a
+	ld hl, MysticFireDescription
+	ret z
+	ld hl, SpiritBreakDescription
+	ret
+
+.not_mystic_fire
+	cp POWER_GEM
+	jr nz, .not_power_gem
+	; Power Gem's slot doubles as Fiery Wrath (Dark Pulse's description)
+	farcall GetPowerGemFormIndex
+	and a
+	ld hl, PowerGemDescription
+	ret z
+	ld hl, DarkPulseDescription
+	ret
+
+.not_power_gem
+	cp WING_ATTACK
+	jr nz, .not_wing_attack
+	; Wing Attack's slot doubles as Covet (Thief's description)
+	farcall GetWingAttackFormIndex
+	and a
+	ld hl, WingAttackDescription
+	ret z
+	ld hl, ThiefDescription
+	ret
+
+.not_wing_attack
+	cp TRI_ATTACK
+	jr nz, .not_tri_attack
+	; Tri Attack's slot doubles as Night Daze
+	farcall GetTriAttackFormIndex
+	and a
+	ld hl, TriAttackDescription
+	ret z
+	ld hl, NightDazeDescription
+	ret
+
+.not_tri_attack
+	cp STRANGE_STEAM
+	jr nz, .not_strange_steam
+	; Strange Steam's slot doubles as Freeze Glare
+	farcall GetStrangeSteamFormIndex
+	and a
+	ld hl, StrangeSteamDescription
+	ret z
+	ld hl, FreezingGlareDescription
+	ret
+
+.not_strange_steam
+	cp PLAY_ROUGH
+	jr nz, .not_play_rough
+	; Play Rough's slot doubles as Thunder Kick
+	farcall GetPlayRoughFormIndex
+	and a
+	ld hl, PlayRoughDescription
+	ret z
+	ld hl, ThunderKickDescription
+	ret
+
+.not_play_rough
+	cp DIZZY_PUNCH
+	jr nz, .not_dizzy_punch
+	; Dizzy Punch's slot doubles as Trop Kick
+	farcall GetDizzyPunchFormIndex
+	and a
+	ld hl, DizzyPunchDescription
+	ret z
+	ld hl, TropKickDescription
+	ret
+
+.not_dizzy_punch
+	cp ICICLE_CRASH
+	jr nz, .not_icicle_crash
+	; Icicle Crash's slot doubles as Blaze Kick
+	farcall GetIcicleCrashFormIndex
+	and a
+	ld hl, IcicleCrashDescription
+	ret z
+	ld hl, BlazeKickDescription
+	ret
+
+.not_icicle_crash
 	cp GIGA_DRAIN_PARABOLIC_CHARGE
 	jr nz, .not_giga_drain
 	; Giga Drain's slot doubles as Parabolic Charge

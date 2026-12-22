@@ -4062,6 +4062,11 @@ BattleCommand_damagestats:
 	call UnevolvedEviolite
 
 	ld hl, wBattleMonAttack
+	; Foul Play uses the target's Attack instead of the user's
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_FOUL_PLAY
+	jr z, .foul_play
 	call GetUserMonAttr
 	call GetFutureSightUser
 	jr z, .atk_ok
@@ -4074,6 +4079,10 @@ BattleCommand_damagestats:
 	sla c
 	rl b
 	jr .thickcluborlightball
+
+.foul_play
+	call GetOpponentMonAttr
+	jr .atk_ok
 
 .special
 	ld a, BATTLE_VARS_MOVE_EFFECT
@@ -4422,17 +4431,26 @@ BattleCommand_damagecalc:
 	call GetBattleVar
 	cp EFFECT_PSYSHOCK
 	jr z, .psyshock_mod
+	cp EFFECT_FOUL_PLAY
+	jr z, .foul_play_mod
 	ld a, BATTLE_VARS_MOVE_CATEGORY
 	call GetBattleVar
 	cp SPECIAL
 	jr z, .special_mod
 	call ApplyAttackBoosts
+.defense_mod
 	call ApplyDefenseBoosts
 	jr .stat_boosts_done
 .special_mod
 	call ApplySpecialAttackBoosts
 	call ApplySpecialDefenseBoosts
 	jr .stat_boosts_done
+.foul_play_mod
+	; The target's own Attack stages count, even if it has Unaware
+	ld hl, wEnemyAtkLevel
+	ld de, wPlayerAtkLevel
+	call ApplyStatBoostDamage
+	jr .defense_mod
 .psyshock_mod
 	call ApplySpecialAttackBoosts
 	call ApplyDefenseBoosts

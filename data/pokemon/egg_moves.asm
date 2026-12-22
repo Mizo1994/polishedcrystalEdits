@@ -236,6 +236,7 @@ MeowthPlainEggSpeciesMoves:
 	db SNARL ;SNARL
 	db LEER
 	db NIGHT_SLASH
+	db FOUL_PLAY
 	db $ff
 
 MeowthAlolanEggSpeciesMoves:
@@ -246,6 +247,7 @@ MeowthAlolanEggSpeciesMoves:
 	db SNARL ;SNARL
 	db LEER
 	db NIGHT_SLASH
+	db FOUL_PLAY
 	db $ff
 
 MeowthGalarianEggSpeciesMoves:
@@ -1439,6 +1441,7 @@ SpiritombEggSpeciesMoves:
 	db PAIN_SPLIT
 	db SMOKESCREEN_FLASH
 	db CAPTIVATE
+	db FOUL_PLAY
 	db $ff
 
 MareanieEggSpeciesMoves:
@@ -1739,6 +1742,7 @@ PanchamEggSpeciesMoves:
 	db ICE_SHARD_BULLET_PUNCH
 	db SHADOW_SNEAK_MACH_PUNCH
 	db PURSUIT
+	db FOUL_PLAY
 	db $ff
 
 EspurrEggSpeciesMoves:
