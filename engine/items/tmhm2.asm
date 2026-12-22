@@ -594,7 +594,7 @@ GetMoveDesc:
 	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	jr nz, .not_quiver_dance
 	; Quiver Dance's slot doubles as Victory Dance, No Retreat, Wyvern Cry,
-	; Dragon Cheer and Shift Gear
+	; Dragon Cheer, Shift Gear and Tail Glow
 	farcall GetQuiverDanceFormIndex
 	and a
 	ld hl, QuiverDanceDescription
@@ -611,7 +611,10 @@ GetMoveDesc:
 	dec a
 	ld hl, DragonCheerDescription
 	ret z
+	dec a
 	ld hl, ShiftGearDescription
+	ret z
+	ld hl, TailGlowDescription
 	ret
 
 .not_quiver_dance
@@ -824,6 +827,61 @@ GetMoveDesc:
 	ret
 
 .not_ember
+	cp TELEPORT
+	jr nz, .not_teleport
+	; Teleport's slot doubles as Parting Shot
+	farcall GetTeleportFormIndex
+	and a
+	ld hl, TeleportDescription
+	ret z
+	ld hl, PartingShotDescription
+	ret
+
+.not_teleport
+	cp FAKE_OUT
+	jr nz, .not_fake_out
+	; Fake Out's slot doubles as First Impression
+	farcall GetFakeOutFormIndex
+	and a
+	ld hl, FakeOutDescription
+	ret z
+	ld hl, FirstImpressionDescription
+	ret
+
+.not_fake_out
+	cp FOUL_PLAY
+	jr nz, .not_foul_play
+	; Foul Play's slot doubles as Body Press
+	farcall GetFoulPlayFormIndex
+	and a
+	ld hl, FoulPlayDescription
+	ret z
+	ld hl, BodyPressDescription
+	ret
+
+.not_foul_play
+	cp TRICK
+	jr nz, .not_trick
+	; Trick's slot doubles as Strength Sap
+	farcall GetTrickFormIndex
+	and a
+	ld hl, TrickDescription
+	ret z
+	ld hl, StrengthSapDescription
+	ret
+
+.not_trick
+	cp CAPTIVATE
+	jr nz, .not_captivate
+	; Captivate's slot doubles as Eerie Impulse
+	farcall GetCaptivateFormIndex
+	and a
+	ld hl, CaptivateDescription
+	ret z
+	ld hl, EerieImpulseDescription
+	ret
+
+.not_captivate
 	cp GIGA_DRAIN_PARABOLIC_CHARGE
 	jr nz, .not_giga_drain
 	; Giga Drain's slot doubles as Parabolic Charge
@@ -872,13 +930,16 @@ GetMoveDesc:
 	jr z, .metronome
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
 	jr nz, .regular
-	; Barrier's slot doubles as Iron Defense and Acid Armor
+	; Barrier's slot doubles as Iron Defense, Acid Armor and Cotton Guard
 	farcall GetBarrierFormIndex
 	dec a
 	ld hl, IronDefenseDescription
 	ret z
 	dec a
 	ld hl, AcidArmorDescription
+	ret z
+	dec a
+	ld hl, CottonGuardDescription
 	ret z
 	ld hl, BarrierDescription
 	ret

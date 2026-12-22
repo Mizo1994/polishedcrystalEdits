@@ -177,4 +177,10 @@ MoveEffectsPointers:
 	dw PartnerHit ; EFFECT_SAPPY_SEED
 	dw PartnerHit ; EFFECT_FREEZY_FROST
 	dw PartnerHit ; EFFECT_SPARKLY_SWIRL
+	dw PartingShot
+	dw FirstImpression
+	dw NormalHit ; EFFECT_BODY_PRESS
+	dw StrengthSap
+	dw DefenseUp3
+	dw SpecialAttackUp3
 	assert_table_length NUM_MOVE_EFECTS

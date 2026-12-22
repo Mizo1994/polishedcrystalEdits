@@ -661,16 +661,18 @@ GetMovePriority:
 	push de
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
+	and a ; switching out: the move's effect isn't up to date
+	jr z, .regular
 
-	; Roar's slot has no negative priority as Spellbind
-	cp ROAR_SPELLBIND
-	jr nz, .regular
+	; Some slots have a different priority for the Pokemon that use a variant
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
-	cp EFFECT_SPELLBIND
-	ld a, 0
-	jr z, .got_priority
-	ld a, ROAR_SPELLBIND
+	ld hl, VariantEffectPriorities
+	ld de, 2
+	call IsInArray
+	jr c, .found_priority
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
 .regular
 	; Lick's slot has increased priority as Zippy Zap
 	cp LICK
@@ -685,6 +687,7 @@ GetMovePriority:
 	call IsInArray
 	inc a
 	jr z, .got_priority
+.found_priority
 	inc hl
 	ld a, [hl]
 .got_priority
@@ -740,6 +743,7 @@ TriageEffects:
 	db EFFECT_ROOST
 	db EFFECT_HEALING_LIGHT
 	db EFFECT_LEECH_HIT
+	db EFFECT_STRENGTH_SAP
 	db -1
 
 INCLUDE "data/moves/priorities.asm"
@@ -1267,13 +1271,6 @@ SendInUserPkmn:
 	ld [hl], 0
 
 	ldh a, [hBattleTurn]
-	and a
-	ld hl, wPlayerSpellbindCount
-	jr z, .got_spellbind_count
-	inc hl ; wEnemySpellbindCount
-.got_spellbind_count
-	ld [hl], 0
-
 	and a
 	jr nz, .reset_used_moves_done
 	ld hl, wPlayerUsedMoves
@@ -3161,7 +3158,6 @@ NewEnemyMonStatus:
 	ld [wEnemyDisableCount], a
 	ld [wEnemyEncoreCount], a
 	ld [wEnemyTauntCount], a
-	ld [wEnemySpellbindCount], a
 	ld [wEnemyProtectCount], a
 	ld [wEnemyToxicCount], a
 	ld [wEnemyPerishCount], a
@@ -3343,7 +3339,6 @@ endr
 	ld [wPlayerDisableCount], a
 	ld [wPlayerEncoreCount], a
 	ld [wPlayerTauntCount], a
-	ld [wPlayerSpellbindCount], a
 	ld [wPlayerProtectCount], a
 	ld [wPlayerToxicCount], a
 	ld [wPlayerPerishCount], a
@@ -5742,8 +5737,7 @@ MoveInfoBox:
 	ld de, .PowAcc
 	rst PlaceString
 
-	ld hl, Moves + MOVE_POWER
-	call GetCurMoveProperty
+	ld a, [wPlayerMoveStruct + MOVE_POWER]
 	hlcoord 1, 10
 	cp 2
 	jr c, .no_power

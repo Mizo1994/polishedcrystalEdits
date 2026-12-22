@@ -1622,8 +1622,7 @@ MoveScreen_ListMovesFast:
 	ld [hli], a
 	ld [hl], $5e
 
-	ld hl, Moves + MOVE_POWER
-	call GetCurMoveProperty
+	farcall GetTempMonMovePower
 	hlcoord 10, 12
 	cp 2
 	jr c, .no_power

@@ -52,6 +52,8 @@ AI_Redundant:
 	dbw EFFECT_TAILWIND,      .Tailwind
 	dbw EFFECT_DESTINY_BOND,  .DestinyBond
 	dbw EFFECT_FAKE_OUT,      .FakeOut
+	dbw EFFECT_FIRST_IMPRESSION, .FakeOut
+	dbw EFFECT_STRENGTH_SAP,  .StrengthSap
 	db -1
 
 .Confuse:
@@ -78,10 +80,7 @@ AI_Redundant:
 	ret
 
 .Spellbind:
-	; fails if already spellbound, statused, or behind a Substitute or Safeguard
-	ld a, [wPlayerSpellbindCount]
-	and a
-	ret nz
+	; fails if already statused, or behind a Substitute or Safeguard
 	ld a, [wBattleMonStatus]
 	and a
 	ret nz
@@ -305,6 +304,13 @@ AI_Redundant:
 	ld a, [wEnemyTurnsTaken]
 	cp 2
 	jr nc, .Redundant
+	jr .NotRedundant
+
+.StrengthSap:
+	; fails if the target's Attack can't go any lower
+	ld a, [wPlayerAtkLevel]
+	dec a
+	jr z, .Redundant
 	jr .NotRedundant
 
 .DestinyBond:

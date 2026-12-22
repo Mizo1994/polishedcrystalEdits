@@ -138,7 +138,7 @@ BattleAnimFrameData:
 	dw .Frameset_8e ; 8e
 	dw .Frameset_8f ; 8f
 	dw .Frameset_Gear ; 90 (Shift Gear)
-	dw .Frameset_91 ; 91
+	dw .Frameset_BulkDown ; 91 (Strength Sap)
 	dw .Frameset_92 ; 92
 	dw .Frameset_ShockWaveSparks ; 93 (Shock Wave)
 	dw .Frameset_CosmicPowerBG ; 94 (Wish)
@@ -1170,8 +1170,10 @@ rept 4
 endr
 	battleoamdelete
 
-.Frameset_91:
-	battleoamframe BATTLEANIMOAMSET_B3,  8, B_OAM_YFLIP
+.Frameset_BulkDown:
+; Bulk Up's poses in reverse
+	battleoamframe BATTLEANIMOAMSET_F0,  32
+	battleoamframe BATTLEANIMOAMSET_EF,  32
 	battleoamend
 
 .Frameset_92:
