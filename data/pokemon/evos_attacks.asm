@@ -1626,14 +1626,14 @@ endc
 
 	evos_attacks GrowlithePlain
 	evo_data EVOLVE_ITEM, FIRE_STONE, ARCANINE
-	learnset 1, GROWL
+	learnset 1, LEER
 	learnset 1, BITE
 	learnset 1, ROAR_SPELLBIND
 	learnset 1, DOUBLE_KICK
 	learnset 6, EMBER
-	learnset 8, LEER
 	learnset 10, SAFEGUARD ; Odor Sleuth → egg move
 	learnset 12, BATON_PASS ; Helping Hand → new move
+	learnset 15, GROWL ; Noble Roar
 	learnset 17, FIRE_SPIN_INFESTATION ; Flame Wheel → egg move
 	learnset 19, REVERSAL
 	learnset 21, BODY_SLAM ; Fire Fang → egg move
@@ -1651,7 +1651,7 @@ endc
 	evos_attacks ArcaninePlain
 	learnset 1, DRAGON_DANCE ; new move
 	learnset 1, CLOSE_COMBAT
-	learnset 1, GROWL
+	learnset 1, GROWL ; Noble Roar
 	learnset 1, BITE
 	learnset 1, ROAR_SPELLBIND
 	learnset 1, FLAME_CHARGE_ESPER_WING
@@ -1665,14 +1665,14 @@ endc
 
 	evos_attacks GrowlitheHisuian
 	evo_data EVOLVE_ITEM, FIRE_STONE, ARCANINE, HISUIAN_FORM
-	learnset 1, GROWL
+	learnset 1, LEER
 	learnset 1, BITE
 	learnset 1, ROCK_THROW_VINE_WHIP
 	learnset 1, ROAR_SPELLBIND
 	learnset 6, EMBER
-	learnset 8, LEER
 	learnset 10, SAFEGUARD ; Odor Sleuth → egg move
 	learnset 12, BATON_PASS ; Helping Hand → new move
+	learnset 15, GROWL ; Noble Roar
 	learnset 17, FIRE_SPIN_INFESTATION ; Flame Wheel → egg move
 	learnset 19, REVERSAL
 	learnset 21, ROCK_BLAST ; Fire Fang → new move
@@ -1690,7 +1690,7 @@ endc
 
 	evos_attacks ArcanineHisuian
 	learnset 1, BULK_UP ; new move
-	learnset 1, GROWL
+	learnset 1, GROWL ; Noble Roar
 	learnset 1, CLOSE_COMBAT
 	learnset 1, BITE
 	learnset 1, ROCK_THROW_VINE_WHIP
@@ -6300,6 +6300,7 @@ endc
 	learnset 11, BITE ; moved from level 16
 	learnset 15, ROAR_SPELLBIND
 	learnset 17, FORESIGHT ; Odor Sleuth → similar move
+	learnset 19, GROWL ; Noble Roar
 	learnset 20, TAUNT
 	learnset 22, SNARL ; SNARL
 	learnset 25, SUPER_FANG ; Beat Up → HGSS tutor move
@@ -6322,6 +6323,7 @@ endc
 	learnset 11, BITE ; moved from level 16
 	learnset 15, ROAR_SPELLBIND
 	learnset 17, FORESIGHT ; Odor Sleuth → similar move
+	learnset 19, GROWL ; Noble Roar
 	learnset 20, TAUNT
 	learnset 22, SNARL ; SNARL
 	learnset 26, SUPER_FANG ; Beat Up → HGSS tutor move
@@ -8289,13 +8291,14 @@ endc
 	evos_attacks Litten
 	evo_data EVOLVE_LEVEL, 17, TORRACAT
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, GROWL
+	learnset 1, LEER
 	learnset 3, EMBER
 	learnset 6, LICK
 	learnset 9, ROAR_SPELLBIND
 	learnset 12, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	learnset 15, BITE
 	learnset 17, DOUBLE_KICK
+	learnset 19, GROWL ; Noble Roar
 	learnset 21, FIRE_PUNCH_FIRE_FANG
 	learnset 25, SCARY_FACE_STRING_SHOT
 	learnset 29, SWAGGER
@@ -8309,13 +8312,14 @@ endc
 	evos_attacks Torracat
 	evo_data EVOLVE_LEVEL, 34, INCINEROAR
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, GROWL
+	learnset 1, LEER
 	learnset 1, EMBER
 	learnset 1, LICK
 	learnset 9, ROAR_SPELLBIND
 	learnset 12, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	learnset 15, BITE
 	learnset 20, DOUBLE_KICK
+	learnset 22, GROWL ; Noble Roar
 	learnset 25, FIRE_PUNCH_FIRE_FANG
 	learnset 30, SCARY_FACE_STRING_SHOT
 	learnset 30, TAUNT
@@ -8335,6 +8339,7 @@ endc
 	learnset 12, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	learnset 15, BITE
 	learnset 20, DOUBLE_KICK
+	learnset 22, GROWL ; Noble Roar
 	learnset 25, FIRE_PUNCH_FIRE_FANG
 	learnset 30, SCARY_FACE_STRING_SHOT
 	learnset 30, TAUNT
@@ -8798,6 +8803,7 @@ endc
 	learnset 1, LEER
 	learnset 8, BITE
 	learnset 11, THUNDER_WAVE_GLARE
+	learnset 15, GROWL ; Noble Roar
 	learnset 20, SPARK
 	learnset 25, CHARM
 	learnset 28, SIGNAL_BEAM
@@ -8814,6 +8820,7 @@ endc
 	learnset 1, BITE
 	learnset 1, THUNDER_WAVE_GLARE
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
+	learnset 20, GROWL ; Noble Roar
 	learnset 25, SPARK
 	learnset 28, SIGNAL_BEAM
 	learnset 30, CRUNCH
@@ -8830,6 +8837,7 @@ endc
 	learnset 1, BITE
 	learnset 1, THUNDER_WAVE_GLARE
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
+	learnset 20, GROWL ; Noble Roar
 	learnset 25, SPARK
 	learnset 27, SIGNAL_BEAM
 	learnset 29, CRUNCH
@@ -11404,13 +11412,14 @@ endc
 	evos_attacks Toxel
 	evo_data EVOLVE_LEVEL, 30, TOXTRICITY ; Amped or Low Key, by nature
 	learnset 1, ACID
-	learnset 1, GROWL
+	learnset 1, LEER ; evolution's move
 	learnset 4, THUNDERSHOCK ; Nuzzle → similar move
 	learnset 8, THUNDER_WAVE_GLARE ; Nuzzle → similar move
 	learnset 10, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Supersonic; new move
 	learnset 12, REVERSAL ; Flail → similar move
 	learnset 14, CAPTIVATE ; Eerie Impulse; evolution's move
 	learnset 16, CHARM ; Tearful Look → TM move
+	learnset 18, GROWL ; Noble Roar; evolution's move
 	learnset 20, SPARK ; new move
 	learnset 24, ENCORE ; TM move
 	learnset 28, SING_HYPNOSIS_SPORE ; Sing; new move
@@ -11424,7 +11433,7 @@ endc
 	evos_attacks Toxtricity
 	learnset 1, SPARK ; evolution move
 	learnset 1, ACID
-	learnset 1, GROWL
+	learnset 1, GROWL ; Noble Roar
 	learnset 1, LEER
 	learnset 1, CAPTIVATE ; Eerie Impulse
 	learnset 4, THUNDERSHOCK
@@ -11620,7 +11629,7 @@ endc
 	learnset 24, SCREECH
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense
 	learnset 32, DRAGON_CLAW
-	learnset 36, ROAR_SPELLBIND ; Noble Roar → similar move
+	learnset 36, GROWL ; Noble Roar
 	learnset 40, DRAGON_DANCE
 	learnset 44, OUTRAGE
 	learnset 45, CEASELESS_EDGE_STONE_AXE ; Focus Punch
@@ -11639,7 +11648,7 @@ endc
 	learnset 24, SCREECH
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 32, DRAGON_CLAW
-	learnset 38, ROAR_SPELLBIND
+	learnset 38, GROWL ; Noble Roar
 	learnset 44, DRAGON_DANCE
 	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 50, OUTRAGE
@@ -11660,7 +11669,7 @@ endc
 	learnset 24, SCREECH
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 32, DRAGON_CLAW
-	learnset 38, ROAR_SPELLBIND
+	learnset 38, GROWL ; Noble Roar
 	learnset 44, DRAGON_DANCE
 	learnset 44, FOUL_PLAY ; Body Press (TM move)
 	learnset 52, OUTRAGE
@@ -11760,7 +11769,7 @@ endc
 	evos_attacks ToxtricityLowKey
 	learnset 1, SPARK ; evolution move
 	learnset 1, ACID
-	learnset 1, GROWL
+	learnset 1, GROWL ; Noble Roar
 	learnset 1, LEER
 	learnset 1, CAPTIVATE ; Eerie Impulse
 	learnset 4, THUNDERSHOCK

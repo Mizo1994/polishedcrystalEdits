@@ -50,7 +50,7 @@
 	const PIN_MISSILE   ; $2a
 	const LEER          ; $2b
 	const BITE          ; $2c
-	const GROWL         ; $2d
+	const GROWL         ; $2d (Noble Roar for NobleRoarUsers)
 	const ROAR_SPELLBIND ; $2e (Spellbind for some Pokemon)
 	const SING_HYPNOSIS_SPORE          ; $2f
 	const SUPERSONIC_CONFUSE_RAY_SWEET_KISS    ; $30
@@ -389,6 +389,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SPELL_WARD         ; (AMNESIA move ID, Spellbind users)
 	const ANIM_AURORA_VEIL        ; (FORESIGHT move ID, Aurora Veil users)
 	const ANIM_COIL               ; (Bulk Up move ID, Coil users)
+	const ANIM_NOBLE_ROAR         ; (Growl move ID, Noble Roar users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

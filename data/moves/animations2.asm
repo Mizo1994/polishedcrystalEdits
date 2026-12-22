@@ -4301,3 +4301,37 @@ BattleAnim2_Coil:
 	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
 	anim_wait 16
 	anim_ret
+
+BattleAnim2_NobleRoar:
+	; Growl's slot for Noble Roar users: the user stands tall in a golden glow
+	; as sparkles burst from it, then it lets out a roar in golden waves that
+	; shakes the screen
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GLOW_YELLOW
+	anim_3gfx ANIM_GFX_NOISE, ANIM_GFX_PSYCHIC, ANIM_GFX_SPEED
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 44, 88, $0
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 44, 88, $8
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 44, 88, $10
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 44, 88, $18
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 44, 88, $20
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 44, 88, $28
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 44, 88, $30
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 44, 88, $38
+	anim_wait 48
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 4
+	anim_clearobjs
+	anim_cry $1
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $2, $0
+.roar
+	anim_obj ANIM_OBJ_SOUND, 64, 76, $0
+	anim_obj ANIM_OBJ_SOUND, 64, 88, $1
+	anim_obj ANIM_OBJ_SOUND, 64, 100, $2
+	anim_obj ANIM_OBJ_HYPER_VOICE, 64, 88, $2
+	anim_wait 8
+	anim_obj ANIM_OBJ_HYPER_VOICE, 64, 88, $2
+	anim_wait 12
+	anim_loop 5, .roar
+	anim_wait 16
+	anim_ret

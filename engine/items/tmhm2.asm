@@ -896,6 +896,17 @@ GetMoveDesc:
 	ret
 
 .not_bulk_up
+	cp GROWL
+	jr nz, .not_growl
+	; Growl's slot doubles as Noble Roar
+	farcall GetGrowlFormIndex
+	and a
+	ld hl, GrowlDescription
+	ret z
+	ld hl, NobleRoarDescription
+	ret
+
+.not_growl
 	cp GIGA_DRAIN_PARABOLIC_CHARGE
 	jr nz, .not_giga_drain
 	; Giga Drain's slot doubles as Parabolic Charge

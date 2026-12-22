@@ -99,6 +99,7 @@ INCLUDE "data/pokemon/heat_wave_users.asm"
 INCLUDE "data/pokemon/focus_punch_users.asm"
 INCLUDE "data/pokemon/aurora_veil_users.asm"
 INCLUDE "data/pokemon/coil_users.asm"
+INCLUDE "data/pokemon/noble_roar_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -598,6 +599,9 @@ AdjustBattleMoveType:
 	cp CAPTIVATE
 	call z, .GetCaster ; Eerie Impulse; may change bc
 	ld a, [wNamedObjectIndex]
+	cp GROWL
+	call z, .GetCaster ; Noble Roar; may change bc
+	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
 	ld a, [wNamedObjectIndex]
@@ -684,6 +688,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp BULK_UP
 	call z, .Coil
+	ld a, [wNamedObjectIndex]
+	cp GROWL
+	call z, .NobleRoar
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -957,6 +964,12 @@ AdjustBattleMoveType:
 ; Bulk Up's slot used as Coil: raises accuracy too.
 	push de
 	lb de, EFFECT_COIL, 0
+	jr .SetEffect
+
+.NobleRoar:
+; Growl's slot used as Noble Roar: lowers Sp. Atk too.
+	push de
+	lb de, EFFECT_NOBLE_ROAR, 0
 	jr .SetEffect
 
 .PowderSnow:
@@ -1397,6 +1410,9 @@ MoveStatVariants:
 	db BULK_UP
 	dw CoilUsers
 	db POISON, 0
+	db GROWL
+	dw NobleRoarUsers
+	db NORMAL, 0
 	db 0
 
 GetMoveVariantStats::
@@ -2744,6 +2760,8 @@ MoveNameVariants:
 	dw EerieImpulseUsers, .EerieImpulse
 	db BULK_UP
 	dw CoilUsers, .Coil
+	db GROWL
+	dw NobleRoarUsers, .NobleRoar
 	db 0
 
 .Transform:   db "Transform@"
@@ -2840,6 +2858,7 @@ MoveNameVariants:
 .SpellWard:   db "Spell Ward@"
 .AuroraVeil:  db "Aurora Veil@"
 .Coil:        db "Coil@"
+.NobleRoar:   db "Noble Roar@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
 .BulletPunch: db "Bullet Punch@"
@@ -3307,6 +3326,11 @@ GetBulkUpFormIndex::
 	ld hl, CoilUsers
 	jmp GetListMovesFormIndex
 
+GetGrowlFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Growl, 1 Noble Roar.
+	ld hl, NobleRoarUsers
+	jmp GetListMovesFormIndex
+
 GetTrickFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Trick, 1 Strength Sap.
 	ld hl, StrengthSapUsers
@@ -3664,11 +3688,17 @@ CheckBattleAnimSubstitution::
 .not_roar
 	cp TELEPORT
 	jr nz, .not_teleport
-	; go by the effect here too, and for Trick's slot
+	; go by the effect here too, and for Growl's and Trick's slots
 	ld b, EFFECT_PARTING_SHOT
 	ld de, ANIM_PARTING_SHOT
 	jr .check_effect
 .not_teleport
+	cp GROWL
+	jr nz, .not_growl
+	ld b, EFFECT_NOBLE_ROAR
+	ld de, ANIM_NOBLE_ROAR
+	jr .check_effect
+.not_growl
 	cp TRICK
 	jr nz, .not_trick
 	ld b, EFFECT_STRENGTH_SAP

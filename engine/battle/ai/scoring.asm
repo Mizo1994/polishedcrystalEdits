@@ -106,6 +106,8 @@ AI_Setup:
 	jr z, .statup
 	cp EFFECT_COIL
 	jr z, .statup
+	cp EFFECT_NOBLE_ROAR
+	jr z, .statdown
 	cp EFFECT_ATTACK_UP
 	jr c, .checkmove
 	cp EFFECT_ATTACK_DOWN
@@ -113,7 +115,7 @@ AI_Setup:
 	cp EFFECT_EVASION_DOWN_2 + 1
 	jr nc, .checkmove
 
-	; stat-down move
+.statdown
 	ld a, [wPlayerTurnsTaken]
 	and a
 	jr nz, .discourage
