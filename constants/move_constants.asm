@@ -190,7 +190,7 @@
 	const PROTECT       ; $b6
 	const FAKE_OUT      ; $b7
 	const SCARY_FACE_STRING_SHOT ; $b8 (String Shot for bug Pokemon)
-	const FEINT_ATTACK  ; $b9
+	const FEINT_ATTACK  ; $b9 (Flower Trick for FlowerTrickUsers)
 	const SHOCKWAVE   ; $ba
 	const BELLY_DRUM    ; $bb
 	const SLUDGE_BOMB   ; $bc
@@ -393,6 +393,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_MAGNET_RISE        ; (Tailwind move ID, Magnet Rise users)
 	const ANIM_AROMATHERAPY       ; (Heal Bell move ID, Aromatherapy users)
 	const ANIM_PLASMA_FISTS       ; (Drill Peck move ID, Plasma Fists users)
+	const ANIM_FLOWER_TRICK       ; (Feint Attack move ID, Flower Trick users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

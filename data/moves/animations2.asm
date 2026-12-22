@@ -4237,6 +4237,46 @@ BattleAnim2_PlasmaFists:
 	anim_wait 40
 	anim_ret
 
+BattleAnim2_FlowerTrick:
+	; Feint Attack's slot for Flower Trick users: the user tosses a bouquet, which
+	; lands on the target, twinkles innocently, and goes off in a burst of petals
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_BOUQUET
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_PINK
+	anim_4gfx ANIM_GFX_BOUQUET, ANIM_GFX_PETALS, ANIM_GFX_EXPLOSION, ANIM_GFX_SHINE
+	anim_sound 0, 0, SFX_SWEET_KISS_2
+	anim_obj ANIM_OBJ_GLIMMER, 60, 72, $0
+	anim_wait 24
+	anim_sound 6, 2, SFX_THROW_BALL
+	anim_obj ANIM_OBJ_BOUQUET, 64, 78, $16
+	anim_wait 48
+	anim_sound 0, 1, SFX_TWINKLE
+	anim_obj ANIM_OBJ_GLIMMER, 128, 44, $0
+	anim_wait 10
+	anim_obj ANIM_OBJ_GLIMMER, 146, 50, $0
+	anim_wait 30
+	anim_clearobjs
+	anim_wait 1
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $3
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $38, $3, $0
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION2, 136, 56, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 56, $28
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 56, $5c
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 56, $10
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 56, $e8
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION2, 128, 48, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 56, $9c
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 56, $d0
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION2, 144, 62, $0
+	anim_wait 12
+	anim_sound 0, 1, SFX_SWEET_SCENT
+	anim_wait 56
+	anim_ret
+
 BattleAnim2_TailGlow:
 	; Quiver Dance's slot for Tail Glow users: in the dark, a light on the user
 	; blinks three times, then stays lit as energy rises from its flashing body
