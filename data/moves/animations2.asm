@@ -3130,15 +3130,15 @@ BattleAnim2_Covet:
 	anim_ret
 
 BattleAnim2_Twilight:
-	; Twilight starting: night falls, stars come out across the sky and a violet moon
-	; rises among them
-	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_PURPLE
+	; Twilight starting: night falls, and stars come out across the sky around a
+	; blood-red moon
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_RED
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_VERY_BRIGHT
 	anim_2gfx ANIM_GFX_MOON, ANIM_GFX_SHINE
 	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
 	anim_sound 0, 1, SFX_MOONLIGHT
 	anim_wait 16
-	anim_obj ANIM_OBJ_RISING_MOON, 90, 84, $30
+	anim_obj ANIM_OBJ_STILL_MOON, 90, 40, $0
 .stars
 	anim_sound 0, 0, SFX_SHINE
 	anim_obj ANIM_OBJ_GLIMMER, 28, 36, $0
@@ -3151,14 +3151,15 @@ BattleAnim2_Twilight:
 	anim_wait 6
 	anim_loop 3, .stars
 	anim_wait 24
-	anim_clearobjs
 	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
 	anim_wait 24
+	anim_clearobjs
+	anim_wait 1
 	anim_ret
 
 BattleAnim2_NightDaze:
-	; Psyshock's slot for Night Daze users: night falls and a blood-red moon
-	; rises, the user glimmers in its light, and then a crimson and violet
+	; Psyshock's slot for Night Daze users: night falls under a blood-red
+	; moon, the user glimmers in its light, and then a crimson and violet
 	; darkness closes in around the target
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_RED
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_VERY_BRIGHT
@@ -3167,7 +3168,7 @@ BattleAnim2_NightDaze:
 	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
 	anim_sound 0, 1, SFX_MOONLIGHT
 	anim_wait 16
-	anim_obj ANIM_OBJ_RISING_MOON, 90, 84, $30
+	anim_obj ANIM_OBJ_STILL_MOON, 90, 40, $0
 	anim_wait 56
 	anim_sound 0, 0, SFX_SHINE
 	anim_obj ANIM_OBJ_GLIMMER, 36, 80, $0
@@ -3195,9 +3196,10 @@ BattleAnim2_NightDaze:
 	anim_wait 3
 	anim_loop 6, .engulf
 	anim_wait 32
-	anim_clearobjs
 	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
 	anim_wait 24
+	anim_clearobjs
+	anim_wait 1
 	anim_ret
 
 BattleAnim2_FreezingGlare:
