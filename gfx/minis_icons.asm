@@ -2916,3 +2916,28 @@ SECTION "EeveeFemale Mini Icon", ROMX
 EeveeFemaleMini::     INCBIN "gfx/minis/eevee_female.2bpp.lzp"
 EeveeFemaleMiniMask:: INCBIN "gfx/minis/eevee_female_mask.1bpp.lzp"
 EeveeFemaleIcon::     INCBIN "gfx/icons/eevee_female.2bpp.lzp"
+
+SECTION "PikachuRockStar Mini Icon", ROMX
+PikachuRockStarMini::     INCBIN "gfx/minis/pikachu_rock_star.2bpp.lzp"
+PikachuRockStarMiniMask:: INCBIN "gfx/minis/pikachu_rock_star_mask.1bpp.lzp"
+PikachuRockStarIcon::     INCBIN "gfx/icons/pikachu.2bpp.lzp"
+
+SECTION "PikachuBelle Mini Icon", ROMX
+PikachuBelleMini::     INCBIN "gfx/minis/pikachu_belle.2bpp.lzp"
+PikachuBelleMiniMask:: INCBIN "gfx/minis/pikachu_belle_mask.1bpp.lzp"
+PikachuBelleIcon::     INCBIN "gfx/icons/pikachu.2bpp.lzp"
+
+SECTION "PikachuPhd Mini Icon", ROMX
+PikachuPhdMini::     INCBIN "gfx/minis/pikachu_phd.2bpp.lzp"
+PikachuPhdMiniMask:: INCBIN "gfx/minis/pikachu_phd_mask.1bpp.lzp"
+PikachuPhdIcon::     INCBIN "gfx/icons/pikachu.2bpp.lzp"
+
+SECTION "PikachuLibre Mini Icon", ROMX
+PikachuLibreMini::     INCBIN "gfx/minis/pikachu_libre.2bpp.lzp"
+PikachuLibreMiniMask:: INCBIN "gfx/minis/pikachu_libre_mask.1bpp.lzp"
+PikachuLibreIcon::     INCBIN "gfx/icons/pikachu.2bpp.lzp"
+
+SECTION "PikachuPopStar Mini Icon", ROMX
+PikachuPopStarMini::     INCBIN "gfx/minis/pikachu_pop_star.2bpp.lzp"
+PikachuPopStarMiniMask:: INCBIN "gfx/minis/pikachu_pop_star_mask.1bpp.lzp"
+PikachuPopStarIcon::     INCBIN "gfx/icons/pikachu.2bpp.lzp"

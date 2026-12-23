@@ -91,6 +91,80 @@ CheckUniqueWildMove:
 	ld [wEnemyMonForm], a
 	ret
 
+EnsureWildSignatureMove:
+; Egg moves and unique wild moves may have replaced a signature move.
+	ld a, [wCurPartySpecies]
+	ld c, a
+	ld a, [wCurForm]
+	ld b, a
+	ld de, wOTPartyMon1Moves
+	; fallthrough
+
+EnsureSignatureMove:
+; Make sure that a Pikachu variant (species c, form b) knows its signature move,
+; in the moves at de. It goes in the first empty slot, or else in the second one,
+; since CheckUniqueWildMove uses the first. Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	ld a, c
+	cp LOW(PIKACHU)
+	jr nz, .done
+	assert !HIGH(PIKACHU)
+	ld a, b
+	and EXTSPECIES_MASK
+	jr nz, .done
+	ld a, b
+	and FORM_MASK
+	ld b, a
+	ld hl, PikachuSignatureMoves
+.find_form
+	ld a, [hli]
+	and a
+	jr z, .done
+	cp b
+	ld a, [hli]
+	jr nz, .find_form
+	ld b, a ; b = signature move
+
+	ld h, d
+	ld l, e
+	ld c, NUM_MOVES
+.check_known
+	ld a, [hli]
+	cp b
+	jr z, .done
+	dec c
+	jr nz, .check_known
+
+	ld h, d
+	ld l, e
+	ld c, NUM_MOVES
+.find_empty
+	ld a, [hl]
+	and a
+	jr z, .got_slot
+	inc hl
+	dec c
+	jr nz, .find_empty
+	ld h, d
+	ld l, e
+	inc hl
+.got_slot
+	ld [hl], b
+.done
+	jmp PopBCDEHL
+
+PikachuSignatureMoves:
+	db PIKACHU_FLY_FORM,       DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Floaty Fall
+	db PIKACHU_SURF_FORM,      FLASH_CANNON  ; Splishy Splash
+	db PIKACHU_ROCK_STAR_FORM, AIR_SLASH     ; Baddy Bad
+	db PIKACHU_BELLE_FORM,     POWER_GEM     ; Freezy Frost
+	db PIKACHU_PHD_FORM,       EXTRASENSORY  ; Glitzy Glow
+	db PIKACHU_LIBRE_FORM,     CLOSE_COMBAT
+	db PIKACHU_POP_STAR_FORM,  STRANGE_STEAM ; Sparkly Swirl
+	db 0
+
 GiveWildEggMoves:
 ; Wild Pokémon have a 10% chance to know one of their egg moves.
 ; Evolved species use their base form's egg moves (see EggSpeciesMovesPointers).

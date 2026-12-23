@@ -662,3 +662,8 @@ LycanrocMidnightAnimationExtra: INCLUDE "gfx/pokemon/lycanroc_midnight/anim_idle
 LycanrocDuskAnimationExtra: INCLUDE "gfx/pokemon/lycanroc_dusk/anim_idle.asm"
 FloetteEternalAnimationExtra: INCLUDE "gfx/pokemon/floette_eternal/anim_idle.asm"
 ToxtricityLowKeyAnimationExtra: INCLUDE "gfx/pokemon/toxtricity_low_key/anim_idle.asm"
+PikachuRockStarAnimationExtra: INCLUDE "gfx/pokemon/pikachu_rock_star/anim_idle.asm"
+PikachuBelleAnimationExtra: INCLUDE "gfx/pokemon/pikachu_belle/anim_idle.asm"
+PikachuPhdAnimationExtra: INCLUDE "gfx/pokemon/pikachu_phd/anim_idle.asm"
+PikachuLibreAnimationExtra: INCLUDE "gfx/pokemon/pikachu_libre/anim_idle.asm"
+PikachuPopStarAnimationExtra: INCLUDE "gfx/pokemon/pikachu_pop_star/anim_idle.asm"

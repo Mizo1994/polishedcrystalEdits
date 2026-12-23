@@ -538,8 +538,6 @@ MiniIconPointers:
 	mini_icon Arbok ; Agatha
 	mini_icon Arbok ; Ariana
 
-	mini_icon PikachuFly ; Fly
-	mini_icon PikachuSurf ; Surf
 	mini_icon Pikachu ; Pika
 	mini_icon Pikachu ; Chuchu
 	mini_icon Pikachu ; Spark
@@ -621,5 +619,12 @@ endr
 	mini_icon LycanrocDusk
 	mini_icon FloetteEternal
 	mini_icon ToxtricityLowKey
+	mini_icon PikachuFly
+	mini_icon PikachuSurf
+	mini_icon PikachuRockStar
+	mini_icon PikachuBelle
+	mini_icon PikachuPhd
+	mini_icon PikachuLibre
+	mini_icon PikachuPopStar
 
 	assert_table_length NUM_UNIQUE_POKEMON

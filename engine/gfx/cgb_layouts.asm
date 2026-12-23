@@ -207,8 +207,16 @@ SetBattlePal_Status:
 	jmp LoadEnemyStatusIconPalette
 
 SetBattlePal_Text:
+	push de
 	ld hl, DarkGrayPalette
-	jmp LoadPalette_White_Col1_Col2_Black
+	call LoadPalette_White_Col1_Col2_Black
+	pop de
+	farcall SetBelleCheekColors ; preserves de
+	ld hl, 1 palettes
+	add hl, de
+	ld d, h
+	ld e, l
+	ret
 
 _CGB_BattleColors:
 	push bc
@@ -304,6 +312,8 @@ _CGB_FinishBattleScreenLayout:
 	ld bc, 6 * SCREEN_WIDTH
 	ld a, PAL_BATTLE_BG_TEXT
 	rst ByteFill
+
+	farcall SetBelleCheekAttributes
 
 	ld hl, BattleObjectPals
 	ld de, wOBPals1 palette PAL_BATTLE_OB_GRAY

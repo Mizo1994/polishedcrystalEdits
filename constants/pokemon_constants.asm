@@ -594,14 +594,13 @@ DEF NUM_UNOWN EQU ext_const_value - 1
 	ext_const ARBOK_ARIANA_FORM   ; 173 (6)
 DEF NUM_ARBOK EQU ext_const_value - 1
 
-; pikachu
-	ext_const_def 2
-	ext_const PIKACHU_FLY_FORM    ; 174 (2)
-	ext_const PIKACHU_SURF_FORM   ; 175 (3)
+; pikachu (the forms with their own data are variant forms below)
+	ext_const_def 4
 	ext_const PIKACHU_RED_FORM    ; 176 (4)
 	ext_const PIKACHU_YELLOW_FORM ; 177 (5)
 	ext_const PIKACHU_SPARK_FORM  ; 178 (6)
-DEF NUM_PIKACHU EQU ext_const_value - 1
+DEF LAST_COSMETIC_PIKACHU_FORM EQU ext_const_value - 1
+DEF NUM_COSMETIC_PIKACHU EQU LAST_COSMETIC_PIKACHU_FORM - PIKACHU_RED_FORM + 1
 
 ; pichu
 	ext_const_def 2
@@ -742,6 +741,20 @@ DEF PALDEAN_FORM EQU 5
 ; toxtricity (the plain form is Amped)
 	ext_const_def 2
 	ext_const TOXTRICITY_LOW_KEY_FORM ; (2)
+
+; pikachu
+	ext_const_def 2
+	ext_const PIKACHU_FLY_FORM       ; (2)
+	ext_const PIKACHU_SURF_FORM      ; (3)
+	assert ext_const_value == PIKACHU_RED_FORM
+	ext_const_def LAST_COSMETIC_PIKACHU_FORM + 1
+DEF FIRST_COSPLAY_PIKACHU_FORM EQU ext_const_value
+	ext_const PIKACHU_ROCK_STAR_FORM ; (7)
+	ext_const PIKACHU_BELLE_FORM     ; (8)
+	ext_const PIKACHU_PHD_FORM       ; (9)
+	ext_const PIKACHU_LIBRE_FORM     ; (a)
+	ext_const PIKACHU_POP_STAR_FORM  ; (b)
+DEF NUM_COSPLAY_PIKACHU EQU ext_const_value - FIRST_COSPLAY_PIKACHU_FORM
 
 DEF NUM_VARIANT_FORMS EQU const_value - FIRST_VARIANT_FORM_MON ; 2f
 
