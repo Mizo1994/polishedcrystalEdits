@@ -280,7 +280,8 @@ DEF SLP_MASK EQU %111 ; 0-7 turns
 	const_def 7
 	const DAZZLED_F
 
-; toxic counter value of a Pokemon just poisoned by PoisonPowder or Poison Gas
+; toxic counter value of a Pokemon just poisoned by PoisonPowder, Poison Gas or
+; Toxic Thread
 ; (the counter is otherwise unused by regular poison, and capped at 15)
 DEF FIRST_POISON_TICK EQU $ff
 

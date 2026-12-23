@@ -5486,11 +5486,17 @@ BurnTarget:
 	jr StatusTarget
 BattleCommand_toxicthread:
 ; Toxic Thread's poison, after its Speed drop: skipped if the move missed,
-; silent if the target can't be poisoned.
+; silent if the target can't be poisoned. Its first tick does 1/4 damage, like
+; PoisonPowder's.
 	ld a, [wAttackMissed]
 	and a
 	ret nz
-	; fallthrough
+	ld b, 0
+	call CanPoisonTarget
+	ret nz
+	ld b, 1 << PSN
+	call StatusTarget
+	farjp SetOpponentFirstPoisonTick
 BattleCommand_poisontarget:
 	ld b, 0
 	call CanPoisonTarget

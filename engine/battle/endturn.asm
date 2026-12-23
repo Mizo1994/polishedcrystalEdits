@@ -730,8 +730,8 @@ SetOpponentToxicCount:
 	ret
 
 TakeFirstPoisonTick:
-; Returns z if the user was just poisoned by PoisonPowder or Poison Gas, whose
-; first tick does 1/4 damage, and clears that state. Preserves bc and de.
+; Returns z if the user was just poisoned by PoisonPowder, Poison Gas or Toxic
+; Thread, whose first tick does 1/4 damage, and clears that state. Preserves bc and de.
 	ldh a, [hBattleTurn]
 	and a
 	ld hl, wPlayerToxicCount
