@@ -3221,11 +3221,10 @@ BattleAnim2_NightDaze:
 
 BattleAnim2_BloodMoon:
 	; Gigaton Hammer's slot for Blood Moon users: under a blood-red moon, the user
-	; gathers its red light and fires it as a beam that bursts over the target
+	; gathers its red light and fires it as a beam that sets off red explosions
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_RED
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_SIGNAL_BEAM_RED
-	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_BULK_UP
-	anim_4gfx ANIM_GFX_MOON, ANIM_GFX_CHARGE, ANIM_GFX_BEAM, ANIM_GFX_SHINE
+	anim_4gfx ANIM_GFX_MOON, ANIM_GFX_CHARGE, ANIM_GFX_BEAM, ANIM_GFX_EXPLOSION
 	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
 	anim_sound 0, 1, SFX_MOONLIGHT
 	anim_wait 16
@@ -3260,21 +3259,29 @@ BattleAnim2_BloodMoon:
 	anim_obj ANIM_OBJ_BEAM, 112, 68, $0
 	anim_obj ANIM_OBJ_BEAM_TIP, 126, 62, $0
 	anim_wait 40
-	; it bursts over the target
+	; red explosions tear over the target
 	anim_clearobjs
 	anim_obj ANIM_OBJ_STILL_MOON, 90, 40, $0
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $4, $10
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $4, $10
 	anim_sound 0, 1, SFX_EGG_BOMB
-	anim_obj ANIM_OBJ_GLIMMER_RED, 132, 52, $0
-	anim_wait 4
-	anim_obj ANIM_OBJ_GLIMMER_RED, 114, 36, $0
-	anim_wait 4
-	anim_obj ANIM_OBJ_GLIMMER_RED, 152, 66, $0
-	anim_wait 4
-	anim_obj ANIM_OBJ_GLIMMER_RED, 150, 36, $0
-	anim_wait 4
-	anim_obj ANIM_OBJ_GLIMMER_RED, 114, 68, $0
-	anim_wait 36
+	anim_obj ANIM_OBJ_EXPLOSION_RED, 132, 52, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION_RED, 116, 38, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION_RED, 150, 66, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION_RED, 148, 36, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION_RED, 116, 68, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION_RED, 134, 48, $0
+	anim_wait 6
+	anim_wait 24
 	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
 	anim_wait 24
 	anim_clearobjs
