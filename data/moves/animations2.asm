@@ -5234,11 +5234,14 @@ BattleAnim2_SteelEater:
 	anim_obj ANIM_OBJ_ACID_GREEN, 64, 92, $10
 	anim_wait 6
 	anim_loop 3, .spit
-	; the acid starts to run down as soon as it touches the target
+	; the acid starts to run down as soon as it touches the target: one bubble, then
+	; it sizzles
+	anim_sound 0, 1, SFX_TOXIC
 	anim_obj ANIM_OBJ_ACID_DRIP, 128, 50, $0
 	anim_wait 6
 	anim_obj ANIM_OBJ_ACID_DRIP_GREEN, 138, 54, $0
 	anim_wait 6
+	anim_sound 0, 1, SFX_CORRODE
 	anim_call .Corrode
 	anim_call .Corrode
 	anim_call .Corrode
@@ -5251,7 +5254,6 @@ BattleAnim2_SteelEater:
 .Corrode:
 	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
 	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_ACCURACY
-	anim_sound 0, 1, SFX_TOXIC
 	anim_obj ANIM_OBJ_ACID_DRIP, 121, 54, $0
 	anim_obj ANIM_OBJ_CORROSION_SMOKE, 138, 48, $12
 	anim_wait 6

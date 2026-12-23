@@ -6629,4 +6629,32 @@ Sfx_ThroatChop:
 	noise_note 11, 15, 2, 83
 	sound_ret
 
+Sfx_Corrode:
+; Acid sizzling on metal: a hiss that flares up, keeps spitting and crackling, and
+; dies down. About three seconds long.
+	channel_count 1
+	channel 8, .Ch8
+
+.Ch8:
+	noise_note 2, 15, 1, 66
+	noise_note 10, 15, 5, 49
+.sizzle
+	noise_note 4, 13, 5, 49
+	noise_note 1, 14, 1, 66
+	noise_note 5, 12, 4, 34
+	noise_note 3, 14, 3, 49
+	noise_note 1, 13, 1, 81
+	noise_note 6, 13, 5, 49
+	noise_note 2, 13, 1, 50
+	noise_note 4, 13, 3, 34
+	noise_note 1, 14, 1, 67
+	noise_note 7, 13, 5, 49
+	sound_loop 3, .sizzle
+	noise_note 5, 11, 4, 49
+	noise_note 1, 12, 1, 66
+	noise_note 6, 10, 4, 34
+	noise_note 1, 10, 1, 67
+	noise_note 28, 9, 5, 49
+	sound_ret
+
 ENDSECTION
