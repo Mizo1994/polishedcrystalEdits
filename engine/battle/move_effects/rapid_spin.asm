@@ -44,7 +44,7 @@ BattleCommand_clearhazards:
 	ld a, [hl]
 	and HAZARDS_STICKY_WEB
 	jr z, .no_sticky_web
-	xor a
+	xor [hl] ; leaves Dragon Cheer up
 	ld [hl], a
 	ld hl, BlewStickyWebText
 	call StdBattleTextbox
