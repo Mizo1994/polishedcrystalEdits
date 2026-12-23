@@ -691,12 +691,18 @@ DoPoisonBurnDamage:
 .not_first_tick
 	ld a, BATTLE_VARS_STATUS
 	call GetBattleVar
-	and 1 << BRN | 1 << TOX | 1 << FRZ
-	; Burn, Freeze, and Toxic do (or start at) 1/16 damage as of Gen VII
+	and 1 << BRN | 1 << FRZ
+	; Burn and Freeze do 1/16 damage
 	call nz, GetSixteenthMaxHP
 
 	call IncrementToxic
 	jr z, .did_toxic
+
+	; Toxic starts at 1/12 damage, and goes up by 1/12 each turn
+	push hl
+	call GetSixthMaxHP
+	call HalveBC
+	pop hl
 	ld a, [hl]
 	ld hl, 0
 .add
