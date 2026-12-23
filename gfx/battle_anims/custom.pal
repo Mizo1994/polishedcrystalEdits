@@ -410,6 +410,11 @@ if !DEF(MONOCHROME)
 	RGB 20, 25, 30
 	RGB 10, 15, 24
 	RGB 03, 05, 13
+; arcane bloom (a violet-edged pink flower)
+	RGB 31, 31, 31
+	RGB 31, 28, 31
+	RGB 31, 14, 27
+	RGB 15, 03, 25
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR

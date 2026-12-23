@@ -4853,13 +4853,13 @@ BattleAnim2_SpellWard:
 	anim_wait 24
 	anim_ret
 
-BattleAnim2_MagicCircle:
+BattleAnim2_ArcaneBloom:
 	; Roost's slot for Spellbind users: night falls and the user gives its wand a
 	; wave. The wand flies a lap around it, trailing sparks that open a golden magic
-	; circle, and healing lights gather inside.
+	; circle. Healing petals gather inside and form a flower bud.
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SPELLBIND
-	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_PINK
-	anim_3gfx ANIM_GFX_SPELLBIND, ANIM_GFX_SPEED, ANIM_GFX_BUBBLE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_ARCANE_BLOOM
+	anim_3gfx ANIM_GFX_SPELLBIND, ANIM_GFX_SPEED, ANIM_GFX_ARCANE_BLOOM
 	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
 	anim_wait 24
 	anim_obj ANIM_OBJ_SPELLBIND_WAND, 64, 88, $0
@@ -4895,30 +4895,34 @@ BattleAnim2_MagicCircle:
 	anim_obj ANIM_OBJ_SPELLBIND_CIRCLE, 48, 88, $0
 	anim_wait 16
 	anim_sound 0, 0, SFX_FULL_HEAL
-	anim_obj ANIM_OBJ_RECOVER, 44, 88, $30
-	anim_obj ANIM_OBJ_RECOVER, 44, 88, $31
-	anim_obj ANIM_OBJ_RECOVER, 44, 88, $32
-	anim_obj ANIM_OBJ_RECOVER, 44, 88, $33
-	anim_obj ANIM_OBJ_RECOVER, 44, 88, $34
-	anim_obj ANIM_OBJ_RECOVER, 44, 88, $35
-	anim_obj ANIM_OBJ_RECOVER, 44, 88, $36
-	anim_obj ANIM_OBJ_RECOVER, 44, 88, $37
-	anim_wait 80
+	anim_obj ANIM_OBJ_ARCANE_PETAL_IN, 48, 88, $20
+	anim_obj ANIM_OBJ_ARCANE_PETAL_IN, 48, 88, $21
+	anim_obj ANIM_OBJ_ARCANE_PETAL_IN, 48, 88, $22
+	anim_obj ANIM_OBJ_ARCANE_PETAL_IN, 48, 88, $23
+	anim_obj ANIM_OBJ_ARCANE_PETAL_IN, 48, 88, $24
+	anim_obj ANIM_OBJ_ARCANE_PETAL_IN, 48, 88, $25
+	anim_obj ANIM_OBJ_ARCANE_PETAL_IN, 48, 88, $26
+	anim_obj ANIM_OBJ_ARCANE_PETAL_IN, 48, 88, $27
+	anim_wait 60
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_ARCANE_BLOOM, 48, 88, $0
+	anim_wait 48
 	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
 	anim_wait 24
 	anim_ret
 
-BattleAnim2_MagicCircleBoost:
-	; the magic circle lights up again: five lights in the colors of the five stats
-	; circle its user, then close in on it
+BattleAnim2_ArcaneBloomBoost:
+	; the bud lights up in its magic circle and takes in five lights in the colors of
+	; the five stats, then blooms over its user and scatters its petals
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SPELLBIND
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_ATTACK
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DEFENSE
 	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_SPEED
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_SP_ATTACK
 	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_SP_DEFENSE
-	anim_1gfx ANIM_GFX_SPELLBIND
+	anim_2gfx ANIM_GFX_SPELLBIND, ANIM_GFX_ARCANE_BLOOM
 	anim_obj ANIM_OBJ_SPELLBIND_CIRCLE, 48, 88, $0
+	anim_obj ANIM_OBJ_ARCANE_BLOOM, 48, 88, $0
 	anim_wait 6
 	anim_sound 0, 0, SFX_SPELLBIND_SEAL
 	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_POISON, 48, 88, $1c
@@ -4931,13 +4935,28 @@ BattleAnim2_MagicCircleBoost:
 	anim_wait 13
 	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_BURN, 48, 88, $1c
 	anim_wait 16
-	anim_incobj 2
 	anim_incobj 3
 	anim_incobj 4
 	anim_incobj 5
 	anim_incobj 6
+	anim_incobj 7
+	; the circle is gone by the time the flower opens, as both don't fit on screen
+	anim_wait 30
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ARCANE_BLOOM
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_ARCANE_BLOOM
+	anim_sound 0, 0, SFX_MOONLIGHT
+	anim_incobj 2
+	anim_wait 34
 	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
-	anim_wait 28
+	anim_obj ANIM_OBJ_ARCANE_PETAL_OUT, 48, 88, $0
+	anim_obj ANIM_OBJ_ARCANE_PETAL_OUT, 48, 88, $8
+	anim_obj ANIM_OBJ_ARCANE_PETAL_OUT, 48, 88, $10
+	anim_obj ANIM_OBJ_ARCANE_PETAL_OUT, 48, 88, $18
+	anim_obj ANIM_OBJ_ARCANE_PETAL_OUT, 48, 88, $20
+	anim_obj ANIM_OBJ_ARCANE_PETAL_OUT, 48, 88, $28
+	anim_obj ANIM_OBJ_ARCANE_PETAL_OUT, 48, 88, $30
+	anim_obj ANIM_OBJ_ARCANE_PETAL_OUT, 48, 88, $38
+	anim_wait 40
 	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
 	anim_wait 16
 	anim_ret

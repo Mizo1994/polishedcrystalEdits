@@ -360,7 +360,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_SANDSTORM,         AI_Smart_Sandstorm
 	dbw EFFECT_HAIL,              AI_Smart_Hail
 	dbw EFFECT_BELLY_DRUM,        AI_Smart_BellyDrum
-	dbw EFFECT_MAGIC_CIRCLE,      AI_Smart_MagicCircle
+	dbw EFFECT_ARCANE_BLOOM,      AI_Smart_ArcaneBloom
 	dbw EFFECT_POWER_TRICK,       AI_Smart_PowerTrick
 	dbw EFFECT_EARTHQUAKE,        AI_Smart_Earthquake
 	dbw EFFECT_FUTURE_SIGHT,      AI_Smart_FutureSight
@@ -2050,11 +2050,11 @@ AI_Smart_PowerTrick:
 	dec [hl]
 	ret
 
-AI_Smart_MagicCircle:
-; If the circle is already up, or enemy's HP is 50% or less, treat this move as
+AI_Smart_ArcaneBloom:
+; If the flower is already planted, or enemy's HP is 50% or less, treat this move as
 ; healing. Otherwise, 50% chance to greatly encourage it.
 	ld a, [wEnemyWishCount]
-	and WISH_MAGIC_CIRCLE
+	and WISH_ARCANE_BLOOM
 	jmp nz, AI_Smart_Heal
 	call AICheckEnemyHalfHP
 	jmp nc, AI_Smart_Heal

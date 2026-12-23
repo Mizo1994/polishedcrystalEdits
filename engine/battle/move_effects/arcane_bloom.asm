@@ -1,30 +1,30 @@
 ; Here rather than with the other move effects because the Effect Commands bank
 ; is full.
 
-MagicCircleEffect:
-; Draw a magic circle around the user and heal 1/3 of its max HP. The circle stays
-; until the user leaves the field (see HandleMagicCircle). Using the move again
-; only heals: a circle can't raise the user's stats twice.
-	call GetMagicCircleAddr
+ArcaneBloomEffect:
+; Plant a magic flower on the user and heal half of its max HP. The flower stays
+; until the user leaves the field (see HandleArcaneBloom). Using the move again
+; only heals: a flower can't raise the user's stats twice.
+	call GetArcaneBloomAddr
 	ld a, [hl]
-	and WISH_MAGIC_CIRCLE
-	jr nz, .already_drawn
+	and WISH_ARCANE_BLOOM
+	jr nz, .already_planted
 	ld a, [hl]
-	or MAGIC_CIRCLE_DRAWN
+	or ARCANE_BLOOM_PLANTED
 	ld [hl], a
 	farcall AnimateCurrentMove
-	ld hl, MagicCircleText
+	ld hl, ArcaneBloomText
 	call StdBattleTextbox
 	farcall CheckFullHP
 	ret z
 	jr .heal
 
-.already_drawn
+.already_planted
 	farcall CheckFullHP
 	jr z, .full
 	farcall AnimateCurrentMove
 .heal
-	call GetThirdMaxHP
+	call GetHalfMaxHP
 	farcall RestoreHP
 	call UpdateUserInParty
 	ld hl, RegainedHealthText
@@ -35,9 +35,9 @@ MagicCircleEffect:
 	ld hl, HPIsFullText
 	jmp StdBattleTextbox
 
-HandleMagicCircle:
-; At the end of each turn after the one it was drawn, a magic circle heals 1/16 of
-; its user's max HP. The first time, it also raises all of its stats.
+HandleArcaneBloom:
+; At the end of the second turn after the one it was planted, the flower blooms and
+; raises all of its user's stats, once.
 	call SetFastestTurn
 	call .do_it
 	call SwitchTurn
@@ -45,20 +45,20 @@ HandleMagicCircle:
 .do_it
 	call HasUserFainted
 	ret z
-	call GetMagicCircleAddr
+	call GetArcaneBloomAddr
 	ld a, [hl]
-	and WISH_MAGIC_CIRCLE
+	and WISH_ARCANE_BLOOM
 	ret z
-	cp MAGIC_CIRCLE_SPENT
-	jr z, .heal
-	; DRAWN becomes READY, READY becomes SPENT
+	cp ARCANE_BLOOM_SPENT
+	ret z
+	; move on to the next state
 	ld b, a
 	ld a, [hl]
-	add MAGIC_CIRCLE_DRAWN
+	add ARCANE_BLOOM_PLANTED
 	ld [hl], a
 	ld a, b
-	cp MAGIC_CIRCLE_DRAWN
-	ret z
+	cp ARCANE_BLOOM_READY
+	ret nz
 
 	; don't show a Pokemon that is out of sight
 	ld a, BATTLE_VARS_SUBSTATUS3
@@ -68,10 +68,10 @@ HandleMagicCircle:
 	xor a
 	ld [wNumHits], a
 	ld [wBattleAnimParam], a
-	ld de, ANIM_MAGIC_CIRCLE_BOOST
+	ld de, ANIM_ARCANE_BLOOM_BOOST
 	farcall PlayBattleAnimDE
 .anim_done
-	ld hl, MagicCircleBoostText
+	ld hl, ArcaneBloomBoostText
 	call StdBattleTextbox
 	; don't replay the last move's animation for the stat raises
 	ld a, 1
@@ -88,24 +88,17 @@ HandleMagicCircle:
 	farcall ForceRaiseStat
 	xor a
 	ld [wAlreadyExecuted], a
+	ret
 
-.heal
-	farcall CheckFullHP
-	ret z
-	call GetSixteenthMaxHP
-	farcall RestoreHP
-	ld hl, MagicCircleHealText
-	jmp StdBattleTextbox
-
-ClearMagicCircle:
-; The user is being replaced, so its circle is gone, even with Baton Pass.
-	call GetMagicCircleAddr
+ClearArcaneBloom:
+; The user is being replaced, so its flower is gone, even with Baton Pass.
+	call GetArcaneBloomAddr
 	ld a, [hl]
-	and ~WISH_MAGIC_CIRCLE
+	and ~WISH_ARCANE_BLOOM
 	ld [hl], a
 	ret
 
-GetMagicCircleAddr:
+GetArcaneBloomAddr:
 	ldh a, [hBattleTurn]
 	and a
 	ld hl, wPlayerWishCount

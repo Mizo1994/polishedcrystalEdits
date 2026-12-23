@@ -21,7 +21,7 @@ HandleBetweenTurnEffects:
 	call HandleEndturnBlockA
 	call CheckFaint
 	ret c
-	farcall HandleMagicCircle
+	farcall HandleArcaneBloom
 	; aqua ring
 	; ingrain
 	call HandleLeechSeed

@@ -13,8 +13,8 @@ BattleCommand_strengthsap:
 BattleCommand_powertrick:
 	farjp PowerTrickEffect
 
-BattleCommand_magiccircle:
-	farjp MagicCircleEffect
+BattleCommand_arcanebloom:
+	farjp ArcaneBloomEffect
 
 BattleCommand_focuspunch:
 	farjp FocusPunchEffect

@@ -783,7 +783,7 @@ AdjustBattleMoveType:
 	call z, .SpellWard
 	ld a, [wNamedObjectIndex]
 	cp ROOST
-	call z, .MagicCircle
+	call z, .ArcaneBloom
 	ld a, [wNamedObjectIndex]
 	cp FORESIGHT
 	call z, .AuroraVeil
@@ -1140,10 +1140,10 @@ AdjustBattleMoveType:
 	lb de, EFFECT_SPELL_WARD, 0
 	jr .SetEffect
 
-.MagicCircle:
-; Roost's slot used as Magic Circle: heals the user, and boosts it later on.
+.ArcaneBloom:
+; Roost's slot used as Arcane Bloom: heals the user, and boosts it later on.
 	push de
-	lb de, EFFECT_MAGIC_CIRCLE, 0
+	lb de, EFFECT_ARCANE_BLOOM, 0
 	jr .SetEffect
 
 .AuroraVeil:
@@ -1653,7 +1653,7 @@ MoveStatVariants:
 	dw SpellbindUsers ; Spell Ward
 	db PSYCHIC, 0
 	db ROOST
-	dw SpellbindUsers ; Magic Circle
+	dw SpellbindUsers ; Arcane Bloom
 	db PSYCHIC, 0
 	db FORESIGHT
 	dw AuroraVeilUsers
@@ -3526,7 +3526,7 @@ MoveNameVariants:
 	db AMNESIA
 	dw SpellbindUsers, .SpellWard
 	db ROOST
-	dw SpellbindUsers, .MagicCircle
+	dw SpellbindUsers, .ArcaneBloom
 	db FORESIGHT
 	dw AuroraVeilUsers, .AuroraVeil
 	db MUD_SLAP_TWIN_BEAM
@@ -3748,7 +3748,7 @@ MoveNameVariants:
 .HeatWave:    db "Heat Wave@"
 .FocusPunch:  db "Focus Punch@"
 .SpellWard:   db "Spell Ward@"
-.MagicCircle: db "Magic Circle@"
+.ArcaneBloom: db "Arcane Bloom@"
 .AuroraVeil:  db "Aurora Veil@"
 .Coil:        db "Coil@"
 .NobleRoar:   db "Noble Roar@"
@@ -4591,7 +4591,7 @@ CheckBattleAnimSubstitution::
 	ld hl, SpellbindUsers
 	jp z, .check_species_list
 	cp ROOST
-	ld de, ANIM_MAGIC_CIRCLE
+	ld de, ANIM_ARCANE_BLOOM
 	ld hl, SpellbindUsers
 	jp z, .check_species_list
 	cp FORESIGHT

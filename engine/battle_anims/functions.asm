@@ -144,6 +144,9 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_CrystalShard
 	dw BattleAnimFunction_AcidDrip
 	dw BattleAnimFunction_CorrosionSmoke
+	dw BattleAnimFunction_ArcaneBloom
+	dw BattleAnimFunction_ArcanePetalIn
+	dw BattleAnimFunction_ArcanePetalOut
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -5741,3 +5744,39 @@ BattleAnimFunction_CorrosionSmoke:
 	add CORROSION_SMOKE_FRAME
 	call BattleAnim_ForceFrame
 	jmp BattleAnim_RiseAndPop
+
+; Frames in .Frameset_SpellbindWand (no frameset IDs are left)
+DEF ARCANE_BLOOM_BUD_FRAME  EQU 2
+DEF ARCANE_BLOOM_OPEN_FRAME EQU 4
+DEF ARCANE_PETAL_FRAME      EQU 9
+
+BattleAnimFunction_ArcaneBloom:
+; A flower bud, which anim_incobj opens
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .bud
+	dw DoNothing
+	dw .open
+	dw DoNothing
+
+.bud
+	ld a, ARCANE_BLOOM_BUD_FRAME
+	jr .set_frame
+
+.open
+	ld a, ARCANE_BLOOM_OPEN_FRAME
+.set_frame
+	call BattleAnim_ForceFrame
+	jmp BattleAnim_IncAnonJumptableIndex
+
+BattleAnimFunction_ArcanePetalIn:
+; Obj Param: Same as BattleAnimFunction_Recover
+	ld a, ARCANE_PETAL_FRAME
+	call BattleAnim_ForceFrame
+	jmp BattleAnimFunction_Recover
+
+BattleAnimFunction_ArcanePetalOut:
+; Obj Param: Same as BattleAnimFunction_RadialMoveOut_Slow
+	ld a, ARCANE_PETAL_FRAME
+	call BattleAnim_ForceFrame
+	jmp BattleAnimFunction_RadialMoveOut_Slow

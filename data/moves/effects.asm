@@ -2274,12 +2274,12 @@ PowerTrick:
 	powertrick
 	endmove
 
-MagicCircle:
+ArcaneBloom:
 ; Roost's slot for Spellbind users
 	checkobedience
 	usedmovetext
 	doturn
-	magiccircle
+	arcanebloom
 	endmove
 
 Earthquake:

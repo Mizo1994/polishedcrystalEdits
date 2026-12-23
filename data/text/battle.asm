@@ -1686,21 +1686,15 @@ PowerTrickText:
 	cont "and Defense!"
 	prompt
 
-MagicCircleText:
+ArcaneBloomText:
 	text "<USER>"
-	line "drew a magic"
-	cont "circle!"
+	line "planted a magic"
+	cont "flower!"
 	prompt
 
-MagicCircleBoostText:
-	text "The magic circle"
-	line "empowers"
-	cont "<USER>!"
-	prompt
-
-MagicCircleHealText:
-	text "The magic circle"
-	line "heals"
+ArcaneBloomBoostText:
+	text "The magic flower"
+	line "bloomed for"
 	cont "<USER>!"
 	prompt
 

@@ -57,7 +57,7 @@ AI_Redundant:
 	dbw EFFECT_FAKE_OUT,      .FakeOut
 	dbw EFFECT_FIRST_IMPRESSION, .FakeOut
 	dbw EFFECT_STRENGTH_SAP,  .StrengthSap
-	dbw EFFECT_MAGIC_CIRCLE,  .MagicCircle
+	dbw EFFECT_ARCANE_BLOOM,  .ArcaneBloom
 	dbw EFFECT_POWER_TRICK,   .PowerTrick
 	db -1
 
@@ -347,10 +347,10 @@ AI_Redundant:
 	jr z, .Redundant
 	jr .NotRedundant
 
-.MagicCircle:
+.ArcaneBloom:
 	; using it again only heals
 	ld a, [wEnemyWishCount]
-	and WISH_MAGIC_CIRCLE
+	and WISH_ARCANE_BLOOM
 	jr z, .NotRedundant
 	jr .Roost
 

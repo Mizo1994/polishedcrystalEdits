@@ -346,6 +346,10 @@ BattleAnimOAMData:
 	battleanimoam $00,  6, .OAMData_CrystalUpright3 ; BATTLEANIMOAMSET_CRYSTAL_UPRIGHT_3
 	battleanimoam $00,  2, .OAMData_AcidDrip2 ; BATTLEANIMOAMSET_ACID_DRIP_2
 	battleanimoam $00,  3, .OAMData_AcidDrip3 ; BATTLEANIMOAMSET_ACID_DRIP_3
+	battleanimoam $00,  4, .OAMData_ArcaneBloomBud ; BATTLEANIMOAMSET_ARCANE_BLOOM_BUD
+	battleanimoam $00, 16, .OAMData_ArcaneBloomMedium ; BATTLEANIMOAMSET_ARCANE_BLOOM_MEDIUM
+	battleanimoam $00, 32, .OAMData_ArcaneBloomFull ; BATTLEANIMOAMSET_ARCANE_BLOOM_FULL
+	battleanimoam $00,  1, .OAMData_ArcanePetal ; BATTLEANIMOAMSET_ARCANE_PETAL
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
@@ -2389,3 +2393,64 @@ BattleAnimOAMData:
 .OAMData_AcidDrip2:
 	dbsprite  -1,  -1, 4, 0, $02, $0
 	dbsprite  -1,   0, 4, 0, $00, $0
+
+.OAMData_ArcaneBloomBud:
+	dbsprite  -1,  -1, 0, 0, $00, $0
+	dbsprite   0,  -1, 0, 0, $00, OAM_XFLIP
+	dbsprite  -1,   0, 0, 0, $00, OAM_YFLIP
+	dbsprite   0,   0, 0, 0, $00, OAM_XFLIP | OAM_YFLIP
+
+.OAMData_ArcaneBloomMedium:
+	dbsprite  -2,  -2, 0, 0, $01, $0
+	dbsprite  -1,  -2, 0, 0, $02, $0
+	dbsprite   0,  -2, 0, 0, $02, OAM_XFLIP
+	dbsprite   1,  -2, 0, 0, $01, OAM_XFLIP
+	dbsprite  -2,  -1, 0, 0, $03, $0
+	dbsprite  -1,  -1, 0, 0, $04, $0
+	dbsprite   0,  -1, 0, 0, $04, OAM_XFLIP
+	dbsprite   1,  -1, 0, 0, $03, OAM_XFLIP
+	dbsprite  -2,   0, 0, 0, $03, OAM_YFLIP
+	dbsprite  -1,   0, 0, 0, $04, OAM_YFLIP
+	dbsprite   0,   0, 0, 0, $04, OAM_XFLIP | OAM_YFLIP
+	dbsprite   1,   0, 0, 0, $03, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -2,   1, 0, 0, $01, OAM_YFLIP
+	dbsprite  -1,   1, 0, 0, $02, OAM_YFLIP
+	dbsprite   0,   1, 0, 0, $02, OAM_XFLIP | OAM_YFLIP
+	dbsprite   1,   1, 0, 0, $01, OAM_XFLIP | OAM_YFLIP
+
+.OAMData_ArcaneBloomFull:
+	dbsprite  -2,  -3, 0, 0, $05, $0
+	dbsprite  -1,  -3, 0, 0, $06, $0
+	dbsprite   0,  -3, 0, 0, $06, OAM_XFLIP
+	dbsprite   1,  -3, 0, 0, $05, OAM_XFLIP
+	dbsprite  -3,  -2, 0, 0, $07, $0
+	dbsprite  -2,  -2, 0, 0, $08, $0
+	dbsprite  -1,  -2, 0, 0, $09, $0
+	dbsprite   0,  -2, 0, 0, $09, OAM_XFLIP
+	dbsprite   1,  -2, 0, 0, $08, OAM_XFLIP
+	dbsprite   2,  -2, 0, 0, $07, OAM_XFLIP
+	dbsprite  -3,  -1, 0, 0, $0a, $0
+	dbsprite  -2,  -1, 0, 0, $0b, $0
+	dbsprite  -1,  -1, 0, 0, $0c, $0
+	dbsprite   0,  -1, 0, 0, $0c, OAM_XFLIP
+	dbsprite   1,  -1, 0, 0, $0b, OAM_XFLIP
+	dbsprite   2,  -1, 0, 0, $0a, OAM_XFLIP
+	dbsprite  -3,   0, 0, 0, $0a, OAM_YFLIP
+	dbsprite  -2,   0, 0, 0, $0b, OAM_YFLIP
+	dbsprite  -1,   0, 0, 0, $0c, OAM_YFLIP
+	dbsprite   0,   0, 0, 0, $0c, OAM_XFLIP | OAM_YFLIP
+	dbsprite   1,   0, 0, 0, $0b, OAM_XFLIP | OAM_YFLIP
+	dbsprite   2,   0, 0, 0, $0a, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -3,   1, 0, 0, $07, OAM_YFLIP
+	dbsprite  -2,   1, 0, 0, $08, OAM_YFLIP
+	dbsprite  -1,   1, 0, 0, $09, OAM_YFLIP
+	dbsprite   0,   1, 0, 0, $09, OAM_XFLIP | OAM_YFLIP
+	dbsprite   1,   1, 0, 0, $08, OAM_XFLIP | OAM_YFLIP
+	dbsprite   2,   1, 0, 0, $07, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -2,   2, 0, 0, $05, OAM_YFLIP
+	dbsprite  -1,   2, 0, 0, $06, OAM_YFLIP
+	dbsprite   0,   2, 0, 0, $06, OAM_XFLIP | OAM_YFLIP
+	dbsprite   1,   2, 0, 0, $05, OAM_XFLIP | OAM_YFLIP
+
+.OAMData_ArcanePetal:
+	dbsprite  -1,  -1, 4, 4, $0d, $0

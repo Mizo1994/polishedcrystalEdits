@@ -501,7 +501,7 @@ wBattleLowHealthAlarm:: db
 
 wPlayerWishCount::
 ; bit
-; 6-7 magic circle (not a side effect: goes away when the Pokemon out changes)
+; 5-7 Arcane Bloom (not a side effect: goes away when the Pokemon out changes)
 ; 0-1 turns until a Wish comes true
 	db
 wEnemyWishCount::

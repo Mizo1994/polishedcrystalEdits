@@ -1801,9 +1801,9 @@ PowerTrickDescription:
 	next "Attack & Defense."
 	done
 
-MagicCircleDescription:
-	text "Heals each turn and"
-	next "ups all stats once."
+ArcaneBloomDescription:
+	text "Heals HP. In 2 turns"
+	next "it ups all stats."
 	done
 
 EerieImpulseDescription:
