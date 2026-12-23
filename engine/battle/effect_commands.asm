@@ -5735,7 +5735,7 @@ StatusProblemTable:
 	status_problem SLP_MASK, ANIM_SLP, FellAsleepText
 
 BattleCommand_poisonpowder:
-; PoisonPowder and Poison Gas: regular poison, but its first tick does 1/5
+; PoisonPowder and Poison Gas: regular poison, but its first tick does 1/4
 ; damage (see TakeFirstPoisonTick).
 	call BattleCommand_poison
 	ret nz

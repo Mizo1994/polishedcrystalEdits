@@ -685,7 +685,7 @@ DoPoisonBurnDamage:
 	call DoPoisonBurnDamageAnim
 	call TakeFirstPoisonTick
 	jr nz, .not_first_tick
-	call GetFifthMaxHP
+	call GetQuarterMaxHP
 	jr .did_toxic
 
 .not_first_tick
@@ -731,7 +731,7 @@ SetOpponentToxicCount:
 
 TakeFirstPoisonTick:
 ; Returns z if the user was just poisoned by PoisonPowder or Poison Gas, whose
-; first tick does 1/5 damage, and clears that state. Preserves bc and de.
+; first tick does 1/4 damage, and clears that state. Preserves bc and de.
 	ldh a, [hBattleTurn]
 	and a
 	ld hl, wPlayerToxicCount
