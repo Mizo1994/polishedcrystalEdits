@@ -772,6 +772,7 @@ HitConfusion:
 	ldh [hBGMapMode], a
 .enemy
 	call TakeOpponentDamage
+	farcall CancelEmergencyExit
 	jmp BattleCommand_raisesub
 
 BattleCommand_checkobedience:

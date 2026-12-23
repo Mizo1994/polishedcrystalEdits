@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for WIMPOD, RUN_AWAY, RUN_AWAY, RUN_AWAY
+	abilities_for WIMPOD, EMERGENCY_EXIT, EMERGENCY_EXIT, RUN_AWAY
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_BUG, EGG_WATER_3 ; egg groups
 

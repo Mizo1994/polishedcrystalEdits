@@ -1,5 +1,8 @@
 CheckFaint:
-	farjp ResolveFaints
+; Returns carry if the battle is over.
+	farcall ResolveFaints
+	ret c
+	farjp HandleEmergencyExits
 
 HandleBetweenTurnEffects:
 ; Things handled at endturn. Things commented out are currently not in Polished.

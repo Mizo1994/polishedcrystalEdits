@@ -269,7 +269,7 @@ DEF ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | (1 << TOX
 	const SUBSTATUS_SHACKLED ; held by Shackle Shot, even as a Ghost type
 	const SUBSTATUS_PROTECT
 	const SUBSTATUS_IDENTIFIED
-	const_skip
+	const SUBSTATUS_EMERGENCY_EXIT ; damage took HP to half or less (see HandleEmergencyExits)
 	const SUBSTATUS_ENDURE
 	const SUBSTATUS_FLASH_FIRE
 	const SUBSTATUS_IN_LOVE
