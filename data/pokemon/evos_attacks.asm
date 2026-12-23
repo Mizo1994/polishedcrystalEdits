@@ -339,6 +339,7 @@ endc
 	learnset 28, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 30, SING_HYPNOSIS_SPORE ; Whirlwind → new move
 	learnset 31, BUG_BUZZ
+	learnset 31, DRAINING_KISS ; Storm Front
 	learnset 33, BATON_PASS
 	learnset 35, EXTRASENSORY ; Rage Powder → RBY TM move
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF ; Pollen Puff
@@ -403,6 +404,7 @@ endc
 	learnset 12, RAGE
 	learnset 14, WING_ATTACK
 	learnset 17, WHIRLPOOL ; Whirlwind → RBY TM move
+	learnset 19, DRAINING_KISS ; Storm Front
 	learnset 21, FEINT_ATTACK ; Twister → egg move
 	learnset 23, ACID ; Air Cutter
 	learnset 25, SWIFT ; Feather Dance → TM move
@@ -428,6 +430,7 @@ endc
 	learnset 12, RAGE
 	learnset 14, WING_ATTACK
 	learnset 17, WHIRLPOOL ; Whirlwind → RBY TM move
+	learnset 20, DRAINING_KISS ; Storm Front
 	learnset 23, FEINT_ATTACK ; Twister → egg move
 	learnset 25, ACID ; Air Cutter
 	learnset 28, SWIFT ; Feather Dance → TM move
@@ -452,6 +455,7 @@ endc
 	learnset 12, RAGE
 	learnset 14, WING_ATTACK
 	learnset 17, WHIRLPOOL ; Whirlwind → RBY TM move
+	learnset 20, DRAINING_KISS ; Storm Front
 	learnset 23, FEINT_ATTACK ; Twister → egg move
 	learnset 25, ACID ; Air Cutter
 	learnset 28, SWIFT ; Feather Dance → TM move
@@ -1345,6 +1349,7 @@ endc
 	learnset 33, HEX
 	learnset 34, ACID ; Air Cutter
 	learnset 37, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	learnset 39, DRAINING_KISS ; Storm Front
 	learnset 40, BATON_PASS ; Poison Fang → egg move
 	learnset 41, ZEN_HEADBUTT
 	learnset 42, GIGA_DRAIN_PARABOLIC_CHARGE ; Poison Fang → egg move
@@ -2472,6 +2477,7 @@ endc
 	learnset 21, KARATE_CHOP ; new move
 	learnset 21, ACID ; Air Cutter
 	learnset 25, SWORDS_DANCE
+	learnset 27, DRAINING_KISS ; Storm Front
 	learnset 30, FAKE_OUT ; First Impression (egg move)
 	learnset 31, AGILITY_ROCK_POLISH
 	learnset 33, NIGHT_SLASH
@@ -4205,6 +4211,7 @@ endc
 	learnset 30, TAILWIND ; new move
 	learnset 33, FLAMETHROWER ; Freeze-Dry
 	learnset 36, AGILITY_ROCK_POLISH
+	learnset 39, DRAINING_KISS ; Storm Front
 	learnset 40, CAPTIVATE
 	learnset 43, ICE_BEAM
 	learnset 50, AIR_SLASH ; Reflect → new move
@@ -4251,6 +4258,7 @@ endc
 	learnset 29, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 33, DREAM_EATER ; Crystal Bolt
 	learnset 36, AGILITY_ROCK_POLISH ; Charge → Agility
+	learnset 39, DRAINING_KISS ; Storm Front
 	learnset 40, SIGNAL_BEAM
 	learnset 43, THUNDERBOLT ; Agility → TM move
 	learnset 44, CAPTIVATE ; Eerie Impulse (TM move)
@@ -4300,6 +4308,7 @@ endc
 	learnset 29, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 33, MOONBLAST ; Boil
 	learnset 36, AGILITY_ROCK_POLISH ; Flamethrower → Agility
+	learnset 39, DRAINING_KISS ; Storm Front
 	learnset 40, CAPTIVATE
 	learnset 43, FLAMETHROWER ; Safeguard → Flamethrower
 	learnset 46, PETAL_DANCE_AEROBLAST ; Heat Wave
@@ -4437,6 +4446,7 @@ endc
 	learnset 35, PSYSHOCK
 	learnset 36, FOUL_PLAY ; Body Press (TM move)
 	learnset 40, BARRIER_IRON_DEFENSE_ACID_ARMOR
+	learnset 43, DRAINING_KISS ; Storm Front
 	learnset 45, BUG_BITE ; Flip Turn (TM move)
 	learnset 50, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 60, BATON_PASS ; Amnesia → Baton Pass
@@ -6950,7 +6960,7 @@ evos_attacks Smeargle
 	learnset 92, CLOSE_COMBAT ; new move
 
 	evos_attacks Lugia
-	learnset 1, ROAR_SPELLBIND ; Whirlwind → similar move
+	learnset 1, DRAINING_KISS ; Storm Front
 	learnset 9, GUST
 	learnset 15, DRAGONBREATH ; Dragon Rush → GSC TM move
 	learnset 20, THUNDER_WAVE_GLARE
@@ -6972,7 +6982,7 @@ evos_attacks Smeargle
 	learnset 99, HURRICANE ; Sky Attack → new move
 
 	evos_attacks HoOh
-	learnset 1, ROAR_SPELLBIND ; Whirlwind → similar move
+	learnset 1, DRAINING_KISS ; Storm Front
 	learnset 9, GUST
 	learnset 15, DRAGONBREATH ; Brave Bird → GSC TM move
 	learnset 20, THUNDER_WAVE_GLARE
@@ -8211,6 +8221,7 @@ endc
 	learnset 20, GUST
 	learnset 30, FIRE_SPIN_INFESTATION
 	learnset 35, ACID ; Air Cutter
+	learnset 38, DRAINING_KISS ; Storm Front
 	learnset 40, HURRICANE ; Whirlwind → Hurricane
 	learnset 43, TAILWIND ; new move
 	learnset 45, SIGNAL_BEAM
@@ -9009,6 +9020,7 @@ endc
 	learnset 13, DOUBLE_TEAM
 	learnset 17, CHARM
 	learnset 21, AERIAL_ACE
+	learnset 21, DRAINING_KISS ; Storm Front
 	learnset 23, ACID ; Air Cutter
 	learnset 25, AGILITY_ROCK_POLISH
 	learnset 30, AIR_SLASH
@@ -9027,6 +9039,7 @@ endc
 	learnset 17, CHARM
 	learnset 21, AERIAL_ACE
 	learnset 23, ACID ; Air Cutter
+	learnset 23, DRAINING_KISS ; Storm Front
 	learnset 25, AGILITY_ROCK_POLISH
 	learnset 30, AIR_SLASH
 	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
@@ -9043,6 +9056,7 @@ endc
 	learnset 17, CHARM
 	learnset 21, AERIAL_ACE
 	learnset 23, ACID ; Air Cutter
+	learnset 23, DRAINING_KISS ; Storm Front
 	learnset 25, AGILITY_ROCK_POLISH
 	learnset 30, AIR_SLASH
 	learnset 33, CLOSE_COMBAT
@@ -9477,6 +9491,7 @@ endc
 	learnset 36, SLASH
 	learnset 37, TAILWIND ; new move
 	learnset 41, AIR_SLASH
+	learnset 42, DRAINING_KISS ; Storm Front
 	learnset 48, BRAVE_BIRD
 	learnset 52, PETAL_DANCE_AEROBLAST ; Heat Wave
 
@@ -9492,6 +9507,7 @@ endc
 	learnset 36, SLASH
 	learnset 37, TAILWIND ; new move
 	learnset 41, AIR_SLASH
+	learnset 42, DRAINING_KISS ; Storm Front
 	learnset 45, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	learnset 48, BRAVE_BIRD
 	learnset 53, CLOSE_COMBAT
@@ -9512,6 +9528,7 @@ endc
 	learnset 38, FLAME_CHARGE_ESPER_WING
 	learnset 41, AIR_SLASH
 	learnset 41, PSYSHOCK
+	learnset 42, DRAINING_KISS ; Storm Front
 	learnset 45, PSYCHIC_M
 	learnset 48, BRAVE_BIRD
 	learnset 53, HURRICANE
@@ -9952,6 +9969,7 @@ endc
 	learnset 22, TAUNT
 	learnset 23, ACID ; Air Cutter
 	learnset 25, HYPER_VOICE
+	learnset 28, DRAINING_KISS ; Storm Front
 	learnset 35, TAILWIND ; new move
 	learnset 36, AIR_SLASH
 	learnset 39, ROAR_SPELLBIND
@@ -9975,6 +9993,7 @@ endc
 	learnset 1, ROAR_SPELLBIND
 	learnset 1, TAUNT
 	learnset 23, ACID ; Air Cutter
+	learnset 28, DRAINING_KISS ; Storm Front
 	learnset 49, CRUNCH
 	learnset 51, TAILWIND ; new move
 	learnset 56, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Wyvern Cry

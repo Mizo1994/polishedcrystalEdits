@@ -118,6 +118,7 @@ INCLUDE "data/pokemon/boil_users.asm"
 INCLUDE "data/pokemon/freeze_dry_users.asm"
 INCLUDE "data/pokemon/steel_eater_users.asm"
 INCLUDE "data/pokemon/crystal_bolt_users.asm"
+INCLUDE "data/pokemon/storm_front_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -436,6 +437,13 @@ CheckUserIsFreezeDryUser::
 ; Preserves bc, de and hl.
 	push hl
 	ld hl, FreezeDryUsers
+	jr _CheckMoveUserInList
+
+CheckUserIsStormFrontUser::
+; Carry if the Pokemon using the current move is a Storm Front user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, StormFrontUsers
 	jr _CheckMoveUserInList
 
 CheckUserIsAirCutterUser::
@@ -827,6 +835,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp DREAM_EATER
 	call z, .CrystalBolt
+	ld a, [wNamedObjectIndex]
+	cp DRAINING_KISS
+	call z, .StormFront
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -1331,6 +1342,15 @@ AdjustBattleMoveType:
 	lb de, EFFECT_CRYSTAL_BOLT, CRYSTAL_BOLT_POWER
 	jp .SetEffectAndPower
 
+.StormFront:
+; Draining Kiss's slot used as Storm Front: stronger, with its own effect.
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], STORM_FRONT_POWER
+	lb de, EFFECT_STORM_FRONT, 10
+	jp .SetEffect
+
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
 ; critical hit (see AddHighCritStages). Preserves de.
@@ -1785,6 +1805,9 @@ MoveStatVariants:
 	db DREAM_EATER
 	dw CrystalBoltUsers
 	db ELECTRIC, 0
+	db DRAINING_KISS
+	dw StormFrontUsers
+	db FLYING, 90
 	db 0
 
 GetMoveVariantStats::
@@ -2820,8 +2843,8 @@ CheckUserMoveIsMirrorShot::
 
 CheckUserMoveIsWindVariant::
 ; Carry if the user's current move is AncientPower's slot used as Silver Wind
-; or Ominous Wind, Petal Dance's slot used as Heat Wave, or Acid's slot used as
-; Air Cutter (wind moves; see WindMoves). Preserves bc, de and hl.
+; or Ominous Wind, Petal Dance's slot used as Heat Wave, Acid's slot used as
+; Air Cutter, or Draining Kiss's slot used as Storm Front (wind moves; see WindMoves). Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
@@ -2831,6 +2854,8 @@ CheckUserMoveIsWindVariant::
 	jr z, .petal_dance
 	cp ACID
 	jr z, .acid
+	cp DRAINING_KISS
+	jr z, .draining_kiss
 	cp ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	jr nz, .no
 	call CheckUserMoveIsSound.GetUserSpecies
@@ -2849,6 +2874,9 @@ CheckUserMoveIsWindVariant::
 	jr .done
 .acid
 	call CheckUserIsAirCutterUser
+	jr .done
+.draining_kiss
+	call CheckUserIsStormFrontUser
 	jr .done
 .no
 	and a
@@ -3114,6 +3142,9 @@ GetTempMonMovePower::
 	jp z, .variant
 	cp ACID
 	ld b, AIR_CUTTER_POWER
+	jp z, .variant
+	cp DRAINING_KISS
+	ld b, STORM_FRONT_POWER
 	jp z, .variant
 	cp MOONBLAST
 	ld b, BOIL_POWER
@@ -3559,6 +3590,8 @@ MoveNameVariants:
 	dw SteelEaterUsers, .SteelEater
 	db DREAM_EATER
 	dw CrystalBoltUsers, .CrystalBolt
+	db DRAINING_KISS
+	dw StormFrontUsers, .StormFront
 	db CAPTIVATE
 	dw EerieImpulseUsers, .EerieImpulse
 	db BULK_UP
@@ -3644,6 +3677,7 @@ MoveNameVariants:
 .FreezeDry:   db "Freeze-Dry@"
 .SteelEater:  db "Steel Eater@"
 .CrystalBolt: db "Crystal Bolt@"
+.StormFront:  db "Storm Front@"
 .EerieSpell:  db "Eerie Spell@"
 .BitterBlade: db "Bitter Blade@"
 .FireFang:    db "Fire Fang@"
@@ -4275,6 +4309,11 @@ GetDreamEaterFormIndex::
 	ld hl, CrystalBoltUsers
 	jmp GetListMovesFormIndex
 
+GetDrainingKissFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Draining Kiss, 1 Storm Front.
+	ld hl, StormFrontUsers
+	jmp GetListMovesFormIndex
+
 GetCaptivateFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Captivate, 1 Eerie Impulse.
 	ld hl, EerieImpulseUsers
@@ -4555,6 +4594,10 @@ CheckBattleAnimSubstitution::
 	cp DREAM_EATER
 	ld de, ANIM_CRYSTAL_BOLT
 	ld hl, CrystalBoltUsers
+	jp z, .check_species_list
+	cp DRAINING_KISS
+	ld de, ANIM_STORM_FRONT
+	ld hl, StormFrontUsers
 	jp z, .check_species_list
 	cp HEAL_BELL
 	ld de, ANIM_AROMATHERAPY

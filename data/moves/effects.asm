@@ -1910,6 +1910,31 @@ EerieSpell:
 	posthiteffects
 	endmove
 
+StormFront:
+; Draining Kiss's slot for Storm Front users (see AdjustBattleMoveType)
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	selfeffectchance
+	stormrain
+	posthiteffects
+	forceout
+	endmove
+
 StickyWeb:
 	checkobedience
 	usedmovetext

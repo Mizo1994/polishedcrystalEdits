@@ -5317,3 +5317,32 @@ BattleAnim2_CrystalBolt:
 	anim_wait 48
 	anim_bgp $e4
 	anim_ret
+
+BattleAnim2_StormFront:
+	; Draining Kiss's slot for Storm Front users: the sky darkens and rain falls, then
+	; the user sends out a whirlwind that catches the target
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_STORM
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_WATER
+	anim_3gfx ANIM_GFX_HURRICANE, ANIM_GFX_WATER, ANIM_GFX_HIT
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_sound 0, 1, SFX_RAIN_DANCE
+	anim_obj ANIM_OBJ_RAIN, 88, 0, $1
+	anim_wait 48
+	anim_obj ANIM_OBJ_STORM_TORNADO, 48, 92, $0
+.travel
+	anim_sound 6, 2, SFX_RAZOR_WIND
+	anim_wait 11
+	anim_loop 8, .travel
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $38, $2, $0
+.caught
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_wait 8
+	anim_loop 6, .caught
+	anim_sound 0, 1, SFX_WHIRLWIND
+	anim_incobj 2
+	anim_wait 32
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_clearobjs
+	anim_wait 8
+	anim_ret
