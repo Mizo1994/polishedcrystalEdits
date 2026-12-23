@@ -1138,11 +1138,8 @@ INCLUDE "gfx/pokemon/pikachu/normal.pal"
 INCLUDE "gfx/pokemon/pikachu/shiny.pal"
 INCLUDE "gfx/pokemon/pikachu_rock_star/normal.pal"
 INCLUDE "gfx/pokemon/pikachu_rock_star/shiny.pal"
-PikachuBellePalettes: ; has its own color 3, see GetPaletteLastColor
 INCLUDE "gfx/pokemon/pikachu_belle/normal.pal"
-.NormalEnd:
 INCLUDE "gfx/pokemon/pikachu_belle/shiny.pal"
-.ShinyEnd:
 INCLUDE "gfx/pokemon/pikachu_phd/normal.pal"
 INCLUDE "gfx/pokemon/pikachu_phd/shiny.pal"
 INCLUDE "gfx/pokemon/pikachu_libre/normal.pal"

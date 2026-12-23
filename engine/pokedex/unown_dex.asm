@@ -194,7 +194,11 @@ Pokedex_LoadUnownPic:
 	; Load palette.
 	ld bc, wPokedex_Personality
 	ld a, [wCurPartySpecies]
-	farcall LoadPokedexFrontpicPalette
+	farcall GetMonNormalOrShinyPalettePointer
+	ld de, wBGPals1 palette 6 + 2
+	ld a, BANK(PokemonPalettes)
+	ld bc, 4
+	call FarCopyBytesToColorWRAM
 
 	; Return nz, to signify that we have caught this Unown.
 	or 1
