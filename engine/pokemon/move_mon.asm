@@ -331,7 +331,7 @@ endr
 	push af
 	ld a, [wCurPartySpecies]
 	ld c, a
-	ld a, [wPartyMon1Form]
+	ld a, [wCurForm]
 	and SPECIESFORM_MASK
 	ld b, a
 	call GetGenderRatio
