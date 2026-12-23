@@ -27,6 +27,9 @@ HandleBetweenTurnEffects:
 	call HandleLeechSeed
 	call CheckFaint
 	ret c
+	call HandleSeance
+	call CheckFaint
+	ret c
 	call HandlePoison
 	call CheckFaint
 	ret c
@@ -581,10 +584,16 @@ HandleLeechSeed:
 	call nz, HasOpponentFainted
 	ret z
 
+	ld de, ANIM_SAP
+	ld hl, LeechSeedSapsText
+	; fallthrough
+
+SapUser:
+; Drains 1/8 of the user's max HP to heal the opponent, with animation de and text hl.
+	push hl
 	call SwitchTurn
 	xor a
 	ld [wNumHits], a
-	ld de, ANIM_SAP
 	ld a, BATTLE_VARS_SUBSTATUS3_OPP
 	call GetBattleVar
 	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
@@ -596,7 +605,9 @@ HandleLeechSeed:
 	call GetEighthMaxHP
 	push bc
 	farcall SubtractHPFromUser
-	ld hl, LeechSeedSapsText
+	pop bc
+	pop hl
+	push bc
 	call StdBattleTextbox
 	pop bc
 	call SwitchTurn
@@ -616,6 +627,36 @@ HandleLeechSeed:
 	farcall EndAbility
 .done
 	jmp SwitchTurn
+
+HandleSeance:
+	call SetFastestTurn
+	call .do_it
+	call SwitchTurn
+
+.do_it
+; Like Curse, it's on the side: it ticks down no matter which Pokemon is out.
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerSeanceCount
+	jr z, .got_side
+	ld hl, wEnemySeanceCount
+.got_side
+	ld a, [hl]
+	and a
+	ret z
+	dec [hl]
+	push af
+	call PreventEndturnDamage
+	call nz, HasOpponentFainted
+	ld de, ANIM_SEANCE_DRAIN
+	ld hl, SeanceDrainsText
+	call nz, SapUser
+	pop af
+	dec a
+	ret nz
+	call GetTurnAndPlacePrefix
+	ld hl, BattleText_SeanceEnded
+	jmp StdBattleTextbox
 
 HandlePoison:
 	call SetFastestTurn

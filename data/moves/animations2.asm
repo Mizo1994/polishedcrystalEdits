@@ -5854,3 +5854,49 @@ BattleAnim2_UnderGrudge:
 	anim_wait 96
 	anim_bgp $e4
 	anim_ret
+
+BattleAnim2_Seance:
+	; Dazzle's slot for Séance users: night falls, and ghosts join a ring around the
+	; target one after the other, each starting a quarter turn behind the last
+	anim_1gfx ANIM_GFX_SEANCE_GHOST
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SEANCE
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_sound 0, 0, SFX_CURSE
+	anim_wait 40
+.join
+	anim_sound 0, 1, SFX_SPITE
+	anim_obj ANIM_OBJ_SEANCE_GHOST, 132, 52, $0
+	anim_wait 16
+	anim_loop 4, .join
+	anim_wait 80
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_clearobjs
+	anim_wait 24
+	anim_ret
+
+BattleAnim2_SeanceDrain:
+	; Séance draining HP: the ghosts circle the haunted Pokemon (the target of this
+	; animation) and send its HP over to the other side
+	anim_2gfx ANIM_GFX_SEANCE_GHOST, ANIM_GFX_CHARGE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SEANCE
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_ABSORB
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_obj ANIM_OBJ_SEANCE_GHOST, 132, 52, $0
+	anim_obj ANIM_OBJ_SEANCE_GHOST, 132, 52, $10
+	anim_obj ANIM_OBJ_SEANCE_GHOST, 132, 52, $20
+	anim_obj ANIM_OBJ_SEANCE_GHOST, 132, 52, $30
+	anim_sound 0, 1, SFX_NIGHTMARE
+	anim_wait 24
+.drain
+	anim_sound 6, 3, SFX_WATER_GUN
+	anim_obj ANIM_OBJ_ABSORB, 128, 48, $2
+	anim_wait 10
+	anim_sound 6, 3, SFX_WATER_GUN
+	anim_obj ANIM_OBJ_ABSORB, 136, 64, $3
+	anim_wait 10
+	anim_loop 3, .drain
+	anim_wait 32
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_clearobjs
+	anim_wait 24
+	anim_ret

@@ -149,6 +149,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_ArcanePetalIn
 	dw BattleAnimFunction_ArcanePetalOut
 	dw BattleAnimFunction_SoulPiece
+	dw BattleAnimFunction_SeanceGhost
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -5891,3 +5892,45 @@ BattleAnimFunction_SoulPiece:
 	add hl, bc
 	dec [hl]
 	ret
+
+DEF SEANCE_RADIUS EQU 28
+DEF SEANCE_DEPTH  EQU 10 ; the ring is seen from the side
+
+BattleAnimFunction_SeanceGhost:
+; Circles the target, in front of it and then behind it, facing where it's going.
+; Obj Param: Where on the ring it starts (0 = the right end, $20 = the left end)
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	push af
+	ld d, SEANCE_RADIUS
+	farcall Cosine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	pop af
+	push af
+	ld d, SEANCE_DEPTH
+	farcall Sine
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	pop af
+	ld hl, BATTLEANIMSTRUCT_OAMFLAGS
+	add hl, bc
+	assert BATTLEANIMFRAMESET_61 + 1 == BATTLEANIMFRAMESET_62 ; the same, x-flipped
+	ld d, BATTLEANIMFRAMESET_61
+	res B_OAM_PRIO, [hl]
+	bit 5, a
+	jr z, .got_half
+	inc d
+	set B_OAM_PRIO, [hl]
+.got_half
+	ld hl, BATTLEANIMSTRUCT_FRAMESET_ID
+	add hl, bc
+	ld a, [hl]
+	cp d
+	ret z
+	ld a, d
+	jmp FarReinitBattleAnimFrameset

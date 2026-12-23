@@ -1011,6 +1011,17 @@ GetMoveDesc:
 	ret
 
 .not_shell_smash
+	cp DAZZLE
+	jr nz, .not_dazzle
+	; Dazzle's slot doubles as Séance
+	farcall GetDazzleFormIndex
+	and a
+	ld hl, DazzleDescription
+	ret z
+	ld hl, SeanceDescription
+	ret
+
+.not_dazzle
 	cp BELLY_DRUM
 	jr nz, .not_belly_drum
 	; Belly Drum's slot doubles as Power Trick

@@ -83,7 +83,7 @@
 	const RAZOR_LEAF    ; $4b
 	const SOLAR_BEAM    ; $4c
 	const POISONPOWDER_POISON_GAS ; $4d (PoisonPowder; Poison Gas for some Pokemon)
-	const DAZZLE        ; $4e
+	const DAZZLE        ; $4e (Séance for SeanceUsers)
 	const SLEEP_POWDER  ; $4f
 	const PETAL_DANCE_AEROBLAST ; $50 (Aeroblast or Heat Wave for some Pokemon)
 	const DRILL_RUN     ; $51
@@ -423,6 +423,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_TAIL_SLAP          ; (Double Slap move ID, Tail Slap users)
 	const ANIM_GRUDGE             ; (Shell Smash move ID, Grudge users)
 	const ANIM_UNDER_GRUDGE       ; Grudge taking PP at the end of a turn
+	const ANIM_SEANCE             ; (Dazzle move ID, Séance users)
+	const ANIM_SEANCE_DRAIN       ; Séance draining HP at the end of a turn
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10d

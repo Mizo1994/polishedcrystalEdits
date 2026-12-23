@@ -418,6 +418,8 @@ endc
 	fardw2 BattleAnim2_TailSlap
 	fardw2 BattleAnim2_Grudge
 	fardw2 BattleAnim2_UnderGrudge
+	fardw2 BattleAnim2_Seance
+	fardw2 BattleAnim2_SeanceDrain
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn

@@ -170,6 +170,7 @@ BattleCommandPointers:
 	command partingshot
 	command coaching
 	command grudge
+	command seance
 	command strengthsap
 	command powertrick
 	command arcanebloom

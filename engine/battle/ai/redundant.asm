@@ -32,6 +32,7 @@ AI_Redundant:
 	dbw EFFECT_QUIVER_DANCE,  .QuiverDance
 	dbw EFFECT_CURSE,         .Curse
 	dbw EFFECT_GRUDGE,        .Grudge
+	dbw EFFECT_SEANCE,        .Seance
 	dbw EFFECT_SPIKES,        .Spikes
 	dbw EFFECT_TOXIC_SPIKES,  .ToxicSpikes
 	dbw EFFECT_STICKY_WEB,    .StickyWeb
@@ -308,6 +309,11 @@ AI_Redundant:
 .Grudge:
 	ld a, [wPlayerWishCount]
 	and WISH_GRUDGE
+	ret
+
+.Seance:
+	ld a, [wPlayerSeanceCount]
+	and a
 	ret
 
 .RainDance:
