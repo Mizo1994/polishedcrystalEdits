@@ -5550,17 +5550,24 @@ BattleAnim2_StormFront:
 	anim_ret
 
 BattleAnim2_LaughingGas:
-	; Bubble Beam's slot for Laughing Gas users: sweet-smelling, baby blue gas drifts
-	; over and surrounds the target, which can't stop laughing
+	; Bubble Beam's slot for Laughing Gas users: sweet-smelling, indigo gas drifts
+	; over and circles the target, which can't stop laughing
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_LAUGHING_GAS
 	anim_1gfx ANIM_GFX_HAZE
-	anim_sound 0, 0, SFX_SWEET_SCENT
 .gas
+	anim_sound 0, 0, SFX_SWEET_SCENT
 	; a sixth of a turn apart, so they spread evenly around the target
+	anim_obj ANIM_OBJ_LAUGHING_GAS, 44, 88, $f2
+	anim_wait 11
+	anim_obj ANIM_OBJ_LAUGHING_GAS, 44, 88, $e
+	anim_wait 11
 	anim_obj ANIM_OBJ_LAUGHING_GAS, 44, 88, $0
 	anim_wait 11
-	anim_loop 6, .gas
-	anim_wait 72
+	anim_loop 2, .gas
+.scent
+	anim_sound 0, 0, SFX_SWEET_SCENT
+	anim_wait 33
+	anim_loop 3, .scent
 	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
 	anim_sound 0, 1, SFX_LAUGH
 	anim_wait 128

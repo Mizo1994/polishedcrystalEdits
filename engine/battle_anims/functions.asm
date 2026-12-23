@@ -3003,39 +3003,68 @@ BattleAnimFunction_PoisonGas:
 .next
 	jmp BattleAnim_IncAnonJumptableIndex
 
-DEF LAUGHING_GAS_HEIGHT EQU 20 ; vertical radius of the ring
-
 BattleAnimFunction_LaughingGas:
-; Drifts to the target like Poison Gas, then keeps circling it in a tall ring
+; Drifts to the target like Poison Gas, then keeps circling it sideways, in front of
+; it and then behind it, while bobbing up and down
+; Obj Param: How far below the path's end to circle (signed)
 	call BattleAnim_AnonJumptable
 .anon_dw
 	dw BattleAnimFunction_PoisonGas.zero
 	dw .surround
 
 .surround
-	; the ring opens up from the flat line the gas came in on
-	ld hl, BATTLEANIMSTRUCT_VAR2
+	; drift 1 pixel per frame to the height to circle at
+	ld hl, BATTLEANIMSTRUCT_PARAM
 	add hl, bc
 	ld a, [hl]
-	cp LAUGHING_GAS_HEIGHT
-	jr nc, .got_height
+	and a
+	jr z, .got_height
+	bit 7, a
+	jr nz, .rise
+	dec [hl]
+	ld hl, BATTLEANIMSTRUCT_YCOORD
+	add hl, bc
 	inc [hl]
+	jr .got_height
+.rise
+	inc [hl]
+	ld hl, BATTLEANIMSTRUCT_YCOORD
+	add hl, bc
+	dec [hl]
 .got_height
-	ld d, a
 	ld hl, BATTLEANIMSTRUCT_VAR1
 	add hl, bc
 	ld a, [hl]
 	inc [hl]
 	push af
+	ld d, $1c
+	farcall Cosine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	pop af
+	push af
+	ld d, 5 ; the circle is seen from the side
 	farcall Sine
 	ld hl, BATTLEANIMSTRUCT_YOFFSET
 	add hl, bc
 	ld [hl], a
-	pop af
-	ld d, $18
-	farcall Cosine
-	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	; the upper half of the circle is behind the target
+	ld hl, BATTLEANIMSTRUCT_OAMFLAGS
 	add hl, bc
+	res B_OAM_PRIO, [hl]
+	bit 7, a
+	jr z, .in_front
+	set B_OAM_PRIO, [hl]
+.in_front
+	; bob twice as fast as it circles
+	pop af
+	add a
+	ld d, 3
+	farcall Sine
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	add [hl]
 	ld [hl], a
 	ret
 
