@@ -7649,7 +7649,7 @@ endc
 	learnset 27, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 29, HEAL_BELL ; Misty Terrain → HGSS tutor move
 	learnset 30, STRANGE_STEAM ; Sparkly Swirl (LGPE move)
-	learnset 31, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Dazzle
+	learnset 31, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Kiss
 	learnset 33, LIGHT_SCREEN
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
@@ -9409,7 +9409,7 @@ endc
 	learnset 12, DRAINING_KISS
 	learnset 18, PSYBEAM
 	learnset 25, CALM_MIND
-	learnset 28, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Dazzle
+	learnset 28, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Kiss
 	learnset 30, PSYCHIC_M
 	learnset 32, PSYSHOCK
 	learnset 33, MYSTIC_FIRE
@@ -9428,7 +9428,7 @@ endc
 	learnset 12, DRAINING_KISS
 	learnset 18, PSYBEAM
 	learnset 25, CALM_MIND
-	learnset 28, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Dazzle
+	learnset 28, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Kiss
 	learnset 30, PSYCHIC_M
 	learnset 32, PSYSHOCK
 	learnset 33, MYSTIC_FIRE
@@ -9445,7 +9445,7 @@ endc
 	learnset 18, PSYBEAM
 	learnset 25, CALM_MIND
 	learnset 28, WISH
-	learnset 28, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Dazzle
+	learnset 28, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Kiss
 	learnset 30, PSYCHIC_M
 	learnset 32, PSYSHOCK
 	learnset 33, MYSTIC_FIRE
@@ -11108,7 +11108,7 @@ endc
 	learnset 20, DRAINING_KISS
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, MEGA_DRAIN
-	learnset 26, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Dazzle
+	learnset 26, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Kiss
 	learnset 28, HEAL_BELL
 	learnset 33, DRAGON_PULSE_POLLEN_PUFF
 	learnset 37, PETAL_DANCE_AEROBLAST
@@ -11131,7 +11131,7 @@ endc
 	learnset 20, DRAINING_KISS
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 25, MEGA_DRAIN
-	learnset 27, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Dazzle
+	learnset 27, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Kiss
 	learnset 29, HEAL_BELL
 	learnset 34, DRAGON_PULSE_POLLEN_PUFF
 	learnset 38, PETAL_DANCE_AEROBLAST
@@ -11814,7 +11814,7 @@ endc
 	learnset 1, GROWL ; Play Nice → similar move
 	learnset 5, CHARM ; Life Dew → TM move
 	learnset 10, DISARM_VOICE
-	learnset 13, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Confuse Ray
+	learnset 13, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Kiss
 	learnset 15, HEAL_BELL ; Aromatherapy
 	learnset 18, DRAINING_KISS ; TM move
 	learnset 20, PSYBEAM
@@ -11841,7 +11841,7 @@ endc
 	learnset 1, GROWL ; Play Nice → similar move
 	learnset 5, CHARM ; Life Dew → TM move
 	learnset 10, DISARM_VOICE
-	learnset 13, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Confuse Ray
+	learnset 13, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Kiss
 	learnset 15, HEAL_BELL ; Aromatherapy
 	learnset 18, DRAINING_KISS ; TM move
 	learnset 20, PSYBEAM
@@ -11868,7 +11868,7 @@ endc
 	learnset 1, GROWL ; Play Nice → similar move
 	learnset 5, CHARM ; Life Dew → TM move
 	learnset 10, DISARM_VOICE
-	learnset 13, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Confuse Ray
+	learnset 13, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Kiss
 	learnset 15, HEAL_BELL ; Aromatherapy
 	learnset 18, DRAINING_KISS ; TM move
 	learnset 20, PSYBEAM
@@ -12579,7 +12579,7 @@ endc
 	learnset 20, DRAINING_KISS
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 25, MEGA_DRAIN
-	learnset 27, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Dazzle
+	learnset 27, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Kiss
 	learnset 29, HEAL_BELL
 	learnset 34, DRAGON_PULSE_POLLEN_PUFF
 	learnset 38, PETAL_DANCE_AEROBLAST
