@@ -12198,9 +12198,9 @@ endc
 	learnset 25, FIRE_PUNCH_FIRE_FANG ; Fire Fang
 	learnset 29, DRAGON_DANCE
 	learnset 30, AURA_SPHERE ; Regal Flare (signature move)
-	learnset 33, ROAR_SPELLBIND ; Roar
+	learnset 33, SIGNAL_BEAM
 	learnset 35, SING_HYPNOSIS_SPORE ; Sing
-	learnset 35, SIGNAL_BEAM
+	learnset 35, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Dragon Cheer
 	learnset 37, DRAGON_PULSE_POLLEN_PUFF ; Dragon Pulse
 	learnset 39, MYSTIC_FIRE
 	learnset 41, DOUBLE_EDGE
