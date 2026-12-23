@@ -2911,3 +2911,8 @@ SECTION "MeowsticFemale Mini Icon", ROMX
 MeowsticFemaleMini::     INCBIN "gfx/minis/meowstic_female.2bpp.lzp"
 MeowsticFemaleMiniMask:: INCBIN "gfx/minis/meowstic_female_mask.1bpp.lzp"
 MeowsticFemaleIcon::     INCBIN "gfx/icons/meowstic_female.2bpp.lzp"
+
+SECTION "EeveeFemale Mini Icon", ROMX
+EeveeFemaleMini::     INCBIN "gfx/minis/eevee_female.2bpp.lzp"
+EeveeFemaleMiniMask:: INCBIN "gfx/minis/eevee_female_mask.1bpp.lzp"
+EeveeFemaleIcon::     INCBIN "gfx/icons/eevee_female.2bpp.lzp"

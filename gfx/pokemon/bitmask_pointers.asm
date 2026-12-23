@@ -563,6 +563,7 @@ BitmasksPointers:
 	dw MagikarpRaindropBitmasks
 	dw MimikyuBustedBitmasks
 	dw LopunnyFemaleBitmasks
+	dw EeveeFemaleBitmasks
 
 	assert_table_length NUM_SPECIES + NUM_COSMETIC_FORMS
 

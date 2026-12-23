@@ -581,6 +581,7 @@ INCLUDE "gfx/pokemon/magikarp_saucy/front.dimensions"
 INCLUDE "gfx/pokemon/magikarp_raindrop/front.dimensions"
 INCLUDE "gfx/pokemon/mimikyu_busted/front.dimensions"
 INCLUDE "gfx/pokemon/lopunny_female/front.dimensions"
+INCLUDE "gfx/pokemon/eevee_female/front.dimensions"
 
 	assert_list_length NUM_SPECIES + NUM_COSMETIC_FORMS
 

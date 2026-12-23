@@ -423,8 +423,11 @@ Pokedex_GetCursorSpecies:
 	ld a, [wTempSpecies]
 	ld c, a
 	ld a, [wTempForm]
-	set MON_CAUGHT_F, a
 	ld b, a
+	; Resolve gender-based forms before the caught flag replaces the gender bit.
+	call ApplyGenderCosmeticForm
+	set MON_CAUGHT_F, b
+	ld a, c
 	ret
 
 .not_newdesc
@@ -778,6 +781,7 @@ endc
 	and CAUGHT_MASK ; z = is not caught
 	push af
 	push hl
+	res MON_CAUGHT_F, b ; would be read as the gender bit
 	ld a, [wPokedex_Shiny]
 	farcall GetMonPalInBCDE
 	pop hl
@@ -824,6 +828,7 @@ endc
 	; Icon
 	pop bc
 	push af
+	res MON_CAUGHT_F, b
 	farcall LoadMiniForSpeciesAndForm
 	pop af
 	ld a, b
@@ -3268,6 +3273,7 @@ endc
 	ld [wPokedexOAM_DexNoY], a
 	bit MON_CAUGHT_F, b
 	ld a, b
+	res MON_CAUGHT_F, a ; would be read as the gender bit
 	ld [wCurForm], a
 	ld [wNamedObjectIndex+1], a
 	ld [wPokedex_Form], a
