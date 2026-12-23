@@ -137,6 +137,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_Drumstick
 	dw BattleAnimFunction_DrumRoot
 	dw BattleAnimFunction_WaterShuriken
+	dw BattleAnimFunction_WindBlade
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -5471,3 +5472,14 @@ BattleAnimFunction_WaterShuriken:
 	srl a
 	add WATER_SHURIKEN_FRAME
 	jmp BattleAnim_ForceFrame
+
+; Frame in .Frameset_BigWhip that curves up and to the right (no frameset IDs are
+; left)
+DEF WIND_BLADE_FRAME EQU 4
+
+BattleAnimFunction_WindBlade:
+; A crescent that flies to the target with its curved edge first
+; Obj Param: Same as BattleAnimFunction_AirCutter
+	ld a, WIND_BLADE_FRAME
+	call BattleAnim_ForceFrame
+	jmp BattleAnimFunction_AirCutter
