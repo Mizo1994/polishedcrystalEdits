@@ -2233,6 +2233,8 @@ BattleCommand_checkhit:
 	jr z, .blocked
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
+	cp EFFECT_FLATTER
+	jr z, .blocked
 	cp EFFECT_TRAP
 	jr z, .blocked
 .not_blocked

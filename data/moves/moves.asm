@@ -107,7 +107,7 @@ endc
 	move RAZOR_LEAF,      EFFECT_NORMAL_HIT,         70, GRASS,     100, 20,   0, PHYSICAL
 	move SOLAR_BEAM,      EFFECT_SOLAR_BEAM,        120, GRASS,     100, 10,   0, SPECIAL
 	move POISONPOWDER_POISON_GAS, EFFECT_POISON,              0, POISON,     90, 25,   0, STATUS
-	move DAZZLE,          EFFECT_DAZZLE,              0, FAIRY,     100, 15,   0, STATUS
+	move DAZZLE_FLATTER,  EFFECT_DAZZLE,              0, FAIRY,     100, 15,   0, STATUS
 	move SLEEP_POWDER,    EFFECT_SLEEP,               0, GRASS,      75, 15,   0, STATUS
 	move PETAL_DANCE_AEROBLAST,     EFFECT_RAMPAGE,           120, GRASS,     100, 10,   0, SPECIAL
 	move DRILL_RUN,       EFFECT_NORMAL_HIT,         80, GROUND,     95, 10,   0, PHYSICAL

@@ -4038,7 +4038,7 @@ BattleAnim2_Dazzle:
 	anim_ret
 
 BattleAnim2_Flatter:
-	; Swagger's slot for Flatter users: the user applauds the target, which beams
+	; Dazzle's slot for Flatter users: the user applauds the target, which beams
 	; with pride
 	anim_2gfx ANIM_GFX_OBJECTS, ANIM_GFX_SHINE
 	anim_obj ANIM_OBJ_ENCORE_HAND, 48, 84, $90
