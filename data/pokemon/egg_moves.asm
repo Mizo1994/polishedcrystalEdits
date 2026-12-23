@@ -11,6 +11,7 @@ BulbasaurEggSpeciesMoves:
 	db LIGHT_SCREEN
 	db SAFEGUARD
 	db POWER_WHIP_WOOD_HAMMER
+	db EXTRASENSORY ; Steel Eater
 	db $ff
 
 CharmanderEggSpeciesMoves:
@@ -23,6 +24,7 @@ CharmanderEggSpeciesMoves:
 	db DRAGONBREATH
 	db FLARE_BLITZ_WAVE_CRASH
 	db OUTRAGE
+	db MOONBLAST ; Boil
 	db $ff
 
 SquirtleEggSpeciesMoves:
@@ -97,6 +99,7 @@ EkansEggSpeciesMoves:
 	db PURSUIT
 	db SCARY_FACE_STRING_SHOT
 	db POISON_FANG
+	db EXTRASENSORY ; Steel Eater
 	db $ff
 
 SandshrewPlainEggSpeciesMoves:
@@ -117,6 +120,7 @@ SandshrewAlolanEggSpeciesMoves:
 	db ICICLE_CRASH
 	db ICICLE_SPEAR
 	db NIGHT_SLASH
+	db FLAMETHROWER ; Freeze-Dry
 	db $ff
 
 NidoranFEggSpeciesMoves:
@@ -151,6 +155,7 @@ VulpixPlainEggSpeciesMoves:
 	db CHARM
 	db ENERGY_BALL
 	db ROAR_SPELLBIND
+	db MOONBLAST ; Boil
 	db $ff
 
 VulpixAlolanEggSpeciesMoves:
@@ -163,6 +168,7 @@ VulpixAlolanEggSpeciesMoves:
 	db CHARM
 	db ICE_BEAM
 	db ROAR_SPELLBIND
+	db FLAMETHROWER ; Freeze-Dry
 	db $ff
 
 ZubatEggSpeciesMoves:
@@ -183,6 +189,7 @@ OddishEggSpeciesMoves:
 	db RAZOR_LEAF
 	db HEALINGLIGHT
 	db SWORDS_DANCE
+	db EXTRASENSORY ; Steel Eater
 	db $ff
 
 ParasEggSpeciesMoves:
@@ -205,6 +212,7 @@ VenonatEggSpeciesMoves:
 	db HEALINGLIGHT
 	db SCREECH
 	db TOXIC_SPIKES
+	db EXTRASENSORY ; Steel Eater
 	db $ff
 
 DiglettPlainEggSpeciesMoves:
@@ -300,6 +308,7 @@ GrowlithePlainEggSpeciesMoves:
 	db BODY_SLAM
 	db SAFEGUARD
 	db CLOSE_COMBAT
+	db MOONBLAST ; Boil
 	db $ff
 
 GrowlitheHisuianEggSpeciesMoves:
@@ -315,6 +324,7 @@ GrowlitheHisuianEggSpeciesMoves:
 	db SAFEGUARD
 	db CLOSE_COMBAT
 	db HEAD_SMASH
+	db MOONBLAST ; Boil
 	db $ff
 
 PoliwagEggSpeciesMoves:
@@ -355,6 +365,7 @@ BellsproutEggSpeciesMoves:
 	db REFLECT
 	db HEALINGLIGHT
 	db POWER_WHIP_WOOD_HAMMER
+	db EXTRASENSORY ; Steel Eater
 	db $ff
 
 TentacoolEggSpeciesMoves:
@@ -366,6 +377,7 @@ TentacoolEggSpeciesMoves:
 	db RAPID_SPIN
 	db SAFEGUARD
 	db KNOCK_OFF
+	db EXTRASENSORY ; Steel Eater
 	db $ff
 
 GeodudePlainEggSpeciesMoves:
@@ -378,6 +390,7 @@ GeodudeAlolanEggSpeciesMoves:
 	db ROCK_SLIDE
 	db THUNDER_WAVE_GLARE
 	db TAILWIND ; Magnet Rise
+	db DREAM_EATER ; Crystal Bolt
 	db $ff
 
 PonytaPlainEggSpeciesMoves:
@@ -391,6 +404,7 @@ PonytaPlainEggSpeciesMoves:
 	db EXTREMESPEED
 	db PLAY_ROUGH
 	db CAPTIVATE
+	db MOONBLAST ; Boil
 	db $ff
 
 PonytaGalarianEggSpeciesMoves:
@@ -426,10 +440,12 @@ SlowpokeGalarianEggSpeciesMoves:
 	db SAFEGUARD
 	db ZEN_HEADBUTT
 	db THUNDER_WAVE_GLARE
+	db EXTRASENSORY ; Steel Eater
 	db $ff
 
 MagnemiteEggSpeciesMoves:
 	dp MAGNEMITE, PLAIN_FORM
+	db DREAM_EATER ; Crystal Bolt
 	db $ff
 
 FarfetchDGalarianEggSpeciesMoves:
@@ -473,6 +489,7 @@ SeelEggSpeciesMoves:
 	db WATER_PULSE
 	db ICICLE_SPEAR
 	db FAKE_OUT
+	db FLAMETHROWER ; Freeze-Dry
 	db $ff
 
 GrimerPlainEggSpeciesMoves:
@@ -483,6 +500,7 @@ GrimerPlainEggSpeciesMoves:
 	db SCARY_FACE_STRING_SHOT
 	db SHADOW_CLAW
 	db SHADOW_SNEAK_MACH_PUNCH
+	db EXTRASENSORY ; Steel Eater
 	db $ff
 
 GrimerAlolanEggSpeciesMoves:
@@ -493,6 +511,7 @@ GrimerAlolanEggSpeciesMoves:
 	db SCARY_FACE_STRING_SHOT
 	db PURSUIT
 	db SHADOW_SNEAK_MACH_PUNCH
+	db EXTRASENSORY ; Steel Eater
 	db $ff
 
 ShellderEggSpeciesMoves:
@@ -505,6 +524,7 @@ ShellderEggSpeciesMoves:
 	db WATER_PULSE
 	db ICICLE_SPEAR
 	db ROCK_BLAST
+	db FLAMETHROWER ; Freeze-Dry
 	db $ff
 
 GastlyEggSpeciesMoves:
@@ -548,10 +568,12 @@ KrabbyEggSpeciesMoves:
 VoltorbPlainEggSpeciesMoves:
 	dp VOLTORB, PLAIN_FORM
 	db FAKE_TEARS_METAL_SOUND
+	db DREAM_EATER ; Crystal Bolt
 	db $ff
 
 VoltorbHisuianEggSpeciesMoves:
 	dp VOLTORB, HISUIAN_FORM
+	db DREAM_EATER ; Crystal Bolt
 	db $ff
 
 ExeggcuteEggSpeciesMoves:
@@ -572,6 +594,7 @@ CuboneEggSpeciesMoves:
 	db ROCK_SLIDE
 	db SWORDS_DANCE
 	db IRON_HEAD_HYPER_FANG
+	db MOONBLAST ; Boil
 	db $ff
 
 LickitungEggSpeciesMoves:
@@ -585,6 +608,7 @@ KoffingEggSpeciesMoves:
 	db SCREECH
 	db DESTINY_BOND
 	db PAIN_SPLIT
+	db EXTRASENSORY ; Steel Eater
 	db $ff
 
 RhyhornEggSpeciesMoves:
@@ -672,6 +696,7 @@ LaprasEggSpeciesMoves:
 	db FORESIGHT
 	db FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	db HEAL_BELL
+	db FLAMETHROWER ; Freeze-Dry
 	db $ff
 
 EeveeEggSpeciesMoves:
@@ -750,6 +775,7 @@ CyndaquilEggSpeciesMoves:
 	db CLOSE_COMBAT
 	db THRASH
 	db QUICK_ATTACK
+	db MOONBLAST ; Boil
 	db $ff
 
 TotodileEggSpeciesMoves:
@@ -823,6 +849,7 @@ ChinchouEggSpeciesMoves:
 	db PSYBEAM
 	db SCREECH
 	db WATER_PULSE
+	db DREAM_EATER ; Crystal Bolt
 	db $ff
 
 PichuEggSpeciesMoves:
@@ -833,6 +860,7 @@ PichuEggSpeciesMoves:
 	db REVERSAL
 	db WISH
 	db FAKE_OUT
+	db DREAM_EATER ; Crystal Bolt
 	db $ff
 
 CleffaEggSpeciesMoves:
@@ -888,6 +916,7 @@ MareepEggSpeciesMoves:
 	db THUNDERBOLT
 	db BODY_SLAM
 	db SAFEGUARD
+	db DREAM_EATER ; Crystal Bolt
 	db $ff
 
 HoppipEggSpeciesMoves:
@@ -906,6 +935,7 @@ AipomEggSpeciesMoves:
 
 SunkernEggSpeciesMoves:
 	dp SUNKERN, PLAIN_FORM
+	db MOONBLAST ; Boil
 	db $ff
 
 YanmaEggSpeciesMoves:
@@ -936,6 +966,7 @@ WooperPaldeanEggSpeciesMoves:
 	db BODY_SLAM
 	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	db SAFEGUARD
+	db EXTRASENSORY ; Steel Eater
 	db $ff
 
 MurkrowEggSpeciesMoves:
@@ -1063,6 +1094,7 @@ SneaselEggSpeciesMoves:
 	db ICICLE_CRASH
 	db ICE_SHARD_BULLET_PUNCH
 	db FAKE_OUT
+	db FLAMETHROWER ; Freeze-Dry
 	db $ff
 
 SneaselHisuianEggSpeciesMoves:
@@ -1098,6 +1130,7 @@ SlugmaEggSpeciesMoves:
 	dp SLUGMA, PLAIN_FORM
 	db SMOKESCREEN_FLASH
 	db CURSE
+	db MOONBLAST ; Boil
 	db $ff
 
 SwinubEggSpeciesMoves:
@@ -1110,6 +1143,7 @@ SwinubEggSpeciesMoves:
 	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	db ICICLE_CRASH
 	db ICICLE_SPEAR
+	db FLAMETHROWER ; Freeze-Dry
 	db $ff
 
 CorsolaPlainEggSpeciesMoves:
@@ -1153,6 +1187,7 @@ RemoraidEggSpeciesMoves:
 	db GUNK_SHOT
 	db WATER_PULSE
 	db THUNDER_WAVE_GLARE
+	db MOONBLAST ; Boil
 	db $ff
 
 DelibirdEggSpeciesMoves:
@@ -1164,6 +1199,7 @@ DelibirdEggSpeciesMoves:
 	db QUICK_ATTACK
 	db RAPID_SPIN
 	db FAKE_OUT
+	db FLAMETHROWER ; Freeze-Dry
 	db $ff
 
 SkarmoryEggSpeciesMoves:
@@ -1184,6 +1220,7 @@ HoundourEggSpeciesMoves:
 	db REVERSAL
 	db COUNTER
 	db WILL_O_WISP
+	db MOONBLAST ; Boil
 	db $ff
 
 PhanpyEggSpeciesMoves:
@@ -1225,6 +1262,7 @@ SmoochumEggSpeciesMoves:
 	db WISH
 	db CAPTIVATE
 	db FAKE_OUT
+	db FLAMETHROWER ; Freeze-Dry
 	db $ff
 
 ElekidEggSpeciesMoves:
@@ -1233,6 +1271,7 @@ ElekidEggSpeciesMoves:
 	db CROSS_CHOP
 	db KARATE_CHOP
 	db BULK_UP
+	db DREAM_EATER ; Crystal Bolt
 	db $ff
 
 MagbyEggSpeciesMoves:
@@ -1245,6 +1284,7 @@ MagbyEggSpeciesMoves:
 	db KARATE_CHOP
 	db SHADOW_SNEAK_MACH_PUNCH
 	db SCREECH
+	db MOONBLAST ; Boil
 	db $ff
 
 MiltankEggSpeciesMoves:
@@ -1302,6 +1342,7 @@ MimeJrEggSpeciesMoves:
 	db TRICK
 	db THUNDER_WAVE_GLARE
 	db FAKE_OUT
+	db FLAMETHROWER ; Freeze-Dry
 	db $ff
 
 HappinyEggSpeciesMoves:
@@ -1336,6 +1377,7 @@ TorkoalEggSpeciesMoves:
 	db REVERSAL
 	db NASTY_PLOT
 	db FLARE_BLITZ_WAVE_CRASH
+	db MOONBLAST ; Boil
 	db $ff
 
 FeebasEggSpeciesMoves:
@@ -1391,6 +1433,7 @@ LarvestaEggSpeciesMoves:
 	db FORESIGHT
 	db ZEN_HEADBUTT
 	db HEALINGLIGHT
+	db MOONBLAST ; Boil
 	db $ff
 
 ArctibaxEggSpeciesMoves:
@@ -1401,6 +1444,7 @@ ArctibaxEggSpeciesMoves:
 	db ROCK_BLAST
 	db SUCKER_PUNCH
 	db THUNDER_WAVE_GLARE
+	db FLAMETHROWER ; Freeze-Dry
 	db $ff
 
 WimpodEggSpeciesMoves:
@@ -1421,6 +1465,7 @@ ApplinEggSpeciesMoves:
 GrubbinEggSpeciesMoves:
 	dp GRUBBIN, PLAIN_FORM
 	db THUNDER
+	db DREAM_EATER ; Crystal Bolt
 	db $ff
 
 RowletEggSpeciesMoves:
@@ -1436,6 +1481,7 @@ GlimmetEggSpeciesMoves:
 	db EXPLOSION
 	db TOXIC
 	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	db EXTRASENSORY ; Steel Eater
 	db $ff
 
 SpiritombEggSpeciesMoves:
@@ -1453,6 +1499,7 @@ MareanieEggSpeciesMoves:
 	dp MAREANIE, PLAIN_FORM
 	db BUG_BITE
 	db REST
+	db EXTRASENSORY ; Steel Eater
 	db $ff
 
 SnomEggSpeciesMoves:
@@ -1460,12 +1507,14 @@ SnomEggSpeciesMoves:
 	db BUG_BITE
 	db DAZZLINGLEAM
 	db MIRROR_COAT
+	db FLAMETHROWER ; Freeze-Dry
 	db $ff
 
 GoomyEggSpeciesMoves:
 	dp GOOMY, PLAIN_FORM
 	db COUNTER
 	db THUNDER_WAVE_GLARE
+	db EXTRASENSORY ; Steel Eater
 	db $ff
 
 SalanditEggSpeciesMoves:
@@ -1476,6 +1525,8 @@ SalanditEggSpeciesMoves:
 	db MUD_SLAP_TWIN_BEAM
 	db CAPTIVATE
 	db FAKE_OUT
+	db MOONBLAST ; Boil
+	db EXTRASENSORY ; Steel Eater
 	db $ff
 
 StarlyEggSpeciesMoves:
@@ -1500,6 +1551,7 @@ ShinxEggSpeciesMoves:
 	db QUICK_ATTACK
 	db SPARK
 	db FAKE_TEARS_METAL_SOUND
+	db DREAM_EATER ; Crystal Bolt
 	db $ff
 
 CroagunkEggSpeciesMoves:
@@ -1518,6 +1570,7 @@ SnoverEggSpeciesMoves:
 	db GROWTH_WORK_UP
 	db LEECH_SEED
 	db STOMP_DIRE_CLAW
+	db FLAMETHROWER ; Freeze-Dry
 	db $ff
 
 SnoruntEggSpeciesMoves:
@@ -1528,6 +1581,7 @@ SnoruntEggSpeciesMoves:
 	db TRICK
 	db SPIKES
 	db FAKE_TEARS_METAL_SOUND
+	db FLAMETHROWER ; Freeze-Dry
 	db $ff
 
 RaltsEggSpeciesMoves:
@@ -1562,6 +1616,7 @@ BergmiteEggSpeciesMoves:
 	db MIRROR_COAT
 	db HAZE
 	db FRESH_SNACK_RECOVER
+	db FLAMETHROWER ; Freeze-Dry
 	db $ff
 
 BasculinEggSpeciesMoves:
@@ -1642,6 +1697,7 @@ EmolgaEggSpeciesMoves:
 	db IRON_TAIL
 	db SHOCKWAVE
 	db BATON_PASS
+	db DREAM_EATER ; Crystal Bolt
 	db $ff
 
 CharcadetEggSpeciesMoves:
@@ -1651,6 +1707,7 @@ CharcadetEggSpeciesMoves:
 	db HEX
 	db PAIN_SPLIT
 	db FLARE_BLITZ_WAVE_CRASH
+	db MOONBLAST ; Boil
 	db $ff
 
 DedenneEggSpeciesMoves:
@@ -1659,6 +1716,7 @@ DedenneEggSpeciesMoves:
 	db THIEF
 	db DISARM_VOICE
 	db AGILITY_ROCK_POLISH
+	db DREAM_EATER ; Crystal Bolt
 	db $ff
 
 TorchicEggSpeciesMoves:
@@ -1670,6 +1728,7 @@ TorchicEggSpeciesMoves:
 	db NIGHT_SLASH
 	db REVERSAL
 	db BATON_PASS
+	db MOONBLAST ; Boil
 	db $ff
 
 MudbrayEggSpeciesMoves:
@@ -1697,6 +1756,7 @@ NumelEggSpeciesMoves:
 	db IRON_HEAD_HYPER_FANG
 	db STOMP_DIRE_CLAW
 	db SCARY_FACE_STRING_SHOT
+	db MOONBLAST ; Boil
 	db $ff
 
 CottoneeEggSpeciesMoves:
@@ -1721,12 +1781,14 @@ FennekinEggSpeciesMoves:
 	db FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	db SING_HYPNOSIS_SPORE
 	db TRICK
+	db MOONBLAST ; Boil
 	db $ff
 
 FletchlingEggSpeciesMoves:
 	dp FLETCHLING, PLAIN_FORM
 	db PURSUIT
 	db QUICK_ATTACK
+	db MOONBLAST ; Boil
 	db $ff
 
 FlabebeEggSpeciesMoves:
@@ -1764,6 +1826,7 @@ SkrelpEggSpeciesMoves:
 	db PLAY_ROUGH
 	db TOXIC_SPIKES
 	db VENOSHOCK
+	db EXTRASENSORY ; Steel Eater
 	db $ff
 
 TyruntEggSpeciesMoves:
@@ -1781,6 +1844,7 @@ AmauraEggSpeciesMoves:
 	db HAZE
 	db MIRROR_COAT
 	db MAGNITUDE
+	db FLAMETHROWER ; Freeze-Dry
 	db $ff
 
 RockruffEggSpeciesMoves:
@@ -1813,6 +1877,7 @@ TinkatinkEggSpeciesMoves:
 LittenEggSpeciesMoves:
 	dp LITTEN, PLAIN_FORM
 	db FAKE_OUT
+	db MOONBLAST ; Boil
 	db $ff
 
 BunearyEggSpeciesMoves:
@@ -1901,6 +1966,8 @@ ToxelEggSpeciesMoves:
 	db FAKE_TEARS_METAL_SOUND ; Metal Sound
 	db PAIN_SPLIT ; Endeavor → similar move
 	db TOXIC_SPIKES ; TM move
+	db EXTRASENSORY ; Steel Eater
+	db DREAM_EATER ; Crystal Bolt
 	db $ff
 
 TreeckoEggSpeciesMoves:
@@ -1928,6 +1995,7 @@ PawmiEggSpeciesMoves:
 	db SHADOW_SNEAK_MACH_PUNCH ; Mach Punch
 	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Kiss
 	db WISH
+	db DREAM_EATER ; Crystal Bolt
 	db $ff
 
 SprigatitoEggSpeciesMoves:
@@ -1948,6 +2016,7 @@ FuecocoEggSpeciesMoves:
 	db CURSE
 	db ENCORE
 	db FRESH_SNACK_RECOVER ; Slack Off → similar move
+	db MOONBLAST ; Boil
 	db $ff
 
 FroakieEggSpeciesMoves:
@@ -1955,6 +2024,11 @@ FroakieEggSpeciesMoves:
 	db COUNTER
 	db SPIKES
 	db TOXIC_SPIKES
+	db $ff
+
+JoltikEggSpeciesMoves:
+	dp JOLTIK, PLAIN_FORM
+	db DREAM_EATER ; Crystal Bolt
 	db $ff
 
 NoEggSpeciesMoves:

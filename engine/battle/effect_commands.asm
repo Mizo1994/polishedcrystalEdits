@@ -1855,8 +1855,11 @@ _CheckTypeMatchup:
 
 .Yup:
 	ld e, a ; the defending type that matched
-	; no need to continue if we encountered a 0x matchup
 	ld a, [hli]
+	; Boil, Freeze-Dry, Steel Eater and Crystal Bolt have their own matchups.
+	; Wyvern Cry takes away the Flying type's weaknesses on the target's side.
+	farcall AdjustTypeMultiplier
+	; no need to continue if we encountered a 0x matchup
 	and a
 	jr z, .RingTarget
 	cp SUPER_EFFECTIVE
@@ -1865,11 +1868,6 @@ _CheckTypeMatchup:
 	jr z, .nve
 	jr .TypesLoop
 .se
-	; Wyvern Cry takes away the Flying type's weaknesses on the target's side
-	push hl
-	farcall CheckFlyingWeaknessRemoved
-	pop hl
-	jr nz, .TypesLoop
 	ld a, [wTypeMatchup]
 	add a
 	ld [wTypeMatchup], a
@@ -4135,7 +4133,7 @@ BattleCommand_damagestats:
 	call UnevolvedEviolite
 
 .lightscreen
-	ld hl, wBattleMonSpAtk
+	farcall GetSpecialAttackStat ; Attack for Crystal Bolt if that's higher
 	call GetUserMonAttr
 	call GetFutureSightUser
 	jr z, .sat_ok
@@ -4348,8 +4346,7 @@ ApplyAttackBoosts:
 	ld de, wEnemyAtkLevel
 	jr ApplyStatBoostDamageAfterUnaware
 ApplySpecialAttackBoosts:
-	ld hl, wPlayerSAtkLevel
-	ld de, wEnemySAtkLevel
+	farcall GetSpecialAttackLevels ; Attack's for Crystal Bolt if that's higher
 	jr ApplyStatBoostDamageAfterUnaware
 
 ApplyDefenseBoosts:

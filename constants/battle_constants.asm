@@ -104,6 +104,10 @@ DEF WATER_SHURIKEN_POWER   EQU 15 ; Icicle Spear's slot
 DEF AIR_CUTTER_POWER       EQU 60 ; Acid's slot
 DEF ELECTROWEB_POWER       EQU 55 ; Mystic Fire's slot
 DEF EERIE_SPELL_POWER      EQU 80 ; Hydro Pump's slot
+DEF BOIL_POWER             EQU 70 ; Moonblast's slot
+DEF FREEZE_DRY_POWER       EQU 70 ; Flamethrower's slot
+DEF STEEL_EATER_POWER      EQU 70 ; Extrasensory's slot
+DEF CRYSTAL_BOLT_POWER     EQU 75 ; Dream Eater's slot
 
 ; PP that Eerie Spell takes from the target's last move
 DEF EERIE_SPELL_PP_DROP    EQU 3

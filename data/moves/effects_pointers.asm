@@ -193,4 +193,6 @@ MoveEffectsPointers:
 	dw ThroatChopEffect
 	dw EerieSpell
 	dw PowerTrick
+	dw SteelEater
+	dw NormalHit ; Crystal Bolt
 	assert_table_length NUM_MOVE_EFECTS

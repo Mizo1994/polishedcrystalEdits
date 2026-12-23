@@ -1765,6 +1765,26 @@ StrengthSapDescription:
 	next "healing as much HP."
 	done
 
+BoilDescription:
+	text "Beats Water types."
+	next "May lower Sp.Def."
+	done
+
+FreezeDryDescription:
+	text "Beats Water types."
+	next "High crit ratio."
+	done
+
+SteelEaterDescription:
+	text "Beats Steel types."
+	next "May cut both Defs."
+	done
+
+CrystalBoltDescription:
+	text "Beats Ground types"
+	next "Uses best Atk stat"
+	done
+
 PowerTrickDescription:
 	text "Swaps the user's"
 	next "Attack & Defense."

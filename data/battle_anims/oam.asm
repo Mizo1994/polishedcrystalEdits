@@ -332,6 +332,20 @@ BattleAnimOAMData:
 	battleanimoam $00,  9, .OAMData_WaterShuriken ; BATTLEANIMOAMSET_WATER_SHURIKEN_1
 	battleanimoam $05,  9, .OAMData_WaterShuriken ; BATTLEANIMOAMSET_WATER_SHURIKEN_2
 	battleanimoam $0a,  9, .OAMData_WaterShuriken ; BATTLEANIMOAMSET_WATER_SHURIKEN_3
+	battleanimoam $00,  6, .OAMData_CrystalShard1 ; BATTLEANIMOAMSET_CRYSTAL_SHARD_1
+	battleanimoam $00,  6, .OAMData_CrystalShard2 ; BATTLEANIMOAMSET_CRYSTAL_SHARD_2
+	battleanimoam $00,  6, .OAMData_CrystalShard3 ; BATTLEANIMOAMSET_CRYSTAL_SHARD_3
+	battleanimoam $00,  4, .OAMData_IceBlock1 ; BATTLEANIMOAMSET_ICE_BLOCK_1
+	battleanimoam $00,  8, .OAMData_IceBlock2 ; BATTLEANIMOAMSET_ICE_BLOCK_2
+	battleanimoam $00, 14, .OAMData_IceBlock3 ; BATTLEANIMOAMSET_ICE_BLOCK_3
+	battleanimoam $00, 20, .OAMData_IceBlock4 ; BATTLEANIMOAMSET_ICE_BLOCK_4
+	battleanimoam $00, 40, .OAMData_IceBlock5 ; BATTLEANIMOAMSET_ICE_BLOCK_5
+	battleanimoam $08,  4, .OAMData_BoilBubbles ; BATTLEANIMOAMSET_BOIL_BUBBLES
+	battleanimoam $00,  6, .OAMData_CrystalUpright1 ; BATTLEANIMOAMSET_CRYSTAL_UPRIGHT_1
+	battleanimoam $00,  6, .OAMData_CrystalUpright2 ; BATTLEANIMOAMSET_CRYSTAL_UPRIGHT_2
+	battleanimoam $00,  6, .OAMData_CrystalUpright3 ; BATTLEANIMOAMSET_CRYSTAL_UPRIGHT_3
+	battleanimoam $00,  2, .OAMData_AcidDrip2 ; BATTLEANIMOAMSET_ACID_DRIP_2
+	battleanimoam $00,  3, .OAMData_AcidDrip3 ; BATTLEANIMOAMSET_ACID_DRIP_3
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
@@ -2216,3 +2230,162 @@ BattleAnimOAMData:
 	dbsprite  -2,   0, 4, 4, $02, OAM_XFLIP | OAM_YFLIP
 	dbsprite  -1,   0, 4, 4, $01, OAM_XFLIP | OAM_YFLIP
 	dbsprite   0,   0, 4, 4, $00, OAM_XFLIP | OAM_YFLIP
+
+.OAMData_CrystalShard1:
+	dbsprite  -2,  -1, 4, 0, $00, $0
+	dbsprite  -1,  -1, 4, 0, $01, $0
+	dbsprite   0,  -1, 4, 0, $02, $0
+	dbsprite  -2,   0, 4, 0, $03, $0
+	dbsprite  -1,   0, 4, 0, $04, $0
+	dbsprite   0,   0, 4, 0, $05, $0
+
+.OAMData_CrystalShard2:
+	dbsprite  -2,  -1, 4, 0, $06, $0
+	dbsprite  -1,  -1, 4, 0, $07, $0
+	dbsprite   0,  -1, 4, 0, $02, $0
+	dbsprite  -2,   0, 4, 0, $08, $0
+	dbsprite  -1,   0, 4, 0, $09, $0
+	dbsprite   0,   0, 4, 0, $05, $0
+
+.OAMData_CrystalShard3:
+	dbsprite  -2,  -1, 4, 0, $0a, $0
+	dbsprite  -1,  -1, 4, 0, $0b, $0
+	dbsprite   0,  -1, 4, 0, $0c, $0
+	dbsprite  -2,   0, 4, 0, $08, $0
+	dbsprite  -1,   0, 4, 0, $04, $0
+	dbsprite   0,   0, 4, 0, $0d, $0
+
+.OAMData_CrystalUpright1:
+	dbsprite  -1,  -2, 0, 4, $0e, $0
+	dbsprite   0,  -2, 0, 4, $0f, $0
+	dbsprite  -1,  -1, 0, 4, $10, $0
+	dbsprite   0,  -1, 0, 4, $11, $0
+	dbsprite  -1,   0, 0, 4, $12, $0
+	dbsprite   0,   0, 0, 4, $13, $0
+
+.OAMData_CrystalUpright2:
+	dbsprite  -1,  -2, 0, 4, $14, $0
+	dbsprite   0,  -2, 0, 4, $15, $0
+	dbsprite  -1,  -1, 0, 4, $16, $0
+	dbsprite   0,  -1, 0, 4, $17, $0
+	dbsprite  -1,   0, 0, 4, $12, $0
+	dbsprite   0,   0, 0, 4, $13, $0
+
+.OAMData_CrystalUpright3:
+	dbsprite  -1,  -2, 0, 4, $12, OAM_YFLIP
+	dbsprite   0,  -2, 0, 4, $13, OAM_YFLIP
+	dbsprite  -1,  -1, 0, 4, $18, $0
+	dbsprite   0,  -1, 0, 4, $19, $0
+	dbsprite  -1,   0, 0, 4, $1a, $0
+	dbsprite   0,   0, 0, 4, $1b, $0
+
+.OAMData_IceBlock1:
+	dbsprite  -4,   2, 4, 4, $00, $0
+	dbsprite  -3,   2, 4, 4, $01, $0
+	dbsprite   1,   2, 4, 4, $02, $0
+	dbsprite   2,   2, 4, 4, $03, $0
+
+.OAMData_IceBlock2:
+	dbsprite  -4,   1, 4, 4, $00, $0
+	dbsprite  -3,   1, 4, 4, $01, $0
+	dbsprite   1,   1, 4, 4, $02, $0
+	dbsprite   2,   1, 4, 4, $03, $0
+	dbsprite  -4,   2, 4, 4, $04, $0
+	dbsprite  -3,   2, 4, 4, $05, $0
+	dbsprite   1,   2, 4, 4, $06, $0
+	dbsprite   2,   2, 4, 4, $07, $0
+
+.OAMData_IceBlock3:
+	dbsprite  -4,   0, 4, 4, $00, $0
+	dbsprite  -3,   0, 4, 4, $01, $0
+	dbsprite   1,   0, 4, 4, $02, $0
+	dbsprite   2,   0, 4, 4, $03, $0
+	dbsprite  -4,   1, 4, 4, $04, $0
+	dbsprite  -3,   1, 4, 4, $05, $0
+	dbsprite   1,   1, 4, 4, $06, $0
+	dbsprite   2,   1, 4, 4, $07, $0
+	dbsprite  -3,   2, 0, 4, $08, $0
+	dbsprite  -2,   2, 0, 4, $09, $0
+	dbsprite  -1,   2, 0, 4, $0a, $0
+	dbsprite   0,   2, 0, 4, $0b, $0
+	dbsprite   1,   2, 0, 4, $0c, $0
+	dbsprite   2,   2, 0, 4, $0d, $0
+
+.OAMData_IceBlock4:
+	dbsprite  -4,  -1, 4, 4, $00, $0
+	dbsprite  -3,  -1, 4, 4, $01, $0
+	dbsprite   1,  -1, 4, 4, $02, $0
+	dbsprite   2,  -1, 4, 4, $03, $0
+	dbsprite  -4,   0, 4, 4, $04, $0
+	dbsprite  -3,   0, 4, 4, $05, $0
+	dbsprite   1,   0, 4, 4, $06, $0
+	dbsprite   2,   0, 4, 4, $07, $0
+	dbsprite  -3,   1, 0, 4, $08, $0
+	dbsprite  -2,   1, 0, 4, $09, $0
+	dbsprite  -1,   1, 0, 4, $0a, $0
+	dbsprite   0,   1, 0, 4, $0b, $0
+	dbsprite   1,   1, 0, 4, $0c, $0
+	dbsprite   2,   1, 0, 4, $0d, $0
+	dbsprite  -3,   2, 0, 4, $0e, $0
+	dbsprite  -2,   2, 0, 4, $0f, $0
+	dbsprite  -1,   2, 0, 4, $10, $0
+	dbsprite   0,   2, 0, 4, $11, $0
+	dbsprite   1,   2, 0, 4, $12, $0
+	dbsprite   2,   2, 0, 4, $13, $0
+
+.OAMData_IceBlock5:
+	dbsprite  -2,  -4, 4, 4, $14, $0
+	dbsprite  -1,  -4, 4, 4, $15, $0
+	dbsprite   0,  -4, 4, 4, $16, $0
+	dbsprite  -3,  -3, 4, 4, $17, OAM_PRIO
+	dbsprite  -2,  -3, 4, 4, $18, OAM_PRIO
+	dbsprite  -1,  -3, 4, 4, $19, OAM_PRIO
+	dbsprite   0,  -3, 4, 4, $1a, OAM_PRIO
+	dbsprite   1,  -3, 4, 4, $1b, OAM_PRIO
+	dbsprite  -3,  -2, 0, 4, $1c, $0
+	dbsprite  -2,  -2, 0, 4, $1d, OAM_PRIO
+	dbsprite  -1,  -2, 0, 4, $1e, OAM_PRIO
+	dbsprite   0,  -2, 0, 4, $1f, OAM_PRIO
+	dbsprite   1,  -2, 0, 4, $20, OAM_PRIO
+	dbsprite   2,  -2, 0, 4, $21, $0
+	dbsprite  -4,  -1, 4, 4, $22, $0
+	dbsprite  -3,  -1, 4, 4, $23, OAM_PRIO
+	dbsprite  -2,  -1, 4, 4, $24, OAM_PRIO
+	dbsprite  -1,  -1, 4, 4, $25, OAM_PRIO
+	dbsprite   0,  -1, 4, 4, $26, OAM_PRIO
+	dbsprite   1,  -1, 4, 4, $27, OAM_PRIO
+	dbsprite   2,  -1, 4, 4, $28, $0
+	dbsprite  -4,   0, 4, 4, $29, $0
+	dbsprite  -3,   0, 4, 4, $2a, OAM_PRIO
+	dbsprite  -2,   0, 4, 4, $2b, OAM_PRIO
+	dbsprite  -1,   0, 4, 4, $2c, OAM_PRIO
+	dbsprite   0,   0, 4, 4, $2d, OAM_PRIO
+	dbsprite   1,   0, 4, 4, $2e, OAM_PRIO
+	dbsprite   2,   0, 4, 4, $2f, $0
+	dbsprite  -3,   1, 0, 4, $08, $0
+	dbsprite  -2,   1, 0, 4, $30, $0
+	dbsprite  -1,   1, 0, 4, $31, $0
+	dbsprite   0,   1, 0, 4, $32, $0
+	dbsprite   1,   1, 0, 4, $33, $0
+	dbsprite   2,   1, 0, 4, $0d, $0
+	dbsprite  -3,   2, 0, 4, $0e, $0
+	dbsprite  -2,   2, 0, 4, $0f, $0
+	dbsprite  -1,   2, 0, 4, $10, $0
+	dbsprite   0,   2, 0, 4, $34, $0
+	dbsprite   1,   2, 0, 4, $12, $0
+	dbsprite   2,   2, 0, 4, $13, $0
+
+.OAMData_BoilBubbles:
+	dbsprite  -2,  -1, 2, 4, $00, $0
+	dbsprite  -1,   0, 4, 6, $00, $0
+	dbsprite   0,  -1, 5, 0, $00, $0
+	dbsprite  -1,  -2, 3, 1, $00, $0
+
+.OAMData_AcidDrip3:
+	dbsprite  -1,  -1, 4, 0, $02, $0
+	dbsprite  -1,   0, 4, 0, $01, $0
+	dbsprite  -1,   1, 4, 0, $00, $0
+
+.OAMData_AcidDrip2:
+	dbsprite  -1,  -1, 4, 0, $02, $0
+	dbsprite  -1,   0, 4, 0, $00, $0

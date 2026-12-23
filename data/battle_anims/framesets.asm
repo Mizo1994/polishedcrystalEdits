@@ -524,6 +524,29 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_WATER_SHURIKEN_1,  8
 	battleoamframe BATTLEANIMOAMSET_WATER_SHURIKEN_2,  8
 	battleoamframe BATTLEANIMOAMSET_WATER_SHURIKEN_3,  8
+	; Crystal Bolt's shards (see CRYSTAL_SHARD_FRAME)
+	battleoamframe BATTLEANIMOAMSET_CRYSTAL_SHARD_1,  8
+	battleoamframe BATTLEANIMOAMSET_CRYSTAL_SHARD_2,  8
+	battleoamframe BATTLEANIMOAMSET_CRYSTAL_SHARD_3,  8
+	; Freeze-Dry's ice block (see ICE_BLOCK_FRAME)
+	battleoamframe BATTLEANIMOAMSET_ICE_BLOCK_1,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_BLOCK_2,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_BLOCK_3,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_BLOCK_4,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_BLOCK_5,  8
+	; Boil's clusters of bubbles (see BOIL_BUBBLES_FRAME)
+	battleoamframe BATTLEANIMOAMSET_BOIL_BUBBLES,  8
+	; Crystal Bolt's crystals once they stick (see CRYSTAL_UPRIGHT_FRAME)
+	battleoamframe BATTLEANIMOAMSET_CRYSTAL_UPRIGHT_1,  8
+	battleoamframe BATTLEANIMOAMSET_CRYSTAL_UPRIGHT_2,  8
+	battleoamframe BATTLEANIMOAMSET_CRYSTAL_UPRIGHT_3,  8
+	; Steel Eater's drips and smoke (see ACID_DRIP_FRAME and CORROSION_SMOKE_FRAME)
+	battleoamframe BATTLEANIMOAMSET_14,  8
+	battleoamframe BATTLEANIMOAMSET_ACID_DRIP_2,  8
+	battleoamframe BATTLEANIMOAMSET_ACID_DRIP_3,  8
+	battleoamframe BATTLEANIMOAMSET_20,  8
+	battleoamframe BATTLEANIMOAMSET_21,  8
+	battleoamframe BATTLEANIMOAMSET_1B,  8
 
 .Frameset_SmallRockStarHeart:
 	battleoamframe BATTLEANIMOAMSET_0F,  8

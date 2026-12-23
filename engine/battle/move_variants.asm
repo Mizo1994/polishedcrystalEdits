@@ -114,6 +114,10 @@ INCLUDE "data/pokemon/water_shuriken_users.asm"
 INCLUDE "data/pokemon/air_cutter_users.asm"
 INCLUDE "data/pokemon/eerie_spell_users.asm"
 INCLUDE "data/pokemon/power_trick_users.asm"
+INCLUDE "data/pokemon/boil_users.asm"
+INCLUDE "data/pokemon/freeze_dry_users.asm"
+INCLUDE "data/pokemon/steel_eater_users.asm"
+INCLUDE "data/pokemon/crystal_bolt_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -425,6 +429,13 @@ CheckUserIsWaterShurikenUser::
 ; Preserves bc, de and hl.
 	push hl
 	ld hl, WaterShurikenUsers
+	jr _CheckMoveUserInList
+
+CheckUserIsFreezeDryUser::
+; Carry if the user's Flamethrower is Freeze-Dry (high critical hit ratio).
+; Preserves bc, de and hl.
+	push hl
+	ld hl, FreezeDryUsers
 	jr _CheckMoveUserInList
 
 CheckUserIsAirCutterUser::
@@ -804,6 +815,18 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp BELLY_DRUM
 	call z, .PowerTrick
+	ld a, [wNamedObjectIndex]
+	cp MOONBLAST
+	call z, .Boil
+	ld a, [wNamedObjectIndex]
+	cp FLAMETHROWER
+	call z, .FreezeDry
+	ld a, [wNamedObjectIndex]
+	cp EXTRASENSORY
+	call z, .SteelEater
+	ld a, [wNamedObjectIndex]
+	cp DREAM_EATER
+	call z, .CrystalBolt
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -1270,6 +1293,44 @@ AdjustBattleMoveType:
 	lb de, EFFECT_EERIE_SPELL, 100
 	jp .SetEffect
 
+.Boil:
+; Moonblast's slot used as Boil: weaker, but lowers Special Defense 50% of the time.
+; It's also super effective against Water (see AdjustTypeMultiplier).
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], BOIL_POWER
+	lb de, EFFECT_SP_DEF_DOWN_HIT, 50
+	jp .SetEffect
+
+.FreezeDry:
+; Flamethrower's slot used as Freeze-Dry: weaker, with no added effect. It's also
+; super effective against Water (see AdjustTypeMultiplier), with a high critical hit
+; ratio (see CheckHighCritMove).
+	push de
+	lb de, EFFECT_NORMAL_HIT, FREEZE_DRY_POWER
+	jp .SetEffectAndPower
+
+.SteelEater:
+; Extrasensory's slot used as Steel Eater: weaker, but lowers Defense and Special
+; Defense 10% of the time. It's also super effective against Steel (see
+; AdjustTypeMultiplier). The other variant is Glitzy Glow.
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], STEEL_EATER_POWER
+	lb de, EFFECT_STEEL_EATER, 10
+	jp .SetEffect
+
+.CrystalBolt:
+; Dream Eater's slot used as Crystal Bolt: a weaker, plain hit that works on awake
+; targets. It uses the higher of the user's offensive stats (see
+; CheckCrystalBoltUsesAttack) and is super effective against Ground (see
+; AdjustTypeMultiplier).
+	push de
+	lb de, EFFECT_CRYSTAL_BOLT, CRYSTAL_BOLT_POWER
+	jp .SetEffectAndPower
+
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
 ; critical hit (see AddHighCritStages). Preserves de.
@@ -1712,6 +1773,18 @@ MoveStatVariants:
 	db BELLY_DRUM
 	dw PowerTrickUsers
 	db PSYCHIC, 0
+	db MOONBLAST
+	dw BoilUsers
+	db FIRE, 100
+	db FLAMETHROWER
+	dw FreezeDryUsers
+	db ICE, 0
+	db EXTRASENSORY
+	dw SteelEaterUsers
+	db POISON, 100
+	db DREAM_EATER
+	dw CrystalBoltUsers
+	db ELECTRIC, 0
 	db 0
 
 GetMoveVariantStats::
@@ -1904,6 +1977,174 @@ CheckUserIsWorkUpUser::
 	ld hl, WorkUpUsers
 	jmp GetSpeciesAndFormIndexFromHL
 
+SuperEffectiveMoves:
+; Moves that are super effective against a type whatever the type chart says.
+; move, its type for the variant, defending type
+	db MOONBLAST,    FIRE,     WATER  ; Boil
+	db FLAMETHROWER, ICE,      WATER  ; Freeze-Dry
+	db EXTRASENSORY, POISON,   STEEL  ; Steel Eater
+	db DREAM_EATER,  ELECTRIC, GROUND ; Crystal Bolt
+	db 0 ; end
+
+AdjustTypeMultiplier::
+; Change a type chart entry that applies to the current move.
+; input: a = multiplier, d = the move's type, e = defending type
+; output: a = new multiplier. Preserves bc, de and hl.
+	push hl
+	push bc
+	ld c, a
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	ld b, a
+	ld hl, SuperEffectiveMoves
+.loop
+	ld a, [hli]
+	and a
+	jr z, .check_flying
+	cp b
+	ld a, [hli]
+	jr nz, .next
+	cp d
+	jr nz, .next
+	ld a, [hl]
+	cp e
+	jr z, .super_effective
+.next
+	inc hl
+	jr .loop
+
+.super_effective
+	ld c, SUPER_EFFECTIVE
+	jr .done
+
+.check_flying
+	ld a, c
+	cp SUPER_EFFECTIVE
+	jr nz, .done
+	farcall CheckFlyingWeaknessRemoved
+	jr z, .done
+	ld c, EFFECTIVE
+.done
+	ld a, c
+	pop bc
+	pop hl
+	ret
+
+GetSpecialAttackStat::
+; output: hl = the stat that a special move uses, on the player's side. That's
+; Special Attack, or maybe Attack for Crystal Bolt. Preserves bc and de.
+	call CheckCrystalBoltUsesAttack
+	ld hl, wBattleMonSpAtk
+	ret nc
+	ld hl, wBattleMonAttack
+	ret
+
+GetSpecialAttackLevels::
+; output: hl = the player's and de = the enemy's stat stages for a special move's
+; attacking stat (see GetSpecialAttackStat). Preserves bc.
+	call CheckCrystalBoltUsesAttack
+	ld hl, wPlayerSAtkLevel
+	ld de, wEnemySAtkLevel
+	ret nc
+	ld hl, wPlayerAtkLevel
+	ld de, wEnemyAtkLevel
+	ret
+
+CheckCrystalBoltUsesAttack:
+; Carry if the current move is Crystal Bolt and the user's Attack is higher than
+; its Special Attack, stat stages included. Preserves bc, de and hl. Doesn't use
+; Multiply because the damage being calculated is kept in its buffers.
+	push hl
+	push de
+	push bc
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	sub EFFECT_CRYSTAL_BOLT
+	and a ; clears carry
+	jr nz, .done
+
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerAtkLevel
+	ld de, wPlayerSAtkLevel
+	jr z, .got_levels
+	ld hl, wEnemyAtkLevel
+	ld de, wEnemySAtkLevel
+.got_levels
+	; To compare Attack * b/c with Special Attack * d/e, compare
+	; Attack * (b * e) with Special Attack * (d * c)
+	ld a, [hl]
+	call .GetStageMultiplier
+	push bc
+	ld a, [de]
+	call .GetStageMultiplier
+	ld d, b
+	ld e, c
+	pop bc
+	xor a
+.multiply_b_e
+	add e
+	dec b
+	jr nz, .multiply_b_e
+	ld b, a
+	xor a
+.multiply_d_c
+	add c
+	dec d
+	jr nz, .multiply_d_c
+	push af
+	ld a, b
+	ld hl, wBattleMonAttack
+	call .MultiplyStat
+	ld d, h
+	ld e, l
+	pop af
+	ld hl, wBattleMonSpAtk
+	call .MultiplyStat
+	; carry if hl (Special Attack) < de (Attack)
+	ld a, l
+	sub e
+	ld a, h
+	sbc d
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+.GetStageMultiplier:
+; input: a = stat stage (7 = neutral)
+; output: b/c = its multiplier, 2/8 to 8/2. Preserves de and hl.
+	lb bc, 2, 2
+	sub 7
+	ret z
+	jr c, .lowered
+	add b
+	ld b, a
+	ret
+.lowered
+	cpl
+	inc a
+	add c
+	ld c, a
+	ret
+
+.MultiplyStat:
+; input: hl = stat on the player's side, a = factor (1-64)
+; output: hl = the user's stat * a. Preserves de.
+	push af
+	call GetUserMonAttr
+	pop af
+	ld b, [hl]
+	inc hl
+	ld c, [hl]
+	ld hl, 0
+.add
+	add hl, bc
+	dec a
+	jr nz, .add
+	ret
+
 PartnerMoves:
 ; Let's Go partner moves. Their names, types and accuracies are in
 ; MoveNameVariants and MoveStatVariants. In the order of
@@ -2052,7 +2293,7 @@ CheckHighCritMove::
 ; slot does only as Aeroblast; Drill Peck's slot does, except as Meteor Mash or
 ; Raging Bull; Flame Charge's slot does only as Esper Wing; Mud-Slap's slot
 ; does only as Twin Beam; Icicle Crash's slot does only as Blaze Kick;
-; Acid's slot does only as Air Cutter;
+; Acid's slot does only as Air Cutter; Flamethrower's slot does only as Freeze-Dry;
 ; Ceaseless Edge's slot does, except as Focus Punch.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
@@ -2064,6 +2305,8 @@ CheckHighCritMove::
 	jmp z, CheckUserIsBlazeKickUser
 	cp ACID
 	jmp z, CheckUserIsAirCutterUser
+	cp FLAMETHROWER
+	jmp z, CheckUserIsFreezeDryUser
 	cp PETAL_DANCE_AEROBLAST
 	jmp z, CheckUserIsAeroblastUser
 	call CheckUserMoveIsPartnerMove
@@ -2862,16 +3105,27 @@ GetTempMonMovePower::
 	jp z, .variant
 	cp BUG_BITE
 	ld b, FLIP_TURN_POWER
-	jr z, .variant
+	jp z, .variant
 	cp FEINT_ATTACK
 	ld b, FLOWER_TRICK_POWER
-	jr z, .variant
+	jp z, .variant
 	cp ICICLE_SPEAR
 	ld b, WATER_SHURIKEN_POWER
-	jr z, .variant
+	jp z, .variant
 	cp ACID
 	ld b, AIR_CUTTER_POWER
+	jp z, .variant
+	cp MOONBLAST
+	ld b, BOIL_POWER
+	jp z, .variant
+	cp FLAMETHROWER
+	ld b, FREEZE_DRY_POWER
 	jr z, .variant
+	cp DREAM_EATER
+	ld b, CRYSTAL_BOLT_POWER
+	jr z, .variant
+	cp EXTRASENSORY
+	jr z, .extrasensory
 	cp HYDRO_PUMP_ARMOR_CANNON
 	jr z, .hydro_pump
 	cp PETAL_DANCE_AEROBLAST
@@ -2889,6 +3143,12 @@ GetTempMonMovePower::
 	ld a, d
 	cp FIGHTING ; Stone Axe is as strong as Ceaseless Edge
 	ld b, FOCUS_PUNCH_POWER
+	jr z, .variant
+	jr .base
+.extrasensory
+	ld a, d
+	cp POISON ; Glitzy Glow is as strong as Extrasensory
+	ld b, STEEL_EATER_POWER
 	jr z, .variant
 	jr .base
 .hydro_pump
@@ -3291,6 +3551,14 @@ MoveNameVariants:
 	dw StrengthSapUsers, .StrengthSap
 	db BELLY_DRUM
 	dw PowerTrickUsers, .PowerTrick
+	db MOONBLAST
+	dw BoilUsers, .Boil
+	db FLAMETHROWER
+	dw FreezeDryUsers, .FreezeDry
+	db EXTRASENSORY
+	dw SteelEaterUsers, .SteelEater
+	db DREAM_EATER
+	dw CrystalBoltUsers, .CrystalBolt
 	db CAPTIVATE
 	dw EerieImpulseUsers, .EerieImpulse
 	db BULK_UP
@@ -3372,6 +3640,10 @@ MoveNameVariants:
 .TripleArrows: db "TripleArrows@"
 .HighHorsepower: db "HiHorsePower@"
 .ArmorCannon: db "Armor Cannon@"
+.Boil:        db "Boil@"
+.FreezeDry:   db "Freeze-Dry@"
+.SteelEater:  db "Steel Eater@"
+.CrystalBolt: db "Crystal Bolt@"
 .EerieSpell:  db "Eerie Spell@"
 .BitterBlade: db "Bitter Blade@"
 .FireFang:    db "Fire Fang@"
@@ -3983,6 +4255,26 @@ GetBellyDrumFormIndex::
 	ld hl, PowerTrickUsers
 	jmp GetListMovesFormIndex
 
+GetMoonblastFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Moonblast, 1 Boil.
+	ld hl, BoilUsers
+	jmp GetListMovesFormIndex
+
+GetFlamethrowerFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Flamethrower, 1 Freeze-Dry.
+	ld hl, FreezeDryUsers
+	jmp GetListMovesFormIndex
+
+GetExtrasensoryFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Extrasensory, 1 Steel Eater.
+	ld hl, SteelEaterUsers
+	jmp GetListMovesFormIndex
+
+GetDreamEaterFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Dream Eater, 1 Crystal Bolt.
+	ld hl, CrystalBoltUsers
+	jmp GetListMovesFormIndex
+
 GetCaptivateFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Captivate, 1 Eerie Impulse.
 	ld hl, EerieImpulseUsers
@@ -4247,6 +4539,22 @@ CheckBattleAnimSubstitution::
 	cp BELLY_DRUM
 	ld de, ANIM_POWER_TRICK
 	ld hl, PowerTrickUsers
+	jp z, .check_species_list
+	cp MOONBLAST
+	ld de, ANIM_BOIL
+	ld hl, BoilUsers
+	jp z, .check_species_list
+	cp FLAMETHROWER
+	ld de, ANIM_FREEZE_DRY
+	ld hl, FreezeDryUsers
+	jp z, .check_species_list
+	cp EXTRASENSORY
+	ld de, ANIM_STEEL_EATER
+	ld hl, SteelEaterUsers
+	jp z, .check_species_list
+	cp DREAM_EATER
+	ld de, ANIM_CRYSTAL_BOLT
+	ld hl, CrystalBoltUsers
 	jp z, .check_species_list
 	cp HEAL_BELL
 	ld de, ANIM_AROMATHERAPY

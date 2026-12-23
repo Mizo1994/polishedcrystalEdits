@@ -5062,3 +5062,258 @@ BattleAnim2_PowerTrick:
 	anim_obj ANIM_OBJ_GLIMMER, 68, 100, $0
 	anim_wait 32
 	anim_ret
+
+BattleAnim2_Boil:
+	; Moonblast's slot for Boil users: the target simmers in rising heat. Bubbles
+	; start slow and few, then come faster and thicker, turning from blue to red,
+	; until it's at a full boil. The bubbling sound speeds up along with them.
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_GREY_SMOKE
+	anim_3gfx ANIM_GFX_FIRE, ANIM_GFX_BUBBLE, ANIM_GFX_SMOKE_PUFF
+	anim_obj ANIM_OBJ_BOIL_FLAME, 120, 72, $0
+	anim_obj ANIM_OBJ_BOIL_FLAME, 144, 72, $0
+	anim_wait 20
+	; the first bubbles
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_BOIL_BUBBLE, 128, 72, $8
+	anim_wait 22
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_BOIL_BUBBLE, 144, 72, $8
+	anim_wait 20
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_BOIL_BUBBLE, 118, 72, $a
+	anim_wait 18
+	; simmering
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BOILING_1
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_BOIL_BUBBLE, 136, 72, $10
+	anim_wait 16
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_BOIL_BUBBLE, 122, 72, $10
+	anim_wait 14
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BOILING_2
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_BOIL_BIG_BUBBLE, 146, 72, $12
+	anim_wait 12
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_BOIL_BUBBLE, 130, 72, $16
+	anim_wait 11
+	; the target turns red and starts to shake
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_HEAT_STREAK
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+	anim_call .Bubbling
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BOILING_3
+	anim_call .Bubbling
+	; a full boil
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BOILING_4
+	anim_bgeffect ANIM_BG_HEAT_OVERLAY, $0, $0, $0
+	anim_call .FullBoil
+	anim_call .FullBoil
+	anim_call .FullBoil
+	anim_clearobjs
+	anim_incbgeffect ANIM_BG_HEAT_OVERLAY
+.steam
+	anim_obj ANIM_OBJ_SCALD_STEAM, 120, 48, $30
+	anim_wait 4
+	anim_obj ANIM_OBJ_SCALD_STEAM, 144, 38, $30
+	anim_wait 4
+	anim_obj ANIM_OBJ_SCALD_STEAM, 132, 56, $30
+	anim_wait 4
+	anim_loop 3, .steam
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_DEFAULT
+	anim_wait 28
+	anim_ret
+
+.Bubbling:
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_BOIL_BIG_BUBBLE, 118, 72, $1c
+	anim_wait 5
+	anim_obj ANIM_OBJ_BOIL_BUBBLE, 140, 72, $1e
+	anim_wait 5
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_BOIL_BIG_BUBBLE, 128, 72, $a0
+	anim_wait 5
+	anim_obj ANIM_OBJ_BOIL_BIG_BUBBLE, 148, 72, $20
+	anim_wait 4
+	anim_ret
+
+.FullBoil:
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+.boiling
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_BOIL_BIG_BUBBLE, 132, 72, $30
+	anim_wait 2
+	anim_obj ANIM_OBJ_BOIL_BIG_BUBBLE, 116, 72, $b8
+	anim_wait 3
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_BOIL_BIG_BUBBLE, 146, 72, $bc
+	anim_wait 2
+	anim_obj ANIM_OBJ_BOIL_BIG_BUBBLE, 120, 72, $34
+	anim_wait 3
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_BOIL_BIG_BUBBLE, 130, 72, $bc
+	anim_wait 2
+	anim_obj ANIM_OBJ_BOIL_BIG_BUBBLE, 148, 72, $30
+	anim_wait 2
+	anim_obj ANIM_OBJ_BOIL_BIG_BUBBLE, 138, 72, $b4
+	anim_wait 3
+	anim_loop 2, .boiling
+	anim_ret
+
+BattleAnim2_FreezeDry:
+	; Flamethrower's slot for Freeze-Dry users: a freezing mist blows over the
+	; target, ice crystals rise around it and freeze it solid, then the ice shatters
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ICE
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_ICE_BLOCK
+	anim_3gfx ANIM_GFX_ICE, ANIM_GFX_HAZE, ANIM_GFX_ICE_BLOCK
+	anim_sound 6, 2, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 80, $4
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 96, $4
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 88, $4
+	anim_wait 8
+	anim_obj ANIM_OBJ_ICE_BLOCK, 132, 44, $0
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_ICE
+.grow
+	anim_sound 6, 2, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 80, $4
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 96, $4
+	anim_wait 4
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 88, $4
+	anim_wait 4
+	anim_loop 4, .grow
+	anim_wait 8
+	; frozen solid
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_FLASH_WHITE, $0, $4, $1
+	anim_sound 0, 1, SFX_GLASS_TING
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_FROZEN
+	anim_obj ANIM_OBJ_ICE_BLOCK, 132, 44, $1
+	anim_wait 24
+	anim_sound 0, 1, SFX_SHINE
+	anim_wait 40
+	; shatter
+	anim_clearobjs
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_ICE
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $1
+	anim_sound 0, 1, SFX_GLASS_TING_2
+	anim_obj ANIM_OBJ_ICE_SPLASH, 128, 60, $28
+	anim_obj ANIM_OBJ_ICE_SPLASH, 128, 60, $9c
+	anim_obj ANIM_OBJ_ICE_SPLASH, 136, 44, $5c
+	anim_obj ANIM_OBJ_ICE_SPLASH, 136, 44, $e8
+	anim_obj ANIM_OBJ_ICE_SPLASH, 132, 52, $d0
+	anim_obj ANIM_OBJ_ICE_SPLASH, 116, 40, $5c
+	anim_obj ANIM_OBJ_ICE_SPLASH, 148, 40, $28
+	anim_obj ANIM_OBJ_ICE_SPLASH, 116, 60, $9c
+	anim_obj ANIM_OBJ_ICE_SPLASH, 148, 60, $e8
+	anim_wait 36
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_DEFAULT
+	anim_ret
+
+BattleAnim2_SteelEater:
+	; Extrasensory's slot for Steel Eater users: purple and green acid splashes over
+	; the target, which shines like steel until the acid eats through it. It runs
+	; down the target while smoke rises from the corrosion.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ACCURACY
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_GASTRO_ACID
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_CHARRED
+	anim_3gfx ANIM_GFX_POISON, ANIM_GFX_ACID_DRIP, ANIM_GFX_SMOKE_PUFF
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_METALLIC
+	anim_sound 0, 1, SFX_SHINE
+	anim_wait 24
+.spit
+	anim_sound 6, 2, SFX_SLUDGE_BOMB
+	anim_obj ANIM_OBJ_ACID, 64, 92, $10
+	anim_wait 6
+	anim_sound 6, 2, SFX_SLUDGE_BOMB
+	anim_obj ANIM_OBJ_ACID_GREEN, 64, 92, $10
+	anim_wait 6
+	anim_loop 3, .spit
+	; the acid starts to run down as soon as it touches the target: one bubble, then
+	; it sizzles
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_ACID_DRIP, 128, 50, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_ACID_DRIP_GREEN, 138, 54, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_CORRODE
+	anim_call .Corrode
+	anim_call .Corrode
+	anim_call .Corrode
+	anim_call .Corrode
+	anim_wait 36
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_DEFAULT
+	anim_wait 4
+	anim_ret
+
+.Corrode:
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_ACCURACY
+	anim_obj ANIM_OBJ_ACID_DRIP, 121, 54, $0
+	anim_obj ANIM_OBJ_CORROSION_SMOKE, 138, 48, $12
+	anim_wait 6
+	anim_obj ANIM_OBJ_SLUDGE_GREEN, 124, 72, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_ACID_DRIP_GREEN, 134, 50, $0
+	anim_obj ANIM_OBJ_CORROSION_SMOKE, 122, 52, $15
+	anim_wait 6
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_GASTRO_ACID
+	anim_obj ANIM_OBJ_ACID_DRIP, 143, 56, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_SLUDGE, 142, 72, $0
+	anim_obj ANIM_OBJ_CORROSION_SMOKE, 148, 50, $14
+	anim_wait 6
+	anim_obj ANIM_OBJ_ACID_DRIP_GREEN, 127, 58, $0
+	anim_wait 6
+	anim_ret
+
+BattleAnim2_CrystalBolt:
+	; Dream Eater's slot for Crystal Bolt users: three glinting crystals float up
+	; around the user, shoot at the target and stick in it upright. Then each one is
+	; struck by blue lightning.
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_CRYSTAL
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_BLUE_BOLT
+	anim_2gfx ANIM_GFX_CRYSTAL_SHARD, ANIM_GFX_LIGHTNING
+	anim_bgp $1b
+	anim_sound 0, 0, SFX_METRONOME
+	anim_obj ANIM_OBJ_CRYSTAL_SHARD, 20, 104, 116
+	anim_wait 8
+	anim_obj ANIM_OBJ_CRYSTAL_SHARD, 44, 96, 132
+	anim_wait 8
+	anim_obj ANIM_OBJ_CRYSTAL_SHARD, 68, 96, 148
+	anim_wait 52
+	anim_sound 6, 2, SFX_SHINE
+	anim_incobj 3
+	anim_wait 11
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_wait 3
+	anim_sound 6, 2, SFX_SHINE
+	anim_incobj 2
+	anim_wait 11
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_wait 3
+	anim_sound 6, 2, SFX_SHINE
+	anim_incobj 1
+	anim_wait 12
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_wait 24
+	; the lightning strikes the crystals
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $6, $a
+	anim_sound 0, 1, SFX_THUNDER
+	anim_obj ANIM_OBJ_CRYSTAL_THUNDER2, 108, 54, $0
+	anim_wait 18
+	anim_sound 0, 1, SFX_THUNDER
+	anim_obj ANIM_OBJ_CRYSTAL_THUNDER1, 132, 50, $0
+	anim_wait 18
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+	anim_sound 0, 1, SFX_THUNDER
+	anim_obj ANIM_OBJ_CRYSTAL_THUNDER3, 156, 54, $0
+	anim_wait 48
+	anim_bgp $e4
+	anim_ret

@@ -584,6 +584,32 @@ SpecialDefenseDownHit:
 	posthiteffects
 	endmove
 
+SteelEater:
+; Extrasensory's slot for Steel Eater users
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	; A single effect chance triggers both stats
+	effectchance
+	loweroppstathit DEFENSE
+	loweroppstathit SP_DEFENSE
+	posthiteffects
+	endmove
+
 AccuracyDownHit:
 	checkobedience
 	usedmovetext

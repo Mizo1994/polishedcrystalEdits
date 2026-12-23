@@ -1031,6 +1031,7 @@ endc
 	learnset 23, FEINT_ATTACK
 	learnset 26, HEX
 	learnset 28, AURORA_BEAM
+	learnset 30, FLAMETHROWER ; Freeze-Dry
 	learnset 31, EXTRASENSORY
 	learnset 34, SAFEGUARD
 	learnset 36, ICE_BEAM
@@ -1076,6 +1077,7 @@ endc
 	learnset 17, ICE_SHARD_BULLET_PUNCH
 	learnset 32, AURORA_BEAM
 	learnset 40, STRANGE_STEAM ; Freezing Glare (non-canon)
+	learnset 45, FLAMETHROWER ; Freeze-Dry
 	learnset 50, BLIZZARD
 	learnset 60, MOONBLAST
 
@@ -1951,6 +1953,7 @@ endc
 	learnset 27, MEGA_DRAIN
 	learnset 29, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Scent → event move
 	learnset 30, TRICK ; Strength Sap (egg move)
+	learnset 33, EXTRASENSORY ; Steel Eater
 	learnset 35, HEALINGLIGHT ; Gastro Acid → new move
 	learnset 39, POWER_WHIP_WOOD_HAMMER
 	learnset 41, POISON_JAB
@@ -1975,6 +1978,7 @@ endc
 	learnset 30, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Scent → event move
 	learnset 34, HEALINGLIGHT ; Gastro Acid → new move
 	learnset 34, TRICK ; Strength Sap (egg or TM move of its line)
+	learnset 36, EXTRASENSORY ; Steel Eater
 	learnset 40, POWER_WHIP_WOOD_HAMMER
 	learnset 44, POISON_JAB
 	learnset 48, OVERHEAT_LEAF_DRACO
@@ -1991,6 +1995,7 @@ endc
 	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 32, SUCKER_PUNCH ; Leaf Storm → prior move
+	learnset 36, EXTRASENSORY ; Steel Eater
 	learnset 38, TRICK ; Strength Sap (egg or TM move of its line)
 	learnset 39, POWER_WHIP_WOOD_HAMMER
 	learnset 44, SWORDS_DANCE ; Leaf Blade → prior move
@@ -2015,6 +2020,7 @@ endc
 	learnset 31, POISON_JAB
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 34, VENOSHOCK ; Brine → tutor move
+	learnset 36, EXTRASENSORY ; Steel Eater
 	learnset 37, SCREECH
 	learnset 38, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 40, HEX
@@ -2037,6 +2043,7 @@ endc
 	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 36, VENOSHOCK ; Brine → tutor move
 	learnset 36, DIG_PHANTOM_FORCE_DIVE
+	learnset 37, EXTRASENSORY ; Steel Eater
 	learnset 38, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 40, SCREECH
 	learnset 44, HEX
@@ -2138,6 +2145,7 @@ endc
 	learnset 26, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 28, SANDSTORM ; Stealth Rock → TM move
 	learnset 30, ROCK_SLIDE ; Rock Blast → TM move
+	learnset 32, DREAM_EATER ; Crystal Bolt
 	learnset 34, WILD_CHARGE ; Discharge → new move
 	learnset 36, EXPLOSION
 	learnset 40, DOUBLE_EDGE
@@ -2162,6 +2170,7 @@ endc
 	learnset 24, ROCK_BLAST ; Self-Destruct → Rock Blast
 	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 30, SANDSTORM ; Stealth Rock → TM move
+	learnset 32, DREAM_EATER ; Crystal Bolt
 	learnset 34, ROCK_SLIDE ; Rock Blast → TM move
 	learnset 40, WILD_CHARGE ; Discharge → new move
 	learnset 44, EXPLOSION
@@ -2189,6 +2198,7 @@ endc
 	learnset 24, ROCK_BLAST ; Self-Destruct → Rock Blast
 	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 30, SANDSTORM ; Stealth Rock → TM move
+	learnset 32, DREAM_EATER ; Crystal Bolt
 	learnset 34, ROCK_SLIDE ; Rock Blast → TM move
 	learnset 40, WILD_CHARGE ; Discharge → new move
 	learnset 44, EXPLOSION
@@ -2624,6 +2634,7 @@ endc
 	learnset 26, FEINT_ATTACK ; Fling → new move
 	learnset 29, SLUDGE_BOMB
 	learnset 32, SCARY_FACE_STRING_SHOT ; Sludge Wave → egg move
+	learnset 35, EXTRASENSORY ; Steel Eater
 	learnset 37, SCREECH
 	learnset 40, GUNK_SHOT
 	learnset 43, PAIN_SPLIT ; Acid Armor → HGSS tutor move
@@ -2648,6 +2659,7 @@ endc
 	learnset 29, KNOCK_OFF
 	learnset 30, TAUNT
 	learnset 32, CRUNCH
+	learnset 35, EXTRASENSORY ; Steel Eater
 	learnset 37, SCREECH
 	learnset 40, GUNK_SHOT
 	learnset 43, PAIN_SPLIT ; Acid Armor → HGSS tutor move
@@ -2672,6 +2684,7 @@ endc
 	learnset 26, FEINT_ATTACK ; Fling → new move
 	learnset 29, SLUDGE_BOMB
 	learnset 32, SCARY_FACE_STRING_SHOT ; Sludge Wave → egg move
+	learnset 35, EXTRASENSORY ; Steel Eater
 	learnset 37, SCREECH
 	learnset 38, SHADOW_CLAW
 	learnset 40, GUNK_SHOT
@@ -2698,6 +2711,7 @@ endc
 	learnset 29, KNOCK_OFF
 	learnset 30, TAUNT
 	learnset 32, CRUNCH
+	learnset 35, EXTRASENSORY ; Steel Eater
 	learnset 37, SCREECH
 	learnset 38, SHADOW_CLAW
 	learnset 40, GUNK_SHOT
@@ -3657,6 +3671,7 @@ endc
 	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 39, AVALANCHE
+	learnset 40, FLAMETHROWER ; Freeze-Dry
 	learnset 42, PSYSHOCK
 	learnset 44, BODY_SLAM
 	learnset 47, AMNESIA ; Spell Ward; new move
@@ -3686,6 +3701,7 @@ endc
 	learnset 33, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 36, SCREECH ; Discharge → Screech
 	learnset 39, SIGNAL_BEAM ; SIGNAL BEAM
+	learnset 40, DREAM_EATER ; Crystal Bolt
 	learnset 42, CROSS_CHOP ; Screech → new move
 	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 49, THUNDERBOLT
@@ -3707,6 +3723,7 @@ endc
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
 	learnset 26, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 29, FIRE_PUNCH_FIRE_FANG
+	learnset 33, MOONBLAST ; Boil
 	learnset 36, SUNNY_DAY ; Lava Plume → Sunny Day
 	learnset 42, FOCUS_BLAST ; Sunny Day → TM move
 	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
@@ -3802,6 +3819,7 @@ endc
 	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Raging Bull
 	learnset 36, FOUL_PLAY ; Body Press (TM move)
 	learnset 38, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	learnset 40, MOONBLAST ; Boil
 	learnset 41, ZEN_HEADBUTT
 	learnset 44, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 48, SWAGGER
@@ -3881,6 +3899,7 @@ endc
 	learnset 18, BODY_SLAM
 	learnset 22, RAIN_DANCE
 	learnset 27, PERISH_SONG
+	learnset 29, FLAMETHROWER ; Freeze-Dry
 	learnset 32, ICE_BEAM
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, DIG_PHANTOM_FORCE_DIVE
@@ -3988,6 +4007,7 @@ endc
 	learnset 33, THUNDER_WAVE_GLARE
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, SING_HYPNOSIS_SPORE
+	learnset 36, DREAM_EATER ; Crystal Bolt
 	learnset 37, THUNDERBOLT ; Discharge → TM move
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
 	learnset 45, THUNDER
@@ -4011,6 +4031,7 @@ endc
 	learnset 25, FLAME_CHARGE_ESPER_WING ; Fire Spin → TM move
 	learnset 29, SCARY_FACE_STRING_SHOT
 	learnset 30, LOW_KICK ; Sizzly Slide (LGPE move)
+	learnset 32, MOONBLAST ; Boil
 	learnset 33, SMOKESCREEN_FLASH ; Smog → new move
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, SING_HYPNOSIS_SPORE
@@ -4182,6 +4203,7 @@ endc
 	learnset 25, ACID ; Air Cutter
 	learnset 29, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 30, TAILWIND ; new move
+	learnset 33, FLAMETHROWER ; Freeze-Dry
 	learnset 36, AGILITY_ROCK_POLISH
 	learnset 40, CAPTIVATE
 	learnset 43, ICE_BEAM
@@ -4227,6 +4249,7 @@ endc
 	learnset 22, EXTRASENSORY ; Pluck → event move
 	learnset 25, ACID ; Air Cutter
 	learnset 29, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	learnset 33, DREAM_EATER ; Crystal Bolt
 	learnset 36, AGILITY_ROCK_POLISH ; Charge → Agility
 	learnset 40, SIGNAL_BEAM
 	learnset 43, THUNDERBOLT ; Agility → TM move
@@ -4275,6 +4298,7 @@ endc
 	learnset 22, EXTRASENSORY ; Endure → event move
 	learnset 25, ACID ; Air Cutter
 	learnset 29, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	learnset 33, MOONBLAST ; Boil
 	learnset 36, AGILITY_ROCK_POLISH ; Flamethrower → Agility
 	learnset 40, CAPTIVATE
 	learnset 43, FLAMETHROWER ; Safeguard → Flamethrower
@@ -5133,6 +5157,7 @@ endc
 	learnset 28, CAPTIVATE ; Eerie Impulse (egg move)
 	learnset 29, POWER_GEM
 	learnset 32, THUNDERBOLT ; Discharge → TM move
+	learnset 34, DREAM_EATER ; Crystal Bolt
 	learnset 36, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Cotton Guard
 	learnset 38, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 39, DAZZLINGLEAM ; Signal Beam → new move
@@ -5159,6 +5184,7 @@ endc
 	learnset 29, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 34, POWER_GEM
+	learnset 36, DREAM_EATER ; Crystal Bolt
 	learnset 38, THUNDERBOLT ; Discharge → TM move
 	learnset 40, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 43, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Cotton Guard
@@ -5184,6 +5210,7 @@ endc
 	learnset 29, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 35, POWER_GEM
 	learnset 36, CAPTIVATE ; Eerie Impulse (TM move)
+	learnset 38, DREAM_EATER ; Crystal Bolt
 	learnset 40, THUNDERBOLT ; Discharge → TM move
 	learnset 43, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 46, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Cotton Guard
@@ -6197,6 +6224,7 @@ endc
 	learnset 31, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 34, PAIN_SPLIT ; Lava Plume → HGSS tutor move
 	learnset 36, AMNESIA
+	learnset 38, MOONBLAST ; Boil
 	learnset 41, BODY_SLAM
 	learnset 43, FRESH_SNACK_RECOVER
 	learnset 48, FLAMETHROWER
@@ -6218,6 +6246,7 @@ endc
 	learnset 31, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 34, PAIN_SPLIT ; Lava Plume → HGSS tutor move
 	learnset 36, AMNESIA
+	learnset 41, MOONBLAST ; Boil
 	learnset 43, BODY_SLAM
 	learnset 47, FRESH_SNACK_RECOVER
 	learnset 50, PETAL_DANCE_AEROBLAST ; Heat Wave
@@ -6329,6 +6358,7 @@ endc
 	learnset 30, DIG_PHANTOM_FORCE_DIVE
 	learnset 32, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 34, ICE_BEAM
+	learnset 36, MOONBLAST ; Boil
 	learnset 38, SEED_BOMB ; Bullet Seed → tutor move
 	learnset 42, GUNK_SHOT ; Hydro Pump → new move
 	learnset 46, HYDRO_PUMP_ARMOR_CANNON ; Hyper Beam → Hydro Pump
@@ -6350,6 +6380,7 @@ endc
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 34, FLAMETHROWER ; Signal Beam → TM move
 	learnset 37, SIGNAL_BEAM ; SIGNAL BEAM
+	learnset 38, MOONBLAST ; Boil
 	learnset 40, ICE_BEAM
 	learnset 46, SEED_BOMB ; Bullet Seed → tutor move
 	learnset 52, GUNK_SHOT ; Hydro Pump → new move
@@ -6672,6 +6703,7 @@ evos_attacks Smeargle
 	learnset 24, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 28, ICE_PUNCH_ICE_FANG
 	learnset 28, PSYSHOCK
+	learnset 30, FLAMETHROWER ; Freeze-Dry
 	learnset 32, PSYCHIC_M
 	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
@@ -6700,6 +6732,7 @@ evos_attacks Smeargle
 	learnset 29, THUNDERPUNCH_THUNDER_FANG
 	learnset 31, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 33, SCREECH ; Discharge → Screech
+	learnset 35, DREAM_EATER ; Crystal Bolt
 	learnset 36, CROSS_CHOP ; Screech → new move
 	learnset 40, THUNDERBOLT
 	learnset 43, THUNDER
@@ -6719,6 +6752,7 @@ evos_attacks Smeargle
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
 	learnset 26, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 29, FIRE_PUNCH_FIRE_FANG
+	learnset 31, MOONBLAST ; Boil
 	learnset 33, SUNNY_DAY ; Lava Plume → Sunny Day
 	learnset 36, FOCUS_BLAST ; Sunny Day → TM move
 	learnset 40, FLAMETHROWER
@@ -6778,6 +6812,7 @@ evos_attacks Smeargle
 	learnset 22, QUICK_ATTACK
 	learnset 25, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 29, SPARK
+	learnset 33, DREAM_EATER ; Crystal Bolt
 	learnset 36, REFLECT
 	learnset 39, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 40, SIGNAL_BEAM
@@ -6800,6 +6835,7 @@ evos_attacks Smeargle
 	learnset 15, ROAR_SPELLBIND
 	learnset 22, FIRE_SPIN_INFESTATION
 	learnset 29, STOMP_DIRE_CLAW
+	learnset 33, MOONBLAST ; Boil
 	learnset 36, FLAMETHROWER
 	learnset 39, CAPTIVATE
 	learnset 40, PETAL_DANCE_AEROBLAST ; Heat Wave
@@ -6943,6 +6979,7 @@ evos_attacks Smeargle
 	learnset 23, EXTRASENSORY
 	learnset 25, ACID ; Air Cutter
 	learnset 29, SUNNY_DAY
+	learnset 33, MOONBLAST ; Boil
 	learnset 37, FIRE_BLAST
 	learnset 43, SOLAR_BEAM ; Sacred Fire → Solar Beam
 	learnset 46, PETAL_DANCE_AEROBLAST ; Heat Wave
@@ -7324,6 +7361,7 @@ evos_attacks Smeargle
 	learnset 36, SCREECH ; Discharge → Screech
 	learnset 36, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 39, SIGNAL_BEAM
+	learnset 40, DREAM_EATER ; Crystal Bolt
 	learnset 42, CROSS_CHOP ; Screech → new move
 	learnset 46, PLAY_ROUGH ; Thunder Kick (non-canon)
 	learnset 49, THUNDERBOLT
@@ -7348,6 +7386,7 @@ evos_attacks Smeargle
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
 	learnset 26, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 29, FIRE_PUNCH_FIRE_FANG
+	learnset 33, MOONBLAST ; Boil
 	learnset 36, SUNNY_DAY ; Lava Plume → Sunny Day
 	learnset 42, FOCUS_BLAST ; Sunny Day → TM move
 	learnset 49, FLAMETHROWER
@@ -7452,6 +7491,7 @@ endc
 	learnset 29, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 30, FLASH_CANNON ; Freezy Frost (LGPE move)
 	learnset 33, MIRROR_COAT
+	learnset 34, FLAMETHROWER ; Freeze-Dry
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, ICE_BEAM ; Hail → TM move
@@ -7894,6 +7934,7 @@ endc
 	learnset 24, PROTECT
 	learnset 28, FIRE_SPIN_INFESTATION ; Lava Plume → TM move
 	learnset 32, BODY_SLAM
+	learnset 34, MOONBLAST ; Boil
 	learnset 36, CURSE ; Iron Defense → Curse
 	learnset 36, FOUL_PLAY ; Body Press (TM move)
 	learnset 38, BARRIER_IRON_DEFENSE_ACID_ARMOR
@@ -8322,6 +8363,7 @@ endc
 	learnset 27, STICKY_WEB
 	learnset 30, X_SCISSOR
 	learnset 35, CRUNCH
+	learnset 38, DREAM_EATER ; Crystal Bolt
 	learnset 40, DIG_PHANTOM_FORCE_DIVE
 	learnset 45, SIGNAL_BEAM
 
@@ -8340,6 +8382,7 @@ endc
 	learnset 30, X_SCISSOR
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 35, CRUNCH
+	learnset 38, DREAM_EATER ; Crystal Bolt
 	learnset 40, DIG_PHANTOM_FORCE_DIVE
 	learnset 45, SIGNAL_BEAM
 	learnset 50, THUNDER
@@ -8364,6 +8407,7 @@ endc
 	learnset 29, STICKY_WEB
 	learnset 36, BUG_BUZZ
 	learnset 36, CAPTIVATE ; Eerie Impulse (TM move)
+	learnset 40, DREAM_EATER ; Crystal Bolt
 	learnset 43, IRON_HEAD_HYPER_FANG
 	learnset 45, SIGNAL_BEAM
 	learnset 50, FLY
@@ -8457,6 +8501,7 @@ endc
 	learnset 26, SANDSTORM
 	learnset 29, EXPLOSION
 	learnset 33, ROCK_SLIDE
+	learnset 35, EXTRASENSORY ; Steel Eater
 	learnset 37, POWER_GEM
 	learnset 39, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 41, AMNESIA
@@ -8475,6 +8520,7 @@ endc
 	learnset 26, SANDSTORM
 	learnset 29, EXPLOSION
 	learnset 33, ROCK_SLIDE
+	learnset 36, EXTRASENSORY ; Steel Eater
 	learnset 39, POWER_GEM
 	learnset 42, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 44, AMNESIA
@@ -8769,6 +8815,7 @@ endc
 	learnset 24, AURORA_BEAM
 	learnset 28, HAIL
 	learnset 32, BUG_BUZZ
+	learnset 34, FLAMETHROWER ; Freeze-Dry
 	learnset 36, REFLECT
 	learnset 36, LIGHT_SCREEN
 	learnset 36, FORESIGHT ; Aurora Veil
@@ -8797,6 +8844,7 @@ endc
 	learnset 22, MUD_SLAP_TWIN_BEAM
 	learnset 25, WATER_PULSE
 	learnset 30, RAIN_DANCE
+	learnset 33, EXTRASENSORY ; Steel Eater
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF
 	learnset 40, SLUDGE_BOMB
 
@@ -8817,6 +8865,7 @@ endc
 	learnset 28, POISON_JAB
 	learnset 30, RAIN_DANCE
 	learnset 31, FRESH_SNACK_RECOVER
+	learnset 33, EXTRASENSORY ; Steel Eater
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF
 	learnset 37, FEINT_ATTACK
 	learnset 40, SLUDGE_BOMB
@@ -8839,6 +8888,7 @@ endc
 	learnset 28, POISON_JAB
 	learnset 30, RAIN_DANCE
 	learnset 31, FRESH_SNACK_RECOVER
+	learnset 33, EXTRASENSORY ; Steel Eater
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF
 	learnset 37, FEINT_ATTACK
 	learnset 40, SLUDGE_BOMB
@@ -8919,6 +8969,8 @@ endc
 	learnset 28, TAUNT
 	learnset 29, TOXIC
 	learnset 32, NASTY_PLOT
+	learnset 34, EXTRASENSORY ; Steel Eater
+	learnset 36, MOONBLAST ; Boil
 	learnset 40, PETAL_DANCE_AEROBLAST ; Heat Wave
 
 	evos_attacks Salazzle
@@ -8940,6 +8992,8 @@ endc
 	learnset 28, TAUNT
 	learnset 29, TOXIC
 	learnset 32, NASTY_PLOT
+	learnset 34, EXTRASENSORY ; Steel Eater
+	learnset 36, MOONBLAST ; Boil
 	learnset 39, VENOSHOCK
 	learnset 44, FLAMETHROWER
 	learnset 47, PETAL_DANCE_AEROBLAST ; Heat Wave
@@ -9012,6 +9066,7 @@ endc
 	learnset 28, SIGNAL_BEAM
 	learnset 28, CAPTIVATE ; Eerie Impulse (egg move)
 	learnset 30, CRUNCH
+	learnset 33, DREAM_EATER ; Crystal Bolt
 	learnset 35, WILD_CHARGE
 	learnset 40, SUPER_FANG
 	learnset 45, THUNDER
@@ -9030,6 +9085,7 @@ endc
 	learnset 30, CRUNCH
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 35, WILD_CHARGE
+	learnset 37, DREAM_EATER ; Crystal Bolt
 	learnset 40, CHARM
 	learnset 45, THUNDER
 	learnset 50, SUPER_FANG
@@ -9049,6 +9105,7 @@ endc
 	learnset 32, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 35, WILD_CHARGE
 	learnset 36, CAPTIVATE ; Eerie Impulse (TM move)
+	learnset 38, DREAM_EATER ; Crystal Bolt
 	learnset 40, IRON_TAIL
 	learnset 45, PLAY_ROUGH
 	learnset 50, OUTRAGE
@@ -10628,6 +10685,7 @@ endc
 	learnset 22, BULLDOZE
 	learnset 24, SCALD ; Scorching Sands (TM move)
 	learnset 26, EARTH_POWER
+	learnset 28, MOONBLAST ; Boil
 	learnset 29, CURSE
 	learnset 31, BODY_SLAM
 	learnset 34, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
@@ -10649,6 +10707,7 @@ endc
 	learnset 22, BULLDOZE
 	learnset 24, SCALD ; Scorching Sands (TM move)
 	learnset 26, EARTH_POWER
+	learnset 28, MOONBLAST ; Boil
 	learnset 29, CURSE
 	learnset 31, BODY_SLAM
 	learnset 34, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
@@ -11097,6 +11156,7 @@ endc
 	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 32, POISON_JAB
 	learnset 35, AQUA_TAIL
+	learnset 36, EXTRASENSORY ; Steel Eater
 	learnset 38, SLUDGE_BOMB
 	learnset 42, HYDRO_PUMP_ARMOR_CANNON
 	learnset 49, DRAGON_PULSE_POLLEN_PUFF
@@ -11116,6 +11176,7 @@ endc
 	learnset 32, POISON_JAB
 	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 35, AQUA_TAIL
+	learnset 36, EXTRASENSORY ; Steel Eater
 	learnset 38, SLUDGE_BOMB
 	learnset 42, HYDRO_PUMP_ARMOR_CANNON
 	learnset 53, DRAGON_PULSE_POLLEN_PUFF
@@ -11174,6 +11235,7 @@ endc
 	learnset 15, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 20, ICE_SHARD_BULLET_PUNCH
 	learnset 26, CALM_MIND
+	learnset 28, FLAMETHROWER ; Freeze-Dry
 	learnset 30, AVALANCHE
 	learnset 33, LIGHT_SCREEN
 	learnset 33, REFLECT
@@ -11195,6 +11257,7 @@ endc
 	learnset 15, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 20, ICE_SHARD_BULLET_PUNCH
 	learnset 26, CALM_MIND
+	learnset 28, FLAMETHROWER ; Freeze-Dry
 	learnset 30, AVALANCHE
 	learnset 33, LIGHT_SCREEN
 	learnset 33, REFLECT
@@ -12007,6 +12070,7 @@ endc
 	learnset 21, SNARL
 	learnset 25, ROAR_SPELLBIND
 	learnset 28, FLAMETHROWER
+	learnset 30, MOONBLAST ; Boil
 	learnset 32, HYPER_VOICE
 	learnset 36, FIRE_BLAST
 	learnset 40, PETAL_DANCE_AEROBLAST ; Heat Wave (TM move)
@@ -12023,6 +12087,7 @@ endc
 	learnset 17, FIRE_SPIN_INFESTATION ; Incinerate → TM move
 	learnset 24, SNARL
 	learnset 28, ROAR_SPELLBIND
+	learnset 30, MOONBLAST ; Boil
 	learnset 32, FLAMETHROWER
 	learnset 38, HYPER_VOICE
 	learnset 42, WILL_O_WISP
@@ -12042,6 +12107,7 @@ endc
 	learnset 17, FIRE_SPIN_INFESTATION ; Incinerate → TM move
 	learnset 24, SNARL
 	learnset 28, ROAR_SPELLBIND
+	learnset 30, MOONBLAST ; Boil
 	learnset 32, FLAMETHROWER
 	learnset 38, SHADOW_BALL
 	learnset 42, HYPER_VOICE
@@ -12497,6 +12563,7 @@ endc
 	learnset 40, PLAY_ROUGH ; TM move
 	learnset 41, ICICLE_CRASH
 	learnset 42, THUNDERBOLT
+	learnset 44, FLAMETHROWER ; Freeze-Dry
 	learnset 45, AGILITY_ROCK_POLISH
 	learnset 47, ICE_BEAM
 	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
