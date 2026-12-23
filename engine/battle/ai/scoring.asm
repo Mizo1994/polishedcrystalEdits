@@ -1318,18 +1318,19 @@ AI_Smart_DestinyBond:
 	ret
 
 AI_Smart_HealBell:
-; Dismiss this move if none of the opponent's Pokemon is statused.
+; Dismiss this move if none of the enemy's Pokemon is statused or missing 1/4 of its HP.
 ; Encourage this move if the enemy is statused.
 ; 50% chance to greatly encourage this move if the enemy is fast asleep or frozen.
+; (AI_Redundant dismisses it if the enemy has no other Pokemon left.)
 
 	push hl
+	call UpdateEnemyMonInParty
 	ld a, [wOTPartyCount]
 	ld b, a
-	ld c, 0
 	ld hl, wOTPartyMon1HP
-	ld de, PARTYMON_STRUCT_LENGTH
 
 .loop
+	push bc
 	push hl
 	ld a, [hli]
 	or [hl]
@@ -1339,26 +1340,55 @@ AI_Smart_HealBell:
 	dec hl
 	dec hl
 	dec hl
+	ld a, [hli]
+	and a
+	jr nz, .useful
+
+	; is HP + max HP / 4 <= max HP?
+	inc hl
+	ld a, [hli]
+	ld d, a
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld b, a
+	ld c, [hl]
+	srl b
+	rr c
+	srl b
+	rr c
+	call FloorBC
+	ld a, e
+	add c
+	ld e, a
+	ld a, d
+	adc b
+	ld d, a
+	ld a, [hld]
+	sub e
 	ld a, [hl]
-	or c
-	ld c, a
+	sbc d
+	jr nc, .useful
 
 .next
 	pop hl
-	add hl, de
+	ld bc, PARTYMON_STRUCT_LENGTH
+	add hl, bc
+	pop bc
 	dec b
 	jr nz, .loop
 
 	pop hl
-	ld a, c
-	and a
-	jr z, .no_status
+	jmp AIDiscourageMove
 
+.useful
+	pop hl
+	pop bc
+	pop hl
 	ld a, [wEnemyMonStatus]
 	and a
-	jr z, .ok
+	ret z
 	dec [hl]
-.ok
 	and 1 << FRZ | SLP_MASK
 	ret z
 	call AI_50_50
@@ -1366,12 +1396,6 @@ AI_Smart_HealBell:
 	dec [hl]
 	dec [hl]
 	ret
-
-.no_status
-	ld a, [wEnemyMonStatus]
-	and a
-	ret nz
-	jmp AIDiscourageMove
 
 AI_Smart_PriorityHit:
 	call AICompareSpeed

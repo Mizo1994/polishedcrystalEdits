@@ -106,6 +106,8 @@ PartnerHitEffect:
 	ret
 
 HealBellEffect:
+; Heal Bell and Aromatherapy: cure the status of the user's team, and heal 1/4 of
+; everyone's max HP.
 	call CureTeamStatus
 	farcall AnimateCurrentMove
 	farcall CheckUserIsAromatherapyUser
@@ -113,7 +115,119 @@ HealBellEffect:
 	jr c, .got_text
 	ld hl, BellChimedText
 .got_text
+	call StdBattleTextbox
+	call HealTeam
+	ret z
+	ld hl, TeamRegainedHealthText
 	jmp StdBattleTextbox
+
+HealTeam:
+; Heals 1/4 of the max HP of everyone on the user's team who hasn't fainted.
+; Returns nz if anyone was healed.
+	ld e, 0
+	ldh a, [hBattleTurn]
+	and a
+	jr nz, .enemy
+	ld hl, wPartyMon1HP
+	ld a, [wPartyCount]
+	ld b, a
+	ld a, [wCurBattleMon]
+	jr .got_team
+.enemy
+	; wild Pokemon have no team
+	ld a, [wBattleMode]
+	dec a
+	jr z, .user
+	ld hl, wOTPartyMon1HP
+	ld a, [wOTPartyCount]
+	ld b, a
+	ld a, [wCurOTMon]
+.got_team
+	ld c, a
+.loop
+	; skip the user, who is healed below with its HP bar
+	ld a, c
+	dec c
+	and a
+	jr z, .next
+	push hl
+	push de
+	push bc
+	call .HealPartyMon
+	pop bc
+	pop de
+	pop hl
+	jr z, .next
+	ld e, 1
+.next
+	push bc
+	ld bc, PARTYMON_STRUCT_LENGTH
+	add hl, bc
+	pop bc
+	dec b
+	jr nz, .loop
+.user
+	push de
+	farcall CheckFullHP
+	pop de
+	jr z, .user_done
+	call GetQuarterMaxHP
+	farcall RestoreHP
+	call UpdateUserInParty
+	or 1
+	ret
+.user_done
+	ld a, e
+	and a
+	ret
+
+.HealPartyMon:
+; hl = the HP of a party Pokemon. Returns z if it's fainted or at full HP.
+	ld a, [hli]
+	ld d, a
+	or [hl]
+	ret z
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld b, a
+	ld c, [hl]
+	ld a, d
+	cp b
+	jr nz, .hurt
+	ld a, e
+	cp c
+	ret z
+.hurt
+	push bc
+	srl b
+	rr c
+	srl b
+	rr c
+	call FloorBC
+	ld a, e
+	add c
+	ld e, a
+	ld a, d
+	adc b
+	ld d, a
+	pop bc
+	; cap it at max HP
+	ld a, c
+	sub e
+	ld a, b
+	sbc d
+	jr nc, .got_hp
+	ld d, b
+	ld e, c
+.got_hp
+	dec hl
+	dec hl
+	ld a, e
+	ld [hld], a
+	ld [hl], d
+	or 1
+	ret
 
 CureTeamStatus:
 ; Cures the status of the user's whole team. Returns nz if anyone had one.
