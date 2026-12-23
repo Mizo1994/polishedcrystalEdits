@@ -11929,6 +11929,59 @@ endc
 	learnset 52, PETAL_DANCE_AEROBLAST ; Heat Wave (TM move)
 	learnset 58, FIRE_BLAST
 	learnset 64, OVERHEAT_LEAF_DRACO ; Overheat
+
+	evos_attacks Froakie
+	evo_data EVOLVE_LEVEL, 16, FROGADIER
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, GROWL
+	learnset 5, WATER_GUN
+	learnset 8, QUICK_ATTACK
+	learnset 10, LICK
+	learnset 14, WATER_PULSE
+	learnset 18, SMOKESCREEN_FLASH
+	learnset 21, BUBBLE_BEAM ; Round → similar move
+	learnset 25, FEINT_ATTACK ; Fling → new move
+	learnset 29, ROCK_THROW_VINE_WHIP ; Smack Down → similar move
+	learnset 35, SUBSTITUTE
+	learnset 39, ACROBATICS ; Bounce → similar move
+	learnset 43, DOUBLE_TEAM
+	learnset 48, HYDRO_PUMP_ARMOR_CANNON
+
+	evos_attacks Frogadier
+	evo_data EVOLVE_LEVEL, 36, GRENINJA
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, GROWL
+	learnset 1, WATER_GUN
+	learnset 8, QUICK_ATTACK
+	learnset 10, LICK
+	learnset 14, WATER_PULSE
+	learnset 19, SMOKESCREEN_FLASH
+	learnset 23, BUBBLE_BEAM ; Round → similar move
+	learnset 28, FEINT_ATTACK ; Fling → new move
+	learnset 33, ROCK_THROW_VINE_WHIP ; Smack Down → similar move
+	learnset 40, SUBSTITUTE
+	learnset 45, ACROBATICS ; Bounce → similar move
+	learnset 50, DOUBLE_TEAM
+	learnset 56, HYDRO_PUMP_ARMOR_CANNON
+
+	evos_attacks Greninja
+	learnset 1, NIGHT_SLASH
+	learnset 1, HAZE
+	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, GROWL
+	learnset 1, WATER_GUN
+	learnset 1, QUICK_ATTACK
+	learnset 10, LICK
+	learnset 14, WATER_PULSE
+	learnset 19, SMOKESCREEN_FLASH
+	learnset 23, SHADOW_SNEAK_MACH_PUNCH
+	learnset 28, SPIKES
+	learnset 33, FEINT_ATTACK
+	learnset 42, SUBSTITUTE
+	learnset 49, EXTRASENSORY
+	learnset 56, DOUBLE_TEAM
+	learnset 68, HYDRO_PUMP_ARMOR_CANNON
+
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER
 	learnset 1, REVERSAL

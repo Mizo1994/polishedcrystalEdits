@@ -1945,5 +1945,13 @@ FuecocoEggSpeciesMoves:
 	db ENCORE
 	db FRESH_SNACK_RECOVER ; Slack Off → similar move
 	db $ff
+
+FroakieEggSpeciesMoves:
+	dp FROAKIE, PLAIN_FORM
+	db COUNTER
+	db SPIKES
+	db TOXIC_SPIKES
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

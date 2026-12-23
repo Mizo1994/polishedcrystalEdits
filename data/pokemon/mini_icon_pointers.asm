@@ -499,6 +499,9 @@ MiniIconPointers:
 	mini_icon Fuecoco
 	mini_icon Crocalor
 	mini_icon Skeledirge
+	mini_icon Froakie
+	mini_icon Frogadier
+	mini_icon Greninja
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

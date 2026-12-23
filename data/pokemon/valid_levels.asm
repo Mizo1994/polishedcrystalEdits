@@ -500,4 +500,7 @@ endc
 	db   5,  15 ; Fuecoco
 	db  16,  35 ; Crocalor
 	db  36, 100 ; Skeledirge
+	db   5,  15 ; Froakie
+	db  16,  35 ; Frogadier
+	db  36, 100 ; Greninja
 	assert_table_length NUM_SPECIES

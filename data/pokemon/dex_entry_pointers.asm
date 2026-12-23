@@ -496,6 +496,9 @@ PokedexDataPointerTable:
 	dba FuecocoPokedexEntry
 	dba CrocalorPokedexEntry
 	dba SkeledirgePokedexEntry
+	dba FroakiePokedexEntry
+	dba FrogadierPokedexEntry
+	dba GreninjaPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

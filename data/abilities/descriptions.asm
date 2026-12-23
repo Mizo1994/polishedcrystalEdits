@@ -183,6 +183,7 @@ AbilityDescriptions:
 	dw SustainabilityDescription
 	dw PunkRockDescription
 	dw ProteanDescription
+	dw BattleRushDescription
 	assert_table_length NUM_ABILITIES
 
 NoAbilityDescription:
@@ -1076,4 +1077,9 @@ PunkRockDescription:
 ProteanDescription:
 	text "Becomes the type"
 	next "of the move used."
+	done
+
+BattleRushDescription:
+	text "KOs randomly boost"
+	next "Attack or Sp.Atk."
 	done

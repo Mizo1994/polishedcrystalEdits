@@ -5375,6 +5375,37 @@ SkeledirgePokedexEntry::
 	page "with the song. Its"
 	next "gentle voice calms"
 	next "restless souls.@"
+
+SECTION "FroakiePokedexEntry", ROMX
+FroakiePokedexEntry::
+	db "Bubble Frog@"
+	text "It covers itself"
+	next "in foam made from"
+	next "its own bubbles."
+	page "The foam softens"
+	next "blows and hides"
+	next "how alert it is.@"
+
+SECTION "FrogadierPokedexEntry", ROMX
+FrogadierPokedexEntry::
+	db "Bubble Frog@"
+	text "Its nimbleness has"
+	next "no equal. It can"
+	next "climb a tall tower"
+	page "in a minute flat"
+	next "and hits targets"
+	next "by tossing stones.@"
+
+SECTION "GreninjaPokedexEntry", ROMX
+GreninjaPokedexEntry::
+	db "Ninja@"
+	text "It moves unseen"
+	next "like a ninja. Its"
+	next "long tongue wraps"
+	page "its neck, and its"
+	next "stars of water can"
+	next "cut through metal.@"
+
 SECTION "LycanrocMidnightPokedexEntry", ROMX
 LycanrocMidnightPokedexEntry::
 	db "Wolf@"

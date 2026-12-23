@@ -183,6 +183,7 @@ AbilityNames:
 	dw Sustainability
 	dw PunkRock
 	dw Protean
+	dw BattleRush
 	assert_table_length NUM_ABILITIES
 
 NoAbility:       rawchar "---@"
@@ -368,3 +369,4 @@ WaterBubble:      rawchar "Water Bubble@"
 Sustainability:   rawchar "Sustainability@"
 PunkRock:         rawchar "Punk Rock@"
 Protean:          rawchar "Protean@"
+BattleRush:       rawchar "Battle Rush@"
