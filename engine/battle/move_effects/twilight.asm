@@ -55,8 +55,7 @@ StartTwilight:
 SetTwilight:
 	ld a, WEATHER_TWILIGHT
 	ld [wBattleWeather], a
-	ld a, HELD_PROLONG_TWILIGHT
-	farcall GetItemBoostedDuration
+	ld a, TWILIGHT_TURNS
 	ld [wWeatherCount], a
 	ret
 
