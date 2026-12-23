@@ -920,17 +920,17 @@ GetMoveDesc:
 	ret
 
 .not_smokescreen
-	cp SWAGGER
-	jr nz, .not_swagger
-	; Swagger's slot doubles as Flatter
-	farcall GetSwaggerFormIndex
+	cp DOUBLE_SLAP_PIN_MISSILE
+	jr nz, .not_double_slap
+	; Double Slap's slot doubles as Pin Missile
+	farcall GetDoubleSlapFormIndex
 	and a
-	ld hl, SwaggerDescription
+	ld hl, DoubleSlapDescription
 	ret z
-	ld hl, FlatterDescription
+	ld hl, PinMissileDescription
 	ret
 
-.not_swagger
+.not_double_slap
 	cp FAKE_OUT
 	jr nz, .not_fake_out
 	; Fake Out's slot doubles as First Impression

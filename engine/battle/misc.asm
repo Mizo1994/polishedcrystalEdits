@@ -72,7 +72,7 @@ _CheckContactMove::
 	farcall CheckUserIsSacredFireUser
 	ret c
 	ld a, POWER_WHIP_WOOD_HAMMER
-	jr .not_shadow_bone
+	jmp .not_shadow_bone
 .not_power_whip
 	cp SEISMIC_TOSS_NIGHT_SHADE
 	jr nz, .not_seismic_toss
@@ -142,6 +142,14 @@ _CheckContactMove::
 	ld a, FIRE_SPIN_INFESTATION
 	jr .not_shadow_bone
 .not_fire_spin
+	cp DOUBLE_SLAP_PIN_MISSILE
+	jr nz, .not_double_slap
+	; Pin Missile (Double Slap's slot for PinMissileUsers) doesn't make contact
+	farcall CheckUserIsPinMissileUser
+	ret c
+	ld a, DOUBLE_SLAP_PIN_MISSILE
+	jr .not_shadow_bone
+.not_double_slap
 	cp FLAME_CHARGE_ESPER_WING
 	jr nz, .not_shadow_bone
 	; Esper Wing (Flame Charge's slot for EsperWingUsers) doesn't make contact

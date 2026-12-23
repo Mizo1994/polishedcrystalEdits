@@ -95,7 +95,7 @@ INCLUDE "data/pokemon/partner_move_users.asm"
 INCLUDE "data/pokemon/parting_shot_users.asm"
 INCLUDE "data/pokemon/coaching_users.asm"
 INCLUDE "data/pokemon/stun_spore_users.asm"
-INCLUDE "data/pokemon/flatter_users.asm"
+INCLUDE "data/pokemon/pin_missile_users.asm"
 INCLUDE "data/pokemon/grudge_users.asm"
 INCLUDE "data/pokemon/flip_turn_users.asm"
 INCLUDE "data/pokemon/first_impression_users.asm"
@@ -639,6 +639,20 @@ CheckDireClawSleep::
 	and a
 	ret
 
+CheckUserIsPinMissileUser::
+; Carry if the Pokemon using the current move is a Pin Missile user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, PinMissileUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 CheckUserIsDrumBeatingUser::
 ; Carry if the Pokemon using the current move is a Drum Beating user.
 ; Preserves bc, de and hl.
@@ -714,9 +728,6 @@ AdjustBattleMoveType:
 	cp THUNDER_WAVE_GLARE_STUN_SPORE
 	call z, .GetCaster ; Stun Spore; may change bc
 	ld a, [wNamedObjectIndex]
-	cp SWAGGER
-	call z, .GetCaster ; Flatter; may change bc
-	ld a, [wNamedObjectIndex]
 	cp SMOKESCREEN_FLASH
 	call z, .GetCaster ; Flash; may change bc
 	ld a, [wNamedObjectIndex]
@@ -785,9 +796,6 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp TELEPORT
 	call z, .Coaching
-	ld a, [wNamedObjectIndex]
-	cp SWAGGER
-	call z, .Flatter
 	ld a, [wNamedObjectIndex]
 	cp SMOKESCREEN_FLASH
 	call z, .Flash
@@ -1148,12 +1156,6 @@ AdjustBattleMoveType:
 ; Smokescreen's slot used as Flash: may dazzle the target instead of confusing it.
 	push de
 	lb de, EFFECT_FLASH, 20
-	jr .SetEffect
-
-.Flatter:
-; Swagger's slot used as Flatter: raises the target's Sp. Atk and dazzles it.
-	push de
-	lb de, EFFECT_FLATTER, 100
 	jr .SetEffect
 
 .Grudge:
@@ -1873,9 +1875,9 @@ MoveStatVariants:
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers
 	db GRASS, 90
-	db SWAGGER
-	dw FlatterUsers
-	db DARK, 0
+	db DOUBLE_SLAP_PIN_MISSILE
+	dw PinMissileUsers
+	db BUG, 0
 	db SMOKESCREEN_FLASH
 	dw FlashUsers
 	db NORMAL, 0
@@ -3778,8 +3780,8 @@ MoveNameVariants:
 	dw CoachingUsers, .Coaching
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers, .StunSpore
-	db SWAGGER
-	dw FlatterUsers, .Flatter
+	db DOUBLE_SLAP_PIN_MISSILE
+	dw PinMissileUsers, .PinMissile
 	db BUG_BITE
 	dw FlipTurnUsers, .FlipTurn
 	db FAKE_OUT
@@ -3933,7 +3935,7 @@ MoveNameVariants:
 .PartingShot: db "Parting Shot@"
 .Coaching:    db "Coaching@"
 .StunSpore:   db "Stun Spore@"
-.Flatter:     db "Flatter@"
+.PinMissile:  db "Pin Missile@"
 .FlipTurn:    db "Flip Turn@"
 .FirstImpression: db "FirstImpress@"
 .BodyPress:   db "Body Press@"
@@ -4473,9 +4475,9 @@ GetSmokescreenFormIndex::
 	ld hl, FlashUsers
 	jmp GetListMovesFormIndex
 
-GetSwaggerFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Swagger, 1 Flatter.
-	ld hl, FlatterUsers
+GetDoubleSlapFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Double Slap, 1 Pin Missile.
+	ld hl, PinMissileUsers
 	jmp GetListMovesFormIndex
 
 GetFakeOutFormIndex::
@@ -5003,12 +5005,6 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_COACHING
 	jr .check_effect
 .not_teleport
-	cp SWAGGER
-	jr nz, .not_swagger
-	ld b, EFFECT_FLATTER
-	ld de, ANIM_FLATTER
-	jr .check_effect
-.not_swagger
 	cp GROWL
 	jr nz, .not_growl
 	ld b, EFFECT_NOBLE_ROAR
@@ -5304,6 +5300,10 @@ CheckBattleAnimSubstitution::
 	cp AGILITY_ROCK_POLISH
 	ld de, ANIM_ROCK_POLISH
 	ld hl, RockPolishUsers
+	call z, .check_species_list
+	cp DOUBLE_SLAP_PIN_MISSILE
+	ld de, ANIM_PIN_MISSILE
+	ld hl, PinMissileUsers
 	call z, .check_species_list
 	cp SMOKESCREEN_FLASH
 	ld de, ANIM_FLASH

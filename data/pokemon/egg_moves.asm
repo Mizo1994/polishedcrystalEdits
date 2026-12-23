@@ -860,7 +860,7 @@ ChinchouEggSpeciesMoves:
 PichuEggSpeciesMoves:
 	dp PICHU, PLAIN_FORM
 	db DISARM_VOICE
-	db DOUBLE_SLAP
+	db DOUBLE_SLAP_PIN_MISSILE
 	db ENCORE
 	db REVERSAL
 	db WISH
@@ -1014,7 +1014,7 @@ GirafarigEggSpeciesMoves:
 
 PinecoEggSpeciesMoves:
 	dp PINECO, PLAIN_FORM
-	db PIN_MISSILE
+	db DOUBLE_SLAP_PIN_MISSILE
 	db SWIFT
 	db REFLECT
 	db TOXIC_SPIKES
@@ -1675,7 +1675,7 @@ GothitaEggSpeciesMoves:
 VenipedeEggSpeciesMoves:
 	dp VENIPEDE, PLAIN_FORM
 	db SPIKES
-	db PIN_MISSILE
+	db DOUBLE_SLAP_PIN_MISSILE
 	db TOXIC_SPIKES
 	db DOUBLE_EDGE
 	db $ff

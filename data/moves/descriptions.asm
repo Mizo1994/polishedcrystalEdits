@@ -42,7 +42,7 @@ MoveDescriptions::
 	dw HailDescription
 	dw PoisonStingDescription
 	dw UTurnDescription
-	dw PinMissileDescription
+	dw FlatterDescription
 	dw LeerDescription
 	dw BiteDescription
 	dw GrowlDescription

@@ -44,7 +44,7 @@ BattleAnimations::
 	fardw BattleAnim_Hail
 	fardw BattleAnim_PoisonSting
 	fardw BattleAnim_UTurn
-	fardw BattleAnim_PinMissile
+	fardw2 BattleAnim2_Flatter
 	fardw BattleAnim_Leer
 	fardw BattleAnim_Bite
 	fardw BattleAnim_Growl
@@ -414,7 +414,7 @@ endc
 	fardw2 BattleAnim2_RegalShieldBreak
 	fardw2 BattleAnim2_Coaching
 	fardw BattleAnim_StunSpore
-	fardw2 BattleAnim2_Flatter
+	fardw BattleAnim_PinMissile
 	fardw2 BattleAnim2_Grudge
 	fardw2 BattleAnim2_UnderGrudge
 	fardw BattleAnim_Slp

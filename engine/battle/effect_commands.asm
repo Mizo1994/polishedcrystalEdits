@@ -2231,6 +2231,8 @@ BattleCommand_checkhit:
 	call GetBattleVar
 	cp SWAGGER
 	jr z, .blocked
+	cp FLATTER
+	jr z, .blocked
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_TRAP

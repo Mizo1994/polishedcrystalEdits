@@ -41,7 +41,7 @@ MoveNames::
 	li "Hail"
 	li "Poison Sting"
 	li "U-turn"
-	li "Pin Missile"
+	li "Flatter"
 	li "Leer"
 	li "Bite"
 	li "Growl"
