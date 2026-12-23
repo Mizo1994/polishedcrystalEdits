@@ -2067,6 +2067,19 @@ Swagger:
 	confusetarget
 	endmove
 
+Flatter:
+; Swagger's slot for Flatter users: confusetarget dazzles the target here
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	bounceback
+	raiseoppstat $10 | SP_ATTACK
+	confusetarget
+	endmove
+
 ConditionalBoostHit:
 	checkobedience
 	usedmovetext

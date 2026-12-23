@@ -17,6 +17,7 @@ AI_Redundant:
 	dbw EFFECT_LIGHT_SCREEN,  .LightScreen
 	dbw EFFECT_FOCUS_ENERGY,  .FocusEnergy
 	dbw EFFECT_CONFUSE,       .Confuse
+	dbw EFFECT_DAZZLE,        .Confuse
 	dbw EFFECT_TRANSFORM,     .Transform
 	dbw EFFECT_METRONOME,     .Metronome
 	dbw EFFECT_REFLECT,       .Reflect
@@ -48,6 +49,7 @@ AI_Redundant:
 	dbw EFFECT_HEAL_BELL,     .HealBell
 	dbw EFFECT_HEALING_LIGHT, .HealingLight
 	dbw EFFECT_SWAGGER,       .Swagger
+	dbw EFFECT_FLATTER,       .Swagger
 	dbw EFFECT_FUTURE_SIGHT,  .FutureSight
 	dbw EFFECT_BATON_PASS,    .BatonPass
 	dbw EFFECT_ROOST,         .Roost

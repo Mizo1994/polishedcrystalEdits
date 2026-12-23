@@ -1152,8 +1152,8 @@ SuckerPunchDescription:
 	done
 
 DazzlingleamDescription:
-	text "Dazzles with a"
-	next "powerful flash."
+	text "A bright flash that"
+	next "may dazzle the foe."
 	done
 
 RoarDescription:
@@ -1759,6 +1759,16 @@ RegalBurstDescription:
 PartingShotDescription:
 	text "Cuts Atk and Sp.Atk"
 	next "then switches out."
+	done
+
+DazzleDescription:
+	text "Dazzles the foe. It"
+	next "hits self w/Sp.Atk."
+	done
+
+FlatterDescription:
+	text "Sharply ups foe's"
+	next "Sp.Atk but dazzles."
 	done
 
 CoachingDescription:

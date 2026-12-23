@@ -325,29 +325,8 @@ endc
 	call GetBattleVar
 	add a ; bit SUBSTATUS_CONFUSED, a
 	jr nc, .not_confused
-	ldh a, [hBattleTurn]
-	and a
-	ld hl, wPlayerConfuseCount
-	jr z, .check_confusion
-	ld hl, wEnemyConfuseCount
-.check_confusion
-	dec [hl]
-	jr nz, .confused
-
-	ld a, BATTLE_VARS_SUBSTATUS3
-	call GetBattleVarAddr
-	res SUBSTATUS_CONFUSED, [hl]
-	ld hl, ConfusedNoMoreText
-	call StdBattleTextbox
-	jr .not_confused
-
-.confused
-	ld hl, IsConfusedText
-	call StdBattleTextbox
-	xor a
-	ld [wNumHits], a
-	ld de, ANIM_CONFUSED
-	call FarPlayBattleAnimation
+	farcall HandleConfusionTurn
+	jr nc, .not_confused
 
 	; 50% chance of hitting itself (updated from 50% in Gen VII)
 	ld a, 2
@@ -753,8 +732,7 @@ GenericHitAnim:
 	ret
 
 HitConfusion:
-	ld hl, HurtItselfText
-	call StdBattleTextbox
+	farcall PrintHurtItselfText
 
 	xor a
 	ld [wMoveHitState], a
@@ -4380,8 +4358,14 @@ HitSelfInConfusion:
 	call GetUserMonAttr
 	; e = Level
 	ld e, [hl]
+	; dazzled Pokemon use their Sp. Atk and Sp. Def instead
+	farcall CheckUserIsDazzled
 	ld bc, wBattleMonDefense + 1 - wBattleMonLevel
 	assert wBattleMonDefense - 2 == wBattleMonAttack
+	jr nc, .got_stats
+	ld bc, wBattleMonSpDef + 1 - wBattleMonLevel
+	assert wBattleMonSpDef - 2 == wBattleMonSpAtk
+.got_stats
 	add hl, bc
 	; bc = Defense
 	ld a, [hld]
@@ -4481,11 +4465,22 @@ ConfusedDamageCalc:
 	call DamagePass2
 	push bc
 	; This way we ignore Unnerve
+	farcall CheckUserIsDazzled
+	push af
 	ld hl, wPlayerAtkLevel
 	ld de, wEnemyAtkLevel
+	jr nc, .got_attack
+	ld hl, wPlayerSAtkLevel
+	ld de, wEnemySAtkLevel
+.got_attack
 	call ApplyStatBoostDamage
+	pop af
 	ld hl, wPlayerDefLevel
 	ld de, wEnemyDefLevel
+	jr nc, .got_defense
+	ld hl, wPlayerSDefLevel
+	ld de, wEnemySDefLevel
+.got_defense
 	call ApplyDefStatBoostDamage
 	pop bc
 	call DamagePass3
@@ -6434,8 +6429,7 @@ BattleCommand_confuse:
 	bit SUBSTATUS_CONFUSED, [hl]
 	jr z, .not_already_confused
 	call AnimateFailedMove
-	ld hl, AlreadyConfusedText
-	jmp StdBattleTextbox
+	farjp PrintAlreadyConfusedText
 
 .not_already_confused
 	call CheckSubstituteOpp
@@ -6444,28 +6438,11 @@ BattleCommand_confuse:
 	and a
 	jr nz, Confuse_CheckSwagger_ConfuseHit
 FinishConfusingTarget:
-	ld bc, wEnemyConfuseCount
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .got_confuse_count
-	ld bc, wPlayerConfuseCount
-
-.got_confuse_count
 	set SUBSTATUS_CONFUSED, [hl]
-	call BattleRandom
-	and %11
-	inc a
-	inc a
-	ld [bc], a
-
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-	cp EFFECT_CONFUSE_HIT
-	jr z, .got_effect
-	cp EFFECT_SWAGGER
-	call nz, AnimateCurrentMove
-.got_effect
-	ld hl, BecameConfusedText
+	farcall StartConfusion
+	push hl
+	call c, AnimateCurrentMove
+	pop hl
 	; fallthrough
 FinishConfusingTargetAnim:
 ; parameter hl: contains pointer to text box
@@ -6483,7 +6460,11 @@ Confuse_CheckSwagger_ConfuseHit:
 	call GetBattleVar
 	cp EFFECT_CONFUSE_HIT
 	ret z
+	cp EFFECT_DAZZLE_HIT
+	ret z
 	cp EFFECT_SWAGGER
+	ret z
+	cp EFFECT_FLATTER
 	ret z
 	jmp PrintDidntAffect2
 

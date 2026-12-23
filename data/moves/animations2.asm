@@ -4007,6 +4007,53 @@ BattleAnim2_Coaching:
 	anim_wait 16
 	anim_ret
 
+BattleAnim2_Dazzle:
+	; Supersonic's slot for Dazzle users: lights gather in front of the user, then
+	; a flash bursts into glimmers around the target
+	anim_2gfx ANIM_GFX_SHINE, ANIM_GFX_SPEED
+	anim_sound 0, 0, SFX_MOONLIGHT
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_obj ANIM_OBJ_DAZZLE, 44, 88, $0
+	anim_obj ANIM_OBJ_DAZZLE, 44, 88, $8
+	anim_obj ANIM_OBJ_DAZZLE, 44, 88, $10
+	anim_obj ANIM_OBJ_DAZZLE, 44, 88, $18
+	anim_obj ANIM_OBJ_DAZZLE, 44, 88, $20
+	anim_obj ANIM_OBJ_DAZZLE, 44, 88, $28
+	anim_obj ANIM_OBJ_DAZZLE, 44, 88, $30
+	anim_obj ANIM_OBJ_DAZZLE, 44, 88, $38
+	anim_wait 48
+	anim_sound 0, 1, SFX_FLASH
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $6, $20
+.loop
+	anim_obj ANIM_OBJ_GLIMMER, 116, 40, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 148, 72, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 148, 40, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 116, 72, $0
+	anim_wait 5
+	anim_loop 2, .loop
+	anim_wait 24
+	anim_ret
+
+BattleAnim2_Flatter:
+	; Swagger's slot for Flatter users: the user applauds the target, which beams
+	; with pride
+	anim_2gfx ANIM_GFX_OBJECTS, ANIM_GFX_SHINE
+	anim_obj ANIM_OBJ_ENCORE_HAND, 48, 84, $90
+	anim_obj ANIM_OBJ_ENCORE_HAND, 48, 84, $10
+	anim_sound 0, 0, SFX_ENCORE
+	anim_wait 64
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER, 116, 40, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 148, 64, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 132, 52, $0
+	anim_wait 32
+	anim_ret
+
 BattleAnim2_FlipTurn:
 	; Bug Bite's slot for Flip Turn users: the user darts over, bursts against the
 	; target in a splash of water, and flips back

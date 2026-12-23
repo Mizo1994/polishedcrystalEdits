@@ -1,0 +1,50 @@
+; Supersonic is a shared move slot: Dazzle (Fairy, 100% accuracy, not a sound move)
+; for these Pokemon. It dazzles the target instead of confusing it (see
+; engine/battle/move_effects/dazzle.asm).
+
+DazzleUsers:
+	dp ABRA
+	dp KADABRA
+	dp ALAKAZAM
+	dp MIME_JR_
+	dp MR__MIME
+	dp MR__RIME
+	dp STARYU
+	dp STARMIE
+	dp NATU
+	dp XATU
+	dp HATENNA
+	dp HATTREM
+	dp HATTERENE
+	dp MAREEP
+	dp FLAAFFY
+	dp AMPHAROS
+	dp CHINCHOU
+	dp LANTURN
+	dp CLEFFA
+	dp CLEFAIRY
+	dp CLEFABLE
+	dp TOGEPI
+	dp TOGETIC
+	dp TOGEKISS
+	dp FEEBAS
+	dp MILOTIC
+	dp LARVESTA
+	dp VOLCARONA
+	dp RALTS
+	dp KIRLIA
+	dp GARDEVOIR
+	dp GALLADE
+	dp GLIMMET
+	dp GLIMMORA
+	dp ESPEON
+	dp SYLVEON
+	dp FLABEBE
+	dp FLOETTE
+	dp FLORGES
+	dp CUTIEFLY
+	dp RIBOMBEE
+	dp POPPLIO
+	dp BRIONNE
+	dp PRIMARINA
+	dw 0

@@ -273,6 +273,11 @@ DEF SLP_MASK EQU %111 ; 0-7 turns
 	const PAR
 	const TOX
 
+; set in the confusion counter of a Pokemon that is dazzled instead of confused:
+; it hurts itself with its Sp. Atk (see dazzle.asm)
+	const_def 7
+	const DAZZLED_F
+
 ; toxic counter value of a Pokemon just poisoned by PoisonPowder or Poison Gas
 ; (the counter is otherwise unused by regular poison, and capped at 15)
 DEF FIRST_POISON_TICK EQU $ff

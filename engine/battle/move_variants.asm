@@ -94,6 +94,8 @@ INCLUDE "data/pokemon/trailblaze_users.asm"
 INCLUDE "data/pokemon/partner_move_users.asm"
 INCLUDE "data/pokemon/parting_shot_users.asm"
 INCLUDE "data/pokemon/coaching_users.asm"
+INCLUDE "data/pokemon/dazzle_users.asm"
+INCLUDE "data/pokemon/flatter_users.asm"
 INCLUDE "data/pokemon/flip_turn_users.asm"
 INCLUDE "data/pokemon/first_impression_users.asm"
 INCLUDE "data/pokemon/body_press_users.asm"
@@ -708,6 +710,12 @@ AdjustBattleMoveType:
 	cp GROWL
 	call z, .GetCaster ; Noble Roar; may change bc
 	ld a, [wNamedObjectIndex]
+	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	call z, .GetCaster ; Dazzle; may change bc
+	ld a, [wNamedObjectIndex]
+	cp SWAGGER
+	call z, .GetCaster ; Flatter; may change bc
+	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
 	ld a, [wNamedObjectIndex]
@@ -773,6 +781,12 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp TELEPORT
 	call z, .Coaching
+	ld a, [wNamedObjectIndex]
+	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	call z, .Dazzle
+	ld a, [wNamedObjectIndex]
+	cp SWAGGER
+	call z, .Flatter
 	ld a, [wNamedObjectIndex]
 	cp TRICK
 	call z, .StrengthSap
@@ -1103,20 +1117,43 @@ AdjustBattleMoveType:
 ; Dizzy Punch's slot used as Trop Kick: always lowers Attack.
 	push de
 	lb de, EFFECT_ATTACK_DOWN_HIT, 100
-	jr .SetEffect
+	jmp .SetEffect
 
 .PartingShot:
 ; Teleport's slot used as Parting Shot: lowers the target's Attack and Sp. Atk,
 ; then switches out.
 	push de
 	lb de, EFFECT_PARTING_SHOT, 0
-	jr .SetEffect
+	jmp .SetEffect
 
 .Coaching:
 ; Teleport's slot used as Coaching: switches out, and raises the Attack and Sp.
-; Atk of the Pokemon that comes in.
+; Atk of the Pokemon that comes in. Parting Shot users (the Dark-type variant) also
+; get here and keep the effect set above.
+	ld a, d
+	cp FIGHTING
+	ret nz
 	push de
 	lb de, EFFECT_COACHING, 0
+	jmp .SetEffect
+
+.Dazzle:
+; Supersonic's slot used as Dazzle: dazzles instead of confusing. Confuse Ray and
+; Sweet Kiss users also get here and keep the slot's effect.
+	ld a, d
+	cp FAIRY
+	ret nz ; Confuse Ray
+	ld a, e
+	cp 100
+	ret nz ; Sweet Kiss
+	push de
+	lb de, EFFECT_DAZZLE, 0
+	jr .SetEffect
+
+.Flatter:
+; Swagger's slot used as Flatter: raises the target's Sp. Atk and dazzles it.
+	push de
+	lb de, EFFECT_FLATTER, 100
 	jr .SetEffect
 
 .StrengthSap:
@@ -1827,6 +1864,12 @@ MoveStatVariants:
 	db TELEPORT
 	dw CoachingUsers
 	db FIGHTING, 0
+	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	dw DazzleUsers
+	db FAIRY, 100
+	db SWAGGER
+	dw FlatterUsers
+	db DARK, 0
 	db BUG_BITE
 	dw FlipTurnUsers
 	db WATER, 0
@@ -2661,7 +2704,8 @@ CheckUserIsTwinBeamUser::
 
 CheckUserMoveIsSound::
 ; Carry if the user's current move is a sound move. Sing and Supersonic are
-; sound moves unless the user uses them as Hypnosis, Confuse Ray or Sweet Kiss.
+; sound moves unless the user uses them as Hypnosis, Confuse Ray, Sweet Kiss or
+; Dazzle.
 ; Quiver Dance's slot is a sound move only as Wyvern Cry, Fiery Dance's only as
 ; Overdrive or Torch Song, and Future Sight's only as Boomburst.
 ; Roar's slot is one except as Spellbind, Infernal Parade's is one only as Buzzy
@@ -2709,7 +2753,12 @@ CheckUserMoveIsSound::
 	call GetSpeciesAndFormIndexFromHL
 	pop bc
 	jp c, .not_sound
+	push bc
 	ld hl, SweetKissUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	jp c, .not_sound
+	ld hl, DazzleUsers
 	call GetSpeciesAndFormIndexFromHL
 	jp c, .not_sound
 	ld a, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
@@ -3714,6 +3763,10 @@ MoveNameVariants:
 	dw PartingShotUsers, .PartingShot
 	db TELEPORT
 	dw CoachingUsers, .Coaching
+	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	dw DazzleUsers, .Dazzle
+	db SWAGGER
+	dw FlatterUsers, .Flatter
 	db BUG_BITE
 	dw FlipTurnUsers, .FlipTurn
 	db FAKE_OUT
@@ -3864,6 +3917,8 @@ MoveNameVariants:
 .RegalBurst:  db "Regal Burst@"
 .PartingShot: db "Parting Shot@"
 .Coaching:    db "Coaching@"
+.Dazzle:      db "Dazzle@"
+.Flatter:     db "Flatter@"
 .FlipTurn:    db "Flip Turn@"
 .FirstImpression: db "FirstImpress@"
 .BodyPress:   db "Body Press@"
@@ -4397,6 +4452,17 @@ GetTeleportFormIndex::
 	add a
 	ret
 
+GetSupersonicFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Supersonic (or Confuse Ray or Sweet
+; Kiss), 1 Dazzle.
+	ld hl, DazzleUsers
+	jmp GetListMovesFormIndex
+
+GetSwaggerFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Swagger, 1 Flatter.
+	ld hl, FlatterUsers
+	jmp GetListMovesFormIndex
+
 GetFakeOutFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fake Out, 1 First Impression.
 	ld hl, FirstImpressionUsers
@@ -4913,6 +4979,12 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_COACHING
 	jr .check_effect
 .not_teleport
+	cp SWAGGER
+	jr nz, .not_swagger
+	ld b, EFFECT_FLATTER
+	ld de, ANIM_FLATTER
+	jr .check_effect
+.not_swagger
 	cp GROWL
 	jr nz, .not_growl
 	ld b, EFFECT_NOBLE_ROAR
@@ -5116,6 +5188,13 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_SWEET_KISS
 	ld hl, SweetKissUsers
 	call z, .check_species_list
+	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	jr nz, .not_dazzle
+	; go by the effect, since Magic Bounce can send it back
+	ld b, EFFECT_DAZZLE
+	ld de, ANIM_DAZZLE
+	jp .check_effect
+.not_dazzle
 	cp SING_HYPNOSIS_SPORE
 	ld de, ANIM_HYPNOSIS
 	ld hl, HypnosisUsers

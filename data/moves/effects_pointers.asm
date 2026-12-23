@@ -201,4 +201,7 @@ MoveEffectsPointers:
 	dw LaughingGas
 	dw TwilightNight
 	dw Coaching
+	dw DoConfuse ; Dazzle
+	dw ConfuseHit ; Dazzling Gleam
+	dw Flatter
 	assert_table_length NUM_MOVE_EFECTS

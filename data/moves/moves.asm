@@ -40,7 +40,7 @@ if DEF(FAITHFUL)
 else
 	move FLY,             EFFECT_FLY,                90, FLYING,    100, 15,   0, PHYSICAL
 endc
-	move DAZZLINGLEAM,    EFFECT_NORMAL_HIT,         80, FAIRY,     100, 15,   0, SPECIAL
+	move DAZZLINGLEAM,    EFFECT_DAZZLE_HIT,         80, FAIRY,     100, 15,  30, SPECIAL
 	move VOLT_SWITCH,     EFFECT_SWITCH_HIT,         70, ELECTRIC,  100, 20,   0, SPECIAL
 	move GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER,  EFFECT_NORMAL_HIT,        160, STEEL,      95,  5,   0, PHYSICAL ; can't be used twice in a row
 	move STOMP_DIRE_CLAW,           EFFECT_STOMP,              65, NORMAL,    100, 20,  40, PHYSICAL ; Dire Claw: 30%, set in AdjustBattleMoveType

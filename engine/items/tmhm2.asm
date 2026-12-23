@@ -900,6 +900,28 @@ GetMoveDesc:
 	ret
 
 .not_teleport
+	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	jr nz, .not_supersonic
+	; Supersonic's slot doubles as Dazzle
+	farcall GetSupersonicFormIndex
+	and a
+	ld hl, SupersonicDescription
+	ret z
+	ld hl, DazzleDescription
+	ret
+
+.not_supersonic
+	cp SWAGGER
+	jr nz, .not_swagger
+	; Swagger's slot doubles as Flatter
+	farcall GetSwaggerFormIndex
+	and a
+	ld hl, SwaggerDescription
+	ret z
+	ld hl, FlatterDescription
+	ret
+
+.not_swagger
 	cp FAKE_OUT
 	jr nz, .not_fake_out
 	; Fake Out's slot doubles as First Impression

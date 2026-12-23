@@ -322,6 +322,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_LIGHT_SCREEN,      AI_Smart_LightScreen
 	dbw EFFECT_TRAP,              AI_Smart_Bind
 	dbw EFFECT_CONFUSE,           AI_Smart_Confuse
+	dbw EFFECT_DAZZLE,            AI_Smart_Confuse
 	dbw EFFECT_SP_DEF_UP_2,       AI_Smart_SpDefenseUp2
 	dbw EFFECT_REFLECT,           AI_Smart_Reflect
 	dbw EFFECT_PARALYZE,          AI_Smart_Paralyze
@@ -348,6 +349,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_ENDURE,            AI_Smart_Endure
 	dbw EFFECT_ROLLOUT,           AI_Smart_Rollout
 	dbw EFFECT_SWAGGER,           AI_Smart_Swagger
+	dbw EFFECT_FLATTER,           AI_Smart_Swagger
 	dbw EFFECT_ATTRACT,           AI_Smart_Attract
 	dbw EFFECT_SAFEGUARD,         AI_Smart_Safeguard
 	dbw EFFECT_MAGNITUDE,         AI_Smart_Magnitude
@@ -2746,6 +2748,8 @@ AI_Status:
 	cp EFFECT_SLEEP
 	jr z, .sleep
 	cp EFFECT_CONFUSE
+	jr z, .confusion
+	cp EFFECT_DAZZLE
 	jr z, .confusion
 	cp EFFECT_ATTRACT
 	jr z, .attract
