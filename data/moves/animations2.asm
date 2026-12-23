@@ -4039,8 +4039,9 @@ BattleAnim2_Dazzle:
 
 BattleAnim2_Dazzled:
 	; Confusion's ducks circle the dazzled Pokemon (the user of this animation)
-	; while lights sparkle around it
+	; while pink lights sparkle around it
 	anim_2gfx ANIM_GFX_STATUS, ANIM_GFX_SHINE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PINK
 	anim_sound 0, 0, SFX_KINESIS
 	anim_obj ANIM_OBJ_CHICK,   5, 4,   7, 0, $15
 	anim_obj ANIM_OBJ_CHICK,   5, 4,   7, 0, $aa
