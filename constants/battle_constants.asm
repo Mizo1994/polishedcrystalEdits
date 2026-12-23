@@ -102,6 +102,7 @@ DEF FLOWER_TRICK_POWER     EQU 70 ; Feint Attack's slot
 DEF SHACKLE_SHOT_POWER     EQU 80 ; Crabhammer's slot
 DEF THROAT_CHOP_POWER      EQU 80 ; Octazooka's slot
 DEF WATER_SHURIKEN_POWER   EQU 15 ; Icicle Spear's slot
+DEF TAIL_SLAP_POWER        EQU 30 ; Double Slap's slot
 DEF AIR_CUTTER_POWER       EQU 60 ; Acid's slot
 DEF ELECTROWEB_POWER       EQU 55 ; Mystic Fire's slot
 DEF EERIE_SPELL_POWER      EQU 80 ; Hydro Pump's slot
@@ -274,6 +275,16 @@ DEF SLP_MASK EQU %111 ; 0-7 turns
 	const FRZ
 	const PAR
 	const TOX
+
+; set in the confusion counter of a Pokemon that is dazzled instead of confused:
+; it hurts itself with its Sp. Atk (see dazzle.asm)
+	const_def 7
+	const DAZZLED_F
+
+; toxic counter value of a Pokemon just poisoned by PoisonPowder, Poison Gas or
+; Toxic Thread
+; (the counter is otherwise unused by regular poison, and capped at 15)
+DEF FIRST_POISON_TICK EQU $ff
 
 DEF ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | (1 << TOX) | SLP_MASK
 

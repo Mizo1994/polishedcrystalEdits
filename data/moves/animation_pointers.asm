@@ -44,7 +44,7 @@ BattleAnimations::
 	fardw BattleAnim_Hail
 	fardw BattleAnim_PoisonSting
 	fardw BattleAnim_UTurn
-	fardw BattleAnim_PinMissile
+	fardw2 BattleAnim2_Flatter
 	fardw BattleAnim_Leer
 	fardw BattleAnim_Bite
 	fardw BattleAnim_Growl
@@ -80,7 +80,7 @@ BattleAnimations::
 	fardw BattleAnim_RazorLeaf
 	fardw BattleAnim_SolarBeam
 	fardw BattleAnim_Poisonpowder
-	fardw BattleAnim_StunSpore
+	fardw2 BattleAnim2_Dazzle
 	fardw BattleAnim_SleepPowder
 	fardw BattleAnim_PetalDance
 	fardw2 BattleAnim2_DrillRun
@@ -413,8 +413,12 @@ endc
 	fardw2 BattleAnim2_LaughingGas
 	fardw2 BattleAnim2_RegalShieldBreak
 	fardw2 BattleAnim2_Coaching
+	fardw BattleAnim_StunSpore
+	fardw BattleAnim_PinMissile
+	fardw2 BattleAnim2_TailSlap
 	fardw2 BattleAnim2_Grudge
 	fardw2 BattleAnim2_UnderGrudge
+	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

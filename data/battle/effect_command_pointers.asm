@@ -165,6 +165,7 @@ BattleCommandPointers:
 	command trickroom
 	command fakeout
 	command toxicthread
+	command poisonpowder
 	command partnerhit
 	command partingshot
 	command coaching

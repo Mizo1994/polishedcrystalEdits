@@ -325,29 +325,8 @@ endc
 	call GetBattleVar
 	add a ; bit SUBSTATUS_CONFUSED, a
 	jr nc, .not_confused
-	ldh a, [hBattleTurn]
-	and a
-	ld hl, wPlayerConfuseCount
-	jr z, .check_confusion
-	ld hl, wEnemyConfuseCount
-.check_confusion
-	dec [hl]
-	jr nz, .confused
-
-	ld a, BATTLE_VARS_SUBSTATUS3
-	call GetBattleVarAddr
-	res SUBSTATUS_CONFUSED, [hl]
-	ld hl, ConfusedNoMoreText
-	call StdBattleTextbox
-	jr .not_confused
-
-.confused
-	ld hl, IsConfusedText
-	call StdBattleTextbox
-	xor a
-	ld [wNumHits], a
-	ld de, ANIM_CONFUSED
-	call FarPlayBattleAnimation
+	farcall HandleConfusionTurn
+	jr nc, .not_confused
 
 	; 50% chance of hitting itself (updated from 50% in Gen VII)
 	ld a, 2
@@ -753,8 +732,7 @@ GenericHitAnim:
 	ret
 
 HitConfusion:
-	ld hl, HurtItselfText
-	call StdBattleTextbox
+	farcall PrintHurtItselfText
 
 	xor a
 	ld [wMoveHitState], a
@@ -1244,6 +1222,12 @@ BattleCommand_critical:
 	call GetFutureSightUser
 	ld c, 0
 	jr nz, .Ability
+
+	; A Pokemon identified by Foresight can't land critical hits either
+	ld a, BATTLE_VARS_SUBSTATUS1
+	call GetBattleVar
+	bit SUBSTATUS_IDENTIFIED, a
+	ret nz
 
 	call GetUserItemAfterUnnerve
 	ld c, 0
@@ -1904,7 +1888,7 @@ BattleCommand_checkpowder:
 	ret
 
 .no_nullification
-	cp THUNDER_WAVE_GLARE
+	cp THUNDER_WAVE_GLARE_STUN_SPORE
 	jr z, BattleCommand_resettypematchup
 	cp TOXIC
 	jr z, .check_corrosion
@@ -2246,6 +2230,8 @@ BattleCommand_checkhit:
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp SWAGGER
+	jr z, .blocked
+	cp FLATTER
 	jr z, .blocked
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
@@ -4374,8 +4360,14 @@ HitSelfInConfusion:
 	call GetUserMonAttr
 	; e = Level
 	ld e, [hl]
+	; dazzled Pokemon use their Sp. Atk and Sp. Def instead
+	farcall CheckUserIsDazzled
 	ld bc, wBattleMonDefense + 1 - wBattleMonLevel
 	assert wBattleMonDefense - 2 == wBattleMonAttack
+	jr nc, .got_stats
+	ld bc, wBattleMonSpDef + 1 - wBattleMonLevel
+	assert wBattleMonSpDef - 2 == wBattleMonSpAtk
+.got_stats
 	add hl, bc
 	; bc = Defense
 	ld a, [hld]
@@ -4475,11 +4467,22 @@ ConfusedDamageCalc:
 	call DamagePass2
 	push bc
 	; This way we ignore Unnerve
+	farcall CheckUserIsDazzled
+	push af
 	ld hl, wPlayerAtkLevel
 	ld de, wEnemyAtkLevel
+	jr nc, .got_attack
+	ld hl, wPlayerSAtkLevel
+	ld de, wEnemySAtkLevel
+.got_attack
 	call ApplyStatBoostDamage
+	pop af
 	ld hl, wPlayerDefLevel
 	ld de, wEnemyDefLevel
+	jr nc, .got_defense
+	ld hl, wPlayerSDefLevel
+	ld de, wEnemySDefLevel
+.got_defense
 	call ApplyDefStatBoostDamage
 	pop bc
 	call DamagePass3
@@ -5485,11 +5488,17 @@ BurnTarget:
 	jr StatusTarget
 BattleCommand_toxicthread:
 ; Toxic Thread's poison, after its Speed drop: skipped if the move missed,
-; silent if the target can't be poisoned.
+; silent if the target can't be poisoned. Its first tick does 1/4 damage, like
+; PoisonPowder's.
 	ld a, [wAttackMissed]
 	and a
 	ret nz
-	; fallthrough
+	ld b, 0
+	call CanPoisonTarget
+	ret nz
+	ld b, 1 << PSN
+	call StatusTarget
+	farjp SetOpponentFirstPoisonTick
 BattleCommand_poisontarget:
 	ld b, 0
 	call CanPoisonTarget
@@ -5503,14 +5512,7 @@ BattleCommand_toxictarget:
 	ld b, 1 << PSN | 1 << TOX
 	call StatusTarget
 	; fresh toxic counter (as in BattleCommand_toxic)
-	ldh a, [hBattleTurn]
-	and a
-	ld hl, wEnemyToxicCount
-	jr z, .ok
-	ld hl, wPlayerToxicCount
-.ok
-	ld [hl], 0
-	ret
+	farjp ResetOpponentToxicCount
 SleepTarget:
 ; Added-effect sleep (Dire Claw): 1-6 turns, as in BattleCommand_sleep.
 	ld b, 0
@@ -5739,6 +5741,13 @@ StatusProblemTable:
 	status_problem 1 << BRN, ANIM_BRN, WasBurnedText
 	status_problem 1 << PSN, ANIM_PSN, WasPoisonedText
 	status_problem SLP_MASK, ANIM_SLP, FellAsleepText
+
+BattleCommand_poisonpowder:
+; PoisonPowder and Poison Gas: regular poison, but its first tick does 1/4
+; damage (see TakeFirstPoisonTick).
+	call BattleCommand_poison
+	ret nz
+	farjp SetOpponentFirstPoisonTick
 
 BattleCommand_poison:
 	ld a, 1 << PSN
@@ -6428,8 +6437,7 @@ BattleCommand_confuse:
 	bit SUBSTATUS_CONFUSED, [hl]
 	jr z, .not_already_confused
 	call AnimateFailedMove
-	ld hl, AlreadyConfusedText
-	jmp StdBattleTextbox
+	farjp PrintAlreadyConfusedText
 
 .not_already_confused
 	call CheckSubstituteOpp
@@ -6438,32 +6446,15 @@ BattleCommand_confuse:
 	and a
 	jr nz, Confuse_CheckSwagger_ConfuseHit
 FinishConfusingTarget:
-	ld bc, wEnemyConfuseCount
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .got_confuse_count
-	ld bc, wPlayerConfuseCount
-
-.got_confuse_count
 	set SUBSTATUS_CONFUSED, [hl]
-	call BattleRandom
-	and %11
-	inc a
-	inc a
-	ld [bc], a
-
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-	cp EFFECT_CONFUSE_HIT
-	jr z, .got_effect
-	cp EFFECT_SWAGGER
-	call nz, AnimateCurrentMove
-.got_effect
-	ld hl, BecameConfusedText
+	farcall StartConfusion
+	push hl
+	call c, AnimateCurrentMove
+	pop hl
 	; fallthrough
 FinishConfusingTargetAnim:
 ; parameter hl: contains pointer to text box
-	ld de, ANIM_CONFUSED
+	farcall GetTargetConfusionAnim
 	call PlayOpponentBattleAnim
 
 	call StdBattleTextbox
@@ -6477,7 +6468,11 @@ Confuse_CheckSwagger_ConfuseHit:
 	call GetBattleVar
 	cp EFFECT_CONFUSE_HIT
 	ret z
+	cp EFFECT_DAZZLE_HIT
+	ret z
 	cp EFFECT_SWAGGER
+	ret z
+	cp EFFECT_FLATTER
 	ret z
 	jmp PrintDidntAffect2
 

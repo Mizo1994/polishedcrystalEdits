@@ -108,6 +108,8 @@ AI_Setup:
 	jr z, .statup
 	cp EFFECT_NOBLE_ROAR
 	jr z, .statdown
+	cp EFFECT_FLASH
+	jr z, .statdown
 	cp EFFECT_ATTACK_UP
 	jr c, .checkmove
 	cp EFFECT_ATTACK_DOWN
@@ -314,6 +316,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_EVASION_UP,        AI_Smart_EvasionUp
 	dbw EFFECT_ALWAYS_HIT,        AI_Smart_AlwaysHit
 	dbw EFFECT_ACCURACY_DOWN,     AI_Smart_AccuracyDown
+	dbw EFFECT_FLASH,             AI_Smart_AccuracyDown
 	dbw EFFECT_HAZE,              AI_Smart_Haze
 	dbw EFFECT_ROAR,              AI_Smart_Roar
 	dbw EFFECT_HEAL,              AI_Smart_Heal
@@ -322,6 +325,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_LIGHT_SCREEN,      AI_Smart_LightScreen
 	dbw EFFECT_TRAP,              AI_Smart_Bind
 	dbw EFFECT_CONFUSE,           AI_Smart_Confuse
+	dbw EFFECT_DAZZLE,            AI_Smart_Confuse
 	dbw EFFECT_SP_DEF_UP_2,       AI_Smart_SpDefenseUp2
 	dbw EFFECT_REFLECT,           AI_Smart_Reflect
 	dbw EFFECT_PARALYZE,          AI_Smart_Paralyze
@@ -349,6 +353,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_ENDURE,            AI_Smart_Endure
 	dbw EFFECT_ROLLOUT,           AI_Smart_Rollout
 	dbw EFFECT_SWAGGER,           AI_Smart_Swagger
+	dbw EFFECT_FLATTER,           AI_Smart_Swagger
 	dbw EFFECT_ATTRACT,           AI_Smart_Attract
 	dbw EFFECT_SAFEGUARD,         AI_Smart_Safeguard
 	dbw EFFECT_MAGNITUDE,         AI_Smart_Magnitude
@@ -1728,6 +1733,12 @@ AI_Smart_Foresight:
 	cp GHOST
 	jr z, .encourage
 
+; 60% chance to encourage this move if the player has boosted its critical hit
+; ratio with Focus Energy, since an identified Pokemon can't land critical hits.
+	ld a, [wPlayerSubStatus4]
+	bit SUBSTATUS_FOCUS_ENERGY, a
+	jr nz, .encourage
+
 ; 92% chance to discourage this move otherwise.
 	call Random
 	cp 8 percent
@@ -1967,7 +1978,8 @@ AI_Smart_Earthquake:
 AI_Smart_BatonPass:
 ; Check total net stat boost effect:
 ; <0: Discourage
-; >2: Encourage
+; >1: Encourage
+	push hl
 	ld hl, wEnemyAtkLevel
 	ld b, 7
 	xor a
@@ -1976,10 +1988,11 @@ AI_Smart_BatonPass:
 	inc hl
 	dec b
 	jr nz, .loop
+	pop hl
 
 	sub BASE_STAT_LEVEL * 7
 	jr c, .discourage
-	cp 3
+	cp 2
 	ret c
 
 	; Encourage
@@ -2765,6 +2778,8 @@ AI_Status:
 	cp EFFECT_SLEEP
 	jr z, .sleep
 	cp EFFECT_CONFUSE
+	jr z, .confusion
+	cp EFFECT_DAZZLE
 	jr z, .confusion
 	cp EFFECT_ATTRACT
 	jr z, .attract

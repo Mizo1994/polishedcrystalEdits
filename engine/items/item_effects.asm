@@ -998,13 +998,10 @@ PersimBerry:
 	bit SUBSTATUS_CONFUSED, [hl]
 	jmp z, WontHaveAnyEffectMessage
 
-	res SUBSTATUS_CONFUSED, [hl]
 	xor a
 	ldh [hBattleTurn], a
 	call UseItemText
-
-	ld hl, ConfusedNoMoreText
-	jmp StdBattleTextbox
+	farjp CureUserConfusion
 
 EnergyPowder:
 	ld c, HAPPINESS_BITTERPOWDER

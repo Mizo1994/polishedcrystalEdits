@@ -1076,15 +1076,16 @@ ForceDeferredSwitch:
 	jr z, .all_done
 
 	; choosing the replacement may change the move struct, so check this first
-	farcall CheckLeavingWithCoaching
+	farcall CheckLeavingWithBoost
 	push af
 	call GetUserSwitchTarget
 	call SendInUserPkmn
 	call SpikesDamage
 	pop af
-	jr nc, .not_coached
-	farcall CoachSwitchedInMon
-.not_coached
+	ld b, a
+	jr nc, .not_boosted
+	farcall BoostSwitchedInMon
+.not_boosted
 	call RunEntryAbilities
 
 .all_done
@@ -1298,11 +1299,13 @@ endr
 
 .reset_used_moves_done
 	; for non-baton pass, just reset everything
+	; (Foresight wears off even with Baton Pass)
+	ld a, BATTLE_VARS_SUBSTATUS1
+	call GetBattleVarAddr
+	res SUBSTATUS_IDENTIFIED, [hl]
 	ld a, [wDeferredSwitch]
 	bit SWITCH_BATON_PASS, a
 	jr nz, .volatile_done
-	ld a, BATTLE_VARS_SUBSTATUS1
-	call GetBattleVarAddr
 	xor a
 	ld [hli], a
 	ld [hli], a

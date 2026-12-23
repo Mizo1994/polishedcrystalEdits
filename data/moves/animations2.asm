@@ -4007,6 +4007,91 @@ BattleAnim2_Coaching:
 	anim_wait 16
 	anim_ret
 
+BattleAnim2_Dazzle:
+	; Lights gather in front of the user, then a flash
+	; bursts into glimmers around the target
+	anim_2gfx ANIM_GFX_SHINE, ANIM_GFX_SPEED
+	anim_sound 0, 0, SFX_MOONLIGHT
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_obj ANIM_OBJ_DAZZLE, 44, 88, $0
+	anim_obj ANIM_OBJ_DAZZLE, 44, 88, $8
+	anim_obj ANIM_OBJ_DAZZLE, 44, 88, $10
+	anim_obj ANIM_OBJ_DAZZLE, 44, 88, $18
+	anim_obj ANIM_OBJ_DAZZLE, 44, 88, $20
+	anim_obj ANIM_OBJ_DAZZLE, 44, 88, $28
+	anim_obj ANIM_OBJ_DAZZLE, 44, 88, $30
+	anim_obj ANIM_OBJ_DAZZLE, 44, 88, $38
+	anim_wait 48
+	anim_sound 0, 1, SFX_FLASH
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $6, $20
+.loop
+	anim_obj ANIM_OBJ_GLIMMER, 116, 40, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 148, 72, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 148, 40, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 116, 72, $0
+	anim_wait 5
+	anim_loop 2, .loop
+	anim_wait 24
+	anim_ret
+
+BattleAnim2_Dazzled:
+	; Confusion's ducks circle the dazzled Pokemon (the user of this animation)
+	; while pink lights sparkle around it
+	anim_2gfx ANIM_GFX_STATUS, ANIM_GFX_SHINE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PINK
+	anim_sound 0, 0, SFX_KINESIS
+	anim_obj ANIM_OBJ_CHICK,   5, 4,   7, 0, $15
+	anim_obj ANIM_OBJ_CHICK,   5, 4,   7, 0, $aa
+	anim_obj ANIM_OBJ_CHICK,   5, 4,   7, 0, $bf
+.loop
+	; one glimmer at a time, to fit in OAM along with the ducks
+	anim_obj ANIM_OBJ_GLIMMER, 24, 72, $0
+	anim_wait 16
+	anim_obj ANIM_OBJ_GLIMMER, 60, 100, $0
+	anim_wait 16
+	anim_obj ANIM_OBJ_GLIMMER, 64, 68, $0
+	anim_wait 16
+	anim_loop 2, .loop
+	anim_ret
+
+BattleAnim2_TailSlap:
+	; Double Slap's slot for Tail Slap users: the user swings its tail, which hits
+	; the target from alternating sides
+	anim_1gfx ANIM_GFX_HIT
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_DOUBLE_SLAP
+	anim_jumpif $1, .alternate
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 144, 48, $0
+	anim_jump .hit
+.alternate
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 120, 48, $0
+.hit
+	anim_wait 8
+	anim_incbgeffect ANIM_BG_WOBBLE_MON
+	anim_call BattleAnim2_ShowMon_0
+	anim_ret
+
+BattleAnim2_Flatter:
+	; The user applauds the target, which beams with pride
+	anim_2gfx ANIM_GFX_OBJECTS, ANIM_GFX_SHINE
+	anim_obj ANIM_OBJ_ENCORE_HAND, 48, 84, $90
+	anim_obj ANIM_OBJ_ENCORE_HAND, 48, 84, $10
+	anim_sound 0, 0, SFX_ENCORE
+	anim_wait 64
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER, 116, 40, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 148, 64, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 132, 52, $0
+	anim_wait 32
+	anim_ret
+
 BattleAnim2_FlipTurn:
 	; Bug Bite's slot for Flip Turn users: the user darts over, bursts against the
 	; target in a splash of water, and flips back

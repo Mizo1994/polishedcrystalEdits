@@ -94,6 +94,8 @@ INCLUDE "data/pokemon/trailblaze_users.asm"
 INCLUDE "data/pokemon/partner_move_users.asm"
 INCLUDE "data/pokemon/parting_shot_users.asm"
 INCLUDE "data/pokemon/coaching_users.asm"
+INCLUDE "data/pokemon/stun_spore_users.asm"
+INCLUDE "data/pokemon/pin_missile_users.asm"
 INCLUDE "data/pokemon/grudge_users.asm"
 INCLUDE "data/pokemon/flip_turn_users.asm"
 INCLUDE "data/pokemon/first_impression_users.asm"
@@ -637,6 +639,20 @@ CheckDireClawSleep::
 	and a
 	ret
 
+CheckUserIsPinMissileUser::
+; Carry if the Pokemon using the current move is a Pin Missile user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, PinMissileUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 CheckUserIsDrumBeatingUser::
 ; Carry if the Pokemon using the current move is a Drum Beating user.
 ; Preserves bc, de and hl.
@@ -709,6 +725,12 @@ AdjustBattleMoveType:
 	cp GROWL
 	call z, .GetCaster ; Noble Roar; may change bc
 	ld a, [wNamedObjectIndex]
+	cp THUNDER_WAVE_GLARE_STUN_SPORE
+	call z, .GetCaster ; Stun Spore; may change bc
+	ld a, [wNamedObjectIndex]
+	cp SMOKESCREEN_FLASH
+	call z, .GetCaster ; Flash; may change bc
+	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
 	ld a, [wNamedObjectIndex]
@@ -774,6 +796,12 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp TELEPORT
 	call z, .Coaching
+	ld a, [wNamedObjectIndex]
+	cp SMOKESCREEN_FLASH
+	call z, .Flash
+	ld a, [wNamedObjectIndex]
+	cp DOUBLE_SLAP_PIN_MISSILE
+	call z, .TailSlap
 	ld a, [wNamedObjectIndex]
 	cp TRICK
 	call z, .StrengthSap
@@ -1107,20 +1135,30 @@ AdjustBattleMoveType:
 ; Dizzy Punch's slot used as Trop Kick: always lowers Attack.
 	push de
 	lb de, EFFECT_ATTACK_DOWN_HIT, 100
-	jp .SetEffect
+	jmp .SetEffect
 
 .PartingShot:
 ; Teleport's slot used as Parting Shot: lowers the target's Attack and Sp. Atk,
 ; then switches out.
 	push de
 	lb de, EFFECT_PARTING_SHOT, 0
-	jr .SetEffect
+	jmp .SetEffect
 
 .Coaching:
 ; Teleport's slot used as Coaching: switches out, and raises the Attack and Sp.
-; Atk of the Pokemon that comes in.
+; Atk of the Pokemon that comes in. Parting Shot users (the Dark-type variant) also
+; get here and keep the effect set above.
+	ld a, d
+	cp FIGHTING
+	ret nz
 	push de
 	lb de, EFFECT_COACHING, 0
+	jmp .SetEffect
+
+.Flash:
+; Smokescreen's slot used as Flash: may dazzle the target instead of confusing it.
+	push de
+	lb de, EFFECT_FLASH, 20
 	jr .SetEffect
 
 .Grudge:
@@ -1152,6 +1190,15 @@ AdjustBattleMoveType:
 ; Fake Out's slot used as First Impression: stronger, with no flinch.
 	push de
 	lb de, EFFECT_FIRST_IMPRESSION, FIRST_IMPRESSION_POWER
+	jr .SetEffectAndPower
+
+.TailSlap:
+; Double Slap's slot used as Tail Slap (the Normal-type variant): a bit stronger.
+	ld a, d
+	and a ; cp NORMAL
+	ret nz ; Pin Missile
+	push de
+	lb de, EFFECT_MULTI_HIT, TAIL_SLAP_POWER
 	jr .SetEffectAndPower
 
 .FlipTurn:
@@ -1508,12 +1555,11 @@ AdjustBattleMoveType:
 	ret
 
 .DireClaw:
-; Stomp's slot used as Dire Claw: Tri Attack's effect (Stomp's 30% chance),
-; which paralyzes, freezes or puts to sleep for this slot. Preserves de.
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVarAddr
-	ld [hl], EFFECT_TRI_ATTACK
-	ret
+; Stomp's slot used as Dire Claw: Tri Attack's effect with a 30% chance (Stomp
+; has 40%), which paralyzes, freezes or puts to sleep for this slot. Preserves de.
+	push de
+	lb de, EFFECT_TRI_ATTACK, 30
+	jp .SetEffect
 
 MoveStatVariants:
 ; move, Pokemon that use the variant, type, accuracy (0 = same as the move)
@@ -1562,7 +1608,7 @@ MoveStatVariants:
 	db OVERHEAT_LEAF_DRACO
 	dw LeafStormUsers
 	db GRASS, 0
-	db THUNDER_WAVE_GLARE
+	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw GlareUsers
 	db NORMAL, 0
 	db SING_HYPNOSIS_SPORE
@@ -1838,6 +1884,18 @@ MoveStatVariants:
 	db TELEPORT
 	dw CoachingUsers
 	db FIGHTING, 0
+	db THUNDER_WAVE_GLARE_STUN_SPORE
+	dw StunSporeUsers
+	db GRASS, 90
+	db DOUBLE_SLAP_PIN_MISSILE
+	dw PinMissileUsers
+	db BUG, 0
+	db DOUBLE_SLAP_PIN_MISSILE
+	dw TailSlapUsers
+	db NORMAL, 0
+	db SMOKESCREEN_FLASH
+	dw FlashUsers
+	db NORMAL, 0
 	db BUG_BITE
 	dw FlipTurnUsers
 	db WATER, 0
@@ -3008,7 +3066,8 @@ CheckUserMoveIsWindVariant::
 CheckUserMoveIsPowder::
 ; Carry if the user's current move is a powder move. Sing is Spore (a powder
 ; move) for the Pokemon in SporeUsers. PoisonPowder is Poison Gas (not a powder
-; move) for the Pokemon in PoisonGasUsers. Preserves bc, de and hl.
+; move) for the Pokemon in PoisonGasUsers. Thunder Wave is Stun Spore (a powder
+; move) for the Pokemon in StunSporeUsers. Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
@@ -3016,10 +3075,16 @@ CheckUserMoveIsPowder::
 	call GetBattleVar
 	cp POISONPOWDER_POISON_GAS
 	jr z, .poisonpowder
+	cp THUNDER_WAVE_GLARE_STUN_SPORE
+	ld hl, StunSporeUsers
+	jr z, .check_users
 	cp SING_HYPNOSIS_SPORE
 	jr nz, .check_list
-	call CheckUserMoveIsSound.GetUserSpecies
 	ld hl, SporeUsers
+.check_users
+	push hl
+	call CheckUserMoveIsSound.GetUserSpecies
+	pop hl
 	call GetSpeciesAndFormIndexFromHL
 	jr .done
 
@@ -3274,6 +3339,8 @@ GetTempMonMovePower::
 	cp ICICLE_SPEAR
 	ld b, WATER_SHURIKEN_POWER
 	jp z, .variant
+	cp DOUBLE_SLAP_PIN_MISSILE
+	jr z, .double_slap
 	cp ACID
 	ld b, AIR_CUTTER_POWER
 	jp z, .variant
@@ -3316,6 +3383,12 @@ GetTempMonMovePower::
 	ld a, d
 	cp FIGHTING ; Stone Axe is as strong as Ceaseless Edge
 	ld b, FOCUS_PUNCH_POWER
+	jr z, .variant
+	jr .base
+.double_slap
+	ld a, d
+	and a ; cp NORMAL ; Pin Missile is as strong as Double Slap
+	ld b, TAIL_SLAP_POWER
 	jr z, .variant
 	jr .base
 .extrasensory
@@ -3536,7 +3609,7 @@ MoveNameVariants:
 	dw DracoMeteorUsers, .DracoMeteor
 	db OVERHEAT_LEAF_DRACO
 	dw LeafStormUsers, .LeafStorm
-	db THUNDER_WAVE_GLARE
+	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw GlareUsers, .Glare
 	db SING_HYPNOSIS_SPORE
 	dw SporeUsers, .Spore
@@ -3728,6 +3801,12 @@ MoveNameVariants:
 	dw PartingShotUsers, .PartingShot
 	db TELEPORT
 	dw CoachingUsers, .Coaching
+	db THUNDER_WAVE_GLARE_STUN_SPORE
+	dw StunSporeUsers, .StunSpore
+	db DOUBLE_SLAP_PIN_MISSILE
+	dw PinMissileUsers, .PinMissile
+	db DOUBLE_SLAP_PIN_MISSILE
+	dw TailSlapUsers, .TailSlap
 	db BUG_BITE
 	dw FlipTurnUsers, .FlipTurn
 	db FAKE_OUT
@@ -3880,6 +3959,9 @@ MoveNameVariants:
 .RegalBurst:  db "Regal Burst@"
 .PartingShot: db "Parting Shot@"
 .Coaching:    db "Coaching@"
+.StunSpore:   db "Stun Spore@"
+.PinMissile:  db "Pin Missile@"
+.TailSlap:    db "Tail Slap@"
 .FlipTurn:    db "Flip Turn@"
 .FirstImpression: db "FirstImpress@"
 .BodyPress:   db "Body Press@"
@@ -4410,6 +4492,23 @@ GetTeleportFormIndex::
 	and a
 	ret nz
 	ld hl, CoachingUsers
+	call GetListMovesFormIndex
+	add a
+	ret
+
+GetSmokescreenFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Smokescreen, 1 Flash.
+	ld hl, FlashUsers
+	jmp GetListMovesFormIndex
+
+GetDoubleSlapFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Double Slap, 1 Pin Missile,
+; 2 Tail Slap.
+	ld hl, PinMissileUsers
+	call GetListMovesFormIndex
+	and a
+	ret nz
+	ld hl, TailSlapUsers
 	call GetListMovesFormIndex
 	add a
 	ret
@@ -5235,6 +5334,14 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_ROCK_POLISH
 	ld hl, RockPolishUsers
 	call z, .check_species_list
+	cp DOUBLE_SLAP_PIN_MISSILE
+	ld de, ANIM_PIN_MISSILE
+	ld hl, PinMissileUsers
+	call z, .check_species_list
+	cp DOUBLE_SLAP_PIN_MISSILE
+	ld de, ANIM_TAIL_SLAP
+	ld hl, TailSlapUsers
+	call z, .check_species_list
 	cp SMOKESCREEN_FLASH
 	ld de, ANIM_FLASH
 	ld hl, FlashUsers
@@ -5267,9 +5374,13 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_LEAF_STORM
 	ld hl, LeafStormUsers
 	call z, .check_species_list
-	cp THUNDER_WAVE_GLARE
+	cp THUNDER_WAVE_GLARE_STUN_SPORE
 	ld de, ANIM_GLARE
 	ld hl, GlareUsers
+	call z, .check_species_list
+	cp THUNDER_WAVE_GLARE_STUN_SPORE
+	ld de, ANIM_STUN_SPORE
+	ld hl, StunSporeUsers
 	jp z, .check_species_list
 	cp TACKLE_SCRATCH
 	ld de, ANIM_SCRATCH

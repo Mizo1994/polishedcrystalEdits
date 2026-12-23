@@ -1,6 +1,6 @@
 ; Thunder Wave is a shared move slot: Glare (Normal, 100% accuracy, Glare
-; animation) for these Pokemon, and Thunder Wave (Electric, 90%) for everyone
-; else.
+; animation) for these Pokemon, Stun Spore for StunSporeUsers, and Thunder Wave
+; (Electric) for everyone else.
 
 GlareUsers:
 	dp ARBOK

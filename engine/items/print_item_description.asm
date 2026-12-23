@@ -37,6 +37,6 @@ PrintTMHMDescription:
 	pop hl
 	ld a, [wTempTMHM]
 	ld [wCurMove], a
-	farjp PrintMoveDesc
+	farjp PrintTMHMMoveDesc
 
 INCLUDE "data/items/descriptions.asm"

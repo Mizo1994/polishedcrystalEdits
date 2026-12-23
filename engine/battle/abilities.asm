@@ -142,11 +142,7 @@ OwnTempoAbility:
 	bit SUBSTATUS_CONFUSED, a
 	ret z ; not confused
 	call BeginAndShowUserAbility
-	ld a, BATTLE_VARS_SUBSTATUS3
-	call GetBattleVarAddr
-	res SUBSTATUS_CONFUSED, [hl]
-	ld hl, ConfusedNoMoreText
-	call StdBattleTextbox
+	farcall CureUserConfusion
 	jmp EndAbility
 
 ObliviousAbility:

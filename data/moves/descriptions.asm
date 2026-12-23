@@ -42,7 +42,7 @@ MoveDescriptions::
 	dw HailDescription
 	dw PoisonStingDescription
 	dw UTurnDescription
-	dw PinMissileDescription
+	dw FlatterDescription
 	dw LeerDescription
 	dw BiteDescription
 	dw GrowlDescription
@@ -78,7 +78,7 @@ MoveDescriptions::
 	dw RazorLeafDescription
 	dw SolarBeamDescription
 	dw PoisonpowderDescription
-	dw StunSporeDescription
+	dw DazzleDescription
 	dw SleepPowderDescription
 	dw PetalDanceDescription
 	dw DrillRunDescription
@@ -338,6 +338,11 @@ FuryStrikesDescription:
 	next "2-6 times."
 	done
 
+TailSlapDescription:
+	text "Slaps with a tail"
+	next "2-6 times."
+	done
+
 PinMissileDescription:
 	text "Fires pins that"
 	next "strike 2-6 times."
@@ -593,13 +598,13 @@ NightShadeDescription:
 	done
 
 PoisonpowderDescription:
-	text "A move that may"
-	next "poison the foe."
+	text "Poisons. The first"
+	next "damage is higher."
 	done
 
 PoisonGasDescription:
-	text "A cloud of toxic"
-	next "gas that poisons."
+	text "Gas that poisons."
+	next "Hits harder at 1st."
 	done
 
 WillOWispDescription:
@@ -612,7 +617,6 @@ ThunderWaveDescription:
 	next "paralyzes the foe."
 	done
 
-StunSporeDescription:
 GlareDescription:
 	text "A move that may"
 	next "paralyze the foe."
@@ -762,8 +766,13 @@ MirrorShotDescription:
 	done
 
 SmokescreenDescription:
-	text "A move that lowers"
-	next "the foe's accuracy."
+	text "Lowers accuracy and"
+	next "may confuse foe."
+	done
+
+FlashDescription:
+	text "Lowers accuracy and"
+	next "may dazzle foe."
 	done
 
 CharmDescription:
@@ -1152,8 +1161,8 @@ SuckerPunchDescription:
 	done
 
 DazzlingleamDescription:
-	text "Dazzles with a"
-	next "powerful flash."
+	text "Bright flash that"
+	next "may dazzle the foe."
 	done
 
 RoarDescription:
@@ -1259,8 +1268,8 @@ EarthquakeDescription:
 
 
 TeleportDescription:
-	text "A move for fleeing"
-	next "from battle."
+	text "Flee, or switch and"
+	next "raise ally's Speed."
 	done
 
 DragonPulseDescription:
@@ -1379,8 +1388,8 @@ BellyDrumDescription:
 	done
 
 ForesightDescription:
-	text "Negates foe's eva-"
-	next "sion and immunity."
+	text "Foe can't crit or"
+	next "dodge. Hits Ghosts."
 	done
 
 DestinyBondDescription:
@@ -1504,8 +1513,8 @@ DragonbreathDescription:
 	done
 
 BatonPassDescription:
-	text "Switches while"
-	next "keeping effects."
+	text "Passes effects, and"
+	next "ups a random stat."
 	done
 
 EncoreDescription:
@@ -1759,6 +1768,16 @@ RegalBurstDescription:
 PartingShotDescription:
 	text "Cuts Atk and Sp.Atk"
 	next "then switches out."
+	done
+
+DazzleDescription:
+	text "Dazzles the foe so"
+	next "it hurts itself."
+	done
+
+FlatterDescription:
+	text "Dazzles foe, but"
+	next "sharply ups Sp.Atk"
 	done
 
 CoachingDescription:

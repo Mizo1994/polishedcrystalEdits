@@ -628,13 +628,14 @@ HandlePoison:
 	and 1 << PSN
 	ld hl, HurtByPoisonText
 	ld de, ANIM_PSN
-	ret z
+	jmp z, TakeFirstPoisonTick ; cured before it could hurt
 	call GetTrueUserIgnorableAbility
 	cp POISON_HEAL
 	jr nz, DoPoisonBurnDamage
 
 	; Toxic counter should still increase.
 	call IncrementToxic
+	call TakeFirstPoisonTick ; only damage is raised, not healing
 
 	; check if we are at full HP
 	farcall CheckFullHP
@@ -679,17 +680,29 @@ DoPoisonBurnDamage:
 	call PreventEndturnDamage
 	pop de
 	pop hl
-	ret z
+	jr z, TakeFirstPoisonTick
 
 	call DoPoisonBurnDamageAnim
+	call TakeFirstPoisonTick
+	jr nz, .not_first_tick
+	call GetQuarterMaxHP
+	jr .did_toxic
+
+.not_first_tick
 	ld a, BATTLE_VARS_STATUS
 	call GetBattleVar
-	and 1 << BRN | 1 << TOX | 1 << FRZ
-	; Burn, Freeze, and Toxic do (or start at) 1/16 damage as of Gen VII
+	and 1 << BRN | 1 << FRZ
+	; Burn and Freeze do 1/16 damage
 	call nz, GetSixteenthMaxHP
 
 	call IncrementToxic
 	jr z, .did_toxic
+
+	; Toxic starts at 1/12 damage, and goes up by 1/12 each turn
+	push hl
+	call GetSixthMaxHP
+	call HalveBC
+	pop hl
 	ld a, [hl]
 	ld hl, 0
 .add
@@ -700,6 +713,37 @@ DoPoisonBurnDamage:
 	ld c, l
 .did_toxic
 	farjp SubtractHPFromUser
+
+SetOpponentFirstPoisonTick::
+	ld c, FIRST_POISON_TICK
+	jr SetOpponentToxicCount
+ResetOpponentToxicCount::
+	ld c, 0
+SetOpponentToxicCount:
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wEnemyToxicCount
+	jr z, .got_toxic_count
+	ld hl, wPlayerToxicCount
+.got_toxic_count
+	ld [hl], c
+	ret
+
+TakeFirstPoisonTick:
+; Returns z if the user was just poisoned by PoisonPowder, Poison Gas or Toxic
+; Thread, whose first tick does 1/4 damage, and clears that state. Preserves bc and de.
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerToxicCount
+	jr z, .got_toxic_count
+	ld hl, wEnemyToxicCount
+.got_toxic_count
+	ld a, [hl]
+	inc a
+	assert FIRST_POISON_TICK == $ff
+	ret nz
+	ld [hl], a
+	ret
 
 IncrementToxic:
 ; Returns nz if we are badly poisoned, and sets hl to the current toxic counter.
@@ -764,7 +808,13 @@ HandleCurse:
 	ld [wNumHits], a
 	ld de, ANIM_UNDER_CURSE
 	farcall PlayBattleAnimDE_OnlyIfVisible
-	; bc = max(1, max HP / 5), assuming HP < 1280
+	call GetFifthMaxHP
+	farcall SubtractHPFromUser
+	ld hl, HurtByCurseText
+	jmp StdBattleTextbox
+
+GetFifthMaxHP:
+; output: bc = max(1, max HP / 5), assuming HP < 1280
 	call GetMaxHP
 	ld h, b
 	ld l, c
@@ -774,10 +824,7 @@ HandleCurse:
 	inc c
 	add hl, de
 	jr c, .divide
-	call FloorBC
-	farcall SubtractHPFromUser
-	ld hl, HurtByCurseText
-	jmp StdBattleTextbox
+	jmp FloorBC
 
 HandleWrap:
 	call SetFastestTurn

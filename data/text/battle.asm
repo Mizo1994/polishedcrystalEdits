@@ -815,6 +815,31 @@ BecameConfusedText:
 	line "became confused!"
 	prompt
 
+IsDazzledText:
+	text "<USER>"
+	line "is dazzled!"
+	prompt
+
+HurtItselfDazzledText:
+	text "It's so dazzled it"
+	line "hurt itself!"
+	prompt
+
+DazzledNoMoreText:
+	text "<USER> is"
+	line "dazzled no more!"
+	prompt
+
+BecameDazzledText:
+	text "<TARGET>"
+	line "became dazzled!"
+	prompt
+
+AlreadyDazzledText:
+	text "<TARGET> is"
+	line "already dazzled!"
+	prompt
+
 BecameConfusedDueToFatigueText:
 	text "<TARGET>"
 	line "became confused"
@@ -1596,6 +1621,9 @@ IdentifiedText:
 	text "<USER>"
 	line "identified"
 	cont "<TARGET>!"
+
+	para "It can't land"
+	line "critical hits!"
 	prompt
 
 StartPerishSongText:

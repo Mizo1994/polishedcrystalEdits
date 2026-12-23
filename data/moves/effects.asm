@@ -705,7 +705,7 @@ DoPoison:
 	checkpriority
 	bounceback
 	checksafeguard
-	poison
+	poisonpowder
 	endmove
 
 Toxic:
@@ -1047,6 +1047,7 @@ SpecialDefenseDown:
 	endmove
 
 AccuracyDown:
+; Smokescreen may also confuse the target, and Flash may dazzle it
 	checkobedience
 	usedmovetext
 	doturn
@@ -1055,6 +1056,8 @@ AccuracyDown:
 	checkpriority
 	bounceback
 	loweroppstat ACCURACY
+	effectchance
+	confusetarget
 	endmove
 
 EvasionDown:
@@ -2064,6 +2067,19 @@ Swagger:
 	checkpriority
 	bounceback
 	raiseoppstat $10 | ATTACK
+	confusetarget
+	endmove
+
+Flatter:
+; Swagger for Sp. Atk: confusetarget dazzles the target here
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	bounceback
+	raiseoppstat $10 | SP_ATTACK
 	confusetarget
 	endmove
 

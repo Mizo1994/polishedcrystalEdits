@@ -89,7 +89,7 @@ TMHM_ShowTMMoveDescription:
 	ld a, [wTempTMHM]
 	ld [wCurMove], a
 	hlcoord 1, 14
-	call PrintMoveDesc
+	call PrintTMHMMoveDesc
 	farcall LoadTMHMIcon
 	jr TMHM_JoypadLoop
 
@@ -336,6 +336,15 @@ InnerCheckTMHM:
 	pop de
 	pop bc
 	and a
+	ret
+
+PrintTMHMMoveDesc:
+; The shared Smokescreen/Flash slot is always Flash as a TM.
+	ld a, [wCurSpecies]
+	cp SMOKESCREEN_FLASH
+	jr nz, PrintMoveDesc
+	ld de, FlashDescription
+	rst PlaceString
 	ret
 
 PrintMoveDesc:
@@ -900,6 +909,31 @@ GetMoveDesc:
 	ret
 
 .not_teleport
+	cp SMOKESCREEN_FLASH
+	jr nz, .not_smokescreen
+	; Smokescreen's slot doubles as Flash
+	farcall GetSmokescreenFormIndex
+	and a
+	ld hl, SmokescreenDescription
+	ret z
+	ld hl, FlashDescription
+	ret
+
+.not_smokescreen
+	cp DOUBLE_SLAP_PIN_MISSILE
+	jr nz, .not_double_slap
+	; Double Slap's slot doubles as Pin Missile and Tail Slap
+	farcall GetDoubleSlapFormIndex
+	and a
+	ld hl, DoubleSlapDescription
+	ret z
+	dec a
+	ld hl, PinMissileDescription
+	ret z
+	ld hl, TailSlapDescription
+	ret
+
+.not_double_slap
 	cp FAKE_OUT
 	jr nz, .not_fake_out
 	; Fake Out's slot doubles as First Impression

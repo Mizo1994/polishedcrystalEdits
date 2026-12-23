@@ -1,5 +1,5 @@
-; Smokescreen is a shared move slot: Flash (same stats; usable as a field move
-; and obtainable from TM70) for these Pokemon, and Smokescreen for everyone
+; Smokescreen is a shared move slot: Flash (may dazzle instead of confuse;
+; usable as a field move and obtainable from TM70) for these Pokemon, and Smokescreen for everyone
 ; else.
 
 FlashUsers:

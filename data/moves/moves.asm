@@ -15,7 +15,7 @@ Moves::
 	table_width MOVE_LENGTH
 	move ACROBATICS,      EFFECT_CONDITIONAL_BOOST,  55, FLYING,    100, 15,   0, PHYSICAL
 	move KARATE_CHOP,     EFFECT_NORMAL_HIT,         60, FIGHTING,  100, 25,   0, PHYSICAL
-	move DOUBLE_SLAP,     EFFECT_MULTI_HIT,          25, FAIRY,      95, 20,   0, PHYSICAL
+	move DOUBLE_SLAP_PIN_MISSILE, EFFECT_MULTI_HIT,          25, FAIRY,      95, 20,   0, PHYSICAL
 	move AERIAL_ACE,      EFFECT_ALWAYS_HIT,         60, FLYING,     -1, 20,   0, PHYSICAL
 	move DRAGON_CLAW,     EFFECT_NORMAL_HIT,         80, DRAGON,    100, 15,   0, PHYSICAL
 	move PAY_DAY,         EFFECT_PAY_DAY,            60, NORMAL,    100, 20,   0, PHYSICAL
@@ -40,10 +40,10 @@ if DEF(FAITHFUL)
 else
 	move FLY,             EFFECT_FLY,                90, FLYING,    100, 15,   0, PHYSICAL
 endc
-	move DAZZLINGLEAM,    EFFECT_NORMAL_HIT,         80, FAIRY,     100, 15,   0, SPECIAL
+	move DAZZLINGLEAM,    EFFECT_DAZZLE_HIT,         80, FAIRY,     100, 15,  30, SPECIAL
 	move VOLT_SWITCH,     EFFECT_SWITCH_HIT,         70, ELECTRIC,  100, 20,   0, SPECIAL
 	move GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER,  EFFECT_NORMAL_HIT,        160, STEEL,      95,  5,   0, PHYSICAL ; can't be used twice in a row
-	move STOMP_DIRE_CLAW,           EFFECT_STOMP,              65, NORMAL,    100, 20,  30, PHYSICAL
+	move STOMP_DIRE_CLAW,           EFFECT_STOMP,              65, NORMAL,    100, 20,  40, PHYSICAL ; Dire Claw: 30%, set in AdjustBattleMoveType
 	move DOUBLE_KICK,     EFFECT_DOUBLE_HIT,         30, FIGHTING,  100, 30,   0, PHYSICAL
 	move FLARE_BLITZ_WAVE_CRASH, EFFECT_FLARE_BLITZ,        120, FIRE,      100, 15,  30, PHYSICAL
 	move STONE_EDGE,      EFFECT_NORMAL_HIT,        100, ROCK,       85,  5,   0, PHYSICAL
@@ -62,7 +62,7 @@ endc
 	move HAIL,            EFFECT_HAIL,                0, ICE,        -1, 10,   0, STATUS
 	move POISON_STING,    EFFECT_POISON_HIT,         50, POISON,    100, 25,  30, PHYSICAL
 	move U_TURN,          EFFECT_SWITCH_HIT,         70, BUG,       100, 20,   0, PHYSICAL
-	move PIN_MISSILE,     EFFECT_MULTI_HIT,          25, BUG,        95, 20,   0, PHYSICAL
+	move FLATTER,         EFFECT_FLATTER,             0, DARK,       90, 10, 100, STATUS
 	move LEER,            EFFECT_DEFENSE_DOWN,        0, NORMAL,    100, 30,   0, STATUS
 	move BITE,            EFFECT_FLINCH_HIT,         60, DARK,      100, 25,  30, PHYSICAL
 	move GROWL,           EFFECT_ATTACK_DOWN,         0, NORMAL,    100, 40,   0, STATUS
@@ -87,7 +87,7 @@ endc
 	move BLIZZARD,        EFFECT_FREEZE_HIT,        110, ICE,        75,  5, 100, SPECIAL
 	move PSYBEAM,         EFFECT_CONFUSE_HIT,        65, PSYCHIC,   100, 20,  20, SPECIAL
 	move BUBBLE_BEAM,     EFFECT_SPEED_DOWN_HIT,     65, WATER,     100, 20,  30, SPECIAL
-	move AURORA_BEAM,     EFFECT_ATTACK_DOWN_HIT,    65, ICE,       100, 20,  30, SPECIAL
+	move AURORA_BEAM,     EFFECT_ATTACK_DOWN_HIT,    65, ICE,       100, 20,  50, SPECIAL
 	move HYPER_BEAM,      EFFECT_HYPER_BEAM,        150, NORMAL,     90,  5,   0, SPECIAL
 	move PECK,            EFFECT_NORMAL_HIT,         40, FLYING,    100, 35,   0, PHYSICAL
 	move DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, EFFECT_DRILL_PECK,      90, FLYING,    100, 15,  20, PHYSICAL ; 20% Attack up for Meteor Mash users only (Raging Bull: 30% flinch, set in AdjustBattleMoveType)
@@ -106,8 +106,8 @@ endc
 	move GROWTH_WORK_UP,          EFFECT_GROWTH,              0, GRASS,      -1, 20,   0, STATUS
 	move RAZOR_LEAF,      EFFECT_NORMAL_HIT,         70, GRASS,     100, 20,   0, PHYSICAL
 	move SOLAR_BEAM,      EFFECT_SOLAR_BEAM,        120, GRASS,     100, 10,   0, SPECIAL
-	move POISONPOWDER_POISON_GAS, EFFECT_POISON,              0, POISON,     80, 25,   0, STATUS
-	move STUN_SPORE,      EFFECT_PARALYZE,            0, GRASS,      80, 25,   0, STATUS
+	move POISONPOWDER_POISON_GAS, EFFECT_POISON,              0, POISON,     90, 25,   0, STATUS
+	move DAZZLE,          EFFECT_DAZZLE,              0, FAIRY,     100, 15,   0, STATUS
 	move SLEEP_POWDER,    EFFECT_SLEEP,               0, GRASS,      75, 15,   0, STATUS
 	move PETAL_DANCE_AEROBLAST,     EFFECT_RAMPAGE,           120, GRASS,     100, 10,   0, SPECIAL
 	move DRILL_RUN,       EFFECT_NORMAL_HIT,         80, GROUND,     95, 10,   0, PHYSICAL
@@ -119,7 +119,7 @@ else
 endc
 	move THUNDERSHOCK,    EFFECT_PARALYZE_HIT,       40, ELECTRIC,  100, 30,  10, SPECIAL
 	move THUNDERBOLT,     EFFECT_PARALYZE_HIT,       90, ELECTRIC,  100, 15,  20, SPECIAL
-	move THUNDER_WAVE_GLARE, EFFECT_PARALYZE,            0, ELECTRIC,  100, 15,   0, STATUS
+	move THUNDER_WAVE_GLARE_STUN_SPORE, EFFECT_PARALYZE,            0, ELECTRIC,  100, 15,   0, STATUS
 	move THUNDER,         EFFECT_THUNDER,           110, ELECTRIC,   80, 10,  30, SPECIAL
 	move ROCK_THROW_VINE_WHIP, EFFECT_NORMAL_HIT,     50, ROCK,      100, 20,   0, PHYSICAL
 	move EARTHQUAKE,      EFFECT_EARTHQUAKE,        100, GROUND,    100, 10,   0, PHYSICAL
@@ -145,7 +145,7 @@ endc
 	move FRESH_SNACK_RECOVER,         EFFECT_HEAL,                0, PSYCHIC,    -1, 10,   0, STATUS
 	move ROCK_BLAST,      EFFECT_MULTI_HIT,          25, ROCK,       95, 20,   0, PHYSICAL
 	move MINIMIZE,        EFFECT_MINIMIZE,            0, NORMAL,     -1, 10,   0, STATUS
-	move SMOKESCREEN_FLASH, EFFECT_ACCURACY_DOWN,       0, NORMAL,    100, 20,   0, STATUS
+	move SMOKESCREEN_FLASH, EFFECT_ACCURACY_DOWN,       0, NORMAL,    100, 20,  20, STATUS
 	move PSYCHO_CUT,      EFFECT_NORMAL_HIT,         85, PSYCHIC,   100, 20,   0, PHYSICAL
 	move AQUA_TAIL,       EFFECT_NORMAL_HIT,        120, WATER,      85, 10,   0, PHYSICAL
 	move DEFENSE_CURL_WITHDRAW_HARDEN,    EFFECT_DEFENSE_CURL,        0, NORMAL,     -1, 40,   0, STATUS
