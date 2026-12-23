@@ -144,7 +144,6 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_CrystalShard
 	dw BattleAnimFunction_AcidDrip
 	dw BattleAnimFunction_CorrosionSmoke
-	dw BattleAnimFunction_StormTornado
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -162,55 +161,6 @@ BattleAnimFunction_Null:
 .anon_dw
 	dw DoNothing
 	dw FarDeinitBattleAnimation
-
-BattleAnimFunction_StormTornado:
-; Sways its way from the user to the target and spins there. anim_incobj makes it
-; rush off the screen.
-	call BattleAnim_AnonJumptable
-.anon_dw
-	dw .travel
-	dw .hold
-	dw .leave
-
-.travel
-	ld hl, BATTLEANIMSTRUCT_XCOORD
-	add hl, bc
-	ld a, [hl]
-	cp $88
-	jmp nc, BattleAnim_IncAnonJumptableIndex
-	inc [hl]
-	; move up 1 pixel every other frame
-	rrca
-	jr nc, .hold
-	ld hl, BATTLEANIMSTRUCT_YCOORD
-	add hl, bc
-	dec [hl]
-.hold
-	ld hl, BATTLEANIMSTRUCT_VAR1
-	add hl, bc
-	ld a, [hl]
-	inc [hl]
-	inc [hl]
-	inc [hl]
-	ld d, $8
-	farcall Sine
-	ld hl, BATTLEANIMSTRUCT_XOFFSET
-	add hl, bc
-	ld [hl], a
-	ret
-
-.leave
-	ld hl, BATTLEANIMSTRUCT_XCOORD
-	add hl, bc
-	ld a, [hl]
-	add 3
-	ld [hl], a
-	cp $c0
-	jmp nc, FarDeinitBattleAnimation
-	ld hl, BATTLEANIMSTRUCT_YCOORD
-	add hl, bc
-	dec [hl]
-	ret
 
 BattleAnimFunction_Spotlight:
 	call BattleAnim_AnonJumptable

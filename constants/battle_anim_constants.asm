@@ -624,7 +624,6 @@ DEF NUM_ANIM_OBJS EQU const_value
 	const BATTLEANIMFUNC_CRYSTAL_SHARD
 	const BATTLEANIMFUNC_ACID_DRIP
 	const BATTLEANIMFUNC_CORROSION_SMOKE
-	const BATTLEANIMFUNC_STORM_TORNADO
 DEF NUM_BATTLEANIMFUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)
