@@ -1015,6 +1015,17 @@ GetMoveDesc:
 	ret
 
 .not_dream_eater
+	cp BUBBLE_BEAM
+	jr nz, .not_bubble_beam
+	; Bubble Beam's slot doubles as Laughing Gas
+	farcall GetBubbleBeamFormIndex
+	and a
+	ld hl, BubbleBeamDescription
+	ret z
+	ld hl, LaughingGasDescription
+	ret
+
+.not_bubble_beam
 	cp DRAINING_KISS
 	jr nz, .not_draining_kiss
 	; Draining Kiss's slot doubles as Storm Front

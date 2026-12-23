@@ -410,6 +410,11 @@ if !DEF(MONOCHROME)
 	RGB 20, 25, 30
 	RGB 10, 15, 24
 	RGB 03, 05, 13
+; laughing gas (indigo)
+	RGB 31, 31, 31
+	RGB 25, 25, 31
+	RGB 17, 17, 31
+	RGB 09, 09, 28
 ; arcane bloom (a violet-edged pink flower)
 	RGB 31, 31, 31
 	RGB 31, 28, 31

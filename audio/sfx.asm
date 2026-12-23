@@ -6657,4 +6657,98 @@ Sfx_Corrode:
 	noise_note 28, 9, 5, 49
 	sound_ret
 
+Sfx_Laugh:
+; Ha-ha-ha-ha-ha-ha, a breath, ha-ha-ha-ha: each syllable is a puff of breath and a
+; voice that slides down
+	channel_count 3
+	channel 5, .Ch5
+	channel 6, .Ch6
+	channel 8, .Ch8
+
+.Ch5:
+	duty_cycle 1
+	pitch_sweep 3, -6
+	square_note 6, 15, 2, 1786
+	square_note 2, 0, 0, 1786
+	square_note 6, 15, 2, 1796
+	square_note 2, 0, 0, 1796
+	square_note 6, 14, 2, 1781
+	square_note 2, 0, 0, 1781
+	square_note 6, 14, 2, 1757
+	square_note 2, 0, 0, 1757
+	square_note 6, 13, 2, 1732
+	square_note 2, 0, 0, 1732
+	square_note 6, 13, 2, 1708
+	square_note 2, 0, 0, 1708
+	square_note 6, 0, 0, 1800
+	square_note 6, 15, 2, 1763
+	square_note 2, 0, 0, 1763
+	square_note 6, 15, 2, 1775
+	square_note 2, 0, 0, 1775
+	square_note 6, 14, 2, 1750
+	square_note 2, 0, 0, 1750
+	square_note 6, 14, 2, 1720
+	square_note 2, 0, 0, 1720
+	pitch_sweep 0, 8
+	sound_ret
+
+.Ch6:
+	duty_cycle 0
+	square_note 1, 0, 0, 1917
+	square_note 4, 12, 2, 1943
+	square_note 2, 0, 0, 1917
+	square_note 1, 0, 0, 1922
+	square_note 4, 12, 2, 1947
+	square_note 2, 0, 0, 1922
+	square_note 1, 0, 0, 1914
+	square_note 4, 11, 2, 1941
+	square_note 2, 0, 0, 1914
+	square_note 1, 0, 0, 1902
+	square_note 4, 11, 2, 1931
+	square_note 2, 0, 0, 1902
+	square_note 1, 0, 0, 1890
+	square_note 4, 10, 2, 1922
+	square_note 2, 0, 0, 1890
+	square_note 1, 0, 0, 1878
+	square_note 4, 10, 2, 1912
+	square_note 2, 0, 0, 1878
+	square_note 6, 0, 0, 1800
+	square_note 1, 0, 0, 1906
+	square_note 4, 12, 2, 1934
+	square_note 2, 0, 0, 1906
+	square_note 1, 0, 0, 1911
+	square_note 4, 12, 2, 1939
+	square_note 2, 0, 0, 1911
+	square_note 1, 0, 0, 1899
+	square_note 4, 11, 2, 1929
+	square_note 2, 0, 0, 1899
+	square_note 1, 0, 0, 1884
+	square_note 4, 11, 2, 1917
+	square_note 2, 0, 0, 1884
+	sound_ret
+
+.Ch8:
+	noise_note 1, 9, 1, 34
+	noise_note 7, 0, 0, 0
+	noise_note 1, 9, 1, 34
+	noise_note 7, 0, 0, 0
+	noise_note 1, 8, 1, 34
+	noise_note 7, 0, 0, 0
+	noise_note 1, 8, 1, 34
+	noise_note 7, 0, 0, 0
+	noise_note 1, 7, 1, 34
+	noise_note 7, 0, 0, 0
+	noise_note 1, 7, 1, 34
+	noise_note 7, 0, 0, 0
+	noise_note 6, 7, -3, 18 ; a breath in
+	noise_note 1, 9, 1, 34
+	noise_note 7, 0, 0, 0
+	noise_note 1, 9, 1, 34
+	noise_note 7, 0, 0, 0
+	noise_note 1, 8, 1, 34
+	noise_note 7, 0, 0, 0
+	noise_note 1, 8, 1, 34
+	noise_note 7, 0, 0, 0
+	sound_ret
+
 ENDSECTION

@@ -1796,6 +1796,11 @@ StormFrontDescription:
 	next "& may cause rain."
 	done
 
+LaughingGasDescription:
+	text "Lowers the foe's"
+	next "Attack & Sp.Atk."
+	done
+
 PowerTrickDescription:
 	text "Swaps the user's"
 	next "Attack & Defense."

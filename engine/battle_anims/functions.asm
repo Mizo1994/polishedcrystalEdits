@@ -144,6 +144,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_CrystalShard
 	dw BattleAnimFunction_AcidDrip
 	dw BattleAnimFunction_CorrosionSmoke
+	dw BattleAnimFunction_LaughingGas
 	dw BattleAnimFunction_ArcaneBloom
 	dw BattleAnimFunction_ArcanePetalIn
 	dw BattleAnimFunction_ArcanePetalOut
@@ -3001,6 +3002,73 @@ BattleAnimFunction_PoisonGas:
 
 .next
 	jmp BattleAnim_IncAnonJumptableIndex
+
+DEF LAUGHING_GAS_RADIUS EQU $18
+DEF LAUGHING_GAS_DEPTH  EQU 9 ; the ring is seen from the side
+
+BattleAnimFunction_LaughingGas:
+; Flies straight to the left end of a level ring around the target, then keeps circling
+; it, behind the target and then in front of it
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .travel
+	dw .circle
+
+.travel
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], -LAUGHING_GAS_RADIUS
+	; 3 pixels across every 2 frames, and 1 pixel up every frame
+	call .GetStep
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	add [hl]
+	ld [hli], a
+	assert BATTLEANIMSTRUCT_XCOORD + 1 == BATTLEANIMSTRUCT_YCOORD
+	dec [hl]
+	cp $84
+	ret c
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], $20 ; half a turn: the left end
+	jmp BattleAnim_IncAnonJumptableIndex
+
+.GetStep:
+; Returns a = 1 and 2 in turn
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	ld a, [hl]
+	xor 1
+	ld [hl], a
+	inc a
+	ret
+
+.circle
+	call .GetStep
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	add [hl]
+	ld [hl], a
+	push af
+	ld d, LAUGHING_GAS_RADIUS
+	farcall Cosine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	pop af
+	ld d, LAUGHING_GAS_DEPTH
+	farcall Sine
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	; the upper half of the ring is behind the target
+	ld hl, BATTLEANIMSTRUCT_OAMFLAGS
+	add hl, bc
+	res B_OAM_PRIO, [hl]
+	bit 7, a
+	ret z
+	set B_OAM_PRIO, [hl]
+	ret
 
 BattleAnimFunction_SmokeFlameWheel:
 	ld hl, BATTLEANIMSTRUCT_PARAM

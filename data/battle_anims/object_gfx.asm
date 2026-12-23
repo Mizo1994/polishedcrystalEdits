@@ -125,6 +125,7 @@ AnimObjGFX:
 	battleanimgfx 53, AnimObjIceBlockGFX
 	battleanimgfx  3, AnimObjAcidDripGFX
 	battleanimgfx 14, AnimObjArcaneBloomGFX
+	battleanimgfx 16, AnimObjLaughingGasGFX ; only the last 3, which BATTLEANIMFRAMESET_5A draws
 	assert_table_length NUM_ANIM_GFX + 1
 
 AnimBallObjGFX:

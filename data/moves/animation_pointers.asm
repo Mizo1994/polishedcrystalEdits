@@ -409,6 +409,7 @@ endc
 	fardw2 BattleAnim2_ArcaneBloomBoost
 	fardw2 BattleAnim2_RegalBurst
 	fardw2 BattleAnim2_StormFront
+	fardw2 BattleAnim2_LaughingGas
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

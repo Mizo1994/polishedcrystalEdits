@@ -234,4 +234,5 @@
 	const SFX_MAGNET_PULL                 ; e4
 	const SFX_THROAT_CHOP                 ; e5
 	const SFX_CORRODE                     ; e6
+	const SFX_LAUGH                       ; e7
 DEF NUM_SFX EQU const_value

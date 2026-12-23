@@ -110,6 +110,7 @@ DEF STEEL_EATER_POWER      EQU 70 ; Extrasensory's slot
 DEF CRYSTAL_BOLT_POWER     EQU 75 ; Dream Eater's slot
 DEF STORM_FRONT_POWER      EQU 65 ; Draining Kiss's slot
 DEF NIGHT_DAZE_POWER       EQU 85 ; Psyshock's slot
+DEF LAUGHING_GAS_POWER     EQU 60 ; Bubble Beam's slot
 
 ; Night Daze's chances, in percent. It rolls for each effect separately.
 DEF NIGHT_DAZE_ACCURACY_CHANCE EQU 50

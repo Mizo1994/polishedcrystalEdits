@@ -119,6 +119,7 @@ INCLUDE "data/pokemon/freeze_dry_users.asm"
 INCLUDE "data/pokemon/steel_eater_users.asm"
 INCLUDE "data/pokemon/crystal_bolt_users.asm"
 INCLUDE "data/pokemon/storm_front_users.asm"
+INCLUDE "data/pokemon/laughing_gas_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -841,6 +842,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp DRAINING_KISS
 	call z, .StormFront
+	ld a, [wNamedObjectIndex]
+	cp BUBBLE_BEAM
+	call z, .LaughingGas
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -1364,6 +1368,16 @@ AdjustBattleMoveType:
 	lb de, EFFECT_STORM_FRONT, 10
 	jp .SetEffect
 
+.LaughingGas:
+; Bubble Beam's slot used as Laughing Gas: weaker, but always lowers Attack and
+; Special Attack.
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], LAUGHING_GAS_POWER
+	lb de, EFFECT_LAUGHING_GAS, 100
+	jp .SetEffect
+
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
 ; critical hit (see AddHighCritStages). Preserves de.
@@ -1827,6 +1841,9 @@ MoveStatVariants:
 	db DRAINING_KISS
 	dw StormFrontUsers
 	db FLYING, 90
+	db BUBBLE_BEAM
+	dw LaughingGasUsers
+	db POISON, 0
 	db 0
 
 GetMoveVariantStats::
@@ -3170,6 +3187,9 @@ GetTempMonMovePower::
 	cp DRAINING_KISS
 	ld b, STORM_FRONT_POWER
 	jp z, .variant
+	cp BUBBLE_BEAM
+	ld b, LAUGHING_GAS_POWER
+	jp z, .variant
 	cp MOONBLAST
 	ld b, BOIL_POWER
 	jp z, .variant
@@ -3620,6 +3640,8 @@ MoveNameVariants:
 	dw CrystalBoltUsers, .CrystalBolt
 	db DRAINING_KISS
 	dw StormFrontUsers, .StormFront
+	db BUBBLE_BEAM
+	dw LaughingGasUsers, .LaughingGas
 	db CAPTIVATE
 	dw EerieImpulseUsers, .EerieImpulse
 	db BULK_UP
@@ -3706,6 +3728,7 @@ MoveNameVariants:
 .SteelEater:  db "Steel Eater@"
 .CrystalBolt: db "Crystal Bolt@"
 .StormFront:  db "Storm Front@"
+.LaughingGas: db "Laughing Gas@"
 .EerieSpell:  db "Eerie Spell@"
 .BitterBlade: db "Bitter Blade@"
 .FireFang:    db "Fire Fang@"
@@ -4344,6 +4367,11 @@ GetDrainingKissFormIndex::
 	ld hl, StormFrontUsers
 	jmp GetListMovesFormIndex
 
+GetBubbleBeamFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Bubble Beam, 1 Laughing Gas.
+	ld hl, LaughingGasUsers
+	jmp GetListMovesFormIndex
+
 GetCaptivateFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Captivate, 1 Eerie Impulse.
 	ld hl, EerieImpulseUsers
@@ -4632,6 +4660,10 @@ CheckBattleAnimSubstitution::
 	cp DRAINING_KISS
 	ld de, ANIM_STORM_FRONT
 	ld hl, StormFrontUsers
+	jp z, .check_species_list
+	cp BUBBLE_BEAM
+	ld de, ANIM_LAUGHING_GAS
+	ld hl, LaughingGasUsers
 	jp z, .check_species_list
 	cp HEAL_BELL
 	ld de, ANIM_AROMATHERAPY

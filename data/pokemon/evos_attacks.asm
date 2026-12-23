@@ -2783,6 +2783,7 @@ endc
 	learnset 15, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 17, FIRE_SPIN_INFESTATION ; new move
 	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 21, BUBBLE_BEAM ; Laughing Gas
 	learnset 22, SUCKER_PUNCH
 	learnset 24, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
 	learnset 26, PAIN_SPLIT ; Payback → HGSS tutor move
@@ -2807,6 +2808,7 @@ endc
 	learnset 15, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 17, FIRE_SPIN_INFESTATION ; new move
 	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 21, BUBBLE_BEAM ; Laughing Gas
 	learnset 22, SUCKER_PUNCH
 	learnset 24, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
 	learnset 28, PAIN_SPLIT ; Payback → HGSS tutor move
@@ -2831,6 +2833,7 @@ endc
 	learnset 15, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 17, FIRE_SPIN_INFESTATION ; new move
 	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 21, BUBBLE_BEAM ; Laughing Gas
 	learnset 22, SUCKER_PUNCH
 	learnset 24, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
 	learnset 28, PAIN_SPLIT ; Payback → HGSS tutor move
@@ -2885,6 +2888,7 @@ endc
 	learnset 17, LOW_KICK ; HGSS tutor move
 	learnset 19, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 21, CALM_MIND ; Meditate → TM move
+	learnset 23, BUBBLE_BEAM ; Laughing Gas
 	learnset 25, PSYBEAM
 	learnset 29, TRI_ATTACK ; Wake-Up Slap → RBY TM move
 	learnset 31, PSYCHO_CUT
@@ -2915,6 +2919,7 @@ endc
 	learnset 17, LOW_KICK ; HGSS tutor move
 	learnset 19, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 21, CALM_MIND ; Meditate → TM move
+	learnset 23, BUBBLE_BEAM ; Laughing Gas
 	learnset 25, PSYBEAM
 	learnset 29, TRI_ATTACK ; Wake-Up Slap → RBY TM move
 	learnset 31, PSYCHO_CUT
@@ -3302,6 +3307,7 @@ endc
 	learnset 15, WILL_O_WISP ; Clear Smog → TM move
 	learnset 18, VENOSHOCK ; Sludge → tutor move
 	learnset 20, TAUNT
+	learnset 21, BUBBLE_BEAM ; Laughing Gas
 	learnset 23, RAGE ; Self-Destruct → RBY TM move
 	learnset 26, HAZE
 	learnset 29, GYRO_BALL
@@ -3322,6 +3328,7 @@ endc
 	learnset 15, WILL_O_WISP ; Clear Smog → TM move
 	learnset 18, VENOSHOCK ; Sludge → tutor move
 	learnset 20, TAUNT
+	learnset 21, BUBBLE_BEAM ; Laughing Gas
 	learnset 23, RAGE ; Self-Destruct → RBY TM move
 	learnset 26, HAZE
 	learnset 29, GYRO_BALL
@@ -3343,6 +3350,7 @@ endc
 	learnset 15, WILL_O_WISP ; Clear Smog → TM move
 	learnset 18, SCREECH ; Sludge → Sw/Sh TM move
 	learnset 20, TAUNT
+	learnset 21, BUBBLE_BEAM ; Laughing Gas
 	learnset 23, RAGE ; Self-Destruct → RBY TM move
 	learnset 26, HAZE ; Aromatherapy → Kantonian move
 	learnset 29, GYRO_BALL
@@ -3736,6 +3744,7 @@ endc
 	learnset 17, TAUNT
 	learnset 19, LOW_KICK ; Clear Smog → HGSS tutor move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
+	learnset 24, BUBBLE_BEAM ; Laughing Gas
 	learnset 26, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 29, FIRE_PUNCH_FIRE_FANG
 	learnset 33, MOONBLAST ; Boil
@@ -6777,6 +6786,7 @@ evos_attacks Smeargle
 	learnset 15, FIRE_SPIN_INFESTATION
 	learnset 19, LOW_KICK ; Clear Smog → HGSS tutor move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
+	learnset 24, BUBBLE_BEAM ; Laughing Gas
 	learnset 26, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 29, FIRE_PUNCH_FIRE_FANG
 	learnset 31, MOONBLAST ; Boil
@@ -7414,6 +7424,7 @@ evos_attacks Smeargle
 	learnset 17, TAUNT
 	learnset 19, LOW_KICK ; Clear Smog → HGSS tutor move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
+	learnset 24, BUBBLE_BEAM ; Laughing Gas
 	learnset 26, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 29, FIRE_PUNCH_FIRE_FANG
 	learnset 33, MOONBLAST ; Boil
@@ -7963,6 +7974,7 @@ endc
 	learnset 12, SMOKESCREEN_FLASH
 	learnset 16, HAZE ; Clear Smog → similar move
 	learnset 20, FLAME_CHARGE_ESPER_WING ; Flame Wheel → new move
+	learnset 22, BUBBLE_BEAM ; Laughing Gas
 	learnset 24, PROTECT
 	learnset 28, FIRE_SPIN_INFESTATION ; Lava Plume → TM move
 	learnset 32, BODY_SLAM
@@ -8997,6 +9009,7 @@ endc
 	learnset 15, POISON_FANG
 	learnset 16, POISON_STING
 	learnset 18, FAKE_TEARS_METAL_SOUND ; Fake Tears
+	learnset 20, BUBBLE_BEAM ; Laughing Gas
 	learnset 21, DOUBLE_SLAP
 	learnset 24, FIRE_SPIN_INFESTATION
 	learnset 28, TAUNT
@@ -9020,6 +9033,7 @@ endc
 	learnset 15, POISON_FANG
 	learnset 16, POISON_STING
 	learnset 18, FAKE_TEARS_METAL_SOUND ; Fake Tears
+	learnset 20, BUBBLE_BEAM ; Laughing Gas
 	learnset 21, DOUBLE_SLAP
 	learnset 24, FIRE_SPIN_INFESTATION
 	learnset 28, TAUNT
@@ -9276,6 +9290,7 @@ endc
 	learnset 18, FIRE_SPIN_INFESTATION ; new move
 	learnset 20, MEAN_LOOK_SPIDER_WEB
 	learnset 22, TAUNT
+	learnset 23, BUBBLE_BEAM ; Laughing Gas
 	learnset 24, WILL_O_WISP
 	learnset 25, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
 	learnset 27, HEX
@@ -9291,6 +9306,7 @@ endc
 	learnset 1, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 1, SHADOW_SNEAK_MACH_PUNCH
 	learnset 1, TAUNT
+	learnset 1, BUBBLE_BEAM ; Laughing Gas
 	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 1, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
 	learnset 30, SHADOW_BALL
@@ -9306,6 +9322,7 @@ endc
 	learnset 1, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 1, SHADOW_SNEAK_MACH_PUNCH
 	learnset 1, TAUNT
+	learnset 1, BUBBLE_BEAM ; Laughing Gas
 	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 1, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
 	learnset 30, SHADOW_BALL
@@ -10066,6 +10083,7 @@ endc
 	learnset 18, HEX
 	learnset 20, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
 	learnset 21, DRAGONBREATH
+	learnset 22, BUBBLE_BEAM ; Laughing Gas
 	learnset 24, AGILITY_ROCK_POLISH
 	learnset 27, U_TURN
 
@@ -10078,6 +10096,7 @@ endc
 	learnset 12, PURSUIT
 	learnset 18, HEX
 	learnset 21, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
+	learnset 22, BUBBLE_BEAM ; Laughing Gas
 	learnset 24, AGILITY_ROCK_POLISH
 	learnset 35, SHADOW_CLAW
 	learnset 39, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
@@ -10095,6 +10114,7 @@ endc
 	learnset 12, PURSUIT
 	learnset 18, HEX
 	learnset 21, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
+	learnset 22, BUBBLE_BEAM ; Laughing Gas
 	learnset 24, AGILITY_ROCK_POLISH
 	learnset 39, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	learnset 42, DRAGON_DANCE
