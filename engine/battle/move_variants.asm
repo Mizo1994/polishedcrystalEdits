@@ -107,6 +107,7 @@ INCLUDE "data/pokemon/magnet_rise_users.asm"
 INCLUDE "data/pokemon/aromatherapy_users.asm"
 INCLUDE "data/pokemon/flower_trick_users.asm"
 INCLUDE "data/pokemon/sparkling_aria_users.asm"
+INCLUDE "data/pokemon/drum_beating_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -586,6 +587,20 @@ CheckDireClawSleep::
 	and a
 	ret
 
+CheckUserIsDrumBeatingUser::
+; Carry if the Pokemon using the current move is a Drum Beating user.
+; Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call GetMoveUserSpeciesForm
+	ld hl, DrumBeatingUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 CheckUserIsFlowerTrickUser::
 ; Carry if the Pokemon using the current move is a Flower Trick user.
 ; Preserves bc, de and hl.
@@ -751,6 +766,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp BUG_BUZZ
 	call z, .SparklingAria
+	ld a, [wNamedObjectIndex]
+	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	call z, .DrumBeating
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -1140,6 +1158,15 @@ AdjustBattleMoveType:
 ; Sparkly Swirl, instead of lowering the target's Special Defense.
 	push de
 	lb de, EFFECT_SPARKLY_SWIRL, 0
+	jp .SetEffect
+
+.DrumBeating:
+; Leech Life's slot used as Drum Beating: always lowers the target's Speed instead
+; of draining HP. The other Grass-type variant is Horn Leech.
+	call CheckUserIsDrumBeatingUser
+	ret nc
+	push de
+	lb de, EFFECT_SPEED_DOWN_HIT, 100
 	jp .SetEffect
 
 .FlowerTrick:
@@ -1560,6 +1587,9 @@ MoveStatVariants:
 	db BUG_BUZZ
 	dw SparklingAriaUsers
 	db WATER, 0
+	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	dw DrumBeatingUsers
+	db GRASS, 0
 	db 0
 
 GetMoveVariantStats::
@@ -3081,6 +3111,8 @@ MoveNameVariants:
 	dw FlowerTrickUsers, .FlowerTrick
 	db BUG_BUZZ
 	dw SparklingAriaUsers, .SparklingAria
+	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	dw DrumBeatingUsers, .DrumBeating
 	db 0
 
 .Transform:   db "Transform@"
@@ -3129,6 +3161,7 @@ MoveNameVariants:
 .PlasmaFists: db "PlasmaFists@"
 .FlowerTrick: db "FlowerTrick@"
 .SparklingAria: db "Sparkle Aria@"
+.DrumBeating: db "Drum Beating@"
 .ShadowBone:  db "Shadow Bone@"
 .ShackleShot: db "Shackle Shot@"
 .AquaCutter:  db "Aqua Cutter@"
@@ -3323,7 +3356,7 @@ GetDrillPeckFormIndex::
 
 GetLeechLifeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Leech Life, 1 Horn Leech,
-; 2 Bitter Blade.
+; 2 Bitter Blade, 3 Drum Beating.
 	ld a, [wListMovesSpecies]
 	ld c, a
 	ld a, [wListMovesForm]
@@ -3334,9 +3367,15 @@ GetLeechLifeFormIndex::
 	pop bc
 	ld a, 1
 	ret c
+	push bc
 	ld hl, BitterBladeUsers
 	call GetSpeciesAndFormIndexFromHL
+	pop bc
 	ld a, 2
+	ret c
+	ld hl, DrumBeatingUsers
+	call GetSpeciesAndFormIndexFromHL
+	ld a, 3
 	ret c
 	xor a
 	ret
@@ -4304,6 +4343,10 @@ CheckBattleAnimSubstitution::
 	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	ld de, ANIM_BITTER_BLADE
 	ld hl, BitterBladeUsers
+	call z, .check_species_list
+	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	ld de, ANIM_DRUM_BEATING
+	ld hl, DrumBeatingUsers
 	call z, .check_species_list
 	cp HYDRO_PUMP_ARMOR_CANNON
 	ld de, ANIM_ARMOR_CANNON

@@ -451,7 +451,7 @@ GetMoveDesc:
 .not_flame_charge
 	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	jr nz, .not_leech_life
-	; Leech Life's slot doubles as Horn Leech and Bitter Blade
+	; Leech Life's slot doubles as Horn Leech, Bitter Blade and Drum Beating
 	farcall GetLeechLifeFormIndex
 	and a
 	ld hl, LeechLifeDescription
@@ -459,7 +459,10 @@ GetMoveDesc:
 	dec a
 	ld hl, HornLeechDescription
 	ret z
+	dec a
 	ld hl, BitterBladeDescription
+	ret z
+	ld hl, DrumBeatingDescription
 	ret
 
 .not_leech_life
