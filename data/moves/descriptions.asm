@@ -1792,8 +1792,8 @@ CrystalBoltDescription:
 	done
 
 StormFrontDescription:
-	text "Blows away the foe"
-	next "& may cause rain."
+	text "Beats Water, ousts"
+	next "foe & may rain."
 	done
 
 LaughingGasDescription:
