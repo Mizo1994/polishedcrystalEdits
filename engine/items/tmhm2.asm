@@ -922,12 +922,15 @@ GetMoveDesc:
 .not_smokescreen
 	cp DOUBLE_SLAP_PIN_MISSILE
 	jr nz, .not_double_slap
-	; Double Slap's slot doubles as Pin Missile
+	; Double Slap's slot doubles as Pin Missile and Tail Slap
 	farcall GetDoubleSlapFormIndex
 	and a
 	ld hl, DoubleSlapDescription
 	ret z
+	dec a
 	ld hl, PinMissileDescription
+	ret z
+	ld hl, TailSlapDescription
 	ret
 
 .not_double_slap

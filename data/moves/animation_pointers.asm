@@ -415,6 +415,7 @@ endc
 	fardw2 BattleAnim2_Coaching
 	fardw BattleAnim_StunSpore
 	fardw BattleAnim_PinMissile
+	fardw2 BattleAnim2_TailSlap
 	fardw2 BattleAnim2_Grudge
 	fardw2 BattleAnim2_UnderGrudge
 	fardw BattleAnim_Slp

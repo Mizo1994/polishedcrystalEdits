@@ -4037,6 +4037,25 @@ BattleAnim2_Dazzle:
 	anim_wait 24
 	anim_ret
 
+BattleAnim2_TailSlap:
+	; Double Slap's slot for Tail Slap users: the user swings its tail, which hits
+	; the target from alternating sides
+	anim_1gfx ANIM_GFX_HIT
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_DOUBLE_SLAP
+	anim_jumpif $1, .alternate
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 144, 48, $0
+	anim_jump .hit
+.alternate
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 120, 48, $0
+.hit
+	anim_wait 8
+	anim_incbgeffect ANIM_BG_WOBBLE_MON
+	anim_call BattleAnim2_ShowMon_0
+	anim_ret
+
 BattleAnim2_Flatter:
 	; The user applauds the target, which beams with pride
 	anim_2gfx ANIM_GFX_OBJECTS, ANIM_GFX_SHINE

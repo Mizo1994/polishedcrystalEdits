@@ -1,5 +1,5 @@
 ; Double Slap is a shared move slot: Pin Missile (Bug, doesn't make contact) for
-; these Pokemon.
+; these Pokemon, and Tail Slap (Normal, 30 power) for the Minccino line.
 
 PinMissileUsers:
 	dp BEEDRILL
@@ -23,4 +23,9 @@ PinMissileUsers:
 	dp VENIPEDE ; egg move
 	dp WHIRLIPEDE
 	dp SCOLIPEDE
+	dw 0
+
+TailSlapUsers:
+	dp MINCCINO
+	dp CINCCINO
 	dw 0

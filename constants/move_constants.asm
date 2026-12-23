@@ -8,7 +8,7 @@
 	const NO_MOVE       ; $00
 	const ACROBATICS    ; $01
 	const KARATE_CHOP   ; $02
-	const DOUBLE_SLAP_PIN_MISSILE ; $03 (Double Slap; Pin Missile for some Pokemon)
+	const DOUBLE_SLAP_PIN_MISSILE ; $03 (Double Slap; Pin Missile or Tail Slap for some Pokemon)
 	const AERIAL_ACE    ; $04
 	const DRAGON_CLAW   ; $05
 	const PAY_DAY       ; $06
@@ -420,6 +420,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_COACHING           ; (Teleport move ID, Coaching users)
 	const ANIM_STUN_SPORE         ; (Thunder Wave move ID, Stun Spore users)
 	const ANIM_PIN_MISSILE        ; (Double Slap move ID, Pin Missile users)
+	const ANIM_TAIL_SLAP          ; (Double Slap move ID, Tail Slap users)
 	const ANIM_GRUDGE             ; (Shell Smash move ID, Grudge users)
 	const ANIM_UNDER_GRUDGE       ; Grudge taking PP at the end of a turn
 

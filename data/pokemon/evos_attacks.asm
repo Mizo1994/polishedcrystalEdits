@@ -10048,6 +10048,7 @@ endc
 	learnset 20, GROWTH_WORK_UP
 	learnset 21, SING_HYPNOSIS_SPORE
 	learnset 24, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 26, DOUBLE_SLAP_PIN_MISSILE ; Tail Slap
 	learnset 30, CHARM
 	learnset 37, BODY_SLAM
 	learnset 39, CAPTIVATE
@@ -10065,6 +10066,7 @@ endc
 	learnset 19, SWIFT
 	learnset 21, SING_HYPNOSIS_SPORE
 	learnset 24, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 26, DOUBLE_SLAP_PIN_MISSILE ; Tail Slap
 	learnset 30, CHARM
 	learnset 37, BODY_SLAM
 	learnset 39, CAPTIVATE

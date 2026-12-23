@@ -800,6 +800,9 @@ AdjustBattleMoveType:
 	cp SMOKESCREEN_FLASH
 	call z, .Flash
 	ld a, [wNamedObjectIndex]
+	cp DOUBLE_SLAP_PIN_MISSILE
+	call z, .TailSlap
+	ld a, [wNamedObjectIndex]
 	cp TRICK
 	call z, .StrengthSap
 	ld a, [wNamedObjectIndex]
@@ -1187,6 +1190,15 @@ AdjustBattleMoveType:
 ; Fake Out's slot used as First Impression: stronger, with no flinch.
 	push de
 	lb de, EFFECT_FIRST_IMPRESSION, FIRST_IMPRESSION_POWER
+	jr .SetEffectAndPower
+
+.TailSlap:
+; Double Slap's slot used as Tail Slap (the Normal-type variant): a bit stronger.
+	ld a, d
+	and a ; cp NORMAL
+	ret nz ; Pin Missile
+	push de
+	lb de, EFFECT_MULTI_HIT, TAIL_SLAP_POWER
 	jr .SetEffectAndPower
 
 .FlipTurn:
@@ -1878,6 +1890,9 @@ MoveStatVariants:
 	db DOUBLE_SLAP_PIN_MISSILE
 	dw PinMissileUsers
 	db BUG, 0
+	db DOUBLE_SLAP_PIN_MISSILE
+	dw TailSlapUsers
+	db NORMAL, 0
 	db SMOKESCREEN_FLASH
 	dw FlashUsers
 	db NORMAL, 0
@@ -3324,6 +3339,8 @@ GetTempMonMovePower::
 	cp ICICLE_SPEAR
 	ld b, WATER_SHURIKEN_POWER
 	jp z, .variant
+	cp DOUBLE_SLAP_PIN_MISSILE
+	jr z, .double_slap
 	cp ACID
 	ld b, AIR_CUTTER_POWER
 	jp z, .variant
@@ -3366,6 +3383,12 @@ GetTempMonMovePower::
 	ld a, d
 	cp FIGHTING ; Stone Axe is as strong as Ceaseless Edge
 	ld b, FOCUS_PUNCH_POWER
+	jr z, .variant
+	jr .base
+.double_slap
+	ld a, d
+	and a ; cp NORMAL ; Pin Missile is as strong as Double Slap
+	ld b, TAIL_SLAP_POWER
 	jr z, .variant
 	jr .base
 .extrasensory
@@ -3782,6 +3805,8 @@ MoveNameVariants:
 	dw StunSporeUsers, .StunSpore
 	db DOUBLE_SLAP_PIN_MISSILE
 	dw PinMissileUsers, .PinMissile
+	db DOUBLE_SLAP_PIN_MISSILE
+	dw TailSlapUsers, .TailSlap
 	db BUG_BITE
 	dw FlipTurnUsers, .FlipTurn
 	db FAKE_OUT
@@ -3936,6 +3961,7 @@ MoveNameVariants:
 .Coaching:    db "Coaching@"
 .StunSpore:   db "Stun Spore@"
 .PinMissile:  db "Pin Missile@"
+.TailSlap:    db "Tail Slap@"
 .FlipTurn:    db "Flip Turn@"
 .FirstImpression: db "FirstImpress@"
 .BodyPress:   db "Body Press@"
@@ -4476,9 +4502,16 @@ GetSmokescreenFormIndex::
 	jmp GetListMovesFormIndex
 
 GetDoubleSlapFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Double Slap, 1 Pin Missile.
+; Uses wListMovesSpecies/Form. Returns a = 0 Double Slap, 1 Pin Missile,
+; 2 Tail Slap.
 	ld hl, PinMissileUsers
-	jmp GetListMovesFormIndex
+	call GetListMovesFormIndex
+	and a
+	ret nz
+	ld hl, TailSlapUsers
+	call GetListMovesFormIndex
+	add a
+	ret
 
 GetFakeOutFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fake Out, 1 First Impression.
@@ -5304,6 +5337,10 @@ CheckBattleAnimSubstitution::
 	cp DOUBLE_SLAP_PIN_MISSILE
 	ld de, ANIM_PIN_MISSILE
 	ld hl, PinMissileUsers
+	call z, .check_species_list
+	cp DOUBLE_SLAP_PIN_MISSILE
+	ld de, ANIM_TAIL_SLAP
+	ld hl, TailSlapUsers
 	call z, .check_species_list
 	cp SMOKESCREEN_FLASH
 	ld de, ANIM_FLASH

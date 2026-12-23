@@ -338,6 +338,11 @@ FuryStrikesDescription:
 	next "2-6 times."
 	done
 
+TailSlapDescription:
+	text "Slaps with a tail"
+	next "2-6 times."
+	done
+
 PinMissileDescription:
 	text "Fires pins that"
 	next "strike 2-6 times."
