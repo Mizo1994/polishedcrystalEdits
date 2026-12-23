@@ -1503,8 +1503,8 @@ DragonbreathDescription:
 	done
 
 BatonPassDescription:
-	text "Switches while"
-	next "keeping effects."
+	text "Passes effects, and"
+	next "ups a random stat."
 	done
 
 EncoreDescription:

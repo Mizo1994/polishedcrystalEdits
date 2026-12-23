@@ -10,10 +10,12 @@ CoachingEffect:
 	farjp PrintButItFailed
 
 CheckLeavingWithBoost:
-; Carry if the user is being switched out by its own Coaching (a = nonzero) or
-; Teleport (a = 0), which boost the replacement.
+; Carry if the user is being switched out by its own Coaching, Teleport or Baton
+; Pass, which boost the replacement. Returns that move's effect in a.
 	; other kinds of switches have more or different flags
 	ld a, [wDeferredSwitch]
+	bit SWITCH_BATON_PASS, a
+	jr nz, .baton_pass
 	cp 1 << SWITCH_DEFERRED ; only set exactly by Teleport
 	jr z, .teleport
 	cp 1 << SWITCH_DEFERRED | 1 << SWITCH_PURSUIT
@@ -27,13 +29,18 @@ CheckLeavingWithBoost:
 	and a
 	ret
 .teleport
-	xor a
+	ld a, EFFECT_TELEPORT
+	scf
+	ret
+.baton_pass
+	ld a, EFFECT_BATON_PASS
 	scf
 	ret
 
 BoostSwitchedInMon:
-; Raise the stats of the Pokemon that replaced a Coaching user (b = nonzero: Attack
-; and Sp. Atk) or a Teleport user (b = 0: Speed).
+; Raise the stats of the Pokemon that replaced the user of a move with effect b:
+; Attack and Sp. Atk for Coaching, Speed for Teleport, or a random one of its first
+; five stats that isn't maxed for Baton Pass.
 	push bc
 	; entry hazards may have knocked it out
 	call HasUserFainted
@@ -44,7 +51,9 @@ BoostSwitchedInMon:
 	ld a, 1
 	ld [wAlreadyExecuted], a
 	ld a, b
-	and a
+	cp EFFECT_BATON_PASS
+	jr z, .random_stat
+	cp EFFECT_TELEPORT
 	ld b, SPEED
 	jr z, .last_stat
 	ld b, ATTACK
@@ -52,6 +61,10 @@ BoostSwitchedInMon:
 	ld b, SP_ATTACK
 .last_stat
 	farcall ForceRaiseStat
+	jr .done
+.random_stat
+	farcall DragonCheerRaiseRandomStat
+.done
 	xor a
 	ld [wAlreadyExecuted], a
 	farjp CheckMirrorHerb
