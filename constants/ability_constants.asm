@@ -186,4 +186,5 @@
 	const SUSTAINABILITY
 	const PUNK_ROCK
 	const PROTEAN
+	const BATTLE_RUSH
 DEF NUM_ABILITIES EQU const_value

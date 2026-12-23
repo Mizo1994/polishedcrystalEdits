@@ -654,6 +654,7 @@ FellStingerBoost:
 
 UserFaintAbilities:
 	dbw MOXIE, MoxieAbility
+	dbw BATTLE_RUSH, BattleRushAbility
 	dbw -1, -1
 
 TargetFaintAbilities:
@@ -1139,6 +1140,32 @@ JustifiedAbility:
 	cp DARK
 	ret nz
 	jr AttackUpAbility
+BattleRushAbility:
+; Like Moxie, but raises either Attack or Sp.Atk at random. If one of them is
+; already at +6, the other one is raised instead.
+	; Don't run if battle is over
+	farcall CheckAnyOtherAliveOpponentMons
+	ret z
+	ld hl, wPlayerAtkLevel
+	ld de, wPlayerSAtkLevel
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_levels
+	ld hl, wEnemyAtkLevel
+	ld de, wEnemySAtkLevel
+.got_levels
+	ld a, [hl]
+	cp MAX_STAT_LEVEL
+	jr nc, .sp_atk
+	ld a, [de]
+	cp MAX_STAT_LEVEL
+	jr nc, AttackUpAbility
+	call BattleRandom
+	add a
+	jr c, AttackUpAbility
+.sp_atk
+	ld b, SP_ATTACK
+	jr StatUpAbility
 MoxieAbility:
 	; Don't run if battle is over
 	farcall CheckAnyOtherAliveOpponentMons
