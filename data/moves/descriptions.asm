@@ -1763,6 +1763,11 @@ OverdriveDescription:
 	next "like, loud jolt."
 	done
 
+TorchSongDescription:
+	text "Sings a fiery song."
+	next "Raises Sp.Atk."
+	done
+
 LuminaCrashDescription:
 	text "Bright light. May"
 	next "harshly cut Sp.Def"

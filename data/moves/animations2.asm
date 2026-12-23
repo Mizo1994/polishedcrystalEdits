@@ -4490,6 +4490,79 @@ BattleAnim2_SparklingAria:
 	anim_wait 32
 	anim_ret
 
+BattleAnim2_TorchSong:
+	; Fiery Dance's slot for Torch Song users: flames flare up around the user as it
+	; sings, and burning notes and embers drift over to the target. The notes circle
+	; it as the fire closes in, until it all goes up in a burst of flames.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GLOW_YELLOW
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_FIRE
+	anim_2gfx ANIM_GFX_NOISE, ANIM_GFX_FIRE
+	anim_sound 0, 0, SFX_EMBER
+	anim_obj ANIM_OBJ_SACRED_FIRE, 48, 104, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_SACRED_FIRE, 48, 104, $0
+	anim_wait 16
+	anim_sound 16, 2, SFX_SING
+.sing
+	anim_obj ANIM_OBJ_SING, 64, 92, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_DRAGONBREATH, 64, 92, $4
+	anim_wait 6
+	anim_obj ANIM_OBJ_SING, 64, 92, $1
+	anim_wait 6
+	anim_obj ANIM_OBJ_DRAGONBREATH, 64, 84, $4
+	anim_wait 6
+	anim_obj ANIM_OBJ_SING, 64, 92, $2
+	anim_wait 6
+	anim_obj ANIM_OBJ_DRAGONBREATH, 64, 98, $4
+	anim_wait 6
+	anim_loop 2, .sing
+	; the last notes go on to circle the target
+	anim_obj ANIM_OBJ_ARIA_CIRCLING_NOTE, 136, 56, $28
+	anim_obj ANIM_OBJ_DRAGONBREATH, 64, 92, $4
+	anim_wait 11
+	anim_obj ANIM_OBJ_SING, 64, 92, $1
+	anim_wait 10
+	anim_obj ANIM_OBJ_ARIA_CIRCLING_NOTE2, 136, 56, $28
+	anim_obj ANIM_OBJ_DRAGONBREATH, 64, 84, $4
+	anim_wait 11
+	anim_obj ANIM_OBJ_SING, 64, 92, $2
+	anim_wait 10
+	anim_obj ANIM_OBJ_ARIA_CIRCLING_NOTE, 136, 56, $28
+	anim_obj ANIM_OBJ_DRAGONBREATH, 64, 98, $4
+	anim_wait 16
+.engulf
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_ENGULFING_FLAME, 136, 72, $1
+	anim_wait 6
+	anim_obj ANIM_OBJ_ENGULFING_FLAME, 120, 72, $1
+	anim_wait 6
+	anim_obj ANIM_OBJ_ENGULFING_FLAME, 152, 72, $1
+	anim_wait 6
+	anim_loop 4, .engulf
+	anim_wait 16
+	anim_clearobjs
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_FIRE
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $2, $0
+	anim_sound 0, 1, SFX_EGG_BOMB
+.burst
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $0
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $8
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $10
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $18
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $20
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $28
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $30
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $38
+	anim_wait 12
+	anim_clearobjs
+	anim_sound 0, 1, SFX_BURN
+	anim_loop 3, .burst
+	anim_wait 16
+	anim_ret
+
 BattleAnim2_FlowerTrick:
 	; Feint Attack's slot for Flower Trick users: the user tosses a bouquet, the
 	; lights go down, and a spotlight falls on the target as it gets the flowers,
