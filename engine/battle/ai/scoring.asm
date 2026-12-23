@@ -1976,6 +1976,7 @@ AI_Smart_BatonPass:
 ; Check total net stat boost effect:
 ; <0: Discourage
 ; >2: Encourage
+	push hl
 	ld hl, wEnemyAtkLevel
 	ld b, 7
 	xor a
@@ -1984,6 +1985,7 @@ AI_Smart_BatonPass:
 	inc hl
 	dec b
 	jr nz, .loop
+	pop hl
 
 	sub BASE_STAT_LEVEL * 7
 	jr c, .discourage
