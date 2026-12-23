@@ -43,4 +43,6 @@ FlipTurnUsers:
 	dp FROAKIE
 	dp FROGADIER
 	dp GRENINJA
+	dp CARVANHA
+	dp SHARPEDO
 	dw 0

@@ -503,6 +503,8 @@ OverworldMonIconColors::
 	iconpal TAN_BLUE, TAN_AZURE ; FROGADIER
 	iconpal TAN_BLUE, TAN_RED ; GRENINJA
 	iconpal AZURE_RED, YELLOW_PURPLE ; DRACONEON
+	iconpal TAN_RED, TAN_PURPLE ; CARVANHA
+	iconpal TAN_BLUE, TAN_PURPLE ; SHARPEDO
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1

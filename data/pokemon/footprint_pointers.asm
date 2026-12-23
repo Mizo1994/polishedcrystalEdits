@@ -500,6 +500,8 @@ FootprintPointers::
 	fardw CroagunkFootprint
 	fardw ToxicroakFootprint
 	fardw UmbreonFootprint
+	fardw RemoraidFootprint
+	fardw RemoraidFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

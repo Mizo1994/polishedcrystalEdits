@@ -504,4 +504,6 @@ endc
 	db  16,  35 ; Frogadier
 	db  36, 100 ; Greninja
 	db  20, 100 ; Draconeon
+	db   5,  29 ; Carvanha
+	db  30, 100 ; Sharpedo
 	assert_table_length NUM_SPECIES

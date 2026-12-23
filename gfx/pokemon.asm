@@ -2902,6 +2902,16 @@ DraconeonFrontpic: INCBIN "gfx/pokemon/draconeon/front.animated.2bpp.lzp"
 DraconeonBackpic:  INCBIN "gfx/pokemon/draconeon/back.2bpp.lzp"
 DraconeonFrames:   INCLUDE "gfx/pokemon/draconeon/frames.asm"
 
+SECTION "Carvanha Pics", ROMX
+CarvanhaFrontpic: INCBIN "gfx/pokemon/carvanha/front.animated.2bpp.lzp"
+CarvanhaBackpic:  INCBIN "gfx/pokemon/carvanha/back.2bpp.lzp"
+CarvanhaFrames:   INCLUDE "gfx/pokemon/carvanha/frames.asm"
+
+SECTION "Sharpedo Pics", ROMX
+SharpedoFrontpic: INCBIN "gfx/pokemon/sharpedo/front.animated.2bpp.lzp"
+SharpedoBackpic:  INCBIN "gfx/pokemon/sharpedo/back.2bpp.lzp"
+SharpedoFrames:   INCLUDE "gfx/pokemon/sharpedo/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"

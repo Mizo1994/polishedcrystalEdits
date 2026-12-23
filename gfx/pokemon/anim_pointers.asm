@@ -499,6 +499,8 @@ AnimationPointers:
 	dw FrogadierAnimation
 	dw GreninjaAnimation
 	dw DraconeonAnimation
+	dw CarvanhaAnimation
+	dw SharpedoAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation

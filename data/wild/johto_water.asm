@@ -212,8 +212,8 @@
 	db 3 percent ; encounter rate
 	wildmon 20, TENTACOOL
 	wildmon 20, MANTINE
-	wildmon 20, REMORAID
-	wildmon 20, REMORAID
+	wildmon 20, CARVANHA
+	wildmon 20, CARVANHA
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_42
@@ -293,7 +293,7 @@
 	wildmon 20, TENTACOOL
 	wildmon 20, MANTINE
 	wildmon 20, REMORAID
-	wildmon 20, REMORAID
+	wildmon 20, CARVANHA
 	end_water_wildmons
 
 	def_water_wildmons GOLDENROD_CITY

@@ -499,4 +499,6 @@ NewPokedexOrder:
 	dp FROGADIER
 	dp GRENINJA
 	dp DRACONEON
+	dp CARVANHA
+	dp SHARPEDO
 	assert_table_length NUM_POKEMON

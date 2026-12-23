@@ -75,4 +75,6 @@ ElemFangUsers:
 	dp FUECOCO
 	dp CROCALOR
 	dp SKELEDIRGE
+	dp CARVANHA
+	dp SHARPEDO
 	dw 0
