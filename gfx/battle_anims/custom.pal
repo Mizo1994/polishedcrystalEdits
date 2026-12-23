@@ -405,11 +405,6 @@ if !DEF(MONOCHROME)
 	RGB 19, 30, 31
 	RGB 03, 12, 31
 	RGB 01, 05, 21
-; black flame (with a dim blue core)
-	RGB 31, 31, 31
-	RGB 08, 11, 20
-	RGB 03, 03, 05
-	RGB 00, 00, 00
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR
