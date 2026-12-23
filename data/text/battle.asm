@@ -1686,6 +1686,18 @@ PowerTrickText:
 	cont "and Defense!"
 	prompt
 
+ArcaneBloomText:
+	text "<USER>"
+	line "planted a magic"
+	cont "flower!"
+	prompt
+
+ArcaneBloomBoostText:
+	text "The magic flower"
+	line "bloomed for"
+	cont "<USER>!"
+	prompt
+
 CalledDownMeteorText:
 	text "<USER>"
 	line "called down a"

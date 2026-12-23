@@ -337,6 +337,16 @@ DEF WARDS_AURORA_VEIL EQU %11110000
 
 DEF SPELL_WARD_TURNS EQU 4 ; including the turn it is used
 
+; wPlayerWishCount or wEnemyWishCount bit masks
+DEF WISH_TURNS        EQU %00000011
+DEF WISH_ARCANE_BLOOM EQU %11100000 ; not a side effect: cleared when the Pokemon out changes
+
+; WISH_ARCANE_BLOOM values
+DEF ARCANE_BLOOM_PLANTED EQU 1 << 5 ; used this turn
+DEF ARCANE_BLOOM_BUDDED  EQU 2 << 5 ; one turn later
+DEF ARCANE_BLOOM_READY   EQU 3 << 5 ; raises all stats at the end of the turn
+DEF ARCANE_BLOOM_SPENT   EQU 4 << 5 ; has raised them: does nothing more
+
 ; wPlayerGuards or wEnemyGuards bit masks (stackable)
 DEF GUARD_SAFEGUARD EQU %00001111
 DEF GUARD_MIST      EQU %11110000

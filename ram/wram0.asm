@@ -499,8 +499,14 @@ wTrickRoom:: db
 
 wBattleLowHealthAlarm:: db
 
-wPlayerWishCount:: db
-wEnemyWishCount:: db
+wPlayerWishCount::
+; bit
+; 5-7 Arcane Bloom (not a side effect: goes away when the Pokemon out changes)
+; 0-1 turns until a Wish comes true
+	db
+wEnemyWishCount::
+; see wPlayerWishCount
+	db
 wPlayerTauntCount::
 ; bit
 ; 4-7 turns left without sound moves after Throat Chop

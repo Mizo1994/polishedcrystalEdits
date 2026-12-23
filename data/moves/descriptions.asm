@@ -1806,6 +1806,11 @@ PowerTrickDescription:
 	next "Attack & Defense."
 	done
 
+ArcaneBloomDescription:
+	text "Heals HP. In 2 turns"
+	next "it ups all stats."
+	done
+
 EerieImpulseDescription:
 	text "An odd pulse to"
 	next "sharply cut Sp.Atk."

@@ -404,6 +404,8 @@ endc
 	fardw2 BattleAnim2_FreezeDry
 	fardw2 BattleAnim2_SteelEater
 	fardw2 BattleAnim2_CrystalBolt
+	fardw2 BattleAnim2_ArcaneBloom
+	fardw2 BattleAnim2_ArcaneBloomBoost
 	fardw2 BattleAnim2_RegalBurst
 	fardw2 BattleAnim2_StormFront
 	fardw2 BattleAnim2_LaughingGas

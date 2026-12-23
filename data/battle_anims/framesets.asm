@@ -858,6 +858,22 @@ endr
 .Frameset_SpellbindWand:
 	battleoamframe BATTLEANIMOAMSET_SPELLBIND_WAND, 32
 	battleoamend
+	db 0 ; padding, since each frame takes 3 bytes
+	; Arcane Bloom's frames, picked by BattleAnimFunction_ArcaneBloom (no frameset IDs
+	; are left). ARCANE_BLOOM_BUD_FRAME: a flower bud
+	battleoamframe BATTLEANIMOAMSET_ARCANE_BLOOM_BUD, 32
+	battleoamend
+	db 0 ; padding
+	; ARCANE_BLOOM_OPEN_FRAME: it opens, then comes apart
+	battleoamframe BATTLEANIMOAMSET_ARCANE_BLOOM_BUD,  4
+	battleoamframe BATTLEANIMOAMSET_ARCANE_BLOOM_MEDIUM,  6
+	battleoamframe BATTLEANIMOAMSET_ARCANE_BLOOM_FULL, 36
+	battleoamframe BATTLEANIMOAMSET_ARCANE_BLOOM_MEDIUM,  4
+	battleoamdelete
+	db 0 ; padding
+	; ARCANE_PETAL_FRAME
+	battleoamframe BATTLEANIMOAMSET_ARCANE_PETAL, 32
+	battleoamend
 
 .Frameset_SpellbindCircle:
 	; a magic circle opens, turns by 1/8 every 12 frames, then snaps shut
