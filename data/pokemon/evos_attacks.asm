@@ -11265,6 +11265,7 @@ endc
 	learnset 29, HEAL_BELL ; tutor move
 	learnset 30, AMNESIA ; Spell Ward; new move
 	learnset 31, SKILL_SWAP
+	learnset 33, DAZZLE
 	learnset 35, PSYCHIC_M
 	learnset 40, TRICK_ROOM
 	learnset 44, WISH ; non-canon; Espurr egg move
