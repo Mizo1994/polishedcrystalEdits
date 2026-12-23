@@ -357,6 +357,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_HEALING_LIGHT,     AI_Smart_HealingLight
 	dbw EFFECT_RAIN_DANCE,        AI_Smart_RainDance
 	dbw EFFECT_SUNNY_DAY,         AI_Smart_SunnyDay
+	dbw EFFECT_TWILIGHT_NIGHT,    AI_Smart_TwilightNight
 	dbw EFFECT_SANDSTORM,         AI_Smart_Sandstorm
 	dbw EFFECT_HAIL,              AI_Smart_Hail
 	dbw EFFECT_BELLY_DRUM,        AI_Smart_BellyDrum
@@ -787,7 +788,8 @@ AI_Smart_Wish:
 	ret
 
 AI_Smart_HealingLight:
-; use healing scoring, then -1 in sun, +2 in other weather except Twilight
+; use healing scoring, then -1 in sun (or in Twilight for Moonlight, +0 for
+; the others), +1 in other weather
 	call AI_Smart_Heal
 
 	call GetSolarizedWeather
@@ -795,12 +797,18 @@ AI_Smart_HealingLight:
 	and a
 	ret z
 	cp WEATHER_TWILIGHT
-	ret z
+	jr z, .twilight
 	dec [hl]
 	cp WEATHER_SUN
 	ret z
 	inc [hl]
 	inc [hl]
+	ret
+
+.twilight
+	farcall CheckUserHasMoonlight
+	ret nz
+	dec [hl]
 	ret
 
 AI_Smart_Heal:
@@ -1987,6 +1995,9 @@ AI_Smart_RainDance:
 	jr AI_Smart_Weather
 AI_Smart_SunnyDay:
 	ld b, WEATHER_SUN
+	jr AI_Smart_Weather
+AI_Smart_TwilightNight:
+	ld b, WEATHER_TWILIGHT
 	jr AI_Smart_Weather
 AI_Smart_Sandstorm:
 	ld b, WEATHER_SANDSTORM

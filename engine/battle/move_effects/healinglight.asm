@@ -26,6 +26,9 @@ BattleCommand_healweather:
 	jr z, .normalheal
 	cp WEATHER_TWILIGHT
 	jr nz, .badheal
+	; Twilight boosts Moonlight, but not Morning Sun or Synthesis
+	call CheckUserHasMoonlight
+	jr z, .goodheal
 .normalheal
 	call GetHalfMaxHP
 	jr .amount_ok
@@ -48,3 +51,12 @@ BattleCommand_healweather:
 	call AnimateFailedMove
 	ld hl, HPIsFullText
 	jmp StdBattleTextbox
+
+CheckUserHasMoonlight:
+; z if the user's HealingLight is Moonlight. Preserves hl.
+	push hl
+	call GetMoveUserSpeciesForm
+	farcall GetHealingLightVariant
+	pop hl
+	dec a ; 1 = Moonlight
+	ret

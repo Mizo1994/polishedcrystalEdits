@@ -42,6 +42,7 @@ AI_Redundant:
 	dbw EFFECT_SAFEGUARD,     .Safeguard
 	dbw EFFECT_RAIN_DANCE,    .RainDance
 	dbw EFFECT_SUNNY_DAY,     .SunnyDay
+	dbw EFFECT_TWILIGHT_NIGHT, .TwilightNight
 	dbw EFFECT_TELEPORT,      .Teleport
 	dbw EFFECT_HEALING_LIGHT, .HealingLight
 	dbw EFFECT_SWAGGER,       .Swagger
@@ -302,6 +303,11 @@ AI_Redundant:
 .SunnyDay:
 	ld a, [wBattleWeather]
 	cp WEATHER_SUN
+	jr .InvertZero
+
+.TwilightNight:
+	ld a, [wBattleWeather]
+	cp WEATHER_TWILIGHT
 	jr .InvertZero
 
 .DreamEater:

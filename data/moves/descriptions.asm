@@ -1806,6 +1806,11 @@ PowerTrickDescription:
 	next "Attack & Defense."
 	done
 
+TwilightNightDescription:
+	text "Starts Twilight"
+	next "for 5 turns."
+	done
+
 ArcaneBloomDescription:
 	text "Heals HP. In 2 turns"
 	next "it ups all stats."

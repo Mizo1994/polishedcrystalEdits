@@ -199,4 +199,5 @@ MoveEffectsPointers:
 	dw ArcaneBloom
 	dw StormFront
 	dw LaughingGas
+	dw TwilightNight
 	assert_table_length NUM_MOVE_EFECTS

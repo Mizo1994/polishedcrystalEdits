@@ -971,6 +971,17 @@ GetMoveDesc:
 	ret
 
 .not_belly_drum
+	cp SUNNY_DAY
+	jr nz, .not_sunny_day
+	; Sunny Day's slot doubles as Twilight Night
+	farcall GetSunnyDayFormIndex
+	and a
+	ld hl, SunnyDayDescription
+	ret z
+	ld hl, TwilightNightDescription
+	ret
+
+.not_sunny_day
 	cp MOONBLAST
 	jr nz, .not_moonblast
 	; Moonblast's slot doubles as Boil

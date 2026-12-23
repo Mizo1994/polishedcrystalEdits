@@ -2309,6 +2309,14 @@ SunnyDay:
 	startsun
 	endmove
 
+TwilightNight:
+; Sunny Day's slot for Twilight Night users (see AdjustBattleMoveType)
+	checkobedience
+	usedmovetext
+	doturn
+	starttwilight
+	endmove
+
 BellyDrum:
 	checkobedience
 	usedmovetext

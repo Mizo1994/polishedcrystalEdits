@@ -246,7 +246,7 @@
 	const CROSS_CHOP    ; $ee
 	const AQUA_JET      ; $ef
 	const RAIN_DANCE    ; $f0
-	const SUNNY_DAY     ; $f1
+	const SUNNY_DAY     ; $f1 (Twilight Night for TwilightNightUsers)
 	const CRUNCH        ; $f2
 	const MIRROR_COAT   ; $f3
 	const NASTY_PLOT    ; $f4
@@ -358,7 +358,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_FIERY_WRATH        ; (Power Gem move ID, Fiery Wrath users)
 	const ANIM_COVET              ; (Wing Attack move ID, Covet users)
 	const ANIM_NIGHT_DAZE         ; (Psyshock move ID, Night Daze users)
-	const ANIM_TWILIGHT           ; Night Daze starting Twilight
+	const ANIM_TWILIGHT           ; Night Daze starting Twilight, and Twilight Night
 	const ANIM_FREEZING_GLARE     ; (Strange Steam move ID, Freeze Glare users)
 	const ANIM_THUNDER_KICK       ; (Play Rough move ID, Thunder Kick users)
 	const ANIM_TROP_KICK          ; (Dizzy Punch move ID, Trop Kick users)
