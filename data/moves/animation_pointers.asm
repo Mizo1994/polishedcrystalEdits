@@ -400,6 +400,10 @@ endc
 	fardw2 BattleAnim2_AirCutter
 	fardw2 BattleAnim2_EerieSpell
 	fardw2 BattleAnim2_PowerTrick
+	fardw2 BattleAnim2_Boil
+	fardw2 BattleAnim2_FreezeDry
+	fardw2 BattleAnim2_SteelEater
+	fardw2 BattleAnim2_CrystalBolt
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

@@ -58,7 +58,7 @@
 	const DISABLE       ; $32
 	const ACID          ; $33 (Air Cutter for AirCutterUsers)
 	const EMBER         ; $34 (Powder Snow for PowderSnowUsers)
-	const FLAMETHROWER  ; $35
+	const FLAMETHROWER  ; $35 (Freeze-Dry for FreezeDryUsers)
 	const CALM_MIND     ; $36
 	const WATER_GUN     ; $37
 	const HYDRO_PUMP_ARMOR_CANNON    ; $38 (Eerie Spell for EerieSpellUsers)
@@ -143,7 +143,7 @@
 	const TAUNT         ; $87 (new move; uses the old Fresh Snack slot, Fresh Snack is now FRESH_SNACK_RECOVER)
 	const HI_JUMP_KICK  ; $88
 	const WISH          ; $89 (was a free slot; Mirror Shot is now OCTAZOOKA_MIRROR_SHOT for Mirror Shot users)
-	const DREAM_EATER   ; $8a
+	const DREAM_EATER   ; $8a (Crystal Bolt for CrystalBoltUsers)
 	const POISON_JAB    ; $8b
 	const FAKE_TEARS_METAL_SOUND ; $8c (Metal Sound for some Pokemon)
 	const LEECH_LIFE_HORN_LEECH_BITTER_BLADE    ; $8d (Drum Beating for DrumBeatingUsers)
@@ -154,7 +154,7 @@
 	const DIZZY_PUNCH   ; $92 (Trop Kick for TropKickUsers)
 	const POISON_FANG   ; $93
 	const STRANGE_STEAM ; $94 (Freeze Glare for FreezingGlareUsers)
-	const EXTRASENSORY  ; $95
+	const EXTRASENSORY  ; $95 (Steel Eater for SteelEaterUsers)
 	const SIGNAL_BEAM  ; $96
 	const DRAGON_DANCE  ; $97
 	const CRABHAMMER_SHADOW_BONE_AQUA_CUTTER    ; $98
@@ -260,7 +260,7 @@ DEF BRICK_BREAK EQU ROCK_SMASH
 endc
 	const WHIRLPOOL     ; $fa
 	const DARK_PULSE    ; $fb
-	const MOONBLAST     ; $fc
+	const MOONBLAST     ; $fc (Boil for BoilUsers)
 	const PLAY_ROUGH    ; $fd (Thunder Kick for ThunderKickUsers)
 	const DISARM_VOICE  ; $fe
 	const STRUGGLE      ; $ff
@@ -405,6 +405,10 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_AIR_CUTTER         ; (Acid move ID, Air Cutter users)
 	const ANIM_EERIE_SPELL        ; (Hydro Pump move ID, Eerie Spell users)
 	const ANIM_POWER_TRICK        ; (Belly Drum move ID, Power Trick users)
+	const ANIM_BOIL               ; (Moonblast move ID, Boil users)
+	const ANIM_FREEZE_DRY         ; (Flamethrower move ID, Freeze-Dry users)
+	const ANIM_STEEL_EATER        ; (Extrasensory move ID, Steel Eater users)
+	const ANIM_CRYSTAL_BOLT       ; (Dream Eater move ID, Crystal Bolt users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

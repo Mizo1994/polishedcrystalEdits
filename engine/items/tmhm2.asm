@@ -971,6 +971,50 @@ GetMoveDesc:
 	ret
 
 .not_belly_drum
+	cp MOONBLAST
+	jr nz, .not_moonblast
+	; Moonblast's slot doubles as Boil
+	farcall GetMoonblastFormIndex
+	and a
+	ld hl, MoonblastDescription
+	ret z
+	ld hl, BoilDescription
+	ret
+
+.not_moonblast
+	cp FLAMETHROWER
+	jr nz, .not_flamethrower
+	; Flamethrower's slot doubles as Freeze-Dry
+	farcall GetFlamethrowerFormIndex
+	and a
+	ld hl, FlamethrowerDescription
+	ret z
+	ld hl, FreezeDryDescription
+	ret
+
+.not_flamethrower
+	cp EXTRASENSORY
+	jr nz, .not_extrasensory
+	; Extrasensory's slot doubles as Steel Eater
+	farcall GetExtrasensoryFormIndex
+	and a
+	ld hl, ExtrasensoryDescription
+	ret z
+	ld hl, SteelEaterDescription
+	ret
+
+.not_extrasensory
+	cp DREAM_EATER
+	jr nz, .not_dream_eater
+	; Dream Eater's slot doubles as Crystal Bolt
+	farcall GetDreamEaterFormIndex
+	and a
+	ld hl, DreamEaterDescription
+	ret z
+	ld hl, CrystalBoltDescription
+	ret
+
+.not_dream_eater
 	cp CAPTIVATE
 	jr nz, .not_captivate
 	; Captivate's slot doubles as Eerie Impulse
