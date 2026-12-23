@@ -534,8 +534,6 @@ BitmasksPointers:
 	dw ArbokAgathaBitmasks
 	dw ArbokArianaBitmasks
 
-	dw PikachuFlyBitmasks
-	dw PikachuSurfBitmasks
 	dw PikachuPikaBitmasks
 	dw PikachuChuchuBitmasks
 	dw PikachuSparkBitmasks
@@ -631,5 +629,12 @@ BitmasksPointers:
 	dw LycanrocDuskBitmasks
 	dw FloetteEternalBitmasks
 	dw ToxtricityLowKeyBitmasks
+	dw PikachuFlyBitmasks
+	dw PikachuSurfBitmasks
+	dw PikachuRockStarBitmasks
+	dw PikachuBelleBitmasks
+	dw PikachuPhdBitmasks
+	dw PikachuLibreBitmasks
+	dw PikachuPopStarBitmasks
 
 	assert_table_length NUM_UNIQUE_POKEMON

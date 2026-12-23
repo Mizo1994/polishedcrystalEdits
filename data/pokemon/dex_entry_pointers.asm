@@ -566,5 +566,12 @@ PokedexDataPointerTable:
 	dba LycanrocDuskPokedexEntry
 	dba FloetteEternalPokedexEntry
 	dba ToxtricityLowKeyPokedexEntry
+	dba PikachuFlyPokedexEntry
+	dba PikachuSurfPokedexEntry
+	dba PikachuRockStarPokedexEntry
+	dba PikachuBellePokedexEntry
+	dba PikachuPhdPokedexEntry
+	dba PikachuLibrePokedexEntry
+	dba PikachuPopStarPokedexEntry
 
 	assert_table_length NUM_EXT_POKEMON

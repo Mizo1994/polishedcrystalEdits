@@ -104,6 +104,7 @@ endr
 	ld a, [wCurForm]
 	ld b, a
 	farcall FillMoves
+	farcall EnsureSignatureMove
 	pop de
 rept NUM_MOVES
 	inc de

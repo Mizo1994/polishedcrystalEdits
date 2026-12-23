@@ -3056,3 +3056,28 @@ SECTION "TaurosPaldeanWater Pics", ROMX
 TaurosPaldeanWaterFrontpic: INCBIN "gfx/pokemon/tauros_paldean_water/front.animated.2bpp.lzp"
 TaurosPaldeanWaterBackpic:  INCBIN "gfx/pokemon/tauros_paldean_water/back.2bpp.lzp"
 TaurosPaldeanWaterFrames:   INCLUDE "gfx/pokemon/tauros_paldean_water/frames.asm"
+
+SECTION "PikachuRockStar Pics", ROMX
+PikachuRockStarFrontpic: INCBIN "gfx/pokemon/pikachu_rock_star/front.animated.2bpp.lzp"
+PikachuRockStarBackpic:  INCBIN "gfx/pokemon/pikachu_rock_star/back.2bpp.lzp"
+PikachuRockStarFrames:   INCLUDE "gfx/pokemon/pikachu_rock_star/frames.asm"
+
+SECTION "PikachuBelle Pics", ROMX
+PikachuBelleFrontpic: INCBIN "gfx/pokemon/pikachu_belle/front.animated.2bpp.lzp"
+PikachuBelleBackpic:  INCBIN "gfx/pokemon/pikachu_belle/back.2bpp.lzp"
+PikachuBelleFrames:   INCLUDE "gfx/pokemon/pikachu_belle/frames.asm"
+
+SECTION "PikachuPhd Pics", ROMX
+PikachuPhdFrontpic: INCBIN "gfx/pokemon/pikachu_phd/front.animated.2bpp.lzp"
+PikachuPhdBackpic:  INCBIN "gfx/pokemon/pikachu_phd/back.2bpp.lzp"
+PikachuPhdFrames:   INCLUDE "gfx/pokemon/pikachu_phd/frames.asm"
+
+SECTION "PikachuLibre Pics", ROMX
+PikachuLibreFrontpic: INCBIN "gfx/pokemon/pikachu_libre/front.animated.2bpp.lzp"
+PikachuLibreBackpic:  INCBIN "gfx/pokemon/pikachu_libre/back.2bpp.lzp"
+PikachuLibreFrames:   INCLUDE "gfx/pokemon/pikachu_libre/frames.asm"
+
+SECTION "PikachuPopStar Pics", ROMX
+PikachuPopStarFrontpic: INCBIN "gfx/pokemon/pikachu_pop_star/front.animated.2bpp.lzp"
+PikachuPopStarBackpic:  INCBIN "gfx/pokemon/pikachu_pop_star/back.2bpp.lzp"
+PikachuPopStarFrames:   INCLUDE "gfx/pokemon/pikachu_pop_star/frames.asm"

@@ -12300,6 +12300,210 @@ endc
 	learnset 56, GIGA_DRAIN_PARABOLIC_CHARGE ; Parabolic Charge
 	learnset 60, GUNK_SHOT ; TM move
 
+	evos_attacks PikachuFly
+	evo_data EVOLVE_ITEM, THUNDERSTONE, RAICHU, PLAIN_FORM
+	evo_data EVOLVE_ITEM, ODD_SOUVENIR, RAICHU, ALOLAN_FORM
+	learnset 1, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Floaty Fall (signature move)
+	learnset 1, THUNDERSHOCK
+	learnset 1, LEER ; Tail Whip → similar move
+	learnset 5, GROWL
+	learnset 7, CHARM ; Play Nice → Pichu move
+	learnset 10, QUICK_ATTACK
+	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
+	learnset 18, THUNDER_WAVE_GLARE
+	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
+	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 23, DOUBLE_TEAM
+	learnset 26, SPARK
+	learnset 28, LICK ; Zippy Zap (LGPE move)
+	learnset 29, IRON_TAIL ; Nuzzle → TM move
+	learnset 31, SIGNAL_BEAM
+	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
+	learnset 34, EXTREMESPEED ; Discharge → event move
+	learnset 37, BODY_SLAM ; Slam → TM move
+	learnset 39, FLASH_CANNON ; Splishy Splash (LGPE move)
+	learnset 40, PLAY_ROUGH ; TM move
+	learnset 42, THUNDERBOLT
+	learnset 45, AGILITY_ROCK_POLISH
+	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
+	learnset 50, WILD_CHARGE
+	learnset 53, LIGHT_SCREEN
+	learnset 58, THUNDER
+
+	evos_attacks PikachuSurf
+	evo_data EVOLVE_ITEM, THUNDERSTONE, RAICHU, PLAIN_FORM
+	evo_data EVOLVE_ITEM, ODD_SOUVENIR, RAICHU, ALOLAN_FORM
+	learnset 1, FLASH_CANNON ; Splishy Splash (signature move)
+	learnset 1, THUNDERSHOCK
+	learnset 1, LEER ; Tail Whip → similar move
+	learnset 5, GROWL
+	learnset 7, CHARM ; Play Nice → Pichu move
+	learnset 10, QUICK_ATTACK
+	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
+	learnset 18, THUNDER_WAVE_GLARE
+	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
+	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 23, DOUBLE_TEAM
+	learnset 26, SPARK
+	learnset 28, LICK ; Zippy Zap (LGPE move)
+	learnset 29, IRON_TAIL ; Nuzzle → TM move
+	learnset 31, SIGNAL_BEAM
+	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
+	learnset 34, EXTREMESPEED ; Discharge → event move
+	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Floaty Fall (LGPE move)
+	learnset 37, BODY_SLAM ; Slam → TM move
+	learnset 40, PLAY_ROUGH ; TM move
+	learnset 42, THUNDERBOLT
+	learnset 45, AGILITY_ROCK_POLISH
+	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
+	learnset 50, WILD_CHARGE
+	learnset 53, LIGHT_SCREEN
+	learnset 58, THUNDER
+
+	evos_attacks PikachuRockStar
+	learnset 1, AIR_SLASH ; Baddy Bad (signature move)
+	learnset 1, THUNDERSHOCK
+	learnset 1, LEER ; Tail Whip → similar move
+	learnset 5, GROWL
+	learnset 7, CHARM ; Play Nice → Pichu move
+	learnset 10, QUICK_ATTACK
+	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
+	learnset 18, THUNDER_WAVE_GLARE
+	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
+	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 23, DOUBLE_TEAM
+	learnset 26, SPARK
+	learnset 28, LICK ; Zippy Zap (LGPE move)
+	learnset 29, IRON_TAIL ; Nuzzle → TM move
+	learnset 31, SIGNAL_BEAM
+	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
+	learnset 34, EXTREMESPEED ; Discharge → event move
+	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Floaty Fall (LGPE move)
+	learnset 37, BODY_SLAM ; Slam → TM move
+	learnset 39, FLASH_CANNON ; Splishy Splash (LGPE move)
+	learnset 40, PLAY_ROUGH ; TM move
+	learnset 42, THUNDERBOLT
+	learnset 45, AGILITY_ROCK_POLISH
+	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
+	learnset 50, WILD_CHARGE
+	learnset 53, LIGHT_SCREEN
+	learnset 58, THUNDER
+
+	evos_attacks PikachuBelle
+	learnset 1, FLASH_CANNON ; Freezy Frost (signature move)
+	learnset 1, THUNDERSHOCK
+	learnset 1, LEER ; Tail Whip → similar move
+	learnset 5, GROWL
+	learnset 7, CHARM ; Play Nice → Pichu move
+	learnset 10, QUICK_ATTACK
+	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
+	learnset 18, THUNDER_WAVE_GLARE
+	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
+	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 23, DOUBLE_TEAM
+	learnset 26, SPARK
+	learnset 28, LICK ; Zippy Zap (LGPE move)
+	learnset 29, IRON_TAIL ; Nuzzle → TM move
+	learnset 31, SIGNAL_BEAM
+	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
+	learnset 34, EXTREMESPEED ; Discharge → event move
+	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Floaty Fall (LGPE move)
+	learnset 37, BODY_SLAM ; Slam → TM move
+	learnset 40, PLAY_ROUGH ; TM move
+	learnset 42, THUNDERBOLT
+	learnset 45, AGILITY_ROCK_POLISH
+	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
+	learnset 50, WILD_CHARGE
+	learnset 53, LIGHT_SCREEN
+	learnset 58, THUNDER
+
+	evos_attacks PikachuPhd
+	learnset 1, EXTRASENSORY ; Glitzy Glow (signature move)
+	learnset 1, THUNDERSHOCK
+	learnset 1, LEER ; Tail Whip → similar move
+	learnset 5, GROWL
+	learnset 7, CHARM ; Play Nice → Pichu move
+	learnset 10, QUICK_ATTACK
+	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
+	learnset 18, THUNDER_WAVE_GLARE
+	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
+	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 23, DOUBLE_TEAM
+	learnset 26, SPARK
+	learnset 28, LICK ; Zippy Zap (LGPE move)
+	learnset 29, IRON_TAIL ; Nuzzle → TM move
+	learnset 31, SIGNAL_BEAM
+	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
+	learnset 34, EXTREMESPEED ; Discharge → event move
+	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Floaty Fall (LGPE move)
+	learnset 37, BODY_SLAM ; Slam → TM move
+	learnset 39, FLASH_CANNON ; Splishy Splash (LGPE move)
+	learnset 40, PLAY_ROUGH ; TM move
+	learnset 42, THUNDERBOLT
+	learnset 45, AGILITY_ROCK_POLISH
+	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
+	learnset 50, WILD_CHARGE
+	learnset 53, LIGHT_SCREEN
+	learnset 58, THUNDER
+
+	evos_attacks PikachuLibre
+	learnset 1, CLOSE_COMBAT ; signature move
+	learnset 1, THUNDERSHOCK
+	learnset 1, LEER ; Tail Whip → similar move
+	learnset 5, GROWL
+	learnset 7, CHARM ; Play Nice → Pichu move
+	learnset 10, QUICK_ATTACK
+	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
+	learnset 18, THUNDER_WAVE_GLARE
+	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
+	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 23, DOUBLE_TEAM
+	learnset 26, SPARK
+	learnset 28, LICK ; Zippy Zap (LGPE move)
+	learnset 29, IRON_TAIL ; Nuzzle → TM move
+	learnset 31, SIGNAL_BEAM
+	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
+	learnset 34, EXTREMESPEED ; Discharge → event move
+	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Floaty Fall (LGPE move)
+	learnset 37, BODY_SLAM ; Slam → TM move
+	learnset 39, FLASH_CANNON ; Splishy Splash (LGPE move)
+	learnset 40, PLAY_ROUGH ; TM move
+	learnset 42, THUNDERBOLT
+	learnset 45, AGILITY_ROCK_POLISH
+	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
+	learnset 50, WILD_CHARGE
+	learnset 53, LIGHT_SCREEN
+	learnset 58, THUNDER
+
+	evos_attacks PikachuPopStar
+	learnset 1, STRANGE_STEAM ; Sparkly Swirl (signature move)
+	learnset 1, THUNDERSHOCK
+	learnset 1, LEER ; Tail Whip → similar move
+	learnset 5, GROWL
+	learnset 7, CHARM ; Play Nice → Pichu move
+	learnset 10, QUICK_ATTACK
+	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
+	learnset 18, THUNDER_WAVE_GLARE
+	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
+	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 23, DOUBLE_TEAM
+	learnset 26, SPARK
+	learnset 28, LICK ; Zippy Zap (LGPE move)
+	learnset 29, IRON_TAIL ; Nuzzle → TM move
+	learnset 31, SIGNAL_BEAM
+	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
+	learnset 34, EXTREMESPEED ; Discharge → event move
+	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Floaty Fall (LGPE move)
+	learnset 37, BODY_SLAM ; Slam → TM move
+	learnset 39, FLASH_CANNON ; Splishy Splash (LGPE move)
+	learnset 40, PLAY_ROUGH ; TM move
+	learnset 42, THUNDERBOLT
+	learnset 45, AGILITY_ROCK_POLISH
+	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
+	learnset 50, WILD_CHARGE
+	learnset 53, LIGHT_SCREEN
+	learnset 58, THUNDER
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

@@ -5546,3 +5546,73 @@ ToxtricityLowKeyPokedexEntry::
 	page "plucks its chest"
 	next "to play deep notes"
 	next "and 15,000 volts.@"
+
+SECTION "PikachuFlyPokedexEntry", ROMX
+PikachuFlyPokedexEntry::
+	db "Balloon@"
+	text "It ties balloons"
+	next "to itself to drift"
+	next "over the treetops."
+	page "It lets go of them"
+	next "to drop onto foes"
+	next "from above.@"
+
+SECTION "PikachuSurfPokedexEntry", ROMX
+PikachuSurfPokedexEntry::
+	db "Surfer@"
+	text "It rides the waves"
+	next "on its own board."
+	next "It sends sparks"
+	page "through the surf"
+	next "to stun anyone who"
+	next "gets too close.@"
+
+SECTION "PikachuRockStarPokedexEntry", ROMX
+PikachuRockStarPokedexEntry::
+	db "Rock Star@"
+	text "It wears a wild"
+	next "jacket and plays"
+	next "up its bad side."
+	page "The louder a crowd"
+	next "gets, the harder"
+	next "it is to hit.@"
+
+SECTION "PikachuBellePokedexEntry", ROMX
+PikachuBellePokedexEntry::
+	db "Belle@"
+	text "Elegant in its"
+	next "grand robes, it"
+	next "stays calm at all"
+	page "times. Its icy"
+	next "poise makes foes"
+	next "lose their edge.@"
+
+SECTION "PikachuPhdPokedexEntry", ROMX
+PikachuPhdPokedexEntry::
+	db "Ph.D.@"
+	text "It studies battles"
+	next "behind its thick"
+	next "glasses. Its smart"
+	page "ideas glow so much"
+	next "that they shield"
+	next "its team.@"
+
+SECTION "PikachuLibrePokedexEntry", ROMX
+PikachuLibrePokedexEntry::
+	db "Wrestler@"
+	text "It fights in a"
+	next "mask and never"
+	next "shows its face."
+	page "It leaps into the"
+	next "ring and strikes"
+	next "with full force.@"
+
+SECTION "PikachuPopStarPokedexEntry", ROMX
+PikachuPopStarPokedexEntry::
+	db "Pop Star@"
+	text "Its cute dance"
+	next "cheers up every-"
+	next "one who sees it."
+	page "Its twirls can"
+	next "even heal worn-"
+	next "out friends.@"

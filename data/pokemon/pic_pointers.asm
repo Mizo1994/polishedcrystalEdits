@@ -538,8 +538,6 @@ PokemonPicPointers::
 	pics ArbokAgatha
 	pics ArbokAriana
 
-	pics PikachuFly
-	pics PikachuSurf
 	pics PikachuPika
 	pics PikachuChuchu
 	pics PikachuSpark
@@ -635,5 +633,12 @@ PokemonPicPointers::
 	pics LycanrocDusk
 	pics FloetteEternal
 	pics ToxtricityLowKey
+	pics PikachuFly
+	pics PikachuSurf
+	pics PikachuRockStar
+	pics PikachuBelle
+	pics PikachuPhd
+	pics PikachuLibre
+	pics PikachuPopStar
 
 	assert_table_length NUM_UNIQUE_POKEMON

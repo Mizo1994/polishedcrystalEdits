@@ -552,8 +552,6 @@ INCLUDE "gfx/pokemon/arbok_koga/front.dimensions"
 INCLUDE "gfx/pokemon/arbok_agatha/front.dimensions"
 INCLUDE "gfx/pokemon/arbok_ariana/front.dimensions"
 
-INCLUDE "gfx/pokemon/pikachu_fly/front.dimensions"
-INCLUDE "gfx/pokemon/pikachu_surf/front.dimensions"
 INCLUDE "gfx/pokemon/pikachu_pika/front.dimensions"
 INCLUDE "gfx/pokemon/pikachu_chuchu/front.dimensions"
 INCLUDE "gfx/pokemon/pikachu_spark/front.dimensions"
@@ -649,6 +647,13 @@ INCLUDE "gfx/pokemon/lycanroc_midnight/front.dimensions"
 INCLUDE "gfx/pokemon/lycanroc_dusk/front.dimensions"
 INCLUDE "gfx/pokemon/floette_eternal/front.dimensions"
 INCLUDE "gfx/pokemon/toxtricity_low_key/front.dimensions"
+INCLUDE "gfx/pokemon/pikachu_fly/front.dimensions"
+INCLUDE "gfx/pokemon/pikachu_surf/front.dimensions"
+INCLUDE "gfx/pokemon/pikachu_rock_star/front.dimensions"
+INCLUDE "gfx/pokemon/pikachu_belle/front.dimensions"
+INCLUDE "gfx/pokemon/pikachu_phd/front.dimensions"
+INCLUDE "gfx/pokemon/pikachu_libre/front.dimensions"
+INCLUDE "gfx/pokemon/pikachu_pop_star/front.dimensions"
 
 	if list_index % 2
 		db size_value << 4

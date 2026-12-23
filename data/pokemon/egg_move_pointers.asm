@@ -565,5 +565,12 @@ EggSpeciesMovesPointers::
 	dw RockruffEggSpeciesMoves             ; Lycanroc (Dusk Form)
 	dw FlabebeEggSpeciesMoves              ; Floette (Eternal Flower)
 	dw ToxelEggSpeciesMoves                ; Toxtricity (Low Key)
+	dw PichuEggSpeciesMoves             ; Pikachu (Fly)
+	dw PichuEggSpeciesMoves             ; Pikachu (Surf)
+	dw PichuEggSpeciesMoves             ; Pikachu (RockStar)
+	dw PichuEggSpeciesMoves             ; Pikachu (Belle)
+	dw PichuEggSpeciesMoves             ; Pikachu (Phd)
+	dw PichuEggSpeciesMoves             ; Pikachu (Libre)
+	dw PichuEggSpeciesMoves             ; Pikachu (PopStar)
 
 	assert_table_length NUM_EXT_POKEMON

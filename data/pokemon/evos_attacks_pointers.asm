@@ -576,5 +576,12 @@ EvosAttacksPointers::
 	evos_attacks_ptr LycanrocDuskEvosAttacks
 	evos_attacks_ptr FloetteEternalEvosAttacks
 	evos_attacks_ptr ToxtricityLowKeyEvosAttacks
+	evos_attacks_ptr PikachuFlyEvosAttacks
+	evos_attacks_ptr PikachuSurfEvosAttacks
+	evos_attacks_ptr PikachuRockStarEvosAttacks
+	evos_attacks_ptr PikachuBelleEvosAttacks
+	evos_attacks_ptr PikachuPhdEvosAttacks
+	evos_attacks_ptr PikachuLibreEvosAttacks
+	evos_attacks_ptr PikachuPopStarEvosAttacks
 
 	assert_table_length NUM_EXT_POKEMON

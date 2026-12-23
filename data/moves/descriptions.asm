@@ -1673,6 +1673,7 @@ PartnerMoveDescriptions:
 	table_width 2
 	dw ZippyZapDescription
 	dw FloatyFallDescription
+	dw FreezyFrostDescription
 	dw SplishySplashDescription
 	dw BouncyBubbleDescription
 	dw BuzzyBuzzDescription
@@ -1680,7 +1681,6 @@ PartnerMoveDescriptions:
 	dw GlitzyGlowDescription
 	dw BaddyBadDescription
 	dw SappySeedDescription
-	dw FreezyFrostDescription
 	dw SparklySwirlDescription
 	assert_table_length NUM_PARTNER_MOVES
 

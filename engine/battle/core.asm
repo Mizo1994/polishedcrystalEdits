@@ -6435,6 +6435,7 @@ endc
 .Moves:
 	farcall GiveWildEggMoves
 	farcall CheckUniqueWildMove
+	farcall EnsureWildSignatureMove
 
 	; Fill wild PP
 	ld hl, wOTPartyMon1Moves
