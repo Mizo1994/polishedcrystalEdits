@@ -332,6 +332,7 @@ AbraEggSpeciesMoves:
 	db LIGHT_SCREEN
 	db KNOCK_OFF
 	db THUNDER_WAVE_GLARE
+	db BELLY_DRUM ; Power Trick
 	db $ff
 
 MachopEggSpeciesMoves:
@@ -343,6 +344,7 @@ MachopEggSpeciesMoves:
 	db SHADOW_SNEAK_MACH_PUNCH
 	db CLOSE_COMBAT
 	db KNOCK_OFF
+	db BELLY_DRUM ; Power Trick
 	db $ff
 
 BellsproutEggSpeciesMoves:
@@ -978,6 +980,7 @@ PinecoEggSpeciesMoves:
 	db SWIFT
 	db REFLECT
 	db TOXIC_SPIKES
+	db BELLY_DRUM ; Power Trick
 	db $ff
 
 DunsparceEggSpeciesMoves:
@@ -999,6 +1002,7 @@ GligarEggSpeciesMoves:
 	db WING_ATTACK
 	db COUNTER
 	db NIGHT_SLASH
+	db BELLY_DRUM ; Power Trick
 	db $ff
 
 SnubbullEggSpeciesMoves:

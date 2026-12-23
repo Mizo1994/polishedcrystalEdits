@@ -192,4 +192,5 @@ MoveEffectsPointers:
 	dw TrapTargetHit
 	dw ThroatChopEffect
 	dw EerieSpell
+	dw PowerTrick
 	assert_table_length NUM_MOVE_EFECTS

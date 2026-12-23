@@ -113,6 +113,7 @@ INCLUDE "data/pokemon/drum_beating_users.asm"
 INCLUDE "data/pokemon/water_shuriken_users.asm"
 INCLUDE "data/pokemon/air_cutter_users.asm"
 INCLUDE "data/pokemon/eerie_spell_users.asm"
+INCLUDE "data/pokemon/power_trick_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -800,6 +801,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp HYDRO_PUMP_ARMOR_CANNON
 	call z, .EerieSpell
+	ld a, [wNamedObjectIndex]
+	cp BELLY_DRUM
+	call z, .PowerTrick
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -984,7 +988,7 @@ AdjustBattleMoveType:
 ; Wing Attack's slot used as Covet: Thief's effect.
 	push de
 	lb de, EFFECT_THIEF, 100
-	jr .SetEffect
+	jp .SetEffect
 
 .NightDaze:
 ; Tri Attack's slot used as Night Daze: lowers accuracy 50% of the time.
@@ -1022,6 +1026,12 @@ AdjustBattleMoveType:
 ; user by what it was.
 	push de
 	lb de, EFFECT_STRENGTH_SAP, 0
+	jr .SetEffect
+
+.PowerTrick:
+; Belly Drum's slot used as Power Trick: swaps the user's Attack and Defense.
+	push de
+	lb de, EFFECT_POWER_TRICK, 0
 	jr .SetEffect
 
 .FirstImpression:
@@ -1683,6 +1693,9 @@ MoveStatVariants:
 	db HYDRO_PUMP_ARMOR_CANNON
 	dw EerieSpellUsers
 	db PSYCHIC, 100
+	db BELLY_DRUM
+	dw PowerTrickUsers
+	db PSYCHIC, 0
 	db 0
 
 GetMoveVariantStats::
@@ -3256,6 +3269,8 @@ MoveNameVariants:
 	dw BodyPressUsers, .BodyPress
 	db TRICK
 	dw StrengthSapUsers, .StrengthSap
+	db BELLY_DRUM
+	dw PowerTrickUsers, .PowerTrick
 	db CAPTIVATE
 	dw EerieImpulseUsers, .EerieImpulse
 	db BULK_UP
@@ -3378,6 +3393,7 @@ MoveNameVariants:
 .FirstImpression: db "FirstImpress@"
 .BodyPress:   db "Body Press@"
 .StrengthSap: db "Strength Sap@"
+.PowerTrick:  db "Power Trick@"
 .EerieImpulse: db "EerieImpulse@"
 .CottonGuard: db "Cotton Guard@"
 .TailGlow:    db "Tail Glow@"
@@ -3942,6 +3958,11 @@ GetTrickFormIndex::
 	ld hl, StrengthSapUsers
 	jmp GetListMovesFormIndex
 
+GetBellyDrumFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Belly Drum, 1 Power Trick.
+	ld hl, PowerTrickUsers
+	jmp GetListMovesFormIndex
+
 GetCaptivateFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Captivate, 1 Eerie Impulse.
 	ld hl, EerieImpulseUsers
@@ -4202,6 +4223,10 @@ CheckBattleAnimSubstitution::
 	cp TAILWIND
 	ld de, ANIM_MAGNET_RISE
 	ld hl, MagnetRiseUsers
+	jp z, .check_species_list
+	cp BELLY_DRUM
+	ld de, ANIM_POWER_TRICK
+	ld hl, PowerTrickUsers
 	jp z, .check_species_list
 	cp HEAL_BELL
 	ld de, ANIM_AROMATHERAPY

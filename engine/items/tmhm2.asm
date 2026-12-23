@@ -968,6 +968,17 @@ GetMoveDesc:
 	ret
 
 .not_trick
+	cp BELLY_DRUM
+	jr nz, .not_belly_drum
+	; Belly Drum's slot doubles as Power Trick
+	farcall GetBellyDrumFormIndex
+	and a
+	ld hl, BellyDrumDescription
+	ret z
+	ld hl, PowerTrickDescription
+	ret
+
+.not_belly_drum
 	cp CAPTIVATE
 	jr nz, .not_captivate
 	; Captivate's slot doubles as Eerie Impulse

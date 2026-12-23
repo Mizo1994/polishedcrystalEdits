@@ -95,6 +95,7 @@ EvolveDuringBattle::
 	ld a, [wCurBattleMon]
 	ld [wCurPartyMon], a
 	call .load_mon_data
+	farcall ReapplyPlayerPowerTrick
 	pop af
 	ld [wCurPartyMon], a
 

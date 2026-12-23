@@ -360,6 +360,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_SANDSTORM,         AI_Smart_Sandstorm
 	dbw EFFECT_HAIL,              AI_Smart_Hail
 	dbw EFFECT_BELLY_DRUM,        AI_Smart_BellyDrum
+	dbw EFFECT_POWER_TRICK,       AI_Smart_PowerTrick
 	dbw EFFECT_EARTHQUAKE,        AI_Smart_Earthquake
 	dbw EFFECT_FUTURE_SIGHT,      AI_Smart_FutureSight
 	dbw EFFECT_JUMP_KICK,         AI_Smart_JumpKick
@@ -2025,6 +2026,17 @@ AI_Smart_BellyDrum:
 	ld a, [hl]
 	add 5
 	ld [hl], a
+	ret
+
+AI_Smart_PowerTrick:
+; Discourage this move if enemy's HP is below 50%, since it lowers Defense (see
+; AI_Redundant). Otherwise, 50% chance to greatly encourage it.
+	call AICheckEnemyHalfHP
+	jmp nc, AIDiscourageMove
+	call AI_50_50
+	ret c
+	dec [hl]
+	dec [hl]
 	ret
 
 AI_Smart_JumpKick:

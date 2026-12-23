@@ -1764,6 +1764,11 @@ StrengthSapDescription:
 	next "healing as much HP."
 	done
 
+PowerTrickDescription:
+	text "Swaps the user's"
+	next "Attack & Defense."
+	done
+
 EerieImpulseDescription:
 	text "An odd pulse to"
 	next "sharply cut Sp.Atk."
