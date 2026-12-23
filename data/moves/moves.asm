@@ -268,7 +268,7 @@ endc
 	move MEAN_LOOK_SPIDER_WEB, EFFECT_MEAN_LOOK, 0, NORMAL, -1, 10,   0, STATUS
 	move ATTRACT,         EFFECT_ATTRACT,             0, FAIRY,     100, 15,   0, STATUS
 	move SLEEP_TALK,      EFFECT_SLEEP_TALK,          0, NORMAL,    100, 10,   0, STATUS
-	move HEAL_BELL,       EFFECT_HEAL_BELL,           0, NORMAL,     -1, 10,   0, STATUS
+	move HEAL_BELL,       EFFECT_HEAL_BELL,           0, NORMAL,     -1,  5,   0, STATUS
 	move RETURN,          EFFECT_RETURN,              1, NORMAL,    100, 20,   0, PHYSICAL
 	move PSYSHOCK,       EFFECT_PSYSHOCK,          80, PSYCHIC,   100, 10,   0, SPECIAL
 	move BUG_BUZZ,        EFFECT_SP_DEF_DOWN_HIT,    90, BUG,       100, 10,  30, SPECIAL
