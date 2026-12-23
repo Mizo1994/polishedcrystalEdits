@@ -507,6 +507,8 @@ if DEF(FAITHFUL)
 else
 	db WHIRLPOOL    ; DRACONEON (Twister)
 endc
+	db NO_MOVE      ; CARVANHA
+	db SLASH        ; SHARPEDO
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

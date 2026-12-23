@@ -12932,6 +12932,46 @@ endc
 	learnset 58, THUNDER
 	learnset 70, ROOST ; Arcane Bloom; new move
 
+	evos_attacks Carvanha
+	evo_data EVOLVE_LEVEL, 30, SHARPEDO
+	learnset 1, LEER
+	learnset 1, BITE
+	learnset 4, RAGE
+	learnset 8, FOCUS_ENERGY
+	learnset 11, AQUA_JET
+	learnset 15, FEINT_ATTACK ; Assurance → similar move
+	learnset 18, SCREECH
+	learnset 22, SWAGGER
+	learnset 25, ICE_PUNCH_ICE_FANG ; Ice Fang
+	learnset 29, SCARY_FACE_STRING_SHOT
+	learnset 32, POISON_FANG
+	learnset 34, BUG_BITE ; Flip Turn (TM move)
+	learnset 36, CRUNCH
+	learnset 38, DIG_PHANTOM_FORCE_DIVE ; Dive (HM move)
+	learnset 39, AGILITY_ROCK_POLISH
+	learnset 43, DOUBLE_EDGE ; Take Down → egg move
+
+	evos_attacks Sharpedo
+	learnset 1, SLASH ; evolution move
+	learnset 1, NIGHT_SLASH
+	learnset 1, LEER
+	learnset 1, BITE
+	learnset 1, RAGE
+	learnset 8, FOCUS_ENERGY
+	learnset 11, AQUA_JET
+	learnset 15, FEINT_ATTACK ; Assurance → similar move
+	learnset 18, SCREECH
+	learnset 22, SWAGGER
+	learnset 25, ICE_PUNCH_ICE_FANG ; Ice Fang
+	learnset 29, SCARY_FACE_STRING_SHOT
+	learnset 34, POISON_FANG
+	learnset 37, BUG_BITE ; Flip Turn (TM move)
+	learnset 40, CRUNCH
+	learnset 43, DIG_PHANTOM_FORCE_DIVE ; Dive (HM move)
+	learnset 45, AGILITY_ROCK_POLISH
+	learnset 51, AQUA_TAIL ; Skull Bash → similar to Liquidation
+	learnset 56, TAUNT
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

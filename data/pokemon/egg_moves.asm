@@ -2040,5 +2040,13 @@ JoltikEggSpeciesMoves:
 	db DREAM_EATER ; Crystal Bolt
 	db $ff
 
+CarvanhaEggSpeciesMoves:
+	dp CARVANHA, PLAIN_FORM
+	db HYDRO_PUMP_ARMOR_CANNON
+	db THRASH
+	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	db DESTINY_BOND
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

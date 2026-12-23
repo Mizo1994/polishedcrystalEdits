@@ -5416,6 +5416,26 @@ DraconeonPokedexEntry::
 	next "with pride and can"
 	next "humble any fairy.@"
 
+SECTION "CarvanhaPokedexEntry", ROMX
+CarvanhaPokedexEntry::
+	db "Savage@"
+	text "Its fangs can"
+	next "tear through a"
+	next "boat's hull. It"
+	page "hunts in schools"
+	next "in rivers deep"
+	next "in the jungle.@"
+
+SECTION "SharpedoPokedexEntry", ROMX
+SharpedoPokedexEntry::
+	db "Brutal@"
+	text "It shoots sea"
+	next "water from its"
+	next "rear to swim as"
+	page "fast as a boat."
+	next "Its fangs grow"
+	next "back if broken.@"
+
 SECTION "LycanrocMidnightPokedexEntry", ROMX
 LycanrocMidnightPokedexEntry::
 	db "Wolf@"

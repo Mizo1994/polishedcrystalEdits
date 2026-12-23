@@ -52,6 +52,7 @@ AlphabeticalPokedexOrder:
 	dp BUNEARY
 	dp BUTTERFREE
 	dp CAMERUPT
+	dp CARVANHA
 	dp CATERPIE
 	dp CELEBI
 	dp CERULEDGE
@@ -383,6 +384,7 @@ AlphabeticalPokedexOrder:
 	dp SEEL
 	dp SENTRET
 	dp SEVIPER
+	dp SHARPEDO
 	dp SHELLDER
 	dp SHINX
 	dp SHROOMISH

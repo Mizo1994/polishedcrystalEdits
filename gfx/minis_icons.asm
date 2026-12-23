@@ -2437,6 +2437,16 @@ DraconeonMini::     INCBIN "gfx/minis/draconeon.2bpp.lzp"
 DraconeonMiniMask:: INCBIN "gfx/minis/draconeon_mask.1bpp.lzp"
 DraconeonIcon::     INCBIN "gfx/icons/draconeon.2bpp.lzp"
 
+SECTION "Carvanha Mini Icon", ROMX
+CarvanhaMini::     INCBIN "gfx/minis/carvanha.2bpp.lzp"
+CarvanhaMiniMask:: INCBIN "gfx/minis/carvanha_mask.1bpp.lzp"
+CarvanhaIcon::     INCBIN "gfx/icons/carvanha.2bpp.lzp"
+
+SECTION "Sharpedo Mini Icon", ROMX
+SharpedoMini::     INCBIN "gfx/minis/sharpedo.2bpp.lzp"
+SharpedoMiniMask:: INCBIN "gfx/minis/sharpedo_mask.1bpp.lzp"
+SharpedoIcon::     INCBIN "gfx/icons/sharpedo.2bpp.lzp"
+
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"
