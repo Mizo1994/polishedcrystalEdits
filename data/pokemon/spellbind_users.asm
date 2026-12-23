@@ -4,6 +4,9 @@
 ; its max HP. None of them can learn Roar.
 ; Amnesia's slot is Spell Ward for them too: for 4 turns, their team's special
 ; moves deal 20% more damage and the ones used on it deal 20% less.
+; Roost's slot is Magic Circle for them as well: it heals 1/3 of the user's max HP,
+; then boosts and heals it at the end of later turns (see MagicCircleEffect). None
+; of them can learn Roost.
 
 SpellbindUsers:
 	dp ABRA

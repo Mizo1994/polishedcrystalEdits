@@ -195,4 +195,5 @@ MoveEffectsPointers:
 	dw PowerTrick
 	dw SteelEater
 	dw NormalHit ; Crystal Bolt
+	dw MagicCircle
 	assert_table_length NUM_MOVE_EFECTS

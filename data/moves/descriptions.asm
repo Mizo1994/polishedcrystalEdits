@@ -1796,6 +1796,11 @@ PowerTrickDescription:
 	next "Attack & Defense."
 	done
 
+MagicCircleDescription:
+	text "Heals each turn and"
+	next "ups all stats once."
+	done
+
 EerieImpulseDescription:
 	text "An odd pulse to"
 	next "sharply cut Sp.Atk."

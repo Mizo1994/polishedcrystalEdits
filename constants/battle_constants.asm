@@ -335,6 +335,15 @@ DEF WARDS_AURORA_VEIL EQU %11110000
 
 DEF SPELL_WARD_TURNS EQU 4 ; including the turn it is used
 
+; wPlayerWishCount or wEnemyWishCount bit masks
+DEF WISH_TURNS        EQU %00000011
+DEF WISH_MAGIC_CIRCLE EQU %11000000 ; not a side effect: cleared when the Pokemon out changes
+
+; WISH_MAGIC_CIRCLE values
+DEF MAGIC_CIRCLE_DRAWN EQU 1 << 6 ; used this turn: does nothing at the end of it
+DEF MAGIC_CIRCLE_READY EQU 2 << 6 ; raises all stats at the end of the turn
+DEF MAGIC_CIRCLE_SPENT EQU 3 << 6 ; only heals
+
 ; wPlayerGuards or wEnemyGuards bit masks (stackable)
 DEF GUARD_SAFEGUARD EQU %00001111
 DEF GUARD_MIST      EQU %11110000

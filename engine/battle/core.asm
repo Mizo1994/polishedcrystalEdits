@@ -1255,6 +1255,7 @@ SendInUserPkmn:
 
 	call GetTurnsTaken
 	ld [hl], 0
+	farcall ClearMagicCircle
 
 	; Reset Disable, Encore, Taunt, Throat Chop, and Cud Chew statuses
 	ldh a, [hBattleTurn]

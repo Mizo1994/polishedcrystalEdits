@@ -1676,6 +1676,24 @@ PowerTrickText:
 	cont "and Defense!"
 	prompt
 
+MagicCircleText:
+	text "<USER>"
+	line "drew a magic"
+	cont "circle!"
+	prompt
+
+MagicCircleBoostText:
+	text "The magic circle"
+	line "empowers"
+	cont "<USER>!"
+	prompt
+
+MagicCircleHealText:
+	text "The magic circle"
+	line "heals"
+	cont "<USER>!"
+	prompt
+
 CalledDownMeteorText:
 	text "<USER>"
 	line "called down a"

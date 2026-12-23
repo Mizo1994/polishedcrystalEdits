@@ -774,6 +774,9 @@ AdjustBattleMoveType:
 	cp AMNESIA
 	call z, .SpellWard
 	ld a, [wNamedObjectIndex]
+	cp ROOST
+	call z, .MagicCircle
+	ld a, [wNamedObjectIndex]
 	cp FORESIGHT
 	call z, .AuroraVeil
 	ld a, [wNamedObjectIndex]
@@ -1030,7 +1033,7 @@ AdjustBattleMoveType:
 ; Tri Attack's slot used as Night Daze: lowers accuracy 50% of the time.
 	push de
 	lb de, EFFECT_ACCURACY_DOWN_HIT, 50
-	jr .SetEffect
+	jp .SetEffect
 
 .FreezingGlare:
 ; Strange Steam's slot used as Freezing Glare: freezes 30% of the time.
@@ -1124,6 +1127,12 @@ AdjustBattleMoveType:
 ; weakens the ones used on it.
 	push de
 	lb de, EFFECT_SPELL_WARD, 0
+	jr .SetEffect
+
+.MagicCircle:
+; Roost's slot used as Magic Circle: heals the user, and boosts it later on.
+	push de
+	lb de, EFFECT_MAGIC_CIRCLE, 0
 	jr .SetEffect
 
 .AuroraVeil:
@@ -1622,6 +1631,9 @@ MoveStatVariants:
 	db BUG, 0
 	db AMNESIA
 	dw SpellbindUsers ; Spell Ward
+	db PSYCHIC, 0
+	db ROOST
+	dw SpellbindUsers ; Magic Circle
 	db PSYCHIC, 0
 	db FORESIGHT
 	dw AuroraVeilUsers
@@ -3482,6 +3494,8 @@ MoveNameVariants:
 	dw TailGlowUsers, .TailGlow
 	db AMNESIA
 	dw SpellbindUsers, .SpellWard
+	db ROOST
+	dw SpellbindUsers, .MagicCircle
 	db FORESIGHT
 	dw AuroraVeilUsers, .AuroraVeil
 	db MUD_SLAP_TWIN_BEAM
@@ -3700,6 +3714,7 @@ MoveNameVariants:
 .HeatWave:    db "Heat Wave@"
 .FocusPunch:  db "Focus Punch@"
 .SpellWard:   db "Spell Ward@"
+.MagicCircle: db "Magic Circle@"
 .AuroraVeil:  db "Aurora Veil@"
 .Coil:        db "Coil@"
 .NobleRoar:   db "Noble Roar@"
@@ -4534,6 +4549,10 @@ CheckBattleAnimSubstitution::
 .not_scary_face
 	cp AMNESIA
 	ld de, ANIM_SPELL_WARD
+	ld hl, SpellbindUsers
+	jp z, .check_species_list
+	cp ROOST
+	ld de, ANIM_MAGIC_CIRCLE
 	ld hl, SpellbindUsers
 	jp z, .check_species_list
 	cp FORESIGHT

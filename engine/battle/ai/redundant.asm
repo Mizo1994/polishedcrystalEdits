@@ -57,6 +57,7 @@ AI_Redundant:
 	dbw EFFECT_FAKE_OUT,      .FakeOut
 	dbw EFFECT_FIRST_IMPRESSION, .FakeOut
 	dbw EFFECT_STRENGTH_SAP,  .StrengthSap
+	dbw EFFECT_MAGIC_CIRCLE,  .MagicCircle
 	dbw EFFECT_POWER_TRICK,   .PowerTrick
 	db -1
 
@@ -248,7 +249,7 @@ AI_Redundant:
 
 .Wish:
 	ld a, [wEnemyWishCount]
-	and a
+	and WISH_TURNS
 	jr z, .NotRedundant
 	jr .Redundant
 
@@ -335,6 +336,13 @@ AI_Redundant:
 	dec a
 	jr z, .Redundant
 	jr .NotRedundant
+
+.MagicCircle:
+	; using it again only heals
+	ld a, [wEnemyWishCount]
+	and WISH_MAGIC_CIRCLE
+	jr z, .NotRedundant
+	jr .Roost
 
 .PowerTrick:
 	; only worth using to get a higher Attack

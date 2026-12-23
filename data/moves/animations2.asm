@@ -4853,6 +4853,95 @@ BattleAnim2_SpellWard:
 	anim_wait 24
 	anim_ret
 
+BattleAnim2_MagicCircle:
+	; Roost's slot for Spellbind users: night falls and the user gives its wand a
+	; wave. The wand flies a lap around it, trailing sparks that open a golden magic
+	; circle, and healing lights gather inside.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SPELLBIND
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_PINK
+	anim_3gfx ANIM_GFX_SPELLBIND, ANIM_GFX_SPEED, ANIM_GFX_BUBBLE
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_wait 24
+	anim_obj ANIM_OBJ_SPELLBIND_WAND, 64, 88, $0
+	anim_wait 4
+	anim_sound 0, 0, SFX_SPELLBIND_CAST
+.wave
+	anim_obj ANIM_OBJ_SPELLBIND_GLINT, 78, 78, $3c
+	anim_wait 6
+	anim_obj ANIM_OBJ_SPELLBIND_GLINT, 78, 78, $28
+	anim_wait 6
+	anim_obj ANIM_OBJ_SPELLBIND_GLINT, 78, 78, $34
+	anim_wait 6
+	anim_loop 2, .wave
+	anim_clearobjs
+	; the wand's lap takes 64 frames
+	anim_sound 0, 0, SFX_GAME_FREAK_LOGO_GS
+	anim_obj ANIM_OBJ_SPELL_WARD_WAND, 34, 98, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 67, 100, $8
+	anim_wait 11
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 48, 112, $10
+	anim_wait 11
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 29, 100, $18
+	anim_wait 10
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 29, 76, $28
+	anim_wait 11
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 48, 64, $30
+	anim_wait 11
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 67, 76, $38
+	anim_wait 5
+	anim_clearobjs
+	anim_sound 0, 0, SFX_SPELLBIND_SEAL
+	anim_obj ANIM_OBJ_SPELLBIND_CIRCLE, 48, 88, $0
+	anim_wait 16
+	anim_sound 0, 0, SFX_FULL_HEAL
+	anim_obj ANIM_OBJ_RECOVER, 44, 88, $30
+	anim_obj ANIM_OBJ_RECOVER, 44, 88, $31
+	anim_obj ANIM_OBJ_RECOVER, 44, 88, $32
+	anim_obj ANIM_OBJ_RECOVER, 44, 88, $33
+	anim_obj ANIM_OBJ_RECOVER, 44, 88, $34
+	anim_obj ANIM_OBJ_RECOVER, 44, 88, $35
+	anim_obj ANIM_OBJ_RECOVER, 44, 88, $36
+	anim_obj ANIM_OBJ_RECOVER, 44, 88, $37
+	anim_wait 80
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_wait 24
+	anim_ret
+
+BattleAnim2_MagicCircleBoost:
+	; the magic circle lights up again: five lights in the colors of the five stats
+	; circle its user, then close in on it
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SPELLBIND
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_ATTACK
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DEFENSE
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_SPEED
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_SP_ATTACK
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_SP_DEFENSE
+	anim_1gfx ANIM_GFX_SPELLBIND
+	anim_obj ANIM_OBJ_SPELLBIND_CIRCLE, 48, 88, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_SPELLBIND_SEAL
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_POISON, 48, 88, $1c
+	anim_wait 13
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_PARALYSIS, 48, 88, $1c
+	anim_wait 13
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_SLEEP, 48, 88, $1c
+	anim_wait 13
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_FREEZE, 48, 88, $1c
+	anim_wait 13
+	anim_obj ANIM_OBJ_SPELLBIND_LIGHT_BURN, 48, 88, $1c
+	anim_wait 16
+	anim_incobj 2
+	anim_incobj 3
+	anim_incobj 4
+	anim_incobj 5
+	anim_incobj 6
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+	anim_wait 28
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 16
+	anim_ret
+
 BattleAnim2_AuroraVeil:
 	; Foresight's slot for Aurora Veil users: night falls and curtains of green, blue
 	; and pink light ripple down in front of the user, glittering with ice

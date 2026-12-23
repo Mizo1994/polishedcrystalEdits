@@ -2249,6 +2249,14 @@ PowerTrick:
 	powertrick
 	endmove
 
+MagicCircle:
+; Roost's slot for Spellbind users
+	checkobedience
+	usedmovetext
+	doturn
+	magiccircle
+	endmove
+
 Earthquake:
 	checkobedience
 	usedmovetext

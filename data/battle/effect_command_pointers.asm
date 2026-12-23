@@ -169,6 +169,7 @@ BattleCommandPointers:
 	command partingshot
 	command strengthsap
 	command powertrick
+	command magiccircle
 	command focuspunch
 	command arenatraphit
 

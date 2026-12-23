@@ -360,6 +360,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_SANDSTORM,         AI_Smart_Sandstorm
 	dbw EFFECT_HAIL,              AI_Smart_Hail
 	dbw EFFECT_BELLY_DRUM,        AI_Smart_BellyDrum
+	dbw EFFECT_MAGIC_CIRCLE,      AI_Smart_MagicCircle
 	dbw EFFECT_POWER_TRICK,       AI_Smart_PowerTrick
 	dbw EFFECT_EARTHQUAKE,        AI_Smart_Earthquake
 	dbw EFFECT_FUTURE_SIGHT,      AI_Smart_FutureSight
@@ -1594,6 +1595,7 @@ AI_Smart_Protect:
 
 	; Wish comes true at the end of this turn: protect so the heal isn't wasted
 	ld a, [wEnemyWishCount]
+	and WISH_TURNS
 	dec a
 	jr nz, .no_wish
 	dec [hl]
@@ -2037,6 +2039,20 @@ AI_Smart_PowerTrick:
 ; AI_Redundant). Otherwise, 50% chance to greatly encourage it.
 	call AICheckEnemyHalfHP
 	jmp nc, AIDiscourageMove
+	call AI_50_50
+	ret c
+	dec [hl]
+	dec [hl]
+	ret
+
+AI_Smart_MagicCircle:
+; If the circle is already up, or enemy's HP is 50% or less, treat this move as
+; healing. Otherwise, 50% chance to greatly encourage it.
+	ld a, [wEnemyWishCount]
+	and WISH_MAGIC_CIRCLE
+	jmp nz, AI_Smart_Heal
+	call AICheckEnemyHalfHP
+	jmp nc, AI_Smart_Heal
 	call AI_50_50
 	ret c
 	dec [hl]

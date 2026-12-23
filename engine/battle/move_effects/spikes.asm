@@ -32,10 +32,10 @@ BattleCommand_wish:
 	ld de, wEnemyWishHP
 .got_wish
 	ld a, [hl]
-	and a
+	and WISH_TURNS
 	jr nz, .failed
-	ld a, 2
-	ld [hl], a
+	inc [hl]
+	inc [hl]
 	push de
 	call GetHalfMaxHP
 	pop de

@@ -1106,6 +1106,17 @@ GetMoveDesc:
 	ret
 
 .not_amnesia
+	cp ROOST
+	jr nz, .not_roost
+	; Roost's slot doubles as Magic Circle
+	farcall GetRoarFormIndex ; Magic Circle users are the Spellbind users
+	and a
+	ld hl, RoostDescription
+	ret z
+	ld hl, MagicCircleDescription
+	ret
+
+.not_roost
 	cp TAILWIND
 	jr nz, .not_tailwind
 	; Tailwind's slot doubles as Magnet Rise
