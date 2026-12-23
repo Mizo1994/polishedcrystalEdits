@@ -139,6 +139,9 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_WaterShuriken
 	dw BattleAnimFunction_WindBlade
 	dw BattleAnimFunction_PowerTrick
+	dw BattleAnimFunction_BoilBubble
+	dw BattleAnimFunction_IceBlock
+	dw BattleAnimFunction_CrystalShard
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -5515,3 +5518,140 @@ BattleAnimFunction_PowerTrick:
 	ld a, [hl]
 	ld d, $18
 	jmp BattleAnim_StepCircle
+
+DEF BOIL_BUBBLE_HEIGHT EQU 48 ; how far bubbles rise before they pop
+; Frame in .Frameset_BigRockStarHeart (no frameset IDs are left)
+DEF BOIL_BUBBLES_FRAME EQU 26
+
+BattleAnimFunction_BoilBubble:
+; Rises straight up at a steady speed, swaying a little, then disappears
+; Obj Param: Speed in 16ths of a pixel per frame, plus $80 for a big bubble to be
+; a cluster of small ones instead
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	bit 7, [hl]
+	ld a, BOIL_BUBBLES_FRAME
+	call nz, BattleAnim_ForceFrame
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	add 3
+	ld [hl], a
+	ld d, 3
+	farcall Sine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	; de = speed in 256ths of a pixel
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	swap a
+	ld d, a
+	and $f0
+	ld e, a
+	ld a, d
+	and $7
+	ld d, a
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	ld a, [hl]
+	sub e
+	ld [hl], a
+	ld a, d
+	adc 0
+	ld d, a
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld a, [hl]
+	sub d
+	ld [hl], a
+	cpl
+	inc a ; how far it has risen
+	cp BOIL_BUBBLE_HEIGHT
+	ret c
+	jmp FarDeinitBattleAnimation
+
+; First frame in .Frameset_BigRockStarHeart (no frameset IDs are left)
+DEF CRYSTAL_SHARD_FRAME EQU 18
+DEF CRYSTAL_SHARD_SPEED EQU 8
+
+BattleAnimFunction_CrystalShard:
+; Hovers with a glint running along it until anim_incobj, then flies to the
+; target and disappears
+; Obj Param: Where in the hover to start
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	push af
+	; the three frames of the glint take 4 frames each, then the last one stays
+	; until 32 frames have passed
+	and $1f
+	srl a
+	srl a
+	cp 2
+	jr c, .got_frame
+	ld a, 2
+.got_frame
+	add CRYSTAL_SHARD_FRAME
+	call BattleAnim_ForceFrame
+	pop af
+	ld hl, BATTLEANIMSTRUCT_JUMPTABLE_INDEX
+	add hl, bc
+	bit 0, [hl]
+	jr nz, .fly
+	add a
+	ld d, 3
+	farcall Sine
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	ret
+
+.fly
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	ld a, [hl]
+	cp $84
+	jmp nc, FarDeinitBattleAnimation
+	ld a, CRYSTAL_SHARD_SPEED
+	jmp BattleAnim_StepToTarget
+
+; First frame in .Frameset_BigRockStarHeart (no frameset IDs are left)
+DEF ICE_BLOCK_FRAME  EQU 21
+DEF ICE_BLOCK_STAGES EQU 4 ; stages of growth, before the whole block
+
+BattleAnimFunction_IceBlock:
+; Crystals that rise from the ground around the target
+; Obj Param: $0 = grow, 12 frames for each stage; $1 = the whole block
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	bit 0, [hl]
+	ld a, ICE_BLOCK_STAGES
+	jr nz, .got_stage
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	inc [hl]
+	ld a, [hl]
+	cp 12
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	jr c, .same_stage
+	xor a
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	ld a, [hl]
+	cp ICE_BLOCK_STAGES - 1
+	jr nc, .got_stage
+	inc a
+	ld [hl], a
+	jr .got_stage
+.same_stage
+	add hl, bc
+	ld a, [hl]
+.got_stage
+	add ICE_BLOCK_FRAME
+	jmp BattleAnim_ForceFrame

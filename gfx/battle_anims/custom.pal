@@ -363,6 +363,26 @@ if !DEF(MONOCHROME)
 	RGB 29, 22, 12
 	RGB 17, 10, 04
 	RGB 00, 00, 00
+; crystal (Crystal Bolt's shards, blue with a yellow glint)
+	RGB 31, 31, 31
+	RGB 31, 30, 08
+	RGB 07, 17, 31
+	RGB 02, 05, 21
+; blue bolt
+	RGB 31, 31, 31
+	RGB 17, 28, 31
+	RGB 03, 13, 31
+	RGB 01, 05, 21
+; ice block (Freeze-Dry's crystals)
+	RGB 31, 31, 31
+	RGB 31, 31, 31
+	RGB 18, 28, 31
+	RGB 05, 12, 25
+; frozen (a target inside the ice block)
+	RGB 31, 31, 31
+	RGB 12, 21, 30
+	RGB 06, 14, 26
+	RGB 02, 05, 16
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR

@@ -121,6 +121,8 @@ AnimObjGFX:
 	battleanimgfx 15, AnimObjWaterShurikenGFX
 	battleanimgfx  4, AnimObjPowerTrickSwordGFX
 	battleanimgfx  4, AnimObjPowerTrickShieldGFX
+	battleanimgfx 14, AnimObjCrystalShardGFX
+	battleanimgfx 53, AnimObjIceBlockGFX
 	assert_table_length NUM_ANIM_GFX + 1
 
 AnimBallObjGFX:
