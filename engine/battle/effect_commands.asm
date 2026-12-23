@@ -1859,7 +1859,7 @@ _CheckTypeMatchup:
 .Yup:
 	ld e, a ; the defending type that matched
 	ld a, [hli]
-	; Boil, Freeze-Dry, Steel Eater and Crystal Bolt have their own matchups.
+	; Some moves have their own matchups (see SuperEffectiveMoves).
 	; Wyvern Cry takes away the Flying type's weaknesses on the target's side.
 	farcall AdjustTypeMultiplier
 	; no need to continue if we encountered a 0x matchup

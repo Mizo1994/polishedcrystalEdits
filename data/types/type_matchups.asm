@@ -67,6 +67,7 @@ TypeMatchups:
 	db GROUND,    BUG,       NOT_VERY_EFFECTIVE
 	db GROUND,    ROCK,      SUPER_EFFECTIVE
 	db GROUND,    STEEL,     SUPER_EFFECTIVE
+	db FLYING,    WATER,     EFFECTIVE ; so that Storm Front can change it (see SuperEffectiveMoves)
 	db FLYING,    ELECTRIC,  NOT_VERY_EFFECTIVE
 	db FLYING,    GRASS,     SUPER_EFFECTIVE
 	db FLYING,    FIGHTING,  SUPER_EFFECTIVE

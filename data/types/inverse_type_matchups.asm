@@ -69,6 +69,7 @@ InverseTypeMatchups:
 	db GROUND,    BUG,       SUPER_EFFECTIVE
 	db GROUND,    ROCK,      NOT_VERY_EFFECTIVE
 	db GROUND,    STEEL,     NOT_VERY_EFFECTIVE
+	db FLYING,    WATER,     EFFECTIVE ; so that Storm Front can change it (see SuperEffectiveMoves)
 	db FLYING,    ELECTRIC,  SUPER_EFFECTIVE
 	db FLYING,    GRASS,     NOT_VERY_EFFECTIVE
 	db FLYING,    FIGHTING,  NOT_VERY_EFFECTIVE
