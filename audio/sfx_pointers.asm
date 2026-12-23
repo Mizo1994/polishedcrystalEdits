@@ -235,4 +235,5 @@ SFX:
 	fardw Sfx_MagnetPull
 	fardw Sfx_ThroatChop
 	fardw Sfx_Corrode
+	fardw Sfx_Laugh
 	assert_table_length NUM_SFX

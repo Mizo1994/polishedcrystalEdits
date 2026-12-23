@@ -109,6 +109,7 @@ DEF FREEZE_DRY_POWER       EQU 70 ; Flamethrower's slot
 DEF STEEL_EATER_POWER      EQU 70 ; Extrasensory's slot
 DEF CRYSTAL_BOLT_POWER     EQU 75 ; Dream Eater's slot
 DEF STORM_FRONT_POWER      EQU 65 ; Draining Kiss's slot
+DEF LAUGHING_GAS_POWER     EQU 60 ; Bubble Beam's slot
 
 ; PP that Eerie Spell takes from the target's last move
 DEF EERIE_SPELL_PP_DROP    EQU 3
