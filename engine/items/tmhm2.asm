@@ -468,12 +468,15 @@ GetMoveDesc:
 .not_leech_life
 	cp HYDRO_PUMP_ARMOR_CANNON
 	jr nz, .not_hydro_pump
-	; Hydro Pump's slot doubles as Armor Cannon
+	; Hydro Pump's slot doubles as Armor Cannon and Eerie Spell
 	farcall GetHydroPumpFormIndex
 	and a
 	ld hl, HydroPumpDescription
 	ret z
+	dec a
 	ld hl, ArmorCannonDescription
+	ret z
+	ld hl, EerieSpellDescription
 	ret
 
 .not_hydro_pump

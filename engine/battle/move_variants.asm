@@ -111,6 +111,7 @@ INCLUDE "data/pokemon/sparkling_aria_users.asm"
 INCLUDE "data/pokemon/drum_beating_users.asm"
 INCLUDE "data/pokemon/water_shuriken_users.asm"
 INCLUDE "data/pokemon/air_cutter_users.asm"
+INCLUDE "data/pokemon/eerie_spell_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -795,6 +796,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp ACID
 	call z, .AirCutter
+	ld a, [wNamedObjectIndex]
+	cp HYDRO_PUMP_ARMOR_CANNON
+	call z, .EerieSpell
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -1229,6 +1233,19 @@ AdjustBattleMoveType:
 	lb de, EFFECT_NORMAL_HIT, AIR_CUTTER_POWER
 	jp .SetEffectAndPower
 
+.EerieSpell:
+; Hydro Pump's slot used as Eerie Spell (the Psychic-type variant): weaker, but
+; takes PP from the target's last move. The other variant is Armor Cannon.
+	ld a, d
+	cp PSYCHIC
+	ret nz
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], EERIE_SPELL_POWER
+	lb de, EFFECT_EERIE_SPELL, 100
+	jp .SetEffect
+
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
 ; critical hit (see AddHighCritStages). Preserves de.
@@ -1659,6 +1676,9 @@ MoveStatVariants:
 	db ACID
 	dw AirCutterUsers
 	db FLYING, 95
+	db HYDRO_PUMP_ARMOR_CANNON
+	dw EerieSpellUsers
+	db PSYCHIC, 100
 	db 0
 
 GetMoveVariantStats::
@@ -2251,7 +2271,7 @@ CheckUserMoveIsSound::
 ; Overdrive or Torch Song, and Future Sight's only as Boomburst.
 ; Roar's slot is one except as Spellbind, Infernal Parade's is one only as Buzzy
 ; Buzz, Teleport's only as Parting Shot, and Captivate's only as Eerie Impulse.
-; Heal Bell's is one except as Aromatherapy.
+; Heal Bell's is one except as Aromatherapy, and Hydro Pump's only as Eerie Spell.
 ; Preserves bc, de and hl.
 	push hl
 	push de
@@ -2264,8 +2284,10 @@ CheckUserMoveIsSound::
 	jr z, .heal_bell
 	cp FAKE_TEARS_METAL_SOUND
 	jr z, .fake_tears
+	cp HYDRO_PUMP_ARMOR_CANNON
+	jr z, .hydro_pump
 	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
-	jr z, .fiery_dance
+	jp z, .fiery_dance
 	cp ROAR_SPELLBIND
 	jp z, .roar
 	cp TELEPORT
@@ -2296,18 +2318,25 @@ CheckUserMoveIsSound::
 	call GetSpeciesAndFormIndexFromHL
 	jp c, .not_sound
 	ld a, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	jr .check_list
+	jp .check_list
 
 .heal_bell
 	call CheckUserIsAromatherapyUser
 	jp c, .not_sound
 	ld a, HEAL_BELL
-	jr .check_list
+	jp .check_list
 
 .fake_tears
 	; Fake Tears' slot is a sound move only as Metal Sound
 	call .GetUserSpecies
 	ld hl, MetalSoundUsers
+	call GetSpeciesAndFormIndexFromHL
+	jp .done
+
+.hydro_pump
+	; Hydro Pump's slot is a sound move only as Eerie Spell
+	call .GetUserSpecies
+	ld hl, EerieSpellUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr .done
 
@@ -2477,8 +2506,8 @@ CheckThroatChopBlocksMove::
 
 CheckUserMoveIsMirrorShot::
 ; Carry if the user's current move is Octazooka's slot used as Mirror Shot
-; or Throat Chop, or Zap Cannon's slot used as Light of Ruin (none is a bullet/launcher
-; move, so Bulletproof doesn't block them and Mega Launcher doesn't boost
+; or Throat Chop, Zap Cannon's slot used as Light of Ruin, or Hydro Pump's
+; slot used as Eerie Spell (none is a bullet/launcher move, so Bulletproof doesn't block them and Mega Launcher doesn't boost
 ; them). Preserves bc, de and hl.
 	push hl
 	push de
@@ -2488,6 +2517,9 @@ CheckUserMoveIsMirrorShot::
 	ld de, MirrorShotUsers
 	cp OCTAZOOKA_MIRROR_SHOT
 	jr z, .octazooka
+	ld de, EerieSpellUsers
+	cp HYDRO_PUMP_ARMOR_CANNON
+	jr z, .check_users
 	ld de, LightOfRuinUsers
 	cp ZAP_CANNON_LIGHT_OF_RUIN
 	jr nz, .no
@@ -2804,6 +2836,8 @@ GetTempMonMovePower::
 	cp ACID
 	ld b, AIR_CUTTER_POWER
 	jr z, .variant
+	cp HYDRO_PUMP_ARMOR_CANNON
+	jr z, .hydro_pump
 	cp PETAL_DANCE_AEROBLAST
 	jr z, .petal_dance
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
@@ -2817,6 +2851,12 @@ GetTempMonMovePower::
 	ld a, d
 	cp FIGHTING ; Stone Axe is as strong as Ceaseless Edge
 	ld b, FOCUS_PUNCH_POWER
+	jr z, .variant
+	jr .base
+.hydro_pump
+	ld a, d
+	cp PSYCHIC ; Armor Cannon is as strong as Hydro Pump
+	ld b, EERIE_SPELL_POWER
 	jr z, .variant
 	jr .base
 .octazooka
@@ -3223,6 +3263,8 @@ MoveNameVariants:
 	dw WaterShurikenUsers, .WaterShuriken
 	db ACID
 	dw AirCutterUsers, .AirCutter
+	db HYDRO_PUMP_ARMOR_CANNON
+	dw EerieSpellUsers, .EerieSpell
 	db 0
 
 .Transform:   db "Transform@"
@@ -3280,6 +3322,7 @@ MoveNameVariants:
 .TripleArrows: db "TripleArrows@"
 .HighHorsepower: db "HiHorsePower@"
 .ArmorCannon: db "Armor Cannon@"
+.EerieSpell:  db "Eerie Spell@"
 .BitterBlade: db "Bitter Blade@"
 .FireFang:    db "Fire Fang@"
 .MorningSun:  db "Morning Sun@"
@@ -3494,9 +3537,16 @@ GetLeechLifeFormIndex::
 	ret
 
 GetHydroPumpFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Hydro Pump, 1 Armor Cannon.
+; Uses wListMovesSpecies/Form. Returns a = 0 Hydro Pump, 1 Armor Cannon,
+; 2 Eerie Spell.
 	ld hl, ArmorCannonUsers
-	jr GetListMovesFormIndex
+	call GetListMovesFormIndex
+	and a
+	ret nz
+	ld hl, EerieSpellUsers
+	call GetListMovesFormIndex
+	add a
+	ret
 
 GetFlameChargeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Flame Charge, 1 Esper Wing,
@@ -4495,6 +4545,10 @@ CheckBattleAnimSubstitution::
 	cp HYDRO_PUMP_ARMOR_CANNON
 	ld de, ANIM_ARMOR_CANNON
 	ld hl, ArmorCannonUsers
+	call z, .check_species_list
+	cp HYDRO_PUMP_ARMOR_CANNON
+	ld de, ANIM_EERIE_SPELL
+	ld hl, EerieSpellUsers
 	call z, .check_species_list
 	cp BONEMERANG_DRAGON_DARTS
 	ld de, ANIM_DRAGON_DARTS

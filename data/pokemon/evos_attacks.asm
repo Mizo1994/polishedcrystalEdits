@@ -3643,6 +3643,7 @@ endc
 	learnset 44, BODY_SLAM
 	learnset 47, AMNESIA ; Spell Ward; new move
 	learnset 49, NASTY_PLOT ; Wring Out → egg move
+	learnset 50, HYDRO_PUMP_ARMOR_CANNON ; Eerie Spell
 	learnset 52, FORESIGHT ; Aurora Veil; new move
 	learnset 55, PERISH_SONG
 	learnset 60, BLIZZARD
@@ -5613,13 +5614,15 @@ EvosAttacks2::
 	learnset 40, PSYSHOCK
 	learnset 41, SWAGGER
 	learnset 45, PSYCHIC_M
+	learnset 47, HYDRO_PUMP_ARMOR_CANNON ; Eerie Spell
 	learnset 49, RAIN_DANCE ; Trump Card → TM move
 	learnset 52, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 54, BELLY_DRUM ; Psych Up → egg move
 	learnset 58, FRESH_SNACK_RECOVER ; Heal Pulse → similar move
 
 	evos_attacks SlowkingGalarian
-	learnset 1, HEX ; Eerie Spell → Sw/Sh TR move ; evolution move
+	learnset 1, HYDRO_PUMP_ARMOR_CANNON ; Eerie Spell, evolution move
+	learnset 1, HEX ; Sw/Sh TR move
 	learnset 1, POWER_GEM
 	learnset 1, HIDDEN_POWER
 	learnset 1, CURSE
@@ -5665,6 +5668,7 @@ EvosAttacks2::
 	learnset 43, AMNESIA ; Spell Ward; new move
 	learnset 45, DIG_PHANTOM_FORCE_DIVE
 	learnset 46, PERISH_SONG
+	learnset 48, HYDRO_PUMP_ARMOR_CANNON ; Eerie Spell
 	learnset 50, DAZZLINGLEAM ; Grudge → TM move
 	learnset 55, POWER_GEM
 	learnset 62, NASTY_PLOT ; egg move
@@ -6645,6 +6649,7 @@ evos_attacks Smeargle
 	learnset 40, NASTY_PLOT ; Mean Look → egg move
 	learnset 42, FORESIGHT ; Aurora Veil; new move
 	learnset 44, PERISH_SONG
+	learnset 46, HYDRO_PUMP_ARMOR_CANNON ; Eerie Spell
 	learnset 48, BLIZZARD
 
 	evos_attacks Elekid
@@ -7017,6 +7022,7 @@ evos_attacks Smeargle
 	learnset 41, SHADOW_BALL
 	learnset 43, AMNESIA ; Spell Ward; new move
 	learnset 46, PERISH_SONG
+	learnset 48, HYDRO_PUMP_ARMOR_CANNON ; Eerie Spell
 	learnset 50, DAZZLINGLEAM ; Grudge → TM move
 	learnset 55, POWER_GEM
 	learnset 62, NASTY_PLOT ; egg move
@@ -10698,6 +10704,7 @@ endc
 	learnset 41, CALM_MIND
 	learnset 43, AMNESIA ; Spell Ward; new move
 	learnset 46, PSYCHIC_M
+	learnset 48, HYDRO_PUMP_ARMOR_CANNON ; Eerie Spell
 	learnset 51, FIRE_BLAST
 
 	evos_attacks Delphox
@@ -10721,6 +10728,7 @@ endc
 	learnset 42, CALM_MIND
 	learnset 44, AMNESIA ; Spell Ward; new move
 	learnset 47, PSYCHIC_M
+	learnset 49, HYDRO_PUMP_ARMOR_CANNON ; Eerie Spell
 	learnset 51, TRICK_ROOM
 	learnset 57, FIRE_BLAST
 	learnset 62, OVERHEAT_LEAF_DRACO
