@@ -676,6 +676,15 @@ ThroatChoppedMoveText:
 	cont "after Throat Chop!"
 	prompt
 
+EerieSpellText:
+	text "<TARGET>'s"
+	line ""
+	text_ram wStringBuffer1
+	cont "lost "
+	text_decimal wTextDecimalByte, 1, 1
+	text " PP!"
+	prompt
+
 TighteningFocusText:
 	text "<USER>"
 	line "is tightening its"

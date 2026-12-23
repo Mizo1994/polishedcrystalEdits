@@ -61,7 +61,7 @@
 	const FLAMETHROWER  ; $35
 	const CALM_MIND     ; $36
 	const WATER_GUN     ; $37
-	const HYDRO_PUMP_ARMOR_CANNON    ; $38
+	const HYDRO_PUMP_ARMOR_CANNON    ; $38 (Eerie Spell for EerieSpellUsers)
 	const SURF          ; $39
 	const ICE_BEAM      ; $3a
 	const BLIZZARD      ; $3b
@@ -401,6 +401,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_TORCH_SONG         ; (Fiery Dance move ID, Torch Song users)
 	const ANIM_DRUM_BEATING       ; (Leech Life move ID, Drum Beating users)
 	const ANIM_WATER_SHURIKEN     ; (Icicle Spear move ID, Water Shuriken users)
+	const ANIM_EERIE_SPELL        ; (Hydro Pump move ID, Eerie Spell users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

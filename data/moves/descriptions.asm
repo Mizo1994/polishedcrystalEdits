@@ -1166,6 +1166,11 @@ HydroPumpDescription:
 	next "of water."
 	done
 
+EerieSpellDescription:
+	text "Cuts 3 PP from the"
+	next "foe's last move."
+	done
+
 ArmorCannonDescription:
 	text "Fiery blast. Lowers"
 	next "user's Def, Sp.Def."
