@@ -1076,15 +1076,16 @@ ForceDeferredSwitch:
 	jr z, .all_done
 
 	; choosing the replacement may change the move struct, so check this first
-	farcall CheckLeavingWithCoaching
+	farcall CheckLeavingWithBoost
 	push af
 	call GetUserSwitchTarget
 	call SendInUserPkmn
 	call SpikesDamage
 	pop af
-	jr nc, .not_coached
-	farcall CoachSwitchedInMon
-.not_coached
+	ld b, a
+	jr nc, .not_boosted
+	farcall BoostSwitchedInMon
+.not_boosted
 	call RunEntryAbilities
 
 .all_done

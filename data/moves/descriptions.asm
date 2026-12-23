@@ -1258,8 +1258,8 @@ EarthquakeDescription:
 
 
 TeleportDescription:
-	text "A move for fleeing"
-	next "from battle."
+	text "Flee, or switch and"
+	next "raise ally's Speed."
 	done
 
 DragonPulseDescription:
