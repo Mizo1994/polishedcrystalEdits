@@ -12357,6 +12357,7 @@ endc
 	learnset 10, QUICK_ATTACK
 	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
 	learnset 18, THUNDER_WAVE_GLARE
+	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 23, DOUBLE_TEAM
@@ -12387,6 +12388,7 @@ endc
 	learnset 10, QUICK_ATTACK
 	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
 	learnset 18, THUNDER_WAVE_GLARE
+	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 23, DOUBLE_TEAM
@@ -12415,6 +12417,7 @@ endc
 	learnset 10, QUICK_ATTACK
 	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
 	learnset 18, THUNDER_WAVE_GLARE
+	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 23, DOUBLE_TEAM
@@ -12444,6 +12447,7 @@ endc
 	learnset 10, QUICK_ATTACK
 	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
 	learnset 18, THUNDER_WAVE_GLARE
+	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 23, DOUBLE_TEAM
@@ -12472,6 +12476,7 @@ endc
 	learnset 10, QUICK_ATTACK
 	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
 	learnset 18, THUNDER_WAVE_GLARE
+	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 23, DOUBLE_TEAM
@@ -12501,6 +12506,7 @@ endc
 	learnset 10, QUICK_ATTACK
 	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
 	learnset 18, THUNDER_WAVE_GLARE
+	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 23, DOUBLE_TEAM
@@ -12530,6 +12536,7 @@ endc
 	learnset 10, QUICK_ATTACK
 	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
 	learnset 18, THUNDER_WAVE_GLARE
+	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 23, DOUBLE_TEAM
