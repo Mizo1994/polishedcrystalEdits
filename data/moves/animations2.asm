@@ -4654,7 +4654,7 @@ BattleAnim2_EerieSpell:
 	anim_ret
 
 BattleAnim2_Electroweb:
-	; Icy Wind's slot for Electroweb users: strands of web shoot at the target, a
+	; Mystic Fire's slot for Electroweb users: strands of web shoot at the target, a
 	; net opens over it, and electricity runs through the net
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_YELLOW
 	anim_2gfx ANIM_GFX_WEB, ANIM_GFX_LIGHTNING

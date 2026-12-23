@@ -201,7 +201,7 @@
 	const FORESIGHT     ; $c1 (Aurora Veil for AuroraVeilUsers)
 	const DESTINY_BOND  ; $c2
 	const PERISH_SONG   ; $c3
-	const ICY_WIND      ; $c4 (Electroweb for ElectrowebUsers)
+	const ICY_WIND      ; $c4
 	const POWER_GEM     ; $c5 (Fiery Wrath for FieryWrathUsers)
 	const WILD_CHARGE   ; $c6
 	const POWER_WHIP_WOOD_HAMMER    ; $c7
@@ -229,7 +229,7 @@
 	const FOUL_PLAY     ; $dd (was Sacred Fire, now in Power Whip's slot)
 	const MAGNITUDE     ; $de
 	const DYNAMICPUNCH  ; $df
-	const MYSTIC_FIRE   ; $e0 (Spirit Break for SpiritBreakUsers; was Megahorn, which now shares Power Whip's slot)
+	const MYSTIC_FIRE   ; $e0 (Spirit Break for SpiritBreakUsers, Electroweb for ElectrowebUsers; was Megahorn, which now shares Power Whip's slot)
 	const DRAGONBREATH  ; $e1
 	const BATON_PASS    ; $e2
 	const ENCORE        ; $e3
@@ -391,7 +391,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_COIL               ; (Bulk Up move ID, Coil users)
 	const ANIM_NOBLE_ROAR         ; (Growl move ID, Noble Roar users)
 	const ANIM_MAGNET_RISE        ; (Tailwind move ID, Magnet Rise users)
-	const ANIM_ELECTROWEB         ; (Icy Wind move ID, Electroweb users)
+	const ANIM_ELECTROWEB         ; (Mystic Fire move ID, Electroweb users)
 	const ANIM_AROMATHERAPY       ; (Heal Bell move ID, Aromatherapy users)
 	const ANIM_PLASMA_FISTS       ; (Drill Peck move ID, Plasma Fists users)
 	const ANIM_SHACKLE_SHOT       ; (Crabhammer move ID, Shackle Shot users)

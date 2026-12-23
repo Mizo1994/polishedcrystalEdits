@@ -750,12 +750,15 @@ GetMoveDesc:
 .not_stomp
 	cp MYSTIC_FIRE
 	jr nz, .not_mystic_fire
-	; Mystic Fire's slot doubles as Spirit Break
+	; Mystic Fire's slot doubles as Spirit Break and Electroweb
 	farcall GetMysticFireFormIndex
 	and a
 	ld hl, MysticFireDescription
 	ret z
+	dec a
 	ld hl, SpiritBreakDescription
+	ret z
+	ld hl, ElectrowebDescription
 	ret
 
 .not_mystic_fire
@@ -869,17 +872,6 @@ GetMoveDesc:
 	ret
 
 .not_icicle_spear
-	cp ICY_WIND
-	jr nz, .not_icy_wind
-	; Icy Wind's slot doubles as Electroweb
-	farcall GetIcyWindFormIndex
-	and a
-	ld hl, IcyWindDescription
-	ret z
-	ld hl, ElectrowebDescription
-	ret
-
-.not_icy_wind
 	cp ACID
 	jr nz, .not_acid
 	; Acid's slot doubles as Air Cutter

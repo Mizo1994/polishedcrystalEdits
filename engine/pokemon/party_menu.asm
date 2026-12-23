@@ -913,7 +913,6 @@ SharedSlotTMHMMoves:
 	db THUNDERPUNCH_THUNDER_FANG
 	db GIGA_DRAIN_PARABOLIC_CHARGE
 	db TRICK
-	db ICY_WIND
 	db -1
 
 PlacePartyMonEvoStoneCompatibility:

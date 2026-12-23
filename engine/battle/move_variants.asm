@@ -713,7 +713,7 @@ AdjustBattleMoveType:
 	call z, .NightShade
 	ld a, [wNamedObjectIndex]
 	cp MYSTIC_FIRE
-	call z, .SpiritBreak
+	call z, .MysticFire
 	ld a, [wNamedObjectIndex]
 	cp POWER_GEM
 	call z, .FieryWrath
@@ -966,6 +966,19 @@ AdjustBattleMoveType:
 	call GetBattleVarAddr
 	ld [hl], SPECIAL
 	ret
+
+.MysticFire:
+; Mystic Fire's slot used as Electroweb (the Electric-type variant): weaker, but
+; lowers Speed. The other variant is Spirit Break. Preserves de.
+	ld a, d
+	cp ELECTRIC
+	jr nz, .SpiritBreak
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], ELECTROWEB_POWER
+	lb de, EFFECT_SPEED_DOWN_HIT, 100
+	jp .SetEffect
 
 .SpiritBreak:
 ; Mystic Fire's slot used as Spirit Break is a physical move. With the physical/
@@ -1669,9 +1682,9 @@ MoveStatVariants:
 	db TAILWIND
 	dw MagnetRiseUsers
 	db ELECTRIC, 0
-	db ICY_WIND
+	db MYSTIC_FIRE
 	dw ElectrowebUsers
-	db ELECTRIC, 0
+	db ELECTRIC, 95
 	db HEAL_BELL
 	dw AromatherapyUsers
 	db GRASS, 0
@@ -2560,9 +2573,8 @@ CheckUserMoveIsMirrorShot::
 
 CheckUserMoveIsWindVariant::
 ; Carry if the user's current move is AncientPower's slot used as Silver Wind
-; or Ominous Wind, Petal Dance's slot used as Heat Wave, Acid's slot used as Air
-; Cutter, or Icy Wind's slot unless used as Electroweb (wind moves; see
-; WindMoves). Preserves bc, de and hl.
+; or Ominous Wind, Petal Dance's slot used as Heat Wave, or Acid's slot used as
+; Air Cutter (wind moves; see WindMoves). Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
@@ -2572,8 +2584,6 @@ CheckUserMoveIsWindVariant::
 	jr z, .petal_dance
 	cp ACID
 	jr z, .acid
-	cp ICY_WIND
-	jr z, .icy_wind
 	cp ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	jr nz, .no
 	call CheckUserMoveIsSound.GetUserSpecies
@@ -2592,12 +2602,6 @@ CheckUserMoveIsWindVariant::
 	jr .done
 .acid
 	call CheckUserIsAirCutterUser
-	jr .done
-.icy_wind
-	call CheckUserMoveIsSound.GetUserSpecies
-	ld hl, ElectrowebUsers
-	call GetSpeciesAndFormIndexFromHL
-	ccf
 	jr .done
 .no
 	and a
@@ -2706,6 +2710,8 @@ GetTempMonMoveCategory::
 	ld a, d
 	pop de
 	jr nc, .keep
+	cp ELECTRIC ; Electroweb is special like Mystic Fire
+	jr z, .keep
 	cp STEEL ; Mirror Shot is special like Octazooka
 	jr nz, .variant_category
 	ld a, [wCurMove]
@@ -2842,14 +2848,14 @@ GetTempMonMovePower::
 	push de
 	push bc
 	call GetTempMonMoveVariant
-	jr nc, .base
+	jp nc, .base
 	ld a, [wCurMove]
 	cp FAKE_OUT
 	ld b, FIRST_IMPRESSION_POWER
-	jr z, .variant
+	jp z, .variant
 	cp FOUL_PLAY
 	ld b, BODY_PRESS_POWER
-	jr z, .variant
+	jp z, .variant
 	cp BUG_BITE
 	ld b, FLIP_TURN_POWER
 	jr z, .variant
@@ -2872,6 +2878,8 @@ GetTempMonMovePower::
 	jr z, .drill_peck
 	cp OCTAZOOKA_MIRROR_SHOT
 	jr z, .octazooka
+	cp MYSTIC_FIRE
+	jr z, .mystic_fire
 	cp CEASELESS_EDGE_STONE_AXE
 	jr nz, .base
 	ld a, d
@@ -2889,6 +2897,12 @@ GetTempMonMovePower::
 	ld a, d
 	cp DARK ; Mirror Shot is as strong as Octazooka
 	ld b, THROAT_CHOP_POWER
+	jr z, .variant
+	jr .base
+.mystic_fire
+	ld a, d
+	cp ELECTRIC ; Spirit Break is as strong as Mystic Fire
+	ld b, ELECTROWEB_POWER
 	jr z, .variant
 	jr .base
 .drill_peck
@@ -3279,7 +3293,7 @@ MoveNameVariants:
 	dw NobleRoarUsers, .NobleRoar
 	db TAILWIND
 	dw MagnetRiseUsers, .MagnetRise
-	db ICY_WIND
+	db MYSTIC_FIRE
 	dw ElectrowebUsers, .Electroweb
 	db HEAL_BELL
 	dw AromatherapyUsers, .Aromatherapy
@@ -3758,14 +3772,19 @@ GetStompFormIndex::
 	jr GetListMovesFormIndex
 
 GetMysticFireFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Mystic Fire, 1 Spirit Break.
+; Uses wListMovesSpecies/Form. Returns a = 0 Mystic Fire, 1 Spirit Break,
+; 2 Electroweb.
+	ld hl, ElectrowebUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
 	ld hl, SpiritBreakUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetWingAttackFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Wing Attack, 1 Covet.
 	ld hl, CovetUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetTriAttackFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Tri Attack, 1 Night Daze.
@@ -3946,11 +3965,6 @@ GetTailwindFormIndex::
 GetHealBellFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Heal Bell, 1 Aromatherapy.
 	ld hl, AromatherapyUsers
-	jmp GetListMovesFormIndex
-
-GetIcyWindFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Icy Wind, 1 Electroweb.
-	ld hl, ElectrowebUsers
 	jmp GetListMovesFormIndex
 
 GetTrickFormIndex::
@@ -4446,10 +4460,6 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_AIR_CUTTER
 	ld hl, AirCutterUsers
 	jp z, .check_species_list
-	cp ICY_WIND
-	ld de, ANIM_ELECTROWEB
-	ld hl, ElectrowebUsers
-	jp z, .check_species_list
 	cp BUG_BUZZ
 	ld de, ANIM_SPARKLING_ARIA
 	ld hl, SparklingAriaUsers
@@ -4458,6 +4468,10 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_SCORCHING_SANDS
 	ld hl, ScorchingSandsUsers
 	jp z, .check_species_list
+	cp MYSTIC_FIRE
+	ld de, ANIM_ELECTROWEB
+	ld hl, ElectrowebUsers
+	call z, .check_species_list
 	cp MYSTIC_FIRE
 	ld de, ANIM_SPIRIT_BREAK
 	ld hl, SpiritBreakUsers

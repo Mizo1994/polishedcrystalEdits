@@ -1,6 +1,6 @@
-; Icy Wind is a shared move slot: Electroweb (Electric, otherwise the same move,
-; but not a wind move) for these Pokemon, so don't give them Icy Wind. They learn
-; it only by level: keep Icy Wind's tutor off their TM lists.
+; Mystic Fire is a shared move slot: Electroweb (Electric, 55 power, 95% accuracy,
+; always lowers Speed instead of Special Attack) for these Pokemon, so don't give
+; them Mystic Fire. They learn it only by level.
 
 ElectrowebUsers:
 	dp CATERPIE
