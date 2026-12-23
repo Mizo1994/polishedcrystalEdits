@@ -1799,6 +1799,9 @@ _CheckTypeMatchup:
 	jmp .Immune
 
 .skip_powder
+	; not a type immunity, so Ring Target and Scrappy don't matter
+	farcall CheckTwilightBlocksMove
+	jmp c, .Immune
 	pop hl
 	push hl
 	ld a, BATTLE_VARS_MOVE_TYPE

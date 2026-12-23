@@ -227,6 +227,17 @@ GetPlayerBackpicCoords:
 DoWeatherModifiers:
 ; checks attacking move type in b with current weather for a x1.5 boost or x0.5 penalty to
 ; apply for wTypeMatchup for later damage calc adjustment (alongside STAB and type matchup)
+; Twilight's boost is only x1.25. Its effect on Fairy moves is an immunity instead (see
+; CheckTwilightBlocksMove).
+	call GetWeatherAfterCloudNine
+	cp WEATHER_TWILIGHT
+	jr nz, .not_twilight
+	ld a, b
+	cp DRAGON
+	jr z, .twilight_boost
+	cp DARK
+	jr z, .twilight_boost
+.not_twilight
 	call GetSolarizedWeather
 	call nz, GetWeatherAfterOpponentUmbrella
 	cp WEATHER_SUN
@@ -255,5 +266,13 @@ DoWeatherModifiers:
 .reduce
 	ld a, [wTypeMatchup]
 	srl a
+	ld [wTypeMatchup], a
+	ret
+.twilight_boost
+	ld a, [wTypeMatchup]
+	ld b, a
+	srl b
+	srl b
+	add b
 	ld [wTypeMatchup], a
 	ret

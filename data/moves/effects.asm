@@ -1910,6 +1910,31 @@ EerieSpell:
 	posthiteffects
 	endmove
 
+NightDaze:
+; Psyshock's slot for Night Daze users (see AdjustBattleMoveType)
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	loweroppstathit ACCURACY
+	starttwilight
+	posthiteffects
+	endmove
+
 StormFront:
 ; Draining Kiss's slot for Storm Front users (see AdjustBattleMoveType)
 	checkobedience

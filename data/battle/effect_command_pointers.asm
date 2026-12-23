@@ -172,6 +172,7 @@ BattleCommandPointers:
 	command arcanebloom
 	command focuspunch
 	command arenatraphit
+	command starttwilight
 	command stormrain
 	command forceout
 

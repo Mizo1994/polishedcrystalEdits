@@ -195,6 +195,7 @@ MoveEffectsPointers:
 	dw PowerTrick
 	dw SteelEater
 	dw NormalHit ; Crystal Bolt
+	dw NightDaze
 	dw ArcaneBloom
 	dw StormFront
 	assert_table_length NUM_MOVE_EFECTS

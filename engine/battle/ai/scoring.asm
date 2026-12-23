@@ -787,12 +787,14 @@ AI_Smart_Wish:
 	ret
 
 AI_Smart_HealingLight:
-; use healing scoring, then -1 in sun, +2 in other weather
+; use healing scoring, then -1 in sun, +2 in other weather except Twilight
 	call AI_Smart_Heal
 
 	call GetSolarizedWeather
 	call nz, GetWeatherAfterUserUmbrella
 	and a
+	ret z
+	cp WEATHER_TWILIGHT
 	ret z
 	dec [hl]
 	cp WEATHER_SUN
