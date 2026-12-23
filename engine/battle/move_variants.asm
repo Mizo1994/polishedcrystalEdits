@@ -119,6 +119,7 @@ INCLUDE "data/pokemon/freeze_dry_users.asm"
 INCLUDE "data/pokemon/steel_eater_users.asm"
 INCLUDE "data/pokemon/crystal_bolt_users.asm"
 INCLUDE "data/pokemon/storm_front_users.asm"
+INCLUDE "data/pokemon/laughing_gas_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -1826,7 +1827,7 @@ MoveStatVariants:
 	dw StormFrontUsers
 	db FLYING, 90
 	db BUBBLE_BEAM
-	dw PoisonGasUsers
+	dw LaughingGasUsers
 	db POISON, 0
 	db 0
 
@@ -2109,7 +2110,7 @@ CheckMoveUsesAttack:
 	cp BUBBLE_BEAM
 	jr nz, .no
 	call GetMoveUserSpeciesForm
-	ld hl, PoisonGasUsers
+	ld hl, LaughingGasUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr nc, .done
 
@@ -3699,7 +3700,7 @@ MoveNameVariants:
 	db DRAINING_KISS
 	dw StormFrontUsers, .StormFront
 	db BUBBLE_BEAM
-	dw PoisonGasUsers, .LaughingGas
+	dw LaughingGasUsers, .LaughingGas
 	db CAPTIVATE
 	dw EerieImpulseUsers, .EerieImpulse
 	db BULK_UP
@@ -4426,7 +4427,7 @@ GetDrainingKissFormIndex::
 
 GetBubbleBeamFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Bubble Beam, 1 Laughing Gas.
-	ld hl, PoisonGasUsers
+	ld hl, LaughingGasUsers
 	jmp GetListMovesFormIndex
 
 GetCaptivateFormIndex::
@@ -4716,7 +4717,7 @@ CheckBattleAnimSubstitution::
 	jp z, .check_species_list
 	cp BUBBLE_BEAM
 	ld de, ANIM_LAUGHING_GAS
-	ld hl, PoisonGasUsers
+	ld hl, LaughingGasUsers
 	jp z, .check_species_list
 	cp HEAL_BELL
 	ld de, ANIM_AROMATHERAPY

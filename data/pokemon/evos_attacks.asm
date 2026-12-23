@@ -612,7 +612,6 @@ endc
 	learnset 12, THUNDER_WAVE_GLARE
 	learnset 14, FIRE_SPIN_INFESTATION ; new move
 	learnset 17, SCREECH
-	learnset 19, BUBBLE_BEAM ; Laughing Gas
 	learnset 20, POISON_JAB
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 23, DISABLE
@@ -637,7 +636,6 @@ endc
 	learnset 12, THUNDER_WAVE_GLARE
 	learnset 14, FIRE_SPIN_INFESTATION ; new move
 	learnset 17, SCREECH
-	learnset 19, BUBBLE_BEAM ; Laughing Gas
 	learnset 20, POISON_JAB
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, DISABLE ; Stockpile + Spit Up + Swallow → egg move
@@ -2637,7 +2635,6 @@ endc
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, DISABLE
 	learnset 15, VENOSHOCK ; Sludge → tutor move
-	learnset 17, BUBBLE_BEAM ; Laughing Gas
 	learnset 18, HAZE ; Mud Bomb → egg move
 	learnset 20, POISON_FANG
 	learnset 23, MINIMIZE
@@ -2663,7 +2660,6 @@ endc
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, DISABLE
 	learnset 15, VENOSHOCK ; Acid Spray → tutor move
-	learnset 17, BUBBLE_BEAM ; Laughing Gas
 	learnset 18, HAZE ; Poison Fang → egg move
 	learnset 20, POISON_FANG
 	learnset 23, MINIMIZE
@@ -2689,7 +2685,6 @@ endc
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, DISABLE
 	learnset 15, VENOSHOCK ; Sludge → tutor move
-	learnset 17, BUBBLE_BEAM ; Laughing Gas
 	learnset 18, HAZE ; Mud Bomb → egg move
 	learnset 20, POISON_FANG
 	learnset 23, MINIMIZE
@@ -2717,7 +2712,6 @@ endc
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, DISABLE
 	learnset 15, VENOSHOCK ; Acid Spray → tutor move
-	learnset 17, BUBBLE_BEAM ; Laughing Gas
 	learnset 18, HAZE ; Poison Fang → egg move
 	learnset 20, POISON_FANG
 	learnset 23, MINIMIZE
@@ -7967,6 +7961,7 @@ endc
 	learnset 12, SMOKESCREEN_FLASH
 	learnset 16, HAZE ; Clear Smog → similar move
 	learnset 20, FLAME_CHARGE_ESPER_WING ; Flame Wheel → new move
+	learnset 22, BUBBLE_BEAM ; Laughing Gas
 	learnset 24, PROTECT
 	learnset 28, FIRE_SPIN_INFESTATION ; Lava Plume → TM move
 	learnset 32, BODY_SLAM
@@ -9282,6 +9277,7 @@ endc
 	learnset 18, FIRE_SPIN_INFESTATION ; new move
 	learnset 20, MEAN_LOOK_SPIDER_WEB
 	learnset 22, TAUNT
+	learnset 23, BUBBLE_BEAM ; Laughing Gas
 	learnset 24, WILL_O_WISP
 	learnset 25, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
 	learnset 27, HEX
@@ -9297,6 +9293,7 @@ endc
 	learnset 1, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 1, SHADOW_SNEAK_MACH_PUNCH
 	learnset 1, TAUNT
+	learnset 1, BUBBLE_BEAM ; Laughing Gas
 	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 1, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
 	learnset 30, SHADOW_BALL
@@ -9312,6 +9309,7 @@ endc
 	learnset 1, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 1, SHADOW_SNEAK_MACH_PUNCH
 	learnset 1, TAUNT
+	learnset 1, BUBBLE_BEAM ; Laughing Gas
 	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 1, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
 	learnset 30, SHADOW_BALL
@@ -10072,6 +10070,7 @@ endc
 	learnset 18, HEX
 	learnset 20, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
 	learnset 21, DRAGONBREATH
+	learnset 22, BUBBLE_BEAM ; Laughing Gas
 	learnset 24, AGILITY_ROCK_POLISH
 	learnset 27, U_TURN
 
@@ -10084,6 +10083,7 @@ endc
 	learnset 12, PURSUIT
 	learnset 18, HEX
 	learnset 21, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
+	learnset 22, BUBBLE_BEAM ; Laughing Gas
 	learnset 24, AGILITY_ROCK_POLISH
 	learnset 35, SHADOW_CLAW
 	learnset 39, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
@@ -10101,6 +10101,7 @@ endc
 	learnset 12, PURSUIT
 	learnset 18, HEX
 	learnset 21, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
+	learnset 22, BUBBLE_BEAM ; Laughing Gas
 	learnset 24, AGILITY_ROCK_POLISH
 	learnset 39, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	learnset 42, DRAGON_DANCE

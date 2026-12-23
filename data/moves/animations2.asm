@@ -5442,7 +5442,7 @@ BattleAnim2_StormFront:
 	anim_ret
 
 BattleAnim2_LaughingGas:
-	; Bubble Beam's slot for Poison Gas users: pink gas drifts over to the target,
+	; Bubble Beam's slot for Laughing Gas users: pink gas drifts over to the target,
 	; which breathes it in, turns pink and can't stop laughing
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_LAUGHING_GAS
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_LAUGH
