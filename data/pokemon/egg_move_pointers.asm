@@ -498,6 +498,7 @@ EggSpeciesMovesPointers::
 	dw FroakieEggSpeciesMoves              ; Froakie
 	dw FroakieEggSpeciesMoves              ; Frogadier
 	dw FroakieEggSpeciesMoves              ; Greninja
+	dw EeveeEggSpeciesMoves                ; Draconeon
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

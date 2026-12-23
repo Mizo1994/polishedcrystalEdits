@@ -5289,3 +5289,43 @@ BattleAnim2_CrystalBolt:
 	anim_wait 48
 	anim_bgp $e4
 	anim_ret
+
+BattleAnim2_RegalFlare:
+	; Aura Sphere's slot for Eevee and its evolutions: proud flames and rising light
+	; surround the user, then a beam of dragon fire bursts into flames on the target
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_FIRE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_FIRE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_DRAGON_PULSE
+	anim_2gfx ANIM_GFX_FIRE, ANIM_GFX_CHARGE
+	anim_bgeffect ANIM_BG_ALTERNATE_HUES, $0, $2, $0
+.aura
+	anim_sound 0, 0, SFX_EMBER
+	anim_obj ANIM_OBJ_SACRED_FIRE, 48, 104, $0
+	anim_obj ANIM_OBJ_TINY_RISING_ORB, 60, 100, $30
+	anim_wait 6
+	anim_obj ANIM_OBJ_TINY_RISING_ORB, 36, 100, $10
+	anim_wait 6
+	anim_loop 5, .aura
+	anim_wait 48
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $38, $1, $0
+.beam
+	anim_sound 0, 0, SFX_AEROBLAST
+	anim_obj ANIM_OBJ_DRAGON_PULSE, 64, 88, $4
+	anim_wait 3
+	anim_obj ANIM_OBJ_DRAGONBREATH, 64, 88, $4
+	anim_wait 3
+	anim_loop 7, .beam
+	anim_wait 12
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $0
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $8
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $10
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $18
+	anim_wait 2
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $20
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $28
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $30
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $38
+	anim_wait 40
+	anim_ret

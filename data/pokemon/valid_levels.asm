@@ -503,4 +503,5 @@ endc
 	db   5,  15 ; Froakie
 	db  16,  35 ; Frogadier
 	db  36, 100 ; Greninja
+	db  20, 100 ; Draconeon
 	assert_table_length NUM_SPECIES

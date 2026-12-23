@@ -505,6 +505,7 @@ PokemonBodyData:
 	body_data   3,   70, QUADRUPED,    BLUE   ; FROAKIE
 	body_data   6,  109, BIPEDAL,      BLUE   ; FROGADIER
 	body_data  15,  400, BIPEDAL,      BLUE   ; GRENINJA
+	body_data  11,  340, QUADRUPED,    BLUE   ; DRACONEON
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

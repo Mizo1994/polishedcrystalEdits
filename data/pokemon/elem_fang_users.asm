@@ -24,6 +24,7 @@ ElemFangUsers:
 	dp RHYDON
 	dp RHYPERIOR
 	dp FLAREON
+	dp DRACONEON
 	dp JOLTEON
 	dp GLACEON
 	dp CYNDAQUIL

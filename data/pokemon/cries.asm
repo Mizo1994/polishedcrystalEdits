@@ -505,4 +505,5 @@ PokemonCries::
 	mon_cry CRY_BELLOSSOM,     $0e0,   $0a0 ; Froakie
 	mon_cry CRY_BELLOSSOM,     -$040,  $110 ; Frogadier
 	mon_cry CRY_BELLOSSOM,     -$180,  $1a0 ; Greninja
+	mon_cry CRY_SYLVEON,     -$140,   $2a0 ; Draconeon
 	assert_table_length NUM_SPECIES

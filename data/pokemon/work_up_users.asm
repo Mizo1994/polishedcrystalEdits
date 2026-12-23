@@ -13,6 +13,7 @@ WorkUpUsers:
 	dp ESPEON
 	dp UMBREON
 	dp SYLVEON
+	dp DRACONEON
 	dp GLACEON
 	dp PORYGON
 	dp PORYGON2

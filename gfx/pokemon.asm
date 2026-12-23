@@ -2897,6 +2897,11 @@ GreninjaFrontpic: INCBIN "gfx/pokemon/greninja/front.animated.2bpp.lzp"
 GreninjaBackpic:  INCBIN "gfx/pokemon/greninja/back.2bpp.lzp"
 GreninjaFrames:   INCLUDE "gfx/pokemon/greninja/frames.asm"
 
+SECTION "Draconeon Pics", ROMX
+DraconeonFrontpic: INCBIN "gfx/pokemon/draconeon/front.animated.2bpp.lzp"
+DraconeonBackpic:  INCBIN "gfx/pokemon/draconeon/back.2bpp.lzp"
+DraconeonFrames:   INCLUDE "gfx/pokemon/draconeon/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"

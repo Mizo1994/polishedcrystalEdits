@@ -516,6 +516,7 @@ INCLUDE "gfx/pokemon/skeledirge/front.dimensions"
 INCLUDE "gfx/pokemon/froakie/front.dimensions"
 INCLUDE "gfx/pokemon/frogadier/front.dimensions"
 INCLUDE "gfx/pokemon/greninja/front.dimensions"
+INCLUDE "gfx/pokemon/draconeon/front.dimensions"
 	assert_list_length NUM_SPECIES
 
 INCLUDE "gfx/pokemon/unown_b/front.dimensions"

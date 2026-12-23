@@ -502,6 +502,7 @@ PokemonPicPointers::
 	pics Froakie
 	pics Frogadier
 	pics Greninja
+	pics Draconeon
 	assert_table_length NUM_SPECIES
 
 	pics UnownB
