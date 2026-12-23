@@ -1360,12 +1360,13 @@ AdjustBattleMoveType:
 	jp .SetEffectAndPower
 
 .StormFront:
-; Draining Kiss's slot used as Storm Front: stronger, with its own effect.
+; Draining Kiss's slot used as Storm Front: stronger, with its own effect. It's also
+; super effective against Water (see AdjustTypeMultiplier).
 	push de
 	ld a, BATTLE_VARS_MOVE_POWER
 	call GetBattleVarAddr
 	ld [hl], STORM_FRONT_POWER
-	lb de, EFFECT_STORM_FRONT, 10
+	lb de, EFFECT_STORM_FRONT, 20
 	jp .SetEffect
 
 .LaughingGas:
@@ -2038,12 +2039,14 @@ CheckUserIsWorkUpUser::
 
 SuperEffectiveMoves:
 ; Moves that are super effective against a type whatever the type chart says.
+; The type chart needs an entry for the matchup, even if it's EFFECTIVE.
 ; move, its type for the variant, defending type
 	db MOONBLAST,    FIRE,     WATER  ; Boil
 	db FLAMETHROWER, ICE,      WATER  ; Freeze-Dry
 	db EXTRASENSORY, POISON,   STEEL  ; Steel Eater
 	db DREAM_EATER,  ELECTRIC, GROUND ; Crystal Bolt
 	db AURA_SPHERE,  DRAGON,   FAIRY  ; Regal Burst
+	db DRAINING_KISS, FLYING,  WATER  ; Storm Front
 	db 0 ; end
 
 AdjustTypeMultiplier::

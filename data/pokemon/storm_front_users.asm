@@ -1,6 +1,7 @@
 ; Draining Kiss is a shared move slot: Storm Front (Flying) for these Pokemon. It's
 ; also a special move with 10 PP, but it has 65 power, 90% accuracy and -6 priority,
-; forces the target out, and has a 10% chance to make it rain. It's a wind move (Wind
+; forces the target out, and has a 20% chance to make it rain. It's super
+; effective against Water. It's a wind move (Wind
 ; Rider) and doesn't make contact. These are the Pokemon that officially learn
 ; Whirlwind, with their evolutions, and the Tentacool, Chinchou and Mantyke lines.
 ; None of them can learn Draining Kiss.
