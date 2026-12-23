@@ -1472,6 +1472,7 @@ DEF NUM_ANIM_BGS EQU const_value - 1
 	const ANIM_GFX_ICE_BLOCK
 	const ANIM_GFX_ACID_DRIP
 	const ANIM_GFX_ARCANE_BLOOM
+	const ANIM_GFX_LAUGHING_GAS
 DEF NUM_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)

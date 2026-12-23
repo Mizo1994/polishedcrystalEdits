@@ -5553,7 +5553,7 @@ BattleAnim2_LaughingGas:
 	; Bubble Beam's slot for Laughing Gas users: sweet-smelling, indigo gas drifts
 	; over and circles the target, which can't stop laughing
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_LAUGHING_GAS
-	anim_1gfx ANIM_GFX_HAZE
+	anim_1gfx ANIM_GFX_LAUGHING_GAS
 .gas
 	anim_sound 0, 0, SFX_SWEET_SCENT
 	; a sixth of a turn apart, so they spread evenly around the target
