@@ -1649,8 +1649,8 @@ ToxicThreadDescription:
 	done
 
 NightDazeDescription:
-	text "A pitch-dark wave."
-	next "May cut accuracy."
+	text "May cut accuracy"
+	next "or start Twilight."
 	done
 
 FreezingGlareDescription:

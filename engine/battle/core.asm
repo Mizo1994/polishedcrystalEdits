@@ -9360,6 +9360,10 @@ LoadWeatherIconSprite:
 	dec a ; WEATHER_HAIL?
 	ld hl, WeatherHailIconGFX
 	ld b, PAL_BATTLE_OB_GRAY
+	jr z, .ok
+	dec a ; WEATHER_TWILIGHT?
+	ld hl, WeatherTwilightIconGFX
+	ld b, PAL_BATTLE_OB_RED
 	ret nz
 
 .ok

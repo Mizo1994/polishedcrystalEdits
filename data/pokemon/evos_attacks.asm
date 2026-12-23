@@ -4821,7 +4821,7 @@ endc
 	learnset 43, ROOST
 	learnset 45, DARK_PULSE
 	learnset 47, HYPER_VOICE ; Moonblast → tutor move
-	learnset 49, TRI_ATTACK ; Night Daze (non-canon)
+	learnset 49, PSYSHOCK ; Night Daze (non-canon)
 	learnset 51, MOONBLAST ; Synchronoise → Moonblast
 	learnset 55, DREAM_EATER
 	learnset 58, NASTY_PLOT
@@ -7832,6 +7832,7 @@ endc
 	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 49, EARTH_POWER
 	learnset 58, MOONBLAST
+	learnset 62, PSYSHOCK ; Night Daze (non-canon)
 	learnset 67, FOCUS_BLAST ; Hammer Arm → SV TM move
 	learnset 76, HYPER_BEAM ; Blood Moon → SV TM move
 	learnset 85, GUNK_SHOT ; SV TM move
@@ -9490,7 +9491,7 @@ endc
 	learnset 44, NASTY_PLOT
 	learnset 46, FOUL_PLAY
 	learnset 48, EXTRASENSORY
-	learnset 52, TRI_ATTACK ; Night Daze
+	learnset 52, PSYSHOCK ; Night Daze
 
 	evos_attacks Zoroark
 	learnset 1, TACKLE_SCRATCH
@@ -9512,7 +9513,7 @@ endc
 	learnset 46, FOUL_PLAY
 	learnset 48, EXTRASENSORY
 	learnset 55, DARK_PULSE
-	learnset 60, TRI_ATTACK ; Night Daze
+	learnset 60, PSYSHOCK ; Night Daze
 
 	evos_attacks Rufflet
 	evo_data EVOLVE_LOCATION, SINJOH_RUINS, BRAVIARY, HISUIAN_FORM
@@ -10185,6 +10186,7 @@ endc
 	learnset 56, TAILWIND ; new move
 	learnset 58, NASTY_PLOT
 	learnset 60, PETAL_DANCE_AEROBLAST ; Heat Wave
+	learnset 62, PSYSHOCK ; Night Daze (non-canon)
 	learnset 64, HYPER_VOICE
 	learnset 66, POWER_GEM ; Fiery Wrath (non-canon)
 	learnset 68, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Dragon Cheer
@@ -12275,6 +12277,7 @@ endc
 	learnset 39, MYSTIC_FIRE
 	learnset 41, DOUBLE_EDGE
 	learnset 45, OUTRAGE
+	learnset 47, PSYSHOCK ; Night Daze (non-canon)
 	learnset 50, OVERHEAT_LEAF_DRACO ; Draco Meteor
 
 	evos_attacks LycanrocMidnight

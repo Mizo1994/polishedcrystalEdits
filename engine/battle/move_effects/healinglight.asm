@@ -23,7 +23,10 @@ BattleCommand_healweather:
 .not_solarized
 	pop af
 	and a
+	jr z, .normalheal
+	cp WEATHER_TWILIGHT
 	jr nz, .badheal
+.normalheal
 	call GetHalfMaxHP
 	jr .amount_ok
 .badheal

@@ -109,7 +109,14 @@ DEF FREEZE_DRY_POWER       EQU 70 ; Flamethrower's slot
 DEF STEEL_EATER_POWER      EQU 70 ; Extrasensory's slot
 DEF CRYSTAL_BOLT_POWER     EQU 75 ; Dream Eater's slot
 DEF STORM_FRONT_POWER      EQU 65 ; Draining Kiss's slot
+DEF NIGHT_DAZE_POWER       EQU 85 ; Psyshock's slot
 DEF LAUGHING_GAS_POWER     EQU 60 ; Bubble Beam's slot
+
+; Night Daze's chances, in percent. It rolls for each effect separately.
+DEF NIGHT_DAZE_ACCURACY_CHANCE EQU 50
+DEF NIGHT_DAZE_TWILIGHT_CHANCE EQU 20
+
+DEF TWILIGHT_TURNS         EQU 5
 
 ; PP that Eerie Spell takes from the target's last move
 DEF EERIE_SPELL_PP_DROP    EQU 3
@@ -370,6 +377,7 @@ DEF SIDE_STEALTH_ROCK   EQU 1 << SIDE_STEALTH_ROCK_F
 	const WEATHER_SUN
 	const WEATHER_SANDSTORM
 	const WEATHER_HAIL
+	const WEATHER_TWILIGHT ; stronger Dragon and Dark moves, no Fairy attacks
 
 ; wAttackMissed (higher gives priority)
 	const_def 1

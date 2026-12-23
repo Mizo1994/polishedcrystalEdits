@@ -1910,6 +1910,31 @@ EerieSpell:
 	posthiteffects
 	endmove
 
+NightDaze:
+; Psyshock's slot for Night Daze users (see AdjustBattleMoveType)
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	loweroppstathit ACCURACY
+	starttwilight
+	posthiteffects
+	endmove
+
 LaughingGas:
 ; Bubble Beam's slot for Laughing Gas users (see AdjustBattleMoveType)
 	checkobedience

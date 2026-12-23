@@ -741,7 +741,7 @@ AdjustBattleMoveType:
 	cp WING_ATTACK
 	call z, .Covet
 	ld a, [wNamedObjectIndex]
-	cp TRI_ATTACK
+	cp PSYSHOCK
 	call z, .NightDaze
 	ld a, [wNamedObjectIndex]
 	cp STRANGE_STEAM
@@ -1045,9 +1045,13 @@ AdjustBattleMoveType:
 	jp .SetEffect
 
 .NightDaze:
-; Tri Attack's slot used as Night Daze: lowers accuracy 50% of the time.
+; Psyshock's slot used as Night Daze: a bit stronger, and lowers accuracy 50% of the
+; time. It can also start Twilight (see NightDazeTwilight).
 	push de
-	lb de, EFFECT_ACCURACY_DOWN_HIT, 50
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], NIGHT_DAZE_POWER
+	lb de, EFFECT_NIGHT_DAZE, NIGHT_DAZE_ACCURACY_CHANCE
 	jp .SetEffect
 
 .FreezingGlare:
@@ -1711,7 +1715,7 @@ MoveStatVariants:
 	db WING_ATTACK
 	dw CovetUsers
 	db FAIRY, 0
-	db TRI_ATTACK
+	db PSYSHOCK
 	dw NightDazeUsers
 	db DARK, 95
 	db STRANGE_STEAM
@@ -3177,6 +3181,9 @@ GetTempMonMovePower::
 	cp ACID
 	ld b, AIR_CUTTER_POWER
 	jp z, .variant
+	cp PSYSHOCK
+	ld b, NIGHT_DAZE_POWER
+	jp z, .variant
 	cp DRAINING_KISS
 	ld b, STORM_FRONT_POWER
 	jp z, .variant
@@ -3573,7 +3580,7 @@ MoveNameVariants:
 	dw FieryWrathUsers, .FieryWrath
 	db WING_ATTACK
 	dw CovetUsers, .Covet
-	db TRI_ATTACK
+	db PSYSHOCK
 	dw NightDazeUsers, .NightDaze
 	db STRANGE_STEAM
 	dw FreezingGlareUsers, .FreezingGlare
@@ -4144,8 +4151,8 @@ GetWingAttackFormIndex::
 	ld hl, CovetUsers
 	jmp GetListMovesFormIndex
 
-GetTriAttackFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Tri Attack, 1 Night Daze.
+GetPsyshockFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Psyshock, 1 Night Daze.
 	ld hl, NightDazeUsers
 	jmp GetListMovesFormIndex
 
@@ -4900,7 +4907,7 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_COVET
 	ld hl, CovetUsers
 	jp z, .check_species_list
-	cp TRI_ATTACK
+	cp PSYSHOCK
 	ld de, ANIM_NIGHT_DAZE
 	ld hl, NightDazeUsers
 	jp z, .check_species_list

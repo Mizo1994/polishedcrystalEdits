@@ -166,7 +166,7 @@
 	const CAPTIVATE     ; $9e
 	const BULK_UP       ; $9f (Coil for CoilUsers)
 	const OVERHEAT_LEAF_DRACO ; $a0 (Overheat; Leaf Storm for Grass, Draco Meteor for Dragon)
-	const TRI_ATTACK    ; $a1 (Night Daze for NightDazeUsers)
+	const TRI_ATTACK    ; $a1
 	const SUPER_FANG    ; $a2
 	const SLASH         ; $a3
 	const SUBSTITUTE    ; $a4
@@ -222,7 +222,7 @@
 	const SLEEP_TALK    ; $d6
 	const HEAL_BELL     ; $d7 (Aromatherapy for AromatherapyUsers)
 	const RETURN        ; $d8
-	const PSYSHOCK     ; $d9
+	const PSYSHOCK      ; $d9 (Night Daze for NightDazeUsers)
 	const BUG_BUZZ      ; $da (Sparkling Aria for SparklingAriaUsers)
 	const SAFEGUARD     ; $db
 	const PAIN_SPLIT    ; $dc
@@ -357,7 +357,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SPIRIT_BREAK       ; (Mystic Fire move ID, Spirit Break users)
 	const ANIM_FIERY_WRATH        ; (Power Gem move ID, Fiery Wrath users)
 	const ANIM_COVET              ; (Wing Attack move ID, Covet users)
-	const ANIM_NIGHT_DAZE         ; (Tri Attack move ID, Night Daze users)
+	const ANIM_NIGHT_DAZE         ; (Psyshock move ID, Night Daze users)
+	const ANIM_TWILIGHT           ; Night Daze starting Twilight
 	const ANIM_FREEZING_GLARE     ; (Strange Steam move ID, Freeze Glare users)
 	const ANIM_THUNDER_KICK       ; (Play Rough move ID, Thunder Kick users)
 	const ANIM_TROP_KICK          ; (Dizzy Punch move ID, Trop Kick users)

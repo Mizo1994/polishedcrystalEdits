@@ -387,6 +387,7 @@ WeatherEndedMessages:
 	fardw BattleText_TheSunlightFaded
 	fardw BattleText_TheSandstormSubsided
 	fardw BattleText_TheHailStopped
+	fardw BattleText_TheTwilightFaded
 
 HandleAffectionSelfCure:
 	call SetFastestTurn

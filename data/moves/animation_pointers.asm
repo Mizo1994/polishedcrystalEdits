@@ -354,6 +354,7 @@ endc
 	fardw2 BattleAnim2_FieryWrath
 	fardw2 BattleAnim2_Covet
 	fardw2 BattleAnim2_NightDaze
+	fardw2 BattleAnim2_Twilight
 	fardw2 BattleAnim2_FreezingGlare
 	fardw2 BattleAnim2_ThunderKick
 	fardw2 BattleAnim2_TropKick

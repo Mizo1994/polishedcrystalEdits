@@ -195,6 +195,7 @@ MoveEffectsPointers:
 	dw PowerTrick
 	dw SteelEater
 	dw NormalHit ; Crystal Bolt
+	dw NightDaze
 	dw ArcaneBloom
 	dw StormFront
 	dw LaughingGas

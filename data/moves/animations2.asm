@@ -3129,18 +3129,46 @@ BattleAnim2_Covet:
 	anim_wait 64
 	anim_ret
 
-BattleAnim2_NightDaze:
-	; Tri Attack's slot for Night Daze users: night falls and a blood-red moon
-	; rises, the user glimmers in its light, and then a crimson and violet
-	; darkness closes in around the target
+BattleAnim2_Twilight:
+	; Twilight starting: night falls, and stars come out across the sky around a
+	; blood-red moon
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_RED
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_VERY_BRIGHT
-	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_PURPLE
-	anim_3gfx ANIM_GFX_MOON, ANIM_GFX_SHINE, ANIM_GFX_SMOKE_PUFF
+	anim_2gfx ANIM_GFX_MOON, ANIM_GFX_SHINE
 	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
 	anim_sound 0, 1, SFX_MOONLIGHT
 	anim_wait 16
-	anim_obj ANIM_OBJ_RISING_MOON, 90, 84, $30
+	anim_obj ANIM_OBJ_STILL_MOON, 90, 40, $0
+.stars
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER, 28, 36, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_GLIMMER, 124, 28, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_GLIMMER, 60, 56, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_GLIMMER, 148, 60, $0
+	anim_wait 6
+	anim_loop 3, .stars
+	anim_wait 24
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_wait 24
+	anim_clearobjs
+	anim_wait 1
+	anim_ret
+
+BattleAnim2_NightDaze:
+	; Psyshock's slot for Night Daze users: night falls under a blood-red
+	; moon, the user glimmers in its light, and then red glimmers surround
+	; the target and strike it
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_RED
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_VERY_BRIGHT
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_BULK_UP ; the red glimmers
+	anim_2gfx ANIM_GFX_MOON, ANIM_GFX_SHINE
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_sound 0, 1, SFX_MOONLIGHT
+	anim_wait 16
+	anim_obj ANIM_OBJ_STILL_MOON, 90, 40, $0
 	anim_wait 56
 	anim_sound 0, 0, SFX_SHINE
 	anim_obj ANIM_OBJ_GLIMMER, 36, 80, $0
@@ -3157,20 +3185,38 @@ BattleAnim2_NightDaze:
 	anim_sound 0, 0, SFX_SHINE
 	anim_obj ANIM_OBJ_GLIMMER, 46, 84, $0
 	anim_wait 32
-	anim_sound 0, 1, SFX_OUTRAGE
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $4, $0
-.engulf
-	anim_obj ANIM_OBJ_STEAM_ENGULF_RED, 132, 68, $0
-	anim_wait 3
-	anim_obj ANIM_OBJ_STEAM_ENGULF_GREEN, 132, 68, $15
-	anim_wait 3
-	anim_obj ANIM_OBJ_STEAM_ENGULF_RED, 132, 68, $2a
-	anim_wait 3
-	anim_loop 6, .engulf
-	anim_wait 32
-	anim_clearobjs
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $3c, $2, $0
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+	anim_sound 0, 1, SFX_FLASH ; as in Dazzling Gleam's impact
+	anim_obj ANIM_OBJ_GLIMMER_RED, 132, 30, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER_RED, 158, 58, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER_RED, 136, 56, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER_RED, 110, 72, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER_RED, 150, 36, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER_RED, 126, 64, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER_RED, 132, 82, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER_RED, 108, 46, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER_RED, 140, 48, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER_RED, 154, 74, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER_RED, 114, 34, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER_RED, 124, 50, $0
+	anim_wait 5
+	anim_wait 16
 	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
 	anim_wait 24
+	anim_clearobjs
+	anim_wait 1
 	anim_ret
 
 BattleAnim2_FreezingGlare:

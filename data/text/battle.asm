@@ -417,6 +417,11 @@ BattleText_TheHailStopped:
 	text "The hail stopped."
 	prompt
 
+BattleText_TheTwilightFaded:
+	text "The twilight"
+	line "faded."
+	prompt
+
 BattleText_EnemyPkmnFainted:
 	text "The foe "
 	text_ram wEnemyMonNickname
@@ -1042,6 +1047,12 @@ DoesntAffectText:
 	line "<TARGET>!"
 	prompt
 
+FairyPowerBlockedText:
+	text "Fairy power has"
+	line "been blocked by"
+	cont "the Twilight moon!"
+	prompt
+
 CriticalHitText:
 	text "A critical hit!"
 	prompt
@@ -1661,6 +1672,11 @@ BlewStickyWebText:
 DownpourText:
 	text "It started"
 	line "to rain!"
+	prompt
+
+TwilightFellText:
+	text "Twilight fell over"
+	line "the battlefield!"
 	prompt
 
 SunGotBrightText:

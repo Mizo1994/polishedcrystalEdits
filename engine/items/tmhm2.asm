@@ -795,17 +795,17 @@ GetMoveDesc:
 	ret
 
 .not_wing_attack
-	cp TRI_ATTACK
-	jr nz, .not_tri_attack
-	; Tri Attack's slot doubles as Night Daze
-	farcall GetTriAttackFormIndex
+	cp PSYSHOCK
+	jr nz, .not_psyshock
+	; Psyshock's slot doubles as Night Daze
+	farcall GetPsyshockFormIndex
 	and a
-	ld hl, TriAttackDescription
+	ld hl, PsyshockDescription
 	ret z
 	ld hl, NightDazeDescription
 	ret
 
-.not_tri_attack
+.not_psyshock
 	cp STRANGE_STEAM
 	jr nz, .not_strange_steam
 	; Strange Steam's slot doubles as Freeze Glare

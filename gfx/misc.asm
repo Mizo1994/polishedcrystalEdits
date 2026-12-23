@@ -319,6 +319,7 @@ WeatherRainIconGFX::      INCBIN "gfx/weather/rain.2bpp.lzp"
 WeatherSunIconGFX::       INCBIN "gfx/weather/sun.2bpp.lzp"
 WeatherSandstormIconGFX:: INCBIN "gfx/weather/sandstorm.2bpp.lzp"
 WeatherHailIconGFX::      INCBIN "gfx/weather/hail.2bpp.lzp"
+WeatherTwilightIconGFX::  INCBIN "gfx/weather/twilight.2bpp.lzp"
 
 
 SECTION "Battle Ball Icons", ROMX
