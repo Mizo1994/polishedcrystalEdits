@@ -306,11 +306,17 @@ endc
 	jr nz, .loop
 
 if !DEF(MONOCHROME)
-	xor a ; RGB 00, 00, 00
-rept 2
+	; Pikachu Belle's sprites are drawn with a dark color other than black.
+	; hl points right after the two colors we just copied.
+	push hl
+	call GetPaletteDarkColor
+	ld a, l
 	ld [de], a
 	inc de
-endr
+	ld a, h
+	ld [de], a
+	inc de
+	pop hl
 else
 	ld a, LOW(PAL_MONOCHROME_BLACK)
 	ld [de], a
@@ -323,6 +329,26 @@ endc
 	pop af
 	ldh [rWBK], a
 	ret
+
+if !DEF(MONOCHROME)
+GetPaletteDarkColor:
+; Input: hl = end of a color 1 + color 2 pair
+; Output: hl = the dark color to go with that pair
+	ld a, h
+	cp HIGH(PikachuBellePalettes.NormalEnd)
+	jr nz, .black
+	assert HIGH(PikachuBellePalettes.NormalEnd) == HIGH(PikachuBellePalettes.ShinyEnd)
+	ld a, l
+	cp LOW(PikachuBellePalettes.NormalEnd)
+	ld hl, palred 5 + palgreen 7 + palblue 18
+	ret z
+	cp LOW(PikachuBellePalettes.ShinyEnd)
+	ld hl, palred 17 + palgreen 3 + palblue 9
+	ret z
+.black
+	ld hl, 0 ; RGB 00, 00, 00
+	ret
+endc
 
 ResetBGPals:
 	push hl
