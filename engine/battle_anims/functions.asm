@@ -3005,12 +3005,33 @@ BattleAnimFunction_PoisonGas:
 
 BattleAnimFunction_LaughingGas:
 ; Drifts to the target like Poison Gas, then keeps circling it sideways, in front of
-; it and then behind it, while bobbing up and down
+; it and then behind it, while bobbing up and down. Moves 1.5 times as fast as Poison Gas
 ; Obj Param: How far below the path's end to circle (signed)
 	call BattleAnim_AnonJumptable
 .anon_dw
-	dw BattleAnimFunction_PoisonGas.zero
+	dw .travel
 	dw .surround
+
+.travel
+	call BattleAnimFunction_PoisonGas.zero
+	call .IsExtraStep
+	ret z
+	; the first step may have ended the path
+	ld hl, BATTLEANIMSTRUCT_JUMPTABLE_INDEX
+	add hl, bc
+	ld a, [hl]
+	and a
+	ret nz
+	jmp BattleAnimFunction_PoisonGas.zero
+
+.IsExtraStep:
+; Returns nz every other frame
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	ld a, [hl]
+	xor 1
+	ld [hl], a
+	ret
 
 .surround
 	; drift 1 pixel per frame to the height to circle at
@@ -3032,10 +3053,12 @@ BattleAnimFunction_LaughingGas:
 	add hl, bc
 	dec [hl]
 .got_height
+	call .IsExtraStep ; a = 0 or 1
 	ld hl, BATTLEANIMSTRUCT_VAR1
 	add hl, bc
-	ld a, [hl]
-	inc [hl]
+	inc a
+	add [hl]
+	ld [hl], a
 	push af
 	ld d, $1c
 	farcall Cosine

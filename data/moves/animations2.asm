@@ -5554,20 +5554,24 @@ BattleAnim2_LaughingGas:
 	; over and circles the target, which can't stop laughing
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_LAUGHING_GAS
 	anim_1gfx ANIM_GFX_LAUGHING_GAS
-.gas
 	anim_sound 0, 0, SFX_SWEET_SCENT
 	; a sixth of a turn apart, so they spread evenly around the target
 	anim_obj ANIM_OBJ_LAUGHING_GAS, 44, 88, $f2
-	anim_wait 11
+	anim_wait 7
 	anim_obj ANIM_OBJ_LAUGHING_GAS, 44, 88, $e
-	anim_wait 11
+	anim_wait 7
 	anim_obj ANIM_OBJ_LAUGHING_GAS, 44, 88, $0
-	anim_wait 11
-	anim_loop 2, .gas
-.scent
+	anim_wait 7
+	anim_obj ANIM_OBJ_LAUGHING_GAS, 44, 88, $f2
+	anim_wait 7
+	anim_obj ANIM_OBJ_LAUGHING_GAS, 44, 88, $e
+	anim_wait 5
+	anim_sound 0, 0, SFX_SWEET_SCENT
+	anim_wait 2
+	anim_obj ANIM_OBJ_LAUGHING_GAS, 44, 88, $0
+	anim_wait 31
 	anim_sound 0, 0, SFX_SWEET_SCENT
 	anim_wait 33
-	anim_loop 3, .scent
 	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
 	anim_sound 0, 1, SFX_LAUGH
 	anim_wait 128
