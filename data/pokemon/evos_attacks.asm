@@ -11857,7 +11857,7 @@ endc
 	learnset 48, REVERSAL ; Endeavor → new move
 
 	evos_attacks Rillaboom
-	learnset 1, SEED_BOMB ; evolution move (Drum Beating → similar move)
+	learnset 1, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; evolution move (Drum Beating)
 	learnset 1, GROWL ; Noble Roar
 	learnset 1, DOUBLE_KICK ; Double Hit → similar move
 	learnset 1, TACKLE_SCRATCH ; Scratch

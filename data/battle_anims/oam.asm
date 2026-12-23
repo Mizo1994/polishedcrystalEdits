@@ -324,6 +324,11 @@ BattleAnimOAMData:
 	battleanimoam $00, 20, .OAMData_SpellWardHexBig ; BATTLEANIMOAMSET_SPELL_WARD_HEX_1
 	battleanimoam $05, 20, .OAMData_SpellWardHexBig ; BATTLEANIMOAMSET_SPELL_WARD_HEX_2
 	battleanimoam $00, 35, .OAMData_Spotlight     ; BATTLEANIMOAMSET_SPOTLIGHT
+	battleanimoam $00,  2, .OAMData_DrumRoot      ; BATTLEANIMOAMSET_DRUM_ROOT_1
+	battleanimoam $00,  4, .OAMData_DrumRoot      ; BATTLEANIMOAMSET_DRUM_ROOT_2
+	battleanimoam $00,  6, .OAMData_DrumRoot      ; BATTLEANIMOAMSET_DRUM_ROOT_3
+	battleanimoam $00,  8, .OAMData_DrumRoot      ; BATTLEANIMOAMSET_DRUM_ROOT_4
+	battleanimoam $00, 10, .OAMData_DrumRoot      ; BATTLEANIMOAMSET_DRUM_ROOT_5
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
@@ -2183,3 +2188,16 @@ BattleAnimOAMData:
 	dbsprite   0,   2, 4, 4, $11, $0 | OAM_XFLIP
 	dbsprite   1,   2, 4, 4, $10, $0 | OAM_XFLIP
 	dbsprite   2,   2, 4, 4, $0f, $0 | OAM_XFLIP
+
+.OAMData_DrumRoot:
+; rows from the tip down, so that using fewer of them shows less of the root
+	dbsprite  -1,   0, 0, 0, $00, $0
+	dbsprite   0,   0, 0, 0, $01, $0
+	dbsprite  -1,   1, 0, 0, $02, $0
+	dbsprite   0,   1, 0, 0, $03, $0
+	dbsprite  -1,   2, 0, 0, $04, $0
+	dbsprite   0,   2, 0, 0, $05, $0
+	dbsprite  -1,   3, 0, 0, $06, $0
+	dbsprite   0,   3, 0, 0, $07, $0
+	dbsprite  -1,   4, 0, 0, $08, $0
+	dbsprite   0,   4, 0, 0, $09, $0

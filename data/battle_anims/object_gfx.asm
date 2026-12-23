@@ -115,6 +115,9 @@ AnimObjGFX:
 	battleanimgfx 18, AnimObjChainGFX
 	battleanimgfx  4, AnimObjBouquetGFX
 	battleanimgfx 18, AnimObjSpotlightGFX
+	battleanimgfx  9, AnimObjDrumGFX
+	battleanimgfx  4, AnimObjDrumstickGFX
+	battleanimgfx 10, AnimObjDrumRootGFX
 	assert_table_length NUM_ANIM_GFX + 1
 
 AnimBallObjGFX:

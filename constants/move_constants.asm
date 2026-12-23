@@ -146,7 +146,7 @@
 	const DREAM_EATER   ; $8a
 	const POISON_JAB    ; $8b
 	const FAKE_TEARS_METAL_SOUND ; $8c (Metal Sound for some Pokemon)
-	const LEECH_LIFE_HORN_LEECH_BITTER_BLADE    ; $8d
+	const LEECH_LIFE_HORN_LEECH_BITTER_BLADE    ; $8d (Drum Beating for DrumBeatingUsers)
 	const DRAINING_KISS ; $8e
 	const BRAVE_BIRD    ; $8f
 	const FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; $90 (Lumina Crash, Overdrive or Torch Song for some Pokemon)
@@ -399,6 +399,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_THROAT_CHOP        ; (Octazooka move ID, Throat Chop users)
 	const ANIM_SPARKLING_ARIA     ; (Bug Buzz move ID, Sparkling Aria users)
 	const ANIM_TORCH_SONG         ; (Fiery Dance move ID, Torch Song users)
+	const ANIM_DRUM_BEATING       ; (Leech Life move ID, Drum Beating users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e
