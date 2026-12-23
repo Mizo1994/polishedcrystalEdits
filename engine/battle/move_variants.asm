@@ -714,7 +714,7 @@ AdjustBattleMoveType:
 	cp THUNDER_WAVE_GLARE_STUN_SPORE
 	call z, .GetCaster ; Stun Spore; may change bc
 	ld a, [wNamedObjectIndex]
-	cp DAZZLE_FLATTER
+	cp SWAGGER
 	call z, .GetCaster ; Flatter; may change bc
 	ld a, [wNamedObjectIndex]
 	cp SMOKESCREEN_FLASH
@@ -786,7 +786,7 @@ AdjustBattleMoveType:
 	cp TELEPORT
 	call z, .Coaching
 	ld a, [wNamedObjectIndex]
-	cp DAZZLE_FLATTER
+	cp SWAGGER
 	call z, .Flatter
 	ld a, [wNamedObjectIndex]
 	cp SMOKESCREEN_FLASH
@@ -1151,7 +1151,7 @@ AdjustBattleMoveType:
 	jr .SetEffect
 
 .Flatter:
-; Dazzle's slot used as Flatter: raises the target's Sp. Atk and dazzles it.
+; Swagger's slot used as Flatter: raises the target's Sp. Atk and dazzles it.
 	push de
 	lb de, EFFECT_FLATTER, 100
 	jr .SetEffect
@@ -1873,9 +1873,9 @@ MoveStatVariants:
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers
 	db GRASS, 90
-	db DAZZLE_FLATTER
+	db SWAGGER
 	dw FlatterUsers
-	db DARK, 90
+	db DARK, 0
 	db SMOKESCREEN_FLASH
 	dw FlashUsers
 	db NORMAL, 0
@@ -3778,7 +3778,7 @@ MoveNameVariants:
 	dw CoachingUsers, .Coaching
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers, .StunSpore
-	db DAZZLE_FLATTER
+	db SWAGGER
 	dw FlatterUsers, .Flatter
 	db BUG_BITE
 	dw FlipTurnUsers, .FlipTurn
@@ -4473,8 +4473,8 @@ GetSmokescreenFormIndex::
 	ld hl, FlashUsers
 	jmp GetListMovesFormIndex
 
-GetDazzleFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Dazzle, 1 Flatter.
+GetSwaggerFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Swagger, 1 Flatter.
 	ld hl, FlatterUsers
 	jmp GetListMovesFormIndex
 
@@ -5003,12 +5003,12 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_COACHING
 	jr .check_effect
 .not_teleport
-	cp DAZZLE_FLATTER
-	jr nz, .not_flatter
+	cp SWAGGER
+	jr nz, .not_swagger
 	ld b, EFFECT_FLATTER
 	ld de, ANIM_FLATTER
 	jr .check_effect
-.not_flatter
+.not_swagger
 	cp GROWL
 	jr nz, .not_growl
 	ld b, EFFECT_NOBLE_ROAR

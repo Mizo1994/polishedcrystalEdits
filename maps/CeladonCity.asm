@@ -116,8 +116,8 @@ CeladonCityTutorSwaggerScript:
 	jumpthisopenedtext
 
 	text "Behold! Your #-"
-	line "mon has learned"
-	cont "to Swagger!"
+	line "mon can Swagger"
+	cont "or Flatter now!"
 	done
 
 CeladonCityRichBoyText:
@@ -148,7 +148,8 @@ Text_CeladonCityTutorSwagger:
 Text_CeladonCityTutorQuestion:
 	text "You wish me to"
 	line "teach your #-"
-	cont "mon Swagger?"
+	cont "mon Swagger"
+	cont "or Flatter?"
 	done
 
 

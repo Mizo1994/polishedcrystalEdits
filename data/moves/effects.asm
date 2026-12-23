@@ -2071,7 +2071,7 @@ Swagger:
 	endmove
 
 Flatter:
-; Dazzle's slot for Flatter users: Swagger for Sp. Atk, that dazzles instead
+; Swagger's slot for Flatter users: confusetarget dazzles the target here
 	checkobedience
 	usedmovetext
 	doturn

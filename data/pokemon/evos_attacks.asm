@@ -830,7 +830,7 @@ endc
 	learnset 19, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes → similar move
 	learnset 21, BITE
 	learnset 25, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Helping Hand → event move
-	learnset 28, DAZZLE_FLATTER ; Flatter
+	learnset 28, SWAGGER ; Flatter
 	learnset 31, TOXIC_SPIKES
 	learnset 33, HEALINGLIGHT ; Flatter → event move (Moonlight)
 	learnset 37, CRUNCH
@@ -851,7 +851,7 @@ endc
 	learnset 20, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes → similar move
 	learnset 23, BITE
 	learnset 28, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Helping Hand → event move
-	learnset 32, DAZZLE_FLATTER ; Flatter
+	learnset 32, SWAGGER ; Flatter
 	learnset 35, TOXIC_SPIKES
 	learnset 38, HEALINGLIGHT ; Flatter → event move (Moonlight)
 	learnset 43, CRUNCH
@@ -892,7 +892,7 @@ endc
 	learnset 19, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar move
 	learnset 21, HEADBUTT
 	learnset 25, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Helping Hand → event move
-	learnset 28, DAZZLE_FLATTER ; Flatter
+	learnset 28, SWAGGER ; Flatter
 	learnset 31, TOXIC_SPIKES
 	learnset 33, HEALINGLIGHT ; Flatter → event move (Morning Sun)
 	learnset 37, POISON_JAB
@@ -912,7 +912,7 @@ endc
 	learnset 20, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar move
 	learnset 23, HEADBUTT
 	learnset 28, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Helping Hand → event move
-	learnset 32, DAZZLE_FLATTER ; Flatter
+	learnset 32, SWAGGER ; Flatter
 	learnset 35, TOXIC_SPIKES
 	learnset 38, HEALINGLIGHT ; Flatter → event move (Morning Sun)
 	learnset 43, POISON_JAB
@@ -3707,7 +3707,7 @@ endc
 	learnset 28, DRAINING_KISS ; Fake Tears → Drain Kiss
 	learnset 28, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 30, PSYCHO_CUT
-	learnset 32, DAZZLE_FLATTER ; Flatter
+	learnset 32, SWAGGER ; Flatter
 	learnset 33, PSYBEAM ; Wake-Up Slap → new move
 	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, SIGNAL_BEAM ; SIGNAL BEAM
@@ -5699,7 +5699,7 @@ EvosAttacks2::
 	learnset 21, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 25, THIEF ; Assurance → TM move
 	learnset 28, SNARL ; SNARL
-	learnset 31, DAZZLE_FLATTER ; Flatter
+	learnset 31, SWAGGER ; Taunt → TM move
 	learnset 31, TAUNT
 	learnset 32, TELEPORT ; Parting Shot (new move)
 	learnset 33, SHELL_SMASH ; Grudge
@@ -5775,7 +5775,7 @@ EvosAttacks2::
 	learnset 23, HEX
 	learnset 26, INFERNAL_PARADE_BITTER_MALICE ; new move
 	learnset 28, PSYBEAM
-	learnset 29, DAZZLE_FLATTER ; Flatter
+	learnset 29, SWAGGER ; Flatter
 	learnset 30, TAUNT
 	learnset 32, PAIN_SPLIT
 	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
@@ -6773,7 +6773,7 @@ evos_attacks Smeargle
 	learnset 20, SING_HYPNOSIS_SPORE
 	learnset 24, MEAN_LOOK_SPIDER_WEB ; Fake Tears → Mean Look
 	learnset 24, FAKE_TEARS_METAL_SOUND ; Fake Tears
-	learnset 26, DAZZLE_FLATTER ; Flatter
+	learnset 26, SWAGGER ; Flatter
 	learnset 28, ICE_PUNCH_ICE_FANG
 	learnset 28, PSYSHOCK
 	learnset 30, FLAMETHROWER ; Freeze-Dry
@@ -7158,7 +7158,7 @@ evos_attacks Smeargle
 	learnset 23, HEX
 	learnset 26, INFERNAL_PARADE_BITTER_MALICE ; new move
 	learnset 28, PSYBEAM
-	learnset 29, DAZZLE_FLATTER ; Flatter
+	learnset 29, SWAGGER ; Flatter
 	learnset 32, PAIN_SPLIT
 	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 37, DESTINY_BOND ; Payback → egg move
@@ -7182,7 +7182,7 @@ evos_attacks Smeargle
 	learnset 1, TAUNT
 	learnset 1, NIGHT_SLASH ; evolution move
 	learnset 1, ACID ; Air Cutter
-	learnset 25, DAZZLE_FLATTER ; Flatter
+	learnset 25, SWAGGER
 	learnset 30, SNARL ; SNARL
 	learnset 33, SHELL_SMASH ; Grudge
 	learnset 35, NASTY_PLOT
@@ -9068,7 +9068,7 @@ endc
 	learnset 20, BUBBLE_BEAM ; Laughing Gas
 	learnset 21, DOUBLE_SLAP
 	learnset 24, FIRE_SPIN_INFESTATION
-	learnset 26, DAZZLE_FLATTER ; Flatter
+	learnset 26, SWAGGER ; Flatter
 	learnset 28, TAUNT
 	learnset 29, TOXIC
 	learnset 32, NASTY_PLOT
@@ -9081,7 +9081,7 @@ endc
 	learnset 1, DISABLE
 	learnset 1, EMBER
 	learnset 1, SNARL
-	learnset 1, DAZZLE_FLATTER ; Flatter
+	learnset 1, SWAGGER
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
@@ -9552,7 +9552,7 @@ endc
 	learnset 29, SHADOW_CLAW
 	learnset 32, AGILITY_ROCK_POLISH
 	learnset 33, SHELL_SMASH ; Grudge
-	learnset 34, DAZZLE_FLATTER ; Flatter
+	learnset 34, SWAGGER ; Flatter
 	learnset 36, SHADOW_BALL
 	learnset 39, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 41, SUNNY_DAY ; Twilight Night
@@ -9576,7 +9576,7 @@ endc
 	learnset 29, SHADOW_CLAW
 	learnset 32, SUBSTITUTE
 	learnset 33, SHELL_SMASH ; Grudge
-	learnset 34, DAZZLE_FLATTER ; Flatter
+	learnset 34, SWAGGER ; Flatter
 	learnset 36, SHADOW_BALL
 	learnset 39, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 41, SUNNY_DAY ; Twilight Night
@@ -10343,7 +10343,7 @@ endc
 	learnset 24, FEINT_ATTACK
 	learnset 25, PSYSHOCK
 	learnset 26, MYSTIC_FIRE
-	learnset 28, DAZZLE_FLATTER ; Flatter
+	learnset 28, SWAGGER
 	learnset 31, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 33, SING_HYPNOSIS_SPORE
 	learnset 35, ROAR_SPELLBIND ; new move (Spellbind)
@@ -10368,7 +10368,7 @@ endc
 	learnset 24, FEINT_ATTACK
 	learnset 25, PSYSHOCK
 	learnset 26, MYSTIC_FIRE
-	learnset 28, DAZZLE_FLATTER ; Flatter
+	learnset 28, SWAGGER
 	learnset 31, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 34, SING_HYPNOSIS_SPORE
 	learnset 36, ROAR_SPELLBIND ; new move (Spellbind)
@@ -10392,7 +10392,7 @@ endc
 	learnset 24, FEINT_ATTACK
 	learnset 25, PSYSHOCK
 	learnset 26, MYSTIC_FIRE
-	learnset 28, DAZZLE_FLATTER ; Flatter
+	learnset 28, SWAGGER
 	learnset 31, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 34, SING_HYPNOSIS_SPORE
 	learnset 37, ROAR_SPELLBIND ; new move (Spellbind)
@@ -10876,7 +10876,7 @@ endc
 	learnset 15, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 18, RAZOR_LEAF
 	learnset 21, POISONPOWDER_POISON_GAS
-	learnset 22, DAZZLE_FLATTER ; Flatter
+	learnset 22, SWAGGER ; Flatter
 	learnset 24, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 27, CHARM
 	learnset 30, DRAINING_KISS
@@ -10901,7 +10901,7 @@ endc
 	learnset 1, WING_ATTACK ; Covet (tutor or egg move)
 	learnset 10, RAZOR_LEAF
 	learnset 19, POISONPOWDER_POISON_GAS
-	learnset 24, DAZZLE_FLATTER ; Flatter
+	learnset 24, SWAGGER ; Flatter
 	learnset 28, DRAINING_KISS
 	learnset 28, TAILWIND ; new move
 	learnset 37, ENERGY_BALL
@@ -11265,7 +11265,7 @@ endc
 	learnset 29, HEAL_BELL ; tutor move
 	learnset 30, AMNESIA ; Spell Ward; new move
 	learnset 31, SKILL_SWAP
-	learnset 33, DAZZLE_FLATTER
+	learnset 33, DAZZLE
 	learnset 35, PSYCHIC_M
 	learnset 40, TRICK_ROOM
 	learnset 44, WISH ; non-canon; Espurr egg move

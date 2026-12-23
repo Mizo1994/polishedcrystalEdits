@@ -920,17 +920,17 @@ GetMoveDesc:
 	ret
 
 .not_smokescreen
-	cp DAZZLE_FLATTER
-	jr nz, .not_dazzle
-	; Dazzle's slot doubles as Flatter
-	farcall GetDazzleFormIndex
+	cp SWAGGER
+	jr nz, .not_swagger
+	; Swagger's slot doubles as Flatter
+	farcall GetSwaggerFormIndex
 	and a
-	ld hl, DazzleDescription
+	ld hl, SwaggerDescription
 	ret z
 	ld hl, FlatterDescription
 	ret
 
-.not_dazzle
+.not_swagger
 	cp FAKE_OUT
 	jr nz, .not_fake_out
 	; Fake Out's slot doubles as First Impression
