@@ -5318,7 +5318,7 @@ BattleAnim2_CrystalBolt:
 	anim_bgp $e4
 	anim_ret
 
-BattleAnim2_RegalFlare:
+BattleAnim2_RegalBurst:
 	; Aura Sphere's slot for Eevee and its evolutions: proud blue flames and rising light
 	; surround the user, then a beam wrapped in flames bursts on the target
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_BLUE_FLAME

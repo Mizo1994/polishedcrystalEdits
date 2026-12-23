@@ -404,7 +404,7 @@ endc
 	fardw2 BattleAnim2_FreezeDry
 	fardw2 BattleAnim2_SteelEater
 	fardw2 BattleAnim2_CrystalBolt
-	fardw2 BattleAnim2_RegalFlare
+	fardw2 BattleAnim2_RegalBurst
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

@@ -1688,7 +1688,7 @@ PartnerMoveDescriptions:
 	dw BaddyBadDescription
 	dw SappySeedDescription
 	dw SparklySwirlDescription
-	dw RegalFlareDescription
+	dw RegalBurstDescription
 	assert_table_length NUM_PARTNER_MOVES
 
 ZippyZapDescription:
@@ -1746,7 +1746,7 @@ SparklySwirlDescription:
 	next "for the whole team."
 	done
 
-RegalFlareDescription:
+RegalBurstDescription:
 	text "A majestic flame."
 	next "Beats Fairy types."
 	done
