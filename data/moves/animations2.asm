@@ -5879,7 +5879,7 @@ BattleAnim2_SeanceDrain:
 	; animation) and send its HP over to the other side
 	anim_2gfx ANIM_GFX_SEANCE_GHOST, ANIM_GFX_CHARGE
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SEANCE
-	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_ABSORB
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_SEANCE_DRAIN
 	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
 	anim_obj ANIM_OBJ_SEANCE_GHOST, 132, 52, $0
 	anim_obj ANIM_OBJ_SEANCE_GHOST, 132, 52, $10
