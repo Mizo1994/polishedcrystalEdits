@@ -594,12 +594,12 @@ NightShadeDescription:
 
 PoisonpowderDescription:
 	text "Poisons. The first"
-	next "damage is doubled."
+	next "damage is higher."
 	done
 
 PoisonGasDescription:
 	text "Gas that poisons."
-	next "1st damage doubled."
+	next "Hits harder at 1st."
 	done
 
 WillOWispDescription:

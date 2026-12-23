@@ -634,7 +634,7 @@ HandlePoison:
 
 	; Toxic counter should still increase.
 	call IncrementToxic
-	call TakeFirstPoisonTick ; only damage is doubled, not healing
+	call TakeFirstPoisonTick ; only damage is raised, not healing
 
 	; check if we are at full HP
 	farcall CheckFullHP
@@ -684,8 +684,7 @@ DoPoisonBurnDamage:
 	call DoPoisonBurnDamageAnim
 	call TakeFirstPoisonTick
 	jr nz, .not_first_tick
-	sla c
-	rl b
+	call GetFifthMaxHP
 	jr .did_toxic
 
 .not_first_tick
@@ -731,7 +730,7 @@ SetOpponentToxicCount:
 
 TakeFirstPoisonTick:
 ; Returns z if the user was just poisoned by PoisonPowder or Poison Gas, whose
-; first tick does double damage, and clears that state. Preserves bc and de.
+; first tick does 1/5 damage, and clears that state. Preserves bc and de.
 	ldh a, [hBattleTurn]
 	and a
 	ld hl, wPlayerToxicCount
@@ -808,7 +807,13 @@ HandleCurse:
 	ld [wNumHits], a
 	ld de, ANIM_UNDER_CURSE
 	farcall PlayBattleAnimDE_OnlyIfVisible
-	; bc = max(1, max HP / 5), assuming HP < 1280
+	call GetFifthMaxHP
+	farcall SubtractHPFromUser
+	ld hl, HurtByCurseText
+	jmp StdBattleTextbox
+
+GetFifthMaxHP:
+; output: bc = max(1, max HP / 5), assuming HP < 1280
 	call GetMaxHP
 	ld h, b
 	ld l, c
@@ -818,10 +823,7 @@ HandleCurse:
 	inc c
 	add hl, de
 	jr c, .divide
-	call FloorBC
-	farcall SubtractHPFromUser
-	ld hl, HurtByCurseText
-	jmp StdBattleTextbox
+	jmp FloorBC
 
 HandleWrap:
 	call SetFastestTurn
