@@ -441,7 +441,7 @@ wPlayerSAtkLevel:: db
 wPlayerSDefLevel:: db
 wPlayerAccLevel:: db
 wPlayerEvaLevel:: db
-	ds 1
+wPlayerSeanceCount:: db ; turns of Séance left on this side (0 = none)
 
 wEnemyStatLevels::
 ; 07 neutral
@@ -452,7 +452,7 @@ wEnemySAtkLevel:: db
 wEnemySDefLevel:: db
 wEnemyAccLevel:: db
 wEnemyEvaLevel:: db
-	ds 1
+wEnemySeanceCount:: db ; see wPlayerSeanceCount
 
 wEnemyTurnsTaken:: db
 wPlayerTurnsTaken:: db

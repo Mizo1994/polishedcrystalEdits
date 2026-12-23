@@ -13,6 +13,9 @@ BattleCommand_coaching:
 BattleCommand_grudge:
 	farjp GrudgeEffect
 
+BattleCommand_seance:
+	farjp SeanceEffect
+
 BattleCommand_strengthsap:
 	farjp StrengthSapEffect
 

@@ -347,6 +347,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_SACRED_FIRE,       AI_Smart_Defrost
 	dbw EFFECT_CURSE,             AI_Smart_Curse
 	dbw EFFECT_GRUDGE,            AI_Smart_Grudge
+	dbw EFFECT_SEANCE,            AI_Smart_Seance
 	dbw EFFECT_PROTECT,           AI_Smart_Protect
 	dbw EFFECT_FORESIGHT,         AI_Smart_Foresight
 	dbw EFFECT_PERISH_SONG,       AI_Smart_PerishSong
@@ -1655,6 +1656,21 @@ AI_Smart_Grudge:
 	inc [hl]
 	inc [hl]
 	inc [hl]
+	ret
+
+AI_Smart_Seance:
+	ld a, [wPlayerSeanceCount]
+	and a
+	jmp nz, AIDiscourageMove
+
+	; It heals too and lasts through switches, so it's good at any HP: 50% chance to
+	; prefer it even over a strong attack.
+	dec [hl]
+	call AI_50_50
+	ret c
+	ld a, [hl]
+	sub 6
+	ld [hl], a
 	ret
 
 AI_Smart_Protect:

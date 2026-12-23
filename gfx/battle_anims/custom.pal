@@ -420,6 +420,16 @@ if !DEF(MONOCHROME)
 	RGB 31, 28, 31
 	RGB 31, 14, 27
 	RGB 15, 03, 25
+; séance (pale violet ghosts)
+	RGB 31, 31, 31
+	RGB 28, 27, 31
+	RGB 18, 14, 29
+	RGB 06, 03, 14
+; séance drain (purple orbs)
+	RGB 31, 31, 31
+	RGB 27, 18, 31
+	RGB 20, 06, 31
+	RGB 09, 01, 18
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR

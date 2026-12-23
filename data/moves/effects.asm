@@ -2759,6 +2759,16 @@ Grudge:
 	grudge
 	endmove
 
+Seance:
+; Dazzle's slot for Séance users
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	seance
+	endmove
+
 StrengthSap:
 ; Trick's slot for Strength Sap users
 	checkobedience

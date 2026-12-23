@@ -149,6 +149,9 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_ArcanePetalIn
 	dw BattleAnimFunction_ArcanePetalOut
 	dw BattleAnimFunction_SoulPiece
+	dw BattleAnimFunction_SeanceGhost
+	dw BattleAnimFunction_SeanceSummon
+	dw BattleAnimFunction_SeanceFlame
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -5891,3 +5894,126 @@ BattleAnimFunction_SoulPiece:
 	add hl, bc
 	dec [hl]
 	ret
+
+DEF SEANCE_RADIUS EQU 28
+DEF SEANCE_DEPTH  EQU 10 ; the ring is seen from the side
+DEF SEANCE_TARGET_X EQU 132
+
+BattleAnimFunction_SeanceGhost:
+; Circles the target, in front of it and then behind it, facing where it's going.
+; Obj Param: Where on the ring it starts (0 = the right end, $20 = the left end)
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	push af
+	call PlaceOnSeanceRing
+	pop af
+	assert BATTLEANIMFRAMESET_61 + 1 == BATTLEANIMFRAMESET_62 ; the same, x-flipped
+	ld d, BATTLEANIMFRAMESET_61
+	bit 5, a
+	jr z, .got_half
+	inc d
+.got_half
+	ld hl, BATTLEANIMSTRUCT_FRAMESET_ID
+	add hl, bc
+	ld a, [hl]
+	cp d
+	ret z
+	ld a, d
+	jmp FarReinitBattleAnimFrameset
+
+BattleAnimFunction_SeanceFlame:
+; Burns in place on a ring around the user.
+; Obj Param: Where on the ring it is
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	; fallthrough
+
+PlaceOnSeanceRing:
+; Put the object at angle a of a ring around its coordinates. The upper half of the
+; ring is behind the Pokemon.
+	push af
+	ld d, SEANCE_RADIUS
+	farcall Cosine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	pop af
+	push af
+	ld d, SEANCE_DEPTH
+	farcall Sine
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	pop af
+	ld hl, BATTLEANIMSTRUCT_OAMFLAGS
+	add hl, bc
+	res B_OAM_PRIO, [hl]
+	bit 5, a
+	ret z
+	set B_OAM_PRIO, [hl]
+	ret
+
+DEF SEANCE_RISE_FROM EQU 12 ; pixels below its coordinates
+DEF SEANCE_RISE_TO   EQU -14
+DEF SEANCE_FLIGHT    EQU 28 ; frames
+
+BattleAnimFunction_SeanceSummon:
+; Rises in front of the user, flies over to the left end of the ring around the
+; target, then joins it as BattleAnimFunction_SeanceGhost. The Y offset, unlike the Y
+; coordinate, goes the same way for both sides.
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .init
+	dw .rise
+	dw .fly
+	dw BattleAnimFunction_SeanceGhost
+
+.init
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], SEANCE_RISE_FROM
+	jmp BattleAnim_IncAnonJumptableIndex
+
+.rise
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	dec [hl]
+	ld a, [hl]
+	cp LOW(SEANCE_RISE_TO)
+	ret nz
+	jmp BattleAnim_IncAnonJumptableIndex
+
+.fly
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	inc [hl]
+	inc [hl]
+	ld hl, BATTLEANIMSTRUCT_YCOORD
+	add hl, bc
+	dec [hl]
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	inc [hl]
+	ld a, [hl]
+	bit 0, a
+	jr nz, .no_drop
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	inc [hl]
+.no_drop
+	assert SEANCE_FLIGHT / 2 == -SEANCE_RISE_TO ; ends level with the ring
+	cp SEANCE_FLIGHT
+	ret nz
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	ld [hl], SEANCE_TARGET_X
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], -SEANCE_RADIUS
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld [hl], $20 ; the left end
+	jmp BattleAnim_IncAnonJumptableIndex

@@ -206,4 +206,5 @@ MoveEffectsPointers:
 	dw Flatter
 	dw AccuracyDown ; Flash
 	dw Grudge
+	dw Seance
 	assert_table_length NUM_MOVE_EFECTS

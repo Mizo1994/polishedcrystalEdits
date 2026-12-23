@@ -97,6 +97,7 @@ INCLUDE "data/pokemon/coaching_users.asm"
 INCLUDE "data/pokemon/stun_spore_users.asm"
 INCLUDE "data/pokemon/pin_missile_users.asm"
 INCLUDE "data/pokemon/grudge_users.asm"
+INCLUDE "data/pokemon/seance_users.asm"
 INCLUDE "data/pokemon/flip_turn_users.asm"
 INCLUDE "data/pokemon/first_impression_users.asm"
 INCLUDE "data/pokemon/body_press_users.asm"
@@ -872,6 +873,9 @@ AdjustBattleMoveType:
 	cp SHELL_SMASH
 	call z, .Grudge
 	ld a, [wNamedObjectIndex]
+	cp DAZZLE
+	call z, .Seance
+	ld a, [wNamedObjectIndex]
 	cp SUNNY_DAY
 	call z, .TwilightNight
 	ld a, [wNamedObjectIndex]
@@ -1159,12 +1163,18 @@ AdjustBattleMoveType:
 ; Smokescreen's slot used as Flash: may dazzle the target instead of confusing it.
 	push de
 	lb de, EFFECT_FLASH, 20
-	jr .SetEffect
+	jmp .SetEffect
 
 .Grudge:
 ; Shell Smash's slot used as Grudge: haunts the target's side, taking PP.
 	push de
 	lb de, EFFECT_GRUDGE, 0
+	jr .SetEffect
+
+.Seance:
+; Dazzle's slot used as Séance: haunts the target's side, draining HP.
+	push de
+	lb de, EFFECT_SEANCE, 0
 	jr .SetEffect
 
 .StrengthSap:
@@ -1949,6 +1959,9 @@ MoveStatVariants:
 	db PSYCHIC, 0
 	db SHELL_SMASH
 	dw GrudgeUsers
+	db GHOST, 0
+	db DAZZLE
+	dw SeanceUsers
 	db GHOST, 0
 	db SUNNY_DAY
 	dw TwilightNightUsers
@@ -3819,6 +3832,8 @@ MoveNameVariants:
 	dw PowerTrickUsers, .PowerTrick
 	db SHELL_SMASH
 	dw GrudgeUsers, .Grudge
+	db DAZZLE
+	dw SeanceUsers, .Seance
 	db SUNNY_DAY
 	dw TwilightNightUsers, .TwilightNight
 	db MOONBLAST
@@ -3968,6 +3983,7 @@ MoveNameVariants:
 .StrengthSap: db "Strength Sap@"
 .PowerTrick:  db "Power Trick@"
 .Grudge:      db "Grudge@"
+.Seance:      db "Séance@"
 .TwilightNight: db "TwilightNite@"
 .EerieImpulse: db "EerieImpulse@"
 .CottonGuard: db "Cotton Guard@"
@@ -4573,6 +4589,11 @@ GetShellSmashFormIndex::
 	ld hl, GrudgeUsers
 	jmp GetListMovesFormIndex
 
+GetDazzleFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Dazzle, 1 Séance.
+	ld hl, SeanceUsers
+	jmp GetListMovesFormIndex
+
 GetSunnyDayFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Sunny Day, 1 Twilight Night.
 	ld hl, TwilightNightUsers
@@ -4880,6 +4901,10 @@ CheckBattleAnimSubstitution::
 	cp SHELL_SMASH
 	ld de, ANIM_GRUDGE
 	ld hl, GrudgeUsers
+	jp z, .check_species_list
+	cp DAZZLE
+	ld de, ANIM_SEANCE
+	ld hl, SeanceUsers
 	jp z, .check_species_list
 	cp SUNNY_DAY
 	jp z, .sunny_day

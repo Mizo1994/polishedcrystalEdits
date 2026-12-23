@@ -1835,6 +1835,11 @@ GrudgeDescription:
 	next "foes' PP 5 turns."
 	done
 
+SeanceDescription:
+	text "Ghosts drain the"
+	next "foe for 5 turns."
+	done
+
 PowerTrickDescription:
 	text "Swaps the user's"
 	next "Attack & Defense."

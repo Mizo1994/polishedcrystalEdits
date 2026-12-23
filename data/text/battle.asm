@@ -1751,6 +1751,26 @@ BattleText_GrudgeEnded:
 	line "Grudge faded away!"
 	prompt
 
+StartedSeanceText:
+	text "Ghosts gathered"
+	line "around "
+	text_ram wStringBuffer1
+	text " team!"
+	prompt
+
+SeanceDrainsText:
+	text "<USER>'s HP"
+	line "was drained by the"
+	cont "ghosts!"
+	prompt
+
+BattleText_SeanceEnded:
+	text "The ghosts around"
+	line ""
+	text_ram wStringBuffer1
+	text " team left!"
+	prompt
+
 PowerTrickText:
 	text "<USER>"
 	line "switched Attack"

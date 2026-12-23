@@ -15,6 +15,7 @@ DEF WYVERN_CRY_TURNS EQU 4 ; including the turn it is used
 DEF MAGNET_RISE_TURNS EQU 4 ; including the turn it is used
 DEF CURSE_TURNS EQU 5 ; including the turn it is used
 DEF GRUDGE_TURNS EQU CURSE_TURNS ; including the turn it is used
+DEF SEANCE_TURNS EQU 5 ; including the turn it is used
 DEF DRAGON_CHEER_TURNS EQU 3 ; turns of random stat raises after Dragon Cheer
 
 ; turns that sleep lasts
