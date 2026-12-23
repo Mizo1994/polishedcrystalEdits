@@ -2,7 +2,8 @@
 ; also a special move with 10 PP, but it has 65 power, 90% accuracy and -6 priority,
 ; forces the target out, and has a 10% chance to make it rain. It's a wind move (Wind
 ; Rider) and doesn't make contact. These are the Pokemon that officially learn
-; Whirlwind, with their evolutions. None of them can learn Draining Kiss.
+; Whirlwind, with their evolutions, and the Tentacool, Chinchou and Mantyke lines.
+; None of them can learn Draining Kiss.
 
 StormFrontUsers:
 	dp BUTTERFREE
@@ -42,4 +43,10 @@ StormFrontUsers:
 	dp VOLCARONA
 	dp NOIBAT
 	dp NOIVERN
+	dp TENTACOOL
+	dp TENTACRUEL
+	dp CHINCHOU
+	dp LANTURN
+	dp MANTYKE
+	dp MANTINE
 	dw 0

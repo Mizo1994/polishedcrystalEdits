@@ -2028,6 +2028,7 @@ endc
 	learnset 36, EXTRASENSORY ; Steel Eater
 	learnset 37, SCREECH
 	learnset 38, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
+	learnset 39, DRAINING_KISS ; Storm Front
 	learnset 40, HEX
 	learnset 43, SLUDGE_BOMB ; Sludge Wave → TM move
 	learnset 46, HYDRO_PUMP_ARMOR_CANNON
@@ -2051,6 +2052,7 @@ endc
 	learnset 37, EXTRASENSORY ; Steel Eater
 	learnset 38, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 40, SCREECH
+	learnset 42, DRAINING_KISS ; Storm Front
 	learnset 44, HEX
 	learnset 48, SLUDGE_BOMB ; Sludge Wave → TM move
 	learnset 52, HYDRO_PUMP_ARMOR_CANNON
@@ -4969,6 +4971,7 @@ endc
 	learnset 30, DIG_PHANTOM_FORCE_DIVE
 	learnset 31, REVERSAL ; Flail → similar move
 	learnset 34, THUNDERBOLT ; Discharge → TM move
+	learnset 36, DRAINING_KISS ; Storm Front
 	learnset 39, BODY_SLAM
 	learnset 42, FRESH_SNACK_RECOVER ; Aqua Ring → similar move
 	learnset 45, ICE_BEAM ; Hydro Pump → TM move
@@ -4994,6 +4997,7 @@ endc
 	learnset 33, REVERSAL ; Flail → similar move
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 37, THUNDERBOLT ; Discharge → TM move
+	learnset 40, DRAINING_KISS ; Storm Front
 	learnset 43, BODY_SLAM
 	learnset 47, FRESH_SNACK_RECOVER ; Aqua Ring → similar move
 	learnset 51, ICE_BEAM ; Hydro Pump → TM move
@@ -6453,6 +6457,7 @@ endc
 	learnset 37, TAILWIND ; new move
 	learnset 39, ROOST ; Aqua Ring → similar move
 	learnset 40, FOUL_PLAY ; Body Press (TM move)
+	learnset 42, DRAINING_KISS ; Storm Front
 	learnset 46, MIRROR_COAT ; Bounce → Dream World move
 	learnset 49, HYDRO_PUMP_ARMOR_CANNON
 	learnset 53, HURRICANE ; Gen 7 move
@@ -7227,6 +7232,7 @@ evos_attacks Smeargle
 	learnset 36, AIR_SLASH
 	learnset 37, TAILWIND ; new move
 	learnset 39, ROOST ; Aqua Ring → similar move
+	learnset 42, DRAINING_KISS ; Storm Front
 	learnset 46, MIRROR_COAT ; Bounce → Dream World move
 	learnset 49, HYDRO_PUMP_ARMOR_CANNON
 
