@@ -105,6 +105,7 @@ INCLUDE "data/pokemon/aurora_veil_users.asm"
 INCLUDE "data/pokemon/coil_users.asm"
 INCLUDE "data/pokemon/noble_roar_users.asm"
 INCLUDE "data/pokemon/magnet_rise_users.asm"
+INCLUDE "data/pokemon/electroweb_users.asm"
 INCLUDE "data/pokemon/aromatherapy_users.asm"
 INCLUDE "data/pokemon/flower_trick_users.asm"
 INCLUDE "data/pokemon/sparkling_aria_users.asm"
@@ -712,7 +713,7 @@ AdjustBattleMoveType:
 	call z, .NightShade
 	ld a, [wNamedObjectIndex]
 	cp MYSTIC_FIRE
-	call z, .SpiritBreak
+	call z, .MysticFire
 	ld a, [wNamedObjectIndex]
 	cp POWER_GEM
 	call z, .FieryWrath
@@ -965,6 +966,19 @@ AdjustBattleMoveType:
 	call GetBattleVarAddr
 	ld [hl], SPECIAL
 	ret
+
+.MysticFire:
+; Mystic Fire's slot used as Electroweb (the Electric-type variant): weaker, but
+; lowers Speed. The other variant is Spirit Break. Preserves de.
+	ld a, d
+	cp ELECTRIC
+	jr nz, .SpiritBreak
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], ELECTROWEB_POWER
+	lb de, EFFECT_SPEED_DOWN_HIT, 100
+	jp .SetEffect
 
 .SpiritBreak:
 ; Mystic Fire's slot used as Spirit Break is a physical move. With the physical/
@@ -1668,6 +1682,9 @@ MoveStatVariants:
 	db TAILWIND
 	dw MagnetRiseUsers
 	db ELECTRIC, 0
+	db MYSTIC_FIRE
+	dw ElectrowebUsers
+	db ELECTRIC, 95
 	db HEAL_BELL
 	dw AromatherapyUsers
 	db GRASS, 0
@@ -2693,6 +2710,8 @@ GetTempMonMoveCategory::
 	ld a, d
 	pop de
 	jr nc, .keep
+	cp ELECTRIC ; Electroweb is special like Mystic Fire
+	jr z, .keep
 	cp STEEL ; Mirror Shot is special like Octazooka
 	jr nz, .variant_category
 	ld a, [wCurMove]
@@ -2829,14 +2848,14 @@ GetTempMonMovePower::
 	push de
 	push bc
 	call GetTempMonMoveVariant
-	jr nc, .base
+	jp nc, .base
 	ld a, [wCurMove]
 	cp FAKE_OUT
 	ld b, FIRST_IMPRESSION_POWER
-	jr z, .variant
+	jp z, .variant
 	cp FOUL_PLAY
 	ld b, BODY_PRESS_POWER
-	jr z, .variant
+	jp z, .variant
 	cp BUG_BITE
 	ld b, FLIP_TURN_POWER
 	jr z, .variant
@@ -2859,6 +2878,8 @@ GetTempMonMovePower::
 	jr z, .drill_peck
 	cp OCTAZOOKA_MIRROR_SHOT
 	jr z, .octazooka
+	cp MYSTIC_FIRE
+	jr z, .mystic_fire
 	cp CEASELESS_EDGE_STONE_AXE
 	jr nz, .base
 	ld a, d
@@ -2876,6 +2897,12 @@ GetTempMonMovePower::
 	ld a, d
 	cp DARK ; Mirror Shot is as strong as Octazooka
 	ld b, THROAT_CHOP_POWER
+	jr z, .variant
+	jr .base
+.mystic_fire
+	ld a, d
+	cp ELECTRIC ; Spirit Break is as strong as Mystic Fire
+	ld b, ELECTROWEB_POWER
 	jr z, .variant
 	jr .base
 .drill_peck
@@ -3266,6 +3293,8 @@ MoveNameVariants:
 	dw NobleRoarUsers, .NobleRoar
 	db TAILWIND
 	dw MagnetRiseUsers, .MagnetRise
+	db MYSTIC_FIRE
+	dw ElectrowebUsers, .Electroweb
 	db HEAL_BELL
 	dw AromatherapyUsers, .Aromatherapy
 	db FEINT_ATTACK
@@ -3389,6 +3418,7 @@ MoveNameVariants:
 .Coil:        db "Coil@"
 .NobleRoar:   db "Noble Roar@"
 .MagnetRise:  db "Magnet Rise@"
+.Electroweb:  db "Electroweb@"
 .Aromatherapy: db "Aromatherapy@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
@@ -3742,14 +3772,19 @@ GetStompFormIndex::
 	jr GetListMovesFormIndex
 
 GetMysticFireFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Mystic Fire, 1 Spirit Break.
+; Uses wListMovesSpecies/Form. Returns a = 0 Mystic Fire, 1 Spirit Break,
+; 2 Electroweb.
+	ld hl, ElectrowebUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
 	ld hl, SpiritBreakUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetWingAttackFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Wing Attack, 1 Covet.
 	ld hl, CovetUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetTriAttackFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Tri Attack, 1 Night Daze.
@@ -4433,6 +4468,10 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_SCORCHING_SANDS
 	ld hl, ScorchingSandsUsers
 	jp z, .check_species_list
+	cp MYSTIC_FIRE
+	ld de, ANIM_ELECTROWEB
+	ld hl, ElectrowebUsers
+	call z, .check_species_list
 	cp MYSTIC_FIRE
 	ld de, ANIM_SPIRIT_BREAK
 	ld hl, SpiritBreakUsers

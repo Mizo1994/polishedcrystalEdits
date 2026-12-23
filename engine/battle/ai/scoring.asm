@@ -1046,7 +1046,8 @@ AI_Smart_Paralyze:
 	ret
 
 AI_Smart_SpeedDownHit:
-; Icy Wind
+; Icy Wind and Electroweb (Mystic Fire's slot, which only has this effect as
+; Electroweb)
 
 ; Almost 90% chance to greatly encourage this move if the following conditions all meet:
 ; Enemy's HP is higher than 25%.
@@ -1055,7 +1056,10 @@ AI_Smart_SpeedDownHit:
 
 	ld a, [wEnemyMoveStruct + MOVE_ANIM]
 	cp ICY_WIND
+	jr z, .ok
+	cp MYSTIC_FIRE
 	ret nz
+.ok
 	call AICheckEnemyQuarterHP
 	ret nc
 	ld a, [wPlayerTurnsTaken]

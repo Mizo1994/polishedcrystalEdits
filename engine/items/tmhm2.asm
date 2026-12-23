@@ -750,12 +750,15 @@ GetMoveDesc:
 .not_stomp
 	cp MYSTIC_FIRE
 	jr nz, .not_mystic_fire
-	; Mystic Fire's slot doubles as Spirit Break
+	; Mystic Fire's slot doubles as Spirit Break and Electroweb
 	farcall GetMysticFireFormIndex
 	and a
 	ld hl, MysticFireDescription
 	ret z
+	dec a
 	ld hl, SpiritBreakDescription
+	ret z
+	ld hl, ElectrowebDescription
 	ret
 
 .not_mystic_fire

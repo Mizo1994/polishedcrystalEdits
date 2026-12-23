@@ -386,6 +386,7 @@ endc
 	fardw2 BattleAnim2_Coil
 	fardw2 BattleAnim2_NobleRoar
 	fardw2 BattleAnim2_MagnetRise
+	fardw2 BattleAnim2_Electroweb
 	fardw2 BattleAnim2_Aromatherapy
 	fardw2 BattleAnim2_PlasmaFists
 	fardw2 BattleAnim2_ShackleShot
