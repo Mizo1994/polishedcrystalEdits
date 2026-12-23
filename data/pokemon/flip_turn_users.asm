@@ -1,7 +1,6 @@
 ; Bug Bite is a shared move slot: Flip Turn (Water, switches out after hitting)
 ; for these Pokemon, so don't give them Bug Bite. They learn it only by level.
-; U-turn is a separate move: a Pokemon compatible with both, like Mew, can also
-; learn U-turn from its TM.
+; U-turn is a separate move: Mew and the Froakie line can also learn it from its TM.
 
 FlipTurnUsers:
 	dp SQUIRTLE
@@ -41,4 +40,7 @@ FlipTurnUsers:
 	dp DRAGALGE
 	dp SWAMPERT
 	dp MEW
+	dp FROAKIE
+	dp FROGADIER
+	dp GRENINJA
 	dw 0

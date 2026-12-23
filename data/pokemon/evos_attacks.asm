@@ -11942,6 +11942,7 @@ endc
 	learnset 18, SMOKESCREEN_FLASH
 	learnset 21, BUBBLE_BEAM ; Round → similar move
 	learnset 25, FEINT_ATTACK ; Fling → new move
+	learnset 28, BUG_BITE ; Flip Turn (non-canon)
 	learnset 29, ROCK_THROW_VINE_WHIP ; Smack Down → similar move
 	learnset 35, SUBSTITUTE
 	learnset 39, ACROBATICS ; Bounce → similar move
@@ -11959,6 +11960,7 @@ endc
 	learnset 19, SMOKESCREEN_FLASH
 	learnset 23, BUBBLE_BEAM ; Round → similar move
 	learnset 28, FEINT_ATTACK ; Fling → new move
+	learnset 32, BUG_BITE ; Flip Turn (non-canon)
 	learnset 33, ROCK_THROW_VINE_WHIP ; Smack Down → similar move
 	learnset 40, SUBSTITUTE
 	learnset 45, ACROBATICS ; Bounce → similar move
@@ -11979,6 +11981,7 @@ endc
 	learnset 23, SHADOW_SNEAK_MACH_PUNCH
 	learnset 28, SPIKES
 	learnset 33, FEINT_ATTACK
+	learnset 36, BUG_BITE ; Flip Turn (non-canon)
 	learnset 42, SUBSTITUTE
 	learnset 49, EXTRASENSORY
 	learnset 56, DOUBLE_TEAM
