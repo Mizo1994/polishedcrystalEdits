@@ -142,6 +142,8 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_BoilBubble
 	dw BattleAnimFunction_IceBlock
 	dw BattleAnimFunction_CrystalShard
+	dw BattleAnimFunction_AcidDrip
+	dw BattleAnimFunction_CorrosionSmoke
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -5532,6 +5534,8 @@ BattleAnimFunction_BoilBubble:
 	bit 7, [hl]
 	ld a, BOIL_BUBBLES_FRAME
 	call nz, BattleAnim_ForceFrame
+	; fallthrough
+BattleAnim_RiseAndPop:
 	ld hl, BATTLEANIMSTRUCT_VAR1
 	add hl, bc
 	ld a, [hl]
@@ -5572,35 +5576,25 @@ BattleAnimFunction_BoilBubble:
 	ret c
 	jmp FarDeinitBattleAnimation
 
-; First frame in .Frameset_BigRockStarHeart (no frameset IDs are left)
-DEF CRYSTAL_SHARD_FRAME EQU 18
+; First frames in .Frameset_BigRockStarHeart (no frameset IDs are left)
+DEF CRYSTAL_SHARD_FRAME   EQU 18
+DEF CRYSTAL_UPRIGHT_FRAME EQU 27
 DEF CRYSTAL_SHARD_SPEED EQU 8
+DEF CRYSTAL_UPRIGHT_DROP EQU 8 ; how far below its path a crystal sticks
 
 BattleAnimFunction_CrystalShard:
 ; Hovers with a glint running along it until anim_incobj, then flies to the
-; target and disappears
-; Obj Param: Where in the hover to start
-	ld hl, BATTLEANIMSTRUCT_PARAM
-	add hl, bc
-	ld a, [hl]
-	inc [hl]
-	push af
-	; the three frames of the glint take 4 frames each, then the last one stays
-	; until 32 frames have passed
-	and $1f
-	srl a
-	srl a
-	cp 2
-	jr c, .got_frame
-	ld a, 2
-.got_frame
-	add CRYSTAL_SHARD_FRAME
-	call BattleAnim_ForceFrame
-	pop af
-	ld hl, BATTLEANIMSTRUCT_JUMPTABLE_INDEX
-	add hl, bc
-	bit 0, [hl]
-	jr nz, .fly
+; target and sticks in it, upright
+; Obj Param: X coordinate where it sticks
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .hover
+	dw .fly
+	dw .stick
+
+.hover
+	ld a, CRYSTAL_SHARD_FRAME
+	call .Glint
 	add a
 	ld d, 3
 	farcall Sine
@@ -5610,13 +5604,49 @@ BattleAnimFunction_CrystalShard:
 	ret
 
 .fly
+	ld a, CRYSTAL_SHARD_FRAME
+	call .Glint
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld e, [hl]
 	ld hl, BATTLEANIMSTRUCT_XCOORD
 	add hl, bc
 	ld a, [hl]
-	cp $84
-	jmp nc, FarDeinitBattleAnimation
+	cp e
 	ld a, CRYSTAL_SHARD_SPEED
-	jmp BattleAnim_StepToTarget
+	jmp c, BattleAnim_StepToTarget
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], CRYSTAL_UPRIGHT_DROP
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], 0
+	call BattleAnim_IncAnonJumptableIndex
+.stick
+	ld a, CRYSTAL_UPRIGHT_FRAME
+	; fallthrough
+
+.Glint:
+; Show one of the three frames of the glint that start at frame a. The first two
+; take 4 frames each, then the last one stays until 32 frames have passed.
+; Returns the timer in a.
+	ld e, a
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	push af
+	and $1f
+	srl a
+	srl a
+	cp 2
+	jr c, .got_frame
+	ld a, 2
+.got_frame
+	add e
+	call BattleAnim_ForceFrame
+	pop af
+	ret
 
 ; First frame in .Frameset_BigRockStarHeart (no frameset IDs are left)
 DEF ICE_BLOCK_FRAME  EQU 21
@@ -5655,3 +5685,59 @@ BattleAnimFunction_IceBlock:
 .got_stage
 	add ICE_BLOCK_FRAME
 	jmp BattleAnim_ForceFrame
+
+; First frame in .Frameset_BigRockStarHeart (no frameset IDs are left)
+DEF ACID_DRIP_FRAME EQU 30
+DEF ACID_DRIP_STAGE EQU 10 ; frames for each length
+
+BattleAnimFunction_AcidDrip:
+; Runs down the target, getting longer, until the drop at its end falls off
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	ld e, ACID_DRIP_FRAME
+	cp ACID_DRIP_STAGE
+	jr c, .got_frame
+	inc e
+	cp 2 * ACID_DRIP_STAGE
+	jr c, .got_frame
+	inc e
+	cp 3 * ACID_DRIP_STAGE
+	jr c, .got_frame
+	; the drop falls 2 pixels per frame from where the drip ended
+	sub 3 * ACID_DRIP_STAGE
+	add a
+	cp 16
+	jmp nc, FarDeinitBattleAnimation
+	add 12
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	ld e, ACID_DRIP_FRAME
+.got_frame
+	ld a, e
+	jmp BattleAnim_ForceFrame
+
+; First frame in .Frameset_BigRockStarHeart (no frameset IDs are left)
+DEF CORROSION_SMOKE_FRAME EQU 33
+
+BattleAnimFunction_CorrosionSmoke:
+; A puff of smoke that grows as it rises
+; Obj Param: Speed in 16ths of a pixel per frame
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld a, [hl]
+	cpl
+	inc a ; how far it has risen
+	and %11111000
+	rrca
+	rrca
+	rrca
+	cp 2
+	jr c, .got_size
+	ld a, 2
+.got_size
+	add CORROSION_SMOKE_FRAME
+	call BattleAnim_ForceFrame
+	jmp BattleAnim_RiseAndPop

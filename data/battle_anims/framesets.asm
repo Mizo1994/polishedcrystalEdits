@@ -536,6 +536,17 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_ICE_BLOCK_5,  8
 	; Boil's clusters of bubbles (see BOIL_BUBBLES_FRAME)
 	battleoamframe BATTLEANIMOAMSET_BOIL_BUBBLES,  8
+	; Crystal Bolt's crystals once they stick (see CRYSTAL_UPRIGHT_FRAME)
+	battleoamframe BATTLEANIMOAMSET_CRYSTAL_UPRIGHT_1,  8
+	battleoamframe BATTLEANIMOAMSET_CRYSTAL_UPRIGHT_2,  8
+	battleoamframe BATTLEANIMOAMSET_CRYSTAL_UPRIGHT_3,  8
+	; Steel Eater's drips and smoke (see ACID_DRIP_FRAME and CORROSION_SMOKE_FRAME)
+	battleoamframe BATTLEANIMOAMSET_14,  8
+	battleoamframe BATTLEANIMOAMSET_ACID_DRIP_2,  8
+	battleoamframe BATTLEANIMOAMSET_ACID_DRIP_3,  8
+	battleoamframe BATTLEANIMOAMSET_20,  8
+	battleoamframe BATTLEANIMOAMSET_21,  8
+	battleoamframe BATTLEANIMOAMSET_1B,  8
 
 .Frameset_SmallRockStarHeart:
 	battleoamframe BATTLEANIMOAMSET_0F,  8
