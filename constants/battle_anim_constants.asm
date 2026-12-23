@@ -470,6 +470,7 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_DRUMSTICK_RIGHT
 	const ANIM_OBJ_DRUM_ROOT
 	const ANIM_OBJ_WATER_SHURIKEN
+	const ANIM_OBJ_WIND_BLADE
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -598,6 +599,7 @@ DEF NUM_ANIM_OBJS EQU const_value
 	const BATTLEANIMFUNC_DRUMSTICK
 	const BATTLEANIMFUNC_DRUM_ROOT
 	const BATTLEANIMFUNC_WATER_SHURIKEN
+	const BATTLEANIMFUNC_WIND_BLADE
 DEF NUM_BATTLEANIMFUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)

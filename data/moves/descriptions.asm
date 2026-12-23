@@ -348,6 +348,11 @@ IcicleSpearDescription:
 	next "hit 2-6 times."
 	done
 
+AirCutterDescription:
+	text "Slicing wind with a"
+	next "high crit ratio."
+	done
+
 WaterShurikenDescription:
 	text "Strikes first, and"
 	next "hits 2-6 times."

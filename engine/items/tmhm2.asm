@@ -869,6 +869,17 @@ GetMoveDesc:
 	ret
 
 .not_icicle_spear
+	cp ACID
+	jr nz, .not_acid
+	; Acid's slot doubles as Air Cutter
+	farcall GetAcidFormIndex
+	and a
+	ld hl, AcidDescription
+	ret z
+	ld hl, AirCutterDescription
+	ret
+
+.not_acid
 	cp TELEPORT
 	jr nz, .not_teleport
 	; Teleport's slot doubles as Parting Shot
