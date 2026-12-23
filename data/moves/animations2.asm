@@ -3219,6 +3219,68 @@ BattleAnim2_NightDaze:
 	anim_wait 1
 	anim_ret
 
+BattleAnim2_BloodMoon:
+	; Gigaton Hammer's slot for Blood Moon users: under a blood-red moon, the user
+	; gathers its red light and fires it as a beam that bursts over the target
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_RED
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_SIGNAL_BEAM_RED
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_BULK_UP
+	anim_4gfx ANIM_GFX_MOON, ANIM_GFX_CHARGE, ANIM_GFX_BEAM, ANIM_GFX_SHINE
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_sound 0, 1, SFX_MOONLIGHT
+	anim_wait 16
+	anim_obj ANIM_OBJ_STILL_MOON, 90, 40, $0
+	anim_wait 40
+	; gather the moonlight
+	anim_sound 0, 0, SFX_CHARGE
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $0
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $8
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $10
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $18
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $20
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $28
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $30
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $38
+	anim_wait 64
+	anim_clearobjs
+	anim_obj ANIM_OBJ_STILL_MOON, 90, 40, $0
+	anim_wait 4
+	; the beam
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $4, $10
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 64, 92, $0
+	anim_wait 4
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 80, 84, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 96, 76, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 112, 68, $0
+	anim_obj ANIM_OBJ_BEAM_TIP, 126, 62, $0
+	anim_wait 40
+	; it bursts over the target
+	anim_clearobjs
+	anim_obj ANIM_OBJ_STILL_MOON, 90, 40, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $4, $10
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_GLIMMER_RED, 132, 52, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_GLIMMER_RED, 114, 36, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_GLIMMER_RED, 152, 66, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_GLIMMER_RED, 150, 36, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_GLIMMER_RED, 114, 68, $0
+	anim_wait 36
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_wait 24
+	anim_clearobjs
+	anim_wait 1
+	anim_ret
+
 BattleAnim2_FreezingGlare:
 	; Strange Steam's slot for Freezing Glare users: the user's eyes flash, a
 	; psychic chill grips the target, and ice builds up on it

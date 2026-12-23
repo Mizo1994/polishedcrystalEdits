@@ -121,6 +121,7 @@ INCLUDE "data/pokemon/crystal_bolt_users.asm"
 INCLUDE "data/pokemon/storm_front_users.asm"
 INCLUDE "data/pokemon/laughing_gas_users.asm"
 INCLUDE "data/pokemon/twilight_night_users.asm"
+INCLUDE "data/pokemon/blood_moon_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -849,6 +850,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp BUBBLE_BEAM
 	call z, .LaughingGas
+	ld a, [wNamedObjectIndex]
+	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	call z, .BloodMoon
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -1003,6 +1007,21 @@ AdjustBattleMoveType:
 	ld [hl], EFFECT_SPELLBIND
 	ret
 
+.BloodMoon:
+; Gigaton Hammer's slot used as Blood Moon (the Normal-type variant): a bit weaker,
+; and special unless the physical/special split is off. Preserves de.
+	ld a, d
+	and a ; cp NORMAL
+	ret nz
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	pop de
+	ld [hl], BLOOD_MOON_POWER
+	ld a, [wInitialOptions]
+	bit PSS_OPT, a
+	ret z
+	; fallthrough
 .NightShade:
 ; Seismic Toss's slot used as Night Shade is a special move (it was already
 ; shown as one), so abilities that react to physical hits ignore it. Damage
@@ -1656,6 +1675,9 @@ MoveStatVariants:
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw RockWreckerUsers
 	db ROCK, 90
+	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	dw BloodMoonUsers
+	db NORMAL, 100
 	db ICE_SHARD_BULLET_PUNCH
 	dw AccelerockUsers
 	db ROCK, 0
@@ -3013,12 +3035,15 @@ GetPlayerMoveDisplayCategory::
 GetTempMonMoveCategory::
 ; a = category of [wCurMove] as shown for the Pokemon in wTempMon: special for
 ; Night Shade users' Seismic Toss and Water Shuriken users' Icicle Spear, physical
-; for Spirit Break users' Mystic Fire and Throat Chop users' Octazooka.
+; for Spirit Break users' Mystic Fire and Throat Chop users' Octazooka. Blood Moon
+; (Gigaton Hammer's slot) is special unless the physical/special split is off.
 ; Preserves everything except a.
 	push bc
 	push de
 	push af
 	ld a, [wCurMove]
+	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	jr z, .gigaton_hammer
 	ld e, SPECIAL
 	cp SEISMIC_TOSS_NIGHT_SHADE
 	jr z, .check
@@ -3053,6 +3078,18 @@ GetTempMonMoveCategory::
 	pop de
 	pop bc
 	ret
+
+.gigaton_hammer
+	call GetTempMonMoveVariant
+	jr nc, .keep
+	ld a, d
+	and a ; cp NORMAL
+	jr nz, .keep
+	ld a, [wInitialOptions]
+	bit PSS_OPT, a
+	jr z, .keep
+	ld e, SPECIAL
+	jr .variant_category
 
 GetSpiritBreakCategory:
 ; input: a = move
@@ -3208,10 +3245,10 @@ GetTempMonMovePower::
 	jp z, .variant
 	cp FLAMETHROWER
 	ld b, FREEZE_DRY_POWER
-	jr z, .variant
+	jp z, .variant
 	cp DREAM_EATER
 	ld b, CRYSTAL_BOLT_POWER
-	jr z, .variant
+	jp z, .variant
 	cp EXTRASENSORY
 	jr z, .extrasensory
 	cp HYDRO_PUMP_ARMOR_CANNON
@@ -3224,6 +3261,8 @@ GetTempMonMovePower::
 	jr z, .drill_peck
 	cp OCTAZOOKA_MIRROR_SHOT
 	jr z, .octazooka
+	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	jr z, .gigaton_power
 	cp MYSTIC_FIRE
 	jr z, .mystic_fire
 	cp CEASELESS_EDGE_STONE_AXE
@@ -3249,6 +3288,12 @@ GetTempMonMovePower::
 	ld a, d
 	cp DARK ; Mirror Shot is as strong as Octazooka
 	ld b, THROAT_CHOP_POWER
+	jr z, .variant
+	jr .base
+.gigaton_power
+	ld a, d
+	and a ; cp NORMAL ; the other variants are as strong as Gigaton Hammer
+	ld b, BLOOD_MOON_POWER
 	jr z, .variant
 	jr .base
 .mystic_fire
@@ -3541,6 +3586,8 @@ MoveNameVariants:
 	dw MeteorAssaultUsers, .MeteorAssault
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw RockWreckerUsers, .RockWrecker
+	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	dw BloodMoonUsers, .BloodMoon
 	db ICE_SHARD_BULLET_PUNCH
 	dw BulletPunchUsers, .BulletPunch
 	db ICE_SHARD_BULLET_PUNCH
@@ -3803,6 +3850,7 @@ MoveNameVariants:
 .Aromatherapy: db "Aromatherapy@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
+.BloodMoon:   db "Blood Moon@"
 .BulletPunch: db "Bullet Punch@"
 .Accelerock:  db "Accelerock@"
 .MachPunch:   db "Mach Punch@"
@@ -4260,7 +4308,12 @@ GetQuiverDanceFormIndex::
 
 GetGigatonHammerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Gigaton Hammer, 1 Meteor Assault,
-; 2 Rock Wrecker.
+; 2 Rock Wrecker, 3 Blood Moon.
+	ld hl, BloodMoonUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 3
+	ret nz
 	ld hl, RockWreckerUsers
 	call GetListMovesFormIndex
 	add a
@@ -4990,6 +5043,9 @@ CheckBattleAnimSubstitution::
 	call .check_species_list
 	ld de, ANIM_ROCK_WRECKER
 	ld hl, RockWreckerUsers
+	call .check_species_list
+	ld de, ANIM_BLOOD_MOON
+	ld hl, BloodMoonUsers
 	jp .check_species_list
 .not_gigaton_hammer
 	cp THUNDERPUNCH_THUNDER_FANG

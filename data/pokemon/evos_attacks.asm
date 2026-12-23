@@ -7834,7 +7834,7 @@ endc
 	learnset 58, MOONBLAST
 	learnset 62, PSYSHOCK ; Night Daze (non-canon)
 	learnset 67, FOCUS_BLAST ; Hammer Arm → SV TM move
-	learnset 76, HYPER_BEAM ; Blood Moon → SV TM move
+	learnset 76, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; Blood Moon
 	learnset 85, GUNK_SHOT ; SV TM move
 
 	evos_attacks Sneasler

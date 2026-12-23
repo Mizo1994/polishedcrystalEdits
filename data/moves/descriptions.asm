@@ -1094,6 +1094,11 @@ RockWreckerDescription:
 	next "No repeats."
 	done
 
+BloodMoonDescription:
+	text "A blood-red moon"
+	next "beam. No repeats."
+	done
+
 VineWhipDescription:
 	text "Whips the foe with"
 	next "slender vines."
