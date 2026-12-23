@@ -503,6 +503,8 @@ PokemonPicPointers::
 	pics Frogadier
 	pics Greninja
 	pics Draconeon
+	pics Carvanha
+	pics Sharpedo
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

@@ -116,8 +116,8 @@
 	db 6 percent ; encounter rate
 	wildmon  54, TENTACOOL
 	wildmon  56, TENTACOOL
-	wildmon  58, TENTACRUEL
-	wildmon  58, TENTACRUEL
+	wildmon  58, SHARPEDO
+	wildmon  58, SHARPEDO
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_21

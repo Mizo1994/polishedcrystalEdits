@@ -21,14 +21,14 @@
 	wildmon LEVEL_FROM_BADGES - 2, BASCULIN
 	wildmon LEVEL_FROM_BADGES + 0, SEADRA
 	wildmon LEVEL_FROM_BADGES + 2, ARAQUANID
-	wildmon LEVEL_FROM_BADGES + 2, TOXAPEX
+	wildmon LEVEL_FROM_BADGES + 2, SHARPEDO
 	end_water_wildmons
 
 	def_water_wildmons SHAMOUTI_COAST
 	db 6 percent ; encounter rate
 	wildmon LEVEL_FROM_BADGES + 2, MAREANIE
 	wildmon LEVEL_FROM_BADGES + 0, BASCULIN
-	wildmon LEVEL_FROM_BADGES - 2, MANTINE
+	wildmon LEVEL_FROM_BADGES - 2, SHARPEDO
 	wildmon LEVEL_FROM_BADGES - 2, BASCULEGION
 	end_water_wildmons
 
