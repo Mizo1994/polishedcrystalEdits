@@ -3218,7 +3218,7 @@ MoveNameVariants:
 .FlowerTrick: db "FlowerTrick@"
 .SparklingAria: db "Sparkle Aria@"
 .DrumBeating: db "Drum Beating@"
-.WaterShuriken: db "Wtr Shuriken@"
+.WaterShuriken: db "Water Star@" ; shown under this name
 .ShadowBone:  db "Shadow Bone@"
 .ShackleShot: db "Shackle Shot@"
 .AquaCutter:  db "Aqua Cutter@"
