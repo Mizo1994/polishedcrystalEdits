@@ -78,25 +78,26 @@ DEF NUM_OW_TIME_OF_DAY_PALS EQU const_value
 	ow_npc_pal_const RANGI             ; 2d
 	ow_npc_pal_const EMI               ; 2e
 	ow_npc_pal_const MOLTRES           ; 2f
-	ow_npc_pal_const DRILL             ; 30
-	ow_npc_pal_const PEARL             ; 31
-	ow_npc_pal_const CAMPFIRE          ; 32
-	ow_npc_pal_const CABLE_CAR         ; 33
-	ow_npc_pal_const TINY_WINDOW       ; 34
-	ow_npc_pal_const PLAYER            ; 35 (built from wPlayerSkinTone and wPlayerOutfitColor)
+	ow_npc_pal_const SLOWPOKETAIL      ; 30
+	ow_npc_pal_const DRILL             ; 31
+	ow_npc_pal_const PEARL             ; 32
+	ow_npc_pal_const CAMPFIRE          ; 33
+	ow_npc_pal_const CABLE_CAR         ; 34
+	ow_npc_pal_const TINY_WINDOW       ; 35
+	ow_npc_pal_const PLAYER            ; 36 (built from wPlayerSkinTone and wPlayerOutfitColor)
 DEF NUM_OW_INDIVIDUAL_PALS EQU const_value - NUM_OW_TIME_OF_DAY_PALS
 DEF FIRST_COPY_BG_PAL EQU const_value
-	ow_npc_pal_const COPY_BG_GRAY      ; 36
-	ow_npc_pal_const COPY_BG_RED       ; 37
-	ow_npc_pal_const COPY_BG_GREEN     ; 38
-	ow_npc_pal_const COPY_BG_WATER     ; 39
-	ow_npc_pal_const COPY_BG_YELLOW    ; 3a
-	ow_npc_pal_const COPY_BG_BROWN     ; 3b
-	ow_npc_pal_const COPY_BG_ROOF      ; 3c
-	ow_npc_pal_const COPY_BG_TEXT      ; 3d
+	ow_npc_pal_const COPY_BG_GRAY      ; 37
+	ow_npc_pal_const COPY_BG_RED       ; 38
+	ow_npc_pal_const COPY_BG_GREEN     ; 39
+	ow_npc_pal_const COPY_BG_WATER     ; 3a
+	ow_npc_pal_const COPY_BG_YELLOW    ; 3b
+	ow_npc_pal_const COPY_BG_BROWN     ; 3c
+	ow_npc_pal_const COPY_BG_ROOF      ; 3d
+	ow_npc_pal_const COPY_BG_TEXT      ; 3e
 DEF FIRST_COPY_SPECIAL_BG_PAL EQU const_value
-	ow_npc_pal_const COPY_BG_WHITE     ; 3e
-	ow_npc_pal_const COPY_BG_GRASS     ; 3f
+	ow_npc_pal_const COPY_BG_WHITE     ; 3f
+	ow_npc_pal_const COPY_BG_GRASS     ; 40
 DEF NUM_OW_BG_COPY_PALS EQU const_value - NUM_OW_INDIVIDUAL_PALS
 DEF NUM_OW_PALS EQU const_value
 
