@@ -1591,6 +1591,9 @@ IdentifiedText:
 	text "<USER>"
 	line "identified"
 	cont "<TARGET>!"
+
+	para "It can't land"
+	line "critical hits!"
 	prompt
 
 StartPerishSongText:

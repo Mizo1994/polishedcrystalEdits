@@ -43,7 +43,7 @@ endc
 	move DAZZLINGLEAM,    EFFECT_NORMAL_HIT,         80, FAIRY,     100, 15,   0, SPECIAL
 	move VOLT_SWITCH,     EFFECT_SWITCH_HIT,         70, ELECTRIC,  100, 20,   0, SPECIAL
 	move GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER,  EFFECT_NORMAL_HIT,        160, STEEL,      95,  5,   0, PHYSICAL ; can't be used twice in a row
-	move STOMP_DIRE_CLAW,           EFFECT_STOMP,              65, NORMAL,    100, 20,  30, PHYSICAL
+	move STOMP_DIRE_CLAW,           EFFECT_STOMP,              65, NORMAL,    100, 20,  40, PHYSICAL ; Dire Claw: 30%, set in AdjustBattleMoveType
 	move DOUBLE_KICK,     EFFECT_DOUBLE_HIT,         30, FIGHTING,  100, 30,   0, PHYSICAL
 	move FLARE_BLITZ_WAVE_CRASH, EFFECT_FLARE_BLITZ,        120, FIRE,      100, 15,  30, PHYSICAL
 	move STONE_EDGE,      EFFECT_NORMAL_HIT,        100, ROCK,       85,  5,   0, PHYSICAL
@@ -87,7 +87,7 @@ endc
 	move BLIZZARD,        EFFECT_FREEZE_HIT,        110, ICE,        75,  5, 100, SPECIAL
 	move PSYBEAM,         EFFECT_CONFUSE_HIT,        65, PSYCHIC,   100, 20,  20, SPECIAL
 	move BUBBLE_BEAM,     EFFECT_SPEED_DOWN_HIT,     65, WATER,     100, 20,  30, SPECIAL
-	move AURORA_BEAM,     EFFECT_ATTACK_DOWN_HIT,    65, ICE,       100, 20,  30, SPECIAL
+	move AURORA_BEAM,     EFFECT_ATTACK_DOWN_HIT,    65, ICE,       100, 20,  50, SPECIAL
 	move HYPER_BEAM,      EFFECT_HYPER_BEAM,        150, NORMAL,     90,  5,   0, SPECIAL
 	move PECK,            EFFECT_NORMAL_HIT,         40, FLYING,    100, 35,   0, PHYSICAL
 	move DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, EFFECT_DRILL_PECK,      90, FLYING,    100, 15,  20, PHYSICAL ; 20% Attack up for Meteor Mash users only (Raging Bull: 30% flinch, set in AdjustBattleMoveType)

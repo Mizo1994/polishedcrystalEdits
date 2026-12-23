@@ -1245,6 +1245,12 @@ BattleCommand_critical:
 	ld c, 0
 	jr nz, .Ability
 
+	; A Pokemon identified by Foresight can't land critical hits either
+	ld a, BATTLE_VARS_SUBSTATUS1
+	call GetBattleVar
+	bit SUBSTATUS_IDENTIFIED, a
+	ret nz
+
 	call GetUserItemAfterUnnerve
 	ld c, 0
 	ld a, [hl]

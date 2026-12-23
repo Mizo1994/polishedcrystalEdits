@@ -1679,6 +1679,12 @@ AI_Smart_Foresight:
 	cp GHOST
 	jr z, .encourage
 
+; 60% chance to encourage this move if the player has boosted its critical hit
+; ratio with Focus Energy, since an identified Pokemon can't land critical hits.
+	ld a, [wPlayerSubStatus4]
+	bit SUBSTATUS_FOCUS_ENERGY, a
+	jr nz, .encourage
+
 ; 92% chance to discourage this move otherwise.
 	call Random
 	cp 8 percent

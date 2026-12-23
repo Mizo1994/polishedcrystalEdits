@@ -1379,8 +1379,8 @@ BellyDrumDescription:
 	done
 
 ForesightDescription:
-	text "Negates foe's eva-"
-	next "sion and immunity."
+	text "Foe can't crit or"
+	next "dodge. Hits Ghosts."
 	done
 
 DestinyBondDescription:

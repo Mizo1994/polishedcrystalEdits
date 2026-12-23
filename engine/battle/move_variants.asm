@@ -1498,12 +1498,11 @@ AdjustBattleMoveType:
 	ret
 
 .DireClaw:
-; Stomp's slot used as Dire Claw: Tri Attack's effect (Stomp's 30% chance),
-; which paralyzes, freezes or puts to sleep for this slot. Preserves de.
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVarAddr
-	ld [hl], EFFECT_TRI_ATTACK
-	ret
+; Stomp's slot used as Dire Claw: Tri Attack's effect with a 30% chance (Stomp
+; has 40%), which paralyzes, freezes or puts to sleep for this slot. Preserves de.
+	push de
+	lb de, EFFECT_TRI_ATTACK, 30
+	jp .SetEffect
 
 MoveStatVariants:
 ; move, Pokemon that use the variant, type, accuracy (0 = same as the move)
