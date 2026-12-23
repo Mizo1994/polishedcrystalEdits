@@ -1,7 +1,7 @@
-; U-turn is a shared move slot: Flip Turn (Water, otherwise the same move) for
-; these Pokemon. They learn it only by level: U-turn's TM is for the Pokemon that
-; learn the real U-turn, so keep it off their TM lists. Mew is left out because it
-; learns U-turn.
+; Bug Bite is a shared move slot: Flip Turn (Water, switches out after hitting)
+; for these Pokemon, so don't give them Bug Bite. They learn it only by level.
+; U-turn is a separate move: a Pokemon compatible with both, like Mew, can also
+; learn U-turn from its TM.
 
 FlipTurnUsers:
 	dp SQUIRTLE
@@ -40,4 +40,5 @@ FlipTurnUsers:
 	dp SKRELP
 	dp DRAGALGE
 	dp SWAMPERT
+	dp MEW
 	dw 0

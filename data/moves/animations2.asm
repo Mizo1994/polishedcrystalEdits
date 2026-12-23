@@ -3873,7 +3873,7 @@ BattleAnim2_PartingShot:
 	anim_ret
 
 BattleAnim2_FlipTurn:
-	; U-turn's slot for Flip Turn users: the user darts over, bursts against the
+	; Bug Bite's slot for Flip Turn users: the user darts over, bursts against the
 	; target in a splash of water, and flips back
 	anim_1gfx ANIM_GFX_SPEED
 	anim_sound 0, 0, SFX_SURF
