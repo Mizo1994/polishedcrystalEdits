@@ -1975,7 +1975,7 @@ AI_Smart_Earthquake:
 AI_Smart_BatonPass:
 ; Check total net stat boost effect:
 ; <0: Discourage
-; >2: Encourage
+; >1: Encourage
 	push hl
 	ld hl, wEnemyAtkLevel
 	ld b, 7
@@ -1989,7 +1989,7 @@ AI_Smart_BatonPass:
 
 	sub BASE_STAT_LEVEL * 7
 	jr c, .discourage
-	cp 3
+	cp 2
 	ret c
 
 	; Encourage
