@@ -1340,7 +1340,7 @@ AdjustBattleMoveType:
 .CrystalBolt:
 ; Dream Eater's slot used as Crystal Bolt: a weaker, plain hit that works on awake
 ; targets. It uses the higher of the user's offensive stats (see
-; CheckMoveUsesAttack) and is super effective against Ground (see
+; CheckCrystalBoltUsesAttack) and is super effective against Ground (see
 ; AdjustTypeMultiplier).
 	push de
 	lb de, EFFECT_CRYSTAL_BOLT, CRYSTAL_BOLT_POWER
@@ -1356,15 +1356,14 @@ AdjustBattleMoveType:
 	jp .SetEffect
 
 .LaughingGas:
-; Bubble Beam's slot used as Laughing Gas: a plain hit that uses the higher of the
-; user's offensive stats (see CheckMoveUsesAttack) against the lower of the target's
-; defensive stats. Psyshock's effect makes it use Defense.
+; Bubble Beam's slot used as Laughing Gas: weaker, but always lowers Attack and
+; Special Attack.
 	push de
-	lb de, EFFECT_PSYSHOCK, LAUGHING_GAS_POWER
-	call CheckTargetDefenseIsLower
-	jp c, .SetEffectAndPower
-	ld d, EFFECT_NORMAL_HIT
-	jp .SetEffectAndPower
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], LAUGHING_GAS_POWER
+	lb de, EFFECT_LAUGHING_GAS, 100
+	jp .SetEffect
 
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
@@ -2077,8 +2076,8 @@ AdjustTypeMultiplier::
 
 GetSpecialAttackStat::
 ; output: hl = the stat that a special move uses, on the player's side. That's
-; Special Attack, or maybe Attack for Crystal Bolt and Laughing Gas. Preserves bc and de.
-	call CheckMoveUsesAttack
+; Special Attack, or maybe Attack for Crystal Bolt. Preserves bc and de.
+	call CheckCrystalBoltUsesAttack
 	ld hl, wBattleMonSpAtk
 	ret nc
 	ld hl, wBattleMonAttack
@@ -2087,7 +2086,7 @@ GetSpecialAttackStat::
 GetSpecialAttackLevels::
 ; output: hl = the player's and de = the enemy's stat stages for a special move's
 ; attacking stat (see GetSpecialAttackStat). Preserves bc.
-	call CheckMoveUsesAttack
+	call CheckCrystalBoltUsesAttack
 	ld hl, wPlayerSAtkLevel
 	ld de, wEnemySAtkLevel
 	ret nc
@@ -2095,105 +2094,34 @@ GetSpecialAttackLevels::
 	ld de, wEnemyAtkLevel
 	ret
 
-CheckMoveUsesAttack:
-; Carry if the current move is Crystal Bolt or Laughing Gas and the user's Attack is
-; higher than its Special Attack, stat stages included. Preserves bc, de and hl.
+CheckCrystalBoltUsesAttack:
+; Carry if the current move is Crystal Bolt and the user's Attack is higher than
+; its Special Attack, stat stages included. Preserves bc, de and hl. Doesn't use
+; Multiply because the damage being calculated is kept in its buffers.
 	push hl
 	push de
 	push bc
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
-	cp EFFECT_CRYSTAL_BOLT
-	jr z, .compare
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	cp BUBBLE_BEAM
-	jr nz, .no
-	call GetMoveUserSpeciesForm
-	ld hl, LaughingGasUsers
-	call GetSpeciesAndFormIndexFromHL
-	jr nc, .done
+	sub EFFECT_CRYSTAL_BOLT
+	and a ; clears carry
+	jr nz, .done
 
-.compare
 	ldh a, [hBattleTurn]
 	and a
-	ld hl, wPlayerSAtkLevel
-	ld de, wPlayerAtkLevel
+	ld hl, wPlayerAtkLevel
+	ld de, wPlayerSAtkLevel
 	jr z, .got_levels
-	ld hl, wEnemySAtkLevel
-	ld de, wEnemyAtkLevel
+	ld hl, wEnemyAtkLevel
+	ld de, wEnemySAtkLevel
 .got_levels
-	call GetStageFactors
-	ld hl, wBattleMonSpAtk
-	call GetUserMonAttr
-	ld a, [hli]
-	ld b, a
-	ld c, [hl]
-	push bc
-	ld hl, wBattleMonAttack
-	call GetUserMonAttr
-	ld a, [hli]
-	ld b, a
-	ld c, [hl]
-	pop hl
-	call CompareStagedStats
-	jr .done
-.no
-	and a
-.done
-	pop bc
-	pop de
-	pop hl
-	ret
-
-CheckTargetDefenseIsLower:
-; Carry if the target's Defense is lower than its Special Defense, counting stat
-; stages, hail or a sandstorm, and Metal Powder. Preserves bc, de and hl.
-	push hl
-	push de
-	push bc
-	ldh a, [hBattleTurn]
-	and a
-	ld hl, wEnemyDefLevel
-	ld de, wEnemySDefLevel
-	jr z, .got_levels
-	ld hl, wPlayerDefLevel
-	ld de, wPlayerSDefLevel
-.got_levels
-	call GetStageFactors
-	push de
-	ld hl, wBattleMonDefense
-	call GetOpponentMonAttr
-	ld a, [hli]
-	ld b, a
-	ld c, [hl]
-	farcall HailDefenseBoost
-	farcall DittoMetalPowder
-	push bc
-	ld hl, wBattleMonSpDef
-	call GetOpponentMonAttr
-	ld a, [hli]
-	ld b, a
-	ld c, [hl]
-	farcall SandstormSpDefBoost
-	pop hl
-	pop de
-	call CompareStagedStats
-	pop bc
-	pop de
-	pop hl
-	ret
-
-GetStageFactors:
-; input: hl, de = pointers to the stages of two stats (7 = neutral)
-; output: d, e = factors (1-64) to multiply the stats by, to compare them
-	; To compare hl's stat * b/c with de's stat * d/e, compare
-	; hl's stat * (b * e) with de's stat * (d * c)
+	; To compare Attack * b/c with Special Attack * d/e, compare
+	; Attack * (b * e) with Special Attack * (d * c)
 	ld a, [hl]
-	call .GetMultiplier
+	call .GetStageMultiplier
 	push bc
 	ld a, [de]
-	call .GetMultiplier
+	call .GetStageMultiplier
 	ld d, b
 	ld e, c
 	pop bc
@@ -2208,11 +2136,27 @@ GetStageFactors:
 	add c
 	dec d
 	jr nz, .multiply_d_c
-	ld d, b
-	ld e, a
+	push af
+	ld a, b
+	ld hl, wBattleMonAttack
+	call .MultiplyStat
+	ld d, h
+	ld e, l
+	pop af
+	ld hl, wBattleMonSpAtk
+	call .MultiplyStat
+	; carry if hl (Special Attack) < de (Attack)
+	ld a, l
+	sub e
+	ld a, h
+	sbc d
+.done
+	pop bc
+	pop de
+	pop hl
 	ret
 
-.GetMultiplier:
+.GetStageMultiplier:
 ; input: a = stat stage (7 = neutral)
 ; output: b/c = its multiplier, 2/8 to 8/2. Preserves de and hl.
 	lb bc, 2, 2
@@ -2229,43 +2173,19 @@ GetStageFactors:
 	ld c, a
 	ret
 
-CompareStagedStats:
-; Carry if hl * d < bc * e. Doesn't use Multiply because the damage being
-; calculated is kept in its buffers.
-	push bc
-	ld b, h
-	ld c, l
-	ld a, d
-	call .Multiply
-	pop bc
+.MultiplyStat:
+; input: hl = stat on the player's side, a = factor (1-64)
+; output: hl = the user's stat * a. Preserves de.
 	push af
-	push hl
-	ld a, e
-	call .Multiply
-	ld b, a
-	ld d, h
-	ld e, l ; bde = second product
-	pop hl
+	call GetUserMonAttr
 	pop af
-	ld c, a ; chl = first product
-	ld a, l
-	sub e
-	ld a, h
-	sbc d
-	ld a, c
-	sbc b
-	ret
-
-.Multiply:
-; output: ahl = bc * a. Preserves bc and e.
-	ld d, a
-	xor a
-	ld h, a
-	ld l, a
+	ld b, [hl]
+	inc hl
+	ld c, [hl]
+	ld hl, 0
 .add
 	add hl, bc
-	adc 0
-	dec d
+	dec a
 	jr nz, .add
 	ret
 

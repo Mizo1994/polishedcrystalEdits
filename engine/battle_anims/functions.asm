@@ -144,7 +144,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_CrystalShard
 	dw BattleAnimFunction_AcidDrip
 	dw BattleAnimFunction_CorrosionSmoke
-	dw BattleAnim_RiseAndPop ; BATTLEANIMFUNC_LAUGH
+	dw BattleAnimFunction_LaughingGas
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -2999,6 +2999,42 @@ BattleAnimFunction_PoisonGas:
 
 .next
 	jmp BattleAnim_IncAnonJumptableIndex
+
+DEF LAUGHING_GAS_HEIGHT EQU 20 ; vertical radius of the ring
+
+BattleAnimFunction_LaughingGas:
+; Drifts to the target like Poison Gas, then keeps circling it in a tall ring
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw BattleAnimFunction_PoisonGas.zero
+	dw .surround
+
+.surround
+	; the ring opens up from the flat line the gas came in on
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	ld a, [hl]
+	cp LAUGHING_GAS_HEIGHT
+	jr nc, .got_height
+	inc [hl]
+.got_height
+	ld d, a
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	push af
+	farcall Sine
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	pop af
+	ld d, $18
+	farcall Cosine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	ret
 
 BattleAnimFunction_SmokeFlameWheel:
 	ld hl, BATTLEANIMSTRUCT_PARAM

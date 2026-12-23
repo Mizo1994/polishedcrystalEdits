@@ -1797,8 +1797,8 @@ StormFrontDescription:
 	done
 
 LaughingGasDescription:
-	text "Uses best Atk stat"
-	next "vs. weaker defense"
+	text "Lowers the foe's"
+	next "Attack & Sp.Atk."
 	done
 
 PowerTrickDescription:

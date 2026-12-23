@@ -489,7 +489,7 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_CORROSION_SMOKE
 	const ANIM_OBJ_BEAM_FLAME
 	const ANIM_OBJ_STORM_TORNADO
-	const ANIM_OBJ_LAUGH
+	const ANIM_OBJ_LAUGHING_GAS
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -625,7 +625,7 @@ DEF NUM_ANIM_OBJS EQU const_value
 	const BATTLEANIMFUNC_CRYSTAL_SHARD
 	const BATTLEANIMFUNC_ACID_DRIP
 	const BATTLEANIMFUNC_CORROSION_SMOKE
-	const BATTLEANIMFUNC_LAUGH
+	const BATTLEANIMFUNC_LAUGHING_GAS
 DEF NUM_BATTLEANIMFUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)
@@ -1461,7 +1461,6 @@ DEF NUM_ANIM_BGS EQU const_value - 1
 	const ANIM_GFX_CRYSTAL_SHARD
 	const ANIM_GFX_ICE_BLOCK
 	const ANIM_GFX_ACID_DRIP
-	const ANIM_GFX_LAUGH
 DEF NUM_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)
@@ -1595,8 +1594,7 @@ DEF NUM_BG_EFFECTS EQU 5 ; see wActiveBGEffects
 	const PAL_BTLCUSTOM_BOILING_4        ; 5b
 	const PAL_BTLCUSTOM_BLUE_FLAME       ; 5c
 	const PAL_BTLCUSTOM_STORM            ; 5d
-	const PAL_BTLCUSTOM_LAUGH            ; 5e
-	const PAL_BTLCUSTOM_LAUGHING_GAS     ; 5f
+	const PAL_BTLCUSTOM_LAUGHING_GAS     ; 5e
 DEF NUM_CUSTOM_BATTLE_PALETTES EQU const_value
 
 DEF PAL_BTLCUSTOM_DEFAULT EQU -1

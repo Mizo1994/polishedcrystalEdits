@@ -196,4 +196,5 @@ MoveEffectsPointers:
 	dw SteelEater
 	dw NormalHit ; Crystal Bolt
 	dw StormFront
+	dw LaughingGas
 	assert_table_length NUM_MOVE_EFECTS
