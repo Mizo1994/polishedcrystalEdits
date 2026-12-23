@@ -96,6 +96,7 @@ INCLUDE "data/pokemon/parting_shot_users.asm"
 INCLUDE "data/pokemon/coaching_users.asm"
 INCLUDE "data/pokemon/dazzle_users.asm"
 INCLUDE "data/pokemon/flatter_users.asm"
+INCLUDE "data/pokemon/grudge_users.asm"
 INCLUDE "data/pokemon/flip_turn_users.asm"
 INCLUDE "data/pokemon/first_impression_users.asm"
 INCLUDE "data/pokemon/body_press_users.asm"
@@ -854,6 +855,9 @@ AdjustBattleMoveType:
 	cp BELLY_DRUM
 	call z, .PowerTrick
 	ld a, [wNamedObjectIndex]
+	cp SHELL_SMASH
+	call z, .Grudge
+	ld a, [wNamedObjectIndex]
 	cp SUNNY_DAY
 	call z, .TwilightNight
 	ld a, [wNamedObjectIndex]
@@ -1154,6 +1158,12 @@ AdjustBattleMoveType:
 ; Swagger's slot used as Flatter: raises the target's Sp. Atk and dazzles it.
 	push de
 	lb de, EFFECT_FLATTER, 100
+	jr .SetEffect
+
+.Grudge:
+; Shell Smash's slot used as Grudge: haunts the target's side, taking PP.
+	push de
+	lb de, EFFECT_GRUDGE, 0
 	jr .SetEffect
 
 .StrengthSap:
@@ -1921,6 +1931,9 @@ MoveStatVariants:
 	db BELLY_DRUM
 	dw PowerTrickUsers
 	db PSYCHIC, 0
+	db SHELL_SMASH
+	dw GrudgeUsers
+	db GHOST, 0
 	db SUNNY_DAY
 	dw TwilightNightUsers
 	db DARK, 0
@@ -3777,6 +3790,8 @@ MoveNameVariants:
 	dw StrengthSapUsers, .StrengthSap
 	db BELLY_DRUM
 	dw PowerTrickUsers, .PowerTrick
+	db SHELL_SMASH
+	dw GrudgeUsers, .Grudge
 	db SUNNY_DAY
 	dw TwilightNightUsers, .TwilightNight
 	db MOONBLAST
@@ -3924,6 +3939,7 @@ MoveNameVariants:
 .BodyPress:   db "Body Press@"
 .StrengthSap: db "Strength Sap@"
 .PowerTrick:  db "Power Trick@"
+.Grudge:      db "Grudge@"
 .TwilightNight: db "TwilightNite@"
 .EerieImpulse: db "EerieImpulse@"
 .CottonGuard: db "Cotton Guard@"
@@ -4518,6 +4534,11 @@ GetBellyDrumFormIndex::
 	ld hl, PowerTrickUsers
 	jmp GetListMovesFormIndex
 
+GetShellSmashFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Shell Smash, 1 Grudge.
+	ld hl, GrudgeUsers
+	jmp GetListMovesFormIndex
+
 GetSunnyDayFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Sunny Day, 1 Twilight Night.
 	ld hl, TwilightNightUsers
@@ -4821,6 +4842,10 @@ CheckBattleAnimSubstitution::
 	cp BELLY_DRUM
 	ld de, ANIM_POWER_TRICK
 	ld hl, PowerTrickUsers
+	jp z, .check_species_list
+	cp SHELL_SMASH
+	ld de, ANIM_GRUDGE
+	ld hl, GrudgeUsers
 	jp z, .check_species_list
 	cp SUNNY_DAY
 	jp z, .sunny_day

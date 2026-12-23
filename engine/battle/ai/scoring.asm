@@ -343,6 +343,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_FLARE_BLITZ,       AI_Smart_Defrost
 	dbw EFFECT_SACRED_FIRE,       AI_Smart_Defrost
 	dbw EFFECT_CURSE,             AI_Smart_Curse
+	dbw EFFECT_GRUDGE,            AI_Smart_Grudge
 	dbw EFFECT_PROTECT,           AI_Smart_Protect
 	dbw EFFECT_FORESIGHT,         AI_Smart_Foresight
 	dbw EFFECT_PERISH_SONG,       AI_Smart_PerishSong
@@ -1627,6 +1628,30 @@ AI_Smart_Curse:
 	; AI has 1/4HP or less, so encourage the move.
 	dec [hl]
 	dec [hl]
+	ret
+
+AI_Smart_Grudge:
+	ld a, [wPlayerWishCount]
+	and WISH_GRUDGE
+	jmp nz, AIDiscourageMove
+
+	; It costs a third of the enemy's max HP, so only use it with HP to spare.
+	call AICheckEnemyHalfHP
+	jr nc, .low_hp
+
+	; 50% chance to prefer it even over a strong attack
+	dec [hl]
+	call AI_50_50
+	ret c
+	ld a, [hl]
+	sub 6
+	ld [hl], a
+	ret
+
+.low_hp
+	inc [hl]
+	inc [hl]
+	inc [hl]
 	ret
 
 AI_Smart_Protect:

@@ -1152,7 +1152,7 @@ SuckerPunchDescription:
 	done
 
 DazzlingleamDescription:
-	text "A bright flash that"
+	text "Bright flash that"
 	next "may dazzle the foe."
 	done
 
@@ -1762,13 +1762,13 @@ PartingShotDescription:
 	done
 
 DazzleDescription:
-	text "Dazzles the foe. It"
-	next "hits self w/Sp.Atk."
+	text "Dazzles the foe so"
+	next "it hurts itself."
 	done
 
 FlatterDescription:
-	text "Sharply ups foe's"
-	next "Sp.Atk but dazzles."
+	text "Dazzles foe, but"
+	next "sharply ups Sp.Atk"
 	done
 
 CoachingDescription:
@@ -1819,6 +1819,11 @@ StormFrontDescription:
 LaughingGasDescription:
 	text "Lowers the foe's"
 	next "Attack & Sp.Atk."
+	done
+
+GrudgeDescription:
+	text "Cuts HP to drain"
+	next "foes' PP 5 turns."
 	done
 
 PowerTrickDescription:

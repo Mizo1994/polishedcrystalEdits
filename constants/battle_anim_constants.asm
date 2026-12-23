@@ -496,6 +496,7 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_ARCANE_BLOOM
 	const ANIM_OBJ_ARCANE_PETAL_IN
 	const ANIM_OBJ_ARCANE_PETAL_OUT
+	const ANIM_OBJ_SOUL_PIECE
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -635,6 +636,7 @@ DEF NUM_ANIM_OBJS EQU const_value
 	const BATTLEANIMFUNC_ARCANE_BLOOM
 	const BATTLEANIMFUNC_ARCANE_PETAL_IN
 	const BATTLEANIMFUNC_ARCANE_PETAL_OUT
+	const BATTLEANIMFUNC_SOUL_PIECE
 DEF NUM_BATTLEANIMFUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)

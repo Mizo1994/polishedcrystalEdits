@@ -14,6 +14,7 @@ DEF TAILWIND_TURNS EQU 4 ; including the turn it is used
 DEF WYVERN_CRY_TURNS EQU 4 ; including the turn it is used
 DEF MAGNET_RISE_TURNS EQU 4 ; including the turn it is used
 DEF CURSE_TURNS EQU 5 ; including the turn it is used
+DEF GRUDGE_TURNS EQU CURSE_TURNS ; including the turn it is used
 DEF DRAGON_CHEER_TURNS EQU 3 ; turns of random stat raises after Dragon Cheer
 
 ; turns that sleep lasts
@@ -121,6 +122,7 @@ DEF TWILIGHT_TURNS         EQU 5
 
 ; PP that Eerie Spell takes from the target's last move
 DEF EERIE_SPELL_PP_DROP    EQU 3
+DEF GRUDGE_MIN_PP_DROP     EQU 2 ; or one more, at random
 
 ; wPlayerTauntCount and wEnemyTauntCount
 DEF TAUNT_COUNT_MASK       EQU %00001111
@@ -356,6 +358,8 @@ DEF SPELL_WARD_TURNS EQU 4 ; including the turn it is used
 
 ; wPlayerWishCount or wEnemyWishCount bit masks
 DEF WISH_TURNS        EQU %00000011
+DEF WISH_GRUDGE       EQU %00011100 ; not a Wish: turns left of Grudge on this side
+DEF WISH_GRUDGE_TURN  EQU 1 << 2 ; one turn of WISH_GRUDGE
 DEF WISH_ARCANE_BLOOM EQU %11100000 ; not a side effect: cleared when the Pokemon out changes
 
 ; WISH_ARCANE_BLOOM values

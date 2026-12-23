@@ -988,6 +988,17 @@ GetMoveDesc:
 	ret
 
 .not_trick
+	cp SHELL_SMASH
+	jr nz, .not_shell_smash
+	; Shell Smash's slot doubles as Grudge
+	farcall GetShellSmashFormIndex
+	and a
+	ld hl, ShellSmashDescription
+	ret z
+	ld hl, GrudgeDescription
+	ret
+
+.not_shell_smash
 	cp BELLY_DRUM
 	jr nz, .not_belly_drum
 	; Belly Drum's slot doubles as Power Trick

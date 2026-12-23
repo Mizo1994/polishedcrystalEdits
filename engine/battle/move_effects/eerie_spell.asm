@@ -9,36 +9,17 @@ EerieSpellPPDrop:
 	ret nz
 	ld a, BATTLE_VARS_LAST_COUNTER_MOVE_OPP
 	call GetBattleVar
-	and a
-	ret z
-	ld d, a
+	ld e, EERIE_SPELL_PP_DROP
+	; fallthrough
 
-	; Find the move's slot. Moves called by another one, and Struggle, have none.
-	ld hl, wBattleMonMoves
-	call GetOpponentMonAttr
-	ld bc, 0
-.find_slot
-	ld a, [hli]
-	cp d
-	jr z, .got_slot
-	inc c
-	ld a, c
-	cp NUM_MOVES
-	jr c, .find_slot
-	ret
-
-.got_slot
-	ld hl, wBattleMonPP
-	call GetOpponentMonAttr
-	add hl, bc
-	ld a, [hl]
-	and PP_MASK
-	ret z
-	cp EERIE_SPELL_PP_DROP
-	jr c, .got_amount
-	ld a, EERIE_SPELL_PP_DROP
-.got_amount
+TakeTargetMovePP:
+; Takes up to e PP from the target's move a, and says so.
+	call FindTargetMovePP
+	ret nc
+	cp e
+	jr nc, .got_amount
 	ld e, a
+.got_amount
 	ld a, [hl]
 	sub e ; can't borrow from the PP Up bits
 	ld [hl], a
@@ -79,3 +60,36 @@ EerieSpellPPDrop:
 	ld [wTextDecimalByte], a
 	ld hl, EerieSpellText
 	jmp StdBattleTextbox
+
+FindTargetMovePP:
+; input: a = move
+; output: carry if the target has the move with PP left, with d = move, c = its
+; slot, hl = its PP in the battle struct and a = how much. Preserves e.
+	and a
+	ret z
+	ld d, a
+
+	; Moves called by another one, and Struggle, have no slot.
+	ld hl, wBattleMonMoves
+	call GetOpponentMonAttr
+	ld bc, 0
+.find_slot
+	ld a, [hli]
+	cp d
+	jr z, .got_slot
+	inc c
+	ld a, c
+	cp NUM_MOVES
+	jr c, .find_slot
+	and a
+	ret
+
+.got_slot
+	ld hl, wBattleMonPP
+	call GetOpponentMonAttr
+	add hl, bc
+	ld a, [hl]
+	and PP_MASK
+	ret z
+	scf
+	ret

@@ -6751,4 +6751,71 @@ Sfx_Laugh:
 	noise_note 7, 0, 0, 0
 	sound_ret
 
+Sfx_SoulTear:
+; A soul is torn out: a low groan and a wail a clashing step apart strain upward over
+; a swelling rumble (48 frames), then howl downward as the soul flies off.
+	channel_count 3
+	channel 5, .Ch5
+	channel 6, .Ch6
+	channel 8, .Ch8
+
+.Ch5:
+	duty_cycle 1
+	square_note 3, 5, 8, 541
+	square_note 3, 6, 8, 495
+	square_note 3, 7, 8, 626
+	square_note 3, 8, 8, 582
+	square_note 3, 9, 8, 706
+	square_note 3, 10, 8, 664
+	square_note 3, 11, 8, 781
+	square_note 3, 12, 8, 742
+	square_note 3, 13, 8, 852
+	square_note 3, 14, 8, 815
+	square_note 3, 15, 8, 919
+	square_note 3, 15, 8, 885
+	square_note 3, 15, 8, 856
+	square_note 3, 14, 8, 738
+	square_note 3, 13, 8, 761
+	square_note 3, 12, 8, 633
+	square_note 3, 11, 8, 658
+	square_note 3, 10, 8, 520
+	square_note 3, 9, 8, 547
+	square_note 3, 7, 8, 398
+	square_note 3, 5, 8, 427
+	square_note 3, 3, 8, 266
+	sound_ret
+
+.Ch6:
+	duty_cycle 2
+	square_note 3, 2, 8, 1418
+	square_note 3, 2, 8, 1374
+	square_note 3, 3, 8, 1477
+	square_note 3, 4, 8, 1437
+	square_note 3, 5, 8, 1531
+	square_note 3, 6, 8, 1495
+	square_note 3, 7, 8, 1580
+	square_note 3, 8, 8, 1547
+	square_note 3, 9, 8, 1624
+	square_note 3, 10, 8, 1594
+	square_note 3, 11, 8, 1664
+	square_note 3, 11, 8, 1637
+	square_note 3, 12, 8, 1714
+	square_note 3, 11, 8, 1646
+	square_note 3, 10, 8, 1618
+	square_note 3, 9, 8, 1531
+	square_note 3, 8, 8, 1494
+	square_note 3, 7, 8, 1383
+	square_note 3, 6, 8, 1336
+	square_note 3, 4, 8, 1192
+	square_note 3, 2, 8, 1132
+	square_note 3, 1, 8, 947
+	sound_ret
+
+.Ch8:
+	noise_note 23, 2, -5, 102
+	noise_note 23, 7, -6, 100
+	noise_note 11, 12, 3, 84
+	noise_note 31, 9, 4, 101
+	sound_ret
+
 ENDSECTION
