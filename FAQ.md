@@ -152,7 +152,7 @@ Their animations in battle still depend on the Pokémon using them, e.g. Chansey
 * Eevee evolves into Leafeon either with a Leaf Stone or by leveling up in Ilex Forest, site of the Moss Rock.
 * Eevee evolves into Glaceon either with an Ice Stone or by leveling up in the Ice Path, site of the Ice Rock.
 * Eevee evolves into Sylveon with a Shiny Stone.
-* Eevee evolves into Draconeon when leveling up while holding a Dragon Scale, or by leveling up in the Dragon's Den.
+* Eevee evolves into Draceon when leveling up while holding a Dragon Scale, or by leveling up in the Dragon's Den.
 * Magneton evolves into Magnezone when leveling up in Magnet Tunnel or Rock Tunnel, sites of the Lodestone.
 
 
