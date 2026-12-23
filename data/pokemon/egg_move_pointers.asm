@@ -495,6 +495,9 @@ EggSpeciesMovesPointers::
 	dw FuecocoEggSpeciesMoves              ; Fuecoco
 	dw FuecocoEggSpeciesMoves              ; Crocalor
 	dw FuecocoEggSpeciesMoves              ; Skeledirge
+	dw FroakieEggSpeciesMoves              ; Froakie
+	dw FroakieEggSpeciesMoves              ; Frogadier
+	dw FroakieEggSpeciesMoves              ; Greninja
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

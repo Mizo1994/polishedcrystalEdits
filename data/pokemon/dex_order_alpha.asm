@@ -143,6 +143,8 @@ AlphabeticalPokedexOrder:
 	dp FOMANTIS
 	dp FORRETRESS
 	dp FRAXURE
+	dp FROAKIE
+	dp FROGADIER
 	dp FROSLASS
 	dp FROSMOTH
 	dp FUECOCO
@@ -177,6 +179,7 @@ AlphabeticalPokedexOrder:
 	dp GOTHORITA
 	dp GRANBULL
 	dp GRAVELER
+	dp GRENINJA
 	dp GRIMER
 	dp GROOKEY
 	dp GROVYLE

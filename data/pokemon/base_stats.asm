@@ -543,6 +543,9 @@ INCLUDE "data/pokemon/base_stats/rillaboom.asm"
 INCLUDE "data/pokemon/base_stats/fuecoco.asm"
 INCLUDE "data/pokemon/base_stats/crocalor.asm"
 INCLUDE "data/pokemon/base_stats/skeledirge.asm"
+INCLUDE "data/pokemon/base_stats/froakie.asm"
+INCLUDE "data/pokemon/base_stats/frogadier.asm"
+INCLUDE "data/pokemon/base_stats/greninja.asm"
 
 ; variant forms
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red

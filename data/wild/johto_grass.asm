@@ -1535,7 +1535,7 @@
 	wildmon 15, HOOTHOOT
 	wildmon 14, PSYDUCK
 	wildmon 14, HOOTHOOT
-	wildmon 13, JIGGLYPUFF
+	wildmon 13, FROAKIE
 	wildmon 10, DITTO
 	wildmon 13, RALTS
 	end_grass_wildmons

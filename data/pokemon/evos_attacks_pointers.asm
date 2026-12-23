@@ -506,6 +506,9 @@ EvosAttacksPointers::
 	evos_attacks_ptr FuecocoEvosAttacks
 	evos_attacks_ptr CrocalorEvosAttacks
 	evos_attacks_ptr SkeledirgeEvosAttacks
+	evos_attacks_ptr FroakieEvosAttacks
+	evos_attacks_ptr FrogadierEvosAttacks
+	evos_attacks_ptr GreninjaEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks

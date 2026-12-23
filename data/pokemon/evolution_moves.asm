@@ -499,6 +499,9 @@ endc
 	db NO_MOVE      ; FUECOCO
 	db NO_MOVE      ; CROCALOR
 	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; SKELEDIRGE (Torch Song)
+	db NO_MOVE      ; FROAKIE
+	db NO_MOVE      ; FROGADIER
+	db NO_MOVE      ; GRENINJA
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

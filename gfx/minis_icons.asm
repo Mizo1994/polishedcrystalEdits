@@ -2416,6 +2416,22 @@ SECTION "Skeledirge Mini Icon", ROMX
 SkeledirgeMini::     INCBIN "gfx/minis/skeledirge.2bpp.lzp"
 SkeledirgeMiniMask:: INCBIN "gfx/minis/skeledirge_mask.1bpp.lzp"
 SkeledirgeIcon::     INCBIN "gfx/icons/skeledirge.2bpp.lzp"
+
+SECTION "Froakie Mini Icon", ROMX
+FroakieMini::     INCBIN "gfx/minis/froakie.2bpp.lzp"
+FroakieMiniMask:: INCBIN "gfx/minis/froakie_mask.1bpp.lzp"
+FroakieIcon::     INCBIN "gfx/icons/froakie.2bpp.lzp"
+
+SECTION "Frogadier Mini Icon", ROMX
+FrogadierMini::     INCBIN "gfx/minis/frogadier.2bpp.lzp"
+FrogadierMiniMask:: INCBIN "gfx/minis/frogadier_mask.1bpp.lzp"
+FrogadierIcon::     INCBIN "gfx/icons/frogadier.2bpp.lzp"
+
+SECTION "Greninja Mini Icon", ROMX
+GreninjaMini::     INCBIN "gfx/minis/greninja.2bpp.lzp"
+GreninjaMiniMask:: INCBIN "gfx/minis/greninja_mask.1bpp.lzp"
+GreninjaIcon::     INCBIN "gfx/icons/greninja.2bpp.lzp"
+
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"

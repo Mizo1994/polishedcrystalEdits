@@ -499,6 +499,9 @@ PokemonPicPointers::
 	pics Fuecoco
 	pics Crocalor
 	pics Skeledirge
+	pics Froakie
+	pics Frogadier
+	pics Greninja
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

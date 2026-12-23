@@ -499,6 +499,9 @@ OverworldMonIconColors::
 	iconpal TAN_RED, TAN_PINK ; FUECOCO
 	iconpal TAN_RED, TAN_PINK ; CROCALOR
 	iconpal TAN_RED, TAN_PINK ; SKELEDIRGE
+	iconpal TAN_BLUE, TAN_AZURE ; FROAKIE
+	iconpal TAN_BLUE, TAN_AZURE ; FROGADIER
+	iconpal TAN_BLUE, TAN_RED ; GRENINJA
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1

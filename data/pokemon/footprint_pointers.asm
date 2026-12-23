@@ -496,6 +496,9 @@ FootprintPointers::
 	fardw TotodileFootprint
 	fardw CroconawFootprint
 	fardw FeraligatrFootprint
+	fardw CroagunkFootprint
+	fardw CroagunkFootprint
+	fardw ToxicroakFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

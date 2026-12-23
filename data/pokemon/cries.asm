@@ -502,4 +502,7 @@ PokemonCries::
 	mon_cry CRY_TOTODILE,      $5c0,   $0b0 ; Fuecoco
 	mon_cry CRY_TOTODILE,      $340,   $130 ; Crocalor
 	mon_cry CRY_MAGCARGO,      -$080,  $1c0 ; Skeledirge
+	mon_cry CRY_BELLOSSOM,     $0e0,   $0a0 ; Froakie
+	mon_cry CRY_BELLOSSOM,     -$040,  $110 ; Frogadier
+	mon_cry CRY_BELLOSSOM,     -$180,  $1a0 ; Greninja
 	assert_table_length NUM_SPECIES

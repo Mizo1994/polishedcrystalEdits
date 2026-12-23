@@ -495,4 +495,7 @@ NewPokedexOrder:
 	dp FUECOCO
 	dp CROCALOR
 	dp SKELEDIRGE
+	dp FROAKIE
+	dp FROGADIER
+	dp GRENINJA
 	assert_table_length NUM_POKEMON

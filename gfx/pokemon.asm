@@ -2876,6 +2876,22 @@ SECTION "Skeledirge Pics", ROMX
 SkeledirgeFrontpic: INCBIN "gfx/pokemon/skeledirge/front.animated.2bpp.lzp"
 SkeledirgeBackpic:  INCBIN "gfx/pokemon/skeledirge/back.2bpp.lzp"
 SkeledirgeFrames:   INCLUDE "gfx/pokemon/skeledirge/frames.asm"
+
+SECTION "Froakie Pics", ROMX
+FroakieFrontpic: INCBIN "gfx/pokemon/froakie/front.animated.2bpp.lzp"
+FroakieBackpic:  INCBIN "gfx/pokemon/froakie/back.2bpp.lzp"
+FroakieFrames:   INCLUDE "gfx/pokemon/froakie/frames.asm"
+
+SECTION "Frogadier Pics", ROMX
+FrogadierFrontpic: INCBIN "gfx/pokemon/frogadier/front.animated.2bpp.lzp"
+FrogadierBackpic:  INCBIN "gfx/pokemon/frogadier/back.2bpp.lzp"
+FrogadierFrames:   INCLUDE "gfx/pokemon/frogadier/frames.asm"
+
+SECTION "Greninja Pics", ROMX
+GreninjaFrontpic: INCBIN "gfx/pokemon/greninja/front.animated.2bpp.lzp"
+GreninjaBackpic:  INCBIN "gfx/pokemon/greninja/back.2bpp.lzp"
+GreninjaFrames:   INCLUDE "gfx/pokemon/greninja/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"
