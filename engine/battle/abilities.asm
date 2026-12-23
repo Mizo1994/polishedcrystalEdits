@@ -58,6 +58,7 @@ BattleEntryAbilities:
 	dbw DROUGHT, DroughtAbility
 	dbw SAND_STREAM, SandStreamAbility
 	dbw SNOW_WARNING, SnowWarningAbility
+	dbw HARBINGER, HarbingerAbility
 	dbw CLOUD_NINE, CloudNineAbility
 	dbw PRESSURE, PressureAbility
 	dbw MOLD_BREAKER, MoldBreakerAbility
@@ -232,6 +233,15 @@ WeatherAbility:
 	ld de, HAIL
 	farcall PlayBattleAnimDE
 	farcall BattleCommand_starthail
+	jmp EndAbility
+
+HarbingerAbility:
+	ld a, [wBattleWeather]
+	cp WEATHER_TWILIGHT
+	ret z ; don't re-activate it
+
+	call BeginAndShowUserAbility
+	farcall StartTwilight
 	jmp EndAbility
 
 IntimidateAbility:

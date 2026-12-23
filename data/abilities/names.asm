@@ -185,6 +185,8 @@ AbilityNames:
 	dw Protean
 	dw BattleRush
 	dw EmergencyExit
+	dw Harbinger
+	dw RegalShield
 	assert_table_length NUM_ABILITIES
 
 NoAbility:       rawchar "---@"
@@ -372,3 +374,5 @@ PunkRock:         rawchar "Punk Rock@"
 Protean:          rawchar "Protean@"
 BattleRush:       rawchar "Battle Rush@"
 EmergencyExit:    rawchar "Emergency Exit@"
+Harbinger:        rawchar "Harbinger@"
+RegalShield:      rawchar "Regal Shield@"

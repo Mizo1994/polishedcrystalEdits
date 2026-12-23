@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F12_5, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for DRACONEON, MARVEL_SCALE, UNNERVE, BERSERK
+	abilities_for DRACONEON, UNNERVE, HARBINGER, REGAL_SHIELD
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 

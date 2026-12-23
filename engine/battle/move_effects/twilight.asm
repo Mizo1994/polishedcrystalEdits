@@ -1,3 +1,21 @@
+StartTwilightEffect:
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_TWILIGHT_NIGHT
+	jr nz, NightDazeTwilight
+	; fallthrough
+TwilightNightEffect:
+; Always starts Twilight, and fails if it's up already.
+	ld a, [wBattleWeather]
+	cp WEATHER_TWILIGHT
+	jr z, .failed
+	call SetTwilight
+	farcall AnimateCurrentMove
+	ld hl, TwilightFellText
+	jmp StdBattleTextbox
+.failed
+	farjp BattleEffect_ButItFailed
+
 NightDazeTwilight:
 ; Night Daze's second added effect: maybe starts Twilight, unless it's up already.
 ; Works even if the target fainted, has a Substitute, or is immune to added effects.
@@ -26,16 +44,20 @@ StartTwilight:
 	ld a, [wBattleWeather]
 	cp WEATHER_TWILIGHT
 	ret z
-	ld a, WEATHER_TWILIGHT
-	ld [wBattleWeather], a
-	ld a, TWILIGHT_TURNS
-	ld [wWeatherCount], a
+	call SetTwilight
 	xor a
 	ld [wNumHits], a
 	ld de, ANIM_TWILIGHT
 	farcall PlayBattleAnimDE
 	ld hl, TwilightFellText
 	jmp StdBattleTextbox
+
+SetTwilight:
+	ld a, WEATHER_TWILIGHT
+	ld [wBattleWeather], a
+	ld a, TWILIGHT_TURNS
+	ld [wWeatherCount], a
+	ret
 
 CheckTwilightBlocksMove::
 ; Returns carry if the current move is a Fairy-type attack and Twilight is up.

@@ -2738,8 +2738,11 @@ BattleCommand_failuretext:
 
 CheckDisguiseBreak:
 ; If the opponent is an intact Mimikyu with Disguise, the hit only busts the
-; disguise and deals 1/8 max HP. Returns c if the hit was absorbed this way.
+; disguise and deals 1/8 max HP. Regal Shield's barrier does the same.
+; Returns c if the hit was absorbed this way.
 	call GetOpponentIgnorableAbility
+	cp REGAL_SHIELD
+	jr z, .RegalShield
 	cp DISGUISE
 	jr nz, .no
 	ld hl, wBattleMonSpecies
@@ -2758,6 +2761,22 @@ CheckDisguiseBreak:
 	or MIMIKYU_BUSTED_FORM
 	ld [hl], a
 	farcall BeginAndShowOpponentAbility
+	call .TakeEighthMaxHP
+	call SwitchTurn
+	call BattleCommand_lowersubnoanim
+	call SwitchTurn
+	ld hl, DisguiseBustedText
+.done
+	call StdBattleTextbox
+	farcall EndAbility
+	scf
+	ret
+
+.no
+	and a
+	ret
+
+.TakeEighthMaxHP:
 	ld hl, wBattleMonMaxHP
 	call GetOpponentMonAttr
 	ld a, [hli]
@@ -2777,19 +2796,42 @@ endr
 	ld [hli], a
 	ld [hl], c
 	call TakeDamage
-	call BattleCommand_applydamage.damage_taken
-	call SwitchTurn
-	call BattleCommand_lowersubnoanim
-	call SwitchTurn
-	ld hl, DisguiseBustedText
-	call StdBattleTextbox
-	farcall EndAbility
-	scf
-	ret
+	jmp BattleCommand_applydamage.damage_taken
 
-.no
+.RegalShield:
+; Like Disguise, but for any species, and the barrier is tracked per party mon
+; since there is no form to change. It stays broken for the whole battle.
+	ldh a, [hBattleTurn]
 	and a
-	ret
+	ld hl, wEnemyRegalShieldBroken
+	ld a, [wCurOTMon]
+	jr z, .got_side
+	ld hl, wPlayerRegalShieldBroken
+	ld a, [wCurBattleMon]
+.got_side
+	ld b, a
+	inc b
+	ld a, 1
+.shift
+	dec b
+	jr z, .got_mask
+	add a
+	jr .shift
+.got_mask
+	ld b, a
+	and [hl]
+	jr nz, .no
+	ld a, b
+	or [hl]
+	ld [hl], a
+	xor a
+	ld [wNumHits], a ; the move's hit sound and shake already played
+	ld de, ANIM_REGAL_SHIELD_BREAK
+	farcall PlayBattleAnimDE
+	farcall BeginAndShowOpponentAbility
+	call .TakeEighthMaxHP
+	ld hl, RegalShieldBrokenText
+	jr .done
 
 BattleCommand_applydamage:
 ; b is set to an endure flag as follows:

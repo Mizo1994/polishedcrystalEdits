@@ -2,7 +2,7 @@ BattleCommand_roar:
 	farjp _BattleCommand_roar
 
 BattleCommand_starttwilight:
-	farjp NightDazeTwilight
+	farjp StartTwilightEffect
 
 BattleCommand_stormrain:
 	farjp StormFrontRain

@@ -3131,7 +3131,7 @@ BattleAnim2_Covet:
 
 BattleAnim2_Twilight:
 	; Twilight starting: night falls, and stars come out across the sky around a
-	; blood-red moon
+	; blood-red moon. They are spaced out to stay under the sprite limit.
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_RED
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_VERY_BRIGHT
 	anim_2gfx ANIM_GFX_MOON, ANIM_GFX_SHINE
@@ -3142,14 +3142,14 @@ BattleAnim2_Twilight:
 .stars
 	anim_sound 0, 0, SFX_SHINE
 	anim_obj ANIM_OBJ_GLIMMER, 28, 36, $0
-	anim_wait 6
+	anim_wait 9
 	anim_obj ANIM_OBJ_GLIMMER, 124, 28, $0
-	anim_wait 6
+	anim_wait 9
 	anim_obj ANIM_OBJ_GLIMMER, 60, 56, $0
-	anim_wait 6
+	anim_wait 9
 	anim_obj ANIM_OBJ_GLIMMER, 148, 60, $0
-	anim_wait 6
-	anim_loop 3, .stars
+	anim_wait 9
+	anim_loop 2, .stars
 	anim_wait 24
 	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
 	anim_wait 24
@@ -3185,33 +3185,93 @@ BattleAnim2_NightDaze:
 	anim_sound 0, 0, SFX_SHINE
 	anim_obj ANIM_OBJ_GLIMMER, 46, 84, $0
 	anim_wait 32
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $3c, $2, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $48, $2, $0
 	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
 	anim_sound 0, 1, SFX_FLASH ; as in Dazzling Gleam's impact
+	; spaced out: with the moon, a third glimmer would go over the sprite limit
 	anim_obj ANIM_OBJ_GLIMMER_RED, 132, 30, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_GLIMMER_RED, 158, 58, $0
-	anim_wait 5
+	anim_wait 9
 	anim_obj ANIM_OBJ_GLIMMER_RED, 136, 56, $0
-	anim_wait 5
+	anim_wait 9
+	anim_obj ANIM_OBJ_GLIMMER_RED, 158, 58, $0
+	anim_wait 9
 	anim_obj ANIM_OBJ_GLIMMER_RED, 110, 72, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_GLIMMER_RED, 150, 36, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_GLIMMER_RED, 126, 64, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_GLIMMER_RED, 132, 82, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_GLIMMER_RED, 108, 46, $0
-	anim_wait 5
+	anim_wait 9
 	anim_obj ANIM_OBJ_GLIMMER_RED, 140, 48, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_GLIMMER_RED, 154, 74, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_GLIMMER_RED, 114, 34, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_GLIMMER_RED, 124, 50, $0
-	anim_wait 5
+	anim_wait 9
+	anim_obj ANIM_OBJ_GLIMMER_RED, 150, 36, $0
+	anim_wait 9
+	anim_obj ANIM_OBJ_GLIMMER_RED, 108, 46, $0
+	anim_wait 9
+	anim_obj ANIM_OBJ_GLIMMER_RED, 128, 62, $0
+	anim_wait 9
+	anim_wait 16
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_wait 24
+	anim_clearobjs
+	anim_wait 1
+	anim_ret
+
+BattleAnim2_BloodMoon:
+	; Gigaton Hammer's slot for Blood Moon users: under a blood-red moon, the user
+	; gathers its red light and fires it as a beam that sets off red explosions
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_RED
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_SIGNAL_BEAM_RED
+	anim_4gfx ANIM_GFX_MOON, ANIM_GFX_CHARGE, ANIM_GFX_BEAM, ANIM_GFX_EXPLOSION
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_sound 0, 1, SFX_MOONLIGHT
+	anim_wait 16
+	anim_obj ANIM_OBJ_STILL_MOON, 90, 40, $0
+	anim_wait 40
+	; gather the moonlight
+	anim_sound 0, 0, SFX_CHARGE
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $0
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $8
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $10
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $18
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $20
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $28
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $30
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $38
+	anim_wait 64
+	anim_clearobjs
+	anim_obj ANIM_OBJ_STILL_MOON, 90, 40, $0
+	anim_wait 4
+	; the beam
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $4, $10
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 64, 92, $0
+	anim_wait 4
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 80, 84, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 96, 76, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 112, 68, $0
+	anim_obj ANIM_OBJ_BEAM_TIP, 126, 62, $0
+	anim_wait 40
+	; red explosions tear over the target, spaced out so that only one is full size at a
+	; time (with the moon, two would go over the sprite limit and be cut off)
+	anim_clearobjs
+	anim_obj ANIM_OBJ_STILL_MOON, 90, 40, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $4, $10
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION_RED, 132, 52, $0
+	anim_wait 10
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION_RED, 116, 38, $0
+	anim_wait 10
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION_RED, 150, 64, $0
+	anim_wait 10
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION_RED, 146, 36, $0
+	anim_wait 10
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION_RED, 120, 66, $0
+	anim_wait 10
 	anim_wait 16
 	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
 	anim_wait 24
@@ -5621,4 +5681,26 @@ BattleAnim2_LaughingGas:
 	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
 	anim_sound 0, 1, SFX_LAUGH
 	anim_wait 128
+	anim_ret
+
+BattleAnim2_RegalShieldBreak:
+	; Regal Shield taking a hit: a golden barrier lights up in front of the
+	; target, then shatters
+	anim_2gfx ANIM_GFX_REFLECT, ANIM_GFX_ICE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GLOW_YELLOW
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GLOW_YELLOW
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_SCREEN, 132, 52, $0
+	anim_wait 32
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $1
+	anim_sound 0, 1, SFX_GLASS_TING_2
+	anim_obj ANIM_OBJ_ICE_SPLASH, 128, 60, $28
+	anim_obj ANIM_OBJ_ICE_SPLASH, 128, 60, $9c
+	anim_obj ANIM_OBJ_ICE_SPLASH, 136, 44, $5c
+	anim_obj ANIM_OBJ_ICE_SPLASH, 136, 44, $e8
+	anim_obj ANIM_OBJ_ICE_SPLASH, 132, 52, $d0
+	anim_obj ANIM_OBJ_ICE_SPLASH, 116, 40, $5c
+	anim_obj ANIM_OBJ_ICE_SPLASH, 148, 40, $28
+	anim_wait 40
 	anim_ret

@@ -592,7 +592,7 @@ GetMoveDesc:
 .not_fake_tears
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer
-	; Gigaton Hammer's slot doubles as Meteor Assault and Rock Wrecker
+	; Gigaton Hammer's slot doubles as Meteor Assault, Rock Wrecker and Blood Moon
 	farcall GetGigatonHammerFormIndex
 	and a
 	ld hl, GigatonHammerDescription
@@ -600,7 +600,10 @@ GetMoveDesc:
 	dec a
 	ld hl, MeteorAssaultDescription
 	ret z
+	dec a
 	ld hl, RockWreckerDescription
+	ret z
+	ld hl, BloodMoonDescription
 	ret
 
 .not_gigaton_hammer
@@ -971,6 +974,17 @@ GetMoveDesc:
 	ret
 
 .not_belly_drum
+	cp SUNNY_DAY
+	jr nz, .not_sunny_day
+	; Sunny Day's slot doubles as Twilight Night
+	farcall GetSunnyDayFormIndex
+	and a
+	ld hl, SunnyDayDescription
+	ret z
+	ld hl, TwilightNightDescription
+	ret
+
+.not_sunny_day
 	cp MOONBLAST
 	jr nz, .not_moonblast
 	; Moonblast's slot doubles as Boil

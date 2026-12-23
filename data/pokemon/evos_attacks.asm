@@ -7784,6 +7784,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 1, LICK
+	learnset 1, HEALINGLIGHT ; Moonlight
 	learnset 1, FOCUS_ENERGY ; Fake Tears → egg move
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 1, WING_ATTACK ; Covet
@@ -7834,7 +7835,7 @@ endc
 	learnset 58, MOONBLAST
 	learnset 62, PSYSHOCK ; Night Daze (non-canon)
 	learnset 67, FOCUS_BLAST ; Hammer Arm → SV TM move
-	learnset 76, HYPER_BEAM ; Blood Moon → SV TM move
+	learnset 76, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; Blood Moon
 	learnset 85, GUNK_SHOT ; SV TM move
 
 	evos_attacks Sneasler
@@ -12270,6 +12271,7 @@ endc
 	learnset 25, FIRE_PUNCH_FIRE_FANG ; Fire Fang
 	learnset 29, DRAGON_DANCE
 	learnset 30, AURA_SPHERE ; Regal Burst (signature move)
+	learnset 33, HEALINGLIGHT ; Moonlight
 	learnset 33, SIGNAL_BEAM
 	learnset 35, SING_HYPNOSIS_SPORE ; Sing
 	learnset 35, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Dragon Cheer

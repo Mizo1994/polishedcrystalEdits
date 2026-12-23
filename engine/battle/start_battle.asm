@@ -244,6 +244,10 @@ ClearBattleRAM:
 	xor a
 	rst ByteFill
 
+	; Everyone's Regal Shield is intact
+	ld [wPlayerRegalShieldBroken], a
+	ld [wEnemyRegalShieldBroken], a
+
 	call ClearWindowData
 
 	ld hl, hBGMapAddress

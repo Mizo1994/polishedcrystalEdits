@@ -188,4 +188,6 @@
 	const PROTEAN
 	const BATTLE_RUSH
 	const EMERGENCY_EXIT
+	const HARBINGER
+	const REGAL_SHIELD
 DEF NUM_ABILITIES EQU const_value

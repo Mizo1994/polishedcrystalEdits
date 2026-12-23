@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for ABSOL, PRESSURE, SUPER_LUCK, MYSTIC_PRESENCE
+	abilities_for ABSOL, PRESSURE, SUPER_LUCK, HARBINGER
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 

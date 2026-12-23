@@ -27,7 +27,7 @@
 	const FLY           ; $13
 	const DAZZLINGLEAM  ; $14
 	const VOLT_SWITCH   ; $15
-	const GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; $16 (Meteor Assault or Rock Wrecker for some Pokemon)
+	const GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; $16 (Meteor Assault, Rock Wrecker or Blood Moon for some Pokemon)
 	const STOMP_DIRE_CLAW ; $17 (Stomp; Dire Claw for some Pokemon)
 	const DOUBLE_KICK   ; $18
 	const FLARE_BLITZ_WAVE_CRASH ; $19
@@ -246,7 +246,7 @@
 	const CROSS_CHOP    ; $ee
 	const AQUA_JET      ; $ef
 	const RAIN_DANCE    ; $f0
-	const SUNNY_DAY     ; $f1
+	const SUNNY_DAY     ; $f1 (Twilight Night for TwilightNightUsers)
 	const CRUNCH        ; $f2
 	const MIRROR_COAT   ; $f3
 	const NASTY_PLOT    ; $f4
@@ -321,6 +321,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_WAVE_CRASH         ; (Flare Blitz move ID, Wave Crash users)
 	const ANIM_METEOR_ASSAULT     ; (Gigaton Hammer move ID, Meteor Assault users)
 	const ANIM_ROCK_WRECKER       ; (Gigaton Hammer move ID, Rock Wrecker users)
+	const ANIM_BLOOD_MOON         ; (Gigaton Hammer move ID, Blood Moon users)
 	const ANIM_BULLET_PUNCH       ; (Ice Shard move ID, Bullet Punch users)
 	const ANIM_MACH_PUNCH         ; (Shadow Sneak move ID, Mach Punch users)
 	const ANIM_HYPER_FANG         ; (Iron Head move ID, Hyper Fang users)
@@ -358,7 +359,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_FIERY_WRATH        ; (Power Gem move ID, Fiery Wrath users)
 	const ANIM_COVET              ; (Wing Attack move ID, Covet users)
 	const ANIM_NIGHT_DAZE         ; (Psyshock move ID, Night Daze users)
-	const ANIM_TWILIGHT           ; Night Daze starting Twilight
+	const ANIM_TWILIGHT           ; Night Daze starting Twilight, and Twilight Night
 	const ANIM_FREEZING_GLARE     ; (Strange Steam move ID, Freeze Glare users)
 	const ANIM_THUNDER_KICK       ; (Play Rough move ID, Thunder Kick users)
 	const ANIM_TROP_KICK          ; (Dizzy Punch move ID, Trop Kick users)
@@ -415,6 +416,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_REGAL_BURST        ; (Aura Sphere move ID, Eevee and its evolutions)
 	const ANIM_STORM_FRONT        ; (Draining Kiss move ID, Storm Front users)
 	const ANIM_LAUGHING_GAS       ; (Bubble Beam move ID, Laughing Gas users)
+	const ANIM_REGAL_SHIELD_BREAK ; Regal Shield's barrier taking a hit
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

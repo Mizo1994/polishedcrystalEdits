@@ -48,6 +48,7 @@ MoonlightUsers:
 	dp BELLOSSOM
 	dp UMBREON
 	dp SYLVEON
+	dp DRACONEON
 	dp NOIBAT
 	dp NOIVERN
 	dp TEDDIURSA

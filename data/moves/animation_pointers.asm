@@ -317,6 +317,7 @@ endc
 	fardw2 BattleAnim2_WaveCrash
 	fardw2 BattleAnim2_MeteorAssault
 	fardw2 BattleAnim2_RockWrecker
+	fardw2 BattleAnim2_BloodMoon
 	fardw BattleAnim_BulletPunch
 	fardw BattleAnim_MachPunch
 	fardw BattleAnim_HyperFang
@@ -410,6 +411,7 @@ endc
 	fardw2 BattleAnim2_RegalBurst
 	fardw2 BattleAnim2_StormFront
 	fardw2 BattleAnim2_LaughingGas
+	fardw2 BattleAnim2_RegalShieldBreak
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

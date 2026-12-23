@@ -1094,6 +1094,11 @@ RockWreckerDescription:
 	next "No repeats."
 	done
 
+BloodMoonDescription:
+	text "A blood-red moon"
+	next "beam. No repeats."
+	done
+
 VineWhipDescription:
 	text "Whips the foe with"
 	next "slender vines."
@@ -1804,6 +1809,11 @@ LaughingGasDescription:
 PowerTrickDescription:
 	text "Swaps the user's"
 	next "Attack & Defense."
+	done
+
+TwilightNightDescription:
+	text "Starts Twilight"
+	next "for 5 turns."
 	done
 
 ArcaneBloomDescription:
