@@ -2274,6 +2274,14 @@ PowerTrick:
 	powertrick
 	endmove
 
+ArcaneBloom:
+; Roost's slot for Spellbind users
+	checkobedience
+	usedmovetext
+	doturn
+	arcanebloom
+	endmove
+
 Earthquake:
 	checkobedience
 	usedmovetext

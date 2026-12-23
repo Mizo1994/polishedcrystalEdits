@@ -21,6 +21,7 @@ HandleBetweenTurnEffects:
 	call HandleEndturnBlockA
 	call CheckFaint
 	ret c
+	farcall HandleArcaneBloom
 	; aqua ring
 	; ingrain
 	call HandleLeechSeed
@@ -505,9 +506,10 @@ HandleWish:
 	ld de, wEnemyWishHP
 .got_wish
 	ld a, [hl]
-	and a
+	and WISH_TURNS
 	ret z
 	dec [hl]
+	dec a
 	ret nz
 	call HasUserFainted
 	ret z

@@ -1816,6 +1816,7 @@ endc
 	learnset 30, PSYSHOCK
 	learnset 35, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 40, AMNESIA ; Spell Ward; new move
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Kadabra
 	evo_data EVOLVE_TRADE, LINKING_CORD, ALAKAZAM
@@ -1840,6 +1841,7 @@ endc
 	learnset 41, CALM_MIND
 	learnset 43, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Role Play → new move
 	learnset 46, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Alakazam
 	learnset 1, TRI_ATTACK ; RBY TM move
@@ -1865,6 +1867,7 @@ endc
 	learnset 43, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Role Play → new move
 	learnset 46, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 52, AURA_SPHERE
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Machop
 	evo_data EVOLVE_LEVEL, 28, MACHOKE
@@ -2899,6 +2902,7 @@ endc
 	learnset 53, NASTY_PLOT
 	learnset 57, PSYSHOCK
 	learnset 61, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Hypno
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move
@@ -2929,6 +2933,7 @@ endc
 	learnset 53, NASTY_PLOT
 	learnset 57, PSYSHOCK
 	learnset 61, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Krabby
 	evo_data EVOLVE_LEVEL, 28, KINGLER
@@ -3631,6 +3636,7 @@ endc
 	learnset 43, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Role Play → egg move
 	learnset 46, BATON_PASS
 	learnset 50, SAFEGUARD
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Scyther
 	evo_data EVOLVE_TRADE, METAL_COAT, SCIZOR
@@ -3689,6 +3695,7 @@ endc
 	learnset 55, PERISH_SONG
 	learnset 60, BLIZZARD
 	learnset 66, AURA_SPHERE
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Electabuzz
 	evo_data EVOLVE_TRADE, ELECTIRIZER, ELECTIVIRE
@@ -5745,6 +5752,7 @@ EvosAttacks2::
 	learnset 50, DAZZLINGLEAM ; Grudge → TM move
 	learnset 55, POWER_GEM
 	learnset 62, NASTY_PLOT ; egg move
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Unown
 	learnset 1, HIDDEN_POWER
@@ -6731,6 +6739,7 @@ evos_attacks Smeargle
 	learnset 44, PERISH_SONG
 	learnset 46, HYDRO_PUMP_ARMOR_CANNON ; Eerie Spell
 	learnset 48, BLIZZARD
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Elekid
 	evo_data EVOLVE_LEVEL, 30, ELECTABUZZ
@@ -7112,6 +7121,7 @@ evos_attacks Smeargle
 	learnset 50, DAZZLINGLEAM ; Grudge → TM move
 	learnset 55, POWER_GEM
 	learnset 62, NASTY_PLOT ; egg move
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Honchkrow
 	learnset 1, SUCKER_PUNCH
@@ -7181,6 +7191,7 @@ evos_attacks Smeargle
 	learnset 43, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Role Play → egg move
 	learnset 46, BATON_PASS
 	learnset 50, SAFEGUARD
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Happiny
 	evo_data EVOLVE_HOLDING, OVAL_STONE, TR_MORNDAY, CHANSEY
@@ -7705,6 +7716,7 @@ endc
 	learnset 44, ICE_BEAM ; Freeze-Dry → TR move
 	learnset 48, PSYCHIC_M
 	learnset 52, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Teeter Dance → egg move
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Wyrdeer
 	learnset 1, EXTRASENSORY ; evolution move
@@ -10243,6 +10255,7 @@ endc
 	learnset 43, AMNESIA ; Spell Ward; new move
 	learnset 46, CHARM
 	learnset 48, NASTY_PLOT
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Gothorita
 	evo_data EVOLVE_LEVEL, 41, GOTHITELLE
@@ -10267,6 +10280,7 @@ endc
 	learnset 46, AMNESIA ; Spell Ward; new move
 	learnset 50, CHARM
 	learnset 53, NASTY_PLOT
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Gothitelle
 	learnset 1, TACKLE_SCRATCH
@@ -10290,6 +10304,7 @@ endc
 	learnset 49, AMNESIA ; Spell Ward; new move
 	learnset 54, CHARM
 	learnset 59, NASTY_PLOT
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Venipede
 	evo_data EVOLVE_LEVEL, 22, WHIRLIPEDE
@@ -10811,6 +10826,7 @@ endc
 	learnset 40, PETAL_DANCE_AEROBLAST ; Heat Wave
 	learnset 41, PSYCHIC_M
 	learnset 45, FIRE_BLAST
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Braixen
 	evo_data EVOLVE_LEVEL, 36, DELPHOX
@@ -10834,6 +10850,7 @@ endc
 	learnset 46, PSYCHIC_M
 	learnset 48, HYDRO_PUMP_ARMOR_CANNON ; Eerie Spell
 	learnset 51, FIRE_BLAST
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Delphox
 	learnset 1, MYSTIC_FIRE
@@ -10860,6 +10877,7 @@ endc
 	learnset 51, TRICK_ROOM
 	learnset 57, FIRE_BLAST
 	learnset 62, OVERHEAT_LEAF_DRACO
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Fletchling
 	evo_data EVOLVE_LEVEL, 17, FLETCHINDER
@@ -11120,6 +11138,7 @@ endc
 	learnset 33, PSYCHIC_M
 	learnset 37, AMNESIA ; Spell Ward; new move
 	learnset 41, STRANGE_STEAM ; Freezing Glare (non-canon)
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Meowstic ; mostly support moves
 	learnset 1, TACKLE_SCRATCH
@@ -11144,6 +11163,7 @@ endc
 	learnset 40, TRICK_ROOM
 	learnset 44, WISH ; non-canon; Espurr egg move
 	learnset 46, STRANGE_STEAM ; Freezing Glare (non-canon)
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks MeowsticFemale ; mostly attacks
 	learnset 1, TACKLE_SCRATCH
@@ -11168,6 +11188,7 @@ endc
 	learnset 46, STRANGE_STEAM ; Freezing Glare (non-canon)
 	learnset 48, THUNDERBOLT ; TM move
 	learnset 52, AMNESIA ; Spell Ward; new move
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Skrelp
 	evo_data EVOLVE_LEVEL, 48, DRAGALGE
@@ -11697,6 +11718,7 @@ endc
 	learnset 42, ENERGY_BALL ; new move
 	learnset 43, AMNESIA ; Spell Ward; new move
 	learnset 45, MOONBLAST ; Healing Wish → new move
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Hattrem
 	evo_data EVOLVE_LEVEL, 42, HATTERENE
@@ -11723,6 +11745,7 @@ endc
 	learnset 47, ENERGY_BALL ; new move
 	learnset 49, AMNESIA ; Spell Ward; new move
 	learnset 51, MOONBLAST ; Healing Wish → new move
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Hatterene
 	learnset 1, PSYCHO_CUT ; evolution move
@@ -11751,6 +11774,7 @@ endc
 	learnset 55, MOONBLAST ; Healing Wish → new move
 	learnset 60, POWER_WHIP_WOOD_HAMMER ; Power Whip (TR move)
 	learnset 64, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Magic Powder → TM move
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Toxel
 	evo_data EVOLVE_LEVEL, 30, TOXTRICITY ; Amped or Low Key, by nature
@@ -12745,6 +12769,7 @@ endc
 	learnset 53, LIGHT_SCREEN
 	learnset 55, WISH
 	learnset 58, THUNDER
+	learnset 70, ROOST ; Arcane Bloom; new move
 
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:

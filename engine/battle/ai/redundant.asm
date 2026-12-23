@@ -57,6 +57,7 @@ AI_Redundant:
 	dbw EFFECT_FAKE_OUT,      .FakeOut
 	dbw EFFECT_FIRST_IMPRESSION, .FakeOut
 	dbw EFFECT_STRENGTH_SAP,  .StrengthSap
+	dbw EFFECT_ARCANE_BLOOM,  .ArcaneBloom
 	dbw EFFECT_POWER_TRICK,   .PowerTrick
 	db -1
 
@@ -258,7 +259,7 @@ AI_Redundant:
 
 .Wish:
 	ld a, [wEnemyWishCount]
-	and a
+	and WISH_TURNS
 	jr z, .NotRedundant
 	jr .Redundant
 
@@ -345,6 +346,13 @@ AI_Redundant:
 	dec a
 	jr z, .Redundant
 	jr .NotRedundant
+
+.ArcaneBloom:
+	; using it again only heals
+	ld a, [wEnemyWishCount]
+	and WISH_ARCANE_BLOOM
+	jr z, .NotRedundant
+	jr .Roost
 
 .PowerTrick:
 	; only worth using to get a higher Attack

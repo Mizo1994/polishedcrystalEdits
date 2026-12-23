@@ -1117,6 +1117,17 @@ GetMoveDesc:
 	ret
 
 .not_amnesia
+	cp ROOST
+	jr nz, .not_roost
+	; Roost's slot doubles as Arcane Bloom
+	farcall GetRoarFormIndex ; Arcane Bloom users are the Spellbind users
+	and a
+	ld hl, RoostDescription
+	ret z
+	ld hl, ArcaneBloomDescription
+	ret
+
+.not_roost
 	cp TAILWIND
 	jr nz, .not_tailwind
 	; Tailwind's slot doubles as Magnet Rise

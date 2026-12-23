@@ -139,7 +139,7 @@
 	const ICICLE_SPEAR  ; $83 (Water Shuriken for WaterShurikenUsers)
 	const BULLDOZE      ; $84
 	const AMNESIA       ; $85 (Spell Ward for SpellbindUsers)
-	const ROOST         ; $86
+	const ROOST         ; $86 (Arcane Bloom for SpellbindUsers)
 	const TAUNT         ; $87 (new move; uses the old Fresh Snack slot, Fresh Snack is now FRESH_SNACK_RECOVER)
 	const HI_JUMP_KICK  ; $88
 	const WISH          ; $89 (was a free slot; Mirror Shot is now OCTAZOOKA_MIRROR_SHOT for Mirror Shot users)
@@ -409,6 +409,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_FREEZE_DRY         ; (Flamethrower move ID, Freeze-Dry users)
 	const ANIM_STEEL_EATER        ; (Extrasensory move ID, Steel Eater users)
 	const ANIM_CRYSTAL_BOLT       ; (Dream Eater move ID, Crystal Bolt users)
+	const ANIM_ARCANE_BLOOM       ; (Roost move ID, Spellbind users)
+	const ANIM_ARCANE_BLOOM_BOOST ; Arcane Bloom raising all stats
 	const ANIM_REGAL_BURST        ; (Aura Sphere move ID, Eevee and its evolutions)
 	const ANIM_STORM_FRONT        ; (Draining Kiss move ID, Storm Front users)
 
