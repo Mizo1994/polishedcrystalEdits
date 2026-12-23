@@ -12432,7 +12432,7 @@ endc
 	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Floaty Fall
 	learnset 37, SUCKER_PUNCH
 	learnset 39, FLASH_CANNON ; Splishy Splash
-	learnset 40, CRUNCH
+	learnset 40, SWAGGER
 	learnset 42, THUNDERBOLT
 	learnset 45, AGILITY_ROCK_POLISH
 	learnset 48, DARK_PULSE
