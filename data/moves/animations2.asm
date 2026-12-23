@@ -5320,12 +5320,11 @@ BattleAnim2_CrystalBolt:
 
 BattleAnim2_RegalFlare:
 	; Aura Sphere's slot for Eevee and its evolutions: proud blue flames and rising light
-	; surround the user, then a beam of dragon fire bursts into flames on the target
+	; surround the user, then a beam wrapped in flames bursts on the target
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_BLUE_FLAME
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BLUE_FLAME
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_BLUE_FLAME
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BLUE_FLAME
-	anim_2gfx ANIM_GFX_FIRE, ANIM_GFX_CHARGE
+	anim_3gfx ANIM_GFX_FIRE, ANIM_GFX_CHARGE, ANIM_GFX_BEAM
 	anim_bgeffect ANIM_BG_ALTERNATE_HUES, $0, $2, $0
 .aura
 	anim_sound 0, 0, SFX_EMBER
@@ -5337,15 +5336,30 @@ BattleAnim2_RegalFlare:
 	anim_loop 5, .aura
 	anim_wait 48
 	anim_clearobjs
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $38, $1, $0
-.beam
-	anim_sound 0, 0, SFX_AEROBLAST
-	anim_obj ANIM_OBJ_DRAGON_PULSE, 64, 88, $4
-	anim_wait 3
-	anim_obj ANIM_OBJ_DRAGONBREATH, 64, 88, $4
-	anim_wait 3
-	anim_loop 7, .beam
-	anim_wait 12
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $38, $2, $0
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 64, 92, $0
+	anim_wait 4
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 80, 84, $0
+	anim_obj ANIM_OBJ_BEAM_FLAME, 58, 78, $3
+	anim_wait 4
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 96, 76, $0
+	anim_obj ANIM_OBJ_BEAM_FLAME, 72, 106, $3
+	anim_wait 4
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 112, 68, $0
+	anim_obj ANIM_OBJ_BEAM_TIP, 126, 62, $0
+	anim_wait 2
+.beam_flames
+	anim_obj ANIM_OBJ_BEAM_FLAME, 58, 78, $3
+	anim_wait 7
+	anim_obj ANIM_OBJ_BEAM_FLAME, 72, 106, $3
+	anim_wait 7
+	anim_loop 2, .beam_flames
+	anim_wait 2
+	anim_clearobjs
 	anim_sound 0, 1, SFX_EGG_BOMB
 	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $0
 	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $8
