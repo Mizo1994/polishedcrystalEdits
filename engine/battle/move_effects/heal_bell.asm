@@ -7,6 +7,9 @@ BattleCommand_partnerhit:
 BattleCommand_partingshot:
 	farjp PartingShotEffect
 
+BattleCommand_coaching:
+	farjp CoachingEffect
+
 BattleCommand_strengthsap:
 	farjp StrengthSapEffect
 

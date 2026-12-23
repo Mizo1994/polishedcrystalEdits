@@ -2727,6 +2727,14 @@ PartingShot:
 	partingshot
 	endmove
 
+Coaching:
+; Teleport's slot for Coaching users
+	checkobedience
+	usedmovetext
+	doturn
+	coaching
+	endmove
+
 StrengthSap:
 ; Trick's slot for Strength Sap users
 	checkobedience

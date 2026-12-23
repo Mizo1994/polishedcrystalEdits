@@ -1799,6 +1799,7 @@ endc
 	learnset 1, GROWTH_WORK_UP
 	learnset 1, TAUNT
 	learnset 23, ICE_PUNCH_ICE_FANG
+	learnset 28, TELEPORT ; Coaching (TM move)
 	learnset 32, DYNAMICPUNCH
 	learnset 35, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 38, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
@@ -1884,6 +1885,7 @@ endc
 	learnset 25, SHADOW_SNEAK_MACH_PUNCH ; Vital Throw → egg move
 	learnset 27, ICE_SHARD_BULLET_PUNCH ; Wake-Up Slap → egg move
 	learnset 28, ROCK_SLIDE
+	learnset 29, TELEPORT ; Coaching (TM move)
 	learnset 31, THRASH ; Dual Chop → event move
 	learnset 33, CLOSE_COMBAT ; Submission → new move
 	learnset 35, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
@@ -1909,6 +1911,7 @@ endc
 	learnset 25, SHADOW_SNEAK_MACH_PUNCH ; Vital Throw → egg move
 	learnset 27, ICE_SHARD_BULLET_PUNCH ; Wake-Up Slap → egg move
 	learnset 28, ROCK_SLIDE
+	learnset 30, TELEPORT ; Coaching (TM move)
 	learnset 33, THRASH ; Dual Chop → event move
 	learnset 35, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 37, CLOSE_COMBAT ; Submission → new move
@@ -1935,6 +1938,7 @@ endc
 	learnset 25, SHADOW_SNEAK_MACH_PUNCH ; Vital Throw → egg move
 	learnset 27, ICE_SHARD_BULLET_PUNCH ; Wake-Up Slap → egg move
 	learnset 28, ROCK_SLIDE
+	learnset 30, TELEPORT ; Coaching (TM move)
 	learnset 33, THRASH ; Dual Chop → event move
 	learnset 35, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 37, CLOSE_COMBAT ; Submission → new move
@@ -3234,6 +3238,7 @@ endc
 	learnset 25, AERIAL_ACE ; Feint → new move
 	learnset 27, DIZZY_PUNCH ; Trop Kick (non-canon)
 	learnset 29, HI_JUMP_KICK
+	learnset 31, TELEPORT ; Coaching (TM move)
 	learnset 33, DOUBLE_TEAM ; Mind Reader → TM move
 	learnset 35, TAUNT
 	learnset 37, FORESIGHT
@@ -3260,6 +3265,7 @@ endc
 	learnset 26, SEISMIC_TOSS_NIGHT_SHADE ; Vacuum Wave → RBY TM move
 	learnset 28, TAUNT
 	learnset 31, FORESIGHT ; Quick Guard → new move
+	learnset 33, TELEPORT ; Coaching (TM move)
 	learnset 36, THUNDERPUNCH_THUNDER_FANG
 	learnset 36, ICE_PUNCH_ICE_FANG
 	learnset 36, FIRE_PUNCH_FIRE_FANG
@@ -6710,6 +6716,7 @@ evos_attacks Smeargle
 	learnset 19, RAPID_SPIN
 	learnset 24, FEINT_ATTACK ; Feint → new move
 	learnset 28, COUNTER
+	learnset 30, TELEPORT ; Coaching (TM move)
 	learnset 33, DOUBLE_KICK ; Triple Kick → similar move
 	learnset 37, AGILITY_ROCK_POLISH
 	learnset 38, DRILL_RUN
@@ -7677,6 +7684,7 @@ endc
 	learnset 20, FEINT_ATTACK ; Brutal Swing → similar move
 	learnset 21, ACID ; Air Cutter
 	learnset 25, PROTECT ; Detect → similar move
+	learnset 28, TELEPORT ; Coaching (TM move)
 	learnset 30, KNOCK_OFF
 	learnset 33, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 35, STEEL_WING_PSYSHIELD_BASH ; Defog → TM move
@@ -8159,6 +8167,7 @@ endc
 	learnset 20, ROCK_SMASH ; Brick Break
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, ICE_SHARD_BULLET_PUNCH ; Vacuum Wave → TM move
+	learnset 26, TELEPORT ; Coaching (TM move)
 	learnset 28, SCREECH
 	learnset 32, PROTECT
 	learnset 36, LOW_KICK ; Force Palm → new move
@@ -8186,6 +8195,7 @@ endc
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, CALM_MIND
 	learnset 24, FAKE_TEARS_METAL_SOUND ; Metal Sound
+	learnset 26, TELEPORT ; Coaching (TM move)
 	learnset 28, SCREECH
 	learnset 32, PROTECT
 	learnset 36, DOUBLE_KICK ; Bone Rush → new move
@@ -8774,6 +8784,7 @@ endc
 	learnset 20, BULK_UP
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 25, ENDURE
+	learnset 28, TELEPORT ; Coaching (TM move)
 	learnset 30, REVERSAL
 	learnset 32, STEEL_WING_PSYSHIELD_BASH
 	learnset 35, EXTREMESPEED
@@ -9394,6 +9405,7 @@ endc
 	learnset 12, DRAINING_KISS
 	learnset 18, PSYBEAM
 	learnset 25, CALM_MIND
+	learnset 28, TELEPORT ; Coaching (TM move)
 	learnset 30, PSYCHIC_M
 	learnset 32, PSYSHOCK
 	learnset 35, SWORDS_DANCE
@@ -10606,6 +10618,7 @@ endc
 	learnset 14, PECK
 	learnset 20, FIRE_SPIN_INFESTATION
 	learnset 25, QUICK_ATTACK
+	learnset 28, TELEPORT ; Coaching (TM move)
 	learnset 30, BULK_UP
 	learnset 35, SLASH
 	learnset 40, FIRE_PUNCH_FIRE_FANG
@@ -10622,6 +10635,7 @@ endc
 	learnset 14, PECK
 	learnset 20, FIRE_SPIN_INFESTATION
 	learnset 25, QUICK_ATTACK
+	learnset 28, TELEPORT ; Coaching (TM move)
 	learnset 30, BULK_UP
 	learnset 35, SLASH
 	learnset 36, ICICLE_CRASH ; Blaze Kick
@@ -11990,6 +12004,7 @@ endc
 	learnset 23, SPARK
 	learnset 25, SHADOW_SNEAK_MACH_PUNCH ; Mach Punch (egg move)
 	learnset 27, THUNDERPUNCH_THUNDER_FANG ; ThunderPunch (TM move)
+	learnset 29, TELEPORT ; Coaching (TM move)
 	learnset 32, BODY_SLAM ; Slam → similar move
 	learnset 36, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 38, ENCORE ; Entrainment → Encore
@@ -12014,6 +12029,7 @@ endc
 	learnset 25, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Arm Thrust → Comet Punch
 	learnset 27, SHADOW_SNEAK_MACH_PUNCH ; Mach Punch (egg move)
 	learnset 29, THUNDERPUNCH_THUNDER_FANG ; ThunderPunch (TM move)
+	learnset 31, TELEPORT ; Coaching (TM move)
 	learnset 33, BODY_SLAM ; Slam → similar move
 	learnset 36, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 39, ENCORE ; Entrainment → Encore
@@ -12371,6 +12387,7 @@ endc
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 32, DRAGON_CLAW
 	learnset 34, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
+	learnset 36, TELEPORT ; Coaching (TM move)
 	learnset 38, GROWL ; Noble Roar
 	learnset 44, DRAGON_DANCE
 	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
@@ -12393,6 +12410,7 @@ endc
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 32, DRAGON_CLAW
 	learnset 34, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
+	learnset 36, TELEPORT ; Coaching (TM move)
 	learnset 38, GROWL ; Noble Roar
 	learnset 44, DRAGON_DANCE
 	learnset 44, FOUL_PLAY ; Body Press (TM move)

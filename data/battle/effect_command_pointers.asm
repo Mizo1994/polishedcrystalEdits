@@ -167,6 +167,7 @@ BattleCommandPointers:
 	command toxicthread
 	command partnerhit
 	command partingshot
+	command coaching
 	command strengthsap
 	command powertrick
 	command arcanebloom

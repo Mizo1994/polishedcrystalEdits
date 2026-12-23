@@ -412,6 +412,7 @@ endc
 	fardw2 BattleAnim2_StormFront
 	fardw2 BattleAnim2_LaughingGas
 	fardw2 BattleAnim2_RegalShieldBreak
+	fardw2 BattleAnim2_Coaching
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

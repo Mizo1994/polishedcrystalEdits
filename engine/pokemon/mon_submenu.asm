@@ -162,12 +162,15 @@ GetMonSubmenuItems:
 	jr nc, .next
 	jr .add_item
 .not_fresh_snack
-	; Teleport is not a field move for Parting Shot users
+	; Teleport is not a field move for Parting Shot or Coaching users
 	cp TELEPORT
 	jr nz, .not_teleport
 	push bc
 	push hl
 	farcall CheckCurPartyMonIsPartingShotUser
+	jr c, .no_field_teleport
+	farcall CheckCurPartyMonIsCoachingUser
+.no_field_teleport
 	pop hl
 	pop bc
 	jr c, .next
