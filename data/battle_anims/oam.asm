@@ -329,6 +329,9 @@ BattleAnimOAMData:
 	battleanimoam $00,  6, .OAMData_DrumRoot      ; BATTLEANIMOAMSET_DRUM_ROOT_3
 	battleanimoam $00,  8, .OAMData_DrumRoot      ; BATTLEANIMOAMSET_DRUM_ROOT_4
 	battleanimoam $00, 10, .OAMData_DrumRoot      ; BATTLEANIMOAMSET_DRUM_ROOT_5
+	battleanimoam $00,  9, .OAMData_WaterShuriken ; BATTLEANIMOAMSET_WATER_SHURIKEN_1
+	battleanimoam $05,  9, .OAMData_WaterShuriken ; BATTLEANIMOAMSET_WATER_SHURIKEN_2
+	battleanimoam $0a,  9, .OAMData_WaterShuriken ; BATTLEANIMOAMSET_WATER_SHURIKEN_3
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
@@ -2201,3 +2204,15 @@ BattleAnimOAMData:
 	dbsprite   0,   3, 0, 0, $07, $0
 	dbsprite  -1,   4, 0, 0, $08, $0
 	dbsprite   0,   4, 0, 0, $09, $0
+
+.OAMData_WaterShuriken:
+; looks the same upside down, so five tiles are enough
+	dbsprite  -2,  -2, 4, 4, $00, $0
+	dbsprite  -1,  -2, 4, 4, $01, $0
+	dbsprite   0,  -2, 4, 4, $02, $0
+	dbsprite  -2,  -1, 4, 4, $03, $0
+	dbsprite  -1,  -1, 4, 4, $04, $0
+	dbsprite   0,  -1, 4, 4, $03, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -2,   0, 4, 4, $02, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -1,   0, 4, 4, $01, OAM_XFLIP | OAM_YFLIP
+	dbsprite   0,   0, 4, 4, $00, OAM_XFLIP | OAM_YFLIP

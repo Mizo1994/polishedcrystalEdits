@@ -136,7 +136,7 @@
 	const ICICLE_CRASH  ; $80 (Blaze Kick for BlazeKickUsers)
 	const SWIFT         ; $81
 	const IRON_HEAD_HYPER_FANG ; $82 (Hyper Fang for some Pokemon)
-	const ICICLE_SPEAR  ; $83
+	const ICICLE_SPEAR  ; $83 (Water Shuriken for WaterShurikenUsers)
 	const BULLDOZE      ; $84
 	const AMNESIA       ; $85 (Spell Ward for SpellbindUsers)
 	const ROOST         ; $86
@@ -400,6 +400,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SPARKLING_ARIA     ; (Bug Buzz move ID, Sparkling Aria users)
 	const ANIM_TORCH_SONG         ; (Fiery Dance move ID, Torch Song users)
 	const ANIM_DRUM_BEATING       ; (Leech Life move ID, Drum Beating users)
+	const ANIM_WATER_SHURIKEN     ; (Icicle Spear move ID, Water Shuriken users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

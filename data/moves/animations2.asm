@@ -4563,6 +4563,38 @@ BattleAnim2_TorchSong:
 	anim_wait 16
 	anim_ret
 
+BattleAnim2_WaterShuriken:
+	; Icicle Spear's slot for Water Shuriken users: each hit throws one spinning
+	; star of water that bursts on the target, alternating between two spots
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BUBBLE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
+	anim_3gfx ANIM_GFX_WATER_SHURIKEN, ANIM_GFX_BUBBLE, ANIM_GFX_HIT
+	anim_jumpif $1, .alternate
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_WATER_SHURIKEN, 64, 88, $88
+	anim_wait 17
+	anim_sound 0, 1, SFX_WATER_GUN
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 52, $0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 52, $28
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 52, $5c
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 52, $d0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 52, $e8
+	anim_wait 20
+	anim_ret
+
+.alternate
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_WATER_SHURIKEN, 56, 100, $88
+	anim_wait 18
+	anim_sound 0, 1, SFX_WATER_GUN
+	anim_obj ANIM_OBJ_HIT_YFIX, 130, 60, $0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 130, 60, $28
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 130, 60, $5c
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 130, 60, $d0
+	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 130, 60, $e8
+	anim_wait 20
+	anim_ret
+
 BattleAnim2_FlowerTrick:
 	; Feint Attack's slot for Flower Trick users: the user tosses a bouquet, the
 	; lights go down, and a spotlight falls on the target as it gets the flowers,

@@ -348,6 +348,11 @@ IcicleSpearDescription:
 	next "hit 2-6 times."
 	done
 
+WaterShurikenDescription:
+	text "Strikes first, and"
+	next "hits 2-6 times."
+	done
+
 RockBlastDescription:
 	text "Hurls boulders to"
 	next "hit 2-6 times."

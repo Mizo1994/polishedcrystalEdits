@@ -501,7 +501,7 @@ endc
 	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; SKELEDIRGE (Torch Song)
 	db NO_MOVE      ; FROAKIE
 	db NO_MOVE      ; FROGADIER
-	db NO_MOVE      ; GRENINJA
+	db ICICLE_SPEAR ; GRENINJA (Water Shuriken)
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

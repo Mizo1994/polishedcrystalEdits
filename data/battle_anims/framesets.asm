@@ -519,6 +519,11 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_DRUM_ROOT_3,  8, B_OAM_XFLIP
 	battleoamframe BATTLEANIMOAMSET_DRUM_ROOT_4,  8, B_OAM_XFLIP
 	battleoamframe BATTLEANIMOAMSET_DRUM_ROOT_5,  8, B_OAM_XFLIP
+	; Water Shuriken's, picked by BattleAnimFunction_WaterShuriken (see
+	; WATER_SHURIKEN_FRAME)
+	battleoamframe BATTLEANIMOAMSET_WATER_SHURIKEN_1,  8
+	battleoamframe BATTLEANIMOAMSET_WATER_SHURIKEN_2,  8
+	battleoamframe BATTLEANIMOAMSET_WATER_SHURIKEN_3,  8
 
 .Frameset_SmallRockStarHeart:
 	battleoamframe BATTLEANIMOAMSET_0F,  8

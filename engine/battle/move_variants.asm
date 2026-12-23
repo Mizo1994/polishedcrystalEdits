@@ -109,6 +109,7 @@ INCLUDE "data/pokemon/aromatherapy_users.asm"
 INCLUDE "data/pokemon/flower_trick_users.asm"
 INCLUDE "data/pokemon/sparkling_aria_users.asm"
 INCLUDE "data/pokemon/drum_beating_users.asm"
+INCLUDE "data/pokemon/water_shuriken_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -413,6 +414,13 @@ CheckUserIsThroatChopUser::
 ; Preserves bc, de and hl.
 	push hl
 	ld hl, ThroatChopUsers
+	jr _CheckMoveUserInList
+
+CheckUserIsWaterShurikenUser::
+; Carry if the Pokemon using the current move is a Water Shuriken user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, WaterShurikenUsers
 	jr _CheckMoveUserInList
 
 CheckUserIsSpiritBreakUser::
@@ -770,6 +778,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	call z, .DrumBeating
+	ld a, [wNamedObjectIndex]
+	cp ICICLE_SPEAR
+	call z, .WaterShuriken
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -1179,6 +1190,16 @@ AdjustBattleMoveType:
 	push de
 	lb de, EFFECT_SPEED_DOWN_HIT, 100
 	jp .SetEffect
+
+.WaterShuriken:
+; Icicle Spear's slot used as Water Shuriken: a weaker, special move. It also
+; strikes first (see GetMovePriority).
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], WATER_SHURIKEN_POWER
+	pop de
+	jp .NightShade ; special
 
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
@@ -1604,6 +1625,9 @@ MoveStatVariants:
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	dw DrumBeatingUsers
 	db GRASS, 0
+	db ICICLE_SPEAR
+	dw WaterShurikenUsers
+	db WATER, 100
 	db 0
 
 GetMoveVariantStats::
@@ -2517,13 +2541,17 @@ GetPlayerMoveDisplayCategory::
 ; Category icon shown for the move in wPlayerMoveStruct. Seismic Toss is
 ; shown as a special move for Night Shade users (damage is unaffected, since
 ; both are level-based) and Mystic Fire as a physical one for Spirit Break
-; users. Expects the player's turn. Preserves bc and hl.
+; users. Water Shuriken (Icicle Spear's slot) is special. Expects the player's
+; turn. Preserves bc and hl.
 	push bc
 	push hl
 	ld a, [wPlayerMoveStruct + MOVE_ANIM]
 	ld hl, NightShadeUsers
 	lb de, SEISMIC_TOSS_NIGHT_SHADE, SPECIAL
 	cp d
+	jr z, .check
+	ld hl, WaterShurikenUsers
+	cp ICICLE_SPEAR
 	jr z, .check
 	call GetSpiritBreakCategory
 	jr nz, .keep
@@ -2550,8 +2578,8 @@ GetPlayerMoveDisplayCategory::
 
 GetTempMonMoveCategory::
 ; a = category of [wCurMove] as shown for the Pokemon in wTempMon: special for
-; Night Shade users' Seismic Toss, physical for Spirit Break users' Mystic Fire
-; and Throat Chop users' Octazooka.
+; Night Shade users' Seismic Toss and Water Shuriken users' Icicle Spear, physical
+; for Spirit Break users' Mystic Fire and Throat Chop users' Octazooka.
 ; Preserves everything except a.
 	push bc
 	push de
@@ -2559,6 +2587,8 @@ GetTempMonMoveCategory::
 	ld a, [wCurMove]
 	ld e, SPECIAL
 	cp SEISMIC_TOSS_NIGHT_SHADE
+	jr z, .check
+	cp ICICLE_SPEAR
 	jr z, .check
 	; Stone Axe and Focus Punch, even with the physical/special split off
 	ld e, PHYSICAL
@@ -2718,6 +2748,9 @@ GetTempMonMovePower::
 	jr z, .variant
 	cp FEINT_ATTACK
 	ld b, FLOWER_TRICK_POWER
+	jr z, .variant
+	cp ICICLE_SPEAR
+	ld b, WATER_SHURIKEN_POWER
 	jr z, .variant
 	cp PETAL_DANCE_AEROBLAST
 	jr z, .petal_dance
@@ -3134,6 +3167,8 @@ MoveNameVariants:
 	dw SparklingAriaUsers, .SparklingAria
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	dw DrumBeatingUsers, .DrumBeating
+	db ICICLE_SPEAR
+	dw WaterShurikenUsers, .WaterShuriken
 	db 0
 
 .Transform:   db "Transform@"
@@ -3183,6 +3218,7 @@ MoveNameVariants:
 .FlowerTrick: db "FlowerTrick@"
 .SparklingAria: db "Sparkle Aria@"
 .DrumBeating: db "Drum Beating@"
+.WaterShuriken: db "Water Star@" ; shown under this name
 .ShadowBone:  db "Shadow Bone@"
 .ShackleShot: db "Shackle Shot@"
 .AquaCutter:  db "Aqua Cutter@"
@@ -3622,6 +3658,11 @@ GetIcicleCrashFormIndex::
 GetEmberFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Ember, 1 Powder Snow.
 	ld hl, PowderSnowUsers
+	jmp GetListMovesFormIndex
+
+GetIcicleSpearFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Icicle Spear, 1 Water Shuriken.
+	ld hl, WaterShurikenUsers
 	jmp GetListMovesFormIndex
 
 GetOctazookaFormIndex::
@@ -4235,6 +4276,10 @@ CheckBattleAnimSubstitution::
 	cp FEINT_ATTACK
 	ld de, ANIM_FLOWER_TRICK
 	ld hl, FlowerTrickUsers
+	jp z, .check_species_list
+	cp ICICLE_SPEAR
+	ld de, ANIM_WATER_SHURIKEN
+	ld hl, WaterShurikenUsers
 	jp z, .check_species_list
 	cp BUG_BUZZ
 	ld de, ANIM_SPARKLING_ARIA
