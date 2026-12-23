@@ -1145,6 +1145,11 @@ TeamStatusCuredText:
 	line "was cured!"
 	prompt
 
+TeamRegainedHealthText:
+	text "The team regained"
+	line "health!"
+	prompt
+
 BellChimedText:
 	text "A bell chimed!"
 	line ""

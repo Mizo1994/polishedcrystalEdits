@@ -45,6 +45,7 @@ AI_Redundant:
 	dbw EFFECT_TWILIGHT_NIGHT, .TwilightNight
 	dbw EFFECT_TELEPORT,      .Teleport
 	dbw EFFECT_COACHING,      .Coaching
+	dbw EFFECT_HEAL_BELL,     .HealBell
 	dbw EFFECT_HEALING_LIGHT, .HealingLight
 	dbw EFFECT_SWAGGER,       .Swagger
 	dbw EFFECT_FUTURE_SIGHT,  .FutureSight
@@ -166,7 +167,8 @@ AI_Redundant:
 .BatonPass:
 .Teleport:
 .Coaching:
-	; only useful if the enemy has another Pokemon to send in
+.HealBell:
+	; only useful if the enemy has another Pokemon to send in (or to heal)
 	call StackCallOpponentTurn
 	jr .check_others
 .Roar:

@@ -1434,13 +1434,13 @@ SleepTalkDescription:
 	done
 
 HealBellDescription:
-	text "Eliminates all"
-	next "status problems."
+	text "Heals team by 1/4,"
+	next "cures all status."
 	done
 
 AromatherapyDescription:
-	text "A soothing scent"
-	next "cures team status."
+	text "Scent heals team"
+	next "1/4, cures status."
 	done
 
 ReturnDescription:
