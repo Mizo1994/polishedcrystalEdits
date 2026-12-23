@@ -382,7 +382,7 @@ LoadMoveMenuMonMini:
 	; fallthrough
 _LoadMonMini:
 	push de
-	and SPECIESFORM_MASK
+	and SPECIESFORM_MASK | GENDER_MASK
 	ld [wCurIconForm], a
 	bit MON_IS_EGG_F, [hl]
 	ld a, [wTempIconSpecies]
@@ -437,7 +437,7 @@ InitPartyMenuMini:
 	ld a, [hl]
 	bit MON_IS_EGG_F, a
 	jr nz, .egg
-	and SPECIESFORM_MASK
+	and SPECIESFORM_MASK | GENDER_MASK
 	ld [wCurIconForm], a
 	ld de, MON_SPECIES - MON_FORM
 	add hl, de
@@ -521,7 +521,7 @@ FlyFunction_GetMonIcon:
 	push de
 	ld a, MON_FORM
 	call GetPartyParamLocationAndValue
-	and SPECIESFORM_MASK
+	and SPECIESFORM_MASK | GENDER_MASK
 	ld [wCurIconForm], a
 	ld de, MON_SPECIES - MON_FORM
 	add hl, de

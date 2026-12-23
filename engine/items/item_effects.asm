@@ -210,9 +210,9 @@ PokeBallEffect:
 	ld [wCurSpecies], a
 	ld [wCurPartySpecies], a
 	ld a, [wOTPartyMon1Form]
+	ld [wTempForm], a ; the gender picks the dex entry of gender-based forms
 	and SPECIESFORM_MASK
 	ld [wCurForm], a
-	ld [wTempForm], a
 	call GetBaseData
 
 	pop af

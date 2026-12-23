@@ -561,6 +561,7 @@ AnimationExtraPointers:
 	dw MagikarpRaindropAnimationExtra
 	dw MimikyuBustedAnimationExtra
 	dw LopunnyFemaleAnimationExtra
+	dw EeveeFemaleAnimationExtra
 
 	assert_table_length NUM_SPECIES + NUM_COSMETIC_FORMS
 

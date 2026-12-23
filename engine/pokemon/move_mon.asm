@@ -1272,7 +1272,6 @@ GivePoke::
 	ld a, [wCurForm]
 	bit MON_IS_EGG_F, a
 	jr nz, .done
-	and SPECIESFORM_MASK
 	ld b, a
 	ld a, [wCurPartySpecies]
 	ld c, a

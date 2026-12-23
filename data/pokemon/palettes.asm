@@ -1150,3 +1150,12 @@ INCLUDE "gfx/pokemon/pikachu_pop_star/shiny.pal"
 	assert_table_length NUM_EXT_POKEMON + 1
 
 endc
+
+EeveeFemalePalettes: ; see _GetMonPalettePointer
+if DEF(MONOCHROME)
+	MONOCHROME_RGB_TWO
+	MONOCHROME_RGB_TWO
+else
+INCLUDE "gfx/pokemon/eevee_female/normal.pal"
+INCLUDE "gfx/pokemon/eevee_female/shiny.pal"
+endc

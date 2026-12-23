@@ -550,6 +550,7 @@ endr
 
 	mini_icon Mimikyu ; Busted
 	mini_icon Lopunny ; Female
+	mini_icon EeveeFemale
 
 	assert_table_length NUM_SPECIES + NUM_COSMETIC_FORMS
 
