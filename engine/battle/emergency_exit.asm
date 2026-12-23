@@ -45,8 +45,7 @@ CanEmergencyExit:
 	jr z, .half_or_less
 	jr nc, .no
 .half_or_less
-	ld a, [wBattleMode]
-	dec a
+	call CheckWildEnemyTurn
 	jr z, .wild
 	farcall CheckAnyOtherAliveMons
 	jr z, .no
@@ -114,9 +113,8 @@ HandleEmergencyExits:
 	call DelayFrames
 	farcall EndAbility
 
-	ld a, [wBattleMode]
-	dec a
-	jr z, .wild
+	call CheckWildEnemyTurn
+	jr z, .wild_flees
 
 	; Switch as the target, because a lone SWITCH_DEFERRED means Teleport.
 	ld a, 1 << SWITCH_DEFERRED | 1 << SWITCH_TARGET
@@ -127,23 +125,16 @@ HandleEmergencyExits:
 	xor a
 	ret
 
-.wild
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .player_flees
+.wild_flees
 	farcall WildFled_EnemyFled_LinkBattleCanceled
 	xor a
 	ret
 
-.player_flees
-	call UpdateBattleMonInParty
-	farcall SetBattleDraw
-	ld hl, FledFromBattleText
-	call StdBattleTextbox
-	farcall StopDangerSound
-	ld de, SFX_RUN
-	call PlaySFX
-	ld a, 1
-	ld [wBattleEnded], a
-	xor a
+CheckWildEnemyTurn:
+; Returns z if the user is a wild Pokémon, which flees instead of switching out.
+	ldh a, [hBattleTurn]
+	xor 1
+	ret nz
+	ld a, [wBattleMode]
+	dec a
 	ret
