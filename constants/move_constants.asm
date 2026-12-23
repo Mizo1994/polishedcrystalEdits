@@ -423,6 +423,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_TAIL_SLAP          ; (Double Slap move ID, Tail Slap users)
 	const ANIM_GRUDGE             ; (Shell Smash move ID, Grudge users)
 	const ANIM_UNDER_GRUDGE       ; Grudge taking PP at the end of a turn
+	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

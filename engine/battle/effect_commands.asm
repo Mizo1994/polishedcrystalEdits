@@ -6454,7 +6454,7 @@ FinishConfusingTarget:
 	; fallthrough
 FinishConfusingTargetAnim:
 ; parameter hl: contains pointer to text box
-	ld de, ANIM_CONFUSED
+	farcall GetTargetConfusionAnim
 	call PlayOpponentBattleAnim
 
 	call StdBattleTextbox

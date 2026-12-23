@@ -59,9 +59,23 @@ HandleConfusionTurn::
 	call StdBattleTextbox
 	xor a
 	ld [wNumHits], a
-	ld de, ANIM_CONFUSED
+	call GetUserConfusionAnim
 	farcall FarPlayBattleAnimation
 	scf
+	ret
+
+GetTargetConfusionAnim::
+; Like GetUserConfusionAnim, but for the target.
+	call SwitchTurn
+	call GetUserConfusionAnim
+	jmp SwitchTurn
+
+GetUserConfusionAnim:
+; Return the animation of the user being confused or dazzled in de. Preserves bc and hl.
+	call CheckUserIsDazzled
+	ld de, ANIM_CONFUSED
+	ret nc
+	ld de, ANIM_DAZZLED
 	ret
 
 CureUserConfusion::

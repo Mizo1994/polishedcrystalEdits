@@ -4037,6 +4037,25 @@ BattleAnim2_Dazzle:
 	anim_wait 24
 	anim_ret
 
+BattleAnim2_Dazzled:
+	; Confusion's ducks circle the dazzled Pokemon (the user of this animation)
+	; while lights sparkle around it
+	anim_2gfx ANIM_GFX_STATUS, ANIM_GFX_SHINE
+	anim_sound 0, 0, SFX_KINESIS
+	anim_obj ANIM_OBJ_CHICK,   5, 4,   7, 0, $15
+	anim_obj ANIM_OBJ_CHICK,   5, 4,   7, 0, $aa
+	anim_obj ANIM_OBJ_CHICK,   5, 4,   7, 0, $bf
+.loop
+	; one glimmer at a time, to fit in OAM along with the ducks
+	anim_obj ANIM_OBJ_GLIMMER, 24, 72, $0
+	anim_wait 16
+	anim_obj ANIM_OBJ_GLIMMER, 60, 100, $0
+	anim_wait 16
+	anim_obj ANIM_OBJ_GLIMMER, 64, 68, $0
+	anim_wait 16
+	anim_loop 2, .loop
+	anim_ret
+
 BattleAnim2_TailSlap:
 	; Double Slap's slot for Tail Slap users: the user swings its tail, which hits
 	; the target from alternating sides
