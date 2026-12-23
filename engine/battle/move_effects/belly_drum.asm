@@ -13,7 +13,7 @@ BattleCommand_bellydrum:
 
 	call AnimateCurrentMove
 	call GetHalfMaxHP
-	farcall SubtractHPFromUser
+	farcall SubtractHPFromUser_NotDamage
 	call UpdateUserInParty
 	call GetTrueUserIgnorableAbility
 	cp CONTRARY

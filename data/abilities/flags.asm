@@ -200,4 +200,5 @@ AbilityFlags:
 	abilflag PUNK_ROCK, IGNORABLE
 	abilflag PROTEAN
 	abilflag BATTLE_RUSH
+	abilflag EMERGENCY_EXIT
 	assert_table_length NUM_ABILITIES

@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for GOLISOPOD, QUICK_DRAW, QUICK_DRAW, QUICK_DRAW
+	abilities_for GOLISOPOD, EMERGENCY_EXIT, EMERGENCY_EXIT, TOUGH_CLAWS
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_BUG, EGG_WATER_3 ; egg groups
 

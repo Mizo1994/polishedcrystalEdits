@@ -21,7 +21,7 @@ PutCurseOnOpponentSide:
 	ld [wBattleAnimParam], a
 	farcall AnimateCurrentMove
 	call GetHalfMaxHP
-	farcall SubtractHPFromUser
+	farcall SubtractHPFromUser_NotDamage
 	call UpdateUserInParty
 
 	; the text names the opponent's side

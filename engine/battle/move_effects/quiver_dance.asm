@@ -87,7 +87,7 @@ BattleCommand_quiverdance:
 	ld a, 1
 	ld [wAlreadyExecuted], a
 	call GetQuarterMaxHP
-	farcall SubtractHPFromUser
+	farcall SubtractHPFromUser_NotDamage
 	call UpdateUserInParty
 	ld hl, DragonCheerText
 	call StdBattleTextbox

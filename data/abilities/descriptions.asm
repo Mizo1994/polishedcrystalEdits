@@ -184,6 +184,7 @@ AbilityDescriptions:
 	dw PunkRockDescription
 	dw ProteanDescription
 	dw BattleRushDescription
+	dw EmergencyExitDescription
 	assert_table_length NUM_ABILITIES
 
 NoAbilityDescription:
@@ -1082,4 +1083,9 @@ ProteanDescription:
 BattleRushDescription:
 	text "KOs randomly boost"
 	next "Attack or Sp.Atk."
+	done
+
+EmergencyExitDescription:
+	text "Switches out when"
+	next "HP falls to half."
 	done

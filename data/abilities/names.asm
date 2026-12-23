@@ -184,6 +184,7 @@ AbilityNames:
 	dw PunkRock
 	dw Protean
 	dw BattleRush
+	dw EmergencyExit
 	assert_table_length NUM_ABILITIES
 
 NoAbility:       rawchar "---@"
@@ -370,3 +371,4 @@ Sustainability:   rawchar "Sustainability@"
 PunkRock:         rawchar "Punk Rock@"
 Protean:          rawchar "Protean@"
 BattleRush:       rawchar "Battle Rush@"
+EmergencyExit:    rawchar "Emergency Exit@"

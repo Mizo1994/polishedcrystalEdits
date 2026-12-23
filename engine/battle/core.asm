@@ -219,7 +219,9 @@ BattleTurn:
 	and a
 	ret nz
 
+	farcall PrepareEmergencyExit
 	call DeferredSwitch
+	farcall HandleEmergencyExits
 	call ResetAbilityIgnorance
 
 	ld a, [wBattleEnded]
@@ -1918,6 +1920,20 @@ SubtractHPFromUser_OverrideFaintOrder:
 .did_not_faint
 	jmp PopBCDEHL
 
+SubtractHPFromUser_NotDamage:
+; For HP the user pays or loses without being damaged (Substitute, Belly Drum,
+; Pain Split...), which doesn't trigger Emergency Exit.
+	call SubtractHPFromUser
+	; fallthrough
+CancelEmergencyExit:
+; Preserves bc, de and hl.
+	push hl
+	ld a, BATTLE_VARS_SUBSTATUS1
+	call GetBattleVarAddr
+	res SUBSTATUS_EMERGENCY_EXIT, [hl]
+	pop hl
+	ret
+
 SubtractHPFromUser_SkipItems:
 ; Self-damage from confusion should not trigger Berry consumption.
 	push de
@@ -2021,6 +2037,7 @@ HandleUserHealingItems:
 _SubtractHP:
 ; Subtracts HP. If HP drops to zero, marks this Pokémon as first fainted mon.
 	call .do_subtract
+	call .check_emergency_exit
 	ld a, [hli]
 	or [hl]
 	push af
@@ -2034,6 +2051,38 @@ _SubtractHP:
 	ldh a, [hBattleTurn]
 	inc a
 	ld [hl], a
+	ret
+
+.check_emergency_exit
+; Mark the user if its HP just went from over half to half or less.
+	push hl
+	push bc
+	ld hl, wHPBuffer1
+	ld a, [hli]
+	ld b, [hl]
+	ld c, a
+	srl b
+	rr c
+	ld hl, wHPBuffer3
+	ld a, c
+	sub [hl]
+	inc hl
+	ld a, b
+	sbc [hl]
+	jr c, .emergency_exit_done ; still over half
+	ld hl, wHPBuffer2
+	ld a, c
+	sub [hl]
+	inc hl
+	ld a, b
+	sbc [hl]
+	jr nc, .emergency_exit_done ; already was at half or less
+	ld a, BATTLE_VARS_SUBSTATUS1
+	call GetBattleVarAddr
+	set SUBSTATUS_EMERGENCY_EXIT, [hl]
+.emergency_exit_done
+	pop bc
+	pop hl
 	ret
 
 .do_subtract

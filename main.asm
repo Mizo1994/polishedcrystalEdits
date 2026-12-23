@@ -195,6 +195,11 @@ INCLUDE "engine/battle/move_effects/trick_room_effect.asm"
 INCLUDE "engine/battle/move_effects/ghost_curse.asm"
 
 
+SECTION "Emergency Exit", ROMX
+
+INCLUDE "engine/battle/emergency_exit.asm"
+
+
 SECTION "Enemy Trainers", ROMX
 
 INCLUDE "engine/battle/ai/items.asm"
