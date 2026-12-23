@@ -3,5 +3,11 @@
 ; even from TM11.
 
 TwilightNightUsers:
-	; no users yet
+	dp TEDDIURSA
+	dp URSARING
+	dp URSALUNA
+	dp ABSOL
+	dp UMBREON
+	dp ZORUA
+	dp ZOROARK
 	dw 0

@@ -5657,6 +5657,7 @@ endc
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
 	learnset 43, MYSTIC_FIRE
 	learnset 45, MEAN_LOOK_SPIDER_WEB ; Guard Swap → Mean Look
+	learnset 47, SUNNY_DAY ; Twilight Night
 	learnset 49, SNARL
 
 	end_evos_attacks
@@ -6217,6 +6218,7 @@ endc
 	learnset 43, REST
 	learnset 43, CRUNCH ; Snore → egg move
 	learnset 44, CEASELESS_EDGE_STONE_AXE ; Focus Punch
+	learnset 45, SUNNY_DAY ; Twilight Night
 	learnset 50, THRASH
 	learnset 57, CLOSE_COMBAT ; Fling → new move
 	learnset 64, DOUBLE_EDGE ; new move
@@ -6243,6 +6245,7 @@ endc
 	learnset 34, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 38, SCARY_FACE_STRING_SHOT
 	learnset 41, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
+	learnset 45, SUNNY_DAY ; Twilight Night
 	learnset 47, REST
 	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 49, CRUNCH ; Snore → egg move
@@ -7807,6 +7810,7 @@ endc
 	learnset 38, SCARY_FACE_STRING_SHOT
 	learnset 41, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 44, FOUL_PLAY ; Body Press (TM move)
+	learnset 45, SUNNY_DAY ; Twilight Night
 	learnset 47, REST
 	learnset 49, EARTHQUAKE ; High Horsepower → TM move
 	learnset 52, CEASELESS_EDGE_STONE_AXE ; Focus Punch
@@ -7837,6 +7841,7 @@ endc
 	learnset 36, FOUL_PLAY ; Body Press (TM move)
 	learnset 38, SCARY_FACE_STRING_SHOT
 	learnset 43, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Lumina Crash
+	learnset 45, SUNNY_DAY ; Twilight Night
 	learnset 47, REST
 	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 49, EARTH_POWER
@@ -8234,6 +8239,7 @@ endc
 	learnset 46, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 47, FOUL_PLAY ; tutor move
 	learnset 49, PROTECT ; Detect → Protect
+	learnset 50, SUNNY_DAY ; Twilight Night
 	learnset 52, NIGHT_SLASH
 	learnset 55, CEASELESS_EDGE_STONE_AXE ; Ceaseless Edge (non-canon)
 	learnset 57, SWAGGER ; Me First → Swagger
@@ -9501,6 +9507,7 @@ endc
 	learnset 32, AGILITY_ROCK_POLISH
 	learnset 36, SHADOW_BALL
 	learnset 39, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
+	learnset 41, SUNNY_DAY ; Twilight Night
 	learnset 44, NASTY_PLOT
 	learnset 46, FOUL_PLAY
 	learnset 48, EXTRASENSORY
@@ -9522,6 +9529,7 @@ endc
 	learnset 32, SUBSTITUTE
 	learnset 36, SHADOW_BALL
 	learnset 39, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
+	learnset 41, SUNNY_DAY ; Twilight Night
 	learnset 44, NASTY_PLOT
 	learnset 46, FOUL_PLAY
 	learnset 48, EXTRASENSORY
