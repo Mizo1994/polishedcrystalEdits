@@ -3160,7 +3160,7 @@ BattleAnim2_Twilight:
 BattleAnim2_NightDaze:
 	; Psyshock's slot for Night Daze users: night falls under a blood-red
 	; moon, the user glimmers in its light, and then red glimmers surround
-	; the target and strike it over and over
+	; the target and strike it in two rounds
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_RED
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_VERY_BRIGHT
 	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_BULK_UP ; the red glimmers
@@ -3185,7 +3185,7 @@ BattleAnim2_NightDaze:
 	anim_sound 0, 0, SFX_SHINE
 	anim_obj ANIM_OBJ_GLIMMER, 46, 84, $0
 	anim_wait 32
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $b4, $2, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $78, $2, $0
 	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
 .strike
 	anim_sound 0, 1, SFX_OUTRAGE
@@ -3214,7 +3214,7 @@ BattleAnim2_NightDaze:
 	anim_wait 5
 	anim_obj ANIM_OBJ_GLIMMER_RED, 124, 50, $0
 	anim_wait 5
-	anim_loop 3, .strike
+	anim_loop 2, .strike
 	anim_wait 16
 	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
 	anim_wait 24
