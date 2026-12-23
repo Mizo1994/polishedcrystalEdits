@@ -1298,11 +1298,13 @@ endr
 
 .reset_used_moves_done
 	; for non-baton pass, just reset everything
+	; (Foresight wears off even with Baton Pass)
+	ld a, BATTLE_VARS_SUBSTATUS1
+	call GetBattleVarAddr
+	res SUBSTATUS_IDENTIFIED, [hl]
 	ld a, [wDeferredSwitch]
 	bit SWITCH_BATON_PASS, a
 	jr nz, .volatile_done
-	ld a, BATTLE_VARS_SUBSTATUS1
-	call GetBattleVarAddr
 	xor a
 	ld [hli], a
 	ld [hli], a
