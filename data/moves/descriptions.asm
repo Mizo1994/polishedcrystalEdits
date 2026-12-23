@@ -348,6 +348,11 @@ IcicleSpearDescription:
 	next "hit 2-6 times."
 	done
 
+AirCutterDescription:
+	text "Slicing wind with a"
+	next "high crit ratio."
+	done
+
 WaterShurikenDescription:
 	text "Strikes first, and"
 	next "hits 2-6 times."
@@ -1164,6 +1169,11 @@ SurfDescription:
 HydroPumpDescription:
 	text "A powerful blast"
 	next "of water."
+	done
+
+EerieSpellDescription:
+	text "Cuts 3 PP from the"
+	next "foe's last move."
 	done
 
 ArmorCannonDescription:

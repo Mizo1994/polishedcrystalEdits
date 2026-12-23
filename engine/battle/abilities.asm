@@ -1006,7 +1006,8 @@ CheckNullificationAbilities:
 	ret
 
 .wind_rider
-	; AncientPower's slot is a wind move only as Silver Wind or Ominous Wind
+	; AncientPower's slot is a wind move only as Silver Wind or Ominous Wind, and
+	; Acid's only as Air Cutter
 	farcall CheckUserMoveIsWindVariant
 	jr c, .ability_ok
 	ld hl, WindMoves
@@ -2204,8 +2205,8 @@ INCLUDE "data/moves/punching_moves.asm"
 
 SharpnessAbility:
 ; 150% damage for slicing moves (and Leech Life's slot for BitterBladeUsers,
-; Stomp's for DireClawUsers, Crabhammer's for AquaCutterUsers, Drill Peck's
-; for LeafBladeUsers)
+; Stomp's for DireClawUsers, Crabhammer's for AquaCutterUsers, Acid's for
+; AirCutterUsers, Drill Peck's for LeafBladeUsers)
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	ld hl, BitterBladeUsers
@@ -2216,6 +2217,9 @@ SharpnessAbility:
 	jr z, .check_users
 	ld hl, AquaCutterUsers
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	jr z, .check_users
+	ld hl, AirCutterUsers
+	cp ACID
 	jr z, .check_users
 	ld hl, LeafBladeUsers
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL

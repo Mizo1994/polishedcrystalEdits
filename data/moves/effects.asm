@@ -1859,6 +1859,31 @@ ThroatChopEffect:
 	posthiteffects
 	endmove
 
+EerieSpell:
+; Hydro Pump's slot for Eerie Spell users (see AdjustBattleMoveType): takes 3 PP
+; from the target's last move.
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	eeriespell
+	posthiteffects
+	endmove
+
 StickyWeb:
 	checkobedience
 	usedmovetext

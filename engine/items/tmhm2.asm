@@ -468,12 +468,15 @@ GetMoveDesc:
 .not_leech_life
 	cp HYDRO_PUMP_ARMOR_CANNON
 	jr nz, .not_hydro_pump
-	; Hydro Pump's slot doubles as Armor Cannon
+	; Hydro Pump's slot doubles as Armor Cannon and Eerie Spell
 	farcall GetHydroPumpFormIndex
 	and a
 	ld hl, HydroPumpDescription
 	ret z
+	dec a
 	ld hl, ArmorCannonDescription
+	ret z
+	ld hl, EerieSpellDescription
 	ret
 
 .not_hydro_pump
@@ -866,6 +869,17 @@ GetMoveDesc:
 	ret
 
 .not_icicle_spear
+	cp ACID
+	jr nz, .not_acid
+	; Acid's slot doubles as Air Cutter
+	farcall GetAcidFormIndex
+	and a
+	ld hl, AcidDescription
+	ret z
+	ld hl, AirCutterDescription
+	ret
+
+.not_acid
 	cp TELEPORT
 	jr nz, .not_teleport
 	; Teleport's slot doubles as Parting Shot
