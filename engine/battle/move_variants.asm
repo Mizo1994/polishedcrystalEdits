@@ -1147,7 +1147,7 @@ AdjustBattleMoveType:
 .Flash:
 ; Smokescreen's slot used as Flash: may dazzle the target instead of confusing it.
 	push de
-	lb de, EFFECT_FLASH, 30
+	lb de, EFFECT_FLASH, 20
 	jr .SetEffect
 
 .Flatter:
