@@ -2986,8 +2986,7 @@ FailText_CheckOpponentProtect:
 	ld hl, ButItFailedText
 	jr z, .printmsg
 	dec a
-	ld hl, DoesntAffectText
-	jr z, .printmsg
+	jr z, .immune
 	dec a
 	jr nz, .no_affection_evasion
 	push de
@@ -3028,6 +3027,11 @@ FailText_CheckOpponentProtect:
 	pop af
 	ld [wAlreadyExecuted], a
 	ret
+.immune
+	farcall CheckTwilightBlocksMove
+	ld hl, FairyPowerBlockedText
+	jr c, .printmsg
+	ld hl, DoesntAffectText
 .printmsg
 	jmp StdBattleTextbox
 .ability_immune

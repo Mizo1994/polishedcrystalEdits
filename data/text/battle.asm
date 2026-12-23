@@ -1047,6 +1047,12 @@ DoesntAffectText:
 	line "<TARGET>!"
 	prompt
 
+FairyPowerBlockedText:
+	text "Fairy power has"
+	line "been blocked by"
+	cont "the Twilight moon!"
+	prompt
+
 CriticalHitText:
 	text "A critical hit!"
 	prompt
