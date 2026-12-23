@@ -185,6 +185,7 @@ AbilityDescriptions:
 	dw ProteanDescription
 	dw BattleRushDescription
 	dw EmergencyExitDescription
+	dw HarbingerDescription
 	assert_table_length NUM_ABILITIES
 
 NoAbilityDescription:
@@ -1088,4 +1089,9 @@ BattleRushDescription:
 EmergencyExitDescription:
 	text "Switches out when"
 	next "HP falls to half."
+	done
+
+HarbingerDescription:
+	text "Summons Twilight"
+	next "when switched in."
 	done

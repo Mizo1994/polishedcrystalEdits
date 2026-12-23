@@ -201,4 +201,5 @@ AbilityFlags:
 	abilflag PROTEAN
 	abilflag BATTLE_RUSH
 	abilflag EMERGENCY_EXIT
+	abilflag HARBINGER
 	assert_table_length NUM_ABILITIES
