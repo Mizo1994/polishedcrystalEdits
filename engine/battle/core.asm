@@ -1375,6 +1375,7 @@ endr
 	call .get_user_mon_attr_de
 	ld bc, PARTYMON_STRUCT_LENGTH - MON_LEVEL
 	rst CopyBytes ; copy Level, Status, Unused, HP, MaxHP, Stats
+	farcall PowerTrickSwitchIn
 	pop de
 
 	ldh a, [hBattleTurn]
@@ -7072,8 +7073,12 @@ GiveExperiencePoints:
 	bit SUBSTATUS_TRANSFORMED, a
 	jr z, .got_copy_length
 	ld bc, 2
+	rst CopyBytes
+	jr .copied_stats
 .got_copy_length
 	rst CopyBytes
+	farcall ReapplyPlayerPowerTrick
+.copied_stats
 	pop bc
 	ld hl, MON_LEVEL
 	add hl, bc

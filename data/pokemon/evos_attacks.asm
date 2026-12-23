@@ -6012,7 +6012,7 @@ endc
 	learnset 20, REST
 	learnset 23, ROCK_THROW_VINE_WHIP
 	learnset 27, ACID ; Gastro Acid → egg move
-	learnset 31, DISABLE ; Power Trick → new move
+	learnset 31, BELLY_DRUM ; Power Trick
 	learnset 34, SHELL_SMASH
 	learnset 38, ROCK_BLAST ; Rock Slide → Sw/Sh move
 	learnset 42, BUG_BITE

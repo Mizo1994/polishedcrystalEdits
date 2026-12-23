@@ -138,6 +138,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_DrumRoot
 	dw BattleAnimFunction_WaterShuriken
 	dw BattleAnimFunction_WindBlade
+	dw BattleAnimFunction_PowerTrick
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -5483,3 +5484,34 @@ BattleAnimFunction_WindBlade:
 	ld a, WIND_BLADE_FRAME
 	call BattleAnim_ForceFrame
 	jmp BattleAnimFunction_AirCutter
+
+DEF POWER_TRICK_HOLD EQU 24 ; frames before the icons start moving
+DEF POWER_TRICK_SPIN EQU 48 ; frames they circle for, at 2/64 of a turn each
+
+BattleAnimFunction_PowerTrick:
+; Holds still, then circles one and a half times to end up on the opposite side
+; and stays there
+; Obj Param: Position on the circle ($0 = right, $20 = left)
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	cp POWER_TRICK_HOLD + POWER_TRICK_SPIN
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	jr nc, .stay
+	push hl
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	inc [hl]
+	pop hl
+	cp POWER_TRICK_HOLD
+	jr c, .stay
+	add hl, bc
+	inc [hl]
+	inc [hl]
+	jr .got_position
+.stay
+	add hl, bc
+.got_position
+	ld a, [hl]
+	ld d, $18
+	jmp BattleAnim_StepCircle

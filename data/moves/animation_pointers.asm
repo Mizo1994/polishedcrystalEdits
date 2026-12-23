@@ -398,6 +398,7 @@ endc
 	fardw2 BattleAnim2_WaterShuriken
 	fardw2 BattleAnim2_AirCutter
 	fardw2 BattleAnim2_EerieSpell
+	fardw2 BattleAnim2_PowerTrick
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn

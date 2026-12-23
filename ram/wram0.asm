@@ -464,7 +464,8 @@ wPlayerSideStatus::
 ; bit
 ; 7   stealth rock
 ; 4-6 turns of Magnet Rise left
-; 0-3 turns of a Ghost-type's Curse left
+; 3   Attack and Defense swapped by Power Trick (goes with the Pokemon out)
+; 0-2 turns of a Ghost-type's Curse left
 	db
 
 wCurPlayerMove:: db

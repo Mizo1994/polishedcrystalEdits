@@ -57,6 +57,7 @@ AI_Redundant:
 	dbw EFFECT_FAKE_OUT,      .FakeOut
 	dbw EFFECT_FIRST_IMPRESSION, .FakeOut
 	dbw EFFECT_STRENGTH_SAP,  .StrengthSap
+	dbw EFFECT_POWER_TRICK,   .PowerTrick
 	db -1
 
 .Confuse:
@@ -333,6 +334,26 @@ AI_Redundant:
 	ld a, [wPlayerAtkLevel]
 	dec a
 	jr z, .Redundant
+	jr .NotRedundant
+
+.PowerTrick:
+	; only worth using to get a higher Attack
+	ld a, [wEnemySideStatus]
+	and SIDE_POWER_TRICK
+	ret nz
+	ld hl, wEnemyMonAttack
+	ld de, wEnemyMonDefense
+	ld a, [de]
+	cp [hl]
+	jr c, .Redundant
+	jr nz, .NotRedundant
+	inc hl
+	inc de
+	ld a, [hl]
+	ld h, d
+	ld l, e
+	cp [hl]
+	jr nc, .Redundant
 	jr .NotRedundant
 
 .DestinyBond:
