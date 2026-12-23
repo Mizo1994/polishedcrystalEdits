@@ -7784,6 +7784,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 1, LICK
+	learnset 1, HEALINGLIGHT ; Moonlight
 	learnset 1, FOCUS_ENERGY ; Fake Tears → egg move
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 1, WING_ATTACK ; Covet
@@ -12270,6 +12271,7 @@ endc
 	learnset 25, FIRE_PUNCH_FIRE_FANG ; Fire Fang
 	learnset 29, DRAGON_DANCE
 	learnset 30, AURA_SPHERE ; Regal Burst (signature move)
+	learnset 33, HEALINGLIGHT ; Moonlight
 	learnset 33, SIGNAL_BEAM
 	learnset 35, SING_HYPNOSIS_SPORE ; Sing
 	learnset 35, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Dragon Cheer
