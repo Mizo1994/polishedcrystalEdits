@@ -11965,6 +11965,7 @@ endc
 	learnset 56, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Greninja
+	learnset 1, ICICLE_SPEAR ; Water Shuriken, evolution move
 	learnset 1, NIGHT_SLASH
 	learnset 1, HAZE
 	learnset 1, TACKLE_SCRATCH ; Pound → similar move

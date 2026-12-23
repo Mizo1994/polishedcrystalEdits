@@ -99,6 +99,7 @@ DEF PLASMA_FISTS_POWER     EQU 100 ; Drill Peck's slot
 DEF FLOWER_TRICK_POWER     EQU 70 ; Feint Attack's slot
 DEF SHACKLE_SHOT_POWER     EQU 80 ; Crabhammer's slot
 DEF THROAT_CHOP_POWER      EQU 80 ; Octazooka's slot
+DEF WATER_SHURIKEN_POWER   EQU 15 ; Icicle Spear's slot
 
 ; wPlayerTauntCount and wEnemyTauntCount
 DEF TAUNT_COUNT_MASK       EQU %00001111

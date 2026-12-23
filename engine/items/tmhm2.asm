@@ -855,6 +855,17 @@ GetMoveDesc:
 	ret
 
 .not_ember
+	cp ICICLE_SPEAR
+	jr nz, .not_icicle_spear
+	; Icicle Spear's slot doubles as Water Shuriken
+	farcall GetIcicleSpearFormIndex
+	and a
+	ld hl, IcicleSpearDescription
+	ret z
+	ld hl, WaterShurikenDescription
+	ret
+
+.not_icicle_spear
 	cp TELEPORT
 	jr nz, .not_teleport
 	; Teleport's slot doubles as Parting Shot

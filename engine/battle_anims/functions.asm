@@ -136,6 +136,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_Drum
 	dw BattleAnimFunction_Drumstick
 	dw BattleAnimFunction_DrumRoot
+	dw BattleAnimFunction_WaterShuriken
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -5429,3 +5430,44 @@ BattleAnimFunction_DrumRoot:
 .got_flip
 	add DRUM_ROOT_FRAME - 1
 	jr BattleAnim_ForceFrame
+
+; First frame in .Frameset_BigRockStarHeart (no frameset IDs are left)
+DEF WATER_SHURIKEN_FRAME  EQU 15
+DEF WATER_SHURIKEN_FRAMES EQU 3
+
+BattleAnimFunction_WaterShuriken:
+; Spins in place, then flies to the target and disappears, still spinning
+; Obj Param: Upper nybble is how many frames to wait, lower nybble is the speed
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	cp $10
+	jr c, .fly
+	sub $10
+	ld [hl], a
+	jr .spin
+
+.fly
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	ld a, [hl]
+	cp $84
+	jmp nc, FarDeinitBattleAnimation
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	call BattleAnim_StepToTarget
+.spin
+	; turn every 2 frames
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc a
+	cp 2 * WATER_SHURIKEN_FRAMES
+	jr c, .got_turn
+	xor a
+.got_turn
+	ld [hl], a
+	srl a
+	add WATER_SHURIKEN_FRAME
+	jmp BattleAnim_ForceFrame

@@ -683,6 +683,14 @@ GetMovePriority:
 	jr c, .got_priority
 	ld a, LICK
 .not_zippy_zap
+	; Icicle Spear's slot has increased priority as Water Shuriken
+	cp ICICLE_SPEAR
+	jr nz, .not_water_shuriken
+	farcall CheckUserIsWaterShurikenUser
+	ld a, 1
+	jr c, .got_priority
+	ld a, ICICLE_SPEAR
+.not_water_shuriken
 	ld hl, MovePriorities
 	ld de, 2
 	call IsInArray

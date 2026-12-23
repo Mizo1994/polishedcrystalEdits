@@ -118,6 +118,7 @@ AnimObjGFX:
 	battleanimgfx  9, AnimObjDrumGFX
 	battleanimgfx  4, AnimObjDrumstickGFX
 	battleanimgfx 10, AnimObjDrumRootGFX
+	battleanimgfx 15, AnimObjWaterShurikenGFX
 	assert_table_length NUM_ANIM_GFX + 1
 
 AnimBallObjGFX:
