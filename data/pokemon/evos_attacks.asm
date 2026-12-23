@@ -3924,8 +3924,10 @@ endc
 	evo_data EVOLVE_ITEM, LEAF_STONE, LEAFEON
 	evo_data EVOLVE_ITEM, ICE_STONE, GLACEON
 	evo_data EVOLVE_ITEM, SHINY_STONE, SYLVEON
+	evo_data EVOLVE_TRADE, DRAGON_SCALE, DRACONEON
 	evo_data EVOLVE_LOCATION, ILEX_FOREST, LEAFEON
 	evo_data EVOLVE_LOCATION, ICE_PATH, GLACEON
+	evo_data EVOLVE_LOCATION, DRAGONS_DEN, DRACONEON
 	evo_data EVOLVE_HAPPINESS, TR_MORNDAY, ESPEON
 	evo_data EVOLVE_HAPPINESS, TR_EVENITE, UMBREON
 	learnset 1, TACKLE_SCRATCH
@@ -3955,6 +3957,7 @@ endc
 	learnset 43, STRANGE_STEAM ; Sparkly Swirl (LGPE move)
 	learnset 45, REVERSAL ; Trump Card → new move
 	learnset 47, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Sappy Seed (LGPE move)
+	learnset 55, AURA_SPHERE ; Regal Flare
 
 	evos_attacks Vaporeon
 	learnset 1, GROWL
@@ -12172,6 +12175,38 @@ endc
 	learnset 49, EXTRASENSORY
 	learnset 56, DOUBLE_TEAM
 	learnset 68, HYDRO_PUMP_ARMOR_CANNON
+
+	evos_attacks Draconeon
+	learnset 1, GROWL
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER ; Tail Whip → similar move
+if DEF(FAITHFUL)
+	learnset 1, DRAGONBREATH ; evolution move
+else
+	learnset 1, WHIRLPOOL ; Twister; evolution move
+endc
+	learnset 1, GROWTH_WORK_UP ; Work Up
+	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
+	learnset 1, CAPTIVATE ; relearnable only
+	learnset 1, WING_ATTACK ; Covet
+	learnset 5, MUD_SLAP_TWIN_BEAM
+	learnset 9, DOUBLE_KICK
+	learnset 11, BITE
+	learnset 13, QUICK_ATTACK
+	learnset 17, EMBER
+	learnset 20, DRAGONBREATH
+	learnset 22, FLAME_CHARGE_ESPER_WING ; Flame Charge
+	learnset 25, FIRE_PUNCH_FIRE_FANG ; Fire Fang
+	learnset 29, DRAGON_DANCE
+	learnset 30, AURA_SPHERE ; Regal Flare (signature move)
+	learnset 33, SIGNAL_BEAM
+	learnset 35, SING_HYPNOSIS_SPORE ; Sing
+	learnset 35, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Dragon Cheer
+	learnset 37, DRAGON_PULSE_POLLEN_PUFF ; Dragon Pulse
+	learnset 39, MYSTIC_FIRE
+	learnset 41, DOUBLE_EDGE
+	learnset 45, OUTRAGE
+	learnset 50, OVERHEAT_LEAF_DRACO ; Draco Meteor
 
 	evos_attacks LycanrocMidnight
 	learnset 1, COUNTER

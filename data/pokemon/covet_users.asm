@@ -49,6 +49,7 @@ CovetUsers:
 	dp LEAFEON
 	dp GLACEON
 	dp SYLVEON
+	dp DRACONEON
 	dp SNUBBULL
 	dp GRANBULL
 	dp TEDDIURSA

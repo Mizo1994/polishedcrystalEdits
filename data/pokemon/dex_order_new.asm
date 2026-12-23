@@ -498,4 +498,5 @@ NewPokedexOrder:
 	dp FROAKIE
 	dp FROGADIER
 	dp GRENINJA
+	dp DRACONEON
 	assert_table_length NUM_POKEMON

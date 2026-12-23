@@ -502,6 +502,11 @@ endc
 	db NO_MOVE      ; FROAKIE
 	db NO_MOVE      ; FROGADIER
 	db ICICLE_SPEAR ; GRENINJA (Water Shuriken)
+if DEF(FAITHFUL)
+	db DRAGONBREATH ; DRACONEON
+else
+	db WHIRLPOOL    ; DRACONEON (Twister)
+endc
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

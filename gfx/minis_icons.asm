@@ -2432,6 +2432,11 @@ GreninjaMini::     INCBIN "gfx/minis/greninja.2bpp.lzp"
 GreninjaMiniMask:: INCBIN "gfx/minis/greninja_mask.1bpp.lzp"
 GreninjaIcon::     INCBIN "gfx/icons/greninja.2bpp.lzp"
 
+SECTION "Draconeon Mini Icon", ROMX
+DraconeonMini::     INCBIN "gfx/minis/draconeon.2bpp.lzp"
+DraconeonMiniMask:: INCBIN "gfx/minis/draconeon_mask.1bpp.lzp"
+DraconeonIcon::     INCBIN "gfx/icons/draconeon.2bpp.lzp"
+
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"

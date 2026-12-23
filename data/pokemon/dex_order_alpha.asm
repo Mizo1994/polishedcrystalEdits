@@ -95,6 +95,7 @@ AlphabeticalPokedexOrder:
 	dp DODUO
 	dp DOLLIV
 	dp DONPHAN
+	dp DRACONEON
 	dp DRAGALGE
 	dp DRAGAPULT
 	dp DRAGONAIR
