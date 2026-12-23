@@ -3188,26 +3188,29 @@ BattleAnim2_NightDaze:
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $78, $2, $0
 	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
 .strike
+	; a new sound cuts off the last one, so the hits are spaced apart
 	anim_sound 0, 1, SFX_OUTRAGE
 	anim_obj ANIM_OBJ_GLIMMER_RED, 132, 30, $0
 	anim_wait 5
 	anim_obj ANIM_OBJ_GLIMMER_RED, 158, 58, $0
 	anim_wait 5
+	anim_sound 0, 1, SFX_TACKLE
 	anim_obj ANIM_OBJ_GLIMMER_RED, 136, 56, $0
 	anim_wait 5
 	anim_obj ANIM_OBJ_GLIMMER_RED, 110, 72, $0
 	anim_wait 5
+	anim_sound 0, 1, SFX_COMET_PUNCH ; lands 15 frames in
 	anim_obj ANIM_OBJ_GLIMMER_RED, 150, 36, $0
 	anim_wait 5
 	anim_obj ANIM_OBJ_GLIMMER_RED, 126, 64, $0
 	anim_wait 5
-	anim_sound 0, 1, SFX_SHINE
 	anim_obj ANIM_OBJ_GLIMMER_RED, 132, 82, $0
 	anim_wait 5
 	anim_obj ANIM_OBJ_GLIMMER_RED, 108, 46, $0
 	anim_wait 5
 	anim_obj ANIM_OBJ_GLIMMER_RED, 140, 48, $0
 	anim_wait 5
+	anim_sound 0, 1, SFX_MEGA_KICK
 	anim_obj ANIM_OBJ_GLIMMER_RED, 154, 74, $0
 	anim_wait 5
 	anim_obj ANIM_OBJ_GLIMMER_RED, 114, 34, $0
