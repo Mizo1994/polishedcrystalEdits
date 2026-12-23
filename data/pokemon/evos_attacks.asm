@@ -1459,6 +1459,7 @@ endc
 	learnset 22, FEINT_ATTACK
 	learnset 25, PURSUIT ; Taunt → egg move
 	learnset 25, TAUNT
+	learnset 26, FLATTER
 	learnset 30, PAY_DAY
 	learnset 33, SLASH
 	learnset 35, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
@@ -1482,6 +1483,7 @@ endc
 	learnset 22, FEINT_ATTACK
 	learnset 25, PURSUIT ; Taunt → egg move
 	learnset 25, TAUNT
+	learnset 26, FLATTER
 	learnset 27, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 30, PAY_DAY
 	learnset 32, TELEPORT ; Parting Shot (egg move)
@@ -1534,6 +1536,7 @@ endc
 	learnset 22, FEINT_ATTACK
 	learnset 25, PURSUIT ; Taunt → egg move
 	learnset 25, TAUNT
+	learnset 26, FLATTER
 	learnset 32, POWER_GEM
 	learnset 35, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 37, SLASH
@@ -1559,6 +1562,7 @@ endc
 	learnset 22, FEINT_ATTACK
 	learnset 25, PURSUIT ; Taunt → egg move
 	learnset 25, TAUNT
+	learnset 26, FLATTER
 	learnset 27, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 32, POWER_GEM
 	learnset 34, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
@@ -5357,6 +5361,7 @@ endc
 	learnset 20, TAUNT
 	learnset 22, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Rock Tomb → new move
 	learnset 24, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 25, FLATTER
 	learnset 26, SPIKES ; Block → SV TM move
 	learnset 29, ROCK_SLIDE
 	learnset 33, COUNTER
@@ -6181,6 +6186,7 @@ endc
 	learnset 25, HONE_CLAWS
 	learnset 28, ICICLE_CRASH ; Beat Up → egg move
 	learnset 30, STOMP_DIRE_CLAW ; Dire Claw
+	learnset 31, FLATTER
 	learnset 32, SCREECH
 	learnset 35, SLASH
 	learnset 36, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
@@ -7207,6 +7213,7 @@ evos_attacks Smeargle
 	learnset 20, TAUNT
 	learnset 22, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Rock Tomb → new move
 	learnset 24, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 25, FLATTER
 	learnset 26, PROTECT ; Block → TM move
 	learnset 29, ROCK_SLIDE
 	learnset 33, COUNTER
@@ -7313,6 +7320,7 @@ evos_attacks Smeargle
 	learnset 22, METAL_CLAW
 	learnset 25, HONE_CLAWS
 	learnset 28, ICICLE_CRASH ; Fling → egg move
+	learnset 30, FLATTER
 	learnset 32, SCREECH
 	learnset 35, NIGHT_SLASH
 	learnset 36, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
@@ -9227,6 +9235,7 @@ endc
 	learnset 16, REVERSAL
 	learnset 20, VENOSHOCK
 	learnset 24, SUCKER_PUNCH
+	learnset 26, FLATTER
 	learnset 28, SWAGGER
 	learnset 32, POISON_JAB
 	learnset 34, NASTY_PLOT
@@ -9244,6 +9253,7 @@ endc
 	learnset 16, REVERSAL
 	learnset 20, VENOSHOCK
 	learnset 24, SUCKER_PUNCH
+	learnset 26, FLATTER
 	learnset 28, SWAGGER
 	learnset 32, POISON_JAB
 	learnset 34, NASTY_PLOT
@@ -9873,6 +9883,7 @@ endc
 	learnset 20, GROWTH_WORK_UP
 	learnset 23, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 26, BATON_PASS
+	learnset 27, FLATTER
 	learnset 33, AGILITY_ROCK_POLISH
 	learnset 36, DOUBLE_KICK
 	learnset 39, DIZZY_PUNCH ; Trop Kick (non-canon)
@@ -9893,6 +9904,7 @@ endc
 	learnset 20, GROWTH_WORK_UP
 	learnset 23, FAKE_TEARS_METAL_SOUND ; Fake Tears
 	learnset 26, BATON_PASS
+	learnset 27, FLATTER
 	learnset 33, AGILITY_ROCK_POLISH
 	learnset 36, DOUBLE_KICK
 	learnset 39, DIZZY_PUNCH ; Trop Kick (non-canon)
@@ -9913,6 +9925,7 @@ endc
 	learnset 20, TAUNT
 	learnset 23, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 26, SLASH
+	learnset 28, FLATTER
 	learnset 32, SHELL_SMASH ; Grudge
 	learnset 37, SHADOW_CLAW
 	learnset 41, SWORDS_DANCE
@@ -10548,6 +10561,7 @@ endc
 	learnset 17, METAL_CLAW
 	learnset 21, FEINT_ATTACK
 	learnset 25, BATON_PASS
+	learnset 27, FLATTER
 	learnset 29, CRUNCH
 	learnset 33, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 35, MYSTIC_FIRE ; Spirit Break (non-canon)
@@ -11286,6 +11300,7 @@ endc
 	learnset 21, SIGNAL_BEAM
 	learnset 23, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 25, SUCKER_PUNCH
+	learnset 27, FLATTER
 	learnset 28, SHADOW_BALL
 	learnset 28, PSYSHOCK
 	learnset 30, EXTRASENSORY
@@ -12143,6 +12158,7 @@ endc
 	learnset 20, SEED_BOMB
 	learnset 24, U_TURN
 	learnset 28, LEECH_SEED ; Worry Seed → egg move
+	learnset 30, FLATTER
 	learnset 33, SLASH
 	learnset 38, ENERGY_BALL
 	learnset 42, PLAY_ROUGH
@@ -12164,6 +12180,7 @@ endc
 	learnset 20, SEED_BOMB
 	learnset 24, U_TURN
 	learnset 29, LEECH_SEED ; Worry Seed → egg move
+	learnset 32, FLATTER
 	learnset 33, SLASH
 	learnset 38, NIGHT_SLASH
 	learnset 42, ENERGY_BALL
