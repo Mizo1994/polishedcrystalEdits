@@ -11,6 +11,7 @@ DEF GREEN_OVERLAY_SPEED EQU 2 ; frames per step, must be a power of 2
 DEF NIGHT_OVERLAY_STRENGTH EQU 24 ; in 32nds, one step per frame
 DEF NIGHT_OVERLAY_LIT_TARGET EQU 1 ; "battle turn" argument
 DEF HEAT_OVERLAY_STRENGTH EQU 11 ; in 32nds, one step per frame
+DEF BLUE_FLASHES_STRENGTH EQU 16 ; in 32nds, at the brightest point of each flash
 
 ; BG effects for use in battle animations.
 
@@ -141,6 +142,7 @@ DoBattleBGEffectFunction:
 	dw BattleBGEffect_HeatOverlay
 	dw BattleBGEffect_FloatMon
 	dw BattleBGEffect_BreakNeck
+	dw BattleBGEffect_BlueFlashes
 
 BattleBGEffects_AnonJumptable:
 	ld hl, BG_EFFECT_STRUCT_JT_INDEX
@@ -2847,6 +2849,106 @@ BattleBGEffect_HeatOverlay:
 	ld a, l
 	and %11111
 	or b
+	ld b, a
+	ld a, h
+	and %11
+	ld h, a
+	pop af
+	or h
+	pop hl
+	ld [hl], b
+	inc hl
+	ld [hli], a
+	pop bc
+	dec b
+	jr nz, .color
+	pop af
+	ldh [rWBK], a
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	ret
+
+BattleBGEffect_BlueFlashes:
+; Like BattleBGEffect_HeatOverlay, but keeps pulsing the whole screen between its
+; own colors and blue, until anim_incbgeffect ends it.
+	call BattleBGEffects_AnonJumptable
+.anon_dw
+	dw .pulse
+	dw .stop
+
+.stop
+	call EndBattleBGEffect
+	ld c, 0
+	jr .apply
+
+.pulse
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	inc [hl]
+	ld a, [hl]
+	; update every other frame
+	rra
+	ret c
+	assert BLUE_FLASHES_STRENGTH == 16
+	; go up for 8 frames, then down for 8 frames
+	and %111
+	cp %100
+	jr c, .got_step
+	cpl
+	add %1000 + 1
+.got_step
+	add a
+	add a
+	ld c, a
+.apply
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wBGPals1)
+	ldh [rWBK], a
+	ld de, wBGPals1
+	ld hl, wBGPals2
+	ld b, 8 palettes / 2
+.color
+	push bc
+	push hl
+	ld a, [de]
+	inc de
+	ld l, a
+	ld a, [de]
+	inc de
+	ld h, a
+	; dim green by up to 1/4, and leave blue alone
+	and %1111100
+	push af
+	ld a, l
+	and %11100000
+	ld b, a
+	ld a, h
+	and %11
+	or b
+	swap a
+	rrca
+	ld h, a ; green
+	call BattleBGEffect_NightOverlay.GetShare
+	srl b
+	ld a, h
+	sub b
+	ld h, a
+	; dim red by up to 1/2
+	ld a, l
+	and %11111
+	ld l, a
+	call BattleBGEffect_NightOverlay.GetShare
+	ld a, l
+	sub b
+	ld l, a
+	; put the color back together
+	ld a, h
+	swap a
+	rlca
+	ld h, a
+	and %11100000
+	or l
 	ld b, a
 	ld a, h
 	and %11
