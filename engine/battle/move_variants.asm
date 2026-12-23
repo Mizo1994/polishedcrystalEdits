@@ -1629,16 +1629,19 @@ MoveStatVariants:
 	dw PikachuPartnerMoveUsers
 	db FLYING, 95
 	db FLASH_CANNON
-	dw FreezyFrostUsers ; before Splishy Splash
+	dw EeveePartnerMoveUsers
+	db ICE, 0
+	db POWER_GEM
+	dw BelleFreezyFrostUsers
 	db ICE, 0
 	db FLASH_CANNON
 	dw PikachuPartnerMoveUsers
 	db WATER, 0
 	db MEGA_DRAIN
-	dw EeveePartnerMoveUsers
+	dw BouncyBubbleUsers
 	db WATER, 0
 	db INFERNAL_PARADE_BITTER_MALICE
-	dw EeveePartnerMoveUsers
+	dw BuzzyBuzzUsers
 	db ELECTRIC, 0
 	db LOW_KICK
 	dw EeveePartnerMoveUsers
@@ -1915,10 +1918,11 @@ MACRO partner_move
 ENDM
 	partner_move LICK, PikachuPartnerMoveUsers, EFFECT_NORMAL_HIT, 0, ANIM_ZIPPY_ZAP
 	partner_move DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, PikachuPartnerMoveUsers, EFFECT_FLINCH_HIT, 30, ANIM_FLOATY_FALL
-	partner_move FLASH_CANNON, FreezyFrostUsers, EFFECT_FREEZY_FROST, 0, ANIM_FREEZY_FROST ; before Splishy Splash
+	partner_move FLASH_CANNON, EeveePartnerMoveUsers, EFFECT_FREEZY_FROST, 0, ANIM_FREEZY_FROST
+	partner_move POWER_GEM, BelleFreezyFrostUsers, EFFECT_FREEZY_FROST, 0, ANIM_FREEZY_FROST
 	partner_move FLASH_CANNON, PikachuPartnerMoveUsers, EFFECT_PARALYZE_HIT, 30, ANIM_SPLISHY_SPLASH
-	partner_move MEGA_DRAIN, EeveePartnerMoveUsers, EFFECT_LEECH_HIT, 0, ANIM_BOUNCY_BUBBLE
-	partner_move INFERNAL_PARADE_BITTER_MALICE, EeveePartnerMoveUsers, EFFECT_PARALYZE_HIT, 100, ANIM_BUZZY_BUZZ
+	partner_move MEGA_DRAIN, BouncyBubbleUsers, EFFECT_LEECH_HIT, 0, ANIM_BOUNCY_BUBBLE
+	partner_move INFERNAL_PARADE_BITTER_MALICE, BuzzyBuzzUsers, EFFECT_PARALYZE_HIT, 100, ANIM_BUZZY_BUZZ
 	partner_move LOW_KICK, EeveePartnerMoveUsers, EFFECT_SACRED_FIRE, 100, ANIM_SIZZLY_SLIDE
 	partner_move EXTRASENSORY, GlitzyGlowUsers, EFFECT_GLITZY_GLOW, 0, ANIM_GLITZY_GLOW
 	partner_move AIR_SLASH, BaddyBadUsers, EFFECT_BADDY_BAD, 0, ANIM_BADDY_BAD
@@ -2379,7 +2383,7 @@ CheckUserMoveIsSound::
 .infernal_parade
 	; Infernal Parade's slot is a sound move only as Buzzy Buzz
 	call .GetUserSpecies
-	ld hl, EeveePartnerMoveUsers
+	ld hl, BuzzyBuzzUsers
 	call GetSpeciesAndFormIndexFromHL
 	jr .done
 
@@ -3256,13 +3260,15 @@ MoveNameVariants:
 	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	dw PikachuPartnerMoveUsers, .FloatyFall
 	db FLASH_CANNON
-	dw FreezyFrostUsers, .FreezyFrost ; before Splishy Splash
+	dw EeveePartnerMoveUsers, .FreezyFrost
+	db POWER_GEM
+	dw BelleFreezyFrostUsers, .FreezyFrost
 	db FLASH_CANNON
 	dw PikachuPartnerMoveUsers, .SplishySplash
 	db MEGA_DRAIN
-	dw EeveePartnerMoveUsers, .BouncyBubble
+	dw BouncyBubbleUsers, .BouncyBubble
 	db INFERNAL_PARADE_BITTER_MALICE
-	dw EeveePartnerMoveUsers, .BuzzyBuzz
+	dw BuzzyBuzzUsers, .BuzzyBuzz
 	db LOW_KICK
 	dw EeveePartnerMoveUsers, .SizzlySlide
 	db EXTRASENSORY

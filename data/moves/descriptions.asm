@@ -1678,7 +1678,8 @@ PartnerMoveDescriptions:
 	table_width 2
 	dw ZippyZapDescription
 	dw FloatyFallDescription
-	dw FreezyFrostDescription
+	dw FreezyFrostDescription ; Flash Cannon's slot
+	dw FreezyFrostDescription ; Power Gem's slot
 	dw SplishySplashDescription
 	dw BouncyBubbleDescription
 	dw BuzzyBuzzDescription

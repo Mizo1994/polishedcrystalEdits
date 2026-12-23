@@ -33,4 +33,5 @@ MachPunchUsers:
 	dp PAWMI
 	dp PAWMO
 	dp PAWMOT
+	dp PIKACHU, PIKACHU_LIBRE_FORM
 	dw 0

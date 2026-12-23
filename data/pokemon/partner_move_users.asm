@@ -3,9 +3,10 @@
 ; engine/battle/move_variants.asm). Eevee learns all eight of its moves, so every
 ; evolution is listed for all of them and keeps whichever ones it evolved with.
 
-; Each cosplay Pikachu also has one of Eevee's moves as its signature move. The
-; lists match the first entry found, so Freezy Frost, which shares Flash Cannon's
-; slot with Splishy Splash, has to come before it in every table.
+; Most Pikachu variants also learn one of Eevee's moves. Pikachu Belle's Freezy
+; Frost uses Power Gem's slot, since Flash Cannon's slot, which Eevee uses for it,
+; is Splishy Splash for every Pikachu. Flying and Surfing Pikachu can evolve, so
+; Raichu keeps their moves.
 
 PikachuPartnerMoveUsers:
 	dp PIKACHU
@@ -26,13 +27,25 @@ MACRO eevee_partner_move_users
 	dw 0
 ENDM
 
+BouncyBubbleUsers:
+	dp PIKACHU, PIKACHU_SURF_FORM
+	dp RAICHU
+	dp RAICHU, ALOLAN_FORM
+	eevee_partner_move_users
+
+BuzzyBuzzUsers:
+	dp PIKACHU, PIKACHU_FLY_FORM
+	dp RAICHU
+	dp RAICHU, ALOLAN_FORM
+	eevee_partner_move_users
+
 BaddyBadUsers:
 	dp PIKACHU, PIKACHU_ROCK_STAR_FORM
 	eevee_partner_move_users
 
-FreezyFrostUsers:
+BelleFreezyFrostUsers:
 	dp PIKACHU, PIKACHU_BELLE_FORM
-	eevee_partner_move_users
+	dw 0
 
 GlitzyGlowUsers:
 	dp PIKACHU, PIKACHU_PHD_FORM
