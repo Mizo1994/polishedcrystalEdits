@@ -593,13 +593,13 @@ NightShadeDescription:
 	done
 
 PoisonpowderDescription:
-	text "A move that may"
-	next "poison the foe."
+	text "Poisons. The first"
+	next "damage is doubled."
 	done
 
 PoisonGasDescription:
-	text "A cloud of toxic"
-	next "gas that poisons."
+	text "Gas that poisons."
+	next "1st damage doubled."
 	done
 
 WillOWispDescription:

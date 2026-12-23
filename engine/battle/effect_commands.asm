@@ -5509,14 +5509,7 @@ BattleCommand_toxictarget:
 	ld b, 1 << PSN | 1 << TOX
 	call StatusTarget
 	; fresh toxic counter (as in BattleCommand_toxic)
-	ldh a, [hBattleTurn]
-	and a
-	ld hl, wEnemyToxicCount
-	jr z, .ok
-	ld hl, wPlayerToxicCount
-.ok
-	ld [hl], 0
-	ret
+	farjp ResetOpponentToxicCount
 SleepTarget:
 ; Added-effect sleep (Dire Claw): 1-6 turns, as in BattleCommand_sleep.
 	ld b, 0
@@ -5745,6 +5738,13 @@ StatusProblemTable:
 	status_problem 1 << BRN, ANIM_BRN, WasBurnedText
 	status_problem 1 << PSN, ANIM_PSN, WasPoisonedText
 	status_problem SLP_MASK, ANIM_SLP, FellAsleepText
+
+BattleCommand_poisonpowder:
+; PoisonPowder and Poison Gas: regular poison, but its first tick does double
+; damage (see TakeFirstPoisonTick).
+	call BattleCommand_poison
+	ret nz
+	farjp SetOpponentFirstPoisonTick
 
 BattleCommand_poison:
 	ld a, 1 << PSN

@@ -705,7 +705,7 @@ DoPoison:
 	checkpriority
 	bounceback
 	checksafeguard
-	poison
+	poisonpowder
 	endmove
 
 Toxic:

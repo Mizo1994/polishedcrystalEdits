@@ -273,6 +273,10 @@ DEF SLP_MASK EQU %111 ; 0-7 turns
 	const PAR
 	const TOX
 
+; toxic counter value of a Pokemon just poisoned by PoisonPowder or Poison Gas
+; (the counter is otherwise unused by regular poison, and capped at 15)
+DEF FIRST_POISON_TICK EQU $ff
+
 DEF ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | (1 << TOX) | SLP_MASK
 
 ; wInAbility bit flags
