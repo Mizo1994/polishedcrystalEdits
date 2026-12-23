@@ -51,6 +51,7 @@ RandomWildSpeciesForms:
 	random_wild_form ARBOK,       .EkansArbok
 	random_wild_form DUNSPARCE,   .Dudunsparce
 	random_wild_form DUDUNSPARCE, .Dudunsparce
+	random_wild_form PIKACHU,     .Pikachu
 	dbw 0,        .Default
 
 .Unown:
@@ -86,6 +87,26 @@ RandomWildSpeciesForms:
 	ret z
 	assert DUDUNSPARCE_THREE_SEGMENT_FORM - 1 == DUDUNSPARCE_TWO_SEGMENT_FORM
 	dec a
+	ret
+
+.Pikachu:
+	; In Yellow Forest, 1 in 4 Pikachu wear a random costume
+	ld a, [wMapGroup]
+	ld b, a
+	ld a, [wMapNumber]
+	ld c, a
+	call GetWorldMapLocation
+	cp YELLOW_FOREST
+	jr nz, .PlainPikachu
+	ld a, 4 * NUM_COSPLAY_PIKACHU
+	call BattleRandomRange
+	cp NUM_COSPLAY_PIKACHU
+	jr nc, .PlainPikachu
+	add FIRST_COSPLAY_PIKACHU_FORM
+	ret
+
+.PlainPikachu:
+	ld a, PLAIN_FORM
 	ret
 
 .Default:

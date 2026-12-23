@@ -56,10 +56,13 @@ CheckCosmeticCaughtMon:
 	pop bc
 	ret nz
 
-	; Now check all entries in the cosmetic table.
+	; Now check all entries in the cosmetic and variant tables.
+	; Pikachu has both kinds of forms.
 	ld hl, CosmeticSpeciesAndFormTable
 .loop
 	ld a, [hli]
+	and a
+	ret z ; no forms have been caught
 	cp c
 	ld a, [hl]
 	jr nz, .next
@@ -75,13 +78,7 @@ CheckCosmeticCaughtMon:
 	ret nz
 .next
 	inc hl
-	ld a, h
-	cp HIGH(VariantSpeciesAndFormTable)
-	jr nz, .loop
-	ld a, l
-	cp LOW(VariantSpeciesAndFormTable)
-	jr nz, .loop
-	ret ; should return z if no variants have been caught
+	jr .loop
 
 ; Pokedex Flag Actions:
 ; Input: bc = form, species

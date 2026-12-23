@@ -338,6 +338,7 @@ DismissAbilityOverlays:
 	call .reset_tilemap
 	pop af
 	ldh [rWBK], a
+	farcall SetBelleCheekAttributes
 
 	; Reload the graphics
 	ld b, MAPS_COPY_SET_DEFAULT_PALS

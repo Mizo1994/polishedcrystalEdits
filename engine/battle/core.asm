@@ -6435,6 +6435,7 @@ endc
 .Moves:
 	farcall GiveWildEggMoves
 	farcall CheckUniqueWildMove
+	farcall EnsureWildSignatureMove
 
 	; Fill wild PP
 	ld hl, wOTPartyMon1Moves
@@ -8218,6 +8219,7 @@ DropPlayerSub:
 	ld [wCurForm], a
 	ld de, vTiles2 tile $31
 	farcall GetBackpic
+	farcall LoadBelleBackCheek
 	pop af
 	ld [wCurForm], a
 	pop af
@@ -8270,7 +8272,8 @@ GetFrontpicOrGhostpic:
 
 .not_ghost_battle
 	ld de, vTiles2
-	farjp PrepareAnimatedFrontpic
+	farcall PrepareAnimatedFrontpic
+	farjp LoadBelleFrontCheeks
 
 GetFrontpic_DoAnim:
 	ldh a, [hBattleTurn]

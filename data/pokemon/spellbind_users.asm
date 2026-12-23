@@ -29,4 +29,5 @@ SpellbindUsers:
 	dp HATENNA
 	dp HATTREM
 	dp HATTERENE
+	dp PIKACHU, PIKACHU_POP_STAR_FORM
 	dw 0

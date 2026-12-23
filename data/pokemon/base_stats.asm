@@ -613,5 +613,12 @@ INCLUDE "data/pokemon/base_stats/lycanroc_midnight.asm"
 INCLUDE "data/pokemon/base_stats/lycanroc_dusk.asm"
 INCLUDE "data/pokemon/base_stats/floette_eternal.asm"
 INCLUDE "data/pokemon/base_stats/toxtricity_low_key.asm"
+INCLUDE "data/pokemon/base_stats/pikachu_fly.asm"
+INCLUDE "data/pokemon/base_stats/pikachu_surf.asm"
+INCLUDE "data/pokemon/base_stats/pikachu_rock_star.asm"
+INCLUDE "data/pokemon/base_stats/pikachu_belle.asm"
+INCLUDE "data/pokemon/base_stats/pikachu_phd.asm"
+INCLUDE "data/pokemon/base_stats/pikachu_libre.asm"
+INCLUDE "data/pokemon/base_stats/pikachu_pop_star.asm"
 
 	assert_table_length NUM_EXT_POKEMON - $100

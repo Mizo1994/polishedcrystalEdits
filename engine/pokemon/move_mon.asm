@@ -104,6 +104,7 @@ endr
 	ld a, [wCurForm]
 	ld b, a
 	farcall FillMoves
+	farcall EnsureSignatureMove
 	pop de
 rept NUM_MOVES
 	inc de
@@ -330,7 +331,7 @@ endr
 	push af
 	ld a, [wCurPartySpecies]
 	ld c, a
-	ld a, [wPartyMon1Form]
+	ld a, [wCurForm]
 	and SPECIESFORM_MASK
 	ld b, a
 	call GetGenderRatio

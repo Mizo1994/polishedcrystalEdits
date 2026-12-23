@@ -534,8 +534,6 @@ AnimationExtraPointers:
 	dw ArbokAgathaAnimationExtra
 	dw ArbokArianaAnimationExtra
 
-	dw PikachuFlyAnimationExtra
-	dw PikachuSurfAnimationExtra
 	dw PikachuPikaAnimationExtra
 	dw PikachuChuchuAnimationExtra
 	dw PikachuSparkAnimationExtra
@@ -631,5 +629,12 @@ AnimationExtraPointers:
 	dw LycanrocDuskAnimationExtra
 	dw FloetteEternalAnimationExtra
 	dw ToxtricityLowKeyAnimationExtra
+	dw PikachuFlyAnimationExtra
+	dw PikachuSurfAnimationExtra
+	dw PikachuRockStarAnimationExtra
+	dw PikachuBelleAnimationExtra
+	dw PikachuPhdAnimationExtra
+	dw PikachuLibreAnimationExtra
+	dw PikachuPopStarAnimationExtra
 
 	assert_table_length NUM_UNIQUE_POKEMON
