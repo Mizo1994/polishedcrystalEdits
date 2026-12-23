@@ -5682,3 +5682,25 @@ BattleAnim2_LaughingGas:
 	anim_sound 0, 1, SFX_LAUGH
 	anim_wait 128
 	anim_ret
+
+BattleAnim2_RegalShieldBreak:
+	; Regal Shield taking a hit: a golden barrier lights up in front of the
+	; target, then shatters
+	anim_2gfx ANIM_GFX_REFLECT, ANIM_GFX_ICE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GLOW_YELLOW
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GLOW_YELLOW
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_SCREEN, 132, 52, $0
+	anim_wait 32
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $1
+	anim_sound 0, 1, SFX_GLASS_TING_2
+	anim_obj ANIM_OBJ_ICE_SPLASH, 128, 60, $28
+	anim_obj ANIM_OBJ_ICE_SPLASH, 128, 60, $9c
+	anim_obj ANIM_OBJ_ICE_SPLASH, 136, 44, $5c
+	anim_obj ANIM_OBJ_ICE_SPLASH, 136, 44, $e8
+	anim_obj ANIM_OBJ_ICE_SPLASH, 132, 52, $d0
+	anim_obj ANIM_OBJ_ICE_SPLASH, 116, 40, $5c
+	anim_obj ANIM_OBJ_ICE_SPLASH, 148, 40, $28
+	anim_wait 40
+	anim_ret

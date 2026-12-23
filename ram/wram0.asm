@@ -1527,3 +1527,10 @@ wResolvedObjectPals:: ds NUM_OBJECT_STRUCTS
 ; Invalidate the selected map rectangle palettes across text/menu rendering.
 wPaletteSwapNeedsReload:: db
 wPaletteSwapReloadMask:: db
+
+
+SECTION "Regal Shield", WRAM0
+
+; Bit n is set once party mon n has lost its Regal Shield barrier this battle.
+wPlayerRegalShieldBroken:: db
+wEnemyRegalShieldBroken:: db

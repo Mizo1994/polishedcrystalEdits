@@ -186,6 +186,7 @@ AbilityDescriptions:
 	dw BattleRushDescription
 	dw EmergencyExitDescription
 	dw HarbingerDescription
+	dw RegalShieldDescription
 	assert_table_length NUM_ABILITIES
 
 NoAbilityDescription:
@@ -1094,4 +1095,9 @@ EmergencyExitDescription:
 HarbingerDescription:
 	text "Summons Twilight"
 	next "when switched in."
+	done
+
+RegalShieldDescription:
+	text "A regal barrier"
+	next "takes first hit."
 	done

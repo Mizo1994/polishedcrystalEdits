@@ -202,4 +202,5 @@ AbilityFlags:
 	abilflag BATTLE_RUSH
 	abilflag EMERGENCY_EXIT
 	abilflag HARBINGER
+	abilflag REGAL_SHIELD
 	assert_table_length NUM_ABILITIES

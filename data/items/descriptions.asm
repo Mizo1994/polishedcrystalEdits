@@ -1351,7 +1351,7 @@ StardustDesc:
 	done
 
 StarPieceDesc:
-	text "A hunk of red gem."
+	text "Extends Twilight."
 	next "Sell very high."
 	done
 

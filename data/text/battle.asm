@@ -882,6 +882,12 @@ DisguiseBustedText:
 	line "it as a decoy!"
 	prompt
 
+RegalShieldBrokenText:
+	text "<TARGET>'s"
+	line "regal barrier was"
+	cont "broken!"
+	prompt
+
 EnduredText:
 	text "<TARGET>"
 	line "endured the hit!"

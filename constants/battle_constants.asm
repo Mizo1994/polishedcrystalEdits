@@ -117,8 +117,6 @@ DEF BLOOD_MOON_POWER       EQU 140 ; Gigaton Hammer's slot
 DEF NIGHT_DAZE_ACCURACY_CHANCE EQU 50
 DEF NIGHT_DAZE_TWILIGHT_CHANCE EQU 20
 
-DEF TWILIGHT_TURNS         EQU 5
-
 ; PP that Eerie Spell takes from the target's last move
 DEF EERIE_SPELL_PP_DROP    EQU 3
 
