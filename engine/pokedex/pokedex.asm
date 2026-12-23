@@ -313,11 +313,7 @@ Pokedex_SwitchNormalOrShinyPalette:
 	xor SHINY_MASK
 	ld [bc], a
 	ld a, [wCurPartySpecies]
-	farcall GetMonNormalOrShinyPalettePointer
-	ld de, wBGPals1 palette 6 + 2
-	ld a, BANK(PokemonPalettes)
-	ld bc, 4
-	call FarCopyBytesToColorWRAM
+	farcall LoadPokedexFrontpicPalette
 	scf
 	ret
 
@@ -3156,16 +3152,9 @@ Pokedex_LoadUndiscoveredPokepic:
 	ld hl, wPokedex_GFXFlags
 	set DEXGFX_FRONTPIC, [hl]
 
-	ld hl, Pokedex_QuestionMarkPal
-	ld de, wBGPals1 palette 6 + 2
-	ld a, BANK(Pokedex_QuestionMarkPal)
-	ld bc, 4
-	call FarCopyBytesToColorWRAM
+	farcall LoadPokedexQuestionMarkPalette
 	xor a
 	ret
-
-Pokedex_QuestionMarkPal:
-INCLUDE "gfx/pokedex/question_mark.pal"
 
 Pokedex_SwitchMonInfoBank:
 ; Switch which bank to store tile data in. Tiles are loaded as follows:
@@ -3320,11 +3309,7 @@ endc
 .no_variants
 	; Frontpic pal
 	ld a, [wCurPartySpecies]
-	farcall GetMonNormalOrShinyPalettePointer
-	ld de, wBGPals1 palette 6 + 2
-	ld a, BANK(PokemonPalettes)
-	ld bc, 4
-	call FarCopyBytesToColorWRAM
+	farcall LoadPokedexFrontpicPalette
 
 	; If we haven't caught the mon, clear type and footprint icons
 	pop af
