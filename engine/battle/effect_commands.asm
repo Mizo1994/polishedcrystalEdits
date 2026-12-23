@@ -2824,6 +2824,8 @@ endr
 	ld a, b
 	or [hl]
 	ld [hl], a
+	xor a
+	ld [wNumHits], a ; the move's hit sound and shake already played
 	ld de, ANIM_REGAL_SHIELD_BREAK
 	farcall PlayBattleAnimDE
 	farcall BeginAndShowOpponentAbility
