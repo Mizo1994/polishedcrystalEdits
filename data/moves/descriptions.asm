@@ -1185,6 +1185,11 @@ PlasmaFistsDescription:
 	next "High crits. Flinch."
 	done
 
+DrumBeatingDescription:
+	text "Attacks with roots."
+	next "Lowers foe's Speed."
+	done
+
 SparklingAriaDescription:
 	text "Attacks by singing."
 	next "Cures team's status."

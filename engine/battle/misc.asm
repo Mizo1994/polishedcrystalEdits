@@ -53,7 +53,7 @@ _CheckContactMove::
 	farcall CheckUserIsAquaCutterUser
 	ret c
 	ld a, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
-	jr .not_shadow_bone
+	jmp .not_shadow_bone
 .not_crabhammer
 	cp PETAL_DANCE_AEROBLAST
 	jr nz, .not_petal_dance
@@ -90,6 +90,14 @@ _CheckContactMove::
 	ld a, FEINT_ATTACK
 	jr .not_shadow_bone
 .not_feint_attack
+	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	jr nz, .not_leech_life
+	; Drum Beating (Leech Life's slot for DrumBeatingUsers) doesn't make contact
+	farcall CheckUserIsDrumBeatingUser
+	ret c
+	ld a, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	jr .not_shadow_bone
+.not_leech_life
 	cp MYSTIC_FIRE
 	jr nz, .not_mystic_fire
 	; Spirit Break (Mystic Fire's slot for SpiritBreakUsers) makes contact

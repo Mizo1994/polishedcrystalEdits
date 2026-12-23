@@ -4301,6 +4301,89 @@ BattleAnim2_ShackleShotHurt:
 	anim_wait 40
 	anim_ret
 
+BattleAnim2_DrumBeating:
+	; Leech Life's slot for Drum Beating users: the user beats its stump drum, and
+	; every beat drives a root out of the ground into the target, until three come
+	; up at once and strike it again and again
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_DRUM
+	anim_5gfx ANIM_GFX_DRUM, ANIM_GFX_DRUMSTICK, ANIM_GFX_DRUM_ROOT, ANIM_GFX_NOISE, ANIM_GFX_HIT
+	; the drumsticks have to come before the drum to be drawn in front of it
+	anim_obj ANIM_OBJ_DRUMSTICK_LEFT, 64, 88, 12
+	anim_obj ANIM_OBJ_DRUMSTICK_RIGHT, 80, 88, 0
+	anim_obj ANIM_OBJ_DRUM, 72, 104, $0
+.intro
+	anim_sound 0, 0, SFX_BELLY_DRUM
+	anim_obj ANIM_OBJ_BELLY_DRUM_NOTE, 72, 92, $f8
+	anim_wait 12
+	anim_sound 0, 0, SFX_BELLY_DRUM
+	anim_obj ANIM_OBJ_BELLY_DRUM_NOTE, 72, 92, $e8
+	anim_wait 12
+	anim_loop 2, .intro
+	anim_sound 0, 0, SFX_BELLY_DRUM
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $2, $0
+	anim_obj ANIM_OBJ_DRUM_ROOT, 124, 72, $3
+	anim_wait 5
+	anim_sound 0, 1, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_HIT_YFIX, 128, 52, $0
+	anim_wait 7
+	anim_sound 0, 0, SFX_BELLY_DRUM
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $2, $0
+	anim_obj ANIM_OBJ_DRUM_ROOT, 148, 72, $83
+	anim_wait 5
+	anim_sound 0, 1, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_HIT_YFIX, 144, 52, $0
+	anim_wait 7
+	anim_sound 0, 0, SFX_BELLY_DRUM
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $2, $0
+	anim_obj ANIM_OBJ_DRUM_ROOT, 132, 72, $4
+	anim_wait 5
+	anim_sound 0, 1, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 44, $0
+	anim_wait 7
+	anim_sound 0, 0, SFX_BELLY_DRUM
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $2, $0
+	anim_obj ANIM_OBJ_DRUM_ROOT, 152, 72, $83
+	anim_wait 5
+	anim_sound 0, 1, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_HIT_YFIX, 148, 56, $0
+	anim_wait 7
+	anim_sound 0, 0, SFX_BELLY_DRUM
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $2, $0
+	anim_obj ANIM_OBJ_DRUM_ROOT, 120, 72, $3
+	anim_wait 5
+	anim_sound 0, 1, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_HIT_YFIX, 124, 56, $0
+	anim_wait 7
+	anim_wait 12
+	anim_clearobjs
+	anim_wait 1
+	anim_3gfx ANIM_GFX_DRUM_ROOT, ANIM_GFX_PLANT, ANIM_GFX_HIT
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $3, $0
+	anim_obj ANIM_OBJ_DRUM_ROOT, 120, 72, $4
+	anim_obj ANIM_OBJ_DRUM_ROOT, 152, 72, $84
+	anim_wait 4
+	anim_obj ANIM_OBJ_DRUM_ROOT, 136, 76, $5
+	anim_wait 6
+	anim_sound 0, 1, SFX_DOUBLE_KICK
+	anim_obj ANIM_OBJ_HIT_YFIX, 124, 44, $0
+	anim_wait 7
+	anim_sound 0, 1, SFX_DOUBLE_KICK
+	anim_obj ANIM_OBJ_HIT_YFIX, 148, 52, $0
+	anim_wait 7
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 48, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $28
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $d0
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $10
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $dc
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $5c
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $90
+	anim_wait 56
+	anim_ret
+
 BattleAnim2_SparklingAria:
 	; Bug Buzz's slot for Sparkling Aria users: on the user's song, bubbles and a few
 	; notes rise off the screen. They come down on the target: the bubbles merge into

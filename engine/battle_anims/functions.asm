@@ -133,6 +133,9 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_AriaConverge
 	dw BattleAnimFunction_AriaCircle
 	dw BattleAnimFunction_AriaHold
+	dw BattleAnimFunction_Drum
+	dw BattleAnimFunction_Drumstick
+	dw BattleAnimFunction_DrumRoot
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -5304,3 +5307,125 @@ BattleAnimFunction_AriaHold:
 	dec [hl]
 	ret nz
 	jmp FarDeinitBattleAnimation
+
+; Frames in .Frameset_BigRockStarHeart (no frameset IDs are left)
+DEF DRUM_FRAME      EQU 4
+DEF DRUM_ROOT_FRAME EQU 5
+DEF DRUM_ROOT_ROWS  EQU 5
+DEF DRUM_BEAT       EQU 12 ; frames between beats
+DEF DRUM_ROOT_TIME  EQU 30 ; frames until a root goes back down
+
+BattleAnimFunction_Drum:
+; Stays in place, sinking a little on every beat
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc a
+	cp DRUM_BEAT
+	jr c, .got_next
+	xor a
+.got_next
+	ld d, [hl]
+	ld [hl], a
+	ld a, d
+	cp 3
+	ld a, 0
+	adc 0 ; 1 for the first 3 frames of the beat
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	ld a, DRUM_FRAME
+	; fallthrough
+BattleAnim_ForceFrame:
+; Show frame a of the object's frameset
+	dec a ; about to be incremented
+	ld hl, BATTLEANIMSTRUCT_FRAME
+	add hl, bc
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_DURATION
+	add hl, bc
+	ld [hl], 0
+	ret
+
+BattleAnimFunction_Drumstick:
+; Strikes the drum on every second beat
+; Obj Param: Frame of the cycle to start on, 0 being the strike
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	ld d, a
+	inc a
+	cp 2 * DRUM_BEAT
+	jr c, .got_next
+	xor a
+.got_next
+	ld [hl], a
+	ld a, d
+	cp 3
+	ld d, 8
+	jr c, .got_offset
+	cp 5
+	ld d, 4
+	jr c, .got_offset
+	cp 2 * DRUM_BEAT - 2
+	jr nc, .got_offset
+	ld d, 0
+.got_offset
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], d
+	ret
+
+BattleAnimFunction_DrumRoot:
+; Bursts out of the ground where it was placed, one row of tiles every 2 frames,
+; then goes back down and disappears
+; Obj Param: Height in rows (1 to DRUM_ROOT_ROWS), plus $80 to flip it
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	and $7f
+	ld d, a
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	sub DRUM_ROOT_TIME
+	jr nc, .go_down
+	add DRUM_ROOT_TIME
+	srl a
+	inc a
+	cp d
+	jr c, .got_rows
+	ld a, d
+	jr .got_rows
+
+.go_down
+	srl a
+	ld e, a
+	ld a, d
+	sub e
+	jr z, .done
+	jr nc, .got_rows
+.done
+	jmp FarDeinitBattleAnimation
+
+.got_rows
+	; keep the bottom on the ground
+	ld d, a
+	add a
+	add a
+	add a
+	cpl
+	inc a
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	bit 7, [hl]
+	ld a, d
+	jr z, .got_flip
+	add DRUM_ROOT_ROWS
+.got_flip
+	add DRUM_ROOT_FRAME - 1
+	jr BattleAnim_ForceFrame
