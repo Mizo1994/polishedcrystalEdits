@@ -1007,7 +1007,7 @@ CheckNullificationAbilities:
 
 .wind_rider
 	; AncientPower's slot is a wind move only as Silver Wind or Ominous Wind, and
-	; Acid's only as Air Cutter
+	; Acid's only as Air Cutter; Icy Wind's is one except as Electroweb
 	farcall CheckUserMoveIsWindVariant
 	jr c, .ability_ok
 	ld hl, WindMoves

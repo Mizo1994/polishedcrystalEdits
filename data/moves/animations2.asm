@@ -4653,6 +4653,33 @@ BattleAnim2_EerieSpell:
 	anim_wait 24
 	anim_ret
 
+BattleAnim2_Electroweb:
+	; Icy Wind's slot for Electroweb users: strands of web shoot at the target, a
+	; net opens over it, and electricity runs through the net
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_YELLOW
+	anim_2gfx ANIM_GFX_WEB, ANIM_GFX_LIGHTNING
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_sound 6, 2, SFX_MENU
+	anim_obj ANIM_OBJ_STRING_SHOT,   8, 0,  10, 0, $0
+	anim_wait 4
+	anim_sound 6, 2, SFX_MENU
+	anim_obj ANIM_OBJ_STRING_SHOT,   8, 0,  11, 0, $0
+	anim_wait 4
+	anim_sound 6, 2, SFX_MENU
+	anim_obj ANIM_OBJ_STRING_SHOT,   8, 0,  10, 4, $0
+	anim_wait 24
+	anim_sound 0, 1, SFX_SPIDER_WEB
+	anim_obj ANIM_OBJ_SPIDER_WEB_YFIX, 132, 48, $0
+	anim_wait 24
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE_BIG, 132, 52, $0
+.loop
+	anim_sound 0, 1, SFX_THUNDERSHOCK
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_wait 32
+	anim_loop 2, .loop
+	anim_wait 16
+	anim_ret
+
 BattleAnim2_FlowerTrick:
 	; Feint Attack's slot for Flower Trick users: the user tosses a bouquet, the
 	; lights go down, and a spotlight falls on the target as it gets the flowers,

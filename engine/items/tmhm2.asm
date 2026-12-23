@@ -869,6 +869,17 @@ GetMoveDesc:
 	ret
 
 .not_icicle_spear
+	cp ICY_WIND
+	jr nz, .not_icy_wind
+	; Icy Wind's slot doubles as Electroweb
+	farcall GetIcyWindFormIndex
+	and a
+	ld hl, IcyWindDescription
+	ret z
+	ld hl, ElectrowebDescription
+	ret
+
+.not_icy_wind
 	cp ACID
 	jr nz, .not_acid
 	; Acid's slot doubles as Air Cutter

@@ -509,6 +509,11 @@ IcyWindDescription:
 	next "lowers Speed."
 	done
 
+ElectrowebDescription:
+	text "An electric net"
+	next "that lowers Speed."
+	done
+
 MoonblastDescription:
 	text "An attack that may"
 	next "lower Sp.Atk."

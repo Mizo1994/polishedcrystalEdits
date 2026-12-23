@@ -105,6 +105,7 @@ INCLUDE "data/pokemon/aurora_veil_users.asm"
 INCLUDE "data/pokemon/coil_users.asm"
 INCLUDE "data/pokemon/noble_roar_users.asm"
 INCLUDE "data/pokemon/magnet_rise_users.asm"
+INCLUDE "data/pokemon/electroweb_users.asm"
 INCLUDE "data/pokemon/aromatherapy_users.asm"
 INCLUDE "data/pokemon/flower_trick_users.asm"
 INCLUDE "data/pokemon/sparkling_aria_users.asm"
@@ -1658,6 +1659,9 @@ MoveStatVariants:
 	db TAILWIND
 	dw MagnetRiseUsers
 	db ELECTRIC, 0
+	db ICY_WIND
+	dw ElectrowebUsers
+	db ELECTRIC, 0
 	db HEAL_BELL
 	dw AromatherapyUsers
 	db GRASS, 0
@@ -2543,8 +2547,9 @@ CheckUserMoveIsMirrorShot::
 
 CheckUserMoveIsWindVariant::
 ; Carry if the user's current move is AncientPower's slot used as Silver Wind
-; or Ominous Wind, Petal Dance's slot used as Heat Wave, or Acid's slot used as
-; Air Cutter (wind moves; see WindMoves). Preserves bc, de and hl.
+; or Ominous Wind, Petal Dance's slot used as Heat Wave, Acid's slot used as Air
+; Cutter, or Icy Wind's slot unless used as Electroweb (wind moves; see
+; WindMoves). Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
@@ -2554,6 +2559,8 @@ CheckUserMoveIsWindVariant::
 	jr z, .petal_dance
 	cp ACID
 	jr z, .acid
+	cp ICY_WIND
+	jr z, .icy_wind
 	cp ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	jr nz, .no
 	call CheckUserMoveIsSound.GetUserSpecies
@@ -2572,6 +2579,12 @@ CheckUserMoveIsWindVariant::
 	jr .done
 .acid
 	call CheckUserIsAirCutterUser
+	jr .done
+.icy_wind
+	call CheckUserMoveIsSound.GetUserSpecies
+	ld hl, ElectrowebUsers
+	call GetSpeciesAndFormIndexFromHL
+	ccf
 	jr .done
 .no
 	and a
@@ -3251,6 +3264,8 @@ MoveNameVariants:
 	dw NobleRoarUsers, .NobleRoar
 	db TAILWIND
 	dw MagnetRiseUsers, .MagnetRise
+	db ICY_WIND
+	dw ElectrowebUsers, .Electroweb
 	db HEAL_BELL
 	dw AromatherapyUsers, .Aromatherapy
 	db FEINT_ATTACK
@@ -3373,6 +3388,7 @@ MoveNameVariants:
 .Coil:        db "Coil@"
 .NobleRoar:   db "Noble Roar@"
 .MagnetRise:  db "Magnet Rise@"
+.Electroweb:  db "Electroweb@"
 .Aromatherapy: db "Aromatherapy@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
@@ -3916,6 +3932,11 @@ GetHealBellFormIndex::
 	ld hl, AromatherapyUsers
 	jmp GetListMovesFormIndex
 
+GetIcyWindFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Icy Wind, 1 Electroweb.
+	ld hl, ElectrowebUsers
+	jmp GetListMovesFormIndex
+
 GetTrickFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Trick, 1 Strength Sap.
 	ld hl, StrengthSapUsers
@@ -4399,6 +4420,10 @@ CheckBattleAnimSubstitution::
 	cp ACID
 	ld de, ANIM_AIR_CUTTER
 	ld hl, AirCutterUsers
+	jp z, .check_species_list
+	cp ICY_WIND
+	ld de, ANIM_ELECTROWEB
+	ld hl, ElectrowebUsers
 	jp z, .check_species_list
 	cp BUG_BUZZ
 	ld de, ANIM_SPARKLING_ARIA
