@@ -1256,6 +1256,16 @@ FledInFearText:
 	line "fled in fear!"
 	prompt
 
+BlownAwayText:
+	text "<TARGET>"
+	line "was blown away!"
+	prompt
+
+StayedPutText:
+	text "<USER>"
+	line "stayed put!"
+	prompt
+
 HitNTimesText:
 	text "Hit "
 	text_decimal wItemQuantityChangeBuffer, 1, 2

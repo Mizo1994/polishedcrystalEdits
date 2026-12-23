@@ -172,6 +172,8 @@ BattleCommandPointers:
 	command magiccircle
 	command focuspunch
 	command arenatraphit
+	command stormrain
+	command forceout
 
 	; The following commands have an argument
 	; Argument: check if possible (false) vs perform the action (true)

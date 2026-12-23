@@ -89,6 +89,7 @@ SpearowEggSpeciesMoves:
 	db QUICK_ATTACK
 	db SCARY_FACE_STRING_SHOT
 	db TRI_ATTACK
+	db DRAINING_KISS ; Storm Front
 	db $ff
 
 EkansEggSpeciesMoves:
@@ -181,6 +182,7 @@ ZubatEggSpeciesMoves:
 	db QUICK_ATTACK
 	db ZEN_HEADBUTT
 	db BRAVE_BIRD
+	db DRAINING_KISS ; Storm Front
 	db $ff
 
 OddishEggSpeciesMoves:
@@ -476,6 +478,7 @@ DoduoEggSpeciesMoves:
 	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	db QUICK_ATTACK
 	db BRAVE_BIRD
+	db DRAINING_KISS ; Storm Front
 	db $ff
 
 SeelEggSpeciesMoves:
@@ -742,6 +745,7 @@ AerodactylEggSpeciesMoves:
 	db STEEL_WING_PSYSHIELD_BASH
 	db ROOST
 	db TAILWIND
+	db DRAINING_KISS ; Storm Front
 	db $ff
 
 DratiniEggSpeciesMoves:
@@ -815,6 +819,7 @@ HoothootEggSpeciesMoves:
 	db WING_ATTACK
 	db BRAVE_BIRD
 	db HURRICANE
+	db DRAINING_KISS ; Storm Front
 	db $ff
 
 LedybaEggSpeciesMoves:
@@ -944,6 +949,7 @@ YanmaEggSpeciesMoves:
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	db SIGNAL_BEAM
 	db REVERSAL
+	db DRAINING_KISS ; Storm Front
 	db $ff
 
 WooperPlainEggSpeciesMoves:
@@ -980,6 +986,7 @@ MurkrowEggSpeciesMoves:
 	db BRAVE_BIRD
 	db ROOST
 	db THUNDER_WAVE_GLARE
+	db DRAINING_KISS ; Storm Front
 	db $ff
 
 MisdreavusEggSpeciesMoves:
@@ -1207,6 +1214,7 @@ SkarmoryEggSpeciesMoves:
 	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	db PURSUIT
 	db BRAVE_BIRD
+	db DRAINING_KISS ; Storm Front
 	db $ff
 
 HoundourEggSpeciesMoves:
@@ -1369,6 +1377,7 @@ MunchlaxEggSpeciesMoves:
 	db DOUBLE_EDGE
 	db LICK
 	db GUNK_SHOT
+	db DRAINING_KISS ; Storm Front
 	db $ff
 
 TorkoalEggSpeciesMoves:

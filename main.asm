@@ -196,6 +196,7 @@ INCLUDE "engine/battle/move_effects/focus_punch.asm"
 INCLUDE "engine/battle/move_effects/trick_room_effect.asm"
 INCLUDE "engine/battle/move_effects/ghost_curse.asm"
 INCLUDE "engine/battle/move_effects/eerie_spell.asm"
+INCLUDE "engine/battle/move_effects/storm_front.asm"
 
 
 SECTION "Emergency Exit", ROMX

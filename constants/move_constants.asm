@@ -147,7 +147,7 @@
 	const POISON_JAB    ; $8b
 	const FAKE_TEARS_METAL_SOUND ; $8c (Metal Sound for some Pokemon)
 	const LEECH_LIFE_HORN_LEECH_BITTER_BLADE    ; $8d (Drum Beating for DrumBeatingUsers)
-	const DRAINING_KISS ; $8e
+	const DRAINING_KISS ; $8e (Storm Front for StormFrontUsers)
 	const BRAVE_BIRD    ; $8f
 	const FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; $90 (Lumina Crash, Overdrive or Torch Song for some Pokemon)
 	const WATER_PULSE   ; $91
@@ -238,7 +238,7 @@
 	const SHADOW_CLAW   ; $e6
 	const IRON_TAIL     ; $e7
 	const METAL_CLAW    ; $e8
-	const AURA_SPHERE   ; $e9 (Regal Flare for EeveePartnerMoveUsers)
+	const AURA_SPHERE   ; $e9 (Regal Burst for EeveePartnerMoveUsers)
 	const HEALINGLIGHT  ; $ea
 	const HURRICANE     ; $eb
 	const KNOCK_OFF     ; $ec
@@ -409,9 +409,10 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_FREEZE_DRY         ; (Flamethrower move ID, Freeze-Dry users)
 	const ANIM_STEEL_EATER        ; (Extrasensory move ID, Steel Eater users)
 	const ANIM_CRYSTAL_BOLT       ; (Dream Eater move ID, Crystal Bolt users)
-	const ANIM_REGAL_FLARE        ; (Aura Sphere move ID, Eevee and its evolutions)
 	const ANIM_MAGIC_CIRCLE       ; (Roost move ID, Spellbind users)
 	const ANIM_MAGIC_CIRCLE_BOOST ; Magic Circle raising all stats
+	const ANIM_REGAL_BURST        ; (Aura Sphere move ID, Eevee and its evolutions)
+	const ANIM_STORM_FRONT        ; (Draining Kiss move ID, Storm Front users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

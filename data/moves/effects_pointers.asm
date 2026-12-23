@@ -196,4 +196,5 @@ MoveEffectsPointers:
 	dw SteelEater
 	dw NormalHit ; Crystal Bolt
 	dw MagicCircle
+	dw StormFront
 	assert_table_length NUM_MOVE_EFECTS
