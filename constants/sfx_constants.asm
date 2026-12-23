@@ -233,4 +233,5 @@
 	const SFX_AROMATHERAPY                ; e3
 	const SFX_MAGNET_PULL                 ; e4
 	const SFX_THROAT_CHOP                 ; e5
+	const SFX_CORRODE                     ; e6
 DEF NUM_SFX EQU const_value
