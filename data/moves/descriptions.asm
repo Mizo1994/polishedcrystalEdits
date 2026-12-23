@@ -948,6 +948,7 @@ HailDescription:
 
 UTurnDescription:
 VoltSwitchDescription:
+FlipTurnDescription:
 	text "Switches out after"
 	next "making its attack."
 	done

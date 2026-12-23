@@ -215,7 +215,7 @@
 	const SWAGGER       ; $cf
 	const SHELL_SMASH   ; $d0
 	const SPARK         ; $d1
-	const BUG_BITE      ; $d2
+	const BUG_BITE      ; $d2 (Flip Turn for FlipTurnUsers)
 	const STEEL_WING_PSYSHIELD_BASH    ; $d3
 	const MEAN_LOOK_SPIDER_WEB ; $d4 (Spider Web for the Spinarak line)
 	const ATTRACT       ; $d5
@@ -377,7 +377,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_FREEZY_FROST       ; (FLASH_CANNON move ID)
 	const ANIM_SPARKLY_SWIRL      ; (STRANGE_STEAM move ID)
 	const ANIM_PARTING_SHOT       ; (TELEPORT move ID, PartingShot users)
-	const ANIM_FLIP_TURN          ; (U_TURN move ID, FlipTurn users)
+	const ANIM_FLIP_TURN          ; (BUG_BITE move ID, FlipTurn users)
 	const ANIM_FIRST_IMPRESSION   ; (FAKE_OUT move ID, FirstImpression users)
 	const ANIM_BODY_PRESS         ; (FOUL_PLAY move ID, BodyPress users)
 	const ANIM_STRENGTH_SAP       ; (TRICK move ID, StrengthSap users)

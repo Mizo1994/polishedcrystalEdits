@@ -2267,7 +2267,7 @@ StrongJawAbility:
 	push bc
 	call IsInByteArray
 	pop bc
-	jr c, .boost
+	jr c, .biting_move
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	cp THUNDERPUNCH_THUNDER_FANG
@@ -2292,6 +2292,16 @@ StrongJawAbility:
 	pop de
 	pop bc
 	ret nc
+	jr .boost
+
+.biting_move
+	; Flip Turn (Bug Bite's slot for FlipTurnUsers) doesn't bite
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	cp BUG_BITE
+	jr nz, .boost
+	farcall CheckUserIsFlipTurnUser
+	ret c
 .boost
 	ln a, 3, 2 ; x1.5
 	jmp MultiplyAndDivide

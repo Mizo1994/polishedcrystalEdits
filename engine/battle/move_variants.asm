@@ -740,6 +740,9 @@ AdjustBattleMoveType:
 	cp FOUL_PLAY
 	call z, .BodyPress
 	ld a, [wNamedObjectIndex]
+	cp BUG_BITE
+	call z, .FlipTurn
+	ld a, [wNamedObjectIndex]
 	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
 	call z, .CottonGuard
 	ld a, [wNamedObjectIndex]
@@ -959,7 +962,7 @@ AdjustBattleMoveType:
 ; Power Gem's slot used as Fiery Wrath: a 20% chance to make the target flinch.
 	push de
 	lb de, EFFECT_FLINCH_HIT, 20
-	jr .SetEffect
+	jp .SetEffect
 
 .Covet:
 ; Wing Attack's slot used as Covet: Thief's effect.
@@ -1009,6 +1012,13 @@ AdjustBattleMoveType:
 ; Fake Out's slot used as First Impression: stronger, with no flinch.
 	push de
 	lb de, EFFECT_FIRST_IMPRESSION, FIRST_IMPRESSION_POWER
+	jr .SetEffectAndPower
+
+.FlipTurn:
+; Bug Bite's slot used as Flip Turn: a bit stronger, and switches out after
+; hitting instead of eating the target's Berry.
+	push de
+	lb de, EFFECT_SWITCH_HIT, FLIP_TURN_POWER
 	jr .SetEffectAndPower
 
 .BodyPress:
@@ -1589,7 +1599,7 @@ MoveStatVariants:
 	db TELEPORT
 	dw PartingShotUsers
 	db DARK, 100
-	db U_TURN
+	db BUG_BITE
 	dw FlipTurnUsers
 	db WATER, 0
 	db FAKE_OUT
@@ -1918,6 +1928,13 @@ CheckUserIsZippyZapUser::
 ; Preserves bc, de and hl.
 	push hl
 	ld hl, PikachuPartnerMoveUsers
+	jmp _CheckMoveUserInList
+
+CheckUserIsFlipTurnUser::
+; Carry if the Pokemon using the current move uses Bug Bite's slot as Flip Turn.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, FlipTurnUsers
 	jmp _CheckMoveUserInList
 
 AddHighCritStages::
@@ -2746,6 +2763,9 @@ GetTempMonMovePower::
 	cp FOUL_PLAY
 	ld b, BODY_PRESS_POWER
 	jr z, .variant
+	cp BUG_BITE
+	ld b, FLIP_TURN_POWER
+	jr z, .variant
 	cp FEINT_ATTACK
 	ld b, FLOWER_TRICK_POWER
 	jr z, .variant
@@ -3143,7 +3163,7 @@ MoveNameVariants:
 	dw EeveePartnerMoveUsers, .SparklySwirl
 	db TELEPORT
 	dw PartingShotUsers, .PartingShot
-	db U_TURN
+	db BUG_BITE
 	dw FlipTurnUsers, .FlipTurn
 	db FAKE_OUT
 	dw FirstImpressionUsers, .FirstImpression
@@ -3776,6 +3796,11 @@ GetBugBuzzFormIndex::
 	ld hl, SparklingAriaUsers
 	jmp GetListMovesFormIndex
 
+GetBugBiteFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Bug Bite, 1 Flip Turn.
+	ld hl, FlipTurnUsers
+	jmp GetListMovesFormIndex
+
 GetFoulPlayFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Foul Play, 1 Body Press.
 	ld hl, BodyPressUsers
@@ -4216,7 +4241,7 @@ CheckBattleAnimSubstitution::
 	ld [wFXAnimIDHi], a
 	ret
 .not_trick
-	cp U_TURN
+	cp BUG_BITE
 	ld de, ANIM_FLIP_TURN
 	ld hl, FlipTurnUsers
 	jp z, .check_species_list

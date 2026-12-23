@@ -93,6 +93,7 @@ DEF MOVE_LENGTH EQU _RS
 ; AdjustBattleMoveType and GetTempMonMovePower)
 DEF FIRST_IMPRESSION_POWER EQU 90 ; Fake Out's slot
 DEF BODY_PRESS_POWER       EQU 80 ; Foul Play's slot
+DEF FLIP_TURN_POWER        EQU 70 ; Bug Bite's slot
 DEF HEAT_WAVE_POWER        EQU 95 ; Petal Dance's slot
 DEF FOCUS_PUNCH_POWER      EQU 150 ; Ceaseless Edge's slot
 DEF PLASMA_FISTS_POWER     EQU 100 ; Drill Peck's slot

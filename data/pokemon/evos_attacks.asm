@@ -236,7 +236,7 @@ EvosAttacks::
 	learnset 22, PROTECT
 	learnset 25, WATER_PULSE
 	learnset 28, AQUA_TAIL
-	learnset 28, U_TURN ; Flip Turn (TM move)
+	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 30, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 31, CLOSE_COMBAT ; Skull Bash → new move
 	learnset 33, ZEN_HEADBUTT
@@ -259,7 +259,7 @@ EvosAttacks::
 	learnset 24, PROTECT
 	learnset 28, WATER_PULSE
 	learnset 32, AQUA_TAIL
-	learnset 32, U_TURN ; Flip Turn (TM move)
+	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 36, CLOSE_COMBAT ; Skull Bash → new move
 	learnset 38, ZEN_HEADBUTT
 	learnset 40, MIRROR_COAT ; Iron Defense → egg move
@@ -285,7 +285,7 @@ EvosAttacks::
 	learnset 24, PROTECT
 	learnset 28, WATER_PULSE
 	learnset 32, AQUA_TAIL
-	learnset 36, U_TURN ; Flip Turn (TM move)
+	learnset 36, BUG_BITE ; Flip Turn (TM move)
 	learnset 37, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 39, CLOSE_COMBAT ; Skull Bash → new move
 	learnset 41, OCTAZOOKA_MIRROR_SHOT
@@ -1552,7 +1552,7 @@ endc
 	learnset 22, SCREECH
 	learnset 25, ZEN_HEADBUTT
 	learnset 28, AQUA_TAIL
-	learnset 28, U_TURN ; Flip Turn (TM move)
+	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 31, RAIN_DANCE ; Soak → TM move
 	learnset 34, PSYBEAM ; Psych Up → egg move
 	learnset 37, AMNESIA
@@ -1581,7 +1581,7 @@ endc
 	learnset 25, ZEN_HEADBUTT
 	learnset 28, AQUA_TAIL
 	learnset 31, RAIN_DANCE ; Soak → TM move
-	learnset 32, U_TURN ; Flip Turn (TM move)
+	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, CROSS_CHOP
 	learnset 36, PSYBEAM ; Psych Up → egg move
 	learnset 41, AMNESIA
@@ -1992,7 +1992,7 @@ endc
 	learnset 22, FIRE_SPIN_INFESTATION ; new move
 	learnset 25, BUBBLE_BEAM
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
-	learnset 28, U_TURN ; Flip Turn (TM move)
+	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 31, POISON_JAB
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 34, VENOSHOCK ; Brine → tutor move
@@ -2015,7 +2015,7 @@ endc
 	learnset 25, BUBBLE_BEAM
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 32, POISON_JAB
-	learnset 32, U_TURN ; Flip Turn (TM move)
+	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 36, VENOSHOCK ; Brine → tutor move
 	learnset 36, DIG_PHANTOM_FORCE_DIVE
 	learnset 38, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
@@ -2543,7 +2543,7 @@ endc
 	learnset 23, SLEEP_TALK ; Aqua Ring → TM move
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 27, AURORA_BEAM
-	learnset 28, U_TURN ; Flip Turn (TM move)
+	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 31, AQUA_JET
 	learnset 33, BUBBLE_BEAM ; Brine → RBY TM move
 	learnset 37, BODY_SLAM
@@ -2568,7 +2568,7 @@ endc
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 27, AURORA_BEAM
 	learnset 31, AQUA_JET
-	learnset 32, U_TURN ; Flip Turn (TM move)
+	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, BUBBLE_BEAM ; Brine → RBY TM move
 	learnset 39, BODY_SLAM
 	learnset 41, DIG_PHANTOM_FORCE_DIVE
@@ -3427,7 +3427,7 @@ endc
 	learnset 17, AQUA_JET ; Twister → new move
 	learnset 21, WATER_PULSE ; Bubble Beam → TM move
 	learnset 26, FOCUS_ENERGY
-	learnset 28, U_TURN ; Flip Turn (TM move)
+	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 30, DIG_PHANTOM_FORCE_DIVE
 	learnset 31, OUTRAGE ; Brine → HGSS tutor move
 	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
@@ -3448,7 +3448,7 @@ endc
 	learnset 21, WATER_PULSE ; Bubble Beam → TM move
 	learnset 26, FOCUS_ENERGY
 	learnset 31, OUTRAGE ; Brine → HGSS tutor move
-	learnset 32, U_TURN ; Flip Turn (TM move)
+	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 35, AQUA_TAIL ; Brine → HGSS tutor move
@@ -3470,7 +3470,7 @@ endc
 	learnset 19, DIG_PHANTOM_FORCE_DIVE
 	learnset 21, HAZE ; Aqua Ring → egg move
 	learnset 24, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar moves
-	learnset 28, U_TURN ; Flip Turn (TM move)
+	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 29, AGILITY_ROCK_POLISH
 	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 31, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
@@ -3499,7 +3499,7 @@ endc
 	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 31, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	learnset 32, WATERFALL
-	learnset 32, U_TURN ; Flip Turn (TM move)
+	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 34, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 36, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 36, DRILL_RUN
@@ -3522,7 +3522,7 @@ endc
 	learnset 22, AGILITY_ROCK_POLISH ; Camouflage → new move
 	learnset 24, GYRO_BALL
 	learnset 28, PAIN_SPLIT ; Brine → HGSS tutor move
-	learnset 28, U_TURN ; Flip Turn (TM move)
+	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 30, DIG_PHANTOM_FORCE_DIVE
 	learnset 31, MINIMIZE
 	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
@@ -3545,7 +3545,7 @@ endc
 	learnset 1, PSYSHOCK
 	learnset 19, PSYBEAM
 	learnset 26, EXTRASENSORY
-	learnset 32, U_TURN ; Flip Turn (TM move)
+	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 36, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 46, PSYCHIC_M
@@ -3921,7 +3921,7 @@ endc
 	learnset 25, FRESH_SNACK_RECOVER ; Aqua Ring → similar move
 	learnset 29, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Acid Armor → similar move
 	learnset 30, MEGA_DRAIN ; Bouncy Bubble (LGPE move)
-	learnset 32, U_TURN ; Flip Turn (TM move)
+	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, HAZE
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, SING_HYPNOSIS_SPORE
@@ -4077,7 +4077,7 @@ endc
 	learnset 21, LEER ; Sand Attack → Leer
 	learnset 26, ENDURE
 	learnset 31, AQUA_JET
-	learnset 32, U_TURN ; Flip Turn (TM move)
+	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 36, MEGA_DRAIN
 	learnset 40, PSYCHO_CUT
 	learnset 48, SCREECH ; Metal Sound → similar move
@@ -4368,6 +4368,7 @@ endc
 	learnset 35, PSYSHOCK
 	learnset 36, FOUL_PLAY ; Body Press (TM move)
 	learnset 40, BARRIER_IRON_DEFENSE_ACID_ARMOR
+	learnset 45, BUG_BITE ; Flip Turn (TM move)
 	learnset 50, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 60, BATON_PASS ; Amnesia → Baton Pass
 	learnset 65, STRANGE_STEAM ; Freezing Glare (non-canon)
@@ -4562,7 +4563,7 @@ endc
 	learnset 22, REVERSAL ; Flail → similar move
 	learnset 24, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 27, AGILITY_ROCK_POLISH ; Feraligatr move
-	learnset 28, U_TURN ; Flip Turn (TM move)
+	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 29, CRUNCH
 	learnset 34, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Chip Away → HGSS tutor move
 	learnset 36, SLASH
@@ -4588,7 +4589,7 @@ endc
 	learnset 24, REVERSAL ; Flail → similar move
 	learnset 25, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 30, AGILITY_ROCK_POLISH ; Feraligatr move
-	learnset 32, U_TURN ; Flip Turn (TM move)
+	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, CRUNCH
 	learnset 39, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Chip Away → HGSS tutor move
 	learnset 42, SLASH
@@ -4614,7 +4615,7 @@ endc
 	learnset 24, REVERSAL ; Flail → similar move
 	learnset 25, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 32, AGILITY_ROCK_POLISH
-	learnset 36, U_TURN ; Flip Turn (TM move)
+	learnset 36, BUG_BITE ; Flip Turn (TM move)
 	learnset 37, CRUNCH
 	learnset 45, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Chip Away → HGSS tutor move
 	learnset 50, SLASH
@@ -4872,7 +4873,7 @@ endc
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 26, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 28, PSYBEAM ; Signal Beam → egg move
-	learnset 28, U_TURN ; Flip Turn (TM move)
+	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 28, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 30, SHOCKWAVE ; Signal Beam → egg move
 	learnset 30, DIG_PHANTOM_FORCE_DIVE
@@ -4898,7 +4899,7 @@ endc
 	learnset 26, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 28, PSYBEAM ; Signal Beam → egg move
 	learnset 30, SHOCKWAVE ; Signal Beam → egg move
-	learnset 32, U_TURN ; Flip Turn (TM move)
+	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, REVERSAL ; Flail → similar move
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 37, THUNDERBOLT ; Discharge → TM move
@@ -5896,7 +5897,7 @@ endc
 	learnset 21, TOXIC_SPIKES
 	learnset 23, TAUNT
 	learnset 25, PAIN_SPLIT ; Stockpile + Spit Up → HGSS move tutor
-	learnset 28, U_TURN ; Flip Turn (TM move)
+	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 29, REVERSAL ; Revenge → Sw/Sh move
 	learnset 31, DIG_PHANTOM_FORCE_DIVE
 	learnset 33, WATER_PULSE ; Brine → TM move
@@ -6431,7 +6432,7 @@ endc
 	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 35, AQUA_TAIL ; SIGNAL BEAM
-	learnset 36, U_TURN ; Flip Turn (TM move)
+	learnset 36, BUG_BITE ; Flip Turn (TM move)
 	learnset 38, AGILITY_ROCK_POLISH
 	learnset 45, DRAGON_PULSE_POLLEN_PUFF
 	learnset 52, DRAGON_DANCE
@@ -7843,7 +7844,7 @@ endc
 	learnset 26, DRAINING_KISS
 	learnset 28, AGILITY_ROCK_POLISH ; Recover → new move
 	learnset 32, AQUA_TAIL
-	learnset 32, U_TURN ; Flip Turn (TM move)
+	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 35, DIG_PHANTOM_FORCE_DIVE
 	learnset 36, SAFEGUARD
 	learnset 40, HURRICANE ; Surf → new move
@@ -8493,7 +8494,7 @@ endc
 	learnset 20, SING_HYPNOSIS_SPORE
 	learnset 22, BUBBLE_BEAM
 	learnset 26, ENCORE
-	learnset 28, U_TURN ; Flip Turn (TM move)
+	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 30, HEALINGLIGHT
 	learnset 34, HYPER_VOICE
 	learnset 39, MOONBLAST
@@ -8513,7 +8514,7 @@ endc
 	learnset 20, SING_HYPNOSIS_SPORE
 	learnset 25, BUBBLE_BEAM
 	learnset 30, ENCORE
-	learnset 32, U_TURN ; Flip Turn (TM move)
+	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, HEALINGLIGHT
 	learnset 38, HYPER_VOICE
 	learnset 45, MOONBLAST
@@ -8533,7 +8534,7 @@ endc
 	learnset 20, SING_HYPNOSIS_SPORE
 	learnset 25, BUBBLE_BEAM
 	learnset 30, ENCORE
-	learnset 36, U_TURN ; Flip Turn (TM move)
+	learnset 36, BUG_BITE ; Flip Turn (TM move)
 	learnset 37, HEALINGLIGHT
 	learnset 44, HYPER_VOICE
 	learnset 49, CAPTIVATE
@@ -9210,7 +9211,7 @@ endc
 	learnset 19, WATER_PULSE
 	learnset 22, SLASH
 	learnset 28, AQUA_TAIL
-	learnset 28, U_TURN ; Flip Turn (TM move)
+	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 31, HEADBUTT
 	learnset 33, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 35, TAUNT
@@ -9232,7 +9233,7 @@ endc
 	learnset 19, WATER_PULSE
 	learnset 25, SLASH
 	learnset 30, AQUA_TAIL
-	learnset 32, U_TURN ; Flip Turn (TM move)
+	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, HEADBUTT
 	learnset 35, TAUNT
 	learnset 37, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
@@ -9256,7 +9257,7 @@ endc
 	learnset 30, AQUA_TAIL
 	learnset 33, HEADBUTT
 	learnset 35, TAUNT
-	learnset 36, U_TURN ; Flip Turn (TM move)
+	learnset 36, BUG_BITE ; Flip Turn (TM move)
 	learnset 37, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 40, REST
 	learnset 42, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
@@ -9437,7 +9438,7 @@ endc
 	learnset 16, BITE
 	learnset 21, SCARY_FACE_STRING_SHOT
 	learnset 24, HEADBUTT
-	learnset 28, U_TURN ; Flip Turn (TM move)
+	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 30, CRUNCH
 	learnset 38, DOUBLE_EDGE
 	learnset 40, DIG_PHANTOM_FORCE_DIVE
@@ -9454,7 +9455,7 @@ endc
 	learnset 21, SCARY_FACE_STRING_SHOT
 	learnset 24, AQUA_TAIL
 	learnset 30, CRUNCH
-	learnset 32, U_TURN ; Flip Turn (TM move)
+	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 46, ZEN_HEADBUTT
 	learnset 50, DOUBLE_EDGE
 	learnset 55, OUTRAGE
@@ -9473,7 +9474,7 @@ endc
 	learnset 30, AQUA_TAIL
 	learnset 33, HEADBUTT
 	learnset 36, TAUNT
-	learnset 36, U_TURN ; Flip Turn (TM move)
+	learnset 36, BUG_BITE ; Flip Turn (TM move)
 	learnset 38, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 39, CEASELESS_EDGE_STONE_AXE
 	learnset 42, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
@@ -10976,7 +10977,7 @@ endc
 	learnset 23, WATER_PULSE
 	learnset 25, TOXIC_SPIKES
 	learnset 28, DOUBLE_TEAM
-	learnset 28, U_TURN ; Flip Turn (TM move)
+	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 32, POISON_JAB
 	learnset 35, AQUA_TAIL
 	learnset 38, SLUDGE_BOMB
@@ -10996,7 +10997,7 @@ endc
 	learnset 25, TOXIC_SPIKES
 	learnset 28, DOUBLE_TEAM
 	learnset 32, POISON_JAB
-	learnset 32, U_TURN ; Flip Turn (TM move)
+	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 35, AQUA_TAIL
 	learnset 38, SLUDGE_BOMB
 	learnset 42, HYDRO_PUMP_ARMOR_CANNON
@@ -11693,7 +11694,7 @@ endc
 	learnset 26, PROTECT
 	learnset 30, WHIRLPOOL
 	learnset 34, DOUBLE_EDGE
-	learnset 36, U_TURN ; Flip Turn (TM move)
+	learnset 36, BUG_BITE ; Flip Turn (TM move)
 	learnset 39, EARTHQUAKE
 	learnset 44, FOUL_PLAY ; Body Press (TM move)
 	learnset 45, HYDRO_PUMP_ARMOR_CANNON
@@ -11941,6 +11942,7 @@ endc
 	learnset 18, SMOKESCREEN_FLASH
 	learnset 21, BUBBLE_BEAM ; Round → similar move
 	learnset 25, FEINT_ATTACK ; Fling → new move
+	learnset 28, BUG_BITE ; Flip Turn (non-canon)
 	learnset 29, ROCK_THROW_VINE_WHIP ; Smack Down → similar move
 	learnset 35, SUBSTITUTE
 	learnset 39, ACROBATICS ; Bounce → similar move
@@ -11958,6 +11960,7 @@ endc
 	learnset 19, SMOKESCREEN_FLASH
 	learnset 23, BUBBLE_BEAM ; Round → similar move
 	learnset 28, FEINT_ATTACK ; Fling → new move
+	learnset 32, BUG_BITE ; Flip Turn (non-canon)
 	learnset 33, ROCK_THROW_VINE_WHIP ; Smack Down → similar move
 	learnset 40, SUBSTITUTE
 	learnset 45, ACROBATICS ; Bounce → similar move
@@ -11978,6 +11981,7 @@ endc
 	learnset 23, SHADOW_SNEAK_MACH_PUNCH
 	learnset 28, SPIKES
 	learnset 33, FEINT_ATTACK
+	learnset 36, BUG_BITE ; Flip Turn (non-canon)
 	learnset 42, SUBSTITUTE
 	learnset 49, EXTRASENSORY
 	learnset 56, DOUBLE_TEAM

@@ -910,6 +910,17 @@ GetMoveDesc:
 	ret
 
 .not_bug_buzz
+	cp BUG_BITE
+	jr nz, .not_bug_bite
+	; Bug Bite's slot doubles as Flip Turn
+	farcall GetBugBiteFormIndex
+	and a
+	ld hl, BugBiteDescription
+	ret z
+	ld hl, FlipTurnDescription
+	ret
+
+.not_bug_bite
 	cp FOUL_PLAY
 	jr nz, .not_foul_play
 	; Foul Play's slot doubles as Body Press
