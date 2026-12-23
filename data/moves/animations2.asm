@@ -5385,3 +5385,58 @@ BattleAnim2_RegalBurst:
 	anim_incbgeffect ANIM_BG_BLUE_FLASHES
 	anim_wait 16
 	anim_ret
+
+BattleAnim2_StormFront:
+	; Draining Kiss's slot for Storm Front users: the sky darkens and rain falls, then
+	; the user sends out a thin whirlwind (the old Twister's) that catches the target
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_STORM
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_WATER
+	anim_2gfx ANIM_GFX_WIND, ANIM_GFX_WATER
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_sound 0, 1, SFX_RAIN_DANCE
+	anim_obj ANIM_OBJ_RAIN, 88, 0, $1
+	anim_wait 32
+.form
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_STORM_TORNADO, 64, 112, $0
+	anim_wait 6
+	anim_loop 9, .form
+.spin
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_wait 8
+	anim_loop 3, .spin
+	; launch it at the target
+	anim_incobj 2
+	anim_incobj 3
+	anim_incobj 4
+	anim_incobj 5
+	anim_incobj 6
+	anim_incobj 7
+	anim_incobj 8
+	anim_incobj 9
+	anim_incobj 10
+.travel
+	anim_sound 6, 2, SFX_RAZOR_WIND
+	anim_wait 8
+	anim_loop 9, .travel
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $38, $2, $0
+.caught
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_wait 8
+	anim_loop 6, .caught
+	anim_sound 0, 1, SFX_WHIRLWIND
+	anim_incobj 2
+	anim_incobj 3
+	anim_incobj 4
+	anim_incobj 5
+	anim_incobj 6
+	anim_incobj 7
+	anim_incobj 8
+	anim_incobj 9
+	anim_incobj 10
+	anim_wait 48
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_clearobjs
+	anim_wait 8
+	anim_ret

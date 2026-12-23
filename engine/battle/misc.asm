@@ -64,7 +64,7 @@ _CheckContactMove::
 	farcall CheckUserIsHeatWaveUser
 	ret c
 	ld a, PETAL_DANCE_AEROBLAST
-	jr .not_shadow_bone
+	jmp .not_shadow_bone
 .not_petal_dance
 	cp POWER_WHIP_WOOD_HAMMER
 	jr nz, .not_power_whip
@@ -98,6 +98,14 @@ _CheckContactMove::
 	ld a, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	jr .not_shadow_bone
 .not_leech_life
+	cp DRAINING_KISS
+	jr nz, .not_draining_kiss
+	; Storm Front (Draining Kiss's slot for StormFrontUsers) doesn't make contact
+	farcall CheckUserIsStormFrontUser
+	ret c
+	ld a, DRAINING_KISS
+	jr .not_shadow_bone
+.not_draining_kiss
 	cp MYSTIC_FIRE
 	jr nz, .not_mystic_fire
 	; Spirit Break (Mystic Fire's slot for SpiritBreakUsers) makes contact
