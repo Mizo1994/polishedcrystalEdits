@@ -74,6 +74,7 @@ AlphabeticalPokedexOrder:
 	dp COTTONEE
 	dp CROAGUNK
 	dp CROBAT
+	dp CROCALOR
 	dp CROCONAW
 	dp CUBONE
 	dp CURSOLA
@@ -144,6 +145,7 @@ AlphabeticalPokedexOrder:
 	dp FRAXURE
 	dp FROSLASS
 	dp FROSMOTH
+	dp FUECOCO
 	dp FURRET
 	dp GABITE
 	dp GALLADE
@@ -383,6 +385,7 @@ AlphabeticalPokedexOrder:
 	dp SHUCKLE
 	dp SIRFETCH_D
 	dp SKARMORY
+	dp SKELEDIRGE
 	dp SKIDDO
 	dp SKIPLOOM
 	dp SKRELP

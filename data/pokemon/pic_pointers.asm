@@ -496,6 +496,9 @@ PokemonPicPointers::
 	pics Grookey
 	pics Thwackey
 	pics Rillaboom
+	pics Fuecoco
+	pics Crocalor
+	pics Skeledirge
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

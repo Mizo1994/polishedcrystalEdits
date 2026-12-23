@@ -2402,6 +2402,20 @@ RillaboomMini::     INCBIN "gfx/minis/rillaboom.2bpp.lzp"
 RillaboomMiniMask:: INCBIN "gfx/minis/rillaboom_mask.1bpp.lzp"
 RillaboomIcon::     INCBIN "gfx/icons/rillaboom.2bpp.lzp"
 
+SECTION "Fuecoco Mini Icon", ROMX
+FuecocoMini::     INCBIN "gfx/minis/fuecoco.2bpp.lzp"
+FuecocoMiniMask:: INCBIN "gfx/minis/fuecoco_mask.1bpp.lzp"
+FuecocoIcon::     INCBIN "gfx/icons/fuecoco.2bpp.lzp"
+
+SECTION "Crocalor Mini Icon", ROMX
+CrocalorMini::     INCBIN "gfx/minis/crocalor.2bpp.lzp"
+CrocalorMiniMask:: INCBIN "gfx/minis/crocalor_mask.1bpp.lzp"
+CrocalorIcon::     INCBIN "gfx/icons/crocalor.2bpp.lzp"
+
+SECTION "Skeledirge Mini Icon", ROMX
+SkeledirgeMini::     INCBIN "gfx/minis/skeledirge.2bpp.lzp"
+SkeledirgeMiniMask:: INCBIN "gfx/minis/skeledirge_mask.1bpp.lzp"
+SkeledirgeIcon::     INCBIN "gfx/icons/skeledirge.2bpp.lzp"
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"

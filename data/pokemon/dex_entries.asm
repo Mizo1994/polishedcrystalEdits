@@ -5346,6 +5346,35 @@ RillaboomPokedexEntry::
 	next "trees nearby shed"
 	next "all their leaves.@"
 
+SECTION "FuecocoPokedexEntry", ROMX
+FuecocoPokedexEntry::
+	db "Fire Croc@"
+	text "Easygoing and fond"
+	next "of food. It basks"
+	next "on warm rocks and"
+	page "soaks up heat to"
+	next "make fire energy"
+	next "in its body.@"
+
+SECTION "CrocalorPokedexEntry", ROMX
+CrocalorPokedexEntry::
+	db "Fire Croc@"
+	text "The fireball on"
+	next "its head is shaped"
+	next "like an egg. It"
+	page "burns brighter as"
+	next "it sings, never"
+	next "minding the tune.@"
+
+SECTION "SkeledirgePokedexEntry", ROMX
+SkeledirgePokedexEntry::
+	db "Singer@"
+	text "A small firebird"
+	next "rides on its snout"
+	next "and changes shape"
+	page "with the song. Its"
+	next "gentle voice calms"
+	next "restless souls.@"
 SECTION "LycanrocMidnightPokedexEntry", ROMX
 LycanrocMidnightPokedexEntry::
 	db "Wolf@"

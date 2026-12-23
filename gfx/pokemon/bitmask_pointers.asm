@@ -492,6 +492,9 @@ BitmasksPointers:
 	dw GrookeyBitmasks
 	dw ThwackeyBitmasks
 	dw RillaboomBitmasks
+	dw FuecocoBitmasks
+	dw CrocalorBitmasks
+	dw SkeledirgeBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

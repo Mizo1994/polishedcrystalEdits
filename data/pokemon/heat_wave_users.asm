@@ -73,4 +73,7 @@ HeatWaveUsers:
 	dp CHARCADET
 	dp ARMAROUGE
 	dp CERULEDGE
+	dp FUECOCO
+	dp CROCALOR
+	dp SKELEDIRGE
 	dw 0

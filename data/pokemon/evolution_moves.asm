@@ -496,6 +496,9 @@ endc
 	db NO_MOVE      ; GROOKEY
 	db DOUBLE_KICK  ; THWACKEY (for Double Hit)
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; RILLABOOM (Drum Beating)
+	db NO_MOVE      ; FUECOCO
+	db NO_MOVE      ; CROCALOR
+	db NO_MOVE      ; SKELEDIRGE
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

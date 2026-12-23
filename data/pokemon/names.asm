@@ -493,4 +493,7 @@ PokemonNames::
 	rawchar "Grookey@@@"
 	rawchar "Thwackey@@"
 	rawchar "Rillaboom@"
+	rawchar "Fuecoco@@@"
+	rawchar "Crocalor@@"
+	rawchar "Skeledirge"
 	assert_table_length NUM_SPECIES + 1

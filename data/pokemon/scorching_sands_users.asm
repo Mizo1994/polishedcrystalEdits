@@ -43,4 +43,5 @@ ScorchingSandsUsers:
 	dp CAMERUPT
 	dp DELPHOX
 	dp GROWLITHE, HISUIAN_FORM
+	dp SKELEDIRGE
 	dw 0

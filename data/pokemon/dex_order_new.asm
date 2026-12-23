@@ -492,4 +492,7 @@ NewPokedexOrder:
 	dp GROOKEY
 	dp THWACKEY
 	dp RILLABOOM
+	dp FUECOCO
+	dp CROCALOR
+	dp SKELEDIRGE
 	assert_table_length NUM_POKEMON

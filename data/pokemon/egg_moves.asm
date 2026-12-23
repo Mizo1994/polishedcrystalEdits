@@ -1939,5 +1939,11 @@ GrookeyEggSpeciesMoves:
 	db LEECH_SEED
 	db $ff
 
+FuecocoEggSpeciesMoves:
+	dp FUECOCO, PLAIN_FORM
+	db CURSE
+	db ENCORE
+	db FRESH_SNACK_RECOVER ; Slack Off → similar move
+	db $ff
 NoEggSpeciesMoves:
 	db $ff
