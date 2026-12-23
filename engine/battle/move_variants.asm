@@ -110,6 +110,7 @@ INCLUDE "data/pokemon/flower_trick_users.asm"
 INCLUDE "data/pokemon/sparkling_aria_users.asm"
 INCLUDE "data/pokemon/drum_beating_users.asm"
 INCLUDE "data/pokemon/water_shuriken_users.asm"
+INCLUDE "data/pokemon/air_cutter_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -421,6 +422,13 @@ CheckUserIsWaterShurikenUser::
 ; Preserves bc, de and hl.
 	push hl
 	ld hl, WaterShurikenUsers
+	jr _CheckMoveUserInList
+
+CheckUserIsAirCutterUser::
+; Carry if the Pokemon using the current move is an Air Cutter user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, AirCutterUsers
 	jr _CheckMoveUserInList
 
 CheckUserIsSpiritBreakUser::
@@ -784,6 +792,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp ICICLE_SPEAR
 	call z, .WaterShuriken
+	ld a, [wNamedObjectIndex]
+	cp ACID
+	call z, .AirCutter
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -1210,6 +1221,13 @@ AdjustBattleMoveType:
 	ld [hl], WATER_SHURIKEN_POWER
 	pop de
 	jp .NightShade ; special
+
+.AirCutter:
+; Acid's slot used as Air Cutter: a bit weaker, with no added effect. It also has a
+; high critical hit ratio (see CheckHighCritMove).
+	push de
+	lb de, EFFECT_NORMAL_HIT, AIR_CUTTER_POWER
+	jp .SetEffectAndPower
 
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
@@ -1638,6 +1656,9 @@ MoveStatVariants:
 	db ICICLE_SPEAR
 	dw WaterShurikenUsers
 	db WATER, 100
+	db ACID
+	dw AirCutterUsers
+	db FLYING, 95
 	db 0
 
 GetMoveVariantStats::
@@ -1977,6 +1998,7 @@ CheckHighCritMove::
 ; slot does only as Aeroblast; Drill Peck's slot does, except as Meteor Mash or
 ; Raging Bull; Flame Charge's slot does only as Esper Wing; Mud-Slap's slot
 ; does only as Twin Beam; Icicle Crash's slot does only as Blaze Kick;
+; Acid's slot does only as Air Cutter;
 ; Ceaseless Edge's slot does, except as Focus Punch.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
@@ -1986,6 +2008,8 @@ CheckHighCritMove::
 	jmp z, CheckUserIsTwinBeamUser
 	cp ICICLE_CRASH
 	jmp z, CheckUserIsBlazeKickUser
+	cp ACID
+	jmp z, CheckUserIsAirCutterUser
 	cp PETAL_DANCE_AEROBLAST
 	jmp z, CheckUserIsAeroblastUser
 	call CheckUserMoveIsPartnerMove
@@ -2487,8 +2511,8 @@ CheckUserMoveIsMirrorShot::
 
 CheckUserMoveIsWindVariant::
 ; Carry if the user's current move is AncientPower's slot used as Silver Wind
-; or Ominous Wind, or Petal Dance's slot used as Heat Wave (wind moves; see
-; WindMoves). Preserves bc, de and hl.
+; or Ominous Wind, Petal Dance's slot used as Heat Wave, or Acid's slot used as
+; Air Cutter (wind moves; see WindMoves). Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
@@ -2496,6 +2520,8 @@ CheckUserMoveIsWindVariant::
 	call GetBattleVar
 	cp PETAL_DANCE_AEROBLAST
 	jr z, .petal_dance
+	cp ACID
+	jr z, .acid
 	cp ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	jr nz, .no
 	call CheckUserMoveIsSound.GetUserSpecies
@@ -2511,6 +2537,9 @@ CheckUserMoveIsWindVariant::
 	call CheckUserMoveIsSound.GetUserSpecies
 	ld hl, HeatWaveUsers
 	call GetSpeciesAndFormIndexFromHL
+	jr .done
+.acid
+	call CheckUserIsAirCutterUser
 	jr .done
 .no
 	and a
@@ -2771,6 +2800,9 @@ GetTempMonMovePower::
 	jr z, .variant
 	cp ICICLE_SPEAR
 	ld b, WATER_SHURIKEN_POWER
+	jr z, .variant
+	cp ACID
+	ld b, AIR_CUTTER_POWER
 	jr z, .variant
 	cp PETAL_DANCE_AEROBLAST
 	jr z, .petal_dance
@@ -3189,6 +3221,8 @@ MoveNameVariants:
 	dw DrumBeatingUsers, .DrumBeating
 	db ICICLE_SPEAR
 	dw WaterShurikenUsers, .WaterShuriken
+	db ACID
+	dw AirCutterUsers, .AirCutter
 	db 0
 
 .Transform:   db "Transform@"
@@ -3239,6 +3273,7 @@ MoveNameVariants:
 .SparklingAria: db "Sparkle Aria@"
 .DrumBeating: db "Drum Beating@"
 .WaterShuriken: db "Water Star@" ; shown under this name
+.AirCutter:   db "Air Cutter@"
 .ShadowBone:  db "Shadow Bone@"
 .ShackleShot: db "Shackle Shot@"
 .AquaCutter:  db "Aqua Cutter@"
@@ -3683,6 +3718,11 @@ GetEmberFormIndex::
 GetIcicleSpearFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Icicle Spear, 1 Water Shuriken.
 	ld hl, WaterShurikenUsers
+	jmp GetListMovesFormIndex
+
+GetAcidFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Acid, 1 Air Cutter.
+	ld hl, AirCutterUsers
 	jmp GetListMovesFormIndex
 
 GetOctazookaFormIndex::
@@ -4305,6 +4345,10 @@ CheckBattleAnimSubstitution::
 	cp ICICLE_SPEAR
 	ld de, ANIM_WATER_SHURIKEN
 	ld hl, WaterShurikenUsers
+	jp z, .check_species_list
+	cp ACID
+	ld de, ANIM_AIR_CUTTER
+	ld hl, AirCutterUsers
 	jp z, .check_species_list
 	cp BUG_BUZZ
 	ld de, ANIM_SPARKLING_ARIA

@@ -4595,6 +4595,29 @@ BattleAnim2_WaterShuriken:
 	anim_wait 20
 	anim_ret
 
+BattleAnim2_AirCutter:
+	; Acid's slot for Air Cutter users: three crescents of wind fly at the target
+	; one after another, each cutting it as it passes through
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_ICE
+	anim_2gfx ANIM_GFX_BIG_WHIP, ANIM_GFX_CUT
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_PSYCHO_CUT, 44, 96, $18
+	anim_wait 6
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_PSYCHO_CUT, 44, 84, $18
+	anim_wait 6
+	anim_sound 0, 1, SFX_CUT
+	anim_obj ANIM_OBJ_PSYCHO_CUT, 44, 104, $18
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 152, 40, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_CUT
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 120, 40, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_CUT
+	anim_obj ANIM_OBJ_CUT_LONG_UP_RIGHT, 120, 68, $0
+	anim_wait 32
+	anim_ret
+
 BattleAnim2_FlowerTrick:
 	; Feint Attack's slot for Flower Trick users: the user tosses a bouquet, the
 	; lights go down, and a spotlight falls on the target as it gets the flowers,

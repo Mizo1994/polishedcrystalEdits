@@ -211,6 +211,7 @@ EvosAttacks::
 	learnset 28, SCARY_FACE_STRING_SHOT ; Fire Fang → Scary Face
 	learnset 28, FIRE_PUNCH_FIRE_FANG ; Fire Fang
 	learnset 32, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
+	learnset 36, ACID ; Air Cutter
 	learnset 41, SLASH
 	learnset 47, FLAMETHROWER
 	learnset 50, PETAL_DANCE_AEROBLAST ; Heat Wave
@@ -328,6 +329,7 @@ endc
 	learnset 17, SLEEP_POWDER ; Psybeam → Sleep Powder
 	learnset 19, PSYBEAM ; Silver Wind → Psybeam
 	learnset 19, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Silver Wind
+	learnset 21, ACID ; Air Cutter
 	learnset 22, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 24, SAFEGUARD
 	learnset 26, SIGNAL_BEAM ; SIGNAL BEAM
@@ -396,6 +398,7 @@ endc
 	learnset 14, WING_ATTACK
 	learnset 17, WHIRLPOOL ; Whirlwind → RBY TM move
 	learnset 21, FEINT_ATTACK ; Twister → egg move
+	learnset 23, ACID ; Air Cutter
 	learnset 25, SWIFT ; Feather Dance → TM move
 	learnset 29, AGILITY_ROCK_POLISH
 	learnset 33, STEEL_WING_PSYSHIELD_BASH
@@ -420,6 +423,7 @@ endc
 	learnset 14, WING_ATTACK
 	learnset 17, WHIRLPOOL ; Whirlwind → RBY TM move
 	learnset 23, FEINT_ATTACK ; Twister → egg move
+	learnset 25, ACID ; Air Cutter
 	learnset 28, SWIFT ; Feather Dance → TM move
 	learnset 31, AGILITY_ROCK_POLISH
 	learnset 36, STEEL_WING_PSYSHIELD_BASH
@@ -443,6 +447,7 @@ endc
 	learnset 14, WING_ATTACK
 	learnset 17, WHIRLPOOL ; Whirlwind → RBY TM move
 	learnset 23, FEINT_ATTACK ; Twister → egg move
+	learnset 25, ACID ; Air Cutter
 	learnset 28, SWIFT ; Feather Dance → TM move
 	learnset 31, AGILITY_ROCK_POLISH
 	learnset 38, STEEL_WING_PSYSHIELD_BASH
@@ -556,6 +561,7 @@ endc
 	learnset 13, AERIAL_ACE
 	learnset 15, FEINT_ATTACK
 	learnset 18, SWIFT ; Mirror Move → TM move
+	learnset 20, ACID ; Air Cutter
 	learnset 22, STEEL_WING_PSYSHIELD_BASH ; Assurance → similar move
 	learnset 25, AGILITY_ROCK_POLISH
 	learnset 27, TAILWIND ; new move
@@ -574,6 +580,7 @@ endc
 	learnset 13, AERIAL_ACE
 	learnset 15, FEINT_ATTACK
 	learnset 18, SWIFT ; Mirror Move → TM move
+	learnset 20, ACID ; Air Cutter
 	learnset 22, STEEL_WING_PSYSHIELD_BASH ; Assurance → similar move
 	learnset 27, AGILITY_ROCK_POLISH
 	learnset 29, TAILWIND ; new move
@@ -1121,7 +1128,8 @@ endc
 	learnset 11, BITE
 	learnset 15, POISON_FANG
 	learnset 17, WING_ATTACK
-	learnset 19, SING_HYPNOSIS_SPORE ; Air Cutter → Wing Attack
+	learnset 19, SING_HYPNOSIS_SPORE ; new move
+	learnset 19, ACID ; Air Cutter
 	learnset 21, TAUNT
 	learnset 23, SWIFT
 	learnset 25, SUPER_FANG ; Poison Fang → HGSS tutor move
@@ -1149,7 +1157,8 @@ endc
 	learnset 11, BITE
 	learnset 15, POISON_FANG
 	learnset 17, WING_ATTACK
-	learnset 19, SING_HYPNOSIS_SPORE ; Air Cutter → Wing Attack
+	learnset 19, SING_HYPNOSIS_SPORE ; new move
+	learnset 19, ACID ; Air Cutter
 	learnset 21, TAUNT
 	learnset 23, SWIFT
 	learnset 25, SUPER_FANG ; Poison Fang → HGSS tutor move
@@ -1323,6 +1332,7 @@ endc
 	learnset 31, AIR_SLASH
 	learnset 31, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Silver Wind
 	learnset 33, HEX
+	learnset 34, ACID ; Air Cutter
 	learnset 37, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 40, BATON_PASS ; Poison Fang → egg move
 	learnset 41, ZEN_HEADBUTT
@@ -2435,7 +2445,8 @@ endc
 	learnset 13, KNOCK_OFF
 	learnset 15, RAZOR_LEAF ; LGPE move
 	learnset 19, SLASH
-	learnset 21, KARATE_CHOP ; Air Cutter → new move
+	learnset 21, KARATE_CHOP ; new move
+	learnset 21, ACID ; Air Cutter
 	learnset 25, SWORDS_DANCE
 	learnset 30, FAKE_OUT ; First Impression (egg move)
 	learnset 31, AGILITY_ROCK_POLISH
@@ -2465,6 +2476,7 @@ else
 	learnset 15, REVERSAL ; Rock Smash → TM move
 endc
 	learnset 20, FEINT_ATTACK ; Brutal Swing → similar move
+	learnset 21, ACID ; Air Cutter
 	learnset 25, PROTECT ; Detect → similar move
 	learnset 30, KNOCK_OFF
 	learnset 33, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
@@ -2494,6 +2506,7 @@ endc
 	learnset 15, PURSUIT
 	learnset 19, BATON_PASS ; Pluck → XD move
 	learnset 22, DOUBLE_KICK ; Double Hit → new move
+	learnset 25, ACID ; Air Cutter
 	learnset 26, AGILITY_ROCK_POLISH
 	learnset 28, TAILWIND ; new move
 	learnset 29, DOUBLE_TEAM ; Uproar → TM move
@@ -2517,6 +2530,7 @@ endc
 	learnset 19, BATON_PASS ; Pluck → XD move
 	learnset 22, DOUBLE_KICK ; Double Hit → new move
 	learnset 24, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 25, ACID ; Air Cutter
 	learnset 26, AGILITY_ROCK_POLISH
 	learnset 28, TAILWIND ; new move
 	learnset 29, DOUBLE_TEAM ; Uproar → TM move
@@ -3589,6 +3603,7 @@ endc
 	learnset 17, AGILITY_ROCK_POLISH
 	learnset 19, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 21, WING_ATTACK
+	learnset 23, ACID ; Air Cutter
 	learnset 25, BUG_BITE ; Fury Cutter → similar move
 	learnset 29, SLASH
 	learnset 33, THUNDER_WAVE_GLARE ; Razor Wind → new move
@@ -4099,6 +4114,7 @@ endc
 	learnset 9, ROAR_SPELLBIND
 	learnset 13, ROCK_THROW_VINE_WHIP ; LGPE move
 	learnset 17, AGILITY_ROCK_POLISH
+	learnset 21, ACID ; Air Cutter
 	learnset 25, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 30, TAUNT
 	learnset 33, CRUNCH
@@ -4141,6 +4157,7 @@ endc
 	learnset 8, ICY_WIND
 	learnset 15, SAFEGUARD ; Ice Shard → new move
 	learnset 22, EXTRASENSORY ; Mind Reader → event move
+	learnset 25, ACID ; Air Cutter
 	learnset 29, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 30, TAILWIND ; new move
 	learnset 36, AGILITY_ROCK_POLISH
@@ -4163,6 +4180,7 @@ endc
 	learnset 8, SAFEGUARD ; Psycho Shift → new move
 	learnset 15, SING_HYPNOSIS_SPORE
 	learnset 22, EXTRASENSORY ; Mind Reader → event move
+	learnset 25, ACID ; Air Cutter
 	learnset 29, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 30, TAILWIND ; new move
 	learnset 36, AGILITY_ROCK_POLISH
@@ -4185,6 +4203,7 @@ endc
 	learnset 8, THUNDER_WAVE_GLARE
 	learnset 15, PROTECT ; Detect → similar move
 	learnset 22, EXTRASENSORY ; Pluck → event move
+	learnset 25, ACID ; Air Cutter
 	learnset 29, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 36, AGILITY_ROCK_POLISH ; Charge → Agility
 	learnset 40, SIGNAL_BEAM
@@ -4208,6 +4227,7 @@ endc
 	learnset 15, PROTECT ; Detect → similar move
 	learnset 19, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 22, COUNTER ; Pluck → Counter
+	learnset 25, ACID ; Air Cutter
 	learnset 29, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 33, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 36, AGILITY_ROCK_POLISH ; Charge → Agility
@@ -4231,6 +4251,7 @@ endc
 	learnset 8, FIRE_SPIN_INFESTATION
 	learnset 15, SAFEGUARD ; Agility → Safeguard
 	learnset 22, EXTRASENSORY ; Endure → event move
+	learnset 25, ACID ; Air Cutter
 	learnset 29, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 36, AGILITY_ROCK_POLISH ; Flamethrower → Agility
 	learnset 40, CAPTIVATE
@@ -4254,6 +4275,7 @@ endc
 	learnset 8, FEINT_ATTACK ; new move
 	learnset 15, SAFEGUARD
 	learnset 22, WING_ATTACK
+	learnset 25, ACID ; Air Cutter
 	learnset 29, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 36, AGILITY_ROCK_POLISH ; Flamethrower → Agility
 	learnset 40, TAUNT
@@ -4325,6 +4347,7 @@ endc
 	learnset 44, FOUL_PLAY ; Body Press (TM move)
 	learnset 47, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Dragon Rush → event move
 	learnset 53, SAFEGUARD
+	learnset 55, ACID ; Air Cutter
 	learnset 57, TAILWIND ; new move
 	learnset 61, DRAGON_DANCE
 	learnset 64, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Dragon Cheer
@@ -4687,6 +4710,7 @@ endc
 	learnset 16, ZEN_HEADBUTT
 	learnset 19, HEX ; Psycho Shift → new move
 	learnset 22, WING_ATTACK ; Extrasensory → egg move
+	learnset 24, ACID ; Air Cutter
 	learnset 25, BODY_SLAM
 	learnset 28, REFLECT
 	learnset 31, AIR_SLASH
@@ -4711,6 +4735,7 @@ endc
 	learnset 16, ZEN_HEADBUTT
 	learnset 19, HEX ; Psycho Shift → new move
 	learnset 23, WING_ATTACK ; Extrasensory → egg move
+	learnset 25, ACID ; Air Cutter
 	learnset 27, BODY_SLAM
 	learnset 31, REFLECT
 	learnset 35, AIR_SLASH
@@ -4738,6 +4763,7 @@ endc
 	learnset 17, FIRE_SPIN_INFESTATION ; new move
 	learnset 19, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Silver Wind → event move
 	learnset 19, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Silver Wind
+	learnset 21, ACID ; Air Cutter
 	learnset 22, DIZZY_PUNCH ; Comet Punch → new move
 	learnset 24, TAILWIND ; new move
 	learnset 26, BATON_PASS
@@ -4760,6 +4786,7 @@ endc
 	learnset 17, FIRE_SPIN_INFESTATION ; new move
 	learnset 20, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Silver Wind → event move
 	learnset 20, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Silver Wind
+	learnset 22, ACID ; Air Cutter
 	learnset 24, DIZZY_PUNCH ; Comet Punch → new move
 	learnset 24, FIRE_PUNCH_FIRE_FANG ; Comet Punch → new move
 	learnset 24, ICE_PUNCH_ICE_FANG ; Comet Punch → new move
@@ -4843,7 +4870,8 @@ endc
 	learnset 11, BITE
 	learnset 15, POISON_FANG
 	learnset 17, WING_ATTACK
-	learnset 19, SING_HYPNOSIS_SPORE ; Air Cutter → Wing Attack
+	learnset 19, SING_HYPNOSIS_SPORE ; new move
+	learnset 19, ACID ; Air Cutter
 	learnset 21, TAUNT
 	learnset 23, SWIFT
 	learnset 25, SUPER_FANG ; Poison Fang → HGSS tutor move
@@ -4992,6 +5020,7 @@ endc
 	learnset 23, TRI_ATTACK
 	learnset 25, HEAL_BELL ; Bestow → HGSS tutor move
 	learnset 27, CAPTIVATE ; new move
+	learnset 27, ACID ; Air Cutter
 	learnset 29, FRESH_SNACK_RECOVER ; Wish → new move
 	learnset 31, WISH
 	learnset 33, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
@@ -5016,6 +5045,7 @@ endc
 	learnset 17, SING_HYPNOSIS_SPORE ; Stored Power → new move
 	learnset 18, WHIRLPOOL
 	learnset 20, PAIN_SPLIT ; Ominous Wind → HGSS tutor move
+	learnset 22, ACID ; Air Cutter
 	learnset 23, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 25, FLAME_CHARGE_ESPER_WING ; Esper Wing
 	learnset 28, FRESH_SNACK_RECOVER ; Wish → similar move
@@ -5042,6 +5072,7 @@ endc
 	learnset 17, SING_HYPNOSIS_SPORE ; Stored Power → new move
 	learnset 18, WHIRLPOOL
 	learnset 20, PAIN_SPLIT ; Ominous Wind → HGSS tutor move
+	learnset 22, ACID ; Air Cutter
 	learnset 23, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 25, FLAME_CHARGE_ESPER_WING ; Esper Wing
 	learnset 27, TAILWIND ; new move
@@ -5397,6 +5428,7 @@ endc
 	learnset 6, QUICK_ATTACK
 	learnset 11, DOUBLE_TEAM
 	learnset 14, GUST
+	learnset 14, ACID ; Air Cutter
 	learnset 17, PROTECT ; Detect → similar move
 	learnset 18, WHIRLPOOL
 	learnset 22, DRAGON_RAGE ; Supersonic → new move
@@ -5554,6 +5586,7 @@ EvosAttacks2::
 	learnset 31, TAUNT
 	learnset 32, TELEPORT ; Parting Shot (new move)
 	learnset 35, FEINT_ATTACK
+	learnset 35, ACID ; Air Cutter
 	learnset 41, MEAN_LOOK_SPIDER_WEB
 	learnset 45, FOUL_PLAY
 	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Tailwind → egg move
@@ -5950,6 +5983,7 @@ endc
 	learnset 17, AGILITY_ROCK_POLISH
 	learnset 19, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 21, WING_ATTACK
+	learnset 23, ACID ; Air Cutter
 	learnset 25, BUG_BITE ; Fury Cutter → similar move
 	learnset 29, SLASH
 	learnset 33, BUG_BUZZ ; Razor Wind → egg move
@@ -6304,6 +6338,7 @@ endc
 	learnset 19, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 21, WING_ATTACK
 	learnset 22, QUICK_ATTACK
+	learnset 24, ACID ; Air Cutter
 	learnset 25, HAIL
 	learnset 29, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	learnset 29, BATON_PASS
@@ -6331,6 +6366,7 @@ endc
 	learnset 14, WING_ATTACK
 	learnset 16, HEADBUTT
 	learnset 19, WATER_PULSE
+	learnset 21, ACID ; Air Cutter
 	learnset 23, AQUA_JET ; Wide Guard → new move
 	learnset 27, BODY_SLAM
 	learnset 32, AGILITY_ROCK_POLISH
@@ -6349,7 +6385,8 @@ endc
 	learnset 1, PECK
 	learnset 6, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
 	learnset 9, BITE ; Metal Claw → new move
-	learnset 12, METAL_CLAW ; Air Cutter → Metal Claw
+	learnset 12, METAL_CLAW
+	learnset 12, ACID ; Air Cutter
 	learnset 17, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar move
 	learnset 20, PURSUIT ; Feint → egg move
 	learnset 23, SWIFT
@@ -6846,6 +6883,7 @@ evos_attacks Smeargle
 	learnset 15, DRAGONBREATH ; Dragon Rush → GSC TM move
 	learnset 20, THUNDER_WAVE_GLARE
 	learnset 23, EXTRASENSORY
+	learnset 25, ACID ; Air Cutter
 	learnset 29, RAIN_DANCE
 	learnset 37, HYDRO_PUMP_ARMOR_CANNON
 	learnset 43, DRAGON_PULSE_POLLEN_PUFF ; Aeroblast → TM move
@@ -6867,6 +6905,7 @@ evos_attacks Smeargle
 	learnset 15, DRAGONBREATH ; Brave Bird → GSC TM move
 	learnset 20, THUNDER_WAVE_GLARE
 	learnset 23, EXTRASENSORY
+	learnset 25, ACID ; Air Cutter
 	learnset 29, SUNNY_DAY
 	learnset 37, FIRE_BLAST
 	learnset 43, SOLAR_BEAM ; Sacred Fire → Solar Beam
@@ -6990,6 +7029,7 @@ evos_attacks Smeargle
 	learnset 1, WING_ATTACK
 	learnset 1, TAUNT
 	learnset 1, NIGHT_SLASH ; evolution move
+	learnset 1, ACID ; Air Cutter
 	learnset 25, SWAGGER
 	learnset 30, SNARL ; SNARL
 	learnset 35, NASTY_PLOT
@@ -7289,6 +7329,7 @@ evos_attacks Smeargle
 	learnset 1, CAPTIVATE ; new move
 	learnset 1, PSYSHOCK
 	learnset 1, WING_ATTACK ; Covet (tutor or egg move)
+	learnset 1, ACID ; Air Cutter
 	learnset 20, THUNDER_WAVE_GLARE
 	learnset 35, TAILWIND ; new move
 	learnset 50, MOONBLAST ; non-canon
@@ -7303,6 +7344,7 @@ evos_attacks Smeargle
 	learnset 6, QUICK_ATTACK
 	learnset 11, DOUBLE_TEAM
 	learnset 14, GUST
+	learnset 14, ACID ; Air Cutter
 	learnset 17, PROTECT ; Detect → similar move
 	learnset 22, DRAGON_RAGE ; Supersonic → new move
 	learnset 27, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Uproar → Supersonic
@@ -7512,6 +7554,7 @@ else
 	learnset 15, REVERSAL ; Rock Smash → TM move
 endc
 	learnset 20, FEINT_ATTACK ; Brutal Swing → similar move
+	learnset 21, ACID ; Air Cutter
 	learnset 25, PROTECT ; Detect → similar move
 	learnset 30, KNOCK_OFF
 	learnset 33, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
@@ -7599,6 +7642,7 @@ endc
 	learnset 17, AGILITY_ROCK_POLISH
 	learnset 19, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 21, AERIAL_ACE
+	learnset 23, ACID ; Air Cutter
 	learnset 25, BUG_BITE ; Fury Cutter → similar move
 	learnset 29, SLASH
 	learnset 33, THUNDER_WAVE_GLARE ; Razor Wind → new move
@@ -8039,6 +8083,7 @@ endc
 	learnset 12, QUICK_ATTACK
 	learnset 17, AERIAL_ACE ; Razor Wind → Aerial Ace
 	learnset 20, PURSUIT
+	learnset 22, ACID ; Air Cutter
 	learnset 23, CAPTIVATE
 	learnset 25, SWORDS_DANCE
 	learnset 28, BITE
@@ -8084,6 +8129,7 @@ endc
 	learnset 10, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 20, GUST
 	learnset 30, FIRE_SPIN_INFESTATION
+	learnset 35, ACID ; Air Cutter
 	learnset 40, HURRICANE ; Whirlwind → Hurricane
 	learnset 43, TAILWIND ; new move
 	learnset 45, SIGNAL_BEAM
@@ -8297,6 +8343,7 @@ endc
 	learnset 18, HEALINGLIGHT
 	learnset 19, PSYCHO_CUT
 	learnset 21, AERIAL_ACE
+	learnset 22, ACID ; Air Cutter
 	learnset 23, TAILWIND ; new move
 	learnset 24, NASTY_PLOT
 	learnset 27, SUCKER_PUNCH
@@ -8319,6 +8366,7 @@ endc
 	learnset 18, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 20, HEALINGLIGHT
 	learnset 22, PSYCHO_CUT
+	learnset 24, ACID ; Air Cutter
 	learnset 25, AERIAL_ACE
 	learnset 27, TAILWIND ; new move
 	learnset 30, NASTY_PLOT
@@ -8344,6 +8392,7 @@ endc
 	learnset 18, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 20, HEALINGLIGHT
 	learnset 22, PSYCHO_CUT
+	learnset 24, ACID ; Air Cutter
 	learnset 25, AERIAL_ACE
 	learnset 30, NASTY_PLOT
 	learnset 32, TAILWIND ; new move
@@ -8866,6 +8915,7 @@ endc
 	learnset 13, DOUBLE_TEAM
 	learnset 17, CHARM
 	learnset 21, AERIAL_ACE
+	learnset 23, ACID ; Air Cutter
 	learnset 25, AGILITY_ROCK_POLISH
 	learnset 30, AIR_SLASH
 	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
@@ -8882,6 +8932,7 @@ endc
 	learnset 13, DOUBLE_TEAM
 	learnset 17, CHARM
 	learnset 21, AERIAL_ACE
+	learnset 23, ACID ; Air Cutter
 	learnset 25, AGILITY_ROCK_POLISH
 	learnset 30, AIR_SLASH
 	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
@@ -8897,6 +8948,7 @@ endc
 	learnset 13, DOUBLE_TEAM
 	learnset 17, CHARM
 	learnset 21, AERIAL_ACE
+	learnset 23, ACID ; Air Cutter
 	learnset 25, AGILITY_ROCK_POLISH
 	learnset 30, AIR_SLASH
 	learnset 33, CLOSE_COMBAT
@@ -9319,6 +9371,7 @@ endc
 	learnset 6, HONE_CLAWS
 	learnset 12, WING_ATTACK
 	learnset 18, AGILITY_ROCK_POLISH
+	learnset 21, ACID ; Air Cutter
 	learnset 24, HYPER_VOICE
 	learnset 30, AERIAL_ACE
 	learnset 36, SLASH
@@ -9333,6 +9386,7 @@ endc
 	learnset 6, HONE_CLAWS
 	learnset 12, WING_ATTACK
 	learnset 18, AGILITY_ROCK_POLISH
+	learnset 21, ACID ; Air Cutter
 	learnset 24, HYPER_VOICE
 	learnset 30, AERIAL_ACE
 	learnset 36, SLASH
@@ -9349,6 +9403,7 @@ endc
 	learnset 6, HONE_CLAWS
 	learnset 12, WING_ATTACK
 	learnset 18, AGILITY_ROCK_POLISH
+	learnset 21, ACID ; Air Cutter
 	learnset 24, HYPER_VOICE
 	learnset 30, AERIAL_ACE
 	learnset 36, SLASH
@@ -9494,6 +9549,7 @@ endc
 	learnset 18, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 19, ROOST
 	learnset 22, ENERGY_BALL
+	learnset 24, ACID ; Air Cutter
 	learnset 25, TAUNT
 	learnset 28, WING_ATTACK
 	learnset 32, TAILWIND ; new move
@@ -9518,6 +9574,7 @@ endc
 	learnset 16, SCARY_FACE_STRING_SHOT
 	learnset 19, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 22, HAZE
+	learnset 25, ACID ; Air Cutter
 	learnset 28, HEAL_BELL
 	learnset 31, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Cotton Guard
 	learnset 34, TAILWIND ; new move
@@ -9537,6 +9594,7 @@ endc
 	learnset 1, HAZE
 	learnset 1, HEAL_BELL
 	learnset 19, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 25, ACID ; Air Cutter
 	learnset 36, TAILWIND ; new move
 	learnset 38, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Cotton Guard
 	learnset 40, DRAGON_PULSE_POLLEN_PUFF
@@ -9790,6 +9848,7 @@ endc
 	learnset 15, BITE
 	learnset 20, AGILITY_ROCK_POLISH
 	learnset 22, TAUNT
+	learnset 23, ACID ; Air Cutter
 	learnset 25, HYPER_VOICE
 	learnset 35, TAILWIND ; new move
 	learnset 36, AIR_SLASH
@@ -9813,6 +9872,7 @@ endc
 	learnset 1, AIR_SLASH
 	learnset 1, ROAR_SPELLBIND
 	learnset 1, TAUNT
+	learnset 23, ACID ; Air Cutter
 	learnset 49, CRUNCH
 	learnset 51, TAILWIND ; new move
 	learnset 56, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Wyvern Cry
@@ -10200,6 +10260,7 @@ endc
 	learnset 36, SANDSTORM
 	learnset 37, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 38, TAILWIND ; new move
+	learnset 39, ACID ; Air Cutter
 	learnset 40, HYPER_VOICE
 	learnset 43, HYPER_BEAM
 	learnset 50, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
@@ -10225,6 +10286,7 @@ endc
 	learnset 37, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 38, TAILWIND ; new move
 	learnset 38, FAKE_OUT ; First Impression (egg or TM move of its line)
+	learnset 39, ACID ; Air Cutter
 	learnset 40, HYPER_VOICE
 	learnset 43, HYPER_BEAM
 	learnset 47, OUTRAGE
@@ -10673,6 +10735,7 @@ endc
 	learnset 14, REVERSAL
 	learnset 17, WING_ATTACK
 	learnset 21, ROOST
+	learnset 23, ACID ; Air Cutter
 	learnset 25, AERIAL_ACE
 	learnset 29, STEEL_WING_PSYSHIELD_BASH
 	learnset 34, DOUBLE_EDGE
@@ -10692,6 +10755,7 @@ endc
 	learnset 17, FLAME_CHARGE_ESPER_WING
 	learnset 20, WING_ATTACK
 	learnset 24, ROOST
+	learnset 26, ACID ; Air Cutter
 	learnset 28, AERIAL_ACE
 	learnset 32, STEEL_WING_PSYSHIELD_BASH
 	learnset 36, FLAMETHROWER
@@ -10713,6 +10777,7 @@ endc
 	learnset 17, FLAME_CHARGE_ESPER_WING
 	learnset 20, WING_ATTACK
 	learnset 24, ROOST
+	learnset 26, ACID ; Air Cutter
 	learnset 28, AERIAL_ACE
 	learnset 32, STEEL_WING_PSYSHIELD_BASH
 	learnset 35, ICICLE_CRASH ; Blaze Kick (non-canon)
@@ -10751,6 +10816,7 @@ endc
 	learnset 15, BUG_BITE
 	learnset 17, SLEEP_POWDER
 	learnset 19, FIRE_SPIN_INFESTATION ; new move
+	learnset 20, ACID ; Air Cutter
 	learnset 21, LIGHT_SCREEN
 	learnset 23, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Silver Wind
 	learnset 25, PSYBEAM
