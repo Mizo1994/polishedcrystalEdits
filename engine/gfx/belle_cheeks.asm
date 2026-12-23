@@ -13,6 +13,14 @@ LoadBelleFrontCheeks::
 ; Overwrite the cheek tiles of the enemy frontpic if it's Pikachu Belle.
 	call CheckCurPartyMonBelle
 	ret nz
+	; The frontpic animation uses a copy of the pic in VRAM bank 1.
+	ld a, 1
+	ldh [rVBK], a
+	call .LoadTiles
+	xor a
+	ldh [rVBK], a
+	; fallthrough
+.LoadTiles:
 for x, BELLE_FRONT_CHEEKS_WIDTH
 	ld de, BelleCheeksGFX tile x
 	ld hl, vTiles2 tile ((BELLE_FRONT_CHEEKS_X + x) * 7 + BELLE_FRONT_CHEEKS_Y)
