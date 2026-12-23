@@ -618,7 +618,6 @@ endc
 	learnset 26, IRON_HEAD_HYPER_FANG ; Stockpile + Spit Up + Swallow → egg move
 	learnset 28, PURSUIT ; Acid Spray → egg move
 	learnset 30, BARRIER_IRON_DEFENSE_ACID_ARMOR
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 35, POISON_JAB ; Mud Bomb → TM move
 	learnset 35, CRUNCH ; Mud Bomb → TM move
 	learnset 36, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Gastro Acid → TM move
@@ -643,7 +642,6 @@ endc
 	learnset 28, IRON_HEAD_HYPER_FANG
 	learnset 30, POISON_FANG ; non-canon level-up
 	learnset 32, PURSUIT ; Acid Spray → egg move
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 35, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 37, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 39, POISON_JAB ; Mud Bomb → TM move
@@ -1458,7 +1456,6 @@ endc
 	learnset 25, PURSUIT ; Taunt → egg move
 	learnset 25, TAUNT
 	learnset 30, PAY_DAY
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 33, SLASH
 	learnset 35, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 36, SING_HYPNOSIS_SPORE
@@ -1486,7 +1483,6 @@ endc
 	learnset 32, TELEPORT ; Parting Shot (egg move)
 	learnset 33, SLASH
 	learnset 34, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
-	learnset 35, SHELL_SMASH ; Grudge
 	learnset 36, SING_HYPNOSIS_SPORE
 	learnset 38, NASTY_PLOT
 	learnset 41, THIEF ; Assurance → TM move
@@ -1510,7 +1506,6 @@ endc
 	learnset 24, SWAGGER
 	learnset 29, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes → similar move
 	learnset 32, SCREECH
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 34, SING_HYPNOSIS_SPORE
 	learnset 36, SLASH
 	learnset 38, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
@@ -1537,7 +1532,6 @@ endc
 	learnset 25, TAUNT
 	learnset 32, POWER_GEM
 	learnset 35, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
-	learnset 36, SHELL_SMASH ; Grudge
 	learnset 37, SLASH
 	learnset 40, SING_HYPNOSIS_SPORE
 	learnset 44, NASTY_PLOT
@@ -1564,7 +1558,6 @@ endc
 	learnset 27, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 32, POWER_GEM
 	learnset 34, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
-	learnset 35, SHELL_SMASH ; Grudge
 	learnset 36, TELEPORT ; Parting Shot (egg or TM move of its line)
 	learnset 37, SLASH
 	learnset 40, SING_HYPNOSIS_SPORE
@@ -1646,7 +1639,6 @@ endc
 	learnset 22, CROSS_CHOP
 	learnset 26, REVERSAL ; Assurance → egg move
 	learnset 29, FEINT_ATTACK ; Punishment → new move
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 33, THRASH
 	learnset 36, CLOSE_COMBAT
 	learnset 37, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
@@ -1675,7 +1667,6 @@ endc
 	learnset 28, ICE_PUNCH_ICE_FANG
 	learnset 28, THUNDERPUNCH_THUNDER_FANG
 	learnset 30, FEINT_ATTACK ; Punishment → new move
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 35, THRASH
 	learnset 37, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 39, CLOSE_COMBAT
@@ -2687,7 +2678,6 @@ endc
 	learnset 29, KNOCK_OFF
 	learnset 30, TAUNT
 	learnset 32, CRUNCH
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 35, EXTRASENSORY ; Steel Eater
 	learnset 37, SCREECH
 	learnset 40, GUNK_SHOT
@@ -2713,7 +2703,6 @@ endc
 	learnset 26, FEINT_ATTACK ; Fling → new move
 	learnset 29, SLUDGE_BOMB
 	learnset 32, SCARY_FACE_STRING_SHOT ; Sludge Wave → egg move
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 35, EXTRASENSORY ; Steel Eater
 	learnset 37, SCREECH
 	learnset 38, SHADOW_CLAW
@@ -2741,7 +2730,6 @@ endc
 	learnset 29, KNOCK_OFF
 	learnset 30, TAUNT
 	learnset 32, CRUNCH
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 35, EXTRASENSORY ; Steel Eater
 	learnset 37, SCREECH
 	learnset 38, SHADOW_CLAW
@@ -3337,7 +3325,6 @@ endc
 	learnset 23, RAGE ; Self-Destruct → RBY TM move
 	learnset 26, HAZE
 	learnset 29, GYRO_BALL
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 34, SLUDGE_BOMB
 	learnset 37, EXPLOSION
 	learnset 40, DESTINY_BOND
@@ -3359,7 +3346,6 @@ endc
 	learnset 23, RAGE ; Self-Destruct → RBY TM move
 	learnset 26, HAZE
 	learnset 29, GYRO_BALL
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 34, SLUDGE_BOMB
 	learnset 40, EXPLOSION
 	learnset 46, DESTINY_BOND
@@ -3382,7 +3368,6 @@ endc
 	learnset 23, RAGE ; Self-Destruct → RBY TM move
 	learnset 26, HAZE ; Aromatherapy → Kantonian move
 	learnset 29, GYRO_BALL
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 34, PLAY_ROUGH ; Sludge Bomb → Sw/Sh TR move
 	learnset 40, EXPLOSION
 	learnset 45, STRANGE_STEAM
@@ -3405,7 +3390,6 @@ endc
 	learnset 25, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Chip Away → HGSS tutor move
 	learnset 29, ROCK_BLAST
 	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 33, BODY_SLAM ; Drill Run → Take Down
 	learnset 35, DRILL_RUN
 	learnset 36, FOUL_PLAY ; Body Press (TM move)
@@ -3433,7 +3417,6 @@ endc
 	learnset 25, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Chip Away → HGSS tutor move
 	learnset 29, ROCK_BLAST
 	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 33, BODY_SLAM ; Drill Run → Take Down
 	learnset 35, DRILL_RUN
 	learnset 37, STONE_EDGE ; Take Down → Stone Edge
@@ -3506,7 +3489,6 @@ endc
 	learnset 22, RAGE
 	learnset 25, BODY_SLAM ; Mega Punch → RBY TM move
 	learnset 31, STOMP_DIRE_CLAW ; Chip Away → egg move
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 34, SHADOW_SNEAK_MACH_PUNCH ; Dizzy Punch → new move
 	learnset 37, CRUNCH
 	learnset 43, ENDURE
@@ -3823,7 +3805,6 @@ endc
 	learnset 24, QUICK_ATTACK ; Payback → event move
 	learnset 29, FOCUS_ENERGY ; Work Up → LGPE move
 	learnset 32, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 35, BODY_SLAM
 	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Raging Bull
 	learnset 38, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
@@ -3930,7 +3911,6 @@ endc
 	learnset 30, AQUA_TAIL
 	learnset 30, DIG_PHANTOM_FORCE_DIVE
 	learnset 31, WHIRLPOOL
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 33, SCARY_FACE_STRING_SHOT
 	learnset 34, TAUNT
 	learnset 36, DRAGONBREATH ; Dragon Rage → GSC TM move
@@ -4703,7 +4683,6 @@ endc
 	learnset 27, AGILITY_ROCK_POLISH ; Feraligatr move
 	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 29, CRUNCH
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 34, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Chip Away → HGSS tutor move
 	learnset 36, SLASH
 	learnset 41, SCREECH
@@ -4730,7 +4709,6 @@ endc
 	learnset 30, AGILITY_ROCK_POLISH ; Feraligatr move
 	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, CRUNCH
-	learnset 34, SHELL_SMASH ; Grudge
 	learnset 39, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Chip Away → HGSS tutor move
 	learnset 42, SLASH
 	learnset 48, SCREECH
@@ -4755,7 +4733,6 @@ endc
 	learnset 24, REVERSAL ; Flail → similar move
 	learnset 25, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 32, AGILITY_ROCK_POLISH
-	learnset 34, SHELL_SMASH ; Grudge
 	learnset 36, BUG_BITE ; Flip Turn (TM move)
 	learnset 37, CRUNCH
 	learnset 45, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Chip Away → HGSS tutor move
@@ -4942,7 +4919,6 @@ endc
 	learnset 26, SUCKER_PUNCH
 	learnset 28, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 30, FOUL_PLAY ; tutor move
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 33, AGILITY_ROCK_POLISH
 	learnset 35, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 36, PIN_MISSILE
@@ -4972,7 +4948,6 @@ endc
 	learnset 28, SUCKER_PUNCH
 	learnset 29, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 32, FOUL_PLAY ; tutor move
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 35, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 37, AGILITY_ROCK_POLISH
 	learnset 41, PIN_MISSILE
@@ -5500,7 +5475,6 @@ endc
 	learnset 27, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 29, AGILITY_ROCK_POLISH
 	learnset 32, DOUBLE_SLAP ; Double Hit → egg move
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 34, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 36, ACROBATICS ; Fling → TM move
 	learnset 39, NASTY_PLOT
@@ -5919,7 +5893,6 @@ endc
 	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 31, DRAGON_DANCE ; new move
 	learnset 31, BULK_UP ; Coil
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 34, TAILWIND ; new move
 	learnset 36, THUNDER_WAVE_GLARE
@@ -6025,7 +5998,6 @@ endc
 	learnset 28, MYSTIC_FIRE ; Spirit Break (non-canon)
 	learnset 31, RAGE
 	learnset 31, TAUNT
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 36, THUNDERPUNCH_THUNDER_FANG
 	learnset 36, ICE_PUNCH_ICE_FANG
 	learnset 36, FIRE_PUNCH_FIRE_FANG
@@ -6049,7 +6021,6 @@ endc
 	learnset 22, CAPTIVATE ; new move
 	learnset 27, ROAR_SPELLBIND
 	learnset 31, MYSTIC_FIRE ; Spirit Break (non-canon)
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 35, RAGE
 	learnset 35, TAUNT
 	learnset 38, THUNDERPUNCH_THUNDER_FANG
@@ -6079,7 +6050,6 @@ endc
 	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 29, REVERSAL ; Revenge → Sw/Sh move
 	learnset 31, DIG_PHANTOM_FORCE_DIVE
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 33, WATER_PULSE ; Brine → TM move
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, PIN_MISSILE
@@ -6108,7 +6078,6 @@ endc
 	learnset 25, PAIN_SPLIT ; Stockpile + Spit Up → HGSS move tutor
 	learnset 29, REVERSAL ; Revenge → Sw/Sh move
 	learnset 31, DIG_PHANTOM_FORCE_DIVE
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 33, WATER_PULSE ; Brine → TM move
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, CRUNCH ; Dark Pulse → SV TM move
@@ -6206,7 +6175,6 @@ endc
 	learnset 28, ICICLE_CRASH ; Beat Up → egg move
 	learnset 30, STOMP_DIRE_CLAW ; Dire Claw
 	learnset 32, SCREECH
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 35, SLASH
 	learnset 36, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 38, PSYCHO_CUT
@@ -6235,7 +6203,6 @@ endc
 	learnset 28, POISON_JAB
 	learnset 30, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 32, SCREECH
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 35, SLASH
 	learnset 38, POISON_FANG
 	learnset 40, SWORDS_DANCE
@@ -6987,7 +6954,6 @@ evos_attacks Smeargle
 	learnset 30, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 30, TAUNT
 	learnset 32, DARK_PULSE
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 37, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Payback → HGSS tutor move
 	learnset 41, CRUNCH
 	learnset 46, EARTHQUAKE
@@ -7011,7 +6977,6 @@ evos_attacks Smeargle
 	learnset 25, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 28, THRASH
 	learnset 30, TAUNT
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 34, DARK_PULSE
 	learnset 41, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Payback → HGSS tutor move
 	learnset 47, CRUNCH
@@ -7037,7 +7002,6 @@ evos_attacks Smeargle
 	learnset 25, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 28, THRASH
 	learnset 30, TAUNT
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 34, DARK_PULSE
 	learnset 41, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Payback → HGSS tutor move
 	learnset 44, FOUL_PLAY ; Body Press (TM move)
@@ -7157,7 +7121,6 @@ evos_attacks Smeargle
 	learnset 27, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 29, AGILITY_ROCK_POLISH
 	learnset 32, DOUBLE_SLAP ; Double Hit → egg move
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 34, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 36, ACROBATICS ; Fling → TM move
 	learnset 39, NASTY_PLOT
@@ -7340,7 +7303,6 @@ evos_attacks Smeargle
 	learnset 25, HONE_CLAWS
 	learnset 28, ICICLE_CRASH ; Fling → egg move
 	learnset 32, SCREECH
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 35, NIGHT_SLASH
 	learnset 36, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 38, PSYCHO_CUT
@@ -7416,7 +7378,6 @@ evos_attacks Smeargle
 	learnset 25, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Chip Away → HGSS tutor move
 	learnset 29, ROCK_BLAST
 	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 33, BODY_SLAM ; Drill Run → Take Down
 	learnset 35, DRILL_RUN
 	learnset 37, STONE_EDGE ; Take Down → Stone Edge
@@ -7702,7 +7663,6 @@ endc
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, SWAGGER
 	learnset 31, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 36, SCREECH
 	learnset 38, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 40, SLASH
@@ -7928,7 +7888,6 @@ endc
 	learnset 28, POISON_JAB
 	learnset 30, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 32, SCREECH
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 35, SLASH
 	learnset 40, SWORDS_DANCE
 	learnset 44, X_SCISSOR ; Punishment → TM move
@@ -7951,7 +7910,6 @@ endc
 	learnset 25, PAIN_SPLIT ; Stockpile + Spit Up → HGSS move tutor
 	learnset 29, REVERSAL ; Revenge → Sw/Sh move
 	learnset 31, DIG_PHANTOM_FORCE_DIVE
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 33, WATER_PULSE ; Brine → TM move
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, CRUNCH ; Dark Pulse → SV TM move
@@ -7980,7 +7938,6 @@ endc
 	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 31, DRAGON_DANCE ; new move
 	learnset 31, BULK_UP ; Coil
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 34, TAILWIND ; new move
 	learnset 36, THUNDER_WAVE_GLARE
@@ -8413,7 +8370,6 @@ endc
 	learnset 28, SLASH
 	learnset 30, DRILL_RUN
 	learnset 32, SHADOW_CLAW
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 34, DIG_PHANTOM_FORCE_DIVE
 	learnset 36, PIN_MISSILE
 	learnset 38, STOMP_DIRE_CLAW ; Dire Claw
@@ -8886,7 +8842,6 @@ endc
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 30, TOXIC_SPIKES
 	learnset 30, DIG_PHANTOM_FORCE_DIVE
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 35, WATERFALL
 	learnset 42, VENOSHOCK
 	learnset 49, POISON_JAB
@@ -8903,7 +8858,6 @@ endc
 	learnset 25, PIN_MISSILE
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 30, TOXIC_SPIKES
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 35, WATERFALL
 	learnset 42, VENOSHOCK
@@ -9259,7 +9213,6 @@ endc
 	learnset 24, SUCKER_PUNCH
 	learnset 28, SWAGGER
 	learnset 32, POISON_JAB
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 34, NASTY_PLOT
 	learnset 40, SLUDGE_BOMB
 	learnset 45, CLOSE_COMBAT
@@ -9277,7 +9230,6 @@ endc
 	learnset 24, SUCKER_PUNCH
 	learnset 28, SWAGGER
 	learnset 32, POISON_JAB
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 34, NASTY_PLOT
 	learnset 37, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 40, SLUDGE_BOMB
@@ -9326,7 +9278,6 @@ endc
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 25, ICY_WIND
 	learnset 30, BITE
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 35, HEADBUTT
 	learnset 40, HAIL
 	learnset 46, ICICLE_CRASH
@@ -9342,7 +9293,6 @@ endc
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 25, ICY_WIND
 	learnset 30, BITE
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 35, CRUNCH
 	learnset 40, HAIL
 	learnset 46, ICICLE_CRASH
@@ -9997,7 +9947,6 @@ endc
 	learnset 32, TELEPORT ; Parting Shot (new move)
 	learnset 33, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 34, SCARY_FACE_STRING_SHOT
-	learnset 35, SHELL_SMASH ; Grudge
 	learnset 37, DRAIN_PUNCH ; non-canon
 	learnset 40, CRUNCH
 	learnset 44, CEASELESS_EDGE_STONE_AXE ; Focus Punch
@@ -10018,7 +9967,6 @@ endc
 	learnset 26, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 30, TAUNT
 	learnset 33, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
-	learnset 35, SHELL_SMASH ; Grudge
 	learnset 36, TELEPORT ; Parting Shot (new move)
 	learnset 37, DRAIN_PUNCH ; non-canon
 	learnset 43, CRUNCH
@@ -10240,7 +10188,6 @@ endc
 	learnset 25, CRUNCH
 	learnset 28, BODY_SLAM
 	learnset 32, DRAGON_PULSE_POLLEN_PUFF
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 36, HONE_CLAWS
 	learnset 39, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 42, DRAGON_CLAW
@@ -10261,7 +10208,6 @@ endc
 	learnset 25, CRUNCH
 	learnset 28, BODY_SLAM
 	learnset 32, DRAGON_PULSE_POLLEN_PUFF
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 36, HONE_CLAWS
 	learnset 39, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 42, DRAGON_CLAW
@@ -10283,7 +10229,6 @@ endc
 	learnset 25, CRUNCH
 	learnset 28, BODY_SLAM
 	learnset 32, DRAGON_PULSE_POLLEN_PUFF
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 36, HONE_CLAWS
 	learnset 39, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 42, DRAGON_CLAW
@@ -10790,7 +10735,6 @@ endc
 	learnset 28, BODY_SLAM
 	learnset 31, SCREECH
 	learnset 31, FAKE_TEARS_METAL_SOUND ; Metal Sound
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 34, IRON_TAIL
 	learnset 36, FOUL_PLAY ; Body Press (TM move)
 	learnset 37, BARRIER_IRON_DEFENSE_ACID_ARMOR
@@ -10814,7 +10758,6 @@ endc
 	learnset 22, IRON_HEAD_HYPER_FANG
 	learnset 25, ROCK_SLIDE
 	learnset 28, BODY_SLAM
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 35, SCREECH
 	learnset 35, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 40, IRON_TAIL
@@ -10839,7 +10782,6 @@ endc
 	learnset 22, IRON_HEAD_HYPER_FANG
 	learnset 25, ROCK_SLIDE
 	learnset 28, BODY_SLAM
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 35, SCREECH
 	learnset 35, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 40, IRON_TAIL
@@ -11228,7 +11170,6 @@ endc
 	learnset 20, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 24, SLASH
 	learnset 28, BODY_SLAM
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 33, CRUNCH
 	learnset 36, BULK_UP
 	learnset 38, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
@@ -11248,7 +11189,6 @@ endc
 	learnset 20, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 24, SLASH
 	learnset 28, BODY_SLAM
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 35, CRUNCH
 	learnset 38, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 40, BULK_UP
@@ -11343,7 +11283,6 @@ endc
 	learnset 28, DOUBLE_TEAM
 	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 32, POISON_JAB
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 35, AQUA_TAIL
 	learnset 36, EXTRASENSORY ; Steel Eater
 	learnset 38, SLUDGE_BOMB
@@ -11364,7 +11303,6 @@ endc
 	learnset 28, DOUBLE_TEAM
 	learnset 32, POISON_JAB
 	learnset 32, BUG_BITE ; Flip Turn (TM move)
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 35, AQUA_TAIL
 	learnset 36, EXTRASENSORY ; Steel Eater
 	learnset 38, SLUDGE_BOMB
@@ -11654,7 +11592,6 @@ endc
 	learnset 25, SCARY_FACE_STRING_SHOT
 	learnset 28, TAUNT
 	learnset 31, PURSUIT
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 34, DOUBLE_EDGE
 	learnset 37, SUCKER_PUNCH
 	learnset 40, CRUNCH
@@ -11679,7 +11616,6 @@ endc
 	learnset 28, SCARY_FACE_STRING_SHOT
 	learnset 30, NIGHT_SLASH
 	learnset 32, TAUNT
-	learnset 33, SHELL_SMASH ; Grudge
 	learnset 34, IRON_HEAD_HYPER_FANG ; Hyper Fang
 	learnset 36, PURSUIT
 	learnset 38, ZEN_HEADBUTT
@@ -12327,7 +12263,6 @@ endc
 	learnset 25, FEINT_ATTACK ; Fling → new move
 	learnset 28, BUG_BITE ; Flip Turn (non-canon)
 	learnset 29, ROCK_THROW_VINE_WHIP ; Smack Down → similar move
-	learnset 32, SHELL_SMASH ; Grudge
 	learnset 35, SUBSTITUTE
 	learnset 39, ACROBATICS ; Bounce → similar move
 	learnset 43, DOUBLE_TEAM
@@ -12346,7 +12281,6 @@ endc
 	learnset 28, FEINT_ATTACK ; Fling → new move
 	learnset 32, BUG_BITE ; Flip Turn (non-canon)
 	learnset 33, ROCK_THROW_VINE_WHIP ; Smack Down → similar move
-	learnset 34, SHELL_SMASH ; Grudge
 	learnset 40, SUBSTITUTE
 	learnset 45, ACROBATICS ; Bounce → similar move
 	learnset 50, DOUBLE_TEAM
@@ -12366,7 +12300,6 @@ endc
 	learnset 23, SHADOW_SNEAK_MACH_PUNCH
 	learnset 28, SPIKES
 	learnset 33, FEINT_ATTACK
-	learnset 34, SHELL_SMASH ; Grudge
 	learnset 36, BUG_BITE ; Flip Turn (non-canon)
 	learnset 42, SUBSTITUTE
 	learnset 49, EXTRASENSORY
