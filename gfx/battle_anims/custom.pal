@@ -405,6 +405,11 @@ if !DEF(MONOCHROME)
 	RGB 19, 30, 31
 	RGB 03, 12, 31
 	RGB 01, 05, 21
+; storm (Storm Front's whirlwind)
+	RGB 31, 31, 31
+	RGB 20, 25, 30
+	RGB 10, 15, 24
+	RGB 03, 05, 13
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR

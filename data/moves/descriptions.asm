@@ -1152,8 +1152,8 @@ DazzlingleamDescription:
 	done
 
 RoarDescription:
-	text "Scares wild foes"
-	next "to end battle."
+	text "Ups Atk & Sp.Atk,"
+	next "drives off the foe"
 	done
 
 DisableDescription:
@@ -1789,6 +1789,11 @@ SteelEaterDescription:
 CrystalBoltDescription:
 	text "Beats Ground types"
 	next "Uses best Atk stat"
+	done
+
+StormFrontDescription:
+	text "Blows away the foe"
+	next "& may cause rain."
 	done
 
 PowerTrickDescription:

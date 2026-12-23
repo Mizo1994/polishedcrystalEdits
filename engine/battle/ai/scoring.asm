@@ -749,7 +749,12 @@ AI_Smart_Roar:
 ; Discourage this move if the player has not shown
 ; a super effective move against the enemy.
 ; Consider player's type(s) if its moves are unknown.
+; Don't discourage it until the enemy's Attack was raised twice, since the move
+; also raises that and Sp. Atk.
 
+	ld a, [wEnemyAtkLevel]
+	cp BASE_STAT_LEVEL + 2
+	ret c
 	push hl
 	farcall CheckPlayerMoveTypeMatchups
 	ld a, [wEnemyAISwitchScore]

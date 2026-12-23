@@ -164,6 +164,13 @@ AI_Redundant:
 .Teleport:
 	call StackCallOpponentTurn
 .Roar:
+	; it also raises Attack and Sp. Atk, so it's useful against the last Pokemon
+	ld a, [wEnemyAtkLevel]
+	cp MAX_STAT_LEVEL
+	jr c, .roar_ok
+	ld a, [wEnemySAtkLevel]
+	cp MAX_STAT_LEVEL
+	jr c, .roar_ok
 	push hl
 	push de
 	push bc
@@ -172,6 +179,9 @@ AI_Redundant:
 	pop de
 	pop hl
 	jmp .InvertZero
+.roar_ok
+	xor a
+	ret
 
 .Tailwind:
 	ld a, [wEnemyTailwindCount]

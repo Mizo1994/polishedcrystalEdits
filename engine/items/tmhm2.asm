@@ -1015,6 +1015,17 @@ GetMoveDesc:
 	ret
 
 .not_dream_eater
+	cp DRAINING_KISS
+	jr nz, .not_draining_kiss
+	; Draining Kiss's slot doubles as Storm Front
+	farcall GetDrainingKissFormIndex
+	and a
+	ld hl, DrainKissDescription
+	ret z
+	ld hl, StormFrontDescription
+	ret
+
+.not_draining_kiss
 	cp CAPTIVATE
 	jr nz, .not_captivate
 	; Captivate's slot doubles as Eerie Impulse
