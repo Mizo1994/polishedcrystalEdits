@@ -80,7 +80,7 @@ BattleAnimations::
 	fardw BattleAnim_RazorLeaf
 	fardw BattleAnim_SolarBeam
 	fardw BattleAnim_Poisonpowder
-	fardw BattleAnim_StunSpore
+	fardw2 BattleAnim2_Dazzle
 	fardw BattleAnim_SleepPowder
 	fardw BattleAnim_PetalDance
 	fardw2 BattleAnim2_DrillRun
@@ -413,7 +413,7 @@ endc
 	fardw2 BattleAnim2_LaughingGas
 	fardw2 BattleAnim2_RegalShieldBreak
 	fardw2 BattleAnim2_Coaching
-	fardw2 BattleAnim2_Dazzle
+	fardw BattleAnim_StunSpore
 	fardw2 BattleAnim2_Flatter
 	fardw2 BattleAnim2_Grudge
 	fardw2 BattleAnim2_UnderGrudge

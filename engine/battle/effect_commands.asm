@@ -1888,7 +1888,7 @@ BattleCommand_checkpowder:
 	ret
 
 .no_nullification
-	cp THUNDER_WAVE_GLARE
+	cp THUNDER_WAVE_GLARE_STUN_SPORE
 	jr z, BattleCommand_resettypematchup
 	cp TOXIC
 	jr z, .check_corrosion

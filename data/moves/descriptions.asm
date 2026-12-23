@@ -78,7 +78,7 @@ MoveDescriptions::
 	dw RazorLeafDescription
 	dw SolarBeamDescription
 	dw PoisonpowderDescription
-	dw StunSporeDescription
+	dw DazzleDescription
 	dw SleepPowderDescription
 	dw PetalDanceDescription
 	dw DrillRunDescription
@@ -612,7 +612,6 @@ ThunderWaveDescription:
 	next "paralyzes the foe."
 	done
 
-StunSporeDescription:
 GlareDescription:
 	text "A move that may"
 	next "paralyze the foe."

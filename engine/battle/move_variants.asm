@@ -94,7 +94,7 @@ INCLUDE "data/pokemon/trailblaze_users.asm"
 INCLUDE "data/pokemon/partner_move_users.asm"
 INCLUDE "data/pokemon/parting_shot_users.asm"
 INCLUDE "data/pokemon/coaching_users.asm"
-INCLUDE "data/pokemon/dazzle_users.asm"
+INCLUDE "data/pokemon/stun_spore_users.asm"
 INCLUDE "data/pokemon/flatter_users.asm"
 INCLUDE "data/pokemon/grudge_users.asm"
 INCLUDE "data/pokemon/flip_turn_users.asm"
@@ -711,8 +711,8 @@ AdjustBattleMoveType:
 	cp GROWL
 	call z, .GetCaster ; Noble Roar; may change bc
 	ld a, [wNamedObjectIndex]
-	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	call z, .GetCaster ; Dazzle; may change bc
+	cp THUNDER_WAVE_GLARE_STUN_SPORE
+	call z, .GetCaster ; Stun Spore; may change bc
 	ld a, [wNamedObjectIndex]
 	cp SWAGGER
 	call z, .GetCaster ; Flatter; may change bc
@@ -782,9 +782,6 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp TELEPORT
 	call z, .Coaching
-	ld a, [wNamedObjectIndex]
-	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	call z, .Dazzle
 	ld a, [wNamedObjectIndex]
 	cp SWAGGER
 	call z, .Flatter
@@ -1140,19 +1137,6 @@ AdjustBattleMoveType:
 	push de
 	lb de, EFFECT_COACHING, 0
 	jmp .SetEffect
-
-.Dazzle:
-; Supersonic's slot used as Dazzle: dazzles instead of confusing. Confuse Ray and
-; Sweet Kiss users also get here and keep the slot's effect.
-	ld a, d
-	cp FAIRY
-	ret nz ; Confuse Ray
-	ld a, e
-	cp 100
-	ret nz ; Sweet Kiss
-	push de
-	lb de, EFFECT_DAZZLE, 0
-	jr .SetEffect
 
 .Flatter:
 ; Swagger's slot used as Flatter: raises the target's Sp. Atk and dazzles it.
@@ -1598,7 +1582,7 @@ MoveStatVariants:
 	db OVERHEAT_LEAF_DRACO
 	dw LeafStormUsers
 	db GRASS, 0
-	db THUNDER_WAVE_GLARE
+	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw GlareUsers
 	db NORMAL, 0
 	db SING_HYPNOSIS_SPORE
@@ -1874,9 +1858,9 @@ MoveStatVariants:
 	db TELEPORT
 	dw CoachingUsers
 	db FIGHTING, 0
-	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	dw DazzleUsers
-	db FAIRY, 100
+	db THUNDER_WAVE_GLARE_STUN_SPORE
+	dw StunSporeUsers
+	db GRASS, 90
 	db SWAGGER
 	dw FlatterUsers
 	db DARK, 0
@@ -2717,8 +2701,7 @@ CheckUserIsTwinBeamUser::
 
 CheckUserMoveIsSound::
 ; Carry if the user's current move is a sound move. Sing and Supersonic are
-; sound moves unless the user uses them as Hypnosis, Confuse Ray, Sweet Kiss or
-; Dazzle.
+; sound moves unless the user uses them as Hypnosis, Confuse Ray or Sweet Kiss.
 ; Quiver Dance's slot is a sound move only as Wyvern Cry, Fiery Dance's only as
 ; Overdrive or Torch Song, and Future Sight's only as Boomburst.
 ; Roar's slot is one except as Spellbind, Infernal Parade's is one only as Buzzy
@@ -2766,12 +2749,7 @@ CheckUserMoveIsSound::
 	call GetSpeciesAndFormIndexFromHL
 	pop bc
 	jp c, .not_sound
-	push bc
 	ld hl, SweetKissUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	jp c, .not_sound
-	ld hl, DazzleUsers
 	call GetSpeciesAndFormIndexFromHL
 	jp c, .not_sound
 	ld a, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
@@ -3056,7 +3034,8 @@ CheckUserMoveIsWindVariant::
 CheckUserMoveIsPowder::
 ; Carry if the user's current move is a powder move. Sing is Spore (a powder
 ; move) for the Pokemon in SporeUsers. PoisonPowder is Poison Gas (not a powder
-; move) for the Pokemon in PoisonGasUsers. Preserves bc, de and hl.
+; move) for the Pokemon in PoisonGasUsers. Thunder Wave is Stun Spore (a powder
+; move) for the Pokemon in StunSporeUsers. Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
@@ -3064,10 +3043,16 @@ CheckUserMoveIsPowder::
 	call GetBattleVar
 	cp POISONPOWDER_POISON_GAS
 	jr z, .poisonpowder
+	cp THUNDER_WAVE_GLARE_STUN_SPORE
+	ld hl, StunSporeUsers
+	jr z, .check_users
 	cp SING_HYPNOSIS_SPORE
 	jr nz, .check_list
-	call CheckUserMoveIsSound.GetUserSpecies
 	ld hl, SporeUsers
+.check_users
+	push hl
+	call CheckUserMoveIsSound.GetUserSpecies
+	pop hl
 	call GetSpeciesAndFormIndexFromHL
 	jr .done
 
@@ -3584,7 +3569,7 @@ MoveNameVariants:
 	dw DracoMeteorUsers, .DracoMeteor
 	db OVERHEAT_LEAF_DRACO
 	dw LeafStormUsers, .LeafStorm
-	db THUNDER_WAVE_GLARE
+	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw GlareUsers, .Glare
 	db SING_HYPNOSIS_SPORE
 	dw SporeUsers, .Spore
@@ -3776,8 +3761,8 @@ MoveNameVariants:
 	dw PartingShotUsers, .PartingShot
 	db TELEPORT
 	dw CoachingUsers, .Coaching
-	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	dw DazzleUsers, .Dazzle
+	db THUNDER_WAVE_GLARE_STUN_SPORE
+	dw StunSporeUsers, .StunSpore
 	db SWAGGER
 	dw FlatterUsers, .Flatter
 	db BUG_BITE
@@ -3932,7 +3917,7 @@ MoveNameVariants:
 .RegalBurst:  db "Regal Burst@"
 .PartingShot: db "Parting Shot@"
 .Coaching:    db "Coaching@"
-.Dazzle:      db "Dazzle@"
+.StunSpore:   db "Stun Spore@"
 .Flatter:     db "Flatter@"
 .FlipTurn:    db "Flip Turn@"
 .FirstImpression: db "FirstImpress@"
@@ -4467,12 +4452,6 @@ GetTeleportFormIndex::
 	call GetListMovesFormIndex
 	add a
 	ret
-
-GetSupersonicFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Supersonic (or Confuse Ray or Sweet
-; Kiss), 1 Dazzle.
-	ld hl, DazzleUsers
-	jmp GetListMovesFormIndex
 
 GetSwaggerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Swagger, 1 Flatter.
@@ -5213,13 +5192,6 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_SWEET_KISS
 	ld hl, SweetKissUsers
 	call z, .check_species_list
-	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	jr nz, .not_dazzle
-	; go by the effect, since Magic Bounce can send it back
-	ld b, EFFECT_DAZZLE
-	ld de, ANIM_DAZZLE
-	jp .check_effect
-.not_dazzle
 	cp SING_HYPNOSIS_SPORE
 	ld de, ANIM_HYPNOSIS
 	ld hl, HypnosisUsers
@@ -5345,9 +5317,13 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_LEAF_STORM
 	ld hl, LeafStormUsers
 	call z, .check_species_list
-	cp THUNDER_WAVE_GLARE
+	cp THUNDER_WAVE_GLARE_STUN_SPORE
 	ld de, ANIM_GLARE
 	ld hl, GlareUsers
+	call z, .check_species_list
+	cp THUNDER_WAVE_GLARE_STUN_SPORE
+	ld de, ANIM_STUN_SPORE
+	ld hl, StunSporeUsers
 	jp z, .check_species_list
 	cp TACKLE_SCRATCH
 	ld de, ANIM_SCRATCH

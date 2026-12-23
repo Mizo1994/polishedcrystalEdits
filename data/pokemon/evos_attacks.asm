@@ -325,7 +325,7 @@ endc
 	learnset 1, GUST
 	learnset 11, CONFUSION
 	learnset 13, POISONPOWDER_POISON_GAS
-	learnset 13, STUN_SPORE
+	learnset 13, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 15, FIRE_SPIN_INFESTATION ; new move
 	learnset 16, WHIRLPOOL
 	learnset 17, SLEEP_POWDER ; Psybeam → Sleep Powder
@@ -510,7 +510,7 @@ endc
 	learnset 28, SUPER_FANG
 	learnset 31, DOUBLE_EDGE
 	learnset 34, COUNTER ; Endeavor → egg move
-	learnset 40, THUNDER_WAVE_GLARE
+	learnset 40, THUNDER_WAVE_GLARE_STUN_SPORE
 
 	evos_attacks RaticatePlain
 	learnset 1, SCARY_FACE_STRING_SHOT ; evolution move
@@ -558,7 +558,7 @@ endc
 	learnset 34, DOUBLE_EDGE
 	learnset 37, COUNTER ; Endeavor → egg move
 	learnset 40, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
-	learnset 44, THUNDER_WAVE_GLARE
+	learnset 44, THUNDER_WAVE_GLARE_STUN_SPORE
 
 	evos_attacks Spearow
 	evo_data EVOLVE_LEVEL, 20, FEAROW
@@ -609,7 +609,7 @@ endc
 	learnset 4, POISON_STING
 	learnset 7, POISONPOWDER_POISON_GAS ; Poison Gas (non-canon level-up)
 	learnset 9, BITE
-	learnset 12, THUNDER_WAVE_GLARE
+	learnset 12, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 14, FIRE_SPIN_INFESTATION ; new move
 	learnset 17, SCREECH
 	learnset 20, POISON_JAB
@@ -633,7 +633,7 @@ endc
 	learnset 4, POISON_STING
 	learnset 7, POISONPOWDER_POISON_GAS ; Poison Gas (non-canon level-up)
 	learnset 9, BITE
-	learnset 12, THUNDER_WAVE_GLARE
+	learnset 12, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 14, FIRE_SPIN_INFESTATION ; new move
 	learnset 17, SCREECH
 	learnset 20, POISON_JAB
@@ -661,7 +661,7 @@ endc
 	learnset 7, CHARM ; Play Nice → Pichu move
 	learnset 10, QUICK_ATTACK
 	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
-	learnset 18, THUNDER_WAVE_GLARE
+	learnset 18, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
@@ -1206,7 +1206,7 @@ endc
 	learnset 9, ACID
 	learnset 11, RAZOR_LEAF
 	learnset 13, POISONPOWDER_POISON_GAS
-	learnset 14, STUN_SPORE
+	learnset 14, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 15, SLEEP_POWDER
 	learnset 17, FIRE_SPIN_INFESTATION ; new move
 	learnset 19, MEGA_DRAIN
@@ -1235,7 +1235,7 @@ endc
 	learnset 9, ACID
 	learnset 11, RAZOR_LEAF
 	learnset 13, POISONPOWDER_POISON_GAS
-	learnset 14, STUN_SPORE
+	learnset 14, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 15, SLEEP_POWDER
 	learnset 17, FIRE_SPIN_INFESTATION ; new move
 	learnset 19, MEGA_DRAIN
@@ -1258,7 +1258,7 @@ endc
 	learnset 1, MEGA_DRAIN
 	learnset 1, HEAL_BELL ; Aromatherapy
 	learnset 1, POISONPOWDER_POISON_GAS
-	learnset 1, STUN_SPORE
+	learnset 1, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 1, OVERHEAT_LEAF_DRACO
 	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
@@ -1278,7 +1278,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, BUG_BITE
 	learnset 2, SLEEP_POWDER ; LGPE move
-	learnset 4, STUN_SPORE
+	learnset 4, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 6, POISONPOWDER_POISON_GAS
 	learnset 11, MEGA_DRAIN
 	learnset 14, LEECH_SEED
@@ -1299,7 +1299,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, BUG_BITE
 	learnset 2, SLEEP_POWDER ; LGPE move
-	learnset 4, STUN_SPORE
+	learnset 4, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 6, POISONPOWDER_POISON_GAS
 	learnset 11, MEGA_DRAIN
 	learnset 14, LEECH_SEED
@@ -1329,7 +1329,7 @@ endc
 	learnset 20, FIRE_SPIN_INFESTATION ; new move
 	learnset 23, BUG_BITE ; Stun Spore → HGSS tutor move
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
-	learnset 27, STUN_SPORE ; Signal Beam → Stun Spore
+	learnset 27, THUNDER_WAVE_GLARE_STUN_SPORE ; Signal Beam → Stun Spore
 	learnset 29, SLEEP_POWDER
 	learnset 35, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 37, ZEN_HEADBUTT
@@ -1350,7 +1350,7 @@ endc
 	learnset 20, FIRE_SPIN_INFESTATION ; new move
 	learnset 23, BUG_BITE ; Stun Spore → HGSS tutor move
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
-	learnset 27, STUN_SPORE ; Signal Beam → Stun Spore
+	learnset 27, THUNDER_WAVE_GLARE_STUN_SPORE ; Signal Beam → Stun Spore
 	learnset 29, SLEEP_POWDER
 	learnset 31, AIR_SLASH
 	learnset 31, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Silver Wind
@@ -1966,7 +1966,7 @@ endc
 	learnset 11, KNOCK_OFF
 	learnset 13, SLEEP_POWDER
 	learnset 15, POISONPOWDER_POISON_GAS
-	learnset 17, STUN_SPORE
+	learnset 17, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 19, RAZOR_LEAF
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 23, ACID
@@ -1990,7 +1990,7 @@ endc
 	learnset 11, KNOCK_OFF
 	learnset 13, SLEEP_POWDER
 	learnset 15, POISONPOWDER_POISON_GAS
-	learnset 17, STUN_SPORE
+	learnset 17, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 19, RAZOR_LEAF
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, ACID
@@ -2424,7 +2424,7 @@ endc
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, TACKLE_SCRATCH
 	learnset 5, THUNDERSHOCK
-	learnset 7, THUNDER_WAVE_GLARE
+	learnset 7, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 11, QUICK_ATTACK ; Magnet Bomb → TCG move
 	learnset 13, LIGHT_SCREEN
 	learnset 17, DOUBLE_TEAM
@@ -2456,7 +2456,7 @@ endc
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, TACKLE_SCRATCH
 	learnset 5, THUNDERSHOCK
-	learnset 7, THUNDER_WAVE_GLARE
+	learnset 7, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 11, QUICK_ATTACK ; Magnet Bomb → TCG move
 	learnset 13, LIGHT_SCREEN
 	learnset 17, DOUBLE_TEAM
@@ -3008,7 +3008,7 @@ endc
 	learnset 13, SCREECH
 	learnset 14, MYSTIC_FIRE ; Electroweb
 	learnset 15, TAUNT
-	learnset 16, THUNDER_WAVE_GLARE ; Charge Beam → TM move
+	learnset 16, THUNDER_WAVE_GLARE_STUN_SPORE ; Charge Beam → TM move
 	learnset 18, WHIRLPOOL
 	learnset 20, SWIFT
 	learnset 22, THUNDERBOLT ; Electro Ball → TM move
@@ -3034,7 +3034,7 @@ endc
 	learnset 13, SCREECH
 	learnset 14, MYSTIC_FIRE ; Electroweb
 	learnset 15, TAUNT
-	learnset 16, THUNDER_WAVE_GLARE ; Charge Beam → TM move
+	learnset 16, THUNDER_WAVE_GLARE_STUN_SPORE ; Charge Beam → TM move
 	learnset 18, WHIRLPOOL
 	learnset 20, SWIFT
 	learnset 22, THUNDERBOLT ; Electro Ball → TM move
@@ -3060,7 +3060,7 @@ endc
 	learnset 13, SCREECH
 	learnset 14, MYSTIC_FIRE ; Electroweb
 	learnset 15, TAUNT
-	learnset 16, THUNDER_WAVE_GLARE ; Charge Beam → TM move
+	learnset 16, THUNDER_WAVE_GLARE_STUN_SPORE ; Charge Beam → TM move
 	learnset 18, WHIRLPOOL
 	learnset 20, SWIFT
 	learnset 22, THUNDERBOLT ; Electro Ball → TM move
@@ -3084,7 +3084,7 @@ endc
 	learnset 13, SCREECH
 	learnset 14, MYSTIC_FIRE ; Electroweb
 	learnset 15, TAUNT
-	learnset 16, THUNDER_WAVE_GLARE ; Charge Beam → TM move
+	learnset 16, THUNDER_WAVE_GLARE_STUN_SPORE ; Charge Beam → TM move
 	learnset 18, WHIRLPOOL
 	learnset 20, SWIFT
 	learnset 22, THUNDERBOLT ; Electro Ball → TM move
@@ -3108,7 +3108,7 @@ endc
 	learnset 11, LEECH_SEED
 	learnset 14, CONFUSION
 	learnset 17, RAGE ; Bullet Seed → RBY TM move
-	learnset 19, STUN_SPORE
+	learnset 19, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 21, POISONPOWDER_POISON_GAS
 	learnset 23, SLEEP_POWDER
 	learnset 25, FIRE_SPIN_INFESTATION ; new move
@@ -3467,7 +3467,7 @@ endc
 	learnset 20, GROWTH_WORK_UP
 	learnset 23, MEGA_DRAIN
 	learnset 27, KNOCK_OFF
-	learnset 30, STUN_SPORE
+	learnset 30, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 33, HEALINGLIGHT ; Natural Gift → new move
 	learnset 36, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 38, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
@@ -3678,7 +3678,7 @@ endc
 	learnset 23, ACID ; Air Cutter
 	learnset 25, BUG_BITE ; Fury Cutter → similar move
 	learnset 29, SLASH
-	learnset 33, THUNDER_WAVE_GLARE ; Razor Wind → new move
+	learnset 33, THUNDER_WAVE_GLARE_STUN_SPORE ; Razor Wind → new move
 	learnset 35, PSYCHO_CUT
 	learnset 37, DOUBLE_TEAM
 	learnset 41, X_SCISSOR
@@ -3733,7 +3733,7 @@ endc
 	learnset 12, SWIFT
 	learnset 15, BULK_UP ; Shock Wave → TM move
 	learnset 17, TAUNT
-	learnset 19, THUNDER_WAVE_GLARE
+	learnset 19, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 21, MYSTIC_FIRE ; Electroweb
 	learnset 22, KARATE_CHOP ; Electro Ball → egg move
 	learnset 24, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
@@ -4050,7 +4050,7 @@ endc
 	learnset 29, AGILITY_ROCK_POLISH
 	learnset 30, INFERNAL_PARADE_BITTER_MALICE ; Buzzy Buzz (LGPE move)
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
-	learnset 33, THUNDER_WAVE_GLARE
+	learnset 33, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 36, DREAM_EATER ; Crystal Bolt
@@ -4100,7 +4100,7 @@ endc
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 28, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
-	learnset 34, THUNDER_WAVE_GLARE ; Recycle → TM move
+	learnset 34, THUNDER_WAVE_GLARE_STUN_SPORE ; Recycle → TM move
 	learnset 37, PSYSHOCK
 	learnset 40, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Discharge → event move
 	learnset 45, THUNDERBOLT ; Lock-On → TM move
@@ -4291,7 +4291,7 @@ endc
 	learnset 1, PECK
 	learnset 1, THUNDERSHOCK
 	learnset 1, LEER ; LGPE move
-	learnset 8, THUNDER_WAVE_GLARE
+	learnset 8, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 15, PROTECT ; Detect → similar move
 	learnset 22, EXTRASENSORY ; Pluck → event move
 	learnset 25, ACID ; Air Cutter
@@ -4390,7 +4390,7 @@ endc
 	evo_data EVOLVE_LEVEL, 30, DRAGONAIR
 	learnset 1, WRAP
 	learnset 1, LEER
-	learnset 5, THUNDER_WAVE_GLARE
+	learnset 5, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 10, WHIRLPOOL
 	learnset 13, AQUA_JET ; Twister → egg move
 	learnset 15, DRAGON_RAGE
@@ -4408,7 +4408,7 @@ endc
 	evo_data EVOLVE_LEVEL, 55, DRAGONITE
 	learnset 1, WRAP
 	learnset 1, LEER
-	learnset 5, THUNDER_WAVE_GLARE
+	learnset 5, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 10, WHIRLPOOL
 	learnset 11, AQUA_JET ; Twister → egg move
 	learnset 15, DRAGON_RAGE
@@ -4430,9 +4430,9 @@ endc
 	learnset 1, ROOST
 	learnset 1, WRAP
 	learnset 1, LEER
-	learnset 1, THUNDER_WAVE_GLARE
+	learnset 1, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 1, WING_ATTACK ; evolution move
-	learnset 5, THUNDER_WAVE_GLARE
+	learnset 5, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 10, WHIRLPOOL
 	learnset 11, AQUA_JET ; Twister → egg move
 	learnset 15, DRAGON_RAGE
@@ -4459,7 +4459,7 @@ endc
 	learnset 1, CONFUSION
 	learnset 1, DISABLE
 	learnset 10, SAFEGUARD
-	learnset 10, THUNDER_WAVE_GLARE
+	learnset 10, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 16, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 19, SWIFT
 	learnset 23, PSYCHO_CUT
@@ -4482,7 +4482,7 @@ endc
 	learnset 1, CONFUSION ; LGPE move
 	learnset 10, HEADBUTT ; Mega Punch → TM move
 	learnset 20, METRO_TRANSFORM
-	learnset 20, THUNDER_WAVE_GLARE
+	learnset 20, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 25, CAPTIVATE
 	learnset 30, PSYCHIC_M
 	learnset 32, SHELL_SMASH ; Grudge
@@ -4911,7 +4911,7 @@ endc
 	learnset 1, SCARY_FACE_STRING_SHOT
 	learnset 1, WRAP ; Constrict → similar move
 	learnset 5, ABSORB
-	learnset 8, THUNDER_WAVE_GLARE ; Infestation → new move
+	learnset 8, THUNDER_WAVE_GLARE_STUN_SPORE ; Infestation → new move
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, MEAN_LOOK_SPIDER_WEB ; Spider Web
 	learnset 14, GROWTH_WORK_UP ; Shadow Sneak → event move
@@ -4940,7 +4940,7 @@ endc
 	learnset 1, SCARY_FACE_STRING_SHOT
 	learnset 1, WRAP ; Constrict → similar move
 	learnset 5, ABSORB
-	learnset 8, THUNDER_WAVE_GLARE ; Infestation → new move
+	learnset 8, THUNDER_WAVE_GLARE_STUN_SPORE ; Infestation → new move
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, MEAN_LOOK_SPIDER_WEB ; Spider Web
 	learnset 15, SEISMIC_TOSS_NIGHT_SHADE
@@ -4997,7 +4997,7 @@ endc
 	evo_data EVOLVE_LEVEL, 27, LANTURN
 	learnset 1, WATER_GUN ; Bubble → Water Gun
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	learnset 6, THUNDER_WAVE_GLARE
+	learnset 6, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 9, THUNDERSHOCK ; Electro Ball → new move
 	learnset 12, BUBBLE_BEAM ; Water Gun → Bubble Beam
 	learnset 17, MYSTIC_FIRE ; Electroweb
@@ -5024,7 +5024,7 @@ endc
 	learnset 1, WATER_GUN ; Bubble → Water Gun
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, CAPTIVATE ; Eerie Impulse
-	learnset 6, THUNDER_WAVE_GLARE
+	learnset 6, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 9, THUNDERSHOCK ; Electro Ball → new move
 	learnset 12, BUBBLE_BEAM ; Water Gun → Bubble Beam
 	learnset 17, MYSTIC_FIRE ; Electroweb
@@ -5053,7 +5053,7 @@ endc
 	learnset 5, LEER ; Tail Whip → similar move
 	learnset 10, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 13, NASTY_PLOT
-	learnset 18, THUNDER_WAVE_GLARE
+	learnset 18, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 23, SCARY_FACE_STRING_SHOT ; event move
@@ -5098,7 +5098,7 @@ endc
 	learnset 11, WING_ATTACK ; Covet (tutor or egg move)
 	learnset 13, SING_HYPNOSIS_SPORE ; Yawn → similar move
 	learnset 17, ENCORE
-	learnset 20, THUNDER_WAVE_GLARE
+	learnset 20, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 21, DIZZY_PUNCH ; Follow Me → new move
 	learnset 23, TRI_ATTACK
 	learnset 25, HEAL_BELL ; Bestow → HGSS tutor move
@@ -5124,7 +5124,7 @@ endc
 	learnset 11, WING_ATTACK ; Covet (tutor or egg move)
 	learnset 13, SING_HYPNOSIS_SPORE ; Yawn → similar move
 	learnset 17, ENCORE
-	learnset 20, THUNDER_WAVE_GLARE
+	learnset 20, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 21, DIZZY_PUNCH ; Follow Me → new move
 	learnset 23, TRI_ATTACK
 	learnset 25, HEAL_BELL ; Bestow → HGSS tutor move
@@ -5203,7 +5203,7 @@ endc
 	evo_data EVOLVE_LEVEL, 15, FLAAFFY
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
-	learnset 4, THUNDER_WAVE_GLARE
+	learnset 4, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 8, THUNDERSHOCK
 	learnset 11, MUD_SLAP_TWIN_BEAM ; Cotton Spore → GSC TM move
 	learnset 13, MYSTIC_FIRE ; Electroweb
@@ -5231,7 +5231,7 @@ else
 endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
-	learnset 4, THUNDER_WAVE_GLARE
+	learnset 4, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 8, THUNDERSHOCK
 	learnset 11, MUD_SLAP_TWIN_BEAM ; Cotton Spore → GSC TM move
 	learnset 13, MYSTIC_FIRE ; Electroweb
@@ -5257,7 +5257,7 @@ endc
 	learnset 1, DRAGON_PULSE_POLLEN_PUFF
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
-	learnset 4, THUNDER_WAVE_GLARE
+	learnset 4, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 8, THUNDERSHOCK
 	learnset 11, MUD_SLAP_TWIN_BEAM ; Cotton Spore → GSC TM move
 	learnset 13, MYSTIC_FIRE ; Electroweb
@@ -5285,7 +5285,7 @@ endc
 	learnset 1, MEGA_DRAIN
 	learnset 1, HEAL_BELL ; new move
 	learnset 1, SUNNY_DAY
-	learnset 1, STUN_SPORE
+	learnset 1, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 31, EARTH_POWER
@@ -5390,7 +5390,7 @@ endc
 	learnset 8, TACKLE_SCRATCH
 	learnset 10, CONFUSION ; Fairy Wind → egg move
 	learnset 12, POISONPOWDER_POISON_GAS
-	learnset 14, STUN_SPORE
+	learnset 14, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 16, SLEEP_POWDER
 	learnset 18, FIRE_SPIN_INFESTATION ; new move
 	learnset 19, HEADBUTT ; Bullet Seed → tutor move
@@ -5417,7 +5417,7 @@ endc
 	learnset 8, TACKLE_SCRATCH
 	learnset 10, CONFUSION ; Fairy Wind → egg move
 	learnset 12, POISONPOWDER_POISON_GAS
-	learnset 14, STUN_SPORE
+	learnset 14, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 16, SLEEP_POWDER
 	learnset 18, FIRE_SPIN_INFESTATION ; new move
 	learnset 20, HEADBUTT ; Bullet Seed → tutor move
@@ -5443,7 +5443,7 @@ endc
 	learnset 8, TACKLE_SCRATCH
 	learnset 10, CONFUSION ; Fairy Wind → egg move
 	learnset 12, POISONPOWDER_POISON_GAS
-	learnset 14, STUN_SPORE
+	learnset 14, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 16, SLEEP_POWDER
 	learnset 18, FIRE_SPIN_INFESTATION ; new move
 	learnset 20, HEADBUTT ; Bullet Seed → tutor move
@@ -5639,7 +5639,6 @@ endc
 	learnset 29, REFLECT ; Psych Up → event move
 	learnset 29, PSYSHOCK
 	learnset 30, EXTRASENSORY ; Glitzy Glow (LGPE move)
-	learnset 31, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Dazzle
 	learnset 33, HEALINGLIGHT ; Morning Sun → similar move
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
@@ -5903,7 +5902,7 @@ endc
 	learnset 31, BULK_UP ; Coil
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 34, TAILWIND ; new move
-	learnset 36, THUNDER_WAVE_GLARE
+	learnset 36, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 38, DOUBLE_EDGE
 	learnset 41, EARTHQUAKE ; Endeavor → TM move
 	learnset 43, AIR_SLASH
@@ -6666,7 +6665,7 @@ endc
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
-	learnset 34, THUNDER_WAVE_GLARE ; Recycle → TM move
+	learnset 34, THUNDER_WAVE_GLARE_STUN_SPORE ; Recycle → TM move
 	learnset 37, PSYSHOCK
 	learnset 40, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Discharge → event move
 	learnset 45, THUNDERBOLT ; Lock-On → TM move
@@ -6798,7 +6797,7 @@ evos_attacks Smeargle
 	learnset 12, SWIFT
 	learnset 15, BULK_UP ; Shock Wave → TM move
 	learnset 17, TAUNT
-	learnset 19, THUNDER_WAVE_GLARE
+	learnset 19, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 21, MYSTIC_FIRE ; Electroweb
 	learnset 22, KARATE_CHOP ; Electro Ball → egg move
 	learnset 24, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
@@ -6884,7 +6883,7 @@ evos_attacks Smeargle
 	learnset 1, LEER
 	learnset 8, THUNDERSHOCK
 	learnset 15, ROAR_SPELLBIND
-	learnset 20, THUNDER_WAVE_GLARE
+	learnset 20, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 22, QUICK_ATTACK
 	learnset 25, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 29, SPARK
@@ -7029,7 +7028,7 @@ evos_attacks Smeargle
 	learnset 1, DRAINING_KISS ; Storm Front
 	learnset 9, GUST
 	learnset 15, DRAGONBREATH ; Dragon Rush → GSC TM move
-	learnset 20, THUNDER_WAVE_GLARE
+	learnset 20, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 23, EXTRASENSORY
 	learnset 25, ACID ; Air Cutter
 	learnset 29, RAIN_DANCE
@@ -7051,7 +7050,7 @@ evos_attacks Smeargle
 	learnset 1, DRAINING_KISS ; Storm Front
 	learnset 9, GUST
 	learnset 15, DRAGONBREATH ; Brave Bird → GSC TM move
-	learnset 20, THUNDER_WAVE_GLARE
+	learnset 20, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 23, EXTRASENSORY
 	learnset 25, ACID ; Air Cutter
 	learnset 29, SUNNY_DAY
@@ -7077,7 +7076,7 @@ evos_attacks Smeargle
 	learnset 1, METRO_TRANSFORM ; Heal Bell → new move
 	learnset 10, SAFEGUARD
 	learnset 19, ENERGY_BALL ; Magical Leaf → TM move
-	learnset 20, THUNDER_WAVE_GLARE
+	learnset 20, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 24, PSYCHO_CUT
 	learnset 28, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 32, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
@@ -7331,7 +7330,7 @@ evos_attacks Smeargle
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, TACKLE_SCRATCH
 	learnset 5, THUNDERSHOCK
-	learnset 7, THUNDER_WAVE_GLARE
+	learnset 7, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 11, QUICK_ATTACK ; Magnet Bomb → TCG move
 	learnset 13, LIGHT_SCREEN
 	learnset 17, DOUBLE_TEAM
@@ -7412,7 +7411,7 @@ evos_attacks Smeargle
 	learnset 20, GROWTH_WORK_UP
 	learnset 23, MEGA_DRAIN
 	learnset 27, KNOCK_OFF
-	learnset 30, STUN_SPORE
+	learnset 30, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 33, HEALINGLIGHT ; Natural Gift → new move
 	learnset 36, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 40, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
@@ -7433,7 +7432,7 @@ evos_attacks Smeargle
 	learnset 12, SWIFT
 	learnset 15, BULK_UP ; Shock Wave → TM move
 	learnset 17, TAUNT
-	learnset 19, THUNDER_WAVE_GLARE
+	learnset 19, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 21, MYSTIC_FIRE ; Electroweb
 	learnset 22, KARATE_CHOP ; Electro Ball → egg move
 	learnset 24, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
@@ -7491,7 +7490,7 @@ evos_attacks Smeargle
 	learnset 1, PSYSHOCK
 	learnset 1, WING_ATTACK ; Covet (tutor or egg move)
 	learnset 1, ACID ; Air Cutter
-	learnset 20, THUNDER_WAVE_GLARE
+	learnset 20, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 35, TAILWIND ; new move
 	learnset 50, MOONBLAST ; non-canon
 	learnset 60, PETAL_DANCE_AEROBLAST ; Heat Wave
@@ -7813,7 +7812,7 @@ endc
 	learnset 23, ACID ; Air Cutter
 	learnset 25, BUG_BITE ; Fury Cutter → similar move
 	learnset 29, SLASH
-	learnset 33, THUNDER_WAVE_GLARE ; Razor Wind → new move
+	learnset 33, THUNDER_WAVE_GLARE_STUN_SPORE ; Razor Wind → new move
 	learnset 35, PSYCHO_CUT
 	learnset 37, DEFENSE_CURL_WITHDRAW_HARDEN ; Stealth Rock → new move
 	learnset 41, X_SCISSOR
@@ -7955,7 +7954,7 @@ endc
 	learnset 31, BULK_UP ; Coil
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 34, TAILWIND ; new move
-	learnset 36, THUNDER_WAVE_GLARE
+	learnset 36, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 38, DOUBLE_EDGE
 	learnset 40, FOUL_PLAY ; Body Press (TM move)
 	learnset 41, EARTHQUAKE ; Endeavor → TM move
@@ -8062,7 +8061,6 @@ endc
 	learnset 24, CAPTIVATE
 	learnset 26, DRAINING_KISS
 	learnset 28, AGILITY_ROCK_POLISH ; Recover → new move
-	learnset 30, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Dazzle
 	learnset 32, AQUA_TAIL
 	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 35, DIG_PHANTOM_FORCE_DIVE
@@ -8458,7 +8456,7 @@ endc
 	learnset 8, BITE
 	learnset 11, BUG_BITE
 	learnset 15, SPARK
-	learnset 21, THUNDER_WAVE_GLARE
+	learnset 21, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 25, THUNDERPUNCH_THUNDER_FANG
 	learnset 27, STICKY_WEB
 	learnset 30, X_SCISSOR
@@ -8476,7 +8474,7 @@ endc
 	learnset 8, BITE
 	learnset 11, BUG_BITE
 	learnset 15, SPARK
-	learnset 21, THUNDER_WAVE_GLARE
+	learnset 21, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 25, THUNDERPUNCH_THUNDER_FANG
 	learnset 28, STICKY_WEB
 	learnset 30, X_SCISSOR
@@ -8503,7 +8501,7 @@ endc
 	learnset 1, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 15, BITE
 	learnset 23, SPARK
-	learnset 29, THUNDER_WAVE_GLARE
+	learnset 29, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 29, STICKY_WEB
 	learnset 36, BUG_BUZZ
 	learnset 36, CAPTIVATE ; Eerie Impulse (TM move)
@@ -8601,7 +8599,6 @@ endc
 	learnset 22, VENOSHOCK
 	learnset 26, SANDSTORM
 	learnset 29, EXPLOSION
-	learnset 31, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Dazzle
 	learnset 33, ROCK_SLIDE
 	learnset 35, EXTRASENSORY ; Steel Eater
 	learnset 37, POWER_GEM
@@ -8621,7 +8618,6 @@ endc
 	learnset 22, VENOSHOCK
 	learnset 26, SANDSTORM
 	learnset 29, EXPLOSION
-	learnset 31, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Dazzle
 	learnset 33, ROCK_SLIDE
 	learnset 36, EXTRASENSORY ; Steel Eater
 	learnset 39, POWER_GEM
@@ -8752,7 +8748,6 @@ endc
 	learnset 15, ICY_WIND
 	learnset 20, SING_HYPNOSIS_SPORE
 	learnset 25, BUBBLE_BEAM
-	learnset 28, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Dazzle
 	learnset 30, ENCORE
 	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, HEALINGLIGHT
@@ -8774,7 +8769,6 @@ endc
 	learnset 20, SING_HYPNOSIS_SPORE
 	learnset 25, BUBBLE_BEAM
 	learnset 30, ENCORE
-	learnset 33, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Dazzle
 	learnset 36, BUG_BITE ; Flip Turn (TM move)
 	learnset 37, HEALINGLIGHT
 	learnset 44, HYPER_VOICE
@@ -8786,14 +8780,13 @@ endc
 	evo_data EVOLVE_LEVEL, 25, RIBOMBEE
 	learnset 1, ABSORB
 	learnset 1, DISARM_VOICE
-	learnset 1, STUN_SPORE
+	learnset 1, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 1, SING_HYPNOSIS_SPORE
 	learnset 9, FIRE_SPIN_INFESTATION ; new move
 	learnset 13, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Silver Wind
 	learnset 18, DRAINING_KISS
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, PSYBEAM
-	learnset 26, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Dazzle
 	learnset 28, THIEF
 	learnset 30, SIGNAL_BEAM
 	learnset 30, WING_ATTACK ; Covet
@@ -8808,14 +8801,13 @@ endc
 	evos_attacks Ribombee
 	learnset 1, ABSORB
 	learnset 1, DISARM_VOICE
-	learnset 1, STUN_SPORE
+	learnset 1, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 1, SING_HYPNOSIS_SPORE
 	learnset 9, FIRE_SPIN_INFESTATION ; new move
 	learnset 13, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Silver Wind
 	learnset 18, DRAINING_KISS
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, PSYBEAM
-	learnset 28, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Dazzle
 	learnset 32, THIEF
 	learnset 32, WING_ATTACK ; Covet
 	learnset 34, SIGNAL_BEAM
@@ -8891,7 +8883,7 @@ endc
 	evo_data EVOLVE_HAPPINESS, TR_EVENITE, FROSMOTH
 	learnset 1, EMBER ; Powder Snow
 	learnset 1, SIGNAL_BEAM
-	learnset 4, STUN_SPORE
+	learnset 4, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 8, BUG_BITE
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, SMOKESCREEN_FLASH
@@ -8914,7 +8906,7 @@ endc
 	learnset 1, BATON_PASS
 	learnset 1, EMBER ; Powder Snow
 	learnset 1, SIGNAL_BEAM
-	learnset 4, STUN_SPORE
+	learnset 4, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 8, BUG_BITE
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, SMOKESCREEN_FLASH
@@ -9173,7 +9165,7 @@ endc
 	learnset 1, THUNDERSHOCK
 	learnset 1, LEER
 	learnset 8, BITE
-	learnset 11, THUNDER_WAVE_GLARE
+	learnset 11, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 13, MYSTIC_FIRE ; Electroweb
 	learnset 15, GROWL ; Noble Roar
 	learnset 20, SPARK
@@ -9191,7 +9183,7 @@ endc
 	learnset 1, QUICK_ATTACK
 	learnset 1, THUNDERSHOCK
 	learnset 1, BITE
-	learnset 1, THUNDER_WAVE_GLARE
+	learnset 1, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
 	learnset 17, MYSTIC_FIRE ; Electroweb
 	learnset 20, GROWL ; Noble Roar
@@ -9210,7 +9202,7 @@ endc
 	learnset 1, QUICK_ATTACK
 	learnset 1, THUNDERSHOCK
 	learnset 1, BITE
-	learnset 1, THUNDER_WAVE_GLARE
+	learnset 1, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
 	learnset 17, MYSTIC_FIRE ; Electroweb
 	learnset 20, GROWL ; Noble Roar
@@ -9842,7 +9834,7 @@ endc
 	evo_data EVOLVE_LEVEL, 23, BRELOOM
 	learnset 1, ABSORB
 	learnset 1, TACKLE_SCRATCH
-	learnset 5, STUN_SPORE
+	learnset 5, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 5, POISONPOWDER_POISON_GAS
 	learnset 8, LEECH_SEED
 	learnset 10, FAKE_TEARS_METAL_SOUND ; Fake Tears
@@ -9855,7 +9847,7 @@ endc
 	learnset 1, SHADOW_SNEAK_MACH_PUNCH
 	learnset 1, ABSORB
 	learnset 1, TACKLE_SCRATCH
-	learnset 1, STUN_SPORE
+	learnset 1, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 1, POISONPOWDER_POISON_GAS
 	learnset 1, LEECH_SEED
 	learnset 1, HEADBUTT
@@ -10010,7 +10002,7 @@ endc
 	evo_data EVOLVE_LEVEL, 36, GALVANTULA
 	learnset 1, SCARY_FACE_STRING_SHOT
 	learnset 1, MEAN_LOOK_SPIDER_WEB
-	learnset 4, THUNDER_WAVE_GLARE
+	learnset 4, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 7, SCREECH
 	learnset 11, FIRE_SPIN_INFESTATION ; new move
 	learnset 14, THUNDERPUNCH_THUNDER_FANG
@@ -10028,7 +10020,7 @@ endc
 	evos_attacks Galvantula
 	learnset 1, SCARY_FACE_STRING_SHOT
 	learnset 1, MEAN_LOOK_SPIDER_WEB
-	learnset 1, THUNDER_WAVE_GLARE
+	learnset 1, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 1, SCREECH
 	learnset 1, THUNDERPUNCH_THUNDER_FANG
 	learnset 1, PIN_MISSILE
@@ -10568,7 +10560,7 @@ endc
 	learnset 1, THUNDERSHOCK
 	learnset 4, QUICK_ATTACK
 	learnset 7, GROWL
-	learnset 10, THUNDER_WAVE_GLARE
+	learnset 10, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 13, SPARK
 	learnset 16, PURSUIT
 	learnset 17, MYSTIC_FIRE ; Electroweb
@@ -10649,7 +10641,7 @@ endc
 	learnset 1, THUNDERSHOCK
 	learnset 1, GROWL
 	learnset 5, TACKLE_SCRATCH
-	learnset 10, THUNDER_WAVE_GLARE
+	learnset 10, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 12, WING_ATTACK ; Covet (tutor or egg move)
 	learnset 15, SPARK
 	learnset 17, MYSTIC_FIRE ; Electroweb
@@ -10878,7 +10870,7 @@ endc
 	learnset 1, DISARM_VOICE
 	learnset 3, GROWTH_WORK_UP
 	learnset 6, LEECH_SEED
-	learnset 9, STUN_SPORE
+	learnset 9, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 12, MEGA_DRAIN
 	learnset 13, WING_ATTACK ; Covet (tutor or egg move)
 	learnset 15, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
@@ -10899,7 +10891,7 @@ endc
 	learnset 1, DISARM_VOICE
 	learnset 1, GROWTH_WORK_UP
 	learnset 1, LEECH_SEED
-	learnset 1, STUN_SPORE
+	learnset 1, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 1, MEGA_DRAIN
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 1, CHARM
@@ -11058,7 +11050,7 @@ endc
 	evo_data EVOLVE_LEVEL, 9, SPEWPA
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, SCARY_FACE_STRING_SHOT
-	learnset 6, STUN_SPORE
+	learnset 6, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 15, BUG_BITE
 
 	evos_attacks Spewpa
@@ -11067,14 +11059,14 @@ endc
 	learnset 1, PROTECT
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, SCARY_FACE_STRING_SHOT
-	learnset 1, STUN_SPORE
+	learnset 1, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 9, DEFENSE_CURL_WITHDRAW_HARDEN
 	learnset 11, MYSTIC_FIRE ; Electroweb
 
 	evos_attacks Vivillon
 	learnset 1, GUST
 	learnset 1, POISONPOWDER_POISON_GAS
-	learnset 1, STUN_SPORE
+	learnset 1, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, SCARY_FACE_STRING_SHOT
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
@@ -11266,7 +11258,7 @@ endc
 	learnset 17, PSYBEAM
 	learnset 18, WING_ATTACK ; Covet
 	learnset 21, CHARM
-	learnset 23, THUNDER_WAVE_GLARE ; TM move
+	learnset 23, THUNDER_WAVE_GLARE_STUN_SPORE ; TM move
 	learnset 25, SAFEGUARD
 	learnset 27, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 28, PSYSHOCK
@@ -11393,7 +11385,7 @@ endc
 	learnset 1, EMBER ; Powder Snow
 	learnset 5, ROCK_THROW_VINE_WHIP
 	learnset 8, ICY_WIND
-	learnset 10, THUNDER_WAVE_GLARE
+	learnset 10, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 13, AURORA_BEAM
 	learnset 15, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 20, ICE_SHARD_BULLET_PUNCH
@@ -11414,7 +11406,7 @@ endc
 	learnset 1, GROWL
 	learnset 1, EMBER ; Powder Snow
 	learnset 1, ROCK_THROW_VINE_WHIP
-	learnset 1, THUNDER_WAVE_GLARE
+	learnset 1, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 8, ICY_WIND
 	learnset 13, AURORA_BEAM
 	learnset 15, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
@@ -11619,7 +11611,7 @@ endc
 	learnset 7, MUD_SLAP_TWIN_BEAM
 	learnset 10, BITE
 	learnset 13, FORESIGHT
-	learnset 14, THUNDER_WAVE_GLARE ; Glare
+	learnset 14, THUNDER_WAVE_GLARE_STUN_SPORE ; Glare
 	learnset 16, ROAR_SPELLBIND
 	learnset 19, SWAGGER
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
@@ -11639,7 +11631,7 @@ endc
 	learnset 7, MUD_SLAP_TWIN_BEAM
 	learnset 10, BITE
 	learnset 13, FORESIGHT
-	learnset 14, THUNDER_WAVE_GLARE ; Glare
+	learnset 14, THUNDER_WAVE_GLARE_STUN_SPORE ; Glare
 	learnset 16, ROAR_SPELLBIND
 	learnset 20, SWAGGER
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
@@ -11690,7 +11682,7 @@ endc
 	learnset 10, POISON_STING
 	learnset 13, SCREECH
 	learnset 16, VENOSHOCK
-	learnset 19, THUNDER_WAVE_GLARE
+	learnset 19, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 22, POISON_FANG
 	learnset 25, NIGHT_SLASH
@@ -11895,7 +11887,7 @@ endc
 	learnset 1, ACID
 	learnset 1, LEER ; evolution's move
 	learnset 4, THUNDERSHOCK ; Nuzzle → similar move
-	learnset 8, THUNDER_WAVE_GLARE ; Nuzzle → similar move
+	learnset 8, THUNDER_WAVE_GLARE_STUN_SPORE ; Nuzzle → similar move
 	learnset 10, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Supersonic; new move
 	learnset 12, REVERSAL ; Flail → similar move
 	learnset 14, CAPTIVATE ; Eerie Impulse; evolution's move
@@ -12053,7 +12045,7 @@ endc
 	learnset 1, GROWL
 	learnset 3, THUNDERSHOCK
 	learnset 6, QUICK_ATTACK
-	learnset 12, THUNDER_WAVE_GLARE ; Nuzzle → Thunder Wave
+	learnset 12, THUNDER_WAVE_GLARE_STUN_SPORE ; Nuzzle → Thunder Wave
 	learnset 15, DIG_PHANTOM_FORCE_DIVE ; Dig
 	learnset 17, MYSTIC_FIRE ; Electroweb
 	learnset 19, BITE
@@ -12074,7 +12066,7 @@ endc
 	learnset 1, GROWL
 	learnset 3, THUNDERSHOCK
 	learnset 6, QUICK_ATTACK
-	learnset 12, THUNDER_WAVE_GLARE ; Nuzzle → Thunder Wave
+	learnset 12, THUNDER_WAVE_GLARE_STUN_SPORE ; Nuzzle → Thunder Wave
 	learnset 15, DIG_PHANTOM_FORCE_DIVE ; Dig
 	learnset 19, BITE
 	learnset 21, MYSTIC_FIRE ; Electroweb
@@ -12098,7 +12090,7 @@ endc
 	learnset 1, GROWL
 	learnset 3, THUNDERSHOCK
 	learnset 6, QUICK_ATTACK
-	learnset 12, THUNDER_WAVE_GLARE ; Nuzzle → Thunder Wave
+	learnset 12, THUNDER_WAVE_GLARE_STUN_SPORE ; Nuzzle → Thunder Wave
 	learnset 15, DIG_PHANTOM_FORCE_DIVE ; Dig
 	learnset 19, BITE
 	learnset 21, MYSTIC_FIRE ; Electroweb
@@ -12509,7 +12501,7 @@ endc
 	learnset 14, WING_ATTACK ; Covet (tutor or egg move)
 	learnset 16, RAZOR_LEAF ; Magical Leaf → Razor Leaf
 	learnset 18, FAKE_TEARS_METAL_SOUND ; Fake Tears
-	learnset 19, STUN_SPORE
+	learnset 19, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 22, CHARM
 	learnset 25, GIGA_DRAIN_PARABOLIC_CHARGE
@@ -12531,7 +12523,7 @@ endc
 	learnset 14, WING_ATTACK ; Covet (tutor or egg move)
 	learnset 16, RAZOR_LEAF
 	learnset 18, FAKE_TEARS_METAL_SOUND ; Fake Tears
-	learnset 19, STUN_SPORE
+	learnset 19, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 22, CHARM
 	learnset 25, GIGA_DRAIN_PARABOLIC_CHARGE
@@ -12554,7 +12546,7 @@ endc
 	learnset 14, WING_ATTACK ; Covet (tutor or egg move)
 	learnset 16, LOW_KICK
 	learnset 18, FAKE_TEARS_METAL_SOUND ; Fake Tears
-	learnset 19, STUN_SPORE
+	learnset 19, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 22, AERIAL_ACE ; Acrobatics-style kick → Aerial Ace
 	learnset 25, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
@@ -12629,7 +12621,7 @@ endc
 	learnset 12, GUST
 	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
 	learnset 16, AERIAL_ACE
-	learnset 18, THUNDER_WAVE_GLARE
+	learnset 18, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
@@ -12669,7 +12661,7 @@ endc
 	learnset 12, WATER_GUN
 	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
 	learnset 16, AQUA_JET
-	learnset 18, THUNDER_WAVE_GLARE
+	learnset 18, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
@@ -12707,7 +12699,7 @@ endc
 	learnset 12, BITE
 	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
 	learnset 16, TAUNT
-	learnset 18, THUNDER_WAVE_GLARE
+	learnset 18, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
@@ -12747,7 +12739,7 @@ endc
 	learnset 12, EMBER ; Powder Snow
 	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
 	learnset 16, ICE_SHARD_BULLET_PUNCH ; Ice Shard
-	learnset 18, THUNDER_WAVE_GLARE
+	learnset 18, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
@@ -12787,7 +12779,7 @@ endc
 	learnset 12, CONFUSION
 	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
 	learnset 16, REFLECT
-	learnset 18, THUNDER_WAVE_GLARE
+	learnset 18, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
@@ -12824,7 +12816,7 @@ endc
 	learnset 10, QUICK_ATTACK
 	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
 	learnset 16, SHADOW_SNEAK_MACH_PUNCH ; Mach Punch
-	learnset 18, THUNDER_WAVE_GLARE
+	learnset 18, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
@@ -12863,7 +12855,7 @@ endc
 	learnset 12, DISARM_VOICE
 	learnset 13, DOUBLE_KICK ; Electro Ball → LGPE move
 	learnset 16, DOUBLE_SLAP
-	learnset 18, THUNDER_WAVE_GLARE
+	learnset 18, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 21, MUD_SLAP_TWIN_BEAM ; Feint → GSC TM move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)

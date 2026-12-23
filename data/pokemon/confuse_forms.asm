@@ -1,29 +1,41 @@
-; The Supersonic slot is shared between three confusion moves (and Dazzle, see
-; dazzle_users.asm). Everyone not in one of these lists uses it as
-; Supersonic (Flying, 90%, a sound move).
+; The Supersonic slot is shared between three confusion moves. Everyone not in
+; one of these lists uses it as Supersonic (Flying, 90%, a sound move).
 ;
 ; Confuse Ray: Ghost, 100% accuracy, Confuse Ray animation, not a sound move.
 ; Sweet Kiss: Fairy, 90% accuracy, Sweet Kiss animation, not a sound move.
 
 ConfuseRayUsers:
+	dp ALAKAZAM
+	dp ABRA
+	dp AMPHAROS
+	dp CHINCHOU
 	dp CORSOLA
 	dp CURSOLA
 	dp DARTRIX
 	dp DECIDUEYE
+	dp FEEBAS
+	dp FLAAFFY
 	dp GASTLY
 	dp GENGAR
+	dp GLIMMET
+	dp GLIMMORA
 	dp GOLDUCK
 	dp HAUNTER
 	dp HONCHKROW
 	dp KABUTO
 	dp KABUTOPS
+	dp KADABRA
+	dp LANTURN
 	dp LAPRAS
 	dp MAGBY
 	dp MAGMAR
 	dp MAGMORTAR
+	dp MAREEP
+	dp MILOTIC
 	dp MISDREAVUS
 	dp MISMAGIUS
 	dp MURKROW
+	dp NATU
 	dp NINETALES
 	dp PARASECT
 	dp PARAS
@@ -31,11 +43,16 @@ ConfuseRayUsers:
 	dp ROWLET
 	dp SPIRITOMB
 	dp STANTLER
+	dp STARMIE
+	dp STARYU
 	dp TENTACOOL
 	dp TENTACRUEL
 	dp UMBREON
+	dp VOLCARONA
+	dp LARVESTA
 	dp VULPIX
 	dp WYRDEER
+	dp XATU
 	dp SMEARGLE ; Sketch: always the Confuse Ray variant (100% accuracy)
 	dp DUSKULL
 	dp DUSCLOPS

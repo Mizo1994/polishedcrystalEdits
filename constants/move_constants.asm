@@ -83,7 +83,7 @@
 	const RAZOR_LEAF    ; $4b
 	const SOLAR_BEAM    ; $4c
 	const POISONPOWDER_POISON_GAS ; $4d (PoisonPowder; Poison Gas for some Pokemon)
-	const STUN_SPORE    ; $4e
+	const DAZZLE        ; $4e
 	const SLEEP_POWDER  ; $4f
 	const PETAL_DANCE_AEROBLAST ; $50 (Aeroblast or Heat Wave for some Pokemon)
 	const DRILL_RUN     ; $51
@@ -91,7 +91,7 @@
 	const FIRE_SPIN_INFESTATION ; $53
 	const THUNDERSHOCK  ; $54
 	const THUNDERBOLT   ; $55
-	const THUNDER_WAVE_GLARE ; $56 (Thunder Wave; Glare for some Pokemon)
+	const THUNDER_WAVE_GLARE_STUN_SPORE ; $56 (Thunder Wave; Glare or Stun Spore for some Pokemon)
 	const THUNDER       ; $57
 	const ROCK_THROW_VINE_WHIP ; $58
 	const EARTHQUAKE    ; $59
@@ -418,7 +418,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_LAUGHING_GAS       ; (Bubble Beam move ID, Laughing Gas users)
 	const ANIM_REGAL_SHIELD_BREAK ; Regal Shield's barrier taking a hit
 	const ANIM_COACHING           ; (Teleport move ID, Coaching users)
-	const ANIM_DAZZLE             ; (Supersonic move ID, Dazzle users)
+	const ANIM_STUN_SPORE         ; (Thunder Wave move ID, Stun Spore users)
 	const ANIM_FLATTER            ; (Swagger move ID, Flatter users)
 	const ANIM_GRUDGE             ; (Shell Smash move ID, Grudge users)
 	const ANIM_UNDER_GRUDGE       ; Grudge taking PP at the end of a turn

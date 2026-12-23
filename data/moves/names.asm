@@ -77,7 +77,7 @@ MoveNames::
 	li "Razor Leaf"
 	li "Solar Beam"
 	li "PoisonPowder"
-	li "Stun Spore"
+	li "Dazzle"
 	li "Sleep Powder"
 	li "Petal Dance"
 	li "Drill Run"
