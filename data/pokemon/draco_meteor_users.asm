@@ -7,6 +7,7 @@ DracoMeteorUsers:
 	dp APPLIN
 	dp ARCTIBAX
 	dp BAXCALIBUR
+	dp DRACONEON
 	dp DRAGONAIR
 	dp DRAGONITE
 	dp DRATINI

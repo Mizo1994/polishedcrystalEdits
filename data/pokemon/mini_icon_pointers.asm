@@ -502,6 +502,7 @@ MiniIconPointers:
 	mini_icon Froakie
 	mini_icon Frogadier
 	mini_icon Greninja
+	mini_icon Draconeon
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

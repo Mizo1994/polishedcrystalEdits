@@ -7,7 +7,7 @@ DEF MOVE_NAME_LENGTH   EQU 13
 DEF MOVE_NAME_VARIANT_SIZE EQU 5 ; move, users pointer, name pointer
 DEF MOVE_STAT_VARIANT_SIZE EQU 5 ; move, users pointer, type, accuracy
 DEF PARTNER_MOVE_LENGTH EQU 7 ; move, users pointer, effect, effect chance, animation
-DEF NUM_PARTNER_MOVES EQU 12
+DEF NUM_PARTNER_MOVES EQU 13
 DEF ITEM_NAME_LENGTH   EQU 13
 DEF TRAINER_CLASS_NAME_LENGTH EQU 13
 

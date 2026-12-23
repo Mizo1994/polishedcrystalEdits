@@ -1739,6 +1739,9 @@ MoveStatVariants:
 	db STRANGE_STEAM
 	dw SparklySwirlUsers
 	db FAIRY, 0
+	db AURA_SPHERE
+	dw EeveePartnerMoveUsers
+	db DRAGON, 100
 	db TELEPORT
 	dw PartingShotUsers
 	db DARK, 100
@@ -2007,6 +2010,7 @@ SuperEffectiveMoves:
 	db FLAMETHROWER, ICE,      WATER  ; Freeze-Dry
 	db EXTRASENSORY, POISON,   STEEL  ; Steel Eater
 	db DREAM_EATER,  ELECTRIC, GROUND ; Crystal Bolt
+	db AURA_SPHERE,  DRAGON,   FAIRY  ; Regal Flare
 	db 0 ; end
 
 AdjustTypeMultiplier::
@@ -2169,7 +2173,7 @@ CheckCrystalBoltUsesAttack:
 	ret
 
 PartnerMoves:
-; Let's Go partner moves. Their names, types and accuracies are in
+; Let's Go partner moves, and Regal Flare. Their names, types and accuracies are in
 ; MoveNameVariants and MoveStatVariants. In the order of
 ; PartnerMoveDescriptions.
 	table_width PARTNER_MOVE_LENGTH
@@ -2192,6 +2196,7 @@ ENDM
 	partner_move AIR_SLASH, BaddyBadUsers, EFFECT_BADDY_BAD, 0, ANIM_BADDY_BAD
 	partner_move CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, EeveePartnerMoveUsers, EFFECT_SAPPY_SEED, 0, ANIM_SAPPY_SEED
 	partner_move STRANGE_STEAM, SparklySwirlUsers, EFFECT_SPARKLY_SWIRL, 0, ANIM_SPARKLY_SWIRL
+	partner_move AURA_SPHERE, EeveePartnerMoveUsers, EFFECT_NORMAL_HIT, 0, ANIM_REGAL_FLARE
 	assert_table_length NUM_PARTNER_MOVES
 	db 0 ; end
 
@@ -3570,6 +3575,8 @@ MoveNameVariants:
 	dw EeveePartnerMoveUsers, .SappySeed
 	db STRANGE_STEAM
 	dw SparklySwirlUsers, .SparklySwirl
+	db AURA_SPHERE
+	dw EeveePartnerMoveUsers, .RegalFlare
 	db TELEPORT
 	dw PartingShotUsers, .PartingShot
 	db BUG_BITE
@@ -3714,6 +3721,7 @@ MoveNameVariants:
 .SappySeed: db "Sappy Seed@"
 .FreezyFrost: db "Freezy Frost@"
 .SparklySwirl: db "SparklySwirl@"
+.RegalFlare:  db "Regal Flare@"
 .PartingShot: db "Parting Shot@"
 .FlipTurn:    db "Flip Turn@"
 .FirstImpression: db "FirstImpress@"

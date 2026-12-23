@@ -487,6 +487,7 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_ACID_DRIP
 	const ANIM_OBJ_ACID_DRIP_GREEN
 	const ANIM_OBJ_CORROSION_SMOKE
+	const ANIM_OBJ_BEAM_FLAME
 	const ANIM_OBJ_STORM_TORNADO
 DEF NUM_ANIM_OBJS EQU const_value
 
@@ -1341,6 +1342,7 @@ DEF NUM_BATTLEANIMOAMSETS EQU const_value
 	const ANIM_BG_HEAT_OVERLAY
 	const ANIM_BG_FLOAT_MON
 	const ANIM_BG_BREAK_NECK
+	const ANIM_BG_BLUE_FLASHES
 DEF NUM_ANIM_BGS EQU const_value - 1
 
 ; wBattleAnimTileDict keys (see wram.asm)
@@ -1589,7 +1591,8 @@ DEF NUM_BG_EFFECTS EQU 5 ; see wActiveBGEffects
 	const PAL_BTLCUSTOM_BOILING_2        ; 59
 	const PAL_BTLCUSTOM_BOILING_3        ; 5a
 	const PAL_BTLCUSTOM_BOILING_4        ; 5b
-	const PAL_BTLCUSTOM_STORM            ; 5c
+	const PAL_BTLCUSTOM_BLUE_FLAME       ; 5c
+	const PAL_BTLCUSTOM_STORM            ; 5d
 DEF NUM_CUSTOM_BATTLE_PALETTES EQU const_value
 
 DEF PAL_BTLCUSTOM_DEFAULT EQU -1

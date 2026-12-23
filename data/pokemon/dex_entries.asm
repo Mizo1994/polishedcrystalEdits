@@ -5406,6 +5406,16 @@ GreninjaPokedexEntry::
 	next "stars of water can"
 	next "cut through metal.@"
 
+SECTION "DraconeonPokedexEntry", ROMX
+DraconeonPokedexEntry::
+	db "Regal@"
+	text "It spreads its"
+	next "wings before a"
+	next "battle. The flame"
+	page "on its tail burns"
+	next "with pride and can"
+	next "humble any fairy.@"
+
 SECTION "LycanrocMidnightPokedexEntry", ROMX
 LycanrocMidnightPokedexEntry::
 	db "Wolf@"

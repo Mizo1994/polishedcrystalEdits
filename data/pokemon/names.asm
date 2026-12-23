@@ -499,4 +499,5 @@ PokemonNames::
 	rawchar "Froakie@@@"
 	rawchar "Frogadier@"
 	rawchar "Greninja@@"
+	rawchar "Draconeon@"
 	assert_table_length NUM_SPECIES + 1

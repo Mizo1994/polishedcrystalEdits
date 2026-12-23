@@ -400,6 +400,11 @@ if !DEF(MONOCHROME)
 	RGB 31, 23, 21
 	RGB 31, 10, 07
 	RGB 24, 01, 02
+; blue flame
+	RGB 31, 31, 31
+	RGB 19, 30, 31
+	RGB 03, 12, 31
+	RGB 01, 05, 21
 ; storm (Storm Front's whirlwind)
 	RGB 31, 31, 31
 	RGB 20, 25, 30

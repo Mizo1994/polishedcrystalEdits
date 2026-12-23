@@ -1688,6 +1688,7 @@ PartnerMoveDescriptions:
 	dw BaddyBadDescription
 	dw SappySeedDescription
 	dw SparklySwirlDescription
+	dw RegalFlareDescription
 	assert_table_length NUM_PARTNER_MOVES
 
 ZippyZapDescription:
@@ -1743,6 +1744,11 @@ FreezyFrostDescription:
 SparklySwirlDescription:
 	text "Also cures status"
 	next "for the whole team."
+	done
+
+RegalFlareDescription:
+	text "A majestic flame."
+	next "Beats Fairy types."
 	done
 
 PartingShotDescription:
