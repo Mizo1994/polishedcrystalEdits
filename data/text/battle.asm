@@ -1707,6 +1707,22 @@ BellyDrumContraryText:
 	cont "minimized Attack!"
 	prompt
 
+PutAGrudgeText:
+	text "<USER>"
+	line "cut its own HP!"
+
+	para ""
+	text_ram wStringBuffer1
+	text " team is now"
+	line "haunted by Grudge!"
+	prompt
+
+BattleText_GrudgeEnded:
+	text_ram wStringBuffer1
+	text " team's"
+	line "Grudge faded away!"
+	prompt
+
 PowerTrickText:
 	text "<USER>"
 	line "switched Attack"

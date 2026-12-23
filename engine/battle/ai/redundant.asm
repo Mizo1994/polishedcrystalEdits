@@ -30,6 +30,7 @@ AI_Redundant:
 	dbw EFFECT_MEAN_LOOK,     .MeanLook
 	dbw EFFECT_QUIVER_DANCE,  .QuiverDance
 	dbw EFFECT_CURSE,         .Curse
+	dbw EFFECT_GRUDGE,        .Grudge
 	dbw EFFECT_SPIKES,        .Spikes
 	dbw EFFECT_TOXIC_SPIKES,  .ToxicSpikes
 	dbw EFFECT_STICKY_WEB,    .StickyWeb
@@ -300,6 +301,11 @@ AI_Redundant:
 	jr nz, .NotRedundant
 	ld a, [wPlayerSideStatus]
 	and SIDE_CURSE
+	ret
+
+.Grudge:
+	ld a, [wPlayerWishCount]
+	and WISH_GRUDGE
 	ret
 
 .RainDance:

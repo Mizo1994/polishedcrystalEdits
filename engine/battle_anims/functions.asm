@@ -148,6 +148,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_ArcaneBloom
 	dw BattleAnimFunction_ArcanePetalIn
 	dw BattleAnimFunction_ArcanePetalOut
+	dw BattleAnimFunction_SoulPiece
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -5848,3 +5849,45 @@ BattleAnimFunction_ArcanePetalOut:
 	ld a, ARCANE_PETAL_FRAME
 	call BattleAnim_ForceFrame
 	jmp BattleAnimFunction_RadialMoveOut_Slow
+
+DEF SOUL_PIECE_RISE EQU 24 ; pixels it rises out of the user, at one every other frame
+DEF SOUL_PIECE_TARGET_X EQU 132
+
+BattleAnimFunction_SoulPiece:
+; Grudge's piece of the user's soul: struggles up out of the user, then flies over
+; to the target.
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	cp SOUL_PIECE_RISE * 2
+	jr nc, .fly
+	inc [hl]
+	push af
+	; it's pulled from side to side on the way out
+	add a
+	add a
+	ld d, 4
+	farcall Sine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	pop af
+	rra
+	ret nc
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	dec [hl]
+	ret
+
+.fly
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	ld a, [hl]
+	cp SOUL_PIECE_TARGET_X
+	jmp nc, FarDeinitBattleAnimation
+	inc [hl]
+	inc [hl]
+	ld hl, BATTLEANIMSTRUCT_YCOORD
+	add hl, bc
+	dec [hl]
+	ret

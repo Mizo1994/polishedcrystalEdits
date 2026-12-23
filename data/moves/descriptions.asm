@@ -1811,6 +1811,11 @@ LaughingGasDescription:
 	next "Attack & Sp.Atk."
 	done
 
+GrudgeDescription:
+	text "Cuts HP to drain"
+	next "foes' PP 5 turns."
+	done
+
 PowerTrickDescription:
 	text "Swaps the user's"
 	next "Attack & Defense."

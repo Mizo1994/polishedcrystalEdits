@@ -236,4 +236,5 @@ SFX:
 	fardw Sfx_ThroatChop
 	fardw Sfx_Corrode
 	fardw Sfx_Laugh
+	fardw Sfx_SoulTear
 	assert_table_length NUM_SFX
