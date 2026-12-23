@@ -5735,28 +5735,26 @@ BattleAnim2_RegalShieldBreak:
 	anim_ret
 
 BattleAnim2_Grudge:
-	; Shell Smash's slot for Grudge users: the user goes dark with spite, then turns
-	; pale as a piece of its soul tears out of it. The piece flies over to the target
-	; and sinks into it.
+	; Shell Smash's slot for Grudge users: the user goes dark with spite, then the
+	; colors invert as a white piece of its soul tears out of it, until the piece has
+	; flown over to the target and sunk into it.
 	anim_1gfx ANIM_GFX_ANGELS
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BLUE_FLAME
 	anim_call BattleAnim2_TargetObj_1Row
 	anim_bgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING, $0, $1, $40
 	anim_sound 0, 0, SFX_CURSE
 	anim_wait 48
 	anim_incbgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING
-	anim_wait 1
-	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT, $0, $1, $40
-	anim_sound 0, 0, SFX_GIGA_DRAIN
-	anim_obj ANIM_OBJ_SOUL_PIECE, 48, 92, $0
-	anim_wait 48
-	anim_sound 0, 0, SFX_LICK
-	anim_wait 43
-	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT
 	anim_call BattleAnim2_ShowMon_0
+	anim_wait 1
+	anim_bgp $1b
+	anim_obp0 $1c ; white, with a dark face
+	anim_sound 0, 0, SFX_SOUL_TEAR
+	anim_obj ANIM_OBJ_SOUL_PIECE, 48, 92, $0
+	anim_wait 91
 	anim_obj ANIM_OBJ_SPITE, 132, 16, $0
 	anim_sound 0, 1, SFX_SPITE
 	anim_wait 96
+	anim_bgp $e4
 	anim_ret
 
 BattleAnim2_UnderGrudge:

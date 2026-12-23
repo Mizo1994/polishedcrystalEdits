@@ -235,4 +235,5 @@
 	const SFX_THROAT_CHOP                 ; e5
 	const SFX_CORRODE                     ; e6
 	const SFX_LAUGH                       ; e7
+	const SFX_SOUL_TEAR                   ; e8
 DEF NUM_SFX EQU const_value
