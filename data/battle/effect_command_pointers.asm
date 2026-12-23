@@ -168,6 +168,7 @@ BattleCommandPointers:
 	command partnerhit
 	command partingshot
 	command coaching
+	command grudge
 	command strengthsap
 	command powertrick
 	command arcanebloom

@@ -213,7 +213,7 @@
 	const ROLLOUT       ; $cd
 	const CEASELESS_EDGE_STONE_AXE ; $ce (Ceaseless Edge; Stone Axe or Focus Punch for some Pokemon)
 	const SWAGGER       ; $cf
-	const SHELL_SMASH   ; $d0
+	const SHELL_SMASH   ; $d0 (Grudge for GrudgeUsers)
 	const SPARK         ; $d1
 	const BUG_BITE      ; $d2 (Flip Turn for FlipTurnUsers)
 	const STEEL_WING_PSYSHIELD_BASH    ; $d3
@@ -418,6 +418,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_LAUGHING_GAS       ; (Bubble Beam move ID, Laughing Gas users)
 	const ANIM_REGAL_SHIELD_BREAK ; Regal Shield's barrier taking a hit
 	const ANIM_COACHING           ; (Teleport move ID, Coaching users)
+	const ANIM_GRUDGE             ; (Shell Smash move ID, Grudge users)
+	const ANIM_UNDER_GRUDGE       ; Grudge taking PP at the end of a turn
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

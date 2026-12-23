@@ -5733,3 +5733,32 @@ BattleAnim2_RegalShieldBreak:
 	anim_obj ANIM_OBJ_ICE_SPLASH, 148, 40, $28
 	anim_wait 40
 	anim_ret
+
+BattleAnim2_Grudge:
+	; Shell Smash's slot for Grudge users: the user goes dark with spite, and a
+	; ghost sinks down over the target
+	anim_1gfx ANIM_GFX_ANGELS
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING, $0, $1, $40
+	anim_sound 0, 0, SFX_CURSE
+	anim_wait 64
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING
+	anim_call BattleAnim2_ShowMon_0
+	anim_wait 1
+	anim_obj ANIM_OBJ_SPITE, 132, 16, $0
+	anim_sound 0, 1, SFX_SPITE
+	anim_wait 96
+	anim_ret
+
+BattleAnim2_UnderGrudge:
+	; Grudge taking PP: Nightmare's two ghosts circle the haunted Pokemon (the
+	; user of this animation) in the dark
+	anim_1gfx ANIM_GFX_ANGELS
+	anim_bgp $1b
+	anim_obp0 $f
+	anim_obj ANIM_OBJ_NIGHTMARE, 48, 72, $0
+	anim_obj ANIM_OBJ_NIGHTMARE, 48, 72, $a0
+	anim_sound 0, 0, SFX_NIGHTMARE
+	anim_wait 96
+	anim_bgp $e4
+	anim_ret

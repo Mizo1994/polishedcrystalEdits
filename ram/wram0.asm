@@ -502,6 +502,7 @@ wBattleLowHealthAlarm:: db
 wPlayerWishCount::
 ; bit
 ; 5-7 Arcane Bloom (not a side effect: goes away when the Pokemon out changes)
+; 2-4 turns of Grudge left on this side
 ; 0-1 turns until a Wish comes true
 	db
 wEnemyWishCount::

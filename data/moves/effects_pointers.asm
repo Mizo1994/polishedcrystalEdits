@@ -201,4 +201,5 @@ MoveEffectsPointers:
 	dw LaughingGas
 	dw TwilightNight
 	dw Coaching
+	dw Grudge
 	assert_table_length NUM_MOVE_EFECTS

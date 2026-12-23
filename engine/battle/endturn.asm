@@ -40,6 +40,7 @@ HandleBetweenTurnEffects:
 	call HandleCurse
 	call CheckFaint
 	ret c
+	farcall HandleGrudge
 	call HandleWrap
 	call CheckFaint
 	ret c

@@ -2735,6 +2735,14 @@ Coaching:
 	coaching
 	endmove
 
+Grudge:
+; Shell Smash's slot for Grudge users
+	checkobedience
+	usedmovetext
+	doturn
+	grudge
+	endmove
+
 StrengthSap:
 ; Trick's slot for Strength Sap users
 	checkobedience
