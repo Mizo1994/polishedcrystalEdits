@@ -199,4 +199,5 @@ AbilityFlags:
 	abilflag SUSTAINABILITY
 	abilflag PUNK_ROCK, IGNORABLE
 	abilflag PROTEAN
+	abilflag BATTLE_RUSH
 	assert_table_length NUM_ABILITIES
