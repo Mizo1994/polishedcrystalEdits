@@ -124,6 +124,7 @@ AnimObjGFX:
 	battleanimgfx 28, AnimObjCrystalShardGFX
 	battleanimgfx 53, AnimObjIceBlockGFX
 	battleanimgfx  3, AnimObjAcidDripGFX
+	battleanimgfx  4, AnimObjLaughGFX
 	assert_table_length NUM_ANIM_GFX + 1
 
 AnimBallObjGFX:

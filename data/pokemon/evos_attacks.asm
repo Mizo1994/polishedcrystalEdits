@@ -612,6 +612,7 @@ endc
 	learnset 12, THUNDER_WAVE_GLARE
 	learnset 14, FIRE_SPIN_INFESTATION ; new move
 	learnset 17, SCREECH
+	learnset 19, BUBBLE_BEAM ; Laughing Gas
 	learnset 20, POISON_JAB
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 23, DISABLE
@@ -636,6 +637,7 @@ endc
 	learnset 12, THUNDER_WAVE_GLARE
 	learnset 14, FIRE_SPIN_INFESTATION ; new move
 	learnset 17, SCREECH
+	learnset 19, BUBBLE_BEAM ; Laughing Gas
 	learnset 20, POISON_JAB
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, DISABLE ; Stockpile + Spit Up + Swallow → egg move
@@ -2635,6 +2637,7 @@ endc
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, DISABLE
 	learnset 15, VENOSHOCK ; Sludge → tutor move
+	learnset 17, BUBBLE_BEAM ; Laughing Gas
 	learnset 18, HAZE ; Mud Bomb → egg move
 	learnset 20, POISON_FANG
 	learnset 23, MINIMIZE
@@ -2660,6 +2663,7 @@ endc
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, DISABLE
 	learnset 15, VENOSHOCK ; Acid Spray → tutor move
+	learnset 17, BUBBLE_BEAM ; Laughing Gas
 	learnset 18, HAZE ; Poison Fang → egg move
 	learnset 20, POISON_FANG
 	learnset 23, MINIMIZE
@@ -2685,6 +2689,7 @@ endc
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, DISABLE
 	learnset 15, VENOSHOCK ; Sludge → tutor move
+	learnset 17, BUBBLE_BEAM ; Laughing Gas
 	learnset 18, HAZE ; Mud Bomb → egg move
 	learnset 20, POISON_FANG
 	learnset 23, MINIMIZE
@@ -2712,6 +2717,7 @@ endc
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, DISABLE
 	learnset 15, VENOSHOCK ; Acid Spray → tutor move
+	learnset 17, BUBBLE_BEAM ; Laughing Gas
 	learnset 18, HAZE ; Poison Fang → egg move
 	learnset 20, POISON_FANG
 	learnset 23, MINIMIZE
@@ -2780,6 +2786,7 @@ endc
 	learnset 15, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 17, FIRE_SPIN_INFESTATION ; new move
 	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 21, BUBBLE_BEAM ; Laughing Gas
 	learnset 22, SUCKER_PUNCH
 	learnset 24, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
 	learnset 26, PAIN_SPLIT ; Payback → HGSS tutor move
@@ -2804,6 +2811,7 @@ endc
 	learnset 15, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 17, FIRE_SPIN_INFESTATION ; new move
 	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 21, BUBBLE_BEAM ; Laughing Gas
 	learnset 22, SUCKER_PUNCH
 	learnset 24, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
 	learnset 28, PAIN_SPLIT ; Payback → HGSS tutor move
@@ -2828,6 +2836,7 @@ endc
 	learnset 15, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 17, FIRE_SPIN_INFESTATION ; new move
 	learnset 19, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 21, BUBBLE_BEAM ; Laughing Gas
 	learnset 22, SUCKER_PUNCH
 	learnset 24, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Ominous Wind
 	learnset 28, PAIN_SPLIT ; Payback → HGSS tutor move
@@ -2882,6 +2891,7 @@ endc
 	learnset 17, LOW_KICK ; HGSS tutor move
 	learnset 19, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 21, CALM_MIND ; Meditate → TM move
+	learnset 23, BUBBLE_BEAM ; Laughing Gas
 	learnset 25, PSYBEAM
 	learnset 29, TRI_ATTACK ; Wake-Up Slap → RBY TM move
 	learnset 31, PSYCHO_CUT
@@ -2911,6 +2921,7 @@ endc
 	learnset 17, LOW_KICK ; HGSS tutor move
 	learnset 19, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 21, CALM_MIND ; Meditate → TM move
+	learnset 23, BUBBLE_BEAM ; Laughing Gas
 	learnset 25, PSYBEAM
 	learnset 29, TRI_ATTACK ; Wake-Up Slap → RBY TM move
 	learnset 31, PSYCHO_CUT
@@ -3297,6 +3308,7 @@ endc
 	learnset 15, WILL_O_WISP ; Clear Smog → TM move
 	learnset 18, VENOSHOCK ; Sludge → tutor move
 	learnset 20, TAUNT
+	learnset 21, BUBBLE_BEAM ; Laughing Gas
 	learnset 23, RAGE ; Self-Destruct → RBY TM move
 	learnset 26, HAZE
 	learnset 29, GYRO_BALL
@@ -3317,6 +3329,7 @@ endc
 	learnset 15, WILL_O_WISP ; Clear Smog → TM move
 	learnset 18, VENOSHOCK ; Sludge → tutor move
 	learnset 20, TAUNT
+	learnset 21, BUBBLE_BEAM ; Laughing Gas
 	learnset 23, RAGE ; Self-Destruct → RBY TM move
 	learnset 26, HAZE
 	learnset 29, GYRO_BALL
@@ -3338,6 +3351,7 @@ endc
 	learnset 15, WILL_O_WISP ; Clear Smog → TM move
 	learnset 18, SCREECH ; Sludge → Sw/Sh TM move
 	learnset 20, TAUNT
+	learnset 21, BUBBLE_BEAM ; Laughing Gas
 	learnset 23, RAGE ; Self-Destruct → RBY TM move
 	learnset 26, HAZE ; Aromatherapy → Kantonian move
 	learnset 29, GYRO_BALL
@@ -3729,6 +3743,7 @@ endc
 	learnset 17, TAUNT
 	learnset 19, LOW_KICK ; Clear Smog → HGSS tutor move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
+	learnset 24, BUBBLE_BEAM ; Laughing Gas
 	learnset 26, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 29, FIRE_PUNCH_FIRE_FANG
 	learnset 33, MOONBLAST ; Boil
@@ -6768,6 +6783,7 @@ evos_attacks Smeargle
 	learnset 15, FIRE_SPIN_INFESTATION
 	learnset 19, LOW_KICK ; Clear Smog → HGSS tutor move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
+	learnset 24, BUBBLE_BEAM ; Laughing Gas
 	learnset 26, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 29, FIRE_PUNCH_FIRE_FANG
 	learnset 31, MOONBLAST ; Boil
@@ -7403,6 +7419,7 @@ evos_attacks Smeargle
 	learnset 17, TAUNT
 	learnset 19, LOW_KICK ; Clear Smog → HGSS tutor move
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Flame Burst → TM move
+	learnset 24, BUBBLE_BEAM ; Laughing Gas
 	learnset 26, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 29, FIRE_PUNCH_FIRE_FANG
 	learnset 33, MOONBLAST ; Boil
@@ -8984,6 +9001,7 @@ endc
 	learnset 15, POISON_FANG
 	learnset 16, POISON_STING
 	learnset 18, FAKE_TEARS_METAL_SOUND ; Fake Tears
+	learnset 20, BUBBLE_BEAM ; Laughing Gas
 	learnset 21, DOUBLE_SLAP
 	learnset 24, FIRE_SPIN_INFESTATION
 	learnset 28, TAUNT
@@ -9007,6 +9025,7 @@ endc
 	learnset 15, POISON_FANG
 	learnset 16, POISON_STING
 	learnset 18, FAKE_TEARS_METAL_SOUND ; Fake Tears
+	learnset 20, BUBBLE_BEAM ; Laughing Gas
 	learnset 21, DOUBLE_SLAP
 	learnset 24, FIRE_SPIN_INFESTATION
 	learnset 28, TAUNT

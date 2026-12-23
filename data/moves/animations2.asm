@@ -5440,3 +5440,35 @@ BattleAnim2_StormFront:
 	anim_clearobjs
 	anim_wait 8
 	anim_ret
+
+BattleAnim2_LaughingGas:
+	; Bubble Beam's slot for Poison Gas users: pink gas drifts over to the target,
+	; which breathes it in, turns pink and can't stop laughing
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_LAUGHING_GAS
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_LAUGH
+	anim_2gfx ANIM_GFX_HAZE, ANIM_GFX_LAUGH
+	anim_sound 16, 2, SFX_BUBBLE_BEAM
+.gas
+	anim_obj ANIM_OBJ_POISON_GAS, 44, 80, $2
+	anim_wait 10
+	anim_loop 6, .gas
+	anim_wait 72
+	; the gas would hide parts of the laughs (only 10 sprites fit on a line)
+	anim_clearobjs
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_PINK_HAZE
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+.laugh
+	anim_sound 0, 1, SFX_SQUEAK
+	anim_obj ANIM_OBJ_LAUGH, 112, 68, $14
+	anim_wait 12
+	anim_sound 0, 1, SFX_SQUEAK
+	anim_obj ANIM_OBJ_LAUGH, 152, 64, $14
+	anim_wait 12
+	anim_sound 0, 1, SFX_SQUEAK
+	anim_obj ANIM_OBJ_LAUGH, 132, 58, $14
+	anim_wait 16
+	anim_loop 3, .laugh
+	anim_wait 32
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_DEFAULT
+	anim_wait 4
+	anim_ret

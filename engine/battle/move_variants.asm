@@ -838,6 +838,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp DRAINING_KISS
 	call z, .StormFront
+	ld a, [wNamedObjectIndex]
+	cp BUBBLE_BEAM
+	call z, .LaughingGas
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -1336,7 +1339,7 @@ AdjustBattleMoveType:
 .CrystalBolt:
 ; Dream Eater's slot used as Crystal Bolt: a weaker, plain hit that works on awake
 ; targets. It uses the higher of the user's offensive stats (see
-; CheckCrystalBoltUsesAttack) and is super effective against Ground (see
+; CheckMoveUsesAttack) and is super effective against Ground (see
 ; AdjustTypeMultiplier).
 	push de
 	lb de, EFFECT_CRYSTAL_BOLT, CRYSTAL_BOLT_POWER
@@ -1350,6 +1353,17 @@ AdjustBattleMoveType:
 	ld [hl], STORM_FRONT_POWER
 	lb de, EFFECT_STORM_FRONT, 10
 	jp .SetEffect
+
+.LaughingGas:
+; Bubble Beam's slot used as Laughing Gas: a plain hit that uses the higher of the
+; user's offensive stats (see CheckMoveUsesAttack) against the lower of the target's
+; defensive stats. Psyshock's effect makes it use Defense.
+	push de
+	lb de, EFFECT_PSYSHOCK, LAUGHING_GAS_POWER
+	call CheckTargetDefenseIsLower
+	jp c, .SetEffectAndPower
+	ld d, EFFECT_NORMAL_HIT
+	jp .SetEffectAndPower
 
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
@@ -1811,6 +1825,9 @@ MoveStatVariants:
 	db DRAINING_KISS
 	dw StormFrontUsers
 	db FLYING, 90
+	db BUBBLE_BEAM
+	dw PoisonGasUsers
+	db POISON, 0
 	db 0
 
 GetMoveVariantStats::
@@ -2059,8 +2076,8 @@ AdjustTypeMultiplier::
 
 GetSpecialAttackStat::
 ; output: hl = the stat that a special move uses, on the player's side. That's
-; Special Attack, or maybe Attack for Crystal Bolt. Preserves bc and de.
-	call CheckCrystalBoltUsesAttack
+; Special Attack, or maybe Attack for Crystal Bolt and Laughing Gas. Preserves bc and de.
+	call CheckMoveUsesAttack
 	ld hl, wBattleMonSpAtk
 	ret nc
 	ld hl, wBattleMonAttack
@@ -2069,7 +2086,7 @@ GetSpecialAttackStat::
 GetSpecialAttackLevels::
 ; output: hl = the player's and de = the enemy's stat stages for a special move's
 ; attacking stat (see GetSpecialAttackStat). Preserves bc.
-	call CheckCrystalBoltUsesAttack
+	call CheckMoveUsesAttack
 	ld hl, wPlayerSAtkLevel
 	ld de, wEnemySAtkLevel
 	ret nc
@@ -2077,34 +2094,105 @@ GetSpecialAttackLevels::
 	ld de, wEnemyAtkLevel
 	ret
 
-CheckCrystalBoltUsesAttack:
-; Carry if the current move is Crystal Bolt and the user's Attack is higher than
-; its Special Attack, stat stages included. Preserves bc, de and hl. Doesn't use
-; Multiply because the damage being calculated is kept in its buffers.
+CheckMoveUsesAttack:
+; Carry if the current move is Crystal Bolt or Laughing Gas and the user's Attack is
+; higher than its Special Attack, stat stages included. Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
-	sub EFFECT_CRYSTAL_BOLT
-	and a ; clears carry
-	jr nz, .done
+	cp EFFECT_CRYSTAL_BOLT
+	jr z, .compare
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp BUBBLE_BEAM
+	jr nz, .no
+	call GetMoveUserSpeciesForm
+	ld hl, PoisonGasUsers
+	call GetSpeciesAndFormIndexFromHL
+	jr nc, .done
 
+.compare
 	ldh a, [hBattleTurn]
 	and a
-	ld hl, wPlayerAtkLevel
-	ld de, wPlayerSAtkLevel
+	ld hl, wPlayerSAtkLevel
+	ld de, wPlayerAtkLevel
 	jr z, .got_levels
-	ld hl, wEnemyAtkLevel
-	ld de, wEnemySAtkLevel
+	ld hl, wEnemySAtkLevel
+	ld de, wEnemyAtkLevel
 .got_levels
-	; To compare Attack * b/c with Special Attack * d/e, compare
-	; Attack * (b * e) with Special Attack * (d * c)
+	call GetStageFactors
+	ld hl, wBattleMonSpAtk
+	call GetUserMonAttr
+	ld a, [hli]
+	ld b, a
+	ld c, [hl]
+	push bc
+	ld hl, wBattleMonAttack
+	call GetUserMonAttr
+	ld a, [hli]
+	ld b, a
+	ld c, [hl]
+	pop hl
+	call CompareStagedStats
+	jr .done
+.no
+	and a
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckTargetDefenseIsLower:
+; Carry if the target's Defense is lower than its Special Defense, counting stat
+; stages, hail or a sandstorm, and Metal Powder. Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wEnemyDefLevel
+	ld de, wEnemySDefLevel
+	jr z, .got_levels
+	ld hl, wPlayerDefLevel
+	ld de, wPlayerSDefLevel
+.got_levels
+	call GetStageFactors
+	push de
+	ld hl, wBattleMonDefense
+	call GetOpponentMonAttr
+	ld a, [hli]
+	ld b, a
+	ld c, [hl]
+	farcall HailDefenseBoost
+	farcall DittoMetalPowder
+	push bc
+	ld hl, wBattleMonSpDef
+	call GetOpponentMonAttr
+	ld a, [hli]
+	ld b, a
+	ld c, [hl]
+	farcall SandstormSpDefBoost
+	pop hl
+	pop de
+	call CompareStagedStats
+	pop bc
+	pop de
+	pop hl
+	ret
+
+GetStageFactors:
+; input: hl, de = pointers to the stages of two stats (7 = neutral)
+; output: d, e = factors (1-64) to multiply the stats by, to compare them
+	; To compare hl's stat * b/c with de's stat * d/e, compare
+	; hl's stat * (b * e) with de's stat * (d * c)
 	ld a, [hl]
-	call .GetStageMultiplier
+	call .GetMultiplier
 	push bc
 	ld a, [de]
-	call .GetStageMultiplier
+	call .GetMultiplier
 	ld d, b
 	ld e, c
 	pop bc
@@ -2119,27 +2207,11 @@ CheckCrystalBoltUsesAttack:
 	add c
 	dec d
 	jr nz, .multiply_d_c
-	push af
-	ld a, b
-	ld hl, wBattleMonAttack
-	call .MultiplyStat
-	ld d, h
-	ld e, l
-	pop af
-	ld hl, wBattleMonSpAtk
-	call .MultiplyStat
-	; carry if hl (Special Attack) < de (Attack)
-	ld a, l
-	sub e
-	ld a, h
-	sbc d
-.done
-	pop bc
-	pop de
-	pop hl
+	ld d, b
+	ld e, a
 	ret
 
-.GetStageMultiplier:
+.GetMultiplier:
 ; input: a = stat stage (7 = neutral)
 ; output: b/c = its multiplier, 2/8 to 8/2. Preserves de and hl.
 	lb bc, 2, 2
@@ -2156,19 +2228,43 @@ CheckCrystalBoltUsesAttack:
 	ld c, a
 	ret
 
-.MultiplyStat:
-; input: hl = stat on the player's side, a = factor (1-64)
-; output: hl = the user's stat * a. Preserves de.
+CompareStagedStats:
+; Carry if hl * d < bc * e. Doesn't use Multiply because the damage being
+; calculated is kept in its buffers.
+	push bc
+	ld b, h
+	ld c, l
+	ld a, d
+	call .Multiply
+	pop bc
 	push af
-	call GetUserMonAttr
+	push hl
+	ld a, e
+	call .Multiply
+	ld b, a
+	ld d, h
+	ld e, l ; bde = second product
+	pop hl
 	pop af
-	ld b, [hl]
-	inc hl
-	ld c, [hl]
-	ld hl, 0
+	ld c, a ; chl = first product
+	ld a, l
+	sub e
+	ld a, h
+	sbc d
+	ld a, c
+	sbc b
+	ret
+
+.Multiply:
+; output: ahl = bc * a. Preserves bc and e.
+	ld d, a
+	xor a
+	ld h, a
+	ld l, a
 .add
 	add hl, bc
-	dec a
+	adc 0
+	dec d
 	jr nz, .add
 	ret
 
@@ -3151,6 +3247,9 @@ GetTempMonMovePower::
 	cp DRAINING_KISS
 	ld b, STORM_FRONT_POWER
 	jp z, .variant
+	cp BUBBLE_BEAM
+	ld b, LAUGHING_GAS_POWER
+	jp z, .variant
 	cp MOONBLAST
 	ld b, BOIL_POWER
 	jp z, .variant
@@ -3599,6 +3698,8 @@ MoveNameVariants:
 	dw CrystalBoltUsers, .CrystalBolt
 	db DRAINING_KISS
 	dw StormFrontUsers, .StormFront
+	db BUBBLE_BEAM
+	dw PoisonGasUsers, .LaughingGas
 	db CAPTIVATE
 	dw EerieImpulseUsers, .EerieImpulse
 	db BULK_UP
@@ -3685,6 +3786,7 @@ MoveNameVariants:
 .SteelEater:  db "Steel Eater@"
 .CrystalBolt: db "Crystal Bolt@"
 .StormFront:  db "Storm Front@"
+.LaughingGas: db "Laughing Gas@"
 .EerieSpell:  db "Eerie Spell@"
 .BitterBlade: db "Bitter Blade@"
 .FireFang:    db "Fire Fang@"
@@ -4322,6 +4424,11 @@ GetDrainingKissFormIndex::
 	ld hl, StormFrontUsers
 	jmp GetListMovesFormIndex
 
+GetBubbleBeamFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Bubble Beam, 1 Laughing Gas.
+	ld hl, PoisonGasUsers
+	jmp GetListMovesFormIndex
+
 GetCaptivateFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Captivate, 1 Eerie Impulse.
 	ld hl, EerieImpulseUsers
@@ -4606,6 +4713,10 @@ CheckBattleAnimSubstitution::
 	cp DRAINING_KISS
 	ld de, ANIM_STORM_FRONT
 	ld hl, StormFrontUsers
+	jp z, .check_species_list
+	cp BUBBLE_BEAM
+	ld de, ANIM_LAUGHING_GAS
+	ld hl, PoisonGasUsers
 	jp z, .check_species_list
 	cp HEAL_BELL
 	ld de, ANIM_AROMATHERAPY

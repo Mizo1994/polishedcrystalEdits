@@ -66,7 +66,7 @@
 	const ICE_BEAM      ; $3a
 	const BLIZZARD      ; $3b
 	const PSYBEAM       ; $3c
-	const BUBBLE_BEAM   ; $3d
+	const BUBBLE_BEAM   ; $3d (Laughing Gas for PoisonGasUsers)
 	const AURORA_BEAM   ; $3e
 	const HYPER_BEAM    ; $3f
 	const PECK          ; $40
@@ -411,6 +411,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_CRYSTAL_BOLT       ; (Dream Eater move ID, Crystal Bolt users)
 	const ANIM_REGAL_BURST        ; (Aura Sphere move ID, Eevee and its evolutions)
 	const ANIM_STORM_FRONT        ; (Draining Kiss move ID, Storm Front users)
+	const ANIM_LAUGHING_GAS       ; (Bubble Beam move ID, Poison Gas users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

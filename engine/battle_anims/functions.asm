@@ -144,6 +144,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_CrystalShard
 	dw BattleAnimFunction_AcidDrip
 	dw BattleAnimFunction_CorrosionSmoke
+	dw BattleAnim_RiseAndPop ; BATTLEANIMFUNC_LAUGH
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:

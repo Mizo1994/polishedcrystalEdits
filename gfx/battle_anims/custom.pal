@@ -410,6 +410,16 @@ if !DEF(MONOCHROME)
 	RGB 20, 25, 30
 	RGB 10, 15, 24
 	RGB 03, 05, 13
+; laugh (Laughing Gas's letters)
+	RGB 31, 31, 31
+	RGB 31, 30, 10
+	RGB 31, 20, 04
+	RGB 13, 02, 15
+; laughing gas (the gas is all the last color)
+	RGB 31, 31, 31
+	RGB 31, 22, 28
+	RGB 30, 14, 24
+	RGB 29, 09, 22
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR

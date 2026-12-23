@@ -1796,6 +1796,11 @@ StormFrontDescription:
 	next "& may cause rain."
 	done
 
+LaughingGasDescription:
+	text "Uses best Atk stat"
+	next "vs. weaker defense"
+	done
+
 PowerTrickDescription:
 	text "Swaps the user's"
 	next "Attack & Defense."
