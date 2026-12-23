@@ -3978,6 +3978,35 @@ BattleAnim2_PartingShot:
 	anim_wait 32
 	anim_ret
 
+BattleAnim2_Coaching:
+	; Teleport's slot for Coaching users: the user claps its hands, then fires up its
+	; team with a glow of fighting spirit and a rallying shout
+	anim_1gfx ANIM_GFX_OBJECTS
+	anim_obj ANIM_OBJ_ENCORE_HAND, 48, 84, $90
+	anim_obj ANIM_OBJ_ENCORE_HAND, 48, 84, $10
+	anim_sound 0, 0, SFX_ENCORE
+	anim_wait 48
+	anim_clearobjs
+	anim_wait 1
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BULK_UP
+	anim_2gfx ANIM_GFX_SPEED, ANIM_GFX_NOISE
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT, $0, $1, $40
+	anim_call BattleAnim2_NoRetreatFocus
+	anim_call BattleAnim2_NoRetreatFocus
+	anim_wait 8
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT
+	anim_call BattleAnim2_ShowMon_0
+	anim_cry $0
+.shout
+	anim_obj ANIM_OBJ_SOUND, 64, 76, $0
+	anim_obj ANIM_OBJ_SOUND, 64, 88, $1
+	anim_obj ANIM_OBJ_SOUND, 64, 100, $2
+	anim_wait 16
+	anim_loop 3, .shout
+	anim_wait 16
+	anim_ret
+
 BattleAnim2_FlipTurn:
 	; Bug Bite's slot for Flip Turn users: the user darts over, bursts against the
 	; target in a splash of water, and flips back

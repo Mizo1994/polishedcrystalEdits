@@ -417,6 +417,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_STORM_FRONT        ; (Draining Kiss move ID, Storm Front users)
 	const ANIM_LAUGHING_GAS       ; (Bubble Beam move ID, Laughing Gas users)
 	const ANIM_REGAL_SHIELD_BREAK ; Regal Shield's barrier taking a hit
+	const ANIM_COACHING           ; (Teleport move ID, Coaching users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

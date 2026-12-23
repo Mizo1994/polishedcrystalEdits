@@ -1761,6 +1761,11 @@ PartingShotDescription:
 	next "then switches out."
 	done
 
+CoachingDescription:
+	text "Switch. Ups ally's"
+	next "Atk and Sp.Atk."
+	done
+
 FirstImpressionDescription:
 	text "1st turn only. A"
 	next "strong first strike."

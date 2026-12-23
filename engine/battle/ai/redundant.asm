@@ -44,6 +44,7 @@ AI_Redundant:
 	dbw EFFECT_SUNNY_DAY,     .SunnyDay
 	dbw EFFECT_TWILIGHT_NIGHT, .TwilightNight
 	dbw EFFECT_TELEPORT,      .Teleport
+	dbw EFFECT_COACHING,      .Coaching
 	dbw EFFECT_HEALING_LIGHT, .HealingLight
 	dbw EFFECT_SWAGGER,       .Swagger
 	dbw EFFECT_FUTURE_SIGHT,  .FutureSight
@@ -164,7 +165,10 @@ AI_Redundant:
 
 .BatonPass:
 .Teleport:
+.Coaching:
+	; only useful if the enemy has another Pokemon to send in
 	call StackCallOpponentTurn
+	jr .check_others
 .Roar:
 	; it also raises Attack and Sp. Atk, so it's useful against the last Pokemon
 	ld a, [wEnemyAtkLevel]
@@ -173,6 +177,7 @@ AI_Redundant:
 	ld a, [wEnemySAtkLevel]
 	cp MAX_STAT_LEVEL
 	jr c, .roar_ok
+.check_others
 	push hl
 	push de
 	push bc

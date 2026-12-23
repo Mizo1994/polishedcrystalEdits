@@ -93,6 +93,7 @@ INCLUDE "data/pokemon/powder_snow_users.asm"
 INCLUDE "data/pokemon/trailblaze_users.asm"
 INCLUDE "data/pokemon/partner_move_users.asm"
 INCLUDE "data/pokemon/parting_shot_users.asm"
+INCLUDE "data/pokemon/coaching_users.asm"
 INCLUDE "data/pokemon/flip_turn_users.asm"
 INCLUDE "data/pokemon/first_impression_users.asm"
 INCLUDE "data/pokemon/body_press_users.asm"
@@ -203,6 +204,12 @@ CheckCurPartyMonIsPartingShotUser::
 	ld b, d
 	ld hl, PartingShotUsers
 	jmp CheckSpeciesInList
+
+CheckCurPartyMonIsCoachingUser::
+; input: wCurPartyMon = party index
+; output: carry if that Pokemon is in CoachingUsers
+	ld hl, CoachingUsers
+	jr CheckCurPartyMonInList
 
 CheckCurPartyMonIsDiveUser::
 ; input: wCurPartyMon = party index
@@ -764,6 +771,9 @@ AdjustBattleMoveType:
 	cp TELEPORT
 	call z, .PartingShot
 	ld a, [wNamedObjectIndex]
+	cp TELEPORT
+	call z, .Coaching
+	ld a, [wNamedObjectIndex]
 	cp TRICK
 	call z, .StrengthSap
 	ld a, [wNamedObjectIndex]
@@ -1087,7 +1097,7 @@ AdjustBattleMoveType:
 ; Play Rough's slot used as Thunder Kick: always lowers Defense.
 	push de
 	lb de, EFFECT_DEFENSE_DOWN_HIT, 100
-	jr .SetEffect
+	jmp .SetEffect
 
 .TropKick:
 ; Dizzy Punch's slot used as Trop Kick: always lowers Attack.
@@ -1100,6 +1110,13 @@ AdjustBattleMoveType:
 ; then switches out.
 	push de
 	lb de, EFFECT_PARTING_SHOT, 0
+	jr .SetEffect
+
+.Coaching:
+; Teleport's slot used as Coaching: switches out, and raises the Attack and Sp.
+; Atk of the Pokemon that comes in.
+	push de
+	lb de, EFFECT_COACHING, 0
 	jr .SetEffect
 
 .StrengthSap:
@@ -1808,6 +1825,9 @@ MoveStatVariants:
 	db TELEPORT
 	dw PartingShotUsers
 	db DARK, 100
+	db TELEPORT
+	dw CoachingUsers
+	db FIGHTING, 0
 	db BUG_BITE
 	dw FlipTurnUsers
 	db WATER, 0
@@ -2833,14 +2853,24 @@ CheckMoveIsSoundForUser::
 	call GetMoveVariantStats
 	pop de ; d = move
 	pop hl
-	; CheckUserMoveIsSound tells Parting Shot and Spellbind by their effects
+	; CheckUserMoveIsSound tells Parting Shot, Coaching and Spellbind by their
+	; effects
 	ld [hl], EFFECT_NORMAL_HIT
 	jr nc, .got_effect
 	ld [hl], EFFECT_PARTING_SHOT
 	ld a, d
 	cp TELEPORT
-	jr z, .got_effect
+	jr z, .teleport
 	ld [hl], EFFECT_SPELLBIND
+	jr .got_effect
+.teleport
+	push hl
+	call CheckUserMoveIsSound.GetUserSpecies
+	ld hl, CoachingUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop hl
+	jr nc, .got_effect
+	ld [hl], EFFECT_COACHING
 .got_effect
 	call CheckUserMoveIsSound
 	pop de
@@ -3683,6 +3713,8 @@ MoveNameVariants:
 	dw EeveePartnerMoveUsers, .RegalBurst
 	db TELEPORT
 	dw PartingShotUsers, .PartingShot
+	db TELEPORT
+	dw CoachingUsers, .Coaching
 	db BUG_BITE
 	dw FlipTurnUsers, .FlipTurn
 	db FAKE_OUT
@@ -3832,6 +3864,7 @@ MoveNameVariants:
 .SparklySwirl: db "SparklySwirl@"
 .RegalBurst:  db "Regal Burst@"
 .PartingShot: db "Parting Shot@"
+.Coaching:    db "Coaching@"
 .FlipTurn:    db "Flip Turn@"
 .FirstImpression: db "FirstImpress@"
 .BodyPress:   db "Body Press@"
@@ -4355,9 +4388,15 @@ GetFakeTearsFormIndex::
 	jmp GetListMovesFormIndex
 
 GetTeleportFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Teleport, 1 Parting Shot.
+; Uses wListMovesSpecies/Form. Returns a = 0 Teleport, 1 Parting Shot, 2 Coaching.
 	ld hl, PartingShotUsers
-	jmp GetListMovesFormIndex
+	call GetListMovesFormIndex
+	and a
+	ret nz
+	ld hl, CoachingUsers
+	call GetListMovesFormIndex
+	add a
+	ret
 
 GetFakeOutFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fake Out, 1 First Impression.
@@ -4870,6 +4909,9 @@ CheckBattleAnimSubstitution::
 	; go by the effect here too, and for Growl's and Trick's slots
 	ld b, EFFECT_PARTING_SHOT
 	ld de, ANIM_PARTING_SHOT
+	call .check_effect
+	ld b, EFFECT_COACHING
+	ld de, ANIM_COACHING
 	jr .check_effect
 .not_teleport
 	cp GROWL

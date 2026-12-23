@@ -1075,9 +1075,16 @@ ForceDeferredSwitch:
 	bit SWITCH_DEFERRED, a
 	jr z, .all_done
 
+	; choosing the replacement may change the move struct, so check this first
+	farcall CheckLeavingWithCoaching
+	push af
 	call GetUserSwitchTarget
 	call SendInUserPkmn
 	call SpikesDamage
+	pop af
+	jr nc, .not_coached
+	farcall CoachSwitchedInMon
+.not_coached
 	call RunEntryAbilities
 
 .all_done
