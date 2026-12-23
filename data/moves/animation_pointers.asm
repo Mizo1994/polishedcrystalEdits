@@ -396,6 +396,7 @@ endc
 	fardw2 BattleAnim2_TorchSong
 	fardw2 BattleAnim2_DrumBeating
 	fardw2 BattleAnim2_WaterShuriken
+	fardw2 BattleAnim2_EerieSpell
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
 	fardw BattleAnim_Psn
