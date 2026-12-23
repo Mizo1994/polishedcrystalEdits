@@ -238,7 +238,7 @@
 	const SHADOW_CLAW   ; $e6
 	const IRON_TAIL     ; $e7
 	const METAL_CLAW    ; $e8
-	const AURA_SPHERE   ; $e9 (Regal Flare for EeveePartnerMoveUsers)
+	const AURA_SPHERE   ; $e9 (Regal Burst for EeveePartnerMoveUsers)
 	const HEALINGLIGHT  ; $ea
 	const HURRICANE     ; $eb
 	const KNOCK_OFF     ; $ec
@@ -409,7 +409,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_FREEZE_DRY         ; (Flamethrower move ID, Freeze-Dry users)
 	const ANIM_STEEL_EATER        ; (Extrasensory move ID, Steel Eater users)
 	const ANIM_CRYSTAL_BOLT       ; (Dream Eater move ID, Crystal Bolt users)
-	const ANIM_REGAL_FLARE        ; (Aura Sphere move ID, Eevee and its evolutions)
+	const ANIM_REGAL_BURST        ; (Aura Sphere move ID, Eevee and its evolutions)
 	const ANIM_STORM_FRONT        ; (Draining Kiss move ID, Storm Front users)
 
 	const ANIM_SLP                ; $10d

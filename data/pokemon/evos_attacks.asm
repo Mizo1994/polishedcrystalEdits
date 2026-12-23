@@ -3965,7 +3965,7 @@ endc
 	learnset 43, STRANGE_STEAM ; Sparkly Swirl (LGPE move)
 	learnset 45, REVERSAL ; Trump Card → new move
 	learnset 47, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Sappy Seed (LGPE move)
-	learnset 55, AURA_SPHERE ; Regal Flare
+	learnset 55, AURA_SPHERE ; Regal Burst
 
 	evos_attacks Vaporeon
 	learnset 1, GROWL
@@ -12223,7 +12223,7 @@ endc
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Flame Charge
 	learnset 25, FIRE_PUNCH_FIRE_FANG ; Fire Fang
 	learnset 29, DRAGON_DANCE
-	learnset 30, AURA_SPHERE ; Regal Flare (signature move)
+	learnset 30, AURA_SPHERE ; Regal Burst (signature move)
 	learnset 33, SIGNAL_BEAM
 	learnset 35, SING_HYPNOSIS_SPORE ; Sing
 	learnset 35, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Dragon Cheer
