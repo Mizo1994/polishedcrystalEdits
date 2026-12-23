@@ -3956,7 +3956,7 @@ endc
 	learnset 43, STRANGE_STEAM ; Sparkly Swirl (LGPE move)
 	learnset 45, REVERSAL ; Trump Card → new move
 	learnset 47, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Sappy Seed (LGPE move)
-	learnset 49, AURA_SPHERE ; Regal Flare
+	learnset 55, AURA_SPHERE ; Regal Flare
 
 	evos_attacks Vaporeon
 	learnset 1, GROWL
