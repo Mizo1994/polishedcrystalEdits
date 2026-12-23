@@ -3003,92 +3003,71 @@ BattleAnimFunction_PoisonGas:
 .next
 	jmp BattleAnim_IncAnonJumptableIndex
 
+DEF LAUGHING_GAS_RADIUS EQU $18
+DEF LAUGHING_GAS_DEPTH  EQU 9 ; the ring is seen from the side
+
 BattleAnimFunction_LaughingGas:
-; Drifts to the target like Poison Gas, then keeps circling it sideways, in front of
-; it and then behind it, while bobbing up and down. Moves 1.5 times as fast as Poison Gas
-; Obj Param: How far below the path's end to circle (signed)
+; Flies straight to the left end of a level ring around the target, then keeps circling
+; it, behind the target and then in front of it
 	call BattleAnim_AnonJumptable
 .anon_dw
 	dw .travel
-	dw .surround
+	dw .circle
 
 .travel
-	call BattleAnimFunction_PoisonGas.zero
-	call .IsExtraStep
-	ret z
-	; the first step may have ended the path
-	ld hl, BATTLEANIMSTRUCT_JUMPTABLE_INDEX
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
 	add hl, bc
-	ld a, [hl]
-	and a
-	ret nz
-	jmp BattleAnimFunction_PoisonGas.zero
+	ld [hl], -LAUGHING_GAS_RADIUS
+	; 3 pixels across every 2 frames, and 1 pixel up every frame
+	call .GetStep
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	add [hl]
+	ld [hli], a
+	assert BATTLEANIMSTRUCT_XCOORD + 1 == BATTLEANIMSTRUCT_YCOORD
+	dec [hl]
+	cp $84
+	ret c
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], $20 ; half a turn: the left end
+	jmp BattleAnim_IncAnonJumptableIndex
 
-.IsExtraStep:
-; Returns nz every other frame
+.GetStep:
+; Returns a = 1 and 2 in turn
 	ld hl, BATTLEANIMSTRUCT_VAR2
 	add hl, bc
 	ld a, [hl]
 	xor 1
 	ld [hl], a
+	inc a
 	ret
 
-.surround
-	; drift 1 pixel per frame to the height to circle at
-	ld hl, BATTLEANIMSTRUCT_PARAM
-	add hl, bc
-	ld a, [hl]
-	and a
-	jr z, .got_height
-	bit 7, a
-	jr nz, .rise
-	dec [hl]
-	ld hl, BATTLEANIMSTRUCT_YCOORD
-	add hl, bc
-	inc [hl]
-	jr .got_height
-.rise
-	inc [hl]
-	ld hl, BATTLEANIMSTRUCT_YCOORD
-	add hl, bc
-	dec [hl]
-.got_height
-	call .IsExtraStep ; a = 0 or 1
+.circle
+	call .GetStep
 	ld hl, BATTLEANIMSTRUCT_VAR1
 	add hl, bc
-	inc a
 	add [hl]
 	ld [hl], a
 	push af
-	ld d, $1c
+	ld d, LAUGHING_GAS_RADIUS
 	farcall Cosine
 	ld hl, BATTLEANIMSTRUCT_XOFFSET
 	add hl, bc
 	ld [hl], a
 	pop af
-	push af
-	ld d, 5 ; the circle is seen from the side
+	ld d, LAUGHING_GAS_DEPTH
 	farcall Sine
 	ld hl, BATTLEANIMSTRUCT_YOFFSET
 	add hl, bc
 	ld [hl], a
-	; the upper half of the circle is behind the target
+	; the upper half of the ring is behind the target
 	ld hl, BATTLEANIMSTRUCT_OAMFLAGS
 	add hl, bc
 	res B_OAM_PRIO, [hl]
 	bit 7, a
-	jr z, .in_front
+	ret z
 	set B_OAM_PRIO, [hl]
-.in_front
-	; bob twice as fast as it circles
-	pop af
-	add a
-	ld d, 3
-	farcall Sine
-	ld hl, BATTLEANIMSTRUCT_YOFFSET
-	add hl, bc
-	add [hl]
-	ld [hl], a
 	ret
 
 BattleAnimFunction_SmokeFlameWheel:

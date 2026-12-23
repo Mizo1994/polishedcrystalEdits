@@ -5555,20 +5555,20 @@ BattleAnim2_LaughingGas:
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_LAUGHING_GAS
 	anim_1gfx ANIM_GFX_LAUGHING_GAS
 	anim_sound 0, 0, SFX_SWEET_SCENT
-	; a sixth of a turn apart, so they spread evenly around the target
-	anim_obj ANIM_OBJ_LAUGHING_GAS, 44, 88, $f2
+	; a sixth of a turn apart, so they close into a ring around the target
+	anim_obj ANIM_OBJ_LAUGHING_GAS, 72, 88, $0
 	anim_wait 7
-	anim_obj ANIM_OBJ_LAUGHING_GAS, 44, 88, $e
+	anim_obj ANIM_OBJ_LAUGHING_GAS, 72, 88, $0
 	anim_wait 7
-	anim_obj ANIM_OBJ_LAUGHING_GAS, 44, 88, $0
+	anim_obj ANIM_OBJ_LAUGHING_GAS, 72, 88, $0
 	anim_wait 7
-	anim_obj ANIM_OBJ_LAUGHING_GAS, 44, 88, $f2
+	anim_obj ANIM_OBJ_LAUGHING_GAS, 72, 88, $0
 	anim_wait 7
-	anim_obj ANIM_OBJ_LAUGHING_GAS, 44, 88, $e
+	anim_obj ANIM_OBJ_LAUGHING_GAS, 72, 88, $0
 	anim_wait 5
 	anim_sound 0, 0, SFX_SWEET_SCENT
 	anim_wait 2
-	anim_obj ANIM_OBJ_LAUGHING_GAS, 44, 88, $0
+	anim_obj ANIM_OBJ_LAUGHING_GAS, 72, 88, $0
 	anim_wait 31
 	anim_sound 0, 0, SFX_SWEET_SCENT
 	anim_wait 33
