@@ -204,5 +204,6 @@ MoveEffectsPointers:
 	dw DoConfuse ; Dazzle
 	dw ConfuseHit ; Dazzling Gleam
 	dw Flatter
+	dw AccuracyDown ; Flash
 	dw Grudge
 	assert_table_length NUM_MOVE_EFECTS

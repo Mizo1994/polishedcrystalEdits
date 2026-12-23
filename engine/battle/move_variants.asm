@@ -717,6 +717,9 @@ AdjustBattleMoveType:
 	cp SWAGGER
 	call z, .GetCaster ; Flatter; may change bc
 	ld a, [wNamedObjectIndex]
+	cp SMOKESCREEN_FLASH
+	call z, .GetCaster ; Flash; may change bc
+	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
 	ld a, [wNamedObjectIndex]
@@ -785,6 +788,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp SWAGGER
 	call z, .Flatter
+	ld a, [wNamedObjectIndex]
+	cp SMOKESCREEN_FLASH
+	call z, .Flash
 	ld a, [wNamedObjectIndex]
 	cp TRICK
 	call z, .StrengthSap
@@ -1137,6 +1143,12 @@ AdjustBattleMoveType:
 	push de
 	lb de, EFFECT_COACHING, 0
 	jmp .SetEffect
+
+.Flash:
+; Smokescreen's slot used as Flash: may dazzle the target instead of confusing it.
+	push de
+	lb de, EFFECT_FLASH, 30
+	jr .SetEffect
 
 .Flatter:
 ; Swagger's slot used as Flatter: raises the target's Sp. Atk and dazzles it.
@@ -1864,6 +1876,9 @@ MoveStatVariants:
 	db SWAGGER
 	dw FlatterUsers
 	db DARK, 0
+	db SMOKESCREEN_FLASH
+	dw FlashUsers
+	db NORMAL, 0
 	db BUG_BITE
 	dw FlipTurnUsers
 	db WATER, 0
@@ -4452,6 +4467,11 @@ GetTeleportFormIndex::
 	call GetListMovesFormIndex
 	add a
 	ret
+
+GetSmokescreenFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Smokescreen, 1 Flash.
+	ld hl, FlashUsers
+	jmp GetListMovesFormIndex
 
 GetSwaggerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Swagger, 1 Flatter.

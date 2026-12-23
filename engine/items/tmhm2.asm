@@ -89,7 +89,7 @@ TMHM_ShowTMMoveDescription:
 	ld a, [wTempTMHM]
 	ld [wCurMove], a
 	hlcoord 1, 14
-	call PrintMoveDesc
+	call PrintTMHMMoveDesc
 	farcall LoadTMHMIcon
 	jr TMHM_JoypadLoop
 
@@ -336,6 +336,15 @@ InnerCheckTMHM:
 	pop de
 	pop bc
 	and a
+	ret
+
+PrintTMHMMoveDesc:
+; The shared Smokescreen/Flash slot is always Flash as a TM.
+	ld a, [wCurSpecies]
+	cp SMOKESCREEN_FLASH
+	jr nz, PrintMoveDesc
+	ld de, FlashDescription
+	rst PlaceString
 	ret
 
 PrintMoveDesc:
@@ -900,6 +909,17 @@ GetMoveDesc:
 	ret
 
 .not_teleport
+	cp SMOKESCREEN_FLASH
+	jr nz, .not_smokescreen
+	; Smokescreen's slot doubles as Flash
+	farcall GetSmokescreenFormIndex
+	and a
+	ld hl, SmokescreenDescription
+	ret z
+	ld hl, FlashDescription
+	ret
+
+.not_smokescreen
 	cp SWAGGER
 	jr nz, .not_swagger
 	; Swagger's slot doubles as Flatter

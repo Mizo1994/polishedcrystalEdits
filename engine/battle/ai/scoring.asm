@@ -108,6 +108,8 @@ AI_Setup:
 	jr z, .statup
 	cp EFFECT_NOBLE_ROAR
 	jr z, .statdown
+	cp EFFECT_FLASH
+	jr z, .statdown
 	cp EFFECT_ATTACK_UP
 	jr c, .checkmove
 	cp EFFECT_ATTACK_DOWN
@@ -314,6 +316,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_EVASION_UP,        AI_Smart_EvasionUp
 	dbw EFFECT_ALWAYS_HIT,        AI_Smart_AlwaysHit
 	dbw EFFECT_ACCURACY_DOWN,     AI_Smart_AccuracyDown
+	dbw EFFECT_FLASH,             AI_Smart_AccuracyDown
 	dbw EFFECT_HAZE,              AI_Smart_Haze
 	dbw EFFECT_ROAR,              AI_Smart_Roar
 	dbw EFFECT_HEAL,              AI_Smart_Heal

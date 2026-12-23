@@ -761,8 +761,13 @@ MirrorShotDescription:
 	done
 
 SmokescreenDescription:
-	text "A move that lowers"
-	next "the foe's accuracy."
+	text "Lowers accuracy and"
+	next "may confuse foe."
+	done
+
+FlashDescription:
+	text "Lowers accuracy and"
+	next "may dazzle foe."
 	done
 
 CharmDescription:

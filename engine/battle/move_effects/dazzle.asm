@@ -119,6 +119,8 @@ StartConfusion::
 	jr z, .dazzle
 	cp EFFECT_DAZZLE_HIT
 	jr z, .dazzle
+	cp EFFECT_FLASH
+	jr z, .dazzle
 	cp EFFECT_FLATTER
 	jr nz, .got_count
 .dazzle
@@ -142,6 +144,10 @@ StartConfusion::
 	cp EFFECT_SWAGGER
 	ret z
 	cp EFFECT_FLATTER
+	ret z
+	cp EFFECT_ACCURACY_DOWN
+	ret z
+	cp EFFECT_FLASH
 	ret z
 	scf
 	ret

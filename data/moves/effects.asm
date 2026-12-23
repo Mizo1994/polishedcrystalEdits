@@ -1047,6 +1047,7 @@ SpecialDefenseDown:
 	endmove
 
 AccuracyDown:
+; Smokescreen may also confuse the target, and Flash may dazzle it
 	checkobedience
 	usedmovetext
 	doturn
@@ -1055,6 +1056,8 @@ AccuracyDown:
 	checkpriority
 	bounceback
 	loweroppstat ACCURACY
+	effectchance
+	confusetarget
 	endmove
 
 EvasionDown:
