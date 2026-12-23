@@ -2190,6 +2190,14 @@ BellyDrum:
 	bellydrum
 	endmove
 
+PowerTrick:
+; Belly Drum's slot for Power Trick users
+	checkobedience
+	usedmovetext
+	doturn
+	powertrick
+	endmove
+
 Earthquake:
 	checkobedience
 	usedmovetext

@@ -470,6 +470,8 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_DRUMSTICK_RIGHT
 	const ANIM_OBJ_DRUM_ROOT
 	const ANIM_OBJ_WATER_SHURIKEN
+	const ANIM_OBJ_POWER_TRICK_SWORD
+	const ANIM_OBJ_POWER_TRICK_SHIELD
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -598,6 +600,7 @@ DEF NUM_ANIM_OBJS EQU const_value
 	const BATTLEANIMFUNC_DRUMSTICK
 	const BATTLEANIMFUNC_DRUM_ROOT
 	const BATTLEANIMFUNC_WATER_SHURIKEN
+	const BATTLEANIMFUNC_POWER_TRICK
 DEF NUM_BATTLEANIMFUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)
@@ -1413,6 +1416,8 @@ DEF NUM_ANIM_BGS EQU const_value - 1
 	const ANIM_GFX_DRUMSTICK
 	const ANIM_GFX_DRUM_ROOT
 	const ANIM_GFX_WATER_SHURIKEN
+	const ANIM_GFX_POWER_TRICK_SWORD
+	const ANIM_GFX_POWER_TRICK_SHIELD
 DEF NUM_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)

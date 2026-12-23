@@ -192,7 +192,7 @@
 	const SCARY_FACE_STRING_SHOT ; $b8 (String Shot for bug Pokemon)
 	const FEINT_ATTACK  ; $b9 (Flower Trick for FlowerTrickUsers)
 	const SHOCKWAVE   ; $ba
-	const BELLY_DRUM    ; $bb
+	const BELLY_DRUM    ; $bb (Power Trick for PowerTrickUsers)
 	const SLUDGE_BOMB   ; $bc
 	const MUD_SLAP_TWIN_BEAM ; $bd (Mud-Slap; Twin Beam for some Pokemon)
 	const OCTAZOOKA_MIRROR_SHOT     ; $be (Mirror Shot or Throat Chop for some Pokemon)
@@ -401,6 +401,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_TORCH_SONG         ; (Fiery Dance move ID, Torch Song users)
 	const ANIM_DRUM_BEATING       ; (Leech Life move ID, Drum Beating users)
 	const ANIM_WATER_SHURIKEN     ; (Icicle Spear move ID, Water Shuriken users)
+	const ANIM_POWER_TRICK        ; (Belly Drum move ID, Power Trick users)
 
 	const ANIM_SLP                ; $10d
 	const ANIM_BRN                ; $10e

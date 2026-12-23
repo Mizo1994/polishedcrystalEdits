@@ -334,7 +334,9 @@ DEF SIDE_TAILWIND   EQU %00001111
 DEF SIDE_WYVERN_CRY EQU %11110000
 
 ; wPlayerSideStatus or wEnemySideStatus bit masks
-DEF SIDE_CURSE          EQU %00001111 ; turns left of a Ghost-type's Curse
+DEF SIDE_CURSE          EQU %00000111 ; turns left of a Ghost-type's Curse
+DEF SIDE_POWER_TRICK_F  EQU 3 ; not a side effect: cleared when the Pokemon out changes
+DEF SIDE_POWER_TRICK    EQU 1 << SIDE_POWER_TRICK_F
 DEF SIDE_MAGNET_RISE    EQU %01110000 ; turns left of Magnet Rise
 DEF SIDE_STEALTH_ROCK_F EQU 7
 DEF SIDE_STEALTH_ROCK   EQU 1 << SIDE_STEALTH_ROCK_F

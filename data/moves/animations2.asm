@@ -4950,3 +4950,30 @@ BattleAnim2_Aromatherapy:
 	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_DEFAULT
 	anim_wait 16
 	anim_ret
+
+BattleAnim2_PowerTrick:
+	; Belly Drum's slot for Power Trick users: a sword and a shield, in the colors
+	; of Attack and Defense, circle the user and trade places
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_ATTACK
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_DEFENSE
+	anim_3gfx ANIM_GFX_POWER_TRICK_SWORD, ANIM_GFX_POWER_TRICK_SHIELD, ANIM_GFX_SHINE
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_POWER_TRICK_SWORD, 44, 88, $20
+	anim_obj ANIM_OBJ_POWER_TRICK_SHIELD, 44, 88, $0
+	anim_wait 24
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+.spin
+	anim_sound 0, 0, SFX_SWITCH_POCKETS
+	anim_wait 8
+	anim_loop 6, .spin
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_sound 0, 0, SFX_METRONOME
+	anim_obj ANIM_OBJ_GLIMMER, 20, 80, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 68, 80, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 20, 100, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 68, 100, $0
+	anim_wait 32
+	anim_ret

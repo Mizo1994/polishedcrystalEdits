@@ -1661,6 +1661,12 @@ BellyDrumContraryText:
 	cont "minimized Attack!"
 	prompt
 
+PowerTrickText:
+	text "<USER>"
+	line "switched Attack"
+	cont "and Defense!"
+	prompt
+
 CalledDownMeteorText:
 	text "<USER>"
 	line "called down a"
