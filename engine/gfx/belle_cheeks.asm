@@ -27,8 +27,9 @@ DEF EEVEE_FRONT_HEART_Y EQU 0
 DEF EEVEE_BACK_FLOWER_X EQU 3
 DEF EEVEE_BACK_FLOWER_Y EQU 2
 
-; Shiny Metagross does the same for its red eyes, but its own pic already avoids
-; its body color in the eye tiles. Elsewhere, its eyes are the body color.
+; Shiny Metagross does the same for its red eyes, but it has a separate pic for
+; battle which avoids its body color in the eye tiles. Elsewhere, its eyes are
+; white.
 
 ; Position of the eyes within the 7x7 frontpic
 DEF METAGROSS_SMALL_EYE_X EQU 1
@@ -49,8 +50,13 @@ GetShinyFrontpicPointer::
 	ld a, [wTempMonPersonality]
 	and SHINY_MASK
 	ret z
+	assert BANK(MetagrossShinyFrontpic) == BANK(MetagrossShinyBattleFrontpic)
 	ld b, BANK(MetagrossShinyFrontpic)
 	ld hl, MetagrossShinyFrontpic
+	ld a, [wLoadingEnemyFrontpic]
+	and a
+	ret z
+	ld hl, MetagrossShinyBattleFrontpic
 	ret
 
 ; Position of the star and nose within the 7x7 frontpic and the 6x6 backpic

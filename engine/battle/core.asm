@@ -8288,8 +8288,12 @@ GetFrontpicOrGhostpic:
 	call GetEnemyMonPersonality
 	ld a, [hl]
 	ld [wTempMonPersonality], a
+	ld a, TRUE
+	ld [wLoadingEnemyFrontpic], a
 	ld de, vTiles2
 	farcall PrepareAnimatedFrontpic
+	xor a
+	ld [wLoadingEnemyFrontpic], a
 	pop af
 	ld [wTempMonPersonality], a
 	farjp LoadBelleFrontCheeks

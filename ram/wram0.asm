@@ -1349,6 +1349,8 @@ w2DMenuDataEnd::
 
 wMonPicSize:: db
 wMonAnimationSize:: db
+; TRUE only while loading the enemy frontpic; see GetShinyFrontpicPointer
+wLoadingEnemyFrontpic:: db
 
 wPendingOverworldGraphics:: db
 wTextDelayFrames:: db
