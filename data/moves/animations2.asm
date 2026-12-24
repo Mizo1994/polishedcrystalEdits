@@ -5365,8 +5365,8 @@ BattleAnim2_Aromatherapy:
 	anim_ret
 
 BattleAnim2_MagusRobe:
-	; Heal Bell's slot for Magus Robe users: night falls and an enchanted robe sways
-	; down over the user, which puts it on and glimmers as the team is healed
+	; Heal Bell's slot for Magus Robe users: night falls and a robe of light fades in
+	; around the user, which glimmers as the team is healed
 	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_MAGUS_ROBE
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PINK
 	anim_3gfx ANIM_GFX_MAGUS_ROBE, ANIM_GFX_SPEED, ANIM_GFX_SHINE
@@ -5374,7 +5374,7 @@ BattleAnim2_MagusRobe:
 	anim_wait 24
 	anim_sound 0, 0, SFX_GAME_FREAK_LOGO_GS
 	anim_obj ANIM_OBJ_MAGUS_ROBE, 48, 88, $0
-	anim_wait 41
+	anim_wait 28
 	anim_sound 0, 0, SFX_SPELLBIND_SEAL
 	anim_obj ANIM_OBJ_WIND_SPARKLE, 48, 88, $5
 	anim_obj ANIM_OBJ_WIND_SPARKLE, 48, 88, $10
@@ -5394,7 +5394,7 @@ BattleAnim2_MagusRobe:
 	anim_wait 13
 	anim_loop 2, .loop
 	anim_incobj 1
-	anim_wait 16
+	anim_wait 28
 	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
 	anim_wait 24
 	anim_ret

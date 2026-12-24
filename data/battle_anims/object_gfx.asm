@@ -50,7 +50,7 @@ AnimObjGFX:
 	battleanimgfx 21, AnimObjObjectsGFX
 	battleanimgfx 38, AnimObjShineGFX
 	battleanimgfx 35, AnimObjAngelsGFX
-	battleanimgfx 21, AnimObjMagusRobeGFX
+	battleanimgfx 23, AnimObjMagusRobeGFX
 	battleanimgfx 24, AnimObjAeroblastGFX
 	battleanimgfx 16, AnimObjMoonGFX
 	battleanimgfx 16, AnimObjAuraSphereGFX

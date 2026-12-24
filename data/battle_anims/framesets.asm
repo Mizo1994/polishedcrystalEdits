@@ -876,19 +876,25 @@ endr
 	battleoamend
 	db 0 ; padding
 	; Magus Robe's frames, picked by BattleAnimFunction_MagusRobe.
-	; MAGUS_ROBE_CLOSED_FRAME: an empty robe
-	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_CLOSED, 32
-	battleoamend
-	db 0 ; padding
-	; MAGUS_ROBE_OPEN_FRAME: worn open
-	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_OPEN, 32
-	battleoamend
-	db 0 ; padding
-	; MAGUS_ROBE_VANISH_FRAME: it flickers away
-rept 4
-	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_OPEN,  2
+	; MAGUS_ROBE_APPEAR_FRAME: it shimmers into view
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_FAINT,  3
+	battleoamwait 3
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_FAINT,  3
 	battleoamwait 2
-endr
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_FAINT,  8
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_WORN,  3
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_FAINT,  3
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_WORN, 32
+	battleoamend
+	db 0 ; padding
+	; MAGUS_ROBE_VANISH_FRAME: it fades away
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_FAINT,  3
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_WORN,  3
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_FAINT,  8
+	battleoamwait 2
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_FAINT,  3
+	battleoamwait 3
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_FAINT,  2
 	battleoamdelete
 
 .Frameset_SpellbindCircle:
