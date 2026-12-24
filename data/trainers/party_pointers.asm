@@ -172,6 +172,15 @@ TrainerGroups:
 	dba BreederFGroup
 	dba ScientistFGroup
 	dba MaidGroup
+	dba JosiahGroup
+	dba BrooklynGroup
+	dba RinjiGroup
+	dba EdisonGroup
+	dba AndreGroup
+	dba AyakaGroup
+	dba CadenceGroup
+	dba BruceGroup
+	dba AdamGroup
 	dba HikariGroup
 	dba ModelBoy1Group
 	dba ModelGirl1Group

@@ -206,19 +206,19 @@ SpriteHeaders:
 	overworld_sprite AlolanExeggutorSpriteGFX, BIG_GYARADOS_SPRITE, PAL_OW_BROWN
 	overworld_sprite SoldierSpriteGFX, WALKING_SPRITE, PAL_OW_GREEN
 	overworld_sprite CrysSpriteGFX, WALKING_SPRITE, PAL_OW_GREEN
-	overworld_sprite CrysBikeSpriteGFX, WALKING_SPRITE, PAL_OW_GREEN
-	overworld_sprite CrysSurfSpriteGFX, WALKING_SPRITE, PAL_OW_GREEN
+	overworld_sprite JosiahSpriteGFX, WALKING_SPRITE, PAL_OW_RED
+	overworld_sprite BrooklynSpriteGFX, WALKING_SPRITE, PAL_OW_PINK
 	overworld_sprite ThortonSpriteGFX, WALKING_SPRITE, PAL_OW_GREEN
 	overworld_sprite ChrisRunSpriteGFX, WALKING_SPRITE, PAL_OW_RED
 	overworld_sprite KrisRunSpriteGFX, WALKING_SPRITE, PAL_OW_BLUE
-	overworld_sprite CrysRunSpriteGFX, WALKING_SPRITE, PAL_OW_GREEN
+	overworld_sprite RinjiSpriteGFX, WALKING_SPRITE, PAL_OW_GREEN
 	overworld_sprite BlankFruitSpriteGFX, STANDING_SPRITE, PAL_OW_COPY_BG_ROOF
 	overworld_sprite BigHoOhSpriteGFX, WALKING_SPRITE, PAL_OW_RED
 	overworld_sprite BigLugiaSpriteGFX, STANDING_SPRITE, PAL_OW_BLUE
 	overworld_sprite BetaSpriteGFX, WALKING_SPRITE, PAL_OW_PURPLE
-	overworld_sprite BetaBikeSpriteGFX, WALKING_SPRITE, PAL_OW_PURPLE
-	overworld_sprite BetaSurfSpriteGFX, WALKING_SPRITE, PAL_OW_PURPLE
-	overworld_sprite BetaRunSpriteGFX, WALKING_SPRITE, PAL_OW_PURPLE
+	overworld_sprite EdisonSpriteGFX, WALKING_SPRITE, PAL_OW_BLACK
+	overworld_sprite AndreSpriteGFX, WALKING_SPRITE, PAL_OW_BROWN
+	overworld_sprite AyakaSpriteGFX, WALKING_SPRITE, PAL_OW_BLUE
 	overworld_sprite FloatingBallSpriteGFX, STANDING_SPRITE, PAL_OW_ENV_RED
 	overworld_sprite SpinarakCartSpriteGFX, WALKING_SPRITE, PAL_OW_GREEN
 	overworld_sprite PearlSpriteGFX, STANDING_SPRITE, PAL_OW_COPY_BG_GREEN
@@ -234,9 +234,9 @@ SpriteHeaders:
 	overworld_sprite LinebackerSpriteGFX, WALKING_SPRITE, PAL_OW_BROWN
 	overworld_sprite MusicianSpriteGFX, WALKING_SPRITE, PAL_OW_BROWN
 	overworld_sprite DawnSpriteGFX, WALKING_SPRITE, PAL_OW_PINK
-	overworld_sprite DawnBikeSpriteGFX, WALKING_SPRITE, PAL_OW_PINK
-	overworld_sprite DawnSurfSpriteGFX, WALKING_SPRITE, PAL_OW_PINK
-	overworld_sprite DawnRunSpriteGFX, WALKING_SPRITE, PAL_OW_PINK
+	overworld_sprite CadenceSpriteGFX, WALKING_SPRITE, PAL_OW_RED
+	overworld_sprite BruceSpriteGFX, WALKING_SPRITE, PAL_OW_GRAY
+	overworld_sprite AdamSpriteGFX, WALKING_SPRITE, PAL_OW_RED
 	; SPRITE_PLAYER_* graphics and palettes depend on wPlayerGender
 	overworld_sprite ChrisSpriteGFX, WALKING_SPRITE, PAL_OW_RED
 	overworld_sprite ChrisRunSpriteGFX, WALKING_SPRITE, PAL_OW_RED

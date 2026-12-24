@@ -172,6 +172,15 @@ TrainerClassDVsAndPersonality:
 	db  64, $CC, $CC, $CC, FEMALE ; pkmn_breeder_f
 	db  64, $CC, $CC, $CC, FEMALE ; scientist_f
 	db  64, $CC, $CC, $CC, FEMALE ; maid
+	db 252, PERFECT_DVS,   MALE   ; josiah
+	db 252, PERFECT_DVS,   FEMALE ; brooklyn
+	db 252, PERFECT_DVS,   MALE   ; rinji
+	db 252, PERFECT_DVS,   MALE   ; edison
+	db 252, PERFECT_DVS,   MALE   ; andre
+	db 252, PERFECT_DVS,   FEMALE ; ayaka
+	db 252, PERFECT_DVS,   FEMALE ; cadence
+	db 252, PERFECT_DVS,   MALE   ; bruce
+	db 252, PERFECT_DVS,   MALE   ; adam
 	db 252, PERFECT_DVS,   FEMALE ; hikari
 	db 252, PERFECT_DVS,   MALE   ; model_boy1
 	db 252, PERFECT_DVS,   FEMALE ; model_girl1

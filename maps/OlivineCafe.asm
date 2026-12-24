@@ -103,6 +103,16 @@ OlivineCafeTourists:
 	cafe_tourist ACE_TRAINER_U_M_D, MARCUS1, SPRITE_ACE_TRAINER_M, Marcus
 	cafe_tourist ACE_TRAINER_U_F, ELENA1, SPRITE_ACE_TRAINER_F, Elena
 	cafe_tourist ACE_TRAINER_U_F_D, NIA1, SPRITE_ACE_TRAINER_F, Nia
+; Special foreign trainers
+	cafe_tourist NALJO_JOSIAH, JOSIAH1, SPRITE_JOSIAH, Josiah
+	cafe_tourist NALJO_BROOKLYN, BROOKLYN1, SPRITE_BROOKLYN, Brooklyn
+	cafe_tourist NALJO_RINJI, RINJI1, SPRITE_RINJI, Rinji
+	cafe_tourist NALJO_EDISON, EDISON1, SPRITE_EDISON, Edison
+	cafe_tourist NALJO_ANDRE, ANDRE1, SPRITE_ANDRE, Andre
+	cafe_tourist NALJO_AYAKA, AYAKA1, SPRITE_AYAKA, Ayaka
+	cafe_tourist NALJO_CADENCE, CADENCE1, SPRITE_CADENCE, Cadence
+	cafe_tourist NALJO_BRUCE, BRUCE1, SPRITE_BRUCE, Bruce
+	cafe_tourist NALJO_ADAM, ADAM1, SPRITE_ADAM, Adam
 DEF NUM_OLIVINE_CAFE_TOURISTS EQU (@ - OlivineCafeTourists) / CAFE_TOURIST_ENTRY_SIZE
 
 DEF CAFE_TOURIST_DAY_START   EQU 5  ; 5 AM
@@ -931,6 +941,266 @@ OlivineCafeTouristNiaAfterText:
 	cont "thought."
 
 	para "I'm impressed!"
+	done
+
+OlivineCafeTouristJosiahText:
+	text "My flame's out"
+	line "for today!"
+	done
+
+OlivineCafeTouristJosiahGreetingText:
+	text "Yo! I'm Josiah,"
+	line "from Naljo."
+
+	para "I run the Fire Gym"
+	line "in Oxalis City."
+
+	para "Think you can"
+	line "stand the heat?"
+	done
+
+OlivineCafeTouristJosiahSeenText:
+	text "Let's light this"
+	line "place up!"
+	done
+
+OlivineCafeTouristJosiahAfterText:
+	text "You burn hotter"
+	line "than I do!"
+
+	para "My Gym could use"
+	line "a fire like yours."
+	done
+
+OlivineCafeTouristBrooklynText:
+	text "Aww! You ruined"
+	line "our big finish!"
+	done
+
+OlivineCafeTouristBrooklynGreetingText:
+	text "Hiya! I'm Brooklyn"
+	line "of Laurel City!"
+
+	para "My Fairy #mon"
+	line "are super cute."
+
+	para "Wanna see how"
+	line "tough they are?"
+	done
+
+OlivineCafeTouristBrooklynSeenText:
+	text "Don't you dare"
+	line "call us weak!"
+	done
+
+OlivineCafeTouristBrooklynAfterText:
+	text "Cute AND strong,"
+	line "that's my motto!"
+
+	para "You're not so bad"
+	line "yourself."
+	done
+
+OlivineCafeTouristRinjiText:
+	text "The forest bows"
+	line "to you."
+	done
+
+OlivineCafeTouristRinjiGreetingText:
+	text "I am Rinji, from"
+	line "Naljo's Heath"
+	cont "Village."
+
+	para "I tend a forest"
+	line "there. Ilex Forest"
+	cont "feels like home."
+
+	para "May I test your"
+	line "roots?"
+	done
+
+OlivineCafeTouristRinjiSeenText:
+	text "Grow, my friends."
+	done
+
+OlivineCafeTouristRinjiAfterText:
+	text "Strong trees bend"
+	line "in the wind."
+
+	para "Today, I learned"
+	line "to bend."
+	done
+
+OlivineCafeTouristEdisonText:
+	text "Hmph. The light"
+	line "wins this time."
+	done
+
+OlivineCafeTouristEdisonGreetingText:
+	text "…I'm Edison."
+	line "Torenia City."
+
+	para "My Gym is dark."
+	line "So are my #mon."
+
+	para "Are you afraid?"
+	done
+
+OlivineCafeTouristEdisonSeenText:
+	text "Lights out."
+	done
+
+OlivineCafeTouristEdisonAfterText:
+	text "The dark is not"
+	line "evil, you know."
+
+	para "It only hides what"
+	line "you fail to see."
+	done
+
+OlivineCafeTouristAndreText:
+	text "Hah! What a hit!"
+	done
+
+OlivineCafeTouristAndreGreetingText:
+	text "Ho there! Andre,"
+	line "of Phacelia Town!"
+
+	para "I meditate, eat,"
+	line "and fight. That's"
+	cont "all I need."
+
+	para "Care to spar?"
+	done
+
+OlivineCafeTouristAndreSeenText:
+	text "Come at me with"
+	line "all you've got!"
+	done
+
+OlivineCafeTouristAndreAfterText:
+	text "A good fight"
+	line "clears the mind."
+
+	para "Now, where's my"
+	line "second lunch?"
+	done
+
+OlivineCafeTouristAyakaText:
+	text "Gone, like smoke"
+	line "in the breeze…"
+	done
+
+OlivineCafeTouristAyakaGreetingText:
+	text "Oh? I'm Ayaka,"
+	line "from Acania Docks."
+
+	para "My Gym is full of"
+	line "gas and fog."
+
+	para "This sea air is"
+	line "far too clean."
+	cont "Shall we battle?"
+	done
+
+OlivineCafeTouristAyakaSeenText:
+	text "Try not to"
+	line "breathe in."
+	done
+
+OlivineCafeTouristAyakaAfterText:
+	text "You kept a clear"
+	line "head in the haze."
+
+	para "Not many people"
+	line "can do that."
+	done
+
+OlivineCafeTouristCadenceText:
+	text "You cut me off"
+	line "mid-solo!"
+	done
+
+OlivineCafeTouristCadenceGreetingText:
+	text "Hey, hey! I'm"
+	line "Cadence!"
+
+	para "I keep things loud"
+	line "on Saxifrage"
+	cont "Island, in Naljo!"
+
+	para "Ready for some"
+	line "noise?"
+	done
+
+OlivineCafeTouristCadenceSeenText:
+	text "One, two, crack"
+	line "that whip!"
+	done
+
+OlivineCafeTouristCadenceAfterText:
+	text "What a finale!"
+
+	para "My ears will be"
+	line "ringing for days."
+	done
+
+OlivineCafeTouristBruceText:
+	text "My calculations"
+	line "were off!"
+	done
+
+OlivineCafeTouristBruceGreetingText:
+	text "Ah, hello! Bruce,"
+	line "of Spurge City."
+
+	para "I study steel, the"
+	line "perfect material."
+
+	para "Would you help me"
+	line "stress-test it?"
+	done
+
+OlivineCafeTouristBruceSeenText:
+	text "Let the test"
+	line "begin!"
+	done
+
+OlivineCafeTouristBruceAfterText:
+	text "Even steel has a"
+	line "breaking point."
+
+	para "You found it."
+	line "Most impressive!"
+	done
+
+OlivineCafeTouristAdamText:
+	text "No way! I was so"
+	line "close!"
+	done
+
+OlivineCafeTouristAdamGreetingText:
+	text "Name's Adam. I"
+	line "came from Naljo."
+
+	para "I've got a rival"
+	line "to beat back home."
+
+	para "You look strong."
+	line "Battle me!"
+	done
+
+OlivineCafeTouristAdamSeenText:
+	text "I won't lose to"
+	line "anyone else!"
+	done
+
+OlivineCafeTouristAdamAfterText:
+	text "Tch. I've still"
+	line "got work to do."
+
+	para "Next time, you're"
+	line "going down!"
 	done
 
 OlivineCafeStrengthSailorScript:

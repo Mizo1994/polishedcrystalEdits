@@ -524,6 +524,33 @@ ScientistFPic: INCBIN "gfx/trainers/scientist_f.2bpp.lzp"
 SECTION "MaidPic", ROMX
 MaidPic: INCBIN "gfx/trainers/maid.2bpp.lzp"
 
+SECTION "JosiahPic", ROMX
+JosiahPic: INCBIN "gfx/trainers/josiah.2bpp.lzp"
+
+SECTION "BrooklynPic", ROMX
+BrooklynPic: INCBIN "gfx/trainers/brooklyn.2bpp.lzp"
+
+SECTION "RinjiPic", ROMX
+RinjiPic: INCBIN "gfx/trainers/rinji.2bpp.lzp"
+
+SECTION "EdisonPic", ROMX
+EdisonPic: INCBIN "gfx/trainers/edison.2bpp.lzp"
+
+SECTION "AndrePic", ROMX
+AndrePic: INCBIN "gfx/trainers/andre.2bpp.lzp"
+
+SECTION "AyakaPic", ROMX
+AyakaPic: INCBIN "gfx/trainers/ayaka.2bpp.lzp"
+
+SECTION "CadencePic", ROMX
+CadencePic: INCBIN "gfx/trainers/cadence.2bpp.lzp"
+
+SECTION "BrucePic", ROMX
+BrucePic: INCBIN "gfx/trainers/bruce.2bpp.lzp"
+
+SECTION "AdamPic", ROMX
+AdamPic: INCBIN "gfx/trainers/adam.2bpp.lzp"
+
 SECTION "HikariPic", ROMX
 HikariPic: INCBIN "gfx/trainers/hikari.2bpp.lzp"
 
