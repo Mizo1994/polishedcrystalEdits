@@ -843,6 +843,8 @@ InitGender:
 .CharacterPrompt:
 	db "Pick a character.@"
 
+DEF CHARACTER_PICKER_ROWS EQU 10 ; visible character names
+
 CharacterPicker:
 ; Prism-style character picker: Left/Right switches between the Boy and Girl
 ; lists, Up/Down picks a character in the list, and A confirms.
@@ -974,12 +976,24 @@ DrawCharacterPicker:
 	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 
-	; list box
+	; list box (the header sits on its top border, leaving ten rows for names)
 	hlcoord 0, 0
-	lb bc, 10, 8
+	lb bc, CHARACTER_PICKER_ROWS, 8
 	call TextboxBorder
 
 	call GetCharacterPickerPosition
+	; a longer list scrolls so that the cursor stays in the visible rows
+	ld a, e
+	sub CHARACTER_PICKER_ROWS - 1
+	jr nc, .got_scroll
+	xor a
+.got_scroll
+	ld c, a ; the first visible entry
+	ld b, 0
+	add hl, bc
+	ld a, e
+	sub c
+	ld e, a ; the cursor's row
 	push de
 	push hl
 
@@ -999,16 +1013,18 @@ DrawCharacterPicker:
 	ld d, [hl]
 	ld e, a
 .got_header
-	hlcoord 1, 1
+	hlcoord 1, 0
 	rst PlaceString
 
 	; character names
 	pop hl
-	decoord 2, 2
+	decoord 2, 1
+	ld b, CHARACTER_PICKER_ROWS
 .names_loop
 	ld a, [hli]
 	cp -1
 	jr z, .names_done
+	push bc
 	push hl
 	push de
 	; de = CharacterPickerNames + a * 8
@@ -1030,12 +1046,20 @@ DrawCharacterPicker:
 	ld d, h
 	ld e, l
 	pop hl
-	jr .names_loop
+	pop bc
+	dec b
+	jr nz, .names_loop
+	; more names below the visible rows?
+	ld a, [hl]
+	inc a
+	jr z, .names_done
+	hlcoord 8, CHARACTER_PICKER_ROWS + 1
+	ld [hl], '▼'
 
 .names_done
 	; cursor
 	pop de
-	hlcoord 1, 2
+	hlcoord 1, 1
 	ld bc, SCREEN_WIDTH
 	ld a, e
 	rst AddNTimes
@@ -1090,8 +1114,8 @@ DrawCharacterPicker:
 	dw .BoysString, .GirlsString, .BoysLockedString, .GirlsLockedString
 .BoysString:  db "◀ Boys ▶@"
 .GirlsString: db "◀ Girls▶@"
-.BoysLockedString:  db "  Boys@"
-.GirlsLockedString: db "  Girls@"
+.BoysLockedString:  db "Boys@"
+.GirlsLockedString: db "Girls@"
 
 CharacterPickerBoys:
 	db PLAYER_MALE
@@ -1102,6 +1126,11 @@ CharacterPickerBoys:
 	db PLAYER_MODEL_BOY4
 	db PLAYER_MODEL_BOY5
 	db PLAYER_MODEL_BOY6
+	db PLAYER_MODEL_BOY7
+	db PLAYER_MODEL_BOY8
+	db PLAYER_MODEL_BOY9
+	db PLAYER_MODEL_BOY10
+	db PLAYER_MODEL_BOY11
 	db -1 ; end
 
 CharacterPickerGirls:
@@ -1114,6 +1143,9 @@ CharacterPickerGirls:
 	db PLAYER_MODEL_GIRL4
 	db PLAYER_MODEL_GIRL5
 	db PLAYER_MODEL_GIRL6
+	db PLAYER_MODEL_GIRL7
+	db PLAYER_MODEL_GIRL8
+	db PLAYER_MODEL_GIRL9
 	db -1 ; end
 
 CharacterPickerNames:
@@ -1136,6 +1168,14 @@ CharacterPickerNames:
 	db "Model 8@" ; PLAYER_MODEL_GIRL5
 	db "Model 8@" ; PLAYER_MODEL_BOY6
 	db "Model 9@" ; PLAYER_MODEL_GIRL6
+	db "Model 9@" ; PLAYER_MODEL_BOY7
+	db "Model10@" ; PLAYER_MODEL_GIRL7
+	db "Model10@" ; PLAYER_MODEL_BOY8
+	db "Model11@" ; PLAYER_MODEL_GIRL8
+	db "Model11@" ; PLAYER_MODEL_BOY9
+	db "Model12@" ; PLAYER_MODEL_GIRL9
+	db "Model12@" ; PLAYER_MODEL_BOY10
+	db "Model13@" ; PLAYER_MODEL_BOY11
 	assert_table_length NUM_PLAYER_GENDERS
 
 DEF COLOR_LIST_ROWS EQU 9 ; visible list entries

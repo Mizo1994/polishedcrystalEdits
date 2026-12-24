@@ -28,7 +28,7 @@ if !DEF(MONOCHROME)
     ; DAWN
     RGB 31, 26, 07
     RGB 28, 08, 13
-rept NUM_PLAYER_MODELS / 2
+rept NUM_PLAYER_MODELS / 2 - 1
     ; MODEL_BOY* (same as CHRIS)
     RGB 13, 23, 00
     RGB 20, 21, 23
@@ -36,6 +36,11 @@ rept NUM_PLAYER_MODELS / 2
     RGB 31, 26, 07
     RGB 31, 16, 19
 endr
+    ; MODEL_BOY10 and MODEL_BOY11 (same as CHRIS)
+    RGB 13, 23, 00
+    RGB 20, 21, 23
+    RGB 13, 23, 00
+    RGB 20, 21, 23
 else
 rept NUM_SPECIAL_ITEMS + NUM_PLAYER_GENDERS - 1
 	MONOCHROME_RGB_TWO

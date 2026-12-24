@@ -185,4 +185,12 @@ TrainerGroups:
 	dba ModelGirl5Group
 	dba ModelBoy6Group
 	dba ModelGirl6Group
+	dba ModelBoy7Group
+	dba ModelGirl7Group
+	dba ModelBoy8Group
+	dba ModelGirl8Group
+	dba ModelBoy9Group
+	dba ModelGirl9Group
+	dba ModelBoy10Group
+	dba ModelBoy11Group
 	assert_table_length NUM_TRAINER_CLASSES

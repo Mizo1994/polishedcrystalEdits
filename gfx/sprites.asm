@@ -829,3 +829,99 @@ ModelGirl6SurfSpriteGFX:: INCBIN "gfx/sprites/model_girl6_surf.2bpp.lzp"
 
 SECTION "ModelGirl6RunSpriteGFX", ROMX
 ModelGirl6RunSpriteGFX:: INCBIN "gfx/sprites/model_girl6_run.2bpp.lzp"
+
+SECTION "ModelBoy7SpriteGFX", ROMX
+ModelBoy7SpriteGFX:: INCBIN "gfx/sprites/model_boy7.2bpp.lzp"
+
+SECTION "ModelBoy7BikeSpriteGFX", ROMX
+ModelBoy7BikeSpriteGFX:: INCBIN "gfx/sprites/model_boy7_bike.2bpp.lzp"
+
+SECTION "ModelBoy7SurfSpriteGFX", ROMX
+ModelBoy7SurfSpriteGFX:: INCBIN "gfx/sprites/model_boy7_surf.2bpp.lzp"
+
+SECTION "ModelBoy7RunSpriteGFX", ROMX
+ModelBoy7RunSpriteGFX:: INCBIN "gfx/sprites/model_boy7_run.2bpp.lzp"
+
+SECTION "ModelGirl7SpriteGFX", ROMX
+ModelGirl7SpriteGFX:: INCBIN "gfx/sprites/model_girl7.2bpp.lzp"
+
+SECTION "ModelGirl7BikeSpriteGFX", ROMX
+ModelGirl7BikeSpriteGFX:: INCBIN "gfx/sprites/model_girl7_bike.2bpp.lzp"
+
+SECTION "ModelGirl7SurfSpriteGFX", ROMX
+ModelGirl7SurfSpriteGFX:: INCBIN "gfx/sprites/model_girl7_surf.2bpp.lzp"
+
+SECTION "ModelGirl7RunSpriteGFX", ROMX
+ModelGirl7RunSpriteGFX:: INCBIN "gfx/sprites/model_girl7_run.2bpp.lzp"
+
+SECTION "ModelGirl8SpriteGFX", ROMX
+ModelGirl8SpriteGFX:: INCBIN "gfx/sprites/model_girl8.2bpp.lzp"
+
+SECTION "ModelGirl8BikeSpriteGFX", ROMX
+ModelGirl8BikeSpriteGFX:: INCBIN "gfx/sprites/model_girl8_bike.2bpp.lzp"
+
+SECTION "ModelGirl8SurfSpriteGFX", ROMX
+ModelGirl8SurfSpriteGFX:: INCBIN "gfx/sprites/model_girl8_surf.2bpp.lzp"
+
+SECTION "ModelGirl8RunSpriteGFX", ROMX
+ModelGirl8RunSpriteGFX:: INCBIN "gfx/sprites/model_girl8_run.2bpp.lzp"
+
+SECTION "ModelBoy8SpriteGFX", ROMX
+ModelBoy8SpriteGFX:: INCBIN "gfx/sprites/model_boy8.2bpp.lzp"
+
+SECTION "ModelBoy8BikeSpriteGFX", ROMX
+ModelBoy8BikeSpriteGFX:: INCBIN "gfx/sprites/model_boy8_bike.2bpp.lzp"
+
+SECTION "ModelBoy8SurfSpriteGFX", ROMX
+ModelBoy8SurfSpriteGFX:: INCBIN "gfx/sprites/model_boy8_surf.2bpp.lzp"
+
+SECTION "ModelBoy8RunSpriteGFX", ROMX
+ModelBoy8RunSpriteGFX:: INCBIN "gfx/sprites/model_boy8_run.2bpp.lzp"
+
+SECTION "ModelBoy9SpriteGFX", ROMX
+ModelBoy9SpriteGFX:: INCBIN "gfx/sprites/model_boy9.2bpp.lzp"
+
+SECTION "ModelBoy9BikeSpriteGFX", ROMX
+ModelBoy9BikeSpriteGFX:: INCBIN "gfx/sprites/model_boy9_bike.2bpp.lzp"
+
+SECTION "ModelBoy9SurfSpriteGFX", ROMX
+ModelBoy9SurfSpriteGFX:: INCBIN "gfx/sprites/model_boy9_surf.2bpp.lzp"
+
+SECTION "ModelBoy9RunSpriteGFX", ROMX
+ModelBoy9RunSpriteGFX:: INCBIN "gfx/sprites/model_boy9_run.2bpp.lzp"
+
+SECTION "ModelGirl9SpriteGFX", ROMX
+ModelGirl9SpriteGFX:: INCBIN "gfx/sprites/model_girl9.2bpp.lzp"
+
+SECTION "ModelGirl9BikeSpriteGFX", ROMX
+ModelGirl9BikeSpriteGFX:: INCBIN "gfx/sprites/model_girl9_bike.2bpp.lzp"
+
+SECTION "ModelGirl9SurfSpriteGFX", ROMX
+ModelGirl9SurfSpriteGFX:: INCBIN "gfx/sprites/model_girl9_surf.2bpp.lzp"
+
+SECTION "ModelGirl9RunSpriteGFX", ROMX
+ModelGirl9RunSpriteGFX:: INCBIN "gfx/sprites/model_girl9_run.2bpp.lzp"
+
+SECTION "ModelBoy10SpriteGFX", ROMX
+ModelBoy10SpriteGFX:: INCBIN "gfx/sprites/model_boy10.2bpp.lzp"
+
+SECTION "ModelBoy10BikeSpriteGFX", ROMX
+ModelBoy10BikeSpriteGFX:: INCBIN "gfx/sprites/model_boy10_bike.2bpp.lzp"
+
+SECTION "ModelBoy10SurfSpriteGFX", ROMX
+ModelBoy10SurfSpriteGFX:: INCBIN "gfx/sprites/model_boy10_surf.2bpp.lzp"
+
+SECTION "ModelBoy10RunSpriteGFX", ROMX
+ModelBoy10RunSpriteGFX:: INCBIN "gfx/sprites/model_boy10_run.2bpp.lzp"
+
+SECTION "ModelBoy11SpriteGFX", ROMX
+ModelBoy11SpriteGFX:: INCBIN "gfx/sprites/model_boy11.2bpp.lzp"
+
+SECTION "ModelBoy11BikeSpriteGFX", ROMX
+ModelBoy11BikeSpriteGFX:: INCBIN "gfx/sprites/model_boy11_bike.2bpp.lzp"
+
+SECTION "ModelBoy11SurfSpriteGFX", ROMX
+ModelBoy11SurfSpriteGFX:: INCBIN "gfx/sprites/model_boy11_surf.2bpp.lzp"
+
+SECTION "ModelBoy11RunSpriteGFX", ROMX
+ModelBoy11RunSpriteGFX:: INCBIN "gfx/sprites/model_boy11_run.2bpp.lzp"
