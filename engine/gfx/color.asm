@@ -620,9 +620,6 @@ MACRO backpic_palette
 ENDM
 
 .BackpicPalettePointers:
-	backpic_palette GrookeyPalettes, GrookeyBackpicPalettes
-	backpic_palette ThwackeyPalettes, ThwackeyBackpicPalettes
-	backpic_palette RillaboomPalettes, RillaboomBackpicPalettes
 	backpic_palette LittenPalettes, LittenBackpicPalettes
 	backpic_palette MetagrossPalettes, MetagrossBackpicPalettes
 	dw 0
