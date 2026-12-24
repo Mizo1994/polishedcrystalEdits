@@ -1698,6 +1698,9 @@ MoveStatVariants:
 	db POWER_GEM
 	dw RevelationDanceGhostUsers
 	db GHOST, 0
+	db POWER_GEM
+	dw RevelationDanceFairyUsers
+	db FAIRY, 0
 	db WING_ATTACK
 	dw CovetUsers
 	db FAIRY, 0
@@ -5104,6 +5107,9 @@ CheckBattleAnimSubstitution::
 	call .check_species_list
 	ld de, ANIM_REVELATION_DANCE_GHOST
 	ld hl, RevelationDanceGhostUsers
+	call .check_species_list
+	ld de, ANIM_REVELATION_DANCE_FAIRY
+	ld hl, RevelationDanceFairyUsers
 	jp .check_species_list
 .not_power_gem
 	cp WING_ATTACK

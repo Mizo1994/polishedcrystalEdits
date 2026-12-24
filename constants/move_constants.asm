@@ -431,6 +431,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_REVELATION_DANCE_ELECTRIC ; "
 	const ANIM_REVELATION_DANCE_PSYCHIC  ; "
 	const ANIM_REVELATION_DANCE_GHOST    ; "
+	const ANIM_REVELATION_DANCE_FAIRY    ; "
 	const ANIM_FEATHER_DANCE      ; (Charm move ID, Feather Dance users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 

@@ -426,6 +426,7 @@ endc
 	fardw2 BattleAnim2_RevelationDanceElectric
 	fardw2 BattleAnim2_RevelationDancePsychic
 	fardw2 BattleAnim2_RevelationDanceGhost
+	fardw2 BattleAnim2_RevelationDanceFairy
 	fardw2 BattleAnim2_FeatherDance
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp

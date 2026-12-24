@@ -5382,6 +5382,7 @@ endc
 	learnset 36, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	learnset 38, TRICK ; Strength Sap (egg or TM move of its line)
 	learnset 39, GROWTH_WORK_UP ; Quiver Dance → Growth
+	learnset 41, POWER_GEM ; Revelation Dance (non-canon)
 	learnset 44, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	learnset 47, FEINT_ATTACK ; Flower Trick (non-canon)
 	learnset 49, MOONBLAST ; Petal Blizzard → Gloom move

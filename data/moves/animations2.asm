@@ -6101,6 +6101,48 @@ BattleAnim2_RevelationDanceGhost:
 	anim_wait 24
 	anim_ret
 
+BattleAnim2_RevelationDanceFairy:
+	; Bellossom's Revelation Dance bursts into petals and pink glimmers
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_PINK ; the sparkles and glimmers
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_PINK ; the petals
+	anim_4gfx ANIM_GFX_SPOTLIGHT, ANIM_GFX_SPEED, ANIM_GFX_PETALS, ANIM_GFX_SHINE
+	anim_call BattleAnim2_RevelationDance
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $3, $0
+	anim_sound 0, 1, SFX_SWEET_SCENT
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 56, $28
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 56, $5c
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 56, $10
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 56, $e8
+	anim_wait 6
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 56, $9c
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 56, $d0
+	anim_wait 6
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER_RED, 136, 56, $0
+	anim_wait 9
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER_RED, 118, 42, $0
+	anim_wait 9
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 56, $28
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 56, $10
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 56, $e8
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER_RED, 154, 66, $0
+	anim_wait 9
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER_RED, 150, 38, $0
+	anim_wait 9
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 56, $5c
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 56, $9c
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 136, 56, $d0
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER_RED, 120, 68, $0
+	anim_wait 9
+	anim_wait 32
+	anim_incbgeffect ANIM_BG_DUSK_OVERLAY
+	anim_wait 24
+	anim_ret
+
 BattleAnim2_RevelationDance:
 	; The part that every style shares: the lights go down, a spotlight falls on the
 	; user, and it sways through a slow dance as sparkles in the color of its type
