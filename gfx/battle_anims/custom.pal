@@ -435,6 +435,11 @@ if !DEF(MONOCHROME)
 	RGB 31, 29, 31
 	RGB 29, 19, 31
 	RGB 19, 12, 30
+; evil eyes (red with yellow irises)
+	RGB 31, 31, 31
+	RGB 31, 28, 10
+	RGB 30, 02, 02
+	RGB 05, 00, 00
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR

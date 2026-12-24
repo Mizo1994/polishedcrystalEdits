@@ -1231,8 +1231,8 @@ SparklingAriaDescription:
 	done
 
 KowtowCleaveDescription:
-	text "Bows and slashes."
-	next "Never misses."
+	text "A deadly slash that"
+	next "never misses."
 	done
 
 FlowerTrickDescription:

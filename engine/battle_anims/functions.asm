@@ -153,6 +153,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_SeanceSummon
 	dw BattleAnimFunction_SeanceFlame
 	dw BattleAnimFunction_MagusRobe
+	dw BattleAnimFunction_EvilEyes
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -6052,3 +6053,17 @@ BattleAnimFunction_MagusRobe:
 	add hl, bc
 	ld [hl], a
 	ret
+
+DEF EVIL_EYES_FRAME EQU 28
+
+BattleAnimFunction_EvilEyes:
+; Only picks the frames, since no frameset IDs are left
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .init
+	dw DoNothing
+
+.init
+	ld a, EVIL_EYES_FRAME
+	call BattleAnim_ForceFrame
+	jmp BattleAnim_IncAnonJumptableIndex

@@ -132,6 +132,11 @@ LoadBattleAnimGFX:
 	ld a, l
 	or h ; NULL means it's a poke ball
 	call z, .GetBall
+	bit 7, h ; marks the second bank
+	jr z, .got_bank
+	res 7, h
+	ld b, BANK("Battle Anim Graphics 2")
+.got_bank
 	pop de
 	push bc
 	call DecompressRequest2bpp

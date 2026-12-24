@@ -4943,25 +4943,16 @@ BattleAnim2_FlowerTrick:
 	anim_ret
 
 BattleAnim2_KowtowCleave:
-	; Rage's slot for Kowtow Cleave users: night falls and the user bows
-	; low, as if giving in, then springs up and cleaves the target twice with the
-	; blade on its head
+	; Rage's slot for Kowtow Cleave users: night falls and a pair of evil eyes opens
+	; over the user, then it cleaves the target twice with the blade on its head
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_THROAT_CHOP
-	anim_2gfx ANIM_GFX_CUT, ANIM_GFX_HIT
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_EVIL_EYES
+	anim_3gfx ANIM_GFX_CUT, ANIM_GFX_HIT, ANIM_GFX_EVIL_EYES
 	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
-	anim_wait 16
-	; the target shares a row with the bowing lines, so it is kept in place as objects
-	anim_battlergfx_2row
-	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, BG_EFFECT_TARGET, $0
-	anim_wait 6
-	anim_sound 0, 0, SFX_CURSE
-	anim_bgeffect ANIM_BG_SQUASH_MON, $0, BG_EFFECT_USER, $6
-	anim_wait 44
-	anim_incbgeffect ANIM_BG_SQUASH_MON
-	anim_wait 1
-	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_TARGET, $0
-	anim_wait 4
-	anim_clearobjs
+	anim_wait 28
+	anim_sound 0, 0, SFX_MEAN_LOOK
+	anim_obj ANIM_OBJ_EVIL_EYES, 53, 72, $0
+	anim_wait 72
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
 	anim_sound 0, 1, SFX_CUT
 	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 152, 40, $0
