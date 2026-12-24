@@ -113,6 +113,14 @@ OlivineCafeTourists:
 	cafe_tourist NALJO_CADENCE, CADENCE1, SPRITE_CADENCE, Cadence
 	cafe_tourist NALJO_BRUCE, BRUCE1, SPRITE_BRUCE, Bruce
 	cafe_tourist NALJO_ADAM, ADAM1, SPRITE_ADAM, Adam
+	cafe_tourist FOREIGN_GRIFFIN, GRIFFIN1, SPRITE_GRIFFIN, Griffin
+	cafe_tourist FOREIGN_KIRA, KIRA1, SPRITE_KIRA, Kira
+	cafe_tourist FOREIGN_SIMON, SIMON1, SPRITE_SIMON, Simon
+	cafe_tourist FOREIGN_MIKO, MIKO1, SPRITE_MIKO, Miko
+	cafe_tourist FOREIGN_ROBIN, ROBIN1, SPRITE_ROBIN, Robin
+	cafe_tourist CANDELA, CANDELA2, SPRITE_CANDELA, Candela
+	cafe_tourist BLANCHE, BLANCHE2, SPRITE_BLANCHE, Blanche
+	cafe_tourist SPARK_T, SPARK2, SPRITE_SPARK, Spark
 DEF NUM_OLIVINE_CAFE_TOURISTS EQU (@ - OlivineCafeTourists) / CAFE_TOURIST_ENTRY_SIZE
 
 DEF CAFE_TOURIST_DAY_START   EQU 5  ; 5 AM
@@ -1201,6 +1209,243 @@ OlivineCafeTouristAdamAfterText:
 
 	para "Next time, you're"
 	line "going down!"
+	done
+
+OlivineCafeTouristGriffinText:
+	text "Fascinating! I"
+	line "must note this."
+	done
+
+OlivineCafeTouristGriffinGreetingText:
+	text "Good day. I'm"
+	line "Griffin, a trainer"
+	cont "and researcher."
+
+	para "I revive fossils"
+	line "and study #mon"
+	cont "made by people."
+
+	para "Care to be my"
+	line "test subject?"
+	done
+
+OlivineCafeTouristGriffinSeenText:
+	text "The experiment"
+	line "begins now!"
+	done
+
+OlivineCafeTouristGriffinAfterText:
+	text "My theory was"
+	line "wrong. Wonderful!"
+
+	para "That means there's"
+	line "more to learn."
+	done
+
+OlivineCafeTouristKiraText:
+	text "Whoa! Wiped out!"
+	done
+
+OlivineCafeTouristKiraGreetingText:
+	text "Hey! I'm Kira!"
+
+	para "I swim, I surf,"
+	line "and I battle on"
+	cont "every coast."
+
+	para "Olivine has great"
+	line "waves! Wanna go"
+	cont "a round?"
+	done
+
+OlivineCafeTouristKiraSeenText:
+	text "Here comes the"
+	line "big wave!"
+	done
+
+OlivineCafeTouristKiraAfterText:
+	text "You ride out any"
+	line "storm, huh?"
+
+	para "Come swim with me"
+	line "sometime!"
+	done
+
+OlivineCafeTouristSimonText:
+	text "Heh. You cleaned"
+	line "me out, friend."
+	done
+
+OlivineCafeTouristSimonGreetingText:
+	text "Name's Simon. I"
+	line "travel light."
+
+	para "One suit, one bag,"
+	line "and six partners"
+	cont "from the desert."
+
+	para "How about a deal?"
+	line "We battle!"
+	done
+
+OlivineCafeTouristSimonSeenText:
+	text "Feel the ground"
+	line "shake, friend!"
+	done
+
+OlivineCafeTouristSimonAfterText:
+	text "Good deals make"
+	line "good friends."
+
+	para "See you down the"
+	line "road."
+	done
+
+OlivineCafeTouristMikoText:
+	text "The spirits have"
+	line "spoken…"
+	done
+
+OlivineCafeTouristMikoGreetingText:
+	text "Welcome. I am"
+	line "Miko. I serve at"
+	cont "a distant shrine."
+
+	para "Spirits led me to"
+	line "this harbor."
+
+	para "They wish to see"
+	line "you battle."
+	done
+
+OlivineCafeTouristMikoSeenText:
+	text "Spirits, lend me"
+	line "your strength."
+	done
+
+OlivineCafeTouristMikoAfterText:
+	text "The spirits smile"
+	line "on you."
+
+	para "May your journey"
+	line "be a safe one."
+	done
+
+OlivineCafeTouristRobinText:
+	text "Well fought! I'm"
+	line "so proud of you!"
+	done
+
+OlivineCafeTouristRobinGreetingText:
+	text "Hi there! I'm"
+	line "Robin."
+
+	para "I've raised my"
+	line "#mon with lots"
+	cont "of love."
+
+	para "Kind doesn't mean"
+	line "weak, though."
+	cont "Let's battle!"
+	done
+
+OlivineCafeTouristRobinSeenText:
+	text "Okay, everyone!"
+	line "Best behavior!"
+	done
+
+OlivineCafeTouristRobinAfterText:
+	text "Did you eat today?"
+	line "Did your #mon?"
+
+	para "Take good care of"
+	line "each other!"
+	done
+
+OlivineCafeTouristCandelaText:
+	text "Your fire burns"
+	line "brighter!"
+	done
+
+OlivineCafeTouristCandelaGreetingText:
+	text "I'm Candela!"
+
+	para "I came to Olivine"
+	line "looking for strong"
+	cont "trainers."
+
+	para "Show me your"
+	line "passion!"
+	done
+
+OlivineCafeTouristCandelaSeenText:
+	text "No holding back!"
+	done
+
+OlivineCafeTouristCandelaAfterText:
+	text "That's the spirit"
+	line "I like to see!"
+
+	para "Keep training, and"
+	line "burn bright!"
+	done
+
+OlivineCafeTouristBlancheText:
+	text "My analysis was"
+	line "incomplete."
+	done
+
+OlivineCafeTouristBlancheGreetingText:
+	text "I am Blanche."
+
+	para "I am studying how"
+	line "#mon evolve in"
+	cont "this region."
+
+	para "A battle would be"
+	line "useful data."
+	done
+
+OlivineCafeTouristBlancheSeenText:
+	text "Stay calm, and"
+	line "watch closely."
+	done
+
+OlivineCafeTouristBlancheAfterText:
+	text "You act with a"
+	line "clear mind."
+
+	para "Wisdom like that"
+	line "is rare."
+	done
+
+OlivineCafeTouristSparkText:
+	text "Ha! My instincts"
+	line "failed me!"
+	done
+
+OlivineCafeTouristSparkGreetingText:
+	text "Hey! The name's"
+	line "Spark!"
+
+	para "I had a feeling"
+	line "I'd meet someone"
+	cont "cool here."
+
+	para "Trust your gut and"
+	line "battle me!"
+	done
+
+OlivineCafeTouristSparkSeenText:
+	text "Let's go with the"
+	line "flow!"
+	done
+
+OlivineCafeTouristSparkAfterText:
+	text "That was a blast!"
+
+	para "My team had fun,"
+	line "and so did I!"
 	done
 
 OlivineCafeStrengthSailorScript:

@@ -6,8 +6,8 @@
 	const SPRITE_CHRIS_BIKE ; 02
 	const SPRITE_CHRIS_SURF ; 03
 	const SPRITE_KRIS ; 04
-	const SPRITE_KRIS_BIKE ; 05
-	const SPRITE_KRIS_SURF ; 06
+	const SPRITE_GRIFFIN ; 05
+	const SPRITE_KIRA ; 06
 	const SPRITE_MOM ; 07
 	const SPRITE_DAD ; 08
 	const SPRITE_LYRA ; 09
@@ -240,6 +240,9 @@ DEF SPRITE_PLAYER_GFX EQU const_value
 	const SPRITE_PLAYER_BIKE ; e9
 	const SPRITE_PLAYER_SURF ; ea
 DEF NUM_PLAYER_GFX_SPRITES EQU const_value - SPRITE_PLAYER_GFX
+	const SPRITE_SIMON ; eb
+	const SPRITE_MIKO ; ec
+	const SPRITE_ROBIN ; ed
 DEF NUM_OVERWORLD_SPRITES EQU const_value - 1
 
 ; special GetMonSprite values (see engine/overworld/overworld.asm)

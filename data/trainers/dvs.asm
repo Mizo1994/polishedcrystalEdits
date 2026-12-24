@@ -181,6 +181,11 @@ TrainerClassDVsAndPersonality:
 	db 252, PERFECT_DVS,   FEMALE ; cadence
 	db 252, PERFECT_DVS,   MALE   ; bruce
 	db 252, PERFECT_DVS,   MALE   ; adam
+	db 252, PERFECT_DVS,   MALE   ; griffin
+	db 252, PERFECT_DVS,   FEMALE ; kira
+	db 252, PERFECT_DVS,   MALE   ; simon
+	db 252, PERFECT_DVS,   FEMALE ; miko
+	db 252, PERFECT_DVS,   FEMALE ; robin
 	db 252, PERFECT_DVS,   FEMALE ; hikari
 	db 252, PERFECT_DVS,   MALE   ; model_boy1
 	db 252, PERFECT_DVS,   FEMALE ; model_girl1

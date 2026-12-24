@@ -178,6 +178,11 @@ TrainerClassNames::
 	li "Leader"           ; NALJO_CADENCE
 	li "Leader"           ; NALJO_BRUCE
 	li "<PK><MN> Trainer" ; NALJO_ADAM
+	li "<PK><MN> Trainer" ; FOREIGN_GRIFFIN
+	li "<PK><MN> Trainer" ; FOREIGN_KIRA
+	li "<PK><MN> Trainer" ; FOREIGN_SIMON
+	li "<PK><MN> Trainer" ; FOREIGN_MIKO
+	li "<PK><MN> Trainer" ; FOREIGN_ROBIN
 	li "<PK><MN> Trainer" ; HIKARI
 	li "<PK><MN> Trainer" ; MODEL_BOY1
 	li "<PK><MN> Trainer" ; MODEL_GIRL1

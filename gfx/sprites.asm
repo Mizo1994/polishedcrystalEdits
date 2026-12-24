@@ -964,3 +964,18 @@ BruceSpriteGFX:: INCBIN "gfx/sprites/bruce.2bpp.lzp"
 
 SECTION "AdamSpriteGFX", ROMX
 AdamSpriteGFX:: INCBIN "gfx/sprites/adam.2bpp.lzp"
+
+SECTION "GriffinSpriteGFX", ROMX
+GriffinSpriteGFX:: INCBIN "gfx/sprites/griffin.2bpp.lzp"
+
+SECTION "KiraSpriteGFX", ROMX
+KiraSpriteGFX:: INCBIN "gfx/sprites/kira.2bpp.lzp"
+
+SECTION "SimonSpriteGFX", ROMX
+SimonSpriteGFX:: INCBIN "gfx/sprites/simon.2bpp.lzp"
+
+SECTION "MikoSpriteGFX", ROMX
+MikoSpriteGFX:: INCBIN "gfx/sprites/miko.2bpp.lzp"
+
+SECTION "RobinSpriteGFX", ROMX
+RobinSpriteGFX:: INCBIN "gfx/sprites/robin.2bpp.lzp"

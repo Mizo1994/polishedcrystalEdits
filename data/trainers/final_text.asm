@@ -116,7 +116,7 @@ FinalText_SinglePhrases:
 	rept 20 ; Olivine Cafe tourist classes (ACE_TRAINER_U_M to MAID)
 		dw NULL
 	endr
-	rept 9 ; special foreign trainers (NALJO_JOSIAH to NALJO_ADAM)
+	rept 14 ; special foreign trainers (NALJO_JOSIAH to FOREIGN_ROBIN)
 		dw NULL
 	endr
 	dw HikariFinalPkmnText
