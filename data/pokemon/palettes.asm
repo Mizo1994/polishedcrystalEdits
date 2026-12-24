@@ -603,6 +603,7 @@ INCLUDE "gfx/pokemon/beldum/normal.pal"
 INCLUDE "gfx/pokemon/beldum/shiny.pal"
 INCLUDE "gfx/pokemon/metang/normal.pal"
 INCLUDE "gfx/pokemon/metang/shiny.pal"
+MetagrossPalettes:
 INCLUDE "gfx/pokemon/metagross/normal.pal"
 INCLUDE "gfx/pokemon/metagross/shiny.pal"
 INCLUDE "gfx/pokemon/gible/normal.pal"
@@ -651,6 +652,7 @@ INCLUDE "gfx/pokemon/glimmet/normal.pal"
 INCLUDE "gfx/pokemon/glimmet/shiny.pal"
 INCLUDE "gfx/pokemon/glimmora/normal.pal"
 INCLUDE "gfx/pokemon/glimmora/shiny.pal"
+LittenPalettes:
 INCLUDE "gfx/pokemon/litten/normal.pal"
 INCLUDE "gfx/pokemon/litten/shiny.pal"
 INCLUDE "gfx/pokemon/torracat/normal.pal"
@@ -989,10 +991,13 @@ INCLUDE "gfx/pokemon/floragato/normal.pal"
 INCLUDE "gfx/pokemon/floragato/shiny.pal"
 INCLUDE "gfx/pokemon/meowscarada/normal.pal"
 INCLUDE "gfx/pokemon/meowscarada/shiny.pal"
+GrookeyPalettes:
 INCLUDE "gfx/pokemon/grookey/normal.pal"
 INCLUDE "gfx/pokemon/grookey/shiny.pal"
+ThwackeyPalettes:
 INCLUDE "gfx/pokemon/thwackey/normal.pal"
 INCLUDE "gfx/pokemon/thwackey/shiny.pal"
+RillaboomPalettes:
 INCLUDE "gfx/pokemon/rillaboom/normal.pal"
 INCLUDE "gfx/pokemon/rillaboom/shiny.pal"
 INCLUDE "gfx/pokemon/fuecoco/normal.pal"
@@ -1176,4 +1181,28 @@ if DEF(MONOCHROME)
 else
 INCLUDE "gfx/pokemon/eevee_female/normal.pal"
 INCLUDE "gfx/pokemon/eevee_female/shiny.pal"
+endc
+
+BackpicPalettes: ; see GetMonBackpicPalettePointer
+if DEF(MONOCHROME)
+rept 5
+	MONOCHROME_RGB_TWO
+	MONOCHROME_RGB_TWO
+endr
+else
+GrookeyBackpicPalettes:
+INCLUDE "gfx/pokemon/grookey/back_normal.pal"
+INCLUDE "gfx/pokemon/grookey/back_shiny.pal"
+ThwackeyBackpicPalettes:
+INCLUDE "gfx/pokemon/thwackey/back_normal.pal"
+INCLUDE "gfx/pokemon/thwackey/back_shiny.pal"
+RillaboomBackpicPalettes:
+INCLUDE "gfx/pokemon/rillaboom/back_normal.pal"
+INCLUDE "gfx/pokemon/rillaboom/back_shiny.pal"
+LittenBackpicPalettes:
+INCLUDE "gfx/pokemon/litten/back_normal.pal"
+INCLUDE "gfx/pokemon/litten/back_shiny.pal"
+MetagrossBackpicPalettes:
+INCLUDE "gfx/pokemon/metagross/back_normal.pal"
+INCLUDE "gfx/pokemon/metagross/back_shiny.pal"
 endc

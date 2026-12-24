@@ -32,4 +32,5 @@
 	const CGB_READ_MAIL
 	const CGB_FLY_MAP
 	const CGB_NEW_DIPLOMA
+	const CGB_MON_BACKPIC_PALS
 DEF NUM_CGB_LAYOUTS EQU const_value
