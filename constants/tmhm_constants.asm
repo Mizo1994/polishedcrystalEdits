@@ -10,6 +10,10 @@ MACRO add_tmnum
 	DEF __tmhm_value__ += 1
 ENDM
 
+; For a TM of a shared move slot, only list it in the base stats of Pokemon that
+; use the slot's original move, never of variant users (see MoveNameVariants).
+; TM70 is the exception: it is Flash, so only FlashUsers get it. Tutors may teach
+; variants.
 MACRO add_tm
 	if !DEF(TM01)
 		DEF TM01 = const_value
@@ -94,7 +98,7 @@ endc
 	add_tm SMOKESCREEN_FLASH ; $45
 	add_tm STONE_EDGE   ; $46
 	add_tm VOLT_SWITCH  ; $47
-	add_tm SHOCKWAVE    ; $48
+	add_tm THUNDER_WAVE_GLARE_STUN_SPORE ; $48
 	add_tm GYRO_BALL    ; $49
 	add_tm SWORDS_DANCE ; $4a
 DEF NUM_TMS = __tmhm_value__ - 1

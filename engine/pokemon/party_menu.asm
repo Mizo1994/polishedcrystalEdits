@@ -835,16 +835,8 @@ PlacePartyMonTMHMCompatibility:
 	jr nz, .knows_move_loop
 	pop hl
 
-.check_learnable
 	; check if move is learnable if not already known
-	ld a, [hl]
-	ld [wCurPartySpecies], a
-	ld bc, MON_FORM - MON_SPECIES
-	add hl, bc
-	ld a, [hl]
-	and SPECIESFORM_MASK
-	ld [wCurForm], a
-	farcall CanLearnTMHMMove
+	call .CheckLearnable
 	pop hl
 	call .PlaceAbleNotAble
 	rst PlaceString
@@ -870,11 +862,33 @@ PlacePartyMonTMHMCompatibility:
 	pop hl
 	; a move in a shared slot only counts as "learned" if this Pokemon could
 	; learn this TM/tutor's version of it (e.g. Smokescreen is not Flash)
-	jr c, .check_learnable
+	jr nc, .learned
+	call .CheckLearnable
+	ld a, c
+	and a
+	jr nz, .learned
+	pop hl
+	ld de, .string_not_able
+	rst PlaceString
+	jr .next
+
+.learned
 	pop hl
 	ld de, .string_learned
 	rst PlaceString
 	jr .next
+
+.CheckLearnable:
+; input: hl = party mon species
+; output: c = nonzero if it can learn the TM or tutor move
+	ld a, [hl]
+	ld [wCurPartySpecies], a
+	ld bc, MON_FORM - MON_SPECIES
+	add hl, bc
+	ld a, [hl]
+	and SPECIESFORM_MASK
+	ld [wCurForm], a
+	farjp CanLearnTMHMMove
 
 .PlaceAbleNotAble:
 	ld a, c
@@ -905,12 +919,23 @@ SharedSlotTMHMMoves:
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	db DRAGON_PULSE_POLLEN_PUFF
 	db SMOKESCREEN_FLASH
+	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db AGILITY_ROCK_POLISH
 	db DEFENSE_CURL_WITHDRAW_HARDEN
 	db FIRE_PUNCH_FIRE_FANG
 	db ICE_PUNCH_ICE_FANG
 	db SEISMIC_TOSS_NIGHT_SHADE
 	db THUNDERPUNCH_THUNDER_FANG
+	db ROAR_SPELLBIND
+	db BULK_UP
+	db SUNNY_DAY
+	db FLASH_CANNON
+	db FLAMETHROWER
+	db ROOST
+	db SCALD
+	db DREAM_EATER
+	db IRON_HEAD_HYPER_FANG
+	db ZAP_CANNON_LIGHT_OF_RUIN
 	db GIGA_DRAIN_PARABOLIC_CHARGE
 	db TRICK
 	db -1

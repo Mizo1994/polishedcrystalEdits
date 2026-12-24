@@ -73,7 +73,7 @@ TMHMMoves:
 	db SMOKESCREEN_FLASH ; TM70 (Sprout Tower)
 	db STONE_EDGE   ; TM71 (Blue)
 	db VOLT_SWITCH  ; TM72 (Route 10)
-	db SHOCKWAVE    ; TM73 (Rock Tunnel)
+	db THUNDER_WAVE_GLARE_STUN_SPORE ; TM73 (Rock Tunnel)
 	db GYRO_BALL    ; TM74 (Magnet Tunnel)
 	db SWORDS_DANCE ; TM75 (Celadon Dept. Store)
 	assert_table_length NUM_TMS
