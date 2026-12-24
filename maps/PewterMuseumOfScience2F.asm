@@ -66,9 +66,9 @@ Museum2FTutorSeismicTossScript:
 	takeitem SILVER_LEAF
 	jumpthisopenedtext
 
-	text "Now your #mon"
-	line "knows how to use"
-	cont "Seismic Toss!"
+	text "There! Your #-"
+	line "mon has learned"
+	cont "its new move!"
 	done
 
 Museum2FMoonStoneSignpostScript:
@@ -163,15 +163,20 @@ Text_Museum2FTutorSeismicToss:
 	text "I can teach your"
 	line "#mon to use"
 
-	para "Seismic Toss for"
-	line "one Silver Leaf."
+	para "Seismic Toss or"
+	line "Night Shade for"
+	cont "one Silver Leaf."
+
+	para "Which one it can"
+	line "learn depends on"
+	cont "the #mon."
 	done
 
 
 Text_Museum2FTutorQuestion:
 	text "Should I teach"
-	line "your #mon"
-	cont "Seismic Toss?"
+	line "your #mon one"
+	cont "of those moves?"
 	done
 
 

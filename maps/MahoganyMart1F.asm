@@ -248,8 +248,12 @@ Text_MahoganyMart1FTutorAgility:
 	text "If you'd like, I"
 	line "can teach your"
 
-	para "#mon the move"
-	line "Agility."
+	para "#mon Agility or"
+	line "Rock Polish."
+
+	para "Which one it can"
+	line "learn depends on"
+	cont "the #mon."
 	done
 
 Text_MahoganyMart1FTutorQuestion:
