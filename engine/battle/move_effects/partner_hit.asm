@@ -107,7 +107,7 @@ PartnerHitEffect:
 
 HealBellEffect:
 ; Heal Bell, Aromatherapy and Magus Robe: cure the status of the user's team, and
-; heal 1/4 (Magus Robe: 1/2) of everyone's max HP.
+; heal 1/4 (Magus Robe: 1/3) of everyone's max HP.
 	call CureTeamStatus
 	farcall AnimateCurrentMove
 	farcall CheckUserIsAromatherapyUser
@@ -125,7 +125,7 @@ HealBellEffect:
 	jmp StdBattleTextbox
 
 HealTeam:
-; Heals 1/4 (Magus Robe: 1/2) of the max HP of everyone on the user's team who hasn't
+; Heals 1/4 (Magus Robe: 1/3) of the max HP of everyone on the user's team who hasn't
 ; fainted.
 ; Returns nz if anyone was healed.
 	ld e, 0
@@ -188,9 +188,9 @@ HealTeam:
 
 .GetHealAmount:
 ; bc = max HP. Returns how much of it is healed in bc. Preserves de and hl.
-	call HalveBC
 	farcall CheckUserIsMagusRobeUser
-	ret c
+	jmp c, GetThirdBC
+	call HalveBC
 	jmp HalveBC
 
 .HealPartyMon:
