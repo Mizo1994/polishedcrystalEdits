@@ -783,18 +783,21 @@ BattleAnim2_WorkUp:
 BattleAnim2_CeaselessEdge:
 	; Night Slash colours; three separate hits 0.75s apart (Leaf Blade-style
 	; slash, short Crabhammer hit, Leaf Blade-style cross slash), then Spikes
-	; scatter. The slashes are white (no leaves, no green).
+	; scatter. The slashes are bright red and the hit is white.
 	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_CUT
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_THROAT_CHOP
 	anim_bgp $1b
-	anim_obp0 $c0
+	anim_obp0 $d4 ; solid red
 	anim_sound 63, 1, SFX_CUT
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
 	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 150, 40, $0
 	anim_wait 45
+	anim_obp0 $c0 ; solid white
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
 	anim_sound 63, 1, SFX_MEGA_PUNCH
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, -15, 0,   7, 0, $0
 	anim_wait 45
+	anim_obp0 $d4
 	anim_sound 63, 1, SFX_CUT
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
 	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 118, 40, $0
@@ -802,6 +805,8 @@ BattleAnim2_CeaselessEdge:
 	anim_sound 63, 1, SFX_CUT
 	anim_obj ANIM_OBJ_CUT_LONG_UP_RIGHT, 120, 68, $0
 	anim_wait 24
+	anim_clearobjs
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GRAY
 	anim_bgp $e4
 	anim_obp0 $e4
 	anim_call BattleAnim2_SpikesScatter

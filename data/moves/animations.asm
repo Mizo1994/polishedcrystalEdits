@@ -2745,9 +2745,12 @@ BattleAnim_DrillPeck:
 	anim_ret
 
 BattleAnim_NightSlash:
-	anim_2gfx ANIM_GFX_CUT, ANIM_GFX_WIND_BG
+	; White cuts that leave a little blood behind
+	anim_3gfx ANIM_GFX_CUT, ANIM_GFX_WIND_BG, ANIM_GFX_MISC_2
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_VERY_BRIGHT
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_THROAT_CHOP
 	anim_bgp $1b
-	anim_obp0 $c0
+	anim_obp0 $d4
 	anim_obj ANIM_OBJ_AGILITY, 8, 24, $10
 	anim_obj ANIM_OBJ_AGILITY, 8, 88, $8
 	anim_wait 4
@@ -2756,11 +2759,25 @@ BattleAnim_NightSlash:
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
 	anim_sound 0, 1, SFX_CUT
 	anim_obj ANIM_OBJ_CUT_HORIZONTAL, 112, 48, $0
-	anim_wait 40
+	anim_wait 6
+	anim_obj ANIM_OBJ_BLOOD_CUT, 112, 49, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_BLOOD_DROP, 128, 48, $f4
+	anim_obj ANIM_OBJ_BLOOD_DROP, 136, 50, $6
+	anim_wait 3
+	anim_obj ANIM_OBJ_BLOOD_DROP, 140, 48, $e
+	anim_wait 27
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $08, $2, $0
 	anim_sound 0, 1, SFX_CUT
 	anim_obj ANIM_OBJ_CUT_HORIZONTAL, 152, 52, $20
-	anim_wait 32
+	anim_wait 6
+	anim_obj ANIM_OBJ_BLOOD_CUT, 152, 53, $20
+	anim_wait 4
+	anim_obj ANIM_OBJ_BLOOD_DROP, 138, 52, $c
+	anim_obj ANIM_OBJ_BLOOD_DROP, 130, 54, $fa
+	anim_wait 3
+	anim_obj ANIM_OBJ_BLOOD_DROP, 124, 52, $f1
+	anim_wait 27
 	anim_ret
 
 BattleAnim_DazzlinGleam:
