@@ -947,18 +947,26 @@ GetMoveDesc:
 .not_fake_out
 	cp FEINT_ATTACK
 	jr nz, .not_feint_attack
-	; Feint Attack's slot doubles as Flower Trick and Kowtow Cleave
+	; Feint Attack's slot doubles as Flower Trick
 	farcall GetFeintAttackFormIndex
 	and a
 	ld hl, FeintAttackDescription
 	ret z
-	dec a
 	ld hl, FlowerTrickDescription
+	ret
+
+.not_feint_attack
+	cp RAGE
+	jr nz, .not_rage
+	; Rage's slot doubles as Kowtow Cleave
+	farcall GetRageFormIndex
+	and a
+	ld hl, RageDescription
 	ret z
 	ld hl, KowtowCleaveDescription
 	ret
 
-.not_feint_attack
+.not_rage
 	cp BUG_BUZZ
 	jr nz, .not_bug_buzz
 	; Bug Buzz's slot doubles as Sparkling Aria

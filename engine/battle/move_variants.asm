@@ -823,6 +823,9 @@ AdjustBattleMoveType:
 	cp FEINT_ATTACK
 	call z, .FlowerTrick
 	ld a, [wNamedObjectIndex]
+	cp RAGE
+	call z, .KowtowCleave
+	ld a, [wNamedObjectIndex]
 	cp OCTAZOOKA_MIRROR_SHOT
 	call z, .ThroatChop
 	ld a, [wNamedObjectIndex]
@@ -1468,18 +1471,20 @@ AdjustBattleMoveType:
 
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
-; critical hit (see AddHighCritStages). Kowtow Cleave (the Dark-type variant) is
-; stronger still. Preserves de.
+; critical hit (see AddHighCritStages). Preserves de.
 	push de
 	ld a, BATTLE_VARS_MOVE_POWER
 	call GetBattleVarAddr
-	pop de
 	ld [hl], FLOWER_TRICK_POWER
-	ld a, d
-	cp DARK
-	ret nz
-	ld [hl], KOWTOW_CLEAVE_POWER
+	pop de
 	ret
+
+.KowtowCleave:
+; Rage's slot used as Kowtow Cleave: stronger, and never misses instead of raising
+; a stat.
+	push de
+	lb de, EFFECT_ALWAYS_HIT, KOWTOW_CLEAVE_POWER
+	jp .SetEffectAndPower
 
 .ThroatChop:
 ; Octazooka's slot used as Throat Chop (the Dark-type variant): a stronger,
@@ -1921,9 +1926,9 @@ MoveStatVariants:
 	db FEINT_ATTACK
 	dw FlowerTrickUsers
 	db GRASS, 0
-	db FEINT_ATTACK
+	db RAGE
 	dw KowtowCleaveUsers
-	db DARK, 0
+	db DARK, -1
 	db BUG_BUZZ
 	dw SparklingAriaUsers
 	db WATER, 0
@@ -3327,7 +3332,11 @@ GetTempMonMovePower::
 	ld b, FLIP_TURN_POWER
 	jp z, .variant
 	cp FEINT_ATTACK
-	jr z, .feint_attack
+	ld b, FLOWER_TRICK_POWER
+	jp z, .variant
+	cp RAGE
+	ld b, KOWTOW_CLEAVE_POWER
+	jp z, .variant
 	cp ICICLE_SPEAR
 	ld b, WATER_SHURIKEN_POWER
 	jp z, .variant
@@ -3377,13 +3386,6 @@ GetTempMonMovePower::
 	ld b, FOCUS_PUNCH_POWER
 	jr z, .variant
 	jr .base
-.feint_attack
-	ld a, d
-	cp DARK
-	ld b, KOWTOW_CLEAVE_POWER
-	jr z, .variant
-	ld b, FLOWER_TRICK_POWER
-	jr .variant
 .double_slap
 	ld a, d
 	and a ; cp NORMAL ; Pin Missile is as strong as Double Slap
@@ -3850,7 +3852,7 @@ MoveNameVariants:
 	dw MagusRobeUsers, .MagusRobe
 	db FEINT_ATTACK
 	dw FlowerTrickUsers, .FlowerTrick
-	db FEINT_ATTACK
+	db RAGE
 	dw KowtowCleaveUsers, .KowtowCleave
 	db BUG_BUZZ
 	dw SparklingAriaUsers, .SparklingAria
@@ -4520,16 +4522,14 @@ GetFakeOutFormIndex::
 	jmp GetListMovesFormIndex
 
 GetFeintAttackFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Feint Attack, 1 Flower Trick,
-; 2 Kowtow Cleave.
+; Uses wListMovesSpecies/Form. Returns a = 0 Feint Attack, 1 Flower Trick.
 	ld hl, FlowerTrickUsers
-	call GetListMovesFormIndex
-	and a
-	ret nz
+	jmp GetListMovesFormIndex
+
+GetRageFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Rage, 1 Kowtow Cleave.
 	ld hl, KowtowCleaveUsers
-	call GetListMovesFormIndex
-	add a
-	ret
+	jmp GetListMovesFormIndex
 
 GetBugBuzzFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Bug Buzz, 1 Sparkling Aria.
@@ -5146,14 +5146,13 @@ CheckBattleAnimSubstitution::
 	jp .check_species_list
 .not_fiery_dance
 	cp FEINT_ATTACK
-	jr nz, .not_feint_attack
 	ld de, ANIM_FLOWER_TRICK
 	ld hl, FlowerTrickUsers
-	call .check_species_list
+	jp z, .check_species_list
+	cp RAGE
 	ld de, ANIM_KOWTOW_CLEAVE
 	ld hl, KowtowCleaveUsers
-	jp .check_species_list
-.not_feint_attack
+	jp z, .check_species_list
 	cp ICICLE_SPEAR
 	ld de, ANIM_WATER_SHURIKEN
 	ld hl, WaterShurikenUsers

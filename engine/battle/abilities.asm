@@ -2275,7 +2275,7 @@ INCLUDE "data/moves/punching_moves.asm"
 SharpnessAbility:
 ; 150% damage for slicing moves (and Leech Life's slot for BitterBladeUsers,
 ; Stomp's for DireClawUsers, Crabhammer's for AquaCutterUsers, Acid's for
-; AirCutterUsers, Drill Peck's for LeafBladeUsers, Feint Attack's for
+; AirCutterUsers, Drill Peck's for LeafBladeUsers, Rage's for
 ; KowtowCleaveUsers)
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
@@ -2292,7 +2292,7 @@ SharpnessAbility:
 	cp ACID
 	jr z, .check_users
 	ld hl, KowtowCleaveUsers
-	cp FEINT_ATTACK
+	cp RAGE
 	jr z, .check_users
 	ld hl, LeafBladeUsers
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL

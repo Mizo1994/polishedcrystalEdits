@@ -4943,7 +4943,7 @@ BattleAnim2_FlowerTrick:
 	anim_ret
 
 BattleAnim2_KowtowCleave:
-	; Feint Attack's slot for Kowtow Cleave users: night falls and the user bows
+	; Rage's slot for Kowtow Cleave users: night falls and the user bows
 	; low, as if giving in, then springs up and cleaves the target twice with the
 	; blade on its head
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_THROAT_CHOP

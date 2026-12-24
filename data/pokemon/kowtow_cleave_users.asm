@@ -1,8 +1,7 @@
-; Feint Attack is a shared move slot: Kowtow Cleave (Dark, physical) for these
-; Pokemon. Like Feint Attack it never misses, makes contact and has 20 PP, but it
-; has 85 power and is a slicing move, so it is boosted by Sharpness. None of them
-; can learn Feint Attack; a Bisharp that knows it has Kowtow Cleave once it
-; evolves.
+; Rage is a shared move slot: Kowtow Cleave (Dark, physical) for these Pokemon.
+; Like Rage it makes contact and has 10 PP, but it has 85 power, never misses
+; and is a slicing move, so it is boosted by Sharpness. None of them, nor their
+; pre-evolutions, can learn Rage.
 
 KowtowCleaveUsers:
 	dp KINGAMBIT
