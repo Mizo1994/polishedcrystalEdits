@@ -62,8 +62,8 @@ MountMortarB1FTutorDefenseCurlScript:
 	jumpthisopenedtext
 
 	text "There! Now your"
-	line "#mon can use"
-	cont "Defense Curl!"
+	line "#mon can defend"
+	cont "itself better!"
 	done
 
 MountMortarB1FKiyoScript:
@@ -122,15 +122,20 @@ Text_MountMortarB1FTutorDefenseCurl:
 	text "I can teach your"
 	line "#mon to use"
 
-	para "Defense Curl for"
-	line "one Silver Leaf."
+	para "Defense Curl,"
+	line "Withdraw or Harden"
+	cont "for a Silver Leaf."
+
+	para "Which one it can"
+	line "learn depends on"
+	cont "the #mon."
 	done
 
 
 Text_MountMortarB1FTutorQuestion:
 	text "Should I teach"
-	line "your #mon"
-	cont "Defense Curl?"
+	line "your #mon one"
+	cont "of those moves?"
 	done
 
 

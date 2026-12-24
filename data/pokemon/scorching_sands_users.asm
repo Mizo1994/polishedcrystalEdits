@@ -1,19 +1,19 @@
 ; Scald is a shared move slot: Scorching Sands (Ground, same power, accuracy, PP
 ; and burn chance) for these Pokemon, Scald (Water) for everyone else. None of
-; them can get Scald. Mew learns it, so Mew isn't here. Vaporeon learns it too,
+; them can get Scald, and TM55 doesn't teach them Scorching Sands. Mew learns it, so Mew isn't here. Vaporeon learns it too,
 ; but Eevee learns neither, so Flareon can't have both.
 
 ScorchingSandsUsers:
 	dp CHARIZARD
-	dp SANDSHREW, PLAIN_FORM
-	dp SANDSLASH, PLAIN_FORM
+	dp SANDSHREW ; all forms
+	dp SANDSLASH ; all forms
 	dp NIDOQUEEN
 	dp NIDOKING
-	dp NINETALES, PLAIN_FORM
+	dp NINETALES ; all forms
 	dp DIGLETT ; all forms
 	dp DUGTRIO ; all forms
 	dp ARCANINE ; all forms
-	dp RAPIDASH, PLAIN_FORM
+	dp RAPIDASH ; all forms
 	dp ONIX
 	dp CUBONE
 	dp MAROWAK ; all forms
@@ -21,8 +21,8 @@ ScorchingSandsUsers:
 	dp RHYDON
 	dp MAGMAR
 	dp FLAREON
-	dp MOLTRES, PLAIN_FORM
-	dp TYPHLOSION, PLAIN_FORM
+	dp MOLTRES ; all forms
+	dp TYPHLOSION ; all forms
 	dp STEELIX
 	dp MAGCARGO
 	dp ENTEI
