@@ -757,8 +757,6 @@ wCurEnemyItem:: db
 
 ENDU
 
-	ds 2 ; unused
-
 wEnemyMon:: battle_struct wEnemyMon
 
 wTempBattleMonSpecies:: db
