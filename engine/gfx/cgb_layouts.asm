@@ -1563,7 +1563,11 @@ SummaryScreen_ApplyHPPals:
 	ld bc, 2 colors
 	ld a, [wTempMonItem]
 	rst AddNTimes
-	ld de, wSummaryScreenPals palette 2
+	push hl
+	ld de, wSummaryScreenPals palette 1 ; replaces the pic's extra colors below it
+	call LoadPalette_White_Col1_Col2_Black
+	pop hl
+	ld de, wSummaryScreenPals palette SUMMARY_PAL_PIC_EXTRA
 	call LoadPalette_White_Col1_Col2_Black
 
 	ld hl, GenderAndExpBarPals
@@ -1620,6 +1624,15 @@ SummaryScreen_ApplyHPPals:
 	ld a, SUMMARY_PAL_ITEM
 	call FillBoxWithByte
 
+	ld a, [wTempMonIsEgg]
+	bit MON_IS_EGG_F, a
+	jr nz, _CGB_FinishLayout
+	hlcoord 0, 1, wAttrmap
+	ld e, SUMMARY_PAL_PIC_EXTRA
+	farcall SetMirroredMenuPicAttributes
+	ld hl, wBGPals1 palette SUMMARY_PAL_POKEMON color 1
+	ld de, wSummaryScreenPals palette SUMMARY_PAL_PIC_EXTRA color 1
+	farcall SetMenuPicColors
 	; fallthrough
 
 _CGB_FinishLayout:

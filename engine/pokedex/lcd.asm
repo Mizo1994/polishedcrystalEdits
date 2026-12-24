@@ -354,6 +354,21 @@ StackDexGraphics:
 	rst CopyBytes
 	ld a, CGB_TRAINER_OR_MON_FRONTPIC_PALS
 	call GetCGBLayout
+	; The dex always loads the normal pic, but a shiny Metagross has another one.
+	ld a, [wCurPartySpecies]
+	cp LOW(METAGROSS)
+	jr z, .no_extra_colors
+	ld hl, wBGPals1
+	ld de, wBGPals1 palette 1
+	ld bc, 1 palettes
+	call FarCopyColorWRAM
+	hlcoord 7, 2, wAttrmap
+	ld e, 1
+	farcall SetMenuPicAttributes
+	ld hl, wBGPals1 color 1
+	ld de, wBGPals1 palette 1 color 1
+	farcall SetMenuPicColors
+.no_extra_colors
 	ld b, MAPS_COPY_SET_DEFAULT_PALS
 	jmp SafeCopyTilemapAtOnce
 

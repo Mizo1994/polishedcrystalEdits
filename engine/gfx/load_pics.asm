@@ -101,6 +101,7 @@ _PrepareFrontpic:
 
 	pop bc
 	call PadFrontpic
+	farcall PatchMenuFrontpic
 	pop hl
 	ret
 

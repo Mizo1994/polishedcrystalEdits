@@ -439,5 +439,286 @@ CheckEnemyShinyMetagross:
 	cp HIGH(METAGROSS) << MON_EXTSPECIES_F
 	ret
 
+; The Pokédex and summary screen also show these colors, by borrowing a palette
+; that isn't used beside the pic. Their pics are loaded with
+; wLoadingEnemyFrontpic set to LOADING_MENU_FRONTPIC.
+
+	const_def 1
+	const MENUPIC_BELLE
+	const MENUPIC_EEVEE
+	const MENUPIC_SHINY_EEVEE
+	const MENUPIC_PRIMARINA
+	const MENUPIC_METAGROSS
+DEF NUM_MENUPICS EQU const_value - 1
+
+GetMenuPicType:
+; Return a = MENUPIC_* constant for wCurPartySpecies, wCurForm and
+; wTempMonPersonality, or z if it has no extra colors. Preserves hl and de.
+	ld a, BANK(wCurPartySpecies)
+	call StackCallInWRAMBankA
+.Function:
+	call CheckCurPartyMonBelle
+	ld a, MENUPIC_BELLE
+	jr z, .found
+	ld a, [wCurForm]
+	ld b, a
+	ld a, [wCurPartySpecies]
+	ld c, a
+	cp EEVEE
+	jr z, .eevee
+	cp LOW(PRIMARINA)
+	jr z, .primarina
+	cp LOW(METAGROSS)
+	jr nz, .none
+
+	; Metagross needs to be shiny.
+	ld a, b
+	and EXTSPECIES_MASK
+	cp HIGH(METAGROSS) << MON_EXTSPECIES_F
+	jr nz, .none
+	ld a, [wTempMonPersonality]
+	and SHINY_MASK
+	ret z
+	ld a, MENUPIC_METAGROSS
+	jr .found
+
+.primarina
+; Primarina needs to not be shiny.
+	ld a, b
+	and EXTSPECIES_MASK
+	cp HIGH(PRIMARINA) << MON_EXTSPECIES_F
+	jr nz, .none
+	ld a, [wTempMonPersonality]
+	and SHINY_MASK
+	jr nz, .none
+	ld a, MENUPIC_PRIMARINA
+	jr .found
+
+.eevee
+	call ApplyGenderCosmeticForm
+	ld a, b
+	and SPECIESFORM_MASK
+	cp EEVEE_FEMALE_FORM ; also checks for extspecies 0
+	jr nz, .none
+	ld a, [wTempMonPersonality]
+	and SHINY_MASK
+	ld a, MENUPIC_EEVEE
+	jr z, .found
+	assert MENUPIC_EEVEE + 1 == MENUPIC_SHINY_EEVEE
+	inc a
+.found
+	and a
+	ret
+
+.none
+	xor a
+	ret
+
+SetMirroredMenuPicAttributes::
+; Same as SetMenuPicAttributes, but for a pic loaded with wBoxAlignment set.
+	ld d, NUM_MENUPICS
+	jr _SetMenuPicAttributes
+
+SetMenuPicAttributes::
+; Make the tiles with extra colors use palette e. hl = attributes of the pic's
+; top left tile.
+	ld d, 0
+	; fallthrough
+_SetMenuPicAttributes:
+	call GetMenuPicType
+	ret z
+	push hl
+	add d
+	add a
+	add LOW(.Tiles - 2)
+	ld l, a
+	adc HIGH(.Tiles - 2)
+	sub l
+	ld h, a
+	ld a, [hli]
+	ld b, [hl]
+	ld c, a
+	pop hl
+.loop
+	ld a, [bc]
+	inc bc
+	cp -1
+	ret z
+	push hl
+	add l
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+	ld a, [hl]
+	and ~BG_PALETTE
+	or e
+	ld [hl], a
+	pop hl
+	jr .loop
+
+.Tiles:
+	table_width 2
+	dw .Belle
+	dw .Eevee
+	dw .Eevee ; shiny
+	dw .Primarina
+	dw .Metagross
+	assert_table_length NUM_MENUPICS
+	dw .MirroredBelle
+	dw .MirroredEevee
+	dw .MirroredEevee ; shiny
+	dw .MirroredPrimarina
+	dw .MirroredMetagross
+	assert_table_length NUM_MENUPICS * 2
+
+MACRO menu_pic_tiles
+; x, y, width, height
+for y, \4
+for x, \3
+if MIRRORED
+	db (\2 + y) * SCREEN_WIDTH + 6 - (\1 + x)
+else
+	db (\2 + y) * SCREEN_WIDTH + \1 + x
+endc
+endr
+endr
+ENDM
+
+for MIRRORED, 2
+if MIRRORED
+	DEF menu_pic_prefix EQUS "Mirrored"
+else
+	DEF menu_pic_prefix EQUS ""
+endc
+.{menu_pic_prefix}Belle:
+	menu_pic_tiles BELLE_FRONT_CHEEKS_X, BELLE_FRONT_CHEEKS_Y, BELLE_FRONT_CHEEKS_WIDTH, 1
+	db -1
+.{menu_pic_prefix}Eevee:
+	menu_pic_tiles EEVEE_FRONT_FLOWER_X, EEVEE_FRONT_FLOWER_Y, 3, 2
+	menu_pic_tiles EEVEE_FRONT_HEART_X, EEVEE_FRONT_HEART_Y, 2, 2
+	db -1
+.{menu_pic_prefix}Primarina:
+	menu_pic_tiles PRIMARINA_FRONT_STAR_X, PRIMARINA_FRONT_STAR_Y, 2, 2
+	menu_pic_tiles PRIMARINA_FRONT_NOSE_X, PRIMARINA_FRONT_NOSE_Y, 1, 1
+	db -1
+.{menu_pic_prefix}Metagross:
+	menu_pic_tiles METAGROSS_SMALL_EYE_X, METAGROSS_SMALL_EYE_Y, 1, 1
+	menu_pic_tiles METAGROSS_BIG_EYE_X, METAGROSS_BIG_EYE_Y, 1, 1
+	db -1
+	PURGE menu_pic_prefix
+endr
+
+SetMenuPicColors::
+; If the pic has extra colors, write the two colors for its tiles which use them
+; to de. hl = the pic's own two colors. Both are in WRAM0 or color WRAM.
+	call GetMenuPicType
+	ret z
+	ld b, a
+	ld a, BANK("GBC Video")
+	call StackCallInWRAMBankA
+.Function:
+	; First, use the pic's own colors.
+	push de
+	push bc
+	ld bc, 2 colors
+	rst CopyBytes
+	pop bc
+	pop de
+if !DEF(MONOCHROME)
+	; Then, replace one with the extra color.
+	ld a, b
+	ld hl, SetEeveeFlowerColors.StarColor
+	cp MENUPIC_PRIMARINA
+	jr z, .got_color
+	ld hl, SetEeveeFlowerColors.EyeColor
+	cp MENUPIC_METAGROSS
+	jr z, .got_color
+	inc de
+	inc de
+	ld hl, SetBelleCheekColors.CheekColor
+	cp MENUPIC_BELLE
+	jr z, .got_color
+	ld hl, SetEeveeFlowerColors.FlowerColor
+	cp MENUPIC_EEVEE
+	jr z, .got_color
+	ld hl, SetEeveeFlowerColors.ShinyFlowerColor
+.got_color
+	ld a, [hli]
+	ld [de], a
+	inc de
+	ld a, [hl]
+	ld [de], a
+endc
+	ret
+
+PatchMenuFrontpic::
+; Replace tiles in a decompressed frontpic with their battle versions if it's
+; loaded for a menu that supports extra colors.
+	ld a, [wLoadingEnemyFrontpic]
+	cp LOADING_MENU_FRONTPIC
+	ret nz
+	call GetMenuPicType
+	ret z
+	call GetPaddedFrontpicAddress ; preserves b and hl
+	ld h, d
+	ld l, e
+	call GetMenuPicType
+	cp MENUPIC_BELLE
+	jr z, .belle
+	cp MENUPIC_PRIMARINA
+	ret nz
+
+	push hl
+	ld de, (PRIMARINA_FRONT_STAR_X * 7 + PRIMARINA_FRONT_STAR_Y) tiles
+	ld bc, PrimarinaStarGFX
+	call .CopyTile
+	pop hl
+	push hl
+	ld de, ((PRIMARINA_FRONT_STAR_X * 7 + PRIMARINA_FRONT_STAR_Y) + 7) tiles
+	call .CopyTile
+	pop hl
+	ld de, (PRIMARINA_FRONT_NOSE_X * 7 + PRIMARINA_FRONT_NOSE_Y) tiles
+	jr .CopyTile
+
+.belle
+	ld bc, BelleCheeksGFX
+for x, BELLE_FRONT_CHEEKS_WIDTH
+	push hl
+	ld de, ((BELLE_FRONT_CHEEKS_X + x) * 7 + BELLE_FRONT_CHEEKS_Y) tiles
+	call .CopyTile
+	pop hl
+endr
+	ret
+
+.CopyTile:
+; Copy a tile from bc to hl + de, and advance bc. Mirror it like the pic.
+	add hl, de
+	ld e, TILE_SIZE
+.loop
+	ld a, [wBoxAlignment]
+	and a
+	ld a, [bc]
+	inc bc
+	jr z, .got_byte
+; https://github.com/pret/pokecrystal/wiki/Optimizing-assembly-code#reverse-the-bits-of-a
+	ld d, a
+	rlca
+	rlca
+	xor d
+	and $aa
+	xor d
+	ld d, a
+	swap d
+	xor d
+	and $33
+	xor d
+	rrca
+.got_byte
+	ld [hli], a
+	dec e
+	jr nz, .loop
+	ret
+
 PrimarinaStarGFX: INCBIN "gfx/battle/primarina_star.2bpp"
 BelleCheeksGFX: INCBIN "gfx/battle/belle_cheeks.2bpp"

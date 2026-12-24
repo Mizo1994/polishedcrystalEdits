@@ -66,6 +66,15 @@ Pokedex_LoadTilemapWithPokepic:
 	ret
 
 Pokedex_LoadTilemapWithIconAndForm:
+	; These pages use BG5, which the pic might have borrowed.
+	push hl
+	ld hl, PokedexPals palette 3
+	ld de, wBGPals1 palette 5
+	ld a, BANK(PokedexPals)
+	ld bc, 1 palettes
+	call FarCopyBytesToColorWRAM
+	pop hl
+
 	ld a, BANK(wDexTilemap)
 	ldh [rWBK], a
 	ld de, wDexTilemap
@@ -325,10 +334,14 @@ Pokedex_SwitchNormalOrShinyPaletteAndUpdate:
 ; Also reloads mini palette.
 	call Pokedex_SwitchNormalOrShinyPalette
 	ret nc
-	; Only Metagross has a different pic when it's shiny.
+	call Pokedex_SetPicExtraColors
+	; Only these have a different pic when they're shiny.
 	ld a, [wCurPartySpecies]
 	cp LOW(METAGROSS)
+	jr z, .reload_pic
+	cp LOW(PRIMARINA)
 	jr nz, Pokedex_GetMonIconPalette
+.reload_pic
 	ld a, BANK(wCurPartySpecies)
 	call StackCallInWRAMBankA
 .Function:
@@ -358,10 +371,55 @@ Pokedex_PrepareFrontpic:
 ; Load the pic for the current mon and shininess, and schedule its reload.
 	ld a, [wPokedex_Shiny]
 	ld [wTempMonPersonality], a
+	ld a, LOADING_MENU_FRONTPIC
+	ld [wLoadingEnemyFrontpic], a
 	farcall PrepareFrontpic
+	xor a
+	ld [wLoadingEnemyFrontpic], a
 	ld hl, wPokedex_GFXFlags
 	set DEXGFX_FRONTPIC, [hl]
 	ret
+
+Pokedex_SetPicExtraColors:
+; On pages with a pic, let it use BG5 for the extra colors it has in battle.
+	ld a, [wPokedex_DisplayMode]
+	cp DEXDISP_BIO
+	ret nc
+
+	ld a, BANK(wTempMonPersonality)
+	call StackCallInWRAMBankA
+.Function:
+	ld a, [wPokedex_Shiny]
+	ld [wTempMonPersonality], a
+
+	; Undo the extra colors of the previous pic, but keep the VRAM bank.
+	hlcoord 1, 1, wAttrmap
+	lb bc, 7, 7
+	ld de, SCREEN_WIDTH - 7
+.row
+	push bc
+.col
+	ld a, [hl]
+	and ~BG_PALETTE
+	or 6
+	ld [hli], a
+	dec c
+	jr nz, .col
+	add hl, de
+	pop bc
+	dec b
+	jr nz, .row
+
+	hlcoord 1, 1, wAttrmap
+	ld e, 5
+	farcall SetMenuPicAttributes
+	ld hl, wBGPals1 palette 6
+	ld de, wBGPals1 palette 5
+	ld bc, 1 palettes
+	call FarCopyColorWRAM
+	ld hl, wBGPals1 palette 6 color 1
+	ld de, wBGPals1 palette 5 color 1
+	farjp SetMenuPicColors
 
 Pokedex_PrevPageMon:
 	ld a, -1
@@ -1137,6 +1195,7 @@ _Pokedex_Description:
 	; Load the description tilemap.
 	ld hl, DexTilemap_Description
 	call Pokedex_LoadTilemapWithPokepic
+	call Pokedex_SetPicExtraColors
 
 	ld de, wStringBuffer1
 	hlcoord 9, 1
@@ -3346,6 +3405,7 @@ endc
 	ld a, BANK(PokemonPalettes)
 	ld bc, 4
 	call FarCopyBytesToColorWRAM
+	call Pokedex_SetPicExtraColors
 
 	; If we haven't caught the mon, clear type and footprint icons
 	pop af
