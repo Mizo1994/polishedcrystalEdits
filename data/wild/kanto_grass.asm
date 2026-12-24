@@ -629,7 +629,7 @@
 	; day
 	wildmon 47, FEAROW
 	wildmon 49, ELECTRODE
-	wildmon 47, RATICATE
+	wildmon 47, ORICORIO, ORICORIO_POM_POM_FORM
 	wildmon 48, MAGNETON
 	wildmon 49, MAROWAK
 	wildmon 50, JOLTEON
@@ -940,7 +940,7 @@
 	wildmon 58, TANGELA
 	wildmon 56, RATICATE
 	wildmon 58, MR__MIME
-	wildmon 59, MR__MIME
+	wildmon 59, ORICORIO
 	wildmon 60, MR__MIME
 	; nite
 	wildmon 57, TANGELA

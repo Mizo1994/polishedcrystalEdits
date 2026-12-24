@@ -1230,6 +1230,11 @@ SparklingAriaDescription:
 	next "Cures team's status."
 	done
 
+RevelationDanceDescription:
+	text "A dance that takes"
+	next "the user's type."
+	done
+
 KowtowCleaveDescription:
 	text "A deadly slash that"
 	next "never misses."

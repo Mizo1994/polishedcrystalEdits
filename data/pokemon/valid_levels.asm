@@ -509,5 +509,5 @@ endc
 	db   5,  51 ; Pawniard
 	db  52, 100 ; Bisharp
 	db  53, 100 ; Kingambit
-	db  20, 100 ; Oricorio
+	db  10, 100 ; Oricorio
 	assert_table_length NUM_SPECIES
