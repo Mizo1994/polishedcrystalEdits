@@ -150,6 +150,16 @@ ROMX $2C
 
 ROMX $2D
 	"Pokemon Center Scripts 3"
+	; small map scripts that rgblink would place last, in or near bank $80
+	; (map scripts must be below it)
+	"Whirl Island Scripts"
+	"Silver Cave Scripts"
+	"Cerulean Cave Scripts"
+	"Navel Rock Scripts"
+	"Elemental Island Scripts"
+	"Uraga Channel Scripts"
+	"Pokemon Mansion Scripts"
+	"Violet Outskirts Scripts"
 
 ROMX $2E
 	"bank2E"

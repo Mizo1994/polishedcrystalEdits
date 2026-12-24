@@ -112,6 +112,7 @@ INCLUDE "data/pokemon/noble_roar_users.asm"
 INCLUDE "data/pokemon/magnet_rise_users.asm"
 INCLUDE "data/pokemon/electroweb_users.asm"
 INCLUDE "data/pokemon/aromatherapy_users.asm"
+INCLUDE "data/pokemon/magus_robe_users.asm"
 INCLUDE "data/pokemon/flower_trick_users.asm"
 INCLUDE "data/pokemon/sparkling_aria_users.asm"
 INCLUDE "data/pokemon/drum_beating_users.asm"
@@ -1936,6 +1937,9 @@ MoveStatVariants:
 	db HEAL_BELL
 	dw AromatherapyUsers
 	db GRASS, 0
+	db HEAL_BELL
+	dw MagusRobeUsers
+	db FAIRY, 0
 	db FEINT_ATTACK
 	dw FlowerTrickUsers
 	db GRASS, 0
@@ -2720,6 +2724,19 @@ CheckUserIsAromatherapyUser::
 	ld hl, AromatherapyUsers
 	jmp GetSpeciesAndFormIndexFromHL
 
+CheckUserIsMagusRobeUser::
+; Carry if the user's Heal Bell is Magus Robe. Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call CheckUserMoveIsSound.GetUserSpecies
+	ld hl, MagusRobeUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	pop de
+	pop hl
+	ret
+
 CheckUserIsEsperWingUser::
 ; Carry if the user's Flame Charge is Esper Wing (high critical hit ratio).
 	ld hl, wBattleMonSpecies
@@ -2751,7 +2768,8 @@ CheckUserMoveIsSound::
 ; Overdrive or Torch Song, and Future Sight's only as Boomburst.
 ; Roar's slot is one except as Spellbind, Infernal Parade's is one only as Buzzy
 ; Buzz, Teleport's only as Parting Shot, and Captivate's only as Eerie Impulse.
-; Heal Bell's is one except as Aromatherapy, and Hydro Pump's only as Eerie Spell.
+; Heal Bell's is one except as Aromatherapy or Magus Robe, and Hydro Pump's only as
+; Eerie Spell.
 ; Preserves bc, de and hl.
 	push hl
 	push de
@@ -2802,6 +2820,8 @@ CheckUserMoveIsSound::
 
 .heal_bell
 	call CheckUserIsAromatherapyUser
+	jp c, .not_sound
+	call CheckUserIsMagusRobeUser
 	jp c, .not_sound
 	ld a, HEAL_BELL
 	jp .check_list
@@ -3860,6 +3880,8 @@ MoveNameVariants:
 	dw ElectrowebUsers, .Electroweb
 	db HEAL_BELL
 	dw AromatherapyUsers, .Aromatherapy
+	db HEAL_BELL
+	dw MagusRobeUsers, .MagusRobe
 	db FEINT_ATTACK
 	dw FlowerTrickUsers, .FlowerTrick
 	db BUG_BUZZ
@@ -3998,6 +4020,7 @@ MoveNameVariants:
 .MagnetRise:  db "Magnet Rise@"
 .Electroweb:  db "Electroweb@"
 .Aromatherapy: db "Aromatherapy@"
+.MagusRobe:   db "Magus Robe@"
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
 .BloodMoon:   db "Blood Moon@"
@@ -4570,9 +4593,16 @@ GetTailwindFormIndex::
 	jmp GetListMovesFormIndex
 
 GetHealBellFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Heal Bell, 1 Aromatherapy.
+; Uses wListMovesSpecies/Form. Returns a = 0 Heal Bell, 1 Aromatherapy,
+; 2 Magus Robe.
 	ld hl, AromatherapyUsers
-	jmp GetListMovesFormIndex
+	call GetListMovesFormIndex
+	and a
+	ret nz
+	ld hl, MagusRobeUsers
+	call GetListMovesFormIndex
+	add a
+	ret
 
 GetTrickFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Trick, 1 Strength Sap.
@@ -4933,9 +4963,14 @@ CheckBattleAnimSubstitution::
 	ld hl, LaughingGasUsers
 	jp z, .check_species_list
 	cp HEAL_BELL
+	jr nz, .not_heal_bell
 	ld de, ANIM_AROMATHERAPY
 	ld hl, AromatherapyUsers
-	jp z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_MAGUS_ROBE
+	ld hl, MagusRobeUsers
+	jp .check_species_list
+.not_heal_bell
 	cp MEAN_LOOK_SPIDER_WEB
 	ld de, ANIM_SPIDER_WEB
 	ld hl, SpiderWebUsers

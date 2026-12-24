@@ -5364,6 +5364,41 @@ BattleAnim2_Aromatherapy:
 	anim_wait 16
 	anim_ret
 
+BattleAnim2_MagusRobe:
+	; Heal Bell's slot for Magus Robe users: night falls and an enchanted robe sways
+	; down over the user, which puts it on and glimmers as the team is healed
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_MAGUS_ROBE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PINK
+	anim_3gfx ANIM_GFX_MAGUS_ROBE, ANIM_GFX_SPEED, ANIM_GFX_SHINE
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_wait 24
+	anim_sound 0, 0, SFX_GAME_FREAK_LOGO_GS
+	anim_obj ANIM_OBJ_MAGUS_ROBE, 48, 88, $0
+	anim_wait 41
+	anim_sound 0, 0, SFX_SPELLBIND_SEAL
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 48, 88, $5
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 48, 88, $10
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 48, 88, $1b
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 48, 88, $25
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 48, 88, $30
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 48, 88, $3b
+	anim_wait 53
+	anim_sound 0, 0, SFX_FULL_HEAL
+	; one glimmer at a time, as more don't fit on screen along with the robe
+.loop
+	anim_obj ANIM_OBJ_GLIMMER, 44, 64, $0
+	anim_wait 13
+	anim_obj ANIM_OBJ_GLIMMER, 24, 96, $0
+	anim_wait 13
+	anim_obj ANIM_OBJ_GLIMMER, 64, 88, $0
+	anim_wait 13
+	anim_loop 2, .loop
+	anim_incobj 1
+	anim_wait 16
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_wait 24
+	anim_ret
+
 BattleAnim2_PowerTrick:
 	; Belly Drum's slot for Power Trick users: a sword and a shield, in the colors
 	; of Attack and Defense, circle the user and trade places

@@ -152,6 +152,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_SeanceGhost
 	dw BattleAnimFunction_SeanceSummon
 	dw BattleAnimFunction_SeanceFlame
+	dw BattleAnimFunction_MagusRobe
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -6016,4 +6017,53 @@ BattleAnimFunction_SeanceSummon:
 	ld hl, BATTLEANIMSTRUCT_PARAM
 	add hl, bc
 	ld [hl], $20 ; the left end
+	jmp BattleAnim_IncAnonJumptableIndex
+
+; frames of BATTLEANIMFRAMESET_SPELLBIND_WAND
+DEF MAGUS_ROBE_CLOSED_FRAME EQU 11
+DEF MAGUS_ROBE_OPEN_FRAME   EQU 13
+DEF MAGUS_ROBE_VANISH_FRAME EQU 15
+
+DEF MAGUS_ROBE_FALL EQU 40 ; pixels it falls, at one per frame
+
+BattleAnimFunction_MagusRobe:
+; Sways down over the user and is put on. anim_incobj makes it vanish.
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .init
+	dw .fall
+	dw DoNothing
+	dw .vanish
+	dw DoNothing
+
+.init
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], -MAGUS_ROBE_FALL
+	ld a, MAGUS_ROBE_CLOSED_FRAME
+	jr .set_frame
+
+.fall
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	inc [hl]
+	ld a, [hl]
+	push af
+	; it ends up centered, as the Y offset is 0 by then
+	add a
+	ld d, 4
+	farcall Sine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	pop af
+	and a
+	ret nz
+	ld a, MAGUS_ROBE_OPEN_FRAME
+	jr .set_frame
+
+.vanish
+	ld a, MAGUS_ROBE_VANISH_FRAME
+.set_frame
+	call BattleAnim_ForceFrame
 	jmp BattleAnim_IncAnonJumptableIndex
