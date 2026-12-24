@@ -350,8 +350,8 @@ BattleAnimOAMData:
 	battleanimoam $00, 16, .OAMData_ArcaneBloomMedium ; BATTLEANIMOAMSET_ARCANE_BLOOM_MEDIUM
 	battleanimoam $00, 32, .OAMData_ArcaneBloomFull ; BATTLEANIMOAMSET_ARCANE_BLOOM_FULL
 	battleanimoam $00,  1, .OAMData_ArcanePetal ; BATTLEANIMOAMSET_ARCANE_PETAL
-	battleanimoam $00, 24, .OAMData_MagusRobeFaint ; BATTLEANIMOAMSET_MAGUS_ROBE_FAINT
-	battleanimoam $00, 24, .OAMData_MagusRobeWorn ; BATTLEANIMOAMSET_MAGUS_ROBE_WORN
+	battleanimoam $00, 18, .OAMData_MagusRobeFaint ; BATTLEANIMOAMSET_MAGUS_ROBE_FAINT
+	battleanimoam $00, 20, .OAMData_MagusRobeWorn ; BATTLEANIMOAMSET_MAGUS_ROBE_WORN
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
@@ -2458,53 +2458,43 @@ BattleAnimOAMData:
 	dbsprite  -1,  -1, 4, 4, $0d, $0
 
 .OAMData_MagusRobeFaint:
-	dbsprite  -2,  -2, 0, 0, $00, $0
-	dbsprite  -1,  -2, 0, 0, $01, $0
-	dbsprite   0,  -2, 0, 0, $01, OAM_XFLIP
-	dbsprite   1,  -2, 0, 0, $00, OAM_XFLIP
-	dbsprite  -3,  -1, 0, 0, $00, $0
-	dbsprite  -2,  -1, 0, 0, $02, $0
-	dbsprite  -1,  -1, 0, 0, $03, $0
-	dbsprite   0,  -1, 0, 0, $03, OAM_XFLIP
-	dbsprite   1,  -1, 0, 0, $02, OAM_XFLIP
-	dbsprite   2,  -1, 0, 0, $00, OAM_XFLIP
-	dbsprite  -3,   0, 0, 0, $04, $0
-	dbsprite  -2,   0, 0, 0, $05, $0
-	dbsprite  -1,   0, 0, 0, $06, $0
-	dbsprite   0,   0, 0, 0, $06, OAM_XFLIP
-	dbsprite   1,   0, 0, 0, $05, OAM_XFLIP
-	dbsprite   2,   0, 0, 0, $04, OAM_XFLIP
-	dbsprite  -3,   1, 0, 0, $07, $0
-	dbsprite  -2,   1, 0, 0, $08, $0
-	dbsprite   1,   1, 0, 0, $08, OAM_XFLIP
-	dbsprite   2,   1, 0, 0, $07, OAM_XFLIP
-	dbsprite  -3,   2, 0, 0, $09, $0
-	dbsprite  -2,   2, 0, 0, $0a, $0
-	dbsprite   1,   2, 0, 0, $0a, OAM_XFLIP
-	dbsprite   2,   2, 0, 0, $09, OAM_XFLIP
+	dbsprite  -3,  -2, 0, 0, $00, $0
+	dbsprite  -2,  -2, 0, 0, $01, $0
+	dbsprite   1,  -2, 0, 0, $01, OAM_XFLIP
+	dbsprite   2,  -2, 0, 0, $00, OAM_XFLIP
+	dbsprite  -4,  -1, 0, 0, $02, $0
+	dbsprite  -3,  -1, 0, 0, $03, $0
+	dbsprite  -2,  -1, 0, 0, $04, $0
+	dbsprite   1,  -1, 0, 0, $04, OAM_XFLIP
+	dbsprite   2,  -1, 0, 0, $03, OAM_XFLIP
+	dbsprite   3,  -1, 0, 0, $02, OAM_XFLIP
+	dbsprite  -4,   0, 0, 0, $05, $0
+	dbsprite  -3,   0, 0, 0, $06, $0
+	dbsprite   2,   0, 0, 0, $06, OAM_XFLIP
+	dbsprite   3,   0, 0, 0, $05, OAM_XFLIP
+	dbsprite  -4,   1, 0, 0, $07, $0
+	dbsprite  -3,   1, 0, 0, $08, $0
+	dbsprite   2,   1, 0, 0, $08, OAM_XFLIP
+	dbsprite   3,   1, 0, 0, $07, OAM_XFLIP
 
 .OAMData_MagusRobeWorn:
-	dbsprite  -2,  -2, 0, 0, $0b, $0
-	dbsprite  -1,  -2, 0, 0, $0c, $0
-	dbsprite   0,  -2, 0, 0, $0c, OAM_XFLIP
-	dbsprite   1,  -2, 0, 0, $0b, OAM_XFLIP
+	dbsprite  -3,  -2, 0, 0, $09, $0
+	dbsprite  -2,  -2, 0, 0, $0a, $0
+	dbsprite  -1,  -2, 0, 0, $0b, $0
+	dbsprite   0,  -2, 0, 0, $0b, OAM_XFLIP
+	dbsprite   1,  -2, 0, 0, $0a, OAM_XFLIP
+	dbsprite   2,  -2, 0, 0, $09, OAM_XFLIP
+	dbsprite  -4,  -1, 0, 0, $0c, $0
 	dbsprite  -3,  -1, 0, 0, $0d, $0
 	dbsprite  -2,  -1, 0, 0, $0e, $0
-	dbsprite  -1,  -1, 0, 0, $0f, $0
-	dbsprite   0,  -1, 0, 0, $0f, OAM_XFLIP
 	dbsprite   1,  -1, 0, 0, $0e, OAM_XFLIP
 	dbsprite   2,  -1, 0, 0, $0d, OAM_XFLIP
+	dbsprite   3,  -1, 0, 0, $0c, OAM_XFLIP
+	dbsprite  -4,   0, 0, 0, $0f, $0
 	dbsprite  -3,   0, 0, 0, $10, $0
-	dbsprite  -2,   0, 0, 0, $11, $0
-	dbsprite  -1,   0, 0, 0, $12, $0
-	dbsprite   0,   0, 0, 0, $12, OAM_XFLIP
-	dbsprite   1,   0, 0, 0, $11, OAM_XFLIP
 	dbsprite   2,   0, 0, 0, $10, OAM_XFLIP
-	dbsprite  -3,   1, 0, 0, $13, $0
-	dbsprite  -2,   1, 0, 0, $14, $0
-	dbsprite   1,   1, 0, 0, $14, OAM_XFLIP
-	dbsprite   2,   1, 0, 0, $13, OAM_XFLIP
-	dbsprite  -3,   2, 0, 0, $15, $0
-	dbsprite  -2,   2, 0, 0, $16, $0
-	dbsprite   1,   2, 0, 0, $16, OAM_XFLIP
-	dbsprite   2,   2, 0, 0, $15, OAM_XFLIP
+	dbsprite   3,   0, 0, 0, $0f, OAM_XFLIP
+	dbsprite  -4,   1, 0, 0, $11, $0
+	dbsprite  -3,   1, 0, 0, $12, $0
+	dbsprite   2,   1, 0, 0, $12, OAM_XFLIP
+	dbsprite   3,   1, 0, 0, $11, OAM_XFLIP

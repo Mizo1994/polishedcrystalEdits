@@ -5373,7 +5373,7 @@ BattleAnim2_MagusRobe:
 	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
 	anim_wait 24
 	anim_sound 0, 0, SFX_GAME_FREAK_LOGO_GS
-	anim_obj ANIM_OBJ_MAGUS_ROBE, 48, 88, $0
+	anim_obj ANIM_OBJ_MAGUS_ROBE, 48, 100, $0
 	anim_wait 28
 	anim_sound 0, 0, SFX_SPELLBIND_SEAL
 	anim_obj ANIM_OBJ_WIND_SPARKLE, 48, 88, $5
