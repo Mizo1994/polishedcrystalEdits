@@ -7,7 +7,7 @@
 	db NO_ITEM, KINGS_ROCK ; held items
 	dn GENDER_F50, HATCH_SLOWER ; gender ratio, step cycles to hatch
 
-	abilities_for BISHARP, DEFIANT, INNER_FOCUS, PRESSURE
+	abilities_for BISHARP, DEFIANT, INNER_FOCUS, SHARPNESS
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_HUMANSHAPE, EGG_HUMANSHAPE ; egg groups
 

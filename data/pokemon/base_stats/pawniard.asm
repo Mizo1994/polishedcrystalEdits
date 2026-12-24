@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_SLOWER ; gender ratio, step cycles to hatch
 
-	abilities_for PAWNIARD, DEFIANT, INNER_FOCUS, PRESSURE
+	abilities_for PAWNIARD, DEFIANT, INNER_FOCUS, SHARPNESS
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_HUMANSHAPE, EGG_HUMANSHAPE ; egg groups
 
