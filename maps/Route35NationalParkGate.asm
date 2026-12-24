@@ -446,7 +446,13 @@ Route35NationalParkGatePokefanFText:
 Text_Route35NationalParkGateTutorCharm:
 	text "I can make your"
 	line "#mon cuter with"
-	cont "the move Charm."
+
+	para "the moves Charm or"
+	line "Feather Dance!"
+
+	para "Which one it can"
+	line "learn depends on"
+	cont "the #mon."
 
 	para "Even opposing"
 	line "#mon won't want"
@@ -459,6 +465,6 @@ Text_Route35NationalParkGateTutorQuestion:
 	text "I just need a"
 	line "Silver Leaf, so"
 
-	para "can I teach Charm?"
+	para "can I teach one?"
 	line "Pretty please?"
 	done
