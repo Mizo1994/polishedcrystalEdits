@@ -1,3 +1,58 @@
+_GetPokemonName::
+; Copy the name of wNamedObjectIndex's species and form to wStringBuffer1.
+	; forms with names of their own
+	ld a, [wNamedObjectIndex]
+	ld e, a
+	ld a, [wNamedObjectIndex+1]
+	and SPECIESFORM_MASK
+	ld d, a
+	ld hl, PokemonFormNames
+.form_loop
+	ld a, [hli]
+	and a
+	jr z, .species_name
+	cp e
+	ld a, [hli]
+	jr nz, .next_form
+	cp d
+	jr z, .got_name
+.next_form
+	ld bc, MON_NAME_LENGTH - 1
+	add hl, bc
+	jr .form_loop
+
+.species_name
+	ld a, d
+	call ConvertFormToExtendedSpecies
+	ld d, a
+	ld h, d
+	ld l, e
+	assert MON_NAME_LENGTH - 1 == 10
+	add hl, hl ; hl = hl * 2
+	add hl, hl ; hl = hl * 4
+	add hl, de ; hl = (hl*4) + hl
+	add hl, hl ; hl = (5*hl) + (5*hl)
+	ld de, PokemonNames
+	add hl, de
+.got_name
+	ld de, wStringBuffer1
+	ld bc, MON_NAME_LENGTH - 1
+	rst CopyBytes
+	ld a, '@'
+	ld [de], a
+	ret
+
+MACRO form_name
+	dp \1, \2
+	rawchar \3
+ENDM
+
+PokemonFormNames:
+; species, form, name (padded with '@' to MON_NAME_LENGTH - 1 characters)
+	form_name TENTACOOL,  PALDEAN_FORM, "Toedscool@"
+	form_name TENTACRUEL, PALDEAN_FORM, "Toedscruel"
+	db 0 ; end
+
 PokemonNames::
 	table_width MON_NAME_LENGTH - 1
 	rawchar "?000?@@@@@"

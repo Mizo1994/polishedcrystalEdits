@@ -656,5 +656,7 @@ BitmasksPointers:
 	dw OricorioPomPomBitmasks
 	dw OricorioPauBitmasks
 	dw OricorioSensuBitmasks
+	dw TentacoolPaldeanBitmasks
+	dw TentacruelPaldeanBitmasks
 
 	assert_table_length NUM_UNIQUE_POKEMON

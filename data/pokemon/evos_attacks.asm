@@ -2102,6 +2102,45 @@ endc
 	learnset 48, SLUDGE_BOMB ; Sludge Wave → TM move
 	learnset 52, HYDRO_PUMP_ARMOR_CANNON
 
+	evos_attacks TentacoolPaldean
+	evo_data EVOLVE_LEVEL, 30, TENTACRUEL, PALDEAN_FORM
+	learnset 1, MUD_SLAP_TWIN_BEAM
+	learnset 1, WRAP
+	learnset 4, ABSORB
+	learnset 8, POISONPOWDER_POISON_GAS
+	learnset 8, THUNDER_WAVE_GLARE_STUN_SPORE
+	learnset 12, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 15, TACKLE_SCRATCH
+	learnset 16, MEGA_DRAIN
+	learnset 20, SCREECH
+	learnset 24, BULLDOZE ; Mud Shot → similar move
+	learnset 28, HEX
+	learnset 32, SEED_BOMB
+	learnset 36, SING_HYPNOSIS_SPORE
+	learnset 40, GROWTH_WORK_UP
+	learnset 44, GIGA_DRAIN_PARABOLIC_CHARGE
+	learnset 48, EARTH_POWER
+	learnset 52, POWER_WHIP_WOOD_HAMMER
+
+	evos_attacks TentacruelPaldean
+	learnset 1, MUD_SLAP_TWIN_BEAM
+	learnset 1, WRAP
+	learnset 4, ABSORB
+	learnset 8, POISONPOWDER_POISON_GAS
+	learnset 8, THUNDER_WAVE_GLARE_STUN_SPORE
+	learnset 12, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 15, TACKLE_SCRATCH
+	learnset 16, MEGA_DRAIN
+	learnset 20, SCREECH
+	learnset 24, BULLDOZE ; Mud Shot → similar move
+	learnset 28, HEX
+	learnset 34, SEED_BOMB
+	learnset 40, SING_HYPNOSIS_SPORE
+	learnset 44, GROWTH_WORK_UP
+	learnset 48, GIGA_DRAIN_PARABOLIC_CHARGE
+	learnset 54, EARTH_POWER
+	learnset 58, POWER_WHIP_WOOD_HAMMER
+
 	evos_attacks GeodudePlain
 	evo_data EVOLVE_LEVEL, 25, GRAVELER, PLAIN_FORM
 	learnset 1, TACKLE_SCRATCH

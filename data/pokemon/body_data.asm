@@ -598,5 +598,7 @@ PokemonBodyData:
 	body_data   6,   34, WINGS,        YELLOW ; ORICORIO (ORICORIO_POM_POM_FORM)
 	body_data   6,   34, WINGS,        PINK   ; ORICORIO (ORICORIO_PAU_FORM)
 	body_data   6,   34, WINGS,        PURPLE ; ORICORIO (ORICORIO_SENSU_FORM)
+	body_data   9,  330, TENTACLES,    YELLOW ; TENTACOOL (PALDEAN_FORM)
+	body_data  19,  580, TENTACLES,    BLACK  ; TENTACRUEL (PALDEAN_FORM)
 
 	assert_table_length NUM_EXT_POKEMON

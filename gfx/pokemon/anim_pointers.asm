@@ -656,5 +656,7 @@ AnimationPointers:
 	dw OricorioPomPomAnimation
 	dw OricorioPauAnimation
 	dw OricorioSensuAnimation
+	dw TentacoolPaldeanAnimation
+	dw TentacruelPaldeanAnimation
 
 	assert_table_length NUM_UNIQUE_POKEMON

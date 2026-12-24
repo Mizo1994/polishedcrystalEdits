@@ -685,3 +685,5 @@ PikachuPopStarAnimationExtra: INCLUDE "gfx/pokemon/pikachu_pop_star/anim_idle.as
 FennekinPaldeanAnimationExtra: INCLUDE "gfx/pokemon/fennekin_paldean/anim_idle.asm"
 BraixenPaldeanAnimationExtra: INCLUDE "gfx/pokemon/braixen_paldean/anim_idle.asm"
 DelphoxPaldeanAnimationExtra: INCLUDE "gfx/pokemon/delphox_paldean/anim_idle.asm"
+TentacoolPaldeanAnimationExtra: INCLUDE "gfx/pokemon/tentacool_paldean/anim_idle.asm"
+TentacruelPaldeanAnimationExtra: INCLUDE "gfx/pokemon/tentacruel_paldean/anim_idle.asm"

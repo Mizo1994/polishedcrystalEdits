@@ -2092,6 +2092,16 @@ DelphoxPaldeanMini::     INCBIN "gfx/minis/delphox_paldean.2bpp.lzp"
 DelphoxPaldeanMiniMask:: INCBIN "gfx/minis/delphox_paldean_mask.1bpp.lzp"
 DelphoxPaldeanIcon::     INCBIN "gfx/icons/delphox_paldean.2bpp.lzp"
 
+SECTION "TentacoolPaldean Mini Icon", ROMX
+TentacoolPaldeanMini::     INCBIN "gfx/minis/tentacool_paldean.2bpp.lzp"
+TentacoolPaldeanMiniMask:: INCBIN "gfx/minis/tentacool_paldean_mask.1bpp.lzp"
+TentacoolPaldeanIcon::     INCBIN "gfx/icons/tentacool_paldean.2bpp.lzp"
+
+SECTION "TentacruelPaldean Mini Icon", ROMX
+TentacruelPaldeanMini::     INCBIN "gfx/minis/tentacruel_paldean.2bpp.lzp"
+TentacruelPaldeanMiniMask:: INCBIN "gfx/minis/tentacruel_paldean_mask.1bpp.lzp"
+TentacruelPaldeanIcon::     INCBIN "gfx/icons/tentacruel_paldean.2bpp.lzp"
+
 SECTION "Fletchling Mini Icon", ROMX
 FletchlingMini::     INCBIN "gfx/minis/fletchling.2bpp.lzp"
 FletchlingMiniMask:: INCBIN "gfx/minis/fletchling_mask.1bpp.lzp"

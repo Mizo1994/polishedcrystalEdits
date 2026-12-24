@@ -592,5 +592,7 @@ PokedexDataPointerTable:
 	dba OricorioPomPomPokedexEntry
 	dba OricorioPauPokedexEntry
 	dba OricorioSensuPokedexEntry
+	dba TentacoolPaldeanPokedexEntry
+	dba TentacruelPaldeanPokedexEntry
 
 	assert_table_length NUM_EXT_POKEMON
