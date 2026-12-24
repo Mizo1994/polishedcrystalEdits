@@ -1186,6 +1186,11 @@ SoothingAromaText:
 	cont "area!"
 	prompt
 
+MagusRobeText:
+	text "A magus robe glows"
+	line "over the team!"
+	prompt
+
 FellAsleepText:
 	text "<TARGET>"
 	line "fell asleep!"

@@ -226,6 +226,7 @@ ExtraStarterMons:
 	dp SNEASEL, HISUIAN_FORM
 	dp WOOPER, PALDEAN_FORM
 	dp TAUROS, PALDEAN_FORM
+	dp FENNEKIN, PALDEAN_FORM
 .End:
 
 DEF NUM_EXTRA_STARTER_MONS EQU (ExtraStarterMons.End - ExtraStarterMons) / 2

@@ -152,6 +152,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_SeanceGhost
 	dw BattleAnimFunction_SeanceSummon
 	dw BattleAnimFunction_SeanceFlame
+	dw BattleAnimFunction_MagusRobe
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -6017,3 +6018,37 @@ BattleAnimFunction_SeanceSummon:
 	add hl, bc
 	ld [hl], $20 ; the left end
 	jmp BattleAnim_IncAnonJumptableIndex
+
+; frames of BATTLEANIMFRAMESET_SPELLBIND_WAND
+DEF MAGUS_ROBE_APPEAR_FRAME EQU 11
+DEF MAGUS_ROBE_VANISH_FRAME EQU 20
+
+BattleAnimFunction_MagusRobe:
+; Fades in around the user and floats gently. anim_incobj makes it fade away.
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .init
+	dw .float
+	dw .vanish
+	dw .float
+
+.init
+	ld a, MAGUS_ROBE_APPEAR_FRAME
+	jr .set_frame
+
+.vanish
+	ld a, MAGUS_ROBE_VANISH_FRAME
+.set_frame
+	call BattleAnim_ForceFrame
+	call BattleAnim_IncAnonJumptableIndex
+.float
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	ld d, 2
+	farcall Sine
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	ret

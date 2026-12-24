@@ -13,7 +13,6 @@ AromatherapyUsers:
 	dp FLORGES
 	dp HATENNA
 	dp HATTREM
-	dp HATTERENE
 	dp PETILIL
 	dp LILLIGANT ; both forms
 	dp FOMANTIS

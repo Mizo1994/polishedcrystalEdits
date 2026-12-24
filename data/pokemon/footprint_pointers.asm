@@ -580,4 +580,8 @@ FootprintPointers::
 	fardw PikachuFootprint
 	fardw PikachuFootprint
 
+	fardw VulpixFootprint
+	fardw VulpixFootprint
+	fardw NinetalesFootprint
+
 	assert_table_length NUM_EXT_POKEMON

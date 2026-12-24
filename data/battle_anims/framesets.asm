@@ -874,6 +874,28 @@ endr
 	; ARCANE_PETAL_FRAME
 	battleoamframe BATTLEANIMOAMSET_ARCANE_PETAL, 32
 	battleoamend
+	db 0 ; padding
+	; Magus Robe's frames, picked by BattleAnimFunction_MagusRobe.
+	; MAGUS_ROBE_APPEAR_FRAME: it shimmers into view
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_FAINT,  3
+	battleoamwait 3
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_FAINT,  3
+	battleoamwait 2
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_FAINT,  8
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_WORN,  3
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_FAINT,  3
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_WORN, 32
+	battleoamend
+	db 0 ; padding
+	; MAGUS_ROBE_VANISH_FRAME: it fades away
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_FAINT,  3
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_WORN,  3
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_FAINT,  8
+	battleoamwait 2
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_FAINT,  3
+	battleoamwait 3
+	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_FAINT,  2
+	battleoamdelete
 
 .Frameset_SpellbindCircle:
 	; a magic circle opens, turns by 1/8 every 12 frames, then snaps shut

@@ -623,5 +623,8 @@ INCLUDE "data/pokemon/base_stats/pikachu_belle.asm"
 INCLUDE "data/pokemon/base_stats/pikachu_phd.asm"
 INCLUDE "data/pokemon/base_stats/pikachu_libre.asm"
 INCLUDE "data/pokemon/base_stats/pikachu_pop_star.asm"
+INCLUDE "data/pokemon/base_stats/fennekin_paldean.asm"
+INCLUDE "data/pokemon/base_stats/braixen_paldean.asm"
+INCLUDE "data/pokemon/base_stats/delphox_paldean.asm"
 
 	assert_table_length NUM_EXT_POKEMON - $100
