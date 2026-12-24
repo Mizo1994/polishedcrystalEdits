@@ -669,6 +669,8 @@ INCLUDE "gfx/pokemon/delphox_paldean/front.dimensions"
 INCLUDE "gfx/pokemon/oricorio_pom_pom/front.dimensions"
 INCLUDE "gfx/pokemon/oricorio_pau/front.dimensions"
 INCLUDE "gfx/pokemon/oricorio_sensu/front.dimensions"
+INCLUDE "gfx/pokemon/tentacool_paldean/front.dimensions"
+INCLUDE "gfx/pokemon/tentacruel_paldean/front.dimensions"
 
 	if list_index % 2
 		db size_value << 4

@@ -774,6 +774,10 @@ DEF NUM_COSPLAY_PIKACHU EQU ext_const_value - FIRST_COSPLAY_PIKACHU_FORM
 	ext_const ORICORIO_PAU_FORM     ; (3)
 	ext_const ORICORIO_SENSU_FORM   ; (4)
 
+; paldean forms, continued
+	const_skip ; tentacool (Toedscool)
+	const_skip ; tentacruel (Toedscruel)
+
 DEF NUM_VARIANT_FORMS EQU const_value - FIRST_VARIANT_FORM_MON ; 2f
 
 ; these constants include EGG and a dummy entry as species

@@ -586,5 +586,7 @@ EggSpeciesMovesPointers::
 	dw OricorioEggSpeciesMoves           ; Oricorio (Pom-Pom Style)
 	dw OricorioEggSpeciesMoves           ; Oricorio (Pa'u Style)
 	dw OricorioEggSpeciesMoves           ; Oricorio (Sensu Style)
+	dw TentacoolPaldeanEggSpeciesMoves   ; Tentacool (Paldean Form)
+	dw TentacoolPaldeanEggSpeciesMoves   ; Tentacruel (Paldean Form)
 
 	assert_table_length NUM_EXT_POKEMON

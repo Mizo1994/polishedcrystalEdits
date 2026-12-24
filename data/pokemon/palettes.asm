@@ -1175,6 +1175,10 @@ INCLUDE "gfx/pokemon/oricorio_pau/normal.pal"
 INCLUDE "gfx/pokemon/oricorio_pau/shiny.pal"
 INCLUDE "gfx/pokemon/oricorio_sensu/normal.pal"
 INCLUDE "gfx/pokemon/oricorio_sensu/shiny.pal"
+INCLUDE "gfx/pokemon/tentacool_paldean/normal.pal"
+INCLUDE "gfx/pokemon/tentacool_paldean/shiny.pal"
+INCLUDE "gfx/pokemon/tentacruel_paldean/normal.pal"
+INCLUDE "gfx/pokemon/tentacruel_paldean/shiny.pal"
 
 	assert_table_length NUM_EXT_POKEMON + 1
 

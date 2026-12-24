@@ -591,5 +591,7 @@ FootprintPointers::
 	fardw PidgeyFootprint
 	fardw PidgeyFootprint
 	fardw PidgeyFootprint
+	fardw TentacoolFootprint
+	fardw TentacruelFootprint
 
 	assert_table_length NUM_EXT_POKEMON

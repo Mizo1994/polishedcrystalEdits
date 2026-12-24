@@ -4826,6 +4826,26 @@ DelphoxPaldeanPokedexEntry::
 	next "its friends in"
 	next "healing light.@"
 
+SECTION "TentacoolPaldeanPokedexEntry", ROMX
+TentacoolPaldeanPokedexEntry::
+	db "Woodear@"
+	text "It isn't related"
+	next "to the sea kind."
+	next "It roams damp"
+	page "forests and runs"
+	next "from danger on"
+	next "its long limbs.@"
+
+SECTION "TentacruelPaldeanPokedexEntry", ROMX
+TentacruelPaldeanPokedexEntry::
+	db "Woodear@"
+	text "It gathers deep"
+	next "in the forest and"
+	next "coils its many"
+	page "limbs around any"
+	next "intruder to drain"
+	next "its strength.@"
+
 SECTION "FletchlingPokedexEntry", ROMX
 FletchlingPokedexEntry::
 	db "Tiny Robin@"
