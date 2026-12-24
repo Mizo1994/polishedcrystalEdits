@@ -13286,15 +13286,16 @@ endc
 	learnset 1, TACKLE_SCRATCH ; Pound → Tackle
 	learnset 1, GROWL
 	learnset 4, PECK
+	learnset 9, CHARM ; Feather Dance
 	learnset 13, ACID ; Air Cutter
 	learnset 16, BATON_PASS
-	learnset 20, CHARM ; Feather Dance
+	learnset 20, POWER_GEM ; Revelation Dance
 	learnset 23, DOUBLE_SLAP_PIN_MISSILE ; Double Slap
 	learnset 26, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Teeter Dance → Supersonic
 	learnset 30, ROOST
 	learnset 33, CAPTIVATE
 	learnset 36, AIR_SLASH
-	learnset 40, POWER_GEM ; Revelation Dance
+	learnset 40, DAZZLE ; new move
 	learnset 46, AGILITY_ROCK_POLISH ; Agility
 	learnset 50, HURRICANE
 
