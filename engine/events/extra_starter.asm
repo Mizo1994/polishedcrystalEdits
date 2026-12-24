@@ -1,15 +1,24 @@
-; The extra starter Poke Ball on the small table in Elm's Lab.
-; It offers NUM_EXTRA_STARTER_CHOICES Pokemon picked from ExtraStarterMons.
+; The starter Poke Balls in Elm's Lab.
+; The three on the big table each offer the starters of one type, from
+; TypeStarterMons.
+; The extra one on the small table offers NUM_EXTRA_STARTER_CHOICES Pokemon picked from ExtraStarterMons.
 ; The picks are seeded by the player's trainer ID and secret ID, so they stay
 ; the same for a save file (closing the menu or resetting does not re-roll).
 
 INCLUDE "data/pokemon/extra_starters.asm"
+INCLUDE "data/pokemon/type_starters.asm"
 
 ExtraStarterMenu:
-; Show the choices.
+; Show the choices of the ball given by hScriptVar (a STARTERS_* constant).
 ; Return hScriptVar = TRUE and hScriptVar+1 = table index if one was chosen,
 ; or hScriptVar = FALSE if cancelled.
-	call ExtraStarter_BuildList
+	ldh a, [hScriptVar]
+	and a
+	assert STARTERS_EXTRA == 0
+	push af
+	call z, ExtraStarter_BuildList
+	pop af
+	call nz, TypeStarter_BuildList
 	call LoadStandardMenuHeader
 	xor a
 	ld [wMenuScrollPosition], a
@@ -155,7 +164,8 @@ GiveExtraStarter:
 	ret
 
 ExtraStarter_GetMon:
-; Return species c and form b for ExtraStarterMons index a.
+; Return species c and form b for index a of ExtraStarterMons, which
+; continues into TypeStarterMons.
 	ld hl, ExtraStarterMons
 	ld c, a
 	ld b, 0
@@ -173,6 +183,27 @@ ExtraStarter_GetName:
 	ld [hli], a
 	ld [hl], b
 	jmp GetPokemonName
+
+TypeStarter_BuildList:
+; Fill wExtraStarterCount/wExtraStarterItems with the indexes (+1) of the
+; starters of type a (STARTERS_FIRE, STARTERS_WATER or STARTERS_GRASS).
+	ld c, a
+	ld a, NUM_EXTRA_STARTER_MONS + 1 - NUM_TYPE_STARTER_CHOICES
+.type_loop
+	add NUM_TYPE_STARTER_CHOICES
+	dec c
+	jr nz, .type_loop
+	ld hl, wExtraStarterCount
+	ld c, NUM_TYPE_STARTER_CHOICES
+	ld [hl], c
+	inc hl
+.loop
+	ld [hli], a
+	inc a
+	dec c
+	jr nz, .loop
+	ld [hl], -1
+	ret
 
 ExtraStarter_BuildList:
 ; Fill wExtraStarterCount/wExtraStarterItems with NUM_EXTRA_STARTER_CHOICES

@@ -400,7 +400,7 @@
 	wildmon 55, KAKUNA
 	wildmon 55, METAPOD
 	wildmon 56, SCOLIPEDE
-	wildmon 59, BULBASAUR
+	wildmon 59, WEEPINBELL
 	wildmon 60, PIKACHU
 	; day
 	wildmon 57, BUTTERFREE
@@ -408,7 +408,7 @@
 	wildmon 55, METAPOD
 	wildmon 55, KAKUNA
 	wildmon 56, KAKUNA
-	wildmon 59, BULBASAUR
+	wildmon 59, WEEPINBELL
 	wildmon 60, LEAFEON
 	; nite
 	wildmon 57, NOCTOWL
@@ -416,7 +416,7 @@
 	wildmon 55, NOCTOWL
 	wildmon 55, NOCTOWL
 	wildmon 56, ARIADOS
-	wildmon 59, BULBASAUR
+	wildmon 59, VENOMOTH
 	wildmon 60, NOCTOWL
 	end_grass_wildmons
 
@@ -820,7 +820,7 @@
 	wildmon 54, SLUGMA
 	wildmon 52, FEAROW
 	wildmon 53, MAGCARGO
-	wildmon 54, CHARMANDER
+	wildmon 54, WEEZING
 	wildmon 55, MUK
 	; day
 	wildmon 53, GRIMER
@@ -828,7 +828,7 @@
 	wildmon 54, SLUGMA
 	wildmon 52, FEAROW
 	wildmon 53, MAGCARGO
-	wildmon 54, CHARMANDER
+	wildmon 54, WEEZING
 	wildmon 55, MUK
 	; nite
 	wildmon 53, GRIMER
@@ -836,7 +836,7 @@
 	wildmon 54, GRIMER
 	wildmon 52, MURKROW
 	wildmon 53, MURKROW
-	wildmon 54, CHARMANDER
+	wildmon 54, WEEZING
 	wildmon 55, MUK
 	end_grass_wildmons
 
@@ -1487,112 +1487,112 @@
 	def_grass_wildmons SAFARI_ZONE_HUB
 	db 10 percent ; encounter rate
 	; morn
-	wildmon 55, DODUO
-	wildmon 59, DODRIO
 	wildmon 55, EXEGGCUTE
 	wildmon 60, EXEGGUTOR, ALOLAN_FORM
-	wildmon 58, TANGELA
 	wildmon 60, SCYTHER
+	wildmon 58, BULBASAUR
+	wildmon 58, CHARMANDER
+	wildmon 58, SQUIRTLE
 	wildmon 58, LARVESTA
 	; day
-	wildmon 55, DODUO
-	wildmon 59, DODRIO
 	wildmon 55, EXEGGCUTE
 	wildmon 60, EXEGGUTOR, ALOLAN_FORM
-	wildmon 58, TANGELA
 	wildmon 60, SCYTHER
+	wildmon 58, BULBASAUR
+	wildmon 58, CHARMANDER
+	wildmon 58, SQUIRTLE
 	wildmon 58, LARVESTA
 	; nite
-	wildmon 55, DODUO
-	wildmon 59, DODRIO
 	wildmon 55, EXEGGCUTE
 	wildmon 60, EXEGGUTOR, ALOLAN_FORM
-	wildmon 58, TANGELA
 	wildmon 60, SCYTHER
+	wildmon 58, CHIKORITA
+	wildmon 58, CYNDAQUIL
+	wildmon 58, TOTODILE
 	wildmon 58, LARVESTA
 	end_grass_wildmons
 
 	def_grass_wildmons SAFARI_ZONE_EAST
 	db 10 percent ; encounter rate
 	; morn
-	wildmon 55, PARAS
-	wildmon 57, NIDORINA
-	wildmon 55, PARASECT
 	wildmon 59, TAUROS, PALDEAN_FORM
 	wildmon 60, NIDOKING
 	wildmon 58, ZANGOOSE
+	wildmon 58, CHIKORITA
+	wildmon 58, CYNDAQUIL
+	wildmon 58, TOTODILE
 	wildmon 57, HAKAMO_O
 	; day
-	wildmon 55, PARAS
-	wildmon 57, NIDORINA
-	wildmon 55, PARASECT
 	wildmon 59, TAUROS, PALDEAN_FORM
 	wildmon 60, NIDOKING
 	wildmon 58, ZANGOOSE
+	wildmon 58, TREECKO
+	wildmon 58, TORCHIC
+	wildmon 58, MUDKIP
 	wildmon 60, LUCARIO
 	; nite
-	wildmon 55, PARAS
-	wildmon 57, NIDORINA
-	wildmon 55, PARASECT
 	wildmon 59, TAUROS, PALDEAN_FORM
 	wildmon 60, NIDOKING
 	wildmon 58, ZANGOOSE
+	wildmon 58, TREECKO
+	wildmon 58, TORCHIC
+	wildmon 58, MUDKIP
 	wildmon 60, KOMMO_O
 	end_grass_wildmons
 
 	def_grass_wildmons SAFARI_ZONE_NORTH
 	db 10 percent ; encounter rate
 	; morn
-	wildmon 55, VENONAT
-	wildmon 58, VENOMOTH
-	wildmon 60, RHYDON
-	wildmon 60, CHANSEY
 	wildmon 59, PINSIR
 	wildmon 58, SEVIPER
+	wildmon 60, CHANSEY
+	wildmon 58, ROWLET
+	wildmon 58, LITTEN
+	wildmon 58, POPPLIO
 	wildmon 58, METANG
 	; day
-	wildmon 55, VENONAT
-	wildmon 58, VENOMOTH
-	wildmon 60, RHYDON
-	wildmon 60, CHANSEY
 	wildmon 59, PINSIR
 	wildmon 58, SEVIPER
+	wildmon 60, CHANSEY
+	wildmon 58, ROWLET
+	wildmon 58, LITTEN
+	wildmon 58, POPPLIO
 	wildmon 58, METANG
 	; nite
-	wildmon 55, VENONAT
-	wildmon 58, VENOMOTH
-	wildmon 60, RHYDON
-	wildmon 60, KANGASKHAN
 	wildmon 59, PINSIR
 	wildmon 58, SEVIPER
+	wildmon 60, KANGASKHAN
+	wildmon 58, SPRIGATITO
+	wildmon 58, FENNEKIN
+	wildmon 58, FROAKIE
 	wildmon 58, METANG
 	end_grass_wildmons
 
 	def_grass_wildmons SAFARI_ZONE_WEST
 	db 10 percent ; encounter rate
 	; morn
-	wildmon 55, VENONAT
-	wildmon 58, NIDORINA
-	wildmon 60, MAROWAK
 	wildmon 59, TAUROS, TAUROS_PALDEAN_WATER_FORM
 	wildmon 58, LYCANROC
 	wildmon 60, KANGASKHAN
+	wildmon 58, SPRIGATITO
+	wildmon 58, FENNEKIN
+	wildmon 58, FROAKIE
 	wildmon 58, GABITE
 	; day
-	wildmon 55, VENONAT
-	wildmon 58, NIDORINA
-	wildmon 60, MAROWAK
 	wildmon 59, TAUROS, TAUROS_PALDEAN_WATER_FORM
 	wildmon 58, LYCANROC
 	wildmon 60, KANGASKHAN
+	wildmon 58, GROOKEY
+	wildmon 58, FUECOCO
+	wildmon 58, OSHAWOTT
 	wildmon 58, LYCANROC, LYCANROC_DUSK_FORM
 	; nite
-	wildmon 55, VENONAT
-	wildmon 58, NIDORINO
-	wildmon 60, MAROWAK
 	wildmon 59, TAUROS, TAUROS_PALDEAN_WATER_FORM
 	wildmon 58, LYCANROC, LYCANROC_MIDNIGHT_FORM
 	wildmon 60, KANGASKHAN
+	wildmon 58, GROOKEY
+	wildmon 58, FUECOCO
+	wildmon 58, OSHAWOTT
 	wildmon 58, GABITE
 	end_grass_wildmons
 
@@ -1716,7 +1716,7 @@
 	wildmon 58, SANDSHREW, ALOLAN_FORM
 	wildmon 59, SANDSLASH, ALOLAN_FORM
 	wildmon 61, ARCTIBAX
-	wildmon 62, SQUIRTLE
+	wildmon 62, DEWGONG
 	wildmon 63, GOLBAT
 	; day
 	wildmon 57, SEEL
@@ -1724,7 +1724,7 @@
 	wildmon 58, SANDSHREW, ALOLAN_FORM
 	wildmon 59, SANDSLASH, ALOLAN_FORM
 	wildmon 61, ARCTIBAX
-	wildmon 62, SQUIRTLE
+	wildmon 62, DEWGONG
 	wildmon 63, GOLBAT
 	; nite
 	wildmon 57, SEEL
@@ -1732,7 +1732,7 @@
 	wildmon 58, SANDSHREW, ALOLAN_FORM
 	wildmon 59, SANDSLASH, ALOLAN_FORM
 	wildmon 61, ARCTIBAX
-	wildmon 62, SQUIRTLE
+	wildmon 62, DEWGONG
 	wildmon 63, GOLBAT
 	end_grass_wildmons
 

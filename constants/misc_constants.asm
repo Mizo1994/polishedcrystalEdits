@@ -72,5 +72,14 @@ DEF JOYP_SGB_MLT_REQ EQU %00000011
 	const ERR_PEBKAC
 DEF NUM_ERR_CODES EQU const_value
 
-; Elm's Lab extra starter Poke Ball (see engine/events/extra_starter.asm)
+; Elm's Lab starter Poke Balls (see engine/events/extra_starter.asm)
 DEF NUM_EXTRA_STARTER_CHOICES EQU 7
+DEF NUM_TYPE_STARTER_CHOICES EQU 6
+
+; ExtraStarterMenu arguments
+	const_def
+	const STARTERS_EXTRA ; 0
+	const STARTERS_FIRE  ; 1
+	const STARTERS_WATER ; 2
+	const STARTERS_GRASS ; 3
+DEF NUM_STARTER_TYPES EQU const_value - 1
