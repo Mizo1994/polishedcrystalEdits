@@ -1952,6 +1952,13 @@ MetagrossFrontpic: INCBIN "gfx/pokemon/metagross/front.animated.2bpp.lzp"
 MetagrossBackpic:  INCBIN "gfx/pokemon/metagross/back.2bpp.lzp"
 MetagrossFrames:   INCLUDE "gfx/pokemon/metagross/frames.asm"
 
+SECTION "Shiny Metagross Pic", ROMX
+; Shiny Metagross has a gold X and claws; see GetShinyFrontpicPointer.
+; These share MetagrossFrames, so all three pics need the same tile layout.
+; In battle, the eye tiles have their own palette. Elsewhere, the eyes are white.
+MetagrossShinyBattleFrontpic:: INCBIN "gfx/pokemon/metagross_shiny/front.animated.2bpp.lzp"
+MetagrossShinyFrontpic::       INCBIN "gfx/pokemon/metagross_shiny_menu/front.animated.2bpp.lzp"
+
 SECTION "Gible Pics", ROMX
 GibleFrontpic: INCBIN "gfx/pokemon/gible/front.animated.2bpp.lzp"
 GibleBackpic:  INCBIN "gfx/pokemon/gible/back.2bpp.lzp"

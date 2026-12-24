@@ -325,6 +325,14 @@ Pokedex_SwitchNormalOrShinyPaletteAndUpdate:
 ; Also reloads mini palette.
 	call Pokedex_SwitchNormalOrShinyPalette
 	ret nc
+	; Only Metagross has a different pic when it's shiny.
+	ld a, [wCurPartySpecies]
+	cp LOW(METAGROSS)
+	jr nz, Pokedex_GetMonIconPalette
+	ld a, BANK(wCurPartySpecies)
+	call StackCallInWRAMBankA
+.Function:
+	call Pokedex_PrepareFrontpic
 	; fallthrough
 Pokedex_GetMonIconPalette:
 	ld a, BANK(wBGPals1)
@@ -345,6 +353,15 @@ Pokedex_GetMonIconPalette:
 	ld [hld], a
 	ld [hl], c
 	jmp Pokedex_ScheduleScreenUpdate
+
+Pokedex_PrepareFrontpic:
+; Load the pic for the current mon and shininess, and schedule its reload.
+	ld a, [wPokedex_Shiny]
+	ld [wTempMonPersonality], a
+	farcall PrepareFrontpic
+	ld hl, wPokedex_GFXFlags
+	set DEXGFX_FRONTPIC, [hl]
+	ret
 
 Pokedex_PrevPageMon:
 	ld a, -1
@@ -3305,11 +3322,9 @@ endc
 	push af
 	ld a, BANK(wCurPartySpecies)
 	ldh [rWBK], a
-	farcall PrepareFrontpic
+	call Pokedex_PrepareFrontpic
 	pop af
 	ldh [rWBK], a
-	ld hl, wPokedex_GFXFlags
-	set DEXGFX_FRONTPIC, [hl]
 
 	; Check if this mon has variants
 	ld hl, wPokedex_Personality

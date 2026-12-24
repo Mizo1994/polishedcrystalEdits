@@ -10,13 +10,17 @@ Pokepic::
 	cp -1
 	jr z, .partymon
 	farcall LoadPokemonPalette
+	xor a ; not shiny
 	jr .got_palette
 .partymon
 	farcall LoadPartyMonPalette
 	ld a, MON_FORM
 	call GetPartyParamLocationAndValue
 	ld [wCurForm], a
+	ld a, MON_PERSONALITY
+	call GetPartyParamLocationAndValue
 .got_palette
+	ld [wTempMonPersonality], a
 	call UpdateTimePals
 	xor a
 	assert NO_BG_MAP_TRANSFER == 0

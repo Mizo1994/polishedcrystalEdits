@@ -649,6 +649,9 @@ GetEggFrontpic:
 
 GetHatchlingFrontpic:
 	push de
+	ld a, MON_PERSONALITY
+	call GetPartyParamLocationAndValue
+	ld [wTempMonPersonality], a
 	ld a, MON_FORM
 	call GetPartyParamLocationAndValue
 	ld [wCurForm], a

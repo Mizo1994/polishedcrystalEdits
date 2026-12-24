@@ -54,6 +54,7 @@ _GetFrontpic:
 	ret
 
 _PrepareFrontpic:
+; wTempMonPersonality must have the right shininess; see GetShinyFrontpicPointer.
 	push de
 
 	; This is no longer needed for the pic size, but do it just
@@ -86,6 +87,7 @@ _PrepareFrontpic:
 	ld a, BANK(PokemonPicPointers)
 	call GetFarWord
 	pop bc
+	farcall GetShinyFrontpicPointer
 
 	ld a, BANK(wDecompressScratch)
 	ldh [rWBK], a

@@ -4,6 +4,8 @@ GetTrademonFrontpic:
 	ld [wCurSpecies], a
 	ld a, [wOTTrademonForm]
 	ld [wCurForm], a
+	ld a, [wOTTrademonPersonality]
+	ld [wTempMonPersonality], a
 	call GetBaseData
 	ld de, vTiles2
 	farjp PrepareAnimatedFrontpic
