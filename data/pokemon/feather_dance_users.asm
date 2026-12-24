@@ -1,6 +1,5 @@
 ; Charm is a shared move slot: Feather Dance (Flying, otherwise the same move) for
-; these Pokemon. They learn it in the official games, or evolve from one that does.
-; Mew is left out because it learns Charm.
+; these Pokemon: every bird with feathers. Mew is left out because it learns Charm.
 
 FeatherDanceUsers:
 	dp PIDGEY
@@ -8,10 +7,13 @@ FeatherDanceUsers:
 	dp PIDGEOT
 	dp SPEAROW
 	dp FEAROW
-	dp FARFETCH_D, PLAIN_FORM
+	dp FARFETCH_D ; both forms
+	dp SIRFETCH_D
 	dp DODUO
 	dp DODRIO
-	dp ARTICUNO, PLAIN_FORM
+	dp ARTICUNO ; both forms
+	dp ZAPDOS ; both forms
+	dp MOLTRES ; both forms
 	dp HOOTHOOT
 	dp NOCTOWL
 	dp NATU
@@ -19,6 +21,9 @@ FeatherDanceUsers:
 	dp MURKROW
 	dp HONCHKROW
 	dp DELIBIRD
+	dp SKARMORY
+	dp LUGIA
+	dp HO_OH
 	dp TORCHIC
 	dp COMBUSKEN
 	dp BLAZIKEN
@@ -36,5 +41,6 @@ FeatherDanceUsers:
 	dp DARTRIX
 	dp DECIDUEYE ; both forms
 	dp FROSMOTH
+	dp FLITTLE
 	dp ESPATHRA
 	dw 0
