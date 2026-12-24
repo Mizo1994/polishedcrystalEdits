@@ -634,5 +634,7 @@ INCLUDE "data/pokemon/base_stats/delphox_paldean.asm"
 INCLUDE "data/pokemon/base_stats/oricorio_pom_pom.asm"
 INCLUDE "data/pokemon/base_stats/oricorio_pau.asm"
 INCLUDE "data/pokemon/base_stats/oricorio_sensu.asm"
+INCLUDE "data/pokemon/base_stats/tentacool_paldean.asm"
+INCLUDE "data/pokemon/base_stats/tentacruel_paldean.asm"
 
 	assert_table_length NUM_EXT_POKEMON - $100

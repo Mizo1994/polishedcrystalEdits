@@ -2564,6 +2564,16 @@ DelphoxPaldeanFrontpic: INCBIN "gfx/pokemon/delphox_paldean/front.animated.2bpp.
 DelphoxPaldeanBackpic:  INCBIN "gfx/pokemon/delphox_paldean/back.2bpp.lzp"
 DelphoxPaldeanFrames:   INCLUDE "gfx/pokemon/delphox_paldean/frames.asm"
 
+SECTION "TentacoolPaldean Pics", ROMX
+TentacoolPaldeanFrontpic: INCBIN "gfx/pokemon/tentacool_paldean/front.animated.2bpp.lzp"
+TentacoolPaldeanBackpic:  INCBIN "gfx/pokemon/tentacool_paldean/back.2bpp.lzp"
+TentacoolPaldeanFrames:   INCLUDE "gfx/pokemon/tentacool_paldean/frames.asm"
+
+SECTION "TentacruelPaldean Pics", ROMX
+TentacruelPaldeanFrontpic: INCBIN "gfx/pokemon/tentacruel_paldean/front.animated.2bpp.lzp"
+TentacruelPaldeanBackpic:  INCBIN "gfx/pokemon/tentacruel_paldean/back.2bpp.lzp"
+TentacruelPaldeanFrames:   INCLUDE "gfx/pokemon/tentacruel_paldean/frames.asm"
+
 SECTION "Fletchling Pics", ROMX
 FletchlingFrontpic: INCBIN "gfx/pokemon/fletchling/front.animated.2bpp.lzp"
 FletchlingBackpic:  INCBIN "gfx/pokemon/fletchling/back.2bpp.lzp"

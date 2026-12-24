@@ -388,6 +388,15 @@ TentacoolEggSpeciesMoves:
 	db EXTRASENSORY ; Steel Eater
 	db $ff
 
+TentacoolPaldeanEggSpeciesMoves:
+	dp TENTACOOL, PALDEAN_FORM
+	db KNOCK_OFF
+	db LEECH_SEED
+	db MIRROR_COAT
+	db RAPID_SPIN
+	db TOXIC_SPIKES
+	db $ff
+
 GeodudePlainEggSpeciesMoves:
 	dp GEODUDE, PLAIN_FORM
 	db ROCK_SLIDE

@@ -655,5 +655,7 @@ PokemonPicPointers::
 	pics OricorioPomPom
 	pics OricorioPau
 	pics OricorioSensu
+	pics TentacoolPaldean
+	pics TentacruelPaldean
 
 	assert_table_length NUM_UNIQUE_POKEMON

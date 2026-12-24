@@ -640,5 +640,7 @@ endr
 	mini_icon OricorioPomPom
 	mini_icon OricorioPau
 	mini_icon OricorioSensu
+	mini_icon TentacoolPaldean
+	mini_icon TentacruelPaldean
 
 	assert_table_length NUM_UNIQUE_POKEMON

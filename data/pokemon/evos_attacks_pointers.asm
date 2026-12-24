@@ -597,5 +597,7 @@ EvosAttacksPointers::
 	evos_attacks_ptr OricorioEvosAttacks
 	evos_attacks_ptr OricorioEvosAttacks
 	evos_attacks_ptr OricorioEvosAttacks
+	evos_attacks_ptr TentacoolPaldeanEvosAttacks
+	evos_attacks_ptr TentacruelPaldeanEvosAttacks
 
 	assert_table_length NUM_EXT_POKEMON
