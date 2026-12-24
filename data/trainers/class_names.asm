@@ -190,4 +190,5 @@ TrainerClassNames::
 	li "<PK><MN> Trainer" ; MODEL_GIRL9
 	li "<PK><MN> Trainer" ; MODEL_BOY10
 	li "<PK><MN> Trainer" ; MODEL_BOY11
+	li "<PK><MN> Trainer" ; MODEL_BOY12
 	assert_list_length NUM_TRAINER_CLASSES

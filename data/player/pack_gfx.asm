@@ -74,4 +74,12 @@ endr
 	fardw PackM4GFX ; BERRIES
 	fardw PackM5GFX ; KEY_ITEM
 
+; PLAYER_MODEL_BOY12
+	fardw PackM0GFX ; ITEM
+	fardw PackM1GFX ; MEDICINE
+	fardw PackM2GFX ; BALL
+	fardw PackM3GFX ; TM_HM
+	fardw PackM4GFX ; BERRIES
+	fardw PackM5GFX ; KEY_ITEM
+
 	assert_table_length NUM_PLAYER_GENDERS * NUM_POCKETS

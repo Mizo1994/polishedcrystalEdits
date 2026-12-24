@@ -228,6 +228,7 @@ PokeCenter2F_EnterRoom:
 	endr
 	dw .Male ; PLAYER_MODEL_BOY10
 	dw .Male ; PLAYER_MODEL_BOY11
+	dw .Male ; PLAYER_MODEL_BOY12
 	assert_table_length NUM_PLAYER_GENDERS
 .Male:
 	variablesprite SPRITE_LINK_TRAINER, SPRITE_CHRIS

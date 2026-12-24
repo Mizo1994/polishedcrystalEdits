@@ -86,8 +86,8 @@ MACRO player_gender_to_trainer_class
 	assert PLAYER_ENBY + 1 == JACKY
 	assert PLAYER_BETA + 1 == EUNA
 	assert PLAYER_DAWN + 1 == FIRST_PLAYER_MODEL
-	assert MODEL_BOY1 == HIKARI + 1 && MODEL_BOY11 == HIKARI + NUM_PLAYER_MODELS
-	assert PLAYER_MODEL_BOY11 == NUM_PLAYER_GENDERS - 1
+	assert MODEL_BOY1 == HIKARI + 1 && MODEL_BOY12 == HIKARI + NUM_PLAYER_MODELS
+	assert PLAYER_MODEL_BOY12 == NUM_PLAYER_GENDERS - 1
 	assert PLAYER_MODEL_BOY9 & 1 == 1 && PLAYER_MODEL_GIRL9 & 1 == 0
 	cp PLAYER_DAWN
 	jr nc, .new_character\@
@@ -116,13 +116,15 @@ MACRO player_gender_to_ow_pal
 	jr z, .red\@
 	cp PLAYER_MODEL_GIRL9
 	jr z, .red\@
+	cp PLAYER_MODEL_BOY12
+	jr z, .red\@
 	cp PLAYER_MODEL_BOY8
 	jr z, .purple\@
 .blue\@
 	ld a, PAL_OW_BLUE ; Prism character models, the ponytail girl and the blue jacket boy
 	jr .done\@
 .red\@
-	ld a, PAL_OW_RED ; the spiky-haired boy, Serena and the red-haired girl
+	ld a, PAL_OW_RED ; the spiky-haired boy, Serena, the red-haired girl and the brown-haired trainer
 	jr .done\@
 .purple\@
 	ld a, PAL_OW_PURPLE ; the purple hat trainer

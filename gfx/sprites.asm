@@ -925,3 +925,15 @@ ModelBoy11SurfSpriteGFX:: INCBIN "gfx/sprites/model_boy11_surf.2bpp.lzp"
 
 SECTION "ModelBoy11RunSpriteGFX", ROMX
 ModelBoy11RunSpriteGFX:: INCBIN "gfx/sprites/model_boy11_run.2bpp.lzp"
+
+SECTION "ModelBoy12SpriteGFX", ROMX
+ModelBoy12SpriteGFX:: INCBIN "gfx/sprites/model_boy12.2bpp.lzp"
+
+SECTION "ModelBoy12BikeSpriteGFX", ROMX
+ModelBoy12BikeSpriteGFX:: INCBIN "gfx/sprites/model_boy12_bike.2bpp.lzp"
+
+SECTION "ModelBoy12SurfSpriteGFX", ROMX
+ModelBoy12SurfSpriteGFX:: INCBIN "gfx/sprites/model_boy12_surf.2bpp.lzp"
+
+SECTION "ModelBoy12RunSpriteGFX", ROMX
+ModelBoy12RunSpriteGFX:: INCBIN "gfx/sprites/model_boy12_run.2bpp.lzp"

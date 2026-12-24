@@ -11,4 +11,5 @@ INCLUDE "gfx/pokegear/pokegear_f.pal" ; PLAYER_MODEL_GIRL*
 endr
 INCLUDE "gfx/pokegear/pokegear_m.pal" ; PLAYER_MODEL_BOY10
 INCLUDE "gfx/pokegear/pokegear_m.pal" ; PLAYER_MODEL_BOY11
+INCLUDE "gfx/pokegear/pokegear_m.pal" ; PLAYER_MODEL_BOY12
 	assert_table_length NUM_PLAYER_GENDERS

@@ -17,4 +17,5 @@ DefaultPlayerNames:
 	rawchar "Kris@@@@", 0, 0, 0 ; PLAYER_MODEL_GIRL9
 	rawchar "Hilbert@", 0, 0, 0 ; PLAYER_MODEL_BOY10
 	rawchar "Nate@@@@", 0, 0, 0 ; PLAYER_MODEL_BOY11
+	rawchar "Chris@@@", 0, 0, 0 ; PLAYER_MODEL_BOY12
 	assert_table_length NUM_PLAYER_GENDERS
