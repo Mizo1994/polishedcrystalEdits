@@ -1127,6 +1127,8 @@ CharacterPickerBoys:
 	db PLAYER_MODEL_BOY5
 	db PLAYER_MODEL_BOY6
 	db PLAYER_MODEL_BOY7
+	db PLAYER_MODEL_BOY8
+	db PLAYER_MODEL_BOY9
 	db -1 ; end
 
 CharacterPickerGirls:
@@ -1141,6 +1143,7 @@ CharacterPickerGirls:
 	db PLAYER_MODEL_GIRL6
 	db PLAYER_MODEL_GIRL7
 	db PLAYER_MODEL_GIRL8
+	db PLAYER_MODEL_GIRL9
 	db -1 ; end
 
 CharacterPickerNames:
@@ -1165,7 +1168,10 @@ CharacterPickerNames:
 	db "Model 9@" ; PLAYER_MODEL_GIRL6
 	db "Model 9@" ; PLAYER_MODEL_BOY7
 	db "Model10@" ; PLAYER_MODEL_GIRL7
+	db "Model10@" ; PLAYER_MODEL_BOY8
 	db "Model11@" ; PLAYER_MODEL_GIRL8
+	db "Model11@" ; PLAYER_MODEL_BOY9
+	db "Model12@" ; PLAYER_MODEL_GIRL9
 	assert_table_length NUM_PLAYER_GENDERS
 
 DEF COLOR_LIST_ROWS EQU 9 ; visible list entries

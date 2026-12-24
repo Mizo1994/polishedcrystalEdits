@@ -571,3 +571,12 @@ ModelGirl7Pic: INCBIN "gfx/trainers/model_girl7.2bpp.lzp"
 
 SECTION "ModelGirl8Pic", ROMX
 ModelGirl8Pic: INCBIN "gfx/trainers/model_girl8.2bpp.lzp"
+
+SECTION "ModelBoy8Pic", ROMX
+ModelBoy8Pic: INCBIN "gfx/trainers/model_boy8.2bpp.lzp"
+
+SECTION "ModelBoy9Pic", ROMX
+ModelBoy9Pic: INCBIN "gfx/trainers/model_boy9.2bpp.lzp"
+
+SECTION "ModelGirl9Pic", ROMX
+ModelGirl9Pic: INCBIN "gfx/trainers/model_girl9.2bpp.lzp"

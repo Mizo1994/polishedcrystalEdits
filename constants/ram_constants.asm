@@ -226,9 +226,12 @@ DEF FIRST_PLAYER_MODEL EQU const_value
 	const PLAYER_MODEL_GIRL5 ; 14
 	const PLAYER_MODEL_BOY6  ; 15
 	const PLAYER_MODEL_GIRL6 ; 16
-	const PLAYER_MODEL_BOY7  ; 17 (not from Prism)
+	const PLAYER_MODEL_BOY7  ; 17 (the spiky-haired boy; these last six are not from Prism)
 	const PLAYER_MODEL_GIRL7 ; 18 (Serena; not from Prism)
-	const PLAYER_MODEL_GIRL8 ; 19 (not from Prism, and odd unlike the other girls)
+	const PLAYER_MODEL_BOY8  ; 19 (the purple hat trainer)
+	const PLAYER_MODEL_GIRL8 ; 20 (the ponytail girl)
+	const PLAYER_MODEL_BOY9  ; 21 (the blue jacket boy)
+	const PLAYER_MODEL_GIRL9 ; 22 (the red-haired girl)
 DEF NUM_PLAYER_GENDERS EQU const_value
 DEF NUM_PLAYER_MODELS EQU NUM_PLAYER_GENDERS - FIRST_PLAYER_MODEL
 

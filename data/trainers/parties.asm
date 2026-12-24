@@ -14625,5 +14625,14 @@ ModelBoy7Group:
 ModelGirl7Group:
 	def_trainer_class MODEL_GIRL7
 
+ModelBoy8Group:
+	def_trainer_class MODEL_BOY8
+
 ModelGirl8Group:
 	def_trainer_class MODEL_GIRL8
+
+ModelBoy9Group:
+	def_trainer_class MODEL_BOY9
+
+ModelGirl9Group:
+	def_trainer_class MODEL_GIRL9
