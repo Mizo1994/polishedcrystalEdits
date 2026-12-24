@@ -6018,7 +6018,7 @@ BattleAnim2_RevelationDanceFire:
 	anim_wait 6
 	anim_loop 3, .engulf
 	anim_wait 16
-	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_incbgeffect ANIM_BG_DUSK_OVERLAY
 	anim_wait 24
 	anim_ret
 
@@ -6041,7 +6041,7 @@ BattleAnim2_RevelationDanceElectric:
 	anim_sound 0, 1, SFX_THUNDERSHOCK
 	anim_obj ANIM_OBJ_SPARKS_CIRCLE_BIG, 136, 56, $0
 	anim_wait 40
-	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_incbgeffect ANIM_BG_DUSK_OVERLAY
 	anim_wait 24
 	anim_ret
 
@@ -6073,7 +6073,7 @@ BattleAnim2_RevelationDancePsychic:
 	anim_wait 40
 	anim_clearobjs
 	anim_wait 1
-	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_incbgeffect ANIM_BG_DUSK_OVERLAY
 	anim_wait 24
 	anim_ret
 
@@ -6097,7 +6097,7 @@ BattleAnim2_RevelationDanceGhost:
 	anim_wait 32
 	anim_clearobjs
 	anim_wait 1
-	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_incbgeffect ANIM_BG_DUSK_OVERLAY
 	anim_wait 24
 	anim_ret
 
@@ -6109,7 +6109,7 @@ BattleAnim2_RevelationDance:
 	; that many sparkles are up at a time. Palettes have to be set before the lights go
 	; down, because setting one brings the lights back up.
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_SPOTLIGHT
-	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $2, $0 ; keep the user lit
+	anim_bgeffect ANIM_BG_DUSK_OVERLAY, $0, $0, $0
 	anim_wait 28
 	anim_sound 0, 0, SFX_MOONLIGHT
 	anim_obj ANIM_OBJ_DANCE_SPOTLIGHT, 48, 84, $0
@@ -6128,6 +6128,7 @@ BattleAnim2_RevelationDance:
 	anim_wait 32
 	anim_incbgeffect ANIM_BG_DANCE
 	anim_wait 8
+	anim_incbgeffect ANIM_BG_DUSK_OVERLAY ; darken the user as its spotlight goes out
 	anim_clearobjs
 	anim_wait 12
 	anim_ret

@@ -1381,6 +1381,7 @@ DEF NUM_BATTLEANIMOAMSETS EQU const_value
 	const ANIM_BG_BREAK_NECK
 	const ANIM_BG_BLUE_FLASHES
 	const ANIM_BG_DANCE
+	const ANIM_BG_DUSK_OVERLAY
 DEF NUM_ANIM_BGS EQU const_value - 1
 
 ; wBattleAnimTileDict keys (see wram.asm)
