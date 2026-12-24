@@ -155,6 +155,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_MagusRobe
 	dw BattleAnimFunction_EvilEyes
 	dw BattleAnimFunction_BloodDrop
+	dw BattleAnimFunction_FeatherBurst
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -6114,3 +6115,95 @@ BattleAnimFunction_BloodDrop:
 	db -2, -4, -6, -7, -8, -9, -9, -9, -8, -7, -6, -4
 	db -2, 0, 2, 5, 8, 11, 14
 .heights_end
+
+DEF FEATHER_BURST_RADIUS EQU 30 ; pixels
+DEF FEATHER_BURST_SWAY   EQU 5 ; pixels
+DEF FEATHER_BURST_FLIGHT EQU $10 ; frames, a quarter of a sine wave
+DEF FEATHER_BURST_FALL   EQU 40 ; frames
+
+BattleAnimFunction_FeatherBurst:
+; A feather knocked loose by a hit: it flies out, slowing down, then sways to the ground
+; Obj Param: Direction it flies in ($00 = right, $10 = down, $20 = left, $30 = up)
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .init
+	dw .fly
+	dw .fall
+
+.init
+	; feathers that fly to the left are mirrored
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	sub $11
+	cp $1f
+	jr nc, .not_left
+	ld hl, BATTLEANIMSTRUCT_OAMFLAGS
+	add hl, bc
+	ld a, [hl]
+	xor OAM_XFLIP
+	ld [hl], a
+.not_left
+	call BattleAnim_IncAnonJumptableIndex
+.fly
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	cp FEATHER_BURST_FLIGHT
+	jr nc, .start_fall
+	inc a
+	ld d, FEATHER_BURST_RADIUS
+	farcall Sine
+	ld d, a ; current distance
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld e, [hl]
+	push de
+	ld a, e
+	farcall Sine
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	pop de
+	ld a, e
+	farcall Cosine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	; the sway is centered on where the flight ends
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	ld [hl], a
+	ret
+
+.start_fall
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], 0
+	call BattleAnim_IncAnonJumptableIndex
+.fall
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	cp FEATHER_BURST_FALL
+	jmp nc, FarDeinitBattleAnimation
+	; drop 1 pixel every other frame
+	rrca
+	jr c, .sway
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	inc [hl]
+.sway
+	rlca
+	add a
+	ld d, FEATHER_BURST_SWAY
+	farcall Sine
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	add [hl]
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	ret

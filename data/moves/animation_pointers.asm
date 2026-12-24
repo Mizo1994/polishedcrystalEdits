@@ -19,7 +19,7 @@ BattleAnimations::
 	fardw BattleAnim_SwordsDance
 	fardw BattleAnim_Cut
 	fardw BattleAnim_Gust
-	fardw BattleAnim_WingAttack
+	fardw2 BattleAnim2_WingAttack
 	fardw BattleAnim_SuckerPunch
 	fardw BattleAnim_Fly
 	fardw BattleAnim_DazzlinGleam

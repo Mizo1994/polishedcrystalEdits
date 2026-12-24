@@ -6201,3 +6201,24 @@ BattleAnim2_FeatherDance:
 	anim_obj ANIM_OBJ_FEATHER_FALL, 138, 22, $0
 	anim_wait 104
 	anim_ret
+
+BattleAnim2_WingAttack:
+	; both wings beat the target, knocking feathers loose
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_MISC
+	anim_sound 0, 1, SFX_WING_ATTACK
+	anim_obj ANIM_OBJ_HIT_YFIX, -14, 4,   7, 0, $0
+	anim_obj ANIM_OBJ_HIT_YFIX,  14, 4,   7, 0, $0
+	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $26
+	anim_wait 6
+	anim_sound 0, 1, SFX_WING_ATTACK
+	anim_obj ANIM_OBJ_HIT_YFIX, -14, 0,   7, 0, $0
+	anim_obj ANIM_OBJ_HIT_YFIX,  15, 0,   7, 0, $0
+	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $3a
+	anim_wait 6
+	anim_sound 0, 1, SFX_WING_ATTACK
+	anim_obj ANIM_OBJ_HIT_YFIX, -15, 4,   7, 0, $0
+	anim_obj ANIM_OBJ_HIT_YFIX,  15, 4,   7, 0, $0
+	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $20
+	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $0
+	anim_wait 60
+	anim_ret

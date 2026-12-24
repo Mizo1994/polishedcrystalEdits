@@ -4792,8 +4792,6 @@ BattleAnim_SteelWing:
 	anim_resetobp0
 	anim_jump BattleAnimSub_WingAttack
 
-BattleAnim_WingAttack:
-	anim_1gfx ANIM_GFX_HIT
 BattleAnimSub_WingAttack:
 	anim_sound 0, 1, SFX_WING_ATTACK
 	anim_obj ANIM_OBJ_HIT_YFIX, -14, 4,   7, 0, $0
