@@ -12,7 +12,12 @@ DEF NIGHT_OVERLAY_STRENGTH EQU 24 ; in 32nds, one step per frame
 ; "battle turn" arguments
 DEF NIGHT_OVERLAY_LIT_TARGET EQU 1
 DEF NIGHT_OVERLAY_LIT_USER   EQU 2
-DEF NIGHT_OVERLAY_DUSK_F     EQU 7 ; set for a purple tint (see BattleBGEffect_DuskOverlay)
+; added to one of the above to change the color, which is blue without them
+DEF NIGHT_OVERLAY_KEEP_RED_F   EQU 5 ; dim red by half as much
+DEF NIGHT_OVERLAY_KEEP_GREEN_F EQU 6 ; dim green by half as much
+DEF NIGHT_OVERLAY_DIM_BLUE_F   EQU 7 ; dim blue by twice as much
+DEF NIGHT_OVERLAY_COLOR_MASK   EQU %11100000
+DEF DUSK_OVERLAY_COLOR EQU 1 << NIGHT_OVERLAY_DIM_BLUE_F ; dark gray
 DEF HEAT_OVERLAY_STRENGTH EQU 11 ; in 32nds, one step per frame
 DEF BLUE_FLASHES_STRENGTH EQU 16 ; in 32nds, at the brightest point of each flash
 
@@ -2750,19 +2755,23 @@ BattleBGEffect_NightOverlay:
 	ld a, [de]
 	inc de
 	ld h, a
-	; dim blue by up to 3/8
+	; dim blue by up to 3/8, or 3/4 with NIGHT_OVERLAY_DIM_BLUE_F
 	rrca
 	rrca
 	and %11111
 	call .GetShare
+	ld a, [wBattleAnimTemp0]
+	bit NIGHT_OVERLAY_DIM_BLUE_F, a
+	jr nz, .got_blue_share
 	srl b
+.got_blue_share
 	ld a, h
 	rrca
 	rrca
 	and %11111
 	sub b
 	push af
-	; dim green by up to 3/4
+	; dim green by up to 3/4, or 3/8 with NIGHT_OVERLAY_KEEP_GREEN_F
 	ld a, l
 	and %11100000
 	ld b, a
@@ -2773,16 +2782,21 @@ BattleBGEffect_NightOverlay:
 	rrca
 	ld h, a ; green
 	call .GetShare
+	ld a, [wBattleAnimTemp0]
+	bit NIGHT_OVERLAY_KEEP_GREEN_F, a
+	jr z, .got_green_share
+	srl b
+.got_green_share
 	ld a, h
 	sub b
 	ld h, a
-	; dim red by up to 3/4, or 3/8 for a purple tint
+	; dim red by up to 3/4, or 3/8 with NIGHT_OVERLAY_KEEP_RED_F
 	ld a, l
 	and %11111
 	ld l, a
 	call .GetShare
 	ld a, [wBattleAnimTemp0]
-	bit NIGHT_OVERLAY_DUSK_F, a
+	bit NIGHT_OVERLAY_KEEP_RED_F, a
 	jr z, .got_red_share
 	srl b
 .got_red_share
@@ -2817,7 +2831,7 @@ BattleBGEffect_NightOverlay:
 	pop af ; "battle turn" argument
 	assert NIGHT_OVERLAY_LIT_TARGET == 1
 	assert NIGHT_OVERLAY_LIT_USER == 2
-	and ~(1 << NIGHT_OVERLAY_DUSK_F)
+	and ~NIGHT_OVERLAY_COLOR_MASK & $ff
 	call nz, .LightMon
 	ld a, d
 	ldh [rWBK], a
@@ -2881,7 +2895,8 @@ BattleBGEffect_NightOverlay:
 	ret
 
 BattleBGEffect_DuskOverlay:
-; Like BattleBGEffect_NightOverlay with NIGHT_OVERLAY_LIT_USER, but purple. The first
+; Like BattleBGEffect_NightOverlay with NIGHT_OVERLAY_LIT_USER, but dark gray, so
+; that nothing on either Pokemon clashes with it. The first
 ; anim_incbgeffect darkens the user along with everything else, and the second one
 ; fades the overlay out.
 ; White parts of a Pokemon are see-through and always take on the overlay's color, so
@@ -2899,14 +2914,14 @@ BattleBGEffect_DuskOverlay:
 	call BattleBGEffects_IncrementJumptable
 	ld hl, BG_EFFECT_STRUCT_BATTLE_TURN
 	add hl, bc
-	ld [hl], (1 << NIGHT_OVERLAY_DUSK_F) | NIGHT_OVERLAY_LIT_USER
+	ld [hl], DUSK_OVERLAY_COLOR | NIGHT_OVERLAY_LIT_USER
 	jmp BattleBGEffect_NightOverlay.fade_in
 
 .darken_user
 	call BattleBGEffects_IncrementJumptable
 	ld hl, BG_EFFECT_STRUCT_BATTLE_TURN
 	add hl, bc
-	ld [hl], 1 << NIGHT_OVERLAY_DUSK_F
+	ld [hl], DUSK_OVERLAY_COLOR
 	jmp BattleBGEffect_NightOverlay.apply
 
 BattleBGEffect_HeatOverlay:
