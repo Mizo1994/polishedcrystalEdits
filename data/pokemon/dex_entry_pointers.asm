@@ -506,6 +506,11 @@ PokedexDataPointerTable:
 	dba BisharpPokedexEntry
 	dba KingambitPokedexEntry
 	dba OricorioPokedexEntry
+	dba TurtonatorPokedexEntry
+	dba DrampaPokedexEntry
+	dba ZigzagoonPokedexEntry
+	dba LinoonePokedexEntry
+	dba ObstagoonPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry

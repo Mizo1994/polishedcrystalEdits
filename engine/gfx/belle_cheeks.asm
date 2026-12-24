@@ -7,6 +7,8 @@
 ; Elsewhere, the flower is dark brown. Only one side can use the text palette
 ; at a time, so Belle goes first, then the enemy.
 
+; The species in ExtraColorPics do the same, but on their own tiles.
+
 ; Primarina does the same for its pink star and nose, unless it's shiny. Its
 ; pics use light blue and dark blue, and its star tiles are replaced in battle
 ; with ones that only use light blue where it should be pink. Elsewhere, the
@@ -38,18 +40,32 @@ DEF METAGROSS_BIG_EYE_X EQU 2
 DEF METAGROSS_BIG_EYE_Y EQU 3
 
 GetShinyFrontpicPointer::
-; If wCurPartySpecies and wCurForm are Metagross and wTempMonPersonality is
-; shiny, point b:hl to its shiny frontpic. Otherwise, preserve b:hl.
-	ld a, [wCurPartySpecies]
-	cp LOW(METAGROSS)
-	ret nz
+; If wCurPartySpecies and wCurForm have a separate shiny frontpic and
+; wTempMonPersonality is shiny, point b:hl to it. Otherwise, preserve b:hl.
+	assert HIGH(METAGROSS) == 1 && HIGH(TURTONATOR) == 1 && HIGH(DRAMPA) == 1
 	ld a, [wCurForm]
 	and EXTSPECIES_MASK
-	cp HIGH(METAGROSS) << MON_EXTSPECIES_F
-	ret nz
+	ret z
 	ld a, [wTempMonPersonality]
 	and SHINY_MASK
 	ret z
+	ld a, [wCurPartySpecies]
+	cp LOW(METAGROSS)
+	jr z, .metagross
+	assert BANK(TurtonatorShinyFrontpic) == BANK(DrampaShinyFrontpic)
+	cp LOW(TURTONATOR)
+	ld de, TurtonatorShinyFrontpic
+	jr z, .got_pic
+	cp LOW(DRAMPA)
+	ret nz
+	ld de, DrampaShinyFrontpic
+.got_pic
+	ld b, BANK(DrampaShinyFrontpic)
+	ld h, d
+	ld l, e
+	ret
+
+.metagross
 	assert BANK(MetagrossShinyFrontpic) == BANK(MetagrossShinyBattleFrontpic)
 	ld b, BANK(MetagrossShinyFrontpic)
 	ld hl, MetagrossShinyFrontpic
@@ -155,6 +171,19 @@ CheckCurPartyMonBelle:
 
 SetBelleCheekAttributes::
 ; Make the cheeks of any Pikachu Belle in battle use the text palette.
+	call GetBattleExtraColorPic
+	jr nz, .no_extra_color_pic
+	ld d, h
+	ld e, l
+	hlcoord 12, 0, wAttrmap
+	lb bc, 7, PAL_BATTLE_BG_TEXT
+	jr nc, .got_extra_color_pic
+	hlcoord 2, 6, wAttrmap
+	ld b, 6
+.got_extra_color_pic
+	jmp SetExtraColorAttributes
+
+.no_extra_color_pic
 	call CheckEnemyBelle
 	jr nz, .no_enemy
 	hlcoord 12 + BELLE_FRONT_CHEEKS_X, BELLE_FRONT_CHEEKS_Y, wAttrmap
@@ -220,6 +249,31 @@ SetBelleCheekColors::
 ; If there's a Pikachu Belle in battle, set the middle two colors of the
 ; palette at de to its body color and red. Preserves de.
 if !DEF(MONOCHROME)
+	call GetBattleExtraColorPic
+	jr nz, .no_extra_color_pic
+	push de
+	inc de
+	inc de
+	jr c, .player
+	ld bc, EXTRACOLORPIC_FRONT + 7
+	add hl, bc
+	farcall CheckEnemyActiveSubPic
+	ld bc, wBGPals1 palette PAL_BATTLE_BG_ENEMY color 1
+	jr .got_pic
+.player
+	ld bc, 6 ; hl already points to the backpic's data
+	add hl, bc
+	farcall CheckPlayerActiveSubPic
+	ld bc, wBGPals1 palette PAL_BATTLE_BG_PLAYER color 1
+.got_pic
+	jr z, .no_substitute
+	ld hl, SubstituteExtraColors
+.no_substitute
+	call SetExtraColors
+	pop de
+	ret
+
+.no_extra_color_pic
 	call CheckEnemyBelle
 	ld hl, wBGPals1 palette PAL_BATTLE_BG_ENEMY color 1
 	jr z, .belle
@@ -439,5 +493,565 @@ CheckEnemyShinyMetagross:
 	cp HIGH(METAGROSS) << MON_EXTSPECIES_F
 	ret
 
+; The Pokédex and summary screen also show these colors, by borrowing a palette
+; that isn't used beside the pic. Their pics are loaded with
+; wLoadingEnemyFrontpic set to LOADING_MENU_FRONTPIC.
+
+	const_def 1
+	const MENUPIC_BELLE
+	const MENUPIC_EEVEE
+	const MENUPIC_SHINY_EEVEE
+	const MENUPIC_PRIMARINA
+	const MENUPIC_METAGROSS
+DEF NUM_MENUPICS EQU const_value - 1
+
+_SetMenuExtraColorAttributes:
+; hl = ExtraColorPics data, e = palette, bc = function to call
+; The attributes of the pic's top left tile are on the stack.
+	ld a, e
+	ld d, h
+	ld e, l
+	pop hl
+	push bc
+	lb bc, 7, 0
+	ld c, a
+	ret
+
+GetMenuPicType:
+; Return a = MENUPIC_* constant for wCurPartySpecies, wCurForm and
+; wTempMonPersonality, or z if it has no extra colors. Preserves hl and de.
+	ld a, BANK(wCurPartySpecies)
+	call StackCallInWRAMBankA
+.Function:
+	call CheckCurPartyMonBelle
+	ld a, MENUPIC_BELLE
+	jr z, .found
+	ld a, [wCurForm]
+	ld b, a
+	ld a, [wCurPartySpecies]
+	ld c, a
+	cp EEVEE
+	jr z, .eevee
+	cp LOW(PRIMARINA)
+	jr z, .primarina
+	cp LOW(METAGROSS)
+	jr nz, .none
+
+	; Metagross needs to be shiny.
+	ld a, b
+	and EXTSPECIES_MASK
+	cp HIGH(METAGROSS) << MON_EXTSPECIES_F
+	jr nz, .none
+	ld a, [wTempMonPersonality]
+	and SHINY_MASK
+	ret z
+	ld a, MENUPIC_METAGROSS
+	jr .found
+
+.primarina
+; Primarina needs to not be shiny.
+	ld a, b
+	and EXTSPECIES_MASK
+	cp HIGH(PRIMARINA) << MON_EXTSPECIES_F
+	jr nz, .none
+	ld a, [wTempMonPersonality]
+	and SHINY_MASK
+	jr nz, .none
+	ld a, MENUPIC_PRIMARINA
+	jr .found
+
+.eevee
+	call ApplyGenderCosmeticForm
+	ld a, b
+	and SPECIESFORM_MASK
+	cp EEVEE_FEMALE_FORM ; also checks for extspecies 0
+	jr nz, .none
+	ld a, [wTempMonPersonality]
+	and SHINY_MASK
+	ld a, MENUPIC_EEVEE
+	jr z, .found
+	assert MENUPIC_EEVEE + 1 == MENUPIC_SHINY_EEVEE
+	inc a
+.found
+	and a
+	ret
+
+.none
+	xor a
+	ret
+
+SetMirroredMenuPicAttributes::
+; Same as SetMenuPicAttributes, but for a pic loaded with wBoxAlignment set.
+	push hl
+	call GetMenuExtraColorPic
+	ld bc, SetMirroredExtraColorAttributes
+	jr z, _SetMenuExtraColorAttributes
+	pop hl
+	ld d, NUM_MENUPICS
+	jr _SetMenuPicAttributes
+
+SetMenuPicAttributes::
+; Make the tiles with extra colors use palette e. hl = attributes of the pic's
+; top left tile.
+	push hl
+	call GetMenuExtraColorPic
+	ld bc, SetExtraColorAttributes
+	jr z, _SetMenuExtraColorAttributes
+	pop hl
+	ld d, 0
+	; fallthrough
+_SetMenuPicAttributes:
+	call GetMenuPicType
+	ret z
+	push hl
+	add d
+	add a
+	add LOW(.Tiles - 2)
+	ld l, a
+	adc HIGH(.Tiles - 2)
+	sub l
+	ld h, a
+	ld a, [hli]
+	ld b, [hl]
+	ld c, a
+	pop hl
+.loop
+	ld a, [bc]
+	inc bc
+	cp -1
+	ret z
+	push hl
+	add l
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+	ld a, [hl]
+	and ~BG_PALETTE
+	or e
+	ld [hl], a
+	pop hl
+	jr .loop
+
+.Tiles:
+	table_width 2
+	dw .Belle
+	dw .Eevee
+	dw .Eevee ; shiny
+	dw .Primarina
+	dw .Metagross
+	assert_table_length NUM_MENUPICS
+	dw .MirroredBelle
+	dw .MirroredEevee
+	dw .MirroredEevee ; shiny
+	dw .MirroredPrimarina
+	dw .MirroredMetagross
+	assert_table_length NUM_MENUPICS * 2
+
+MACRO menu_pic_tiles
+; x, y, width, height
+for y, \4
+for x, \3
+if MIRRORED
+	db (\2 + y) * SCREEN_WIDTH + 6 - (\1 + x)
+else
+	db (\2 + y) * SCREEN_WIDTH + \1 + x
+endc
+endr
+endr
+ENDM
+
+for MIRRORED, 2
+if MIRRORED
+	DEF menu_pic_prefix EQUS "Mirrored"
+else
+	DEF menu_pic_prefix EQUS ""
+endc
+.{menu_pic_prefix}Belle:
+	menu_pic_tiles BELLE_FRONT_CHEEKS_X, BELLE_FRONT_CHEEKS_Y, BELLE_FRONT_CHEEKS_WIDTH, 1
+	db -1
+.{menu_pic_prefix}Eevee:
+	menu_pic_tiles EEVEE_FRONT_FLOWER_X, EEVEE_FRONT_FLOWER_Y, 3, 2
+	menu_pic_tiles EEVEE_FRONT_HEART_X, EEVEE_FRONT_HEART_Y, 2, 2
+	db -1
+.{menu_pic_prefix}Primarina:
+	menu_pic_tiles PRIMARINA_FRONT_STAR_X, PRIMARINA_FRONT_STAR_Y, 2, 2
+	menu_pic_tiles PRIMARINA_FRONT_NOSE_X, PRIMARINA_FRONT_NOSE_Y, 1, 1
+	db -1
+.{menu_pic_prefix}Metagross:
+	menu_pic_tiles METAGROSS_SMALL_EYE_X, METAGROSS_SMALL_EYE_Y, 1, 1
+	menu_pic_tiles METAGROSS_BIG_EYE_X, METAGROSS_BIG_EYE_Y, 1, 1
+	db -1
+	PURGE menu_pic_prefix
+endr
+
+SetMenuPicColors::
+; If the pic has extra colors, write the two colors for its tiles which use them
+; to de. hl = the pic's own two colors. Both are in WRAM0 or color WRAM.
+if !DEF(MONOCHROME)
+	push hl
+	call GetMenuExtraColorPic
+	jr nz, .no_extra_color_pic
+	ld bc, EXTRACOLORPIC_FRONT + 7
+	add hl, bc
+	pop bc
+	jmp SetExtraColors
+
+.no_extra_color_pic
+	pop hl
+endc
+	call GetMenuPicType
+	ret z
+	ld b, a
+	ld a, BANK("GBC Video")
+	call StackCallInWRAMBankA
+.Function:
+	; First, use the pic's own colors.
+	push de
+	push bc
+	ld bc, 2 colors
+	rst CopyBytes
+	pop bc
+	pop de
+if !DEF(MONOCHROME)
+	; Then, replace one with the extra color.
+	ld a, b
+	ld hl, SetEeveeFlowerColors.StarColor
+	cp MENUPIC_PRIMARINA
+	jr z, .got_color
+	ld hl, SetEeveeFlowerColors.EyeColor
+	cp MENUPIC_METAGROSS
+	jr z, .got_color
+	inc de
+	inc de
+	ld hl, SetBelleCheekColors.CheekColor
+	cp MENUPIC_BELLE
+	jr z, .got_color
+	ld hl, SetEeveeFlowerColors.FlowerColor
+	cp MENUPIC_EEVEE
+	jr z, .got_color
+	ld hl, SetEeveeFlowerColors.ShinyFlowerColor
+.got_color
+	ld a, [hli]
+	ld [de], a
+	inc de
+	ld a, [hl]
+	ld [de], a
+endc
+	ret
+
+PatchMenuFrontpic::
+; Replace tiles in a decompressed frontpic with their battle versions if it's
+; loaded for a menu that supports extra colors.
+	ld a, [wLoadingEnemyFrontpic]
+	cp LOADING_MENU_FRONTPIC
+	ret nz
+	call GetMenuPicType
+	ret z
+	call GetPaddedFrontpicAddress ; preserves b and hl
+	ld h, d
+	ld l, e
+	call GetMenuPicType
+	cp MENUPIC_BELLE
+	jr z, .belle
+	cp MENUPIC_PRIMARINA
+	ret nz
+
+	push hl
+	ld de, (PRIMARINA_FRONT_STAR_X * 7 + PRIMARINA_FRONT_STAR_Y) tiles
+	ld bc, PrimarinaStarGFX
+	call .CopyTile
+	pop hl
+	push hl
+	ld de, ((PRIMARINA_FRONT_STAR_X * 7 + PRIMARINA_FRONT_STAR_Y) + 7) tiles
+	call .CopyTile
+	pop hl
+	ld de, (PRIMARINA_FRONT_NOSE_X * 7 + PRIMARINA_FRONT_NOSE_Y) tiles
+	jr .CopyTile
+
+.belle
+	ld bc, BelleCheeksGFX
+for x, BELLE_FRONT_CHEEKS_WIDTH
+	push hl
+	ld de, ((BELLE_FRONT_CHEEKS_X + x) * 7 + BELLE_FRONT_CHEEKS_Y) tiles
+	call .CopyTile
+	pop hl
+endr
+	ret
+
+.CopyTile:
+; Copy a tile from bc to hl + de, and advance bc. Mirror it like the pic.
+	add hl, de
+	ld e, TILE_SIZE
+.loop
+	ld a, [wBoxAlignment]
+	and a
+	ld a, [bc]
+	inc bc
+	jr z, .got_byte
+; https://github.com/pret/pokecrystal/wiki/Optimizing-assembly-code#reverse-the-bits-of-a
+	ld d, a
+	rlca
+	rlca
+	xor d
+	and $aa
+	xor d
+	ld d, a
+	swap d
+	xor d
+	and $33
+	xor d
+	rrca
+.got_byte
+	ld [hli], a
+	dec e
+	jr nz, .loop
+	ret
+
 PrimarinaStarGFX: INCBIN "gfx/battle/primarina_star.2bpp"
 BelleCheeksGFX: INCBIN "gfx/battle/belle_cheeks.2bpp"
+
+INCLUDE "data/pokemon/extra_color_pics.asm"
+
+GetExtraColorPic:
+; input: c = species, b = form byte, a = personality byte
+; output: z and hl = its ExtraColorPics data, or nz. Preserves bc and de.
+	push de
+	and SHINY_MASK
+	ld e, a
+	bit MON_EXTSPECIES_F, b
+	jr z, .none
+	ld hl, ExtraColorPics
+.loop
+	ld a, [hli]
+	and a
+	jr z, .none
+	cp c
+	jr z, .found
+rept 4
+	inc hl
+endr
+	jr .loop
+
+.found
+	ld a, e
+	and a
+	jr z, .got_pointer
+	inc hl
+	inc hl
+.got_pointer
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	xor a
+	pop de
+	ret
+
+.none
+	or 1
+	pop de
+	ret
+
+GetBattleExtraColorPic:
+; If the mon which gets to use the text palette for its extra colors has data in
+; ExtraColorPics, return z and hl = data for its pic in battle, and carry if
+; it's the player's. Preserves de.
+	call CheckEnemyBelle
+	jr z, .none
+	call CheckPlayerBelle
+	jr z, .none
+	push de
+	farcall GetEnemyMonPersonality
+	ld a, [wTempEnemyMonSpecies]
+	call .GetPic
+	pop de
+	ret z ; carry isn't set
+	call CheckEnemyFemaleEevee
+	jr z, .none
+	call CheckEnemyPinkPrimarina
+	jr z, .none
+	call CheckEnemyShinyMetagross
+	jr z, .none
+	push de
+	farcall GetPartyMonPersonality
+	ld a, [wTempBattleMonSpecies]
+	call .GetPic
+	jr nz, .no_player
+	ld de, EXTRACOLORPIC_BACK
+	add hl, de
+	xor a
+	scf
+.no_player
+	pop de
+	ret
+
+.none
+	or 1
+	ret
+
+.GetPic:
+	and a
+	jr z, .none
+	ld c, a
+	assert MON_FORM == MON_PERSONALITY + 1
+	ld a, [hli]
+	ld b, [hl]
+	jr GetExtraColorPic
+
+SetExtraColorAttributes:
+; Make b rows of tiles from hl use palette c, if they have a bit set in the rows
+; at de. The highest bit is the leftmost tile.
+.row
+	ld a, [de]
+	inc de
+	push de
+	push hl
+	ld d, a
+.col
+	sla d
+	jr nc, .next
+	ld a, [hl]
+	and ~BG_PALETTE
+	or c
+	ld [hl], a
+.next
+	inc hl
+	; d is still nonzero if there are more tiles
+	ld a, d
+	and a
+	jr nz, .col
+	pop hl
+	ld de, SCREEN_WIDTH
+	add hl, de
+	pop de
+	dec b
+	jr nz, .row
+	ret
+
+SetMirroredExtraColorAttributes:
+; Same as SetExtraColorAttributes for a 7x7 pic, but mirrored.
+.row
+	ld a, [de]
+	inc de
+	push de
+	push hl
+	srl a ; the lowest bit is unused
+	ld d, a
+.col
+	srl d
+	jr nc, .next
+	ld a, [hl]
+	and ~BG_PALETTE
+	or c
+	ld [hl], a
+.next
+	inc hl
+	ld a, d
+	and a
+	jr nz, .col
+	pop hl
+	ld de, SCREEN_WIDTH
+	add hl, de
+	pop de
+	dec b
+	jr nz, .row
+	ret
+
+SetExtraColors:
+; Write the two extra colors at hl to de. bc = the pic's own two colors. Each is
+; in WRAM0 or color WRAM.
+	call .Color
+.Color:
+	push bc
+	ld a, [hli]
+	push hl
+	bit 7, [hl]
+	jr nz, .pic_color
+	dec hl
+	jr .got_color
+.pic_color
+	ld h, b
+	add c
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+.got_color
+	ld bc, 1 colors
+	call FarCopyColorWRAM
+	pop hl
+	inc hl
+	pop bc
+	ret
+
+SubstituteExtraColors:
+; The substitute doll only uses the colors of the pic it replaces.
+	pic_color 1
+	pic_color 2
+
+RaiseSubstituteExtraColors::
+	ld e, TRUE
+	jr _UpdateSubstituteExtraColors
+DropSubstituteExtraColors::
+	ld e, FALSE
+	; fallthrough
+_UpdateSubstituteExtraColors:
+; Update the text palette when the substitute doll of the turn user appears
+; (e = TRUE) or makes way for the mon (e = FALSE).
+if !DEF(MONOCHROME)
+	ld a, BANK(wTempEnemyMonSpecies)
+	call StackCallInWRAMBankA
+.Function:
+	call GetBattleExtraColorPic
+	ret nz
+	ldh a, [hBattleTurn]
+	jr c, .player
+	and a
+	ret z
+	ld bc, EXTRACOLORPIC_FRONT + 7
+	add hl, bc
+	ld bc, wBGPals1 palette PAL_BATTLE_BG_ENEMY color 1
+	jr .got_pic
+.player
+	and a
+	ret nz
+	ld bc, 6
+	add hl, bc
+	ld bc, wBGPals1 palette PAL_BATTLE_BG_PLAYER color 1
+.got_pic
+	ld a, e
+	and a
+	jr z, .no_substitute
+	ld hl, SubstituteExtraColors
+.no_substitute
+	ld de, wBGPals1 palette PAL_BATTLE_BG_TEXT color 1
+	call SetExtraColors
+	ld hl, wBGPals1 palette PAL_BATTLE_BG_TEXT color 1
+	ld de, wBGPals2 palette PAL_BATTLE_BG_TEXT color 1
+	ld bc, 2 colors
+	call FarCopyColorWRAM
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+endc
+	ret
+
+GetMenuExtraColorPic:
+; Return z and hl = ExtraColorPics data for wCurPartySpecies, wCurForm and
+; wTempMonPersonality, or nz. Preserves de.
+	push de
+	ldh a, [rWBK]
+	ld d, a
+	ld a, BANK(wCurPartySpecies)
+	ldh [rWBK], a
+	ld a, [wCurPartySpecies]
+	ld c, a
+	ld a, [wCurForm]
+	ld b, a
+	ld a, [wTempMonPersonality]
+	ld e, a
+	ld a, d
+	ldh [rWBK], a
+	ld a, e
+	call GetExtraColorPic
+	pop de
+	ret

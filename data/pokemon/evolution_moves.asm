@@ -513,6 +513,11 @@ endc
 	db NO_MOVE      ; BISHARP
 	db RAGE         ; KINGAMBIT (Kowtow Cleave)
 	db NO_MOVE      ; ORICORIO
+	db NO_MOVE      ; TURTONATOR
+	db NO_MOVE      ; DRAMPA
+	db NO_MOVE      ; ZIGZAGOON
+	db NIGHT_SLASH  ; LINOONE
+	db BARRIER_IRON_DEFENSE_ACID_ARMOR ; OBSTAGOON
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

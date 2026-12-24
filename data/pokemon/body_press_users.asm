@@ -57,4 +57,5 @@ BodyPressUsers:
 	dp BEWEAR
 	dp SWAMPERT
 	dp KOMMO_O
+	dp TURTONATOR
 	dw 0

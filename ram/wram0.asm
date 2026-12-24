@@ -902,6 +902,9 @@ wBillsPC_QuickFrames:: db
 
 wBillsPC_ApplyThemePals:: db ; used by _CGB_BillsPC
 
+; The Pokémon's palette isn't stored here. Instead, palette 1 holds the item's
+; colors, and palette 2 holds the pic's extra colors, which the item replaces
+; below the pic. See LCDSummaryScreenItemPal.
 wSummaryScreenPals:: ds 8 palettes
 
 wSummaryScreenOAM::
@@ -1349,7 +1352,8 @@ w2DMenuDataEnd::
 
 wMonPicSize:: db
 wMonAnimationSize:: db
-; TRUE only while loading the enemy frontpic; see GetShinyFrontpicPointer
+; TRUE only while loading the enemy frontpic, or LOADING_MENU_FRONTPIC while loading
+; a frontpic with its battle colors for a menu; see GetShinyFrontpicPointer
 wLoadingEnemyFrontpic:: db
 
 wPendingOverworldGraphics:: db

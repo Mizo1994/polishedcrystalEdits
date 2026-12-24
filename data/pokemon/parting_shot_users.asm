@@ -18,4 +18,7 @@ PartingShotUsers:
 	dp TOXEL
 	dp TOXTRICITY ; both forms
 	dp PIKACHU, PIKACHU_ROCK_STAR_FORM
+	dp ZIGZAGOON
+	dp LINOONE
+	dp OBSTAGOON
 	dw 0

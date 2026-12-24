@@ -523,6 +523,11 @@ INCLUDE "gfx/pokemon/pawniard/front.dimensions"
 INCLUDE "gfx/pokemon/bisharp/front.dimensions"
 INCLUDE "gfx/pokemon/kingambit/front.dimensions"
 INCLUDE "gfx/pokemon/oricorio/front.dimensions"
+INCLUDE "gfx/pokemon/turtonator/front.dimensions"
+INCLUDE "gfx/pokemon/drampa/front.dimensions"
+INCLUDE "gfx/pokemon/zigzagoon/front.dimensions"
+INCLUDE "gfx/pokemon/linoone/front.dimensions"
+INCLUDE "gfx/pokemon/obstagoon/front.dimensions"
 	assert_list_length NUM_SPECIES
 
 INCLUDE "gfx/pokemon/unown_b/front.dimensions"

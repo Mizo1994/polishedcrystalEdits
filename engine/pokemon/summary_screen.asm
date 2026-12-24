@@ -819,11 +819,13 @@ endr
 	db 43,  SUMMARY_LCD_SHOW_WINDOW
 	db 51,  SUMMARY_LCD_HIDE_WINDOW
 	db 59,  SUMMARY_LCD_SHOW_WINDOW
+	db 63,  SUMMARY_LCD_ITEM_PAL
 	db 67,  SUMMARY_LCD_HIDE_WINDOW
 	db 71,  SUMMARY_LCD_SHOW_WINDOW
 	db 79,  SUMMARY_LCD_HIDE_WINDOW
 	db 83,  SUMMARY_LCD_SHOW_WINDOW
 	db 91,  SUMMARY_LCD_HIDE_WINDOW
+	db 95,  SUMMARY_LCD_PIC_PAL
 	db 127, SUMMARY_LCD_SCROLL_BACKGROUND
 	db -1
 .BlueInterrupts:
@@ -834,11 +836,13 @@ endr
 	db 47,  SUMMARY_LCD_SHOW_WINDOW
 	db 55,  SUMMARY_LCD_HIDE_WINDOW
 	db 59,  SUMMARY_LCD_SHOW_WINDOW
+	db 63,  SUMMARY_LCD_ITEM_PAL
 	db 67,  SUMMARY_LCD_HIDE_WINDOW
 	db 71,  SUMMARY_LCD_SHOW_WINDOW
 	db 79,  SUMMARY_LCD_HIDE_WINDOW
 	db 83,  SUMMARY_LCD_SHOW_WINDOW
 	db 91,  SUMMARY_LCD_HIDE_WINDOW
+	db 95,  SUMMARY_LCD_PIC_PAL
 	db 127, SUMMARY_LCD_SCROLL_BACKGROUND
 	db -1
 .GreenInterrupts:
@@ -847,9 +851,11 @@ endr
 	db 35,  SUMMARY_LCD_SHOW_WINDOW
 	db 51,  SUMMARY_LCD_HIDE_WINDOW
 	db 55,  SUMMARY_LCD_SHOW_WINDOW
+	db 63,  SUMMARY_LCD_ITEM_PAL
 	db 71,  SUMMARY_LCD_HIDE_WINDOW
 	db 75,  SUMMARY_LCD_SHOW_WINDOW
 	db 91,  SUMMARY_LCD_HIDE_WINDOW
+	db 95,  SUMMARY_LCD_PIC_PAL
 	db 127, SUMMARY_LCD_SCROLL_BACKGROUND
 	db -1
 .OrangeInterrupts:
@@ -860,11 +866,13 @@ endr
 	db 47,  SUMMARY_LCD_SHOW_WINDOW
 	db 55,  SUMMARY_LCD_HIDE_WINDOW
 	db 59,  SUMMARY_LCD_SHOW_WINDOW
+	db 63,  SUMMARY_LCD_ITEM_PAL
 	db 67,  SUMMARY_LCD_HIDE_WINDOW
 	db 71,  SUMMARY_LCD_SHOW_WINDOW
 	db 79,  SUMMARY_LCD_HIDE_WINDOW
 	db 83,  SUMMARY_LCD_SHOW_WINDOW
 	db 91,  SUMMARY_LCD_HIDE_WINDOW
+	db 95,  SUMMARY_LCD_PIC_PAL
 	db 127, SUMMARY_LCD_SCROLL_BACKGROUND
 	db -1
 .EggInterrupts:
@@ -887,6 +895,14 @@ endr
 ; Animated PokePic
 
 SummaryScreen_PlaceFrontpic:
+	ld a, LOADING_MENU_FRONTPIC
+	ld [wLoadingEnemyFrontpic], a
+	call .PlaceFrontpic
+	xor a
+	ld [wLoadingEnemyFrontpic], a
+	ret
+
+.PlaceFrontpic:
 	ld a, [wTempMonForm]
 	ld [wCurForm], a
 	call SummaryScreen_GetAnimationParam
@@ -901,17 +917,26 @@ SummaryScreen_PlaceFrontpic:
 .DontAnimate:
 	ld hl, wSummaryScreenFlags
 	set SUMMARY_FLAGS_FINISH_ANIM_F, [hl]
+	call .CheckUnown
 	hlcoord 0, 1
-	ld a, [wCurPartySpecies]
-	cp UNOWN
 	jmp z, PrepMonFrontpicFlipped
 	jmp PrepMonFrontpic
 
-.Animate:
+.CheckUnown:
+; Return z if the mon is Unown, whose pic isn't mirrored.
 	ld a, [wCurPartySpecies]
-	sub UNOWN
+	cp LOW(UNOWN)
+	ret nz
+	assert !HIGH(UNOWN)
+	ld a, [wCurForm]
+	and EXTSPECIES_MASK
+	ret
+
+.Animate:
+	call .CheckUnown
+	ld a, FALSE
 	jr z, .got_align
-	ld a, TRUE
+	inc a ; TRUE
 .got_align
 	ld [wBoxAlignment], a
 	call IsCurPartySpeciesAPokemon

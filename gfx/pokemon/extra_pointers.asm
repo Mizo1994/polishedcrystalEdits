@@ -505,6 +505,11 @@ AnimationExtraPointers:
 	dw BisharpAnimationExtra
 	dw KingambitAnimationExtra
 	dw OricorioAnimationExtra
+	dw TurtonatorAnimationExtra
+	dw DrampaAnimationExtra
+	dw ZigzagoonAnimationExtra
+	dw LinooneAnimationExtra
+	dw ObstagoonAnimationExtra
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimationExtra

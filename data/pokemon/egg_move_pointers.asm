@@ -505,6 +505,11 @@ EggSpeciesMovesPointers::
 	dw PawniardEggSpeciesMoves             ; Bisharp
 	dw PawniardEggSpeciesMoves             ; Kingambit
 	dw OricorioEggSpeciesMoves             ; Oricorio
+	dw TurtonatorEggSpeciesMoves          ; Turtonator
+	dw DrampaEggSpeciesMoves              ; Drampa
+	dw ZigzagoonEggSpeciesMoves           ; Zigzagoon
+	dw ZigzagoonEggSpeciesMoves           ; Linoone
+	dw ZigzagoonEggSpeciesMoves           ; Obstagoon
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

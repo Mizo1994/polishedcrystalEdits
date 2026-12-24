@@ -1023,6 +1023,18 @@ INCLUDE "gfx/pokemon/kingambit/normal.pal"
 INCLUDE "gfx/pokemon/kingambit/shiny.pal"
 INCLUDE "gfx/pokemon/oricorio/normal.pal"
 INCLUDE "gfx/pokemon/oricorio/shiny.pal"
+TurtonatorPalettes:
+INCLUDE "gfx/pokemon/turtonator/normal.pal"
+INCLUDE "gfx/pokemon/turtonator/shiny.pal"
+DrampaPalettes:
+INCLUDE "gfx/pokemon/drampa/normal.pal"
+INCLUDE "gfx/pokemon/drampa/shiny.pal"
+INCLUDE "gfx/pokemon/zigzagoon/normal.pal"
+INCLUDE "gfx/pokemon/zigzagoon/shiny.pal"
+INCLUDE "gfx/pokemon/linoone/normal.pal"
+INCLUDE "gfx/pokemon/linoone/shiny.pal"
+INCLUDE "gfx/pokemon/obstagoon/normal.pal"
+INCLUDE "gfx/pokemon/obstagoon/shiny.pal"
 	assert_table_length NUM_SPECIES + 1
 
 INCLUDE "gfx/pokemon/gyarados_red/normal.pal"
@@ -1195,7 +1207,7 @@ endc
 
 BackpicPalettes: ; see GetMonBackpicPalettePointer
 if DEF(MONOCHROME)
-rept 2
+rept 3
 	MONOCHROME_RGB_TWO
 	MONOCHROME_RGB_TWO
 endr
@@ -1206,4 +1218,41 @@ INCLUDE "gfx/pokemon/litten/back_shiny.pal"
 MetagrossBackpicPalettes:
 INCLUDE "gfx/pokemon/metagross/back_normal.pal"
 INCLUDE "gfx/pokemon/metagross/back_shiny.pal"
+DrampaBackpicPalettes:
+INCLUDE "gfx/pokemon/drampa/back_normal.pal"
+INCLUDE "gfx/pokemon/drampa/back_shiny.pal"
+endc
+
+; Colors of the minis that do not use their pic's palette, normal then shiny,
+; in the same order as in PokemonPalettes, starting from Turtonator
+if !DEF(MONOCHROME)
+MiniPalettes:
+	table_width 4 colors
+	; TURTONATOR
+	RGB 30, 28, 07
+	RGB 29, 03, 01
+	RGB 15, 21, 24
+	RGB 17, 13, 05
+	; DRAMPA
+	RGB 31, 30, 00
+	RGB 03, 20, 22
+	RGB 31, 30, 00
+	RGB 23, 16, 04
+	; ZIGZAGOON
+	RGB 18, 19, 22
+	RGB 31, 06, 08
+	RGB 31, 31, 07
+	RGB 31, 06, 08
+	; LINOONE
+	RGB 18, 19, 22
+	RGB 31, 06, 08
+	RGB 31, 31, 07
+	RGB 31, 06, 08
+	; OBSTAGOON
+	RGB 18, 19, 22
+	RGB 31, 06, 08
+	RGB 31, 31, 07
+	RGB 31, 06, 08
+.End:
+	assert_table_length 5
 endc

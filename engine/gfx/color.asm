@@ -504,6 +504,7 @@ InitPartyMenuOBPals:
 .not_egg
 	; hl = palette
 	call GetMonNormalOrShinyPalettePointer
+	call UseMiniPalettePointer
 	; load palette
 	ld bc, 4
 	call FarCopyColorWRAM
@@ -622,6 +623,7 @@ ENDM
 .BackpicPalettePointers:
 	backpic_palette LittenPalettes, LittenBackpicPalettes
 	backpic_palette MetagrossPalettes, MetagrossBackpicPalettes
+	backpic_palette DrampaPalettes, DrampaBackpicPalettes
 	dw 0
 else
 	ret
@@ -692,7 +694,7 @@ ApplyPlayerColorsToPicPal:
 
 GetFrontpicPalettePointer:
 	and a
-	jr nz, GetMonNormalOrShinyPalettePointer
+	jmp nz, GetMonNormalOrShinyPalettePointer
 	ld a, [wTrainerPal]
 	and a
 	jr nz, GetCustomTrainerPalettePointer
@@ -778,7 +780,7 @@ _GetMonPalettePointer:
 	ret
 
 GetMonPalInBCDE:
-; Returns (non-shiny) mon palette for species+form bc in bcde.
+; Returns (non-shiny) mini palette for species+form bc in bcde.
 	call _GetMonPalettePointer
 	and SHINY_MASK
 	jr z, .shiny_done
@@ -788,6 +790,7 @@ GetMonPalInBCDE:
 	inc hl
 	inc hl
 .shiny_done
+	call UseMiniPalettePointer
 	ld a, [hli]
 	ld c, a
 	ld a, [hli]
@@ -795,6 +798,28 @@ GetMonPalInBCDE:
 	ld a, [hli]
 	ld e, a
 	ld d, [hl]
+	ret
+
+UseMiniPalettePointer:
+; If hl points to the palette of a mon whose mini has its own colors,
+; point hl to those instead. Preserves bc and de.
+if !DEF(MONOCHROME)
+	push de
+	ld a, l
+	sub LOW(TurtonatorPalettes)
+	ld e, a
+	ld a, h
+	sbc HIGH(TurtonatorPalettes)
+	jr nz, .done ; below or far above
+	ld a, e
+	cp MiniPalettes.End - MiniPalettes
+	jr nc, .done
+	ld hl, MiniPalettes
+	ld d, 0
+	add hl, de
+.done
+	pop de
+endc
 	ret
 
 GetMonNormalOrShinyPalettePointer:
@@ -824,8 +849,17 @@ LoadPokemonPalette:
 	ld bc, 4
 	jmp FarCopyColorWRAM
 
+LoadPartyMiniPalette:
+	scf
+	jr _LoadPartyMonPalette
+
 LoadPartyMonPalette:
+	and a
+	; fallthrough
+_LoadPartyMonPalette:
+; carry: use the mini's palette
 	push de
+	push af
 	; bc = personality
 	ld hl, wPartyMon1Personality
 	ld a, [wCurPartyMon]
@@ -836,6 +870,8 @@ LoadPartyMonPalette:
 	ld a, [wCurPartySpecies]
 	; hl = palette
 	call GetMonNormalOrShinyPalettePointer
+	pop af
+	call c, UseMiniPalettePointer
 	; load palette in de (set by caller)
 	ld bc, 4
 	call FarCopyColorWRAM
@@ -855,7 +891,7 @@ _FinishLoadNicknamedMonPalette:
 	pop hl
 	jmp VaryColorsByDVs
 
-LoadTempMonPalette:
+LoadTempMiniPalette:
 	push de
 	; bc = personality
 	ld bc, wTempMonPersonality
@@ -863,6 +899,7 @@ LoadTempMonPalette:
 	ld a, [wCurPartySpecies]
 	; hl = palette
 	call GetMonNormalOrShinyPalettePointer
+	call UseMiniPalettePointer
 	; load palette in de (set by caller)
 	ld bc, 4
 	call FarCopyColorWRAM

@@ -555,7 +555,7 @@
 	wildmon 49, MURKROW
 	wildmon 51, HOUNDOUR
 	wildmon 54, VULPIX
-	wildmon 54, JIGGLYPUFF
+	wildmon 54, OBSTAGOON
 	wildmon 52, PORYGON
 	wildmon 51, WIGGLYTUFF
 	end_grass_wildmons
@@ -1920,7 +1920,7 @@
 	wildmon 59, MAGCARGO
 	wildmon 61, DIGLETT, ALOLAN_FORM
 	wildmon 62, MAGMAR
-	wildmon 63, STEELIX
+	wildmon 63, TURTONATOR
 	wildmon 64, STEELIX
 	; nite
 	wildmon 58, HAUNTER

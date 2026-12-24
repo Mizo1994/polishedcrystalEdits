@@ -2492,6 +2492,31 @@ OricorioMini::     INCBIN "gfx/minis/oricorio.2bpp.lzp"
 OricorioMiniMask:: INCBIN "gfx/minis/oricorio_mask.1bpp.lzp"
 OricorioIcon::     INCBIN "gfx/icons/oricorio.2bpp.lzp"
 
+SECTION "Turtonator Mini Icon", ROMX
+TurtonatorMini::     INCBIN "gfx/minis/turtonator.2bpp.lzp"
+TurtonatorMiniMask:: INCBIN "gfx/minis/turtonator_mask.1bpp.lzp"
+TurtonatorIcon::     INCBIN "gfx/icons/turtonator.2bpp.lzp"
+
+SECTION "Drampa Mini Icon", ROMX
+DrampaMini::     INCBIN "gfx/minis/drampa.2bpp.lzp"
+DrampaMiniMask:: INCBIN "gfx/minis/drampa_mask.1bpp.lzp"
+DrampaIcon::     INCBIN "gfx/icons/drampa.2bpp.lzp"
+
+SECTION "Zigzagoon Mini Icon", ROMX
+ZigzagoonMini::     INCBIN "gfx/minis/zigzagoon.2bpp.lzp"
+ZigzagoonMiniMask:: INCBIN "gfx/minis/zigzagoon_mask.1bpp.lzp"
+ZigzagoonIcon::     INCBIN "gfx/icons/zigzagoon.2bpp.lzp"
+
+SECTION "Linoone Mini Icon", ROMX
+LinooneMini::     INCBIN "gfx/minis/linoone.2bpp.lzp"
+LinooneMiniMask:: INCBIN "gfx/minis/linoone_mask.1bpp.lzp"
+LinooneIcon::     INCBIN "gfx/icons/linoone.2bpp.lzp"
+
+SECTION "Obstagoon Mini Icon", ROMX
+ObstagoonMini::     INCBIN "gfx/minis/obstagoon.2bpp.lzp"
+ObstagoonMiniMask:: INCBIN "gfx/minis/obstagoon_mask.1bpp.lzp"
+ObstagoonIcon::     INCBIN "gfx/icons/obstagoon.2bpp.lzp"
+
 SECTION "OricorioPomPom Mini Icon", ROMX
 OricorioPomPomMini::     INCBIN "gfx/minis/oricorio_pom_pom.2bpp.lzp"
 OricorioPomPomMiniMask:: INCBIN "gfx/minis/oricorio_pom_pom_mask.1bpp.lzp"

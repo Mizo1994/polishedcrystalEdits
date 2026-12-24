@@ -2141,5 +2141,24 @@ OricorioEggSpeciesMoves:
 	db CAPTIVATE
 	db $ff
 
+TurtonatorEggSpeciesMoves:
+	dp TURTONATOR, PLAIN_FORM
+	db FIRE_SPIN_INFESTATION
+	db HEAD_SMASH
+	db RAPID_SPIN
+	db $ff
+
+DrampaEggSpeciesMoves:
+	dp DRAMPA, PLAIN_FORM
+	db HURRICANE
+	db PLAY_ROUGH
+	db $ff
+
+ZigzagoonEggSpeciesMoves:
+	dp ZIGZAGOON, PLAIN_FORM
+	db KNOCK_OFF
+	db TELEPORT ; Parting Shot
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

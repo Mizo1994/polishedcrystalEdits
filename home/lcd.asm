@@ -124,8 +124,15 @@ LCDSummaryScreenProgress::
 	assert HIGH(LCDSummaryScreenShowWindow) == HIGH(LCDSummaryScreenScrollBackground)
 	ld l, LOW(LCDSummaryScreenScrollBackground)
 	jr z, .setupNext
-	assert HIGH(LCDSummaryScreenShowWindow) == HIGH(LCDSummaryScreenHideWindow)
-	ld l, LOW(LCDSummaryScreenHideWindow)
+	assert SUMMARY_LCD_ITEM_PAL == 3
+	dec a
+	ld hl, LCDSummaryScreenItemPal
+	jr z, .setupNext
+	assert SUMMARY_LCD_PIC_PAL == 4
+	dec a
+	ld hl, LCDSummaryScreenPicPal
+	jr z, .setupNext
+	ld hl, LCDSummaryScreenHideWindow
 .setupNext
 	ld a, l
 	ldh [hLCDInterruptFunctionTargetLo], a
@@ -141,6 +148,34 @@ LCDSummaryScreenProgress::
 LCDSummaryScreenDone::
 	pop af
 	reti
+
+LCDSummaryScreenItemPal::
+; The item icon shares a palette with the pic's extra colors, which end above it.
+	ldh a, [rSTAT]
+	bit B_STAT_LYC_EQ, a
+	jr z, LCDSummaryScreenDone
+	push hl
+	ld hl, wSummaryScreenPals palette 1 + 2
+	jr LCDSummaryScreenWritePal
+
+LCDSummaryScreenPicPal::
+; Restore the pic's extra colors for the next frame.
+	ldh a, [rSTAT]
+	bit B_STAT_LYC_EQ, a
+	jr z, LCDSummaryScreenDone
+	push hl
+	ld hl, wSummaryScreenPals palette SUMMARY_PAL_PIC_EXTRA + 2
+	; fallthrough
+
+LCDSummaryScreenWritePal:
+	ld a, BGPI_AUTOINC | (0 palette SUMMARY_PAL_PIC_EXTRA color 1)
+	ldh [rBGPI], a
+rept 2 colors
+	ld a, [hli]
+	ldh [rBGPD], a
+endr
+	pop hl
+	jr LCDSummaryScreenProgress
 
 DisableLCD::
 ; Turn the LCD off

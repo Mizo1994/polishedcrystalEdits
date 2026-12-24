@@ -1478,7 +1478,7 @@
 	wildmon 9, RATTATA
 	wildmon 9, ZUBAT
 	wildmon 9, GEODUDE
-	wildmon 10, ZUBAT
+	wildmon 10, ZIGZAGOON
 	wildmon 9, POOCHYENA
 	wildmon 9, ODDISH
 	wildmon 10, SLOWPOKE
@@ -1704,7 +1704,7 @@
 	wildmon 23, FLAAFFY
 	wildmon 24, NOCTOWL
 	wildmon 24, MIGHTYENA
-	wildmon 23, MAREEP
+	wildmon 24, LINOONE
 	wildmon 23, FARFETCH_D, GALARIAN_FORM
 	end_grass_wildmons
 
@@ -1758,7 +1758,7 @@
 	wildmon 34, GEODUDE
 	wildmon 35, GRAVELER
 	wildmon 34, GLIGAR
-	wildmon 35, GLIGAR
+	wildmon 35, DRAMPA
 	wildmon 34, PAWNIARD
 	wildmon 36, SKARMORY
 	wildmon 37, FALINKS

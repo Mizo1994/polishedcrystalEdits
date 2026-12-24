@@ -104,6 +104,7 @@ AlphabeticalPokedexOrder:
 	dp DRAGONITE
 	dp DRAKLOAK
 	dp DRATINI
+	dp DRAMPA
 	dp DREEPY
 	dp DROWZEE
 	dp DUDUNSPARCE
@@ -242,6 +243,7 @@ AlphabeticalPokedexOrder:
 	dp LICKILICKY
 	dp LICKITUNG
 	dp LILLIGANT
+	dp LINOONE
 	dp LITTEN
 	dp LOPUNNY
 	dp LUCARIO
@@ -309,6 +311,7 @@ AlphabeticalPokedexOrder:
 	dp NOIBAT
 	dp NOIVERN
 	dp NUMEL
+	dp OBSTAGOON
 	dp OCTILLERY
 	dp ODDISH
 	dp OMANYTE
@@ -461,6 +464,7 @@ AlphabeticalPokedexOrder:
 	dp TRAPINCH
 	dp TREECKO
 	dp TREVENANT
+	dp TURTONATOR
 	dp TYPHLOSION
 	dp TYRANITAR
 	dp TYRANTRUM
@@ -501,6 +505,7 @@ AlphabeticalPokedexOrder:
 	dp YANMEGA
 	dp ZANGOOSE
 	dp ZAPDOS
+	dp ZIGZAGOON
 	dp ZOROARK
 	dp ZORUA
 	dp ZUBAT

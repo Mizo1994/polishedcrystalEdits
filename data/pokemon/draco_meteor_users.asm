@@ -1,6 +1,7 @@
 ; Overheat is a shared move slot: Draco Meteor (Dragon) for Dragon-types,
 ; Leaf Storm (Grass) for Grass-types, and Overheat (Fire) for everyone else.
 ; Dragon wins for Grass/Dragon dual types, except Sceptile (Leaf Storm).
+; Turtonator learns Overheat by level, so it keeps that.
 
 DracoMeteorUsers:
 	dp APPLETUN
@@ -23,4 +24,5 @@ DracoMeteorUsers:
 	dp SEADRA
 	dp SLIGGOO
 	dp DRAGALGE
+	dp DRAMPA
 	dw 0

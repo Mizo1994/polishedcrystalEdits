@@ -516,6 +516,11 @@ EvosAttacksPointers::
 	evos_attacks_ptr BisharpEvosAttacks
 	evos_attacks_ptr KingambitEvosAttacks
 	evos_attacks_ptr OricorioEvosAttacks
+	evos_attacks_ptr TurtonatorEvosAttacks
+	evos_attacks_ptr DrampaEvosAttacks
+	evos_attacks_ptr ZigzagoonEvosAttacks
+	evos_attacks_ptr LinooneEvosAttacks
+	evos_attacks_ptr ObstagoonEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks

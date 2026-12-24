@@ -510,4 +510,9 @@ endc
 	db  52, 100 ; Bisharp
 	db  53, 100 ; Kingambit
 	db  10, 100 ; Oricorio
+	db  10, 100 ; Turtonator
+	db  10, 100 ; Drampa
+	db   1,  19 ; Zigzagoon
+	db  20,  34 ; Linoone
+	db  35, 100 ; Obstagoon
 	assert_table_length NUM_SPECIES

@@ -911,7 +911,7 @@ BattleAnimCmd_RaiseSub:
 	call CloseSRAM
 	pop af
 	ldh [rWBK], a
-	ret
+	farjp RaiseSubstituteExtraColors
 
 BattleAnimCmd_DropSub:
 	ldh a, [rWBK]
@@ -936,7 +936,7 @@ BattleAnimCmd_DropSub:
 	ld [wCurPartySpecies], a
 	pop af
 	ldh [rWBK], a
-	ret
+	farjp DropSubstituteExtraColors
 
 BattleAnimCmd_BeatUp:
 	ldh a, [rWBK]
