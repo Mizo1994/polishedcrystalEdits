@@ -1,3 +1,2 @@
-	frame 0, 60
-	frame 1, 60
+	frame 1, 08
 	endanim
