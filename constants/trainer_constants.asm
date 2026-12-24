@@ -1250,6 +1250,43 @@ DEF BETA EQU __trainer_class__
 	const BELLA1 ; Olivine Cafe tourist, before the Elite Four
 	const BELLA2 ; Olivine Cafe tourist, after the Elite Four
 
+; special foreign trainers: Pokémon Prism's Naljo Gym Leaders and rival
+	trainerclass NALJO_JOSIAH
+	const JOSIAH1 ; Olivine Cafe visitor, before the Elite Four
+	const JOSIAH2 ; Olivine Cafe visitor, after the Elite Four
+
+	trainerclass NALJO_BROOKLYN
+	const BROOKLYN1 ; Olivine Cafe visitor, before the Elite Four
+	const BROOKLYN2 ; Olivine Cafe visitor, after the Elite Four
+
+	trainerclass NALJO_RINJI
+	const RINJI1 ; Olivine Cafe visitor, before the Elite Four
+	const RINJI2 ; Olivine Cafe visitor, after the Elite Four
+
+	trainerclass NALJO_EDISON
+	const EDISON1 ; Olivine Cafe visitor, before the Elite Four
+	const EDISON2 ; Olivine Cafe visitor, after the Elite Four
+
+	trainerclass NALJO_ANDRE
+	const ANDRE1 ; Olivine Cafe visitor, before the Elite Four
+	const ANDRE2 ; Olivine Cafe visitor, after the Elite Four
+
+	trainerclass NALJO_AYAKA
+	const AYAKA1 ; Olivine Cafe visitor, before the Elite Four
+	const AYAKA2 ; Olivine Cafe visitor, after the Elite Four
+
+	trainerclass NALJO_CADENCE
+	const CADENCE1 ; Olivine Cafe visitor, before the Elite Four
+	const CADENCE2 ; Olivine Cafe visitor, after the Elite Four
+
+	trainerclass NALJO_BRUCE
+	const BRUCE1 ; Olivine Cafe visitor, before the Elite Four
+	const BRUCE2 ; Olivine Cafe visitor, after the Elite Four
+
+	trainerclass NALJO_ADAM
+	const ADAM1 ; Olivine Cafe visitor, before the Elite Four
+	const ADAM2 ; Olivine Cafe visitor, after the Elite Four
+
 ; fifth player character's link-battle class (see PLAYER_DAWN)
 	trainerclass HIKARI
 

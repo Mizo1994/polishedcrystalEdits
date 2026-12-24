@@ -201,19 +201,19 @@
 	const SPRITE_ALOLAN_EXEGGUTOR ; c5
 	const SPRITE_SOLDIER ; c6
 	const SPRITE_CRYS ; c7
-	const SPRITE_CRYS_BIKE ; c8
-	const SPRITE_CRYS_SURF ; c9
+	const SPRITE_JOSIAH ; c8
+	const SPRITE_BROOKLYN ; c9
 	const SPRITE_THORTON ; ca
 	const SPRITE_CHRIS_RUN ; cb
 	const SPRITE_KRIS_RUN ; cc
-	const SPRITE_CRYS_RUN ; cd
+	const SPRITE_RINJI ; cd
 	const SPRITE_BLANK_FRUIT ; ce
 	const SPRITE_BIG_HO_OH ; cf
 	const SPRITE_BIG_LUGIA ; d0
 	const SPRITE_BETA ; d1
-	const SPRITE_BETA_BIKE ; d2
-	const SPRITE_BETA_SURF ; d3
-	const SPRITE_BETA_RUN ; d4
+	const SPRITE_EDISON ; d2
+	const SPRITE_ANDRE ; d3
+	const SPRITE_AYAKA ; d4
 	const SPRITE_FLOATING_BALL ; d5
 	const SPRITE_SPINARAK_CART ; d6
 	const SPRITE_PEARL ; d7
@@ -229,9 +229,9 @@
 	const SPRITE_LINEBACKER ; e1
 	const SPRITE_MUSICIAN ; e2
 	const SPRITE_DAWN ; e3
-	const SPRITE_DAWN_BIKE ; e4
-	const SPRITE_DAWN_SURF ; e5
-	const SPRITE_DAWN_RUN ; e6
+	const SPRITE_CADENCE ; e4
+	const SPRITE_BRUCE ; e5
+	const SPRITE_ADAM ; e6
 ; the player character's own sprites, looked up from wPlayerGender
 ; (see GetSprite and data/player/overworld_sprites.asm)
 DEF SPRITE_PLAYER_GFX EQU const_value

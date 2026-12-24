@@ -937,3 +937,30 @@ ModelBoy12SurfSpriteGFX:: INCBIN "gfx/sprites/model_boy12_surf.2bpp.lzp"
 
 SECTION "ModelBoy12RunSpriteGFX", ROMX
 ModelBoy12RunSpriteGFX:: INCBIN "gfx/sprites/model_boy12_run.2bpp.lzp"
+
+SECTION "JosiahSpriteGFX", ROMX
+JosiahSpriteGFX:: INCBIN "gfx/sprites/josiah.2bpp.lzp"
+
+SECTION "BrooklynSpriteGFX", ROMX
+BrooklynSpriteGFX:: INCBIN "gfx/sprites/brooklyn.2bpp.lzp"
+
+SECTION "RinjiSpriteGFX", ROMX
+RinjiSpriteGFX:: INCBIN "gfx/sprites/rinji.2bpp.lzp"
+
+SECTION "EdisonSpriteGFX", ROMX
+EdisonSpriteGFX:: INCBIN "gfx/sprites/edison.2bpp.lzp"
+
+SECTION "AndreSpriteGFX", ROMX
+AndreSpriteGFX:: INCBIN "gfx/sprites/andre.2bpp.lzp"
+
+SECTION "AyakaSpriteGFX", ROMX
+AyakaSpriteGFX:: INCBIN "gfx/sprites/ayaka.2bpp.lzp"
+
+SECTION "CadenceSpriteGFX", ROMX
+CadenceSpriteGFX:: INCBIN "gfx/sprites/cadence.2bpp.lzp"
+
+SECTION "BruceSpriteGFX", ROMX
+BruceSpriteGFX:: INCBIN "gfx/sprites/bruce.2bpp.lzp"
+
+SECTION "AdamSpriteGFX", ROMX
+AdamSpriteGFX:: INCBIN "gfx/sprites/adam.2bpp.lzp"

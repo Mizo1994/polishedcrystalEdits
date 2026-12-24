@@ -169,6 +169,15 @@ TrainerClassNames::
 	li "<PK><MN> Breeder" ; BREEDER_F
 	li "Scientist"        ; SCIENTIST_F
 	li "Maid"             ; MAID
+	li "Leader"           ; NALJO_JOSIAH
+	li "Leader"           ; NALJO_BROOKLYN
+	li "Leader"           ; NALJO_RINJI
+	li "Leader"           ; NALJO_EDISON
+	li "Leader"           ; NALJO_ANDRE
+	li "Leader"           ; NALJO_AYAKA
+	li "Leader"           ; NALJO_CADENCE
+	li "Leader"           ; NALJO_BRUCE
+	li "<PK><MN> Trainer" ; NALJO_ADAM
 	li "<PK><MN> Trainer" ; HIKARI
 	li "<PK><MN> Trainer" ; MODEL_BOY1
 	li "<PK><MN> Trainer" ; MODEL_GIRL1

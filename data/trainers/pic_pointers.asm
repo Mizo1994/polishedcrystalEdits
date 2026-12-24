@@ -170,6 +170,15 @@ TrainerPicPointers::
 	dba BreederFPic
 	dba ScientistFPic
 	dba MaidPic
+	dba JosiahPic
+	dba BrooklynPic
+	dba RinjiPic
+	dba EdisonPic
+	dba AndrePic
+	dba AyakaPic
+	dba CadencePic
+	dba BrucePic
+	dba AdamPic
 	dba HikariPic
 	dba ModelBoy1Pic
 	dba ModelGirl1Pic
