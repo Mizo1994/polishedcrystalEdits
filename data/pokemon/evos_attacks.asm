@@ -401,7 +401,7 @@ endc
 	learnset 3, GUST
 	learnset 5, MUD_SLAP_TWIN_BEAM ; Gust → GSC TM move
 	learnset 7, QUICK_ATTACK ; Sand Attack → Gust
-	learnset 9, CHARM
+	learnset 9, CHARM ; Feather Dance
 	learnset 12, RAGE
 	learnset 14, WING_ATTACK
 	learnset 17, WHIRLPOOL ; Whirlwind → RBY TM move
@@ -427,7 +427,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 5, MUD_SLAP_TWIN_BEAM ; Gust → GSC TM move
 	learnset 7, QUICK_ATTACK ; Sand Attack → Gust
-	learnset 9, CHARM
+	learnset 9, CHARM ; Feather Dance
 	learnset 12, RAGE
 	learnset 14, WING_ATTACK
 	learnset 17, WHIRLPOOL ; Whirlwind → RBY TM move
@@ -452,7 +452,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 5, MUD_SLAP_TWIN_BEAM ; Gust → GSC TM move
 	learnset 7, QUICK_ATTACK ; Sand Attack → Gust
-	learnset 9, CHARM
+	learnset 9, CHARM ; Feather Dance
 	learnset 12, RAGE
 	learnset 14, WING_ATTACK
 	learnset 17, WHIRLPOOL ; Whirlwind → RBY TM move
@@ -8641,7 +8641,7 @@ endc
 	learnset 24, NASTY_PLOT
 	learnset 27, SUCKER_PUNCH
 	learnset 30, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
-	learnset 33, CHARM
+	learnset 33, CHARM ; Feather Dance
 	learnset 36, BRAVE_BIRD
 	learnset 39, OVERHEAT_LEAF_DRACO
 
@@ -8666,7 +8666,7 @@ endc
 	learnset 35, SUCKER_PUNCH
 	learnset 40, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	learnset 43, OVERHEAT_LEAF_DRACO
-	learnset 45, CHARM
+	learnset 45, CHARM ; Feather Dance
 	learnset 50, BRAVE_BIRD
 
 	evos_attacks DecidueyePlain
@@ -8697,7 +8697,7 @@ endc
 	learnset 44, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	learnset 45, DAZZLE ; Séance
 	learnset 47, OVERHEAT_LEAF_DRACO
-	learnset 51, CHARM
+	learnset 51, CHARM ; Feather Dance
 	learnset 58, BRAVE_BIRD
 
 	evos_attacks Glimmet
@@ -9031,7 +9031,7 @@ endc
 	learnset 12, SMOKESCREEN_FLASH
 	learnset 14, ICY_WIND
 	learnset 16, HAZE
-	learnset 21, CHARM
+	learnset 21, CHARM ; Feather Dance
 	learnset 24, AURORA_BEAM
 	learnset 28, HAIL
 	learnset 32, BUG_BUZZ
@@ -9230,7 +9230,7 @@ endc
 	learnset 5, QUICK_ATTACK
 	learnset 9, WING_ATTACK
 	learnset 13, DOUBLE_TEAM
-	learnset 17, CHARM
+	learnset 17, CHARM ; Feather Dance
 	learnset 21, AERIAL_ACE
 	learnset 21, DRAINING_KISS ; Storm Front
 	learnset 23, ACID ; Air Cutter
@@ -9248,7 +9248,7 @@ endc
 	learnset 5, QUICK_ATTACK
 	learnset 9, WING_ATTACK
 	learnset 13, DOUBLE_TEAM
-	learnset 17, CHARM
+	learnset 17, CHARM ; Feather Dance
 	learnset 21, AERIAL_ACE
 	learnset 23, ACID ; Air Cutter
 	learnset 23, DRAINING_KISS ; Storm Front
@@ -9265,7 +9265,7 @@ endc
 	learnset 5, QUICK_ATTACK
 	learnset 9, WING_ATTACK
 	learnset 13, DOUBLE_TEAM
-	learnset 17, CHARM
+	learnset 17, CHARM ; Feather Dance
 	learnset 21, AERIAL_ACE
 	learnset 23, ACID ; Air Cutter
 	learnset 23, DRAINING_KISS ; Storm Front
@@ -9917,6 +9917,7 @@ endc
 	learnset 44, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	learnset 45, PETAL_DANCE_AEROBLAST
 	learnset 49, AIR_SLASH
+	learnset 51, CHARM ; Feather Dance
 	learnset 51, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Victory Dance
 	learnset 52, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 53, AURA_SPHERE
@@ -10273,7 +10274,7 @@ endc
 	evos_attacks Espathra
 	learnset 1, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Lumina Crash, evolution move
 	learnset 1, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
-	learnset 1, CHARM
+	learnset 1, CHARM ; Feather Dance
 	learnset 1, PECK
 	learnset 1, GROWL
 	learnset 5, CONFUSION
@@ -10817,12 +10818,14 @@ endc
 	learnset 23, QUICK_ATTACK
 	learnset 28, FOCUS_ENERGY
 	learnset 32, SLASH
+	learnset 33, CHARM ; Feather Dance
 	learnset 37, AERIAL_ACE
 	learnset 41, FLAMETHROWER
 	learnset 44, PETAL_DANCE_AEROBLAST ; Heat Wave
 
 	evos_attacks Combusken
 	evo_data EVOLVE_LEVEL, 36, BLAZIKEN
+	learnset 1, CHARM ; Feather Dance
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 5, EMBER
@@ -10840,6 +10843,7 @@ endc
 
 	evos_attacks Blaziken
 	learnset 1, HI_JUMP_KICK
+	learnset 1, CHARM ; Feather Dance
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, GROWL
 	learnset 5, EMBER

@@ -5985,3 +5985,30 @@ BattleAnim2_SeanceDrain:
 	anim_clearobjs
 	anim_wait 24
 	anim_ret
+
+BattleAnim2_FeatherDance:
+	; Charm's slot for Feather Dance users: the user sways as in Charm, then a mass
+	; of feathers drifts down onto the target
+	anim_1gfx ANIM_GFX_MISC
+	; the target shares lines with the swaying user, so it is kept in place as objects
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
+	anim_sound 0, 0, SFX_ATTRACT
+	anim_wait 48
+	anim_incbgeffect ANIM_BG_WOBBLE_MON
+	anim_call BattleAnim2_ShowMon_0
+	anim_sound 0, 1, SFX_SWEET_SCENT
+	anim_obj ANIM_OBJ_FEATHER_FALL, 132, 24, $0
+	anim_wait 12
+	anim_obj ANIM_OBJ_FEATHER_FALL, 140, 16, $0
+	anim_wait 12
+	anim_obj ANIM_OBJ_FEATHER_FALL, 122, 20, $0
+	anim_wait 12
+	anim_sound 0, 1, SFX_SWEET_SCENT
+	anim_obj ANIM_OBJ_FEATHER_FALL, 136, 28, $0
+	anim_wait 12
+	anim_obj ANIM_OBJ_FEATHER_FALL, 126, 16, $0
+	anim_wait 12
+	anim_obj ANIM_OBJ_FEATHER_FALL, 138, 22, $0
+	anim_wait 104
+	anim_ret

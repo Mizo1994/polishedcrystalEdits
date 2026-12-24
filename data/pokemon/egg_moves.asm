@@ -56,7 +56,7 @@ PidgeyEggSpeciesMoves:
 	db PURSUIT
 	db AIR_SLASH
 	db STEEL_WING_PSYSHIELD_BASH
-	db CHARM
+	db CHARM ; Feather Dance
 	db EXTREMESPEED
 	db BRAVE_BIRD
 	db $ff
@@ -92,6 +92,7 @@ SpearowEggSpeciesMoves:
 	db SCARY_FACE_STRING_SHOT
 	db TRI_ATTACK
 	db DRAINING_KISS ; Storm Front
+	db CHARM ; Feather Dance
 	db $ff
 
 EkansEggSpeciesMoves:
@@ -476,6 +477,7 @@ FarfetchDPlainEggSpeciesMoves:
 	db STEEL_WING_PSYSHIELD_BASH
 	db NIGHT_SLASH
 	db ROOST
+	db CHARM ; Feather Dance
 	db $ff
 
 DoduoEggSpeciesMoves:
@@ -839,6 +841,7 @@ HoothootEggSpeciesMoves:
 	db BRAVE_BIRD
 	db HURRICANE
 	db DRAINING_KISS ; Storm Front
+	db CHARM ; Feather Dance
 	db $ff
 
 LedybaEggSpeciesMoves:
@@ -933,6 +936,7 @@ NatuEggSpeciesMoves:
 	db ROOST
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db SHOCKWAVE
+	db CHARM ; Feather Dance
 	db $ff
 
 MareepEggSpeciesMoves:
@@ -1012,6 +1016,7 @@ MurkrowEggSpeciesMoves:
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db DRAINING_KISS ; Storm Front
 	db SHOCKWAVE
+	db CHARM ; Feather Dance
 	db $ff
 
 MisdreavusEggSpeciesMoves:
@@ -1588,7 +1593,7 @@ StarlyEggSpeciesMoves:
 	db FORESIGHT
 	db AIR_SLASH
 	db STEEL_WING_PSYSHIELD_BASH
-	db CHARM
+	db CHARM ; Feather Dance
 	db EXTREMESPEED
 	db BRAVE_BIRD
 	db HEALINGLIGHT

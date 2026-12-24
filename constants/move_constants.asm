@@ -209,7 +209,7 @@
 	const SANDSTORM     ; $c9
 	const GIGA_DRAIN_PARABOLIC_CHARGE ; $ca (Giga Drain; Parabolic Charge for some Pokemon)
 	const ENDURE        ; $cb
-	const CHARM         ; $cc
+	const CHARM         ; $cc (Feather Dance for FeatherDanceUsers)
 	const ROLLOUT       ; $cd
 	const CEASELESS_EDGE_STONE_AXE ; $ce (Ceaseless Edge; Stone Axe or Focus Punch for some Pokemon)
 	const SWAGGER       ; $cf
@@ -427,6 +427,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SEANCE_DRAIN       ; Séance draining HP at the end of a turn
 	const ANIM_MAGUS_ROBE         ; (Heal Bell move ID, Magus Robe users)
 	const ANIM_KOWTOW_CLEAVE      ; (Rage move ID, Kowtow Cleave users)
+	const ANIM_FEATHER_DANCE      ; (Charm move ID, Feather Dance users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10d

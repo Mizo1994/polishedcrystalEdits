@@ -109,6 +109,7 @@ INCLUDE "data/pokemon/focus_punch_users.asm"
 INCLUDE "data/pokemon/aurora_veil_users.asm"
 INCLUDE "data/pokemon/coil_users.asm"
 INCLUDE "data/pokemon/noble_roar_users.asm"
+INCLUDE "data/pokemon/feather_dance_users.asm"
 INCLUDE "data/pokemon/magnet_rise_users.asm"
 INCLUDE "data/pokemon/electroweb_users.asm"
 INCLUDE "data/pokemon/aromatherapy_users.asm"
@@ -257,15 +258,8 @@ CheckUserIsDiveUser::
 ; Carry if the Pokemon using the current move is a Dive user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, DiveUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckOpponentIsPhantomForceUser::
 ; Carry if the opponent of the current turn is a Phantom Force user (it is
@@ -291,113 +285,57 @@ CheckUserIsPhantomForceUser::
 ; Carry if the Pokemon using the current move is a Phantom Force user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, PhantomForceUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsShadowBoneUser::
 ; Carry if the Pokemon using the current move is a Shadow Bone user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, ShadowBoneUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsShackleShotUser::
 ; Carry if the Pokemon using the current move is a Shackle Shot user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, ShackleShotUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsTripleArrowsUser::
 ; Carry if the Pokemon using the current move is a Triple Arrows user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, TripleArrowsUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsMeteorMashUser::
 ; Carry if the Pokemon using the current move is a Meteor Mash user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, MeteorMashUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsRagingBullUser::
 ; Carry if the Pokemon using the current move is a Raging Bull user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, RagingBullUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsHighHorsepowerUser::
 ; Carry if the Pokemon using the current move is a High Horsepower user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, HighHorsepowerUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsSacredFireUser::
 ; Carry if the Pokemon using the current move is a Sacred Fire user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, SacredFireUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsBlazeKickUser::
 ; Carry if the Pokemon using the current move is a Blaze Kick user.
@@ -507,85 +445,43 @@ CheckUserIsAeroblastUser::
 ; Carry if the Pokemon using the current move is an Aeroblast user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, AeroblastUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsBitterMaliceUser::
 ; Carry if the Pokemon using the current move is a Bitter Malice user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, BitterMaliceUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsBulletPunchUser::
 ; Carry if the Pokemon using the current move is a BulletPunch user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, BulletPunchUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsAccelerockUser::
 ; Carry if the Pokemon using the current move is an Accelerock user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, AccelerockUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsMachPunchUser::
 ; Carry if the Pokemon using the current move is a MachPunch user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, MachPunchUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsVineWhipUser::
 ; Carry if the Pokemon using the current move is a Vine Whip user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, VineWhipUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckWaveCrashNoBurn::
 ; Carry if the current move is Flare Blitz's slot used as Wave Crash
@@ -699,6 +595,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp GROWL
 	call z, .GetCaster ; Noble Roar; may change bc
+	ld a, [wNamedObjectIndex]
+	cp CHARM
+	call z, .GetCaster ; Feather Dance; may change bc
 	ld a, [wNamedObjectIndex]
 	cp THUNDER_WAVE_GLARE_STUN_SPORE
 	call z, .GetCaster ; Stun Spore; may change bc
@@ -1911,6 +1810,9 @@ MoveStatVariants:
 	db GROWL
 	dw NobleRoarUsers
 	db NORMAL, 0
+	db CHARM
+	dw FeatherDanceUsers
+	db FLYING, 0
 	db TAILWIND
 	dw MagnetRiseUsers
 	db ELECTRIC, 0
@@ -3842,6 +3744,8 @@ MoveNameVariants:
 	dw CoilUsers, .Coil
 	db GROWL
 	dw NobleRoarUsers, .NobleRoar
+	db CHARM
+	dw FeatherDanceUsers, .FeatherDance
 	db TAILWIND
 	dw MagnetRiseUsers, .MagnetRise
 	db MYSTIC_FIRE
@@ -3988,6 +3892,7 @@ MoveNameVariants:
 .AuroraVeil:  db "Aurora Veil@"
 .Coil:        db "Coil@"
 .NobleRoar:   db "Noble Roar@"
+.FeatherDance: db "FeatherDance@"
 .MagnetRise:  db "Magnet Rise@"
 .Electroweb:  db "Electroweb@"
 .Aromatherapy: db "Aromatherapy@"
@@ -5073,6 +4978,15 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_NOBLE_ROAR
 	jr .check_effect
 .not_growl
+	cp CHARM
+	jr nz, .not_charm
+	; a move bounced with Magic Bounce looks like what its original user cast
+	call GetMoveUserSpeciesForm
+	call AdjustBattleMoveType.GetCaster
+	ld de, ANIM_FEATHER_DANCE
+	ld hl, FeatherDanceUsers
+	jmp .check_species_form
+.not_charm
 	cp TRICK
 	jr nz, .not_trick
 	ld b, EFFECT_STRENGTH_SAP
@@ -5442,6 +5356,7 @@ CheckBattleAnimSubstitution::
 	push hl
 	call GetMoveUserSpeciesForm
 	pop hl
+.check_species_form
 	call CheckSpeciesInList
 	jr nc, .reload_anim_id
 	ld a, e
