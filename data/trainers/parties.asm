@@ -14618,6 +14618,3 @@ ModelBoy6Group:
 
 ModelGirl6Group:
 	def_trainer_class MODEL_GIRL6
-
-ModelBoy7Group:
-	def_trainer_class MODEL_BOY7

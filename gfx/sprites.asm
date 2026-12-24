@@ -829,15 +829,3 @@ ModelGirl6SurfSpriteGFX:: INCBIN "gfx/sprites/model_girl6_surf.2bpp.lzp"
 
 SECTION "ModelGirl6RunSpriteGFX", ROMX
 ModelGirl6RunSpriteGFX:: INCBIN "gfx/sprites/model_girl6_run.2bpp.lzp"
-
-SECTION "ModelBoy7SpriteGFX", ROMX
-ModelBoy7SpriteGFX:: INCBIN "gfx/sprites/model_boy7.2bpp.lzp"
-
-SECTION "ModelBoy7BikeSpriteGFX", ROMX
-ModelBoy7BikeSpriteGFX:: INCBIN "gfx/sprites/model_boy7_bike.2bpp.lzp"
-
-SECTION "ModelBoy7SurfSpriteGFX", ROMX
-ModelBoy7SurfSpriteGFX:: INCBIN "gfx/sprites/model_boy7_surf.2bpp.lzp"
-
-SECTION "ModelBoy7RunSpriteGFX", ROMX
-ModelBoy7RunSpriteGFX:: INCBIN "gfx/sprites/model_boy7_run.2bpp.lzp"

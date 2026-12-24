@@ -9,5 +9,4 @@ rept NUM_PLAYER_MODELS / 2
 INCLUDE "gfx/pack/pack.pal"   ; PLAYER_MODEL_BOY*
 INCLUDE "gfx/pack/pack_f.pal" ; PLAYER_MODEL_GIRL*
 endr
-INCLUDE "gfx/pack/pack.pal"   ; PLAYER_MODEL_BOY7
 	assert_table_length NUM_PLAYER_GENDERS
