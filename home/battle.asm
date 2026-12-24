@@ -171,7 +171,7 @@ SetEnemyTurn::
 GetThirdMaxHP::
 ; Assumes HP<768
 	call GetMaxHP
-GetThirdBC:
+GetThirdBC::
 	xor a
 	inc b
 .loop

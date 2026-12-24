@@ -1454,7 +1454,7 @@ AromatherapyDescription:
 
 MagusRobeDescription:
 	text "Robe heals team"
-	next "1/2, cures status."
+	next "1/3, cures status."
 	done
 
 ReturnDescription:
