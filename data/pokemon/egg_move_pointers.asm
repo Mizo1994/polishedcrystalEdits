@@ -383,8 +383,8 @@ EggSpeciesMovesPointers::
 	dw ScraggyEggSpeciesMoves              ; Scrafty
 	dw JoltikEggSpeciesMoves                   ; Joltik
 	dw JoltikEggSpeciesMoves                   ; Galvantula
-	dw NoEggSpeciesMoves                   ; Minccino
-	dw NoEggSpeciesMoves                   ; Cinccino
+	dw MinccinoEggSpeciesMoves             ; Minccino
+	dw MinccinoEggSpeciesMoves             ; Cinccino
 	dw NoibatEggSpeciesMoves                   ; Noibat
 	dw NoEggSpeciesMoves                   ; Noivern
 	dw NoEggSpeciesMoves                   ; Flittle

@@ -669,6 +669,7 @@ endc
 	learnset 26, SPARK
 	learnset 28, LICK ; Zippy Zap (LGPE move)
 	learnset 29, IRON_TAIL ; Nuzzle → TM move
+	learnset 30, SHOCKWAVE
 	learnset 31, SIGNAL_BEAM
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 34, EXTREMESPEED ; Discharge → event move
@@ -692,6 +693,7 @@ endc
 	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 28, LICK ; Zippy Zap (LGPE move)
+	learnset 30, SHOCKWAVE
 	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Floaty Fall (LGPE move)
 	learnset 36, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 39, FLASH_CANNON ; Splishy Splash (LGPE move)
@@ -713,6 +715,7 @@ endc
 	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 28, LICK ; Zippy Zap (LGPE move)
+	learnset 30, SHOCKWAVE
 	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Floaty Fall (LGPE move)
 	learnset 36, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 39, FLASH_CANNON ; Splishy Splash (LGPE move)
@@ -833,6 +836,7 @@ endc
 	learnset 28, FLATTER
 	learnset 31, TOXIC_SPIKES
 	learnset 33, HEALINGLIGHT ; Flatter → event move (Moonlight)
+	learnset 35, SHOCKWAVE
 	learnset 37, CRUNCH
 	learnset 39, POISON_FANG
 	learnset 43, CHARM ; Captivate → egg move
@@ -854,6 +858,7 @@ endc
 	learnset 32, FLATTER
 	learnset 35, TOXIC_SPIKES
 	learnset 38, HEALINGLIGHT ; Flatter → event move (Moonlight)
+	learnset 41, SHOCKWAVE
 	learnset 43, CRUNCH
 	learnset 46, POISON_FANG
 	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
@@ -876,6 +881,7 @@ endc
 	learnset 31, VENOSHOCK
 	learnset 35, BODY_SLAM
 	learnset 38, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
+	learnset 40, SHOCKWAVE
 	learnset 43, EARTH_POWER
 	learnset 44, FOUL_PLAY ; Body Press (TM move)
 	learnset 52, CEASELESS_EDGE_STONE_AXE ; Focus Punch
@@ -895,6 +901,7 @@ endc
 	learnset 28, FLATTER
 	learnset 31, TOXIC_SPIKES
 	learnset 33, HEALINGLIGHT ; Flatter → event move (Morning Sun)
+	learnset 35, SHOCKWAVE
 	learnset 37, POISON_JAB
 	learnset 43, CHARM ; Captivate → egg move
 	learnset 43, CAPTIVATE
@@ -915,6 +922,7 @@ endc
 	learnset 32, FLATTER
 	learnset 35, TOXIC_SPIKES
 	learnset 38, HEALINGLIGHT ; Flatter → event move (Morning Sun)
+	learnset 41, SHOCKWAVE
 	learnset 43, POISON_JAB
 	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 50, CHARM ; Captivate → egg move
@@ -935,6 +943,7 @@ endc
 	learnset 31, DRILL_RUN
 	learnset 35, THRASH
 	learnset 38, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
+	learnset 40, SHOCKWAVE
 	learnset 43, EARTH_POWER
 	learnset 44, FOUL_PLAY ; Body Press (TM move)
 	learnset 52, CEASELESS_EDGE_STONE_AXE ; Focus Punch
@@ -2169,6 +2178,7 @@ endc
 	learnset 18, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Smack Down → HGSS tutor move
 	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 22, THUNDERPUNCH_THUNDER_FANG
+	learnset 22, SHOCKWAVE
 	learnset 24, ROCK_BLAST ; Self-Destruct → Rock Blast
 	learnset 26, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 28, SANDSTORM ; Stealth Rock → TM move
@@ -2195,6 +2205,7 @@ endc
 	learnset 18, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Smack Down → HGSS tutor move
 	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 22, THUNDERPUNCH_THUNDER_FANG
+	learnset 22, SHOCKWAVE
 	learnset 24, ROCK_BLAST ; Self-Destruct → Rock Blast
 	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 30, SANDSTORM ; Stealth Rock → TM move
@@ -2223,6 +2234,7 @@ endc
 	learnset 18, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Smack Down → HGSS tutor move
 	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 22, THUNDERPUNCH_THUNDER_FANG
+	learnset 22, SHOCKWAVE
 	learnset 24, ROCK_BLAST ; Self-Destruct → Rock Blast
 	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 30, SANDSTORM ; Stealth Rock → TM move
@@ -2437,6 +2449,7 @@ endc
 	learnset 19, SPARK
 	learnset 21, SWIFT ; Mirror Shot → TM move
 	learnset 23, OCTAZOOKA_MIRROR_SHOT ; Mirror Shot → TM move
+	learnset 24, SHOCKWAVE
 	learnset 25, SCREECH ; Metal Sound → Screech
 	learnset 26, MYSTIC_FIRE ; Electroweb
 	learnset 27, FAKE_TEARS_METAL_SOUND ; Metal Sound
@@ -2469,6 +2482,7 @@ endc
 	learnset 19, SPARK
 	learnset 21, SWIFT ; Mirror Shot → TM move
 	learnset 23, OCTAZOOKA_MIRROR_SHOT ; Mirror Shot → TM move
+	learnset 24, SHOCKWAVE
 	learnset 25, SCREECH ; Metal Sound → Screech
 	learnset 26, MYSTIC_FIRE ; Electroweb
 	learnset 27, FAKE_TEARS_METAL_SOUND ; Metal Sound
@@ -3019,6 +3033,7 @@ endc
 	learnset 15, TAUNT
 	learnset 16, THUNDER_WAVE_GLARE_STUN_SPORE ; Charge Beam → TM move
 	learnset 18, WHIRLPOOL
+	learnset 19, SHOCKWAVE
 	learnset 20, SWIFT
 	learnset 22, THUNDERBOLT ; Electro Ball → TM move
 	learnset 26, REFLECT ; Self-Destruct → TM move
@@ -3045,6 +3060,7 @@ endc
 	learnset 15, TAUNT
 	learnset 16, THUNDER_WAVE_GLARE_STUN_SPORE ; Charge Beam → TM move
 	learnset 18, WHIRLPOOL
+	learnset 19, SHOCKWAVE
 	learnset 20, SWIFT
 	learnset 22, THUNDERBOLT ; Electro Ball → TM move
 	learnset 26, REFLECT ; Self-Destruct → TM move
@@ -3071,6 +3087,7 @@ endc
 	learnset 15, TAUNT
 	learnset 16, THUNDER_WAVE_GLARE_STUN_SPORE ; Charge Beam → TM move
 	learnset 18, WHIRLPOOL
+	learnset 19, SHOCKWAVE
 	learnset 20, SWIFT
 	learnset 22, THUNDERBOLT ; Electro Ball → TM move
 	learnset 26, ENERGY_BALL
@@ -3095,6 +3112,7 @@ endc
 	learnset 15, TAUNT
 	learnset 16, THUNDER_WAVE_GLARE_STUN_SPORE ; Charge Beam → TM move
 	learnset 18, WHIRLPOOL
+	learnset 19, SHOCKWAVE
 	learnset 20, SWIFT
 	learnset 22, THUNDERBOLT ; Electro Ball → TM move
 	learnset 26, ENERGY_BALL
@@ -3745,6 +3763,7 @@ endc
 	learnset 8, LOW_KICK
 	learnset 12, SWIFT
 	learnset 15, BULK_UP ; Shock Wave → TM move
+	learnset 16, SHOCKWAVE
 	learnset 17, TAUNT
 	learnset 19, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 21, MYSTIC_FIRE ; Electroweb
@@ -3954,6 +3973,7 @@ endc
 	learnset 14, WATER_PULSE
 	learnset 18, BODY_SLAM
 	learnset 22, RAIN_DANCE
+	learnset 25, SHOCKWAVE
 	learnset 27, PERISH_SONG
 	learnset 29, FLAMETHROWER ; Freeze-Dry
 	learnset 32, ICE_BEAM
@@ -4060,6 +4080,7 @@ endc
 	learnset 20, THUNDERPUNCH_THUNDER_FANG ; Thunder Fang
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 25, DOUBLE_SLAP_PIN_MISSILE
+	learnset 27, SHOCKWAVE
 	learnset 29, AGILITY_ROCK_POLISH
 	learnset 30, INFERNAL_PARADE_BITTER_MALICE ; Buzzy Buzz (LGPE move)
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
@@ -4113,6 +4134,7 @@ endc
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 28, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
+	learnset 31, SHOCKWAVE
 	learnset 34, THUNDER_WAVE_GLARE_STUN_SPORE ; Recycle → TM move
 	learnset 37, PSYSHOCK
 	learnset 40, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Discharge → event move
@@ -4308,6 +4330,7 @@ endc
 	learnset 15, PROTECT ; Detect → similar move
 	learnset 22, EXTRASENSORY ; Pluck → event move
 	learnset 25, ACID ; Air Cutter
+	learnset 27, SHOCKWAVE
 	learnset 29, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 33, DREAM_EATER ; Crystal Bolt
 	learnset 36, AGILITY_ROCK_POLISH ; Charge → Agility
@@ -5074,6 +5097,7 @@ endc
 	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 23, SCARY_FACE_STRING_SHOT ; event move
+	learnset 27, SHOCKWAVE
 	learnset 28, HEAL_BELL ; new move (replaces previous event move Sing)
 	learnset 33, PETAL_DANCE_AEROBLAST ; event move
 	learnset 38, DIZZY_PUNCH
@@ -5230,6 +5254,7 @@ endc
 	learnset 18, HEAL_BELL ; Take Down → HGSS tutor move
 	learnset 20, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 22, BODY_SLAM ; Electro Ball → Take Down
+	learnset 24, SHOCKWAVE
 	learnset 25, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 27, DAZZLE
 	learnset 28, CAPTIVATE ; Eerie Impulse (egg move)
@@ -5259,6 +5284,7 @@ endc
 	learnset 20, HEAL_BELL ; Take Down → HGSS tutor move
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 25, BODY_SLAM ; Electro Ball → Take Down
+	learnset 26, SHOCKWAVE
 	learnset 27, DAZZLE
 	learnset 29, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
@@ -5286,6 +5312,7 @@ endc
 	learnset 20, HEAL_BELL ; Take Down → HGSS tutor move
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 25, BODY_SLAM ; Electro Ball → Take Down
+	learnset 26, SHOCKWAVE
 	learnset 27, DAZZLE
 	learnset 29, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 35, POWER_GEM
@@ -6691,6 +6718,7 @@ endc
 	learnset 24, TAILWIND ; Magnet Rise
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
+	learnset 31, SHOCKWAVE
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 34, THUNDER_WAVE_GLARE_STUN_SPORE ; Recycle → TM move
 	learnset 37, PSYSHOCK
@@ -6823,6 +6851,7 @@ evos_attacks Smeargle
 	learnset 8, LOW_KICK
 	learnset 12, SWIFT
 	learnset 15, BULK_UP ; Shock Wave → TM move
+	learnset 16, SHOCKWAVE
 	learnset 17, TAUNT
 	learnset 19, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 21, MYSTIC_FIRE ; Electroweb
@@ -6915,6 +6944,7 @@ evos_attacks Smeargle
 	learnset 25, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 29, SPARK
 	learnset 33, DREAM_EATER ; Crystal Bolt
+	learnset 34, SHOCKWAVE
 	learnset 36, REFLECT
 	learnset 39, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 40, SIGNAL_BEAM
@@ -7369,6 +7399,7 @@ evos_attacks Smeargle
 	learnset 19, SPARK
 	learnset 21, SWIFT ; Mirror Shot → TM move
 	learnset 23, OCTAZOOKA_MIRROR_SHOT ; Mirror Shot → TM move
+	learnset 24, SHOCKWAVE
 	learnset 25, SCREECH ; Metal Sound → Screech
 	learnset 26, MYSTIC_FIRE ; Electroweb
 	learnset 27, FAKE_TEARS_METAL_SOUND ; Metal Sound
@@ -7463,6 +7494,7 @@ evos_attacks Smeargle
 	learnset 8, LOW_KICK
 	learnset 12, SWIFT
 	learnset 15, BULK_UP ; Shock Wave → TM move
+	learnset 16, SHOCKWAVE
 	learnset 17, TAUNT
 	learnset 19, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 21, MYSTIC_FIRE ; Electroweb
@@ -7651,6 +7683,7 @@ endc
 	learnset 24, TAILWIND ; Magnet Rise
 	learnset 26, AURORA_BEAM ; Signal Beam → new move
 	learnset 29, SIGNAL_BEAM ; SIGNAL BEAM
+	learnset 31, SHOCKWAVE
 	learnset 34, PAIN_SPLIT ; Embargo → HGSS tutor move
 	learnset 36, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 37, PSYSHOCK
@@ -8516,6 +8549,7 @@ endc
 	learnset 15, SPARK
 	learnset 21, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 25, THUNDERPUNCH_THUNDER_FANG
+	learnset 26, SHOCKWAVE
 	learnset 28, STICKY_WEB
 	learnset 30, X_SCISSOR
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
@@ -8541,6 +8575,7 @@ endc
 	learnset 1, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 15, BITE
 	learnset 23, SPARK
+	learnset 26, SHOCKWAVE
 	learnset 29, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 29, STICKY_WEB
 	learnset 36, BUG_BUZZ
@@ -9219,6 +9254,7 @@ endc
 	learnset 25, CHARM
 	learnset 28, SIGNAL_BEAM
 	learnset 28, CAPTIVATE ; Eerie Impulse (egg move)
+	learnset 28, SHOCKWAVE
 	learnset 30, CRUNCH
 	learnset 33, DREAM_EATER ; Crystal Bolt
 	learnset 35, WILD_CHARGE
@@ -9236,6 +9272,7 @@ endc
 	learnset 20, GROWL ; Noble Roar
 	learnset 25, SPARK
 	learnset 28, SIGNAL_BEAM
+	learnset 28, SHOCKWAVE
 	learnset 30, CRUNCH
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 35, WILD_CHARGE
@@ -9255,6 +9292,7 @@ endc
 	learnset 20, GROWL ; Noble Roar
 	learnset 25, SPARK
 	learnset 27, SIGNAL_BEAM
+	learnset 28, SHOCKWAVE
 	learnset 29, CRUNCH
 	learnset 32, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 35, WILD_CHARGE
@@ -10074,6 +10112,7 @@ endc
 	learnset 26, SLASH
 	learnset 29, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 32, SIGNAL_BEAM
+	learnset 33, SHOCKWAVE
 	learnset 37, AGILITY_ROCK_POLISH
 	learnset 40, SUCKER_PUNCH
 	learnset 45, THUNDERBOLT
@@ -10093,6 +10132,7 @@ endc
 	learnset 1, FIRE_SPIN_INFESTATION ; new move
 	learnset 1, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 1, MYSTIC_FIRE ; Electroweb
+	learnset 33, SHOCKWAVE
 	learnset 36, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 40, AGILITY_ROCK_POLISH
 	learnset 46, SUCKER_PUNCH
@@ -10717,6 +10757,7 @@ endc
 	learnset 20, CHARM
 	learnset 23, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 25, DRAINING_KISS
+	learnset 26, SHOCKWAVE
 	learnset 28, CAPTIVATE ; Eerie Impulse (egg move)
 	learnset 30, VOLT_SWITCH
 	learnset 35, REST
@@ -12217,6 +12258,7 @@ endc
 	learnset 19, BITE
 	learnset 23, SPARK
 	learnset 27, THUNDERPUNCH_THUNDER_FANG ; Thunder Fang (TM move) → ThunderPunch
+	learnset 28, SHOCKWAVE
 	learnset 31, ENCORE ; Entrainment → Encore
 	learnset 35, BODY_SLAM ; Slam → similar move
 	learnset 36, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
@@ -12239,6 +12281,7 @@ endc
 	learnset 23, SPARK
 	learnset 25, SHADOW_SNEAK_MACH_PUNCH ; Mach Punch (egg move)
 	learnset 27, THUNDERPUNCH_THUNDER_FANG ; ThunderPunch (TM move)
+	learnset 28, SHOCKWAVE
 	learnset 29, TELEPORT ; Coaching (TM move)
 	learnset 32, BODY_SLAM ; Slam → similar move
 	learnset 36, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
@@ -12263,6 +12306,7 @@ endc
 	learnset 23, SPARK
 	learnset 25, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Arm Thrust → Comet Punch
 	learnset 27, SHADOW_SNEAK_MACH_PUNCH ; Mach Punch (egg move)
+	learnset 28, SHOCKWAVE
 	learnset 29, THUNDERPUNCH_THUNDER_FANG ; ThunderPunch (TM move)
 	learnset 31, TELEPORT ; Coaching (TM move)
 	learnset 33, BODY_SLAM ; Slam → similar move
@@ -12802,6 +12846,7 @@ endc
 	learnset 28, LICK ; Zippy Zap (LGPE move)
 	learnset 29, IRON_TAIL ; Nuzzle → TM move
 	learnset 30, ACROBATICS
+	learnset 30, SHOCKWAVE
 	learnset 31, SIGNAL_BEAM
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 34, EXTREMESPEED ; Discharge → event move
@@ -12842,6 +12887,7 @@ endc
 	learnset 28, LICK ; Zippy Zap (LGPE move)
 	learnset 29, IRON_TAIL ; Nuzzle → TM move
 	learnset 30, WATER_PULSE
+	learnset 30, SHOCKWAVE
 	learnset 31, SIGNAL_BEAM
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 34, EXTREMESPEED ; Discharge → event move
@@ -12880,6 +12926,7 @@ endc
 	learnset 28, LICK ; Zippy Zap (LGPE move)
 	learnset 29, IRON_TAIL ; Nuzzle → TM move
 	learnset 30, KNOCK_OFF
+	learnset 30, SHOCKWAVE
 	learnset 31, SIGNAL_BEAM
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 34, EXTREMESPEED ; Discharge → event move
@@ -12920,6 +12967,7 @@ endc
 	learnset 28, LICK ; Zippy Zap (LGPE move)
 	learnset 29, IRON_TAIL ; Nuzzle → TM move
 	learnset 30, ICE_PUNCH_ICE_FANG ; Ice Punch
+	learnset 30, SHOCKWAVE
 	learnset 31, SIGNAL_BEAM
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 34, EXTREMESPEED ; Discharge → event move
@@ -12959,6 +13007,7 @@ endc
 	learnset 28, LICK ; Zippy Zap (LGPE move)
 	learnset 29, IRON_TAIL ; Nuzzle → TM move
 	learnset 30, CALM_MIND
+	learnset 30, SHOCKWAVE
 	learnset 31, SIGNAL_BEAM
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 34, EXTREMESPEED ; Discharge → event move
@@ -12997,6 +13046,7 @@ endc
 	learnset 28, LICK ; Zippy Zap (LGPE move)
 	learnset 29, IRON_TAIL ; Nuzzle → TM move
 	learnset 30, DRAIN_PUNCH
+	learnset 30, SHOCKWAVE
 	learnset 31, SIGNAL_BEAM
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 34, EXTREMESPEED ; Discharge → event move
@@ -13036,6 +13086,7 @@ endc
 	learnset 28, LICK ; Zippy Zap (LGPE move)
 	learnset 29, IRON_TAIL ; Nuzzle → TM move
 	learnset 30, ENCORE
+	learnset 30, SHOCKWAVE
 	learnset 31, SIGNAL_BEAM
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 34, EXTREMESPEED ; Discharge → event move

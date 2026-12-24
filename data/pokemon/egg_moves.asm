@@ -70,6 +70,7 @@ RattataPlainEggSpeciesMoves:
 	db BITE
 	db COUNTER
 	db THUNDER_WAVE_GLARE_STUN_SPORE
+	db SHOCKWAVE
 	db $ff
 
 RattataAlolanEggSpeciesMoves:
@@ -80,6 +81,7 @@ RattataAlolanEggSpeciesMoves:
 	db SNARL ;SNARL
 	db BITE
 	db COUNTER
+	db SHOCKWAVE
 	db $ff
 
 SpearowEggSpeciesMoves:
@@ -247,6 +249,7 @@ MeowthPlainEggSpeciesMoves:
 	db LEER
 	db NIGHT_SLASH
 	db FOUL_PLAY
+	db SHOCKWAVE
 	db $ff
 
 MeowthAlolanEggSpeciesMoves:
@@ -258,6 +261,7 @@ MeowthAlolanEggSpeciesMoves:
 	db LEER
 	db NIGHT_SLASH
 	db FOUL_PLAY
+	db SHOCKWAVE
 	db $ff
 
 MeowthGalarianEggSpeciesMoves:
@@ -345,6 +349,7 @@ AbraEggSpeciesMoves:
 	db KNOCK_OFF
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db BELLY_DRUM ; Power Trick
+	db SHOCKWAVE
 	db $ff
 
 MachopEggSpeciesMoves:
@@ -432,6 +437,7 @@ SlowpokePlainEggSpeciesMoves:
 	db SAFEGUARD
 	db ZEN_HEADBUTT
 	db THUNDER_WAVE_GLARE_STUN_SPORE
+	db SHOCKWAVE
 	db $ff
 
 SlowpokeGalarianEggSpeciesMoves:
@@ -443,6 +449,7 @@ SlowpokeGalarianEggSpeciesMoves:
 	db ZEN_HEADBUTT
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db EXTRASENSORY ; Steel Eater
+	db SHOCKWAVE
 	db $ff
 
 MagnemiteEggSpeciesMoves:
@@ -504,6 +511,7 @@ GrimerPlainEggSpeciesMoves:
 	db SHADOW_CLAW
 	db SHADOW_SNEAK_MACH_PUNCH
 	db EXTRASENSORY ; Steel Eater
+	db SHOCKWAVE
 	db $ff
 
 GrimerAlolanEggSpeciesMoves:
@@ -515,6 +523,7 @@ GrimerAlolanEggSpeciesMoves:
 	db PURSUIT
 	db SHADOW_SNEAK_MACH_PUNCH
 	db EXTRASENSORY ; Steel Eater
+	db SHOCKWAVE
 	db $ff
 
 ShellderEggSpeciesMoves:
@@ -556,6 +565,7 @@ DrowzeeEggSpeciesMoves:
 	db BELLY_DRUM
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db PSYCHO_CUT
+	db SHOCKWAVE
 	db $ff
 
 KrabbyEggSpeciesMoves:
@@ -603,6 +613,7 @@ CuboneEggSpeciesMoves:
 LickitungEggSpeciesMoves:
 	dp LICKITUNG, PLAIN_FORM
 	db THRASH
+	db SHOCKWAVE
 	db $ff
 
 KoffingEggSpeciesMoves:
@@ -612,6 +623,7 @@ KoffingEggSpeciesMoves:
 	db DESTINY_BOND
 	db PAIN_SPLIT
 	db EXTRASENSORY ; Steel Eater
+	db SHOCKWAVE
 	db $ff
 
 RhyhornEggSpeciesMoves:
@@ -623,6 +635,7 @@ RhyhornEggSpeciesMoves:
 	db THRASH
 	db ROCK_SLIDE
 	db COUNTER
+	db SHOCKWAVE
 	db $ff
 
 TangelaEggSpeciesMoves:
@@ -630,6 +643,7 @@ TangelaEggSpeciesMoves:
 	db CONFUSION
 	db AMNESIA
 	db LEECH_SEED
+	db SHOCKWAVE
 	db $ff
 
 KangaskhanEggSpeciesMoves:
@@ -639,6 +653,7 @@ KangaskhanEggSpeciesMoves:
 	db FORESIGHT
 	db STOMP_DIRE_CLAW
 	db SAFEGUARD
+	db SHOCKWAVE
 	db $ff
 
 HorseaEggSpeciesMoves:
@@ -665,6 +680,7 @@ GoldeenEggSpeciesMoves:
 StaryuEggSpeciesMoves:
 	dp STARYU, PLAIN_FORM
 	db THUNDER_WAVE_GLARE_STUN_SPORE
+	db SHOCKWAVE
 	db $ff
 
 ScytherEggSpeciesMoves:
@@ -690,6 +706,7 @@ PinsirEggSpeciesMoves:
 MagikarpEggSpeciesMoves:
 	dp MAGIKARP, NO_FORM
 	db THUNDER_WAVE_GLARE_STUN_SPORE
+	db SHOCKWAVE
 	db $ff
 
 LaprasEggSpeciesMoves:
@@ -755,6 +772,7 @@ DratiniEggSpeciesMoves:
 	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	db WATER_PULSE
 	db AQUA_JET
+	db SHOCKWAVE
 	db $ff
 
 ChikoritaEggSpeciesMoves:
@@ -808,6 +826,7 @@ SentretEggSpeciesMoves:
 	db DOUBLE_EDGE
 	db TRICK
 	db CAPTIVATE
+	db SHOCKWAVE
 	db $ff
 
 HoothootEggSpeciesMoves:
@@ -878,6 +897,7 @@ CleffaEggSpeciesMoves:
 	db WISH
 	db FAKE_TEARS_METAL_SOUND
 	db CAPTIVATE
+	db SHOCKWAVE
 	db $ff
 
 IgglybuffEggSpeciesMoves:
@@ -888,6 +908,7 @@ IgglybuffEggSpeciesMoves:
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db FAKE_TEARS_METAL_SOUND
 	db CAPTIVATE
+	db SHOCKWAVE
 	db $ff
 
 TogepiEggSpeciesMoves:
@@ -898,6 +919,7 @@ TogepiEggSpeciesMoves:
 	db HEALINGLIGHT
 	db NASTY_PLOT
 	db PECK
+	db SHOCKWAVE
 	db $ff
 
 NatuEggSpeciesMoves:
@@ -910,6 +932,7 @@ NatuEggSpeciesMoves:
 	db ZEN_HEADBUTT
 	db ROOST
 	db THUNDER_WAVE_GLARE_STUN_SPORE
+	db SHOCKWAVE
 	db $ff
 
 MareepEggSpeciesMoves:
@@ -936,6 +959,7 @@ AipomEggSpeciesMoves:
 	db PURSUIT
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db FAKE_OUT
+	db SHOCKWAVE
 	db $ff
 
 SunkernEggSpeciesMoves:
@@ -987,6 +1011,7 @@ MurkrowEggSpeciesMoves:
 	db ROOST
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db DRAINING_KISS ; Storm Front
+	db SHOCKWAVE
 	db $ff
 
 MisdreavusEggSpeciesMoves:
@@ -996,6 +1021,7 @@ MisdreavusEggSpeciesMoves:
 	db NASTY_PLOT
 	db SCREECH
 	db THUNDER_WAVE_GLARE_STUN_SPORE
+	db SHOCKWAVE
 	db $ff
 
 GirafarigEggSpeciesMoves:
@@ -1010,6 +1036,7 @@ GirafarigEggSpeciesMoves:
 	db CALM_MIND
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db WISH
+	db SHOCKWAVE
 	db $ff
 
 PinecoEggSpeciesMoves:
@@ -1030,6 +1057,7 @@ DunsparceEggSpeciesMoves:
 	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	db ROCK_SLIDE
 	db HEX
+	db SHOCKWAVE
 	db $ff
 
 GligarEggSpeciesMoves:
@@ -1056,6 +1084,7 @@ SnubbullEggSpeciesMoves:
 	db CLOSE_COMBAT
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db FAKE_TEARS_METAL_SOUND
+	db SHOCKWAVE
 	db $ff
 
 QwilfishEggSpeciesMoves:
@@ -1067,11 +1096,13 @@ QwilfishEggSpeciesMoves:
 	db POISON_JAB
 	db WATER_PULSE
 	db THUNDER_WAVE_GLARE_STUN_SPORE
+	db SHOCKWAVE
 	db $ff
 
 QwilfishHisuianEggSpeciesMoves:
 	dp QWILFISH, HISUIAN_FORM
 	db THUNDER_WAVE_GLARE_STUN_SPORE
+	db SHOCKWAVE
 	db $ff
 
 ShuckleEggSpeciesMoves:
@@ -1195,6 +1226,7 @@ RemoraidEggSpeciesMoves:
 	db WATER_PULSE
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db MOONBLAST ; Boil
+	db SHOCKWAVE
 	db $ff
 
 DelibirdEggSpeciesMoves:
@@ -1251,6 +1283,7 @@ StantlerEggSpeciesMoves:
 	db EXTRASENSORY
 	db RAGE
 	db THUNDER_WAVE_GLARE_STUN_SPORE
+	db SHOCKWAVE
 	db $ff
 
 TyrogueEggSpeciesMoves:
@@ -1301,6 +1334,7 @@ MiltankEggSpeciesMoves:
 	db REVERSAL
 	db SEISMIC_TOSS_NIGHT_SHADE
 	db THUNDER_WAVE_GLARE_STUN_SPORE
+	db SHOCKWAVE
 	db $ff
 
 LarvitarEggSpeciesMoves:
@@ -1314,6 +1348,7 @@ LarvitarEggSpeciesMoves:
 	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	db IRON_HEAD_HYPER_FANG
 	db THUNDER_WAVE_GLARE_STUN_SPORE
+	db SHOCKWAVE
 	db $ff
 
 AzurillEggSpeciesMoves:
@@ -1351,12 +1386,14 @@ MimeJrEggSpeciesMoves:
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db FAKE_OUT
 	db FLAMETHROWER ; Freeze-Dry
+	db SHOCKWAVE
 	db $ff
 
 HappinyEggSpeciesMoves:
 	dp HAPPINY, PLAIN_FORM
 	db HEAL_BELL
 	db THUNDER_WAVE_GLARE_STUN_SPORE
+	db SHOCKWAVE
 	db $ff
 
 MantykeEggSpeciesMoves:
@@ -1378,6 +1415,7 @@ MunchlaxEggSpeciesMoves:
 	db LICK
 	db GUNK_SHOT
 	db DRAINING_KISS ; Storm Front
+	db SHOCKWAVE
 	db $ff
 
 TorkoalEggSpeciesMoves:
@@ -1434,6 +1472,7 @@ AbsolEggSpeciesMoves:
 	db ZEN_HEADBUTT
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db HEALINGLIGHT
+	db SHOCKWAVE
 	db $ff
 
 LarvestaEggSpeciesMoves:
@@ -1454,6 +1493,7 @@ ArctibaxEggSpeciesMoves:
 	db SUCKER_PUNCH
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db FLAMETHROWER ; Freeze-Dry
+	db SHOCKWAVE
 	db $ff
 
 WimpodEggSpeciesMoves:
@@ -1475,6 +1515,7 @@ GrubbinEggSpeciesMoves:
 	dp GRUBBIN, PLAIN_FORM
 	db THUNDER
 	db DREAM_EATER ; Crystal Bolt
+	db SHOCKWAVE
 	db $ff
 
 RowletEggSpeciesMoves:
@@ -1502,6 +1543,7 @@ SpiritombEggSpeciesMoves:
 	db SMOKESCREEN_FLASH
 	db CAPTIVATE
 	db FOUL_PLAY
+	db SHOCKWAVE
 	db $ff
 
 MareanieEggSpeciesMoves:
@@ -1524,6 +1566,7 @@ GoomyEggSpeciesMoves:
 	db COUNTER
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db EXTRASENSORY ; Steel Eater
+	db SHOCKWAVE
 	db $ff
 
 SalanditEggSpeciesMoves:
@@ -1591,6 +1634,7 @@ SnoruntEggSpeciesMoves:
 	db SPIKES
 	db FAKE_TEARS_METAL_SOUND
 	db FLAMETHROWER ; Freeze-Dry
+	db SHOCKWAVE
 	db $ff
 
 RaltsEggSpeciesMoves:
@@ -1602,6 +1646,7 @@ RaltsEggSpeciesMoves:
 	db WILL_O_WISP
 	db SHADOW_SNEAK_MACH_PUNCH
 	db CAPTIVATE
+	db SHOCKWAVE
 	db $ff
 
 OshawottEggSpeciesMoves:
@@ -1755,6 +1800,7 @@ AronEggSpeciesMoves:
 	db OUTRAGE
 	db REVERSAL
 	db FOCUS_ENERGY
+	db SHOCKWAVE
 	db $ff
 
 NumelEggSpeciesMoves:
@@ -1791,6 +1837,7 @@ FennekinEggSpeciesMoves:
 	db SING_HYPNOSIS_SPORE
 	db TRICK
 	db MOONBLAST ; Boil
+	db SHOCKWAVE
 	db $ff
 
 FennekinPaldeanEggSpeciesMoves:
@@ -1800,6 +1847,7 @@ FennekinPaldeanEggSpeciesMoves:
 	db SING_HYPNOSIS_SPORE
 	db TRICK
 	db STRANGE_STEAM
+	db SHOCKWAVE
 	db $ff
 
 FletchlingEggSpeciesMoves:
@@ -1836,6 +1884,7 @@ EspurrEggSpeciesMoves:
 	db TRICK
 	db BATON_PASS
 	db WISH
+	db SHOCKWAVE
 	db $ff
 
 SkrelpEggSpeciesMoves:
@@ -1845,6 +1894,7 @@ SkrelpEggSpeciesMoves:
 	db TOXIC_SPIKES
 	db VENOSHOCK
 	db EXTRASENSORY ; Steel Eater
+	db SHOCKWAVE
 	db $ff
 
 TyruntEggSpeciesMoves:
@@ -1901,6 +1951,7 @@ LittenEggSpeciesMoves:
 BunearyEggSpeciesMoves:
 	dp BUNEARY, PLAIN_FORM
 	db FAKE_OUT
+	db SHOCKWAVE
 	db $ff
 
 ScraggyEggSpeciesMoves:
@@ -2055,6 +2106,11 @@ CarvanhaEggSpeciesMoves:
 	db THRASH
 	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	db DESTINY_BOND
+	db $ff
+
+MinccinoEggSpeciesMoves:
+	dp MINCCINO, PLAIN_FORM
+	db SHOCKWAVE
 	db $ff
 
 NoEggSpeciesMoves:
