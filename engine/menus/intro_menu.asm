@@ -1102,6 +1102,7 @@ CharacterPickerBoys:
 	db PLAYER_MODEL_BOY4
 	db PLAYER_MODEL_BOY5
 	db PLAYER_MODEL_BOY6
+	db PLAYER_MODEL_BOY7
 	db -1 ; end
 
 CharacterPickerGirls:
@@ -1137,6 +1138,7 @@ CharacterPickerNames:
 	db "Model 8@" ; PLAYER_MODEL_GIRL5
 	db "Model 8@" ; PLAYER_MODEL_BOY6
 	db "Model 9@" ; PLAYER_MODEL_GIRL6
+	db "Model 9@" ; PLAYER_MODEL_BOY7
 	db "Model10@" ; PLAYER_MODEL_GIRL7
 	assert_table_length NUM_PLAYER_GENDERS
 

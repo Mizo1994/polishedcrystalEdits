@@ -226,7 +226,8 @@ DEF FIRST_PLAYER_MODEL EQU const_value
 	const PLAYER_MODEL_GIRL5 ; 14
 	const PLAYER_MODEL_BOY6  ; 15
 	const PLAYER_MODEL_GIRL6 ; 16
-	const PLAYER_MODEL_GIRL7 ; 17 (Serena; not from Prism, and odd unlike the other girls)
+	const PLAYER_MODEL_BOY7  ; 17 (not from Prism)
+	const PLAYER_MODEL_GIRL7 ; 18 (Serena; not from Prism)
 DEF NUM_PLAYER_GENDERS EQU const_value
 DEF NUM_PLAYER_MODELS EQU NUM_PLAYER_GENDERS - FIRST_PLAYER_MODEL
 

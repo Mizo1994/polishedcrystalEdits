@@ -18,6 +18,7 @@ FishingGFXTable:
 	fardw ModelGirl5FishingGFX ; PLAYER_MODEL_GIRL5
 	fardw ModelBoy6FishingGFX ; PLAYER_MODEL_BOY6
 	fardw ModelGirl6FishingGFX ; PLAYER_MODEL_GIRL6
+	fardw ModelBoy7FishingGFX ; PLAYER_MODEL_BOY7
 	fardw ModelGirl7FishingGFX ; PLAYER_MODEL_GIRL7
 	assert_table_length NUM_PLAYER_GENDERS
 
@@ -41,5 +42,6 @@ SurfFishingGFXTable:
 	fardw ModelGirl5SurfFishingGFX ; PLAYER_MODEL_GIRL5
 	fardw ModelBoy6SurfFishingGFX ; PLAYER_MODEL_BOY6
 	fardw ModelGirl6SurfFishingGFX ; PLAYER_MODEL_GIRL6
+	fardw ModelBoy7SurfFishingGFX ; PLAYER_MODEL_BOY7
 	fardw ModelGirl7SurfFishingGFX ; PLAYER_MODEL_GIRL7
 	assert_table_length NUM_PLAYER_GENDERS
