@@ -917,17 +917,26 @@ SummaryScreen_PlaceFrontpic:
 .DontAnimate:
 	ld hl, wSummaryScreenFlags
 	set SUMMARY_FLAGS_FINISH_ANIM_F, [hl]
+	call .CheckUnown
 	hlcoord 0, 1
-	ld a, [wCurPartySpecies]
-	cp UNOWN
 	jmp z, PrepMonFrontpicFlipped
 	jmp PrepMonFrontpic
 
-.Animate:
+.CheckUnown:
+; Return z if the mon is Unown, whose pic isn't mirrored.
 	ld a, [wCurPartySpecies]
-	sub UNOWN
+	cp LOW(UNOWN)
+	ret nz
+	assert !HIGH(UNOWN)
+	ld a, [wCurForm]
+	and EXTSPECIES_MASK
+	ret
+
+.Animate:
+	call .CheckUnown
+	ld a, FALSE
 	jr z, .got_align
-	ld a, TRUE
+	inc a ; TRUE
 .got_align
 	ld [wBoxAlignment], a
 	call IsCurPartySpeciesAPokemon
