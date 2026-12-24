@@ -13298,6 +13298,7 @@ endc
 	learnset 40, DAZZLE ; new move
 	learnset 46, AGILITY_ROCK_POLISH ; Agility
 	learnset 50, HURRICANE
+	learnset 53, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Quiver Dance (new move)
 
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
