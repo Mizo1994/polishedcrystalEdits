@@ -12,7 +12,7 @@
 	db 6 percent ; encounter rate
 	wildmon LEVEL_FROM_BADGES - 2, WIMPOD
 	wildmon LEVEL_FROM_BADGES + 0, TENTACOOL
-	wildmon LEVEL_FROM_BADGES + 2, DEWOTT
+	wildmon LEVEL_FROM_BADGES + 2, DRAGALGE
 	wildmon LEVEL_FROM_BADGES + 2, GOLISOPOD
 	end_water_wildmons
 

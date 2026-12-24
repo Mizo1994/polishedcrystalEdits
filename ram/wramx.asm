@@ -680,9 +680,10 @@ wBugContestPrizeCount:: db
 wBugContestPrizeItems:: ds 11
 
 NEXTU
-; extra starter choice in Elm's Lab
+; starter choice in Elm's Lab
 wExtraStarterCount:: db
 wExtraStarterItems:: ds NUM_EXTRA_STARTER_CHOICES + 1
+	assert NUM_TYPE_STARTER_CHOICES <= NUM_EXTRA_STARTER_CHOICES
 
 NEXTU
 ; tree mons
