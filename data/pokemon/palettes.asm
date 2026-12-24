@@ -1023,6 +1023,7 @@ INCLUDE "gfx/pokemon/kingambit/normal.pal"
 INCLUDE "gfx/pokemon/kingambit/shiny.pal"
 INCLUDE "gfx/pokemon/oricorio/normal.pal"
 INCLUDE "gfx/pokemon/oricorio/shiny.pal"
+TurtonatorPalettes:
 INCLUDE "gfx/pokemon/turtonator/normal.pal"
 INCLUDE "gfx/pokemon/turtonator/shiny.pal"
 DrampaPalettes:
@@ -1216,4 +1217,38 @@ INCLUDE "gfx/pokemon/metagross/back_shiny.pal"
 DrampaBackpicPalettes:
 INCLUDE "gfx/pokemon/drampa/back_normal.pal"
 INCLUDE "gfx/pokemon/drampa/back_shiny.pal"
+endc
+
+; Colors of the minis that do not use their pic's palette, normal then shiny,
+; in the same order as in PokemonPalettes, starting from Turtonator
+if !DEF(MONOCHROME)
+MiniPalettes:
+	table_width 4 colors
+	; TURTONATOR
+	RGB 30, 28, 07
+	RGB 29, 03, 01
+	RGB 15, 21, 24
+	RGB 17, 13, 05
+	; DRAMPA
+	RGB 31, 30, 00
+	RGB 03, 20, 22
+	RGB 31, 30, 00
+	RGB 23, 16, 04
+	; ZIGZAGOON
+	RGB 18, 19, 22
+	RGB 31, 06, 08
+	RGB 31, 31, 07
+	RGB 31, 06, 08
+	; LINOONE
+	RGB 18, 19, 22
+	RGB 31, 06, 08
+	RGB 31, 31, 07
+	RGB 31, 06, 08
+	; OBSTAGOON
+	RGB 18, 19, 22
+	RGB 31, 06, 08
+	RGB 31, 31, 07
+	RGB 31, 06, 08
+.End:
+	assert_table_length 5
 endc

@@ -400,10 +400,10 @@ _LoadMonMini:
 	cp TEMPMON
 	jr z, .use_temp
 	; not temp -> use party palette
-	farcall LoadPartyMonPalette
+	farcall LoadPartyMiniPalette
 	jr .palette_done
 .use_temp
-	farcall LoadTempMonPalette
+	farcall LoadTempMiniPalette
 
 .palette_done
 	ld a, 1

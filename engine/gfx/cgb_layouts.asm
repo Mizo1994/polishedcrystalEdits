@@ -594,10 +594,10 @@ _CGB_NamingScreen:
 	ld a, [wMonType]
 	cp TEMPMON
 	jr nz, .party_mon
-	call LoadTempMonPalette
+	call LoadTempMiniPalette
 	jr .not_pokemon
 .party_mon
-	call LoadPartyMonPalette
+	call LoadPartyMiniPalette
 .not_pokemon
 
 	; message area + Shift/Del/End
