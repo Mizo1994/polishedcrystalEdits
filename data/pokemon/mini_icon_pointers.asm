@@ -508,6 +508,7 @@ MiniIconPointers:
 	mini_icon Pawniard
 	mini_icon Bisharp
 	mini_icon Kingambit
+	mini_icon Oricorio
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB
@@ -635,5 +636,9 @@ endr
 	mini_icon FennekinPaldean
 	mini_icon BraixenPaldean
 	mini_icon DelphoxPaldean
+
+	mini_icon OricorioPomPom
+	mini_icon OricorioPau
+	mini_icon OricorioSensu
 
 	assert_table_length NUM_UNIQUE_POKEMON

@@ -552,6 +552,7 @@ INCLUDE "data/pokemon/base_stats/sharpedo.asm"
 INCLUDE "data/pokemon/base_stats/pawniard.asm"
 INCLUDE "data/pokemon/base_stats/bisharp.asm"
 INCLUDE "data/pokemon/base_stats/kingambit.asm"
+INCLUDE "data/pokemon/base_stats/oricorio.asm"
 
 ; variant forms
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red
@@ -629,5 +630,9 @@ INCLUDE "data/pokemon/base_stats/pikachu_pop_star.asm"
 INCLUDE "data/pokemon/base_stats/fennekin_paldean.asm"
 INCLUDE "data/pokemon/base_stats/braixen_paldean.asm"
 INCLUDE "data/pokemon/base_stats/delphox_paldean.asm"
+
+INCLUDE "data/pokemon/base_stats/oricorio_pom_pom.asm"
+INCLUDE "data/pokemon/base_stats/oricorio_pau.asm"
+INCLUDE "data/pokemon/base_stats/oricorio_sensu.asm"
 
 	assert_table_length NUM_EXT_POKEMON - $100

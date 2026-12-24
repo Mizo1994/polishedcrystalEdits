@@ -2126,5 +2126,11 @@ MinccinoEggSpeciesMoves:
 	db SHOCKWAVE
 	db $ff
 
+OricorioEggSpeciesMoves:
+	dp ORICORIO, PLAIN_FORM
+	db SAFEGUARD
+	db CAPTIVATE
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

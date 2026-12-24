@@ -2942,6 +2942,26 @@ KingambitFrontpic: INCBIN "gfx/pokemon/kingambit/front.animated.2bpp.lzp"
 KingambitBackpic:  INCBIN "gfx/pokemon/kingambit/back.2bpp.lzp"
 KingambitFrames:   INCLUDE "gfx/pokemon/kingambit/frames.asm"
 
+SECTION "Oricorio Pics", ROMX
+OricorioFrontpic: INCBIN "gfx/pokemon/oricorio/front.animated.2bpp.lzp"
+OricorioBackpic:  INCBIN "gfx/pokemon/oricorio/back.2bpp.lzp"
+OricorioFrames:   INCLUDE "gfx/pokemon/oricorio/frames.asm"
+
+SECTION "OricorioPomPom Pics", ROMX
+OricorioPomPomFrontpic: INCBIN "gfx/pokemon/oricorio_pom_pom/front.animated.2bpp.lzp"
+OricorioPomPomBackpic:  INCBIN "gfx/pokemon/oricorio_pom_pom/back.2bpp.lzp"
+OricorioPomPomFrames:   INCLUDE "gfx/pokemon/oricorio_pom_pom/frames.asm"
+
+SECTION "OricorioPau Pics", ROMX
+OricorioPauFrontpic: INCBIN "gfx/pokemon/oricorio_pau/front.animated.2bpp.lzp"
+OricorioPauBackpic:  INCBIN "gfx/pokemon/oricorio_pau/back.2bpp.lzp"
+OricorioPauFrames:   INCLUDE "gfx/pokemon/oricorio_pau/frames.asm"
+
+SECTION "OricorioSensu Pics", ROMX
+OricorioSensuFrontpic: INCBIN "gfx/pokemon/oricorio_sensu/front.animated.2bpp.lzp"
+OricorioSensuBackpic:  INCBIN "gfx/pokemon/oricorio_sensu/back.2bpp.lzp"
+OricorioSensuFrames:   INCLUDE "gfx/pokemon/oricorio_sensu/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"

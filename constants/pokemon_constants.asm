@@ -527,6 +527,7 @@
 	const PAWNIARD
 	const BISHARP
 	const KINGAMBIT
+	const ORICORIO
 DEF NUM_SPECIES EQU const_value - 1 ; 188
 DEF NUM_POKEMON EQU NUM_SPECIES - (2 * HIGH(NUM_SPECIES)) ; 390
 
@@ -766,6 +767,12 @@ DEF NUM_COSPLAY_PIKACHU EQU ext_const_value - FIRST_COSPLAY_PIKACHU_FORM
 	const_skip ; fennekin
 	const_skip ; braixen
 	const_skip ; delphox
+
+; oricorio (the plain form is the Baile Style)
+	ext_const_def 2
+	ext_const ORICORIO_POM_POM_FORM ; (2)
+	ext_const ORICORIO_PAU_FORM     ; (3)
+	ext_const ORICORIO_SENSU_FORM   ; (4)
 
 DEF NUM_VARIANT_FORMS EQU const_value - FIRST_VARIANT_FORM_MON ; 2f
 

@@ -505,4 +505,5 @@ PokemonNames::
 	rawchar "Pawniard@@"
 	rawchar "Bisharp@@@"
 	rawchar "Kingambit@"
+	rawchar "Oricorio@@"
 	assert_table_length NUM_SPECIES + 1

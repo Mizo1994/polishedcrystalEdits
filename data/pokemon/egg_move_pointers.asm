@@ -504,6 +504,7 @@ EggSpeciesMovesPointers::
 	dw PawniardEggSpeciesMoves             ; Pawniard
 	dw PawniardEggSpeciesMoves             ; Bisharp
 	dw PawniardEggSpeciesMoves             ; Kingambit
+	dw OricorioEggSpeciesMoves             ; Oricorio
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)
@@ -581,5 +582,9 @@ EggSpeciesMovesPointers::
 	dw FennekinPaldeanEggSpeciesMoves     ; Fennekin (Paldean Form)
 	dw FennekinPaldeanEggSpeciesMoves     ; Braixen (Paldean Form)
 	dw FennekinPaldeanEggSpeciesMoves     ; Delphox (Paldean Form)
+
+	dw OricorioEggSpeciesMoves           ; Oricorio (Pom-Pom Style)
+	dw OricorioEggSpeciesMoves           ; Oricorio (Pa'u Style)
+	dw OricorioEggSpeciesMoves           ; Oricorio (Sensu Style)
 
 	assert_table_length NUM_EXT_POKEMON

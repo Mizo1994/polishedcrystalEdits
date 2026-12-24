@@ -505,6 +505,7 @@ PokedexDataPointerTable:
 	dba PawniardPokedexEntry
 	dba BisharpPokedexEntry
 	dba KingambitPokedexEntry
+	dba OricorioPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry
@@ -582,5 +583,9 @@ PokedexDataPointerTable:
 	dba FennekinPaldeanPokedexEntry
 	dba BraixenPaldeanPokedexEntry
 	dba DelphoxPaldeanPokedexEntry
+
+	dba OricorioPomPomPokedexEntry
+	dba OricorioPauPokedexEntry
+	dba OricorioSensuPokedexEntry
 
 	assert_table_length NUM_EXT_POKEMON

@@ -508,6 +508,7 @@ PokemonPicPointers::
 	pics Pawniard
 	pics Bisharp
 	pics Kingambit
+	pics Oricorio
 	assert_table_length NUM_SPECIES
 
 	pics UnownB
@@ -650,5 +651,9 @@ PokemonPicPointers::
 	pics FennekinPaldean
 	pics BraixenPaldean
 	pics DelphoxPaldean
+
+	pics OricorioPomPom
+	pics OricorioPau
+	pics OricorioSensu
 
 	assert_table_length NUM_UNIQUE_POKEMON

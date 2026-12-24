@@ -515,6 +515,7 @@ EvosAttacksPointers::
 	evos_attacks_ptr PawniardEvosAttacks
 	evos_attacks_ptr BisharpEvosAttacks
 	evos_attacks_ptr KingambitEvosAttacks
+	evos_attacks_ptr OricorioEvosAttacks
 	assert_table_length NUM_SPECIES
 
 	evos_attacks_ptr GyaradosEvosAttacks
@@ -592,5 +593,9 @@ EvosAttacksPointers::
 	evos_attacks_ptr FennekinPaldeanEvosAttacks
 	evos_attacks_ptr BraixenPaldeanEvosAttacks
 	evos_attacks_ptr DelphoxPaldeanEvosAttacks
+
+	evos_attacks_ptr OricorioEvosAttacks
+	evos_attacks_ptr OricorioEvosAttacks
+	evos_attacks_ptr OricorioEvosAttacks
 
 	assert_table_length NUM_EXT_POKEMON

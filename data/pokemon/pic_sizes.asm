@@ -522,6 +522,7 @@ INCLUDE "gfx/pokemon/sharpedo/front.dimensions"
 INCLUDE "gfx/pokemon/pawniard/front.dimensions"
 INCLUDE "gfx/pokemon/bisharp/front.dimensions"
 INCLUDE "gfx/pokemon/kingambit/front.dimensions"
+INCLUDE "gfx/pokemon/oricorio/front.dimensions"
 	assert_list_length NUM_SPECIES
 
 INCLUDE "gfx/pokemon/unown_b/front.dimensions"
@@ -664,6 +665,10 @@ INCLUDE "gfx/pokemon/pikachu_pop_star/front.dimensions"
 INCLUDE "gfx/pokemon/fennekin_paldean/front.dimensions"
 INCLUDE "gfx/pokemon/braixen_paldean/front.dimensions"
 INCLUDE "gfx/pokemon/delphox_paldean/front.dimensions"
+
+INCLUDE "gfx/pokemon/oricorio_pom_pom/front.dimensions"
+INCLUDE "gfx/pokemon/oricorio_pau/front.dimensions"
+INCLUDE "gfx/pokemon/oricorio_sensu/front.dimensions"
 
 	if list_index % 2
 		db size_value << 4

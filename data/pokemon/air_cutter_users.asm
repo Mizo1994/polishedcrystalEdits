@@ -64,4 +64,5 @@ AirCutterUsers:
 	dp ROWLET
 	dp DARTRIX
 	dp DECIDUEYE
+	dp ORICORIO
 	dw 0

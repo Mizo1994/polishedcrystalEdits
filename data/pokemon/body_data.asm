@@ -511,6 +511,7 @@ PokemonBodyData:
 	body_data   5,  102, BIPEDAL,      RED    ; PAWNIARD
 	body_data  16,  700, BIPEDAL,      RED    ; BISHARP
 	body_data  20, 1200, BIPEDAL,      BLACK  ; KINGAMBIT
+	body_data   6,   34, WINGS,        RED    ; ORICORIO
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)
@@ -588,5 +589,9 @@ PokemonBodyData:
 	body_data   4,   94, QUADRUPED,    RED    ; FENNEKIN (PALDEAN_FORM)
 	body_data  10,  145, BIPEDAL_TAIL, YELLOW ; BRAIXEN (PALDEAN_FORM)
 	body_data  15,  390, BIPEDAL,      RED    ; DELPHOX (PALDEAN_FORM)
+
+	body_data   6,   34, WINGS,        YELLOW ; ORICORIO (ORICORIO_POM_POM_FORM)
+	body_data   6,   34, WINGS,        PINK   ; ORICORIO (ORICORIO_PAU_FORM)
+	body_data   6,   34, WINGS,        PURPLE ; ORICORIO (ORICORIO_SENSU_FORM)
 
 	assert_table_length NUM_EXT_POKEMON
