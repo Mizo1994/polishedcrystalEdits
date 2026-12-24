@@ -75,6 +75,8 @@ ModelBoy6FishingGFX:: INCBIN "gfx/overworld/model_boy6_fish.2bpp"
 ModelBoy6SurfFishingGFX:: INCBIN "gfx/overworld/model_boy6_surf_fish.2bpp"
 ModelGirl6FishingGFX:: INCBIN "gfx/overworld/model_girl6_fish.2bpp"
 ModelGirl6SurfFishingGFX:: INCBIN "gfx/overworld/model_girl6_surf_fish.2bpp"
+ModelGirl7FishingGFX:: INCBIN "gfx/overworld/model_girl7_fish.2bpp"
+ModelGirl7SurfFishingGFX:: INCBIN "gfx/overworld/model_girl7_surf_fish.2bpp"
 
 
 SECTION "Copyright Graphics", ROMX
@@ -175,6 +177,7 @@ ModelBoy5Backpic:: INCBIN "gfx/player/model_boy5_back.2bpp.lzp"
 ModelGirl5Backpic:: INCBIN "gfx/player/model_girl5_back.2bpp.lzp"
 ModelBoy6Backpic:: INCBIN "gfx/player/model_boy6_back.2bpp.lzp"
 ModelGirl6Backpic:: INCBIN "gfx/player/model_girl6_back.2bpp.lzp"
+ModelGirl7Backpic:: INCBIN "gfx/player/model_girl7_back.2bpp.lzp"
 LyraBackpic::  INCBIN "gfx/battle/lyra_back.2bpp.lzp"
 
 

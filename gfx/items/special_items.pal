@@ -36,6 +36,9 @@ rept NUM_PLAYER_MODELS / 2
     RGB 31, 26, 07
     RGB 31, 16, 19
 endr
+    ; MODEL_GIRL7 (same as KRIS)
+    RGB 31, 26, 07
+    RGB 31, 16, 19
 else
 rept NUM_SPECIAL_ITEMS + NUM_PLAYER_GENDERS - 1
 	MONOCHROME_RGB_TWO

@@ -19,4 +19,5 @@ PlayerOverworldSprites:
 	dba ModelGirl5SpriteGFX, ModelGirl5RunSpriteGFX, ModelGirl5BikeSpriteGFX, ModelGirl5SurfSpriteGFX ; PLAYER_MODEL_GIRL5
 	dba ModelBoy6SpriteGFX, ModelBoy6RunSpriteGFX, ModelBoy6BikeSpriteGFX, ModelBoy6SurfSpriteGFX ; PLAYER_MODEL_BOY6
 	dba ModelGirl6SpriteGFX, ModelGirl6RunSpriteGFX, ModelGirl6BikeSpriteGFX, ModelGirl6SurfSpriteGFX ; PLAYER_MODEL_GIRL6
+	dba ModelGirl7SpriteGFX, ModelGirl7RunSpriteGFX, ModelGirl7BikeSpriteGFX, ModelGirl7SurfSpriteGFX ; PLAYER_MODEL_GIRL7
 	assert_table_length NUM_PLAYER_GENDERS

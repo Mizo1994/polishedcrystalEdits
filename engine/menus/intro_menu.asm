@@ -974,7 +974,7 @@ DrawCharacterPicker:
 	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 
-	; list box
+	; list box (the header sits on its top border, leaving ten rows for names)
 	hlcoord 0, 0
 	lb bc, 10, 8
 	call TextboxBorder
@@ -999,12 +999,12 @@ DrawCharacterPicker:
 	ld d, [hl]
 	ld e, a
 .got_header
-	hlcoord 1, 1
+	hlcoord 1, 0
 	rst PlaceString
 
 	; character names
 	pop hl
-	decoord 2, 2
+	decoord 2, 1
 .names_loop
 	ld a, [hli]
 	cp -1
@@ -1035,7 +1035,7 @@ DrawCharacterPicker:
 .names_done
 	; cursor
 	pop de
-	hlcoord 1, 2
+	hlcoord 1, 1
 	ld bc, SCREEN_WIDTH
 	ld a, e
 	rst AddNTimes
@@ -1090,8 +1090,8 @@ DrawCharacterPicker:
 	dw .BoysString, .GirlsString, .BoysLockedString, .GirlsLockedString
 .BoysString:  db "◀ Boys ▶@"
 .GirlsString: db "◀ Girls▶@"
-.BoysLockedString:  db "  Boys@"
-.GirlsLockedString: db "  Girls@"
+.BoysLockedString:  db "Boys@"
+.GirlsLockedString: db "Girls@"
 
 CharacterPickerBoys:
 	db PLAYER_MALE
@@ -1114,6 +1114,7 @@ CharacterPickerGirls:
 	db PLAYER_MODEL_GIRL4
 	db PLAYER_MODEL_GIRL5
 	db PLAYER_MODEL_GIRL6
+	db PLAYER_MODEL_GIRL7
 	db -1 ; end
 
 CharacterPickerNames:
@@ -1136,6 +1137,7 @@ CharacterPickerNames:
 	db "Model 8@" ; PLAYER_MODEL_GIRL5
 	db "Model 8@" ; PLAYER_MODEL_BOY6
 	db "Model 9@" ; PLAYER_MODEL_GIRL6
+	db "Model10@" ; PLAYER_MODEL_GIRL7
 	assert_table_length NUM_PLAYER_GENDERS
 
 DEF COLOR_LIST_ROWS EQU 9 ; visible list entries
