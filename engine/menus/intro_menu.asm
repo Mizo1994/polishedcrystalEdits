@@ -843,6 +843,8 @@ InitGender:
 .CharacterPrompt:
 	db "Pick a character.@"
 
+DEF CHARACTER_PICKER_ROWS EQU 10 ; visible character names
+
 CharacterPicker:
 ; Prism-style character picker: Left/Right switches between the Boy and Girl
 ; lists, Up/Down picks a character in the list, and A confirms.
@@ -976,10 +978,22 @@ DrawCharacterPicker:
 
 	; list box (the header sits on its top border, leaving ten rows for names)
 	hlcoord 0, 0
-	lb bc, 10, 8
+	lb bc, CHARACTER_PICKER_ROWS, 8
 	call TextboxBorder
 
 	call GetCharacterPickerPosition
+	; a longer list scrolls so that the cursor stays in the visible rows
+	ld a, e
+	sub CHARACTER_PICKER_ROWS - 1
+	jr nc, .got_scroll
+	xor a
+.got_scroll
+	ld c, a ; the first visible entry
+	ld b, 0
+	add hl, bc
+	ld a, e
+	sub c
+	ld e, a ; the cursor's row
 	push de
 	push hl
 
@@ -1005,10 +1019,12 @@ DrawCharacterPicker:
 	; character names
 	pop hl
 	decoord 2, 1
+	ld b, CHARACTER_PICKER_ROWS
 .names_loop
 	ld a, [hli]
 	cp -1
 	jr z, .names_done
+	push bc
 	push hl
 	push de
 	; de = CharacterPickerNames + a * 8
@@ -1030,7 +1046,15 @@ DrawCharacterPicker:
 	ld d, h
 	ld e, l
 	pop hl
-	jr .names_loop
+	pop bc
+	dec b
+	jr nz, .names_loop
+	; more names below the visible rows?
+	ld a, [hl]
+	inc a
+	jr z, .names_done
+	hlcoord 8, CHARACTER_PICKER_ROWS + 1
+	ld [hl], '▼'
 
 .names_done
 	; cursor
@@ -1116,6 +1140,7 @@ CharacterPickerGirls:
 	db PLAYER_MODEL_GIRL5
 	db PLAYER_MODEL_GIRL6
 	db PLAYER_MODEL_GIRL7
+	db PLAYER_MODEL_GIRL8
 	db -1 ; end
 
 CharacterPickerNames:
@@ -1140,6 +1165,7 @@ CharacterPickerNames:
 	db "Model 9@" ; PLAYER_MODEL_GIRL6
 	db "Model 9@" ; PLAYER_MODEL_BOY7
 	db "Model10@" ; PLAYER_MODEL_GIRL7
+	db "Model11@" ; PLAYER_MODEL_GIRL8
 	assert_table_length NUM_PLAYER_GENDERS
 
 DEF COLOR_LIST_ROWS EQU 9 ; visible list entries

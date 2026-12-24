@@ -9,4 +9,5 @@ rept NUM_PLAYER_MODELS / 2
 INCLUDE "gfx/pokegear/pokegear_m.pal" ; PLAYER_MODEL_BOY*
 INCLUDE "gfx/pokegear/pokegear_f.pal" ; PLAYER_MODEL_GIRL*
 endr
+INCLUDE "gfx/pokegear/pokegear_f.pal" ; PLAYER_MODEL_GIRL8
 	assert_table_length NUM_PLAYER_GENDERS
