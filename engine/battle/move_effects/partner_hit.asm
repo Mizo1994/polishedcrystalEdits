@@ -106,12 +106,15 @@ PartnerHitEffect:
 	ret
 
 HealBellEffect:
-; Heal Bell and Aromatherapy: cure the status of the user's team, and heal 1/4 of
-; everyone's max HP.
+; Heal Bell, Aromatherapy and Magus Robe: cure the status of the user's team, and
+; heal 1/4 (Magus Robe: 1/2) of everyone's max HP.
 	call CureTeamStatus
 	farcall AnimateCurrentMove
 	farcall CheckUserIsAromatherapyUser
 	ld hl, SoothingAromaText
+	jr c, .got_text
+	farcall CheckUserIsMagusRobeUser
+	ld hl, MagusRobeText
 	jr c, .got_text
 	ld hl, BellChimedText
 .got_text
@@ -122,7 +125,8 @@ HealBellEffect:
 	jmp StdBattleTextbox
 
 HealTeam:
-; Heals 1/4 of the max HP of everyone on the user's team who hasn't fainted.
+; Heals 1/4 (Magus Robe: 1/2) of the max HP of everyone on the user's team who hasn't
+; fainted.
 ; Returns nz if anyone was healed.
 	ld e, 0
 	ldh a, [hBattleTurn]
@@ -171,7 +175,8 @@ HealTeam:
 	farcall CheckFullHP
 	pop de
 	jr z, .user_done
-	call GetQuarterMaxHP
+	call GetMaxHP
+	call .GetHealAmount
 	farcall RestoreHP
 	call UpdateUserInParty
 	or 1
@@ -180,6 +185,13 @@ HealTeam:
 	ld a, e
 	and a
 	ret
+
+.GetHealAmount:
+; bc = max HP. Returns how much of it is healed in bc. Preserves de and hl.
+	call HalveBC
+	farcall CheckUserIsMagusRobeUser
+	ret c
+	jmp HalveBC
 
 .HealPartyMon:
 ; hl = the HP of a party Pokemon. Returns z if it's fainted or at full HP.
@@ -200,11 +212,7 @@ HealTeam:
 	ret z
 .hurt
 	push bc
-	srl b
-	rr c
-	srl b
-	rr c
-	call FloorBC
+	call .GetHealAmount
 	ld a, e
 	add c
 	ld e, a

@@ -5810,6 +5810,7 @@ EvosAttacks2::
 	learnset 44, DAZZLE ; Séance
 	learnset 45, DIG_PHANTOM_FORCE_DIVE
 	learnset 46, PERISH_SONG
+	learnset 47, HEAL_BELL ; Magus Robe; new move
 	learnset 48, HYDRO_PUMP_ARMOR_CANNON ; Eerie Spell
 	learnset 50, DAZZLINGLEAM ; Grudge → TM move
 	learnset 50, SHELL_SMASH ; Grudge
@@ -7193,6 +7194,7 @@ evos_attacks Smeargle
 	learnset 43, AMNESIA ; Spell Ward; new move
 	learnset 44, DAZZLE ; Séance
 	learnset 46, PERISH_SONG
+	learnset 47, HEAL_BELL ; Magus Robe; new move
 	learnset 48, HYDRO_PUMP_ARMOR_CANNON ; Eerie Spell
 	learnset 50, DAZZLINGLEAM ; Grudge → TM move
 	learnset 50, SHELL_SMASH ; Grudge
@@ -10995,6 +10997,7 @@ endc
 	learnset 39, AMNESIA ; Spell Ward; new move
 	learnset 40, PETAL_DANCE_AEROBLAST ; Heat Wave
 	learnset 41, PSYCHIC_M
+	learnset 43, HEAL_BELL ; Magus Robe; new move
 	learnset 45, FIRE_BLAST
 	learnset 70, ROOST ; Arcane Bloom; new move
 
@@ -11017,6 +11020,7 @@ endc
 	learnset 40, PETAL_DANCE_AEROBLAST ; Heat Wave
 	learnset 41, CALM_MIND
 	learnset 43, AMNESIA ; Spell Ward; new move
+	learnset 45, HEAL_BELL ; Magus Robe; new move
 	learnset 46, PSYCHIC_M
 	learnset 48, HYDRO_PUMP_ARMOR_CANNON ; Eerie Spell
 	learnset 51, FIRE_BLAST
@@ -11042,6 +11046,7 @@ endc
 	learnset 41, PETAL_DANCE_AEROBLAST ; Heat Wave
 	learnset 42, CALM_MIND
 	learnset 44, AMNESIA ; Spell Ward; new move
+	learnset 46, HEAL_BELL ; Magus Robe; new move
 	learnset 47, PSYCHIC_M
 	learnset 49, HYDRO_PUMP_ARMOR_CANNON ; Eerie Spell
 	learnset 51, TRICK_ROOM
@@ -11933,7 +11938,6 @@ endc
 	learnset 5, CHARM ; Life Dew → TM move
 	learnset 10, DISARM_VOICE
 	learnset 13, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Kiss
-	learnset 15, HEAL_BELL ; Aromatherapy
 	learnset 18, DRAINING_KISS ; TM move
 	learnset 20, PSYBEAM
 	learnset 23, CAPTIVATE ; new move
@@ -11947,6 +11951,7 @@ endc
 	learnset 39, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 41, PSYSHOCK ; TM move
 	learnset 46, PSYCHIC_M
+	learnset 48, HEAL_BELL ; Magus Robe; new move
 	learnset 50, ENERGY_BALL ; new move
 	learnset 52, AMNESIA ; Spell Ward; new move
 	learnset 55, MOONBLAST ; Healing Wish → new move

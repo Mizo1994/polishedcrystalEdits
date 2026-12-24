@@ -430,6 +430,11 @@ if !DEF(MONOCHROME)
 	RGB 27, 18, 31
 	RGB 20, 06, 31
 	RGB 09, 01, 18
+; magus robe (see-through, with a pale glow)
+	RGB 31, 31, 31
+	RGB 31, 29, 31
+	RGB 29, 19, 31
+	RGB 19, 12, 30
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR

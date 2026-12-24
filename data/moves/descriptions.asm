@@ -1452,6 +1452,11 @@ AromatherapyDescription:
 	next "1/4, cures status."
 	done
 
+MagusRobeDescription:
+	text "Robe heals team"
+	next "1/2, cures status."
+	done
+
 ReturnDescription:
 	text "An attack that is"
 	next "based on loyalty."

@@ -1225,12 +1225,15 @@ GetMoveDesc:
 .not_tailwind
 	cp HEAL_BELL
 	jr nz, .not_heal_bell
-	; Heal Bell's slot doubles as Aromatherapy
+	; Heal Bell's slot doubles as Aromatherapy and Magus Robe
 	farcall GetHealBellFormIndex
 	and a
 	ld hl, HealBellDescription
 	ret z
+	dec a
 	ld hl, AromatherapyDescription
+	ret z
+	ld hl, MagusRobeDescription
 	ret
 
 .not_heal_bell

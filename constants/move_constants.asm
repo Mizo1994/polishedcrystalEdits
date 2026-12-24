@@ -220,7 +220,7 @@
 	const MEAN_LOOK_SPIDER_WEB ; $d4 (Spider Web for the Spinarak line)
 	const ATTRACT       ; $d5
 	const SLEEP_TALK    ; $d6
-	const HEAL_BELL     ; $d7 (Aromatherapy for AromatherapyUsers)
+	const HEAL_BELL     ; $d7 (Aromatherapy or Magus Robe for some Pokemon)
 	const RETURN        ; $d8
 	const PSYSHOCK      ; $d9 (Night Daze for NightDazeUsers)
 	const BUG_BUZZ      ; $da (Sparkling Aria for SparklingAriaUsers)
@@ -425,6 +425,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_UNDER_GRUDGE       ; Grudge taking PP at the end of a turn
 	const ANIM_SEANCE             ; (Dazzle move ID, Séance users)
 	const ANIM_SEANCE_DRAIN       ; Séance draining HP at the end of a turn
+	const ANIM_MAGUS_ROBE         ; (Heal Bell move ID, Magus Robe users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10d
