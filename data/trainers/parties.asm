@@ -14642,3 +14642,6 @@ ModelBoy10Group:
 
 ModelBoy11Group:
 	def_trainer_class MODEL_BOY11
+
+ModelBoy12Group:
+	def_trainer_class MODEL_BOY12

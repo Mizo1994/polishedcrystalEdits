@@ -234,6 +234,7 @@ DEF FIRST_PLAYER_MODEL EQU const_value
 	const PLAYER_MODEL_GIRL9 ; 22 (the red-haired girl)
 	const PLAYER_MODEL_BOY10 ; 23 (Hilbert)
 	const PLAYER_MODEL_BOY11 ; 24 (the BW2 boy; even unlike the other boys)
+	const PLAYER_MODEL_BOY12 ; 25 (the brown-haired trainer)
 DEF NUM_PLAYER_GENDERS EQU const_value
 DEF NUM_PLAYER_MODELS EQU NUM_PLAYER_GENDERS - FIRST_PLAYER_MODEL
 

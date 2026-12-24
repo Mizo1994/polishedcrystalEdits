@@ -83,6 +83,7 @@ ModelBoy9FishingGFX:: INCBIN "gfx/overworld/model_boy9_fish.2bpp"
 ModelGirl9FishingGFX:: INCBIN "gfx/overworld/model_girl9_fish.2bpp"
 ModelBoy10FishingGFX:: INCBIN "gfx/overworld/model_boy10_fish.2bpp"
 ModelBoy11FishingGFX:: INCBIN "gfx/overworld/model_boy11_fish.2bpp"
+ModelBoy12FishingGFX:: INCBIN "gfx/overworld/model_boy12_fish.2bpp"
 ModelBoy7SurfFishingGFX:: INCBIN "gfx/overworld/model_boy7_surf_fish.2bpp"
 ModelGirl7SurfFishingGFX:: INCBIN "gfx/overworld/model_girl7_surf_fish.2bpp"
 ModelBoy8SurfFishingGFX:: INCBIN "gfx/overworld/model_boy8_surf_fish.2bpp"
@@ -91,6 +92,7 @@ ModelBoy9SurfFishingGFX:: INCBIN "gfx/overworld/model_boy9_surf_fish.2bpp"
 ModelGirl9SurfFishingGFX:: INCBIN "gfx/overworld/model_girl9_surf_fish.2bpp"
 ModelBoy10SurfFishingGFX:: INCBIN "gfx/overworld/model_boy10_surf_fish.2bpp"
 ModelBoy11SurfFishingGFX:: INCBIN "gfx/overworld/model_boy11_surf_fish.2bpp"
+ModelBoy12SurfFishingGFX:: INCBIN "gfx/overworld/model_boy12_surf_fish.2bpp"
 
 
 SECTION "Copyright Graphics", ROMX
@@ -199,6 +201,7 @@ ModelBoy9Backpic:: INCBIN "gfx/player/model_boy9_back.2bpp.lzp"
 ModelGirl9Backpic:: INCBIN "gfx/player/model_girl9_back.2bpp.lzp"
 ModelBoy10Backpic:: INCBIN "gfx/player/model_boy10_back.2bpp.lzp"
 ModelBoy11Backpic:: INCBIN "gfx/player/model_boy11_back.2bpp.lzp"
+ModelBoy12Backpic:: INCBIN "gfx/player/model_boy12_back.2bpp.lzp"
 LyraBackpic::  INCBIN "gfx/battle/lyra_back.2bpp.lzp"
 
 
