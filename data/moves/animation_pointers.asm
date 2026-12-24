@@ -422,7 +422,11 @@ endc
 	fardw2 BattleAnim2_SeanceDrain
 	fardw2 BattleAnim2_MagusRobe
 	fardw2 BattleAnim2_KowtowCleave
-	fardw2 BattleAnim2_RevelationDance
+	fardw2 BattleAnim2_RevelationDanceFire
+	fardw2 BattleAnim2_RevelationDanceElectric
+	fardw2 BattleAnim2_RevelationDancePsychic
+	fardw2 BattleAnim2_RevelationDanceGhost
+	fardw2 BattleAnim2_RevelationDanceFairy
 	fardw2 BattleAnim2_FeatherDance
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp

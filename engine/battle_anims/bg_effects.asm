@@ -9,7 +9,15 @@
 DEF GREEN_OVERLAY_STRENGTH EQU 8 ; in 32nds
 DEF GREEN_OVERLAY_SPEED EQU 2 ; frames per step, must be a power of 2
 DEF NIGHT_OVERLAY_STRENGTH EQU 24 ; in 32nds, one step per frame
-DEF NIGHT_OVERLAY_LIT_TARGET EQU 1 ; "battle turn" argument
+; "battle turn" arguments
+DEF NIGHT_OVERLAY_LIT_TARGET EQU 1
+DEF NIGHT_OVERLAY_LIT_USER   EQU 2
+; added to one of the above to change the color, which is blue without them
+DEF NIGHT_OVERLAY_KEEP_RED_F   EQU 5 ; dim red by half as much
+DEF NIGHT_OVERLAY_KEEP_GREEN_F EQU 6 ; dim green by half as much
+DEF NIGHT_OVERLAY_DIM_BLUE_F   EQU 7 ; dim blue by twice as much
+DEF NIGHT_OVERLAY_COLOR_MASK   EQU %11100000
+DEF DUSK_OVERLAY_COLOR EQU 1 << NIGHT_OVERLAY_DIM_BLUE_F ; dark gray
 DEF HEAT_OVERLAY_STRENGTH EQU 11 ; in 32nds, one step per frame
 DEF BLUE_FLASHES_STRENGTH EQU 16 ; in 32nds, at the brightest point of each flash
 
@@ -143,6 +151,8 @@ DoBattleBGEffectFunction:
 	dw BattleBGEffect_FloatMon
 	dw BattleBGEffect_BreakNeck
 	dw BattleBGEffect_BlueFlashes
+	dw BattleBGEffect_Dance
+	dw BattleBGEffect_DuskOverlay
 
 BattleBGEffects_AnonJumptable:
 	ld hl, BG_EFFECT_STRUCT_JT_INDEX
@@ -1702,6 +1712,97 @@ BattleBGEffect_FloatMon:
 	pop bc
 	ret
 
+BattleBGEffect_Dance:
+; Sways the user's hips slowly from side to side (one sway every 64 frames) until
+; anim_incbgeffect. Its feet stay put, and so do the rows that share scanlines with
+; the other Pokemon, so neither of them has to be drawn as a sprite copy.
+	call BattleBGEffects_AnonJumptable
+.anon_dw
+	dw .zero
+	dw .one
+	dw BattleAnim_ResetLCDStatCustom
+
+.zero
+	call BattleBGEffects_IncrementJumptable
+	call BattleBGEffects_ClearLYOverrides
+	ld hl, rIE
+	set B_IE_STAT, [hl]
+	ld a, LOW(rSCX)
+	ldh [hLCDCPointer], a
+	; the user's rows, without the shared one
+	call BGEffect_CheckBattleTurn
+	lb de, $37, $5f
+	jr nz, .got_rows
+	lb de, $00, $2f
+.got_rows
+	ld a, d
+	ldh [hLYOverrideStart], a
+	ld a, e
+	ldh [hLYOverrideEnd], a
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	ld [hl], 0
+	ret
+
+.one
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	push bc
+	push af
+	call BGEffect_CheckBattleTurn
+	ld de, .PlayerAngles
+	jr nz, .got_angles
+	ld de, .FoeAngles
+.got_angles
+	pop af
+	push de
+	ld d, 6 ; pixels to each side
+	farcall Sine
+	pop de
+	ld c, a ; how far the hips are out this frame
+	ld h, HIGH(wLYOverridesBackup)
+	ldh a, [hLYOverrideStart]
+	ld l, a
+.row
+	ld a, [de]
+	inc de
+	cp -1
+	jr z, .done
+	push hl
+	push de
+	push bc
+	bit 7, c
+	jr z, .got_side
+	; sway to the other side: half a turn further, with a positive amplitude
+	add $20
+	ld b, a
+	xor a
+	sub c
+	ld c, a
+	ld a, b
+.got_side
+	ld d, c
+	farcall Sine
+	pop bc
+	pop de
+	pop hl
+rept 4
+	ld [hli], a
+endr
+	jr .row
+
+.done
+	pop bc
+	ret
+
+; for every four scanlines, how far along half a sine wave ($00-$20) they are
+.PlayerAngles:
+	db 2, 5, 8, 11, 14, 18, 21, 24, 27, 30, -1
+.FoeAngles:
+	db 1, 4, 7, 9, 12, 15, 17, 20, 23, 25, 28, 31, -1
+
 BattleBGEffect_Flail:
 	call BattleBGEffects_AnonJumptable
 .anon_dw
@@ -2605,7 +2706,8 @@ BattleBGEffect_NightOverlay:
 ; Like BattleBGEffect_GreenOverlay, but darkens the whole screen to a midnight
 ; blue, so that objects seem to glow.
 ; If the BG effect's "battle turn" argument is NIGHT_OVERLAY_LIT_TARGET, the
-; target keeps its own colors, except for the background color.
+; target keeps its own colors, except for the background color. The same goes for
+; the user with NIGHT_OVERLAY_LIT_USER.
 	call BattleBGEffects_AnonJumptable
 .anon_dw
 	dw .fade_in
@@ -2630,6 +2732,7 @@ BattleBGEffect_NightOverlay:
 	ld hl, BG_EFFECT_STRUCT_BATTLE_TURN
 	add hl, bc
 	ld a, [hl]
+	ld [wBattleAnimTemp0], a
 	push af
 	ld hl, BG_EFFECT_STRUCT_PARAM
 	add hl, bc
@@ -2637,6 +2740,7 @@ BattleBGEffect_NightOverlay:
 
 	ldh a, [rWBK]
 	push af
+	assert BANK(wBattleAnimTemp0) == BANK(wBGPals1)
 	ld a, BANK(wBGPals1)
 	ldh [rWBK], a
 	ld de, wBGPals1
@@ -2651,19 +2755,23 @@ BattleBGEffect_NightOverlay:
 	ld a, [de]
 	inc de
 	ld h, a
-	; dim blue by up to 3/8
+	; dim blue by up to 3/8, or 3/4 with NIGHT_OVERLAY_DIM_BLUE_F
 	rrca
 	rrca
 	and %11111
 	call .GetShare
+	ld a, [wBattleAnimTemp0]
+	bit NIGHT_OVERLAY_DIM_BLUE_F, a
+	jr nz, .got_blue_share
 	srl b
+.got_blue_share
 	ld a, h
 	rrca
 	rrca
 	and %11111
 	sub b
 	push af
-	; dim green by up to 3/4
+	; dim green by up to 3/4, or 3/8 with NIGHT_OVERLAY_KEEP_GREEN_F
 	ld a, l
 	and %11100000
 	ld b, a
@@ -2674,14 +2782,24 @@ BattleBGEffect_NightOverlay:
 	rrca
 	ld h, a ; green
 	call .GetShare
+	ld a, [wBattleAnimTemp0]
+	bit NIGHT_OVERLAY_KEEP_GREEN_F, a
+	jr z, .got_green_share
+	srl b
+.got_green_share
 	ld a, h
 	sub b
 	ld h, a
-	; dim red by up to 3/4
+	; dim red by up to 3/4, or 3/8 with NIGHT_OVERLAY_KEEP_RED_F
 	ld a, l
 	and %11111
 	ld l, a
 	call .GetShare
+	ld a, [wBattleAnimTemp0]
+	bit NIGHT_OVERLAY_KEEP_RED_F, a
+	jr z, .got_red_share
+	srl b
+.got_red_share
 	ld a, l
 	sub b
 	ld l, a
@@ -2712,20 +2830,23 @@ BattleBGEffect_NightOverlay:
 	ld d, a
 	pop af ; "battle turn" argument
 	assert NIGHT_OVERLAY_LIT_TARGET == 1
-	dec a
-	call z, .LightTarget
+	assert NIGHT_OVERLAY_LIT_USER == 2
+	and ~NIGHT_OVERLAY_COLOR_MASK & $ff
+	call nz, .LightMon
 	ld a, d
 	ldh [rWBK], a
 	ld a, TRUE
 	ldh [hCGBPalUpdate], a
 	ret
 
-.LightTarget:
+.LightMon:
 	push de
+	dec a
+	ld b, a ; 0 for the target, 1 for the user
 	ld de, wBGPals1 palette PAL_BATTLE_BG_ENEMY + 2
 	ld hl, wBGPals2 palette PAL_BATTLE_BG_ENEMY + 2
 	ldh a, [hBattleTurn]
-	and a
+	xor b
 	jr z, .copy
 	; part of the backpic uses the move info's palette
 	ld de, wBGPals1 palette PAL_BATTLE_BG_TYPE_CAT + 2
@@ -2772,6 +2893,36 @@ BattleBGEffect_NightOverlay:
 	pop de
 	pop hl
 	ret
+
+BattleBGEffect_DuskOverlay:
+; Like BattleBGEffect_NightOverlay with NIGHT_OVERLAY_LIT_USER, but dark gray, so
+; that nothing on either Pokemon clashes with it. The first
+; anim_incbgeffect darkens the user along with everything else, and the second one
+; fades the overlay out.
+; White parts of a Pokemon are see-through and always take on the overlay's color, so
+; a lit user needs a light behind it, such as a spotlight.
+	call BattleBGEffects_AnonJumptable
+.anon_dw
+	dw .zero
+	dw BattleBGEffect_NightOverlay.fade_in
+	dw DoNothing
+	dw .darken_user
+	dw DoNothing
+	dw BattleBGEffect_NightOverlay.fade_out
+
+.zero
+	call BattleBGEffects_IncrementJumptable
+	ld hl, BG_EFFECT_STRUCT_BATTLE_TURN
+	add hl, bc
+	ld [hl], DUSK_OVERLAY_COLOR | NIGHT_OVERLAY_LIT_USER
+	jmp BattleBGEffect_NightOverlay.fade_in
+
+.darken_user
+	call BattleBGEffects_IncrementJumptable
+	ld hl, BG_EFFECT_STRUCT_BATTLE_TURN
+	add hl, bc
+	ld [hl], DUSK_OVERLAY_COLOR
+	jmp BattleBGEffect_NightOverlay.apply
 
 BattleBGEffect_HeatOverlay:
 ; Like BattleBGEffect_GreenOverlay, but reddens the whole screen.

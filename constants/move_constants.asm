@@ -427,7 +427,11 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SEANCE_DRAIN       ; Séance draining HP at the end of a turn
 	const ANIM_MAGUS_ROBE         ; (Heal Bell move ID, Magus Robe users)
 	const ANIM_KOWTOW_CLEAVE      ; (Rage move ID, Kowtow Cleave users)
-	const ANIM_REVELATION_DANCE   ; (Power Gem move ID, Revelation Dance users)
+	const ANIM_REVELATION_DANCE_FIRE     ; (Power Gem move ID, Revelation Dance users)
+	const ANIM_REVELATION_DANCE_ELECTRIC ; "
+	const ANIM_REVELATION_DANCE_PSYCHIC  ; "
+	const ANIM_REVELATION_DANCE_GHOST    ; "
+	const ANIM_REVELATION_DANCE_FAIRY    ; "
 	const ANIM_FEATHER_DANCE      ; (Charm move ID, Feather Dance users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 

@@ -5382,6 +5382,7 @@ endc
 	learnset 36, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	learnset 38, TRICK ; Strength Sap (egg or TM move of its line)
 	learnset 39, GROWTH_WORK_UP ; Quiver Dance → Growth
+	learnset 41, POWER_GEM ; Revelation Dance (non-canon)
 	learnset 44, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	learnset 47, FEINT_ATTACK ; Flower Trick (non-canon)
 	learnset 49, MOONBLAST ; Petal Blizzard → Gloom move
@@ -13285,17 +13286,19 @@ endc
 	learnset 1, TACKLE_SCRATCH ; Pound → Tackle
 	learnset 1, GROWL
 	learnset 4, PECK
+	learnset 9, CHARM ; Feather Dance
 	learnset 13, ACID ; Air Cutter
 	learnset 16, BATON_PASS
-	learnset 20, CHARM ; Feather Dance
+	learnset 20, POWER_GEM ; Revelation Dance
 	learnset 23, DOUBLE_SLAP_PIN_MISSILE ; Double Slap
 	learnset 26, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Teeter Dance → Supersonic
 	learnset 30, ROOST
 	learnset 33, CAPTIVATE
 	learnset 36, AIR_SLASH
-	learnset 40, POWER_GEM ; Revelation Dance
+	learnset 40, DAZZLE ; new move
 	learnset 46, AGILITY_ROCK_POLISH ; Agility
 	learnset 50, HURRICANE
+	learnset 53, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Quiver Dance (new move)
 
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
