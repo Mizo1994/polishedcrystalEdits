@@ -5986,6 +5986,31 @@ BattleAnim2_SeanceDrain:
 	anim_wait 24
 	anim_ret
 
+BattleAnim2_RevelationDance:
+	; Power Gem's slot for Revelation Dance users: the user sways through its
+	; dance, power spirals up around it, and the target is struck
+	anim_2gfx ANIM_GFX_CHARGE, ANIM_GFX_HIT
+	; the target shares lines with the swaying user, so it is kept in place as objects
+	anim_call BattleAnim2_TargetObj_1Row
+	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
+	anim_sound 0, 0, SFX_SWORDS_DANCE
+	anim_wait 48
+	anim_incbgeffect ANIM_BG_WOBBLE_MON
+	anim_call BattleAnim2_ShowMon_0
+.loop
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_DRAGON_DANCE, 48, 104, $0
+	anim_wait 8
+	anim_loop 6, .loop
+	anim_wait 24
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_HIT_YFIX, 144, 48, $0
+	anim_wait 24
+	anim_ret
+
 BattleAnim2_FeatherDance:
 	; Charm's slot for Feather Dance users: the user sways as in Charm, then a mass
 	; of feathers drifts down onto the target

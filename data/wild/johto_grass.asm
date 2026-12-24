@@ -1492,7 +1492,7 @@
 	wildmon 12, HATENNA
 	wildmon 10, ABRA
 	wildmon 12, DEDENNE
-	wildmon 10, DITTO
+	wildmon 10, ORICORIO, ORICORIO_PAU_FORM
 	wildmon 10, IGGLYBUFF
 	; day
 	wildmon 12, SNUBBULL
@@ -1593,7 +1593,7 @@
 	wildmon 16, POOCHYENA
 	wildmon 16, ARIADOS
 	wildmon 15, ZORUA
-	wildmon 16, CUBONE
+	wildmon 16, ORICORIO, ORICORIO_SENSU_FORM
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_38

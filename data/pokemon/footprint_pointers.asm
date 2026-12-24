@@ -505,6 +505,7 @@ FootprintPointers::
 	fardw KleavorFootprint
 	fardw KleavorFootprint
 	fardw KleavorFootprint
+	fardw PidgeyFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint
@@ -586,5 +587,9 @@ FootprintPointers::
 	fardw VulpixFootprint
 	fardw VulpixFootprint
 	fardw NinetalesFootprint
+
+	fardw PidgeyFootprint
+	fardw PidgeyFootprint
+	fardw PidgeyFootprint
 
 	assert_table_length NUM_EXT_POKEMON

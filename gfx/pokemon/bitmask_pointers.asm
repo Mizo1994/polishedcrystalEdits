@@ -504,6 +504,7 @@ BitmasksPointers:
 	dw PawniardBitmasks
 	dw BisharpBitmasks
 	dw KingambitBitmasks
+	dw OricorioBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks
@@ -646,5 +647,9 @@ BitmasksPointers:
 	dw FennekinPaldeanBitmasks
 	dw BraixenPaldeanBitmasks
 	dw DelphoxPaldeanBitmasks
+
+	dw OricorioPomPomBitmasks
+	dw OricorioPauBitmasks
+	dw OricorioSensuBitmasks
 
 	assert_table_length NUM_UNIQUE_POKEMON

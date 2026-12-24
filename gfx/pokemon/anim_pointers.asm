@@ -504,6 +504,7 @@ AnimationPointers:
 	dw PawniardAnimation
 	dw BisharpAnimation
 	dw KingambitAnimation
+	dw OricorioAnimation
 	assert_table_length NUM_SPECIES
 
 	dw UnownBAnimation
@@ -646,5 +647,9 @@ AnimationPointers:
 	dw FennekinPaldeanAnimation
 	dw BraixenPaldeanAnimation
 	dw DelphoxPaldeanAnimation
+
+	dw OricorioPomPomAnimation
+	dw OricorioPauAnimation
+	dw OricorioSensuAnimation
 
 	assert_table_length NUM_UNIQUE_POKEMON

@@ -1021,6 +1021,8 @@ INCLUDE "gfx/pokemon/bisharp/normal.pal"
 INCLUDE "gfx/pokemon/bisharp/shiny.pal"
 INCLUDE "gfx/pokemon/kingambit/normal.pal"
 INCLUDE "gfx/pokemon/kingambit/shiny.pal"
+INCLUDE "gfx/pokemon/oricorio/normal.pal"
+INCLUDE "gfx/pokemon/oricorio/shiny.pal"
 	assert_table_length NUM_SPECIES + 1
 
 INCLUDE "gfx/pokemon/gyarados_red/normal.pal"
@@ -1166,6 +1168,13 @@ INCLUDE "gfx/pokemon/braixen_paldean/normal.pal"
 INCLUDE "gfx/pokemon/braixen_paldean/shiny.pal"
 INCLUDE "gfx/pokemon/delphox_paldean/normal.pal"
 INCLUDE "gfx/pokemon/delphox_paldean/shiny.pal"
+
+INCLUDE "gfx/pokemon/oricorio_pom_pom/normal.pal"
+INCLUDE "gfx/pokemon/oricorio_pom_pom/shiny.pal"
+INCLUDE "gfx/pokemon/oricorio_pau/normal.pal"
+INCLUDE "gfx/pokemon/oricorio_pau/shiny.pal"
+INCLUDE "gfx/pokemon/oricorio_sensu/normal.pal"
+INCLUDE "gfx/pokemon/oricorio_sensu/shiny.pal"
 
 	assert_table_length NUM_EXT_POKEMON + 1
 

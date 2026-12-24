@@ -43,4 +43,5 @@ FeatherDanceUsers:
 	dp FROSMOTH
 	dp FLITTLE
 	dp ESPATHRA
+	dp ORICORIO
 	dw 0

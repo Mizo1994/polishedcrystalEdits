@@ -5706,3 +5706,43 @@ PikachuPopStarPokedexEntry::
 	page "Its twirls can"
 	next "even heal worn-"
 	next "out friends.@"
+
+SECTION "OricorioPokedexEntry", ROMX
+OricorioPokedexEntry::
+	db "Dancing@"
+	text "Its dance is fast"
+	next "and fierce. Each"
+	next "stamp of its feet"
+	page "throws off sparks"
+	next "that flare up as"
+	next "the tempo climbs.@"
+
+SECTION "OricorioPomPomPokedexEntry", ROMX
+OricorioPomPomPokedexEntry::
+	db "Dancing@"
+	text "It shakes fluffy"
+	next "pom-poms charged"
+	next "with static. Its"
+	page "cheers are said"
+	next "to lift the mood"
+	next "of a whole town.@"
+
+SECTION "OricorioPauPokedexEntry", ROMX
+OricorioPauPokedexEntry::
+	db "Dancing@"
+	text "It sways slowly"
+	next "with half-closed"
+	next "eyes. The gentle"
+	page "rhythm sharpens"
+	next "its mind and its"
+	next "psychic powers.@"
+
+SECTION "OricorioSensuPokedexEntry", ROMX
+OricorioSensuPokedexEntry::
+	db "Dancing@"
+	text "It moves in calm,"
+	next "measured steps,"
+	next "fanning itself."
+	page "Its dance is said"
+	next "to call to souls"
+	next "that linger near.@"

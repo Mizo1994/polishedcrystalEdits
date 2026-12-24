@@ -2477,6 +2477,26 @@ KingambitMini::     INCBIN "gfx/minis/kingambit.2bpp.lzp"
 KingambitMiniMask:: INCBIN "gfx/minis/kingambit_mask.1bpp.lzp"
 KingambitIcon::     INCBIN "gfx/icons/kingambit.2bpp.lzp"
 
+SECTION "Oricorio Mini Icon", ROMX
+OricorioMini::     INCBIN "gfx/minis/oricorio.2bpp.lzp"
+OricorioMiniMask:: INCBIN "gfx/minis/oricorio_mask.1bpp.lzp"
+OricorioIcon::     INCBIN "gfx/icons/oricorio.2bpp.lzp"
+
+SECTION "OricorioPomPom Mini Icon", ROMX
+OricorioPomPomMini::     INCBIN "gfx/minis/oricorio_pom_pom.2bpp.lzp"
+OricorioPomPomMiniMask:: INCBIN "gfx/minis/oricorio_pom_pom_mask.1bpp.lzp"
+OricorioPomPomIcon::     INCBIN "gfx/icons/oricorio_pom_pom.2bpp.lzp"
+
+SECTION "OricorioPau Mini Icon", ROMX
+OricorioPauMini::     INCBIN "gfx/minis/oricorio_pau.2bpp.lzp"
+OricorioPauMiniMask:: INCBIN "gfx/minis/oricorio_pau_mask.1bpp.lzp"
+OricorioPauIcon::     INCBIN "gfx/icons/oricorio_pau.2bpp.lzp"
+
+SECTION "OricorioSensu Mini Icon", ROMX
+OricorioSensuMini::     INCBIN "gfx/minis/oricorio_sensu.2bpp.lzp"
+OricorioSensuMiniMask:: INCBIN "gfx/minis/oricorio_sensu_mask.1bpp.lzp"
+OricorioSensuIcon::     INCBIN "gfx/icons/oricorio_sensu.2bpp.lzp"
+
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"

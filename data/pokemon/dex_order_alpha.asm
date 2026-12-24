@@ -314,6 +314,7 @@ AlphabeticalPokedexOrder:
 	dp OMANYTE
 	dp OMASTAR
 	dp ONIX
+	dp ORICORIO
 	dp OSHAWOTT
 	dp OVERQWIL
 	dp PANCHAM

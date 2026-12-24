@@ -511,4 +511,5 @@ PokemonCries::
 	mon_cry CRY_AMPHAROS,      $2c0,   $0a0 ; Pawniard
 	mon_cry CRY_AMPHAROS,      $080,   $100 ; Bisharp
 	mon_cry CRY_AMPHAROS,      -$140,  $1a0 ; Kingambit
+	mon_cry CRY_NATU,           $0a0,   $0c0 ; Oricorio
 	assert_table_length NUM_SPECIES

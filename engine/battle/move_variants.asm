@@ -116,6 +116,7 @@ INCLUDE "data/pokemon/aromatherapy_users.asm"
 INCLUDE "data/pokemon/magus_robe_users.asm"
 INCLUDE "data/pokemon/flower_trick_users.asm"
 INCLUDE "data/pokemon/kowtow_cleave_users.asm"
+INCLUDE "data/pokemon/revelation_dance_users.asm"
 INCLUDE "data/pokemon/sparkling_aria_users.asm"
 INCLUDE "data/pokemon/drum_beating_users.asm"
 INCLUDE "data/pokemon/water_shuriken_users.asm"
@@ -610,171 +611,26 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	call .PartnerMove
 	jp c, .set_type
+	; run the handlers of the variant's slot, if it has any (see .VariantHandlers)
+	ld hl, .VariantHandlers
+.next_handler
 	ld a, [wNamedObjectIndex]
-	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
-	call z, .Overdrive
+	cp [hl]
+	inc hl
+	jr nz, .skip_handler
+	push hl
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
 	ld a, [wNamedObjectIndex]
-	cp MUD_SLAP_TWIN_BEAM
-	call z, .TwinBeam
-	ld a, [wNamedObjectIndex]
-	cp STOMP_DIRE_CLAW
-	call z, .DireClaw
-	ld a, [wNamedObjectIndex]
-	cp ZAP_CANNON_LIGHT_OF_RUIN
-	call z, .LightOfRuin
-	ld a, [wNamedObjectIndex]
-	cp PETAL_DANCE_AEROBLAST
-	call z, .Aeroblast
-	ld a, [wNamedObjectIndex]
-	cp CEASELESS_EDGE_STONE_AXE
-	call z, .FocusPunch
-	ld a, [wNamedObjectIndex]
-	cp FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
-	call z, .Boomburst
-	ld a, [wNamedObjectIndex]
-	cp POWER_WHIP_WOOD_HAMMER
-	call z, .SacredFire
-	ld a, [wNamedObjectIndex]
-	cp SEISMIC_TOSS_NIGHT_SHADE
-	call z, .NightShade
-	ld a, [wNamedObjectIndex]
-	cp MYSTIC_FIRE
-	call z, .MysticFire
-	ld a, [wNamedObjectIndex]
-	cp POWER_GEM
-	call z, .FieryWrath
-	ld a, [wNamedObjectIndex]
-	cp WING_ATTACK
-	call z, .Covet
-	ld a, [wNamedObjectIndex]
-	cp PSYSHOCK
-	call z, .NightDaze
-	ld a, [wNamedObjectIndex]
-	cp STRANGE_STEAM
-	call z, .FreezingGlare
-	ld a, [wNamedObjectIndex]
-	cp PLAY_ROUGH
-	call z, .ThunderKick
-	ld a, [wNamedObjectIndex]
-	cp DIZZY_PUNCH
-	call z, .TropKick
-	ld a, [wNamedObjectIndex]
-	cp ICICLE_CRASH
-	call z, .BlazeKick
-	ld a, [wNamedObjectIndex]
-	cp EMBER
-	call z, .PowderSnow
-	ld a, [wNamedObjectIndex]
-	cp TELEPORT
-	call z, .PartingShot
-	ld a, [wNamedObjectIndex]
-	cp TELEPORT
-	call z, .Coaching
-	ld a, [wNamedObjectIndex]
-	cp SMOKESCREEN_FLASH
-	call z, .Flash
-	ld a, [wNamedObjectIndex]
-	cp DOUBLE_SLAP_PIN_MISSILE
-	call z, .TailSlap
-	ld a, [wNamedObjectIndex]
-	cp TRICK
-	call z, .StrengthSap
-	ld a, [wNamedObjectIndex]
-	cp FAKE_OUT
-	call z, .FirstImpression
-	ld a, [wNamedObjectIndex]
-	cp FOUL_PLAY
-	call z, .BodyPress
-	ld a, [wNamedObjectIndex]
-	cp BUG_BITE
-	call z, .FlipTurn
-	ld a, [wNamedObjectIndex]
-	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
-	call z, .CottonGuard
-	ld a, [wNamedObjectIndex]
-	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
-	call z, .TailGlow
-	ld a, [wNamedObjectIndex]
-	cp AMNESIA
-	call z, .SpellWard
-	ld a, [wNamedObjectIndex]
-	cp ROOST
-	call z, .ArcaneBloom
-	ld a, [wNamedObjectIndex]
-	cp FORESIGHT
-	call z, .AuroraVeil
-	ld a, [wNamedObjectIndex]
-	cp BULK_UP
-	call z, .Coil
-	ld a, [wNamedObjectIndex]
-	cp GROWL
-	call z, .NobleRoar
-	ld a, [wNamedObjectIndex]
-	cp TAILWIND
-	call z, .MagnetRise
-	ld a, [wNamedObjectIndex]
-	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
-	call z, .PlasmaFists
-	ld a, [wNamedObjectIndex]
-	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
-	call z, .ShackleShot
-	ld a, [wNamedObjectIndex]
-	cp FEINT_ATTACK
-	call z, .FlowerTrick
-	ld a, [wNamedObjectIndex]
-	cp RAGE
-	call z, .KowtowCleave
-	ld a, [wNamedObjectIndex]
-	cp OCTAZOOKA_MIRROR_SHOT
-	call z, .ThroatChop
-	ld a, [wNamedObjectIndex]
-	cp BUG_BUZZ
-	call z, .SparklingAria
-	ld a, [wNamedObjectIndex]
-	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	call z, .DrumBeating
-	ld a, [wNamedObjectIndex]
-	cp ICICLE_SPEAR
-	call z, .WaterShuriken
-	ld a, [wNamedObjectIndex]
-	cp ACID
-	call z, .AirCutter
-	ld a, [wNamedObjectIndex]
-	cp HYDRO_PUMP_ARMOR_CANNON
-	call z, .EerieSpell
-	ld a, [wNamedObjectIndex]
-	cp BELLY_DRUM
-	call z, .PowerTrick
-	ld a, [wNamedObjectIndex]
-	cp SHELL_SMASH
-	call z, .Grudge
-	ld a, [wNamedObjectIndex]
-	cp DAZZLE
-	call z, .Seance
-	ld a, [wNamedObjectIndex]
-	cp SUNNY_DAY
-	call z, .TwilightNight
-	ld a, [wNamedObjectIndex]
-	cp MOONBLAST
-	call z, .Boil
-	ld a, [wNamedObjectIndex]
-	cp FLAMETHROWER
-	call z, .FreezeDry
-	ld a, [wNamedObjectIndex]
-	cp EXTRASENSORY
-	call z, .SteelEater
-	ld a, [wNamedObjectIndex]
-	cp DREAM_EATER
-	call z, .CrystalBolt
-	ld a, [wNamedObjectIndex]
-	cp DRAINING_KISS
-	call z, .StormFront
-	ld a, [wNamedObjectIndex]
-	cp BUBBLE_BEAM
-	call z, .LaughingGas
-	ld a, [wNamedObjectIndex]
-	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
-	call z, .BloodMoon
+	call _hl_
+	pop hl
+.skip_handler
+	inc hl
+	inc hl
+	ld a, [hl]
+	and a
+	jr nz, .next_handler
 .set_type
 	push de
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -790,6 +646,121 @@ AdjustBattleMoveType:
 	pop af
 	ld [hl], a
 	ret
+
+.VariantHandlers:
+; move, routine that applies what else its variant changes. The routines
+; preserve de.
+	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
+	dw .Overdrive
+	db MUD_SLAP_TWIN_BEAM
+	dw .TwinBeam
+	db STOMP_DIRE_CLAW
+	dw .DireClaw
+	db ZAP_CANNON_LIGHT_OF_RUIN
+	dw .LightOfRuin
+	db PETAL_DANCE_AEROBLAST
+	dw .Aeroblast
+	db CEASELESS_EDGE_STONE_AXE
+	dw .FocusPunch
+	db FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
+	dw .Boomburst
+	db POWER_WHIP_WOOD_HAMMER
+	dw .SacredFire
+	db SEISMIC_TOSS_NIGHT_SHADE
+	dw .NightShade
+	db MYSTIC_FIRE
+	dw .MysticFire
+	db POWER_GEM
+	dw .FieryWrath
+	db WING_ATTACK
+	dw .Covet
+	db PSYSHOCK
+	dw .NightDaze
+	db STRANGE_STEAM
+	dw .FreezingGlare
+	db PLAY_ROUGH
+	dw .ThunderKick
+	db DIZZY_PUNCH
+	dw .TropKick
+	db ICICLE_CRASH
+	dw .BlazeKick
+	db EMBER
+	dw .PowderSnow
+	db TELEPORT
+	dw .PartingShot
+	db TELEPORT
+	dw .Coaching
+	db SMOKESCREEN_FLASH
+	dw .Flash
+	db DOUBLE_SLAP_PIN_MISSILE
+	dw .TailSlap
+	db TRICK
+	dw .StrengthSap
+	db FAKE_OUT
+	dw .FirstImpression
+	db FOUL_PLAY
+	dw .BodyPress
+	db BUG_BITE
+	dw .FlipTurn
+	db BARRIER_IRON_DEFENSE_ACID_ARMOR
+	dw .CottonGuard
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	dw .TailGlow
+	db AMNESIA
+	dw .SpellWard
+	db ROOST
+	dw .ArcaneBloom
+	db FORESIGHT
+	dw .AuroraVeil
+	db BULK_UP
+	dw .Coil
+	db GROWL
+	dw .NobleRoar
+	db TAILWIND
+	dw .MagnetRise
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw .PlasmaFists
+	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
+	dw .ShackleShot
+	db FEINT_ATTACK
+	dw .FlowerTrick
+	db RAGE
+	dw .KowtowCleave
+	db OCTAZOOKA_MIRROR_SHOT
+	dw .ThroatChop
+	db BUG_BUZZ
+	dw .SparklingAria
+	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	dw .DrumBeating
+	db ICICLE_SPEAR
+	dw .WaterShuriken
+	db ACID
+	dw .AirCutter
+	db HYDRO_PUMP_ARMOR_CANNON
+	dw .EerieSpell
+	db BELLY_DRUM
+	dw .PowerTrick
+	db SHELL_SMASH
+	dw .Grudge
+	db DAZZLE
+	dw .Seance
+	db SUNNY_DAY
+	dw .TwilightNight
+	db MOONBLAST
+	dw .Boil
+	db FLAMETHROWER
+	dw .FreezeDry
+	db EXTRASENSORY
+	dw .SteelEater
+	db DREAM_EATER
+	dw .CrystalBolt
+	db DRAINING_KISS
+	dw .StormFront
+	db BUBBLE_BEAM
+	dw .LaughingGas
+	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	dw .BloodMoon
+	db 0
 
 .PartnerMove:
 ; Give a Let's Go partner move its own effect and chance. Returns carry if the
@@ -978,7 +949,11 @@ AdjustBattleMoveType:
 	ret
 
 .FieryWrath:
-; Power Gem's slot used as Fiery Wrath: a 20% chance to make the target flinch.
+; Power Gem's slot used as Fiery Wrath (the Dark-type variant): a 20% chance to
+; make the target flinch. Revelation Dance, the other variant, has no added effect.
+	ld a, d
+	cp DARK
+	ret nz
 	push de
 	lb de, EFFECT_FLINCH_HIT, 20
 	jp .SetEffect
@@ -1711,6 +1686,18 @@ MoveStatVariants:
 	db POWER_GEM
 	dw FieryWrathUsers
 	db DARK, 0
+	db POWER_GEM
+	dw RevelationDanceFireUsers
+	db FIRE, 0
+	db POWER_GEM
+	dw RevelationDanceElectricUsers
+	db ELECTRIC, 0
+	db POWER_GEM
+	dw RevelationDancePsychicUsers
+	db PSYCHIC, 0
+	db POWER_GEM
+	dw RevelationDanceGhostUsers
+	db GHOST, 0
 	db WING_ATTACK
 	dw CovetUsers
 	db FAIRY, 0
@@ -3660,6 +3647,8 @@ MoveNameVariants:
 	dw SpiritBreakUsers, .SpiritBreak
 	db POWER_GEM
 	dw FieryWrathUsers, .FieryWrath
+	db POWER_GEM
+	dw RevelationDanceUsers, .RevelationDance
 	db WING_ATTACK
 	dw CovetUsers, .Covet
 	db PSYSHOCK
@@ -3850,6 +3839,7 @@ MoveNameVariants:
 .ScorchingSands: db "Scorch Sands@"
 .SpiritBreak: db "Spirit Break@"
 .FieryWrath:  db "Fiery Wrath@"
+.RevelationDance: db "Reveal Dance@"
 .Covet:       db "Covet@"
 .NightDaze:   db "Night Daze@"
 .FreezingGlare: db "Freeze Glare@"
@@ -4304,9 +4294,16 @@ GetOctazookaFormIndex::
 	jmp GetListMovesFormIndex
 
 GetPowerGemFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Power Gem, 1 Fiery Wrath.
+; Uses wListMovesSpecies/Form. Returns a = 0 Power Gem, 1 Fiery Wrath,
+; 2 Revelation Dance.
 	ld hl, FieryWrathUsers
-	jmp GetListMovesFormIndex
+	call GetListMovesFormIndex
+	and a
+	ret nz
+	ld hl, RevelationDanceUsers
+	call GetListMovesFormIndex
+	add a
+	ret
 
 GetGigaDrainFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Giga Drain, 1 Parabolic Charge.
@@ -5092,9 +5089,14 @@ CheckBattleAnimSubstitution::
 	ld hl, SpiritBreakUsers
 	jp z, .check_species_list
 	cp POWER_GEM
+	jr nz, .not_power_gem
 	ld de, ANIM_FIERY_WRATH
 	ld hl, FieryWrathUsers
-	jp z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_REVELATION_DANCE
+	ld hl, RevelationDanceUsers
+	jp .check_species_list
+.not_power_gem
 	cp WING_ATTACK
 	ld de, ANIM_COVET
 	ld hl, CovetUsers

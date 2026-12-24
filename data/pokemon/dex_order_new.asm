@@ -504,4 +504,5 @@ NewPokedexOrder:
 	dp PAWNIARD
 	dp BISHARP
 	dp KINGAMBIT
+	dp ORICORIO
 	assert_table_length NUM_POKEMON

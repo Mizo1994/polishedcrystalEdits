@@ -202,7 +202,7 @@
 	const DESTINY_BOND  ; $c2
 	const PERISH_SONG   ; $c3
 	const ICY_WIND      ; $c4
-	const POWER_GEM     ; $c5 (Fiery Wrath for FieryWrathUsers)
+	const POWER_GEM     ; $c5 (Fiery Wrath for FieryWrathUsers, Revelation Dance for RevelationDanceUsers)
 	const WILD_CHARGE   ; $c6
 	const POWER_WHIP_WOOD_HAMMER    ; $c7
 	const OUTRAGE       ; $c8
@@ -427,6 +427,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SEANCE_DRAIN       ; Séance draining HP at the end of a turn
 	const ANIM_MAGUS_ROBE         ; (Heal Bell move ID, Magus Robe users)
 	const ANIM_KOWTOW_CLEAVE      ; (Rage move ID, Kowtow Cleave users)
+	const ANIM_REVELATION_DANCE   ; (Power Gem move ID, Revelation Dance users)
 	const ANIM_FEATHER_DANCE      ; (Charm move ID, Feather Dance users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 

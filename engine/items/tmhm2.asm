@@ -787,12 +787,16 @@ GetMoveDesc:
 .not_octazooka
 	cp POWER_GEM
 	jr nz, .not_power_gem
-	; Power Gem's slot doubles as Fiery Wrath (Dark Pulse's description)
+	; Power Gem's slot doubles as Fiery Wrath (Dark Pulse's description) and
+	; Revelation Dance
 	farcall GetPowerGemFormIndex
 	and a
 	ld hl, PowerGemDescription
 	ret z
+	dec a
 	ld hl, DarkPulseDescription
+	ret z
+	ld hl, RevelationDanceDescription
 	ret
 
 .not_power_gem

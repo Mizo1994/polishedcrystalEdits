@@ -512,6 +512,7 @@ endc
 	db NO_MOVE      ; PAWNIARD
 	db NO_MOVE      ; BISHARP
 	db RAGE         ; KINGAMBIT (Kowtow Cleave)
+	db NO_MOVE      ; ORICORIO
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM
@@ -589,5 +590,9 @@ endc
 	db NO_MOVE      ; FENNEKIN, PALDEAN_FORM
 	db NO_MOVE      ; BRAIXEN, PALDEAN_FORM
 	db MYSTIC_FIRE  ; DELPHOX, PALDEAN_FORM
+
+	db NO_MOVE      ; ORICORIO, ORICORIO_POM_POM_FORM
+	db NO_MOVE      ; ORICORIO, ORICORIO_PAU_FORM
+	db NO_MOVE      ; ORICORIO, ORICORIO_SENSU_FORM
 
 	assert_table_length NUM_EXT_POKEMON
