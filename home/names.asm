@@ -62,32 +62,10 @@ GetPartyPokemonName::
 	; fallthrough
 
 GetPokemonName::
-; Get Pokemon name wNamedObjectIndex.
+; Get Pokemon name wNamedObjectIndex. Some forms have names of their own.
 	push hl
-	ld hl, wNamedObjectIndex
-	ld a, [hli]
-	ld e, a
-	ld a, [hl]
-	call ConvertFormToExtendedSpecies
-	ld d, a
-	ld h, d
-	ld l, e
-	assert MON_NAME_LENGTH - 1 == 10
-	add hl, hl ; hl = hl * 2
-	add hl, hl ; hl = hl * 4
-	add hl, de ; hl = (hl*4) + hl
-	add hl, hl ; hl = (5*hl) + (5*hl)
-	ld de, PokemonNames
-	add hl, de
+	homecall _GetPokemonName
 	ld de, wStringBuffer1
-	push de
-	ld bc, MON_NAME_LENGTH - 1
-	ld a, BANK(PokemonNames)
-	call FarCopyBytes
-	ld h, d
-	ld l, e
-	ld [hl], '@'
-	pop de
 	pop hl
 	ret
 
