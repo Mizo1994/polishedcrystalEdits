@@ -205,7 +205,7 @@ MoveNames::
 	li "Endure"
 	li "Charm"
 	li "Rollout"
-	li "Cease. Edge"
+	li "CeaselessCut"
 	li "Swagger"
 	li "Shell Smash"
 	li "Spark"
