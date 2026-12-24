@@ -241,7 +241,7 @@ AnimateHOFMonEntrance:
 	xor a
 	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
-	ld a, CGB_PLAYER_OR_MON_FRONTPIC_PALS
+	ld a, CGB_MON_BACKPIC_PALS
 	call GetCGBLayout
 	call SetDefaultBGPAndOBP
 	call HOF_SlideBackpic
@@ -256,6 +256,9 @@ AnimateHOFMonEntrance:
 	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 	ldh [hSCY], a
+	ld a, CGB_PLAYER_OR_MON_FRONTPIC_PALS
+	call GetCGBLayout
+	call SetDefaultBGPAndOBP
 	; fallthrough
 
 HOF_SlideFrontpic:

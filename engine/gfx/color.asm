@@ -570,9 +570,62 @@ GetBattlemonBackpicPalettePointer:
 	ld c, l
 	ld b, h
 	ld a, [wTempBattleMonSpecies]
-	call GetPlayerOrMonPalettePointer
+	call GetMonBackpicPalettePointer
 	pop de
 	ret
+
+GetMonBackpicPalettePointer:
+; Same as GetPlayerOrMonPalettePointer, but for back pics. A few species use
+; different colors on their back pic than on their front pic.
+	call GetPlayerOrMonPalettePointer
+if !DEF(MONOCHROME)
+	push de
+	ld d, h
+	ld e, l
+	ld hl, .BackpicPalettePointers
+.loop
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	or c
+	jr z, .no_override
+	ld a, c
+	cp e
+	jr nz, .next
+	ld a, b
+	cp d
+	jr nz, .next
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	pop de
+	ret
+
+.next
+	inc hl
+	inc hl
+	jr .loop
+
+.no_override
+	ld h, d
+	ld l, e
+	pop de
+	ret
+
+MACRO backpic_palette
+; front pic palettes, back pic palettes (normal, then shiny)
+	dw \1, \2
+	dw \1 + 2 colors, \2 + 2 colors
+ENDM
+
+.BackpicPalettePointers:
+	backpic_palette LittenPalettes, LittenBackpicPalettes
+	backpic_palette MetagrossPalettes, MetagrossBackpicPalettes
+	dw 0
+else
+	ret
+endc
 
 GetEnemyFrontpicPalettePointer:
 	push de

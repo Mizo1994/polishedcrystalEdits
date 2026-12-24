@@ -7,6 +7,11 @@
 ; Elsewhere, the flower is dark brown. Only one side can use the text palette
 ; at a time, so Belle goes first, then the enemy.
 
+; Primarina does the same for its pink star and nose, unless it's shiny. Its
+; pics use light blue and dark blue, and its star tiles are replaced in battle
+; with ones that only use light blue where it should be pink. Elsewhere, the
+; star and nose are light blue.
+
 ; Position of the cheeks within the 7x7 frontpic and the 6x6 backpic
 DEF BELLE_FRONT_CHEEKS_X EQU 1
 DEF BELLE_FRONT_CHEEKS_Y EQU 3
@@ -22,10 +27,64 @@ DEF EEVEE_FRONT_HEART_Y EQU 0
 DEF EEVEE_BACK_FLOWER_X EQU 3
 DEF EEVEE_BACK_FLOWER_Y EQU 2
 
+; Position of the star and nose within the 7x7 frontpic and the 6x6 backpic
+DEF PRIMARINA_FRONT_STAR_X EQU 2
+DEF PRIMARINA_FRONT_STAR_Y EQU 1
+DEF PRIMARINA_FRONT_NOSE_X EQU 4
+DEF PRIMARINA_FRONT_NOSE_Y EQU 3
+DEF PRIMARINA_BACK_STAR_X EQU 3
+DEF PRIMARINA_BACK_STAR_Y EQU 3
+
+MACRO load_primarina_tile
+; tile in PrimarinaStarGFX, tile in vTiles2
+	ld de, PrimarinaStarGFX tile (\1)
+	ld hl, vTiles2 tile (\2)
+	lb bc, BANK(PrimarinaStarGFX), 1
+	call Get2bpp
+ENDM
+
+LoadPrimarinaFrontStar:
+; Overwrite the star and nose tiles of the enemy frontpic if it's a Primarina
+; that isn't shiny.
+	ld a, [wCurPartySpecies]
+	cp LOW(PRIMARINA)
+	ret nz
+	farcall GetEnemyMonPersonality
+	call _CheckPinkPrimarina
+	ret nz
+	; The frontpic animation uses a copy of the pic in VRAM bank 1.
+	ld a, 1
+	ldh [rVBK], a
+	call .LoadTiles
+	xor a
+	ldh [rVBK], a
+	; fallthrough
+.LoadTiles:
+	load_primarina_tile 0, PRIMARINA_FRONT_STAR_X * 7 + PRIMARINA_FRONT_STAR_Y
+	load_primarina_tile 1, (PRIMARINA_FRONT_STAR_X + 1) * 7 + PRIMARINA_FRONT_STAR_Y
+	load_primarina_tile 2, PRIMARINA_FRONT_NOSE_X * 7 + PRIMARINA_FRONT_NOSE_Y
+	ret
+
+LoadPrimarinaBackStar:
+; Overwrite the star tiles of the player backpic if it's a Primarina that isn't
+; shiny.
+	ld a, [wCurPartySpecies]
+	cp LOW(PRIMARINA)
+	ret nz
+	farcall GetPartyMonPersonality
+	call _CheckPinkPrimarina
+	ret nz
+for y, 2
+for x, 2
+	load_primarina_tile 3 + y * 2 + x, $31 + (PRIMARINA_BACK_STAR_X + x) * 6 + PRIMARINA_BACK_STAR_Y + y
+endr
+endr
+	ret
+
 LoadBelleFrontCheeks::
 ; Overwrite the cheek tiles of the enemy frontpic if it's Pikachu Belle.
 	call CheckCurPartyMonBelle
-	ret nz
+	jmp nz, LoadPrimarinaFrontStar
 	; The frontpic animation uses a copy of the pic in VRAM bank 1.
 	ld a, 1
 	ldh [rVBK], a
@@ -45,7 +104,7 @@ endr
 LoadBelleBackCheek::
 ; Overwrite the cheek tile of the player backpic if it's Pikachu Belle.
 	call CheckCurPartyMonBelle
-	ret nz
+	jmp nz, LoadPrimarinaBackStar
 	ld de, BelleCheeksGFX tile BELLE_FRONT_CHEEKS_WIDTH
 	ld hl, vTiles2 tile ($31 + BELLE_BACK_CHEEK_X * 6 + BELLE_BACK_CHEEK_Y)
 	lb bc, BANK(BelleCheeksGFX), 1
@@ -97,9 +156,22 @@ SetEeveeFlowerAttributes:
 	jmp FillBoxWithByte
 
 .no_enemy
+	call CheckEnemyPinkPrimarina
+	jr nz, .no_enemy_primarina
+	ld a, PAL_BATTLE_BG_TEXT
+	ldcoord_a 12 + PRIMARINA_FRONT_NOSE_X, PRIMARINA_FRONT_NOSE_Y, wAttrmap
+	hlcoord 12 + PRIMARINA_FRONT_STAR_X, PRIMARINA_FRONT_STAR_Y, wAttrmap
+	lb bc, 2, 2
+	jmp FillBoxWithByte
+
+.no_enemy_primarina
+	call CheckPlayerPinkPrimarina
+	hlcoord 2 + PRIMARINA_BACK_STAR_X, 6 + PRIMARINA_BACK_STAR_Y, wAttrmap
+	jr z, .fill_backpic
 	call CheckPlayerFemaleEevee
 	ret nz
 	hlcoord 2 + EEVEE_BACK_FLOWER_X, 6 + EEVEE_BACK_FLOWER_Y, wAttrmap
+.fill_backpic
 	lb bc, 2, 2
 	ld a, PAL_BATTLE_BG_TEXT
 	jmp FillBoxWithByte
@@ -147,6 +219,12 @@ SetEeveeFlowerColors:
 	ld hl, wBGPals1 palette PAL_BATTLE_BG_ENEMY color 1
 	jr .got_eevee
 .no_enemy
+	call CheckEnemyPinkPrimarina
+	ld hl, wBGPals1 palette PAL_BATTLE_BG_ENEMY color 2
+	jr z, .primarina
+	call CheckPlayerPinkPrimarina
+	ld hl, wBGPals1 palette PAL_BATTLE_BG_PLAYER color 2
+	jr z, .primarina
 	call CheckPlayerFemaleEevee
 	ret nz
 	dec hl
@@ -176,6 +254,26 @@ endr
 	pop de
 	ret
 
+.primarina
+; Unlike Eevee, the pink comes first, then the body color.
+	push de
+rept 2 colors
+	inc de
+endr
+	ld bc, 1 colors
+	call FarCopyColorWRAM
+	pop de
+	push de
+	inc de
+	inc de
+	ld hl, .StarColor
+	ld bc, 1 colors
+	call FarCopyColorWRAM
+	pop de
+	ret
+
+.StarColor:
+	RGB 29, 11, 15
 .FlowerColor:
 	RGB 30, 13, 10
 .ShinyFlowerColor:
@@ -240,4 +338,36 @@ _CheckFemaleEevee:
 	cp EEVEE_FEMALE_FORM ; also checks for extspecies 0
 	ret
 
+CheckEnemyPinkPrimarina:
+; Return z if the enemy is a Primarina that isn't shiny. Preserves de.
+	ld a, [wTempEnemyMonSpecies]
+	cp LOW(PRIMARINA)
+	ret nz
+	push de
+	farcall GetEnemyMonPersonality
+	pop de
+	jr _CheckPinkPrimarina
+
+CheckPlayerPinkPrimarina:
+; Return z if the player's mon is a Primarina that isn't shiny. Preserves de.
+	ld a, [wTempBattleMonSpecies]
+	cp LOW(PRIMARINA)
+	ret nz
+	push de
+	farcall GetPartyMonPersonality
+	pop de
+	; fallthrough
+_CheckPinkPrimarina:
+; hl = personality of a mon whose species is LOW(PRIMARINA)
+	assert MON_SHINY == MON_PERSONALITY
+	ld a, [hli]
+	and SHINY_MASK
+	ret nz
+	assert MON_EXTSPECIES == MON_PERSONALITY + 1
+	ld a, [hl]
+	and EXTSPECIES_MASK
+	cp HIGH(PRIMARINA) << MON_EXTSPECIES_F
+	ret
+
+PrimarinaStarGFX: INCBIN "gfx/battle/primarina_star.2bpp"
 BelleCheeksGFX: INCBIN "gfx/battle/belle_cheeks.2bpp"

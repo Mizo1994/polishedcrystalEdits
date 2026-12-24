@@ -42,6 +42,7 @@ LoadCGBLayout::
 	dw _CGB_ReadMail
 	dw _CGB_FlyMap
 	dw _CGB_NewDiploma
+	dw _CGB_MonBackpicPals
 	assert_table_length NUM_CGB_LAYOUTS - 1 ; discount CGB_RAM
 
 _CGB_BattleGrayscale:
@@ -1456,11 +1457,19 @@ _CGB_NewDiploma:
 DiplomaPals:
 INCLUDE "gfx/diploma/diploma.pal"
 
+_CGB_MonBackpicPals:
+	ld de, wBGPals1
+	ld a, [wCurPartySpecies]
+	ld bc, wTempMonPersonality
+	call GetMonBackpicPalettePointer
+	jr _CGB_FinishMonPicPals
+
 _CGB_PlayerOrMonFrontpicPals:
 	ld de, wBGPals1
 	ld a, [wCurPartySpecies]
 	ld bc, wTempMonPersonality
 	call GetPlayerOrMonPalettePointer
+_CGB_FinishMonPicPals:
 	call LoadPalette_White_Col1_Col2_Black
 	call VaryBGPal0ByTempMonDVs
 	call WipeAttrMap
