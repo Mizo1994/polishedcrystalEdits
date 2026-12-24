@@ -154,6 +154,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_SeanceFlame
 	dw BattleAnimFunction_MagusRobe
 	dw BattleAnimFunction_EvilEyes
+	dw BattleAnimFunction_BloodDrop
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -6067,3 +6068,49 @@ BattleAnimFunction_EvilEyes:
 	ld a, EVIL_EYES_FRAME
 	call BattleAnim_ForceFrame
 	jmp BattleAnim_IncAnonJumptableIndex
+
+; Frame in .Frameset_BigRockStarHeart (no frameset IDs are left)
+DEF BLOOD_DROP_FRAME EQU 36
+
+BattleAnimFunction_BloodDrop:
+; A drop that spurts up and falls
+; Obj Param: Sideways speed in 16ths of a pixel per frame (signed)
+	ld a, BLOOD_DROP_FRAME
+	call BattleAnim_ForceFrame
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	cp .heights_end - .heights
+	jmp nc, FarDeinitBattleAnimation
+	add LOW(.heights)
+	ld l, a
+	adc HIGH(.heights)
+	sub l
+	ld h, a
+	ld a, [hl]
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+
+	; VAR2 holds the distance in 16ths of a pixel
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	add [hl]
+	ld [hl], a
+	sra a
+	sra a
+	sra a
+	sra a
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	ret
+
+.heights
+	db -2, -4, -6, -7, -8, -9, -9, -9, -8, -7, -6, -4
+	db -2, 0, 2, 5, 8, 11, 14
+.heights_end

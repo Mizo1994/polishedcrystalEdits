@@ -502,6 +502,8 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_SEANCE_FLAME
 	const ANIM_OBJ_MAGUS_ROBE
 	const ANIM_OBJ_EVIL_EYES
+	const ANIM_OBJ_BLOOD_CUT
+	const ANIM_OBJ_BLOOD_DROP
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -647,6 +649,7 @@ DEF NUM_ANIM_OBJS EQU const_value
 	const BATTLEANIMFUNC_SEANCE_FLAME
 	const BATTLEANIMFUNC_MAGUS_ROBE
 	const BATTLEANIMFUNC_EVIL_EYES
+	const BATTLEANIMFUNC_BLOOD_DROP
 DEF NUM_BATTLEANIMFUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)

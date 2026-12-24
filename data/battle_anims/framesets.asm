@@ -547,6 +547,8 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_20,  8
 	battleoamframe BATTLEANIMOAMSET_21,  8
 	battleoamframe BATTLEANIMOAMSET_1B,  8
+	; Night Slash's drops of blood (see BLOOD_DROP_FRAME)
+	battleoamframe BATTLEANIMOAMSET_E0,  8
 
 .Frameset_SmallRockStarHeart:
 	battleoamframe BATTLEANIMOAMSET_0F,  8
