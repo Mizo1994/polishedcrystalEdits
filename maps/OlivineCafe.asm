@@ -103,7 +103,8 @@ OlivineCafeTourists:
 	cafe_tourist ACE_TRAINER_U_M_D, MARCUS1, SPRITE_ACE_TRAINER_M, Marcus
 	cafe_tourist ACE_TRAINER_U_F, ELENA1, SPRITE_ACE_TRAINER_F, Elena
 	cafe_tourist ACE_TRAINER_U_F_D, NIA1, SPRITE_ACE_TRAINER_F, Nia
-; Special foreign trainers
+; Special foreign trainers, who walk around instead of standing still
+DEF FIRST_SPECIAL_CAFE_TOURIST EQU (@ - OlivineCafeTourists) / CAFE_TOURIST_ENTRY_SIZE
 	cafe_tourist NALJO_JOSIAH, JOSIAH1, SPRITE_JOSIAH, Josiah
 	cafe_tourist NALJO_BROOKLYN, BROOKLYN1, SPRITE_BROOKLYN, Brooklyn
 	cafe_tourist NALJO_RINJI, RINJI1, SPRITE_RINJI, Rinji
@@ -172,6 +173,16 @@ OlivineCafeUpdateTouristAsm:
 	inc hl
 	ld a, [hl]
 	ld [wVariableSprites + SPRITE_COPYCAT - SPRITE_VARS], a
+	; the special trainers pace up and down beside their table
+	ld a, [wOlivineCafeTourist]
+	and $7f
+	cp FIRST_SPECIAL_CAFE_TOURIST
+	jr c, .got_movement
+	ld a, SPRITEMOVEDATA_WALK_UP_DOWN
+	ld [wMapObjects + OLIVINECAFE_TOURIST * MAPOBJECT_LENGTH + MAPOBJECT_MOVEMENT], a
+	ld a, 1 << 4 ; radius: 1 y, 0 x
+	ld [wMapObjects + OLIVINECAFE_TOURIST * MAPOBJECT_LENGTH + MAPOBJECT_RADIUS], a
+.got_movement
 	ld a, 1
 	jr .done
 
