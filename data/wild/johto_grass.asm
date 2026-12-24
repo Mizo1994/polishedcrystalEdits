@@ -345,7 +345,7 @@
 	wildmon 15, CHARCADET
 	wildmon 12, SLUGMA
 	wildmon 15, MAGBY
-	wildmon 15, CYNDAQUIL
+	wildmon 15, GROWLITHE
 	; day
 	wildmon 14, KOFFING
 	wildmon 14, RATTATA
@@ -353,7 +353,7 @@
 	wildmon 15, CHARCADET
 	wildmon 12, SLUGMA
 	wildmon 15, MAGBY
-	wildmon 15, CYNDAQUIL
+	wildmon 15, GROWLITHE
 	; nite
 	wildmon 14, KOFFING
 	wildmon 14, GASTLY
@@ -361,7 +361,7 @@
 	wildmon 15, CHARCADET
 	wildmon 12, SLUGMA
 	wildmon 15, MAGBY
-	wildmon 15, CYNDAQUIL
+	wildmon 15, HOUNDOUR
 	end_grass_wildmons
 
 	def_grass_wildmons NATIONAL_PARK
@@ -372,7 +372,7 @@
 	wildmon 14, LEDYBA
 	wildmon 14, PETILIL
 	wildmon 12, COTTONEE
-	wildmon 12, TORCHIC
+	wildmon 12, HOPPIP
 	wildmon 12, MIME_JR_
 	; day
 	wildmon 12, NIDORAN_F
@@ -380,7 +380,7 @@
 	wildmon 14, SUNKERN
 	wildmon 14, PETILIL
 	wildmon 12, COTTONEE
-	wildmon 12, TORCHIC
+	wildmon 12, HOPPIP
 	wildmon 12, BUNEARY
 	; nite
 	wildmon 12, PSYDUCK
@@ -512,7 +512,7 @@
 	wildmon 8, ZUBAT
 	wildmon 8, ONIX
 	wildmon 6, RATTATA
-	wildmon 10, TOTODILE
+	wildmon 10, SANDSHREW
 	wildmon 8, CUBONE
 	; day
 	wildmon 8, GEODUDE
@@ -520,7 +520,7 @@
 	wildmon 8, ZUBAT
 	wildmon 8, ONIX
 	wildmon 6, RATTATA
-	wildmon 10, TOTODILE
+	wildmon 10, SANDSHREW
 	wildmon 8, CUBONE
 	; nite
 	wildmon 8, GEODUDE
@@ -528,7 +528,7 @@
 	wildmon 8, WOOPER
 	wildmon 8, ONIX
 	wildmon 6, RATTATA
-	wildmon 10, TOTODILE
+	wildmon 10, SANDSHREW
 	wildmon 8, CUBONE
 	end_grass_wildmons
 
@@ -681,7 +681,7 @@
 	wildmon 10, KAKUNA
 	wildmon 10, PIDGEY
 	wildmon 10, SHROOMISH
-	wildmon 10, CHIKORITA
+	wildmon 10, BELLSPROUT
 	; day
 	wildmon 9, CATERPIE
 	wildmon 9, WEEDLE
@@ -689,7 +689,7 @@
 	wildmon 10, KAKUNA
 	wildmon 9, PARAS
 	wildmon 10, ODDISH
-	wildmon 8, CHIKORITA
+	wildmon 8, BELLSPROUT
 	; nite
 	wildmon 9, ODDISH
 	wildmon 9, VENONAT
@@ -697,7 +697,7 @@
 	wildmon 9, PSYDUCK
 	wildmon 9, PHANTUMP
 	wildmon 10, BONSLY
-	wildmon 8, CHIKORITA
+	wildmon 8, HOOTHOOT
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MORTAR_1F_OUTSIDE
@@ -1519,7 +1519,7 @@
 	wildmon 15, PIDGEY
 	wildmon 14, NIDORAN_F
 	wildmon 14, NIDORAN_M
-	wildmon 13, GROOKEY
+	wildmon 13, JIGGLYPUFF
 	wildmon 10, DITTO
 	wildmon 13, HAPPINY
 	; day
@@ -1535,7 +1535,7 @@
 	wildmon 15, HOOTHOOT
 	wildmon 14, PSYDUCK
 	wildmon 14, HOOTHOOT
-	wildmon 13, FROAKIE
+	wildmon 13, POLIWAG
 	wildmon 10, DITTO
 	wildmon 13, RALTS
 	end_grass_wildmons
@@ -1546,7 +1546,7 @@
 	wildmon 5, LEDYBA
 	wildmon 6, PIDGEY
 	wildmon 6, BELLSPROUT
-	wildmon 7, FUECOCO
+	wildmon 7, GROWLITHE
 	wildmon 6, PONYTA, GALARIAN_FORM
 	wildmon 7, PIDGEY
 	wildmon 7, SCYTHER
@@ -1557,7 +1557,7 @@
 	wildmon 7, GROWLITHE
 	wildmon 6, VULPIX
 	wildmon 7, PONYTA, GALARIAN_FORM
-	wildmon 7, TREECKO
+	wildmon 7, STANTLER
 	; nite
 	wildmon 5, SPINARAK
 	wildmon 7, HOOTHOOT
@@ -1584,7 +1584,7 @@
 	wildmon 15, PIDGEOTTO
 	wildmon 16, GROWLITHE
 	wildmon 14, SMEARGLE
-	wildmon 15, SPRIGATITO
+	wildmon 15, VULPIX
 	wildmon 16, GROWLITHE, HISUIAN_FORM
 	; nite
 	wildmon 13, SPINARAK
@@ -2165,7 +2165,7 @@
 	wildmon LEVEL_FROM_BADGES - 1, GRIMER, ALOLAN_FORM
 	wildmon LEVEL_FROM_BADGES + 3, GOOMY
 	wildmon LEVEL_FROM_BADGES + 1, MUK, ALOLAN_FORM
-	wildmon LEVEL_FROM_BADGES - 2, MUDKIP
+	wildmon LEVEL_FROM_BADGES - 2, POLIWHIRL
 	; day
 	wildmon LEVEL_FROM_BADGES - 2, WOOPER, PALDEAN_FORM
 	wildmon LEVEL_FROM_BADGES + 1, CLODSIRE
@@ -2173,7 +2173,7 @@
 	wildmon LEVEL_FROM_BADGES - 1, GRIMER, ALOLAN_FORM
 	wildmon LEVEL_FROM_BADGES + 3, GOOMY
 	wildmon LEVEL_FROM_BADGES + 1, MUK, ALOLAN_FORM
-	wildmon LEVEL_FROM_BADGES - 2, MUDKIP
+	wildmon LEVEL_FROM_BADGES - 2, POLIWHIRL
 	; nite
 	wildmon LEVEL_FROM_BADGES + 1, CLODSIRE
 	wildmon LEVEL_FROM_BADGES - 4, ZUBAT
@@ -2181,7 +2181,7 @@
 	wildmon LEVEL_FROM_BADGES + 5, VENOMOTH
 	wildmon LEVEL_FROM_BADGES + 1, HAUNTER
 	wildmon LEVEL_FROM_BADGES + 1, MISDREAVUS
-	wildmon LEVEL_FROM_BADGES - 2, MUDKIP
+	wildmon LEVEL_FROM_BADGES - 2, POLIWHIRL
 	end_grass_wildmons
 
 	def_grass_wildmons MAGNET_TUNNEL_INSIDE

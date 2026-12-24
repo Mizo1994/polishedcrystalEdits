@@ -205,21 +205,29 @@ CyndaquilPokeBallScript:
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
 	iftrue_jumptext ElmPokeBallText
 	turnobject ELMSLAB_ELM, DOWN
+	opentext
+	writetext FireStartersIntroText
+	waitbutton
+.Menu:
+	writetext ExtraStarterWhichOneText
+	setval STARTERS_FIRE
+	special ExtraStarterMenu
+	iffalse_jumpopenedtext DidntChooseStarterText
+	closetext
 	reanchormap
-	pokepic CYNDAQUIL
-	cry CYNDAQUIL
+	special ExtraStarterPokepic
 	waitbutton
 	closepokepic
 	opentext
-	writetext TakeCyndaquilText
+	writetext TakeFireStarterText
 	yesorno
-	iffalse_jumpopenedtext DidntChooseStarterText
+	iffalse .Menu
 	disappear ELMSLAB_POKE_BALL1
 	setevent EVENT_GOT_CYNDAQUIL_FROM_ELM
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
-	givepoke CYNDAQUIL, PLAIN_FORM, 5, ORAN_BERRY
+	special GiveExtraStarter
 	scall ElmsLab_LyraAndRivalPickStarters
 	readvar VAR_FACING
 	ifequal RIGHT, ElmDirectionsScript
@@ -230,21 +238,29 @@ TotodilePokeBallScript:
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
 	iftrue_jumptext ElmPokeBallText
 	turnobject ELMSLAB_ELM, DOWN
+	opentext
+	writetext WaterStartersIntroText
+	waitbutton
+.Menu:
+	writetext ExtraStarterWhichOneText
+	setval STARTERS_WATER
+	special ExtraStarterMenu
+	iffalse_jumpopenedtext DidntChooseStarterText
+	closetext
 	reanchormap
-	pokepic TOTODILE
-	cry TOTODILE
+	special ExtraStarterPokepic
 	waitbutton
 	closepokepic
 	opentext
-	writetext TakeTotodileText
+	writetext TakeWaterStarterText
 	yesorno
-	iffalse_jumpopenedtext DidntChooseStarterText
+	iffalse .Menu
 	disappear ELMSLAB_POKE_BALL2
 	setevent EVENT_GOT_TOTODILE_FROM_ELM
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
-	givepoke TOTODILE, PLAIN_FORM, 5, ORAN_BERRY
+	special GiveExtraStarter
 	scall ElmsLab_LyraAndRivalPickStarters
 	applymovement PLAYER, AfterTotodileMovement
 	sjump ElmDirectionsScript
@@ -253,21 +269,29 @@ ChikoritaPokeBallScript:
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
 	iftrue_jumptext ElmPokeBallText
 	turnobject ELMSLAB_ELM, DOWN
+	opentext
+	writetext GrassStartersIntroText
+	waitbutton
+.Menu:
+	writetext ExtraStarterWhichOneText
+	setval STARTERS_GRASS
+	special ExtraStarterMenu
+	iffalse_jumpopenedtext DidntChooseStarterText
+	closetext
 	reanchormap
-	pokepic CHIKORITA
-	cry CHIKORITA
+	special ExtraStarterPokepic
 	waitbutton
 	closepokepic
 	opentext
-	writetext TakeChikoritaText
+	writetext TakeGrassStarterText
 	yesorno
-	iffalse_jumpopenedtext DidntChooseStarterText
+	iffalse .Menu
 	disappear ELMSLAB_POKE_BALL3
 	setevent EVENT_GOT_CHIKORITA_FROM_ELM
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
-	givepoke CHIKORITA, PLAIN_FORM, 5, ORAN_BERRY
+	special GiveExtraStarter
 	scall ElmsLab_LyraAndRivalPickStarters
 	applymovement PLAYER, AfterChikoritaMovement
 	sjump ElmDirectionsScript
@@ -281,6 +305,7 @@ ExtraStarterPokeBallScript:
 	waitbutton
 .Menu:
 	writetext ExtraStarterWhichOneText
+	setval STARTERS_EXTRA
 	special ExtraStarterMenu
 	iffalse_jumpopenedtext DidntChooseStarterText
 	closetext
@@ -1160,21 +1185,51 @@ LabWhereGoingText:
 	line "are you going?"
 	done
 
-TakeCyndaquilText:
+FireStartersIntroText:
+	text "Elm: That Ball is"
+	line "for fire #mon."
+
+	para "You can pick any"
+	line "one of the six!"
+	done
+
+WaterStartersIntroText:
+	text "Elm: That Ball is"
+	line "for water #mon."
+
+	para "You can pick any"
+	line "one of the six!"
+	done
+
+GrassStartersIntroText:
+	text "Elm: That Ball is"
+	line "for grass #mon."
+
+	para "You can pick any"
+	line "one of the six!"
+	done
+
+TakeFireStarterText:
 	text "Elm: You'll take"
-	line "Cyndaquil, the"
+	line ""
+	text_ram wStringBuffer3
+	text ", the"
 	cont "fire #mon?"
 	done
 
-TakeTotodileText:
+TakeWaterStarterText:
 	text "Elm: Do you want"
-	line "Totodile, the"
+	line ""
+	text_ram wStringBuffer3
+	text ", the"
 	cont "water #mon?"
 	done
 
-TakeChikoritaText:
+TakeGrassStarterText:
 	text "Elm: So, you like"
-	line "Chikorita, the"
+	line ""
+	text_ram wStringBuffer3
+	text ", the"
 	cont "grass #mon?"
 	done
 
