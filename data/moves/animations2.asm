@@ -5986,29 +5986,150 @@ BattleAnim2_SeanceDrain:
 	anim_wait 24
 	anim_ret
 
-BattleAnim2_RevelationDance:
-	; Power Gem's slot for Revelation Dance users: the user sways through its
-	; dance, power spirals up around it, and the target is struck
-	anim_2gfx ANIM_GFX_CHARGE, ANIM_GFX_HIT
-	; the target shares lines with the swaying user, so it is kept in place as objects
-	anim_call BattleAnim2_TargetObj_1Row
-	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
-	anim_sound 0, 0, SFX_SWORDS_DANCE
-	anim_wait 48
-	anim_incbgeffect ANIM_BG_WOBBLE_MON
-	anim_call BattleAnim2_ShowMon_0
-.loop
-	anim_sound 0, 0, SFX_OUTRAGE
-	anim_obj ANIM_OBJ_DRAGON_DANCE, 48, 104, $0
-	anim_wait 8
-	anim_loop 6, .loop
-	anim_wait 24
+BattleAnim2_RevelationDanceFire:
+	; Power Gem's slot for Revelation Dance users: see BattleAnim2_RevelationDance.
+	; Baile Style's strikes in a burst of flames.
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_FIRE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_FIRE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
+	anim_4gfx ANIM_GFX_SPOTLIGHT, ANIM_GFX_SPEED, ANIM_GFX_HIT, ANIM_GFX_FIRE
+	anim_call BattleAnim2_RevelationDance
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $3, $0
 	anim_sound 0, 1, SFX_MEGA_PUNCH
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
 	anim_wait 8
-	anim_sound 0, 1, SFX_COMET_PUNCH
-	anim_obj ANIM_OBJ_HIT_YFIX, 144, 48, $0
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $0
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $8
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $10
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $18
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $20
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $28
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $30
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $38
+	anim_wait 12
+.engulf
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_ENGULFING_FLAME, 136, 72, $1
+	anim_wait 6
+	anim_obj ANIM_OBJ_ENGULFING_FLAME, 120, 72, $1
+	anim_wait 6
+	anim_obj ANIM_OBJ_ENGULFING_FLAME, 152, 72, $1
+	anim_wait 6
+	anim_loop 3, .engulf
+	anim_wait 16
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
 	anim_wait 24
+	anim_ret
+
+BattleAnim2_RevelationDanceElectric:
+	; Pom-Pom Style's Revelation Dance brings down lightning
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_YELLOW
+	anim_3gfx ANIM_GFX_SPOTLIGHT, ANIM_GFX_SPEED, ANIM_GFX_LIGHTNING
+	anim_call BattleAnim2_RevelationDance
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $3, $0
+	anim_sound 0, 1, SFX_THUNDER
+	anim_obj ANIM_OBJ_THUNDER2, 120, 68, $0
+	anim_wait 12
+	anim_sound 0, 1, SFX_THUNDER
+	anim_obj ANIM_OBJ_THUNDER3, 152, 68, $0
+	anim_wait 12
+	anim_sound 0, 1, SFX_THUNDER
+	anim_obj ANIM_OBJ_THUNDER1, 136, 68, $0
+	anim_wait 20
+	anim_clearobjs
+	anim_sound 0, 1, SFX_THUNDERSHOCK
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE_BIG, 136, 56, $0
+	anim_wait 40
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_wait 24
+	anim_ret
+
+BattleAnim2_RevelationDancePsychic:
+	; Pa'u Style's Revelation Dance bursts into a pink psychic light
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_ARCANE_BLOOM
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ARCANE_BLOOM
+	anim_4gfx ANIM_GFX_SPOTLIGHT, ANIM_GFX_SPEED, ANIM_GFX_LUMINA_CRASH, ANIM_GFX_SHINE
+	anim_call BattleAnim2_RevelationDance
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $3, $0
+	anim_sound 0, 1, SFX_PSYCHIC
+	anim_obj ANIM_OBJ_LUMINA_CRASH, 136, 56, $0
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $0
+	anim_wait 3
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $28
+	anim_wait 3
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $10
+	anim_wait 3
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $38
+	anim_wait 3
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $20
+	anim_wait 3
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $8
+	anim_wait 3
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $30
+	anim_wait 3
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 136, 56, $18
+	anim_wait 3
+	anim_wait 40
+	anim_clearobjs
+	anim_wait 1
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_wait 24
+	anim_ret
+
+BattleAnim2_RevelationDanceGhost:
+	; Sensu Style's Revelation Dance calls ghosts, which circle the target and haunt it
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_SEANCE_DRAIN
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SEANCE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_SEANCE_DRAIN
+	anim_4gfx ANIM_GFX_SPOTLIGHT, ANIM_GFX_SPEED, ANIM_GFX_SEANCE_GHOST, ANIM_GFX_FIRE
+	anim_call BattleAnim2_RevelationDance
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $3, $0
+	anim_sound 0, 1, SFX_CURSE
+	anim_obj ANIM_OBJ_SEANCE_FLAME, 132, 60, $5
+	anim_obj ANIM_OBJ_SEANCE_FLAME, 132, 60, $10
+	anim_obj ANIM_OBJ_SEANCE_FLAME, 132, 60, $1b
+	anim_obj ANIM_OBJ_SEANCE_GHOST, 132, 52, $0
+	anim_obj ANIM_OBJ_SEANCE_GHOST, 132, 52, $15
+	anim_obj ANIM_OBJ_SEANCE_GHOST, 132, 52, $2a
+	anim_wait 40
+	anim_sound 0, 1, SFX_SPITE
+	anim_wait 32
+	anim_clearobjs
+	anim_wait 1
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_wait 24
+	anim_ret
+
+BattleAnim2_RevelationDance:
+	; The part that every style shares: the lights go down, a spotlight falls on the
+	; user, and it sways through a slow dance as sparkles in the color of its type
+	; circle up around it. It ends in the dark, for the strike to light up.
+	; The spotlight leaves room for five more sprites on screen, so no more than
+	; that many sparkles are up at a time. Palettes have to be set before the lights go
+	; down, because setting one brings the lights back up.
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_SPOTLIGHT
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $2, $0 ; keep the user lit
+	anim_wait 28
+	anim_sound 0, 0, SFX_MOONLIGHT
+	anim_obj ANIM_OBJ_DANCE_SPOTLIGHT, 48, 84, $0
+	anim_wait 16
+	anim_bgeffect ANIM_BG_DANCE, $0, $1, $0
+	; the dance is three sways of 64 frames
+.sway
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_DANCE_SPARKLE, 48, 104, $0
+	anim_wait 11
+	anim_obj ANIM_OBJ_DANCE_SPARKLE, 48, 104, $10
+	anim_wait 11
+	anim_obj ANIM_OBJ_DANCE_SPARKLE, 48, 104, $20
+	anim_wait 10
+	anim_loop 5, .sway
+	anim_wait 32
+	anim_incbgeffect ANIM_BG_DANCE
+	anim_wait 8
+	anim_clearobjs
+	anim_wait 12
 	anim_ret
 
 BattleAnim2_FeatherDance:

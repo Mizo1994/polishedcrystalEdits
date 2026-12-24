@@ -5093,8 +5093,17 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_FIERY_WRATH
 	ld hl, FieryWrathUsers
 	call .check_species_list
-	ld de, ANIM_REVELATION_DANCE
-	ld hl, RevelationDanceUsers
+	ld de, ANIM_REVELATION_DANCE_FIRE
+	ld hl, RevelationDanceFireUsers
+	call .check_species_list
+	ld de, ANIM_REVELATION_DANCE_ELECTRIC
+	ld hl, RevelationDanceElectricUsers
+	call .check_species_list
+	ld de, ANIM_REVELATION_DANCE_PSYCHIC
+	ld hl, RevelationDancePsychicUsers
+	call .check_species_list
+	ld de, ANIM_REVELATION_DANCE_GHOST
+	ld hl, RevelationDanceGhostUsers
 	jp .check_species_list
 .not_power_gem
 	cp WING_ATTACK

@@ -9,7 +9,9 @@
 DEF GREEN_OVERLAY_STRENGTH EQU 8 ; in 32nds
 DEF GREEN_OVERLAY_SPEED EQU 2 ; frames per step, must be a power of 2
 DEF NIGHT_OVERLAY_STRENGTH EQU 24 ; in 32nds, one step per frame
-DEF NIGHT_OVERLAY_LIT_TARGET EQU 1 ; "battle turn" argument
+; "battle turn" arguments
+DEF NIGHT_OVERLAY_LIT_TARGET EQU 1
+DEF NIGHT_OVERLAY_LIT_USER   EQU 2
 DEF HEAT_OVERLAY_STRENGTH EQU 11 ; in 32nds, one step per frame
 DEF BLUE_FLASHES_STRENGTH EQU 16 ; in 32nds, at the brightest point of each flash
 
@@ -143,6 +145,7 @@ DoBattleBGEffectFunction:
 	dw BattleBGEffect_FloatMon
 	dw BattleBGEffect_BreakNeck
 	dw BattleBGEffect_BlueFlashes
+	dw BattleBGEffect_Dance
 
 BattleBGEffects_AnonJumptable:
 	ld hl, BG_EFFECT_STRUCT_JT_INDEX
@@ -1702,6 +1705,97 @@ BattleBGEffect_FloatMon:
 	pop bc
 	ret
 
+BattleBGEffect_Dance:
+; Sways the user's hips slowly from side to side (one sway every 64 frames) until
+; anim_incbgeffect. Its feet stay put, and so do the rows that share scanlines with
+; the other Pokemon, so neither of them has to be drawn as a sprite copy.
+	call BattleBGEffects_AnonJumptable
+.anon_dw
+	dw .zero
+	dw .one
+	dw BattleAnim_ResetLCDStatCustom
+
+.zero
+	call BattleBGEffects_IncrementJumptable
+	call BattleBGEffects_ClearLYOverrides
+	ld hl, rIE
+	set B_IE_STAT, [hl]
+	ld a, LOW(rSCX)
+	ldh [hLCDCPointer], a
+	; the user's rows, without the shared one
+	call BGEffect_CheckBattleTurn
+	lb de, $37, $5f
+	jr nz, .got_rows
+	lb de, $00, $2f
+.got_rows
+	ld a, d
+	ldh [hLYOverrideStart], a
+	ld a, e
+	ldh [hLYOverrideEnd], a
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	ld [hl], 0
+	ret
+
+.one
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	push bc
+	push af
+	call BGEffect_CheckBattleTurn
+	ld de, .PlayerAngles
+	jr nz, .got_angles
+	ld de, .FoeAngles
+.got_angles
+	pop af
+	push de
+	ld d, 6 ; pixels to each side
+	farcall Sine
+	pop de
+	ld c, a ; how far the hips are out this frame
+	ld h, HIGH(wLYOverridesBackup)
+	ldh a, [hLYOverrideStart]
+	ld l, a
+.row
+	ld a, [de]
+	inc de
+	cp -1
+	jr z, .done
+	push hl
+	push de
+	push bc
+	bit 7, c
+	jr z, .got_side
+	; sway to the other side: half a turn further, with a positive amplitude
+	add $20
+	ld b, a
+	xor a
+	sub c
+	ld c, a
+	ld a, b
+.got_side
+	ld d, c
+	farcall Sine
+	pop bc
+	pop de
+	pop hl
+rept 4
+	ld [hli], a
+endr
+	jr .row
+
+.done
+	pop bc
+	ret
+
+; for every four scanlines, how far along half a sine wave ($00-$20) they are
+.PlayerAngles:
+	db 2, 5, 8, 11, 14, 18, 21, 24, 27, 30, -1
+.FoeAngles:
+	db 1, 4, 7, 9, 12, 15, 17, 20, 23, 25, 28, 31, -1
+
 BattleBGEffect_Flail:
 	call BattleBGEffects_AnonJumptable
 .anon_dw
@@ -2605,7 +2699,8 @@ BattleBGEffect_NightOverlay:
 ; Like BattleBGEffect_GreenOverlay, but darkens the whole screen to a midnight
 ; blue, so that objects seem to glow.
 ; If the BG effect's "battle turn" argument is NIGHT_OVERLAY_LIT_TARGET, the
-; target keeps its own colors, except for the background color.
+; target keeps its own colors, except for the background color. The same goes for
+; the user with NIGHT_OVERLAY_LIT_USER.
 	call BattleBGEffects_AnonJumptable
 .anon_dw
 	dw .fade_in
@@ -2712,20 +2807,23 @@ BattleBGEffect_NightOverlay:
 	ld d, a
 	pop af ; "battle turn" argument
 	assert NIGHT_OVERLAY_LIT_TARGET == 1
-	dec a
-	call z, .LightTarget
+	assert NIGHT_OVERLAY_LIT_USER == 2
+	and a
+	call nz, .LightMon
 	ld a, d
 	ldh [rWBK], a
 	ld a, TRUE
 	ldh [hCGBPalUpdate], a
 	ret
 
-.LightTarget:
+.LightMon:
 	push de
+	dec a
+	ld b, a ; 0 for the target, 1 for the user
 	ld de, wBGPals1 palette PAL_BATTLE_BG_ENEMY + 2
 	ld hl, wBGPals2 palette PAL_BATTLE_BG_ENEMY + 2
 	ldh a, [hBattleTurn]
-	and a
+	xor b
 	jr z, .copy
 	; part of the backpic uses the move info's palette
 	ld de, wBGPals1 palette PAL_BATTLE_BG_TYPE_CAT + 2
