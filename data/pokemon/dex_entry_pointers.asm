@@ -576,5 +576,8 @@ PokedexDataPointerTable:
 	dba PikachuPhdPokedexEntry
 	dba PikachuLibrePokedexEntry
 	dba PikachuPopStarPokedexEntry
+	dba FennekinPaldeanPokedexEntry
+	dba BraixenPaldeanPokedexEntry
+	dba DelphoxPaldeanPokedexEntry
 
 	assert_table_length NUM_EXT_POKEMON

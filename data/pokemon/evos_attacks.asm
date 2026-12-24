@@ -11054,6 +11054,95 @@ endc
 	learnset 62, OVERHEAT_LEAF_DRACO
 	learnset 70, ROOST ; Arcane Bloom; new move
 
+	evos_attacks FennekinPaldean
+	evo_data EVOLVE_LEVEL, 16, BRAIXEN, PALDEAN_FORM
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, GROWL
+	learnset 5, EMBER
+	learnset 8, GROWTH_WORK_UP
+	learnset 10, DISARM_VOICE ; new move
+	learnset 11, FLAME_CHARGE_ESPER_WING
+	learnset 12, WING_ATTACK ; Covet (tutor or egg move)
+	learnset 14, CONFUSION
+	learnset 17, FIRE_SPIN_INFESTATION
+	learnset 20, PSYBEAM
+	learnset 23, DRAINING_KISS ; new move
+	learnset 25, LIGHT_SCREEN
+	learnset 29, MYSTIC_FIRE
+	learnset 31, PSYSHOCK
+	learnset 32, ROAR_SPELLBIND ; Spellbind
+	learnset 33, FLAMETHROWER
+	learnset 34, DAZZLINGLEAM ; new move
+	learnset 36, AMNESIA ; Spell Ward
+	learnset 37, CALM_MIND
+	learnset 40, PETAL_DANCE_AEROBLAST ; Heat Wave
+	learnset 40, HEAL_BELL ; Magus Robe
+	learnset 41, PSYCHIC_M
+	learnset 45, FIRE_BLAST
+	learnset 48, MOONBLAST ; new move
+	learnset 65, ROOST ; Arcane Bloom
+
+	evos_attacks BraixenPaldean
+	evo_data EVOLVE_LEVEL, 36, DELPHOX, PALDEAN_FORM
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, GROWL
+	learnset 1, EMBER
+	learnset 1, GROWTH_WORK_UP
+	learnset 10, DISARM_VOICE ; new move
+	learnset 11, FLAME_CHARGE_ESPER_WING
+	learnset 12, WING_ATTACK ; Covet (tutor or egg move)
+	learnset 14, CONFUSION
+	learnset 18, FIRE_SPIN_INFESTATION
+	learnset 22, PSYBEAM
+	learnset 25, DRAINING_KISS ; new move
+	learnset 27, LIGHT_SCREEN
+	learnset 31, MYSTIC_FIRE
+	learnset 35, ROAR_SPELLBIND ; Spellbind
+	learnset 36, FLAMETHROWER
+	learnset 36, PSYSHOCK
+	learnset 38, DAZZLINGLEAM ; new move
+	learnset 40, PETAL_DANCE_AEROBLAST ; Heat Wave
+	learnset 40, AMNESIA ; Spell Ward
+	learnset 41, CALM_MIND
+	learnset 42, HEAL_BELL ; Magus Robe
+	learnset 45, HYDRO_PUMP_ARMOR_CANNON ; Eerie Spell
+	learnset 46, PSYCHIC_M
+	learnset 51, FIRE_BLAST
+	learnset 53, MOONBLAST ; new move
+	learnset 65, ROOST ; Arcane Bloom
+
+	evos_attacks DelphoxPaldean
+	learnset 1, MYSTIC_FIRE
+	learnset 1, SHADOW_BALL
+	learnset 1, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, GROWL
+	learnset 1, EMBER
+	learnset 10, DISARM_VOICE ; new move
+	learnset 11, FLAME_CHARGE_ESPER_WING
+	learnset 12, WING_ATTACK ; Covet (tutor or egg move)
+	learnset 14, CONFUSION
+	learnset 18, FIRE_SPIN_INFESTATION
+	learnset 22, PSYBEAM
+	learnset 25, DRAINING_KISS ; new move
+	learnset 27, LIGHT_SCREEN
+	learnset 31, MYSTIC_FIRE
+	learnset 37, ROAR_SPELLBIND ; Spellbind
+	learnset 38, FLAMETHROWER
+	learnset 38, PSYSHOCK
+	learnset 39, DAZZLINGLEAM ; new move
+	learnset 41, PETAL_DANCE_AEROBLAST ; Heat Wave
+	learnset 41, AMNESIA ; Spell Ward
+	learnset 42, CALM_MIND
+	learnset 43, HEAL_BELL ; Magus Robe
+	learnset 46, HYDRO_PUMP_ARMOR_CANNON ; Eerie Spell
+	learnset 47, PSYCHIC_M
+	learnset 51, TRICK_ROOM
+	learnset 53, MOONBLAST ; new move
+	learnset 57, FIRE_BLAST
+	learnset 62, OVERHEAT_LEAF_DRACO
+	learnset 65, ROOST ; Arcane Bloom
+
 	evos_attacks Fletchling
 	evo_data EVOLVE_LEVEL, 17, FLETCHINDER
 	learnset 1, TACKLE_SCRATCH

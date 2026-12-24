@@ -1152,6 +1152,12 @@ INCLUDE "gfx/pokemon/pikachu_libre/normal.pal"
 INCLUDE "gfx/pokemon/pikachu_libre/shiny.pal"
 INCLUDE "gfx/pokemon/pikachu_pop_star/normal.pal"
 INCLUDE "gfx/pokemon/pikachu_pop_star/shiny.pal"
+INCLUDE "gfx/pokemon/fennekin_paldean/normal.pal"
+INCLUDE "gfx/pokemon/fennekin_paldean/shiny.pal"
+INCLUDE "gfx/pokemon/braixen_paldean/normal.pal"
+INCLUDE "gfx/pokemon/braixen_paldean/shiny.pal"
+INCLUDE "gfx/pokemon/delphox_paldean/normal.pal"
+INCLUDE "gfx/pokemon/delphox_paldean/shiny.pal"
 
 	assert_table_length NUM_EXT_POKEMON + 1
 

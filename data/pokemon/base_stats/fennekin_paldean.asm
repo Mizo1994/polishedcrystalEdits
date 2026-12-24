@@ -1,0 +1,18 @@
+	bst 307,  40,  45,  40,  62,  60,  60
+	;   bst   hp  atk  def  sat  sdf  spe
+
+	db FIRE, FIRE ; type
+	db 45 ; catch rate
+	db 61 ; base exp
+	db NO_ITEM, NO_ITEM ; held items
+	dn GENDER_F12_5, HATCH_FASTEST ; gender ratio, step cycles to hatch
+
+	abilities_for FENNEKIN_PALDEAN, BLAZE, BLAZE, MAGIC_GUARD
+	db GROWTH_MEDIUM_SLOW ; growth rate
+	dn EGG_GROUND, EGG_GROUND ; egg groups
+
+	ev_yield 1 SAt
+
+	; tm/hm learnset
+	tmhm TOXIC, HIDDEN_POWER, SUNNY_DAY, PROTECT, SAFEGUARD, SOLAR_BEAM, RETURN, PSYCHIC, SHADOW_BALL, DOUBLE_TEAM, LIGHT_SCREEN, REFLECT, FLAMETHROWER, FIRE_BLAST, SWIFT, SUBSTITUTE, FACADE, FLAME_CHARGE_ESPER_WING, REST, ATTRACT, CALM_MIND, WILL_O_WISP, DAZZLINGLEAM, CHARM, ENDURE, SLEEP_TALK, SWAGGER, SKILL_SWAP, TRICK, ZEN_HEADBUTT
+	; end

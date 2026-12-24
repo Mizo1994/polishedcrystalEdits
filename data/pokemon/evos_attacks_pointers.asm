@@ -586,5 +586,8 @@ EvosAttacksPointers::
 	evos_attacks_ptr PikachuPhdEvosAttacks
 	evos_attacks_ptr PikachuLibreEvosAttacks
 	evos_attacks_ptr PikachuPopStarEvosAttacks
+	evos_attacks_ptr FennekinPaldeanEvosAttacks
+	evos_attacks_ptr BraixenPaldeanEvosAttacks
+	evos_attacks_ptr DelphoxPaldeanEvosAttacks
 
 	assert_table_length NUM_EXT_POKEMON
