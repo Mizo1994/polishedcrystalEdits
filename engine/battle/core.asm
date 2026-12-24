@@ -8282,8 +8282,16 @@ GetFrontpicOrGhostpic:
 	jmp DecompressRequest2bpp
 
 .not_ghost_battle
+	; The pic can depend on shininess, which is read from wTempMon.
+	ld a, [wTempMonPersonality]
+	push af
+	call GetEnemyMonPersonality
+	ld a, [hl]
+	ld [wTempMonPersonality], a
 	ld de, vTiles2
 	farcall PrepareAnimatedFrontpic
+	pop af
+	ld [wTempMonPersonality], a
 	farjp LoadBelleFrontCheeks
 
 GetFrontpic_DoAnim:

@@ -709,8 +709,11 @@ TradeAnim_GetFrontpic:
 	push de
 	ld [wCurPartySpecies], a
 	ld [wCurSpecies], a
-	ld a, [hl]
+	ld a, [hld]
 	ld [wCurForm], a
+	assert MON_FORM == MON_PERSONALITY + 1
+	ld a, [hl]
+	ld [wTempMonPersonality], a
 	call GetBaseData
 	pop de
 	farjp GetFrontpic

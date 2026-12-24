@@ -27,6 +27,32 @@ DEF EEVEE_FRONT_HEART_Y EQU 0
 DEF EEVEE_BACK_FLOWER_X EQU 3
 DEF EEVEE_BACK_FLOWER_Y EQU 2
 
+; Shiny Metagross does the same for its red eyes, but its own pic already avoids
+; its body color in the eye tiles. Elsewhere, its eyes are the body color.
+
+; Position of the eyes within the 7x7 frontpic
+DEF METAGROSS_SMALL_EYE_X EQU 1
+DEF METAGROSS_SMALL_EYE_Y EQU 2
+DEF METAGROSS_BIG_EYE_X EQU 2
+DEF METAGROSS_BIG_EYE_Y EQU 3
+
+GetShinyFrontpicPointer::
+; If wCurPartySpecies and wCurForm are Metagross and wTempMonPersonality is
+; shiny, point b:hl to its shiny frontpic. Otherwise, preserve b:hl.
+	ld a, [wCurPartySpecies]
+	cp LOW(METAGROSS)
+	ret nz
+	ld a, [wCurForm]
+	and EXTSPECIES_MASK
+	cp HIGH(METAGROSS) << MON_EXTSPECIES_F
+	ret nz
+	ld a, [wTempMonPersonality]
+	and SHINY_MASK
+	ret z
+	ld b, BANK(MetagrossShinyFrontpic)
+	ld hl, MetagrossShinyFrontpic
+	ret
+
 ; Position of the star and nose within the 7x7 frontpic and the 6x6 backpic
 DEF PRIMARINA_FRONT_STAR_X EQU 2
 DEF PRIMARINA_FRONT_STAR_Y EQU 1
@@ -165,6 +191,14 @@ SetEeveeFlowerAttributes:
 	jmp FillBoxWithByte
 
 .no_enemy_primarina
+	call CheckEnemyShinyMetagross
+	jr nz, .no_enemy_metagross
+	ld a, PAL_BATTLE_BG_TEXT
+	ldcoord_a 12 + METAGROSS_SMALL_EYE_X, METAGROSS_SMALL_EYE_Y, wAttrmap
+	ldcoord_a 12 + METAGROSS_BIG_EYE_X, METAGROSS_BIG_EYE_Y, wAttrmap
+	ret
+
+.no_enemy_metagross
 	call CheckPlayerPinkPrimarina
 	hlcoord 2 + PRIMARINA_BACK_STAR_X, 6 + PRIMARINA_BACK_STAR_Y, wAttrmap
 	jr z, .fill_backpic
@@ -222,6 +256,9 @@ SetEeveeFlowerColors:
 	call CheckEnemyPinkPrimarina
 	ld hl, wBGPals1 palette PAL_BATTLE_BG_ENEMY color 2
 	jr z, .primarina
+	call CheckEnemyShinyMetagross
+	ld hl, wBGPals1 palette PAL_BATTLE_BG_ENEMY color 2
+	jr z, .metagross
 	call CheckPlayerPinkPrimarina
 	ld hl, wBGPals1 palette PAL_BATTLE_BG_PLAYER color 2
 	jr z, .primarina
@@ -254,8 +291,15 @@ endr
 	pop de
 	ret
 
+.metagross
+	ld bc, .EyeColor
+	jr .got_first_color
+
 .primarina
-; Unlike Eevee, the pink comes first, then the body color.
+	ld bc, .StarColor
+.got_first_color
+; Unlike Eevee, the extra color comes first, then color 2 of the pic.
+	push bc
 	push de
 rept 2 colors
 	inc de
@@ -263,10 +307,10 @@ endr
 	ld bc, 1 colors
 	call FarCopyColorWRAM
 	pop de
+	pop hl
 	push de
 	inc de
 	inc de
-	ld hl, .StarColor
 	ld bc, 1 colors
 	call FarCopyColorWRAM
 	pop de
@@ -274,6 +318,8 @@ endr
 
 .StarColor:
 	RGB 29, 11, 15
+.EyeColor:
+	RGB 28, 04, 05
 .FlowerColor:
 	RGB 30, 13, 10
 .ShinyFlowerColor:
@@ -367,6 +413,24 @@ _CheckPinkPrimarina:
 	ld a, [hl]
 	and EXTSPECIES_MASK
 	cp HIGH(PRIMARINA) << MON_EXTSPECIES_F
+	ret
+
+CheckEnemyShinyMetagross:
+; Return z if the enemy is a shiny Metagross. Preserves de.
+	ld a, [wTempEnemyMonSpecies]
+	cp LOW(METAGROSS)
+	ret nz
+	push de
+	farcall GetEnemyMonPersonality
+	pop de
+	assert MON_SHINY == MON_PERSONALITY
+	ld a, [hli]
+	cpl
+	and SHINY_MASK
+	ret nz
+	ld a, [hl]
+	and EXTSPECIES_MASK
+	cp HIGH(METAGROSS) << MON_EXTSPECIES_F
 	ret
 
 PrimarinaStarGFX: INCBIN "gfx/battle/primarina_star.2bpp"
