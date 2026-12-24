@@ -5,15 +5,15 @@
 
 ScorchingSandsUsers:
 	dp CHARIZARD
-	dp SANDSHREW, PLAIN_FORM
-	dp SANDSLASH, PLAIN_FORM
+	dp SANDSHREW ; all forms
+	dp SANDSLASH ; all forms
 	dp NIDOQUEEN
 	dp NIDOKING
-	dp NINETALES, PLAIN_FORM
+	dp NINETALES ; all forms
 	dp DIGLETT ; all forms
 	dp DUGTRIO ; all forms
 	dp ARCANINE ; all forms
-	dp RAPIDASH, PLAIN_FORM
+	dp RAPIDASH ; all forms
 	dp ONIX
 	dp CUBONE
 	dp MAROWAK ; all forms
@@ -21,8 +21,8 @@ ScorchingSandsUsers:
 	dp RHYDON
 	dp MAGMAR
 	dp FLAREON
-	dp MOLTRES, PLAIN_FORM
-	dp TYPHLOSION, PLAIN_FORM
+	dp MOLTRES ; all forms
+	dp TYPHLOSION ; all forms
 	dp STEELIX
 	dp MAGCARGO
 	dp ENTEI
