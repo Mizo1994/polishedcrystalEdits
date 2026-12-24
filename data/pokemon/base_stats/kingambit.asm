@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_SLOWER ; gender ratio, step cycles to hatch
 
-	abilities_for KINGAMBIT, DEFIANT, SUPREME_OVERLORD, PRESSURE
+	abilities_for KINGAMBIT, DEFIANT, SUPREME_OVERLORD, SHARPNESS
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_HUMANSHAPE, EGG_HUMANSHAPE ; egg groups
 
