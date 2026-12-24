@@ -658,6 +658,9 @@ INCLUDE "gfx/pokemon/pikachu_belle/front.dimensions"
 INCLUDE "gfx/pokemon/pikachu_phd/front.dimensions"
 INCLUDE "gfx/pokemon/pikachu_libre/front.dimensions"
 INCLUDE "gfx/pokemon/pikachu_pop_star/front.dimensions"
+INCLUDE "gfx/pokemon/fennekin_paldean/front.dimensions"
+INCLUDE "gfx/pokemon/braixen_paldean/front.dimensions"
+INCLUDE "gfx/pokemon/delphox_paldean/front.dimensions"
 
 	if list_index % 2
 		db size_value << 4

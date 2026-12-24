@@ -575,5 +575,8 @@ EggSpeciesMovesPointers::
 	dw PichuEggSpeciesMoves             ; Pikachu (Phd)
 	dw PichuEggSpeciesMoves             ; Pikachu (Libre)
 	dw PichuEggSpeciesMoves             ; Pikachu (PopStar)
+	dw FennekinPaldeanEggSpeciesMoves     ; Fennekin (Paldean Form)
+	dw FennekinPaldeanEggSpeciesMoves     ; Braixen (Paldean Form)
+	dw FennekinPaldeanEggSpeciesMoves     ; Delphox (Paldean Form)
 
 	assert_table_length NUM_EXT_POKEMON

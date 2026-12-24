@@ -840,8 +840,6 @@ wBaseEVYield2:: db
 wBaseTMHM:: flag_array NUM_TM_HM_TUTOR
 wCurBaseDataEnd::
 
-	ds 2 ; unused
-
 wCurDamage:: dw
 
 wGrassEncounterRate:: db

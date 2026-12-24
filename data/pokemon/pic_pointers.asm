@@ -644,5 +644,8 @@ PokemonPicPointers::
 	pics PikachuPhd
 	pics PikachuLibre
 	pics PikachuPopStar
+	pics FennekinPaldean
+	pics BraixenPaldean
+	pics DelphoxPaldean
 
 	assert_table_length NUM_UNIQUE_POKEMON

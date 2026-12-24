@@ -759,6 +759,11 @@ DEF FIRST_COSPLAY_PIKACHU_FORM EQU ext_const_value
 	ext_const PIKACHU_POP_STAR_FORM  ; (b)
 DEF NUM_COSPLAY_PIKACHU EQU ext_const_value - FIRST_COSPLAY_PIKACHU_FORM
 
+; paldean forms, continued (at the end, so existing Pokedex flags keep their places)
+	const_skip ; fennekin
+	const_skip ; braixen
+	const_skip ; delphox
+
 DEF NUM_VARIANT_FORMS EQU const_value - FIRST_VARIANT_FORM_MON ; 2f
 
 ; these constants include EGG and a dummy entry as species

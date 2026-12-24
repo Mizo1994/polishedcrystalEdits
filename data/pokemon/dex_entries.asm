@@ -4796,6 +4796,36 @@ DelphoxPokedexEntry::
 	next "what the future"
 	next "holds.@"
 
+SECTION "FennekinPaldeanPokedexEntry", ROMX
+FennekinPaldeanPokedexEntry::
+	db "Fox@"
+	text "It sleeps inside"
+	next "its pointed hat."
+	next "It practices tiny"
+	page "spells with hot"
+	next "puffs of breath"
+	next "from its ears.@"
+
+SECTION "BraixenPaldeanPokedexEntry", ROMX
+BraixenPaldeanPokedexEntry::
+	db "Fox@"
+	text "It traded its"
+	next "twig for a curled"
+	next "staff. It studies"
+	page "old spell books"
+	next "by the light of"
+	next "a tiny flame.@"
+
+SECTION "DelphoxPaldeanPokedexEntry", ROMX
+DelphoxPaldeanPokedexEntry::
+	db "Fox@"
+	text "Its robe is woven"
+	next "from spells. With"
+	next "a wave of its"
+	page "staff, it wraps"
+	next "its friends in"
+	next "healing light.@"
+
 SECTION "FletchlingPokedexEntry", ROMX
 FletchlingPokedexEntry::
 	db "Tiny Robin@"

@@ -2542,6 +2542,21 @@ DelphoxFrontpic: INCBIN "gfx/pokemon/delphox/front.animated.2bpp.lzp"
 DelphoxBackpic:  INCBIN "gfx/pokemon/delphox/back.2bpp.lzp"
 DelphoxFrames:   INCLUDE "gfx/pokemon/delphox/frames.asm"
 
+SECTION "FennekinPaldean Pics", ROMX
+FennekinPaldeanFrontpic: INCBIN "gfx/pokemon/fennekin_paldean/front.animated.2bpp.lzp"
+FennekinPaldeanBackpic:  INCBIN "gfx/pokemon/fennekin_paldean/back.2bpp.lzp"
+FennekinPaldeanFrames:   INCLUDE "gfx/pokemon/fennekin_paldean/frames.asm"
+
+SECTION "BraixenPaldean Pics", ROMX
+BraixenPaldeanFrontpic: INCBIN "gfx/pokemon/braixen_paldean/front.animated.2bpp.lzp"
+BraixenPaldeanBackpic:  INCBIN "gfx/pokemon/braixen_paldean/back.2bpp.lzp"
+BraixenPaldeanFrames:   INCLUDE "gfx/pokemon/braixen_paldean/frames.asm"
+
+SECTION "DelphoxPaldean Pics", ROMX
+DelphoxPaldeanFrontpic: INCBIN "gfx/pokemon/delphox_paldean/front.animated.2bpp.lzp"
+DelphoxPaldeanBackpic:  INCBIN "gfx/pokemon/delphox_paldean/back.2bpp.lzp"
+DelphoxPaldeanFrames:   INCLUDE "gfx/pokemon/delphox_paldean/frames.asm"
+
 SECTION "Fletchling Pics", ROMX
 FletchlingFrontpic: INCBIN "gfx/pokemon/fletchling/front.animated.2bpp.lzp"
 FletchlingBackpic:  INCBIN "gfx/pokemon/fletchling/back.2bpp.lzp"

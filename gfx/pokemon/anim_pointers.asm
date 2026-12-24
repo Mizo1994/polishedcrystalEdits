@@ -640,5 +640,8 @@ AnimationPointers:
 	dw PikachuPhdAnimation
 	dw PikachuLibreAnimation
 	dw PikachuPopStarAnimation
+	dw FennekinPaldeanAnimation
+	dw BraixenPaldeanAnimation
+	dw DelphoxPaldeanAnimation
 
 	assert_table_length NUM_UNIQUE_POKEMON

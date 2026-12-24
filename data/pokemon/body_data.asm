@@ -582,5 +582,8 @@ PokemonBodyData:
 	body_data   4,   60, QUADRUPED,    YELLOW ; PIKACHU (PIKACHU_PHD_FORM)
 	body_data   4,   60, QUADRUPED,    YELLOW ; PIKACHU (PIKACHU_LIBRE_FORM)
 	body_data   4,   60, QUADRUPED,    YELLOW ; PIKACHU (PIKACHU_POP_STAR_FORM)
+	body_data   4,   94, QUADRUPED,    RED    ; FENNEKIN (PALDEAN_FORM)
+	body_data  10,  145, BIPEDAL_TAIL, YELLOW ; BRAIXEN (PALDEAN_FORM)
+	body_data  15,  390, BIPEDAL,      RED    ; DELPHOX (PALDEAN_FORM)
 
 	assert_table_length NUM_EXT_POKEMON

@@ -629,5 +629,8 @@ endr
 	mini_icon PikachuPhd
 	mini_icon PikachuLibre
 	mini_icon PikachuPopStar
+	mini_icon FennekinPaldean
+	mini_icon BraixenPaldean
+	mini_icon DelphoxPaldean
 
 	assert_table_length NUM_UNIQUE_POKEMON

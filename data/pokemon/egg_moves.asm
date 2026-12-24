@@ -1793,6 +1793,15 @@ FennekinEggSpeciesMoves:
 	db MOONBLAST ; Boil
 	db $ff
 
+FennekinPaldeanEggSpeciesMoves:
+	dp FENNEKIN, PALDEAN_FORM
+	db WISH
+	db FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
+	db SING_HYPNOSIS_SPORE
+	db TRICK
+	db STRANGE_STEAM
+	db $ff
+
 FletchlingEggSpeciesMoves:
 	dp FLETCHLING, PLAIN_FORM
 	db PURSUIT
