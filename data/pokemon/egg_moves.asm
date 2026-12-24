@@ -2057,5 +2057,13 @@ CarvanhaEggSpeciesMoves:
 	db DESTINY_BOND
 	db $ff
 
+PawniardEggSpeciesMoves:
+	dp PAWNIARD, PLAIN_FORM
+	db PURSUIT
+	db PSYCHO_CUT
+	db SUCKER_PUNCH
+	db MEAN_LOOK_SPIDER_WEB
+	db $ff
+
 NoEggSpeciesMoves:
 	db $ff

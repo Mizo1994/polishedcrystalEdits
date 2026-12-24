@@ -508,6 +508,9 @@ PokemonBodyData:
 	body_data  11,  340, QUADRUPED,    BLUE   ; DRACONEON
 	body_data   8,  208, FINS,         RED    ; CARVANHA
 	body_data  18,  888, FINS,         BLUE   ; SHARPEDO
+	body_data   5,  102, BIPEDAL,      RED    ; PAWNIARD
+	body_data  16,  700, BIPEDAL,      RED    ; BISHARP
+	body_data  20, 1200, BIPEDAL,      BLACK  ; KINGAMBIT
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

@@ -501,4 +501,7 @@ NewPokedexOrder:
 	dp DRACONEON
 	dp CARVANHA
 	dp SHARPEDO
+	dp PAWNIARD
+	dp BISHARP
+	dp KINGAMBIT
 	assert_table_length NUM_POKEMON

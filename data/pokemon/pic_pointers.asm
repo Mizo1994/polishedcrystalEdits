@@ -505,6 +505,9 @@ PokemonPicPointers::
 	pics Draconeon
 	pics Carvanha
 	pics Sharpedo
+	pics Pawniard
+	pics Bisharp
+	pics Kingambit
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

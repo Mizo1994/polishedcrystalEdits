@@ -110,4 +110,6 @@ ThroatChopUsers:
 	dp PAWMOT
 	dp CERULEDGE
 	dp BEEDRILL
+	dp BISHARP
+	dp KINGAMBIT
 	dw 0

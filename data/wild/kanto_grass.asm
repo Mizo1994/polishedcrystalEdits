@@ -218,7 +218,7 @@
 	wildmon 43, GOLBAT
 	wildmon 42, GRAVELER
 	wildmon 41, ONIX
-	wildmon 42, GRAVELER
+	wildmon 42, PAWNIARD
 	wildmon 44, HAUNTER
 	wildmon 46, STEELIX
 	wildmon 45, RHYDON
@@ -1145,7 +1145,7 @@
 	wildmon 70, POLIWHIRL
 	wildmon 68, HOUNDOOM
 	wildmon 71, SNEASEL
-	wildmon 71, SNEASEL
+	wildmon 71, BISHARP
 	end_grass_wildmons
 
 	def_grass_wildmons CERULEAN_CAPE

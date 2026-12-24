@@ -2927,6 +2927,21 @@ SharpedoFrontpic: INCBIN "gfx/pokemon/sharpedo/front.animated.2bpp.lzp"
 SharpedoBackpic:  INCBIN "gfx/pokemon/sharpedo/back.2bpp.lzp"
 SharpedoFrames:   INCLUDE "gfx/pokemon/sharpedo/frames.asm"
 
+SECTION "Pawniard Pics", ROMX
+PawniardFrontpic: INCBIN "gfx/pokemon/pawniard/front.animated.2bpp.lzp"
+PawniardBackpic:  INCBIN "gfx/pokemon/pawniard/back.2bpp.lzp"
+PawniardFrames:   INCLUDE "gfx/pokemon/pawniard/frames.asm"
+
+SECTION "Bisharp Pics", ROMX
+BisharpFrontpic: INCBIN "gfx/pokemon/bisharp/front.animated.2bpp.lzp"
+BisharpBackpic:  INCBIN "gfx/pokemon/bisharp/back.2bpp.lzp"
+BisharpFrames:   INCLUDE "gfx/pokemon/bisharp/frames.asm"
+
+SECTION "Kingambit Pics", ROMX
+KingambitFrontpic: INCBIN "gfx/pokemon/kingambit/front.animated.2bpp.lzp"
+KingambitBackpic:  INCBIN "gfx/pokemon/kingambit/back.2bpp.lzp"
+KingambitFrames:   INCLUDE "gfx/pokemon/kingambit/frames.asm"
+
 SECTION "LycanrocMidnight Pics", ROMX
 LycanrocMidnightFrontpic: INCBIN "gfx/pokemon/lycanroc_midnight/front.animated.2bpp.lzp"
 LycanrocMidnightBackpic:  INCBIN "gfx/pokemon/lycanroc_midnight/back.2bpp.lzp"

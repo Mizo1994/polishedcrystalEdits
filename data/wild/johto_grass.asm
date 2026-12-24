@@ -1743,7 +1743,7 @@
 	wildmon 35, GRAVELER
 	wildmon 34, DONPHAN
 	wildmon 34, URSARING
-	wildmon 34, DONPHAN
+	wildmon 34, PAWNIARD
 	wildmon 36, SKARMORY
 	wildmon 37, FALINKS
 	; day
@@ -1751,7 +1751,7 @@
 	wildmon 35, GRAVELER
 	wildmon 34, URSARING
 	wildmon 34, DONPHAN
-	wildmon 34, URSARING
+	wildmon 34, PAWNIARD
 	wildmon 36, LARVITAR
 	wildmon 37, FALINKS
 	; nite
@@ -1759,7 +1759,7 @@
 	wildmon 35, GRAVELER
 	wildmon 34, GLIGAR
 	wildmon 35, GLIGAR
-	wildmon 34, GRAVELER
+	wildmon 34, PAWNIARD
 	wildmon 36, SKARMORY
 	wildmon 37, FALINKS
 	end_grass_wildmons
@@ -1901,7 +1901,7 @@
 	wildmon 74, POLIWHIRL
 	wildmon 73, HOUNDOOM
 	wildmon 75, SNEASEL
-	wildmon 75, SNEASEL
+	wildmon 75, BISHARP
 	end_grass_wildmons
 
 	def_grass_wildmons VIOLET_OUTSKIRTS

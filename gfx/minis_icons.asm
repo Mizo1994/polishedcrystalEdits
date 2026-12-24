@@ -2462,6 +2462,21 @@ SharpedoMini::     INCBIN "gfx/minis/sharpedo.2bpp.lzp"
 SharpedoMiniMask:: INCBIN "gfx/minis/sharpedo_mask.1bpp.lzp"
 SharpedoIcon::     INCBIN "gfx/icons/sharpedo.2bpp.lzp"
 
+SECTION "Pawniard Mini Icon", ROMX
+PawniardMini::     INCBIN "gfx/minis/pawniard.2bpp.lzp"
+PawniardMiniMask:: INCBIN "gfx/minis/pawniard_mask.1bpp.lzp"
+PawniardIcon::     INCBIN "gfx/icons/pawniard.2bpp.lzp"
+
+SECTION "Bisharp Mini Icon", ROMX
+BisharpMini::     INCBIN "gfx/minis/bisharp.2bpp.lzp"
+BisharpMiniMask:: INCBIN "gfx/minis/bisharp_mask.1bpp.lzp"
+BisharpIcon::     INCBIN "gfx/icons/bisharp.2bpp.lzp"
+
+SECTION "Kingambit Mini Icon", ROMX
+KingambitMini::     INCBIN "gfx/minis/kingambit.2bpp.lzp"
+KingambitMiniMask:: INCBIN "gfx/minis/kingambit_mask.1bpp.lzp"
+KingambitIcon::     INCBIN "gfx/icons/kingambit.2bpp.lzp"
+
 SECTION "LycanrocMidnight Mini Icon", ROMX
 LycanrocMidnightMini::     INCBIN "gfx/minis/lycanroc_midnight.2bpp.lzp"
 LycanrocMidnightMiniMask:: INCBIN "gfx/minis/lycanroc_midnight_mask.1bpp.lzp"

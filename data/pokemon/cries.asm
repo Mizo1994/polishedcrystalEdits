@@ -508,4 +508,7 @@ PokemonCries::
 	mon_cry CRY_SYLVEON,     -$140,   $2a0 ; Draconeon
 	mon_cry CRY_REMORAID,      $080,   $0c0 ; Carvanha
 	mon_cry CRY_REMORAID,      -$060,  $140 ; Sharpedo
+	mon_cry CRY_AMPHAROS,      $2c0,   $0a0 ; Pawniard
+	mon_cry CRY_AMPHAROS,      $080,   $100 ; Bisharp
+	mon_cry CRY_AMPHAROS,      -$140,  $1a0 ; Kingambit
 	assert_table_length NUM_SPECIES

@@ -505,6 +505,9 @@ MiniIconPointers:
 	mini_icon Draconeon
 	mini_icon Carvanha
 	mini_icon Sharpedo
+	mini_icon Pawniard
+	mini_icon Bisharp
+	mini_icon Kingambit
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

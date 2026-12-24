@@ -141,6 +141,21 @@ ROMX $29
 
 ROMX $2A
 	"New Bark Scripts 2"
+	; small map scripts that rgblink would place last (see bank $2D)
+	"Dark Cave Scripts"
+	"Victory Road Scripts"
+	"Tohjo Falls Scripts"
+	"Viridian Forest Scripts"
+	"Cerulean Scripts 2"
+	"Diglett's Cave Scripts"
+	"Lavender Scripts"
+	"Soul House Scripts"
+	"Lav Radio Tower Scripts"
+	"Celadon Hotel Scripts"
+	"Seagallop Ferry Scripts"
+	"Shamouti Hotel Scripts"
+	"Faraway Island Scripts"
+	"Routes 48-49 Scripts"
 
 ROMX $2B
 	"Pokemon Center Scripts 1"

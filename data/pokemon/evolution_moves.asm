@@ -509,6 +509,9 @@ else
 endc
 	db NO_MOVE      ; CARVANHA
 	db SLASH        ; SHARPEDO
+	db NO_MOVE      ; PAWNIARD
+	db NO_MOVE      ; BISHARP
+	db CEASELESS_EDGE_STONE_AXE ; KINGAMBIT (Kowtow Cleave)
 	assert_table_length NUM_SPECIES
 
 	db BITE         ; GYARADOS, GYARADOS_RED_FORM

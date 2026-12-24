@@ -5466,6 +5466,36 @@ SharpedoPokedexEntry::
 	next "Its fangs grow"
 	next "back if broken.@"
 
+SECTION "PawniardPokedexEntry", ROMX
+PawniardPokedexEntry::
+	db "Sharp Blade@"
+	text "Its body is made"
+	next "of blades. It"
+	next "hones them on"
+	page "river stones"
+	next "after a battle"
+	next "to stay sharp.@"
+
+SECTION "BisharpPokedexEntry", ROMX
+BisharpPokedexEntry::
+	db "Sword Blade@"
+	text "It leads a pack"
+	next "of Pawniard. It"
+	next "orders them to"
+	page "surround prey,"
+	next "then deals the"
+	next "final blow.@"
+
+SECTION "KingambitPokedexEntry", ROMX
+KingambitPokedexEntry::
+	db "Big Blade@"
+	text "It rules a vast"
+	next "army, but its"
+	next "plans are crude."
+	page "It wins by using"
+	next "sheer force of"
+	next "numbers.@"
+
 SECTION "LycanrocMidnightPokedexEntry", ROMX
 LycanrocMidnightPokedexEntry::
 	db "Wolf@"

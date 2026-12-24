@@ -506,4 +506,7 @@ endc
 	db  20, 100 ; Draconeon
 	db   5,  29 ; Carvanha
 	db  30, 100 ; Sharpedo
+	db   5,  51 ; Pawniard
+	db  52, 100 ; Bisharp
+	db  53, 100 ; Kingambit
 	assert_table_length NUM_SPECIES

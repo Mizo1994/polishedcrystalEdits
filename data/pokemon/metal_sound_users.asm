@@ -30,4 +30,7 @@ MetalSoundUsers:
 	dp ZAPDOS, PLAIN_FORM
 	dp TOXEL
 	dp TOXTRICITY ; both forms
+	dp PAWNIARD
+	dp BISHARP
+	dp KINGAMBIT
 	dw 0

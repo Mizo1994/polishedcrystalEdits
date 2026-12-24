@@ -502,6 +502,9 @@ PokedexDataPointerTable:
 	dba DraconeonPokedexEntry
 	dba CarvanhaPokedexEntry
 	dba SharpedoPokedexEntry
+	dba PawniardPokedexEntry
+	dba BisharpPokedexEntry
+	dba KingambitPokedexEntry
 	assert_table_length NUM_SPECIES
 
 	dba GyaradosRedPokedexEntry
