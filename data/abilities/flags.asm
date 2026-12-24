@@ -203,4 +203,5 @@ AbilityFlags:
 	abilflag EMERGENCY_EXIT
 	abilflag HARBINGER
 	abilflag REGAL_SHIELD
+	abilflag SUPREME_OVERLORD
 	assert_table_length NUM_ABILITIES

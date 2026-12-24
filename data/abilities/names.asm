@@ -187,6 +187,7 @@ AbilityNames:
 	dw EmergencyExit
 	dw Harbinger
 	dw RegalShield
+	dw SupremeOverlord
 	assert_table_length NUM_ABILITIES
 
 NoAbility:       rawchar "---@"
@@ -376,3 +377,4 @@ BattleRush:       rawchar "Battle Rush@"
 EmergencyExit:    rawchar "Emergency Exit@"
 Harbinger:        rawchar "Harbinger@"
 RegalShield:      rawchar "Regal Shield@"
+SupremeOverlord:  rawchar "SupremeOverlord@"

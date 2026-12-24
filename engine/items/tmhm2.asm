@@ -947,12 +947,15 @@ GetMoveDesc:
 .not_fake_out
 	cp FEINT_ATTACK
 	jr nz, .not_feint_attack
-	; Feint Attack's slot doubles as Flower Trick
+	; Feint Attack's slot doubles as Flower Trick and Kowtow Cleave
 	farcall GetFeintAttackFormIndex
 	and a
 	ld hl, FeintAttackDescription
 	ret z
+	dec a
 	ld hl, FlowerTrickDescription
+	ret z
+	ld hl, KowtowCleaveDescription
 	ret
 
 .not_feint_attack

@@ -13133,7 +13133,7 @@ endc
 	learnset 71, X_SCISSOR ; Guillotine → TM move
 
 	evos_attacks Kingambit
-	learnset 1, CEASELESS_EDGE_STONE_AXE ; Kowtow Cleave → similar move; evolution move
+	learnset 1, FEINT_ATTACK ; Kowtow Cleave (shares its slot); evolution move
 	learnset 1, COUNTER ; Metal Burst → similar move
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
@@ -13141,7 +13141,7 @@ endc
 	learnset 1, METAL_CLAW
 	learnset 15, TAUNT ; Torment → similar move
 	learnset 20, SCARY_FACE_STRING_SHOT
-	learnset 25, FEINT_ATTACK ; Assurance → similar move
+	learnset 25, PURSUIT ; Assurance → similar move
 	learnset 30, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 35, SLASH
 	learnset 40, NIGHT_SLASH

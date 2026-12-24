@@ -114,6 +114,7 @@ INCLUDE "data/pokemon/electroweb_users.asm"
 INCLUDE "data/pokemon/aromatherapy_users.asm"
 INCLUDE "data/pokemon/magus_robe_users.asm"
 INCLUDE "data/pokemon/flower_trick_users.asm"
+INCLUDE "data/pokemon/kowtow_cleave_users.asm"
 INCLUDE "data/pokemon/sparkling_aria_users.asm"
 INCLUDE "data/pokemon/drum_beating_users.asm"
 INCLUDE "data/pokemon/water_shuriken_users.asm"
@@ -621,15 +622,8 @@ CheckUserIsDireClawUser::
 ; Carry if the Pokemon using the current move is a Dire Claw user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, DireClawUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckDireClawSleep::
 ; Carry if the current move is Stomp's slot used as Dire Claw (its three-way
@@ -645,43 +639,22 @@ CheckUserIsPinMissileUser::
 ; Carry if the Pokemon using the current move is a Pin Missile user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, PinMissileUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsDrumBeatingUser::
 ; Carry if the Pokemon using the current move is a Drum Beating user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, DrumBeatingUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsFlowerTrickUser::
 ; Carry if the Pokemon using the current move is a Flower Trick user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, FlowerTrickUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 AdjustLoadedMoveStruct::
 ; Apply AdjustBattleMoveType to a move struct that was just loaded with
@@ -1495,12 +1468,17 @@ AdjustBattleMoveType:
 
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
-; critical hit (see AddHighCritStages). Preserves de.
+; critical hit (see AddHighCritStages). Kowtow Cleave (the Dark-type variant) is
+; stronger still. Preserves de.
 	push de
 	ld a, BATTLE_VARS_MOVE_POWER
 	call GetBattleVarAddr
-	ld [hl], FLOWER_TRICK_POWER
 	pop de
+	ld [hl], FLOWER_TRICK_POWER
+	ld a, d
+	cp DARK
+	ret nz
+	ld [hl], KOWTOW_CLEAVE_POWER
 	ret
 
 .ThroatChop:
@@ -1943,6 +1921,9 @@ MoveStatVariants:
 	db FEINT_ATTACK
 	dw FlowerTrickUsers
 	db GRASS, 0
+	db FEINT_ATTACK
+	dw KowtowCleaveUsers
+	db DARK, 0
 	db BUG_BUZZ
 	dw SparklingAriaUsers
 	db WATER, 0
@@ -2676,28 +2657,14 @@ CheckUserMoveIsBulletVariant::
 CheckUserIsLeafBladeUser::
 ; Carry if the user's Drill Peck is Leaf Blade. Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, LeafBladeUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsAquaCutterUser::
 ; Carry if the user's Crabhammer is Aqua Cutter. Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, AquaCutterUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsStoneAxeUser::
 ; Carry if the user's Ceaseless Edge is Stone Axe (sets Stealth Rock).
@@ -2708,15 +2675,8 @@ CheckUserIsStoneAxeUser::
 CheckUserIsNightShadeUser::
 ; Carry if the user's Seismic Toss is Night Shade. Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, NightShadeUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsAromatherapyUser::
 ; Carry if the user's Heal Bell is Aromatherapy.
@@ -3367,8 +3327,7 @@ GetTempMonMovePower::
 	ld b, FLIP_TURN_POWER
 	jp z, .variant
 	cp FEINT_ATTACK
-	ld b, FLOWER_TRICK_POWER
-	jp z, .variant
+	jr z, .feint_attack
 	cp ICICLE_SPEAR
 	ld b, WATER_SHURIKEN_POWER
 	jp z, .variant
@@ -3418,6 +3377,13 @@ GetTempMonMovePower::
 	ld b, FOCUS_PUNCH_POWER
 	jr z, .variant
 	jr .base
+.feint_attack
+	ld a, d
+	cp DARK
+	ld b, KOWTOW_CLEAVE_POWER
+	jr z, .variant
+	ld b, FLOWER_TRICK_POWER
+	jr .variant
 .double_slap
 	ld a, d
 	and a ; cp NORMAL ; Pin Missile is as strong as Double Slap
@@ -3884,6 +3850,8 @@ MoveNameVariants:
 	dw MagusRobeUsers, .MagusRobe
 	db FEINT_ATTACK
 	dw FlowerTrickUsers, .FlowerTrick
+	db FEINT_ATTACK
+	dw KowtowCleaveUsers, .KowtowCleave
 	db BUG_BUZZ
 	dw SparklingAriaUsers, .SparklingAria
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
@@ -3941,6 +3909,7 @@ MoveNameVariants:
 .RagingBull:  db "Raging Bull@"
 .PlasmaFists: db "PlasmaFists@"
 .FlowerTrick: db "FlowerTrick@"
+.KowtowCleave: db "KowtowCleave@"
 .SparklingAria: db "Sparkle Aria@"
 .DrumBeating: db "Drum Beating@"
 .WaterShuriken: db "Water Star@" ; shown under this name
@@ -4082,15 +4051,8 @@ CheckUserIsMeteorShowerUser::
 ; Carry if the Pokemon that cast (or is applying) Future Sight is a Meteor
 ; Shower user. Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, MeteorShowerUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 GetDigFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Dig, 1 Phantom Force, 2 Dive.
@@ -4558,9 +4520,16 @@ GetFakeOutFormIndex::
 	jmp GetListMovesFormIndex
 
 GetFeintAttackFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Feint Attack, 1 Flower Trick.
+; Uses wListMovesSpecies/Form. Returns a = 0 Feint Attack, 1 Flower Trick,
+; 2 Kowtow Cleave.
 	ld hl, FlowerTrickUsers
-	jmp GetListMovesFormIndex
+	call GetListMovesFormIndex
+	and a
+	ret nz
+	ld hl, KowtowCleaveUsers
+	call GetListMovesFormIndex
+	add a
+	ret
 
 GetBugBuzzFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Bug Buzz, 1 Sparkling Aria.
@@ -5177,9 +5146,14 @@ CheckBattleAnimSubstitution::
 	jp .check_species_list
 .not_fiery_dance
 	cp FEINT_ATTACK
+	jr nz, .not_feint_attack
 	ld de, ANIM_FLOWER_TRICK
 	ld hl, FlowerTrickUsers
-	jp z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_KOWTOW_CLEAVE
+	ld hl, KowtowCleaveUsers
+	jp .check_species_list
+.not_feint_attack
 	cp ICICLE_SPEAR
 	ld de, ANIM_WATER_SHURIKEN
 	ld hl, WaterShurikenUsers

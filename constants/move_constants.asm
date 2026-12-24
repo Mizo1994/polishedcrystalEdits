@@ -190,7 +190,7 @@
 	const PROTECT       ; $b6
 	const FAKE_OUT      ; $b7
 	const SCARY_FACE_STRING_SHOT ; $b8 (String Shot for bug Pokemon)
-	const FEINT_ATTACK  ; $b9 (Flower Trick for FlowerTrickUsers)
+	const FEINT_ATTACK  ; $b9 (Flower Trick for FlowerTrickUsers, Kowtow Cleave for KowtowCleaveUsers)
 	const SHOCKWAVE   ; $ba
 	const BELLY_DRUM    ; $bb (Power Trick for PowerTrickUsers)
 	const SLUDGE_BOMB   ; $bc
@@ -426,6 +426,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SEANCE             ; (Dazzle move ID, Séance users)
 	const ANIM_SEANCE_DRAIN       ; Séance draining HP at the end of a turn
 	const ANIM_MAGUS_ROBE         ; (Heal Bell move ID, Magus Robe users)
+	const ANIM_KOWTOW_CLEAVE      ; (Feint Attack move ID, Kowtow Cleave users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10d
