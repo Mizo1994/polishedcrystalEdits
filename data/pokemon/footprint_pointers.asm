@@ -502,6 +502,9 @@ FootprintPointers::
 	fardw UmbreonFootprint
 	fardw RemoraidFootprint
 	fardw RemoraidFootprint
+	fardw KleavorFootprint
+	fardw KleavorFootprint
+	fardw KleavorFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

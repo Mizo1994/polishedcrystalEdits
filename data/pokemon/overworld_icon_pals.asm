@@ -505,6 +505,9 @@ OverworldMonIconColors::
 	iconpal AZURE_RED, YELLOW_PURPLE ; DRACONEON
 	iconpal TAN_RED, TAN_BLACK ; CARVANHA
 	iconpal TAN_BLUE, TAN_BLACK ; SHARPEDO
+	iconpal TAN_RED, TAN_BLUE ; PAWNIARD
+	iconpal TAN_RED, TAN_BLUE ; BISHARP
+	iconpal TAN_RED, TAN_BLUE ; KINGAMBIT
 	assert_table_length NUM_SPECIES
 
 rept NUM_UNOWN - 1

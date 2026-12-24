@@ -187,6 +187,7 @@ AbilityDescriptions:
 	dw EmergencyExitDescription
 	dw HarbingerDescription
 	dw RegalShieldDescription
+	dw SupremeOverlordDescription
 	assert_table_length NUM_ABILITIES
 
 NoAbilityDescription:
@@ -1100,4 +1101,9 @@ HarbingerDescription:
 RegalShieldDescription:
 	text "A regal barrier"
 	next "takes first hit."
+	done
+
+SupremeOverlordDescription:
+	text "Stronger for each"
+	next "fainted ally."
 	done

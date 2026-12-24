@@ -896,6 +896,15 @@ endr
 	battleoamwait 3
 	battleoamframe BATTLEANIMOAMSET_MAGUS_ROBE_FAINT,  2
 	battleoamdelete
+	db 0 ; padding
+	; EVIL_EYES_FRAME, picked by BattleAnimFunction_EvilEyes: a pair of eyes snaps
+	; open, stares, and narrows
+	battleoamframe BATTLEANIMOAMSET_EVIL_EYES_SLIT,  5
+	battleoamframe BATTLEANIMOAMSET_EVIL_EYES_NARROW,  4
+	battleoamframe BATTLEANIMOAMSET_EVIL_EYES_WIDE, 36
+	battleoamframe BATTLEANIMOAMSET_EVIL_EYES_NARROW, 14
+	battleoamframe BATTLEANIMOAMSET_EVIL_EYES_SLIT,  3
+	battleoamdelete
 
 .Frameset_SpellbindCircle:
 	; a magic circle opens, turns by 1/8 every 12 frames, then snaps shut

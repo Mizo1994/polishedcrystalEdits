@@ -82,6 +82,9 @@ IronDefenseUsers:
 	dp KOMMO_O
 	dp DEWPIDER
 	dp ARAQUANID
+	dp PAWNIARD
+	dp BISHARP
+	dp KINGAMBIT
 	dw 0
 
 AcidArmorUsers:

@@ -1230,6 +1230,11 @@ SparklingAriaDescription:
 	next "Cures team's status."
 	done
 
+KowtowCleaveDescription:
+	text "A deadly slash that"
+	next "never misses."
+	done
+
 FlowerTrickDescription:
 	text "Never misses and"
 	next "always crits."

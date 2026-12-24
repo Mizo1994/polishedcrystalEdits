@@ -501,6 +501,9 @@ EggSpeciesMovesPointers::
 	dw EeveeEggSpeciesMoves                ; Draconeon
 	dw CarvanhaEggSpeciesMoves             ; Carvanha
 	dw CarvanhaEggSpeciesMoves             ; Sharpedo
+	dw PawniardEggSpeciesMoves             ; Pawniard
+	dw PawniardEggSpeciesMoves             ; Bisharp
+	dw PawniardEggSpeciesMoves             ; Kingambit
 	assert_table_length NUM_SPECIES
 
 	dw MagikarpEggSpeciesMoves          ; Gyarados (Red Form)

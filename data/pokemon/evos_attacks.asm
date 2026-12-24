@@ -13188,6 +13188,64 @@ endc
 	learnset 51, AQUA_TAIL ; Skull Bash → similar to Liquidation
 	learnset 56, TAUNT
 
+	evos_attacks Pawniard
+	evo_data EVOLVE_LEVEL, 52, BISHARP
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 5, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Cutter → similar move
+	learnset 10, METAL_CLAW
+	learnset 15, TAUNT ; Torment → similar move
+	learnset 20, SCARY_FACE_STRING_SHOT
+	learnset 25, FEINT_ATTACK ; Assurance → similar move
+	learnset 30, FAKE_TEARS_METAL_SOUND ; Metal Sound
+	learnset 35, SLASH
+	learnset 40, NIGHT_SLASH
+	learnset 45, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense
+	learnset 50, REVERSAL ; Retaliate → similar move
+	learnset 55, IRON_HEAD_HYPER_FANG
+	learnset 60, SWORDS_DANCE
+	learnset 65, X_SCISSOR ; Guillotine → TM move
+
+	evos_attacks Bisharp
+	evo_data EVOLVE_HOLDING, KINGS_ROCK, TR_ANYTIME, KINGAMBIT ; Leader's Crest → King's Rock
+	learnset 1, COUNTER ; Metal Burst → similar move
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 1, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Cutter → similar move
+	learnset 1, METAL_CLAW
+	learnset 15, TAUNT ; Torment → similar move
+	learnset 20, SCARY_FACE_STRING_SHOT
+	learnset 25, FEINT_ATTACK ; Assurance → similar move
+	learnset 30, FAKE_TEARS_METAL_SOUND ; Metal Sound
+	learnset 35, SLASH
+	learnset 40, NIGHT_SLASH
+	learnset 45, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense
+	learnset 50, REVERSAL ; Retaliate → similar move
+	learnset 53, OCTAZOOKA_MIRROR_SHOT ; Throat Chop (TR move)
+	learnset 57, IRON_HEAD_HYPER_FANG
+	learnset 64, SWORDS_DANCE
+	learnset 71, X_SCISSOR ; Guillotine → TM move
+
+	evos_attacks Kingambit
+	learnset 1, RAGE ; Kowtow Cleave (shares its slot); evolution move
+	learnset 1, COUNTER ; Metal Burst → similar move
+	learnset 1, TACKLE_SCRATCH
+	learnset 1, LEER
+	learnset 1, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Cutter → similar move
+	learnset 1, METAL_CLAW
+	learnset 15, TAUNT ; Torment → similar move
+	learnset 20, SCARY_FACE_STRING_SHOT
+	learnset 25, FEINT_ATTACK ; Assurance → similar move
+	learnset 30, FAKE_TEARS_METAL_SOUND ; Metal Sound
+	learnset 35, SLASH
+	learnset 40, NIGHT_SLASH
+	learnset 45, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense
+	learnset 50, REVERSAL ; Retaliate → similar move
+	learnset 53, OCTAZOOKA_MIRROR_SHOT ; Throat Chop (TR move)
+	learnset 57, IRON_HEAD_HYPER_FANG
+	learnset 64, SWORDS_DANCE
+	learnset 71, X_SCISSOR ; Guillotine → TM move
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

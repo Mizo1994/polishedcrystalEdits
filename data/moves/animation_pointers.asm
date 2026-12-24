@@ -421,6 +421,7 @@ endc
 	fardw2 BattleAnim2_Seance
 	fardw2 BattleAnim2_SeanceDrain
 	fardw2 BattleAnim2_MagusRobe
+	fardw2 BattleAnim2_KowtowCleave
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn

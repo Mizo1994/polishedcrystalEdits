@@ -502,4 +502,7 @@ PokemonNames::
 	rawchar "Draceon@@@"
 	rawchar "Carvanha@@"
 	rawchar "Sharpedo@@"
+	rawchar "Pawniard@@"
+	rawchar "Bisharp@@@"
+	rawchar "Kingambit@"
 	assert_table_length NUM_SPECIES + 1

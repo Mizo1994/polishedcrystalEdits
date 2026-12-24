@@ -1909,6 +1909,12 @@ NotifyPressure:
 	cont "pressure!"
 	prompt
 
+NotifySupremeOverlord:
+	text "<USER>"
+	line "gained strength"
+	cont "from the fallen!"
+	prompt
+
 NotifyMoldBreaker:
 	text "<USER>"
 	line "breaks the mold!"

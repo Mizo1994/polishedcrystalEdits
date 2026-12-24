@@ -61,6 +61,7 @@ BattleEntryAbilities:
 	dbw HARBINGER, HarbingerAbility
 	dbw CLOUD_NINE, CloudNineAbility
 	dbw PRESSURE, PressureAbility
+	dbw SUPREME_OVERLORD, SupremeOverlordEntryAbility
 	dbw MOLD_BREAKER, MoldBreakerAbility
 	dbw NEUTRALIZING_GAS, NeutralizingGasAbility
 	dbw SCREEN_CLEANER, ScreenCleanerAbility
@@ -86,6 +87,12 @@ CloudNineAbility:
 	jr NotificationAbilities
 PressureAbility:
 	ld hl, NotifyPressure
+	jr NotificationAbilities
+SupremeOverlordEntryAbility:
+; Only announced if it does something
+	call CountUserFaintedAllies
+	ret z
+	ld hl, NotifySupremeOverlord
 	jr NotificationAbilities
 MoldBreakerAbility:
 	ld hl, NotifyMoldBreaker
@@ -1928,6 +1935,7 @@ OffensiveDamageAbilities:
 	dbw SHARPNESS, SharpnessAbility
 	dbw STRONG_JAW, StrongJawAbility
 	dbw PUNK_ROCK, PunkRockAbility
+	dbw SUPREME_OVERLORD, SupremeOverlordAbility
 	dbw -1, -1
 
 DefensiveDamageAbilities:
@@ -2046,6 +2054,61 @@ TypeDependentAbility:
 	ret nz
 	ln a, 3, 2 ; x1.5
 	jmp MultiplyAndDivide
+
+SupremeOverlordAbility:
+; +10% damage for each fainted ally, up to +50%
+	call CountUserFaintedAllies
+	ret z
+	add 10
+	swap a
+	or 10 ; x1.1 to x1.5
+	jmp MultiplyAndDivide
+
+CountUserFaintedAllies:
+; Returns a = fainted Pokemon in the user's party (0 to 5), without Eggs.
+; Returns z if there are none, as for wild Pokemon. Preserves bc and de.
+	push bc
+	push de
+	ld hl, wPartyMon1HP
+	ld a, [wPartyCount]
+	ld d, a
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_party
+	ld a, [wBattleMode]
+	dec a
+	jr z, .done ; wild
+	ld hl, wOTPartyMon1HP
+	ld a, [wOTPartyCount]
+	ld d, a
+.got_party
+	ld e, 0
+.loop
+	ld a, [hli]
+	or [hl]
+	jr nz, .next
+	push hl
+	ld bc, MON_IS_EGG - (MON_HP + 1)
+	add hl, bc
+	ld a, [hl]
+	pop hl
+	and IS_EGG_MASK
+	jr nz, .next
+	inc e
+.next
+	ld bc, PARTYMON_STRUCT_LENGTH - 1
+	add hl, bc
+	dec d
+	jr nz, .loop
+	ld a, e
+	cp 5
+	jr c, .done
+	ld a, 5
+.done
+	pop de
+	pop bc
+	and a
+	ret
 
 RivalryAbility:
 ; 100% damage if either mon is genderless, 125% if same gender, 75% if opposite
@@ -2212,7 +2275,8 @@ INCLUDE "data/moves/punching_moves.asm"
 SharpnessAbility:
 ; 150% damage for slicing moves (and Leech Life's slot for BitterBladeUsers,
 ; Stomp's for DireClawUsers, Crabhammer's for AquaCutterUsers, Acid's for
-; AirCutterUsers, Drill Peck's for LeafBladeUsers)
+; AirCutterUsers, Drill Peck's for LeafBladeUsers, Rage's for
+; KowtowCleaveUsers)
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	ld hl, BitterBladeUsers
@@ -2226,6 +2290,9 @@ SharpnessAbility:
 	jr z, .check_users
 	ld hl, AirCutterUsers
 	cp ACID
+	jr z, .check_users
+	ld hl, KowtowCleaveUsers
+	cp RAGE
 	jr z, .check_users
 	ld hl, LeafBladeUsers
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL

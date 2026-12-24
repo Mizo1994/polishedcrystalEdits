@@ -501,6 +501,9 @@ BitmasksPointers:
 	dw DraconeonBitmasks
 	dw CarvanhaBitmasks
 	dw SharpedoBitmasks
+	dw PawniardBitmasks
+	dw BisharpBitmasks
+	dw KingambitBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

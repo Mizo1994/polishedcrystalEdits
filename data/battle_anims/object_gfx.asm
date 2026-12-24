@@ -7,6 +7,13 @@ MACRO battleanimgfx
 	endc
 ENDM
 
+MACRO battleanimgfx2
+; for graphics in the second bank, marked by bit 15 (see LoadBattleAnimGFX)
+	db \1 ; # tiles
+	assert BANK(\2) == BANK("Battle Anim Graphics 2")
+	dw (\2) | (1 << 15)
+ENDM
+
 AnimObjGFX:
 ; entries correspond to ANIM_GFX_* constants
 	table_width 3
@@ -127,6 +134,7 @@ AnimObjGFX:
 	battleanimgfx 14, AnimObjArcaneBloomGFX
 	battleanimgfx 16, AnimObjLaughingGasGFX ; only the last 3, which BATTLEANIMFRAMESET_5A draws
 	battleanimgfx  8, AnimObjSeanceGhostGFX
+	battleanimgfx2 18, AnimObjEvilEyesGFX
 	assert_table_length NUM_ANIM_GFX + 1
 
 AnimBallObjGFX:

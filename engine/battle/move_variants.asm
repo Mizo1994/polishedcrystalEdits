@@ -114,6 +114,7 @@ INCLUDE "data/pokemon/electroweb_users.asm"
 INCLUDE "data/pokemon/aromatherapy_users.asm"
 INCLUDE "data/pokemon/magus_robe_users.asm"
 INCLUDE "data/pokemon/flower_trick_users.asm"
+INCLUDE "data/pokemon/kowtow_cleave_users.asm"
 INCLUDE "data/pokemon/sparkling_aria_users.asm"
 INCLUDE "data/pokemon/drum_beating_users.asm"
 INCLUDE "data/pokemon/water_shuriken_users.asm"
@@ -621,15 +622,8 @@ CheckUserIsDireClawUser::
 ; Carry if the Pokemon using the current move is a Dire Claw user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, DireClawUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckDireClawSleep::
 ; Carry if the current move is Stomp's slot used as Dire Claw (its three-way
@@ -645,43 +639,22 @@ CheckUserIsPinMissileUser::
 ; Carry if the Pokemon using the current move is a Pin Missile user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, PinMissileUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsDrumBeatingUser::
 ; Carry if the Pokemon using the current move is a Drum Beating user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, DrumBeatingUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsFlowerTrickUser::
 ; Carry if the Pokemon using the current move is a Flower Trick user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, FlowerTrickUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 AdjustLoadedMoveStruct::
 ; Apply AdjustBattleMoveType to a move struct that was just loaded with
@@ -849,6 +822,9 @@ AdjustBattleMoveType:
 	ld a, [wNamedObjectIndex]
 	cp FEINT_ATTACK
 	call z, .FlowerTrick
+	ld a, [wNamedObjectIndex]
+	cp RAGE
+	call z, .KowtowCleave
 	ld a, [wNamedObjectIndex]
 	cp OCTAZOOKA_MIRROR_SHOT
 	call z, .ThroatChop
@@ -1503,6 +1479,13 @@ AdjustBattleMoveType:
 	pop de
 	ret
 
+.KowtowCleave:
+; Rage's slot used as Kowtow Cleave: stronger, and never misses instead of raising
+; a stat.
+	push de
+	lb de, EFFECT_ALWAYS_HIT, KOWTOW_CLEAVE_POWER
+	jp .SetEffectAndPower
+
 .ThroatChop:
 ; Octazooka's slot used as Throat Chop (the Dark-type variant): a stronger,
 ; physical move that stops the target from using sound moves.
@@ -1943,6 +1926,9 @@ MoveStatVariants:
 	db FEINT_ATTACK
 	dw FlowerTrickUsers
 	db GRASS, 0
+	db RAGE
+	dw KowtowCleaveUsers
+	db DARK, -1
 	db BUG_BUZZ
 	dw SparklingAriaUsers
 	db WATER, 0
@@ -2676,28 +2662,14 @@ CheckUserMoveIsBulletVariant::
 CheckUserIsLeafBladeUser::
 ; Carry if the user's Drill Peck is Leaf Blade. Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, LeafBladeUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsAquaCutterUser::
 ; Carry if the user's Crabhammer is Aqua Cutter. Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, AquaCutterUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsStoneAxeUser::
 ; Carry if the user's Ceaseless Edge is Stone Axe (sets Stealth Rock).
@@ -2708,15 +2680,8 @@ CheckUserIsStoneAxeUser::
 CheckUserIsNightShadeUser::
 ; Carry if the user's Seismic Toss is Night Shade. Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, NightShadeUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 CheckUserIsAromatherapyUser::
 ; Carry if the user's Heal Bell is Aromatherapy.
@@ -3369,6 +3334,9 @@ GetTempMonMovePower::
 	cp FEINT_ATTACK
 	ld b, FLOWER_TRICK_POWER
 	jp z, .variant
+	cp RAGE
+	ld b, KOWTOW_CLEAVE_POWER
+	jp z, .variant
 	cp ICICLE_SPEAR
 	ld b, WATER_SHURIKEN_POWER
 	jp z, .variant
@@ -3884,6 +3852,8 @@ MoveNameVariants:
 	dw MagusRobeUsers, .MagusRobe
 	db FEINT_ATTACK
 	dw FlowerTrickUsers, .FlowerTrick
+	db RAGE
+	dw KowtowCleaveUsers, .KowtowCleave
 	db BUG_BUZZ
 	dw SparklingAriaUsers, .SparklingAria
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
@@ -3941,6 +3911,7 @@ MoveNameVariants:
 .RagingBull:  db "Raging Bull@"
 .PlasmaFists: db "PlasmaFists@"
 .FlowerTrick: db "FlowerTrick@"
+.KowtowCleave: db "KowtowCleave@"
 .SparklingAria: db "Sparkle Aria@"
 .DrumBeating: db "Drum Beating@"
 .WaterShuriken: db "Water Star@" ; shown under this name
@@ -4082,15 +4053,8 @@ CheckUserIsMeteorShowerUser::
 ; Carry if the Pokemon that cast (or is applying) Future Sight is a Meteor
 ; Shower user. Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	call GetMoveUserSpeciesForm
 	ld hl, MeteorShowerUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jmp _CheckMoveUserInList
 
 GetDigFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Dig, 1 Phantom Force, 2 Dive.
@@ -4560,6 +4524,11 @@ GetFakeOutFormIndex::
 GetFeintAttackFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Feint Attack, 1 Flower Trick.
 	ld hl, FlowerTrickUsers
+	jmp GetListMovesFormIndex
+
+GetRageFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Rage, 1 Kowtow Cleave.
+	ld hl, KowtowCleaveUsers
 	jmp GetListMovesFormIndex
 
 GetBugBuzzFormIndex::
@@ -5179,6 +5148,10 @@ CheckBattleAnimSubstitution::
 	cp FEINT_ATTACK
 	ld de, ANIM_FLOWER_TRICK
 	ld hl, FlowerTrickUsers
+	jp z, .check_species_list
+	cp RAGE
+	ld de, ANIM_KOWTOW_CLEAVE
+	ld hl, KowtowCleaveUsers
 	jp z, .check_species_list
 	cp ICICLE_SPEAR
 	ld de, ANIM_WATER_SHURIKEN

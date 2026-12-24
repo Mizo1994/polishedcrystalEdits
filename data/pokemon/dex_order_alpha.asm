@@ -40,6 +40,7 @@ AlphabeticalPokedexOrder:
 	dp BELLSPROUT
 	dp BERGMITE
 	dp BEWEAR
+	dp BISHARP
 	dp BLASTOISE
 	dp BLAZIKEN
 	dp BLISSEY
@@ -222,6 +223,7 @@ AlphabeticalPokedexOrder:
 	dp KADABRA
 	dp KAKUNA
 	dp KANGASKHAN
+	dp KINGAMBIT
 	dp KINGDRA
 	dp KINGLER
 	dp KIRLIA
@@ -321,6 +323,7 @@ AlphabeticalPokedexOrder:
 	dp PAWMI
 	dp PAWMO
 	dp PAWMOT
+	dp PAWNIARD
 	dp PERRSERKER
 	dp PERSIAN
 	dp PETILIL

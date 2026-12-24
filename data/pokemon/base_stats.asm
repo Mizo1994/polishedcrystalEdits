@@ -549,6 +549,9 @@ INCLUDE "data/pokemon/base_stats/greninja.asm"
 INCLUDE "data/pokemon/base_stats/draconeon.asm"
 INCLUDE "data/pokemon/base_stats/carvanha.asm"
 INCLUDE "data/pokemon/base_stats/sharpedo.asm"
+INCLUDE "data/pokemon/base_stats/pawniard.asm"
+INCLUDE "data/pokemon/base_stats/bisharp.asm"
+INCLUDE "data/pokemon/base_stats/kingambit.asm"
 
 ; variant forms
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red

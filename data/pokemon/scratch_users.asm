@@ -64,4 +64,7 @@ ScratchUsers:
 	dp GROOKEY
 	dp THWACKEY
 	dp RILLABOOM
+	dp PAWNIARD
+	dp BISHARP
+	dp KINGAMBIT
 	dw 0
