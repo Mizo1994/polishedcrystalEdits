@@ -505,4 +505,9 @@ NewPokedexOrder:
 	dp BISHARP
 	dp KINGAMBIT
 	dp ORICORIO
+	dp TURTONATOR
+	dp DRAMPA
+	dp ZIGZAGOON
+	dp LINOONE
+	dp OBSTAGOON
 	assert_table_length NUM_POKEMON

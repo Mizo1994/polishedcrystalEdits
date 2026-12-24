@@ -553,6 +553,11 @@ INCLUDE "data/pokemon/base_stats/pawniard.asm"
 INCLUDE "data/pokemon/base_stats/bisharp.asm"
 INCLUDE "data/pokemon/base_stats/kingambit.asm"
 INCLUDE "data/pokemon/base_stats/oricorio.asm"
+INCLUDE "data/pokemon/base_stats/turtonator.asm"
+INCLUDE "data/pokemon/base_stats/drampa.asm"
+INCLUDE "data/pokemon/base_stats/zigzagoon.asm"
+INCLUDE "data/pokemon/base_stats/linoone.asm"
+INCLUDE "data/pokemon/base_stats/obstagoon.asm"
 
 ; variant forms
 INCLUDE "data/pokemon/base_stats/gyarados.asm" ; red

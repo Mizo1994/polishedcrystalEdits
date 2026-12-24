@@ -512,4 +512,9 @@ PokemonCries::
 	mon_cry CRY_AMPHAROS,      $080,   $100 ; Bisharp
 	mon_cry CRY_AMPHAROS,      -$140,  $1a0 ; Kingambit
 	mon_cry CRY_NATU,           $0a0,   $0c0 ; Oricorio
+	mon_cry CRY_MAGCARGO,      -$080,  $100 ; Turtonator
+	mon_cry CRY_LAPRAS,        -$100,  $140 ; Drampa
+	mon_cry CRY_SENTRET,       $040,   $090 ; Zigzagoon
+	mon_cry CRY_SENTRET,       -$060,  $0f0 ; Linoone
+	mon_cry CRY_MIGHTYENA,     -$040,  $120 ; Obstagoon
 	assert_table_length NUM_SPECIES

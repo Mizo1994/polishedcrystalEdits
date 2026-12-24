@@ -622,6 +622,7 @@ ENDM
 .BackpicPalettePointers:
 	backpic_palette LittenPalettes, LittenBackpicPalettes
 	backpic_palette MetagrossPalettes, MetagrossBackpicPalettes
+	backpic_palette DrampaPalettes, DrampaBackpicPalettes
 	dw 0
 else
 	ret

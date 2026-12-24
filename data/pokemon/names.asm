@@ -506,4 +506,9 @@ PokemonNames::
 	rawchar "Bisharp@@@"
 	rawchar "Kingambit@"
 	rawchar "Oricorio@@"
+	rawchar "Turtonator"
+	rawchar "Drampa@@@@"
+	rawchar "Zigzagoon@"
+	rawchar "Linoone@@@"
+	rawchar "Obstagoon@"
 	assert_table_length NUM_SPECIES + 1

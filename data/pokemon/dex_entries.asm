@@ -5717,6 +5717,56 @@ OricorioPokedexEntry::
 	next "that flare up as"
 	next "the tempo climbs.@"
 
+SECTION "TurtonatorPokedexEntry", ROMX
+TurtonatorPokedexEntry::
+	db "Turtle@"
+	text "The shell on its"
+	next "back is packed"
+	next "with explosives."
+	page "If struck there,"
+	next "it sets off a"
+	next "mighty blast.@"
+
+SECTION "DrampaPokedexEntry", ROMX
+DrampaPokedexEntry::
+	db "Placid@"
+	text "It is gentle and"
+	next "loves children."
+	next "It will play with"
+	page "them in towns, but"
+	next "burns the homes of"
+	next "any who bully.@"
+
+SECTION "ZigzagoonPokedexEntry", ROMX
+ZigzagoonPokedexEntry::
+	db "Raccoon@"
+	text "Its restless gait"
+	next "sends it running"
+	next "in zigzags. It"
+	page "picks fights with"
+	next "anyone it meets,"
+	next "for the thrill.@"
+
+SECTION "LinoonePokedexEntry", ROMX
+LinoonePokedexEntry::
+	db "Rushing@"
+	text "It charges foes at"
+	next "over 60 mph and"
+	next "strikes like a"
+	page "missile. It is so"
+	next "bold it will take"
+	next "on any foe.@"
+
+SECTION "ObstagoonPokedexEntry", ROMX
+ObstagoonPokedexEntry::
+	db "Blocking@"
+	text "It crosses its"
+	next "arms and lets out"
+	next "a roar to daunt"
+	page "its foes. No blow"
+	next "gets past its"
+	next "sturdy guard.@"
+
 SECTION "OricorioPomPomPokedexEntry", ROMX
 OricorioPomPomPokedexEntry::
 	db "Dancing@"

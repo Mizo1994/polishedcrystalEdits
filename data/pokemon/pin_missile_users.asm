@@ -23,6 +23,9 @@ PinMissileUsers:
 	dp VENIPEDE ; egg move
 	dp WHIRLIPEDE
 	dp SCOLIPEDE
+	dp ZIGZAGOON
+	dp LINOONE
+	dp OBSTAGOON
 	dw 0
 
 TailSlapUsers:

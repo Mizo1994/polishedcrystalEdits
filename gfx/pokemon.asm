@@ -2954,6 +2954,36 @@ OricorioFrontpic: INCBIN "gfx/pokemon/oricorio/front.animated.2bpp.lzp"
 OricorioBackpic:  INCBIN "gfx/pokemon/oricorio/back.2bpp.lzp"
 OricorioFrames:   INCLUDE "gfx/pokemon/oricorio/frames.asm"
 
+SECTION "Turtonator Pics", ROMX
+TurtonatorFrontpic: INCBIN "gfx/pokemon/turtonator/front.animated.2bpp.lzp"
+TurtonatorBackpic:  INCBIN "gfx/pokemon/turtonator/back.2bpp.lzp"
+TurtonatorFrames:   INCLUDE "gfx/pokemon/turtonator/frames.asm"
+
+SECTION "Drampa Pics", ROMX
+DrampaFrontpic: INCBIN "gfx/pokemon/drampa/front.animated.2bpp.lzp"
+DrampaBackpic:  INCBIN "gfx/pokemon/drampa/back.2bpp.lzp"
+DrampaFrames:   INCLUDE "gfx/pokemon/drampa/frames.asm"
+
+SECTION "Zigzagoon Pics", ROMX
+ZigzagoonFrontpic: INCBIN "gfx/pokemon/zigzagoon/front.animated.2bpp.lzp"
+ZigzagoonBackpic:  INCBIN "gfx/pokemon/zigzagoon/back.2bpp.lzp"
+ZigzagoonFrames:   INCLUDE "gfx/pokemon/zigzagoon/frames.asm"
+
+SECTION "Linoone Pics", ROMX
+LinooneFrontpic: INCBIN "gfx/pokemon/linoone/front.animated.2bpp.lzp"
+LinooneBackpic:  INCBIN "gfx/pokemon/linoone/back.2bpp.lzp"
+LinooneFrames:   INCLUDE "gfx/pokemon/linoone/frames.asm"
+
+SECTION "Obstagoon Pics", ROMX
+ObstagoonFrontpic: INCBIN "gfx/pokemon/obstagoon/front.animated.2bpp.lzp"
+ObstagoonBackpic:  INCBIN "gfx/pokemon/obstagoon/back.2bpp.lzp"
+ObstagoonFrames:   INCLUDE "gfx/pokemon/obstagoon/frames.asm"
+
+SECTION "Shiny Alola Pics", ROMX
+; These use other colors than the normal pics, but the same animated tiles.
+TurtonatorShinyFrontpic:: INCBIN "gfx/pokemon/turtonator_shiny/front.animated.2bpp.lzp"
+DrampaShinyFrontpic::     INCBIN "gfx/pokemon/drampa_shiny/front.animated.2bpp.lzp"
+
 SECTION "OricorioPomPom Pics", ROMX
 OricorioPomPomFrontpic: INCBIN "gfx/pokemon/oricorio_pom_pom/front.animated.2bpp.lzp"
 OricorioPomPomBackpic:  INCBIN "gfx/pokemon/oricorio_pom_pom/back.2bpp.lzp"

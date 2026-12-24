@@ -509,6 +509,11 @@ MiniIconPointers:
 	mini_icon Bisharp
 	mini_icon Kingambit
 	mini_icon Oricorio
+	mini_icon Turtonator
+	mini_icon Drampa
+	mini_icon Zigzagoon
+	mini_icon Linoone
+	mini_icon Obstagoon
 	assert_table_length NUM_SPECIES
 
 	mini_icon UnownB

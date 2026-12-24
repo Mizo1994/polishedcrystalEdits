@@ -509,6 +509,11 @@ PokemonPicPointers::
 	pics Bisharp
 	pics Kingambit
 	pics Oricorio
+	pics Turtonator
+	pics Drampa
+	pics Zigzagoon
+	pics Linoone
+	pics Obstagoon
 	assert_table_length NUM_SPECIES
 
 	pics UnownB

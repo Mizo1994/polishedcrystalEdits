@@ -20,4 +20,5 @@ GlareUsers:
 	dp SPINARAK
 	dp VIKAVOLT
 	dp SEVIPER
+	dp DRAMPA
 	dw 0

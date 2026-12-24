@@ -512,6 +512,11 @@ PokemonBodyData:
 	body_data  16,  700, BIPEDAL,      RED    ; BISHARP
 	body_data  20, 1200, BIPEDAL,      BLACK  ; KINGAMBIT
 	body_data   6,   34, WINGS,        RED    ; ORICORIO
+	body_data  20, 2120, BIPEDAL_TAIL, RED    ; TURTONATOR
+	body_data  30, 1850, SERPENTINE,   WHITE  ; DRAMPA
+	body_data   4,  175, QUADRUPED,    WHITE  ; ZIGZAGOON
+	body_data   5,  325, QUADRUPED,    WHITE  ; LINOONE
+	body_data  16,  460, BIPEDAL_TAIL, GRAY   ; OBSTAGOON
 	assert_table_length NUM_SPECIES
 
 	body_data  65, 2350, SERPENTINE,   RED    ; GYARADOS (GYARADOS_RED_FORM)

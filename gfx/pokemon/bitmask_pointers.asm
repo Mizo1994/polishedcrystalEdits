@@ -505,6 +505,11 @@ BitmasksPointers:
 	dw BisharpBitmasks
 	dw KingambitBitmasks
 	dw OricorioBitmasks
+	dw TurtonatorBitmasks
+	dw DrampaBitmasks
+	dw ZigzagoonBitmasks
+	dw LinooneBitmasks
+	dw ObstagoonBitmasks
 	assert_table_length NUM_SPECIES
 
 	dw UnownBBitmasks

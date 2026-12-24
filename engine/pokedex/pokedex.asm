@@ -337,7 +337,12 @@ Pokedex_SwitchNormalOrShinyPaletteAndUpdate:
 	call Pokedex_SetPicExtraColors
 	; Only these have a different pic when they're shiny.
 	ld a, [wCurPartySpecies]
+	; (Another species with the same low byte would just reload the same pic.)
 	cp LOW(METAGROSS)
+	jr z, .reload_pic
+	cp LOW(TURTONATOR)
+	jr z, .reload_pic
+	cp LOW(DRAMPA)
 	jr z, .reload_pic
 	cp LOW(PRIMARINA)
 	jr nz, Pokedex_GetMonIconPalette

@@ -1023,6 +1023,17 @@ INCLUDE "gfx/pokemon/kingambit/normal.pal"
 INCLUDE "gfx/pokemon/kingambit/shiny.pal"
 INCLUDE "gfx/pokemon/oricorio/normal.pal"
 INCLUDE "gfx/pokemon/oricorio/shiny.pal"
+INCLUDE "gfx/pokemon/turtonator/normal.pal"
+INCLUDE "gfx/pokemon/turtonator/shiny.pal"
+DrampaPalettes:
+INCLUDE "gfx/pokemon/drampa/normal.pal"
+INCLUDE "gfx/pokemon/drampa/shiny.pal"
+INCLUDE "gfx/pokemon/zigzagoon/normal.pal"
+INCLUDE "gfx/pokemon/zigzagoon/shiny.pal"
+INCLUDE "gfx/pokemon/linoone/normal.pal"
+INCLUDE "gfx/pokemon/linoone/shiny.pal"
+INCLUDE "gfx/pokemon/obstagoon/normal.pal"
+INCLUDE "gfx/pokemon/obstagoon/shiny.pal"
 	assert_table_length NUM_SPECIES + 1
 
 INCLUDE "gfx/pokemon/gyarados_red/normal.pal"
@@ -1191,7 +1202,7 @@ endc
 
 BackpicPalettes: ; see GetMonBackpicPalettePointer
 if DEF(MONOCHROME)
-rept 2
+rept 3
 	MONOCHROME_RGB_TWO
 	MONOCHROME_RGB_TWO
 endr
@@ -1202,4 +1213,7 @@ INCLUDE "gfx/pokemon/litten/back_shiny.pal"
 MetagrossBackpicPalettes:
 INCLUDE "gfx/pokemon/metagross/back_normal.pal"
 INCLUDE "gfx/pokemon/metagross/back_shiny.pal"
+DrampaBackpicPalettes:
+INCLUDE "gfx/pokemon/drampa/back_normal.pal"
+INCLUDE "gfx/pokemon/drampa/back_shiny.pal"
 endc

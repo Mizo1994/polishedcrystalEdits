@@ -13301,6 +13301,101 @@ endc
 	learnset 53, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Quiver Dance (new move)
 	learnset 56, TAILWIND ; new move
 
+	evos_attacks Turtonator
+	learnset 1, HAZE ; Smog → new move
+	learnset 1, TACKLE_SCRATCH
+	learnset 4, EMBER
+	learnset 8, PROTECT
+	learnset 12, ENDURE
+	learnset 16, REVERSAL ; Flail → similar move
+	learnset 20, FIRE_SPIN_INFESTATION ; Incinerate → egg move
+	learnset 24, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense
+	learnset 28, DRAGON_PULSE_POLLEN_PUFF
+	learnset 32, BODY_SLAM
+	learnset 36, FLAMETHROWER
+	learnset 40, COUNTER ; Shell Trap → similar move
+	learnset 44, SHELL_SMASH
+	learnset 48, OVERHEAT_LEAF_DRACO ; Overheat
+	learnset 52, EXPLOSION
+	learnset 56, FOUL_PLAY ; Body Press (TR move)
+
+	evos_attacks Drampa
+	learnset 1, DISARM_VOICE ; Echoed Voice → similar move
+	learnset 1, GROWL ; Play Nice → similar move
+	learnset 5, GUST ; Twister → new move
+	learnset 10, PROTECT
+	learnset 15, THUNDER_WAVE_GLARE_STUN_SPORE ; Glare
+	learnset 20, SAFEGUARD
+	learnset 25, DRAGONBREATH
+	learnset 30, EXTRASENSORY
+	learnset 35, DRAGON_PULSE_POLLEN_PUFF
+	learnset 40, LIGHT_SCREEN
+	learnset 45, FLY
+	learnset 50, HYPER_VOICE
+	learnset 55, OUTRAGE
+	learnset 60, OVERHEAT_LEAF_DRACO ; Draco Meteor (tutor move)
+
+	evos_attacks Zigzagoon ; the Galarian form
+	evo_data EVOLVE_LEVEL, 20, LINOONE
+	learnset 1, LEER
+	learnset 1, TACKLE_SCRATCH
+	learnset 3, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
+	learnset 6, LICK
+	learnset 9, SNARL
+	learnset 12, HEADBUTT
+	learnset 15, CHARM ; Baby-Doll Eyes → similar move
+	learnset 18, DOUBLE_SLAP_PIN_MISSILE ; Pin Missile
+	learnset 21, REST
+	learnset 24, BODY_SLAM ; Take Down → similar move
+	learnset 27, SCARY_FACE_STRING_SHOT ; Scary Face
+	learnset 30, COUNTER
+	learnset 33, TAUNT
+	learnset 36, DOUBLE_EDGE
+
+	evos_attacks Linoone ; the Galarian form
+	evo_data EVOLVE_LEVEL, 35, OBSTAGOON ; at any time of day
+	learnset 1, NIGHT_SLASH ; evolution move
+	learnset 1, TRICK ; Switcheroo → similar move
+	learnset 1, DOUBLE_SLAP_PIN_MISSILE ; Pin Missile
+	learnset 1, CHARM ; Baby-Doll Eyes → similar move
+	learnset 1, LEER
+	learnset 1, TACKLE_SCRATCH
+	learnset 3, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
+	learnset 6, LICK
+	learnset 9, SNARL
+	learnset 12, HEADBUTT
+	learnset 15, HONE_CLAWS
+	learnset 18, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes
+	learnset 23, REST
+	learnset 28, BODY_SLAM ; Take Down → similar move
+	learnset 33, SCARY_FACE_STRING_SHOT ; Scary Face
+	learnset 38, COUNTER
+	learnset 43, TAUNT
+	learnset 48, DOUBLE_EDGE
+
+	evos_attacks Obstagoon
+	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR ; evolution move; Obstruct → Iron Defense (TR move)
+	learnset 1, CROSS_CHOP
+	learnset 1, NIGHT_SLASH
+	learnset 1, TRICK ; Switcheroo → similar move
+	learnset 1, DOUBLE_SLAP_PIN_MISSILE ; Pin Missile
+	learnset 1, CHARM ; Baby-Doll Eyes → similar move
+	learnset 1, LEER
+	learnset 1, TACKLE_SCRATCH
+	learnset 3, MUD_SLAP_TWIN_BEAM ; Sand Attack → similar move
+	learnset 6, LICK
+	learnset 9, SNARL
+	learnset 12, HEADBUTT
+	learnset 15, HONE_CLAWS
+	learnset 18, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes
+	learnset 23, REST
+	learnset 28, BODY_SLAM ; Take Down → similar move
+	learnset 35, SCARY_FACE_STRING_SHOT ; Scary Face
+	learnset 42, COUNTER
+	learnset 49, TAUNT
+	learnset 56, DOUBLE_EDGE
+	learnset 63, CLOSE_COMBAT ; Submission → TR move
+
 	; Also terminates previous mon's learnset
 	EggEvosAttacks:
 	db -1 ; no more evolutions

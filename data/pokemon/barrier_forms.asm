@@ -85,6 +85,8 @@ IronDefenseUsers:
 	dp PAWNIARD
 	dp BISHARP
 	dp KINGAMBIT
+	dp TURTONATOR
+	dp OBSTAGOON
 	dw 0
 
 AcidArmorUsers:

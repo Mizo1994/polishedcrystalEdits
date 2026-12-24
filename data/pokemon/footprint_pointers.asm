@@ -506,6 +506,11 @@ FootprintPointers::
 	fardw KleavorFootprint
 	fardw KleavorFootprint
 	fardw PidgeyFootprint
+	fardw TorkoalFootprint
+	fardw DragoniteFootprint
+	fardw SentretFootprint
+	fardw FurretFootprint
+	fardw UrsaringFootprint
 	assert_table_length NUM_SPECIES
 
 	fardw GyaradosFootprint

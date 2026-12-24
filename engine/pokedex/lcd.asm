@@ -354,10 +354,12 @@ StackDexGraphics:
 	rst CopyBytes
 	ld a, CGB_TRAINER_OR_MON_FRONTPIC_PALS
 	call GetCGBLayout
-	; The dex always loads the normal pic, but a shiny Metagross has another one.
-	ld a, [wCurPartySpecies]
-	cp LOW(METAGROSS)
-	jr z, .no_extra_colors
+	; The dex always loads the normal pic, but some shiny mons have another one.
+	ld b, 0
+	farcall GetShinyFrontpicPointer
+	ld a, b
+	and a
+	jr nz, .no_extra_colors
 	ld hl, wBGPals1
 	ld de, wBGPals1 palette 1
 	ld bc, 1 palettes
