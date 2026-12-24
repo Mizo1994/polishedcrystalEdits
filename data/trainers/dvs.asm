@@ -191,4 +191,6 @@ TrainerClassDVsAndPersonality:
 	db 252, PERFECT_DVS,   FEMALE ; model_girl8
 	db 252, PERFECT_DVS,   MALE   ; model_boy9
 	db 252, PERFECT_DVS,   FEMALE ; model_girl9
+	db 252, PERFECT_DVS,   MALE   ; model_boy10
+	db 252, PERFECT_DVS,   MALE   ; model_boy11
 	assert_table_length NUM_TRAINER_CLASSES

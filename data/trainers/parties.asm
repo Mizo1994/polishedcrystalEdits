@@ -14636,3 +14636,9 @@ ModelBoy9Group:
 
 ModelGirl9Group:
 	def_trainer_class MODEL_GIRL9
+
+ModelBoy10Group:
+	def_trainer_class MODEL_BOY10
+
+ModelBoy11Group:
+	def_trainer_class MODEL_BOY11

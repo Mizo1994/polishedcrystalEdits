@@ -5,7 +5,7 @@ DefaultPlayerNames:
 	rawchar "Crys@@@@", 0, 0, 0 ; PLAYER_ENBY
 	rawchar "Krys@@@@", 0, 0, 0 ; PLAYER_BETA
 	rawchar "Dawn@@@@", 0, 0, 0 ; PLAYER_DAWN
-	rept NUM_PLAYER_MODELS / 2 - 3
+	rept NUM_PLAYER_MODELS / 2 - 4
 		rawchar "Chris@@@", 0, 0, 0 ; PLAYER_MODEL_BOY*
 		rawchar "Kris@@@@", 0, 0, 0 ; PLAYER_MODEL_GIRL*
 	endr
@@ -15,4 +15,6 @@ DefaultPlayerNames:
 	rawchar "Kris@@@@", 0, 0, 0 ; PLAYER_MODEL_GIRL8
 	rawchar "Chris@@@", 0, 0, 0 ; PLAYER_MODEL_BOY9
 	rawchar "Kris@@@@", 0, 0, 0 ; PLAYER_MODEL_GIRL9
+	rawchar "Hilbert@", 0, 0, 0 ; PLAYER_MODEL_BOY10
+	rawchar "Nate@@@@", 0, 0, 0 ; PLAYER_MODEL_BOY11
 	assert_table_length NUM_PLAYER_GENDERS

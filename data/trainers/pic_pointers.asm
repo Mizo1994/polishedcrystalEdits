@@ -189,6 +189,8 @@ TrainerPicPointers::
 	dba ModelGirl8Pic
 	dba ModelBoy9Pic
 	dba ModelGirl9Pic
+	dba ModelBoy10Pic
+	dba ModelBoy11Pic
 	assert_table_length NUM_TRAINER_CLASSES
 	dba OmastarFossilPic
 	dba KabutopsFossilPic

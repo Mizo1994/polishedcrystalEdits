@@ -232,6 +232,8 @@ DEF FIRST_PLAYER_MODEL EQU const_value
 	const PLAYER_MODEL_GIRL8 ; 20 (the ponytail girl)
 	const PLAYER_MODEL_BOY9  ; 21 (the blue jacket boy)
 	const PLAYER_MODEL_GIRL9 ; 22 (the red-haired girl)
+	const PLAYER_MODEL_BOY10 ; 23 (Hilbert)
+	const PLAYER_MODEL_BOY11 ; 24 (the BW2 boy; even unlike the other boys)
 DEF NUM_PLAYER_GENDERS EQU const_value
 DEF NUM_PLAYER_MODELS EQU NUM_PLAYER_GENDERS - FIRST_PLAYER_MODEL
 

@@ -1272,6 +1272,8 @@ DEF BETA EQU __trainer_class__
 	trainerclass MODEL_GIRL8
 	trainerclass MODEL_BOY9
 	trainerclass MODEL_GIRL9
+	trainerclass MODEL_BOY10
+	trainerclass MODEL_BOY11
 
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1
 
