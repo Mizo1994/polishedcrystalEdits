@@ -86,8 +86,8 @@ MACRO player_gender_to_trainer_class
 	assert PLAYER_ENBY + 1 == JACKY
 	assert PLAYER_BETA + 1 == EUNA
 	assert PLAYER_DAWN + 1 == FIRST_PLAYER_MODEL
-	assert MODEL_BOY1 == HIKARI + 1 && MODEL_GIRL6 == HIKARI + NUM_PLAYER_MODELS
-	assert PLAYER_MODEL_GIRL6 == NUM_PLAYER_GENDERS - 1
+	assert MODEL_BOY1 == HIKARI + 1 && MODEL_BOY7 == HIKARI + NUM_PLAYER_MODELS
+	assert PLAYER_MODEL_BOY7 == NUM_PLAYER_GENDERS - 1
 	cp PLAYER_DAWN
 	jr nc, .new_character\@
 	inc a
@@ -107,9 +107,14 @@ MACRO player_gender_to_ow_pal
 	assert PLAYER_DAWN + 1 == FIRST_PLAYER_MODEL
 	cp PLAYER_DAWN
 	jr c, .done\@
-	ld a, PAL_OW_PINK
-	jr z, .done\@
+	jr z, .dawn\@
+	cp PLAYER_MODEL_BOY7
 	ld a, PAL_OW_BLUE ; Prism character models
+	jr nz, .done\@
+	ld a, PAL_OW_PURPLE
+	jr .done\@
+.dawn\@
+	ld a, PAL_OW_PINK
 .done\@
 ENDM
 
