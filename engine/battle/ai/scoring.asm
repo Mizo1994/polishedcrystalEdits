@@ -2649,6 +2649,8 @@ AIDamageCalc:
 	jr z, .multihit
 	cp EFFECT_DOUBLE_HIT
 	jr z, .doublehit
+	cp EFFECT_TRIPLE_KICK
+	jr z, .triplekick
 	cp EFFECT_GYRO_BALL
 	jr z, .gyro_ball
 	cp EFFECT_HIDDEN_POWER
@@ -2680,6 +2682,10 @@ AIDamageCalc:
 	inc b
 	jr z, .multihit_boost
 	ld b, 4
+	jr .multihit_boost
+.triplekick
+	; The kicks have 1x, 2x and 3x the base power
+	ld b, 6
 	jr .multihit_boost
 .doublehit
 	; Multiply base power by 2

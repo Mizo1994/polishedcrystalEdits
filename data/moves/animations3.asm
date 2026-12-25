@@ -35,3 +35,33 @@ BattleAnim3_ShadowSneak:
 	anim_wait 1
 	anim_clearobjs
 	anim_ret
+
+BattleAnim3_TripleKick:
+	; Double Kick's slot for Triple Kick users: every kick lands somewhere else, and
+	; harder than the one before.
+	anim_1gfx ANIM_GFX_HIT
+	anim_jumpif $1, .second
+	anim_jumpif $2, .third
+	anim_sound 0, 1, SFX_DOUBLE_KICK
+	anim_obj ANIM_OBJ_KICK, -14, 0,   6, 0, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_HIT_YFIX, -14, 0,   6, 0, $0
+	anim_wait 8
+	anim_ret
+
+.second
+	anim_sound 0, 1, SFX_DOUBLE_KICK
+	anim_obj ANIM_OBJ_KICK,  15, 0,   8, 0, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_HIT_YFIX,  15, 0,   8, 0, $0
+	anim_wait 8
+	anim_ret
+
+.third
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_KICK, -16, 4,   4, 0, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $14, $2, $0
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, -16, 4,   4, 0, $0
+	anim_wait 20
+	anim_ret

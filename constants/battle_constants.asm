@@ -106,6 +106,7 @@ DEF SHACKLE_SHOT_POWER     EQU 80 ; Crabhammer's slot
 DEF THROAT_CHOP_POWER      EQU 80 ; Octazooka's slot
 DEF WATER_SHURIKEN_POWER   EQU 15 ; Icicle Spear's slot
 DEF TAIL_SLAP_POWER        EQU 30 ; Double Slap's slot
+DEF TRIPLE_KICK_POWER      EQU 10 ; Double Kick's slot (first kick; the others add this again)
 DEF AIR_CUTTER_POWER       EQU 60 ; Acid's slot
 DEF ELECTROWEB_POWER       EQU 55 ; Mystic Fire's slot
 DEF EERIE_SPELL_POWER      EQU 80 ; Hydro Pump's slot

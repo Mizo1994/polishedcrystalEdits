@@ -2601,6 +2601,8 @@ BattleCommand_moveanimnosub:
 	jr z, .conversion
 	cp EFFECT_DOUBLE_HIT
 	jr z, .doublehit
+	cp EFFECT_TRIPLE_KICK
+	jr z, .triplekick ; sets its own animation parameter
 
 .normal_move
 	xor a
@@ -2630,6 +2632,7 @@ BattleCommand_moveanimnosub:
 	and 1
 	xor 1
 	ld [wBattleAnimParam], a
+.triplekick
 	ld a, [de]
 	dec a
 	push af
@@ -2702,12 +2705,10 @@ BattleCommand_failuretext:
 	inc hl
 	ld a, [hl]
 
-	cp EFFECT_MULTI_HIT
-	jr z, .multihit
-	cp EFFECT_DOUBLE_HIT
-	jmp nz, EndMoveEffect
+	sub EFFECT_DOUBLE_HIT
+	cp NUM_LOOPING_EFFECTS
+	jmp nc, EndMoveEffect
 
-.multihit
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVarAddr
 	res SUBSTATUS_IN_LOOP, [hl]
@@ -5059,10 +5060,9 @@ SelfInflictDamageToSubstitute:
 
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVarAddr
-	cp EFFECT_MULTI_HIT
-	jr z, .ok
-	cp EFFECT_DOUBLE_HIT
-	jr z, .ok
+	sub EFFECT_DOUBLE_HIT
+	cp NUM_LOOPING_EFFECTS
+	jr c, .ok
 	xor a
 	ld [hl], a
 .ok

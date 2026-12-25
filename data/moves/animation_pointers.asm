@@ -434,6 +434,7 @@ endc
 	fardw BattleAnim_Astonish
 	fardw BattleAnim_BranchPoke
 	fardw BattleAnim_Pound
+	fardw3 BattleAnim3_TripleKick
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
