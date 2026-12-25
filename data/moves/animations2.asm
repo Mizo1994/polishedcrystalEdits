@@ -1917,7 +1917,7 @@ BattleAnim2_WoodHammer:
 	anim_ret
 
 BattleAnim2_ArmorCannon:
-	; Armarouge glows as it charges its arm cannons, fires Hydro Pump's jet as a
+	; The user glows as it charges its arm cannons, fires Hydro Pump's jet as a
 	; stream of blazing shots, and the armor pieces burst into fiery explosions
 	; all over the target
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_FIRE

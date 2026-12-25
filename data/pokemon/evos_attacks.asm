@@ -7634,6 +7634,7 @@ evos_attacks Smeargle
 	learnset 53, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 55, FIRE_BLAST
 	learnset 62, HYPER_BEAM
+	learnset 68, HYDRO_PUMP_ARMOR_CANNON ; Armor Cannon
 
 	evos_attacks Togekiss
 	learnset 1, DISARM_VOICE ; evolution move
