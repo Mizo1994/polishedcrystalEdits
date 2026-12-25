@@ -217,19 +217,32 @@ LoadStorageSystem:
 	ld hl, sBackupNewBox1
 	ld de, sNewBox1
 	call CopyStorageSystem
+	ld hl, sBackupKeptBoxMons
+	ld de, sKeptBoxMons
+	call CopyKeptBoxMons
 
 	; Initialize allocation information.
 	farjp FlushStorageSystem
 
 SaveStorageSystem:
 ; Copy active storage system to backup.
+	ld hl, sKeptBoxMons
+	ld de, sBackupKeptBoxMons
+	call CopyKeptBoxMons
 	ld hl, sNewBox1
 	ld de, sBackupNewBox1
 	; fallthrough
 CopyStorageSystem:
+	ld bc, sNewBoxEnd - sNewBox1
+	jr CopyStorageData
+
+CopyKeptBoxMons:
+	ld bc, sKeptBoxMonsEnd - sKeptBoxMons
+	; fallthrough
+CopyStorageData:
+	assert BANK(sNewBox1) == BANK(sKeptBoxMons)
 	ld a, BANK(sNewBox1)
 	call GetSRAMBank
-	ld bc, sNewBoxEnd - sNewBox1
 	rst CopyBytes
 	jmp CloseSRAM
 
