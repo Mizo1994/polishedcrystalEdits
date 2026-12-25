@@ -99,7 +99,7 @@ BeverlyFoundBigNuggetText:
 
 BeverlyComePickUpBigNuggetText:
 	text "Pardon?"
-	line "Oh, the Big Nugget?"
+	line "The Big Nugget?"
 
 	para "There's no need to"
 	line "hurry. Come see me"

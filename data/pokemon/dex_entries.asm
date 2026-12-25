@@ -2962,8 +2962,8 @@ GiblePokedexEntry::
 	next "its huge mouth."
 	next "While its attacks"
 	page "are powerful, it"
-	next "hurts itself out of"
-	next "clumsiness, too.@"
+	next "hurts itself with"
+	next "its clumsiness.@"
 
 SECTION "GabitePokedexEntry", ROMX
 GabitePokedexEntry::
@@ -2972,14 +2972,14 @@ GabitePokedexEntry::
 	next "up and hoards gems"
 	next "in its nest."
 	page "Its loot is"
-	next "constantly targeted"
-	next "by thieves.@"
+	next "always a target"
+	next "for thieves.@"
 
 SECTION "GarchompPokedexEntry", ROMX
 GarchompPokedexEntry::
 	db "Mach@"
-	text "Its body is covered"
-	next "in fine scales that"
+	text "Its body is coated"
+	next "in fine scales to"
 	next "reduce wind resis-"
 	page "tance, enabling it"
 	next "to fly at high"
@@ -3039,8 +3039,8 @@ SECTION "ArctibaxPokedexEntry", ROMX
 ArctibaxPokedexEntry::
 	db "Ice Blade@"
 	text "It chills the air"
-	next "around it and hides"
-	next "behind an ice mask."
+	next "and hides behind"
+	next "a mask of ice."
 	page "Its fin hardens"
 	next "into a blade for a"
 	next "somersault strike.@"
@@ -3058,12 +3058,12 @@ BaxcaliburPokedexEntry::
 SECTION "WimpodPokedexEntry", ROMX
 WimpodPokedexEntry::
 	db "Scuttle@"
-	text "It is so timid that"
-	next "it scurries off at"
+	text "It is so timid it"
+	next "scurries off at"
 	next "the first sign of"
-	page "danger, tidying the"
-	next "beach as it flees"
-	next "from everything.@"
+	page "danger. It tidies"
+	next "the beach as it"
+	next "runs away.@"
 
 SECTION "GolisopodPokedexEntry", ROMX
 GolisopodPokedexEntry::
@@ -3073,12 +3073,12 @@ GolisopodPokedexEntry::
 	next "fearsome fighter."
 	page "It strikes first,"
 	next "then finishes foes"
-	next "with its small claws.@"
+	next "with small claws.@"
 
 SECTION "ApplinPokedexEntry", ROMX
 ApplinPokedexEntry::
 	db "Apple Core@"
-	text "It spends its whole"
+	text "It spends all its"
 	next "life inside one"
 	next "apple, eating it"
 	page "from within. The"
@@ -3089,7 +3089,7 @@ SECTION "FlapplePokedexEntry", ROMX
 FlapplePokedexEntry::
 	db "Apple Wing@"
 	text "It flutters on"
-	next "wings of apple skin"
+	next "apple-skin wings"
 	next "and spits an acid"
 	page "strong enough to"
 	next "melt metal at"
@@ -3108,31 +3108,31 @@ AppletunPokedexEntry::
 SECTION "GrubbinPokedexEntry", ROMX
 GrubbinPokedexEntry::
 	db "Larva@"
-	text "Its strong jaws can"
-	next "snap thick branches."
+	text "Its strong jaws"
+	next "snap thick boughs."
 	next "It digs a nest in"
-	page "the forest floor and"
-	next "gathers near electric"
-	next "Pokemon.@"
+	page "the forest floor"
+	next "and gathers near"
+	next "Electric #mon.@"
 
 SECTION "CharjabugPokedexEntry", ROMX
 CharjabugPokedexEntry::
 	db "Battery@"
-	text "It turns the leaves"
-	next "it eats into power,"
-	next "storing it in a sac."
-	page "It shocks foes with"
-	next "jolts fired from its"
-	next "jaws.@"
+	text "It turns leaves it"
+	next "eats into power"
+	next "stored in a sac."
+	page "It shocks foes"
+	next "with jolts fired"
+	next "from its jaws.@"
 
 SECTION "VikavoltPokedexEntry", ROMX
 VikavoltPokedexEntry::
 	db "Stag Beetle@"
 	text "It builds power in"
-	next "its belly and fires"
-	next "it from its jaws as"
+	next "its belly to fire"
+	next "from its jaws as"
 	page "a focused beam. It"
-	next "flies with grace to"
+	next "flies nimbly to"
 	next "throw foes off.@"
 
 SECTION "RowletPokedexEntry", ROMX
@@ -3141,9 +3141,9 @@ RowletPokedexEntry::
 	text "It soaks up sun-"
 	next "light by day. At"
 	next "night it glides"
-	page "without a sound and"
-	next "kicks foes before"
-	next "they notice.@"
+	page "without a sound,"
+	next "kicking foes"
+	next "before they see.@"
 
 SECTION "DartrixPokedexEntry", ROMX
 DartrixPokedexEntry::
@@ -3159,7 +3159,7 @@ SECTION "DecidueyePlainPokedexEntry", ROMX
 DecidueyePlainPokedexEntry::
 	db "Arrow Quill@"
 	text "It hides arrow"
-	next "quills in its wings."
+	next "quills in a wing."
 	next "It fires one in a"
 	page "split second and"
 	next "its shots hit weak"
@@ -3170,17 +3170,17 @@ GlimmetPokedexEntry::
 	db "Ore@"
 	text "It drinks poison"
 	next "seeping from rock."
-	next "The crystals on its"
-	page "back grow from the"
-	next "poison it stores."
-	next "@"
+	next "The crystals on"
+	page "its back grow from"
+	next "the poison it"
+	next "stores.@"
 
 SECTION "GlimmoraPokedexEntry", ROMX
 GlimmoraPokedexEntry::
 	db "Ore@"
 	text "It flares its"
-	next "crystal petals when"
-	next "it senses danger"
+	next "crystal petals at"
+	next "any sign of danger"
 	page "and fires beams of"
 	next "energy from its"
 	next "cone body.@"
@@ -3188,8 +3188,8 @@ GlimmoraPokedexEntry::
 SECTION "LittenPokedexEntry", ROMX
 LittenPokedexEntry::
 	db "Fire Cat@"
-	text "It grooms itself by"
-	next "licking its fur and"
+	text "It grooms its fur"
+	next "by licking it and"
 	next "stores the hair as"
 	page "fuel. It coughs up"
 	next "fireballs when it"
@@ -3209,7 +3209,7 @@ SECTION "IncineroarPokedexEntry", ROMX
 IncineroarPokedexEntry::
 	db "Heel@"
 	text "Its violent nature"
-	next "shows in its fights."
+	next "shows in a fight."
 	next "It lashes out with"
 	page "fiery moves and a"
 	next "belt of flames at"
@@ -3218,7 +3218,7 @@ IncineroarPokedexEntry::
 SECTION "SpiritombPokedexEntry", ROMX
 SpiritombPokedexEntry::
 	db "Forbidden@"
-	text "Bound to a keystone"
+	text "Tied to a keystone"
 	next "by a spell for its"
 	next "many misdeeds, it"
 	page "is made up of 108"
@@ -3228,11 +3228,11 @@ SECTION "PopplioPokedexEntry", ROMX
 PopplioPokedexEntry::
 	db "Sea Lion@"
 	text "It balances water"
-	next "balloons on its nose."
-	next "It throws them at"
-	page "foes, with bubbles"
-	next "and its sharp"
-	next "voice.@"
+	next "balloons on its"
+	next "nose, then throws"
+	page "them at foes with"
+	next "bubbles and its"
+	next "sharp voice.@"
 
 SECTION "BrionnePokedexEntry", ROMX
 BrionnePokedexEntry::
@@ -3277,7 +3277,7 @@ SECTION "FalinksPokedexEntry", ROMX
 FalinksPokedexEntry::
 	db "Formation@"
 	text "Six of them march"
-	next "in rank. The leader"
+	next "in rank. A leader"
 	next "signals with its"
 	page "horn, and the rest"
 	next "change formation"
@@ -3286,11 +3286,11 @@ FalinksPokedexEntry::
 SECTION "MareaniePokedexEntry", ROMX
 MareaniePokedexEntry::
 	db "Brutal Star@"
-	text "Its spikes drip with"
-	next "poison. It hunts"
-	next "corals and feeds"
-	page "on any it can"
-	next "reach.@"
+	text "Its spikes drip"
+	next "with poison. It"
+	next "hunts corals and"
+	page "feeds on any it"
+	next "can reach.@"
 
 SECTION "ToxapexPokedexEntry", ROMX
 ToxapexPokedexEntry::
@@ -3298,7 +3298,7 @@ ToxapexPokedexEntry::
 	text "It lives in a dome"
 	next "made of its legs"
 	next "and feels the tide"
-	page "through its spikes."
+	page "via its spikes."
 	next "Its poison is"
 	next "deadly.@"
 
@@ -3307,16 +3307,16 @@ SnomPokedexEntry::
 	db "Worm@"
 	text "It spins thread to"
 	next "wrap itself in. It"
-	next "eats snow and grows"
-	page "in the cold.@"
+	next "eats snow and"
+	page "thrives in cold.@"
 
 SECTION "FrosmothPokedexEntry", ROMX
 FrosmothPokedexEntry::
 	db "Frost Moth@"
-	text "It drifts scales on"
-	next "the frigid air so"
-	next "they fall like snow"
-	page "around its wings.@"
+	text "It drifts scales"
+	next "on the frigid air"
+	next "so they fall like"
+	page "snow by its wings.@"
 
 SECTION "GoomyPokedexEntry", ROMX
 GoomyPokedexEntry::
@@ -3348,17 +3348,18 @@ GoodraPlainPokedexEntry::
 SECTION "SalanditPokedexEntry", ROMX
 SalanditPokedexEntry::
 	db "Toxic Lizard@"
-	text "It burns its poison"
+	text "It burns poison"
 	next "into a gas that"
-	next "puts prey to sleep."
-	page "Only females of this"
-	next "kind are ever seen.@"
+	next "puts prey asleep."
+	page "Only females of"
+	next "this kind are"
+	next "ever seen.@"
 
 SECTION "SalazzlePokedexEntry", ROMX
 SalazzlePokedexEntry::
 	db "Toxic Lizard@"
-	text "Salazzle stands over"
-	next "its harem of Salandit"
+	text "Salazzle rules a"
+	next "harem of Salandit"
 	next "that it commands."
 	page "Its sweet gas"
 	next "charms every foe.@"
@@ -4349,21 +4350,21 @@ GoodraHisuianPokedexEntry::
 SECTION "SamurottHisuianPokedexEntry", ROMX
 SamurottHisuianPokedexEntry::
 	db "Formidable@"
-	text "Hisuian Samurott is a"
-	next "stern warrior. It"
-	next "uses its shell as a"
-	page "blade to strike with"
+	text "Hisuian Samurott"
+	next "is stern. It uses"
+	next "its shell as a"
+	page "blade to hit with"
 	next "terrible power in"
 	next "a single blow.@"
 
 SECTION "DecidueyeHisuianPokedexEntry", ROMX
 DecidueyeHisuianPokedexEntry::
 	db "Arrow Quill@"
-	text "Its quills grow in a"
-	next "tight crimson ruff."
+	text "Its quills grow in"
+	next "a crimson ruff."
 	next "It is quiet and"
 	page "fast, and launches"
-	next "arrows with perfect"
+	next "arrows with great"
 	next "precision.@"
 
 SECTION "WooperPaldeanPokedexEntry", ROMX
@@ -4620,7 +4621,7 @@ SECTION "ArmarougePokedexEntry", ROMX
 ArmarougePokedexEntry::
 	db "Fire Warrior@"
 	text "It dons armor of"
-	next "old warriors' bones"
+	next "old warrior bones"
 	next "steeped in psychic"
 	page "power, and blasts"
 	next "foes with fiery"
@@ -5229,7 +5230,7 @@ HatterenePokedexEntry::
 SECTION "ToxelPokedexEntry", ROMX
 ToxelPokedexEntry::
 	db "Baby@"
-	text "It stores poison in"
+	text "It keeps poison in"
 	next "a sac and lets it"
 	next "out from its skin."
 	page "Touching it makes"
@@ -5239,8 +5240,8 @@ ToxelPokedexEntry::
 SECTION "ToxtricityPokedexEntry", ROMX
 ToxtricityPokedexEntry::
 	db "Punk@"
-	text "It strums the claws"
-	next "on its chest like a"
+	text "It strums claws on"
+	next "its chest like a"
 	next "guitar to make its"
 	page "electricity. It is"
 	next "short-tempered and"

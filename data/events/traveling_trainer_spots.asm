@@ -47,7 +47,8 @@ TravelerSpots:
 	traveler_spot BLACKTHORN_CITY, TRAVELER_RIGHT, 15, 14, 15
 	traveler_spot BLACKTHORN_CITY, TRAVELER_UP, 35, 12, 13
 	traveler_spot BLACKTHORN_CITY, TRAVELER_DOWN, 10, 35, 35
-	traveler_spot ROUTE_19, TRAVELER_DOWN | TRAVELER_UP, 5, 13, 13
+	; not TRAVELER_DOWN: rocks block the tiles below until Cinnabar's are cleared
+	traveler_spot ROUTE_19, TRAVELER_UP, 5, 13, 13
 	traveler_spot ROUTE_20, TRAVELER_LEFT, 65, 6, 6
 	traveler_spot ROUTE_20, TRAVELER_LEFT, 73, 10, 10
 	traveler_spot CINNABAR_ISLAND, TRAVELER_RIGHT | TRAVELER_LEFT, 11, 16, 17

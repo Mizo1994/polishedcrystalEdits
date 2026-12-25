@@ -474,9 +474,9 @@ OlivineCafeTouristLeilaniSeenText:
 	done
 
 OlivineCafeTouristLeilaniAfterText:
-	text "Alolan #mon look"
-	line "different from"
-	cont "yours."
+	text "#mon in Alola"
+	line "look different"
+	cont "from yours."
 
 	para "The sun and sea"
 	line "changed them!"
@@ -530,7 +530,7 @@ OlivineCafeTouristHanaGreetingText:
 
 OlivineCafeTouristHanaSeenText:
 	text "I hope it rains."
-	line "My #mon love it."
+	line "My team loves it."
 	done
 
 OlivineCafeTouristHanaAfterText:
