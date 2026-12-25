@@ -873,6 +873,23 @@ endr
 	; GLAIVE_FRAME, picked by BattleAnimFunction_Glaive
 	battleoamframe BATTLEANIMOAMSET_GLAIVE, 32
 	battleoamend
+	db 0 ; padding
+	; LONGSWORD_FRAME: LongswordCut's sword
+	battleoamframe BATTLEANIMOAMSET_LONGSWORD, 32
+	battleoamend
+	db 0 ; padding
+	; LONGSWORD_CUT_FRAME: a swing that leaves a thin cut
+	battleoamframe BATTLEANIMOAMSET_CLEAVE_START,  2
+	battleoamframe BATTLEANIMOAMSET_CLEAVE_FULL,  6
+	battleoamframe BATTLEANIMOAMSET_CLEAVE_END,  3
+	battleoamframe BATTLEANIMOAMSET_CLEAVE_CUT, 22
+	battleoamdelete
+	db 0 ; padding
+	; CLEAVE_GASH_FRAME: the cut opens up, then closes
+	battleoamframe BATTLEANIMOAMSET_CLEAVE_CUT,  3
+	battleoamframe BATTLEANIMOAMSET_CLEAVE_GASH, 28
+	battleoamframe BATTLEANIMOAMSET_CLEAVE_CUT,  5
+	battleoamdelete
 
 .Frameset_SpellbindWand:
 	battleoamframe BATTLEANIMOAMSET_SPELLBIND_WAND, 32

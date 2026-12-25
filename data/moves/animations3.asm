@@ -834,3 +834,62 @@ BattleAnim3_ChillingWater:
 	anim_obj ANIM_OBJ_WATER_GUN, 64, 70, $0
 	anim_wait 4
 	anim_ret
+
+BattleAnim3_LongswordCut:
+	; Gigaton Hammer's slot for LongswordCut users: the user raises a gleaming longsword
+	; and lunges. In the dark, one huge slash crosses the target, leaving a thin cut that
+	; bursts open a beat later and sprays blood.
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_LONGSWORD
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_THROAT_CHOP
+	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_METALLIC
+	anim_2gfx ANIM_GFX_LONGSWORD, ANIM_GFX_SHINE
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_LONGSWORD, 72, 76, LONGSWORD_FRAME
+	anim_wait 12
+	anim_obj ANIM_OBJ_LONGSWORD_GLINT, 72, 52, $0
+	anim_wait 32
+	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_DEFAULT
+	anim_clearobjs
+	anim_wait 1 ; let the sword disappear before its graphics are replaced
+	anim_2gfx ANIM_GFX_LONGSWORD_CUT, ANIM_GFX_MISC_2
+	anim_battlergfx_2row
+	; the lunge; the target shares a row with the user, so it is kept in place as objects
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, BG_EFFECT_TARGET, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_bgeffect ANIM_BG_TACKLE, $0, BG_EFFECT_USER, $0
+	anim_wait 12
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_TARGET, $0
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_clearobjs
+	anim_wait 1
+	; the slash
+	anim_bgp $1b
+	anim_sound 0, 1, SFX_CUT
+	anim_obj ANIM_OBJ_LONGSWORD_CUT, 132, 46, LONGSWORD_CUT_FRAME
+	anim_wait 2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $4, $0
+	anim_wait 31
+	; the cut opens
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_CLEAVE_GASH, 132, 46, CLEAVE_GASH_FRAME
+	anim_wait 2
+	anim_bgp $e4
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $4, $0
+	anim_obj ANIM_OBJ_BLOOD_DROP, 132, 46, $e4
+	anim_obj ANIM_OBJ_BLOOD_DROP, 132, 46, $1c
+	anim_obj ANIM_OBJ_BLOOD_DROP, 144, 34, $12
+	anim_obj ANIM_OBJ_BLOOD_DROP, 120, 58, $ee
+	anim_wait 5
+	anim_obj ANIM_OBJ_BLOOD_DROP, 142, 36, $e8
+	anim_obj ANIM_OBJ_BLOOD_DROP, 122, 56, $18
+	anim_obj ANIM_OBJ_BLOOD_DROP, 136, 44, $26
+	anim_obj ANIM_OBJ_BLOOD_DROP, 126, 50, $da
+	anim_wait 6
+	anim_obj ANIM_OBJ_BLOOD_DROP, 130, 46, $f4
+	anim_obj ANIM_OBJ_BLOOD_DROP, 138, 40, $e
+	anim_obj ANIM_OBJ_BLOOD_DROP, 118, 60, $6
+	anim_obj ANIM_OBJ_BLOOD_DROP, 146, 34, $f8
+	anim_wait 36
+	anim_ret

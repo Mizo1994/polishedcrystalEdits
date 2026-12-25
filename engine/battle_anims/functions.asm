@@ -162,6 +162,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_SquishedApple
 	dw BattleAnimFunction_VoltTackle
 	dw BattleAnimFunction_VoltTrail
+	dw BattleAnimFunction_StartAtFrame
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -6100,20 +6101,24 @@ BattleAnimFunction_BloodDrop:
 	add hl, bc
 	ld [hl], a
 
-	; VAR2 holds the distance in 16ths of a pixel
+	; VAR2 holds the fraction of a pixel left over, in 16ths
 	ld hl, BATTLEANIMSTRUCT_PARAM
 	add hl, bc
 	ld a, [hl]
 	ld hl, BATTLEANIMSTRUCT_VAR2
 	add hl, bc
 	add [hl]
+	ld d, a
+	and $f
 	ld [hl], a
+	ld a, d
 	sra a
 	sra a
 	sra a
 	sra a
 	ld hl, BATTLEANIMSTRUCT_XOFFSET
 	add hl, bc
+	add [hl]
 	ld [hl], a
 	ret
 
@@ -6530,3 +6535,18 @@ BattleAnimFunction_VoltTrail:
 	ld a, VOLT_TRAIL_FRAME
 	call BattleAnim_ForceFrame
 	jmp BattleAnim_IncAnonJumptableIndex
+
+BattleAnimFunction_StartAtFrame:
+; Stays in place and plays the frameset from a later frame on
+; Obj Param: The first frame to play
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .init
+	dw DoNothing
+
+.init
+	call BattleAnim_IncAnonJumptableIndex
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	jmp BattleAnim_ForceFrame

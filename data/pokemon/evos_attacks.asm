@@ -7994,6 +7994,7 @@ endc
 	learnset 54, THRASH
 	learnset 56, CAPTIVATE
 	learnset 60, CLOSE_COMBAT ; TR move
+	learnset 64, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; LongswordCut
 
 	evos_attacks Cursola
 	learnset 1, PERISH_SONG
