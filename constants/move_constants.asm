@@ -15,7 +15,7 @@
 	const FIRE_PUNCH_FIRE_FANG    ; $07
 	const ICE_PUNCH_ICE_FANG     ; $08
 	const THUNDERPUNCH_THUNDER_FANG  ; $09
-	const HEAD_SMASH    ; $0a (ported from 10bit-moves; uses the old Iron Defense slot)
+	const HEAD_SMASH    ; $0a (Chloroblast for ChloroblastUsers; ported from 10bit-moves; uses the old Iron Defense slot)
 	const X_SCISSOR     ; $0b
 	const NIGHT_SLASH   ; $0c
 	const AIR_SLASH     ; $0d
@@ -81,7 +81,7 @@
 	const LEECH_SEED    ; $49
 	const GROWTH_WORK_UP        ; $4a
 	const RAZOR_LEAF    ; $4b
-	const SOLAR_BEAM    ; $4c
+	const SOLAR_BEAM    ; $4c (Solar Blade for SolarBladeUsers)
 	const POISONPOWDER_POISON_GAS ; $4d (PoisonPowder; Poison Gas or Toxic Thread for some Pokemon)
 	const DAZZLE        ; $4e (Séance for SeanceUsers)
 	const SLEEP_POWDER  ; $4f
@@ -439,6 +439,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_ASTONISH           ; (Mega Drain move ID, Astonish users)
 	const ANIM_BRANCH_POKE        ; (Peck move ID, Branch Poke users)
 	const ANIM_POUND              ; (Tackle move ID, Pound users)
+	const ANIM_CHLOROBLAST        ; (Head Smash move ID, Chloroblast users)
+	const ANIM_SOLAR_BLADE        ; (Solar Beam move ID, Solar Blade users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10d

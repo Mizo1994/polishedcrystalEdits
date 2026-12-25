@@ -3172,7 +3172,7 @@ endc
 	learnset 31, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 34, EXPLOSION ; Magnet Rise → Explosion
 	learnset 37, THUNDER ; Discharge → TM move
-	learnset 41, SOLAR_BEAM ; Chloroblast → TM move
+	learnset 41, HEAD_SMASH ; Chloroblast
 	learnset 46, GYRO_BALL
 	learnset 48, MIRROR_COAT
 
@@ -3199,7 +3199,7 @@ endc
 	learnset 36, EXPLOSION ; Magnet Rise → Explosion
 	learnset 41, THUNDER ; Discharge → TM move
 	learnset 45, OVERHEAT_LEAF_DRACO
-	learnset 47, SOLAR_BEAM ; Chloroblast → TM move
+	learnset 47, HEAD_SMASH ; Chloroblast
 	learnset 54, GYRO_BALL
 	learnset 58, MIRROR_COAT
 
@@ -10896,6 +10896,7 @@ endc
 	learnset 62, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Ceruledge
+	learnset 1, SOLAR_BEAM ; Solar Blade
 	learnset 1, SHADOW_SNEAK_MACH_PUNCH
 	learnset 1, LEER
 	learnset 1, EMBER
@@ -11996,7 +11997,7 @@ endc
 	learnset 36, SUNNY_DAY
 	learnset 40, CHARM ; Sweet Scent → Charm
 	learnset 45, CLOSE_COMBAT ; Superpower → similar move
-	learnset 50, SOLAR_BEAM ; Solar Blade → Solar Beam
+	learnset 50, SOLAR_BEAM ; Solar Blade
 	learnset 55, OVERHEAT_LEAF_DRACO ; Leaf Storm (egg move)
 
 	evos_attacks Poochyena
@@ -12943,6 +12944,7 @@ endc
 
 	evos_attacks LilligantHisuian
 	learnset 1, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Victory Dance
+	learnset 1, SOLAR_BEAM ; Solar Blade
 	learnset 1, DOUBLE_KICK
 	learnset 1, ABSORB
 	learnset 1, GROWTH_WORK_UP

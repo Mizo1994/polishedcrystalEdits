@@ -924,6 +924,11 @@ SolarBeamDescription:
 	next "2nd turn: Attack"
 	done
 
+SolarBladeDescription:
+	text "A blade of light."
+	next "Charges 1st turn."
+	done
+
 FlyDescription:
 	text "1st turn: Fly"
 	next "2nd turn: Attack"
@@ -1615,6 +1620,11 @@ GyroBallDescription:
 TrickDescription:
 	text "Swaps held items"
 	next "with the foe."
+	done
+
+ChloroblastDescription:
+	text "Strong, but costs"
+	next "half of max HP."
 	done
 
 HeadSmashDescription:

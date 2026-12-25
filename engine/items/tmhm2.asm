@@ -1010,6 +1010,28 @@ GetMoveDesc:
 	ret
 
 .not_peck
+	cp HEAD_SMASH
+	jr nz, .not_head_smash
+	; Head Smash's slot doubles as Chloroblast
+	farcall GetHeadSmashFormIndex
+	and a
+	ld hl, HeadSmashDescription
+	ret z
+	ld hl, ChloroblastDescription
+	ret
+
+.not_head_smash
+	cp SOLAR_BEAM
+	jr nz, .not_solar_beam
+	; Solar Beam's slot doubles as Solar Blade
+	farcall GetSolarBeamFormIndex
+	and a
+	ld hl, SolarBeamDescription
+	ret z
+	ld hl, SolarBladeDescription
+	ret
+
+.not_solar_beam
 	cp BUG_BUZZ
 	jr nz, .not_bug_buzz
 	; Bug Buzz's slot doubles as Sparkling Aria

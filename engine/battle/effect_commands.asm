@@ -6344,12 +6344,9 @@ BattleCommand_recoil:
 	cp FLARE_BLITZ_WAVE_CRASH
 	jr z, .OneThirdRecoil
 	cp HEAD_SMASH
-	jr z, .OneThirdRecoil
+	jr z, .HeadSmash
 	cp ZAP_CANNON_LIGHT_OF_RUIN
 	jr z, .HalfRecoil ; only Light of Ruin gets here (Zap Cannon has no recoil)
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	ld d, a
 ; get 1/4 damage or 1 HP, whichever is higher
 	ld a, [wCurDamage]
 	ld b, a
@@ -6377,10 +6374,13 @@ BattleCommand_recoil:
 	call HalveBC
 	jr .recoil_floor
 
+.HeadSmash
+	farcall CheckUserIsChloroblastUser
+	jr nc, .OneThirdRecoil
+	call GetHalfMaxHP
+	jr .recoil_floor
+
 .OneThirdRecoil
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	ld d, a
 	ld a, [wCurDamage]
 	ldh [hDividend], a
 	ld a, [wCurDamage + 1]

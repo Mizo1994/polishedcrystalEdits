@@ -316,6 +316,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_SPEED_DOWN_2,      AI_Smart_SpeedControl
 	dbw EFFECT_LEECH_HIT,         AI_Smart_LeechHit
 	dbw EFFECT_EXPLOSION,         AI_Smart_Explosion
+	dbw EFFECT_RECOIL_HIT,        AI_Smart_RecoilHit
 	dbw EFFECT_DREAM_EATER,       AI_Smart_DreamEater
 	dbw EFFECT_EVASION_UP,        AI_Smart_EvasionUp
 	dbw EFFECT_ALWAYS_HIT,        AI_Smart_AlwaysHit
@@ -441,6 +442,19 @@ AI_Smart_LeechHit:
 	cp 39 percent + 1
 	ret c
 
+	inc [hl]
+	ret
+
+AI_Smart_RecoilHit:
+; Greatly discourage Chloroblast (the only Grass-type recoil move) if using it would
+; make the enemy faint.
+	ld a, [wEnemyMoveStruct + MOVE_TYPE]
+	cp GRASS
+	ret nz
+	call AICheckEnemyHalfHP
+	ret c
+	inc [hl]
+	inc [hl]
 	inc [hl]
 	ret
 
