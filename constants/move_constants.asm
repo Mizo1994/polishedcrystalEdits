@@ -70,7 +70,7 @@
 	const AURORA_BEAM   ; $3e
 	const HYPER_BEAM    ; $3f
 	const PECK          ; $40 (Branch Poke for BranchPokeUsers)
-	const DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; $41 (Leaf Blade, Meteor Mash, Raging Bull or Plasma Fists for some Pokemon)
+	const DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; $41 (Leaf Blade, Meteor Mash, Raging Bull, Plasma Fists or Dragon Hammer for some Pokemon)
 	const CLOSE_COMBAT  ; $42 (Glaive Rush for GlaiveRushUsers)
 	const LOW_KICK      ; $43
 	const COUNTER       ; $44
@@ -464,6 +464,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_BULLET_SEED        ; (Magnitude move ID, Bullet Seed users)
 	const ANIM_SCALE_SHOT         ; (Razor Leaf move ID, Scale Shot users)
 	const ANIM_HEADLONG_RUSH      ; (Head Smash move ID, Headlong Rush users)
+	const ANIM_DRAGON_HAMMER      ; (Drill Peck move ID, Dragon Hammer users)
 	const ANIM_GRAVEL_STORM       ; (Venoshock move ID, Gravel Storm users)
 	const ANIM_PLUCK              ; (Bug Bite move ID, Pluck users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
