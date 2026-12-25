@@ -343,18 +343,22 @@ ExtraStarterPokeBallScript:
 	sjump ElmDirectionsScript
 
 ElmsLab_LyraAndRivalPickStarters:
-; Lyra takes a random one of the starter Poke Balls left on the table,
-; then the rival's choice (the one he steals later) is picked at random
-; from the ones still left after that.
+; Lyra takes the starter Poke Ball whose type is weak to the player's, so the
+; one left for the rival (the one he steals later) is strong against it.
+; If the player took the extra ball, both choices are random.
 	writetext LyraChoosesStarterText
 	waitbutton
 	closetext
-.LyraLoop:
+	checkevent EVENT_GOT_CYNDAQUIL_FROM_ELM
+	iftruefwd .LyraTakesChikorita
+	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	iftruefwd .LyraTakesCyndaquil
+	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
+	iftruefwd .LyraTakesTotodile
 	random 3
-	ifequalfwd 0, .LyraTryCyndaquil
-	ifequalfwd 1, .LyraTryTotodile
-	checkevent EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB
-	iftrue .LyraLoop
+	ifequalfwd 0, .LyraTakesCyndaquil
+	ifequalfwd 1, .LyraTakesTotodile
+.LyraTakesChikorita:
 	applymovement ELMSLAB_LYRA, LyraPicksChikoritaMovement
 	pause 15
 	disappear ELMSLAB_POKE_BALL3
@@ -362,9 +366,7 @@ ElmsLab_LyraAndRivalPickStarters:
 	applymovement ELMSLAB_LYRA, LyraAfterChikoritaMovement
 	sjump .RivalLoop
 
-.LyraTryCyndaquil:
-	checkevent EVENT_CYNDAQUIL_POKEBALL_IN_ELMS_LAB
-	iftrue .LyraLoop
+.LyraTakesCyndaquil:
 	setevent EVENT_LYRA_GOT_CYNDAQUIL
 	applymovement ELMSLAB_LYRA, LyraPicksCyndaquilMovement
 	pause 15
@@ -373,9 +375,7 @@ ElmsLab_LyraAndRivalPickStarters:
 	applymovement ELMSLAB_LYRA, LyraAfterCyndaquilMovement
 	sjump .RivalLoop
 
-.LyraTryTotodile:
-	checkevent EVENT_TOTODILE_POKEBALL_IN_ELMS_LAB
-	iftrue .LyraLoop
+.LyraTakesTotodile:
 	setevent EVENT_LYRA_GOT_TOTODILE
 	applymovement ELMSLAB_LYRA, LyraPicksTotodileMovement
 	pause 15
@@ -1178,7 +1178,7 @@ FireStartersIntroText:
 	line "for fire #mon."
 
 	para "You can pick any"
-	line "one of the six!"
+	line "one of the seven!"
 	done
 
 WaterStartersIntroText:
