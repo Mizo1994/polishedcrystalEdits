@@ -1880,6 +1880,11 @@ FlatterDescription:
 	next "sharply ups Sp.Atk"
 	done
 
+PowderDustDescription:
+	text "Foe's Fire moves"
+	next "explode this turn."
+	done
+
 FairyDustDescription:
 	text "Random status on"
 	next "foe. Switches out."

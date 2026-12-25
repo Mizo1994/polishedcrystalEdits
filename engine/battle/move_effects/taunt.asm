@@ -1,6 +1,9 @@
 BattleCommand_taunt:
 	farjp _BattleCommand_taunt
 
+BattleCommand_powderdust:
+	farjp _BattleCommand_powderdust
+
 BattleCommand_throatchop:
 	farjp _BattleCommand_throatchop
 

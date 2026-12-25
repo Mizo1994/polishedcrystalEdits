@@ -39,8 +39,8 @@ StartFocusPunches:
 FocusPunchEffect:
 ; The user can't move if an attack took some of its HP earlier in the turn. Damage
 ; dealt to its Substitute doesn't count. As in recent games, no PP is used then.
-	ld a, [wTookAttackDamage]
-	and a
+	ld a, [wBattleTurnFlags]
+	bit TURNFLAG_TOOK_DAMAGE_F, a
 	ret z
 	ld hl, LostFocusText
 	call StdBattleTextbox

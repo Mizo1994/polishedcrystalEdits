@@ -586,7 +586,13 @@ wEnemySideStatus:: db ; see wPlayerSideStatus
 wLastPlayerMove:: db
 wLastEnemyMove:: db
 
-wTookAttackDamage:: db ; nonzero if an attack took HP this turn (see FocusPunchEffect)
+wBattleTurnFlags::
+; reset at the start of each turn
+; bit
+; 2   enemy covered in Powder Dust
+; 1   player covered in Powder Dust
+; 0   an attack took HP (see FocusPunchEffect)
+	db
 
 wPlayerFutureSightCount:: db
 wEnemyFutureSightCount:: db

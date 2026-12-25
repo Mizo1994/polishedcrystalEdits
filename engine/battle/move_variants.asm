@@ -101,6 +101,7 @@ INCLUDE "data/pokemon/parting_shot_users.asm"
 INCLUDE "data/pokemon/coaching_users.asm"
 INCLUDE "data/pokemon/chilly_reception_users.asm"
 INCLUDE "data/pokemon/fairy_dust_users.asm"
+INCLUDE "data/pokemon/powder_dust_users.asm"
 INCLUDE "data/pokemon/stun_spore_users.asm"
 INCLUDE "data/pokemon/pin_missile_users.asm"
 INCLUDE "data/pokemon/grudge_users.asm"
@@ -654,6 +655,9 @@ AdjustBattleMoveType:
 	cp SMOKESCREEN_FLASH
 	call z, .GetCaster ; Flash; may change bc
 	ld a, [wNamedObjectIndex]
+	cp TAUNT
+	call z, .GetCaster ; Powder Dust; may change bc
+	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
 	ld a, [wNamedObjectIndex]
@@ -738,6 +742,8 @@ AdjustBattleMoveType:
 	dw .PartingShot
 	db TELEPORT
 	dw .Coaching
+	db TAUNT
+	dw .PowderDust
 	db SMOKESCREEN_FLASH
 	dw .Flash
 	db DOUBLE_SLAP_PIN_MISSILE
@@ -1122,6 +1128,12 @@ AdjustBattleMoveType:
 .FairyDust:
 	push de
 	lb de, EFFECT_FAIRY_DUST, 0
+	jmp .SetEffect
+
+.PowderDust:
+; Taunt's slot used as Powder Dust: covers the target in explosive powder.
+	push de
+	lb de, EFFECT_POWDER_DUST, 0
 	jmp .SetEffect
 
 .Flash:
@@ -2012,6 +2024,9 @@ MoveStatVariants:
 	db TELEPORT
 	dw FairyDustUsers
 	db FAIRY, 80
+	db TAUNT
+	dw PowderDustUsers
+	db BUG, 100
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers
 	db GRASS, 90
@@ -3041,14 +3056,18 @@ CheckUserMoveIsPowder::
 ; move) for the Pokemon in SporeUsers. PoisonPowder is Poison Gas or Toxic Thread
 ; (not powder moves) for the Pokemon in PoisonGasUsers and ToxicThreadUsers.
 ; Thunder Wave is Stun Spore (a powder move) for the Pokemon in StunSporeUsers.
-; Teleport is a powder move only as Fairy Dust. Preserves bc, de and hl.
+; Teleport is a powder move only as Fairy Dust, and Taunt only as Powder Dust.
+; Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
-	; go by the effect, so a Fairy Dust bounced with Magic Bounce still counts
+	; go by the effect, so one bounced with Magic Bounce still counts
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_FAIRY_DUST
+	scf
+	jr z, .done
+	cp EFFECT_POWDER_DUST
 	scf
 	jr z, .done
 	ld a, BATTLE_VARS_MOVE_ANIM
@@ -3615,6 +3634,8 @@ MoveNameVariants:
 	dw ChillyReceptionUsers, .ChillyReception
 	db TELEPORT
 	dw FairyDustUsers, .FairyDust
+	db TAUNT
+	dw PowderDustUsers, .PowderDust
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers, .StunSpore
 	db DOUBLE_SLAP_PIN_MISSILE
@@ -3820,6 +3841,7 @@ MoveNameVariants:
 .Coaching:    db "Coaching@"
 .ChillyReception: db "ChillyRecept@"
 .FairyDust:   db "Fairy Dust@"
+.PowderDust:  db "Powder Dust@"
 .StunSpore:   db "Stun Spore@"
 .PinMissile:  db "Pin Missile@"
 .TailSlap:    db "Tail Slap@"
@@ -4313,6 +4335,11 @@ GetTeleportFormIndex::
 	add 2
 	ret
 
+GetTauntFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Taunt, 1 Powder Dust.
+	ld hl, PowderDustUsers
+	jmp GetListMovesFormIndex
+
 GetSmokescreenFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Smokescreen, 1 Flash.
 	ld hl, FlashUsers
@@ -4550,6 +4577,12 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_FAIRY_DUST
 	jr .check_effect
 .not_teleport
+	cp TAUNT
+	jr nz, .not_taunt
+	ld b, EFFECT_POWDER_DUST
+	ld de, ANIM_POWDER_DUST
+	jr .check_effect
+.not_taunt
 	cp GROWL
 	jr nz, .not_growl
 	ld b, EFFECT_NOBLE_ROAR

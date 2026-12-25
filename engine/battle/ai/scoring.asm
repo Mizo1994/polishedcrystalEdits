@@ -396,6 +396,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_FIRST_IMPRESSION,  AI_Smart_FirstImpression
 	dbw EFFECT_STRENGTH_SAP,      AI_Smart_Heal
 	dbw EFFECT_FOCUS_PUNCH,       AI_Smart_FocusPunch
+	dbw EFFECT_POWDER_DUST,       AI_Smart_PowderDust
 	db -1 ; end
 
 AI_Smart_Sleep:
@@ -1523,6 +1524,41 @@ AI_Smart_FocusPunch:
 
 .encourage
 	dec [hl]
+	dec [hl]
+	dec [hl]
+	ret
+
+AI_Smart_PowderDust:
+; Discourage this move unless the player is a Fire type or has shown a Fire move.
+; Otherwise, 50% chance to greatly encourage it.
+	ld a, [wBattleMonType1]
+	cp FIRE
+	jr z, .fire
+	ld a, [wBattleMonType2]
+	cp FIRE
+	jr z, .fire
+	push hl
+	ld hl, wPlayerUsedMoves
+	ld c, NUM_MOVES
+.loop
+	ld a, [hli]
+	and a
+	jr z, .no_fire
+	call AIGetPlayerMove
+	ld a, [wEnemyMoveStruct + MOVE_TYPE]
+	cp FIRE
+	jr z, .used_fire
+	dec c
+	jr nz, .loop
+.no_fire
+	pop hl
+	jmp AIDiscourageMove
+
+.used_fire
+	pop hl
+.fire
+	call AI_50_50
+	ret c
 	dec [hl]
 	dec [hl]
 	ret

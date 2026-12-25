@@ -140,7 +140,7 @@
 	const BULLDOZE      ; $84
 	const AMNESIA       ; $85 (Spell Ward for SpellbindUsers)
 	const ROOST         ; $86 (Arcane Bloom for SpellbindUsers)
-	const TAUNT         ; $87 (new move; uses the old Fresh Snack slot, Fresh Snack is now FRESH_SNACK_RECOVER)
+	const TAUNT         ; $87 (new move; uses the old Fresh Snack slot, Fresh Snack is now FRESH_SNACK_RECOVER; Powder Dust for PowderDustUsers)
 	const HI_JUMP_KICK  ; $88
 	const WISH          ; $89 (was a free slot; Mirror Shot is now OCTAZOOKA_MIRROR_SHOT for Mirror Shot users)
 	const DREAM_EATER   ; $8a (Crystal Bolt for CrystalBoltUsers)
@@ -420,6 +420,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_COACHING           ; (Teleport move ID, Coaching users)
 	const ANIM_CHILLY_RECEPTION   ; (Teleport move ID, Chilly Reception users)
 	const ANIM_FAIRY_DUST         ; (Teleport move ID, Fairy Dust users)
+	const ANIM_POWDER_DUST        ; (Taunt move ID, Powder Dust users)
+	const ANIM_POWDER_EXPLOSION   ; Powder Dust going off
 	const ANIM_STUN_SPORE         ; (Thunder Wave move ID, Stun Spore users)
 	const ANIM_PIN_MISSILE        ; (Double Slap move ID, Pin Missile users)
 	const ANIM_TAIL_SLAP          ; (Double Slap move ID, Tail Slap users)

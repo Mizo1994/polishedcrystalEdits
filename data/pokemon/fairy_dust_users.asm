@@ -5,4 +5,6 @@
 FairyDustUsers:
 	dp PONYTA ; both forms
 	dp RAPIDASH ; both forms
+	dp CUTIEFLY
+	dp RIBOMBEE
 	dw 0

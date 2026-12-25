@@ -2875,6 +2875,19 @@ FairyDust:
 	partingshot ; see PartingShotEffect
 	endmove
 
+PowderDust:
+; Taunt's slot for Powder Dust users
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpowder
+	checkpriority
+	bounceback
+	powderdust
+	endmove
+
 Grudge:
 ; Shell Smash's slot for Grudge users
 	checkobedience

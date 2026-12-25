@@ -204,6 +204,7 @@ MoveEffectsPointers:
 	dw Coaching
 	dw ChillyReception
 	dw FairyDust
+	dw PowderDust
 	dw DoConfuse ; Dazzle
 	dw ConfuseHit ; Dazzling Gleam
 	dw Flatter
