@@ -25,22 +25,19 @@ DEF BELLE_FRONT_CHEEKS_WIDTH EQU 3
 DEF BELLE_BACK_CHEEK_X EQU 4
 DEF BELLE_BACK_CHEEK_Y EQU 4
 
-; Position of the hood within the 6x6 backpic
-DEF BELLE_BACK_HOOD_X EQU 3
-DEF BELLE_BACK_HOOD_Y EQU 1
-
-; Indexes in BelleBattleGFX. The cheek tiles have red as color 1 and the body
-; color as color 2. The substitute doll has its own versions of the cheek tiles,
-; which only use the body color.
+; Indexes in BelleBattleGFX. The hood tiles have the robe color as color 1 and
+; gray as color 2. The cheek tiles have red as color 1 and the body color as
+; color 2. The substitute doll has its own versions of the tiles which use them.
 	const_def
 	const BELLEGFX_FRONT ; see PatchMenuFrontpic.BelleBattleTiles
-	const_skip 13 - 1
-	const BELLEGFX_BACK_HOOD ; 2x2
-	const_skip 2 * 2 - 1
+	const_skip 8 - 1
+	const BELLEGFX_BACK_HOOD ; see LoadBelleBackCheek
+	const_skip 3 - 1
 	const BELLEGFX_BACK_CHEEK
 	const BELLEGFX_SUBSTITUTE_FRONT
 	const_skip BELLE_FRONT_CHEEKS_WIDTH - 1
-	const BELLEGFX_SUBSTITUTE_BACK
+	const BELLEGFX_SUBSTITUTE_BACK_HOOD
+	const BELLEGFX_SUBSTITUTE_BACK_CHEEK
 DEF NUM_BELLE_BATTLE_TILES EQU const_value
 
 MACRO load_belle_tile
@@ -177,18 +174,16 @@ if !DEF(MONOCHROME)
 	call CheckPlayerBelle
 	ret nz
 	load_belle_back_tile BELLEGFX_BACK_CHEEK, BELLE_BACK_CHEEK_X, BELLE_BACK_CHEEK_Y
-for y, 2
-for x, 2
-	load_belle_back_tile BELLEGFX_BACK_HOOD + y * 2 + x, BELLE_BACK_HOOD_X + x, BELLE_BACK_HOOD_Y + y
-endr
-endr
+	load_belle_back_tile BELLEGFX_BACK_HOOD, 3, 1
+	load_belle_back_tile BELLEGFX_BACK_HOOD + 1, 4, 1
+	load_belle_back_tile BELLEGFX_BACK_HOOD + 2, 4, 2
 endc
 	ret
 
 if !DEF(MONOCHROME)
 LoadBelleSubstituteTiles:
-; Overwrite the tiles of the turn user's substitute doll which use the cheeks'
-; palette if the doll belongs to Pikachu Belle.
+; Overwrite the tiles of the turn user's substitute doll which use other palettes
+; if the doll belongs to Pikachu Belle.
 	ldh a, [hBattleTurn]
 	and a
 	jr z, .player
@@ -202,7 +197,8 @@ endr
 .player
 	call CheckPlayerBelle
 	ret nz
-	load_belle_back_tile BELLEGFX_SUBSTITUTE_BACK, BELLE_BACK_CHEEK_X, BELLE_BACK_CHEEK_Y
+	load_belle_back_tile BELLEGFX_SUBSTITUTE_BACK_HOOD, 4, 2
+	load_belle_back_tile BELLEGFX_SUBSTITUTE_BACK_CHEEK, BELLE_BACK_CHEEK_X, BELLE_BACK_CHEEK_Y
 	ret
 endc
 
@@ -250,9 +246,9 @@ if !DEF(MONOCHROME)
 	ld a, PAL_BATTLE_BG_TEXT
 	ldcoord_a 12 + 2, 0, wAttrmap
 	ldcoord_a 12 + 3, 0, wAttrmap
-	hlcoord 12 + 1, 1, wAttrmap
-	lb bc, 2, 4
-	call FillBoxWithByte
+	ldcoord_a 12 + 1, 1, wAttrmap
+	ldcoord_a 12 + 2, 1, wAttrmap
+	ldcoord_a 12 + 3, 1, wAttrmap
 	hlcoord 12 + BELLE_FRONT_CHEEKS_X, BELLE_FRONT_CHEEKS_Y, wAttrmap
 	ld a, PAL_BATTLE_BG_EXP_GENDER
 rept BELLE_FRONT_CHEEKS_WIDTH - 1
@@ -265,9 +261,9 @@ endc
 	jr nz, .no_player
 if !DEF(MONOCHROME)
 	ld a, PAL_BATTLE_BG_TEXT
-	hlcoord 2 + BELLE_BACK_HOOD_X, 6 + BELLE_BACK_HOOD_Y, wAttrmap
-	lb bc, 2, 2
-	call FillBoxWithByte
+	ldcoord_a 2 + 3, 6 + 1, wAttrmap
+	ldcoord_a 2 + 4, 6 + 1, wAttrmap
+	ldcoord_a 2 + 4, 6 + 2, wAttrmap
 	ld a, PAL_BATTLE_BG_EXP_GENDER
 	ldcoord_a 2 + BELLE_BACK_CHEEK_X, 6 + BELLE_BACK_CHEEK_Y, wAttrmap
 endc
@@ -321,7 +317,7 @@ SetEeveeFlowerAttributes:
 
 SetBelleCheekColors::
 ; If there's a Pikachu Belle in battle, set the middle two colors of the
-; palette at de to its body color and gray. Preserves de.
+; palette at de to its robe color and gray. Preserves de.
 if !DEF(MONOCHROME)
 	call GetBattleExtraColorPic
 	jr nz, .no_extra_color_pic
@@ -349,10 +345,10 @@ if !DEF(MONOCHROME)
 
 .no_extra_color_pic
 	call CheckEnemyBelle
-	ld hl, wBGPals1 palette PAL_BATTLE_BG_ENEMY color 1
+	ld hl, wBGPals1 palette PAL_BATTLE_BG_ENEMY color 2
 	jr z, .belle
 	call CheckPlayerBelle
-	ld hl, wBGPals1 palette PAL_BATTLE_BG_PLAYER color 1
+	ld hl, wBGPals1 palette PAL_BATTLE_BG_PLAYER color 2
 	jr nz, SetEeveeFlowerColors
 .belle
 	push de
@@ -905,14 +901,11 @@ else
 ; x * 7 + y of each tile in BelleBattleGFX from BELLEGFX_FRONT
 	; hood
 	db 2 * 7 + 0, 3 * 7 + 0
-	db 1 * 7 + 1, 2 * 7 + 1, 3 * 7 + 1, 4 * 7 + 1
-	db 1 * 7 + 2, 3 * 7 + 2, 4 * 7 + 2
+	db 1 * 7 + 1, 2 * 7 + 1, 3 * 7 + 1
 	; cheeks
 for x, BELLE_FRONT_CHEEKS_WIDTH
 	db (BELLE_FRONT_CHEEKS_X + x) * 7 + BELLE_FRONT_CHEEKS_Y
 endr
-	; hood tile in the blinking frame, which is stored after the base pic
-	db 7 * 7 + 1
 	assert @ - .BelleBattleTiles == BELLEGFX_BACK_HOOD - BELLEGFX_FRONT
 	db -1
 endc
