@@ -475,6 +475,11 @@ if !DEF(MONOCHROME)
 	RGB 31, 27, 18
 	RGB 28, 19, 08
 	RGB 14, 08, 02
+; hydrablast (Dragon Rage's blue, for the beams)
+	RGB 31, 31, 31
+	RGB 03, 09, 26
+	RGB 01, 04, 15
+	RGB 00, 00, 00
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR

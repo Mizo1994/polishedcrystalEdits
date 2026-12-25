@@ -1149,31 +1149,49 @@ BattleAnim3_ScalesBurst:
 
 BattleAnim3_HydraBlast:
 	; Gigaton Hammer's slot for Hydra Blast users: energy gathers at each of the user's
-	; three heads, which then fire a beam each in quick succession, and explosions go
-	; off over the target. The heads are in different places on Hydreigon's front and
-	; back sprites, so each side has its own coordinates.
-	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGON_PULSE
-	anim_3gfx ANIM_GFX_CHARGE, ANIM_GFX_BEAM, ANIM_GFX_EXPLOSION
+	; three heads, which then fire a beam each in quick succession, and the target burns
+	; with Dragon Rage's blue embers. The heads are in different places on Hydreigon's
+	; front and back sprites, so each side has its own coordinates.
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_HYDRA_BLAST
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_DRAGON_RAGE
+	anim_3gfx ANIM_GFX_CHARGE, ANIM_GFX_BEAM, ANIM_GFX_FIRE
 	anim_jumpifenemy .enemy
 	anim_call BattleAnim3_HydraBlastGatherPlayer
 	anim_call BattleAnim3_HydraBlastFlash
 	anim_call BattleAnim3_HydraBlastBeamsPlayer
-	anim_jump .explosions
+	; embers flare up all over the target
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 136, 56, $30
+	anim_obj ANIM_OBJ_EMBER, 120, 64, $30
+	anim_wait 6
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 152, 64, $30
+	anim_obj ANIM_OBJ_EMBER, 128, 42, $30
+	anim_wait 6
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 146, 44, $30
+	anim_obj ANIM_OBJ_EMBER, 136, 68, $30
+	anim_wait 6
+	anim_jump .done
 .enemy
 	anim_call BattleAnim3_HydraBlastGatherEnemy
 	anim_call BattleAnim3_HydraBlastFlash
 	anim_call BattleAnim3_HydraBlastBeamsEnemy
-.explosions
-	; one for each beam
-	anim_sound 0, 1, SFX_EGG_BOMB
-	anim_obj ANIM_OBJ_EXPLOSION_RED, 120, 60, $0
-	anim_wait 10
-	anim_sound 0, 1, SFX_EGG_BOMB
-	anim_obj ANIM_OBJ_EXPLOSION_RED, 150, 60, $0
-	anim_wait 10
-	anim_sound 0, 1, SFX_EGG_BOMB
-	anim_obj ANIM_OBJ_EXPLOSION_RED, 136, 40, $0
-	anim_wait 24
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 136, 78, $30
+	anim_obj ANIM_OBJ_EMBER, 120, 88, $30
+	anim_wait 6
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 152, 88, $30
+	anim_obj ANIM_OBJ_EMBER, 130, 68, $30
+	anim_wait 6
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 144, 72, $30
+	anim_obj ANIM_OBJ_EMBER, 136, 92, $30
+	anim_wait 6
+.done
+	anim_sound 0, 1, SFX_EMBER
+	anim_wait 32
 	anim_ret
 
 BattleAnim3_HydraBlastFlash:
@@ -1234,6 +1252,9 @@ BattleAnim3_HydraBlastBeamsPlayer:
 	anim_wait 1
 	anim_obj ANIM_OBJ_BEAM, 110, 70, $0
 	anim_obj ANIM_OBJ_BEAM_TIP, 124, 64, $0
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 122, 70, $30
+	anim_obj ANIM_OBJ_EMBER, 134, 62, $30
 	anim_wait 10
 	anim_clearobjs
 	; the head in front
@@ -1247,6 +1268,9 @@ BattleAnim3_HydraBlastBeamsPlayer:
 	anim_wait 1
 	anim_obj ANIM_OBJ_BEAM, 123, 78, $0
 	anim_obj ANIM_OBJ_BEAM_TIP, 137, 72, $0
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 135, 78, $30
+	anim_obj ANIM_OBJ_EMBER, 147, 70, $30
 	anim_wait 10
 	anim_clearobjs
 	; the head behind it
@@ -1262,6 +1286,9 @@ BattleAnim3_HydraBlastBeamsPlayer:
 	anim_wait 1
 	anim_obj ANIM_OBJ_BEAM, 109, 50, $0
 	anim_obj ANIM_OBJ_BEAM_TIP, 123, 44, $0
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 121, 50, $30
+	anim_obj ANIM_OBJ_EMBER, 133, 42, $30
 	anim_wait 10
 	anim_clearobjs
 	anim_ret
@@ -1278,6 +1305,9 @@ BattleAnim3_HydraBlastBeamsEnemy:
 	anim_wait 1
 	anim_obj ANIM_OBJ_BEAM, 124, 75, $0
 	anim_obj ANIM_OBJ_BEAM_TIP, 138, 69, $0
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 136, 93, $30
+	anim_obj ANIM_OBJ_EMBER, 148, 85, $30
 	anim_wait 10
 	anim_clearobjs
 	; the head on the right
@@ -1295,6 +1325,9 @@ BattleAnim3_HydraBlastBeamsEnemy:
 	anim_wait 1
 	anim_obj ANIM_OBJ_BEAM, 120, 59, $0
 	anim_obj ANIM_OBJ_BEAM_TIP, 134, 53, $0
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 132, 77, $30
+	anim_obj ANIM_OBJ_EMBER, 144, 69, $30
 	anim_wait 10
 	anim_clearobjs
 	; the head on the left
@@ -1306,6 +1339,9 @@ BattleAnim3_HydraBlastBeamsEnemy:
 	anim_wait 1
 	anim_obj ANIM_OBJ_BEAM, 111, 72, $0
 	anim_obj ANIM_OBJ_BEAM_TIP, 125, 66, $0
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 123, 90, $30
+	anim_obj ANIM_OBJ_EMBER, 135, 82, $30
 	anim_wait 10
 	anim_clearobjs
 	anim_ret
