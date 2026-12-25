@@ -827,6 +827,7 @@ INCLUDE "gfx/pokemon/vibrava/normal.pal"
 INCLUDE "gfx/pokemon/vibrava/shiny.pal"
 INCLUDE "gfx/pokemon/flygon/normal.pal"
 INCLUDE "gfx/pokemon/flygon/shiny.pal"
+MawilePalettes:
 INCLUDE "gfx/pokemon/mawile/normal.pal"
 INCLUDE "gfx/pokemon/mawile/shiny.pal"
 INCLUDE "gfx/pokemon/emolga/normal.pal"
@@ -1255,4 +1256,10 @@ MiniPalettes:
 	RGB 31, 06, 08
 .End:
 	assert_table_length 5
+
+MawileMiniPalettes: ; see UseMiniPalettePointer
+	RGB 31, 28, 12
+	RGB 12, 12, 12
+	RGB 31, 25, 08
+	RGB 16, 11, 25
 endc

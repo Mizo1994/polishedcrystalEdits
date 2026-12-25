@@ -810,17 +810,34 @@ if !DEF(MONOCHROME)
 	ld e, a
 	ld a, h
 	sbc HIGH(TurtonatorPalettes)
-	jr nz, .done ; below or far above
+	jr nz, .not_in_table ; below or far above
 	ld a, e
 	cp MiniPalettes.End - MiniPalettes
-	jr nc, .done
+	jr nc, .not_in_table
 	ld hl, MiniPalettes
+.got_table
 	ld d, 0
 	add hl, de
 .done
 	pop de
-endc
 	ret
+
+.not_in_table
+; Mawile's mini has its own colors too.
+	ld a, l
+	sub LOW(MawilePalettes)
+	ld e, a
+	ld a, h
+	sbc HIGH(MawilePalettes)
+	jr nz, .done
+	ld a, e
+	cp 2 * 2 colors ; normal and shiny
+	jr nc, .done
+	ld hl, MawileMiniPalettes
+	jr .got_table
+else
+	ret
+endc
 
 GetMonNormalOrShinyPalettePointer:
 	push bc
