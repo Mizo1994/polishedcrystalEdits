@@ -1932,7 +1932,7 @@ BattleCommand_resettypematchup:
 
 BattleCommand_damagevariation:
 ; Modify the damage spread between 85% and 100%.
-	call DoubleDamageIfUnderwaterTarget
+	call DoubleDamageIfExposedTarget
 	; No point in reducing 1 or 0 damage.
 	ld hl, wCurDamage
 	ld a, [hli]
@@ -2013,6 +2013,9 @@ BattleCommand_checkhit:
 
 	call .LockOn
 	ret nz
+
+	farcall CheckGlaiveRushTarget
+	ret c
 
 	call .WeatherAccCheck
 	ret z
@@ -6741,20 +6744,8 @@ BattleCommand_doubleundergrounddamage:
 	ret c
 	jr DoubleDamage
 
-DoubleDamageIfUnderwaterTarget:
-; Surf and Whirlpool deal double damage to an underwater Dive user.
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	cp SURF
-	jr z, .water_move
-	cp WHIRLPOOL
-	ret nz
-.water_move
-	ld a, BATTLE_VARS_SUBSTATUS3_OPP
-	call GetBattleVar
-	bit SUBSTATUS_UNDERGROUND, a
-	ret z
-	farcall CheckOpponentIsDiveUser
+DoubleDamageIfExposedTarget:
+	farcall CheckExposedTarget
 	ret nc
 	jr DoubleDamage
 DoubleDamageIfNZ:

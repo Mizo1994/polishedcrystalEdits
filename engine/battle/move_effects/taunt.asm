@@ -4,6 +4,9 @@ BattleCommand_taunt:
 BattleCommand_throatchop:
 	farjp _BattleCommand_throatchop
 
+BattleCommand_glaiverush:
+	farjp _BattleCommand_glaiverush
+
 BattleCommand_eeriespell:
 	farjp EerieSpellPPDrop
 

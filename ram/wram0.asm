@@ -511,7 +511,8 @@ wEnemyWishCount::
 wPlayerTauntCount::
 ; bit
 ; 4-7 turns left without sound moves after Throat Chop
-; 0-3 turns of Taunt
+; 3   used Glaive Rush: until its next move, moves can't miss it and do double damage
+; 0-2 turns of Taunt
 	db
 
 wPlayerHazards::
