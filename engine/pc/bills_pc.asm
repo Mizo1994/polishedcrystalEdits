@@ -1022,6 +1022,7 @@ SetTempPartyMonData:
 	ld [de], a
 
 .not_egg
+	farcall ConvertTempMonVikingCleave
 	ld hl, wTempMonMoves
 	ld de, wTempMonPP
 	farcall RestoreTempPP
