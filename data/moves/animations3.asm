@@ -463,18 +463,15 @@ BattleAnim3_ShellSideArm:
 	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 52, 92, $50
 	anim_wait 3
 	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 68, 84, $d0
-	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 68, 84, $5c
 	anim_wait 3
 	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 84, 76, $e8
 	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 84, 76, $50
 	anim_wait 3
 	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 100, 68, $d0
-	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 100, 68, $5c
 	anim_wait 3
 	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 116, 60, $e8
-	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 116, 60, $50
 	anim_wait 3
-	; and hit
+	; and hit (the trail is kept short to leave object slots for the whole splash)
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $4, $0
 	anim_bgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING, $0, BG_EFFECT_TARGET, $40

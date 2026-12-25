@@ -30,6 +30,7 @@ HeatWaveUsers:
 	dp ZUBAT
 	dp GOLBAT
 	dp CROBAT
+	dp TOGEPI ; from the Mystri Stage egg
 	dp TOGETIC
 	dp TOGEKISS
 	dp NATU
