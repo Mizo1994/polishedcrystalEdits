@@ -5770,6 +5770,7 @@ endc
 	learnset 24, TAUNT
 	learnset 25, SCREECH
 	learnset 27, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 28, MAGNITUDE ; Bullet Seed (new move)
 	learnset 29, AGILITY_ROCK_POLISH
 	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 32, DOUBLE_SLAP_PIN_MISSILE ; Double Hit → egg move
@@ -7489,6 +7490,7 @@ evos_attacks Smeargle
 	learnset 25, SCREECH
 	learnset 27, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 29, AGILITY_ROCK_POLISH
+	learnset 30, MAGNITUDE ; Bullet Seed (new move)
 	learnset 32, DOUBLE_SLAP_PIN_MISSILE ; Double Hit → egg move
 	learnset 34, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 35, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water

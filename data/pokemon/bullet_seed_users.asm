@@ -66,4 +66,6 @@ BulletSeedUsers:
 	dp SMOLIV
 	dp DOLLIV
 	dp ARBOLIVA
+	dp AIPOM
+	dp AMBIPOM
 	dw 0
