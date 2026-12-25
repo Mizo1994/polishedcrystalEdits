@@ -5888,6 +5888,7 @@ EvosAttacks2::
 	learnset 65, BRAVE_BIRD ; Quash → egg move
 
 	evos_attacks SlowkingPlain
+	learnset 1, TELEPORT ; Chilly Reception, evolution move
 	learnset 1, POWER_GEM
 	learnset 1, HIDDEN_POWER
 	learnset 1, CURSE
@@ -5930,6 +5931,7 @@ EvosAttacks2::
 	learnset 40, PSYSHOCK
 	learnset 41, SWAGGER
 	learnset 45, PSYCHIC_M
+	learnset 47, TELEPORT ; Chilly Reception
 	learnset 49, RAIN_DANCE ; Trump Card → TM move
 	learnset 52, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 54, BELLY_DRUM ; Psych Up → egg move
@@ -6078,6 +6080,7 @@ endc
 	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 31, DRAGON_DANCE ; new move
 	learnset 31, BULK_UP ; Coil
+	learnset 32, GIGA_IMPACT ; Hyper Drill
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 34, TAILWIND ; new move
 	learnset 36, THUNDER_WAVE_GLARE_STUN_SPORE
@@ -6269,6 +6272,7 @@ endc
 	learnset 21, TOXIC_SPIKES
 	learnset 23, TAUNT
 	learnset 25, PAIN_SPLIT ; Stockpile + Spit Up → HGSS move tutor
+	learnset 28, INFERNAL_PARADE_BITTER_MALICE ; Barb Barrage
 	learnset 29, REVERSAL ; Revenge → Sw/Sh move
 	learnset 31, DIG_PHANTOM_FORCE_DIVE
 	learnset 33, WATER_PULSE ; Brine → TM move
@@ -8144,6 +8148,7 @@ endc
 	learnset 21, TOXIC_SPIKES
 	learnset 23, TAUNT
 	learnset 25, PAIN_SPLIT ; Stockpile + Spit Up → HGSS move tutor
+	learnset 28, INFERNAL_PARADE_BITTER_MALICE ; Barb Barrage
 	learnset 29, REVERSAL ; Revenge → Sw/Sh move
 	learnset 31, DIG_PHANTOM_FORCE_DIVE
 	learnset 33, WATER_PULSE ; Brine → TM move
@@ -8175,6 +8180,7 @@ endc
 	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 31, DRAGON_DANCE ; new move
 	learnset 31, BULK_UP ; Coil
+	learnset 32, GIGA_IMPACT ; Hyper Drill
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 34, TAILWIND ; new move
 	learnset 36, THUNDER_WAVE_GLARE_STUN_SPORE
@@ -8572,6 +8578,7 @@ endc
 	learnset 55, ICICLE_CRASH
 
 	evos_attacks Baxcalibur
+	learnset 1, CLOSE_COMBAT ; Glaive Rush (evolution move)
 	learnset 1, ROCK_SMASH
 	learnset 1, IRON_TAIL
 	learnset 1, HAIL
@@ -8908,6 +8915,7 @@ endc
 	learnset 50, FLARE_BLITZ_WAVE_CRASH
 
 	evos_attacks Incineroar
+	learnset 1, RAGE ; Darkest Lariat (shares its slot); evolution move
 	learnset 1, BULK_UP
 	learnset 1, CROSS_CHOP
 	learnset 1, EMBER

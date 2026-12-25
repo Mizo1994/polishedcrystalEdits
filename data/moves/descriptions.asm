@@ -482,6 +482,11 @@ CloseCombatDescription:
 	next "Def and Sp.Def."
 	done
 
+GlaiveRushDescription:
+	text "Until it moves, the"
+	next "user is hit harder."
+	done
+
 AuroraBeamDescription:
 PlayRoughDescription:
 	text "An attack that may"
@@ -935,6 +940,11 @@ GigaImpactDescription:
 	next "2nd turn: Rest"
 	done
 
+HyperDrillDescription:
+	text "A spinning drill"
+	next "that beats Protect."
+	done
+
 DigDescription:
 	text "1st turn: Vanish"
 	next "2nd turn: Attack"
@@ -1258,6 +1268,11 @@ RevelationDanceDescription:
 KowtowCleaveDescription:
 	text "A deadly slash that"
 	next "never misses."
+	done
+
+DarkestLariatDescription:
+	text "Ignores the foe's"
+	next "stat changes."
 	done
 
 FlowerTrickDescription:
@@ -1642,6 +1657,11 @@ BitterMaliceDescription:
 	next "statused foes more"
 	done
 
+BarbBarrageDescription:
+	text "May poison. Double"
+	next "power if poisoned."
+	done
+
 InfestationDescription:
 	text "Swarms the foe for"
 	next "2-5 turns."
@@ -1818,6 +1838,11 @@ DazzleDescription:
 FlatterDescription:
 	text "Dazzles foe, but"
 	next "sharply ups Sp.Atk"
+	done
+
+ChillyReceptionDescription:
+	text "Starts hail, then"
+	next "switches out."
 	done
 
 CoachingDescription:

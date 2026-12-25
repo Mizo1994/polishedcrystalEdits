@@ -102,6 +102,8 @@ DEF FOCUS_PUNCH_POWER      EQU 150 ; Ceaseless Edge's slot
 DEF PLASMA_FISTS_POWER     EQU 100 ; Drill Peck's slot
 DEF FLOWER_TRICK_POWER     EQU 70 ; Feint Attack's slot
 DEF KOWTOW_CLEAVE_POWER    EQU 85 ; Rage's slot
+DEF HYPER_DRILL_POWER      EQU 100 ; Giga Impact's slot
+DEF DARKEST_LARIAT_POWER   EQU 85 ; Rage's slot (has to be the same as Kowtow Cleave's)
 DEF SHACKLE_SHOT_POWER     EQU 80 ; Crabhammer's slot
 DEF THROAT_CHOP_POWER      EQU 80 ; Octazooka's slot
 DEF WATER_SHURIKEN_POWER   EQU 15 ; Icicle Spear's slot
@@ -133,7 +135,8 @@ DEF EERIE_SPELL_PP_DROP    EQU 3
 DEF GRUDGE_MIN_PP_DROP     EQU 2 ; or one more, at random
 
 ; wPlayerTauntCount and wEnemyTauntCount
-DEF TAUNT_COUNT_MASK       EQU %00001111
+DEF TAUNT_COUNT_MASK       EQU %00000111
+DEF GLAIVE_RUSH_F          EQU 3 ; not a count: exposed after using Glaive Rush
 DEF THROAT_CHOP_COUNT_MASK EQU %11110000
 DEF THROAT_CHOP_TURNS EQU 2 ; counts the turn it's used on
 
