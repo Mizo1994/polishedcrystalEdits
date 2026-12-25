@@ -119,7 +119,7 @@ GetTempMonMovePower::
 	cp HYDRO_PUMP_ARMOR_CANNON
 	jr z, .hydro_pump
 	cp PETAL_DANCE_AEROBLAST
-	jr z, .petal_dance
+	jp z, .petal_dance
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jp z, .crabhammer
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
@@ -130,6 +130,8 @@ GetTempMonMovePower::
 	jr z, .gigaton_power
 	cp MYSTIC_FIRE
 	jr z, .mystic_fire
+	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
+	jr z, .fiery_dance
 	cp CEASELESS_EDGE_STONE_AXE
 	jr nz, .base
 	ld a, d
@@ -190,6 +192,12 @@ GetTempMonMovePower::
 	ld a, d
 	cp ELECTRIC ; Spirit Break is as strong as Mystic Fire
 	ld b, ELECTROWEB_POWER
+	jr z, .variant
+	jr .base
+.fiery_dance
+	ld a, d
+	cp WATER ; the other variants are as strong as Fiery Dance
+	ld b, CHILLING_WATER_POWER
 	jr z, .variant
 	jr .base
 .drill_peck

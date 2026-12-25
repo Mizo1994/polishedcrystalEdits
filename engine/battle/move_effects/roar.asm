@@ -4,6 +4,9 @@ BattleCommand_roar:
 BattleCommand_starttwilight:
 	farjp StartTwilightEffect
 
+BattleCommand_chillfreeze:
+	farjp ChillingWaterFreeze
+
 BattleCommand_stormrain:
 	farjp StormFrontRain
 

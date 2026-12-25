@@ -149,7 +149,7 @@
 	const LEECH_LIFE_HORN_LEECH_BITTER_BLADE    ; $8d (Drum Beating for DrumBeatingUsers)
 	const DRAINING_KISS ; $8e (Storm Front for StormFrontUsers)
 	const BRAVE_BIRD    ; $8f
-	const FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; $90 (Lumina Crash, Overdrive or Torch Song for some Pokemon)
+	const FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; $90 (Lumina Crash, Overdrive, Torch Song or Chilling Water for some Pokemon)
 	const WATER_PULSE   ; $91
 	const DIZZY_PUNCH   ; $92 (Trop Kick for TropKickUsers)
 	const POISON_FANG   ; $93
@@ -451,35 +451,36 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_BARB_BARRAGE       ; (Infernal Parade move ID, Barb Barrage users)
 	const ANIM_GRAV_APPLE         ; (Bonemerang move ID, Grav Apple users)
 	const ANIM_APPLE_ACID         ; (Earth Power move ID, Apple Acid users)
+	const ANIM_CHILLING_WATER     ; (Fiery Dance move ID, Chilling Water users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
-	const ANIM_SLP                ; $10d
-	const ANIM_BRN                ; $10e
-	const ANIM_PSN                ; $10f
-	const ANIM_SAP                ; $110
-	const ANIM_FRZ                ; $111
-	const ANIM_PAR                ; $112
-	const ANIM_IN_LOVE            ; $113
-	const ANIM_IN_SANDSTORM       ; $114
-	const ANIM_IN_HAIL            ; $115
-	const ANIM_UNDER_CURSE        ; $116
-	const ANIM_CONFUSED           ; $117
-	const ANIM_STAT_UP            ; $118
-	const ANIM_STAT_DOWN          ; $119
-	const ANIM_SHARPEN            ; $11a
+	const ANIM_SLP                ; $10e
+	const ANIM_BRN                ; $10f
+	const ANIM_PSN                ; $110
+	const ANIM_SAP                ; $111
+	const ANIM_FRZ                ; $112
+	const ANIM_PAR                ; $113
+	const ANIM_IN_LOVE            ; $114
+	const ANIM_IN_SANDSTORM       ; $115
+	const ANIM_IN_HAIL            ; $116
+	const ANIM_UNDER_CURSE        ; $117
+	const ANIM_CONFUSED           ; $118
+	const ANIM_STAT_UP            ; $119
+	const ANIM_STAT_DOWN          ; $11a
+	const ANIM_SHARPEN            ; $11b
 
 	; These animations play no matter the battle animation settings
-	const ANIM_THROW_POKE_BALL    ; $11b
-	const ANIM_SEND_OUT_MON       ; $11c
-	const ANIM_RETURN_MON         ; $11d
-	const ANIM_GHOST_TRANSFORM    ; $11e
+	const ANIM_THROW_POKE_BALL    ; $11c
+	const ANIM_SEND_OUT_MON       ; $11d
+	const ANIM_RETURN_MON         ; $11e
+	const ANIM_GHOST_TRANSFORM    ; $11f
 
 	; Generic "hit" animations
-	const ANIM_MISS               ; $11f
-	const ANIM_ENEMY_DAMAGE       ; $120
-	const ANIM_PLAYER_DAMAGE      ; $121
-	const ANIM_HIT_CONFUSION      ; $122
-	const ANIM_HELD_ITEM_TRIGGER  ; $123
+	const ANIM_MISS               ; $120
+	const ANIM_ENEMY_DAMAGE       ; $121
+	const ANIM_PLAYER_DAMAGE      ; $122
+	const ANIM_HIT_CONFUSION      ; $123
+	const ANIM_HELD_ITEM_TRIGGER  ; $124
 
 DEF ANIM_AFFECTION EQU ANIM_IN_LOVE ; just an alias for now
 DEF NUM_BATTLE_ANIMS EQU const_value - 1
