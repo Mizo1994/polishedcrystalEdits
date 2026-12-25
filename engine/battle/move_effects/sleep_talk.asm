@@ -26,9 +26,9 @@ BattleCommand_sleeptalk:
 ; d: disabled move ID
 ; e: eligible move flags (%0000eeee)
 	ld a, [hli]
+	sla e ; empty slots need a flag too, since .get_move_loop counts back from the last
 	and a
-	jr z, .end_loop
-	sla e
+	jr z, .next_move
 	cp d
 	jr z, .next_move
 
@@ -49,7 +49,6 @@ BattleCommand_sleeptalk:
 	dec b
 	jr nz, .usable_move_loop
 
-.end_loop
 	pop hl
 	ld a, c
 	and a
