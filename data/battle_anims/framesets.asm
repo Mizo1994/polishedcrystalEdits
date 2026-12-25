@@ -900,11 +900,6 @@ endr
 	battleoamframe BATTLEANIMOAMSET_CLEAVE_GASH, 28
 	battleoamframe BATTLEANIMOAMSET_CLEAVE_CUT,  5
 	battleoamdelete
-	db 0 ; padding
-	; Sacred Sword's spinning stars, picked by BattleAnimFunction_GoldenStar (see
-	; GOLDEN_STAR_FRAME)
-	battleoamframe BATTLEANIMOAMSET_GOLDEN_STAR_1,  8
-	battleoamframe BATTLEANIMOAMSET_GOLDEN_STAR_2,  8
 
 .Frameset_SpellbindWand:
 	battleoamframe BATTLEANIMOAMSET_SPELLBIND_WAND, 32

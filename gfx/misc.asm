@@ -359,7 +359,6 @@ AnimObjVikingCleaveGFX:: INCBIN "gfx/battle_anims/viking_cleave.2bpp.lzp"
 AnimObjScaleGFX::        INCBIN "gfx/battle_anims/scale.2bpp.lzp"
 AnimObjDragonScaleGFX::  INCBIN "gfx/battle_anims/dragon_scale.2bpp.lzp"
 AnimObjTrapMushroomGFX:: INCBIN "gfx/battle_anims/trap_mushroom.2bpp.lzp"
-AnimObjGoldenStarGFX::   INCBIN "gfx/battle_anims/golden_star.2bpp.lzp"
 
 
 SECTION "Weather Icons", ROMX
