@@ -6336,76 +6336,7 @@ BattleCommand_traptarget:
 	dbw CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, ShackleShotTrapText ; 'was chained up!'
 
 BattleCommand_recoil:
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	ld b, a
-	inc a ; cp STRUGGLE
-	jr z, .StruggleRecoil
-
-	; For all other moves, potentially disable
-	; recoil based on ability
-	call GetTrueUserIgnorableAbility
-	cp ROCK_HEAD
-	ret z
-	cp MAGIC_GUARD
-	ret z
-
-	ld a, b
-	cp DOUBLE_EDGE
-	jr z, .OneThirdRecoil
-	cp FLARE_BLITZ_WAVE_CRASH
-	jr z, .OneThirdRecoil
-	cp HEAD_SMASH
-	jr z, .OneThirdRecoil
-	cp ZAP_CANNON_LIGHT_OF_RUIN
-	jr z, .HalfRecoil ; only Light of Ruin gets here (Zap Cannon has no recoil)
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	ld d, a
-; get 1/4 damage or 1 HP, whichever is higher
-	ld a, [wCurDamage]
-	ld b, a
-	ld a, [wCurDamage + 1]
-	ld c, a
-	call HalveBC
-	call HalveBC
-.recoil_floor
-	call FloorBC
-	farcall SubtractHPFromUser
-.recoil_text
-	ld hl, RecoilText
-	jmp StdBattleTextbox
-
-.StruggleRecoil
-	call GetQuarterMaxHP
-	jr .recoil_floor
-
-.HalfRecoil
-; get 1/2 damage or 1 HP, whichever is higher
-	ld a, [wCurDamage]
-	ld b, a
-	ld a, [wCurDamage + 1]
-	ld c, a
-	call HalveBC
-	jr .recoil_floor
-
-.OneThirdRecoil
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	ld d, a
-	ld a, [wCurDamage]
-	ldh [hDividend], a
-	ld a, [wCurDamage + 1]
-	ldh [hDividend + 1], a
-	ld a, 3
-	ldh [hDivisor], a
-	ld b, 2
-	farcall Divide
-	ldh a, [hQuotient + 2]
-	ld c, a
-	ldh a, [hQuotient + 1]
-	ld b, a
-	jr .recoil_floor
+	farjp _BattleCommand_recoil
 
 BattleCommand_confusetarget:
 	call GetOpponentItem
@@ -6735,7 +6666,7 @@ BoostJumptable:
 	dbw ACROBATICS, DoAcrobatics
 	dbw FACADE,     DoFacade
 	dbw HEX,        DoHex
-	dbw INFERNAL_PARADE_BITTER_MALICE, DoHex
+	dbw INFERNAL_PARADE_BITTER_MALICE, DoInfernalParade
 	dbw VENOSHOCK,  DoVenoshock
 	dbw KNOCK_OFF,  DoKnockOff
 	dbw PURSUIT,    DoPursuit
@@ -6770,16 +6701,24 @@ DoFacade:
 	and 1 << BRN | 1 << PSN | 1 << PAR
 	jr DoubleDamageIfNZ
 
-DoHex:
-	ld a, BATTLE_VARS_STATUS_OPP
+DoInfernalParade:
+; Barb Barrage (its slot for BarbBarrageUsers) only doubles against poison.
+	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
-	and a
-	jr DoubleDamageIfNZ
+	cp EFFECT_BARB_BARRAGE
+	jr z, DoVenoshock
+	; fallthrough
+DoHex:
+	ld b, $ff ; any status problem
+	jr DoubleDamageIfOpponentStatus
 
 DoVenoshock:
+	ld b, 1 << PSN
+	; fallthrough
+DoubleDamageIfOpponentStatus:
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVar
-	bit PSN, a
+	and b
 	jr DoubleDamageIfNZ
 
 DoPursuit:

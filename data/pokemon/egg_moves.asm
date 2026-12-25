@@ -1112,6 +1112,7 @@ QwilfishEggSpeciesMoves:
 	db WATER_PULSE
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db SHOCKWAVE
+	db INFERNAL_PARADE_BITTER_MALICE ; Barb Barrage
 	db $ff
 
 QwilfishHisuianEggSpeciesMoves:
