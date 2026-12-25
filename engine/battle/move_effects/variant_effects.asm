@@ -1,5 +1,5 @@
-; Effects of a few moves, and the damage of Psywave and Crystal Bolt. Here rather than in "Effect
-; Commands" or "Move Variants" because those banks are full.
+; Effects of a few moves, and the damage of Psywave, Crystal Bolt and Shell Side Arm.
+; Here rather than in "Effect Commands" or "Move Variants" because those banks are full.
 
 GetPsywaveDamage::
 ; Psywave (Dragon Rage's slot for PsywaveUsers) does a random 100% to 150% of the
@@ -251,6 +251,120 @@ GetSpecialAttackLevels::
 	ld de, wEnemyAtkLevel
 	ret
 
+CheckShellSideArmIsPhysical::
+; Carry if Shell Side Arm does more damage as a physical move: that's if the user's
+; Attack / the target's Defense is higher than the user's Special Attack / the
+; target's Special Defense, stat stages included. Preserves bc, de and hl. Doesn't use
+; Multiply so that a damage calculation in progress can't be overwritten.
+	push hl
+	push de
+	push bc
+	; Compare Attack * Special Defense with Special Attack * Defense
+	ld hl, wBattleMonSpAtk
+	ld de, wPlayerSAtkLevel - wPlayerStatLevels
+	call .GetUserStat
+	push bc
+	ld hl, wBattleMonDefense
+	ld de, wPlayerDefLevel - wPlayerStatLevels
+	call .GetOpponentStat
+	pop de
+	call .Multiply
+	push af
+	push hl
+	ld hl, wBattleMonAttack
+	ld de, wPlayerAtkLevel - wPlayerStatLevels
+	call .GetUserStat
+	push bc
+	ld hl, wBattleMonSpDef
+	ld de, wPlayerSDefLevel - wPlayerStatLevels
+	call .GetOpponentStat
+	pop de
+	call .Multiply
+	ld c, a
+	pop de
+	pop af
+	ld b, a
+	; carry if b:de (special) < c:hl (physical)
+	ld a, e
+	sub l
+	ld a, d
+	sbc h
+	ld a, b
+	sbc c
+	jmp PopBCDEHL
+
+.GetOpponentStat:
+	call StackCallOpponentTurn
+.GetUserStat:
+; input: hl = stat on the player's side, de = offset of its stage
+; output: bc = the user's stat with its stage applied (at most 999 * 4)
+	call GetUserMonAttr
+	ld a, [hli]
+	ld b, a
+	ld c, [hl]
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerStatLevels
+	jr z, .got_levels
+	ld hl, wEnemyStatLevels
+.got_levels
+	add hl, de
+	ld a, [hl]
+	ld h, b
+	ld l, c
+	call CheckCrystalBoltUsesAttack.GetStageMultiplier
+	ld d, h
+	ld e, l
+	; hl = stat * b
+.multiply_stat
+	dec b
+	jr z, .divide_stat
+	add hl, de
+	jr .multiply_stat
+.divide_stat
+	; bc = hl / c
+	ld e, c
+	ld bc, -1
+.divide_loop
+	inc bc
+	ld a, l
+	sub e
+	ld l, a
+	jr nc, .divide_loop
+	dec h
+	bit 7, h
+	jr z, .divide_loop
+	ret
+
+.Multiply:
+; input: bc, de = factors below $1000
+; output: a:hl = bc * de
+	; skip the top 4 bits of de, which are 0
+	ld a, 4
+.align
+	sla e
+	rl d
+	dec a
+	jr nz, .align
+	ld h, a
+	ld l, a
+	; go through the other 12 bits
+	call .multiply_6_bits
+.multiply_6_bits
+	call .multiply_3_bits
+.multiply_3_bits
+	call .multiply_bit
+	call .multiply_bit
+.multiply_bit
+	add hl, hl
+	adc a
+	sla e
+	rl d
+	ret nc
+	add hl, bc
+	adc 0
+	ret
+
 CheckCrystalBoltUsesAttack:
 ; Carry if the current move is Crystal Bolt and the user's Attack is higher than
 ; its Special Attack, stat stages included. Preserves bc, de and hl. Doesn't use
@@ -344,4 +458,60 @@ CheckCrystalBoltUsesAttack:
 	add hl, bc
 	dec a
 	jr nz, .add
+	ret
+
+SuperEffectiveMoves:
+; Moves that are super effective against a type whatever the type chart says.
+; The type chart needs an entry for the matchup, even if it's EFFECTIVE.
+; move, its type for the variant, defending type
+	db MOONBLAST,    FIRE,     WATER  ; Boil
+	db FLAMETHROWER, ICE,      WATER  ; Freeze-Dry
+	db EXTRASENSORY, POISON,   STEEL  ; Steel Eater
+	db DREAM_EATER,  ELECTRIC, GROUND ; Crystal Bolt
+	db AURA_SPHERE,  DRAGON,   FAIRY  ; Regal Burst
+	db DRAINING_KISS, FLYING,  WATER  ; Storm Front
+	db 0 ; end
+
+AdjustTypeMultiplier::
+; Change a type chart entry that applies to the current move.
+; input: a = multiplier, d = the move's type, e = defending type
+; output: a = new multiplier. Preserves bc, de and hl.
+	push hl
+	push bc
+	ld c, a
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	ld b, a
+	ld hl, SuperEffectiveMoves
+.loop
+	ld a, [hli]
+	and a
+	jr z, .check_flying
+	cp b
+	ld a, [hli]
+	jr nz, .next
+	cp d
+	jr nz, .next
+	ld a, [hl]
+	cp e
+	jr z, .super_effective
+.next
+	inc hl
+	jr .loop
+
+.super_effective
+	ld c, SUPER_EFFECTIVE
+	jr .done
+
+.check_flying
+	ld a, c
+	cp SUPER_EFFECTIVE
+	jr nz, .done
+	farcall CheckFlyingWeaknessRemoved
+	jr z, .done
+	ld c, EFFECTIVE
+.done
+	ld a, c
+	pop bc
+	pop hl
 	ret

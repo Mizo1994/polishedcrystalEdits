@@ -816,12 +816,15 @@ GetMoveDesc:
 .not_psyshock
 	cp STRANGE_STEAM
 	jr nz, .not_strange_steam
-	; Strange Steam's slot doubles as Freeze Glare
+	; Strange Steam's slot doubles as Freeze Glare and Shell Side Arm
 	farcall GetStrangeSteamFormIndex
 	and a
 	ld hl, StrangeSteamDescription
 	ret z
+	dec a
 	ld hl, FreezingGlareDescription
+	ret z
+	ld hl, ShellSideArmDescription
 	ret
 
 .not_strange_steam

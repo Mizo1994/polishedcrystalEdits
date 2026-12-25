@@ -1707,6 +1707,11 @@ FreezingGlareDescription:
 	next "may freeze."
 	done
 
+ShellSideArmDescription:
+	text "Hits the weaker"
+	next "Def. May poison."
+	done
+
 ThunderKickDescription:
 	text "An electric kick."
 	next "Lowers Defense."

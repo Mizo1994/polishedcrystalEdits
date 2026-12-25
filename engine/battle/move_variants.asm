@@ -137,6 +137,7 @@ INCLUDE "data/pokemon/psywave_users.asm"
 INCLUDE "data/pokemon/psychic_fangs_users.asm"
 INCLUDE "data/pokemon/astonish_users.asm"
 INCLUDE "data/pokemon/branch_poke_users.asm"
+INCLUDE "data/pokemon/shell_side_arm_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -517,6 +518,13 @@ CheckUserIsAstonishUser::
 ; Preserves bc, de and hl.
 	push hl
 	ld hl, AstonishUsers
+	jmp _CheckMoveUserInList
+
+CheckUserIsShellSideArmUser::
+; Carry if the Pokemon using the current move is a Shell Side Arm user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, ShellSideArmUsers
 	jmp _CheckMoveUserInList
 
 CheckUserIsPsychicFangsUser::
@@ -965,9 +973,26 @@ AdjustBattleMoveType:
 
 .FreezingGlare:
 ; Strange Steam's slot used as Freezing Glare: freezes 30% of the time.
+	ld a, d
+	cp POISON
+	jr z, .ShellSideArm
 	push de
 	lb de, EFFECT_FREEZE_HIT, 30
 	jp .SetEffect
+
+.ShellSideArm:
+; Strange Steam's slot used as Shell Side Arm (the Poison-type variant): poisons 20%
+; of the time, and is physical or special, whichever would do more damage.
+	push de
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVarAddr
+	farcall CheckShellSideArmIsPhysical
+	ld [hl], SPECIAL
+	jr nc, .got_shell_side_arm_category
+	ld [hl], PHYSICAL
+.got_shell_side_arm_category
+	lb de, EFFECT_POISON_HIT, 20
+	jmp .SetEffect
 
 .ThunderKick:
 ; Play Rough's slot used as Thunder Kick: always lowers Defense.
@@ -1741,6 +1766,9 @@ MoveStatVariants:
 	db STRANGE_STEAM
 	dw FreezingGlareUsers
 	db PSYCHIC, 100
+	db STRANGE_STEAM
+	dw ShellSideArmUsers
+	db POISON, 100
 	db PLAY_ROUGH
 	dw ThunderKickUsers
 	db ELECTRIC, 100
@@ -2068,62 +2096,6 @@ CheckUserIsWorkUpUser::
 ; Carry if the user's Growth is Work Up (no Sun boost).
 	ld hl, WorkUpUsers
 	jmp CheckUserInList
-
-SuperEffectiveMoves:
-; Moves that are super effective against a type whatever the type chart says.
-; The type chart needs an entry for the matchup, even if it's EFFECTIVE.
-; move, its type for the variant, defending type
-	db MOONBLAST,    FIRE,     WATER  ; Boil
-	db FLAMETHROWER, ICE,      WATER  ; Freeze-Dry
-	db EXTRASENSORY, POISON,   STEEL  ; Steel Eater
-	db DREAM_EATER,  ELECTRIC, GROUND ; Crystal Bolt
-	db AURA_SPHERE,  DRAGON,   FAIRY  ; Regal Burst
-	db DRAINING_KISS, FLYING,  WATER  ; Storm Front
-	db 0 ; end
-
-AdjustTypeMultiplier::
-; Change a type chart entry that applies to the current move.
-; input: a = multiplier, d = the move's type, e = defending type
-; output: a = new multiplier. Preserves bc, de and hl.
-	push hl
-	push bc
-	ld c, a
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	ld b, a
-	ld hl, SuperEffectiveMoves
-.loop
-	ld a, [hli]
-	and a
-	jr z, .check_flying
-	cp b
-	ld a, [hli]
-	jr nz, .next
-	cp d
-	jr nz, .next
-	ld a, [hl]
-	cp e
-	jr z, .super_effective
-.next
-	inc hl
-	jr .loop
-
-.super_effective
-	ld c, SUPER_EFFECTIVE
-	jr .done
-
-.check_flying
-	ld a, c
-	cp SUPER_EFFECTIVE
-	jr nz, .done
-	farcall CheckFlyingWeaknessRemoved
-	jr z, .done
-	ld c, EFFECTIVE
-.done
-	ld a, c
-	pop bc
-	pop hl
-	ret
 
 PartnerMoves:
 ; Let's Go partner moves, and Regal Burst. Their names, types and accuracies are in
@@ -3588,6 +3560,8 @@ MoveNameVariants:
 	dw NightDazeUsers, .NightDaze
 	db STRANGE_STEAM
 	dw FreezingGlareUsers, .FreezingGlare
+	db STRANGE_STEAM
+	dw ShellSideArmUsers, .ShellSideArm
 	db PLAY_ROUGH
 	dw ThunderKickUsers, .ThunderKick
 	db DIZZY_PUNCH
@@ -3787,6 +3761,7 @@ MoveNameVariants:
 .Covet:       db "Covet@"
 .NightDaze:   db "Night Daze@"
 .FreezingGlare: db "Freeze Glare@"
+.ShellSideArm: db "ShellSideArm@"
 .ThunderKick: db "Thunder Kick@"
 .TropKick:    db "Trop Kick@"
 .BlazeKick:   db "Blaze Kick@"
@@ -4201,9 +4176,16 @@ GetPsyshockFormIndex::
 	jmp GetListMovesFormIndex
 
 GetStrangeSteamFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Strange Steam, 1 Freeze Glare.
+; Uses wListMovesSpecies/Form. Returns a = 0 Strange Steam, 1 Freeze Glare,
+; 2 Shell Side Arm.
 	ld hl, FreezingGlareUsers
-	jmp GetListMovesFormIndex
+	call GetListMovesFormIndex
+	and a
+	ret nz
+	ld hl, ShellSideArmUsers
+	call GetListMovesFormIndex
+	add a
+	ret
 
 GetPlayRoughFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Play Rough, 1 Thunder Kick.
@@ -4908,9 +4890,14 @@ CheckBattleAnimSubstitution::
 	ld hl, NightDazeUsers
 	jp z, .check_species_list
 	cp STRANGE_STEAM
+	jr nz, .not_strange_steam
 	ld de, ANIM_FREEZING_GLARE
 	ld hl, FreezingGlareUsers
-	jp z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_SHELL_SIDE_ARM
+	ld hl, ShellSideArmUsers
+	jp .check_species_list
+.not_strange_steam
 	cp PLAY_ROUGH
 	ld de, ANIM_THUNDER_KICK
 	ld hl, ThunderKickUsers

@@ -153,7 +153,7 @@
 	const WATER_PULSE   ; $91
 	const DIZZY_PUNCH   ; $92 (Trop Kick for TropKickUsers)
 	const POISON_FANG   ; $93
-	const STRANGE_STEAM ; $94 (Freeze Glare for FreezingGlareUsers)
+	const STRANGE_STEAM ; $94 (Freeze Glare for FreezingGlareUsers, Shell Side Arm for ShellSideArmUsers)
 	const EXTRASENSORY  ; $95 (Steel Eater for SteelEaterUsers)
 	const SIGNAL_BEAM  ; $96
 	const DRAGON_DANCE  ; $97
@@ -439,6 +439,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_ASTONISH           ; (Mega Drain move ID, Astonish users)
 	const ANIM_BRANCH_POKE        ; (Peck move ID, Branch Poke users)
 	const ANIM_POUND              ; (Tackle move ID, Pound users)
+	const ANIM_SHELL_SIDE_ARM     ; (Strange Steam move ID, Shell Side Arm users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10d
