@@ -15,6 +15,7 @@ INCLUDE "data/pokemon/confuse_forms.asm"
 INCLUDE "data/pokemon/withdraw_harden_users.asm"
 INCLUDE "data/pokemon/work_up_users.asm"
 INCLUDE "data/pokemon/stone_axe_users.asm"
+INCLUDE "data/pokemon/gravel_storm_users.asm"
 INCLUDE "data/pokemon/string_shot_users.asm"
 INCLUDE "data/pokemon/toxic_thread_users.asm"
 INCLUDE "data/pokemon/spider_web_users.asm"
@@ -840,6 +841,8 @@ AdjustBattleMoveType:
 	dw .AppleAcid
 	db KARATE_CHOP
 	dw .PoisonTail
+	db VENOSHOCK
+	dw .GravelStorm
 	db 0
 
 .PartnerMove:
@@ -1632,6 +1635,13 @@ AdjustBattleMoveType:
 	lb de, EFFECT_FOCUS_PUNCH, FOCUS_PUNCH_POWER
 	jp .SetEffectAndPower
 
+.GravelStorm:
+; Venoshock's slot used as Gravel Storm: sets Stealth Rock after the hit (see
+; LayCeaselessEdgeHazard).
+	push de
+	lb de, EFFECT_CEASELESS_EDGE, GRAVEL_STORM_POWER
+	jp .SetEffectAndPower
+
 .SacredFire:
 ; Power Whip's slot used as Sacred Fire: a 50% chance to burn. Megahorn users
 ; also get here and keep the slot's plain hit. Preserves de.
@@ -1706,6 +1716,9 @@ MoveStatVariants:
 	db CEASELESS_EDGE_STONE_AXE
 	dw FocusPunchUsers
 	db FIGHTING, 100
+	db VENOSHOCK
+	dw GravelStormUsers
+	db ROCK, 90
 	db SCARY_FACE_STRING_SHOT
 	dw StringShotUsers
 	db BUG, 95
@@ -3739,6 +3752,8 @@ MoveNameVariants:
 	dw AppleAcidUsers, .AppleAcid
 	db KARATE_CHOP
 	dw PoisonTailUsers, .PoisonTail
+	db VENOSHOCK
+	dw GravelStormUsers, .GravelStorm
 	db 0
 
 .Transform:   db "Transform@"
@@ -3915,6 +3930,7 @@ MoveNameVariants:
 .GravApple:   db "Grav Apple@"
 .AppleAcid:   db "Apple Acid@"
 .PoisonTail:  db "Poison Tail@"
+.GravelStorm: db "Gravel Storm@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -4339,6 +4355,11 @@ GetTeleportFormIndex::
 	add 2
 	ret
 
+GetVenoshockFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Venoshock, 1 Gravel Storm.
+	ld hl, GravelStormUsers
+	jmp GetListMovesFormIndex
+
 GetTauntFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Taunt, 1 Powder Dust.
 	ld hl, PowderDustUsers
@@ -4755,6 +4776,7 @@ MoveAnimVariants:
 	anim_variant RAGE, ANIM_KOWTOW_CLEAVE, KowtowCleaveUsers
 	anim_variant RAGE, ANIM_DARKEST_LARIAT, DarkestLariatUsers
 	anim_variant RAGE, ANIM_VIKING_CLEAVE, VikingCleaveUsers
+	anim_variant VENOSHOCK, ANIM_GRAVEL_STORM, GravelStormUsers
 	anim_variant ICICLE_SPEAR, ANIM_WATER_SHURIKEN, WaterShurikenUsers
 	anim_variant ACID, ANIM_AIR_CUTTER, AirCutterUsers
 	anim_variant BUG_BUZZ, ANIM_SPARKLING_ARIA, SparklingAriaUsers
