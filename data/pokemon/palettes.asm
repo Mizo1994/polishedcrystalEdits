@@ -827,6 +827,7 @@ INCLUDE "gfx/pokemon/vibrava/normal.pal"
 INCLUDE "gfx/pokemon/vibrava/shiny.pal"
 INCLUDE "gfx/pokemon/flygon/normal.pal"
 INCLUDE "gfx/pokemon/flygon/shiny.pal"
+MawilePalettes:
 INCLUDE "gfx/pokemon/mawile/normal.pal"
 INCLUDE "gfx/pokemon/mawile/shiny.pal"
 INCLUDE "gfx/pokemon/emolga/normal.pal"
@@ -1207,7 +1208,7 @@ endc
 
 BackpicPalettes: ; see GetMonBackpicPalettePointer
 if DEF(MONOCHROME)
-rept 3
+rept 4
 	MONOCHROME_RGB_TWO
 	MONOCHROME_RGB_TWO
 endr
@@ -1215,6 +1216,9 @@ else
 LittenBackpicPalettes:
 INCLUDE "gfx/pokemon/litten/back_normal.pal"
 INCLUDE "gfx/pokemon/litten/back_shiny.pal"
+MawileBackpicPalettes:
+INCLUDE "gfx/pokemon/mawile/back_normal.pal"
+INCLUDE "gfx/pokemon/mawile/back_shiny.pal"
 MetagrossBackpicPalettes:
 INCLUDE "gfx/pokemon/metagross/back_normal.pal"
 INCLUDE "gfx/pokemon/metagross/back_shiny.pal"
