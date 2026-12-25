@@ -78,6 +78,11 @@ DEF NUM_TYPE_STARTER_CHOICES EQU 6
 DEF CLASSIC_STARTER_ROLL EQU 2 ; Cyndaquil, Totodile and Chikorita in TypeStarterMons
 DEF NUM_RIVAL_TEAMS EQU 3 ; per starter, for the rival and for Lyra
 
+; Travelling trainers
+DEF NUM_TRAVELER_TEAMS   EQU 3
+DEF NUM_TRAVELER_STAGES  EQU 5 ; 1-2, 3-4, 5-6 and 7-8 badges, after the Elite Four
+DEF NUM_TRAVELER_PARTIES EQU NUM_TRAVELER_TEAMS * NUM_TRAVELER_STAGES
+
 ; ExtraStarterMenu arguments
 	const_def
 	const STARTERS_EXTRA ; 0
