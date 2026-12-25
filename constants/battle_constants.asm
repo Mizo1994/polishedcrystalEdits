@@ -132,6 +132,7 @@ DEF POISON_TAIL_POWER      EQU 50 ; Karate Chop's slot
 DEF GRAVEL_STORM_POWER     EQU 70 ; Venoshock's slot
 DEF SOLAR_BLADE_POWER      EQU 125 ; Thrash's slot
 DEF GRAV_APPLE_POWER       EQU 80 ; Bonemerang's slot
+DEF MOUNTAIN_GALE_POWER    EQU 100 ; Aqua Tail's slot
 DEF APPLE_ACID_POWER       EQU 80 ; Earth Power's slot
 DEF PSYWAVE_POWER          EQU 1 ; Dragon Rage's slot (see GetPsywaveDamage)
 

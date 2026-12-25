@@ -10158,6 +10158,7 @@ endc
 	learnset 46, CRUNCH
 	learnset 51, EARTHQUAKE
 	learnset 55, MIRROR_COAT
+	learnset 60, AQUA_TAIL ; Mountain Gale
 
 	evos_attacks AvaluggHisuian
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
@@ -10181,6 +10182,7 @@ endc
 	learnset 46, CRUNCH
 	learnset 51, EARTHQUAKE
 	learnset 55, MIRROR_COAT
+	learnset 61, AQUA_TAIL ; Mountain Gale
 
 	evos_attacks Avalugg
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
@@ -10203,6 +10205,7 @@ endc
 	learnset 46, CRUNCH
 	learnset 51, DOUBLE_EDGE
 	learnset 56, BLIZZARD
+	learnset 61, AQUA_TAIL ; Mountain Gale
 
 	evos_attacks Basculin
 	evo_data EVOLVE_LEVEL, 40, BASCULEGION

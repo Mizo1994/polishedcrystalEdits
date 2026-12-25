@@ -1214,6 +1214,64 @@ BattleAnim3_ScaleShot:
 	anim_wait 14
 	anim_ret
 
+BattleAnim3_MountainGale:
+	; Aqua Tail's slot for Mountain Gale users: ice gathers in front of the user into an
+	; iceberg (as in Rock Wrecker), which is hurled at the target and shatters over it
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_ICE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_3gfx ANIM_GFX_ROCKS, ANIM_GFX_HUGE_ROCK, ANIM_GFX_ICE
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $80, $1, $0
+	anim_obj ANIM_OBJ_ROCK_WRECKER_GROW, 48, 96, $0
+.gather
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $38
+	anim_wait 8
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $20
+	anim_wait 8
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $8
+	anim_wait 8
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_ROCK_WRECKER_CHARGE, 48, 96, $10
+	anim_wait 8
+	anim_loop 4, .gather
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_ROCK_WRECKER, 48, 90, $1
+	anim_wait 40
+	anim_incobj 18 ; the iceberg: the 18th object this animation spawned
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_wait 10
+	anim_clearobjs
+
+	; the iceberg shatters
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $3, $0
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $9c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 64, $d0
+	anim_wait 6
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_ICE_SPLASH, 128, 64, $28
+	anim_obj ANIM_OBJ_ICE_SPLASH, 128, 64, $9c
+	anim_wait 16
+.shards
+	anim_sound 0, 1, SFX_STRENGTH
+	anim_obj ANIM_OBJ_BIG_ICE_CHUNK,  15, 0,   8, 4, $30
+	anim_wait 4
+	anim_obj ANIM_OBJ_SMALL_ICE_CHUNK, -13, 0,   8, 4, $30
+	anim_wait 4
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_SMALL_ICE_CHUNK,  16, 0,   8, 0, $40
+	anim_wait 8
+	anim_loop 2, .shards
+	anim_wait 48
+	anim_ret
+
 BattleAnim3_GravelStorm:
 	; Venoshock's slot for Gravel Storm users: a sandstorm sweeps gravel into the
 	; target and whirls it around, then the stones burst apart. If this sets Stealth
