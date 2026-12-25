@@ -1325,6 +1325,11 @@ FlowerTrickDescription:
 	next "always crits."
 	done
 
+DragonHammerDescription:
+	text "Swings its body like"
+	next "a hammer."
+	done
+
 LeafBladeDescription:
 	text "Slashes with a leaf"
 	next "blade. High crits."
