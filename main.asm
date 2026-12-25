@@ -215,6 +215,7 @@ SECTION "Variant Effects", ROMX
 
 INCLUDE "engine/battle/move_effects/variant_effects.asm"
 INCLUDE "engine/battle/move_effects/powder_dust.asm"
+INCLUDE "engine/battle/move_effects/mycelium_might.asm"
 
 
 SECTION "Emergency Exit", ROMX

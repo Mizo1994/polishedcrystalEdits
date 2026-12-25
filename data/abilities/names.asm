@@ -188,6 +188,7 @@ AbilityNames:
 	dw Harbinger
 	dw RegalShield
 	dw SupremeOverlord
+	dw MyceliumMight
 	assert_table_length NUM_ABILITIES
 
 NoAbility:       rawchar "---@"
@@ -378,3 +379,4 @@ EmergencyExit:    rawchar "Emergency Exit@"
 Harbinger:        rawchar "Harbinger@"
 RegalShield:      rawchar "Regal Shield@"
 SupremeOverlord:  rawchar "SupremeOverlord@"
+MyceliumMight:    rawchar "Mycelium Might@"

@@ -204,4 +204,5 @@ AbilityFlags:
 	abilflag HARBINGER
 	abilflag REGAL_SHIELD
 	abilflag SUPREME_OVERLORD
+	abilflag MYCELIUM_MIGHT
 	assert_table_length NUM_ABILITIES
