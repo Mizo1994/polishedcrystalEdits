@@ -77,7 +77,7 @@
 	const SEISMIC_TOSS_NIGHT_SHADE  ; $45
 	const STRENGTH      ; $46
 	const ABSORB        ; $47
-	const MEGA_DRAIN    ; $48
+	const MEGA_DRAIN    ; $48 (Astonish for AstonishUsers)
 	const LEECH_SEED    ; $49
 	const GROWTH_WORK_UP        ; $4a
 	const RAZOR_LEAF    ; $4b
@@ -436,6 +436,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SONIC_BOOM         ; (Dragon Rage move ID, Sonic Boom users)
 	const ANIM_PSYWAVE            ; (Dragon Rage move ID, Psywave users)
 	const ANIM_PSYCHIC_FANGS      ; (Psycho Cut move ID, Psychic Fangs users)
+	const ANIM_ASTONISH           ; (Mega Drain move ID, Astonish users)
 	const ANIM_BRANCH_POKE        ; (Peck move ID, Branch Poke users)
 	const ANIM_POUND              ; (Tackle move ID, Pound users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon

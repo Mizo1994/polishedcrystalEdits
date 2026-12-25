@@ -86,7 +86,7 @@ RattataAlolanEggSpeciesMoves:
 
 SpearowEggSpeciesMoves:
 	dp SPEAROW, PLAIN_FORM
-	db SHADOW_SNEAK_MACH_PUNCH
+	db MEGA_DRAIN ; Astonish
 	db FEINT_ATTACK
 	db QUICK_ATTACK
 	db SCARY_FACE_STRING_SHOT
@@ -552,7 +552,7 @@ ShellderEggSpeciesMoves:
 
 GastlyEggSpeciesMoves:
 	dp GASTLY, PLAIN_FORM
-	db SHADOW_SNEAK_MACH_PUNCH
+	db MEGA_DRAIN ; Astonish
 	db DISABLE
 	db HAZE
 	db PERISH_SONG
@@ -1034,6 +1034,7 @@ MisdreavusEggSpeciesMoves:
 	db DESTINY_BOND
 	db NASTY_PLOT
 	db SCREECH
+	db SHADOW_SNEAK_MACH_PUNCH ; Shadow Sneak
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db SHOCKWAVE
 	db $ff
@@ -1065,7 +1066,7 @@ PinecoEggSpeciesMoves:
 DunsparceEggSpeciesMoves:
 	dp DUNSPARCE, NO_FORM
 	db AGILITY_ROCK_POLISH
-	db SHADOW_SNEAK_MACH_PUNCH
+	db MEGA_DRAIN ; Astonish
 	db BITE
 	db RAGE
 	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
