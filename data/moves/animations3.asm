@@ -163,11 +163,12 @@ BattleAnim3_HyperDrill:
 	anim_ret
 
 BattleAnim3_ShellSideArm:
-	; Strange Steam's slot for Shell Side Arm users: poison bubbles out of the shell on
-	; the user's arm, which then fires it at the target like a cannon
+	; Strange Steam's slot for Shell Side Arm users: poison bubbles up in the shell on
+	; the user's arm, which blasts a spiky shell at the target like a missile, trailing
+	; poison bubbles
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PAYBACK
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE
-	anim_3gfx ANIM_GFX_POISON, ANIM_GFX_WATER_BALL, ANIM_GFX_SMOKE_PUFF
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_SEANCE
+	anim_3gfx ANIM_GFX_SHELL_SHOT, ANIM_GFX_POISON, ANIM_GFX_HIT
 .charge
 	anim_sound 0, 0, SFX_TOXIC
 	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 36, 84, $5c
@@ -180,18 +181,34 @@ BattleAnim3_ShellSideArm:
 	anim_wait 3
 	anim_loop 3, .charge
 	anim_wait 16
+	; fire
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $1
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $2, $0
 	anim_sound 6, 2, SFX_SLUDGE_BOMB
-	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 40, 88, $0
-	anim_obj ANIM_OBJ_HYDRO_PUMP_SHOT, 44, 96, $4
-	anim_wait 4
-	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 48, 80, $0
-.shoot
-	anim_obj ANIM_OBJ_MUD_SHOT, 44, 96, $4
-	anim_wait 4
-	anim_loop 4, .shoot
+	anim_obj ANIM_OBJ_HIT_BIG, 40, 88, $0
+	anim_obj ANIM_OBJ_SHELL_SHOT, 48, 92, $4
+	anim_wait 3
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 52, 92, $e8
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 52, 92, $50
+	anim_wait 3
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 68, 84, $d0
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 68, 84, $5c
+	anim_wait 3
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 84, 76, $e8
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 84, 76, $50
+	anim_wait 3
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 100, 68, $d0
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 100, 68, $5c
+	anim_wait 3
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 116, 60, $e8
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 116, 60, $50
+	anim_wait 3
+	; and hit
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $4, $0
 	anim_bgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING, $0, BG_EFFECT_TARGET, $40
-	anim_sound 0, 1, SFX_BUBBLE_BEAM
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
 	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $5c
 	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $e8
 	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $d0
