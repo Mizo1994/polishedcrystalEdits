@@ -385,6 +385,9 @@ BattleAnimOAMData:
 	battleanimoam $00,  8, .OAMData_IcePeakBroken ; BATTLEANIMOAMSET_ICE_PEAK_TOP
 	battleanimoam $00,  6, .OAMData_IcePeakLeft ; BATTLEANIMOAMSET_ICE_PEAK_LEFT
 	battleanimoam $00,  4, .OAMData_IcePeakRight ; BATTLEANIMOAMSET_ICE_PEAK_RIGHT
+	battleanimoam $00,  2, .OAMData_LightBladeDown ; BATTLEANIMOAMSET_LIGHT_BLADE_DOWN
+	battleanimoam $02,  2, .OAMData_LightBladeRight ; BATTLEANIMOAMSET_LIGHT_BLADE_RIGHT
+	battleanimoam $04,  4, .OAMData_LightBladeDiagonal ; BATTLEANIMOAMSET_LIGHT_BLADE_DIAGONAL
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
@@ -2766,3 +2769,17 @@ BattleAnimOAMData:
 	dbsprite   1,   0, 4, 4, $0c, $0
 	dbsprite   0,   1, 4, 4, $15, $0
 	dbsprite   1,   1, 4, 4, $16, $0
+
+.OAMData_LightBladeDown:
+	dbsprite  -1,  -1, 4, 0, $00, $0
+	dbsprite  -1,   0, 4, 0, $01, $0
+
+.OAMData_LightBladeRight:
+	dbsprite  -1,  -1, 0, 4, $00, $0
+	dbsprite   0,  -1, 0, 4, $01, $0
+
+.OAMData_LightBladeDiagonal:
+	dbsprite  -1,  -1, 0, 0, $00, $0
+	dbsprite   0,  -1, 0, 0, $01, $0
+	dbsprite  -1,   0, 0, 0, $02, $0
+	dbsprite   0,   0, 0, 0, $03, $0
