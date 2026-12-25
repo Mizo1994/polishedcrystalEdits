@@ -366,7 +366,12 @@ RemoveTravelerAsm:
 	call GetMapObject
 	ld hl, MAPOBJECT_SPRITE
 	add hl, bc
-	ld [hl], 0
+	xor a
+	ld [hl], a
+	; Without a battle, the map's music still counts as playing,
+	; so playmapmusic would leave the encounter music on.
+	assert MUSIC_NONE == 0
+	ld [wMapMusic], a
 	ret
 
 RestoreMapScriptsBankAsm:
