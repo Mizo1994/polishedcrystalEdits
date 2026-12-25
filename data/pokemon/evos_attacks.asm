@@ -2384,6 +2384,7 @@ endc
 	learnset 25, PSYBEAM
 	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 29, BODY_SLAM
+	learnset 30, TELEPORT ; Fairy Dust (new move)
 	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 33, DAZZLINGLEAM
 	learnset 35, SING_HYPNOSIS_SPORE
@@ -2439,6 +2440,7 @@ endc
 	learnset 25, PSYBEAM
 	learnset 27, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 29, BODY_SLAM
+	learnset 30, TELEPORT ; Fairy Dust (new move)
 	learnset 31, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 33, DAZZLINGLEAM
 	learnset 35, SING_HYPNOSIS_SPORE

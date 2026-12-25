@@ -834,3 +834,60 @@ BattleAnim3_ChillingWater:
 	anim_obj ANIM_OBJ_WATER_GUN, 64, 70, $0
 	anim_wait 4
 	anim_ret
+
+BattleAnim3_FairyDust:
+	; Teleport's slot for Fairy Dust users: magic lights gather at the user's horn and
+	; fly to the target in a puff of pink dust, which settles over it
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PINK_HAZE
+	anim_3gfx ANIM_GFX_POWDER, ANIM_GFX_SHINE, ANIM_GFX_SPEED
+	anim_sound 0, 0, SFX_MOONLIGHT
+	anim_obj ANIM_OBJ_DAZZLE, 52, 80, $0
+	anim_obj ANIM_OBJ_DAZZLE, 52, 80, $8
+	anim_obj ANIM_OBJ_DAZZLE, 52, 80, $10
+	anim_obj ANIM_OBJ_DAZZLE, 52, 80, $18
+	anim_obj ANIM_OBJ_DAZZLE, 52, 80, $20
+	anim_obj ANIM_OBJ_DAZZLE, 52, 80, $28
+	anim_obj ANIM_OBJ_DAZZLE, 52, 80, $30
+	anim_obj ANIM_OBJ_DAZZLE, 52, 80, $38
+	anim_wait 32
+	anim_sound 0, 1, SFX_SWEET_SCENT_2
+	anim_obj ANIM_OBJ_POWDER_SHOOT, 56, 80, $35
+	anim_obj ANIM_OBJ_POWDER_SHOOT, 56, 80, $2b
+	anim_obj ANIM_OBJ_POWDER_SHOOT, 56, 80, $39
+.fly
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 60, 84, $4
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 60, 72, $4
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_SPARKLE, 60, 96, $4
+	anim_wait 4
+	anim_loop 2, .fly
+	anim_wait 4
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $0, $40
+.settle
+	anim_sound 0, 1, SFX_POWDER
+	anim_obj ANIM_OBJ_POWDER, 120, 16, $0
+	anim_obj ANIM_OBJ_GLIMMER, 116, 40, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_POWDER
+	anim_obj ANIM_OBJ_POWDER, 144, 16, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_POWDER
+	anim_obj ANIM_OBJ_POWDER, 108, 16, $0
+	anim_obj ANIM_OBJ_GLIMMER, 148, 64, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_POWDER
+	anim_obj ANIM_OBJ_POWDER, 132, 16, $0
+	anim_wait 6
+	anim_loop 3, .settle
+	anim_wait 48
+	anim_sound 0, 1, SFX_METRONOME
+	anim_obj ANIM_OBJ_GLIMMER, 116, 72, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 148, 40, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 132, 56, $0
+	anim_wait 24
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 8
+	anim_ret

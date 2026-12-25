@@ -203,6 +203,7 @@ MoveEffectsPointers:
 	dw TwilightNight
 	dw Coaching
 	dw ChillyReception
+	dw FairyDust
 	dw DoConfuse ; Dazzle
 	dw ConfuseHit ; Dazzling Gleam
 	dw Flatter

@@ -27,6 +27,7 @@ AI_Redundant:
 	dbw EFFECT_ENCORE,        .Encore
 	dbw EFFECT_TAUNT,         .Taunt
 	dbw EFFECT_SPELLBIND,     .Spellbind
+	dbw EFFECT_FAIRY_DUST,    .Spellbind
 	dbw EFFECT_SLEEP_TALK,    .SleepTalk
 	dbw EFFECT_MEAN_LOOK,     .MeanLook
 	dbw EFFECT_QUIVER_DANCE,  .QuiverDance
