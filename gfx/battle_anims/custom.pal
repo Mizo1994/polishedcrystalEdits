@@ -470,6 +470,11 @@ if !DEF(MONOCHROME)
 	RGB 31, 30, 15
 	RGB 27, 18, 03
 	RGB 09, 05, 00
+; brown blur (U-turn's sprite in brown)
+	RGB 31, 31, 31
+	RGB 31, 27, 18
+	RGB 28, 19, 08
+	RGB 14, 08, 02
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR

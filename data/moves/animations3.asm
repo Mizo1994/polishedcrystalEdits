@@ -1263,6 +1263,71 @@ BattleAnim3_GravelStorm:
 	anim_wait 32
 	anim_ret
 
+BattleAnim3_HeadlongRush:
+	; Head Smash's slot for Headlong Rush users: the user paws at the ground, kicking up
+	; dirt, then charges faster and faster in a trail of dust and rams the target with
+	; its whole body, breaking up the ground
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_BROWN
+	anim_1gfx ANIM_GFX_SAND
+	anim_bgeffect ANIM_BG_SHAKE_MON_X, $0, BG_EFFECT_USER, $2
+.paw
+	anim_sound 0, 0, SFX_STOMP
+	anim_obj ANIM_OBJ_DIG_SAND, 56, 104, $0
+	anim_wait 8
+	anim_sound 0, 0, SFX_MENU
+	anim_obj ANIM_OBJ_DIG_SAND, 40, 104, $0
+	anim_wait 8
+	anim_loop 3, .paw
+	anim_incbgeffect ANIM_BG_SHAKE_MON_X
+	anim_wait 8
+	anim_clearobjs
+
+	; the charge, with U-turn's blur
+	anim_2gfx ANIM_GFX_U_TURN, ANIM_GFX_SMOKE_PUFF
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BROWN_BLUR
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BROWN
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, BG_EFFECT_USER, $0
+	anim_sound 6, 2, SFX_THROW_BALL
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 40, 96, $0
+	anim_obj ANIM_OBJ_BLUR_DIAGONAL, 56, 96, $15
+	anim_wait 4
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 56, 92, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_STOMP
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 74, 84, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 92, 76, $0
+	anim_wait 4
+	anim_clearobjs
+	anim_wait 1
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_ROCKS
+
+	; the crash
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GRAY
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $14, $3, $0
+	; a deep boom; don't play another sound too soon, since that would cut it off
+	anim_sound 63, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $9c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $d0
+	anim_wait 8
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 128, 44, $0
+	anim_wait 24
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $20, $3, $0
+.quake
+	anim_sound 63, 1, SFX_SPARK
+	anim_wait 12
+	anim_loop 3, .quake
+	anim_wait 8
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 16
+	anim_ret
+
 BattleAnim3_MyceliumTrap:
 	; Sticky Web's slot for Mycelium Trap users: mushrooms are thrown at the target's
 	; feet, where they pulse and give off spores, and then they absorb its HP
