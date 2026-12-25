@@ -1930,6 +1930,11 @@ PowderDustDescription:
 	next "explode this turn."
 	done
 
+DefogDescription:
+	text "Lowers evasion and"
+	next "clears hazards."
+	done
+
 FairyDustDescription:
 	text "Random status on"
 	next "foe. Switches out."
