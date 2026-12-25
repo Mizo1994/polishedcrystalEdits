@@ -10,6 +10,9 @@ BattleCommand_partingshot:
 BattleCommand_coaching:
 	farjp CoachingEffect
 
+BattleCommand_chillyreception:
+	farjp ChillyReceptionEffect
+
 BattleCommand_grudge:
 	farjp GrudgeEffect
 

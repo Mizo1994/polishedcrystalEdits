@@ -169,6 +169,7 @@ BattleCommandPointers:
 	command partnerhit
 	command partingshot
 	command coaching
+	command chillyreception
 	command grudge
 	command seance
 	command strengthsap

@@ -410,6 +410,19 @@ BattleAnim_InSandstorm:
 	anim_wait 8
 	anim_ret
 
+BattleAnim_ChillyReception:
+	; Teleport's slot for Chilly Reception users: the user tells a joke that falls
+	; flat, and after an awkward silence, the air turns cold enough to hail
+	anim_1gfx ANIM_GFX_NOISE
+	anim_cry $0
+.joke
+	anim_obj ANIM_OBJ_SOUND, 64, 76, $0
+	anim_obj ANIM_OBJ_SOUND, 64, 88, $1
+	anim_obj ANIM_OBJ_SOUND, 64, 100, $2
+	anim_wait 16
+	anim_loop 2, .joke
+	anim_wait 40
+	; fallthrough
 BattleAnim_InHail:
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ICE
 	anim_1gfx ANIM_GFX_ICE
