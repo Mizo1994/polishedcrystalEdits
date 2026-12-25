@@ -1093,6 +1093,11 @@ PeckDescription:
 	next "a beak, etc."
 	done
 
+BranchPokeDescription:
+	text "A branch jab that"
+	next "may cause flinch."
+	done
+
 GigatonHammerDescription:
 	text "Swings a huge steel"
 	next "hammer. No repeats."

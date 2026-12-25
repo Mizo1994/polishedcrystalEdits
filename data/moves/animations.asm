@@ -2274,17 +2274,6 @@ BattleAnim_Haze:
 	anim_wait 96
 	anim_ret
 
-BattleAnim_Mist:
-	anim_obp0 $54
-	anim_1gfx ANIM_GFX_HAZE
-	anim_sound 0, 0, SFX_SURF
-.loop
-	anim_obj ANIM_OBJ_MIST,   6, 0,   7, 0, $0
-	anim_wait 8
-	anim_loop 10, .loop
-	anim_wait 96
-	anim_ret
-
 BattleAnim_Snarl:
 	anim_3gfx ANIM_GFX_HIT_2, ANIM_GFX_NOISE, ANIM_GFX_BIG_GLOW_CLEAR
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DARK_PULSE
@@ -2307,16 +2296,6 @@ BattleAnim_Snarl:
 	anim_sound 0, 1, SFX_HORN_ATTACK
 	anim_obj ANIM_OBJ_HIT, 136, 56, $0
 	anim_wait 32
-	anim_ret
-
-BattleAnim_HornAttack:
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GRAY
-	anim_2gfx ANIM_GFX_HORN, ANIM_GFX_HIT
-	anim_obj ANIM_OBJ_HORN,   9, 0,  10, 0, $1
-	anim_wait 16
-	anim_sound 0, 1, SFX_HORN_ATTACK
-	anim_obj ANIM_OBJ_HIT_YFIX, -15, 0,   7, 0, $0
-	anim_wait 16
 	anim_ret
 
 BattleAnim_IcicleCrash:
@@ -2710,6 +2689,29 @@ BattleAnim_Peck:
 	anim_sound 0, 1, SFX_PECK
 	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, -15, 0,   7, 0, $0
 	anim_wait 16
+	anim_ret
+
+BattleAnim_BranchPoke:
+	; a leafy branch jabs the target twice, shaking its leaves loose
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_BRANCH
+	anim_3gfx ANIM_GFX_BRANCH, ANIM_GFX_HIT, ANIM_GFX_PLANT
+	anim_obj ANIM_OBJ_BRANCH_POKE, 72, 88, $4
+	anim_wait 10
+	anim_sound 0, 1, SFX_PECK
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 128, 56, $0
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 128, 48, $1c
+	anim_wait 3
+	anim_incobj 1
+	anim_wait 8
+	anim_obj ANIM_OBJ_BRANCH_POKE, 76, 80, $4
+	anim_wait 10
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 48, $0
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 40, $50
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 40, $dc
+	anim_wait 3
+	anim_incobj 4
+	anim_wait 40
 	anim_ret
 
 BattleAnim_DrillPeck:
@@ -3756,21 +3758,6 @@ BattleAnim_Curse:
 	anim_sound 0, 0, SFX_POISON_STING
 	anim_obj ANIM_OBJ_HIT,   5, 4,  12, 0, $0
 	anim_wait 16
-	anim_ret
-
-BattleAnim_Conversion:
-	anim_1gfx ANIM_GFX_EXPLOSION
-	anim_bgeffect ANIM_BG_ALTERNATE_HUES, $0, $2, $0
-	anim_sound 63, 3, SFX_SHARPEN
-	anim_obj ANIM_OBJ_CONVERSION,   6, 0,  11, 0, $0
-	anim_obj ANIM_OBJ_CONVERSION,   6, 0,  11, 0, $8
-	anim_obj ANIM_OBJ_CONVERSION,   6, 0,  11, 0, $10
-	anim_obj ANIM_OBJ_CONVERSION,   6, 0,  11, 0, $18
-	anim_obj ANIM_OBJ_CONVERSION,   6, 0,  11, 0, $20
-	anim_obj ANIM_OBJ_CONVERSION,   6, 0,  11, 0, $28
-	anim_obj ANIM_OBJ_CONVERSION,   6, 0,  11, 0, $30
-	anim_obj ANIM_OBJ_CONVERSION,   6, 0,  11, 0, $38
-	anim_wait 128
 	anim_ret
 
 BattleAnim_Aeroblast:
