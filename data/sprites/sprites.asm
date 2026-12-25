@@ -1,6 +1,7 @@
 MACRO overworld_sprite
 ; pointer, bank, type, palette
 	dab \1
+	assert \3 <= SPRITEDATA_PALETTE_MASK, "Default palette index is too high: \3"
 	db ((\2 - 1) << 6) | \3
 ENDM
 
@@ -184,7 +185,7 @@ SpriteHeaders:
 	overworld_sprite BigGyaradosSpriteGFX, BIG_GYARADOS_SPRITE, PAL_OW_RED
 	overworld_sprite PidgeottoSideSpriteGFX, STANDING_SPRITE, PAL_OW_BROWN
 	overworld_sprite RattataBackSpriteGFX, STANDING_SPRITE, PAL_OW_PURPLE
-	overworld_sprite SlowpoketailSpriteGFX, STANDING_SPRITE, PAL_OW_PINK
+	overworld_sprite SlowpoketailSpriteGFX, STANDING_SPRITE, PAL_OW_SLOWPOKETAIL
 	overworld_sprite WeirdTreeSpriteGFX, STANDING_SPRITE, PAL_OW_GREEN
 	overworld_sprite BallCutTreeSpriteGFX, STANDING_SPRITE, PAL_OW_COPY_BG_GREEN
 	overworld_sprite BoulderRockSpriteGFX, STANDING_SPRITE, PAL_OW_COPY_BG_BROWN
@@ -225,7 +226,7 @@ SpriteHeaders:
 	overworld_sprite PagodaSpriteGFX, STANDING_SPRITE, PAL_OW_COPY_BG_WHITE
 	overworld_sprite CampfireSpriteGFX, STANDING_SPRITE, PAL_OW_CAMPFIRE
 	overworld_sprite CableCarSpriteGFX, STANDING_SPRITE, PAL_OW_CABLE_CAR
-	overworld_sprite LilypadSpriteGFX, STANDING_SPRITE, PAL_OW_COPY_BG_GRASS
+	overworld_sprite LilypadSpriteGFX, STANDING_SPRITE, PAL_OW_COPY_BG_GREEN ; PAL_OW_COPY_BG_GRASS does not fit here
 	overworld_sprite NomadMSpriteGFX, WALKING_SPRITE, PAL_OW_GREEN
 	overworld_sprite NomadFSpriteGFX, WALKING_SPRITE, PAL_OW_GREEN
 	overworld_sprite CyclistMSpriteGFX, WALKING_SPRITE, PAL_OW_BLUE
