@@ -1387,6 +1387,11 @@ AquaTailDescription:
 	next "wave in a storm."
 	done
 
+MountainGaleDescription:
+	text "Hurls an iceberg."
+	next "May cause flinching"
+	done
+
 MetronomeDescription:
 	text "Draws on the moves"
 	next "of other #mon."

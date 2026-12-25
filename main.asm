@@ -583,6 +583,11 @@ SECTION "Battle Anim Object Graphics Pointers", ROMX
 INCLUDE "data/battle_anims/object_gfx.asm"
 
 
+SECTION "Battle Anim Graphics Loading", ROMX
+
+INCLUDE "engine/battle_anims/load_gfx.asm"
+
+
 SECTION "Custom Battle Palettes", ROMX
 
 CustomBattlePalettes:

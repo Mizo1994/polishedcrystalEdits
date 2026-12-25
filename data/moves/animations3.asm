@@ -1413,6 +1413,122 @@ BattleAnim3_ScaleShot:
 	anim_wait 14
 	anim_ret
 
+BattleAnim3_MountainGale:
+	; Aqua Tail's slot for Mountain Gale users: a mountain of ice rises from the ground,
+	; tears loose and flies at the target in a trail of snow, slams into it and breaks
+	; into pieces that rain down
+	anim_4gfx ANIM_GFX_ICE_PEAK, ANIM_GFX_ROCKS, ANIM_GFX_SMOKE_PUFF, ANIM_GFX_ICE
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_ICE_PEAK
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_ICE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SNOW
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_SNOW
+
+	; the mountain rises
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $38, $2, $0
+	anim_obj ANIM_OBJ_ICE_PEAK, 44, 88, $0
+.rise
+	anim_sound 0, 0, SFX_STRENGTH
+	anim_obj ANIM_OBJ_ICE_PEAK_SNOW, 26, 110, $0
+	anim_obj ANIM_OBJ_ICE_PEAK_SNOW, 62, 110, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_ICE_PEAK_SNOW, 36, 110, $0
+	anim_obj ANIM_OBJ_ICE_PEAK_SNOW, 52, 110, $0
+	anim_wait 5
+	anim_loop 5, .rise
+
+	; it tears loose
+	anim_sound 0, 0, SFX_EGG_BOMB
+	anim_incobj 1
+	anim_obj ANIM_OBJ_SHELL_SMASH_DEBRIS, 44, 104, $28
+	anim_obj ANIM_OBJ_SHELL_SMASH_DEBRIS, 44, 104, $5c
+	anim_obj ANIM_OBJ_SHELL_SMASH_DEBRIS, 44, 104, $10
+	anim_obj ANIM_OBJ_SHELL_SMASH_DEBRIS, 44, 104, $9c
+	anim_obj ANIM_OBJ_ICE_PEAK_SNOW, 28, 110, $0
+	anim_obj ANIM_OBJ_ICE_PEAK_SNOW, 60, 110, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_ICE_PEAK_SNOW, 44, 110, $0
+	anim_obj ANIM_OBJ_ICE_PEAK_SNOW, 36, 110, $0
+	anim_wait 6
+
+	; it flies, followed by snow and ice
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_BLIZZARD, 56, 96, $63
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 36, 68, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 38, 86, $0
+	anim_wait 3
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 44, 67, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 46, 85, $0
+	anim_wait 3
+	anim_obj ANIM_OBJ_BLIZZARD, 40, 76, $65
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 54, 65, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 56, 83, $0
+	anim_wait 3
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_BLIZZARD, 56, 100, $65
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 66, 62, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 68, 80, $0
+	anim_wait 2
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 80, 55, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 82, 73, $0
+	anim_wait 2
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 96, 47, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 112, 39, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 114, 57, $0
+	anim_wait 1
+
+	; it slams into the target
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $4, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 110, 62, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 146, 62, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 118, 68, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 138, 68, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 106, 56, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 150, 56, $0
+	anim_wait 6
+	anim_clearobjs
+
+	; it breaks apart
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_ICE_PEAK_PIECE, 128, 46, $0
+	anim_obj ANIM_OBJ_ICE_PEAK_PIECE, 128, 46, $1
+	anim_obj ANIM_OBJ_ICE_PEAK_PIECE, 128, 46, $2
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 56, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 56, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 56, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 56, $9c
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 128, 56, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 114, 48, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 142, 48, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_ICE_SPLASH, 128, 64, $28
+	anim_obj ANIM_OBJ_ICE_SPLASH, 128, 64, $9c
+	anim_wait 8
+
+	; ice and snow rain down
+.shards
+	anim_sound 0, 1, SFX_STRENGTH
+	anim_obj ANIM_OBJ_BIG_ICE_CHUNK,  15, 0,   8, 4, $30
+	anim_wait 4
+	anim_obj ANIM_OBJ_SNOW_FALL, 114, 20, $10
+	anim_obj ANIM_OBJ_SMALL_ICE_CHUNK, -13, 0,   8, 4, $30
+	anim_wait 4
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_SMALL_ICE_CHUNK,  16, 0,   8, 0, $40
+	anim_wait 4
+	anim_obj ANIM_OBJ_SNOW_FALL, 146, 20, $10
+	anim_wait 4
+	anim_loop 2, .shards
+	anim_wait 48
+	anim_ret
+
 BattleAnim3_GravelStorm:
 	; Venoshock's slot for Gravel Storm users: a sandstorm sweeps gravel into the
 	; target and whirls it around, then the stones burst apart. If this sets Stealth

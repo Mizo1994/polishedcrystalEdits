@@ -115,7 +115,7 @@
 	const MINIMIZE      ; $6b (Defog for DefogUsers)
 	const SMOKESCREEN_FLASH ; $6c (Flash for Flash users)
 	const PSYCHO_CUT ; $6d (Psychic Fangs for PsychicFangsUsers)
-	const AQUA_TAIL     ; $6e
+	const AQUA_TAIL     ; $6e (Mountain Gale for MountainGaleUsers)
 	const DEFENSE_CURL_WITHDRAW_HARDEN  ; $6f
 	const BARRIER_IRON_DEFENSE_ACID_ARMOR       ; $70
 	const LIGHT_SCREEN  ; $71
@@ -460,6 +460,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_GRAV_APPLE         ; (Bonemerang move ID, Grav Apple users)
 	const ANIM_APPLE_ACID         ; (Earth Power move ID, Apple Acid users)
 	const ANIM_VOLT_TACKLE        ; (Flare Blitz move ID, Volt Tackle users)
+	const ANIM_MOUNTAIN_GALE      ; (Aqua Tail move ID, Mountain Gale users)
 	const ANIM_CHILLING_WATER     ; (Fiery Dance move ID, Chilling Water users)
 	const ANIM_VIKING_CLEAVE      ; (Rage move ID, VikingCleave users)
 	const ANIM_BULLET_SEED        ; (Magnitude move ID, Bullet Seed users)

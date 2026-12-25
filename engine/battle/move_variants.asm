@@ -16,6 +16,7 @@ INCLUDE "data/pokemon/withdraw_harden_users.asm"
 INCLUDE "data/pokemon/work_up_users.asm"
 INCLUDE "data/pokemon/stone_axe_users.asm"
 INCLUDE "data/pokemon/gravel_storm_users.asm"
+INCLUDE "data/pokemon/mountain_gale_users.asm"
 INCLUDE "data/pokemon/string_shot_users.asm"
 INCLUDE "data/pokemon/toxic_thread_users.asm"
 INCLUDE "data/pokemon/spider_web_users.asm"
@@ -599,6 +600,13 @@ CheckUserIsChloroblastUser::
 	ld hl, ChloroblastUsers
 	jmp _CheckMoveUserInList
 
+CheckUserIsMountainGaleUser::
+; Carry if the Pokemon using the current move is a Mountain Gale user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, MountainGaleUsers
+	jmp _CheckMoveUserInList
+
 CheckUserIsSolarBladeUser::
 ; Carry if the Pokemon using the current move is a Solar Blade user.
 ; Preserves bc, de and hl.
@@ -757,6 +765,8 @@ AdjustBattleMoveType:
 	dw .TropKick
 	db ICICLE_CRASH
 	dw .BlazeKick
+	db AQUA_TAIL
+	dw .MountainGale
 	db EMBER
 	dw .PowderSnow
 	db TELEPORT
@@ -953,6 +963,16 @@ AdjustBattleMoveType:
 	call GetBattleVarAddr
 	ld [hl], CHILLING_WATER_POWER
 	lb de, EFFECT_CHILLING_WATER, 100
+	jp .SetEffect
+
+.MountainGale:
+; Aqua Tail's slot used as Mountain Gale: weaker, but makes the target flinch 30% of
+; the time.
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], MOUNTAIN_GALE_POWER
+	lb de, EFFECT_FLINCH_HIT, 30
 	jp .SetEffect
 
 .TorchSong:
@@ -2102,6 +2122,9 @@ MoveStatVariants:
 	db ICICLE_CRASH
 	dw BlazeKickUsers
 	db FIRE, 0
+	db AQUA_TAIL
+	dw MountainGaleUsers
+	db ICE, 0
 	db EMBER
 	dw PowderSnowUsers
 	db ICE, 0
@@ -3859,6 +3882,8 @@ MoveNameVariants:
 	dw TropKickUsers, .TropKick
 	db ICICLE_CRASH
 	dw BlazeKickUsers, .BlazeKick
+	db AQUA_TAIL
+	dw MountainGaleUsers, .MountainGale
 	db EMBER
 	dw PowderSnowUsers, .PowderSnow
 	db LICK
@@ -4110,6 +4135,7 @@ MoveNameVariants.ShellSideArm: db "ShellSideArm@"
 MoveNameVariants.ThunderKick: db "Thunder Kick@"
 MoveNameVariants.TropKick:    db "Trop Kick@"
 MoveNameVariants.BlazeKick:   db "Blaze Kick@"
+MoveNameVariants.MountainGale: db "MountainGale@"
 MoveNameVariants.PowderSnow:  db "Powder Snow@"
 MoveNameVariants.ZippyZap: db "Zippy Zap@"
 MoveNameVariants.FloatyFall: db "Floaty Fall@"
@@ -4659,6 +4685,11 @@ GetTeleportFormIndex::
 	add 2
 	ret
 
+GetAquaTailFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Aqua Tail, 1 Mountain Gale.
+	ld hl, MountainGaleUsers
+	jmp GetListMovesFormIndex
+
 GetVenoshockFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Venoshock, 1 Gravel Storm.
 	ld hl, GravelStormUsers
@@ -5135,6 +5166,7 @@ MoveAnimVariants:
 	anim_variant PLAY_ROUGH, ANIM_THUNDER_KICK, ThunderKickUsers
 	anim_variant DIZZY_PUNCH, ANIM_TROP_KICK, TropKickUsers
 	anim_variant ICICLE_CRASH, ANIM_BLAZE_KICK, BlazeKickUsers
+	anim_variant AQUA_TAIL, ANIM_MOUNTAIN_GALE, MountainGaleUsers
 	anim_variant EMBER, ANIM_POWDER_SNOW, PowderSnowUsers
 	anim_variant MUD_SLAP_TWIN_BEAM, ANIM_TWIN_BEAM, TwinBeamUsers
 	anim_variant POISONPOWDER_POISON_GAS, ANIM_POISON_GAS, PoisonGasUsers

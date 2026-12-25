@@ -1475,6 +1475,17 @@ GetMoveDesc:
 	ret
 
 .not_heal_bell
+	cp AQUA_TAIL
+	jr nz, .not_aqua_tail
+	; Aqua Tail's slot doubles as Mountain Gale
+	farcall GetAquaTailFormIndex
+	and a
+	ld hl, AquaTailDescription
+	ret z
+	ld hl, MountainGaleDescription
+	ret
+
+.not_aqua_tail
 	cp VENOSHOCK
 	jr nz, .not_venoshock
 	; Venoshock's slot doubles as Gravel Storm

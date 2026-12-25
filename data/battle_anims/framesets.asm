@@ -560,6 +560,16 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_VOLT_TRAIL_2,  5
 	battleoamdelete
 	db 0 ; padding
+	; Mountain Gale's ice mountain (see ICE_PEAK_FRAME)
+	battleoamframe BATTLEANIMOAMSET_ICE_PEAK_1,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_PEAK_2,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_PEAK_3,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_PEAK_4,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_PEAK_5,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_PEAK_BROKEN,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_PEAK_TOP,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_PEAK_LEFT,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_PEAK_RIGHT,  8
 
 .Frameset_SmallRockStarHeart:
 	battleoamframe BATTLEANIMOAMSET_0F,  8

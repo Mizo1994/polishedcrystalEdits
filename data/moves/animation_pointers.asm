@@ -455,6 +455,7 @@ endc
 	fardw3 BattleAnim3_GravApple
 	fardw3 BattleAnim3_AppleAcid
 	fardw3 BattleAnim3_VoltTackle
+	fardw3 BattleAnim3_MountainGale
 	fardw3 BattleAnim3_ChillingWater
 	fardw3 BattleAnim3_VikingCleave
 	fardw3 BattleAnim3_BulletSeed
