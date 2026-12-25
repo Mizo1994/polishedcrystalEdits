@@ -11,8 +11,8 @@ SpriteHeaders:
 	overworld_sprite ChrisBikeSpriteGFX, WALKING_SPRITE, PAL_OW_RED
 	overworld_sprite ChrisSurfSpriteGFX, WALKING_SPRITE, PAL_OW_RED
 	overworld_sprite KrisSpriteGFX, WALKING_SPRITE, PAL_OW_BLUE
-	overworld_sprite GriffinSpriteGFX, WALKING_SPRITE, PAL_OW_GREEN
-	overworld_sprite KiraSpriteGFX, WALKING_SPRITE, PAL_OW_PINK
+	overworld_sprite KrisBikeSpriteGFX, WALKING_SPRITE, PAL_OW_BLUE
+	overworld_sprite KrisSurfSpriteGFX, WALKING_SPRITE, PAL_OW_BLUE
 	overworld_sprite MomSpriteGFX, WALKING_SPRITE, PAL_OW_RED
 	overworld_sprite DadSpriteGFX, STANDING_SPRITE, PAL_OW_BROWN
 	overworld_sprite LyraSpriteGFX, WALKING_SPRITE, PAL_OW_RED
@@ -242,7 +242,4 @@ SpriteHeaders:
 	overworld_sprite ChrisRunSpriteGFX, WALKING_SPRITE, PAL_OW_RED
 	overworld_sprite ChrisBikeSpriteGFX, WALKING_SPRITE, PAL_OW_RED
 	overworld_sprite ChrisSurfSpriteGFX, WALKING_SPRITE, PAL_OW_RED
-	overworld_sprite SimonSpriteGFX, WALKING_SPRITE, PAL_OW_PURPLE
-	overworld_sprite MikoSpriteGFX, WALKING_SPRITE, PAL_OW_RED
-	overworld_sprite RobinSpriteGFX, WALKING_SPRITE, PAL_OW_TEAL
 	assert_table_length NUM_OVERWORLD_SPRITES

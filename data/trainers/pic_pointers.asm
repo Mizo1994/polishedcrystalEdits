@@ -179,11 +179,6 @@ TrainerPicPointers::
 	dba CadencePic
 	dba BrucePic
 	dba AdamPic
-	dba GriffinPic
-	dba KiraPic
-	dba SimonPic
-	dba MikoPic
-	dba RobinPic
 	dba HikariPic
 	dba ModelBoy1Pic
 	dba ModelGirl1Pic

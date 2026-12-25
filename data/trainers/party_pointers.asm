@@ -181,11 +181,6 @@ TrainerGroups:
 	dba CadenceGroup
 	dba BruceGroup
 	dba AdamGroup
-	dba GriffinGroup
-	dba KiraGroup
-	dba SimonGroup
-	dba MikoGroup
-	dba RobinGroup
 	dba HikariGroup
 	dba ModelBoy1Group
 	dba ModelGirl1Group

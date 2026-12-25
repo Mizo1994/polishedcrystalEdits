@@ -1308,27 +1308,6 @@ DEF BETA EQU __trainer_class__
 	const ADAM2 ; Olivine Cafe visitor, after the Elite Four
 	const ADAM3 ; Champion title defense
 
-; more special foreign trainers
-	trainerclass FOREIGN_GRIFFIN
-	const GRIFFIN1 ; Olivine Cafe visitor, before the Elite Four
-	const GRIFFIN2 ; Olivine Cafe visitor, after the Elite Four
-
-	trainerclass FOREIGN_KIRA
-	const KIRA1 ; Olivine Cafe visitor, before the Elite Four
-	const KIRA2 ; Olivine Cafe visitor, after the Elite Four
-
-	trainerclass FOREIGN_SIMON
-	const SIMON1 ; Olivine Cafe visitor, before the Elite Four
-	const SIMON2 ; Olivine Cafe visitor, after the Elite Four
-
-	trainerclass FOREIGN_MIKO
-	const MIKO1 ; Olivine Cafe visitor, before the Elite Four
-	const MIKO2 ; Olivine Cafe visitor, after the Elite Four
-
-	trainerclass FOREIGN_ROBIN
-	const ROBIN1 ; Olivine Cafe visitor, before the Elite Four
-	const ROBIN2 ; Olivine Cafe visitor, after the Elite Four
-
 ; fifth player character's link-battle class (see PLAYER_DAWN)
 	trainerclass HIKARI
 
