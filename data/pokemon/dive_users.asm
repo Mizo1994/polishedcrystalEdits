@@ -2,10 +2,10 @@
 ; vanish effect as Dig. Dive users can't learn Dig (TM28) or use it as a field
 ; move. While underwater they are hit only by Surf and Whirlpool, which deal
 ; double damage to them.
+; Basculin and Basculegion are not listed: they are Phantom Force users, and a
+; Pokemon must be in only one of the two lists.
 
 DiveUsers:
-	dp BASCULEGION
-	dp BASCULIN
 	dp CHINCHOU
 	dp CLOYSTER
 	dp DEWGONG

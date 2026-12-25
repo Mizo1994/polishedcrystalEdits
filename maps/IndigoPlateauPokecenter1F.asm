@@ -170,7 +170,7 @@ PlateauRivalBattleTrigger2:
 	sjumpfwd .LyraPostBattle
 
 .LyraTotodile:
-	winlosstext PlateauRivalWinText, PlateauRivalLoseText
+	winlosstext PlateauLyraWinText, PlateauLyraLoseText
 	setlasttalked INDIGOPLATEAUPOKECENTER1F_LYRA
 	loadtrainer LYRA2, 2
 	startbattle
@@ -179,7 +179,7 @@ PlateauRivalBattleTrigger2:
 	sjumpfwd .LyraPostBattle
 
 .LyraChikorita:
-	winlosstext PlateauRivalWinText, PlateauRivalLoseText
+	winlosstext PlateauLyraWinText, PlateauLyraLoseText
 	setlasttalked INDIGOPLATEAUPOKECENTER1F_LYRA
 	loadtrainer LYRA2, 3
 	startbattle
