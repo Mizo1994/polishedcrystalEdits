@@ -1114,3 +1114,52 @@ BattleAnim3_ScaleShot:
 	anim_obj ANIM_OBJ_SCALE_GLINT, 128, 62, $0
 	anim_wait 18
 	anim_ret
+
+BattleAnim3_GravelStorm:
+	; Venoshock's slot for Gravel Storm users: a sandstorm sweeps gravel into the
+	; target and whirls it around, then the stones burst apart. If this sets Stealth
+	; Rock, BattleAnim2_StealthRock plays after the damage.
+	anim_3gfx ANIM_GFX_ROCKS, ANIM_GFX_WIND, ANIM_GFX_POWDER
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $80, $2, $0
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	; just one, since more would leave too few sprites for the stones
+	anim_obj ANIM_OBJ_SANDSTORM, 88, 0, $0
+	anim_wait 12
+.gravel
+	anim_sound 6, 2, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_GRAVEL, 48, 84, $6
+	anim_wait 3
+	anim_obj ANIM_OBJ_GRAVEL_STONE, 40, 104, $6
+	anim_wait 3
+	anim_sound 6, 2, SFX_STRENGTH
+	anim_obj ANIM_OBJ_GRAVEL, 56, 96, $6
+	anim_wait 3
+	anim_obj ANIM_OBJ_GRAVEL_STONE, 40, 72, $6
+	anim_wait 3
+	anim_loop 5, .gravel
+	anim_wait 8
+.storm
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_GUST, -15, 0,   9, 0, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_STRENGTH
+	anim_obj ANIM_OBJ_GRAVEL_SWIRL, -15, 0,   9, 0, $0
+	anim_wait 5
+	anim_loop 3, .storm
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_wait 16
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_wait 16
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $9c
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $d0
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $1c
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $50
+	anim_wait 32
+	anim_ret

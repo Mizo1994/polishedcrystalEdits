@@ -15,6 +15,7 @@ INCLUDE "data/pokemon/confuse_forms.asm"
 INCLUDE "data/pokemon/withdraw_harden_users.asm"
 INCLUDE "data/pokemon/work_up_users.asm"
 INCLUDE "data/pokemon/stone_axe_users.asm"
+INCLUDE "data/pokemon/gravel_storm_users.asm"
 INCLUDE "data/pokemon/string_shot_users.asm"
 INCLUDE "data/pokemon/toxic_thread_users.asm"
 INCLUDE "data/pokemon/spider_web_users.asm"
@@ -853,6 +854,8 @@ AdjustBattleMoveType:
 	dw .BulletSeed
 	db RAZOR_LEAF
 	dw .ScaleShot
+	db VENOSHOCK
+	dw .GravelStorm
 	db 0
 
 .PartnerMove:
@@ -1657,6 +1660,13 @@ AdjustBattleMoveType:
 	lb de, EFFECT_FOCUS_PUNCH, FOCUS_PUNCH_POWER
 	jp .SetEffectAndPower
 
+.GravelStorm:
+; Venoshock's slot used as Gravel Storm: sets Stealth Rock after the hit (see
+; LayCeaselessEdgeHazard).
+	push de
+	lb de, EFFECT_CEASELESS_EDGE, GRAVEL_STORM_POWER
+	jp .SetEffectAndPower
+
 .SacredFire:
 ; Power Whip's slot used as Sacred Fire: a 50% chance to burn. Megahorn users
 ; also get here and keep the slot's plain hit. Preserves de.
@@ -1731,6 +1741,9 @@ MoveStatVariants:
 	db CEASELESS_EDGE_STONE_AXE
 	dw FocusPunchUsers
 	db FIGHTING, 100
+	db VENOSHOCK
+	dw GravelStormUsers
+	db ROCK, 90
 	db SCARY_FACE_STRING_SHOT
 	dw StringShotUsers
 	db BUG, 95
@@ -3786,6 +3799,8 @@ MoveNameVariants:
 	dw BulletSeedUsers, .BulletSeed
 	db RAZOR_LEAF
 	dw ScaleShotUsers, .ScaleShot
+	db VENOSHOCK
+	dw GravelStormUsers, .GravelStorm
 	db 0
 
 ; The names are in a section of their own because "Move Variants" has no room for
@@ -3966,8 +3981,9 @@ MoveNameVariants.HyperDrill:  db "Hyper Drill@"
 MoveNameVariants.GravApple:   db "Grav Apple@"
 MoveNameVariants.AppleAcid:   db "Apple Acid@"
 MoveNameVariants.PoisonTail:  db "Poison Tail@"
-MoveNameVariants.BulletSeed: db "Bullet Seed@"
-MoveNameVariants.ScaleShot: db "Scale Shot@"
+MoveNameVariants.GravelStorm: db "Gravel Storm@"
+MoveNameVariants.BulletSeed:  db "Bullet Seed@"
+MoveNameVariants.ScaleShot:   db "Scale Shot@"
 POPS
 
 GetMetronomeFormIndex::
@@ -4403,6 +4419,11 @@ GetTeleportFormIndex::
 	add 2
 	ret
 
+GetVenoshockFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Venoshock, 1 Gravel Storm.
+	ld hl, GravelStormUsers
+	jmp GetListMovesFormIndex
+
 GetTauntFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Taunt, 1 Powder Dust.
 	ld hl, PowderDustUsers
@@ -4819,6 +4840,7 @@ MoveAnimVariants:
 	anim_variant RAGE, ANIM_KOWTOW_CLEAVE, KowtowCleaveUsers
 	anim_variant RAGE, ANIM_DARKEST_LARIAT, DarkestLariatUsers
 	anim_variant RAGE, ANIM_VIKING_CLEAVE, VikingCleaveUsers
+	anim_variant VENOSHOCK, ANIM_GRAVEL_STORM, GravelStormUsers
 	anim_variant ICICLE_SPEAR, ANIM_WATER_SHURIKEN, WaterShurikenUsers
 	anim_variant MAGNITUDE, ANIM_BULLET_SEED, BulletSeedUsers
 	anim_variant RAZOR_LEAF, ANIM_SCALE_SHOT, ScaleShotUsers

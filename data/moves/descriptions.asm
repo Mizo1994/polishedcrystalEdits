@@ -944,6 +944,11 @@ CeaselessEdgeDescription:
 	next "high crit rate."
 	done
 
+GravelStormDescription:
+	text "A storm of gravel."
+	next "Sets Stealth Rock."
+	done
+
 StoneAxeDescription:
 	text "Sets Stealth Rock."
 	next "High crit rate."

@@ -472,6 +472,7 @@ endc
 	learnset 31, AGILITY_ROCK_POLISH
 	learnset 38, STEEL_WING_PSYSHIELD_BASH
 	learnset 40, ROOST
+	learnset 42, VENOSHOCK ; Gravel Storm (new move)
 	learnset 44, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Tailwind → new move
 	learnset 45, TAILWIND ; new move
 	learnset 47, DOUBLE_EDGE ; Mirror Move → TM move
@@ -611,6 +612,7 @@ endc
 	learnset 41, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	learnset 43, DRILL_RUN
 	learnset 45, DOUBLE_EDGE ; Drill Run → tutor move
+	learnset 47, VENOSHOCK ; Gravel Storm (new move)
 	learnset 50, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 59, POWER_WHIP_WOOD_HAMMER
 
@@ -4327,6 +4329,7 @@ endc
 	learnset 31, PROTECT
 	learnset 33, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 34, DIG_PHANTOM_FORCE_DIVE
+	learnset 36, VENOSHOCK ; Gravel Storm (new move)
 	learnset 38, AURORA_BEAM ; Tickle → egg move
 	learnset 40, ROCK_BLAST
 	learnset 42, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
@@ -4348,6 +4351,7 @@ endc
 	learnset 34, PROTECT
 	learnset 37, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 37, DIG_PHANTOM_FORCE_DIVE
+	learnset 41, VENOSHOCK ; Gravel Storm (new move)
 	learnset 45, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 	learnset 48, SPIKES ; Tickle → new move
 	learnset 52, ROCK_BLAST
@@ -4463,6 +4467,7 @@ endc
 	learnset 39, DRAINING_KISS ; Storm Front
 	learnset 40, CAPTIVATE
 	learnset 43, ICE_BEAM
+	learnset 48, VENOSHOCK ; Gravel Storm (new move)
 	learnset 50, AIR_SLASH ; Reflect → new move
 	learnset 57, HAIL
 	learnset 60, FORESIGHT ; Aurora Veil; new move
@@ -4488,6 +4493,7 @@ endc
 	learnset 36, PSYCHO_CUT
 	learnset 39, PSYSHOCK
 	learnset 43, STRANGE_STEAM ; Freezing Glare
+	learnset 48, VENOSHOCK ; Gravel Storm (new move)
 	learnset 50, AIR_SLASH ; Reflect → new move
 	learnset 57, DREAM_EATER
 	learnset 64, REFLECT ; Tailwind → Reflect
@@ -4515,6 +4521,7 @@ endc
 	learnset 43, THUNDERBOLT ; Agility → TM move
 	learnset 44, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 47, FAKE_TEARS_METAL_SOUND ; Metal Sound
+	learnset 48, VENOSHOCK ; Gravel Storm (new move)
 	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Discharge → Drill Peck
 	learnset 57, RAIN_DANCE
 	learnset 64, LIGHT_SCREEN
@@ -4568,6 +4575,7 @@ endc
 	learnset 43, FLAMETHROWER ; Safeguard → Flamethrower
 	learnset 46, PETAL_DANCE_AEROBLAST ; Heat Wave
 	learnset 47, MYSTIC_FIRE
+	learnset 48, VENOSHOCK ; Gravel Storm (new move)
 	learnset 50, AIR_SLASH
 	learnset 54, HEALINGLIGHT ; new move
 	learnset 57, SUNNY_DAY
@@ -4592,6 +4600,7 @@ endc
 	learnset 36, AGILITY_ROCK_POLISH ; Flamethrower → Agility
 	learnset 40, TAUNT
 	learnset 43, SUCKER_PUNCH
+	learnset 48, VENOSHOCK ; Gravel Storm (new move)
 	learnset 50, AIR_SLASH
 	learnset 54, HEALINGLIGHT ; new move
 	learnset 57, NASTY_PLOT ; After You → Nasty Plot
@@ -4667,6 +4676,7 @@ endc
 	learnset 53, SAFEGUARD
 	learnset 55, ACID ; Air Cutter
 	learnset 57, TAILWIND ; new move
+	learnset 59, VENOSHOCK ; Gravel Storm (new move)
 	learnset 61, DRAGON_DANCE
 	learnset 64, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Dragon Cheer
 	learnset 67, OUTRAGE
@@ -6854,6 +6864,7 @@ endc
 	learnset 36, FOUL_PLAY ; Body Press (TM move)
 	learnset 38, DRILL_RUN
 	learnset 39, SLASH
+	learnset 41, VENOSHOCK ; Gravel Storm (new move)
 	learnset 42, SCREECH ; Metal Sound → similar move
 	learnset 44, FAKE_TEARS_METAL_SOUND ; Metal Sound
 	learnset 45, AIR_SLASH
@@ -7375,6 +7386,7 @@ evos_attacks Smeargle
 	learnset 47, CAPTIVATE
 	learnset 47, PSYSHOCK
 	learnset 50, PETAL_DANCE_AEROBLAST ; Aeroblast
+	learnset 53, VENOSHOCK ; Gravel Storm (new move)
 	learnset 57, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 61, HEALINGLIGHT ; new move
 	learnset 65, SAFEGUARD
@@ -7401,6 +7413,7 @@ evos_attacks Smeargle
 	learnset 46, PETAL_DANCE_AEROBLAST ; Heat Wave
 	learnset 47, CAPTIVATE
 	learnset 50, POWER_WHIP_WOOD_HAMMER ; Sacred Fire
+	learnset 54, VENOSHOCK ; Gravel Storm (new move)
 	learnset 57, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 61, HEALINGLIGHT ; new move
 	learnset 65, SAFEGUARD
@@ -7536,6 +7549,7 @@ evos_attacks Smeargle
 	learnset 35, NASTY_PLOT
 	learnset 36, TELEPORT ; Parting Shot (new move)
 	learnset 45, FOUL_PLAY
+	learnset 48, VENOSHOCK ; Gravel Storm (new move)
 	learnset 52, TAILWIND ; new move
 	learnset 55, PERISH_SONG ; Night Slash → egg move
 	learnset 60, PETAL_DANCE_AEROBLAST ; Heat Wave
@@ -9591,6 +9605,7 @@ endc
 	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	learnset 37, ICICLE_CRASH ; Blaze Kick (non-canon)
 	learnset 40, DOUBLE_EDGE
+	learnset 43, VENOSHOCK ; Gravel Storm (new move)
 	learnset 45, BRAVE_BIRD
 	learnset 60, PETAL_DANCE_AEROBLAST ; Heat Wave
 
@@ -10087,6 +10102,7 @@ endc
 	learnset 42, DRAINING_KISS ; Storm Front
 	learnset 45, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	learnset 48, BRAVE_BIRD
+	learnset 51, VENOSHOCK ; Gravel Storm (new move)
 	learnset 53, CLOSE_COMBAT
 	learnset 60, PETAL_DANCE_AEROBLAST ; Heat Wave
 
@@ -10109,6 +10125,7 @@ endc
 	learnset 42, DRAINING_KISS ; Storm Front
 	learnset 45, PSYCHIC_M
 	learnset 48, BRAVE_BIRD
+	learnset 51, VENOSHOCK ; Gravel Storm (new move)
 	learnset 53, HURRICANE
 	learnset 60, PETAL_DANCE_AEROBLAST ; Heat Wave
 
@@ -10613,6 +10630,7 @@ endc
 	learnset 28, DRAINING_KISS ; Storm Front
 	learnset 49, CRUNCH
 	learnset 51, TAILWIND ; new move
+	learnset 53, VENOSHOCK ; Gravel Storm (new move)
 	learnset 56, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Wyvern Cry
 	learnset 60, PETAL_DANCE_AEROBLAST ; Heat Wave
 	learnset 62, HURRICANE
@@ -10773,6 +10791,7 @@ endc
 	learnset 64, HYPER_VOICE
 	learnset 66, POWER_GEM ; Fiery Wrath (non-canon)
 	learnset 68, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Dragon Cheer
+	learnset 70, VENOSHOCK ; Gravel Storm (new move)
 	learnset 72, OUTRAGE
 
 	evos_attacks Axew
@@ -11052,6 +11071,7 @@ endc
 	learnset 41, RAZOR_LEAF ; Scale Shot (TM move)
 	learnset 43, HYPER_BEAM
 	learnset 47, OUTRAGE
+	learnset 49, VENOSHOCK ; Gravel Storm (new move)
 	learnset 53, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 	learnset 60, PETAL_DANCE_AEROBLAST ; Heat Wave
 
@@ -11669,6 +11689,7 @@ endc
 	learnset 38, FLAMETHROWER
 	learnset 41, PETAL_DANCE_AEROBLAST ; Heat Wave
 	learnset 43, DOUBLE_EDGE
+	learnset 45, VENOSHOCK ; Gravel Storm (new move)
 	learnset 47, TAILWIND ; new move
 	learnset 49, BRAVE_BIRD
 	learnset 55, FLARE_BLITZ_WAVE_CRASH

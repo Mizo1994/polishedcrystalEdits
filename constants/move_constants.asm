@@ -129,7 +129,7 @@
 	const SKILL_SWAP    ; $79
 	const LICK          ; $7a
 	const GUNK_SHOT     ; $7b
-	const VENOSHOCK     ; $7c
+	const VENOSHOCK     ; $7c (Gravel Storm for GravelStormUsers)
 	const EARTH_POWER   ; $7d (Apple Acid for AppleAcidUsers)
 	const FIRE_BLAST    ; $7e
 	const WATERFALL     ; $7f
@@ -459,6 +459,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_VIKING_CLEAVE      ; (Rage move ID, VikingCleave users)
 	const ANIM_BULLET_SEED        ; (Magnitude move ID, Bullet Seed users)
 	const ANIM_SCALE_SHOT         ; (Razor Leaf move ID, Scale Shot users)
+	const ANIM_GRAVEL_STORM       ; (Venoshock move ID, Gravel Storm users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10f

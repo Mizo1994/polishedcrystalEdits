@@ -1436,6 +1436,17 @@ GetMoveDesc:
 	ret
 
 .not_heal_bell
+	cp VENOSHOCK
+	jr nz, .not_venoshock
+	; Venoshock's slot doubles as Gravel Storm
+	farcall GetVenoshockFormIndex
+	and a
+	ld hl, VenoshockDescription
+	ret z
+	ld hl, GravelStormDescription
+	ret
+
+.not_venoshock
 	cp TAUNT
 	jr nz, .not_taunt
 	; Taunt's slot doubles as Powder Dust

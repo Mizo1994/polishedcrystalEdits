@@ -526,6 +526,9 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_BULLET_SEED
 	const ANIM_OBJ_SCALE_SHOT
 	const ANIM_OBJ_SCALE_GLINT
+	const ANIM_OBJ_GRAVEL
+	const ANIM_OBJ_GRAVEL_STONE
+	const ANIM_OBJ_GRAVEL_SWIRL
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
