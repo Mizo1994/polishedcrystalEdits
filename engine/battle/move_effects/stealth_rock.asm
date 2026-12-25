@@ -5,7 +5,12 @@ LayCeaselessEdgeHazard:
 ; Ceaseless Edge: lay one layer of Spikes after the hit (no animation, since
 ; the move animation already played). Does nothing if the foe's side already
 ; has the maximum number of layers.
-; Stone Axe sets Stealth Rock instead.
+; Stone Axe and Gravel Storm (the only variant of Venoshock's slot with this effect)
+; set Stealth Rock instead.
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp VENOSHOCK
+	jr z, SetStealthRock
 	farcall CheckUserIsStoneAxeUser
 	jr c, SetStealthRock
 
