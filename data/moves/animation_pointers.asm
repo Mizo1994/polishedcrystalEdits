@@ -182,7 +182,7 @@ BattleAnimations::
 	fardw2 BattleAnim2_Tailwind
 	fardw BattleAnim_SeedBomb
 	fardw BattleAnim_Reversal
-	fardw BattleAnim_ShadowSneak
+	fardw3 BattleAnim3_ShadowSneak
 	fardw BattleAnim_IceShard
 	fardw BattleAnim_Protect
 	fardw2 BattleAnim2_FakeOut
@@ -432,6 +432,7 @@ endc
 	fardw2 BattleAnim2_SonicBoom
 	fardw2 BattleAnim2_Psywave
 	fardw2 BattleAnim2_PsychicFangs
+	fardw BattleAnim_Astonish
 	fardw BattleAnim_BranchPoke
 	fardw BattleAnim_Pound
 	fardw2 BattleAnim2_Dazzled

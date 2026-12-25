@@ -355,6 +355,8 @@ BattleAnimOAMData:
 	battleanimoam $00, 12, .OAMData_EvilEyes ; BATTLEANIMOAMSET_EVIL_EYES_SLIT
 	battleanimoam $06, 12, .OAMData_EvilEyes ; BATTLEANIMOAMSET_EVIL_EYES_NARROW
 	battleanimoam $0c, 12, .OAMData_EvilEyes ; BATTLEANIMOAMSET_EVIL_EYES_WIDE
+	battleanimoam $20,  2, .OAMData_0c            ; BATTLEANIMOAMSET_SHADOW_SNEAK_1
+	battleanimoam $20,  4, .OAMData_59            ; BATTLEANIMOAMSET_SHADOW_SNEAK_2
 	battleanimoam $00, 13, .OAMData_AirBladeBig ; BATTLEANIMOAMSET_AIR_BLADE_BIG
 	battleanimoam $00,  5, .OAMData_AirBladeSmall ; BATTLEANIMOAMSET_AIR_BLADE_SMALL
 	battleanimoam $00,  7, .OAMData_AirCutThin ; BATTLEANIMOAMSET_AIR_CUT_THIN

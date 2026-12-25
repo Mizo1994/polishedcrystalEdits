@@ -980,6 +980,17 @@ GetMoveDesc:
 	ret
 
 .not_dragon_rage
+	cp MEGA_DRAIN
+	jr nz, .not_mega_drain
+	; Mega Drain's slot doubles as Astonish
+	farcall GetMegaDrainFormIndex
+	and a
+	ld hl, MegaDrainDescription
+	ret z
+	ld hl, AstonishDescription
+	ret
+
+.not_mega_drain
 	cp PSYCHO_CUT
 	jr nz, .not_psycho_cut
 	; Psycho Cut's slot doubles as Psychic Fangs
