@@ -1138,16 +1138,19 @@ DEF BETA EQU __trainer_class__
 	const CANDELA1 ; Team Rocket Hideout
 	const CANDELA2 ; Olivine Cafe visitor, before the Elite Four
 	const CANDELA3 ; Olivine Cafe visitor, after the Elite Four
+	const CANDELA4 ; Champion title defense
 
 	trainerclass BLANCHE
 	const BLANCHE1 ; Team Rocket Hideout
 	const BLANCHE2 ; Olivine Cafe visitor, before the Elite Four
 	const BLANCHE3 ; Olivine Cafe visitor, after the Elite Four
+	const BLANCHE4 ; Champion title defense
 
 	trainerclass SPARK_T
 	const SPARK1 ; Team Rocket Hideout
 	const SPARK2 ; Olivine Cafe visitor, before the Elite Four
 	const SPARK3 ; Olivine Cafe visitor, after the Elite Four
+	const SPARK4 ; Champion title defense
 
 	trainerclass FLANNERY
 
@@ -1263,38 +1266,47 @@ DEF BETA EQU __trainer_class__
 	trainerclass NALJO_JOSIAH
 	const JOSIAH1 ; Olivine Cafe visitor, before the Elite Four
 	const JOSIAH2 ; Olivine Cafe visitor, after the Elite Four
+	const JOSIAH3 ; Champion title defense
 
 	trainerclass NALJO_BROOKLYN
 	const BROOKLYN1 ; Olivine Cafe visitor, before the Elite Four
 	const BROOKLYN2 ; Olivine Cafe visitor, after the Elite Four
+	const BROOKLYN3 ; Champion title defense
 
 	trainerclass NALJO_RINJI
 	const RINJI1 ; Olivine Cafe visitor, before the Elite Four
 	const RINJI2 ; Olivine Cafe visitor, after the Elite Four
+	const RINJI3 ; Champion title defense
 
 	trainerclass NALJO_EDISON
 	const EDISON1 ; Olivine Cafe visitor, before the Elite Four
 	const EDISON2 ; Olivine Cafe visitor, after the Elite Four
+	const EDISON3 ; Champion title defense
 
 	trainerclass NALJO_ANDRE
 	const ANDRE1 ; Olivine Cafe visitor, before the Elite Four
 	const ANDRE2 ; Olivine Cafe visitor, after the Elite Four
+	const ANDRE3 ; Champion title defense
 
 	trainerclass NALJO_AYAKA
 	const AYAKA1 ; Olivine Cafe visitor, before the Elite Four
 	const AYAKA2 ; Olivine Cafe visitor, after the Elite Four
+	const AYAKA3 ; Champion title defense
 
 	trainerclass NALJO_CADENCE
 	const CADENCE1 ; Olivine Cafe visitor, before the Elite Four
 	const CADENCE2 ; Olivine Cafe visitor, after the Elite Four
+	const CADENCE3 ; Champion title defense
 
 	trainerclass NALJO_BRUCE
 	const BRUCE1 ; Olivine Cafe visitor, before the Elite Four
 	const BRUCE2 ; Olivine Cafe visitor, after the Elite Four
+	const BRUCE3 ; Champion title defense
 
 	trainerclass NALJO_ADAM
 	const ADAM1 ; Olivine Cafe visitor, before the Elite Four
 	const ADAM2 ; Olivine Cafe visitor, after the Elite Four
+	const ADAM3 ; Champion title defense
 
 ; more special foreign trainers
 	trainerclass FOREIGN_GRIFFIN
