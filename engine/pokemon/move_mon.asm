@@ -257,7 +257,7 @@ endr
 	ld b, a
 
 ; Random shininess
-; 1/4096 chance to be shiny, 3/4096 with Shiny Charm
+; 1/255 chance to be shiny, 3/255 with Shiny Charm
 	ld a, [wBattleMode]
 	dec a
 	jr nz, .shiny_check
@@ -269,35 +269,23 @@ endr
 	jr z, .not_shiny
 
 .shiny_check
-	call Random
-	and a
-	jr nz, .not_shiny ; 255/256 not shiny
-	ld a, [wCurKeyItem]
-	push af
-	ld a, SHINY_CHARM
-	ld [wCurKeyItem], a
 	push hl
-	push bc
 	push de
-	call CheckKeyItem
+	ld a, SHINY_CHARM
+	call _CheckKeyItem
 	pop de
-	pop bc
 	pop hl
+	ld a, SHINY_ODDS
 	jr c, .shiny_charm
-	pop af
-	ld [wCurKeyItem], a
-	call Random
+	call RandomRange
 	cp SHINY_NUMERATOR
-	jr nc, .not_shiny ; 240/256 still not shiny
-.shiny
-	ld a, SHINY_MASK
-	jr .got_shininess
+	jr .rolled_shininess
 .shiny_charm
-	pop af
-	ld [wCurItem], a
-	call Random
+	call RandomRange
 	cp CHARMED_SHINY_NUMERATOR
-	jr c, .shiny ; 208/256 still not shiny
+.rolled_shininess
+	ld a, SHINY_MASK
+	jr c, .got_shininess
 .not_shiny
 	xor a
 .got_shininess

@@ -900,19 +900,15 @@ DayCare_GenerateEgg:
 	or [hl]
 	ld [hl], a
 
-	call Random
-	and a
-	jr nz, .not_shiny ; 255/256 not shiny
-
-	; Shiny. Shiny rate after the above pass is:
-	; 1/16 - Usual
-	; 3/16 - Shiny Charm (+2 shiny modifier)
-	; 6/16 - Masuda (+5 shiny modifier)
-	; 8/16 - Both (+7 shiny modifier)
-	ld a, 16
+	; Shiny. Shiny rate is:
+	; 1/255 - Usual
+	; 3/255 - Shiny Charm (+2 shiny modifier)
+	; 6/255 - Masuda (+5 shiny modifier)
+	; 8/255 - Both (+7 shiny modifier)
+	ld a, SHINY_ODDS
 	call RandomRange
 	ld b, a
-	ld c, 1
+	ld c, SHINY_NUMERATOR
 
 	; Check Shiny Charm
 	ld a, SHINY_CHARM

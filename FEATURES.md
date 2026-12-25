@@ -38,7 +38,7 @@ For the authoritative, per-species rules and the complete list of included Poké
 * Gain experience from catching Pokémon.
 * Play low-pitched cries when a player or foe Pokémon faints.
 * Money loss uses a Gen VI-style formula.
-* Shiny Pokémon are determined by the project's shiny flag; the base shiny chance is 1/4096 (SHINY_NUMERATOR = 16). The Shiny Charm and the Masuda method modify this chance in egg/capture logic. The Odd Egg is always shiny.
+* Shiny Pokémon are determined by the project's shiny flag; the base shiny chance is 1/255 (`SHINY_NUMERATOR` / `SHINY_ODDS`). The Shiny Charm and the Masuda method modify this chance in egg/capture logic. The Odd Egg is always shiny.
 * Type-enhancing items raise by 20%, not 10%.
 * Light Ball doubles Pikachu's Attack as well as Special Attack.
 * Critical hits do 150% damage, not 200%, but are more likely.
