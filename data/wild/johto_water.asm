@@ -404,8 +404,8 @@
 	db 6 percent ; encounter rate
 	wildmon LEVEL_FROM_BADGES - 4, MARILL
 	wildmon LEVEL_FROM_BADGES - 4, PIKACHU, PIKACHU_SURF_FORM
-	wildmon LEVEL_FROM_BADGES - 4, PSYDUCK
-	wildmon LEVEL_FROM_BADGES - 4, PSYDUCK
+	wildmon LEVEL_FROM_BADGES - 6, AZURILL
+	wildmon LEVEL_FROM_BADGES - 2, PIKACHU, PIKACHU_SURF_FORM
 	end_water_wildmons
 
 	def_water_wildmons QUIET_CAVE_B1F
