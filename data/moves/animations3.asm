@@ -686,23 +686,17 @@ BattleAnim3_AppleAcid:
 	anim_ret
 
 BattleAnim3_ChillingWater:
-	; Fiery Dance's slot for Chilling Water users: cold mist gathers over the target
-	; and a light shower of water falls from it. The drenched target pales and
-	; shivers with cold as the last drops glint like ice
+	; Fiery Dance's slot for Chilling Water users: a stronger Water Gun, with a longer
+	; and thicker spray and freezing mist blowing along with it. The drenched target
+	; pales and shivers with cold as bits of ice fly off
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_WATER
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ICE
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
-	anim_3gfx ANIM_GFX_HAZE, ANIM_GFX_POISON, ANIM_GFX_ICE
-	anim_sound 0, 1, SFX_SURF
-	anim_obj ANIM_OBJ_FROST_CLOUD, 116, 20, $0
-	anim_wait 8
-	anim_obj ANIM_OBJ_FROST_CLOUD, 148, 18, $0
-	anim_wait 8
-	anim_obj ANIM_OBJ_FROST_CLOUD, 132, 14, $0
-	anim_wait 16
-	anim_call .Shower
-	anim_call .Shower
+	anim_3gfx ANIM_GFX_WATER, ANIM_GFX_HAZE, ANIM_GFX_ICE
+	anim_call .Spray
+	anim_call .Spray
 	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_ICE
-	anim_call .Shower
+	anim_call .Spray
+	anim_wait 24
 	; the water chills the target
 	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_FROZEN
 	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
@@ -711,28 +705,25 @@ BattleAnim3_ChillingWater:
 	anim_sound 0, 1, SFX_SHINE
 	anim_obj ANIM_OBJ_ICE_SPLASH, 128, 60, $28
 	anim_obj ANIM_OBJ_ICE_SPLASH, 136, 44, $5c
-	anim_wait 16
+	anim_wait 12
 	anim_sound 0, 1, SFX_SHINE
 	anim_obj ANIM_OBJ_ICE_SPLASH, 136, 56, $e8
 	anim_obj ANIM_OBJ_ICE_SPLASH, 128, 48, $9c
-	anim_wait 40
+	anim_wait 32
 	anim_clearobjs
 	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_DEFAULT
 	anim_wait 4
 	anim_ret
 
-.Shower:
-	anim_sound 0, 1, SFX_BUBBLE_BEAM
-	anim_obj ANIM_OBJ_CHILL_DROPLET, 120, 28, $10
-	anim_wait 5
-	anim_obj ANIM_OBJ_CHILL_DROPLET, 142, 32, $10
-	anim_wait 5
-	anim_obj ANIM_OBJ_CHILL_DROPLET, 130, 26, $10
-	anim_wait 5
-	anim_obj ANIM_OBJ_CHILL_DROPLET, 152, 30, $10
-	anim_wait 5
-	anim_obj ANIM_OBJ_CHILL_DROPLET, 112, 32, $10
-	anim_wait 5
-	anim_obj ANIM_OBJ_CHILL_DROPLET, 136, 28, $10
-	anim_wait 5
+.Spray:
+	anim_sound 16, 2, SFX_WATER_GUN
+	anim_obj ANIM_OBJ_WATER_GUN, 64, 84, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_WATER_GUN, 64, 74, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 80, $4
+	anim_obj ANIM_OBJ_WATER_GUN, 64, 80, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_WATER_GUN, 64, 70, $0
+	anim_wait 4
 	anim_ret
