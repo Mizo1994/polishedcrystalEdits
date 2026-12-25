@@ -444,6 +444,8 @@ endc
 	fardw3 BattleAnim3_Chloroblast
 	fardw3 BattleAnim3_SolarBlade
 	fardw3 BattleAnim3_BarbBarrage
+	fardw3 BattleAnim3_GravApple
+	fardw3 BattleAnim3_AppleAcid
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn

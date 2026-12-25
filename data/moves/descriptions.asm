@@ -542,6 +542,16 @@ FocusBlastDescription:
 	next "lower Sp.Def."
 	done
 
+GravAppleDescription:
+	text "A falling apple"
+	next "that lowers Def."
+	done
+
+AppleAcidDescription:
+	text "Tart apple acid"
+	next "that cuts Sp.Def."
+	done
+
 MudSlapDescription:
 	text "An attack that"
 	next "lowers accuracy."

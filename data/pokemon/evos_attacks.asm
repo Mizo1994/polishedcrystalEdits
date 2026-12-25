@@ -8670,7 +8670,7 @@ endc
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, DRAGON_DANCE
 	learnset 28, DRAGON_PULSE_POLLEN_PUFF
-	learnset 32, SEED_BOMB
+	learnset 32, BONEMERANG_DRAGON_DARTS ; Grav Apple
 	learnset 36, REFLECT
 	learnset 38, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 40, FLY
@@ -8690,7 +8690,7 @@ endc
 	learnset 20, LEECH_SEED
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, FRESH_SNACK_RECOVER
-	learnset 28, SLUDGE_BOMB
+	learnset 28, EARTH_POWER ; Apple Acid
 	learnset 30, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 32, BODY_SLAM
 	learnset 36, REFLECT

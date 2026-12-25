@@ -146,6 +146,8 @@ INCLUDE "data/pokemon/chloroblast_users.asm"
 INCLUDE "data/pokemon/solar_blade_users.asm"
 INCLUDE "data/pokemon/barb_barrage_users.asm"
 INCLUDE "data/pokemon/hyper_drill_users.asm"
+INCLUDE "data/pokemon/grav_apple_users.asm"
+INCLUDE "data/pokemon/apple_acid_users.asm"
 INCLUDE "data/pokemon/poison_tail_users.asm"
 
 MilkDrinkUsers:
@@ -799,6 +801,10 @@ AdjustBattleMoveType:
 	dw .BarbBarrage
 	db GIGA_IMPACT
 	dw .HyperDrill
+	db BONEMERANG_DRAGON_DARTS
+	dw .GravApple
+	db EARTH_POWER
+	dw .AppleAcid
 	db KARATE_CHOP
 	dw .PoisonTail
 	db 0
@@ -1474,6 +1480,30 @@ AdjustBattleMoveType:
 	lb de, EFFECT_NORMAL_HIT, HYPER_DRILL_POWER
 	jp .SetEffectAndPower
 
+.GravApple:
+; Bonemerang's slot used as Grav Apple (the Grass-type variant): a single, stronger
+; hit that always lowers the target's Defense.
+	ld a, d
+	cp GRASS
+	ret nz
+	push de
+	lb de, EFFECT_DEFENSE_DOWN_HIT, 100
+	jr .set_apple_effect
+
+.AppleAcid:
+; Earth Power's slot used as Apple Acid: a bit weaker, but it always lowers the
+; target's Special Defense.
+	push de
+	lb de, EFFECT_SP_DEF_DOWN_HIT, 100
+.set_apple_effect
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	assert GRAV_APPLE_POWER == APPLE_ACID_POWER
+	ld [hl], GRAV_APPLE_POWER
+	pop de
+	jp .SetEffect
+
 .PoisonTail:
 ; Karate Chop's slot used as Poison Tail: a bit weaker, with a 30% chance to poison.
 ; It isn't more likely to be a critical hit (see CheckHighCritMove).
@@ -2061,6 +2091,12 @@ MoveStatVariants:
 	db GIGA_IMPACT
 	dw HyperDrillUsers
 	db NORMAL, 100
+	db BONEMERANG_DRAGON_DARTS
+	dw GravAppleUsers
+	db GRASS, 100
+	db EARTH_POWER
+	dw AppleAcidUsers
+	db GRASS, 0
 	db KARATE_CHOP
 	dw PoisonTailUsers
 	db POISON, 0
@@ -3596,6 +3632,10 @@ MoveNameVariants:
 	dw BarbBarrageUsers, .BarbBarrage
 	db GIGA_IMPACT
 	dw HyperDrillUsers, .HyperDrill
+	db BONEMERANG_DRAGON_DARTS
+	dw GravAppleUsers, .GravApple
+	db EARTH_POWER
+	dw AppleAcidUsers, .AppleAcid
 	db KARATE_CHOP
 	dw PoisonTailUsers, .PoisonTail
 	db 0
@@ -3766,6 +3806,8 @@ MoveNameVariants:
 .SolarBlade:  db "Solar Blade@"
 .BarbBarrage: db "Barb Barrage@"
 .HyperDrill:  db "Hyper Drill@"
+.GravApple:   db "Grav Apple@"
+.AppleAcid:   db "Apple Acid@"
 .PoisonTail:  db "Poison Tail@"
 
 GetMetronomeFormIndex::
@@ -4259,6 +4301,16 @@ GetGigaImpactFormIndex::
 	ld hl, HyperDrillUsers
 	jmp GetListMovesFormIndex
 
+GetBonemerangFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Bonemerang or Dragon Darts, 1 Grav Apple.
+	ld hl, GravAppleUsers
+	jmp GetListMovesFormIndex
+
+GetEarthPowerFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Earth Power, 1 Apple Acid.
+	ld hl, AppleAcidUsers
+	jmp GetListMovesFormIndex
+
 GetBugBuzzFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Bug Buzz, 1 Sparkling Aria.
 	ld hl, SparklingAriaUsers
@@ -4555,6 +4607,11 @@ MoveAnimVariants:
 	anim_variant HEAD_SMASH, ANIM_CHLOROBLAST, ChloroblastUsers
 	anim_variant THRASH, ANIM_SOLAR_BLADE, SolarBladeUsers
 	anim_variant GIGA_IMPACT, ANIM_HYPER_DRILL, HyperDrillUsers
+	anim_variant HEAD_SMASH, ANIM_CHLOROBLAST, ChloroblastUsers
+	anim_variant THRASH, ANIM_SOLAR_BLADE, SolarBladeUsers
+	anim_variant BONEMERANG_DRAGON_DARTS, ANIM_GRAV_APPLE, GravAppleUsers
+	anim_variant EARTH_POWER, ANIM_APPLE_ACID, AppleAcidUsers
+	anim_variant KARATE_CHOP, ANIM_POISON_TAIL, PoisonTailUsers
 	anim_variant FEINT_ATTACK, ANIM_FLOWER_TRICK, FlowerTrickUsers
 	anim_variant RAGE, ANIM_KOWTOW_CLEAVE, KowtowCleaveUsers
 	anim_variant RAGE, ANIM_DARKEST_LARIAT, DarkestLariatUsers

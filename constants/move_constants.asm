@@ -130,7 +130,7 @@
 	const LICK          ; $7a
 	const GUNK_SHOT     ; $7b
 	const VENOSHOCK     ; $7c
-	const EARTH_POWER   ; $7d
+	const EARTH_POWER   ; $7d (Apple Acid for AppleAcidUsers)
 	const FIRE_BLAST    ; $7e
 	const WATERFALL     ; $7f
 	const ICICLE_CRASH  ; $80 (Blaze Kick for BlazeKickUsers)
@@ -160,7 +160,7 @@
 	const CRABHAMMER_SHADOW_BONE_AQUA_CUTTER    ; $98
 	const EXPLOSION     ; $99
 	const FURY_STRIKES_COMET_PUNCH_FURY_ATTACK  ; $9a
-	const BONEMERANG_DRAGON_DARTS    ; $9b
+	const BONEMERANG_DRAGON_DARTS    ; $9b (Dragon Darts or Grav Apple for some Pokemon)
 	const REST          ; $9c
 	const ROCK_SLIDE    ; $9d
 	const CAPTIVATE     ; $9e
@@ -449,6 +449,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_CHLOROBLAST        ; (Head Smash move ID, Chloroblast users)
 	const ANIM_SOLAR_BLADE        ; (Thrash move ID, Solar Blade users)
 	const ANIM_BARB_BARRAGE       ; (Infernal Parade move ID, Barb Barrage users)
+	const ANIM_GRAV_APPLE         ; (Bonemerang move ID, Grav Apple users)
+	const ANIM_APPLE_ACID         ; (Earth Power move ID, Apple Acid users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10d

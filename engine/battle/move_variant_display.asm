@@ -112,6 +112,8 @@ GetTempMonMovePower::
 	jr z, .dragon_rage
 	cp MEGA_DRAIN
 	jr z, .mega_drain
+	cp BONEMERANG_DRAGON_DARTS
+	jr z, .bonemerang
 	cp EXTRASENSORY
 	jr z, .extrasensory
 	cp HYDRO_PUMP_ARMOR_CANNON
@@ -119,7 +121,7 @@ GetTempMonMovePower::
 	cp PETAL_DANCE_AEROBLAST
 	jr z, .petal_dance
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
-	jr z, .crabhammer
+	jp z, .crabhammer
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr z, .drill_peck
 	cp OCTAZOOKA_MIRROR_SHOT
@@ -133,6 +135,12 @@ GetTempMonMovePower::
 	ld a, d
 	cp FIGHTING ; Stone Axe is as strong as Ceaseless Edge
 	ld b, FOCUS_PUNCH_POWER
+	jr z, .variant
+	jr .base
+.bonemerang
+	ld a, d
+	cp GRASS ; Dragon Darts is as strong as Bonemerang
+	ld b, GRAV_APPLE_POWER
 	jr z, .variant
 	jr .base
 .mega_drain
@@ -230,6 +238,7 @@ GetTempMonMovePower::
 	db MOONBLAST, BOIL_POWER
 	db FLAMETHROWER, FREEZE_DRY_POWER
 	db DREAM_EATER, CRYSTAL_BOLT_POWER
+	db EARTH_POWER, APPLE_ACID_POWER
 	db THRASH, SOLAR_BLADE_POWER
 	db KARATE_CHOP, POISON_TAIL_POWER
 .VariantPowersEnd:

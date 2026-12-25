@@ -364,6 +364,8 @@ BattleAnimOAMData:
 	battleanimoam $00, 19, .OAMData_AirCutOpen ; BATTLEANIMOAMSET_AIR_CUT_OPEN
 	battleanimoam $00, 19, .OAMData_AirCutSpread ; BATTLEANIMOAMSET_AIR_CUT_SPREAD
 	battleanimoam $00, 19, .OAMData_AirCutClose ; BATTLEANIMOAMSET_AIR_CUT_CLOSE
+	battleanimoam $10, 18, .OAMData_SquishedApple1 ; BATTLEANIMOAMSET_SQUISHED_APPLE_1
+	battleanimoam $22, 12, .OAMData_SquishedApple2 ; BATTLEANIMOAMSET_SQUISHED_APPLE_2
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
@@ -2644,3 +2646,37 @@ BattleAnimOAMData:
 	dbsprite   1,  -4, 7, 6, $0f, $0
 	dbsprite   1,  -3, 7, 6, $0c, $0
 	dbsprite   1,  -2, 7, 6, $0f, OAM_YFLIP
+
+.OAMData_SquishedApple1:
+	dsprite  -1, 0,  -3, 0, $00, $0
+	dsprite  -1, 0,  -2, 0, $01, $0
+	dsprite  -1, 0,  -1, 0, $02, $0
+	dsprite  -1, 0,   0, 0, $03, $0
+	dsprite  -1, 0,   1, 0, $04, $0
+	dsprite  -1, 0,   2, 0, $05, $0
+	dsprite   0, 0,  -3, 0, $06, $0
+	dsprite   0, 0,  -2, 0, $07, $0
+	dsprite   0, 0,  -1, 0, $08, $0
+	dsprite   0, 0,   0, 0, $09, $0
+	dsprite   0, 0,   1, 0, $0a, $0
+	dsprite   0, 0,   2, 0, $0b, $0
+	dsprite   1, 0,  -3, 0, $0c, $0
+	dsprite   1, 0,  -2, 0, $0d, $0
+	dsprite   1, 0,  -1, 0, $0e, $0
+	dsprite   1, 0,   0, 0, $0f, $0
+	dsprite   1, 0,   1, 0, $10, $0
+	dsprite   1, 0,   2, 0, $11, $0
+
+.OAMData_SquishedApple2:
+	dsprite   0, 0,  -3, 0, $00, $0
+	dsprite   0, 0,  -2, 0, $01, $0
+	dsprite   0, 0,  -1, 0, $02, $0
+	dsprite   0, 0,   0, 0, $03, $0
+	dsprite   0, 0,   1, 0, $04, $0
+	dsprite   0, 0,   2, 0, $05, $0
+	dsprite   1, 0,  -3, 0, $06, $0
+	dsprite   1, 0,  -2, 0, $07, $0
+	dsprite   1, 0,  -1, 0, $08, $0
+	dsprite   1, 0,   0, 0, $09, $0
+	dsprite   1, 0,   1, 0, $0a, $0
+	dsprite   1, 0,   2, 0, $0b, $0

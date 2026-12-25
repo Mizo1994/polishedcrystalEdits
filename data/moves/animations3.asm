@@ -558,3 +558,129 @@ BattleAnim3_DarkestLariat:
 	anim_clearobjs
 	anim_wait 1
 	anim_ret
+
+BattleAnim3_GravApple:
+	; Bonemerang's slot for Grav Apple users: apples rain down on the target and bounce
+	; off it, and the last ones burst into juice and leaves
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_RED_APPLE
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_ABSORB
+	anim_4gfx ANIM_GFX_SMALL_APPLE, ANIM_GFX_HIT, ANIM_GFX_PLANT, ANIM_GFX_POISON
+	anim_sound 0, 1, SFX_JUMP_OVER_LEDGE
+	anim_obj ANIM_OBJ_GRAV_APPLE, 128, -40, 92
+	anim_wait 7
+	anim_obj ANIM_OBJ_GRAV_APPLE, 146, -40, 99
+	anim_wait 7
+	anim_obj ANIM_OBJ_GRAV_APPLE, 136, -40, 89
+	anim_wait 7
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $38, $2, $20
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 128, 52, $0
+	anim_obj ANIM_OBJ_GRAV_APPLE, 122, -40, 100
+	anim_wait 7
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 146, 59, $0
+	anim_obj ANIM_OBJ_GRAV_APPLE, 150, -40, 93
+	anim_wait 7
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 136, 49, $0
+	anim_obj ANIM_OBJ_GRAV_APPLE, 132, -40, 98
+	anim_wait 7
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 122, 60, $0
+	anim_obj ANIM_OBJ_GRAV_APPLE, 142, -40, 91
+	anim_wait 7
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 150, 53, $0
+	anim_obj ANIM_OBJ_GRAV_APPLE, 136, -40, 96
+	anim_wait 7
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 132, 58, $0
+	anim_wait 7
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 142, 51, $0
+	anim_wait 7
+	; the last ones burst
+	anim_clearobjs
+	anim_wait 1
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GASTRO_ACID
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $5c
+	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $e8
+	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $d0
+	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $50
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 48, $1c
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 48, $50
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 48, $dc
+	anim_wait 48
+	anim_ret
+
+BattleAnim3_AppleAcid:
+	; Earth Power's slot for Apple Acid users: a big tart apple is squished again and
+	; again, and each time its acid sprays at the target, which it then runs down
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_TART_APPLE
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_GASTRO_ACID
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GASTRO_ACID
+	anim_3gfx ANIM_GFX_APPLE, ANIM_GFX_POISON, ANIM_GFX_ACID_DRIP
+	anim_sound 0, 0, SFX_BALL_POOF
+	anim_obj ANIM_OBJ_SQUISHED_APPLE, 78, 88, $0
+	anim_wait 32
+	anim_call .Squish
+	anim_call .Squish
+	anim_call .Squish
+	anim_wait 8
+	anim_clearobjs
+	anim_call .Splash
+	anim_wait 6
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_GASTRO_ACID
+	anim_sound 0, 1, SFX_CORRODE
+	anim_call .Drip
+	anim_call .Drip
+	anim_call .Drip
+	anim_wait 32
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_DEFAULT
+	anim_wait 4
+	anim_ret
+
+.Squish:
+	anim_incobj 1
+	anim_sound 0, 0, SFX_SQUEAK
+	anim_wait 4
+	anim_incobj 1
+	anim_sound 6, 2, SFX_SLUDGE_BOMB
+	anim_obj ANIM_OBJ_APPLE_ACID_SPRAY, 86, 84, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_APPLE_ACID_SPRAY, 86, 92, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_ACID_GREEN, 86, 88, $10
+	anim_wait 2
+	anim_obj ANIM_OBJ_APPLE_ACID_SPRAY, 86, 88, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_APPLE_ACID_SPRAY, 86, 80, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_APPLE_ACID_SPRAY, 86, 92, $6
+	anim_wait 10
+	anim_ret
+
+.Splash:
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $5c
+	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $e8
+	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $d0
+	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $50
+	anim_wait 6
+	anim_ret
+
+.Drip:
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+	anim_obj ANIM_OBJ_ACID_DRIP_GREEN, 122, 52, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_ACID_DRIP_GREEN, 142, 56, $0
+	anim_obj ANIM_OBJ_SLUDGE_GREEN, 128, 72, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_ACID_DRIP_GREEN, 132, 48, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_SLUDGE_GREEN, 142, 72, $0
+	anim_wait 5
+	anim_ret
