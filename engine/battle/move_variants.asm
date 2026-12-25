@@ -118,6 +118,7 @@ INCLUDE "data/pokemon/aromatherapy_users.asm"
 INCLUDE "data/pokemon/magus_robe_users.asm"
 INCLUDE "data/pokemon/flower_trick_users.asm"
 INCLUDE "data/pokemon/kowtow_cleave_users.asm"
+INCLUDE "data/pokemon/darkest_lariat_users.asm"
 INCLUDE "data/pokemon/revelation_dance_users.asm"
 INCLUDE "data/pokemon/sparkling_aria_users.asm"
 INCLUDE "data/pokemon/drum_beating_users.asm"
@@ -1400,10 +1401,16 @@ AdjustBattleMoveType:
 	ret
 
 .KowtowCleave:
-; Rage's slot used as Kowtow Cleave: stronger, and never misses instead of raising
-; a stat.
+; Rage's slot used as Kowtow Cleave (accuracy -1) or Darkest Lariat: stronger, and
+; instead of raising a stat, the first never misses and the second ignores the
+; target's stat changes.
 	push de
+	inc e
+	assert KOWTOW_CLEAVE_POWER == DARKEST_LARIAT_POWER
 	lb de, EFFECT_ALWAYS_HIT, KOWTOW_CLEAVE_POWER
+	jr z, .got_rage_variant
+	ld d, EFFECT_DARKEST_LARIAT
+.got_rage_variant
 	jp .SetEffectAndPower
 
 .ThroatChop:
@@ -1870,6 +1877,9 @@ MoveStatVariants:
 	db RAGE
 	dw KowtowCleaveUsers
 	db DARK, -1
+	db RAGE
+	dw DarkestLariatUsers
+	db DARK, 100
 	db BUG_BUZZ
 	dw SparklingAriaUsers
 	db WATER, 0
@@ -3156,7 +3166,7 @@ GetTempMonMovePower::
 	ld b, FLOWER_TRICK_POWER
 	jp z, .variant
 	cp RAGE
-	ld b, KOWTOW_CLEAVE_POWER
+	ld b, KOWTOW_CLEAVE_POWER ; and DARKEST_LARIAT_POWER
 	jp z, .variant
 	cp ICICLE_SPEAR
 	ld b, WATER_SHURIKEN_POWER
@@ -3700,6 +3710,8 @@ MoveNameVariants:
 	dw FlowerTrickUsers, .FlowerTrick
 	db RAGE
 	dw KowtowCleaveUsers, .KowtowCleave
+	db RAGE
+	dw DarkestLariatUsers, .DarkestLariat
 	db BUG_BUZZ
 	dw SparklingAriaUsers, .SparklingAria
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
@@ -3769,6 +3781,7 @@ MoveNameVariants:
 .PlasmaFists: db "PlasmaFists@"
 .FlowerTrick: db "FlowerTrick@"
 .KowtowCleave: db "KowtowCleave@"
+.DarkestLariat: db "DarkstLariat@"
 .SparklingAria: db "Sparkle Aria@"
 .DrumBeating: db "Drum Beating@"
 .WaterShuriken: db "Water Star@" ; shown under this name
@@ -4361,9 +4374,10 @@ GetFeintAttackFormIndex::
 	jmp GetListMovesFormIndex
 
 GetRageFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Rage, 1 Kowtow Cleave.
+; Uses wListMovesSpecies/Form. Returns a = 0 Rage, 1 Kowtow Cleave, 2 Darkest Lariat.
 	ld hl, KowtowCleaveUsers
-	jmp GetListMovesFormIndex
+	ld de, DarkestLariatUsers
+	jmp GetTwoListMovesFormIndex
 
 GetDragonRageFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Dragon Rage, 1 Sonic Boom, 2 Psywave.
@@ -4828,9 +4842,14 @@ CheckBattleAnimSubstitution::
 	ld hl, FlowerTrickUsers
 	jp z, .check_species_list
 	cp RAGE
+	jr nz, .not_rage
 	ld de, ANIM_KOWTOW_CLEAVE
 	ld hl, KowtowCleaveUsers
-	jp z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_DARKEST_LARIAT
+	ld hl, DarkestLariatUsers
+	jp .check_species_list
+.not_rage
 	cp ICICLE_SPEAR
 	ld de, ANIM_WATER_SHURIKEN
 	ld hl, WaterShurikenUsers

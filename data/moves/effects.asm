@@ -2756,7 +2756,7 @@ ChillyReception:
 	checkobedience
 	usedmovetext
 	doturn
-	chillyreception
+	coaching ; see CoachingEffect
 	endmove
 
 Grudge:
