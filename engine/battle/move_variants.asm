@@ -3142,13 +3142,15 @@ GetTempMonMovePower::
 	jp nc, .base
 	; most slots have a single variant with another power
 	ld a, [wCurMove]
+	ld e, a
 	ld hl, .VariantPowers
 	ld c, (.VariantPowersEnd - .VariantPowers) / 2
 .next
-	cp [hl]
-	inc hl
-	ld b, [hl]
-	inc hl
+	ld a, [hli]
+	cp e
+	ld a, [hli]
+	ld b, a
+	ld a, e
 	jp z, .variant
 	dec c
 	jr nz, .next
