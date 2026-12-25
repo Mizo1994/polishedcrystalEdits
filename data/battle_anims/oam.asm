@@ -355,6 +355,10 @@ BattleAnimOAMData:
 	battleanimoam $00, 12, .OAMData_EvilEyes ; BATTLEANIMOAMSET_EVIL_EYES_SLIT
 	battleanimoam $06, 12, .OAMData_EvilEyes ; BATTLEANIMOAMSET_EVIL_EYES_NARROW
 	battleanimoam $0c, 12, .OAMData_EvilEyes ; BATTLEANIMOAMSET_EVIL_EYES_WIDE
+	battleanimoam $00, 17, .OAMData_AirBladeBig ; BATTLEANIMOAMSET_AIR_BLADE_BIG
+	battleanimoam $00,  5, .OAMData_AirBladeSmall ; BATTLEANIMOAMSET_AIR_BLADE_SMALL
+	battleanimoam $00,  7, .OAMData_AirCutWide ; BATTLEANIMOAMSET_AIR_CUT_WIDE
+	battleanimoam $00,  7, .OAMData_AirCutThin ; BATTLEANIMOAMSET_AIR_CUT_THIN
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
@@ -2515,3 +2519,47 @@ BattleAnimOAMData:
 	dbsprite   0,   0, 6, 0, $05, OAM_XFLIP
 	dbsprite   1,   0, 6, 0, $04, OAM_XFLIP
 	dbsprite   2,   0, 6, 0, $03, OAM_XFLIP
+
+.OAMData_AirBladeBig:
+	dbsprite  -1,  -4, 4, 4, $00, $0
+	dbsprite   0,  -4, 4, 4, $01, $0
+	dbsprite  -2,  -3, 4, 4, $02, $0
+	dbsprite  -1,  -3, 4, 4, $03, $0
+	dbsprite   0,  -3, 4, 4, $04, $0
+	dbsprite  -1,  -2, 4, 4, $05, $0
+	dbsprite   0,  -2, 4, 4, $06, $0
+	dbsprite  -2,  -1, 4, 4, $07, $0
+	dbsprite  -1,  -1, 4, 4, $08, $0
+	dbsprite   0,  -1, 4, 4, $09, $0
+	dbsprite  -1,   0, 4, 4, $05, OAM_YFLIP
+	dbsprite   0,   0, 4, 4, $06, OAM_YFLIP
+	dbsprite  -2,   1, 4, 4, $02, OAM_YFLIP
+	dbsprite  -1,   1, 4, 4, $03, OAM_YFLIP
+	dbsprite   0,   1, 4, 4, $04, OAM_YFLIP
+	dbsprite  -1,   2, 4, 4, $00, OAM_YFLIP
+	dbsprite   0,   2, 4, 4, $01, OAM_YFLIP
+
+.OAMData_AirBladeSmall:
+	dbsprite  -1,  -2, 0, 4, $0a, $0
+	dbsprite   0,  -2, 0, 4, $0b, $0
+	dbsprite   0,  -1, 0, 4, $0c, $0
+	dbsprite  -1,   0, 0, 4, $0a, OAM_YFLIP
+	dbsprite   0,   0, 0, 4, $0b, OAM_YFLIP
+
+.OAMData_AirCutWide:
+	dbsprite  -1,  -4, 4, 4, $0d, $0
+	dbsprite  -1,  -3, 4, 4, $0e, $0
+	dbsprite  -1,  -2, 4, 4, $0f, $0
+	dbsprite  -1,  -1, 4, 4, $10, $0
+	dbsprite  -1,   0, 4, 4, $0f, OAM_YFLIP
+	dbsprite  -1,   1, 4, 4, $0e, OAM_YFLIP
+	dbsprite  -1,   2, 4, 4, $0d, OAM_YFLIP
+
+.OAMData_AirCutThin:
+	dbsprite  -1,  -4, 4, 4, $11, $0
+	dbsprite  -1,  -3, 4, 4, $11, $0
+	dbsprite  -1,  -2, 4, 4, $11, $0
+	dbsprite  -1,  -1, 4, 4, $11, $0
+	dbsprite  -1,   0, 4, 4, $11, $0
+	dbsprite  -1,   1, 4, 4, $11, $0
+	dbsprite  -1,   2, 4, 4, $11, $0
