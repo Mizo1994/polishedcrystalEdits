@@ -114,7 +114,8 @@ ENDM
 
 MACRO tr_mon
 ; Usage: tr_mon <LEVEL>, [Nickname], <SPECIES/SPECIES @ ITEM>, [GENDER+FORM]
-; LEVEL determines the level of the mon.
+; LEVEL determines the level of the mon. LEVEL_FROM_BADGES + N scales with badges,
+; and LEVEL_FROM_BADGES_SLOW + N scales half as fast.
 ; Nickname (optional) is formatted as "TEXT". Terminator ("@") is implicit.
 ; SPECIES is the species.
 ; ITEM (optional) is the held item.
