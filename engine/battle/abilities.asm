@@ -2283,7 +2283,7 @@ SharpnessAbility:
 ; Stomp's for DireClawUsers, Crabhammer's for AquaCutterUsers, Acid's for
 ; AirCutterUsers, Drill Peck's for LeafBladeUsers, Rage's for
 ; KowtowCleaveUsers, Thrash's for SolarBladeUsers, Gigaton Hammer's for
-; LongswordCutUsers)
+; VikingCleaveUsers)
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	ld hl, BitterBladeUsers
@@ -2304,7 +2304,7 @@ SharpnessAbility:
 	ld hl, SolarBladeUsers
 	cp THRASH
 	jr z, .check_users
-	ld hl, LongswordCutUsers
+	ld hl, VikingCleaveUsers
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr z, .check_users
 	ld hl, LeafBladeUsers

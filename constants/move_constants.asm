@@ -27,7 +27,7 @@
 	const FLY           ; $13
 	const DAZZLINGLEAM  ; $14
 	const VOLT_SWITCH   ; $15
-	const GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; $16 (Meteor Assault, Rock Wrecker, Blood Moon or LongswordCut for some Pokemon)
+	const GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; $16 (Meteor Assault, Rock Wrecker, Blood Moon or VikingCleave for some Pokemon)
 	const STOMP_DIRE_CLAW ; $17 (Stomp; Dire Claw for some Pokemon)
 	const DOUBLE_KICK   ; $18 (Triple Kick for TripleKickUsers)
 	const FLARE_BLITZ_WAVE_CRASH ; $19 (Flare Blitz; Wave Crash or Volt Tackle for some Pokemon)
@@ -453,7 +453,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_APPLE_ACID         ; (Earth Power move ID, Apple Acid users)
 	const ANIM_VOLT_TACKLE        ; (Flare Blitz move ID, Volt Tackle users)
 	const ANIM_CHILLING_WATER     ; (Fiery Dance move ID, Chilling Water users)
-	const ANIM_LONGSWORD_CUT      ; (Gigaton Hammer move ID, LongswordCut users)
+	const ANIM_VIKING_CLEAVE      ; (Gigaton Hammer move ID, VikingCleave users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10f

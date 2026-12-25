@@ -55,7 +55,7 @@ INCLUDE "data/pokemon/wave_crash_users.asm"
 INCLUDE "data/pokemon/volt_tackle_users.asm"
 INCLUDE "data/pokemon/meteor_assault_users.asm"
 INCLUDE "data/pokemon/rock_wrecker_users.asm"
-INCLUDE "data/pokemon/longsword_cut_users.asm"
+INCLUDE "data/pokemon/viking_cleave_users.asm"
 INCLUDE "data/pokemon/bullet_punch_users.asm"
 INCLUDE "data/pokemon/accelerock_users.asm"
 INCLUDE "data/pokemon/mach_punch_users.asm"
@@ -3485,7 +3485,7 @@ MoveNameVariants:
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw BloodMoonUsers, .BloodMoon
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
-	dw LongswordCutUsers, .LongswordCut
+	dw VikingCleaveUsers, .VikingCleave
 	db ICE_SHARD_BULLET_PUNCH
 	dw BulletPunchUsers, .BulletPunch
 	db ICE_SHARD_BULLET_PUNCH
@@ -3822,7 +3822,7 @@ MoveNameVariants:
 .MeteorAssault: db "MeteorAssult@"
 .RockWrecker: db "Rock Wrecker@"
 .BloodMoon:   db "Blood Moon@"
-.LongswordCut: db "LongswordCut@"
+.VikingCleave: db "VikingCleave@"
 .BulletPunch: db "Bullet Punch@"
 .Accelerock:  db "Accelerock@"
 .MachPunch:   db "Mach Punch@"
@@ -4221,8 +4221,8 @@ GetQuiverDanceFormIndex::
 
 GetGigatonHammerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Gigaton Hammer, 1 Meteor Assault,
-; 2 Rock Wrecker, 3 Blood Moon, 4 LongswordCut.
-	ld hl, LongswordCutUsers
+; 2 Rock Wrecker, 3 Blood Moon, 4 VikingCleave.
+	ld hl, VikingCleaveUsers
 	call GetListMovesFormIndex
 	and a
 	ld a, 4
@@ -4710,7 +4710,7 @@ MoveAnimVariants:
 	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_METEOR_ASSAULT, MeteorAssaultUsers
 	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_ROCK_WRECKER, RockWreckerUsers
 	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_BLOOD_MOON, BloodMoonUsers
-	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_LONGSWORD_CUT, LongswordCutUsers
+	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_VIKING_CLEAVE, VikingCleaveUsers
 	anim_variant THUNDERPUNCH_THUNDER_FANG, ANIM_THUNDERFANG, ElemFangUsers
 	anim_variant FIRE_PUNCH_FIRE_FANG, ANIM_FIRE_FANG, ElemFangUsers
 	anim_variant ICE_PUNCH_ICE_FANG, ANIM_ICE_FANG, ElemFangUsers

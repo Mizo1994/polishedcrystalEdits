@@ -605,7 +605,7 @@ GetMoveDesc:
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer
 	; Gigaton Hammer's slot doubles as Meteor Assault, Rock Wrecker, Blood
-	; Moon and LongswordCut
+	; Moon and VikingCleave
 	farcall GetGigatonHammerFormIndex
 	and a
 	ld hl, GigatonHammerDescription
@@ -619,7 +619,7 @@ GetMoveDesc:
 	dec a
 	ld hl, BloodMoonDescription
 	ret z
-	ld hl, LongswordCutDescription
+	ld hl, VikingCleaveDescription
 	ret
 
 .not_gigaton_hammer

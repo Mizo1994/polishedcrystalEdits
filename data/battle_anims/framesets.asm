@@ -874,11 +874,11 @@ endr
 	battleoamframe BATTLEANIMOAMSET_GLAIVE, 32
 	battleoamend
 	db 0 ; padding
-	; LONGSWORD_FRAME: LongswordCut's sword
+	; LONGSWORD_FRAME: VikingCleave's sword
 	battleoamframe BATTLEANIMOAMSET_LONGSWORD, 32
 	battleoamend
 	db 0 ; padding
-	; LONGSWORD_CUT_FRAME: a swing that leaves a thin cut
+	; VIKING_CLEAVE_FRAME: a swing that leaves a thin cut
 	battleoamframe BATTLEANIMOAMSET_CLEAVE_START,  2
 	battleoamframe BATTLEANIMOAMSET_CLEAVE_FULL,  6
 	battleoamframe BATTLEANIMOAMSET_CLEAVE_END,  3

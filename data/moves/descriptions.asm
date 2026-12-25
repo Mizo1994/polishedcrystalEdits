@@ -1153,7 +1153,7 @@ RockWreckerDescription:
 	next "No repeats."
 	done
 
-LongswordCutDescription:
+VikingCleaveDescription:
 	text "A heavy longsword"
 	next "slash. No repeats."
 	done

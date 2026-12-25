@@ -835,8 +835,8 @@ BattleAnim3_ChillingWater:
 	anim_wait 4
 	anim_ret
 
-BattleAnim3_LongswordCut:
-	; Gigaton Hammer's slot for LongswordCut users: the user raises a gleaming longsword
+BattleAnim3_VikingCleave:
+	; Gigaton Hammer's slot for VikingCleave users: the user raises a gleaming longsword
 	; and lunges. In the dark, one huge slash crosses the target, leaving a thin cut that
 	; bursts open a beat later and sprays blood.
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_LONGSWORD
@@ -851,7 +851,7 @@ BattleAnim3_LongswordCut:
 	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_DEFAULT
 	anim_clearobjs
 	anim_wait 1 ; let the sword disappear before its graphics are replaced
-	anim_2gfx ANIM_GFX_LONGSWORD_CUT, ANIM_GFX_MISC_2
+	anim_2gfx ANIM_GFX_VIKING_CLEAVE, ANIM_GFX_MISC_2
 	anim_battlergfx_2row
 	; the lunge; the target shares a row with the user, so it is kept in place as objects
 	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, BG_EFFECT_TARGET, $0
@@ -867,7 +867,7 @@ BattleAnim3_LongswordCut:
 	; the slash
 	anim_bgp $1b
 	anim_sound 0, 1, SFX_CUT
-	anim_obj ANIM_OBJ_LONGSWORD_CUT, 132, 46, LONGSWORD_CUT_FRAME
+	anim_obj ANIM_OBJ_VIKING_CLEAVE, 132, 46, VIKING_CLEAVE_FRAME
 	anim_wait 2
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $4, $0
 	anim_wait 31

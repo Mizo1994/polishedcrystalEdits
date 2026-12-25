@@ -145,7 +145,7 @@ AnimObjGFX:
 	battleanimgfx USER_MINI_TILES ; use the user's party mini (see LoadBattleAnimGFX)
 	battleanimgfx2  8, AnimObjVoltTrailGFX
 	battleanimgfx2 10, AnimObjLongswordGFX
-	battleanimgfx2 41, AnimObjLongswordCutGFX
+	battleanimgfx2 41, AnimObjVikingCleaveGFX
 	assert_table_length NUM_ANIM_GFX + 1
 
 AnimBallObjGFX:
