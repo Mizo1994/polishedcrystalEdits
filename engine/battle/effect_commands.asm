@@ -2293,7 +2293,7 @@ BattleCommand_checkhit:
 	ret nz
 
 	ld a, [wDeferredSwitch]
-	cp 1
+	sub 1
 	sbc a ; z if a wasn't 0
 	ret
 
