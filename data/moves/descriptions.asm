@@ -1195,6 +1195,11 @@ DoubleKickDescription:
 	next "attack."
 	done
 
+TripleKickDescription:
+	text "Kicks 3 times with"
+	next "rising power."
+	done
+
 PayDayDescription:
 	text "Throws coins. Gets"
 	next "them back later."

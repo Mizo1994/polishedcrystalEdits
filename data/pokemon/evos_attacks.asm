@@ -6953,7 +6953,7 @@ evos_attacks Smeargle
 	learnset 24, FEINT_ATTACK ; Feint → new move
 	learnset 28, COUNTER
 	learnset 30, TELEPORT ; Coaching (TM move)
-	learnset 33, DOUBLE_KICK ; Triple Kick → similar move
+	learnset 33, DOUBLE_KICK ; Triple Kick (shares its slot)
 	learnset 37, AGILITY_ROCK_POLISH
 	learnset 38, DRILL_RUN
 	learnset 39, OCTAZOOKA_MIRROR_SHOT ; Throat Chop

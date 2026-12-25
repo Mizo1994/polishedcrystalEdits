@@ -456,6 +456,67 @@ CheckCrystalBoltUsesAttack:
 	jr nz, .add
 	ret
 
+_BattleCommand_triplekick:
+; The first kick hit, so see how many of the others do: each has its own accuracy
+; check, and a miss ends the move. This is decided in advance so that whatever
+; happens on the last hit of a move happens on the last kick that lands.
+	xor a
+	ld [wBattleAnimParam], a
+	ld a, [wAttackMissed]
+	and a
+	ret nz
+
+	; Skill Link and Loaded Dice skip the checks
+	call GetTrueUserIgnorableAbility
+	cp SKILL_LINK
+	jr z, .all_hit
+	farcall GetUserItemAfterUnnerve
+	ld a, b
+	cp HELD_LOADED_DICE
+	jr z, .all_hit
+
+	ld b, 1
+.next_kick
+	push bc
+	farcall BattleCommand_checkhit
+	pop bc
+	ld hl, wAttackMissed
+	ld a, [hl]
+	and a
+	ld [hl], 0
+	jr nz, .got_hits
+	inc b
+	ld a, b
+	cp 3
+	jr c, .next_kick
+	jr .got_hits
+
+.all_hit
+	ld b, 3
+.got_hits
+	ld hl, wPlayerRolloutCount
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_counter
+	ld hl, wEnemyRolloutCount
+.got_counter
+	ld [hl], b
+	ret
+
+_BattleCommand_kickcounter:
+; Make the next kick stronger, and give it the next animation (0, 1 or 2). The
+; power is reset when the move is used again.
+	ld a, [wDamageTaken]
+	swap a
+	and $f ; hits so far
+	ld [wBattleAnimParam], a
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld a, [hl]
+	add TRIPLE_KICK_POWER_STEP
+	ld [hl], a
+	ret
+
 _BattleCommand_recoil:
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar

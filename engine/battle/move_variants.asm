@@ -140,6 +140,7 @@ INCLUDE "data/pokemon/psychic_fangs_users.asm"
 INCLUDE "data/pokemon/glaive_rush_users.asm"
 INCLUDE "data/pokemon/astonish_users.asm"
 INCLUDE "data/pokemon/branch_poke_users.asm"
+INCLUDE "data/pokemon/triple_kick_users.asm"
 INCLUDE "data/pokemon/chloroblast_users.asm"
 INCLUDE "data/pokemon/solar_blade_users.asm"
 INCLUDE "data/pokemon/barb_barrage_users.asm"
@@ -789,6 +790,8 @@ AdjustBattleMoveType:
 	dw .Astonish
 	db PECK
 	dw .BranchPoke
+	db DOUBLE_KICK
+	dw .TripleKick
 	db HEAD_SMASH
 	dw .NightShade ; Chloroblast is special
 	db THRASH
@@ -1567,6 +1570,12 @@ AdjustBattleMoveType:
 	pop de
 	ret
 
+.TripleKick:
+; Double Kick's slot used as Triple Kick: up to 3 kicks that get stronger.
+	push de
+	lb de, EFFECT_TRIPLE_KICK, TRIPLE_KICK_POWER
+	jp .SetEffectAndPower
+
 .TwinBeam:
 ; Mud-Slap's slot used as Twin Beam: a special move that hits twice, with no
 ; accuracy drop. Preserves de.
@@ -2052,6 +2061,9 @@ MoveStatVariants:
 	db PECK
 	dw BranchPokeUsers
 	db GRASS, 0
+	db DOUBLE_KICK
+	dw TripleKickUsers
+	db FIGHTING, 90
 	db HEAD_SMASH
 	dw ChloroblastUsers
 	db GRASS, 95
@@ -3521,6 +3533,8 @@ MoveNameVariants:
 	dw PinMissileUsers, .PinMissile
 	db DOUBLE_SLAP_PIN_MISSILE
 	dw TailSlapUsers, .TailSlap
+	db DOUBLE_KICK
+	dw TripleKickUsers, .TripleKick
 	db BUG_BITE
 	dw FlipTurnUsers, .FlipTurn
 	db FAKE_OUT
@@ -3717,6 +3731,7 @@ MoveNameVariants:
 .StunSpore:   db "Stun Spore@"
 .PinMissile:  db "Pin Missile@"
 .TailSlap:    db "Tail Slap@"
+.TripleKick:  db "Triple Kick@"
 .FlipTurn:    db "Flip Turn@"
 .FirstImpression: db "FirstImpress@"
 .BodyPress:   db "Body Press@"
@@ -4368,6 +4383,11 @@ GetBubbleBeamFormIndex::
 	ld hl, LaughingGasUsers
 	jmp GetListMovesFormIndex
 
+GetDoubleKickFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Double Kick, 1 Triple Kick.
+	ld hl, TripleKickUsers
+	jmp GetListMovesFormIndex
+
 GetCaptivateFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Captivate, 1 Eerie Impulse.
 	ld hl, EerieImpulseUsers
@@ -4562,6 +4582,10 @@ MoveAnimVariants:
 	anim_variant PSYCHO_CUT, ANIM_PSYCHIC_FANGS, PsychicFangsUsers
 	anim_variant CLOSE_COMBAT, ANIM_GLAIVE_RUSH, GlaiveRushUsers
 	anim_variant PECK, ANIM_BRANCH_POKE, BranchPokeUsers
+	anim_variant DOUBLE_KICK, ANIM_TRIPLE_KICK, TripleKickUsers
+	anim_variant KARATE_CHOP, ANIM_POISON_TAIL, PoisonTailUsers
+	anim_variant HEAD_SMASH, ANIM_CHLOROBLAST, ChloroblastUsers
+	anim_variant THRASH, ANIM_SOLAR_BLADE, SolarBladeUsers
 	anim_variant GIGA_IMPACT, ANIM_HYPER_DRILL, HyperDrillUsers
 	anim_variant HEAD_SMASH, ANIM_CHLOROBLAST, ChloroblastUsers
 	anim_variant THRASH, ANIM_SOLAR_BLADE, SolarBladeUsers

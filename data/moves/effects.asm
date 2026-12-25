@@ -116,6 +116,35 @@ MultiHit:
 	raisesub
 	endmove
 
+TripleKick:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	startloop
+	lowersub
+	checkhit
+	checkpriority
+	triplekick
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	clearmissdamage
+	moveanimnosub
+	failuretext
+	applydamage
+	criticaltext
+	cleartext
+	postfainteffects
+	posthiteffects
+	supereffectivetext
+	kickcounter
+	endloop
+	raisesub
+	endmove
+
 RecoilHit:
 	checkobedience
 	usedmovetext
