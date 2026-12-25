@@ -6068,6 +6068,7 @@ endc
 	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 31, DRAGON_DANCE ; new move
 	learnset 31, BULK_UP ; Coil
+	learnset 32, GIGA_IMPACT ; Hyper Drill
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 34, TAILWIND ; new move
 	learnset 36, THUNDER_WAVE_GLARE_STUN_SPORE
@@ -8162,6 +8163,7 @@ endc
 	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 31, DRAGON_DANCE ; new move
 	learnset 31, BULK_UP ; Coil
+	learnset 32, GIGA_IMPACT ; Hyper Drill
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 34, TAILWIND ; new move
 	learnset 36, THUNDER_WAVE_GLARE_STUN_SPORE
@@ -8558,6 +8560,7 @@ endc
 	learnset 55, ICICLE_CRASH
 
 	evos_attacks Baxcalibur
+	learnset 1, CLOSE_COMBAT ; Glaive Rush (evolution move)
 	learnset 1, ROCK_SMASH
 	learnset 1, IRON_TAIL
 	learnset 1, HAIL

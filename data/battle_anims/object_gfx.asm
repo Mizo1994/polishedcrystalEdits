@@ -135,7 +135,9 @@ AnimObjGFX:
 	battleanimgfx 16, AnimObjLaughingGasGFX ; only the last 3, which BATTLEANIMFRAMESET_5A draws
 	battleanimgfx  8, AnimObjSeanceGhostGFX
 	battleanimgfx2 18, AnimObjEvilEyesGFX
+	battleanimgfx2 24, AnimObjGlaiveGFX
 	battleanimgfx2 16, AnimObjBranchGFX
+	battleanimgfx2 16, AnimObjHyperDrillGFX
 	battleanimgfx2 16, AnimObjAirSlashGFX
 	battleanimgfx2 16, AnimObjSolarBladeGFX
 	battleanimgfx2 16, AnimObjSolarBladeTipGFX

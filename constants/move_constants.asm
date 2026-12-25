@@ -71,7 +71,7 @@
 	const HYPER_BEAM    ; $3f
 	const PECK          ; $40 (Branch Poke for BranchPokeUsers)
 	const DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; $41 (Leaf Blade, Meteor Mash, Raging Bull or Plasma Fists for some Pokemon)
-	const CLOSE_COMBAT  ; $42
+	const CLOSE_COMBAT  ; $42 (Glaive Rush for GlaiveRushUsers)
 	const LOW_KICK      ; $43
 	const COUNTER       ; $44
 	const SEISMIC_TOSS_NIGHT_SHADE  ; $45
@@ -170,7 +170,7 @@
 	const SUPER_FANG    ; $a2
 	const SLASH         ; $a3
 	const SUBSTITUTE    ; $a4
-	const GIGA_IMPACT   ; $a5
+	const GIGA_IMPACT   ; $a5 (Hyper Drill for HyperDrillUsers)
 	const SKETCH        ; $a6
 	const DRAIN_PUNCH   ; $a7
 	const THIEF         ; $a8
@@ -436,9 +436,11 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SONIC_BOOM         ; (Dragon Rage move ID, Sonic Boom users)
 	const ANIM_PSYWAVE            ; (Dragon Rage move ID, Psywave users)
 	const ANIM_PSYCHIC_FANGS      ; (Psycho Cut move ID, Psychic Fangs users)
+	const ANIM_GLAIVE_RUSH        ; (Close Combat move ID, Glaive Rush users)
 	const ANIM_DARKEST_LARIAT     ; (Rage move ID, Darkest Lariat users)
 	const ANIM_ASTONISH           ; (Mega Drain move ID, Astonish users)
 	const ANIM_BRANCH_POKE        ; (Peck move ID, Branch Poke users)
+	const ANIM_HYPER_DRILL        ; (Giga Impact move ID, Hyper Drill users)
 	const ANIM_POUND              ; (Tackle move ID, Pound users)
 	const ANIM_CHLOROBLAST        ; (Head Smash move ID, Chloroblast users)
 	const ANIM_SOLAR_BLADE        ; (Solar Beam move ID, Solar Blade users)

@@ -108,6 +108,9 @@ GetTempMonMovePower::
 	cp RAGE
 	ld b, KOWTOW_CLEAVE_POWER ; and DARKEST_LARIAT_POWER
 	jp z, .variant
+	cp GIGA_IMPACT
+	ld b, HYPER_DRILL_POWER
+	jp z, .variant
 	cp ICICLE_SPEAR
 	ld b, WATER_SHURIKEN_POWER
 	jp z, .variant

@@ -679,6 +679,30 @@ CloseCombat:
 	posthiteffects
 	endmove
 
+GlaiveRush:
+; Close Combat's slot for GlaiveRushUsers (see AdjustBattleMoveType): instead of
+; losing defenses, the user is exposed until its next move.
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	glaiverush
+	posthiteffects
+	endmove
+
 StaticDamage:
 	checkobedience
 	usedmovetext
