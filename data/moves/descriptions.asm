@@ -482,6 +482,11 @@ CloseCombatDescription:
 	next "Def and Sp.Def."
 	done
 
+GlaiveRushDescription:
+	text "Until it moves, the"
+	next "user is hit harder."
+	done
+
 AuroraBeamDescription:
 PlayRoughDescription:
 	text "An attack that may"
@@ -933,6 +938,11 @@ HyperBeamDescription:
 GigaImpactDescription:
 	text "1st turn: Attack"
 	next "2nd turn: Rest"
+	done
+
+HyperDrillDescription:
+	text "A spinning drill"
+	next "that beats Protect."
 	done
 
 DigDescription:

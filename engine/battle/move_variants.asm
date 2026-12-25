@@ -137,8 +137,10 @@ INCLUDE "data/pokemon/blood_moon_users.asm"
 INCLUDE "data/pokemon/sonic_boom_users.asm"
 INCLUDE "data/pokemon/psywave_users.asm"
 INCLUDE "data/pokemon/psychic_fangs_users.asm"
+INCLUDE "data/pokemon/glaive_rush_users.asm"
 INCLUDE "data/pokemon/astonish_users.asm"
 INCLUDE "data/pokemon/branch_poke_users.asm"
+INCLUDE "data/pokemon/hyper_drill_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -752,10 +754,14 @@ AdjustBattleMoveType:
 	dw .FixedDamage
 	db PSYCHO_CUT
 	dw .PsychicFangs
+	db CLOSE_COMBAT
+	dw .GlaiveRush
 	db MEGA_DRAIN
 	dw .Astonish
 	db PECK
 	dw .BranchPoke
+	db GIGA_IMPACT
+	dw .HyperDrill
 	db 0
 
 .PartnerMove:
@@ -1384,11 +1390,25 @@ AdjustBattleMoveType:
 	lb de, EFFECT_BRICK_BREAK, 0
 	jp .SetEffect
 
+.GlaiveRush:
+; Close Combat's slot used as Glaive Rush: its own drawback instead of lower
+; defenses.
+	push de
+	lb de, EFFECT_GLAIVE_RUSH, 0
+	jp .SetEffect
+
 .BranchPoke:
 ; Peck's slot used as Branch Poke: 30% chance to make the target flinch.
 	push de
 	lb de, EFFECT_FLINCH_HIT, 30
 	jp .SetEffect
+
+.HyperDrill:
+; Giga Impact's slot used as Hyper Drill: weaker, but with no recharge turn. It also
+; hits through Protect, which BattleCommand_checkhit tells by this effect.
+	push de
+	lb de, EFFECT_NORMAL_HIT, HYPER_DRILL_POWER
+	jp .SetEffectAndPower
 
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
@@ -1937,9 +1957,15 @@ MoveStatVariants:
 	db PSYCHO_CUT ; same type and accuracy, but its handler above applies
 	dw PsychicFangsUsers
 	db PSYCHIC, 0
+	db CLOSE_COMBAT
+	dw GlaiveRushUsers
+	db DRAGON, 0
 	db PECK
 	dw BranchPokeUsers
 	db GRASS, 0
+	db GIGA_IMPACT
+	dw HyperDrillUsers
+	db NORMAL, 100
 	db 0
 
 GetMoveVariantStats::
@@ -2096,62 +2122,6 @@ CheckUserIsWorkUpUser::
 ; Carry if the user's Growth is Work Up (no Sun boost).
 	ld hl, WorkUpUsers
 	jmp CheckUserInList
-
-SuperEffectiveMoves:
-; Moves that are super effective against a type whatever the type chart says.
-; The type chart needs an entry for the matchup, even if it's EFFECTIVE.
-; move, its type for the variant, defending type
-	db MOONBLAST,    FIRE,     WATER  ; Boil
-	db FLAMETHROWER, ICE,      WATER  ; Freeze-Dry
-	db EXTRASENSORY, POISON,   STEEL  ; Steel Eater
-	db DREAM_EATER,  ELECTRIC, GROUND ; Crystal Bolt
-	db AURA_SPHERE,  DRAGON,   FAIRY  ; Regal Burst
-	db DRAINING_KISS, FLYING,  WATER  ; Storm Front
-	db 0 ; end
-
-AdjustTypeMultiplier::
-; Change a type chart entry that applies to the current move.
-; input: a = multiplier, d = the move's type, e = defending type
-; output: a = new multiplier. Preserves bc, de and hl.
-	push hl
-	push bc
-	ld c, a
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	ld b, a
-	ld hl, SuperEffectiveMoves
-.loop
-	ld a, [hli]
-	and a
-	jr z, .check_flying
-	cp b
-	ld a, [hli]
-	jr nz, .next
-	cp d
-	jr nz, .next
-	ld a, [hl]
-	cp e
-	jr z, .super_effective
-.next
-	inc hl
-	jr .loop
-
-.super_effective
-	ld c, SUPER_EFFECTIVE
-	jr .done
-
-.check_flying
-	ld a, c
-	cp SUPER_EFFECTIVE
-	jr nz, .done
-	farcall CheckFlyingWeaknessRemoved
-	jr z, .done
-	ld c, EFFECTIVE
-.done
-	ld a, c
-	pop bc
-	pop hl
-	ret
 
 PartnerMoves:
 ; Let's Go partner moves, and Regal Burst. Their names, types and accuracies are in
@@ -3168,6 +3138,9 @@ GetTempMonMovePower::
 	cp RAGE
 	ld b, KOWTOW_CLEAVE_POWER ; and DARKEST_LARIAT_POWER
 	jp z, .variant
+	cp GIGA_IMPACT
+	ld b, HYPER_DRILL_POWER
+	jp z, .variant
 	cp ICICLE_SPEAR
 	ld b, WATER_SHURIKEN_POWER
 	jp z, .variant
@@ -3728,10 +3701,14 @@ MoveNameVariants:
 	dw PsywaveUsers, .Psywave
 	db PSYCHO_CUT
 	dw PsychicFangsUsers, .PsychicFangs
+	db CLOSE_COMBAT
+	dw GlaiveRushUsers, .GlaiveRush
 	db MEGA_DRAIN
 	dw AstonishUsers, .Astonish
 	db PECK
 	dw BranchPokeUsers, .BranchPoke
+	db GIGA_IMPACT
+	dw HyperDrillUsers, .HyperDrill
 	db 0
 
 .Transform:   db "Transform@"
@@ -3891,23 +3868,15 @@ MoveNameVariants:
 .SonicBoom:   db "Sonic Boom@"
 .Psywave:     db "Psywave@"
 .PsychicFangs: db "PsychicFangs@"
+.GlaiveRush:  db "Glaive Rush@"
 .Astonish:    db "Astonish@"
 .BranchPoke:  db "Branch Poke@"
+.HyperDrill:  db "Hyper Drill@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
-	ld a, [wListMovesSpecies]
-	ld c, a
-	ld a, [wListMovesForm]
-	ld b, a
-	push bc
 	ld hl, TransformUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, 1
-	ret c
-	xor a
-	ret
+	jmp GetListMovesFormIndex
 
 GetFutureSightFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Future Sight, 1 Meteor Shower,
@@ -4021,39 +3990,29 @@ GetFlameChargeFormIndex::
 GetCrabhammerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Crabhammer, 1 Triple Arrows,
 ; 2 Shadow Bone, 3 Aqua Cutter, 4 High Horsepower, 5 Shackle Shot.
-	ld a, [wListMovesSpecies]
-	ld c, a
-	ld a, [wListMovesForm]
-	ld b, a
-	push bc
 	ld hl, TripleArrowsUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, 1
-	ret c
-	push bc
+	call GetListMovesFormIndex
+	and a
+	ret nz
 	ld hl, ShadowBoneUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, 2
-	ret c
-	push bc
+	call GetListMovesFormIndex
+	add a
+	ret nz
 	ld hl, AquaCutterUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
+	call GetListMovesFormIndex
+	and a
 	ld a, 3
-	ret c
-	push bc
+	ret nz
 	ld hl, HighHorsepowerUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
+	call GetListMovesFormIndex
+	and a
 	ld a, 4
-	ret c
+	ret nz
 	ld hl, ShackleShotUsers
-	call GetSpeciesAndFormIndexFromHL
+	call GetListMovesFormIndex
+	and a
+	ret z
 	ld a, 5
-	ret c
-	xor a
 	ret
 
 GetPowerWhipFormIndex::
@@ -4395,9 +4354,19 @@ GetPsychoCutFormIndex::
 	ld hl, PsychicFangsUsers
 	jmp GetListMovesFormIndex
 
+GetCloseCombatFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Close Combat, 1 Glaive Rush.
+	ld hl, GlaiveRushUsers
+	jmp GetListMovesFormIndex
+
 GetPeckFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Peck, 1 Branch Poke.
 	ld hl, BranchPokeUsers
+	jmp GetListMovesFormIndex
+
+GetGigaImpactFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Giga Impact, 1 Hyper Drill.
+	ld hl, HyperDrillUsers
 	jmp GetListMovesFormIndex
 
 GetBugBuzzFormIndex::
@@ -4833,9 +4802,17 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_PSYCHIC_FANGS
 	ld hl, PsychicFangsUsers
 	jp z, .check_species_list
+	cp CLOSE_COMBAT
+	ld de, ANIM_GLAIVE_RUSH
+	ld hl, GlaiveRushUsers
+	jp z, .check_species_list
 	cp PECK
 	ld de, ANIM_BRANCH_POKE
 	ld hl, BranchPokeUsers
+	jp z, .check_species_list
+	cp GIGA_IMPACT
+	ld de, ANIM_HYPER_DRILL
+	ld hl, HyperDrillUsers
 	jp z, .check_species_list
 	cp FEINT_ATTACK
 	ld de, ANIM_FLOWER_TRICK

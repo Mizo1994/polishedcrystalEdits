@@ -1005,6 +1005,17 @@ GetMoveDesc:
 	ret
 
 .not_psycho_cut
+	cp CLOSE_COMBAT
+	jr nz, .not_close_combat
+	; Close Combat's slot doubles as Glaive Rush
+	farcall GetCloseCombatFormIndex
+	and a
+	ld hl, CloseCombatDescription
+	ret z
+	ld hl, GlaiveRushDescription
+	ret
+
+.not_close_combat
 	cp PECK
 	jr nz, .not_peck
 	; Peck's slot doubles as Branch Poke
@@ -1016,6 +1027,17 @@ GetMoveDesc:
 	ret
 
 .not_peck
+	cp GIGA_IMPACT
+	jr nz, .not_giga_impact
+	; Giga Impact's slot doubles as Hyper Drill
+	farcall GetGigaImpactFormIndex
+	and a
+	ld hl, GigaImpactDescription
+	ret z
+	ld hl, HyperDrillDescription
+	ret
+
+.not_giga_impact
 	cp BUG_BUZZ
 	jr nz, .not_bug_buzz
 	; Bug Buzz's slot doubles as Sparkling Aria

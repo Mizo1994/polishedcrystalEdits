@@ -785,6 +785,7 @@ PerformMove:
 	jr z, .skip_destinybond_reset
 	res SUBSTATUS_DESTINY_BOND, [hl]
 .skip_destinybond_reset
+	farcall ResetGlaiveRush
 	call HasUserFainted
 	jr z, .end_protect
 	farcall DoTurn
