@@ -901,16 +901,10 @@ endr
 	battleoamframe BATTLEANIMOAMSET_CLEAVE_CUT,  5
 	battleoamdelete
 	db 0 ; padding
-	; Sacred Sword's blades of light, clockwise from the right, picked by
-	; BattleAnimFunction_LightBlade (see LIGHT_BLADE_FRAME)
-	battleoamframe BATTLEANIMOAMSET_LIGHT_BLADE_RIGHT,  8
-	battleoamframe BATTLEANIMOAMSET_LIGHT_BLADE_DIAGONAL,  8
-	battleoamframe BATTLEANIMOAMSET_LIGHT_BLADE_DOWN,  8
-	battleoamframe BATTLEANIMOAMSET_LIGHT_BLADE_DIAGONAL,  8, B_OAM_XFLIP
-	battleoamframe BATTLEANIMOAMSET_LIGHT_BLADE_RIGHT,  8, B_OAM_XFLIP
-	battleoamframe BATTLEANIMOAMSET_LIGHT_BLADE_DIAGONAL,  8, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLEANIMOAMSET_LIGHT_BLADE_DOWN,  8, B_OAM_YFLIP
-	battleoamframe BATTLEANIMOAMSET_LIGHT_BLADE_DIAGONAL,  8, B_OAM_YFLIP
+	; Sacred Sword's spinning stars, picked by BattleAnimFunction_GoldenStar (see
+	; GOLDEN_STAR_FRAME)
+	battleoamframe BATTLEANIMOAMSET_GOLDEN_STAR_1,  8
+	battleoamframe BATTLEANIMOAMSET_GOLDEN_STAR_2,  8
 
 .Frameset_SpellbindWand:
 	battleoamframe BATTLEANIMOAMSET_SPELLBIND_WAND, 32

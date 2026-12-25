@@ -165,7 +165,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_StartAtFrame
 	dw BattleAnimFunction_IcePeak
 	dw BattleAnimFunction_IcePeakPiece
-	dw BattleAnimFunction_LightBlade
+	dw BattleAnimFunction_GoldenStar
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -6563,39 +6563,39 @@ BattleAnimFunction_StartAtFrame:
 	jmp BattleAnim_ForceFrame
 
 ; First frame in .Frameset_ShadowSneak (no frameset IDs are left)
-DEF LIGHT_BLADE_FRAME  EQU 18
-DEF LIGHT_BLADE_START  EQU 8  ; pixels from the center
-DEF LIGHT_BLADE_OPEN   EQU 9  ; frames spent moving out into a ring
-DEF LIGHT_BLADE_HOLD   EQU 20 ; frames the ring stays in place
-DEF LIGHT_BLADE_RADIUS EQU 72 ; pixels from the center where it disappears
+DEF GOLDEN_STAR_FRAME  EQU 18
+DEF GOLDEN_STAR_START  EQU 8  ; pixels from the center
+DEF GOLDEN_STAR_OPEN   EQU 9  ; frames spent moving out into a ring
+DEF GOLDEN_STAR_HOLD   EQU 20 ; frames the ring stays in place
+DEF GOLDEN_STAR_RADIUS EQU 72 ; pixels from the center where it disappears
 
-BattleAnimFunction_LightBlade:
-; A sword that points away from the center. It moves out to form a ring with the others,
-; stays there for a moment, then shoots outward.
+BattleAnimFunction_GoldenStar:
+; A spinning star. It moves out from the center to form a ring with the others, stays
+; there for a moment, then shoots outward.
 ; Obj Param: direction, a multiple of $8 ($0 = right, $10 = down, $20 = left, $30 = up)
 	ld hl, BATTLEANIMSTRUCT_VAR1 ; timer
 	add hl, bc
 	ld a, [hl]
 	inc [hl]
-	cp LIGHT_BLADE_OPEN
+	cp GOLDEN_STAR_OPEN
 	jr c, .got_steps
-	cp LIGHT_BLADE_OPEN + LIGHT_BLADE_HOLD
+	cp GOLDEN_STAR_OPEN + GOLDEN_STAR_HOLD
 	jr nc, .shoot
-	ld a, LIGHT_BLADE_OPEN
+	ld a, GOLDEN_STAR_OPEN
 .got_steps
 	add a
-	add LIGHT_BLADE_START
+	add GOLDEN_STAR_START
 	jr .got_radius
 
 .shoot
 	; 2 pixels a frame until now, 5 from here on
-	sub LIGHT_BLADE_OPEN + LIGHT_BLADE_HOLD
+	sub GOLDEN_STAR_OPEN + GOLDEN_STAR_HOLD
 	ld e, a
 	add a
 	add a
 	add e
-	add LIGHT_BLADE_OPEN * 2 + LIGHT_BLADE_START
-	cp LIGHT_BLADE_RADIUS
+	add GOLDEN_STAR_OPEN * 2 + GOLDEN_STAR_START
+	cp GOLDEN_STAR_RADIUS
 	jmp nc, FarDeinitBattleAnimation
 .got_radius
 	ld d, a
@@ -6610,16 +6610,18 @@ BattleAnimFunction_LightBlade:
 	ld [hl], a
 	pop de
 	pop af
-	push af
 	farcall Cosine
 	ld hl, BATTLEANIMSTRUCT_XOFFSET
 	add hl, bc
 	ld [hl], a
-	pop af
-	rrca
-	rrca
-	rrca
-	add LIGHT_BLADE_FRAME
+	; turn every 4 frames
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	bit 2, [hl]
+	ld a, GOLDEN_STAR_FRAME
+	jr z, .got_frame
+	inc a
+.got_frame
 	jmp BattleAnim_ForceFrame
 
 ; First frame in .Frameset_BigRockStarHeart (no frameset IDs are left)
