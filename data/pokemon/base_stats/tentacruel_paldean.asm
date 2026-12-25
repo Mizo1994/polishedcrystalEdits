@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for TENTACRUEL_PALDEAN, EFFECT_SPORE, MOLD_BREAKER, DRY_SKIN
+	abilities_for TENTACRUEL_PALDEAN, EFFECT_SPORE, MYCELIUM_MIGHT, DRY_SKIN
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 

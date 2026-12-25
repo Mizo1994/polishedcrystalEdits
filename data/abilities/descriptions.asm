@@ -188,6 +188,7 @@ AbilityDescriptions:
 	dw HarbingerDescription
 	dw RegalShieldDescription
 	dw SupremeOverlordDescription
+	dw MyceliumMightDescription
 	assert_table_length NUM_ABILITIES
 
 NoAbilityDescription:
@@ -1106,4 +1107,9 @@ RegalShieldDescription:
 SupremeOverlordDescription:
 	text "Stronger for each"
 	next "fainted ally."
+	done
+
+MyceliumMightDescription:
+	text "Slow status moves."
+	next "Powders hit all."
 	done

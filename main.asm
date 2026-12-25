@@ -200,6 +200,7 @@ INCLUDE "engine/battle/move_effects/dazzle.asm"
 INCLUDE "engine/battle/move_effects/strength_sap.asm"
 INCLUDE "engine/battle/move_effects/power_trick.asm"
 INCLUDE "engine/battle/move_effects/arcane_bloom.asm"
+INCLUDE "engine/battle/move_effects/clangorous_soul.asm"
 INCLUDE "engine/battle/move_effects/pay_day_effect.asm"
 INCLUDE "engine/battle/move_effects/focus_punch.asm"
 INCLUDE "engine/battle/move_effects/trick_room_effect.asm"
@@ -216,6 +217,7 @@ SECTION "Variant Effects", ROMX
 
 INCLUDE "engine/battle/move_effects/variant_effects.asm"
 INCLUDE "engine/battle/move_effects/powder_dust.asm"
+INCLUDE "engine/battle/move_effects/mycelium_might.asm"
 
 
 SECTION "Emergency Exit", ROMX

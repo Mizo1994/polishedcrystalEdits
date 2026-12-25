@@ -735,7 +735,7 @@ CheckMoveSpeed::
 	ldh [hBattleTurn], a
 	ld a, d ; +1/+2: player, -1/-2: enemy, 0: both/neither
 	and a
-	jr z, CheckSpeed
+	jmp z, CheckSpeed
 	dec a
 	ret z
 	dec a
@@ -746,8 +746,18 @@ CheckMoveSpeed::
 	; d can be +2 or -2 if one is holding Quick Claw and the other Lagging Tail.
 	push de
 
-	; Quick Draw works like Quick Claw except 30% of the time
+	; Mycelium Might makes status moves go last, even with a Quick Claw
 	call GetTrueUserIgnorableAbility
+	cp MYCELIUM_MIGHT
+	jr nz, .mycelium_might_done
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVar
+	cp STATUS
+	jmp z, .go_last
+	jr .quick_draw_done
+
+.mycelium_might_done
+	; Quick Draw works like Quick Claw except 30% of the time
 	cp QUICK_DRAW
 	jr nz, .quick_draw_done
 	ld b, a ; for BufferAbility

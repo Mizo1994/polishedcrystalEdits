@@ -118,6 +118,7 @@ DEF TRIPLE_KICK_POWER_STEP EQU 10 ; how much stronger each kick is than the last
 DEF AIR_CUTTER_POWER       EQU 60 ; Acid's slot
 DEF ELECTROWEB_POWER       EQU 55 ; Mystic Fire's slot
 DEF EERIE_SPELL_POWER      EQU 80 ; Hydro Pump's slot
+DEF CLANGING_SCALES_POWER  EQU 110 ; Hydro Pump's slot
 DEF BOIL_POWER             EQU 70 ; Moonblast's slot
 DEF CHILLING_WATER_POWER   EQU 75 ; Fiery Dance's slot
 DEF FREEZE_DRY_POWER       EQU 70 ; Flamethrower's slot

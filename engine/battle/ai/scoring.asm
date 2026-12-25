@@ -2944,6 +2944,8 @@ AI_Status:
 
 .checkstatus
 	; Check opponent typings (fire types can't be burned and similar)
+	farcall CheckMyceliumMightPowder
+	jr c, .checkstatus_after_type
 	push bc
 	push de
 	ld a, d
@@ -3086,11 +3088,17 @@ AIDiscourageMove:
 
 AIGetOpponentIgnorableAbility:
 ; Variant of GetOpponentIgnorableAbility that pretends that we're ignoring
-; Abilities if the AI has Mold Breaker.
+; Abilities if the AI has Mold Breaker, or Mycelium Might with a status move.
 	call GetTrueUserAbility
 	cp MOLD_BREAKER
+	jr z, .ignore
+	cp MYCELIUM_MIGHT
+	jmp nz, GetOpponentAbility
+	ld a, [wEnemyMoveStruct + MOVE_CATEGORY]
+	cp STATUS
 	jmp nz, GetOpponentAbility
 
+.ignore
 	push hl
 	ld hl, wMoveState
 	set MOVESTATE_OPP_IGNOREABIL_F, [hl]

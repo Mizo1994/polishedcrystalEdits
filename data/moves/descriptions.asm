@@ -1757,6 +1757,16 @@ DragonCheerDescription:
 	next "stats for 4 turns."
 	done
 
+ClangorousSoulDescription:
+	text "Costs 1/3 HP to"
+	next "raise all stats."
+	done
+
+ClangingScalesDescription:
+	text "Loud clang. Lowers"
+	next "user's Defense."
+	done
+
 ShiftGearDescription:
 	text "Raises Attack and"
 	next "sharply ups Speed."
