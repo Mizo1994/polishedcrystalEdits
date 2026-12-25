@@ -1981,7 +1981,7 @@ SeanceDescription:
 	done
 
 MyceliumTrapDescription:
-	text "Mushrooms drain 20"
+	text "Mushrooms drain 30"
 	next "HP for 5 turns."
 	done
 

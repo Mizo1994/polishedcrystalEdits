@@ -17,7 +17,7 @@ DEF CURSE_TURNS EQU 5 ; including the turn it is used
 DEF GRUDGE_TURNS EQU CURSE_TURNS ; including the turn it is used
 DEF SEANCE_TURNS EQU 5 ; including the turn it is used
 DEF MYCELIUM_TRAP_TURNS EQU 5 ; including the turn it is used
-DEF MYCELIUM_TRAP_HP EQU 20 ; absorbed when it is used, and again at the end of each turn
+DEF MYCELIUM_TRAP_HP EQU 30 ; absorbed when it is used, and again at the end of each turn
 DEF DRAGON_CHEER_TURNS EQU 3 ; turns of random stat raises after Dragon Cheer
 
 ; turns that sleep lasts
