@@ -418,8 +418,84 @@ GetTravelerEntryMember:
 	add hl, de
 	ret
 
+RollTravelerTeams:
+; Called for New Game and New Game+.
+	ld hl, wTravelerTeamRolls
+	assert NUM_TRAVELERS == 4 * 4 ; 4 bytes with 4 rolls each
+	assert NUM_TRAVELER_TEAMS == %11
+	ld b, 4
+.byte
+	ld c, 4
+	ld d, 0
+.roll
+	push hl
+	push de
+	push bc
+	ld a, NUM_TRAVELER_TEAMS
+	call RandomRange
+	pop bc
+	pop de
+	pop hl
+	inc a
+	sla d
+	sla d
+	or d
+	ld d, a
+	dec c
+	jr nz, .roll
+	ld [hli], a
+	dec b
+	jr nz, .byte
+	ret
+
+GetTravelerTeam:
+; returns a = which of their NUM_TRAVELER_TEAMS teams the current trainer uses
+	ld a, [wTraveler]
+	ld b, a
+	and %11
+	ld c, a
+	ld a, b
+	srl a
+	srl a
+	add LOW(wTravelerTeamRolls)
+	ld l, a
+	adc HIGH(wTravelerTeamRolls)
+	sub l
+	ld h, a
+	ld a, [hl]
+	inc c
+	jr .handle_loop
+.loop
+	rrca
+	rrca
+.handle_loop
+	dec c
+	jr nz, .loop
+	and %11
+	jr z, .not_rolled
+	dec a
+	ret
+.not_rolled
+	; a save from before the rolls existed
+	call RollTravelerTeams
+	jr GetTravelerTeam
+
+GetTravelerPartyStage:
+; returns a = which of the NUM_TRAVELER_STAGES stages the trainers' teams are at
+	eventflagcheck EVENT_BEAT_ELITE_FOUR
+	ld a, NUM_TRAVELER_STAGES - 1
+	ret nz
+	call CountTravelerBadges
+	; 1-2, 3-4, 5-6 or 7-8 badges
+	dec a
+	srl a
+	cp NUM_TRAVELER_STAGES - 1
+	ret c
+	ld a, NUM_TRAVELER_STAGES - 2
+	ret
+
 GetTravelerStage:
-; returns a = how far the trainers' own journeys are
+; returns a = how far the trainers' own journeys are, for their greetings
 	eventflagcheck EVENT_BEAT_ELITE_FOUR
 	ld a, 3
 	ret nz
@@ -465,12 +541,22 @@ LoadTravelerAsm:
 
 	ld a, (1 << 7) | 1
 	ld [wBattleScriptFlags], a
-	call GetTravelerStage
-	add TRAVELER_PARTIES
-	ld e, a
-	ld d, 0
+	; party id = first id + team * NUM_TRAVELER_STAGES + stage
+	call GetTravelerTeam
+	assert NUM_TRAVELER_STAGES == 5
+	ld b, a
+	add a
+	add a
+	add b
+	push af
+	call GetTravelerPartyStage
+	pop bc
+	add b
+	push af
+	ld de, TRAVELER_PARTY
 	call GetTravelerEntryMember
-	ld a, [hl]
+	pop af
+	add [hl]
 	ld [wOtherTrainerID], a
 	call GetTravelerEntry
 	assert TRAVELER_CLASS == 0
