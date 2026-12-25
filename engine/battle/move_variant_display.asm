@@ -131,11 +131,11 @@ GetTempMonMovePower::
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr z, .gigaton_power
 	cp RAGE
-	jr z, .rage
+	jp z, .rage
 	cp BUG_BITE
 	jr z, .bug_bite
 	cp MYSTIC_FIRE
-	jr z, .mystic_fire
+	jp z, .mystic_fire
 	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	jp z, .fiery_dance
 	cp CEASELESS_EDGE_STONE_AXE
@@ -168,7 +168,7 @@ GetTempMonMovePower::
 	ld a, d
 	and a ; cp NORMAL ; Pin Missile is as strong as Double Slap
 	ld b, TAIL_SLAP_POWER
-	jr z, .variant
+	jp z, .variant
 	jr .base
 .extrasensory
 	ld a, d
@@ -193,8 +193,11 @@ GetTempMonMovePower::
 	jr .base
 .gigaton_power
 	ld a, d
-	and a ; cp NORMAL ; the other variants are as strong as Gigaton Hammer
+	assert BLOOD_MOON_POWER == HYDRA_BLAST_POWER
 	ld b, BLOOD_MOON_POWER
+	and a ; cp NORMAL ; the physical variants are as strong as Gigaton Hammer
+	jr z, .variant
+	cp DRAGON
 	jr z, .variant
 	jr .base
 .bug_bite
@@ -275,7 +278,7 @@ GetTempMonMovePower::
 	db DREAM_EATER, CRYSTAL_BOLT_POWER
 	db EARTH_POWER, APPLE_ACID_POWER
 	db AQUA_TAIL, MOUNTAIN_GALE_POWER
-	db THRASH, SOLAR_BLADE_POWER
+	db SUPER_FANG, SOLAR_BLADE_POWER
 	db KARATE_CHOP, POISON_TAIL_POWER
 	db MAGNITUDE, BULLET_SEED_POWER
 	db RAZOR_LEAF, SCALE_SHOT_POWER

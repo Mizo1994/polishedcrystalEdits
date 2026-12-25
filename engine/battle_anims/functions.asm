@@ -1766,6 +1766,8 @@ BattleAnimFunction_Bite:
 	ret
 
 BattleAnimFunction_SolarBeam:
+; Object moves in a straight line to its center. Obj Param: its angle; add $40 to
+; start from less than half as far away
 	call BattleAnim_AnonJumptable
 .anon_dw
 	dw .zero
@@ -1773,9 +1775,15 @@ BattleAnimFunction_SolarBeam:
 
 .zero:
 	call BattleAnim_IncAnonJumptableIndex
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	bit 6, [hl]
+	ld a, $28
+	jr z, .got_radius
+	ld a, $12
+.got_radius
 	ld hl, BATTLEANIMSTRUCT_VAR1
 	add hl, bc
-	ld a, $28
 	ld [hli], a
 	ld [hl], $0
 .one:

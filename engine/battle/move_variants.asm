@@ -147,6 +147,7 @@ INCLUDE "data/pokemon/storm_front_users.asm"
 INCLUDE "data/pokemon/laughing_gas_users.asm"
 INCLUDE "data/pokemon/twilight_night_users.asm"
 INCLUDE "data/pokemon/blood_moon_users.asm"
+INCLUDE "data/pokemon/hydra_blast_users.asm"
 INCLUDE "data/pokemon/sonic_boom_users.asm"
 INCLUDE "data/pokemon/psywave_users.asm"
 INCLUDE "data/pokemon/psychic_fangs_users.asm"
@@ -446,8 +447,8 @@ _CheckMoveUserInList:
 GetUserMoveEffect::
 ; Effect of move a as used by the Pokemon whose turn it is, for Sleep Talk.
 ; Only variants with an effect in SleepTalkExcepts matter.
-	cp THRASH
-	jr z, .thrash
+	cp SUPER_FANG
+	jr z, .super_fang
 	cp CEASELESS_EDGE_STONE_AXE
 	jr nz, .base
 	call CheckUserIsFocusPunchUser
@@ -457,11 +458,11 @@ GetUserMoveEffect::
 .base
 	ld hl, Moves + MOVE_EFFECT
 	jmp GetMoveProperty
-.thrash
+.super_fang
 	call CheckUserIsSolarBladeUser
 	ld a, EFFECT_SOLAR_BEAM
 	ret c
-	ld a, THRASH
+	ld a, SUPER_FANG
 	jr .base
 
 CheckUserIsAeroblastUser::
@@ -862,7 +863,7 @@ AdjustBattleMoveType:
 	dw .TripleKick
 	db HEAD_SMASH
 	dw .HeadlongRush
-	db THRASH
+	db SUPER_FANG
 	dw .SolarBlade
 	db INFERNAL_PARADE_BITTER_MALICE
 	dw .BarbBarrage
@@ -1046,11 +1047,16 @@ AdjustBattleMoveType:
 	ret
 
 .BloodMoon:
-; Gigaton Hammer's slot used as Blood Moon (the Normal-type variant): a bit weaker,
-; and special unless the physical/special split is off. Preserves de.
+; Gigaton Hammer's slot used as Blood Moon (the Normal-type variant) or Hydra Blast
+; (the Dragon-type variant): a bit weaker, and special unless the physical/special
+; split is off. Preserves de.
+	assert BLOOD_MOON_POWER == HYDRA_BLAST_POWER
 	ld a, d
 	and a ; cp NORMAL
+	jr z, .weaker_special
+	cp DRAGON
 	ret nz
+.weaker_special
 	push de
 	ld a, BATTLE_VARS_MOVE_POWER
 	call GetBattleVarAddr
@@ -1608,8 +1614,7 @@ AdjustBattleMoveType:
 	jp .SetEffect
 
 .SolarBlade:
-; Thrash's slot used as Solar Blade: a stronger move that charges like Solar Beam
-; instead of locking the user in.
+; Super Fang's slot used as Solar Blade: a move that charges like Solar Beam.
 	push de
 	lb de, EFFECT_SOLAR_BEAM, SOLAR_BLADE_POWER
 	jp .SetEffectAndPower
@@ -2006,6 +2011,9 @@ MoveStatVariants:
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw BloodMoonUsers
 	db NORMAL, 100
+	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	dw HydraBlastUsers
+	db DRAGON, 100
 	db ICE_SHARD_BULLET_PUNCH
 	dw AccelerockUsers
 	db ROCK, 0
@@ -2318,9 +2326,9 @@ MoveStatVariants:
 	db HEAD_SMASH
 	dw HeadlongRushUsers
 	db GROUND, 100
-	db THRASH
+	db SUPER_FANG
 	dw SolarBladeUsers
-	db GRASS, 0
+	db GRASS, 100
 	db INFERNAL_PARADE_BITTER_MALICE
 	dw BarbBarrageUsers
 	db POISON, 0
@@ -3400,9 +3408,9 @@ GetTempMonMoveCategory::
 ; Night Shade users' Seismic Toss, Water Shuriken users' Icicle Spear and Chloroblast
 ; users' Head Smash, physical for Spirit Break users' Mystic Fire, Throat Chop users'
 ; Octazooka, Astonish users' Mega Drain and Barb Barrage users' Infernal Parade.
-; Blood Moon
-; (Gigaton Hammer's slot) is special unless the physical/special split is off, and so
-; is Defog (Minimize's slot), which is physical then.
+; Blood Moon and Hydra Blast (Gigaton Hammer's slot) are special unless the
+; physical/special split is off, and so is Defog (Minimize's slot), which is
+; physical then.
 ; Preserves everything except a.
 	push bc
 	push de
@@ -3480,7 +3488,10 @@ GetTempMonMoveCategory::
 	jr nc, .keep
 	ld a, d
 	and a ; cp NORMAL
+	jr z, .weaker_special
+	cp DRAGON
 	jr nz, .keep
+.weaker_special
 	ld a, [wInitialOptions]
 	bit PSS_OPT, a
 	jr z, .keep
@@ -3799,6 +3810,8 @@ MoveNameVariants:
 	dw RockWreckerUsers, .RockWrecker
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw BloodMoonUsers, .BloodMoon
+	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	dw HydraBlastUsers, .HydraBlast
 	db ICE_SHARD_BULLET_PUNCH
 	dw BulletPunchUsers, .BulletPunch
 	db ICE_SHARD_BULLET_PUNCH
@@ -4003,7 +4016,7 @@ MoveNameVariants:
 	dw ChloroblastUsers, .Chloroblast
 	db HEAD_SMASH
 	dw HeadlongRushUsers, .HeadlongRush
-	db THRASH
+	db SUPER_FANG
 	dw SolarBladeUsers, .SolarBlade
 	db INFERNAL_PARADE_BITTER_MALICE
 	dw BarbBarrageUsers, .BarbBarrage
@@ -4174,6 +4187,7 @@ MoveNameVariants.MagusRobe:   db "Magus Robe@"
 MoveNameVariants.MeteorAssault: db "MeteorAssult@"
 MoveNameVariants.RockWrecker: db "Rock Wrecker@"
 MoveNameVariants.BloodMoon:   db "Blood Moon@"
+MoveNameVariants.HydraBlast:  db "Hydra Blast@"
 MoveNameVariants.VikingCleave: db "VikingCleave@"
 MoveNameVariants.BulletPunch: db "Bullet Punch@"
 MoveNameVariants.Accelerock:  db "Accelerock@"
@@ -4607,7 +4621,12 @@ GetQuiverDanceFormIndex::
 
 GetGigatonHammerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Gigaton Hammer, 1 Meteor Assault,
-; 2 Rock Wrecker, 3 Blood Moon.
+; 2 Rock Wrecker, 3 Blood Moon, 4 Hydra Blast.
+	ld hl, HydraBlastUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 4
+	ret nz
 	ld hl, BloodMoonUsers
 	call GetListMovesFormIndex
 	and a
@@ -4768,8 +4787,8 @@ GetFlareBlitzFormIndex::
 	ld hl, VoltTackleUsers
 	jmp GetListMovesFormIndex
 
-GetThrashFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Thrash, 1 Solar Blade.
+GetSuperFangFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Super Fang, 1 Solar Blade.
 	ld hl, SolarBladeUsers
 	jmp GetListMovesFormIndex
 
@@ -5113,12 +5132,10 @@ MoveAnimVariants:
 	anim_variant PECK, ANIM_BRANCH_POKE, BranchPokeUsers
 	anim_variant DOUBLE_KICK, ANIM_TRIPLE_KICK, TripleKickUsers
 	anim_variant KARATE_CHOP, ANIM_POISON_TAIL, PoisonTailUsers
-	anim_variant HEAD_SMASH, ANIM_CHLOROBLAST, ChloroblastUsers
-	anim_variant THRASH, ANIM_SOLAR_BLADE, SolarBladeUsers
 	anim_variant HEAD_SMASH, ANIM_HEADLONG_RUSH, HeadlongRushUsers
 	anim_variant GIGA_IMPACT, ANIM_HYPER_DRILL, HyperDrillUsers
 	anim_variant HEAD_SMASH, ANIM_CHLOROBLAST, ChloroblastUsers
-	anim_variant THRASH, ANIM_SOLAR_BLADE, SolarBladeUsers
+	anim_variant SUPER_FANG, ANIM_SOLAR_BLADE, SolarBladeUsers
 	anim_variant BONEMERANG_DRAGON_DARTS, ANIM_GRAV_APPLE, GravAppleUsers
 	anim_variant EARTH_POWER, ANIM_APPLE_ACID, AppleAcidUsers
 	anim_variant KARATE_CHOP, ANIM_POISON_TAIL, PoisonTailUsers
@@ -5162,6 +5179,7 @@ MoveAnimVariants:
 	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_METEOR_ASSAULT, MeteorAssaultUsers
 	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_ROCK_WRECKER, RockWreckerUsers
 	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_BLOOD_MOON, BloodMoonUsers
+	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_HYDRA_BLAST, HydraBlastUsers
 	anim_variant THUNDERPUNCH_THUNDER_FANG, ANIM_THUNDERFANG, ElemFangUsers
 	anim_variant FIRE_PUNCH_FIRE_FANG, ANIM_FIRE_FANG, ElemFangUsers
 	anim_variant ICE_PUNCH_ICE_FANG, ANIM_ICE_FANG, ElemFangUsers

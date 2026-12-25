@@ -303,7 +303,7 @@ BattleAnimCommands::
 	dw BattleAnimCmd_OBP0
 	dw BattleAnimCmd_OBP1
 	dw BattleAnimCmd_ClearSprites
-	dw DoNothing
+	dw BattleAnimCmd_JumpIfEnemy
 	dw DoNothing
 	dw DoNothing
 	dw BattleAnimCmd_IfParamEqual
@@ -437,6 +437,14 @@ BattleAnimCmd_IfParamEqual:
 _BattleAnimCommand_JumpIfEqual:
 	cp [hl]
 	jr z, BattleAnimCmd_Jump
+	jr _BattleAnimCmd_DontJump
+
+BattleAnimCmd_JumpIfEnemy:
+; Jump if the opponent is the user, for objects that have to line up with parts of
+; its sprite
+	ldh a, [hBattleTurn]
+	and a
+	jr nz, BattleAnimCmd_Jump
 	jr _BattleAnimCmd_DontJump
 
 BattleAnimCmd_IfParamAnd:

@@ -610,8 +610,8 @@ GetMoveDesc:
 .not_fake_tears
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer
-	; Gigaton Hammer's slot doubles as Meteor Assault, Rock Wrecker and
-	; Blood Moon
+	; Gigaton Hammer's slot doubles as Meteor Assault, Rock Wrecker,
+	; Blood Moon and Hydra Blast
 	farcall GetGigatonHammerFormIndex
 	and a
 	ld hl, GigatonHammerDescription
@@ -624,6 +624,8 @@ GetMoveDesc:
 	ret z
 	dec a
 	ld hl, BloodMoonDescription
+	ret z
+	ld hl, HydraBlastDescription
 	ret
 
 .not_gigaton_hammer
@@ -1134,17 +1136,17 @@ GetMoveDesc:
 	ret
 
 .not_flare_blitz
-	cp THRASH
-	jr nz, .not_thrash
-	; Thrash's slot doubles as Solar Blade
-	farcall GetThrashFormIndex
+	cp SUPER_FANG
+	jr nz, .not_super_fang
+	; Super Fang's slot doubles as Solar Blade
+	farcall GetSuperFangFormIndex
 	and a
-	ld hl, ThrashDescription
+	ld hl, SuperFangDescription
 	ret z
 	ld hl, SolarBladeDescription
 	ret
 
-.not_thrash
+.not_super_fang
 	cp GIGA_IMPACT
 	jr nz, .not_giga_impact
 	; Giga Impact's slot doubles as Hyper Drill

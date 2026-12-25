@@ -1,10 +1,11 @@
-; Thrash is a shared move slot: Solar Blade (Grass, 125 power, slicing) for these
-; Pokemon, so don't give them Thrash. Both are physical, 100% accurate, make contact
-; and have 10 PP. Solar Blade charges on the first turn unless it's sunny.
-; Ponyta and Rapidash could learn it too, but Ponyta has Thrash as an egg move.
+; Super Fang is a shared move slot: Solar Blade (Grass, 125 power, 100% accurate,
+; slicing) for these Pokemon, so don't give them Super Fang. Both are physical, make
+; contact and have 10 PP. Solar Blade charges on the first turn unless it's sunny.
 ; Forms are covered (a species without a form matches all of its forms).
 
 SolarBladeUsers:
+	dp PONYTA, PLAIN_FORM
+	dp RAPIDASH, PLAIN_FORM
 	dp VILEPLUME
 	dp BELLOSSOM
 	dp FARFETCH_D
