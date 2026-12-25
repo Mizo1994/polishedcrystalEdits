@@ -7,6 +7,7 @@ INCLUDE "data/pokemon/fury_attack_users.asm"
 INCLUDE "data/pokemon/comet_punch_users.asm"
 INCLUDE "data/pokemon/elem_fang_users.asm"
 INCLUDE "data/pokemon/scratch_users.asm"
+INCLUDE "data/pokemon/pound_users.asm"
 INCLUDE "data/pokemon/metronome_forms.asm"
 INCLUDE "data/pokemon/barrier_forms.asm"
 INCLUDE "data/pokemon/sing_forms.asm"
@@ -135,6 +136,7 @@ INCLUDE "data/pokemon/sonic_boom_users.asm"
 INCLUDE "data/pokemon/psywave_users.asm"
 INCLUDE "data/pokemon/psychic_fangs_users.asm"
 INCLUDE "data/pokemon/astonish_users.asm"
+INCLUDE "data/pokemon/branch_poke_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -150,18 +152,8 @@ CheckSpeciesInList::
 CheckCurPartyMonIsFlashUser::
 ; input: wCurPartyMon = party index
 ; output: carry if that Pokemon is in FlashUsers
-	ld a, [wCurPartyMon]
-	ld hl, wPartyMon1IsEgg
-	call GetPartyLocation
-	ld a, [hl]
-	and SPECIESFORM_MASK
-	ld d, a
-	ld bc, MON_SPECIES - MON_FORM
-	add hl, bc
-	ld c, [hl]
-	ld b, d
 	ld hl, FlashUsers
-	jmp CheckSpeciesInList
+	jmp CheckCurPartyMonInList
 
 CheckCurPartyMonIsFreshSnackUser::
 ; input: wCurPartyMon = party index
@@ -188,34 +180,14 @@ CheckCurPartyMonInList:
 CheckCurPartyMonIsPhantomForceUser::
 ; input: wCurPartyMon = party index
 ; output: carry if that Pokemon is in PhantomForceUsers
-	ld a, [wCurPartyMon]
-	ld hl, wPartyMon1IsEgg
-	call GetPartyLocation
-	ld a, [hl]
-	and SPECIESFORM_MASK
-	ld d, a
-	ld bc, MON_SPECIES - MON_FORM
-	add hl, bc
-	ld c, [hl]
-	ld b, d
 	ld hl, PhantomForceUsers
-	jmp CheckSpeciesInList
+	jmp CheckCurPartyMonInList
 
 CheckCurPartyMonIsPartingShotUser::
 ; input: wCurPartyMon = party index
 ; output: carry if that Pokemon is in PartingShotUsers
-	ld a, [wCurPartyMon]
-	ld hl, wPartyMon1IsEgg
-	call GetPartyLocation
-	ld a, [hl]
-	and SPECIESFORM_MASK
-	ld d, a
-	ld bc, MON_SPECIES - MON_FORM
-	add hl, bc
-	ld c, [hl]
-	ld b, d
 	ld hl, PartingShotUsers
-	jmp CheckSpeciesInList
+	jmp CheckCurPartyMonInList
 
 CheckCurPartyMonIsCoachingUser::
 ; input: wCurPartyMon = party index
@@ -226,18 +198,8 @@ CheckCurPartyMonIsCoachingUser::
 CheckCurPartyMonIsDiveUser::
 ; input: wCurPartyMon = party index
 ; output: carry if that Pokemon is in DiveUsers
-	ld a, [wCurPartyMon]
-	ld hl, wPartyMon1IsEgg
-	call GetPartyLocation
-	ld a, [hl]
-	and SPECIESFORM_MASK
-	ld d, a
-	ld bc, MON_SPECIES - MON_FORM
-	add hl, bc
-	ld c, [hl]
-	ld b, d
 	ld hl, DiveUsers
-	jmp CheckSpeciesInList
+	jmp CheckCurPartyMonInList
 
 CheckOpponentIsDiveUser::
 ; Carry if the opponent of the current turn is a Dive user.
@@ -784,6 +746,8 @@ AdjustBattleMoveType:
 	dw .PsychicFangs
 	db MEGA_DRAIN
 	dw .Astonish
+	db PECK
+	dw .BranchPoke
 	db 0
 
 .PartnerMove:
@@ -1404,6 +1368,12 @@ AdjustBattleMoveType:
 	lb de, EFFECT_BRICK_BREAK, 0
 	jp .SetEffect
 
+.BranchPoke:
+; Peck's slot used as Branch Poke: 30% chance to make the target flinch.
+	push de
+	lb de, EFFECT_FLINCH_HIT, 30
+	jp .SetEffect
+
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
 ; critical hit (see AddHighCritStages). Preserves de.
@@ -1939,6 +1909,9 @@ MoveStatVariants:
 	db PSYCHO_CUT ; same type and accuracy, but its handler above applies
 	dw PsychicFangsUsers
 	db PSYCHIC, 0
+	db PECK
+	dw BranchPokeUsers
+	db GRASS, 0
 	db 0
 
 GetMoveVariantStats::
@@ -2056,80 +2029,45 @@ GetHealingLightVariant::
 	pop hl
 	ret
 
+CheckUserInList:
+; Carry if the Pokemon whose turn it is is in the list at hl.
+	push hl
+	call CheckUserMoveIsSound.GetUserSpecies
+	pop hl
+	jmp GetSpeciesAndFormIndexFromHL
+
 CheckUserIsVictoryDanceUser::
 ; Carry if the user's Quiver Dance is Victory Dance (Attack, Defense, Speed).
-	ld hl, wBattleMonSpecies
-	call GetUserMonAttr
-	ld a, [hl]
-	ld bc, wBattleMonForm - wBattleMonSpecies
-	add hl, bc
-	ld c, a
-	ld b, [hl]
 	ld hl, VictoryDanceUsers
-	jmp GetSpeciesAndFormIndexFromHL
+	jmp CheckUserInList
 
 CheckUserIsNoRetreatUser::
 ; Carry if the user's Quiver Dance is No Retreat (all stats, then the user
 ; is trapped).
-	ld hl, wBattleMonSpecies
-	call GetUserMonAttr
-	ld a, [hl]
-	ld bc, wBattleMonForm - wBattleMonSpecies
-	add hl, bc
-	ld c, a
-	ld b, [hl]
 	ld hl, NoRetreatUsers
-	jmp GetSpeciesAndFormIndexFromHL
+	jmp CheckUserInList
 
 CheckUserIsWyvernCryUser::
 ; Carry if the user's Quiver Dance is Wyvern Cry (Attack, Sp.Atk and Speed,
 ; then the user's side loses the Flying type's weaknesses).
-	ld hl, wBattleMonSpecies
-	call GetUserMonAttr
-	ld a, [hl]
-	ld bc, wBattleMonForm - wBattleMonSpecies
-	add hl, bc
-	ld c, a
-	ld b, [hl]
 	ld hl, WyvernCryUsers
-	jmp GetSpeciesAndFormIndexFromHL
+	jmp CheckUserInList
 
 CheckUserIsDragonCheerUser::
 ; Carry if the user's Quiver Dance is Dragon Cheer (random stat raises for the
 ; user's side).
-	ld hl, wBattleMonSpecies
-	call GetUserMonAttr
-	ld a, [hl]
-	ld bc, wBattleMonForm - wBattleMonSpecies
-	add hl, bc
-	ld c, a
-	ld b, [hl]
 	ld hl, DragonCheerUsers
-	jmp GetSpeciesAndFormIndexFromHL
+	jmp CheckUserInList
 
 CheckUserIsShiftGearUser::
 ; Carry if the user's Quiver Dance is Shift Gear (Attack, Speed sharply).
-	ld hl, wBattleMonSpecies
-	call GetUserMonAttr
-	ld a, [hl]
-	ld bc, wBattleMonForm - wBattleMonSpecies
-	add hl, bc
-	ld c, a
-	ld b, [hl]
 	ld hl, ShiftGearUsers
-	jmp GetSpeciesAndFormIndexFromHL
+	jmp CheckUserInList
 
 CheckUserIsWorkUpUser::
 ; Carry if the user's Growth is Work Up (no Sun boost).
-	ld hl, wBattleMonSpecies
-	call GetUserMonAttr
-	ld a, [hl]
-	ld bc, wBattleMonForm - wBattleMonSpecies
-	add hl, bc
-	ld c, a
-	ld b, [hl]
 	ld hl, WorkUpUsers
-	jmp GetSpeciesAndFormIndexFromHL
+	jmp CheckUserInList
 
 SuperEffectiveMoves:
 ; Moves that are super effective against a type whatever the type chart says.
@@ -2561,27 +2499,13 @@ CheckUserIsMagusRobeUser::
 
 CheckUserIsEsperWingUser::
 ; Carry if the user's Flame Charge is Esper Wing (high critical hit ratio).
-	ld hl, wBattleMonSpecies
-	call GetUserMonAttr
-	ld a, [hl]
-	ld bc, wBattleMonForm - wBattleMonSpecies
-	add hl, bc
-	ld c, a
-	ld b, [hl]
 	ld hl, EsperWingUsers
-	jmp GetSpeciesAndFormIndexFromHL
+	jmp CheckUserInList
 
 CheckUserIsTwinBeamUser::
 ; Carry if the user's Mud-Slap is Twin Beam (high critical hit ratio).
-	ld hl, wBattleMonSpecies
-	call GetUserMonAttr
-	ld a, [hl]
-	ld bc, wBattleMonForm - wBattleMonSpecies
-	add hl, bc
-	ld c, a
-	ld b, [hl]
 	ld hl, TwinBeamUsers
-	jmp GetSpeciesAndFormIndexFromHL
+	jmp CheckUserInList
 
 CheckUserMoveIsSound::
 ; Carry if the user's current move is a sound move. Sing and Supersonic are
@@ -3482,6 +3406,8 @@ MoveNameVariants:
 	dw CottonGuardUsers, .CottonGuard
 	db TACKLE_SCRATCH
 	dw ScratchUsers, .Scratch
+	db TACKLE_SCRATCH
+	dw PoundUsers, .Pound
 	db FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	dw CometPunchUsers, .CometPunch
 	db FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
@@ -3772,6 +3698,8 @@ MoveNameVariants:
 	dw PsychicFangsUsers, .PsychicFangs
 	db MEGA_DRAIN
 	dw AstonishUsers, .Astonish
+	db PECK
+	dw BranchPokeUsers, .BranchPoke
 	db 0
 
 .Transform:   db "Transform@"
@@ -3781,6 +3709,7 @@ MoveNameVariants:
 .IronDefense: db "Iron Defense@"
 .AcidArmor:   db "Acid Armor@"
 .Scratch:     db "Scratch@"
+.Pound:       db "Pound@"
 .FuryAttack:  db "Fury Attack@"
 .CometPunch:  db "Comet Punch@"
 .Withdraw:    db "Withdraw@"
@@ -3929,6 +3858,7 @@ MoveNameVariants:
 .Psywave:     db "Psywave@"
 .PsychicFangs: db "PsychicFangs@"
 .Astonish:    db "Astonish@"
+.BranchPoke:  db "Branch Poke@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -4472,6 +4402,11 @@ GetPsychoCutFormIndex::
 	ld hl, PsychicFangsUsers
 	jmp GetListMovesFormIndex
 
+GetPeckFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Peck, 1 Branch Poke.
+	ld hl, BranchPokeUsers
+	jmp GetListMovesFormIndex
+
 GetBugBuzzFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Bug Buzz, 1 Sparkling Aria.
 	ld hl, SparklingAriaUsers
@@ -4907,6 +4842,10 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_PSYCHIC_FANGS
 	ld hl, PsychicFangsUsers
 	jp z, .check_species_list
+	cp PECK
+	ld de, ANIM_BRANCH_POKE
+	ld hl, BranchPokeUsers
+	jp z, .check_species_list
 	cp FEINT_ATTACK
 	ld de, ANIM_FLOWER_TRICK
 	ld hl, FlowerTrickUsers
@@ -5201,9 +5140,14 @@ CheckBattleAnimSubstitution::
 	ld hl, StunSporeUsers
 	jp z, .check_species_list
 	cp TACKLE_SCRATCH
+	jr nz, .not_tackle
 	ld de, ANIM_SCRATCH
 	ld hl, ScratchUsers
-	jp z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_POUND
+	ld hl, PoundUsers
+	jp .check_species_list
+.not_tackle
 	cp DEFENSE_CURL_WITHDRAW_HARDEN
 	ret nz
 

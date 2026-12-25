@@ -999,6 +999,17 @@ GetMoveDesc:
 	ret
 
 .not_psycho_cut
+	cp PECK
+	jr nz, .not_peck
+	; Peck's slot doubles as Branch Poke
+	farcall GetPeckFormIndex
+	and a
+	ld hl, PeckDescription
+	ret z
+	ld hl, BranchPokeDescription
+	ret
+
+.not_peck
 	cp BUG_BUZZ
 	jr nz, .not_bug_buzz
 	; Bug Buzz's slot doubles as Sparkling Aria

@@ -1158,24 +1158,30 @@ BattleAnim_Thunder:
 	anim_ret
 
 BattleAnim_AirSlash:
-	anim_2gfx ANIM_GFX_CUT, ANIM_GFX_WHIP
-	anim_resetobp0
-	anim_call BattleAnimSub_BGCycleOBPalsGrayAndYellow_0_2_0
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $0a, $2, $0
+	; Tall blades of air cut through the target from the left, from the right, and
+	; then from both sides at once
+	anim_1gfx ANIM_GFX_AIR_SLASH
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BLUE_BOLT
+	anim_obj ANIM_OBJ_AIR_SLASH, 132, 52, -8
+	anim_call .Slash
+	anim_obj ANIM_OBJ_AIR_SLASH, 132, 52, 8
+	anim_call .Slash
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_AIR_SLASH, 132, 52, -12
+	anim_obj ANIM_OBJ_AIR_SLASH, 132, 52, 12
+	anim_wait 13
+	anim_bgeffect ANIM_BG_FLASH_WHITE, $0, $4, $2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $4, $0
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_wait 28
+	anim_ret
+
+.Slash:
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_wait 11
 	anim_sound 0, 1, SFX_CUT
-	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 152, 40, $0
-	anim_obj ANIM_OBJ_AIR_SLASH, 144, 40, $28
-	anim_obj ANIM_OBJ_AIR_SLASH, 152, 48, $8
-	anim_wait 4
-	anim_obj ANIM_OBJ_AIR_SLASH, 136, 48, $28
-	anim_obj ANIM_OBJ_AIR_SLASH, 144, 56, $8
-	anim_wait 4
-	anim_obj ANIM_OBJ_AIR_SLASH, 128, 56, $28
-	anim_obj ANIM_OBJ_AIR_SLASH, 136, 64, $8
-	anim_wait 4
-	anim_obj ANIM_OBJ_AIR_SLASH, 120, 64, $28
-	anim_obj ANIM_OBJ_AIR_SLASH, 128, 72, $8
-	anim_wait 32
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $8, $2, $0
+	anim_wait 14
 	anim_ret
 
 BattleAnim_Gust:
@@ -2298,6 +2304,15 @@ BattleAnim_Snarl:
 	anim_wait 32
 	anim_ret
 
+BattleAnim_Pound: ; Tackle move ID, Pound users
+	anim_1gfx ANIM_GFX_HIT
+	anim_sound 0, 1, SFX_POUND
+	anim_obj ANIM_OBJ_PALM, -15, 0,   7, 0, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_HIT_YFIX, -15, 0,   7, 0, $0
+	anim_wait 16
+	anim_ret
+
 BattleAnim_IcicleCrash:
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
 	anim_3gfx ANIM_GFX_HIT_2, ANIM_GFX_ICICLE_CRASH, ANIM_GFX_ICE
@@ -2691,6 +2706,29 @@ BattleAnim_Peck:
 	anim_wait 16
 	anim_ret
 
+BattleAnim_BranchPoke:
+	; a leafy branch jabs the target twice, shaking its leaves loose
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_BRANCH
+	anim_3gfx ANIM_GFX_BRANCH, ANIM_GFX_HIT, ANIM_GFX_PLANT
+	anim_obj ANIM_OBJ_BRANCH_POKE, 72, 88, $4
+	anim_wait 10
+	anim_sound 0, 1, SFX_PECK
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 128, 56, $0
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 128, 48, $1c
+	anim_wait 3
+	anim_incobj 1
+	anim_wait 8
+	anim_obj ANIM_OBJ_BRANCH_POKE, 76, 80, $4
+	anim_wait 10
+	anim_sound 0, 1, SFX_HORN_ATTACK
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 48, $0
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 40, $50
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 40, $dc
+	anim_wait 3
+	anim_incobj 4
+	anim_wait 40
+	anim_ret
+
 BattleAnim_DrillPeck:
 	anim_1gfx ANIM_GFX_HIT
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $64, $1, $0
@@ -2824,41 +2862,6 @@ BattleAnim_Flash:
 	anim_obj ANIM_OBJ_FLASH, -15, 0,   7, 0, $38
 	anim_wait 32
 	anim_bgp $e4
-	anim_ret
-
-BattleAnim_ShadowSneak:
-	anim_2gfx ANIM_GFX_ANGELS, ANIM_GFX_HIT
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GRAY
-	anim_battlergfx_2row
-	anim_bgp $f8
-	anim_obp0 $ef
-	anim_sound 6, 2, SFX_WHIRLWIND
-.loop
-	anim_obj ANIM_OBJ_SHADOW_SNEAK, 44, 120, $2
-	anim_wait 2
-	anim_loop 4, .loop
-	anim_wait 32
-	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $1, $0
-	anim_wait 1
-	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
-	anim_sound 0, 1, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_HIT_YFIX, 140, 44, $0
-	anim_wait 4
-	anim_sound 0, 1, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_HIT_YFIX, 124, 60, $0
-	anim_wait 4
-	anim_sound 0, 1, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_HIT_YFIX, 140, 60, $0
-	anim_wait 4
-	anim_sound 0, 1, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_HIT_YFIX, 124, 44, $0
-	anim_wait 4
-	anim_sound 0, 1, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_HIT_YFIX, 132, 52, $0
-	anim_wait 32
-	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
-	anim_wait 1
-	anim_clearobjs
 	anim_ret
 
 BattleAnim_Astonish:
@@ -6874,15 +6877,6 @@ BattleAnimSub_StatChange:
 ;	anim_sound 0, 1, SFX_NIGHTMARE
 ;	anim_wait 96
 ;	anim_bgp $e4
-;	anim_ret
-
-;BattleAnim_Pound: ; removed
-;	anim_1gfx ANIM_GFX_HIT
-;	anim_sound 0, 1, SFX_POUND
-;	anim_obj ANIM_OBJ_PALM, -15, 0,   7, 0, $0
-;	anim_wait 6
-;	anim_obj ANIM_OBJ_HIT_YFIX, -15, 0,   7, 0, $0
-;	anim_wait 16
 ;	anim_ret
 
 ;BattleAnim_Smog: ; removed
