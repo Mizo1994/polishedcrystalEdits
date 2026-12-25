@@ -3357,6 +3357,7 @@ endc
 	learnset 30, MAGNITUDE ; Bullet Seed (TM move)
 	learnset 32, PSYCHO_CUT
 	learnset 37, POWER_WHIP_WOOD_HAMMER ; Wood Hammer
+	learnset 42, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Dragon Hammer
 	learnset 47, OUTRAGE ; Leaf Storm → S/M TM move
 	learnset 50, EARTH_POWER ; Leaf Storm → new move
 	learnset 57, SOLAR_BEAM
@@ -6435,6 +6436,7 @@ endc
 	learnset 21, TOXIC_SPIKES
 	learnset 23, TAUNT
 	learnset 25, PAIN_SPLIT ; Stockpile + Spit Up → HGSS move tutor
+	learnset 27, WRAP ; Mortal Spin
 	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 29, REVERSAL ; Revenge → Sw/Sh move
 	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
@@ -6466,6 +6468,7 @@ endc
 	learnset 21, TOXIC_SPIKES
 	learnset 23, TAUNT
 	learnset 25, PAIN_SPLIT ; Stockpile + Spit Up → HGSS move tutor
+	learnset 27, WRAP ; Mortal Spin
 	learnset 28, INFERNAL_PARADE_BITTER_MALICE ; Barb Barrage
 	learnset 29, REVERSAL ; Revenge → Sw/Sh move
 	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
@@ -8389,6 +8392,7 @@ endc
 	learnset 21, TOXIC_SPIKES
 	learnset 23, TAUNT
 	learnset 25, PAIN_SPLIT ; Stockpile + Spit Up → HGSS move tutor
+	learnset 27, WRAP ; Mortal Spin
 	learnset 28, INFERNAL_PARADE_BITTER_MALICE ; Barb Barrage
 	learnset 29, REVERSAL ; Revenge → Sw/Sh move
 	learnset 31, DIG_PHANTOM_FORCE_DIVE
@@ -11056,6 +11060,7 @@ endc
 	learnset 22, BUG_BITE
 	learnset 24, POISONPOWDER_POISON_GAS ; Toxic Thread
 	learnset 26, VENOSHOCK
+	learnset 27, WRAP ; Mortal Spin
 	learnset 29, AGILITY_ROCK_POLISH
 	learnset 33, X_SCISSOR
 	learnset 36, TOXIC
@@ -11077,6 +11082,7 @@ endc
 	learnset 21, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 22, BUG_BITE
 	learnset 24, POISONPOWDER_POISON_GAS ; Toxic Thread
+	learnset 27, WRAP ; Mortal Spin
 	learnset 28, VENOSHOCK
 	learnset 32, AGILITY_ROCK_POLISH
 	learnset 37, X_SCISSOR
@@ -11099,6 +11105,7 @@ endc
 	learnset 19, POISON_FANG
 	learnset 22, BUG_BITE
 	learnset 24, POISONPOWDER_POISON_GAS ; Toxic Thread
+	learnset 27, WRAP ; Mortal Spin
 	learnset 28, VENOSHOCK
 	learnset 33, AGILITY_ROCK_POLISH
 	learnset 36, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
