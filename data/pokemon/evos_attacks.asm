@@ -5029,6 +5029,7 @@ endc
 	learnset 8, THUNDER_WAVE_GLARE_STUN_SPORE ; Infestation → new move
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, MEAN_LOOK_SPIDER_WEB ; Spider Web
+	learnset 13, POISONPOWDER_POISON_GAS ; Toxic Thread
 	learnset 14, GROWTH_WORK_UP ; Shadow Sneak → event move
 	learnset 15, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 17, FELL_STINGER
@@ -5047,7 +5048,6 @@ endc
 	learnset 45, STICKY_WEB
 	learnset 47, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Cross Poison → TM move
 	learnset 50, FEINT_ATTACK ; Sticky Web → new move
-	learnset 51, POISONPOWDER_POISON_GAS ; Toxic Thread
 
 	evos_attacks Ariados
 	learnset 1, BUG_BITE ; evolution move
@@ -5059,6 +5059,7 @@ endc
 	learnset 8, THUNDER_WAVE_GLARE_STUN_SPORE ; Infestation → new move
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, MEAN_LOOK_SPIDER_WEB ; Spider Web
+	learnset 13, POISONPOWDER_POISON_GAS ; Toxic Thread
 	learnset 15, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 17, FELL_STINGER
 	learnset 19, GROWTH_WORK_UP ; Shadow Sneak → event move
@@ -5077,7 +5078,6 @@ endc
 	learnset 53, STICKY_WEB
 	learnset 55, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Cross Poison → TM move
 	learnset 58, FEINT_ATTACK ; Sticky Web → new move
-	learnset 59, POISONPOWDER_POISON_GAS ; Toxic Thread
 
 	evos_attacks Crobat
 	learnset 1, X_SCISSOR ; evolution move
