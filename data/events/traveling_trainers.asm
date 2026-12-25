@@ -36,6 +36,10 @@ Travelers:
 	traveler CANDELA, CANDELA2, CANDELA3, CANDELA5, CANDELA6, SPRITE_CANDELA, MUSIC_BEAUTY_ENCOUNTER, Candela
 	traveler BLANCHE, BLANCHE2, BLANCHE3, BLANCHE5, BLANCHE6, SPRITE_BLANCHE, MUSIC_BEAUTY_ENCOUNTER, Blanche
 	traveler SPARK_T, SPARK2, SPARK3, SPARK5, SPARK6, SPRITE_SPARK, MUSIC_HIKER_ENCOUNTER, Spark
+	traveler NALJO_SOREN, SOREN1, SOREN2, SOREN4, SOREN5, SPRITE_SOREN, MUSIC_HIKER_ENCOUNTER, Soren
+	traveler NALJO_SKYE, SKYE1, SKYE2, SKYE4, SKYE5, SPRITE_SKYE, MUSIC_BEAUTY_ENCOUNTER, Skye
+	traveler NALJO_LINUS, LINUS1, LINUS2, LINUS4, LINUS5, SPRITE_LINUS, MUSIC_HIKER_ENCOUNTER, Linus
+	traveler NALJO_MAGNUS, MAGNUS1, MAGNUS2, MAGNUS4, MAGNUS5, SPRITE_MAGNUS, MUSIC_HIKER_ENCOUNTER, Magnus
 DEF NUM_TRAVELERS EQU (@ - Travelers) / TRAVELER_ENTRY_SIZE
 
 TravelerRefusedText:
@@ -795,4 +799,232 @@ TravelerSparkAfterText:
 
 	para "My team had fun,"
 	line "and so did I!"
+	done
+
+TravelerSorenGreeting1Text:
+	text "...Oh. A Trainer."
+	line "I'm Soren. Home is"
+	cont "a long way off."
+
+	para "I wait, then hit"
+	line "where it hurts."
+
+	para "Care to see?"
+	done
+
+TravelerSorenGreeting2Text:
+	text "You again. You got"
+	line "harder to read."
+
+	para "Good. Easy targets"
+	line "put me to sleep."
+
+	para "Shall we?"
+	done
+
+TravelerSorenGreeting3Text:
+	text "Eight Badges..."
+	line "Same as me."
+
+	para "The League won't"
+	line "give second shots."
+
+	para "One battle first?"
+	done
+
+TravelerSorenGreeting4Text:
+	text "So you're Champion."
+	line "I missed my shot"
+	cont "by a hair."
+
+	para "I won't miss again."
+	line "Ready?"
+	done
+
+TravelerSorenSeenText:
+	text "One good hit is"
+	line "all I need."
+	done
+
+TravelerSorenWinText:
+	text "...You covered"
+	line "every weak spot."
+	done
+
+TravelerSorenAfterText:
+	text "I'll sit here and"
+	line "think it over."
+
+	para "Then I'll walk on."
+	done
+
+TravelerSkyeGreeting1Text:
+	text "Hi hi! I'm Skye!"
+
+	para "I cheer, I dance,"
+	line "and now I battle!"
+
+	para "Wanna be my first"
+	line "big show here?"
+	done
+
+TravelerSkyeGreeting2Text:
+	text "Hey, it's you!"
+
+	para "We've got a brand"
+	line "new routine!"
+
+	para "Ready for the"
+	line "beat?"
+	done
+
+TravelerSkyeGreeting3Text:
+	text "Eight Badges!"
+	line "Give me an E! An"
+	cont "I! A G... oh well!"
+
+	para "The League's next!"
+	line "One last practice?"
+	done
+
+TravelerSkyeGreeting4Text:
+	text "Cham-pi-on!"
+	line "Go, go, go!"
+
+	para "The Elite Four"
+	line "stopped my show."
+
+	para "Want an encore?"
+	done
+
+TravelerSkyeSeenText:
+	text "Five, six, seven,"
+	line "eight!"
+	done
+
+TravelerSkyeWinText:
+	text "Aww! We tripped on"
+	line "the last step!"
+	done
+
+TravelerSkyeAfterText:
+	text "That was so fun!"
+	line "I'll cheer for you"
+	cont "from the road!"
+	done
+
+TravelerLinusGreeting1Text:
+	text "Ah, hello! I'm"
+	line "Linus. I study"
+	cont "battle weather."
+
+	para "Today's forecast"
+	line "is hail."
+
+	para "May I test it?"
+	done
+
+TravelerLinusGreeting2Text:
+	text "We meet again!"
+	line "My data on you is"
+	cont "out of date."
+
+	para "The cold front has"
+	line "grown stronger."
+
+	para "Another sample?"
+	done
+
+TravelerLinusGreeting3Text:
+	text "Eight Badges? So"
+	line "we share a result!"
+
+	para "The League is my"
+	line "final experiment."
+
+	para "Help me prepare?"
+	done
+
+TravelerLinusGreeting4Text:
+	text "The Champion! My"
+	line "League run ended"
+	cont "in a cold snap."
+
+	para "I've fixed the"
+	line "formula. Shall we"
+	cont "try it?"
+	done
+
+TravelerLinusSeenText:
+	text "Zip up your coat!"
+	done
+
+TravelerLinusWinText:
+	text "Fascinating! The"
+	line "ice has melted!"
+	done
+
+TravelerLinusAfterText:
+	text "I must write this"
+	line "down at once."
+
+	para "Mind the frost!"
+	done
+
+TravelerMagnusGreeting1Text:
+	text "Greetings, friend!"
+	line "I'm Magnus."
+
+	para "In my homeland we"
+	line "say: the first to"
+	cont "move is at peace."
+
+	para "Care for a lesson?"
+	done
+
+TravelerMagnusGreeting2Text:
+	text "Ah, my friend! You"
+	line "move faster now."
+
+	para "My team does too."
+
+	para "A second lesson?"
+	done
+
+TravelerMagnusGreeting3Text:
+	text "Eight Badges! You"
+	line "too stand before"
+	cont "the League."
+
+	para "Breathe in. Now"
+	line "breathe out."
+
+	para "One more round?"
+	done
+
+TravelerMagnusGreeting4Text:
+	text "The Champion! The"
+	line "Elite Four taught"
+	cont "me patience."
+
+	para "But I still like"
+	line "to go first."
+	cont "Ready?"
+	done
+
+TravelerMagnusSeenText:
+	text "Blink, and you'll"
+	line "miss it!"
+	done
+
+TravelerMagnusWinText:
+	text "Ha! You were one"
+	line "step ahead of me."
+	done
+
+TravelerMagnusAfterText:
+	text "Losing is only a"
+	line "slow way to learn."
+
+	para "Safe travels!"
 	done

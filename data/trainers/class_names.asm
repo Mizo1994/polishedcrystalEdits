@@ -178,6 +178,10 @@ TrainerClassNames::
 	li "Leader"           ; NALJO_CADENCE
 	li "Leader"           ; NALJO_BRUCE
 	li "<PK><MN> Trainer" ; NALJO_ADAM
+	li "<PK><MN> Trainer" ; NALJO_SOREN
+	li "Cheerleader"      ; NALJO_SKYE
+	li "Researcher"       ; NALJO_LINUS
+	li "<PK><MN> Trainer" ; NALJO_MAGNUS
 	li "<PK><MN> Trainer" ; HIKARI
 	li "<PK><MN> Trainer" ; MODEL_BOY1
 	li "<PK><MN> Trainer" ; MODEL_GIRL1

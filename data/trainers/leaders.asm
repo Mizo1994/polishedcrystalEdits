@@ -39,6 +39,10 @@ BossTrainers:
 	db NALJO_CADENCE
 	db NALJO_BRUCE
 	db NALJO_ADAM
+	db NALJO_SOREN
+	db NALJO_SKYE
+	db NALJO_LINUS
+	db NALJO_MAGNUS
 JohtoGymLeaders:
 	db FALKNER
 	db WHITNEY

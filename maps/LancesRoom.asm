@@ -432,7 +432,7 @@ ApproachLanceFromRightMovement:
 	turn_head_right
 	step_end
 
-DEF NUM_TITLE_CHALLENGERS EQU 41
+DEF NUM_TITLE_CHALLENGERS EQU 45
 
 TitleDefenseScript:
 	pause 20
@@ -479,6 +479,10 @@ TitleDefenseScript:
 	ifequal 38, TitleDefenseCandela
 	ifequal 39, TitleDefenseBlanche
 	ifequal 40, TitleDefenseSpark
+	ifequal 41, TitleDefenseSoren
+	ifequal 42, TitleDefenseSkye
+	ifequal 43, TitleDefenseLinus
+	ifequal 44, TitleDefenseMagnus
 	sjump .Reroll
 
 TitleDefenseFalkner:
@@ -830,6 +834,42 @@ TitleDefenseAdam:
 	showtext TitleDefenseAdamSeenText
 	winlosstext TitleDefenseAdamBeatenText, 0
 	loadtrainer NALJO_ADAM, ADAM3
+	sjump TitleDefenseBattle
+
+TitleDefenseSoren:
+	variablesprite SPRITE_COPYCAT, SPRITE_SOREN
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_DEFAULT
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseSorenSeenText
+	winlosstext TitleDefenseSorenBeatenText, 0
+	loadtrainer NALJO_SOREN, SOREN3
+	sjump TitleDefenseBattle
+
+TitleDefenseSkye:
+	variablesprite SPRITE_COPYCAT, SPRITE_SKYE
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_DEFAULT
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseSkyeSeenText
+	winlosstext TitleDefenseSkyeBeatenText, 0
+	loadtrainer NALJO_SKYE, SKYE3
+	sjump TitleDefenseBattle
+
+TitleDefenseLinus:
+	variablesprite SPRITE_COPYCAT, SPRITE_LINUS
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_DEFAULT
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseLinusSeenText
+	winlosstext TitleDefenseLinusBeatenText, 0
+	loadtrainer NALJO_LINUS, LINUS3
+	sjump TitleDefenseBattle
+
+TitleDefenseMagnus:
+	variablesprite SPRITE_COPYCAT, SPRITE_MAGNUS
+	setmapobjectpal LANCESROOM_CHALLENGER, PAL_NPC_DEFAULT
+	scall TitleDefenseChallengerEnters
+	showtext TitleDefenseMagnusSeenText
+	winlosstext TitleDefenseMagnusBeatenText, 0
+	loadtrainer NALJO_MAGNUS, MAGNUS3
 	sjump TitleDefenseBattle
 
 TitleDefenseCandela:
@@ -1655,6 +1695,69 @@ TitleDefenseAdamSeenText:
 TitleDefenseAdamBeatenText:
 	text "No way! I had you"
 	line "right there!"
+	done
+
+TitleDefenseSorenSeenText:
+	text "...Champion."
+	line "I'm Soren."
+
+	para "I've watched all"
+	line "your battles."
+
+	para "I know just where"
+	line "to aim."
+	done
+
+TitleDefenseSorenBeatenText:
+	text "Hm. A clean loss."
+	line "No excuses."
+	done
+
+TitleDefenseSkyeSeenText:
+	text "Ready? OK! It's"
+	line "Skye, and I made"
+	cont "it to the top!"
+
+	para "When my team gets"
+	line "dancing, nobody"
+	cont "keeps up!"
+	done
+
+TitleDefenseSkyeBeatenText:
+	text "What a finish!"
+	line "Let's hear it for"
+	cont "the Champion!"
+	done
+
+TitleDefenseLinusSeenText:
+	text "Champion! Linus,"
+	line "weather research."
+
+	para "My forecast for"
+	line "this room is a"
+	cont "long, hard hail."
+	done
+
+TitleDefenseLinusBeatenText:
+	text "The forecast was"
+	line "wrong! Wonderful!"
+	done
+
+TitleDefenseMagnusSeenText:
+	text "Peace, Champion!"
+	line "Magnus greets you."
+
+	para "Big or small, it"
+	line "doesn't matter."
+
+	para "The first strike"
+	line "decides it all!"
+	done
+
+TitleDefenseMagnusBeatenText:
+	text "Calm to the end!"
+	line "You are a true"
+	cont "Champion."
 	done
 
 TitleDefenseCandelaSeenText:

@@ -181,6 +181,10 @@ TrainerGroups:
 	dba CadenceGroup
 	dba BruceGroup
 	dba AdamGroup
+	dba SorenGroup
+	dba SkyeGroup
+	dba LinusGroup
+	dba MagnusGroup
 	dba HikariGroup
 	dba ModelBoy1Group
 	dba ModelGirl1Group

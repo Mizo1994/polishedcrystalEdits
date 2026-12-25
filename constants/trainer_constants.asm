@@ -1332,6 +1332,34 @@ DEF BETA EQU __trainer_class__
 	const ADAM4 ; travelling, 8 badges
 	const ADAM5 ; travelling, after the Elite Four
 
+	trainerclass NALJO_SOREN
+	const SOREN1 ; travelling, 1-3 badges
+	const SOREN2 ; travelling, 4-7 badges
+	const SOREN3 ; Champion title defense
+	const SOREN4 ; travelling, 8 badges
+	const SOREN5 ; travelling, after the Elite Four
+
+	trainerclass NALJO_SKYE
+	const SKYE1 ; travelling, 1-3 badges
+	const SKYE2 ; travelling, 4-7 badges
+	const SKYE3 ; Champion title defense
+	const SKYE4 ; travelling, 8 badges
+	const SKYE5 ; travelling, after the Elite Four
+
+	trainerclass NALJO_LINUS
+	const LINUS1 ; travelling, 1-3 badges
+	const LINUS2 ; travelling, 4-7 badges
+	const LINUS3 ; Champion title defense
+	const LINUS4 ; travelling, 8 badges
+	const LINUS5 ; travelling, after the Elite Four
+
+	trainerclass NALJO_MAGNUS
+	const MAGNUS1 ; travelling, 1-3 badges
+	const MAGNUS2 ; travelling, 4-7 badges
+	const MAGNUS3 ; Champion title defense
+	const MAGNUS4 ; travelling, 8 badges
+	const MAGNUS5 ; travelling, after the Elite Four
+
 ; fifth player character's link-battle class (see PLAYER_DAWN)
 	trainerclass HIKARI
 
