@@ -610,7 +610,7 @@ endc
 	evo_data EVOLVE_LEVEL, 22, ARBOK, NO_FORM ; preserve pre-evo form
 	learnset 1, WRAP
 	learnset 1, LEER
-	learnset 4, POISON_STING
+	learnset 4, POISON_STING ; Poison Tail
 	learnset 7, POISONPOWDER_POISON_GAS ; Poison Gas (non-canon level-up)
 	learnset 9, BITE
 	learnset 12, THUNDER_WAVE_GLARE_STUN_SPORE
@@ -635,7 +635,7 @@ endc
 	learnset 1, WRAP
 	learnset 1, LEER
 	learnset 1, CRUNCH ; evolution move
-	learnset 4, POISON_STING
+	learnset 4, POISON_STING ; Poison Tail
 	learnset 7, POISONPOWDER_POISON_GAS ; Poison Gas (non-canon level-up)
 	learnset 9, BITE
 	learnset 12, THUNDER_WAVE_GLARE_STUN_SPORE
@@ -12076,7 +12076,7 @@ endc
 	learnset 1, FELL_STINGER
 	learnset 4, BITE
 	learnset 7, LICK
-	learnset 10, POISON_STING
+	learnset 10, POISON_STING ; Poison Tail
 	learnset 13, SCREECH
 	learnset 16, VENOSHOCK
 	learnset 19, THUNDER_WAVE_GLARE_STUN_SPORE

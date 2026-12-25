@@ -1010,6 +1010,17 @@ GetMoveDesc:
 	ret
 
 .not_peck
+	cp POISON_STING
+	jr nz, .not_poison_sting
+	; Poison Sting's slot doubles as Poison Tail
+	farcall GetPoisonStingFormIndex
+	and a
+	ld hl, PoisonStingDescription
+	ret z
+	ld hl, PoisonTailDescription
+	ret
+
+.not_poison_sting
 	cp BUG_BUZZ
 	jr nz, .not_bug_buzz
 	; Bug Buzz's slot doubles as Sparkling Aria

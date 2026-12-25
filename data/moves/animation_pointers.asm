@@ -433,6 +433,7 @@ endc
 	fardw2 BattleAnim2_PsychicFangs
 	fardw BattleAnim_Astonish
 	fardw BattleAnim_BranchPoke
+	fardw3 BattleAnim3_PoisonTail
 	fardw BattleAnim_Pound
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp

@@ -137,6 +137,7 @@ INCLUDE "data/pokemon/psywave_users.asm"
 INCLUDE "data/pokemon/psychic_fangs_users.asm"
 INCLUDE "data/pokemon/astonish_users.asm"
 INCLUDE "data/pokemon/branch_poke_users.asm"
+INCLUDE "data/pokemon/poison_tail_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -205,21 +206,8 @@ CheckOpponentIsDiveUser::
 ; Carry if the opponent of the current turn is a Dive user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	ld hl, wBattleMonSpecies
-	call GetOpponentMonAttr
-	ld a, [hl]
-	ld bc, wBattleMonForm - wBattleMonSpecies
-	add hl, bc
-	ld c, a
-	ld b, [hl]
 	ld hl, DiveUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jr _CheckOpponentInList
 
 CheckUserIsDiveUser::
 ; Carry if the Pokemon using the current move is a Dive user.
@@ -232,8 +220,15 @@ CheckOpponentIsPhantomForceUser::
 ; Carry if the opponent of the current turn is a Phantom Force user (it is
 ; the one that vanished). Preserves bc, de and hl.
 	push hl
+	ld hl, PhantomForceUsers
+	; fallthrough
+
+_CheckOpponentInList:
+; Carry if the opponent of the current turn is in the list at hl. Preserves bc and
+; de, and pops hl.
 	push de
 	push bc
+	push hl
 	ld hl, wBattleMonSpecies
 	call GetOpponentMonAttr
 	ld a, [hl]
@@ -241,7 +236,7 @@ CheckOpponentIsPhantomForceUser::
 	add hl, bc
 	ld c, a
 	ld b, [hl]
-	ld hl, PhantomForceUsers
+	pop hl
 	call GetSpeciesAndFormIndexFromHL
 	pop bc
 	pop de
@@ -372,6 +367,13 @@ CheckUserIsAirCutterUser::
 ; Preserves bc, de and hl.
 	push hl
 	ld hl, AirCutterUsers
+	jr _CheckMoveUserInList
+
+CheckUserIsPoisonTailUser::
+; Carry if the Pokemon using the current move is a Poison Tail user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, PoisonTailUsers
 	jr _CheckMoveUserInList
 
 CheckUserIsSpiritBreakUser::
@@ -3700,6 +3702,8 @@ MoveNameVariants:
 	dw AstonishUsers, .Astonish
 	db PECK
 	dw BranchPokeUsers, .BranchPoke
+	db POISON_STING
+	dw PoisonTailUsers, .PoisonTail
 	db 0
 
 .Transform:   db "Transform@"
@@ -3859,6 +3863,7 @@ MoveNameVariants:
 .PsychicFangs: db "PsychicFangs@"
 .Astonish:    db "Astonish@"
 .BranchPoke:  db "Branch Poke@"
+.PoisonTail:  db "Poison Tail@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -4407,6 +4412,11 @@ GetPeckFormIndex::
 	ld hl, BranchPokeUsers
 	jmp GetListMovesFormIndex
 
+GetPoisonStingFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Poison Sting, 1 Poison Tail.
+	ld hl, PoisonTailUsers
+	jmp GetListMovesFormIndex
+
 GetBugBuzzFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Bug Buzz, 1 Sparkling Aria.
 	ld hl, SparklingAriaUsers
@@ -4845,6 +4855,10 @@ CheckBattleAnimSubstitution::
 	cp PECK
 	ld de, ANIM_BRANCH_POKE
 	ld hl, BranchPokeUsers
+	jp z, .check_species_list
+	cp POISON_STING
+	ld de, ANIM_POISON_TAIL
+	ld hl, PoisonTailUsers
 	jp z, .check_species_list
 	cp FEINT_ATTACK
 	ld de, ANIM_FLOWER_TRICK

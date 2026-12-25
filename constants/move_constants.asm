@@ -45,7 +45,7 @@
 	const THRASH        ; $25
 	const DOUBLE_EDGE   ; $26
 	const HAIL          ; $27
-	const POISON_STING  ; $28
+	const POISON_STING  ; $28 (Poison Tail for PoisonTailUsers)
 	const U_TURN        ; $29
 	const FLATTER       ; $2a
 	const LEER          ; $2b
@@ -438,6 +438,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_PSYCHIC_FANGS      ; (Psycho Cut move ID, Psychic Fangs users)
 	const ANIM_ASTONISH           ; (Mega Drain move ID, Astonish users)
 	const ANIM_BRANCH_POKE        ; (Peck move ID, Branch Poke users)
+	const ANIM_POISON_TAIL        ; (Poison Sting move ID, Poison Tail users)
 	const ANIM_POUND              ; (Tackle move ID, Pound users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
