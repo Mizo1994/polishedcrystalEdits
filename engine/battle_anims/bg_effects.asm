@@ -1658,9 +1658,8 @@ BattleBGEffect_FloatMon:
 	inc [hl]
 	ld d, 5
 	farcall Cosine
-	ld e, a
-	ld a, 5
-	sub e
+	cpl
+	add 5 + 1 ; a = 5 - a
 	ld e, a ; 0 to 10 pixels
 	call BGEffect_CheckBattleTurn
 	jr z, .foe
@@ -2863,7 +2862,7 @@ BattleBGEffect_GreenOverlay:
 	sub b
 	ld b, l
 	pop hl
-	ld [hl], b
+	ld [hl], b ; no-optimize *hl++|*hl-- = b|c|d|e (a is the high byte)
 	inc hl
 	ld [hli], a
 	pop bc
@@ -2966,11 +2965,10 @@ BattleBGEffect_NightOverlay:
 	push af
 	; dim green by up to 3/4, or 3/8 with NIGHT_OVERLAY_KEEP_GREEN_F
 	ld a, l
+	xor h
 	and %11100000
-	ld b, a
-	ld a, h
-	and %11
-	or b
+	xor h
+	and %11100011
 	swap a
 	rrca
 	ld h, a ; green
@@ -3013,7 +3011,7 @@ BattleBGEffect_NightOverlay:
 	or h
 	ld b, l
 	pop hl
-	ld [hl], b
+	ld [hl], b ; no-optimize *hl++|*hl-- = b|c|d|e (a is the high byte)
 	inc hl
 	ld [hli], a
 	pop bc
@@ -3173,11 +3171,10 @@ BattleBGEffect_HeatOverlay:
 	push af
 	; dim green just as much, and leave red alone
 	ld a, l
+	xor h
 	and %11100000
-	ld b, a
-	ld a, h
-	and %11
-	or b
+	xor h
+	and %11100011
 	swap a
 	rrca
 	ld h, a ; green
@@ -3188,11 +3185,9 @@ BattleBGEffect_HeatOverlay:
 	swap a
 	rlca
 	ld h, a
+	xor l
 	and %11100000
-	ld b, a
-	ld a, l
-	and %11111
-	or b
+	xor l
 	ld b, a
 	ld a, h
 	and %11
@@ -3200,7 +3195,7 @@ BattleBGEffect_HeatOverlay:
 	pop af
 	or h
 	pop hl
-	ld [hl], b
+	ld [hl], b ; no-optimize *hl++|*hl-- = b|c|d|e (a is the high byte)
 	inc hl
 	ld [hli], a
 	pop bc
@@ -3265,11 +3260,10 @@ BattleBGEffect_BlueFlashes:
 	and %1111100
 	push af
 	ld a, l
+	xor h
 	and %11100000
-	ld b, a
-	ld a, h
-	and %11
-	or b
+	xor h
+	and %11100011
 	swap a
 	rrca
 	ld h, a ; green
@@ -3300,7 +3294,7 @@ BattleBGEffect_BlueFlashes:
 	pop af
 	or h
 	pop hl
-	ld [hl], b
+	ld [hl], b ; no-optimize *hl++|*hl-- = b|c|d|e (a is the high byte)
 	inc hl
 	ld [hli], a
 	pop bc

@@ -590,7 +590,7 @@ CheckCrystalBoltUsesAttack:
 	push af
 	call GetUserMonAttr
 	pop af
-	ld b, [hl]
+	ld b, [hl] ; no-optimize b|c|d|e = *hl++|*hl-- (a is the factor)
 	inc hl
 	ld c, [hl]
 	ld hl, 0

@@ -17,7 +17,7 @@ StrengthSapEffect:
 	jr z, .got_level
 	ld a, [wPlayerAtkLevel]
 .got_level
-	cp 1
+	cp 1 ; no-optimize a == 1 (preserve value)
 	jr z, .lower_attack ; same
 
 	; Get the target's Attack with its stat changes, before lowering it

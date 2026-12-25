@@ -1315,3 +1315,50 @@ BattleAnimSub3_MushroomAbsorb:
 	anim_wait 8
 	anim_loop 3, .loop
 	anim_ret
+
+BattleAnim3_Pluck:
+	; Bug Bite's slot for Pluck users: the same flurry as Bug Bite, then feathers and
+	; debris burst loose from the target
+	anim_2gfx ANIM_GFX_ROCKS, ANIM_GFX_HIT
+	; keep the user in place as objects, since it shares lines with the target
+	anim_battlergfx_2row
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $1, $0
+	anim_wait 6
+.loop
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+	anim_sound 0, 1, SFX_BITE
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 140, 44, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $5c
+	anim_wait 4
+	anim_sound 0, 1, SFX_BITE
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 124, 60, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $d0
+	anim_wait 4
+	anim_sound 0, 1, SFX_BITE
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 140, 60, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $e8
+	anim_wait 4
+	anim_sound 0, 1, SFX_BITE
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 124, 44, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $50
+	anim_wait 4
+	anim_loop 3, .loop
+	anim_wait 6
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
+	anim_wait 4
+	anim_clearobjs
+	anim_wait 1
+	; loading all three graphics at once would overwrite the font
+	anim_2gfx ANIM_GFX_ROCKS, ANIM_GFX_MISC
+	anim_sound 0, 1, SFX_BITE
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $d0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $50
+	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $26
+	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $3a
+	anim_wait 4
+	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $20
+	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $0
+	anim_wait 48
+	anim_ret

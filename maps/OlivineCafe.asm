@@ -144,9 +144,7 @@ OlivineCafeUpdateTouristAsm:
 	ld a, NUM_OLIVINE_CAFE_TOURISTS - 1
 	call RandomRange
 	cp b
-	jr c, .store
-	inc a
-.store
+	sbc -1 ; a++ if not carry
 	ld [wOlivineCafeTourist], a ; also clears the battled bit
 .set_sprite
 	call OlivineCafeGetTouristEntry
@@ -231,12 +229,11 @@ OlivineCafeLoadTouristAsm:
 	ld [wOtherTrainerID], a
 	push hl
 	eventflagcheck EVENT_BEAT_ELITE_FOUR
-	pop hl
 	jr z, .before_e4
-	ld a, [wOtherTrainerID]
-	inc a
-	ld [wOtherTrainerID], a
+	ld hl, wOtherTrainerID
+	inc [hl]
 .before_e4
+	pop hl
 	inc hl
 	ld a, [hli]
 	ld [wWinTextPointer], a

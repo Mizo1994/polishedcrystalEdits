@@ -112,16 +112,13 @@ RematchPlayerCall:
 	ld de, REMATCH_PREFERRED_DAYS
 	add hl, de
 	call GetWeekday
+	ld b, REMATCH_PREFERRED_DAY_CHANCE
 	cp [hl]
-	jr z, .preferred
+	jr z, RematchRollCall
 	inc hl
 	cp [hl]
-	jr z, .preferred
+	jr z, RematchRollCall
 	ld b, REMATCH_OTHER_DAY_CHANCE
-	jr RematchRollCall
-
-.preferred
-	ld b, REMATCH_PREFERRED_DAY_CHANCE
 	jr RematchRollCall
 
 RematchIncomingCall:

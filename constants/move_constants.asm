@@ -215,7 +215,7 @@
 	const SWAGGER       ; $cf
 	const SHELL_SMASH   ; $d0 (Grudge for GrudgeUsers)
 	const SPARK         ; $d1
-	const BUG_BITE      ; $d2 (Flip Turn for FlipTurnUsers)
+	const BUG_BITE      ; $d2 (Flip Turn for FlipTurnUsers, Pluck for PluckUsers)
 	const STEEL_WING_PSYSHIELD_BASH    ; $d3
 	const MEAN_LOOK_SPIDER_WEB ; $d4 (Spider Web for the Spinarak line)
 	const ATTRACT       ; $d5
@@ -464,6 +464,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_BULLET_SEED        ; (Magnitude move ID, Bullet Seed users)
 	const ANIM_SCALE_SHOT         ; (Razor Leaf move ID, Scale Shot users)
 	const ANIM_GRAVEL_STORM       ; (Venoshock move ID, Gravel Storm users)
+	const ANIM_PLUCK              ; (Bug Bite move ID, Pluck users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10f
