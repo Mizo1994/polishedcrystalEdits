@@ -166,7 +166,7 @@ PikachuSignatureMoves:
 	db 0
 
 GiveWildEggMoves:
-; Wild Pokémon have a 10% chance to know one of their egg moves.
+; Wild Pokémon have a 15% chance to know one of their egg moves.
 ; Evolved species use their base form's egg moves (see EggSpeciesMovesPointers).
 ; Egg moves fill empty move slots first; if all four are taken, the oldest
 ; move is shifted out, like moves inherited through breeding.
@@ -174,11 +174,11 @@ GiveWildEggMoves:
 	cp BATTLETYPE_TUTORIAL
 	ret z
 
-	ld a, 10
+	ld a, 20
 	call BattleRandomRange
-	and a
-	ret nz ; 90%: no egg move
-	ld d, 1 ; 10%: one egg move
+	cp 3
+	ret nc ; 17/20 = 85%: no egg move
+	ld d, 1 ; 3/20 = 15%: one egg move
 
 	; hl = egg move list (after its species/form header)
 	push de
