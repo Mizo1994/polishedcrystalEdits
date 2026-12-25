@@ -25,6 +25,7 @@ INCLUDE "engine/events/eusine.asm"
 SECTION "Extra Starter", ROMX
 
 INCLUDE "engine/events/extra_starter.asm"
+INCLUDE "engine/events/rival_starters.asm"
 
 
 SECTION "bank2", ROMX

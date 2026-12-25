@@ -358,15 +358,7 @@ ElmsLab_LyraAndRivalPickStarters:
 	applymovement ELMSLAB_LYRA, LyraPicksChikoritaMovement
 	pause 15
 	disappear ELMSLAB_POKE_BALL3
-	opentext
-	getmonname CHIKORITA, STRING_BUFFER_3
-	writetext LyraReceivedStarterText
-	playsound SFX_CAUGHT_MON
-	waitsfx
-	promptbutton
-	writetext LyraNicknamedChikoritaText
-	waitbutton
-	closetext
+	scall ElmsLab_LyraReceivesStarter
 	applymovement ELMSLAB_LYRA, LyraAfterChikoritaMovement
 	sjump .RivalLoop
 
@@ -377,15 +369,7 @@ ElmsLab_LyraAndRivalPickStarters:
 	applymovement ELMSLAB_LYRA, LyraPicksCyndaquilMovement
 	pause 15
 	disappear ELMSLAB_POKE_BALL1
-	opentext
-	getmonname CYNDAQUIL, STRING_BUFFER_3
-	writetext LyraReceivedStarterText
-	playsound SFX_CAUGHT_MON
-	waitsfx
-	promptbutton
-	writetext LyraNicknamedCyndaquilText
-	waitbutton
-	closetext
+	scall ElmsLab_LyraReceivesStarter
 	applymovement ELMSLAB_LYRA, LyraAfterCyndaquilMovement
 	sjump .RivalLoop
 
@@ -396,15 +380,7 @@ ElmsLab_LyraAndRivalPickStarters:
 	applymovement ELMSLAB_LYRA, LyraPicksTotodileMovement
 	pause 15
 	disappear ELMSLAB_POKE_BALL2
-	opentext
-	getmonname TOTODILE, STRING_BUFFER_3
-	writetext LyraReceivedStarterText
-	playsound SFX_CAUGHT_MON
-	waitsfx
-	promptbutton
-	writetext LyraNicknamedTotodileText
-	waitbutton
-	closetext
+	scall ElmsLab_LyraReceivesStarter
 	applymovement ELMSLAB_LYRA, LyraAfterTotodileMovement
 	; fallthrough
 
@@ -427,6 +403,18 @@ ElmsLab_LyraAndRivalPickStarters:
 	checkevent EVENT_TOTODILE_POKEBALL_IN_ELMS_LAB
 	iftrue .RivalLoop
 	; the rival has Totodile when neither rival flag is set
+	end
+
+ElmsLab_LyraReceivesStarter:
+	special GetLyraStarter
+	opentext
+	writetext LyraReceivedStarterText
+	playsound SFX_CAUGHT_MON
+	waitsfx
+	promptbutton
+	writetext LyraNicknamedStarterText
+	waitbutton
+	closetext
 	end
 
 ElmDirectionsScript:
@@ -1833,24 +1821,13 @@ LyraReceivedStarterText:
 	text "!"
 	done
 
-LyraNicknamedChikoritaText:
+LyraNicknamedStarterText:
 	text "Lyra: It's so"
 	line "cute! I'll nick-"
-	cont "name it Chicory!"
+	cont "name it "
+	text_ram wStringBuffer4
+	text "!"
 	done
-
-LyraNicknamedCyndaquilText:
-	text "Lyra: It's so"
-	line "cute! I'll nick-"
-	cont "name it Cinder!"
-	done
-
-LyraNicknamedTotodileText:
-	text "Lyra: It's so"
-	line "cute! I'll nick-"
-	cont "name it Toto!"
-	done
-
 
 ElmsLabLyraChallengeText:
 	text "Lyra: <PLAYER>!"

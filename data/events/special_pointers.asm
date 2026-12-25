@@ -190,5 +190,9 @@ SpecialsPointers::
 	add_special ExtraStarterPokepic
 	add_special GiveExtraStarter
 
+; the starters taken by the rival and Lyra
+	add_special GetRivalStarter
+	add_special GetLyraStarter
+
 ; the stylist
 	add_special Special_ChangePlayerLook

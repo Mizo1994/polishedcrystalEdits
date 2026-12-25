@@ -2098,9 +2098,18 @@ endr
 Script_giveegg:
 ; return 0 in hScriptVar if no room in party or box
 ; return 1 if sent to party, return 2 if sent to box
-	call GetScriptByte
+	call GetScriptWordDE
+	ld a, e
+	and a
+	assert USE_SCRIPT_VAR == 0
+	jr nz, .got_mon
+	ldh a, [hScriptVar]
+	or IS_EGG_MASK
+	ld d, a
+	ldh a, [hScriptVar+1]
+.got_mon
 	ld [wCurPartySpecies], a
-	call GetScriptByte
+	ld a, d
 	ld [wCurForm], a
 	xor a
 	ld [wCurItem], a

@@ -242,23 +242,8 @@ LyraPhoneScript2:
 	end
 
 .LyrasEgg:
-	checkevent EVENT_LYRA_GOT_CYNDAQUIL
-	iftruefwd .lyrasegg_totodile
-	checkevent EVENT_LYRA_GOT_TOTODILE
-	iftruefwd .lyrasegg_chikorita
-	getstring .Chicory, STRING_BUFFER_4
-	sjumpfwd .lyrasegg_end
-.lyrasegg_totodile
-	getstring .Cinder, STRING_BUFFER_4
-	sjumpfwd .lyrasegg_end
-.lyrasegg_chikorita:
-	getstring .Toto, STRING_BUFFER_4
-.lyrasegg_end
+	special GetLyraStarter
 	farwritetext LyraPhoneSpecialText_LyrasEgg
 	setevent EVENT_LYRA_GAVE_AWAY_EGG
 	specialphonecall SPECIALCALL_NONE
 	end
-
-.Chicory: db "Chicory@"
-.Cinder:  db "Cinder@"
-.Toto:    db "Toto@"

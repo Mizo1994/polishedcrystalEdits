@@ -174,6 +174,8 @@ ResetWRAM:
 	call Random
 	ld [wSecretID + 1], a
 
+	farcall RollRivalTeams
+
 	xor a
 	ld [wPartyCount], a
 	ld [wMonStatusFlags], a
