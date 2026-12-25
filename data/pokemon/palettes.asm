@@ -1208,7 +1208,7 @@ endc
 
 BackpicPalettes: ; see GetMonBackpicPalettePointer
 if DEF(MONOCHROME)
-rept 4
+rept 3
 	MONOCHROME_RGB_TWO
 	MONOCHROME_RGB_TWO
 endr
@@ -1216,9 +1216,6 @@ else
 LittenBackpicPalettes:
 INCLUDE "gfx/pokemon/litten/back_normal.pal"
 INCLUDE "gfx/pokemon/litten/back_shiny.pal"
-MawileBackpicPalettes:
-INCLUDE "gfx/pokemon/mawile/back_normal.pal"
-INCLUDE "gfx/pokemon/mawile/back_shiny.pal"
 MetagrossBackpicPalettes:
 INCLUDE "gfx/pokemon/metagross/back_normal.pal"
 INCLUDE "gfx/pokemon/metagross/back_shiny.pal"
@@ -1259,4 +1256,10 @@ MiniPalettes:
 	RGB 31, 06, 08
 .End:
 	assert_table_length 5
+
+MawileMiniPalettes: ; see UseMiniPalettePointer
+	RGB 31, 28, 12
+	RGB 12, 12, 12
+	RGB 31, 25, 08
+	RGB 16, 11, 25
 endc

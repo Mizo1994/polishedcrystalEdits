@@ -622,7 +622,6 @@ ENDM
 
 .BackpicPalettePointers:
 	backpic_palette LittenPalettes, LittenBackpicPalettes
-	backpic_palette MawilePalettes, MawileBackpicPalettes
 	backpic_palette MetagrossPalettes, MetagrossBackpicPalettes
 	backpic_palette DrampaPalettes, DrampaBackpicPalettes
 	dw 0
@@ -824,7 +823,7 @@ if !DEF(MONOCHROME)
 	ret
 
 .not_in_table
-; Mawile's mini uses the same colors as its back pic.
+; Mawile's mini has its own colors too.
 	ld a, l
 	sub LOW(MawilePalettes)
 	ld e, a
@@ -834,7 +833,7 @@ if !DEF(MONOCHROME)
 	ld a, e
 	cp 2 * 2 colors ; normal and shiny
 	jr nc, .done
-	ld hl, MawileBackpicPalettes
+	ld hl, MawileMiniPalettes
 	jr .got_table
 else
 	ret
