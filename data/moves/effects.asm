@@ -2694,7 +2694,7 @@ FakeOut:
 	endmove
 
 ToxicThreadEffect:
-; Scary Face's slot for Toxic Thread users (see AdjustBattleMoveType): sharply
+; PoisonPowder's slot for Toxic Thread users (see AdjustBattleMoveType): sharply
 ; lowers the target's Speed like String Shot, then poisons it.
 	checkobedience
 	usedmovetext

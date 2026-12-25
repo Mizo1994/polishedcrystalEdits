@@ -1,6 +1,7 @@
 ; PoisonPowder is a shared move slot: Poison Gas (Poison, 90% accurate, not a
 ; powder move, so Grass types, Overcoat and Safety Goggles don't block it) for
-; these Pokemon, PoisonPowder for everyone else.
+; these Pokemon, Toxic Thread for some (see toxic_thread_users.asm), and
+; PoisonPowder for everyone else.
 
 PoisonGasUsers:
 	dp EKANS

@@ -579,8 +579,8 @@ AdjustBattleMoveType:
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	call z, .RagingBull
 	ld a, [wNamedObjectIndex]
-	cp SCARY_FACE_STRING_SHOT
-	call z, .ToxicThread
+	cp POISONPOWDER_POISON_GAS
+	call z, .ToxicThread ; may change bc
 	ld a, [wNamedObjectIndex]
 	cp ROAR_SPELLBIND
 	call z, .Spellbind ; may change bc
@@ -854,8 +854,9 @@ AdjustBattleMoveType:
 	ret
 
 .ToxicThread:
-; Scary Face's slot is Toxic Thread for ToxicThreadUsers: it sharply lowers
-; the target's Speed and also poisons it. Preserves bc.
+; PoisonPowder's slot is Toxic Thread for ToxicThreadUsers: it sharply lowers
+; the target's Speed and also poisons it.
+	call .GetCaster
 	push bc
 	ld hl, ToxicThreadUsers
 	call GetSpeciesAndFormIndexFromHL ; clobbers bc
@@ -1461,9 +1462,6 @@ MoveStatVariants:
 	db SCARY_FACE_STRING_SHOT
 	dw StringShotUsers
 	db BUG, 95
-	db SCARY_FACE_STRING_SHOT
-	dw ToxicThreadUsers
-	db POISON, 100
 	db ROAR_SPELLBIND
 	dw SpellbindUsers
 	db PSYCHIC, 100
@@ -1656,6 +1654,9 @@ MoveStatVariants:
 	db POISONPOWDER_POISON_GAS
 	dw PoisonGasUsers
 	db POISON, 90
+	db POISONPOWDER_POISON_GAS
+	dw ToxicThreadUsers
+	db POISON, 100
 	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	dw SilverWindUsers
 	db BUG, 0
@@ -2955,9 +2956,9 @@ CheckUserMoveIsWindVariant::
 
 CheckUserMoveIsPowder::
 ; Carry if the user's current move is a powder move. Sing is Spore (a powder
-; move) for the Pokemon in SporeUsers. PoisonPowder is Poison Gas (not a powder
-; move) for the Pokemon in PoisonGasUsers. Thunder Wave is Stun Spore (a powder
-; move) for the Pokemon in StunSporeUsers. Preserves bc, de and hl.
+; move) for the Pokemon in SporeUsers. PoisonPowder is Poison Gas or Toxic Thread
+; (not powder moves) for the Pokemon in PoisonGasUsers and ToxicThreadUsers.
+; Thunder Wave is Stun Spore (a powder move) for the Pokemon in StunSporeUsers. Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
@@ -2980,8 +2981,14 @@ CheckUserMoveIsPowder::
 
 .poisonpowder
 	call CheckUserMoveIsSound.GetUserSpecies
+	push bc
 	ld hl, PoisonGasUsers
+	call GetSpeciesAndFormIndexFromHL ; clobbers bc
+	pop bc
+	jr c, .no_powder
+	ld hl, ToxicThreadUsers
 	call GetSpeciesAndFormIndexFromHL
+.no_powder
 	ccf
 	jr .done
 
@@ -3494,8 +3501,6 @@ MoveNameVariants:
 	dw FocusPunchUsers, .FocusPunch
 	db SCARY_FACE_STRING_SHOT
 	dw StringShotUsers, .StringShot
-	db SCARY_FACE_STRING_SHOT
-	dw ToxicThreadUsers, .ToxicThread
 	db MEAN_LOOK_SPIDER_WEB
 	dw SpiderWebUsers, .SpiderWeb
 	db OVERHEAT_LEAF_DRACO
@@ -3632,6 +3637,8 @@ MoveNameVariants:
 	dw TwinBeamUsers, .TwinBeam
 	db POISONPOWDER_POISON_GAS
 	dw PoisonGasUsers, .PoisonGas
+	db POISONPOWDER_POISON_GAS
+	dw ToxicThreadUsers, .ToxicThread
 	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	dw SilverWindUsers, .SilverWind
 	db ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
@@ -4189,12 +4196,6 @@ GetAncientPowerFormIndex::
 	ld hl, SilverWindUsers
 	jr GetListMovesFormIndex
 
-GetScaryFaceFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Scary Face/String Shot,
-; 1 Toxic Thread.
-	ld hl, ToxicThreadUsers
-	jr GetListMovesFormIndex
-
 GetCeaselessEdgeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Ceaseless Edge, 1 Stone Axe,
 ; 2 Focus Punch.
@@ -4226,7 +4227,12 @@ GetMudSlapFormIndex::
 	jr GetListMovesFormIndex
 
 GetPoisonPowderFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 PoisonPowder, 1 Poison Gas.
+; Uses wListMovesSpecies/Form. Returns a = 0 PoisonPowder, 1 Poison Gas,
+; 2 Toxic Thread.
+	ld hl, ToxicThreadUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
 	ld hl, PoisonGasUsers
 	jr GetListMovesFormIndex
 
@@ -4773,15 +4779,9 @@ CheckBattleAnimSubstitution::
 	jp .check_species_list
 .not_ceaseless_edge
 	cp SCARY_FACE_STRING_SHOT
-	jr nz, .not_scary_face
-	; Scary Face's slot is String Shot or Toxic Thread
-	ld de, ANIM_TOXIC_THREAD
-	ld hl, ToxicThreadUsers
-	call .check_species_list
 	ld de, ANIM_STRING_SHOT
 	ld hl, StringShotUsers
-	jp .check_species_list
-.not_scary_face
+	jp z, .check_species_list
 	cp AMNESIA
 	ld de, ANIM_SPELL_WARD
 	ld hl, SpellbindUsers
@@ -5145,9 +5145,15 @@ CheckBattleAnimSubstitution::
 	ld hl, TwinBeamUsers
 	jp z, .check_species_list
 	cp POISONPOWDER_POISON_GAS
+	jr nz, .not_poisonpowder
+	; PoisonPowder's slot is Poison Gas or Toxic Thread
 	ld de, ANIM_POISON_GAS
 	ld hl, PoisonGasUsers
-	jp z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_TOXIC_THREAD
+	ld hl, ToxicThreadUsers
+	jp .check_species_list
+.not_poisonpowder
 	cp ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	jr nz, .not_ancientpower
 	ld de, ANIM_SILVER_WIND

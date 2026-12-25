@@ -381,6 +381,7 @@ endc
 	learnset 19, MYSTIC_FIRE ; Electroweb
 	learnset 20, FOCUS_ENERGY
 	learnset 22, FELL_STINGER
+	learnset 23, POISONPOWDER_POISON_GAS ; Toxic Thread
 	learnset 24, POISON_JAB
 	learnset 26, FEINT_ATTACK ; Assurance → similar move
 	learnset 29, TOXIC_SPIKES
@@ -5027,6 +5028,7 @@ endc
 	learnset 1, WRAP ; Constrict → similar move
 	learnset 5, ABSORB
 	learnset 8, THUNDER_WAVE_GLARE_STUN_SPORE ; Infestation → new move
+	learnset 9, POISONPOWDER_POISON_GAS ; Toxic Thread
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, MEAN_LOOK_SPIDER_WEB ; Spider Web
 	learnset 14, GROWTH_WORK_UP ; Shadow Sneak → event move
@@ -5056,6 +5058,7 @@ endc
 	learnset 1, WRAP ; Constrict → similar move
 	learnset 5, ABSORB
 	learnset 8, THUNDER_WAVE_GLARE_STUN_SPORE ; Infestation → new move
+	learnset 9, POISONPOWDER_POISON_GAS ; Toxic Thread
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, MEAN_LOOK_SPIDER_WEB ; Spider Web
 	learnset 15, SEISMIC_TOSS_NIGHT_SHADE
@@ -10211,6 +10214,7 @@ endc
 	learnset 1, MEAN_LOOK_SPIDER_WEB
 	learnset 4, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 7, SCREECH
+	learnset 9, POISONPOWDER_POISON_GAS ; Toxic Thread
 	learnset 11, FIRE_SPIN_INFESTATION ; new move
 	learnset 14, THUNDERPUNCH_THUNDER_FANG
 	learnset 16, MYSTIC_FIRE ; Electroweb
@@ -10230,6 +10234,7 @@ endc
 	learnset 1, MEAN_LOOK_SPIDER_WEB
 	learnset 1, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 1, SCREECH
+	learnset 1, POISONPOWDER_POISON_GAS ; Toxic Thread
 	learnset 1, THUNDERPUNCH_THUNDER_FANG
 	learnset 1, DOUBLE_SLAP_PIN_MISSILE
 	learnset 1, DISABLE
@@ -10627,6 +10632,7 @@ endc
 	learnset 15, PROTECT
 	learnset 19, POISON_FANG
 	learnset 22, BUG_BITE
+	learnset 24, POISONPOWDER_POISON_GAS ; Toxic Thread
 	learnset 26, VENOSHOCK
 	learnset 29, AGILITY_ROCK_POLISH
 	learnset 33, X_SCISSOR
@@ -10647,6 +10653,7 @@ endc
 	learnset 19, POISON_FANG
 	learnset 21, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 22, BUG_BITE
+	learnset 24, POISONPOWDER_POISON_GAS ; Toxic Thread
 	learnset 28, VENOSHOCK
 	learnset 32, AGILITY_ROCK_POLISH
 	learnset 37, X_SCISSOR
@@ -10667,6 +10674,7 @@ endc
 	learnset 15, PROTECT
 	learnset 19, POISON_FANG
 	learnset 22, BUG_BITE
+	learnset 24, POISONPOWDER_POISON_GAS ; Toxic Thread
 	learnset 28, VENOSHOCK
 	learnset 33, AGILITY_ROCK_POLISH
 	learnset 36, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
