@@ -71,13 +71,13 @@ PlayBattleMusic:
 	ld b, a
 	ld hl, BattleMusic_Legendaries
 	call .loadfromwordarray
-	jr c, .done
+	jp c, .done
 
 	; Are we in the Safari Game?
 	ld a, [wBattleType]
 	cp BATTLETYPE_SAFARI
 	ld e, MUSIC_WILD_BATTLE_GO
-	jr z, .done
+	jp z, .done
 
 	ld hl, BattleMusic_RegionalWilds
 	call .getregionmusicfromarray
@@ -103,6 +103,19 @@ PlayBattleMusic:
 	jr z, .done
 
 .othertrainer
+	farcall IsTravelerBattle
+	ld e, MUSIC_GYM_LEADER_BATTLE_PRISM
+	jr c, .done
+
+	; Everyone battled in the Olivine Cafe gets it too
+	ld a, [wMapGroup]
+	cp GROUP_OLIVINE_CAFE
+	jr nz, .not_olivine_cafe
+	ld a, [wMapNumber]
+	cp MAP_OLIVINE_CAFE
+	jr z, .done
+.not_olivine_cafe
+
 	ld a, [wOtherTrainerClass]
 	ld hl, BattleMusic_Trainers
 	call .loadfromarray
