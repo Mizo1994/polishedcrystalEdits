@@ -170,7 +170,7 @@
 	const SUPER_FANG    ; $a2
 	const SLASH         ; $a3
 	const SUBSTITUTE    ; $a4
-	const GIGA_IMPACT   ; $a5
+	const GIGA_IMPACT   ; $a5 (Hyper Drill for HyperDrillUsers)
 	const SKETCH        ; $a6
 	const DRAIN_PUNCH   ; $a7
 	const THIEF         ; $a8
@@ -439,6 +439,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_DARKEST_LARIAT     ; (Rage move ID, Darkest Lariat users)
 	const ANIM_ASTONISH           ; (Mega Drain move ID, Astonish users)
 	const ANIM_BRANCH_POKE        ; (Peck move ID, Branch Poke users)
+	const ANIM_HYPER_DRILL        ; (Giga Impact move ID, Hyper Drill users)
 	const ANIM_POUND              ; (Tackle move ID, Pound users)
 	const ANIM_BARB_BARRAGE       ; (Infernal Parade move ID, Barb Barrage users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
