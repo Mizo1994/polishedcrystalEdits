@@ -1882,6 +1882,12 @@ wBattleAnimTemp7:: db
 wBattleAnimTempPalette::
 wBattleAnimTemp8:: db
 
+; Object slot that BattleAnim_UpdateOAM_All draws first. 0 unless the last
+; frame ran out of OAM, then the first object whose sprites didn't all fit.
+wBattleAnimOAMStartObject:: db
+; First object cut this frame, or -1.
+wBattleAnimOAMCutObject:: db
+
 wSurfWaveBGEffect:: ds $32
 wBattleAnimsEnd::
 	ds $e

@@ -6057,18 +6057,14 @@ BattleAnimSub_Hail:
 	anim_ret
 
 BattleAnimSub_Sandstorm:
+	; Three sand objects are 39 sprites, all that OAM has room for
 	anim_1gfx ANIM_GFX_POWDER
 	anim_obj ANIM_OBJ_SANDSTORM,  11, 0,   0, 0, $0
 	anim_wait 8
 	anim_obj ANIM_OBJ_SANDSTORM,   9, 0,   0, 0, $1
 	anim_wait 8
 	anim_obj ANIM_OBJ_SANDSTORM,   7, 0,   0, 0, $2
-	anim_1gfx ANIM_GFX_POWDER
-	anim_obj ANIM_OBJ_SANDSTORM,  11, 0,   0, 0, $0
-	anim_wait 8
-	anim_obj ANIM_OBJ_SANDSTORM,   9, 0,   0, 0, $1
-	anim_wait 8
-	anim_obj ANIM_OBJ_SANDSTORM,   7, 0,   0, 0, $2
+	anim_wait 16
 	anim_ret
 
 BattleAnimSub_SandOrMud:

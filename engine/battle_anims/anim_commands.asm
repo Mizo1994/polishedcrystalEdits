@@ -1244,9 +1244,28 @@ BattleAnim_SetOBPals:
 	ret
 
 BattleAnim_UpdateOAM_All:
+; Run every object's frame and write its sprites to OAM.
+; OAM only holds 40 sprites. Objects that don't fit still run their frame, so
+; they keep moving, and the next frame starts drawing from the first object
+; that was cut. Objects past the limit then take turns instead of the same
+; ones staying hidden. While everything fits, drawing always starts from the
+; first object, so the sprite order never changes.
 	xor a
 	ld [wBattleAnimOAMPointerLo], a
+	ld hl, wBattleAnimOAMStartObject
+	ld d, [hl]
+	ld [hl], a ; 0
+	dec a
+	ld [wBattleAnimOAMCutObject], a ; -1: nothing cut yet
+	ld a, d
+	cp NUM_ANIM_OBJECTS
+	jr c, .got_start
+	xor a
+	ld d, a
+.got_start
 	ld hl, wActiveAnimObjects
+	ld bc, BATTLEANIMSTRUCT_LENGTH
+	rst AddNTimes
 	ld e, NUM_ANIM_OBJECTS
 .loop
 	ld a, [hl]
@@ -1260,11 +1279,25 @@ BattleAnim_UpdateOAM_All:
 	call BattleAnimOAMUpdate
 	pop de
 	pop hl
-	ret c
+	jr nc, .next
+	; Some of this object's sprites didn't fit.
+	ld a, [wBattleAnimOAMCutObject]
+	inc a
+	jr nz, .next
+	ld a, d
+	ld [wBattleAnimOAMCutObject], a
+	ld [wBattleAnimOAMStartObject], a
 
 .next
 	ld bc, BATTLEANIMSTRUCT_LENGTH
 	add hl, bc
+	inc d
+	ld a, d
+	cp NUM_ANIM_OBJECTS
+	jr c, .no_wrap
+	ld d, 0
+	ld hl, wActiveAnimObjects
+.no_wrap
 	dec e
 	jr nz, .loop
 	ld a, [wBattleAnimOAMPointerLo]
