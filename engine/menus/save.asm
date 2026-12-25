@@ -562,7 +562,8 @@ LoadPokemonData:
 	ld de, wPokemonData
 	ld bc, wPokemonDataEnd - wPokemonData
 	rst CopyBytes
-	jmp CloseSRAM
+	call CloseSRAM
+	farjp ConvertPartyVikingCleave
 
 VerifyChecksum:
 	ld hl, sGameData
@@ -601,7 +602,8 @@ LoadBackupPokemonData:
 	ld de, wPokemonData
 	ld bc, wPokemonDataEnd - wPokemonData
 	rst CopyBytes
-	jmp CloseSRAM
+	call CloseSRAM
+	farjp ConvertPartyVikingCleave
 
 VerifyBackupChecksum:
 	ld hl, sBackupGameData

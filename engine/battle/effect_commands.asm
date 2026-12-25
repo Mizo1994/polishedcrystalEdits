@@ -2034,6 +2034,8 @@ BattleCommand_checkhit:
 	call GetBattleVar
 	cp EFFECT_ALWAYS_HIT
 	ret z
+	cp EFFECT_VIKING_CLEAVE
+	ret z
 	cp EFFECT_ROAR
 	ret z
 	cp EFFECT_COUNTER
@@ -4402,13 +4404,15 @@ GetStatBoost:
 
 CheckUserIgnoresStatChanges:
 ; Return z if the user ignores the target's stat changes, because of Unaware or
-; because it's using Darkest Lariat. Preserves bc, de and hl.
+; because it's using Darkest Lariat or VikingCleave. Preserves bc, de and hl.
 	call GetTrueUserIgnorableAbility
 	cp UNAWARE
 	ret z
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_DARKEST_LARIAT
+	ret z
+	cp EFFECT_VIKING_CLEAVE
 	ret
 
 ApplyAttackBoosts:

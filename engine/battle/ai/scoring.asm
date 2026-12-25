@@ -320,6 +320,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_DREAM_EATER,       AI_Smart_DreamEater
 	dbw EFFECT_EVASION_UP,        AI_Smart_EvasionUp
 	dbw EFFECT_ALWAYS_HIT,        AI_Smart_AlwaysHit
+	dbw EFFECT_VIKING_CLEAVE,     AI_Smart_AlwaysHit
 	dbw EFFECT_ACCURACY_DOWN,     AI_Smart_AccuracyDown
 	dbw EFFECT_FLASH,             AI_Smart_AccuracyDown
 	dbw EFFECT_HAZE,              AI_Smart_Haze

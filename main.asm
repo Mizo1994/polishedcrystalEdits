@@ -185,6 +185,7 @@ INCLUDE "engine/battle/move_variants.asm"
 SECTION "Move Variant Display", ROMX
 
 INCLUDE "engine/battle/move_variant_display.asm"
+INCLUDE "engine/pokemon/convert_viking_cleave.asm"
 
 
 SECTION "Stealth Rock", ROMX

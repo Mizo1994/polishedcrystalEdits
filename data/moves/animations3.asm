@@ -835,12 +835,26 @@ BattleAnim3_ChillingWater:
 	anim_wait 4
 	anim_ret
 
+BattleAnim3_KowtowCleave:
+	; Rage's slot for Kowtow Cleave users: night falls and a pair of evil eyes opens
+	; over the user, then it cleaves the target with VikingCleave's slash
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_EVIL_EYES
+	anim_1gfx ANIM_GFX_EVIL_EYES
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_wait 28
+	anim_sound 0, 0, SFX_MEAN_LOOK
+	anim_obj ANIM_OBJ_EVIL_EYES, 53, 72, $0
+	anim_wait 72
+	anim_clearobjs
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_wait 24
+	anim_jump BattleAnim3Sub_CleaveImpact
+
 BattleAnim3_VikingCleave:
-	; Gigaton Hammer's slot for VikingCleave users: the user raises a gleaming longsword
+	; Rage's slot for VikingCleave users: the user raises a gleaming longsword
 	; and lunges. In the dark, one huge slash crosses the target, leaving a thin cut that
 	; bursts open a beat later and sprays blood.
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_LONGSWORD
-	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_THROAT_CHOP
 	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_METALLIC
 	anim_2gfx ANIM_GFX_LONGSWORD, ANIM_GFX_SHINE
 	anim_sound 0, 0, SFX_SHINE
@@ -851,6 +865,11 @@ BattleAnim3_VikingCleave:
 	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_DEFAULT
 	anim_clearobjs
 	anim_wait 1 ; let the sword disappear before its graphics are replaced
+	; fallthrough
+BattleAnim3Sub_CleaveImpact:
+	; the user lunges, and one huge slash opens a bleeding cut
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_LONGSWORD
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_THROAT_CHOP
 	anim_2gfx ANIM_GFX_VIKING_CLEAVE, ANIM_GFX_MISC_2
 	anim_battlergfx_2row
 	; the lunge; the target shares a row with the user, so it is kept in place as objects

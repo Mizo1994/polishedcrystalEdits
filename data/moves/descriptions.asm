@@ -1154,8 +1154,8 @@ RockWreckerDescription:
 	done
 
 VikingCleaveDescription:
-	text "A heavy longsword"
-	next "slash. No repeats."
+	text "Can't miss. Ignores"
+	next "foe's stat changes."
 	done
 
 BloodMoonDescription:
