@@ -104,6 +104,7 @@ INCLUDE "data/pokemon/coaching_users.asm"
 INCLUDE "data/pokemon/chilly_reception_users.asm"
 INCLUDE "data/pokemon/fairy_dust_users.asm"
 INCLUDE "data/pokemon/powder_dust_users.asm"
+INCLUDE "data/pokemon/defog_users.asm"
 INCLUDE "data/pokemon/stun_spore_users.asm"
 INCLUDE "data/pokemon/pin_missile_users.asm"
 INCLUDE "data/pokemon/grudge_users.asm"
@@ -764,6 +765,8 @@ AdjustBattleMoveType:
 	dw .Coaching
 	db TAUNT
 	dw .PowderDust
+	db MINIMIZE
+	dw .Defog
 	db SMOKESCREEN_FLASH
 	dw .Flash
 	db DOUBLE_SLAP_PIN_MISSILE
@@ -1175,6 +1178,24 @@ AdjustBattleMoveType:
 ; Sticky Web's slot used as Mycelium Trap: absorbs HP now and for a few turns.
 	push de
 	lb de, EFFECT_MYCELIUM_TRAP, 0
+	jmp .SetEffect
+
+.Defog:
+; Minimize's slot used as Defog: a damaging move that lowers evasion and clears
+; hazards and screens. It's special unless the physical/special split is off.
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], DEFOG_POWER
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVarAddr
+	ld [hl], SPECIAL
+	ld a, [wInitialOptions]
+	bit PSS_OPT, a
+	jr nz, .got_defog_category
+	ld [hl], PHYSICAL
+.got_defog_category
+	lb de, EFFECT_DEFOG, 100
 	jmp .SetEffect
 
 .Flash:
@@ -2139,6 +2160,9 @@ MoveStatVariants:
 	db TAUNT
 	dw PowderDustUsers
 	db BUG, 100
+	db MINIMIZE
+	dw DefogUsers
+	db FLYING, 0
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers
 	db GRASS, 90
@@ -3363,7 +3387,8 @@ GetTempMonMoveCategory::
 ; users' Head Smash, physical for Spirit Break users' Mystic Fire, Throat Chop users'
 ; Octazooka, Astonish users' Mega Drain and Barb Barrage users' Infernal Parade.
 ; Blood Moon and Hydra Blast (Gigaton Hammer's slot) are special unless the
-; physical/special split is off.
+; physical/special split is off, and so is Defog (Minimize's slot), which is
+; physical then.
 ; Preserves everything except a.
 	push bc
 	push de
@@ -3373,6 +3398,8 @@ GetTempMonMoveCategory::
 	jr z, .gigaton_hammer
 	cp MEGA_DRAIN
 	jr z, .mega_drain
+	cp MINIMIZE
+	jr z, .minimize
 	ld e, SPECIAL
 	cp SEISMIC_TOSS_NIGHT_SHADE
 	jr z, .check
@@ -3424,6 +3451,16 @@ GetTempMonMoveCategory::
 	ld e, PHYSICAL
 	jr .variant_category
 
+.minimize
+	call GetTempMonMoveVariant
+	jr nc, .keep
+	ld e, SPECIAL
+	ld a, [wInitialOptions]
+	bit PSS_OPT, a
+	jr nz, .variant_category
+	ld e, PHYSICAL
+	jr .variant_category
+
 .gigaton_hammer
 	call GetTempMonMoveVariant
 	jr nc, .keep
@@ -3438,6 +3475,19 @@ GetTempMonMoveCategory::
 	jr z, .keep
 	ld e, SPECIAL
 	jr .variant_category
+
+GetUserMoveFixedCategory::
+; Like GetMoveFixedCategory, but for the Pokemon whose turn it is: Minimize isn't a
+; status move for Defog users. Works before the move is chosen.
+	cp MINIMIZE
+	jmp nz, GetMoveFixedCategory
+	call CheckUserMoveIsSound.GetUserSpecies
+	ld a, MINIMIZE
+	call GetMoveVariantStats
+	ld a, STATUS
+	ret nc
+	ld a, SPECIAL
+	ret
 
 GetSpiritBreakCategory:
 ; input: a = move
@@ -3848,6 +3898,8 @@ MoveNameVariants:
 	dw FairyDustUsers, .FairyDust
 	db TAUNT
 	dw PowderDustUsers, .PowderDust
+	db MINIMIZE
+	dw DefogUsers, .Defog
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers, .StunSpore
 	db DOUBLE_SLAP_PIN_MISSILE
@@ -4077,6 +4129,7 @@ MoveNameVariants.Coaching:    db "Coaching@"
 MoveNameVariants.ChillyReception: db "ChillyRecept@"
 MoveNameVariants.FairyDust:   db "Fairy Dust@"
 MoveNameVariants.PowderDust:  db "Powder Dust@"
+MoveNameVariants.Defog:       db "Defog@"
 MoveNameVariants.StunSpore:   db "Stun Spore@"
 MoveNameVariants.PinMissile:  db "Pin Missile@"
 MoveNameVariants.TailSlap:    db "Tail Slap@"
@@ -4617,6 +4670,11 @@ GetTauntFormIndex::
 	ld hl, PowderDustUsers
 	jmp GetListMovesFormIndex
 
+GetMinimizeFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Minimize, 1 Defog.
+	ld hl, DefogUsers
+	jmp GetListMovesFormIndex
+
 GetSmokescreenFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Smokescreen, 1 Flash.
 	ld hl, FlashUsers
@@ -4886,6 +4944,12 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_MYCELIUM_TRAP
 	jr .check_effect
 .not_sticky_web
+	cp MINIMIZE
+	jr nz, .not_minimize
+	ld b, EFFECT_DEFOG
+	ld de, ANIM_DEFOG
+	jr .check_effect
+.not_minimize
 	cp GROWL
 	jr nz, .not_growl
 	ld b, EFFECT_NOBLE_ROAR

@@ -112,7 +112,7 @@
 	const DOUBLE_TEAM   ; $68
 	const FRESH_SNACK_RECOVER       ; $69
 	const ROCK_BLAST    ; $6a
-	const MINIMIZE      ; $6b
+	const MINIMIZE      ; $6b (Defog for DefogUsers)
 	const SMOKESCREEN_FLASH ; $6c (Flash for Flash users)
 	const PSYCHO_CUT ; $6d (Psychic Fangs for PsychicFangsUsers)
 	const AQUA_TAIL     ; $6e
@@ -468,6 +468,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_DRAGON_HAMMER      ; (Drill Peck move ID, Dragon Hammer users)
 	const ANIM_GRAVEL_STORM       ; (Venoshock move ID, Gravel Storm users)
 	const ANIM_PLUCK              ; (Bug Bite move ID, Pluck users)
+	const ANIM_DEFOG              ; (Minimize move ID, Defog users)
 	const ANIM_MORTAL_SPIN        ; (Wrap move ID, Mortal Spin users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 

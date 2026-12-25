@@ -2030,6 +2030,8 @@ BattleCommand_checkhit:
 	ret z
 	cp EFFECT_ROAR
 	ret z
+	cp EFFECT_DEFOG
+	ret z
 	cp EFFECT_COUNTER
 	ret z
 	ld a, BATTLE_VARS_MOVE_ANIM

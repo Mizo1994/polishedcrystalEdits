@@ -6014,7 +6014,7 @@ CheckUsableMove:
 	add hl, bc
 	ld a, [hl]
 	push bc
-	call GetMoveFixedCategory
+	farcall GetUserMoveFixedCategory
 	pop bc
 	cp STATUS
 	ld a, 4
@@ -6054,7 +6054,7 @@ CheckUsableMove:
 	add hl, bc
 	ld a, [hl]
 	push bc
-	call GetMoveFixedCategory
+	farcall GetUserMoveFixedCategory
 	pop bc
 	cp STATUS
 	ld a, 7
