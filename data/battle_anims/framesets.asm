@@ -549,6 +549,10 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_1B,  8
 	; Night Slash's drops of blood (see BLOOD_DROP_FRAME)
 	battleoamframe BATTLEANIMOAMSET_E0,  8
+	; Apple Acid's apple (see SQUISHED_APPLE_FRAME)
+	battleoamframe BATTLEANIMOAMSET_A3,  8
+	battleoamframe BATTLEANIMOAMSET_SQUISHED_APPLE_1,  8
+	battleoamframe BATTLEANIMOAMSET_SQUISHED_APPLE_2,  8
 
 .Frameset_SmallRockStarHeart:
 	battleoamframe BATTLEANIMOAMSET_0F,  8

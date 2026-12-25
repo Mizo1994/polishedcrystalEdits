@@ -139,8 +139,8 @@ AnimObjGFX:
 	battleanimgfx2 16, AnimObjBranchGFX
 	battleanimgfx2 16, AnimObjHyperDrillGFX
 	battleanimgfx2 16, AnimObjAirSlashGFX
-	battleanimgfx2 16, AnimObjAppleGFX
-	battleanimgfx2  4, AnimObjTartAppleGFX
+	battleanimgfx2 46, AnimObjAppleGFX
+	battleanimgfx2  4, AnimObjSmallAppleGFX
 	assert_table_length NUM_ANIM_GFX + 1
 
 AnimBallObjGFX:

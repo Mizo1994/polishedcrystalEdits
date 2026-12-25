@@ -159,6 +159,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_Glaive
 	dw BattleAnimFunction_AirSlash
 	dw BattleAnimFunction_GravApple
+	dw BattleAnimFunction_SquishedApple
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -6345,27 +6346,90 @@ BattleAnimFunction_AirSlash:
 	dec [hl]
 	ret
 
+DEF GRAV_APPLE_START_SPEED  EQU 8 ; quarters of a pixel per frame
+DEF GRAV_APPLE_BOUNCE_SPEED EQU 10
+DEF GRAV_APPLE_BOUNCE_TIME  EQU 16 ; frames
+
 BattleAnimFunction_GravApple:
-; Falls faster and faster, then stays where it lands until the animation clears it
-; Obj Param: How far it falls, in pixels
+; Falls faster and faster, bounces off what it hits, then disappears
+; Obj Param: How far it falls, in pixels. It bounces to the right if this is odd,
+; or to the left if it is even
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .init
+	dw .fall
+	dw .bounce
+
+.init
+	call BattleAnim_IncAnonJumptableIndex
 	ld hl, BATTLEANIMSTRUCT_VAR1
 	add hl, bc
-	ld a, [hl]
-	inc [hl]
-	srl a
-	srl a ; 1 pixel per frame faster every 4 frames
-	ld hl, BATTLEANIMSTRUCT_YOFFSET
-	add hl, bc
-	add [hl]
+	ld [hl], GRAV_APPLE_START_SPEED
+.fall
+	call .Move
 	ld d, a
 	ld hl, BATTLEANIMSTRUCT_PARAM
 	add hl, bc
 	ld a, [hl]
 	cp d
-	jr c, .got_offset
-	ld a, d
-.got_offset
+	ret nc
 	ld hl, BATTLEANIMSTRUCT_YOFFSET
 	add hl, bc
 	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], -GRAV_APPLE_BOUNCE_SPEED
+	jmp BattleAnim_IncAnonJumptableIndex
+
+.bounce
+	call .Move
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	cp GRAV_APPLE_BOUNCE_TIME - GRAV_APPLE_BOUNCE_SPEED
+	jmp z, FarDeinitBattleAnimation
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	bit 0, [hl]
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	jr z, .left
+	inc [hl]
 	ret
+
+.left
+	dec [hl]
+	ret
+
+.Move:
+; Moves by the speed in VAR1, which grows by 1. Returns a = the new Y offset.
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	sra a
+	sra a
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	add [hl]
+	ld [hl], a
+	ret
+
+; First frame in .Frameset_BigRockStarHeart (no frameset IDs are left): the whole
+; apple, then half squished, then flat
+DEF SQUISHED_APPLE_FRAME EQU 37
+
+BattleAnimFunction_SquishedApple:
+; Stays in place. anim_incobj squishes it, then lets it swell and squishes it again.
+	ld hl, BATTLEANIMSTRUCT_JUMPTABLE_INDEX
+	add hl, bc
+	ld a, [hl]
+	cp 3
+	jr c, .got_stage
+	; odd stages are half squished, and even ones are flat
+	and 1
+	xor 1
+	inc a
+.got_stage
+	add SQUISHED_APPLE_FRAME
+	jmp BattleAnim_ForceFrame
