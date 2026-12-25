@@ -3,6 +3,6 @@
 ; then the user switches out (see FairyDustEffect). It isn't a field move.
 
 FairyDustUsers:
-	dp PONYTA, GALARIAN_FORM
-	dp RAPIDASH, GALARIAN_FORM
+	dp PONYTA ; both forms
+	dp RAPIDASH ; both forms
 	dw 0
