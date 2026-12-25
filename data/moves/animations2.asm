@@ -4947,35 +4947,6 @@ BattleAnim2_FlowerTrick:
 	anim_wait 56
 	anim_ret
 
-BattleAnim2_KowtowCleave:
-	; Rage's slot for Kowtow Cleave users: night falls and a pair of evil eyes opens
-	; over the user, then it cleaves the target twice with the blade on its head
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_THROAT_CHOP
-	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_EVIL_EYES
-	anim_3gfx ANIM_GFX_CUT, ANIM_GFX_HIT, ANIM_GFX_EVIL_EYES
-	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
-	anim_wait 28
-	anim_sound 0, 0, SFX_MEAN_LOOK
-	anim_obj ANIM_OBJ_EVIL_EYES, 53, 72, $0
-	anim_wait 72
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
-	anim_sound 0, 1, SFX_CUT
-	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 152, 40, $0
-	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 148, 36, $0
-	anim_wait 28
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $4, $0
-	anim_sound 0, 1, SFX_CUT
-	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 116, 40, $0
-	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 120, 36, $0
-	anim_wait 6
-	anim_sound 0, 1, SFX_MEGA_PUNCH
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
-	anim_wait 32
-	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
-	anim_clearobjs
-	anim_wait 24
-	anim_ret
-
 BattleAnim2_ThroatChop:
 	; Octazooka's slot for Throat Chop users: in the dark, like Night Slash, a hand
 	; flies sideways into the target's throat. A red line crosses it and the neck snaps.
