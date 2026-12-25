@@ -1830,6 +1830,11 @@ FlatterDescription:
 	next "sharply ups Sp.Atk"
 	done
 
+ChillyReceptionDescription:
+	text "Starts hail, then"
+	next "switches out."
+	done
+
 CoachingDescription:
 	text "Switch. Ups ally's"
 	next "Atk and Sp.Atk."

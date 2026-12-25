@@ -201,6 +201,7 @@ MoveEffectsPointers:
 	dw LaughingGas
 	dw TwilightNight
 	dw Coaching
+	dw ChillyReception
 	dw DoConfuse ; Dazzle
 	dw ConfuseHit ; Dazzling Gleam
 	dw Flatter

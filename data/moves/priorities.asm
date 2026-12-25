@@ -24,6 +24,7 @@ VariantEffectPriorities:
 	db EFFECT_SPELLBIND, 0        ; Roar's slot
 	db EFFECT_PARTING_SHOT, 0     ; Teleport's slot
 	db EFFECT_COACHING, 0         ; Teleport's slot
+	db EFFECT_CHILLY_RECEPTION, 0 ; Teleport's slot
 	db EFFECT_FIRST_IMPRESSION, 2 ; Fake Out's slot
 	db EFFECT_FOCUS_PUNCH, -3     ; Ceaseless Edge's slot
 	db EFFECT_STORM_FRONT, -6     ; Draining Kiss's slot

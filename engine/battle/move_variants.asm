@@ -95,6 +95,7 @@ INCLUDE "data/pokemon/trailblaze_users.asm"
 INCLUDE "data/pokemon/partner_move_users.asm"
 INCLUDE "data/pokemon/parting_shot_users.asm"
 INCLUDE "data/pokemon/coaching_users.asm"
+INCLUDE "data/pokemon/chilly_reception_users.asm"
 INCLUDE "data/pokemon/stun_spore_users.asm"
 INCLUDE "data/pokemon/pin_missile_users.asm"
 INCLUDE "data/pokemon/grudge_users.asm"
@@ -196,6 +197,12 @@ CheckCurPartyMonIsCoachingUser::
 ; input: wCurPartyMon = party index
 ; output: carry if that Pokemon is in CoachingUsers
 	ld hl, CoachingUsers
+	jr CheckCurPartyMonInList
+
+CheckCurPartyMonIsChillyReceptionUser::
+; input: wCurPartyMon = party index
+; output: carry if that Pokemon is in ChillyReceptionUsers
+	ld hl, ChillyReceptionUsers
 	jr CheckCurPartyMonInList
 
 CheckCurPartyMonIsDiveUser::
@@ -998,12 +1005,20 @@ AdjustBattleMoveType:
 .Coaching:
 ; Teleport's slot used as Coaching: switches out, and raises the Attack and Sp.
 ; Atk of the Pokemon that comes in. Parting Shot users (the Dark-type variant) also
-; get here and keep the effect set above.
+; get here and keep the effect set above. Chilly Reception (the Ice-type variant)
+; starts hail before switching out instead.
 	ld a, d
+	cp ICE
+	jr z, .ChillyReception
 	cp FIGHTING
 	ret nz
 	push de
 	lb de, EFFECT_COACHING, 0
+	jmp .SetEffect
+
+.ChillyReception:
+	push de
+	lb de, EFFECT_CHILLY_RECEPTION, 0
 	jmp .SetEffect
 
 .Flash:
@@ -1825,6 +1840,9 @@ MoveStatVariants:
 	db TELEPORT
 	dw CoachingUsers
 	db FIGHTING, 0
+	db TELEPORT
+	dw ChillyReceptionUsers
+	db ICE, 0
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers
 	db GRASS, 90
@@ -2683,8 +2701,8 @@ CheckMoveIsSoundForUser::
 	call GetMoveVariantStats
 	pop de ; d = move
 	pop hl
-	; CheckUserMoveIsSound tells Parting Shot, Coaching and Spellbind by their
-	; effects
+	; CheckUserMoveIsSound tells Parting Shot (not Teleport's other variants) and
+	; Spellbind by their effects
 	ld [hl], EFFECT_NORMAL_HIT
 	jr nc, .got_effect
 	ld [hl], EFFECT_PARTING_SHOT
@@ -2696,10 +2714,10 @@ CheckMoveIsSoundForUser::
 .teleport
 	push hl
 	call CheckUserMoveIsSound.GetUserSpecies
-	ld hl, CoachingUsers
+	ld hl, PartingShotUsers
 	call GetSpeciesAndFormIndexFromHL
 	pop hl
-	jr nc, .got_effect
+	jr c, .got_effect
 	ld [hl], EFFECT_COACHING
 .got_effect
 	call CheckUserMoveIsSound
@@ -3609,6 +3627,8 @@ MoveNameVariants:
 	dw PartingShotUsers, .PartingShot
 	db TELEPORT
 	dw CoachingUsers, .Coaching
+	db TELEPORT
+	dw ChillyReceptionUsers, .ChillyReception
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers, .StunSpore
 	db DOUBLE_SLAP_PIN_MISSILE
@@ -3795,6 +3815,7 @@ MoveNameVariants:
 .RegalBurst:  db "Regal Burst@"
 .PartingShot: db "Parting Shot@"
 .Coaching:    db "Coaching@"
+.ChillyReception: db "ChillyRecept@"
 .StunSpore:   db "Stun Spore@"
 .PinMissile:  db "Pin Missile@"
 .TailSlap:    db "Tail Slap@"
@@ -4275,10 +4296,19 @@ GetFakeTearsFormIndex::
 	jmp GetListMovesFormIndex
 
 GetTeleportFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Teleport, 1 Parting Shot, 2 Coaching.
+; Uses wListMovesSpecies/Form. Returns a = 0 Teleport, 1 Parting Shot, 2 Coaching,
+; 3 Chilly Reception.
 	ld hl, PartingShotUsers
 	ld de, CoachingUsers
-	jmp GetTwoListMovesFormIndex
+	call GetTwoListMovesFormIndex
+	and a
+	ret nz
+	ld hl, ChillyReceptionUsers
+	call GetListMovesFormIndex
+	and a
+	ret z
+	ld a, 3
+	ret
 
 GetSmokescreenFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Smokescreen, 1 Flash.
@@ -4663,6 +4693,9 @@ CheckBattleAnimSubstitution::
 	call .check_effect
 	ld b, EFFECT_COACHING
 	ld de, ANIM_COACHING
+	call .check_effect
+	ld b, EFFECT_CHILLY_RECEPTION
+	ld de, ANIM_CHILLY_RECEPTION
 	jr .check_effect
 .not_teleport
 	cp GROWL

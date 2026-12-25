@@ -5879,6 +5879,7 @@ EvosAttacks2::
 	learnset 65, BRAVE_BIRD ; Quash → egg move
 
 	evos_attacks SlowkingPlain
+	learnset 1, TELEPORT ; Chilly Reception, evolution move
 	learnset 1, POWER_GEM
 	learnset 1, HIDDEN_POWER
 	learnset 1, CURSE
@@ -5921,6 +5922,7 @@ EvosAttacks2::
 	learnset 40, PSYSHOCK
 	learnset 41, SWAGGER
 	learnset 45, PSYCHIC_M
+	learnset 47, TELEPORT ; Chilly Reception
 	learnset 49, RAIN_DANCE ; Trump Card → TM move
 	learnset 52, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 54, BELLY_DRUM ; Psych Up → egg move

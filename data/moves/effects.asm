@@ -2775,6 +2775,14 @@ Coaching:
 	coaching
 	endmove
 
+ChillyReception:
+; Teleport's slot for Chilly Reception users
+	checkobedience
+	usedmovetext
+	doturn
+	coaching ; see CoachingEffect
+	endmove
+
 Grudge:
 ; Shell Smash's slot for Grudge users
 	checkobedience
