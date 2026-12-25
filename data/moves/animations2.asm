@@ -950,7 +950,8 @@ BattleAnim2_SpiderWeb:
 	anim_ret
 
 BattleAnim2_StickyWeb:
-	; String Shot first, then six web hits land on the target (Close Combat style)
+	; String Shot first, then six webs land on the target, two at a time
+	; (a web is 16 sprites, so OAM only has room for two of them)
 	anim_1gfx ANIM_GFX_WEB
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
 	anim_sound 6, 2, SFX_MENU
@@ -971,18 +972,22 @@ BattleAnim2_StickyWeb:
 	anim_sound 0, 1, SFX_MENU
 	anim_obj ANIM_OBJ_STRING_SHOT, -16, 4,   7, 0, $2
 	anim_wait 40
+	; the strings make way for the webs
+	anim_clearobjs
 	anim_sound 0, 1, SFX_SPIDER_WEB
 	anim_obj ANIM_OBJ_SPIDER_WEB_YFIX, 148, 56, $0
 	anim_wait 5
 	anim_sound 0, 1, SFX_SPIDER_WEB
 	anim_obj ANIM_OBJ_SPIDER_WEB_YFIX, 122, 34, $0
 	anim_wait 5
+	anim_clearobjs
 	anim_sound 0, 1, SFX_SPIDER_WEB
 	anim_obj ANIM_OBJ_SPIDER_WEB_YFIX, 132, 64, $0
 	anim_wait 5
 	anim_sound 0, 1, SFX_SPIDER_WEB
 	anim_obj ANIM_OBJ_SPIDER_WEB_YFIX, 140, 42, $0
 	anim_wait 5
+	anim_clearobjs
 	anim_sound 0, 1, SFX_SPIDER_WEB
 	anim_obj ANIM_OBJ_SPIDER_WEB_YFIX, 114, 52, $0
 	anim_wait 5
@@ -2323,7 +2328,9 @@ BattleAnim2_WaveCrash:
 	anim_wait 16
 	anim_incbgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING
 	anim_wait 1
-	; the charge
+	; the charge (the bubbles go first: they fill every object slot, and the
+	; user's sprite needs two to move)
+	anim_clearobjs
 	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $0, $0
 	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
 	anim_wait 8
@@ -2712,11 +2719,12 @@ BattleAnim2_MysticFire:
 	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $20
 	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $30
 	anim_wait 8
-	anim_loop 3, .loop
+	anim_loop 2, .loop
+	; eight flames and the two burn marks fill all ten object slots
 	anim_sound 0, 1, SFX_EMBER
 	anim_obj ANIM_OBJ_BURNED, 116, 52, $10
 	anim_obj ANIM_OBJ_BURNED, 148, 52, $90
-	anim_wait 32
+	anim_wait 40
 	anim_incbgeffect ANIM_BG_PSYCHIC
 	anim_wait 16
 	anim_clearobjs
