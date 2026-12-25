@@ -326,7 +326,7 @@ endc
 	db NO_MOVE      ; GLIMMORA
 	db NO_MOVE      ; LITTEN
 	db NO_MOVE      ; TORRACAT
-	db CRUNCH       ; INCINEROAR
+	db RAGE         ; INCINEROAR (Darkest Lariat)
 	db NO_MOVE      ; SPIRITOMB
 	db NO_MOVE      ; POPPLIO
 	db NO_MOVE      ; BRIONNE
