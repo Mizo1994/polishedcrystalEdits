@@ -135,6 +135,7 @@ AnimObjGFX:
 	battleanimgfx 16, AnimObjLaughingGasGFX ; only the last 3, which BATTLEANIMFRAMESET_5A draws
 	battleanimgfx  8, AnimObjSeanceGhostGFX
 	battleanimgfx2 18, AnimObjEvilEyesGFX
+	battleanimgfx2 24, AnimObjGlaiveGFX
 	assert_table_length NUM_ANIM_GFX + 1
 
 AnimBallObjGFX:

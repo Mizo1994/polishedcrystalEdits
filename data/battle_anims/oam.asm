@@ -355,6 +355,7 @@ BattleAnimOAMData:
 	battleanimoam $00, 12, .OAMData_EvilEyes ; BATTLEANIMOAMSET_EVIL_EYES_SLIT
 	battleanimoam $06, 12, .OAMData_EvilEyes ; BATTLEANIMOAMSET_EVIL_EYES_NARROW
 	battleanimoam $0c, 12, .OAMData_EvilEyes ; BATTLEANIMOAMSET_EVIL_EYES_WIDE
+	battleanimoam $00, 24, .OAMData_Glaive ; BATTLEANIMOAMSET_GLAIVE
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
@@ -2515,3 +2516,29 @@ BattleAnimOAMData:
 	dbsprite   0,   0, 6, 0, $05, OAM_XFLIP
 	dbsprite   1,   0, 6, 0, $04, OAM_XFLIP
 	dbsprite   2,   0, 6, 0, $03, OAM_XFLIP
+
+.OAMData_Glaive:
+	dbsprite  -2,  -3, 0, 0, $00, $0
+	dbsprite  -1,  -3, 0, 0, $01, $0
+	dbsprite   0,  -3, 0, 0, $02, $0
+	dbsprite   1,  -3, 0, 0, $03, $0
+	dbsprite  -2,  -2, 0, 0, $04, $0
+	dbsprite  -1,  -2, 0, 0, $05, $0
+	dbsprite   0,  -2, 0, 0, $06, $0
+	dbsprite   1,  -2, 0, 0, $07, $0
+	dbsprite  -2,  -1, 0, 0, $08, $0
+	dbsprite  -1,  -1, 0, 0, $09, $0
+	dbsprite   0,  -1, 0, 0, $0a, $0
+	dbsprite   1,  -1, 0, 0, $0b, $0
+	dbsprite  -2,   0, 0, 0, $0c, $0
+	dbsprite  -1,   0, 0, 0, $0d, $0
+	dbsprite   0,   0, 0, 0, $0e, $0
+	dbsprite   1,   0, 0, 0, $0f, $0
+	dbsprite  -2,   1, 0, 0, $10, $0
+	dbsprite  -1,   1, 0, 0, $11, $0
+	dbsprite   0,   1, 0, 0, $12, $0
+	dbsprite   1,   1, 0, 0, $13, $0
+	dbsprite  -2,   2, 0, 0, $14, $0
+	dbsprite  -1,   2, 0, 0, $15, $0
+	dbsprite   0,   2, 0, 0, $16, $0
+	dbsprite   1,   2, 0, 0, $17, $0

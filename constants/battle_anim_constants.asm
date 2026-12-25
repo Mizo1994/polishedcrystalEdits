@@ -508,6 +508,7 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_DANCE_SPOTLIGHT
 	const ANIM_OBJ_DANCE_SPARKLE
 	const ANIM_OBJ_FEATHER_BURST
+	const ANIM_OBJ_GLAIVE
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -655,6 +656,7 @@ DEF NUM_ANIM_OBJS EQU const_value
 	const BATTLEANIMFUNC_EVIL_EYES
 	const BATTLEANIMFUNC_BLOOD_DROP
 	const BATTLEANIMFUNC_FEATHER_BURST
+	const BATTLEANIMFUNC_GLAIVE
 DEF NUM_BATTLEANIMFUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)
@@ -1315,6 +1317,7 @@ DEF BATTLEANIMFRAMESET_4A EQU BATTLEANIMFRAMESET_4B
 	const BATTLEANIMOAMSET_EVIL_EYES_SLIT
 	const BATTLEANIMOAMSET_EVIL_EYES_NARROW
 	const BATTLEANIMOAMSET_EVIL_EYES_WIDE
+	const BATTLEANIMOAMSET_GLAIVE
 DEF NUM_BATTLEANIMOAMSETS EQU const_value
 
 ; DoBattleBGEffectFunction.BattleBGEffects indexes (see engine/battle_anims/bg_effects.asm)
@@ -1505,6 +1508,7 @@ DEF NUM_ANIM_BGS EQU const_value - 1
 	const ANIM_GFX_LAUGHING_GAS
 	const ANIM_GFX_SEANCE_GHOST
 	const ANIM_GFX_EVIL_EYES
+	const ANIM_GFX_GLAIVE
 DEF NUM_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)

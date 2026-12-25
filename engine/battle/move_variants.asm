@@ -134,6 +134,7 @@ INCLUDE "data/pokemon/blood_moon_users.asm"
 INCLUDE "data/pokemon/sonic_boom_users.asm"
 INCLUDE "data/pokemon/psywave_users.asm"
 INCLUDE "data/pokemon/psychic_fangs_users.asm"
+INCLUDE "data/pokemon/glaive_rush_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -774,6 +775,8 @@ AdjustBattleMoveType:
 	dw .FixedDamage
 	db PSYCHO_CUT
 	dw .PsychicFangs
+	db CLOSE_COMBAT
+	dw .GlaiveRush
 	db 0
 
 .PartnerMove:
@@ -1380,6 +1383,13 @@ AdjustBattleMoveType:
 	lb de, EFFECT_BRICK_BREAK, 0
 	jp .SetEffect
 
+.GlaiveRush:
+; Close Combat's slot used as Glaive Rush: its own drawback instead of lower
+; defenses.
+	push de
+	lb de, EFFECT_GLAIVE_RUSH, 0
+	jp .SetEffect
+
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
 ; critical hit (see AddHighCritStages). Preserves de.
@@ -1912,6 +1922,9 @@ MoveStatVariants:
 	db PSYCHO_CUT ; same type and accuracy, but its handler above applies
 	dw PsychicFangsUsers
 	db PSYCHIC, 0
+	db CLOSE_COMBAT
+	dw GlaiveRushUsers
+	db DRAGON, 0
 	db 0
 
 GetMoveVariantStats::
@@ -3834,6 +3847,8 @@ MoveNameVariants:
 	dw PsywaveUsers, .Psywave
 	db PSYCHO_CUT
 	dw PsychicFangsUsers, .PsychicFangs
+	db CLOSE_COMBAT
+	dw GlaiveRushUsers, .GlaiveRush
 	db 0
 
 .Transform:   db "Transform@"
@@ -3990,6 +4005,7 @@ MoveNameVariants:
 .SonicBoom:   db "Sonic Boom@"
 .Psywave:     db "Psywave@"
 .PsychicFangs: db "PsychicFangs@"
+.GlaiveRush:  db "Glaive Rush@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -4528,6 +4544,11 @@ GetPsychoCutFormIndex::
 	ld hl, PsychicFangsUsers
 	jmp GetListMovesFormIndex
 
+GetCloseCombatFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Close Combat, 1 Glaive Rush.
+	ld hl, GlaiveRushUsers
+	jmp GetListMovesFormIndex
+
 GetBugBuzzFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Bug Buzz, 1 Sparkling Aria.
 	ld hl, SparklingAriaUsers
@@ -4958,6 +4979,10 @@ CheckBattleAnimSubstitution::
 	cp PSYCHO_CUT
 	ld de, ANIM_PSYCHIC_FANGS
 	ld hl, PsychicFangsUsers
+	jp z, .check_species_list
+	cp CLOSE_COMBAT
+	ld de, ANIM_GLAIVE_RUSH
+	ld hl, GlaiveRushUsers
 	jp z, .check_species_list
 	cp FEINT_ATTACK
 	ld de, ANIM_FLOWER_TRICK

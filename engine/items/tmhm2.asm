@@ -988,6 +988,17 @@ GetMoveDesc:
 	ret
 
 .not_psycho_cut
+	cp CLOSE_COMBAT
+	jr nz, .not_close_combat
+	; Close Combat's slot doubles as Glaive Rush
+	farcall GetCloseCombatFormIndex
+	and a
+	ld hl, CloseCombatDescription
+	ret z
+	ld hl, GlaiveRushDescription
+	ret
+
+.not_close_combat
 	cp BUG_BUZZ
 	jr nz, .not_bug_buzz
 	; Bug Buzz's slot doubles as Sparkling Aria

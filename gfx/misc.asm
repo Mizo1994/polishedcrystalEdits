@@ -344,6 +344,7 @@ AnimObjPokeBallBGGFX::   INCBIN "gfx/battle_balls/background.2bpp.lzp"
 SECTION "Battle Anim Graphics 2", ROMX
 
 AnimObjEvilEyesGFX::     INCBIN "gfx/battle_anims/evil_eyes.2bpp.lzp"
+AnimObjGlaiveGFX::       INCBIN "gfx/battle_anims/glaive.2bpp.lzp"
 
 
 SECTION "Weather Icons", ROMX

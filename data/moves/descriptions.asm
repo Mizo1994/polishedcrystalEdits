@@ -481,6 +481,11 @@ CloseCombatDescription:
 	next "Def and Sp.Def."
 	done
 
+GlaiveRushDescription:
+	text "Until it moves, the"
+	next "user is hit harder."
+	done
+
 AuroraBeamDescription:
 PlayRoughDescription:
 	text "An attack that may"

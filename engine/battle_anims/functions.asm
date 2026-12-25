@@ -156,6 +156,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_EvilEyes
 	dw BattleAnimFunction_BloodDrop
 	dw BattleAnimFunction_FeatherBurst
+	dw BattleAnimFunction_Glaive
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -6207,3 +6208,17 @@ BattleAnimFunction_FeatherBurst:
 	add hl, bc
 	ld [hl], a
 	ret
+
+; Frame in .Frameset_53 (no frameset IDs are left)
+DEF GLAIVE_FRAME EQU 3
+
+BattleAnimFunction_Glaive:
+; Glaive Rush's blade drops from above the screen and stays where it lands
+	ld hl, BATTLEANIMSTRUCT_JUMPTABLE_INDEX
+	add hl, bc
+	ld a, [hl]
+	and a
+	jmp nz, BattleAnimFunction_RockTomb
+	ld a, GLAIVE_FRAME
+	call BattleAnim_ForceFrame
+	jmp BattleAnimFunction_RockTomb

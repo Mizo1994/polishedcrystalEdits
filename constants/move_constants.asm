@@ -71,7 +71,7 @@
 	const HYPER_BEAM    ; $3f
 	const PECK          ; $40
 	const DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; $41 (Leaf Blade, Meteor Mash, Raging Bull or Plasma Fists for some Pokemon)
-	const CLOSE_COMBAT  ; $42
+	const CLOSE_COMBAT  ; $42 (Glaive Rush for GlaiveRushUsers)
 	const LOW_KICK      ; $43
 	const COUNTER       ; $44
 	const SEISMIC_TOSS_NIGHT_SHADE  ; $45
@@ -436,6 +436,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SONIC_BOOM         ; (Dragon Rage move ID, Sonic Boom users)
 	const ANIM_PSYWAVE            ; (Dragon Rage move ID, Psywave users)
 	const ANIM_PSYCHIC_FANGS      ; (Psycho Cut move ID, Psychic Fangs users)
+	const ANIM_GLAIVE_RUSH        ; (Close Combat move ID, Glaive Rush users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10d

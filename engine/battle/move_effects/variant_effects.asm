@@ -95,6 +95,60 @@ _BattleCommand_throatchop:
 	ld [hl], a
 	ret
 
+CheckExposedTarget::
+; Carry if the target takes double damage from the current move: it used Glaive Rush
+; and hasn't moved since, or it's an underwater Dive user hit by Surf or Whirlpool.
+	call CheckGlaiveRushTarget
+	ret c
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp SURF
+	jr z, .water_move
+	cp WHIRLPOOL
+	jr nz, .no
+.water_move
+	ld a, BATTLE_VARS_SUBSTATUS3_OPP
+	call GetBattleVar
+	bit SUBSTATUS_UNDERGROUND, a
+	jr z, .no
+	farjp CheckOpponentIsDiveUser
+.no
+	and a
+	ret
+
+CheckGlaiveRushTarget::
+; Carry if the target used Glaive Rush and hasn't moved since.
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wEnemyTauntCount]
+	jr z, .got_count
+	ld a, [wPlayerTauntCount]
+.got_count
+	bit GLAIVE_RUSH_F, a
+	ret z ; no carry
+	scf
+	ret
+
+GetUserTauntCountAddr:
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerTauntCount
+	ret z
+	ld hl, wEnemyTauntCount
+	ret
+
+_BattleCommand_glaiverush:
+; Until the user's next move, moves can't miss it and do double damage to it.
+	call GetUserTauntCountAddr
+	set GLAIVE_RUSH_F, [hl]
+	ret
+
+ResetGlaiveRush::
+; The user is about to move, so it's no longer exposed by its last Glaive Rush.
+	call GetUserTauntCountAddr
+	res GLAIVE_RUSH_F, [hl]
+	ret
+
 _BattleCommand_spellbind:
 ; Gives the target a random status problem and takes 1/3 of its max HP. Fails if
 ; the target is behind a Substitute, already has a status problem or is immune
