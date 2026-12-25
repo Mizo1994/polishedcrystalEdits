@@ -87,7 +87,7 @@
 	const SLEEP_POWDER  ; $4f
 	const PETAL_DANCE_AEROBLAST ; $50 (Aeroblast or Heat Wave for some Pokemon)
 	const DRILL_RUN     ; $51
-	const DRAGON_RAGE   ; $52
+	const DRAGON_RAGE   ; $52 (Sonic Boom or Psywave for some Pokemon)
 	const FIRE_SPIN_INFESTATION ; $53
 	const THUNDERSHOCK  ; $54
 	const THUNDERBOLT   ; $55
@@ -114,7 +114,7 @@
 	const ROCK_BLAST    ; $6a
 	const MINIMIZE      ; $6b
 	const SMOKESCREEN_FLASH ; $6c (Flash for Flash users)
-	const PSYCHO_CUT ; $6d
+	const PSYCHO_CUT ; $6d (Psychic Fangs for PsychicFangsUsers)
 	const AQUA_TAIL     ; $6e
 	const DEFENSE_CURL_WITHDRAW_HARDEN  ; $6f
 	const BARRIER_IRON_DEFENSE_ACID_ARMOR       ; $70
@@ -433,6 +433,9 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_REVELATION_DANCE_GHOST    ; "
 	const ANIM_REVELATION_DANCE_FAIRY    ; "
 	const ANIM_FEATHER_DANCE      ; (Charm move ID, Feather Dance users)
+	const ANIM_SONIC_BOOM         ; (Dragon Rage move ID, Sonic Boom users)
+	const ANIM_PSYWAVE            ; (Dragon Rage move ID, Psywave users)
+	const ANIM_PSYCHIC_FANGS      ; (Psycho Cut move ID, Psychic Fangs users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10d

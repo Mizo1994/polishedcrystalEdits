@@ -627,6 +627,7 @@ endc
 	learnset 36, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Gastro Acid → TM move
 	learnset 38, IRON_TAIL ; Belch → TM move
 	learnset 41, HAZE
+	learnset 42, PSYCHO_CUT ; Psychic Fangs
 	learnset 44, BULK_UP ; Coil
 	learnset 49, GUNK_SHOT
 
@@ -653,6 +654,7 @@ endc
 	learnset 44, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Gastro Acid → TM move
 	learnset 48, IRON_TAIL ; Belch → TM move
 	learnset 51, HAZE
+	learnset 53, PSYCHO_CUT ; Psychic Fangs
 	learnset 56, BULK_UP ; Coil
 	learnset 63, GUNK_SHOT
 
@@ -1726,6 +1728,7 @@ endc
 	learnset 30, AGILITY_ROCK_POLISH
 	learnset 32, THRASH ; Retaliate → egg move
 	learnset 34, FLAMETHROWER
+	learnset 37, PSYCHO_CUT ; Psychic Fangs
 	learnset 39, CRUNCH
 	learnset 41, SUNNY_DAY ; Heat Wave → TM move
 	learnset 43, OUTRAGE
@@ -1744,6 +1747,7 @@ endc
 	learnset 33, BODY_SLAM
 	learnset 36, SCALD ; Scorching Sands (TM move)
 	learnset 40, FLAMETHROWER
+	learnset 45, PSYCHO_CUT ; Psychic Fangs
 	learnset 50, SUNNY_DAY
 	learnset 60, FLARE_BLITZ_WAVE_CRASH
 	learnset 70, GIGA_IMPACT
@@ -1768,6 +1772,7 @@ endc
 	learnset 32, ROCK_SLIDE
 	learnset 34, FLAMETHROWER
 	learnset 36, SCALD ; Scorching Sands (TM move)
+	learnset 37, PSYCHO_CUT ; Psychic Fangs
 	learnset 39, CRUNCH
 	learnset 41, POWER_GEM ; Heat Wave → new move
 	learnset 43, OUTRAGE
@@ -1788,6 +1793,7 @@ endc
 	learnset 33, ROCK_SLIDE
 	learnset 36, SCALD ; Scorching Sands (TM move)
 	learnset 40, FLAMETHROWER
+	learnset 45, PSYCHO_CUT ; Psychic Fangs
 	learnset 50, POWER_GEM
 	learnset 60, FLARE_BLITZ_WAVE_CRASH
 	learnset 70, GIGA_IMPACT
@@ -2501,6 +2507,7 @@ endc
 	learnset 7, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 11, QUICK_ATTACK ; Magnet Bomb → TCG move
 	learnset 13, LIGHT_SCREEN
+	learnset 15, DRAGON_RAGE ; Sonic Boom
 	learnset 17, DOUBLE_TEAM
 	learnset 19, SPARK
 	learnset 21, SWIFT ; Mirror Shot → TM move
@@ -2534,6 +2541,7 @@ endc
 	learnset 7, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 11, QUICK_ATTACK ; Magnet Bomb → TCG move
 	learnset 13, LIGHT_SCREEN
+	learnset 15, DRAGON_RAGE ; Sonic Boom
 	learnset 17, DOUBLE_TEAM
 	learnset 19, SPARK
 	learnset 21, SWIFT ; Mirror Shot → TM move
@@ -3085,6 +3093,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, THUNDERSHOCK ; LGPE move
 	learnset 4, DOUBLE_TEAM
+	learnset 5, DRAGON_RAGE ; Sonic Boom
 	learnset 6, AGILITY_ROCK_POLISH ; Eerie Impulse → event move
 	learnset 6, CAPTIVATE ; Eerie Impulse
 	learnset 9, SPARK
@@ -3113,6 +3122,7 @@ endc
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Metal Sound (egg move of its line)
 	learnset 1, CAPTIVATE ; Eerie Impulse
 	learnset 4, DOUBLE_TEAM
+	learnset 5, DRAGON_RAGE ; Sonic Boom
 	learnset 6, AGILITY_ROCK_POLISH ; Eerie Impulse → event move
 	learnset 9, SPARK
 	learnset 11, ROLLOUT
@@ -3140,6 +3150,7 @@ endc
 	learnset 1, THUNDERSHOCK ; LGPE move
 	learnset 1, ABSORB ; new move
 	learnset 4, DOUBLE_TEAM
+	learnset 5, DRAGON_RAGE ; Sonic Boom
 	learnset 6, AGILITY_ROCK_POLISH ; Eerie Impulse → event move
 	learnset 9, SPARK
 	learnset 11, ROLLOUT
@@ -3165,6 +3176,7 @@ endc
 	learnset 1, THUNDERSHOCK ; LGPE move
 	learnset 1, ABSORB ; new move
 	learnset 4, DOUBLE_TEAM
+	learnset 5, DRAGON_RAGE ; Sonic Boom
 	learnset 6, AGILITY_ROCK_POLISH ; Eerie Impulse → event move
 	learnset 9, SPARK
 	learnset 11, ROLLOUT
@@ -3695,6 +3707,7 @@ endc
 	learnset 7, RAPID_SPIN
 	learnset 10, FRESH_SNACK_RECOVER
 	learnset 13, SING_HYPNOSIS_SPORE ; Psywave → new move
+	learnset 14, DRAGON_RAGE ; Psywave
 	learnset 16, SWIFT
 	learnset 18, BUBBLE_BEAM
 	learnset 19, PSYBEAM
@@ -3723,6 +3736,7 @@ endc
 	learnset 1, DIG_PHANTOM_FORCE_DIVE
 	learnset 1, PSYCHO_CUT
 	learnset 1, PSYSHOCK
+	learnset 1, DRAGON_RAGE ; Psywave
 	learnset 19, PSYBEAM
 	learnset 22, DAZZLE
 	learnset 26, EXTRASENSORY
@@ -3741,6 +3755,7 @@ endc
 	learnset 11, DOUBLE_SLAP_PIN_MISSILE
 	learnset 13, PROTECT ; Mimic → event move
 	learnset 15, METRO_TRANSFORM ; Psywave → RBY TM move
+	learnset 16, DRAGON_RAGE ; Psywave
 	learnset 18, ENCORE
 	learnset 20, TAUNT
 	learnset 22, LIGHT_SCREEN
@@ -4312,6 +4327,7 @@ endc
 	learnset 33, CRUNCH
 	learnset 37, TAILWIND ; new move
 	learnset 41, BODY_SLAM
+	learnset 45, PSYCHO_CUT ; Psychic Fangs
 	learnset 49, BRAVE_BIRD ; Sky Drop → new move
 	learnset 53, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Wyvern Cry
 	learnset 57, IRON_HEAD_HYPER_FANG
@@ -4569,6 +4585,7 @@ endc
 	learnset 1, FOCUS_ENERGY ; Laser Focus → similar move
 	learnset 1, CONFUSION
 	learnset 1, DISABLE
+	learnset 1, DRAGON_RAGE ; Psywave
 	learnset 10, SAFEGUARD
 	learnset 10, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 16, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
@@ -4829,6 +4846,7 @@ endc
 	learnset 33, CRUNCH
 	learnset 39, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Chip Away → HGSS tutor move
 	learnset 42, SLASH
+	learnset 45, PSYCHO_CUT ; Psychic Fangs
 	learnset 48, SCREECH
 	learnset 49, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 51, THRASH
@@ -4854,6 +4872,7 @@ endc
 	learnset 36, BUG_BITE ; Flip Turn (TM move)
 	learnset 37, CRUNCH
 	learnset 45, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Chip Away → HGSS tutor move
+	learnset 47, PSYCHO_CUT ; Psychic Fangs
 	learnset 50, SLASH
 	learnset 52, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 56, SCREECH
@@ -5679,7 +5698,7 @@ endc
 	learnset 14, ACID ; Air Cutter
 	learnset 17, PROTECT ; Detect → similar move
 	learnset 18, WHIRLPOOL
-	learnset 22, DRAGON_RAGE ; Supersonic → new move
+	learnset 20, DRAGON_RAGE ; Supersonic → new move
 	learnset 27, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Uproar → Supersonic
 	learnset 30, PURSUIT
 if DEF(FAITHFUL)
@@ -5776,6 +5795,7 @@ endc
 	learnset 35, SING_HYPNOSIS_SPORE
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, PSYCHIC_M
+	learnset 39, PSYCHO_CUT ; Psychic Fangs
 	learnset 41, DOUBLE_EDGE ; Last Resort → tutor move
 	learnset 43, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Lumina Crash
 	learnset 45, POWER_GEM ; Power Swap → SV TM move
@@ -5902,6 +5922,7 @@ EvosAttacks2::
 	learnset 1, TELEPORT ; Psywave → new move
 	learnset 1, DISARM_VOICE ; new move
 	learnset 5, CONFUSION ; Spite → new move
+	learnset 8, DRAGON_RAGE ; Psywave
 	learnset 10, SHADOW_SNEAK_MACH_PUNCH
 	learnset 14, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 19, MEAN_LOOK_SPIDER_WEB
@@ -5961,6 +5982,7 @@ EvosAttacks2::
 	learnset 32, ZEN_HEADBUTT
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, CRUNCH
+	learnset 39, PSYCHO_CUT ; Psychic Fangs
 	learnset 40, NASTY_PLOT
 	learnset 41, BATON_PASS
 	learnset 44, PSYSHOCK
@@ -6067,6 +6089,7 @@ endc
 	learnset 40, X_SCISSOR
 	learnset 42, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 45, KNOCK_OFF ; Sky Uppercut → Knock Off
+	learnset 47, PSYCHO_CUT ; Psychic Fangs
 	learnset 50, SWORDS_DANCE
 	learnset 55, NIGHT_SLASH ; Guillotine → egg move
 
@@ -6091,6 +6114,7 @@ endc
 	learnset 40, X_SCISSOR
 	learnset 42, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 45, KNOCK_OFF ; Sky Uppercut → Knock Off
+	learnset 47, PSYCHO_CUT ; Psychic Fangs
 	learnset 50, SWORDS_DANCE
 	learnset 55, NIGHT_SLASH ; Guillotine → Night Slash
 
@@ -6118,6 +6142,7 @@ endc
 	learnset 40, IRON_HEAD_HYPER_FANG
 	learnset 40, FOUL_PLAY ; Body Press (TM move)
 	learnset 43, DIG_PHANTOM_FORCE_DIVE
+	learnset 44, PSYCHO_CUT ; Psychic Fangs
 	learnset 46, STONE_EDGE
 	learnset 46, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 49, DOUBLE_EDGE
@@ -6148,6 +6173,7 @@ endc
 	learnset 37, PLAY_ROUGH
 	learnset 43, DOUBLE_EDGE ; Payback → event move
 	learnset 44, CEASELESS_EDGE_STONE_AXE ; Focus Punch
+	learnset 46, PSYCHO_CUT ; Psychic Fangs
 	learnset 49, CRUNCH
 	learnset 61, CLOSE_COMBAT
 
@@ -6173,6 +6199,7 @@ endc
 	learnset 43, PLAY_ROUGH
 	learnset 51, DOUBLE_EDGE ; Payback → event move
 	learnset 52, CEASELESS_EDGE_STONE_AXE ; Focus Punch
+	learnset 55, PSYCHO_CUT ; Psychic Fangs
 	learnset 59, CRUNCH
 	learnset 67, OUTRAGE
 	learnset 75, CLOSE_COMBAT
@@ -6699,6 +6726,7 @@ endc
 	learnset 37, DESTINY_BOND ; Embargo → egg move
 	learnset 38, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 40, FOUL_PLAY
+	learnset 42, PSYCHO_CUT ; Psychic Fangs
 	learnset 44, FLAMETHROWER
 	learnset 47, PETAL_DANCE_AEROBLAST ; Heat Wave
 	learnset 49, CRUNCH
@@ -6724,6 +6752,7 @@ endc
 	learnset 38, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 41, DESTINY_BOND ; Embargo → egg move
 	learnset 45, FOUL_PLAY
+	learnset 47, PSYCHO_CUT ; Psychic Fangs
 	learnset 49, PETAL_DANCE_AEROBLAST ; Heat Wave
 	learnset 50, FLAMETHROWER
 	learnset 56, CRUNCH
@@ -7302,6 +7331,7 @@ evos_attacks Smeargle
 	learnset 1, TAUNT
 	learnset 1, PSYSHOCK
 	learnset 5, CONFUSION ; Spite → new move
+	learnset 8, DRAGON_RAGE ; Psywave
 	learnset 10, SHADOW_SNEAK_MACH_PUNCH
 	learnset 14, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 19, MEAN_LOOK_SPIDER_WEB
@@ -7381,6 +7411,7 @@ evos_attacks Smeargle
 	learnset 11, DOUBLE_SLAP_PIN_MISSILE
 	learnset 13, PROTECT ; Mimic → event move
 	learnset 15, METRO_TRANSFORM ; Psywave → RBY TM move
+	learnset 16, DRAGON_RAGE ; Psywave
 	learnset 18, ENCORE
 	learnset 20, TAUNT
 	learnset 22, LIGHT_SCREEN
@@ -7490,6 +7521,7 @@ evos_attacks Smeargle
 	learnset 7, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 11, QUICK_ATTACK ; Magnet Bomb → TCG move
 	learnset 13, LIGHT_SCREEN
+	learnset 15, DRAGON_RAGE ; Sonic Boom
 	learnset 17, DOUBLE_TEAM
 	learnset 19, SPARK
 	learnset 21, SWIFT ; Mirror Shot → TM move
@@ -7668,7 +7700,7 @@ evos_attacks Smeargle
 	learnset 14, GUST
 	learnset 14, ACID ; Air Cutter
 	learnset 17, PROTECT ; Detect → similar move
-	learnset 22, DRAGON_RAGE ; Supersonic → new move
+	learnset 20, DRAGON_RAGE ; Supersonic → new move
 	learnset 27, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Uproar → Supersonic
 	learnset 30, PURSUIT
 if DEF(FAITHFUL)
@@ -9362,6 +9394,7 @@ endc
 	learnset 30, CRUNCH
 	learnset 33, DREAM_EATER ; Crystal Bolt
 	learnset 35, WILD_CHARGE
+	learnset 37, PSYCHO_CUT ; Psychic Fangs
 	learnset 40, SUPER_FANG
 	learnset 45, THUNDER
 
@@ -9382,6 +9415,7 @@ endc
 	learnset 35, WILD_CHARGE
 	learnset 37, DREAM_EATER ; Crystal Bolt
 	learnset 40, CHARM
+	learnset 42, PSYCHO_CUT ; Psychic Fangs
 	learnset 45, THUNDER
 	learnset 50, SUPER_FANG
 
@@ -9403,6 +9437,7 @@ endc
 	learnset 36, CAPTIVATE ; Eerie Impulse (TM move)
 	learnset 38, DREAM_EATER ; Crystal Bolt
 	learnset 40, IRON_TAIL
+	learnset 43, PSYCHO_CUT ; Psychic Fangs
 	learnset 45, PLAY_ROUGH
 	learnset 50, OUTRAGE
 
@@ -9922,6 +9957,7 @@ endc
 	learnset 24, HEADBUTT
 	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 30, CRUNCH
+	learnset 34, PSYCHO_CUT ; Psychic Fangs
 	learnset 38, DOUBLE_EDGE
 	learnset 40, DIG_PHANTOM_FORCE_DIVE
 	learnset 44, AQUA_TAIL
@@ -9940,6 +9976,7 @@ endc
 	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, SHELL_SMASH ; Grudge
 	learnset 36, DAZZLE ; Séance
+	learnset 40, PSYCHO_CUT ; Psychic Fangs
 	learnset 46, ZEN_HEADBUTT
 	learnset 50, DOUBLE_EDGE
 	learnset 55, OUTRAGE
@@ -10392,6 +10429,7 @@ endc
 	learnset 35, SHADOW_CLAW
 	learnset 39, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	learnset 42, DRAGON_DANCE
+	learnset 44, PSYCHO_CUT ; Psychic Fangs
 	learnset 45, DAZZLE ; Séance
 	learnset 48, DIG_PHANTOM_FORCE_DIVE
 	learnset 56, DRAGON_CLAW
@@ -10410,6 +10448,7 @@ endc
 	learnset 24, AGILITY_ROCK_POLISH
 	learnset 39, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	learnset 42, DRAGON_DANCE
+	learnset 44, PSYCHO_CUT ; Psychic Fangs
 	learnset 45, DAZZLE ; Séance
 	learnset 52, DIG_PHANTOM_FORCE_DIVE
 	learnset 55, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Dragon Cheer
@@ -10709,6 +10748,7 @@ endc
 	learnset 1, BITE
 	learnset 1, MUD_SLAP_TWIN_BEAM
 	learnset 1, FEINT_ATTACK
+	learnset 1, DRAGON_RAGE ; Sonic Boom
 	learnset 8, BULLDOZE
 	learnset 12, MAGNITUDE
 	learnset 15, ROCK_SLIDE
@@ -10735,6 +10775,7 @@ endc
 	learnset 1, BITE
 	learnset 1, MUD_SLAP_TWIN_BEAM
 	learnset 1, FEINT_ATTACK
+	learnset 1, DRAGON_RAGE ; Sonic Boom
 	learnset 8, BULLDOZE
 	learnset 12, MAGNITUDE
 	learnset 15, ROCK_SLIDE
@@ -10774,6 +10815,7 @@ endc
 	learnset 37, SUCKER_PUNCH
 	learnset 41, ICE_SHARD_BULLET_PUNCH
 	learnset 45, IRON_HEAD_HYPER_FANG
+	learnset 47, PSYCHO_CUT ; Psychic Fangs
 	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 49, PLAY_ROUGH
 	learnset 53, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Shift Gear
@@ -11687,6 +11729,7 @@ endc
 	learnset 34, ROCK_SLIDE
 	learnset 37, THRASH
 	learnset 40, DRAGON_DANCE
+	learnset 42, PSYCHO_CUT ; Psychic Fangs
 	learnset 44, STONE_EDGE
 
 	evos_attacks Tyrantrum
@@ -11707,6 +11750,7 @@ endc
 	learnset 34, ROCK_SLIDE
 	learnset 37, THRASH
 	learnset 42, DRAGON_DANCE
+	learnset 45, PSYCHO_CUT ; Psychic Fangs
 	learnset 47, STONE_EDGE
 	learnset 53, OUTRAGE
 	learnset 58, HEAD_SMASH
@@ -11830,6 +11874,7 @@ endc
 	learnset 28, ROAR_SPELLBIND
 	learnset 32, ROCK_SLIDE
 	learnset 36, CRUNCH
+	learnset 38, PSYCHO_CUT ; Psychic Fangs
 	learnset 40, SCARY_FACE_STRING_SHOT
 	learnset 44, AGILITY_ROCK_POLISH
 	learnset 48, STONE_EDGE
@@ -11853,6 +11898,7 @@ endc
 	learnset 36, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 37, LOW_KICK
 	learnset 40, CRUNCH
+	learnset 42, PSYCHO_CUT ; Psychic Fangs
 	learnset 43, REVERSAL
 	learnset 46, AGILITY_ROCK_POLISH
 	learnset 50, STONE_EDGE
@@ -11955,6 +12001,7 @@ endc
 	learnset 34, DOUBLE_EDGE
 	learnset 37, SUCKER_PUNCH
 	learnset 40, CRUNCH
+	learnset 42, PSYCHO_CUT ; Psychic Fangs
 	learnset 44, PLAY_ROUGH
 
 	evos_attacks Mightyena
@@ -11982,6 +12029,7 @@ endc
 	learnset 40, CRUNCH
 	learnset 42, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 44, SUCKER_PUNCH
+	learnset 46, PSYCHO_CUT ; Psychic Fangs
 	learnset 48, DOUBLE_EDGE
 	learnset 53, PLAY_ROUGH
 
@@ -12030,6 +12078,7 @@ endc
 	learnset 38, SUCKER_PUNCH
 	learnset 40, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 42, GUNK_SHOT
+	learnset 44, PSYCHO_CUT ; Psychic Fangs
 	learnset 46, BULK_UP ; Coil
 
 	evos_attacks Stufful
@@ -12728,6 +12777,7 @@ endc
 	learnset 36, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 37, NIGHT_SLASH
 	learnset 40, CRUNCH
+	learnset 42, PSYCHO_CUT ; Psychic Fangs
 	learnset 43, SCARY_FACE_STRING_SHOT
 	learnset 46, AGILITY_ROCK_POLISH
 	learnset 50, STONE_EDGE
@@ -12757,6 +12807,7 @@ endc
 	learnset 36, POISON_FANG
 	learnset 38, CRUNCH
 	learnset 41, DIG_PHANTOM_FORCE_DIVE
+	learnset 42, PSYCHO_CUT ; Psychic Fangs
 	learnset 44, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	learnset 46, AGILITY_ROCK_POLISH
 	learnset 50, STONE_EDGE
@@ -13249,6 +13300,7 @@ endc
 	learnset 36, CRUNCH
 	learnset 38, DIG_PHANTOM_FORCE_DIVE ; Dive (HM move)
 	learnset 39, AGILITY_ROCK_POLISH
+	learnset 41, PSYCHO_CUT ; Psychic Fangs
 	learnset 43, DOUBLE_EDGE ; Take Down → egg move
 
 	evos_attacks Sharpedo
@@ -13269,6 +13321,7 @@ endc
 	learnset 40, CRUNCH
 	learnset 43, DIG_PHANTOM_FORCE_DIVE ; Dive (HM move)
 	learnset 45, AGILITY_ROCK_POLISH
+	learnset 48, PSYCHO_CUT ; Psychic Fangs
 	learnset 51, AQUA_TAIL ; Skull Bash → similar to Liquidation
 	learnset 56, TAUNT
 

@@ -586,6 +586,16 @@ SonicboomDescription:
 	next "20HP damage."
 	done
 
+PsywaveDescription:
+	text "Damage varies with"
+	next "the user's level."
+	done
+
+PsychicFangsDescription:
+	text "A biting move that"
+	next "breaks barriers."
+	done
+
 DragonRageDescription:
 	text "Always inflicts"
 	next "40HP damage."

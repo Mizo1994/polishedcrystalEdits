@@ -80,7 +80,7 @@ _CheckContactMove::
 	farcall CheckUserIsNightShadeUser
 	ret c
 	ld a, SEISMIC_TOSS_NIGHT_SHADE
-	jr .not_shadow_bone
+	jmp .not_shadow_bone
 .not_seismic_toss
 	cp FEINT_ATTACK
 	jr nz, .not_feint_attack
@@ -115,6 +115,15 @@ _CheckContactMove::
 	ld a, MYSTIC_FIRE
 	jr .not_shadow_bone
 .not_mystic_fire
+	cp PSYCHO_CUT
+	jr nz, .not_psycho_cut
+	; Psychic Fangs (Psycho Cut's slot for PsychicFangsUsers) makes contact
+	farcall CheckUserIsPsychicFangsUser
+	ccf
+	ret nc
+	ld a, PSYCHO_CUT
+	jr .not_shadow_bone
+.not_psycho_cut
 	cp OCTAZOOKA_MIRROR_SHOT
 	jr nz, .not_octazooka
 	; Throat Chop (Octazooka's slot for ThroatChopUsers) makes contact

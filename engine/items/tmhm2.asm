@@ -963,6 +963,31 @@ GetMoveDesc:
 	ret
 
 .not_rage
+	cp DRAGON_RAGE
+	jr nz, .not_dragon_rage
+	; Dragon Rage's slot doubles as Sonic Boom and Psywave
+	farcall GetDragonRageFormIndex
+	and a
+	ld hl, DragonRageDescription
+	ret z
+	dec a
+	ld hl, SonicboomDescription
+	ret z
+	ld hl, PsywaveDescription
+	ret
+
+.not_dragon_rage
+	cp PSYCHO_CUT
+	jr nz, .not_psycho_cut
+	; Psycho Cut's slot doubles as Psychic Fangs
+	farcall GetPsychoCutFormIndex
+	and a
+	ld hl, XScissorDescription
+	ret z
+	ld hl, PsychicFangsDescription
+	ret
+
+.not_psycho_cut
 	cp BUG_BUZZ
 	jr nz, .not_bug_buzz
 	; Bug Buzz's slot doubles as Sparkling Aria
