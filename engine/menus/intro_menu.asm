@@ -59,6 +59,10 @@ NewGamePlus:
 	ldh [hBGMapMode], a
 	farcall TryLoadSaveFile
 	ret c
+	call ResetWRAM
+	; Nothing is written to the kept #mon themselves, so resetting before
+	; the new game is saved still gives back the old save unchanged.
+	farcall KeepBoxMonsForNewGamePlus
 	jr _NewGame_FinishSetup
 
 .text
@@ -71,8 +75,11 @@ NewGamePlus:
 	para "any #mon stored"
 	line "in the PC!"
 
+	para "Those #mon will"
+	line "restart at Lv.1."
+
 	para "Are you sure you"
-	line "you want to start"
+	line "want to start"
 	cont "New Game+?"
 	done
 
@@ -81,8 +88,8 @@ NewGame:
 	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 	call ResetWRAM_NotPlus
-_NewGame_FinishSetup:
 	call ResetWRAM
+_NewGame_FinishSetup:
 	farcall ClearSavedObjPals
 	ld a, -1
 	ld [wOvercastRandomDay], a

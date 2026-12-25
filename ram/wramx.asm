@@ -1090,7 +1090,9 @@ wLyraTeamRoll:: db     ; 1 to NUM_RIVAL_TEAMS
 ; Rolled by RollTravelerTeams on New Game and New Game+.
 wTravelerTeamRolls:: ds 4 ; 2 bits per trainer: 0 if never rolled, or 1 to NUM_TRAVELER_TEAMS
 
-	ds 13 ; unused
+wKeptBoxMonsValid:: db ; nonzero if the game was started with New Game+; see sKeptBoxMons
+
+	ds 12 ; unused
 
 wObjectMasks:: ds NUM_OBJECTS
 
