@@ -4826,6 +4826,13 @@ BattleCommand_constantdamage:
 	call GetBattleVar
 	ld b, a
 	xor a
+	dec b
+	jr z, .psywave ; PSYWAVE_POWER
+	inc b
+	jr .got_power
+
+.psywave
+	farcall GetPsywaveDamage
 	jr .got_power
 
 .super_fang

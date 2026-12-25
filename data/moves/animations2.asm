@@ -6222,3 +6222,64 @@ BattleAnim2_WingAttack:
 	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $0
 	anim_wait 60
 	anim_ret
+
+BattleAnim2_SonicBoom:
+	anim_2gfx ANIM_GFX_WHIP, ANIM_GFX_HIT
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+.loop
+	anim_sound 3, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_SONICBOOM_JP, 64, 80, $3
+	anim_wait 8
+	anim_sound 3, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_SONICBOOM_JP, 64, 88, $2
+	anim_wait 8
+	anim_sound 3, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_SONICBOOM_JP, 64, 96, $4
+	anim_wait 8
+	anim_loop 2, .loop
+.loop2
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj ANIM_OBJ_HIT_YFIX, 132, 56, $0
+	anim_wait 8
+	anim_loop 3, .loop2
+	anim_wait 8
+	anim_ret
+
+BattleAnim2_Psywave:
+	anim_1gfx ANIM_GFX_PSYCHIC
+	anim_bgeffect ANIM_BG_PSYCHIC, $0, $0, $0
+.loop
+	anim_sound 6, 2, SFX_PSYCHIC
+	anim_obj ANIM_OBJ_WAVE,   8, 0,  10, 0, $2
+	anim_wait 8
+	anim_sound 6, 2, SFX_PSYCHIC
+	anim_obj ANIM_OBJ_WAVE,   8, 0,  11, 0, $3
+	anim_wait 8
+	anim_sound 6, 2, SFX_PSYCHIC
+	anim_obj ANIM_OBJ_WAVE,   8, 0,  12, 0, $4
+	anim_wait 8
+	anim_loop 3, .loop
+	anim_wait 32
+	anim_incbgeffect ANIM_BG_PSYCHIC
+	anim_wait 4
+	anim_ret
+
+BattleAnim2_PsychicFangs:
+	; the air warps around the target, then psychic jaws snap shut on it
+	anim_2gfx ANIM_GFX_CUT, ANIM_GFX_HIT
+	anim_bgeffect ANIM_BG_PSYCHIC, $0, $0, $0
+	anim_sound 6, 2, SFX_PSYCHIC
+	anim_wait 40
+	anim_incbgeffect ANIM_BG_PSYCHIC
+	anim_wait 4
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
+	anim_obj ANIM_OBJ_BITE, -15, 0,   7, 0, $a8
+	anim_obj ANIM_OBJ_BITE, -15, 0,   7, 0, $28
+	anim_wait 8
+	anim_sound 0, 1, SFX_BITE
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, -14, 0,   6, 0, $18
+	anim_wait 16
+	anim_sound 0, 1, SFX_BITE
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX,  16, 0,   8, 0, $18
+	anim_wait 24
+	anim_ret

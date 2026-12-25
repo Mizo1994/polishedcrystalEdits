@@ -428,6 +428,9 @@ endc
 	fardw2 BattleAnim2_RevelationDanceGhost
 	fardw2 BattleAnim2_RevelationDanceFairy
 	fardw2 BattleAnim2_FeatherDance
+	fardw2 BattleAnim2_SonicBoom
+	fardw2 BattleAnim2_Psywave
+	fardw2 BattleAnim2_PsychicFangs
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn

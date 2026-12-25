@@ -204,6 +204,11 @@ INCLUDE "engine/battle/move_effects/storm_front.asm"
 INCLUDE "engine/battle/move_effects/twilight.asm"
 
 
+SECTION "Variant Effects", ROMX
+
+INCLUDE "engine/battle/move_effects/variant_effects.asm"
+
+
 SECTION "Emergency Exit", ROMX
 
 INCLUDE "engine/battle/emergency_exit.asm"

@@ -2318,6 +2318,8 @@ SharpnessAbility:
 	call GetBattleVar
 	cp EFFECT_FOCUS_PUNCH ; shares Ceaseless Edge's slot
 	ret z
+	cp EFFECT_BRICK_BREAK ; Psychic Fangs shares Psycho Cut's slot
+	ret z
 	ld hl, SlicingMoves
 	ln b, 3, 2 ; x1.5
 	jr MoveBoostAbility
@@ -2337,7 +2339,7 @@ MoveBoostAbility:
 
 StrongJawAbility:
 ; 150% damage for biting moves (and the elemental fangs for ElemFangUsers,
-; Iron Head's slot for HyperFangUsers)
+; Iron Head's slot for HyperFangUsers, Psycho Cut's for PsychicFangsUsers)
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	ld hl, BitingMoves
@@ -2353,9 +2355,14 @@ StrongJawAbility:
 	jr z, .elem_fang
 	cp ICE_PUNCH_ICE_FANG
 	jr z, .elem_fang
+	cp PSYCHO_CUT
+	jr z, .psycho_cut
 	cp IRON_HEAD_HYPER_FANG
 	ret nz
 	ld hl, HyperFangUsers
+	jr .check_users
+.psycho_cut
+	ld hl, PsychicFangsUsers
 	jr .check_users
 .elem_fang
 	ld hl, ElemFangUsers

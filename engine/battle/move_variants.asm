@@ -131,6 +131,9 @@ INCLUDE "data/pokemon/storm_front_users.asm"
 INCLUDE "data/pokemon/laughing_gas_users.asm"
 INCLUDE "data/pokemon/twilight_night_users.asm"
 INCLUDE "data/pokemon/blood_moon_users.asm"
+INCLUDE "data/pokemon/sonic_boom_users.asm"
+INCLUDE "data/pokemon/psywave_users.asm"
+INCLUDE "data/pokemon/psychic_fangs_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -546,6 +549,13 @@ CheckUserIsDrumBeatingUser::
 	ld hl, DrumBeatingUsers
 	jmp _CheckMoveUserInList
 
+CheckUserIsPsychicFangsUser::
+; Carry if the Pokemon using the current move is a Psychic Fangs user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, PsychicFangsUsers
+	jmp _CheckMoveUserInList
+
 CheckUserIsFlowerTrickUser::
 ; Carry if the Pokemon using the current move is a Flower Trick user.
 ; Preserves bc, de and hl.
@@ -760,6 +770,10 @@ AdjustBattleMoveType:
 	dw .LaughingGas
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw .BloodMoon
+	db DRAGON_RAGE
+	dw .FixedDamage
+	db PSYCHO_CUT
+	dw .PsychicFangs
 	db 0
 
 .PartnerMove:
@@ -1344,6 +1358,28 @@ AdjustBattleMoveType:
 	lb de, EFFECT_LAUGHING_GAS, 100
 	jp .SetEffect
 
+.FixedDamage:
+; Dragon Rage's slot used as Sonic Boom or Psywave (the Psychic-type variant):
+; their power is the damage they do, except that PSYWAVE_POWER makes it random (see
+; GetPsywaveDamage). Preserves de.
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	pop de
+	ld [hl], SONIC_BOOM_POWER
+	ld a, d
+	cp PSYCHIC
+	ret nz
+	ld [hl], PSYWAVE_POWER
+	ret
+
+.PsychicFangs:
+; Psycho Cut's slot used as Psychic Fangs: breaks the target's screens, like Brick
+; Break.
+	push de
+	lb de, EFFECT_BRICK_BREAK, 0
+	jp .SetEffect
+
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
 ; critical hit (see AddHighCritStages). Preserves de.
@@ -1867,6 +1903,15 @@ MoveStatVariants:
 	db BUBBLE_BEAM
 	dw LaughingGasUsers
 	db POISON, 0
+	db DRAGON_RAGE
+	dw SonicBoomUsers
+	db FLYING, 0
+	db DRAGON_RAGE
+	dw PsywaveUsers
+	db PSYCHIC, 0
+	db PSYCHO_CUT ; same type and accuracy, but its handler above applies
+	dw PsychicFangsUsers
+	db PSYCHIC, 0
 	db 0
 
 GetMoveVariantStats::
@@ -2380,7 +2425,8 @@ CheckHighCritMove::
 ; Raging Bull; Flame Charge's slot does only as Esper Wing; Mud-Slap's slot
 ; does only as Twin Beam; Icicle Crash's slot does only as Blaze Kick;
 ; Acid's slot does only as Air Cutter; Flamethrower's slot does only as Freeze-Dry;
-; Ceaseless Edge's slot does, except as Focus Punch.
+; Ceaseless Edge's slot does, except as Focus Punch; Psycho Cut's slot does, except
+; as Psychic Fangs.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp FLAME_CHARGE_ESPER_WING
@@ -2415,6 +2461,12 @@ CheckHighCritMove::
 	ccf
 	ret
 .not_drill_peck
+	cp PSYCHO_CUT
+	jr nz, .not_psycho_cut
+	call CheckUserIsPsychicFangsUser
+	ccf
+	ret
+.not_psycho_cut
 	cp CEASELESS_EDGE_STONE_AXE
 	jr nz, .not_ceaseless_edge
 	call CheckUserIsFocusPunchUser
@@ -3262,6 +3314,8 @@ GetTempMonMovePower::
 	cp DREAM_EATER
 	ld b, CRYSTAL_BOLT_POWER
 	jp z, .variant
+	cp DRAGON_RAGE
+	jr z, .dragon_rage
 	cp EXTRASENSORY
 	jr z, .extrasensory
 	cp HYDRO_PUMP_ARMOR_CANNON
@@ -3285,6 +3339,13 @@ GetTempMonMovePower::
 	ld b, FOCUS_PUNCH_POWER
 	jr z, .variant
 	jr .base
+.dragon_rage
+	ld a, d
+	cp PSYCHIC
+	ld b, PSYWAVE_POWER
+	jr z, .variant
+	ld b, SONIC_BOOM_POWER
+	jr .variant
 .double_slap
 	ld a, d
 	and a ; cp NORMAL ; Pin Missile is as strong as Double Slap
@@ -3767,6 +3828,12 @@ MoveNameVariants:
 	dw AirCutterUsers, .AirCutter
 	db HYDRO_PUMP_ARMOR_CANNON
 	dw EerieSpellUsers, .EerieSpell
+	db DRAGON_RAGE
+	dw SonicBoomUsers, .SonicBoom
+	db DRAGON_RAGE
+	dw PsywaveUsers, .Psywave
+	db PSYCHO_CUT
+	dw PsychicFangsUsers, .PsychicFangs
 	db 0
 
 .Transform:   db "Transform@"
@@ -3920,6 +3987,9 @@ MoveNameVariants:
 .SacredFire:  db "Sacred Fire@"
 .Aeroblast:   db "Aeroblast@"
 .Spellbind:   db "Spellbind@"
+.SonicBoom:   db "Sonic Boom@"
+.Psywave:     db "Psywave@"
+.PsychicFangs: db "PsychicFangs@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -4442,6 +4512,22 @@ GetRageFormIndex::
 	ld hl, KowtowCleaveUsers
 	jmp GetListMovesFormIndex
 
+GetDragonRageFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Dragon Rage, 1 Sonic Boom, 2 Psywave.
+	ld hl, SonicBoomUsers
+	call GetListMovesFormIndex
+	and a
+	ret nz
+	ld hl, PsywaveUsers
+	call GetListMovesFormIndex
+	add a
+	ret
+
+GetPsychoCutFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Psycho Cut, 1 Psychic Fangs.
+	ld hl, PsychicFangsUsers
+	jmp GetListMovesFormIndex
+
 GetBugBuzzFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Bug Buzz, 1 Sparkling Aria.
 	ld hl, SparklingAriaUsers
@@ -4543,205 +4629,6 @@ GetCaptivateFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Captivate, 1 Eerie Impulse.
 	ld hl, EerieImpulseUsers
 	jmp GetListMovesFormIndex
-
-_BattleCommand_taunt:
-; The target can only use damaging moves for 3 turns (4 if it already moved
-; this turn, since the end of this turn ticks one off).
-	ld a, [wAttackMissed]
-	and a
-	jr nz, .failed
-	ldh a, [hBattleTurn]
-	and a
-	ld hl, wEnemyTauntCount
-	jr z, .got_count
-	ld hl, wPlayerTauntCount
-.got_count
-	ld a, [hl]
-	and TAUNT_COUNT_MASK
-	jr nz, .failed
-	push hl
-	call GetOpponentIgnorableAbility
-	pop hl
-	cp OBLIVIOUS
-	jr z, .oblivious
-	; a = 1 if the target already moved this turn
-	ld a, [wEnemyGoesFirst]
-	ld b, a
-	ldh a, [hBattleTurn]
-	xor b
-	add 3
-	or [hl] ; keep Throat Chop's count
-	ld [hl], a
-	farcall AnimateCurrentMove
-	ld hl, TauntEffectText
-	call StdBattleTextbox
-	farjp CheckOpponentMentalHerb
-
-.oblivious
-	farcall BeginAndShowOpponentAbility
-	ld hl, DoesntAffectText
-	call StdBattleTextbox
-	farjp EndAbility
-
-.failed
-	farcall AnimateFailedMove
-	farjp PrintButItFailed
-
-_BattleCommand_throatchop:
-; The target can't use sound moves for the rest of this turn and the next one.
-; Doesn't start over if it's already in effect.
-	ld a, [wEffectFailed]
-	and a
-	ret nz
-	ldh a, [hBattleTurn]
-	and a
-	ld hl, wEnemyTauntCount
-	jr z, .got_count
-	ld hl, wPlayerTauntCount
-.got_count
-	ld a, [hl]
-	and THROAT_CHOP_COUNT_MASK
-	ret nz
-	ld a, [hl]
-	or THROAT_CHOP_TURNS << 4
-	ld [hl], a
-	ret
-
-_BattleCommand_spellbind:
-; Gives the target a random status problem and takes 1/3 of its max HP. Fails if
-; the target is behind a Substitute, already has a status problem or is immune
-; to all of them.
-	ld a, [wAttackMissed]
-	and a
-	jmp nz, .failed
-	farcall CheckSubstituteOpp
-	jmp nz, .failed
-	ld a, BATTLE_VARS_STATUS_OPP
-	call GetBattleVar
-	and a
-	jmp nz, .failed
-
-	; bypass ineffectiveness checks to avoid residual results from last attack
-	ld a, EFFECTIVE
-	ld [wTypeModifier], a
-	xor a
-	ld [wEffectFailed], a
-
-	; Find which status problems the target can get: bit 0 = badly poisoned,
-	; 1 = paralyzed, 2 = asleep, 3 = frozen, 4 = burned. Each has the same
-	; chance; ones the target is immune to are left out of the roll.
-	ld e, 0
-	push de
-	ld b, 1 ; ignore Substitute
-	farcall CanPoisonTarget
-	pop de
-	jr nz, .no_poison
-	set 0, e
-.no_poison
-	push de
-	ld b, 1
-	farcall CanParalyzeTarget
-	pop de
-	jr nz, .no_paralyze
-	set 1, e
-.no_paralyze
-	push de
-	ld b, 1
-	farcall CanSleepTarget
-	pop de
-	jr nz, .no_sleep
-	set 2, e
-.no_sleep
-	push de
-	ld b, 1
-	farcall CanFreezeTarget
-	pop de
-	jr nz, .no_freeze
-	set 3, e
-.no_freeze
-	push de
-	ld b, 1
-	farcall CanBurnTarget
-	pop de
-	jr nz, .no_burn
-	set 4, e
-.no_burn
-	ld a, e
-	and a
-	jmp z, .failed
-
-	push de
-	farcall AnimateCurrentMove
-	pop de
-
-.roll
-	ld a, 5
-	call BattleRandomRange
-	ld c, a
-	ld b, a
-	inc b
-	ld a, e
-.shift
-	rrca
-	dec b
-	jr nz, .shift
-	jr nc, .roll ; not possible, roll again
-
-	ld a, c
-	and a
-	jr z, .poison
-	ld b, 1 << PAR
-	dec a
-	jr z, .got_status
-	dec a
-	jr z, .sleep
-	ld b, 1 << FRZ
-	dec a
-	jr z, .got_status
-	ld b, 1 << BRN
-	jr .got_status
-
-.sleep
-	; sleep for 1-6 turns, as in BattleCommand_sleep
-	ld a, 6
-	call BattleRandomRange
-	add 2
-	ld b, a
-	jr .got_status
-
-.poison
-	; fresh toxic counter (as in BattleCommand_toxic)
-	ldh a, [hBattleTurn]
-	and a
-	ld hl, wEnemyToxicCount
-	jr z, .got_toxic_count
-	ld hl, wPlayerToxicCount
-.got_toxic_count
-	ld [hl], 0
-	ld b, 1 << PSN | 1 << TOX
-.got_status
-	farcall StatusTarget
-
-	; Magic Guard only blocks the damage
-	call SwitchTurn
-	call GetTrueUserIgnorableAbility
-	cp MAGIC_GUARD
-	jmp z, SwitchTurn
-	call SwitchTurn
-	xor a
-	ld [wNumHits], a
-	ld de, ANIM_SPELLBIND_HURT
-	farcall PlayBattleAnimDE_OnlyIfVisible
-	call SwitchTurn
-	call GetThirdMaxHP
-	farcall SubtractHPFromUser
-	ld hl, HurtBySpellbindText
-	call StdBattleTextbox
-	jmp SwitchTurn
-
-.failed
-	farcall AnimateFailedMove
-	farjp PrintButItFailed
 
 CheckBattleAnimSubstitution::
 ; Checks the animation ID and possibly change it based on species.
@@ -5059,6 +4946,19 @@ CheckBattleAnimSubstitution::
 	ld hl, TorchSongUsers
 	jp .check_species_list
 .not_fiery_dance
+	cp DRAGON_RAGE
+	jr nz, .not_dragon_rage
+	ld de, ANIM_SONIC_BOOM
+	ld hl, SonicBoomUsers
+	call .check_species_list
+	ld de, ANIM_PSYWAVE
+	ld hl, PsywaveUsers
+	jp .check_species_list
+.not_dragon_rage
+	cp PSYCHO_CUT
+	ld de, ANIM_PSYCHIC_FANGS
+	ld hl, PsychicFangsUsers
+	jp z, .check_species_list
 	cp FEINT_ATTACK
 	ld de, ANIM_FLOWER_TRICK
 	ld hl, FlowerTrickUsers
