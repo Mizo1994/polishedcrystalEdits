@@ -1264,13 +1264,11 @@ BattleAnim3_GravelStorm:
 	anim_ret
 
 BattleAnim3_MyceliumTrap:
-	; Sticky Web's slot for Mycelium Trap users: the target's HP is absorbed, then
-	; mushrooms are thrown at its feet, where they pulse and give off spores
+	; Sticky Web's slot for Mycelium Trap users: mushrooms are thrown at the target's
+	; feet, where they pulse and give off spores, and then they absorb its HP
 	anim_3gfx ANIM_GFX_TRAP_MUSHROOM, ANIM_GFX_CHARGE, ANIM_GFX_POWDER
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SEANCE_DRAIN
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_SEANCE_DRAIN
-	anim_call BattleAnimSub3_MushroomAbsorb
-	anim_wait 24
 	anim_sound 16, 2, SFX_VINE_WHIP
 	anim_obj ANIM_OBJ_TRAP_MUSHROOM_THROWN, 48, 88, $20
 	anim_wait 8
@@ -1285,7 +1283,9 @@ BattleAnim3_MyceliumTrap:
 	anim_obj ANIM_OBJ_TRAP_SPORES, 132, 64, $2b
 	anim_obj ANIM_OBJ_TRAP_SPORES, 132, 64, $39
 	anim_obj ANIM_OBJ_TRAP_SPORES, 132, 64, $27
-	anim_wait 48
+	anim_wait 40
+	anim_call BattleAnimSub3_MushroomAbsorb
+	anim_wait 32
 	anim_ret
 
 BattleAnim3_MyceliumTrapAbsorb:

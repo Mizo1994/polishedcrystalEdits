@@ -1,7 +1,7 @@
 MyceliumTrapEffect:
-; Sticky Web's slot used as Mycelium Trap: absorbs MYCELIUM_TRAP_HP from the target,
-; then mushrooms do the same to whichever Pokemon is out on the opponent's side at
-; the end of each of MYCELIUM_TRAP_TURNS turns (see HandleMyceliumTrap). This is
+; Sticky Web's slot used as Mycelium Trap: sets mushrooms that absorb
+; MYCELIUM_TRAP_HP from the target right away, and then from whichever Pokemon is out on
+; its side at the end of each of MYCELIUM_TRAP_TURNS turns (see HandleMyceliumTrap). This is
 ; independent of Leech Seed. As with other hazards, a Substitute doesn't stop the
 ; mushrooms from being set, only the first absorption. If they're already there, the
 ; move only absorbs. It fails if it can do neither.
@@ -33,18 +33,9 @@ MyceliumTrapEffect:
 	push bc
 	farcall AnimateCurrentMove
 	pop bc
-	push bc
-	ld a, b
-	and a
-	jr z, .absorbed
-	call SwitchTurn
-	call MushroomsAbsorbHP
-	call SwitchTurn
-.absorbed
-	pop bc
 	ld a, c
 	and a
-	ret nz
+	jr nz, .absorb
 
 	call .GetOpponentSide
 	ld a, [hl]
@@ -52,11 +43,21 @@ MyceliumTrapEffect:
 	ld [hl], a
 
 	; the text names the opponent's side
+	push bc
 	call SwitchTurn
 	farcall GetTurnAndPlacePrefix
 	call SwitchTurn
 	ld hl, StartedMyceliumTrapText
-	jmp StdBattleTextbox
+	call StdBattleTextbox
+	pop bc
+
+.absorb
+	ld a, b
+	and a
+	ret z
+	call SwitchTurn
+	call MushroomsAbsorbHP
+	jmp SwitchTurn
 
 .missed
 	farcall AnimateFailedMove
