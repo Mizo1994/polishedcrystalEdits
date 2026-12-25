@@ -691,6 +691,7 @@ endc
 	learnset 50, WILD_CHARGE
 	learnset 53, LIGHT_SCREEN
 	learnset 58, THUNDER
+	learnset 62, FLARE_BLITZ_WAVE_CRASH ; Volt Tackle
 
 	evos_attacks RaichuPlain
 	learnset 1, THUNDERSHOCK
@@ -711,6 +712,7 @@ endc
 	learnset 52, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 53, LIGHT_SCREEN
 	learnset 58, THUNDER
+	learnset 62, FLARE_BLITZ_WAVE_CRASH ; Volt Tackle
 
 	evos_attacks RaichuAlolan
 	learnset 1, THUNDERSHOCK
@@ -733,6 +735,7 @@ endc
 	learnset 52, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 53, LIGHT_SCREEN
 	learnset 58, THUNDER
+	learnset 62, FLARE_BLITZ_WAVE_CRASH ; Volt Tackle
 
 	evos_attacks SandshrewPlain
 	evo_data EVOLVE_LEVEL, 22, SANDSLASH, PLAIN_FORM
@@ -13110,6 +13113,7 @@ endc
 	learnset 53, LIGHT_SCREEN
 	learnset 55, HURRICANE
 	learnset 58, THUNDER
+	learnset 62, FLARE_BLITZ_WAVE_CRASH ; Volt Tackle
 
 	evos_attacks PikachuSurf
 	evo_data EVOLVE_ITEM, THUNDERSTONE, RAICHU, PLAIN_FORM
@@ -13151,6 +13155,7 @@ endc
 	learnset 53, LIGHT_SCREEN
 	learnset 55, HYDRO_PUMP_ARMOR_CANNON ; Hydro Pump
 	learnset 58, THUNDER
+	learnset 62, FLARE_BLITZ_WAVE_CRASH ; Volt Tackle
 
 	evos_attacks PikachuRockStar
 	learnset 1, AIR_SLASH ; Baddy Bad (signature move)
@@ -13192,6 +13197,7 @@ endc
 	learnset 53, LIGHT_SCREEN
 	learnset 55, FOUL_PLAY
 	learnset 58, THUNDER
+	learnset 62, FLARE_BLITZ_WAVE_CRASH ; Volt Tackle
 
 	evos_attacks PikachuBelle
 	learnset 1, POWER_GEM ; Freezy Frost (signature move)
@@ -13233,6 +13239,7 @@ endc
 	learnset 53, LIGHT_SCREEN
 	learnset 55, BLIZZARD
 	learnset 58, THUNDER
+	learnset 62, FLARE_BLITZ_WAVE_CRASH ; Volt Tackle
 
 	evos_attacks PikachuPhd
 	learnset 1, EXTRASENSORY ; Glitzy Glow (signature move)
@@ -13272,6 +13279,7 @@ endc
 	learnset 53, LIGHT_SCREEN
 	learnset 55, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Future Sight
 	learnset 58, THUNDER
+	learnset 62, FLARE_BLITZ_WAVE_CRASH ; Volt Tackle
 
 	evos_attacks PikachuLibre
 	learnset 1, CLOSE_COMBAT ; signature move
@@ -13310,6 +13318,7 @@ endc
 	learnset 53, LIGHT_SCREEN
 	learnset 55, HI_JUMP_KICK
 	learnset 58, THUNDER
+	learnset 62, FLARE_BLITZ_WAVE_CRASH ; Volt Tackle
 
 	evos_attacks PikachuPopStar
 	learnset 1, STRANGE_STEAM ; Sparkly Swirl (signature move)
@@ -13350,6 +13359,7 @@ endc
 	learnset 53, LIGHT_SCREEN
 	learnset 55, WISH
 	learnset 58, THUNDER
+	learnset 62, FLARE_BLITZ_WAVE_CRASH ; Volt Tackle
 	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Carvanha

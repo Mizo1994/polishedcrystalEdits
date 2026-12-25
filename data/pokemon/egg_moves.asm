@@ -897,6 +897,7 @@ PichuEggSpeciesMoves:
 	db WISH
 	db FAKE_OUT
 	db DREAM_EATER ; Crystal Bolt
+	db FLARE_BLITZ_WAVE_CRASH ; Volt Tackle
 	db $ff
 
 CleffaEggSpeciesMoves:

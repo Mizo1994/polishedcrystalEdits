@@ -446,6 +446,7 @@ endc
 	fardw3 BattleAnim3_BarbBarrage
 	fardw3 BattleAnim3_GravApple
 	fardw3 BattleAnim3_AppleAcid
+	fardw3 BattleAnim3_VoltTackle
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn

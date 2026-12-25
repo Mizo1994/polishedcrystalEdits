@@ -380,6 +380,11 @@ BraveBirdDescription:
 	next "hurts the user."
 	done
 
+VoltTackleDescription:
+	text "Hurts the user and"
+	next "may paralyze."
+	done
+
 StompDescription:
 HeadbuttDescription:
 BiteDescription:

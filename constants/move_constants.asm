@@ -30,7 +30,7 @@
 	const GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; $16 (Meteor Assault, Rock Wrecker or Blood Moon for some Pokemon)
 	const STOMP_DIRE_CLAW ; $17 (Stomp; Dire Claw for some Pokemon)
 	const DOUBLE_KICK   ; $18 (Triple Kick for TripleKickUsers)
-	const FLARE_BLITZ_WAVE_CRASH ; $19
+	const FLARE_BLITZ_WAVE_CRASH ; $19 (Flare Blitz; Wave Crash or Volt Tackle for some Pokemon)
 	const STONE_EDGE    ; $1a
 	const FOCUS_BLAST   ; $1b
 	const TOXIC_SPIKES  ; $1c
@@ -451,6 +451,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_BARB_BARRAGE       ; (Infernal Parade move ID, Barb Barrage users)
 	const ANIM_GRAV_APPLE         ; (Bonemerang move ID, Grav Apple users)
 	const ANIM_APPLE_ACID         ; (Earth Power move ID, Apple Acid users)
+	const ANIM_VOLT_TACKLE        ; (Flare Blitz move ID, Volt Tackle users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10d
