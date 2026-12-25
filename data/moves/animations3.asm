@@ -952,11 +952,16 @@ BattleAnim3_FairyDust:
 	anim_ret
 
 BattleAnim3_PowderDust:
-	; Taunt's slot for Powder Dust users: the user blows scales at the
-	; target, which gets covered in fiery orange powder that glints like embers
+	; Taunt's slot for Powder Dust users: the user beats its wings and blows scales
+	; at the target, which gets covered in fiery orange powder that glints like embers
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GLOW_YELLOW
 	anim_2gfx ANIM_GFX_POWDER, ANIM_GFX_SHINE
-.blow
+	; the target shares lines with the wobbling user, so it is kept in place as objects
+	anim_battlergfx_2row
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $0, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
+.flap
 	anim_sound 6, 2, SFX_RAZOR_WIND
 	anim_obj ANIM_OBJ_POWDER_SHOOT, 56, 80, $35
 	anim_obj ANIM_OBJ_POWDER_SHOOT, 56, 80, $2b
@@ -964,8 +969,14 @@ BattleAnim3_PowderDust:
 	anim_obj ANIM_OBJ_POWDER_SHOOT, 56, 80, $39
 	anim_obj ANIM_OBJ_POWDER_SHOOT, 56, 80, $30
 	anim_wait 8
-	anim_loop 3, .blow
-	anim_wait 8
+	anim_loop 3, .flap
+	anim_wait 16
+	anim_incbgeffect ANIM_BG_WOBBLE_MON
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
+	anim_wait 5
+	anim_clearobjs
+	anim_wait 1
 .cover
 	anim_sound 0, 1, SFX_POWDER
 	anim_obj ANIM_OBJ_POWDER, 116, 16, $0
