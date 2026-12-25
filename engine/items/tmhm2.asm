@@ -1010,6 +1010,17 @@ GetMoveDesc:
 	ret
 
 .not_peck
+	cp GIGA_IMPACT
+	jr nz, .not_giga_impact
+	; Giga Impact's slot doubles as Hyper Drill
+	farcall GetGigaImpactFormIndex
+	and a
+	ld hl, GigaImpactDescription
+	ret z
+	ld hl, HyperDrillDescription
+	ret
+
+.not_giga_impact
 	cp BUG_BUZZ
 	jr nz, .not_bug_buzz
 	; Bug Buzz's slot doubles as Sparkling Aria
