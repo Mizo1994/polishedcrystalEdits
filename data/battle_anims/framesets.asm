@@ -919,10 +919,11 @@ endr
 	battleoamframe BATTLEANIMOAMSET_AIR_BLADE_BIG, 32, B_OAM_XFLIP
 	battleoamend
 	db 0 ; padding
-	; AIR_CUT_FRAME: a cut opens and closes
-	battleoamframe BATTLEANIMOAMSET_AIR_CUT_THIN,  2
-	battleoamframe BATTLEANIMOAMSET_AIR_CUT_WIDE,  5
-	battleoamframe BATTLEANIMOAMSET_AIR_CUT_THIN,  3
+	; AIR_CUT_FRAME: a cut opens and closes, with smaller ones spreading beside it
+	battleoamframe BATTLEANIMOAMSET_AIR_CUT_THIN,  1
+	battleoamframe BATTLEANIMOAMSET_AIR_CUT_OPEN,  3
+	battleoamframe BATTLEANIMOAMSET_AIR_CUT_SPREAD,  5
+	battleoamframe BATTLEANIMOAMSET_AIR_CUT_CLOSE,  4
 	battleoamdelete
 
 .Frameset_SpellbindCircle:
