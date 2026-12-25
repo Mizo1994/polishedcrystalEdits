@@ -10,6 +10,7 @@ TreeMons:
 	dw TreeMonSet_Forest
 	dw TreeMonSet_Apricorns
 	dw TreeMonSet_NoisyForest
+	dw TreeMonSet_YellowForest
 	dw TreeMonSet_Rock
 	assert_table_length NUM_TREEMON_SETS
 	dw TreeMonSet_City ; unused
@@ -122,6 +123,20 @@ TreeMonSet_NoisyForest:
 	tree_mon 60, ELECTRODE, HISUIAN_FORM, LEVEL_FROM_BADGES + 0
 	tree_mon 30, PINECO,                  LEVEL_FROM_BADGES - 2
 	tree_mon 10, FLAPPLE,                 LEVEL_FROM_BADGES + 3
+	db -1
+
+TreeMonSet_YellowForest:
+	tree_mon 40, PIKACHU, LEVEL_FROM_BADGES - 2
+	tree_mon 20, PICHU,   LEVEL_FROM_BADGES - 14
+	tree_mon 20, FURRET,  LEVEL_FROM_BADGES - 2
+	tree_mon 10, PAWMI,   LEVEL_FROM_BADGES - 3
+	tree_mon 10, EMOLGA,  LEVEL_FROM_BADGES - 3
+	db -1
+	; rare
+	tree_mon 40, EMOLGA,  LEVEL_FROM_BADGES - 2
+	tree_mon 30, PIKACHU, LEVEL_FROM_BADGES - 2
+	tree_mon 20, PAWMI,   LEVEL_FROM_BADGES - 3
+	tree_mon 10, PICHU,   LEVEL_FROM_BADGES - 14
 	db -1
 
 TreeMonSet_Rock:

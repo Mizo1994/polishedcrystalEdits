@@ -1,6 +1,6 @@
 ScratchUsers:
 ; TACKLE_SCRATCH is "Scratch" (with the Scratch animation and sound) for these
-; Pokemon, and "Tackle" for everyone else.
+; Pokemon, "Pound" for PoundUsers, and "Tackle" for everyone else.
 	dp CHARMANDER
 	dp AXEW
 	dp FRAXURE

@@ -38,7 +38,7 @@
 	const SNARL        ; $1e
 	const TRICK         ; $1f
 	const HEX           ; $20
-	const TACKLE_SCRATCH ; $21 (Tackle, or Scratch for ScratchUsers)
+	const TACKLE_SCRATCH ; $21 (Tackle, Scratch for ScratchUsers or Pound for PoundUsers)
 	const BODY_SLAM     ; $22
 	const WRAP          ; $23
 	const QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; $24 (Victory Dance, No Retreat, Wyvern Cry, Dragon Cheer or Shift Gear for some Pokemon)
@@ -69,7 +69,7 @@
 	const BUBBLE_BEAM   ; $3d (Laughing Gas for LaughingGasUsers)
 	const AURORA_BEAM   ; $3e
 	const HYPER_BEAM    ; $3f
-	const PECK          ; $40
+	const PECK          ; $40 (Branch Poke for BranchPokeUsers)
 	const DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; $41 (Leaf Blade, Meteor Mash, Raging Bull or Plasma Fists for some Pokemon)
 	const CLOSE_COMBAT  ; $42
 	const LOW_KICK      ; $43
@@ -437,6 +437,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_PSYWAVE            ; (Dragon Rage move ID, Psywave users)
 	const ANIM_PSYCHIC_FANGS      ; (Psycho Cut move ID, Psychic Fangs users)
 	const ANIM_DARKEST_LARIAT     ; (Rage move ID, Darkest Lariat users)
+	const ANIM_BRANCH_POKE        ; (Peck move ID, Branch Poke users)
+	const ANIM_POUND              ; (Tackle move ID, Pound users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10d

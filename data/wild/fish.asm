@@ -23,6 +23,7 @@ FishGroups:
 	fishgroup 60 percent, (60 + 3) percent, .Remoraid_Old,         .Remoraid_Good,         .Remoraid_Super
 	fishgroup 65 percent, (65 + 5) percent, .Hisuian_Qwilfish_Old, .Hisuian_Qwilfish_Good, .Hisuian_Qwilfish_Super
 	fishgroup 65 percent, (65 + 5) percent, .Staryu_Old,           .Staryu_Good,           .Staryu_Super
+	fishgroup 70 percent, (70 + 5) percent, .YellowForest_Old,     .YellowForest_Good,     .YellowForest_Super
 	fishgroup 65 percent, (65 + 5) percent, .Wimpod_Swarm_Old,     .Wimpod_Swarm_Good,     .Wimpod_Swarm_Super
 	fishgroup 65 percent, (65 + 5) percent, .Dewpider_Swarm_Old,   .Dewpider_Swarm_Good,   .Dewpider_Swarm_Super
 	assert_table_length NUM_FISHGROUPS_WITH_SWARMS
@@ -259,6 +260,21 @@ ENDM
 	fishentry  70 percent,     STARYU,     40
 	fishentry  90 percent + 1, KRABBY,     40
 	fishentry 100 percent,     KINGLER,    40
+
+.YellowForest_Old:
+	fishentry  70 percent + 1, AZURILL,    10
+	fishentry  85 percent + 1, AZURILL,    10
+	fishentry 100 percent,     MARILL,     10
+.YellowForest_Good:
+	fishentry  35 percent,     MARILL,     20
+	fishentry  70 percent,     AZURILL,    20
+	fishentry  90 percent + 1, MARILL,     20
+	fishentry 100 percent,     PIKACHU,    PIKACHU_SURF_FORM, 20
+.YellowForest_Super:
+	fishentry  40 percent,     MARILL,     40
+	fishentry  70 percent,     PIKACHU,    PIKACHU_SURF_FORM, 40
+	fishentry  90 percent + 1, MARILL,     40
+	fishentry 100 percent,     PIKACHU,    PIKACHU_SURF_FORM, 40
 
 .Wimpod_Swarm_Old:
 	fishentry  70 percent + 1, MAGIKARP,   10
