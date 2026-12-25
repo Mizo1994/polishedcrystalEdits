@@ -148,12 +148,12 @@ GetTempMonMovePower::
 	cp GRASS ; Dragon Darts is as strong as Bonemerang
 	ld b, GRAV_APPLE_POWER
 	jp z, .variant
-	jr .base
+	jp .base
 .mega_drain
 	ld a, d
 	cp GHOST ; Bouncy Bubble is as strong as Mega Drain
 	ld b, ASTONISH_POWER
-	jr z, .variant
+	jp z, .variant
 	jr .base
 .dragon_rage
 	ld a, d

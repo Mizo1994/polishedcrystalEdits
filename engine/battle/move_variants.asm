@@ -1164,7 +1164,7 @@ AdjustBattleMoveType:
 ; Shell Smash's slot used as Grudge: haunts the target's side, taking PP.
 	push de
 	lb de, EFFECT_GRUDGE, 0
-	jr .SetEffect
+	jmp .SetEffect
 
 .Seance:
 ; Dazzle's slot used as Séance: haunts the target's side, draining HP.
@@ -2526,11 +2526,16 @@ CheckUserBitesWithBugBite::
 	call CheckUserIsFlipTurnUser
 	ccf
 	ret nc
-	push hl
-	ld hl, PluckUsers
-	call _CheckMoveUserInList
+	call CheckUserIsPluckUser
 	ccf
 	ret
+
+CheckUserIsPluckUser:
+; Carry if the Pokemon using the current move uses Bug Bite's slot as Pluck.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, PluckUsers
+	jmp _CheckMoveUserInList
 
 AddHighCritStages::
 ; Add the move's own critical hit stages to c: 1 for a high critical hit ratio,
