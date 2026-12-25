@@ -370,21 +370,17 @@ BattleAnimOAMData:
 	battleanimoam $04,  4, .OAMData_UserMini ; BATTLEANIMOAMSET_USER_MINI_2
 	battleanimoam $00,  4, .OAMData_VoltTrail ; BATTLEANIMOAMSET_VOLT_TRAIL_1
 	battleanimoam $04,  4, .OAMData_VoltTrail ; BATTLEANIMOAMSET_VOLT_TRAIL_2
+	battleanimoam $00, 12, .OAMData_Longsword ; BATTLEANIMOAMSET_LONGSWORD
+	battleanimoam $00, 15, .OAMData_CleaveStart ; BATTLEANIMOAMSET_CLEAVE_START
+	battleanimoam $00, 28, .OAMData_CleaveFull ; BATTLEANIMOAMSET_CLEAVE_FULL
+	battleanimoam $00, 14, .OAMData_CleaveEnd ; BATTLEANIMOAMSET_CLEAVE_END
+	battleanimoam $00,  8, .OAMData_CleaveCut ; BATTLEANIMOAMSET_CLEAVE_CUT
+	battleanimoam $00, 22, .OAMData_CleaveGash ; BATTLEANIMOAMSET_CLEAVE_GASH
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
 	dsprite  -1, 0,  -1, 4, $00, $0
 	dsprite   0, 0,  -1, 4, $01, $0
-
-.OAMData_56:
-	dsprite  -1, 4,  -1, 0, $00, $0
-	dsprite  -1, 4,   0, 0, $01, $0
-
-.OAMData_03:
-	dsprite  -1, 0,  -1, 0, $00, $0
-	dsprite  -1, 0,   0, 0, $01, $0
-	dsprite   0, 0,  -1, 0, $02, $0
-	dsprite   0, 0,   0, 0, $03, $0
 
 .OAMData_02:
 	dsprite  -1, 0,  -1, 0, $00, $0
@@ -583,6 +579,7 @@ BattleAnimOAMData:
 	dsprite   0, 0,  -1, 0, $01, $0
 	dsprite   0, 0,   0, 0, $00, $0 | OAM_XFLIP | OAM_YFLIP
 
+.OAMData_81: ; the first part of .OAMData_30
 .OAMData_30:
 	dsprite  -1, 0,  -1, 0, $00, $0
 	dsprite  -1, 0,   0, 0, $01, $0
@@ -1018,17 +1015,12 @@ BattleAnimOAMData:
 	dsprite   0, 0,   0, 0, $01, $0 | OAM_XFLIP | OAM_YFLIP
 	dsprite   1, 0,   0, 0, $00, $0 | OAM_XFLIP | OAM_YFLIP
 
-.OAMData_81:
-	dsprite  -1, 0,  -1, 0, $00, $0
-	dsprite  -1, 0,   0, 0, $01, $0
-	dsprite   0, 0,  -1, 0, $01, $0 | OAM_XFLIP | OAM_YFLIP
-	dsprite   0, 0,   0, 0, $00, $0 | OAM_XFLIP | OAM_YFLIP
-
 .OAMData_87:
 	dsprite  -2, 4,  -1, 0, $00, $0
 	dsprite  -2, 4,   0, 0, $01, $0
 	dsprite  -1, 4,  -1, 0, $02, $0
 	dsprite  -1, 4,   0, 0, $03, $0
+.OAMData_56: ; shares part of .OAMData_87
 	dsprite  -1, 4,  -1, 0, $00, $0
 	dsprite  -1, 4,   0, 0, $01, $0
 	dsprite   0, 4,  -1, 0, $02, $0
@@ -1047,6 +1039,7 @@ BattleAnimOAMData:
 	dsprite  -2, 0,   0, 0, $01, $0
 	dsprite  -1, 0,  -1, 0, $02, $0
 	dsprite  -1, 0,   0, 0, $03, $0
+.OAMData_03: ; shares part of .OAMData_88
 	dsprite  -1, 0,  -1, 0, $00, $0
 	dsprite  -1, 0,   0, 0, $01, $0
 	dsprite   0, 0,  -1, 0, $02, $0
@@ -1232,24 +1225,6 @@ BattleAnimOAMData:
 	dsprite  -4, 0,   8, 4, $00, $0
 	dsprite  -2, 0,  10, 4, $00, $0
 
-.OAMData_d8:
-	dbsprite  -2,  -2, 0, 0, $00, $0
-	dbsprite  -1,  -2, 0, 0, $01, $0
-	dbsprite   0,  -2, 0, 0, $02, $0
-	dbsprite   1,  -2, 0, 0, $03, $0
-	dbsprite  -2,  -1, 0, 0, $04, $0
-	dbsprite  -1,  -1, 0, 0, $05, $0
-	dbsprite   0,  -1, 0, 0, $06, $0
-	dbsprite   1,  -1, 0, 0, $07, $0
-	dbsprite  -2,   0, 0, 0, $07, OAM_XFLIP | OAM_YFLIP
-	dbsprite  -1,   0, 0, 0, $06, OAM_XFLIP | OAM_YFLIP
-	dbsprite   0,   0, 0, 0, $05, OAM_XFLIP | OAM_YFLIP
-	dbsprite   1,   0, 0, 0, $04, OAM_XFLIP | OAM_YFLIP
-	dbsprite  -2,   1, 0, 0, $03, OAM_XFLIP | OAM_YFLIP
-	dbsprite  -1,   1, 0, 0, $02, OAM_XFLIP | OAM_YFLIP
-	dbsprite   0,   1, 0, 0, $01, OAM_XFLIP | OAM_YFLIP
-	dbsprite   1,   1, 0, 0, $00, OAM_XFLIP | OAM_YFLIP
-
 .OAMData_dd:
 	dbsprite  -2,  -4, 0, 7, $01, $0
 	dbsprite  -1,  -4, 0, 7, $02, $0
@@ -1390,17 +1365,6 @@ BattleAnimOAMData:
 	dbsprite  -6, -1, -1, 0, $00, OAM_XFLIP
 	dbsprite  -7,  0, -1, 0, $00, OAM_YFLIP
 	dbsprite  -6,  0, -1, 0, $00, OAM_XFLIP | OAM_YFLIP
-
-.OAMData_ec:
-	dbsprite  -2,  -2, 4, 4, $00, $0
-	dbsprite  -1,  -2, 4, 4, $01, $0
-	dbsprite   0,  -2, 4, 4, $00, OAM_XFLIP
-	dbsprite  -2,  -1, 4, 4, $02, $0
-	dbsprite  -1,  -1, 4, 4, $03, $0
-	dbsprite   0,  -1, 4, 4, $02, OAM_XFLIP
-	dbsprite  -2,   0, 4, 4, $04, $0
-	dbsprite  -1,   0, 4, 4, $05, $0
-	dbsprite   0,   0, 4, 4, $04, OAM_XFLIP
 
 .OAMData_ed:
 	dbsprite  -2,  -2, 4, 4, $00, $0
@@ -1604,6 +1568,7 @@ BattleAnimOAMData:
 	dbsprite  -1,   0, 4, 4, $01, OAM_XFLIP | OAM_YFLIP
 	dbsprite   0,   0, 4, 4, $00, OAM_XFLIP | OAM_YFLIP
 
+.OAMData_ec: ; the first part of .OAMData_Mushroom1
 .OAMData_Mushroom1:
 	dbsprite  -2,  -2, 4, 4, $00, $0
 	dbsprite  -1,  -2, 4, 4, $01, $0
@@ -1956,30 +1921,6 @@ BattleAnimOAMData:
 	dbsprite  10, -4,  0,   0,$04, $0
 	dbsprite  12,  1,  2,   0,$04, $0
 
-.OAMData_SpellbindCircleSmall:
-	dbsprite  -1,  -1, 0, 0, $00, $0
-	dbsprite   0,  -1, 0, 0, $00, OAM_XFLIP
-	dbsprite  -1,   0, 0, 0, $00, OAM_YFLIP
-	dbsprite   0,   0, 0, 0, $00, OAM_XFLIP | OAM_YFLIP
-
-.OAMData_SpellbindCircleMedium:
-	dbsprite  -2,  -2, 0, 0, $01, $0
-	dbsprite  -1,  -2, 0, 0, $02, $0
-	dbsprite   0,  -2, 0, 0, $02, OAM_XFLIP
-	dbsprite   1,  -2, 0, 0, $01, OAM_XFLIP
-	dbsprite  -2,  -1, 0, 0, $03, $0
-	dbsprite  -1,  -1, 0, 0, $04, $0
-	dbsprite   0,  -1, 0, 0, $04, OAM_XFLIP
-	dbsprite   1,  -1, 0, 0, $03, OAM_XFLIP
-	dbsprite  -2,   0, 0, 0, $03, OAM_YFLIP
-	dbsprite  -1,   0, 0, 0, $04, OAM_YFLIP
-	dbsprite   0,   0, 0, 0, $04, OAM_XFLIP | OAM_YFLIP
-	dbsprite   1,   0, 0, 0, $03, OAM_XFLIP | OAM_YFLIP
-	dbsprite  -2,   1, 0, 0, $01, OAM_YFLIP
-	dbsprite  -1,   1, 0, 0, $02, OAM_YFLIP
-	dbsprite   0,   1, 0, 0, $02, OAM_XFLIP | OAM_YFLIP
-	dbsprite   1,   1, 0, 0, $01, OAM_XFLIP | OAM_YFLIP
-
 .OAMData_SpellbindCircle1:
 	dbsprite  -2,  -3, 0, 0, $05, $0
 	dbsprite  -1,  -3, 0, 0, $06, $0
@@ -2126,6 +2067,7 @@ BattleAnimOAMData:
 	dbsprite   0,   1, 0, 0, $01, OAM_XFLIP | OAM_YFLIP
 	dbsprite   1,   1, 0, 0, $00, OAM_XFLIP | OAM_YFLIP
 
+.OAMData_d8: ; the first part of .OAMData_Gear2
 .OAMData_Gear2:
 	dbsprite  -2,  -2, 0, 0, $00, $0
 	dbsprite  -1,  -2, 0, 0, $01, $0
@@ -2414,12 +2356,14 @@ BattleAnimOAMData:
 	dbsprite  -1,  -1, 4, 0, $02, $0
 	dbsprite  -1,   0, 4, 0, $00, $0
 
+.OAMData_SpellbindCircleSmall: ; the first part of .OAMData_ArcaneBloomBud
 .OAMData_ArcaneBloomBud:
 	dbsprite  -1,  -1, 0, 0, $00, $0
 	dbsprite   0,  -1, 0, 0, $00, OAM_XFLIP
 	dbsprite  -1,   0, 0, 0, $00, OAM_YFLIP
 	dbsprite   0,   0, 0, 0, $00, OAM_XFLIP | OAM_YFLIP
 
+.OAMData_SpellbindCircleMedium: ; the first part of .OAMData_ArcaneBloomMedium
 .OAMData_ArcaneBloomMedium:
 	dbsprite  -2,  -2, 0, 0, $01, $0
 	dbsprite  -1,  -2, 0, 0, $02, $0
@@ -2579,15 +2523,6 @@ BattleAnimOAMData:
 	dbsprite  -1,   0, 0, 4, $08, OAM_YFLIP
 	dbsprite   0,   0, 0, 4, $09, OAM_YFLIP
 
-.OAMData_AirCutThin:
-	dbsprite  -1,  -4, 4, 4, $0b, $0
-	dbsprite  -1,  -3, 4, 4, $0b, $0
-	dbsprite  -1,  -2, 4, 4, $0b, $0
-	dbsprite  -1,  -1, 4, 4, $0b, $0
-	dbsprite  -1,   0, 4, 4, $0b, $0
-	dbsprite  -1,   1, 4, 4, $0b, $0
-	dbsprite  -1,   2, 4, 4, $0b, $0
-
 .OAMData_AirCutOpen:
 	dbsprite  -1,  -4, 4, 4, $0c, $0
 	dbsprite  -1,  -3, 4, 4, $0d, $0
@@ -2630,6 +2565,7 @@ BattleAnimOAMData:
 	dbsprite   1,  -3, 4, 6, $0c, $0
 	dbsprite   1,  -2, 4, 6, $0f, OAM_YFLIP
 
+.OAMData_AirCutThin: ; the first part of .OAMData_AirCutClose
 .OAMData_AirCutClose:
 	dbsprite  -1,  -4, 4, 4, $0b, $0
 	dbsprite  -1,  -3, 4, 4, $0b, $0
@@ -2696,3 +2632,83 @@ BattleAnimOAMData:
 	dsprite  -1, 4,  -1, 0, $01, $0
 	dsprite  -1, 4,   0, 0, $02, $0
 	dsprite  -1, 4,   1, 0, $03, $0
+
+.OAMData_Longsword:
+	dbsprite  -1,  -3, 0, 0, $00, $0
+	dbsprite   0,  -3, 0, 0, $01, $0
+	dbsprite  -1,  -2, 0, 0, $02, $0
+	dbsprite   0,  -2, 0, 0, $03, $0
+	dbsprite  -1,  -1, 0, 0, $04, $0
+	dbsprite   0,  -1, 0, 0, $05, $0
+	dbsprite  -1,   0, 0, 0, $06, $0
+	dbsprite   0,   0, 0, 0, $07, $0
+	dbsprite  -1,   1, 0, 0, $08, $0
+	dbsprite   0,   1, 0, 0, $09, $0
+	dbsprite  -1,   2, 0, 0, $0a, $0
+	dbsprite   0,   2, 0, 0, $0b, $0
+
+.OAMData_CleaveStart: ; the first part of .OAMData_CleaveFull
+.OAMData_CleaveFull:
+	dbsprite   3,  -4, 0, 0, $00, $0
+	dbsprite   3,  -3, 0, 0, $01, $0
+	dbsprite   2,  -3, 0, 0, $02, $0
+	dbsprite   3,  -2, 0, 0, $03, $0
+	dbsprite   2,  -2, 0, 0, $04, $0
+	dbsprite   3,  -1, 0, 0, $05, $0
+	dbsprite   1,  -2, 0, 0, $06, $0
+	dbsprite   2,  -1, 0, 0, $07, $0
+	dbsprite   1,  -1, 0, 0, $08, $0
+	dbsprite   2,   0, 0, 0, $09, $0
+	dbsprite   0,  -1, 0, 0, $0a, $0
+	dbsprite   1,   0, 0, 0, $0b, $0
+	dbsprite   2,   1, 0, 0, $0c, $0
+	dbsprite   0,   0, 0, 0, $0d, $0
+.OAMData_CleaveEnd: ; the last part of .OAMData_CleaveFull
+	dbsprite   1,   1, 0, 0, $0e, $0
+	dbsprite  -1,   0, 0, 0, $0f, $0
+	dbsprite   0,   1, 0, 0, $10, $0
+	dbsprite   1,   2, 0, 0, $0c, $0
+	dbsprite  -1,   1, 0, 0, $11, $0
+	dbsprite   0,   2, 0, 0, $12, $0
+	dbsprite  -2,   1, 0, 0, $13, $0
+	dbsprite  -1,   2, 0, 0, $14, $0
+	dbsprite  -2,   2, 0, 0, $15, $0
+	dbsprite  -1,   3, 0, 0, $16, $0
+	dbsprite  -3,   2, 0, 0, $17, $0
+	dbsprite  -2,   3, 0, 0, $18, $0
+	dbsprite  -3,   3, 0, 0, $19, $0
+	dbsprite  -4,   3, 0, 0, $1a, $0
+
+.OAMData_CleaveCut:
+	dbsprite   3,  -4, 0, 0, $1b, $0
+	dbsprite   2,  -3, 0, 0, $1c, $0
+	dbsprite   1,  -2, 0, 0, $1d, $0
+	dbsprite   0,  -1, 0, 0, $1d, $0
+	dbsprite  -1,   0, 0, 0, $1d, $0
+	dbsprite  -2,   1, 0, 0, $1d, $0
+	dbsprite  -3,   2, 0, 0, $1c, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -4,   3, 0, 0, $1b, OAM_XFLIP | OAM_YFLIP
+
+.OAMData_CleaveGash:
+	dbsprite   2,  -4, 0, 0, $1e, $0
+	dbsprite   3,  -4, 0, 0, $1f, $0
+	dbsprite   1,  -3, 0, 0, $20, $0
+	dbsprite   2,  -3, 0, 0, $21, $0
+	dbsprite   3,  -3, 0, 0, $22, $0
+	dbsprite   0,  -2, 0, 0, $23, $0
+	dbsprite   1,  -2, 0, 0, $24, $0
+	dbsprite   2,  -2, 0, 0, $25, $0
+	dbsprite  -1,  -1, 0, 0, $26, $0
+	dbsprite   0,  -1, 0, 0, $27, $0
+	dbsprite   1,  -1, 0, 0, $28, $0
+	dbsprite  -2,   0, 0, 0, $28, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -1,   0, 0, 0, $27, $0
+	dbsprite   0,   0, 0, 0, $26, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -3,   1, 0, 0, $25, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -2,   1, 0, 0, $24, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -1,   1, 0, 0, $23, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -4,   2, 0, 0, $22, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -3,   2, 0, 0, $21, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -2,   2, 0, 0, $20, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -4,   3, 0, 0, $1f, OAM_XFLIP | OAM_YFLIP
+	dbsprite  -3,   3, 0, 0, $1e, OAM_XFLIP | OAM_YFLIP

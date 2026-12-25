@@ -353,6 +353,8 @@ AnimObjAirSlashGFX::     INCBIN "gfx/battle_anims/air_slash.2bpp.lzp"
 AnimObjAppleGFX::        INCBIN "gfx/battle_anims/apple.2bpp.lzp"
 AnimObjSmallAppleGFX::   INCBIN "gfx/battle_anims/small_apple.2bpp.lzp"
 AnimObjVoltTrailGFX::   INCBIN "gfx/battle_anims/volt_trail.2bpp.lzp"
+AnimObjLongswordGFX::    INCBIN "gfx/battle_anims/longsword.2bpp.lzp"
+AnimObjVikingCleaveGFX:: INCBIN "gfx/battle_anims/viking_cleave.2bpp.lzp"
 
 
 SECTION "Weather Icons", ROMX

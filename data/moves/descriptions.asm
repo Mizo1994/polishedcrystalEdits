@@ -1153,6 +1153,11 @@ RockWreckerDescription:
 	next "No repeats."
 	done
 
+VikingCleaveDescription:
+	text "A heavy longsword"
+	next "slash. No repeats."
+	done
+
 BloodMoonDescription:
 	text "A blood-red moon"
 	next "beam. No repeats."

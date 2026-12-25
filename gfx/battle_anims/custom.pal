@@ -460,6 +460,11 @@ if !DEF(MONOCHROME)
 	RGB 29, 31, 14
 	RGB 14, 27, 03
 	RGB 01, 10, 01
+; longsword (steel with a white shine)
+	RGB 31, 31, 31
+	RGB 31, 31, 31
+	RGB 22, 25, 29
+	RGB 08, 11, 17
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR
