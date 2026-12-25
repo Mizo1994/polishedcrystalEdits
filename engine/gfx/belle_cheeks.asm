@@ -3,7 +3,7 @@
 ; whose middle two colors are otherwise unused. The cheek tiles use the palette
 ; of the gender icons and exp bar, which already has red, with yellow in place
 ; of blue. So the exp bar and the male icon are yellow while Belle is in battle.
-; On other screens, the hood is dotted, and the cheeks are red if a palette can
+; On other screens, the hood is white, and the cheeks are red if a palette can
 ; be borrowed, or black.
 
 ; Female Eevee does the same for its flower, and the heart in its animation:
@@ -25,18 +25,18 @@ DEF BELLE_FRONT_CHEEKS_WIDTH EQU 3
 DEF BELLE_BACK_CHEEK_X EQU 4
 DEF BELLE_BACK_CHEEK_Y EQU 4
 
+; Position of the hood within the 6x6 backpic
+DEF BELLE_BACK_HOOD_X EQU 3
+DEF BELLE_BACK_HOOD_Y EQU 1
+
 ; Indexes in BelleBattleGFX. The cheek tiles have red as color 1 and the body
 ; color as color 2. The substitute doll has its own versions of the cheek tiles,
 ; which only use the body color.
 	const_def
-	const BELLEGFX_FRONT_HOOD_TOP
-	const BELLEGFX_FRONT_HOOD_LEFT
-	const BELLEGFX_FRONT_HOOD_RIGHT
-	const BELLEGFX_FRONT_HOOD_BOTTOM
-	const BELLEGFX_FRONT_CHEEKS
-	const_skip BELLE_FRONT_CHEEKS_WIDTH - 1
-	const BELLEGFX_BACK_HOOD_TOP
-	const BELLEGFX_BACK_HOOD_BOTTOM
+	const BELLEGFX_FRONT ; see PatchMenuFrontpic.BelleBattleTiles
+	const_skip 13 - 1
+	const BELLEGFX_BACK_HOOD ; 2x2
+	const_skip 2 * 2 - 1
 	const BELLEGFX_BACK_CHEEK
 	const BELLEGFX_SUBSTITUTE_FRONT
 	const_skip BELLE_FRONT_CHEEKS_WIDTH - 1
@@ -177,8 +177,11 @@ if !DEF(MONOCHROME)
 	call CheckPlayerBelle
 	ret nz
 	load_belle_back_tile BELLEGFX_BACK_CHEEK, BELLE_BACK_CHEEK_X, BELLE_BACK_CHEEK_Y
-	load_belle_back_tile BELLEGFX_BACK_HOOD_TOP, 3, 1
-	load_belle_back_tile BELLEGFX_BACK_HOOD_BOTTOM, 3, 2
+for y, 2
+for x, 2
+	load_belle_back_tile BELLEGFX_BACK_HOOD + y * 2 + x, BELLE_BACK_HOOD_X + x, BELLE_BACK_HOOD_Y + y
+endr
+endr
 endc
 	ret
 
@@ -246,9 +249,10 @@ SetBelleCheekAttributes::
 if !DEF(MONOCHROME)
 	ld a, PAL_BATTLE_BG_TEXT
 	ldcoord_a 12 + 2, 0, wAttrmap
-	ldcoord_a 12 + 1, 1, wAttrmap
-	ldcoord_a 12 + 2, 1, wAttrmap
-	ldcoord_a 12 + 1, 2, wAttrmap
+	ldcoord_a 12 + 3, 0, wAttrmap
+	hlcoord 12 + 1, 1, wAttrmap
+	lb bc, 2, 4
+	call FillBoxWithByte
 	hlcoord 12 + BELLE_FRONT_CHEEKS_X, BELLE_FRONT_CHEEKS_Y, wAttrmap
 	ld a, PAL_BATTLE_BG_EXP_GENDER
 rept BELLE_FRONT_CHEEKS_WIDTH - 1
@@ -261,8 +265,9 @@ endc
 	jr nz, .no_player
 if !DEF(MONOCHROME)
 	ld a, PAL_BATTLE_BG_TEXT
-	ldcoord_a 2 + 3, 6 + 1, wAttrmap
-	ldcoord_a 2 + 3, 6 + 2, wAttrmap
+	hlcoord 2 + BELLE_BACK_HOOD_X, 6 + BELLE_BACK_HOOD_Y, wAttrmap
+	lb bc, 2, 2
+	call FillBoxWithByte
 	ld a, PAL_BATTLE_BG_EXP_GENDER
 	ldcoord_a 2 + BELLE_BACK_CHEEK_X, 6 + BELLE_BACK_CHEEK_Y, wAttrmap
 endc
@@ -370,7 +375,7 @@ endc
 
 if !DEF(MONOCHROME)
 .HoodColor:
-	RGB 24, 24, 25
+	RGB 28, 28, 29
 .CheekColor:
 	RGB 29, 05, 05
 
@@ -875,30 +880,45 @@ else
 	call GetPaddedFrontpicAddress
 	ld h, d
 	ld l, e
-	ld bc, BelleBattleGFX tile BELLEGFX_FRONT_HOOD_TOP
-	ld de, (2 * 7 + 0) tiles
+	ld bc, BelleBattleGFX tile BELLEGFX_FRONT
+	ld de, .BelleBattleTiles
+.battle_loop
+	ld a, [de]
+	cp -1
+	ret z
+	inc de
+	push de
 	push hl
+	; de = a tiles
+	swap a
+	ld e, a
+	and $f
+	ld d, a
+	xor e
+	ld e, a
 	call .CopyTile
 	pop hl
-	ld de, (1 * 7 + 1) tiles
-	push hl
-	call .CopyTile
-	pop hl
-	ld de, (2 * 7 + 1) tiles
-	push hl
-	call .CopyTile
-	pop hl
-	ld de, (1 * 7 + 2) tiles
-	push hl
-	call .CopyTile
-	pop hl
-	assert BELLEGFX_FRONT_HOOD_BOTTOM + 1 == BELLEGFX_FRONT_CHEEKS
-	jr .got_cheeks
+	pop de
+	jr .battle_loop
+
+.BelleBattleTiles:
+; x * 7 + y of each tile in BelleBattleGFX from BELLEGFX_FRONT
+	; hood
+	db 2 * 7 + 0, 3 * 7 + 0
+	db 1 * 7 + 1, 2 * 7 + 1, 3 * 7 + 1, 4 * 7 + 1
+	db 1 * 7 + 2, 3 * 7 + 2, 4 * 7 + 2
+	; cheeks
+for x, BELLE_FRONT_CHEEKS_WIDTH
+	db (BELLE_FRONT_CHEEKS_X + x) * 7 + BELLE_FRONT_CHEEKS_Y
+endr
+	; hood tile in the blinking frame, which is stored after the base pic
+	db 7 * 7 + 1
+	assert @ - .BelleBattleTiles == BELLEGFX_BACK_HOOD - BELLEGFX_FRONT
+	db -1
 endc
 
 .belle
 	ld bc, BelleCheeksGFX
-.got_cheeks
 for x, BELLE_FRONT_CHEEKS_WIDTH
 	push hl
 	ld de, ((BELLE_FRONT_CHEEKS_X + x) * 7 + BELLE_FRONT_CHEEKS_Y) tiles
