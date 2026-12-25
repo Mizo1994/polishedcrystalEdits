@@ -108,6 +108,8 @@ GetTempMonMovePower::
 	jr nz, .next
 	cp DOUBLE_SLAP_PIN_MISSILE
 	jr z, .double_slap
+	cp HEAD_SMASH
+	jp z, .head_smash
 	cp DRAGON_RAGE
 	jr z, .dragon_rage
 	cp MEGA_DRAIN
@@ -161,7 +163,7 @@ GetTempMonMovePower::
 	ld b, PSYWAVE_POWER
 	jp z, .variant
 	ld b, SONIC_BOOM_POWER
-	jr .variant
+	jp .variant
 .double_slap
 	ld a, d
 	and a ; cp NORMAL ; Pin Missile is as strong as Double Slap
@@ -228,6 +230,12 @@ GetTempMonMovePower::
 	ld a, d
 	cp ELECTRIC ; the other variants are as strong as Drill Peck
 	ld b, PLASMA_FISTS_POWER
+	jr z, .variant
+	jr .base
+.head_smash
+	ld a, d
+	cp GROUND ; Chloroblast is as strong as Head Smash
+	ld b, HEADLONG_RUSH_POWER
 	jr z, .variant
 	jr .base
 .petal_dance

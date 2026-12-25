@@ -15,7 +15,7 @@
 	const FIRE_PUNCH_FIRE_FANG    ; $07
 	const ICE_PUNCH_ICE_FANG     ; $08
 	const THUNDERPUNCH_THUNDER_FANG  ; $09
-	const HEAD_SMASH    ; $0a (Chloroblast for ChloroblastUsers; ported from 10bit-moves; uses the old Iron Defense slot)
+	const HEAD_SMASH    ; $0a (Chloroblast for ChloroblastUsers, Headlong Rush for HeadlongRushUsers; ported from 10bit-moves; uses the old Iron Defense slot)
 	const X_SCISSOR     ; $0b
 	const NIGHT_SLASH   ; $0c
 	const AIR_SLASH     ; $0d
@@ -464,6 +464,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_VIKING_CLEAVE      ; (Rage move ID, VikingCleave users)
 	const ANIM_BULLET_SEED        ; (Magnitude move ID, Bullet Seed users)
 	const ANIM_SCALE_SHOT         ; (Razor Leaf move ID, Scale Shot users)
+	const ANIM_HEADLONG_RUSH      ; (Head Smash move ID, Headlong Rush users)
 	const ANIM_DRAGON_HAMMER      ; (Drill Peck move ID, Dragon Hammer users)
 	const ANIM_GRAVEL_STORM       ; (Venoshock move ID, Gravel Storm users)
 	const ANIM_PLUCK              ; (Bug Bite move ID, Pluck users)

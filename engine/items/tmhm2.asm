@@ -1113,11 +1113,14 @@ GetMoveDesc:
 .not_karate_chop
 	cp HEAD_SMASH
 	jr nz, .not_head_smash
-	; Head Smash's slot doubles as Chloroblast
+	; Head Smash's slot doubles as Chloroblast and Headlong Rush
 	farcall GetHeadSmashFormIndex
 	and a
 	ld hl, HeadSmashDescription
 	ret z
+	dec a
+	ld hl, HeadlongRushDescription
+	ret nz
 	ld hl, ChloroblastDescription
 	ret
 
