@@ -109,6 +109,8 @@ DEF SHACKLE_SHOT_POWER     EQU 80 ; Crabhammer's slot
 DEF THROAT_CHOP_POWER      EQU 80 ; Octazooka's slot
 DEF WATER_SHURIKEN_POWER   EQU 15 ; Icicle Spear's slot
 DEF TAIL_SLAP_POWER        EQU 30 ; Double Slap's slot
+DEF BULLET_SEED_POWER      EQU 25 ; Magnitude's slot
+DEF SCALE_SHOT_POWER       EQU 25 ; Razor Leaf's slot (has to be the same as Bullet Seed's)
 DEF TRIPLE_KICK_POWER      EQU 20 ; Double Kick's slot (the first kick)
 DEF TRIPLE_KICK_POWER_STEP EQU 10 ; how much stronger each kick is than the last one
 DEF AIR_CUTTER_POWER       EQU 60 ; Acid's slot
@@ -127,6 +129,7 @@ DEF BLOOD_MOON_POWER       EQU 140 ; Gigaton Hammer's slot
 DEF SONIC_BOOM_POWER       EQU 20 ; Dragon Rage's slot (the damage it does)
 DEF ASTONISH_POWER         EQU 30 ; Mega Drain's slot
 DEF POISON_TAIL_POWER      EQU 50 ; Karate Chop's slot
+DEF GRAVEL_STORM_POWER     EQU 70 ; Venoshock's slot
 DEF SOLAR_BLADE_POWER      EQU 125 ; Thrash's slot
 DEF GRAV_APPLE_POWER       EQU 80 ; Bonemerang's slot
 DEF APPLE_ACID_POWER       EQU 80 ; Earth Power's slot

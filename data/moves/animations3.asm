@@ -1054,7 +1054,7 @@ BattleAnim3_ClangorousSoul:
 	; They fly off with a last loud clang, then its fighting soul blazes up
 	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_DRAGON_SCALE
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGONBREATH
-	anim_2gfx ANIM_GFX_DRAGON_SCALE, ANIM_GFX_CHARGE
+	anim_2gfx ANIM_GFX_SCALE, ANIM_GFX_CHARGE
 	anim_call BattleAnim3_ScalesAppear
 	anim_bgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING, $0, $1, $40
 	anim_call BattleAnim3_ScaleClang
@@ -1089,7 +1089,7 @@ BattleAnim3_ClangingScales:
 	; together and fly off as a huge noise, whose waves batter the target
 	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_DRAGON_SCALE
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGONBREATH
-	anim_3gfx ANIM_GFX_DRAGON_SCALE, ANIM_GFX_PSYCHIC, ANIM_GFX_EXPLOSION
+	anim_3gfx ANIM_GFX_SCALE, ANIM_GFX_PSYCHIC, ANIM_GFX_EXPLOSION
 	anim_call BattleAnim3_ScalesAppear
 	anim_call BattleAnim3_ScaleClang
 	anim_wait 6
@@ -1144,4 +1144,120 @@ BattleAnim3_ScalesBurst:
 	anim_incobj 4
 	anim_incobj 5
 	anim_incobj 6
+	anim_ret
+
+BattleAnim3_BulletSeed:
+	; Magnitude's slot for Bullet Seed users: each hit fires a quick burst of three
+	; seeds in a line, alternating between two heights
+	anim_2gfx ANIM_GFX_PLANT, ANIM_GFX_HIT
+	anim_jumpif $1, .alternate
+	anim_sound 0, 0, SFX_VICEGRIP
+	anim_obj ANIM_OBJ_BULLET_SEED, 64, 92, $8
+	anim_wait 4
+	anim_obj ANIM_OBJ_BULLET_SEED, 64, 86, $8
+	anim_wait 4
+	anim_obj ANIM_OBJ_BULLET_SEED, 64, 98, $8
+	anim_wait 1
+	anim_sound 0, 1, SFX_POUND
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 132, 56, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 138, 48, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_POUND
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 126, 62, $0
+	anim_wait 14
+	anim_ret
+
+.alternate
+	anim_sound 0, 0, SFX_VICEGRIP
+	anim_obj ANIM_OBJ_BULLET_SEED, 64, 98, $8
+	anim_wait 4
+	anim_obj ANIM_OBJ_BULLET_SEED, 64, 92, $8
+	anim_wait 4
+	anim_obj ANIM_OBJ_BULLET_SEED, 64, 86, $8
+	anim_wait 1
+	anim_sound 0, 1, SFX_POUND
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 128, 62, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 134, 54, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_POUND
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 140, 48, $0
+	anim_wait 14
+	anim_ret
+
+BattleAnim3_ScaleShot:
+	; Razor Leaf's slot for Scale Shot users: each hit shoots one dragon scale, which
+	; gleams as it breaks on the target, alternating between two spots
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_DRAGON_PULSE
+	anim_3gfx ANIM_GFX_SCALE, ANIM_GFX_SHINE, ANIM_GFX_HIT
+	anim_jumpif $1, .alternate
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_SCALE_SHOT, 64, 88, $8
+	anim_wait 9
+	anim_sound 0, 1, SFX_CUT
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 52, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_SCALE_GLINT, 136, 52, $0
+	anim_wait 18
+	anim_ret
+
+.alternate
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_SCALE_SHOT, 56, 98, $8
+	anim_wait 10
+	anim_sound 0, 1, SFX_CUT
+	anim_obj ANIM_OBJ_HIT_YFIX, 128, 62, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_SCALE_GLINT, 128, 62, $0
+	anim_wait 18
+	anim_ret
+
+BattleAnim3_GravelStorm:
+	; Venoshock's slot for Gravel Storm users: a sandstorm sweeps gravel into the
+	; target and whirls it around, then the stones burst apart. If this sets Stealth
+	; Rock, BattleAnim2_StealthRock plays after the damage.
+	anim_3gfx ANIM_GFX_ROCKS, ANIM_GFX_WIND, ANIM_GFX_POWDER
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $80, $2, $0
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	; just one, since more would leave too few sprites for the stones
+	anim_obj ANIM_OBJ_SANDSTORM, 88, 0, $0
+	anim_wait 12
+.gravel
+	anim_sound 6, 2, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_GRAVEL, 48, 84, $6
+	anim_wait 3
+	anim_obj ANIM_OBJ_GRAVEL_STONE, 40, 104, $6
+	anim_wait 3
+	anim_sound 6, 2, SFX_STRENGTH
+	anim_obj ANIM_OBJ_GRAVEL, 56, 96, $6
+	anim_wait 3
+	anim_obj ANIM_OBJ_GRAVEL_STONE, 40, 72, $6
+	anim_wait 3
+	anim_loop 5, .gravel
+	anim_wait 8
+.storm
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_GUST, -15, 0,   9, 0, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_STRENGTH
+	anim_obj ANIM_OBJ_GRAVEL_SWIRL, -15, 0,   9, 0, $0
+	anim_wait 5
+	anim_loop 3, .storm
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_wait 16
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_wait 16
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $9c
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $d0
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $1c
+	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $50
+	anim_wait 32
 	anim_ret

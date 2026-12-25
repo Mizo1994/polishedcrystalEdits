@@ -363,6 +363,16 @@ WaterShurikenDescription:
 	next "hits 2-6 times."
 	done
 
+BulletSeedDescription:
+	text "Shoots seeds that"
+	next "strike 2-6 times."
+	done
+
+ScaleShotDescription:
+	text "Hits 2-6 times. Ups"
+	next "Speed, cuts Def."
+	done
+
 RockBlastDescription:
 	text "Hurls boulders to"
 	next "hit 2-6 times."
@@ -932,6 +942,11 @@ EndureDescription:
 CeaselessEdgeDescription:
 	text "Lays spikes, has a"
 	next "high crit rate."
+	done
+
+GravelStormDescription:
+	text "A storm of gravel."
+	next "Sets Stealth Rock."
 	done
 
 StoneAxeDescription:
