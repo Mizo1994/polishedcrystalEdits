@@ -1306,7 +1306,8 @@ BattleAnim3_HeadlongRush:
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GRAY
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $14, $3, $0
-	anim_sound 0, 1, SFX_MEGA_KICK
+	; a deep boom; don't play another sound too soon, since that would cut it off
+	anim_sound 63, 1, SFX_EGG_BOMB
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
 	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $28
 	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $5c
@@ -1315,14 +1316,13 @@ BattleAnim3_HeadlongRush:
 	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $9c
 	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $d0
 	anim_wait 8
-	anim_sound 0, 1, SFX_MEGA_PUNCH
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 128, 44, $0
-	anim_wait 16
+	anim_wait 24
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $20, $3, $0
 .quake
-	anim_sound 0, 1, SFX_STRENGTH
-	anim_wait 8
-	anim_loop 4, .quake
+	anim_sound 63, 1, SFX_SPARK
+	anim_wait 12
+	anim_loop 3, .quake
 	anim_wait 8
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
 	anim_wait 16
