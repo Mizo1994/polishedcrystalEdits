@@ -1296,6 +1296,7 @@ endc
 	learnset 51, MOONBLAST ; Petal Blizzard → Gloom move
 	learnset 59, PETAL_DANCE_AEROBLAST
 	learnset 69, SOLAR_BEAM
+	learnset 74, THRASH ; Solar Blade (TM move)
 
 	evos_attacks Paras
 	evo_data EVOLVE_LEVEL, 24, PARASECT
@@ -2599,6 +2600,7 @@ endc
 	learnset 51, CEASELESS_EDGE_STONE_AXE
 	learnset 55, BRAVE_BIRD
 	learnset 56, PETAL_DANCE_AEROBLAST ; Heat Wave
+	learnset 70, THRASH ; Solar Blade (TM move)
 	learnset 88, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; Meteor Assault
 
 	evos_attacks FarfetchDGalarian
@@ -2609,6 +2611,7 @@ endc
 	learnset 10, QUICK_ATTACK ; Fury Cutter → egg move
 if DEF(FAITHFUL)
 	learnset 15, ROCK_SMASH
+	learnset 70, THRASH ; Solar Blade (TM move)
 else
 	learnset 15, REVERSAL ; Rock Smash → TM move
 endc
@@ -3172,7 +3175,7 @@ endc
 	learnset 31, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 34, EXPLOSION ; Magnet Rise → Explosion
 	learnset 37, THUNDER ; Discharge → TM move
-	learnset 41, SOLAR_BEAM ; Chloroblast → TM move
+	learnset 41, HEAD_SMASH ; Chloroblast
 	learnset 46, GYRO_BALL
 	learnset 48, MIRROR_COAT
 
@@ -3199,7 +3202,7 @@ endc
 	learnset 36, EXPLOSION ; Magnet Rise → Explosion
 	learnset 41, THUNDER ; Discharge → TM move
 	learnset 45, OVERHEAT_LEAF_DRACO
-	learnset 47, SOLAR_BEAM ; Chloroblast → TM move
+	learnset 47, HEAD_SMASH ; Chloroblast
 	learnset 54, GYRO_BALL
 	learnset 58, MIRROR_COAT
 
@@ -4632,6 +4635,7 @@ endc
 	learnset 70, SAFEGUARD ; Me First → Mewtwo move
 	learnset 80, AMNESIA ; Baton Pass → Amnesia
 	learnset 90, NASTY_PLOT
+	learnset 95, THRASH ; Solar Blade (TM move)
 	learnset 100, AURA_SPHERE
 
 	evos_attacks Chikorita
@@ -4659,6 +4663,7 @@ endc
 	learnset 51, OUTRAGE ; HGSS tutor move
 	learnset 53, OVERHEAT_LEAF_DRACO
 	learnset 56, MOONBLAST ; new move
+	learnset 61, THRASH ; Solar Blade (TM move)
 
 	evos_attacks Bayleef
 	evo_data EVOLVE_LEVEL, 32, MEGANIUM
@@ -4685,6 +4690,7 @@ endc
 	learnset 58, OUTRAGE ; HGSS tutor move
 	learnset 60, OVERHEAT_LEAF_DRACO
 	learnset 64, MOONBLAST ; new move
+	learnset 69, THRASH ; Solar Blade (TM move)
 
 	evos_attacks Meganium
 	learnset 1, PETAL_DANCE_AEROBLAST ; evolution move
@@ -4713,6 +4719,7 @@ endc
 	learnset 72, OUTRAGE ; HGSS tutor move
 	learnset 76, OVERHEAT_LEAF_DRACO
 	learnset 80, MOONBLAST ; new move
+	learnset 85, THRASH ; Solar Blade (TM move)
 
 	evos_attacks Cyndaquil
 	evo_data EVOLVE_LEVEL, 14, QUILAVA
@@ -5460,6 +5467,7 @@ endc
 	learnset 59, PETAL_DANCE_AEROBLAST ; evolution move
 	learnset 69, PLAY_ROUGH ; Leaf Storm → Sw/Sh move
 	learnset 71, DRAGON_DANCE
+	learnset 76, THRASH ; Solar Blade (TM move)
 
 	evos_attacks Marill
 	evo_data EVOLVE_LEVEL, 18, AZUMARILL
@@ -5879,6 +5887,7 @@ EvosAttacks2::
 	learnset 65, BRAVE_BIRD ; Quash → egg move
 
 	evos_attacks SlowkingPlain
+	learnset 1, TELEPORT ; Chilly Reception, evolution move
 	learnset 1, POWER_GEM
 	learnset 1, HIDDEN_POWER
 	learnset 1, CURSE
@@ -5921,6 +5930,7 @@ EvosAttacks2::
 	learnset 40, PSYSHOCK
 	learnset 41, SWAGGER
 	learnset 45, PSYCHIC_M
+	learnset 47, TELEPORT ; Chilly Reception
 	learnset 49, RAIN_DANCE ; Trump Card → TM move
 	learnset 52, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 54, BELLY_DRUM ; Psych Up → egg move
@@ -6258,6 +6268,7 @@ endc
 	learnset 21, TOXIC_SPIKES
 	learnset 23, TAUNT
 	learnset 25, PAIN_SPLIT ; Stockpile + Spit Up → HGSS move tutor
+	learnset 28, INFERNAL_PARADE_BITTER_MALICE ; Barb Barrage
 	learnset 29, REVERSAL ; Revenge → Sw/Sh move
 	learnset 31, DIG_PHANTOM_FORCE_DIVE
 	learnset 33, WATER_PULSE ; Brine → TM move
@@ -7280,6 +7291,7 @@ evos_attacks Smeargle
 	learnset 82, NASTY_PLOT ; Leaf Storm → event move
 	learnset 86, OVERHEAT_LEAF_DRACO
 	learnset 91, PERISH_SONG
+	learnset 95, THRASH ; Solar Blade (TM move)
 	learnset 100, AURA_SPHERE ; Sw/Sh move
 
 	evos_attacks Azurill
@@ -7623,6 +7635,7 @@ evos_attacks Smeargle
 	learnset 50, BATON_PASS ; Grassy Terrain → new move
 	learnset 50, OVERHEAT_LEAF_DRACO
 	learnset 53, POWER_WHIP_WOOD_HAMMER
+	learnset 63, THRASH ; Solar Blade (TM move)
 
 	evos_attacks Electivire
 	learnset 1, CLOSE_COMBAT ; evolution move
@@ -7757,6 +7770,7 @@ endc
 	learnset 45, SUNNY_DAY ; Leaf Blade → Sunny Day
 	learnset 45, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
 	learnset 50, OVERHEAT_LEAF_DRACO
+	learnset 60, THRASH ; Solar Blade (TM move)
 
 	evos_attacks Glaceon
 	learnset 1, GROWL
@@ -7923,6 +7937,7 @@ endc
 	learnset 1, FAKE_OUT ; First Impression
 if DEF(FAITHFUL)
 	learnset 15, ROCK_SMASH
+	learnset 75, THRASH ; Solar Blade (TM move)
 else
 	learnset 15, REVERSAL ; Rock Smash → TM move
 endc
@@ -8133,6 +8148,7 @@ endc
 	learnset 21, TOXIC_SPIKES
 	learnset 23, TAUNT
 	learnset 25, PAIN_SPLIT ; Stockpile + Spit Up → HGSS move tutor
+	learnset 28, INFERNAL_PARADE_BITTER_MALICE ; Barb Barrage
 	learnset 29, REVERSAL ; Revenge → Sw/Sh move
 	learnset 31, DIG_PHANTOM_FORCE_DIVE
 	learnset 33, WATER_PULSE ; Brine → TM move
@@ -8812,6 +8828,7 @@ endc
 	learnset 47, OVERHEAT_LEAF_DRACO
 	learnset 51, CHARM ; Feather Dance
 	learnset 58, BRAVE_BIRD
+	learnset 64, THRASH ; Solar Blade (TM move)
 
 	evos_attacks Glimmet
 	evo_data EVOLVE_LEVEL, 35, GLIMMORA
@@ -9717,6 +9734,7 @@ endc
 	learnset 50, DRAIN_PUNCH
 	learnset 52, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 55, AGILITY_ROCK_POLISH
+	learnset 63, THRASH ; Solar Blade (TM move)
 
 	evos_attacks Oshawott
 	evo_data EVOLVE_LEVEL, 16, DEWOTT
@@ -10900,6 +10918,7 @@ endc
 	learnset 62, HYDRO_PUMP_ARMOR_CANNON
 
 	evos_attacks Ceruledge
+	learnset 1, THRASH ; Solar Blade
 	learnset 1, SHADOW_SNEAK_MACH_PUNCH
 	learnset 1, LEER
 	learnset 1, EMBER
@@ -12000,7 +12019,7 @@ endc
 	learnset 36, SUNNY_DAY
 	learnset 40, CHARM ; Sweet Scent → Charm
 	learnset 45, CLOSE_COMBAT ; Superpower → similar move
-	learnset 50, SOLAR_BEAM ; Solar Blade → Solar Beam
+	learnset 50, THRASH ; Solar Blade
 	learnset 55, OVERHEAT_LEAF_DRACO ; Leaf Storm (egg move)
 
 	evos_attacks Poochyena
@@ -12159,6 +12178,7 @@ endc
 	learnset 30, TRICK ; Strength Sap (egg move)
 	learnset 34, LEECH_SEED
 	learnset 38, TRI_ATTACK ; Terrain Pulse → Tri Attack
+	learnset 50, THRASH ; Solar Blade (TM move)
 
 	evos_attacks Dolliv
 	evo_data EVOLVE_LEVEL, 35, ARBOLIVA
@@ -12178,6 +12198,7 @@ endc
 	learnset 34, TRICK ; Strength Sap (egg or TM move of its line)
 	learnset 37, LEECH_SEED
 	learnset 42, TRI_ATTACK ; Terrain Pulse → Tri Attack
+	learnset 55, THRASH ; Solar Blade (TM move)
 
 	evos_attacks Arboliva
 	learnset 1, HYPER_VOICE ; evolution move
@@ -12201,6 +12222,7 @@ endc
 	learnset 46, TRI_ATTACK ; Terrain Pulse → Tri Attack
 	learnset 52, PETAL_DANCE_AEROBLAST ; Petal Blizzard → Petal Dance
 	learnset 58, OVERHEAT_LEAF_DRACO ; Leaf Storm
+	learnset 64, THRASH ; Solar Blade (TM move)
 
 	evos_attacks Hatenna
 	evo_data EVOLVE_LEVEL, 32, HATTREM
@@ -12368,6 +12390,7 @@ endc
 	learnset 38, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Leaf Blade
 	learnset 43, X_SCISSOR
 	learnset 48, ENERGY_BALL
+	learnset 58, THRASH ; Solar Blade (TM move)
 
 	evos_attacks Sceptile
 	learnset 1, DRAGON_CLAW
@@ -12386,6 +12409,7 @@ endc
 	learnset 44, DRAGON_PULSE_POLLEN_PUFF
 	learnset 49, X_SCISSOR
 	learnset 54, OVERHEAT_LEAF_DRACO ; Leaf Storm
+	learnset 64, THRASH ; Solar Blade (TM move)
 
 	evos_attacks Mudkip
 	evo_data EVOLVE_LEVEL, 16, MARSHTOMP
@@ -12590,6 +12614,7 @@ endc
 	learnset 28, HYPER_VOICE ; Uproar → similar move
 	learnset 32, POWER_WHIP_WOOD_HAMMER ; Wood Hammer
 	learnset 36, REVERSAL ; Endeavor → new move
+	learnset 50, THRASH ; Solar Blade (TM move)
 
 	evos_attacks Thwackey
 	evo_data EVOLVE_LEVEL, 35, RILLABOOM
@@ -12606,6 +12631,7 @@ endc
 	learnset 36, HYPER_VOICE ; Uproar → similar move
 	learnset 42, POWER_WHIP_WOOD_HAMMER ; Wood Hammer
 	learnset 48, REVERSAL ; Endeavor → new move
+	learnset 58, THRASH ; Solar Blade (TM move)
 
 	evos_attacks Rillaboom
 	learnset 1, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; evolution move (Drum Beating)
@@ -12624,6 +12650,7 @@ endc
 	learnset 46, POWER_WHIP_WOOD_HAMMER ; Wood Hammer
 	learnset 54, REVERSAL ; Endeavor → new move
 	learnset 62, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
+	learnset 68, THRASH ; Solar Blade (TM move)
 
 	evos_attacks Fuecoco
 	evo_data EVOLVE_LEVEL, 16, CROCALOR
@@ -12944,9 +12971,11 @@ endc
 	learnset 40, DAZZLINGLEAM ; Alluring Voice → Dazzling Gleam
 	learnset 44, OVERHEAT_LEAF_DRACO ; Leaf Storm
 	learnset 50, PETAL_DANCE_AEROBLAST
+	learnset 60, THRASH ; Solar Blade (TM move)
 
 	evos_attacks LilligantHisuian
 	learnset 1, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Victory Dance
+	learnset 1, THRASH ; Solar Blade
 	learnset 1, DOUBLE_KICK
 	learnset 1, ABSORB
 	learnset 1, GROWTH_WORK_UP

@@ -202,7 +202,7 @@ endc
 	db CONFUSION    ; ESPEON
 	db PURSUIT      ; UMBREON
 	db NO_MOVE      ; MURKROW
-	db NO_MOVE      ; SLOWKING
+	db TELEPORT     ; SLOWKING (Chilly Reception)
 	db NO_MOVE      ; MISDREAVUS
 	db NO_MOVE      ; UNOWN
 	db FRESH_SNACK_RECOVER      ; WOBBUFFET

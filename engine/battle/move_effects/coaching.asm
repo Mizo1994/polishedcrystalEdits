@@ -1,5 +1,16 @@
 CoachingEffect:
 ; Switch out. BoostSwitchedInMon raises the replacement's stats once it is out.
+; Chilly Reception gets here too, since the Effect Commands bank has no room for a
+; command of its own.
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_CHILLY_RECEPTION
+	jr nz, .switch
+	; if it's already hailing, it only switches
+	ld a, [wBattleWeather]
+	cp WEATHER_HAIL
+	jr nz, ChillyReceptionEffect
+.switch
 	farcall CheckAnyOtherAliveMons
 	jr z, .failed
 	farcall AnimateCurrentMove

@@ -15,7 +15,7 @@
 	const FIRE_PUNCH_FIRE_FANG    ; $07
 	const ICE_PUNCH_ICE_FANG     ; $08
 	const THUNDERPUNCH_THUNDER_FANG  ; $09
-	const HEAD_SMASH    ; $0a (ported from 10bit-moves; uses the old Iron Defense slot)
+	const HEAD_SMASH    ; $0a (Chloroblast for ChloroblastUsers; ported from 10bit-moves; uses the old Iron Defense slot)
 	const X_SCISSOR     ; $0b
 	const NIGHT_SLASH   ; $0c
 	const AIR_SLASH     ; $0d
@@ -42,7 +42,7 @@
 	const BODY_SLAM     ; $22
 	const WRAP          ; $23
 	const QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; $24 (Victory Dance, No Retreat, Wyvern Cry, Dragon Cheer or Shift Gear for some Pokemon)
-	const THRASH        ; $25
+	const THRASH        ; $25 (Solar Blade for SolarBladeUsers)
 	const DOUBLE_EDGE   ; $26
 	const HAIL          ; $27
 	const POISON_STING  ; $28
@@ -100,12 +100,12 @@
 	const TOXIC         ; $5c
 	const CONFUSION     ; $5d
 	const PSYCHIC_M     ; $5e
-	const INFERNAL_PARADE_BITTER_MALICE ; $5f
+	const INFERNAL_PARADE_BITTER_MALICE ; $5f (Barb Barrage for BarbBarrageUsers)
 	const HONE_CLAWS    ; $60
 	const AGILITY_ROCK_POLISH       ; $61
 	const QUICK_ATTACK  ; $62
 	const RAGE          ; $63 (Kowtow Cleave for KowtowCleaveUsers, Darkest Lariat for DarkestLariatUsers)
-	const TELEPORT      ; $64
+	const TELEPORT      ; $64 (Parting Shot, Coaching or Chilly Reception for some Pokemon)
 	const STICKY_WEB    ; $65 (was a free slot; Night Shade is now SEISMIC_TOSS_NIGHT_SHADE for Night Shade users)
 	const DRAGON_PULSE_POLLEN_PUFF  ; $66
 	const SCREECH       ; $67
@@ -418,6 +418,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_LAUGHING_GAS       ; (Bubble Beam move ID, Laughing Gas users)
 	const ANIM_REGAL_SHIELD_BREAK ; Regal Shield's barrier taking a hit
 	const ANIM_COACHING           ; (Teleport move ID, Coaching users)
+	const ANIM_CHILLY_RECEPTION   ; (Teleport move ID, Chilly Reception users)
 	const ANIM_STUN_SPORE         ; (Thunder Wave move ID, Stun Spore users)
 	const ANIM_PIN_MISSILE        ; (Double Slap move ID, Pin Missile users)
 	const ANIM_TAIL_SLAP          ; (Double Slap move ID, Tail Slap users)
@@ -443,6 +444,9 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_HYPER_DRILL        ; (Giga Impact move ID, Hyper Drill users)
 	const ANIM_POUND              ; (Tackle move ID, Pound users)
 	const ANIM_SHELL_SIDE_ARM     ; (Strange Steam move ID, Shell Side Arm users)
+	const ANIM_CHLOROBLAST        ; (Head Smash move ID, Chloroblast users)
+	const ANIM_SOLAR_BLADE        ; (Thrash move ID, Solar Blade users)
+	const ANIM_BARB_BARRAGE       ; (Infernal Parade move ID, Barb Barrage users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10d

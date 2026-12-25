@@ -929,6 +929,11 @@ SolarBeamDescription:
 	next "2nd turn: Attack"
 	done
 
+SolarBladeDescription:
+	text "A blade of light."
+	next "Charges 1st turn."
+	done
+
 FlyDescription:
 	text "1st turn: Fly"
 	next "2nd turn: Attack"
@@ -1632,6 +1637,11 @@ TrickDescription:
 	next "with the foe."
 	done
 
+ChloroblastDescription:
+	text "Strong, but costs"
+	next "half of max HP."
+	done
+
 HeadSmashDescription:
 	text "A headbutt that"
 	next "hurts the user."
@@ -1650,6 +1660,11 @@ InfernalParadeDescription:
 BitterMaliceDescription:
 	text "May freeze. Hurts"
 	next "statused foes more"
+	done
+
+BarbBarrageDescription:
+	text "May poison. Double"
+	next "power if poisoned."
 	done
 
 InfestationDescription:
@@ -1833,6 +1848,11 @@ DazzleDescription:
 FlatterDescription:
 	text "Dazzles foe, but"
 	next "sharply ups Sp.Atk"
+	done
+
+ChillyReceptionDescription:
+	text "Starts hail, then"
+	next "switches out."
 	done
 
 CoachingDescription:

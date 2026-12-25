@@ -532,12 +532,15 @@ GetMoveDesc:
 .not_crabhammer
 	cp INFERNAL_PARADE_BITTER_MALICE
 	jr nz, .not_infernal_parade
-	; Infernal Parade's slot doubles as Bitter Malice
+	; Infernal Parade's slot doubles as Bitter Malice and Barb Barrage
 	farcall GetInfernalParadeFormIndex
 	and a
 	ld hl, InfernalParadeDescription
 	ret z
+	dec a
 	ld hl, BitterMaliceDescription
+	ret z
+	ld hl, BarbBarrageDescription
 	ret
 
 .not_infernal_parade
@@ -896,7 +899,7 @@ GetMoveDesc:
 .not_acid
 	cp TELEPORT
 	jr nz, .not_teleport
-	; Teleport's slot doubles as Parting Shot and Coaching
+	; Teleport's slot doubles as Parting Shot, Coaching and Chilly Reception
 	farcall GetTeleportFormIndex
 	and a
 	ld hl, TeleportDescription
@@ -904,7 +907,10 @@ GetMoveDesc:
 	dec a
 	ld hl, PartingShotDescription
 	ret z
+	dec a
 	ld hl, CoachingDescription
+	ret z
+	ld hl, ChillyReceptionDescription
 	ret
 
 .not_teleport
@@ -1027,6 +1033,28 @@ GetMoveDesc:
 	ret
 
 .not_peck
+	cp HEAD_SMASH
+	jr nz, .not_head_smash
+	; Head Smash's slot doubles as Chloroblast
+	farcall GetHeadSmashFormIndex
+	and a
+	ld hl, HeadSmashDescription
+	ret z
+	ld hl, ChloroblastDescription
+	ret
+
+.not_head_smash
+	cp THRASH
+	jr nz, .not_thrash
+	; Thrash's slot doubles as Solar Blade
+	farcall GetThrashFormIndex
+	and a
+	ld hl, ThrashDescription
+	ret z
+	ld hl, SolarBladeDescription
+	ret
+
+.not_thrash
 	cp GIGA_IMPACT
 	jr nz, .not_giga_impact
 	; Giga Impact's slot doubles as Hyper Drill
