@@ -1881,3 +1881,64 @@ BattleAnim3_MortalSpin:
 	anim_obj ANIM_OBJ_SLUDGE, 148, 72, $0
 	anim_wait 40
 	anim_ret
+
+BattleAnim3_SacredSword:
+	; Rage's slot for Sacred Sword users: light gathers into a golden sword over the
+	; glowing user, which lunges and cuts a shining cross into the target
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_DRAGON_SCALE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GLOW_YELLOW
+	anim_2gfx ANIM_GFX_LONGSWORD, ANIM_GFX_SHINE
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, BG_EFFECT_USER, $40
+	anim_sound 0, 0, SFX_MOONLIGHT
+	anim_obj ANIM_OBJ_GLIMMER, 56, 64, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 88, 72, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 60, 96, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 86, 98, $0
+	anim_wait 12
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_LONGSWORD, 72, 82, LONGSWORD_FRAME
+	anim_wait 10
+	anim_obj ANIM_OBJ_LONGSWORD_GLINT, 72, 63, $0
+	anim_wait 22
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_clearobjs
+	anim_wait 1 ; let the sword disappear before its graphics are replaced
+	anim_2gfx ANIM_GFX_CUT, ANIM_GFX_SHINE
+	anim_battlergfx_2row
+	; the lunge; the target shares a row with the user, so it is kept in place as objects
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, BG_EFFECT_TARGET, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_bgeffect ANIM_BG_TACKLE, $0, BG_EFFECT_USER, $0
+	anim_wait 12
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_TARGET, $0
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_clearobjs
+	anim_wait 1
+	; the cross
+	anim_bgp $1b
+	anim_sound 0, 1, SFX_CUT
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 150, 40, $0
+	anim_wait 14
+	anim_sound 0, 1, SFX_CUT
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 118, 40, $0
+	anim_wait 16
+	; it bursts into light
+	anim_bgp $e4
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $4, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 134, 56, $0
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 134, 56, $8
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 134, 56, $10
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 134, 56, $18
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 134, 56, $20
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 134, 56, $28
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 134, 56, $30
+	anim_obj ANIM_OBJ_LUMINA_CRASH_TINY, 134, 56, $38
+	anim_wait 48
+	anim_ret

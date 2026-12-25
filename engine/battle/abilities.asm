@@ -2289,7 +2289,7 @@ SharpnessAbility:
 ; 150% damage for slicing moves (and Leech Life's slot for BitterBladeUsers,
 ; Stomp's for DireClawUsers, Crabhammer's for AquaCutterUsers, Acid's for
 ; AirCutterUsers, Drill Peck's for LeafBladeUsers, Rage's for
-; KowtowCleaveUsers and VikingCleaveUsers, Super Fang's for SolarBladeUsers)
+; KowtowCleaveUsers, VikingCleaveUsers and SacredSwordUsers, Super Fang's for SolarBladeUsers)
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	ld hl, BitterBladeUsers
@@ -2328,14 +2328,15 @@ SharpnessAbility:
 	jmp MultiplyAndDivide
 
 .rage
-; Kowtow Cleave and VikingCleave are slicing moves, Rage and Darkest Lariat aren't
+; Kowtow Cleave, VikingCleave and Sacred Sword are slicing moves, Rage and Darkest Lariat aren't
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_ALWAYS_HIT
 	jr z, .boost
 	cp EFFECT_VIKING_CLEAVE
 	jr z, .boost
-	ret
+	ld hl, SacredSwordUsers
+	jr .check_users
 
 .slicing_list
 	farcall CheckUserMoveIsPartnerMove ; Baddy Bad

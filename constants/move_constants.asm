@@ -104,7 +104,7 @@
 	const HONE_CLAWS    ; $60
 	const AGILITY_ROCK_POLISH       ; $61
 	const QUICK_ATTACK  ; $62
-	const RAGE          ; $63 (Kowtow Cleave for KowtowCleaveUsers, Darkest Lariat for DarkestLariatUsers, VikingCleave for VikingCleaveUsers)
+	const RAGE          ; $63 (Kowtow Cleave for KowtowCleaveUsers, Darkest Lariat for DarkestLariatUsers, VikingCleave for VikingCleaveUsers, Sacred Sword for SacredSwordUsers)
 	const TELEPORT      ; $64 (Parting Shot, Coaching, Chilly Reception or Fairy Dust for some Pokemon)
 	const STICKY_WEB    ; $65 (Mycelium Trap for MyceliumTrapUsers; was a free slot; Night Shade is now SEISMIC_TOSS_NIGHT_SHADE for Night Shade users)
 	const DRAGON_PULSE_POLLEN_PUFF  ; $66
@@ -463,6 +463,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_MOUNTAIN_GALE      ; (Aqua Tail move ID, Mountain Gale users)
 	const ANIM_CHILLING_WATER     ; (Fiery Dance move ID, Chilling Water users)
 	const ANIM_VIKING_CLEAVE      ; (Rage move ID, VikingCleave users)
+	const ANIM_SACRED_SWORD       ; (Rage move ID, Sacred Sword users)
 	const ANIM_BULLET_SEED        ; (Magnitude move ID, Bullet Seed users)
 	const ANIM_SCALE_SHOT         ; (Razor Leaf move ID, Scale Shot users)
 	const ANIM_HEADLONG_RUSH      ; (Head Smash move ID, Headlong Rush users)

@@ -1330,6 +1330,11 @@ DarkestLariatDescription:
 	next "stat changes."
 	done
 
+SacredSwordDescription:
+	text "A holy slash. Skips"
+	next "foe's stat changes."
+	done
+
 FlowerTrickDescription:
 	text "Never misses and"
 	next "always crits."

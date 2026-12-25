@@ -10047,6 +10047,7 @@ endc
 	learnset 50, DRAIN_PUNCH
 	learnset 52, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 55, AGILITY_ROCK_POLISH
+	learnset 58, RAGE ; Sacred Sword (shares its slot)
 	learnset 63, SUPER_FANG ; Solar Blade (TM move)
 
 	evos_attacks Oshawott
@@ -10070,6 +10071,7 @@ endc
 	learnset 44, ICY_WIND
 	learnset 48, X_SCISSOR
 	learnset 52, SWORDS_DANCE
+	learnset 56, RAGE ; Sacred Sword (shares its slot)
 
 	evos_attacks Dewott
 	evo_data EVOLVE_LOCATION, SINJOH_RUINS, SAMUROTT, HISUIAN_FORM
@@ -10093,6 +10095,7 @@ endc
 	learnset 49, ICY_WIND
 	learnset 54, X_SCISSOR
 	learnset 58, SWORDS_DANCE
+	learnset 62, RAGE ; Sacred Sword (shares its slot)
 
 	evos_attacks SamurottPlain
 	learnset 1, AERIAL_ACE
@@ -10117,6 +10120,7 @@ endc
 	learnset 50, ICICLE_CRASH
 	learnset 55, POWER_WHIP_WOOD_HAMMER
 	learnset 60, SWORDS_DANCE
+	learnset 65, RAGE ; Sacred Sword (shares its slot)
 
 	evos_attacks Zorua
 	evo_data EVOLVE_LEVEL, 30, ZOROARK
@@ -10372,6 +10376,7 @@ endc
 	learnset 45, HYDRO_PUMP_ARMOR_CANNON
 	learnset 50, CRUNCH
 	learnset 54, SWORDS_DANCE
+	learnset 58, RAGE ; Sacred Sword (shares its slot)
 
 	evos_attacks DecidueyeHisuian
 	learnset 1, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Triple Arrows
