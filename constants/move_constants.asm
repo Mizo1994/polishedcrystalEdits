@@ -7,7 +7,7 @@
 	const_def
 	const NO_MOVE       ; $00
 	const ACROBATICS    ; $01
-	const KARATE_CHOP   ; $02
+	const KARATE_CHOP   ; $02 (Poison Tail for PoisonTailUsers)
 	const DOUBLE_SLAP_PIN_MISSILE ; $03 (Double Slap; Pin Missile or Tail Slap for some Pokemon)
 	const AERIAL_ACE    ; $04
 	const DRAGON_CLAW   ; $05
@@ -442,6 +442,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_ASTONISH           ; (Mega Drain move ID, Astonish users)
 	const ANIM_BRANCH_POKE        ; (Peck move ID, Branch Poke users)
 	const ANIM_HYPER_DRILL        ; (Giga Impact move ID, Hyper Drill users)
+	const ANIM_POISON_TAIL        ; (Karate Chop move ID, Poison Tail users)
 	const ANIM_POUND              ; (Tackle move ID, Pound users)
 	const ANIM_TRIPLE_KICK        ; (Double Kick move ID, Triple Kick users)
 	const ANIM_CHLOROBLAST        ; (Head Smash move ID, Chloroblast users)
