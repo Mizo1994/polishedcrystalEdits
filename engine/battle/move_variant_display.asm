@@ -108,6 +108,8 @@ GetTempMonMovePower::
 	jr nz, .next
 	cp DOUBLE_SLAP_PIN_MISSILE
 	jr z, .double_slap
+	cp HEAD_SMASH
+	jp z, .head_smash
 	cp DRAGON_RAGE
 	jr z, .dragon_rage
 	cp MEGA_DRAIN
@@ -146,12 +148,12 @@ GetTempMonMovePower::
 	cp GRASS ; Dragon Darts is as strong as Bonemerang
 	ld b, GRAV_APPLE_POWER
 	jp z, .variant
-	jr .base
+	jp .base
 .mega_drain
 	ld a, d
 	cp GHOST ; Bouncy Bubble is as strong as Mega Drain
 	ld b, ASTONISH_POWER
-	jr z, .variant
+	jp z, .variant
 	jr .base
 .dragon_rage
 	ld a, d
@@ -217,6 +219,12 @@ GetTempMonMovePower::
 	ld a, d
 	cp ELECTRIC ; the other variants are as strong as Drill Peck
 	ld b, PLASMA_FISTS_POWER
+	jr z, .variant
+	jr .base
+.head_smash
+	ld a, d
+	cp GROUND ; Chloroblast is as strong as Head Smash
+	ld b, HEADLONG_RUSH_POWER
 	jr z, .variant
 	jr .base
 .petal_dance

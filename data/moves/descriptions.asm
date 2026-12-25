@@ -1682,6 +1682,11 @@ ChloroblastDescription:
 	next "half of max HP."
 	done
 
+HeadlongRushDescription:
+	text "A full-body tackle."
+	next "Cuts own defenses."
+	done
+
 HeadSmashDescription:
 	text "A headbutt that"
 	next "hurts the user."

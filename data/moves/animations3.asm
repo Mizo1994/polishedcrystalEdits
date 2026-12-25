@@ -1262,3 +1262,68 @@ BattleAnim3_GravelStorm:
 	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $50
 	anim_wait 32
 	anim_ret
+
+BattleAnim3_HeadlongRush:
+	; Head Smash's slot for Headlong Rush users: the user paws at the ground, kicking up
+	; dirt, then charges faster and faster in a trail of dust and rams the target with
+	; its whole body, breaking up the ground
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_BROWN
+	anim_1gfx ANIM_GFX_SAND
+	anim_bgeffect ANIM_BG_SHAKE_MON_X, $0, BG_EFFECT_USER, $2
+.paw
+	anim_sound 0, 0, SFX_STOMP
+	anim_obj ANIM_OBJ_DIG_SAND, 56, 104, $0
+	anim_wait 8
+	anim_sound 0, 0, SFX_MENU
+	anim_obj ANIM_OBJ_DIG_SAND, 40, 104, $0
+	anim_wait 8
+	anim_loop 3, .paw
+	anim_incbgeffect ANIM_BG_SHAKE_MON_X
+	anim_wait 8
+	anim_clearobjs
+
+	; the charge
+	anim_4gfx ANIM_GFX_USER_MINI, ANIM_GFX_SMOKE_PUFF, ANIM_GFX_HIT, ANIM_GFX_ROCKS
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BROWN
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, BG_EFFECT_USER, $0
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_HEADLONG_RUSH, 48, 90, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 40, 96, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 50, 92, $0
+	anim_wait 5
+	anim_sound 0, 0, SFX_STOMP
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 62, 86, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 78, 80, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_STOMP
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 98, 72, $0
+	anim_wait 4
+	anim_clearobjs
+
+	; the crash
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GRAY
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $14, $3, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $9c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $d0
+	anim_wait 8
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 128, 44, $0
+	anim_wait 16
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $20, $3, $0
+.quake
+	anim_sound 0, 1, SFX_EMBER
+	anim_wait 8
+	anim_loop 4, .quake
+	anim_wait 8
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 16
+	anim_ret

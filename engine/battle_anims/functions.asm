@@ -163,6 +163,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_VoltTackle
 	dw BattleAnimFunction_VoltTrail
 	dw BattleAnimFunction_StartAtFrame
+	dw BattleAnimFunction_HeadlongRush
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -6451,16 +6452,7 @@ DEF VOLT_TACKLE_FAST_SPEED EQU 16
 BattleAnimFunction_VoltTackle:
 ; The user's mini runs across the screen, climbing 1 pixel every 8. anim_incobj makes
 ; it turn around. It goes faster from the third run on, and the fifth heads back down.
-	ldh a, [hBattleTurn]
-	and a
-	ld a, PAL_BATTLE_OB_PLAYER
-	jr z, .got_palette
-	assert PAL_BATTLE_OB_ENEMY == 0
-	xor a
-.got_palette
-	ld hl, BATTLEANIMSTRUCT_PALETTE
-	add hl, bc
-	ld [hl], a
+	call BattleAnim_SetUserMiniPalette
 
 	ld hl, BATTLEANIMSTRUCT_JUMPTABLE_INDEX
 	add hl, bc
@@ -6513,7 +6505,9 @@ BattleAnimFunction_VoltTackle:
 .got_y
 	ld [hl], a
 
-	; move its legs
+	; fallthrough
+
+BattleAnim_MoveUserMiniLegs:
 	ld hl, BATTLEANIMSTRUCT_VAR1
 	add hl, bc
 	ld a, [hl]
@@ -6523,6 +6517,56 @@ BattleAnimFunction_VoltTackle:
 	and 1
 	add VOLT_TACKLE_FRAME
 	jmp BattleAnim_ForceFrame
+
+BattleAnim_SetUserMiniPalette:
+; Give the user's mini the palette of the user's side.
+	ldh a, [hBattleTurn]
+	and a
+	ld a, PAL_BATTLE_OB_PLAYER
+	jr z, .got_palette
+	assert PAL_BATTLE_OB_ENEMY == 0
+	xor a
+.got_palette
+	ld hl, BATTLEANIMSTRUCT_PALETTE
+	add hl, bc
+	ld [hl], a
+	ret
+
+DEF HEADLONG_RUSH_TARGET_X EQU 132
+
+BattleAnimFunction_HeadlongRush:
+; The user's mini charges at the target, faster and faster, and stops when it gets there.
+	call BattleAnim_SetUserMiniPalette
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	ld a, [hl]
+	cp HEADLONG_RUSH_TARGET_X
+	ret nc
+
+	; e = speed: 1 pixel per frame, and 1 more every 4 frames
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld d, [hl]
+	ld e, d
+	srl e
+	srl e
+	inc e
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	add e
+	ld [hli], a
+
+	; climb half as fast every other frame, and a quarter as fast on the others
+	assert BATTLEANIMSTRUCT_YCOORD == BATTLEANIMSTRUCT_XCOORD + 1
+	srl e
+	bit 0, d
+	jr z, .got_climb
+	srl e
+.got_climb
+	ld a, [hl]
+	sub e
+	ld [hl], a
+	jr BattleAnim_MoveUserMiniLegs
 
 BattleAnimFunction_VoltTrail:
 ; Stays in place until it fades out
