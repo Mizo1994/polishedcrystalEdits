@@ -307,7 +307,7 @@ HornLeechDescription:
 	done
 
 BitterBladeDescription:
-	text "Slicing fire. Steals"
+	text "Fire slash. Steals"
 	next "1/2 of the damage."
 	done
 
@@ -1049,8 +1049,8 @@ FakeTearsDescription:
 	done
 
 MetalSoundDescription:
-	text "A metal screech that"
-	next "sharply cuts Sp.Def."
+	text "A metal screech to"
+	next "sharply cut Sp.Def."
 	done
 
 CaptivateDescription:
@@ -1564,7 +1564,7 @@ HiddenPowerDescription:
 
 MeteorShowerDescription:
 	text "Calls down meteors"
-	next "that hit in 3 turns."
+	next "to hit in 3 turns."
 	done
 
 DiveDescription:
@@ -1802,12 +1802,12 @@ CoachingDescription:
 
 FirstImpressionDescription:
 	text "1st turn only. A"
-	next "strong first strike."
+	next "strong first move."
 	done
 
 BodyPressDescription:
-	text "The higher its Def.,"
-	next "the harder it hits."
+	text "Hits harder with"
+	next "higher Defense."
 	done
 
 StrengthSapDescription:
@@ -1866,8 +1866,8 @@ TwilightNightDescription:
 	done
 
 ArcaneBloomDescription:
-	text "Heals HP. In 2 turns"
-	next "it ups all stats."
+	text "Heals HP, then ups"
+	next "stats in 2 turns."
 	done
 
 EerieImpulseDescription:

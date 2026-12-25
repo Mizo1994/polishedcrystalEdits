@@ -97,7 +97,7 @@ HurtByBurnText:
 
 HurtByFreezeText:
 	text "<USER> is"
-	line "hurt by the freeze!"
+	line "hurt by the cold!"
 	done
 
 LeechSeedSapsText:
@@ -903,8 +903,8 @@ HungOnText:
 	prompt
 
 DisguiseBustedText:
-	text "Its disguise served"
-	line "it as a decoy!"
+	text "Its disguise acted"
+	line "as a decoy!"
 	prompt
 
 RegalShieldBrokenText:

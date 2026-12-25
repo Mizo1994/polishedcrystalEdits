@@ -2406,7 +2406,7 @@ _BattleDoveText::
 
 SECTION "_BattleVanishedText", ROMX
 _BattleVanishedText::
-	line "vanished instantly!"
+	line "vanished at once!"
 	prompt
 
 SECTION "Text_BreedHuh", ROMX
