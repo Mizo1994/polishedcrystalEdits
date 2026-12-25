@@ -175,6 +175,7 @@ ResetWRAM:
 	ld [wSecretID + 1], a
 
 	farcall RollRivalTeams
+	farcall RollTravelerTeams
 
 	xor a
 	ld [wPartyCount], a

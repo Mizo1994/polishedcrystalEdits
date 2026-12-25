@@ -1087,7 +1087,10 @@ wRivalTeamRoll:: db    ; 1 to NUM_RIVAL_TEAMS
 wLyraStarterRoll:: db  ; 1 to NUM_TYPE_STARTER_CHOICES
 wLyraTeamRoll:: db     ; 1 to NUM_RIVAL_TEAMS
 
-	ds 17 ; unused
+; Rolled by RollTravelerTeams on New Game and New Game+.
+wTravelerTeamRolls:: ds 4 ; 2 bits per trainer: 0 if never rolled, or 1 to NUM_TRAVELER_TEAMS
+
+	ds 13 ; unused
 
 wObjectMasks:: ds NUM_OBJECTS
 
