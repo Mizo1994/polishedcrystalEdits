@@ -228,7 +228,7 @@ endr
 	ld b, a
 
 ; Random ability
-; 5% hidden ability, otherwise 50% either main ability
+; 10% hidden ability, otherwise 50% either main ability
 	ld a, [wBattleMode]
 	dec a
 	jr nz, .ability_check
@@ -240,7 +240,7 @@ endr
 
 .ability_check
 	call Random
-	cp 1 + 5 percent
+	cp 1 + 10 percent
 	jr c, .hidden_ability
 	and $1
 	jr z, .ability_2
