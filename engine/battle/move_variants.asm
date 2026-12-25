@@ -55,7 +55,6 @@ INCLUDE "data/pokemon/wave_crash_users.asm"
 INCLUDE "data/pokemon/volt_tackle_users.asm"
 INCLUDE "data/pokemon/meteor_assault_users.asm"
 INCLUDE "data/pokemon/rock_wrecker_users.asm"
-INCLUDE "data/pokemon/viking_cleave_users.asm"
 INCLUDE "data/pokemon/bullet_punch_users.asm"
 INCLUDE "data/pokemon/accelerock_users.asm"
 INCLUDE "data/pokemon/mach_punch_users.asm"
@@ -124,6 +123,7 @@ INCLUDE "data/pokemon/magus_robe_users.asm"
 INCLUDE "data/pokemon/flower_trick_users.asm"
 INCLUDE "data/pokemon/kowtow_cleave_users.asm"
 INCLUDE "data/pokemon/darkest_lariat_users.asm"
+INCLUDE "data/pokemon/viking_cleave_users.asm"
 INCLUDE "data/pokemon/revelation_dance_users.asm"
 INCLUDE "data/pokemon/sparkling_aria_users.asm"
 INCLUDE "data/pokemon/drum_beating_users.asm"
@@ -1572,10 +1572,16 @@ AdjustBattleMoveType:
 	ret
 
 .KowtowCleave:
-; Rage's slot used as Kowtow Cleave (accuracy -1) or Darkest Lariat: stronger, and
-; instead of raising a stat, the first never misses and the second ignores the
-; target's stat changes.
+; Rage's slot used as Kowtow Cleave (accuracy -1), Darkest Lariat or VikingCleave
+; (the Steel-type variant): stronger, and instead of raising a stat, the first never
+; misses, the second ignores the target's stat changes and the third does both.
 	push de
+	ld a, d
+	cp STEEL
+	jr nz, .not_viking_cleave
+	lb de, EFFECT_VIKING_CLEAVE, VIKING_CLEAVE_POWER
+	jr .got_rage_variant
+.not_viking_cleave
 	inc e
 	assert KOWTOW_CLEAVE_POWER == DARKEST_LARIAT_POWER
 	lb de, EFFECT_ALWAYS_HIT, KOWTOW_CLEAVE_POWER
@@ -2069,6 +2075,9 @@ MoveStatVariants:
 	db RAGE
 	dw DarkestLariatUsers
 	db DARK, 100
+	db RAGE
+	dw VikingCleaveUsers
+	db STEEL, -1
 	db BUG_BUZZ
 	dw SparklingAriaUsers
 	db WATER, 0
@@ -3509,8 +3518,6 @@ MoveNameVariants:
 	dw RockWreckerUsers, .RockWrecker
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw BloodMoonUsers, .BloodMoon
-	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
-	dw VikingCleaveUsers, .VikingCleave
 	db ICE_SHARD_BULLET_PUNCH
 	dw BulletPunchUsers, .BulletPunch
 	db ICE_SHARD_BULLET_PUNCH
@@ -3673,6 +3680,8 @@ MoveNameVariants:
 	dw KowtowCleaveUsers, .KowtowCleave
 	db RAGE
 	dw DarkestLariatUsers, .DarkestLariat
+	db RAGE
+	dw VikingCleaveUsers, .VikingCleave
 	db BUG_BUZZ
 	dw SparklingAriaUsers, .SparklingAria
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
@@ -4249,12 +4258,7 @@ GetQuiverDanceFormIndex::
 
 GetGigatonHammerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Gigaton Hammer, 1 Meteor Assault,
-; 2 Rock Wrecker, 3 Blood Moon, 4 VikingCleave.
-	ld hl, VikingCleaveUsers
-	call GetListMovesFormIndex
-	and a
-	ld a, 4
-	ret nz
+; 2 Rock Wrecker, 3 Blood Moon.
 	ld hl, BloodMoonUsers
 	call GetListMovesFormIndex
 	and a
@@ -4336,7 +4340,13 @@ GetFeintAttackFormIndex::
 	jmp GetListMovesFormIndex
 
 GetRageFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Rage, 1 Kowtow Cleave, 2 Darkest Lariat.
+; Uses wListMovesSpecies/Form. Returns a = 0 Rage, 1 Kowtow Cleave, 2 Darkest Lariat,
+; 3 VikingCleave.
+	ld hl, VikingCleaveUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 3
+	ret nz
 	ld hl, KowtowCleaveUsers
 	ld de, DarkestLariatUsers
 	jmp GetTwoListMovesFormIndex
@@ -4711,6 +4721,7 @@ MoveAnimVariants:
 	anim_variant FEINT_ATTACK, ANIM_FLOWER_TRICK, FlowerTrickUsers
 	anim_variant RAGE, ANIM_KOWTOW_CLEAVE, KowtowCleaveUsers
 	anim_variant RAGE, ANIM_DARKEST_LARIAT, DarkestLariatUsers
+	anim_variant RAGE, ANIM_VIKING_CLEAVE, VikingCleaveUsers
 	anim_variant ICICLE_SPEAR, ANIM_WATER_SHURIKEN, WaterShurikenUsers
 	anim_variant ACID, ANIM_AIR_CUTTER, AirCutterUsers
 	anim_variant BUG_BUZZ, ANIM_SPARKLING_ARIA, SparklingAriaUsers
@@ -4742,7 +4753,6 @@ MoveAnimVariants:
 	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_METEOR_ASSAULT, MeteorAssaultUsers
 	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_ROCK_WRECKER, RockWreckerUsers
 	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_BLOOD_MOON, BloodMoonUsers
-	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_VIKING_CLEAVE, VikingCleaveUsers
 	anim_variant THUNDERPUNCH_THUNDER_FANG, ANIM_THUNDERFANG, ElemFangUsers
 	anim_variant FIRE_PUNCH_FIRE_FANG, ANIM_FIRE_FANG, ElemFangUsers
 	anim_variant ICE_PUNCH_ICE_FANG, ANIM_ICE_FANG, ElemFangUsers

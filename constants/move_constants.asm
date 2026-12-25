@@ -27,7 +27,7 @@
 	const FLY           ; $13
 	const DAZZLINGLEAM  ; $14
 	const VOLT_SWITCH   ; $15
-	const GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; $16 (Meteor Assault, Rock Wrecker, Blood Moon or VikingCleave for some Pokemon)
+	const GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; $16 (Meteor Assault, Rock Wrecker or Blood Moon for some Pokemon)
 	const STOMP_DIRE_CLAW ; $17 (Stomp; Dire Claw for some Pokemon)
 	const DOUBLE_KICK   ; $18 (Triple Kick for TripleKickUsers)
 	const FLARE_BLITZ_WAVE_CRASH ; $19 (Flare Blitz; Wave Crash or Volt Tackle for some Pokemon)
@@ -104,7 +104,7 @@
 	const HONE_CLAWS    ; $60
 	const AGILITY_ROCK_POLISH       ; $61
 	const QUICK_ATTACK  ; $62
-	const RAGE          ; $63 (Kowtow Cleave for KowtowCleaveUsers, Darkest Lariat for DarkestLariatUsers)
+	const RAGE          ; $63 (Kowtow Cleave for KowtowCleaveUsers, Darkest Lariat for DarkestLariatUsers, VikingCleave for VikingCleaveUsers)
 	const TELEPORT      ; $64 (Parting Shot, Coaching, Chilly Reception or Fairy Dust for some Pokemon)
 	const STICKY_WEB    ; $65 (was a free slot; Night Shade is now SEISMIC_TOSS_NIGHT_SHADE for Night Shade users)
 	const DRAGON_PULSE_POLLEN_PUFF  ; $66
@@ -454,7 +454,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_APPLE_ACID         ; (Earth Power move ID, Apple Acid users)
 	const ANIM_VOLT_TACKLE        ; (Flare Blitz move ID, Volt Tackle users)
 	const ANIM_CHILLING_WATER     ; (Fiery Dance move ID, Chilling Water users)
-	const ANIM_VIKING_CLEAVE      ; (Gigaton Hammer move ID, VikingCleave users)
+	const ANIM_VIKING_CLEAVE      ; (Rage move ID, VikingCleave users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10f

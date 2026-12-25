@@ -851,7 +851,7 @@ BattleAnim3_KowtowCleave:
 	anim_jump BattleAnim3Sub_CleaveImpact
 
 BattleAnim3_VikingCleave:
-	; Gigaton Hammer's slot for VikingCleave users: the user raises a gleaming longsword
+	; Rage's slot for VikingCleave users: the user raises a gleaming longsword
 	; and lunges. In the dark, one huge slash crosses the target, leaving a thin cut that
 	; bursts open a beat later and sprays blood.
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_LONGSWORD
