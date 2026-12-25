@@ -153,6 +153,7 @@ DoBattleBGEffectFunction:
 	dw BattleBGEffect_BlueFlashes
 	dw BattleBGEffect_Dance
 	dw BattleBGEffect_DuskOverlay
+	dw BattleBGEffect_SpinMon
 
 BattleBGEffects_AnonJumptable:
 	ld hl, BG_EFFECT_STRUCT_JT_INDEX
@@ -1802,6 +1803,200 @@ endr
 	db 2, 5, 8, 11, 14, 18, 21, 24, 27, 30, -1
 .FoeAngles:
 	db 1, 4, 7, 9, 12, 15, 17, 20, 23, 25, 28, 31, -1
+
+DEF SPIN_MON_MIN_FRAMES EQU 3
+
+BattleBGEffect_SpinMon:
+; Spins a mon in place by mirroring it over and over, faster and faster, until
+; anim_incbgeffect. It then stops as soon as it faces the right way again.
+; The parameter is $x0, with x = how many frames the first turn lasts.
+	call BattleBGEffects_AnonJumptable
+.anon_dw
+	dw .spin
+	dw .stop
+
+.stop
+	push bc
+	call .GetPosition
+	ld bc, wAttrmap - wTilemap
+	add hl, bc
+	pop bc
+	bit B_BG_XFLIP, [hl]
+	jmp z, EndBattleBGEffect
+.spin
+	; low nybble = frames left before the next turn, high nybble = how many that
+	; turn lasts
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	and $f
+	jr z, .turn
+	dec [hl]
+	ret
+
+.turn
+	ld a, [hl]
+	swap a
+	ld d, a
+	dec d ; this frame is part of the turn
+	; the turn after it is a frame shorter, down to the minimum
+	cp SPIN_MON_MIN_FRAMES + 1
+	jr c, .got_next
+	dec a
+.got_next
+	swap a
+	or d
+	ld [hl], a
+
+	push bc
+	call .GetPosition
+	push hl
+	push de
+	push bc
+	push hl
+	ld e, 0
+	call .Mirror
+	pop hl
+	pop bc
+	push bc
+	ld de, wAttrmap - wTilemap
+	add hl, de
+	ld e, BG_XFLIP
+	call .Mirror
+	pop bc
+	pop de
+	pop hl
+
+	; Write the tiles and the attributes straight to the BG map, while the mon's
+	; lines aren't being drawn, so that both change in the same frame. hBGMapMode
+	; would need a frame for each, and show garbage in between.
+	call .WaitForLines
+.row
+	push bc
+	push hl
+	push de
+	xor a
+	call .CopyRow
+	pop de
+	pop hl
+	push hl
+	push de
+	push bc
+	ld bc, wAttrmap - wTilemap
+	add hl, bc
+	pop bc
+	ld a, 1
+	call .CopyRow
+	pop de
+	ld hl, TILEMAP_WIDTH
+	add hl, de
+	ld d, h
+	ld e, l
+	pop hl
+	ld bc, SCREEN_WIDTH
+	add hl, bc
+	pop bc
+	dec b
+	jr nz, .row
+	pop bc
+	ret
+
+.GetPosition:
+; output: hl = the mon's top left corner in wTilemap, de = in the BG map,
+; b = height, c = width
+	call BGEffect_CheckBattleTurn
+	jr nz, .player_side
+	hlcoord 12, 0
+	debgcoord 12, 0
+	lb bc, 7, 7
+	ret
+
+.player_side
+	hlcoord 2, 6
+	debgcoord 2, 6
+	lb bc, 6, 6
+	ret
+
+.WaitForLines:
+; Wait until there is enough time (under 28 lines) to update the mon with height b
+; before its lines are drawn again. Preserves bc, de and hl.
+	ldh a, [rLY]
+	cp LY_VBLANK - 28
+	jr nc, .WaitForLines
+	bit 0, b
+	jr z, .player_lines
+	cp 7 * TILE_HEIGHT ; the foe's mon is at the top of the screen
+	jr c, .WaitForLines
+	ret
+
+.player_lines
+	cp 6 * TILE_HEIGHT - 28
+	ret c
+	cp 12 * TILE_HEIGHT
+	jr c, .WaitForLines
+	ret
+
+.CopyRow:
+; Copy c bytes from hl to de in VRAM bank a, in a single HBlank.
+	di
+	ldh [rVBK], a
+	ld b, c
+.wait_no_hblank
+	ldh a, [rSTAT]
+	and STAT_MODE
+	jr z, .wait_no_hblank
+.wait_hblank
+	ldh a, [rSTAT]
+	and STAT_MODE
+	jr nz, .wait_hblank
+.copy
+	ld a, [hli]
+	ld [de], a
+	inc e
+	dec b
+	jr nz, .copy
+	xor a
+	ldh [rVBK], a
+	reti
+
+.Mirror:
+; Reverse the b rows of c bytes at hl, and flip the bits of e in each byte.
+.mirror_row
+	push bc
+	push hl
+	ld b, 0
+	push hl
+	add hl, bc
+	dec hl
+	ld b, h
+	ld c, l
+	pop hl
+	; hl = left end, bc = right end; stop once they meet
+.byte
+	ld a, [bc]
+	xor e
+	ld d, a
+	ld a, [hl]
+	xor e
+	ld [bc], a
+	ld a, d
+	ld [hli], a
+	dec bc
+	ld a, c
+	sub l
+	; -1 after the middle two bytes and -2 after a lone middle byte
+	inc a
+	jr z, .next_row
+	inc a
+	jr nz, .byte
+.next_row
+	pop hl
+	ld bc, SCREEN_WIDTH
+	add hl, bc
+	pop bc
+	dec b
+	jr nz, .mirror_row
+	ret
 
 BattleBGEffect_Flail:
 	call BattleBGEffects_AnonJumptable

@@ -102,6 +102,7 @@ DEF FOCUS_PUNCH_POWER      EQU 150 ; Ceaseless Edge's slot
 DEF PLASMA_FISTS_POWER     EQU 100 ; Drill Peck's slot
 DEF FLOWER_TRICK_POWER     EQU 70 ; Feint Attack's slot
 DEF KOWTOW_CLEAVE_POWER    EQU 85 ; Rage's slot
+DEF DARKEST_LARIAT_POWER   EQU 85 ; Rage's slot (has to be the same as Kowtow Cleave's)
 DEF SHACKLE_SHOT_POWER     EQU 80 ; Crabhammer's slot
 DEF THROAT_CHOP_POWER      EQU 80 ; Octazooka's slot
 DEF WATER_SHURIKEN_POWER   EQU 15 ; Icicle Spear's slot

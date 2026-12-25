@@ -35,6 +35,17 @@ MACRO? fardw2
 	endr
 ENDM
 
+MACRO? fardw3
+; Like fardw, but for animations in "Battle Animations 3": bit 14 of the
+; pointer, which ROMX addresses always have set, is clear for the third bank.
+	rept _NARG
+		dw \1 - $4000
+		assert BANK(\1) == BANK("Battle Animations 3"), \
+			"\1 must be in Battle Animations 3"
+		shift
+	endr
+ENDM
+
 MACRO? _redef_current_label
 	if DEF(\1)
 		PURGE \1

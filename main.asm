@@ -542,6 +542,11 @@ SECTION "Battle Animations 2", ROMX
 INCLUDE "data/moves/animations2.asm"
 
 
+SECTION "Battle Animations 3", ROMX
+
+INCLUDE "data/moves/animations3.asm"
+
+
 SECTION "Sine", ROMX
 
 INCLUDE "engine/math/sine.asm"
