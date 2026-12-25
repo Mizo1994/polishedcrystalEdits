@@ -1309,3 +1309,58 @@ BattleAnim3_Pluck:
 	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $0
 	anim_wait 48
 	anim_ret
+
+BattleAnim3_DragonHammer:
+	; Drill Peck's slot for Dragon Hammer users: dragon energy swirls up around the
+	; user, then its body swings down like a hammer: a streak of hits falls from
+	; above, the target is flattened, and shards of dragon energy fly off
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGONBREATH
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_DRAGONBREATH
+	anim_1gfx ANIM_GFX_CHARGE
+.gather
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_DRAGON_DANCE, 48, 104, $0
+	anim_wait 8
+	anim_loop 4, .gather
+	anim_wait 32
+	anim_clearobjs
+	anim_wait 1
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_ROCKS
+	anim_battlergfx_2row
+
+	; the swing
+	anim_sound 3, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 00, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 12, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 24, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 36, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 48, $0
+	anim_wait 2
+	anim_clearobjs
+
+	; the impact
+	; the user shares a row with the squashed lines, so it is kept in place as objects
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, BG_EFFECT_USER, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $3
+	anim_clearopponenthud ; the HUD shares the squashed lines; it comes back after the animation
+	anim_bgeffect ANIM_BG_SQUASH_MON, $0, BG_EFFECT_TARGET, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $9c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $d0
+	anim_wait 40
+	anim_incbgeffect ANIM_BG_SQUASH_MON
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 4
+	anim_ret

@@ -39,6 +39,7 @@ INCLUDE "data/pokemon/pollen_puff_users.asm"
 INCLUDE "data/pokemon/psyshield_bash_users.asm"
 INCLUDE "data/pokemon/esper_wing_users.asm"
 INCLUDE "data/pokemon/leaf_blade_users.asm"
+INCLUDE "data/pokemon/dragon_hammer_users.asm"
 INCLUDE "data/pokemon/shadow_bone_users.asm"
 INCLUDE "data/pokemon/shackle_shot_users.asm"
 INCLUDE "data/pokemon/aqua_cutter_users.asm"
@@ -1846,6 +1847,9 @@ MoveStatVariants:
 	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	dw PlasmaFistsUsers
 	db ELECTRIC, 0
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw DragonHammerUsers
+	db DRAGON, 0
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers
 	db GHOST, 100
@@ -2574,10 +2578,10 @@ INCLUDE "data/moves/critical_hit_moves.asm"
 CheckHighCritMove::
 ; Carry if the current move has a high critical hit ratio. Crabhammer's slot
 ; does, except as Shadow Bone or High Horsepower; Petal Dance's
-; slot does only as Aeroblast; Drill Peck's slot does, except as Meteor Mash or
-; Raging Bull; Flame Charge's slot does only as Esper Wing; Mud-Slap's slot
-; does only as Twin Beam; Icicle Crash's slot does only as Blaze Kick;
-; Acid's slot does only as Air Cutter; Flamethrower's slot does only as Freeze-Dry;
+; slot does only as Aeroblast; Drill Peck's slot does, except as Meteor Mash, Raging
+; Bull or Dragon Hammer; Flame Charge's slot does only as Esper Wing; Mud-Slap's
+; slot does only as Twin Beam; Icicle Crash's slot does only as Blaze Kick; Acid's
+; slot does only as Air Cutter; Flamethrower's slot does only as Freeze-Dry;
 ; Ceaseless Edge's slot does, except as Focus Punch; Psycho Cut's slot does, except
 ; as Psychic Fangs; Karate Chop's slot does, except as Poison Tail; Razor Leaf's
 ; slot does, except as Scale Shot.
@@ -2612,6 +2616,9 @@ CheckHighCritMove::
 	ccf
 	ret nc
 	call CheckUserIsRagingBullUser
+	ccf
+	ret nc
+	call CheckUserIsDragonHammerUser
 	ccf
 	ret
 .not_drill_peck
@@ -2784,6 +2791,12 @@ CheckUserIsLeafBladeUser::
 ; Carry if the user's Drill Peck is Leaf Blade. Preserves bc, de and hl.
 	push hl
 	ld hl, LeafBladeUsers
+	jmp _CheckMoveUserInList
+
+CheckUserIsDragonHammerUser:
+; Carry if the user's Drill Peck is Dragon Hammer. Preserves bc, de and hl.
+	push hl
+	ld hl, DragonHammerUsers
 	jmp _CheckMoveUserInList
 
 CheckUserIsAquaCutterUser::
@@ -3609,6 +3622,8 @@ MoveNameVariants:
 	dw RagingBullUsers, .RagingBull
 	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	dw PlasmaFistsUsers, .PlasmaFists
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw DragonHammerUsers, .DragonHammer
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers, .ShadowBone
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
@@ -3928,6 +3943,7 @@ MoveNameVariants.LeafBlade:   db "Leaf Blade@"
 MoveNameVariants.MeteorMash:  db "Meteor Mash@"
 MoveNameVariants.RagingBull:  db "Raging Bull@"
 MoveNameVariants.PlasmaFists: db "PlasmaFists@"
+MoveNameVariants.DragonHammer: db "DragonHammer@"
 MoveNameVariants.FlowerTrick: db "FlowerTrick@"
 MoveNameVariants.KowtowCleave: db "KowtowCleave@"
 MoveNameVariants.DarkestLariat: db "DarkstLariat@"
@@ -4108,7 +4124,12 @@ GetBarrierFormIndex::
 
 GetDrillPeckFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Drill Peck, 1 Leaf Blade,
-; 2 Meteor Mash, 3 Raging Bull, 4 Plasma Fists.
+; 2 Meteor Mash, 3 Raging Bull, 4 Plasma Fists, 5 Dragon Hammer.
+	ld hl, DragonHammerUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 5
+	ret nz
 	ld hl, PlasmaFistsUsers
 	call GetListMovesFormIndex
 	and a
@@ -4995,6 +5016,7 @@ MoveAnimVariants:
 	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_METEOR_MASH, MeteorMashUsers
 	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_RAGING_BULL, RagingBullUsers
 	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_PLASMA_FISTS, PlasmaFistsUsers
+	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_DRAGON_HAMMER, DragonHammerUsers
 	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_RAGING_BULL_FIGHTING, RagingBullFightingUsers
 	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_RAGING_BULL_FIRE, RagingBullFireUsers
 	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_RAGING_BULL_WATER, RagingBullWaterUsers
