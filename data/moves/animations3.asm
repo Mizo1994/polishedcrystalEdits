@@ -1264,21 +1264,50 @@ BattleAnim3_GravelStorm:
 	anim_ret
 
 BattleAnim3_Pluck:
-	; Bug Bite's slot for Pluck users: a flurry of beak strikes, then a hard tug that
-	; tears feathers loose from the target
-	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_MISC
+	; Bug Bite's slot for Pluck users: a flurry of beak strikes around the target as
+	; in Drill Peck, chipping bits off it, then feathers and debris burst loose
+	; all three graphics at once would overwrite the font
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_ROCKS
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $64, $1, $0
+.loop
 	anim_sound 0, 1, SFX_PECK
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 128, 44, $0
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 132, 32, $0
+	anim_wait 2
+	anim_sound 0, 1, SFX_PECK
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 143, 37, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $5c
+	anim_wait 2
+	anim_sound 0, 1, SFX_PECK
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 148, 48, $0
+	anim_wait 2
+	anim_sound 0, 1, SFX_PECK
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 143, 59, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $e8
+	anim_wait 2
+	anim_sound 0, 1, SFX_PECK
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 132, 64, $0
+	anim_wait 2
+	anim_sound 0, 1, SFX_PECK
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 121, 59, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $d0
+	anim_wait 2
+	anim_sound 0, 1, SFX_PECK
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 116, 48, $0
+	anim_wait 2
+	anim_sound 0, 1, SFX_PECK
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 121, 37, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $50
+	anim_wait 2
+	anim_loop 3, .loop
 	anim_wait 6
-	anim_sound 0, 1, SFX_PECK
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 142, 52, $0
-	anim_wait 6
-	anim_sound 0, 1, SFX_PECK
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 130, 60, $0
-	anim_wait 14
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $14, $2, $0
+	anim_clearobjs
+	anim_wait 1
+	anim_2gfx ANIM_GFX_ROCKS, ANIM_GFX_MISC
 	anim_sound 0, 1, SFX_BITE
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $d0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $50
 	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $26
 	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $3a
 	anim_wait 4
