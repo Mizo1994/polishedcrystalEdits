@@ -352,6 +352,7 @@ AnimObjHyperDrillGFX::   INCBIN "gfx/battle_anims/hyper_drill.2bpp.lzp"
 AnimObjAirSlashGFX::     INCBIN "gfx/battle_anims/air_slash.2bpp.lzp"
 AnimObjAppleGFX::        INCBIN "gfx/battle_anims/apple.2bpp.lzp"
 AnimObjSmallAppleGFX::   INCBIN "gfx/battle_anims/small_apple.2bpp.lzp"
+AnimObjVoltTrailGFX::   INCBIN "gfx/battle_anims/volt_trail.2bpp.lzp"
 
 
 SECTION "Weather Icons", ROMX

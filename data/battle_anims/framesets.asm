@@ -553,6 +553,13 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_A3,  8
 	battleoamframe BATTLEANIMOAMSET_SQUISHED_APPLE_1,  8
 	battleoamframe BATTLEANIMOAMSET_SQUISHED_APPLE_2,  8
+	; Volt Tackle's user and its trail (see VOLT_TACKLE_FRAME and VOLT_TRAIL_FRAME)
+	battleoamframe BATTLEANIMOAMSET_USER_MINI_1,  8
+	battleoamframe BATTLEANIMOAMSET_USER_MINI_2,  8
+	battleoamframe BATTLEANIMOAMSET_VOLT_TRAIL_1, 10
+	battleoamframe BATTLEANIMOAMSET_VOLT_TRAIL_2,  5
+	battleoamdelete
+	db 0 ; padding
 
 .Frameset_SmallRockStarHeart:
 	battleoamframe BATTLEANIMOAMSET_0F,  8

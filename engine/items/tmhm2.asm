@@ -1069,6 +1069,17 @@ GetMoveDesc:
 	ret
 
 .not_head_smash
+	cp FLARE_BLITZ_WAVE_CRASH
+	jr nz, .not_flare_blitz
+	; Flare Blitz's slot doubles as Volt Tackle (and Wave Crash, described alike)
+	farcall GetFlareBlitzFormIndex
+	and a
+	ld hl, FlareBlitzDescription
+	ret z
+	ld hl, VoltTackleDescription
+	ret
+
+.not_flare_blitz
 	cp THRASH
 	jr nz, .not_thrash
 	; Thrash's slot doubles as Solar Blade

@@ -366,6 +366,10 @@ BattleAnimOAMData:
 	battleanimoam $00, 19, .OAMData_AirCutClose ; BATTLEANIMOAMSET_AIR_CUT_CLOSE
 	battleanimoam $10, 18, .OAMData_SquishedApple1 ; BATTLEANIMOAMSET_SQUISHED_APPLE_1
 	battleanimoam $22, 12, .OAMData_SquishedApple2 ; BATTLEANIMOAMSET_SQUISHED_APPLE_2
+	battleanimoam $00,  4, .OAMData_UserMini ; BATTLEANIMOAMSET_USER_MINI_1
+	battleanimoam $04,  4, .OAMData_UserMini ; BATTLEANIMOAMSET_USER_MINI_2
+	battleanimoam $00,  4, .OAMData_VoltTrail ; BATTLEANIMOAMSET_VOLT_TRAIL_1
+	battleanimoam $04,  4, .OAMData_VoltTrail ; BATTLEANIMOAMSET_VOLT_TRAIL_2
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
@@ -2680,3 +2684,15 @@ BattleAnimOAMData:
 	dsprite   1, 0,   0, 0, $09, $0
 	dsprite   1, 0,   1, 0, $0a, $0
 	dsprite   1, 0,   2, 0, $0b, $0
+
+.OAMData_UserMini:
+	dsprite  -1, 0,  -1, 0, $00, $0
+	dsprite  -1, 0,   0, 0, $01, $0
+	dsprite   0, 0,  -1, 0, $02, $0
+	dsprite   0, 0,   0, 0, $03, $0
+
+.OAMData_VoltTrail:
+	dsprite  -1, 4,  -2, 0, $00, $0
+	dsprite  -1, 4,  -1, 0, $01, $0
+	dsprite  -1, 4,   0, 0, $02, $0
+	dsprite  -1, 4,   1, 0, $03, $0

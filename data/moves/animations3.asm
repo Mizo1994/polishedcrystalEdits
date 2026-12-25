@@ -682,6 +682,116 @@ BattleAnim3_AppleAcid:
 	anim_wait 5
 	anim_ret
 
+BattleAnim3_VoltTackle:
+	; Flare Blitz's slot for Volt Tackle users: electricity builds up around the user in
+	; the dark, then the user vanishes like in Quick Attack, zigzags up the screen, faster
+	; and faster, leaving a trail of lightning, and slams into the target with a thunderclap
+	anim_4gfx ANIM_GFX_SPEED, ANIM_GFX_VOLT_TRAIL, ANIM_GFX_LIGHTNING, ANIM_GFX_HIT
+	anim_bgp $27 ; only swaps white and black, so the user keeps its colors
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	; charge up
+	anim_sound 0, 0, SFX_ZAP_CANNON
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE, 48, 88, $0
+	anim_wait 8
+.charge
+	anim_sound 0, 0, SFX_THUNDERSHOCK
+	anim_obj ANIM_OBJ_VOLT_SWITCH_SPARKS, 48, 88, $5c
+	anim_wait 4
+	anim_obj ANIM_OBJ_VOLT_SWITCH_SPARKS, 40, 80, $e8
+	anim_wait 4
+	anim_obj ANIM_OBJ_VOLT_SWITCH_SPARKS, 56, 80, $d0
+	anim_wait 4
+	anim_obj ANIM_OBJ_VOLT_SWITCH_SPARKS, 48, 92, $50
+	anim_wait 4
+	anim_loop 2, .charge
+	anim_sound 0, 0, SFX_ZAP_CANNON
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE_BIG, 48, 88, $0
+	anim_wait 20
+	anim_clearobjs
+
+	; vanish
+	anim_sound 0, 0, SFX_MENU
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, BG_EFFECT_USER, $0
+	anim_obj ANIM_OBJ_SPEED_LINE, 24, 88, $2
+	anim_obj ANIM_OBJ_SPEED_LINE, 32, 88, $1
+	anim_obj ANIM_OBJ_SPEED_LINE, 40, 88, $0
+	anim_obj ANIM_OBJ_SPEED_LINE, 48, 88, $80
+	anim_obj ANIM_OBJ_SPEED_LINE, 56, 88, $81
+	anim_obj ANIM_OBJ_SPEED_LINE, 64, 88, $82
+	anim_wait 8
+	anim_clearobjs
+	anim_1gfx ANIM_GFX_USER_MINI ; replaces ANIM_GFX_SPEED, which is no smaller
+
+	; zigzag from one side of the screen to the other (anim_incobj turns the
+	; user around; it is the 17th object)
+	anim_obj ANIM_OBJ_VOLT_TACKLE, 48, 90, $0
+	anim_sound 0, 0, SFX_SPARK
+	anim_wait 3
+	anim_obj ANIM_OBJ_VOLT_TRAIL_RIGHT, 64, 88, $0
+	anim_wait 3
+	anim_obj ANIM_OBJ_VOLT_TRAIL_RIGHT, 96, 84, $0
+	anim_wait 3
+	anim_obj ANIM_OBJ_VOLT_TRAIL_RIGHT, 128, 80, $0
+	anim_incobj 17
+	anim_sound 0, 0, SFX_THUNDERSHOCK
+	anim_wait 3
+	anim_obj ANIM_OBJ_VOLT_TRAIL_LEFT, 128, 76, $0
+	anim_wait 3
+	anim_obj ANIM_OBJ_VOLT_TRAIL_LEFT, 96, 72, $0
+	anim_wait 3
+	anim_obj ANIM_OBJ_VOLT_TRAIL_LEFT, 64, 68, $0
+	anim_wait 3
+	anim_obj ANIM_OBJ_VOLT_TRAIL_LEFT, 32, 64, $0
+	anim_incobj 17
+	anim_sound 0, 1, SFX_SPARK
+	anim_wait 1
+	anim_obj ANIM_OBJ_VOLT_TRAIL_RIGHT, 32, 60, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_VOLT_TRAIL_RIGHT, 64, 56, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_VOLT_TRAIL_RIGHT, 96, 52, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_VOLT_TRAIL_RIGHT, 128, 48, $0
+	anim_incobj 17
+	anim_sound 0, 1, SFX_THUNDERSHOCK
+	anim_wait 1
+	anim_obj ANIM_OBJ_VOLT_TRAIL_LEFT, 128, 44, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_VOLT_TRAIL_LEFT, 96, 40, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_VOLT_TRAIL_LEFT, 64, 36, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_VOLT_TRAIL_LEFT, 32, 32, $0
+	anim_incobj 17
+	anim_sound 0, 1, SFX_SPARK
+	anim_wait 1
+	anim_obj ANIM_OBJ_VOLT_TRAIL_LEFT, 32, 32, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_VOLT_TRAIL_LEFT, 64, 36, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_VOLT_TRAIL_LEFT, 96, 40, $0
+	anim_wait 1
+
+	; and slam into the target
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $4
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $3, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_THUNDER
+	anim_obj ANIM_OBJ_THUNDER3, 120, 68, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_THUNDER2, 152, 68, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE_BIG, 136, 56, $0
+	anim_wait 40
+	anim_clearobjs
+	anim_bgp $e4
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 16
+	anim_ret
+
 BattleAnim3_ChillingWater:
 	; Fiery Dance's slot for Chilling Water users: a stronger Water Gun, with a longer
 	; and thicker spray and freezing mist blowing along with it. The drenched target

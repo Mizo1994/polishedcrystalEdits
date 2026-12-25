@@ -5496,7 +5496,10 @@ BattleCommand_burntarget:
 ; instead of burning.
 	farcall CheckBitterMaliceFreeze
 	jr c, BattleCommand_freezetarget
-; Flare Blitz's slot is Wave Crash for WaveCrashUsers: no burn chance.
+; Flare Blitz's slot is Volt Tackle for VoltTackleUsers: it paralyzes instead.
+	farcall CheckVoltTackleParalysis
+	jr c, BattleCommand_paralyzetarget
+; It's Wave Crash for WaveCrashUsers: no burn chance.
 	farcall CheckWaveCrashNoBurn
 	ret c
 BurnTarget:

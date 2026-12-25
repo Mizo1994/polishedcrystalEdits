@@ -52,6 +52,7 @@ INCLUDE "data/pokemon/bitter_malice_users.asm"
 INCLUDE "data/pokemon/infestation_users.asm"
 INCLUDE "data/pokemon/vine_whip_users.asm"
 INCLUDE "data/pokemon/wave_crash_users.asm"
+INCLUDE "data/pokemon/volt_tackle_users.asm"
 INCLUDE "data/pokemon/meteor_assault_users.asm"
 INCLUDE "data/pokemon/rock_wrecker_users.asm"
 INCLUDE "data/pokemon/bullet_punch_users.asm"
@@ -496,6 +497,23 @@ CheckWaveCrashNoBurn::
 	pop hl
 	ret
 .no
+	and a
+	ret
+
+CheckUserIsVoltTackleUser::
+; Carry if the Pokemon using the current move is a Volt Tackle user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, VoltTackleUsers
+	jmp _CheckMoveUserInList
+
+CheckVoltTackleParalysis::
+; Carry if the current move is Flare Blitz's slot used as Volt Tackle (its added
+; effect paralyzes instead of burning).
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp FLARE_BLITZ_WAVE_CRASH
+	jr z, CheckUserIsVoltTackleUser
 	and a
 	ret
 
@@ -1795,6 +1813,9 @@ MoveStatVariants:
 	db FLARE_BLITZ_WAVE_CRASH
 	dw WaveCrashUsers
 	db WATER, 0
+	db FLARE_BLITZ_WAVE_CRASH
+	dw VoltTackleUsers
+	db ELECTRIC, 0
 	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	dw LuminaCrashUsers
 	db PSYCHIC, 0
@@ -3446,6 +3467,8 @@ MoveNameVariants:
 	dw VineWhipUsers, .VineWhip
 	db FLARE_BLITZ_WAVE_CRASH
 	dw WaveCrashUsers, .WaveCrash
+	db FLARE_BLITZ_WAVE_CRASH
+	dw VoltTackleUsers, .VoltTackle
 	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	dw LuminaCrashUsers, .LuminaCrash
 	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
@@ -3734,6 +3757,7 @@ MoveNameVariants:
 .Infestation: db "Infestation@"
 .VineWhip:    db "Vine Whip@"
 .WaveCrash:   db "Wave Crash@"
+.VoltTackle:  db "Volt Tackle@"
 .LuminaCrash: db "Lumina Crash@"
 .Overdrive:   db "Overdrive@"
 .TorchSong:   db "Torch Song@"
@@ -4315,6 +4339,11 @@ GetHeadSmashFormIndex::
 	ld hl, ChloroblastUsers
 	jmp GetListMovesFormIndex
 
+GetFlareBlitzFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Flare Blitz or Wave Crash, 1 Volt Tackle.
+	ld hl, VoltTackleUsers
+	jmp GetListMovesFormIndex
+
 GetThrashFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Thrash, 1 Solar Blade.
 	ld hl, SolarBladeUsers
@@ -4611,6 +4640,7 @@ MoveAnimVariants:
 	anim_variant CAPTIVATE, ANIM_EERIE_IMPULSE, EerieImpulseUsers
 	anim_variant BULK_UP, ANIM_COIL, CoilUsers
 	anim_variant FLARE_BLITZ_WAVE_CRASH, ANIM_WAVE_CRASH, WaveCrashUsers
+	anim_variant FLARE_BLITZ_WAVE_CRASH, ANIM_VOLT_TACKLE, VoltTackleUsers
 	anim_variant QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, ANIM_VICTORY_DANCE, VictoryDanceUsers
 	anim_variant QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, ANIM_NO_RETREAT, NoRetreatUsers
 	anim_variant QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, ANIM_WYVERN_CRY, WyvernCryUsers
