@@ -2706,7 +2706,6 @@ endc
 	learnset 10, QUICK_ATTACK ; Fury Cutter → egg move
 if DEF(FAITHFUL)
 	learnset 15, ROCK_SMASH
-	learnset 70, SUPER_FANG ; Solar Blade (TM move)
 else
 	learnset 15, REVERSAL ; Rock Smash → TM move
 endc
@@ -2732,6 +2731,7 @@ endc
 	learnset 60, CLOSE_COMBAT ; Final Gambit → TR move
 	learnset 62, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; No Retreat
 	learnset 65, BRAVE_BIRD
+	learnset 70, SUPER_FANG ; Solar Blade (TM move)
 
 	evos_attacks Doduo
 	evo_data EVOLVE_LEVEL, 31, DODRIO
@@ -8217,7 +8217,6 @@ endc
 	learnset 1, FAKE_OUT ; First Impression
 if DEF(FAITHFUL)
 	learnset 15, ROCK_SMASH
-	learnset 75, SUPER_FANG ; Solar Blade (TM move)
 else
 	learnset 15, REVERSAL ; Rock Smash → TM move
 endc
@@ -8245,6 +8244,7 @@ endc
 	learnset 62, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; No Retreat
 	learnset 65, BRAVE_BIRD
 	learnset 70, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; Meteor Assault
+	learnset 75, SUPER_FANG ; Solar Blade (TM move)
 
 	evos_attacks MrMimeGalarian
 	evo_data EVOLVE_LEVEL, 42, MR__RIME
