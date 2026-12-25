@@ -1,6 +1,6 @@
 ; The starter Poke Balls in Elm's Lab.
 ; The three on the big table each offer the starters of one type, from
-; TypeStarterMons.
+; TypeStarterMons, and the fire one also offers BonusFireStarterMon.
 ; The extra one on the small table offers NUM_EXTRA_STARTER_CHOICES Pokemon picked from ExtraStarterMons.
 ; The picks are seeded by the player's trainer ID and secret ID, so they stay
 ; the same for a save file (closing the menu or resetting does not re-roll).
@@ -165,7 +165,7 @@ GiveExtraStarter:
 
 ExtraStarter_GetMon:
 ; Return species c and form b for index a of ExtraStarterMons, which
-; continues into TypeStarterMons.
+; continues into TypeStarterMons and BonusFireStarterMon.
 	ld hl, ExtraStarterMons
 	ld c, a
 	ld b, 0
@@ -188,6 +188,7 @@ TypeStarter_BuildList:
 ; Fill wExtraStarterCount/wExtraStarterItems with the indexes (+1) of the
 ; starters of type a (STARTERS_FIRE, STARTERS_WATER or STARTERS_GRASS).
 	ld c, a
+	push af
 	ld a, NUM_EXTRA_STARTER_MONS + 1 - NUM_TYPE_STARTER_CHOICES
 .type_loop
 	add NUM_TYPE_STARTER_CHOICES
@@ -202,6 +203,14 @@ TypeStarter_BuildList:
 	inc a
 	dec c
 	jr nz, .loop
+	pop af
+	cp STARTERS_FIRE
+	jr nz, .done
+	ld a, (BonusFireStarterMon - ExtraStarterMons) / 2 + 1
+	ld [hli], a
+	ld a, NUM_TYPE_STARTER_CHOICES + 1
+	ld [wExtraStarterCount], a
+.done
 	ld [hl], -1
 	ret
 

@@ -74,7 +74,7 @@ DEF NUM_ERR_CODES EQU const_value
 
 ; Elm's Lab starter Poke Balls (see engine/events/extra_starter.asm)
 DEF NUM_EXTRA_STARTER_CHOICES EQU 7
-DEF NUM_TYPE_STARTER_CHOICES EQU 6
+DEF NUM_TYPE_STARTER_CHOICES EQU 6 ; the fire ball also has BonusFireStarterMon
 DEF CLASSIC_STARTER_ROLL EQU 2 ; Cyndaquil, Totodile and Chikorita in TypeStarterMons
 DEF NUM_RIVAL_TEAMS EQU 3 ; per starter, for the rival and for Lyra
 

@@ -28,5 +28,10 @@ TypeStarterMons:
 .End:
 	assert TypeStarterMons == ExtraStarterMons.End
 	assert TypeStarterMons.End - TypeStarterMons == 2 * NUM_TYPE_STARTER_CHOICES * NUM_STARTER_TYPES
+
+; Also offered by the fire ball, but never used by the rival or Lyra.
+BonusFireStarterMon:
+	dp FENNEKIN, PALDEAN_FORM
+.End:
 	; menu items are index + 1, and -1 ends the list
-	assert (TypeStarterMons.End - ExtraStarterMons) / 2 < 255
+	assert (BonusFireStarterMon.End - ExtraStarterMons) / 2 < 255
