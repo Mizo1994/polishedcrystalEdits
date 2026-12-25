@@ -6250,7 +6250,7 @@ BattleCommand_charge:
 	ld hl, .SolarBeam
 	cp SOLAR_BEAM
 	ret z
-	cp THRASH ; Solar Blade
+	cp SUPER_FANG ; Solar Blade
 	ret z
 
 	ld hl, .Fly

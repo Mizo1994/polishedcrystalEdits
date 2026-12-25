@@ -201,7 +201,7 @@ BattleAnim3_Chloroblast:
 	anim_ret
 
 BattleAnim3_SolarBlade:
-	; Thrash's slot for Solar Blade users: it charges like Solar Beam, then cuts the
+	; Super Fang's slot for Solar Blade users: it charges like Solar Beam, then cuts the
 	; target with a slash of sunlight that bursts open
 	anim_jumpif $0, .swing
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0

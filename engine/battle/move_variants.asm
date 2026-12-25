@@ -443,8 +443,8 @@ _CheckMoveUserInList:
 GetUserMoveEffect::
 ; Effect of move a as used by the Pokemon whose turn it is, for Sleep Talk.
 ; Only variants with an effect in SleepTalkExcepts matter.
-	cp THRASH
-	jr z, .thrash
+	cp SUPER_FANG
+	jr z, .super_fang
 	cp CEASELESS_EDGE_STONE_AXE
 	jr nz, .base
 	call CheckUserIsFocusPunchUser
@@ -454,11 +454,11 @@ GetUserMoveEffect::
 .base
 	ld hl, Moves + MOVE_EFFECT
 	jmp GetMoveProperty
-.thrash
+.super_fang
 	call CheckUserIsSolarBladeUser
 	ld a, EFFECT_SOLAR_BEAM
 	ret c
-	ld a, THRASH
+	ld a, SUPER_FANG
 	jr .base
 
 CheckUserIsAeroblastUser::
@@ -848,7 +848,7 @@ AdjustBattleMoveType:
 	dw .TripleKick
 	db HEAD_SMASH
 	dw .NightShade ; Chloroblast is special
-	db THRASH
+	db SUPER_FANG
 	dw .SolarBlade
 	db INFERNAL_PARADE_BITTER_MALICE
 	dw .BarbBarrage
@@ -1566,8 +1566,7 @@ AdjustBattleMoveType:
 	jp .SetEffect
 
 .SolarBlade:
-; Thrash's slot used as Solar Blade: a stronger move that charges like Solar Beam
-; instead of locking the user in.
+; Super Fang's slot used as Solar Blade: a move that charges like Solar Beam.
 	push de
 	lb de, EFFECT_SOLAR_BEAM, SOLAR_BLADE_POWER
 	jp .SetEffectAndPower
@@ -2256,9 +2255,9 @@ MoveStatVariants:
 	db HEAD_SMASH
 	dw ChloroblastUsers
 	db GRASS, 95
-	db THRASH
+	db SUPER_FANG
 	dw SolarBladeUsers
-	db GRASS, 0
+	db GRASS, 100
 	db INFERNAL_PARADE_BITTER_MALICE
 	dw BarbBarrageUsers
 	db POISON, 0
@@ -3907,7 +3906,7 @@ MoveNameVariants:
 	dw BranchPokeUsers, .BranchPoke
 	db HEAD_SMASH
 	dw ChloroblastUsers, .Chloroblast
-	db THRASH
+	db SUPER_FANG
 	dw SolarBladeUsers, .SolarBlade
 	db INFERNAL_PARADE_BITTER_MALICE
 	dw BarbBarrageUsers, .BarbBarrage
@@ -4657,8 +4656,8 @@ GetFlareBlitzFormIndex::
 	ld hl, VoltTackleUsers
 	jmp GetListMovesFormIndex
 
-GetThrashFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Thrash, 1 Solar Blade.
+GetSuperFangFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Super Fang, 1 Solar Blade.
 	ld hl, SolarBladeUsers
 	jmp GetListMovesFormIndex
 
@@ -4996,11 +4995,9 @@ MoveAnimVariants:
 	anim_variant PECK, ANIM_BRANCH_POKE, BranchPokeUsers
 	anim_variant DOUBLE_KICK, ANIM_TRIPLE_KICK, TripleKickUsers
 	anim_variant KARATE_CHOP, ANIM_POISON_TAIL, PoisonTailUsers
-	anim_variant HEAD_SMASH, ANIM_CHLOROBLAST, ChloroblastUsers
-	anim_variant THRASH, ANIM_SOLAR_BLADE, SolarBladeUsers
 	anim_variant GIGA_IMPACT, ANIM_HYPER_DRILL, HyperDrillUsers
 	anim_variant HEAD_SMASH, ANIM_CHLOROBLAST, ChloroblastUsers
-	anim_variant THRASH, ANIM_SOLAR_BLADE, SolarBladeUsers
+	anim_variant SUPER_FANG, ANIM_SOLAR_BLADE, SolarBladeUsers
 	anim_variant BONEMERANG_DRAGON_DARTS, ANIM_GRAV_APPLE, GravAppleUsers
 	anim_variant EARTH_POWER, ANIM_APPLE_ACID, AppleAcidUsers
 	anim_variant KARATE_CHOP, ANIM_POISON_TAIL, PoisonTailUsers

@@ -1131,17 +1131,17 @@ GetMoveDesc:
 	ret
 
 .not_flare_blitz
-	cp THRASH
-	jr nz, .not_thrash
-	; Thrash's slot doubles as Solar Blade
-	farcall GetThrashFormIndex
+	cp SUPER_FANG
+	jr nz, .not_super_fang
+	; Super Fang's slot doubles as Solar Blade
+	farcall GetSuperFangFormIndex
 	and a
-	ld hl, ThrashDescription
+	ld hl, SuperFangDescription
 	ret z
 	ld hl, SolarBladeDescription
 	ret
 
-.not_thrash
+.not_super_fang
 	cp GIGA_IMPACT
 	jr nz, .not_giga_impact
 	; Giga Impact's slot doubles as Hyper Drill
