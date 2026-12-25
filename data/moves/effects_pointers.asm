@@ -212,4 +212,5 @@ MoveEffectsPointers:
 	dw BarbBarrage
 	dw GlaiveRush
 	dw NormalHit ; EFFECT_DARKEST_LARIAT
+	dw ChillingWater
 	assert_table_length NUM_MOVE_EFECTS

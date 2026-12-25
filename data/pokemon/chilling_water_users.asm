@@ -1,0 +1,123 @@
+; Fiery Dance is a shared move slot: Chilling Water (Water, special), shown as "Chill
+; Water", for these Pokemon. It has 75 power, always lowers Attack, freezes 50% of the
+; time, and is super effective against Flying (see SuperEffectiveMoves). They learn it
+; only by level. None of them can learn Fiery Dance, Lumina Crash, Overdrive or Torch
+; Song.
+
+ChillingWaterUsers:
+	dp SQUIRTLE
+	dp WARTORTLE
+	dp BLASTOISE
+	dp CLEFAIRY
+	dp CLEFABLE
+	dp VULPIX, ALOLAN_FORM
+	dp NINETALES, ALOLAN_FORM
+	dp JIGGLYPUFF
+	dp WIGGLYTUFF
+	dp MEOWTH, PLAIN_FORM
+	dp MEOWTH, ALOLAN_FORM
+	dp PERSIAN
+	dp PSYDUCK
+	dp GOLDUCK
+	dp POLIWAG
+	dp POLIWHIRL
+	dp POLIWRATH
+	dp TENTACOOL, PLAIN_FORM
+	dp TENTACRUEL, PLAIN_FORM
+	dp SLOWPOKE
+	dp SLOWBRO
+	dp SEEL
+	dp DEWGONG
+	dp SHELLDER
+	dp CLOYSTER
+	dp CHANSEY
+	dp HORSEA
+	dp SEADRA
+	dp STARMIE
+	dp MR__MIME, GALARIAN_FORM
+	dp TAUROS, TAUROS_PALDEAN_WATER_FORM
+	dp GYARADOS
+	dp LAPRAS
+	dp VAPOREON
+	dp SNORLAX
+	dp DRATINI
+	dp DRAGONAIR
+	dp DRAGONITE
+	dp MEWTWO
+	dp MEW
+	dp TOTODILE
+	dp CROCONAW
+	dp FERALIGATR
+	dp SENTRET
+	dp FURRET
+	dp CHINCHOU
+	dp LANTURN
+	dp CLEFFA
+	dp MARILL
+	dp AZUMARILL
+	dp POLITOED
+	dp AIPOM
+	dp WOOPER
+	dp QUAGSIRE
+	dp SLOWKING
+	dp DUNSPARCE
+	dp QWILFISH
+	dp DELIBIRD
+	dp KINGDRA
+	dp BLISSEY
+	dp SUICUNE
+	dp LUGIA
+	dp AMBIPOM
+	dp HONCHKROW
+	dp MUNCHLAX
+	dp WEAVILE
+	dp GLACEON
+	dp PERRSERKER
+	dp MR__RIME
+	dp OVERQWIL
+	dp DUDUNSPARCE
+	dp CLODSIRE
+	dp FEEBAS
+	dp MILOTIC
+	dp GOLISOPOD
+	dp POPPLIO
+	dp BRIONNE
+	dp PRIMARINA
+	dp MAREANIE
+	dp TOXAPEX
+	dp GOOMY
+	dp SLIGGOO
+	dp GOODRA
+	dp CROAGUNK
+	dp TOXICROAK
+	dp SNOVER
+	dp ABOMASNOW
+	dp SNORUNT
+	dp GLALIE
+	dp FROSLASS
+	dp OSHAWOTT
+	dp DEWOTT
+	dp SAMUROTT
+	dp BERGMITE
+	dp AVALUGG
+	dp BASCULIN
+	dp BASCULEGION
+	dp MINCCINO
+	dp CINCCINO
+	dp FLABEBE
+	dp FLOETTE
+	dp FLORGES
+	dp SKRELP
+	dp DRAGALGE
+	dp AURORUS
+	dp DEWPIDER
+	dp ARAQUANID
+	dp MUDKIP
+	dp MARSHTOMP
+	dp SWAMPERT
+	dp MEOWSCARADA
+	dp FROAKIE
+	dp FROGADIER
+	dp GRENINJA
+	dp SHARPEDO
+	dw 0

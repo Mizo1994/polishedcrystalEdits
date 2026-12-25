@@ -684,3 +684,47 @@ BattleAnim3_AppleAcid:
 	anim_obj ANIM_OBJ_SLUDGE_GREEN, 142, 72, $0
 	anim_wait 5
 	anim_ret
+
+BattleAnim3_ChillingWater:
+	; Fiery Dance's slot for Chilling Water users: a stream of icy water and mist
+	; drenches the target, which turns blue with cold as ice chips fly off
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_WATER
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ICE
+	anim_3gfx ANIM_GFX_MISC, ANIM_GFX_HAZE, ANIM_GFX_ICE
+	anim_sound 0, 1, SFX_SURF
+.stream
+	anim_obj ANIM_OBJ_SCALD, 64, 88, $4
+	anim_wait 3
+	anim_obj ANIM_OBJ_SCALD, 64, 84, $4
+	anim_wait 3
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 80, $4
+	anim_obj ANIM_OBJ_SCALD, 64, 92, $4
+	anim_wait 3
+	anim_loop 4, .stream
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_WATER
+	anim_sound 6, 2, SFX_RAZOR_WIND
+.drench
+	anim_obj ANIM_OBJ_SCALD, 64, 88, $4
+	anim_wait 3
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 96, $4
+	anim_wait 3
+	anim_loop 5, .drench
+	anim_wait 20
+	; chilled
+	anim_clearobjs
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_FROZEN
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_ICE_SPLASH, 128, 60, $28
+	anim_obj ANIM_OBJ_ICE_SPLASH, 128, 60, $9c
+	anim_obj ANIM_OBJ_ICE_SPLASH, 136, 44, $5c
+	anim_obj ANIM_OBJ_ICE_SPLASH, 136, 44, $e8
+	anim_wait 12
+	anim_sound 0, 1, SFX_GLASS_TING
+	anim_obj ANIM_OBJ_ICE_SPLASH, 116, 40, $5c
+	anim_obj ANIM_OBJ_ICE_SPLASH, 148, 40, $28
+	anim_wait 40
+	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_DEFAULT
+	anim_wait 4
+	anim_ret

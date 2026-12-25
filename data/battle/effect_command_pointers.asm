@@ -180,6 +180,7 @@ BattleCommandPointers:
 	command starttwilight
 	command stormrain
 	command forceout
+	command chillfreeze
 
 	; The following commands have an argument
 	; Argument: check if possible (false) vs perform the action (true)

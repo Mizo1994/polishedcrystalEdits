@@ -16,6 +16,7 @@ TypeMatchups:
 	db WATER,     WATER,     NOT_VERY_EFFECTIVE
 	db WATER,     GRASS,     NOT_VERY_EFFECTIVE
 	db WATER,     GROUND,    SUPER_EFFECTIVE
+	db WATER,     FLYING,    EFFECTIVE ; so that Chilling Water can change it (see SuperEffectiveMoves)
 	db WATER,     ROCK,      SUPER_EFFECTIVE
 	db WATER,     DRAGON,    NOT_VERY_EFFECTIVE
 	db ELECTRIC,  WATER,     SUPER_EFFECTIVE

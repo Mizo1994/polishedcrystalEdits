@@ -1975,6 +1975,11 @@ TorchSongDescription:
 	next "Raises Sp.Atk."
 	done
 
+ChillingWaterDescription:
+	text "Lowers Attack, and"
+	next "may freeze."
+	done
+
 LuminaCrashDescription:
 	text "Bright light. May"
 	next "harshly cut Sp.Def"

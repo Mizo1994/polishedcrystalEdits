@@ -114,6 +114,7 @@ DEF AIR_CUTTER_POWER       EQU 60 ; Acid's slot
 DEF ELECTROWEB_POWER       EQU 55 ; Mystic Fire's slot
 DEF EERIE_SPELL_POWER      EQU 80 ; Hydro Pump's slot
 DEF BOIL_POWER             EQU 70 ; Moonblast's slot
+DEF CHILLING_WATER_POWER   EQU 75 ; Fiery Dance's slot
 DEF FREEZE_DRY_POWER       EQU 70 ; Flamethrower's slot
 DEF STEEL_EATER_POWER      EQU 70 ; Extrasensory's slot
 DEF CRYSTAL_BOLT_POWER     EQU 75 ; Dream Eater's slot
@@ -128,6 +129,9 @@ DEF SOLAR_BLADE_POWER      EQU 125 ; Thrash's slot
 DEF GRAV_APPLE_POWER       EQU 80 ; Bonemerang's slot
 DEF APPLE_ACID_POWER       EQU 80 ; Earth Power's slot
 DEF PSYWAVE_POWER          EQU 1 ; Dragon Rage's slot (see GetPsywaveDamage)
+
+; Chilling Water's chance to freeze, in percent. It always lowers Attack.
+DEF CHILLING_WATER_FREEZE_CHANCE EQU 50
 
 ; Night Daze's chances, in percent. It rolls for each effect separately.
 DEF NIGHT_DAZE_ACCURACY_CHANCE EQU 50
