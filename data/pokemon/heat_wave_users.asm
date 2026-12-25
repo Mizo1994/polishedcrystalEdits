@@ -30,8 +30,6 @@ HeatWaveUsers:
 	dp ZUBAT
 	dp GOLBAT
 	dp CROBAT
-	dp TOGETIC
-	dp TOGEKISS
 	dp NATU
 	dp XATU
 	dp MURKROW
