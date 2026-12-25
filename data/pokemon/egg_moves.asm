@@ -1682,6 +1682,7 @@ OshawottEggSpeciesMoves:
 	dp OSHAWOTT, PLAIN_FORM
 	db AIR_SLASH
 	db NIGHT_SLASH
+	db RAGE ; Sacred Sword
 	db SCREECH
 	db $ff
 

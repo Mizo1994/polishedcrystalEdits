@@ -4400,7 +4400,7 @@ GetStatBoost:
 
 CheckUserIgnoresStatChanges:
 ; Return z if the user ignores the target's stat changes, because of Unaware or
-; because it's using Darkest Lariat or VikingCleave. Preserves bc, de and hl.
+; because it's using Darkest Lariat, Sacred Sword or VikingCleave. Preserves bc, de and hl.
 	call GetTrueUserIgnorableAbility
 	cp UNAWARE
 	ret z

@@ -458,6 +458,7 @@ endc
 	fardw3 BattleAnim3_MountainGale
 	fardw3 BattleAnim3_ChillingWater
 	fardw3 BattleAnim3_VikingCleave
+	fardw3 BattleAnim3_SacredSword
 	fardw3 BattleAnim3_BulletSeed
 	fardw3 BattleAnim3_ScaleShot
 	fardw3 BattleAnim3_HeadlongRush

@@ -211,6 +211,9 @@ GetTempMonMovePower::
 	cp STEEL
 	ld b, VIKING_CLEAVE_POWER
 	jr z, .variant
+	cp FIGHTING
+	ld b, SACRED_SWORD_POWER
+	jr z, .variant
 	assert KOWTOW_CLEAVE_POWER == DARKEST_LARIAT_POWER
 	ld b, KOWTOW_CLEAVE_POWER
 	jr .variant
