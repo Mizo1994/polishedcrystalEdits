@@ -198,7 +198,7 @@ Their animations in battle still depend on the Pokémon using them, e.g. Chansey
 
 ### My Pokémon is a different color, is it shiny?
 
-There's usually only a 1 in 4,096 chance to encounter a shiny Pokémon (which can be raised with the Shiny Charm or using the Masuda method), and they'll be marked with a star next to their name. You're probably noticing the effect of the **IVs vary colors** option (see [What are the options at the start of a new game?](#what-are-the-options-at-the-start-of-a-new-game)).
+There's usually only a 1 in 255 chance to encounter a shiny Pokémon (which can be raised with the Shiny Charm or using the Masuda method), and they'll be marked with a star next to their name. You're probably noticing the effect of the **IVs vary colors** option (see [What are the options at the start of a new game?](#what-are-the-options-at-the-start-of-a-new-game)).
 
 
 ### Why is shiny Gyarados gold? Is the red Gyarados shiny?

@@ -291,12 +291,10 @@ rept 5
 endr
 	add b
 	ld b, a
-	; Random shininess (1 in 1,024)
-	call Random
-	and a
-	jr nz, .not_shiny
-	call Random
-	cp $40
+	; Random shininess (1 in 255)
+	ld a, SHINY_ODDS
+	call RandomRange
+	cp SHINY_NUMERATOR
 	jr nc, .not_shiny
 	ld a, b
 	or SHINY_MASK
