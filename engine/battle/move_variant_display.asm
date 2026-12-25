@@ -133,9 +133,9 @@ GetTempMonMovePower::
 	cp BUG_BITE
 	jr z, .bug_bite
 	cp MYSTIC_FIRE
-	jr z, .mystic_fire
+	jp z, .mystic_fire
 	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
-	jr z, .fiery_dance
+	jp z, .fiery_dance
 	cp CEASELESS_EDGE_STONE_AXE
 	jp nz, .base
 	ld a, d
@@ -154,12 +154,12 @@ GetTempMonMovePower::
 	cp GHOST ; Bouncy Bubble is as strong as Mega Drain
 	ld b, ASTONISH_POWER
 	jp z, .variant
-	jr .base
+	jp .base
 .dragon_rage
 	ld a, d
 	cp PSYCHIC
 	ld b, PSYWAVE_POWER
-	jr z, .variant
+	jp z, .variant
 	ld b, SONIC_BOOM_POWER
 	jr .variant
 .double_slap
@@ -191,8 +191,11 @@ GetTempMonMovePower::
 	jr .base
 .gigaton_power
 	ld a, d
-	and a ; cp NORMAL ; the other variants are as strong as Gigaton Hammer
+	assert BLOOD_MOON_POWER == HYDRA_BLAST_POWER
 	ld b, BLOOD_MOON_POWER
+	and a ; cp NORMAL ; the physical variants are as strong as Gigaton Hammer
+	jr z, .variant
+	cp DRAGON
 	jr z, .variant
 	jr .base
 .bug_bite

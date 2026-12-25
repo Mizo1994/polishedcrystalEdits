@@ -607,8 +607,8 @@ GetMoveDesc:
 .not_fake_tears
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer
-	; Gigaton Hammer's slot doubles as Meteor Assault, Rock Wrecker and
-	; Blood Moon
+	; Gigaton Hammer's slot doubles as Meteor Assault, Rock Wrecker,
+	; Blood Moon and Hydra Blast
 	farcall GetGigatonHammerFormIndex
 	and a
 	ld hl, GigatonHammerDescription
@@ -621,6 +621,8 @@ GetMoveDesc:
 	ret z
 	dec a
 	ld hl, BloodMoonDescription
+	ret z
+	ld hl, HydraBlastDescription
 	ret
 
 .not_gigaton_hammer

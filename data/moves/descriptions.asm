@@ -1173,6 +1173,11 @@ VikingCleaveDescription:
 	next "foe's stat changes."
 	done
 
+HydraBlastDescription:
+	text "Three heads blast"
+	next "as one. No repeats."
+	done
+
 BloodMoonDescription:
 	text "A blood-red moon"
 	next "beam. No repeats."

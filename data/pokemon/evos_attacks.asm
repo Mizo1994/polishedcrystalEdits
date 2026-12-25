@@ -10843,6 +10843,7 @@ endc
 	learnset 68, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Dragon Cheer
 	learnset 70, VENOSHOCK ; Gravel Storm (new move)
 	learnset 72, OUTRAGE
+	learnset 76, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; Hydra Blast (new move)
 
 	evos_attacks Axew
 	evo_data EVOLVE_LEVEL, 38, FRAXURE
