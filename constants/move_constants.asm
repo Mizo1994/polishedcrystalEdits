@@ -42,7 +42,7 @@
 	const BODY_SLAM     ; $22
 	const WRAP          ; $23 (Mortal Spin for MortalSpinUsers)
 	const QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; $24 (Victory Dance, No Retreat, Wyvern Cry, Dragon Cheer, Shift Gear or Clangorous Soul for some Pokemon)
-	const THRASH        ; $25 (Solar Blade for SolarBladeUsers)
+	const THRASH        ; $25
 	const DOUBLE_EDGE   ; $26
 	const HAIL          ; $27
 	const POISON_STING  ; $28
@@ -167,7 +167,7 @@
 	const BULK_UP       ; $9f (Coil for CoilUsers)
 	const OVERHEAT_LEAF_DRACO ; $a0 (Overheat; Leaf Storm for Grass, Draco Meteor for Dragon)
 	const TRI_ATTACK    ; $a1
-	const SUPER_FANG    ; $a2
+	const SUPER_FANG    ; $a2 (Solar Blade for SolarBladeUsers)
 	const SLASH         ; $a3
 	const SUBSTITUTE    ; $a4
 	const GIGA_IMPACT   ; $a5 (Hyper Drill for HyperDrillUsers)
@@ -454,7 +454,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SHELL_SIDE_ARM     ; (Strange Steam move ID, Shell Side Arm users)
 	const ANIM_TRIPLE_KICK        ; (Double Kick move ID, Triple Kick users)
 	const ANIM_CHLOROBLAST        ; (Head Smash move ID, Chloroblast users)
-	const ANIM_SOLAR_BLADE        ; (Thrash move ID, Solar Blade users)
+	const ANIM_SOLAR_BLADE        ; (Super Fang move ID, Solar Blade users)
 	const ANIM_BARB_BARRAGE       ; (Infernal Parade move ID, Barb Barrage users)
 	const ANIM_GRAV_APPLE         ; (Bonemerang move ID, Grav Apple users)
 	const ANIM_APPLE_ACID         ; (Earth Power move ID, Apple Acid users)
