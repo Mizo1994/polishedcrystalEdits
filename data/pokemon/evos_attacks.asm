@@ -12010,6 +12010,7 @@ endc
 	learnset 38, PETAL_DANCE_AEROBLAST
 	learnset 43, MOONBLAST
 	learnset 48, SOLAR_BEAM
+	learnset 58, SUPER_FANG ; Solar Blade (TM move)
 
 	evos_attacks Florges
 	learnset 1, PETAL_DANCE_AEROBLAST
@@ -12026,6 +12027,7 @@ endc
 	learnset 34, MINIMIZE ; Defog (new move)
 	learnset 39, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 50, SOLAR_BEAM
+	learnset 64, SUPER_FANG ; Solar Blade (TM move)
 
 	evos_attacks Skiddo
 	evo_data EVOLVE_LEVEL, 32, GOGOAT
@@ -12070,6 +12072,7 @@ endc
 	learnset 40, FRESH_SNACK_RECOVER
 	learnset 47, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 55, EARTHQUAKE
+	learnset 64, SUPER_FANG ; Solar Blade (TM move)
 
 	evos_attacks Pancham
 	evo_data EVOLVE_LEVEL, 32, PANGORO
@@ -13545,6 +13548,7 @@ endc
 	learnset 39, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 43, MOONBLAST
 	learnset 48, SOLAR_BEAM
+	learnset 58, SUPER_FANG ; Solar Blade (TM move)
 
 	evos_attacks ToxtricityLowKey
 	learnset 1, SPARK ; evolution move
