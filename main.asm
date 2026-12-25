@@ -143,7 +143,6 @@ INCLUDE "engine/menus/trainer_card.asm"
 INCLUDE "engine/events/prof_oaks_pc.asm"
 INCLUDE "engine/overworld/decorations.asm"
 INCLUDE "engine/pokemon/level_up_happiness.asm"
-INCLUDE "engine/battle/read_trainer_dvs.asm"
 INCLUDE "engine/battle/returntobattle_useball.asm"
 INCLUDE "data/moves/effects.asm"
 
@@ -228,6 +227,7 @@ INCLUDE "engine/battle/emergency_exit.asm"
 
 SECTION "Enemy Trainers", ROMX
 
+INCLUDE "engine/battle/read_trainer_dvs.asm"
 INCLUDE "engine/battle/ai/items.asm"
 INCLUDE "engine/battle/ai/scoring.asm"
 INCLUDE "engine/battle/read_trainer_attributes.asm"
