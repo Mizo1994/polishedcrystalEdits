@@ -869,7 +869,7 @@ _CGB_PackPals:
 	; the character models share Chris's and Kris's palettes
 	player_gender_to_base
 .got_pack_pals
-	ld l, a
+	ld l, a ; no-optimize hl|bc|de = a * 16 [size > speed]
 	ld h, 0
 	add hl, hl ; * 2
 	add hl, hl ; * 4
