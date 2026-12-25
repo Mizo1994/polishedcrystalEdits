@@ -3843,20 +3843,9 @@ GetMetronomeFormIndex::
 GetFutureSightFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Future Sight, 1 Meteor Shower,
 ; 2 Boomburst.
-	ld hl, BoomburstUsers
-	call GetListMovesFormIndex
-	add a
-	ret nz
-	ld a, [wListMovesSpecies]
-	ld c, a
-	ld a, [wListMovesForm]
-	ld b, a
 	ld hl, MeteorShowerUsers
-	call GetSpeciesAndFormIndexFromHL
-	ld a, 1
-	ret c
-	xor a
-	ret
+	ld de, BoomburstUsers
+	jmp GetTwoListMovesFormIndex
 
 CheckUserIsMeteorShowerUser::
 ; Carry if the Pokemon that cast (or is applying) Future Sight is a Meteor
@@ -3867,22 +3856,9 @@ CheckUserIsMeteorShowerUser::
 
 GetDigFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Dig, 1 Phantom Force, 2 Dive.
-	ld a, [wListMovesSpecies]
-	ld c, a
-	ld a, [wListMovesForm]
-	ld b, a
-	push bc
 	ld hl, PhantomForceUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, 1
-	ret c
-	ld hl, DiveUsers
-	call GetSpeciesAndFormIndexFromHL
-	ld a, 2
-	ret c
-	xor a
-	ret
+	ld de, DiveUsers
+	jmp GetTwoListMovesFormIndex
 
 GetBarrierFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Barrier, 1 Iron Defense, 2 Acid Armor,
