@@ -1260,6 +1260,11 @@ KowtowCleaveDescription:
 	next "never misses."
 	done
 
+DarkestLariatDescription:
+	text "Ignores the foe's"
+	next "stat changes."
+	done
+
 FlowerTrickDescription:
 	text "Never misses and"
 	next "always crits."

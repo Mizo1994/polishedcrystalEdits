@@ -2071,9 +2071,9 @@ BattleCommand_checkhit:
 
 .not_external_acc
 	; Handle stat modifiers
-	; Unaware ignores enemy stat changes, identification also does if above 0
-	call GetTrueUserIgnorableAbility
-	cp UNAWARE
+	; Unaware and Darkest Lariat ignore enemy stat changes, identification also
+	; does if above 0
+	call CheckUserIgnoresStatChanges
 	jr z, .reset_evasion
 
 	; check Foresight
@@ -4382,24 +4382,6 @@ HitSelfInConfusion:
 	ld d, 40
 	ret
 
-ApplyAttackBoosts:
-	ld hl, wPlayerAtkLevel
-	ld de, wEnemyAtkLevel
-	jr ApplyStatBoostDamageAfterUnaware
-ApplySpecialAttackBoosts:
-	farcall GetSpecialAttackLevels ; Attack's for Crystal Bolt if that's higher
-	jr ApplyStatBoostDamageAfterUnaware
-
-ApplyDefenseBoosts:
-	ld hl, wEnemyDefLevel
-	ld de, wPlayerDefLevel
-	jr ApplyDefStatBoostDamageAfterUnaware
-
-ApplySpecialDefenseBoosts:
-	ld hl, wEnemySDefLevel
-	ld de, wPlayerSDefLevel
-	jr ApplyDefStatBoostDamageAfterUnaware
-
 GetStatBoost:
 	ldh a, [hBattleTurn]
 	and a
@@ -4408,6 +4390,24 @@ GetStatBoost:
 	ld a, [de]
 	ret
 
+CheckUserIgnoresStatChanges:
+; Return z if the user ignores the target's stat changes, because of Unaware or
+; because it's using Darkest Lariat. Preserves bc, de and hl.
+	call GetTrueUserIgnorableAbility
+	cp UNAWARE
+	ret z
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_DARKEST_LARIAT
+	ret
+
+ApplyAttackBoosts:
+	ld hl, wPlayerAtkLevel
+	ld de, wEnemyAtkLevel
+	jr ApplyStatBoostDamageAfterUnaware
+ApplySpecialAttackBoosts:
+	farcall GetSpecialAttackLevels ; Attack's for Crystal Bolt if that's higher
+	; fallthrough
 ApplyStatBoostDamageAfterUnaware:
 	call GetFutureSightUser
 	ret nz
@@ -4423,9 +4423,18 @@ ApplyStatBoostDamage:
 	ret nz
 	ld a, b
 	jr GotStatLevel
+
+ApplyDefenseBoosts:
+	ld hl, wEnemyDefLevel
+	ld de, wPlayerDefLevel
+	jr ApplyDefStatBoostDamageAfterUnaware
+
+ApplySpecialDefenseBoosts:
+	ld hl, wEnemySDefLevel
+	ld de, wPlayerSDefLevel
+	; fallthrough
 ApplyDefStatBoostDamageAfterUnaware:
-	call GetTrueUserIgnorableAbility
-	cp UNAWARE
+	call CheckUserIgnoresStatChanges
 	ret z
 ApplyDefStatBoostDamage:
 	call GetStatBoost
@@ -6324,76 +6333,7 @@ BattleCommand_traptarget:
 	dbw CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, ShackleShotTrapText ; 'was chained up!'
 
 BattleCommand_recoil:
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	ld b, a
-	inc a ; cp STRUGGLE
-	jr z, .StruggleRecoil
-
-	; For all other moves, potentially disable
-	; recoil based on ability
-	call GetTrueUserIgnorableAbility
-	cp ROCK_HEAD
-	ret z
-	cp MAGIC_GUARD
-	ret z
-
-	ld a, b
-	cp DOUBLE_EDGE
-	jr z, .OneThirdRecoil
-	cp FLARE_BLITZ_WAVE_CRASH
-	jr z, .OneThirdRecoil
-	cp HEAD_SMASH
-	jr z, .OneThirdRecoil
-	cp ZAP_CANNON_LIGHT_OF_RUIN
-	jr z, .HalfRecoil ; only Light of Ruin gets here (Zap Cannon has no recoil)
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	ld d, a
-; get 1/4 damage or 1 HP, whichever is higher
-	ld a, [wCurDamage]
-	ld b, a
-	ld a, [wCurDamage + 1]
-	ld c, a
-	call HalveBC
-	call HalveBC
-.recoil_floor
-	call FloorBC
-	farcall SubtractHPFromUser
-.recoil_text
-	ld hl, RecoilText
-	jmp StdBattleTextbox
-
-.StruggleRecoil
-	call GetQuarterMaxHP
-	jr .recoil_floor
-
-.HalfRecoil
-; get 1/2 damage or 1 HP, whichever is higher
-	ld a, [wCurDamage]
-	ld b, a
-	ld a, [wCurDamage + 1]
-	ld c, a
-	call HalveBC
-	jr .recoil_floor
-
-.OneThirdRecoil
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	ld d, a
-	ld a, [wCurDamage]
-	ldh [hDividend], a
-	ld a, [wCurDamage + 1]
-	ldh [hDividend + 1], a
-	ld a, 3
-	ldh [hDivisor], a
-	ld b, 2
-	farcall Divide
-	ldh a, [hQuotient + 2]
-	ld c, a
-	ldh a, [hQuotient + 1]
-	ld b, a
-	jr .recoil_floor
+	farjp _BattleCommand_recoil
 
 BattleCommand_confusetarget:
 	call GetOpponentItem
