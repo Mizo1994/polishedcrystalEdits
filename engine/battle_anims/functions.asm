@@ -6213,21 +6213,23 @@ BattleAnimFunction_FeatherBurst:
 ; Frame in .Frameset_ShadowSneak (no frameset IDs are left)
 DEF GLAIVE_FRAME EQU 5
 
+DEF GLAIVE_WINDUP EQU 8 ; frames, drawing back 1 pixel on each
+DEF GLAIVE_DASH   EQU 12 ; frames
+DEF GLAIVE_SPEED  EQU 6 ; pixels per frame
+
 BattleAnimFunction_Glaive:
-; Glaive Rush's blade, which leads the user's ANIM_BG_RUSH and stops at the target
-; until anim_incobj
+; Glaive Rush's blade draws back, then flies at the target and stays in it
 	call BattleAnim_AnonJumptable
 .anon_dw
 	dw .init
 	dw .draw_back
 	dw .dash
 	dw DoNothing
-	dw FarDeinitBattleAnimation
 
 .init
 	ld a, GLAIVE_FRAME
 	call BattleAnim_ForceFrame
-	ld a, RUSH_WINDUP
+	ld a, GLAIVE_WINDUP
 	jr .next_phase
 
 .draw_back
@@ -6236,11 +6238,11 @@ BattleAnimFunction_Glaive:
 	dec [hl]
 	call .CountDown
 	ret nz
-	ld a, RUSH_DASH
+	ld a, GLAIVE_DASH
 	jr .next_phase
 
 .dash
-	ld a, RUSH_SPEED
+	ld a, GLAIVE_SPEED
 	call BattleAnim_StepToTarget
 	call .CountDown
 	ret nz
