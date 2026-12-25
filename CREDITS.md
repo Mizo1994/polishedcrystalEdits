@@ -75,6 +75,7 @@ Pokémon Polished Crystal would never have been finished without the help of man
 * ShockSlayer for the Gen 1 and 2 mini icons and for Yellow's overworld sprite.
 * Scarlax for sprites and animations of Ambipom, Electivire, Rhyperior (edited sprite by Egg3ggEgg), Magnezone (palette by BloodlessNS, backpic by SoupPotato), Galarian Moltres, Galarian Rapidash, Hisuian Typhlosion, Hisuian Sneasel, Paldean Tauros, and many other Pokémon animations.
 * ShadowOne333 for sprites and animations including Gengar (front and back), Alolan Grimer (back), Hitmonchan (front and back), Raichu (plain front), Suicune (back), the Alolan/Galarian/Hisuian mini icons, many new Pokémon animations, and Chris's overworld sprites.
+* Molk for Staravia's and Staraptor's front sprites.
 * Avoman for Galarian Slowpoke's sprites and Crys's back sprite.
 * octorox for Galarian Rapidash and Galarian Slowking's backpics.
 * The Smogon sprite project (via Pokémon Showdown) for the back sprites that Jangmo-o, Hakamo-o and Kommo-o are based on.
