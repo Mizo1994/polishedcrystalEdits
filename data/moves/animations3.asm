@@ -686,63 +686,53 @@ BattleAnim3_AppleAcid:
 	anim_ret
 
 BattleAnim3_ChillingWater:
-	; Fiery Dance's slot for Chilling Water users: a heavy stream of water with snow
-	; and freezing mist in it hits the target and bursts up around it. The water
-	; turns to ice where it stands, and the drenched target is left shivering in the
-	; cold as frost climbs up it
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_WATER
+	; Fiery Dance's slot for Chilling Water users: cold mist gathers over the target
+	; and a light shower of water falls from it. The drenched target pales and
+	; shivers with cold as the last drops glint like ice
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ICE
-	anim_5gfx ANIM_GFX_WATER, ANIM_GFX_WATER_BALL, ANIM_GFX_BUBBLE, ANIM_GFX_HAZE, ANIM_GFX_ICE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
+	anim_3gfx ANIM_GFX_HAZE, ANIM_GFX_POISON, ANIM_GFX_ICE
 	anim_sound 0, 1, SFX_SURF
-.stream
-	anim_obj ANIM_OBJ_HYDRO_PUMP_SHOT, 64, 88, $6
-	anim_wait 2
-	anim_obj ANIM_OBJ_HYDRO_PUMP_SHOT, 64, 84, $6
-	anim_wait 2
-	anim_obj ANIM_OBJ_POWDER_SNOW, 64, 88, $24
-	anim_obj ANIM_OBJ_HYDRO_PUMP_SHOT, 64, 92, $6
-	anim_wait 2
-	anim_obj ANIM_OBJ_HYDRO_PUMP_SHOT, 64, 88, $6
-	anim_wait 2
-	anim_loop 5, .stream
-	; the water bursts up around the target
-	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_WATER
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $2, $0
-	anim_sound 0, 1, SFX_HYDRO_PUMP
-	anim_obj ANIM_OBJ_HYDRO_PUMP, 132, 72, $3a
-	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $5c
-	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $e8
+	anim_obj ANIM_OBJ_FROST_CLOUD, 116, 20, $0
 	anim_wait 8
-	anim_obj ANIM_OBJ_HYDRO_PUMP, 116, 72, $3a
-	anim_obj ANIM_OBJ_HYDRO_PUMP, 148, 72, $3a
+	anim_obj ANIM_OBJ_FROST_CLOUD, 148, 18, $0
 	anim_wait 8
-	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $d0
-	anim_obj ANIM_OBJ_BUBBLE_SPLASH, 136, 56, $1c
-	anim_obj ANIM_OBJ_HYDRO_PUMP, 132, 72, $3a
-	anim_wait 8
-	; and turns to ice
-	anim_sound 0, 1, SFX_SHINE
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_obj ANIM_OBJ_FROST_CLOUD, 132, 14, $0
+	anim_wait 16
+	anim_call .Shower
+	anim_call .Shower
 	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_ICE
-	anim_obj ANIM_OBJ_HYDRO_PUMP, 116, 72, $3a
-	anim_obj ANIM_OBJ_HYDRO_PUMP, 148, 72, $3a
-	anim_wait 24
-	; the target shivers in the cold as frost climbs up it
-	anim_clearobjs
+	anim_call .Shower
+	; the water chills the target
 	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_FROZEN
 	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
-	anim_obj ANIM_OBJ_ICE_BUILDUP, 132, 72, $10
-	anim_sound 6, 2, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_FROST_CLOUD, 116, 20, $0
-	anim_wait 12
-	anim_obj ANIM_OBJ_FROST_CLOUD, 148, 18, $0
-	anim_sound 0, 1, SFX_SHINE
-	anim_wait 12
-	anim_obj ANIM_OBJ_FROST_CLOUD, 132, 14, $0
-	anim_wait 40
-	anim_sound 0, 1, SFX_GLASS_TING
 	anim_wait 24
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_ICE_SPLASH, 128, 60, $28
+	anim_obj ANIM_OBJ_ICE_SPLASH, 136, 44, $5c
+	anim_wait 16
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_ICE_SPLASH, 136, 56, $e8
+	anim_obj ANIM_OBJ_ICE_SPLASH, 128, 48, $9c
+	anim_wait 40
 	anim_clearobjs
 	anim_setbgpal PAL_BATTLE_BG_TARGET, PAL_BTLCUSTOM_DEFAULT
 	anim_wait 4
+	anim_ret
+
+.Shower:
+	anim_sound 0, 1, SFX_BUBBLE_BEAM
+	anim_obj ANIM_OBJ_CHILL_DROPLET, 120, 28, $10
+	anim_wait 5
+	anim_obj ANIM_OBJ_CHILL_DROPLET, 142, 32, $10
+	anim_wait 5
+	anim_obj ANIM_OBJ_CHILL_DROPLET, 130, 26, $10
+	anim_wait 5
+	anim_obj ANIM_OBJ_CHILL_DROPLET, 152, 30, $10
+	anim_wait 5
+	anim_obj ANIM_OBJ_CHILL_DROPLET, 112, 32, $10
+	anim_wait 5
+	anim_obj ANIM_OBJ_CHILL_DROPLET, 136, 28, $10
+	anim_wait 5
 	anim_ret
