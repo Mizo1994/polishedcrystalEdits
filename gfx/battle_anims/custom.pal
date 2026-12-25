@@ -445,6 +445,11 @@ if !DEF(MONOCHROME)
 	RGB 12, 25, 01
 	RGB 18, 11, 03
 	RGB 00, 00, 00
+; solar blade (sunlight)
+	RGB 31, 31, 31
+	RGB 31, 31, 22
+	RGB 31, 28, 05
+	RGB 31, 19, 00
 ; red apple (with a green leaf and shine)
 	RGB 31, 31, 31
 	RGB 19, 30, 05

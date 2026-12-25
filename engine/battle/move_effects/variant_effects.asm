@@ -477,7 +477,7 @@ _BattleCommand_recoil:
 	cp FLARE_BLITZ_WAVE_CRASH
 	jr z, .OneThirdRecoil
 	cp HEAD_SMASH
-	jr z, .OneThirdRecoil
+	jr z, .HeadSmash
 	cp ZAP_CANNON_LIGHT_OF_RUIN
 	jr z, .HalfRecoil ; only Light of Ruin gets here (Zap Cannon has no recoil)
 	ld a, BATTLE_VARS_MOVE_ANIM
@@ -508,6 +508,13 @@ _BattleCommand_recoil:
 	ld a, [wCurDamage + 1]
 	ld c, a
 	call HalveBC
+	jr .recoil_floor
+
+.HeadSmash
+; Chloroblast costs half of the max HP
+	farcall CheckUserIsChloroblastUser
+	jr nc, .OneThirdRecoil
+	call GetHalfMaxHP
 	jr .recoil_floor
 
 .OneThirdRecoil

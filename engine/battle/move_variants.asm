@@ -140,6 +140,8 @@ INCLUDE "data/pokemon/psychic_fangs_users.asm"
 INCLUDE "data/pokemon/glaive_rush_users.asm"
 INCLUDE "data/pokemon/astonish_users.asm"
 INCLUDE "data/pokemon/branch_poke_users.asm"
+INCLUDE "data/pokemon/chloroblast_users.asm"
+INCLUDE "data/pokemon/solar_blade_users.asm"
 INCLUDE "data/pokemon/barb_barrage_users.asm"
 INCLUDE "data/pokemon/hyper_drill_users.asm"
 INCLUDE "data/pokemon/grav_apple_users.asm"
@@ -411,6 +413,8 @@ _CheckMoveUserInList:
 GetUserMoveEffect::
 ; Effect of move a as used by the Pokemon whose turn it is, for Sleep Talk.
 ; Only variants with an effect in SleepTalkExcepts matter.
+	cp THRASH
+	jr z, .thrash
 	cp CEASELESS_EDGE_STONE_AXE
 	jr nz, .base
 	call CheckUserIsFocusPunchUser
@@ -420,6 +424,12 @@ GetUserMoveEffect::
 .base
 	ld hl, Moves + MOVE_EFFECT
 	jmp GetMoveProperty
+.thrash
+	call CheckUserIsSolarBladeUser
+	ld a, EFFECT_SOLAR_BEAM
+	ret c
+	ld a, THRASH
+	jr .base
 
 CheckUserIsAeroblastUser::
 ; Carry if the Pokemon using the current move is an Aeroblast user.
@@ -530,6 +540,20 @@ CheckUserIsAstonishUser::
 ; Preserves bc, de and hl.
 	push hl
 	ld hl, AstonishUsers
+	jmp _CheckMoveUserInList
+
+CheckUserIsChloroblastUser::
+; Carry if the Pokemon using the current move is a Chloroblast user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, ChloroblastUsers
+	jmp _CheckMoveUserInList
+
+CheckUserIsSolarBladeUser::
+; Carry if the Pokemon using the current move is a Solar Blade user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, SolarBladeUsers
 	jmp _CheckMoveUserInList
 
 CheckUserIsPsychicFangsUser::
@@ -763,6 +787,10 @@ AdjustBattleMoveType:
 	dw .Astonish
 	db PECK
 	dw .BranchPoke
+	db HEAD_SMASH
+	dw .NightShade ; Chloroblast is special
+	db THRASH
+	dw .SolarBlade
 	db INFERNAL_PARADE_BITTER_MALICE
 	dw .BarbBarrage
 	db GIGA_IMPACT
@@ -1412,6 +1440,13 @@ AdjustBattleMoveType:
 	lb de, EFFECT_FLINCH_HIT, 30
 	jp .SetEffect
 
+.SolarBlade:
+; Thrash's slot used as Solar Blade: a stronger move that charges like Solar Beam
+; instead of locking the user in.
+	push de
+	lb de, EFFECT_SOLAR_BEAM, SOLAR_BLADE_POWER
+	jp .SetEffectAndPower
+
 .BarbBarrage:
 ; Infernal Parade's slot used as Barb Barrage: physical, with a 50% chance to poison.
 	call .SpiritBreak ; physical, unless the physical/special split is off
@@ -2002,6 +2037,12 @@ MoveStatVariants:
 	db DRAGON, 0
 	db PECK
 	dw BranchPokeUsers
+	db GRASS, 0
+	db HEAD_SMASH
+	dw ChloroblastUsers
+	db GRASS, 95
+	db THRASH
+	dw SolarBladeUsers
 	db GRASS, 0
 	db INFERNAL_PARADE_BITTER_MALICE
 	dw BarbBarrageUsers
@@ -2940,7 +2981,8 @@ GetPlayerMoveDisplayCategory::
 ; Category icon shown for the move in wPlayerMoveStruct. Seismic Toss is
 ; shown as a special move for Night Shade users (damage is unaffected, since
 ; both are level-based) and Mystic Fire as a physical one for Spirit Break
-; users, like Mega Drain for Astonish users. Water Shuriken (Icicle Spear's slot) is special. Expects the player's
+; users, like Mega Drain for Astonish users. Water
+; Shuriken (Icicle Spear's slot) and Chloroblast (Head Smash's) are special. Expects the player's
 ; turn. Preserves bc and hl.
 	push bc
 	push hl
@@ -2951,6 +2993,9 @@ GetPlayerMoveDisplayCategory::
 	jr z, .check
 	ld hl, WaterShurikenUsers
 	cp ICICLE_SPEAR
+	jr z, .check
+	ld hl, ChloroblastUsers
+	cp HEAD_SMASH
 	jr z, .check
 	ld hl, AstonishUsers
 	ld e, PHYSICAL
@@ -2981,9 +3026,10 @@ GetPlayerMoveDisplayCategory::
 
 GetTempMonMoveCategory::
 ; a = category of [wCurMove] as shown for the Pokemon in wTempMon: special for
-; Night Shade users' Seismic Toss and Water Shuriken users' Icicle Spear, physical
-; for Spirit Break users' Mystic Fire, Throat Chop users' Octazooka, Astonish
-; users' Mega Drain and Barb Barrage users' Infernal Parade. Blood Moon
+; Night Shade users' Seismic Toss, Water Shuriken users' Icicle Spear and Chloroblast
+; users' Head Smash, physical for Spirit Break users' Mystic Fire, Throat Chop users'
+; Octazooka, Astonish users' Mega Drain and Barb Barrage users' Infernal Parade.
+; Blood Moon
 ; (Gigaton Hammer's slot) is special unless the physical/special split is off.
 ; Preserves everything except a.
 	push bc
@@ -2998,6 +3044,8 @@ GetTempMonMoveCategory::
 	cp SEISMIC_TOSS_NIGHT_SHADE
 	jr z, .check
 	cp ICICLE_SPEAR
+	jr z, .check
+	cp HEAD_SMASH
 	jr z, .check
 	; Stone Axe and Focus Punch, even with the physical/special split off
 	ld e, PHYSICAL
@@ -3070,7 +3118,7 @@ GetSpiritBreakCategory:
 	bit PSS_OPT, a
 	ret
 
-GetTempMonMoveVariant:
+GetTempMonMoveVariant::
 ; Variant of [wCurMove] for the Pokemon in wTempMon (carry if any; d = type,
 ; e = accuracy or 0). Preserves bc and hl.
 	push bc
@@ -3083,249 +3131,14 @@ GetTempMonMoveVariant:
 	pop bc
 	ret
 
-GetTempMonMoveType::
-; Type of [wCurMove] as shown for the Pokemon in wTempMon.
-; Preserves everything except a.
-	push hl
-	push de
-	push bc
-	call GetTempMonMoveVariant
-	ld a, d
-	jr c, .got_type
-	ld hl, Moves + MOVE_TYPE
-	call GetCurMoveProperty
-.got_type
-	and a ; cp NORMAL
-	call z, .ApplyAteAbility
-	pop bc
-	pop de
-	pop hl
-	ret
-
-.ApplyAteAbility:
-; Pixilate/Galvanize turn damaging Normal moves into Fairy/Electric moves
-; (see AteAbilities and GetPlayerMoveDisplayType). Returns the type in a.
-	ld hl, Moves + MOVE_CATEGORY
-	call GetCurMoveProperty
-	cp STATUS
-	jr z, .normal
-	ld hl, Moves + MOVE_EFFECT
-	call GetCurMoveProperty
-	cp EFFECT_STATIC_DAMAGE
-	jr z, .normal
-	cp EFFECT_SUPER_FANG
-	jr z, .normal
-	ld hl, wTempMonPersonality
-	ld a, [wTempMonSpecies]
-	ld c, a
-	call GetAbility
-	ld a, b
-	cp PIXILATE
-	ld a, FAIRY
-	ret z
-	ld a, b
-	cp GALVANIZE
-	ld a, ELECTRIC
-	ret z
-	ld a, b
-	cp REFRIGERATE
-	ld a, ICE
-	ret z
-	ld a, b
-	cp PSYCHATE
-	ld a, PSYCHIC
-	ret z
-	ld a, b
-	cp METEORATE
-	ld a, ROCK
-	ret z
-.normal
-	assert NORMAL == 0
-	xor a
-	ret
-
-GetTempMonMoveAccuracy::
-; Accuracy of [wCurMove] as shown for the Pokemon in wTempMon.
-; Preserves everything except a.
-	push hl
-	push de
-	push bc
-	call GetTempMonMoveVariant
-	ld a, e
-	jr c, .variant
-.base
-	ld hl, Moves + MOVE_ACC
-	call GetCurMoveProperty
-	jr .done
-.variant
-	and a
-	jr z, .base
-.done
-	pop bc
-	pop de
-	pop hl
-	ret
-
-GetTempMonMovePower::
-; Power of [wCurMove] as shown for the Pokemon in wTempMon.
-; Preserves everything except a.
-	push hl
-	push de
-	push bc
-	call GetTempMonMoveVariant
-	jp nc, .base
-	; most slots have a single variant with another power
-	ld a, [wCurMove]
-	ld e, a
-	ld hl, .VariantPowers
-	ld c, (.VariantPowersEnd - .VariantPowers) / 2
-.next
-	ld a, [hli]
-	cp e
-	ld a, [hli]
-	ld b, a
-	ld a, e
-	jp z, .variant
-	dec c
-	jr nz, .next
-	cp DOUBLE_SLAP_PIN_MISSILE
-	jr z, .double_slap
-	cp DRAGON_RAGE
-	jr z, .dragon_rage
-	cp MEGA_DRAIN
-	jr z, .mega_drain
-	cp BONEMERANG_DRAGON_DARTS
-	jr z, .bonemerang
-	cp EXTRASENSORY
-	jr z, .extrasensory
-	cp HYDRO_PUMP_ARMOR_CANNON
-	jr z, .hydro_pump
-	cp PETAL_DANCE_AEROBLAST
-	jr z, .petal_dance
-	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
-	jp z, .crabhammer
-	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
-	jr z, .drill_peck
-	cp OCTAZOOKA_MIRROR_SHOT
-	jr z, .octazooka
-	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
-	jr z, .gigaton_power
-	cp MYSTIC_FIRE
-	jr z, .mystic_fire
-	cp CEASELESS_EDGE_STONE_AXE
-	jr nz, .base
-	ld a, d
-	cp FIGHTING ; Stone Axe is as strong as Ceaseless Edge
-	ld b, FOCUS_PUNCH_POWER
-	jr z, .variant
-	jr .base
-.bonemerang
-	ld a, d
-	cp GRASS ; Dragon Darts is as strong as Bonemerang
-	ld b, GRAV_APPLE_POWER
-	jr z, .variant
-	jr .base
-.mega_drain
-	ld a, d
-	cp GHOST ; Bouncy Bubble is as strong as Mega Drain
-	ld b, ASTONISH_POWER
-	jr z, .variant
-	jr .base
-.dragon_rage
-	ld a, d
-	cp PSYCHIC
-	ld b, PSYWAVE_POWER
-	jr z, .variant
-	ld b, SONIC_BOOM_POWER
-	jr .variant
-.double_slap
-	ld a, d
-	and a ; cp NORMAL ; Pin Missile is as strong as Double Slap
-	ld b, TAIL_SLAP_POWER
-	jr z, .variant
-	jr .base
-.extrasensory
-	ld a, d
-	cp POISON ; Glitzy Glow is as strong as Extrasensory
-	ld b, STEEL_EATER_POWER
-	jr z, .variant
-	jr .base
-.hydro_pump
-	ld a, d
-	cp PSYCHIC ; Armor Cannon is as strong as Hydro Pump
-	ld b, EERIE_SPELL_POWER
-	jr z, .variant
-	jr .base
-.octazooka
-	ld a, d
-	cp DARK ; Mirror Shot is as strong as Octazooka
-	ld b, THROAT_CHOP_POWER
-	jr z, .variant
-	jr .base
-.gigaton_power
-	ld a, d
-	and a ; cp NORMAL ; the other variants are as strong as Gigaton Hammer
-	ld b, BLOOD_MOON_POWER
-	jr z, .variant
-	jr .base
-.mystic_fire
-	ld a, d
-	cp ELECTRIC ; Spirit Break is as strong as Mystic Fire
-	ld b, ELECTROWEB_POWER
-	jr z, .variant
-	jr .base
-.drill_peck
-	ld a, d
-	cp ELECTRIC ; the other variants are as strong as Drill Peck
-	ld b, PLASMA_FISTS_POWER
-	jr z, .variant
-	jr .base
-.petal_dance
-	ld a, d
-	cp FIRE ; Aeroblast is as strong as Petal Dance
-	ld b, HEAT_WAVE_POWER
-	jr z, .variant
-	jr .base
-.crabhammer
-	; the other variants are as strong as Crabhammer
+CheckTempMonIsShackleShotUser::
+; Carry if the Pokemon in wTempMon is a Shackle Shot user. Preserves de.
 	ld a, [wTempMonSpecies]
 	ld c, a
 	ld a, [wTempMonForm]
 	ld b, a
 	ld hl, ShackleShotUsers
-	call GetSpeciesAndFormIndexFromHL
-	ld b, SHACKLE_SHOT_POWER
-	jr c, .variant
-.base
-	ld hl, Moves + MOVE_POWER
-	call GetCurMoveProperty
-	jr .done
-.variant
-	ld a, b
-.done
-	pop bc
-	pop de
-	pop hl
-	ret
-
-.VariantPowers:
-; move, power of its variant
-	db FAKE_OUT, FIRST_IMPRESSION_POWER
-	db FOUL_PLAY, BODY_PRESS_POWER
-	db BUG_BITE, FLIP_TURN_POWER
-	db FEINT_ATTACK, FLOWER_TRICK_POWER
-	db RAGE, KOWTOW_CLEAVE_POWER ; and DARKEST_LARIAT_POWER
-	db GIGA_IMPACT, HYPER_DRILL_POWER
-	db ICICLE_SPEAR, WATER_SHURIKEN_POWER
-	db ACID, AIR_CUTTER_POWER
-	db PSYSHOCK, NIGHT_DAZE_POWER
-	db DRAINING_KISS, STORM_FRONT_POWER
-	db BUBBLE_BEAM, LAUGHING_GAS_POWER
-	db MOONBLAST, BOIL_POWER
-	db FLAMETHROWER, FREEZE_DRY_POWER
-	db DREAM_EATER, CRYSTAL_BOLT_POWER
-	db EARTH_POWER, APPLE_ACID_POWER
-.VariantPowersEnd:
+	jmp GetSpeciesAndFormIndexFromHL
 
 GetOpponentSpeciesForm:
 ; output: c = species, b = form of the opponent of the current turn
@@ -3757,6 +3570,10 @@ MoveNameVariants:
 	dw AstonishUsers, .Astonish
 	db PECK
 	dw BranchPokeUsers, .BranchPoke
+	db HEAD_SMASH
+	dw ChloroblastUsers, .Chloroblast
+	db THRASH
+	dw SolarBladeUsers, .SolarBlade
 	db INFERNAL_PARADE_BITTER_MALICE
 	dw BarbBarrageUsers, .BarbBarrage
 	db GIGA_IMPACT
@@ -3927,6 +3744,8 @@ MoveNameVariants:
 .GlaiveRush:  db "Glaive Rush@"
 .Astonish:    db "Astonish@"
 .BranchPoke:  db "Branch Poke@"
+.Chloroblast: db "Chloroblast@"
+.SolarBlade:  db "Solar Blade@"
 .BarbBarrage: db "Barb Barrage@"
 .HyperDrill:  db "Hyper Drill@"
 .GravApple:   db "Grav Apple@"
@@ -4425,6 +4244,16 @@ GetPeckFormIndex::
 	ld hl, BranchPokeUsers
 	jmp GetListMovesFormIndex
 
+GetHeadSmashFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Head Smash, 1 Chloroblast.
+	ld hl, ChloroblastUsers
+	jmp GetListMovesFormIndex
+
+GetThrashFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Thrash, 1 Solar Blade.
+	ld hl, SolarBladeUsers
+	jmp GetListMovesFormIndex
+
 GetGigaImpactFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Giga Impact, 1 Hyper Drill.
 	ld hl, HyperDrillUsers
@@ -4727,6 +4556,8 @@ MoveAnimVariants:
 	anim_variant CLOSE_COMBAT, ANIM_GLAIVE_RUSH, GlaiveRushUsers
 	anim_variant PECK, ANIM_BRANCH_POKE, BranchPokeUsers
 	anim_variant GIGA_IMPACT, ANIM_HYPER_DRILL, HyperDrillUsers
+	anim_variant HEAD_SMASH, ANIM_CHLOROBLAST, ChloroblastUsers
+	anim_variant THRASH, ANIM_SOLAR_BLADE, SolarBladeUsers
 	anim_variant BONEMERANG_DRAGON_DARTS, ANIM_GRAV_APPLE, GravAppleUsers
 	anim_variant EARTH_POWER, ANIM_APPLE_ACID, AppleAcidUsers
 	anim_variant FEINT_ATTACK, ANIM_FLOWER_TRICK, FlowerTrickUsers
