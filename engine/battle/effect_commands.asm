@@ -178,20 +178,8 @@ InitializeMove:
 	call GetFutureSightUser
 	jr nc, .mold_breaker_done
 
-	; Check if Mold Breaker applies.
-	call GetTrueUserIgnorableAbility
-	cp MOLD_BREAKER
-	jr nz, .mold_breaker_done
-
-	ldh a, [hBattleTurn]
-	and a
-	ld a, MOVESTATE_IGNOREABIL
-	jr z, .got_mb_side
-	swap a
-.got_mb_side
-	ld hl, wMoveState
-	or [hl]
-	ld [hl], a
+	; Check if Mold Breaker or Mycelium Might applies.
+	farcall SetAbilityIgnorance
 
 .mold_breaker_done
 	; Increase move usage counter if applicable
@@ -1773,6 +1761,9 @@ _CheckTypeMatchup:
 	ld a, b
 	cp HELD_SAFETY_GOGGLES
 	jmp z, .Immune
+	farcall CheckMyceliumMightPowder
+	ld a, EFFECTIVE
+	jmp c, .GotMatchup
 	pop hl
 	push hl
 	ld a, [hli]
@@ -1881,6 +1872,7 @@ _CheckTypeMatchup:
 	jr z, .TypesLoop
 .Immune:
 	xor a
+.GotMatchup:
 	ld [wTypeMatchup], a
 	pop hl
 	ret
@@ -5309,7 +5301,14 @@ CanStatusTarget:
 	jr .immunities_done
 
 .not_corrosive
+	; Powder moves used directly on the target can ignore type immunities.
+	pop af
+	push af
 	push de
+	jr nz, .check_types
+	farcall CheckMyceliumMightPowder
+	jr c, .types_ok
+.check_types
 	push bc
 	ld a, b
 	call CheckIfTargetIsSomeType
@@ -5318,6 +5317,7 @@ CanStatusTarget:
 	ld a, c
 	call CheckIfTargetIsSomeType
 	jr z, .cant_type
+.types_ok
 	ld a, [wTypeModifier]
 	and a
 	jr z, .cant_type
