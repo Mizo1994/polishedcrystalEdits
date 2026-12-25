@@ -202,7 +202,7 @@ endc
 	db CONFUSION    ; ESPEON
 	db PURSUIT      ; UMBREON
 	db NO_MOVE      ; MURKROW
-	db NO_MOVE      ; SLOWKING
+	db TELEPORT     ; SLOWKING (Chilly Reception)
 	db NO_MOVE      ; MISDREAVUS
 	db NO_MOVE      ; UNOWN
 	db FRESH_SNACK_RECOVER      ; WOBBUFFET
@@ -310,7 +310,7 @@ endc
 	db NO_MOVE      ; LARVESTA
 	db NO_MOVE      ; VOLCARONA
 	db NO_MOVE      ; ARCTIBAX
-	db NO_MOVE      ; BAXCALIBUR
+	db CLOSE_COMBAT ; BAXCALIBUR (Glaive Rush)
 	db NO_MOVE      ; WIMPOD
 	db EXTREMESPEED ; GOLISOPOD
 	db NO_MOVE      ; APPLIN
@@ -326,7 +326,7 @@ endc
 	db NO_MOVE      ; GLIMMORA
 	db NO_MOVE      ; LITTEN
 	db NO_MOVE      ; TORRACAT
-	db CRUNCH       ; INCINEROAR
+	db RAGE         ; INCINEROAR (Darkest Lariat)
 	db NO_MOVE      ; SPIRITOMB
 	db NO_MOVE      ; POPPLIO
 	db NO_MOVE      ; BRIONNE

@@ -202,10 +202,14 @@ MoveEffectsPointers:
 	dw LaughingGas
 	dw TwilightNight
 	dw Coaching
+	dw ChillyReception
 	dw DoConfuse ; Dazzle
 	dw ConfuseHit ; Dazzling Gleam
 	dw Flatter
 	dw AccuracyDown ; Flash
 	dw Grudge
 	dw Seance
+	dw BarbBarrage
+	dw GlaiveRush
+	dw NormalHit ; EFFECT_DARKEST_LARIAT
 	assert_table_length NUM_MOVE_EFECTS

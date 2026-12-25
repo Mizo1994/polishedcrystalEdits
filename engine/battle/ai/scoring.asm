@@ -372,6 +372,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_TWILIGHT_NIGHT,    AI_Smart_TwilightNight
 	dbw EFFECT_SANDSTORM,         AI_Smart_Sandstorm
 	dbw EFFECT_HAIL,              AI_Smart_Hail
+	dbw EFFECT_CHILLY_RECEPTION,  AI_Smart_ChillyReception
 	dbw EFFECT_BELLY_DRUM,        AI_Smart_BellyDrum
 	dbw EFFECT_ARCANE_BLOOM,      AI_Smart_ArcaneBloom
 	dbw EFFECT_POWER_TRICK,       AI_Smart_PowerTrick
@@ -2097,6 +2098,15 @@ AI_Smart_TwilightNight:
 AI_Smart_Sandstorm:
 	ld b, WEATHER_SANDSTORM
 	jr AI_Smart_Weather
+AI_Smart_ChillyReception:
+; Encourage this move if it would start hail. Unlike other weather moves, don't
+; discourage it at low HP or when it's hailing, since it still switches out.
+	ld a, [wBattleWeather]
+	cp WEATHER_HAIL
+	ret z
+	dec [hl]
+	ret
+
 AI_Smart_Hail:
 	ld b, WEATHER_HAIL
 	; fallthrough

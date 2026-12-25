@@ -858,6 +858,10 @@ endr
 	battleoamframe BATTLEANIMOAMSET_SHADOW_SNEAK_2, 10
 	battleoamframe BATTLEANIMOAMSET_BC, 32
 	battleoamend
+	db 0 ; padding, since each frame takes 3 bytes
+	; GLAIVE_FRAME, picked by BattleAnimFunction_Glaive
+	battleoamframe BATTLEANIMOAMSET_GLAIVE, 32
+	battleoamend
 
 .Frameset_SpellbindWand:
 	battleoamframe BATTLEANIMOAMSET_SPELLBIND_WAND, 32

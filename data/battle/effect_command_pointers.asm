@@ -142,6 +142,7 @@ BattleCommandPointers:
 	command wish
 	command taunt
 	command throatchop
+	command glaiverush
 	command eeriespell
 	command spellbind
 	command tailwind

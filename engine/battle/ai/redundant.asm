@@ -48,6 +48,7 @@ AI_Redundant:
 	dbw EFFECT_TWILIGHT_NIGHT, .TwilightNight
 	dbw EFFECT_TELEPORT,      .Teleport
 	dbw EFFECT_COACHING,      .Coaching
+	dbw EFFECT_CHILLY_RECEPTION, .ChillyReception
 	dbw EFFECT_HEAL_BELL,     .HealBell
 	dbw EFFECT_HEALING_LIGHT, .HealingLight
 	dbw EFFECT_SWAGGER,       .Swagger
@@ -169,6 +170,12 @@ AI_Redundant:
 	ret
 
 .BatonPass:
+.ChillyReception:
+	; useful if it can start hail, or else if it can switch
+	ld a, [wBattleWeather]
+	cp WEATHER_HAIL
+	jmp nz, .NotRedundant
+	; fallthrough
 .Teleport:
 .Coaching:
 .HealBell:

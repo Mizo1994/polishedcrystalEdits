@@ -708,6 +708,30 @@ CloseCombat:
 	posthiteffects
 	endmove
 
+GlaiveRush:
+; Close Combat's slot for GlaiveRushUsers (see AdjustBattleMoveType): instead of
+; losing defenses, the user is exposed until its next move.
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	glaiverush
+	posthiteffects
+	endmove
+
 StaticDamage:
 	checkobedience
 	usedmovetext
@@ -2622,6 +2646,30 @@ InfernalParade:
 	posthiteffects
 	endmove
 
+BarbBarrage:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	conditionalboost
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	poisontarget
+	posthiteffects
+	endmove
+
 QuiverDance:
 	checkobedience
 	usedmovetext
@@ -2778,6 +2826,14 @@ Coaching:
 	usedmovetext
 	doturn
 	coaching
+	endmove
+
+ChillyReception:
+; Teleport's slot for Chilly Reception users
+	checkobedience
+	usedmovetext
+	doturn
+	coaching ; see CoachingEffect
 	endmove
 
 Grudge:

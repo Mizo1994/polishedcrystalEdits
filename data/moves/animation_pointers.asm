@@ -413,6 +413,7 @@ endc
 	fardw2 BattleAnim2_LaughingGas
 	fardw2 BattleAnim2_RegalShieldBreak
 	fardw2 BattleAnim2_Coaching
+	fardw BattleAnim_ChillyReception
 	fardw BattleAnim_StunSpore
 	fardw BattleAnim_PinMissile
 	fardw2 BattleAnim2_TailSlap
@@ -431,10 +432,14 @@ endc
 	fardw2 BattleAnim2_SonicBoom
 	fardw2 BattleAnim2_Psywave
 	fardw2 BattleAnim2_PsychicFangs
+	fardw3 BattleAnim3_GlaiveRush
+	fardw3 BattleAnim3_DarkestLariat
 	fardw BattleAnim_Astonish
 	fardw BattleAnim_BranchPoke
+	fardw3 BattleAnim3_HyperDrill
 	fardw BattleAnim_Pound
 	fardw3 BattleAnim3_TripleKick
+	fardw3 BattleAnim3_BarbBarrage
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn

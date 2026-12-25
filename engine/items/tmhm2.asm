@@ -532,12 +532,15 @@ GetMoveDesc:
 .not_crabhammer
 	cp INFERNAL_PARADE_BITTER_MALICE
 	jr nz, .not_infernal_parade
-	; Infernal Parade's slot doubles as Bitter Malice
+	; Infernal Parade's slot doubles as Bitter Malice and Barb Barrage
 	farcall GetInfernalParadeFormIndex
 	and a
 	ld hl, InfernalParadeDescription
 	ret z
+	dec a
 	ld hl, BitterMaliceDescription
+	ret z
+	ld hl, BarbBarrageDescription
 	ret
 
 .not_infernal_parade
@@ -893,7 +896,7 @@ GetMoveDesc:
 .not_acid
 	cp TELEPORT
 	jr nz, .not_teleport
-	; Teleport's slot doubles as Parting Shot and Coaching
+	; Teleport's slot doubles as Parting Shot, Coaching and Chilly Reception
 	farcall GetTeleportFormIndex
 	and a
 	ld hl, TeleportDescription
@@ -901,7 +904,10 @@ GetMoveDesc:
 	dec a
 	ld hl, PartingShotDescription
 	ret z
+	dec a
 	ld hl, CoachingDescription
+	ret z
+	ld hl, ChillyReceptionDescription
 	ret
 
 .not_teleport
@@ -965,12 +971,15 @@ GetMoveDesc:
 .not_feint_attack
 	cp RAGE
 	jr nz, .not_rage
-	; Rage's slot doubles as Kowtow Cleave
+	; Rage's slot doubles as Kowtow Cleave and Darkest Lariat
 	farcall GetRageFormIndex
 	and a
 	ld hl, RageDescription
 	ret z
+	dec a
 	ld hl, KowtowCleaveDescription
+	ret z
+	ld hl, DarkestLariatDescription
 	ret
 
 .not_rage
@@ -1010,6 +1019,17 @@ GetMoveDesc:
 	ret
 
 .not_psycho_cut
+	cp CLOSE_COMBAT
+	jr nz, .not_close_combat
+	; Close Combat's slot doubles as Glaive Rush
+	farcall GetCloseCombatFormIndex
+	and a
+	ld hl, CloseCombatDescription
+	ret z
+	ld hl, GlaiveRushDescription
+	ret
+
+.not_close_combat
 	cp PECK
 	jr nz, .not_peck
 	; Peck's slot doubles as Branch Poke
@@ -1021,6 +1041,17 @@ GetMoveDesc:
 	ret
 
 .not_peck
+	cp GIGA_IMPACT
+	jr nz, .not_giga_impact
+	; Giga Impact's slot doubles as Hyper Drill
+	farcall GetGigaImpactFormIndex
+	and a
+	ld hl, GigaImpactDescription
+	ret z
+	ld hl, HyperDrillDescription
+	ret
+
+.not_giga_impact
 	cp BUG_BUZZ
 	jr nz, .not_bug_buzz
 	; Bug Buzz's slot doubles as Sparkling Aria

@@ -95,6 +95,7 @@ INCLUDE "data/pokemon/trailblaze_users.asm"
 INCLUDE "data/pokemon/partner_move_users.asm"
 INCLUDE "data/pokemon/parting_shot_users.asm"
 INCLUDE "data/pokemon/coaching_users.asm"
+INCLUDE "data/pokemon/chilly_reception_users.asm"
 INCLUDE "data/pokemon/stun_spore_users.asm"
 INCLUDE "data/pokemon/pin_missile_users.asm"
 INCLUDE "data/pokemon/grudge_users.asm"
@@ -117,6 +118,7 @@ INCLUDE "data/pokemon/aromatherapy_users.asm"
 INCLUDE "data/pokemon/magus_robe_users.asm"
 INCLUDE "data/pokemon/flower_trick_users.asm"
 INCLUDE "data/pokemon/kowtow_cleave_users.asm"
+INCLUDE "data/pokemon/darkest_lariat_users.asm"
 INCLUDE "data/pokemon/revelation_dance_users.asm"
 INCLUDE "data/pokemon/sparkling_aria_users.asm"
 INCLUDE "data/pokemon/drum_beating_users.asm"
@@ -135,9 +137,12 @@ INCLUDE "data/pokemon/blood_moon_users.asm"
 INCLUDE "data/pokemon/sonic_boom_users.asm"
 INCLUDE "data/pokemon/psywave_users.asm"
 INCLUDE "data/pokemon/psychic_fangs_users.asm"
+INCLUDE "data/pokemon/glaive_rush_users.asm"
 INCLUDE "data/pokemon/astonish_users.asm"
 INCLUDE "data/pokemon/branch_poke_users.asm"
 INCLUDE "data/pokemon/triple_kick_users.asm"
+INCLUDE "data/pokemon/barb_barrage_users.asm"
+INCLUDE "data/pokemon/hyper_drill_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -194,6 +199,12 @@ CheckCurPartyMonIsCoachingUser::
 ; input: wCurPartyMon = party index
 ; output: carry if that Pokemon is in CoachingUsers
 	ld hl, CoachingUsers
+	jr CheckCurPartyMonInList
+
+CheckCurPartyMonIsChillyReceptionUser::
+; input: wCurPartyMon = party index
+; output: carry if that Pokemon is in ChillyReceptionUsers
+	ld hl, ChillyReceptionUsers
 	jr CheckCurPartyMonInList
 
 CheckCurPartyMonIsDiveUser::
@@ -745,12 +756,18 @@ AdjustBattleMoveType:
 	dw .FixedDamage
 	db PSYCHO_CUT
 	dw .PsychicFangs
+	db CLOSE_COMBAT
+	dw .GlaiveRush
 	db MEGA_DRAIN
 	dw .Astonish
 	db PECK
 	dw .BranchPoke
 	db DOUBLE_KICK
 	dw .TripleKick
+	db INFERNAL_PARADE_BITTER_MALICE
+	dw .BarbBarrage
+	db GIGA_IMPACT
+	dw .HyperDrill
 	db 0
 
 .PartnerMove:
@@ -994,12 +1011,20 @@ AdjustBattleMoveType:
 .Coaching:
 ; Teleport's slot used as Coaching: switches out, and raises the Attack and Sp.
 ; Atk of the Pokemon that comes in. Parting Shot users (the Dark-type variant) also
-; get here and keep the effect set above.
+; get here and keep the effect set above. Chilly Reception (the Ice-type variant)
+; starts hail before switching out instead.
 	ld a, d
+	cp ICE
+	jr z, .ChillyReception
 	cp FIGHTING
 	ret nz
 	push de
 	lb de, EFFECT_COACHING, 0
+	jmp .SetEffect
+
+.ChillyReception:
+	push de
+	lb de, EFFECT_CHILLY_RECEPTION, 0
 	jmp .SetEffect
 
 .Flash:
@@ -1371,11 +1396,32 @@ AdjustBattleMoveType:
 	lb de, EFFECT_BRICK_BREAK, 0
 	jp .SetEffect
 
+.GlaiveRush:
+; Close Combat's slot used as Glaive Rush: its own drawback instead of lower
+; defenses.
+	push de
+	lb de, EFFECT_GLAIVE_RUSH, 0
+	jp .SetEffect
+
 .BranchPoke:
 ; Peck's slot used as Branch Poke: 30% chance to make the target flinch.
 	push de
 	lb de, EFFECT_FLINCH_HIT, 30
 	jp .SetEffect
+
+.BarbBarrage:
+; Infernal Parade's slot used as Barb Barrage: physical, with a 50% chance to poison.
+	call .SpiritBreak ; physical, unless the physical/special split is off
+	push de
+	lb de, EFFECT_BARB_BARRAGE, 50
+	jp .SetEffect
+
+.HyperDrill:
+; Giga Impact's slot used as Hyper Drill: weaker, but with no recharge turn. It also
+; hits through Protect, which BattleCommand_checkhit tells by this effect.
+	push de
+	lb de, EFFECT_NORMAL_HIT, HYPER_DRILL_POWER
+	jp .SetEffectAndPower
 
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
@@ -1388,10 +1434,16 @@ AdjustBattleMoveType:
 	ret
 
 .KowtowCleave:
-; Rage's slot used as Kowtow Cleave: stronger, and never misses instead of raising
-; a stat.
+; Rage's slot used as Kowtow Cleave (accuracy -1) or Darkest Lariat: stronger, and
+; instead of raising a stat, the first never misses and the second ignores the
+; target's stat changes.
 	push de
+	inc e
+	assert KOWTOW_CLEAVE_POWER == DARKEST_LARIAT_POWER
 	lb de, EFFECT_ALWAYS_HIT, KOWTOW_CLEAVE_POWER
+	jr z, .got_rage_variant
+	ld d, EFFECT_DARKEST_LARIAT
+.got_rage_variant
 	jp .SetEffectAndPower
 
 .ThroatChop:
@@ -1807,6 +1859,9 @@ MoveStatVariants:
 	db TELEPORT
 	dw CoachingUsers
 	db FIGHTING, 0
+	db TELEPORT
+	dw ChillyReceptionUsers
+	db ICE, 0
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers
 	db GRASS, 90
@@ -1861,6 +1916,9 @@ MoveStatVariants:
 	db RAGE
 	dw KowtowCleaveUsers
 	db DARK, -1
+	db RAGE
+	dw DarkestLariatUsers
+	db DARK, 100
 	db BUG_BUZZ
 	dw SparklingAriaUsers
 	db WATER, 0
@@ -1918,12 +1976,21 @@ MoveStatVariants:
 	db PSYCHO_CUT ; same type and accuracy, but its handler above applies
 	dw PsychicFangsUsers
 	db PSYCHIC, 0
+	db CLOSE_COMBAT
+	dw GlaiveRushUsers
+	db DRAGON, 0
 	db PECK
 	dw BranchPokeUsers
 	db GRASS, 0
 	db DOUBLE_KICK
 	dw TripleKickUsers
 	db FIGHTING, 90
+	db INFERNAL_PARADE_BITTER_MALICE
+	dw BarbBarrageUsers
+	db POISON, 0
+	db GIGA_IMPACT
+	dw HyperDrillUsers
+	db NORMAL, 100
 	db 0
 
 GetMoveVariantStats::
@@ -2080,62 +2147,6 @@ CheckUserIsWorkUpUser::
 ; Carry if the user's Growth is Work Up (no Sun boost).
 	ld hl, WorkUpUsers
 	jmp CheckUserInList
-
-SuperEffectiveMoves:
-; Moves that are super effective against a type whatever the type chart says.
-; The type chart needs an entry for the matchup, even if it's EFFECTIVE.
-; move, its type for the variant, defending type
-	db MOONBLAST,    FIRE,     WATER  ; Boil
-	db FLAMETHROWER, ICE,      WATER  ; Freeze-Dry
-	db EXTRASENSORY, POISON,   STEEL  ; Steel Eater
-	db DREAM_EATER,  ELECTRIC, GROUND ; Crystal Bolt
-	db AURA_SPHERE,  DRAGON,   FAIRY  ; Regal Burst
-	db DRAINING_KISS, FLYING,  WATER  ; Storm Front
-	db 0 ; end
-
-AdjustTypeMultiplier::
-; Change a type chart entry that applies to the current move.
-; input: a = multiplier, d = the move's type, e = defending type
-; output: a = new multiplier. Preserves bc, de and hl.
-	push hl
-	push bc
-	ld c, a
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	ld b, a
-	ld hl, SuperEffectiveMoves
-.loop
-	ld a, [hli]
-	and a
-	jr z, .check_flying
-	cp b
-	ld a, [hli]
-	jr nz, .next
-	cp d
-	jr nz, .next
-	ld a, [hl]
-	cp e
-	jr z, .super_effective
-.next
-	inc hl
-	jr .loop
-
-.super_effective
-	ld c, SUPER_EFFECTIVE
-	jr .done
-
-.check_flying
-	ld a, c
-	cp SUPER_EFFECTIVE
-	jr nz, .done
-	farcall CheckFlyingWeaknessRemoved
-	jr z, .done
-	ld c, EFFECTIVE
-.done
-	ld a, c
-	pop bc
-	pop hl
-	ret
 
 PartnerMoves:
 ; Let's Go partner moves, and Regal Burst. Their names, types and accuracies are in
@@ -2715,8 +2726,8 @@ CheckMoveIsSoundForUser::
 	call GetMoveVariantStats
 	pop de ; d = move
 	pop hl
-	; CheckUserMoveIsSound tells Parting Shot, Coaching and Spellbind by their
-	; effects
+	; CheckUserMoveIsSound tells Parting Shot (not Teleport's other variants) and
+	; Spellbind by their effects
 	ld [hl], EFFECT_NORMAL_HIT
 	jr nc, .got_effect
 	ld [hl], EFFECT_PARTING_SHOT
@@ -2728,10 +2739,10 @@ CheckMoveIsSoundForUser::
 .teleport
 	push hl
 	call CheckUserMoveIsSound.GetUserSpecies
-	ld hl, CoachingUsers
+	ld hl, PartingShotUsers
 	call GetSpeciesAndFormIndexFromHL
 	pop hl
-	jr nc, .got_effect
+	jr c, .got_effect
 	ld [hl], EFFECT_COACHING
 .got_effect
 	call CheckUserMoveIsSound
@@ -2947,8 +2958,8 @@ GetPlayerMoveDisplayCategory::
 GetTempMonMoveCategory::
 ; a = category of [wCurMove] as shown for the Pokemon in wTempMon: special for
 ; Night Shade users' Seismic Toss and Water Shuriken users' Icicle Spear, physical
-; for Spirit Break users' Mystic Fire, Throat Chop users' Octazooka and Astonish
-; users' Mega Drain. Blood Moon
+; for Spirit Break users' Mystic Fire, Throat Chop users' Octazooka, Astonish
+; users' Mega Drain and Barb Barrage users' Infernal Parade. Blood Moon
 ; (Gigaton Hammer's slot) is special unless the physical/special split is off.
 ; Preserves everything except a.
 	push bc
@@ -2968,6 +2979,9 @@ GetTempMonMoveCategory::
 	ld e, PHYSICAL
 	cp CEASELESS_EDGE_STONE_AXE
 	jr z, .check
+	; Barb Barrage: Poison is physical with the split off, too
+	cp INFERNAL_PARADE_BITTER_MALICE
+	jr z, .check
 	call GetSpiritBreakCategory
 	jr nz, .keep
 .check
@@ -2976,7 +2990,7 @@ GetTempMonMoveCategory::
 	ld a, d
 	pop de
 	jr nc, .keep
-	cp ELECTRIC ; Electroweb is special like Mystic Fire
+	cp ELECTRIC ; Electroweb and Buzzy Buzz are special like the moves they replace
 	jr z, .keep
 	cp STEEL ; Mirror Shot is special like Octazooka
 	jr nz, .variant_category
@@ -3136,51 +3150,22 @@ GetTempMonMovePower::
 	push bc
 	call GetTempMonMoveVariant
 	jp nc, .base
+	; most slots have a single variant with another power
 	ld a, [wCurMove]
-	cp FAKE_OUT
-	ld b, FIRST_IMPRESSION_POWER
+	ld e, a
+	ld hl, .VariantPowers
+	ld c, (.VariantPowersEnd - .VariantPowers) / 2
+.next
+	ld a, [hli]
+	cp e
+	ld a, [hli]
+	ld b, a
+	ld a, e
 	jp z, .variant
-	cp FOUL_PLAY
-	ld b, BODY_PRESS_POWER
-	jp z, .variant
-	cp BUG_BITE
-	ld b, FLIP_TURN_POWER
-	jp z, .variant
-	cp FEINT_ATTACK
-	ld b, FLOWER_TRICK_POWER
-	jp z, .variant
-	cp RAGE
-	ld b, KOWTOW_CLEAVE_POWER
-	jp z, .variant
-	cp ICICLE_SPEAR
-	ld b, WATER_SHURIKEN_POWER
-	jp z, .variant
-	cp DOUBLE_KICK
-	ld b, TRIPLE_KICK_POWER
-	jp z, .variant
+	dec c
+	jr nz, .next
 	cp DOUBLE_SLAP_PIN_MISSILE
 	jr z, .double_slap
-	cp ACID
-	ld b, AIR_CUTTER_POWER
-	jp z, .variant
-	cp PSYSHOCK
-	ld b, NIGHT_DAZE_POWER
-	jp z, .variant
-	cp DRAINING_KISS
-	ld b, STORM_FRONT_POWER
-	jp z, .variant
-	cp BUBBLE_BEAM
-	ld b, LAUGHING_GAS_POWER
-	jp z, .variant
-	cp MOONBLAST
-	ld b, BOIL_POWER
-	jp z, .variant
-	cp FLAMETHROWER
-	ld b, FREEZE_DRY_POWER
-	jp z, .variant
-	cp DREAM_EATER
-	ld b, CRYSTAL_BOLT_POWER
-	jp z, .variant
 	cp DRAGON_RAGE
 	jr z, .dragon_rage
 	cp MEGA_DRAIN
@@ -3290,6 +3275,25 @@ GetTempMonMovePower::
 	pop de
 	pop hl
 	ret
+
+.VariantPowers:
+; move, power of its variant
+	db FAKE_OUT, FIRST_IMPRESSION_POWER
+	db FOUL_PLAY, BODY_PRESS_POWER
+	db BUG_BITE, FLIP_TURN_POWER
+	db FEINT_ATTACK, FLOWER_TRICK_POWER
+	db RAGE, KOWTOW_CLEAVE_POWER ; and DARKEST_LARIAT_POWER
+	db GIGA_IMPACT, HYPER_DRILL_POWER
+	db DOUBLE_KICK, TRIPLE_KICK_POWER
+	db ICICLE_SPEAR, WATER_SHURIKEN_POWER
+	db ACID, AIR_CUTTER_POWER
+	db PSYSHOCK, NIGHT_DAZE_POWER
+	db DRAINING_KISS, STORM_FRONT_POWER
+	db BUBBLE_BEAM, LAUGHING_GAS_POWER
+	db MOONBLAST, BOIL_POWER
+	db FLAMETHROWER, FREEZE_DRY_POWER
+	db DREAM_EATER, CRYSTAL_BOLT_POWER
+.VariantPowersEnd:
 
 GetOpponentSpeciesForm:
 ; output: c = species, b = form of the opponent of the current turn
@@ -3641,6 +3645,8 @@ MoveNameVariants:
 	dw PartingShotUsers, .PartingShot
 	db TELEPORT
 	dw CoachingUsers, .Coaching
+	db TELEPORT
+	dw ChillyReceptionUsers, .ChillyReception
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers, .StunSpore
 	db DOUBLE_SLAP_PIN_MISSILE
@@ -3697,6 +3703,8 @@ MoveNameVariants:
 	dw FlowerTrickUsers, .FlowerTrick
 	db RAGE
 	dw KowtowCleaveUsers, .KowtowCleave
+	db RAGE
+	dw DarkestLariatUsers, .DarkestLariat
 	db BUG_BUZZ
 	dw SparklingAriaUsers, .SparklingAria
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
@@ -3713,10 +3721,16 @@ MoveNameVariants:
 	dw PsywaveUsers, .Psywave
 	db PSYCHO_CUT
 	dw PsychicFangsUsers, .PsychicFangs
+	db CLOSE_COMBAT
+	dw GlaiveRushUsers, .GlaiveRush
 	db MEGA_DRAIN
 	dw AstonishUsers, .Astonish
 	db PECK
 	dw BranchPokeUsers, .BranchPoke
+	db INFERNAL_PARADE_BITTER_MALICE
+	dw BarbBarrageUsers, .BarbBarrage
+	db GIGA_IMPACT
+	dw HyperDrillUsers, .HyperDrill
 	db 0
 
 .Transform:   db "Transform@"
@@ -3766,6 +3780,7 @@ MoveNameVariants:
 .PlasmaFists: db "PlasmaFists@"
 .FlowerTrick: db "FlowerTrick@"
 .KowtowCleave: db "KowtowCleave@"
+.DarkestLariat: db "DarkstLariat@"
 .SparklingAria: db "Sparkle Aria@"
 .DrumBeating: db "Drum Beating@"
 .WaterShuriken: db "Water Star@" ; shown under this name
@@ -3822,6 +3837,7 @@ MoveNameVariants:
 .RegalBurst:  db "Regal Burst@"
 .PartingShot: db "Parting Shot@"
 .Coaching:    db "Coaching@"
+.ChillyReception: db "ChillyRecept@"
 .StunSpore:   db "Stun Spore@"
 .PinMissile:  db "Pin Missile@"
 .TailSlap:    db "Tail Slap@"
@@ -3875,23 +3891,16 @@ MoveNameVariants:
 .SonicBoom:   db "Sonic Boom@"
 .Psywave:     db "Psywave@"
 .PsychicFangs: db "PsychicFangs@"
+.GlaiveRush:  db "Glaive Rush@"
 .Astonish:    db "Astonish@"
 .BranchPoke:  db "Branch Poke@"
+.BarbBarrage: db "Barb Barrage@"
+.HyperDrill:  db "Hyper Drill@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
-	ld a, [wListMovesSpecies]
-	ld c, a
-	ld a, [wListMovesForm]
-	ld b, a
-	push bc
 	ld hl, TransformUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, 1
-	ret c
-	xor a
-	ret
+	jmp GetListMovesFormIndex
 
 GetFutureSightFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Future Sight, 1 Meteor Shower,
@@ -4005,39 +4014,29 @@ GetFlameChargeFormIndex::
 GetCrabhammerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Crabhammer, 1 Triple Arrows,
 ; 2 Shadow Bone, 3 Aqua Cutter, 4 High Horsepower, 5 Shackle Shot.
-	ld a, [wListMovesSpecies]
-	ld c, a
-	ld a, [wListMovesForm]
-	ld b, a
-	push bc
 	ld hl, TripleArrowsUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, 1
-	ret c
-	push bc
+	call GetListMovesFormIndex
+	and a
+	ret nz
 	ld hl, ShadowBoneUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, 2
-	ret c
-	push bc
+	call GetListMovesFormIndex
+	add a
+	ret nz
 	ld hl, AquaCutterUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
+	call GetListMovesFormIndex
+	and a
 	ld a, 3
-	ret c
-	push bc
+	ret nz
 	ld hl, HighHorsepowerUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
+	call GetListMovesFormIndex
+	and a
 	ld a, 4
-	ret c
+	ret nz
 	ld hl, ShackleShotUsers
-	call GetSpeciesAndFormIndexFromHL
+	call GetListMovesFormIndex
+	and a
+	ret z
 	ld a, 5
-	ret c
-	xor a
 	ret
 
 GetPowerWhipFormIndex::
@@ -4083,9 +4082,11 @@ GetTwoListMovesFormIndex:
 	ret
 
 GetInfernalParadeFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Infernal Parade, 1 Bitter Malice.
+; Uses wListMovesSpecies/Form. Returns a = 0 Infernal Parade, 1 Bitter Malice,
+; 2 Barb Barrage.
 	ld hl, BitterMaliceUsers
-	jmp GetListMovesFormIndex
+	ld de, BarbBarrageUsers
+	jr GetTwoListMovesFormIndex
 
 GetRockThrowFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Rock Throw, 1 Vine Whip.
@@ -4321,14 +4322,18 @@ GetFakeTearsFormIndex::
 	jmp GetListMovesFormIndex
 
 GetTeleportFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Teleport, 1 Parting Shot, 2 Coaching.
+; Uses wListMovesSpecies/Form. Returns a = 0 Teleport, 1 Parting Shot, 2 Coaching,
+; 3 Chilly Reception.
 	ld hl, PartingShotUsers
-	call GetListMovesFormIndex
+	ld de, CoachingUsers
+	call GetTwoListMovesFormIndex
 	and a
 	ret nz
-	ld hl, CoachingUsers
+	ld hl, ChillyReceptionUsers
 	call GetListMovesFormIndex
-	add a
+	and a
+	ret z
+	ld a, 3
 	ret
 
 GetSmokescreenFormIndex::
@@ -4354,20 +4359,16 @@ GetFeintAttackFormIndex::
 	jmp GetListMovesFormIndex
 
 GetRageFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Rage, 1 Kowtow Cleave.
+; Uses wListMovesSpecies/Form. Returns a = 0 Rage, 1 Kowtow Cleave, 2 Darkest Lariat.
 	ld hl, KowtowCleaveUsers
-	jmp GetListMovesFormIndex
+	ld de, DarkestLariatUsers
+	jmp GetTwoListMovesFormIndex
 
 GetDragonRageFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Dragon Rage, 1 Sonic Boom, 2 Psywave.
 	ld hl, SonicBoomUsers
-	call GetListMovesFormIndex
-	and a
-	ret nz
-	ld hl, PsywaveUsers
-	call GetListMovesFormIndex
-	add a
-	ret
+	ld de, PsywaveUsers
+	jmp GetTwoListMovesFormIndex
 
 GetMegaDrainFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Mega Drain, 1 Astonish.
@@ -4379,9 +4380,19 @@ GetPsychoCutFormIndex::
 	ld hl, PsychicFangsUsers
 	jmp GetListMovesFormIndex
 
+GetCloseCombatFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Close Combat, 1 Glaive Rush.
+	ld hl, GlaiveRushUsers
+	jmp GetListMovesFormIndex
+
 GetPeckFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Peck, 1 Branch Poke.
 	ld hl, BranchPokeUsers
+	jmp GetListMovesFormIndex
+
+GetGigaImpactFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Giga Impact, 1 Hyper Drill.
+	ld hl, HyperDrillUsers
 	jmp GetListMovesFormIndex
 
 GetBugBuzzFormIndex::
@@ -4507,203 +4518,14 @@ CheckBattleAnimSubstitution::
 	ld [wFXAnimIDHi], a
 	ret
 .not_partner_move
+	call GetMoveUserSpeciesForm
 	ld a, [wFXAnimIDLo]
-	cp GROWTH_WORK_UP
-	ld de, ANIM_WORK_UP
-	ld hl, WorkUpUsers
-	jp z, .check_species_list
-	cp CEASELESS_EDGE_STONE_AXE
-	jr nz, .not_ceaseless_edge
-	ld de, ANIM_STONE_AXE
-	ld hl, StoneAxeUsers
-	call .check_species_list
-	ld de, ANIM_FOCUS_PUNCH
-	ld hl, FocusPunchUsers
-	jp .check_species_list
-.not_ceaseless_edge
-	cp SCARY_FACE_STRING_SHOT
-	ld de, ANIM_STRING_SHOT
-	ld hl, StringShotUsers
-	jp z, .check_species_list
-	cp AMNESIA
-	ld de, ANIM_SPELL_WARD
-	ld hl, SpellbindUsers
-	jp z, .check_species_list
-	cp ROOST
-	ld de, ANIM_ARCANE_BLOOM
-	ld hl, SpellbindUsers
-	jp z, .check_species_list
-	cp FORESIGHT
-	ld de, ANIM_AURORA_VEIL
-	ld hl, AuroraVeilUsers
-	jp z, .check_species_list
-	cp TAILWIND
-	ld de, ANIM_MAGNET_RISE
-	ld hl, MagnetRiseUsers
-	jp z, .check_species_list
-	cp BELLY_DRUM
-	ld de, ANIM_POWER_TRICK
-	ld hl, PowerTrickUsers
-	jp z, .check_species_list
-	cp SHELL_SMASH
-	ld de, ANIM_GRUDGE
-	ld hl, GrudgeUsers
-	jp z, .check_species_list
-	cp DAZZLE
-	ld de, ANIM_SEANCE
-	ld hl, SeanceUsers
-	jp z, .check_species_list
-	cp SUNNY_DAY
-	jp z, .sunny_day
-	cp MOONBLAST
-	ld de, ANIM_BOIL
-	ld hl, BoilUsers
-	jp z, .check_species_list
-	cp FLAMETHROWER
-	ld de, ANIM_FREEZE_DRY
-	ld hl, FreezeDryUsers
-	jp z, .check_species_list
-	cp EXTRASENSORY
-	ld de, ANIM_STEEL_EATER
-	ld hl, SteelEaterUsers
-	jp z, .check_species_list
-	cp DREAM_EATER
-	ld de, ANIM_CRYSTAL_BOLT
-	ld hl, CrystalBoltUsers
-	jp z, .check_species_list
-	cp DRAINING_KISS
-	ld de, ANIM_STORM_FRONT
-	ld hl, StormFrontUsers
-	jp z, .check_species_list
-	cp BUBBLE_BEAM
-	ld de, ANIM_LAUGHING_GAS
-	ld hl, LaughingGasUsers
-	jp z, .check_species_list
-	cp HEAL_BELL
-	jr nz, .not_heal_bell
-	ld de, ANIM_AROMATHERAPY
-	ld hl, AromatherapyUsers
-	call .check_species_list
-	ld de, ANIM_MAGUS_ROBE
-	ld hl, MagusRobeUsers
-	jp .check_species_list
-.not_heal_bell
-	cp MEAN_LOOK_SPIDER_WEB
-	ld de, ANIM_SPIDER_WEB
-	ld hl, SpiderWebUsers
-	jp z, .check_species_list
-	cp FRESH_SNACK_RECOVER
-	jr nz, .not_recover
-	; Recover's slot is Fresh Snack (Milk Drink animation for Miltank)
-	ld de, ANIM_FRESH_SNACK
-	ld hl, FreshSnackUsers
-	call .check_species_list
-	ld de, ANIM_MILK_DRINK
-	ld hl, MilkDrinkUsers
-	jp .check_species_list
-.not_recover
-	cp FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
-	jr nz, .not_fury_strikes
-	ld de, ANIM_COMET_PUNCH
-	ld hl, CometPunchUsers
-	call .check_species_list
-	ld de, ANIM_FURY_ATTACK
-	ld hl, FuryAttackUsers
-	jp .check_species_list
-.not_fury_strikes
-	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
-	jr nz, .not_crabhammer
-	ld de, ANIM_SHADOW_BONE
-	ld hl, ShadowBoneUsers
-	call .check_species_list
-	ld de, ANIM_SHACKLE_SHOT
-	ld hl, ShackleShotUsers
-	call .check_species_list
-	ld de, ANIM_AQUA_CUTTER
-	ld hl, AquaCutterUsers
-	call .check_species_list
-	ld de, ANIM_TRIPLE_ARROWS
-	ld hl, TripleArrowsUsers
-	call .check_species_list
-	ld de, ANIM_HIGH_HORSEPOWER
-	ld hl, HighHorsepowerUsers
-	jp .check_species_list
-.not_crabhammer
-	cp PETAL_DANCE_AEROBLAST
-	jr nz, .not_petal_dance
-	ld de, ANIM_AEROBLAST
-	ld hl, AeroblastUsers
-	call .check_species_list
-	ld de, ANIM_HEAT_WAVE
-	ld hl, HeatWaveUsers
-	jp .check_species_list
-.not_petal_dance
-	cp DIG_PHANTOM_FORCE_DIVE
-	jr nz, .not_dig
-	ld de, ANIM_PHANTOM_FORCE
-	ld hl, PhantomForceUsers
-	call .check_species_list
-	ld de, ANIM_DIVE
-	ld hl, DiveUsers
-	jp .check_species_list
-.not_dig
-	cp POWER_WHIP_WOOD_HAMMER
-	jr nz, .not_power_whip
-	ld de, ANIM_WOOD_HAMMER
-	ld hl, WoodHammerUsers
-	call .check_species_list
-	ld de, ANIM_MEGAHORN
-	ld hl, MegahornUsers
-	call .check_species_list
-	ld de, ANIM_SACRED_FIRE
-	ld hl, SacredFireUsers
-	jp .check_species_list
-.not_power_whip
-	cp INFERNAL_PARADE_BITTER_MALICE
-	ld de, ANIM_BITTER_MALICE
-	ld hl, BitterMaliceUsers
-	jp z, .check_species_list
-	cp FIRE_SPIN_INFESTATION
-	ld de, ANIM_INFESTATION
-	ld hl, InfestationUsers
-	jp z, .check_species_list
-	cp ROCK_THROW_VINE_WHIP
-	ld de, ANIM_VINE_WHIP
-	ld hl, VineWhipUsers
-	jp z, .check_species_list
-	cp ICE_SHARD_BULLET_PUNCH
-	jr nz, .not_ice_shard
-	ld de, ANIM_BULLET_PUNCH
-	ld hl, BulletPunchUsers
-	call .check_species_list
-	ld de, ANIM_ACCELEROCK
-	ld hl, AccelerockUsers
-	jp .check_species_list
-.not_ice_shard
-	cp SHADOW_SNEAK_MACH_PUNCH
-	ld de, ANIM_MACH_PUNCH
-	ld hl, MachPunchUsers
-	jp z, .check_species_list
-	cp IRON_HEAD_HYPER_FANG
-	ld de, ANIM_HYPER_FANG
-	ld hl, HyperFangUsers
-	jp z, .check_species_list
-	cp FAKE_TEARS_METAL_SOUND
-	ld de, ANIM_METAL_SOUND
-	ld hl, MetalSoundUsers
-	jp z, .check_species_list
 	cp ROAR_SPELLBIND
 	jr nz, .not_roar
 	; go by the effect, so moves bounced with Magic Bounce look right
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-	cp EFFECT_SPELLBIND
-	ret nz
-	ld a, LOW(ANIM_SPELLBIND)
-	ld [wFXAnimIDLo], a
-	ld a, HIGH(ANIM_SPELLBIND)
-	ld [wFXAnimIDHi], a
-	ret
+	ld b, EFFECT_SPELLBIND
+	ld de, ANIM_SPELLBIND
+	jr .check_effect
 .not_roar
 	cp TELEPORT
 	jr nz, .not_teleport
@@ -4713,6 +4535,9 @@ CheckBattleAnimSubstitution::
 	call .check_effect
 	ld b, EFFECT_COACHING
 	ld de, ANIM_COACHING
+	call .check_effect
+	ld b, EFFECT_CHILLY_RECEPTION
+	ld de, ANIM_CHILLY_RECEPTION
 	jr .check_effect
 .not_teleport
 	cp GROWL
@@ -4721,15 +4546,6 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_NOBLE_ROAR
 	jr .check_effect
 .not_growl
-	cp CHARM
-	jr nz, .not_charm
-	; a move bounced with Magic Bounce looks like what its original user cast
-	call GetMoveUserSpeciesForm
-	call AdjustBattleMoveType.GetCaster
-	ld de, ANIM_FEATHER_DANCE
-	ld hl, FeatherDanceUsers
-	jmp .check_species_form
-.not_charm
 	cp TRICK
 	jr nz, .not_trick
 	ld b, EFFECT_STRENGTH_SAP
@@ -4745,421 +4561,211 @@ CheckBattleAnimSubstitution::
 	ld [wFXAnimIDHi], a
 	ret
 .not_trick
-	cp BUG_BITE
-	ld de, ANIM_FLIP_TURN
-	ld hl, FlipTurnUsers
-	jp z, .check_species_list
-	cp FAKE_OUT
-	ld de, ANIM_FIRST_IMPRESSION
-	ld hl, FirstImpressionUsers
-	jp z, .check_species_list
-	cp FOUL_PLAY
-	ld de, ANIM_BODY_PRESS
-	ld hl, BodyPressUsers
-	jp z, .check_species_list
-	cp CAPTIVATE
-	ld de, ANIM_EERIE_IMPULSE
-	ld hl, EerieImpulseUsers
-	jp z, .check_species_list
-	cp BULK_UP
-	ld de, ANIM_COIL
-	ld hl, CoilUsers
-	jp z, .check_species_list
-	cp FLARE_BLITZ_WAVE_CRASH
-	ld de, ANIM_WAVE_CRASH
-	ld hl, WaveCrashUsers
-	jp z, .check_species_list
-	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
-	jr nz, .not_quiver_dance
-	ld de, ANIM_VICTORY_DANCE
-	ld hl, VictoryDanceUsers
-	call .check_species_list
-	ld de, ANIM_NO_RETREAT
-	ld hl, NoRetreatUsers
-	call .check_species_list
-	ld de, ANIM_WYVERN_CRY
-	ld hl, WyvernCryUsers
-	call .check_species_list
-	ld de, ANIM_DRAGON_CHEER
-	ld hl, DragonCheerUsers
-	call .check_species_list
-	ld de, ANIM_SHIFT_GEAR
-	ld hl, ShiftGearUsers
-	call .check_species_list
-	ld de, ANIM_TAIL_GLOW
-	ld hl, TailGlowUsers
-	jp .check_species_list
-.not_quiver_dance
-	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
-	jr nz, .not_fiery_dance
-	ld de, ANIM_LUMINA_CRASH
-	ld hl, LuminaCrashUsers
-	call .check_species_list
-	ld de, ANIM_OVERDRIVE
-	ld hl, OverdriveUsers
-	call .check_species_list
-	ld de, ANIM_TORCH_SONG
-	ld hl, TorchSongUsers
-	jp .check_species_list
-.not_fiery_dance
-	cp DRAGON_RAGE
-	jr nz, .not_dragon_rage
-	ld de, ANIM_SONIC_BOOM
-	ld hl, SonicBoomUsers
-	call .check_species_list
-	ld de, ANIM_PSYWAVE
-	ld hl, PsywaveUsers
-	jp .check_species_list
-.not_dragon_rage
-	cp MEGA_DRAIN
-	ld de, ANIM_ASTONISH
-	ld hl, AstonishUsers
-	jp z, .check_species_list
-	cp PSYCHO_CUT
-	ld de, ANIM_PSYCHIC_FANGS
-	ld hl, PsychicFangsUsers
-	jp z, .check_species_list
-	cp PECK
-	ld de, ANIM_BRANCH_POKE
-	ld hl, BranchPokeUsers
-	jp z, .check_species_list
-	cp DOUBLE_KICK
-	ld de, ANIM_TRIPLE_KICK
-	ld hl, TripleKickUsers
-	jp z, .check_species_list
-	cp FEINT_ATTACK
-	ld de, ANIM_FLOWER_TRICK
-	ld hl, FlowerTrickUsers
-	jp z, .check_species_list
-	cp RAGE
-	ld de, ANIM_KOWTOW_CLEAVE
-	ld hl, KowtowCleaveUsers
-	jp z, .check_species_list
-	cp ICICLE_SPEAR
-	ld de, ANIM_WATER_SHURIKEN
-	ld hl, WaterShurikenUsers
-	jp z, .check_species_list
-	cp ACID
-	ld de, ANIM_AIR_CUTTER
-	ld hl, AirCutterUsers
-	jp z, .check_species_list
-	cp BUG_BUZZ
-	ld de, ANIM_SPARKLING_ARIA
-	ld hl, SparklingAriaUsers
-	jp z, .check_species_list
-	cp SCALD
-	ld de, ANIM_SCORCHING_SANDS
-	ld hl, ScorchingSandsUsers
-	jp z, .check_species_list
-	cp MYSTIC_FIRE
-	ld de, ANIM_ELECTROWEB
-	ld hl, ElectrowebUsers
-	call z, .check_species_list
-	cp MYSTIC_FIRE
-	ld de, ANIM_SPIRIT_BREAK
-	ld hl, SpiritBreakUsers
-	jp z, .check_species_list
-	cp POWER_GEM
-	jr nz, .not_power_gem
-	ld de, ANIM_FIERY_WRATH
-	ld hl, FieryWrathUsers
-	call .check_species_list
-	ld de, ANIM_REVELATION_DANCE_FIRE
-	ld hl, RevelationDanceFireUsers
-	call .check_species_list
-	ld de, ANIM_REVELATION_DANCE_ELECTRIC
-	ld hl, RevelationDanceElectricUsers
-	call .check_species_list
-	ld de, ANIM_REVELATION_DANCE_PSYCHIC
-	ld hl, RevelationDancePsychicUsers
-	call .check_species_list
-	ld de, ANIM_REVELATION_DANCE_GHOST
-	ld hl, RevelationDanceGhostUsers
-	call .check_species_list
-	ld de, ANIM_REVELATION_DANCE_FAIRY
-	ld hl, RevelationDanceFairyUsers
-	jp .check_species_list
-.not_power_gem
-	cp WING_ATTACK
-	ld de, ANIM_COVET
-	ld hl, CovetUsers
-	jp z, .check_species_list
-	cp PSYSHOCK
-	ld de, ANIM_NIGHT_DAZE
-	ld hl, NightDazeUsers
-	jp z, .check_species_list
-	cp STRANGE_STEAM
-	ld de, ANIM_FREEZING_GLARE
-	ld hl, FreezingGlareUsers
-	jp z, .check_species_list
-	cp PLAY_ROUGH
-	ld de, ANIM_THUNDER_KICK
-	ld hl, ThunderKickUsers
-	jp z, .check_species_list
-	cp DIZZY_PUNCH
-	ld de, ANIM_TROP_KICK
-	ld hl, TropKickUsers
-	jp z, .check_species_list
-	cp ICICLE_CRASH
-	ld de, ANIM_BLAZE_KICK
-	ld hl, BlazeKickUsers
-	jp z, .check_species_list
-	cp EMBER
-	ld de, ANIM_POWDER_SNOW
-	ld hl, PowderSnowUsers
-	jp z, .check_species_list
-	cp MUD_SLAP_TWIN_BEAM
-	ld de, ANIM_TWIN_BEAM
-	ld hl, TwinBeamUsers
-	jp z, .check_species_list
-	cp POISONPOWDER_POISON_GAS
-	jr nz, .not_poisonpowder
-	; PoisonPowder's slot is Poison Gas or Toxic Thread
-	ld de, ANIM_POISON_GAS
-	ld hl, PoisonGasUsers
-	call .check_species_list
-	ld de, ANIM_TOXIC_THREAD
-	ld hl, ToxicThreadUsers
-	jp .check_species_list
-.not_poisonpowder
-	cp ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
-	jr nz, .not_ancientpower
-	ld de, ANIM_SILVER_WIND
-	ld hl, SilverWindUsers
-	call .check_species_list
-	ld de, ANIM_OMINOUS_WIND
-	ld hl, OminousWindUsers
-	jp .check_species_list
-.not_ancientpower
-	cp STOMP_DIRE_CLAW
-	ld de, ANIM_DIRE_CLAW
-	ld hl, DireClawUsers
-	jp z, .check_species_list
-	cp GIGA_DRAIN_PARABOLIC_CHARGE
-	ld de, ANIM_PARABOLIC_CHARGE
-	ld hl, ParabolicChargeUsers
-	jp z, .check_species_list
-	cp ZAP_CANNON_LIGHT_OF_RUIN
-	ld de, ANIM_LIGHT_OF_RUIN
-	ld hl, LightOfRuinUsers
-	jp z, .check_species_list
-	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
-	jr nz, .not_gigaton_hammer
-	ld de, ANIM_METEOR_ASSAULT
-	ld hl, MeteorAssaultUsers
-	call .check_species_list
-	ld de, ANIM_ROCK_WRECKER
-	ld hl, RockWreckerUsers
-	call .check_species_list
-	ld de, ANIM_BLOOD_MOON
-	ld hl, BloodMoonUsers
-	jp .check_species_list
-.not_gigaton_hammer
-	cp THUNDERPUNCH_THUNDER_FANG
-	ld de, ANIM_THUNDERFANG
-	ld hl, ElemFangUsers
-	jp z, .check_species_list
-	cp FIRE_PUNCH_FIRE_FANG
-	ld de, ANIM_FIRE_FANG
-	ld hl, ElemFangUsers
-	jp z, .check_species_list
-	cp ICE_PUNCH_ICE_FANG
-	ld de, ANIM_ICE_FANG
-	ld hl, ElemFangUsers
-	jp z, .check_species_list
-	cp METRO_TRANSFORM
-	ld de, ANIM_TRANSFORM
-	ld hl, TransformUsers
-	call z, .check_species_list
-	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	ld de, ANIM_CONFUSE_RAY
-	ld hl, ConfuseRayUsers
-	call z, .check_species_list
-	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	ld de, ANIM_SWEET_KISS
-	ld hl, SweetKissUsers
-	call z, .check_species_list
-	cp SING_HYPNOSIS_SPORE
-	ld de, ANIM_HYPNOSIS
-	ld hl, HypnosisUsers
-	call z, .check_species_list
-	cp OCTAZOOKA_MIRROR_SHOT
-	ld de, ANIM_MIRROR_SHOT
-	ld hl, MirrorShotUsers
-	call z, .check_species_list
-	cp OCTAZOOKA_MIRROR_SHOT
-	ld de, ANIM_THROAT_CHOP
-	ld hl, ThroatChopUsers
-	call z, .check_species_list
-	cp SEISMIC_TOSS_NIGHT_SHADE
-	ld de, ANIM_NIGHT_SHADE
-	ld hl, NightShadeUsers
-	call z, .check_species_list
-	cp FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
-	ld de, ANIM_METEOR_SHOWER
-	ld hl, MeteorShowerUsers
-	call z, .check_species_list
-	cp FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
-	ld de, ANIM_BOOMBURST
-	ld hl, BoomburstUsers
-	call z, .check_species_list
-	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	ld de, ANIM_HORN_LEECH
-	ld hl, HornLeechUsers
-	call z, .check_species_list
-	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	ld de, ANIM_BITTER_BLADE
-	ld hl, BitterBladeUsers
-	call z, .check_species_list
-	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	ld de, ANIM_DRUM_BEATING
-	ld hl, DrumBeatingUsers
-	call z, .check_species_list
-	cp HYDRO_PUMP_ARMOR_CANNON
-	ld de, ANIM_ARMOR_CANNON
-	ld hl, ArmorCannonUsers
-	call z, .check_species_list
-	cp HYDRO_PUMP_ARMOR_CANNON
-	ld de, ANIM_EERIE_SPELL
-	ld hl, EerieSpellUsers
-	call z, .check_species_list
-	cp BONEMERANG_DRAGON_DARTS
-	ld de, ANIM_DRAGON_DARTS
-	ld hl, DragonDartsUsers
-	call z, .check_species_list
-	cp DRAGON_PULSE_POLLEN_PUFF
-	ld de, ANIM_POLLEN_PUFF
-	ld hl, PollenPuffUsers
-	call z, .check_species_list
-	cp STEEL_WING_PSYSHIELD_BASH
-	ld de, ANIM_PSYSHIELD_BASH
-	ld hl, PsyshieldBashUsers
-	call z, .check_species_list
-	cp FLAME_CHARGE_ESPER_WING
-	ld de, ANIM_ESPER_WING
-	ld hl, EsperWingUsers
-	call z, .check_species_list
-	cp FLAME_CHARGE_ESPER_WING
-	ld de, ANIM_TRAILBLAZE
-	ld hl, TrailblazeUsers
-	call z, .check_species_list
-	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
-	jr nz, .not_drill_peck
-	ld de, ANIM_LEAF_BLADE
-	ld hl, LeafBladeUsers
-	call .check_species_list
-	ld de, ANIM_METEOR_MASH
-	ld hl, MeteorMashUsers
-	call .check_species_list
-	ld de, ANIM_RAGING_BULL
-	ld hl, RagingBullUsers
-	call .check_species_list
-	ld de, ANIM_PLASMA_FISTS
-	ld hl, PlasmaFistsUsers
-	call .check_species_list
-	; each Paldean breed's Raging Bull has its own impact
-	ld de, ANIM_RAGING_BULL_FIGHTING
-	ld hl, RagingBullFightingUsers
-	call .check_species_list
-	ld de, ANIM_RAGING_BULL_FIRE
-	ld hl, RagingBullFireUsers
-	call .check_species_list
-	ld de, ANIM_RAGING_BULL_WATER
-	ld hl, RagingBullWaterUsers
-	jp .check_species_list ; no other move can match after Drill Peck's slot
-.not_drill_peck
-	cp AGILITY_ROCK_POLISH
-	ld de, ANIM_ROCK_POLISH
-	ld hl, RockPolishUsers
-	call z, .check_species_list
-	cp DOUBLE_SLAP_PIN_MISSILE
-	ld de, ANIM_PIN_MISSILE
-	ld hl, PinMissileUsers
-	call z, .check_species_list
-	cp DOUBLE_SLAP_PIN_MISSILE
-	ld de, ANIM_TAIL_SLAP
-	ld hl, TailSlapUsers
-	call z, .check_species_list
-	cp SMOKESCREEN_FLASH
-	ld de, ANIM_FLASH
-	ld hl, FlashUsers
-	call z, .check_species_list
-	cp SING_HYPNOSIS_SPORE
-	ld de, ANIM_SPORE
-	ld hl, SporeUsers
-	call z, .check_species_list
-	cp SING_HYPNOSIS_SPORE
-	ld de, ANIM_GRASSWHISTLE
-	ld hl, GrassWhistleUsers
-	jp z, .check_species_list
-	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
-	ld de, ANIM_IRON_DEFENSE
-	ld hl, IronDefenseUsers
-	call z, .check_species_list
-	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
-	ld de, ANIM_ACID_ARMOR
-	ld hl, AcidArmorUsers
-	call z, .check_species_list
-	cp BARRIER_IRON_DEFENSE_ACID_ARMOR
-	ld de, ANIM_COTTON_GUARD
-	ld hl, CottonGuardUsers
-	jp z, .check_species_list
-	cp OVERHEAT_LEAF_DRACO
-	ld de, ANIM_DRACO_METEOR
-	ld hl, DracoMeteorUsers
-	call z, .check_species_list
-	cp OVERHEAT_LEAF_DRACO
-	ld de, ANIM_LEAF_STORM
-	ld hl, LeafStormUsers
-	call z, .check_species_list
-	cp THUNDER_WAVE_GLARE_STUN_SPORE
-	ld de, ANIM_GLARE
-	ld hl, GlareUsers
-	call z, .check_species_list
-	cp THUNDER_WAVE_GLARE_STUN_SPORE
-	ld de, ANIM_STUN_SPORE
-	ld hl, StunSporeUsers
-	jp z, .check_species_list
-	cp TACKLE_SCRATCH
-	jr nz, .not_tackle
-	ld de, ANIM_SCRATCH
-	ld hl, ScratchUsers
-	call .check_species_list
-	ld de, ANIM_POUND
-	ld hl, PoundUsers
-	jp .check_species_list
-.not_tackle
-	cp DEFENSE_CURL_WITHDRAW_HARDEN
-	ret nz
-
-	; Defense Curl has 3 variations
-	ld de, ANIM_WITHDRAW
-	ld hl, WithdrawUsers
-	call .check_species_list
-	ld de, ANIM_HARDEN
-	ld hl, HardenUsers
-	jr .check_species_list
-
-.sunny_day
+	cp SUNNY_DAY
+	jr nz, .not_sunny_day
 	; Drought plays this animation too, and it's always Sunny Day's
 	ld a, [wInAbility]
 	and a
-	jr nz, .reload_anim_id
-	ld de, ANIM_TWILIGHT
-	ld hl, TwilightNightUsers
-	; fallthrough
-.check_species_list
-	push hl
-	call GetMoveUserSpeciesForm
-	pop hl
-.check_species_form
-	call CheckSpeciesInList
-	jr nc, .reload_anim_id
-	ld a, e
-	ld [wFXAnimIDLo], a
-	ld a, d
-	ld [wFXAnimIDHi], a
-.reload_anim_id
-	; leave a = [wFXAnimIDLo] for the next comparison in the chain
+	ret nz
+.not_sunny_day
+	; a Feather Dance bounced with Magic Bounce looks like what its original user
+	; cast
 	ld a, [wFXAnimIDLo]
-	ret
+	cp CHARM
+	call z, AdjustBattleMoveType.GetCaster ; may change bc
+	ld a, [wFXAnimIDLo]
+	ld d, a
+	ld hl, MoveAnimVariants
+.next
+	ld a, [hli]
+	and a
+	ret z
+	cp d
+	jr nz, .skip
+	push bc
+	push de
+	push hl
+	inc hl
+	inc hl
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	call CheckSpeciesInList ; clobbers bc
+	pop hl
+	pop de
+	pop bc
+	jr nc, .skip
+	push hl
+	ld a, [hli]
+	ld [wFXAnimIDLo], a
+	ld a, [hl]
+	ld [wFXAnimIDHi], a
+	pop hl
+.skip
+	ld a, MOVE_ANIM_VARIANT_SIZE - 1
+	add l
+	ld l, a
+	jr nc, .next
+	inc h
+	jr .next
+
+MACRO anim_variant
+; move, animation, Pokemon that use it
+	db \1
+	dw \2, \3
+ENDM
+
+DEF MOVE_ANIM_VARIANT_SIZE EQU 5
+
+MoveAnimVariants:
+; If a Pokemon is in several of a move's lists, the last one wins.
+	anim_variant GROWTH_WORK_UP, ANIM_WORK_UP, WorkUpUsers
+	anim_variant CEASELESS_EDGE_STONE_AXE, ANIM_STONE_AXE, StoneAxeUsers
+	anim_variant CEASELESS_EDGE_STONE_AXE, ANIM_FOCUS_PUNCH, FocusPunchUsers
+	anim_variant SCARY_FACE_STRING_SHOT, ANIM_STRING_SHOT, StringShotUsers
+	anim_variant AMNESIA, ANIM_SPELL_WARD, SpellbindUsers
+	anim_variant ROOST, ANIM_ARCANE_BLOOM, SpellbindUsers
+	anim_variant FORESIGHT, ANIM_AURORA_VEIL, AuroraVeilUsers
+	anim_variant TAILWIND, ANIM_MAGNET_RISE, MagnetRiseUsers
+	anim_variant BELLY_DRUM, ANIM_POWER_TRICK, PowerTrickUsers
+	anim_variant SHELL_SMASH, ANIM_GRUDGE, GrudgeUsers
+	anim_variant DAZZLE, ANIM_SEANCE, SeanceUsers
+	anim_variant MOONBLAST, ANIM_BOIL, BoilUsers
+	anim_variant FLAMETHROWER, ANIM_FREEZE_DRY, FreezeDryUsers
+	anim_variant EXTRASENSORY, ANIM_STEEL_EATER, SteelEaterUsers
+	anim_variant DREAM_EATER, ANIM_CRYSTAL_BOLT, CrystalBoltUsers
+	anim_variant DRAINING_KISS, ANIM_STORM_FRONT, StormFrontUsers
+	anim_variant BUBBLE_BEAM, ANIM_LAUGHING_GAS, LaughingGasUsers
+	anim_variant HEAL_BELL, ANIM_AROMATHERAPY, AromatherapyUsers
+	anim_variant HEAL_BELL, ANIM_MAGUS_ROBE, MagusRobeUsers
+	anim_variant MEAN_LOOK_SPIDER_WEB, ANIM_SPIDER_WEB, SpiderWebUsers
+	anim_variant FRESH_SNACK_RECOVER, ANIM_FRESH_SNACK, FreshSnackUsers
+	anim_variant FRESH_SNACK_RECOVER, ANIM_MILK_DRINK, MilkDrinkUsers
+	anim_variant FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, ANIM_COMET_PUNCH, CometPunchUsers
+	anim_variant FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, ANIM_FURY_ATTACK, FuryAttackUsers
+	anim_variant CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, ANIM_SHADOW_BONE, ShadowBoneUsers
+	anim_variant CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, ANIM_SHACKLE_SHOT, ShackleShotUsers
+	anim_variant CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, ANIM_AQUA_CUTTER, AquaCutterUsers
+	anim_variant CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, ANIM_TRIPLE_ARROWS, TripleArrowsUsers
+	anim_variant CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, ANIM_HIGH_HORSEPOWER, HighHorsepowerUsers
+	anim_variant PETAL_DANCE_AEROBLAST, ANIM_AEROBLAST, AeroblastUsers
+	anim_variant PETAL_DANCE_AEROBLAST, ANIM_HEAT_WAVE, HeatWaveUsers
+	anim_variant DIG_PHANTOM_FORCE_DIVE, ANIM_PHANTOM_FORCE, PhantomForceUsers
+	anim_variant DIG_PHANTOM_FORCE_DIVE, ANIM_DIVE, DiveUsers
+	anim_variant POWER_WHIP_WOOD_HAMMER, ANIM_WOOD_HAMMER, WoodHammerUsers
+	anim_variant POWER_WHIP_WOOD_HAMMER, ANIM_MEGAHORN, MegahornUsers
+	anim_variant POWER_WHIP_WOOD_HAMMER, ANIM_SACRED_FIRE, SacredFireUsers
+	anim_variant INFERNAL_PARADE_BITTER_MALICE, ANIM_BITTER_MALICE, BitterMaliceUsers
+	anim_variant INFERNAL_PARADE_BITTER_MALICE, ANIM_BARB_BARRAGE, BarbBarrageUsers
+	anim_variant FIRE_SPIN_INFESTATION, ANIM_INFESTATION, InfestationUsers
+	anim_variant ROCK_THROW_VINE_WHIP, ANIM_VINE_WHIP, VineWhipUsers
+	anim_variant ICE_SHARD_BULLET_PUNCH, ANIM_BULLET_PUNCH, BulletPunchUsers
+	anim_variant ICE_SHARD_BULLET_PUNCH, ANIM_ACCELEROCK, AccelerockUsers
+	anim_variant SHADOW_SNEAK_MACH_PUNCH, ANIM_MACH_PUNCH, MachPunchUsers
+	anim_variant IRON_HEAD_HYPER_FANG, ANIM_HYPER_FANG, HyperFangUsers
+	anim_variant FAKE_TEARS_METAL_SOUND, ANIM_METAL_SOUND, MetalSoundUsers
+	anim_variant CHARM, ANIM_FEATHER_DANCE, FeatherDanceUsers
+	anim_variant BUG_BITE, ANIM_FLIP_TURN, FlipTurnUsers
+	anim_variant FAKE_OUT, ANIM_FIRST_IMPRESSION, FirstImpressionUsers
+	anim_variant FOUL_PLAY, ANIM_BODY_PRESS, BodyPressUsers
+	anim_variant CAPTIVATE, ANIM_EERIE_IMPULSE, EerieImpulseUsers
+	anim_variant BULK_UP, ANIM_COIL, CoilUsers
+	anim_variant FLARE_BLITZ_WAVE_CRASH, ANIM_WAVE_CRASH, WaveCrashUsers
+	anim_variant QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, ANIM_VICTORY_DANCE, VictoryDanceUsers
+	anim_variant QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, ANIM_NO_RETREAT, NoRetreatUsers
+	anim_variant QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, ANIM_WYVERN_CRY, WyvernCryUsers
+	anim_variant QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, ANIM_DRAGON_CHEER, DragonCheerUsers
+	anim_variant QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, ANIM_SHIFT_GEAR, ShiftGearUsers
+	anim_variant QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, ANIM_TAIL_GLOW, TailGlowUsers
+	anim_variant FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, ANIM_LUMINA_CRASH, LuminaCrashUsers
+	anim_variant FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, ANIM_OVERDRIVE, OverdriveUsers
+	anim_variant FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, ANIM_TORCH_SONG, TorchSongUsers
+	anim_variant DRAGON_RAGE, ANIM_SONIC_BOOM, SonicBoomUsers
+	anim_variant DRAGON_RAGE, ANIM_PSYWAVE, PsywaveUsers
+	anim_variant MEGA_DRAIN, ANIM_ASTONISH, AstonishUsers
+	anim_variant PSYCHO_CUT, ANIM_PSYCHIC_FANGS, PsychicFangsUsers
+	anim_variant CLOSE_COMBAT, ANIM_GLAIVE_RUSH, GlaiveRushUsers
+	anim_variant PECK, ANIM_BRANCH_POKE, BranchPokeUsers
+	anim_variant DOUBLE_KICK, ANIM_TRIPLE_KICK, TripleKickUsers
+	anim_variant GIGA_IMPACT, ANIM_HYPER_DRILL, HyperDrillUsers
+	anim_variant FEINT_ATTACK, ANIM_FLOWER_TRICK, FlowerTrickUsers
+	anim_variant RAGE, ANIM_KOWTOW_CLEAVE, KowtowCleaveUsers
+	anim_variant RAGE, ANIM_DARKEST_LARIAT, DarkestLariatUsers
+	anim_variant ICICLE_SPEAR, ANIM_WATER_SHURIKEN, WaterShurikenUsers
+	anim_variant ACID, ANIM_AIR_CUTTER, AirCutterUsers
+	anim_variant BUG_BUZZ, ANIM_SPARKLING_ARIA, SparklingAriaUsers
+	anim_variant SCALD, ANIM_SCORCHING_SANDS, ScorchingSandsUsers
+	anim_variant MYSTIC_FIRE, ANIM_ELECTROWEB, ElectrowebUsers
+	anim_variant MYSTIC_FIRE, ANIM_SPIRIT_BREAK, SpiritBreakUsers
+	anim_variant POWER_GEM, ANIM_FIERY_WRATH, FieryWrathUsers
+	anim_variant POWER_GEM, ANIM_REVELATION_DANCE_FIRE, RevelationDanceFireUsers
+	anim_variant POWER_GEM, ANIM_REVELATION_DANCE_ELECTRIC, RevelationDanceElectricUsers
+	anim_variant POWER_GEM, ANIM_REVELATION_DANCE_PSYCHIC, RevelationDancePsychicUsers
+	anim_variant POWER_GEM, ANIM_REVELATION_DANCE_GHOST, RevelationDanceGhostUsers
+	anim_variant POWER_GEM, ANIM_REVELATION_DANCE_FAIRY, RevelationDanceFairyUsers
+	anim_variant WING_ATTACK, ANIM_COVET, CovetUsers
+	anim_variant PSYSHOCK, ANIM_NIGHT_DAZE, NightDazeUsers
+	anim_variant STRANGE_STEAM, ANIM_FREEZING_GLARE, FreezingGlareUsers
+	anim_variant PLAY_ROUGH, ANIM_THUNDER_KICK, ThunderKickUsers
+	anim_variant DIZZY_PUNCH, ANIM_TROP_KICK, TropKickUsers
+	anim_variant ICICLE_CRASH, ANIM_BLAZE_KICK, BlazeKickUsers
+	anim_variant EMBER, ANIM_POWDER_SNOW, PowderSnowUsers
+	anim_variant MUD_SLAP_TWIN_BEAM, ANIM_TWIN_BEAM, TwinBeamUsers
+	anim_variant POISONPOWDER_POISON_GAS, ANIM_POISON_GAS, PoisonGasUsers
+	anim_variant POISONPOWDER_POISON_GAS, ANIM_TOXIC_THREAD, ToxicThreadUsers
+	anim_variant ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, ANIM_SILVER_WIND, SilverWindUsers
+	anim_variant ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, ANIM_OMINOUS_WIND, OminousWindUsers
+	anim_variant STOMP_DIRE_CLAW, ANIM_DIRE_CLAW, DireClawUsers
+	anim_variant GIGA_DRAIN_PARABOLIC_CHARGE, ANIM_PARABOLIC_CHARGE, ParabolicChargeUsers
+	anim_variant ZAP_CANNON_LIGHT_OF_RUIN, ANIM_LIGHT_OF_RUIN, LightOfRuinUsers
+	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_METEOR_ASSAULT, MeteorAssaultUsers
+	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_ROCK_WRECKER, RockWreckerUsers
+	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_BLOOD_MOON, BloodMoonUsers
+	anim_variant THUNDERPUNCH_THUNDER_FANG, ANIM_THUNDERFANG, ElemFangUsers
+	anim_variant FIRE_PUNCH_FIRE_FANG, ANIM_FIRE_FANG, ElemFangUsers
+	anim_variant ICE_PUNCH_ICE_FANG, ANIM_ICE_FANG, ElemFangUsers
+	anim_variant METRO_TRANSFORM, ANIM_TRANSFORM, TransformUsers
+	anim_variant SUPERSONIC_CONFUSE_RAY_SWEET_KISS, ANIM_CONFUSE_RAY, ConfuseRayUsers
+	anim_variant SUPERSONIC_CONFUSE_RAY_SWEET_KISS, ANIM_SWEET_KISS, SweetKissUsers
+	anim_variant SING_HYPNOSIS_SPORE, ANIM_HYPNOSIS, HypnosisUsers
+	anim_variant OCTAZOOKA_MIRROR_SHOT, ANIM_MIRROR_SHOT, MirrorShotUsers
+	anim_variant OCTAZOOKA_MIRROR_SHOT, ANIM_THROAT_CHOP, ThroatChopUsers
+	anim_variant SEISMIC_TOSS_NIGHT_SHADE, ANIM_NIGHT_SHADE, NightShadeUsers
+	anim_variant FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST, ANIM_METEOR_SHOWER, MeteorShowerUsers
+	anim_variant FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST, ANIM_BOOMBURST, BoomburstUsers
+	anim_variant LEECH_LIFE_HORN_LEECH_BITTER_BLADE, ANIM_HORN_LEECH, HornLeechUsers
+	anim_variant LEECH_LIFE_HORN_LEECH_BITTER_BLADE, ANIM_BITTER_BLADE, BitterBladeUsers
+	anim_variant LEECH_LIFE_HORN_LEECH_BITTER_BLADE, ANIM_DRUM_BEATING, DrumBeatingUsers
+	anim_variant HYDRO_PUMP_ARMOR_CANNON, ANIM_ARMOR_CANNON, ArmorCannonUsers
+	anim_variant HYDRO_PUMP_ARMOR_CANNON, ANIM_EERIE_SPELL, EerieSpellUsers
+	anim_variant BONEMERANG_DRAGON_DARTS, ANIM_DRAGON_DARTS, DragonDartsUsers
+	anim_variant DRAGON_PULSE_POLLEN_PUFF, ANIM_POLLEN_PUFF, PollenPuffUsers
+	anim_variant STEEL_WING_PSYSHIELD_BASH, ANIM_PSYSHIELD_BASH, PsyshieldBashUsers
+	anim_variant FLAME_CHARGE_ESPER_WING, ANIM_ESPER_WING, EsperWingUsers
+	anim_variant FLAME_CHARGE_ESPER_WING, ANIM_TRAILBLAZE, TrailblazeUsers
+	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_LEAF_BLADE, LeafBladeUsers
+	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_METEOR_MASH, MeteorMashUsers
+	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_RAGING_BULL, RagingBullUsers
+	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_PLASMA_FISTS, PlasmaFistsUsers
+	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_RAGING_BULL_FIGHTING, RagingBullFightingUsers
+	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_RAGING_BULL_FIRE, RagingBullFireUsers
+	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_RAGING_BULL_WATER, RagingBullWaterUsers
+	anim_variant AGILITY_ROCK_POLISH, ANIM_ROCK_POLISH, RockPolishUsers
+	anim_variant DOUBLE_SLAP_PIN_MISSILE, ANIM_PIN_MISSILE, PinMissileUsers
+	anim_variant DOUBLE_SLAP_PIN_MISSILE, ANIM_TAIL_SLAP, TailSlapUsers
+	anim_variant SMOKESCREEN_FLASH, ANIM_FLASH, FlashUsers
+	anim_variant SING_HYPNOSIS_SPORE, ANIM_SPORE, SporeUsers
+	anim_variant SING_HYPNOSIS_SPORE, ANIM_GRASSWHISTLE, GrassWhistleUsers
+	anim_variant BARRIER_IRON_DEFENSE_ACID_ARMOR, ANIM_IRON_DEFENSE, IronDefenseUsers
+	anim_variant BARRIER_IRON_DEFENSE_ACID_ARMOR, ANIM_ACID_ARMOR, AcidArmorUsers
+	anim_variant BARRIER_IRON_DEFENSE_ACID_ARMOR, ANIM_COTTON_GUARD, CottonGuardUsers
+	anim_variant OVERHEAT_LEAF_DRACO, ANIM_DRACO_METEOR, DracoMeteorUsers
+	anim_variant OVERHEAT_LEAF_DRACO, ANIM_LEAF_STORM, LeafStormUsers
+	anim_variant THUNDER_WAVE_GLARE_STUN_SPORE, ANIM_GLARE, GlareUsers
+	anim_variant THUNDER_WAVE_GLARE_STUN_SPORE, ANIM_STUN_SPORE, StunSporeUsers
+	anim_variant TACKLE_SCRATCH, ANIM_SCRATCH, ScratchUsers
+	anim_variant TACKLE_SCRATCH, ANIM_POUND, PoundUsers
+	anim_variant DEFENSE_CURL_WITHDRAW_HARDEN, ANIM_WITHDRAW, WithdrawUsers
+	anim_variant DEFENSE_CURL_WITHDRAW_HARDEN, ANIM_HARDEN, HardenUsers
+	anim_variant SUNNY_DAY, ANIM_TWILIGHT, TwilightNightUsers
+	db 0 ; end

@@ -71,7 +71,7 @@
 	const HYPER_BEAM    ; $3f
 	const PECK          ; $40 (Branch Poke for BranchPokeUsers)
 	const DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; $41 (Leaf Blade, Meteor Mash, Raging Bull or Plasma Fists for some Pokemon)
-	const CLOSE_COMBAT  ; $42
+	const CLOSE_COMBAT  ; $42 (Glaive Rush for GlaiveRushUsers)
 	const LOW_KICK      ; $43
 	const COUNTER       ; $44
 	const SEISMIC_TOSS_NIGHT_SHADE  ; $45
@@ -100,12 +100,12 @@
 	const TOXIC         ; $5c
 	const CONFUSION     ; $5d
 	const PSYCHIC_M     ; $5e
-	const INFERNAL_PARADE_BITTER_MALICE ; $5f
+	const INFERNAL_PARADE_BITTER_MALICE ; $5f (Barb Barrage for BarbBarrageUsers)
 	const HONE_CLAWS    ; $60
 	const AGILITY_ROCK_POLISH       ; $61
 	const QUICK_ATTACK  ; $62
-	const RAGE          ; $63 (Kowtow Cleave for KowtowCleaveUsers)
-	const TELEPORT      ; $64
+	const RAGE          ; $63 (Kowtow Cleave for KowtowCleaveUsers, Darkest Lariat for DarkestLariatUsers)
+	const TELEPORT      ; $64 (Parting Shot, Coaching or Chilly Reception for some Pokemon)
 	const STICKY_WEB    ; $65 (was a free slot; Night Shade is now SEISMIC_TOSS_NIGHT_SHADE for Night Shade users)
 	const DRAGON_PULSE_POLLEN_PUFF  ; $66
 	const SCREECH       ; $67
@@ -170,7 +170,7 @@
 	const SUPER_FANG    ; $a2
 	const SLASH         ; $a3
 	const SUBSTITUTE    ; $a4
-	const GIGA_IMPACT   ; $a5
+	const GIGA_IMPACT   ; $a5 (Hyper Drill for HyperDrillUsers)
 	const SKETCH        ; $a6
 	const DRAIN_PUNCH   ; $a7
 	const THIEF         ; $a8
@@ -418,6 +418,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_LAUGHING_GAS       ; (Bubble Beam move ID, Laughing Gas users)
 	const ANIM_REGAL_SHIELD_BREAK ; Regal Shield's barrier taking a hit
 	const ANIM_COACHING           ; (Teleport move ID, Coaching users)
+	const ANIM_CHILLY_RECEPTION   ; (Teleport move ID, Chilly Reception users)
 	const ANIM_STUN_SPORE         ; (Thunder Wave move ID, Stun Spore users)
 	const ANIM_PIN_MISSILE        ; (Double Slap move ID, Pin Missile users)
 	const ANIM_TAIL_SLAP          ; (Double Slap move ID, Tail Slap users)
@@ -436,10 +437,14 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SONIC_BOOM         ; (Dragon Rage move ID, Sonic Boom users)
 	const ANIM_PSYWAVE            ; (Dragon Rage move ID, Psywave users)
 	const ANIM_PSYCHIC_FANGS      ; (Psycho Cut move ID, Psychic Fangs users)
+	const ANIM_GLAIVE_RUSH        ; (Close Combat move ID, Glaive Rush users)
+	const ANIM_DARKEST_LARIAT     ; (Rage move ID, Darkest Lariat users)
 	const ANIM_ASTONISH           ; (Mega Drain move ID, Astonish users)
 	const ANIM_BRANCH_POKE        ; (Peck move ID, Branch Poke users)
+	const ANIM_HYPER_DRILL        ; (Giga Impact move ID, Hyper Drill users)
 	const ANIM_POUND              ; (Tackle move ID, Pound users)
 	const ANIM_TRIPLE_KICK        ; (Double Kick move ID, Triple Kick users)
+	const ANIM_BARB_BARRAGE       ; (Infernal Parade move ID, Barb Barrage users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10d
