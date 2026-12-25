@@ -844,9 +844,9 @@ BattleAnim3_VikingCleave:
 	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_METALLIC
 	anim_2gfx ANIM_GFX_LONGSWORD, ANIM_GFX_SHINE
 	anim_sound 0, 0, SFX_SHINE
-	anim_obj ANIM_OBJ_LONGSWORD, 72, 76, LONGSWORD_FRAME
+	anim_obj ANIM_OBJ_LONGSWORD, 72, 82, LONGSWORD_FRAME
 	anim_wait 12
-	anim_obj ANIM_OBJ_LONGSWORD_GLINT, 72, 52, $0
+	anim_obj ANIM_OBJ_LONGSWORD_GLINT, 72, 63, $0
 	anim_wait 32
 	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_DEFAULT
 	anim_clearobjs
