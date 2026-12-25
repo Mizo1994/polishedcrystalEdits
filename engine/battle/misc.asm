@@ -96,7 +96,7 @@ _CheckContactMove::
 	farcall CheckUserIsDrumBeatingUser
 	ret c
 	ld a, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	jmp .not_shadow_bone
+	jr .not_shadow_bone
 .not_leech_life
 	cp DRAINING_KISS
 	jr nz, .not_draining_kiss
@@ -124,15 +124,6 @@ _CheckContactMove::
 	ld a, MEGA_DRAIN
 	jr .not_shadow_bone
 .not_mega_drain
-	cp POISON_STING
-	jr nz, .not_poison_sting
-	; Poison Tail (Poison Sting's slot for PoisonTailUsers) makes contact
-	farcall CheckUserIsPoisonTailUser
-	ccf
-	ret nc
-	ld a, POISON_STING
-	jr .not_shadow_bone
-.not_poison_sting
 	cp PSYCHO_CUT
 	jr nz, .not_psycho_cut
 	; Psychic Fangs (Psycho Cut's slot for PsychicFangsUsers) makes contact

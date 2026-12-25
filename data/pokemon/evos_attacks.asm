@@ -610,9 +610,10 @@ endc
 	evo_data EVOLVE_LEVEL, 22, ARBOK, NO_FORM ; preserve pre-evo form
 	learnset 1, WRAP
 	learnset 1, LEER
-	learnset 4, POISON_STING ; Poison Tail
+	learnset 4, POISON_STING
 	learnset 7, POISONPOWDER_POISON_GAS ; Poison Gas (non-canon level-up)
 	learnset 9, BITE
+	learnset 10, KARATE_CHOP ; Poison Tail
 	learnset 12, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 14, FIRE_SPIN_INFESTATION ; new move
 	learnset 17, SCREECH
@@ -635,9 +636,10 @@ endc
 	learnset 1, WRAP
 	learnset 1, LEER
 	learnset 1, CRUNCH ; evolution move
-	learnset 4, POISON_STING ; Poison Tail
+	learnset 4, POISON_STING
 	learnset 7, POISONPOWDER_POISON_GAS ; Poison Gas (non-canon level-up)
 	learnset 9, BITE
+	learnset 10, KARATE_CHOP ; Poison Tail
 	learnset 12, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 14, FIRE_SPIN_INFESTATION ; new move
 	learnset 17, SCREECH
@@ -838,6 +840,7 @@ endc
 	learnset 7, LEER ; Tail Whip → similar move
 	learnset 9, DOUBLE_KICK
 	learnset 13, POISON_STING
+	learnset 16, KARATE_CHOP ; Poison Tail
 	learnset 19, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes → similar move
 	learnset 21, BITE
 	learnset 25, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Helping Hand → event move
@@ -860,6 +863,7 @@ endc
 	learnset 7, LEER ; Tail Whip → similar move
 	learnset 9, DOUBLE_KICK
 	learnset 13, POISON_STING
+	learnset 16, KARATE_CHOP ; Poison Tail
 	learnset 20, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes → similar move
 	learnset 23, BITE
 	learnset 28, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Helping Hand → event move
@@ -885,6 +889,7 @@ endc
 	learnset 1, POISON_STING
 	learnset 1, TAUNT
 	learnset 1, CAPTIVATE ; pre-evolution move
+	learnset 1, KARATE_CHOP ; Poison Tail
 	learnset 23, OUTRAGE ; Chip Away → HGSS tutor move
 	learnset 31, VENOSHOCK
 	learnset 35, BODY_SLAM
@@ -904,6 +909,7 @@ endc
 	learnset 7, FOCUS_ENERGY
 	learnset 9, DOUBLE_KICK
 	learnset 13, POISON_STING
+	learnset 16, KARATE_CHOP ; Poison Tail
 	learnset 19, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar move
 	learnset 21, HEADBUTT
 	learnset 25, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Helping Hand → event move
@@ -925,6 +931,7 @@ endc
 	learnset 7, FOCUS_ENERGY
 	learnset 9, DOUBLE_KICK
 	learnset 13, POISON_STING
+	learnset 16, KARATE_CHOP ; Poison Tail
 	learnset 20, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar move
 	learnset 23, HEADBUTT
 	learnset 28, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Helping Hand → event move
@@ -948,6 +955,7 @@ endc
 	learnset 1, POISON_STING
 	learnset 1, TAUNT
 	learnset 1, CAPTIVATE ; pre-evolution move
+	learnset 1, KARATE_CHOP ; Poison Tail
 	learnset 23, OUTRAGE ; Chip Away → HGSS tutor move
 	learnset 31, DRILL_RUN
 	learnset 35, THRASH
@@ -5750,6 +5758,7 @@ endc
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 5, TACKLE_SCRATCH
 	learnset 9, POISON_STING ; Poison Tail → similar move
+	learnset 12, KARATE_CHOP ; Poison Tail
 	learnset 15, HEADBUTT ; Slam → tutor move
 	learnset 19, FRESH_SNACK_RECOVER ; Mud Bomb → egg move
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
@@ -6059,6 +6068,7 @@ endc
 	learnset 8, PURSUIT
 	learnset 11, SCREECH
 	learnset 13, MUD_SLAP_TWIN_BEAM
+	learnset 14, KARATE_CHOP ; Poison Tail
 	learnset 16, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Yawn → event move (Fury Attack)
 	learnset 18, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 21, BODY_SLAM
@@ -6087,6 +6097,7 @@ endc
 	learnset 7, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 10, QUICK_ATTACK ; Knock Off → Quick Attack
 	learnset 13, WING_ATTACK ; Quick Attack → egg move
+	learnset 14, KARATE_CHOP ; Poison Tail
 	learnset 16, BUG_BITE ; Fury Cutter → similar move
 	learnset 19, FEINT_ATTACK
 	learnset 22, ACROBATICS
@@ -6112,6 +6123,7 @@ endc
 	learnset 7, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 10, QUICK_ATTACK ; Knock Off → Quick Attack
 	learnset 13, WING_ATTACK ; Quick Attack → egg move
+	learnset 14, KARATE_CHOP ; Poison Tail
 	learnset 16, BUG_BITE ; Fury Cutter → similar move
 	learnset 19, FEINT_ATTACK
 	learnset 22, ACROBATICS
@@ -8153,6 +8165,7 @@ endc
 	learnset 8, PURSUIT
 	learnset 11, SCREECH
 	learnset 13, MUD_SLAP_TWIN_BEAM
+	learnset 14, KARATE_CHOP ; Poison Tail
 	learnset 16, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Yawn → event move (Fury Attack)
 	learnset 18, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	learnset 21, BODY_SLAM
@@ -8182,6 +8195,7 @@ endc
 	learnset 1, LEER ; Tail Whip → similar move
 	learnset 5, TACKLE_SCRATCH
 	learnset 9, POISON_STING ; Poison Tail → similar move
+	learnset 12, KARATE_CHOP ; Poison Tail
 	learnset 15, HEADBUTT ; Slam → tutor move
 	learnset 19, FRESH_SNACK_RECOVER ; Mud Bomb → egg move
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
@@ -10685,6 +10699,7 @@ endc
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, PURSUIT
 	learnset 15, PROTECT
+	learnset 17, KARATE_CHOP ; Poison Tail
 	learnset 19, POISON_FANG
 	learnset 22, BUG_BITE
 	learnset 24, POISONPOWDER_POISON_GAS ; Toxic Thread
@@ -10705,6 +10720,7 @@ endc
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, PURSUIT
 	learnset 15, PROTECT
+	learnset 17, KARATE_CHOP ; Poison Tail
 	learnset 19, POISON_FANG
 	learnset 21, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 22, BUG_BITE
@@ -10727,6 +10743,7 @@ endc
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, PURSUIT
 	learnset 15, PROTECT
+	learnset 17, KARATE_CHOP ; Poison Tail
 	learnset 19, POISON_FANG
 	learnset 22, BUG_BITE
 	learnset 24, POISONPOWDER_POISON_GAS ; Toxic Thread
@@ -11695,6 +11712,7 @@ endc
 	learnset 12, GROWL
 	learnset 15, ACID
 	learnset 19, DRAGON_RAGE
+	learnset 21, KARATE_CHOP ; Poison Tail
 	learnset 23, WATER_PULSE
 	learnset 25, TOXIC_SPIKES
 	learnset 28, DOUBLE_TEAM
@@ -11715,6 +11733,7 @@ endc
 	learnset 12, GROWL
 	learnset 15, ACID
 	learnset 19, DRAGON_RAGE
+	learnset 21, KARATE_CHOP ; Poison Tail
 	learnset 23, WATER_PULSE
 	learnset 25, TOXIC_SPIKES
 	learnset 28, DOUBLE_TEAM
@@ -12076,7 +12095,8 @@ endc
 	learnset 1, FELL_STINGER
 	learnset 4, BITE
 	learnset 7, LICK
-	learnset 10, POISON_STING ; Poison Tail
+	learnset 10, POISON_STING
+	learnset 11, KARATE_CHOP ; Poison Tail
 	learnset 13, SCREECH
 	learnset 16, VENOSHOCK
 	learnset 19, THUNDER_WAVE_GLARE_STUN_SPORE

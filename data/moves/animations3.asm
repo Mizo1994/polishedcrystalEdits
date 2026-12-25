@@ -2,7 +2,7 @@
 ; only anim_call animations in this file.
 
 BattleAnim3_PoisonTail:
-	; Poison Sting's slot for Poison Tail users: the user sways and cracks its tail
+	; Karate Chop's slot for Poison Tail users: the user sways and cracks its tail
 	; across the target, wraps it in purple coils, and squeezes poison into it
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_PURPLE
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE

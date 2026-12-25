@@ -750,6 +750,8 @@ AdjustBattleMoveType:
 	dw .Astonish
 	db PECK
 	dw .BranchPoke
+	db KARATE_CHOP
+	dw .PoisonTail
 	db 0
 
 .PartnerMove:
@@ -1376,6 +1378,16 @@ AdjustBattleMoveType:
 	lb de, EFFECT_FLINCH_HIT, 30
 	jp .SetEffect
 
+.PoisonTail:
+; Karate Chop's slot used as Poison Tail: a bit weaker, with a 30% chance to poison.
+; It isn't more likely to be a critical hit (see CheckHighCritMove).
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], POISON_TAIL_POWER
+	lb de, EFFECT_POISON_HIT, 30
+	jp .SetEffect
+
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
 ; critical hit (see AddHighCritStages). Preserves de.
@@ -1914,6 +1926,9 @@ MoveStatVariants:
 	db PECK
 	dw BranchPokeUsers
 	db GRASS, 0
+	db KARATE_CHOP
+	dw PoisonTailUsers
+	db POISON, 0
 	db 0
 
 GetMoveVariantStats::
@@ -2278,7 +2293,7 @@ CheckHighCritMove::
 ; does only as Twin Beam; Icicle Crash's slot does only as Blaze Kick;
 ; Acid's slot does only as Air Cutter; Flamethrower's slot does only as Freeze-Dry;
 ; Ceaseless Edge's slot does, except as Focus Punch; Psycho Cut's slot does, except
-; as Psychic Fangs.
+; as Psychic Fangs; Karate Chop's slot does, except as Poison Tail.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp FLAME_CHARGE_ESPER_WING
@@ -2319,6 +2334,12 @@ CheckHighCritMove::
 	ccf
 	ret
 .not_psycho_cut
+	cp KARATE_CHOP
+	jr nz, .not_karate_chop
+	call CheckUserIsPoisonTailUser
+	ccf
+	ret
+.not_karate_chop
 	cp CEASELESS_EDGE_STONE_AXE
 	jr nz, .not_ceaseless_edge
 	call CheckUserIsFocusPunchUser
@@ -3125,137 +3146,28 @@ GetTempMonMovePower::
 	push de
 	push bc
 	call GetTempMonMoveVariant
-	jp nc, .base
+	jr nc, .base
 	ld a, [wCurMove]
-	cp FAKE_OUT
-	ld b, FIRST_IMPRESSION_POWER
-	jp z, .variant
-	cp FOUL_PLAY
-	ld b, BODY_PRESS_POWER
-	jp z, .variant
-	cp BUG_BITE
-	ld b, FLIP_TURN_POWER
-	jp z, .variant
-	cp FEINT_ATTACK
-	ld b, FLOWER_TRICK_POWER
-	jp z, .variant
-	cp RAGE
-	ld b, KOWTOW_CLEAVE_POWER
-	jp z, .variant
-	cp ICICLE_SPEAR
-	ld b, WATER_SHURIKEN_POWER
-	jp z, .variant
-	cp DOUBLE_SLAP_PIN_MISSILE
-	jr z, .double_slap
-	cp ACID
-	ld b, AIR_CUTTER_POWER
-	jp z, .variant
-	cp PSYSHOCK
-	ld b, NIGHT_DAZE_POWER
-	jp z, .variant
-	cp DRAINING_KISS
-	ld b, STORM_FRONT_POWER
-	jp z, .variant
-	cp BUBBLE_BEAM
-	ld b, LAUGHING_GAS_POWER
-	jp z, .variant
-	cp MOONBLAST
-	ld b, BOIL_POWER
-	jp z, .variant
-	cp FLAMETHROWER
-	ld b, FREEZE_DRY_POWER
-	jp z, .variant
-	cp DREAM_EATER
-	ld b, CRYSTAL_BOLT_POWER
-	jp z, .variant
-	cp DRAGON_RAGE
-	jr z, .dragon_rage
-	cp MEGA_DRAIN
-	jr z, .mega_drain
-	cp EXTRASENSORY
-	jr z, .extrasensory
-	cp HYDRO_PUMP_ARMOR_CANNON
-	jr z, .hydro_pump
-	cp PETAL_DANCE_AEROBLAST
-	jr z, .petal_dance
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jr z, .crabhammer
-	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
-	jr z, .drill_peck
-	cp OCTAZOOKA_MIRROR_SHOT
-	jr z, .octazooka
-	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
-	jr z, .gigaton_power
-	cp MYSTIC_FIRE
-	jr z, .mystic_fire
-	cp CEASELESS_EDGE_STONE_AXE
-	jr nz, .base
-	ld a, d
-	cp FIGHTING ; Stone Axe is as strong as Ceaseless Edge
-	ld b, FOCUS_PUNCH_POWER
-	jr z, .variant
-	jr .base
-.mega_drain
-	ld a, d
-	cp GHOST ; Bouncy Bubble is as strong as Mega Drain
-	ld b, ASTONISH_POWER
-	jr z, .variant
-	jr .base
-.dragon_rage
-	ld a, d
-	cp PSYCHIC
-	ld b, PSYWAVE_POWER
-	jr z, .variant
-	ld b, SONIC_BOOM_POWER
-	jr .variant
-.double_slap
-	ld a, d
-	and a ; cp NORMAL ; Pin Missile is as strong as Double Slap
-	ld b, TAIL_SLAP_POWER
-	jr z, .variant
-	jr .base
-.extrasensory
-	ld a, d
-	cp POISON ; Glitzy Glow is as strong as Extrasensory
-	ld b, STEEL_EATER_POWER
-	jr z, .variant
-	jr .base
-.hydro_pump
-	ld a, d
-	cp PSYCHIC ; Armor Cannon is as strong as Hydro Pump
-	ld b, EERIE_SPELL_POWER
-	jr z, .variant
-	jr .base
-.octazooka
-	ld a, d
-	cp DARK ; Mirror Shot is as strong as Octazooka
-	ld b, THROAT_CHOP_POWER
-	jr z, .variant
-	jr .base
-.gigaton_power
-	ld a, d
-	and a ; cp NORMAL ; the other variants are as strong as Gigaton Hammer
-	ld b, BLOOD_MOON_POWER
-	jr z, .variant
-	jr .base
-.mystic_fire
-	ld a, d
-	cp ELECTRIC ; Spirit Break is as strong as Mystic Fire
-	ld b, ELECTROWEB_POWER
-	jr z, .variant
-	jr .base
-.drill_peck
-	ld a, d
-	cp ELECTRIC ; the other variants are as strong as Drill Peck
-	ld b, PLASMA_FISTS_POWER
-	jr z, .variant
-	jr .base
-.petal_dance
-	ld a, d
-	cp FIRE ; Aeroblast is as strong as Petal Dance
-	ld b, HEAT_WAVE_POWER
-	jr z, .variant
-	jr .base
+	ld b, a
+	ld hl, .VariantPowers
+.loop
+	ld a, [hli]
+	and a
+	jr z, .base
+	cp b
+	ld a, [hli]
+	ld c, [hl]
+	inc hl
+	jr nz, .loop
+	cp -1
+	jr z, .listed
+	cp d
+	jr nz, .loop
+.listed
+	ld a, c
+	jr .done
 .crabhammer
 	; the other variants are as strong as Crabhammer
 	ld a, [wTempMonSpecies]
@@ -3264,19 +3176,47 @@ GetTempMonMovePower::
 	ld b, a
 	ld hl, ShackleShotUsers
 	call GetSpeciesAndFormIndexFromHL
-	ld b, SHACKLE_SHOT_POWER
-	jr c, .variant
+	ld a, SHACKLE_SHOT_POWER
+	jr c, .done
 .base
 	ld hl, Moves + MOVE_POWER
 	call GetCurMoveProperty
-	jr .done
-.variant
-	ld a, b
 .done
 	pop bc
 	pop de
 	pop hl
 	ret
+
+.VariantPowers:
+; move, type of the variant (-1 for any), power
+; Variants that aren't here are as strong as the move itself.
+	db FAKE_OUT, -1, FIRST_IMPRESSION_POWER
+	db FOUL_PLAY, -1, BODY_PRESS_POWER
+	db BUG_BITE, -1, FLIP_TURN_POWER
+	db FEINT_ATTACK, -1, FLOWER_TRICK_POWER
+	db RAGE, -1, KOWTOW_CLEAVE_POWER
+	db ICICLE_SPEAR, -1, WATER_SHURIKEN_POWER
+	db ACID, -1, AIR_CUTTER_POWER
+	db PSYSHOCK, -1, NIGHT_DAZE_POWER
+	db DRAINING_KISS, -1, STORM_FRONT_POWER
+	db BUBBLE_BEAM, -1, LAUGHING_GAS_POWER
+	db MOONBLAST, -1, BOIL_POWER
+	db FLAMETHROWER, -1, FREEZE_DRY_POWER
+	db DREAM_EATER, -1, CRYSTAL_BOLT_POWER
+	db KARATE_CHOP, -1, POISON_TAIL_POWER
+	db DOUBLE_SLAP_PIN_MISSILE, NORMAL, TAIL_SLAP_POWER
+	db DRAGON_RAGE, PSYCHIC, PSYWAVE_POWER
+	db DRAGON_RAGE, -1, SONIC_BOOM_POWER
+	db MEGA_DRAIN, GHOST, ASTONISH_POWER
+	db EXTRASENSORY, POISON, STEEL_EATER_POWER
+	db HYDRO_PUMP_ARMOR_CANNON, PSYCHIC, EERIE_SPELL_POWER
+	db PETAL_DANCE_AEROBLAST, FIRE, HEAT_WAVE_POWER
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ELECTRIC, PLASMA_FISTS_POWER
+	db OCTAZOOKA_MIRROR_SHOT, DARK, THROAT_CHOP_POWER
+	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, NORMAL, BLOOD_MOON_POWER
+	db MYSTIC_FIRE, ELECTRIC, ELECTROWEB_POWER
+	db CEASELESS_EDGE_STONE_AXE, FIGHTING, FOCUS_PUNCH_POWER
+	db 0
 
 GetOpponentSpeciesForm:
 ; output: c = species, b = form of the opponent of the current turn
@@ -3702,7 +3642,7 @@ MoveNameVariants:
 	dw AstonishUsers, .Astonish
 	db PECK
 	dw BranchPokeUsers, .BranchPoke
-	db POISON_STING
+	db KARATE_CHOP
 	dw PoisonTailUsers, .PoisonTail
 	db 0
 
@@ -4412,8 +4352,8 @@ GetPeckFormIndex::
 	ld hl, BranchPokeUsers
 	jmp GetListMovesFormIndex
 
-GetPoisonStingFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Poison Sting, 1 Poison Tail.
+GetKarateChopFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Karate Chop, 1 Poison Tail.
 	ld hl, PoisonTailUsers
 	jmp GetListMovesFormIndex
 
@@ -4856,7 +4796,7 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_BRANCH_POKE
 	ld hl, BranchPokeUsers
 	jp z, .check_species_list
-	cp POISON_STING
+	cp KARATE_CHOP
 	ld de, ANIM_POISON_TAIL
 	ld hl, PoisonTailUsers
 	jp z, .check_species_list
