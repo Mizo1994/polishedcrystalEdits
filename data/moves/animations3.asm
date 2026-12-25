@@ -20,6 +20,7 @@ BattleAnim3_PoisonTail:
 	anim_wait 5
 	anim_incobj 1
 	anim_wait 1
+	anim_obp0 $a4 ; the poison is purple instead of black
 .loop
 	anim_sound 0, 1, SFX_TOXIC
 	anim_obj ANIM_OBJ_SLUDGE, 132, 72, $0

@@ -667,8 +667,8 @@ FellStingerBoost:
 	; Don't run if battle is over
 	farcall CheckAnyOtherAliveOpponentMons
 	ret z
-	ld b, $30 | ATTACK
-	xor a
+	ld b, $20 | ATTACK ; $20 is 3 stages
+	ld a, STAT_SILENT ; don't play the move's animation again
 	farjp _ForceRaiseStat
 
 UserFaintAbilities:
