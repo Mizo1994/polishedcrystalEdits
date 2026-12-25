@@ -1841,9 +1841,7 @@ BattleBGEffect_SpinMon:
 	dec d ; this frame is part of the turn
 	; the turn after it is a frame shorter, down to the minimum
 	cp SPIN_MON_MIN_FRAMES + 1
-	jr c, .got_next
-	dec a
-.got_next
+	adc -1 ; dec a if not carry
 	swap a
 	or d
 	ld [hl], a
