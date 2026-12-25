@@ -1880,6 +1880,11 @@ FlatterDescription:
 	next "sharply ups Sp.Atk"
 	done
 
+FairyDustDescription:
+	text "Random status on"
+	next "foe. Switches out."
+	done
+
 ChillyReceptionDescription:
 	text "Starts hail, then"
 	next "switches out."
