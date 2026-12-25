@@ -16,6 +16,9 @@ BattleCommand_grudge:
 BattleCommand_seance:
 	farjp SeanceEffect
 
+BattleCommand_myceliumtrap:
+	farjp MyceliumTrapEffect
+
 BattleCommand_strengthsap:
 	farjp StrengthSapEffect
 

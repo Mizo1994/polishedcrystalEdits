@@ -1263,6 +1263,105 @@ BattleAnim3_GravelStorm:
 	anim_wait 32
 	anim_ret
 
+BattleAnim3_MyceliumTrap:
+	; Sticky Web's slot for Mycelium Trap users: mushrooms are thrown at the target's
+	; feet, where they pulse and give off spores, and then they absorb its HP
+	anim_3gfx ANIM_GFX_TRAP_MUSHROOM, ANIM_GFX_CHARGE, ANIM_GFX_POWDER
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SEANCE_DRAIN
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_SEANCE_DRAIN
+	anim_sound 16, 2, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_TRAP_MUSHROOM_THROWN, 48, 88, $20
+	anim_wait 8
+	anim_sound 16, 2, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_TRAP_MUSHROOM_THROWN, 48, 88, $30
+	anim_wait 8
+	anim_sound 16, 2, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_TRAP_MUSHROOM_THROWN, 48, 88, $28
+	anim_wait 40
+	anim_sound 0, 1, SFX_SWEET_SCENT_2
+	anim_obj ANIM_OBJ_TRAP_SPORES, 132, 64, $35
+	anim_obj ANIM_OBJ_TRAP_SPORES, 132, 64, $2b
+	anim_obj ANIM_OBJ_TRAP_SPORES, 132, 64, $39
+	anim_obj ANIM_OBJ_TRAP_SPORES, 132, 64, $27
+	anim_wait 40
+	anim_call BattleAnimSub3_MushroomAbsorb
+	anim_wait 32
+	anim_ret
+
+BattleAnim3_MyceliumTrapAbsorb:
+	; Mycelium Trap absorbing HP: the mushrooms at the feet of the target of this
+	; animation send its HP over to the other side
+	anim_2gfx ANIM_GFX_TRAP_MUSHROOM, ANIM_GFX_CHARGE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SEANCE_DRAIN
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_SEANCE_DRAIN
+	anim_sound 0, 1, SFX_SWEET_SCENT_2
+	anim_obj ANIM_OBJ_TRAP_MUSHROOM, 112, 68, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_TRAP_MUSHROOM, 152, 68, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_TRAP_MUSHROOM, 132, 72, $0
+	anim_wait 16
+	anim_call BattleAnimSub3_MushroomAbsorb
+	anim_wait 32
+	anim_ret
+
+BattleAnimSub3_MushroomAbsorb:
+.loop
+	anim_sound 6, 3, SFX_WATER_GUN
+	anim_obj ANIM_OBJ_ABSORB, 128, 48, $2
+	anim_wait 8
+	anim_sound 6, 3, SFX_WATER_GUN
+	anim_obj ANIM_OBJ_ABSORB, 136, 64, $3
+	anim_wait 8
+	anim_loop 3, .loop
+	anim_ret
+
+BattleAnim3_Pluck:
+	; Bug Bite's slot for Pluck users: the same flurry as Bug Bite, then feathers and
+	; debris burst loose from the target
+	anim_2gfx ANIM_GFX_ROCKS, ANIM_GFX_HIT
+	; keep the user in place as objects, since it shares lines with the target
+	anim_battlergfx_2row
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $1, $0
+	anim_wait 6
+.loop
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+	anim_sound 0, 1, SFX_BITE
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 140, 44, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $5c
+	anim_wait 4
+	anim_sound 0, 1, SFX_BITE
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 124, 60, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $d0
+	anim_wait 4
+	anim_sound 0, 1, SFX_BITE
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 140, 60, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $e8
+	anim_wait 4
+	anim_sound 0, 1, SFX_BITE
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 124, 44, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $50
+	anim_wait 4
+	anim_loop 3, .loop
+	anim_wait 6
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
+	anim_wait 4
+	anim_clearobjs
+	anim_wait 1
+	; loading all three graphics at once would overwrite the font
+	anim_2gfx ANIM_GFX_ROCKS, ANIM_GFX_MISC
+	anim_sound 0, 1, SFX_BITE
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $d0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $50
+	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $26
+	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $3a
+	anim_wait 4
+	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $20
+	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $0
+	anim_wait 48
+
 BattleAnim3_BanefulBunker:
 	; Minimize's slot for Baneful Bunker users: a poison purple shield closes around the
 	; user, venomous spines spring out of it towards the target and poison bubbles up

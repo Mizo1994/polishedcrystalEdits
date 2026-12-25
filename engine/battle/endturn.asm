@@ -30,6 +30,9 @@ HandleBetweenTurnEffects:
 	call HandleSeance
 	call CheckFaint
 	ret c
+	farcall HandleMyceliumTrap
+	call CheckFaint
+	ret c
 	call HandlePoison
 	call CheckFaint
 	ret c
@@ -642,7 +645,7 @@ HandleSeance:
 	ld hl, wEnemySeanceCount
 .got_side
 	ld a, [hl]
-	and a
+	and SIDE_SEANCE
 	ret z
 	dec [hl]
 	push af

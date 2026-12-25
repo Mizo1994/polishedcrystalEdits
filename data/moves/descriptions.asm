@@ -1512,6 +1512,11 @@ ShellSmashDescription:
 	next "raises offenses."
 	done
 
+PluckDescription:
+	text "Pecks the foe and"
+	next "eats a held Berry."
+	done
+
 BugBiteDescription:
 	text "Bites the foe and"
 	next "eats a held Berry."
@@ -1980,6 +1985,9 @@ SeanceDescription:
 	next "foe for 5 turns."
 	done
 
+MyceliumTrapDescription:
+	text "Mushrooms drain 30"
+	next "HP for 5 turns."
 BanefulBunkerDescription:
 	text "Evades attacks. A"
 	next "touch poisons foe."

@@ -2,6 +2,20 @@ BattleCommand_bugbite:
 	call ReadMoveScriptByte
 	ld b, a
 
+	; The first pass runs before the damage, so it sees a Substitute that this
+	; move is about to break. It marks the Berry as about to be eaten only if
+	; nothing protects it, and the second pass relies on that.
+	and a
+	jr z, .first_pass
+	ld a, BATTLE_VARS_SUBSTATUS4_OPP
+	call GetBattleVar
+	bit SUBSTATUS_PENDING_ITEMLOSS, a
+	ret z
+	jr .check_berry
+.first_pass
+	call CheckSubstituteOpp
+	ret nz
+.check_berry
 	; these abilities prevent us from eating it
 	call GetOpponentIgnorableAbility
 	cp UNNERVE
