@@ -1,6 +1,10 @@
 ; Pikachu Belle uses black, yellow and blue, which leaves no room for its red
-; cheeks. In battle, the tiles with its cheeks use the text palette instead,
-; whose middle two colors are otherwise unused. Elsewhere, its cheeks are black.
+; cheeks and gray hood. In battle, the hood tiles use the text palette instead,
+; whose middle two colors are otherwise unused. The cheek tiles use the palette
+; of the gender icons and exp bar, which already has red, with yellow in place
+; of blue. So the exp bar and the male icon are yellow while Belle is in battle.
+; On other screens, the hood is dotted, and the cheeks are red if a palette can
+; be borrowed, or black.
 
 ; Female Eevee does the same for its flower, and the heart in its animation:
 ; its pics use brown and dark brown, and these tiles have no dark brown in them.
@@ -20,6 +24,42 @@ DEF BELLE_FRONT_CHEEKS_Y EQU 3
 DEF BELLE_FRONT_CHEEKS_WIDTH EQU 3
 DEF BELLE_BACK_CHEEK_X EQU 4
 DEF BELLE_BACK_CHEEK_Y EQU 4
+
+; Indexes in BelleBattleGFX. The cheek tiles have red as color 1 and the body
+; color as color 2. The substitute doll has its own versions of the cheek tiles,
+; which only use the body color.
+	const_def
+	const BELLEGFX_FRONT_HOOD_TOP
+	const BELLEGFX_FRONT_HOOD_LEFT
+	const BELLEGFX_FRONT_HOOD_RIGHT
+	const BELLEGFX_FRONT_HOOD_BOTTOM
+	const BELLEGFX_FRONT_CHEEKS
+	const_skip BELLE_FRONT_CHEEKS_WIDTH - 1
+	const BELLEGFX_BACK_HOOD_TOP
+	const BELLEGFX_BACK_HOOD_BOTTOM
+	const BELLEGFX_BACK_CHEEK
+	const BELLEGFX_SUBSTITUTE_FRONT
+	const_skip BELLE_FRONT_CHEEKS_WIDTH - 1
+	const BELLEGFX_SUBSTITUTE_BACK
+DEF NUM_BELLE_BATTLE_TILES EQU const_value
+
+MACRO load_belle_tile
+; tile in BelleBattleGFX, tile in vTiles2
+	ld de, BelleBattleGFX tile (\1)
+	ld hl, vTiles2 tile (\2)
+	lb bc, BANK(BelleBattleGFX), 1
+	call Get2bpp
+ENDM
+
+MACRO load_belle_front_tile
+; tile in BelleBattleGFX, x, y
+	load_belle_tile \1, (\2) * 7 + (\3)
+ENDM
+
+MACRO load_belle_back_tile
+; tile in BelleBattleGFX, x, y
+	load_belle_tile \1, $31 + (\2) * 6 + (\3)
+ENDM
 
 ; Position of the flower and heart within the 7x7 frontpic and the 6x6 backpic
 DEF EEVEE_FRONT_FLOWER_X EQU 4
@@ -91,7 +131,7 @@ MACRO load_primarina_tile
 	call Get2bpp
 ENDM
 
-LoadPrimarinaFrontStar:
+LoadPrimarinaFrontStar::
 ; Overwrite the star and nose tiles of the enemy frontpic if it's a Primarina
 ; that isn't shiny.
 	ld a, [wCurPartySpecies]
@@ -129,34 +169,39 @@ endr
 endr
 	ret
 
-LoadBelleFrontCheeks::
-; Overwrite the cheek tiles of the enemy frontpic if it's Pikachu Belle.
+LoadBelleBackCheek::
+; Overwrite the hood and cheek tiles of the player backpic if it's Pikachu Belle.
 	call CheckCurPartyMonBelle
-	jmp nz, LoadPrimarinaFrontStar
-	; The frontpic animation uses a copy of the pic in VRAM bank 1.
-	ld a, 1
-	ldh [rVBK], a
-	call .LoadTiles
-	xor a
-	ldh [rVBK], a
-	; fallthrough
-.LoadTiles:
+	jmp nz, LoadPrimarinaBackStar
+if !DEF(MONOCHROME)
+	call CheckPlayerBelle
+	ret nz
+	load_belle_back_tile BELLEGFX_BACK_CHEEK, BELLE_BACK_CHEEK_X, BELLE_BACK_CHEEK_Y
+	load_belle_back_tile BELLEGFX_BACK_HOOD_TOP, 3, 1
+	load_belle_back_tile BELLEGFX_BACK_HOOD_BOTTOM, 3, 2
+endc
+	ret
+
+if !DEF(MONOCHROME)
+LoadBelleSubstituteTiles:
+; Overwrite the tiles of the turn user's substitute doll which use the cheeks'
+; palette if the doll belongs to Pikachu Belle.
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .player
+	call CheckEnemyBelle
+	ret nz
 for x, BELLE_FRONT_CHEEKS_WIDTH
-	ld de, BelleCheeksGFX tile x
-	ld hl, vTiles2 tile ((BELLE_FRONT_CHEEKS_X + x) * 7 + BELLE_FRONT_CHEEKS_Y)
-	lb bc, BANK(BelleCheeksGFX), 1
-	call Get2bpp
+	load_belle_front_tile BELLEGFX_SUBSTITUTE_FRONT + x, BELLE_FRONT_CHEEKS_X + x, BELLE_FRONT_CHEEKS_Y
 endr
 	ret
 
-LoadBelleBackCheek::
-; Overwrite the cheek tile of the player backpic if it's Pikachu Belle.
-	call CheckCurPartyMonBelle
-	jmp nz, LoadPrimarinaBackStar
-	ld de, BelleCheeksGFX tile BELLE_FRONT_CHEEKS_WIDTH
-	ld hl, vTiles2 tile ($31 + BELLE_BACK_CHEEK_X * 6 + BELLE_BACK_CHEEK_Y)
-	lb bc, BANK(BelleCheeksGFX), 1
-	jmp Get2bpp
+.player
+	call CheckPlayerBelle
+	ret nz
+	load_belle_back_tile BELLEGFX_SUBSTITUTE_BACK, BELLE_BACK_CHEEK_X, BELLE_BACK_CHEEK_Y
+	ret
+endc
 
 CheckCurPartyMonBelle:
 ; Return z if wCurPartySpecies and wCurForm are Pikachu Belle.
@@ -169,8 +214,20 @@ CheckCurPartyMonBelle:
 	cp PIKACHU_BELLE_FORM
 	ret
 
+if !DEF(MONOCHROME)
+CheckCurPartyMonEnemyBelle:
+; Return z if wCurPartySpecies and wCurForm are Pikachu Belle, and so is the
+; enemy. A mon that transformed into Belle isn't, and keeps its own palette.
+	ld a, BANK(wCurPartySpecies)
+	call StackCallInWRAMBankA
+.Function:
+	call CheckCurPartyMonBelle
+	ret nz
+	jmp CheckEnemyBelle
+endc
+
 SetBelleCheekAttributes::
-; Make the cheeks of any Pikachu Belle in battle use the text palette.
+; Make the hood and cheeks of any Pikachu Belle in battle use other palettes.
 	call GetBattleExtraColorPic
 	jr nz, .no_extra_color_pic
 	ld d, h
@@ -186,17 +243,29 @@ SetBelleCheekAttributes::
 .no_extra_color_pic
 	call CheckEnemyBelle
 	jr nz, .no_enemy
-	hlcoord 12 + BELLE_FRONT_CHEEKS_X, BELLE_FRONT_CHEEKS_Y, wAttrmap
+if !DEF(MONOCHROME)
 	ld a, PAL_BATTLE_BG_TEXT
+	ldcoord_a 12 + 2, 0, wAttrmap
+	ldcoord_a 12 + 1, 1, wAttrmap
+	ldcoord_a 12 + 2, 1, wAttrmap
+	ldcoord_a 12 + 1, 2, wAttrmap
+	hlcoord 12 + BELLE_FRONT_CHEEKS_X, BELLE_FRONT_CHEEKS_Y, wAttrmap
+	ld a, PAL_BATTLE_BG_EXP_GENDER
 rept BELLE_FRONT_CHEEKS_WIDTH - 1
 	ld [hli], a
 endr
 	ld [hl], a
+endc
 .no_enemy
 	call CheckPlayerBelle
 	jr nz, .no_player
+if !DEF(MONOCHROME)
 	ld a, PAL_BATTLE_BG_TEXT
+	ldcoord_a 2 + 3, 6 + 1, wAttrmap
+	ldcoord_a 2 + 3, 6 + 2, wAttrmap
+	ld a, PAL_BATTLE_BG_EXP_GENDER
 	ldcoord_a 2 + BELLE_BACK_CHEEK_X, 6 + BELLE_BACK_CHEEK_Y, wAttrmap
+endc
 	ret
 
 .no_player
@@ -247,7 +316,7 @@ SetEeveeFlowerAttributes:
 
 SetBelleCheekColors::
 ; If there's a Pikachu Belle in battle, set the middle two colors of the
-; palette at de to its body color and red. Preserves de.
+; palette at de to its body color and gray. Preserves de.
 if !DEF(MONOCHROME)
 	call GetBattleExtraColorPic
 	jr nz, .no_extra_color_pic
@@ -292,7 +361,7 @@ if !DEF(MONOCHROME)
 	add hl, de
 	ld d, h
 	ld e, l
-	ld hl, .CheekColor
+	ld hl, .HoodColor
 	ld bc, 1 colors
 	call FarCopyColorWRAM
 	pop de
@@ -300,8 +369,33 @@ endc
 	ret
 
 if !DEF(MONOCHROME)
+.HoodColor:
+	RGB 24, 24, 25
 .CheekColor:
 	RGB 29, 05, 05
+
+SetBelleExpColors::
+; If there's a Pikachu Belle in battle, set the middle two colors of the
+; palette at de to red and its body color. Preserves de.
+	call CheckEnemyBelle
+	ld hl, wBGPals1 palette PAL_BATTLE_BG_ENEMY color 1
+	jr z, .belle
+	call CheckPlayerBelle
+	ret nz
+	ld hl, wBGPals1 palette PAL_BATTLE_BG_PLAYER color 1
+.belle
+	push de
+	push hl
+	inc de
+	inc de
+	ld hl, SetBelleCheekColors.CheekColor
+	ld bc, 1 colors
+	call FarCopyColorWRAM ; advances de
+	pop hl
+	ld bc, 1 colors
+	call FarCopyColorWRAM
+	pop de
+	ret
 
 SetEeveeFlowerColors:
 ; If there's a female Eevee in battle, set the middle two colors of the
@@ -742,10 +836,13 @@ endc
 
 PatchMenuFrontpic::
 ; Replace tiles in a decompressed frontpic with their battle versions if it's
-; loaded for a menu that supports extra colors.
+; loaded for a menu that supports extra colors, or if it's Pikachu Belle's and
+; loaded for battle.
 	ld a, [wLoadingEnemyFrontpic]
+	and a
+	ret z
 	cp LOADING_MENU_FRONTPIC
-	ret nz
+	jr nz, .battle
 	call GetMenuPicType
 	ret z
 	call GetPaddedFrontpicAddress ; preserves b and hl
@@ -769,8 +866,39 @@ PatchMenuFrontpic::
 	ld de, (PRIMARINA_FRONT_NOSE_X * 7 + PRIMARINA_FRONT_NOSE_Y) tiles
 	jr .CopyTile
 
+.battle
+if DEF(MONOCHROME)
+	ret
+else
+	call CheckCurPartyMonEnemyBelle
+	ret nz
+	call GetPaddedFrontpicAddress
+	ld h, d
+	ld l, e
+	ld bc, BelleBattleGFX tile BELLEGFX_FRONT_HOOD_TOP
+	ld de, (2 * 7 + 0) tiles
+	push hl
+	call .CopyTile
+	pop hl
+	ld de, (1 * 7 + 1) tiles
+	push hl
+	call .CopyTile
+	pop hl
+	ld de, (2 * 7 + 1) tiles
+	push hl
+	call .CopyTile
+	pop hl
+	ld de, (1 * 7 + 2) tiles
+	push hl
+	call .CopyTile
+	pop hl
+	assert BELLEGFX_FRONT_HOOD_BOTTOM + 1 == BELLEGFX_FRONT_CHEEKS
+	jr .got_cheeks
+endc
+
 .belle
 	ld bc, BelleCheeksGFX
+.got_cheeks
 for x, BELLE_FRONT_CHEEKS_WIDTH
 	push hl
 	ld de, ((BELLE_FRONT_CHEEKS_X + x) * 7 + BELLE_FRONT_CHEEKS_Y) tiles
@@ -810,6 +938,8 @@ endr
 
 PrimarinaStarGFX: INCBIN "gfx/battle/primarina_star.2bpp"
 BelleCheeksGFX: INCBIN "gfx/battle/belle_cheeks.2bpp"
+BelleBattleGFX: INCBIN "gfx/battle/belle_battle.2bpp"
+	assert @ - BelleBattleGFX == NUM_BELLE_BATTLE_TILES tiles
 
 INCLUDE "data/pokemon/extra_color_pics.asm"
 
@@ -990,8 +1120,20 @@ SubstituteExtraColors:
 	pic_color 2
 
 RaiseSubstituteExtraColors::
+if !DEF(MONOCHROME)
+	call .LoadTiles
+endc
 	ld e, TRUE
 	jr _UpdateSubstituteExtraColors
+
+if !DEF(MONOCHROME)
+.LoadTiles:
+	ld a, BANK(wTempEnemyMonSpecies)
+	call StackCallInWRAMBankA
+.Function:
+	jmp LoadBelleSubstituteTiles
+endc
+
 DropSubstituteExtraColors::
 	ld e, FALSE
 	; fallthrough
