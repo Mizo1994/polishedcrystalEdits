@@ -59,6 +59,7 @@ PidgeyEggSpeciesMoves:
 	db CHARM ; Feather Dance
 	db EXTREMESPEED
 	db BRAVE_BIRD
+	db BUG_BITE ; Pluck
 	db $ff
 
 RattataPlainEggSpeciesMoves:
@@ -93,6 +94,7 @@ SpearowEggSpeciesMoves:
 	db TRI_ATTACK
 	db DRAINING_KISS ; Storm Front
 	db CHARM ; Feather Dance
+	db BUG_BITE ; Pluck
 	db $ff
 
 EkansEggSpeciesMoves:
@@ -476,6 +478,7 @@ FarfetchDGalarianEggSpeciesMoves:
 	db STEEL_WING_PSYSHIELD_BASH
 	db NIGHT_SLASH
 	db ROOST
+	db BUG_BITE ; Pluck
 	db $ff
 
 FarfetchDPlainEggSpeciesMoves:
@@ -487,6 +490,7 @@ FarfetchDPlainEggSpeciesMoves:
 	db NIGHT_SLASH
 	db ROOST
 	db CHARM ; Feather Dance
+	db BUG_BITE ; Pluck
 	db $ff
 
 DoduoEggSpeciesMoves:
@@ -497,6 +501,7 @@ DoduoEggSpeciesMoves:
 	db QUICK_ATTACK
 	db BRAVE_BIRD
 	db DRAINING_KISS ; Storm Front
+	db BUG_BITE ; Pluck
 	db $ff
 
 SeelEggSpeciesMoves:
@@ -851,6 +856,7 @@ HoothootEggSpeciesMoves:
 	db HURRICANE
 	db DRAINING_KISS ; Storm Front
 	db CHARM ; Feather Dance
+	db BUG_BITE ; Pluck
 	db $ff
 
 LedybaEggSpeciesMoves:
@@ -947,6 +953,7 @@ NatuEggSpeciesMoves:
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db SHOCKWAVE
 	db CHARM ; Feather Dance
+	db BUG_BITE ; Pluck
 	db $ff
 
 MareepEggSpeciesMoves:
@@ -1027,6 +1034,7 @@ MurkrowEggSpeciesMoves:
 	db DRAINING_KISS ; Storm Front
 	db SHOCKWAVE
 	db CHARM ; Feather Dance
+	db BUG_BITE ; Pluck
 	db $ff
 
 MisdreavusEggSpeciesMoves:
@@ -1256,6 +1264,7 @@ DelibirdEggSpeciesMoves:
 	db RAPID_SPIN
 	db FAKE_OUT
 	db FLAMETHROWER ; Freeze-Dry
+	db BUG_BITE ; Pluck
 	db $ff
 
 SkarmoryEggSpeciesMoves:
@@ -1264,6 +1273,7 @@ SkarmoryEggSpeciesMoves:
 	db PURSUIT
 	db BRAVE_BIRD
 	db DRAINING_KISS ; Storm Front
+	db BUG_BITE ; Pluck
 	db $ff
 
 HoundourEggSpeciesMoves:
@@ -1541,6 +1551,7 @@ RowletEggSpeciesMoves:
 	db DOUBLE_TEAM
 	db KNOCK_OFF
 	db ZEN_HEADBUTT
+	db BUG_BITE ; Pluck
 	db $ff
 
 GlimmetEggSpeciesMoves:
@@ -1609,6 +1620,7 @@ StarlyEggSpeciesMoves:
 	db EXTREMESPEED
 	db BRAVE_BIRD
 	db HEALINGLIGHT
+	db BUG_BITE ; Pluck
 	db $ff
 
 ShinxEggSpeciesMoves:
@@ -1800,6 +1812,7 @@ TorchicEggSpeciesMoves:
 	db REVERSAL
 	db BATON_PASS
 	db MOONBLAST ; Boil
+	db BUG_BITE ; Pluck
 	db $ff
 
 MudbrayEggSpeciesMoves:
@@ -1872,6 +1885,7 @@ FletchlingEggSpeciesMoves:
 	db PURSUIT
 	db QUICK_ATTACK
 	db MOONBLAST ; Boil
+	db BUG_BITE ; Pluck
 	db $ff
 
 FlabebeEggSpeciesMoves:
@@ -2142,6 +2156,7 @@ OricorioEggSpeciesMoves:
 	dp ORICORIO, PLAIN_FORM
 	db SAFEGUARD
 	db CAPTIVATE
+	db BUG_BITE ; Pluck
 	db $ff
 
 TurtonatorEggSpeciesMoves:
@@ -2161,6 +2176,21 @@ ZigzagoonEggSpeciesMoves:
 	dp ZIGZAGOON, PLAIN_FORM
 	db KNOCK_OFF
 	db TELEPORT ; Parting Shot
+	db $ff
+
+RuffletEggSpeciesMoves:
+	dp RUFFLET, PLAIN_FORM
+	db BUG_BITE ; Pluck
+	db $ff
+
+SwabluEggSpeciesMoves:
+	dp SWABLU, PLAIN_FORM
+	db BUG_BITE ; Pluck
+	db $ff
+
+FlittleEggSpeciesMoves:
+	dp FLITTLE, PLAIN_FORM
+	db BUG_BITE ; Pluck
 	db $ff
 
 NoEggSpeciesMoves:

@@ -183,6 +183,7 @@ BattleCommandPointers:
 	command chillfreeze
 	command powderdust
 	command scaleshot
+	command myceliumtrap
 	command defog
 
 	; The following commands have an argument

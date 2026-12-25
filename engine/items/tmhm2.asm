@@ -1174,12 +1174,15 @@ GetMoveDesc:
 .not_bug_buzz
 	cp BUG_BITE
 	jr nz, .not_bug_bite
-	; Bug Bite's slot doubles as Flip Turn
+	; Bug Bite's slot doubles as Flip Turn and Pluck
 	farcall GetBugBiteFormIndex
 	and a
 	ld hl, BugBiteDescription
 	ret z
+	dec a
 	ld hl, FlipTurnDescription
+	ret z
+	ld hl, PluckDescription
 	ret
 
 .not_bug_bite
@@ -1227,6 +1230,17 @@ GetMoveDesc:
 	ret
 
 .not_dazzle
+	cp STICKY_WEB
+	jr nz, .not_sticky_web
+	; Sticky Web's slot doubles as Mycelium Trap
+	farcall GetStickyWebFormIndex
+	and a
+	ld hl, StickyWebDescription
+	ret z
+	ld hl, MyceliumTrapDescription
+	ret
+
+.not_sticky_web
 	cp BELLY_DRUM
 	jr nz, .not_belly_drum
 	; Belly Drum's slot doubles as Power Trick

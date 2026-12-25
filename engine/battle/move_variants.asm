@@ -108,7 +108,9 @@ INCLUDE "data/pokemon/stun_spore_users.asm"
 INCLUDE "data/pokemon/pin_missile_users.asm"
 INCLUDE "data/pokemon/grudge_users.asm"
 INCLUDE "data/pokemon/seance_users.asm"
+INCLUDE "data/pokemon/mycelium_trap_users.asm"
 INCLUDE "data/pokemon/flip_turn_users.asm"
+INCLUDE "data/pokemon/pluck_users.asm"
 INCLUDE "data/pokemon/first_impression_users.asm"
 INCLUDE "data/pokemon/body_press_users.asm"
 INCLUDE "data/pokemon/strength_sap_users.asm"
@@ -670,6 +672,9 @@ AdjustBattleMoveType:
 	cp TAUNT
 	call z, .GetCaster ; Powder Dust; may change bc
 	ld a, [wNamedObjectIndex]
+	cp STICKY_WEB
+	call z, .GetCaster ; Mycelium Trap; may change bc
+	ld a, [wNamedObjectIndex]
 	cp MINIMIZE
 	call z, .GetCaster ; Defog; may change bc
 	ld a, [wNamedObjectIndex]
@@ -815,6 +820,8 @@ AdjustBattleMoveType:
 	dw .Grudge
 	db DAZZLE
 	dw .Seance
+	db STICKY_WEB
+	dw .MyceliumTrap
 	db SUNNY_DAY
 	dw .TwilightNight
 	db MOONBLAST
@@ -1159,6 +1166,12 @@ AdjustBattleMoveType:
 	lb de, EFFECT_POWDER_DUST, 0
 	jmp .SetEffect
 
+.MyceliumTrap:
+; Sticky Web's slot used as Mycelium Trap: absorbs HP now and for a few turns.
+	push de
+	lb de, EFFECT_MYCELIUM_TRAP, 0
+	jmp .SetEffect
+
 .Defog:
 ; Minimize's slot used as Defog: lowers evasion and clears hazards and screens.
 	push de
@@ -1175,7 +1188,7 @@ AdjustBattleMoveType:
 ; Shell Smash's slot used as Grudge: haunts the target's side, taking PP.
 	push de
 	lb de, EFFECT_GRUDGE, 0
-	jr .SetEffect
+	jmp .SetEffect
 
 .Seance:
 ; Dazzle's slot used as Séance: haunts the target's side, draining HP.
@@ -1218,8 +1231,11 @@ AdjustBattleMoveType:
 	jr .SetEffectAndPower
 
 .FlipTurn:
-; Bug Bite's slot used as Flip Turn: a bit stronger, and switches out after
-; hitting instead of eating the target's Berry.
+; Bug Bite's slot used as Flip Turn (the Water-type variant): a bit stronger, and
+; switches out after hitting instead of eating the target's Berry.
+	ld a, d
+	cp WATER
+	ret nz ; Pluck
 	push de
 	lb de, EFFECT_SWITCH_HIT, FLIP_TURN_POWER
 	jr .SetEffectAndPower
@@ -2115,6 +2131,9 @@ MoveStatVariants:
 	db BUG_BITE
 	dw FlipTurnUsers
 	db WATER, 0
+	db BUG_BITE
+	dw PluckUsers
+	db FLYING, 0
 	db FAKE_OUT
 	dw FirstImpressionUsers
 	db BUG, 0
@@ -2187,6 +2206,9 @@ MoveStatVariants:
 	db DAZZLE
 	dw SeanceUsers
 	db GHOST, 0
+	db STICKY_WEB
+	dw MyceliumTrapUsers
+	db POISON, 100
 	db SUNNY_DAY
 	dw TwilightNightUsers
 	db DARK, 0
@@ -2526,6 +2548,23 @@ CheckUserIsFlipTurnUser::
 ; Preserves bc, de and hl.
 	push hl
 	ld hl, FlipTurnUsers
+	jmp _CheckMoveUserInList
+
+CheckUserBitesWithBugBite::
+; Carry if the Pokemon using the current move uses Bug Bite's slot as Bug Bite
+; itself, not as Flip Turn or Pluck. Preserves bc, de and hl.
+	call CheckUserIsFlipTurnUser
+	ccf
+	ret nc
+	call CheckUserIsPluckUser
+	ccf
+	ret
+
+CheckUserIsPluckUser:
+; Carry if the Pokemon using the current move uses Bug Bite's slot as Pluck.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, PluckUsers
 	jmp _CheckMoveUserInList
 
 AddHighCritStages::
@@ -3774,6 +3813,8 @@ MoveNameVariants:
 	dw TripleKickUsers, .TripleKick
 	db BUG_BITE
 	dw FlipTurnUsers, .FlipTurn
+	db BUG_BITE
+	dw PluckUsers, .Pluck
 	db FAKE_OUT
 	dw FirstImpressionUsers, .FirstImpression
 	db FOUL_PLAY
@@ -3786,6 +3827,8 @@ MoveNameVariants:
 	dw GrudgeUsers, .Grudge
 	db DAZZLE
 	dw SeanceUsers, .Seance
+	db STICKY_WEB
+	dw MyceliumTrapUsers, .MyceliumTrap
 	db SUNNY_DAY
 	dw TwilightNightUsers, .TwilightNight
 	db MOONBLAST
@@ -3990,12 +4033,14 @@ MoveNameVariants.PinMissile:  db "Pin Missile@"
 MoveNameVariants.TailSlap:    db "Tail Slap@"
 MoveNameVariants.TripleKick:  db "Triple Kick@"
 MoveNameVariants.FlipTurn:    db "Flip Turn@"
+MoveNameVariants.Pluck:       db "Pluck@"
 MoveNameVariants.FirstImpression: db "FirstImpress@"
 MoveNameVariants.BodyPress:   db "Body Press@"
 MoveNameVariants.StrengthSap: db "Strength Sap@"
 MoveNameVariants.PowerTrick:  db "Power Trick@"
 MoveNameVariants.Grudge:      db "Grudge@"
 MoveNameVariants.Seance:      db "Séance@"
+MoveNameVariants.MyceliumTrap: db "MyceliumTrap@"
 MoveNameVariants.TwilightNight: db "TwilightNite@"
 MoveNameVariants.EerieImpulse: db "EerieImpulse@"
 MoveNameVariants.CottonGuard: db "Cotton Guard@"
@@ -4616,9 +4661,11 @@ GetBugBuzzFormIndex::
 	jmp GetListMovesFormIndex
 
 GetBugBiteFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Bug Bite, 1 Flip Turn.
+; Uses wListMovesSpecies/Form. Returns a = 0 Bug Bite, 1 Flip Turn,
+; 2 Pluck.
 	ld hl, FlipTurnUsers
-	jmp GetListMovesFormIndex
+	ld de, PluckUsers
+	jmp GetTwoListMovesFormIndex
 
 GetFoulPlayFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Foul Play, 1 Body Press.
@@ -4665,6 +4712,11 @@ GetShellSmashFormIndex::
 GetDazzleFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Dazzle, 1 Séance.
 	ld hl, SeanceUsers
+	jmp GetListMovesFormIndex
+
+GetStickyWebFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Sticky Web, 1 Mycelium Trap.
+	ld hl, MyceliumTrapUsers
 	jmp GetListMovesFormIndex
 
 GetSunnyDayFormIndex::
@@ -4764,6 +4816,12 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_POWDER_DUST
 	jr .check_effect
 .not_taunt
+	cp STICKY_WEB
+	jr nz, .not_sticky_web
+	ld b, EFFECT_MYCELIUM_TRAP
+	ld de, ANIM_MYCELIUM_TRAP
+	jr .check_effect
+.not_sticky_web
 	cp MINIMIZE
 	jr nz, .not_minimize
 	ld b, EFFECT_DEFOG
@@ -4896,6 +4954,7 @@ MoveAnimVariants:
 	anim_variant FAKE_TEARS_METAL_SOUND, ANIM_METAL_SOUND, MetalSoundUsers
 	anim_variant CHARM, ANIM_FEATHER_DANCE, FeatherDanceUsers
 	anim_variant BUG_BITE, ANIM_FLIP_TURN, FlipTurnUsers
+	anim_variant BUG_BITE, ANIM_PLUCK, PluckUsers
 	anim_variant FAKE_OUT, ANIM_FIRST_IMPRESSION, FirstImpressionUsers
 	anim_variant FOUL_PLAY, ANIM_BODY_PRESS, BodyPressUsers
 	anim_variant CAPTIVATE, ANIM_EERIE_IMPULSE, EerieImpulseUsers

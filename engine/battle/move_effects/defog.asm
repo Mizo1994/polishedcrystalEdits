@@ -53,6 +53,11 @@ CheckDefogClearsAnything:
 	or [hl]
 	and SIDE_STEALTH_ROCK
 	ret nz
+	ld hl, wPlayerSeanceCount
+	ld a, [wEnemySeanceCount]
+	or [hl]
+	and SIDE_MYCELIUM_TRAP
+	ret nz
 	ld hl, wPlayerHazards
 	ld a, [wEnemyHazards]
 	or [hl]
@@ -95,6 +100,7 @@ ClearSideHazards:
 ; Removes all entry hazards from a side, telling that the user blew them away.
 ; input: a = 0 for the player's side, 1 for the enemy's
 	and a
+	push af
 	ld hl, wPlayerSideStatus
 	ld de, wPlayerHazards
 	jr z, .got_side
@@ -109,6 +115,16 @@ ClearSideHazards:
 	call StdBattleTextbox
 	pop de
 .no_stealth_rock
+	pop af
+	push de
+	ld de, wPlayerSeanceCount
+	jr z, .got_mushrooms
+	ld de, wEnemySeanceCount
+.got_mushrooms
+	ld b, SIDE_MYCELIUM_TRAP
+	ld hl, BlewMyceliumTrapText
+	call .Clear ; leaves the ghosts of Séance
+	pop de
 	ld b, HAZARDS_SPIKES
 	ld hl, BlewSpikesText
 	call .Clear

@@ -530,6 +530,9 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_GRAVEL_SWIRL
 	const ANIM_OBJ_SCALE_ORBIT
 	const ANIM_OBJ_SCALE_RISE
+	const ANIM_OBJ_TRAP_MUSHROOM_THROWN
+	const ANIM_OBJ_TRAP_MUSHROOM
+	const ANIM_OBJ_TRAP_SPORES
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -1575,6 +1578,7 @@ DEF NUM_ANIM_BGS EQU const_value - 1
 	const ANIM_GFX_VIKING_CLEAVE
 	const ANIM_GFX_SCALE
 	const ANIM_GFX_DRAGON_SCALE
+	const ANIM_GFX_TRAP_MUSHROOM
 DEF NUM_ANIM_GFX EQU const_value - 1
 
 DEF USER_MINI_TILES EQU 8 ; two frames
