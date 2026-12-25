@@ -1,6 +1,7 @@
 ; Bridges and chokepoints where a travelling trainer can show up.
 ; They come from just off screen, ahead of the player, so every tile up to 5
 ; tiles ahead (6 to the right) has to be walkable from each listed row or column.
+; With TRAVELER_CAVE, they come out of a cave entrance 3 tiles ahead instead.
 
 MACRO traveler_spot
 ; map, directions the player can be walking in, coordinate along the path,
@@ -33,8 +34,9 @@ TravelerSpots:
 	traveler_spot MAHOGANY_TOWN, TRAVELER_RIGHT, 9, 14, 15
 	traveler_spot ROUTE_43, TRAVELER_DOWN, 12, 3, 3
 	traveler_spot ROUTE_43, TRAVELER_UP, 29, 8, 9
-	traveler_spot LAKE_OF_RAGE, TRAVELER_LEFT, 10, 15, 15
-	traveler_spot LAKE_OF_RAGE, TRAVELER_LEFT, 18, 4, 4
+	traveler_spot LAKE_OF_RAGE, TRAVELER_UP, 34, 18, 21
+	traveler_spot LAKE_OF_RAGE, TRAVELER_LEFT, 23, 30, 33
+	traveler_spot LAKE_OF_RAGE, TRAVELER_RIGHT, 21, 32, 33
 	traveler_spot ROUTE_37, TRAVELER_UP, 7, 6, 7
 	traveler_spot ECRUTEAK_CITY, TRAVELER_RIGHT | TRAVELER_LEFT, 15, 22, 23
 	traveler_spot ECRUTEAK_CITY, TRAVELER_DOWN | TRAVELER_UP, 19, 2, 3
@@ -53,8 +55,9 @@ TravelerSpots:
 	traveler_spot ROUTE_4, TRAVELER_RIGHT, 30, 12, 13
 	traveler_spot ROUTE_4, TRAVELER_RIGHT | TRAVELER_LEFT, 9, 8, 8
 	traveler_spot ROUTE_24, TRAVELER_DOWN | TRAVELER_UP, 30, 20, 21
-	traveler_spot ROUTE_25, TRAVELER_RIGHT | TRAVELER_LEFT, 5, 12, 12
-	traveler_spot ROUTE_25, TRAVELER_RIGHT | TRAVELER_LEFT, 21, 12, 12
+	traveler_spot ROUTE_25, TRAVELER_RIGHT, 4, 6, 8
+	traveler_spot ROUTE_25, TRAVELER_LEFT, 5, 6, 9
+	traveler_spot ROUTE_25, TRAVELER_RIGHT, 27, 8, 9
 	traveler_spot CERULEAN_CITY, TRAVELER_RIGHT | TRAVELER_LEFT, 22, 24, 24
 	traveler_spot CERULEAN_CITY, TRAVELER_RIGHT | TRAVELER_LEFT, 17, 10, 11
 	traveler_spot ROUTE_33, TRAVELER_DOWN, 10, 7, 7
@@ -101,8 +104,9 @@ TravelerSpots:
 	traveler_spot BELLCHIME_TRAIL, TRAVELER_RIGHT, 5, 4, 5
 	traveler_spot ROUTE_12_SOUTH, TRAVELER_DOWN, 45, 10, 11
 	traveler_spot ROUTE_12_SOUTH, TRAVELER_LEFT, 10, 20, 21
-	traveler_spot ROUTE_13, TRAVELER_RIGHT | TRAVELER_LEFT, 36, 4, 4
-	traveler_spot ROUTE_13, TRAVELER_RIGHT, 17, 10, 10
+	traveler_spot ROUTE_13, TRAVELER_DOWN, 3, 64, 65
+	traveler_spot ROUTE_13, TRAVELER_DOWN, 14, 12, 13
+	traveler_spot ROUTE_13, TRAVELER_UP, 18, 12, 13
 	traveler_spot ROUTE_14, TRAVELER_DOWN | TRAVELER_UP, 14, 11, 14
 	traveler_spot ROUTE_15, TRAVELER_RIGHT | TRAVELER_LEFT, 19, 8, 8
 	traveler_spot ROUTE_18_EAST, TRAVELER_RIGHT | TRAVELER_LEFT, 17, 6, 8
@@ -119,8 +123,6 @@ TravelerSpots:
 	traveler_spot ROUTE_16_EAST, TRAVELER_DOWN, 5, 8, 9
 	traveler_spot CELADON_CITY, TRAVELER_RIGHT | TRAVELER_LEFT, 16, 22, 23
 	traveler_spot CELADON_CITY, TRAVELER_DOWN | TRAVELER_UP, 15, 30, 31
-	traveler_spot ROUTE_41, TRAVELER_RIGHT | TRAVELER_LEFT, 35, 14, 15
-	traveler_spot ROUTE_41, TRAVELER_LEFT, 16, 13, 13
 	traveler_spot CIANWOOD_CITY, TRAVELER_UP, 37, 10, 10
 	traveler_spot CIANWOOD_CITY, TRAVELER_RIGHT, 5, 18, 19
 	traveler_spot ROUTE_2_SOUTH, TRAVELER_DOWN | TRAVELER_UP, 13, 19, 19
@@ -138,7 +140,6 @@ TravelerSpots:
 	traveler_spot ROUTE_31, TRAVELER_RIGHT | TRAVELER_LEFT, 22, 8, 9
 	traveler_spot ROUTE_31, TRAVELER_RIGHT, 5, 6, 7
 	traveler_spot ROUTE_31, TRAVELER_RIGHT, 29, 6, 9
-	traveler_spot CHERRYGROVE_BAY, TRAVELER_DOWN, 30, 6, 7
 	traveler_spot CHERRYGROVE_BAY, TRAVELER_RIGHT, 5, 5, 8
 	traveler_spot CHERRYGROVE_CITY, TRAVELER_RIGHT | TRAVELER_LEFT, 19, 4, 5
 	traveler_spot ROUTE_47, TRAVELER_RIGHT | TRAVELER_LEFT, 46, 18, 19
@@ -151,8 +152,8 @@ TravelerSpots:
 	traveler_spot ROUTE_10_NORTH, TRAVELER_DOWN | TRAVELER_UP, 32, 14, 14
 	traveler_spot ROUTE_10_NORTH, TRAVELER_DOWN, 36, 8, 14
 	traveler_spot GOLDENROD_HARBOR, TRAVELER_RIGHT | TRAVELER_LEFT, 20, 16, 18
-	traveler_spot RUINS_OF_ALPH_OUTSIDE, TRAVELER_UP, 25, 22, 22
-	traveler_spot RUINS_OF_ALPH_OUTSIDE, TRAVELER_DOWN, 11, 19, 19
+	traveler_spot RUINS_OF_ALPH_OUTSIDE, TRAVELER_DOWN, 4, 14, 17
+	traveler_spot RUINS_OF_ALPH_OUTSIDE, TRAVELER_LEFT, 24, 20, 21
 	traveler_spot SHAMOUTI_ISLAND, TRAVELER_DOWN, 10, 26, 27
 	traveler_spot SHAMOUTI_ISLAND, TRAVELER_LEFT, 16, 17, 21
 	traveler_spot BEAUTIFUL_BEACH, TRAVELER_RIGHT, 8, 19, 20
@@ -167,8 +168,8 @@ TravelerSpots:
 	traveler_spot SAFFRON_CITY, TRAVELER_DOWN | TRAVELER_UP, 21, 36, 37
 	traveler_spot SAFFRON_CITY, TRAVELER_RIGHT | TRAVELER_LEFT, 26, 30, 32
 	traveler_spot RUGGED_ROAD_SOUTH, TRAVELER_DOWN | TRAVELER_UP, 12, 23, 23
-	traveler_spot CERULEAN_CAPE, TRAVELER_RIGHT, 2, 14, 14
-	traveler_spot CERULEAN_CAPE, TRAVELER_LEFT, 39, 28, 28
+	traveler_spot CERULEAN_CAPE, TRAVELER_RIGHT, 2, 6, 7
+	traveler_spot CERULEAN_CAPE, TRAVELER_DOWN | TRAVELER_CAVE, 26, 38, 38
 	traveler_spot ROUTE_35, TRAVELER_DOWN | TRAVELER_UP, 22, 17, 17
 	traveler_spot ROUTE_35, TRAVELER_RIGHT | TRAVELER_LEFT, 12, 8, 9
 	traveler_spot ROUTE_36, TRAVELER_LEFT, 14, 14, 15

@@ -1,6 +1,7 @@
 ; Special foreign trainers travel through the region just like the player.
 ; When the player walks through one of the spots in TravelerSpots, there is a
-; chance that one of them walks in from just off screen and offers a battle.
+; chance that one of them walks in from just off screen, or out of the cave that
+; the player is walking toward, and offers a battle.
 
 DEF TRAVELER_OBJECT EQU NUM_OBJECTS - 1 ; no map with a spot uses its last object
 
@@ -11,6 +12,10 @@ DEF TRAVELER_ENCOUNTER_COOLDOWN EQU 125 ; about 1000 steps
 
 DEF TRAVELER_SPAWN_DISTANCE       EQU 5
 DEF TRAVELER_SPAWN_DISTANCE_RIGHT EQU 6 ; the screen shows one more tile there
+DEF TRAVELER_SPAWN_DISTANCE_CAVE  EQU 3 ; from the spot to the cave's entrance
+
+DEF TRAVELER_CAVE_F EQU 4 ; above the direction bits in TravelerSpots
+DEF TRAVELER_CAVE   EQU 1 << TRAVELER_CAVE_F
 
 TryTravelerEncounter::
 ; Runs after every counted step.
@@ -49,6 +54,9 @@ TryTravelerEncounter::
 	jr z, .no
 	call CheckTravelerSpot
 	jr nc, .no
+	ld a, c
+	and TRAVELER_CAVE
+	ld [wTravelerFromCave], a
 	call CheckFreeTravelerObjectStruct
 	jr nc, .no
 	call GetTravelerSpawnCoords
@@ -85,6 +93,7 @@ GetTravelerPlayerDirection:
 
 CheckTravelerSpot:
 ; Returns carry if the player is in a spot, facing a way a trainer can come from.
+; c = the spot's directions and TRAVELER_CAVE.
 	call GetTravelerPlayerDirection
 	ld c, a
 	; b = 1 << direction
@@ -124,6 +133,7 @@ CheckTravelerSpot:
 	jr nz, .skip_5
 	inc hl
 	ld a, [hli]
+	ld c, a
 	and b
 	jr z, .skip_3
 	ld a, [hli]
@@ -166,16 +176,25 @@ CheckFreeTravelerObjectStruct:
 	and a
 	ret
 
-GetTravelerSpawnCoords:
-; Returns the off-screen coordinates ahead of the player in de,
-; or carry if another character is in the way.
+GetTravelerSpawnDistance:
+; Returns how far from the player the trainer starts in c,
+; and the player's direction in a.
+	ld a, [wTravelerFromCave]
+	and a
+	ld c, TRAVELER_SPAWN_DISTANCE_CAVE
+	jr nz, GetTravelerPlayerDirection
 	call GetTravelerPlayerDirection
-	ld b, a
 	ld c, TRAVELER_SPAWN_DISTANCE
 	cp RIGHT
-	jr nz, .got_distance
+	ret nz
 	ld c, TRAVELER_SPAWN_DISTANCE_RIGHT
-.got_distance
+	ret
+
+GetTravelerSpawnCoords:
+; Returns the coordinates ahead of the player where the trainer starts in de,
+; or carry if another character is in the way.
+	call GetTravelerSpawnDistance
+	ld b, a
 	ld a, [wXCoord]
 	add 4
 	ld d, a
@@ -284,7 +303,9 @@ TravelerScript:
 	showemote EMOTE_SHOCK, PLAYER, 15
 	special Special_FadeOutMusic
 	pause 15
+	callasm TravelerCaveSoundAsm
 	appear TRAVELER_OBJECT
+	waitsfx
 	callasm TravelerEncounterMusicAsm
 	setlasttalked TRAVELER_OBJECT
 	callasm TrainerWalkToPlayer
@@ -317,10 +338,20 @@ TravelerScript:
 	setlasttalked TRAVELER_OBJECT
 	callasm TravelerLeaveMovementAsm
 	applymovementlasttalked wMovementBuffer
+	callasm TravelerCaveSoundAsm
 	disappear TRAVELER_OBJECT
+	waitsfx
 	callasm RemoveTravelerAsm
 	playmapmusic
 	end
+
+TravelerCaveSoundAsm:
+; Caves sound the same both ways, see Script_warpsound.
+	ld de, SFX_EXIT_BUILDING
+	ld a, [wTravelerFromCave]
+	and a
+	ret z
+	jmp PlaySFX
 
 TravelerEncounterMusicAsm:
 	ld e, MUSIC_NONE
@@ -335,15 +366,11 @@ TravelerEncounterMusicAsm:
 	jmp PlayMusic
 
 TravelerLeaveMovementAsm:
-; Walk back the way they came, until off screen.
+; Walk back the way they came, until off screen or at the cave's entrance.
 	ld a, TRAVELER_OBJECT
 	call InitMovementBuffer
-	call GetTravelerPlayerDirection
-	ld c, TRAVELER_SPAWN_DISTANCE - 1
-	cp RIGHT
-	jr nz, .got_distance
-	ld c, TRAVELER_SPAWN_DISTANCE_RIGHT - 1
-.got_distance
+	call GetTravelerSpawnDistance
+	dec c ; they are already one step away
 	ld hl, .Steps
 	add l
 	ld l, a
