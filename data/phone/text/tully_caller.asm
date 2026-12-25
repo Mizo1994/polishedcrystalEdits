@@ -102,3 +102,31 @@ TullyHurryText:
 	text_ram wStringBuffer5
 	text "."
 	done
+
+TullySwarmText:
+	text "You won't believe"
+	line "what I'm seeing!"
+
+	para "The water's full"
+	line "of "
+	text_ram wStringBuffer4
+	text "!"
+
+	para "They're all over"
+	line ""
+	text_ram wStringBuffer5
+	text "!"
+
+	para "Surf or fish, just"
+	line "get here today!"
+	done
+
+TullySwarmHurryText:
+	text "Are you coming to"
+	line "see the Dewpider?"
+
+	para "They're still all"
+	line "over "
+	text_ram wStringBuffer5
+	text "!"
+	done

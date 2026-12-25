@@ -213,6 +213,15 @@ GetFishLocations:
 GetFishGroupIndex:
 ; Return the index of fishgroup d in de.
 
+	push de
+	farcall CheckWaterSwarm
+	jr nc, .no_water_swarm
+	pop af ; discard the regular fishgroup
+	ld d, 0
+	ret
+
+.no_water_swarm
+	pop de
 	push hl
 	ld hl, wDailyFlags
 	bit 2, [hl] ; ENGINE_FISH_SWARM

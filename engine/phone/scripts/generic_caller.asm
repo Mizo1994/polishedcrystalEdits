@@ -889,6 +889,26 @@ RalphItemScript:
 	promptbutton
 	sjump PhoneScript_HangupText_Male
 
+HueySwarmScript:
+	farwritetext HueySwarmText
+	promptbutton
+	sjump PhoneScript_HangupText_Male
+
+HueyHurryScript:
+	farwritetext HueyHurryText
+	promptbutton
+	sjump PhoneScript_HangupText_Male
+
+TullySwarmScript:
+	farwritetext TullySwarmText
+	promptbutton
+	sjump PhoneScript_HangupText_Male
+
+TullySwarmHurryScript:
+	farwritetext TullySwarmHurryText
+	promptbutton
+	sjump PhoneScript_HangupText_Male
+
 AnthonySwarmScript:
 	farwritetext AnthonySwarmText
 	promptbutton

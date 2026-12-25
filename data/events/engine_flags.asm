@@ -237,6 +237,8 @@ EngineFlags:
 
 	engine_flag wSwarmFlags, SWARMFLAGS_DUNSPARCE_SWARM_F
 	engine_flag wSwarmFlags, SWARMFLAGS_YANMA_SWARM_F
+	engine_flag wSwarmFlags, SWARMFLAGS_WIMPOD_SWARM_F
+	engine_flag wSwarmFlags, SWARMFLAGS_DEWPIDER_SWARM_F
 
 	engine_flag wPokemonJournals, FALKNER_JOURNAL
 	engine_flag wPokemonJournals, BUGSY_JOURNAL

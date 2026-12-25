@@ -125,7 +125,7 @@
 	wildmon 15, MAGIKARP
 	wildmon 10, MAGIKARP
 	wildmon 5, MAGIKARP
-	wildmon 5, MAGIKARP
+	wildmon 5, FEEBAS
 	end_water_wildmons
 
 	def_water_wildmons DARK_CAVE_BLACKTHORN_ENTRANCE
@@ -165,7 +165,7 @@
 	wildmon 20, POLIWAG
 	wildmon 15, POLIWAG
 	wildmon 20, POLIWHIRL
-	wildmon 20, POLIWHIRL
+	wildmon 20, BASCULIN
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_31
@@ -173,7 +173,7 @@
 	wildmon 20, POLIWAG
 	wildmon 15, POLIWAG
 	wildmon 20, POLIWHIRL
-	wildmon 20, POLIWHIRL
+	wildmon 20, SHARPEDO
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_32
@@ -205,7 +205,7 @@
 	wildmon 20, TENTACOOL
 	wildmon 20, STARYU
 	wildmon 20, TENTACRUEL
-	wildmon 20, TENTACRUEL
+	wildmon 20, WIMPOD
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_41
@@ -213,7 +213,7 @@
 	wildmon 20, TENTACOOL
 	wildmon 20, MANTINE
 	wildmon 20, CARVANHA
-	wildmon 20, CARVANHA
+	wildmon 20, WIMPOD
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_42
@@ -221,7 +221,7 @@
 	wildmon 20, GOLDEEN
 	wildmon 20, GOLDEEN
 	wildmon 20, SEAKING
-	wildmon 20, SEAKING
+	wildmon 20, DEWPIDER
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_43
@@ -229,7 +229,7 @@
 	wildmon 25, MAGIKARP
 	wildmon 20, MAGIKARP
 	wildmon 10, MAGIKARP
-	wildmon 10, MAGIKARP
+	wildmon 20, DEWPIDER
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_44
@@ -237,7 +237,7 @@
 	wildmon 25, POLIWAG
 	wildmon 30, POLIWAG
 	wildmon 30, POLIWHIRL
-	wildmon 30, POLIWHIRL
+	wildmon 30, DEWPIDER
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_45
@@ -268,16 +268,16 @@
 	db 6 percent ; encounter rate
 	wildmon 20, TENTACOOL
 	wildmon 15, TENTACOOL
-	wildmon 20, TENTACRUEL
-	wildmon 20, TENTACRUEL
+	wildmon 20, MANTYKE
+	wildmon 20, SKRELP
 	end_water_wildmons
 
 	def_water_wildmons CHERRYGROVE_CITY
 	db 6 percent ; encounter rate
 	wildmon 20, TENTACOOL
-	wildmon 15, TENTACOOL
-	wildmon 20, TENTACRUEL
-	wildmon 20, TENTACRUEL
+	wildmon 15, CORSOLA
+	wildmon 20, CORSOLA, GALARIAN_FORM
+	wildmon 20, MAREANIE
 	end_water_wildmons
 
 	def_water_wildmons VIOLET_CITY
@@ -285,7 +285,7 @@
 	wildmon 20, POLIWAG
 	wildmon 15, POLIWAG
 	wildmon 20, POLIWHIRL
-	wildmon 20, POLIWHIRL
+	wildmon 20, BASCULIN
 	end_water_wildmons
 
 	def_water_wildmons CIANWOOD_CITY
