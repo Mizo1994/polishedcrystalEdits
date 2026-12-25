@@ -551,6 +551,18 @@ BrucePic: INCBIN "gfx/trainers/bruce.2bpp.lzp"
 SECTION "AdamPic", ROMX
 AdamPic: INCBIN "gfx/trainers/adam.2bpp.lzp"
 
+SECTION "SorenPic", ROMX
+SorenPic: INCBIN "gfx/trainers/soren.2bpp.lzp"
+
+SECTION "SkyePic", ROMX
+SkyePic: INCBIN "gfx/trainers/skye.2bpp.lzp"
+
+SECTION "LinusPic", ROMX
+LinusPic: INCBIN "gfx/trainers/linus.2bpp.lzp"
+
+SECTION "MagnusPic", ROMX
+MagnusPic: INCBIN "gfx/trainers/magnus.2bpp.lzp"
+
 SECTION "HikariPic", ROMX
 HikariPic: INCBIN "gfx/trainers/hikari.2bpp.lzp"
 

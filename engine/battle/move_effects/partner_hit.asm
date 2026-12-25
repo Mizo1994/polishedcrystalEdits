@@ -93,7 +93,7 @@ PartnerHitEffect:
 
 .ResetStatLevels:
 ; Sets d to nonzero if any stat was changed.
-	ld b, NUM_LEVEL_STATS
+	ld b, NUM_ACTUAL_LEVEL_STATS
 .stat_loop
 	ld a, [hl]
 	xor BASE_STAT_LEVEL

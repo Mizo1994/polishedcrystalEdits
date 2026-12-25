@@ -482,9 +482,6 @@ GamerGirlSpriteGFX:: INCBIN "gfx/sprites/gamer_girl.2bpp.lzp"
 SECTION "SilphEmployeeSpriteGFX", ROMX
 SilphEmployeeSpriteGFX:: INCBIN "gfx/sprites/silph_employee.2bpp.lzp"
 
-SECTION "SafariOfficerSpriteGFX", ROMX
-SafariOfficerSpriteGFX:: INCBIN "gfx/sprites/safari_officer.2bpp.lzp"
-
 SECTION "SwimmingOfficerSpriteGFX", ROMX
 SwimmingOfficerSpriteGFX:: INCBIN "gfx/sprites/swimming_officer.2bpp.lzp"
 
@@ -964,3 +961,15 @@ BruceSpriteGFX:: INCBIN "gfx/sprites/bruce.2bpp.lzp"
 
 SECTION "AdamSpriteGFX", ROMX
 AdamSpriteGFX:: INCBIN "gfx/sprites/adam.2bpp.lzp"
+
+SECTION "SorenSpriteGFX", ROMX
+SorenSpriteGFX:: INCBIN "gfx/sprites/soren.2bpp.lzp"
+
+SECTION "SkyeSpriteGFX", ROMX
+SkyeSpriteGFX:: INCBIN "gfx/sprites/skye.2bpp.lzp"
+
+SECTION "LinusSpriteGFX", ROMX
+LinusSpriteGFX:: INCBIN "gfx/sprites/linus.2bpp.lzp"
+
+SECTION "MagnusSpriteGFX", ROMX
+MagnusSpriteGFX:: INCBIN "gfx/sprites/magnus.2bpp.lzp"

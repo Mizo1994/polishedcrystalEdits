@@ -166,7 +166,7 @@ SpriteHeaders:
 	overworld_sprite GameboyKidSpriteGFX, STANDING_SPRITE, PAL_OW_GREEN
 	overworld_sprite GamerGirlSpriteGFX, STANDING_SPRITE, PAL_OW_BLUE
 	overworld_sprite SilphEmployeeSpriteGFX, STANDING_SPRITE, PAL_OW_GRAY
-	overworld_sprite SafariOfficerSpriteGFX, STANDING_SPRITE, PAL_OW_GRAY
+	overworld_sprite SorenSpriteGFX, WALKING_SPRITE, PAL_OW_BLUE
 	overworld_sprite SwimmingOfficerSpriteGFX, STANDING_SPRITE, PAL_OW_BLUE
 	overworld_sprite SwimmingOfficerFSpriteGFX, STANDING_SPRITE, PAL_OW_BLUE
 	overworld_sprite ClefairyWalkSpriteGFX, WALKING_SPRITE, PAL_OW_PINK
@@ -242,4 +242,7 @@ SpriteHeaders:
 	overworld_sprite ChrisRunSpriteGFX, WALKING_SPRITE, PAL_OW_RED
 	overworld_sprite ChrisBikeSpriteGFX, WALKING_SPRITE, PAL_OW_RED
 	overworld_sprite ChrisSurfSpriteGFX, WALKING_SPRITE, PAL_OW_RED
+	overworld_sprite SkyeSpriteGFX, WALKING_SPRITE, PAL_OW_PINK
+	overworld_sprite LinusSpriteGFX, WALKING_SPRITE, PAL_OW_BLUE
+	overworld_sprite MagnusSpriteGFX, WALKING_SPRITE, PAL_OW_PURPLE
 	assert_table_length NUM_OVERWORLD_SPRITES

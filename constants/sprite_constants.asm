@@ -161,7 +161,7 @@
 	const SPRITE_GAMEBOY_KID ; 9d
 	const SPRITE_GAMER_GIRL ; 9e
 	const SPRITE_SILPH_EMPLOYEE ; 9f
-	const SPRITE_SAFARI_OFFICER ; a0
+	const SPRITE_SOREN ; a0
 	const SPRITE_SWIMMING_OFFICER ; a1
 	const SPRITE_SWIMMING_OFFICER_F ; a2
 	const SPRITE_CLEFAIRY ; a3
@@ -240,6 +240,9 @@ DEF SPRITE_PLAYER_GFX EQU const_value
 	const SPRITE_PLAYER_BIKE ; e9
 	const SPRITE_PLAYER_SURF ; ea
 DEF NUM_PLAYER_GFX_SPRITES EQU const_value - SPRITE_PLAYER_GFX
+	const SPRITE_SKYE ; eb
+	const SPRITE_LINUS ; ec
+	const SPRITE_MAGNUS ; ed
 DEF NUM_OVERWORLD_SPRITES EQU const_value - 1
 
 ; special GetMonSprite values (see engine/overworld/overworld.asm)

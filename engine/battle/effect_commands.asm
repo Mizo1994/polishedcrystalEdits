@@ -3741,7 +3741,7 @@ CheckWhiteHerbEjectPack:
 	jr z, .got_stat_levels
 	ld hl, wEnemyStatLevels
 .got_stat_levels
-	lb de, NUM_LEVEL_STATS, 0
+	lb de, NUM_ACTUAL_LEVEL_STATS, 0
 .stat_loop
 	ld a, [hl]
 	cp BASE_STAT_LEVEL
@@ -6504,7 +6504,7 @@ BattleCommand_resetstats:
 
 ; same structure as ResetPlayerStatLevels and ResetEnemyStatLevels
 .Fill:
-	ld b, NUM_LEVEL_STATS
+	ld b, NUM_ACTUAL_LEVEL_STATS
 .loop
 	ld [hli], a
 	dec b

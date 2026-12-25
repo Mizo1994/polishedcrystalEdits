@@ -133,7 +133,7 @@ BattleCommand_transform:
 	call GetPokemonName
 	ld hl, wEnemyStatLevels
 	ld de, wPlayerStatLevels
-	ld bc, NUM_LEVEL_STATS
+	ld bc, NUM_ACTUAL_LEVEL_STATS
 	call BattleSideCopy
 	call _CheckBattleEffects
 	jr c, .mimic_anims

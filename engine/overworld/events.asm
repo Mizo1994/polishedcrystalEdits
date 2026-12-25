@@ -991,6 +991,10 @@ CountStep:
 .skip_poison
 	call DoBikeStep
 
+	; A travelling trainer might show up
+	farcall TryTravelerEncounter
+	jr c, .doscript
+
 .done
 	xor a
 	ret

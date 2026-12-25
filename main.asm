@@ -825,3 +825,8 @@ INCLUDE "engine/text/compressed_text.asm"
 SECTION "Belle Cheeks", ROMX
 
 INCLUDE "engine/gfx/belle_cheeks.asm"
+
+
+SECTION "Traveling Trainers", ROMX
+
+INCLUDE "engine/events/traveling_trainers.asm"
