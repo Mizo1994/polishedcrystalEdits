@@ -1230,6 +1230,17 @@ GetMoveDesc:
 	ret
 
 .not_dazzle
+	cp STICKY_WEB
+	jr nz, .not_sticky_web
+	; Sticky Web's slot doubles as Mycelium Trap
+	farcall GetStickyWebFormIndex
+	and a
+	ld hl, StickyWebDescription
+	ret z
+	ld hl, MyceliumTrapDescription
+	ret
+
+.not_sticky_web
 	cp BELLY_DRUM
 	jr nz, .not_belly_drum
 	; Belly Drum's slot doubles as Power Trick
