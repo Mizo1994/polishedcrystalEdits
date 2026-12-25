@@ -2492,7 +2492,7 @@ endc
 	learnset 68, FRESH_SNACK_RECOVER ; Heal Pulse → similar move
 
 	evos_attacks SlowbroGalarian
-	learnset 1, GUNK_SHOT ; Shell Side Arm → similar move ; evolution move
+	learnset 1, STRANGE_STEAM ; Shell Side Arm ; evolution move
 	learnset 1, CURSE
 	learnset 1, TACKLE_SCRATCH
 	learnset 5, GROWL

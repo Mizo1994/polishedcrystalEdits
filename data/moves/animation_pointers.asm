@@ -439,6 +439,7 @@ endc
 	fardw3 BattleAnim3_HyperDrill
 	fardw3 BattleAnim3_PoisonTail
 	fardw BattleAnim_Pound
+	fardw3 BattleAnim3_ShellSideArm
 	fardw3 BattleAnim3_TripleKick
 	fardw3 BattleAnim3_Chloroblast
 	fardw3 BattleAnim3_SolarBlade

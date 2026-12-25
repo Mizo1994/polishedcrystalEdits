@@ -1,5 +1,5 @@
-; Effects of a few moves, and the damage of Psywave and Crystal Bolt. Here rather than in "Effect
-; Commands" or "Move Variants" because those banks are full.
+; Effects of a few moves, and the damage of Psywave, Crystal Bolt and Shell Side Arm.
+; Here rather than in "Effect Commands" or "Move Variants" because those banks are full.
 
 GetPsywaveDamage::
 ; Psywave (Dragon Rage's slot for PsywaveUsers) does a random 100% to 150% of the
@@ -359,6 +359,130 @@ GetSpecialAttackLevels::
 	ret nc
 	ld hl, wPlayerAtkLevel
 	ld de, wEnemyAtkLevel
+	ret
+
+SetShellSideArmCategory::
+; Make the current move, which is Shell Side Arm, physical or special.
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVarAddr
+	call CheckShellSideArmIsPhysical
+	ld [hl], SPECIAL
+	ret nc
+	ld [hl], PHYSICAL
+	ret
+
+CheckShellSideArmIsPhysical:
+; Carry if Shell Side Arm does more damage as a physical move: that's if the user's
+; Attack / the target's Defense is higher than the user's Special Attack / the
+; target's Special Defense, stat stages included. Preserves bc, de and hl. Doesn't use
+; Multiply so that a damage calculation in progress can't be overwritten.
+	push hl
+	push de
+	push bc
+	; Compare Attack * Special Defense with Special Attack * Defense
+	ld hl, wBattleMonSpAtk
+	ld de, wPlayerSAtkLevel - wPlayerStatLevels
+	call .GetUserStat
+	push bc
+	ld hl, wBattleMonDefense
+	ld de, wPlayerDefLevel - wPlayerStatLevels
+	call .GetOpponentStat
+	pop de
+	call .Multiply
+	push af
+	push hl
+	ld hl, wBattleMonAttack
+	ld de, wPlayerAtkLevel - wPlayerStatLevels
+	call .GetUserStat
+	push bc
+	ld hl, wBattleMonSpDef
+	ld de, wPlayerSDefLevel - wPlayerStatLevels
+	call .GetOpponentStat
+	pop de
+	call .Multiply
+	ld c, a
+	pop de
+	pop af
+	ld b, a
+	; carry if b:de (special) < c:hl (physical)
+	ld a, e
+	sub l
+	ld a, d
+	sbc h
+	ld a, b
+	sbc c
+	jmp PopBCDEHL
+
+.GetOpponentStat:
+	call StackCallOpponentTurn
+.GetUserStat:
+; input: hl = stat on the player's side, de = offset of its stage
+; output: bc = the user's stat with its stage applied (at most 999 * 4)
+	call GetUserMonAttr
+	ld a, [hli]
+	ld b, a
+	ld c, [hl]
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerStatLevels
+	jr z, .got_levels
+	ld hl, wEnemyStatLevels
+.got_levels
+	add hl, de
+	ld a, [hl]
+	ld h, b
+	ld l, c
+	call CheckCrystalBoltUsesAttack.GetStageMultiplier
+	ld d, h
+	ld e, l
+	; hl = stat * b
+.multiply_stat
+	dec b
+	jr z, .divide_stat
+	add hl, de
+	jr .multiply_stat
+.divide_stat
+	; bc = hl / c
+	ld e, c
+	ld bc, -1
+.divide_loop
+	inc bc
+	ld a, l
+	sub e
+	ld l, a
+	jr nc, .divide_loop
+	dec h
+	bit 7, h
+	jr z, .divide_loop
+	ret
+
+.Multiply:
+; input: bc, de = factors below $1000
+; output: a:hl = bc * de
+	; skip the top 4 bits of de, which are 0
+	ld a, 4
+.align
+	sla e
+	rl d
+	dec a
+	jr nz, .align
+	ld h, a
+	ld l, a
+	; go through the other 12 bits
+	call .multiply_6_bits
+.multiply_6_bits
+	call .multiply_3_bits
+.multiply_3_bits
+	call .multiply_bit
+	call .multiply_bit
+.multiply_bit
+	add hl, hl
+	adc a
+	sla e
+	rl d
+	ret nc
+	add hl, bc
+	adc 0
 	ret
 
 CheckCrystalBoltUsesAttack:
