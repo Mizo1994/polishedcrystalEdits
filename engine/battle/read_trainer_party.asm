@@ -414,7 +414,7 @@ FindTrainerData:
 
 	ld a, [wOtherTrainerID]
 	ld b, a
-	call ApplyRivalVariant
+	call GetRivalPartyID
 	; fallthrough
 SkipTrainerPartiesAndName:
 	call SkipTrainerParties
@@ -427,40 +427,83 @@ SkipTrainerPartiesAndName:
 	jr nz, .skip_name
 	ret
 
-ApplyRivalVariant:
-; Rival teams come in NUM_RIVAL_VARIANTS variants. Variant 0 is the base
-; set of parties; variant n's parties follow it in the class, each variant
-; being one block of party entries long. The variant is derived from the
-; player's trainer ID, so it stays fixed for a whole playthrough.
-; Input: b = party ID. Output: b = party ID with the variant offset added.
+GetRivalPartyID:
+; The rival's and Lyra's scripts load 3 party IDs per battle, one for each
+; type of starter: Grass, Fire, Water. Expand that with their starter and
+; team rolls. Each class has its parties sorted by battle, then type, then
+; starter (in TypeStarterMons order), then team. Their first battles, all of
+; RIVAL0 and LYRA1's first 3 IDs, have a single team per starter.
+; Input: b = party ID from the script. Output: b = actual party ID.
 	ld a, [wOtherTrainerClass]
-	ld c, RIVAL1_PARTY_COUNT
-	cp RIVAL1
-	jr z, .got_count
-	ld c, RIVAL2_PARTY_COUNT
-	cp RIVAL2
-	ret nz
-.got_count
+	assert RIVAL0 + 1 == RIVAL1
+	assert RIVAL1 + 1 == RIVAL2
+	assert RIVAL2 + 1 == LYRA1
+	assert LYRA1 + 1 == LYRA2
+	cp RIVAL0
+	ret c
+	cp LYRA2 + 1
+	ret nc
+
+	push hl
 	push de
-	ld a, [wPlayerID]
+	ld hl, wRivalStarterRoll
+	cp LYRA1
+	jr c, .got_rolls
+	ld hl, wLyraStarterRoll
+.got_rolls
+	; d = starter, e = team
+	ld a, [hli]
+	dec a
+	cp NUM_TYPE_STARTER_CHOICES
+	jr c, .got_starter
+	ld a, CLASSIC_STARTER_ROLL - 1
+.got_starter
 	ld d, a
-	ld a, [wPlayerID + 1]
-	add d
-.mod
-	sub NUM_RIVAL_VARIANTS
-	jr nc, .mod
-	add NUM_RIVAL_VARIANTS
-	ld d, a
-	and a
-	jr z, .done
-.add
+	ld a, [hl]
+	dec a
+	cp NUM_RIVAL_TEAMS
+	jr c, .got_team
+	xor a
+.got_team
+	ld e, a
+
+	; c = 0 if this is a first battle
+	dec b
+	ld c, 0
+	ld a, [wOtherTrainerClass]
+	cp RIVAL0
+	jr z, .combine
+	inc c
+	cp LYRA1
+	jr nz, .combine
 	ld a, b
-	add c
+	sub NUM_STARTER_TYPES
+	jr c, .first_lyra_battle
+	; the first 3 * 6 parties take the space of one ID's 6 * 3
+	inc a
 	ld b, a
-	dec d
-	jr nz, .add
+	jr .combine
+.first_lyra_battle
+	dec c
+.combine
+	assert NUM_TYPE_STARTER_CHOICES == 6
+	ld a, b
+	add a
+	add b
+	add a
+	add d
+	dec c
+	jr nz, .done
+	assert NUM_RIVAL_TEAMS == 3
+	ld b, a
+	add a
+	add b
+	add e
 .done
+	inc a
+	ld b, a
 	pop de
+	pop hl
 	ret
 
 GetNextTrainerDataByte:
