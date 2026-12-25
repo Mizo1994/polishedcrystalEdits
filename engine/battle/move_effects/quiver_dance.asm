@@ -9,7 +9,10 @@ BattleCommand_quiverdance:
 ; for 1/4 of the user's max HP, it raises a random stat of the user, then
 ; whichever Pokemon is in on the user's side gets another random stat raise at
 ; the end of each of the next DRAGON_CHEER_TURNS turns. It is Shift Gear (Steel)
-; for ShiftGearUsers, which raises Attack by one stage and Speed by two.
+; for ShiftGearUsers, which raises Attack by one stage and Speed by two. It is
+; Clangorous Soul (Dragon) for ClangorousSoulUsers: see ClangorousSoulEffect.
+	farcall CheckUserIsClangorousSoulUser
+	jr c, .clangorous_soul
 	farcall CheckUserIsDragonCheerUser
 	jr c, .dragon_cheer
 	farcall CheckUserIsNoRetreatUser
@@ -33,6 +36,9 @@ BattleCommand_quiverdance:
 
 .wyvern_cry
 	farjp StartWyvernCry
+
+.clangorous_soul
+	farjp ClangorousSoulEffect
 
 .no_retreat
 	; No Retreat fails if the user is already under its effect.

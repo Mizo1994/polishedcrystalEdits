@@ -1048,6 +1048,105 @@ BattleAnim3_PowderExplosion:
 	anim_wait 24
 	anim_ret
 
+BattleAnim3_ClangorousSoul:
+	; Quiver Dance's slot for Clangorous Soul users: golden scales circle the user and
+	; clang together, faster and faster, as it darkens from giving up its own HP.
+	; They fly off with a last loud clang, then its fighting soul blazes up
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_DRAGON_SCALE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGONBREATH
+	anim_2gfx ANIM_GFX_DRAGON_SCALE, ANIM_GFX_CHARGE
+	anim_call BattleAnim3_ScalesAppear
+	anim_bgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING, $0, $1, $40
+	anim_call BattleAnim3_ScaleClang
+	anim_wait 12
+	anim_call BattleAnim3_ScaleClang
+	anim_wait 6
+	anim_call BattleAnim3_ScaleClang
+	anim_call BattleAnim3_ScaleClang
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING
+	anim_wait 1
+	anim_call BattleAnim3_ScalesBurst
+	anim_wait 16
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+.soul
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_DRAGON_DANCE, 48, 104, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_SCALE_RISE, 48, 104, $20
+	anim_wait 6
+	anim_loop 5, .soul
+	anim_wait 16
+	anim_cry $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
+	anim_wait 48
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 8
+	anim_ret
+
+BattleAnim3_ClangingScales:
+	; Hydro Pump's slot for Clanging Scales users: golden scales circle the user, clang
+	; together and fly off as a huge noise, whose waves batter the target
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_DRAGON_SCALE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGONBREATH
+	anim_3gfx ANIM_GFX_DRAGON_SCALE, ANIM_GFX_PSYCHIC, ANIM_GFX_HIT
+	anim_call BattleAnim3_ScalesAppear
+	anim_call BattleAnim3_ScaleClang
+	anim_wait 6
+	anim_call BattleAnim3_ScaleClang
+	anim_wait 6
+	anim_call BattleAnim3_ScalesBurst
+	anim_sound 63, 0, SFX_BOOMBURST_BLAST
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $50, $3, $0
+.waves
+	anim_obj ANIM_OBJ_WAVE, 64, 88, $2
+	anim_obj ANIM_OBJ_HYPER_VOICE, 64, 88, $2
+	anim_wait 6
+	anim_loop 5, .waves
+.hit
+	; the waves keep coming as they batter the target
+	anim_sound 0, 1, SFX_SHARPEN
+	anim_obj ANIM_OBJ_WAVE, 64, 88, $2
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 124, 44, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_WAVE, 64, 88, $2
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 148, 60, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_wait 6
+	anim_loop 2, .hit
+	anim_wait 24
+	anim_ret
+
+BattleAnim3_ScalesAppear:
+	; objects 1-6
+	anim_sound 0, 0, SFX_SWORDS_DANCE
+	anim_obj ANIM_OBJ_SCALE_ORBIT, 44, 92, $0
+	anim_obj ANIM_OBJ_SCALE_ORBIT, 44, 92, $b
+	anim_obj ANIM_OBJ_SCALE_ORBIT, 44, 92, $15
+	anim_obj ANIM_OBJ_SCALE_ORBIT, 44, 92, $20
+	anim_obj ANIM_OBJ_SCALE_ORBIT, 44, 92, $2b
+	anim_obj ANIM_OBJ_SCALE_ORBIT, 44, 92, $35
+	anim_wait 20
+	anim_ret
+
+BattleAnim3_ScaleClang:
+	anim_sound 0, 0, SFX_SHARPEN
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $6, $2, $0
+	anim_wait 10
+	anim_ret
+
+BattleAnim3_ScalesBurst:
+	anim_sound 0, 0, SFX_SHARPEN
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_incobj 1
+	anim_incobj 2
+	anim_incobj 3
+	anim_incobj 4
+	anim_incobj 5
+	anim_incobj 6
+	anim_ret
+
 BattleAnim3_BulletSeed:
 	; Magnitude's slot for Bullet Seed users: each hit fires a quick burst of three
 	; seeds in a line, alternating between two heights

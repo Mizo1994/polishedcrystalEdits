@@ -136,6 +136,13 @@ AI_Redundant:
 	ret
 
 .QuiverDance:
+	; As Clangorous Soul, it fails if the user can't pay for it or is maxed out.
+	farcall CheckUserIsClangorousSoulUser
+	jr nc, .not_clangorous_soul
+	farcall CheckClangorousSoulFails
+	jr c, .quiver_dance_fails
+	jr .quiver_dance_ok
+.not_clangorous_soul
 	; As Dragon Cheer, it fails while it's still cheering on the user's side.
 	farcall CheckUserIsDragonCheerUser
 	jr nc, .not_dragon_cheer

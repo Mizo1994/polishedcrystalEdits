@@ -41,7 +41,7 @@
 	const TACKLE_SCRATCH ; $21 (Tackle, Scratch for ScratchUsers or Pound for PoundUsers)
 	const BODY_SLAM     ; $22
 	const WRAP          ; $23
-	const QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; $24 (Victory Dance, No Retreat, Wyvern Cry, Dragon Cheer or Shift Gear for some Pokemon)
+	const QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; $24 (Victory Dance, No Retreat, Wyvern Cry, Dragon Cheer, Shift Gear or Clangorous Soul for some Pokemon)
 	const THRASH        ; $25 (Solar Blade for SolarBladeUsers)
 	const DOUBLE_EDGE   ; $26
 	const HAIL          ; $27
@@ -61,7 +61,7 @@
 	const FLAMETHROWER  ; $35 (Freeze-Dry for FreezeDryUsers)
 	const CALM_MIND     ; $36
 	const WATER_GUN     ; $37
-	const HYDRO_PUMP_ARMOR_CANNON    ; $38 (Eerie Spell for EerieSpellUsers)
+	const HYDRO_PUMP_ARMOR_CANNON    ; $38 (Eerie Spell for EerieSpellUsers, Clanging Scales for ClangingScalesUsers)
 	const SURF          ; $39
 	const ICE_BEAM      ; $3a
 	const BLIZZARD      ; $3b
@@ -332,6 +332,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_WYVERN_CRY         ; (Quiver Dance move ID, Wyvern Cry users)
 	const ANIM_DRAGON_CHEER       ; (Quiver Dance move ID, Dragon Cheer users)
 	const ANIM_SHIFT_GEAR         ; (Quiver Dance move ID, Shift Gear users)
+	const ANIM_CLANGOROUS_SOUL    ; (Quiver Dance move ID, Clangorous Soul users)
+	const ANIM_CLANGING_SCALES    ; (Hydro Pump move ID, Clanging Scales users)
 	const ANIM_METEOR_MASH        ; (Drill Peck move ID, Meteor Mash users)
 	const ANIM_RAGING_BULL        ; (Drill Peck move ID, Raging Bull users: Normal)
 	const ANIM_RAGING_BULL_FIGHTING ; (Drill Peck move ID, Paldean Combat Tauros)

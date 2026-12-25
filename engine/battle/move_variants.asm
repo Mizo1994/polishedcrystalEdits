@@ -66,6 +66,7 @@ INCLUDE "data/pokemon/no_retreat_users.asm"
 INCLUDE "data/pokemon/wyvern_cry_users.asm"
 INCLUDE "data/pokemon/dragon_cheer_users.asm"
 INCLUDE "data/pokemon/shift_gear_users.asm"
+INCLUDE "data/pokemon/clangorous_soul_users.asm" ; and Clanging Scales
 INCLUDE "data/pokemon/meteor_mash_users.asm"
 INCLUDE "data/pokemon/raging_bull_users.asm"
 INCLUDE "data/pokemon/plasma_fists_users.asm"
@@ -1416,8 +1417,12 @@ AdjustBattleMoveType:
 
 .EerieSpell:
 ; Hydro Pump's slot used as Eerie Spell (the Psychic-type variant): weaker, but
-; takes PP from the target's last move. The other variant is Armor Cannon.
+; takes PP from the target's last move. Clanging Scales (the Dragon-type variant)
+; is a bit weaker, and keeps the slot's effect (see ArmorCannonDrop), like Armor
+; Cannon.
 	ld a, d
+	cp DRAGON
+	jr z, .ClangingScales
 	cp PSYCHIC
 	ret nz
 	push de
@@ -1426,6 +1431,12 @@ AdjustBattleMoveType:
 	ld [hl], EERIE_SPELL_POWER
 	lb de, EFFECT_EERIE_SPELL, 100
 	jp .SetEffect
+
+.ClangingScales:
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], CLANGING_SCALES_POWER
+	ret
 
 .Boil:
 ; Moonblast's slot used as Boil: weaker, but lowers Special Defense 50% of the time.
@@ -1928,6 +1939,9 @@ MoveStatVariants:
 	dw ShiftGearUsers
 	db STEEL, 0
 	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	dw ClangorousSoulUsers
+	db DRAGON, 0
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw TailGlowUsers
 	db BUG, 0
 	db AMNESIA
@@ -2146,6 +2160,9 @@ MoveStatVariants:
 	db HYDRO_PUMP_ARMOR_CANNON
 	dw EerieSpellUsers
 	db PSYCHIC, 100
+	db HYDRO_PUMP_ARMOR_CANNON
+	dw ClangingScalesUsers
+	db DRAGON, 100
 	db BELLY_DRUM
 	dw PowerTrickUsers
 	db PSYCHIC, 0
@@ -2370,6 +2387,12 @@ CheckUserIsDragonCheerUser::
 ; user's side).
 	ld hl, DragonCheerUsers
 	jmp CheckUserInList
+
+CheckUserIsClangorousSoulUser::
+; Carry if the user's Quiver Dance is Clangorous Soul (all stats, for 1/3 of the
+; user's max HP).
+	ld hl, ClangorousSoulUsers
+	jr CheckUserInList
 
 CheckUserIsShiftGearUser::
 ; Carry if the user's Quiver Dance is Shift Gear (Attack, Speed sharply).
@@ -2639,16 +2662,23 @@ CheckUserUsesTripleArrows:
 	ret
 
 ArmorCannonDrop::
-; Armor Cannon users lower their own Defense and Sp. Def by 1 stage.
-	call GetMoveUserSpeciesForm
+; Armor Cannon users lower their own Defense and Sp. Def by 1 stage, and Clanging
+; Scales users only their Defense.
+	ld hl, ClangingScalesUsers
+	call CheckUserInList
+	jr c, .defense
 	ld hl, ArmorCannonUsers
-	call GetSpeciesAndFormIndexFromHL
+	call CheckUserInList
 	ret nc
-	ld a, STAT_LOWER
-	ld b, DEFENSE
-	farcall FarChangeStat
-	ld a, STAT_LOWER
+	call .defense
+	ld a, STAT_LOWER | STAT_SILENT
 	ld b, SP_DEFENSE
+	jr .change_stat
+
+.defense
+	ld a, STAT_LOWER | STAT_SILENT
+	ld b, DEFENSE
+.change_stat
 	farjp FarChangeStat
 
 CheckCrabhammerDefenseDrop::
@@ -2782,12 +2812,13 @@ CheckUserIsTwinBeamUser::
 CheckUserMoveIsSound::
 ; Carry if the user's current move is a sound move. Sing and Supersonic are
 ; sound moves unless the user uses them as Hypnosis, Confuse Ray or Sweet Kiss.
-; Quiver Dance's slot is a sound move only as Wyvern Cry, Fiery Dance's only as
+; Quiver Dance's slot is a sound move only as Wyvern Cry or Clangorous Soul, Fiery
+; Dance's only as
 ; Overdrive or Torch Song, and Future Sight's only as Boomburst.
 ; Roar's slot is one except as Spellbind, Infernal Parade's is one only as Buzzy
 ; Buzz, Teleport's only as Parting Shot, and Captivate's only as Eerie Impulse.
 ; Heal Bell's is one except as Aromatherapy or Magus Robe, and Hydro Pump's only as
-; Eerie Spell.
+; Eerie Spell or Clanging Scales.
 ; Preserves bc, de and hl.
 	push hl
 	push de
@@ -2817,9 +2848,13 @@ CheckUserMoveIsSound::
 	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	jr nz, .not_quiver_dance
 	call .GetUserSpecies
+	push bc
 	ld hl, WyvernCryUsers
 	call GetSpeciesAndFormIndexFromHL
-	jp .done
+	pop bc
+	jp c, .done
+	ld hl, ClangorousSoulUsers
+	jr .check_users
 
 .not_quiver_dance
 	cp SUPERSONIC_CONFUSE_RAY_SWEET_KISS
@@ -2852,9 +2887,15 @@ CheckUserMoveIsSound::
 	jp .done
 
 .hydro_pump
-	; Hydro Pump's slot is a sound move only as Eerie Spell
+	; Hydro Pump's slot is a sound move only as Eerie Spell or Clanging Scales
 	call .GetUserSpecies
+	push bc
 	ld hl, EerieSpellUsers
+	call GetSpeciesAndFormIndexFromHL
+	pop bc
+	jr c, .done
+	ld hl, ClangingScalesUsers
+.check_users
 	call GetSpeciesAndFormIndexFromHL
 	jr .done
 
@@ -3035,7 +3076,7 @@ CheckThroatChopBlocksMove::
 CheckUserMoveIsMirrorShot::
 ; Carry if the user's current move is Octazooka's slot used as Mirror Shot
 ; or Throat Chop, Zap Cannon's slot used as Light of Ruin, or Hydro Pump's
-; slot used as Eerie Spell (none is a bullet/launcher move, so Bulletproof doesn't block them and Mega Launcher doesn't boost
+; slot used as Eerie Spell or Clanging Scales (none is a bullet/launcher move, so Bulletproof doesn't block them and Mega Launcher doesn't boost
 ; them). Preserves bc, de and hl.
 	push hl
 	push de
@@ -3045,12 +3086,17 @@ CheckUserMoveIsMirrorShot::
 	ld de, MirrorShotUsers
 	cp OCTAZOOKA_MIRROR_SHOT
 	jr z, .octazooka
-	ld de, EerieSpellUsers
 	cp HYDRO_PUMP_ARMOR_CANNON
-	jr z, .check_users
+	jr z, .hydro_pump
 	ld de, LightOfRuinUsers
 	cp ZAP_CANNON_LIGHT_OF_RUIN
 	jr nz, .no
+	jr .check_users
+.hydro_pump
+	ld hl, ClangingScalesUsers
+	call CheckUserInList
+	jr c, .done
+	ld de, EerieSpellUsers
 	jr .check_users
 .octazooka
 	call CheckUserIsThroatChopUser
@@ -3614,6 +3660,8 @@ MoveNameVariants:
 	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw ShiftGearUsers, .ShiftGear
 	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	dw ClangorousSoulUsers, .ClangorousSoul
+	db QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	dw TailGlowUsers, .TailGlow
 	db AMNESIA
 	dw SpellbindUsers, .SpellWard
@@ -3769,6 +3817,8 @@ MoveNameVariants:
 	dw AirCutterUsers, .AirCutter
 	db HYDRO_PUMP_ARMOR_CANNON
 	dw EerieSpellUsers, .EerieSpell
+	db HYDRO_PUMP_ARMOR_CANNON
+	dw ClangingScalesUsers, .ClangingScales
 	db DRAGON_RAGE
 	dw SonicBoomUsers, .SonicBoom
 	db DRAGON_RAGE
@@ -3958,6 +4008,8 @@ MoveNameVariants.NoRetreat:   db "No Retreat@"
 MoveNameVariants.WyvernCry:   db "Wyvern Cry@"
 MoveNameVariants.DragonCheer: db "Dragon Cheer@"
 MoveNameVariants.ShiftGear:   db "Shift Gear@"
+MoveNameVariants.ClangorousSoul: db "Clangor Soul@"
+MoveNameVariants.ClangingScales: db "Clang Scales@"
 MoveNameVariants.TwinBeam:    db "Twin Beam@"
 MoveNameVariants.PoisonGas:   db "Poison Gas@"
 MoveNameVariants.SilverWind:  db "Silver Wind@"
@@ -4064,7 +4116,12 @@ GetLeechLifeFormIndex::
 
 GetHydroPumpFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Hydro Pump, 1 Armor Cannon,
-; 2 Eerie Spell.
+; 2 Eerie Spell, 3 Clanging Scales.
+	ld hl, ClangingScalesUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 3
+	ret nz
 	ld hl, ArmorCannonUsers
 	ld de, EerieSpellUsers
 	jmp GetTwoListMovesFormIndex
@@ -4330,7 +4387,13 @@ GetFireSpinFormIndex::
 
 GetQuiverDanceFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Quiver Dance, 1 Victory Dance,
-; 2 No Retreat, 3 Wyvern Cry, 4 Dragon Cheer, 5 Shift Gear, 6 Tail Glow.
+; 2 No Retreat, 3 Wyvern Cry, 4 Dragon Cheer, 5 Shift Gear, 6 Tail Glow,
+; 7 Clangorous Soul.
+	ld hl, ClangorousSoulUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 7
+	ret nz
 	ld hl, TailGlowUsers
 	call GetListMovesFormIndex
 	and a
@@ -4815,6 +4878,7 @@ MoveAnimVariants:
 	anim_variant QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, ANIM_WYVERN_CRY, WyvernCryUsers
 	anim_variant QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, ANIM_DRAGON_CHEER, DragonCheerUsers
 	anim_variant QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, ANIM_SHIFT_GEAR, ShiftGearUsers
+	anim_variant QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, ANIM_CLANGOROUS_SOUL, ClangorousSoulUsers
 	anim_variant QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, ANIM_TAIL_GLOW, TailGlowUsers
 	anim_variant FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, ANIM_LUMINA_CRASH, LuminaCrashUsers
 	anim_variant FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, ANIM_OVERDRIVE, OverdriveUsers
@@ -4891,6 +4955,7 @@ MoveAnimVariants:
 	anim_variant LEECH_LIFE_HORN_LEECH_BITTER_BLADE, ANIM_DRUM_BEATING, DrumBeatingUsers
 	anim_variant HYDRO_PUMP_ARMOR_CANNON, ANIM_ARMOR_CANNON, ArmorCannonUsers
 	anim_variant HYDRO_PUMP_ARMOR_CANNON, ANIM_EERIE_SPELL, EerieSpellUsers
+	anim_variant HYDRO_PUMP_ARMOR_CANNON, ANIM_CLANGING_SCALES, ClangingScalesUsers
 	anim_variant BONEMERANG_DRAGON_DARTS, ANIM_DRAGON_DARTS, DragonDartsUsers
 	anim_variant DRAGON_PULSE_POLLEN_PUFF, ANIM_POLLEN_PUFF, PollenPuffUsers
 	anim_variant STEEL_WING_PSYSHIELD_BASH, ANIM_PSYSHIELD_BASH, PsyshieldBashUsers
