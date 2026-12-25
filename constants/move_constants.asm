@@ -100,7 +100,7 @@
 	const TOXIC         ; $5c
 	const CONFUSION     ; $5d
 	const PSYCHIC_M     ; $5e
-	const INFERNAL_PARADE_BITTER_MALICE ; $5f
+	const INFERNAL_PARADE_BITTER_MALICE ; $5f (Barb Barrage for BarbBarrageUsers)
 	const HONE_CLAWS    ; $60
 	const AGILITY_ROCK_POLISH       ; $61
 	const QUICK_ATTACK  ; $62
@@ -439,6 +439,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_ASTONISH           ; (Mega Drain move ID, Astonish users)
 	const ANIM_BRANCH_POKE        ; (Peck move ID, Branch Poke users)
 	const ANIM_POUND              ; (Tackle move ID, Pound users)
+	const ANIM_BARB_BARRAGE       ; (Infernal Parade move ID, Barb Barrage users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10d

@@ -137,6 +137,7 @@ INCLUDE "data/pokemon/psywave_users.asm"
 INCLUDE "data/pokemon/psychic_fangs_users.asm"
 INCLUDE "data/pokemon/astonish_users.asm"
 INCLUDE "data/pokemon/branch_poke_users.asm"
+INCLUDE "data/pokemon/barb_barrage_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -748,6 +749,8 @@ AdjustBattleMoveType:
 	dw .Astonish
 	db PECK
 	dw .BranchPoke
+	db INFERNAL_PARADE_BITTER_MALICE
+	dw .BarbBarrage
 	db 0
 
 .PartnerMove:
@@ -1374,6 +1377,13 @@ AdjustBattleMoveType:
 	lb de, EFFECT_FLINCH_HIT, 30
 	jp .SetEffect
 
+.BarbBarrage:
+; Infernal Parade's slot used as Barb Barrage: physical, with a 50% chance to poison.
+	call .SpiritBreak ; physical, unless the physical/special split is off
+	push de
+	lb de, EFFECT_BARB_BARRAGE, 50
+	jp .SetEffect
+
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
 ; critical hit (see AddHighCritStages). Preserves de.
@@ -1912,6 +1922,9 @@ MoveStatVariants:
 	db PECK
 	dw BranchPokeUsers
 	db GRASS, 0
+	db INFERNAL_PARADE_BITTER_MALICE
+	dw BarbBarrageUsers
+	db POISON, 0
 	db 0
 
 GetMoveVariantStats::
@@ -2935,8 +2948,8 @@ GetPlayerMoveDisplayCategory::
 GetTempMonMoveCategory::
 ; a = category of [wCurMove] as shown for the Pokemon in wTempMon: special for
 ; Night Shade users' Seismic Toss and Water Shuriken users' Icicle Spear, physical
-; for Spirit Break users' Mystic Fire, Throat Chop users' Octazooka and Astonish
-; users' Mega Drain. Blood Moon
+; for Spirit Break users' Mystic Fire, Throat Chop users' Octazooka, Astonish
+; users' Mega Drain and Barb Barrage users' Infernal Parade. Blood Moon
 ; (Gigaton Hammer's slot) is special unless the physical/special split is off.
 ; Preserves everything except a.
 	push bc
@@ -2956,6 +2969,9 @@ GetTempMonMoveCategory::
 	ld e, PHYSICAL
 	cp CEASELESS_EDGE_STONE_AXE
 	jr z, .check
+	; Barb Barrage: Poison is physical with the split off, too
+	cp INFERNAL_PARADE_BITTER_MALICE
+	jr z, .check
 	call GetSpiritBreakCategory
 	jr nz, .keep
 .check
@@ -2964,7 +2980,7 @@ GetTempMonMoveCategory::
 	ld a, d
 	pop de
 	jr nc, .keep
-	cp ELECTRIC ; Electroweb is special like Mystic Fire
+	cp ELECTRIC ; Electroweb and Buzzy Buzz are special like the moves they replace
 	jr z, .keep
 	cp STEEL ; Mirror Shot is special like Octazooka
 	jr nz, .variant_category
@@ -3124,48 +3140,20 @@ GetTempMonMovePower::
 	push bc
 	call GetTempMonMoveVariant
 	jp nc, .base
+	; most slots have a single variant with another power
 	ld a, [wCurMove]
-	cp FAKE_OUT
-	ld b, FIRST_IMPRESSION_POWER
+	ld hl, .VariantPowers
+	ld c, (.VariantPowersEnd - .VariantPowers) / 2
+.next
+	cp [hl]
+	inc hl
+	ld b, [hl]
+	inc hl
 	jp z, .variant
-	cp FOUL_PLAY
-	ld b, BODY_PRESS_POWER
-	jp z, .variant
-	cp BUG_BITE
-	ld b, FLIP_TURN_POWER
-	jp z, .variant
-	cp FEINT_ATTACK
-	ld b, FLOWER_TRICK_POWER
-	jp z, .variant
-	cp RAGE
-	ld b, KOWTOW_CLEAVE_POWER
-	jp z, .variant
-	cp ICICLE_SPEAR
-	ld b, WATER_SHURIKEN_POWER
-	jp z, .variant
+	dec c
+	jr nz, .next
 	cp DOUBLE_SLAP_PIN_MISSILE
 	jr z, .double_slap
-	cp ACID
-	ld b, AIR_CUTTER_POWER
-	jp z, .variant
-	cp PSYSHOCK
-	ld b, NIGHT_DAZE_POWER
-	jp z, .variant
-	cp DRAINING_KISS
-	ld b, STORM_FRONT_POWER
-	jp z, .variant
-	cp BUBBLE_BEAM
-	ld b, LAUGHING_GAS_POWER
-	jp z, .variant
-	cp MOONBLAST
-	ld b, BOIL_POWER
-	jp z, .variant
-	cp FLAMETHROWER
-	ld b, FREEZE_DRY_POWER
-	jp z, .variant
-	cp DREAM_EATER
-	ld b, CRYSTAL_BOLT_POWER
-	jp z, .variant
 	cp DRAGON_RAGE
 	jr z, .dragon_rage
 	cp MEGA_DRAIN
@@ -3275,6 +3263,23 @@ GetTempMonMovePower::
 	pop de
 	pop hl
 	ret
+
+.VariantPowers:
+; move, power of its variant
+	db FAKE_OUT, FIRST_IMPRESSION_POWER
+	db FOUL_PLAY, BODY_PRESS_POWER
+	db BUG_BITE, FLIP_TURN_POWER
+	db FEINT_ATTACK, FLOWER_TRICK_POWER
+	db RAGE, KOWTOW_CLEAVE_POWER
+	db ICICLE_SPEAR, WATER_SHURIKEN_POWER
+	db ACID, AIR_CUTTER_POWER
+	db PSYSHOCK, NIGHT_DAZE_POWER
+	db DRAINING_KISS, STORM_FRONT_POWER
+	db BUBBLE_BEAM, LAUGHING_GAS_POWER
+	db MOONBLAST, BOIL_POWER
+	db FLAMETHROWER, FREEZE_DRY_POWER
+	db DREAM_EATER, CRYSTAL_BOLT_POWER
+.VariantPowersEnd:
 
 GetOpponentSpeciesForm:
 ; output: c = species, b = form of the opponent of the current turn
@@ -3700,6 +3705,8 @@ MoveNameVariants:
 	dw AstonishUsers, .Astonish
 	db PECK
 	dw BranchPokeUsers, .BranchPoke
+	db INFERNAL_PARADE_BITTER_MALICE
+	dw BarbBarrageUsers, .BarbBarrage
 	db 0
 
 .Transform:   db "Transform@"
@@ -3859,6 +3866,7 @@ MoveNameVariants:
 .PsychicFangs: db "PsychicFangs@"
 .Astonish:    db "Astonish@"
 .BranchPoke:  db "Branch Poke@"
+.BarbBarrage: db "Barb Barrage@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -4096,9 +4104,16 @@ GetListMovesFormIndex:
 	ret
 
 GetInfernalParadeFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Infernal Parade, 1 Bitter Malice.
+; Uses wListMovesSpecies/Form. Returns a = 0 Infernal Parade, 1 Bitter Malice,
+; 2 Barb Barrage.
 	ld hl, BitterMaliceUsers
-	jr GetListMovesFormIndex
+	call GetListMovesFormIndex
+	and a
+	ret nz
+	ld hl, BarbBarrageUsers
+	call GetListMovesFormIndex
+	add a
+	ret
 
 GetRockThrowFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Rock Throw, 1 Vine Whip.
@@ -4173,12 +4188,12 @@ GetPoisonPowderFormIndex::
 	add a
 	ret nz
 	ld hl, PoisonGasUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetStompFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Stomp, 1 Dire Claw.
 	ld hl, DireClawUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetMysticFireFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Mystic Fire, 1 Spirit Break,
@@ -4683,9 +4698,14 @@ CheckBattleAnimSubstitution::
 	jp .check_species_list
 .not_power_whip
 	cp INFERNAL_PARADE_BITTER_MALICE
+	jr nz, .not_infernal_parade
 	ld de, ANIM_BITTER_MALICE
 	ld hl, BitterMaliceUsers
-	jp z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_BARB_BARRAGE
+	ld hl, BarbBarrageUsers
+	jp .check_species_list
+.not_infernal_parade
 	cp FIRE_SPIN_INFESTATION
 	ld de, ANIM_INFESTATION
 	ld hl, InfestationUsers

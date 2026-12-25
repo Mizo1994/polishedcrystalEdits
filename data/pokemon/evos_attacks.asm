@@ -6257,6 +6257,7 @@ endc
 	learnset 21, TOXIC_SPIKES
 	learnset 23, TAUNT
 	learnset 25, PAIN_SPLIT ; Stockpile + Spit Up → HGSS move tutor
+	learnset 28, INFERNAL_PARADE_BITTER_MALICE ; Barb Barrage
 	learnset 29, REVERSAL ; Revenge → Sw/Sh move
 	learnset 31, DIG_PHANTOM_FORCE_DIVE
 	learnset 33, WATER_PULSE ; Brine → TM move
@@ -8132,6 +8133,7 @@ endc
 	learnset 21, TOXIC_SPIKES
 	learnset 23, TAUNT
 	learnset 25, PAIN_SPLIT ; Stockpile + Spit Up → HGSS move tutor
+	learnset 28, INFERNAL_PARADE_BITTER_MALICE ; Barb Barrage
 	learnset 29, REVERSAL ; Revenge → Sw/Sh move
 	learnset 31, DIG_PHANTOM_FORCE_DIVE
 	learnset 33, WATER_PULSE ; Brine → TM move

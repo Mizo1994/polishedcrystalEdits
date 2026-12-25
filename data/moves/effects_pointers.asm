@@ -207,4 +207,5 @@ MoveEffectsPointers:
 	dw AccuracyDown ; Flash
 	dw Grudge
 	dw Seance
+	dw BarbBarrage
 	assert_table_length NUM_MOVE_EFECTS

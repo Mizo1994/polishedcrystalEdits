@@ -2593,6 +2593,30 @@ InfernalParade:
 	posthiteffects
 	endmove
 
+BarbBarrage:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	conditionalboost
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	poisontarget
+	posthiteffects
+	endmove
+
 QuiverDance:
 	checkobedience
 	usedmovetext

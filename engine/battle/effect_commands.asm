@@ -6724,7 +6724,7 @@ BoostJumptable:
 	dbw ACROBATICS, DoAcrobatics
 	dbw FACADE,     DoFacade
 	dbw HEX,        DoHex
-	dbw INFERNAL_PARADE_BITTER_MALICE, DoHex
+	dbw INFERNAL_PARADE_BITTER_MALICE, DoInfernalParade
 	dbw VENOSHOCK,  DoVenoshock
 	dbw KNOCK_OFF,  DoKnockOff
 	dbw PURSUIT,    DoPursuit
@@ -6759,16 +6759,24 @@ DoFacade:
 	and 1 << BRN | 1 << PSN | 1 << PAR
 	jr DoubleDamageIfNZ
 
-DoHex:
-	ld a, BATTLE_VARS_STATUS_OPP
+DoInfernalParade:
+; Barb Barrage (its slot for BarbBarrageUsers) only doubles against poison.
+	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
-	and a
-	jr DoubleDamageIfNZ
+	cp EFFECT_BARB_BARRAGE
+	jr z, DoVenoshock
+	; fallthrough
+DoHex:
+	ld b, $ff ; any status problem
+	jr DoubleDamageIfOpponentStatus
 
 DoVenoshock:
+	ld b, 1 << PSN
+	; fallthrough
+DoubleDamageIfOpponentStatus:
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVar
-	bit PSN, a
+	and b
 	jr DoubleDamageIfNZ
 
 DoPursuit:

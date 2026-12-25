@@ -532,12 +532,15 @@ GetMoveDesc:
 .not_crabhammer
 	cp INFERNAL_PARADE_BITTER_MALICE
 	jr nz, .not_infernal_parade
-	; Infernal Parade's slot doubles as Bitter Malice
+	; Infernal Parade's slot doubles as Bitter Malice and Barb Barrage
 	farcall GetInfernalParadeFormIndex
 	and a
 	ld hl, InfernalParadeDescription
 	ret z
+	dec a
 	ld hl, BitterMaliceDescription
+	ret z
+	ld hl, BarbBarrageDescription
 	ret
 
 .not_infernal_parade

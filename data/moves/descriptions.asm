@@ -1637,6 +1637,11 @@ BitterMaliceDescription:
 	next "statused foes more"
 	done
 
+BarbBarrageDescription:
+	text "May poison. Double"
+	next "power if poisoned."
+	done
+
 InfestationDescription:
 	text "Swarms the foe for"
 	next "2-5 turns."
