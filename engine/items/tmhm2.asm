@@ -957,12 +957,15 @@ GetMoveDesc:
 .not_feint_attack
 	cp RAGE
 	jr nz, .not_rage
-	; Rage's slot doubles as Kowtow Cleave
+	; Rage's slot doubles as Kowtow Cleave and Darkest Lariat
 	farcall GetRageFormIndex
 	and a
 	ld hl, RageDescription
 	ret z
+	dec a
 	ld hl, KowtowCleaveDescription
+	ret z
+	ld hl, DarkestLariatDescription
 	ret
 
 .not_rage
