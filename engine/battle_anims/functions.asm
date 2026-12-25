@@ -5423,8 +5423,8 @@ BattleAnimFunction_Drum:
 	ld [hl], a
 	ld a, d
 	cp 3
-	ld a, 0
-	adc 0 ; 1 for the first 3 frames of the beat
+	sbc a
+	and 1 ; 1 for the first 3 frames of the beat
 	ld hl, BATTLEANIMSTRUCT_YOFFSET
 	add hl, bc
 	ld [hl], a
@@ -5648,9 +5648,9 @@ BattleAnim_RiseAndPop:
 	ld a, [hl]
 	sub e
 	ld [hl], a
-	ld a, d
-	adc 0
-	ld d, a
+	jr nc, .got_speed
+	inc d
+.got_speed
 	ld hl, BATTLEANIMSTRUCT_YOFFSET
 	add hl, bc
 	ld a, [hl]

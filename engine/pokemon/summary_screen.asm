@@ -934,7 +934,7 @@ SummaryScreen_PlaceFrontpic:
 
 .Animate:
 	call .CheckUnown
-	ld a, FALSE
+	ld a, FALSE ; no-optimize a = 0 (preserve the Z flag)
 	jr z, .got_align
 	inc a ; TRUE
 .got_align

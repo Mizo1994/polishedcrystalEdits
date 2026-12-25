@@ -171,8 +171,8 @@ ExtraStarter_GetMon:
 	ld b, 0
 	add hl, bc
 	add hl, bc
-	ld c, [hl]
-	inc hl
+	ld a, [hli]
+	ld c, a
 	ld b, [hl]
 	ret
 
@@ -195,7 +195,7 @@ TypeStarter_BuildList:
 	jr nz, .type_loop
 	ld hl, wExtraStarterCount
 	ld c, NUM_TYPE_STARTER_CHOICES
-	ld [hl], c
+	ld [hl], c ; no-optimize *hl++|*hl-- = b|c|d|e (a is the first index)
 	inc hl
 .loop
 	ld [hli], a

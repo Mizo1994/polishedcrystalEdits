@@ -93,7 +93,7 @@ HandleEmergencyExits:
 	pop af
 	ldh [hBattleTurn], a
 	ld a, [wBattleEnded]
-	cp 1
+	cp 1 ; no-optimize a == 1 (dec a can't set carry)
 	ccf
 	ret
 

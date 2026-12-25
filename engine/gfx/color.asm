@@ -626,7 +626,7 @@ ENDM
 	backpic_palette DrampaPalettes, DrampaBackpicPalettes
 	dw 0
 else
-	ret
+	ret ; no-optimize stub function
 endc
 
 GetEnemyFrontpicPalettePointer:
@@ -711,9 +711,8 @@ GetFrontpicPalettePointer:
 	cp b
 	ld a, b
 	pop bc
-	jr nz, GetTrainerPalettePointer
-	jr GetPlayerPicPalettePointer
-
+	jr z, GetPlayerPicPalettePointer
+	; fallthrough
 GetTrainerPalettePointer:
 	ld l, a
 	ld h, 0
@@ -836,7 +835,7 @@ if !DEF(MONOCHROME)
 	ld hl, MawileMiniPalettes
 	jr .got_table
 else
-	ret
+	ret ; no-optimize stub function
 endc
 
 GetMonNormalOrShinyPalettePointer:

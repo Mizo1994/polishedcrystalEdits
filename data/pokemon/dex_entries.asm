@@ -3368,7 +3368,7 @@ SECTION "StarlyPokedexEntry", ROMX
 StarlyPokedexEntry::
 	db "Starling@"
 	text "Their obnoxious"
-	next "cries are heard "
+	next "cries are heard"
 	next "in fields and on"
 	page "small mountains."
 	next "Their wings are"
@@ -3499,7 +3499,7 @@ SECTION "DuskullPokedexEntry", ROMX
 DuskullPokedexEntry::
 	db "Beckon@"
 	text "Ornery children"
-	next "are brought to "
+	next "are brought to"
 	next "order with stories"
 	page "of this #mon"
 	next "roaming during"
