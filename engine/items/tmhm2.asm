@@ -688,17 +688,6 @@ GetMoveDesc:
 	ret
 
 .not_fiery_dance
-	cp SCARY_FACE_STRING_SHOT
-	jr nz, .not_scary_face
-	; Scary Face's slot doubles as Toxic Thread
-	farcall GetScaryFaceFormIndex
-	and a
-	ld hl, ScaryFaceDescription
-	ret z
-	ld hl, ToxicThreadDescription
-	ret
-
-.not_scary_face
 	cp CEASELESS_EDGE_STONE_AXE
 	jr nz, .not_ceaseless_edge
 	; Ceaseless Edge's slot doubles as Stone Axe and Focus Punch
@@ -726,12 +715,15 @@ GetMoveDesc:
 .not_mud_slap
 	cp POISONPOWDER_POISON_GAS
 	jr nz, .not_poisonpowder
-	; PoisonPowder's slot doubles as Poison Gas
+	; PoisonPowder's slot doubles as Poison Gas and Toxic Thread
 	farcall GetPoisonPowderFormIndex
 	and a
 	ld hl, PoisonpowderDescription
 	ret z
+	dec a
 	ld hl, PoisonGasDescription
+	ret z
+	ld hl, ToxicThreadDescription
 	ret
 
 .not_poisonpowder

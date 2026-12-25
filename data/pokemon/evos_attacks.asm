@@ -5047,6 +5047,7 @@ endc
 	learnset 45, STICKY_WEB
 	learnset 47, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Cross Poison → TM move
 	learnset 50, FEINT_ATTACK ; Sticky Web → new move
+	learnset 51, POISONPOWDER_POISON_GAS ; Toxic Thread
 
 	evos_attacks Ariados
 	learnset 1, BUG_BITE ; evolution move
@@ -5076,6 +5077,7 @@ endc
 	learnset 53, STICKY_WEB
 	learnset 55, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Cross Poison → TM move
 	learnset 58, FEINT_ATTACK ; Sticky Web → new move
+	learnset 59, POISONPOWDER_POISON_GAS ; Toxic Thread
 
 	evos_attacks Crobat
 	learnset 1, X_SCISSOR ; evolution move

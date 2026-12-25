@@ -82,7 +82,7 @@
 	const GROWTH_WORK_UP        ; $4a
 	const RAZOR_LEAF    ; $4b
 	const SOLAR_BEAM    ; $4c
-	const POISONPOWDER_POISON_GAS ; $4d (PoisonPowder; Poison Gas for some Pokemon)
+	const POISONPOWDER_POISON_GAS ; $4d (PoisonPowder; Poison Gas or Toxic Thread for some Pokemon)
 	const DAZZLE        ; $4e (Séance for SeanceUsers)
 	const SLEEP_POWDER  ; $4f
 	const PETAL_DANCE_AEROBLAST ; $50 (Aeroblast or Heat Wave for some Pokemon)
@@ -343,7 +343,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SILVER_WIND        ; (AncientPower move ID, Silver Wind users)
 	const ANIM_OMINOUS_WIND       ; (AncientPower move ID, Ominous Wind users)
 	const ANIM_DIRE_CLAW          ; (Stomp move ID, Dire Claw users)
-	const ANIM_TOXIC_THREAD       ; (Scary Face move ID, Toxic Thread users)
+	const ANIM_TOXIC_THREAD       ; (PoisonPowder move ID, Toxic Thread users)
 	const ANIM_BOOMBURST          ; (Future Sight move ID, Boomburst users)
 	const ANIM_PARABOLIC_CHARGE   ; (Giga Drain move ID, Parabolic Charge users)
 	const ANIM_LIGHT_OF_RUIN      ; (Zap Cannon move ID, Light of Ruin users)
