@@ -139,6 +139,7 @@ INCLUDE "data/pokemon/psychic_fangs_users.asm"
 INCLUDE "data/pokemon/astonish_users.asm"
 INCLUDE "data/pokemon/branch_poke_users.asm"
 INCLUDE "data/pokemon/shell_side_arm_users.asm"
+INCLUDE "data/pokemon/hyper_drill_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -757,6 +758,8 @@ AdjustBattleMoveType:
 	dw .Astonish
 	db PECK
 	dw .BranchPoke
+	db GIGA_IMPACT
+	dw .HyperDrill
 	db 0
 
 .PartnerMove:
@@ -1400,6 +1403,13 @@ AdjustBattleMoveType:
 	lb de, EFFECT_FLINCH_HIT, 30
 	jp .SetEffect
 
+.HyperDrill:
+; Giga Impact's slot used as Hyper Drill: weaker, but with no recharge turn. It also
+; hits through Protect, which BattleCommand_checkhit tells by this effect.
+	push de
+	lb de, EFFECT_NORMAL_HIT, HYPER_DRILL_POWER
+	jp .SetEffectAndPower
+
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
 ; critical hit (see AddHighCritStages). Preserves de.
@@ -1950,6 +1960,9 @@ MoveStatVariants:
 	db PECK
 	dw BranchPokeUsers
 	db GRASS, 0
+	db GIGA_IMPACT
+	dw HyperDrillUsers
+	db NORMAL, 100
 	db 0
 
 GetMoveVariantStats::
@@ -3122,6 +3135,9 @@ GetTempMonMovePower::
 	cp RAGE
 	ld b, KOWTOW_CLEAVE_POWER ; and DARKEST_LARIAT_POWER
 	jp z, .variant
+	cp GIGA_IMPACT
+	ld b, HYPER_DRILL_POWER
+	jp z, .variant
 	cp ICICLE_SPEAR
 	ld b, WATER_SHURIKEN_POWER
 	jp z, .variant
@@ -3686,6 +3702,8 @@ MoveNameVariants:
 	dw AstonishUsers, .Astonish
 	db PECK
 	dw BranchPokeUsers, .BranchPoke
+	db GIGA_IMPACT
+	dw HyperDrillUsers, .HyperDrill
 	db 0
 
 .Transform:   db "Transform@"
@@ -3847,21 +3865,12 @@ MoveNameVariants:
 .PsychicFangs: db "PsychicFangs@"
 .Astonish:    db "Astonish@"
 .BranchPoke:  db "Branch Poke@"
+.HyperDrill:  db "Hyper Drill@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
-	ld a, [wListMovesSpecies]
-	ld c, a
-	ld a, [wListMovesForm]
-	ld b, a
-	push bc
 	ld hl, TransformUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, 1
-	ret c
-	xor a
-	ret
+	jmp GetListMovesFormIndex
 
 GetFutureSightFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Future Sight, 1 Meteor Shower,
@@ -3975,39 +3984,29 @@ GetFlameChargeFormIndex::
 GetCrabhammerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Crabhammer, 1 Triple Arrows,
 ; 2 Shadow Bone, 3 Aqua Cutter, 4 High Horsepower, 5 Shackle Shot.
-	ld a, [wListMovesSpecies]
-	ld c, a
-	ld a, [wListMovesForm]
-	ld b, a
-	push bc
 	ld hl, TripleArrowsUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, 1
-	ret c
-	push bc
+	call GetListMovesFormIndex
+	and a
+	ret nz
 	ld hl, ShadowBoneUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, 2
-	ret c
-	push bc
+	call GetListMovesFormIndex
+	add a
+	ret nz
 	ld hl, AquaCutterUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
+	call GetListMovesFormIndex
+	and a
 	ld a, 3
-	ret c
-	push bc
+	ret nz
 	ld hl, HighHorsepowerUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
+	call GetListMovesFormIndex
+	and a
 	ld a, 4
-	ret c
+	ret nz
 	ld hl, ShackleShotUsers
-	call GetSpeciesAndFormIndexFromHL
+	call GetListMovesFormIndex
+	and a
+	ret z
 	ld a, 5
-	ret c
-	xor a
 	ret
 
 GetPowerWhipFormIndex::
@@ -4350,6 +4349,11 @@ GetPsychoCutFormIndex::
 GetPeckFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Peck, 1 Branch Poke.
 	ld hl, BranchPokeUsers
+	jmp GetListMovesFormIndex
+
+GetGigaImpactFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Giga Impact, 1 Hyper Drill.
+	ld hl, HyperDrillUsers
 	jmp GetListMovesFormIndex
 
 GetBugBuzzFormIndex::
@@ -4785,6 +4789,10 @@ CheckBattleAnimSubstitution::
 	cp PECK
 	ld de, ANIM_BRANCH_POKE
 	ld hl, BranchPokeUsers
+	jp z, .check_species_list
+	cp GIGA_IMPACT
+	ld de, ANIM_HYPER_DRILL
+	ld hl, HyperDrillUsers
 	jp z, .check_species_list
 	cp FEINT_ATTACK
 	ld de, ANIM_FLOWER_TRICK
