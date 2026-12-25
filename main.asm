@@ -214,6 +214,7 @@ INCLUDE "engine/battle/move_effects/twilight.asm"
 SECTION "Variant Effects", ROMX
 
 INCLUDE "engine/battle/move_effects/variant_effects.asm"
+INCLUDE "engine/battle/move_effects/powder_dust.asm"
 
 
 SECTION "Emergency Exit", ROMX

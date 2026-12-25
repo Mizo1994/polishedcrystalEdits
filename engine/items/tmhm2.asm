@@ -1414,6 +1414,17 @@ GetMoveDesc:
 	ret
 
 .not_heal_bell
+	cp TAUNT
+	jr nz, .not_taunt
+	; Taunt's slot doubles as Powder Dust
+	farcall GetTauntFormIndex
+	and a
+	ld hl, TauntDescription
+	ret z
+	ld hl, PowderDustDescription
+	ret
+
+.not_taunt
 	cp FORESIGHT
 	jr nz, .not_foresight
 	; Foresight's slot doubles as Aurora Veil

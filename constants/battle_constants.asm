@@ -360,6 +360,12 @@ DEF ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | (1 << TOX
 	const SUBSTATUS_RAGE
 	const SUBSTATUS_LEECH_SEED
 
+; wBattleTurnFlags
+	const_def
+	const TURNFLAG_TOOK_DAMAGE_F
+	const TURNFLAG_PLAYER_POWDERED_F
+	const TURNFLAG_ENEMY_POWDERED_F
+
 DEF SEMI_INVULNERABLE_MASK EQU 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
 
 ; wPlayerHazards or wEnemyHazards bit masks (stackable)

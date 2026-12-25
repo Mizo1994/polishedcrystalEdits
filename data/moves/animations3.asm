@@ -969,3 +969,81 @@ BattleAnim3_FairyDust:
 	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
 	anim_wait 8
 	anim_ret
+
+BattleAnim3_PowderDust:
+	; Taunt's slot for Powder Dust users: the user beats its wings and blows scales
+	; at the target, which gets covered in fiery orange powder that glints like embers
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GLOW_YELLOW
+	anim_2gfx ANIM_GFX_POWDER, ANIM_GFX_SHINE
+	; the target shares lines with the wobbling user, so it is kept in place as objects
+	anim_battlergfx_2row
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $0, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
+.flap
+	anim_sound 6, 2, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_POWDER_SHOOT, 56, 80, $35
+	anim_obj ANIM_OBJ_POWDER_SHOOT, 56, 80, $2b
+	anim_wait 8
+	anim_obj ANIM_OBJ_POWDER_SHOOT, 56, 80, $39
+	anim_obj ANIM_OBJ_POWDER_SHOOT, 56, 80, $30
+	anim_wait 8
+	anim_loop 3, .flap
+	anim_wait 16
+	anim_incbgeffect ANIM_BG_WOBBLE_MON
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
+	anim_wait 5
+	anim_clearobjs
+	anim_wait 1
+.cover
+	anim_sound 0, 1, SFX_POWDER
+	anim_obj ANIM_OBJ_POWDER, 116, 16, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_POWDER, 148, 16, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_POWDER
+	anim_obj ANIM_OBJ_POWDER, 132, 16, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_POWDER, 108, 16, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_POWDER
+	anim_obj ANIM_OBJ_POWDER, 140, 16, $0
+	anim_wait 4
+	anim_loop 3, .cover
+	anim_wait 40
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_GLIMMER, 116, 64, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_GLIMMER, 148, 36, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_GLIMMER, 128, 48, $0
+	anim_wait 32
+	anim_ret
+
+BattleAnim3_PowderExplosion:
+	; Powder Dust going off on the Pokemon that used a Fire move. The blasts are
+	; spaced out so that they don't run out of sprites, which would cut them off
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
+	anim_2gfx ANIM_GFX_EXPLOSION, ANIM_GFX_FIRE
+	anim_sound 0, 0, SFX_EMBER
+	anim_obj ANIM_OBJ_BURNED, 56, 88, $10
+	anim_obj ANIM_OBJ_BURNED, 56, 88, $90
+	anim_wait 24
+	anim_clearobjs
+	anim_wait 1
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $4
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $4, $10
+	anim_sound 0, 0, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1, 44, 84, $0
+	anim_wait 12
+	anim_sound 0, 0, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1, 28, 72, $0
+	anim_wait 12
+	anim_sound 0, 0, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1, 60, 92, $0
+	anim_wait 12
+	anim_sound 0, 0, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1, 44, 80, $0
+	anim_wait 24
+	anim_ret

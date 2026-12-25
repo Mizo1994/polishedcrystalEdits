@@ -152,7 +152,7 @@ BattleTurn:
 	ld [wBattlePlayerAction], a
 	ld [wPlayerSwitchTarget], a
 	ld [wEnemySwitchTarget], a
-	ld [wTookAttackDamage], a
+	ld [wBattleTurnFlags], a
 	ld [wCurDamage], a
 	ld [wCurDamage + 1], a
 
@@ -1873,8 +1873,8 @@ LeppaRestorePP:
 
 DealDamageToOpponent:
 ; ONLY runs from attacking damage.
-	ld a, TRUE
-	ld [wTookAttackDamage], a
+	ld hl, wBattleTurnFlags
+	set TURNFLAG_TOOK_DAMAGE_F, [hl]
 	call GetOpponentIgnorableAbility
 	cp BERSERK
 	jr z, .berserk

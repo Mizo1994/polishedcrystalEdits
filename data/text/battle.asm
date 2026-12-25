@@ -714,6 +714,19 @@ TauntEffectText:
 	cont "taunt!"
 	prompt
 
+CoveredInPowderText:
+	text "<TARGET>"
+	line "is covered in"
+	cont "powder!"
+	prompt
+
+PowderExplodedText:
+	text "The flame touched"
+	line "the powder on"
+	cont "<USER>"
+	cont "and it exploded!"
+	prompt
+
 TauntedMoveText:
 	text "<USER> can't"
 	line "use "

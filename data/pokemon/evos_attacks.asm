@@ -341,6 +341,7 @@ endc
 	learnset 24, SAFEGUARD
 	learnset 26, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 28, GIGA_DRAIN_PARABOLIC_CHARGE
+	learnset 29, TAUNT ; Powder Dust (new move)
 	learnset 30, SING_HYPNOSIS_SPORE ; Whirlwind → new move
 	learnset 31, BUG_BUZZ
 	learnset 31, DRAINING_KISS ; Storm Front
@@ -1399,6 +1400,7 @@ endc
 	learnset 29, SLEEP_POWDER
 	learnset 31, AIR_SLASH
 	learnset 31, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Silver Wind
+	learnset 32, TAUNT ; Powder Dust (new move)
 	learnset 33, HEX
 	learnset 34, ACID ; Air Cutter
 	learnset 37, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
@@ -9142,6 +9144,7 @@ endc
 	learnset 18, DRAINING_KISS
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, PSYBEAM
+	learnset 27, TELEPORT ; Fairy Dust (new move)
 	learnset 28, THIEF
 	learnset 30, SIGNAL_BEAM
 	learnset 30, WING_ATTACK ; Covet
@@ -9163,6 +9166,8 @@ endc
 	learnset 18, DRAINING_KISS
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, PSYBEAM
+	learnset 27, TELEPORT ; Fairy Dust (new move)
+	learnset 30, TAUNT ; Powder Dust (new move)
 	learnset 32, THIEF
 	learnset 32, WING_ATTACK ; Covet
 	learnset 34, SIGNAL_BEAM
@@ -11622,6 +11627,7 @@ endc
 	learnset 25, PSYBEAM
 	learnset 27, SHOCKWAVE
 	learnset 28, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 29, TAUNT ; Powder Dust (new move)
 	learnset 30, DAZZLE
 	learnset 31, DRAINING_KISS
 	learnset 33, HEAL_BELL

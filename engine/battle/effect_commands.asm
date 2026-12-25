@@ -1081,6 +1081,11 @@ CheckUserIsCharging:
 	ret
 
 BattleCommand_doturn:
+	call .UsePP
+	farjp CheckPowderExplosion
+
+.UsePP:
+; Doesn't return if there's no PP left.
 	call CheckUserIsCharging
 	ret nz
 
@@ -1107,6 +1112,7 @@ BattleCommand_doturn:
 	jr c, .print
 	ld hl, NoPPLeftText
 .print
+	pop de ; skip CheckPowderExplosion
 	call StdBattleTextbox
 	jmp EndMoveEffect
 
