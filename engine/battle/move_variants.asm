@@ -7,6 +7,7 @@ INCLUDE "data/pokemon/fury_attack_users.asm"
 INCLUDE "data/pokemon/comet_punch_users.asm"
 INCLUDE "data/pokemon/elem_fang_users.asm"
 INCLUDE "data/pokemon/scratch_users.asm"
+INCLUDE "data/pokemon/pound_users.asm"
 INCLUDE "data/pokemon/metronome_forms.asm"
 INCLUDE "data/pokemon/barrier_forms.asm"
 INCLUDE "data/pokemon/sing_forms.asm"
@@ -150,18 +151,8 @@ CheckSpeciesInList::
 CheckCurPartyMonIsFlashUser::
 ; input: wCurPartyMon = party index
 ; output: carry if that Pokemon is in FlashUsers
-	ld a, [wCurPartyMon]
-	ld hl, wPartyMon1IsEgg
-	call GetPartyLocation
-	ld a, [hl]
-	and SPECIESFORM_MASK
-	ld d, a
-	ld bc, MON_SPECIES - MON_FORM
-	add hl, bc
-	ld c, [hl]
-	ld b, d
 	ld hl, FlashUsers
-	jmp CheckSpeciesInList
+	jmp CheckCurPartyMonInList
 
 CheckCurPartyMonIsFreshSnackUser::
 ; input: wCurPartyMon = party index
@@ -188,34 +179,14 @@ CheckCurPartyMonInList:
 CheckCurPartyMonIsPhantomForceUser::
 ; input: wCurPartyMon = party index
 ; output: carry if that Pokemon is in PhantomForceUsers
-	ld a, [wCurPartyMon]
-	ld hl, wPartyMon1IsEgg
-	call GetPartyLocation
-	ld a, [hl]
-	and SPECIESFORM_MASK
-	ld d, a
-	ld bc, MON_SPECIES - MON_FORM
-	add hl, bc
-	ld c, [hl]
-	ld b, d
 	ld hl, PhantomForceUsers
-	jmp CheckSpeciesInList
+	jmp CheckCurPartyMonInList
 
 CheckCurPartyMonIsPartingShotUser::
 ; input: wCurPartyMon = party index
 ; output: carry if that Pokemon is in PartingShotUsers
-	ld a, [wCurPartyMon]
-	ld hl, wPartyMon1IsEgg
-	call GetPartyLocation
-	ld a, [hl]
-	and SPECIESFORM_MASK
-	ld d, a
-	ld bc, MON_SPECIES - MON_FORM
-	add hl, bc
-	ld c, [hl]
-	ld b, d
 	ld hl, PartingShotUsers
-	jmp CheckSpeciesInList
+	jmp CheckCurPartyMonInList
 
 CheckCurPartyMonIsCoachingUser::
 ; input: wCurPartyMon = party index
@@ -226,18 +197,8 @@ CheckCurPartyMonIsCoachingUser::
 CheckCurPartyMonIsDiveUser::
 ; input: wCurPartyMon = party index
 ; output: carry if that Pokemon is in DiveUsers
-	ld a, [wCurPartyMon]
-	ld hl, wPartyMon1IsEgg
-	call GetPartyLocation
-	ld a, [hl]
-	and SPECIESFORM_MASK
-	ld d, a
-	ld bc, MON_SPECIES - MON_FORM
-	add hl, bc
-	ld c, [hl]
-	ld b, d
 	ld hl, DiveUsers
-	jmp CheckSpeciesInList
+	jmp CheckCurPartyMonInList
 
 CheckOpponentIsDiveUser::
 ; Carry if the opponent of the current turn is a Dive user.
@@ -3558,6 +3519,8 @@ MoveNameVariants:
 	dw CottonGuardUsers, .CottonGuard
 	db TACKLE_SCRATCH
 	dw ScratchUsers, .Scratch
+	db TACKLE_SCRATCH
+	dw PoundUsers, .Pound
 	db FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	dw CometPunchUsers, .CometPunch
 	db FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
@@ -3857,6 +3820,7 @@ MoveNameVariants:
 .IronDefense: db "Iron Defense@"
 .AcidArmor:   db "Acid Armor@"
 .Scratch:     db "Scratch@"
+.Pound:       db "Pound@"
 .FuryAttack:  db "Fury Attack@"
 .CometPunch:  db "Comet Punch@"
 .Withdraw:    db "Withdraw@"
@@ -5277,9 +5241,14 @@ CheckBattleAnimSubstitution::
 	ld hl, StunSporeUsers
 	jp z, .check_species_list
 	cp TACKLE_SCRATCH
+	jr nz, .not_tackle
 	ld de, ANIM_SCRATCH
 	ld hl, ScratchUsers
-	jp z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_POUND
+	ld hl, PoundUsers
+	jp .check_species_list
+.not_tackle
 	cp DEFENSE_CURL_WITHDRAW_HARDEN
 	ret nz
 

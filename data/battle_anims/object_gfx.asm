@@ -136,6 +136,7 @@ AnimObjGFX:
 	battleanimgfx  8, AnimObjSeanceGhostGFX
 	battleanimgfx2 18, AnimObjEvilEyesGFX
 	battleanimgfx2 16, AnimObjBranchGFX
+	battleanimgfx2 16, AnimObjAirSlashGFX
 	assert_table_length NUM_ANIM_GFX + 1
 
 AnimBallObjGFX:

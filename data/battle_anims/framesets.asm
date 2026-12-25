@@ -907,6 +907,24 @@ endr
 	battleoamframe BATTLEANIMOAMSET_EVIL_EYES_NARROW, 14
 	battleoamframe BATTLEANIMOAMSET_EVIL_EYES_SLIT,  3
 	battleoamdelete
+	db 0 ; padding
+	; Air Slash's frames, picked by BattleAnimFunction_AirSlash.
+	; AIR_BLADE_RIGHT_FRAME: a blade of air grows, facing right
+	battleoamframe BATTLEANIMOAMSET_AIR_BLADE_SMALL,  3
+	battleoamframe BATTLEANIMOAMSET_AIR_BLADE_BIG, 32
+	battleoamend
+	db 0 ; padding
+	; AIR_BLADE_LEFT_FRAME: the same, facing left
+	battleoamframe BATTLEANIMOAMSET_AIR_BLADE_SMALL,  3, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_AIR_BLADE_BIG, 32, B_OAM_XFLIP
+	battleoamend
+	db 0 ; padding
+	; AIR_CUT_FRAME: a cut opens and closes, with smaller ones spreading beside it
+	battleoamframe BATTLEANIMOAMSET_AIR_CUT_THIN,  1
+	battleoamframe BATTLEANIMOAMSET_AIR_CUT_OPEN,  3
+	battleoamframe BATTLEANIMOAMSET_AIR_CUT_SPREAD,  5
+	battleoamframe BATTLEANIMOAMSET_AIR_CUT_CLOSE,  4
+	battleoamdelete
 
 .Frameset_SpellbindCircle:
 	; a magic circle opens, turns by 1/8 every 12 frames, then snaps shut
