@@ -414,6 +414,7 @@ endc
 	fardw2 BattleAnim2_RegalShieldBreak
 	fardw2 BattleAnim2_Coaching
 	fardw BattleAnim_ChillyReception
+	fardw3 BattleAnim3_FairyDust
 	fardw BattleAnim_StunSpore
 	fardw BattleAnim_PinMissile
 	fardw2 BattleAnim2_TailSlap

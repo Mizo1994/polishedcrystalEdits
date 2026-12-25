@@ -99,6 +99,7 @@ INCLUDE "data/pokemon/partner_move_users.asm"
 INCLUDE "data/pokemon/parting_shot_users.asm"
 INCLUDE "data/pokemon/coaching_users.asm"
 INCLUDE "data/pokemon/chilly_reception_users.asm"
+INCLUDE "data/pokemon/fairy_dust_users.asm"
 INCLUDE "data/pokemon/stun_spore_users.asm"
 INCLUDE "data/pokemon/pin_missile_users.asm"
 INCLUDE "data/pokemon/grudge_users.asm"
@@ -213,6 +214,12 @@ CheckCurPartyMonIsChillyReceptionUser::
 ; input: wCurPartyMon = party index
 ; output: carry if that Pokemon is in ChillyReceptionUsers
 	ld hl, ChillyReceptionUsers
+	jr CheckCurPartyMonInList
+
+CheckCurPartyMonIsFairyDustUser::
+; input: wCurPartyMon = party index
+; output: carry if that Pokemon is in FairyDustUsers
+	ld hl, FairyDustUsers
 	jr CheckCurPartyMonInList
 
 CheckCurPartyMonIsDiveUser::
@@ -1093,10 +1100,13 @@ AdjustBattleMoveType:
 ; Teleport's slot used as Coaching: switches out, and raises the Attack and Sp.
 ; Atk of the Pokemon that comes in. Parting Shot users (the Dark-type variant) also
 ; get here and keep the effect set above. Chilly Reception (the Ice-type variant)
-; starts hail before switching out instead.
+; starts hail before switching out instead, and Fairy Dust (the Fairy-type variant)
+; gives the target a random status problem.
 	ld a, d
 	cp ICE
 	jr z, .ChillyReception
+	cp FAIRY
+	jr z, .FairyDust
 	cp FIGHTING
 	ret nz
 	push de
@@ -1106,6 +1116,11 @@ AdjustBattleMoveType:
 .ChillyReception:
 	push de
 	lb de, EFFECT_CHILLY_RECEPTION, 0
+	jmp .SetEffect
+
+.FairyDust:
+	push de
+	lb de, EFFECT_FAIRY_DUST, 0
 	jmp .SetEffect
 
 .Flash:
@@ -1993,6 +2008,9 @@ MoveStatVariants:
 	db TELEPORT
 	dw ChillyReceptionUsers
 	db ICE, 0
+	db TELEPORT
+	dw FairyDustUsers
+	db FAIRY, 80
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers
 	db GRASS, 90
@@ -3021,10 +3039,17 @@ CheckUserMoveIsPowder::
 ; Carry if the user's current move is a powder move. Sing is Spore (a powder
 ; move) for the Pokemon in SporeUsers. PoisonPowder is Poison Gas or Toxic Thread
 ; (not powder moves) for the Pokemon in PoisonGasUsers and ToxicThreadUsers.
-; Thunder Wave is Stun Spore (a powder move) for the Pokemon in StunSporeUsers. Preserves bc, de and hl.
+; Thunder Wave is Stun Spore (a powder move) for the Pokemon in StunSporeUsers.
+; Teleport is a powder move only as Fairy Dust. Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
+	; go by the effect, so a Fairy Dust bounced with Magic Bounce still counts
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_FAIRY_DUST
+	scf
+	jr z, .done
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp POISONPOWDER_POISON_GAS
@@ -3585,6 +3610,8 @@ MoveNameVariants:
 	dw CoachingUsers, .Coaching
 	db TELEPORT
 	dw ChillyReceptionUsers, .ChillyReception
+	db TELEPORT
+	dw FairyDustUsers, .FairyDust
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers, .StunSpore
 	db DOUBLE_SLAP_PIN_MISSILE
@@ -3789,6 +3816,7 @@ MoveNameVariants:
 .PartingShot: db "Parting Shot@"
 .Coaching:    db "Coaching@"
 .ChillyReception: db "ChillyRecept@"
+.FairyDust:   db "Fairy Dust@"
 .StunSpore:   db "Stun Spore@"
 .PinMissile:  db "Pin Missile@"
 .TailSlap:    db "Tail Slap@"
@@ -4262,17 +4290,18 @@ GetFakeTearsFormIndex::
 
 GetTeleportFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Teleport, 1 Parting Shot, 2 Coaching,
-; 3 Chilly Reception.
+; 3 Chilly Reception, 4 Fairy Dust.
 	ld hl, PartingShotUsers
 	ld de, CoachingUsers
 	call GetTwoListMovesFormIndex
 	and a
 	ret nz
 	ld hl, ChillyReceptionUsers
-	call GetListMovesFormIndex
+	ld de, FairyDustUsers
+	call GetTwoListMovesFormIndex
 	and a
 	ret z
-	ld a, 3
+	add 2
 	ret
 
 GetSmokescreenFormIndex::
@@ -4507,6 +4536,9 @@ CheckBattleAnimSubstitution::
 	call .check_effect
 	ld b, EFFECT_CHILLY_RECEPTION
 	ld de, ANIM_CHILLY_RECEPTION
+	call .check_effect
+	ld b, EFFECT_FAIRY_DUST
+	ld de, ANIM_FAIRY_DUST
 	jr .check_effect
 .not_teleport
 	cp GROWL

@@ -162,8 +162,8 @@ GetMonSubmenuItems:
 	jr nc, .next
 	jr .add_item
 .not_fresh_snack
-	; Teleport is not a field move for Parting Shot, Coaching or Chilly
-	; Reception users
+	; Teleport is not a field move for Parting Shot, Coaching, Chilly
+	; Reception or Fairy Dust users
 	cp TELEPORT
 	jr nz, .not_teleport
 	push bc
@@ -173,6 +173,8 @@ GetMonSubmenuItems:
 	farcall CheckCurPartyMonIsCoachingUser
 	jr c, .no_field_teleport
 	farcall CheckCurPartyMonIsChillyReceptionUser
+	jr c, .no_field_teleport
+	farcall CheckCurPartyMonIsFairyDustUser
 .no_field_teleport
 	pop hl
 	pop bc

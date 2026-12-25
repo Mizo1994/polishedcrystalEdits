@@ -902,7 +902,8 @@ GetMoveDesc:
 .not_acid
 	cp TELEPORT
 	jr nz, .not_teleport
-	; Teleport's slot doubles as Parting Shot, Coaching and Chilly Reception
+	; Teleport's slot doubles as Parting Shot, Coaching, Chilly Reception
+	; and Fairy Dust
 	farcall GetTeleportFormIndex
 	and a
 	ld hl, TeleportDescription
@@ -913,7 +914,10 @@ GetMoveDesc:
 	dec a
 	ld hl, CoachingDescription
 	ret z
+	dec a
 	ld hl, ChillyReceptionDescription
+	ret z
+	ld hl, FairyDustDescription
 	ret
 
 .not_teleport

@@ -2861,6 +2861,20 @@ ChillyReception:
 	coaching ; see CoachingEffect
 	endmove
 
+FairyDust:
+; Teleport's slot for Fairy Dust users
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpowder
+	checkpriority
+	bounceback
+	checksafeguard
+	partingshot ; see PartingShotEffect
+	endmove
+
 Grudge:
 ; Shell Smash's slot for Grudge users
 	checkobedience
