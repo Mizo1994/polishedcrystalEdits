@@ -1314,7 +1314,7 @@ endr
 
 	ld a, EFFECTIVE
 	ld [wTypeModifier], a
-	ld bc, NUM_LEVEL_STATS
+	ld bc, NUM_ACTUAL_LEVEL_STATS
 	ldh a, [hBattleTurn]
 	and a
 	ld hl, wPlayerStatLevels

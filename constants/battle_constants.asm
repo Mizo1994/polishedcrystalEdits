@@ -76,6 +76,7 @@ DEF NUM_AFFECTION_LEVELS EQU const_value
 	const SP_DEFENSE
 	const ACCURACY
 	const EVASION
+DEF NUM_ACTUAL_LEVEL_STATS EQU const_value ; the byte after these is the side's Séance count
 	const MULTIPLE_STATS ; used for BattleCommand_Curse
 DEF NUM_LEVEL_STATS EQU const_value
 
