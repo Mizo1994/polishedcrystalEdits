@@ -904,20 +904,28 @@ GetBattleAnimPointer::
 	ld a, [hli]
 	ld [wBattleAnimAddress], a
 	ld a, [hl]
-	; Bit 15 set marks an animation in "Battle Animations 2", and bits 14 and 15
-	; both clear one in "Battle Animations 3" (see fardw2 and fardw3)
-	ld b, BANK("Battle Animations 2")
+	; Bit 15 set marks an animation in "Battle Animations 2", or in "Battle
+	; Animations 3" if bit 14 is clear
 	bit 7, a
-	jr nz, .got_bank
-	ld b, BANK("Battle Animations")
-	bit 6, a
-	jr nz, .got_bank
-	ld b, BANK("Battle Animations 3")
-.got_bank
-	and HIGH($3fff)
-	or HIGH($4000)
+	jr nz, .bank2
 	ld [wBattleAnimAddress + 1], a
-	ld a, b
+	ld a, BANK("Battle Animations")
+	ld [wBattleAnimBank], a
+	ret
+
+.bank2
+	res 7, a
+	bit 6, a
+	jr z, .bank3
+	ld [wBattleAnimAddress + 1], a
+	ld a, BANK("Battle Animations 2")
+	ld [wBattleAnimBank], a
+	ret
+
+.bank3
+	set 6, a
+	ld [wBattleAnimAddress + 1], a
+	ld a, BANK("Battle Animations 3")
 	ld [wBattleAnimBank], a
 	ret
 
