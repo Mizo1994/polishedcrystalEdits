@@ -139,14 +139,14 @@ BattleAnim3_SolarBlade:
 	anim_obj ANIM_OBJ_SOLAR_BLADE, 60, 80, $0
 	anim_wait 8
 	anim_sound 0, 0, SFX_SHINE
-	anim_obj ANIM_OBJ_SOLAR_BLADE_TIP, 92, 48, $0
+	anim_obj ANIM_OBJ_SOLAR_BLADE_TIP, 84, 56, $0
 	anim_bgeffect ANIM_BG_FLASH_WHITE, $0, $4, $2
 	anim_wait 36
 	anim_clearobjs
 	; and sweeps through the target
 	anim_sound 0, 0, SFX_RAZOR_WIND
 	anim_obj ANIM_OBJ_SOLAR_BLADE_SWING, 60, 80, $0
-	anim_obj ANIM_OBJ_SOLAR_BLADE_TIP_SWING, 92, 48, $0
+	anim_obj ANIM_OBJ_SOLAR_BLADE_TIP_SWING, 84, 56, $0
 	anim_wait 8
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $4, $0
 	anim_sound 0, 1, SFX_CUT
