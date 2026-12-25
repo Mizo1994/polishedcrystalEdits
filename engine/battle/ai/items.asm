@@ -372,7 +372,7 @@ AI_Items:
 	jmp c, .DontUse
 	ld b, 20
 	call EnemyUsedPotion
-	jr .Use
+	jmp .Use
 
 .GuardSpec:
 	call .XItem
