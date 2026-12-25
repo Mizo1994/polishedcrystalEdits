@@ -2923,7 +2923,20 @@ Defog:
 	hastarget
 	checkhit
 	checkpriority
-	bounceback
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	loweroppstathit EVASION
+	posthiteffects
 	defog
 	endmove
 

@@ -2,67 +2,15 @@
 ; is full.
 
 _BattleCommand_defog:
-; Lower the target's evasion by 1 stage, then clear away the screens, Safeguard and
-; Mist on its side and the entry hazards on both sides. Nothing that protects the
-; target's evasion (even a Substitute) stops the rest.
-	ld a, [wAttackMissed]
-	and a
-	jr nz, .failed
-	call CheckDefogClearsAnything
-	jr z, .lower_evasion ; plays the animation, or prints why it failed
-	farcall AnimateCurrentMove
-	; the move works, so don't tell about evasion that's protected
-	farcall CheckAlreadyExecuted
-	call .lower_evasion
+; Clear away the screens, Safeguard and Mist on the target's side and the entry hazards
+; on both sides. Runs after the damage and the evasion drop, and nothing that blocks
+; the drop (even a Substitute) stops it.
 	farcall _BattleCommand_brickbreak
 	call ClearOpponentGuards
 	xor a
 	call ClearSideHazards
 	ld a, 1
 	jr ClearSideHazards
-
-.lower_evasion
-	ld b, EVASION
-	ld a, STAT_TARGET | STAT_LOWER | STAT_CANMISS
-	farjp FarChangeStat
-
-.failed
-	farcall AnimateFailedMove
-	farjp GetFailureResultText
-
-CheckDefogClearsAnything:
-; Returns nz if there is something for Defog to clear.
-	ldh a, [hBattleTurn]
-	and a
-	ld hl, wEnemyScreens
-	ld de, wEnemyWards
-	jr z, .got_side
-	ld hl, wPlayerScreens
-	ld de, wPlayerWards
-.got_side
-	assert wPlayerScreens + 1 == wPlayerGuards
-	assert wEnemyScreens + 1 == wEnemyGuards
-	ld a, [hli]
-	or [hl]
-	ret nz
-	ld a, [de]
-	and WARDS_AURORA_VEIL
-	ret nz
-	ld hl, wPlayerSideStatus
-	ld a, [wEnemySideStatus]
-	or [hl]
-	and SIDE_STEALTH_ROCK
-	ret nz
-	ld hl, wPlayerSeanceCount
-	ld a, [wEnemySeanceCount]
-	or [hl]
-	and SIDE_MYCELIUM_TRAP
-	ret nz
-	ld hl, wPlayerHazards
-	ld a, [wEnemyHazards]
-	or [hl]
-	and HAZARDS_SPIKES | HAZARDS_TOXIC_SPIKES | HAZARDS_STICKY_WEB
-	ret
 
 ClearOpponentGuards:
 ; Removes Safeguard and Mist from the target's side.

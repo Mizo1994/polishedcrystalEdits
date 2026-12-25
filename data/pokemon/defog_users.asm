@@ -1,6 +1,7 @@
-; Minimize is a shared move slot: Defog (Flying, never misses) for these Pokemon, so
-; don't give them Minimize. It lowers the target's evasion and clears the entry hazards
-; on both sides and the target's screens (see _BattleCommand_defog). They're the ones
+; Minimize is a shared move slot: Defog (Flying, special, never misses) for these
+; Pokemon, so don't give them Minimize. It does damage, lowers the target's evasion and
+; clears the entry hazards on both sides and the target's screens (see
+; _BattleCommand_defog). They're the ones
 ; that learn it in the official games, plus Kleavor and Hisuian Decidueye, which only
 ; have it if they learned it before evolving.
 

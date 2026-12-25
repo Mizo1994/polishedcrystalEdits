@@ -677,9 +677,6 @@ AdjustBattleMoveType:
 	cp STICKY_WEB
 	call z, .GetCaster ; Mycelium Trap; may change bc
 	ld a, [wNamedObjectIndex]
-	cp MINIMIZE
-	call z, .GetCaster ; Defog; may change bc
-	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
 	ld a, [wNamedObjectIndex]
@@ -1177,9 +1174,21 @@ AdjustBattleMoveType:
 	jmp .SetEffect
 
 .Defog:
-; Minimize's slot used as Defog: lowers evasion and clears hazards and screens.
+; Minimize's slot used as Defog: a damaging move that lowers evasion and clears
+; hazards and screens. It's special unless the physical/special split is off.
 	push de
-	lb de, EFFECT_DEFOG, 0
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], DEFOG_POWER
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVarAddr
+	ld [hl], SPECIAL
+	ld a, [wInitialOptions]
+	bit PSS_OPT, a
+	jr nz, .got_defog_category
+	ld [hl], PHYSICAL
+.got_defog_category
+	lb de, EFFECT_DEFOG, 100
 	jmp .SetEffect
 
 .Flash:
@@ -3354,7 +3363,8 @@ GetTempMonMoveCategory::
 ; users' Head Smash, physical for Spirit Break users' Mystic Fire, Throat Chop users'
 ; Octazooka, Astonish users' Mega Drain and Barb Barrage users' Infernal Parade.
 ; Blood Moon
-; (Gigaton Hammer's slot) is special unless the physical/special split is off.
+; (Gigaton Hammer's slot) is special unless the physical/special split is off, and so
+; is Defog (Minimize's slot), which is physical then.
 ; Preserves everything except a.
 	push bc
 	push de
@@ -3364,6 +3374,8 @@ GetTempMonMoveCategory::
 	jr z, .gigaton_hammer
 	cp MEGA_DRAIN
 	jr z, .mega_drain
+	cp MINIMIZE
+	jr z, .minimize
 	ld e, SPECIAL
 	cp SEISMIC_TOSS_NIGHT_SHADE
 	jr z, .check
@@ -3413,6 +3425,16 @@ GetTempMonMoveCategory::
 	ld e, PHYSICAL
 	jr .variant_category
 
+.minimize
+	call GetTempMonMoveVariant
+	jr nc, .keep
+	ld e, SPECIAL
+	ld a, [wInitialOptions]
+	bit PSS_OPT, a
+	jr nz, .variant_category
+	ld e, PHYSICAL
+	jr .variant_category
+
 .gigaton_hammer
 	call GetTempMonMoveVariant
 	jr nc, .keep
@@ -3424,6 +3446,19 @@ GetTempMonMoveCategory::
 	jr z, .keep
 	ld e, SPECIAL
 	jr .variant_category
+
+GetUserMoveFixedCategory::
+; Like GetMoveFixedCategory, but for the Pokemon whose turn it is: Minimize isn't a
+; status move for Defog users. Works before the move is chosen.
+	cp MINIMIZE
+	jmp nz, GetMoveFixedCategory
+	call CheckUserMoveIsSound.GetUserSpecies
+	ld a, MINIMIZE
+	call GetMoveVariantStats
+	ld a, STATUS
+	ret nc
+	ld a, SPECIAL
+	ret
 
 GetSpiritBreakCategory:
 ; input: a = move

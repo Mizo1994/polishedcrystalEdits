@@ -1569,8 +1569,8 @@ AI_Smart_PowderDust:
 
 AI_Smart_Defog:
 ; 80% chance to greatly encourage this move if there are entry hazards on the
-; enemy's side, or 50% if the player has screens up. Otherwise discourage it, and
-; don't use it at all if it would only clear the hazards on the player's side.
+; enemy's side, or 50% if the player has screens up. Otherwise, greatly discourage it
+; if it would only clear the hazards on the player's side.
 	ld a, [wEnemySideStatus]
 	and SIDE_STEALTH_ROCK
 	jr nz, .hazards
@@ -1586,7 +1586,6 @@ AI_Smart_Defog:
 	ld a, [wPlayerWards]
 	and WARDS_AURORA_VEIL
 	jr nz, .screens
-	inc [hl]
 	ld a, [wPlayerSideStatus]
 	and SIDE_STEALTH_ROCK
 	jmp nz, AIDiscourageMove
