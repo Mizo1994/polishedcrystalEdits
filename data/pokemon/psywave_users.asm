@@ -1,6 +1,6 @@
 ; Dragon Rage is a shared move slot: Psywave (Psychic) for these Pokemon, so don't
-; give them Dragon Rage. It does a random 50% to 150% of the user's level as damage
-; (see GetPsywaveDamage).
+; give them Dragon Rage. It does a random 100% to 150% of the user's level as
+; damage (see GetPsywaveDamage).
 
 PsywaveUsers:
 	dp STARYU

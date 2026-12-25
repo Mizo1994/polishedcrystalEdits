@@ -2,7 +2,7 @@
 ; Commands" or "Move Variants" because those banks are full.
 
 GetPsywaveDamage::
-; Psywave (Dragon Rage's slot for PsywaveUsers) does a random 50% to 150% of the
+; Psywave (Dragon Rage's slot for PsywaveUsers) does a random 100% to 150% of the
 ; user's level.
 ; input: b = PSYWAVE_POWER, hl = the user's level
 ; output: a = high byte and b = low byte of the damage (at least 1)
@@ -10,10 +10,10 @@ GetPsywaveDamage::
 	ld c, a
 	ld b, 0
 	push bc
-	ld a, 150 - 50 + 1
+	ld a, 150 - 100 + 1
 	call BattleRandomRange
 	pop bc
-	add 50
+	add 100
 	ld hl, 0
 	rst AddNTimes
 	; hl = level * percentage; divide it by 100
