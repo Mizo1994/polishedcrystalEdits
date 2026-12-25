@@ -470,6 +470,11 @@ if !DEF(MONOCHROME)
 	RGB 31, 30, 15
 	RGB 27, 18, 03
 	RGB 09, 05, 00
+; ice peak (Mountain Gale's snow-capped mountain)
+	RGB 31, 31, 31
+	RGB 31, 31, 31
+	RGB 12, 23, 31
+	RGB 03, 08, 20
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR

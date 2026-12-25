@@ -376,6 +376,15 @@ BattleAnimOAMData:
 	battleanimoam $00, 14, .OAMData_CleaveEnd ; BATTLEANIMOAMSET_CLEAVE_END
 	battleanimoam $00,  8, .OAMData_CleaveCut ; BATTLEANIMOAMSET_CLEAVE_CUT
 	battleanimoam $00, 22, .OAMData_CleaveGash ; BATTLEANIMOAMSET_CLEAVE_GASH
+	battleanimoam $00,  1, .OAMData_IcePeak       ; BATTLEANIMOAMSET_ICE_PEAK_1
+	battleanimoam $00,  4, .OAMData_IcePeak       ; BATTLEANIMOAMSET_ICE_PEAK_2
+	battleanimoam $00,  8, .OAMData_IcePeak       ; BATTLEANIMOAMSET_ICE_PEAK_3
+	battleanimoam $00, 13, .OAMData_IcePeak       ; BATTLEANIMOAMSET_ICE_PEAK_4
+	battleanimoam $00, 18, .OAMData_IcePeak       ; BATTLEANIMOAMSET_ICE_PEAK_5
+	battleanimoam $00, 18, .OAMData_IcePeakBroken ; BATTLEANIMOAMSET_ICE_PEAK_BROKEN
+	battleanimoam $00,  8, .OAMData_IcePeakBroken ; BATTLEANIMOAMSET_ICE_PEAK_TOP
+	battleanimoam $00,  6, .OAMData_IcePeakLeft ; BATTLEANIMOAMSET_ICE_PEAK_LEFT
+	battleanimoam $00,  4, .OAMData_IcePeakRight ; BATTLEANIMOAMSET_ICE_PEAK_RIGHT
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
@@ -2712,3 +2721,48 @@ BattleAnimOAMData:
 	dbsprite  -2,   2, 0, 0, $20, OAM_XFLIP | OAM_YFLIP
 	dbsprite  -4,   3, 0, 0, $1f, OAM_XFLIP | OAM_YFLIP
 	dbsprite  -3,   3, 0, 0, $1e, OAM_XFLIP | OAM_YFLIP
+
+; Mountain Gale's ice mountain. While it rises, only the first rows are shown.
+.OAMData_IcePeak:
+	dbsprite  -1,  -3, 4, 4, $00, $0
+	dbsprite  -2,  -2, 4, 4, $01, $0
+	dbsprite  -1,  -2, 4, 4, $02, $0
+	dbsprite   0,  -2, 4, 4, $03, $0
+	dbsprite  -2,  -1, 4, 4, $04, $0
+	dbsprite  -1,  -1, 4, 4, $05, $0
+	dbsprite   0,  -1, 4, 4, $06, $0
+	dbsprite   1,  -1, 4, 4, $07, $0
+	dbsprite  -3,   0, 4, 4, $08, $0
+	dbsprite  -2,   0, 4, 4, $09, $0
+	dbsprite  -1,   0, 4, 4, $0a, $0
+	dbsprite   0,   0, 4, 4, $0b, $0
+	dbsprite   1,   0, 4, 4, $0c, $0
+	dbsprite  -3,   1, 4, 4, $0d, $0
+	dbsprite  -2,   1, 4, 4, $0e, $0
+	dbsprite  -1,   1, 4, 4, $0f, $0
+	dbsprite   0,   1, 4, 4, $10, $0
+	dbsprite   1,   1, 4, 4, $11, $0
+
+; The mountain once it's torn off the ground: the summit, then the left and right of the
+; base, which it breaks into
+.OAMData_IcePeakBroken:
+	dbsprite  -1,  -3, 4, 4, $00, $0
+	dbsprite  -2,  -2, 4, 4, $01, $0
+	dbsprite  -1,  -2, 4, 4, $02, $0
+	dbsprite   0,  -2, 4, 4, $03, $0
+	dbsprite  -2,  -1, 4, 4, $04, $0
+	dbsprite  -1,  -1, 4, 4, $05, $0
+	dbsprite   0,  -1, 4, 4, $06, $0
+	dbsprite   1,  -1, 4, 4, $07, $0
+.OAMData_IcePeakLeft:
+	dbsprite  -3,   0, 4, 4, $08, $0
+	dbsprite  -2,   0, 4, 4, $09, $0
+	dbsprite  -1,   0, 4, 4, $0a, $0
+	dbsprite  -3,   1, 4, 4, $12, $0
+	dbsprite  -2,   1, 4, 4, $13, $0
+	dbsprite  -1,   1, 4, 4, $14, $0
+.OAMData_IcePeakRight:
+	dbsprite   0,   0, 4, 4, $0b, $0
+	dbsprite   1,   0, 4, 4, $0c, $0
+	dbsprite   0,   1, 4, 4, $15, $0
+	dbsprite   1,   1, 4, 4, $16, $0

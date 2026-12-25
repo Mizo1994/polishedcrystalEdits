@@ -348,6 +348,7 @@ AnimObjShellShotGFX::    INCBIN "gfx/battle_anims/shell_shot.2bpp.lzp"
 AnimObjGlaiveGFX::       INCBIN "gfx/battle_anims/glaive.2bpp.lzp"
 
 AnimObjBranchGFX::       INCBIN "gfx/battle_anims/branch.2bpp.lzp"
+AnimObjIcePeakGFX::      INCBIN "gfx/battle_anims/ice_peak.2bpp.lzp"
 AnimObjHyperDrillGFX::   INCBIN "gfx/battle_anims/hyper_drill.2bpp.lzp"
 AnimObjAirSlashGFX::     INCBIN "gfx/battle_anims/air_slash.2bpp.lzp"
 AnimObjAppleGFX::        INCBIN "gfx/battle_anims/apple.2bpp.lzp"
