@@ -532,12 +532,15 @@ GetMoveDesc:
 .not_crabhammer
 	cp INFERNAL_PARADE_BITTER_MALICE
 	jr nz, .not_infernal_parade
-	; Infernal Parade's slot doubles as Bitter Malice
+	; Infernal Parade's slot doubles as Bitter Malice and Barb Barrage
 	farcall GetInfernalParadeFormIndex
 	and a
 	ld hl, InfernalParadeDescription
 	ret z
+	dec a
 	ld hl, BitterMaliceDescription
+	ret z
+	ld hl, BarbBarrageDescription
 	ret
 
 .not_infernal_parade
@@ -893,7 +896,7 @@ GetMoveDesc:
 .not_acid
 	cp TELEPORT
 	jr nz, .not_teleport
-	; Teleport's slot doubles as Parting Shot and Coaching
+	; Teleport's slot doubles as Parting Shot, Coaching and Chilly Reception
 	farcall GetTeleportFormIndex
 	and a
 	ld hl, TeleportDescription
@@ -901,7 +904,10 @@ GetMoveDesc:
 	dec a
 	ld hl, PartingShotDescription
 	ret z
+	dec a
 	ld hl, CoachingDescription
+	ret z
+	ld hl, ChillyReceptionDescription
 	ret
 
 .not_teleport

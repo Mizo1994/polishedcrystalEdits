@@ -1662,6 +1662,11 @@ BitterMaliceDescription:
 	next "statused foes more"
 	done
 
+BarbBarrageDescription:
+	text "May poison. Double"
+	next "power if poisoned."
+	done
+
 InfestationDescription:
 	text "Swarms the foe for"
 	next "2-5 turns."
@@ -1838,6 +1843,11 @@ DazzleDescription:
 FlatterDescription:
 	text "Dazzles foe, but"
 	next "sharply ups Sp.Atk"
+	done
+
+ChillyReceptionDescription:
+	text "Starts hail, then"
+	next "switches out."
 	done
 
 CoachingDescription:
