@@ -1988,6 +1988,8 @@ SeanceDescription:
 MyceliumTrapDescription:
 	text "Mushrooms drain 30"
 	next "HP for 5 turns."
+	done
+
 BanefulBunkerDescription:
 	text "Evades attacks. A"
 	next "touch poisons foe."
