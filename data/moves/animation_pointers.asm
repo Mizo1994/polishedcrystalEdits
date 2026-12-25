@@ -457,6 +457,7 @@ endc
 	fardw3 BattleAnim3_BulletSeed
 	fardw3 BattleAnim3_ScaleShot
 	fardw3 BattleAnim3_GravelStorm
+	fardw3 BattleAnim3_Pluck
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn

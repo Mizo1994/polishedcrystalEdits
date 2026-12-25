@@ -1262,3 +1262,27 @@ BattleAnim3_GravelStorm:
 	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $50
 	anim_wait 32
 	anim_ret
+
+BattleAnim3_Pluck:
+	; Bug Bite's slot for Pluck users: a flurry of beak strikes, then a hard tug that
+	; tears feathers loose from the target
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_MISC
+	anim_sound 0, 1, SFX_PECK
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 128, 44, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_PECK
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 142, 52, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_PECK
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 130, 60, $0
+	anim_wait 14
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $14, $2, $0
+	anim_sound 0, 1, SFX_BITE
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $26
+	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $3a
+	anim_wait 4
+	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $20
+	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $0
+	anim_wait 48
+	anim_ret

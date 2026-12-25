@@ -130,6 +130,8 @@ GetTempMonMovePower::
 	jr z, .gigaton_power
 	cp RAGE
 	jr z, .rage
+	cp BUG_BITE
+	jr z, .bug_bite
 	cp MYSTIC_FIRE
 	jr z, .mystic_fire
 	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
@@ -193,6 +195,12 @@ GetTempMonMovePower::
 	ld b, BLOOD_MOON_POWER
 	jr z, .variant
 	jr .base
+.bug_bite
+	ld a, d
+	cp WATER ; Pluck is as strong as Bug Bite
+	ld b, FLIP_TURN_POWER
+	jr z, .variant
+	jr .base
 .rage
 	ld a, d
 	cp STEEL
@@ -246,7 +254,6 @@ GetTempMonMovePower::
 ; move, power of its variant
 	db FAKE_OUT, FIRST_IMPRESSION_POWER
 	db FOUL_PLAY, BODY_PRESS_POWER
-	db BUG_BITE, FLIP_TURN_POWER
 	db FEINT_ATTACK, FLOWER_TRICK_POWER
 	db GIGA_IMPACT, HYPER_DRILL_POWER
 	db DOUBLE_KICK, TRIPLE_KICK_POWER
