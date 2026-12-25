@@ -8296,7 +8296,7 @@ GetFrontpicOrGhostpic:
 	ld [wLoadingEnemyFrontpic], a
 	pop af
 	ld [wTempMonPersonality], a
-	farjp LoadBelleFrontCheeks
+	farjp LoadPrimarinaFrontStar
 
 GetFrontpic_DoAnim:
 	ldh a, [hBattleTurn]

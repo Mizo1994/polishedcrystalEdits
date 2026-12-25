@@ -107,11 +107,11 @@ GetDefaultBattlePalette:
 	dec a ; PAL_BATTLE_BG_EXP_GENDER
 	jr z, SetBattlePal_ExpGender
 	dec a ; PAL_BATTLE_BG_STATUS
-	jr z, SetBattlePal_Status
+	jmp z, SetBattlePal_Status
 	dec a ; PAL_BATTLE_BG_TYPE_CAT
 	jr z, SetBattlePal_Player ; type+cat uses player pal normally.
 	dec a ; PAL_BATTLE_BG_TEXT
-	jr z, SetBattlePal_Text
+	jmp z, SetBattlePal_Text
 	dec a ; PAL_BATTLE_OB_ENEMY
 	jr z, SetBattlePal_Enemy
 	dec a ; PAL_BATTLE_OB_PLAYER
@@ -200,8 +200,14 @@ SetBattlePal_HP:
 	jmp LoadPalette_White_Col1_Col2_Black
 
 SetBattlePal_ExpGender:
+	push de
 	ld hl, GenderAndExpBarPals
-	jmp LoadPalette_White_Col1_Col2_Black
+	call LoadPalette_White_Col1_Col2_Black
+	pop de
+if !DEF(MONOCHROME)
+	farcall SetBelleExpColors ; preserves de
+endc
+	jr SetBattlePal_NextPalette
 
 SetBattlePal_Status:
 	call LoadPlayerStatusIconPalette
@@ -213,6 +219,8 @@ SetBattlePal_Text:
 	call LoadPalette_White_Col1_Col2_Black
 	pop de
 	farcall SetBelleCheekColors ; preserves de
+	; fallthrough
+SetBattlePal_NextPalette:
 	ld hl, 1 palettes
 	add hl, de
 	ld d, h
