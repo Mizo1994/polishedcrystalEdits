@@ -1403,7 +1403,11 @@ wFruitTreeFlags:: flag_array NUM_FRUIT_TREES
 wOlivineCafeTourist:: db ; bits 0-6: tourist index, bit 7: battled this slot
 wOlivineCafeTouristSlot:: db ; (day * 2 + half-day) of the current visitor
 
-	ds 17 ; unused
+wTravelerCooldown:: db ; in units of 8 steps, until the next travelling trainer
+wTraveler:: db ; index of the last travelling trainer
+wTravelerMapScriptsBank:: db ; backup during a travelling trainer's battle
+
+	ds 14 ; unused
 
 wHiddenGrottoContents::
 ; dbw content type, content id

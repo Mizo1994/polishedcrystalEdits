@@ -1136,21 +1136,27 @@ DEF BETA EQU __trainer_class__
 
 	trainerclass CANDELA
 	const CANDELA1 ; Team Rocket Hideout
-	const CANDELA2 ; Olivine Cafe visitor, before the Elite Four
-	const CANDELA3 ; Olivine Cafe visitor, after the Elite Four
+	const CANDELA2 ; travelling, 1-3 badges
+	const CANDELA3 ; travelling, 4-7 badges
 	const CANDELA4 ; Champion title defense
+	const CANDELA5 ; travelling, 8 badges
+	const CANDELA6 ; travelling, after the Elite Four
 
 	trainerclass BLANCHE
 	const BLANCHE1 ; Team Rocket Hideout
-	const BLANCHE2 ; Olivine Cafe visitor, before the Elite Four
-	const BLANCHE3 ; Olivine Cafe visitor, after the Elite Four
+	const BLANCHE2 ; travelling, 1-3 badges
+	const BLANCHE3 ; travelling, 4-7 badges
 	const BLANCHE4 ; Champion title defense
+	const BLANCHE5 ; travelling, 8 badges
+	const BLANCHE6 ; travelling, after the Elite Four
 
 	trainerclass SPARK_T
 	const SPARK1 ; Team Rocket Hideout
-	const SPARK2 ; Olivine Cafe visitor, before the Elite Four
-	const SPARK3 ; Olivine Cafe visitor, after the Elite Four
+	const SPARK2 ; travelling, 1-3 badges
+	const SPARK3 ; travelling, 4-7 badges
 	const SPARK4 ; Champion title defense
+	const SPARK5 ; travelling, 8 badges
+	const SPARK6 ; travelling, after the Elite Four
 
 	trainerclass FLANNERY
 
@@ -1264,49 +1270,67 @@ DEF BETA EQU __trainer_class__
 
 ; special foreign trainers: Pokémon Prism's Naljo Gym Leaders and rival
 	trainerclass NALJO_JOSIAH
-	const JOSIAH1 ; Olivine Cafe visitor, before the Elite Four
-	const JOSIAH2 ; Olivine Cafe visitor, after the Elite Four
+	const JOSIAH1 ; travelling, 1-3 badges
+	const JOSIAH2 ; travelling, 4-7 badges
 	const JOSIAH3 ; Champion title defense
+	const JOSIAH4 ; travelling, 8 badges
+	const JOSIAH5 ; travelling, after the Elite Four
 
 	trainerclass NALJO_BROOKLYN
-	const BROOKLYN1 ; Olivine Cafe visitor, before the Elite Four
-	const BROOKLYN2 ; Olivine Cafe visitor, after the Elite Four
+	const BROOKLYN1 ; travelling, 1-3 badges
+	const BROOKLYN2 ; travelling, 4-7 badges
 	const BROOKLYN3 ; Champion title defense
+	const BROOKLYN4 ; travelling, 8 badges
+	const BROOKLYN5 ; travelling, after the Elite Four
 
 	trainerclass NALJO_RINJI
-	const RINJI1 ; Olivine Cafe visitor, before the Elite Four
-	const RINJI2 ; Olivine Cafe visitor, after the Elite Four
+	const RINJI1 ; travelling, 1-3 badges
+	const RINJI2 ; travelling, 4-7 badges
 	const RINJI3 ; Champion title defense
+	const RINJI4 ; travelling, 8 badges
+	const RINJI5 ; travelling, after the Elite Four
 
 	trainerclass NALJO_EDISON
-	const EDISON1 ; Olivine Cafe visitor, before the Elite Four
-	const EDISON2 ; Olivine Cafe visitor, after the Elite Four
+	const EDISON1 ; travelling, 1-3 badges
+	const EDISON2 ; travelling, 4-7 badges
 	const EDISON3 ; Champion title defense
+	const EDISON4 ; travelling, 8 badges
+	const EDISON5 ; travelling, after the Elite Four
 
 	trainerclass NALJO_ANDRE
-	const ANDRE1 ; Olivine Cafe visitor, before the Elite Four
-	const ANDRE2 ; Olivine Cafe visitor, after the Elite Four
+	const ANDRE1 ; travelling, 1-3 badges
+	const ANDRE2 ; travelling, 4-7 badges
 	const ANDRE3 ; Champion title defense
+	const ANDRE4 ; travelling, 8 badges
+	const ANDRE5 ; travelling, after the Elite Four
 
 	trainerclass NALJO_AYAKA
-	const AYAKA1 ; Olivine Cafe visitor, before the Elite Four
-	const AYAKA2 ; Olivine Cafe visitor, after the Elite Four
+	const AYAKA1 ; travelling, 1-3 badges
+	const AYAKA2 ; travelling, 4-7 badges
 	const AYAKA3 ; Champion title defense
+	const AYAKA4 ; travelling, 8 badges
+	const AYAKA5 ; travelling, after the Elite Four
 
 	trainerclass NALJO_CADENCE
-	const CADENCE1 ; Olivine Cafe visitor, before the Elite Four
-	const CADENCE2 ; Olivine Cafe visitor, after the Elite Four
+	const CADENCE1 ; travelling, 1-3 badges
+	const CADENCE2 ; travelling, 4-7 badges
 	const CADENCE3 ; Champion title defense
+	const CADENCE4 ; travelling, 8 badges
+	const CADENCE5 ; travelling, after the Elite Four
 
 	trainerclass NALJO_BRUCE
-	const BRUCE1 ; Olivine Cafe visitor, before the Elite Four
-	const BRUCE2 ; Olivine Cafe visitor, after the Elite Four
+	const BRUCE1 ; travelling, 1-3 badges
+	const BRUCE2 ; travelling, 4-7 badges
 	const BRUCE3 ; Champion title defense
+	const BRUCE4 ; travelling, 8 badges
+	const BRUCE5 ; travelling, after the Elite Four
 
 	trainerclass NALJO_ADAM
-	const ADAM1 ; Olivine Cafe visitor, before the Elite Four
-	const ADAM2 ; Olivine Cafe visitor, after the Elite Four
+	const ADAM1 ; travelling, 1-3 badges
+	const ADAM2 ; travelling, 4-7 badges
 	const ADAM3 ; Champion title defense
+	const ADAM4 ; travelling, 8 badges
+	const ADAM5 ; travelling, after the Elite Four
 
 ; fifth player character's link-battle class (see PLAYER_DAWN)
 	trainerclass HIKARI
