@@ -1262,3 +1262,60 @@ BattleAnim3_GravelStorm:
 	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $50
 	anim_wait 32
 	anim_ret
+
+BattleAnim3_MortalSpin:
+	; Wrap's slot for Mortal Spin users: the user spins faster and faster in a purple
+	; whirl, flinging poison around, then slams into the target, still spinning, and
+	; poison bubbles up from it
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PSYCHO_BOOST_2
+	anim_3gfx ANIM_GFX_WIND, ANIM_GFX_HIT, ANIM_GFX_POISON
+	anim_battlergfx_2row
+	anim_sound 0, 0, SFX_MENU
+	anim_bgeffect ANIM_BG_SPIN_MON, $0, BG_EFFECT_USER, $80
+	anim_wait 16
+.whirl
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_RAPID_SPIN, 44, 112, $0
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 44, 96, $e8
+	anim_wait 4
+	anim_obj ANIM_OBJ_RAPID_SPIN, 44, 112, $0
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 44, 96, $50
+	anim_wait 4
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 44, 96, $5c
+	anim_wait 4
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 44, 96, $d0
+	anim_wait 4
+	anim_loop 4, .whirl
+	anim_wait 16
+	anim_clearobjs ; make room for the sprites of the impact
+	; the target shares lines with the user, so it is kept in place as objects
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, BG_EFFECT_TARGET, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_TACKLE, $0, BG_EFFECT_USER, $0
+	anim_wait 4
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $2, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_POISON_STING
+	anim_obj ANIM_OBJ_HIT_YFIX, 126, 44, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_POISON_STING
+	anim_obj ANIM_OBJ_HIT_YFIX, 144, 60, $0
+	anim_wait 12
+	anim_incbgeffect ANIM_BG_SPIN_MON
+	anim_wait 12
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_TARGET, $0
+	anim_wait 5
+	anim_clearobjs
+	anim_wait 1
+	; the poison sets in
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE, 132, 72, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_SLUDGE, 116, 72, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE, 148, 72, $0
+	anim_wait 40
+	anim_ret

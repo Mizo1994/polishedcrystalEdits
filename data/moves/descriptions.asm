@@ -924,6 +924,11 @@ WrapDescription:
 	next "2-5 turns."
 	done
 
+MortalSpinDescription:
+	text "Poisons the foe and"
+	next "clears hazards."
+	done
+
 TrickRoomDescription:
 	text "Slow #mon move"
 	next "first for 5 turns."
