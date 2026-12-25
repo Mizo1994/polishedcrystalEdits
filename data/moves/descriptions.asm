@@ -269,14 +269,14 @@ LowKickDescription:
 	next "to heavier foes."
 	done
 
-KarateChopDescription:
-RazorLeafDescription:
-SlashDescription:
 FoulPlayDescription:
 	text "Turns the target's"
 	next "power against it."
 	done
 
+KarateChopDescription:
+RazorLeafDescription:
+SlashDescription:
 AeroblastDescription:
 CrossChopDescription:
 CutDescription:

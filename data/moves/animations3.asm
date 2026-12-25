@@ -1054,7 +1054,7 @@ BattleAnim3_ClangorousSoul:
 	; They fly off with a last loud clang, then its fighting soul blazes up
 	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_DRAGON_SCALE
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGONBREATH
-	anim_2gfx ANIM_GFX_SCALE, ANIM_GFX_CHARGE
+	anim_2gfx ANIM_GFX_DRAGON_SCALE, ANIM_GFX_CHARGE
 	anim_call BattleAnim3_ScalesAppear
 	anim_bgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING, $0, $1, $40
 	anim_call BattleAnim3_ScaleClang
@@ -1089,7 +1089,7 @@ BattleAnim3_ClangingScales:
 	; together and fly off as a huge noise, whose waves batter the target
 	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_DRAGON_SCALE
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGONBREATH
-	anim_3gfx ANIM_GFX_SCALE, ANIM_GFX_PSYCHIC, ANIM_GFX_EXPLOSION
+	anim_3gfx ANIM_GFX_DRAGON_SCALE, ANIM_GFX_PSYCHIC, ANIM_GFX_HIT
 	anim_call BattleAnim3_ScalesAppear
 	anim_call BattleAnim3_ScaleClang
 	anim_wait 6
@@ -1099,19 +1099,20 @@ BattleAnim3_ClangingScales:
 	anim_sound 63, 0, SFX_BOOMBURST_BLAST
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $50, $3, $0
 .waves
+	anim_obj ANIM_OBJ_WAVE, 64, 88, $2
 	anim_obj ANIM_OBJ_HYPER_VOICE, 64, 88, $2
-	anim_wait 8
+	anim_wait 6
 	anim_loop 5, .waves
-	anim_clearobjs
-	anim_wait 1
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $4
 .hit
+	; the waves keep coming as they batter the target
 	anim_sound 0, 1, SFX_SHARPEN
-	anim_obj ANIM_OBJ_EXPLOSION2, 124, 44, $0
+	anim_obj ANIM_OBJ_WAVE, 64, 88, $2
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 124, 44, $0
 	anim_wait 6
-	anim_obj ANIM_OBJ_EXPLOSION2, 148, 60, $0
+	anim_obj ANIM_OBJ_WAVE, 64, 88, $2
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 148, 60, $0
 	anim_wait 6
-	anim_obj ANIM_OBJ_EXPLOSION2, 136, 52, $0
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
 	anim_wait 6
 	anim_loop 2, .hit
 	anim_wait 24
@@ -1152,54 +1153,54 @@ BattleAnim3_BulletSeed:
 	anim_2gfx ANIM_GFX_PLANT, ANIM_GFX_HIT
 	anim_jumpif $1, .alternate
 	anim_sound 0, 0, SFX_VICEGRIP
-	anim_obj ANIM_OBJ_BULLET_SEED, 64, 92, $8
+	anim_obj ANIM_OBJ_BULLET_SEED, 64, 76, $8
 	anim_wait 4
-	anim_obj ANIM_OBJ_BULLET_SEED, 64, 86, $8
+	anim_obj ANIM_OBJ_BULLET_SEED, 64, 70, $8
 	anim_wait 4
-	anim_obj ANIM_OBJ_BULLET_SEED, 64, 98, $8
+	anim_obj ANIM_OBJ_BULLET_SEED, 64, 82, $8
 	anim_wait 1
 	anim_sound 0, 1, SFX_POUND
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 132, 56, $0
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 132, 45, $0
 	anim_wait 4
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 138, 48, $0
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 138, 37, $0
 	anim_wait 4
 	anim_sound 0, 1, SFX_POUND
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 126, 62, $0
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 126, 51, $0
 	anim_wait 14
 	anim_ret
 
 .alternate
 	anim_sound 0, 0, SFX_VICEGRIP
-	anim_obj ANIM_OBJ_BULLET_SEED, 64, 98, $8
+	anim_obj ANIM_OBJ_BULLET_SEED, 64, 82, $8
 	anim_wait 4
-	anim_obj ANIM_OBJ_BULLET_SEED, 64, 92, $8
+	anim_obj ANIM_OBJ_BULLET_SEED, 64, 76, $8
 	anim_wait 4
-	anim_obj ANIM_OBJ_BULLET_SEED, 64, 86, $8
+	anim_obj ANIM_OBJ_BULLET_SEED, 64, 70, $8
 	anim_wait 1
 	anim_sound 0, 1, SFX_POUND
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 128, 62, $0
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 128, 51, $0
 	anim_wait 4
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 134, 54, $0
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 134, 43, $0
 	anim_wait 4
 	anim_sound 0, 1, SFX_POUND
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 140, 48, $0
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 140, 37, $0
 	anim_wait 14
 	anim_ret
 
 BattleAnim3_ScaleShot:
-	; Razor Leaf's slot for Scale Shot users: each hit shoots one dragon scale, which
-	; gleams as it breaks on the target, alternating between two spots
+	; Razor Leaf's slot for Scale Shot users: each hit shoots one long, sharp dragon
+	; scale, which points at the target, alternating between two spots
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_DRAGON_PULSE
-	anim_3gfx ANIM_GFX_SCALE, ANIM_GFX_SHINE, ANIM_GFX_HIT
+	anim_2gfx ANIM_GFX_SCALE, ANIM_GFX_HIT
 	anim_jumpif $1, .alternate
 	anim_sound 0, 0, SFX_RAZOR_WIND
 	anim_obj ANIM_OBJ_SCALE_SHOT, 64, 88, $8
 	anim_wait 9
 	anim_sound 0, 1, SFX_CUT
 	anim_obj ANIM_OBJ_HIT_YFIX, 136, 52, $0
-	anim_wait 4
-	anim_obj ANIM_OBJ_SCALE_GLINT, 136, 52, $0
-	anim_wait 18
+	anim_wait 5
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 142, 44, $0
+	anim_wait 14
 	anim_ret
 
 .alternate
@@ -1208,9 +1209,9 @@ BattleAnim3_ScaleShot:
 	anim_wait 10
 	anim_sound 0, 1, SFX_CUT
 	anim_obj ANIM_OBJ_HIT_YFIX, 128, 62, $0
-	anim_wait 4
-	anim_obj ANIM_OBJ_SCALE_GLINT, 128, 62, $0
-	anim_wait 18
+	anim_wait 5
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 136, 52, $0
+	anim_wait 14
 	anim_ret
 
 BattleAnim3_GravelStorm:

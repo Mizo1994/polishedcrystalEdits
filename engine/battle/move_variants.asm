@@ -2671,12 +2671,12 @@ ArmorCannonDrop::
 	call CheckUserInList
 	ret nc
 	call .defense
-	ld a, STAT_LOWER
+	ld a, STAT_LOWER | STAT_SILENT
 	ld b, SP_DEFENSE
 	jr .change_stat
 
 .defense
-	ld a, STAT_LOWER
+	ld a, STAT_LOWER | STAT_SILENT
 	ld b, DEFENSE
 .change_stat
 	farjp FarChangeStat
