@@ -3344,6 +3344,7 @@ endc
 	learnset 30, MAGNITUDE ; Bullet Seed (TM move)
 	learnset 32, PSYCHO_CUT
 	learnset 37, POWER_WHIP_WOOD_HAMMER ; Wood Hammer
+	learnset 42, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Dragon Hammer
 	learnset 47, OUTRAGE ; Leaf Storm → S/M TM move
 	learnset 50, EARTH_POWER ; Leaf Storm → new move
 	learnset 57, SOLAR_BEAM
