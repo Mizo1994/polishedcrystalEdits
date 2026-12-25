@@ -109,6 +109,8 @@ DEF SHACKLE_SHOT_POWER     EQU 80 ; Crabhammer's slot
 DEF THROAT_CHOP_POWER      EQU 80 ; Octazooka's slot
 DEF WATER_SHURIKEN_POWER   EQU 15 ; Icicle Spear's slot
 DEF TAIL_SLAP_POWER        EQU 30 ; Double Slap's slot
+DEF BULLET_SEED_POWER      EQU 25 ; Magnitude's slot
+DEF SCALE_SHOT_POWER       EQU 25 ; Razor Leaf's slot (has to be the same as Bullet Seed's)
 DEF TRIPLE_KICK_POWER      EQU 20 ; Double Kick's slot (the first kick)
 DEF TRIPLE_KICK_POWER_STEP EQU 10 ; how much stronger each kick is than the last one
 DEF AIR_CUTTER_POWER       EQU 60 ; Acid's slot

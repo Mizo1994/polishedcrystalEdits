@@ -739,3 +739,20 @@ _BattleCommand_recoil:
 	ldh a, [hQuotient + 1]
 	ld b, a
 	jr .recoil_floor
+
+_BattleCommand_scaleshot:
+; Scale Shot (Razor Leaf's slot for ScaleShotUsers) raises the user's Speed and lowers
+; its Defense after the last hit, even if the target fainted. This is part of
+; MultiHit, and no other move with that effect uses the slot.
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp RAZOR_LEAF
+	ret nz
+	call HasUserFainted
+	ret z
+	ld a, STAT_CANMISS | STAT_SILENT
+	ld b, SPEED
+	farcall FarChangeStat
+	ld a, STAT_LOWER | STAT_CANMISS | STAT_SILENT
+	ld b, DEFENSE
+	farjp FarChangeStat

@@ -1048,6 +1048,73 @@ BattleAnim3_PowderExplosion:
 	anim_wait 24
 	anim_ret
 
+BattleAnim3_BulletSeed:
+	; Magnitude's slot for Bullet Seed users: each hit fires a quick burst of three
+	; seeds in a line, alternating between two heights
+	anim_2gfx ANIM_GFX_PLANT, ANIM_GFX_HIT
+	anim_jumpif $1, .alternate
+	anim_sound 0, 0, SFX_VICEGRIP
+	anim_obj ANIM_OBJ_BULLET_SEED, 64, 76, $8
+	anim_wait 4
+	anim_obj ANIM_OBJ_BULLET_SEED, 64, 70, $8
+	anim_wait 4
+	anim_obj ANIM_OBJ_BULLET_SEED, 64, 82, $8
+	anim_wait 1
+	anim_sound 0, 1, SFX_POUND
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 132, 45, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 138, 37, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_POUND
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 126, 51, $0
+	anim_wait 14
+	anim_ret
+
+.alternate
+	anim_sound 0, 0, SFX_VICEGRIP
+	anim_obj ANIM_OBJ_BULLET_SEED, 64, 82, $8
+	anim_wait 4
+	anim_obj ANIM_OBJ_BULLET_SEED, 64, 76, $8
+	anim_wait 4
+	anim_obj ANIM_OBJ_BULLET_SEED, 64, 70, $8
+	anim_wait 1
+	anim_sound 0, 1, SFX_POUND
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 128, 51, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 134, 43, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_POUND
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 140, 37, $0
+	anim_wait 14
+	anim_ret
+
+BattleAnim3_ScaleShot:
+	; Razor Leaf's slot for Scale Shot users: each hit shoots one long, sharp dragon
+	; scale, which points at the target, alternating between two spots
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_DRAGON_PULSE
+	anim_2gfx ANIM_GFX_SCALE, ANIM_GFX_HIT
+	anim_jumpif $1, .alternate
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_SCALE_SHOT, 64, 88, $8
+	anim_wait 9
+	anim_sound 0, 1, SFX_CUT
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 52, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 142, 44, $0
+	anim_wait 14
+	anim_ret
+
+.alternate
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_SCALE_SHOT, 56, 98, $8
+	anim_wait 10
+	anim_sound 0, 1, SFX_CUT
+	anim_obj ANIM_OBJ_HIT_YFIX, 128, 62, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 136, 52, $0
+	anim_wait 14
+	anim_ret
+
 BattleAnim3_GravelStorm:
 	; Venoshock's slot for Gravel Storm users: a sandstorm sweeps gravel into the
 	; target and whirls it around, then the stones burst apart. If this sets Stealth
