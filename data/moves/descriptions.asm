@@ -1652,6 +1652,11 @@ FellStingerDescription:
 	next "Attack if it KOs."
 	done
 
+PoisonTailDescription:
+	text "May poison. Raises"
+	next "Attack if it KOs."
+	done
+
 InfernalParadeDescription:
 	text "May burn. Statused"
 	next "foes damaged more."

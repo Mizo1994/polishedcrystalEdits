@@ -1033,6 +1033,17 @@ GetMoveDesc:
 	ret
 
 .not_peck
+	cp KARATE_CHOP
+	jr nz, .not_karate_chop
+	; Karate Chop's slot doubles as Poison Tail
+	farcall GetKarateChopFormIndex
+	and a
+	ld hl, KarateChopDescription
+	ret z
+	ld hl, PoisonTailDescription
+	ret
+
+.not_karate_chop
 	cp HEAD_SMASH
 	jr nz, .not_head_smash
 	; Head Smash's slot doubles as Chloroblast
