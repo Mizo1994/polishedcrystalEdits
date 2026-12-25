@@ -95,6 +95,7 @@ INCLUDE "data/pokemon/trailblaze_users.asm"
 INCLUDE "data/pokemon/partner_move_users.asm"
 INCLUDE "data/pokemon/parting_shot_users.asm"
 INCLUDE "data/pokemon/coaching_users.asm"
+INCLUDE "data/pokemon/chilly_reception_users.asm"
 INCLUDE "data/pokemon/stun_spore_users.asm"
 INCLUDE "data/pokemon/pin_missile_users.asm"
 INCLUDE "data/pokemon/grudge_users.asm"
@@ -141,6 +142,7 @@ INCLUDE "data/pokemon/astonish_users.asm"
 INCLUDE "data/pokemon/branch_poke_users.asm"
 INCLUDE "data/pokemon/chloroblast_users.asm"
 INCLUDE "data/pokemon/solar_blade_users.asm"
+INCLUDE "data/pokemon/barb_barrage_users.asm"
 INCLUDE "data/pokemon/hyper_drill_users.asm"
 
 MilkDrinkUsers:
@@ -198,6 +200,12 @@ CheckCurPartyMonIsCoachingUser::
 ; input: wCurPartyMon = party index
 ; output: carry if that Pokemon is in CoachingUsers
 	ld hl, CoachingUsers
+	jr CheckCurPartyMonInList
+
+CheckCurPartyMonIsChillyReceptionUser::
+; input: wCurPartyMon = party index
+; output: carry if that Pokemon is in ChillyReceptionUsers
+	ld hl, ChillyReceptionUsers
 	jr CheckCurPartyMonInList
 
 CheckCurPartyMonIsDiveUser::
@@ -773,6 +781,8 @@ AdjustBattleMoveType:
 	dw .NightShade ; Chloroblast is special
 	db SOLAR_BEAM
 	dw .SolarBlade
+	db INFERNAL_PARADE_BITTER_MALICE
+	dw .BarbBarrage
 	db GIGA_IMPACT
 	dw .HyperDrill
 	db 0
@@ -1018,12 +1028,20 @@ AdjustBattleMoveType:
 .Coaching:
 ; Teleport's slot used as Coaching: switches out, and raises the Attack and Sp.
 ; Atk of the Pokemon that comes in. Parting Shot users (the Dark-type variant) also
-; get here and keep the effect set above.
+; get here and keep the effect set above. Chilly Reception (the Ice-type variant)
+; starts hail before switching out instead.
 	ld a, d
+	cp ICE
+	jr z, .ChillyReception
 	cp FIGHTING
 	ret nz
 	push de
 	lb de, EFFECT_COACHING, 0
+	jmp .SetEffect
+
+.ChillyReception:
+	push de
+	lb de, EFFECT_CHILLY_RECEPTION, 0
 	jmp .SetEffect
 
 .Flash:
@@ -1417,6 +1435,13 @@ AdjustBattleMoveType:
 	pop de
 	ld [hl], SOLAR_BLADE_POWER
 	jp .SpiritBreak
+
+.BarbBarrage:
+; Infernal Parade's slot used as Barb Barrage: physical, with a 50% chance to poison.
+	call .SpiritBreak ; physical, unless the physical/special split is off
+	push de
+	lb de, EFFECT_BARB_BARRAGE, 50
+	jp .SetEffect
 
 .HyperDrill:
 ; Giga Impact's slot used as Hyper Drill: weaker, but with no recharge turn. It also
@@ -1855,6 +1880,9 @@ MoveStatVariants:
 	db TELEPORT
 	dw CoachingUsers
 	db FIGHTING, 0
+	db TELEPORT
+	dw ChillyReceptionUsers
+	db ICE, 0
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers
 	db GRASS, 90
@@ -1981,6 +2009,9 @@ MoveStatVariants:
 	db SOLAR_BEAM ; same type and accuracy, but its handler above applies
 	dw SolarBladeUsers
 	db GRASS, 0
+	db INFERNAL_PARADE_BITTER_MALICE
+	dw BarbBarrageUsers
+	db POISON, 0
 	db GIGA_IMPACT
 	dw HyperDrillUsers
 	db NORMAL, 100
@@ -2719,8 +2750,8 @@ CheckMoveIsSoundForUser::
 	call GetMoveVariantStats
 	pop de ; d = move
 	pop hl
-	; CheckUserMoveIsSound tells Parting Shot, Coaching and Spellbind by their
-	; effects
+	; CheckUserMoveIsSound tells Parting Shot (not Teleport's other variants) and
+	; Spellbind by their effects
 	ld [hl], EFFECT_NORMAL_HIT
 	jr nc, .got_effect
 	ld [hl], EFFECT_PARTING_SHOT
@@ -2732,10 +2763,10 @@ CheckMoveIsSoundForUser::
 .teleport
 	push hl
 	call CheckUserMoveIsSound.GetUserSpecies
-	ld hl, CoachingUsers
+	ld hl, PartingShotUsers
 	call GetSpeciesAndFormIndexFromHL
 	pop hl
-	jr nc, .got_effect
+	jr c, .got_effect
 	ld [hl], EFFECT_COACHING
 .got_effect
 	call CheckUserMoveIsSound
@@ -2959,7 +2990,8 @@ GetTempMonMoveCategory::
 ; a = category of [wCurMove] as shown for the Pokemon in wTempMon: special for
 ; Night Shade users' Seismic Toss, Water Shuriken users' Icicle Spear and Chloroblast
 ; users' Head Smash, physical for Spirit Break users' Mystic Fire, Throat Chop users'
-; Octazooka, Solar Blade users' Solar Beam and Astonish users' Mega Drain. Blood Moon
+; Octazooka, Solar Blade users' Solar Beam, Astonish users' Mega Drain and Barb
+; Barrage users' Infernal Parade. Blood Moon
 ; (Gigaton Hammer's slot) is special unless the physical/special split is off.
 ; Preserves everything except a.
 	push bc
@@ -2981,6 +3013,9 @@ GetTempMonMoveCategory::
 	ld e, PHYSICAL
 	cp CEASELESS_EDGE_STONE_AXE
 	jr z, .check
+	; Barb Barrage: Poison is physical with the split off, too
+	cp INFERNAL_PARADE_BITTER_MALICE
+	jr z, .check
 	call GetSpiritBreakCategory
 	jr nz, .keep
 .check
@@ -2989,7 +3024,7 @@ GetTempMonMoveCategory::
 	ld a, d
 	pop de
 	jr nc, .keep
-	cp ELECTRIC ; Electroweb is special like Mystic Fire
+	cp ELECTRIC ; Electroweb and Buzzy Buzz are special like the moves they replace
 	jr z, .keep
 	cp STEEL ; Mirror Shot is special like Octazooka
 	jr nz, .variant_category
@@ -3068,6 +3103,24 @@ CheckTempMonIsShackleShotUser::
 	ld b, a
 	ld hl, ShackleShotUsers
 	jmp GetSpeciesAndFormIndexFromHL
+
+.VariantPowers:
+; move, power of its variant
+	db FAKE_OUT, FIRST_IMPRESSION_POWER
+	db FOUL_PLAY, BODY_PRESS_POWER
+	db BUG_BITE, FLIP_TURN_POWER
+	db FEINT_ATTACK, FLOWER_TRICK_POWER
+	db RAGE, KOWTOW_CLEAVE_POWER ; and DARKEST_LARIAT_POWER
+	db GIGA_IMPACT, HYPER_DRILL_POWER
+	db ICICLE_SPEAR, WATER_SHURIKEN_POWER
+	db ACID, AIR_CUTTER_POWER
+	db PSYSHOCK, NIGHT_DAZE_POWER
+	db DRAINING_KISS, STORM_FRONT_POWER
+	db BUBBLE_BEAM, LAUGHING_GAS_POWER
+	db MOONBLAST, BOIL_POWER
+	db FLAMETHROWER, FREEZE_DRY_POWER
+	db DREAM_EATER, CRYSTAL_BOLT_POWER
+.VariantPowersEnd:
 
 GetOpponentSpeciesForm:
 ; output: c = species, b = form of the opponent of the current turn
@@ -3419,6 +3472,8 @@ MoveNameVariants:
 	dw PartingShotUsers, .PartingShot
 	db TELEPORT
 	dw CoachingUsers, .Coaching
+	db TELEPORT
+	dw ChillyReceptionUsers, .ChillyReception
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers, .StunSpore
 	db DOUBLE_SLAP_PIN_MISSILE
@@ -3501,6 +3556,8 @@ MoveNameVariants:
 	dw ChloroblastUsers, .Chloroblast
 	db SOLAR_BEAM
 	dw SolarBladeUsers, .SolarBlade
+	db INFERNAL_PARADE_BITTER_MALICE
+	dw BarbBarrageUsers, .BarbBarrage
 	db GIGA_IMPACT
 	dw HyperDrillUsers, .HyperDrill
 	db 0
@@ -3609,6 +3666,7 @@ MoveNameVariants:
 .RegalBurst:  db "Regal Burst@"
 .PartingShot: db "Parting Shot@"
 .Coaching:    db "Coaching@"
+.ChillyReception: db "ChillyRecept@"
 .StunSpore:   db "Stun Spore@"
 .PinMissile:  db "Pin Missile@"
 .TailSlap:    db "Tail Slap@"
@@ -3666,6 +3724,7 @@ MoveNameVariants:
 .BranchPoke:  db "Branch Poke@"
 .Chloroblast: db "Chloroblast@"
 .SolarBlade:  db "Solar Blade@"
+.BarbBarrage: db "Barb Barrage@"
 .HyperDrill:  db "Hyper Drill@"
 
 GetMetronomeFormIndex::
@@ -3853,9 +3912,11 @@ GetTwoListMovesFormIndex:
 	ret
 
 GetInfernalParadeFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Infernal Parade, 1 Bitter Malice.
+; Uses wListMovesSpecies/Form. Returns a = 0 Infernal Parade, 1 Bitter Malice,
+; 2 Barb Barrage.
 	ld hl, BitterMaliceUsers
-	jmp GetListMovesFormIndex
+	ld de, BarbBarrageUsers
+	jr GetTwoListMovesFormIndex
 
 GetRockThrowFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Rock Throw, 1 Vine Whip.
@@ -4091,10 +4152,19 @@ GetFakeTearsFormIndex::
 	jmp GetListMovesFormIndex
 
 GetTeleportFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Teleport, 1 Parting Shot, 2 Coaching.
+; Uses wListMovesSpecies/Form. Returns a = 0 Teleport, 1 Parting Shot, 2 Coaching,
+; 3 Chilly Reception.
 	ld hl, PartingShotUsers
 	ld de, CoachingUsers
-	jmp GetTwoListMovesFormIndex
+	call GetTwoListMovesFormIndex
+	and a
+	ret nz
+	ld hl, ChillyReceptionUsers
+	call GetListMovesFormIndex
+	and a
+	ret z
+	ld a, 3
+	ret
 
 GetSmokescreenFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Smokescreen, 1 Flash.
@@ -4436,9 +4506,14 @@ CheckBattleAnimSubstitution::
 	jp .check_species_list
 .not_power_whip
 	cp INFERNAL_PARADE_BITTER_MALICE
+	jr nz, .not_infernal_parade
 	ld de, ANIM_BITTER_MALICE
 	ld hl, BitterMaliceUsers
-	jp z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_BARB_BARRAGE
+	ld hl, BarbBarrageUsers
+	jp .check_species_list
+.not_infernal_parade
 	cp FIRE_SPIN_INFESTATION
 	ld de, ANIM_INFESTATION
 	ld hl, InfestationUsers
@@ -4489,6 +4564,9 @@ CheckBattleAnimSubstitution::
 	call .check_effect
 	ld b, EFFECT_COACHING
 	ld de, ANIM_COACHING
+	call .check_effect
+	ld b, EFFECT_CHILLY_RECEPTION
+	ld de, ANIM_CHILLY_RECEPTION
 	jr .check_effect
 .not_teleport
 	cp GROWL

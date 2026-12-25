@@ -92,54 +92,22 @@ GetTempMonMovePower::
 	push bc
 	farcall GetTempMonMoveVariant
 	jp nc, .base
+	; most slots have a single variant with another power
 	ld a, [wCurMove]
-	cp FAKE_OUT
-	ld b, FIRST_IMPRESSION_POWER
+	ld e, a
+	ld hl, .VariantPowers
+	ld c, (.VariantPowersEnd - .VariantPowers) / 2
+.next
+	ld a, [hli]
+	cp e
+	ld a, [hli]
+	ld b, a
+	ld a, e
 	jp z, .variant
-	cp FOUL_PLAY
-	ld b, BODY_PRESS_POWER
-	jp z, .variant
-	cp BUG_BITE
-	ld b, FLIP_TURN_POWER
-	jp z, .variant
-	cp FEINT_ATTACK
-	ld b, FLOWER_TRICK_POWER
-	jp z, .variant
-	cp RAGE
-	ld b, KOWTOW_CLEAVE_POWER ; and DARKEST_LARIAT_POWER
-	jp z, .variant
-	cp GIGA_IMPACT
-	ld b, HYPER_DRILL_POWER
-	jp z, .variant
-	cp ICICLE_SPEAR
-	ld b, WATER_SHURIKEN_POWER
-	jp z, .variant
+	dec c
+	jr nz, .next
 	cp DOUBLE_SLAP_PIN_MISSILE
-	jp z, .double_slap
-	cp ACID
-	ld b, AIR_CUTTER_POWER
-	jp z, .variant
-	cp PSYSHOCK
-	ld b, NIGHT_DAZE_POWER
-	jp z, .variant
-	cp DRAINING_KISS
-	ld b, STORM_FRONT_POWER
-	jp z, .variant
-	cp BUBBLE_BEAM
-	ld b, LAUGHING_GAS_POWER
-	jp z, .variant
-	cp MOONBLAST
-	ld b, BOIL_POWER
-	jp z, .variant
-	cp FLAMETHROWER
-	ld b, FREEZE_DRY_POWER
-	jp z, .variant
-	cp DREAM_EATER
-	ld b, CRYSTAL_BOLT_POWER
-	jp z, .variant
-	cp SOLAR_BEAM
-	ld b, SOLAR_BLADE_POWER
-	jp z, .variant
+	jr z, .double_slap
 	cp DRAGON_RAGE
 	jr z, .dragon_rage
 	cp MEGA_DRAIN
@@ -244,3 +212,22 @@ GetTempMonMovePower::
 	pop de
 	pop hl
 	ret
+
+.VariantPowers:
+; move, power of its variant
+	db FAKE_OUT, FIRST_IMPRESSION_POWER
+	db FOUL_PLAY, BODY_PRESS_POWER
+	db BUG_BITE, FLIP_TURN_POWER
+	db FEINT_ATTACK, FLOWER_TRICK_POWER
+	db RAGE, KOWTOW_CLEAVE_POWER ; and DARKEST_LARIAT_POWER
+	db GIGA_IMPACT, HYPER_DRILL_POWER
+	db ICICLE_SPEAR, WATER_SHURIKEN_POWER
+	db ACID, AIR_CUTTER_POWER
+	db PSYSHOCK, NIGHT_DAZE_POWER
+	db DRAINING_KISS, STORM_FRONT_POWER
+	db BUBBLE_BEAM, LAUGHING_GAS_POWER
+	db MOONBLAST, BOIL_POWER
+	db FLAMETHROWER, FREEZE_DRY_POWER
+	db DREAM_EATER, CRYSTAL_BOLT_POWER
+	db SOLAR_BEAM, SOLAR_BLADE_POWER
+.VariantPowersEnd:
