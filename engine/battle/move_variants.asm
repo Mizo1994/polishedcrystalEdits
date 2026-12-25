@@ -156,6 +156,7 @@ INCLUDE "data/pokemon/triple_kick_users.asm"
 INCLUDE "data/pokemon/chloroblast_users.asm"
 INCLUDE "data/pokemon/solar_blade_users.asm"
 INCLUDE "data/pokemon/barb_barrage_users.asm"
+INCLUDE "data/pokemon/mortal_spin_users.asm"
 INCLUDE "data/pokemon/hyper_drill_users.asm"
 INCLUDE "data/pokemon/grav_apple_users.asm"
 INCLUDE "data/pokemon/apple_acid_users.asm"
@@ -866,6 +867,8 @@ AdjustBattleMoveType:
 	dw .ScaleShot
 	db VENOSHOCK
 	dw .GravelStorm
+	db WRAP
+	dw .MortalSpin
 	db 0
 
 .PartnerMove:
@@ -1582,6 +1585,16 @@ AdjustBattleMoveType:
 	lb de, EFFECT_BARB_BARRAGE, 50
 	jp .SetEffect
 
+.MortalSpin:
+; Wrap's slot used as Mortal Spin: a bit stronger, and always poisons the target and
+; clears the user's side like Rapid Spin instead of trapping. Preserves de.
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], MORTAL_SPIN_POWER
+	lb de, EFFECT_MORTAL_SPIN, 100
+	jp .SetEffect
+
 .HyperDrill:
 ; Giga Impact's slot used as Hyper Drill: weaker, but with no recharge turn. It also
 ; hits through Protect, which BattleCommand_checkhit tells by this effect.
@@ -2276,6 +2289,9 @@ MoveStatVariants:
 	db RAZOR_LEAF
 	dw ScaleShotUsers
 	db DRAGON, 90
+	db WRAP
+	dw MortalSpinUsers
+	db POISON, 100
 	db 0
 
 GetMoveVariantStats::
@@ -3923,6 +3939,8 @@ MoveNameVariants:
 	dw ScaleShotUsers, .ScaleShot
 	db VENOSHOCK
 	dw GravelStormUsers, .GravelStorm
+	db WRAP
+	dw MortalSpinUsers, .MortalSpin
 	db 0
 
 ; The names are in a section of their own because "Move Variants" has no room for
@@ -4112,6 +4130,7 @@ MoveNameVariants.PoisonTail:  db "Poison Tail@"
 MoveNameVariants.GravelStorm: db "Gravel Storm@"
 MoveNameVariants.BulletSeed:  db "Bullet Seed@"
 MoveNameVariants.ScaleShot:   db "Scale Shot@"
+MoveNameVariants.MortalSpin:  db "Mortal Spin@"
 POPS
 
 GetMetronomeFormIndex::
@@ -4638,6 +4657,11 @@ GetPeckFormIndex::
 	ld hl, BranchPokeUsers
 	jmp GetListMovesFormIndex
 
+GetWrapFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Wrap, 1 Mortal Spin.
+	ld hl, MortalSpinUsers
+	jmp GetListMovesFormIndex
+
 GetKarateChopFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Karate Chop, 1 Poison Tail.
 	ld hl, PoisonTailUsers
@@ -5008,6 +5032,7 @@ MoveAnimVariants:
 	anim_variant ICICLE_SPEAR, ANIM_WATER_SHURIKEN, WaterShurikenUsers
 	anim_variant MAGNITUDE, ANIM_BULLET_SEED, BulletSeedUsers
 	anim_variant RAZOR_LEAF, ANIM_SCALE_SHOT, ScaleShotUsers
+	anim_variant WRAP, ANIM_MORTAL_SPIN, MortalSpinUsers
 	anim_variant ACID, ANIM_AIR_CUTTER, AirCutterUsers
 	anim_variant BUG_BUZZ, ANIM_SPARKLING_ARIA, SparklingAriaUsers
 	anim_variant SCALD, ANIM_SCORCHING_SANDS, ScorchingSandsUsers

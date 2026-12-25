@@ -1089,6 +1089,17 @@ GetMoveDesc:
 	ret
 
 .not_peck
+	cp WRAP
+	jr nz, .not_wrap
+	; Wrap's slot doubles as Mortal Spin
+	farcall GetWrapFormIndex
+	and a
+	ld hl, WrapDescription
+	ret z
+	ld hl, MortalSpinDescription
+	ret
+
+.not_wrap
 	cp KARATE_CHOP
 	jr nz, .not_karate_chop
 	; Karate Chop's slot doubles as Poison Tail

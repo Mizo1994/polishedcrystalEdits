@@ -1147,6 +1147,68 @@ BattleAnim3_ScalesBurst:
 	anim_incobj 6
 	anim_ret
 
+BattleAnim3_HydraBlast:
+	; Gigaton Hammer's slot for Hydra Blast users: dragon energy gathers at the user,
+	; its three heads fire a stream of it each, and the streams merge into one beam
+	; that sets off explosions over the target
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_DRAGON_PULSE
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGON_PULSE
+	anim_3gfx ANIM_GFX_CHARGE, ANIM_GFX_BEAM, ANIM_GFX_EXPLOSION
+	; gather the energy
+	anim_sound 0, 0, SFX_CHARGE
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $0
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $8
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $10
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $18
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $20
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $28
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $30
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $38
+	anim_wait 64
+	anim_clearobjs
+	anim_wait 1
+	; one stream from each head
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $1, $0
+.streams
+	anim_sound 0, 0, SFX_AEROBLAST
+	anim_obj ANIM_OBJ_DRAGON_PULSE, 64, 88, $4
+	anim_wait 2
+	anim_obj ANIM_OBJ_DRAGON_PULSE, 64, 74, $4
+	anim_wait 2
+	anim_obj ANIM_OBJ_DRAGON_PULSE, 64, 102, $4
+	anim_wait 2
+	anim_loop 8, .streams
+	anim_wait 12
+	; they merge into one beam
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $4, $10
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 64, 92, $0
+	anim_wait 4
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 80, 84, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 96, 76, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 112, 68, $0
+	anim_obj ANIM_OBJ_BEAM_TIP, 126, 62, $0
+	anim_wait 48
+	anim_clearobjs
+	; one explosion for each head
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $4, $10
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION_RED, 120, 60, $0
+	anim_wait 10
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION_RED, 150, 60, $0
+	anim_wait 10
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION_RED, 136, 40, $0
+	anim_wait 24
+	anim_ret
+
 BattleAnim3_BulletSeed:
 	; Magnitude's slot for Bullet Seed users: each hit fires a quick burst of three
 	; seeds in a line, alternating between two heights
@@ -1363,68 +1425,6 @@ BattleAnim3_Pluck:
 	anim_wait 48
 	anim_ret
 
-BattleAnim3_HydraBlast:
-	; Gigaton Hammer's slot for Hydra Blast users: dragon energy gathers at the user,
-	; its three heads fire a stream of it each, and the streams merge into one beam
-	; that sets off explosions over the target
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_DRAGON_PULSE
-	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGON_PULSE
-	anim_3gfx ANIM_GFX_CHARGE, ANIM_GFX_BEAM, ANIM_GFX_EXPLOSION
-	; gather the energy
-	anim_sound 0, 0, SFX_CHARGE
-	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $0
-	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $8
-	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $10
-	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $18
-	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $20
-	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $28
-	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $30
-	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $38
-	anim_wait 64
-	anim_clearobjs
-	anim_wait 1
-	; one stream from each head
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $1, $0
-.streams
-	anim_sound 0, 0, SFX_AEROBLAST
-	anim_obj ANIM_OBJ_DRAGON_PULSE, 64, 88, $4
-	anim_wait 2
-	anim_obj ANIM_OBJ_DRAGON_PULSE, 64, 74, $4
-	anim_wait 2
-	anim_obj ANIM_OBJ_DRAGON_PULSE, 64, 102, $4
-	anim_wait 2
-	anim_loop 8, .streams
-	anim_wait 12
-	; they merge into one beam
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $4, $10
-	anim_sound 0, 0, SFX_HYPER_BEAM
-	anim_obj ANIM_OBJ_BEAM, 64, 92, $0
-	anim_wait 4
-	anim_sound 0, 0, SFX_HYPER_BEAM
-	anim_obj ANIM_OBJ_BEAM, 80, 84, $0
-	anim_wait 4
-	anim_sound 0, 1, SFX_HYPER_BEAM
-	anim_obj ANIM_OBJ_BEAM, 96, 76, $0
-	anim_wait 4
-	anim_sound 0, 1, SFX_HYPER_BEAM
-	anim_obj ANIM_OBJ_BEAM, 112, 68, $0
-	anim_obj ANIM_OBJ_BEAM_TIP, 126, 62, $0
-	anim_wait 48
-	anim_clearobjs
-	; one explosion for each head
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $4, $10
-	anim_sound 0, 1, SFX_EGG_BOMB
-	anim_obj ANIM_OBJ_EXPLOSION_RED, 120, 60, $0
-	anim_wait 10
-	anim_sound 0, 1, SFX_EGG_BOMB
-	anim_obj ANIM_OBJ_EXPLOSION_RED, 150, 60, $0
-	anim_wait 10
-	anim_sound 0, 1, SFX_EGG_BOMB
-	anim_obj ANIM_OBJ_EXPLOSION_RED, 136, 40, $0
-	anim_wait 24
-	anim_ret
-
 BattleAnim3_DragonHammer:
 	; Drill Peck's slot for Dragon Hammer users: dragon energy swirls up around the
 	; user, then its body swings down like a hammer: a streak of hits falls from
@@ -1478,4 +1478,52 @@ BattleAnim3_DragonHammer:
 	anim_wait 1
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
 	anim_wait 4
+	anim_ret
+
+BattleAnim3_MortalSpin:
+	; Wrap's slot for Mortal Spin users: a purple whirl spins around the user, flinging
+	; poison, then strikes the target, and poison bubbles up from it. The user's sprite
+	; stays still.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PSYCHO_BOOST_2
+	anim_3gfx ANIM_GFX_WIND, ANIM_GFX_HIT, ANIM_GFX_POISON
+.whirl
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_RAPID_SPIN, 44, 112, $0
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 44, 96, $e8
+	anim_wait 4
+	anim_obj ANIM_OBJ_RAPID_SPIN, 44, 112, $0
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 44, 96, $50
+	anim_wait 4
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 44, 96, $5c
+	anim_wait 4
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 44, 96, $d0
+	anim_wait 4
+	anim_loop 4, .whirl
+	anim_wait 16
+	anim_clearobjs ; make room for the sprites of the impact
+	; the whirl moves on to the target
+.strike
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_RAPID_SPIN, 136, 72, $0
+	anim_wait 3
+	anim_loop 4, .strike
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $2, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_POISON_STING
+	anim_obj ANIM_OBJ_HIT_YFIX, 126, 44, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_POISON_STING
+	anim_obj ANIM_OBJ_HIT_YFIX, 144, 60, $0
+	anim_wait 12
+	; the poison sets in
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE, 132, 72, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_SLUDGE, 116, 72, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE, 148, 72, $0
+	anim_wait 40
 	anim_ret

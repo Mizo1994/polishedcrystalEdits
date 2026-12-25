@@ -318,6 +318,7 @@ endc
 	fardw2 BattleAnim2_MeteorAssault
 	fardw2 BattleAnim2_RockWrecker
 	fardw2 BattleAnim2_BloodMoon
+	fardw3 BattleAnim3_HydraBlast
 	fardw BattleAnim_BulletPunch
 	fardw BattleAnim_MachPunch
 	fardw BattleAnim_HyperFang
@@ -461,7 +462,7 @@ endc
 	fardw3 BattleAnim3_DragonHammer
 	fardw3 BattleAnim3_GravelStorm
 	fardw3 BattleAnim3_Pluck
-	fardw3 BattleAnim3_HydraBlast
+	fardw3 BattleAnim3_MortalSpin
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn
