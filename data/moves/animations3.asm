@@ -3,7 +3,7 @@
 
 BattleAnim3_GlaiveRush:
 	; Close Combat's slot for Glaive Rush users: wreathed in icy dragon fire, the user
-	; leaps out of sight, then the great blade on its back comes down on the target
+	; rushes straight at the target, leading with the great blade on its back
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_ICE
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE_BLOCK
 	anim_1gfx ANIM_GFX_FIRE
@@ -30,37 +30,46 @@ BattleAnim3_GlaiveRush:
 	anim_wait 1
 	anim_clearobjs
 
-	; the leap
-	anim_1gfx ANIM_GFX_U_TURN ; too big to load along with the blade
-	anim_bgeffect ANIM_BG_HIDE_MON, $0, $1, $0
-	anim_wait 4
-	anim_sound 0, 0, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_BLUR_VERTICAL_UP, 48, 84, $30
-	anim_wait 24
-	anim_clearobjs
-	anim_wait 1
-
-	; the blade comes down
+	; the rush
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ICE
 	anim_2gfx ANIM_GFX_GLAIVE, ANIM_GFX_FIRE
-	anim_sound 0, 1, SFX_WHIRLWIND
-	anim_obj ANIM_OBJ_GLAIVE, 136, 48, $0
-	anim_wait 16
+	anim_battlergfx_2row
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $0, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_bgeffect ANIM_BG_RUSH, $0, BG_EFFECT_USER, $0
+	anim_obj ANIM_OBJ_GLAIVE, 72, 92, $0
+	anim_wait RUSH_WINDUP + 2
+	anim_sound 0, 1, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 60, 104, $6
+	anim_wait 3
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 78, 95, $6
+	anim_wait 3
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 96, 86, $6
+	anim_wait 3
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 114, 77, $6
+	anim_wait 3
+
+	; the blade strikes
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $30, $2, $0
 	anim_sound 0, 1, SFX_MEGA_KICK
-	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 64, $0
-	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 64, $20
-	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 64, $38
-	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 64, $28
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $0
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $20
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $38
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $28
 	anim_wait 6
 	anim_sound 0, 1, SFX_OUTRAGE
-	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 64, $34
-	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 64, $2c
-	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 64, $4
-	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 64, $1c
-	anim_wait 32
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $34
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $2c
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $4
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $1c
+	anim_wait 28
+	; the user has to be back before the target's feet are, since they share lines
+	anim_incobj 23 ; the blade, after 21 flames and the target's feet
+	anim_incbgeffect ANIM_BG_RUSH
+	anim_wait 12
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_TARGET, $0
+	anim_wait 4
 	anim_clearobjs
-	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
-	anim_wait 16
+	anim_wait 8
 	anim_ret

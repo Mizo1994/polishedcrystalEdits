@@ -153,6 +153,7 @@ DoBattleBGEffectFunction:
 	dw BattleBGEffect_BlueFlashes
 	dw BattleBGEffect_Dance
 	dw BattleBGEffect_DuskOverlay
+	dw BattleBGEffect_Rush
 
 BattleBGEffects_AnonJumptable:
 	ld hl, BG_EFFECT_STRUCT_JT_INDEX
@@ -1387,6 +1388,66 @@ BattleBGEffect_BodySlam:
 .okay
 	ld [hl], a
 	ret
+
+BattleBGEffect_Rush:
+; The user draws back, then dashes all the way across to the target. It stays there
+; until anim_incbgeffect, then slides back.
+	call BattleBGEffects_AnonJumptable
+.anon_dw
+	dw .zero
+	dw .draw_back
+	dw .dash
+	dw DoNothing
+	dw .return
+	dw BattleAnim_ResetLCDStatCustom
+
+.zero
+	call BattleBGEffects_IncrementJumptable
+	call BattleBGEffects_ClearLYOverrides
+	ld hl, rIE
+	set B_IE_STAT, [hl]
+	ld a, LOW(rSCX)
+	call BattleBGEffect_SetLCDStatCustoms1
+	ldh a, [hLYOverrideEnd]
+	inc a
+	ldh [hLYOverrideEnd], a
+	; from now on, BG_EFFECT_STRUCT_PARAM is how far forward the user is
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	ld [hl], 0
+	ret
+
+.draw_back
+	lb de, -1, -RUSH_WINDUP
+	jr .move
+
+.dash
+	lb de, RUSH_SPEED, RUSH_DASH * RUSH_SPEED - RUSH_WINDUP
+	jr .move
+
+.return
+	lb de, -8, 0
+	assert (RUSH_DASH * RUSH_SPEED - RUSH_WINDUP) % 8 == 0
+	; fallthrough
+.move
+; Move d pixels forward. Go on to the next phase at e.
+	ld hl, BG_EFFECT_STRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	add d
+	ld [hl], a
+	cp e
+	push af
+	call z, BattleBGEffects_IncrementJumptable
+	call BGEffect_CheckBattleTurn
+	jr z, .enemy
+	pop af
+	cpl
+	inc a
+	jmp BGEffect_FillLYOverridesBackup
+.enemy
+	pop af
+	jmp BGEffect_FillLYOverridesBackup
 
 Tackle_BGEffect25_2d_one:
 	ld hl, BG_EFFECT_STRUCT_PARAM

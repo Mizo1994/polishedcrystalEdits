@@ -1395,7 +1395,13 @@ DEF NUM_BATTLEANIMOAMSETS EQU const_value
 	const ANIM_BG_BLUE_FLASHES
 	const ANIM_BG_DANCE
 	const ANIM_BG_DUSK_OVERLAY
+	const ANIM_BG_RUSH
 DEF NUM_ANIM_BGS EQU const_value - 1
+
+; ANIM_BG_RUSH and ANIM_OBJ_GLAIVE move together
+DEF RUSH_WINDUP EQU 8 ; frames, drawing back 1 pixel on each
+DEF RUSH_DASH   EQU 12 ; frames
+DEF RUSH_SPEED  EQU 6 ; pixels per frame
 
 ; wBattleAnimTileDict keys (see wram.asm)
 ; AnimObjGFX indexes (see data/battle_anims/object_gfx.asm)

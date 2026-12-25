@@ -6214,15 +6214,49 @@ BattleAnimFunction_FeatherBurst:
 DEF GLAIVE_FRAME EQU 3
 
 BattleAnimFunction_Glaive:
-; Glaive Rush's blade drops from above the screen and stays where it lands
-	ld hl, BATTLEANIMSTRUCT_JUMPTABLE_INDEX
-	add hl, bc
-	ld a, [hl]
-	and a
-	jmp nz, BattleAnimFunction_RockTomb
+; Glaive Rush's blade, which leads the user's ANIM_BG_RUSH and stops at the target
+; until anim_incobj
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .init
+	dw .draw_back
+	dw .dash
+	dw DoNothing
+	dw FarDeinitBattleAnimation
+
+.init
 	ld a, GLAIVE_FRAME
 	call BattleAnim_ForceFrame
-	jmp BattleAnimFunction_RockTomb
+	ld a, RUSH_WINDUP
+	jr .next_phase
+
+.draw_back
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	dec [hl]
+	call .CountDown
+	ret nz
+	ld a, RUSH_DASH
+	jr .next_phase
+
+.dash
+	ld a, RUSH_SPEED
+	call BattleAnim_StepToTarget
+	call .CountDown
+	ret nz
+	; fallthrough
+.next_phase
+; Start the next phase, which lasts a frames
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], a
+	jmp BattleAnim_IncAnonJumptableIndex
+
+.CountDown:
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	dec [hl]
+	ret
 
 ; frames of BATTLEANIMFRAMESET_SPELLBIND_WAND
 DEF AIR_BLADE_RIGHT_FRAME EQU 34
