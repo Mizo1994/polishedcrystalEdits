@@ -438,6 +438,8 @@ endc
 	fardw BattleAnim_BranchPoke
 	fardw3 BattleAnim3_HyperDrill
 	fardw BattleAnim_Pound
+	fardw3 BattleAnim3_Chloroblast
+	fardw3 BattleAnim3_SolarBlade
 	fardw3 BattleAnim3_BarbBarrage
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp
