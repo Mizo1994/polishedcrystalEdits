@@ -104,7 +104,7 @@
 	const HONE_CLAWS    ; $60
 	const AGILITY_ROCK_POLISH       ; $61
 	const QUICK_ATTACK  ; $62
-	const RAGE          ; $63 (Kowtow Cleave for KowtowCleaveUsers)
+	const RAGE          ; $63 (Kowtow Cleave for KowtowCleaveUsers, Darkest Lariat for DarkestLariatUsers)
 	const TELEPORT      ; $64
 	const STICKY_WEB    ; $65 (was a free slot; Night Shade is now SEISMIC_TOSS_NIGHT_SHADE for Night Shade users)
 	const DRAGON_PULSE_POLLEN_PUFF  ; $66
@@ -436,6 +436,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SONIC_BOOM         ; (Dragon Rage move ID, Sonic Boom users)
 	const ANIM_PSYWAVE            ; (Dragon Rage move ID, Psywave users)
 	const ANIM_PSYCHIC_FANGS      ; (Psycho Cut move ID, Psychic Fangs users)
+	const ANIM_DARKEST_LARIAT     ; (Rage move ID, Darkest Lariat users)
 	const ANIM_ASTONISH           ; (Mega Drain move ID, Astonish users)
 	const ANIM_BRANCH_POKE        ; (Peck move ID, Branch Poke users)
 	const ANIM_HYPER_DRILL        ; (Giga Impact move ID, Hyper Drill users)

@@ -2071,9 +2071,9 @@ BattleCommand_checkhit:
 
 .not_external_acc
 	; Handle stat modifiers
-	; Unaware ignores enemy stat changes, identification also does if above 0
-	call GetTrueUserIgnorableAbility
-	cp UNAWARE
+	; Unaware and Darkest Lariat ignore enemy stat changes, identification also
+	; does if above 0
+	call CheckUserIgnoresStatChanges
 	jr z, .reset_evasion
 
 	; check Foresight
@@ -2246,8 +2246,7 @@ BattleCommand_checkhit:
 	xor a
 	ret
 .blocked
-	ld a, 1
-	and a
+	and a ; nz, because a is the move or effect that matched
 	ret
 
 .LockOn:
@@ -2294,12 +2293,8 @@ BattleCommand_checkhit:
 	ret nz
 
 	ld a, [wDeferredSwitch]
-	and a
-	jr nz, .pursuit_hits
-	or 1
-	ret
-.pursuit_hits
-	xor a
+	cp 1
+	sbc a ; z if a wasn't 0
 	ret
 
 .FlyDigMoves:
@@ -2328,8 +2323,7 @@ BattleCommand_checkhit:
 	; nothing reaches a vanished Phantom Force user
 	farcall CheckOpponentIsPhantomForceUser
 	jr nc, .not_phantom
-	ld a, 1
-	and a
+	or 1
 	ret
 .not_phantom
 	; only Surf and Whirlpool reach an underwater Dive user
@@ -4387,24 +4381,6 @@ HitSelfInConfusion:
 	ld d, 40
 	ret
 
-ApplyAttackBoosts:
-	ld hl, wPlayerAtkLevel
-	ld de, wEnemyAtkLevel
-	jr ApplyStatBoostDamageAfterUnaware
-ApplySpecialAttackBoosts:
-	farcall GetSpecialAttackLevels ; Attack's for Crystal Bolt if that's higher
-	jr ApplyStatBoostDamageAfterUnaware
-
-ApplyDefenseBoosts:
-	ld hl, wEnemyDefLevel
-	ld de, wPlayerDefLevel
-	jr ApplyDefStatBoostDamageAfterUnaware
-
-ApplySpecialDefenseBoosts:
-	ld hl, wEnemySDefLevel
-	ld de, wPlayerSDefLevel
-	jr ApplyDefStatBoostDamageAfterUnaware
-
 GetStatBoost:
 	ldh a, [hBattleTurn]
 	and a
@@ -4413,6 +4389,24 @@ GetStatBoost:
 	ld a, [de]
 	ret
 
+CheckUserIgnoresStatChanges:
+; Return z if the user ignores the target's stat changes, because of Unaware or
+; because it's using Darkest Lariat. Preserves bc, de and hl.
+	call GetTrueUserIgnorableAbility
+	cp UNAWARE
+	ret z
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_DARKEST_LARIAT
+	ret
+
+ApplyAttackBoosts:
+	ld hl, wPlayerAtkLevel
+	ld de, wEnemyAtkLevel
+	jr ApplyStatBoostDamageAfterUnaware
+ApplySpecialAttackBoosts:
+	farcall GetSpecialAttackLevels ; Attack's for Crystal Bolt if that's higher
+	; fallthrough
 ApplyStatBoostDamageAfterUnaware:
 	call GetFutureSightUser
 	ret nz
@@ -4428,9 +4422,18 @@ ApplyStatBoostDamage:
 	ret nz
 	ld a, b
 	jr GotStatLevel
+
+ApplyDefenseBoosts:
+	ld hl, wEnemyDefLevel
+	ld de, wPlayerDefLevel
+	jr ApplyDefStatBoostDamageAfterUnaware
+
+ApplySpecialDefenseBoosts:
+	ld hl, wEnemySDefLevel
+	ld de, wPlayerSDefLevel
+	; fallthrough
 ApplyDefStatBoostDamageAfterUnaware:
-	call GetTrueUserIgnorableAbility
-	cp UNAWARE
+	call CheckUserIgnoresStatChanges
 	ret z
 ApplyDefStatBoostDamage:
 	call GetStatBoost
@@ -6720,8 +6723,7 @@ CheckUserMove:
 	dec c
 	jr nz, .loop
 
-	ld a, 1
-	and a
+	or 1
 	ret
 
 BoostJumptable:

@@ -117,6 +117,7 @@ INCLUDE "data/pokemon/aromatherapy_users.asm"
 INCLUDE "data/pokemon/magus_robe_users.asm"
 INCLUDE "data/pokemon/flower_trick_users.asm"
 INCLUDE "data/pokemon/kowtow_cleave_users.asm"
+INCLUDE "data/pokemon/darkest_lariat_users.asm"
 INCLUDE "data/pokemon/revelation_dance_users.asm"
 INCLUDE "data/pokemon/sparkling_aria_users.asm"
 INCLUDE "data/pokemon/drum_beating_users.asm"
@@ -1395,10 +1396,16 @@ AdjustBattleMoveType:
 	ret
 
 .KowtowCleave:
-; Rage's slot used as Kowtow Cleave: stronger, and never misses instead of raising
-; a stat.
+; Rage's slot used as Kowtow Cleave (accuracy -1) or Darkest Lariat: stronger, and
+; instead of raising a stat, the first never misses and the second ignores the
+; target's stat changes.
 	push de
+	inc e
+	assert KOWTOW_CLEAVE_POWER == DARKEST_LARIAT_POWER
 	lb de, EFFECT_ALWAYS_HIT, KOWTOW_CLEAVE_POWER
+	jr z, .got_rage_variant
+	ld d, EFFECT_DARKEST_LARIAT
+.got_rage_variant
 	jp .SetEffectAndPower
 
 .ThroatChop:
@@ -1862,6 +1869,9 @@ MoveStatVariants:
 	db RAGE
 	dw KowtowCleaveUsers
 	db DARK, -1
+	db RAGE
+	dw DarkestLariatUsers
+	db DARK, 100
 	db BUG_BUZZ
 	dw SparklingAriaUsers
 	db WATER, 0
@@ -3151,7 +3161,7 @@ GetTempMonMovePower::
 	ld b, FLOWER_TRICK_POWER
 	jp z, .variant
 	cp RAGE
-	ld b, KOWTOW_CLEAVE_POWER
+	ld b, KOWTOW_CLEAVE_POWER ; and DARKEST_LARIAT_POWER
 	jp z, .variant
 	cp GIGA_IMPACT
 	ld b, HYPER_DRILL_POWER
@@ -3696,6 +3706,8 @@ MoveNameVariants:
 	dw FlowerTrickUsers, .FlowerTrick
 	db RAGE
 	dw KowtowCleaveUsers, .KowtowCleave
+	db RAGE
+	dw DarkestLariatUsers, .DarkestLariat
 	db BUG_BUZZ
 	dw SparklingAriaUsers, .SparklingAria
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
@@ -3767,6 +3779,7 @@ MoveNameVariants:
 .PlasmaFists: db "PlasmaFists@"
 .FlowerTrick: db "FlowerTrick@"
 .KowtowCleave: db "KowtowCleave@"
+.DarkestLariat: db "DarkstLariat@"
 .SparklingAria: db "Sparkle Aria@"
 .DrumBeating: db "Drum Beating@"
 .WaterShuriken: db "Water Star@" ; shown under this name
@@ -3931,27 +3944,16 @@ GetDigFormIndex::
 GetBarrierFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Barrier, 1 Iron Defense, 2 Acid Armor,
 ; 3 Cotton Guard.
-	ld a, [wListMovesSpecies]
-	ld c, a
-	ld a, [wListMovesForm]
-	ld b, a
-	push bc
 	ld hl, IronDefenseUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, 1
-	ret c
-	push bc
-	ld hl, AcidArmorUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, 2
-	ret c
+	ld de, AcidArmorUsers
+	call GetTwoListMovesFormIndex
+	and a
+	ret nz
 	ld hl, CottonGuardUsers
-	call GetSpeciesAndFormIndexFromHL
+	call GetListMovesFormIndex
+	and a
+	ret z
 	ld a, 3
-	ret c
-	xor a
 	ret
 
 
@@ -3978,52 +3980,31 @@ GetDrillPeckFormIndex::
 GetLeechLifeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Leech Life, 1 Horn Leech,
 ; 2 Bitter Blade, 3 Drum Beating.
-	ld a, [wListMovesSpecies]
-	ld c, a
-	ld a, [wListMovesForm]
-	ld b, a
-	push bc
 	ld hl, HornLeechUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, 1
-	ret c
-	push bc
-	ld hl, BitterBladeUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, 2
-	ret c
+	ld de, BitterBladeUsers
+	call GetTwoListMovesFormIndex
+	and a
+	ret nz
 	ld hl, DrumBeatingUsers
-	call GetSpeciesAndFormIndexFromHL
+	call GetListMovesFormIndex
+	and a
+	ret z
 	ld a, 3
-	ret c
-	xor a
 	ret
 
 GetHydroPumpFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Hydro Pump, 1 Armor Cannon,
 ; 2 Eerie Spell.
 	ld hl, ArmorCannonUsers
-	call GetListMovesFormIndex
-	and a
-	ret nz
-	ld hl, EerieSpellUsers
-	call GetListMovesFormIndex
-	add a
-	ret
+	ld de, EerieSpellUsers
+	jmp GetTwoListMovesFormIndex
 
 GetFlameChargeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Flame Charge, 1 Esper Wing,
 ; 2 Trailblaze.
 	ld hl, EsperWingUsers
-	call GetListMovesFormIndex
-	and a
-	ret nz
-	ld hl, TrailblazeUsers
-	call GetListMovesFormIndex
-	add a
-	ret
+	ld de, TrailblazeUsers
+	jmp GetTwoListMovesFormIndex
 
 GetCrabhammerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Crabhammer, 1 Triple Arrows,
@@ -4056,27 +4037,16 @@ GetCrabhammerFormIndex::
 GetPowerWhipFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Power Whip, 1 Wood Hammer,
 ; 2 Megahorn, 3 Sacred Fire.
-	ld a, [wListMovesSpecies]
-	ld c, a
-	ld a, [wListMovesForm]
-	ld b, a
-	push bc
 	ld hl, WoodHammerUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, 1
-	ret c
-	push bc
-	ld hl, MegahornUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, 2
-	ret c
+	ld de, MegahornUsers
+	call GetTwoListMovesFormIndex
+	and a
+	ret nz
 	ld hl, SacredFireUsers
-	call GetSpeciesAndFormIndexFromHL
+	call GetListMovesFormIndex
+	and a
+	ret z
 	ld a, 3
-	ret c
-	xor a
 	ret
 
 GetRecoverFormIndex::
@@ -4094,20 +4064,32 @@ GetListMovesFormIndex:
 	xor a
 	ret
 
+GetTwoListMovesFormIndex:
+; Returns a = 1 if the wListMovesSpecies/Form Pokemon is in list hl, 2 if it is in
+; list de, else 0.
+	push de
+	call GetListMovesFormIndex
+	pop hl
+	and a
+	ret nz
+	call GetListMovesFormIndex
+	add a
+	ret
+
 GetInfernalParadeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Infernal Parade, 1 Bitter Malice.
 	ld hl, BitterMaliceUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetRockThrowFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Rock Throw, 1 Vine Whip.
 	ld hl, VineWhipUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetElemFangFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 elemental Punch, 1 elemental Fang.
 	ld hl, ElemFangUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetFieryDanceFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fiery Dance, 1 Lumina Crash,
@@ -4122,7 +4104,7 @@ GetFieryDanceFormIndex::
 	add a
 	ret nz
 	ld hl, LuminaCrashUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetAncientPowerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 AncientPower, 1 Silver Wind,
@@ -4132,7 +4114,7 @@ GetAncientPowerFormIndex::
 	add a
 	ret nz
 	ld hl, SilverWindUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetCeaselessEdgeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Ceaseless Edge, 1 Stone Axe,
@@ -4142,12 +4124,12 @@ GetCeaselessEdgeFormIndex::
 	add a
 	ret nz
 	ld hl, StoneAxeUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetZapCannonFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Zap Cannon, 1 Light of Ruin.
 	ld hl, LightOfRuinUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetPetalDanceFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Petal Dance, 1 Aeroblast,
@@ -4157,12 +4139,12 @@ GetPetalDanceFormIndex::
 	add a
 	ret nz
 	ld hl, AeroblastUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetMudSlapFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Mud-Slap, 1 Twin Beam.
 	ld hl, TwinBeamUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetPoisonPowderFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 PoisonPowder, 1 Poison Gas,
@@ -4172,12 +4154,12 @@ GetPoisonPowderFormIndex::
 	add a
 	ret nz
 	ld hl, PoisonGasUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetStompFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Stomp, 1 Dire Claw.
 	ld hl, DireClawUsers
-	jr GetListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetMysticFireFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Mystic Fire, 1 Spirit Break,
@@ -4244,13 +4226,8 @@ GetPowerGemFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Power Gem, 1 Fiery Wrath,
 ; 2 Revelation Dance.
 	ld hl, FieryWrathUsers
-	call GetListMovesFormIndex
-	and a
-	ret nz
-	ld hl, RevelationDanceUsers
-	call GetListMovesFormIndex
-	add a
-	ret
+	ld de, RevelationDanceUsers
+	jmp GetTwoListMovesFormIndex
 
 GetGigaDrainFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Giga Drain, 1 Parabolic Charge.
@@ -4340,13 +4317,8 @@ GetFakeTearsFormIndex::
 GetTeleportFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Teleport, 1 Parting Shot, 2 Coaching.
 	ld hl, PartingShotUsers
-	call GetListMovesFormIndex
-	and a
-	ret nz
-	ld hl, CoachingUsers
-	call GetListMovesFormIndex
-	add a
-	ret
+	ld de, CoachingUsers
+	jmp GetTwoListMovesFormIndex
 
 GetSmokescreenFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Smokescreen, 1 Flash.
@@ -4357,13 +4329,8 @@ GetDoubleSlapFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Double Slap, 1 Pin Missile,
 ; 2 Tail Slap.
 	ld hl, PinMissileUsers
-	call GetListMovesFormIndex
-	and a
-	ret nz
-	ld hl, TailSlapUsers
-	call GetListMovesFormIndex
-	add a
-	ret
+	ld de, TailSlapUsers
+	jmp GetTwoListMovesFormIndex
 
 GetFakeOutFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fake Out, 1 First Impression.
@@ -4376,20 +4343,16 @@ GetFeintAttackFormIndex::
 	jmp GetListMovesFormIndex
 
 GetRageFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Rage, 1 Kowtow Cleave.
+; Uses wListMovesSpecies/Form. Returns a = 0 Rage, 1 Kowtow Cleave, 2 Darkest Lariat.
 	ld hl, KowtowCleaveUsers
-	jmp GetListMovesFormIndex
+	ld de, DarkestLariatUsers
+	jmp GetTwoListMovesFormIndex
 
 GetDragonRageFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Dragon Rage, 1 Sonic Boom, 2 Psywave.
 	ld hl, SonicBoomUsers
-	call GetListMovesFormIndex
-	and a
-	ret nz
-	ld hl, PsywaveUsers
-	call GetListMovesFormIndex
-	add a
-	ret
+	ld de, PsywaveUsers
+	jmp GetTwoListMovesFormIndex
 
 GetMegaDrainFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Mega Drain, 1 Astonish.
@@ -4445,13 +4408,8 @@ GetHealBellFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Heal Bell, 1 Aromatherapy,
 ; 2 Magus Robe.
 	ld hl, AromatherapyUsers
-	call GetListMovesFormIndex
-	and a
-	ret nz
-	ld hl, MagusRobeUsers
-	call GetListMovesFormIndex
-	add a
-	ret
+	ld de, MagusRobeUsers
+	jmp GetTwoListMovesFormIndex
 
 GetTrickFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Trick, 1 Strength Sap.
@@ -4859,9 +4817,14 @@ CheckBattleAnimSubstitution::
 	ld hl, FlowerTrickUsers
 	jp z, .check_species_list
 	cp RAGE
+	jr nz, .not_rage
 	ld de, ANIM_KOWTOW_CLEAVE
 	ld hl, KowtowCleaveUsers
-	jp z, .check_species_list
+	call .check_species_list
+	ld de, ANIM_DARKEST_LARIAT
+	ld hl, DarkestLariatUsers
+	jp .check_species_list
+.not_rage
 	cp ICICLE_SPEAR
 	ld de, ANIM_WATER_SHURIKEN
 	ld hl, WaterShurikenUsers
