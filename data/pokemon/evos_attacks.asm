@@ -8894,6 +8894,7 @@ endc
 	learnset 50, FLARE_BLITZ_WAVE_CRASH
 
 	evos_attacks Incineroar
+	learnset 1, RAGE ; Darkest Lariat (shares its slot); evolution move
 	learnset 1, BULK_UP
 	learnset 1, CROSS_CHOP
 	learnset 1, EMBER

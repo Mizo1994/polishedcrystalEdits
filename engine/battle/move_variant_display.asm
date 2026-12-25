@@ -106,7 +106,7 @@ GetTempMonMovePower::
 	ld b, FLOWER_TRICK_POWER
 	jp z, .variant
 	cp RAGE
-	ld b, KOWTOW_CLEAVE_POWER
+	ld b, KOWTOW_CLEAVE_POWER ; and DARKEST_LARIAT_POWER
 	jp z, .variant
 	cp ICICLE_SPEAR
 	ld b, WATER_SHURIKEN_POWER

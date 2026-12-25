@@ -431,6 +431,7 @@ endc
 	fardw2 BattleAnim2_SonicBoom
 	fardw2 BattleAnim2_Psywave
 	fardw2 BattleAnim2_PsychicFangs
+	fardw3 BattleAnim3_DarkestLariat
 	fardw BattleAnim_Astonish
 	fardw BattleAnim_BranchPoke
 	fardw BattleAnim_Pound
