@@ -137,6 +137,8 @@ INCLUDE "data/pokemon/psywave_users.asm"
 INCLUDE "data/pokemon/psychic_fangs_users.asm"
 INCLUDE "data/pokemon/astonish_users.asm"
 INCLUDE "data/pokemon/branch_poke_users.asm"
+INCLUDE "data/pokemon/grav_apple_users.asm"
+INCLUDE "data/pokemon/apple_acid_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -748,6 +750,10 @@ AdjustBattleMoveType:
 	dw .Astonish
 	db PECK
 	dw .BranchPoke
+	db BONEMERANG_DRAGON_DARTS
+	dw .GravApple
+	db EARTH_POWER
+	dw .AppleAcid
 	db 0
 
 .PartnerMove:
@@ -1374,6 +1380,30 @@ AdjustBattleMoveType:
 	lb de, EFFECT_FLINCH_HIT, 30
 	jp .SetEffect
 
+.GravApple:
+; Bonemerang's slot used as Grav Apple (the Grass-type variant): a single, stronger
+; hit that always lowers the target's Defense.
+	ld a, d
+	cp GRASS
+	ret nz
+	push de
+	lb de, EFFECT_DEFENSE_DOWN_HIT, 100
+	jr .set_apple_effect
+
+.AppleAcid:
+; Earth Power's slot used as Apple Acid: a bit weaker, but it always lowers the
+; target's Special Defense.
+	push de
+	lb de, EFFECT_SP_DEF_DOWN_HIT, 100
+.set_apple_effect
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	assert GRAV_APPLE_POWER == APPLE_ACID_POWER
+	ld [hl], GRAV_APPLE_POWER
+	pop de
+	jp .SetEffect
+
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
 ; critical hit (see AddHighCritStages). Preserves de.
@@ -1911,6 +1941,12 @@ MoveStatVariants:
 	db PSYCHIC, 0
 	db PECK
 	dw BranchPokeUsers
+	db GRASS, 0
+	db BONEMERANG_DRAGON_DARTS
+	dw GravAppleUsers
+	db GRASS, 100
+	db EARTH_POWER
+	dw AppleAcidUsers
 	db GRASS, 0
 	db 0
 
@@ -3125,51 +3161,46 @@ GetTempMonMovePower::
 	call GetTempMonMoveVariant
 	jp nc, .base
 	ld a, [wCurMove]
-	cp FAKE_OUT
-	ld b, FIRST_IMPRESSION_POWER
-	jp z, .variant
-	cp FOUL_PLAY
-	ld b, BODY_PRESS_POWER
-	jp z, .variant
-	cp BUG_BITE
-	ld b, FLIP_TURN_POWER
-	jp z, .variant
-	cp FEINT_ATTACK
-	ld b, FLOWER_TRICK_POWER
-	jp z, .variant
-	cp RAGE
-	ld b, KOWTOW_CLEAVE_POWER
-	jp z, .variant
-	cp ICICLE_SPEAR
-	ld b, WATER_SHURIKEN_POWER
-	jp z, .variant
+	ld c, a
+	ld hl, .VariantPowers
+.next_power
+	ld a, [hli]
+	and a
+	jr z, .no_fixed_power
+	cp c
+	ld a, [hli]
+	ld b, a
+	jr nz, .next_power
+	jp .variant
+
+.VariantPowers:
+; Slots where every variant has the same power, unlike the slot's own move
+	db FAKE_OUT, FIRST_IMPRESSION_POWER
+	db FOUL_PLAY, BODY_PRESS_POWER
+	db BUG_BITE, FLIP_TURN_POWER
+	db FEINT_ATTACK, FLOWER_TRICK_POWER
+	db RAGE, KOWTOW_CLEAVE_POWER
+	db ICICLE_SPEAR, WATER_SHURIKEN_POWER
+	db ACID, AIR_CUTTER_POWER
+	db PSYSHOCK, NIGHT_DAZE_POWER
+	db DRAINING_KISS, STORM_FRONT_POWER
+	db BUBBLE_BEAM, LAUGHING_GAS_POWER
+	db MOONBLAST, BOIL_POWER
+	db FLAMETHROWER, FREEZE_DRY_POWER
+	db DREAM_EATER, CRYSTAL_BOLT_POWER
+	db EARTH_POWER, APPLE_ACID_POWER
+	db 0
+
+.no_fixed_power
+	ld a, c
 	cp DOUBLE_SLAP_PIN_MISSILE
 	jr z, .double_slap
-	cp ACID
-	ld b, AIR_CUTTER_POWER
-	jp z, .variant
-	cp PSYSHOCK
-	ld b, NIGHT_DAZE_POWER
-	jp z, .variant
-	cp DRAINING_KISS
-	ld b, STORM_FRONT_POWER
-	jp z, .variant
-	cp BUBBLE_BEAM
-	ld b, LAUGHING_GAS_POWER
-	jp z, .variant
-	cp MOONBLAST
-	ld b, BOIL_POWER
-	jp z, .variant
-	cp FLAMETHROWER
-	ld b, FREEZE_DRY_POWER
-	jp z, .variant
-	cp DREAM_EATER
-	ld b, CRYSTAL_BOLT_POWER
-	jp z, .variant
 	cp DRAGON_RAGE
 	jr z, .dragon_rage
 	cp MEGA_DRAIN
 	jr z, .mega_drain
+	cp BONEMERANG_DRAGON_DARTS
+	jr z, .bonemerang
 	cp EXTRASENSORY
 	jr z, .extrasensory
 	cp HYDRO_PUMP_ARMOR_CANNON
@@ -3177,7 +3208,7 @@ GetTempMonMovePower::
 	cp PETAL_DANCE_AEROBLAST
 	jr z, .petal_dance
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
-	jr z, .crabhammer
+	jp z, .crabhammer
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr z, .drill_peck
 	cp OCTAZOOKA_MIRROR_SHOT
@@ -3191,6 +3222,12 @@ GetTempMonMovePower::
 	ld a, d
 	cp FIGHTING ; Stone Axe is as strong as Ceaseless Edge
 	ld b, FOCUS_PUNCH_POWER
+	jr z, .variant
+	jr .base
+.bonemerang
+	ld a, d
+	cp GRASS ; Dragon Darts is as strong as Bonemerang
+	ld b, GRAV_APPLE_POWER
 	jr z, .variant
 	jr .base
 .mega_drain
@@ -3700,6 +3737,10 @@ MoveNameVariants:
 	dw AstonishUsers, .Astonish
 	db PECK
 	dw BranchPokeUsers, .BranchPoke
+	db BONEMERANG_DRAGON_DARTS
+	dw GravAppleUsers, .GravApple
+	db EARTH_POWER
+	dw AppleAcidUsers, .AppleAcid
 	db 0
 
 .Transform:   db "Transform@"
@@ -3859,6 +3900,8 @@ MoveNameVariants:
 .PsychicFangs: db "PsychicFangs@"
 .Astonish:    db "Astonish@"
 .BranchPoke:  db "Branch Poke@"
+.GravApple:   db "Grav Apple@"
+.AppleAcid:   db "Apple Acid@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -4407,6 +4450,16 @@ GetPeckFormIndex::
 	ld hl, BranchPokeUsers
 	jmp GetListMovesFormIndex
 
+GetBonemerangFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Bonemerang or Dragon Darts, 1 Grav Apple.
+	ld hl, GravAppleUsers
+	jmp GetListMovesFormIndex
+
+GetEarthPowerFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Earth Power, 1 Apple Acid.
+	ld hl, AppleAcidUsers
+	jmp GetListMovesFormIndex
+
 GetBugBuzzFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Bug Buzz, 1 Sparkling Aria.
 	ld hl, SparklingAriaUsers
@@ -4524,17 +4577,67 @@ CheckBattleAnimSubstitution::
 	jr nc, .not_partner_move
 	inc hl
 	inc hl
+.set_anim_from_hl
 	ld a, [hli]
 	ld [wFXAnimIDLo], a
 	ld a, [hl]
 	ld [wFXAnimIDHi], a
 	ret
 .not_partner_move
+	ld hl, .AnimVariants
+.next_variant
 	ld a, [wFXAnimIDLo]
-	cp GROWTH_WORK_UP
-	ld de, ANIM_WORK_UP
-	ld hl, WorkUpUsers
-	jp z, .check_species_list
+	cp [hl]
+	inc hl
+	jr nz, .skip_variant
+	push hl
+	push bc
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	call CheckSpeciesInList ; clobbers bc
+	pop bc
+	pop hl
+	jr nc, .skip_variant
+	inc hl
+	inc hl
+	jr .set_anim_from_hl
+
+.AnimVariants:
+; Animations of variants. A slot can have several entries.
+MACRO anim_variant
+; slot, users, animation
+	db \1
+	dw \2, \3
+ENDM
+	anim_variant GROWTH_WORK_UP, WorkUpUsers, ANIM_WORK_UP
+	anim_variant SCARY_FACE_STRING_SHOT, StringShotUsers, ANIM_STRING_SHOT
+	anim_variant AMNESIA, SpellbindUsers, ANIM_SPELL_WARD
+	anim_variant ROOST, SpellbindUsers, ANIM_ARCANE_BLOOM
+	anim_variant FORESIGHT, AuroraVeilUsers, ANIM_AURORA_VEIL
+	anim_variant TAILWIND, MagnetRiseUsers, ANIM_MAGNET_RISE
+	anim_variant BELLY_DRUM, PowerTrickUsers, ANIM_POWER_TRICK
+	anim_variant SHELL_SMASH, GrudgeUsers, ANIM_GRUDGE
+	anim_variant DAZZLE, SeanceUsers, ANIM_SEANCE
+	anim_variant MOONBLAST, BoilUsers, ANIM_BOIL
+	anim_variant FLAMETHROWER, FreezeDryUsers, ANIM_FREEZE_DRY
+	anim_variant EXTRASENSORY, SteelEaterUsers, ANIM_STEEL_EATER
+	anim_variant DREAM_EATER, CrystalBoltUsers, ANIM_CRYSTAL_BOLT
+	anim_variant DRAINING_KISS, StormFrontUsers, ANIM_STORM_FRONT
+	anim_variant BUBBLE_BEAM, LaughingGasUsers, ANIM_LAUGHING_GAS
+	anim_variant BONEMERANG_DRAGON_DARTS, GravAppleUsers, ANIM_GRAV_APPLE
+	anim_variant EARTH_POWER, AppleAcidUsers, ANIM_APPLE_ACID
+	db 0
+
+.skip_variant
+	inc hl
+	inc hl
+	inc hl
+	inc hl
+	ld a, [hl]
+	and a
+	jr nz, .next_variant
+	ld a, [wFXAnimIDLo]
 	cp CEASELESS_EDGE_STONE_AXE
 	jr nz, .not_ceaseless_edge
 	ld de, ANIM_STONE_AXE
@@ -4544,64 +4647,8 @@ CheckBattleAnimSubstitution::
 	ld hl, FocusPunchUsers
 	jp .check_species_list
 .not_ceaseless_edge
-	cp SCARY_FACE_STRING_SHOT
-	ld de, ANIM_STRING_SHOT
-	ld hl, StringShotUsers
-	jp z, .check_species_list
-	cp AMNESIA
-	ld de, ANIM_SPELL_WARD
-	ld hl, SpellbindUsers
-	jp z, .check_species_list
-	cp ROOST
-	ld de, ANIM_ARCANE_BLOOM
-	ld hl, SpellbindUsers
-	jp z, .check_species_list
-	cp FORESIGHT
-	ld de, ANIM_AURORA_VEIL
-	ld hl, AuroraVeilUsers
-	jp z, .check_species_list
-	cp TAILWIND
-	ld de, ANIM_MAGNET_RISE
-	ld hl, MagnetRiseUsers
-	jp z, .check_species_list
-	cp BELLY_DRUM
-	ld de, ANIM_POWER_TRICK
-	ld hl, PowerTrickUsers
-	jp z, .check_species_list
-	cp SHELL_SMASH
-	ld de, ANIM_GRUDGE
-	ld hl, GrudgeUsers
-	jp z, .check_species_list
-	cp DAZZLE
-	ld de, ANIM_SEANCE
-	ld hl, SeanceUsers
-	jp z, .check_species_list
 	cp SUNNY_DAY
 	jp z, .sunny_day
-	cp MOONBLAST
-	ld de, ANIM_BOIL
-	ld hl, BoilUsers
-	jp z, .check_species_list
-	cp FLAMETHROWER
-	ld de, ANIM_FREEZE_DRY
-	ld hl, FreezeDryUsers
-	jp z, .check_species_list
-	cp EXTRASENSORY
-	ld de, ANIM_STEEL_EATER
-	ld hl, SteelEaterUsers
-	jp z, .check_species_list
-	cp DREAM_EATER
-	ld de, ANIM_CRYSTAL_BOLT
-	ld hl, CrystalBoltUsers
-	jp z, .check_species_list
-	cp DRAINING_KISS
-	ld de, ANIM_STORM_FRONT
-	ld hl, StormFrontUsers
-	jp z, .check_species_list
-	cp BUBBLE_BEAM
-	ld de, ANIM_LAUGHING_GAS
-	ld hl, LaughingGasUsers
-	jp z, .check_species_list
 	cp HEAL_BELL
 	jr nz, .not_heal_bell
 	ld de, ANIM_AROMATHERAPY

@@ -445,6 +445,16 @@ if !DEF(MONOCHROME)
 	RGB 12, 25, 01
 	RGB 18, 11, 03
 	RGB 00, 00, 00
+; red apple (with a green leaf and shine)
+	RGB 31, 31, 31
+	RGB 19, 30, 05
+	RGB 29, 02, 03
+	RGB 09, 00, 01
+; tart apple
+	RGB 31, 31, 31
+	RGB 29, 31, 14
+	RGB 14, 27, 03
+	RGB 01, 10, 01
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR

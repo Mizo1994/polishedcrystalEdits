@@ -1010,6 +1010,28 @@ GetMoveDesc:
 	ret
 
 .not_peck
+	cp BONEMERANG_DRAGON_DARTS
+	jr nz, .not_bonemerang
+	; Bonemerang's slot doubles as Grav Apple (and Dragon Darts, described alike)
+	farcall GetBonemerangFormIndex
+	and a
+	ld hl, BonemerangDescription
+	ret z
+	ld hl, GravAppleDescription
+	ret
+
+.not_bonemerang
+	cp EARTH_POWER
+	jr nz, .not_earth_power
+	; Earth Power's slot doubles as Apple Acid
+	farcall GetEarthPowerFormIndex
+	and a
+	ld hl, EarthPowerDescription
+	ret z
+	ld hl, AppleAcidDescription
+	ret
+
+.not_earth_power
 	cp BUG_BUZZ
 	jr nz, .not_bug_buzz
 	; Bug Buzz's slot doubles as Sparkling Aria

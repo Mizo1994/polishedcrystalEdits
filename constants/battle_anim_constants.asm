@@ -510,6 +510,8 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_FEATHER_BURST
 	const ANIM_OBJ_SHADOW_SNEAK
 	const ANIM_OBJ_BRANCH_POKE
+	const ANIM_OBJ_GRAV_APPLE
+	const ANIM_OBJ_TART_APPLE
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -658,6 +660,7 @@ DEF NUM_ANIM_OBJS EQU const_value
 	const BATTLEANIMFUNC_BLOOD_DROP
 	const BATTLEANIMFUNC_FEATHER_BURST
 	const BATTLEANIMFUNC_AIR_SLASH
+	const BATTLEANIMFUNC_GRAV_APPLE
 DEF NUM_BATTLEANIMFUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)
@@ -1518,6 +1521,8 @@ DEF NUM_ANIM_BGS EQU const_value - 1
 	const ANIM_GFX_EVIL_EYES
 	const ANIM_GFX_BRANCH
 	const ANIM_GFX_AIR_SLASH
+	const ANIM_GFX_APPLE
+	const ANIM_GFX_TART_APPLE
 DEF NUM_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)
@@ -1658,6 +1663,8 @@ DEF NUM_BG_EFFECTS EQU 5 ; see wActiveBGEffects
 	const PAL_BTLCUSTOM_MAGUS_ROBE       ; 62
 	const PAL_BTLCUSTOM_EVIL_EYES        ; 63
 	const PAL_BTLCUSTOM_BRANCH           ; 64
+	const PAL_BTLCUSTOM_RED_APPLE        ; 65
+	const PAL_BTLCUSTOM_TART_APPLE       ; 66
 DEF NUM_CUSTOM_BATTLE_PALETTES EQU const_value
 
 DEF PAL_BTLCUSTOM_DEFAULT EQU -1

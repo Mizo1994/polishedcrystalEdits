@@ -157,6 +157,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_BloodDrop
 	dw BattleAnimFunction_FeatherBurst
 	dw BattleAnimFunction_AirSlash
+	dw BattleAnimFunction_GravApple
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -6291,4 +6292,29 @@ BattleAnimFunction_AirSlash:
 	ld hl, BATTLEANIMSTRUCT_VAR1
 	add hl, bc
 	dec [hl]
+	ret
+
+BattleAnimFunction_GravApple:
+; Falls faster and faster, then stays where it lands until the animation clears it
+; Obj Param: How far it falls, in pixels
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	srl a
+	srl a ; 1 pixel per frame faster every 4 frames
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	add [hl]
+	ld d, a
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	cp d
+	jr c, .got_offset
+	ld a, d
+.got_offset
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
 	ret
