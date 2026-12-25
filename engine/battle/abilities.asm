@@ -2276,7 +2276,7 @@ SharpnessAbility:
 ; 150% damage for slicing moves (and Leech Life's slot for BitterBladeUsers,
 ; Stomp's for DireClawUsers, Crabhammer's for AquaCutterUsers, Acid's for
 ; AirCutterUsers, Drill Peck's for LeafBladeUsers, Rage's for
-; KowtowCleaveUsers, Solar Beam's for SolarBladeUsers)
+; KowtowCleaveUsers, Thrash's for SolarBladeUsers)
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	ld hl, BitterBladeUsers
@@ -2295,7 +2295,7 @@ SharpnessAbility:
 	cp RAGE
 	jr z, .check_users
 	ld hl, SolarBladeUsers
-	cp SOLAR_BEAM
+	cp THRASH
 	jr z, .check_users
 	ld hl, LeafBladeUsers
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL

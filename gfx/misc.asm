@@ -349,8 +349,6 @@ AnimObjGlaiveGFX::       INCBIN "gfx/battle_anims/glaive.2bpp.lzp"
 AnimObjBranchGFX::       INCBIN "gfx/battle_anims/branch.2bpp.lzp"
 AnimObjHyperDrillGFX::   INCBIN "gfx/battle_anims/hyper_drill.2bpp.lzp"
 AnimObjAirSlashGFX::     INCBIN "gfx/battle_anims/air_slash.2bpp.lzp"
-AnimObjSolarBladeGFX::   INCBIN "gfx/battle_anims/solar_blade.2bpp.lzp"
-AnimObjSolarBladeTipGFX:: INCBIN "gfx/battle_anims/solar_blade_tip.2bpp.lzp"
 
 
 SECTION "Weather Icons", ROMX

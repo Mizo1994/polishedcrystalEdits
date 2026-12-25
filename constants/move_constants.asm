@@ -42,7 +42,7 @@
 	const BODY_SLAM     ; $22
 	const WRAP          ; $23
 	const QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; $24 (Victory Dance, No Retreat, Wyvern Cry, Dragon Cheer or Shift Gear for some Pokemon)
-	const THRASH        ; $25
+	const THRASH        ; $25 (Solar Blade for SolarBladeUsers)
 	const DOUBLE_EDGE   ; $26
 	const HAIL          ; $27
 	const POISON_STING  ; $28
@@ -81,7 +81,7 @@
 	const LEECH_SEED    ; $49
 	const GROWTH_WORK_UP        ; $4a
 	const RAZOR_LEAF    ; $4b
-	const SOLAR_BEAM    ; $4c (Solar Blade for SolarBladeUsers)
+	const SOLAR_BEAM    ; $4c
 	const POISONPOWDER_POISON_GAS ; $4d (PoisonPowder; Poison Gas or Toxic Thread for some Pokemon)
 	const DAZZLE        ; $4e (Séance for SeanceUsers)
 	const SLEEP_POWDER  ; $4f
@@ -444,7 +444,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_HYPER_DRILL        ; (Giga Impact move ID, Hyper Drill users)
 	const ANIM_POUND              ; (Tackle move ID, Pound users)
 	const ANIM_CHLOROBLAST        ; (Head Smash move ID, Chloroblast users)
-	const ANIM_SOLAR_BLADE        ; (Solar Beam move ID, Solar Blade users)
+	const ANIM_SOLAR_BLADE        ; (Thrash move ID, Solar Blade users)
 	const ANIM_BARB_BARRAGE       ; (Infernal Parade move ID, Barb Barrage users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 

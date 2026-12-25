@@ -1041,17 +1041,17 @@ GetMoveDesc:
 	ret
 
 .not_head_smash
-	cp SOLAR_BEAM
-	jr nz, .not_solar_beam
-	; Solar Beam's slot doubles as Solar Blade
-	farcall GetSolarBeamFormIndex
+	cp THRASH
+	jr nz, .not_thrash
+	; Thrash's slot doubles as Solar Blade
+	farcall GetThrashFormIndex
 	and a
-	ld hl, SolarBeamDescription
+	ld hl, ThrashDescription
 	ret z
 	ld hl, SolarBladeDescription
 	ret
 
-.not_solar_beam
+.not_thrash
 	cp GIGA_IMPACT
 	jr nz, .not_giga_impact
 	; Giga Impact's slot doubles as Hyper Drill

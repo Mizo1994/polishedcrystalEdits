@@ -108,8 +108,8 @@ BattleAnim3_Chloroblast:
 	anim_ret
 
 BattleAnim3_SolarBlade:
-	; Solar Beam's slot for Solar Blade users: it charges the same way, then raises a
-	; huge blade of sunlight and cuts through the target with it
+	; Thrash's slot for Solar Blade users: it charges like Solar Beam, then cuts the
+	; target with a slash of sunlight that bursts open
 	anim_jumpif $0, .swing
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
 	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
@@ -130,37 +130,50 @@ BattleAnim3_SolarBlade:
 	anim_ret
 
 .swing
-	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_SOLAR_BLADE
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SOLAR_BLADE
-	anim_4gfx ANIM_GFX_SOLAR_BLADE, ANIM_GFX_SOLAR_BLADE_TIP, ANIM_GFX_CUT, ANIM_GFX_PLANT
-	; the blade grows out of the user's hand
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_SOLAR_BLADE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_SOLAR_BLADE
+	anim_4gfx ANIM_GFX_CUT, ANIM_GFX_EXPLOSION, ANIM_GFX_SPEED, ANIM_GFX_PLANT
+	; everything goes dark, and a thick slash of sunlight cuts through the target
 	anim_bgp $1b
-	anim_sound 0, 0, SFX_WARP_TO
-	anim_obj ANIM_OBJ_SOLAR_BLADE, 60, 80, $0
-	anim_wait 8
-	anim_sound 0, 0, SFX_SHINE
-	anim_obj ANIM_OBJ_SOLAR_BLADE_TIP, 84, 56, $0
-	anim_bgeffect ANIM_BG_FLASH_WHITE, $0, $4, $2
-	anim_wait 36
-	anim_clearobjs
-	; and sweeps through the target
 	anim_sound 0, 0, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_SOLAR_BLADE_SWING, 60, 80, $0
-	anim_obj ANIM_OBJ_SOLAR_BLADE_TIP_SWING, 84, 56, $0
-	anim_wait 8
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $4, $0
+	anim_wait 16
 	anim_sound 0, 1, SFX_CUT
-	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 154, 40, $0
-	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 150, 36, $0
-	anim_wait 6
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 157, 41, $0
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 155, 39, $0
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 153, 37, $0
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 151, 35, $0
+	anim_wait 20
+	; a beat later, sunlight bursts out all along the cut
+	anim_clearobjs
 	anim_bgp $e4
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_EXPLOSION2, 152, 32, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION2, 136, 48, $0
+	anim_wait 5
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION2, 120, 64, $0
+	anim_wait 14
+	anim_clearobjs
+	; and scatters
 	anim_bgeffect ANIM_BG_FLASH_WHITE, $0, $4, $2
-	anim_sound 0, 1, SFX_MEGA_PUNCH
-	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 44, $28
-	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 44, $d0
-	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 44, $10
-	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 44, $dc
-	anim_wait 56
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $18, $2, $0
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 48, $0
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 48, $b
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 48, $15
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 48, $20
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 48, $2b
+	anim_obj ANIM_OBJ_WIND_SPARKLE, 136, 48, $35
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 48, $28
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 48, $5c
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 48, $10
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 48, $e8
+	anim_wait 48
 	anim_ret
 
 BattleAnim3_BarbBarrage:

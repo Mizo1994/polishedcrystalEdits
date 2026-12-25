@@ -98,15 +98,6 @@ _CheckContactMove::
 	ld a, HEAD_SMASH
 	jmp .not_shadow_bone
 .not_head_smash
-	cp SOLAR_BEAM
-	jr nz, .not_solar_beam
-	; Solar Blade (Solar Beam's slot for SolarBladeUsers) makes contact
-	farcall CheckUserIsSolarBladeUser
-	ccf
-	ret nc
-	ld a, SOLAR_BEAM
-	jmp .not_shadow_bone
-.not_solar_beam
 	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	jr nz, .not_leech_life
 	; Drum Beating (Leech Life's slot for DrumBeatingUsers) doesn't make contact

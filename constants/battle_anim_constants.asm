@@ -511,10 +511,6 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_GLAIVE
 	const ANIM_OBJ_SHADOW_SNEAK
 	const ANIM_OBJ_BRANCH_POKE
-	const ANIM_OBJ_SOLAR_BLADE
-	const ANIM_OBJ_SOLAR_BLADE_TIP
-	const ANIM_OBJ_SOLAR_BLADE_SWING
-	const ANIM_OBJ_SOLAR_BLADE_TIP_SWING
 	const ANIM_OBJ_HYPER_DRILL
 DEF NUM_ANIM_OBJS EQU const_value
 
@@ -1529,8 +1525,6 @@ DEF NUM_ANIM_BGS EQU const_value - 1
 	const ANIM_GFX_BRANCH
 	const ANIM_GFX_HYPER_DRILL
 	const ANIM_GFX_AIR_SLASH
-	const ANIM_GFX_SOLAR_BLADE
-	const ANIM_GFX_SOLAR_BLADE_TIP
 DEF NUM_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)

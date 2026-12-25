@@ -411,6 +411,8 @@ _CheckMoveUserInList:
 GetUserMoveEffect::
 ; Effect of move a as used by the Pokemon whose turn it is, for Sleep Talk.
 ; Only variants with an effect in SleepTalkExcepts matter.
+	cp THRASH
+	jr z, .thrash
 	cp CEASELESS_EDGE_STONE_AXE
 	jr nz, .base
 	call CheckUserIsFocusPunchUser
@@ -420,6 +422,12 @@ GetUserMoveEffect::
 .base
 	ld hl, Moves + MOVE_EFFECT
 	jmp GetMoveProperty
+.thrash
+	call CheckUserIsSolarBladeUser
+	ld a, EFFECT_SOLAR_BEAM
+	ret c
+	ld a, THRASH
+	jr .base
 
 CheckUserIsAeroblastUser::
 ; Carry if the Pokemon using the current move is an Aeroblast user.
@@ -779,7 +787,7 @@ AdjustBattleMoveType:
 	dw .BranchPoke
 	db HEAD_SMASH
 	dw .NightShade ; Chloroblast is special
-	db SOLAR_BEAM
+	db THRASH
 	dw .SolarBlade
 	db INFERNAL_PARADE_BITTER_MALICE
 	dw .BarbBarrage
@@ -1427,14 +1435,11 @@ AdjustBattleMoveType:
 	jp .SetEffect
 
 .SolarBlade:
-; Solar Beam's slot used as Solar Blade: a stronger, physical move (unless the
-; physical/special split is off). Preserves de.
+; Thrash's slot used as Solar Blade: a stronger move that charges like Solar Beam
+; instead of locking the user in.
 	push de
-	ld a, BATTLE_VARS_MOVE_POWER
-	call GetBattleVarAddr
-	pop de
-	ld [hl], SOLAR_BLADE_POWER
-	jp .SpiritBreak
+	lb de, EFFECT_SOLAR_BEAM, SOLAR_BLADE_POWER
+	jp .SetEffectAndPower
 
 .BarbBarrage:
 ; Infernal Parade's slot used as Barb Barrage: physical, with a 50% chance to poison.
@@ -2006,7 +2011,7 @@ MoveStatVariants:
 	db HEAD_SMASH
 	dw ChloroblastUsers
 	db GRASS, 95
-	db SOLAR_BEAM ; same type and accuracy, but its handler above applies
+	db THRASH
 	dw SolarBladeUsers
 	db GRASS, 0
 	db INFERNAL_PARADE_BITTER_MALICE
@@ -2940,7 +2945,7 @@ GetPlayerMoveDisplayCategory::
 ; Category icon shown for the move in wPlayerMoveStruct. Seismic Toss is
 ; shown as a special move for Night Shade users (damage is unaffected, since
 ; both are level-based) and Mystic Fire as a physical one for Spirit Break
-; users, like Mega Drain for Astonish users and Solar Beam for Solar Blade users. Water
+; users, like Mega Drain for Astonish users. Water
 ; Shuriken (Icicle Spear's slot) and Chloroblast (Head Smash's) are special. Expects the player's
 ; turn. Preserves bc and hl.
 	push bc
@@ -2966,9 +2971,6 @@ GetPlayerMoveDisplayCategory::
 	ld hl, SpiritBreakUsers
 	cp MYSTIC_FIRE
 	jr z, .check
-	ld hl, SolarBladeUsers
-	cp SOLAR_BEAM
-	jr z, .check
 	ld hl, ThroatChopUsers
 .check
 	push de
@@ -2990,8 +2992,8 @@ GetTempMonMoveCategory::
 ; a = category of [wCurMove] as shown for the Pokemon in wTempMon: special for
 ; Night Shade users' Seismic Toss, Water Shuriken users' Icicle Spear and Chloroblast
 ; users' Head Smash, physical for Spirit Break users' Mystic Fire, Throat Chop users'
-; Octazooka, Solar Blade users' Solar Beam, Astonish users' Mega Drain and Barb
-; Barrage users' Infernal Parade. Blood Moon
+; Octazooka, Astonish users' Mega Drain and Barb Barrage users' Infernal Parade.
+; Blood Moon
 ; (Gigaton Hammer's slot) is special unless the physical/special split is off.
 ; Preserves everything except a.
 	push bc
@@ -3065,13 +3067,11 @@ GetTempMonMoveCategory::
 
 GetSpiritBreakCategory:
 ; input: a = move
-; output: z and e = PHYSICAL if the move is Mystic Fire, Octazooka's slot
-; (Throat Chop) or Solar Beam's slot (Solar Blade) and the physical/special
+; output: z and e = PHYSICAL if the move is Mystic Fire or Octazooka's slot
+; (Throat Chop) and the physical/special
 ; split is on (with it off, Fairy and Dark moves are special like Fire and Water
 ; ones)
 	cp OCTAZOOKA_MIRROR_SHOT
-	jr z, .ok
-	cp SOLAR_BEAM
 	jr z, .ok
 	cp MYSTIC_FIRE
 	ret nz
@@ -3554,7 +3554,7 @@ MoveNameVariants:
 	dw BranchPokeUsers, .BranchPoke
 	db HEAD_SMASH
 	dw ChloroblastUsers, .Chloroblast
-	db SOLAR_BEAM
+	db THRASH
 	dw SolarBladeUsers, .SolarBlade
 	db INFERNAL_PARADE_BITTER_MALICE
 	dw BarbBarrageUsers, .BarbBarrage
@@ -4225,8 +4225,8 @@ GetHeadSmashFormIndex::
 	ld hl, ChloroblastUsers
 	jmp GetListMovesFormIndex
 
-GetSolarBeamFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Solar Beam, 1 Solar Blade.
+GetThrashFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Thrash, 1 Solar Blade.
 	ld hl, SolarBladeUsers
 	jmp GetListMovesFormIndex
 
@@ -4685,7 +4685,7 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_CHLOROBLAST
 	ld hl, ChloroblastUsers
 	jp z, .check_species_list
-	cp SOLAR_BEAM
+	cp THRASH
 	ld de, ANIM_SOLAR_BLADE
 	ld hl, SolarBladeUsers
 	jp z, .check_species_list
