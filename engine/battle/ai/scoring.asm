@@ -2684,8 +2684,10 @@ AIDamageCalc:
 	ld b, 4
 	jr .multihit_boost
 .triplekick
-	; The kicks have 1x, 2x and 3x the base power
-	ld b, 6
+	; Use the total power of the 3 kicks
+	ld a, TRIPLE_KICK_POWER * 3 + TRIPLE_KICK_POWER_STEP * 3
+	ld [wEnemyMoveStruct + MOVE_POWER], a
+	ld b, 1
 	jr .multihit_boost
 .doublehit
 	; Multiply base power by 2

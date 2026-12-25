@@ -403,6 +403,6 @@ _BattleCommand_kickcounter:
 	ld a, BATTLE_VARS_MOVE_POWER
 	call GetBattleVarAddr
 	ld a, [hl]
-	add TRIPLE_KICK_POWER
+	add TRIPLE_KICK_POWER_STEP
 	ld [hl], a
 	ret
