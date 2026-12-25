@@ -9305,11 +9305,14 @@ endc
 	learnset 30, DIG_PHANTOM_FORCE_DIVE
 	learnset 31, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 35, WATERFALL
+	learnset 40, MINIMIZE ; Baneful Bunker
 	learnset 42, VENOSHOCK
 	learnset 49, POISON_JAB
 	learnset 56, TOXIC
 
 	evos_attacks Toxapex
+	learnset 1, MINIMIZE ; Baneful Bunker ; evolution move
+	learnset 1, TOXIC
 	learnset 1, BITE
 	learnset 1, PECK
 	learnset 1, POISON_STING
@@ -13771,7 +13774,7 @@ endc
 	learnset 28, DRAGON_PULSE_POLLEN_PUFF
 	learnset 32, BODY_SLAM
 	learnset 36, FLAMETHROWER
-	learnset 40, COUNTER ; Shell Trap → similar move
+	learnset 40, COUNTER ; Shell Trap
 	learnset 41, RAZOR_LEAF ; Scale Shot (TM move)
 	learnset 44, SHELL_SMASH
 	learnset 48, OVERHEAT_LEAF_DRACO ; Overheat

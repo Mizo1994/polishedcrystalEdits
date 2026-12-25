@@ -1980,6 +1980,16 @@ SeanceDescription:
 	next "foe for 5 turns."
 	done
 
+BanefulBunkerDescription:
+	text "Evades attacks. A"
+	next "touch poisons foe."
+	done
+
+ShellTrapDescription:
+	text "Blows up if hit by"
+	next "a physical move."
+	done
+
 PowerTrickDescription:
 	text "Swaps the user's"
 	next "Attack & Defense."

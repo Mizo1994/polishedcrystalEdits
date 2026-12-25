@@ -1262,3 +1262,99 @@ BattleAnim3_GravelStorm:
 	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $50
 	anim_wait 32
 	anim_ret
+
+BattleAnim3_BanefulBunker:
+	; Minimize's slot for Baneful Bunker users: a poison purple shield closes around the
+	; user, venomous spines spring out of it towards the target and poison bubbles up
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_3gfx ANIM_GFX_SPELL_WARD, ANIM_GFX_HORN, ANIM_GFX_POISON
+	anim_sound 0, 0, SFX_PROTECT
+	anim_obj ANIM_OBJ_SPELL_WARD_HEX, 48, 88, $0
+	anim_wait 24
+	anim_sound 0, 0, SFX_POISON_STING
+	anim_obj ANIM_OBJ_LARGE_STUCK_NEEDLE, 76, 66, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_POISON_STING
+	anim_obj ANIM_OBJ_LARGE_STUCK_NEEDLE, 58, 52, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_POISON_STING
+	anim_obj ANIM_OBJ_LARGE_STUCK_NEEDLE, 84, 86, $0
+	anim_wait 12
+	anim_bgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING, $0, $1, $40
+.bubbles
+	anim_sound 0, 0, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE, 32, 104, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_SLUDGE, 64, 104, $0
+	anim_wait 8
+	anim_sound 0, 0, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE, 48, 104, $0
+	anim_wait 8
+	anim_loop 2, .bubbles
+	anim_wait 24
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING
+	anim_wait 8
+	anim_ret
+
+BattleAnim3_ShellTrapSet:
+	; at the start of the turn: the user's shell heats up
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
+	anim_1gfx ANIM_GFX_FIRE
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+	anim_sound 0, 0, SFX_SHARPEN
+	anim_wait 12
+.embers
+	anim_sound 0, 0, SFX_EMBER
+	anim_obj ANIM_OBJ_ENGULFING_FLAME, 32, 104, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_ENGULFING_FLAME, 64, 104, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_ENGULFING_FLAME, 48, 104, $0
+	anim_wait 6
+	anim_loop 3, .embers
+	anim_wait 16
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_wait 8
+	anim_ret
+
+BattleAnim3_ShellTrap:
+	; Counter's slot for Shell Trap users: the user's shell blows up in a ring of fire,
+	; and the blast reaches the target
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_FIRE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_FIRE
+	anim_2gfx ANIM_GFX_FIRE, ANIM_GFX_EXPLOSION
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, $1, $40
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $2, $0
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_wait 32
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $4
+	anim_sound 0, 0, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1, 48, 88, $0
+	anim_wait 12
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $50, $4, $10
+.ring
+	anim_sound 0, 0, SFX_EMBER
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 48, 88, $0
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 48, 88, $8
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 48, 88, $10
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 48, 88, $18
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 48, 88, $20
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 48, 88, $28
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 48, 88, $30
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 48, 88, $38
+	anim_wait 14
+	anim_clearobjs
+	anim_loop 2, .ring
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1, 124, 60, $0
+	anim_wait 10
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1, 148, 40, $0
+	anim_wait 10
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EXPLOSION1, 136, 52, $0
+	anim_wait 24
+	anim_ret
