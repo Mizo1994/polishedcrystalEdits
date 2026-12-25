@@ -452,6 +452,8 @@ endc
 	fardw3 BattleAnim3_VoltTackle
 	fardw3 BattleAnim3_ChillingWater
 	fardw3 BattleAnim3_VikingCleave
+	fardw3 BattleAnim3_BulletSeed
+	fardw3 BattleAnim3_ScaleShot
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn

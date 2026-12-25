@@ -146,6 +146,7 @@ AnimObjGFX:
 	battleanimgfx2  8, AnimObjVoltTrailGFX
 	battleanimgfx2 12, AnimObjLongswordGFX
 	battleanimgfx2 41, AnimObjVikingCleaveGFX
+	battleanimgfx2  4, AnimObjScaleGFX
 	assert_table_length NUM_ANIM_GFX + 1
 
 AnimBallObjGFX:

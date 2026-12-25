@@ -2274,12 +2274,13 @@ BattleCommand_checkhit:
 	bit SUBSTATUS_FLYING, a
 	jr z, .LockedOn
 
-	ld a, BATTLE_VARS_MOVE_ANIM
+	; not the move, since Bullet Seed shares Magnitude's slot
+	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 
-	cp EARTHQUAKE
+	cp EFFECT_EARTHQUAKE
 	ret z
-	cp MAGNITUDE
+	cp EFFECT_MAGNITUDE
 	ret z
 
 .LockedOn:
@@ -2348,12 +2349,13 @@ BattleCommand_checkhit:
 	cp WHIRLPOOL
 	ret
 .not_dive
-	ld a, BATTLE_VARS_MOVE_ANIM
+	; not the move, since Bullet Seed shares Magnitude's slot
+	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 
-	cp EARTHQUAKE
+	cp EFFECT_EARTHQUAKE
 	ret z
-	cp MAGNITUDE
+	cp EFFECT_MAGNITUDE
 	ret
 
 .WeatherAccCheck:

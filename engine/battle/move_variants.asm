@@ -154,6 +154,8 @@ INCLUDE "data/pokemon/hyper_drill_users.asm"
 INCLUDE "data/pokemon/grav_apple_users.asm"
 INCLUDE "data/pokemon/apple_acid_users.asm"
 INCLUDE "data/pokemon/poison_tail_users.asm"
+INCLUDE "data/pokemon/bullet_seed_users.asm"
+INCLUDE "data/pokemon/scale_shot_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -367,6 +369,13 @@ CheckUserIsThroatChopUser::
 ; Preserves bc, de and hl.
 	push hl
 	ld hl, ThroatChopUsers
+	jr _CheckMoveUserInList
+
+CheckUserIsScaleShotUser::
+; Carry if the Pokemon using the current move is a Scale Shot user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, ScaleShotUsers
 	jr _CheckMoveUserInList
 
 CheckUserIsWaterShurikenUser::
@@ -840,6 +849,10 @@ AdjustBattleMoveType:
 	dw .AppleAcid
 	db KARATE_CHOP
 	dw .PoisonTail
+	db MAGNITUDE
+	dw .BulletSeed
+	db RAZOR_LEAF
+	dw .ScaleShot
 	db 0
 
 .PartnerMove:
@@ -1573,6 +1586,18 @@ AdjustBattleMoveType:
 	lb de, EFFECT_POISON_HIT, 30
 	jp .SetEffect
 
+.BulletSeed:
+; Magnitude's slot used as Bullet Seed: hits several times with a fixed power. It
+; doesn't reach a target that's underground.
+.ScaleShot:
+; Razor Leaf's slot used as Scale Shot: hits several times, then raises the user's
+; Speed and lowers its Defense (see _BattleCommand_scaleshot). It isn't more likely
+; to be a critical hit (see CheckHighCritMove).
+	push de
+	assert BULLET_SEED_POWER == SCALE_SHOT_POWER
+	lb de, EFFECT_MULTI_HIT, BULLET_SEED_POWER
+	jp .SetEffectAndPower
+
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
 ; critical hit (see AddHighCritStages). Preserves de.
@@ -2180,6 +2205,12 @@ MoveStatVariants:
 	db KARATE_CHOP
 	dw PoisonTailUsers
 	db POISON, 0
+	db MAGNITUDE
+	dw BulletSeedUsers
+	db GRASS, 0
+	db RAZOR_LEAF
+	dw ScaleShotUsers
+	db DRAGON, 90
 	db 0
 
 GetMoveVariantStats::
@@ -2488,7 +2519,8 @@ CheckHighCritMove::
 ; does only as Twin Beam; Icicle Crash's slot does only as Blaze Kick;
 ; Acid's slot does only as Air Cutter; Flamethrower's slot does only as Freeze-Dry;
 ; Ceaseless Edge's slot does, except as Focus Punch; Psycho Cut's slot does, except
-; as Psychic Fangs; Karate Chop's slot does, except as Poison Tail.
+; as Psychic Fangs; Karate Chop's slot does, except as Poison Tail; Razor Leaf's
+; slot does, except as Scale Shot.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp FLAME_CHARGE_ESPER_WING
@@ -2535,6 +2567,12 @@ CheckHighCritMove::
 	ccf
 	ret
 .not_karate_chop
+	cp RAZOR_LEAF
+	jr nz, .not_razor_leaf
+	call CheckUserIsScaleShotUser
+	ccf
+	ret
+.not_razor_leaf
 	cp CEASELESS_EDGE_STONE_AXE
 	jr nz, .not_ceaseless_edge
 	call CheckUserIsFocusPunchUser
@@ -2645,8 +2683,8 @@ CheckUserMoveIsPollenPuff::
 
 CheckUserMoveIsBulletVariant::
 ; Carry if the user's current move is a ball/bomb move only as a variant:
-; Dragon Pulse's slot as Pollen Puff, or Gigaton Hammer's slot as Rock
-; Wrecker (Bulletproof blocks them). Preserves bc, de and hl.
+; Dragon Pulse's slot as Pollen Puff, Magnitude's slot as Bullet Seed, or Gigaton
+; Hammer's slot as Rock Wrecker (Bulletproof blocks them). Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
@@ -2654,6 +2692,9 @@ CheckUserMoveIsBulletVariant::
 	call GetBattleVar
 	ld hl, PollenPuffUsers
 	cp DRAGON_PULSE_POLLEN_PUFF
+	jr z, .check_users
+	ld hl, BulletSeedUsers
+	cp MAGNITUDE
 	jr z, .check_users
 	ld hl, RockWreckerUsers
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
@@ -3370,7 +3411,9 @@ AdjustMoveNameForSpecies::
 	pop bc
 	pop de
 .copy
-	ld a, [hli]
+	ld a, BANK("Move Variant Names")
+	call GetFarByte
+	inc hl
 	ld [de], a
 	inc de
 	cp '@'
@@ -3739,182 +3782,193 @@ MoveNameVariants:
 	dw AppleAcidUsers, .AppleAcid
 	db KARATE_CHOP
 	dw PoisonTailUsers, .PoisonTail
+	db MAGNITUDE
+	dw BulletSeedUsers, .BulletSeed
+	db RAZOR_LEAF
+	dw ScaleShotUsers, .ScaleShot
 	db 0
 
-.Transform:   db "Transform@"
-.Hypnosis:    db "Hypnosis@"
-.ConfuseRay:  db "Confuse Ray@"
-.SweetKiss:   db "Sweet Kiss@"
-.IronDefense: db "Iron Defense@"
-.AcidArmor:   db "Acid Armor@"
-.Scratch:     db "Scratch@"
-.Pound:       db "Pound@"
-.FuryAttack:  db "Fury Attack@"
-.CometPunch:  db "Comet Punch@"
-.Withdraw:    db "Withdraw@"
-.Harden:      db "Harden@"
-.WorkUp:      db "Work Up@"
-.StoneAxe:    db "Stone Axe@"
-.StringShot:  db "String Shot@"
-.ToxicThread: db "Toxic Thread@"
-.SpiderWeb:   db "Spider Web@"
-.DracoMeteor: db "Draco Meteor@"
-.LeafStorm:   db "Leaf Storm@"
-.Glare:       db "Glare@"
-.Spore:       db "Spore@"
-.GrassWhistle: db "GrassWhistle@"
-.Flash:       db "Flash@"
-.NightShade:  db "Night Shade@"
-.RockPolish:  db "Rock Polish@"
-.MeteorShower: db "MeteorShower@"
-.Boomburst:   db "Boomburst@"
-.PhantomForce: db "PhantomForce@"
-.Dive:        db "Dive@"
-.HornLeech:   db "Horn Leech@"
-.MirrorShot:  db "Mirror Shot@"
-.ThroatChop:  db "Throat Chop@"
-.MilkDrink:   db "Milk Drink@"
-.Softboiled:  db "Softboiled@"
-.DragonDarts: db "Dragon Darts@"
-.PollenPuff:  db "Pollen Puff@"
-.PsyshieldBash: db "Psyshld Bash@"
-.EsperWing:   db "Esper Wing@"
-.Trailblaze:  db "Trailblaze@"
-.WoodHammer:  db "Wood Hammer@"
-.Megahorn:    db "Megahorn@"
-.LeafBlade:   db "Leaf Blade@"
-.MeteorMash:  db "Meteor Mash@"
-.RagingBull:  db "Raging Bull@"
-.PlasmaFists: db "PlasmaFists@"
-.FlowerTrick: db "FlowerTrick@"
-.KowtowCleave: db "KowtowCleave@"
-.DarkestLariat: db "DarkstLariat@"
-.SparklingAria: db "Sparkle Aria@"
-.DrumBeating: db "Drum Beating@"
-.WaterShuriken: db "Water Star@" ; shown under this name
-.AirCutter:   db "Air Cutter@"
-.ShadowBone:  db "Shadow Bone@"
-.ShackleShot: db "Shackle Shot@"
-.AquaCutter:  db "Aqua Cutter@"
-.TripleArrows: db "TripleArrows@"
-.HighHorsepower: db "HiHorsePower@"
-.ArmorCannon: db "Armor Cannon@"
-.Boil:        db "Boil@"
-.FreezeDry:   db "Freeze-Dry@"
-.SteelEater:  db "Steel Eater@"
-.CrystalBolt: db "Crystal Bolt@"
-.StormFront:  db "Storm Front@"
-.LaughingGas: db "Laughing Gas@"
-.EerieSpell:  db "Eerie Spell@"
-.BitterBlade: db "Bitter Blade@"
-.FireFang:    db "Fire Fang@"
-.MorningSun:  db "Morning Sun@"
-.Moonlight:   db "Moonlight@"
-.Synthesis:   db "Synthesis@"
-.IceFang:     db "Ice Fang@"
-.ThunderFang: db "Thunder Fang@"
-.BitterMalice: db "BitterMalice@"
-.Infestation: db "Infestation@"
-.VineWhip:    db "Vine Whip@"
-.WaveCrash:   db "Wave Crash@"
-.VoltTackle:  db "Volt Tackle@"
-.LuminaCrash: db "Lumina Crash@"
-.Overdrive:   db "Overdrive@"
-.TorchSong:   db "Torch Song@"
-.ChillingWater: db "Chill Water@"
-.ScorchingSands: db "Scorch Sands@"
-.SpiritBreak: db "Spirit Break@"
-.FieryWrath:  db "Fiery Wrath@"
-.RevelationDance: db "Reveal Dance@"
-.Covet:       db "Covet@"
-.NightDaze:   db "Night Daze@"
-.FreezingGlare: db "Freeze Glare@"
-.ShellSideArm: db "ShellSideArm@"
-.ThunderKick: db "Thunder Kick@"
-.TropKick:    db "Trop Kick@"
-.BlazeKick:   db "Blaze Kick@"
-.PowderSnow:  db "Powder Snow@"
-.ZippyZap: db "Zippy Zap@"
-.FloatyFall: db "Floaty Fall@"
-.SplishySplash: db "SplishSplash@"
-.BouncyBubble: db "BouncyBubble@"
-.BuzzyBuzz: db "Buzzy Buzz@"
-.SizzlySlide: db "Sizzly Slide@"
-.GlitzyGlow: db "Glitzy Glow@"
-.BaddyBad: db "Baddy Bad@"
-.SappySeed: db "Sappy Seed@"
-.FreezyFrost: db "Freezy Frost@"
-.SparklySwirl: db "SparklySwirl@"
-.RegalBurst:  db "Regal Burst@"
-.PartingShot: db "Parting Shot@"
-.Coaching:    db "Coaching@"
-.ChillyReception: db "ChillyRecept@"
-.FairyDust:   db "Fairy Dust@"
-.PowderDust:  db "Powder Dust@"
-.StunSpore:   db "Stun Spore@"
-.PinMissile:  db "Pin Missile@"
-.TailSlap:    db "Tail Slap@"
-.TripleKick:  db "Triple Kick@"
-.FlipTurn:    db "Flip Turn@"
-.FirstImpression: db "FirstImpress@"
-.BodyPress:   db "Body Press@"
-.StrengthSap: db "Strength Sap@"
-.PowerTrick:  db "Power Trick@"
-.Grudge:      db "Grudge@"
-.Seance:      db "Séance@"
-.TwilightNight: db "TwilightNite@"
-.EerieImpulse: db "EerieImpulse@"
-.CottonGuard: db "Cotton Guard@"
-.TailGlow:    db "Tail Glow@"
-.HeatWave:    db "Heat Wave@"
-.FocusPunch:  db "Focus Punch@"
-.SpellWard:   db "Spell Ward@"
-.ArcaneBloom: db "Arcane Bloom@"
-.AuroraVeil:  db "Aurora Veil@"
-.Coil:        db "Coil@"
-.NobleRoar:   db "Noble Roar@"
-.FeatherDance: db "FeatherDance@"
-.MagnetRise:  db "Magnet Rise@"
-.Electroweb:  db "Electroweb@"
-.Aromatherapy: db "Aromatherapy@"
-.MagusRobe:   db "Magus Robe@"
-.MeteorAssault: db "MeteorAssult@"
-.RockWrecker: db "Rock Wrecker@"
-.BloodMoon:   db "Blood Moon@"
-.VikingCleave: db "VikingCleave@"
-.BulletPunch: db "Bullet Punch@"
-.Accelerock:  db "Accelerock@"
-.MachPunch:   db "Mach Punch@"
-.HyperFang:   db "Hyper Fang@"
-.MetalSound:  db "Metal Sound@"
-.VictoryDance: db "VictoryDance@"
-.NoRetreat:   db "No Retreat@"
-.WyvernCry:   db "Wyvern Cry@"
-.DragonCheer: db "Dragon Cheer@"
-.ShiftGear:   db "Shift Gear@"
-.TwinBeam:    db "Twin Beam@"
-.PoisonGas:   db "Poison Gas@"
-.SilverWind:  db "Silver Wind@"
-.OminousWind: db "Ominous Wind@"
-.DireClaw:    db "Dire Claw@"
-.ParabolicCharge: db "ParabolicZap@"
-.LightOfRuin: db "LightofRuin@"
-.SacredFire:  db "Sacred Fire@"
-.Aeroblast:   db "Aeroblast@"
-.Spellbind:   db "Spellbind@"
-.SonicBoom:   db "Sonic Boom@"
-.Psywave:     db "Psywave@"
-.PsychicFangs: db "PsychicFangs@"
-.GlaiveRush:  db "Glaive Rush@"
-.Astonish:    db "Astonish@"
-.BranchPoke:  db "Branch Poke@"
-.Chloroblast: db "Chloroblast@"
-.SolarBlade:  db "Solar Blade@"
-.BarbBarrage: db "Barb Barrage@"
-.HyperDrill:  db "Hyper Drill@"
-.GravApple:   db "Grav Apple@"
-.AppleAcid:   db "Apple Acid@"
-.PoisonTail:  db "Poison Tail@"
+; The names are in a section of their own because "Move Variants" has no room for
+; them.
+PUSHS
+SECTION "Move Variant Names", ROMX
+MoveNameVariants.Transform:   db "Transform@"
+MoveNameVariants.Hypnosis:    db "Hypnosis@"
+MoveNameVariants.ConfuseRay:  db "Confuse Ray@"
+MoveNameVariants.SweetKiss:   db "Sweet Kiss@"
+MoveNameVariants.IronDefense: db "Iron Defense@"
+MoveNameVariants.AcidArmor:   db "Acid Armor@"
+MoveNameVariants.Scratch:     db "Scratch@"
+MoveNameVariants.Pound:       db "Pound@"
+MoveNameVariants.FuryAttack:  db "Fury Attack@"
+MoveNameVariants.CometPunch:  db "Comet Punch@"
+MoveNameVariants.Withdraw:    db "Withdraw@"
+MoveNameVariants.Harden:      db "Harden@"
+MoveNameVariants.WorkUp:      db "Work Up@"
+MoveNameVariants.StoneAxe:    db "Stone Axe@"
+MoveNameVariants.StringShot:  db "String Shot@"
+MoveNameVariants.ToxicThread: db "Toxic Thread@"
+MoveNameVariants.SpiderWeb:   db "Spider Web@"
+MoveNameVariants.DracoMeteor: db "Draco Meteor@"
+MoveNameVariants.LeafStorm:   db "Leaf Storm@"
+MoveNameVariants.Glare:       db "Glare@"
+MoveNameVariants.Spore:       db "Spore@"
+MoveNameVariants.GrassWhistle: db "GrassWhistle@"
+MoveNameVariants.Flash:       db "Flash@"
+MoveNameVariants.NightShade:  db "Night Shade@"
+MoveNameVariants.RockPolish:  db "Rock Polish@"
+MoveNameVariants.MeteorShower: db "MeteorShower@"
+MoveNameVariants.Boomburst:   db "Boomburst@"
+MoveNameVariants.PhantomForce: db "PhantomForce@"
+MoveNameVariants.Dive:        db "Dive@"
+MoveNameVariants.HornLeech:   db "Horn Leech@"
+MoveNameVariants.MirrorShot:  db "Mirror Shot@"
+MoveNameVariants.ThroatChop:  db "Throat Chop@"
+MoveNameVariants.MilkDrink:   db "Milk Drink@"
+MoveNameVariants.Softboiled:  db "Softboiled@"
+MoveNameVariants.DragonDarts: db "Dragon Darts@"
+MoveNameVariants.PollenPuff:  db "Pollen Puff@"
+MoveNameVariants.PsyshieldBash: db "Psyshld Bash@"
+MoveNameVariants.EsperWing:   db "Esper Wing@"
+MoveNameVariants.Trailblaze:  db "Trailblaze@"
+MoveNameVariants.WoodHammer:  db "Wood Hammer@"
+MoveNameVariants.Megahorn:    db "Megahorn@"
+MoveNameVariants.LeafBlade:   db "Leaf Blade@"
+MoveNameVariants.MeteorMash:  db "Meteor Mash@"
+MoveNameVariants.RagingBull:  db "Raging Bull@"
+MoveNameVariants.PlasmaFists: db "PlasmaFists@"
+MoveNameVariants.FlowerTrick: db "FlowerTrick@"
+MoveNameVariants.KowtowCleave: db "KowtowCleave@"
+MoveNameVariants.DarkestLariat: db "DarkstLariat@"
+MoveNameVariants.SparklingAria: db "Sparkle Aria@"
+MoveNameVariants.DrumBeating: db "Drum Beating@"
+MoveNameVariants.WaterShuriken: db "Water Star@" ; shown under this name
+MoveNameVariants.AirCutter:   db "Air Cutter@"
+MoveNameVariants.ShadowBone:  db "Shadow Bone@"
+MoveNameVariants.ShackleShot: db "Shackle Shot@"
+MoveNameVariants.AquaCutter:  db "Aqua Cutter@"
+MoveNameVariants.TripleArrows: db "TripleArrows@"
+MoveNameVariants.HighHorsepower: db "HiHorsePower@"
+MoveNameVariants.ArmorCannon: db "Armor Cannon@"
+MoveNameVariants.Boil:        db "Boil@"
+MoveNameVariants.FreezeDry:   db "Freeze-Dry@"
+MoveNameVariants.SteelEater:  db "Steel Eater@"
+MoveNameVariants.CrystalBolt: db "Crystal Bolt@"
+MoveNameVariants.StormFront:  db "Storm Front@"
+MoveNameVariants.LaughingGas: db "Laughing Gas@"
+MoveNameVariants.EerieSpell:  db "Eerie Spell@"
+MoveNameVariants.BitterBlade: db "Bitter Blade@"
+MoveNameVariants.FireFang:    db "Fire Fang@"
+MoveNameVariants.MorningSun:  db "Morning Sun@"
+MoveNameVariants.Moonlight:   db "Moonlight@"
+MoveNameVariants.Synthesis:   db "Synthesis@"
+MoveNameVariants.IceFang:     db "Ice Fang@"
+MoveNameVariants.ThunderFang: db "Thunder Fang@"
+MoveNameVariants.BitterMalice: db "BitterMalice@"
+MoveNameVariants.Infestation: db "Infestation@"
+MoveNameVariants.VineWhip:    db "Vine Whip@"
+MoveNameVariants.WaveCrash:   db "Wave Crash@"
+MoveNameVariants.VoltTackle:  db "Volt Tackle@"
+MoveNameVariants.LuminaCrash: db "Lumina Crash@"
+MoveNameVariants.Overdrive:   db "Overdrive@"
+MoveNameVariants.TorchSong:   db "Torch Song@"
+MoveNameVariants.ChillingWater: db "Chill Water@"
+MoveNameVariants.ScorchingSands: db "Scorch Sands@"
+MoveNameVariants.SpiritBreak: db "Spirit Break@"
+MoveNameVariants.FieryWrath:  db "Fiery Wrath@"
+MoveNameVariants.RevelationDance: db "Reveal Dance@"
+MoveNameVariants.Covet:       db "Covet@"
+MoveNameVariants.NightDaze:   db "Night Daze@"
+MoveNameVariants.FreezingGlare: db "Freeze Glare@"
+MoveNameVariants.ShellSideArm: db "ShellSideArm@"
+MoveNameVariants.ThunderKick: db "Thunder Kick@"
+MoveNameVariants.TropKick:    db "Trop Kick@"
+MoveNameVariants.BlazeKick:   db "Blaze Kick@"
+MoveNameVariants.PowderSnow:  db "Powder Snow@"
+MoveNameVariants.ZippyZap: db "Zippy Zap@"
+MoveNameVariants.FloatyFall: db "Floaty Fall@"
+MoveNameVariants.SplishySplash: db "SplishSplash@"
+MoveNameVariants.BouncyBubble: db "BouncyBubble@"
+MoveNameVariants.BuzzyBuzz: db "Buzzy Buzz@"
+MoveNameVariants.SizzlySlide: db "Sizzly Slide@"
+MoveNameVariants.GlitzyGlow: db "Glitzy Glow@"
+MoveNameVariants.BaddyBad: db "Baddy Bad@"
+MoveNameVariants.SappySeed: db "Sappy Seed@"
+MoveNameVariants.FreezyFrost: db "Freezy Frost@"
+MoveNameVariants.SparklySwirl: db "SparklySwirl@"
+MoveNameVariants.RegalBurst:  db "Regal Burst@"
+MoveNameVariants.PartingShot: db "Parting Shot@"
+MoveNameVariants.Coaching:    db "Coaching@"
+MoveNameVariants.ChillyReception: db "ChillyRecept@"
+MoveNameVariants.FairyDust:   db "Fairy Dust@"
+MoveNameVariants.PowderDust:  db "Powder Dust@"
+MoveNameVariants.StunSpore:   db "Stun Spore@"
+MoveNameVariants.PinMissile:  db "Pin Missile@"
+MoveNameVariants.TailSlap:    db "Tail Slap@"
+MoveNameVariants.TripleKick:  db "Triple Kick@"
+MoveNameVariants.FlipTurn:    db "Flip Turn@"
+MoveNameVariants.FirstImpression: db "FirstImpress@"
+MoveNameVariants.BodyPress:   db "Body Press@"
+MoveNameVariants.StrengthSap: db "Strength Sap@"
+MoveNameVariants.PowerTrick:  db "Power Trick@"
+MoveNameVariants.Grudge:      db "Grudge@"
+MoveNameVariants.Seance:      db "Séance@"
+MoveNameVariants.TwilightNight: db "TwilightNite@"
+MoveNameVariants.EerieImpulse: db "EerieImpulse@"
+MoveNameVariants.CottonGuard: db "Cotton Guard@"
+MoveNameVariants.TailGlow:    db "Tail Glow@"
+MoveNameVariants.HeatWave:    db "Heat Wave@"
+MoveNameVariants.FocusPunch:  db "Focus Punch@"
+MoveNameVariants.SpellWard:   db "Spell Ward@"
+MoveNameVariants.ArcaneBloom: db "Arcane Bloom@"
+MoveNameVariants.AuroraVeil:  db "Aurora Veil@"
+MoveNameVariants.Coil:        db "Coil@"
+MoveNameVariants.NobleRoar:   db "Noble Roar@"
+MoveNameVariants.FeatherDance: db "FeatherDance@"
+MoveNameVariants.MagnetRise:  db "Magnet Rise@"
+MoveNameVariants.Electroweb:  db "Electroweb@"
+MoveNameVariants.Aromatherapy: db "Aromatherapy@"
+MoveNameVariants.MagusRobe:   db "Magus Robe@"
+MoveNameVariants.MeteorAssault: db "MeteorAssult@"
+MoveNameVariants.RockWrecker: db "Rock Wrecker@"
+MoveNameVariants.BloodMoon:   db "Blood Moon@"
+MoveNameVariants.VikingCleave: db "VikingCleave@"
+MoveNameVariants.BulletPunch: db "Bullet Punch@"
+MoveNameVariants.Accelerock:  db "Accelerock@"
+MoveNameVariants.MachPunch:   db "Mach Punch@"
+MoveNameVariants.HyperFang:   db "Hyper Fang@"
+MoveNameVariants.MetalSound:  db "Metal Sound@"
+MoveNameVariants.VictoryDance: db "VictoryDance@"
+MoveNameVariants.NoRetreat:   db "No Retreat@"
+MoveNameVariants.WyvernCry:   db "Wyvern Cry@"
+MoveNameVariants.DragonCheer: db "Dragon Cheer@"
+MoveNameVariants.ShiftGear:   db "Shift Gear@"
+MoveNameVariants.TwinBeam:    db "Twin Beam@"
+MoveNameVariants.PoisonGas:   db "Poison Gas@"
+MoveNameVariants.SilverWind:  db "Silver Wind@"
+MoveNameVariants.OminousWind: db "Ominous Wind@"
+MoveNameVariants.DireClaw:    db "Dire Claw@"
+MoveNameVariants.ParabolicCharge: db "ParabolicZap@"
+MoveNameVariants.LightOfRuin: db "LightofRuin@"
+MoveNameVariants.SacredFire:  db "Sacred Fire@"
+MoveNameVariants.Aeroblast:   db "Aeroblast@"
+MoveNameVariants.Spellbind:   db "Spellbind@"
+MoveNameVariants.SonicBoom:   db "Sonic Boom@"
+MoveNameVariants.Psywave:     db "Psywave@"
+MoveNameVariants.PsychicFangs: db "PsychicFangs@"
+MoveNameVariants.GlaiveRush:  db "Glaive Rush@"
+MoveNameVariants.Astonish:    db "Astonish@"
+MoveNameVariants.BranchPoke:  db "Branch Poke@"
+MoveNameVariants.Chloroblast: db "Chloroblast@"
+MoveNameVariants.SolarBlade:  db "Solar Blade@"
+MoveNameVariants.BarbBarrage: db "Barb Barrage@"
+MoveNameVariants.HyperDrill:  db "Hyper Drill@"
+MoveNameVariants.GravApple:   db "Grav Apple@"
+MoveNameVariants.AppleAcid:   db "Apple Acid@"
+MoveNameVariants.PoisonTail:  db "Poison Tail@"
+MoveNameVariants.BulletSeed: db "Bullet Seed@"
+MoveNameVariants.ScaleShot: db "Scale Shot@"
+POPS
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -4218,6 +4272,16 @@ GetEmberFormIndex::
 GetIcicleSpearFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Icicle Spear, 1 Water Shuriken.
 	ld hl, WaterShurikenUsers
+	jmp GetListMovesFormIndex
+
+GetMagnitudeFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Magnitude, 1 Bullet Seed.
+	ld hl, BulletSeedUsers
+	jmp GetListMovesFormIndex
+
+GetRazorLeafFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Razor Leaf, 1 Scale Shot.
+	ld hl, ScaleShotUsers
 	jmp GetListMovesFormIndex
 
 GetAcidFormIndex::
@@ -4756,6 +4820,8 @@ MoveAnimVariants:
 	anim_variant RAGE, ANIM_DARKEST_LARIAT, DarkestLariatUsers
 	anim_variant RAGE, ANIM_VIKING_CLEAVE, VikingCleaveUsers
 	anim_variant ICICLE_SPEAR, ANIM_WATER_SHURIKEN, WaterShurikenUsers
+	anim_variant MAGNITUDE, ANIM_BULLET_SEED, BulletSeedUsers
+	anim_variant RAZOR_LEAF, ANIM_SCALE_SHOT, ScaleShotUsers
 	anim_variant ACID, ANIM_AIR_CUTTER, AirCutterUsers
 	anim_variant BUG_BUZZ, ANIM_SPARKLING_ARIA, SparklingAriaUsers
 	anim_variant SCALD, ANIM_SCORCHING_SANDS, ScorchingSandsUsers

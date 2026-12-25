@@ -80,7 +80,7 @@
 	const MEGA_DRAIN    ; $48 (Astonish for AstonishUsers)
 	const LEECH_SEED    ; $49
 	const GROWTH_WORK_UP        ; $4a
-	const RAZOR_LEAF    ; $4b
+	const RAZOR_LEAF    ; $4b (Scale Shot for ScaleShotUsers)
 	const SOLAR_BEAM    ; $4c
 	const POISONPOWDER_POISON_GAS ; $4d (PoisonPowder; Poison Gas or Toxic Thread for some Pokemon)
 	const DAZZLE        ; $4e (Séance for SeanceUsers)
@@ -227,7 +227,7 @@
 	const SAFEGUARD     ; $db
 	const PAIN_SPLIT    ; $dc
 	const FOUL_PLAY     ; $dd (was Sacred Fire, now in Power Whip's slot)
-	const MAGNITUDE     ; $de
+	const MAGNITUDE     ; $de (Bullet Seed for BulletSeedUsers)
 	const DYNAMICPUNCH  ; $df
 	const MYSTIC_FIRE   ; $e0 (Spirit Break for SpiritBreakUsers, Electroweb for ElectrowebUsers; was Megahorn, which now shares Power Whip's slot)
 	const DRAGONBREATH  ; $e1
@@ -457,6 +457,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_VOLT_TACKLE        ; (Flare Blitz move ID, Volt Tackle users)
 	const ANIM_CHILLING_WATER     ; (Fiery Dance move ID, Chilling Water users)
 	const ANIM_VIKING_CLEAVE      ; (Rage move ID, VikingCleave users)
+	const ANIM_BULLET_SEED        ; (Magnitude move ID, Bullet Seed users)
+	const ANIM_SCALE_SHOT         ; (Razor Leaf move ID, Scale Shot users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10f

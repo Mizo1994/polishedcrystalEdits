@@ -891,6 +891,28 @@ GetMoveDesc:
 	ret
 
 .not_icicle_spear
+	cp MAGNITUDE
+	jr nz, .not_magnitude
+	; Magnitude's slot doubles as Bullet Seed
+	farcall GetMagnitudeFormIndex
+	and a
+	ld hl, MagnitudeDescription
+	ret z
+	ld hl, BulletSeedDescription
+	ret
+
+.not_magnitude
+	cp RAZOR_LEAF
+	jr nz, .not_razor_leaf
+	; Razor Leaf's slot doubles as Scale Shot
+	farcall GetRazorLeafFormIndex
+	and a
+	ld hl, RazorLeafDescription
+	ret z
+	ld hl, ScaleShotDescription
+	ret
+
+.not_razor_leaf
 	cp ACID
 	jr nz, .not_acid
 	; Acid's slot doubles as Air Cutter
