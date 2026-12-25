@@ -107,6 +107,7 @@ INCLUDE "data/pokemon/stun_spore_users.asm"
 INCLUDE "data/pokemon/pin_missile_users.asm"
 INCLUDE "data/pokemon/grudge_users.asm"
 INCLUDE "data/pokemon/seance_users.asm"
+INCLUDE "data/pokemon/mycelium_trap_users.asm"
 INCLUDE "data/pokemon/flip_turn_users.asm"
 INCLUDE "data/pokemon/pluck_users.asm"
 INCLUDE "data/pokemon/first_impression_users.asm"
@@ -671,6 +672,9 @@ AdjustBattleMoveType:
 	cp TAUNT
 	call z, .GetCaster ; Powder Dust; may change bc
 	ld a, [wNamedObjectIndex]
+	cp STICKY_WEB
+	call z, .GetCaster ; Mycelium Trap; may change bc
+	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
 	ld a, [wNamedObjectIndex]
@@ -811,6 +815,8 @@ AdjustBattleMoveType:
 	dw .Grudge
 	db DAZZLE
 	dw .Seance
+	db STICKY_WEB
+	dw .MyceliumTrap
 	db SUNNY_DAY
 	dw .TwilightNight
 	db MOONBLAST
@@ -1153,6 +1159,12 @@ AdjustBattleMoveType:
 ; Taunt's slot used as Powder Dust: covers the target in explosive powder.
 	push de
 	lb de, EFFECT_POWDER_DUST, 0
+	jmp .SetEffect
+
+.MyceliumTrap:
+; Sticky Web's slot used as Mycelium Trap: absorbs HP now and for a few turns.
+	push de
+	lb de, EFFECT_MYCELIUM_TRAP, 0
 	jmp .SetEffect
 
 .Flash:
@@ -2191,6 +2203,9 @@ MoveStatVariants:
 	db DAZZLE
 	dw SeanceUsers
 	db GHOST, 0
+	db STICKY_WEB
+	dw MyceliumTrapUsers
+	db POISON, 100
 	db SUNNY_DAY
 	dw TwilightNightUsers
 	db DARK, 0
@@ -3812,6 +3827,8 @@ MoveNameVariants:
 	dw GrudgeUsers, .Grudge
 	db DAZZLE
 	dw SeanceUsers, .Seance
+	db STICKY_WEB
+	dw MyceliumTrapUsers, .MyceliumTrap
 	db SUNNY_DAY
 	dw TwilightNightUsers, .TwilightNight
 	db MOONBLAST
@@ -4024,6 +4041,7 @@ MoveNameVariants.StrengthSap: db "Strength Sap@"
 MoveNameVariants.PowerTrick:  db "Power Trick@"
 MoveNameVariants.Grudge:      db "Grudge@"
 MoveNameVariants.Seance:      db "Séance@"
+MoveNameVariants.MyceliumTrap: db "MyceliumTrap@"
 MoveNameVariants.TwilightNight: db "TwilightNite@"
 MoveNameVariants.EerieImpulse: db "EerieImpulse@"
 MoveNameVariants.CottonGuard: db "Cotton Guard@"
@@ -4695,6 +4713,11 @@ GetDazzleFormIndex::
 	ld hl, SeanceUsers
 	jmp GetListMovesFormIndex
 
+GetStickyWebFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Sticky Web, 1 Mycelium Trap.
+	ld hl, MyceliumTrapUsers
+	jmp GetListMovesFormIndex
+
 GetSunnyDayFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Sunny Day, 1 Twilight Night.
 	ld hl, TwilightNightUsers
@@ -4792,6 +4815,12 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_POWDER_DUST
 	jr .check_effect
 .not_taunt
+	cp STICKY_WEB
+	jr nz, .not_sticky_web
+	ld b, EFFECT_MYCELIUM_TRAP
+	ld de, ANIM_MYCELIUM_TRAP
+	jr .check_effect
+.not_sticky_web
 	cp GROWL
 	jr nz, .not_growl
 	ld b, EFFECT_NOBLE_ROAR
