@@ -3,6 +3,8 @@
 ; PsywaveUsers.
 
 SonicBoomUsers:
+	dp SPEAROW
+	dp FEAROW
 	dp MAGNEMITE
 	dp MAGNETON
 	dp MAGNEZONE

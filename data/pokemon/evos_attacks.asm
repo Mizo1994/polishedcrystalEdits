@@ -568,7 +568,7 @@ endc
 	learnset 1, PURSUIT
 	learnset 1, GROWL
 	learnset 4, LEER
-	learnset 8, GUST
+	learnset 8, DRAGON_RAGE ; Sonic Boom
 	learnset 11, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar move
 	learnset 13, AERIAL_ACE
 	learnset 15, FEINT_ATTACK
@@ -588,7 +588,7 @@ endc
 	learnset 1, PURSUIT
 	learnset 1, GROWL
 	learnset 4, LEER
-	learnset 8, GUST
+	learnset 8, DRAGON_RAGE ; Sonic Boom
 	learnset 11, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar move
 	learnset 13, AERIAL_ACE
 	learnset 15, FEINT_ATTACK
