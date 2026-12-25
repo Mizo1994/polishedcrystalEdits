@@ -440,6 +440,11 @@ if !DEF(MONOCHROME)
 	RGB 31, 28, 10
 	RGB 30, 02, 02
 	RGB 05, 00, 00
+; branch (brown wood with green leaves)
+	RGB 31, 31, 31
+	RGB 12, 25, 01
+	RGB 18, 11, 03
+	RGB 00, 00, 00
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR

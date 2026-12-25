@@ -10181,6 +10181,7 @@ endc
 	evo_data EVOLVE_LEVEL, 36, TREVENANT
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 4, PECK ; Branch Poke
 	learnset 10, FEINT_ATTACK
 	learnset 19, HEX
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
@@ -10198,6 +10199,7 @@ endc
 	learnset 1, SHADOW_CLAW
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	learnset 1, PECK ; Branch Poke
 	learnset 6, RAZOR_LEAF
 	learnset 10, FEINT_ATTACK
 	learnset 15, WILL_O_WISP
@@ -12571,7 +12573,7 @@ endc
 	evo_data EVOLVE_LEVEL, 16, THWACKEY
 	learnset 1, TACKLE_SCRATCH ; Scratch
 	learnset 1, GROWL
-	learnset 6, ROCK_THROW_VINE_WHIP ; Vine Whip (for Branch Poke)
+	learnset 6, PECK ; Branch Poke
 	learnset 8, TAUNT
 	learnset 12, RAZOR_LEAF
 	learnset 15, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
@@ -12587,7 +12589,7 @@ endc
 	learnset 1, DOUBLE_KICK ; evolution move (Double Hit → similar move)
 	learnset 1, TACKLE_SCRATCH ; Scratch
 	learnset 1, GROWL
-	learnset 1, ROCK_THROW_VINE_WHIP ; Vine Whip (for Branch Poke)
+	learnset 1, PECK ; Branch Poke
 	learnset 1, TAUNT
 	learnset 12, RAZOR_LEAF
 	learnset 15, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
@@ -12603,7 +12605,7 @@ endc
 	learnset 1, GROWL ; Noble Roar
 	learnset 1, DOUBLE_KICK ; Double Hit → similar move
 	learnset 1, TACKLE_SCRATCH ; Scratch
-	learnset 1, ROCK_THROW_VINE_WHIP ; Vine Whip (for Branch Poke)
+	learnset 1, PECK ; Branch Poke
 	learnset 1, TAUNT
 	learnset 12, RAZOR_LEAF
 	learnset 15, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)

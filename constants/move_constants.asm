@@ -69,7 +69,7 @@
 	const BUBBLE_BEAM   ; $3d (Laughing Gas for LaughingGasUsers)
 	const AURORA_BEAM   ; $3e
 	const HYPER_BEAM    ; $3f
-	const PECK          ; $40
+	const PECK          ; $40 (Branch Poke for BranchPokeUsers)
 	const DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; $41 (Leaf Blade, Meteor Mash, Raging Bull or Plasma Fists for some Pokemon)
 	const CLOSE_COMBAT  ; $42
 	const LOW_KICK      ; $43
@@ -436,6 +436,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SONIC_BOOM         ; (Dragon Rage move ID, Sonic Boom users)
 	const ANIM_PSYWAVE            ; (Dragon Rage move ID, Psywave users)
 	const ANIM_PSYCHIC_FANGS      ; (Psycho Cut move ID, Psychic Fangs users)
+	const ANIM_BRANCH_POKE        ; (Peck move ID, Branch Poke users)
 	const ANIM_POUND              ; (Tackle move ID, Pound users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 

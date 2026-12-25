@@ -135,6 +135,7 @@ INCLUDE "data/pokemon/blood_moon_users.asm"
 INCLUDE "data/pokemon/sonic_boom_users.asm"
 INCLUDE "data/pokemon/psywave_users.asm"
 INCLUDE "data/pokemon/psychic_fangs_users.asm"
+INCLUDE "data/pokemon/branch_poke_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -735,6 +736,8 @@ AdjustBattleMoveType:
 	dw .FixedDamage
 	db PSYCHO_CUT
 	dw .PsychicFangs
+	db PECK
+	dw .BranchPoke
 	db 0
 
 .PartnerMove:
@@ -1341,6 +1344,12 @@ AdjustBattleMoveType:
 	lb de, EFFECT_BRICK_BREAK, 0
 	jp .SetEffect
 
+.BranchPoke:
+; Peck's slot used as Branch Poke: 30% chance to make the target flinch.
+	push de
+	lb de, EFFECT_FLINCH_HIT, 30
+	jp .SetEffect
+
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
 ; critical hit (see AddHighCritStages). Preserves de.
@@ -1873,6 +1882,9 @@ MoveStatVariants:
 	db PSYCHO_CUT ; same type and accuracy, but its handler above applies
 	dw PsychicFangsUsers
 	db PSYCHIC, 0
+	db PECK
+	dw BranchPokeUsers
+	db GRASS, 0
 	db 0
 
 GetMoveVariantStats::
@@ -3797,6 +3809,8 @@ MoveNameVariants:
 	dw PsywaveUsers, .Psywave
 	db PSYCHO_CUT
 	dw PsychicFangsUsers, .PsychicFangs
+	db PECK
+	dw BranchPokeUsers, .BranchPoke
 	db 0
 
 .Transform:   db "Transform@"
@@ -3954,6 +3968,7 @@ MoveNameVariants:
 .SonicBoom:   db "Sonic Boom@"
 .Psywave:     db "Psywave@"
 .PsychicFangs: db "PsychicFangs@"
+.BranchPoke:  db "Branch Poke@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -4492,6 +4507,11 @@ GetPsychoCutFormIndex::
 	ld hl, PsychicFangsUsers
 	jmp GetListMovesFormIndex
 
+GetPeckFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Peck, 1 Branch Poke.
+	ld hl, BranchPokeUsers
+	jmp GetListMovesFormIndex
+
 GetBugBuzzFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Bug Buzz, 1 Sparkling Aria.
 	ld hl, SparklingAriaUsers
@@ -4922,6 +4942,10 @@ CheckBattleAnimSubstitution::
 	cp PSYCHO_CUT
 	ld de, ANIM_PSYCHIC_FANGS
 	ld hl, PsychicFangsUsers
+	jp z, .check_species_list
+	cp PECK
+	ld de, ANIM_BRANCH_POKE
+	ld hl, BranchPokeUsers
 	jp z, .check_species_list
 	cp FEINT_ATTACK
 	ld de, ANIM_FLOWER_TRICK
