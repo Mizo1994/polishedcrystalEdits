@@ -356,10 +356,7 @@ TravelerEncounterMusicAsm:
 	xor a
 	ld [wMusicFade], a
 	call MaxVolume
-	ld de, TRAVELER_MUSIC
-	call GetTravelerEntryMember
-	ld e, [hl]
-	ld d, 0
+	ld e, MUSIC_JESSIE_JAMES_ENCOUNTER
 	jmp PlayMusic
 
 TravelerLeaveMovementAsm:
@@ -400,6 +397,34 @@ RemoveTravelerAsm:
 RestoreMapScriptsBankAsm:
 	ld a, [wTravelerMapScriptsBank]
 	ld [wMapScriptsBank], a
+	ret
+
+IsTravelerBattle::
+; Returns carry if the opponent is a travelling trainer with one of their
+; travelling parties, not the same trainer met elsewhere.
+	ld a, [wInBattleTowerBattle]
+	and a
+	ret nz
+	ld a, [wOtherTrainerClass]
+	ld hl, Travelers
+	ld de, TRAVELER_ENTRY_SIZE
+	ld b, NUM_TRAVELERS
+.loop
+	cp [hl]
+	jr z, .found
+	add hl, de
+	dec b
+	jr nz, .loop
+	and a
+	ret
+
+.found
+	; the travelling parties are the last ones of their class
+	ld de, TRAVELER_PARTY
+	add hl, de
+	ld a, [wOtherTrainerID]
+	cp [hl]
+	ccf
 	ret
 
 GetTravelerEntry:
