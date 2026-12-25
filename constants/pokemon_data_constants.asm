@@ -366,7 +366,10 @@ DEF LONG_GRASS_BIAS EQU 20 ; COLL_LONG_GRASS minimum roll for more rare encounte
 
 DEF NUM_ROAMMON_MAPS EQU 16 ; RoamMaps table size (see data/wild/roammon_maps.asm)
 
-DEF LEVEL_FROM_BADGES EQU 178 ; allows ±77 in either direction
+DEF LEVEL_FROM_BADGES EQU 178 ; allows -77 to +41
+; Same idea, but rises half as fast with each badge. Used from Route 26 onward.
+DEF LEVEL_FROM_BADGES_SLOW EQU 236 ; allows -16 to +19
+DEF FIRST_LEVEL_FROM_BADGES_SLOW EQU LEVEL_FROM_BADGES_SLOW - 16
 
 ; treemon sets
 ; TreeMons indexes (see data/wild/treemons.asm)

@@ -1,6 +1,8 @@
 ; LEVEL_FROM_BADGES + N will become
 ; BadgeBaseLevels[CountSetBits(wBadges)] + N
 
+; LEVEL_FROM_BADGES_SLOW + N becomes BadgeBaseLevels[...] / 2 + 32 + N instead
+
 BadgeBaseLevels:
 	db 4  ; 0 badges
 	db 8  ; 1 badge (falkner)

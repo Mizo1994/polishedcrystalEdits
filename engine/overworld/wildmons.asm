@@ -1281,6 +1281,8 @@ INCLUDE "data/wild/badge_base_levels.asm"
 AdjustLevelForBadges:
 	cp MAX_LEVEL + 1
 	ret c
+	cp FIRST_LEVEL_FROM_BADGES_SLOW
+	jr nc, .slow
 	sub LEVEL_FROM_BADGES
 	ld b, a
 	ld a, [wBadgeBaseLevel]
@@ -1297,6 +1299,15 @@ AdjustLevelForBadges:
 ; cap overflow at level 2
 .underflow
 	ld a, 2
+	ret
+
+.slow
+; base level is (badge base level / 2) + 32, so 50 with 8 badges and 67 with 16
+	sub LEVEL_FROM_BADGES_SLOW - 32
+	ld b, a
+	ld a, [wBadgeBaseLevel]
+	srl a
+	add b
 	ret
 
 JohtoGrassWildMons:
