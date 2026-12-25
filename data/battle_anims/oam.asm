@@ -356,6 +356,12 @@ BattleAnimOAMData:
 	battleanimoam $06, 12, .OAMData_EvilEyes ; BATTLEANIMOAMSET_EVIL_EYES_NARROW
 	battleanimoam $0c, 12, .OAMData_EvilEyes ; BATTLEANIMOAMSET_EVIL_EYES_WIDE
 	battleanimoam $00, 24, .OAMData_Glaive ; BATTLEANIMOAMSET_GLAIVE
+	battleanimoam $00, 13, .OAMData_AirBladeBig ; BATTLEANIMOAMSET_AIR_BLADE_BIG
+	battleanimoam $00,  5, .OAMData_AirBladeSmall ; BATTLEANIMOAMSET_AIR_BLADE_SMALL
+	battleanimoam $00,  7, .OAMData_AirCutThin ; BATTLEANIMOAMSET_AIR_CUT_THIN
+	battleanimoam $00, 19, .OAMData_AirCutOpen ; BATTLEANIMOAMSET_AIR_CUT_OPEN
+	battleanimoam $00, 19, .OAMData_AirCutSpread ; BATTLEANIMOAMSET_AIR_CUT_SPREAD
+	battleanimoam $00, 19, .OAMData_AirCutClose ; BATTLEANIMOAMSET_AIR_CUT_CLOSE
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
@@ -2542,3 +2548,97 @@ BattleAnimOAMData:
 	dbsprite  -1,   2, 0, 0, $15, $0
 	dbsprite   0,   2, 0, 0, $16, $0
 	dbsprite   1,   2, 0, 0, $17, $0
+
+.OAMData_AirBladeBig:
+	dbsprite  -1,  -4, 4, 4, $00, $0
+	dbsprite   0,  -4, 4, 4, $01, $0
+	dbsprite  -2,  -3, 4, 4, $02, $0
+	dbsprite   0,  -3, 4, 4, $03, $0
+	dbsprite   0,  -2, 4, 4, $04, $0
+	dbsprite  -2,  -1, 4, 4, $05, $0
+	dbsprite  -1,  -1, 4, 4, $06, $0
+	dbsprite   0,  -1, 4, 4, $07, $0
+	dbsprite   0,   0, 4, 4, $04, OAM_YFLIP
+	dbsprite  -2,   1, 4, 4, $02, OAM_YFLIP
+	dbsprite   0,   1, 4, 4, $03, OAM_YFLIP
+	dbsprite  -1,   2, 4, 4, $00, OAM_YFLIP
+	dbsprite   0,   2, 4, 4, $01, OAM_YFLIP
+
+.OAMData_AirBladeSmall:
+	dbsprite  -1,  -2, 0, 4, $08, $0
+	dbsprite   0,  -2, 0, 4, $09, $0
+	dbsprite   0,  -1, 0, 4, $0a, $0
+	dbsprite  -1,   0, 0, 4, $08, OAM_YFLIP
+	dbsprite   0,   0, 0, 4, $09, OAM_YFLIP
+
+.OAMData_AirCutThin:
+	dbsprite  -1,  -4, 4, 4, $0b, $0
+	dbsprite  -1,  -3, 4, 4, $0b, $0
+	dbsprite  -1,  -2, 4, 4, $0b, $0
+	dbsprite  -1,  -1, 4, 4, $0b, $0
+	dbsprite  -1,   0, 4, 4, $0b, $0
+	dbsprite  -1,   1, 4, 4, $0b, $0
+	dbsprite  -1,   2, 4, 4, $0b, $0
+
+.OAMData_AirCutOpen:
+	dbsprite  -1,  -4, 4, 4, $0c, $0
+	dbsprite  -1,  -3, 4, 4, $0d, $0
+	dbsprite  -1,  -2, 4, 4, $0e, $0
+	dbsprite  -1,  -1, 4, 4, $0e, $0
+	dbsprite  -1,   0, 4, 4, $0e, $0
+	dbsprite  -1,   1, 4, 4, $0d, OAM_YFLIP
+	dbsprite  -1,   2, 4, 4, $0c, $0
+	dbsprite  -2,  -3, 7, 2, $0f, $0
+	dbsprite  -2,  -2, 7, 2, $0c, $0
+	dbsprite  -2,  -1, 7, 2, $0f, OAM_YFLIP
+	dbsprite   0,  -1, 3, 6, $0f, $0
+	dbsprite   0,   0, 3, 6, $0c, $0
+	dbsprite   0,   1, 3, 6, $0f, OAM_YFLIP
+	dbsprite  -2,   0, 1, 2, $0f, $0
+	dbsprite  -2,   1, 1, 2, $0c, $0
+	dbsprite  -2,   2, 1, 2, $0f, OAM_YFLIP
+	dbsprite   1,  -4, 1, 6, $0f, $0
+	dbsprite   1,  -3, 1, 6, $0c, $0
+	dbsprite   1,  -2, 1, 6, $0f, OAM_YFLIP
+
+.OAMData_AirCutSpread:
+	dbsprite  -1,  -4, 4, 4, $0c, $0
+	dbsprite  -1,  -3, 4, 4, $0d, $0
+	dbsprite  -1,  -2, 4, 4, $0e, $0
+	dbsprite  -1,  -1, 4, 4, $0e, $0
+	dbsprite  -1,   0, 4, 4, $0e, $0
+	dbsprite  -1,   1, 4, 4, $0d, OAM_YFLIP
+	dbsprite  -1,   2, 4, 4, $0c, $0
+	dbsprite  -2,  -3, 4, 2, $0f, $0
+	dbsprite  -2,  -2, 4, 2, $0c, $0
+	dbsprite  -2,  -1, 4, 2, $0f, OAM_YFLIP
+	dbsprite   0,  -1, 6, 6, $0f, $0
+	dbsprite   0,   0, 6, 6, $0c, $0
+	dbsprite   0,   1, 6, 6, $0f, OAM_YFLIP
+	dbsprite  -3,   0, 6, 2, $0f, $0
+	dbsprite  -3,   1, 6, 2, $0c, $0
+	dbsprite  -3,   2, 6, 2, $0f, OAM_YFLIP
+	dbsprite   1,  -4, 4, 6, $0f, $0
+	dbsprite   1,  -3, 4, 6, $0c, $0
+	dbsprite   1,  -2, 4, 6, $0f, OAM_YFLIP
+
+.OAMData_AirCutClose:
+	dbsprite  -1,  -4, 4, 4, $0b, $0
+	dbsprite  -1,  -3, 4, 4, $0b, $0
+	dbsprite  -1,  -2, 4, 4, $0b, $0
+	dbsprite  -1,  -1, 4, 4, $0b, $0
+	dbsprite  -1,   0, 4, 4, $0b, $0
+	dbsprite  -1,   1, 4, 4, $0b, $0
+	dbsprite  -1,   2, 4, 4, $0b, $0
+	dbsprite  -2,  -3, 1, 2, $0f, $0
+	dbsprite  -2,  -2, 1, 2, $0c, $0
+	dbsprite  -2,  -1, 1, 2, $0f, OAM_YFLIP
+	dbsprite   1,  -1, 1, 6, $0f, $0
+	dbsprite   1,   0, 1, 6, $0c, $0
+	dbsprite   1,   1, 1, 6, $0f, OAM_YFLIP
+	dbsprite  -3,   0, 3, 2, $0f, $0
+	dbsprite  -3,   1, 3, 2, $0c, $0
+	dbsprite  -3,   2, 3, 2, $0f, OAM_YFLIP
+	dbsprite   1,  -4, 7, 6, $0f, $0
+	dbsprite   1,  -3, 7, 6, $0c, $0
+	dbsprite   1,  -2, 7, 6, $0f, OAM_YFLIP

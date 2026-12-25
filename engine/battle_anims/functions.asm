@@ -157,6 +157,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_BloodDrop
 	dw BattleAnimFunction_FeatherBurst
 	dw BattleAnimFunction_Glaive
+	dw BattleAnimFunction_AirSlash
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -6222,3 +6223,87 @@ BattleAnimFunction_Glaive:
 	ld a, GLAIVE_FRAME
 	call BattleAnim_ForceFrame
 	jmp BattleAnimFunction_RockTomb
+
+; frames of BATTLEANIMFRAMESET_SPELLBIND_WAND
+DEF AIR_BLADE_RIGHT_FRAME EQU 34
+DEF AIR_BLADE_LEFT_FRAME  EQU 37
+DEF AIR_CUT_FRAME         EQU 40
+
+DEF AIR_SLASH_START  EQU 32 ; pixels from the target
+DEF AIR_SLASH_WINDUP EQU 6 ; frames, drawing back 1 pixel on each
+DEF AIR_SLASH_DASH   EQU 8 ; frames
+DEF AIR_SLASH_SPEED  EQU 10 ; pixels per frame
+
+BattleAnimFunction_AirSlash:
+; A tall blade of air forms beside the target, draws back, and dashes through it to
+; the other side. Then the cut it made opens on the target.
+; Obj Param: Where the cut opens, in pixels from the target's center (signed).
+;            The blade comes from the left if it's negative, otherwise from the right.
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .init
+	dw .draw_back
+	dw .dash
+	dw DoNothing
+
+.init
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	bit 7, [hl]
+	lb de, AIR_BLADE_LEFT_FRAME, AIR_SLASH_START
+	jr z, .got_side
+	lb de, AIR_BLADE_RIGHT_FRAME, -AIR_SLASH_START
+.got_side
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], e
+	ld a, d
+	call BattleAnim_ForceFrame
+	ld a, AIR_SLASH_WINDUP
+	jr .next_phase
+
+.draw_back
+	ld d, -1
+	call .Move
+	ret nz
+	ld a, AIR_SLASH_DASH
+	jr .next_phase
+
+.dash
+	ld d, AIR_SLASH_SPEED
+	call .Move
+	ret nz
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	ld a, AIR_CUT_FRAME
+	call BattleAnim_ForceFrame
+	; fallthrough
+.next_phase
+; Start the next phase, which lasts a frames
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], a
+	jmp BattleAnim_IncAnonJumptableIndex
+
+.Move:
+; Move d pixels forward. Return z if the phase is over.
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	bit 7, [hl]
+	ld a, d
+	jr nz, .got_distance
+	cpl
+	inc a
+.got_distance
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	add [hl]
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	dec [hl]
+	ret
