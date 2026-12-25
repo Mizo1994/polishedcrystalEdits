@@ -85,16 +85,16 @@ GetTMHMMoveName::
 	cp SMOKESCREEN_FLASH
 	ret nz
 	ld hl, wStringBuffer1
-	ld [hl], "F"
-	inc hl
-	ld [hl], "l"
-	inc hl
-	ld [hl], "a"
-	inc hl
-	ld [hl], "s"
-	inc hl
-	ld [hl], "h"
-	inc hl
+	ld a, "F"
+	ld [hli], a
+	ld a, "l"
+	ld [hli], a
+	ld a, "a"
+	ld [hli], a
+	ld a, "s"
+	ld [hli], a
+	ld a, "h"
+	ld [hli], a
 	ld [hl], "@"
 	ld de, wStringBuffer1
 	ret

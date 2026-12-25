@@ -713,8 +713,7 @@ HandleFreeze:
 	ld hl, HurtByFreezeText
 	ld de, ANIM_FRZ
 	ret z
-	jr DoPoisonBurnDamage
-
+	; fallthrough
 DoPoisonBurnDamage:
 	push hl
 	push de
