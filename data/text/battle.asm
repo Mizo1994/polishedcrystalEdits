@@ -702,6 +702,17 @@ LostFocusText:
 	cont "couldn't move!"
 	prompt
 
+SetShellTrapText:
+	text "<USER>"
+	line "set a shell trap!"
+	prompt
+
+ShellTrapFailedText:
+	text "<USER>'s"
+	line "shell trap didn't"
+	cont "work!"
+	prompt
+
 HurtBySpellbindText:
 	text "<USER>"
 	line "was hurt by the"

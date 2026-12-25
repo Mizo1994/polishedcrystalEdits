@@ -3004,3 +3004,27 @@ FocusPunch:
 	postfainteffects
 	posthiteffects
 	endmove
+
+ShellTrap:
+; Counter's slot for Shell Trap users: fails unless a physical move hit the user
+; earlier in the turn
+	checkobedience
+	usedmovetext
+	doturn
+	shelltrap
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	posthiteffects
+	endmove

@@ -73,7 +73,7 @@
 	const DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; $41 (Leaf Blade, Meteor Mash, Raging Bull, Plasma Fists or Dragon Hammer for some Pokemon)
 	const CLOSE_COMBAT  ; $42 (Glaive Rush for GlaiveRushUsers)
 	const LOW_KICK      ; $43
-	const COUNTER       ; $44
+	const COUNTER       ; $44 (Shell Trap for ShellTrapUsers)
 	const SEISMIC_TOSS_NIGHT_SHADE  ; $45
 	const STRENGTH      ; $46
 	const ABSORB        ; $47
@@ -112,7 +112,7 @@
 	const DOUBLE_TEAM   ; $68
 	const FRESH_SNACK_RECOVER       ; $69
 	const ROCK_BLAST    ; $6a
-	const MINIMIZE      ; $6b
+	const MINIMIZE      ; $6b (Baneful Bunker for BanefulBunkerUsers)
 	const SMOKESCREEN_FLASH ; $6c (Flash for Flash users)
 	const PSYCHO_CUT ; $6d (Psychic Fangs for PsychicFangsUsers)
 	const AQUA_TAIL     ; $6e
@@ -468,6 +468,9 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_GRAVEL_STORM       ; (Venoshock move ID, Gravel Storm users)
 	const ANIM_PLUCK              ; (Bug Bite move ID, Pluck users)
 	const ANIM_MORTAL_SPIN        ; (Wrap move ID, Mortal Spin users)
+	const ANIM_BANEFUL_BUNKER     ; (Minimize move ID, Baneful Bunker users)
+	const ANIM_SHELL_TRAP         ; (Counter move ID, Shell Trap users)
+	const ANIM_SHELL_TRAP_SET     ; (played when the trap is set)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10f

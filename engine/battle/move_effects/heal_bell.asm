@@ -28,5 +28,8 @@ BattleCommand_powertrick:
 BattleCommand_arcanebloom:
 	farjp ArcaneBloomEffect
 
+BattleCommand_shelltrap:
+	farjp ShellTrapEffect
+
 BattleCommand_focuspunch:
 	farjp FocusPunchEffect

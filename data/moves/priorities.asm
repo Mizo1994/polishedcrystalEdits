@@ -29,5 +29,7 @@ VariantEffectPriorities:
 	db EFFECT_POWDER_DUST, 1      ; Taunt's slot
 	db EFFECT_FIRST_IMPRESSION, 2 ; Fake Out's slot
 	db EFFECT_FOCUS_PUNCH, -3     ; Ceaseless Edge's slot
+	db EFFECT_SHELL_TRAP, -3      ; Counter's slot
+	db EFFECT_BANEFUL_BUNKER, 4   ; Minimize's slot
 	db EFFECT_STORM_FRONT, -6     ; Draining Kiss's slot
 	db -1

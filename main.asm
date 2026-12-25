@@ -143,7 +143,6 @@ INCLUDE "engine/menus/trainer_card.asm"
 INCLUDE "engine/events/prof_oaks_pc.asm"
 INCLUDE "engine/overworld/decorations.asm"
 INCLUDE "engine/pokemon/level_up_happiness.asm"
-INCLUDE "engine/battle/read_trainer_dvs.asm"
 INCLUDE "engine/battle/returntobattle_useball.asm"
 INCLUDE "data/moves/effects.asm"
 
@@ -202,7 +201,6 @@ INCLUDE "engine/battle/move_effects/power_trick.asm"
 INCLUDE "engine/battle/move_effects/arcane_bloom.asm"
 INCLUDE "engine/battle/move_effects/clangorous_soul.asm"
 INCLUDE "engine/battle/move_effects/pay_day_effect.asm"
-INCLUDE "engine/battle/move_effects/focus_punch.asm"
 INCLUDE "engine/battle/move_effects/trick_room_effect.asm"
 INCLUDE "engine/battle/move_effects/ghost_curse.asm"
 INCLUDE "engine/battle/move_effects/grudge.asm"
@@ -218,6 +216,8 @@ SECTION "Variant Effects", ROMX
 INCLUDE "engine/battle/move_effects/variant_effects.asm"
 INCLUDE "engine/battle/move_effects/powder_dust.asm"
 INCLUDE "engine/battle/move_effects/mycelium_might.asm"
+INCLUDE "engine/battle/move_effects/focus_punch.asm"
+INCLUDE "engine/battle/move_effects/baneful_bunker.asm"
 
 
 SECTION "Emergency Exit", ROMX
@@ -227,6 +227,7 @@ INCLUDE "engine/battle/emergency_exit.asm"
 
 SECTION "Enemy Trainers", ROMX
 
+INCLUDE "engine/battle/read_trainer_dvs.asm"
 INCLUDE "engine/battle/ai/items.asm"
 INCLUDE "engine/battle/ai/scoring.asm"
 INCLUDE "engine/battle/read_trainer_attributes.asm"

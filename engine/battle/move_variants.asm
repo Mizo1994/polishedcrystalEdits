@@ -163,6 +163,8 @@ INCLUDE "data/pokemon/apple_acid_users.asm"
 INCLUDE "data/pokemon/poison_tail_users.asm"
 INCLUDE "data/pokemon/bullet_seed_users.asm"
 INCLUDE "data/pokemon/scale_shot_users.asm"
+INCLUDE "data/pokemon/baneful_bunker_users.asm"
+INCLUDE "data/pokemon/shell_trap_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -446,6 +448,8 @@ GetUserMoveEffect::
 ; Only variants with an effect in SleepTalkExcepts matter.
 	cp THRASH
 	jr z, .thrash
+	cp COUNTER
+	jr z, .counter
 	cp CEASELESS_EDGE_STONE_AXE
 	jr nz, .base
 	call CheckUserIsFocusPunchUser
@@ -460,6 +464,12 @@ GetUserMoveEffect::
 	ld a, EFFECT_SOLAR_BEAM
 	ret c
 	ld a, THRASH
+	jr .base
+.counter
+	call CheckUserIsShellTrapUser
+	ld a, EFFECT_SHELL_TRAP
+	ret c
+	ld a, COUNTER
 	jr .base
 
 CheckUserIsAeroblastUser::
@@ -602,6 +612,13 @@ CheckUserIsSolarBladeUser::
 ; Preserves bc, de and hl.
 	push hl
 	ld hl, SolarBladeUsers
+	jmp _CheckMoveUserInList
+
+CheckUserIsShellTrapUser::
+; Carry if the Pokemon using the current move is a Shell Trap user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, ShellTrapUsers
 	jmp _CheckMoveUserInList
 
 CheckUserIsPsychicFangsUser::
@@ -869,6 +886,10 @@ AdjustBattleMoveType:
 	dw .GravelStorm
 	db WRAP
 	dw .MortalSpin
+	db MINIMIZE
+	dw .BanefulBunker
+	db COUNTER
+	dw .ShellTrap
 	db 0
 
 .PartnerMove:
@@ -1713,6 +1734,21 @@ AdjustBattleMoveType:
 	lb de, EFFECT_FOCUS_PUNCH, FOCUS_PUNCH_POWER
 	jp .SetEffectAndPower
 
+.BanefulBunker:
+; Minimize's slot used as Baneful Bunker: Protect, but contact moves get their user
+; poisoned (see BanefulBunkerPoison).
+	push de
+	lb de, EFFECT_BANEFUL_BUNKER, 0
+	jp .SetEffect
+
+.ShellTrap:
+; Counter's slot used as Shell Trap: a strong special move that only works if the user
+; was hit by a physical one first (see ShellTrapEffect).
+	call .NightShade ; special
+	push de
+	lb de, EFFECT_SHELL_TRAP, SHELL_TRAP_POWER
+	jp .SetEffectAndPower
+
 .GravelStorm:
 ; Venoshock's slot used as Gravel Storm: sets Stealth Rock after the hit (see
 ; LayCeaselessEdgeHazard).
@@ -1767,6 +1803,12 @@ AdjustBattleMoveType:
 
 MoveStatVariants:
 ; move, Pokemon that use the variant, type, accuracy (0 = same as the move)
+	db MINIMIZE
+	dw BanefulBunkerUsers
+	db POISON, 0
+	db COUNTER
+	dw ShellTrapUsers
+	db FIRE, 100
 	db SING_HYPNOSIS_SPORE
 	dw HypnosisUsers
 	db PSYCHIC, 0
@@ -3306,7 +3348,8 @@ GetPlayerMoveDisplayCategory::
 ; shown as a special move for Night Shade users (damage is unaffected, since
 ; both are level-based) and Mystic Fire as a physical one for Spirit Break
 ; users, like Mega Drain for Astonish users. Water
-; Shuriken (Icicle Spear's slot) and Chloroblast (Head Smash's) are special. Expects the player's
+; Shuriken (Icicle Spear's slot), Chloroblast (Head Smash's) and Shell Trap (Counter's)
+; are special. Expects the player's
 ; turn. Preserves bc and hl.
 	push bc
 	push hl
@@ -3320,6 +3363,9 @@ GetPlayerMoveDisplayCategory::
 	jr z, .check
 	ld hl, ChloroblastUsers
 	cp HEAD_SMASH
+	jr z, .check
+	ld hl, ShellTrapUsers
+	cp COUNTER
 	jr z, .check
 	ld hl, AstonishUsers
 	ld e, PHYSICAL
@@ -3350,8 +3396,8 @@ GetPlayerMoveDisplayCategory::
 
 GetTempMonMoveCategory::
 ; a = category of [wCurMove] as shown for the Pokemon in wTempMon: special for
-; Night Shade users' Seismic Toss, Water Shuriken users' Icicle Spear and Chloroblast
-; users' Head Smash, physical for Spirit Break users' Mystic Fire, Throat Chop users'
+; Night Shade users' Seismic Toss, Water Shuriken users' Icicle Spear, Chloroblast
+; users' Head Smash and Shell Trap users' Counter, physical for Spirit Break users' Mystic Fire, Throat Chop users'
 ; Octazooka, Astonish users' Mega Drain and Barb Barrage users' Infernal Parade.
 ; Blood Moon
 ; (Gigaton Hammer's slot) is special unless the physical/special split is off.
@@ -3370,6 +3416,8 @@ GetTempMonMoveCategory::
 	cp ICICLE_SPEAR
 	jr z, .check
 	cp HEAD_SMASH
+	jr z, .check
+	cp COUNTER
 	jr z, .check
 	; Stone Axe and Focus Punch, even with the physical/special split off
 	ld e, PHYSICAL
@@ -3942,6 +3990,10 @@ MoveNameVariants:
 	dw BulletSeedUsers, .BulletSeed
 	db RAZOR_LEAF
 	dw ScaleShotUsers, .ScaleShot
+	db MINIMIZE
+	dw BanefulBunkerUsers, .BanefulBunker
+	db COUNTER
+	dw ShellTrapUsers, .ShellTrap
 	db VENOSHOCK
 	dw GravelStormUsers, .GravelStorm
 	db WRAP
@@ -4136,6 +4188,8 @@ MoveNameVariants.GravelStorm: db "Gravel Storm@"
 MoveNameVariants.BulletSeed:  db "Bullet Seed@"
 MoveNameVariants.ScaleShot:   db "Scale Shot@"
 MoveNameVariants.MortalSpin:  db "Mortal Spin@"
+MoveNameVariants.BanefulBunker: db "Bane Bunker@"
+MoveNameVariants.ShellTrap:   db "Shell Trap@"
 POPS
 
 GetMetronomeFormIndex::
@@ -4803,6 +4857,16 @@ GetDoubleKickFormIndex::
 	ld hl, TripleKickUsers
 	jmp GetListMovesFormIndex
 
+GetMinimizeFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Minimize, 1 Baneful Bunker.
+	ld hl, BanefulBunkerUsers
+	jmp GetListMovesFormIndex
+
+GetCounterFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Counter, 1 Shell Trap.
+	ld hl, ShellTrapUsers
+	jmp GetListMovesFormIndex
+
 GetCaptivateFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Captivate, 1 Eerie Impulse.
 	ld hl, EerieImpulseUsers
@@ -5036,6 +5100,8 @@ MoveAnimVariants:
 	anim_variant MAGNITUDE, ANIM_BULLET_SEED, BulletSeedUsers
 	anim_variant RAZOR_LEAF, ANIM_SCALE_SHOT, ScaleShotUsers
 	anim_variant WRAP, ANIM_MORTAL_SPIN, MortalSpinUsers
+	anim_variant MINIMIZE, ANIM_BANEFUL_BUNKER, BanefulBunkerUsers
+	anim_variant COUNTER, ANIM_SHELL_TRAP, ShellTrapUsers
 	anim_variant ACID, ANIM_AIR_CUTTER, AirCutterUsers
 	anim_variant BUG_BUZZ, ANIM_SPARKLING_ARIA, SparklingAriaUsers
 	anim_variant SCALD, ANIM_SCORCHING_SANDS, ScorchingSandsUsers

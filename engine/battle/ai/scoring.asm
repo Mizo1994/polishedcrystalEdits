@@ -399,6 +399,8 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_FIRST_IMPRESSION,  AI_Smart_FirstImpression
 	dbw EFFECT_STRENGTH_SAP,      AI_Smart_Heal
 	dbw EFFECT_FOCUS_PUNCH,       AI_Smart_FocusPunch
+	dbw EFFECT_BANEFUL_BUNKER,    AI_Smart_Protect
+	dbw EFFECT_SHELL_TRAP,        AI_Smart_ShellTrap
 	dbw EFFECT_POWDER_DUST,       AI_Smart_PowderDust
 	db -1 ; end
 
@@ -1178,11 +1180,19 @@ AI_Smart_Rage:
 	inc [hl]
 	ret
 
+AI_Smart_ShellTrap:
+; Like Counter, but a special move that reacts to physical ones
+	push de
+	push hl
+	ld d, PHYSICAL
+	jr AI_Smart_Counter.got_category
+
 AI_Smart_Counter:
 	push de
 	push hl
 	ld a, [wEnemyMoveStruct + MOVE_CATEGORY]
 	ld d, a
+.got_category
 	ld hl, wPlayerUsedMoves
 	lb bc, 0, NUM_MOVES
 
@@ -2600,6 +2610,8 @@ AI_Aggressive:
 	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
 	cp EFFECT_COUNTER
 	jr z, .nodamage
+	cp EFFECT_SHELL_TRAP
+	jr z, .nodamage
 	call AIDamageCalc
 	pop bc
 	pop de
@@ -2655,9 +2667,11 @@ AI_Aggressive:
 	and a
 	jr z, .checkmove2
 
-	; Ignore Counter and Mirror Coat
+	; Ignore Counter, Mirror Coat and Shell Trap
 	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
 	cp EFFECT_COUNTER
+	jr z, .checkmove2
+	cp EFFECT_SHELL_TRAP
 	jr z, .checkmove2
 
 	; This routine overrides the type matchup AI layer, since it's typically

@@ -187,6 +187,14 @@ _CheckContactMove::
 	ld a, DOUBLE_SLAP_PIN_MISSILE
 	jr .not_shadow_bone
 .not_double_slap
+	cp COUNTER
+	jr nz, .not_counter
+	; Shell Trap (Counter's slot for ShellTrapUsers) doesn't make contact
+	farcall CheckUserIsShellTrapUser
+	ret c
+	ld a, COUNTER
+	jr .not_shadow_bone
+.not_counter
 	cp FLAME_CHARGE_ESPER_WING
 	jr nz, .not_shadow_bone
 	; Esper Wing (Flame Charge's slot for EsperWingUsers) doesn't make contact

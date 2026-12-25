@@ -218,4 +218,6 @@ MoveEffectsPointers:
 	dw NormalHit ; EFFECT_VIKING_CLEAVE
 	dw MyceliumTrap
 	dw MortalSpin
+	dw Protect ; EFFECT_BANEFUL_BUNKER
+	dw ShellTrap
 	assert_table_length NUM_MOVE_EFECTS

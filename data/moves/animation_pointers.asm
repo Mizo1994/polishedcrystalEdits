@@ -463,6 +463,9 @@ endc
 	fardw3 BattleAnim3_GravelStorm
 	fardw3 BattleAnim3_Pluck
 	fardw3 BattleAnim3_MortalSpin
+	fardw3 BattleAnim3_BanefulBunker
+	fardw3 BattleAnim3_ShellTrap
+	fardw3 BattleAnim3_ShellTrapSet
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn

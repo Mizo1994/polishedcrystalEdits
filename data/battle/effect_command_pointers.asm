@@ -176,6 +176,7 @@ BattleCommandPointers:
 	command powertrick
 	command arcanebloom
 	command focuspunch
+	command shelltrap
 	command arenatraphit
 	command starttwilight
 	command stormrain
