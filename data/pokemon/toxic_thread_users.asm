@@ -3,6 +3,11 @@
 ; target's Speed, and it also poisons the target (see AdjustBattleMoveType).
 
 ToxicThreadUsers:
+	dp WEEDLE
+	dp KAKUNA
+	dp BEEDRILL
 	dp SPINARAK
 	dp ARIADOS
+	dp JOLTIK
+	dp GALVANTULA
 	dw 0

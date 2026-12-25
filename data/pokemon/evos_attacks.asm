@@ -375,6 +375,7 @@ endc
 	learnset 1, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Attack → similar move
 	learnset 1, U_TURN ; evolution move
 	learnset 11, RAGE
+	learnset 12, POISONPOWDER_POISON_GAS ; Toxic Thread
 	learnset 13, PURSUIT
 	learnset 15, FIRE_SPIN_INFESTATION ; new move
 	learnset 17, AERIAL_ACE
@@ -10214,6 +10215,7 @@ endc
 	learnset 4, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 7, SCREECH
 	learnset 11, FIRE_SPIN_INFESTATION ; new move
+	learnset 13, POISONPOWDER_POISON_GAS ; Toxic Thread
 	learnset 14, THUNDERPUNCH_THUNDER_FANG
 	learnset 16, MYSTIC_FIRE ; Electroweb
 	learnset 18, DOUBLE_SLAP_PIN_MISSILE
@@ -10232,6 +10234,7 @@ endc
 	learnset 1, MEAN_LOOK_SPIDER_WEB
 	learnset 1, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 1, SCREECH
+	learnset 1, POISONPOWDER_POISON_GAS ; Toxic Thread
 	learnset 1, THUNDERPUNCH_THUNDER_FANG
 	learnset 1, DOUBLE_SLAP_PIN_MISSILE
 	learnset 1, DISABLE
