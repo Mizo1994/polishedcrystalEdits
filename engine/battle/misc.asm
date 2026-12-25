@@ -136,10 +136,7 @@ _CheckContactMove::
 	cp STRANGE_STEAM
 	jr nz, .not_strange_steam
 	; Shell Side Arm (Strange Steam's slot for ShellSideArmUsers) makes contact
-	; when it's physical
-	farcall CheckUserIsShellSideArmUser
-	ccf
-	ret c ; Strange Steam and Freezing Glare are special
+	; when it's physical. Strange Steam and Freezing Glare are always special
 	ld a, BATTLE_VARS_MOVE_CATEGORY
 	call GetBattleVar
 	assert PHYSICAL == 0 && SPECIAL == 1

@@ -310,7 +310,7 @@ endc
 	db NO_MOVE      ; LARVESTA
 	db NO_MOVE      ; VOLCARONA
 	db NO_MOVE      ; ARCTIBAX
-	db NO_MOVE      ; BAXCALIBUR
+	db CLOSE_COMBAT ; BAXCALIBUR (Glaive Rush)
 	db NO_MOVE      ; WIMPOD
 	db EXTREMESPEED ; GOLISOPOD
 	db NO_MOVE      ; APPLIN

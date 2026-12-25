@@ -87,6 +87,7 @@ INCLUDE "data/pokemon/fiery_wrath_users.asm"
 INCLUDE "data/pokemon/covet_users.asm"
 INCLUDE "data/pokemon/night_daze_users.asm"
 INCLUDE "data/pokemon/freezing_glare_users.asm"
+INCLUDE "data/pokemon/shell_side_arm_users.asm"
 INCLUDE "data/pokemon/thunder_kick_users.asm"
 INCLUDE "data/pokemon/trop_kick_users.asm"
 INCLUDE "data/pokemon/blaze_kick_users.asm"
@@ -136,9 +137,9 @@ INCLUDE "data/pokemon/blood_moon_users.asm"
 INCLUDE "data/pokemon/sonic_boom_users.asm"
 INCLUDE "data/pokemon/psywave_users.asm"
 INCLUDE "data/pokemon/psychic_fangs_users.asm"
+INCLUDE "data/pokemon/glaive_rush_users.asm"
 INCLUDE "data/pokemon/astonish_users.asm"
 INCLUDE "data/pokemon/branch_poke_users.asm"
-INCLUDE "data/pokemon/shell_side_arm_users.asm"
 INCLUDE "data/pokemon/hyper_drill_users.asm"
 
 MilkDrinkUsers:
@@ -522,13 +523,6 @@ CheckUserIsAstonishUser::
 	ld hl, AstonishUsers
 	jmp _CheckMoveUserInList
 
-CheckUserIsShellSideArmUser::
-; Carry if the Pokemon using the current move is a Shell Side Arm user.
-; Preserves bc, de and hl.
-	push hl
-	ld hl, ShellSideArmUsers
-	jmp _CheckMoveUserInList
-
 CheckUserIsPsychicFangsUser::
 ; Carry if the Pokemon using the current move is a Psychic Fangs user.
 ; Preserves bc, de and hl.
@@ -754,6 +748,8 @@ AdjustBattleMoveType:
 	dw .FixedDamage
 	db PSYCHO_CUT
 	dw .PsychicFangs
+	db CLOSE_COMBAT
+	dw .GlaiveRush
 	db MEGA_DRAIN
 	dw .Astonish
 	db PECK
@@ -988,13 +984,7 @@ AdjustBattleMoveType:
 ; Strange Steam's slot used as Shell Side Arm (the Poison-type variant): poisons 20%
 ; of the time, and is physical or special, whichever would do more damage.
 	push de
-	ld a, BATTLE_VARS_MOVE_CATEGORY
-	call GetBattleVarAddr
-	farcall CheckShellSideArmIsPhysical
-	ld [hl], SPECIAL
-	jr nc, .got_shell_side_arm_category
-	ld [hl], PHYSICAL
-.got_shell_side_arm_category
+	farcall SetShellSideArmCategory
 	lb de, EFFECT_POISON_HIT, 20
 	jmp .SetEffect
 
@@ -1395,6 +1385,13 @@ AdjustBattleMoveType:
 ; Break.
 	push de
 	lb de, EFFECT_BRICK_BREAK, 0
+	jp .SetEffect
+
+.GlaiveRush:
+; Close Combat's slot used as Glaive Rush: its own drawback instead of lower
+; defenses.
+	push de
+	lb de, EFFECT_GLAIVE_RUSH, 0
 	jp .SetEffect
 
 .BranchPoke:
@@ -1957,6 +1954,9 @@ MoveStatVariants:
 	db PSYCHO_CUT ; same type and accuracy, but its handler above applies
 	dw PsychicFangsUsers
 	db PSYCHIC, 0
+	db CLOSE_COMBAT
+	dw GlaiveRushUsers
+	db DRAGON, 0
 	db PECK
 	dw BranchPokeUsers
 	db GRASS, 0
@@ -3698,6 +3698,8 @@ MoveNameVariants:
 	dw PsywaveUsers, .Psywave
 	db PSYCHO_CUT
 	dw PsychicFangsUsers, .PsychicFangs
+	db CLOSE_COMBAT
+	dw GlaiveRushUsers, .GlaiveRush
 	db MEGA_DRAIN
 	dw AstonishUsers, .Astonish
 	db PECK
@@ -3863,6 +3865,7 @@ MoveNameVariants:
 .SonicBoom:   db "Sonic Boom@"
 .Psywave:     db "Psywave@"
 .PsychicFangs: db "PsychicFangs@"
+.GlaiveRush:  db "Glaive Rush@"
 .Astonish:    db "Astonish@"
 .BranchPoke:  db "Branch Poke@"
 .HyperDrill:  db "Hyper Drill@"
@@ -4160,13 +4163,8 @@ GetStrangeSteamFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Strange Steam, 1 Freeze Glare,
 ; 2 Shell Side Arm.
 	ld hl, FreezingGlareUsers
-	call GetListMovesFormIndex
-	and a
-	ret nz
-	ld hl, ShellSideArmUsers
-	call GetListMovesFormIndex
-	add a
-	ret
+	ld de, ShellSideArmUsers
+	jmp GetTwoListMovesFormIndex
 
 GetPlayRoughFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Play Rough, 1 Thunder Kick.
@@ -4344,6 +4342,11 @@ GetMegaDrainFormIndex::
 GetPsychoCutFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Psycho Cut, 1 Psychic Fangs.
 	ld hl, PsychicFangsUsers
+	jmp GetListMovesFormIndex
+
+GetCloseCombatFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Close Combat, 1 Glaive Rush.
+	ld hl, GlaiveRushUsers
 	jmp GetListMovesFormIndex
 
 GetPeckFormIndex::
@@ -4785,6 +4788,10 @@ CheckBattleAnimSubstitution::
 	cp PSYCHO_CUT
 	ld de, ANIM_PSYCHIC_FANGS
 	ld hl, PsychicFangsUsers
+	jp z, .check_species_list
+	cp CLOSE_COMBAT
+	ld de, ANIM_GLAIVE_RUSH
+	ld hl, GlaiveRushUsers
 	jp z, .check_species_list
 	cp PECK
 	ld de, ANIM_BRANCH_POKE

@@ -134,7 +134,8 @@ DEF EERIE_SPELL_PP_DROP    EQU 3
 DEF GRUDGE_MIN_PP_DROP     EQU 2 ; or one more, at random
 
 ; wPlayerTauntCount and wEnemyTauntCount
-DEF TAUNT_COUNT_MASK       EQU %00001111
+DEF TAUNT_COUNT_MASK       EQU %00000111
+DEF GLAIVE_RUSH_F          EQU 3 ; not a count: exposed after using Glaive Rush
 DEF THROAT_CHOP_COUNT_MASK EQU %11110000
 DEF THROAT_CHOP_TURNS EQU 2 ; counts the turn it's used on
 

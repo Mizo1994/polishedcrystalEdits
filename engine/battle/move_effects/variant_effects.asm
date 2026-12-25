@@ -95,6 +95,60 @@ _BattleCommand_throatchop:
 	ld [hl], a
 	ret
 
+CheckExposedTarget::
+; Carry if the target takes double damage from the current move: it used Glaive Rush
+; and hasn't moved since, or it's an underwater Dive user hit by Surf or Whirlpool.
+	call CheckGlaiveRushTarget
+	ret c
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp SURF
+	jr z, .water_move
+	cp WHIRLPOOL
+	jr nz, .no
+.water_move
+	ld a, BATTLE_VARS_SUBSTATUS3_OPP
+	call GetBattleVar
+	bit SUBSTATUS_UNDERGROUND, a
+	jr z, .no
+	farjp CheckOpponentIsDiveUser
+.no
+	and a
+	ret
+
+CheckGlaiveRushTarget::
+; Carry if the target used Glaive Rush and hasn't moved since.
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wEnemyTauntCount]
+	jr z, .got_count
+	ld a, [wPlayerTauntCount]
+.got_count
+	bit GLAIVE_RUSH_F, a
+	ret z ; no carry
+	scf
+	ret
+
+GetUserTauntCountAddr:
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerTauntCount
+	ret z
+	ld hl, wEnemyTauntCount
+	ret
+
+_BattleCommand_glaiverush:
+; Until the user's next move, moves can't miss it and do double damage to it.
+	call GetUserTauntCountAddr
+	set GLAIVE_RUSH_F, [hl]
+	ret
+
+ResetGlaiveRush::
+; The user is about to move, so it's no longer exposed by its last Glaive Rush.
+	call GetUserTauntCountAddr
+	res GLAIVE_RUSH_F, [hl]
+	ret
+
 _BattleCommand_spellbind:
 ; Gives the target a random status problem and takes 1/3 of its max HP. Fails if
 ; the target is behind a Substitute, already has a status problem or is immune
@@ -231,6 +285,62 @@ _BattleCommand_spellbind:
 	farcall AnimateFailedMove
 	farjp PrintButItFailed
 
+SuperEffectiveMoves:
+; Moves that are super effective against a type whatever the type chart says.
+; The type chart needs an entry for the matchup, even if it's EFFECTIVE.
+; move, its type for the variant, defending type
+	db MOONBLAST,    FIRE,     WATER  ; Boil
+	db FLAMETHROWER, ICE,      WATER  ; Freeze-Dry
+	db EXTRASENSORY, POISON,   STEEL  ; Steel Eater
+	db DREAM_EATER,  ELECTRIC, GROUND ; Crystal Bolt
+	db AURA_SPHERE,  DRAGON,   FAIRY  ; Regal Burst
+	db DRAINING_KISS, FLYING,  WATER  ; Storm Front
+	db 0 ; end
+
+AdjustTypeMultiplier::
+; Change a type chart entry that applies to the current move.
+; input: a = multiplier, d = the move's type, e = defending type
+; output: a = new multiplier. Preserves bc, de and hl.
+	push hl
+	push bc
+	ld c, a
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	ld b, a
+	ld hl, SuperEffectiveMoves
+.loop
+	ld a, [hli]
+	and a
+	jr z, .check_flying
+	cp b
+	ld a, [hli]
+	jr nz, .next
+	cp d
+	jr nz, .next
+	ld a, [hl]
+	cp e
+	jr z, .super_effective
+.next
+	inc hl
+	jr .loop
+
+.super_effective
+	ld c, SUPER_EFFECTIVE
+	jr .done
+
+.check_flying
+	ld a, c
+	cp SUPER_EFFECTIVE
+	jr nz, .done
+	farcall CheckFlyingWeaknessRemoved
+	jr z, .done
+	ld c, EFFECTIVE
+.done
+	ld a, c
+	pop bc
+	pop hl
+	ret
+
 GetSpecialAttackStat::
 ; output: hl = the stat that a special move uses, on the player's side. That's
 ; Special Attack, or maybe Attack for Crystal Bolt. Preserves bc and de.
@@ -251,7 +361,17 @@ GetSpecialAttackLevels::
 	ld de, wEnemyAtkLevel
 	ret
 
-CheckShellSideArmIsPhysical::
+SetShellSideArmCategory::
+; Make the current move, which is Shell Side Arm, physical or special.
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVarAddr
+	call CheckShellSideArmIsPhysical
+	ld [hl], SPECIAL
+	ret nc
+	ld [hl], PHYSICAL
+	ret
+
+CheckShellSideArmIsPhysical:
 ; Carry if Shell Side Arm does more damage as a physical move: that's if the user's
 ; Attack / the target's Defense is higher than the user's Special Attack / the
 ; target's Special Defense, stat stages included. Preserves bc, de and hl. Doesn't use
@@ -458,60 +578,4 @@ CheckCrystalBoltUsesAttack:
 	add hl, bc
 	dec a
 	jr nz, .add
-	ret
-
-SuperEffectiveMoves:
-; Moves that are super effective against a type whatever the type chart says.
-; The type chart needs an entry for the matchup, even if it's EFFECTIVE.
-; move, its type for the variant, defending type
-	db MOONBLAST,    FIRE,     WATER  ; Boil
-	db FLAMETHROWER, ICE,      WATER  ; Freeze-Dry
-	db EXTRASENSORY, POISON,   STEEL  ; Steel Eater
-	db DREAM_EATER,  ELECTRIC, GROUND ; Crystal Bolt
-	db AURA_SPHERE,  DRAGON,   FAIRY  ; Regal Burst
-	db DRAINING_KISS, FLYING,  WATER  ; Storm Front
-	db 0 ; end
-
-AdjustTypeMultiplier::
-; Change a type chart entry that applies to the current move.
-; input: a = multiplier, d = the move's type, e = defending type
-; output: a = new multiplier. Preserves bc, de and hl.
-	push hl
-	push bc
-	ld c, a
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	ld b, a
-	ld hl, SuperEffectiveMoves
-.loop
-	ld a, [hli]
-	and a
-	jr z, .check_flying
-	cp b
-	ld a, [hli]
-	jr nz, .next
-	cp d
-	jr nz, .next
-	ld a, [hl]
-	cp e
-	jr z, .super_effective
-.next
-	inc hl
-	jr .loop
-
-.super_effective
-	ld c, SUPER_EFFECTIVE
-	jr .done
-
-.check_flying
-	ld a, c
-	cp SUPER_EFFECTIVE
-	jr nz, .done
-	farcall CheckFlyingWeaknessRemoved
-	jr z, .done
-	ld c, EFFECTIVE
-.done
-	ld a, c
-	pop bc
-	pop hl
 	ret

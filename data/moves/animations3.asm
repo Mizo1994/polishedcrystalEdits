@@ -36,48 +36,85 @@ BattleAnim3_ShadowSneak:
 	anim_clearobjs
 	anim_ret
 
-BattleAnim3_ShellSideArm:
-	; Strange Steam's slot for Shell Side Arm users: poison bubbles out of the shell on
-	; the user's arm, which then fires it at the target like a cannon
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PAYBACK
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE
-	anim_3gfx ANIM_GFX_POISON, ANIM_GFX_WATER_BALL, ANIM_GFX_SMOKE_PUFF
-.charge
-	anim_sound 0, 0, SFX_TOXIC
-	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 36, 84, $5c
-	anim_wait 3
-	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 36, 84, $e8
-	anim_wait 3
-	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 36, 84, $d0
-	anim_wait 3
-	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 36, 84, $50
-	anim_wait 3
-	anim_loop 3, .charge
-	anim_wait 16
-	anim_sound 6, 2, SFX_SLUDGE_BOMB
-	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 40, 88, $0
-	anim_obj ANIM_OBJ_HYDRO_PUMP_SHOT, 44, 96, $4
-	anim_wait 4
-	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 48, 80, $0
-.shoot
-	anim_obj ANIM_OBJ_MUD_SHOT, 44, 96, $4
-	anim_wait 4
-	anim_loop 4, .shoot
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $4, $0
-	anim_bgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING, $0, BG_EFFECT_TARGET, $40
-	anim_sound 0, 1, SFX_BUBBLE_BEAM
-	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $5c
-	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $e8
-	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $d0
-	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $50
-	anim_wait 16
-	anim_sound 0, 1, SFX_TOXIC
-	anim_obj ANIM_OBJ_SLUDGE, 132, 72, $0
+BattleAnim3_GlaiveRush:
+	; Close Combat's slot for Glaive Rush users: wreathed in icy dragon fire, the user
+	; vanishes in a blur of speed, its great blade flies at the target, and it reappears
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_ICE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE_BLOCK
+	anim_1gfx ANIM_GFX_FIRE
+	anim_bgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING, $0, BG_EFFECT_USER, $20
+	anim_sound 0, 0, SFX_OUTRAGE
+.fire_loop
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 44, 108, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 32, 108, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 60, 108, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 24, 108, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 52, 108, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 38, 108, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 66, 108, $6
+	anim_wait 2
+	anim_loop 3, .fire_loop
 	anim_wait 8
-	anim_obj ANIM_OBJ_SLUDGE, 116, 72, $0
-	anim_wait 8
-	anim_obj ANIM_OBJ_SLUDGE, 148, 72, $0
-	anim_wait 48
+	anim_incbgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING
+	anim_wait 1
+	anim_clearobjs
+
+	; the user vanishes, like in Quick Attack
+	anim_1gfx ANIM_GFX_SPEED
+	anim_sound 0, 0, SFX_MENU
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, BG_EFFECT_USER, $0
+	; same as BattleAnimSub_QuickAttack
+	anim_obj ANIM_OBJ_SPEED_LINE, 24, 88, $2
+	anim_obj ANIM_OBJ_SPEED_LINE, 32, 88, $1
+	anim_obj ANIM_OBJ_SPEED_LINE, 40, 88, $0
+	anim_obj ANIM_OBJ_SPEED_LINE, 48, 88, $80
+	anim_obj ANIM_OBJ_SPEED_LINE, 56, 88, $81
+	anim_obj ANIM_OBJ_SPEED_LINE, 64, 88, $82
+	anim_wait 12
+	anim_clearobjs
+	anim_wait 1
+
+	; the blade is launched
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ICE
+	anim_2gfx ANIM_GFX_GLAIVE, ANIM_GFX_FIRE
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_GLAIVE, 72, 92, $0
+	anim_wait 10
+	anim_sound 0, 1, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 60, 104, $6
+	anim_wait 3
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 78, 95, $6
+	anim_wait 3
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 96, 86, $6
+	anim_wait 3
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 114, 77, $6
+	anim_wait 3
+
+	; and strikes
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $20, $2, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $0
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $20
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $38
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $28
+	anim_wait 6
+	anim_sound 0, 1, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $34
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $2c
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $4
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $1c
+	anim_wait 28
+	anim_clearobjs
+	anim_wait 4
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 16
 	anim_ret
 
 BattleAnim3_HyperDrill:
@@ -123,6 +160,50 @@ BattleAnim3_HyperDrill:
 	anim_wait 8
 	anim_loop 3, .impact
 	anim_wait 16
+	anim_ret
+
+BattleAnim3_ShellSideArm:
+	; Strange Steam's slot for Shell Side Arm users: poison bubbles out of the shell on
+	; the user's arm, which then fires it at the target like a cannon
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PAYBACK
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE
+	anim_3gfx ANIM_GFX_POISON, ANIM_GFX_WATER_BALL, ANIM_GFX_SMOKE_PUFF
+.charge
+	anim_sound 0, 0, SFX_TOXIC
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 36, 84, $5c
+	anim_wait 3
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 36, 84, $e8
+	anim_wait 3
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 36, 84, $d0
+	anim_wait 3
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 36, 84, $50
+	anim_wait 3
+	anim_loop 3, .charge
+	anim_wait 16
+	anim_sound 6, 2, SFX_SLUDGE_BOMB
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 40, 88, $0
+	anim_obj ANIM_OBJ_HYDRO_PUMP_SHOT, 44, 96, $4
+	anim_wait 4
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 48, 80, $0
+.shoot
+	anim_obj ANIM_OBJ_MUD_SHOT, 44, 96, $4
+	anim_wait 4
+	anim_loop 4, .shoot
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $4, $0
+	anim_bgeffect ANIM_BG_FADE_MON_TO_BLACK_REPEATING, $0, BG_EFFECT_TARGET, $40
+	anim_sound 0, 1, SFX_BUBBLE_BEAM
+	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $5c
+	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $e8
+	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $d0
+	anim_obj ANIM_OBJ_INK_SPLASH, 136, 56, $50
+	anim_wait 16
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE, 132, 72, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_SLUDGE, 116, 72, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_SLUDGE, 148, 72, $0
+	anim_wait 48
 	anim_ret
 
 BattleAnim3_DarkestLariat:
