@@ -1080,7 +1080,14 @@ wMap{d:n}Object:: map_object wMap{d:n}
 endr
 wMapObjectsEnd::
 
-	ds 21 ; unused
+; Rolled separately by RollRivalTeams on New Game and New Game+.
+; 0 means never rolled (a save from before the rolls existed).
+wRivalStarterRoll:: db ; 1 to NUM_TYPE_STARTER_CHOICES
+wRivalTeamRoll:: db    ; 1 to NUM_RIVAL_TEAMS
+wLyraStarterRoll:: db  ; 1 to NUM_TYPE_STARTER_CHOICES
+wLyraTeamRoll:: db     ; 1 to NUM_RIVAL_TEAMS
+
+	ds 17 ; unused
 
 wObjectMasks:: ds NUM_OBJECTS
 

@@ -6,11 +6,6 @@ MACRO trainerclass
 	const_def 1
 ENDM
 
-; Rival variants: see ApplyRivalVariant
-DEF NUM_RIVAL_VARIANTS EQU 9
-DEF RIVAL1_PARTY_COUNT EQU 12
-DEF RIVAL2_PARTY_COUNT EQU 6
-
 ; trainer class ids
 ; `trainerclass` indexes are for:
 ; - TrainerClassNames (see data/trainers/class_names.asm)
@@ -92,6 +87,7 @@ DEF BETA EQU __trainer_class__
 
 	trainerclass LEAF
 
+	; The rival's and Lyra's IDs are expanded by GetRivalPartyID
 	trainerclass RIVAL0
 
 	trainerclass RIVAL1

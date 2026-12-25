@@ -1509,18 +1509,93 @@ Rival0Group:
 
 	def_trainer_class RIVAL0
 	def_trainer 1, "boy"
-	tr_mon 4, RATTATA
-	tr_mon 5, CHIKORITA @ ORAN_BERRY
+	tr_mon 4, ZUBAT, MALE
+	tr_mon 5, BULBASAUR @ ORAN_BERRY, MALE
 	end_trainer
 
 	def_trainer 2, "boy"
-	tr_mon 4, RATTATA
-	tr_mon 5, CYNDAQUIL @ ORAN_BERRY
+	tr_mon 4, ZUBAT, MALE
+	tr_mon 5, CHIKORITA @ ORAN_BERRY, MALE
 	end_trainer
 
 	def_trainer 3, "boy"
-	tr_mon 4, RATTATA
-	tr_mon 5, TOTODILE @ ORAN_BERRY
+	tr_mon 4, ZUBAT, MALE
+	tr_mon 5, TREECKO @ ORAN_BERRY, MALE
+	end_trainer
+
+	def_trainer 4, "boy"
+	tr_mon 4, ZUBAT, MALE
+	tr_mon 5, ROWLET @ ORAN_BERRY, MALE
+	end_trainer
+
+	def_trainer 5, "boy"
+	tr_mon 4, ZUBAT, MALE
+	tr_mon 5, GROOKEY @ ORAN_BERRY, MALE
+	end_trainer
+
+	def_trainer 6, "boy"
+	tr_mon 4, ZUBAT, MALE
+	tr_mon 5, SPRIGATITO @ ORAN_BERRY, MALE
+	end_trainer
+
+	def_trainer 7, "boy"
+	tr_mon 4, ZUBAT, MALE
+	tr_mon 5, CHARMANDER @ ORAN_BERRY, MALE
+	end_trainer
+
+	def_trainer 8, "boy"
+	tr_mon 4, ZUBAT, MALE
+	tr_mon 5, CYNDAQUIL @ ORAN_BERRY, MALE
+	end_trainer
+
+	def_trainer 9, "boy"
+	tr_mon 4, ZUBAT, MALE
+	tr_mon 5, TORCHIC @ ORAN_BERRY, MALE
+	end_trainer
+
+	def_trainer 10, "boy"
+	tr_mon 4, ZUBAT, MALE
+	tr_mon 5, FENNEKIN @ ORAN_BERRY, MALE
+	end_trainer
+
+	def_trainer 11, "boy"
+	tr_mon 4, ZUBAT, MALE
+	tr_mon 5, LITTEN @ ORAN_BERRY, MALE
+	end_trainer
+
+	def_trainer 12, "boy"
+	tr_mon 4, ZUBAT, MALE
+	tr_mon 5, FUECOCO @ ORAN_BERRY, MALE
+	end_trainer
+
+	def_trainer 13, "boy"
+	tr_mon 4, ZUBAT, MALE
+	tr_mon 5, SQUIRTLE @ ORAN_BERRY, MALE
+	end_trainer
+
+	def_trainer 14, "boy"
+	tr_mon 4, ZUBAT, MALE
+	tr_mon 5, TOTODILE @ ORAN_BERRY, MALE
+	end_trainer
+
+	def_trainer 15, "boy"
+	tr_mon 4, ZUBAT, MALE
+	tr_mon 5, MUDKIP @ ORAN_BERRY, MALE
+	end_trainer
+
+	def_trainer 16, "boy"
+	tr_mon 4, ZUBAT, MALE
+	tr_mon 5, OSHAWOTT @ ORAN_BERRY, MALE
+	end_trainer
+
+	def_trainer 17, "boy"
+	tr_mon 4, ZUBAT, MALE
+	tr_mon 5, FROAKIE @ ORAN_BERRY, MALE
+	end_trainer
+
+	def_trainer 18, "boy"
+	tr_mon 4, ZUBAT, MALE
+	tr_mon 5, POPPLIO @ ORAN_BERRY, MALE
 	end_trainer
 
 
@@ -1529,2393 +1604,4766 @@ Rival1Group:
 
 	; For EV spreads, keep continuity until pre-E4 (need Surf to lose EVs).
 	def_trainer_class RIVAL1
-	def_trainer RIVAL1_4, "<RIVAL>"
-	tr_mon 14, GASTLY, MALE
-		tr_extra LEVITATE
-		tr_evs 72 Spe
-		tr_moves LICK, DISABLE, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 16, ZUBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 72 Spe
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 15, GEODUDE, MALE
-		tr_extra STURDY
-		tr_evs 72 HP
-		tr_moves DEFENSE_CURL_WITHDRAW_HARDEN, ROLLOUT, MAGNITUDE, RAPID_SPIN
-	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk
-		tr_moves RAZOR_LEAF, POISONPOWDER_POISON_GAS, HEALINGLIGHT, REFLECT ; No Light Screen
-	end_trainer
+; NUM_RIVAL_TEAMS teams for every starter in TypeStarterMons, see GetRivalPartyID
 
-	def_trainer RIVAL1_5, "<RIVAL>"
-	tr_mon 14, GASTLY, MALE
-		tr_extra LEVITATE
-		tr_evs 72 Spe
-		tr_moves LICK, DISABLE, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 16, ZUBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 72 Spe
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 15, GEODUDE, MALE
-		tr_extra STURDY
-		tr_evs 72 HP
-		tr_moves DEFENSE_CURL_WITHDRAW_HARDEN, ROLLOUT, MAGNITUDE, RAPID_SPIN
-	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 72 SAt
-		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN_FLASH, LEER
-	end_trainer
+; Azalea Town
 
-	def_trainer RIVAL1_6, "<RIVAL>"
-	tr_mon 14, GASTLY, MALE
-		tr_extra LEVITATE
-		tr_evs 72 Spe
-		tr_moves LICK, DISABLE, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 16, ZUBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 72 Spe
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 15, GEODUDE, MALE
-		tr_extra STURDY
-		tr_evs 72 HP
-		tr_moves DEFENSE_CURL_WITHDRAW_HARDEN, ROLLOUT, MAGNITUDE, RAPID_SPIN
-	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 72 Spe
-		tr_moves WATER_GUN, RAGE, BITE, LEER
-	end_trainer
-
-	def_trainer RIVAL1_7, "<RIVAL>"
-	tr_mon 20, HAUNTER, MALE
-		tr_extra LEVITATE
-		tr_evs 104 Spe
-		tr_moves LICK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 18, MAGNEMITE
-		tr_extra MAGNET_PULL
-		tr_evs 104 Spe
-		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 19, DROWZEE, MALE
-		tr_extra INSOMNIA
-		tr_evs 104 Spe
-		tr_moves SING_HYPNOSIS_SPORE, CONFUSION, HEADBUTT, LOW_KICK
-	tr_mon 20, ZUBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 104 Spe
-		tr_moves ABSORB, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, BITE, WING_ATTACK
-	tr_mon 22, BAYLEEF @ ORAN_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk, 32 SAt
-		tr_moves REFLECT, RAZOR_LEAF, POISONPOWDER_POISON_GAS, DISARM_VOICE
-	end_trainer
-
-	def_trainer RIVAL1_8, "<RIVAL>"
-	tr_mon 20, HAUNTER, MALE
-		tr_extra LEVITATE
-		tr_evs 104 Spe
-		tr_moves LICK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 18, MAGNEMITE
-		tr_extra MAGNET_PULL
-		tr_evs 104 Spe
-		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 19, DROWZEE, MALE
-		tr_extra INSOMNIA
-		tr_evs 104 Spe
-		tr_moves SING_HYPNOSIS_SPORE, CONFUSION, HEADBUTT, LOW_KICK
-	tr_mon 20, ZUBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 104 Spe
-		tr_moves ABSORB, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, BITE, WING_ATTACK
-	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 72 SAt, 32 Spe
-		tr_moves LEER, SMOKESCREEN_FLASH, EMBER, QUICK_ATTACK
-	end_trainer
-
-	def_trainer RIVAL1_9, "<RIVAL>"
-	tr_mon 20, HAUNTER, MALE
-		tr_extra LEVITATE
-		tr_evs 104 Spe
-		tr_moves LICK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 18, MAGNEMITE
-		tr_extra MAGNET_PULL
-		tr_evs 104 Spe
-		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 19, DROWZEE, MALE
-		tr_extra INSOMNIA
-		tr_evs 104 Spe
-		tr_moves SING_HYPNOSIS_SPORE, CONFUSION, HEADBUTT, LOW_KICK
-	tr_mon 20, ZUBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 104 Spe
-		tr_moves ABSORB, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, BITE, WING_ATTACK
-	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 32 Atk, 72 Spe
-		tr_moves LEER, RAGE, WATER_GUN, BITE
-	end_trainer
-
-	def_trainer RIVAL1_10, "<RIVAL>"
-	tr_mon 40, GOLBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 39, MAGNETON
-		tr_extra MAGNET_PULL
-		tr_evs 116 SAt, 116 Spe
-		tr_moves TRI_ATTACK, THUNDERBOLT, FLASH_CANNON, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 39, HAUNTER, MALE
-		tr_extra LEVITATE
-		tr_evs 232 Spe
-		tr_moves PAIN_SPLIT, MEAN_LOOK_SPIDER_WEB, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SHADOW_BALL
-	tr_mon 41, SNEASEL, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 232 Atk
-		tr_moves SLASH, ICE_PUNCH_ICE_FANG, HONE_CLAWS, FEINT_ATTACK
-	tr_mon 43, MEGANIUM @ SITRUS_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk, 160 SAt ; Still has some Atk EVs for continuity
-		tr_moves REFLECT, LIGHT_SCREEN, PETAL_DANCE_AEROBLAST, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
-	end_trainer
-
-	def_trainer RIVAL1_11, "<RIVAL>"
-	tr_mon 40, GOLBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 39, MAGNETON
-		tr_extra MAGNET_PULL
-		tr_evs 116 SAt, 116 Spe
-		tr_moves TRI_ATTACK, THUNDERBOLT, FLASH_CANNON, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 39, HAUNTER, MALE
-		tr_extra LEVITATE
-		tr_evs 232 Spe
-		tr_moves PAIN_SPLIT, MEAN_LOOK_SPIDER_WEB, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SHADOW_BALL
-	tr_mon 41, SNEASEL, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 232 Atk
-		tr_moves SLASH, ICE_PUNCH_ICE_FANG, HONE_CLAWS, FEINT_ATTACK
-	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 88 Atk, 72 SAt, 72 Spe
-		tr_moves SMOKESCREEN_FLASH, FLAME_CHARGE_ESPER_WING, DIG_PHANTOM_FORCE_DIVE, SWIFT
-	end_trainer
-
-	def_trainer RIVAL1_12, "<RIVAL>"
-	tr_mon 40, GOLBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 39, MAGNETON
-		tr_extra MAGNET_PULL
-		tr_evs 116 SAt, 116 Spe
-		tr_moves TRI_ATTACK, THUNDERBOLT, FLASH_CANNON, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 39, HAUNTER, MALE
-		tr_extra LEVITATE
-		tr_evs 232 Spe
-		tr_moves PAIN_SPLIT, MEAN_LOOK_SPIDER_WEB, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SHADOW_BALL
-	tr_mon 41, SNEASEL, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 232 Atk
-		tr_moves SLASH, ICE_PUNCH_ICE_FANG, HONE_CLAWS, FEINT_ATTACK
-	tr_mon 43, FERALIGATR @ SITRUS_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 160 Atk, 72 Spe
-		tr_moves SLASH, SURF, CRUNCH, NIGHT_SLASH
-	end_trainer
-
-	def_trainer RIVAL1_13, "<RIVAL>"
-	tr_mon 45, WEAVILE @ KINGS_ROCK, MALE
-		tr_extra PRESSURE
-		tr_evs 144 Atk, 144 Spe
-		tr_moves SWORDS_DANCE, ICE_PUNCH_ICE_FANG, NIGHT_SLASH, TAUNT
-	tr_mon 47, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 144 HP, 144 Spe
-		tr_moves POISON_JAB, SUPER_FANG, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 46, MAGNETON @ MAGNET
-		tr_extra MAGNET_PULL
-		tr_evs 144 HP, 144 SAt
-		tr_moves THUNDERBOLT, TRI_ATTACK, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon 46, GENGAR @ SPELL_TAG, MALE
-		tr_extra CURSED_BODY
-		tr_evs 144 SAt, 144 Spe
-		tr_moves MEAN_LOOK_SPIDER_WEB, DARK_PULSE, SHADOW_BALL, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 49, MEGANIUM @ SITRUS_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 144 HP, 144 SAt
-		tr_moves REFLECT, LIGHT_SCREEN, ENERGY_BALL, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
-	end_trainer
-
-def_trainer RIVAL1_14, "<RIVAL>"
-	tr_mon 45, WEAVILE @ KINGS_ROCK, MALE
-		tr_extra PRESSURE
-		tr_evs 144 Atk, 144 Spe
-		tr_moves SWORDS_DANCE, ICE_PUNCH_ICE_FANG, NIGHT_SLASH, TAUNT
-	tr_mon 47, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 144 HP, 144 Spe
-		tr_moves POISON_JAB, SUPER_FANG, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 46, MAGNETON @ MAGNET
-		tr_extra MAGNET_PULL
-		tr_evs 144 HP, 144 SAt
-		tr_moves THUNDERBOLT, TRI_ATTACK, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon 46, GENGAR @ SPELL_TAG, MALE
-		tr_extra CURSED_BODY
-		tr_evs 144 SAt, 144 Spe
-		tr_moves MEAN_LOOK_SPIDER_WEB, DARK_PULSE, SHADOW_BALL, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 144 SAt, 144 Spe
-		tr_moves SMOKESCREEN_FLASH, REVERSAL, DIG_PHANTOM_FORCE_DIVE, FLAMETHROWER
-	end_trainer
-
-def_trainer RIVAL1_15, "<RIVAL>"
-	tr_mon 45, WEAVILE @ KINGS_ROCK, MALE
-		tr_extra PRESSURE
-		tr_evs 144 Atk, 144 Spe
-		tr_moves SWORDS_DANCE, ICE_PUNCH_ICE_FANG, NIGHT_SLASH, TAUNT
-	tr_mon 47, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 144 HP, 144 Spe
-		tr_moves POISON_JAB, SUPER_FANG, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 46, MAGNETON @ MAGNET
-		tr_extra MAGNET_PULL
-		tr_evs 144 HP, 144 SAt
-		tr_moves THUNDERBOLT, TRI_ATTACK, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon 46, GENGAR @ SPELL_TAG, MALE
-		tr_extra CURSED_BODY
-		tr_evs 144 SAt, 144 Spe
-		tr_moves MEAN_LOOK_SPIDER_WEB, DARK_PULSE, SHADOW_BALL, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 49, FERALIGATR @ SITRUS_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 144 Atk, 144 Spe
-		tr_moves CRUNCH, SURF, SLASH, REVERSAL
-	end_trainer
-
-
-	def_trainer 13, "<RIVAL>"
-	tr_mon 14, MISDREAVUS, FEMALE
-		tr_extra LEVITATE
-		tr_evs 72 SAt
-		tr_moves MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, MEAN_LOOK_SPIDER_WEB, CONFUSION
-	tr_mon 16, ZUBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 72 Atk
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 15, PINSIR, MALE
-		tr_extra HYPER_CUTTER
-		tr_evs 72 Atk
-		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, FOCUS_ENERGY, WRAP, SEISMIC_TOSS_NIGHT_SHADE
-	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk
-		tr_moves RAZOR_LEAF, POISONPOWDER_POISON_GAS, HEALINGLIGHT, REFLECT ; No Light Screen
-	end_trainer
-
-	def_trainer 14, "<RIVAL>"
-	tr_mon 14, MISDREAVUS, FEMALE
-		tr_extra LEVITATE
-		tr_evs 72 SAt
-		tr_moves MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, MEAN_LOOK_SPIDER_WEB, CONFUSION
-	tr_mon 16, ZUBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 72 Atk
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 15, PINSIR, MALE
-		tr_extra HYPER_CUTTER
-		tr_evs 72 Atk
-		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, FOCUS_ENERGY, WRAP, SEISMIC_TOSS_NIGHT_SHADE
-	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 72 SAt
-		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN_FLASH, LEER
-	end_trainer
-
-	def_trainer 15, "<RIVAL>"
-	tr_mon 14, MISDREAVUS, FEMALE
-		tr_extra LEVITATE
-		tr_evs 72 SAt
-		tr_moves MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, MEAN_LOOK_SPIDER_WEB, CONFUSION
-	tr_mon 16, ZUBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 72 Atk
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 15, PINSIR, MALE
-		tr_extra HYPER_CUTTER
-		tr_evs 72 Atk
-		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, FOCUS_ENERGY, WRAP, SEISMIC_TOSS_NIGHT_SHADE
-	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 72 Spe
-		tr_moves WATER_GUN, RAGE, BITE, LEER
-	end_trainer
-
-	def_trainer 16, "<RIVAL>"
-	tr_mon 20, MISDREAVUS, FEMALE
-		tr_extra LEVITATE
-		tr_evs 104 SAt
-		tr_moves MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, MEAN_LOOK_SPIDER_WEB, CONFUSION
-	tr_mon 18, ZUBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 104 Atk
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 19, PINSIR, MALE
-		tr_extra HYPER_CUTTER
-		tr_evs 104 Atk
-		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, FOCUS_ENERGY, WRAP, SEISMIC_TOSS_NIGHT_SHADE
-	tr_mon 20, ELEKID, MALE
-		tr_extra STATIC
-		tr_evs 104 Atk
-		tr_moves QUICK_ATTACK, THUNDERSHOCK, LEER, LOW_KICK
-	tr_mon 22, BAYLEEF @ ORAN_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk, 32 SAt
-		tr_moves REFLECT, RAZOR_LEAF, POISONPOWDER_POISON_GAS, DISARM_VOICE
-	end_trainer
-
-	def_trainer 17, "<RIVAL>"
-	tr_mon 20, MISDREAVUS, FEMALE
-		tr_extra LEVITATE
-		tr_evs 104 SAt
-		tr_moves MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, MEAN_LOOK_SPIDER_WEB, CONFUSION
-	tr_mon 18, ZUBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 104 Atk
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 19, PINSIR, MALE
-		tr_extra HYPER_CUTTER
-		tr_evs 104 Atk
-		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, FOCUS_ENERGY, WRAP, SEISMIC_TOSS_NIGHT_SHADE
-	tr_mon 20, ELEKID, MALE
-		tr_extra STATIC
-		tr_evs 104 Atk
-		tr_moves QUICK_ATTACK, THUNDERSHOCK, LEER, LOW_KICK
-	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 72 SAt, 32 Spe
-		tr_moves LEER, SMOKESCREEN_FLASH, EMBER, QUICK_ATTACK
-	end_trainer
-
-	def_trainer 18, "<RIVAL>"
-	tr_mon 20, MISDREAVUS, FEMALE
-		tr_extra LEVITATE
-		tr_evs 104 SAt
-		tr_moves MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, MEAN_LOOK_SPIDER_WEB, CONFUSION
-	tr_mon 18, ZUBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 104 Atk
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 19, PINSIR, MALE
-		tr_extra HYPER_CUTTER
-		tr_evs 104 Atk
-		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, FOCUS_ENERGY, WRAP, SEISMIC_TOSS_NIGHT_SHADE
-	tr_mon 20, ELEKID, MALE
-		tr_extra STATIC
-		tr_evs 104 Atk
-		tr_moves QUICK_ATTACK, THUNDERSHOCK, LEER, LOW_KICK
-	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 32 Atk, 72 Spe
-		tr_moves LEER, RAGE, WATER_GUN, BITE
-	end_trainer
-
-	def_trainer 19, "<RIVAL>"
-	tr_mon 40, MISMAGIUS, FEMALE
-		tr_extra LEVITATE
-		tr_evs 116 SAt, 116 Spe
-		tr_moves SHADOW_BALL, DAZZLINGLEAM, THUNDERBOLT, MYSTIC_FIRE
-	tr_mon 39, GOLBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 39, SNEASEL, MALE | HISUIAN_FORM
-		tr_extra INNER_FOCUS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves POISON_JAB, DRAIN_PUNCH, ICE_PUNCH_ICE_FANG, SWORDS_DANCE
-	tr_mon 41, ELECTABUZZ, MALE
-		tr_extra STATIC
-		tr_evs 116 Atk, 116 Spe
-		tr_moves THUNDERPUNCH_THUNDER_FANG, CROSS_CHOP, FIRE_PUNCH_FIRE_FANG, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 43, MEGANIUM @ SITRUS_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk, 160 SAt ; Still has some Atk EVs for continuity
-		tr_moves REFLECT, LIGHT_SCREEN, PETAL_DANCE_AEROBLAST, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
-	end_trainer
-
-	def_trainer 20, "<RIVAL>"
-	tr_mon 40, MISMAGIUS, FEMALE
-		tr_extra LEVITATE
-		tr_evs 116 SAt, 116 Spe
-		tr_moves SHADOW_BALL, DAZZLINGLEAM, THUNDERBOLT, MYSTIC_FIRE
-	tr_mon 39, GOLBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 39, SNEASEL, MALE | HISUIAN_FORM
-		tr_extra INNER_FOCUS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves POISON_JAB, DRAIN_PUNCH, ICE_PUNCH_ICE_FANG, SWORDS_DANCE
-	tr_mon 41, ELECTABUZZ, MALE
-		tr_extra STATIC
-		tr_evs 116 Atk, 116 Spe
-		tr_moves THUNDERPUNCH_THUNDER_FANG, CROSS_CHOP, FIRE_PUNCH_FIRE_FANG, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 88 Atk, 72 SAt, 72 Spe
-		tr_moves SMOKESCREEN_FLASH, FLAME_CHARGE_ESPER_WING, DIG_PHANTOM_FORCE_DIVE, SWIFT
-	end_trainer
-
-	def_trainer 21, "<RIVAL>"
-	tr_mon 40, MISMAGIUS, FEMALE
-		tr_extra LEVITATE
-		tr_evs 116 SAt, 116 Spe
-		tr_moves SHADOW_BALL, DAZZLINGLEAM, THUNDERBOLT, MYSTIC_FIRE
-	tr_mon 39, GOLBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 39, SNEASEL, MALE | HISUIAN_FORM
-		tr_extra INNER_FOCUS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves POISON_JAB, DRAIN_PUNCH, ICE_PUNCH_ICE_FANG, SWORDS_DANCE
-	tr_mon 41, ELECTABUZZ, MALE
-		tr_extra STATIC
-		tr_evs 116 Atk, 116 Spe
-		tr_moves THUNDERPUNCH_THUNDER_FANG, CROSS_CHOP, FIRE_PUNCH_FIRE_FANG, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 43, FERALIGATR @ SITRUS_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 160 Atk, 72 Spe
-		tr_moves SLASH, SURF, CRUNCH, NIGHT_SLASH
-	end_trainer
-
-	def_trainer 22, "<RIVAL>"
-	tr_mon 45, SNEASLER @ RAZOR_CLAW, MALE
-		tr_extra POISON_TOUCH
-		tr_evs 144 Atk, 144 Spe
-		tr_moves POISON_JAB, CLOSE_COMBAT, SWORDS_DANCE, AERIAL_ACE
-	tr_mon 47, MISMAGIUS @ SPELL_TAG, FEMALE
-		tr_extra LEVITATE
-		tr_evs 144 SAt, 144 Spe
-		tr_moves SHADOW_BALL, DAZZLINGLEAM, THUNDERBOLT, MYSTIC_FIRE
-	tr_mon 46, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 144 Atk, 144 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 46, ELECTABUZZ @ MAGNET, MALE
-		tr_extra STATIC
-		tr_evs 144 Atk, 144 Spe
-		tr_moves THUNDERPUNCH_THUNDER_FANG, CROSS_CHOP, FIRE_PUNCH_FIRE_FANG, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 49, MEGANIUM @ SITRUS_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 144 HP, 144 SAt
-		tr_moves REFLECT, LIGHT_SCREEN, ENERGY_BALL, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
-	end_trainer
-
-	def_trainer 23, "<RIVAL>"
-	tr_mon 45, SNEASLER @ RAZOR_CLAW, MALE
-		tr_extra POISON_TOUCH
-		tr_evs 144 Atk, 144 Spe
-		tr_moves POISON_JAB, CLOSE_COMBAT, SWORDS_DANCE, AERIAL_ACE
-	tr_mon 47, MISMAGIUS @ SPELL_TAG, FEMALE
-		tr_extra LEVITATE
-		tr_evs 144 SAt, 144 Spe
-		tr_moves SHADOW_BALL, DAZZLINGLEAM, THUNDERBOLT, MYSTIC_FIRE
-	tr_mon 46, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 144 Atk, 144 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 46, ELECTABUZZ @ MAGNET, MALE
-		tr_extra STATIC
-		tr_evs 144 Atk, 144 Spe
-		tr_moves THUNDERPUNCH_THUNDER_FANG, CROSS_CHOP, FIRE_PUNCH_FIRE_FANG, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 144 SAt, 144 Spe
-		tr_moves SMOKESCREEN_FLASH, REVERSAL, DIG_PHANTOM_FORCE_DIVE, FLAMETHROWER
-	end_trainer
-
-	def_trainer 24, "<RIVAL>"
-	tr_mon 45, SNEASLER @ RAZOR_CLAW, MALE
-		tr_extra POISON_TOUCH
-		tr_evs 144 Atk, 144 Spe
-		tr_moves POISON_JAB, CLOSE_COMBAT, SWORDS_DANCE, AERIAL_ACE
-	tr_mon 47, MISMAGIUS @ SPELL_TAG, FEMALE
-		tr_extra LEVITATE
-		tr_evs 144 SAt, 144 Spe
-		tr_moves SHADOW_BALL, DAZZLINGLEAM, THUNDERBOLT, MYSTIC_FIRE
-	tr_mon 46, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 144 Atk, 144 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 46, ELECTABUZZ @ MAGNET, MALE
-		tr_extra STATIC
-		tr_evs 144 Atk, 144 Spe
-		tr_moves THUNDERPUNCH_THUNDER_FANG, CROSS_CHOP, FIRE_PUNCH_FIRE_FANG, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 49, FERALIGATR @ SITRUS_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 144 Atk, 144 Spe
-		tr_moves CRUNCH, SURF, SLASH, REVERSAL
-	end_trainer
-
-	def_trainer 25, "<RIVAL>"
-	tr_mon 14, EEVEE, MALE
-		tr_extra GENERALIST
-		tr_evs 72 Atk
-		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
-	tr_mon 16, ZUBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 72 Atk
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 15, HERACROSS, MALE
-		tr_extra GUTS
-		tr_evs 72 Atk
-		tr_moves TACKLE_SCRATCH, LEER, ENDURE, HEADBUTT
-	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk
-		tr_moves RAZOR_LEAF, POISONPOWDER_POISON_GAS, HEALINGLIGHT, REFLECT ; No Light Screen
-	end_trainer
-
-	def_trainer 26, "<RIVAL>"
-	tr_mon 14, EEVEE, MALE
-		tr_extra GENERALIST
-		tr_evs 72 Atk
-		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
-	tr_mon 16, ZUBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 72 Atk
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 15, HERACROSS, MALE
-		tr_extra GUTS
-		tr_evs 72 Atk
-		tr_moves TACKLE_SCRATCH, LEER, ENDURE, HEADBUTT
-	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 72 SAt
-		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN_FLASH, LEER
-	end_trainer
-
-	def_trainer 27, "<RIVAL>"
-	tr_mon 14, EEVEE, MALE
-		tr_extra GENERALIST
-		tr_evs 72 Atk
-		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
-	tr_mon 16, ZUBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 72 Atk
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 15, HERACROSS, MALE
-		tr_extra GUTS
-		tr_evs 72 Atk
-		tr_moves TACKLE_SCRATCH, LEER, ENDURE, HEADBUTT
-	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 72 Spe
-		tr_moves WATER_GUN, RAGE, BITE, LEER
-	end_trainer
-
-	def_trainer 28, "<RIVAL>"
-	tr_mon 20, FLAREON, MALE
-if DEF(FAITHFUL)
+	def_trainer 1, "<RIVAL>" ; Venusaur, team 1
+	tr_mon 15, HOUNDOUR, MALE
 		tr_extra FLASH_FIRE
-else
-		tr_extra FLUFFY
-endc
-		tr_evs 104 Atk
-		tr_moves EMBER, QUICK_ATTACK, BITE, FIRE_SPIN_INFESTATION
-	tr_mon 18, ZUBAT, MALE
+		tr_evs 36 HP, 36 SAt
+		tr_moves BITE, EMBER, SWIFT, LEER
+	tr_mon 16, ZUBAT, MALE
 		tr_extra INNER_FOCUS
-		tr_evs 104 Atk
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 19, HERACROSS, MALE
-		tr_extra GUTS
-		tr_evs 104 Atk
-		tr_moves TACKLE_SCRATCH, LEER, ENDURE, HEADBUTT
-	tr_mon 20, PORYGON
-		tr_extra TRACE
-		tr_evs 104 SAt
-		tr_moves TACKLE_SCRATCH, THUNDER_WAVE_GLARE_STUN_SPORE, PSYBEAM, AGILITY_ROCK_POLISH
-	tr_mon 22, BAYLEEF @ ORAN_BERRY, MALE
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves ROCK_BLAST, BODY_SLAM, RAGE, DEFENSE_CURL_WITHDRAW_HARDEN
+	tr_mon 18, IVYSAUR @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
-		tr_evs 72 Atk, 32 SAt
-		tr_moves REFLECT, RAZOR_LEAF, POISONPOWDER_POISON_GAS, DISARM_VOICE
+		tr_evs 36 HP, 36 SAt
+		tr_moves ROCK_THROW_VINE_WHIP, ACID, MUD_SLAP_TWIN_BEAM, LEECH_SEED
 	end_trainer
 
-	def_trainer 29, "<RIVAL>"
-	tr_mon 20, VAPOREON, MALE
+	def_trainer 2, "<RIVAL>" ; Venusaur, team 2
+	tr_mon 15, POLIWAG, MALE
 		tr_extra WATER_ABSORB
-		tr_evs 104 SAt
-		tr_moves WATER_GUN, QUICK_ATTACK, BITE, WATER_PULSE
-	tr_mon 18, ZUBAT, MALE
+		tr_evs 36 Atk, 36 Spe
+		tr_moves AQUA_JET, DOUBLE_SLAP_PIN_MISSILE, MUD_SLAP_TWIN_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 16, ZUBAT, MALE
 		tr_extra INNER_FOCUS
-		tr_evs 104 Atk
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 19, HERACROSS, MALE
-		tr_extra GUTS
-		tr_evs 104 Atk
-		tr_moves TACKLE_SCRATCH, LEER, ENDURE, HEADBUTT
-	tr_mon 20, PORYGON
-		tr_extra TRACE
-		tr_evs 104 SAt
-		tr_moves TACKLE_SCRATCH, THUNDER_WAVE_GLARE_STUN_SPORE, PSYBEAM, AGILITY_ROCK_POLISH
-	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 72 SAt, 32 Spe
-		tr_moves LEER, SMOKESCREEN_FLASH, EMBER, QUICK_ATTACK
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, ROCKRUFF, MALE
+		tr_extra KEEN_EYE
+		tr_evs 36 HP, 36 Atk
+		tr_moves ROCK_THROW_VINE_WHIP, TACKLE_SCRATCH, MUD_SLAP_TWIN_BEAM, HONE_CLAWS
+	tr_mon 18, IVYSAUR @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 36 HP, 36 SAt
+		tr_moves ROCK_THROW_VINE_WHIP, ACID, MUD_SLAP_TWIN_BEAM, LEECH_SEED
 	end_trainer
 
-	def_trainer 30, "<RIVAL>"
-	tr_mon 20, JOLTEON, MALE
-		tr_extra VOLT_ABSORB
-		tr_evs 104 SAt
-		tr_moves THUNDERSHOCK, QUICK_ATTACK, BITE, SPARK
-	tr_mon 18, ZUBAT, MALE
+	def_trainer 3, "<RIVAL>" ; Venusaur, team 3
+	tr_mon 15, SANDSHREW, MALE
+		tr_extra SAND_VEIL
+		tr_evs 36 HP, 36 Atk
+		tr_moves MUD_SLAP_TWIN_BEAM, DOUBLE_SLAP_PIN_MISSILE, POISON_STING, DEFENSE_CURL_WITHDRAW_HARDEN
+	tr_mon 16, ZUBAT, MALE
 		tr_extra INNER_FOCUS
-		tr_evs 104 Atk
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 19, HERACROSS, MALE
-		tr_extra GUTS
-		tr_evs 104 Atk
-		tr_moves TACKLE_SCRATCH, LEER, ENDURE, HEADBUTT
-	tr_mon 20, PORYGON
-		tr_extra TRACE
-		tr_evs 104 SAt
-		tr_moves TACKLE_SCRATCH, THUNDER_WAVE_GLARE_STUN_SPORE, PSYBEAM, AGILITY_ROCK_POLISH
-	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 32 Atk, 72 Spe
-		tr_moves LEER, RAGE, WATER_GUN, BITE
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, KRABBY, MALE
+		tr_extra HYPER_CUTTER
+		tr_evs 36 HP, 36 Atk
+		tr_moves AQUA_JET, METAL_CLAW, TACKLE_SCRATCH, LEER
+	tr_mon 18, IVYSAUR @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 36 HP, 36 SAt
+		tr_moves ROCK_THROW_VINE_WHIP, ACID, MUD_SLAP_TWIN_BEAM, LEECH_SEED
 	end_trainer
 
-	def_trainer 31, "<RIVAL>"
-	tr_mon 40, FLAREON, MALE
-if DEF(FAITHFUL)
+	def_trainer 4, "<RIVAL>" ; Meganium, team 1
+	tr_mon 15, GASTLY, MALE
+		tr_extra LEVITATE
+		tr_evs 36 Atk, 36 Spe
+		tr_moves LICK, SING_HYPNOSIS_SPORE, CURSE, DISABLE
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, HOUNDOUR, MALE
 		tr_extra FLASH_FIRE
-else
-		tr_extra FLUFFY
-endc
-		tr_evs 116 HP, 116 Atk
-		tr_moves FLAMETHROWER, QUICK_ATTACK, BITE, TOXIC
-	tr_mon 39, GOLBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 39, HERACROSS, MALE
-		tr_extra GUTS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves POWER_WHIP_WOOD_HAMMER, CLOSE_COMBAT, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, COUNTER
-	tr_mon 41, PORYGON2
-		tr_extra TRACE
-		tr_evs 116 HP, 116 SAt
-		tr_moves THUNDERBOLT, ICE_BEAM, FRESH_SNACK_RECOVER, SHADOW_BALL
-	tr_mon 43, MEGANIUM @ SITRUS_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk, 160 SAt ; Still has some Atk EVs for continuity
-		tr_moves REFLECT, LIGHT_SCREEN, PETAL_DANCE_AEROBLAST, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
-	end_trainer
-
-	def_trainer 32, "<RIVAL>"
-	tr_mon 40, VAPOREON, MALE
-		tr_extra WATER_ABSORB
-		tr_evs 116 HP, 116 SAt
-		tr_moves SURF, ICE_BEAM, SHADOW_BALL, TOXIC
-	tr_mon 39, GOLBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 39, HERACROSS, MALE
-		tr_extra GUTS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves POWER_WHIP_WOOD_HAMMER, CLOSE_COMBAT, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, COUNTER
-	tr_mon 41, PORYGON2
-		tr_extra TRACE
-		tr_evs 116 HP, 116 SAt
-		tr_moves THUNDERBOLT, ICE_BEAM, FRESH_SNACK_RECOVER, SHADOW_BALL
-	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 88 Atk, 72 SAt, 72 Spe
-		tr_moves SMOKESCREEN_FLASH, FLAME_CHARGE_ESPER_WING, DIG_PHANTOM_FORCE_DIVE, SWIFT
-	end_trainer
-
-	def_trainer 33, "<RIVAL>"
-	tr_mon 40, JOLTEON, MALE
-		tr_extra VOLT_ABSORB
-		tr_evs 116 SAt, 116 Spe
-		tr_moves THUNDERBOLT, SHADOW_BALL, SIGNAL_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 39, GOLBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 39, HERACROSS, MALE
-		tr_extra GUTS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves POWER_WHIP_WOOD_HAMMER, CLOSE_COMBAT, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, COUNTER
-	tr_mon 41, PORYGON2
-		tr_extra TRACE
-		tr_evs 116 HP, 116 SAt
-		tr_moves THUNDERBOLT, ICE_BEAM, FRESH_SNACK_RECOVER, SHADOW_BALL
-	tr_mon 43, FERALIGATR @ SITRUS_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 160 Atk, 72 Spe
-		tr_moves SLASH, SURF, CRUNCH, NIGHT_SLASH
-	end_trainer
-
-	def_trainer 34, "<RIVAL>"
-	tr_mon 45, FLAREON @ CHARCOAL, MALE
-if DEF(FAITHFUL)
-		tr_extra FLASH_FIRE
-else
-		tr_extra FLUFFY
-endc
-		tr_evs 144 HP, 144 Atk
-		tr_moves FLARE_BLITZ_WAVE_CRASH, QUICK_ATTACK, BITE, WILL_O_WISP
-	tr_mon 47, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 144 Atk, 144 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 46, HERACROSS @ SILVERPOWDER, MALE
-		tr_extra GUTS
-		tr_evs 144 Atk, 144 Spe
-		tr_moves POWER_WHIP_WOOD_HAMMER, CLOSE_COMBAT, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SWORDS_DANCE
-	tr_mon 46, PORYGON2 @ EVIOLITE
-		tr_extra TRACE
-		tr_evs 144 HP, 144 SAt
-		tr_moves THUNDERBOLT, ICE_BEAM, FRESH_SNACK_RECOVER, SHADOW_BALL
-	tr_mon 49, MEGANIUM @ SITRUS_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 144 HP, 144 SAt
-		tr_moves REFLECT, LIGHT_SCREEN, ENERGY_BALL, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
-	end_trainer
-
-	def_trainer 35, "<RIVAL>"
-	tr_mon 45, VAPOREON @ MYSTIC_WATER, MALE
-		tr_extra WATER_ABSORB
-		tr_evs 144 HP, 144 SAt
-		tr_moves SURF, ICE_BEAM, SHADOW_BALL, TOXIC
-	tr_mon 47, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 144 Atk, 144 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 46, HERACROSS @ SILVERPOWDER, MALE
-		tr_extra GUTS
-		tr_evs 144 Atk, 144 Spe
-		tr_moves POWER_WHIP_WOOD_HAMMER, CLOSE_COMBAT, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SWORDS_DANCE
-	tr_mon 46, PORYGON2 @ EVIOLITE
-		tr_extra TRACE
-		tr_evs 144 HP, 144 SAt
-		tr_moves THUNDERBOLT, ICE_BEAM, FRESH_SNACK_RECOVER, SHADOW_BALL
-	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 144 SAt, 144 Spe
-		tr_moves SMOKESCREEN_FLASH, REVERSAL, DIG_PHANTOM_FORCE_DIVE, FLAMETHROWER
-	end_trainer
-
-	def_trainer 36, "<RIVAL>"
-	tr_mon 45, JOLTEON @ MAGNET, MALE
-		tr_extra VOLT_ABSORB
-		tr_evs 144 SAt, 144 Spe
-		tr_moves THUNDERBOLT, SHADOW_BALL, SIGNAL_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 47, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 144 Atk, 144 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 46, HERACROSS @ SILVERPOWDER, MALE
-		tr_extra GUTS
-		tr_evs 144 Atk, 144 Spe
-		tr_moves POWER_WHIP_WOOD_HAMMER, CLOSE_COMBAT, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SWORDS_DANCE
-	tr_mon 46, PORYGON2 @ EVIOLITE
-		tr_extra TRACE
-		tr_evs 144 HP, 144 SAt
-		tr_moves THUNDERBOLT, ICE_BEAM, FRESH_SNACK_RECOVER, SHADOW_BALL
-	tr_mon 49, FERALIGATR @ SITRUS_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 144 Atk, 144 Spe
-		tr_moves CRUNCH, SURF, SLASH, REVERSAL
-	end_trainer
-
-	def_trainer 37, "<RIVAL>"
-	tr_mon 14, EEVEE, MALE
-		tr_extra GENERALIST
-		tr_evs 72 Atk
-		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
-	tr_mon 16, MURKROW, MALE
-		tr_extra SUPER_LUCK
-		tr_evs 72 Atk
-		tr_moves PECK, MEGA_DRAIN, PURSUIT, HAZE
-	tr_mon 15, WOOPER, MALE | PALDEAN_FORM
-		tr_extra POISON_POINT
-		tr_evs 72 SAt
-		tr_moves POISON_STING, TACKLE_SCRATCH, MUD_SLAP_TWIN_BEAM, TOXIC
+		tr_evs 36 HP, 36 SAt
+		tr_moves BITE, EMBER, SWIFT, LEER
 	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
-		tr_evs 72 Atk
-		tr_moves RAZOR_LEAF, POISONPOWDER_POISON_GAS, HEALINGLIGHT, REFLECT ; No Light Screen
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, TACKLE_SCRATCH, SING_HYPNOSIS_SPORE, HEALINGLIGHT
 	end_trainer
 
-	def_trainer 38, "<RIVAL>"
-	tr_mon 14, EEVEE, MALE
-		tr_extra GENERALIST
-		tr_evs 72 Atk
-		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
-	tr_mon 16, MURKROW, MALE
-		tr_extra SUPER_LUCK
-		tr_evs 72 Atk
-		tr_moves PECK, MEGA_DRAIN, PURSUIT, HAZE
-	tr_mon 15, WOOPER, MALE | PALDEAN_FORM
-		tr_extra POISON_POINT
-		tr_evs 72 SAt
-		tr_moves POISON_STING, TACKLE_SCRATCH, MUD_SLAP_TWIN_BEAM, TOXIC
-	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 72 SAt
-		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN_FLASH, LEER
-	end_trainer
-
-	def_trainer 39, "<RIVAL>"
-	tr_mon 14, EEVEE, MALE
-		tr_extra GENERALIST
-		tr_evs 72 Atk
-		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
-	tr_mon 16, MURKROW, MALE
-		tr_extra SUPER_LUCK
-		tr_evs 72 Atk
-		tr_moves PECK, MEGA_DRAIN, PURSUIT, HAZE
-	tr_mon 15, WOOPER, MALE | PALDEAN_FORM
-		tr_extra POISON_POINT
-		tr_evs 72 SAt
-		tr_moves POISON_STING, TACKLE_SCRATCH, MUD_SLAP_TWIN_BEAM, TOXIC
-	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 72 Spe
-		tr_moves WATER_GUN, RAGE, BITE, LEER
-	end_trainer
-
-	def_trainer 40, "<RIVAL>"
-	tr_mon 20, EEVEE, MALE
-		tr_extra GENERALIST
-		tr_evs 104 Atk
-		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
-	tr_mon 18, MURKROW, MALE
-		tr_extra SUPER_LUCK
-		tr_evs 104 Atk
-		tr_moves PECK, MEGA_DRAIN, PURSUIT, HAZE
-	tr_mon 19, CLODSIRE, MALE
-		tr_extra POISON_POINT
-		tr_evs 104 SAt
-		tr_moves POISON_STING, TOXIC, MUD_SLAP_TWIN_BEAM, HEADBUTT
-	tr_mon 20, KADABRA, MALE
-		tr_extra SYNCHRONIZE
-		tr_evs 104 SAt
-		tr_moves CONFUSION, DISABLE, REFLECT, KNOCK_OFF
-	tr_mon 22, BAYLEEF @ ORAN_BERRY, MALE
+	def_trainer 5, "<RIVAL>" ; Meganium, team 2
+	tr_mon 15, EEVEE, MALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves SWIFT, BITE, DOUBLE_KICK, LEER
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, PINSIR, MALE
+		tr_extra MOLD_BREAKER
+		tr_evs 36 Atk, 36 Spe
+		tr_moves BUG_BITE, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, RAGE, DEFENSE_CURL_WITHDRAW_HARDEN
+	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
-		tr_evs 72 Atk, 32 SAt
-		tr_moves REFLECT, RAZOR_LEAF, POISONPOWDER_POISON_GAS, DISARM_VOICE
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, TACKLE_SCRATCH, SING_HYPNOSIS_SPORE, HEALINGLIGHT
 	end_trainer
 
-	def_trainer 41, "<RIVAL>"
-	tr_mon 20, EEVEE, MALE
-		tr_extra GENERALIST
-		tr_evs 104 Atk
-		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
-	tr_mon 18, MURKROW, MALE
-		tr_extra SUPER_LUCK
-		tr_evs 104 Atk
-		tr_moves PECK, MEGA_DRAIN, PURSUIT, HAZE
-	tr_mon 19, CLODSIRE, MALE
-		tr_extra POISON_POINT
-		tr_evs 104 SAt
-		tr_moves POISON_STING, TOXIC, MUD_SLAP_TWIN_BEAM, HEADBUTT
-	tr_mon 20, KADABRA, MALE
-		tr_extra SYNCHRONIZE
-		tr_evs 104 SAt
-		tr_moves CONFUSION, DISABLE, REFLECT, KNOCK_OFF
-	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 72 SAt, 32 Spe
-		tr_moves LEER, SMOKESCREEN_FLASH, EMBER, QUICK_ATTACK
+	def_trainer 6, "<RIVAL>" ; Meganium, team 3
+	tr_mon 15, RIOLU, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves FEINT_ATTACK, METAL_CLAW, QUICK_ATTACK, BULK_UP
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, LARVITAR, MALE
+		tr_extra GUTS
+		tr_evs 36 HP, 36 Atk
+		tr_moves BITE, RAGE, TACKLE_SCRATCH, LEER
+	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, TACKLE_SCRATCH, SING_HYPNOSIS_SPORE, HEALINGLIGHT
 	end_trainer
 
-	def_trainer 42, "<RIVAL>"
-	tr_mon 20, EEVEE, MALE
-		tr_extra GENERALIST
-		tr_evs 104 Atk
-		tr_moves TACKLE_SCRATCH, GROWL, QUICK_ATTACK, BITE
-	tr_mon 18, MURKROW, MALE
-		tr_extra SUPER_LUCK
-		tr_evs 104 Atk
-		tr_moves PECK, MEGA_DRAIN, PURSUIT, HAZE
-	tr_mon 19, CLODSIRE, MALE
-		tr_extra POISON_POINT
-		tr_evs 104 SAt
-		tr_moves POISON_STING, TOXIC, MUD_SLAP_TWIN_BEAM, HEADBUTT
-	tr_mon 20, KADABRA, MALE
-		tr_extra SYNCHRONIZE
-		tr_evs 104 SAt
-		tr_moves CONFUSION, DISABLE, REFLECT, KNOCK_OFF
-	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 32 Atk, 72 Spe
-		tr_moves LEER, RAGE, WATER_GUN, BITE
-	end_trainer
-
-	def_trainer 43, "<RIVAL>"
-	tr_mon 39, MURKROW, MALE
-		tr_extra SUPER_LUCK
-		tr_evs 116 Atk, 116 Spe
-		tr_moves PURSUIT, FEINT_ATTACK, AERIAL_ACE, DARK_PULSE
-	tr_mon 39, CLODSIRE, MALE
-		tr_extra POISON_POINT
-		tr_evs 116 HP, 116 SAt
-		tr_moves POISON_JAB, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, TOXIC, FRESH_SNACK_RECOVER
-	tr_mon 41, GROWLITHE, MALE | HISUIAN_FORM
+	def_trainer 7, "<RIVAL>" ; Sceptile, team 1
+	tr_mon 15, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves METAL_CLAW, PECK, BITE, ROOST
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, GROWLITHE, MALE
 		tr_extra INTIMIDATE
-		tr_evs 116 Atk, 116 Spe
-		tr_moves FLAMETHROWER, BITE, ROCK_SLIDE, BODY_SLAM
-	tr_mon 41, KADABRA, MALE
-		tr_extra SYNCHRONIZE
-		tr_evs 116 SAt, 116 Spe
-		tr_moves PSYCHIC_M, SHADOW_BALL, DISABLE, FRESH_SNACK_RECOVER
-	tr_mon 43, MEGANIUM @ SITRUS_BERRY, MALE
+		tr_evs 36 HP, 36 Atk
+		tr_moves EMBER, BITE, DOUBLE_KICK, LEER
+	tr_mon 18, GROVYLE @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
-		tr_evs 72 Atk, 160 SAt ; Still has some Atk EVs for continuity
-		tr_moves REFLECT, LIGHT_SCREEN, PETAL_DANCE_AEROBLAST, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+		tr_evs 36 Atk, 36 Spe
+		tr_moves MEGA_DRAIN, PURSUIT, QUICK_ATTACK, LEER
 	end_trainer
 
-	def_trainer 44, "<RIVAL>"
-	tr_mon 39, MURKROW, MALE
-		tr_extra SUPER_LUCK
-		tr_evs 116 Atk, 116 Spe
-		tr_moves PURSUIT, FEINT_ATTACK, AERIAL_ACE, DARK_PULSE
-	tr_mon 39, CLODSIRE, MALE
-		tr_extra POISON_POINT
-		tr_evs 116 HP, 116 SAt
-		tr_moves POISON_JAB, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, TOXIC, FRESH_SNACK_RECOVER
-	tr_mon 41, APPLIN, MALE
-		tr_extra RIPEN
-		tr_evs 116 HP, 116 SAt
-		tr_moves ENERGY_BALL, OVERHEAT_LEAF_DRACO, GROWTH_WORK_UP, SUNNY_DAY
-	tr_mon 41, KADABRA, MALE
-		tr_extra SYNCHRONIZE
-		tr_evs 116 SAt, 116 Spe
-		tr_moves PSYCHIC_M, SHADOW_BALL, DISABLE, FRESH_SNACK_RECOVER
-	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
+	def_trainer 8, "<RIVAL>" ; Sceptile, team 2
+	tr_mon 15, KRABBY, MALE
+		tr_extra HYPER_CUTTER
+		tr_evs 36 HP, 36 Atk
+		tr_moves AQUA_JET, METAL_CLAW, TACKLE_SCRATCH, LEER
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, EEVEE, MALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves SWIFT, BITE, DOUBLE_KICK, LEER
+	tr_mon 18, GROVYLE @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 36 Atk, 36 Spe
+		tr_moves MEGA_DRAIN, PURSUIT, QUICK_ATTACK, LEER
+	end_trainer
+
+	def_trainer 9, "<RIVAL>" ; Sceptile, team 3
+	tr_mon 15, HOUNDOUR, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 36 HP, 36 SAt
+		tr_moves BITE, EMBER, SWIFT, LEER
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, GEODUDE, MALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves ROCK_THROW_VINE_WHIP, MUD_SLAP_TWIN_BEAM, RAPID_SPIN, AGILITY_ROCK_POLISH
+	tr_mon 18, GROVYLE @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 36 Atk, 36 Spe
+		tr_moves MEGA_DRAIN, PURSUIT, QUICK_ATTACK, LEER
+	end_trainer
+
+	def_trainer 10, "<RIVAL>" ; Decidueye, team 1
+	tr_mon 15, LUXIO, MALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves MYSTIC_FIRE, BITE, QUICK_ATTACK, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, GROWLITHE, MALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves EMBER, BITE, DOUBLE_KICK, LEER
+	tr_mon 18, DARTRIX @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, PECK, MEGA_DRAIN, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 11, "<RIVAL>" ; Decidueye, team 2
+	tr_mon 15, HOUNDOUR, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 36 HP, 36 SAt
+		tr_moves BITE, EMBER, SWIFT, LEER
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, GEODUDE, MALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves ROCK_THROW_VINE_WHIP, MUD_SLAP_TWIN_BEAM, RAPID_SPIN, AGILITY_ROCK_POLISH
+	tr_mon 18, DARTRIX @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, PECK, MEGA_DRAIN, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 12, "<RIVAL>" ; Decidueye, team 3
+	tr_mon 15, ZIGZAGOON, MALE
+		tr_extra PICKUP
+		tr_evs 36 HP, 36 Atk
+		tr_moves SNARL, HEADBUTT, LICK, CHARM
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, RIOLU, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves FEINT_ATTACK, METAL_CLAW, QUICK_ATTACK, BULK_UP
+	tr_mon 18, DARTRIX @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, PECK, MEGA_DRAIN, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 13, "<RIVAL>" ; Rillaboom, team 1
+	tr_mon 15, GASTLY, MALE
+		tr_extra LEVITATE
+		tr_evs 36 Atk, 36 Spe
+		tr_moves LICK, SING_HYPNOSIS_SPORE, CURSE, DISABLE
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, GROWLITHE, MALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves EMBER, BITE, DOUBLE_KICK, LEER
+	tr_mon 18, THWACKEY @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 36 Atk, 36 Spe
+		tr_moves RAZOR_LEAF, DOUBLE_KICK, TACKLE_SCRATCH, TAUNT
+	end_trainer
+
+	def_trainer 14, "<RIVAL>" ; Rillaboom, team 2
+	tr_mon 15, LARVITAR, MALE
+		tr_extra GUTS
+		tr_evs 36 HP, 36 Atk
+		tr_moves BITE, RAGE, TACKLE_SCRATCH, LEER
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, FLETCHLING, MALE
+		tr_extra BIG_PECKS
+		tr_evs 36 HP, 36 Atk
+		tr_moves PECK, SWIFT, ROOST, AGILITY_ROCK_POLISH
+	tr_mon 18, THWACKEY @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 36 Atk, 36 Spe
+		tr_moves RAZOR_LEAF, DOUBLE_KICK, TACKLE_SCRATCH, TAUNT
+	end_trainer
+
+	def_trainer 15, "<RIVAL>" ; Rillaboom, team 3
+	tr_mon 15, LUXIO, MALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves MYSTIC_FIRE, BITE, QUICK_ATTACK, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, TENTACOOL, MALE
+		tr_extra CLEAR_BODY
+		tr_evs 36 HP, 36 SAt
+		tr_moves ACID, WATER_PULSE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, POISON_STING
+	tr_mon 18, THWACKEY @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 36 Atk, 36 Spe
+		tr_moves RAZOR_LEAF, DOUBLE_KICK, TACKLE_SCRATCH, TAUNT
+	end_trainer
+
+	def_trainer 16, "<RIVAL>" ; Meowscarada, team 1
+	tr_mon 15, MISDREAVUS, MALE
+		tr_extra LEVITATE
+		tr_evs 36 SAt, 36 Spe
+		tr_moves MEGA_DRAIN, DISARM_VOICE, CONFUSION, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, GROWLITHE, MALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves EMBER, BITE, DOUBLE_KICK, LEER
+	tr_mon 18, FLORAGATO @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 36 Atk, 36 Spe
+		tr_moves SEED_BOMB, BITE, SWIFT, HONE_CLAWS
+	end_trainer
+
+	def_trainer 17, "<RIVAL>" ; Meowscarada, team 2
+	tr_mon 15, KRABBY, MALE
+		tr_extra HYPER_CUTTER
+		tr_evs 36 HP, 36 Atk
+		tr_moves AQUA_JET, METAL_CLAW, TACKLE_SCRATCH, LEER
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves METAL_CLAW, PECK, BITE, ROOST
+	tr_mon 18, FLORAGATO @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 36 Atk, 36 Spe
+		tr_moves SEED_BOMB, BITE, SWIFT, HONE_CLAWS
+	end_trainer
+
+	def_trainer 18, "<RIVAL>" ; Meowscarada, team 3
+	tr_mon 15, POLIWAG, MALE
+		tr_extra WATER_ABSORB
+		tr_evs 36 Atk, 36 Spe
+		tr_moves AQUA_JET, DOUBLE_SLAP_PIN_MISSILE, MUD_SLAP_TWIN_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves ROCK_BLAST, BODY_SLAM, RAGE, DEFENSE_CURL_WITHDRAW_HARDEN
+	tr_mon 18, FLORAGATO @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 36 Atk, 36 Spe
+		tr_moves SEED_BOMB, BITE, SWIFT, HONE_CLAWS
+	end_trainer
+
+	def_trainer 19, "<RIVAL>" ; Charizard, team 1
+	tr_mon 15, GASTLY, MALE
+		tr_extra LEVITATE
+		tr_evs 36 Atk, 36 Spe
+		tr_moves LICK, SING_HYPNOSIS_SPORE, CURSE, DISABLE
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, GEODUDE, MALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves ROCK_THROW_VINE_WHIP, MUD_SLAP_TWIN_BEAM, RAPID_SPIN, AGILITY_ROCK_POLISH
+	tr_mon 18, CHARMELEON @ ORAN_BERRY, MALE
 		tr_extra BLAZE
-		tr_evs 88 Atk, 72 SAt, 72 Spe
-		tr_moves SMOKESCREEN_FLASH, FLAME_CHARGE_ESPER_WING, DIG_PHANTOM_FORCE_DIVE, SWIFT
+		tr_evs 36 SAt, 36 Spe
+		tr_moves EMBER, SWIFT, METAL_CLAW, GROWL
 	end_trainer
 
-	def_trainer 45, "<RIVAL>"
-	tr_mon 39, MURKROW, MALE
-		tr_extra SUPER_LUCK
-		tr_evs 116 Atk, 116 Spe
-		tr_moves PURSUIT, FEINT_ATTACK, AERIAL_ACE, DARK_PULSE
-	tr_mon 39, CLODSIRE, MALE
-		tr_extra POISON_POINT
-		tr_evs 116 HP, 116 SAt
-		tr_moves POISON_JAB, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, TOXIC, FRESH_SNACK_RECOVER
-	tr_mon 41, GRUBBIN, MALE
+	def_trainer 20, "<RIVAL>" ; Charizard, team 2
+	tr_mon 15, LARVITAR, MALE
+		tr_extra GUTS
+		tr_evs 36 HP, 36 Atk
+		tr_moves BITE, RAGE, TACKLE_SCRATCH, LEER
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, BELLSPROUT, MALE
+		tr_extra CHLOROPHYLL
+		tr_evs 36 HP, 36 Atk
+		tr_moves ROCK_THROW_VINE_WHIP, KNOCK_OFF, FIRE_SPIN_INFESTATION, SLEEP_POWDER
+	tr_mon 18, CHARMELEON @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 36 SAt, 36 Spe
+		tr_moves EMBER, SWIFT, METAL_CLAW, GROWL
+	end_trainer
+
+	def_trainer 21, "<RIVAL>" ; Charizard, team 3
+	tr_mon 15, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves ROCK_BLAST, BODY_SLAM, RAGE, DEFENSE_CURL_WITHDRAW_HARDEN
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, ZIGZAGOON, MALE
+		tr_extra PICKUP
+		tr_evs 36 HP, 36 Atk
+		tr_moves SNARL, HEADBUTT, LICK, CHARM
+	tr_mon 18, CHARMELEON @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 36 SAt, 36 Spe
+		tr_moves EMBER, SWIFT, METAL_CLAW, GROWL
+	end_trainer
+
+	def_trainer 22, "<RIVAL>" ; Typhlosion, team 1
+	tr_mon 15, GASTLY, MALE
+		tr_extra LEVITATE
+		tr_evs 36 Atk, 36 Spe
+		tr_moves LICK, SING_HYPNOSIS_SPORE, CURSE, DISABLE
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves ROCK_BLAST, BODY_SLAM, RAGE, DEFENSE_CURL_WITHDRAW_HARDEN
+	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 36 SAt, 36 Spe
+		tr_moves EMBER, SWIFT, LEER, SMOKESCREEN_FLASH
+	end_trainer
+
+	def_trainer 23, "<RIVAL>" ; Typhlosion, team 2
+	tr_mon 15, EEVEE, MALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves SWIFT, BITE, DOUBLE_KICK, LEER
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, PINSIR, MALE
+		tr_extra MOLD_BREAKER
+		tr_evs 36 Atk, 36 Spe
+		tr_moves BUG_BITE, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, RAGE, DEFENSE_CURL_WITHDRAW_HARDEN
+	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 36 SAt, 36 Spe
+		tr_moves EMBER, SWIFT, LEER, SMOKESCREEN_FLASH
+	end_trainer
+
+	def_trainer 24, "<RIVAL>" ; Typhlosion, team 3
+	tr_mon 15, MISDREAVUS, MALE
+		tr_extra LEVITATE
+		tr_evs 36 SAt, 36 Spe
+		tr_moves MEGA_DRAIN, DISARM_VOICE, CONFUSION, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves METAL_CLAW, PECK, BITE, ROOST
+	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 36 SAt, 36 Spe
+		tr_moves EMBER, SWIFT, LEER, SMOKESCREEN_FLASH
+	end_trainer
+
+	def_trainer 25, "<RIVAL>" ; Blaziken, team 1
+	tr_mon 15, GASTLY, MALE
+		tr_extra LEVITATE
+		tr_evs 36 Atk, 36 Spe
+		tr_moves LICK, SING_HYPNOSIS_SPORE, CURSE, DISABLE
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, SPEAROW, MALE
+		tr_extra KEEN_EYE
+		tr_evs 36 HP, 36 Atk
+		tr_moves AERIAL_ACE, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, FEINT_ATTACK, ROOST
+	tr_mon 18, COMBUSKEN @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves EMBER, MUD_SLAP_TWIN_BEAM, PECK, GROWL
+	end_trainer
+
+	def_trainer 26, "<RIVAL>" ; Blaziken, team 2
+	tr_mon 15, WOOPER, MALE | PALDEAN_FORM
+		tr_extra WATER_ABSORB
+		tr_evs 36 HP, 36 Atk
+		tr_moves KARATE_CHOP, MUD_SLAP_TWIN_BEAM, HEADBUTT, LEER
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, EEVEE, MALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves SWIFT, BITE, DOUBLE_KICK, LEER
+	tr_mon 18, COMBUSKEN @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves EMBER, MUD_SLAP_TWIN_BEAM, PECK, GROWL
+	end_trainer
+
+	def_trainer 27, "<RIVAL>" ; Blaziken, team 3
+	tr_mon 15, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves METAL_CLAW, PECK, BITE, ROOST
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, SLOWPOKE, MALE
+		tr_extra OBLIVIOUS
+		tr_evs 36 HP, 36 SAt
+		tr_moves WATER_GUN, CONFUSION, TACKLE_SCRATCH, GROWL
+	tr_mon 18, COMBUSKEN @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves EMBER, MUD_SLAP_TWIN_BEAM, PECK, GROWL
+	end_trainer
+
+	def_trainer 28, "<RIVAL>" ; Delphox, team 1
+	tr_mon 15, EEVEE, MALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves SWIFT, BITE, DOUBLE_KICK, LEER
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, TINKATINK, FEMALE
+		tr_extra MOLD_BREAKER
+		tr_evs 36 HP, 36 Atk
+		tr_moves METAL_CLAW, WING_ATTACK, FEINT_ATTACK, GROWL
+	tr_mon 18, BRAIXEN @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, CONFUSION, WING_ATTACK, GROWTH_WORK_UP
+	end_trainer
+
+	def_trainer 29, "<RIVAL>" ; Delphox, team 2
+	tr_mon 15, POLIWAG, MALE
+		tr_extra WATER_ABSORB
+		tr_evs 36 Atk, 36 Spe
+		tr_moves AQUA_JET, DOUBLE_SLAP_PIN_MISSILE, MUD_SLAP_TWIN_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, TEDDIURSA, MALE
+		tr_extra PICKUP
+		tr_evs 36 HP, 36 Atk
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, FEINT_ATTACK, WING_ATTACK, GROWL
+	tr_mon 18, BRAIXEN @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, CONFUSION, WING_ATTACK, GROWTH_WORK_UP
+	end_trainer
+
+	def_trainer 30, "<RIVAL>" ; Delphox, team 3
+	tr_mon 15, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves METAL_CLAW, PECK, BITE, ROOST
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 15, LUXIO, MALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves MYSTIC_FIRE, BITE, QUICK_ATTACK, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 18, BRAIXEN @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, CONFUSION, WING_ATTACK, GROWTH_WORK_UP
+	end_trainer
+
+	def_trainer 31, "<RIVAL>" ; Incineroar, team 1
+	tr_mon 15, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 36 Atk, 36 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, PURSUIT, ROOST, LEER
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, CLEFAIRY, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 36 HP, 36 SAt
+		tr_moves DISARM_VOICE, TACKLE_SCRATCH, SING_HYPNOSIS_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 18, TORRACAT @ ORAN_BERRY, MALE
+		tr_extra MOXIE
+		tr_evs 36 Atk, 36 Spe
+		tr_moves EMBER, BITE, DOUBLE_KICK, LEER
+	end_trainer
+
+	def_trainer 32, "<RIVAL>" ; Incineroar, team 2
+	tr_mon 15, PHANPY, MALE
+		tr_extra PICKUP
+		tr_evs 36 HP, 36 Atk
+		tr_moves TACKLE_SCRATCH, GROWL, DEFENSE_CURL_WITHDRAW_HARDEN, FORESIGHT
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, SLOWPOKE, MALE
+		tr_extra OBLIVIOUS
+		tr_evs 36 HP, 36 SAt
+		tr_moves WATER_GUN, CONFUSION, TACKLE_SCRATCH, GROWL
+	tr_mon 18, TORRACAT @ ORAN_BERRY, MALE
+		tr_extra MOXIE
+		tr_evs 36 Atk, 36 Spe
+		tr_moves EMBER, BITE, DOUBLE_KICK, LEER
+	end_trainer
+
+	def_trainer 33, "<RIVAL>" ; Incineroar, team 3
+	tr_mon 15, RIOLU, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves FEINT_ATTACK, METAL_CLAW, QUICK_ATTACK, BULK_UP
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 15, LUXIO, MALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves MYSTIC_FIRE, BITE, QUICK_ATTACK, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 18, TORRACAT @ ORAN_BERRY, MALE
+		tr_extra MOXIE
+		tr_evs 36 Atk, 36 Spe
+		tr_moves EMBER, BITE, DOUBLE_KICK, LEER
+	end_trainer
+
+	def_trainer 34, "<RIVAL>" ; Skeledirge, team 1
+	tr_mon 15, NATU, MALE
+		tr_extra SYNCHRONIZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves BUG_BITE, EXTRASENSORY, SWIFT, ROOST
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, BELLSPROUT, MALE
+		tr_extra CHLOROPHYLL
+		tr_evs 36 HP, 36 Atk
+		tr_moves ROCK_THROW_VINE_WHIP, KNOCK_OFF, FIRE_SPIN_INFESTATION, SLEEP_POWDER
+	tr_mon 18, CROCALOR @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, DISARM_VOICE, BITE, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 35, "<RIVAL>" ; Skeledirge, team 2
+	tr_mon 15, GEODUDE, MALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves ROCK_THROW_VINE_WHIP, MUD_SLAP_TWIN_BEAM, RAPID_SPIN, AGILITY_ROCK_POLISH
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, POOCHYENA, MALE
+		tr_extra RUN_AWAY
+		tr_evs 36 HP, 36 Atk
+		tr_moves BITE, TACKLE_SCRATCH, MUD_SLAP_TWIN_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 18, CROCALOR @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, DISARM_VOICE, BITE, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 36, "<RIVAL>" ; Skeledirge, team 3
+	tr_mon 15, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 36 Atk, 36 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, PURSUIT, ROOST, LEER
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, SANDSHREW, MALE
+		tr_extra SAND_VEIL
+		tr_evs 36 HP, 36 Atk
+		tr_moves MUD_SLAP_TWIN_BEAM, DOUBLE_SLAP_PIN_MISSILE, POISON_STING, DEFENSE_CURL_WITHDRAW_HARDEN
+	tr_mon 18, CROCALOR @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, DISARM_VOICE, BITE, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 37, "<RIVAL>" ; Blastoise, team 1
+	tr_mon 15, GASTLY, MALE
+		tr_extra LEVITATE
+		tr_evs 36 Atk, 36 Spe
+		tr_moves LICK, SING_HYPNOSIS_SPORE, CURSE, DISABLE
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, GROWLITHE, MALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves EMBER, BITE, DOUBLE_KICK, LEER
+	tr_mon 18, WARTORTLE @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves AQUA_JET, BITE, TACKLE_SCRATCH, LEER
+	end_trainer
+
+	def_trainer 38, "<RIVAL>" ; Blastoise, team 2
+	tr_mon 15, HOUNDOUR, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 36 HP, 36 SAt
+		tr_moves BITE, EMBER, SWIFT, LEER
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, GEODUDE, MALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves ROCK_THROW_VINE_WHIP, MUD_SLAP_TWIN_BEAM, RAPID_SPIN, AGILITY_ROCK_POLISH
+	tr_mon 18, WARTORTLE @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves AQUA_JET, BITE, TACKLE_SCRATCH, LEER
+	end_trainer
+
+	def_trainer 39, "<RIVAL>" ; Blastoise, team 3
+	tr_mon 15, LUXIO, MALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves MYSTIC_FIRE, BITE, QUICK_ATTACK, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves ROCK_BLAST, BODY_SLAM, RAGE, DEFENSE_CURL_WITHDRAW_HARDEN
+	tr_mon 18, WARTORTLE @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves AQUA_JET, BITE, TACKLE_SCRATCH, LEER
+	end_trainer
+
+	def_trainer 40, "<RIVAL>" ; Feraligatr, team 1
+	tr_mon 15, GASTLY, MALE
+		tr_extra LEVITATE
+		tr_evs 36 Atk, 36 Spe
+		tr_moves LICK, SING_HYPNOSIS_SPORE, CURSE, DISABLE
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, GEODUDE, MALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves ROCK_THROW_VINE_WHIP, MUD_SLAP_TWIN_BEAM, RAPID_SPIN, AGILITY_ROCK_POLISH
+	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves WATER_GUN, ICE_PUNCH_ICE_FANG, BITE, LEER
+	end_trainer
+
+	def_trainer 41, "<RIVAL>" ; Feraligatr, team 2
+	tr_mon 15, EEVEE, MALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves SWIFT, BITE, DOUBLE_KICK, LEER
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 36 Atk, 36 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, PURSUIT, ROOST, LEER
+	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves WATER_GUN, ICE_PUNCH_ICE_FANG, BITE, LEER
+	end_trainer
+
+	def_trainer 42, "<RIVAL>" ; Feraligatr, team 3
+	tr_mon 15, NATU, MALE
+		tr_extra SYNCHRONIZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves BUG_BITE, EXTRASENSORY, SWIFT, ROOST
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, PHANPY, MALE
+		tr_extra PICKUP
+		tr_evs 36 HP, 36 Atk
+		tr_moves TACKLE_SCRATCH, GROWL, DEFENSE_CURL_WITHDRAW_HARDEN, FORESIGHT
+	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves WATER_GUN, ICE_PUNCH_ICE_FANG, BITE, LEER
+	end_trainer
+
+	def_trainer 43, "<RIVAL>" ; Swampert, team 1
+	tr_mon 15, EEVEE, MALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves SWIFT, BITE, DOUBLE_KICK, LEER
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 36 Atk, 36 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, PURSUIT, ROOST, LEER
+	tr_mon 18, MARSHTOMP @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves WATER_GUN, BULLDOZE, ROCK_THROW_VINE_WHIP, GROWL
+	end_trainer
+
+	def_trainer 44, "<RIVAL>" ; Swampert, team 2
+	tr_mon 15, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves METAL_CLAW, PECK, BITE, ROOST
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, HOUNDOUR, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 36 HP, 36 SAt
+		tr_moves BITE, EMBER, SWIFT, LEER
+	tr_mon 18, MARSHTOMP @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves WATER_GUN, BULLDOZE, ROCK_THROW_VINE_WHIP, GROWL
+	end_trainer
+
+	def_trainer 45, "<RIVAL>" ; Swampert, team 3
+	tr_mon 15, BUTTERFREE, MALE
+		tr_extra COMPOUND_EYES
+		tr_evs 36 HP, 36 SAt
+		tr_moves GUST, FIRE_SPIN_INFESTATION, MYSTIC_FIRE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, GASTLY, MALE
+		tr_extra LEVITATE
+		tr_evs 36 Atk, 36 Spe
+		tr_moves LICK, SING_HYPNOSIS_SPORE, CURSE, DISABLE
+	tr_mon 18, MARSHTOMP @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves WATER_GUN, BULLDOZE, ROCK_THROW_VINE_WHIP, GROWL
+	end_trainer
+
+	def_trainer 46, "<RIVAL>" ; Samurott, team 1
+	tr_mon 15, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 36 Atk, 36 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, PURSUIT, ROOST, LEER
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves METAL_CLAW, PECK, BITE, ROOST
+	tr_mon 18, DEWOTT @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves AQUA_JET, BITE, LOW_KICK, LEER
+	end_trainer
+
+	def_trainer 47, "<RIVAL>" ; Samurott, team 2
+	tr_mon 15, VULPIX, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, MEGA_DRAIN, SWIFT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, PHANPY, MALE
+		tr_extra PICKUP
+		tr_evs 36 HP, 36 Atk
+		tr_moves TACKLE_SCRATCH, GROWL, DEFENSE_CURL_WITHDRAW_HARDEN, FORESIGHT
+	tr_mon 18, DEWOTT @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves AQUA_JET, BITE, LOW_KICK, LEER
+	end_trainer
+
+	def_trainer 48, "<RIVAL>" ; Samurott, team 3
+	tr_mon 15, ROCKRUFF, MALE
+		tr_extra KEEN_EYE
+		tr_evs 36 HP, 36 Atk
+		tr_moves ROCK_THROW_VINE_WHIP, TACKLE_SCRATCH, MUD_SLAP_TWIN_BEAM, HONE_CLAWS
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, FLETCHLING, MALE
+		tr_extra BIG_PECKS
+		tr_evs 36 HP, 36 Atk
+		tr_moves PECK, SWIFT, ROOST, AGILITY_ROCK_POLISH
+	tr_mon 18, DEWOTT @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves AQUA_JET, BITE, LOW_KICK, LEER
+	end_trainer
+
+	def_trainer 49, "<RIVAL>" ; Greninja, team 1
+	tr_mon 15, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 36 Atk, 36 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, PURSUIT, ROOST, LEER
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, GROWLITHE, MALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves EMBER, BITE, DOUBLE_KICK, LEER
+	tr_mon 18, FROGADIER @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 36 SAt, 36 Spe
+		tr_moves WATER_PULSE, SWIFT, LICK, GROWL
+	end_trainer
+
+	def_trainer 50, "<RIVAL>" ; Greninja, team 2
+	tr_mon 15, GLIGAR, MALE
+		tr_extra HYPER_CUTTER
+		tr_evs 36 Atk, 36 Spe
+		tr_moves WING_ATTACK, MUD_SLAP_TWIN_BEAM, BUG_BITE, ROOST
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, HOUNDOUR, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 36 HP, 36 SAt
+		tr_moves BITE, EMBER, SWIFT, LEER
+	tr_mon 18, FROGADIER @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 36 SAt, 36 Spe
+		tr_moves WATER_PULSE, SWIFT, LICK, GROWL
+	end_trainer
+
+	def_trainer 51, "<RIVAL>" ; Greninja, team 3
+	tr_mon 15, NATU, MALE
+		tr_extra SYNCHRONIZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves BUG_BITE, EXTRASENSORY, SWIFT, ROOST
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves ROCK_BLAST, BODY_SLAM, RAGE, DEFENSE_CURL_WITHDRAW_HARDEN
+	tr_mon 18, FROGADIER @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 36 SAt, 36 Spe
+		tr_moves WATER_PULSE, SWIFT, LICK, GROWL
+	end_trainer
+
+	def_trainer 52, "<RIVAL>" ; Primarina, team 1
+	tr_mon 15, GASTLY, MALE
+		tr_extra LEVITATE
+		tr_evs 36 Atk, 36 Spe
+		tr_moves LICK, SING_HYPNOSIS_SPORE, CURSE, DISABLE
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, SPEAROW, MALE
+		tr_extra KEEN_EYE
+		tr_evs 36 HP, 36 Atk
+		tr_moves AERIAL_ACE, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, FEINT_ATTACK, ROOST
+	tr_mon 18, BRIONNE @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 SAt
+		tr_moves WATER_GUN, DISARM_VOICE, ICY_WIND, CHARM
+	end_trainer
+
+	def_trainer 53, "<RIVAL>" ; Primarina, team 2
+	tr_mon 15, HOUNDOUR, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 36 HP, 36 SAt
+		tr_moves BITE, EMBER, SWIFT, LEER
+	tr_mon 16, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, EKANS, MALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves KARATE_CHOP, BITE, FIRE_SPIN_INFESTATION, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 18, BRIONNE @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 SAt
+		tr_moves WATER_GUN, DISARM_VOICE, ICY_WIND, CHARM
+	end_trainer
+
+	def_trainer 54, "<RIVAL>" ; Primarina, team 3
+	tr_mon 15, BEEDRILL, MALE
 		tr_extra SWARM
-		tr_evs 116 Atk, 116 Spe
-		tr_moves X_SCISSOR, CRUNCH, MUD_SLAP_TWIN_BEAM, SPARK
-	tr_mon 41, KADABRA, MALE
-		tr_extra SYNCHRONIZE
-		tr_evs 116 SAt, 116 Spe
-		tr_moves PSYCHIC_M, SHADOW_BALL, DISABLE, FRESH_SNACK_RECOVER
-	tr_mon 43, FERALIGATR @ SITRUS_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 160 Atk, 72 Spe
-		tr_moves SLASH, SURF, CRUNCH, NIGHT_SLASH
-	end_trainer
-
-	def_trainer 46, "<RIVAL>"
-	tr_mon 47, HONCHKROW @ BLACKGLASSES, MALE
-		tr_extra SUPER_LUCK
-		tr_evs 144 Atk, 144 Spe
-		tr_moves BRAVE_BIRD, SUCKER_PUNCH, DARK_PULSE, PURSUIT
-	tr_mon 46, CLODSIRE @ BLACK_SLUDGE, MALE
-		tr_extra POISON_POINT
-		tr_evs 144 HP, 144 SAt
-		tr_moves POISON_JAB, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, TOXIC, FRESH_SNACK_RECOVER
-	tr_mon 46, ARCANINE @ CHARCOAL, MALE | HISUIAN_FORM
-		tr_extra INTIMIDATE
-		tr_evs 144 Atk, 144 Spe
-		tr_moves FLAMETHROWER, ROCK_SLIDE, EXTREMESPEED, CRUNCH
-	tr_mon 46, KADABRA @ TWISTEDSPOON, MALE
-		tr_extra SYNCHRONIZE
-		tr_evs 144 SAt, 144 Spe
-		tr_moves PSYCHIC_M, SHADOW_BALL, DISABLE, FRESH_SNACK_RECOVER
-	tr_mon 49, MEGANIUM @ SITRUS_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 144 HP, 144 SAt
-		tr_moves REFLECT, LIGHT_SCREEN, ENERGY_BALL, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
-	end_trainer
-
-	def_trainer 47, "<RIVAL>"
-	tr_mon 47, HONCHKROW @ BLACKGLASSES, MALE
-		tr_extra SUPER_LUCK
-		tr_evs 144 Atk, 144 Spe
-		tr_moves BRAVE_BIRD, SUCKER_PUNCH, DARK_PULSE, PURSUIT
-	tr_mon 46, CLODSIRE @ BLACK_SLUDGE, MALE
-		tr_extra POISON_POINT
-		tr_evs 144 HP, 144 SAt
-		tr_moves POISON_JAB, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, TOXIC, FRESH_SNACK_RECOVER
-	tr_mon 46, FLAPPLE @ SITRUS_BERRY, MALE
-		tr_extra RIPEN
-		tr_evs 144 HP, 144 Atk
-		tr_moves BONEMERANG_DRAGON_DARTS, DRAGON_PULSE_POLLEN_PUFF, ACROBATICS, ACID
-	tr_mon 46, KADABRA @ TWISTEDSPOON, MALE
-		tr_extra SYNCHRONIZE
-		tr_evs 144 SAt, 144 Spe
-		tr_moves PSYCHIC_M, SHADOW_BALL, DISABLE, FRESH_SNACK_RECOVER
-	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 144 SAt, 144 Spe
-		tr_moves SMOKESCREEN_FLASH, REVERSAL, DIG_PHANTOM_FORCE_DIVE, FLAMETHROWER
-	end_trainer
-
-	def_trainer 48, "<RIVAL>"
-	tr_mon 47, HONCHKROW @ BLACKGLASSES, MALE
-		tr_extra SUPER_LUCK
-		tr_evs 144 Atk, 144 Spe
-		tr_moves BRAVE_BIRD, SUCKER_PUNCH, DARK_PULSE, PURSUIT
-	tr_mon 46, CLODSIRE @ BLACK_SLUDGE, MALE
-		tr_extra POISON_POINT
-		tr_evs 144 HP, 144 SAt
-		tr_moves POISON_JAB, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, TOXIC, FRESH_SNACK_RECOVER
-	tr_mon 46, VIKAVOLT @ MAGNET
-		tr_extra LEVITATE
-		tr_evs 144 SAt, 144 Spe
-		tr_moves BUG_BUZZ, THUNDERBOLT, ENERGY_BALL, VOLT_SWITCH
-	tr_mon 46, KADABRA @ TWISTEDSPOON, MALE
-		tr_extra SYNCHRONIZE
-		tr_evs 144 SAt, 144 Spe
-		tr_moves PSYCHIC_M, SHADOW_BALL, DISABLE, FRESH_SNACK_RECOVER
-	tr_mon 49, FERALIGATR @ SITRUS_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 144 Atk, 144 Spe
-		tr_moves CRUNCH, SURF, SLASH, REVERSAL
-	end_trainer
-
-	def_trainer 49, "<RIVAL>"
-	tr_mon 14, BUTTERFREE, MALE
-		tr_extra COMPOUND_EYES
-		tr_evs 72 SAt
-		tr_moves CONFUSION, SLEEP_POWDER, THUNDER_WAVE_GLARE_STUN_SPORE, GUST
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_STING, U_TURN, RAGE, ROOST
 	tr_mon 16, ZUBAT, MALE
 		tr_extra INNER_FOCUS
-		tr_evs 72 Atk
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 15, GASTLY, MALE
-		tr_extra LEVITATE
-		tr_evs 72 SAt
-		tr_moves LICK, DISABLE, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk
-		tr_moves RAZOR_LEAF, POISONPOWDER_POISON_GAS, HEALINGLIGHT, REFLECT ; No Light Screen
-	end_trainer
-
-	def_trainer 50, "<RIVAL>"
-	tr_mon 14, BUTTERFREE, MALE
-		tr_extra COMPOUND_EYES
-		tr_evs 72 SAt
-		tr_moves CONFUSION, SLEEP_POWDER, THUNDER_WAVE_GLARE_STUN_SPORE, GUST
-	tr_mon 16, ZUBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 72 Atk
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 15, GASTLY, MALE
-		tr_extra LEVITATE
-		tr_evs 72 SAt
-		tr_moves LICK, DISABLE, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 72 SAt
-		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN_FLASH, LEER
-	end_trainer
-
-	def_trainer 51, "<RIVAL>"
-	tr_mon 14, BUTTERFREE, MALE
-		tr_extra COMPOUND_EYES
-		tr_evs 72 SAt
-		tr_moves CONFUSION, SLEEP_POWDER, THUNDER_WAVE_GLARE_STUN_SPORE, GUST
-	tr_mon 16, ZUBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 72 Atk
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 15, GASTLY, MALE
-		tr_extra LEVITATE
-		tr_evs 72 SAt
-		tr_moves LICK, DISABLE, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
+		tr_evs 36 HP, 36 Atk
+		tr_moves POISON_FANG, GUST, BITE, ROOST
+	tr_mon 14, TRAPINCH, MALE
+		tr_extra HYPER_CUTTER
+		tr_evs 36 HP, 36 Atk
+		tr_moves BULLDOZE, ROCK_SLIDE, BITE, FEINT_ATTACK
+	tr_mon 18, BRIONNE @ ORAN_BERRY, MALE
 		tr_extra TORRENT
-		tr_evs 72 Spe
-		tr_moves WATER_GUN, RAGE, BITE, LEER
+		tr_evs 36 HP, 36 SAt
+		tr_moves WATER_GUN, DISARM_VOICE, ICY_WIND, CHARM
 	end_trainer
 
-	def_trainer 52, "<RIVAL>"
-	tr_mon 20, HAUNTER, MALE
-		tr_extra LEVITATE
-		tr_evs 104 SAt
-		tr_moves LICK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 18, MAGNEMITE
-		tr_extra MAGNET_PULL
-		tr_evs 104 SAt
-		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 19, DROWZEE, MALE
-		tr_extra INSOMNIA
-		tr_evs 104 SAt
-		tr_moves SING_HYPNOSIS_SPORE, CONFUSION, HEADBUTT, LOW_KICK
+; Burned Tower
+
+	def_trainer 55, "<RIVAL>" ; Venusaur, team 1
+	tr_mon 20, HOUNDOUR, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 52 HP, 52 SAt
+		tr_moves SNARL, EMBER, SWIFT, TAUNT
 	tr_mon 20, ZUBAT, MALE
 		tr_extra INNER_FOCUS
-		tr_evs 104 Atk
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_BLAST, DIG_PHANTOM_FORCE_DIVE, RAGE, AGILITY_ROCK_POLISH
+	tr_mon 19, PSYDUCK, MALE
+		tr_extra DAMP
+		tr_evs 52 HP, 52 SAt
+		tr_moves WATER_PULSE, CONFUSION, DIG_PHANTOM_FORCE_DIVE, LIGHT_SCREEN
+	tr_mon 22, IVYSAUR @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 52 HP, 52 SAt
+		tr_moves RAZOR_LEAF, ACID, MUD_SLAP_TWIN_BEAM, LEECH_SEED
+	end_trainer
+
+	def_trainer 56, "<RIVAL>" ; Venusaur, team 2
+	tr_mon 20, POLIWAG, MALE
+		tr_extra WATER_ABSORB
+		tr_evs 52 Atk, 52 Spe
+		tr_moves AQUA_JET, DOUBLE_SLAP_PIN_MISSILE, DIG_PHANTOM_FORCE_DIVE, SING_HYPNOSIS_SPORE
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, ROCKRUFF, MALE
+		tr_extra KEEN_EYE
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_THROW_VINE_WHIP, BITE, DIG_PHANTOM_FORCE_DIVE, HONE_CLAWS
+	tr_mon 19, EEVEE, MALE
+		tr_extra ADAPTABILITY
+		tr_evs 52 HP, 52 Atk
+		tr_moves HEADBUTT, MEGA_DRAIN, BITE, LEER
+	tr_mon 22, IVYSAUR @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 52 HP, 52 SAt
+		tr_moves RAZOR_LEAF, ACID, MUD_SLAP_TWIN_BEAM, LEECH_SEED
+	end_trainer
+
+	def_trainer 57, "<RIVAL>" ; Venusaur, team 3
+	tr_mon 20, SANDSHREW, MALE
+		tr_extra SAND_VEIL
+		tr_evs 52 HP, 52 Atk
+		tr_moves DIG_PHANTOM_FORCE_DIVE, DOUBLE_SLAP_PIN_MISSILE, CUT, HONE_CLAWS
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, KRABBY, MALE
+		tr_extra HYPER_CUTTER
+		tr_evs 52 HP, 52 Atk
+		tr_moves AQUA_JET, CUT, DIG_PHANTOM_FORCE_DIVE, HONE_CLAWS
+	tr_mon 19, PAWNIARD, MALE
+		tr_extra DEFIANT
+		tr_evs 52 HP, 52 Atk
+		tr_moves CUT, SNARL, DIG_PHANTOM_FORCE_DIVE, HONE_CLAWS
+	tr_mon 22, IVYSAUR @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 52 HP, 52 SAt
+		tr_moves RAZOR_LEAF, ACID, MUD_SLAP_TWIN_BEAM, LEECH_SEED
+	end_trainer
+
+	def_trainer 58, "<RIVAL>" ; Meganium, team 1
+	tr_mon 20, GASTLY, MALE
+		tr_extra LEVITATE
+		tr_evs 52 SAt, 52 Spe
+		tr_moves LICK, FIRE_SPIN_INFESTATION, SING_HYPNOSIS_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, HOUNDOUR, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 52 HP, 52 SAt
+		tr_moves SNARL, EMBER, SWIFT, TAUNT
+	tr_mon 19, KADABRA, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 52 Atk, 52 Spe
+		tr_moves CONFUSION, DIG_PHANTOM_FORCE_DIVE, HEADBUTT, REFLECT
 	tr_mon 22, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
-		tr_evs 72 Atk, 32 SAt
-		tr_moves REFLECT, RAZOR_LEAF, POISONPOWDER_POISON_GAS, DISARM_VOICE
+		tr_evs 52 HP, 52 Atk
+		tr_moves RAZOR_LEAF, DISARM_VOICE, CUT, SING_HYPNOSIS_SPORE
 	end_trainer
 
-	def_trainer 53, "<RIVAL>"
-	tr_mon 20, HAUNTER, MALE
-		tr_extra LEVITATE
-		tr_evs 104 SAt
-		tr_moves LICK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 18, MAGNEMITE
-		tr_extra MAGNET_PULL
-		tr_evs 104 SAt
-		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 19, DROWZEE, MALE
-		tr_extra INSOMNIA
-		tr_evs 104 SAt
-		tr_moves SING_HYPNOSIS_SPORE, CONFUSION, HEADBUTT, LOW_KICK
+	def_trainer 59, "<RIVAL>" ; Meganium, team 2
+	tr_mon 20, EEVEE, MALE
+		tr_extra ADAPTABILITY
+		tr_evs 52 HP, 52 Atk
+		tr_moves HEADBUTT, MEGA_DRAIN, BITE, LEER
 	tr_mon 20, ZUBAT, MALE
 		tr_extra INNER_FOCUS
-		tr_evs 104 Atk
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 72 SAt, 32 Spe
-		tr_moves LEER, SMOKESCREEN_FLASH, EMBER, QUICK_ATTACK
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, PINSIR, MALE
+		tr_extra MOLD_BREAKER
+		tr_evs 52 Atk, 52 Spe
+		tr_moves BUG_BITE, CUT, RAGE, DEFENSE_CURL_WITHDRAW_HARDEN
+	tr_mon 19, PORYGON, GENDERLESS
+		tr_extra TRACE
+		tr_evs 52 HP, 52 SAt
+		tr_moves SWIFT, PSYBEAM, FRESH_SNACK_RECOVER, AGILITY_ROCK_POLISH
+	tr_mon 22, BAYLEEF @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 52 HP, 52 Atk
+		tr_moves RAZOR_LEAF, DISARM_VOICE, CUT, SING_HYPNOSIS_SPORE
 	end_trainer
 
-	def_trainer 54, "<RIVAL>"
-	tr_mon 20, HAUNTER, MALE
-		tr_extra LEVITATE
-		tr_evs 104 SAt
-		tr_moves LICK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 18, MAGNEMITE
-		tr_extra MAGNET_PULL
-		tr_evs 104 SAt
-		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 19, DROWZEE, MALE
-		tr_extra INSOMNIA
-		tr_evs 104 SAt
-		tr_moves SING_HYPNOSIS_SPORE, CONFUSION, HEADBUTT, LOW_KICK
+	def_trainer 60, "<RIVAL>" ; Meganium, team 3
+	tr_mon 20, RIOLU, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves FEINT_ATTACK, DIG_PHANTOM_FORCE_DIVE, METAL_CLAW, BULK_UP
 	tr_mon 20, ZUBAT, MALE
 		tr_extra INNER_FOCUS
-		tr_evs 104 Atk
-		tr_moves GUST, BITE, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 32 Atk, 72 Spe
-		tr_moves LEER, RAGE, WATER_GUN, BITE
-	end_trainer
-
-	def_trainer 55, "<RIVAL>"
-	tr_mon 40, HAUNTER, MALE
-		tr_extra LEVITATE
-		tr_evs 116 SAt, 116 Spe
-		tr_moves PAIN_SPLIT, MEAN_LOOK_SPIDER_WEB, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SHADOW_BALL
-	tr_mon 39, BUTTERFREE, MALE
-		tr_extra COMPOUND_EYES
-		tr_evs 116 SAt, 116 Spe
-		tr_moves CONFUSION, SLEEP_POWDER, BUG_BUZZ, GIGA_DRAIN_PARABOLIC_CHARGE
-	tr_mon 39, GOLBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 41, TAUROS, MALE
-		tr_extra INTIMIDATE
-		tr_evs 116 Atk, 116 Spe
-		tr_moves BODY_SLAM, BULLDOZE, ZEN_HEADBUTT, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	tr_mon 43, MEGANIUM @ SITRUS_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk, 160 SAt ; Still has some Atk EVs for continuity
-		tr_moves REFLECT, LIGHT_SCREEN, PETAL_DANCE_AEROBLAST, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
-	end_trainer
-
-	def_trainer 56, "<RIVAL>"
-	tr_mon 40, HAUNTER, MALE
-		tr_extra LEVITATE
-		tr_evs 116 SAt, 116 Spe
-		tr_moves PAIN_SPLIT, MEAN_LOOK_SPIDER_WEB, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SHADOW_BALL
-	tr_mon 39, BUTTERFREE, MALE
-		tr_extra COMPOUND_EYES
-		tr_evs 116 SAt, 116 Spe
-		tr_moves CONFUSION, SLEEP_POWDER, BUG_BUZZ, GIGA_DRAIN_PARABOLIC_CHARGE
-	tr_mon 39, GOLBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 41, TAUROS, MALE
-		tr_extra INTIMIDATE
-		tr_evs 116 Atk, 116 Spe
-		tr_moves BODY_SLAM, BULLDOZE, ZEN_HEADBUTT, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 88 Atk, 72 SAt, 72 Spe
-		tr_moves SMOKESCREEN_FLASH, FLAME_CHARGE_ESPER_WING, DIG_PHANTOM_FORCE_DIVE, SWIFT
-	end_trainer
-
-	def_trainer 57, "<RIVAL>"
-	tr_mon 40, HAUNTER, MALE
-		tr_extra LEVITATE
-		tr_evs 116 SAt, 116 Spe
-		tr_moves PAIN_SPLIT, MEAN_LOOK_SPIDER_WEB, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SHADOW_BALL
-	tr_mon 39, BUTTERFREE, MALE
-		tr_extra COMPOUND_EYES
-		tr_evs 116 SAt, 116 Spe
-		tr_moves CONFUSION, SLEEP_POWDER, BUG_BUZZ, GIGA_DRAIN_PARABOLIC_CHARGE
-	tr_mon 39, GOLBAT, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 41, TAUROS, MALE
-		tr_extra INTIMIDATE
-		tr_evs 116 Atk, 116 Spe
-		tr_moves BODY_SLAM, BULLDOZE, ZEN_HEADBUTT, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	tr_mon 43, FERALIGATR @ SITRUS_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 160 Atk, 72 Spe
-		tr_moves SLASH, SURF, CRUNCH, NIGHT_SLASH
-	end_trainer
-
-	def_trainer 58, "<RIVAL>"
-	tr_mon 45, HAUNTER @ SPELL_TAG, MALE
-		tr_extra LEVITATE
-		tr_evs 144 SAt, 144 Spe
-		tr_moves PAIN_SPLIT, MEAN_LOOK_SPIDER_WEB, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SHADOW_BALL
-	tr_mon 47, BUTTERFREE @ SILVERPOWDER, MALE
-		tr_extra COMPOUND_EYES
-		tr_evs 144 SAt, 144 Spe
-		tr_moves PSYCHIC_M, BUG_BUZZ, SLEEP_POWDER, GIGA_DRAIN_PARABOLIC_CHARGE
-	tr_mon 46, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 144 Atk, 144 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 46, TAUROS @ SILK_SCARF, MALE
-		tr_extra INTIMIDATE
-		tr_evs 144 Atk, 144 Spe
-		tr_moves BODY_SLAM, BULLDOZE, ROCK_SLIDE, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	tr_mon 49, MEGANIUM @ SITRUS_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 144 HP, 144 SAt
-		tr_moves REFLECT, LIGHT_SCREEN, ENERGY_BALL, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
-	end_trainer
-
-	def_trainer 59, "<RIVAL>"
-	tr_mon 45, HAUNTER @ SPELL_TAG, MALE
-		tr_extra LEVITATE
-		tr_evs 144 SAt, 144 Spe
-		tr_moves PAIN_SPLIT, MEAN_LOOK_SPIDER_WEB, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SHADOW_BALL
-	tr_mon 47, BUTTERFREE @ SILVERPOWDER, MALE
-		tr_extra COMPOUND_EYES
-		tr_evs 144 SAt, 144 Spe
-		tr_moves PSYCHIC_M, BUG_BUZZ, SLEEP_POWDER, GIGA_DRAIN_PARABOLIC_CHARGE
-	tr_mon 46, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 144 Atk, 144 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 46, TAUROS @ SILK_SCARF, MALE
-		tr_extra INTIMIDATE
-		tr_evs 144 Atk, 144 Spe
-		tr_moves BODY_SLAM, BULLDOZE, ROCK_SLIDE, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 144 SAt, 144 Spe
-		tr_moves SMOKESCREEN_FLASH, REVERSAL, DIG_PHANTOM_FORCE_DIVE, FLAMETHROWER
-	end_trainer
-
-	def_trainer 60, "<RIVAL>"
-	tr_mon 45, HAUNTER @ SPELL_TAG, MALE
-		tr_extra LEVITATE
-		tr_evs 144 SAt, 144 Spe
-		tr_moves PAIN_SPLIT, MEAN_LOOK_SPIDER_WEB, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SHADOW_BALL
-	tr_mon 47, BUTTERFREE @ SILVERPOWDER, MALE
-		tr_extra COMPOUND_EYES
-		tr_evs 144 SAt, 144 Spe
-		tr_moves PSYCHIC_M, BUG_BUZZ, SLEEP_POWDER, GIGA_DRAIN_PARABOLIC_CHARGE
-	tr_mon 46, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 144 Atk, 144 Spe
-		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon 46, TAUROS @ SILK_SCARF, MALE
-		tr_extra INTIMIDATE
-		tr_evs 144 Atk, 144 Spe
-		tr_moves BODY_SLAM, BULLDOZE, ROCK_SLIDE, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	tr_mon 49, FERALIGATR @ SITRUS_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 144 Atk, 144 Spe
-		tr_moves CRUNCH, SURF, SLASH, REVERSAL
-	end_trainer
-
-	def_trainer 61, "<RIVAL>"
-	tr_mon 14, NATU, MALE
-		tr_extra EARLY_BIRD
-		tr_evs 72 SAt
-		tr_moves PECK, SEISMIC_TOSS_NIGHT_SHADE, SING_HYPNOSIS_SPORE, EXTRASENSORY
-	tr_mon 16, VENONAT, MALE
-		tr_extra COMPOUND_EYES
-		tr_evs 72 SAt
-		tr_moves TACKLE_SCRATCH, DISABLE, CONFUSION, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 15, RATTATA, MALE | ALOLAN_FORM
-		tr_extra GLUTTONY
-		tr_evs 72 Atk
-		tr_moves BITE, LEER, QUICK_ATTACK, FEINT_ATTACK
-	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk
-		tr_moves RAZOR_LEAF, POISONPOWDER_POISON_GAS, HEALINGLIGHT, REFLECT ; No Light Screen
-	end_trainer
-
-	def_trainer 62, "<RIVAL>"
-	tr_mon 14, NATU, MALE
-		tr_extra EARLY_BIRD
-		tr_evs 72 SAt
-		tr_moves PECK, SEISMIC_TOSS_NIGHT_SHADE, SING_HYPNOSIS_SPORE, EXTRASENSORY
-	tr_mon 16, VENONAT, MALE
-		tr_extra COMPOUND_EYES
-		tr_evs 72 SAt
-		tr_moves TACKLE_SCRATCH, DISABLE, CONFUSION, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 15, RATTATA, MALE | ALOLAN_FORM
-		tr_extra GLUTTONY
-		tr_evs 72 Atk
-		tr_moves BITE, LEER, QUICK_ATTACK, FEINT_ATTACK
-	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 72 SAt
-		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN_FLASH, LEER
-	end_trainer
-
-	def_trainer 63, "<RIVAL>"
-	tr_mon 14, NATU, MALE
-		tr_extra EARLY_BIRD
-		tr_evs 72 SAt
-		tr_moves PECK, SEISMIC_TOSS_NIGHT_SHADE, SING_HYPNOSIS_SPORE, EXTRASENSORY
-	tr_mon 16, VENONAT, MALE
-		tr_extra COMPOUND_EYES
-		tr_evs 72 SAt
-		tr_moves TACKLE_SCRATCH, DISABLE, CONFUSION, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 15, RATTATA, MALE | ALOLAN_FORM
-		tr_extra GLUTTONY
-		tr_evs 72 Atk
-		tr_moves BITE, LEER, QUICK_ATTACK, FEINT_ATTACK
-	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 72 Spe
-		tr_moves WATER_GUN, RAGE, BITE, LEER
-	end_trainer
-
-	def_trainer 64, "<RIVAL>"
-	tr_mon 20, NATU, MALE
-		tr_extra EARLY_BIRD
-		tr_evs 104 SAt
-		tr_moves PECK, SEISMIC_TOSS_NIGHT_SHADE, SING_HYPNOSIS_SPORE, EXTRASENSORY
-	tr_mon 18, VENOMOTH, MALE
-		tr_extra SHIELD_DUST
-		tr_evs 104 SAt
-		tr_moves CONFUSION, POISONPOWDER_POISON_GAS, PSYBEAM, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 19, MAGNEMITE
-		tr_extra MAGNET_PULL
-		tr_evs 104 SAt
-		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, OCTAZOOKA_MIRROR_SHOT, THUNDER_WAVE_GLARE_STUN_SPORE
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, LARVITAR, MALE
+		tr_extra GUTS
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_SLIDE, DIG_PHANTOM_FORCE_DIVE, BITE, LEER
 	tr_mon 20, GYARADOS, MALE
 		tr_extra INTIMIDATE
-		tr_evs 104 Atk
-		tr_moves WATERFALL, BITE, THRASH, DRAGON_RAGE
+		tr_evs 52 Atk, 52 Spe
+		tr_moves WATERFALL, BITE, WRAP, DRAGON_RAGE
 	tr_mon 22, BAYLEEF @ ORAN_BERRY, MALE
 		tr_extra OVERGROW
-		tr_evs 72 Atk, 32 SAt
-		tr_moves REFLECT, RAZOR_LEAF, POISONPOWDER_POISON_GAS, DISARM_VOICE
+		tr_evs 52 HP, 52 Atk
+		tr_moves RAZOR_LEAF, DISARM_VOICE, CUT, SING_HYPNOSIS_SPORE
 	end_trainer
 
-	def_trainer 65, "<RIVAL>"
-	tr_mon 20, NATU, MALE
-		tr_extra EARLY_BIRD
-		tr_evs 104 SAt
-		tr_moves PECK, SEISMIC_TOSS_NIGHT_SHADE, SING_HYPNOSIS_SPORE, EXTRASENSORY
-	tr_mon 18, VENOMOTH, MALE
-		tr_extra SHIELD_DUST
-		tr_evs 104 SAt
-		tr_moves CONFUSION, POISONPOWDER_POISON_GAS, PSYBEAM, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 19, MAGNEMITE
-		tr_extra MAGNET_PULL
-		tr_evs 104 SAt
-		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, OCTAZOOKA_MIRROR_SHOT, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 20, WEEPINBELL, MALE
+	def_trainer 61, "<RIVAL>" ; Sceptile, team 1
+	tr_mon 20, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves CUT, BUG_BITE, BITE, ROOST
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, GROWLITHE, MALE
+		tr_extra INTIMIDATE
+		tr_evs 52 HP, 52 Atk
+		tr_moves FIRE_SPIN_INFESTATION, BITE, DOUBLE_KICK, LEER
+	tr_mon 19, DROWZEE, MALE
+		tr_extra INSOMNIA
+		tr_evs 52 HP, 52 Atk
+		tr_moves CONFUSION, LOW_KICK, FLAME_CHARGE_ESPER_WING, SING_HYPNOSIS_SPORE
+	tr_mon 22, GROVYLE @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 52 Atk, 52 Spe
+		tr_moves GIGA_DRAIN_PARABOLIC_CHARGE, CUT, DIG_PHANTOM_FORCE_DIVE, LEER
+	end_trainer
+
+	def_trainer 62, "<RIVAL>" ; Sceptile, team 2
+	tr_mon 20, KRABBY, MALE
+		tr_extra HYPER_CUTTER
+		tr_evs 52 HP, 52 Atk
+		tr_moves AQUA_JET, CUT, DIG_PHANTOM_FORCE_DIVE, HONE_CLAWS
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, EEVEE, MALE
+		tr_extra ADAPTABILITY
+		tr_evs 52 HP, 52 Atk
+		tr_moves HEADBUTT, MEGA_DRAIN, BITE, LEER
+	tr_mon 19, NIDORINO, MALE
+		tr_extra POISON_POINT
+		tr_evs 52 HP, 52 Atk
+		tr_moves KARATE_CHOP, CUT, DOUBLE_KICK, HONE_CLAWS
+	tr_mon 22, GROVYLE @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 52 Atk, 52 Spe
+		tr_moves GIGA_DRAIN_PARABOLIC_CHARGE, CUT, DIG_PHANTOM_FORCE_DIVE, LEER
+	end_trainer
+
+	def_trainer 63, "<RIVAL>" ; Sceptile, team 3
+	tr_mon 20, HOUNDOUR, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 52 HP, 52 SAt
+		tr_moves SNARL, EMBER, SWIFT, TAUNT
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, GEODUDE, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_THROW_VINE_WHIP, DIG_PHANTOM_FORCE_DIVE, RAPID_SPIN, AGILITY_ROCK_POLISH
+	tr_mon 19, AIPOM, MALE
+		tr_extra RUN_AWAY
+		tr_evs 52 Atk, 52 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, U_TURN, CUT, HONE_CLAWS
+	tr_mon 22, GROVYLE @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 52 Atk, 52 Spe
+		tr_moves GIGA_DRAIN_PARABOLIC_CHARGE, CUT, DIG_PHANTOM_FORCE_DIVE, LEER
+	end_trainer
+
+	def_trainer 64, "<RIVAL>" ; Decidueye, team 1
+	tr_mon 20, LUXIO, MALE
+		tr_extra INTIMIDATE
+		tr_evs 52 HP, 52 Atk
+		tr_moves SPARK, BITE, DIG_PHANTOM_FORCE_DIVE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, GROWLITHE, MALE
+		tr_extra INTIMIDATE
+		tr_evs 52 HP, 52 Atk
+		tr_moves FIRE_SPIN_INFESTATION, BITE, DOUBLE_KICK, LEER
+	tr_mon 19, PINSIR, MALE
+		tr_extra MOLD_BREAKER
+		tr_evs 52 Atk, 52 Spe
+		tr_moves BUG_BITE, CUT, RAGE, DEFENSE_CURL_WITHDRAW_HARDEN
+	tr_mon 22, DARTRIX @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 52 HP, 52 Atk
+		tr_moves RAZOR_LEAF, AERIAL_ACE, PSYCHO_CUT, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 65, "<RIVAL>" ; Decidueye, team 2
+	tr_mon 20, HOUNDOUR, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 52 HP, 52 SAt
+		tr_moves SNARL, EMBER, SWIFT, TAUNT
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, GEODUDE, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_THROW_VINE_WHIP, DIG_PHANTOM_FORCE_DIVE, RAPID_SPIN, AGILITY_ROCK_POLISH
+	tr_mon 19, PSYDUCK, MALE
+		tr_extra DAMP
+		tr_evs 52 HP, 52 SAt
+		tr_moves WATER_PULSE, CONFUSION, DIG_PHANTOM_FORCE_DIVE, LIGHT_SCREEN
+	tr_mon 22, DARTRIX @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 52 HP, 52 Atk
+		tr_moves RAZOR_LEAF, AERIAL_ACE, PSYCHO_CUT, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 66, "<RIVAL>" ; Decidueye, team 3
+	tr_mon 20, LINOONE, MALE
+		tr_extra PICKUP
+		tr_evs 52 Atk, 52 Spe
+		tr_moves NIGHT_SLASH, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, DOUBLE_SLAP_PIN_MISSILE, HONE_CLAWS
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, RIOLU, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves FEINT_ATTACK, DIG_PHANTOM_FORCE_DIVE, METAL_CLAW, BULK_UP
+	tr_mon 19, TRAPINCH, MALE
+		tr_extra HYPER_CUTTER
+		tr_evs 52 HP, 52 Atk
+		tr_moves BULLDOZE, ROCK_SLIDE, BITE, DIG_PHANTOM_FORCE_DIVE
+	tr_mon 22, DARTRIX @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 52 HP, 52 Atk
+		tr_moves RAZOR_LEAF, AERIAL_ACE, PSYCHO_CUT, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 67, "<RIVAL>" ; Rillaboom, team 1
+	tr_mon 20, GASTLY, MALE
+		tr_extra LEVITATE
+		tr_evs 52 SAt, 52 Spe
+		tr_moves LICK, FIRE_SPIN_INFESTATION, SING_HYPNOSIS_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, GROWLITHE, MALE
+		tr_extra INTIMIDATE
+		tr_evs 52 HP, 52 Atk
+		tr_moves FIRE_SPIN_INFESTATION, BITE, DOUBLE_KICK, LEER
+	tr_mon 19, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_BLAST, DIG_PHANTOM_FORCE_DIVE, RAGE, AGILITY_ROCK_POLISH
+	tr_mon 22, THWACKEY @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 52 Atk, 52 Spe
+		tr_moves RAZOR_LEAF, U_TURN, KNOCK_OFF, TAUNT
+	end_trainer
+
+	def_trainer 68, "<RIVAL>" ; Rillaboom, team 2
+	tr_mon 20, LARVITAR, MALE
+		tr_extra GUTS
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_SLIDE, DIG_PHANTOM_FORCE_DIVE, BITE, LEER
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, FLETCHINDER, MALE
+		tr_extra FLAME_BODY
+		tr_evs 52 Atk, 52 Spe
+		tr_moves WING_ATTACK, FLAME_CHARGE_ESPER_WING, U_TURN, ROOST
+	tr_mon 19, NIDORINO, MALE
+		tr_extra POISON_POINT
+		tr_evs 52 HP, 52 Atk
+		tr_moves KARATE_CHOP, CUT, DOUBLE_KICK, HONE_CLAWS
+	tr_mon 22, THWACKEY @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 52 Atk, 52 Spe
+		tr_moves RAZOR_LEAF, U_TURN, KNOCK_OFF, TAUNT
+	end_trainer
+
+	def_trainer 69, "<RIVAL>" ; Rillaboom, team 3
+	tr_mon 20, LUXIO, MALE
+		tr_extra INTIMIDATE
+		tr_evs 52 HP, 52 Atk
+		tr_moves SPARK, BITE, DIG_PHANTOM_FORCE_DIVE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, TENTACOOL, MALE
+		tr_extra CLEAR_BODY
+		tr_evs 52 HP, 52 SAt
+		tr_moves ACID, WATER_PULSE, CUT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 19, PHANPY, MALE
+		tr_extra PICKUP
+		tr_evs 52 HP, 52 Atk
+		tr_moves HEADBUTT, GROWL, DEFENSE_CURL_WITHDRAW_HARDEN, TACKLE_SCRATCH
+	tr_mon 22, THWACKEY @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 52 Atk, 52 Spe
+		tr_moves RAZOR_LEAF, U_TURN, KNOCK_OFF, TAUNT
+	end_trainer
+
+	def_trainer 70, "<RIVAL>" ; Meowscarada, team 1
+	tr_mon 20, MISDREAVUS, MALE
+		tr_extra LEVITATE
+		tr_evs 52 SAt, 52 Spe
+		tr_moves MEGA_DRAIN, DISARM_VOICE, CONFUSION, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, GROWLITHE, MALE
+		tr_extra INTIMIDATE
+		tr_evs 52 HP, 52 Atk
+		tr_moves FIRE_SPIN_INFESTATION, BITE, DOUBLE_KICK, LEER
+	tr_mon 19, NIDORINO, MALE
+		tr_extra POISON_POINT
+		tr_evs 52 HP, 52 Atk
+		tr_moves KARATE_CHOP, CUT, DOUBLE_KICK, HONE_CLAWS
+	tr_mon 22, FLORAGATO @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 52 Atk, 52 Spe
+		tr_moves SEED_BOMB, U_TURN, BITE, HONE_CLAWS
+	end_trainer
+
+	def_trainer 71, "<RIVAL>" ; Meowscarada, team 2
+	tr_mon 20, KRABBY, MALE
+		tr_extra HYPER_CUTTER
+		tr_evs 52 HP, 52 Atk
+		tr_moves AQUA_JET, CUT, DIG_PHANTOM_FORCE_DIVE, HONE_CLAWS
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves CUT, BUG_BITE, BITE, ROOST
+	tr_mon 19, ZORUA, MALE
+		tr_extra INSOMNIA
+		tr_evs 52 HP, 52 SAt
+		tr_moves SHADOW_SNEAK_MACH_PUNCH, SWIFT, SNARL, TAUNT
+	tr_mon 22, FLORAGATO @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 52 Atk, 52 Spe
+		tr_moves SEED_BOMB, U_TURN, BITE, HONE_CLAWS
+	end_trainer
+
+	def_trainer 72, "<RIVAL>" ; Meowscarada, team 3
+	tr_mon 20, POLIWAG, MALE
+		tr_extra WATER_ABSORB
+		tr_evs 52 Atk, 52 Spe
+		tr_moves AQUA_JET, DOUBLE_SLAP_PIN_MISSILE, DIG_PHANTOM_FORCE_DIVE, SING_HYPNOSIS_SPORE
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_BLAST, DIG_PHANTOM_FORCE_DIVE, RAGE, AGILITY_ROCK_POLISH
+	tr_mon 19, DROWZEE, MALE
+		tr_extra INSOMNIA
+		tr_evs 52 HP, 52 Atk
+		tr_moves CONFUSION, LOW_KICK, FLAME_CHARGE_ESPER_WING, SING_HYPNOSIS_SPORE
+	tr_mon 22, FLORAGATO @ ORAN_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 52 Atk, 52 Spe
+		tr_moves SEED_BOMB, U_TURN, BITE, HONE_CLAWS
+	end_trainer
+
+	def_trainer 73, "<RIVAL>" ; Charizard, team 1
+	tr_mon 20, GASTLY, MALE
+		tr_extra LEVITATE
+		tr_evs 52 SAt, 52 Spe
+		tr_moves LICK, FIRE_SPIN_INFESTATION, SING_HYPNOSIS_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, GEODUDE, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_THROW_VINE_WHIP, DIG_PHANTOM_FORCE_DIVE, RAPID_SPIN, AGILITY_ROCK_POLISH
+	tr_mon 19, SHROOMISH, MALE
+		tr_extra EFFECT_SPORE
+		tr_evs 52 HP, 52 Atk
+		tr_moves MEGA_DRAIN, CUT, HEADBUTT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 22, CHARMELEON @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 52 Atk, 52 Spe
+		tr_moves EMBER, CUT, DIG_PHANTOM_FORCE_DIVE, GROWL
+	end_trainer
+
+	def_trainer 74, "<RIVAL>" ; Charizard, team 2
+	tr_mon 20, LARVITAR, MALE
+		tr_extra GUTS
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_SLIDE, DIG_PHANTOM_FORCE_DIVE, BITE, LEER
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, BELLSPROUT, MALE
 		tr_extra CHLOROPHYLL
-		tr_evs 104 Atk
-		tr_moves RAZOR_LEAF, SLEEP_POWDER, POISONPOWDER_POISON_GAS, THUNDER_WAVE_GLARE_STUN_SPORE
+		tr_evs 52 HP, 52 Atk
+		tr_moves RAZOR_LEAF, KNOCK_OFF, CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 19, KRABBY, MALE
+		tr_extra HYPER_CUTTER
+		tr_evs 52 HP, 52 Atk
+		tr_moves AQUA_JET, CUT, DIG_PHANTOM_FORCE_DIVE, HONE_CLAWS
+	tr_mon 22, CHARMELEON @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 52 Atk, 52 Spe
+		tr_moves EMBER, CUT, DIG_PHANTOM_FORCE_DIVE, GROWL
+	end_trainer
+
+	def_trainer 75, "<RIVAL>" ; Charizard, team 3
+	tr_mon 20, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_BLAST, DIG_PHANTOM_FORCE_DIVE, RAGE, AGILITY_ROCK_POLISH
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 20, LINOONE, MALE
+		tr_extra PICKUP
+		tr_evs 52 Atk, 52 Spe
+		tr_moves NIGHT_SLASH, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, DOUBLE_SLAP_PIN_MISSILE, HONE_CLAWS
+	tr_mon 19, EXEGGCUTE, MALE
+		tr_extra CHLOROPHYLL
+		tr_evs 52 HP, 52 SAt
+		tr_moves MEGA_DRAIN, CONFUSION, RAGE, SING_HYPNOSIS_SPORE
+	tr_mon 22, CHARMELEON @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 52 Atk, 52 Spe
+		tr_moves EMBER, CUT, DIG_PHANTOM_FORCE_DIVE, GROWL
+	end_trainer
+
+	def_trainer 76, "<RIVAL>" ; Typhlosion, team 1
+	tr_mon 20, GASTLY, MALE
+		tr_extra LEVITATE
+		tr_evs 52 SAt, 52 Spe
+		tr_moves LICK, FIRE_SPIN_INFESTATION, SING_HYPNOSIS_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_BLAST, DIG_PHANTOM_FORCE_DIVE, RAGE, AGILITY_ROCK_POLISH
+	tr_mon 19, KADABRA, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 52 Atk, 52 Spe
+		tr_moves CONFUSION, DIG_PHANTOM_FORCE_DIVE, HEADBUTT, REFLECT
 	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
 		tr_extra BLAZE
-		tr_evs 72 SAt, 32 Spe
-		tr_moves LEER, SMOKESCREEN_FLASH, EMBER, QUICK_ATTACK
+		tr_evs 52 Atk, 52 Spe
+		tr_moves EMBER, CUT, DIG_PHANTOM_FORCE_DIVE, LEER
 	end_trainer
 
-	def_trainer 66, "<RIVAL>"
+	def_trainer 77, "<RIVAL>" ; Typhlosion, team 2
+	tr_mon 20, EEVEE, MALE
+		tr_extra ADAPTABILITY
+		tr_evs 52 HP, 52 Atk
+		tr_moves HEADBUTT, MEGA_DRAIN, BITE, LEER
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, PINSIR, MALE
+		tr_extra MOLD_BREAKER
+		tr_evs 52 Atk, 52 Spe
+		tr_moves BUG_BITE, CUT, RAGE, DEFENSE_CURL_WITHDRAW_HARDEN
+	tr_mon 19, PORYGON, GENDERLESS
+		tr_extra TRACE
+		tr_evs 52 HP, 52 SAt
+		tr_moves SWIFT, PSYBEAM, FRESH_SNACK_RECOVER, AGILITY_ROCK_POLISH
+	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 52 Atk, 52 Spe
+		tr_moves EMBER, CUT, DIG_PHANTOM_FORCE_DIVE, LEER
+	end_trainer
+
+	def_trainer 78, "<RIVAL>" ; Typhlosion, team 3
+	tr_mon 20, MISDREAVUS, MALE
+		tr_extra LEVITATE
+		tr_evs 52 SAt, 52 Spe
+		tr_moves MEGA_DRAIN, DISARM_VOICE, CONFUSION, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves CUT, BUG_BITE, BITE, ROOST
+	tr_mon 19, PSYDUCK, MALE
+		tr_extra DAMP
+		tr_evs 52 HP, 52 SAt
+		tr_moves WATER_PULSE, CONFUSION, DIG_PHANTOM_FORCE_DIVE, LIGHT_SCREEN
+	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 52 Atk, 52 Spe
+		tr_moves EMBER, CUT, DIG_PHANTOM_FORCE_DIVE, LEER
+	end_trainer
+
+	def_trainer 79, "<RIVAL>" ; Blaziken, team 1
+	tr_mon 20, GASTLY, MALE
+		tr_extra LEVITATE
+		tr_evs 52 SAt, 52 Spe
+		tr_moves LICK, FIRE_SPIN_INFESTATION, SING_HYPNOSIS_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 20, FEAROW, MALE
+		tr_extra KEEN_EYE
+		tr_evs 52 Atk, 52 Spe
+		tr_moves AERIAL_ACE, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, U_TURN, ROOST
+	tr_mon 19, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_BLAST, DIG_PHANTOM_FORCE_DIVE, RAGE, AGILITY_ROCK_POLISH
+	tr_mon 22, COMBUSKEN @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 52 HP, 52 Atk
+		tr_moves FIRE_SPIN_INFESTATION, CUT, DIG_PHANTOM_FORCE_DIVE, GROWL
+	end_trainer
+
+	def_trainer 80, "<RIVAL>" ; Blaziken, team 2
+	tr_mon 20, CLODSIRE, MALE
+		tr_extra WATER_ABSORB
+		tr_evs 52 HP, 52 Atk
+		tr_moves KARATE_CHOP, DIG_PHANTOM_FORCE_DIVE, HEADBUTT, FRESH_SNACK_RECOVER
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, EEVEE, MALE
+		tr_extra ADAPTABILITY
+		tr_evs 52 HP, 52 Atk
+		tr_moves HEADBUTT, MEGA_DRAIN, BITE, LEER
+	tr_mon 19, KADABRA, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 52 Atk, 52 Spe
+		tr_moves CONFUSION, DIG_PHANTOM_FORCE_DIVE, HEADBUTT, REFLECT
+	tr_mon 22, COMBUSKEN @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 52 HP, 52 Atk
+		tr_moves FIRE_SPIN_INFESTATION, CUT, DIG_PHANTOM_FORCE_DIVE, GROWL
+	end_trainer
+
+	def_trainer 81, "<RIVAL>" ; Blaziken, team 3
+	tr_mon 20, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves CUT, BUG_BITE, BITE, ROOST
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, SLOWPOKE, MALE
+		tr_extra OBLIVIOUS
+		tr_evs 52 HP, 52 SAt
+		tr_moves WATER_GUN, CONFUSION, DIG_PHANTOM_FORCE_DIVE, LIGHT_SCREEN
+	tr_mon 19, ZORUA, MALE
+		tr_extra INSOMNIA
+		tr_evs 52 HP, 52 SAt
+		tr_moves SHADOW_SNEAK_MACH_PUNCH, SWIFT, SNARL, TAUNT
+	tr_mon 22, COMBUSKEN @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 52 HP, 52 Atk
+		tr_moves FIRE_SPIN_INFESTATION, CUT, DIG_PHANTOM_FORCE_DIVE, GROWL
+	end_trainer
+
+	def_trainer 82, "<RIVAL>" ; Delphox, team 1
+	tr_mon 20, EEVEE, MALE
+		tr_extra ADAPTABILITY
+		tr_evs 52 HP, 52 Atk
+		tr_moves HEADBUTT, MEGA_DRAIN, BITE, LEER
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, TINKATINK, FEMALE
+		tr_extra MOLD_BREAKER
+		tr_evs 52 HP, 52 Atk
+		tr_moves METAL_CLAW, WING_ATTACK, FEINT_ATTACK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 19, PSYDUCK, MALE
+		tr_extra DAMP
+		tr_evs 52 HP, 52 SAt
+		tr_moves WATER_PULSE, CONFUSION, DIG_PHANTOM_FORCE_DIVE, LIGHT_SCREEN
+	tr_mon 22, BRAIXEN @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 52 HP, 52 SAt
+		tr_moves FIRE_SPIN_INFESTATION, PSYBEAM, WING_ATTACK, GROWTH_WORK_UP
+	end_trainer
+
+	def_trainer 83, "<RIVAL>" ; Delphox, team 2
+	tr_mon 20, POLIWAG, MALE
+		tr_extra WATER_ABSORB
+		tr_evs 52 Atk, 52 Spe
+		tr_moves AQUA_JET, DOUBLE_SLAP_PIN_MISSILE, DIG_PHANTOM_FORCE_DIVE, SING_HYPNOSIS_SPORE
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, TEDDIURSA, MALE
+		tr_extra PICKUP
+		tr_evs 52 HP, 52 Atk
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, CUT, FEINT_ATTACK, HONE_CLAWS
+	tr_mon 19, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 52 Atk, 52 Spe
+		tr_moves U_TURN, CUT, FLAME_CHARGE_ESPER_WING, ROOST
+	tr_mon 22, BRAIXEN @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 52 HP, 52 SAt
+		tr_moves FIRE_SPIN_INFESTATION, PSYBEAM, WING_ATTACK, GROWTH_WORK_UP
+	end_trainer
+
+	def_trainer 84, "<RIVAL>" ; Delphox, team 3
+	tr_mon 20, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves CUT, BUG_BITE, BITE, ROOST
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, LUXIO, MALE
+		tr_extra INTIMIDATE
+		tr_evs 52 HP, 52 Atk
+		tr_moves SPARK, BITE, DIG_PHANTOM_FORCE_DIVE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 19, PORYGON, GENDERLESS
+		tr_extra TRACE
+		tr_evs 52 HP, 52 SAt
+		tr_moves SWIFT, PSYBEAM, FRESH_SNACK_RECOVER, AGILITY_ROCK_POLISH
+	tr_mon 22, BRAIXEN @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 52 HP, 52 SAt
+		tr_moves FIRE_SPIN_INFESTATION, PSYBEAM, WING_ATTACK, GROWTH_WORK_UP
+	end_trainer
+
+	def_trainer 85, "<RIVAL>" ; Incineroar, team 1
+	tr_mon 20, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 52 Atk, 52 Spe
+		tr_moves U_TURN, CUT, FLAME_CHARGE_ESPER_WING, ROOST
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, CLEFAIRY, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 52 HP, 52 Atk
+		tr_moves DISARM_VOICE, DIZZY_PUNCH, DIG_PHANTOM_FORCE_DIVE, SING_HYPNOSIS_SPORE
+	tr_mon 19, SANDSHREW, MALE
+		tr_extra SAND_VEIL
+		tr_evs 52 HP, 52 Atk
+		tr_moves DIG_PHANTOM_FORCE_DIVE, DOUBLE_SLAP_PIN_MISSILE, CUT, HONE_CLAWS
+	tr_mon 22, TORRACAT @ ORAN_BERRY, MALE
+		tr_extra MOXIE
+		tr_evs 52 Atk, 52 Spe
+		tr_moves FIRE_PUNCH_FIRE_FANG, BITE, CUT, LEER
+	end_trainer
+
+	def_trainer 86, "<RIVAL>" ; Incineroar, team 2
+	tr_mon 20, PHANPY, MALE
+		tr_extra PICKUP
+		tr_evs 52 HP, 52 Atk
+		tr_moves HEADBUTT, GROWL, DEFENSE_CURL_WITHDRAW_HARDEN, TACKLE_SCRATCH
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, SLOWPOKE, MALE
+		tr_extra OBLIVIOUS
+		tr_evs 52 HP, 52 SAt
+		tr_moves WATER_GUN, CONFUSION, DIG_PHANTOM_FORCE_DIVE, LIGHT_SCREEN
+	tr_mon 19, KIRLIA, MALE
+		tr_extra TRACE
+		tr_evs 52 HP, 52 SAt
+		tr_moves PSYBEAM, DRAINING_KISS, SING_HYPNOSIS_SPORE, REFLECT
+	tr_mon 22, TORRACAT @ ORAN_BERRY, MALE
+		tr_extra MOXIE
+		tr_evs 52 Atk, 52 Spe
+		tr_moves FIRE_PUNCH_FIRE_FANG, BITE, CUT, LEER
+	end_trainer
+
+	def_trainer 87, "<RIVAL>" ; Incineroar, team 3
+	tr_mon 20, RIOLU, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves FEINT_ATTACK, DIG_PHANTOM_FORCE_DIVE, METAL_CLAW, BULK_UP
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, LUXIO, MALE
+		tr_extra INTIMIDATE
+		tr_evs 52 HP, 52 Atk
+		tr_moves SPARK, BITE, DIG_PHANTOM_FORCE_DIVE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 19, TRAPINCH, MALE
+		tr_extra HYPER_CUTTER
+		tr_evs 52 HP, 52 Atk
+		tr_moves BULLDOZE, ROCK_SLIDE, BITE, DIG_PHANTOM_FORCE_DIVE
+	tr_mon 22, TORRACAT @ ORAN_BERRY, MALE
+		tr_extra MOXIE
+		tr_evs 52 Atk, 52 Spe
+		tr_moves FIRE_PUNCH_FIRE_FANG, BITE, CUT, LEER
+	end_trainer
+
+	def_trainer 88, "<RIVAL>" ; Skeledirge, team 1
 	tr_mon 20, NATU, MALE
-		tr_extra EARLY_BIRD
-		tr_evs 104 SAt
-		tr_moves PECK, SEISMIC_TOSS_NIGHT_SHADE, SING_HYPNOSIS_SPORE, EXTRASENSORY
-	tr_mon 18, VENOMOTH, MALE
-		tr_extra SHIELD_DUST
-		tr_evs 104 SAt
-		tr_moves CONFUSION, POISONPOWDER_POISON_GAS, PSYBEAM, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 19, MAGNEMITE
-		tr_extra MAGNET_PULL
-		tr_evs 104 SAt
-		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, OCTAZOOKA_MIRROR_SHOT, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 20, LARVESTA, MALE
-		tr_extra FLAME_BODY
-		tr_evs 104 SAt
-		tr_moves EMBER, SCARY_FACE_STRING_SHOT, FLAME_CHARGE_ESPER_WING, ABSORB
+		tr_extra SYNCHRONIZE
+		tr_evs 52 HP, 52 Atk
+		tr_moves BUG_BITE, EXTRASENSORY, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, BELLSPROUT, MALE
+		tr_extra CHLOROPHYLL
+		tr_evs 52 HP, 52 Atk
+		tr_moves RAZOR_LEAF, KNOCK_OFF, CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 19, PAWNIARD, MALE
+		tr_extra DEFIANT
+		tr_evs 52 HP, 52 Atk
+		tr_moves CUT, SNARL, DIG_PHANTOM_FORCE_DIVE, HONE_CLAWS
+	tr_mon 22, CROCALOR @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 52 HP, 52 SAt
+		tr_moves FIRE_SPIN_INFESTATION, DISARM_VOICE, SNARL, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 89, "<RIVAL>" ; Skeledirge, team 2
+	tr_mon 20, GEODUDE, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_THROW_VINE_WHIP, DIG_PHANTOM_FORCE_DIVE, RAPID_SPIN, AGILITY_ROCK_POLISH
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, MIGHTYENA, MALE
+		tr_extra INTIMIDATE
+		tr_evs 52 HP, 52 Atk
+		tr_moves BITE, DIG_PHANTOM_FORCE_DIVE, HEADBUTT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 19, AIPOM, MALE
+		tr_extra RUN_AWAY
+		tr_evs 52 Atk, 52 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, U_TURN, CUT, HONE_CLAWS
+	tr_mon 22, CROCALOR @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 52 HP, 52 SAt
+		tr_moves FIRE_SPIN_INFESTATION, DISARM_VOICE, SNARL, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 90, "<RIVAL>" ; Skeledirge, team 3
+	tr_mon 20, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 52 Atk, 52 Spe
+		tr_moves U_TURN, CUT, FLAME_CHARGE_ESPER_WING, ROOST
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, SANDSHREW, MALE
+		tr_extra SAND_VEIL
+		tr_evs 52 HP, 52 Atk
+		tr_moves DIG_PHANTOM_FORCE_DIVE, DOUBLE_SLAP_PIN_MISSILE, CUT, HONE_CLAWS
+	tr_mon 19, PSYDUCK, MALE
+		tr_extra DAMP
+		tr_evs 52 HP, 52 SAt
+		tr_moves WATER_PULSE, CONFUSION, DIG_PHANTOM_FORCE_DIVE, LIGHT_SCREEN
+	tr_mon 22, CROCALOR @ ORAN_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 52 HP, 52 SAt
+		tr_moves FIRE_SPIN_INFESTATION, DISARM_VOICE, SNARL, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 91, "<RIVAL>" ; Blastoise, team 1
+	tr_mon 20, GASTLY, MALE
+		tr_extra LEVITATE
+		tr_evs 52 SAt, 52 Spe
+		tr_moves LICK, FIRE_SPIN_INFESTATION, SING_HYPNOSIS_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, GROWLITHE, MALE
+		tr_extra INTIMIDATE
+		tr_evs 52 HP, 52 Atk
+		tr_moves FIRE_SPIN_INFESTATION, BITE, DOUBLE_KICK, LEER
+	tr_mon 19, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 52 Atk, 52 Spe
+		tr_moves U_TURN, CUT, FLAME_CHARGE_ESPER_WING, ROOST
+	tr_mon 22, WARTORTLE @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 52 HP, 52 Atk
+		tr_moves AQUA_JET, BITE, DIG_PHANTOM_FORCE_DIVE, LEER
+	end_trainer
+
+	def_trainer 92, "<RIVAL>" ; Blastoise, team 2
+	tr_mon 20, HOUNDOUR, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 52 HP, 52 SAt
+		tr_moves SNARL, EMBER, SWIFT, TAUNT
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, GEODUDE, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_THROW_VINE_WHIP, DIG_PHANTOM_FORCE_DIVE, RAPID_SPIN, AGILITY_ROCK_POLISH
+	tr_mon 19, DROWZEE, MALE
+		tr_extra INSOMNIA
+		tr_evs 52 HP, 52 Atk
+		tr_moves CONFUSION, LOW_KICK, FLAME_CHARGE_ESPER_WING, SING_HYPNOSIS_SPORE
+	tr_mon 22, WARTORTLE @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 52 HP, 52 Atk
+		tr_moves AQUA_JET, BITE, DIG_PHANTOM_FORCE_DIVE, LEER
+	end_trainer
+
+	def_trainer 93, "<RIVAL>" ; Blastoise, team 3
+	tr_mon 20, LUXIO, MALE
+		tr_extra INTIMIDATE
+		tr_evs 52 HP, 52 Atk
+		tr_moves SPARK, BITE, DIG_PHANTOM_FORCE_DIVE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_BLAST, DIG_PHANTOM_FORCE_DIVE, RAGE, AGILITY_ROCK_POLISH
+	tr_mon 19, AIPOM, MALE
+		tr_extra RUN_AWAY
+		tr_evs 52 Atk, 52 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, U_TURN, CUT, HONE_CLAWS
+	tr_mon 22, WARTORTLE @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 52 HP, 52 Atk
+		tr_moves AQUA_JET, BITE, DIG_PHANTOM_FORCE_DIVE, LEER
+	end_trainer
+
+	def_trainer 94, "<RIVAL>" ; Feraligatr, team 1
+	tr_mon 20, GASTLY, MALE
+		tr_extra LEVITATE
+		tr_evs 52 SAt, 52 Spe
+		tr_moves LICK, FIRE_SPIN_INFESTATION, SING_HYPNOSIS_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, GEODUDE, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_THROW_VINE_WHIP, DIG_PHANTOM_FORCE_DIVE, RAPID_SPIN, AGILITY_ROCK_POLISH
+	tr_mon 19, KADABRA, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 52 Atk, 52 Spe
+		tr_moves CONFUSION, DIG_PHANTOM_FORCE_DIVE, HEADBUTT, REFLECT
 	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
 		tr_extra TORRENT
-		tr_evs 32 Atk, 72 Spe
-		tr_moves LEER, RAGE, WATER_GUN, BITE
+		tr_evs 52 HP, 52 Atk
+		tr_moves WATER_GUN, ICE_PUNCH_ICE_FANG, BITE, HONE_CLAWS
 	end_trainer
 
-	def_trainer 67, "<RIVAL>"
-	tr_mon 40, XATU, MALE
-		tr_extra EARLY_BIRD
+	def_trainer 95, "<RIVAL>" ; Feraligatr, team 2
+	tr_mon 20, EEVEE, MALE
+		tr_extra ADAPTABILITY
+		tr_evs 52 HP, 52 Atk
+		tr_moves HEADBUTT, MEGA_DRAIN, BITE, LEER
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 52 Atk, 52 Spe
+		tr_moves U_TURN, CUT, FLAME_CHARGE_ESPER_WING, ROOST
+	tr_mon 19, PORYGON, GENDERLESS
+		tr_extra TRACE
+		tr_evs 52 HP, 52 SAt
+		tr_moves SWIFT, PSYBEAM, FRESH_SNACK_RECOVER, AGILITY_ROCK_POLISH
+	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 52 HP, 52 Atk
+		tr_moves WATER_GUN, ICE_PUNCH_ICE_FANG, BITE, HONE_CLAWS
+	end_trainer
+
+	def_trainer 96, "<RIVAL>" ; Feraligatr, team 3
+	tr_mon 20, NATU, MALE
+		tr_extra SYNCHRONIZE
+		tr_evs 52 HP, 52 Atk
+		tr_moves BUG_BITE, EXTRASENSORY, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, PHANPY, MALE
+		tr_extra PICKUP
+		tr_evs 52 HP, 52 Atk
+		tr_moves HEADBUTT, GROWL, DEFENSE_CURL_WITHDRAW_HARDEN, TACKLE_SCRATCH
+	tr_mon 19, SHROOMISH, MALE
+		tr_extra EFFECT_SPORE
+		tr_evs 52 HP, 52 Atk
+		tr_moves MEGA_DRAIN, CUT, HEADBUTT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 52 HP, 52 Atk
+		tr_moves WATER_GUN, ICE_PUNCH_ICE_FANG, BITE, HONE_CLAWS
+	end_trainer
+
+	def_trainer 97, "<RIVAL>" ; Swampert, team 1
+	tr_mon 20, EEVEE, MALE
+		tr_extra ADAPTABILITY
+		tr_evs 52 HP, 52 Atk
+		tr_moves HEADBUTT, MEGA_DRAIN, BITE, LEER
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 52 Atk, 52 Spe
+		tr_moves U_TURN, CUT, FLAME_CHARGE_ESPER_WING, ROOST
+	tr_mon 19, KADABRA, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 52 Atk, 52 Spe
+		tr_moves CONFUSION, DIG_PHANTOM_FORCE_DIVE, HEADBUTT, REFLECT
+	tr_mon 22, MARSHTOMP @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 52 HP, 52 Atk
+		tr_moves WATER_PULSE, BULLDOZE, ROCK_THROW_VINE_WHIP, GROWL
+	end_trainer
+
+	def_trainer 98, "<RIVAL>" ; Swampert, team 2
+	tr_mon 20, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves CUT, BUG_BITE, BITE, ROOST
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, HOUNDOUR, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 52 HP, 52 SAt
+		tr_moves SNARL, EMBER, SWIFT, TAUNT
+	tr_mon 19, HITMONLEE, MALE
+		tr_extra LIMBER
+		tr_evs 52 Atk, 52 Spe
+		tr_moves DOUBLE_KICK, RAGE, PURSUIT, BULK_UP
+	tr_mon 22, MARSHTOMP @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 52 HP, 52 Atk
+		tr_moves WATER_PULSE, BULLDOZE, ROCK_THROW_VINE_WHIP, GROWL
+	end_trainer
+
+	def_trainer 99, "<RIVAL>" ; Swampert, team 3
+	tr_mon 20, BUTTERFREE, MALE
+		tr_extra COMPOUND_EYES
+		tr_evs 52 HP, 52 SAt
+		tr_moves GUST, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, MYSTIC_FIRE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, GASTLY, MALE
+		tr_extra LEVITATE
+		tr_evs 52 SAt, 52 Spe
+		tr_moves LICK, FIRE_SPIN_INFESTATION, SING_HYPNOSIS_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 19, TEDDIURSA, MALE
+		tr_extra PICKUP
+		tr_evs 52 HP, 52 Atk
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, CUT, FEINT_ATTACK, HONE_CLAWS
+	tr_mon 22, MARSHTOMP @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 52 HP, 52 Atk
+		tr_moves WATER_PULSE, BULLDOZE, ROCK_THROW_VINE_WHIP, GROWL
+	end_trainer
+
+	def_trainer 100, "<RIVAL>" ; Samurott, team 1
+	tr_mon 20, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 52 Atk, 52 Spe
+		tr_moves U_TURN, CUT, FLAME_CHARGE_ESPER_WING, ROOST
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves CUT, BUG_BITE, BITE, ROOST
+	tr_mon 19, KIRLIA, MALE
+		tr_extra TRACE
+		tr_evs 52 HP, 52 SAt
+		tr_moves PSYBEAM, DRAINING_KISS, SING_HYPNOSIS_SPORE, REFLECT
+	tr_mon 22, DEWOTT @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 52 HP, 52 Atk
+		tr_moves WATER_PULSE, BITE, CUT, LEER
+	end_trainer
+
+	def_trainer 101, "<RIVAL>" ; Samurott, team 2
+	tr_mon 20, VULPIX, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 52 HP, 52 SAt
+		tr_moves FIRE_SPIN_INFESTATION, MEGA_DRAIN, DIG_PHANTOM_FORCE_DIVE, WILL_O_WISP
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, PHANPY, MALE
+		tr_extra PICKUP
+		tr_evs 52 HP, 52 Atk
+		tr_moves HEADBUTT, GROWL, DEFENSE_CURL_WITHDRAW_HARDEN, TACKLE_SCRATCH
+	tr_mon 19, LUXIO, MALE
+		tr_extra INTIMIDATE
+		tr_evs 52 HP, 52 Atk
+		tr_moves SPARK, BITE, DIG_PHANTOM_FORCE_DIVE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 22, DEWOTT @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 52 HP, 52 Atk
+		tr_moves WATER_PULSE, BITE, CUT, LEER
+	end_trainer
+
+	def_trainer 102, "<RIVAL>" ; Samurott, team 3
+	tr_mon 20, ROCKRUFF, MALE
+		tr_extra KEEN_EYE
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_THROW_VINE_WHIP, BITE, DIG_PHANTOM_FORCE_DIVE, HONE_CLAWS
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, FLETCHINDER, MALE
+		tr_extra FLAME_BODY
+		tr_evs 52 Atk, 52 Spe
+		tr_moves WING_ATTACK, FLAME_CHARGE_ESPER_WING, U_TURN, ROOST
+	tr_mon 19, MISDREAVUS, MALE
+		tr_extra LEVITATE
+		tr_evs 52 SAt, 52 Spe
+		tr_moves MEGA_DRAIN, DISARM_VOICE, CONFUSION, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 22, DEWOTT @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 52 HP, 52 Atk
+		tr_moves WATER_PULSE, BITE, CUT, LEER
+	end_trainer
+
+	def_trainer 103, "<RIVAL>" ; Greninja, team 1
+	tr_mon 20, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 52 Atk, 52 Spe
+		tr_moves U_TURN, CUT, FLAME_CHARGE_ESPER_WING, ROOST
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, GROWLITHE, MALE
+		tr_extra INTIMIDATE
+		tr_evs 52 HP, 52 Atk
+		tr_moves FIRE_SPIN_INFESTATION, BITE, DOUBLE_KICK, LEER
+	tr_mon 19, GEODUDE, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_THROW_VINE_WHIP, DIG_PHANTOM_FORCE_DIVE, RAPID_SPIN, AGILITY_ROCK_POLISH
+	tr_mon 22, FROGADIER @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 52 Atk, 52 Spe
+		tr_moves WATER_PULSE, U_TURN, CUT, GROWL
+	end_trainer
+
+	def_trainer 104, "<RIVAL>" ; Greninja, team 2
+	tr_mon 20, GLIGAR, MALE
+		tr_extra HYPER_CUTTER
+		tr_evs 52 Atk, 52 Spe
+		tr_moves WING_ATTACK, DIG_PHANTOM_FORCE_DIVE, U_TURN, ROOST
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, HOUNDOUR, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 52 HP, 52 SAt
+		tr_moves SNARL, EMBER, SWIFT, TAUNT
+	tr_mon 19, VENONAT, MALE
+		tr_extra TINTED_LENS
+		tr_evs 52 HP, 52 SAt
+		tr_moves FIRE_SPIN_INFESTATION, PSYBEAM, ABSORB, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 22, FROGADIER @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 52 Atk, 52 Spe
+		tr_moves WATER_PULSE, U_TURN, CUT, GROWL
+	end_trainer
+
+	def_trainer 105, "<RIVAL>" ; Greninja, team 3
+	tr_mon 20, NATU, MALE
+		tr_extra SYNCHRONIZE
+		tr_evs 52 HP, 52 Atk
+		tr_moves BUG_BITE, EXTRASENSORY, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_BLAST, DIG_PHANTOM_FORCE_DIVE, RAGE, AGILITY_ROCK_POLISH
+	tr_mon 19, SHROOMISH, MALE
+		tr_extra EFFECT_SPORE
+		tr_evs 52 HP, 52 Atk
+		tr_moves MEGA_DRAIN, CUT, HEADBUTT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 22, FROGADIER @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 52 Atk, 52 Spe
+		tr_moves WATER_PULSE, U_TURN, CUT, GROWL
+	end_trainer
+
+	def_trainer 106, "<RIVAL>" ; Primarina, team 1
+	tr_mon 20, GASTLY, MALE
+		tr_extra LEVITATE
+		tr_evs 52 SAt, 52 Spe
+		tr_moves LICK, FIRE_SPIN_INFESTATION, SING_HYPNOSIS_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 20, FEAROW, MALE
+		tr_extra KEEN_EYE
+		tr_evs 52 Atk, 52 Spe
+		tr_moves AERIAL_ACE, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, U_TURN, ROOST
+	tr_mon 19, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 52 HP, 52 Atk
+		tr_moves ROCK_BLAST, DIG_PHANTOM_FORCE_DIVE, RAGE, AGILITY_ROCK_POLISH
+	tr_mon 22, BRIONNE @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 52 HP, 52 SAt
+		tr_moves BUBBLE_BEAM, DISARM_VOICE, ICY_WIND, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 107, "<RIVAL>" ; Primarina, team 2
+	tr_mon 20, HOUNDOUR, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 52 HP, 52 SAt
+		tr_moves SNARL, EMBER, SWIFT, TAUNT
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, EKANS, MALE
+		tr_extra INTIMIDATE
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_JAB, BITE, DIG_PHANTOM_FORCE_DIVE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 19, DROWZEE, MALE
+		tr_extra INSOMNIA
+		tr_evs 52 HP, 52 Atk
+		tr_moves CONFUSION, LOW_KICK, FLAME_CHARGE_ESPER_WING, SING_HYPNOSIS_SPORE
+	tr_mon 22, BRIONNE @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 52 HP, 52 SAt
+		tr_moves BUBBLE_BEAM, DISARM_VOICE, ICY_WIND, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 108, "<RIVAL>" ; Primarina, team 3
+	tr_mon 20, BEEDRILL, MALE
+		tr_extra SWARM
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_STING, U_TURN, AERIAL_ACE, ROOST
+	tr_mon 20, ZUBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 52 HP, 52 Atk
+		tr_moves POISON_FANG, BUG_BITE, U_TURN, SING_HYPNOSIS_SPORE
+	tr_mon 18, TRAPINCH, MALE
+		tr_extra HYPER_CUTTER
+		tr_evs 52 HP, 52 Atk
+		tr_moves BULLDOZE, ROCK_SLIDE, BITE, DIG_PHANTOM_FORCE_DIVE
+	tr_mon 19, ZORUA, MALE
+		tr_extra INSOMNIA
+		tr_evs 52 HP, 52 SAt
+		tr_moves SHADOW_SNEAK_MACH_PUNCH, SWIFT, SNARL, TAUNT
+	tr_mon 22, BRIONNE @ ORAN_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 52 HP, 52 SAt
+		tr_moves BUBBLE_BEAM, DISARM_VOICE, ICY_WIND, SING_HYPNOSIS_SPORE
+	end_trainer
+
+; Goldenrod Underground
+
+	def_trainer 109, "<RIVAL>" ; Venusaur, team 1
+	tr_mon 39, HOUNDOOM, MALE
+		tr_extra FLASH_FIRE
 		tr_evs 116 SAt, 116 Spe
-		tr_moves PSYCHIC_M, AERIAL_ACE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SEISMIC_TOSS_NIGHT_SHADE
-	tr_mon 39, VENOMOTH, MALE
-		tr_extra SHIELD_DUST
+		tr_moves FOUL_PLAY, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves ROCK_SLIDE, DRILL_RUN, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 41, GOLDUCK, MALE
+		tr_extra DAMP
 		tr_evs 116 SAt, 116 Spe
-		tr_moves BUG_BUZZ, SLUDGE_BOMB, SLEEP_POWDER, SUNNY_DAY
-	tr_mon 39, MAGNEMITE
-		tr_extra MAGNET_PULL
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, PSYSHOCK, LIGHT_SCREEN
+	tr_mon 43, VENUSAUR @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
 		tr_evs 116 SAt, 116 Spe
-		tr_moves THUNDERBOLT, FLASH_CANNON, THUNDER_WAVE_GLARE_STUN_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 110, "<RIVAL>" ; Venusaur, team 2
+	tr_mon 39, POLIWRATH, MALE
+		tr_extra WATER_ABSORB
+		tr_evs 116 HP, 116 Atk
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, LYCANROC, MALE
+		tr_extra KEEN_EYE
+		tr_evs 116 Atk, 116 Spe
+		tr_moves ROCK_SLIDE, PSYCHO_CUT, CRUNCH, HONE_CLAWS
+	tr_mon 41, UMBREON, MALE
+		tr_extra SYNCHRONIZE
+		tr_evs 116 HP, 116 SAt
+		tr_moves FOUL_PLAY, FLASH_CANNON, SHADOW_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 43, VENUSAUR @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 116 SAt, 116 Spe
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 111, "<RIVAL>" ; Venusaur, team 3
+	tr_mon 39, SANDSLASH, MALE
+		tr_extra SAND_VEIL
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SHADOW_CLAW, DOUBLE_SLAP_PIN_MISSILE, SWORDS_DANCE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, KINGLER, MALE
+		tr_extra HYPER_CUTTER
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CLOSE_COMBAT, SHADOW_CLAW, HONE_CLAWS
+	tr_mon 41, PAWNIARD, MALE
+		tr_extra DEFIANT
+		tr_evs 116 HP, 116 Atk
+		tr_moves CUT, NIGHT_SLASH, SHADOW_CLAW, HONE_CLAWS
+	tr_mon 43, VENUSAUR @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 116 SAt, 116 Spe
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 112, "<RIVAL>" ; Meganium, team 1
+	tr_mon 39, HAUNTER, MALE
+		tr_extra LEVITATE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, HOUNDOOM, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves FOUL_PLAY, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 41, KADABRA, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 116 SAt, 116 Spe
+		tr_moves PSYCHIC_M, ENERGY_BALL, SHADOW_BALL, CALM_MIND
+	tr_mon 43, MEGANIUM @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 116 SAt, 116 Spe
+		tr_moves ENERGY_BALL, PLAY_ROUGH, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 113, "<RIVAL>" ; Meganium, team 2
+	tr_mon 39, FLAREON, MALE
+		tr_extra GUTS
+		tr_evs 116 HP, 116 Atk
+		tr_moves ICICLE_CRASH, FLASH_CANNON, BITE, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, PINSIR, MALE
+		tr_extra MOLD_BREAKER
+		tr_evs 116 Atk, 116 Spe
+		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, OUTRAGE, SWORDS_DANCE
+	tr_mon 41, PORYGON, GENDERLESS
+		tr_extra TRACE
+		tr_evs 116 HP, 116 SAt
+		tr_moves SWIFT, ICE_BEAM, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 43, MEGANIUM @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 116 SAt, 116 Spe
+		tr_moves ENERGY_BALL, PLAY_ROUGH, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 114, "<RIVAL>" ; Meganium, team 3
+	tr_mon 39, LUCARIO, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 SAt, 116 Spe
+		tr_moves IRON_TAIL, AURA_SPHERE, SHADOW_BALL, CALM_MIND
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, PUPITAR, MALE
+		tr_extra SHED_SKIN
+		tr_evs 116 HP, 116 Atk
+		tr_moves ROCK_SLIDE, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CRUNCH, TAUNT
 	tr_mon 41, GYARADOS, MALE
 		tr_extra INTIMIDATE
 		tr_evs 116 Atk, 116 Spe
-		tr_moves WATERFALL, CRUNCH, ICE_PUNCH_ICE_FANG, BULLDOZE
+		tr_moves AQUA_TAIL, FLY, CRUNCH, TAUNT
 	tr_mon 43, MEGANIUM @ SITRUS_BERRY, MALE
 		tr_extra OVERGROW
-		tr_evs 72 Atk, 160 SAt ; Still has some Atk EVs for continuity
-		tr_moves REFLECT, LIGHT_SCREEN, PETAL_DANCE_AEROBLAST, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+		tr_evs 116 SAt, 116 Spe
+		tr_moves ENERGY_BALL, PLAY_ROUGH, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, SING_HYPNOSIS_SPORE
 	end_trainer
 
-	def_trainer 68, "<RIVAL>"
-	tr_mon 40, XATU, MALE
-		tr_extra EARLY_BIRD
-		tr_evs 116 SAt, 116 Spe
-		tr_moves PSYCHIC_M, AERIAL_ACE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SEISMIC_TOSS_NIGHT_SHADE
-	tr_mon 39, VENOMOTH, MALE
-		tr_extra SHIELD_DUST
-		tr_evs 116 SAt, 116 Spe
-		tr_moves BUG_BUZZ, SLUDGE_BOMB, SLEEP_POWDER, SUNNY_DAY
-	tr_mon 39, MAGNEMITE
-		tr_extra MAGNET_PULL
-		tr_evs 116 SAt, 116 Spe
-		tr_moves THUNDERBOLT, FLASH_CANNON, THUNDER_WAVE_GLARE_STUN_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 41, VICTREEBEL, MALE
-		tr_extra CHLOROPHYLL
+	def_trainer 115, "<RIVAL>" ; Sceptile, team 1
+	tr_mon 39, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves STEEL_WING_PSYSHIELD_BASH, AERIAL_ACE, FOUL_PLAY, ROOST
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
 		tr_evs 116 Atk, 116 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, POISON_JAB, SLEEP_POWDER, KNOCK_OFF
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, ARCANINE, MALE
+		tr_extra INTIMIDATE
+		tr_evs 116 Atk, 116 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, PSYCHO_CUT, DRAGON_DANCE
+	tr_mon 41, HYPNO, MALE
+		tr_extra INSOMNIA
+		tr_evs 116 HP, 116 Atk
+		tr_moves PSYCHO_CUT, FOUL_PLAY, SHADOW_BALL, CALM_MIND
+	tr_mon 43, SCEPTILE @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 116 SAt, 116 Spe
+		tr_moves ENERGY_BALL, DRAGON_CLAW, OCTAZOOKA_MIRROR_SHOT, AGILITY_ROCK_POLISH
+	end_trainer
+
+	def_trainer 116, "<RIVAL>" ; Sceptile, team 2
+	tr_mon 39, KINGLER, MALE
+		tr_extra HYPER_CUTTER
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CLOSE_COMBAT, SHADOW_CLAW, HONE_CLAWS
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, UMBREON, MALE
+		tr_extra SYNCHRONIZE
+		tr_evs 116 HP, 116 SAt
+		tr_moves FOUL_PLAY, FLASH_CANNON, SHADOW_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 41, NIDOKING, MALE
+		tr_extra POISON_POINT
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, DRILL_RUN, POWER_WHIP_WOOD_HAMMER, HONE_CLAWS
+	tr_mon 43, SCEPTILE @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 116 SAt, 116 Spe
+		tr_moves ENERGY_BALL, DRAGON_CLAW, OCTAZOOKA_MIRROR_SHOT, AGILITY_ROCK_POLISH
+	end_trainer
+
+	def_trainer 117, "<RIVAL>" ; Sceptile, team 3
+	tr_mon 39, HOUNDOOM, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves FOUL_PLAY, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, GRAVELER, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves ROCK_SLIDE, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 41, AIPOM, MALE
+		tr_extra RUN_AWAY
+		tr_evs 116 Atk, 116 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SHADOW_CLAW, DOUBLE_SLAP_PIN_MISSILE, HONE_CLAWS
+	tr_mon 43, SCEPTILE @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 116 SAt, 116 Spe
+		tr_moves ENERGY_BALL, DRAGON_CLAW, OCTAZOOKA_MIRROR_SHOT, AGILITY_ROCK_POLISH
+	end_trainer
+
+	def_trainer 118, "<RIVAL>" ; Decidueye, team 1
+	tr_mon 39, LUXRAY, MALE
+		tr_extra INTIMIDATE
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, ARCANINE, MALE
+		tr_extra INTIMIDATE
+		tr_evs 116 Atk, 116 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, PSYCHO_CUT, DRAGON_DANCE
+	tr_mon 41, PINSIR, MALE
+		tr_extra MOLD_BREAKER
+		tr_evs 116 Atk, 116 Spe
+		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, OUTRAGE, SWORDS_DANCE
+	tr_mon 43, DECIDUEYE @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 116 HP, 116 Atk
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 119, "<RIVAL>" ; Decidueye, team 2
+	tr_mon 39, HOUNDOOM, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves FOUL_PLAY, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, GRAVELER, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves ROCK_SLIDE, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 41, GOLDUCK, MALE
+		tr_extra DAMP
+		tr_evs 116 SAt, 116 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, PSYSHOCK, LIGHT_SCREEN
+	tr_mon 43, DECIDUEYE @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 116 HP, 116 Atk
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 120, "<RIVAL>" ; Decidueye, team 3
+	tr_mon 39, OBSTAGOON, MALE
+		tr_extra RECKLESS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves NIGHT_SLASH, DOUBLE_EDGE, CROSS_CHOP, HONE_CLAWS
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, LUCARIO, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 SAt, 116 Spe
+		tr_moves IRON_TAIL, AURA_SPHERE, SHADOW_BALL, CALM_MIND
+	tr_mon 41, VIBRAVA, MALE
+		tr_extra LEVITATE
+		tr_evs 116 HP, 116 Atk
+		tr_moves DRAGONBREATH, EARTHQUAKE, CLOSE_COMBAT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 43, DECIDUEYE @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 116 HP, 116 Atk
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 121, "<RIVAL>" ; Rillaboom, team 1
+	tr_mon 39, HAUNTER, MALE
+		tr_extra LEVITATE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, ARCANINE, MALE
+		tr_extra INTIMIDATE
+		tr_evs 116 Atk, 116 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, PSYCHO_CUT, DRAGON_DANCE
+	tr_mon 41, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves ROCK_SLIDE, DRILL_RUN, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 43, RILLABOOM @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, U_TURN, TAUNT
+	end_trainer
+
+	def_trainer 122, "<RIVAL>" ; Rillaboom, team 2
+	tr_mon 39, PUPITAR, MALE
+		tr_extra SHED_SKIN
+		tr_evs 116 HP, 116 Atk
+		tr_moves ROCK_SLIDE, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CRUNCH, TAUNT
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, TALONFLAME, MALE
+		tr_extra FLAME_BODY
+		tr_evs 116 Atk, 116 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, ROOST
+	tr_mon 41, NIDOKING, MALE
+		tr_extra POISON_POINT
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, DRILL_RUN, POWER_WHIP_WOOD_HAMMER, HONE_CLAWS
+	tr_mon 43, RILLABOOM @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, U_TURN, TAUNT
+	end_trainer
+
+	def_trainer 123, "<RIVAL>" ; Rillaboom, team 3
+	tr_mon 39, LUXRAY, MALE
+		tr_extra INTIMIDATE
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, TENTACRUEL, MALE
+		tr_extra CLEAR_BODY
+		tr_evs 116 SAt, 116 Spe
+		tr_moves SLUDGE_BOMB, SURF, ICE_BEAM, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 41, DONPHAN, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, GUNK_SHOT, FOUL_PLAY, CHARM
+	tr_mon 43, RILLABOOM @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, U_TURN, TAUNT
+	end_trainer
+
+	def_trainer 124, "<RIVAL>" ; Meowscarada, team 1
+	tr_mon 39, MISMAGIUS, MALE
+		tr_extra LEVITATE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves SHADOW_BALL, ENERGY_BALL, POWER_GEM, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, ARCANINE, MALE
+		tr_extra INTIMIDATE
+		tr_evs 116 Atk, 116 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, PSYCHO_CUT, DRAGON_DANCE
+	tr_mon 41, NIDOKING, MALE
+		tr_extra POISON_POINT
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, DRILL_RUN, POWER_WHIP_WOOD_HAMMER, HONE_CLAWS
+	tr_mon 43, MEOWSCARADA @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 116 Atk, 116 Spe
+		tr_moves SEED_BOMB, NIGHT_SLASH, PLAY_ROUGH, LEECH_SEED
+	end_trainer
+
+	def_trainer 125, "<RIVAL>" ; Meowscarada, team 2
+	tr_mon 39, KINGLER, MALE
+		tr_extra HYPER_CUTTER
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CLOSE_COMBAT, SHADOW_CLAW, HONE_CLAWS
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves STEEL_WING_PSYSHIELD_BASH, AERIAL_ACE, FOUL_PLAY, ROOST
+	tr_mon 41, ZOROARK, MALE
+		tr_extra CURSED_BODY
+		tr_evs 116 SAt, 116 Spe
+		tr_moves SHADOW_BALL, SWIFT, FLAMETHROWER, AGILITY_ROCK_POLISH
+	tr_mon 43, MEOWSCARADA @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 116 Atk, 116 Spe
+		tr_moves SEED_BOMB, NIGHT_SLASH, PLAY_ROUGH, LEECH_SEED
+	end_trainer
+
+	def_trainer 126, "<RIVAL>" ; Meowscarada, team 3
+	tr_mon 39, POLIWRATH, MALE
+		tr_extra WATER_ABSORB
+		tr_evs 116 HP, 116 Atk
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves ROCK_SLIDE, DRILL_RUN, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 41, HYPNO, MALE
+		tr_extra INSOMNIA
+		tr_evs 116 HP, 116 Atk
+		tr_moves PSYCHO_CUT, FOUL_PLAY, SHADOW_BALL, CALM_MIND
+	tr_mon 43, MEOWSCARADA @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 116 Atk, 116 Spe
+		tr_moves SEED_BOMB, NIGHT_SLASH, PLAY_ROUGH, LEECH_SEED
+	end_trainer
+
+	def_trainer 127, "<RIVAL>" ; Charizard, team 1
+	tr_mon 39, HAUNTER, MALE
+		tr_extra LEVITATE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, GRAVELER, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves ROCK_SLIDE, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 41, BRELOOM, MALE
+		tr_extra EFFECT_SPORE
+		tr_evs 116 HP, 116 Atk
+		tr_moves DIZZY_PUNCH, DRAIN_PUNCH, CUT, SING_HYPNOSIS_SPORE
+	tr_mon 43, CHARIZARD @ SITRUS_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves AIR_SLASH, FLAMETHROWER, DRAGONBREATH, ROOST
+	end_trainer
+
+	def_trainer 128, "<RIVAL>" ; Charizard, team 2
+	tr_mon 39, PUPITAR, MALE
+		tr_extra SHED_SKIN
+		tr_evs 116 HP, 116 Atk
+		tr_moves ROCK_SLIDE, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CRUNCH, TAUNT
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, VICTREEBEL, MALE
+		tr_extra CHLOROPHYLL
+		tr_evs 116 HP, 116 Atk
+		tr_moves POWER_WHIP_WOOD_HAMMER, SLUDGE_BOMB, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 41, KINGLER, MALE
+		tr_extra HYPER_CUTTER
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CLOSE_COMBAT, SHADOW_CLAW, HONE_CLAWS
+	tr_mon 43, CHARIZARD @ SITRUS_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves AIR_SLASH, FLAMETHROWER, DRAGONBREATH, ROOST
+	end_trainer
+
+	def_trainer 129, "<RIVAL>" ; Charizard, team 3
+	tr_mon 39, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves ROCK_SLIDE, DRILL_RUN, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, OBSTAGOON, MALE
+		tr_extra RECKLESS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves NIGHT_SLASH, DOUBLE_EDGE, CROSS_CHOP, HONE_CLAWS
+	tr_mon 41, EXEGGUTOR, MALE
+		tr_extra CHLOROPHYLL
+		tr_evs 116 HP, 116 SAt
+		tr_moves ENERGY_BALL, PSYSHOCK, SLUDGE_BOMB, SING_HYPNOSIS_SPORE
+	tr_mon 43, CHARIZARD @ SITRUS_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves AIR_SLASH, FLAMETHROWER, DRAGONBREATH, ROOST
+	end_trainer
+
+	def_trainer 130, "<RIVAL>" ; Typhlosion, team 1
+	tr_mon 39, HAUNTER, MALE
+		tr_extra LEVITATE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves ROCK_SLIDE, DRILL_RUN, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 41, KADABRA, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 116 SAt, 116 Spe
+		tr_moves PSYCHIC_M, ENERGY_BALL, SHADOW_BALL, CALM_MIND
 	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
-		tr_evs 88 Atk, 72 SAt, 72 Spe
-		tr_moves SMOKESCREEN_FLASH, FLAME_CHARGE_ESPER_WING, DIG_PHANTOM_FORCE_DIVE, SWIFT
+		tr_evs 116 SAt, 116 Spe
+		tr_moves FLAMETHROWER, SCALD, OCTAZOOKA_MIRROR_SHOT, LEER
 	end_trainer
 
-	def_trainer 69, "<RIVAL>"
-	tr_mon 40, XATU, MALE
-		tr_extra EARLY_BIRD
+	def_trainer 131, "<RIVAL>" ; Typhlosion, team 2
+	tr_mon 39, VAPOREON, MALE
+		tr_extra WATER_ABSORB
+		tr_evs 116 HP, 116 SAt
+		tr_moves SURF, FLASH_CANNON, ICE_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, PINSIR, MALE
+		tr_extra MOLD_BREAKER
+		tr_evs 116 Atk, 116 Spe
+		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, OUTRAGE, SWORDS_DANCE
+	tr_mon 41, PORYGON, GENDERLESS
+		tr_extra TRACE
+		tr_evs 116 HP, 116 SAt
+		tr_moves SWIFT, ICE_BEAM, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
+		tr_extra BLAZE
 		tr_evs 116 SAt, 116 Spe
-		tr_moves PSYCHIC_M, AERIAL_ACE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SEISMIC_TOSS_NIGHT_SHADE
-	tr_mon 39, VENOMOTH, MALE
-		tr_extra SHIELD_DUST
+		tr_moves FLAMETHROWER, SCALD, OCTAZOOKA_MIRROR_SHOT, LEER
+	end_trainer
+
+	def_trainer 132, "<RIVAL>" ; Typhlosion, team 3
+	tr_mon 39, MISMAGIUS, MALE
+		tr_extra LEVITATE
 		tr_evs 116 SAt, 116 Spe
-		tr_moves BUG_BUZZ, SLUDGE_BOMB, SLEEP_POWDER, SUNNY_DAY
-	tr_mon 39, MAGNEMITE
-		tr_extra MAGNET_PULL
+		tr_moves SHADOW_BALL, ENERGY_BALL, POWER_GEM, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves STEEL_WING_PSYSHIELD_BASH, AERIAL_ACE, FOUL_PLAY, ROOST
+	tr_mon 41, GOLDUCK, MALE
+		tr_extra DAMP
 		tr_evs 116 SAt, 116 Spe
-		tr_moves THUNDERBOLT, FLASH_CANNON, THUNDER_WAVE_GLARE_STUN_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 41, LARVESTA, MALE
-		tr_extra FLAME_BODY
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, PSYSHOCK, LIGHT_SCREEN
+	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
+		tr_extra BLAZE
 		tr_evs 116 SAt, 116 Spe
-		tr_moves FLAMETHROWER, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, FLAME_CHARGE_ESPER_WING, SUNNY_DAY
+		tr_moves FLAMETHROWER, SCALD, OCTAZOOKA_MIRROR_SHOT, LEER
+	end_trainer
+
+	def_trainer 133, "<RIVAL>" ; Blaziken, team 1
+	tr_mon 39, HAUNTER, MALE
+		tr_extra LEVITATE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, FEAROW, MALE
+		tr_extra KEEN_EYE
+		tr_evs 116 Atk, 116 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, U_TURN, ROOST
+	tr_mon 41, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves ROCK_SLIDE, DRILL_RUN, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 43, BLAZIKEN @ SITRUS_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 116 Atk, 116 Spe
+		tr_moves HI_JUMP_KICK, FLAMETHROWER, BRAVE_BIRD, BULK_UP
+	end_trainer
+
+	def_trainer 134, "<RIVAL>" ; Blaziken, team 2
+	tr_mon 39, CLODSIRE, MALE
+		tr_extra WATER_ABSORB
+		tr_evs 116 HP, 116 Atk
+		tr_moves POISON_JAB, EARTHQUAKE, POWER_WHIP_WOOD_HAMMER, FRESH_SNACK_RECOVER
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, UMBREON, MALE
+		tr_extra SYNCHRONIZE
+		tr_evs 116 HP, 116 SAt
+		tr_moves FOUL_PLAY, FLASH_CANNON, SHADOW_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 41, KADABRA, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 116 SAt, 116 Spe
+		tr_moves PSYCHIC_M, ENERGY_BALL, SHADOW_BALL, CALM_MIND
+	tr_mon 43, BLAZIKEN @ SITRUS_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 116 Atk, 116 Spe
+		tr_moves HI_JUMP_KICK, FLAMETHROWER, BRAVE_BIRD, BULK_UP
+	end_trainer
+
+	def_trainer 135, "<RIVAL>" ; Blaziken, team 3
+	tr_mon 39, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves STEEL_WING_PSYSHIELD_BASH, AERIAL_ACE, FOUL_PLAY, ROOST
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, SLOWBRO, MALE
+		tr_extra OBLIVIOUS
+		tr_evs 116 HP, 116 SAt
+		tr_moves SURF, PSYSHOCK, FLAMETHROWER, LIGHT_SCREEN
+	tr_mon 41, ZOROARK, MALE
+		tr_extra CURSED_BODY
+		tr_evs 116 SAt, 116 Spe
+		tr_moves SHADOW_BALL, SWIFT, FLAMETHROWER, AGILITY_ROCK_POLISH
+	tr_mon 43, BLAZIKEN @ SITRUS_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 116 Atk, 116 Spe
+		tr_moves HI_JUMP_KICK, FLAMETHROWER, BRAVE_BIRD, BULK_UP
+	end_trainer
+
+	def_trainer 136, "<RIVAL>" ; Delphox, team 1
+	tr_mon 39, UMBREON, MALE
+		tr_extra SYNCHRONIZE
+		tr_evs 116 HP, 116 SAt
+		tr_moves FOUL_PLAY, FLASH_CANNON, SHADOW_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, TINKATON, FEMALE
+		tr_extra MOLD_BREAKER
+		tr_evs 116 Atk, 116 Spe
+		tr_moves GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, PLAY_ROUGH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 41, GOLDUCK, MALE
+		tr_extra DAMP
+		tr_evs 116 SAt, 116 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, PSYSHOCK, LIGHT_SCREEN
+	tr_mon 43, DELPHOX @ SITRUS_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves PSYCHIC_M, FLAMETHROWER, SHADOW_BALL, CALM_MIND
+	end_trainer
+
+	def_trainer 137, "<RIVAL>" ; Delphox, team 2
+	tr_mon 39, POLIWRATH, MALE
+		tr_extra WATER_ABSORB
+		tr_evs 116 HP, 116 Atk
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, URSARING, MALE
+		tr_extra GUTS
+		tr_evs 116 HP, 116 Atk
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, GUNK_SHOT, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, HONE_CLAWS
+	tr_mon 41, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 116 Atk, 116 Spe
+		tr_moves AERIAL_ACE, X_SCISSOR, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 43, DELPHOX @ SITRUS_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves PSYCHIC_M, FLAMETHROWER, SHADOW_BALL, CALM_MIND
+	end_trainer
+
+	def_trainer 138, "<RIVAL>" ; Delphox, team 3
+	tr_mon 39, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves STEEL_WING_PSYSHIELD_BASH, AERIAL_ACE, FOUL_PLAY, ROOST
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, LUXRAY, MALE
+		tr_extra INTIMIDATE
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 41, PORYGON, GENDERLESS
+		tr_extra TRACE
+		tr_evs 116 HP, 116 SAt
+		tr_moves SWIFT, ICE_BEAM, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 43, DELPHOX @ SITRUS_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves PSYCHIC_M, FLAMETHROWER, SHADOW_BALL, CALM_MIND
+	end_trainer
+
+	def_trainer 139, "<RIVAL>" ; Incineroar, team 1
+	tr_mon 39, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 116 Atk, 116 Spe
+		tr_moves AERIAL_ACE, X_SCISSOR, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, CLEFABLE, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 116 HP, 116 SAt
+		tr_moves DRAINING_KISS, FLAMETHROWER, ICE_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 41, SANDSLASH, MALE
+		tr_extra SAND_VEIL
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SHADOW_CLAW, DOUBLE_SLAP_PIN_MISSILE, SWORDS_DANCE
+	tr_mon 43, INCINEROAR @ SITRUS_BERRY, MALE
+		tr_extra MOXIE
+		tr_evs 116 HP, 116 Atk
+		tr_moves BITE, ICICLE_CRASH, CROSS_CHOP, BULK_UP
+	end_trainer
+
+	def_trainer 140, "<RIVAL>" ; Incineroar, team 2
+	tr_mon 39, DONPHAN, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, GUNK_SHOT, FOUL_PLAY, CHARM
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, SLOWBRO, MALE
+		tr_extra OBLIVIOUS
+		tr_evs 116 HP, 116 SAt
+		tr_moves SURF, PSYSHOCK, FLAMETHROWER, LIGHT_SCREEN
+	tr_mon 41, GALLADE, MALE
+		tr_extra SHARPNESS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves DYNAMICPUNCH, PSYCHO_CUT, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, SWORDS_DANCE
+	tr_mon 43, INCINEROAR @ SITRUS_BERRY, MALE
+		tr_extra MOXIE
+		tr_evs 116 HP, 116 Atk
+		tr_moves BITE, ICICLE_CRASH, CROSS_CHOP, BULK_UP
+	end_trainer
+
+	def_trainer 141, "<RIVAL>" ; Incineroar, team 3
+	tr_mon 39, LUCARIO, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 SAt, 116 Spe
+		tr_moves IRON_TAIL, AURA_SPHERE, SHADOW_BALL, CALM_MIND
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, LUXRAY, MALE
+		tr_extra INTIMIDATE
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 41, VIBRAVA, MALE
+		tr_extra LEVITATE
+		tr_evs 116 HP, 116 Atk
+		tr_moves DRAGONBREATH, EARTHQUAKE, CLOSE_COMBAT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 43, INCINEROAR @ SITRUS_BERRY, MALE
+		tr_extra MOXIE
+		tr_evs 116 HP, 116 Atk
+		tr_moves BITE, ICICLE_CRASH, CROSS_CHOP, BULK_UP
+	end_trainer
+
+	def_trainer 142, "<RIVAL>" ; Skeledirge, team 1
+	tr_mon 39, XATU, MALE
+		tr_extra SYNCHRONIZE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves AIR_SLASH, PSYCHIC_M, SHADOW_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, VICTREEBEL, MALE
+		tr_extra CHLOROPHYLL
+		tr_evs 116 HP, 116 Atk
+		tr_moves POWER_WHIP_WOOD_HAMMER, SLUDGE_BOMB, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 41, PAWNIARD, MALE
+		tr_extra DEFIANT
+		tr_evs 116 HP, 116 Atk
+		tr_moves CUT, NIGHT_SLASH, SHADOW_CLAW, HONE_CLAWS
+	tr_mon 43, SKELEDIRGE @ SITRUS_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 116 HP, 116 SAt
+		tr_moves SHADOW_BALL, MOONBLAST, SCALD, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 143, "<RIVAL>" ; Skeledirge, team 2
+	tr_mon 39, GRAVELER, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves ROCK_SLIDE, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, MIGHTYENA, MALE
+		tr_extra INTIMIDATE
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRUNCH, SHADOW_CLAW, ZEN_HEADBUTT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 41, AIPOM, MALE
+		tr_extra RUN_AWAY
+		tr_evs 116 Atk, 116 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SHADOW_CLAW, DOUBLE_SLAP_PIN_MISSILE, HONE_CLAWS
+	tr_mon 43, SKELEDIRGE @ SITRUS_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 116 HP, 116 SAt
+		tr_moves SHADOW_BALL, MOONBLAST, SCALD, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 144, "<RIVAL>" ; Skeledirge, team 3
+	tr_mon 39, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 116 Atk, 116 Spe
+		tr_moves AERIAL_ACE, X_SCISSOR, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, SANDSLASH, MALE
+		tr_extra SAND_VEIL
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SHADOW_CLAW, DOUBLE_SLAP_PIN_MISSILE, SWORDS_DANCE
+	tr_mon 41, GOLDUCK, MALE
+		tr_extra DAMP
+		tr_evs 116 SAt, 116 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, PSYSHOCK, LIGHT_SCREEN
+	tr_mon 43, SKELEDIRGE @ SITRUS_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 116 HP, 116 SAt
+		tr_moves SHADOW_BALL, MOONBLAST, SCALD, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 145, "<RIVAL>" ; Blastoise, team 1
+	tr_mon 39, HAUNTER, MALE
+		tr_extra LEVITATE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, ARCANINE, MALE
+		tr_extra INTIMIDATE
+		tr_evs 116 Atk, 116 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, PSYCHO_CUT, DRAGON_DANCE
+	tr_mon 41, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 116 Atk, 116 Spe
+		tr_moves AERIAL_ACE, X_SCISSOR, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 43, BLASTOISE @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 116 HP, 116 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, FLASH_CANNON, SHELL_SMASH
+	end_trainer
+
+	def_trainer 146, "<RIVAL>" ; Blastoise, team 2
+	tr_mon 39, HOUNDOOM, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves FOUL_PLAY, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, GRAVELER, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves ROCK_SLIDE, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 41, HYPNO, MALE
+		tr_extra INSOMNIA
+		tr_evs 116 HP, 116 Atk
+		tr_moves PSYCHO_CUT, FOUL_PLAY, SHADOW_BALL, CALM_MIND
+	tr_mon 43, BLASTOISE @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 116 HP, 116 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, FLASH_CANNON, SHELL_SMASH
+	end_trainer
+
+	def_trainer 147, "<RIVAL>" ; Blastoise, team 3
+	tr_mon 39, LUXRAY, MALE
+		tr_extra INTIMIDATE
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves ROCK_SLIDE, DRILL_RUN, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 41, AIPOM, MALE
+		tr_extra RUN_AWAY
+		tr_evs 116 Atk, 116 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SHADOW_CLAW, DOUBLE_SLAP_PIN_MISSILE, HONE_CLAWS
+	tr_mon 43, BLASTOISE @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 116 HP, 116 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, FLASH_CANNON, SHELL_SMASH
+	end_trainer
+
+	def_trainer 148, "<RIVAL>" ; Feraligatr, team 1
+	tr_mon 39, HAUNTER, MALE
+		tr_extra LEVITATE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, GRAVELER, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves ROCK_SLIDE, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 41, KADABRA, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 116 SAt, 116 Spe
+		tr_moves PSYCHIC_M, ENERGY_BALL, SHADOW_BALL, CALM_MIND
 	tr_mon 43, FERALIGATR @ SITRUS_BERRY, MALE
 		tr_extra TORRENT
-		tr_evs 160 Atk, 72 Spe
-		tr_moves SLASH, SURF, CRUNCH, NIGHT_SLASH
+		tr_evs 116 HP, 116 Atk
+		tr_moves SURF, CRUNCH, SHADOW_CLAW, HONE_CLAWS
 	end_trainer
 
-	def_trainer 70, "<RIVAL>"
-	tr_mon 45, SNEASEL @ KINGS_ROCK, MALE
+	def_trainer 149, "<RIVAL>" ; Feraligatr, team 2
+	tr_mon 39, JOLTEON, MALE
+		tr_extra VOLT_ABSORB
+		tr_evs 116 SAt, 116 Spe
+		tr_moves THUNDERBOLT, FLASH_CANNON, SHADOW_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 116 Atk, 116 Spe
+		tr_moves AERIAL_ACE, X_SCISSOR, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 41, PORYGON, GENDERLESS
+		tr_extra TRACE
+		tr_evs 116 HP, 116 SAt
+		tr_moves SWIFT, ICE_BEAM, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 43, FERALIGATR @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 116 HP, 116 Atk
+		tr_moves SURF, CRUNCH, SHADOW_CLAW, HONE_CLAWS
+	end_trainer
+
+	def_trainer 150, "<RIVAL>" ; Feraligatr, team 3
+	tr_mon 39, XATU, MALE
+		tr_extra SYNCHRONIZE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves AIR_SLASH, PSYCHIC_M, SHADOW_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, DONPHAN, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, GUNK_SHOT, FOUL_PLAY, CHARM
+	tr_mon 41, BRELOOM, MALE
+		tr_extra EFFECT_SPORE
+		tr_evs 116 HP, 116 Atk
+		tr_moves DIZZY_PUNCH, DRAIN_PUNCH, CUT, SING_HYPNOSIS_SPORE
+	tr_mon 43, FERALIGATR @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 116 HP, 116 Atk
+		tr_moves SURF, CRUNCH, SHADOW_CLAW, HONE_CLAWS
+	end_trainer
+
+	def_trainer 151, "<RIVAL>" ; Swampert, team 1
+	tr_mon 39, UMBREON, MALE
+		tr_extra SYNCHRONIZE
+		tr_evs 116 HP, 116 SAt
+		tr_moves FOUL_PLAY, FLASH_CANNON, SHADOW_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 116 Atk, 116 Spe
+		tr_moves AERIAL_ACE, X_SCISSOR, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 41, KADABRA, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 116 SAt, 116 Spe
+		tr_moves PSYCHIC_M, ENERGY_BALL, SHADOW_BALL, CALM_MIND
+	tr_mon 43, SWAMPERT @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, EARTHQUAKE, DYNAMICPUNCH, GROWL
+	end_trainer
+
+	def_trainer 152, "<RIVAL>" ; Swampert, team 2
+	tr_mon 39, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves STEEL_WING_PSYSHIELD_BASH, AERIAL_ACE, FOUL_PLAY, ROOST
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, HOUNDOOM, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves FOUL_PLAY, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 41, HITMONLEE, MALE
+		tr_extra LIMBER
+		tr_evs 116 Atk, 116 Spe
+		tr_moves HI_JUMP_KICK, DIZZY_PUNCH, AERIAL_ACE, BULK_UP
+	tr_mon 43, SWAMPERT @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, EARTHQUAKE, DYNAMICPUNCH, GROWL
+	end_trainer
+
+	def_trainer 153, "<RIVAL>" ; Swampert, team 3
+	tr_mon 39, BUTTERFREE, MALE
+		tr_extra COMPOUND_EYES
+		tr_evs 116 HP, 116 SAt
+		tr_moves ACID, BUG_BUZZ, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, HAUNTER, MALE
+		tr_extra LEVITATE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 41, URSARING, MALE
+		tr_extra GUTS
+		tr_evs 116 HP, 116 Atk
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, GUNK_SHOT, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, HONE_CLAWS
+	tr_mon 43, SWAMPERT @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, EARTHQUAKE, DYNAMICPUNCH, GROWL
+	end_trainer
+
+	def_trainer 154, "<RIVAL>" ; Samurott, team 1
+	tr_mon 39, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 116 Atk, 116 Spe
+		tr_moves AERIAL_ACE, X_SCISSOR, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, SKARMORY, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves STEEL_WING_PSYSHIELD_BASH, AERIAL_ACE, FOUL_PLAY, ROOST
+	tr_mon 41, GALLADE, MALE
+		tr_extra SHARPNESS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves DYNAMICPUNCH, PSYCHO_CUT, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, SWORDS_DANCE
+	tr_mon 43, SAMUROTT @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 116 HP, 116 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, SHADOW_CLAW, TAUNT
+	end_trainer
+
+	def_trainer 155, "<RIVAL>" ; Samurott, team 2
+	tr_mon 39, NINETALES, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, PSYSHOCK, NASTY_PLOT
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, DONPHAN, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, GUNK_SHOT, FOUL_PLAY, CHARM
+	tr_mon 41, LUXRAY, MALE
+		tr_extra INTIMIDATE
+		tr_evs 116 HP, 116 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 43, SAMUROTT @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 116 HP, 116 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, SHADOW_CLAW, TAUNT
+	end_trainer
+
+	def_trainer 156, "<RIVAL>" ; Samurott, team 3
+	tr_mon 39, LYCANROC, MALE
+		tr_extra KEEN_EYE
+		tr_evs 116 Atk, 116 Spe
+		tr_moves ROCK_SLIDE, PSYCHO_CUT, CRUNCH, HONE_CLAWS
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, TALONFLAME, MALE
+		tr_extra FLAME_BODY
+		tr_evs 116 Atk, 116 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, ROOST
+	tr_mon 41, MISMAGIUS, MALE
+		tr_extra LEVITATE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves SHADOW_BALL, ENERGY_BALL, POWER_GEM, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 43, SAMUROTT @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 116 HP, 116 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, SHADOW_CLAW, TAUNT
+	end_trainer
+
+	def_trainer 157, "<RIVAL>" ; Greninja, team 1
+	tr_mon 39, SCYTHER, MALE
+		tr_extra TECHNICIAN
+		tr_evs 116 Atk, 116 Spe
+		tr_moves AERIAL_ACE, X_SCISSOR, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, ARCANINE, MALE
+		tr_extra INTIMIDATE
+		tr_evs 116 Atk, 116 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, PSYCHO_CUT, DRAGON_DANCE
+	tr_mon 41, GRAVELER, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves ROCK_SLIDE, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 43, GRENINJA @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 116 SAt, 116 Spe
+		tr_moves SURF, NIGHT_SLASH, ICE_BEAM, SPIKES
+	end_trainer
+
+	def_trainer 158, "<RIVAL>" ; Greninja, team 2
+	tr_mon 39, GLIGAR, MALE
+		tr_extra HYPER_CUTTER
+		tr_evs 116 Atk, 116 Spe
+		tr_moves AERIAL_ACE, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, X_SCISSOR, ROOST
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, HOUNDOOM, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves FOUL_PLAY, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 41, VENOMOTH, MALE
+		tr_extra TINTED_LENS
+		tr_evs 116 SAt, 116 Spe
+		tr_moves SLUDGE_BOMB, BUG_BUZZ, ENERGY_BALL, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 43, GRENINJA @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 116 SAt, 116 Spe
+		tr_moves SURF, NIGHT_SLASH, ICE_BEAM, SPIKES
+	end_trainer
+
+	def_trainer 159, "<RIVAL>" ; Greninja, team 3
+	tr_mon 39, XATU, MALE
+		tr_extra SYNCHRONIZE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves AIR_SLASH, PSYCHIC_M, SHADOW_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves ROCK_SLIDE, DRILL_RUN, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 41, BRELOOM, MALE
+		tr_extra EFFECT_SPORE
+		tr_evs 116 HP, 116 Atk
+		tr_moves DIZZY_PUNCH, DRAIN_PUNCH, CUT, SING_HYPNOSIS_SPORE
+	tr_mon 43, GRENINJA @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 116 SAt, 116 Spe
+		tr_moves SURF, NIGHT_SLASH, ICE_BEAM, SPIKES
+	end_trainer
+
+	def_trainer 160, "<RIVAL>" ; Primarina, team 1
+	tr_mon 39, HAUNTER, MALE
+		tr_extra LEVITATE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, FEAROW, MALE
+		tr_extra KEEN_EYE
+		tr_evs 116 Atk, 116 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, U_TURN, ROOST
+	tr_mon 41, ONIX, MALE
+		tr_extra STURDY
+		tr_evs 116 HP, 116 Atk
+		tr_moves ROCK_SLIDE, DRILL_RUN, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 43, PRIMARINA @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 116 HP, 116 SAt
+		tr_moves BUG_BUZZ, MOONBLAST, ICE_BEAM, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 161, "<RIVAL>" ; Primarina, team 2
+	tr_mon 39, HOUNDOOM, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 116 SAt, 116 Spe
+		tr_moves FOUL_PLAY, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, ARBOK, MALE
+		tr_extra INTIMIDATE
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, CRUNCH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 41, HYPNO, MALE
+		tr_extra INSOMNIA
+		tr_evs 116 HP, 116 Atk
+		tr_moves PSYCHO_CUT, FOUL_PLAY, SHADOW_BALL, CALM_MIND
+	tr_mon 43, PRIMARINA @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 116 HP, 116 SAt
+		tr_moves BUG_BUZZ, MOONBLAST, ICE_BEAM, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 162, "<RIVAL>" ; Primarina, team 3
+	tr_mon 39, BEEDRILL, MALE
+		tr_extra SWARM
+		tr_evs 116 HP, 116 Atk
+		tr_moves POISON_JAB, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ROOST
+	tr_mon 40, GOLBAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 116 Atk, 116 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 39, VIBRAVA, MALE
+		tr_extra LEVITATE
+		tr_evs 116 HP, 116 Atk
+		tr_moves DRAGONBREATH, EARTHQUAKE, CLOSE_COMBAT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 41, ZOROARK, MALE
+		tr_extra CURSED_BODY
+		tr_evs 116 SAt, 116 Spe
+		tr_moves SHADOW_BALL, SWIFT, FLAMETHROWER, AGILITY_ROCK_POLISH
+	tr_mon 43, PRIMARINA @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 116 HP, 116 SAt
+		tr_moves BUG_BUZZ, MOONBLAST, ICE_BEAM, SING_HYPNOSIS_SPORE
+	end_trainer
+
+; Victory Road
+
+	def_trainer 163, "<RIVAL>" ; Venusaur, team 1
+	tr_mon 45, HOUNDOOM @ BLACKGLASSES, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 144 Atk, 144 Spe
-		tr_moves SLASH, ICE_PUNCH_ICE_FANG, HONE_CLAWS, FEINT_ATTACK
-	tr_mon 47, XATU @ TWISTEDSPOON, MALE
-		tr_extra EARLY_BIRD
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, STEELIX @ METAL_COAT, MALE
+		tr_extra SHEER_FORCE
+		tr_evs 144 HP, 144 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 46, GOLDUCK @ MYSTIC_WATER, MALE
+		tr_extra DAMP
 		tr_evs 144 SAt, 144 Spe
-		tr_moves PSYCHIC_M, AERIAL_ACE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SEISMIC_TOSS_NIGHT_SHADE
-	tr_mon 46, MAGNETON @ MAGNET
-		tr_extra MAGNET_PULL
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, ICE_BEAM, NASTY_PLOT
+	tr_mon 49, VENUSAUR @ SITRUS_BERRY, MALE
+		tr_extra THICK_FAT
 		tr_evs 144 SAt, 144 Spe
-		tr_moves THUNDERBOLT, TRI_ATTACK, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon 46, GYARADOS @ SITRUS_BERRY, MALE
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 164, "<RIVAL>" ; Venusaur, team 2
+	tr_mon 45, POLIWRATH @ MYSTIC_WATER, MALE
+		tr_extra WATER_ABSORB
+		tr_evs 144 HP, 144 Atk
+		tr_moves WATERFALL, CLOSE_COMBAT, EARTHQUAKE, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, LYCANROC @ HARD_STONE, MALE
+		tr_extra KEEN_EYE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves ROCK_SLIDE, PSYCHO_CUT, CRUNCH, HONE_CLAWS
+	tr_mon 46, UMBREON @ BLACKGLASSES, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 HP, 144 Atk
+		tr_moves FOUL_PLAY, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, FLASH_CANNON, SING_HYPNOSIS_SPORE
+	tr_mon 49, VENUSAUR @ SITRUS_BERRY, MALE
+		tr_extra THICK_FAT
+		tr_evs 144 SAt, 144 Spe
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 165, "<RIVAL>" ; Venusaur, team 3
+	tr_mon 45, SANDSLASH @ SOFT_SAND, MALE
+		tr_extra SAND_VEIL
+		tr_evs 144 HP, 144 Atk
+		tr_moves EARTHQUAKE, SHADOW_CLAW, X_SCISSOR, SWORDS_DANCE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, KINGLER @ MYSTIC_WATER, MALE
+		tr_extra SHEER_FORCE
+		tr_evs 144 HP, 144 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CLOSE_COMBAT, SHADOW_CLAW, HONE_CLAWS
+	tr_mon 46, PAWNIARD @ METAL_COAT, MALE
+		tr_extra SHARPNESS
+		tr_evs 144 HP, 144 Atk
+		tr_moves CUT, NIGHT_SLASH, SHADOW_CLAW, HONE_CLAWS
+	tr_mon 49, VENUSAUR @ SITRUS_BERRY, MALE
+		tr_extra THICK_FAT
+		tr_evs 144 SAt, 144 Spe
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 166, "<RIVAL>" ; Meganium, team 1
+	tr_mon 45, GENGAR @ POISON_BARB, MALE
+		tr_extra CURSED_BODY
+		tr_evs 144 SAt, 144 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, HOUNDOOM @ BLACKGLASSES, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 46, ALAKAZAM @ TWISTEDSPOON, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 144 SAt, 144 Spe
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ENERGY_BALL, CALM_MIND
+	tr_mon 49, MEGANIUM @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 144 Atk, 144 Spe
+		tr_moves ENERGY_BALL, EARTHQUAKE, FOUL_PLAY, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 167, "<RIVAL>" ; Meganium, team 2
+	tr_mon 45, FLAREON @ CHARCOAL, MALE
+		tr_extra GUTS
+		tr_evs 144 HP, 144 Atk
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, FLASH_CANNON, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, PINSIR @ SILVERPOWDER, MALE
+		tr_extra MOXIE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	tr_mon 46, PORYGON2 @ SILK_SCARF, GENDERLESS
+		tr_extra TRACE
+		tr_evs 144 HP, 144 SAt
+		tr_moves SWIFT, ICE_BEAM, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 49, MEGANIUM @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 144 Atk, 144 Spe
+		tr_moves ENERGY_BALL, EARTHQUAKE, FOUL_PLAY, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 168, "<RIVAL>" ; Meganium, team 3
+	tr_mon 45, LUCARIO @ METAL_COAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves IRON_TAIL, FOCUS_BLAST, EARTHQUAKE, CALM_MIND
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, PUPITAR @ HARD_STONE, MALE
+		tr_extra SHED_SKIN
+		tr_evs 144 HP, 144 Atk
+		tr_moves ROCK_SLIDE, EARTHQUAKE, CRUNCH, TAUNT
+	tr_mon 46, GYARADOS @ MYSTIC_WATER, MALE
 		tr_extra INTIMIDATE
 		tr_evs 144 Atk, 144 Spe
-		tr_moves WATERFALL, CRUNCH, THUNDER_WAVE_GLARE_STUN_SPORE, DRAGON_DANCE
+		tr_moves AQUA_TAIL, FLY, EARTHQUAKE, DRAGON_DANCE
 	tr_mon 49, MEGANIUM @ SITRUS_BERRY, MALE
 		tr_extra OVERGROW
-		tr_evs 144 HP, 144 SAt
-		tr_moves REFLECT, LIGHT_SCREEN, ENERGY_BALL, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+		tr_evs 144 Atk, 144 Spe
+		tr_moves ENERGY_BALL, EARTHQUAKE, FOUL_PLAY, SING_HYPNOSIS_SPORE
 	end_trainer
 
-	def_trainer 71, "<RIVAL>"
-	tr_mon 45, SNEASEL @ KINGS_ROCK, MALE
+	def_trainer 169, "<RIVAL>" ; Sceptile, team 1
+	tr_mon 45, SKARMORY @ METAL_COAT, MALE
+		tr_extra STURDY
+		tr_evs 144 HP, 144 Atk
+		tr_moves STEEL_WING_PSYSHIELD_BASH, AERIAL_ACE, FOUL_PLAY, ROOST
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 144 Atk, 144 Spe
-		tr_moves SLASH, ICE_PUNCH_ICE_FANG, HONE_CLAWS, FEINT_ATTACK
-	tr_mon 47, XATU @ TWISTEDSPOON, MALE
-		tr_extra EARLY_BIRD
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, ARCANINE @ CHARCOAL, MALE
+		tr_extra INTIMIDATE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, PLAY_ROUGH, DRAGON_DANCE
+	tr_mon 46, HYPNO @ TWISTEDSPOON, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 HP, 144 SAt
+		tr_moves PSYCHO_CUT, FOCUS_BLAST, DAZZLINGLEAM, CALM_MIND
+	tr_mon 49, SCEPTILE @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
 		tr_evs 144 SAt, 144 Spe
-		tr_moves PSYCHIC_M, AERIAL_ACE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SEISMIC_TOSS_NIGHT_SHADE
-	tr_mon 46, MAGNETON @ MAGNET
-		tr_extra MAGNET_PULL
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, FOCUS_BLAST, AGILITY_ROCK_POLISH
+	end_trainer
+
+	def_trainer 170, "<RIVAL>" ; Sceptile, team 2
+	tr_mon 45, KINGLER @ MYSTIC_WATER, MALE
+		tr_extra SHEER_FORCE
+		tr_evs 144 HP, 144 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CLOSE_COMBAT, SHADOW_CLAW, HONE_CLAWS
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, UMBREON @ BLACKGLASSES, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 HP, 144 Atk
+		tr_moves FOUL_PLAY, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, FLASH_CANNON, SING_HYPNOSIS_SPORE
+	tr_mon 46, NIDOKING @ POISON_BARB, MALE
+		tr_extra SHEER_FORCE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, EARTHQUAKE, POWER_WHIP_WOOD_HAMMER, HONE_CLAWS
+	tr_mon 49, SCEPTILE @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
 		tr_evs 144 SAt, 144 Spe
-		tr_moves THUNDERBOLT, TRI_ATTACK, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, FOCUS_BLAST, AGILITY_ROCK_POLISH
+	end_trainer
+
+	def_trainer 171, "<RIVAL>" ; Sceptile, team 3
+	tr_mon 45, HOUNDOOM @ BLACKGLASSES, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, GOLEM @ HARD_STONE, MALE
+		tr_extra STURDY
+		tr_evs 144 HP, 144 Atk
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 46, AMBIPOM @ SILK_SCARF, MALE
+		tr_extra TECHNICIAN
+		tr_evs 144 Atk, 144 Spe
+		tr_moves DOUBLE_EDGE, SHADOW_CLAW, DOUBLE_SLAP_PIN_MISSILE, HONE_CLAWS
+	tr_mon 49, SCEPTILE @ SITRUS_BERRY, MALE
+		tr_extra OVERGROW
+		tr_evs 144 SAt, 144 Spe
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, FOCUS_BLAST, AGILITY_ROCK_POLISH
+	end_trainer
+
+	def_trainer 172, "<RIVAL>" ; Decidueye, team 1
+	tr_mon 45, LUXRAY @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE
+		tr_evs 144 HP, 144 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, ARCANINE @ CHARCOAL, MALE
+		tr_extra INTIMIDATE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, PLAY_ROUGH, DRAGON_DANCE
+	tr_mon 46, PINSIR @ SILVERPOWDER, MALE
+		tr_extra MOXIE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	tr_mon 49, DECIDUEYE @ SITRUS_BERRY, MALE
+		tr_extra ADAPTABILITY
+		tr_evs 144 HP, 144 Atk
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 173, "<RIVAL>" ; Decidueye, team 2
+	tr_mon 45, HOUNDOOM @ BLACKGLASSES, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, GOLEM @ HARD_STONE, MALE
+		tr_extra STURDY
+		tr_evs 144 HP, 144 Atk
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 46, GOLDUCK @ MYSTIC_WATER, MALE
+		tr_extra DAMP
+		tr_evs 144 SAt, 144 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, ICE_BEAM, NASTY_PLOT
+	tr_mon 49, DECIDUEYE @ SITRUS_BERRY, MALE
+		tr_extra ADAPTABILITY
+		tr_evs 144 HP, 144 Atk
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 174, "<RIVAL>" ; Decidueye, team 3
+	tr_mon 45, OBSTAGOON @ BLACKGLASSES, MALE
+		tr_extra DEFIANT
+		tr_evs 144 Atk, 144 Spe
+		tr_moves NIGHT_SLASH, DOUBLE_EDGE, CROSS_CHOP, HONE_CLAWS
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, LUCARIO @ METAL_COAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves IRON_TAIL, FOCUS_BLAST, EARTHQUAKE, CALM_MIND
+	tr_mon 46, FLYGON @ DRAGON_FANG, MALE
+		tr_extra LEVITATE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves DRAGON_CLAW, EARTHQUAKE, CLOSE_COMBAT, DRAGON_DANCE
+	tr_mon 49, DECIDUEYE @ SITRUS_BERRY, MALE
+		tr_extra ADAPTABILITY
+		tr_evs 144 HP, 144 Atk
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 175, "<RIVAL>" ; Rillaboom, team 1
+	tr_mon 45, GENGAR @ POISON_BARB, MALE
+		tr_extra CURSED_BODY
+		tr_evs 144 SAt, 144 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, ARCANINE @ CHARCOAL, MALE
+		tr_extra INTIMIDATE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, PLAY_ROUGH, DRAGON_DANCE
+	tr_mon 46, STEELIX @ METAL_COAT, MALE
+		tr_extra SHEER_FORCE
+		tr_evs 144 HP, 144 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 49, RILLABOOM @ SITRUS_BERRY, MALE
+		tr_extra PUNK_ROCK
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, EARTHQUAKE, U_TURN, TAUNT
+	end_trainer
+
+	def_trainer 176, "<RIVAL>" ; Rillaboom, team 2
+	tr_mon 45, PUPITAR @ EVIOLITE, MALE
+		tr_extra SHED_SKIN
+		tr_evs 144 HP, 144 Atk
+		tr_moves ROCK_SLIDE, EARTHQUAKE, CRUNCH, TAUNT
+	tr_mon 47, GOLBAT @ POISON_BARB, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, TALONFLAME @ SHARP_BEAK, MALE
+		tr_extra GALE_WINGS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, ROOST
+	tr_mon 46, NIDOKING @ LUM_BERRY, MALE
+		tr_extra SHEER_FORCE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, EARTHQUAKE, POWER_WHIP_WOOD_HAMMER, HONE_CLAWS
+	tr_mon 49, RILLABOOM @ SITRUS_BERRY, MALE
+		tr_extra PUNK_ROCK
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, EARTHQUAKE, U_TURN, TAUNT
+	end_trainer
+
+	def_trainer 177, "<RIVAL>" ; Rillaboom, team 3
+	tr_mon 45, LUXRAY @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE
+		tr_evs 144 HP, 144 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, TENTACRUEL @ POISON_BARB, MALE
+		tr_extra CLEAR_BODY
+		tr_evs 144 SAt, 144 Spe
+		tr_moves SLUDGE_BOMB, HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 46, DONPHAN @ SOFT_SAND, MALE
+		tr_extra STURDY
+		tr_evs 144 HP, 144 Atk
+		tr_moves EARTHQUAKE, GUNK_SHOT, FOUL_PLAY, CHARM
+	tr_mon 49, RILLABOOM @ SITRUS_BERRY, MALE
+		tr_extra PUNK_ROCK
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, EARTHQUAKE, U_TURN, TAUNT
+	end_trainer
+
+	def_trainer 178, "<RIVAL>" ; Meowscarada, team 1
+	tr_mon 45, MISMAGIUS @ SPELL_TAG, MALE
+		tr_extra LEVITATE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves SHADOW_BALL, ENERGY_BALL, POWER_GEM, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, ARCANINE @ CHARCOAL, MALE
+		tr_extra INTIMIDATE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, PLAY_ROUGH, DRAGON_DANCE
+	tr_mon 46, NIDOKING @ POISON_BARB, MALE
+		tr_extra SHEER_FORCE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, EARTHQUAKE, POWER_WHIP_WOOD_HAMMER, HONE_CLAWS
+	tr_mon 49, MEOWSCARADA @ SITRUS_BERRY, MALE
+		tr_extra PROTEAN
+		tr_evs 144 Atk, 144 Spe
+		tr_moves SEED_BOMB, NIGHT_SLASH, PLAY_ROUGH, LEECH_SEED
+	end_trainer
+
+	def_trainer 179, "<RIVAL>" ; Meowscarada, team 2
+	tr_mon 45, KINGLER @ MYSTIC_WATER, MALE
+		tr_extra SHEER_FORCE
+		tr_evs 144 HP, 144 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CLOSE_COMBAT, SHADOW_CLAW, HONE_CLAWS
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, SKARMORY @ METAL_COAT, MALE
+		tr_extra STURDY
+		tr_evs 144 HP, 144 Atk
+		tr_moves STEEL_WING_PSYSHIELD_BASH, AERIAL_ACE, FOUL_PLAY, ROOST
+	tr_mon 46, ZOROARK @ SPELL_TAG, MALE
+		tr_extra CURSED_BODY
+		tr_evs 144 SAt, 144 Spe
+		tr_moves SHADOW_BALL, SWIFT, FOCUS_BLAST, NASTY_PLOT
+	tr_mon 49, MEOWSCARADA @ SITRUS_BERRY, MALE
+		tr_extra PROTEAN
+		tr_evs 144 Atk, 144 Spe
+		tr_moves SEED_BOMB, NIGHT_SLASH, PLAY_ROUGH, LEECH_SEED
+	end_trainer
+
+	def_trainer 180, "<RIVAL>" ; Meowscarada, team 3
+	tr_mon 45, POLIWRATH @ MYSTIC_WATER, MALE
+		tr_extra WATER_ABSORB
+		tr_evs 144 HP, 144 Atk
+		tr_moves WATERFALL, CLOSE_COMBAT, EARTHQUAKE, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, STEELIX @ METAL_COAT, MALE
+		tr_extra SHEER_FORCE
+		tr_evs 144 HP, 144 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 46, HYPNO @ TWISTEDSPOON, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 HP, 144 SAt
+		tr_moves PSYCHO_CUT, FOCUS_BLAST, DAZZLINGLEAM, CALM_MIND
+	tr_mon 49, MEOWSCARADA @ SITRUS_BERRY, MALE
+		tr_extra PROTEAN
+		tr_evs 144 Atk, 144 Spe
+		tr_moves SEED_BOMB, NIGHT_SLASH, PLAY_ROUGH, LEECH_SEED
+	end_trainer
+
+	def_trainer 181, "<RIVAL>" ; Charizard, team 1
+	tr_mon 45, GENGAR @ POISON_BARB, MALE
+		tr_extra CURSED_BODY
+		tr_evs 144 SAt, 144 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, GOLEM @ HARD_STONE, MALE
+		tr_extra STURDY
+		tr_evs 144 HP, 144 Atk
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 46, BRELOOM @ MIRACLE_SEED, MALE
+		tr_extra TECHNICIAN
+		tr_evs 144 HP, 144 Atk
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DRAIN_PUNCH, CUT, SING_HYPNOSIS_SPORE
+	tr_mon 49, CHARIZARD @ SITRUS_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves AIR_SLASH, FLAMETHROWER, FOCUS_BLAST, ROOST
+	end_trainer
+
+	def_trainer 182, "<RIVAL>" ; Charizard, team 2
+	tr_mon 45, PUPITAR @ EVIOLITE, MALE
+		tr_extra SHED_SKIN
+		tr_evs 144 HP, 144 Atk
+		tr_moves ROCK_SLIDE, EARTHQUAKE, CRUNCH, TAUNT
+	tr_mon 47, GOLBAT @ POISON_BARB, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
 	tr_mon 46, VICTREEBEL @ MIRACLE_SEED, MALE
 		tr_extra CHLOROPHYLL
-		tr_evs 144 Atk, 144 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, POISON_JAB, SLEEP_POWDER, SWORDS_DANCE
-	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
+		tr_evs 144 HP, 144 Atk
+		tr_moves POWER_WHIP_WOOD_HAMMER, SLUDGE_BOMB, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SWORDS_DANCE
+	tr_mon 46, KINGLER @ MYSTIC_WATER, MALE
+		tr_extra SHEER_FORCE
+		tr_evs 144 HP, 144 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CLOSE_COMBAT, SHADOW_CLAW, HONE_CLAWS
+	tr_mon 49, CHARIZARD @ SITRUS_BERRY, MALE
 		tr_extra BLAZE
 		tr_evs 144 SAt, 144 Spe
-		tr_moves SMOKESCREEN_FLASH, REVERSAL, DIG_PHANTOM_FORCE_DIVE, FLAMETHROWER
+		tr_moves AIR_SLASH, FLAMETHROWER, FOCUS_BLAST, ROOST
 	end_trainer
 
-	def_trainer 72, "<RIVAL>"
-	tr_mon 45, SNEASEL @ KINGS_ROCK, MALE
+	def_trainer 183, "<RIVAL>" ; Charizard, team 3
+	tr_mon 45, STEELIX @ METAL_COAT, MALE
+		tr_extra SHEER_FORCE
+		tr_evs 144 HP, 144 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 144 Atk, 144 Spe
-		tr_moves SLASH, ICE_PUNCH_ICE_FANG, HONE_CLAWS, FEINT_ATTACK
-	tr_mon 47, XATU @ TWISTEDSPOON, MALE
-		tr_extra EARLY_BIRD
-		tr_evs 144 SAt, 144 Spe
-		tr_moves PSYCHIC_M, AERIAL_ACE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SEISMIC_TOSS_NIGHT_SHADE
-	tr_mon 46, MAGNETON @ MAGNET
-		tr_extra MAGNET_PULL
-		tr_evs 144 SAt, 144 Spe
-		tr_moves THUNDERBOLT, TRI_ATTACK, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon 46, LARVESTA, MALE
-		tr_extra FLAME_BODY
-		tr_evs 144 SAt, 144 Spe
-		tr_moves FLAMETHROWER, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, FLAME_CHARGE_ESPER_WING, SUNNY_DAY
-	tr_mon 49, FERALIGATR @ SITRUS_BERRY, MALE
-		tr_extra TORRENT
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, OBSTAGOON @ BLACKGLASSES, MALE
+		tr_extra DEFIANT
 		tr_evs 144 Atk, 144 Spe
-		tr_moves CRUNCH, SURF, SLASH, REVERSAL
-	end_trainer
-
-	def_trainer 73, "<RIVAL>"
-	tr_mon 14, SPEAROW, MALE
-		tr_extra KEEN_EYE
-		tr_evs 72 Atk
-		tr_moves PECK, GROWL, LEER, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
-	tr_mon 16, GASTLY, MALE
-		tr_extra LEVITATE
-		tr_evs 72 SAt
-		tr_moves LICK, DISABLE, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 15, ONIX, MALE
-		tr_extra STURDY
-		tr_evs 72 Atk
-		tr_moves TACKLE_SCRATCH, WRAP, ROCK_THROW_VINE_WHIP, BODY_SLAM
-	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk
-		tr_moves RAZOR_LEAF, POISONPOWDER_POISON_GAS, HEALINGLIGHT, REFLECT ; No Light Screen
-	end_trainer
-
-	def_trainer 74, "<RIVAL>"
-	tr_mon 14, SPEAROW, MALE
-		tr_extra KEEN_EYE
-		tr_evs 72 Atk
-		tr_moves PECK, GROWL, LEER, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
-	tr_mon 16, GASTLY, MALE
-		tr_extra LEVITATE
-		tr_evs 72 SAt
-		tr_moves LICK, DISABLE, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 15, ONIX, MALE
-		tr_extra STURDY
-		tr_evs 72 Atk
-		tr_moves TACKLE_SCRATCH, WRAP, ROCK_THROW_VINE_WHIP, BODY_SLAM
-	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 72 SAt
-		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN_FLASH, LEER
-	end_trainer
-
-	def_trainer 75, "<RIVAL>"
-	tr_mon 14, SPEAROW, MALE
-		tr_extra KEEN_EYE
-		tr_evs 72 Atk
-		tr_moves PECK, GROWL, LEER, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
-	tr_mon 16, GASTLY, MALE
-		tr_extra LEVITATE
-		tr_evs 72 SAt
-		tr_moves LICK, DISABLE, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 15, ONIX, MALE
-		tr_extra STURDY
-		tr_evs 72 Atk
-		tr_moves TACKLE_SCRATCH, WRAP, ROCK_THROW_VINE_WHIP, BODY_SLAM
-	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 72 Spe
-		tr_moves WATER_GUN, RAGE, BITE, LEER
-	end_trainer
-
-	def_trainer 76, "<RIVAL>"
-	tr_mon 20, HAUNTER, MALE
-		tr_extra LEVITATE
-		tr_evs 104 SAt
-		tr_moves LICK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 18, FEAROW, MALE
-		tr_extra KEEN_EYE
-		tr_evs 104 Atk
-		tr_moves PECK, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, QUICK_ATTACK, AERIAL_ACE
-	tr_mon 19, ONIX, MALE
-		tr_extra STURDY
-		tr_evs 104 Atk
-		tr_moves TACKLE_SCRATCH, WRAP, ROCK_THROW_VINE_WHIP, BODY_SLAM
-	tr_mon 20, DRATINI, MALE
-		tr_extra SHED_SKIN
-		tr_evs 104 Atk
-		tr_moves WRAP, LEER, THUNDER_WAVE_GLARE_STUN_SPORE, AQUA_JET
-	tr_mon 22, BAYLEEF @ ORAN_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk, 32 SAt
-		tr_moves REFLECT, RAZOR_LEAF, POISONPOWDER_POISON_GAS, DISARM_VOICE
-	end_trainer
-
-	def_trainer 77, "<RIVAL>"
-	tr_mon 20, HAUNTER, MALE
-		tr_extra LEVITATE
-		tr_evs 104 SAt
-		tr_moves LICK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 18, FEAROW, MALE
-		tr_extra KEEN_EYE
-		tr_evs 104 Atk
-		tr_moves PECK, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, QUICK_ATTACK, AERIAL_ACE
-	tr_mon 19, ONIX, MALE
-		tr_extra STURDY
-		tr_evs 104 Atk
-		tr_moves TACKLE_SCRATCH, WRAP, ROCK_THROW_VINE_WHIP, BODY_SLAM
-	tr_mon 20, DRATINI, MALE
-		tr_extra SHED_SKIN
-		tr_evs 104 Atk
-		tr_moves WRAP, LEER, THUNDER_WAVE_GLARE_STUN_SPORE, AQUA_JET
-	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 72 SAt, 32 Spe
-		tr_moves LEER, SMOKESCREEN_FLASH, EMBER, QUICK_ATTACK
-	end_trainer
-
-	def_trainer 78, "<RIVAL>"
-	tr_mon 20, HAUNTER, MALE
-		tr_extra LEVITATE
-		tr_evs 104 SAt
-		tr_moves LICK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 18, FEAROW, MALE
-		tr_extra KEEN_EYE
-		tr_evs 104 Atk
-		tr_moves PECK, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, QUICK_ATTACK, AERIAL_ACE
-	tr_mon 19, ONIX, MALE
-		tr_extra STURDY
-		tr_evs 104 Atk
-		tr_moves TACKLE_SCRATCH, WRAP, ROCK_THROW_VINE_WHIP, BODY_SLAM
-	tr_mon 20, DRATINI, MALE
-		tr_extra SHED_SKIN
-		tr_evs 104 Atk
-		tr_moves WRAP, LEER, THUNDER_WAVE_GLARE_STUN_SPORE, AQUA_JET
-	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 32 Atk, 72 Spe
-		tr_moves LEER, RAGE, WATER_GUN, BITE
-	end_trainer
-
-	def_trainer 79, "<RIVAL>"
-	tr_mon 40, GENGAR, MALE
-		tr_extra CURSED_BODY
-		tr_evs 116 SAt, 116 Spe
-		tr_moves MEAN_LOOK_SPIDER_WEB, DARK_PULSE, SHADOW_BALL, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 39, FEAROW, MALE
-		tr_extra KEEN_EYE
-		tr_evs 116 Atk, 116 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, AERIAL_ACE, QUICK_ATTACK, STEEL_WING_PSYSHIELD_BASH
-	tr_mon 39, STEELIX, MALE
-		tr_extra STURDY
-		tr_evs 116 HP, 116 Atk
-		tr_moves IRON_TAIL, DRILL_RUN, CRUNCH, ROCK_SLIDE
-	tr_mon 41, DRAGONAIR, MALE
-		tr_extra SHED_SKIN
-		tr_evs 116 Atk, 116 Spe
-		tr_moves DRAGONBREATH, THUNDER_WAVE_GLARE_STUN_SPORE, AQUA_TAIL, BODY_SLAM
-	tr_mon 43, MEGANIUM @ SITRUS_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk, 160 SAt ; Still has some Atk EVs for continuity
-		tr_moves REFLECT, LIGHT_SCREEN, PETAL_DANCE_AEROBLAST, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
-	end_trainer
-
-	def_trainer 80, "<RIVAL>"
-	tr_mon 40, GENGAR, MALE
-		tr_extra CURSED_BODY
-		tr_evs 116 SAt, 116 Spe
-		tr_moves MEAN_LOOK_SPIDER_WEB, DARK_PULSE, SHADOW_BALL, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 39, FEAROW, MALE
-		tr_extra KEEN_EYE
-		tr_evs 116 Atk, 116 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, AERIAL_ACE, QUICK_ATTACK, STEEL_WING_PSYSHIELD_BASH
-	tr_mon 39, STEELIX, MALE
-		tr_extra STURDY
-		tr_evs 116 HP, 116 Atk
-		tr_moves IRON_TAIL, DRILL_RUN, CRUNCH, ROCK_SLIDE
-	tr_mon 41, DRAGONAIR, MALE
-		tr_extra SHED_SKIN
-		tr_evs 116 Atk, 116 Spe
-		tr_moves DRAGONBREATH, THUNDER_WAVE_GLARE_STUN_SPORE, AQUA_TAIL, BODY_SLAM
-	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 88 Atk, 72 SAt, 72 Spe
-		tr_moves SMOKESCREEN_FLASH, FLAME_CHARGE_ESPER_WING, DIG_PHANTOM_FORCE_DIVE, SWIFT
-	end_trainer
-
-	def_trainer 81, "<RIVAL>"
-	tr_mon 40, GENGAR, MALE
-		tr_extra CURSED_BODY
-		tr_evs 116 SAt, 116 Spe
-		tr_moves MEAN_LOOK_SPIDER_WEB, DARK_PULSE, SHADOW_BALL, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 39, FEAROW, MALE
-		tr_extra KEEN_EYE
-		tr_evs 116 Atk, 116 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, AERIAL_ACE, QUICK_ATTACK, STEEL_WING_PSYSHIELD_BASH
-	tr_mon 39, STEELIX, MALE
-		tr_extra STURDY
-		tr_evs 116 HP, 116 Atk
-		tr_moves IRON_TAIL, DRILL_RUN, CRUNCH, ROCK_SLIDE
-	tr_mon 41, DRAGONAIR, MALE
-		tr_extra SHED_SKIN
-		tr_evs 116 Atk, 116 Spe
-		tr_moves DRAGONBREATH, THUNDER_WAVE_GLARE_STUN_SPORE, AQUA_TAIL, BODY_SLAM
-	tr_mon 43, FERALIGATR @ SITRUS_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 160 Atk, 72 Spe
-		tr_moves SLASH, SURF, CRUNCH, NIGHT_SLASH
-	end_trainer
-
-	def_trainer 82, "<RIVAL>"
-	tr_mon 45, GENGAR @ SPELL_TAG, MALE
-		tr_extra CURSED_BODY
-		tr_evs 144 SAt, 144 Spe
-		tr_moves MEAN_LOOK_SPIDER_WEB, DARK_PULSE, SHADOW_BALL, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 47, FEAROW @ SHARP_BEAK, MALE
-		tr_extra KEEN_EYE
-		tr_evs 144 Atk, 144 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, QUICK_ATTACK, AERIAL_ACE
-	tr_mon 46, STEELIX @ SOFT_SAND, MALE
-		tr_extra STURDY
-		tr_evs 144 HP, 144 Atk
-		tr_moves IRON_HEAD_HYPER_FANG, EARTHQUAKE, STONE_EDGE, CRUNCH
-	tr_mon 46, DRAGONAIR @ SITRUS_BERRY, MALE
-		tr_extra SHED_SKIN
-		tr_evs 144 Atk, 144 Spe
-		tr_moves DRAGONBREATH, THUNDER_WAVE_GLARE_STUN_SPORE, AQUA_TAIL, BODY_SLAM
-	tr_mon 49, MEGANIUM @ SITRUS_BERRY, MALE
-		tr_extra OVERGROW
+		tr_moves NIGHT_SLASH, DOUBLE_EDGE, CROSS_CHOP, HONE_CLAWS
+	tr_mon 46, EXEGGUTOR @ MIRACLE_SEED, MALE
+		tr_extra CHLOROPHYLL
 		tr_evs 144 HP, 144 SAt
-		tr_moves REFLECT, LIGHT_SCREEN, ENERGY_BALL, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+		tr_moves ENERGY_BALL, PSYSHOCK, SLUDGE_BOMB, SING_HYPNOSIS_SPORE
+	tr_mon 49, CHARIZARD @ SITRUS_BERRY, MALE
+		tr_extra BLAZE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves AIR_SLASH, FLAMETHROWER, FOCUS_BLAST, ROOST
 	end_trainer
 
-	def_trainer 83, "<RIVAL>"
-	tr_mon 45, GENGAR @ SPELL_TAG, MALE
+	def_trainer 184, "<RIVAL>" ; Typhlosion, team 1
+	tr_mon 45, GENGAR @ POISON_BARB, MALE
 		tr_extra CURSED_BODY
 		tr_evs 144 SAt, 144 Spe
-		tr_moves MEAN_LOOK_SPIDER_WEB, DARK_PULSE, SHADOW_BALL, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 47, FEAROW @ SHARP_BEAK, MALE
-		tr_extra KEEN_EYE
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
 		tr_evs 144 Atk, 144 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, QUICK_ATTACK, AERIAL_ACE
-	tr_mon 46, STEELIX @ SOFT_SAND, MALE
-		tr_extra STURDY
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, STEELIX @ METAL_COAT, MALE
+		tr_extra SHEER_FORCE
 		tr_evs 144 HP, 144 Atk
-		tr_moves IRON_HEAD_HYPER_FANG, EARTHQUAKE, STONE_EDGE, CRUNCH
-	tr_mon 46, DRAGONAIR @ SITRUS_BERRY, MALE
-		tr_extra SHED_SKIN
-		tr_evs 144 Atk, 144 Spe
-		tr_moves DRAGONBREATH, THUNDER_WAVE_GLARE_STUN_SPORE, AQUA_TAIL, BODY_SLAM
+		tr_moves IRON_TAIL, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 46, ALAKAZAM @ TWISTEDSPOON, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 144 SAt, 144 Spe
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ENERGY_BALL, CALM_MIND
 	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
-		tr_extra BLAZE
+		tr_extra FLASH_FIRE
 		tr_evs 144 SAt, 144 Spe
-		tr_moves SMOKESCREEN_FLASH, REVERSAL, DIG_PHANTOM_FORCE_DIVE, FLAMETHROWER
+		tr_moves FLAMETHROWER, FOCUS_BLAST, EARTH_POWER, LEER
 	end_trainer
 
-	def_trainer 84, "<RIVAL>"
-	tr_mon 45, GENGAR @ SPELL_TAG, MALE
-		tr_extra CURSED_BODY
-		tr_evs 144 SAt, 144 Spe
-		tr_moves MEAN_LOOK_SPIDER_WEB, DARK_PULSE, SHADOW_BALL, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 47, FEAROW @ SHARP_BEAK, MALE
-		tr_extra KEEN_EYE
+	def_trainer 185, "<RIVAL>" ; Typhlosion, team 2
+	tr_mon 45, VAPOREON @ MYSTIC_WATER, MALE
+		tr_extra WATER_ABSORB
+		tr_evs 144 HP, 144 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLASH_CANNON, ICE_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
 		tr_evs 144 Atk, 144 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, QUICK_ATTACK, AERIAL_ACE
-	tr_mon 46, STEELIX @ SOFT_SAND, MALE
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, PINSIR @ SILVERPOWDER, MALE
+		tr_extra MOXIE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	tr_mon 46, PORYGON2 @ SILK_SCARF, GENDERLESS
+		tr_extra TRACE
+		tr_evs 144 HP, 144 SAt
+		tr_moves SWIFT, ICE_BEAM, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves FLAMETHROWER, FOCUS_BLAST, EARTH_POWER, LEER
+	end_trainer
+
+	def_trainer 186, "<RIVAL>" ; Typhlosion, team 3
+	tr_mon 45, MISMAGIUS @ SPELL_TAG, MALE
+		tr_extra LEVITATE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves SHADOW_BALL, ENERGY_BALL, POWER_GEM, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, SKARMORY @ METAL_COAT, MALE
 		tr_extra STURDY
 		tr_evs 144 HP, 144 Atk
-		tr_moves IRON_HEAD_HYPER_FANG, EARTHQUAKE, STONE_EDGE, CRUNCH
-	tr_mon 46, DRAGONAIR @ SITRUS_BERRY, MALE
-		tr_extra SHED_SKIN
+		tr_moves STEEL_WING_PSYSHIELD_BASH, AERIAL_ACE, FOUL_PLAY, ROOST
+	tr_mon 46, GOLDUCK @ MYSTIC_WATER, MALE
+		tr_extra DAMP
+		tr_evs 144 SAt, 144 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, ICE_BEAM, NASTY_PLOT
+	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves FLAMETHROWER, FOCUS_BLAST, EARTH_POWER, LEER
+	end_trainer
+
+	def_trainer 187, "<RIVAL>" ; Blaziken, team 1
+	tr_mon 45, GENGAR @ POISON_BARB, MALE
+		tr_extra CURSED_BODY
+		tr_evs 144 SAt, 144 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
 		tr_evs 144 Atk, 144 Spe
-		tr_moves DRAGONBREATH, THUNDER_WAVE_GLARE_STUN_SPORE, AQUA_TAIL, BODY_SLAM
-	tr_mon 49, FERALIGATR @ SITRUS_BERRY, MALE
-		tr_extra TORRENT
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, FEAROW @ SHARP_BEAK, MALE
+		tr_extra KEEN_EYE
 		tr_evs 144 Atk, 144 Spe
-		tr_moves CRUNCH, SURF, SLASH, REVERSAL
-	end_trainer
-
-	def_trainer 85, "<RIVAL>"
-	tr_mon 14, SCYTHER, MALE
-		tr_extra SWARM
-		tr_evs 72 Atk
-		tr_moves QUICK_ATTACK, LEER, FOCUS_ENERGY, PURSUIT
-	tr_mon 16, CLEFAIRY, FEMALE
-		tr_extra MAGIC_GUARD
-		tr_evs 72 SAt
-		tr_moves TACKLE_SCRATCH, ENCORE, SING_HYPNOSIS_SPORE, CHARM
-	tr_mon 15, SANDSHREW, MALE
-		tr_extra SAND_VEIL
-		tr_evs 72 Atk
-		tr_moves TACKLE_SCRATCH, DEFENSE_CURL_WITHDRAW_HARDEN, MUD_SLAP_TWIN_BEAM, POISON_STING
-	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk
-		tr_moves RAZOR_LEAF, POISONPOWDER_POISON_GAS, HEALINGLIGHT, REFLECT ; No Light Screen
-	end_trainer
-
-	def_trainer 86, "<RIVAL>"
-	tr_mon 14, SCYTHER, MALE
-		tr_extra SWARM
-		tr_evs 72 Atk
-		tr_moves QUICK_ATTACK, LEER, FOCUS_ENERGY, PURSUIT
-	tr_mon 16, CLEFAIRY, FEMALE
-		tr_extra MAGIC_GUARD
-		tr_evs 72 SAt
-		tr_moves TACKLE_SCRATCH, ENCORE, SING_HYPNOSIS_SPORE, CHARM
-	tr_mon 15, SANDSHREW, MALE
-		tr_extra SAND_VEIL
-		tr_evs 72 Atk
-		tr_moves TACKLE_SCRATCH, DEFENSE_CURL_WITHDRAW_HARDEN, MUD_SLAP_TWIN_BEAM, POISON_STING
-	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 72 SAt
-		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN_FLASH, LEER
-	end_trainer
-
-	def_trainer 87, "<RIVAL>"
-	tr_mon 14, SCYTHER, MALE
-		tr_extra SWARM
-		tr_evs 72 Atk
-		tr_moves QUICK_ATTACK, LEER, FOCUS_ENERGY, PURSUIT
-	tr_mon 16, CLEFAIRY, FEMALE
-		tr_extra MAGIC_GUARD
-		tr_evs 72 SAt
-		tr_moves TACKLE_SCRATCH, ENCORE, SING_HYPNOSIS_SPORE, CHARM
-	tr_mon 15, SANDSHREW, MALE
-		tr_extra SAND_VEIL
-		tr_evs 72 Atk
-		tr_moves TACKLE_SCRATCH, DEFENSE_CURL_WITHDRAW_HARDEN, MUD_SLAP_TWIN_BEAM, POISON_STING
-	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 72 Spe
-		tr_moves WATER_GUN, RAGE, BITE, LEER
-	end_trainer
-
-	def_trainer 88, "<RIVAL>"
-	tr_mon 20, SCYTHER, MALE
-		tr_extra SWARM
-		tr_evs 104 Atk
-		tr_moves QUICK_ATTACK, LEER, FOCUS_ENERGY, PURSUIT
-	tr_mon 18, CLEFAIRY, FEMALE
-		tr_extra MAGIC_GUARD
-		tr_evs 104 SAt
-		tr_moves TACKLE_SCRATCH, ENCORE, SING_HYPNOSIS_SPORE, CHARM
-	tr_mon 19, SANDSHREW, MALE
-		tr_extra SAND_VEIL
-		tr_evs 104 Atk
-		tr_moves TACKLE_SCRATCH, DEFENSE_CURL_WITHDRAW_HARDEN, MUD_SLAP_TWIN_BEAM, POISON_STING
-	tr_mon 20, METANG
-		tr_extra CLEAR_BODY
-		tr_evs 104 Atk
-		tr_moves TACKLE_SCRATCH, STEEL_WING_PSYSHIELD_BASH, METAL_CLAW, ICE_SHARD_BULLET_PUNCH
-	tr_mon 22, BAYLEEF @ ORAN_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk, 32 SAt
-		tr_moves REFLECT, RAZOR_LEAF, POISONPOWDER_POISON_GAS, DISARM_VOICE
-	end_trainer
-
-	def_trainer 89, "<RIVAL>"
-	tr_mon 20, SCYTHER, MALE
-		tr_extra SWARM
-		tr_evs 104 Atk
-		tr_moves QUICK_ATTACK, LEER, FOCUS_ENERGY, PURSUIT
-	tr_mon 18, CLEFAIRY, FEMALE
-		tr_extra MAGIC_GUARD
-		tr_evs 104 SAt
-		tr_moves TACKLE_SCRATCH, ENCORE, SING_HYPNOSIS_SPORE, CHARM
-	tr_mon 19, SANDSHREW, MALE
-		tr_extra SAND_VEIL
-		tr_evs 104 Atk
-		tr_moves TACKLE_SCRATCH, DEFENSE_CURL_WITHDRAW_HARDEN, MUD_SLAP_TWIN_BEAM, POISON_STING
-	tr_mon 20, METANG
-		tr_extra CLEAR_BODY
-		tr_evs 104 Atk
-		tr_moves TACKLE_SCRATCH, STEEL_WING_PSYSHIELD_BASH, METAL_CLAW, ICE_SHARD_BULLET_PUNCH
-	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 72 SAt, 32 Spe
-		tr_moves LEER, SMOKESCREEN_FLASH, EMBER, QUICK_ATTACK
-	end_trainer
-
-	def_trainer 90, "<RIVAL>"
-	tr_mon 20, SCYTHER, MALE
-		tr_extra SWARM
-		tr_evs 104 Atk
-		tr_moves QUICK_ATTACK, LEER, FOCUS_ENERGY, PURSUIT
-	tr_mon 18, CLEFAIRY, FEMALE
-		tr_extra MAGIC_GUARD
-		tr_evs 104 SAt
-		tr_moves TACKLE_SCRATCH, ENCORE, SING_HYPNOSIS_SPORE, CHARM
-	tr_mon 19, SANDSHREW, MALE
-		tr_extra SAND_VEIL
-		tr_evs 104 Atk
-		tr_moves TACKLE_SCRATCH, DEFENSE_CURL_WITHDRAW_HARDEN, MUD_SLAP_TWIN_BEAM, POISON_STING
-	tr_mon 20, METANG
-		tr_extra CLEAR_BODY
-		tr_evs 104 Atk
-		tr_moves TACKLE_SCRATCH, STEEL_WING_PSYSHIELD_BASH, METAL_CLAW, ICE_SHARD_BULLET_PUNCH
-	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 32 Atk, 72 Spe
-		tr_moves LEER, RAGE, WATER_GUN, BITE
-	end_trainer
-
-	def_trainer 91, "<RIVAL>"
-	tr_mon 40, KLEAVOR, MALE
-		tr_extra SWARM
-		tr_evs 116 Atk, 116 Spe
-		tr_moves X_SCISSOR, AERIAL_ACE, SLASH, CEASELESS_EDGE_STONE_AXE
-	tr_mon 39, CLEFABLE, FEMALE
-		tr_extra MAGIC_GUARD
-		tr_evs 116 HP, 116 SAt
-		tr_moves DAZZLINGLEAM, THUNDERBOLT, ICE_BEAM, REFLECT
-	tr_mon 39, SANDSLASH, MALE
-		tr_extra SAND_VEIL
-		tr_evs 116 HP, 116 Atk
-		tr_moves SLASH, DRILL_RUN, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SWORDS_DANCE
-	tr_mon 41, METANG
-		tr_extra CLEAR_BODY
-		tr_evs 116 HP, 116 Atk
-		tr_moves METAL_CLAW, PSYCHO_CUT, ICE_SHARD_BULLET_PUNCH, FLASH_CANNON
-	tr_mon 43, MEGANIUM @ SITRUS_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk, 160 SAt ; Still has some Atk EVs for continuity
-		tr_moves REFLECT, LIGHT_SCREEN, PETAL_DANCE_AEROBLAST, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
-	end_trainer
-
-	def_trainer 92, "<RIVAL>"
-	tr_mon 40, KLEAVOR, MALE
-		tr_extra SWARM
-		tr_evs 116 Atk, 116 Spe
-		tr_moves X_SCISSOR, AERIAL_ACE, SLASH, CEASELESS_EDGE_STONE_AXE
-	tr_mon 39, CLEFABLE, FEMALE
-		tr_extra MAGIC_GUARD
-		tr_evs 116 HP, 116 SAt
-		tr_moves DAZZLINGLEAM, THUNDERBOLT, ICE_BEAM, REFLECT
-	tr_mon 39, SANDSLASH, MALE
-		tr_extra SAND_VEIL
-		tr_evs 116 HP, 116 Atk
-		tr_moves SLASH, DRILL_RUN, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SWORDS_DANCE
-	tr_mon 41, METANG
-		tr_extra CLEAR_BODY
-		tr_evs 116 HP, 116 Atk
-		tr_moves METAL_CLAW, PSYCHO_CUT, ICE_SHARD_BULLET_PUNCH, FLASH_CANNON
-	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 88 Atk, 72 SAt, 72 Spe
-		tr_moves SMOKESCREEN_FLASH, FLAME_CHARGE_ESPER_WING, DIG_PHANTOM_FORCE_DIVE, SWIFT
-	end_trainer
-
-	def_trainer 93, "<RIVAL>"
-	tr_mon 40, KLEAVOR, MALE
-		tr_extra SWARM
-		tr_evs 116 Atk, 116 Spe
-		tr_moves X_SCISSOR, AERIAL_ACE, SLASH, CEASELESS_EDGE_STONE_AXE
-	tr_mon 39, CLEFABLE, FEMALE
-		tr_extra MAGIC_GUARD
-		tr_evs 116 HP, 116 SAt
-		tr_moves DAZZLINGLEAM, THUNDERBOLT, ICE_BEAM, REFLECT
-	tr_mon 39, SANDSLASH, MALE
-		tr_extra SAND_VEIL
-		tr_evs 116 HP, 116 Atk
-		tr_moves SLASH, DRILL_RUN, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SWORDS_DANCE
-	tr_mon 41, METANG
-		tr_extra CLEAR_BODY
-		tr_evs 116 HP, 116 Atk
-		tr_moves METAL_CLAW, PSYCHO_CUT, ICE_SHARD_BULLET_PUNCH, FLASH_CANNON
-	tr_mon 43, FERALIGATR @ SITRUS_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 160 Atk, 72 Spe
-		tr_moves SLASH, SURF, CRUNCH, NIGHT_SLASH
-	end_trainer
-
-	def_trainer 94, "<RIVAL>"
-	tr_mon 45, KLEAVOR @ SILVERPOWDER, MALE
-		tr_extra SWARM
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, DRILL_RUN, ROOST
+	tr_mon 46, STEELIX @ METAL_COAT, MALE
+		tr_extra SHEER_FORCE
+		tr_evs 144 HP, 144 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 49, BLAZIKEN @ SITRUS_BERRY, MALE
+		tr_extra SPEED_BOOST
 		tr_evs 144 Atk, 144 Spe
-		tr_moves X_SCISSOR, STONE_EDGE, NIGHT_SLASH, SWORDS_DANCE
-	tr_mon 47, CLEFABLE @ LEFTOVERS, FEMALE
+		tr_moves HI_JUMP_KICK, FLARE_BLITZ_WAVE_CRASH, BRAVE_BIRD, BULK_UP
+	end_trainer
+
+	def_trainer 188, "<RIVAL>" ; Blaziken, team 2
+	tr_mon 45, CLODSIRE @ POISON_BARB, MALE
+		tr_extra WATER_ABSORB
+		tr_evs 144 HP, 144 Atk
+		tr_moves GUNK_SHOT, EARTHQUAKE, POWER_WHIP_WOOD_HAMMER, FRESH_SNACK_RECOVER
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, UMBREON @ BLACKGLASSES, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 HP, 144 Atk
+		tr_moves FOUL_PLAY, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, FLASH_CANNON, SING_HYPNOSIS_SPORE
+	tr_mon 46, ALAKAZAM @ TWISTEDSPOON, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 144 SAt, 144 Spe
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ENERGY_BALL, CALM_MIND
+	tr_mon 49, BLAZIKEN @ SITRUS_BERRY, MALE
+		tr_extra SPEED_BOOST
+		tr_evs 144 Atk, 144 Spe
+		tr_moves HI_JUMP_KICK, FLARE_BLITZ_WAVE_CRASH, BRAVE_BIRD, BULK_UP
+	end_trainer
+
+	def_trainer 189, "<RIVAL>" ; Blaziken, team 3
+	tr_mon 45, SKARMORY @ METAL_COAT, MALE
+		tr_extra STURDY
+		tr_evs 144 HP, 144 Atk
+		tr_moves STEEL_WING_PSYSHIELD_BASH, AERIAL_ACE, FOUL_PLAY, ROOST
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, SLOWBRO @ MYSTIC_WATER, MALE
+		tr_extra REGENERATOR
+		tr_evs 144 HP, 144 SAt
+		tr_moves SURF, PSYCHIC_M, FOCUS_BLAST, LIGHT_SCREEN
+	tr_mon 46, ZOROARK @ SPELL_TAG, MALE
+		tr_extra CURSED_BODY
+		tr_evs 144 SAt, 144 Spe
+		tr_moves SHADOW_BALL, SWIFT, FOCUS_BLAST, NASTY_PLOT
+	tr_mon 49, BLAZIKEN @ SITRUS_BERRY, MALE
+		tr_extra SPEED_BOOST
+		tr_evs 144 Atk, 144 Spe
+		tr_moves HI_JUMP_KICK, FLARE_BLITZ_WAVE_CRASH, BRAVE_BIRD, BULK_UP
+	end_trainer
+
+	def_trainer 190, "<RIVAL>" ; Delphox, team 1
+	tr_mon 45, UMBREON @ BLACKGLASSES, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 HP, 144 Atk
+		tr_moves FOUL_PLAY, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, FLASH_CANNON, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, TINKATON @ METAL_COAT, FEMALE
+		tr_extra MOLD_BREAKER
+		tr_evs 144 Atk, 144 Spe
+		tr_moves GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, PLAY_ROUGH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 46, GOLDUCK @ MYSTIC_WATER, MALE
+		tr_extra DAMP
+		tr_evs 144 SAt, 144 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, ICE_BEAM, NASTY_PLOT
+	tr_mon 49, DELPHOX @ SITRUS_BERRY, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 144 SAt, 144 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLAMETHROWER, FOCUS_BLAST, CALM_MIND
+	end_trainer
+
+	def_trainer 191, "<RIVAL>" ; Delphox, team 2
+	tr_mon 45, POLIWRATH @ MYSTIC_WATER, MALE
+		tr_extra WATER_ABSORB
+		tr_evs 144 HP, 144 Atk
+		tr_moves WATERFALL, CLOSE_COMBAT, EARTHQUAKE, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, URSARING @ SILK_SCARF, MALE
+		tr_extra GUTS
+		tr_evs 144 HP, 144 Atk
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, EARTHQUAKE, GUNK_SHOT, HONE_CLAWS
+	tr_mon 46, SCIZOR @ METAL_COAT, MALE
+		tr_extra TECHNICIAN
+		tr_evs 144 HP, 144 Atk
+		tr_moves CUT, X_SCISSOR, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 49, DELPHOX @ SITRUS_BERRY, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 144 SAt, 144 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLAMETHROWER, FOCUS_BLAST, CALM_MIND
+	end_trainer
+
+	def_trainer 192, "<RIVAL>" ; Delphox, team 3
+	tr_mon 45, SKARMORY @ METAL_COAT, MALE
+		tr_extra STURDY
+		tr_evs 144 HP, 144 Atk
+		tr_moves STEEL_WING_PSYSHIELD_BASH, AERIAL_ACE, FOUL_PLAY, ROOST
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, LUXRAY @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE
+		tr_evs 144 HP, 144 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 46, PORYGON_Z @ SILK_SCARF, GENDERLESS
+		tr_extra ADAPTABILITY
+		tr_evs 144 SAt, 144 Spe
+		tr_moves SWIFT, ICE_BEAM, THUNDERBOLT, NASTY_PLOT
+	tr_mon 49, DELPHOX @ SITRUS_BERRY, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 144 SAt, 144 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLAMETHROWER, FOCUS_BLAST, CALM_MIND
+	end_trainer
+
+	def_trainer 193, "<RIVAL>" ; Incineroar, team 1
+	tr_mon 45, KLEAVOR @ HARD_STONE, MALE
+		tr_extra SHEER_FORCE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves ROCK_THROW_VINE_WHIP, X_SCISSOR, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, CLEFABLE @ FAIRYFEATHER, MALE
 		tr_extra MAGIC_GUARD
 		tr_evs 144 HP, 144 SAt
-		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, CALM_MIND
+		tr_moves MOONBLAST, FOCUS_BLAST, FLAMETHROWER, SING_HYPNOSIS_SPORE
 	tr_mon 46, SANDSLASH @ SOFT_SAND, MALE
 		tr_extra SAND_VEIL
 		tr_evs 144 HP, 144 Atk
-		tr_moves SLASH, EARTH_POWER, ROCK_SLIDE, SWORDS_DANCE
-	tr_mon 46, METANG
-		tr_extra CLEAR_BODY
+		tr_moves EARTHQUAKE, SHADOW_CLAW, X_SCISSOR, SWORDS_DANCE
+	tr_mon 49, INCINEROAR @ SITRUS_BERRY, MALE
+		tr_extra INTIMIDATE
 		tr_evs 144 HP, 144 Atk
-		tr_moves METAL_CLAW, PSYCHO_CUT, PURSUIT, BULLDOZE
-	tr_mon 49, MEGANIUM @ SITRUS_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 144 HP, 144 SAt
-		tr_moves REFLECT, LIGHT_SCREEN, ENERGY_BALL, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+		tr_moves BITE, FLARE_BLITZ_WAVE_CRASH, EARTHQUAKE, BULK_UP
 	end_trainer
 
-	def_trainer 95, "<RIVAL>"
-	tr_mon 45, KLEAVOR @ SILVERPOWDER, MALE
-		tr_extra SWARM
+	def_trainer 194, "<RIVAL>" ; Incineroar, team 2
+	tr_mon 45, DONPHAN @ SOFT_SAND, MALE
+		tr_extra STURDY
+		tr_evs 144 HP, 144 Atk
+		tr_moves EARTHQUAKE, GUNK_SHOT, FOUL_PLAY, CHARM
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
 		tr_evs 144 Atk, 144 Spe
-		tr_moves X_SCISSOR, STONE_EDGE, NIGHT_SLASH, SWORDS_DANCE
-	tr_mon 47, CLEFABLE @ LEFTOVERS, FEMALE
-		tr_extra MAGIC_GUARD
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, SLOWBRO @ MYSTIC_WATER, MALE
+		tr_extra REGENERATOR
 		tr_evs 144 HP, 144 SAt
-		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, CALM_MIND
+		tr_moves SURF, PSYCHIC_M, FOCUS_BLAST, LIGHT_SCREEN
+	tr_mon 46, GALLADE @ BLACK_BELT, MALE
+		tr_extra SHARPNESS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves DYNAMICPUNCH, PSYCHO_CUT, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SWORDS_DANCE
+	tr_mon 49, INCINEROAR @ SITRUS_BERRY, MALE
+		tr_extra INTIMIDATE
+		tr_evs 144 HP, 144 Atk
+		tr_moves BITE, FLARE_BLITZ_WAVE_CRASH, EARTHQUAKE, BULK_UP
+	end_trainer
+
+	def_trainer 195, "<RIVAL>" ; Incineroar, team 3
+	tr_mon 45, LUCARIO @ METAL_COAT, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves IRON_TAIL, FOCUS_BLAST, EARTHQUAKE, CALM_MIND
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, LUXRAY @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE
+		tr_evs 144 HP, 144 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 46, FLYGON @ DRAGON_FANG, MALE
+		tr_extra LEVITATE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves DRAGON_CLAW, EARTHQUAKE, CLOSE_COMBAT, DRAGON_DANCE
+	tr_mon 49, INCINEROAR @ SITRUS_BERRY, MALE
+		tr_extra INTIMIDATE
+		tr_evs 144 HP, 144 Atk
+		tr_moves BITE, FLARE_BLITZ_WAVE_CRASH, EARTHQUAKE, BULK_UP
+	end_trainer
+
+	def_trainer 196, "<RIVAL>" ; Skeledirge, team 1
+	tr_mon 45, XATU @ SHARP_BEAK, MALE
+		tr_extra MAGIC_BOUNCE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves AIR_SLASH, PSYCHIC_M, DAZZLINGLEAM, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, VICTREEBEL @ MIRACLE_SEED, MALE
+		tr_extra CHLOROPHYLL
+		tr_evs 144 HP, 144 Atk
+		tr_moves POWER_WHIP_WOOD_HAMMER, SLUDGE_BOMB, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SWORDS_DANCE
+	tr_mon 46, PAWNIARD @ METAL_COAT, MALE
+		tr_extra SHARPNESS
+		tr_evs 144 HP, 144 Atk
+		tr_moves CUT, NIGHT_SLASH, SHADOW_CLAW, HONE_CLAWS
+	tr_mon 49, SKELEDIRGE @ SITRUS_BERRY, MALE
+		tr_extra UNAWARE
+		tr_evs 144 HP, 144 SAt
+		tr_moves SHADOW_BALL, MOONBLAST, SCALD, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 197, "<RIVAL>" ; Skeledirge, team 2
+	tr_mon 45, GOLEM @ HARD_STONE, MALE
+		tr_extra STURDY
+		tr_evs 144 HP, 144 Atk
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, MIGHTYENA @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE
+		tr_evs 144 HP, 144 Atk
+		tr_moves CRUNCH, PLAY_ROUGH, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 46, AMBIPOM @ SILK_SCARF, MALE
+		tr_extra TECHNICIAN
+		tr_evs 144 Atk, 144 Spe
+		tr_moves DOUBLE_EDGE, SHADOW_CLAW, DOUBLE_SLAP_PIN_MISSILE, HONE_CLAWS
+	tr_mon 49, SKELEDIRGE @ SITRUS_BERRY, MALE
+		tr_extra UNAWARE
+		tr_evs 144 HP, 144 SAt
+		tr_moves SHADOW_BALL, MOONBLAST, SCALD, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 198, "<RIVAL>" ; Skeledirge, team 3
+	tr_mon 45, SCIZOR @ METAL_COAT, MALE
+		tr_extra TECHNICIAN
+		tr_evs 144 HP, 144 Atk
+		tr_moves CUT, X_SCISSOR, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
 	tr_mon 46, SANDSLASH @ SOFT_SAND, MALE
 		tr_extra SAND_VEIL
 		tr_evs 144 HP, 144 Atk
-		tr_moves SLASH, EARTH_POWER, ROCK_SLIDE, SWORDS_DANCE
-	tr_mon 46, METANG
-		tr_extra CLEAR_BODY
-		tr_evs 144 HP, 144 Atk
-		tr_moves METAL_CLAW, PSYCHO_CUT, PURSUIT, BULLDOZE
-	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
-		tr_extra BLAZE
+		tr_moves EARTHQUAKE, SHADOW_CLAW, X_SCISSOR, SWORDS_DANCE
+	tr_mon 46, GOLDUCK @ MYSTIC_WATER, MALE
+		tr_extra DAMP
 		tr_evs 144 SAt, 144 Spe
-		tr_moves SMOKESCREEN_FLASH, REVERSAL, DIG_PHANTOM_FORCE_DIVE, FLAMETHROWER
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, ICE_BEAM, NASTY_PLOT
+	tr_mon 49, SKELEDIRGE @ SITRUS_BERRY, MALE
+		tr_extra UNAWARE
+		tr_evs 144 HP, 144 SAt
+		tr_moves SHADOW_BALL, MOONBLAST, SCALD, SING_HYPNOSIS_SPORE
 	end_trainer
 
-	def_trainer 96, "<RIVAL>"
-	tr_mon 45, KLEAVOR @ SILVERPOWDER, MALE
-		tr_extra SWARM
+	def_trainer 199, "<RIVAL>" ; Blastoise, team 1
+	tr_mon 45, GENGAR @ POISON_BARB, MALE
+		tr_extra CURSED_BODY
+		tr_evs 144 SAt, 144 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
 		tr_evs 144 Atk, 144 Spe
-		tr_moves X_SCISSOR, STONE_EDGE, NIGHT_SLASH, SWORDS_DANCE
-	tr_mon 47, CLEFABLE @ LEFTOVERS, FEMALE
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, ARCANINE @ CHARCOAL, MALE
+		tr_extra INTIMIDATE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, PLAY_ROUGH, DRAGON_DANCE
+	tr_mon 46, SCIZOR @ METAL_COAT, MALE
+		tr_extra TECHNICIAN
+		tr_evs 144 HP, 144 Atk
+		tr_moves CUT, X_SCISSOR, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 49, BLASTOISE @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 144 HP, 144 Atk
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, EARTHQUAKE, SHELL_SMASH
+	end_trainer
+
+	def_trainer 200, "<RIVAL>" ; Blastoise, team 2
+	tr_mon 45, HOUNDOOM @ BLACKGLASSES, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, GOLEM @ HARD_STONE, MALE
+		tr_extra STURDY
+		tr_evs 144 HP, 144 Atk
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 46, HYPNO @ TWISTEDSPOON, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 HP, 144 SAt
+		tr_moves PSYCHO_CUT, FOCUS_BLAST, DAZZLINGLEAM, CALM_MIND
+	tr_mon 49, BLASTOISE @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 144 HP, 144 Atk
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, EARTHQUAKE, SHELL_SMASH
+	end_trainer
+
+	def_trainer 201, "<RIVAL>" ; Blastoise, team 3
+	tr_mon 45, LUXRAY @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE
+		tr_evs 144 HP, 144 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, STEELIX @ METAL_COAT, MALE
+		tr_extra SHEER_FORCE
+		tr_evs 144 HP, 144 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 46, AMBIPOM @ SILK_SCARF, MALE
+		tr_extra TECHNICIAN
+		tr_evs 144 Atk, 144 Spe
+		tr_moves DOUBLE_EDGE, SHADOW_CLAW, DOUBLE_SLAP_PIN_MISSILE, HONE_CLAWS
+	tr_mon 49, BLASTOISE @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 144 HP, 144 Atk
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, EARTHQUAKE, SHELL_SMASH
+	end_trainer
+
+	def_trainer 202, "<RIVAL>" ; Feraligatr, team 1
+	tr_mon 45, GENGAR @ POISON_BARB, MALE
+		tr_extra CURSED_BODY
+		tr_evs 144 SAt, 144 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, GOLEM @ HARD_STONE, MALE
+		tr_extra STURDY
+		tr_evs 144 HP, 144 Atk
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 46, ALAKAZAM @ TWISTEDSPOON, MALE
 		tr_extra MAGIC_GUARD
-		tr_evs 144 HP, 144 SAt
-		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, CALM_MIND
-	tr_mon 46, SANDSLASH @ SOFT_SAND, MALE
-		tr_extra SAND_VEIL
-		tr_evs 144 HP, 144 Atk
-		tr_moves SLASH, EARTH_POWER, ROCK_SLIDE, SWORDS_DANCE
-	tr_mon 46, METANG
-		tr_extra CLEAR_BODY
-		tr_evs 144 HP, 144 Atk
-		tr_moves METAL_CLAW, PSYCHO_CUT, PURSUIT, BULLDOZE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ENERGY_BALL, CALM_MIND
 	tr_mon 49, FERALIGATR @ SITRUS_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 144 Atk, 144 Spe
-		tr_moves CRUNCH, SURF, SLASH, REVERSAL
-	end_trainer
-
-	def_trainer 97, "<RIVAL>"
-	tr_mon 14, GASTLY, MALE
-		tr_extra LEVITATE
-		tr_evs 72 SAt
-		tr_moves LICK, DISABLE, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 16, RIOLU, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 72 Atk
-		tr_moves QUICK_ATTACK, ENDURE, COUNTER, FEINT_ATTACK
-	tr_mon 15, LARVITAR, MALE
-		tr_extra GUTS
-		tr_evs 72 Atk
-		tr_moves BITE, LEER, SANDSTORM, SCREECH
-	tr_mon 18, BAYLEEF @ ORAN_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk
-		tr_moves RAZOR_LEAF, POISONPOWDER_POISON_GAS, HEALINGLIGHT, REFLECT ; No Light Screen
-	end_trainer
-
-	def_trainer 98, "<RIVAL>"
-	tr_mon 14, GASTLY, MALE
-		tr_extra LEVITATE
-		tr_evs 72 SAt
-		tr_moves LICK, DISABLE, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 16, RIOLU, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 72 Atk
-		tr_moves QUICK_ATTACK, ENDURE, COUNTER, FEINT_ATTACK
-	tr_mon 15, LARVITAR, MALE
-		tr_extra GUTS
-		tr_evs 72 Atk
-		tr_moves BITE, LEER, SANDSTORM, SCREECH
-	tr_mon 18, QUILAVA @ ORAN_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 72 SAt
-		tr_moves QUICK_ATTACK, EMBER, SMOKESCREEN_FLASH, LEER
-	end_trainer
-
-	def_trainer 99, "<RIVAL>"
-	tr_mon 14, GASTLY, MALE
-		tr_extra LEVITATE
-		tr_evs 72 SAt
-		tr_moves LICK, DISABLE, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 16, RIOLU, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 72 Atk
-		tr_moves QUICK_ATTACK, ENDURE, COUNTER, FEINT_ATTACK
-	tr_mon 15, LARVITAR, MALE
-		tr_extra GUTS
-		tr_evs 72 Atk
-		tr_moves BITE, LEER, SANDSTORM, SCREECH
-	tr_mon 18, CROCONAW @ ORAN_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 72 Spe
-		tr_moves WATER_GUN, RAGE, BITE, LEER
-	end_trainer
-
-	def_trainer 100, "<RIVAL>"
-	tr_mon 20, HAUNTER, MALE
-		tr_extra LEVITATE
-		tr_evs 104 SAt
-		tr_moves LICK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 18, RIOLU, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 104 Atk
-		tr_moves QUICK_ATTACK, ENDURE, COUNTER, FEINT_ATTACK
-	tr_mon 19, LARVITAR, MALE
-		tr_extra GUTS
-		tr_evs 104 Atk
-		tr_moves BITE, LEER, SANDSTORM, SCREECH
-	tr_mon 20, MAGNEMITE
-		tr_extra MAGNET_PULL
-		tr_evs 104 SAt
-		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, OCTAZOOKA_MIRROR_SHOT, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 22, BAYLEEF @ ORAN_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk, 32 SAt
-		tr_moves REFLECT, RAZOR_LEAF, POISONPOWDER_POISON_GAS, DISARM_VOICE
-	end_trainer
-
-	def_trainer 101, "<RIVAL>"
-	tr_mon 20, HAUNTER, MALE
-		tr_extra LEVITATE
-		tr_evs 104 SAt
-		tr_moves LICK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 18, RIOLU, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 104 Atk
-		tr_moves QUICK_ATTACK, ENDURE, COUNTER, FEINT_ATTACK
-	tr_mon 19, LARVITAR, MALE
-		tr_extra GUTS
-		tr_evs 104 Atk
-		tr_moves BITE, LEER, SANDSTORM, SCREECH
-	tr_mon 20, MAGNEMITE
-		tr_extra MAGNET_PULL
-		tr_evs 104 SAt
-		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, OCTAZOOKA_MIRROR_SHOT, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 22, QUILAVA @ ORAN_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 72 SAt, 32 Spe
-		tr_moves LEER, SMOKESCREEN_FLASH, EMBER, QUICK_ATTACK
-	end_trainer
-
-	def_trainer 102, "<RIVAL>"
-	tr_mon 20, HAUNTER, MALE
-		tr_extra LEVITATE
-		tr_evs 104 SAt
-		tr_moves LICK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, MEAN_LOOK_SPIDER_WEB, CURSE
-	tr_mon 18, RIOLU, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 104 Atk
-		tr_moves QUICK_ATTACK, ENDURE, COUNTER, FEINT_ATTACK
-	tr_mon 19, LARVITAR, MALE
-		tr_extra GUTS
-		tr_evs 104 Atk
-		tr_moves BITE, LEER, SANDSTORM, SCREECH
-	tr_mon 20, MAGNEMITE
-		tr_extra MAGNET_PULL
-		tr_evs 104 SAt
-		tr_moves TACKLE_SCRATCH, THUNDERSHOCK, OCTAZOOKA_MIRROR_SHOT, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 22, CROCONAW @ ORAN_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 32 Atk, 72 Spe
-		tr_moves LEER, RAGE, WATER_GUN, BITE
-	end_trainer
-
-	def_trainer 103, "<RIVAL>"
-	tr_mon 40, GENGAR, MALE
-		tr_extra CURSED_BODY
-		tr_evs 116 SAt, 116 Spe
-		tr_moves MEAN_LOOK_SPIDER_WEB, DARK_PULSE, SHADOW_BALL, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 39, RIOLU, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves DRAIN_PUNCH, QUICK_ATTACK, COUNTER, SWORDS_DANCE
-	tr_mon 39, PUPITAR, MALE
-		tr_extra SHED_SKIN
-		tr_evs 116 HP, 116 Atk
-		tr_moves ROCK_SLIDE, CRUNCH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SANDSTORM
-	tr_mon 41, MAGNEMITE
-		tr_extra MAGNET_PULL
-		tr_evs 116 SAt, 116 Spe
-		tr_moves THUNDERBOLT, FLASH_CANNON, THUNDER_WAVE_GLARE_STUN_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 43, MEGANIUM @ SITRUS_BERRY, MALE
-		tr_extra OVERGROW
-		tr_evs 72 Atk, 160 SAt ; Still has some Atk EVs for continuity
-		tr_moves REFLECT, LIGHT_SCREEN, PETAL_DANCE_AEROBLAST, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
-	end_trainer
-
-	def_trainer 104, "<RIVAL>"
-	tr_mon 40, GENGAR, MALE
-		tr_extra CURSED_BODY
-		tr_evs 116 SAt, 116 Spe
-		tr_moves MEAN_LOOK_SPIDER_WEB, DARK_PULSE, SHADOW_BALL, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 39, RIOLU, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves DRAIN_PUNCH, QUICK_ATTACK, COUNTER, SWORDS_DANCE
-	tr_mon 39, PUPITAR, MALE
-		tr_extra SHED_SKIN
-		tr_evs 116 HP, 116 Atk
-		tr_moves ROCK_SLIDE, CRUNCH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SANDSTORM
-	tr_mon 41, MAGNEMITE
-		tr_extra MAGNET_PULL
-		tr_evs 116 SAt, 116 Spe
-		tr_moves THUNDERBOLT, FLASH_CANNON, THUNDER_WAVE_GLARE_STUN_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 43, TYPHLOSION @ SITRUS_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 88 Atk, 72 SAt, 72 Spe
-		tr_moves SMOKESCREEN_FLASH, FLAME_CHARGE_ESPER_WING, DIG_PHANTOM_FORCE_DIVE, SWIFT
-	end_trainer
-
-	def_trainer 105, "<RIVAL>"
-	tr_mon 40, GENGAR, MALE
-		tr_extra CURSED_BODY
-		tr_evs 116 SAt, 116 Spe
-		tr_moves MEAN_LOOK_SPIDER_WEB, DARK_PULSE, SHADOW_BALL, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 39, RIOLU, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 116 Atk, 116 Spe
-		tr_moves DRAIN_PUNCH, QUICK_ATTACK, COUNTER, SWORDS_DANCE
-	tr_mon 39, PUPITAR, MALE
-		tr_extra SHED_SKIN
-		tr_evs 116 HP, 116 Atk
-		tr_moves ROCK_SLIDE, CRUNCH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SANDSTORM
-	tr_mon 41, MAGNEMITE
-		tr_extra MAGNET_PULL
-		tr_evs 116 SAt, 116 Spe
-		tr_moves THUNDERBOLT, FLASH_CANNON, THUNDER_WAVE_GLARE_STUN_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 43, FERALIGATR @ SITRUS_BERRY, MALE
-		tr_extra TORRENT
-		tr_evs 160 Atk, 72 Spe
-		tr_moves SLASH, SURF, CRUNCH, NIGHT_SLASH
-	end_trainer
-
-	def_trainer 106, "<RIVAL>"
-	tr_mon 45, GENGAR @ SPELL_TAG, MALE
-		tr_extra CURSED_BODY
-		tr_evs 144 SAt, 144 Spe
-		tr_moves MEAN_LOOK_SPIDER_WEB, DARK_PULSE, SHADOW_BALL, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 47, RIOLU, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 144 Atk, 144 Spe
-		tr_moves SHADOW_SNEAK_MACH_PUNCH, QUICK_ATTACK, COUNTER, SWORDS_DANCE
-	tr_mon 46, PUPITAR @ SOFT_SAND, MALE
-		tr_extra SHED_SKIN
+		tr_extra SHEER_FORCE
 		tr_evs 144 HP, 144 Atk
-		tr_moves STONE_EDGE, CRUNCH, EARTH_POWER, IRON_HEAD_HYPER_FANG
-	tr_mon 46, MAGNETON @ MAGNET
-		tr_extra MAGNET_PULL
+		tr_moves AQUA_TAIL, EARTHQUAKE, PSYCHO_CUT, HONE_CLAWS
+	end_trainer
+
+	def_trainer 203, "<RIVAL>" ; Feraligatr, team 2
+	tr_mon 45, JOLTEON @ MAGNET, MALE
+		tr_extra VOLT_ABSORB
 		tr_evs 144 SAt, 144 Spe
-		tr_moves THUNDERBOLT, TRI_ATTACK, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon 49, MEGANIUM @ SITRUS_BERRY, MALE
-		tr_extra OVERGROW
+		tr_moves THUNDERBOLT, FLASH_CANNON, STRANGE_STEAM, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, KLEAVOR @ HARD_STONE, MALE
+		tr_extra SHEER_FORCE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves ROCK_THROW_VINE_WHIP, X_SCISSOR, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 46, PORYGON2 @ SILK_SCARF, GENDERLESS
+		tr_extra TRACE
 		tr_evs 144 HP, 144 SAt
-		tr_moves REFLECT, LIGHT_SCREEN, ENERGY_BALL, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
-	end_trainer
-
-	def_trainer 107, "<RIVAL>"
-	tr_mon 45, GENGAR @ SPELL_TAG, MALE
-		tr_extra CURSED_BODY
-		tr_evs 144 SAt, 144 Spe
-		tr_moves MEAN_LOOK_SPIDER_WEB, DARK_PULSE, SHADOW_BALL, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 47, RIOLU, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 144 Atk, 144 Spe
-		tr_moves SHADOW_SNEAK_MACH_PUNCH, QUICK_ATTACK, COUNTER, SWORDS_DANCE
-	tr_mon 46, PUPITAR @ SOFT_SAND, MALE
-		tr_extra SHED_SKIN
-		tr_evs 144 HP, 144 Atk
-		tr_moves STONE_EDGE, CRUNCH, EARTH_POWER, IRON_HEAD_HYPER_FANG
-	tr_mon 46, MAGNETON @ MAGNET
-		tr_extra MAGNET_PULL
-		tr_evs 144 SAt, 144 Spe
-		tr_moves THUNDERBOLT, TRI_ATTACK, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon 49, TYPHLOSION @ SITRUS_BERRY, MALE
-		tr_extra BLAZE
-		tr_evs 144 SAt, 144 Spe
-		tr_moves SMOKESCREEN_FLASH, REVERSAL, DIG_PHANTOM_FORCE_DIVE, FLAMETHROWER
-	end_trainer
-
-	def_trainer 108, "<RIVAL>"
-	tr_mon 45, GENGAR @ SPELL_TAG, MALE
-		tr_extra CURSED_BODY
-		tr_evs 144 SAt, 144 Spe
-		tr_moves MEAN_LOOK_SPIDER_WEB, DARK_PULSE, SHADOW_BALL, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 47, RIOLU, MALE
-		tr_extra INNER_FOCUS
-		tr_evs 144 Atk, 144 Spe
-		tr_moves SHADOW_SNEAK_MACH_PUNCH, QUICK_ATTACK, COUNTER, SWORDS_DANCE
-	tr_mon 46, PUPITAR @ SOFT_SAND, MALE
-		tr_extra SHED_SKIN
-		tr_evs 144 HP, 144 Atk
-		tr_moves STONE_EDGE, CRUNCH, EARTH_POWER, IRON_HEAD_HYPER_FANG
-	tr_mon 46, MAGNETON @ MAGNET
-		tr_extra MAGNET_PULL
-		tr_evs 144 SAt, 144 Spe
-		tr_moves THUNDERBOLT, TRI_ATTACK, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
+		tr_moves SWIFT, ICE_BEAM, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon 49, FERALIGATR @ SITRUS_BERRY, MALE
-		tr_extra TORRENT
+		tr_extra SHEER_FORCE
+		tr_evs 144 HP, 144 Atk
+		tr_moves AQUA_TAIL, EARTHQUAKE, PSYCHO_CUT, HONE_CLAWS
+	end_trainer
+
+	def_trainer 204, "<RIVAL>" ; Feraligatr, team 3
+	tr_mon 45, XATU @ SHARP_BEAK, MALE
+		tr_extra MAGIC_BOUNCE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves AIR_SLASH, PSYCHIC_M, DAZZLINGLEAM, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
 		tr_evs 144 Atk, 144 Spe
-		tr_moves CRUNCH, SURF, SLASH, REVERSAL
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, DONPHAN @ SOFT_SAND, MALE
+		tr_extra STURDY
+		tr_evs 144 HP, 144 Atk
+		tr_moves EARTHQUAKE, GUNK_SHOT, FOUL_PLAY, CHARM
+	tr_mon 46, BRELOOM @ MIRACLE_SEED, MALE
+		tr_extra TECHNICIAN
+		tr_evs 144 HP, 144 Atk
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DRAIN_PUNCH, CUT, SING_HYPNOSIS_SPORE
+	tr_mon 49, FERALIGATR @ SITRUS_BERRY, MALE
+		tr_extra SHEER_FORCE
+		tr_evs 144 HP, 144 Atk
+		tr_moves AQUA_TAIL, EARTHQUAKE, PSYCHO_CUT, HONE_CLAWS
+	end_trainer
+
+	def_trainer 205, "<RIVAL>" ; Swampert, team 1
+	tr_mon 45, UMBREON @ BLACKGLASSES, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 HP, 144 Atk
+		tr_moves FOUL_PLAY, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, FLASH_CANNON, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, SCIZOR @ METAL_COAT, MALE
+		tr_extra TECHNICIAN
+		tr_evs 144 HP, 144 Atk
+		tr_moves CUT, X_SCISSOR, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 46, ALAKAZAM @ TWISTEDSPOON, MALE
+		tr_extra MAGIC_GUARD
+		tr_evs 144 SAt, 144 Spe
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ENERGY_BALL, CALM_MIND
+	tr_mon 49, SWAMPERT @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 144 HP, 144 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, EARTHQUAKE, FOUL_PLAY, GROWL
+	end_trainer
+
+	def_trainer 206, "<RIVAL>" ; Swampert, team 2
+	tr_mon 45, SKARMORY @ METAL_COAT, MALE
+		tr_extra STURDY
+		tr_evs 144 HP, 144 Atk
+		tr_moves STEEL_WING_PSYSHIELD_BASH, AERIAL_ACE, FOUL_PLAY, ROOST
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, HOUNDOOM @ BLACKGLASSES, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 46, HITMONLEE @ BLACK_BELT, MALE
+		tr_extra LIMBER
+		tr_evs 144 Atk, 144 Spe
+		tr_moves HI_JUMP_KICK, EARTHQUAKE, ICICLE_CRASH, BULK_UP
+	tr_mon 49, SWAMPERT @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 144 HP, 144 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, EARTHQUAKE, FOUL_PLAY, GROWL
+	end_trainer
+
+	def_trainer 207, "<RIVAL>" ; Swampert, team 3
+	tr_mon 45, BUTTERFREE @ SHARP_BEAK, MALE
+		tr_extra TINTED_LENS
+		tr_evs 144 HP, 144 SAt
+		tr_moves AIR_SLASH, BUG_BUZZ, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, GENGAR @ POISON_BARB, MALE
+		tr_extra CURSED_BODY
+		tr_evs 144 SAt, 144 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon 46, URSARING @ SILK_SCARF, MALE
+		tr_extra GUTS
+		tr_evs 144 HP, 144 Atk
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, EARTHQUAKE, GUNK_SHOT, HONE_CLAWS
+	tr_mon 49, SWAMPERT @ SITRUS_BERRY, MALE
+		tr_extra TORRENT
+		tr_evs 144 HP, 144 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, EARTHQUAKE, FOUL_PLAY, GROWL
+	end_trainer
+
+	def_trainer 208, "<RIVAL>" ; Samurott, team 1
+	tr_mon 45, KLEAVOR @ HARD_STONE, MALE
+		tr_extra SHEER_FORCE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves ROCK_THROW_VINE_WHIP, X_SCISSOR, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, SKARMORY @ METAL_COAT, MALE
+		tr_extra STURDY
+		tr_evs 144 HP, 144 Atk
+		tr_moves STEEL_WING_PSYSHIELD_BASH, AERIAL_ACE, FOUL_PLAY, ROOST
+	tr_mon 46, GALLADE @ BLACK_BELT, MALE
+		tr_extra SHARPNESS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves DYNAMICPUNCH, PSYCHO_CUT, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SWORDS_DANCE
+	tr_mon 49, SAMUROTT @ SITRUS_BERRY, MALE
+		tr_extra SHARPNESS
+		tr_evs 144 HP, 144 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, SHADOW_CLAW, TAUNT
+	end_trainer
+
+	def_trainer 209, "<RIVAL>" ; Samurott, team 2
+	tr_mon 45, NINETALES @ CHARCOAL, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, DARK_PULSE, NASTY_PLOT
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, DONPHAN @ SOFT_SAND, MALE
+		tr_extra STURDY
+		tr_evs 144 HP, 144 Atk
+		tr_moves EARTHQUAKE, GUNK_SHOT, FOUL_PLAY, CHARM
+	tr_mon 46, LUXRAY @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE
+		tr_evs 144 HP, 144 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 49, SAMUROTT @ SITRUS_BERRY, MALE
+		tr_extra SHARPNESS
+		tr_evs 144 HP, 144 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, SHADOW_CLAW, TAUNT
+	end_trainer
+
+	def_trainer 210, "<RIVAL>" ; Samurott, team 3
+	tr_mon 45, LYCANROC @ HARD_STONE, MALE
+		tr_extra KEEN_EYE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves ROCK_SLIDE, PSYCHO_CUT, CRUNCH, HONE_CLAWS
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, TALONFLAME @ SHARP_BEAK, MALE
+		tr_extra GALE_WINGS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, ROOST
+	tr_mon 46, MISMAGIUS @ SPELL_TAG, MALE
+		tr_extra LEVITATE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves SHADOW_BALL, ENERGY_BALL, POWER_GEM, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 49, SAMUROTT @ SITRUS_BERRY, MALE
+		tr_extra SHARPNESS
+		tr_evs 144 HP, 144 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, SHADOW_CLAW, TAUNT
+	end_trainer
+
+	def_trainer 211, "<RIVAL>" ; Greninja, team 1
+	tr_mon 45, SCIZOR @ METAL_COAT, MALE
+		tr_extra TECHNICIAN
+		tr_evs 144 HP, 144 Atk
+		tr_moves CUT, X_SCISSOR, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, ARCANINE @ CHARCOAL, MALE
+		tr_extra INTIMIDATE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, PLAY_ROUGH, DRAGON_DANCE
+	tr_mon 46, GOLEM @ HARD_STONE, MALE
+		tr_extra STURDY
+		tr_evs 144 HP, 144 Atk
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 49, GRENINJA @ SITRUS_BERRY, MALE
+		tr_extra PROTEAN
+		tr_evs 144 SAt, 144 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, DARK_PULSE, ICE_BEAM, SPIKES
+	end_trainer
+
+	def_trainer 212, "<RIVAL>" ; Greninja, team 2
+	tr_mon 45, GLISCOR @ SHARP_BEAK, MALE
+		tr_extra HYPER_CUTTER
+		tr_evs 144 Atk, 144 Spe
+		tr_moves AERIAL_ACE, EARTHQUAKE, PSYCHO_CUT, ROOST
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, HOUNDOOM @ BLACKGLASSES, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 46, VENOMOTH @ POISON_BARB, MALE
+		tr_extra TINTED_LENS
+		tr_evs 144 SAt, 144 Spe
+		tr_moves SLUDGE_BOMB, BUG_BUZZ, ENERGY_BALL, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 49, GRENINJA @ SITRUS_BERRY, MALE
+		tr_extra PROTEAN
+		tr_evs 144 SAt, 144 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, DARK_PULSE, ICE_BEAM, SPIKES
+	end_trainer
+
+	def_trainer 213, "<RIVAL>" ; Greninja, team 3
+	tr_mon 45, XATU @ SHARP_BEAK, MALE
+		tr_extra MAGIC_BOUNCE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves AIR_SLASH, PSYCHIC_M, DAZZLINGLEAM, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, STEELIX @ METAL_COAT, MALE
+		tr_extra SHEER_FORCE
+		tr_evs 144 HP, 144 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 46, BRELOOM @ MIRACLE_SEED, MALE
+		tr_extra TECHNICIAN
+		tr_evs 144 HP, 144 Atk
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DRAIN_PUNCH, CUT, SING_HYPNOSIS_SPORE
+	tr_mon 49, GRENINJA @ SITRUS_BERRY, MALE
+		tr_extra PROTEAN
+		tr_evs 144 SAt, 144 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, DARK_PULSE, ICE_BEAM, SPIKES
+	end_trainer
+
+	def_trainer 214, "<RIVAL>" ; Primarina, team 1
+	tr_mon 45, GENGAR @ POISON_BARB, MALE
+		tr_extra CURSED_BODY
+		tr_evs 144 SAt, 144 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, FEAROW @ SHARP_BEAK, MALE
+		tr_extra KEEN_EYE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, DRILL_RUN, ROOST
+	tr_mon 46, STEELIX @ METAL_COAT, MALE
+		tr_extra SHEER_FORCE
+		tr_evs 144 HP, 144 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 49, PRIMARINA @ SITRUS_BERRY, MALE
+		tr_extra PIXILATE
+		tr_evs 144 HP, 144 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MOONBLAST, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 215, "<RIVAL>" ; Primarina, team 2
+	tr_mon 45, HOUNDOOM @ BLACKGLASSES, MALE
+		tr_extra FLASH_FIRE
+		tr_evs 144 SAt, 144 Spe
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, ARBOK @ POISON_BARB, MALE
+		tr_extra INTIMIDATE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, EARTHQUAKE, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, BULK_UP
+	tr_mon 46, HYPNO @ TWISTEDSPOON, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 HP, 144 SAt
+		tr_moves PSYCHO_CUT, FOCUS_BLAST, DAZZLINGLEAM, CALM_MIND
+	tr_mon 49, PRIMARINA @ SITRUS_BERRY, MALE
+		tr_extra PIXILATE
+		tr_evs 144 HP, 144 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MOONBLAST, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 216, "<RIVAL>" ; Primarina, team 3
+	tr_mon 45, BEEDRILL @ POISON_BARB, MALE
+		tr_extra ADAPTABILITY
+		tr_evs 144 HP, 144 Atk
+		tr_moves POISON_JAB, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, SWORDS_DANCE
+	tr_mon 47, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS
+		tr_evs 144 Atk, 144 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 46, FLYGON @ DRAGON_FANG, MALE
+		tr_extra LEVITATE
+		tr_evs 144 Atk, 144 Spe
+		tr_moves DRAGON_CLAW, EARTHQUAKE, CLOSE_COMBAT, DRAGON_DANCE
+	tr_mon 46, ZOROARK @ SPELL_TAG, MALE
+		tr_extra CURSED_BODY
+		tr_evs 144 SAt, 144 Spe
+		tr_moves SHADOW_BALL, SWIFT, FOCUS_BLAST, NASTY_PLOT
+	tr_mon 49, PRIMARINA @ SITRUS_BERRY, MALE
+		tr_extra PIXILATE
+		tr_evs 144 HP, 144 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MOONBLAST, FOCUS_BLAST, SING_HYPNOSIS_SPORE
 	end_trainer
 
 
@@ -3923,1713 +6371,6523 @@ SECTION "Rival2Group", ROMX
 Rival2Group:
 
 	def_trainer_class RIVAL2
-	def_trainer 1, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, WEAVILE @ KINGS_ROCK, MALE
-		tr_extra PRESSURE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves SWORDS_DANCE, ICE_PUNCH_ICE_FANG, SLASH, CRUNCH
-	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 HP, 204 Atk
-		tr_moves POISON_JAB, SUPER_FANG, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, AERIAL_ACE
-	tr_mon LEVEL_FROM_BADGES + 5, MAGNEZONE @ MAGNET
-if DEF(FAITHFUL)
-		tr_extra STURDY, SATK_UP_ATK_DOWN
-else
-		tr_extra LEVITATE, SATK_UP_ATK_DOWN
-endc
-		tr_evs 252 SAt, 204 HP
-		tr_moves TRI_ATTACK, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon LEVEL_FROM_BADGES + 7, GENGAR @ SPELL_TAG, MALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves MEAN_LOOK_SPIDER_WEB, CURSE, SHADOW_BALL, SLUDGE_BOMB
-	tr_mon LEVEL_FROM_BADGES + 7, ALAKAZAM @ TWISTEDSPOON, MALE
-		tr_extra SATK_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves DISABLE, FRESH_SNACK_RECOVER, SHADOW_BALL, PSYCHIC_M
-	tr_mon LEVEL_FROM_BADGES + 9, MEGANIUM @ MIRACLE_SEED, MALE
-		tr_extra ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, EARTHQUAKE, BODY_SLAM, LIGHT_SCREEN
-	end_trainer
+; NUM_RIVAL_TEAMS teams for every starter in TypeStarterMons, see GetRivalPartyID
 
-	def_trainer 2, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, WEAVILE @ KINGS_ROCK, MALE
-		tr_extra PRESSURE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves SWORDS_DANCE, ICE_PUNCH_ICE_FANG, SLASH, CRUNCH
-	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 HP, 204 Atk
-		tr_moves POISON_JAB, SUPER_FANG, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, AERIAL_ACE
-	tr_mon LEVEL_FROM_BADGES + 5, MAGNEZONE @ MAGNET
-if DEF(FAITHFUL)
-		tr_extra STURDY, SATK_UP_ATK_DOWN
-else
-		tr_extra LEVITATE, SATK_UP_ATK_DOWN
-endc
-		tr_evs 252 SAt, 204 HP
-		tr_moves TRI_ATTACK, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon LEVEL_FROM_BADGES + 7, GENGAR @ SPELL_TAG, MALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves MEAN_LOOK_SPIDER_WEB, CURSE, SHADOW_BALL, SLUDGE_BOMB
-	tr_mon LEVEL_FROM_BADGES + 7, ALAKAZAM @ TWISTEDSPOON, MALE
-		tr_extra SATK_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves DISABLE, FRESH_SNACK_RECOVER, SHADOW_BALL, PSYCHIC_M
-	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHARCOAL, MALE
-		tr_extra SPE_UP_ATK_DOWN
-		tr_evs 204 Atk, 252 SAt
-		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH_THUNDER_FANG, SMOKESCREEN_FLASH
-	end_trainer
+; Mt. Moon
 
-	def_trainer 3, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, WEAVILE @ KINGS_ROCK, MALE
-		tr_extra PRESSURE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves SWORDS_DANCE, ICE_PUNCH_ICE_FANG, SLASH, CRUNCH
-	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 HP, 204 Atk
-		tr_moves POISON_JAB, SUPER_FANG, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, AERIAL_ACE
-	tr_mon LEVEL_FROM_BADGES + 5, MAGNEZONE @ MAGNET
-if DEF(FAITHFUL)
-		tr_extra STURDY, SATK_UP_ATK_DOWN
-else
-		tr_extra LEVITATE, SATK_UP_ATK_DOWN
-endc
-		tr_evs 252 SAt, 204 HP
-		tr_moves TRI_ATTACK, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon LEVEL_FROM_BADGES + 7, GENGAR @ SPELL_TAG, MALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves MEAN_LOOK_SPIDER_WEB, CURSE, SHADOW_BALL, SLUDGE_BOMB
-	tr_mon LEVEL_FROM_BADGES + 7, ALAKAZAM @ TWISTEDSPOON, MALE
-		tr_extra SATK_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves DISABLE, FRESH_SNACK_RECOVER, SHADOW_BALL, PSYCHIC_M
-	tr_mon LEVEL_FROM_BADGES + 9, FERALIGATR @ MYSTIC_WATER, MALE
-		tr_extra SPE_UP_SATK_DOWN
-		tr_evs 204 Atk, 252 Spe
-		tr_moves WATERFALL, CRUNCH, SLASH, REVERSAL
-	end_trainer
-
-	def_trainer 4, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, WEAVILE @ FOCUS_SASH, MALE
-		tr_extra PICKPOCKET, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves SWORDS_DANCE, ICICLE_CRASH, ICE_SHARD_BULLET_PUNCH, CRUNCH
-	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ CHOICE_BAND, MALE
-		tr_extra ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POISON_JAB, CRUNCH, BRAVE_BIRD, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 16, MAGNEZONE @ ASSAULT_VEST
-if DEF(FAITHFUL)
-		tr_extra STURDY, SATK_UP_ATK_DOWN
-else
-		tr_extra LEVITATE, SATK_UP_ATK_DOWN
-endc
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves VOLT_SWITCH, THUNDERBOLT, FLASH_CANNON, TRI_ATTACK
-	tr_mon LEVEL_FROM_BADGES + 19, GENGAR @ EXPERT_BELT, MALE
-if DEF(FAITHFUL)
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-else
-		tr_extra LEVITATE, SPE_UP_ATK_DOWN
-endc
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 19, ALAKAZAM @ LIFE_ORB, MALE
-		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves PSYCHIC_M, TRI_ATTACK, FOCUS_BLAST, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 20, MEGANIUM @ LEFTOVERS, MALE, MALE
-if DEF(FAITHFUL)
-		tr_extra LEAF_GUARD, ATK_UP_SATK_DOWN
-else
-		tr_extra NATURAL_CURE, ATK_UP_SATK_DOWN
-endc
-		tr_evs 252 HP, 4 SDf, 252 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, PLAY_ROUGH, EARTHQUAKE, SWORDS_DANCE
-	end_trainer
-
-	def_trainer 5, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, WEAVILE @ FOCUS_SASH, MALE
-		tr_extra PICKPOCKET, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves SWORDS_DANCE, ICICLE_CRASH, ICE_SHARD_BULLET_PUNCH, CRUNCH
-	tr_mon LEVEL_FROM_BADGES + 16, CROBAT @ CHOICE_BAND, MALE
-		tr_extra ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POISON_JAB, CRUNCH, BRAVE_BIRD, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 16, MAGNEZONE @ ASSAULT_VEST
-if DEF(FAITHFUL)
-		tr_extra STURDY, SATK_UP_ATK_DOWN
-else
-		tr_extra LEVITATE, SATK_UP_ATK_DOWN
-endc
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves VOLT_SWITCH, THUNDERBOLT, FLASH_CANNON, TRI_ATTACK
-	tr_mon LEVEL_FROM_BADGES + 19, GENGAR @ EXPERT_BELT, MALE
-if DEF(FAITHFUL)
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-else
-		tr_extra LEVITATE, SPE_UP_ATK_DOWN
-endc
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 19, ALAKAZAM @ LIFE_ORB, MALE
-		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves PSYCHIC_M, TRI_ATTACK, FOCUS_BLAST, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 20, TYPHLOSION @ LEFTOVERS
+	def_trainer 1, "<RIVAL>" ; Venusaur, team 1
+	tr_mon LEVEL_FROM_BADGES + 5, HOUNDOOM @ FOCUS_SASH, MALE
 		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 SDf, 252 Spe
-		tr_moves FIRE_BLAST, SOLAR_BEAM, EARTH_POWER, SUNNY_DAY
-	end_trainer
-
-def_trainer 6, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, WEAVILE @ FOCUS_SASH, MALE
-		tr_extra PICKPOCKET, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves SWORDS_DANCE, ICICLE_CRASH, ICE_SHARD_BULLET_PUNCH, CRUNCH
-	tr_mon LEVEL_FROM_BADGES + 16, CROBAT @ CHOICE_BAND, MALE
-		tr_extra ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POISON_JAB, CRUNCH, BRAVE_BIRD, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 16, MAGNEZONE @ ASSAULT_VEST
-if DEF(FAITHFUL)
-		tr_extra STURDY, SATK_UP_ATK_DOWN
-else
-		tr_extra LEVITATE, SATK_UP_ATK_DOWN
-endc
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves VOLT_SWITCH, THUNDERBOLT, FLASH_CANNON, TRI_ATTACK
-	tr_mon LEVEL_FROM_BADGES + 19, GENGAR @ EXPERT_BELT, MALE
-if DEF(FAITHFUL)
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-else
-		tr_extra LEVITATE, SPE_UP_ATK_DOWN
-endc
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 19, ALAKAZAM @ LIFE_ORB, MALE
-		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves PSYCHIC_M, TRI_ATTACK, FOCUS_BLAST, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 20, FERALIGATR @ LEFTOVERS, MALE
-		tr_extra SHEER_FORCE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves WATERFALL, CRUNCH, ICE_PUNCH_ICE_FANG, DRAGON_DANCE
-	end_trainer
-
-
-	def_trainer 7, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, SNEASLER @ FOCUS_SASH, MALE
-		tr_extra POISON_TOUCH, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves POISON_JAB, CLOSE_COMBAT, SWORDS_DANCE, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 6, MISMAGIUS @ LIFE_ORB, FEMALE
-		tr_extra LEVITATE, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 204 Spe
-		tr_moves SHADOW_BALL, DAZZLINGLEAM, THUNDERBOLT, CALM_MIND
-	tr_mon LEVEL_FROM_BADGES + 5, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves POISON_JAB, SUPER_FANG, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon LEVEL_FROM_BADGES + 7, ELECTIVIRE @ LIFE_ORB, MALE
-		tr_extra MOTOR_DRIVE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves WILD_CHARGE, CROSS_CHOP, EARTHQUAKE, ICE_PUNCH_ICE_FANG
-	tr_mon LEVEL_FROM_BADGES + 7, PINSIR @ LIFE_ORB, MALE
-		tr_extra HYPER_CUTTER, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves X_SCISSOR, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 9, MEGANIUM @ MIRACLE_SEED, MALE
-		tr_extra ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, EARTHQUAKE, BODY_SLAM, LIGHT_SCREEN
-	end_trainer
-
-	def_trainer 8, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, SNEASLER @ FOCUS_SASH, MALE
-		tr_extra POISON_TOUCH, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves POISON_JAB, CLOSE_COMBAT, SWORDS_DANCE, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 6, MISMAGIUS @ LIFE_ORB, FEMALE
-		tr_extra LEVITATE, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves SHADOW_BALL, DAZZLINGLEAM, THUNDERBOLT, CALM_MIND
-	tr_mon LEVEL_FROM_BADGES + 5, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves POISON_JAB, SUPER_FANG, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon LEVEL_FROM_BADGES + 7, ELECTIVIRE @ LIFE_ORB, MALE
-		tr_extra MOTOR_DRIVE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves WILD_CHARGE, CROSS_CHOP, EARTHQUAKE, ICE_PUNCH_ICE_FANG
-	tr_mon LEVEL_FROM_BADGES + 7, PINSIR @ LIFE_ORB, MALE
-		tr_extra HYPER_CUTTER, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves X_SCISSOR, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHARCOAL, MALE
-		tr_extra SPE_UP_ATK_DOWN
-		tr_evs 204 Atk, 252 SAt
-		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH_THUNDER_FANG, SMOKESCREEN_FLASH
-	end_trainer
-
-	def_trainer 9, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, SNEASLER @ FOCUS_SASH, MALE
-		tr_extra POISON_TOUCH, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves POISON_JAB, CLOSE_COMBAT, SWORDS_DANCE, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 6, MISMAGIUS @ LIFE_ORB, FEMALE
-		tr_extra LEVITATE, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves SHADOW_BALL, DAZZLINGLEAM, THUNDERBOLT, CALM_MIND
-	tr_mon LEVEL_FROM_BADGES + 5, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves POISON_JAB, SUPER_FANG, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon LEVEL_FROM_BADGES + 7, ELECTIVIRE @ LIFE_ORB, MALE
-		tr_extra MOTOR_DRIVE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves WILD_CHARGE, CROSS_CHOP, EARTHQUAKE, ICE_PUNCH_ICE_FANG
-	tr_mon LEVEL_FROM_BADGES + 7, PINSIR @ LIFE_ORB, MALE
-		tr_extra HYPER_CUTTER, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves X_SCISSOR, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 9, FERALIGATR @ MYSTIC_WATER, MALE
-		tr_extra SPE_UP_SATK_DOWN
-		tr_evs 204 Atk, 252 Spe
-		tr_moves WATERFALL, CRUNCH, SLASH, REVERSAL
-	end_trainer
-
-	def_trainer 10, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, PINSIR @ LIFE_ORB, MALE
-		tr_extra HYPER_CUTTER, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves X_SCISSOR, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 18, MISMAGIUS @ LIFE_ORB, FEMALE
-		tr_extra LEVITATE, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves SHADOW_BALL, DAZZLINGLEAM, THUNDERBOLT, CALM_MIND
-	tr_mon LEVEL_FROM_BADGES + 16, SNEASLER @ FOCUS_SASH, MALE
-		tr_extra POISON_TOUCH, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POISON_JAB, CLOSE_COMBAT, SWORDS_DANCE, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 19, ELECTIVIRE @ LIFE_ORB, MALE
-		tr_extra MOTOR_DRIVE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves WILD_CHARGE, CROSS_CHOP, EARTHQUAKE, ICE_PUNCH_ICE_FANG
-	tr_mon LEVEL_FROM_BADGES + 19, CROBAT @ CHOICE_BAND, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POISON_JAB, CRUNCH, BRAVE_BIRD, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 20, MEGANIUM @ LEFTOVERS, MALE, MALE
-if DEF(FAITHFUL)
-		tr_extra LEAF_GUARD, ATK_UP_SATK_DOWN
-else
-		tr_extra NATURAL_CURE, ATK_UP_SATK_DOWN
-endc
-		tr_evs 252 HP, 4 SDf, 252 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, PLAY_ROUGH, EARTHQUAKE, SWORDS_DANCE
-	end_trainer
-
-	def_trainer 11, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, PINSIR @ LIFE_ORB, MALE
-		tr_extra HYPER_CUTTER, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves X_SCISSOR, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 18, MISMAGIUS @ LIFE_ORB, FEMALE
-		tr_extra LEVITATE, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves SHADOW_BALL, DAZZLINGLEAM, THUNDERBOLT, CALM_MIND
-	tr_mon LEVEL_FROM_BADGES + 16, SNEASLER @ FOCUS_SASH, MALE
-		tr_extra POISON_TOUCH, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POISON_JAB, CLOSE_COMBAT, SWORDS_DANCE, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 19, ELECTIVIRE @ LIFE_ORB, MALE
-		tr_extra MOTOR_DRIVE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves WILD_CHARGE, CROSS_CHOP, EARTHQUAKE, ICE_PUNCH_ICE_FANG
-	tr_mon LEVEL_FROM_BADGES + 19, CROBAT @ CHOICE_BAND, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POISON_JAB, CRUNCH, BRAVE_BIRD, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 20, TYPHLOSION @ LEFTOVERS
-		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 SDf, 252 Spe
-		tr_moves FIRE_BLAST, SOLAR_BEAM, EARTH_POWER, SUNNY_DAY
-	end_trainer
-
-	def_trainer 12, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, PINSIR @ LIFE_ORB, MALE
-		tr_extra HYPER_CUTTER, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves X_SCISSOR, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 18, MISMAGIUS @ LIFE_ORB, FEMALE
-		tr_extra LEVITATE, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves SHADOW_BALL, DAZZLINGLEAM, THUNDERBOLT, CALM_MIND
-	tr_mon LEVEL_FROM_BADGES + 16, SNEASLER @ FOCUS_SASH, MALE
-		tr_extra POISON_TOUCH, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POISON_JAB, CLOSE_COMBAT, SWORDS_DANCE, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 19, ELECTIVIRE @ LIFE_ORB, MALE
-		tr_extra MOTOR_DRIVE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves WILD_CHARGE, CROSS_CHOP, EARTHQUAKE, ICE_PUNCH_ICE_FANG
-	tr_mon LEVEL_FROM_BADGES + 19, CROBAT @ CHOICE_BAND, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POISON_JAB, CRUNCH, BRAVE_BIRD, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 20, FERALIGATR @ LEFTOVERS, MALE
-		tr_extra SHEER_FORCE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves WATERFALL, CRUNCH, ICE_PUNCH_ICE_FANG, DRAGON_DANCE
-	end_trainer
-
-	def_trainer 13, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, FLAREON @ LEFTOVERS, MALE
-if DEF(FAITHFUL)
-		tr_extra FLASH_FIRE, ATK_UP_SATK_DOWN
-else
-		tr_extra FLUFFY, ATK_UP_SATK_DOWN
-endc
-		tr_evs 252 HP, 204 Atk
-		tr_moves FLARE_BLITZ_WAVE_CRASH, QUICK_ATTACK, BITE, WILL_O_WISP
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
 	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
 		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves POISON_JAB, SUPER_FANG, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon LEVEL_FROM_BADGES + 5, HERACROSS @ CHOICE_BAND, MALE
-		tr_extra GUTS, SPE_UP_SATK_DOWN
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, STEELIX @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, GOLDUCK @ LIFE_ORB, MALE
+		tr_extra DAMP, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, ICE_BEAM, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 7, HYPNO @ TWISTEDSPOON, MALE
+		tr_extra INNER_FOCUS, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ZAP_CANNON_LIGHT_OF_RUIN, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 9, VENUSAUR @ LEFTOVERS, MALE
+		tr_extra THICK_FAT, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, TOXIC
+	end_trainer
+
+	def_trainer 2, "<RIVAL>" ; Venusaur, team 2
+	tr_mon LEVEL_FROM_BADGES + 5, POLIWRATH @ MYSTIC_WATER, MALE
+		tr_extra WATER_ABSORB, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves WATERFALL, CLOSE_COMBAT, EARTHQUAKE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves POWER_WHIP_WOOD_HAMMER, CLOSE_COMBAT, STONE_EDGE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 7, PORYGON2 @ EVIOLITE
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, LYCANROC @ LIFE_ORB, MALE
+		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves STONE_EDGE, PSYCHO_CUT, CRUNCH, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, UMBREON @ ROCKY_HELMET, MALE
+		tr_extra INNER_FOCUS, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves FOUL_PLAY, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, FLASH_CANNON, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 7, MAGMORTAR @ CHARCOAL, MALE
+		tr_extra FLAME_BODY, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves MOONBLAST, FOCUS_BLAST, FLASH_CANNON, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 9, VENUSAUR @ LEFTOVERS, MALE
+		tr_extra THICK_FAT, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, TOXIC
+	end_trainer
+
+	def_trainer 3, "<RIVAL>" ; Venusaur, team 3
+	tr_mon LEVEL_FROM_BADGES + 5, SANDSLASH @ ROCKY_HELMET, MALE
+		tr_extra SAND_VEIL, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves EARTHQUAKE, STONE_EDGE, POISON_JAB, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, KINGLER @ MYSTIC_WATER, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CLOSE_COMBAT, SHADOW_CLAW, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, KINGAMBIT @ METAL_COAT, MALE
+		tr_extra SHARPNESS, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_HEAD_HYPER_FANG, NIGHT_SLASH, STONE_EDGE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, JYNX @ FOCUS_SASH, FEMALE
+		tr_extra OBLIVIOUS, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves FLAMETHROWER, HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 9, VENUSAUR @ LEFTOVERS, MALE
+		tr_extra THICK_FAT, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, TOXIC
+	end_trainer
+
+	def_trainer 4, "<RIVAL>" ; Meganium, team 1
+	tr_mon LEVEL_FROM_BADGES + 5, GENGAR @ FOCUS_SASH, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, HOUNDOOM @ LIFE_ORB, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 7, ALAKAZAM @ TWISTEDSPOON, MALE
+		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 7, WEAVILE @ EXPERT_BELT, MALE
+		tr_extra PRESSURE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves ICICLE_CRASH, CRUNCH, PSYCHO_CUT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, MEGANIUM @ LEFTOVERS, MALE
+		tr_extra OVERGROW, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves ENERGY_BALL, EARTHQUAKE, FOUL_PLAY, CALM_MIND
+	end_trainer
+
+	def_trainer 5, "<RIVAL>" ; Meganium, team 2
+	tr_mon LEVEL_FROM_BADGES + 5, FLAREON @ FOCUS_SASH, MALE
+		tr_extra GUTS, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, STONE_EDGE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, PINSIR @ LIFE_ORB, MALE
+		tr_extra MOXIE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, PORYGON2 @ SILK_SCARF, GENDERLESS
 		tr_extra TRACE, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 204 SAt
-		tr_moves TRI_ATTACK, THUNDERBOLT, ICE_BEAM, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 7, MAMOSWINE @ LIFE_ORB, MALE
-		tr_extra THICK_FAT, SPE_UP_SATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves TRI_ATTACK, ICE_BEAM, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 7, MAMOSWINE @ NEVERMELTICE, MALE
+		tr_extra THICK_FAT, ATK_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves EARTHQUAKE, ICICLE_CRASH, ICE_SHARD_BULLET_PUNCH, STONE_EDGE
-	tr_mon LEVEL_FROM_BADGES + 9, MEGANIUM @ MIRACLE_SEED, MALE
-		tr_extra ATK_UP_SATK_DOWN
+		tr_moves ICICLE_CRASH, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 9, MEGANIUM @ LEFTOVERS, MALE
+		tr_extra OVERGROW, ATK_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, EARTHQUAKE, BODY_SLAM, LIGHT_SCREEN
+		tr_moves ENERGY_BALL, EARTHQUAKE, FOUL_PLAY, CALM_MIND
 	end_trainer
 
-	def_trainer 14, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, VAPOREON @ LEFTOVERS, MALE
+	def_trainer 6, "<RIVAL>" ; Meganium, team 3
+	tr_mon LEVEL_FROM_BADGES + 5, LUCARIO @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves FLASH_CANNON, CLOSE_COMBAT, EARTHQUAKE, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, PUPITAR @ HARD_STONE, MALE
+		tr_extra SHED_SKIN, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves STONE_EDGE, EARTHQUAKE, CRUNCH, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, GYARADOS @ MYSTIC_WATER, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves AQUA_TAIL, FLY, EARTHQUAKE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, ELECTIVIRE @ EXPERT_BELT, MALE
+		tr_extra MOTOR_DRIVE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves WILD_CHARGE, CLOSE_COMBAT, EARTHQUAKE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 9, MEGANIUM @ LEFTOVERS, MALE
+		tr_extra OVERGROW, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves ENERGY_BALL, EARTHQUAKE, FOUL_PLAY, CALM_MIND
+	end_trainer
+
+	def_trainer 7, "<RIVAL>" ; Sceptile, team 1
+	tr_mon LEVEL_FROM_BADGES + 5, SKARMORY @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_HEAD_HYPER_FANG, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FOUL_PLAY, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, ARCANINE @ LIFE_ORB, MALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, HYPNO @ TWISTEDSPOON, MALE
+		tr_extra INNER_FOCUS, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ZAP_CANNON_LIGHT_OF_RUIN, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 7, TOXICROAK @ EXPERT_BELT, MALE
+		tr_extra DRY_SKIN, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, SCEPTILE @ LEFTOVERS, MALE
+		tr_extra OVERGROW, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, FOCUS_BLAST, TOXIC
+	end_trainer
+
+	def_trainer 8, "<RIVAL>" ; Sceptile, team 2
+	tr_mon LEVEL_FROM_BADGES + 5, KINGLER @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CLOSE_COMBAT, SHADOW_CLAW, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, UMBREON @ BLACKGLASSES, MALE
+		tr_extra INNER_FOCUS, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves FOUL_PLAY, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, FLASH_CANNON, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 7, NIDOKING @ LIFE_ORB, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, EARTHQUAKE, AQUA_TAIL, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, MAGNEZONE @ METAL_COAT, GENDERLESS
+		tr_extra MAGNET_PULL, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves FLASH_CANNON, THUNDERBOLT, SIGNAL_BEAM, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 9, SCEPTILE @ LEFTOVERS, MALE
+		tr_extra OVERGROW, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, FOCUS_BLAST, TOXIC
+	end_trainer
+
+	def_trainer 9, "<RIVAL>" ; Sceptile, team 3
+	tr_mon LEVEL_FROM_BADGES + 5, HOUNDOOM @ FOCUS_SASH, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, GOLEM @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, AMBIPOM @ LIFE_ORB, MALE
+		tr_extra TECHNICIAN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves DOUBLE_EDGE, SEED_BOMB, SHADOW_CLAW, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 7, STARMIE @ EXPERT_BELT, GENDERLESS
+		tr_extra NATURAL_CURE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, PSYCHIC_M, FOCUS_BLAST, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 9, SCEPTILE @ LEFTOVERS, MALE
+		tr_extra OVERGROW, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, FOCUS_BLAST, TOXIC
+	end_trainer
+
+	def_trainer 10, "<RIVAL>" ; Decidueye, team 1
+	tr_mon LEVEL_FROM_BADGES + 5, LUXRAY @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, ARCANINE @ LIFE_ORB, MALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, PINSIR @ EXPERT_BELT, MALE
+		tr_extra MOXIE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, TOXAPEX @ ROCKY_HELMET, MALE
+		tr_extra REGENERATOR, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves POISON_JAB, WATERFALL, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, DECIDUEYE @ LEFTOVERS, MALE
+		tr_extra ADAPTABILITY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 11, "<RIVAL>" ; Decidueye, team 2
+	tr_mon LEVEL_FROM_BADGES + 5, HOUNDOOM @ FOCUS_SASH, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, GOLEM @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, GOLDUCK @ LIFE_ORB, MALE
+		tr_extra DAMP, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, ICE_BEAM, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 7, SNEASLER @ EXPERT_BELT, MALE
+		tr_extra UNBURDEN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves GUNK_SHOT, CLOSE_COMBAT, SHADOW_CLAW, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, DECIDUEYE @ LEFTOVERS, MALE
+		tr_extra ADAPTABILITY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 12, "<RIVAL>" ; Decidueye, team 3
+	tr_mon LEVEL_FROM_BADGES + 5, OBSTAGOON @ LIFE_ORB, MALE
+		tr_extra DEFIANT, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves NIGHT_SLASH, DOUBLE_EDGE, CROSS_CHOP, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, LUCARIO @ EXPERT_BELT, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves FLASH_CANNON, CLOSE_COMBAT, EARTHQUAKE, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 7, FLYGON @ DRAGON_FANG, MALE
+		tr_extra LEVITATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves DRAGON_CLAW, EARTHQUAKE, CLOSE_COMBAT, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, LANTURN @ MYSTIC_WATER, MALE
 		tr_extra WATER_ABSORB, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 204 SAt
-		tr_moves SURF, ICE_BEAM, SHADOW_BALL, TOXIC
+		tr_evs 204 HP, 252 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, THUNDERBOLT, FLASH_CANNON, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 9, DECIDUEYE @ LEFTOVERS, MALE
+		tr_extra ADAPTABILITY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 13, "<RIVAL>" ; Rillaboom, team 1
+	tr_mon LEVEL_FROM_BADGES + 5, GENGAR @ FOCUS_SASH, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
 		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves POISON_JAB, SUPER_FANG, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon LEVEL_FROM_BADGES + 5, HERACROSS @ CHOICE_BAND, MALE
-		tr_extra GUTS, SPE_UP_SATK_DOWN
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, ARCANINE @ LIFE_ORB, MALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves POWER_WHIP_WOOD_HAMMER, CLOSE_COMBAT, STONE_EDGE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 7, PORYGON2 @ EVIOLITE
-		tr_extra TRACE, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 204 SAt
-		tr_moves TRI_ATTACK, THUNDERBOLT, ICE_BEAM, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 7, MAMOSWINE @ LIFE_ORB, MALE
-		tr_extra THICK_FAT, SPE_UP_SATK_DOWN
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, STEELIX @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, SIRFETCH_D @ MYSTIC_WATER, MALE
+		tr_extra STEADFAST, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, POISON_JAB, STEEL_WING_PSYSHIELD_BASH, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, RILLABOOM @ LEFTOVERS, MALE
+		tr_extra PUNK_ROCK, ATK_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves EARTHQUAKE, ICICLE_CRASH, ICE_SHARD_BULLET_PUNCH, STONE_EDGE
-	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHARCOAL, MALE
-		tr_extra SPE_UP_ATK_DOWN
-		tr_evs 204 Atk, 252 SAt
-		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH_THUNDER_FANG, SMOKESCREEN_FLASH
+		tr_moves POWER_WHIP_WOOD_HAMMER, EARTHQUAKE, STONE_EDGE, SWORDS_DANCE
 	end_trainer
 
-	def_trainer 15, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, JOLTEON @ CHOICE_SPECS, MALE
+	def_trainer 14, "<RIVAL>" ; Rillaboom, team 2
+	tr_mon LEVEL_FROM_BADGES + 5, PUPITAR @ EVIOLITE, MALE
+		tr_extra SHED_SKIN, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves STONE_EDGE, EARTHQUAKE, CRUNCH, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, TALONFLAME @ EXPERT_BELT, MALE
+		tr_extra GALE_WINGS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 7, NIDOKING @ POISON_BARB, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, EARTHQUAKE, AQUA_TAIL, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, TOXTRICITY @ SITRUS_BERRY, MALE
+		tr_extra TECHNICIAN, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves SLUDGE_BOMB, THUNDERBOLT, DRAIN_PUNCH, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 9, RILLABOOM @ LEFTOVERS, MALE
+		tr_extra PUNK_ROCK, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, EARTHQUAKE, STONE_EDGE, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 15, "<RIVAL>" ; Rillaboom, team 3
+	tr_mon LEVEL_FROM_BADGES + 5, LUXRAY @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, TENTACRUEL @ LIFE_ORB, MALE
+		tr_extra CLEAR_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves SLUDGE_BOMB, HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, DONPHAN @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves EARTHQUAKE, GUNK_SHOT, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, MACHAMP @ BLACK_BELT, MALE
+		tr_extra NO_GUARD, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves CLOSE_COMBAT, EARTHQUAKE, STONE_EDGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 9, RILLABOOM @ LEFTOVERS, MALE
+		tr_extra PUNK_ROCK, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, EARTHQUAKE, STONE_EDGE, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 16, "<RIVAL>" ; Meowscarada, team 1
+	tr_mon LEVEL_FROM_BADGES + 5, MISMAGIUS @ FOCUS_SASH, MALE
+		tr_extra LEVITATE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves SHADOW_BALL, HYDRO_PUMP_ARMOR_CANNON, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, ARCANINE @ LIFE_ORB, MALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, NIDOKING @ EXPERT_BELT, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, EARTHQUAKE, AQUA_TAIL, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, ELECTIVIRE @ MAGNET, MALE
+		tr_extra MOTOR_DRIVE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves WILD_CHARGE, CLOSE_COMBAT, EARTHQUAKE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 9, MEOWSCARADA @ LEFTOVERS, MALE
+		tr_extra PROTEAN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves SEED_BOMB, NIGHT_SLASH, PLAY_ROUGH, TOXIC
+	end_trainer
+
+	def_trainer 17, "<RIVAL>" ; Meowscarada, team 2
+	tr_mon LEVEL_FROM_BADGES + 5, KINGLER @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CLOSE_COMBAT, SHADOW_CLAW, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, SKARMORY @ METAL_COAT, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_HEAD_HYPER_FANG, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FOUL_PLAY, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, ZOROARK @ FOCUS_SASH, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves SHADOW_BALL, HYPER_VOICE, FOCUS_BLAST, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 7, MAGMORTAR @ CHARCOAL, MALE
+		tr_extra FLAME_BODY, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves MOONBLAST, FOCUS_BLAST, FLASH_CANNON, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 9, MEOWSCARADA @ LEFTOVERS, MALE
+		tr_extra PROTEAN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves SEED_BOMB, NIGHT_SLASH, PLAY_ROUGH, TOXIC
+	end_trainer
+
+	def_trainer 18, "<RIVAL>" ; Meowscarada, team 3
+	tr_mon LEVEL_FROM_BADGES + 5, POLIWRATH @ MYSTIC_WATER, MALE
+		tr_extra WATER_ABSORB, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves WATERFALL, CLOSE_COMBAT, EARTHQUAKE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, STEELIX @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, HYPNO @ TWISTEDSPOON, MALE
+		tr_extra INNER_FOCUS, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ZAP_CANNON_LIGHT_OF_RUIN, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 7, ARMAROUGE @ SITRUS_BERRY, MALE
+		tr_extra FLAME_BODY, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves PSYCHIC_M, FLAMETHROWER, FOCUS_BLAST, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 9, MEOWSCARADA @ LEFTOVERS, MALE
+		tr_extra PROTEAN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves SEED_BOMB, NIGHT_SLASH, PLAY_ROUGH, TOXIC
+	end_trainer
+
+	def_trainer 19, "<RIVAL>" ; Charizard, team 1
+	tr_mon LEVEL_FROM_BADGES + 5, GENGAR @ FOCUS_SASH, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, GOLEM @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, BRELOOM @ MIRACLE_SEED, MALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DRAIN_PUNCH, STONE_EDGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 7, WEAVILE @ LIFE_ORB, MALE
+		tr_extra PRESSURE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves ICICLE_CRASH, CRUNCH, PSYCHO_CUT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, CHARIZARD @ LEFTOVERS, MALE
+		tr_extra BLAZE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves AIR_SLASH, FLAMETHROWER, FOCUS_BLAST, WILL_O_WISP
+	end_trainer
+
+	def_trainer 20, "<RIVAL>" ; Charizard, team 2
+	tr_mon LEVEL_FROM_BADGES + 5, PUPITAR @ EVIOLITE, MALE
+		tr_extra SHED_SKIN, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves STONE_EDGE, EARTHQUAKE, CRUNCH, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, VICTREEBEL @ MIRACLE_SEED, MALE
+		tr_extra CHLOROPHYLL, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves POWER_WHIP_WOOD_HAMMER, SLUDGE_BOMB, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, KINGLER @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CLOSE_COMBAT, SHADOW_CLAW, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, MAGNEZONE @ METAL_COAT, GENDERLESS
+		tr_extra MAGNET_PULL, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves FLASH_CANNON, THUNDERBOLT, SIGNAL_BEAM, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 9, CHARIZARD @ LEFTOVERS, MALE
+		tr_extra BLAZE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves AIR_SLASH, FLAMETHROWER, FOCUS_BLAST, WILL_O_WISP
+	end_trainer
+
+	def_trainer 21, "<RIVAL>" ; Charizard, team 3
+	tr_mon LEVEL_FROM_BADGES + 5, STEELIX @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, OBSTAGOON @ LIFE_ORB, MALE
+		tr_extra DEFIANT, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves NIGHT_SLASH, DOUBLE_EDGE, CROSS_CHOP, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 7, EXEGGUTOR @ MIRACLE_SEED, MALE
+		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves ENERGY_BALL, PSYCHIC_M, EARTH_POWER, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 7, DRAGONAIR @ FOCUS_SASH, MALE
+		tr_extra MARVEL_SCALE, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves DRAGON_PULSE_POLLEN_PUFF, AQUA_TAIL, FLAMETHROWER, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, CHARIZARD @ LEFTOVERS, MALE
+		tr_extra BLAZE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves AIR_SLASH, FLAMETHROWER, FOCUS_BLAST, WILL_O_WISP
+	end_trainer
+
+	def_trainer 22, "<RIVAL>" ; Typhlosion, team 1
+	tr_mon LEVEL_FROM_BADGES + 5, GENGAR @ FOCUS_SASH, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, STEELIX @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, ALAKAZAM @ LIFE_ORB, MALE
+		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 7, WEAVILE @ EXPERT_BELT, MALE
+		tr_extra PRESSURE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves ICICLE_CRASH, CRUNCH, PSYCHO_CUT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ LEFTOVERS, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves FLAMETHROWER, FOCUS_BLAST, EARTH_POWER, WILL_O_WISP
+	end_trainer
+
+	def_trainer 23, "<RIVAL>" ; Typhlosion, team 2
+	tr_mon LEVEL_FROM_BADGES + 5, VAPOREON @ MYSTIC_WATER, MALE
+		tr_extra WATER_ABSORB, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLASH_CANNON, ICE_BEAM, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, PINSIR @ LIFE_ORB, MALE
+		tr_extra MOXIE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, PORYGON2 @ SILK_SCARF, GENDERLESS
+		tr_extra TRACE, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves TRI_ATTACK, ICE_BEAM, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 7, MAMOSWINE @ NEVERMELTICE, MALE
+		tr_extra THICK_FAT, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves ICICLE_CRASH, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ LEFTOVERS, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves FLAMETHROWER, FOCUS_BLAST, EARTH_POWER, WILL_O_WISP
+	end_trainer
+
+	def_trainer 24, "<RIVAL>" ; Typhlosion, team 3
+	tr_mon LEVEL_FROM_BADGES + 5, MISMAGIUS @ FOCUS_SASH, MALE
+		tr_extra LEVITATE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves SHADOW_BALL, HYDRO_PUMP_ARMOR_CANNON, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, SKARMORY @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_HEAD_HYPER_FANG, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FOUL_PLAY, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, GOLDUCK @ LIFE_ORB, MALE
+		tr_extra DAMP, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, ICE_BEAM, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 7, ELECTIVIRE @ EXPERT_BELT, MALE
+		tr_extra MOTOR_DRIVE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves WILD_CHARGE, CLOSE_COMBAT, EARTHQUAKE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ LEFTOVERS, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves FLAMETHROWER, FOCUS_BLAST, EARTH_POWER, WILL_O_WISP
+	end_trainer
+
+	def_trainer 25, "<RIVAL>" ; Blaziken, team 1
+	tr_mon LEVEL_FROM_BADGES + 5, GENGAR @ FOCUS_SASH, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, FEAROW @ LIFE_ORB, MALE
+		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, DRILL_RUN, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, STEELIX @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, DRAGONAIR @ DRAGON_FANG, MALE
+		tr_extra MARVEL_SCALE, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves DRAGON_PULSE_POLLEN_PUFF, AQUA_TAIL, FLAMETHROWER, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, BLAZIKEN @ LEFTOVERS, MALE
+		tr_extra SPEED_BOOST, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves CLOSE_COMBAT, FLARE_BLITZ_WAVE_CRASH, BRAVE_BIRD, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 26, "<RIVAL>" ; Blaziken, team 2
+	tr_mon LEVEL_FROM_BADGES + 5, CLODSIRE @ POISON_BARB, MALE
+		tr_extra WATER_ABSORB, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves GUNK_SHOT, EARTHQUAKE, AQUA_TAIL, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, UMBREON @ ROCKY_HELMET, MALE
+		tr_extra INNER_FOCUS, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves FOUL_PLAY, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, FLASH_CANNON, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 7, ALAKAZAM @ FOCUS_SASH, MALE
+		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 7, FLAPPLE @ MIRACLE_SEED, MALE
+		tr_extra RIPEN, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves BONEMERANG_DRAGON_DARTS, DRAGON_PULSE_POLLEN_PUFF, U_TURN, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, BLAZIKEN @ LEFTOVERS, MALE
+		tr_extra SPEED_BOOST, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves CLOSE_COMBAT, FLARE_BLITZ_WAVE_CRASH, BRAVE_BIRD, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 27, "<RIVAL>" ; Blaziken, team 3
+	tr_mon LEVEL_FROM_BADGES + 5, SKARMORY @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_HEAD_HYPER_FANG, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FOUL_PLAY, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, SLOWBRO @ MYSTIC_WATER, MALE
+		tr_extra REGENERATOR, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves SURF, PSYCHIC_M, FOCUS_BLAST, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 7, ZOROARK @ FOCUS_SASH, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves SHADOW_BALL, HYPER_VOICE, FOCUS_BLAST, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 7, ELECTIVIRE @ LIFE_ORB, MALE
+		tr_extra MOTOR_DRIVE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves WILD_CHARGE, CLOSE_COMBAT, EARTHQUAKE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 9, BLAZIKEN @ LEFTOVERS, MALE
+		tr_extra SPEED_BOOST, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves CLOSE_COMBAT, FLARE_BLITZ_WAVE_CRASH, BRAVE_BIRD, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 28, "<RIVAL>" ; Delphox, team 1
+	tr_mon LEVEL_FROM_BADGES + 5, UMBREON @ ROCKY_HELMET, MALE
+		tr_extra INNER_FOCUS, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves FOUL_PLAY, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, FLASH_CANNON, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, TINKATON @ LIFE_ORB, FEMALE
+		tr_extra MOLD_BREAKER, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, PLAY_ROUGH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, GOLDUCK @ EXPERT_BELT, MALE
+		tr_extra DAMP, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, ICE_BEAM, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 7, TOXICROAK @ POISON_BARB, MALE
+		tr_extra DRY_SKIN, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, DELPHOX @ LEFTOVERS, MALE
+		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLAMETHROWER, FOCUS_BLAST, CALM_MIND
+	end_trainer
+
+	def_trainer 29, "<RIVAL>" ; Delphox, team 2
+	tr_mon LEVEL_FROM_BADGES + 5, POLIWRATH @ MYSTIC_WATER, MALE
+		tr_extra WATER_ABSORB, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves WATERFALL, CLOSE_COMBAT, EARTHQUAKE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, URSARING @ SILK_SCARF, MALE
+		tr_extra GUTS, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves DOUBLE_EDGE, EARTHQUAKE, GUNK_SHOT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, SCIZOR @ ROCKY_HELMET, MALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_HEAD_HYPER_FANG, X_SCISSOR, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, ZWEILOUS @ DRAGON_FANG, MALE
+		tr_extra STRONG_JAW, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves DRAGON_CLAW, CRUNCH, AQUA_TAIL, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 9, DELPHOX @ LEFTOVERS, MALE
+		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLAMETHROWER, FOCUS_BLAST, CALM_MIND
+	end_trainer
+
+	def_trainer 30, "<RIVAL>" ; Delphox, team 3
+	tr_mon LEVEL_FROM_BADGES + 5, SKARMORY @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_HEAD_HYPER_FANG, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FOUL_PLAY, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, LUXRAY @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 7, PORYGON_Z @ LIFE_ORB, GENDERLESS
+		tr_extra ADAPTABILITY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves TRI_ATTACK, ICE_BEAM, THUNDERBOLT, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 7, MACHAMP @ BLACK_BELT, MALE
+		tr_extra NO_GUARD, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves CLOSE_COMBAT, EARTHQUAKE, STONE_EDGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 9, DELPHOX @ LEFTOVERS, MALE
+		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLAMETHROWER, FOCUS_BLAST, CALM_MIND
+	end_trainer
+
+	def_trainer 31, "<RIVAL>" ; Incineroar, team 1
+	tr_mon LEVEL_FROM_BADGES + 5, KLEAVOR @ LIFE_ORB, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves STONE_EDGE, X_SCISSOR, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, CLEFABLE @ FAIRYFEATHER, MALE
+		tr_extra MAGIC_GUARD, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves MOONBLAST, FOCUS_BLAST, FLAMETHROWER, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 7, SANDSLASH @ ROCKY_HELMET, MALE
+		tr_extra SAND_VEIL, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves EARTHQUAKE, STONE_EDGE, POISON_JAB, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, METAGROSS @ METAL_COAT, GENDERLESS
+		tr_extra CLEAR_BODY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, PSYCHO_CUT, CLOSE_COMBAT, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 9, INCINEROAR @ LEFTOVERS, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves KNOCK_OFF, FLARE_BLITZ_WAVE_CRASH, EARTHQUAKE, BULK_UP
+	end_trainer
+
+	def_trainer 32, "<RIVAL>" ; Incineroar, team 2
+	tr_mon LEVEL_FROM_BADGES + 5, DONPHAN @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves EARTHQUAKE, GUNK_SHOT, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, SLOWBRO @ MYSTIC_WATER, MALE
+		tr_extra REGENERATOR, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves SURF, PSYCHIC_M, FOCUS_BLAST, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 7, GALLADE @ BLACK_BELT, MALE
+		tr_extra SHARPNESS, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves DRAIN_PUNCH, PSYCHO_CUT, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, VIKAVOLT @ SILVERPOWDER, MALE
+		tr_extra LEVITATE, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves BUG_BUZZ, THUNDERBOLT, ENERGY_BALL, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 9, INCINEROAR @ LEFTOVERS, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves KNOCK_OFF, FLARE_BLITZ_WAVE_CRASH, EARTHQUAKE, BULK_UP
+	end_trainer
+
+	def_trainer 33, "<RIVAL>" ; Incineroar, team 3
+	tr_mon LEVEL_FROM_BADGES + 5, LUCARIO @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves FLASH_CANNON, CLOSE_COMBAT, EARTHQUAKE, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, LUXRAY @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 7, FLYGON @ EXPERT_BELT, MALE
+		tr_extra LEVITATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves DRAGON_CLAW, EARTHQUAKE, CLOSE_COMBAT, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, MILOTIC @ MYSTIC_WATER, MALE
+		tr_extra COMPETITIVE, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, DAZZLINGLEAM, DRAGON_PULSE_POLLEN_PUFF, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 9, INCINEROAR @ LEFTOVERS, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves KNOCK_OFF, FLARE_BLITZ_WAVE_CRASH, EARTHQUAKE, BULK_UP
+	end_trainer
+
+	def_trainer 34, "<RIVAL>" ; Skeledirge, team 1
+	tr_mon LEVEL_FROM_BADGES + 5, XATU @ LIFE_ORB, MALE
+		tr_extra MAGIC_BOUNCE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves AIR_SLASH, PSYCHIC_M, GIGA_DRAIN_PARABOLIC_CHARGE, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, VICTREEBEL @ MIRACLE_SEED, MALE
+		tr_extra CHLOROPHYLL, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves POWER_WHIP_WOOD_HAMMER, SLUDGE_BOMB, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, KINGAMBIT @ ROCKY_HELMET, MALE
+		tr_extra SHARPNESS, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_HEAD_HYPER_FANG, NIGHT_SLASH, STONE_EDGE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, MAGNEZONE @ METAL_COAT, GENDERLESS
+		tr_extra MAGNET_PULL, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves FLASH_CANNON, THUNDERBOLT, SIGNAL_BEAM, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 9, SKELEDIRGE @ LEFTOVERS, MALE
+		tr_extra UNAWARE, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves SHADOW_BALL, MOONBLAST, EARTH_POWER, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 35, "<RIVAL>" ; Skeledirge, team 2
+	tr_mon LEVEL_FROM_BADGES + 5, GOLEM @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, MIGHTYENA @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves CRUNCH, PLAY_ROUGH, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 7, AMBIPOM @ LIFE_ORB, MALE
+		tr_extra TECHNICIAN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves DOUBLE_EDGE, SEED_BOMB, SHADOW_CLAW, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 7, KINGDRA @ EXPERT_BELT, MALE
+		tr_extra SWIFT_SWIM, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves AQUA_TAIL, DRAGON_PULSE_POLLEN_PUFF, FLASH_CANNON, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, SKELEDIRGE @ LEFTOVERS, MALE
+		tr_extra UNAWARE, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves SHADOW_BALL, MOONBLAST, EARTH_POWER, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 36, "<RIVAL>" ; Skeledirge, team 3
+	tr_mon LEVEL_FROM_BADGES + 5, SCIZOR @ ROCKY_HELMET, MALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_HEAD_HYPER_FANG, X_SCISSOR, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, SANDSLASH @ SOFT_SAND, MALE
+		tr_extra SAND_VEIL, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves EARTHQUAKE, STONE_EDGE, POISON_JAB, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, GOLDUCK @ LIFE_ORB, MALE
+		tr_extra DAMP, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, ICE_BEAM, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 7, ABSOL @ FOCUS_SASH, MALE
+		tr_extra PRESSURE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves NIGHT_SLASH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, PSYCHO_CUT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, SKELEDIRGE @ LEFTOVERS, MALE
+		tr_extra UNAWARE, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves SHADOW_BALL, MOONBLAST, EARTH_POWER, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 37, "<RIVAL>" ; Blastoise, team 1
+	tr_mon LEVEL_FROM_BADGES + 5, GENGAR @ FOCUS_SASH, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, ARCANINE @ LIFE_ORB, MALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, SCIZOR @ ROCKY_HELMET, MALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_HEAD_HYPER_FANG, X_SCISSOR, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, NIDOKING @ EXPERT_BELT, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, EARTHQUAKE, AQUA_TAIL, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 9, BLASTOISE @ LEFTOVERS, MALE
+		tr_extra TORRENT, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, EARTHQUAKE, SHELL_SMASH
+	end_trainer
+
+	def_trainer 38, "<RIVAL>" ; Blastoise, team 2
+	tr_mon LEVEL_FROM_BADGES + 5, HOUNDOOM @ FOCUS_SASH, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, GOLEM @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, HYPNO @ TWISTEDSPOON, MALE
+		tr_extra INNER_FOCUS, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ZAP_CANNON_LIGHT_OF_RUIN, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 7, DODRIO @ LIFE_ORB, MALE
+		tr_extra RUN_AWAY, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, HI_JUMP_KICK, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, BLASTOISE @ LEFTOVERS, MALE
+		tr_extra TORRENT, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, EARTHQUAKE, SHELL_SMASH
+	end_trainer
+
+	def_trainer 39, "<RIVAL>" ; Blastoise, team 3
+	tr_mon LEVEL_FROM_BADGES + 5, LUXRAY @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, STEELIX @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, AMBIPOM @ LIFE_ORB, MALE
+		tr_extra TECHNICIAN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves DOUBLE_EDGE, SEED_BOMB, SHADOW_CLAW, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 7, DRAGONAIR @ FOCUS_SASH, MALE
+		tr_extra MARVEL_SCALE, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves DRAGON_PULSE_POLLEN_PUFF, AQUA_TAIL, FLAMETHROWER, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, BLASTOISE @ LEFTOVERS, MALE
+		tr_extra TORRENT, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, EARTHQUAKE, SHELL_SMASH
+	end_trainer
+
+	def_trainer 40, "<RIVAL>" ; Feraligatr, team 1
+	tr_mon LEVEL_FROM_BADGES + 5, GENGAR @ FOCUS_SASH, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, GOLEM @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, ALAKAZAM @ LIFE_ORB, MALE
+		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 7, WEAVILE @ EXPERT_BELT, MALE
+		tr_extra PRESSURE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves ICICLE_CRASH, CRUNCH, PSYCHO_CUT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, FERALIGATR @ LEFTOVERS, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves AQUA_TAIL, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 41, "<RIVAL>" ; Feraligatr, team 2
+	tr_mon LEVEL_FROM_BADGES + 5, JOLTEON @ FOCUS_SASH, MALE
 		tr_extra VOLT_ABSORB, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 204 Spe
-		tr_moves THUNDERBOLT, SHADOW_BALL, SIGNAL_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
+		tr_moves THUNDERBOLT, FLASH_CANNON, STRANGE_STEAM, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
 		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves POISON_JAB, SUPER_FANG, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon LEVEL_FROM_BADGES + 5, HERACROSS @ CHOICE_BAND, MALE
-		tr_extra GUTS, SPE_UP_SATK_DOWN
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, KLEAVOR @ LIFE_ORB, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves POWER_WHIP_WOOD_HAMMER, CLOSE_COMBAT, STONE_EDGE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 7, PORYGON2 @ EVIOLITE
+		tr_moves STONE_EDGE, X_SCISSOR, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, PORYGON2 @ SILK_SCARF, GENDERLESS
 		tr_extra TRACE, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 204 SAt
-		tr_moves TRI_ATTACK, THUNDERBOLT, ICE_BEAM, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 7, MAMOSWINE @ LIFE_ORB, MALE
-		tr_extra THICK_FAT, SPE_UP_SATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves TRI_ATTACK, ICE_BEAM, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 7, MAMOSWINE @ NEVERMELTICE, MALE
+		tr_extra THICK_FAT, ATK_UP_SATK_DOWN
 		tr_evs 252 Atk, 204 Spe
-		tr_moves EARTHQUAKE, ICICLE_CRASH, ICE_SHARD_BULLET_PUNCH, STONE_EDGE
-	tr_mon LEVEL_FROM_BADGES + 9, FERALIGATR @ MYSTIC_WATER, MALE
-		tr_extra SPE_UP_SATK_DOWN
-		tr_evs 204 Atk, 252 Spe
-		tr_moves WATERFALL, CRUNCH, SLASH, REVERSAL
+		tr_moves ICICLE_CRASH, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 9, FERALIGATR @ LEFTOVERS, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves AQUA_TAIL, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
 	end_trainer
 
-	def_trainer 16, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, FLAREON @ LEFTOVERS, MALE
-if DEF(FAITHFUL)
-		tr_extra FLASH_FIRE, ATK_UP_SATK_DOWN
-else
-		tr_extra FLUFFY, ATK_UP_SATK_DOWN
-endc
-		tr_evs 252 HP, 4 Def, 252 Atk
-		tr_moves FLARE_BLITZ_WAVE_CRASH, QUICK_ATTACK, BITE, WILL_O_WISP
-	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ CHOICE_BAND, MALE
+	def_trainer 42, "<RIVAL>" ; Feraligatr, team 3
+	tr_mon LEVEL_FROM_BADGES + 5, XATU @ LIFE_ORB, MALE
+		tr_extra MAGIC_BOUNCE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves AIR_SLASH, PSYCHIC_M, GIGA_DRAIN_PARABOLIC_CHARGE, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
 		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POISON_JAB, CRUNCH, BRAVE_BIRD, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 16, HERACROSS @ CHOICE_BAND, MALE
-		tr_extra GUTS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POWER_WHIP_WOOD_HAMMER, CLOSE_COMBAT, STONE_EDGE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 19, PORYGON2 @ EVIOLITE
-		tr_extra TRACE, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves TRI_ATTACK, THUNDERBOLT, ICE_BEAM, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 19, MAMOSWINE @ LIFE_ORB, MALE
-		tr_extra THICK_FAT, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves EARTHQUAKE, ICICLE_CRASH, ICE_SHARD_BULLET_PUNCH, STONE_EDGE
-	tr_mon LEVEL_FROM_BADGES + 20, MEGANIUM @ LEFTOVERS, MALE, MALE
-if DEF(FAITHFUL)
-		tr_extra LEAF_GUARD, ATK_UP_SATK_DOWN
-else
-		tr_extra NATURAL_CURE, ATK_UP_SATK_DOWN
-endc
-		tr_evs 252 HP, 4 SDf, 252 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, PLAY_ROUGH, EARTHQUAKE, SWORDS_DANCE
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, DONPHAN @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves EARTHQUAKE, GUNK_SHOT, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, BRELOOM @ MIRACLE_SEED, MALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DRAIN_PUNCH, STONE_EDGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 7, VOLCARONA @ EXPERT_BELT, MALE
+		tr_extra SWARM, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves BUG_BUZZ, FLAMETHROWER, HURRICANE, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 9, FERALIGATR @ LEFTOVERS, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves AQUA_TAIL, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
 	end_trainer
 
-	def_trainer 17, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, VAPOREON @ LEFTOVERS, MALE
+	def_trainer 43, "<RIVAL>" ; Swampert, team 1
+	tr_mon LEVEL_FROM_BADGES + 5, UMBREON @ ROCKY_HELMET, MALE
+		tr_extra INNER_FOCUS, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves FOUL_PLAY, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, FLASH_CANNON, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, SCIZOR @ METAL_COAT, MALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_HEAD_HYPER_FANG, X_SCISSOR, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, ALAKAZAM @ FOCUS_SASH, MALE
+		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 7, ELECTIVIRE @ LIFE_ORB, MALE
+		tr_extra MOTOR_DRIVE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves WILD_CHARGE, CLOSE_COMBAT, EARTHQUAKE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 9, SWAMPERT @ LEFTOVERS, MALE
+		tr_extra TORRENT, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves AQUA_TAIL, EARTHQUAKE, FOUL_PLAY, TOXIC
+	end_trainer
+
+	def_trainer 44, "<RIVAL>" ; Swampert, team 2
+	tr_mon LEVEL_FROM_BADGES + 5, SKARMORY @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_HEAD_HYPER_FANG, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FOUL_PLAY, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, HOUNDOOM @ FOCUS_SASH, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 7, HITMONLEE @ LIFE_ORB, MALE
+		tr_extra LIMBER, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves HI_JUMP_KICK, EARTHQUAKE, PLAY_ROUGH, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 7, DRAMPA @ DRAGON_FANG, MALE
+		tr_extra SAP_SIPPER, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves DRAGON_PULSE_POLLEN_PUFF, HYPER_VOICE, FOCUS_BLAST, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 9, SWAMPERT @ LEFTOVERS, MALE
+		tr_extra TORRENT, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves AQUA_TAIL, EARTHQUAKE, FOUL_PLAY, TOXIC
+	end_trainer
+
+	def_trainer 45, "<RIVAL>" ; Swampert, team 3
+	tr_mon LEVEL_FROM_BADGES + 5, BUTTERFREE @ FOCUS_SASH, MALE
+		tr_extra TINTED_LENS, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves AIR_SLASH, BUG_BUZZ, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, GENGAR @ LIFE_ORB, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 7, URSARING @ SILK_SCARF, MALE
+		tr_extra GUTS, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves DOUBLE_EDGE, EARTHQUAKE, GUNK_SHOT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, MAGMORTAR @ CHARCOAL, MALE
+		tr_extra FLAME_BODY, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves MOONBLAST, FOCUS_BLAST, FLASH_CANNON, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 9, SWAMPERT @ LEFTOVERS, MALE
+		tr_extra TORRENT, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves AQUA_TAIL, EARTHQUAKE, FOUL_PLAY, TOXIC
+	end_trainer
+
+	def_trainer 46, "<RIVAL>" ; Samurott, team 1
+	tr_mon LEVEL_FROM_BADGES + 5, KLEAVOR @ LIFE_ORB, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves STONE_EDGE, X_SCISSOR, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, SKARMORY @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_HEAD_HYPER_FANG, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FOUL_PLAY, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, GALLADE @ BLACK_BELT, MALE
+		tr_extra SHARPNESS, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves DRAIN_PUNCH, PSYCHO_CUT, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, KINGAMBIT @ METAL_COAT, MALE
+		tr_extra SHARPNESS, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_HEAD_HYPER_FANG, NIGHT_SLASH, STONE_EDGE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, SAMUROTT @ LEFTOVERS, MALE
+		tr_extra SHARPNESS, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, DRAIN_PUNCH, TOXIC
+	end_trainer
+
+	def_trainer 47, "<RIVAL>" ; Samurott, team 2
+	tr_mon LEVEL_FROM_BADGES + 5, NINETALES @ LIFE_ORB, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, DARK_PULSE, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, DONPHAN @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves EARTHQUAKE, GUNK_SHOT, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, LUXRAY @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 7, WEEZING @ POISON_BARB, MALE
+		tr_extra LEVITATE, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves SLUDGE_BOMB, FLAMETHROWER, THUNDERBOLT, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 9, SAMUROTT @ LEFTOVERS, MALE
+		tr_extra SHARPNESS, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, DRAIN_PUNCH, TOXIC
+	end_trainer
+
+	def_trainer 48, "<RIVAL>" ; Samurott, team 3
+	tr_mon LEVEL_FROM_BADGES + 5, LYCANROC @ LIFE_ORB, MALE
+		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves STONE_EDGE, PSYCHO_CUT, CRUNCH, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, TALONFLAME @ EXPERT_BELT, MALE
+		tr_extra GALE_WINGS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 7, MISMAGIUS @ FOCUS_SASH, MALE
+		tr_extra LEVITATE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves SHADOW_BALL, HYDRO_PUMP_ARMOR_CANNON, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 7, TOXICROAK @ POISON_BARB, MALE
+		tr_extra DRY_SKIN, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, SAMUROTT @ LEFTOVERS, MALE
+		tr_extra SHARPNESS, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, DRAIN_PUNCH, TOXIC
+	end_trainer
+
+	def_trainer 49, "<RIVAL>" ; Greninja, team 1
+	tr_mon LEVEL_FROM_BADGES + 5, SCIZOR @ ROCKY_HELMET, MALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_HEAD_HYPER_FANG, X_SCISSOR, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, ARCANINE @ LIFE_ORB, MALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, GOLEM @ HARD_STONE, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, HYPNO @ TWISTEDSPOON, MALE
+		tr_extra INNER_FOCUS, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ZAP_CANNON_LIGHT_OF_RUIN, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 9, GRENINJA @ LEFTOVERS, MALE
+		tr_extra PROTEAN, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, DARK_PULSE, ICE_BEAM, TOXIC
+	end_trainer
+
+	def_trainer 50, "<RIVAL>" ; Greninja, team 2
+	tr_mon LEVEL_FROM_BADGES + 5, GLISCOR @ LIFE_ORB, MALE
+		tr_extra HYPER_CUTTER, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves AERIAL_ACE, EARTHQUAKE, AQUA_TAIL, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, HOUNDOOM @ FOCUS_SASH, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 7, VENOMOTH @ EXPERT_BELT, MALE
+		tr_extra TINTED_LENS, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves SLUDGE_BOMB, BUG_BUZZ, ENERGY_BALL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 7, METAGROSS @ ROCKY_HELMET, GENDERLESS
+		tr_extra CLEAR_BODY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, PSYCHO_CUT, CLOSE_COMBAT, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 9, GRENINJA @ LEFTOVERS, MALE
+		tr_extra PROTEAN, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, DARK_PULSE, ICE_BEAM, TOXIC
+	end_trainer
+
+	def_trainer 51, "<RIVAL>" ; Greninja, team 3
+	tr_mon LEVEL_FROM_BADGES + 5, XATU @ LIFE_ORB, MALE
+		tr_extra MAGIC_BOUNCE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves AIR_SLASH, PSYCHIC_M, GIGA_DRAIN_PARABOLIC_CHARGE, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, STEELIX @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, BRELOOM @ MIRACLE_SEED, MALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DRAIN_PUNCH, STONE_EDGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 7, TOXTRICITY @ POISON_BARB, MALE
+		tr_extra TECHNICIAN, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves SLUDGE_BOMB, THUNDERBOLT, DRAIN_PUNCH, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 9, GRENINJA @ LEFTOVERS, MALE
+		tr_extra PROTEAN, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, DARK_PULSE, ICE_BEAM, TOXIC
+	end_trainer
+
+	def_trainer 52, "<RIVAL>" ; Primarina, team 1
+	tr_mon LEVEL_FROM_BADGES + 5, GENGAR @ FOCUS_SASH, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, FEAROW @ LIFE_ORB, MALE
+		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, DRILL_RUN, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, STEELIX @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 7, DRAGONAIR @ DRAGON_FANG, MALE
+		tr_extra MARVEL_SCALE, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves DRAGON_PULSE_POLLEN_PUFF, AQUA_TAIL, FLAMETHROWER, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, PRIMARINA @ LEFTOVERS, MALE
+		tr_extra PIXILATE, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MOONBLAST, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 53, "<RIVAL>" ; Primarina, team 2
+	tr_mon LEVEL_FROM_BADGES + 5, HOUNDOOM @ FOCUS_SASH, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, ARBOK @ LIFE_ORB, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves GUNK_SHOT, AQUA_TAIL, EARTHQUAKE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 7, HYPNO @ TWISTEDSPOON, MALE
+		tr_extra INNER_FOCUS, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ZAP_CANNON_LIGHT_OF_RUIN, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 7, RHYPERIOR @ ROCKY_HELMET, MALE
+		tr_extra SOLID_ROCK, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves STONE_EDGE, EARTHQUAKE, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 9, PRIMARINA @ LEFTOVERS, MALE
+		tr_extra PIXILATE, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MOONBLAST, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 54, "<RIVAL>" ; Primarina, team 3
+	tr_mon LEVEL_FROM_BADGES + 5, BEEDRILL @ FOCUS_SASH, MALE
+		tr_extra ADAPTABILITY, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves POISON_JAB, POWER_WHIP_WOOD_HAMMER, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves POISON_JAB, AIR_SLASH, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 5, FLYGON @ LIFE_ORB, MALE
+		tr_extra LEVITATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 204 Spe
+		tr_moves DRAGON_CLAW, EARTHQUAKE, CLOSE_COMBAT, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 7, ZOROARK @ SPELL_TAG, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 204 Spe
+		tr_moves SHADOW_BALL, HYPER_VOICE, FOCUS_BLAST, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 7, AGGRON @ ROCKY_HELMET, MALE
+		tr_extra FILTER, ATK_UP_SATK_DOWN
+		tr_evs 204 HP, 252 Atk
+		tr_moves HEAD_SMASH, IRON_TAIL, AQUA_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 9, PRIMARINA @ LEFTOVERS, MALE
+		tr_extra PIXILATE, SATK_UP_ATK_DOWN
+		tr_evs 204 HP, 252 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MOONBLAST, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	end_trainer
+
+; Indigo Plateau
+
+	def_trainer 55, "<RIVAL>" ; Venusaur, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, HOUNDOOM @ FOCUS_SASH, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves POWER_GEM, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, STEELIX @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, GOLDUCK @ EXPERT_BELT, MALE
+		tr_extra DAMP, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, ICE_BEAM, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, HYPNO @ TWISTEDSPOON, MALE
+		tr_extra INNER_FOCUS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ZAP_CANNON_LIGHT_OF_RUIN, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 20, VENUSAUR @ LEFTOVERS, MALE
+		tr_extra THICK_FAT, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, TOXIC
+	end_trainer
+
+	def_trainer 56, "<RIVAL>" ; Venusaur, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, POLIWRATH @ MYSTIC_WATER, MALE
+		tr_extra WATER_ABSORB, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, EARTHQUAKE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, LYCANROC @ EXPERT_BELT, MALE
+		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves STONE_EDGE, CLOSE_COMBAT, PSYCHO_CUT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, UMBREON @ ROCKY_HELMET, MALE
+		tr_extra INNER_FOCUS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves FOUL_PLAY, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, FLASH_CANNON, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, MAGMORTAR @ CHARCOAL, MALE
+		tr_extra FLAME_BODY, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, FLASH_CANNON, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 20, VENUSAUR @ LEFTOVERS, MALE
+		tr_extra THICK_FAT, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, TOXIC
+	end_trainer
+
+	def_trainer 57, "<RIVAL>" ; Venusaur, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, SANDSLASH @ ROCKY_HELMET, MALE
+		tr_extra SAND_VEIL, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves EARTHQUAKE, STONE_EDGE, POISON_JAB, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, KINGLER @ MYSTIC_WATER, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CLOSE_COMBAT, SHADOW_CLAW, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, KINGAMBIT @ METAL_COAT, MALE
+		tr_extra SHARPNESS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_HEAD_HYPER_FANG, NIGHT_SLASH, STONE_EDGE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, JYNX @ FOCUS_SASH, FEMALE
+		tr_extra OBLIVIOUS, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves FLAMETHROWER, HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 20, VENUSAUR @ LEFTOVERS, MALE
+		tr_extra THICK_FAT, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, TOXIC
+	end_trainer
+
+	def_trainer 58, "<RIVAL>" ; Meganium, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, GENGAR @ FOCUS_SASH, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, HOUNDOOM @ BLACKGLASSES, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves POWER_GEM, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, ALAKAZAM @ TWISTEDSPOON, MALE
+		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, WEAVILE @ EXPERT_BELT, MALE
+		tr_extra PRESSURE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves ICICLE_CRASH, CRUNCH, PSYCHO_CUT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, MEGANIUM @ LEFTOVERS, MALE
+		tr_extra OVERGROW, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, EARTHQUAKE, FOUL_PLAY, CALM_MIND
+	end_trainer
+
+	def_trainer 59, "<RIVAL>" ; Meganium, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, FLAREON @ FOCUS_SASH, MALE
+		tr_extra GUTS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, STONE_EDGE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, PINSIR @ EXPERT_BELT, MALE
+		tr_extra MOXIE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, PORYGON2 @ EVIOLITE, GENDERLESS
+		tr_extra TRACE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves TRI_ATTACK, ICE_BEAM, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, MAMOSWINE @ NEVERMELTICE, MALE
+		tr_extra THICK_FAT, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves ICICLE_CRASH, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 20, MEGANIUM @ LEFTOVERS, MALE
+		tr_extra OVERGROW, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, EARTHQUAKE, FOUL_PLAY, CALM_MIND
+	end_trainer
+
+	def_trainer 60, "<RIVAL>" ; Meganium, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, LUCARIO @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLASH_CANNON, CLOSE_COMBAT, EARTHQUAKE, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ EXPERT_BELT, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, TYRANITAR @ ROCKY_HELMET, MALE
+		tr_extra SAND_STREAM, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves STONE_EDGE, CRUNCH, CLOSE_COMBAT, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, GYARADOS @ MYSTIC_WATER, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves AQUA_TAIL, FLY, EARTHQUAKE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, ELECTIVIRE @ MAGNET, MALE
+		tr_extra MOTOR_DRIVE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves WILD_CHARGE, CLOSE_COMBAT, EARTHQUAKE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 20, MEGANIUM @ LEFTOVERS, MALE
+		tr_extra OVERGROW, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, EARTHQUAKE, FOUL_PLAY, CALM_MIND
+	end_trainer
+
+	def_trainer 61, "<RIVAL>" ; Sceptile, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, SKARMORY @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_HEAD_HYPER_FANG, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FOUL_PLAY, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, ARCANINE @ EXPERT_BELT, MALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, HYPNO @ TWISTEDSPOON, MALE
+		tr_extra INNER_FOCUS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ZAP_CANNON_LIGHT_OF_RUIN, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, TOXICROAK @ POISON_BARB, MALE
+		tr_extra DRY_SKIN, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, SCEPTILE @ LEFTOVERS, MALE
+		tr_extra OVERGROW, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, FOCUS_BLAST, TOXIC
+	end_trainer
+
+	def_trainer 62, "<RIVAL>" ; Sceptile, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, KINGLER @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CLOSE_COMBAT, SHADOW_CLAW, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, UMBREON @ BLACKGLASSES, MALE
+		tr_extra INNER_FOCUS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves FOUL_PLAY, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, FLASH_CANNON, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, NIDOKING @ EXPERT_BELT, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, EARTHQUAKE, AQUA_TAIL, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, MAGNEZONE @ METAL_COAT, GENDERLESS
+		tr_extra MAGNET_PULL, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves FLASH_CANNON, THUNDERBOLT, SIGNAL_BEAM, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, SCEPTILE @ LEFTOVERS, MALE
+		tr_extra OVERGROW, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, FOCUS_BLAST, TOXIC
+	end_trainer
+
+	def_trainer 63, "<RIVAL>" ; Sceptile, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, HOUNDOOM @ FOCUS_SASH, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves POWER_GEM, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, GOLEM @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, AMBIPOM @ EXPERT_BELT, MALE
+		tr_extra TECHNICIAN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DOUBLE_EDGE, SEED_BOMB, SHADOW_CLAW, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, STARMIE @ MYSTIC_WATER, GENDERLESS
+		tr_extra NATURAL_CURE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, PSYCHIC_M, FOCUS_BLAST, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 20, SCEPTILE @ LEFTOVERS, MALE
+		tr_extra OVERGROW, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, FOCUS_BLAST, TOXIC
+	end_trainer
+
+	def_trainer 64, "<RIVAL>" ; Decidueye, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, LUXRAY @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, ARCANINE @ EXPERT_BELT, MALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, PINSIR @ ROCKY_HELMET, MALE
+		tr_extra MOXIE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, TOXAPEX @ POISON_BARB, MALE
+		tr_extra REGENERATOR, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves POISON_JAB, WATERFALL, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, DECIDUEYE @ LEFTOVERS, MALE
+		tr_extra ADAPTABILITY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 65, "<RIVAL>" ; Decidueye, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, HOUNDOOM @ FOCUS_SASH, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves POWER_GEM, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, GOLEM @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, GOLDUCK @ EXPERT_BELT, MALE
+		tr_extra DAMP, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, ICE_BEAM, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, SNEASLER @ POISON_BARB, MALE
+		tr_extra UNBURDEN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves GUNK_SHOT, CLOSE_COMBAT, SHADOW_CLAW, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, DECIDUEYE @ LEFTOVERS, MALE
+		tr_extra ADAPTABILITY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 66, "<RIVAL>" ; Decidueye, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, OBSTAGOON @ LIFE_ORB, MALE
+		tr_extra DEFIANT, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves NIGHT_SLASH, DOUBLE_EDGE, CLOSE_COMBAT, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ EXPERT_BELT, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, LUCARIO @ METAL_COAT, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLASH_CANNON, CLOSE_COMBAT, EARTHQUAKE, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, FLYGON @ DRAGON_FANG, MALE
+		tr_extra LEVITATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRAGON_CLAW, EARTHQUAKE, CLOSE_COMBAT, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, LANTURN @ MYSTIC_WATER, MALE
 		tr_extra WATER_ABSORB, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves SURF, ICE_BEAM, SHADOW_BALL, TOXIC
-	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ CHOICE_BAND, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POISON_JAB, CRUNCH, BRAVE_BIRD, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 16, HERACROSS @ CHOICE_BAND, MALE
-		tr_extra GUTS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POWER_WHIP_WOOD_HAMMER, CLOSE_COMBAT, STONE_EDGE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 19, PORYGON2 @ EVIOLITE
-		tr_extra TRACE, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves TRI_ATTACK, THUNDERBOLT, ICE_BEAM, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 19, MAMOSWINE @ LIFE_ORB, MALE
-		tr_extra THICK_FAT, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves EARTHQUAKE, ICICLE_CRASH, ICE_SHARD_BULLET_PUNCH, STONE_EDGE
-	tr_mon LEVEL_FROM_BADGES + 20, TYPHLOSION @ LEFTOVERS
-		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 SDf, 252 Spe
-		tr_moves FIRE_BLAST, SOLAR_BEAM, EARTH_POWER, SUNNY_DAY
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, THUNDERBOLT, FLASH_CANNON, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, DECIDUEYE @ LEFTOVERS, MALE
+		tr_extra ADAPTABILITY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, SWORDS_DANCE
 	end_trainer
 
-	def_trainer 18, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, JOLTEON @ CHOICE_SPECS, MALE
+	def_trainer 67, "<RIVAL>" ; Rillaboom, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, GENGAR @ FOCUS_SASH, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, ARCANINE @ EXPERT_BELT, MALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, STEELIX @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, SIRFETCH_D @ BLACK_BELT, MALE
+		tr_extra STEADFAST, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CLOSE_COMBAT, BRAVE_BIRD, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, RILLABOOM @ LEFTOVERS, MALE
+		tr_extra PUNK_ROCK, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, EARTHQUAKE, STONE_EDGE, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 68, "<RIVAL>" ; Rillaboom, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, TYRANITAR @ ROCKY_HELMET, MALE
+		tr_extra SAND_STREAM, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves STONE_EDGE, CRUNCH, CLOSE_COMBAT, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, TALONFLAME @ EXPERT_BELT, MALE
+		tr_extra GALE_WINGS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 19, NIDOKING @ POISON_BARB, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, EARTHQUAKE, AQUA_TAIL, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, TOXTRICITY @ SITRUS_BERRY, MALE
+		tr_extra TECHNICIAN, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves SLUDGE_BOMB, THUNDERBOLT, DRAIN_PUNCH, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, RILLABOOM @ LEFTOVERS, MALE
+		tr_extra PUNK_ROCK, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, EARTHQUAKE, STONE_EDGE, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 69, "<RIVAL>" ; Rillaboom, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, LUXRAY @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, TENTACRUEL @ EXPERT_BELT, MALE
+		tr_extra CLEAR_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SLUDGE_BOMB, HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, DONPHAN @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves EARTHQUAKE, GUNK_SHOT, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, MACHAMP @ BLACK_BELT, MALE
+		tr_extra NO_GUARD, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CLOSE_COMBAT, EARTHQUAKE, STONE_EDGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 20, RILLABOOM @ LEFTOVERS, MALE
+		tr_extra PUNK_ROCK, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, EARTHQUAKE, STONE_EDGE, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 70, "<RIVAL>" ; Meowscarada, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, MISMAGIUS @ FOCUS_SASH, MALE
+		tr_extra LEVITATE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SHADOW_BALL, HYDRO_PUMP_ARMOR_CANNON, ENERGY_BALL, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, ARCANINE @ EXPERT_BELT, MALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, NIDOKING @ POISON_BARB, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, EARTHQUAKE, AQUA_TAIL, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, ELECTIVIRE @ MAGNET, MALE
+		tr_extra MOTOR_DRIVE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves WILD_CHARGE, CLOSE_COMBAT, EARTHQUAKE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 20, MEOWSCARADA @ LEFTOVERS, MALE
+		tr_extra PROTEAN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, NIGHT_SLASH, PLAY_ROUGH, TOXIC
+	end_trainer
+
+	def_trainer 71, "<RIVAL>" ; Meowscarada, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, KINGLER @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CLOSE_COMBAT, SHADOW_CLAW, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, SKARMORY @ METAL_COAT, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_HEAD_HYPER_FANG, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FOUL_PLAY, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, ZOROARK @ FOCUS_SASH, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SHADOW_BALL, HYPER_VOICE, FOCUS_BLAST, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, MAGMORTAR @ CHARCOAL, MALE
+		tr_extra FLAME_BODY, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, FLASH_CANNON, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 20, MEOWSCARADA @ LEFTOVERS, MALE
+		tr_extra PROTEAN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, NIGHT_SLASH, PLAY_ROUGH, TOXIC
+	end_trainer
+
+	def_trainer 72, "<RIVAL>" ; Meowscarada, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, POLIWRATH @ MYSTIC_WATER, MALE
+		tr_extra WATER_ABSORB, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, EARTHQUAKE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, STEELIX @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, HYPNO @ TWISTEDSPOON, MALE
+		tr_extra INNER_FOCUS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ZAP_CANNON_LIGHT_OF_RUIN, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, ARMAROUGE @ SITRUS_BERRY, MALE
+		tr_extra FLAME_BODY, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves PSYCHIC_M, HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 20, MEOWSCARADA @ LEFTOVERS, MALE
+		tr_extra PROTEAN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, NIGHT_SLASH, PLAY_ROUGH, TOXIC
+	end_trainer
+
+	def_trainer 73, "<RIVAL>" ; Charizard, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, GENGAR @ FOCUS_SASH, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, GOLEM @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, BRELOOM @ MIRACLE_SEED, MALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DRAIN_PUNCH, STONE_EDGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, WEAVILE @ EXPERT_BELT, MALE
+		tr_extra PRESSURE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves ICICLE_CRASH, CRUNCH, PSYCHO_CUT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, CHARIZARD @ LEFTOVERS, MALE
+		tr_extra BLAZE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HURRICANE, FLAMETHROWER, FOCUS_BLAST, WILL_O_WISP
+	end_trainer
+
+	def_trainer 74, "<RIVAL>" ; Charizard, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, TYRANITAR @ ROCKY_HELMET, MALE
+		tr_extra SAND_STREAM, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves STONE_EDGE, CRUNCH, CLOSE_COMBAT, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, VICTREEBEL @ MIRACLE_SEED, MALE
+		tr_extra CHLOROPHYLL, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves POWER_WHIP_WOOD_HAMMER, SLUDGE_BOMB, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, KINGLER @ MYSTIC_WATER, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CLOSE_COMBAT, SHADOW_CLAW, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, MAGNEZONE @ METAL_COAT, GENDERLESS
+		tr_extra MAGNET_PULL, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves FLASH_CANNON, THUNDERBOLT, SIGNAL_BEAM, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, CHARIZARD @ LEFTOVERS, MALE
+		tr_extra BLAZE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HURRICANE, FLAMETHROWER, FOCUS_BLAST, WILL_O_WISP
+	end_trainer
+
+	def_trainer 75, "<RIVAL>" ; Charizard, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, STEELIX @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, OBSTAGOON @ EXPERT_BELT, MALE
+		tr_extra DEFIANT, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves NIGHT_SLASH, DOUBLE_EDGE, CLOSE_COMBAT, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, EXEGGUTOR @ MIRACLE_SEED, MALE
+		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ENERGY_BALL, PSYCHIC_M, EARTH_POWER, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, DRAGONITE @ SHARP_BEAK, MALE
+		tr_extra MULTISCALE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves HURRICANE, DRAGON_CLAW, CLOSE_COMBAT, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, CHARIZARD @ LEFTOVERS, MALE
+		tr_extra BLAZE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HURRICANE, FLAMETHROWER, FOCUS_BLAST, WILL_O_WISP
+	end_trainer
+
+	def_trainer 76, "<RIVAL>" ; Typhlosion, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, GENGAR @ FOCUS_SASH, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, STEELIX @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, ALAKAZAM @ TWISTEDSPOON, MALE
+		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, WEAVILE @ EXPERT_BELT, MALE
+		tr_extra PRESSURE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves ICICLE_CRASH, CRUNCH, PSYCHO_CUT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, TYPHLOSION @ LEFTOVERS, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves FLAMETHROWER, FOCUS_BLAST, EARTH_POWER, WILL_O_WISP
+	end_trainer
+
+	def_trainer 77, "<RIVAL>" ; Typhlosion, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, VAPOREON @ MYSTIC_WATER, MALE
+		tr_extra WATER_ABSORB, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLASH_CANNON, ICE_BEAM, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, PINSIR @ EXPERT_BELT, MALE
+		tr_extra MOXIE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, PORYGON2 @ EVIOLITE, GENDERLESS
+		tr_extra TRACE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves TRI_ATTACK, ICE_BEAM, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, MAMOSWINE @ NEVERMELTICE, MALE
+		tr_extra THICK_FAT, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves ICICLE_CRASH, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 20, TYPHLOSION @ LEFTOVERS, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves FLAMETHROWER, FOCUS_BLAST, EARTH_POWER, WILL_O_WISP
+	end_trainer
+
+	def_trainer 78, "<RIVAL>" ; Typhlosion, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, MISMAGIUS @ FOCUS_SASH, MALE
+		tr_extra LEVITATE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SHADOW_BALL, HYDRO_PUMP_ARMOR_CANNON, ENERGY_BALL, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, SKARMORY @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_HEAD_HYPER_FANG, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FOUL_PLAY, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, GOLDUCK @ EXPERT_BELT, MALE
+		tr_extra DAMP, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, ICE_BEAM, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, ELECTIVIRE @ MAGNET, MALE
+		tr_extra MOTOR_DRIVE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves WILD_CHARGE, CLOSE_COMBAT, EARTHQUAKE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 20, TYPHLOSION @ LEFTOVERS, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves FLAMETHROWER, FOCUS_BLAST, EARTH_POWER, WILL_O_WISP
+	end_trainer
+
+	def_trainer 79, "<RIVAL>" ; Blaziken, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, GENGAR @ FOCUS_SASH, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, FEAROW @ EXPERT_BELT, MALE
+		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, POWER_WHIP_WOOD_HAMMER, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, STEELIX @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, DRAGONITE @ SHARP_BEAK, MALE
+		tr_extra MULTISCALE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves HURRICANE, DRAGON_CLAW, CLOSE_COMBAT, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, BLAZIKEN @ LEFTOVERS, MALE
+		tr_extra SPEED_BOOST, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves CLOSE_COMBAT, FLARE_BLITZ_WAVE_CRASH, BRAVE_BIRD, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 80, "<RIVAL>" ; Blaziken, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, CLODSIRE @ POISON_BARB, MALE
+		tr_extra WATER_ABSORB, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves GUNK_SHOT, EARTHQUAKE, AQUA_TAIL, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, UMBREON @ ROCKY_HELMET, MALE
+		tr_extra INNER_FOCUS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves FOUL_PLAY, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, FLASH_CANNON, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, ALAKAZAM @ FOCUS_SASH, MALE
+		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, FLAPPLE @ MIRACLE_SEED, MALE
+		tr_extra RIPEN, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves BONEMERANG_DRAGON_DARTS, DRAGON_PULSE_POLLEN_PUFF, U_TURN, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, BLAZIKEN @ LEFTOVERS, MALE
+		tr_extra SPEED_BOOST, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves CLOSE_COMBAT, FLARE_BLITZ_WAVE_CRASH, BRAVE_BIRD, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 81, "<RIVAL>" ; Blaziken, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, SKARMORY @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_HEAD_HYPER_FANG, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FOUL_PLAY, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, SLOWBRO @ MYSTIC_WATER, MALE
+		tr_extra REGENERATOR, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves SURF, PSYCHIC_M, FOCUS_BLAST, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, ZOROARK @ FOCUS_SASH, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SHADOW_BALL, HYPER_VOICE, FOCUS_BLAST, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, ELECTIVIRE @ EXPERT_BELT, MALE
+		tr_extra MOTOR_DRIVE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves WILD_CHARGE, CLOSE_COMBAT, EARTHQUAKE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 20, BLAZIKEN @ LEFTOVERS, MALE
+		tr_extra SPEED_BOOST, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves CLOSE_COMBAT, FLARE_BLITZ_WAVE_CRASH, BRAVE_BIRD, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 82, "<RIVAL>" ; Delphox, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, UMBREON @ ROCKY_HELMET, MALE
+		tr_extra INNER_FOCUS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves FOUL_PLAY, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, FLASH_CANNON, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, TINKATON @ EXPERT_BELT, FEMALE
+		tr_extra MOLD_BREAKER, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, PLAY_ROUGH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, GOLDUCK @ MYSTIC_WATER, MALE
+		tr_extra DAMP, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, ICE_BEAM, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, TOXICROAK @ POISON_BARB, MALE
+		tr_extra DRY_SKIN, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, DELPHOX @ LEFTOVERS, MALE
+		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLAMETHROWER, FOCUS_BLAST, CALM_MIND
+	end_trainer
+
+	def_trainer 83, "<RIVAL>" ; Delphox, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, POLIWRATH @ MYSTIC_WATER, MALE
+		tr_extra WATER_ABSORB, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, EARTHQUAKE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, URSARING @ EVIOLITE, MALE
+		tr_extra GUTS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves DOUBLE_EDGE, HEAD_SMASH, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, SCIZOR @ ROCKY_HELMET, MALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_HEAD_HYPER_FANG, X_SCISSOR, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, HYDREIGON @ EXPERT_BELT, MALE
+		tr_extra LEVITATE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves DRAGON_PULSE_POLLEN_PUFF, POWER_GEM, FOCUS_BLAST, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, DELPHOX @ LEFTOVERS, MALE
+		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLAMETHROWER, FOCUS_BLAST, CALM_MIND
+	end_trainer
+
+	def_trainer 84, "<RIVAL>" ; Delphox, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, SKARMORY @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_HEAD_HYPER_FANG, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FOUL_PLAY, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, LUXRAY @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, PORYGON_Z @ EXPERT_BELT, GENDERLESS
+		tr_extra ADAPTABILITY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves TRI_ATTACK, ICE_BEAM, THUNDERBOLT, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, MACHAMP @ BLACK_BELT, MALE
+		tr_extra NO_GUARD, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CLOSE_COMBAT, EARTHQUAKE, STONE_EDGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 20, DELPHOX @ LEFTOVERS, MALE
+		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLAMETHROWER, FOCUS_BLAST, CALM_MIND
+	end_trainer
+
+	def_trainer 85, "<RIVAL>" ; Incineroar, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, KLEAVOR @ LIFE_ORB, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves STONE_EDGE, X_SCISSOR, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ EXPERT_BELT, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, CLEFABLE @ FAIRYFEATHER, MALE
+		tr_extra MAGIC_GUARD, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves MOONBLAST, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST, FOCUS_BLAST, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, SANDSLASH @ ROCKY_HELMET, MALE
+		tr_extra SAND_VEIL, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves EARTHQUAKE, STONE_EDGE, POISON_JAB, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, METAGROSS @ METAL_COAT, GENDERLESS
+		tr_extra CLEAR_BODY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, PSYCHO_CUT, CLOSE_COMBAT, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, INCINEROAR @ LEFTOVERS, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, FLARE_BLITZ_WAVE_CRASH, EARTHQUAKE, BULK_UP
+	end_trainer
+
+	def_trainer 86, "<RIVAL>" ; Incineroar, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, DONPHAN @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves EARTHQUAKE, GUNK_SHOT, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, SLOWBRO @ MYSTIC_WATER, MALE
+		tr_extra REGENERATOR, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves SURF, PSYCHIC_M, FOCUS_BLAST, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, GALLADE @ BLACK_BELT, MALE
+		tr_extra SHARPNESS, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRAIN_PUNCH, PSYCHO_CUT, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, VIKAVOLT @ SILVERPOWDER, MALE
+		tr_extra LEVITATE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves BUG_BUZZ, THUNDERBOLT, ENERGY_BALL, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 20, INCINEROAR @ LEFTOVERS, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, FLARE_BLITZ_WAVE_CRASH, EARTHQUAKE, BULK_UP
+	end_trainer
+
+	def_trainer 87, "<RIVAL>" ; Incineroar, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, LUCARIO @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLASH_CANNON, CLOSE_COMBAT, EARTHQUAKE, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ EXPERT_BELT, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, LUXRAY @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, FLYGON @ DRAGON_FANG, MALE
+		tr_extra LEVITATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRAGON_CLAW, EARTHQUAKE, CLOSE_COMBAT, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, MILOTIC @ MYSTIC_WATER, MALE
+		tr_extra COMPETITIVE, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MOONBLAST, DRAGON_PULSE_POLLEN_PUFF, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 20, INCINEROAR @ LEFTOVERS, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, FLARE_BLITZ_WAVE_CRASH, EARTHQUAKE, BULK_UP
+	end_trainer
+
+	def_trainer 88, "<RIVAL>" ; Skeledirge, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, XATU @ LIFE_ORB, MALE
+		tr_extra MAGIC_BOUNCE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HURRICANE, PSYCHIC_M, GIGA_DRAIN_PARABOLIC_CHARGE, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ EXPERT_BELT, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, VICTREEBEL @ MIRACLE_SEED, MALE
+		tr_extra CHLOROPHYLL, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves POWER_WHIP_WOOD_HAMMER, SLUDGE_BOMB, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, KINGAMBIT @ ROCKY_HELMET, MALE
+		tr_extra SHARPNESS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_HEAD_HYPER_FANG, NIGHT_SLASH, STONE_EDGE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, MAGNEZONE @ METAL_COAT, GENDERLESS
+		tr_extra MAGNET_PULL, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves FLASH_CANNON, THUNDERBOLT, SIGNAL_BEAM, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, SKELEDIRGE @ LEFTOVERS, MALE
+		tr_extra UNAWARE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves SHADOW_BALL, MOONBLAST, EARTH_POWER, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 89, "<RIVAL>" ; Skeledirge, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, GOLEM @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, MIGHTYENA @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, PLAY_ROUGH, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, AMBIPOM @ EXPERT_BELT, MALE
+		tr_extra TECHNICIAN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DOUBLE_EDGE, SEED_BOMB, SHADOW_CLAW, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, KINGDRA @ MYSTIC_WATER, MALE
+		tr_extra SWIFT_SWIM, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves AQUA_TAIL, DRAGON_PULSE_POLLEN_PUFF, FLASH_CANNON, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, SKELEDIRGE @ LEFTOVERS, MALE
+		tr_extra UNAWARE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves SHADOW_BALL, MOONBLAST, EARTH_POWER, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 90, "<RIVAL>" ; Skeledirge, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, SCIZOR @ ROCKY_HELMET, MALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_HEAD_HYPER_FANG, X_SCISSOR, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, SANDSLASH @ SOFT_SAND, MALE
+		tr_extra SAND_VEIL, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves EARTHQUAKE, STONE_EDGE, POISON_JAB, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, GOLDUCK @ EXPERT_BELT, MALE
+		tr_extra DAMP, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, ICE_BEAM, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, ABSOL @ FOCUS_SASH, MALE
+		tr_extra PRESSURE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves NIGHT_SLASH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, PSYCHO_CUT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, SKELEDIRGE @ LEFTOVERS, MALE
+		tr_extra UNAWARE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves SHADOW_BALL, MOONBLAST, EARTH_POWER, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 91, "<RIVAL>" ; Blastoise, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, GENGAR @ FOCUS_SASH, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, ARCANINE @ EXPERT_BELT, MALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, SCIZOR @ ROCKY_HELMET, MALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_HEAD_HYPER_FANG, X_SCISSOR, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, NIDOKING @ POISON_BARB, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, EARTHQUAKE, AQUA_TAIL, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 20, BLASTOISE @ LEFTOVERS, MALE
+		tr_extra TORRENT, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, EARTHQUAKE, SHELL_SMASH
+	end_trainer
+
+	def_trainer 92, "<RIVAL>" ; Blastoise, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, HOUNDOOM @ FOCUS_SASH, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves POWER_GEM, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, GOLEM @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, HYPNO @ TWISTEDSPOON, MALE
+		tr_extra INNER_FOCUS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ZAP_CANNON_LIGHT_OF_RUIN, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, DODRIO @ EXPERT_BELT, MALE
+		tr_extra RUN_AWAY, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, HI_JUMP_KICK, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, BLASTOISE @ LEFTOVERS, MALE
+		tr_extra TORRENT, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, EARTHQUAKE, SHELL_SMASH
+	end_trainer
+
+	def_trainer 93, "<RIVAL>" ; Blastoise, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, LUXRAY @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, STEELIX @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, AMBIPOM @ EXPERT_BELT, MALE
+		tr_extra TECHNICIAN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DOUBLE_EDGE, SEED_BOMB, SHADOW_CLAW, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, DRAGONITE @ SHARP_BEAK, MALE
+		tr_extra MULTISCALE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves HURRICANE, DRAGON_CLAW, CLOSE_COMBAT, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, BLASTOISE @ LEFTOVERS, MALE
+		tr_extra TORRENT, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, EARTHQUAKE, SHELL_SMASH
+	end_trainer
+
+	def_trainer 94, "<RIVAL>" ; Feraligatr, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, GENGAR @ FOCUS_SASH, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, GOLEM @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, ALAKAZAM @ TWISTEDSPOON, MALE
+		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, WEAVILE @ EXPERT_BELT, MALE
+		tr_extra PRESSURE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves ICICLE_CRASH, CRUNCH, PSYCHO_CUT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, FERALIGATR @ LEFTOVERS, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves AQUA_TAIL, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 95, "<RIVAL>" ; Feraligatr, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, JOLTEON @ FOCUS_SASH, MALE
 		tr_extra VOLT_ABSORB, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves THUNDERBOLT, SHADOW_BALL, SIGNAL_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ CHOICE_BAND, MALE
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves THUNDERBOLT, FLASH_CANNON, STRANGE_STEAM, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
 		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POISON_JAB, CRUNCH, BRAVE_BIRD, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 16, HERACROSS @ CHOICE_BAND, MALE
-		tr_extra GUTS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POWER_WHIP_WOOD_HAMMER, CLOSE_COMBAT, STONE_EDGE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 19, PORYGON2 @ EVIOLITE
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, KLEAVOR @ EXPERT_BELT, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves STONE_EDGE, X_SCISSOR, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, PORYGON2 @ EVIOLITE, GENDERLESS
 		tr_extra TRACE, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves TRI_ATTACK, THUNDERBOLT, ICE_BEAM, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 19, MAMOSWINE @ LIFE_ORB, MALE
-		tr_extra THICK_FAT, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves EARTHQUAKE, ICICLE_CRASH, ICE_SHARD_BULLET_PUNCH, STONE_EDGE
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves TRI_ATTACK, ICE_BEAM, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, MAMOSWINE @ NEVERMELTICE, MALE
+		tr_extra THICK_FAT, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves ICICLE_CRASH, EARTHQUAKE, FOUL_PLAY, TOXIC
 	tr_mon LEVEL_FROM_BADGES + 20, FERALIGATR @ LEFTOVERS, MALE
-		tr_extra SHEER_FORCE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves WATERFALL, CRUNCH, ICE_PUNCH_ICE_FANG, DRAGON_DANCE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves AQUA_TAIL, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
 	end_trainer
 
-	def_trainer 19, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, EEVEE, MALE
-		tr_extra GENERALIST, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves QUICK_ATTACK, BITE, BODY_SLAM, SWIFT
-	tr_mon LEVEL_FROM_BADGES + 6, HONCHKROW @ CHOICE_BAND, MALE
-		tr_extra SUPER_LUCK, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves BRAVE_BIRD, SUCKER_PUNCH, DARK_PULSE, PURSUIT
-	tr_mon LEVEL_FROM_BADGES + 5, CLODSIRE @ LEFTOVERS, MALE
-		tr_extra POISON_POINT, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 204 SAt
-		tr_moves POISON_JAB, EARTHQUAKE, TOXIC, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 7, ARCANINE @ LIFE_ORB, MALE | HISUIAN_FORM
-		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves FLARE_BLITZ_WAVE_CRASH, STONE_EDGE, EXTREMESPEED, CRUNCH
-	tr_mon LEVEL_FROM_BADGES + 7, ALAKAZAM @ LIFE_ORB, MALE
+	def_trainer 96, "<RIVAL>" ; Feraligatr, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, XATU @ LIFE_ORB, MALE
+		tr_extra MAGIC_BOUNCE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HURRICANE, PSYCHIC_M, GIGA_DRAIN_PARABOLIC_CHARGE, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ EXPERT_BELT, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, DONPHAN @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves EARTHQUAKE, GUNK_SHOT, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, BRELOOM @ MIRACLE_SEED, MALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DRAIN_PUNCH, STONE_EDGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, VOLCARONA @ SILVERPOWDER, MALE
+		tr_extra SWARM, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves BUG_BUZZ, FLAMETHROWER, HURRICANE, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, FERALIGATR @ LEFTOVERS, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves AQUA_TAIL, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 97, "<RIVAL>" ; Swampert, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, UMBREON @ ROCKY_HELMET, MALE
+		tr_extra INNER_FOCUS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves FOUL_PLAY, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, FLASH_CANNON, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, SCIZOR @ METAL_COAT, MALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_HEAD_HYPER_FANG, X_SCISSOR, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, ALAKAZAM @ FOCUS_SASH, MALE
 		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves PSYCHIC_M, SHADOW_BALL, FOCUS_BLAST, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 9, MEGANIUM @ MIRACLE_SEED, MALE
-		tr_extra ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, EARTHQUAKE, BODY_SLAM, LIGHT_SCREEN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, ELECTIVIRE @ EXPERT_BELT, MALE
+		tr_extra MOTOR_DRIVE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves WILD_CHARGE, CLOSE_COMBAT, EARTHQUAKE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 20, SWAMPERT @ LEFTOVERS, MALE
+		tr_extra TORRENT, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves AQUA_TAIL, EARTHQUAKE, FOUL_PLAY, TOXIC
 	end_trainer
 
-	def_trainer 20, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, EEVEE, MALE
-		tr_extra GENERALIST, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves QUICK_ATTACK, BITE, BODY_SLAM, SWIFT
-	tr_mon LEVEL_FROM_BADGES + 6, HONCHKROW @ CHOICE_BAND, MALE
-		tr_extra SUPER_LUCK, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves BRAVE_BIRD, SUCKER_PUNCH, DARK_PULSE, PURSUIT
-	tr_mon LEVEL_FROM_BADGES + 5, CLODSIRE @ LEFTOVERS, MALE
-		tr_extra POISON_POINT, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 204 SAt
-		tr_moves POISON_JAB, EARTHQUAKE, TOXIC, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 7, FLAPPLE @ LIFE_ORB, MALE
-		tr_extra RIPEN, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 204 Atk
-		tr_moves BONEMERANG_DRAGON_DARTS, DRAGON_DANCE, ACROBATICS, OUTRAGE
-	tr_mon LEVEL_FROM_BADGES + 7, ALAKAZAM @ LIFE_ORB, MALE
-		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves PSYCHIC_M, SHADOW_BALL, FOCUS_BLAST, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHARCOAL, MALE
-		tr_extra SPE_UP_ATK_DOWN
-		tr_evs 204 Atk, 252 SAt
-		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH_THUNDER_FANG, SMOKESCREEN_FLASH
+	def_trainer 98, "<RIVAL>" ; Swampert, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, SKARMORY @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_HEAD_HYPER_FANG, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FOUL_PLAY, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, HOUNDOOM @ FOCUS_SASH, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves POWER_GEM, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, HITMONLEE @ BLACK_BELT, MALE
+		tr_extra LIMBER, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves CLOSE_COMBAT, EARTHQUAKE, PLAY_ROUGH, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, DRAMPA @ DRAGON_FANG, MALE
+		tr_extra SAP_SIPPER, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves DRAGON_PULSE_POLLEN_PUFF, HYPER_VOICE, FOCUS_BLAST, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 20, SWAMPERT @ LEFTOVERS, MALE
+		tr_extra TORRENT, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves AQUA_TAIL, EARTHQUAKE, FOUL_PLAY, TOXIC
 	end_trainer
 
-	def_trainer 21, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, EEVEE, MALE
-		tr_extra GENERALIST, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves QUICK_ATTACK, BITE, BODY_SLAM, SWIFT
-	tr_mon LEVEL_FROM_BADGES + 6, HONCHKROW @ CHOICE_BAND, MALE
-		tr_extra SUPER_LUCK, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves BRAVE_BIRD, SUCKER_PUNCH, DARK_PULSE, PURSUIT
-	tr_mon LEVEL_FROM_BADGES + 5, CLODSIRE @ LEFTOVERS, MALE
-		tr_extra POISON_POINT, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 204 SAt
-		tr_moves POISON_JAB, EARTHQUAKE, TOXIC, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 7, VIKAVOLT @ CHOICE_SPECS
+	def_trainer 99, "<RIVAL>" ; Swampert, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, BUTTERFREE @ FOCUS_SASH, MALE
+		tr_extra TINTED_LENS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves AIR_SLASH, BUG_BUZZ, ENERGY_BALL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, GENGAR @ POISON_BARB, MALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, URSARING @ EVIOLITE, MALE
+		tr_extra GUTS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves DOUBLE_EDGE, HEAD_SMASH, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, MAGMORTAR @ CHARCOAL, MALE
+		tr_extra FLAME_BODY, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, FLASH_CANNON, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 20, SWAMPERT @ LEFTOVERS, MALE
+		tr_extra TORRENT, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves AQUA_TAIL, EARTHQUAKE, FOUL_PLAY, TOXIC
+	end_trainer
+
+	def_trainer 100, "<RIVAL>" ; Samurott, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, KLEAVOR @ LIFE_ORB, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves STONE_EDGE, X_SCISSOR, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ EXPERT_BELT, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, SKARMORY @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_HEAD_HYPER_FANG, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FOUL_PLAY, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, GALLADE @ BLACK_BELT, MALE
+		tr_extra SHARPNESS, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRAIN_PUNCH, PSYCHO_CUT, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, KINGAMBIT @ METAL_COAT, MALE
+		tr_extra SHARPNESS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_HEAD_HYPER_FANG, NIGHT_SLASH, STONE_EDGE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, SAMUROTT @ LEFTOVERS, MALE
+		tr_extra SHARPNESS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, POWER_WHIP_WOOD_HAMMER, ICE_BEAM, TOXIC
+	end_trainer
+
+	def_trainer 101, "<RIVAL>" ; Samurott, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, NINETALES @ LIFE_ORB, MALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, DARK_PULSE, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ EXPERT_BELT, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, DONPHAN @ ROCKY_HELMET, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves EARTHQUAKE, GUNK_SHOT, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, LUXRAY @ BLACKGLASSES, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, WEEZING @ POISON_BARB, MALE
+		tr_extra LEVITATE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves SLUDGE_BOMB, FLAMETHROWER, THUNDERBOLT, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 20, SAMUROTT @ LEFTOVERS, MALE
+		tr_extra SHARPNESS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, POWER_WHIP_WOOD_HAMMER, ICE_BEAM, TOXIC
+	end_trainer
+
+	def_trainer 102, "<RIVAL>" ; Samurott, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, LYCANROC @ LIFE_ORB, MALE
+		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves STONE_EDGE, CLOSE_COMBAT, PSYCHO_CUT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ EXPERT_BELT, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, TALONFLAME @ SHARP_BEAK, MALE
+		tr_extra GALE_WINGS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 19, MISMAGIUS @ FOCUS_SASH, MALE
 		tr_extra LEVITATE, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves BUG_BUZZ, THUNDERBOLT, ENERGY_BALL, VOLT_SWITCH
-	tr_mon LEVEL_FROM_BADGES + 7, ALAKAZAM @ LIFE_ORB, MALE
-		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves PSYCHIC_M, SHADOW_BALL, FOCUS_BLAST, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 9, FERALIGATR @ MYSTIC_WATER, MALE
-		tr_extra SPE_UP_SATK_DOWN
-		tr_evs 204 Atk, 252 Spe
-		tr_moves WATERFALL, CRUNCH, SLASH, REVERSAL
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SHADOW_BALL, HYDRO_PUMP_ARMOR_CANNON, ENERGY_BALL, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, TOXICROAK @ POISON_BARB, MALE
+		tr_extra DRY_SKIN, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, SAMUROTT @ LEFTOVERS, MALE
+		tr_extra SHARPNESS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, POWER_WHIP_WOOD_HAMMER, ICE_BEAM, TOXIC
 	end_trainer
 
-	def_trainer 22, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, UMBREON @ LEFTOVERS, MALE
-		tr_extra SYNCHRONIZE, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves FEINT_ATTACK, TOXIC, PROTECT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon LEVEL_FROM_BADGES + 18, HONCHKROW @ CHOICE_BAND, MALE
-		tr_extra SUPER_LUCK, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves BRAVE_BIRD, SUCKER_PUNCH, DARK_PULSE, PURSUIT
-	tr_mon LEVEL_FROM_BADGES + 16, CLODSIRE @ LEFTOVERS, MALE
-		tr_extra POISON_POINT, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves POISON_JAB, EARTHQUAKE, TOXIC, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 19, ARCANINE @ LIFE_ORB, MALE | HISUIAN_FORM
+	def_trainer 103, "<RIVAL>" ; Greninja, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, SCIZOR @ ROCKY_HELMET, MALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_HEAD_HYPER_FANG, X_SCISSOR, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, ARCANINE @ EXPERT_BELT, MALE
 		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves FLARE_BLITZ_WAVE_CRASH, STONE_EDGE, EXTREMESPEED, CRUNCH
-	tr_mon LEVEL_FROM_BADGES + 19, ALAKAZAM @ LIFE_ORB, MALE
-		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves PSYCHIC_M, SHADOW_BALL, FOCUS_BLAST, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 20, MEGANIUM @ LEFTOVERS, MALE, MALE
-if DEF(FAITHFUL)
-		tr_extra LEAF_GUARD, ATK_UP_SATK_DOWN
-else
-		tr_extra NATURAL_CURE, ATK_UP_SATK_DOWN
-endc
-		tr_evs 252 HP, 4 SDf, 252 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, PLAY_ROUGH, EARTHQUAKE, SWORDS_DANCE
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, GOLEM @ HARD_STONE, MALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves STONE_EDGE, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, HYPNO @ TWISTEDSPOON, MALE
+		tr_extra INNER_FOCUS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ZAP_CANNON_LIGHT_OF_RUIN, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 20, GRENINJA @ LEFTOVERS, MALE
+		tr_extra PROTEAN, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, DARK_PULSE, ICE_BEAM, TOXIC
 	end_trainer
 
-	def_trainer 23, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, UMBREON @ LEFTOVERS, MALE
-		tr_extra SYNCHRONIZE, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves FEINT_ATTACK, TOXIC, PROTECT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon LEVEL_FROM_BADGES + 18, HONCHKROW @ CHOICE_BAND, MALE
-		tr_extra SUPER_LUCK, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves BRAVE_BIRD, SUCKER_PUNCH, DARK_PULSE, PURSUIT
-	tr_mon LEVEL_FROM_BADGES + 16, CLODSIRE @ LEFTOVERS, MALE
-		tr_extra POISON_POINT, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves POISON_JAB, EARTHQUAKE, TOXIC, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 19, FLAPPLE @ LIFE_ORB, MALE
-		tr_extra RIPEN, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Atk
-		tr_moves BONEMERANG_DRAGON_DARTS, DRAGON_DANCE, ACROBATICS, OUTRAGE
-	tr_mon LEVEL_FROM_BADGES + 19, ALAKAZAM @ LIFE_ORB, MALE
-		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves PSYCHIC_M, SHADOW_BALL, FOCUS_BLAST, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 20, TYPHLOSION @ LEFTOVERS
+	def_trainer 104, "<RIVAL>" ; Greninja, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, GLISCOR @ LIFE_ORB, MALE
+		tr_extra HYPER_CUTTER, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves AERIAL_ACE, EARTHQUAKE, AQUA_TAIL, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ EXPERT_BELT, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, HOUNDOOM @ FOCUS_SASH, MALE
 		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 4 SDf, 252 Spe
-		tr_moves FIRE_BLAST, SOLAR_BEAM, EARTH_POWER, SUNNY_DAY
+		tr_moves POWER_GEM, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, VENOMOTH @ POISON_BARB, MALE
+		tr_extra TINTED_LENS, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SLUDGE_BOMB, BUG_BUZZ, ENERGY_BALL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, METAGROSS @ ROCKY_HELMET, GENDERLESS
+		tr_extra CLEAR_BODY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, PSYCHO_CUT, CLOSE_COMBAT, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, GRENINJA @ LEFTOVERS, MALE
+		tr_extra PROTEAN, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, DARK_PULSE, ICE_BEAM, TOXIC
 	end_trainer
 
-	def_trainer 24, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, UMBREON @ LEFTOVERS, MALE
-		tr_extra SYNCHRONIZE, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves FEINT_ATTACK, TOXIC, PROTECT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon LEVEL_FROM_BADGES + 18, HONCHKROW @ CHOICE_BAND, MALE
-		tr_extra SUPER_LUCK, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves BRAVE_BIRD, SUCKER_PUNCH, DARK_PULSE, PURSUIT
-	tr_mon LEVEL_FROM_BADGES + 16, CLODSIRE @ LEFTOVERS, MALE
-		tr_extra POISON_POINT, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves POISON_JAB, EARTHQUAKE, TOXIC, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 19, VIKAVOLT @ CHOICE_SPECS
-		tr_extra LEVITATE, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves BUG_BUZZ, THUNDERBOLT, ENERGY_BALL, VOLT_SWITCH
-	tr_mon LEVEL_FROM_BADGES + 19, ALAKAZAM @ LIFE_ORB, MALE
-		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves PSYCHIC_M, SHADOW_BALL, FOCUS_BLAST, FRESH_SNACK_RECOVER
-	tr_mon LEVEL_FROM_BADGES + 20, FERALIGATR @ LEFTOVERS, MALE
-		tr_extra SHEER_FORCE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves WATERFALL, CRUNCH, ICE_PUNCH_ICE_FANG, DRAGON_DANCE
-	end_trainer
-
-	def_trainer 25, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, BUTTERFREE @ LIFE_ORB, MALE
-		tr_extra COMPOUND_EYES, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves BUG_BUZZ, PSYCHIC_M, SLEEP_POWDER, SUNNY_DAY
-	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
+	def_trainer 105, "<RIVAL>" ; Greninja, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, XATU @ LIFE_ORB, MALE
+		tr_extra MAGIC_BOUNCE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HURRICANE, PSYCHIC_M, GIGA_DRAIN_PARABOLIC_CHARGE, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ EXPERT_BELT, MALE
 		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves POISON_JAB, SUPER_FANG, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon LEVEL_FROM_BADGES + 5, GENGAR @ EXPERT_BELT, MALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 7, TAUROS @ CHOICE_BAND, MALE
-		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, STONE_EDGE
-	tr_mon LEVEL_FROM_BADGES + 7, TOXAPEX @ BLACK_SLUDGE, MALE
-		tr_extra MERCILESS, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 204 SAt
-		tr_moves SCALD, TOXIC, FRESH_SNACK_RECOVER, SLUDGE_BOMB
-	tr_mon LEVEL_FROM_BADGES + 9, MEGANIUM @ MIRACLE_SEED, MALE
-		tr_extra ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, EARTHQUAKE, BODY_SLAM, LIGHT_SCREEN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, STEELIX @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, BRELOOM @ MIRACLE_SEED, MALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DRAIN_PUNCH, STONE_EDGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, TOXTRICITY @ POISON_BARB, MALE
+		tr_extra TECHNICIAN, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves SLUDGE_BOMB, THUNDERBOLT, DRAIN_PUNCH, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, GRENINJA @ LEFTOVERS, MALE
+		tr_extra PROTEAN, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, DARK_PULSE, ICE_BEAM, TOXIC
 	end_trainer
 
-	def_trainer 26, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, BUTTERFREE @ LIFE_ORB, MALE
-		tr_extra COMPOUND_EYES, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves BUG_BUZZ, PSYCHIC_M, SLEEP_POWDER, SUNNY_DAY
-	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves POISON_JAB, SUPER_FANG, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon LEVEL_FROM_BADGES + 5, GENGAR @ EXPERT_BELT, MALE
+	def_trainer 106, "<RIVAL>" ; Primarina, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, GENGAR @ FOCUS_SASH, MALE
 		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 7, TAUROS @ CHOICE_BAND, MALE
-		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, STONE_EDGE
-	tr_mon LEVEL_FROM_BADGES + 7, BELLOSSOM @ LEFTOVERS, MALE
-		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 204 SAt
-		tr_moves GIGA_DRAIN_PARABOLIC_CHARGE, SLEEP_POWDER, SLUDGE_BOMB, SUNNY_DAY
-	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHARCOAL, MALE
-		tr_extra SPE_UP_ATK_DOWN
-		tr_evs 204 Atk, 252 SAt
-		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH_THUNDER_FANG, SMOKESCREEN_FLASH
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SLUDGE_BOMB, SHADOW_BALL, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, FEAROW @ EXPERT_BELT, MALE
+		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, POWER_WHIP_WOOD_HAMMER, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, STEELIX @ ROCKY_HELMET, MALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, DRAGONITE @ SHARP_BEAK, MALE
+		tr_extra MULTISCALE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves HURRICANE, DRAGON_CLAW, CLOSE_COMBAT, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, PRIMARINA @ LEFTOVERS, MALE
+		tr_extra PIXILATE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MOONBLAST, FOCUS_BLAST, SING_HYPNOSIS_SPORE
 	end_trainer
 
-	def_trainer 27, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, BUTTERFREE @ LIFE_ORB, MALE
-		tr_extra COMPOUND_EYES, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves BUG_BUZZ, PSYCHIC_M, SLEEP_POWDER, SUNNY_DAY
-	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves POISON_JAB, SUPER_FANG, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, WING_ATTACK
-	tr_mon LEVEL_FROM_BADGES + 5, GENGAR @ EXPERT_BELT, MALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 7, TAUROS @ CHOICE_BAND, MALE
-		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, STONE_EDGE
-	tr_mon LEVEL_FROM_BADGES + 7, HOUNDOOM @ CHOICE_SPECS, MALE
-		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves FLAMETHROWER, DARK_PULSE, SLUDGE_BOMB, NASTY_PLOT
-	tr_mon LEVEL_FROM_BADGES + 9, FERALIGATR @ MYSTIC_WATER, MALE
-		tr_extra SPE_UP_SATK_DOWN
-		tr_evs 204 Atk, 252 Spe
-		tr_moves WATERFALL, CRUNCH, SLASH, REVERSAL
-	end_trainer
-
-	def_trainer 28, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, BUTTERFREE @ LIFE_ORB, MALE
-		tr_extra COMPOUND_EYES, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves BUG_BUZZ, PSYCHIC_M, SLEEP_POWDER, SUNNY_DAY
-	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ CHOICE_BAND, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POISON_JAB, CRUNCH, BRAVE_BIRD, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 16, GENGAR @ EXPERT_BELT, MALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 19, TAUROS @ CHOICE_BAND, MALE
-		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, STONE_EDGE
-	tr_mon LEVEL_FROM_BADGES + 19, TOXAPEX @ BLACK_SLUDGE, MALE
-		tr_extra MERCILESS, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves SCALD, TOXIC, FRESH_SNACK_RECOVER, SLUDGE_BOMB
-	tr_mon LEVEL_FROM_BADGES + 20, MEGANIUM @ LEFTOVERS, MALE, MALE
-if DEF(FAITHFUL)
-		tr_extra LEAF_GUARD, ATK_UP_SATK_DOWN
-else
-		tr_extra NATURAL_CURE, ATK_UP_SATK_DOWN
-endc
-		tr_evs 252 HP, 4 SDf, 252 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, PLAY_ROUGH, EARTHQUAKE, SWORDS_DANCE
-	end_trainer
-
-	def_trainer 29, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, BUTTERFREE @ LIFE_ORB, MALE
-		tr_extra COMPOUND_EYES, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves BUG_BUZZ, PSYCHIC_M, SLEEP_POWDER, SUNNY_DAY
-	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ CHOICE_BAND, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POISON_JAB, CRUNCH, BRAVE_BIRD, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 16, GENGAR @ EXPERT_BELT, MALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 19, TAUROS @ CHOICE_BAND, MALE
-		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, STONE_EDGE
-	tr_mon LEVEL_FROM_BADGES + 19, BELLOSSOM @ LEFTOVERS, MALE
-		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves GIGA_DRAIN_PARABOLIC_CHARGE, SLEEP_POWDER, SLUDGE_BOMB, SUNNY_DAY
-	tr_mon LEVEL_FROM_BADGES + 20, TYPHLOSION @ LEFTOVERS
+	def_trainer 107, "<RIVAL>" ; Primarina, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, HOUNDOOM @ FOCUS_SASH, MALE
 		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 4 SDf, 252 Spe
-		tr_moves FIRE_BLAST, SOLAR_BEAM, EARTH_POWER, SUNNY_DAY
-	end_trainer
-
-	def_trainer 30, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, BUTTERFREE @ LIFE_ORB, MALE
-		tr_extra COMPOUND_EYES, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves BUG_BUZZ, PSYCHIC_M, SLEEP_POWDER, SUNNY_DAY
-	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ CHOICE_BAND, MALE
+		tr_moves POWER_GEM, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
 		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves POISON_JAB, CRUNCH, BRAVE_BIRD, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 16, GENGAR @ EXPERT_BELT, MALE
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, ARBOK @ POISON_BARB, MALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves GUNK_SHOT, AQUA_TAIL, EARTHQUAKE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, HYPNO @ TWISTEDSPOON, MALE
+		tr_extra INNER_FOCUS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ZAP_CANNON_LIGHT_OF_RUIN, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, RHYPERIOR @ ROCKY_HELMET, MALE
+		tr_extra SOLID_ROCK, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, EARTHQUAKE, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, PRIMARINA @ LEFTOVERS, MALE
+		tr_extra PIXILATE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MOONBLAST, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 108, "<RIVAL>" ; Primarina, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, BEEDRILL @ FOCUS_SASH, MALE
+		tr_extra ADAPTABILITY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves POISON_JAB, POWER_WHIP_WOOD_HAMMER, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, CROBAT @ LIFE_ORB, MALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POISON_JAB, BRAVE_BIRD, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, FLYGON @ EXPERT_BELT, MALE
+		tr_extra LEVITATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRAGON_CLAW, EARTHQUAKE, CLOSE_COMBAT, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, ZOROARK @ SPELL_TAG, MALE
 		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 19, TAUROS @ CHOICE_BAND, MALE
-		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves BODY_SLAM, EARTHQUAKE, ZEN_HEADBUTT, STONE_EDGE
-	tr_mon LEVEL_FROM_BADGES + 19, HOUNDOOM @ CHOICE_SPECS, MALE
-		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves FLAMETHROWER, DARK_PULSE, SLUDGE_BOMB, NASTY_PLOT
-	tr_mon LEVEL_FROM_BADGES + 20, FERALIGATR @ LEFTOVERS, MALE
-		tr_extra SHEER_FORCE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves WATERFALL, CRUNCH, ICE_PUNCH_ICE_FANG, DRAGON_DANCE
-	end_trainer
-
-	def_trainer 31, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, WEAVILE @ KINGS_ROCK, MALE
-		tr_extra PRESSURE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves SWORDS_DANCE, ICE_PUNCH_ICE_FANG, NIGHT_SLASH, ICICLE_CRASH
-	tr_mon LEVEL_FROM_BADGES + 6, XATU @ LIFE_ORB, MALE
-		tr_extra EARLY_BIRD, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves PSYCHIC_M, AIR_SLASH, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SEISMIC_TOSS_NIGHT_SHADE
-	tr_mon LEVEL_FROM_BADGES + 5, KANGASKHAN @ LEFTOVERS, FEMALE
-		tr_extra EARLY_BIRD, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 204 Atk
-		tr_moves BODY_SLAM, CRUNCH, EARTHQUAKE, SUCKER_PUNCH
-	tr_mon LEVEL_FROM_BADGES + 7, MAGNEZONE @ MAGNET
-		tr_extra MAGNET_PULL, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves TRI_ATTACK, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon LEVEL_FROM_BADGES + 7, GYARADOS @ LEFTOVERS, MALE
-		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves WATERFALL, CRUNCH, EARTHQUAKE, DRAGON_DANCE
-	tr_mon LEVEL_FROM_BADGES + 9, MEGANIUM @ MIRACLE_SEED, MALE
-		tr_extra ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, EARTHQUAKE, BODY_SLAM, LIGHT_SCREEN
-	end_trainer
-
-	def_trainer 32, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, WEAVILE @ KINGS_ROCK, MALE
-		tr_extra PRESSURE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves SWORDS_DANCE, ICE_PUNCH_ICE_FANG, NIGHT_SLASH, ICICLE_CRASH
-	tr_mon LEVEL_FROM_BADGES + 6, XATU @ LIFE_ORB, MALE
-		tr_extra EARLY_BIRD, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves PSYCHIC_M, AIR_SLASH, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SEISMIC_TOSS_NIGHT_SHADE
-	tr_mon LEVEL_FROM_BADGES + 5, KANGASKHAN @ LEFTOVERS, FEMALE
-		tr_extra EARLY_BIRD, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 204 Atk
-		tr_moves BODY_SLAM, CRUNCH, EARTHQUAKE, SUCKER_PUNCH
-	tr_mon LEVEL_FROM_BADGES + 7, MAGNEZONE @ MAGNET
-		tr_extra MAGNET_PULL, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves TRI_ATTACK, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon LEVEL_FROM_BADGES + 7, VICTREEBEL @ LIFE_ORB, MALE
-		tr_extra CHLOROPHYLL, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, POISON_JAB, SLEEP_POWDER, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHARCOAL, MALE
-		tr_extra SPE_UP_ATK_DOWN
-		tr_evs 204 Atk, 252 SAt
-		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH_THUNDER_FANG, SMOKESCREEN_FLASH
-	end_trainer
-
-	def_trainer 33, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, WEAVILE @ KINGS_ROCK, MALE
-		tr_extra PRESSURE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves SWORDS_DANCE, ICE_PUNCH_ICE_FANG, NIGHT_SLASH, ICICLE_CRASH
-	tr_mon LEVEL_FROM_BADGES + 6, XATU @ LIFE_ORB, MALE
-		tr_extra EARLY_BIRD, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves PSYCHIC_M, AIR_SLASH, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SEISMIC_TOSS_NIGHT_SHADE
-	tr_mon LEVEL_FROM_BADGES + 5, KANGASKHAN @ LEFTOVERS, FEMALE
-		tr_extra EARLY_BIRD, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 204 Atk
-		tr_moves BODY_SLAM, CRUNCH, EARTHQUAKE, SUCKER_PUNCH
-	tr_mon LEVEL_FROM_BADGES + 7, MAGNEZONE @ MAGNET
-		tr_extra MAGNET_PULL, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves TRI_ATTACK, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon LEVEL_FROM_BADGES + 7, LARVESTA, MALE
-		tr_extra FLAME_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves FLAMETHROWER, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, FLAME_CHARGE_ESPER_WING, SUNNY_DAY
-	tr_mon LEVEL_FROM_BADGES + 9, FERALIGATR @ MYSTIC_WATER, MALE
-		tr_extra SPE_UP_SATK_DOWN
-		tr_evs 204 Atk, 252 Spe
-		tr_moves WATERFALL, CRUNCH, SLASH, REVERSAL
-	end_trainer
-
-	def_trainer 34, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, WEAVILE @ KINGS_ROCK, MALE
-		tr_extra PRESSURE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves SWORDS_DANCE, ICE_PUNCH_ICE_FANG, NIGHT_SLASH, ICICLE_CRASH
-	tr_mon LEVEL_FROM_BADGES + 18, XATU @ LIFE_ORB, MALE
-		tr_extra EARLY_BIRD, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves PSYCHIC_M, AIR_SLASH, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SEISMIC_TOSS_NIGHT_SHADE
-	tr_mon LEVEL_FROM_BADGES + 16, KANGASKHAN @ LEFTOVERS, FEMALE
-		tr_extra EARLY_BIRD, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Atk
-		tr_moves BODY_SLAM, CRUNCH, EARTHQUAKE, SUCKER_PUNCH
-	tr_mon LEVEL_FROM_BADGES + 19, MAGNEZONE @ MAGNET
-		tr_extra MAGNET_PULL, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves TRI_ATTACK, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon LEVEL_FROM_BADGES + 19, GYARADOS @ LEFTOVERS, MALE
-		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves WATERFALL, CRUNCH, EARTHQUAKE, DRAGON_DANCE
-	tr_mon LEVEL_FROM_BADGES + 20, MEGANIUM @ LEFTOVERS, MALE, MALE
-if DEF(FAITHFUL)
-		tr_extra LEAF_GUARD, ATK_UP_SATK_DOWN
-else
-		tr_extra NATURAL_CURE, ATK_UP_SATK_DOWN
-endc
-		tr_evs 252 HP, 4 SDf, 252 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, PLAY_ROUGH, EARTHQUAKE, SWORDS_DANCE
-	end_trainer
-
-	def_trainer 35, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, WEAVILE @ KINGS_ROCK, MALE
-		tr_extra PRESSURE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves SWORDS_DANCE, ICE_PUNCH_ICE_FANG, NIGHT_SLASH, ICICLE_CRASH
-	tr_mon LEVEL_FROM_BADGES + 18, XATU @ LIFE_ORB, MALE
-		tr_extra EARLY_BIRD, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves PSYCHIC_M, AIR_SLASH, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SEISMIC_TOSS_NIGHT_SHADE
-	tr_mon LEVEL_FROM_BADGES + 16, KANGASKHAN @ LEFTOVERS, FEMALE
-		tr_extra EARLY_BIRD, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Atk
-		tr_moves BODY_SLAM, CRUNCH, EARTHQUAKE, SUCKER_PUNCH
-	tr_mon LEVEL_FROM_BADGES + 19, MAGNEZONE @ MAGNET
-		tr_extra MAGNET_PULL, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves TRI_ATTACK, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon LEVEL_FROM_BADGES + 19, VICTREEBEL @ LIFE_ORB, MALE
-		tr_extra CHLOROPHYLL, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, POISON_JAB, SLEEP_POWDER, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 20, TYPHLOSION @ LEFTOVERS
-		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
 		tr_evs 252 SAt, 4 SDf, 252 Spe
-		tr_moves FIRE_BLAST, SOLAR_BEAM, EARTH_POWER, SUNNY_DAY
+		tr_moves SHADOW_BALL, HYPER_VOICE, FOCUS_BLAST, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, AGGRON @ ROCKY_HELMET, MALE
+		tr_extra FILTER, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves HEAD_SMASH, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, AQUA_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, PRIMARINA @ LEFTOVERS, MALE
+		tr_extra PIXILATE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MOONBLAST, FOCUS_BLAST, SING_HYPNOSIS_SPORE
 	end_trainer
 
-	def_trainer 36, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, WEAVILE @ KINGS_ROCK, MALE
-		tr_extra PRESSURE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves SWORDS_DANCE, ICE_PUNCH_ICE_FANG, NIGHT_SLASH, ICICLE_CRASH
-	tr_mon LEVEL_FROM_BADGES + 18, XATU @ LIFE_ORB, MALE
-		tr_extra EARLY_BIRD, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves PSYCHIC_M, AIR_SLASH, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SEISMIC_TOSS_NIGHT_SHADE
-	tr_mon LEVEL_FROM_BADGES + 16, KANGASKHAN @ LEFTOVERS, FEMALE
-		tr_extra EARLY_BIRD, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Atk
-		tr_moves BODY_SLAM, CRUNCH, EARTHQUAKE, SUCKER_PUNCH
-	tr_mon LEVEL_FROM_BADGES + 19, MAGNEZONE @ MAGNET
-		tr_extra MAGNET_PULL, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves TRI_ATTACK, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon LEVEL_FROM_BADGES + 19, VOLCARONA @ LEFTOVERS, MALE
-		tr_extra FLAME_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves FLAMETHROWER, BUG_BUZZ, GIGA_DRAIN_PARABOLIC_CHARGE, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
-	tr_mon LEVEL_FROM_BADGES + 20, FERALIGATR @ LEFTOVERS, MALE
-		tr_extra SHEER_FORCE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves WATERFALL, CRUNCH, ICE_PUNCH_ICE_FANG, DRAGON_DANCE
-	end_trainer
-
-	def_trainer 37, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, GENGAR @ EXPERT_BELT, MALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 6, FEAROW @ CHOICE_BAND, MALE
-		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, QUICK_ATTACK, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 5, STEELIX @ LEFTOVERS, MALE
-		tr_extra STURDY, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 204 Atk
-		tr_moves IRON_HEAD_HYPER_FANG, EARTHQUAKE, STONE_EDGE, CRUNCH
-	tr_mon LEVEL_FROM_BADGES + 7, SIRFETCH_D @ LEEK, MALE
-		tr_extra STEADFAST, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves BRAVE_BIRD, CLOSE_COMBAT, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, NIGHT_SLASH
-	tr_mon LEVEL_FROM_BADGES + 7, DRAGONAIR @ LEFTOVERS, MALE
-		tr_extra SHED_SKIN, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves DRAGON_PULSE_POLLEN_PUFF, AQUA_TAIL, THUNDER_WAVE_GLARE_STUN_SPORE, DRAGON_DANCE
-	tr_mon LEVEL_FROM_BADGES + 9, MEGANIUM @ MIRACLE_SEED, MALE
-		tr_extra ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, EARTHQUAKE, BODY_SLAM, LIGHT_SCREEN
-	end_trainer
-
-	def_trainer 38, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, GENGAR @ EXPERT_BELT, MALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 6, FEAROW @ CHOICE_BAND, MALE
-		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, QUICK_ATTACK, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 5, STEELIX @ LEFTOVERS, MALE
-		tr_extra STURDY, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 204 Atk
-		tr_moves IRON_HEAD_HYPER_FANG, EARTHQUAKE, STONE_EDGE, CRUNCH
-	tr_mon LEVEL_FROM_BADGES + 7, SIRFETCH_D @ LEEK, MALE
-		tr_extra STEADFAST, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves BRAVE_BIRD, CLOSE_COMBAT, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, NIGHT_SLASH
-	tr_mon LEVEL_FROM_BADGES + 7, DRAGONAIR @ LEFTOVERS, MALE
-		tr_extra SHED_SKIN, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves DRAGON_PULSE_POLLEN_PUFF, AQUA_TAIL, THUNDER_WAVE_GLARE_STUN_SPORE, DRAGON_DANCE
-	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHARCOAL, MALE
-		tr_extra SPE_UP_ATK_DOWN
-		tr_evs 204 Atk, 252 SAt
-		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH_THUNDER_FANG, SMOKESCREEN_FLASH
-	end_trainer
-
-	def_trainer 39, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, GENGAR @ EXPERT_BELT, MALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 6, FEAROW @ CHOICE_BAND, MALE
-		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, QUICK_ATTACK, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 5, STEELIX @ LEFTOVERS, MALE
-		tr_extra STURDY, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 204 Atk
-		tr_moves IRON_HEAD_HYPER_FANG, EARTHQUAKE, STONE_EDGE, CRUNCH
-	tr_mon LEVEL_FROM_BADGES + 7, SIRFETCH_D @ LEEK, MALE
-		tr_extra STEADFAST, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves BRAVE_BIRD, CLOSE_COMBAT, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, NIGHT_SLASH
-	tr_mon LEVEL_FROM_BADGES + 7, DRAGONAIR @ LEFTOVERS, MALE
-		tr_extra SHED_SKIN, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves DRAGON_PULSE_POLLEN_PUFF, AQUA_TAIL, THUNDER_WAVE_GLARE_STUN_SPORE, DRAGON_DANCE
-	tr_mon LEVEL_FROM_BADGES + 9, FERALIGATR @ MYSTIC_WATER, MALE
-		tr_extra SPE_UP_SATK_DOWN
-		tr_evs 204 Atk, 252 Spe
-		tr_moves WATERFALL, CRUNCH, SLASH, REVERSAL
-	end_trainer
-
-	def_trainer 40, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, GENGAR @ EXPERT_BELT, MALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 18, FEAROW @ CHOICE_BAND, MALE
-		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, QUICK_ATTACK, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 16, STEELIX @ LEFTOVERS, MALE
-		tr_extra STURDY, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Atk
-		tr_moves IRON_HEAD_HYPER_FANG, EARTHQUAKE, STONE_EDGE, CRUNCH
-	tr_mon LEVEL_FROM_BADGES + 19, SIRFETCH_D @ LEEK, MALE
-		tr_extra STEADFAST, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves BRAVE_BIRD, CLOSE_COMBAT, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, NIGHT_SLASH
-	tr_mon LEVEL_FROM_BADGES + 19, DRAGONITE @ LEFTOVERS, MALE
-		tr_extra MULTISCALE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves OUTRAGE, EARTHQUAKE, EXTREMESPEED, DRAGON_DANCE
-	tr_mon LEVEL_FROM_BADGES + 20, MEGANIUM @ LEFTOVERS, MALE, MALE
-if DEF(FAITHFUL)
-		tr_extra LEAF_GUARD, ATK_UP_SATK_DOWN
-else
-		tr_extra NATURAL_CURE, ATK_UP_SATK_DOWN
-endc
-		tr_evs 252 HP, 4 SDf, 252 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, PLAY_ROUGH, EARTHQUAKE, SWORDS_DANCE
-	end_trainer
-
-	def_trainer 41, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, GENGAR @ EXPERT_BELT, MALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 18, FEAROW @ CHOICE_BAND, MALE
-		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, QUICK_ATTACK, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 16, STEELIX @ LEFTOVERS, MALE
-		tr_extra STURDY, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Atk
-		tr_moves IRON_HEAD_HYPER_FANG, EARTHQUAKE, STONE_EDGE, CRUNCH
-	tr_mon LEVEL_FROM_BADGES + 19, SIRFETCH_D @ LEEK, MALE
-		tr_extra STEADFAST, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves BRAVE_BIRD, CLOSE_COMBAT, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, NIGHT_SLASH
-	tr_mon LEVEL_FROM_BADGES + 19, DRAGONITE @ LEFTOVERS, MALE
-		tr_extra MULTISCALE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves OUTRAGE, EARTHQUAKE, EXTREMESPEED, DRAGON_DANCE
-	tr_mon LEVEL_FROM_BADGES + 20, TYPHLOSION @ LEFTOVERS
-		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 SDf, 252 Spe
-		tr_moves FIRE_BLAST, SOLAR_BEAM, EARTH_POWER, SUNNY_DAY
-	end_trainer
-
-	def_trainer 42, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, GENGAR @ EXPERT_BELT, MALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 18, FEAROW @ CHOICE_BAND, MALE
-		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, QUICK_ATTACK, U_TURN
-	tr_mon LEVEL_FROM_BADGES + 16, STEELIX @ LEFTOVERS, MALE
-		tr_extra STURDY, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Atk
-		tr_moves IRON_HEAD_HYPER_FANG, EARTHQUAKE, STONE_EDGE, CRUNCH
-	tr_mon LEVEL_FROM_BADGES + 19, SIRFETCH_D @ LEEK, MALE
-		tr_extra STEADFAST, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves BRAVE_BIRD, CLOSE_COMBAT, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, NIGHT_SLASH
-	tr_mon LEVEL_FROM_BADGES + 19, DRAGONITE @ LEFTOVERS, MALE
-		tr_extra MULTISCALE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves OUTRAGE, EARTHQUAKE, EXTREMESPEED, DRAGON_DANCE
-	tr_mon LEVEL_FROM_BADGES + 20, FERALIGATR @ LEFTOVERS, MALE
-		tr_extra SHEER_FORCE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves WATERFALL, CRUNCH, ICE_PUNCH_ICE_FANG, DRAGON_DANCE
-	end_trainer
-
-	def_trainer 43, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, KLEAVOR @ LIFE_ORB, MALE
-		tr_extra SWARM, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves X_SCISSOR, STONE_EDGE, AERIAL_ACE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 6, CLEFABLE @ LEFTOVERS, FEMALE
-		tr_extra MAGIC_GUARD, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 204 SAt
-		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, CALM_MIND
-	tr_mon LEVEL_FROM_BADGES + 5, SANDSLASH @ ROCKY_HELMET, MALE
-		tr_extra SAND_VEIL, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 204 Atk
-		tr_moves EARTHQUAKE, SLASH, STONE_EDGE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 7, BAXCALIBUR @ LIFE_ORB, MALE
-		tr_extra ICE_BODY, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves ICICLE_CRASH, EARTHQUAKE, DRAGON_CLAW, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 7, METANG
-		tr_extra CLEAR_BODY, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 204 Atk
-		tr_moves METAL_CLAW, PSYCHO_CUT, PURSUIT, BULLDOZE
-	tr_mon LEVEL_FROM_BADGES + 9, MEGANIUM @ MIRACLE_SEED, MALE
-		tr_extra ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, EARTHQUAKE, BODY_SLAM, LIGHT_SCREEN
-	end_trainer
-
-	def_trainer 44, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, KLEAVOR @ LIFE_ORB, MALE
-		tr_extra SWARM, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves X_SCISSOR, STONE_EDGE, AERIAL_ACE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 6, CLEFABLE @ LEFTOVERS, FEMALE
-		tr_extra MAGIC_GUARD, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 204 SAt
-		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, CALM_MIND
-	tr_mon LEVEL_FROM_BADGES + 5, SANDSLASH @ ROCKY_HELMET, MALE
-		tr_extra SAND_VEIL, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 204 Atk
-		tr_moves EARTHQUAKE, SLASH, STONE_EDGE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 7, BAXCALIBUR @ LIFE_ORB, MALE
-		tr_extra ICE_BODY, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves ICICLE_CRASH, EARTHQUAKE, DRAGON_CLAW, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 7, METANG
-		tr_extra CLEAR_BODY, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 204 Atk
-		tr_moves METAL_CLAW, PSYCHO_CUT, PURSUIT, BULLDOZE
-	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHARCOAL, MALE
-		tr_extra SPE_UP_ATK_DOWN
-		tr_evs 204 Atk, 252 SAt
-		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH_THUNDER_FANG, SMOKESCREEN_FLASH
-	end_trainer
-
-	def_trainer 45, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, KLEAVOR @ LIFE_ORB, MALE
-		tr_extra SWARM, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves X_SCISSOR, STONE_EDGE, AERIAL_ACE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 6, CLEFABLE @ LEFTOVERS, FEMALE
-		tr_extra MAGIC_GUARD, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 204 SAt
-		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, CALM_MIND
-	tr_mon LEVEL_FROM_BADGES + 5, SANDSLASH @ ROCKY_HELMET, MALE
-		tr_extra SAND_VEIL, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 204 Atk
-		tr_moves EARTHQUAKE, SLASH, STONE_EDGE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 7, BAXCALIBUR @ LIFE_ORB, MALE
-		tr_extra ICE_BODY, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves ICICLE_CRASH, EARTHQUAKE, DRAGON_CLAW, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 7, METANG
-		tr_extra CLEAR_BODY, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 204 Atk
-		tr_moves METAL_CLAW, PSYCHO_CUT, PURSUIT, BULLDOZE
-	tr_mon LEVEL_FROM_BADGES + 9, FERALIGATR @ MYSTIC_WATER, MALE
-		tr_extra SPE_UP_SATK_DOWN
-		tr_evs 204 Atk, 252 Spe
-		tr_moves WATERFALL, CRUNCH, SLASH, REVERSAL
-	end_trainer
-
-	def_trainer 46, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, KLEAVOR @ LIFE_ORB, MALE
-		tr_extra SWARM, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves X_SCISSOR, STONE_EDGE, AERIAL_ACE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 18, CLEFABLE @ LEFTOVERS, FEMALE
-		tr_extra MAGIC_GUARD, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, CALM_MIND
-	tr_mon LEVEL_FROM_BADGES + 16, SANDSLASH @ ROCKY_HELMET, MALE
-		tr_extra SAND_VEIL, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Atk
-		tr_moves EARTHQUAKE, SLASH, STONE_EDGE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 19, BAXCALIBUR @ LIFE_ORB, MALE
-		tr_extra ICE_BODY, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves ICICLE_CRASH, EARTHQUAKE, DRAGON_CLAW, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 19, METAGROSS @ LEFTOVERS
-		tr_extra CLEAR_BODY, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Atk
-		tr_moves IRON_HEAD_HYPER_FANG, EARTHQUAKE, PSYCHO_CUT, THUNDERPUNCH_THUNDER_FANG
-	tr_mon LEVEL_FROM_BADGES + 20, MEGANIUM @ LEFTOVERS, MALE, MALE
-if DEF(FAITHFUL)
-		tr_extra LEAF_GUARD, ATK_UP_SATK_DOWN
-else
-		tr_extra NATURAL_CURE, ATK_UP_SATK_DOWN
-endc
-		tr_evs 252 HP, 4 SDf, 252 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, PLAY_ROUGH, EARTHQUAKE, SWORDS_DANCE
-	end_trainer
-
-	def_trainer 47, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, KLEAVOR @ LIFE_ORB, MALE
-		tr_extra SWARM, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves X_SCISSOR, STONE_EDGE, AERIAL_ACE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 18, CLEFABLE @ LEFTOVERS, FEMALE
-		tr_extra MAGIC_GUARD, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, CALM_MIND
-	tr_mon LEVEL_FROM_BADGES + 16, SANDSLASH @ ROCKY_HELMET, MALE
-		tr_extra SAND_VEIL, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Atk
-		tr_moves EARTHQUAKE, SLASH, STONE_EDGE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 19, BAXCALIBUR @ LIFE_ORB, MALE
-		tr_extra ICE_BODY, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves ICICLE_CRASH, EARTHQUAKE, DRAGON_CLAW, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 19, METAGROSS @ LEFTOVERS
-		tr_extra CLEAR_BODY, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Atk
-		tr_moves IRON_HEAD_HYPER_FANG, EARTHQUAKE, PSYCHO_CUT, THUNDERPUNCH_THUNDER_FANG
-	tr_mon LEVEL_FROM_BADGES + 20, TYPHLOSION @ LEFTOVERS
-		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 SDf, 252 Spe
-		tr_moves FIRE_BLAST, SOLAR_BEAM, EARTH_POWER, SUNNY_DAY
-	end_trainer
-
-	def_trainer 48, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, KLEAVOR @ LIFE_ORB, MALE
-		tr_extra SWARM, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves X_SCISSOR, STONE_EDGE, AERIAL_ACE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 18, CLEFABLE @ LEFTOVERS, FEMALE
-		tr_extra MAGIC_GUARD, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves MOONBLAST, THUNDERBOLT, ICE_BEAM, CALM_MIND
-	tr_mon LEVEL_FROM_BADGES + 16, SANDSLASH @ ROCKY_HELMET, MALE
-		tr_extra SAND_VEIL, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Atk
-		tr_moves EARTHQUAKE, SLASH, STONE_EDGE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 19, BAXCALIBUR @ LIFE_ORB, MALE
-		tr_extra ICE_BODY, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves ICICLE_CRASH, EARTHQUAKE, DRAGON_CLAW, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 19, METAGROSS @ LEFTOVERS
-		tr_extra CLEAR_BODY, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Atk
-		tr_moves IRON_HEAD_HYPER_FANG, EARTHQUAKE, PSYCHO_CUT, THUNDERPUNCH_THUNDER_FANG
-	tr_mon LEVEL_FROM_BADGES + 20, FERALIGATR @ LEFTOVERS, MALE
-		tr_extra SHEER_FORCE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves WATERFALL, CRUNCH, ICE_PUNCH_ICE_FANG, DRAGON_DANCE
-	end_trainer
-
-	def_trainer 49, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, GENGAR @ EXPERT_BELT, MALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 6, RIOLU, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves DRAIN_PUNCH, ROCK_SLIDE, QUICK_ATTACK, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 5, PUPITAR @ SITRUS_BERRY, MALE
-		tr_extra SHED_SKIN, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 204 Atk
-		tr_moves STONE_EDGE, CRUNCH, EARTHQUAKE, SANDSTORM
-	tr_mon LEVEL_FROM_BADGES + 7, MAGNEZONE @ MAGNET
-		tr_extra MAGNET_PULL, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves TRI_ATTACK, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon LEVEL_FROM_BADGES + 7, GYARADOS @ LEFTOVERS, MALE
-		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves WATERFALL, CRUNCH, EARTHQUAKE, DRAGON_DANCE
-	tr_mon LEVEL_FROM_BADGES + 9, MEGANIUM @ MIRACLE_SEED, MALE
-		tr_extra ATK_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, EARTHQUAKE, BODY_SLAM, LIGHT_SCREEN
-	end_trainer
-
-	def_trainer 50, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, GENGAR @ EXPERT_BELT, MALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 6, RIOLU, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves DRAIN_PUNCH, ROCK_SLIDE, QUICK_ATTACK, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 5, PUPITAR @ SITRUS_BERRY, MALE
-		tr_extra SHED_SKIN, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 204 Atk
-		tr_moves STONE_EDGE, CRUNCH, EARTHQUAKE, SANDSTORM
-	tr_mon LEVEL_FROM_BADGES + 7, MAGNEZONE @ MAGNET
-		tr_extra MAGNET_PULL, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves TRI_ATTACK, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon LEVEL_FROM_BADGES + 7, GYARADOS @ LEFTOVERS, MALE
-		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves WATERFALL, CRUNCH, EARTHQUAKE, DRAGON_DANCE
-	tr_mon LEVEL_FROM_BADGES + 9, TYPHLOSION @ CHARCOAL, MALE
-		tr_extra SPE_UP_ATK_DOWN
-		tr_evs 204 Atk, 252 SAt
-		tr_moves FLAMETHROWER, EARTH_POWER, THUNDERPUNCH_THUNDER_FANG, SMOKESCREEN_FLASH
-	end_trainer
-
-	def_trainer 51, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 5, GENGAR @ EXPERT_BELT, MALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 6, RIOLU, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves DRAIN_PUNCH, ROCK_SLIDE, QUICK_ATTACK, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 5, PUPITAR @ SITRUS_BERRY, MALE
-		tr_extra SHED_SKIN, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 204 Atk
-		tr_moves STONE_EDGE, CRUNCH, EARTHQUAKE, SANDSTORM
-	tr_mon LEVEL_FROM_BADGES + 7, MAGNEZONE @ MAGNET
-		tr_extra MAGNET_PULL, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 204 Spe
-		tr_moves TRI_ATTACK, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon LEVEL_FROM_BADGES + 7, GYARADOS @ LEFTOVERS, MALE
-		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 204 Spe
-		tr_moves WATERFALL, CRUNCH, EARTHQUAKE, DRAGON_DANCE
-	tr_mon LEVEL_FROM_BADGES + 9, FERALIGATR @ MYSTIC_WATER, MALE
-		tr_extra SPE_UP_SATK_DOWN
-		tr_evs 204 Atk, 252 Spe
-		tr_moves WATERFALL, CRUNCH, SLASH, REVERSAL
-	end_trainer
-
-	def_trainer 52, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, GENGAR @ EXPERT_BELT, MALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 18, LUCARIO @ LIFE_ORB, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves CLOSE_COMBAT, EXTREMESPEED, ICE_SHARD_BULLET_PUNCH, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 16, TYRANITAR @ LEFTOVERS, MALE
-		tr_extra SAND_STREAM, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Atk
-		tr_moves STONE_EDGE, CRUNCH, EARTHQUAKE, DRAGON_DANCE
-	tr_mon LEVEL_FROM_BADGES + 19, MAGNEZONE @ MAGNET
-		tr_extra MAGNET_PULL, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves TRI_ATTACK, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon LEVEL_FROM_BADGES + 19, GYARADOS @ LEFTOVERS, MALE
-		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves WATERFALL, CRUNCH, EARTHQUAKE, DRAGON_DANCE
-	tr_mon LEVEL_FROM_BADGES + 20, MEGANIUM @ LEFTOVERS, MALE, MALE
-if DEF(FAITHFUL)
-		tr_extra LEAF_GUARD, ATK_UP_SATK_DOWN
-else
-		tr_extra NATURAL_CURE, ATK_UP_SATK_DOWN
-endc
-		tr_evs 252 HP, 4 SDf, 252 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, PLAY_ROUGH, EARTHQUAKE, SWORDS_DANCE
-	end_trainer
-
-	def_trainer 53, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, GENGAR @ EXPERT_BELT, MALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 18, LUCARIO @ LIFE_ORB, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves CLOSE_COMBAT, EXTREMESPEED, ICE_SHARD_BULLET_PUNCH, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 16, TYRANITAR @ LEFTOVERS, MALE
-		tr_extra SAND_STREAM, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Atk
-		tr_moves STONE_EDGE, CRUNCH, EARTHQUAKE, DRAGON_DANCE
-	tr_mon LEVEL_FROM_BADGES + 19, MAGNEZONE @ MAGNET
-		tr_extra MAGNET_PULL, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves TRI_ATTACK, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon LEVEL_FROM_BADGES + 19, GYARADOS @ LEFTOVERS, MALE
-		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves WATERFALL, CRUNCH, EARTHQUAKE, DRAGON_DANCE
-	tr_mon LEVEL_FROM_BADGES + 20, TYPHLOSION @ LEFTOVERS
-		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 SDf, 252 Spe
-		tr_moves FIRE_BLAST, SOLAR_BEAM, EARTH_POWER, SUNNY_DAY
-	end_trainer
-
-	def_trainer 54, "<RIVAL>"
-	tr_mon LEVEL_FROM_BADGES + 16, GENGAR @ EXPERT_BELT, MALE
-		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves SHADOW_BALL, SLUDGE_BOMB, THUNDERBOLT, FOCUS_BLAST
-	tr_mon LEVEL_FROM_BADGES + 18, LUCARIO @ LIFE_ORB, MALE
-		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves CLOSE_COMBAT, EXTREMESPEED, ICE_SHARD_BULLET_PUNCH, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES + 16, TYRANITAR @ LEFTOVERS, MALE
-		tr_extra SAND_STREAM, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 Atk
-		tr_moves STONE_EDGE, CRUNCH, EARTHQUAKE, DRAGON_DANCE
-	tr_mon LEVEL_FROM_BADGES + 19, MAGNEZONE @ MAGNET
-		tr_extra MAGNET_PULL, SPE_UP_ATK_DOWN
-		tr_evs 252 SAt, 4 Def, 252 Spe
-		tr_moves TRI_ATTACK, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE, FLASH_CANNON
-	tr_mon LEVEL_FROM_BADGES + 19, GYARADOS @ LEFTOVERS, MALE
-		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves WATERFALL, CRUNCH, EARTHQUAKE, DRAGON_DANCE
-	tr_mon LEVEL_FROM_BADGES + 20, FERALIGATR @ LEFTOVERS, MALE
-		tr_extra SHEER_FORCE, SPE_UP_SATK_DOWN
-		tr_evs 252 Atk, 4 Def, 252 Spe
-		tr_moves WATERFALL, CRUNCH, ICE_PUNCH_ICE_FANG, DRAGON_DANCE
-	end_trainer
 
 SECTION "Lyra1Group", ROMX
 Lyra1Group:
 
 	def_trainer_class LYRA1
-	def_trainer LYRA1_1, "Lyra"
+; NUM_RIVAL_TEAMS teams for every starter in TypeStarterMons, see GetRivalPartyID
+
+; Elm's Lab
+
+	def_trainer 1, "Lyra" ; Venusaur
+	tr_mon 5, "Sprout", BULBASAUR, FEMALE
+	end_trainer
+
+	def_trainer 2, "Lyra" ; Meganium
 	tr_mon 5, "Chicory", CHIKORITA, FEMALE
 	end_trainer
 
-	def_trainer LYRA1_2, "Lyra"
+	def_trainer 3, "Lyra" ; Sceptile
+	tr_mon 5, "Twiggy", TREECKO, FEMALE
+	end_trainer
+
+	def_trainer 4, "Lyra" ; Decidueye
+	tr_mon 5, "Olive", ROWLET, FEMALE
+	end_trainer
+
+	def_trainer 5, "Lyra" ; Rillaboom
+	tr_mon 5, "Bongo", GROOKEY, FEMALE
+	end_trainer
+
+	def_trainer 6, "Lyra" ; Meowscarada
+	tr_mon 5, "Clover", SPRIGATITO, FEMALE
+	end_trainer
+
+	def_trainer 7, "Lyra" ; Charizard
+	tr_mon 5, "Ember", CHARMANDER, FEMALE
+	end_trainer
+
+	def_trainer 8, "Lyra" ; Hisuian Typhlosion
 	tr_mon 5, "Cinder", CYNDAQUIL, FEMALE
 	end_trainer
 
-	def_trainer LYRA1_3, "Lyra"
+	def_trainer 9, "Lyra" ; Blaziken
+	tr_mon 5, "Nugget", TORCHIC, FEMALE
+	end_trainer
+
+	def_trainer 10, "Lyra" ; Delphox
+	tr_mon 5, "Saffron", FENNEKIN, FEMALE
+	end_trainer
+
+	def_trainer 11, "Lyra" ; Incineroar
+	tr_mon 5, "Smokey", LITTEN, FEMALE
+	end_trainer
+
+	def_trainer 12, "Lyra" ; Skeledirge
+	tr_mon 5, "Pepper", FUECOCO, FEMALE
+	end_trainer
+
+	def_trainer 13, "Lyra" ; Blastoise
+	tr_mon 5, "Bubbles", SQUIRTLE, FEMALE
+	end_trainer
+
+	def_trainer 14, "Lyra" ; Feraligatr
 	tr_mon 5, "Toto", TOTODILE, FEMALE
 	end_trainer
-	
 
-	def_trainer LYRA1_4, "Lyra"
-	tr_mon 16, PIDGEY, FEMALE
-		tr_evs 36 HP, 36 Spe
-		tr_moves QUICK_ATTACK, WING_ATTACK, MUD_SLAP_TWIN_BEAM, CHARM ; default for level
-	tr_mon 17, MARILL, FEMALE
-		tr_evs 72 Atk
-		tr_moves DEFENSE_CURL_WITHDRAW_HARDEN, ROLLOUT, BUBBLE_BEAM, DIZZY_PUNCH ; default for level
-	tr_mon 15, MAREEP, FEMALE
+	def_trainer 15, "Lyra" ; Swampert
+	tr_mon 5, "Puddle", MUDKIP, FEMALE
+	end_trainer
+
+	def_trainer 16, "Lyra" ; Samurott
+	tr_mon 5, "Pearl", OSHAWOTT, FEMALE
+	end_trainer
+
+	def_trainer 17, "Lyra" ; Greninja
+	tr_mon 5, "Ribbit", FROAKIE, FEMALE
+	end_trainer
+
+	def_trainer 18, "Lyra" ; Primarina
+	tr_mon 5, "Splash", POPPLIO, FEMALE
+	end_trainer
+
+; Route 34
+
+	def_trainer 19, "Lyra" ; Venusaur, team 1
+	tr_mon 16, WOOPER, FEMALE
+		tr_extra WATER_ABSORB
 		tr_evs 36 HP, 36 SAt
-		tr_moves THUNDER_WAVE_GLARE_STUN_SPORE, THUNDERSHOCK, MUD_SLAP_TWIN_BEAM, SPARK ; default for level
-	tr_mon 18, "Chicory", BAYLEEF @ ORAN_BERRY, FEMALE
-		tr_evs 72 HP
-		tr_moves RAZOR_LEAF, POISONPOWDER_POISON_GAS, HEALINGLIGHT, REFLECT ; No Light Screen
-	end_trainer
-
-	def_trainer LYRA1_5, "Lyra"
-	tr_mon 16, PIDGEY, FEMALE
-		tr_evs 36 HP, 36 Spe
-		tr_moves QUICK_ATTACK, WING_ATTACK, MUD_SLAP_TWIN_BEAM, CHARM ; default for level
-	tr_mon 17, SUNKERN, FEMALE
-		tr_evs 36 Spe, 36 SAt
-		tr_moves LEECH_SEED, MEGA_DRAIN, GROWTH_WORK_UP, DEFENSE_CURL_WITHDRAW_HARDEN ; default for level
-	tr_mon 15, PICHU, FEMALE
-		tr_evs 36 Spe, 36 SAt
-		tr_moves THUNDER_WAVE_GLARE_STUN_SPORE, THUNDERSHOCK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, NASTY_PLOT ; default for level
-	tr_mon 18, "Cinder", QUILAVA @ ORAN_BERRY, FEMALE
-		tr_moves QUICK_ATTACK, SMOKESCREEN_FLASH, EMBER, DIG_PHANTOM_FORCE_DIVE
-		tr_evs 72 Spe
-	end_trainer
-
-	def_trainer LYRA1_6, "Lyra"
-	tr_mon 16, SPEAROW, FEMALE
-		tr_evs 36 Atk, 36 Spe
-		tr_moves AERIAL_ACE, STEEL_WING_PSYSHIELD_BASH, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, PURSUIT ; default for level
+		tr_moves WATER_GUN, MUD_SLAP_TWIN_BEAM, HEADBUTT, LEER
 	tr_mon 17, GROWLITHE, FEMALE
+		tr_extra INTIMIDATE
 		tr_evs 36 HP, 36 Atk
-		tr_moves EMBER, DOUBLE_KICK, BITE, SAFEGUARD
-	tr_mon 15, MAREEP, FEMALE
+		tr_moves FIRE_SPIN_INFESTATION, BITE, DOUBLE_KICK, LEER
+	tr_mon 15, PIDGEY, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 36 HP, 36 Atk
+		tr_moves BUG_BITE, SWIFT, U_TURN, ROOST
+	tr_mon 18, "Sprout", IVYSAUR @ ORAN_BERRY, FEMALE
+		tr_extra OVERGROW
 		tr_evs 36 HP, 36 SAt
-		tr_moves THUNDER_WAVE_GLARE_STUN_SPORE, THUNDERSHOCK, MUD_SLAP_TWIN_BEAM, SPARK ; default for level
+		tr_moves RAZOR_LEAF, ACID, MUD_SLAP_TWIN_BEAM, LEECH_SEED
+	end_trainer
+
+	def_trainer 20, "Lyra" ; Venusaur, team 2
+	tr_mon 16, VULPIX, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, MEGA_DRAIN, SWIFT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 17, EEVEE, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves HEADBUTT, BITE, DOUBLE_KICK, LEER
+	tr_mon 15, FURRET, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 Atk, 36 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, U_TURN, CUT, AGILITY_ROCK_POLISH
+	tr_mon 18, "Sprout", IVYSAUR @ ORAN_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 36 HP, 36 SAt
+		tr_moves RAZOR_LEAF, ACID, MUD_SLAP_TWIN_BEAM, LEECH_SEED
+	end_trainer
+
+	def_trainer 21, "Lyra" ; Venusaur, team 3
+	tr_mon 17, FLETCHINDER, FEMALE
+		tr_extra FLAME_BODY
+		tr_evs 36 Atk, 36 Spe
+		tr_moves WING_ATTACK, FLAME_CHARGE_ESPER_WING, U_TURN, ROOST
+	tr_mon 17, SANDSHREW, FEMALE
+		tr_extra SAND_VEIL
+		tr_evs 36 HP, 36 Atk
+		tr_moves MUD_SLAP_TWIN_BEAM, DOUBLE_SLAP_PIN_MISSILE, CUT, DEFENSE_CURL_WITHDRAW_HARDEN
+	tr_mon 15, MISDREAVUS, FEMALE
+		tr_extra LEVITATE
+		tr_evs 36 SAt, 36 Spe
+		tr_moves MEGA_DRAIN, DISARM_VOICE, CONFUSION, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 18, "Sprout", IVYSAUR @ ORAN_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 36 HP, 36 SAt
+		tr_moves RAZOR_LEAF, ACID, MUD_SLAP_TWIN_BEAM, LEECH_SEED
+	end_trainer
+
+	def_trainer 22, "Lyra" ; Meganium, team 1
+	tr_mon 16, MARILL, FEMALE
+		tr_extra HUGE_POWER
+		tr_evs 36 HP, 36 Atk
+		tr_moves BUBBLE_BEAM, WING_ATTACK, DIZZY_PUNCH, SING_HYPNOSIS_SPORE
+	tr_mon 17, VULPIX, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, MEGA_DRAIN, SWIFT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 15, FLAAFFY, FEMALE
+		tr_extra STATIC
+		tr_evs 36 HP, 36 SAt
+		tr_moves MYSTIC_FIRE, SWIFT, MUD_SLAP_TWIN_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 18, "Chicory", BAYLEEF @ ORAN_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, CUT, HEADBUTT, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 23, "Lyra" ; Meganium, team 2
+	tr_mon 16, WOOPER, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 36 HP, 36 SAt
+		tr_moves WATER_GUN, MUD_SLAP_TWIN_BEAM, HEADBUTT, LEER
+	tr_mon 17, EEVEE, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves HEADBUTT, BITE, DOUBLE_KICK, LEER
+	tr_mon 15, TOGEPI, FEMALE
+		tr_extra SERENE_GRACE
+		tr_evs 36 HP, 36 SAt
+		tr_moves WING_ATTACK, SWIFT, SING_HYPNOSIS_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 18, "Chicory", BAYLEEF @ ORAN_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, CUT, HEADBUTT, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 24, "Lyra" ; Meganium, team 3
+	tr_mon 16, LEDYBA, FEMALE
+		tr_extra SWARM
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, SWIFT, SHADOW_SNEAK_MACH_PUNCH, ROOST
+	tr_mon 17, PONYTA, FEMALE | GALARIAN_FORM
+		tr_extra RUN_AWAY
+		tr_evs 36 SAt, 36 Spe
+		tr_moves CONFUSION, DOUBLE_KICK, DISARM_VOICE, LEER
+	tr_mon 15, PSYDUCK, FEMALE
+		tr_extra DAMP
+		tr_evs 36 HP, 36 SAt
+		tr_moves WATER_PULSE, SWIFT, CONFUSION, LEER
+	tr_mon 18, "Chicory", BAYLEEF @ ORAN_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, CUT, HEADBUTT, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 25, "Lyra" ; Sceptile, team 1
+	tr_mon 16, POLIWAG, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 36 Atk, 36 Spe
+		tr_moves AQUA_JET, DOUBLE_SLAP_PIN_MISSILE, MUD_SLAP_TWIN_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 17, HOUNDOUR, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 36 HP, 36 SAt
+		tr_moves SNARL, EMBER, SWIFT, LEER
+	tr_mon 15, TINKATINK, FEMALE
+		tr_extra MOLD_BREAKER
+		tr_evs 36 HP, 36 Atk
+		tr_moves METAL_CLAW, WING_ATTACK, FEINT_ATTACK, GROWL
+	tr_mon 18, "Twiggy", GROVYLE @ ORAN_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 36 Atk, 36 Spe
+		tr_moves MEGA_DRAIN, CUT, PURSUIT, LEER
+	end_trainer
+
+	def_trainer 26, "Lyra" ; Sceptile, team 2
+	tr_mon 16, GROWLITHE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves FIRE_SPIN_INFESTATION, BITE, DOUBLE_KICK, LEER
+	tr_mon 17, MAWILE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves CUT, DRAINING_KISS, BITE, LEER
+	tr_mon 15, FURRET, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 Atk, 36 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, U_TURN, CUT, AGILITY_ROCK_POLISH
+	tr_mon 18, "Twiggy", GROVYLE @ ORAN_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 36 Atk, 36 Spe
+		tr_moves MEGA_DRAIN, CUT, PURSUIT, LEER
+	end_trainer
+
+	def_trainer 27, "Lyra" ; Sceptile, team 3
+	tr_mon 16, SLOWPOKE, FEMALE
+		tr_extra OBLIVIOUS
+		tr_evs 36 HP, 36 SAt
+		tr_moves WATER_GUN, CONFUSION, HEADBUTT, GROWL
+	tr_mon 17, EEVEE, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves HEADBUTT, BITE, DOUBLE_KICK, LEER
+	tr_mon 15, FLABEBE, FEMALE
+		tr_extra PASTEL_VEIL
+		tr_evs 36 HP, 36 Atk
+		tr_moves DISARM_VOICE, RAZOR_LEAF, TACKLE_SCRATCH, SMOKESCREEN_FLASH
+	tr_mon 18, "Twiggy", GROVYLE @ ORAN_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 36 Atk, 36 Spe
+		tr_moves MEGA_DRAIN, CUT, PURSUIT, LEER
+	end_trainer
+
+	def_trainer 28, "Lyra" ; Decidueye, team 1
+	tr_mon 16, GROWLITHE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves FIRE_SPIN_INFESTATION, BITE, DOUBLE_KICK, LEER
+	tr_mon 17, FURRET, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 Atk, 36 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, U_TURN, CUT, AGILITY_ROCK_POLISH
+	tr_mon 15, EMOLGA, FEMALE
+		tr_extra STATIC
+		tr_evs 36 Atk, 36 Spe
+		tr_moves MYSTIC_FIRE, U_TURN, CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 18, "Olive", DARTRIX @ ORAN_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, PECK, PSYCHO_CUT, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 29, "Lyra" ; Decidueye, team 2
+	tr_mon 16, VULPIX, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, MEGA_DRAIN, SWIFT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 17, HOOTHOOT, FEMALE
+		tr_extra INSOMNIA
+		tr_evs 36 HP, 36 Atk
+		tr_moves BUG_BITE, SWIFT, ZEN_HEADBUTT, SING_HYPNOSIS_SPORE
+	tr_mon 15, RIOLU, FEMALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves FEINT_ATTACK, METAL_CLAW, QUICK_ATTACK, BULK_UP
+	tr_mon 18, "Olive", DARTRIX @ ORAN_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, PECK, PSYCHO_CUT, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 30, "Lyra" ; Decidueye, team 3
+	tr_mon 16, HOUNDOUR, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 36 HP, 36 SAt
+		tr_moves SNARL, EMBER, SWIFT, LEER
+	tr_mon 17, EEVEE, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves HEADBUTT, BITE, DOUBLE_KICK, LEER
+	tr_mon 15, LUXIO, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves MYSTIC_FIRE, BITE, QUICK_ATTACK, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 18, "Olive", DARTRIX @ ORAN_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, PECK, PSYCHO_CUT, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 31, "Lyra" ; Rillaboom, team 1
+	tr_mon 16, POLIWAG, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 36 Atk, 36 Spe
+		tr_moves AQUA_JET, DOUBLE_SLAP_PIN_MISSILE, MUD_SLAP_TWIN_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 17, VULPIX, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, MEGA_DRAIN, SWIFT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 15, JIGGLYPUFF, FEMALE
+		tr_extra COMPETITIVE
+		tr_evs 36 HP, 36 Atk
+		tr_moves HEADBUTT, DOUBLE_SLAP_PIN_MISSILE, SING_HYPNOSIS_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 18, "Bongo", THWACKEY @ ORAN_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 36 Atk, 36 Spe
+		tr_moves RAZOR_LEAF, U_TURN, CUT, TAUNT
+	end_trainer
+
+	def_trainer 32, "Lyra" ; Rillaboom, team 2
+	tr_mon 16, GROWLITHE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves FIRE_SPIN_INFESTATION, BITE, DOUBLE_KICK, LEER
+	tr_mon 17, FLITTLE, FEMALE
+		tr_extra ANTICIPATION
+		tr_evs 36 HP, 36 Atk
+		tr_moves CONFUSION, QUICK_ATTACK, PECK, ROOST
+	tr_mon 15, SWABLU, FEMALE
+		tr_extra NATURAL_CURE
+		tr_evs 36 HP, 36 Atk
+		tr_moves BUG_BITE, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SING_HYPNOSIS_SPORE, ROOST
+	tr_mon 18, "Bongo", THWACKEY @ ORAN_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 36 Atk, 36 Spe
+		tr_moves RAZOR_LEAF, U_TURN, CUT, TAUNT
+	end_trainer
+
+	def_trainer 33, "Lyra" ; Rillaboom, team 3
+	tr_mon 16, SLOWPOKE, FEMALE
+		tr_extra OBLIVIOUS
+		tr_evs 36 HP, 36 SAt
+		tr_moves WATER_GUN, CONFUSION, HEADBUTT, GROWL
+	tr_mon 17, PIKACHU, FEMALE
+		tr_extra STATIC
+		tr_evs 36 SAt, 36 Spe
+		tr_moves THUNDERSHOCK, DOUBLE_KICK, SWIFT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 15, ONIX, FEMALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves ROCK_BLAST, BODY_SLAM, RAGE, AGILITY_ROCK_POLISH
+	tr_mon 18, "Bongo", THWACKEY @ ORAN_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 36 Atk, 36 Spe
+		tr_moves RAZOR_LEAF, U_TURN, CUT, TAUNT
+	end_trainer
+
+	def_trainer 34, "Lyra" ; Meowscarada, team 1
+	tr_mon 16, VULPIX, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, MEGA_DRAIN, SWIFT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 17, EEVEE, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves HEADBUTT, BITE, DOUBLE_KICK, LEER
+	tr_mon 15, PIDGEY, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 36 HP, 36 Atk
+		tr_moves BUG_BITE, SWIFT, U_TURN, ROOST
+	tr_mon 18, "Clover", FLORAGATO @ ORAN_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 36 Atk, 36 Spe
+		tr_moves SEED_BOMB, U_TURN, BITE, HONE_CLAWS
+	end_trainer
+
+	def_trainer 35, "Lyra" ; Meowscarada, team 2
+	tr_mon 16, SLOWPOKE, FEMALE
+		tr_extra OBLIVIOUS
+		tr_evs 36 HP, 36 SAt
+		tr_moves WATER_GUN, CONFUSION, HEADBUTT, GROWL
+	tr_mon 17, FLETCHINDER, FEMALE
+		tr_extra FLAME_BODY
+		tr_evs 36 Atk, 36 Spe
+		tr_moves WING_ATTACK, FLAME_CHARGE_ESPER_WING, U_TURN, ROOST
+	tr_mon 15, CLEFAIRY, FEMALE
+		tr_extra MAGIC_GUARD
+		tr_evs 36 HP, 36 SAt
+		tr_moves DISARM_VOICE, HEADBUTT, SING_HYPNOSIS_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 18, "Clover", FLORAGATO @ ORAN_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 36 Atk, 36 Spe
+		tr_moves SEED_BOMB, U_TURN, BITE, HONE_CLAWS
+	end_trainer
+
+	def_trainer 36, "Lyra" ; Meowscarada, team 3
+	tr_mon 16, GROWLITHE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves FIRE_SPIN_INFESTATION, BITE, DOUBLE_KICK, LEER
+	tr_mon 17, BUTTERFREE, FEMALE
+		tr_extra COMPOUND_EYES
+		tr_evs 36 HP, 36 SAt
+		tr_moves GUST, FIRE_SPIN_INFESTATION, MYSTIC_FIRE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 15, PAWMI, FEMALE
+		tr_extra NATURAL_CURE
+		tr_evs 36 HP, 36 SAt
+		tr_moves MYSTIC_FIRE, DIG_PHANTOM_FORCE_DIVE, SWIFT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 18, "Clover", FLORAGATO @ ORAN_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 36 Atk, 36 Spe
+		tr_moves SEED_BOMB, U_TURN, BITE, HONE_CLAWS
+	end_trainer
+
+	def_trainer 37, "Lyra" ; Charizard, team 1
+	tr_mon 16, ODDISH, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 36 HP, 36 SAt
+		tr_moves RAZOR_LEAF, ACID, FIRE_SPIN_INFESTATION, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 17, EEVEE, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves HEADBUTT, BITE, DOUBLE_KICK, LEER
+	tr_mon 15, PIKACHU, FEMALE
+		tr_extra STATIC
+		tr_evs 36 SAt, 36 Spe
+		tr_moves THUNDERSHOCK, DOUBLE_KICK, SWIFT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 18, "Ember", CHARMELEON @ ORAN_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 36 SAt, 36 Spe
+		tr_moves EMBER, CUT, DRAGON_RAGE, GROWL
+	end_trainer
+
+	def_trainer 38, "Lyra" ; Charizard, team 2
+	tr_mon 16, POLIWAG, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 36 Atk, 36 Spe
+		tr_moves AQUA_JET, DOUBLE_SLAP_PIN_MISSILE, MUD_SLAP_TWIN_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 17, FLAAFFY, FEMALE
+		tr_extra STATIC
+		tr_evs 36 HP, 36 SAt
+		tr_moves MYSTIC_FIRE, SWIFT, MUD_SLAP_TWIN_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 15, FURRET, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 Atk, 36 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, U_TURN, CUT, AGILITY_ROCK_POLISH
+	tr_mon 18, "Ember", CHARMELEON @ ORAN_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 36 SAt, 36 Spe
+		tr_moves EMBER, CUT, DRAGON_RAGE, GROWL
+	end_trainer
+
+	def_trainer 39, "Lyra" ; Charizard, team 3
+	tr_mon 16, SLOWPOKE, FEMALE
+		tr_extra OBLIVIOUS
+		tr_evs 36 HP, 36 SAt
+		tr_moves WATER_GUN, CONFUSION, HEADBUTT, GROWL
+	tr_mon 17, LUXIO, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves MYSTIC_FIRE, BITE, QUICK_ATTACK, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 15, SHROOMISH, FEMALE
+		tr_extra EFFECT_SPORE
+		tr_evs 36 HP, 36 Atk
+		tr_moves MEGA_DRAIN, CUT, HEADBUTT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 18, "Ember", CHARMELEON @ ORAN_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 36 SAt, 36 Spe
+		tr_moves EMBER, CUT, DRAGON_RAGE, GROWL
+	end_trainer
+
+	def_trainer 40, "Lyra" ; Hisuian Typhlosion, team 1
+	tr_mon 16, SUNKERN, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, CUT, SING_HYPNOSIS_SPORE, LEECH_SEED
+	tr_mon 17, MARILL, FEMALE
+		tr_extra HUGE_POWER
+		tr_evs 36 HP, 36 Atk
+		tr_moves BUBBLE_BEAM, WING_ATTACK, DIZZY_PUNCH, SING_HYPNOSIS_SPORE
+	tr_mon 15, PIKACHU, FEMALE
+		tr_extra STATIC
+		tr_evs 36 SAt, 36 Spe
+		tr_moves THUNDERSHOCK, DOUBLE_KICK, SWIFT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 18, "Cinder", QUILAVA @ ORAN_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 36 SAt, 36 Spe
+		tr_moves EMBER, SWIFT, CUT, LEER
+	end_trainer
+
+	def_trainer 41, "Lyra" ; Hisuian Typhlosion, team 2
+	tr_mon 16, HOPPIP, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 36 HP, 36 SAt
+		tr_moves ABSORB, U_TURN, CONFUSION, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 17, WOOPER, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 36 HP, 36 SAt
+		tr_moves WATER_GUN, MUD_SLAP_TWIN_BEAM, HEADBUTT, LEER
+	tr_mon 15, MAWILE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves CUT, DRAINING_KISS, BITE, LEER
+	tr_mon 18, "Cinder", QUILAVA @ ORAN_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 36 SAt, 36 Spe
+		tr_moves EMBER, SWIFT, CUT, LEER
+	end_trainer
+
+	def_trainer 42, "Lyra" ; Hisuian Typhlosion, team 3
+	tr_mon 16, POLIWAG, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 36 Atk, 36 Spe
+		tr_moves AQUA_JET, DOUBLE_SLAP_PIN_MISSILE, MUD_SLAP_TWIN_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 17, STARAVIA, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 Atk, 36 Spe
+		tr_moves WING_ATTACK, QUICK_ATTACK, U_TURN, ROOST
+	tr_mon 15, POOCHYENA, FEMALE
+		tr_extra RUN_AWAY
+		tr_evs 36 HP, 36 Atk
+		tr_moves BITE, HEADBUTT, MUD_SLAP_TWIN_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 18, "Cinder", QUILAVA @ ORAN_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 36 SAt, 36 Spe
+		tr_moves EMBER, SWIFT, CUT, LEER
+	end_trainer
+
+	def_trainer 43, "Lyra" ; Blaziken, team 1
+	tr_mon 16, EEVEE, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves HEADBUTT, BITE, DOUBLE_KICK, LEER
+	tr_mon 17, PIDGEY, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 36 HP, 36 Atk
+		tr_moves BUG_BITE, SWIFT, U_TURN, ROOST
+	tr_mon 15, FLAAFFY, FEMALE
+		tr_extra STATIC
+		tr_evs 36 HP, 36 SAt
+		tr_moves MYSTIC_FIRE, SWIFT, MUD_SLAP_TWIN_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 18, "Nugget", COMBUSKEN @ ORAN_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, CUT, MUD_SLAP_TWIN_BEAM, GROWL
+	end_trainer
+
+	def_trainer 44, "Lyra" ; Blaziken, team 2
+	tr_mon 16, ODDISH, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 36 HP, 36 SAt
+		tr_moves RAZOR_LEAF, ACID, FIRE_SPIN_INFESTATION, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 17, MAWILE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves CUT, DRAINING_KISS, BITE, LEER
+	tr_mon 15, PHANPY, FEMALE
+		tr_extra PICKUP
+		tr_evs 36 HP, 36 Atk
+		tr_moves HEADBUTT, GROWL, DEFENSE_CURL_WITHDRAW_HARDEN, TACKLE_SCRATCH
+	tr_mon 18, "Nugget", COMBUSKEN @ ORAN_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, CUT, MUD_SLAP_TWIN_BEAM, GROWL
+	end_trainer
+
+	def_trainer 45, "Lyra" ; Blaziken, team 3
+	tr_mon 16, COTTONEE, FEMALE
+		tr_extra PRANKSTER
+		tr_evs 36 HP, 36 SAt
+		tr_moves MEGA_DRAIN, DISARM_VOICE, U_TURN, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 17, EMOLGA, FEMALE
+		tr_extra STATIC
+		tr_evs 36 Atk, 36 Spe
+		tr_moves MYSTIC_FIRE, U_TURN, CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 15, ONIX, FEMALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves ROCK_BLAST, BODY_SLAM, RAGE, AGILITY_ROCK_POLISH
+	tr_mon 18, "Nugget", COMBUSKEN @ ORAN_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, CUT, MUD_SLAP_TWIN_BEAM, GROWL
+	end_trainer
+
+	def_trainer 46, "Lyra" ; Delphox, team 1
+	tr_mon 16, FOMANTIS, FEMALE
+		tr_extra LEAF_GUARD
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, BUG_BITE, CUT, SING_HYPNOSIS_SPORE
+	tr_mon 17, EEVEE, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves HEADBUTT, BITE, DOUBLE_KICK, LEER
+	tr_mon 15, PAWMI, FEMALE
+		tr_extra NATURAL_CURE
+		tr_evs 36 HP, 36 SAt
+		tr_moves MYSTIC_FIRE, DIG_PHANTOM_FORCE_DIVE, SWIFT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 18, "Saffron", BRAIXEN @ ORAN_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, CONFUSION, WING_ATTACK, GROWTH_WORK_UP
+	end_trainer
+
+	def_trainer 47, "Lyra" ; Delphox, team 2
+	tr_mon 16, HOPPIP, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 36 HP, 36 SAt
+		tr_moves ABSORB, U_TURN, CONFUSION, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 17, SCYTHER, FEMALE
+		tr_extra TECHNICIAN
+		tr_evs 36 Atk, 36 Spe
+		tr_moves U_TURN, CUT, PURSUIT, ROOST
+	tr_mon 15, SNUBBULL, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves WING_ATTACK, BITE, LICK, CHARM
+	tr_mon 18, "Saffron", BRAIXEN @ ORAN_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, CONFUSION, WING_ATTACK, GROWTH_WORK_UP
+	end_trainer
+
+	def_trainer 48, "Lyra" ; Delphox, team 3
+	tr_mon 16, SUNKERN, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, CUT, SING_HYPNOSIS_SPORE, LEECH_SEED
+	tr_mon 17, HOOTHOOT, FEMALE
+		tr_extra INSOMNIA
+		tr_evs 36 HP, 36 Atk
+		tr_moves BUG_BITE, SWIFT, ZEN_HEADBUTT, SING_HYPNOSIS_SPORE
+	tr_mon 15, TINKATINK, FEMALE
+		tr_extra MOLD_BREAKER
+		tr_evs 36 HP, 36 Atk
+		tr_moves METAL_CLAW, WING_ATTACK, FEINT_ATTACK, GROWL
+	tr_mon 18, "Saffron", BRAIXEN @ ORAN_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, CONFUSION, WING_ATTACK, GROWTH_WORK_UP
+	end_trainer
+
+	def_trainer 49, "Lyra" ; Incineroar, team 1
+	tr_mon 16, GOLDEEN, FEMALE
+		tr_extra SWIFT_SWIM
+		tr_evs 36 HP, 36 Atk
+		tr_moves WATER_PULSE, HEADBUTT, PECK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 17, BUTTERFREE, FEMALE
+		tr_extra COMPOUND_EYES
+		tr_evs 36 HP, 36 SAt
+		tr_moves GUST, FIRE_SPIN_INFESTATION, MYSTIC_FIRE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 15, CLEFAIRY, FEMALE
+		tr_extra MAGIC_GUARD
+		tr_evs 36 HP, 36 SAt
+		tr_moves DISARM_VOICE, HEADBUTT, SING_HYPNOSIS_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 18, "Smokey", TORRACAT @ ORAN_BERRY, FEMALE
+		tr_extra MOXIE
+		tr_evs 36 Atk, 36 Spe
+		tr_moves EMBER, BITE, CUT, LEER
+	end_trainer
+
+	def_trainer 50, "Lyra" ; Incineroar, team 2
+	tr_mon 16, SMOLIV, FEMALE
+		tr_extra EARLY_BIRD
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, SWIFT, CUT, GROWTH_WORK_UP
+	tr_mon 17, TOGEPI, FEMALE
+		tr_extra SERENE_GRACE
+		tr_evs 36 HP, 36 SAt
+		tr_moves WING_ATTACK, SWIFT, SING_HYPNOSIS_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 15, FLAAFFY, FEMALE
+		tr_extra STATIC
+		tr_evs 36 HP, 36 SAt
+		tr_moves MYSTIC_FIRE, SWIFT, MUD_SLAP_TWIN_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 18, "Smokey", TORRACAT @ ORAN_BERRY, FEMALE
+		tr_extra MOXIE
+		tr_evs 36 Atk, 36 Spe
+		tr_moves EMBER, BITE, CUT, LEER
+	end_trainer
+
+	def_trainer 51, "Lyra" ; Incineroar, team 3
+	tr_mon 16, ODDISH, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 36 HP, 36 SAt
+		tr_moves RAZOR_LEAF, ACID, FIRE_SPIN_INFESTATION, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 17, PONYTA, FEMALE | GALARIAN_FORM
+		tr_extra RUN_AWAY
+		tr_evs 36 SAt, 36 Spe
+		tr_moves CONFUSION, DOUBLE_KICK, DISARM_VOICE, LEER
+	tr_mon 15, SANDSHREW, FEMALE
+		tr_extra SAND_VEIL
+		tr_evs 36 HP, 36 Atk
+		tr_moves MUD_SLAP_TWIN_BEAM, DOUBLE_SLAP_PIN_MISSILE, CUT, DEFENSE_CURL_WITHDRAW_HARDEN
+	tr_mon 18, "Smokey", TORRACAT @ ORAN_BERRY, FEMALE
+		tr_extra MOXIE
+		tr_evs 36 Atk, 36 Spe
+		tr_moves EMBER, BITE, CUT, LEER
+	end_trainer
+
+	def_trainer 52, "Lyra" ; Skeledirge, team 1
+	tr_mon 16, EEVEE, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves HEADBUTT, BITE, DOUBLE_KICK, LEER
+	tr_mon 17, TEDDIURSA, FEMALE
+		tr_extra PICKUP
+		tr_evs 36 HP, 36 Atk
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, CUT, FEINT_ATTACK, GROWL
+	tr_mon 15, HATENNA, FEMALE
+		tr_extra NATURAL_CURE
+		tr_evs 36 HP, 36 SAt
+		tr_moves CONFUSION, DISARM_VOICE, SWIFT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 18, "Pepper", CROCALOR @ ORAN_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, DISARM_VOICE, SNARL, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 53, "Lyra" ; Skeledirge, team 2
+	tr_mon 16, ODDISH, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 36 HP, 36 SAt
+		tr_moves RAZOR_LEAF, ACID, FIRE_SPIN_INFESTATION, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 17, LUXIO, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves MYSTIC_FIRE, BITE, QUICK_ATTACK, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 15, SWABLU, FEMALE
+		tr_extra NATURAL_CURE
+		tr_evs 36 HP, 36 Atk
+		tr_moves BUG_BITE, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SING_HYPNOSIS_SPORE, ROOST
+	tr_mon 18, "Pepper", CROCALOR @ ORAN_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, DISARM_VOICE, SNARL, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 54, "Lyra" ; Skeledirge, team 3
+	tr_mon 16, HOOTHOOT, FEMALE
+		tr_extra INSOMNIA
+		tr_evs 36 HP, 36 Atk
+		tr_moves BUG_BITE, SWIFT, ZEN_HEADBUTT, SING_HYPNOSIS_SPORE
+	tr_mon 17, SHROOMISH, FEMALE
+		tr_extra EFFECT_SPORE
+		tr_evs 36 HP, 36 Atk
+		tr_moves MEGA_DRAIN, CUT, HEADBUTT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 15, SNUBBULL, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves WING_ATTACK, BITE, LICK, CHARM
+	tr_mon 18, "Pepper", CROCALOR @ ORAN_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, DISARM_VOICE, SNARL, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 55, "Lyra" ; Blastoise, team 1
+	tr_mon 16, SUNKERN, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, CUT, SING_HYPNOSIS_SPORE, LEECH_SEED
+	tr_mon 17, PIDGEY, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 36 HP, 36 Atk
+		tr_moves BUG_BITE, SWIFT, U_TURN, ROOST
+	tr_mon 15, PIKACHU, FEMALE
+		tr_extra STATIC
+		tr_evs 36 SAt, 36 Spe
+		tr_moves THUNDERSHOCK, DOUBLE_KICK, SWIFT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 18, "Bubbles", WARTORTLE @ ORAN_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves AQUA_JET, BITE, RAPID_SPIN, LEER
+	end_trainer
+
+	def_trainer 56, "Lyra" ; Blastoise, team 2
+	tr_mon 16, EEVEE, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves HEADBUTT, BITE, DOUBLE_KICK, LEER
+	tr_mon 17, MISDREAVUS, FEMALE
+		tr_extra LEVITATE
+		tr_evs 36 SAt, 36 Spe
+		tr_moves MEGA_DRAIN, DISARM_VOICE, CONFUSION, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 15, GLIGAR, FEMALE
+		tr_extra HYPER_CUTTER
+		tr_evs 36 Atk, 36 Spe
+		tr_moves WING_ATTACK, MUD_SLAP_TWIN_BEAM, U_TURN, ROOST
+	tr_mon 18, "Bubbles", WARTORTLE @ ORAN_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves AQUA_JET, BITE, RAPID_SPIN, LEER
+	end_trainer
+
+	def_trainer 57, "Lyra" ; Blastoise, team 3
+	tr_mon 16, COTTONEE, FEMALE
+		tr_extra PRANKSTER
+		tr_evs 36 HP, 36 SAt
+		tr_moves MEGA_DRAIN, DISARM_VOICE, U_TURN, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 17, FLITTLE, FEMALE
+		tr_extra ANTICIPATION
+		tr_evs 36 HP, 36 Atk
+		tr_moves CONFUSION, QUICK_ATTACK, PECK, ROOST
+	tr_mon 15, ROCKRUFF, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 36 HP, 36 SAt
+		tr_moves ROCK_THROW_VINE_WHIP, SNARL, MUD_SLAP_TWIN_BEAM, HONE_CLAWS
+	tr_mon 18, "Bubbles", WARTORTLE @ ORAN_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves AQUA_JET, BITE, RAPID_SPIN, LEER
+	end_trainer
+
+	def_trainer 58, "Lyra" ; Feraligatr, team 1
+	tr_mon 16, ODDISH, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 36 HP, 36 SAt
+		tr_moves RAZOR_LEAF, ACID, FIRE_SPIN_INFESTATION, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 17, GROWLITHE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves FIRE_SPIN_INFESTATION, BITE, DOUBLE_KICK, LEER
+	tr_mon 15, FLAAFFY, FEMALE
+		tr_extra STATIC
+		tr_evs 36 HP, 36 SAt
+		tr_moves MYSTIC_FIRE, SWIFT, MUD_SLAP_TWIN_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon 18, "Toto", CROCONAW @ ORAN_BERRY, FEMALE
-		tr_moves BITE, ICE_PUNCH_ICE_FANG, SCARY_FACE_STRING_SHOT, WATER_GUN ; default for level
-		tr_evs 72 Atk
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves WATER_GUN, ICE_PUNCH_ICE_FANG, BITE, LEER
 	end_trainer
 
-	def_trainer LYRA1_7, "Lyra"
-	tr_mon 33, PIDGEOTTO, FEMALE
-		tr_evs 100 HP, 100 Spe
-		tr_moves AGILITY_ROCK_POLISH, WING_ATTACK, WHIRLPOOL, RAGE
-	tr_mon 34, VULPIX, FEMALE
-		tr_evs 100 HP, 100 SAt
-		tr_moves EXTRASENSORY, FLAMETHROWER, HEX, WILL_O_WISP
-	tr_mon 34, AZUMARILL, FEMALE
-		tr_evs 200 Atk
-		tr_moves PLAY_ROUGH, AQUA_TAIL, AQUA_JET, ICE_PUNCH_ICE_FANG
-	tr_mon 32, FLAAFFY, FEMALE
-		tr_evs 100 HP, 100 SAt
-		tr_moves SUPERSONIC_CONFUSE_RAY_SWEET_KISS, THUNDERBOLT, MUD_SLAP_TWIN_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 37, "Chicory", BAYLEEF @ SITRUS_BERRY, FEMALE
-		tr_evs 200 HP
-		tr_moves ENERGY_BALL, DISARM_VOICE, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, POISONPOWDER_POISON_GAS
+	def_trainer 59, "Lyra" ; Feraligatr, team 2
+	tr_mon 16, HOPPIP, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 36 HP, 36 SAt
+		tr_moves ABSORB, U_TURN, CONFUSION, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 17, EEVEE, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves HEADBUTT, BITE, DOUBLE_KICK, LEER
+	tr_mon 15, BUTTERFREE, FEMALE
+		tr_extra COMPOUND_EYES
+		tr_evs 36 HP, 36 SAt
+		tr_moves GUST, FIRE_SPIN_INFESTATION, MYSTIC_FIRE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 18, "Toto", CROCONAW @ ORAN_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves WATER_GUN, ICE_PUNCH_ICE_FANG, BITE, LEER
 	end_trainer
 
-	def_trainer LYRA1_8, "Lyra"
-	tr_mon 33, PIDGEOTTO, FEMALE
-		tr_evs 100 HP, 100 Spe
-		tr_moves AGILITY_ROCK_POLISH, WING_ATTACK, WHIRLPOOL, RAGE
-	tr_mon 34, SUNFLORA, FEMALE
-		tr_evs 100 Spe, 100 SAt
-		tr_moves FLAMETHROWER, SOLAR_BEAM, SUNNY_DAY, EARTH_POWER
-	tr_mon 34, AZUMARILL, FEMALE
-		tr_evs 200 Atk
-		tr_moves PLAY_ROUGH, AQUA_TAIL, AQUA_JET, ICE_PUNCH_ICE_FANG
-	tr_mon 32, PIKACHU, FEMALE
-		tr_evs 100 Spe, 100 SAt
-		tr_moves EXTREMESPEED, THUNDERBOLT, SWIFT, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 37, "Cinder", QUILAVA @ SITRUS_BERRY, FEMALE
-		tr_evs 200 Spe
-		tr_moves FIRE_PUNCH_FIRE_FANG, DIG_PHANTOM_FORCE_DIVE, SWIFT, QUICK_ATTACK
+	def_trainer 60, "Lyra" ; Feraligatr, team 3
+	tr_mon 16, HOUNDOUR, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 36 HP, 36 SAt
+		tr_moves SNARL, EMBER, SWIFT, LEER
+	tr_mon 17, TOGEPI, FEMALE
+		tr_extra SERENE_GRACE
+		tr_evs 36 HP, 36 SAt
+		tr_moves WING_ATTACK, SWIFT, SING_HYPNOSIS_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 15, SHROOMISH, FEMALE
+		tr_extra EFFECT_SPORE
+		tr_evs 36 HP, 36 Atk
+		tr_moves MEGA_DRAIN, CUT, HEADBUTT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 18, "Toto", CROCONAW @ ORAN_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves WATER_GUN, ICE_PUNCH_ICE_FANG, BITE, LEER
 	end_trainer
 
-	def_trainer LYRA1_9, "Lyra"
-	tr_mon 33, FEAROW, FEMALE
-		tr_evs 100 Atk, 100 Spe
-		tr_moves AERIAL_ACE, STEEL_WING_PSYSHIELD_BASH, FOCUS_ENERGY, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
-	tr_mon 34, GLOOM, FEMALE
-		tr_evs 100 HP, 100 SAt
-		tr_moves GIGA_DRAIN_PARABOLIC_CHARGE, SLEEP_POWDER, ACID, LEECH_SEED
-	tr_mon 34, GROWLITHE, FEMALE
+	def_trainer 61, "Lyra" ; Swampert, team 1
+	tr_mon 16, VULPIX, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, MEGA_DRAIN, SWIFT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 17, HOOTHOOT, FEMALE
+		tr_extra INSOMNIA
+		tr_evs 36 HP, 36 Atk
+		tr_moves BUG_BITE, SWIFT, ZEN_HEADBUTT, SING_HYPNOSIS_SPORE
+	tr_mon 15, EEVEE, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves HEADBUTT, BITE, DOUBLE_KICK, LEER
+	tr_mon 18, "Puddle", MARSHTOMP @ ORAN_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves WATER_GUN, BULLDOZE, ROCK_THROW_VINE_WHIP, GROWL
+	end_trainer
+
+	def_trainer 62, "Lyra" ; Swampert, team 2
+	tr_mon 16, FURRET, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 Atk, 36 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, U_TURN, CUT, AGILITY_ROCK_POLISH
+	tr_mon 17, MAWILE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves CUT, DRAINING_KISS, BITE, LEER
+	tr_mon 15, SWABLU, FEMALE
+		tr_extra NATURAL_CURE
+		tr_evs 36 HP, 36 Atk
+		tr_moves BUG_BITE, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SING_HYPNOSIS_SPORE, ROOST
+	tr_mon 18, "Puddle", MARSHTOMP @ ORAN_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves WATER_GUN, BULLDOZE, ROCK_THROW_VINE_WHIP, GROWL
+	end_trainer
+
+	def_trainer 63, "Lyra" ; Swampert, team 3
+	tr_mon 16, EXEGGCUTE, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 36 HP, 36 SAt
+		tr_moves MEGA_DRAIN, CONFUSION, RAGE, SING_HYPNOSIS_SPORE
+	tr_mon 17, STUFFUL, FEMALE
+		tr_extra FLUFFY
+		tr_evs 36 HP, 36 Atk
+		tr_moves HEADBUTT, BITE, LEER, GROWL
+	tr_mon 15, SNUBBULL, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves WING_ATTACK, BITE, LICK, CHARM
+	tr_mon 18, "Puddle", MARSHTOMP @ ORAN_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves WATER_GUN, BULLDOZE, ROCK_THROW_VINE_WHIP, GROWL
+	end_trainer
+
+	def_trainer 64, "Lyra" ; Samurott, team 1
+	tr_mon 17, FLETCHINDER, FEMALE
+		tr_extra FLAME_BODY
+		tr_evs 36 Atk, 36 Spe
+		tr_moves WING_ATTACK, FLAME_CHARGE_ESPER_WING, U_TURN, ROOST
+	tr_mon 17, EEVEE, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 36 HP, 36 Atk
+		tr_moves HEADBUTT, BITE, DOUBLE_KICK, LEER
+	tr_mon 15, PHANPY, FEMALE
+		tr_extra PICKUP
+		tr_evs 36 HP, 36 Atk
+		tr_moves HEADBUTT, GROWL, DEFENSE_CURL_WITHDRAW_HARDEN, TACKLE_SCRATCH
+	tr_mon 18, "Pearl", DEWOTT @ ORAN_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves WATER_PULSE, BITE, CUT, LEER
+	end_trainer
+
+	def_trainer 65, "Lyra" ; Samurott, team 2
+	tr_mon 16, GROWLITHE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves FIRE_SPIN_INFESTATION, BITE, DOUBLE_KICK, LEER
+	tr_mon 17, PIKACHU, FEMALE
+		tr_extra STATIC
+		tr_evs 36 SAt, 36 Spe
+		tr_moves THUNDERSHOCK, DOUBLE_KICK, SWIFT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 15, SCYTHER, FEMALE
+		tr_extra TECHNICIAN
+		tr_evs 36 Atk, 36 Spe
+		tr_moves U_TURN, CUT, PURSUIT, ROOST
+	tr_mon 18, "Pearl", DEWOTT @ ORAN_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves WATER_PULSE, BITE, CUT, LEER
+	end_trainer
+
+	def_trainer 66, "Lyra" ; Samurott, team 3
+	tr_mon 16, SMOLIV, FEMALE
+		tr_extra EARLY_BIRD
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, SWIFT, CUT, GROWTH_WORK_UP
+	tr_mon 17, HOUNDOUR, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 36 HP, 36 SAt
+		tr_moves SNARL, EMBER, SWIFT, LEER
+	tr_mon 15, RIOLU, FEMALE
+		tr_extra INNER_FOCUS
+		tr_evs 36 HP, 36 Atk
+		tr_moves FEINT_ATTACK, METAL_CLAW, QUICK_ATTACK, BULK_UP
+	tr_mon 18, "Pearl", DEWOTT @ ORAN_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 Atk
+		tr_moves WATER_PULSE, BITE, CUT, LEER
+	end_trainer
+
+	def_trainer 67, "Lyra" ; Greninja, team 1
+	tr_mon 16, BUTTERFREE, FEMALE
+		tr_extra COMPOUND_EYES
+		tr_evs 36 HP, 36 SAt
+		tr_moves GUST, FIRE_SPIN_INFESTATION, MYSTIC_FIRE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 17, CLEFAIRY, FEMALE
+		tr_extra MAGIC_GUARD
+		tr_evs 36 HP, 36 SAt
+		tr_moves DISARM_VOICE, HEADBUTT, SING_HYPNOSIS_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 15, PAWMI, FEMALE
+		tr_extra NATURAL_CURE
+		tr_evs 36 HP, 36 SAt
+		tr_moves MYSTIC_FIRE, DIG_PHANTOM_FORCE_DIVE, SWIFT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 18, "Ribbit", FROGADIER @ ORAN_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 36 Atk, 36 Spe
+		tr_moves WATER_PULSE, U_TURN, CUT, GROWL
+	end_trainer
+
+	def_trainer 68, "Lyra" ; Greninja, team 2
+	tr_mon 16, ODDISH, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 36 HP, 36 SAt
+		tr_moves RAZOR_LEAF, ACID, FIRE_SPIN_INFESTATION, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 17, EMOLGA, FEMALE
+		tr_extra STATIC
+		tr_evs 36 Atk, 36 Spe
+		tr_moves MYSTIC_FIRE, U_TURN, CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 15, ONIX, FEMALE
+		tr_extra STURDY
+		tr_evs 36 HP, 36 Atk
+		tr_moves ROCK_BLAST, BODY_SLAM, RAGE, AGILITY_ROCK_POLISH
+	tr_mon 18, "Ribbit", FROGADIER @ ORAN_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 36 Atk, 36 Spe
+		tr_moves WATER_PULSE, U_TURN, CUT, GROWL
+	end_trainer
+
+	def_trainer 69, "Lyra" ; Greninja, team 3
+	tr_mon 16, STARAVIA, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 Atk, 36 Spe
+		tr_moves WING_ATTACK, QUICK_ATTACK, U_TURN, ROOST
+	tr_mon 17, PARAS, FEMALE
+		tr_extra EFFECT_SPORE
+		tr_evs 36 HP, 36 Atk
+		tr_moves MEGA_DRAIN, BUG_BITE, CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 15, SNUBBULL, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves WING_ATTACK, BITE, LICK, CHARM
+	tr_mon 18, "Ribbit", FROGADIER @ ORAN_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 36 Atk, 36 Spe
+		tr_moves WATER_PULSE, U_TURN, CUT, GROWL
+	end_trainer
+
+	def_trainer 70, "Lyra" ; Primarina, team 1
+	tr_mon 16, FOMANTIS, FEMALE
+		tr_extra LEAF_GUARD
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, BUG_BITE, CUT, SING_HYPNOSIS_SPORE
+	tr_mon 17, VULPIX, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 36 HP, 36 SAt
+		tr_moves FIRE_SPIN_INFESTATION, MEGA_DRAIN, SWIFT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 15, FLAAFFY, FEMALE
+		tr_extra STATIC
+		tr_evs 36 HP, 36 SAt
+		tr_moves MYSTIC_FIRE, SWIFT, MUD_SLAP_TWIN_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 18, "Splash", BRIONNE @ ORAN_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 SAt
+		tr_moves WATER_GUN, DISARM_VOICE, ICY_WIND, CHARM
+	end_trainer
+
+	def_trainer 71, "Lyra" ; Primarina, team 2
+	tr_mon 17, FLETCHINDER, FEMALE
+		tr_extra FLAME_BODY
+		tr_evs 36 Atk, 36 Spe
+		tr_moves WING_ATTACK, FLAME_CHARGE_ESPER_WING, U_TURN, ROOST
+	tr_mon 17, LUXIO, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 36 HP, 36 Atk
+		tr_moves MYSTIC_FIRE, BITE, QUICK_ATTACK, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 15, TINKATINK, FEMALE
+		tr_extra MOLD_BREAKER
+		tr_evs 36 HP, 36 Atk
+		tr_moves METAL_CLAW, WING_ATTACK, FEINT_ATTACK, GROWL
+	tr_mon 18, "Splash", BRIONNE @ ORAN_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 SAt
+		tr_moves WATER_GUN, DISARM_VOICE, ICY_WIND, CHARM
+	end_trainer
+
+	def_trainer 72, "Lyra" ; Primarina, team 3
+	tr_mon 16, SMOLIV, FEMALE
+		tr_extra EARLY_BIRD
+		tr_evs 36 HP, 36 Atk
+		tr_moves RAZOR_LEAF, SWIFT, CUT, GROWTH_WORK_UP
+	tr_mon 17, VIVILLON, FEMALE
+		tr_extra SHIELD_DUST
+		tr_evs 36 SAt, 36 Spe
+		tr_moves GUST, U_TURN, MYSTIC_FIRE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 15, ESPURR, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 36 HP, 36 SAt
+		tr_moves PSYBEAM, DISARM_VOICE, SWIFT, REFLECT
+	tr_mon 18, "Splash", BRIONNE @ ORAN_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 36 HP, 36 SAt
+		tr_moves WATER_GUN, DISARM_VOICE, ICY_WIND, CHARM
+	end_trainer
+
+; Route 42
+
+	def_trainer 73, "Lyra" ; Venusaur, team 1
+	tr_mon 33, QUAGSIRE, FEMALE
+		tr_extra WATER_ABSORB
 		tr_evs 100 HP, 100 Atk
-		tr_moves FLAMETHROWER, REVERSAL, BODY_SLAM, BITE
-	tr_mon 32, FLAAFFY, FEMALE
+		tr_moves SURF, EARTHQUAKE, DYNAMICPUNCH, FRESH_SNACK_RECOVER
+	tr_mon 34, ARCANINE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 Atk, 100 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, AERIAL_ACE, DRAGON_DANCE
+	tr_mon 34, PIDGEOTTO, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 100 HP, 100 Atk
+		tr_moves AERIAL_ACE, SWIFT, U_TURN, ROOST
+	tr_mon 32, GRANBULL, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 HP, 100 Atk
+		tr_moves WING_ATTACK, DYNAMICPUNCH, BITE, REFLECT
+	tr_mon 37, "Sprout", VENUSAUR @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 100 SAt, 100 Spe
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 74, "Lyra" ; Venusaur, team 2
+	tr_mon 33, NINETALES, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, PSYSHOCK, NASTY_PLOT
+	tr_mon 34, UMBREON, FEMALE
+		tr_extra SYNCHRONIZE
 		tr_evs 100 HP, 100 SAt
-		tr_moves SUPERSONIC_CONFUSE_RAY_SWEET_KISS, THUNDERBOLT, MUD_SLAP_TWIN_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 37, "Toto", CROCONAW @ SITRUS_BERRY, FEMALE
-		tr_evs 200 Atk
-		tr_moves CRUNCH, METAL_CLAW, WATER_GUN, ICE_PUNCH_ICE_FANG
+		tr_moves BITE, SHADOW_BALL, AIR_SLASH, SING_HYPNOSIS_SPORE
+	tr_mon 34, FURRET, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 100 Atk, 100 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SHADOW_CLAW, DYNAMICPUNCH, BULK_UP
+	tr_mon 32, LANTURN, FEMALE
+		tr_extra VOLT_ABSORB
+		tr_evs 100 HP, 100 SAt
+		tr_moves SURF, THUNDERBOLT, ICE_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 37, "Sprout", VENUSAUR @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 100 SAt, 100 Spe
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, HEALINGLIGHT
 	end_trainer
 
-	def_trainer LYRA1_10, "Lyra"
-	tr_mon 44, PIDGEOT, FEMALE
-		tr_evs 132 HP, 132 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, STEEL_WING_PSYSHIELD_BASH, SWIFT, ROOST
-	tr_mon 45, NINETALES, FEMALE
-		tr_evs 132 Spe, 132 SAt
-		tr_moves EXTRASENSORY, FIRE_BLAST, HEX, WILL_O_WISP
-	tr_mon 45, AZUMARILL, FEMALE
-		tr_evs 252 Atk, 12 Spe
-		tr_moves PLAY_ROUGH, BELLY_DRUM, AQUA_JET, ICE_PUNCH_ICE_FANG
-	tr_mon 46, AMPHAROS, FEMALE
-		tr_evs 132 HP, 132 SAt
-		tr_moves SUPERSONIC_CONFUSE_RAY_SWEET_KISS, THUNDERBOLT, POWER_GEM, DRAGON_PULSE_POLLEN_PUFF
-	tr_mon 47, "Chicory", MEGANIUM @ SITRUS_BERRY, FEMALE
-		tr_evs 252 HP, 12 SAt
-		tr_moves OVERHEAT_LEAF_DRACO, DISARM_VOICE, EARTH_POWER, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
+	def_trainer 75, "Lyra" ; Venusaur, team 3
+	tr_mon 35, TALONFLAME, FEMALE
+		tr_extra FLAME_BODY
+		tr_evs 100 Atk, 100 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, ROOST
+	tr_mon 34, SANDSLASH, FEMALE
+		tr_extra SAND_VEIL
+		tr_evs 100 HP, 100 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SHADOW_CLAW, DOUBLE_SLAP_PIN_MISSILE, HONE_CLAWS
+	tr_mon 34, MISMAGIUS, FEMALE
+		tr_extra LEVITATE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SHADOW_BALL, ENERGY_BALL, POWER_GEM, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 32, MILOTIC, FEMALE
+		tr_extra COMPETITIVE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SURF, DRAINING_KISS, ICE_BEAM, CALM_MIND
+	tr_mon 37, "Sprout", VENUSAUR @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 100 SAt, 100 Spe
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, HEALINGLIGHT
 	end_trainer
 
-	def_trainer LYRA1_11, "Lyra"
-	tr_mon 44, FEAROW, FEMALE
-		tr_evs 132 HP, 132 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, STEEL_WING_PSYSHIELD_BASH, SWIFT, ROOST
-	tr_mon 45, SUNFLORA, FEMALE
-		tr_evs 132 Spe, 132 SAt
-		tr_moves FLAMETHROWER, SOLAR_BEAM, SUNNY_DAY, EARTH_POWER
-	tr_mon 45, AZUMARILL, FEMALE
-		tr_evs 252 Atk, 12 Spe
-		tr_moves PLAY_ROUGH, BELLY_DRUM, AQUA_JET, ICE_PUNCH_ICE_FANG
-	tr_mon 46, RAICHU, FEMALE | ALOLAN_FORM
-		tr_evs 132 Spe, 132 SAt
-		tr_moves PSYCHIC_M, CALM_MIND, THUNDERBOLT, SURF
-	tr_mon 47, "Cinder", TYPHLOSION @ SITRUS_BERRY, FEMALE | HISUIAN_FORM
-		tr_evs 252 Atk, 32 Spe
-		tr_moves FIRE_BLAST, THUNDERPUNCH_THUNDER_FANG, SHADOW_CLAW, EARTH_POWER
+	def_trainer 76, "Lyra" ; Meganium, team 1
+	tr_mon 33, AZUMARILL, FEMALE
+		tr_extra HUGE_POWER
+		tr_evs 100 HP, 100 SAt
+		tr_moves SURF, MYSTIC_FIRE, ICE_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 34, NINETALES, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, PSYSHOCK, NASTY_PLOT
+	tr_mon 34, AMPHAROS, FEMALE
+		tr_extra STATIC
+		tr_evs 100 HP, 100 SAt
+		tr_moves THUNDERBOLT, DRAGON_PULSE_POLLEN_PUFF, POWER_GEM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 32, PIDGEOTTO, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 100 HP, 100 Atk
+		tr_moves AERIAL_ACE, SWIFT, U_TURN, ROOST
+	tr_mon 37, "Chicory", MEGANIUM @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 100 SAt, 100 Spe
+		tr_moves ENERGY_BALL, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, DISARM_VOICE, SING_HYPNOSIS_SPORE
 	end_trainer
 
-	def_trainer LYRA1_12, "Lyra"
-	tr_mon 44, FEAROW, FEMALE
-		tr_evs 132 Atk, 132 Spe
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, STEEL_WING_PSYSHIELD_BASH, DOUBLE_EDGE, FOCUS_ENERGY
-	tr_mon 45, BELLOSSOM, FEMALE
-		tr_evs 132 Spe, 132 SAt
-		tr_moves GIGA_DRAIN_PARABOLIC_CHARGE, SLEEP_POWDER, MOONBLAST, LEECH_SEED
+	def_trainer 77, "Lyra" ; Meganium, team 2
+	tr_mon 33, QUAGSIRE, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 100 HP, 100 Atk
+		tr_moves SURF, EARTHQUAKE, DYNAMICPUNCH, FRESH_SNACK_RECOVER
+	tr_mon 34, FLAREON, FEMALE
+		tr_extra GUTS
+		tr_evs 100 HP, 100 Atk
+		tr_moves FIRE_PUNCH_FIRE_FANG, BITE, DOUBLE_KICK, SING_HYPNOSIS_SPORE
+	tr_mon 34, TOGEKISS, FEMALE
+		tr_extra SERENE_GRACE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves HURRICANE, DISARM_VOICE, FLAMETHROWER, SING_HYPNOSIS_SPORE
+	tr_mon 32, BUTTERFREE, FEMALE
+		tr_extra COMPOUND_EYES
+		tr_evs 100 HP, 100 SAt
+		tr_moves ACID, BUG_BUZZ, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 37, "Chicory", MEGANIUM @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 100 SAt, 100 Spe
+		tr_moves ENERGY_BALL, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, DISARM_VOICE, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 78, "Lyra" ; Meganium, team 3
+	tr_mon 33, LEDIAN, FEMALE
+		tr_extra SWARM
+		tr_evs 100 SAt, 100 Spe
+		tr_moves ACID, BUG_BUZZ, FIRE_PUNCH_FIRE_FANG, ROOST
+	tr_mon 34, PONYTA, FEMALE | GALARIAN_FORM
+		tr_extra RUN_AWAY
+		tr_evs 100 Atk, 100 Spe
+		tr_moves PSYBEAM, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 34, GOLDUCK, FEMALE
+		tr_extra DAMP
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SURF, ICE_BEAM, CROSS_CHOP, LIGHT_SCREEN
+	tr_mon 32, MAGMAR, FEMALE
+		tr_extra FLAME_BODY
+		tr_evs 100 SAt, 100 Spe
+		tr_moves MOONBLAST, SCALD, DYNAMICPUNCH, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 37, "Chicory", MEGANIUM @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 100 SAt, 100 Spe
+		tr_moves ENERGY_BALL, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, DISARM_VOICE, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 79, "Lyra" ; Sceptile, team 1
+	tr_mon 33, POLIWHIRL, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SURF, DOUBLE_SLAP_PIN_MISSILE, ICE_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 34, HOUNDOOM, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SNARL, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 34, TINKATUFF, FEMALE
+		tr_extra MOLD_BREAKER
+		tr_evs 100 HP, 100 Atk
+		tr_moves IRON_TAIL, MYSTIC_FIRE, BULLDOZE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 32, FEAROW, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 100 Atk, 100 Spe
+		tr_moves AERIAL_ACE, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, U_TURN, ROOST
+	tr_mon 37, "Twiggy", SCEPTILE @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 100 SAt, 100 Spe
+		tr_moves ENERGY_BALL, DRAGON_CLAW, OCTAZOOKA_MIRROR_SHOT, AGILITY_ROCK_POLISH
+	end_trainer
+
+	def_trainer 80, "Lyra" ; Sceptile, team 2
+	tr_mon 33, ARCANINE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 Atk, 100 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, AERIAL_ACE, DRAGON_DANCE
+	tr_mon 34, MAWILE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 HP, 100 Atk
+		tr_moves IRON_TAIL, MYSTIC_FIRE, CRUNCH, LEER
+	tr_mon 34, FURRET, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 100 Atk, 100 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SHADOW_CLAW, DYNAMICPUNCH, BULK_UP
+	tr_mon 32, LANTURN, FEMALE
+		tr_extra VOLT_ABSORB
+		tr_evs 100 HP, 100 SAt
+		tr_moves SURF, THUNDERBOLT, ICE_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 37, "Twiggy", SCEPTILE @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 100 SAt, 100 Spe
+		tr_moves ENERGY_BALL, DRAGON_CLAW, OCTAZOOKA_MIRROR_SHOT, AGILITY_ROCK_POLISH
+	end_trainer
+
+	def_trainer 81, "Lyra" ; Sceptile, team 3
+	tr_mon 33, SLOWPOKE, FEMALE
+		tr_extra OBLIVIOUS
+		tr_evs 100 HP, 100 Atk
+		tr_moves SURF, ZEN_HEADBUTT, BULLDOZE, LIGHT_SCREEN
+	tr_mon 34, FLAREON, FEMALE
+		tr_extra GUTS
+		tr_evs 100 HP, 100 Atk
+		tr_moves FIRE_PUNCH_FIRE_FANG, BITE, DOUBLE_KICK, SING_HYPNOSIS_SPORE
+	tr_mon 34, FLORGES, FEMALE
+		tr_extra PASTEL_VEIL
+		tr_evs 100 HP, 100 SAt
+		tr_moves MOONBLAST, DRAGON_PULSE_POLLEN_PUFF, ENERGY_BALL, CALM_MIND
+	tr_mon 32, SKARMORY, FEMALE
+		tr_extra STURDY
+		tr_evs 100 HP, 100 Atk
+		tr_moves STEEL_WING_PSYSHIELD_BASH, AERIAL_ACE, BITE, ROOST
+	tr_mon 37, "Twiggy", SCEPTILE @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 100 SAt, 100 Spe
+		tr_moves ENERGY_BALL, DRAGON_CLAW, OCTAZOOKA_MIRROR_SHOT, AGILITY_ROCK_POLISH
+	end_trainer
+
+	def_trainer 82, "Lyra" ; Decidueye, team 1
+	tr_mon 33, ARCANINE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 Atk, 100 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, AERIAL_ACE, DRAGON_DANCE
+	tr_mon 34, FURRET, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 100 Atk, 100 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SHADOW_CLAW, DYNAMICPUNCH, BULK_UP
+	tr_mon 34, EMOLGA, FEMALE
+		tr_extra STATIC
+		tr_evs 100 SAt, 100 Spe
+		tr_moves AIR_SLASH, THUNDERBOLT, U_TURN, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 32, CORSOLA, FEMALE
+		tr_extra NATURAL_CURE
+		tr_evs 100 HP, 100 SAt
+		tr_moves ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, SURF, ICE_BEAM, FRESH_SNACK_RECOVER
+	tr_mon 37, "Olive", DECIDUEYE @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 100 HP, 100 Atk
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 83, "Lyra" ; Decidueye, team 2
+	tr_mon 33, NINETALES, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, PSYSHOCK, NASTY_PLOT
+	tr_mon 34, NOCTOWL, FEMALE
+		tr_extra INSOMNIA
+		tr_evs 100 HP, 100 SAt
+		tr_moves AIR_SLASH, SWIFT, SHADOW_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 34, LUCARIO, FEMALE
+		tr_extra INNER_FOCUS
+		tr_evs 100 SAt, 100 Spe
+		tr_moves IRON_TAIL, AURA_SPHERE, SHADOW_BALL, CALM_MIND
+	tr_mon 32, CLOYSTER, FEMALE
+		tr_extra SHELL_ARMOR
+		tr_evs 100 HP, 100 SAt
+		tr_moves ICE_BEAM, HYDRO_PUMP_ARMOR_CANNON, DOUBLE_SLAP_PIN_MISSILE, SHELL_SMASH
+	tr_mon 37, "Olive", DECIDUEYE @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 100 HP, 100 Atk
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 84, "Lyra" ; Decidueye, team 3
+	tr_mon 33, HOUNDOOM, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SNARL, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 34, ESPEON, FEMALE
+		tr_extra SYNCHRONIZE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves PSYSHOCK, SHADOW_BALL, AIR_SLASH, SING_HYPNOSIS_SPORE
+	tr_mon 34, LUXRAY, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 HP, 100 Atk
+		tr_moves CRUNCH, WILD_CHARGE, SIGNAL_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 32, MANTINE, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 100 HP, 100 SAt
+		tr_moves SURF, ACID, ICE_BEAM, ROOST
+	tr_mon 37, "Olive", DECIDUEYE @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 100 HP, 100 Atk
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 85, "Lyra" ; Rillaboom, team 1
+	tr_mon 33, POLIWHIRL, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SURF, DOUBLE_SLAP_PIN_MISSILE, ICE_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 34, NINETALES, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, PSYSHOCK, NASTY_PLOT
+	tr_mon 34, WIGGLYTUFF, FEMALE
+		tr_extra COMPETITIVE
+		tr_evs 100 HP, 100 Atk
+		tr_moves DOUBLE_EDGE, PLAY_ROUGH, FLAMETHROWER, NASTY_PLOT
+	tr_mon 32, NOIBAT, FEMALE
+		tr_extra FRISK
+		tr_evs 100 HP, 100 SAt
+		tr_moves ACID, SHADOW_BALL, BITE, ROOST
+	tr_mon 37, "Bongo", RILLABOOM @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 100 Atk, 100 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, U_TURN, KNOCK_OFF, TAUNT
+	end_trainer
+
+	def_trainer 86, "Lyra" ; Rillaboom, team 2
+	tr_mon 33, ARCANINE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 Atk, 100 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, AERIAL_ACE, DRAGON_DANCE
+	tr_mon 35, ESPATHRA, FEMALE
+		tr_extra OPPORTUNIST
+		tr_evs 100 SAt, 100 Spe
+		tr_moves FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, ENERGY_BALL, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ROOST
+	tr_mon 35, ALTARIA, FEMALE
+		tr_extra FLUFFY
+		tr_evs 100 SAt, 100 Spe
+		tr_moves DRAGONBREATH, FLAMETHROWER, ICE_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 32, ARAQUANID, FEMALE
+		tr_extra WATER_BUBBLE
+		tr_evs 100 HP, 100 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, CRUNCH, REFLECT
+	tr_mon 37, "Bongo", RILLABOOM @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 100 Atk, 100 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, U_TURN, KNOCK_OFF, TAUNT
+	end_trainer
+
+	def_trainer 87, "Lyra" ; Rillaboom, team 3
+	tr_mon 33, SLOWPOKE, FEMALE
+		tr_extra OBLIVIOUS
+		tr_evs 100 HP, 100 Atk
+		tr_moves SURF, ZEN_HEADBUTT, BULLDOZE, LIGHT_SCREEN
+	tr_mon 34, RAICHU, FEMALE
+		tr_extra LIGHTNING_ROD
+		tr_evs 100 SAt, 100 Spe
+		tr_moves THUNDERBOLT, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, SIGNAL_BEAM, NASTY_PLOT
+	tr_mon 34, ONIX, FEMALE
+		tr_extra STURDY
+		tr_evs 100 HP, 100 Atk
+		tr_moves ROCK_SLIDE, BULLDOZE, RAGE, AGILITY_ROCK_POLISH
+	tr_mon 33, SALAZZLE, FEMALE
+		tr_extra CORROSION
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SLUDGE_BOMB, FLAMETHROWER, SNARL, NASTY_PLOT
+	tr_mon 37, "Bongo", RILLABOOM @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 100 Atk, 100 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, U_TURN, KNOCK_OFF, TAUNT
+	end_trainer
+
+	def_trainer 88, "Lyra" ; Meowscarada, team 1
+	tr_mon 33, NINETALES, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, PSYSHOCK, NASTY_PLOT
+	tr_mon 34, JOLTEON, FEMALE
+		tr_extra VOLT_ABSORB
+		tr_evs 100 SAt, 100 Spe
+		tr_moves THUNDERBOLT, SHADOW_BALL, AIR_SLASH, SING_HYPNOSIS_SPORE
+	tr_mon 34, PIDGEOTTO, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 100 HP, 100 Atk
+		tr_moves AERIAL_ACE, SWIFT, U_TURN, ROOST
+	tr_mon 32, SEADRA, FEMALE
+		tr_extra POISON_POINT
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SURF, ICE_BEAM, SIGNAL_BEAM, LEER
+	tr_mon 37, "Clover", MEOWSCARADA @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 100 Atk, 100 Spe
+		tr_moves SEED_BOMB, BITE, PLAY_ROUGH, LEECH_SEED
+	end_trainer
+
+	def_trainer 89, "Lyra" ; Meowscarada, team 2
+	tr_mon 33, SLOWPOKE, FEMALE
+		tr_extra OBLIVIOUS
+		tr_evs 100 HP, 100 Atk
+		tr_moves SURF, ZEN_HEADBUTT, BULLDOZE, LIGHT_SCREEN
+	tr_mon 35, TALONFLAME, FEMALE
+		tr_extra FLAME_BODY
+		tr_evs 100 Atk, 100 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, ROOST
+	tr_mon 34, CLEFABLE, FEMALE
+		tr_extra MAGIC_GUARD
+		tr_evs 100 HP, 100 SAt
+		tr_moves DRAINING_KISS, FLAMETHROWER, ICE_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 32, GLIGAR, FEMALE
+		tr_extra HYPER_CUTTER
+		tr_evs 100 Atk, 100 Spe
+		tr_moves AERIAL_ACE, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, U_TURN, ROOST
+	tr_mon 37, "Clover", MEOWSCARADA @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 100 Atk, 100 Spe
+		tr_moves SEED_BOMB, BITE, PLAY_ROUGH, LEECH_SEED
+	end_trainer
+
+	def_trainer 90, "Lyra" ; Meowscarada, team 3
+	tr_mon 33, ARCANINE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 Atk, 100 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, AERIAL_ACE, DRAGON_DANCE
+	tr_mon 34, BUTTERFREE, FEMALE
+		tr_extra COMPOUND_EYES
+		tr_evs 100 HP, 100 SAt
+		tr_moves ACID, BUG_BUZZ, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 34, PAWMOT, FEMALE
+		tr_extra VOLT_ABSORB
+		tr_evs 100 Atk, 100 Spe
+		tr_moves DRAIN_PUNCH, WILD_CHARGE, BITE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 32, OCTILLERY, FEMALE
+		tr_extra SUCTION_CUPS
+		tr_evs 100 HP, 100 SAt
+		tr_moves SURF, POWER_WHIP_WOOD_HAMMER, FLAMETHROWER, ICE_BEAM
+	tr_mon 37, "Clover", MEOWSCARADA @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 100 Atk, 100 Spe
+		tr_moves SEED_BOMB, BITE, PLAY_ROUGH, LEECH_SEED
+	end_trainer
+
+	def_trainer 91, "Lyra" ; Charizard, team 1
+	tr_mon 33, BELLOSSOM, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 100 HP, 100 SAt
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, EARTH_POWER, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 34, VAPOREON, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 100 HP, 100 SAt
+		tr_moves SURF, ICE_BEAM, SHADOW_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 34, RAICHU, FEMALE
+		tr_extra LIGHTNING_ROD
+		tr_evs 100 SAt, 100 Spe
+		tr_moves THUNDERBOLT, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, SIGNAL_BEAM, NASTY_PLOT
+	tr_mon 32, CLEFABLE, FEMALE
+		tr_extra MAGIC_GUARD
+		tr_evs 100 HP, 100 SAt
+		tr_moves DRAINING_KISS, FLAMETHROWER, ICE_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 37, "Ember", CHARIZARD @ SITRUS_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves AIR_SLASH, FLAMETHROWER, DRAGONBREATH, ROOST
+	end_trainer
+
+	def_trainer 92, "Lyra" ; Charizard, team 2
+	tr_mon 33, POLIWHIRL, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SURF, DOUBLE_SLAP_PIN_MISSILE, ICE_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 34, AMPHAROS, FEMALE
+		tr_extra STATIC
+		tr_evs 100 HP, 100 SAt
+		tr_moves THUNDERBOLT, DRAGON_PULSE_POLLEN_PUFF, POWER_GEM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 34, FURRET, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 100 Atk, 100 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SHADOW_CLAW, DYNAMICPUNCH, BULK_UP
+	tr_mon 32, EXEGGUTOR, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 100 HP, 100 SAt
+		tr_moves ENERGY_BALL, PSYSHOCK, SLUDGE_BOMB, SING_HYPNOSIS_SPORE
+	tr_mon 37, "Ember", CHARIZARD @ SITRUS_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves AIR_SLASH, FLAMETHROWER, DRAGONBREATH, ROOST
+	end_trainer
+
+	def_trainer 93, "Lyra" ; Charizard, team 3
+	tr_mon 33, SLOWPOKE, FEMALE
+		tr_extra OBLIVIOUS
+		tr_evs 100 HP, 100 Atk
+		tr_moves SURF, ZEN_HEADBUTT, BULLDOZE, LIGHT_SCREEN
+	tr_mon 34, LUXRAY, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 HP, 100 Atk
+		tr_moves CRUNCH, WILD_CHARGE, SIGNAL_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 34, BRELOOM, FEMALE
+		tr_extra EFFECT_SPORE
+		tr_evs 100 HP, 100 Atk
+		tr_moves DIZZY_PUNCH, STRENGTH, CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 32, GRANBULL, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 HP, 100 Atk
+		tr_moves WING_ATTACK, DYNAMICPUNCH, BITE, REFLECT
+	tr_mon 37, "Ember", CHARIZARD @ SITRUS_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves AIR_SLASH, FLAMETHROWER, DRAGONBREATH, ROOST
+	end_trainer
+
+	def_trainer 94, "Lyra" ; Hisuian Typhlosion, team 1
+	tr_mon 33, SUNFLORA, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 100 HP, 100 SAt
+		tr_moves ENERGY_BALL, EARTH_POWER, FLAMETHROWER, SING_HYPNOSIS_SPORE
+	tr_mon 34, AZUMARILL, FEMALE
+		tr_extra HUGE_POWER
+		tr_evs 100 HP, 100 SAt
+		tr_moves SURF, MYSTIC_FIRE, ICE_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 34, RAICHU, FEMALE | ALOLAN_FORM
+		tr_extra STATIC
+		tr_evs 100 SAt, 100 Spe
+		tr_moves PSYCHIC_M, THUNDERBOLT, SURF, NASTY_PLOT
+	tr_mon 32, FEAROW, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 100 Atk, 100 Spe
+		tr_moves AERIAL_ACE, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, U_TURN, ROOST
+	tr_mon 37, "Cinder", TYPHLOSION @ SITRUS_BERRY, FEMALE | HISUIAN_FORM
+		tr_extra BLAZE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SHADOW_BALL, FLAMETHROWER, MEGA_DRAIN, LEER
+	end_trainer
+
+	def_trainer 95, "Lyra" ; Hisuian Typhlosion, team 2
+	tr_mon 33, JUMPLUFF, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 100 SAt, 100 Spe
+		tr_moves ENERGY_BALL, AERIAL_ACE, DRAGON_PULSE_POLLEN_PUFF, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 34, QUAGSIRE, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 100 HP, 100 Atk
+		tr_moves SURF, EARTHQUAKE, DYNAMICPUNCH, FRESH_SNACK_RECOVER
+	tr_mon 34, MAWILE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 HP, 100 Atk
+		tr_moves IRON_TAIL, MYSTIC_FIRE, CRUNCH, LEER
+	tr_mon 32, JOLTEON, FEMALE
+		tr_extra VOLT_ABSORB
+		tr_evs 100 SAt, 100 Spe
+		tr_moves THUNDERBOLT, SHADOW_BALL, AIR_SLASH, SING_HYPNOSIS_SPORE
+	tr_mon 37, "Cinder", TYPHLOSION @ SITRUS_BERRY, FEMALE | HISUIAN_FORM
+		tr_extra BLAZE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SHADOW_BALL, FLAMETHROWER, MEGA_DRAIN, LEER
+	end_trainer
+
+	def_trainer 96, "Lyra" ; Hisuian Typhlosion, team 3
+	tr_mon 33, POLIWHIRL, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SURF, DOUBLE_SLAP_PIN_MISSILE, ICE_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 34, STARAPTOR, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 Atk, 100 Spe
+		tr_moves CLOSE_COMBAT, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, U_TURN, ROOST
+	tr_mon 34, MIGHTYENA, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 HP, 100 Atk
+		tr_moves NIGHT_SLASH, SHADOW_CLAW, FIRE_PUNCH_FIRE_FANG, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 32, LILLIGANT, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 100 Atk, 100 Spe
+		tr_moves ENERGY_BALL, CUT, WING_ATTACK, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon 37, "Cinder", TYPHLOSION @ SITRUS_BERRY, FEMALE | HISUIAN_FORM
+		tr_extra BLAZE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SHADOW_BALL, FLAMETHROWER, MEGA_DRAIN, LEER
+	end_trainer
+
+	def_trainer 97, "Lyra" ; Blaziken, team 1
+	tr_mon 33, LEAFEON, FEMALE
+		tr_extra LEAF_GUARD
+		tr_evs 100 Atk, 100 Spe
+		tr_moves RAZOR_LEAF, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, AERIAL_ACE, SWORDS_DANCE
+	tr_mon 34, PIDGEOTTO, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 100 HP, 100 Atk
+		tr_moves AERIAL_ACE, SWIFT, U_TURN, ROOST
+	tr_mon 34, AMPHAROS, FEMALE
+		tr_extra STATIC
+		tr_evs 100 HP, 100 SAt
+		tr_moves THUNDERBOLT, DRAGON_PULSE_POLLEN_PUFF, POWER_GEM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 32, MILOTIC, FEMALE
+		tr_extra COMPETITIVE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SURF, DRAINING_KISS, ICE_BEAM, CALM_MIND
+	tr_mon 37, "Nugget", BLAZIKEN @ SITRUS_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 100 Atk, 100 Spe
+		tr_moves HI_JUMP_KICK, FLAMETHROWER, SHADOW_CLAW, BULK_UP
+	end_trainer
+
+	def_trainer 98, "Lyra" ; Blaziken, team 2
+	tr_mon 33, VILEPLUME, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 100 HP, 100 SAt
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, DRAGON_PULSE_POLLEN_PUFF, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 34, MAWILE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 HP, 100 Atk
+		tr_moves IRON_TAIL, MYSTIC_FIRE, CRUNCH, LEER
+	tr_mon 34, DONPHAN, FEMALE
+		tr_extra STURDY
+		tr_evs 100 HP, 100 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, GUNK_SHOT, KNOCK_OFF, CHARM
+	tr_mon 32, MANTINE, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 100 HP, 100 SAt
+		tr_moves SURF, ACID, ICE_BEAM, ROOST
+	tr_mon 37, "Nugget", BLAZIKEN @ SITRUS_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 100 Atk, 100 Spe
+		tr_moves HI_JUMP_KICK, FLAMETHROWER, SHADOW_CLAW, BULK_UP
+	end_trainer
+
+	def_trainer 99, "Lyra" ; Blaziken, team 3
+	tr_mon 33, WHIMSICOTT, FEMALE
+		tr_extra PRANKSTER
+		tr_evs 100 SAt, 100 Spe
+		tr_moves ENERGY_BALL, DRAINING_KISS, SHADOW_BALL, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 34, EMOLGA, FEMALE
+		tr_extra STATIC
+		tr_evs 100 SAt, 100 Spe
+		tr_moves AIR_SLASH, THUNDERBOLT, U_TURN, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 34, ONIX, FEMALE
+		tr_extra STURDY
+		tr_evs 100 HP, 100 Atk
+		tr_moves ROCK_SLIDE, BULLDOZE, RAGE, AGILITY_ROCK_POLISH
+	tr_mon 32, SEADRA, FEMALE
+		tr_extra POISON_POINT
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SURF, ICE_BEAM, SIGNAL_BEAM, LEER
+	tr_mon 37, "Nugget", BLAZIKEN @ SITRUS_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 100 Atk, 100 Spe
+		tr_moves HI_JUMP_KICK, FLAMETHROWER, SHADOW_CLAW, BULK_UP
+	end_trainer
+
+	def_trainer 100, "Lyra" ; Delphox, team 1
+	tr_mon 34, LURANTIS, FEMALE
+		tr_extra LEAF_GUARD
+		tr_evs 100 HP, 100 Atk
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, CROSS_CHOP, SING_HYPNOSIS_SPORE
+	tr_mon 34, SYLVEON, FEMALE
+		tr_extra CUTE_CHARM
+		tr_evs 100 HP, 100 SAt
+		tr_moves STRANGE_STEAM, SHADOW_BALL, AIR_SLASH, SING_HYPNOSIS_SPORE
+	tr_mon 34, PAWMOT, FEMALE
+		tr_extra VOLT_ABSORB
+		tr_evs 100 Atk, 100 Spe
+		tr_moves DRAIN_PUNCH, WILD_CHARGE, BITE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 33, GOLDUCK, FEMALE
+		tr_extra DAMP
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SURF, ICE_BEAM, CROSS_CHOP, LIGHT_SCREEN
+	tr_mon 37, "Saffron", DELPHOX @ SITRUS_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves PSYSHOCK, FLAMETHROWER, SHADOW_BALL, CALM_MIND
+	end_trainer
+
+	def_trainer 101, "Lyra" ; Delphox, team 2
+	tr_mon 33, JUMPLUFF, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 100 SAt, 100 Spe
+		tr_moves ENERGY_BALL, AERIAL_ACE, DRAGON_PULSE_POLLEN_PUFF, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 34, SCYTHER, FEMALE
+		tr_extra TECHNICIAN
+		tr_evs 100 Atk, 100 Spe
+		tr_moves AERIAL_ACE, U_TURN, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 34, GRANBULL, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 HP, 100 Atk
+		tr_moves WING_ATTACK, DYNAMICPUNCH, BITE, REFLECT
+	tr_mon 32, LANTURN, FEMALE
+		tr_extra VOLT_ABSORB
+		tr_evs 100 HP, 100 SAt
+		tr_moves SURF, THUNDERBOLT, ICE_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 37, "Saffron", DELPHOX @ SITRUS_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves PSYSHOCK, FLAMETHROWER, SHADOW_BALL, CALM_MIND
+	end_trainer
+
+	def_trainer 102, "Lyra" ; Delphox, team 3
+	tr_mon 33, SUNFLORA, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 100 HP, 100 SAt
+		tr_moves ENERGY_BALL, EARTH_POWER, FLAMETHROWER, SING_HYPNOSIS_SPORE
+	tr_mon 34, NOCTOWL, FEMALE
+		tr_extra INSOMNIA
+		tr_evs 100 HP, 100 SAt
+		tr_moves AIR_SLASH, SWIFT, SHADOW_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 34, TINKATUFF, FEMALE
+		tr_extra MOLD_BREAKER
+		tr_evs 100 HP, 100 Atk
+		tr_moves IRON_TAIL, MYSTIC_FIRE, BULLDOZE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 32, ARAQUANID, FEMALE
+		tr_extra WATER_BUBBLE
+		tr_evs 100 HP, 100 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, CRUNCH, REFLECT
+	tr_mon 37, "Saffron", DELPHOX @ SITRUS_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves PSYSHOCK, FLAMETHROWER, SHADOW_BALL, CALM_MIND
+	end_trainer
+
+	def_trainer 103, "Lyra" ; Incineroar, team 1
+	tr_mon 33, SEAKING, FEMALE
+		tr_extra SWIFT_SWIM
+		tr_evs 100 HP, 100 Atk
+		tr_moves WATERFALL, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, AGILITY_ROCK_POLISH
+	tr_mon 34, BUTTERFREE, FEMALE
+		tr_extra COMPOUND_EYES
+		tr_evs 100 HP, 100 SAt
+		tr_moves ACID, BUG_BUZZ, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 34, CLEFABLE, FEMALE
+		tr_extra MAGIC_GUARD
+		tr_evs 100 HP, 100 SAt
+		tr_moves DRAINING_KISS, FLAMETHROWER, ICE_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 32, EXEGGUTOR, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 100 HP, 100 SAt
+		tr_moves ENERGY_BALL, PSYSHOCK, SLUDGE_BOMB, SING_HYPNOSIS_SPORE
+	tr_mon 37, "Smokey", INCINEROAR @ SITRUS_BERRY, FEMALE
+		tr_extra MOXIE
+		tr_evs 100 HP, 100 Atk
+		tr_moves BITE, FIRE_PUNCH_FIRE_FANG, CROSS_CHOP, BULK_UP
+	end_trainer
+
+	def_trainer 104, "Lyra" ; Incineroar, team 2
+	tr_mon 35, ARBOLIVA, FEMALE
+		tr_extra EARLY_BIRD
+		tr_evs 100 HP, 100 SAt
+		tr_moves ENERGY_BALL, HYPER_VOICE, CUT, HEALINGLIGHT
+	tr_mon 34, TOGEKISS, FEMALE
+		tr_extra SERENE_GRACE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves HURRICANE, DISARM_VOICE, FLAMETHROWER, SING_HYPNOSIS_SPORE
+	tr_mon 34, AMPHAROS, FEMALE
+		tr_extra STATIC
+		tr_evs 100 HP, 100 SAt
+		tr_moves THUNDERBOLT, DRAGON_PULSE_POLLEN_PUFF, POWER_GEM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 32, CORSOLA, FEMALE
+		tr_extra NATURAL_CURE
+		tr_evs 100 HP, 100 SAt
+		tr_moves ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, SURF, ICE_BEAM, FRESH_SNACK_RECOVER
+	tr_mon 37, "Smokey", INCINEROAR @ SITRUS_BERRY, FEMALE
+		tr_extra MOXIE
+		tr_evs 100 HP, 100 Atk
+		tr_moves BITE, FIRE_PUNCH_FIRE_FANG, CROSS_CHOP, BULK_UP
+	end_trainer
+
+	def_trainer 105, "Lyra" ; Incineroar, team 3
+	tr_mon 33, VILEPLUME, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 100 HP, 100 SAt
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, DRAGON_PULSE_POLLEN_PUFF, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 34, PONYTA, FEMALE | GALARIAN_FORM
+		tr_extra RUN_AWAY
+		tr_evs 100 Atk, 100 Spe
+		tr_moves PSYBEAM, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 34, SANDSLASH, FEMALE
+		tr_extra SAND_VEIL
+		tr_evs 100 HP, 100 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SHADOW_CLAW, DOUBLE_SLAP_PIN_MISSILE, HONE_CLAWS
+	tr_mon 34, DEWGONG, FEMALE
+		tr_extra THICK_FAT
+		tr_evs 100 HP, 100 SAt
+		tr_moves ICE_BEAM, SURF, SIGNAL_BEAM, GROWL
+	tr_mon 37, "Smokey", INCINEROAR @ SITRUS_BERRY, FEMALE
+		tr_extra MOXIE
+		tr_evs 100 HP, 100 Atk
+		tr_moves BITE, FIRE_PUNCH_FIRE_FANG, CROSS_CHOP, BULK_UP
+	end_trainer
+
+	def_trainer 106, "Lyra" ; Skeledirge, team 1
+	tr_mon 33, VAPOREON, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 100 HP, 100 SAt
+		tr_moves SURF, ICE_BEAM, SHADOW_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 34, URSARING, FEMALE
+		tr_extra GUTS
+		tr_evs 100 HP, 100 Atk
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, GUNK_SHOT, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, HONE_CLAWS
+	tr_mon 34, HATTREM, FEMALE
+		tr_extra NATURAL_CURE
+		tr_evs 100 HP, 100 SAt
+		tr_moves PSYBEAM, DAZZLINGLEAM, MYSTIC_FIRE, CALM_MIND
+	tr_mon 32, APPLETUN, FEMALE
+		tr_extra RIPEN
+		tr_evs 100 HP, 100 SAt
+		tr_moves EARTH_POWER, DRAGONBREATH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, TOXIC
+	tr_mon 37, "Pepper", SKELEDIRGE @ SITRUS_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 100 HP, 100 SAt
+		tr_moves SHADOW_BALL, MOONBLAST, SCALD, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 107, "Lyra" ; Skeledirge, team 2
+	tr_mon 33, BELLOSSOM, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 100 HP, 100 SAt
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, EARTH_POWER, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 34, LUXRAY, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 HP, 100 Atk
+		tr_moves CRUNCH, WILD_CHARGE, SIGNAL_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 35, ALTARIA, FEMALE
+		tr_extra FLUFFY
+		tr_evs 100 SAt, 100 Spe
+		tr_moves DRAGONBREATH, FLAMETHROWER, ICE_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 32, OCTILLERY, FEMALE
+		tr_extra SUCTION_CUPS
+		tr_evs 100 HP, 100 SAt
+		tr_moves SURF, POWER_WHIP_WOOD_HAMMER, FLAMETHROWER, ICE_BEAM
+	tr_mon 37, "Pepper", SKELEDIRGE @ SITRUS_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 100 HP, 100 SAt
+		tr_moves SHADOW_BALL, MOONBLAST, SCALD, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 108, "Lyra" ; Skeledirge, team 3
+	tr_mon 33, NOCTOWL, FEMALE
+		tr_extra INSOMNIA
+		tr_evs 100 HP, 100 SAt
+		tr_moves AIR_SLASH, SWIFT, SHADOW_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 34, BRELOOM, FEMALE
+		tr_extra EFFECT_SPORE
+		tr_evs 100 HP, 100 Atk
+		tr_moves DIZZY_PUNCH, STRENGTH, CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 34, GRANBULL, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 HP, 100 Atk
+		tr_moves WING_ATTACK, DYNAMICPUNCH, BITE, REFLECT
+	tr_mon 32, CLOYSTER, FEMALE
+		tr_extra SHELL_ARMOR
+		tr_evs 100 HP, 100 SAt
+		tr_moves ICE_BEAM, HYDRO_PUMP_ARMOR_CANNON, DOUBLE_SLAP_PIN_MISSILE, SHELL_SMASH
+	tr_mon 37, "Pepper", SKELEDIRGE @ SITRUS_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 100 HP, 100 SAt
+		tr_moves SHADOW_BALL, MOONBLAST, SCALD, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 109, "Lyra" ; Blastoise, team 1
+	tr_mon 33, SUNFLORA, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 100 HP, 100 SAt
+		tr_moves ENERGY_BALL, EARTH_POWER, FLAMETHROWER, SING_HYPNOSIS_SPORE
+	tr_mon 34, PIDGEOTTO, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 100 HP, 100 Atk
+		tr_moves AERIAL_ACE, SWIFT, U_TURN, ROOST
+	tr_mon 34, RAICHU, FEMALE
+		tr_extra LIGHTNING_ROD
+		tr_evs 100 SAt, 100 Spe
+		tr_moves THUNDERBOLT, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, SIGNAL_BEAM, NASTY_PLOT
+	tr_mon 32, PONYTA, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 100 Atk, 100 Spe
+		tr_moves FLAMETHROWER, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 37, "Bubbles", BLASTOISE @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 100 HP, 100 Atk
+		tr_moves AQUA_TAIL, CLOSE_COMBAT, FLASH_CANNON, LEER
+	end_trainer
+
+	def_trainer 110, "Lyra" ; Blastoise, team 2
+	tr_mon 33, LEAFEON, FEMALE
+		tr_extra LEAF_GUARD
+		tr_evs 100 Atk, 100 Spe
+		tr_moves RAZOR_LEAF, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, AERIAL_ACE, SWORDS_DANCE
+	tr_mon 34, MISMAGIUS, FEMALE
+		tr_extra LEVITATE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SHADOW_BALL, ENERGY_BALL, POWER_GEM, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 34, GLIGAR, FEMALE
+		tr_extra HYPER_CUTTER
+		tr_evs 100 Atk, 100 Spe
+		tr_moves AERIAL_ACE, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, U_TURN, ROOST
+	tr_mon 32, MAGMAR, FEMALE
+		tr_extra FLAME_BODY
+		tr_evs 100 SAt, 100 Spe
+		tr_moves MOONBLAST, SCALD, DYNAMICPUNCH, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 37, "Bubbles", BLASTOISE @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 100 HP, 100 Atk
+		tr_moves AQUA_TAIL, CLOSE_COMBAT, FLASH_CANNON, LEER
+	end_trainer
+
+	def_trainer 111, "Lyra" ; Blastoise, team 3
+	tr_mon 33, WHIMSICOTT, FEMALE
+		tr_extra PRANKSTER
+		tr_evs 100 SAt, 100 Spe
+		tr_moves ENERGY_BALL, DRAINING_KISS, SHADOW_BALL, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 35, ESPATHRA, FEMALE
+		tr_extra OPPORTUNIST
+		tr_evs 100 SAt, 100 Spe
+		tr_moves FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, ENERGY_BALL, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ROOST
+	tr_mon 34, LYCANROC, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 100 Atk, 100 Spe
+		tr_moves ROCK_SLIDE, AERIAL_ACE, BITE, HONE_CLAWS
+	tr_mon 33, CAMERUPT, FEMALE
+		tr_extra SOLID_ROCK
+		tr_evs 100 HP, 100 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, MOONBLAST, STRENGTH, GROWL
+	tr_mon 37, "Bubbles", BLASTOISE @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 100 HP, 100 Atk
+		tr_moves AQUA_TAIL, CLOSE_COMBAT, FLASH_CANNON, LEER
+	end_trainer
+
+	def_trainer 112, "Lyra" ; Feraligatr, team 1
+	tr_mon 33, BELLOSSOM, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 100 HP, 100 SAt
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, EARTH_POWER, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 34, ARCANINE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 Atk, 100 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, AERIAL_ACE, DRAGON_DANCE
+	tr_mon 34, AMPHAROS, FEMALE
+		tr_extra STATIC
+		tr_evs 100 HP, 100 SAt
+		tr_moves THUNDERBOLT, DRAGON_PULSE_POLLEN_PUFF, POWER_GEM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 32, FEAROW, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 100 Atk, 100 Spe
+		tr_moves AERIAL_ACE, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, U_TURN, ROOST
+	tr_mon 37, "Toto", FERALIGATR @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 100 HP, 100 Atk
+		tr_moves SURF, CRUNCH, SHADOW_CLAW, HONE_CLAWS
+	end_trainer
+
+	def_trainer 113, "Lyra" ; Feraligatr, team 2
+	tr_mon 33, JUMPLUFF, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 100 SAt, 100 Spe
+		tr_moves ENERGY_BALL, AERIAL_ACE, DRAGON_PULSE_POLLEN_PUFF, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 34, FLAREON, FEMALE
+		tr_extra GUTS
+		tr_evs 100 HP, 100 Atk
+		tr_moves FIRE_PUNCH_FIRE_FANG, BITE, DOUBLE_KICK, SING_HYPNOSIS_SPORE
+	tr_mon 34, BUTTERFREE, FEMALE
+		tr_extra COMPOUND_EYES
+		tr_evs 100 HP, 100 SAt
+		tr_moves ACID, BUG_BUZZ, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 32, SNORLAX, FEMALE
+		tr_extra THICK_FAT
+		tr_evs 100 HP, 100 Atk
+		tr_moves BODY_SLAM, DYNAMICPUNCH, BULLDOZE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 37, "Toto", FERALIGATR @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 100 HP, 100 Atk
+		tr_moves SURF, CRUNCH, SHADOW_CLAW, HONE_CLAWS
+	end_trainer
+
+	def_trainer 114, "Lyra" ; Feraligatr, team 3
+	tr_mon 33, HOUNDOOM, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SNARL, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 34, TOGEKISS, FEMALE
+		tr_extra SERENE_GRACE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves HURRICANE, DISARM_VOICE, FLAMETHROWER, SING_HYPNOSIS_SPORE
+	tr_mon 34, BRELOOM, FEMALE
+		tr_extra EFFECT_SPORE
+		tr_evs 100 HP, 100 Atk
+		tr_moves DIZZY_PUNCH, STRENGTH, CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 32, NIDOQUEEN, FEMALE
+		tr_extra POISON_POINT
+		tr_evs 100 HP, 100 Atk
+		tr_moves SLUDGE_BOMB, BULLDOZE, CLOSE_COMBAT, HONE_CLAWS
+	tr_mon 37, "Toto", FERALIGATR @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 100 HP, 100 Atk
+		tr_moves SURF, CRUNCH, SHADOW_CLAW, HONE_CLAWS
+	end_trainer
+
+	def_trainer 115, "Lyra" ; Swampert, team 1
+	tr_mon 33, NINETALES, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, PSYSHOCK, NASTY_PLOT
+	tr_mon 34, NOCTOWL, FEMALE
+		tr_extra INSOMNIA
+		tr_evs 100 HP, 100 SAt
+		tr_moves AIR_SLASH, SWIFT, SHADOW_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 34, JOLTEON, FEMALE
+		tr_extra VOLT_ABSORB
+		tr_evs 100 SAt, 100 Spe
+		tr_moves THUNDERBOLT, SHADOW_BALL, AIR_SLASH, SING_HYPNOSIS_SPORE
+	tr_mon 32, BRELOOM, FEMALE
+		tr_extra EFFECT_SPORE
+		tr_evs 100 HP, 100 Atk
+		tr_moves DIZZY_PUNCH, STRENGTH, CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 37, "Puddle", SWAMPERT @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 100 HP, 100 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BULLDOZE, DYNAMICPUNCH, GROWL
+	end_trainer
+
+	def_trainer 116, "Lyra" ; Swampert, team 2
+	tr_mon 33, FURRET, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 100 Atk, 100 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SHADOW_CLAW, DYNAMICPUNCH, BULK_UP
+	tr_mon 34, MAWILE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 HP, 100 Atk
+		tr_moves IRON_TAIL, MYSTIC_FIRE, CRUNCH, LEER
+	tr_mon 35, ALTARIA, FEMALE
+		tr_extra FLUFFY
+		tr_evs 100 SAt, 100 Spe
+		tr_moves DRAGONBREATH, FLAMETHROWER, ICE_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 33, SALAZZLE, FEMALE
+		tr_extra CORROSION
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SLUDGE_BOMB, FLAMETHROWER, SNARL, NASTY_PLOT
+	tr_mon 37, "Puddle", SWAMPERT @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 100 HP, 100 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BULLDOZE, DYNAMICPUNCH, GROWL
+	end_trainer
+
+	def_trainer 117, "Lyra" ; Swampert, team 3
+	tr_mon 33, EXEGGUTOR, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 100 HP, 100 SAt
+		tr_moves ENERGY_BALL, PSYSHOCK, SLUDGE_BOMB, SING_HYPNOSIS_SPORE
+	tr_mon 34, BEWEAR, FEMALE
+		tr_extra FLUFFY
+		tr_evs 100 HP, 100 Atk
+		tr_moves CROSS_CHOP, BODY_SLAM, CRUNCH, LEER
+	tr_mon 34, GRANBULL, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 HP, 100 Atk
+		tr_moves WING_ATTACK, DYNAMICPUNCH, BITE, REFLECT
+	tr_mon 32, SLUGMA, FEMALE
+		tr_extra MAGMA_ARMOR
+		tr_evs 100 HP, 100 SAt
+		tr_moves FLAMETHROWER, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, REFLECT
+	tr_mon 37, "Puddle", SWAMPERT @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 100 HP, 100 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BULLDOZE, DYNAMICPUNCH, GROWL
+	end_trainer
+
+	def_trainer 118, "Lyra" ; Samurott, team 1
+	tr_mon 35, TALONFLAME, FEMALE
+		tr_extra FLAME_BODY
+		tr_evs 100 Atk, 100 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, ROOST
+	tr_mon 34, SYLVEON, FEMALE
+		tr_extra CUTE_CHARM
+		tr_evs 100 HP, 100 SAt
+		tr_moves STRANGE_STEAM, SHADOW_BALL, AIR_SLASH, SING_HYPNOSIS_SPORE
+	tr_mon 34, DONPHAN, FEMALE
+		tr_extra STURDY
+		tr_evs 100 HP, 100 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, GUNK_SHOT, KNOCK_OFF, CHARM
+	tr_mon 32, LILLIGANT, FEMALE | HISUIAN_FORM
+		tr_extra CHLOROPHYLL
+		tr_evs 100 Atk, 100 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, HI_JUMP_KICK, AERIAL_ACE, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon 37, "Pearl", SAMUROTT @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 100 HP, 100 Atk
+		tr_moves AQUA_TAIL, ICE_BEAM, SHADOW_CLAW, TAUNT
+	end_trainer
+
+	def_trainer 119, "Lyra" ; Samurott, team 2
+	tr_mon 33, ARCANINE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 Atk, 100 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, AERIAL_ACE, DRAGON_DANCE
+	tr_mon 34, RAICHU, FEMALE | ALOLAN_FORM
+		tr_extra STATIC
+		tr_evs 100 SAt, 100 Spe
+		tr_moves PSYCHIC_M, THUNDERBOLT, SURF, NASTY_PLOT
+	tr_mon 34, SCYTHER, FEMALE
+		tr_extra TECHNICIAN
+		tr_evs 100 Atk, 100 Spe
+		tr_moves AERIAL_ACE, U_TURN, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 32, PARASECT, FEMALE
+		tr_extra EFFECT_SPORE
+		tr_evs 100 HP, 100 Atk
+		tr_moves ENERGY_BALL, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, POISON_JAB, SING_HYPNOSIS_SPORE
+	tr_mon 37, "Pearl", SAMUROTT @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 100 HP, 100 Atk
+		tr_moves AQUA_TAIL, ICE_BEAM, SHADOW_CLAW, TAUNT
+	end_trainer
+
+	def_trainer 120, "Lyra" ; Samurott, team 3
+	tr_mon 35, ARBOLIVA, FEMALE
+		tr_extra EARLY_BIRD
+		tr_evs 100 HP, 100 SAt
+		tr_moves ENERGY_BALL, HYPER_VOICE, CUT, HEALINGLIGHT
+	tr_mon 34, HOUNDOOM, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SNARL, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 34, LUCARIO, FEMALE
+		tr_extra INNER_FOCUS
+		tr_evs 100 SAt, 100 Spe
+		tr_moves IRON_TAIL, AURA_SPHERE, SHADOW_BALL, CALM_MIND
+	tr_mon 35, ESPATHRA, FEMALE
+		tr_extra OPPORTUNIST
+		tr_evs 100 SAt, 100 Spe
+		tr_moves FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, ENERGY_BALL, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ROOST
+	tr_mon 37, "Pearl", SAMUROTT @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 100 HP, 100 Atk
+		tr_moves AQUA_TAIL, ICE_BEAM, SHADOW_CLAW, TAUNT
+	end_trainer
+
+	def_trainer 121, "Lyra" ; Greninja, team 1
+	tr_mon 33, BUTTERFREE, FEMALE
+		tr_extra COMPOUND_EYES
+		tr_evs 100 HP, 100 SAt
+		tr_moves ACID, BUG_BUZZ, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 34, CLEFABLE, FEMALE
+		tr_extra MAGIC_GUARD
+		tr_evs 100 HP, 100 SAt
+		tr_moves DRAINING_KISS, FLAMETHROWER, ICE_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 34, PAWMOT, FEMALE
+		tr_extra VOLT_ABSORB
+		tr_evs 100 Atk, 100 Spe
+		tr_moves DRAIN_PUNCH, WILD_CHARGE, BITE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 32, PONYTA, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 100 Atk, 100 Spe
+		tr_moves FLAMETHROWER, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 37, "Ribbit", GRENINJA @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SURF, NIGHT_SLASH, ICE_BEAM, SPIKES
+	end_trainer
+
+	def_trainer 122, "Lyra" ; Greninja, team 2
+	tr_mon 33, VILEPLUME, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 100 HP, 100 SAt
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, DRAGON_PULSE_POLLEN_PUFF, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 34, EMOLGA, FEMALE
+		tr_extra STATIC
+		tr_evs 100 SAt, 100 Spe
+		tr_moves AIR_SLASH, THUNDERBOLT, U_TURN, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 34, ONIX, FEMALE
+		tr_extra STURDY
+		tr_evs 100 HP, 100 Atk
+		tr_moves ROCK_SLIDE, BULLDOZE, RAGE, AGILITY_ROCK_POLISH
+	tr_mon 32, ARCANINE, FEMALE | HISUIAN_FORM
+		tr_extra INTIMIDATE
+		tr_evs 100 Atk, 100 Spe
+		tr_moves ROCK_SLIDE, FIRE_PUNCH_FIRE_FANG, CLOSE_COMBAT, BULK_UP
+	tr_mon 37, "Ribbit", GRENINJA @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SURF, NIGHT_SLASH, ICE_BEAM, SPIKES
+	end_trainer
+
+	def_trainer 123, "Lyra" ; Greninja, team 3
+	tr_mon 34, STARAPTOR, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 Atk, 100 Spe
+		tr_moves CLOSE_COMBAT, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, U_TURN, ROOST
+	tr_mon 34, PARASECT, FEMALE
+		tr_extra EFFECT_SPORE
+		tr_evs 100 HP, 100 Atk
+		tr_moves ENERGY_BALL, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, POISON_JAB, SING_HYPNOSIS_SPORE
+	tr_mon 34, GRANBULL, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 HP, 100 Atk
+		tr_moves WING_ATTACK, DYNAMICPUNCH, BITE, REFLECT
+	tr_mon 32, SLUGMA, FEMALE
+		tr_extra MAGMA_ARMOR
+		tr_evs 100 HP, 100 SAt
+		tr_moves FLAMETHROWER, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, REFLECT
+	tr_mon 37, "Ribbit", GRENINJA @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 100 SAt, 100 Spe
+		tr_moves SURF, NIGHT_SLASH, ICE_BEAM, SPIKES
+	end_trainer
+
+	def_trainer 124, "Lyra" ; Primarina, team 1
+	tr_mon 34, LURANTIS, FEMALE
+		tr_extra LEAF_GUARD
+		tr_evs 100 HP, 100 Atk
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, CROSS_CHOP, SING_HYPNOSIS_SPORE
+	tr_mon 34, NINETALES, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, PSYSHOCK, NASTY_PLOT
+	tr_mon 34, AMPHAROS, FEMALE
+		tr_extra STATIC
+		tr_evs 100 HP, 100 SAt
+		tr_moves THUNDERBOLT, DRAGON_PULSE_POLLEN_PUFF, POWER_GEM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 32, ESPEON, FEMALE
+		tr_extra SYNCHRONIZE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves PSYSHOCK, SHADOW_BALL, AIR_SLASH, SING_HYPNOSIS_SPORE
+	tr_mon 37, "Splash", PRIMARINA @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 100 HP, 100 SAt
+		tr_moves BUG_BUZZ, DISARM_VOICE, ICE_BEAM, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 125, "Lyra" ; Primarina, team 2
+	tr_mon 35, TALONFLAME, FEMALE
+		tr_extra FLAME_BODY
+		tr_evs 100 Atk, 100 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, ROOST
+	tr_mon 34, LUXRAY, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 100 HP, 100 Atk
+		tr_moves CRUNCH, WILD_CHARGE, SIGNAL_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 34, TINKATUFF, FEMALE
+		tr_extra MOLD_BREAKER
+		tr_evs 100 HP, 100 Atk
+		tr_moves IRON_TAIL, MYSTIC_FIRE, BULLDOZE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 32, PHANTUMP, FEMALE
+		tr_extra NATURAL_CURE
+		tr_evs 100 HP, 100 SAt
+		tr_moves ENERGY_BALL, SHADOW_BALL, BULLDOZE, LEECH_SEED
+	tr_mon 37, "Splash", PRIMARINA @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 100 HP, 100 SAt
+		tr_moves BUG_BUZZ, DISARM_VOICE, ICE_BEAM, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 126, "Lyra" ; Primarina, team 3
+	tr_mon 35, ARBOLIVA, FEMALE
+		tr_extra EARLY_BIRD
+		tr_evs 100 HP, 100 SAt
+		tr_moves ENERGY_BALL, HYPER_VOICE, CUT, HEALINGLIGHT
+	tr_mon 34, VIVILLON, FEMALE
+		tr_extra SHIELD_DUST
+		tr_evs 100 SAt, 100 Spe
+		tr_moves ACID, DRAGON_PULSE_POLLEN_PUFF, ENERGY_BALL, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 34, MEOWSTIC, FEMALE | MEOWSTIC_FEMALE_FORM
+		tr_extra KEEN_EYE
+		tr_evs 100 SAt, 100 Spe
+		tr_moves PSYCHIC_M, ENERGY_BALL, THUNDERBOLT, REFLECT
+	tr_mon 32, ARMAROUGE, FEMALE
+		tr_extra FLAME_BODY
+		tr_evs 100 HP, 100 SAt
+		tr_moves PSYSHOCK, FLAMETHROWER, ENERGY_BALL, WILL_O_WISP
+	tr_mon 37, "Splash", PRIMARINA @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 100 HP, 100 SAt
+		tr_moves BUG_BUZZ, DISARM_VOICE, ICE_BEAM, SING_HYPNOSIS_SPORE
+	end_trainer
+
+; New Bark Town
+
+	def_trainer 127, "Lyra" ; Venusaur, team 1
+	tr_mon 44, QUAGSIRE, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 132 HP, 132 Atk
+		tr_moves WATERFALL, EARTHQUAKE, FOUL_PLAY, FRESH_SNACK_RECOVER
 	tr_mon 45, ARCANINE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 Atk, 132 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, PLAY_ROUGH, DRAGON_DANCE
+	tr_mon 45, PIDGEOT, FEMALE
+		tr_extra NO_GUARD
+		tr_evs 132 Atk, 132 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, FOCUS_BLAST, ROOST
+	tr_mon 46, GRANBULL, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 HP, 132 Atk
+		tr_moves PLAY_ROUGH, EARTHQUAKE, PSYCHO_CUT, REFLECT
+	tr_mon 47, "Sprout", VENUSAUR @ SITRUS_BERRY, FEMALE
+		tr_extra THICK_FAT
+		tr_evs 132 SAt, 132 Spe
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 128, "Lyra" ; Venusaur, team 2
+	tr_mon 44, NINETALES, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, DARK_PULSE, NASTY_PLOT
+	tr_mon 45, UMBREON, FEMALE
+		tr_extra INNER_FOCUS
 		tr_evs 132 HP, 132 SAt
-		tr_moves FIRE_BLAST, HYPER_BEAM, THUNDERPUNCH_THUNDER_FANG, EXTREMESPEED
-	tr_mon 46, AMPHAROS, FEMALE
+		tr_moves FOUL_PLAY, FLASH_CANNON, STRANGE_STEAM, SING_HYPNOSIS_SPORE
+	tr_mon 45, FURRET, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 132 Atk, 132 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SHADOW_CLAW, DYNAMICPUNCH, BULK_UP
+	tr_mon 46, LANTURN, FEMALE
+		tr_extra WATER_ABSORB
 		tr_evs 132 HP, 132 SAt
-		tr_moves SUPERSONIC_CONFUSE_RAY_SWEET_KISS, THUNDERBOLT, POWER_GEM, DRAGON_PULSE_POLLEN_PUFF
+		tr_moves SURF, THUNDERBOLT, ICE_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 47, "Sprout", VENUSAUR @ SITRUS_BERRY, FEMALE
+		tr_extra THICK_FAT
+		tr_evs 132 SAt, 132 Spe
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 129, "Lyra" ; Venusaur, team 3
+	tr_mon 44, TALONFLAME, FEMALE
+		tr_extra GALE_WINGS
+		tr_evs 132 Atk, 132 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, ROOST
+	tr_mon 45, SANDSLASH, FEMALE
+		tr_extra SAND_VEIL
+		tr_evs 132 HP, 132 Atk
+		tr_moves EARTHQUAKE, SHADOW_CLAW, X_SCISSOR, SWORDS_DANCE
+	tr_mon 45, MISMAGIUS, FEMALE
+		tr_extra LEVITATE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves SHADOW_BALL, ENERGY_BALL, POWER_GEM, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 46, MILOTIC, FEMALE
+		tr_extra COMPETITIVE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves SURF, DAZZLINGLEAM, DRAGON_PULSE_POLLEN_PUFF, CALM_MIND
+	tr_mon 47, "Sprout", VENUSAUR @ SITRUS_BERRY, FEMALE
+		tr_extra THICK_FAT
+		tr_evs 132 SAt, 132 Spe
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 130, "Lyra" ; Meganium, team 1
+	tr_mon 44, AZUMARILL, FEMALE
+		tr_extra HUGE_POWER
+		tr_evs 132 HP, 132 SAt
+		tr_moves SURF, MYSTIC_FIRE, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon 45, NINETALES, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, DARK_PULSE, NASTY_PLOT
+	tr_mon 45, AMPHAROS, FEMALE
+		tr_extra MOLD_BREAKER
+		tr_evs 132 HP, 132 SAt
+		tr_moves THUNDERBOLT, FOCUS_BLAST, DRAGON_PULSE_POLLEN_PUFF, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 46, PIDGEOT, FEMALE
+		tr_extra NO_GUARD
+		tr_evs 132 Atk, 132 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, FOCUS_BLAST, ROOST
+	tr_mon 47, "Chicory", MEGANIUM @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 132 Atk, 132 Spe
+		tr_moves ENERGY_BALL, EARTHQUAKE, FOUL_PLAY, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 131, "Lyra" ; Meganium, team 2
+	tr_mon 44, QUAGSIRE, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 132 HP, 132 Atk
+		tr_moves WATERFALL, EARTHQUAKE, FOUL_PLAY, FRESH_SNACK_RECOVER
+	tr_mon 45, FLAREON, FEMALE
+		tr_extra GUTS
+		tr_evs 132 HP, 132 SAt
+		tr_moves FLARE_BLITZ_WAVE_CRASH, FLASH_CANNON, STRANGE_STEAM, SING_HYPNOSIS_SPORE
+	tr_mon 45, TOGEKISS, FEMALE
+		tr_extra SERENE_GRACE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves HURRICANE, DAZZLINGLEAM, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon 46, BUTTERFREE, FEMALE
+		tr_extra TINTED_LENS
+		tr_evs 132 HP, 132 SAt
+		tr_moves AIR_SLASH, BUG_BUZZ, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 47, "Chicory", MEGANIUM @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 132 Atk, 132 Spe
+		tr_moves ENERGY_BALL, EARTHQUAKE, FOUL_PLAY, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 132, "Lyra" ; Meganium, team 3
+	tr_mon 44, LEDIAN, FEMALE
+		tr_extra SWARM
+		tr_evs 132 SAt, 132 Spe
+		tr_moves AIR_SLASH, BUG_BUZZ, FOCUS_BLAST, ROOST
+	tr_mon 45, RAPIDASH, FEMALE | GALARIAN_FORM
+		tr_extra RUN_AWAY
+		tr_evs 132 Atk, 132 Spe
+		tr_moves PSYCHO_CUT, PLAY_ROUGH, POWER_WHIP_WOOD_HAMMER, SING_HYPNOSIS_SPORE
+	tr_mon 45, GOLDUCK, FEMALE
+		tr_extra DAMP
+		tr_evs 132 SAt, 132 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, ICE_BEAM, NASTY_PLOT
+	tr_mon 46, MAGMORTAR, FEMALE
+		tr_extra FLAME_BODY
+		tr_evs 132 SAt, 132 Spe
+		tr_moves MOONBLAST, FOCUS_BLAST, FLASH_CANNON, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 47, "Chicory", MEGANIUM @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 132 Atk, 132 Spe
+		tr_moves ENERGY_BALL, EARTHQUAKE, FOUL_PLAY, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 133, "Lyra" ; Sceptile, team 1
+	tr_mon 44, POLITOED, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 132 HP, 132 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, EARTH_POWER, SING_HYPNOSIS_SPORE
+	tr_mon 45, HOUNDOOM, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 45, TINKATON, FEMALE
+		tr_extra MOLD_BREAKER
+		tr_evs 132 Atk, 132 Spe
+		tr_moves GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, PLAY_ROUGH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 46, FEAROW, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 132 Atk, 132 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, DRILL_RUN, ROOST
+	tr_mon 47, "Twiggy", SCEPTILE @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 132 SAt, 132 Spe
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, FOCUS_BLAST, AGILITY_ROCK_POLISH
+	end_trainer
+
+	def_trainer 134, "Lyra" ; Sceptile, team 2
+	tr_mon 44, ARCANINE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 Atk, 132 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, PLAY_ROUGH, DRAGON_DANCE
+	tr_mon 45, MAWILE, FEMALE
+		tr_extra HUGE_POWER
+		tr_evs 132 HP, 132 Atk
+		tr_moves IRON_TAIL, DAZZLINGLEAM, CRUNCH, LEER
+	tr_mon 45, FURRET, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 132 Atk, 132 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SHADOW_CLAW, DYNAMICPUNCH, BULK_UP
+	tr_mon 46, LANTURN, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 132 HP, 132 SAt
+		tr_moves SURF, THUNDERBOLT, ICE_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 47, "Twiggy", SCEPTILE @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 132 SAt, 132 Spe
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, FOCUS_BLAST, AGILITY_ROCK_POLISH
+	end_trainer
+
+	def_trainer 135, "Lyra" ; Sceptile, team 3
+	tr_mon 44, SLOWKING, FEMALE
+		tr_extra REGENERATOR
+		tr_evs 132 HP, 132 SAt
+		tr_moves SURF, PSYCHIC_M, FOCUS_BLAST, NASTY_PLOT
+	tr_mon 45, FLAREON, FEMALE
+		tr_extra GUTS
+		tr_evs 132 HP, 132 SAt
+		tr_moves FLARE_BLITZ_WAVE_CRASH, FLASH_CANNON, STRANGE_STEAM, SING_HYPNOSIS_SPORE
+	tr_mon 45, FLORGES, FEMALE
+		tr_extra NATURAL_CURE
+		tr_evs 132 HP, 132 SAt
+		tr_moves MOONBLAST, DRAGON_PULSE_POLLEN_PUFF, ENERGY_BALL, CALM_MIND
+	tr_mon 46, SKARMORY, FEMALE
+		tr_extra STURDY
+		tr_evs 132 HP, 132 Atk
+		tr_moves STEEL_WING_PSYSHIELD_BASH, AERIAL_ACE, FOUL_PLAY, ROOST
+	tr_mon 47, "Twiggy", SCEPTILE @ SITRUS_BERRY, FEMALE
+		tr_extra OVERGROW
+		tr_evs 132 SAt, 132 Spe
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, FOCUS_BLAST, AGILITY_ROCK_POLISH
+	end_trainer
+
+	def_trainer 136, "Lyra" ; Decidueye, team 1
+	tr_mon 44, ARCANINE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 Atk, 132 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, PLAY_ROUGH, DRAGON_DANCE
+	tr_mon 45, FURRET, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 132 Atk, 132 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SHADOW_CLAW, DYNAMICPUNCH, BULK_UP
+	tr_mon 45, EMOLGA, FEMALE
+		tr_extra MOTOR_DRIVE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves AIR_SLASH, THUNDERBOLT, U_TURN, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 46, CORSOLA, FEMALE
+		tr_extra REGENERATOR
+		tr_evs 132 HP, 132 SAt
+		tr_moves POWER_GEM, HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, FRESH_SNACK_RECOVER
+	tr_mon 47, "Olive", DECIDUEYE @ SITRUS_BERRY, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 132 HP, 132 Atk
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 137, "Lyra" ; Decidueye, team 2
+	tr_mon 44, NINETALES, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, DARK_PULSE, NASTY_PLOT
+	tr_mon 45, NOCTOWL, FEMALE
+		tr_extra TINTED_LENS
+		tr_evs 132 HP, 132 SAt
+		tr_moves AIR_SLASH, HYPER_VOICE, MOONBLAST, SING_HYPNOSIS_SPORE
+	tr_mon 45, LUCARIO, FEMALE
+		tr_extra INNER_FOCUS
+		tr_evs 132 Atk, 132 Spe
+		tr_moves IRON_TAIL, FOCUS_BLAST, EARTHQUAKE, CALM_MIND
+	tr_mon 46, CLOYSTER, FEMALE
+		tr_extra SHELL_ARMOR
+		tr_evs 132 HP, 132 SAt
+		tr_moves ICE_BEAM, HYDRO_PUMP_ARMOR_CANNON, DOUBLE_SLAP_PIN_MISSILE, SHELL_SMASH
+	tr_mon 47, "Olive", DECIDUEYE @ SITRUS_BERRY, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 132 HP, 132 Atk
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 138, "Lyra" ; Decidueye, team 3
+	tr_mon 44, HOUNDOOM, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 45, ESPEON, FEMALE
+		tr_extra MAGIC_BOUNCE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves PSYCHIC_M, FLASH_CANNON, POWER_GEM, SING_HYPNOSIS_SPORE
+	tr_mon 45, LUXRAY, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 HP, 132 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 46, MANTINE, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 132 HP, 132 SAt
+		tr_moves SURF, AIR_SLASH, ICE_BEAM, ROOST
+	tr_mon 47, "Olive", DECIDUEYE @ SITRUS_BERRY, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 132 HP, 132 Atk
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, HEALINGLIGHT
+	end_trainer
+
+	def_trainer 139, "Lyra" ; Rillaboom, team 1
+	tr_mon 44, POLITOED, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 132 HP, 132 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, EARTH_POWER, SING_HYPNOSIS_SPORE
+	tr_mon 45, NINETALES, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, DARK_PULSE, NASTY_PLOT
+	tr_mon 45, WIGGLYTUFF, FEMALE
+		tr_extra COMPETITIVE
+		tr_evs 132 HP, 132 SAt
+		tr_moves HYPER_VOICE, DAZZLINGLEAM, FOCUS_BLAST, NASTY_PLOT
+	tr_mon 46, NOIBAT, FEMALE
+		tr_extra FRISK
+		tr_evs 132 HP, 132 SAt
+		tr_moves AIR_SLASH, DRAGON_PULSE_POLLEN_PUFF, DARK_PULSE, ROOST
+	tr_mon 47, "Bongo", RILLABOOM @ SITRUS_BERRY, FEMALE
+		tr_extra PUNK_ROCK
+		tr_evs 132 Atk, 132 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, EARTHQUAKE, U_TURN, TAUNT
+	end_trainer
+
+	def_trainer 140, "Lyra" ; Rillaboom, team 2
+	tr_mon 44, ARCANINE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 Atk, 132 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, PLAY_ROUGH, DRAGON_DANCE
+	tr_mon 45, ESPATHRA, FEMALE
+		tr_extra SPEED_BOOST
+		tr_evs 132 SAt, 132 Spe
+		tr_moves FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, ENERGY_BALL, DARK_PULSE, ROOST
+	tr_mon 45, ALTARIA, FEMALE
+		tr_extra FLUFFY
+		tr_evs 132 SAt, 132 Spe
+		tr_moves DRAGON_PULSE_POLLEN_PUFF, MOONBLAST, EARTHQUAKE, SING_HYPNOSIS_SPORE
+	tr_mon 46, ARAQUANID, FEMALE
+		tr_extra WATER_BUBBLE
+		tr_evs 132 HP, 132 Atk
+		tr_moves AQUA_TAIL, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, CRUNCH, REFLECT
+	tr_mon 47, "Bongo", RILLABOOM @ SITRUS_BERRY, FEMALE
+		tr_extra PUNK_ROCK
+		tr_evs 132 Atk, 132 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, EARTHQUAKE, U_TURN, TAUNT
+	end_trainer
+
+	def_trainer 141, "Lyra" ; Rillaboom, team 3
+	tr_mon 44, SLOWKING, FEMALE
+		tr_extra REGENERATOR
+		tr_evs 132 HP, 132 SAt
+		tr_moves SURF, PSYCHIC_M, FOCUS_BLAST, NASTY_PLOT
+	tr_mon 45, RAICHU, FEMALE
+		tr_extra NO_GUARD
+		tr_evs 132 SAt, 132 Spe
+		tr_moves THUNDERBOLT, FOCUS_BLAST, FLASH_CANNON, NASTY_PLOT
+	tr_mon 45, STEELIX, FEMALE
+		tr_extra SHEER_FORCE
+		tr_evs 132 HP, 132 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 46, SALAZZLE, FEMALE
+		tr_extra CORROSION
+		tr_evs 132 SAt, 132 Spe
+		tr_moves SLUDGE_BOMB, MOONBLAST, DRAGON_PULSE_POLLEN_PUFF, NASTY_PLOT
+	tr_mon 47, "Bongo", RILLABOOM @ SITRUS_BERRY, FEMALE
+		tr_extra PUNK_ROCK
+		tr_evs 132 Atk, 132 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, EARTHQUAKE, U_TURN, TAUNT
+	end_trainer
+
+	def_trainer 142, "Lyra" ; Meowscarada, team 1
+	tr_mon 44, NINETALES, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, DARK_PULSE, NASTY_PLOT
+	tr_mon 45, JOLTEON, FEMALE
+		tr_extra VOLT_ABSORB
+		tr_evs 132 SAt, 132 Spe
+		tr_moves THUNDERBOLT, FLASH_CANNON, STRANGE_STEAM, SING_HYPNOSIS_SPORE
+	tr_mon 45, PIDGEOT, FEMALE
+		tr_extra NO_GUARD
+		tr_evs 132 Atk, 132 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, FOCUS_BLAST, ROOST
+	tr_mon 46, KINGDRA, FEMALE
+		tr_extra SWIFT_SWIM
+		tr_evs 132 SAt, 132 Spe
+		tr_moves AQUA_TAIL, DRAGON_PULSE_POLLEN_PUFF, ICE_BEAM, DRAGON_DANCE
+	tr_mon 47, "Clover", MEOWSCARADA @ SITRUS_BERRY, FEMALE
+		tr_extra PROTEAN
+		tr_evs 132 Atk, 132 Spe
+		tr_moves SEED_BOMB, NIGHT_SLASH, PLAY_ROUGH, LEECH_SEED
+	end_trainer
+
+	def_trainer 143, "Lyra" ; Meowscarada, team 2
+	tr_mon 44, SLOWBRO, FEMALE
+		tr_extra REGENERATOR
+		tr_evs 132 HP, 132 SAt
+		tr_moves SURF, PSYCHIC_M, FOCUS_BLAST, LIGHT_SCREEN
+	tr_mon 45, TALONFLAME, FEMALE
+		tr_extra GALE_WINGS
+		tr_evs 132 Atk, 132 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, ROOST
+	tr_mon 45, CLEFABLE, FEMALE
+		tr_extra MAGIC_GUARD
+		tr_evs 132 HP, 132 SAt
+		tr_moves MOONBLAST, FOCUS_BLAST, FLAMETHROWER, SING_HYPNOSIS_SPORE
+	tr_mon 46, GLISCOR, FEMALE
+		tr_extra HYPER_CUTTER
+		tr_evs 132 Atk, 132 Spe
+		tr_moves AERIAL_ACE, EARTHQUAKE, POISON_JAB, ROOST
+	tr_mon 47, "Clover", MEOWSCARADA @ SITRUS_BERRY, FEMALE
+		tr_extra PROTEAN
+		tr_evs 132 Atk, 132 Spe
+		tr_moves SEED_BOMB, NIGHT_SLASH, PLAY_ROUGH, LEECH_SEED
+	end_trainer
+
+	def_trainer 144, "Lyra" ; Meowscarada, team 3
+	tr_mon 44, ARCANINE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 Atk, 132 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, PLAY_ROUGH, DRAGON_DANCE
+	tr_mon 45, BUTTERFREE, FEMALE
+		tr_extra TINTED_LENS
+		tr_evs 132 HP, 132 SAt
+		tr_moves AIR_SLASH, BUG_BUZZ, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 45, PAWMOT, FEMALE
+		tr_extra VOLT_ABSORB
+		tr_evs 132 Atk, 132 Spe
+		tr_moves CLOSE_COMBAT, WILD_CHARGE, BITE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 46, OCTILLERY, FEMALE
+		tr_extra SUCTION_CUPS
+		tr_evs 132 HP, 132 Atk
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, POWER_WHIP_WOOD_HAMMER, GUNK_SHOT, MOONBLAST
+	tr_mon 47, "Clover", MEOWSCARADA @ SITRUS_BERRY, FEMALE
+		tr_extra PROTEAN
+		tr_evs 132 Atk, 132 Spe
+		tr_moves SEED_BOMB, NIGHT_SLASH, PLAY_ROUGH, LEECH_SEED
+	end_trainer
+
+	def_trainer 145, "Lyra" ; Charizard, team 1
+	tr_mon 44, BELLOSSOM, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 132 HP, 132 SAt
+		tr_moves ENERGY_BALL, MOONBLAST, DRAGON_PULSE_POLLEN_PUFF, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon 45, VAPOREON, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 132 HP, 132 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLASH_CANNON, ICE_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 45, RAICHU, FEMALE
+		tr_extra NO_GUARD
+		tr_evs 132 SAt, 132 Spe
+		tr_moves THUNDERBOLT, FOCUS_BLAST, FLASH_CANNON, NASTY_PLOT
+	tr_mon 46, CLEFABLE, FEMALE
+		tr_extra MAGIC_GUARD
+		tr_evs 132 HP, 132 SAt
+		tr_moves MOONBLAST, FOCUS_BLAST, FLAMETHROWER, SING_HYPNOSIS_SPORE
+	tr_mon 47, "Ember", CHARIZARD @ SITRUS_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves AIR_SLASH, FLAMETHROWER, FOCUS_BLAST, ROOST
+	end_trainer
+
+	def_trainer 146, "Lyra" ; Charizard, team 2
+	tr_mon 44, POLITOED, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 132 HP, 132 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, EARTH_POWER, SING_HYPNOSIS_SPORE
+	tr_mon 45, AMPHAROS, FEMALE
+		tr_extra MOLD_BREAKER
+		tr_evs 132 HP, 132 SAt
+		tr_moves THUNDERBOLT, FOCUS_BLAST, DRAGON_PULSE_POLLEN_PUFF, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 45, FURRET, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 132 Atk, 132 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SHADOW_CLAW, DYNAMICPUNCH, BULK_UP
+	tr_mon 46, EXEGGUTOR, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 132 HP, 132 SAt
+		tr_moves ENERGY_BALL, PSYSHOCK, SLUDGE_BOMB, SING_HYPNOSIS_SPORE
+	tr_mon 47, "Ember", CHARIZARD @ SITRUS_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves AIR_SLASH, FLAMETHROWER, FOCUS_BLAST, ROOST
+	end_trainer
+
+	def_trainer 147, "Lyra" ; Charizard, team 3
+	tr_mon 44, SLOWBRO, FEMALE
+		tr_extra REGENERATOR
+		tr_evs 132 HP, 132 SAt
+		tr_moves SURF, PSYCHIC_M, FOCUS_BLAST, LIGHT_SCREEN
+	tr_mon 45, LUXRAY, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 HP, 132 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 45, BRELOOM, FEMALE
+		tr_extra TECHNICIAN
+		tr_evs 132 HP, 132 Atk
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DRAIN_PUNCH, CUT, SING_HYPNOSIS_SPORE
+	tr_mon 46, GRANBULL, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 HP, 132 Atk
+		tr_moves PLAY_ROUGH, EARTHQUAKE, PSYCHO_CUT, REFLECT
+	tr_mon 47, "Ember", CHARIZARD @ SITRUS_BERRY, FEMALE
+		tr_extra BLAZE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves AIR_SLASH, FLAMETHROWER, FOCUS_BLAST, ROOST
+	end_trainer
+
+	def_trainer 148, "Lyra" ; Hisuian Typhlosion, team 1
+	tr_mon 44, SUNFLORA, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 132 HP, 132 SAt
+		tr_moves ENERGY_BALL, EARTH_POWER, FLAMETHROWER, SING_HYPNOSIS_SPORE
+	tr_mon 45, AZUMARILL, FEMALE
+		tr_extra HUGE_POWER
+		tr_evs 132 HP, 132 SAt
+		tr_moves SURF, MYSTIC_FIRE, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon 45, RAICHU, FEMALE | ALOLAN_FORM
+		tr_extra MOTOR_DRIVE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves PSYCHIC_M, THUNDERBOLT, FOCUS_BLAST, NASTY_PLOT
+	tr_mon 46, FEAROW, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 132 Atk, 132 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, DRILL_RUN, ROOST
+	tr_mon 47, "Cinder", TYPHLOSION @ SITRUS_BERRY, FEMALE | HISUIAN_FORM
+		tr_extra BLAZE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves SHADOW_BALL, FLAMETHROWER, FOCUS_BLAST, WILL_O_WISP
+	end_trainer
+
+	def_trainer 149, "Lyra" ; Hisuian Typhlosion, team 2
+	tr_mon 44, JUMPLUFF, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 132 SAt, 132 Spe
+		tr_moves ENERGY_BALL, AERIAL_ACE, DRAGON_PULSE_POLLEN_PUFF, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 45, QUAGSIRE, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 132 HP, 132 Atk
+		tr_moves WATERFALL, EARTHQUAKE, FOUL_PLAY, FRESH_SNACK_RECOVER
+	tr_mon 45, MAWILE, FEMALE
+		tr_extra HUGE_POWER
+		tr_evs 132 HP, 132 Atk
+		tr_moves IRON_TAIL, DAZZLINGLEAM, CRUNCH, LEER
+	tr_mon 46, JOLTEON, FEMALE
+		tr_extra VOLT_ABSORB
+		tr_evs 132 SAt, 132 Spe
+		tr_moves THUNDERBOLT, FLASH_CANNON, STRANGE_STEAM, SING_HYPNOSIS_SPORE
+	tr_mon 47, "Cinder", TYPHLOSION @ SITRUS_BERRY, FEMALE | HISUIAN_FORM
+		tr_extra BLAZE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves SHADOW_BALL, FLAMETHROWER, FOCUS_BLAST, WILL_O_WISP
+	end_trainer
+
+	def_trainer 150, "Lyra" ; Hisuian Typhlosion, team 3
+	tr_mon 44, POLITOED, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 132 HP, 132 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, EARTH_POWER, SING_HYPNOSIS_SPORE
+	tr_mon 45, STARAPTOR, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 Atk, 132 Spe
+		tr_moves CLOSE_COMBAT, BRAVE_BIRD, ICICLE_CRASH, ROOST
+	tr_mon 45, MIGHTYENA, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 HP, 132 Atk
+		tr_moves CRUNCH, PLAY_ROUGH, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 46, LILLIGANT, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 132 SAt, 132 Spe
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, DAZZLINGLEAM, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon 47, "Cinder", TYPHLOSION @ SITRUS_BERRY, FEMALE | HISUIAN_FORM
+		tr_extra BLAZE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves SHADOW_BALL, FLAMETHROWER, FOCUS_BLAST, WILL_O_WISP
+	end_trainer
+
+	def_trainer 151, "Lyra" ; Blaziken, team 1
+	tr_mon 44, LEAFEON, FEMALE
+		tr_extra LEAF_GUARD
+		tr_evs 132 Atk, 132 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, X_SCISSOR, SWORDS_DANCE
+	tr_mon 45, PIDGEOT, FEMALE
+		tr_extra NO_GUARD
+		tr_evs 132 Atk, 132 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, FOCUS_BLAST, ROOST
+	tr_mon 45, AMPHAROS, FEMALE
+		tr_extra MOLD_BREAKER
+		tr_evs 132 HP, 132 SAt
+		tr_moves THUNDERBOLT, FOCUS_BLAST, DRAGON_PULSE_POLLEN_PUFF, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 46, MILOTIC, FEMALE
+		tr_extra COMPETITIVE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves SURF, DAZZLINGLEAM, DRAGON_PULSE_POLLEN_PUFF, CALM_MIND
+	tr_mon 47, "Nugget", BLAZIKEN @ SITRUS_BERRY, FEMALE
+		tr_extra SPEED_BOOST
+		tr_evs 132 Atk, 132 Spe
+		tr_moves HI_JUMP_KICK, FLARE_BLITZ_WAVE_CRASH, BRAVE_BIRD, BULK_UP
+	end_trainer
+
+	def_trainer 152, "Lyra" ; Blaziken, team 2
+	tr_mon 44, VILEPLUME, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 132 HP, 132 SAt
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, MOONBLAST, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 45, MAWILE, FEMALE
+		tr_extra HUGE_POWER
+		tr_evs 132 HP, 132 Atk
+		tr_moves IRON_TAIL, DAZZLINGLEAM, CRUNCH, LEER
+	tr_mon 45, DONPHAN, FEMALE
+		tr_extra STURDY
+		tr_evs 132 HP, 132 Atk
+		tr_moves EARTHQUAKE, GUNK_SHOT, FOUL_PLAY, CHARM
+	tr_mon 46, MANTINE, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 132 HP, 132 SAt
+		tr_moves SURF, AIR_SLASH, ICE_BEAM, ROOST
+	tr_mon 47, "Nugget", BLAZIKEN @ SITRUS_BERRY, FEMALE
+		tr_extra SPEED_BOOST
+		tr_evs 132 Atk, 132 Spe
+		tr_moves HI_JUMP_KICK, FLARE_BLITZ_WAVE_CRASH, BRAVE_BIRD, BULK_UP
+	end_trainer
+
+	def_trainer 153, "Lyra" ; Blaziken, team 3
+	tr_mon 44, WHIMSICOTT, FEMALE
+		tr_extra PRANKSTER
+		tr_evs 132 SAt, 132 Spe
+		tr_moves ENERGY_BALL, MOONBLAST, HURRICANE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 45, EMOLGA, FEMALE
+		tr_extra MOTOR_DRIVE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves AIR_SLASH, THUNDERBOLT, U_TURN, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 45, STEELIX, FEMALE
+		tr_extra SHEER_FORCE
+		tr_evs 132 HP, 132 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 46, KINGDRA, FEMALE
+		tr_extra SWIFT_SWIM
+		tr_evs 132 SAt, 132 Spe
+		tr_moves AQUA_TAIL, DRAGON_PULSE_POLLEN_PUFF, ICE_BEAM, DRAGON_DANCE
+	tr_mon 47, "Nugget", BLAZIKEN @ SITRUS_BERRY, FEMALE
+		tr_extra SPEED_BOOST
+		tr_evs 132 Atk, 132 Spe
+		tr_moves HI_JUMP_KICK, FLARE_BLITZ_WAVE_CRASH, BRAVE_BIRD, BULK_UP
+	end_trainer
+
+	def_trainer 154, "Lyra" ; Delphox, team 1
+	tr_mon 44, LURANTIS, FEMALE
+		tr_extra LEAF_GUARD
+		tr_evs 132 HP, 132 Atk
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, CLOSE_COMBAT, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 45, SYLVEON, FEMALE
+		tr_extra PIXILATE
+		tr_evs 132 HP, 132 SAt
+		tr_moves MOONBLAST, FLASH_CANNON, PSYSHOCK, SING_HYPNOSIS_SPORE
+	tr_mon 45, PAWMOT, FEMALE
+		tr_extra VOLT_ABSORB
+		tr_evs 132 Atk, 132 Spe
+		tr_moves CLOSE_COMBAT, WILD_CHARGE, BITE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 46, GOLDUCK, FEMALE
+		tr_extra DAMP
+		tr_evs 132 SAt, 132 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, ICE_BEAM, NASTY_PLOT
+	tr_mon 47, "Saffron", DELPHOX @ SITRUS_BERRY, FEMALE
+		tr_extra MAGIC_GUARD
+		tr_evs 132 SAt, 132 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLAMETHROWER, FOCUS_BLAST, CALM_MIND
+	end_trainer
+
+	def_trainer 155, "Lyra" ; Delphox, team 2
+	tr_mon 44, JUMPLUFF, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 132 SAt, 132 Spe
+		tr_moves ENERGY_BALL, AERIAL_ACE, DRAGON_PULSE_POLLEN_PUFF, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 45, SCIZOR, FEMALE
+		tr_extra TECHNICIAN
+		tr_evs 132 HP, 132 Atk
+		tr_moves CUT, X_SCISSOR, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 45, GRANBULL, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 HP, 132 Atk
+		tr_moves PLAY_ROUGH, EARTHQUAKE, PSYCHO_CUT, REFLECT
+	tr_mon 46, LANTURN, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 132 HP, 132 SAt
+		tr_moves SURF, THUNDERBOLT, ICE_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 47, "Saffron", DELPHOX @ SITRUS_BERRY, FEMALE
+		tr_extra MAGIC_GUARD
+		tr_evs 132 SAt, 132 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLAMETHROWER, FOCUS_BLAST, CALM_MIND
+	end_trainer
+
+	def_trainer 156, "Lyra" ; Delphox, team 3
+	tr_mon 44, SUNFLORA, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 132 HP, 132 SAt
+		tr_moves ENERGY_BALL, EARTH_POWER, FLAMETHROWER, SING_HYPNOSIS_SPORE
+	tr_mon 45, NOCTOWL, FEMALE
+		tr_extra TINTED_LENS
+		tr_evs 132 HP, 132 SAt
+		tr_moves AIR_SLASH, HYPER_VOICE, MOONBLAST, SING_HYPNOSIS_SPORE
+	tr_mon 45, TINKATON, FEMALE
+		tr_extra MOLD_BREAKER
+		tr_evs 132 Atk, 132 Spe
+		tr_moves GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, PLAY_ROUGH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 46, ARAQUANID, FEMALE
+		tr_extra WATER_BUBBLE
+		tr_evs 132 HP, 132 Atk
+		tr_moves AQUA_TAIL, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, CRUNCH, REFLECT
+	tr_mon 47, "Saffron", DELPHOX @ SITRUS_BERRY, FEMALE
+		tr_extra MAGIC_GUARD
+		tr_evs 132 SAt, 132 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLAMETHROWER, FOCUS_BLAST, CALM_MIND
+	end_trainer
+
+	def_trainer 157, "Lyra" ; Incineroar, team 1
+	tr_mon 44, SEAKING, FEMALE
+		tr_extra LIGHTNING_ROD
+		tr_evs 132 HP, 132 Atk
+		tr_moves WATERFALL, POWER_WHIP_WOOD_HAMMER, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, AGILITY_ROCK_POLISH
+	tr_mon 45, BUTTERFREE, FEMALE
+		tr_extra TINTED_LENS
+		tr_evs 132 HP, 132 SAt
+		tr_moves AIR_SLASH, BUG_BUZZ, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 45, CLEFABLE, FEMALE
+		tr_extra MAGIC_GUARD
+		tr_evs 132 HP, 132 SAt
+		tr_moves MOONBLAST, FOCUS_BLAST, FLAMETHROWER, SING_HYPNOSIS_SPORE
+	tr_mon 46, EXEGGUTOR, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 132 HP, 132 SAt
+		tr_moves ENERGY_BALL, PSYSHOCK, SLUDGE_BOMB, SING_HYPNOSIS_SPORE
+	tr_mon 47, "Smokey", INCINEROAR @ SITRUS_BERRY, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 HP, 132 Atk
+		tr_moves BITE, FLARE_BLITZ_WAVE_CRASH, EARTHQUAKE, BULK_UP
+	end_trainer
+
+	def_trainer 158, "Lyra" ; Incineroar, team 2
+	tr_mon 44, ARBOLIVA, FEMALE
+		tr_extra EARLY_BIRD
+		tr_evs 132 HP, 132 SAt
+		tr_moves ENERGY_BALL, HYPER_VOICE, DAZZLINGLEAM, HEALINGLIGHT
+	tr_mon 45, TOGEKISS, FEMALE
+		tr_extra SERENE_GRACE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves HURRICANE, DAZZLINGLEAM, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon 45, AMPHAROS, FEMALE
+		tr_extra MOLD_BREAKER
+		tr_evs 132 HP, 132 SAt
+		tr_moves THUNDERBOLT, FOCUS_BLAST, DRAGON_PULSE_POLLEN_PUFF, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 46, CORSOLA, FEMALE
+		tr_extra REGENERATOR
+		tr_evs 132 HP, 132 SAt
+		tr_moves POWER_GEM, HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, FRESH_SNACK_RECOVER
+	tr_mon 47, "Smokey", INCINEROAR @ SITRUS_BERRY, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 HP, 132 Atk
+		tr_moves BITE, FLARE_BLITZ_WAVE_CRASH, EARTHQUAKE, BULK_UP
+	end_trainer
+
+	def_trainer 159, "Lyra" ; Incineroar, team 3
+	tr_mon 44, VILEPLUME, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 132 HP, 132 SAt
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, MOONBLAST, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 45, RAPIDASH, FEMALE | GALARIAN_FORM
+		tr_extra RUN_AWAY
+		tr_evs 132 Atk, 132 Spe
+		tr_moves PSYCHO_CUT, PLAY_ROUGH, POWER_WHIP_WOOD_HAMMER, SING_HYPNOSIS_SPORE
+	tr_mon 45, SANDSLASH, FEMALE
+		tr_extra SAND_VEIL
+		tr_evs 132 HP, 132 Atk
+		tr_moves EARTHQUAKE, SHADOW_CLAW, X_SCISSOR, SWORDS_DANCE
+	tr_mon 46, DEWGONG, FEMALE
+		tr_extra THICK_FAT
+		tr_evs 132 HP, 132 SAt
+		tr_moves ICE_BEAM, AQUA_TAIL, SIGNAL_BEAM, GROWL
+	tr_mon 47, "Smokey", INCINEROAR @ SITRUS_BERRY, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 HP, 132 Atk
+		tr_moves BITE, FLARE_BLITZ_WAVE_CRASH, EARTHQUAKE, BULK_UP
+	end_trainer
+
+	def_trainer 160, "Lyra" ; Skeledirge, team 1
+	tr_mon 44, VAPOREON, FEMALE
+		tr_extra WATER_ABSORB
+		tr_evs 132 HP, 132 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLASH_CANNON, ICE_BEAM, SING_HYPNOSIS_SPORE
+	tr_mon 45, URSARING, FEMALE
+		tr_extra GUTS
+		tr_evs 132 HP, 132 Atk
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, EARTHQUAKE, GUNK_SHOT, HONE_CLAWS
+	tr_mon 45, HATTERENE, FEMALE
+		tr_extra MAGIC_BOUNCE
+		tr_evs 132 HP, 132 SAt
+		tr_moves PSYCHIC_M, MOONBLAST, ENERGY_BALL, CALM_MIND
+	tr_mon 46, APPLETUN, FEMALE
+		tr_extra THICK_FAT
+		tr_evs 132 HP, 132 SAt
+		tr_moves EARTH_POWER, DRAGON_PULSE_POLLEN_PUFF, EARTHQUAKE, TOXIC
+	tr_mon 47, "Pepper", SKELEDIRGE @ SITRUS_BERRY, FEMALE
+		tr_extra UNAWARE
+		tr_evs 132 HP, 132 SAt
+		tr_moves SHADOW_BALL, MOONBLAST, SCALD, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 161, "Lyra" ; Skeledirge, team 2
+	tr_mon 44, BELLOSSOM, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 132 HP, 132 SAt
+		tr_moves ENERGY_BALL, MOONBLAST, DRAGON_PULSE_POLLEN_PUFF, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon 45, LUXRAY, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 HP, 132 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 45, ALTARIA, FEMALE
+		tr_extra FLUFFY
+		tr_evs 132 SAt, 132 Spe
+		tr_moves DRAGON_PULSE_POLLEN_PUFF, MOONBLAST, EARTHQUAKE, SING_HYPNOSIS_SPORE
+	tr_mon 46, OCTILLERY, FEMALE
+		tr_extra SUCTION_CUPS
+		tr_evs 132 HP, 132 Atk
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, POWER_WHIP_WOOD_HAMMER, GUNK_SHOT, MOONBLAST
+	tr_mon 47, "Pepper", SKELEDIRGE @ SITRUS_BERRY, FEMALE
+		tr_extra UNAWARE
+		tr_evs 132 HP, 132 SAt
+		tr_moves SHADOW_BALL, MOONBLAST, SCALD, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 162, "Lyra" ; Skeledirge, team 3
+	tr_mon 44, NOCTOWL, FEMALE
+		tr_extra TINTED_LENS
+		tr_evs 132 HP, 132 SAt
+		tr_moves AIR_SLASH, HYPER_VOICE, MOONBLAST, SING_HYPNOSIS_SPORE
+	tr_mon 45, BRELOOM, FEMALE
+		tr_extra TECHNICIAN
+		tr_evs 132 HP, 132 Atk
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DRAIN_PUNCH, CUT, SING_HYPNOSIS_SPORE
+	tr_mon 45, GRANBULL, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 HP, 132 Atk
+		tr_moves PLAY_ROUGH, EARTHQUAKE, PSYCHO_CUT, REFLECT
+	tr_mon 46, CLOYSTER, FEMALE
+		tr_extra SHELL_ARMOR
+		tr_evs 132 HP, 132 SAt
+		tr_moves ICE_BEAM, HYDRO_PUMP_ARMOR_CANNON, DOUBLE_SLAP_PIN_MISSILE, SHELL_SMASH
+	tr_mon 47, "Pepper", SKELEDIRGE @ SITRUS_BERRY, FEMALE
+		tr_extra UNAWARE
+		tr_evs 132 HP, 132 SAt
+		tr_moves SHADOW_BALL, MOONBLAST, SCALD, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 163, "Lyra" ; Blastoise, team 1
+	tr_mon 44, SUNFLORA, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 132 HP, 132 SAt
+		tr_moves ENERGY_BALL, EARTH_POWER, FLAMETHROWER, SING_HYPNOSIS_SPORE
+	tr_mon 45, PIDGEOT, FEMALE
+		tr_extra NO_GUARD
+		tr_evs 132 Atk, 132 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, FOCUS_BLAST, ROOST
+	tr_mon 45, RAICHU, FEMALE
+		tr_extra NO_GUARD
+		tr_evs 132 SAt, 132 Spe
+		tr_moves THUNDERBOLT, FOCUS_BLAST, FLASH_CANNON, NASTY_PLOT
+	tr_mon 46, RAPIDASH, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 132 Atk, 132 Spe
+		tr_moves ICICLE_CRASH, PLAY_ROUGH, POWER_WHIP_WOOD_HAMMER, SING_HYPNOSIS_SPORE
+	tr_mon 47, "Bubbles", BLASTOISE @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 132 HP, 132 Atk
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, EARTHQUAKE, SHELL_SMASH
+	end_trainer
+
+	def_trainer 164, "Lyra" ; Blastoise, team 2
+	tr_mon 44, LEAFEON, FEMALE
+		tr_extra LEAF_GUARD
+		tr_evs 132 Atk, 132 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, X_SCISSOR, SWORDS_DANCE
+	tr_mon 45, MISMAGIUS, FEMALE
+		tr_extra LEVITATE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves SHADOW_BALL, ENERGY_BALL, POWER_GEM, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 45, GLISCOR, FEMALE
+		tr_extra HYPER_CUTTER
+		tr_evs 132 Atk, 132 Spe
+		tr_moves AERIAL_ACE, EARTHQUAKE, POISON_JAB, ROOST
+	tr_mon 46, MAGMORTAR, FEMALE
+		tr_extra FLAME_BODY
+		tr_evs 132 SAt, 132 Spe
+		tr_moves MOONBLAST, FOCUS_BLAST, FLASH_CANNON, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 47, "Bubbles", BLASTOISE @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 132 HP, 132 Atk
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, EARTHQUAKE, SHELL_SMASH
+	end_trainer
+
+	def_trainer 165, "Lyra" ; Blastoise, team 3
+	tr_mon 44, WHIMSICOTT, FEMALE
+		tr_extra PRANKSTER
+		tr_evs 132 SAt, 132 Spe
+		tr_moves ENERGY_BALL, MOONBLAST, HURRICANE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 45, ESPATHRA, FEMALE
+		tr_extra SPEED_BOOST
+		tr_evs 132 SAt, 132 Spe
+		tr_moves FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, ENERGY_BALL, DARK_PULSE, ROOST
+	tr_mon 45, LYCANROC, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 132 Atk, 132 Spe
+		tr_moves ROCK_SLIDE, PSYCHO_CUT, CRUNCH, HONE_CLAWS
+	tr_mon 46, CAMERUPT, FEMALE
+		tr_extra SOLID_ROCK
+		tr_evs 132 HP, 132 Atk
+		tr_moves EARTHQUAKE, MOONBLAST, FOUL_PLAY, GROWL
+	tr_mon 47, "Bubbles", BLASTOISE @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 132 HP, 132 Atk
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, EARTHQUAKE, SHELL_SMASH
+	end_trainer
+
+	def_trainer 166, "Lyra" ; Feraligatr, team 1
+	tr_mon 44, BELLOSSOM, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 132 HP, 132 SAt
+		tr_moves ENERGY_BALL, MOONBLAST, DRAGON_PULSE_POLLEN_PUFF, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon 45, ARCANINE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 Atk, 132 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, PLAY_ROUGH, DRAGON_DANCE
+	tr_mon 45, AMPHAROS, FEMALE
+		tr_extra MOLD_BREAKER
+		tr_evs 132 HP, 132 SAt
+		tr_moves THUNDERBOLT, FOCUS_BLAST, DRAGON_PULSE_POLLEN_PUFF, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 46, FEAROW, FEMALE
+		tr_extra KEEN_EYE
+		tr_evs 132 Atk, 132 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, DRILL_RUN, ROOST
 	tr_mon 47, "Toto", FERALIGATR @ SITRUS_BERRY, FEMALE
-		tr_evs 252 Atk, 12 Spe
-		tr_moves CRUNCH, METAL_CLAW, WATERFALL, ICE_PUNCH_ICE_FANG
+		tr_extra SHEER_FORCE
+		tr_evs 132 HP, 132 Atk
+		tr_moves AQUA_TAIL, EARTHQUAKE, PSYCHO_CUT, HONE_CLAWS
+	end_trainer
+
+	def_trainer 167, "Lyra" ; Feraligatr, team 2
+	tr_mon 44, JUMPLUFF, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 132 SAt, 132 Spe
+		tr_moves ENERGY_BALL, AERIAL_ACE, DRAGON_PULSE_POLLEN_PUFF, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 45, FLAREON, FEMALE
+		tr_extra GUTS
+		tr_evs 132 HP, 132 SAt
+		tr_moves FLARE_BLITZ_WAVE_CRASH, FLASH_CANNON, STRANGE_STEAM, SING_HYPNOSIS_SPORE
+	tr_mon 45, BUTTERFREE, FEMALE
+		tr_extra TINTED_LENS
+		tr_evs 132 HP, 132 SAt
+		tr_moves AIR_SLASH, BUG_BUZZ, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 46, SNORLAX, FEMALE
+		tr_extra THICK_FAT
+		tr_evs 132 HP, 132 Atk
+		tr_moves BODY_SLAM, EARTHQUAKE, FOUL_PLAY, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 47, "Toto", FERALIGATR @ SITRUS_BERRY, FEMALE
+		tr_extra SHEER_FORCE
+		tr_evs 132 HP, 132 Atk
+		tr_moves AQUA_TAIL, EARTHQUAKE, PSYCHO_CUT, HONE_CLAWS
+	end_trainer
+
+	def_trainer 168, "Lyra" ; Feraligatr, team 3
+	tr_mon 44, HOUNDOOM, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 45, TOGEKISS, FEMALE
+		tr_extra SERENE_GRACE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves HURRICANE, DAZZLINGLEAM, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon 45, BRELOOM, FEMALE
+		tr_extra TECHNICIAN
+		tr_evs 132 HP, 132 Atk
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DRAIN_PUNCH, CUT, SING_HYPNOSIS_SPORE
+	tr_mon 46, NIDOQUEEN, FEMALE
+		tr_extra SHEER_FORCE
+		tr_evs 132 HP, 132 Atk
+		tr_moves POISON_JAB, EARTHQUAKE, CLOSE_COMBAT, HONE_CLAWS
+	tr_mon 47, "Toto", FERALIGATR @ SITRUS_BERRY, FEMALE
+		tr_extra SHEER_FORCE
+		tr_evs 132 HP, 132 Atk
+		tr_moves AQUA_TAIL, EARTHQUAKE, PSYCHO_CUT, HONE_CLAWS
+	end_trainer
+
+	def_trainer 169, "Lyra" ; Swampert, team 1
+	tr_mon 44, NINETALES, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, DARK_PULSE, NASTY_PLOT
+	tr_mon 45, NOCTOWL, FEMALE
+		tr_extra TINTED_LENS
+		tr_evs 132 HP, 132 SAt
+		tr_moves AIR_SLASH, HYPER_VOICE, MOONBLAST, SING_HYPNOSIS_SPORE
+	tr_mon 45, JOLTEON, FEMALE
+		tr_extra VOLT_ABSORB
+		tr_evs 132 SAt, 132 Spe
+		tr_moves THUNDERBOLT, FLASH_CANNON, STRANGE_STEAM, SING_HYPNOSIS_SPORE
+	tr_mon 46, BRELOOM, FEMALE
+		tr_extra TECHNICIAN
+		tr_evs 132 HP, 132 Atk
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DRAIN_PUNCH, CUT, SING_HYPNOSIS_SPORE
+	tr_mon 47, "Puddle", SWAMPERT @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 132 HP, 132 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, EARTHQUAKE, FOUL_PLAY, GROWL
+	end_trainer
+
+	def_trainer 170, "Lyra" ; Swampert, team 2
+	tr_mon 44, FURRET, FEMALE
+		tr_extra ADAPTABILITY
+		tr_evs 132 Atk, 132 Spe
+		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SHADOW_CLAW, DYNAMICPUNCH, BULK_UP
+	tr_mon 45, MAWILE, FEMALE
+		tr_extra HUGE_POWER
+		tr_evs 132 HP, 132 Atk
+		tr_moves IRON_TAIL, DAZZLINGLEAM, CRUNCH, LEER
+	tr_mon 45, ALTARIA, FEMALE
+		tr_extra FLUFFY
+		tr_evs 132 SAt, 132 Spe
+		tr_moves DRAGON_PULSE_POLLEN_PUFF, MOONBLAST, EARTHQUAKE, SING_HYPNOSIS_SPORE
+	tr_mon 46, SALAZZLE, FEMALE
+		tr_extra CORROSION
+		tr_evs 132 SAt, 132 Spe
+		tr_moves SLUDGE_BOMB, MOONBLAST, DRAGON_PULSE_POLLEN_PUFF, NASTY_PLOT
+	tr_mon 47, "Puddle", SWAMPERT @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 132 HP, 132 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, EARTHQUAKE, FOUL_PLAY, GROWL
+	end_trainer
+
+	def_trainer 171, "Lyra" ; Swampert, team 3
+	tr_mon 44, EXEGGUTOR, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 132 HP, 132 SAt
+		tr_moves ENERGY_BALL, PSYSHOCK, SLUDGE_BOMB, SING_HYPNOSIS_SPORE
+	tr_mon 45, BEWEAR, FEMALE
+		tr_extra FLUFFY
+		tr_evs 132 HP, 132 Atk
+		tr_moves FOUL_PLAY, DOUBLE_EDGE, EARTHQUAKE, LEER
+	tr_mon 45, GRANBULL, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 HP, 132 Atk
+		tr_moves PLAY_ROUGH, EARTHQUAKE, PSYCHO_CUT, REFLECT
+	tr_mon 46, MAGCARGO, FEMALE
+		tr_extra MAGMA_ARMOR
+		tr_evs 132 HP, 132 SAt
+		tr_moves ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, MOONBLAST, SCALD, SHELL_SMASH
+	tr_mon 47, "Puddle", SWAMPERT @ SITRUS_BERRY, FEMALE
+		tr_extra TORRENT
+		tr_evs 132 HP, 132 Atk
+		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, EARTHQUAKE, FOUL_PLAY, GROWL
+	end_trainer
+
+	def_trainer 172, "Lyra" ; Samurott, team 1
+	tr_mon 44, TALONFLAME, FEMALE
+		tr_extra GALE_WINGS
+		tr_evs 132 Atk, 132 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, ROOST
+	tr_mon 45, SYLVEON, FEMALE
+		tr_extra PIXILATE
+		tr_evs 132 HP, 132 SAt
+		tr_moves MOONBLAST, FLASH_CANNON, PSYSHOCK, SING_HYPNOSIS_SPORE
+	tr_mon 45, DONPHAN, FEMALE
+		tr_extra STURDY
+		tr_evs 132 HP, 132 Atk
+		tr_moves EARTHQUAKE, GUNK_SHOT, FOUL_PLAY, CHARM
+	tr_mon 46, LILLIGANT, FEMALE | HISUIAN_FORM
+		tr_extra CHLOROPHYLL
+		tr_evs 132 Atk, 132 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, CLOSE_COMBAT, AERIAL_ACE, SWORDS_DANCE
+	tr_mon 47, "Pearl", SAMUROTT @ SITRUS_BERRY, FEMALE
+		tr_extra SHARPNESS
+		tr_evs 132 HP, 132 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, SHADOW_CLAW, TAUNT
+	end_trainer
+
+	def_trainer 173, "Lyra" ; Samurott, team 2
+	tr_mon 44, ARCANINE, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 Atk, 132 Spe
+		tr_moves FLAMETHROWER, CLOSE_COMBAT, PLAY_ROUGH, DRAGON_DANCE
+	tr_mon 45, RAICHU, FEMALE | ALOLAN_FORM
+		tr_extra MOTOR_DRIVE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves PSYCHIC_M, THUNDERBOLT, FOCUS_BLAST, NASTY_PLOT
+	tr_mon 45, SCIZOR, FEMALE
+		tr_extra TECHNICIAN
+		tr_evs 132 HP, 132 Atk
+		tr_moves CUT, X_SCISSOR, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 46, PARASECT, FEMALE
+		tr_extra EFFECT_SPORE
+		tr_evs 132 HP, 132 Atk
+		tr_moves ENERGY_BALL, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, POISON_JAB, SING_HYPNOSIS_SPORE
+	tr_mon 47, "Pearl", SAMUROTT @ SITRUS_BERRY, FEMALE
+		tr_extra SHARPNESS
+		tr_evs 132 HP, 132 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, SHADOW_CLAW, TAUNT
+	end_trainer
+
+	def_trainer 174, "Lyra" ; Samurott, team 3
+	tr_mon 44, ARBOLIVA, FEMALE
+		tr_extra EARLY_BIRD
+		tr_evs 132 HP, 132 SAt
+		tr_moves ENERGY_BALL, HYPER_VOICE, DAZZLINGLEAM, HEALINGLIGHT
+	tr_mon 45, HOUNDOOM, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves DARK_PULSE, FLAMETHROWER, SLUDGE_BOMB, TAUNT
+	tr_mon 45, LUCARIO, FEMALE
+		tr_extra INNER_FOCUS
+		tr_evs 132 Atk, 132 Spe
+		tr_moves IRON_TAIL, FOCUS_BLAST, EARTHQUAKE, CALM_MIND
+	tr_mon 46, ESPATHRA, FEMALE
+		tr_extra SPEED_BOOST
+		tr_evs 132 SAt, 132 Spe
+		tr_moves FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, ENERGY_BALL, DARK_PULSE, ROOST
+	tr_mon 47, "Pearl", SAMUROTT @ SITRUS_BERRY, FEMALE
+		tr_extra SHARPNESS
+		tr_evs 132 HP, 132 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, SHADOW_CLAW, TAUNT
+	end_trainer
+
+	def_trainer 175, "Lyra" ; Greninja, team 1
+	tr_mon 44, BUTTERFREE, FEMALE
+		tr_extra TINTED_LENS
+		tr_evs 132 HP, 132 SAt
+		tr_moves AIR_SLASH, BUG_BUZZ, ENERGY_BALL, SING_HYPNOSIS_SPORE
+	tr_mon 45, CLEFABLE, FEMALE
+		tr_extra MAGIC_GUARD
+		tr_evs 132 HP, 132 SAt
+		tr_moves MOONBLAST, FOCUS_BLAST, FLAMETHROWER, SING_HYPNOSIS_SPORE
+	tr_mon 45, PAWMOT, FEMALE
+		tr_extra VOLT_ABSORB
+		tr_evs 132 Atk, 132 Spe
+		tr_moves CLOSE_COMBAT, WILD_CHARGE, BITE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 46, RAPIDASH, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 132 Atk, 132 Spe
+		tr_moves ICICLE_CRASH, PLAY_ROUGH, POWER_WHIP_WOOD_HAMMER, SING_HYPNOSIS_SPORE
+	tr_mon 47, "Ribbit", GRENINJA @ SITRUS_BERRY, FEMALE
+		tr_extra PROTEAN
+		tr_evs 132 SAt, 132 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, DARK_PULSE, ICE_BEAM, SPIKES
+	end_trainer
+
+	def_trainer 176, "Lyra" ; Greninja, team 2
+	tr_mon 44, VILEPLUME, FEMALE
+		tr_extra CHLOROPHYLL
+		tr_evs 132 HP, 132 SAt
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, MOONBLAST, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 45, EMOLGA, FEMALE
+		tr_extra MOTOR_DRIVE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves AIR_SLASH, THUNDERBOLT, U_TURN, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 45, STEELIX, FEMALE
+		tr_extra SHEER_FORCE
+		tr_evs 132 HP, 132 Atk
+		tr_moves IRON_TAIL, EARTHQUAKE, FOUL_PLAY, AGILITY_ROCK_POLISH
+	tr_mon 46, ARCANINE, FEMALE | HISUIAN_FORM
+		tr_extra INTIMIDATE
+		tr_evs 132 Atk, 132 Spe
+		tr_moves ROCK_SLIDE, FIRE_PUNCH_FIRE_FANG, CLOSE_COMBAT, BULK_UP
+	tr_mon 47, "Ribbit", GRENINJA @ SITRUS_BERRY, FEMALE
+		tr_extra PROTEAN
+		tr_evs 132 SAt, 132 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, DARK_PULSE, ICE_BEAM, SPIKES
+	end_trainer
+
+	def_trainer 177, "Lyra" ; Greninja, team 3
+	tr_mon 44, STARAPTOR, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 Atk, 132 Spe
+		tr_moves CLOSE_COMBAT, BRAVE_BIRD, ICICLE_CRASH, ROOST
+	tr_mon 45, PARASECT, FEMALE
+		tr_extra EFFECT_SPORE
+		tr_evs 132 HP, 132 Atk
+		tr_moves ENERGY_BALL, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, POISON_JAB, SING_HYPNOSIS_SPORE
+	tr_mon 45, GRANBULL, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 HP, 132 Atk
+		tr_moves PLAY_ROUGH, EARTHQUAKE, PSYCHO_CUT, REFLECT
+	tr_mon 46, MAGCARGO, FEMALE
+		tr_extra MAGMA_ARMOR
+		tr_evs 132 HP, 132 SAt
+		tr_moves ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, MOONBLAST, SCALD, SHELL_SMASH
+	tr_mon 47, "Ribbit", GRENINJA @ SITRUS_BERRY, FEMALE
+		tr_extra PROTEAN
+		tr_evs 132 SAt, 132 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, DARK_PULSE, ICE_BEAM, SPIKES
+	end_trainer
+
+	def_trainer 178, "Lyra" ; Primarina, team 1
+	tr_mon 44, LURANTIS, FEMALE
+		tr_extra LEAF_GUARD
+		tr_evs 132 HP, 132 Atk
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, CLOSE_COMBAT, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
+	tr_mon 45, NINETALES, FEMALE
+		tr_extra FLASH_FIRE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, DARK_PULSE, NASTY_PLOT
+	tr_mon 45, AMPHAROS, FEMALE
+		tr_extra MOLD_BREAKER
+		tr_evs 132 HP, 132 SAt
+		tr_moves THUNDERBOLT, FOCUS_BLAST, DRAGON_PULSE_POLLEN_PUFF, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 46, ESPEON, FEMALE
+		tr_extra MAGIC_BOUNCE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves PSYCHIC_M, FLASH_CANNON, POWER_GEM, SING_HYPNOSIS_SPORE
+	tr_mon 47, "Splash", PRIMARINA @ SITRUS_BERRY, FEMALE
+		tr_extra PIXILATE
+		tr_evs 132 HP, 132 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MOONBLAST, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 179, "Lyra" ; Primarina, team 2
+	tr_mon 44, TALONFLAME, FEMALE
+		tr_extra GALE_WINGS
+		tr_evs 132 Atk, 132 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, ROOST
+	tr_mon 45, LUXRAY, FEMALE
+		tr_extra INTIMIDATE
+		tr_evs 132 HP, 132 Atk
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon 45, TINKATON, FEMALE
+		tr_extra MOLD_BREAKER
+		tr_evs 132 Atk, 132 Spe
+		tr_moves GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, PLAY_ROUGH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
+	tr_mon 46, TREVENANT, FEMALE
+		tr_extra NATURAL_CURE
+		tr_evs 132 HP, 132 Atk
+		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SHADOW_CLAW, EARTHQUAKE, WILL_O_WISP
+	tr_mon 47, "Splash", PRIMARINA @ SITRUS_BERRY, FEMALE
+		tr_extra PIXILATE
+		tr_evs 132 HP, 132 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MOONBLAST, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 180, "Lyra" ; Primarina, team 3
+	tr_mon 44, ARBOLIVA, FEMALE
+		tr_extra EARLY_BIRD
+		tr_evs 132 HP, 132 SAt
+		tr_moves ENERGY_BALL, HYPER_VOICE, DAZZLINGLEAM, HEALINGLIGHT
+	tr_mon 45, VIVILLON, FEMALE
+		tr_extra TINTED_LENS
+		tr_evs 132 SAt, 132 Spe
+		tr_moves HURRICANE, BUG_BUZZ, ENERGY_BALL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon 45, MEOWSTIC, FEMALE | MEOWSTIC_FEMALE_FORM
+		tr_extra KEEN_EYE
+		tr_evs 132 SAt, 132 Spe
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ENERGY_BALL, NASTY_PLOT
+	tr_mon 46, ARMAROUGE, FEMALE
+		tr_extra FLAME_BODY
+		tr_evs 132 HP, 132 SAt
+		tr_moves PSYSHOCK, FLAMETHROWER, FOCUS_BLAST, CALM_MIND
+	tr_mon 47, "Splash", PRIMARINA @ SITRUS_BERRY, FEMALE
+		tr_extra PIXILATE
+		tr_evs 132 HP, 132 SAt
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MOONBLAST, FOCUS_BLAST, SING_HYPNOSIS_SPORE
 	end_trainer
 
 
@@ -5637,93 +12895,1466 @@ SECTION "Lyra2Group", ROMX
 Lyra2Group:
 
 	def_trainer_class LYRA2
-	def_trainer 1, "Lyra"
-	tr_mon LEVEL_FROM_BADGES + 16, PIDGEOT @ SHARP_BEAK, FEMALE
-		tr_extra NO_GUARD, SPE_UP_ATK_DOWN
-		tr_evs 4 Def, 252 Spe, 252 SAt
-		tr_moves HURRICANE, FOCUS_BLAST, U_TURN, ROOST
-	tr_mon LEVEL_FROM_BADGES + 19, FARIGIRAF @ SITRUS_BERRY, FEMALE
-		tr_extra CUD_CHEW, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves PSYCHIC_M, DARK_PULSE, NASTY_PLOT, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon LEVEL_FROM_BADGES + 16, NINETALES @ CHARCOAL, FEMALE
-		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
-		tr_evs 4 Def, 252 Spe, 252 SAt
-		tr_moves EXTRASENSORY, FIRE_BLAST, HEX, WILL_O_WISP
-	tr_mon LEVEL_FROM_BADGES + 18, AZUMARILL @ SITRUS_BERRY, FEMALE
-		tr_extra HUGE_POWER, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 252 Atk, 4 SDf
-		tr_moves PLAY_ROUGH, BELLY_DRUM, AQUA_JET, ICE_PUNCH_ICE_FANG
-	tr_mon LEVEL_FROM_BADGES + 19, AMPHAROS @ ASSAULT_VEST, FEMALE
-		tr_extra MOLD_BREAKER, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 252 SAt, 4 SDf
-		tr_moves VOLT_SWITCH, HYPER_BEAM, DRAGON_PULSE_POLLEN_PUFF, POWER_GEM
-	tr_mon LEVEL_FROM_BADGES + 20, "Chicory", MEGANIUM @ LEFTOVERS, FEMALE
-		tr_extra MEGA_SOL, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves SOLAR_BEAM, MOONBLAST, EARTH_POWER, GROWTH_WORK_UP
-	end_trainer
+; NUM_RIVAL_TEAMS teams for every starter in TypeStarterMons, see GetRivalPartyID
 
-	def_trainer 2, "Lyra"
-	tr_mon LEVEL_FROM_BADGES + 16, FEAROW @ SHARP_BEAK, FEMALE
-		tr_extra KEEN_EYE, ATK_UP_SATK_DOWN
-		tr_evs 4 Def, 252 Spe, 252 Atk
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, STEEL_WING_PSYSHIELD_BASH, DOUBLE_EDGE, ROOST
-	tr_mon LEVEL_FROM_BADGES + 19, NINETALES @ EXPERT_BELT, FEMALE | ALOLAN_FORM
-		tr_extra SNOW_CLOAK, SATK_UP_ATK_DOWN
-		tr_evs 4 Def, 252 Spe, 252 SAt
-		tr_moves ICE_BEAM, DAZZLINGLEAM, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, SING_HYPNOSIS_SPORE
-	tr_mon LEVEL_FROM_BADGES + 16, SUNFLORA @ HEAT_ROCK, FEMALE
-		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
-		tr_evs 4 Def, 252 Spe, 252 SAt
-		tr_moves SOLAR_BEAM, FLAMETHROWER, EARTH_POWER, SUNNY_DAY
-	tr_mon LEVEL_FROM_BADGES + 18, AZUMARILL @ WHITE_HERB, FEMALE
-		tr_extra HUGE_POWER, ATK_UP_SATK_DOWN
-		tr_evs 252 HP, 252 Atk, 4 SDf
-		tr_moves AQUA_TAIL, AQUA_JET, PLAY_ROUGH, CLOSE_COMBAT
-	tr_mon LEVEL_FROM_BADGES + 19, RAICHU @ EXPERT_BELT, FEMALE | ALOLAN_FORM
-		tr_extra STATIC, SATK_UP_ATK_DOWN
-		tr_evs 4 Def, 252 Spe, 252 SAt
-		tr_moves PSYCHIC_M, CALM_MIND, THUNDERBOLT, SURF
-	tr_mon LEVEL_FROM_BADGES + 20, "Cinder", TYPHLOSION @ CHARCOAL, FEMALE | HISUIAN_FORM
-if DEF(FAITHFUL)
-		tr_extra BLAZE, SATK_UP_ATK_DOWN
-else
-		tr_extra FLAME_BODY, SATK_UP_ATK_DOWN
-endc
-		tr_evs 4 SDf, 252 Spe, 252 SAt
-		tr_moves FIRE_BLAST, SHADOW_BALL, EARTH_POWER, WILL_O_WISP
-	end_trainer
+; Indigo Plateau
 
-	def_trainer 3, "Lyra"
-	tr_mon LEVEL_FROM_BADGES + 16, FEAROW @ SHARP_BEAK, FEMALE
-		tr_extra KEEN_EYE, ATK_UP_SATK_DOWN
-		tr_evs 4 Def, 252 Spe, 252 Atk
-		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, STEEL_WING_PSYSHIELD_BASH, DOUBLE_EDGE, FOCUS_ENERGY
-	tr_mon LEVEL_FROM_BADGES + 19, FARIGIRAF @ SITRUS_BERRY, FEMALE
-		tr_extra CUD_CHEW, SATK_UP_ATK_DOWN
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves PSYCHIC_M, DARK_PULSE, NASTY_PLOT, BATON_PASS
-	tr_mon LEVEL_FROM_BADGES + 16, BELLOSSOM @ LEFTOVERS, FEMALE
-if DEF(FAITHFUL)
-		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
-else
-		tr_extra OWN_TEMPO, SATK_UP_ATK_DOWN
-endc
-		tr_evs 252 HP, 4 Def, 252 SAt
-		tr_moves GIGA_DRAIN_PARABOLIC_CHARGE, MOONBLAST, SLEEP_POWDER, LEECH_SEED
-	tr_mon LEVEL_FROM_BADGES + 18, ARCANINE @ EXPERT_BELT, FEMALE
+	def_trainer 1, "Lyra" ; Venusaur, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, QUAGSIRE @ MYSTIC_WATER, FEMALE
+		tr_extra WATER_ABSORB, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves AQUA_TAIL, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 18, ARCANINE @ LIFE_ORB, FEMALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 16, PIDGEOT @ EXPERT_BELT, FEMALE
+		tr_extra NO_GUARD, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves BRAVE_BIRD, DOUBLE_EDGE, CLOSE_COMBAT, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, GRANBULL @ FAIRYFEATHER, FEMALE
 		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
-		tr_evs 4 Def, 252 Spe, 252 Atk
-		tr_moves FLARE_BLITZ_WAVE_CRASH, EXTREMESPEED, CRUNCH, WILD_CHARGE
-	tr_mon LEVEL_FROM_BADGES + 19, AMPHAROS @ ASSAULT_VEST, FEMALE
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves PLAY_ROUGH, CLOSE_COMBAT, WILD_CHARGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, MAMOSWINE @ NEVERMELTICE, FEMALE
+		tr_extra THICK_FAT, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves ICICLE_CRASH, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 20, "Sprout", VENUSAUR @ LEFTOVERS, FEMALE
+		tr_extra THICK_FAT, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, TOXIC
+	end_trainer
+
+	def_trainer 2, "Lyra" ; Venusaur, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, NINETALES @ LIFE_ORB, FEMALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, DARK_PULSE, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 18, UMBREON @ ROCKY_HELMET, FEMALE
+		tr_extra INNER_FOCUS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves FOUL_PLAY, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, FLASH_CANNON, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, FURRET @ EXPERT_BELT, FEMALE
+		tr_extra ADAPTABILITY, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DOUBLE_EDGE, AQUA_TAIL, SHADOW_CLAW, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, LANTURN @ MYSTIC_WATER, FEMALE
+		tr_extra WATER_ABSORB, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, THUNDERBOLT, FLASH_CANNON, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, NIDOQUEEN @ POISON_BARB, FEMALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves POISON_JAB, EARTHQUAKE, CLOSE_COMBAT, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 20, "Sprout", VENUSAUR @ LEFTOVERS, FEMALE
+		tr_extra THICK_FAT, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, TOXIC
+	end_trainer
+
+	def_trainer 3, "Lyra" ; Venusaur, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, TALONFLAME @ LIFE_ORB, FEMALE
+		tr_extra GALE_WINGS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 18, SANDSLASH @ ROCKY_HELMET, FEMALE
+		tr_extra SAND_VEIL, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves EARTHQUAKE, STONE_EDGE, POISON_JAB, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 16, MISMAGIUS @ FOCUS_SASH, FEMALE
+		tr_extra LEVITATE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SHADOW_BALL, HYDRO_PUMP_ARMOR_CANNON, ENERGY_BALL, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, MILOTIC @ MYSTIC_WATER, FEMALE
+		tr_extra COMPETITIVE, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MOONBLAST, DRAGON_PULSE_POLLEN_PUFF, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, AMPHAROS @ MAGNET, FEMALE
 		tr_extra MOLD_BREAKER, SATK_UP_ATK_DOWN
 		tr_evs 252 HP, 252 SAt, 4 SDf
-		tr_moves VOLT_SWITCH, THUNDERBOLT, DRAGON_PULSE_POLLEN_PUFF, POWER_GEM
-	tr_mon LEVEL_FROM_BADGES + 20, "Toto", FERALIGATR @ LIFE_ORB, FEMALE
+		tr_moves THUNDERBOLT, FOCUS_BLAST, DRAGON_PULSE_POLLEN_PUFF, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, "Sprout", VENUSAUR @ LEFTOVERS, FEMALE
+		tr_extra THICK_FAT, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, EARTH_POWER, TOXIC
+	end_trainer
+
+	def_trainer 4, "Lyra" ; Meganium, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, AZUMARILL @ MYSTIC_WATER, FEMALE
+		tr_extra HUGE_POWER, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MYSTIC_FIRE, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, NINETALES @ LIFE_ORB, FEMALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, DARK_PULSE, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 16, AMPHAROS @ MAGNET, FEMALE
+		tr_extra MOLD_BREAKER, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves THUNDERBOLT, FOCUS_BLAST, DRAGON_PULSE_POLLEN_PUFF, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, PIDGEOT @ EXPERT_BELT, FEMALE
+		tr_extra NO_GUARD, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves BRAVE_BIRD, DOUBLE_EDGE, CLOSE_COMBAT, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, FARIGIRAF @ TWISTEDSPOON, FEMALE
+		tr_extra SAP_SIPPER, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ZEN_HEADBUTT, HYPER_VOICE, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 20, "Chicory", MEGANIUM @ LEFTOVERS, FEMALE
+		tr_extra OVERGROW, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, EARTHQUAKE, FOUL_PLAY, CALM_MIND
+	end_trainer
+
+	def_trainer 5, "Lyra" ; Meganium, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, QUAGSIRE @ MYSTIC_WATER, FEMALE
+		tr_extra WATER_ABSORB, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves AQUA_TAIL, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 18, FLAREON @ FOCUS_SASH, FEMALE
+		tr_extra GUTS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, STONE_EDGE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, TOGEKISS @ SHARP_BEAK, FEMALE
+		tr_extra SERENE_GRACE, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HURRICANE, MOONBLAST, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, BUTTERFREE @ LIFE_ORB, FEMALE
+		tr_extra TINTED_LENS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves AIR_SLASH, BUG_BUZZ, ENERGY_BALL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, BLISSEY @ SILK_SCARF, FEMALE
+		tr_extra SERENE_GRACE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYPER_VOICE, FOCUS_BLAST, FLAMETHROWER, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 20, "Chicory", MEGANIUM @ LEFTOVERS, FEMALE
+		tr_extra OVERGROW, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, EARTHQUAKE, FOUL_PLAY, CALM_MIND
+	end_trainer
+
+	def_trainer 6, "Lyra" ; Meganium, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, LEDIAN @ FOCUS_SASH, FEMALE
+		tr_extra SWARM, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves AIR_SLASH, BUG_BUZZ, FOCUS_BLAST, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 18, RAPIDASH @ LIFE_ORB, FEMALE | GALARIAN_FORM
+		tr_extra RUN_AWAY, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves PSYCHO_CUT, PLAY_ROUGH, HI_JUMP_KICK, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 16, GOLDUCK @ EXPERT_BELT, FEMALE
+		tr_extra DAMP, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, ICE_BEAM, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, MAGMORTAR @ CHARCOAL, FEMALE
+		tr_extra FLAME_BODY, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, FLASH_CANNON, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 19, NIDOQUEEN @ POISON_BARB, FEMALE
 		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
-		tr_evs 4 Def, 252 Spe, 252 Atk
-		tr_moves WATERFALL, CRUNCH, ICE_PUNCH_ICE_FANG, SWORDS_DANCE
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves POISON_JAB, EARTHQUAKE, CLOSE_COMBAT, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 20, "Chicory", MEGANIUM @ LEFTOVERS, FEMALE
+		tr_extra OVERGROW, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, EARTHQUAKE, FOUL_PLAY, CALM_MIND
+	end_trainer
+
+	def_trainer 7, "Lyra" ; Sceptile, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, POLITOED @ MYSTIC_WATER, FEMALE
+		tr_extra WATER_ABSORB, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, EARTH_POWER, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 18, HOUNDOOM @ FOCUS_SASH, FEMALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves POWER_GEM, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 16, TINKATON @ LIFE_ORB, FEMALE
+		tr_extra MOLD_BREAKER, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, PLAY_ROUGH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, FEAROW @ EXPERT_BELT, FEMALE
+		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, POWER_WHIP_WOOD_HAMMER, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, RAICHU @ TWISTEDSPOON, FEMALE | ALOLAN_FORM
+		tr_extra MOTOR_DRIVE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves PSYCHIC_M, WILD_CHARGE, FOCUS_BLAST, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 20, "Twiggy", SCEPTILE @ LEFTOVERS, FEMALE
+		tr_extra OVERGROW, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, FOCUS_BLAST, TOXIC
+	end_trainer
+
+	def_trainer 8, "Lyra" ; Sceptile, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, ARCANINE @ LIFE_ORB, FEMALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, MAWILE @ ROCKY_HELMET, FEMALE
+		tr_extra HUGE_POWER, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_TAIL, PLAY_ROUGH, PSYCHO_CUT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 16, FURRET @ EXPERT_BELT, FEMALE
+		tr_extra ADAPTABILITY, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DOUBLE_EDGE, AQUA_TAIL, SHADOW_CLAW, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, LANTURN @ MYSTIC_WATER, FEMALE
+		tr_extra WATER_ABSORB, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, THUNDERBOLT, FLASH_CANNON, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, FROSLASS @ NEVERMELTICE, FEMALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ICE_BEAM, SHADOW_BALL, EARTHQUAKE, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 20, "Twiggy", SCEPTILE @ LEFTOVERS, FEMALE
+		tr_extra OVERGROW, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, FOCUS_BLAST, TOXIC
+	end_trainer
+
+	def_trainer 9, "Lyra" ; Sceptile, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, SLOWKING @ MYSTIC_WATER, FEMALE
+		tr_extra REGENERATOR, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves SURF, HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 18, FLAREON @ FOCUS_SASH, FEMALE
+		tr_extra GUTS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, STONE_EDGE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, FLORGES @ FAIRYFEATHER, FEMALE
+		tr_extra NATURAL_CURE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves MOONBLAST, DRAGON_PULSE_POLLEN_PUFF, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, SKARMORY @ ROCKY_HELMET, FEMALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_HEAD_HYPER_FANG, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FOUL_PLAY, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, DONPHAN @ SOFT_SAND, FEMALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves EARTHQUAKE, GUNK_SHOT, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 20, "Twiggy", SCEPTILE @ LEFTOVERS, FEMALE
+		tr_extra OVERGROW, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, FOCUS_BLAST, TOXIC
+	end_trainer
+
+	def_trainer 10, "Lyra" ; Decidueye, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, ARCANINE @ LIFE_ORB, FEMALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, FURRET @ EXPERT_BELT, FEMALE
+		tr_extra ADAPTABILITY, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DOUBLE_EDGE, AQUA_TAIL, SHADOW_CLAW, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 16, EMOLGA @ FOCUS_SASH, FEMALE
+		tr_extra MOTOR_DRIVE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves AIR_SLASH, WILD_CHARGE, U_TURN, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, CORSOLA @ HARD_STONE, FEMALE
+		tr_extra REGENERATOR, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves POWER_GEM, HYDRO_PUMP_ARMOR_CANNON, EARTH_POWER, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, GARDEVOIR @ TWISTEDSPOON, FEMALE
+		tr_extra PIXILATE, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves PSYCHIC_M, MOONBLAST, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 20, "Olive", DECIDUEYE @ LEFTOVERS, FEMALE
+		tr_extra ADAPTABILITY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 11, "Lyra" ; Decidueye, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, NINETALES @ LIFE_ORB, FEMALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, DARK_PULSE, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 18, NOCTOWL @ SHARP_BEAK, FEMALE
+		tr_extra TINTED_LENS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves AIR_SLASH, HYPER_VOICE, MOONBLAST, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 16, LUCARIO @ EXPERT_BELT, FEMALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLASH_CANNON, CLOSE_COMBAT, EARTHQUAKE, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, CLOYSTER @ ROCKY_HELMET, FEMALE
+		tr_extra SHELL_ARMOR, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ICE_BEAM, HYDRO_PUMP_ARMOR_CANNON, POISON_JAB, SHELL_SMASH
+	tr_mon LEVEL_FROM_BADGES + 19, TINKATON @ METAL_COAT, FEMALE
+		tr_extra MOLD_BREAKER, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, PLAY_ROUGH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, "Olive", DECIDUEYE @ LEFTOVERS, FEMALE
+		tr_extra ADAPTABILITY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 12, "Lyra" ; Decidueye, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, HOUNDOOM @ FOCUS_SASH, FEMALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves POWER_GEM, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 18, ESPEON @ LIFE_ORB, FEMALE
+		tr_extra MAGIC_BOUNCE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves PSYCHIC_M, FLASH_CANNON, POWER_GEM, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 16, LUXRAY @ BLACKGLASSES, FEMALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, MANTINE @ MYSTIC_WATER, FEMALE
+		tr_extra WATER_ABSORB, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, HURRICANE, ICE_BEAM, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, SNORLAX @ SILK_SCARF, FEMALE
+		tr_extra THICK_FAT, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves DOUBLE_EDGE, CLOSE_COMBAT, WILD_CHARGE, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 20, "Olive", DECIDUEYE @ LEFTOVERS, FEMALE
+		tr_extra ADAPTABILITY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves ENERGY_BALL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, BRAVE_BIRD, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 13, "Lyra" ; Rillaboom, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, POLITOED @ MYSTIC_WATER, FEMALE
+		tr_extra WATER_ABSORB, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, EARTH_POWER, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 18, NINETALES @ LIFE_ORB, FEMALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, DARK_PULSE, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 16, WIGGLYTUFF @ SILK_SCARF, FEMALE
+		tr_extra COMPETITIVE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST, MOONBLAST, FOCUS_BLAST, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, NOIVERN @ EXPERT_BELT, FEMALE
+		tr_extra FRISK, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HURRICANE, DRAGON_PULSE_POLLEN_PUFF, FLAMETHROWER, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, TOXTRICITY @ POISON_BARB, FEMALE
+		tr_extra TECHNICIAN, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves SLUDGE_BOMB, THUNDERBOLT, DRAIN_PUNCH, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, "Bongo", RILLABOOM @ LEFTOVERS, FEMALE
+		tr_extra PUNK_ROCK, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, EARTHQUAKE, STONE_EDGE, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 14, "Lyra" ; Rillaboom, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, ARCANINE @ LIFE_ORB, FEMALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, ESPATHRA @ EXPERT_BELT, FEMALE
+		tr_extra SPEED_BOOST, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves PSYCHIC_M, ENERGY_BALL, FLASH_CANNON, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 16, ALTARIA @ DRAGON_FANG, FEMALE
+		tr_extra FLUFFY, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves DRAGON_PULSE_POLLEN_PUFF, MOONBLAST, EARTHQUAKE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, ARAQUANID @ MYSTIC_WATER, FEMALE
+		tr_extra WATER_BUBBLE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves AQUA_TAIL, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, CRUNCH, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, LOPUNNY @ SILK_SCARF, FEMALE
+		tr_extra CUTE_CHARM, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves HEADBUTT, HI_JUMP_KICK, PLAY_ROUGH, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, "Bongo", RILLABOOM @ LEFTOVERS, FEMALE
+		tr_extra PUNK_ROCK, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, EARTHQUAKE, STONE_EDGE, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 15, "Lyra" ; Rillaboom, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, SLOWKING @ MYSTIC_WATER, FEMALE
+		tr_extra REGENERATOR, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves SURF, HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 18, RAICHU @ FOCUS_SASH, FEMALE
+		tr_extra NO_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, FOCUS_BLAST, FLASH_CANNON, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 16, STEELIX @ ROCKY_HELMET, FEMALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, SALAZZLE @ LIFE_ORB, FEMALE
+		tr_extra CORROSION, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SLUDGE_BOMB, MOONBLAST, DRAGON_PULSE_POLLEN_PUFF, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, MIMIKYU @ EXPERT_BELT, FEMALE
+		tr_extra DISGUISE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves SHADOW_CLAW, PLAY_ROUGH, POWER_WHIP_WOOD_HAMMER, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, "Bongo", RILLABOOM @ LEFTOVERS, FEMALE
+		tr_extra PUNK_ROCK, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, EARTHQUAKE, STONE_EDGE, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 16, "Lyra" ; Meowscarada, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, NINETALES @ LIFE_ORB, FEMALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, DARK_PULSE, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 18, JOLTEON @ FOCUS_SASH, FEMALE
+		tr_extra VOLT_ABSORB, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves THUNDERBOLT, FLASH_CANNON, STRANGE_STEAM, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 16, PIDGEOT @ EXPERT_BELT, FEMALE
+		tr_extra NO_GUARD, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves BRAVE_BIRD, DOUBLE_EDGE, CLOSE_COMBAT, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, KINGDRA @ MYSTIC_WATER, FEMALE
+		tr_extra SWIFT_SWIM, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves AQUA_TAIL, DRAGON_PULSE_POLLEN_PUFF, FLASH_CANNON, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, RIBOMBEE @ SILVERPOWDER, FEMALE
+		tr_extra FLUFFY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves BUG_BUZZ, DAZZLINGLEAM, ENERGY_BALL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, "Clover", MEOWSCARADA @ LEFTOVERS, FEMALE
+		tr_extra PROTEAN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, NIGHT_SLASH, PLAY_ROUGH, TOXIC
+	end_trainer
+
+	def_trainer 17, "Lyra" ; Meowscarada, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, SLOWBRO @ ROCKY_HELMET, FEMALE
+		tr_extra REGENERATOR, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves SURF, PSYCHIC_M, FOCUS_BLAST, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 18, TALONFLAME @ LIFE_ORB, FEMALE
+		tr_extra GALE_WINGS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 16, CLEFABLE @ FAIRYFEATHER, FEMALE
+		tr_extra MAGIC_GUARD, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves MOONBLAST, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST, FOCUS_BLAST, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, GLISCOR @ EXPERT_BELT, FEMALE
+		tr_extra HYPER_CUTTER, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves AERIAL_ACE, EARTHQUAKE, AQUA_TAIL, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, CINCCINO @ SILK_SCARF, FEMALE
+		tr_extra TECHNICIAN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DOUBLE_EDGE, ROCK_BLAST, THUNDERBOLT, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 20, "Clover", MEOWSCARADA @ LEFTOVERS, FEMALE
+		tr_extra PROTEAN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, NIGHT_SLASH, PLAY_ROUGH, TOXIC
+	end_trainer
+
+	def_trainer 18, "Lyra" ; Meowscarada, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, ARCANINE @ LIFE_ORB, FEMALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, BUTTERFREE @ FOCUS_SASH, FEMALE
+		tr_extra TINTED_LENS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves AIR_SLASH, BUG_BUZZ, ENERGY_BALL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 16, PAWMOT @ EXPERT_BELT, FEMALE
+		tr_extra VOLT_ABSORB, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves CLOSE_COMBAT, WILD_CHARGE, SEED_BOMB, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, OCTILLERY @ MYSTIC_WATER, FEMALE
+		tr_extra SUCTION_CUPS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, POWER_WHIP_WOOD_HAMMER, GUNK_SHOT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, SKARMORY @ ROCKY_HELMET, FEMALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_HEAD_HYPER_FANG, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FOUL_PLAY, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, "Clover", MEOWSCARADA @ LEFTOVERS, FEMALE
+		tr_extra PROTEAN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, NIGHT_SLASH, PLAY_ROUGH, TOXIC
+	end_trainer
+
+	def_trainer 19, "Lyra" ; Charizard, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, BELLOSSOM @ MIRACLE_SEED, FEMALE
+		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ENERGY_BALL, MOONBLAST, DRAGON_PULSE_POLLEN_PUFF, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 18, VAPOREON @ MYSTIC_WATER, FEMALE
+		tr_extra WATER_ABSORB, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLASH_CANNON, ICE_BEAM, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 16, RAICHU @ FOCUS_SASH, FEMALE
+		tr_extra NO_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, FOCUS_BLAST, FLASH_CANNON, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, CLEFABLE @ FAIRYFEATHER, FEMALE
+		tr_extra MAGIC_GUARD, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves MOONBLAST, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST, FOCUS_BLAST, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, NIDOQUEEN @ POISON_BARB, FEMALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves POISON_JAB, EARTHQUAKE, CLOSE_COMBAT, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 20, "Ember", CHARIZARD @ LEFTOVERS, FEMALE
+		tr_extra BLAZE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HURRICANE, FLAMETHROWER, FOCUS_BLAST, WILL_O_WISP
+	end_trainer
+
+	def_trainer 20, "Lyra" ; Charizard, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, POLITOED @ MYSTIC_WATER, FEMALE
+		tr_extra WATER_ABSORB, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, EARTH_POWER, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 18, AMPHAROS @ MAGNET, FEMALE
+		tr_extra MOLD_BREAKER, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves THUNDERBOLT, FOCUS_BLAST, DRAGON_PULSE_POLLEN_PUFF, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 16, FURRET @ LIFE_ORB, FEMALE
+		tr_extra ADAPTABILITY, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DOUBLE_EDGE, AQUA_TAIL, SHADOW_CLAW, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, EXEGGUTOR @ MIRACLE_SEED, FEMALE
+		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ENERGY_BALL, PSYCHIC_M, EARTH_POWER, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, MEOWSTIC @ EXPERT_BELT, FEMALE | MEOWSTIC_FEMALE_FORM
+		tr_extra KEEN_EYE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ENERGY_BALL, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 20, "Ember", CHARIZARD @ LEFTOVERS, FEMALE
+		tr_extra BLAZE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HURRICANE, FLAMETHROWER, FOCUS_BLAST, WILL_O_WISP
+	end_trainer
+
+	def_trainer 21, "Lyra" ; Charizard, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, SLOWBRO @ ROCKY_HELMET, FEMALE
+		tr_extra REGENERATOR, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves SURF, PSYCHIC_M, FOCUS_BLAST, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 18, LUXRAY @ BLACKGLASSES, FEMALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, BRELOOM @ MIRACLE_SEED, FEMALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DRAIN_PUNCH, STONE_EDGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, GRANBULL @ FAIRYFEATHER, FEMALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves PLAY_ROUGH, CLOSE_COMBAT, WILD_CHARGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, MUDSDALE @ SOFT_SAND, FEMALE
+		tr_extra INNER_FOCUS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves EARTHQUAKE, CLOSE_COMBAT, STONE_EDGE, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 20, "Ember", CHARIZARD @ LEFTOVERS, FEMALE
+		tr_extra BLAZE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HURRICANE, FLAMETHROWER, FOCUS_BLAST, WILL_O_WISP
+	end_trainer
+
+	def_trainer 22, "Lyra" ; Hisuian Typhlosion, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, SUNFLORA @ MIRACLE_SEED, FEMALE
+		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ENERGY_BALL, EARTH_POWER, FLAMETHROWER, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, AZUMARILL @ MYSTIC_WATER, FEMALE
+		tr_extra HUGE_POWER, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MYSTIC_FIRE, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, RAICHU @ FOCUS_SASH, FEMALE | ALOLAN_FORM
+		tr_extra MOTOR_DRIVE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves PSYCHIC_M, WILD_CHARGE, FOCUS_BLAST, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, FEAROW @ LIFE_ORB, FEMALE
+		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, POWER_WHIP_WOOD_HAMMER, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, NINETALES @ EXPERT_BELT, FEMALE | ALOLAN_FORM
+		tr_extra SERENE_GRACE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves FLAMETHROWER, MOONBLAST, STRANGE_STEAM, SHELL_SMASH
+	tr_mon LEVEL_FROM_BADGES + 20, "Cinder", TYPHLOSION @ LEFTOVERS, FEMALE | HISUIAN_FORM
+		tr_extra BLAZE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SHADOW_BALL, FLAMETHROWER, FOCUS_BLAST, WILL_O_WISP
+	end_trainer
+
+	def_trainer 23, "Lyra" ; Hisuian Typhlosion, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, JUMPLUFF @ LIFE_ORB, FEMALE
+		tr_extra CHLOROPHYLL, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, AERIAL_ACE, DRAGON_PULSE_POLLEN_PUFF, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, QUAGSIRE @ MYSTIC_WATER, FEMALE
+		tr_extra WATER_ABSORB, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves AQUA_TAIL, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 16, MAWILE @ ROCKY_HELMET, FEMALE
+		tr_extra HUGE_POWER, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_TAIL, PLAY_ROUGH, PSYCHO_CUT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, JOLTEON @ FOCUS_SASH, FEMALE
+		tr_extra VOLT_ABSORB, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves THUNDERBOLT, FLASH_CANNON, STRANGE_STEAM, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, MILTANK @ EXPERT_BELT, FEMALE
+		tr_extra THICK_FAT, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DOUBLE_EDGE, EARTHQUAKE, FOUL_PLAY, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 20, "Cinder", TYPHLOSION @ LEFTOVERS, FEMALE | HISUIAN_FORM
+		tr_extra BLAZE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SHADOW_BALL, FLAMETHROWER, FOCUS_BLAST, WILL_O_WISP
+	end_trainer
+
+	def_trainer 24, "Lyra" ; Hisuian Typhlosion, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, POLITOED @ MYSTIC_WATER, FEMALE
+		tr_extra WATER_ABSORB, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, EARTH_POWER, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 18, STARAPTOR @ LIFE_ORB, FEMALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves CLOSE_COMBAT, BRAVE_BIRD, ICICLE_CRASH, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 16, MIGHTYENA @ BLACKGLASSES, FEMALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, PLAY_ROUGH, PSYCHO_CUT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, LILLIGANT @ EXPERT_BELT, FEMALE
+		tr_extra CHLOROPHYLL, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, DAZZLINGLEAM, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, MAMOSWINE @ NEVERMELTICE, FEMALE
+		tr_extra THICK_FAT, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves ICICLE_CRASH, EARTHQUAKE, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 20, "Cinder", TYPHLOSION @ LEFTOVERS, FEMALE | HISUIAN_FORM
+		tr_extra BLAZE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SHADOW_BALL, FLAMETHROWER, FOCUS_BLAST, WILL_O_WISP
+	end_trainer
+
+	def_trainer 25, "Lyra" ; Blaziken, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, LEAFEON @ LIFE_ORB, FEMALE
+		tr_extra LEAF_GUARD, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, X_SCISSOR, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, PIDGEOT @ EXPERT_BELT, FEMALE
+		tr_extra NO_GUARD, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves BRAVE_BIRD, DOUBLE_EDGE, CLOSE_COMBAT, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 16, AMPHAROS @ MAGNET, FEMALE
+		tr_extra MOLD_BREAKER, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves THUNDERBOLT, FOCUS_BLAST, DRAGON_PULSE_POLLEN_PUFF, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, MILOTIC @ MYSTIC_WATER, FEMALE
+		tr_extra COMPETITIVE, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MOONBLAST, DRAGON_PULSE_POLLEN_PUFF, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, GARDEVOIR @ TWISTEDSPOON, FEMALE
+		tr_extra PIXILATE, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves PSYCHIC_M, MOONBLAST, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 20, "Nugget", BLAZIKEN @ LEFTOVERS, FEMALE
+		tr_extra SPEED_BOOST, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves CLOSE_COMBAT, FLARE_BLITZ_WAVE_CRASH, BRAVE_BIRD, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 26, "Lyra" ; Blaziken, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, VILEPLUME @ MIRACLE_SEED, FEMALE
+		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, MOONBLAST, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, MAWILE @ ROCKY_HELMET, FEMALE
+		tr_extra HUGE_POWER, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_TAIL, PLAY_ROUGH, PSYCHO_CUT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 16, DONPHAN @ SOFT_SAND, FEMALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves EARTHQUAKE, GUNK_SHOT, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, MANTINE @ MYSTIC_WATER, FEMALE
+		tr_extra WATER_ABSORB, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, HURRICANE, ICE_BEAM, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, MIMIKYU @ LIFE_ORB, FEMALE
+		tr_extra DISGUISE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves SHADOW_CLAW, PLAY_ROUGH, POWER_WHIP_WOOD_HAMMER, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, "Nugget", BLAZIKEN @ LEFTOVERS, FEMALE
+		tr_extra SPEED_BOOST, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves CLOSE_COMBAT, FLARE_BLITZ_WAVE_CRASH, BRAVE_BIRD, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 27, "Lyra" ; Blaziken, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, WHIMSICOTT @ LIFE_ORB, FEMALE
+		tr_extra PRANKSTER, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, MOONBLAST, HURRICANE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, EMOLGA @ FOCUS_SASH, FEMALE
+		tr_extra MOTOR_DRIVE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves AIR_SLASH, WILD_CHARGE, U_TURN, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, STEELIX @ ROCKY_HELMET, FEMALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, KINGDRA @ EXPERT_BELT, FEMALE
+		tr_extra SWIFT_SWIM, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves AQUA_TAIL, DRAGON_PULSE_POLLEN_PUFF, FLASH_CANNON, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, FARIGIRAF @ TWISTEDSPOON, FEMALE
+		tr_extra SAP_SIPPER, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ZEN_HEADBUTT, HYPER_VOICE, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 20, "Nugget", BLAZIKEN @ LEFTOVERS, FEMALE
+		tr_extra SPEED_BOOST, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves CLOSE_COMBAT, FLARE_BLITZ_WAVE_CRASH, BRAVE_BIRD, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 28, "Lyra" ; Delphox, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, LURANTIS @ MIRACLE_SEED, FEMALE
+		tr_extra LEAF_GUARD, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, CLOSE_COMBAT, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, SYLVEON @ FAIRYFEATHER, FEMALE
+		tr_extra PIXILATE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves MOONBLAST, FLASH_CANNON, AURA_SPHERE, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 16, PAWMOT @ LIFE_ORB, FEMALE
+		tr_extra VOLT_ABSORB, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves CLOSE_COMBAT, WILD_CHARGE, SEED_BOMB, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, GOLDUCK @ EXPERT_BELT, FEMALE
+		tr_extra DAMP, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, ICE_BEAM, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, ABSOL @ FOCUS_SASH, FEMALE
+		tr_extra PRESSURE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves NIGHT_SLASH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, PSYCHO_CUT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, "Saffron", DELPHOX @ LEFTOVERS, FEMALE
+		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLAMETHROWER, FOCUS_BLAST, CALM_MIND
+	end_trainer
+
+	def_trainer 29, "Lyra" ; Delphox, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, JUMPLUFF @ LIFE_ORB, FEMALE
+		tr_extra CHLOROPHYLL, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, AERIAL_ACE, DRAGON_PULSE_POLLEN_PUFF, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, SCIZOR @ ROCKY_HELMET, FEMALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_HEAD_HYPER_FANG, X_SCISSOR, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 16, GRANBULL @ FAIRYFEATHER, FEMALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves PLAY_ROUGH, CLOSE_COMBAT, WILD_CHARGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, LANTURN @ MYSTIC_WATER, FEMALE
+		tr_extra WATER_ABSORB, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, THUNDERBOLT, FLASH_CANNON, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, LOPUNNY @ EXPERT_BELT, FEMALE
+		tr_extra CUTE_CHARM, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves HEADBUTT, HI_JUMP_KICK, PLAY_ROUGH, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, "Saffron", DELPHOX @ LEFTOVERS, FEMALE
+		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLAMETHROWER, FOCUS_BLAST, CALM_MIND
+	end_trainer
+
+	def_trainer 30, "Lyra" ; Delphox, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, SUNFLORA @ MIRACLE_SEED, FEMALE
+		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ENERGY_BALL, EARTH_POWER, FLAMETHROWER, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, NOCTOWL @ SHARP_BEAK, FEMALE
+		tr_extra TINTED_LENS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves AIR_SLASH, HYPER_VOICE, MOONBLAST, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 16, TINKATON @ LIFE_ORB, FEMALE
+		tr_extra MOLD_BREAKER, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, PLAY_ROUGH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, ARAQUANID @ MYSTIC_WATER, FEMALE
+		tr_extra WATER_BUBBLE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves AQUA_TAIL, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, CRUNCH, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, LUXRAY @ BLACKGLASSES, FEMALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 20, "Saffron", DELPHOX @ LEFTOVERS, FEMALE
+		tr_extra MAGIC_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLAMETHROWER, FOCUS_BLAST, CALM_MIND
+	end_trainer
+
+	def_trainer 31, "Lyra" ; Incineroar, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, SEAKING @ MYSTIC_WATER, FEMALE
+		tr_extra LIGHTNING_ROD, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves AQUA_TAIL, POWER_WHIP_WOOD_HAMMER, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, BUTTERFREE @ FOCUS_SASH, FEMALE
+		tr_extra TINTED_LENS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves AIR_SLASH, BUG_BUZZ, ENERGY_BALL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 16, CLEFABLE @ FAIRYFEATHER, FEMALE
+		tr_extra MAGIC_GUARD, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves MOONBLAST, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST, FOCUS_BLAST, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, EXEGGUTOR @ MIRACLE_SEED, FEMALE
+		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ENERGY_BALL, PSYCHIC_M, EARTH_POWER, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, FLYGON @ LIFE_ORB, FEMALE
+		tr_extra LEVITATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRAGON_CLAW, EARTHQUAKE, CLOSE_COMBAT, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 20, "Smokey", INCINEROAR @ LEFTOVERS, FEMALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, FLARE_BLITZ_WAVE_CRASH, EARTHQUAKE, BULK_UP
+	end_trainer
+
+	def_trainer 32, "Lyra" ; Incineroar, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, ARBOLIVA @ MIRACLE_SEED, FEMALE
+		tr_extra EARLY_BIRD, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ENERGY_BALL, HYPER_VOICE, EARTH_POWER, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 18, TOGEKISS @ SHARP_BEAK, FEMALE
+		tr_extra SERENE_GRACE, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HURRICANE, MOONBLAST, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, AMPHAROS @ MAGNET, FEMALE
+		tr_extra MOLD_BREAKER, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves THUNDERBOLT, FOCUS_BLAST, DRAGON_PULSE_POLLEN_PUFF, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, CORSOLA @ HARD_STONE, FEMALE
+		tr_extra REGENERATOR, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves POWER_GEM, HYDRO_PUMP_ARMOR_CANNON, EARTH_POWER, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, MISMAGIUS @ FOCUS_SASH, FEMALE
+		tr_extra LEVITATE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SHADOW_BALL, HYDRO_PUMP_ARMOR_CANNON, ENERGY_BALL, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 20, "Smokey", INCINEROAR @ LEFTOVERS, FEMALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, FLARE_BLITZ_WAVE_CRASH, EARTHQUAKE, BULK_UP
+	end_trainer
+
+	def_trainer 33, "Lyra" ; Incineroar, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, VILEPLUME @ MIRACLE_SEED, FEMALE
+		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, MOONBLAST, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, RAPIDASH @ LIFE_ORB, FEMALE | GALARIAN_FORM
+		tr_extra RUN_AWAY, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves PSYCHO_CUT, PLAY_ROUGH, HI_JUMP_KICK, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 16, SANDSLASH @ ROCKY_HELMET, FEMALE
+		tr_extra SAND_VEIL, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves EARTHQUAKE, STONE_EDGE, POISON_JAB, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, DEWGONG @ NEVERMELTICE, FEMALE
+		tr_extra THICK_FAT, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves ICE_BEAM, AQUA_TAIL, POWER_WHIP_WOOD_HAMMER, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, RIBOMBEE @ FOCUS_SASH, FEMALE
+		tr_extra FLUFFY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves BUG_BUZZ, DAZZLINGLEAM, ENERGY_BALL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, "Smokey", INCINEROAR @ LEFTOVERS, FEMALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, FLARE_BLITZ_WAVE_CRASH, EARTHQUAKE, BULK_UP
+	end_trainer
+
+	def_trainer 34, "Lyra" ; Skeledirge, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, VAPOREON @ MYSTIC_WATER, FEMALE
+		tr_extra WATER_ABSORB, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FLASH_CANNON, ICE_BEAM, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 18, URSARING @ EVIOLITE, FEMALE
+		tr_extra GUTS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves DOUBLE_EDGE, HEAD_SMASH, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 16, HATTERENE @ TWISTEDSPOON, FEMALE
+		tr_extra MAGIC_BOUNCE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves PSYCHIC_M, MOONBLAST, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, APPLETUN @ MIRACLE_SEED, FEMALE
+		tr_extra THICK_FAT, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves EARTH_POWER, DRAGON_PULSE_POLLEN_PUFF, EARTHQUAKE, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, DEDENNE @ LIFE_ORB, FEMALE
+		tr_extra GLUTTONY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves DAZZLINGLEAM, THUNDERBOLT, SEED_BOMB, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 20, "Pepper", SKELEDIRGE @ LEFTOVERS, FEMALE
+		tr_extra UNAWARE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves SHADOW_BALL, MOONBLAST, EARTH_POWER, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 35, "Lyra" ; Skeledirge, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, BELLOSSOM @ MIRACLE_SEED, FEMALE
+		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ENERGY_BALL, MOONBLAST, DRAGON_PULSE_POLLEN_PUFF, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 18, LUXRAY @ BLACKGLASSES, FEMALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, ALTARIA @ DRAGON_FANG, FEMALE
+		tr_extra FLUFFY, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves DRAGON_PULSE_POLLEN_PUFF, MOONBLAST, EARTHQUAKE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, OCTILLERY @ MYSTIC_WATER, FEMALE
+		tr_extra SUCTION_CUPS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, POWER_WHIP_WOOD_HAMMER, GUNK_SHOT, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, KANGASKHAN @ LIFE_ORB, FEMALE
+		tr_extra EARLY_BIRD, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DOUBLE_EDGE, AQUA_TAIL, EARTHQUAKE, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 20, "Pepper", SKELEDIRGE @ LEFTOVERS, FEMALE
+		tr_extra UNAWARE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves SHADOW_BALL, MOONBLAST, EARTH_POWER, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 36, "Lyra" ; Skeledirge, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, NOCTOWL @ SHARP_BEAK, FEMALE
+		tr_extra TINTED_LENS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves AIR_SLASH, HYPER_VOICE, MOONBLAST, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 18, BRELOOM @ MIRACLE_SEED, FEMALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DRAIN_PUNCH, STONE_EDGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 16, GRANBULL @ FAIRYFEATHER, FEMALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves PLAY_ROUGH, CLOSE_COMBAT, WILD_CHARGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, CLOYSTER @ ROCKY_HELMET, FEMALE
+		tr_extra SHELL_ARMOR, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ICE_BEAM, HYDRO_PUMP_ARMOR_CANNON, POISON_JAB, SHELL_SMASH
+	tr_mon LEVEL_FROM_BADGES + 19, GOTHITELLE @ BLACKGLASSES, FEMALE
+		tr_extra COMPETITIVE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves DARK_PULSE, PSYCHIC_M, FOCUS_BLAST, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 20, "Pepper", SKELEDIRGE @ LEFTOVERS, FEMALE
+		tr_extra UNAWARE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves SHADOW_BALL, MOONBLAST, EARTH_POWER, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 37, "Lyra" ; Blastoise, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, SUNFLORA @ MIRACLE_SEED, FEMALE
+		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ENERGY_BALL, EARTH_POWER, FLAMETHROWER, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, PIDGEOT @ LIFE_ORB, FEMALE
+		tr_extra NO_GUARD, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves BRAVE_BIRD, DOUBLE_EDGE, CLOSE_COMBAT, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 16, RAICHU @ FOCUS_SASH, FEMALE
+		tr_extra NO_GUARD, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, FOCUS_BLAST, FLASH_CANNON, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, RAPIDASH @ EXPERT_BELT, FEMALE
+		tr_extra FLASH_FIRE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, PLAY_ROUGH, HI_JUMP_KICK, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, CLEFABLE @ FAIRYFEATHER, FEMALE
+		tr_extra MAGIC_GUARD, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves MOONBLAST, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST, FOCUS_BLAST, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 20, "Bubbles", BLASTOISE @ LEFTOVERS, FEMALE
+		tr_extra TORRENT, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, EARTHQUAKE, SHELL_SMASH
+	end_trainer
+
+	def_trainer 38, "Lyra" ; Blastoise, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, LEAFEON @ LIFE_ORB, FEMALE
+		tr_extra LEAF_GUARD, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, X_SCISSOR, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, MISMAGIUS @ FOCUS_SASH, FEMALE
+		tr_extra LEVITATE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SHADOW_BALL, HYDRO_PUMP_ARMOR_CANNON, ENERGY_BALL, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 16, GLISCOR @ EXPERT_BELT, FEMALE
+		tr_extra HYPER_CUTTER, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves AERIAL_ACE, EARTHQUAKE, AQUA_TAIL, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, MAGMORTAR @ CHARCOAL, FEMALE
+		tr_extra FLAME_BODY, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, FLASH_CANNON, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 19, MILTANK @ ROCKY_HELMET, FEMALE
+		tr_extra THICK_FAT, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DOUBLE_EDGE, EARTHQUAKE, FOUL_PLAY, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 20, "Bubbles", BLASTOISE @ LEFTOVERS, FEMALE
+		tr_extra TORRENT, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, EARTHQUAKE, SHELL_SMASH
+	end_trainer
+
+	def_trainer 39, "Lyra" ; Blastoise, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, WHIMSICOTT @ LIFE_ORB, FEMALE
+		tr_extra PRANKSTER, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, MOONBLAST, HURRICANE, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, ESPATHRA @ EXPERT_BELT, FEMALE
+		tr_extra SPEED_BOOST, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves PSYCHIC_M, ENERGY_BALL, FLASH_CANNON, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 16, LYCANROC @ HARD_STONE, FEMALE
+		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves STONE_EDGE, CLOSE_COMBAT, PSYCHO_CUT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, CAMERUPT @ SOFT_SAND, FEMALE
+		tr_extra SOLID_ROCK, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves EARTHQUAKE, MOONBLAST, FOUL_PLAY, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 19, DRAGONITE @ SHARP_BEAK, FEMALE
+		tr_extra MULTISCALE, ATK_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves HURRICANE, DRAGON_CLAW, CLOSE_COMBAT, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, "Bubbles", BLASTOISE @ LEFTOVERS, FEMALE
+		tr_extra TORRENT, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, CLOSE_COMBAT, EARTHQUAKE, SHELL_SMASH
+	end_trainer
+
+	def_trainer 40, "Lyra" ; Feraligatr, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, BELLOSSOM @ MIRACLE_SEED, FEMALE
+		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ENERGY_BALL, MOONBLAST, DRAGON_PULSE_POLLEN_PUFF, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 18, ARCANINE @ LIFE_ORB, FEMALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 16, AMPHAROS @ MAGNET, FEMALE
+		tr_extra MOLD_BREAKER, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves THUNDERBOLT, FOCUS_BLAST, DRAGON_PULSE_POLLEN_PUFF, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, FEAROW @ EXPERT_BELT, FEMALE
+		tr_extra KEEN_EYE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, POWER_WHIP_WOOD_HAMMER, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, FARIGIRAF @ TWISTEDSPOON, FEMALE
+		tr_extra SAP_SIPPER, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ZEN_HEADBUTT, HYPER_VOICE, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 20, "Toto", FERALIGATR @ LEFTOVERS, FEMALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves AQUA_TAIL, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 41, "Lyra" ; Feraligatr, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, JUMPLUFF @ LIFE_ORB, FEMALE
+		tr_extra CHLOROPHYLL, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, AERIAL_ACE, DRAGON_PULSE_POLLEN_PUFF, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, FLAREON @ FOCUS_SASH, FEMALE
+		tr_extra GUTS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, STONE_EDGE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, BUTTERFREE @ SHARP_BEAK, FEMALE
+		tr_extra TINTED_LENS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves AIR_SLASH, BUG_BUZZ, ENERGY_BALL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, SNORLAX @ SILK_SCARF, FEMALE
+		tr_extra THICK_FAT, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves DOUBLE_EDGE, CLOSE_COMBAT, WILD_CHARGE, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, FROSLASS @ EXPERT_BELT, FEMALE
+		tr_extra CURSED_BODY, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ICE_BEAM, SHADOW_BALL, EARTHQUAKE, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 20, "Toto", FERALIGATR @ LEFTOVERS, FEMALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves AQUA_TAIL, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 42, "Lyra" ; Feraligatr, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, HOUNDOOM @ FOCUS_SASH, FEMALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves POWER_GEM, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 18, TOGEKISS @ SHARP_BEAK, FEMALE
+		tr_extra SERENE_GRACE, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HURRICANE, MOONBLAST, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, BRELOOM @ MIRACLE_SEED, FEMALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DRAIN_PUNCH, STONE_EDGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, NIDOQUEEN @ POISON_BARB, FEMALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves POISON_JAB, EARTHQUAKE, CLOSE_COMBAT, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, LOPUNNY @ LIFE_ORB, FEMALE
+		tr_extra CUTE_CHARM, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves HEADBUTT, HI_JUMP_KICK, PLAY_ROUGH, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, "Toto", FERALIGATR @ LEFTOVERS, FEMALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves AQUA_TAIL, CLOSE_COMBAT, EARTHQUAKE, SWORDS_DANCE
+	end_trainer
+
+	def_trainer 43, "Lyra" ; Swampert, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, NINETALES @ LIFE_ORB, FEMALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, DARK_PULSE, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 18, NOCTOWL @ SHARP_BEAK, FEMALE
+		tr_extra TINTED_LENS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves AIR_SLASH, HYPER_VOICE, MOONBLAST, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 16, JOLTEON @ FOCUS_SASH, FEMALE
+		tr_extra VOLT_ABSORB, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves THUNDERBOLT, FLASH_CANNON, STRANGE_STEAM, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, BRELOOM @ MIRACLE_SEED, FEMALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DRAIN_PUNCH, STONE_EDGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, FLORGES @ FAIRYFEATHER, FEMALE
+		tr_extra NATURAL_CURE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves MOONBLAST, DRAGON_PULSE_POLLEN_PUFF, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 20, "Puddle", SWAMPERT @ LEFTOVERS, FEMALE
+		tr_extra TORRENT, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves AQUA_TAIL, EARTHQUAKE, FOUL_PLAY, TOXIC
+	end_trainer
+
+	def_trainer 44, "Lyra" ; Swampert, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, FURRET @ LIFE_ORB, FEMALE
+		tr_extra ADAPTABILITY, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DOUBLE_EDGE, AQUA_TAIL, SHADOW_CLAW, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 18, MAWILE @ ROCKY_HELMET, FEMALE
+		tr_extra HUGE_POWER, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_TAIL, PLAY_ROUGH, PSYCHO_CUT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 16, ALTARIA @ DRAGON_FANG, FEMALE
+		tr_extra FLUFFY, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves DRAGON_PULSE_POLLEN_PUFF, MOONBLAST, EARTHQUAKE, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 19, SALAZZLE @ FOCUS_SASH, FEMALE
+		tr_extra CORROSION, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SLUDGE_BOMB, MOONBLAST, DRAGON_PULSE_POLLEN_PUFF, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, LILLIGANT @ EXPERT_BELT, FEMALE
+		tr_extra CHLOROPHYLL, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves ENERGY_BALL, DRAGON_PULSE_POLLEN_PUFF, DAZZLINGLEAM, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, "Puddle", SWAMPERT @ LEFTOVERS, FEMALE
+		tr_extra TORRENT, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves AQUA_TAIL, EARTHQUAKE, FOUL_PLAY, TOXIC
+	end_trainer
+
+	def_trainer 45, "Lyra" ; Swampert, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, EXEGGUTOR @ MIRACLE_SEED, FEMALE
+		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ENERGY_BALL, PSYCHIC_M, EARTH_POWER, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, BEWEAR @ BLACK_BELT, FEMALE
+		tr_extra FLUFFY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CLOSE_COMBAT, DOUBLE_EDGE, EARTHQUAKE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 16, GRANBULL @ FAIRYFEATHER, FEMALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves PLAY_ROUGH, CLOSE_COMBAT, WILD_CHARGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, MAGCARGO @ ROCKY_HELMET, FEMALE
+		tr_extra MAGMA_ARMOR, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves POWER_GEM, MOONBLAST, EARTH_POWER, SHELL_SMASH
+	tr_mon LEVEL_FROM_BADGES + 19, FROSMOTH @ NEVERMELTICE, FEMALE
+		tr_extra ICE_SCALES, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves FLAMETHROWER, BUG_BUZZ, ENERGY_BALL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, "Puddle", SWAMPERT @ LEFTOVERS, FEMALE
+		tr_extra TORRENT, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves AQUA_TAIL, EARTHQUAKE, FOUL_PLAY, TOXIC
+	end_trainer
+
+	def_trainer 46, "Lyra" ; Samurott, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, TALONFLAME @ LIFE_ORB, FEMALE
+		tr_extra GALE_WINGS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 18, SYLVEON @ FAIRYFEATHER, FEMALE
+		tr_extra PIXILATE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves MOONBLAST, FLASH_CANNON, AURA_SPHERE, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 16, DONPHAN @ ROCKY_HELMET, FEMALE
+		tr_extra STURDY, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves EARTHQUAKE, GUNK_SHOT, FOUL_PLAY, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 19, LILLIGANT @ EXPERT_BELT, FEMALE | HISUIAN_FORM
+		tr_extra CHLOROPHYLL, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves POWER_WHIP_WOOD_HAMMER, CLOSE_COMBAT, POISON_JAB, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, MEOWSTIC @ TWISTEDSPOON, FEMALE | MEOWSTIC_FEMALE_FORM
+		tr_extra KEEN_EYE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ENERGY_BALL, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 20, "Pearl", SAMUROTT @ LEFTOVERS, FEMALE
+		tr_extra SHARPNESS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, POWER_WHIP_WOOD_HAMMER, ICE_BEAM, TOXIC
+	end_trainer
+
+	def_trainer 47, "Lyra" ; Samurott, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, ARCANINE @ LIFE_ORB, FEMALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, RAICHU @ FOCUS_SASH, FEMALE | ALOLAN_FORM
+		tr_extra MOTOR_DRIVE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves PSYCHIC_M, WILD_CHARGE, FOCUS_BLAST, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 16, SCIZOR @ ROCKY_HELMET, FEMALE
+		tr_extra TECHNICIAN, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_HEAD_HYPER_FANG, X_SCISSOR, CLOSE_COMBAT, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, PARASECT @ MIRACLE_SEED, FEMALE
+		tr_extra EFFECT_SPORE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves SEED_BOMB, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, PERSIAN @ SILK_SCARF, FEMALE
+		tr_extra TECHNICIAN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DOUBLE_EDGE, PLAY_ROUGH, POWER_GEM, SING_HYPNOSIS_SPORE
+	tr_mon LEVEL_FROM_BADGES + 20, "Pearl", SAMUROTT @ LEFTOVERS, FEMALE
+		tr_extra SHARPNESS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, POWER_WHIP_WOOD_HAMMER, ICE_BEAM, TOXIC
+	end_trainer
+
+	def_trainer 48, "Lyra" ; Samurott, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, ARBOLIVA @ MIRACLE_SEED, FEMALE
+		tr_extra EARLY_BIRD, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ENERGY_BALL, HYPER_VOICE, EARTH_POWER, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 18, HOUNDOOM @ FOCUS_SASH, FEMALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves POWER_GEM, FLAMETHROWER, SLUDGE_BOMB, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 16, LUCARIO @ LIFE_ORB, FEMALE
+		tr_extra INNER_FOCUS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLASH_CANNON, CLOSE_COMBAT, EARTHQUAKE, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, ESPATHRA @ EXPERT_BELT, FEMALE
+		tr_extra SPEED_BOOST, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves PSYCHIC_M, ENERGY_BALL, FLASH_CANNON, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, LUXRAY @ BLACKGLASSES, FEMALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 20, "Pearl", SAMUROTT @ LEFTOVERS, FEMALE
+		tr_extra SHARPNESS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, POWER_WHIP_WOOD_HAMMER, ICE_BEAM, TOXIC
+	end_trainer
+
+	def_trainer 49, "Lyra" ; Greninja, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, BUTTERFREE @ FOCUS_SASH, FEMALE
+		tr_extra TINTED_LENS, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves AIR_SLASH, BUG_BUZZ, ENERGY_BALL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 18, CLEFABLE @ FAIRYFEATHER, FEMALE
+		tr_extra MAGIC_GUARD, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves MOONBLAST, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST, FOCUS_BLAST, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 16, PAWMOT @ LIFE_ORB, FEMALE
+		tr_extra VOLT_ABSORB, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves CLOSE_COMBAT, WILD_CHARGE, SEED_BOMB, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, RAPIDASH @ EXPERT_BELT, FEMALE
+		tr_extra FLASH_FIRE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves FLARE_BLITZ_WAVE_CRASH, PLAY_ROUGH, HI_JUMP_KICK, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, APPLETUN @ MIRACLE_SEED, FEMALE
+		tr_extra THICK_FAT, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves EARTH_POWER, DRAGON_PULSE_POLLEN_PUFF, EARTHQUAKE, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 20, "Ribbit", GRENINJA @ LEFTOVERS, FEMALE
+		tr_extra PROTEAN, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, DARK_PULSE, ICE_BEAM, TOXIC
+	end_trainer
+
+	def_trainer 50, "Lyra" ; Greninja, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, VILEPLUME @ MIRACLE_SEED, FEMALE
+		tr_extra CHLOROPHYLL, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ENERGY_BALL, SLUDGE_BOMB, MOONBLAST, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 18, EMOLGA @ FOCUS_SASH, FEMALE
+		tr_extra MOTOR_DRIVE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves AIR_SLASH, WILD_CHARGE, U_TURN, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, STEELIX @ ROCKY_HELMET, FEMALE
+		tr_extra SHEER_FORCE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves IRON_TAIL, EARTHQUAKE, AQUA_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, ARCANINE @ LIFE_ORB, FEMALE | HISUIAN_FORM
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves STONE_EDGE, FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, FARIGIRAF @ TWISTEDSPOON, FEMALE
+		tr_extra SAP_SIPPER, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ZEN_HEADBUTT, HYPER_VOICE, ENERGY_BALL, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 20, "Ribbit", GRENINJA @ LEFTOVERS, FEMALE
+		tr_extra PROTEAN, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, DARK_PULSE, ICE_BEAM, TOXIC
+	end_trainer
+
+	def_trainer 51, "Lyra" ; Greninja, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, STARAPTOR @ LIFE_ORB, FEMALE
+		tr_extra INTIMIDATE, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves CLOSE_COMBAT, BRAVE_BIRD, ICICLE_CRASH, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 18, PARASECT @ MIRACLE_SEED, FEMALE
+		tr_extra EFFECT_SPORE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves SEED_BOMB, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 16, GRANBULL @ FAIRYFEATHER, FEMALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves PLAY_ROUGH, CLOSE_COMBAT, WILD_CHARGE, BULK_UP
+	tr_mon LEVEL_FROM_BADGES + 19, MAGCARGO @ ROCKY_HELMET, FEMALE
+		tr_extra MAGMA_ARMOR, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves POWER_GEM, MOONBLAST, EARTH_POWER, SHELL_SMASH
+	tr_mon LEVEL_FROM_BADGES + 19, GOODRA @ POISON_BARB, FEMALE
+		tr_extra SAP_SIPPER, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves SLUDGE_BOMB, DRAGON_PULSE_POLLEN_PUFF, AQUA_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 20, "Ribbit", GRENINJA @ LEFTOVERS, FEMALE
+		tr_extra PROTEAN, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, DARK_PULSE, ICE_BEAM, TOXIC
+	end_trainer
+
+	def_trainer 52, "Lyra" ; Primarina, team 1
+	tr_mon LEVEL_FROM_BADGES + 16, LURANTIS @ MIRACLE_SEED, FEMALE
+		tr_extra LEAF_GUARD, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, CLOSE_COMBAT, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 18, NINETALES @ LIFE_ORB, FEMALE
+		tr_extra FLASH_FIRE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves FLAMETHROWER, ENERGY_BALL, DARK_PULSE, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 16, AMPHAROS @ MAGNET, FEMALE
+		tr_extra MOLD_BREAKER, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves THUNDERBOLT, FOCUS_BLAST, DRAGON_PULSE_POLLEN_PUFF, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 19, ESPEON @ FOCUS_SASH, FEMALE
+		tr_extra MAGIC_BOUNCE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves PSYCHIC_M, FLASH_CANNON, POWER_GEM, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, AMBIPOM @ EXPERT_BELT, FEMALE
+		tr_extra TECHNICIAN, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves DOUBLE_EDGE, SEED_BOMB, SHADOW_CLAW, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 20, "Splash", PRIMARINA @ LEFTOVERS, FEMALE
+		tr_extra PIXILATE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MOONBLAST, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 53, "Lyra" ; Primarina, team 2
+	tr_mon LEVEL_FROM_BADGES + 16, TALONFLAME @ LIFE_ORB, FEMALE
+		tr_extra GALE_WINGS, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, U_TURN, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 18, LUXRAY @ BLACKGLASSES, FEMALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves CRUNCH, WILD_CHARGE, PLAY_ROUGH, THUNDER_WAVE_GLARE_STUN_SPORE
+	tr_mon LEVEL_FROM_BADGES + 16, TINKATON @ EXPERT_BELT, FEMALE
+		tr_extra MOLD_BREAKER, SPE_UP_SATK_DOWN
+		tr_evs 252 Atk, 4 SDf, 252 Spe
+		tr_moves GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, PLAY_ROUGH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SWORDS_DANCE
+	tr_mon LEVEL_FROM_BADGES + 19, TREVENANT @ MIRACLE_SEED, FEMALE
+		tr_extra NATURAL_CURE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves POWER_WHIP_WOOD_HAMMER, SHADOW_CLAW, EARTHQUAKE, WILL_O_WISP
+	tr_mon LEVEL_FROM_BADGES + 19, WYRDEER @ TWISTEDSPOON, FEMALE
+		tr_extra INTIMIDATE, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves PSYSHOCK, DOUBLE_EDGE, HI_JUMP_KICK, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 20, "Splash", PRIMARINA @ LEFTOVERS, FEMALE
+		tr_extra PIXILATE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MOONBLAST, FOCUS_BLAST, SING_HYPNOSIS_SPORE
+	end_trainer
+
+	def_trainer 54, "Lyra" ; Primarina, team 3
+	tr_mon LEVEL_FROM_BADGES + 16, ARBOLIVA @ MIRACLE_SEED, FEMALE
+		tr_extra EARLY_BIRD, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves ENERGY_BALL, HYPER_VOICE, EARTH_POWER, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 18, VIVILLON @ LIFE_ORB, FEMALE
+		tr_extra TINTED_LENS, SATK_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves HURRICANE, BUG_BUZZ, ENERGY_BALL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
+	tr_mon LEVEL_FROM_BADGES + 16, MEOWSTIC @ EXPERT_BELT, FEMALE | MEOWSTIC_FEMALE_FORM
+		tr_extra KEEN_EYE, SPE_UP_ATK_DOWN
+		tr_evs 252 SAt, 4 SDf, 252 Spe
+		tr_moves PSYCHIC_M, FOCUS_BLAST, ENERGY_BALL, NASTY_PLOT
+	tr_mon LEVEL_FROM_BADGES + 19, ARMAROUGE @ ROCKY_HELMET, FEMALE
+		tr_extra FLAME_BODY, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves PSYCHIC_M, HYDRO_PUMP_ARMOR_CANNON, FOCUS_BLAST, CALM_MIND
+	tr_mon LEVEL_FROM_BADGES + 19, MUDSDALE @ SOFT_SAND, FEMALE
+		tr_extra INNER_FOCUS, ATK_UP_SATK_DOWN
+		tr_evs 252 HP, 252 Atk, 4 SDf
+		tr_moves EARTHQUAKE, CLOSE_COMBAT, STONE_EDGE, TOXIC
+	tr_mon LEVEL_FROM_BADGES + 20, "Splash", PRIMARINA @ LEFTOVERS, FEMALE
+		tr_extra PIXILATE, SATK_UP_ATK_DOWN
+		tr_evs 252 HP, 252 SAt, 4 SDf
+		tr_moves HYDRO_PUMP_ARMOR_CANNON, MOONBLAST, FOCUS_BLAST, SING_HYPNOSIS_SPORE
 	end_trainer
 
 

@@ -147,20 +147,8 @@ DragonsDenB1FRivalScript:
 	waitbutton
 	writetext .GiveEggText
 	promptbutton
-	checkevent EVENT_RIVAL_GOT_CHIKORITA
-	iftruefwd .GiveChikoritaEgg
-	checkevent EVENT_RIVAL_GOT_CYNDAQUIL
-	iftruefwd .GiveCyndaquilEgg
-	giveegg TOTODILE
-	sjumpfwd .GotRivalsEgg
-
-.GiveChikoritaEgg:
-	giveegg CHIKORITA
-	sjumpfwd .GotRivalsEgg
-
-.GiveCyndaquilEgg:
-	giveegg CYNDAQUIL
-.GotRivalsEgg
+	special GetRivalStarter
+	giveegg USE_SCRIPT_VAR
 	iffalsefwd .PartyAndBoxFull
 	writetext .DescribeEggText
 	waitbutton
