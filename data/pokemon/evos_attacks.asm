@@ -5307,7 +5307,7 @@ endc
 	learnset 45, DOUBLE_EDGE
 	learnset 49, EXTRASENSORY ; Last Resort → egg move
 	learnset 53, PLAY_ROUGH ; After You → Sw/Sh move
-	learnset 56, PETAL_DANCE_AEROBLAST ; Aeroblast
+	learnset 56, PETAL_DANCE_AEROBLAST ; Heat Wave
 
 	evos_attacks Natu
 	evo_data EVOLVE_LEVEL, 25, XATU
@@ -7724,7 +7724,7 @@ evos_attacks Smeargle
 	learnset 20, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 35, TAILWIND ; new move
 	learnset 50, MOONBLAST ; non-canon
-	learnset 60, PETAL_DANCE_AEROBLAST ; Aeroblast
+	learnset 60, PETAL_DANCE_AEROBLAST ; Heat Wave
 
 	evos_attacks Yanmega
 	learnset 1, DRAGONBREATH ; evolution move
