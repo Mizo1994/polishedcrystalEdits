@@ -16,6 +16,8 @@ DEF MAGNET_RISE_TURNS EQU 4 ; including the turn it is used
 DEF CURSE_TURNS EQU 5 ; including the turn it is used
 DEF GRUDGE_TURNS EQU CURSE_TURNS ; including the turn it is used
 DEF SEANCE_TURNS EQU 5 ; including the turn it is used
+DEF MYCELIUM_TRAP_TURNS EQU 5 ; including the turn it is used
+DEF MYCELIUM_TRAP_HP EQU 30 ; absorbed when it is used, and again at the end of each turn
 DEF DRAGON_CHEER_TURNS EQU 3 ; turns of random stat raises after Dragon Cheer
 
 ; turns that sleep lasts
@@ -106,6 +108,7 @@ DEF HYPER_DRILL_POWER      EQU 100 ; Giga Impact's slot
 DEF DARKEST_LARIAT_POWER   EQU 85 ; Rage's slot (has to be the same as Kowtow Cleave's)
 DEF VIKING_CLEAVE_POWER    EQU 100 ; Rage's slot
 DEF SHACKLE_SHOT_POWER     EQU 80 ; Crabhammer's slot
+DEF MORTAL_SPIN_POWER      EQU 60 ; Wrap's slot
 DEF THROAT_CHOP_POWER      EQU 80 ; Octazooka's slot
 DEF WATER_SHURIKEN_POWER   EQU 15 ; Icicle Spear's slot
 DEF TAIL_SLAP_POWER        EQU 30 ; Double Slap's slot
@@ -128,6 +131,7 @@ DEF LAUGHING_GAS_POWER     EQU 60 ; Bubble Beam's slot
 DEF BLOOD_MOON_POWER       EQU 140 ; Gigaton Hammer's slot
 DEF SONIC_BOOM_POWER       EQU 20 ; Dragon Rage's slot (the damage it does)
 DEF ASTONISH_POWER         EQU 30 ; Mega Drain's slot
+DEF HEADLONG_RUSH_POWER    EQU 120 ; Head Smash's slot
 DEF POISON_TAIL_POWER      EQU 50 ; Karate Chop's slot
 DEF GRAVEL_STORM_POWER     EQU 70 ; Venoshock's slot
 DEF SOLAR_BLADE_POWER      EQU 125 ; Thrash's slot
@@ -400,6 +404,11 @@ DEF ARCANE_BLOOM_PLANTED EQU 1 << 5 ; used this turn
 DEF ARCANE_BLOOM_BUDDED  EQU 2 << 5 ; one turn later
 DEF ARCANE_BLOOM_READY   EQU 3 << 5 ; raises all stats at the end of the turn
 DEF ARCANE_BLOOM_SPENT   EQU 4 << 5 ; has raised them: does nothing more
+
+; wPlayerSeanceCount or wEnemySeanceCount bit masks (stackable): turns left
+DEF SIDE_SEANCE        EQU %00001111
+DEF SIDE_MYCELIUM_TRAP EQU %11110000
+DEF SIDE_MYCELIUM_TRAP_TURN EQU 1 << 4 ; one turn of SIDE_MYCELIUM_TRAP
 
 ; wPlayerGuards or wEnemyGuards bit masks (stackable)
 DEF GUARD_SAFEGUARD EQU %00001111

@@ -2361,6 +2361,32 @@ RapidSpin:
 	clearhazards
 	endmove
 
+MortalSpin:
+; Wrap's slot for Mortal Spin users: poisons the target and, like Rapid Spin, frees
+; the user from Leech Seed, trapping moves and the hazards on its side
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	poisontarget
+	posthiteffects
+	clearhazards
+	endmove
+
 HealingLight:
 	checkobedience
 	usedmovetext
@@ -2905,6 +2931,18 @@ Seance:
 	hastarget
 	checkhit
 	seance
+	endmove
+
+MyceliumTrap:
+; Sticky Web's slot for Mycelium Trap users
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	bounceback
+	myceliumtrap
 	endmove
 
 StrengthSap:

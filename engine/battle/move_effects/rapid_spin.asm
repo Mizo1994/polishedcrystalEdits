@@ -18,6 +18,7 @@ BattleCommand_clearhazards:
 	push de
 	push hl
 	farcall ClearStealthRock
+	farcall ClearMyceliumTrap
 	pop hl
 	ld a, [hl]
 	and HAZARDS_SPIKES

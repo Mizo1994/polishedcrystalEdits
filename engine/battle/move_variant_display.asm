@@ -108,6 +108,8 @@ GetTempMonMovePower::
 	jr nz, .next
 	cp DOUBLE_SLAP_PIN_MISSILE
 	jr z, .double_slap
+	cp HEAD_SMASH
+	jp z, .head_smash
 	cp DRAGON_RAGE
 	jr z, .dragon_rage
 	cp MEGA_DRAIN
@@ -130,10 +132,12 @@ GetTempMonMovePower::
 	jr z, .gigaton_power
 	cp RAGE
 	jr z, .rage
+	cp BUG_BITE
+	jr z, .bug_bite
 	cp MYSTIC_FIRE
 	jr z, .mystic_fire
 	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
-	jr z, .fiery_dance
+	jp z, .fiery_dance
 	cp CEASELESS_EDGE_STONE_AXE
 	jp nz, .base
 	ld a, d
@@ -146,20 +150,20 @@ GetTempMonMovePower::
 	cp GRASS ; Dragon Darts is as strong as Bonemerang
 	ld b, GRAV_APPLE_POWER
 	jp z, .variant
-	jr .base
+	jp .base
 .mega_drain
 	ld a, d
 	cp GHOST ; Bouncy Bubble is as strong as Mega Drain
 	ld b, ASTONISH_POWER
-	jr z, .variant
-	jr .base
+	jp z, .variant
+	jp .base
 .dragon_rage
 	ld a, d
 	cp PSYCHIC
 	ld b, PSYWAVE_POWER
-	jr z, .variant
+	jp z, .variant
 	ld b, SONIC_BOOM_POWER
-	jr .variant
+	jp .variant
 .double_slap
 	ld a, d
 	and a ; cp NORMAL ; Pin Missile is as strong as Double Slap
@@ -193,6 +197,12 @@ GetTempMonMovePower::
 	ld b, BLOOD_MOON_POWER
 	jr z, .variant
 	jr .base
+.bug_bite
+	ld a, d
+	cp WATER ; Pluck is as strong as Bug Bite
+	ld b, FLIP_TURN_POWER
+	jr z, .variant
+	jr .base
 .rage
 	ld a, d
 	cp STEEL
@@ -217,6 +227,12 @@ GetTempMonMovePower::
 	ld a, d
 	cp ELECTRIC ; the other variants are as strong as Drill Peck
 	ld b, PLASMA_FISTS_POWER
+	jr z, .variant
+	jr .base
+.head_smash
+	ld a, d
+	cp GROUND ; Chloroblast is as strong as Head Smash
+	ld b, HEADLONG_RUSH_POWER
 	jr z, .variant
 	jr .base
 .petal_dance
@@ -246,7 +262,6 @@ GetTempMonMovePower::
 ; move, power of its variant
 	db FAKE_OUT, FIRST_IMPRESSION_POWER
 	db FOUL_PLAY, BODY_PRESS_POWER
-	db BUG_BITE, FLIP_TURN_POWER
 	db FEINT_ATTACK, FLOWER_TRICK_POWER
 	db GIGA_IMPACT, HYPER_DRILL_POWER
 	db DOUBLE_KICK, TRIPLE_KICK_POWER
@@ -265,4 +280,5 @@ GetTempMonMovePower::
 	db MAGNITUDE, BULLET_SEED_POWER
 	db RAZOR_LEAF, SCALE_SHOT_POWER
 	db VENOSHOCK, GRAVEL_STORM_POWER
+	db WRAP, MORTAL_SPIN_POWER
 .VariantPowersEnd:

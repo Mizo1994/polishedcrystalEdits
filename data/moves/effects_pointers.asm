@@ -216,4 +216,6 @@ MoveEffectsPointers:
 	dw NormalHit ; EFFECT_DARKEST_LARIAT
 	dw ChillingWater
 	dw NormalHit ; EFFECT_VIKING_CLEAVE
+	dw MyceliumTrap
+	dw MortalSpin
 	assert_table_length NUM_MOVE_EFECTS

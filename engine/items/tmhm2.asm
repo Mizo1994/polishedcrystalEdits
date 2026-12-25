@@ -427,8 +427,8 @@ GetMoveDesc:
 .not_recover
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jr nz, .not_drill_peck
-	; Drill Peck's slot doubles as Leaf Blade, Meteor Mash, Raging Bull and
-	; Plasma Fists
+	; Drill Peck's slot doubles as Leaf Blade, Meteor Mash, Raging Bull,
+	; Plasma Fists and Dragon Hammer
 	farcall GetDrillPeckFormIndex
 	and a
 	ld hl, DrillPeckDescription
@@ -442,7 +442,10 @@ GetMoveDesc:
 	dec a
 	ld hl, RagingBullDescription
 	ret z
+	dec a
 	ld hl, PlasmaFistsDescription
+	ret z
+	ld hl, DragonHammerDescription
 	ret
 
 .not_drill_peck
@@ -1084,6 +1087,17 @@ GetMoveDesc:
 	ret
 
 .not_peck
+	cp WRAP
+	jr nz, .not_wrap
+	; Wrap's slot doubles as Mortal Spin
+	farcall GetWrapFormIndex
+	and a
+	ld hl, WrapDescription
+	ret z
+	ld hl, MortalSpinDescription
+	ret
+
+.not_wrap
 	cp KARATE_CHOP
 	jr nz, .not_karate_chop
 	; Karate Chop's slot doubles as Poison Tail
@@ -1097,11 +1111,14 @@ GetMoveDesc:
 .not_karate_chop
 	cp HEAD_SMASH
 	jr nz, .not_head_smash
-	; Head Smash's slot doubles as Chloroblast
+	; Head Smash's slot doubles as Chloroblast and Headlong Rush
 	farcall GetHeadSmashFormIndex
 	and a
 	ld hl, HeadSmashDescription
 	ret z
+	dec a
+	ld hl, HeadlongRushDescription
+	ret nz
 	ld hl, ChloroblastDescription
 	ret
 
@@ -1174,12 +1191,15 @@ GetMoveDesc:
 .not_bug_buzz
 	cp BUG_BITE
 	jr nz, .not_bug_bite
-	; Bug Bite's slot doubles as Flip Turn
+	; Bug Bite's slot doubles as Flip Turn and Pluck
 	farcall GetBugBiteFormIndex
 	and a
 	ld hl, BugBiteDescription
 	ret z
+	dec a
 	ld hl, FlipTurnDescription
+	ret z
+	ld hl, PluckDescription
 	ret
 
 .not_bug_bite
@@ -1227,6 +1247,17 @@ GetMoveDesc:
 	ret
 
 .not_dazzle
+	cp STICKY_WEB
+	jr nz, .not_sticky_web
+	; Sticky Web's slot doubles as Mycelium Trap
+	farcall GetStickyWebFormIndex
+	and a
+	ld hl, StickyWebDescription
+	ret z
+	ld hl, MyceliumTrapDescription
+	ret
+
+.not_sticky_web
 	cp BELLY_DRUM
 	jr nz, .not_belly_drum
 	; Belly Drum's slot doubles as Power Trick

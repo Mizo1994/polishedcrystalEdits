@@ -40,6 +40,7 @@ INCLUDE "data/pokemon/pollen_puff_users.asm"
 INCLUDE "data/pokemon/psyshield_bash_users.asm"
 INCLUDE "data/pokemon/esper_wing_users.asm"
 INCLUDE "data/pokemon/leaf_blade_users.asm"
+INCLUDE "data/pokemon/dragon_hammer_users.asm"
 INCLUDE "data/pokemon/shadow_bone_users.asm"
 INCLUDE "data/pokemon/shackle_shot_users.asm"
 INCLUDE "data/pokemon/aqua_cutter_users.asm"
@@ -108,7 +109,9 @@ INCLUDE "data/pokemon/stun_spore_users.asm"
 INCLUDE "data/pokemon/pin_missile_users.asm"
 INCLUDE "data/pokemon/grudge_users.asm"
 INCLUDE "data/pokemon/seance_users.asm"
+INCLUDE "data/pokemon/mycelium_trap_users.asm"
 INCLUDE "data/pokemon/flip_turn_users.asm"
+INCLUDE "data/pokemon/pluck_users.asm"
 INCLUDE "data/pokemon/first_impression_users.asm"
 INCLUDE "data/pokemon/body_press_users.asm"
 INCLUDE "data/pokemon/strength_sap_users.asm"
@@ -151,8 +154,10 @@ INCLUDE "data/pokemon/astonish_users.asm"
 INCLUDE "data/pokemon/branch_poke_users.asm"
 INCLUDE "data/pokemon/triple_kick_users.asm"
 INCLUDE "data/pokemon/chloroblast_users.asm"
+INCLUDE "data/pokemon/headlong_rush_users.asm"
 INCLUDE "data/pokemon/solar_blade_users.asm"
 INCLUDE "data/pokemon/barb_barrage_users.asm"
+INCLUDE "data/pokemon/mortal_spin_users.asm"
 INCLUDE "data/pokemon/hyper_drill_users.asm"
 INCLUDE "data/pokemon/grav_apple_users.asm"
 INCLUDE "data/pokemon/apple_acid_users.asm"
@@ -677,6 +682,9 @@ AdjustBattleMoveType:
 	cp TAUNT
 	call z, .GetCaster ; Powder Dust; may change bc
 	ld a, [wNamedObjectIndex]
+	cp STICKY_WEB
+	call z, .GetCaster ; Mycelium Trap; may change bc
+	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
 	ld a, [wNamedObjectIndex]
@@ -819,6 +827,8 @@ AdjustBattleMoveType:
 	dw .Grudge
 	db DAZZLE
 	dw .Seance
+	db STICKY_WEB
+	dw .MyceliumTrap
 	db SUNNY_DAY
 	dw .TwilightNight
 	db MOONBLAST
@@ -848,7 +858,7 @@ AdjustBattleMoveType:
 	db DOUBLE_KICK
 	dw .TripleKick
 	db HEAD_SMASH
-	dw .NightShade ; Chloroblast is special
+	dw .HeadlongRush
 	db THRASH
 	dw .SolarBlade
 	db INFERNAL_PARADE_BITTER_MALICE
@@ -867,6 +877,8 @@ AdjustBattleMoveType:
 	dw .ScaleShot
 	db VENOSHOCK
 	dw .GravelStorm
+	db WRAP
+	dw .MortalSpin
 	db 0
 
 .PartnerMove:
@@ -1173,6 +1185,12 @@ AdjustBattleMoveType:
 	lb de, EFFECT_POWDER_DUST, 0
 	jmp .SetEffect
 
+.MyceliumTrap:
+; Sticky Web's slot used as Mycelium Trap: absorbs HP now and for a few turns.
+	push de
+	lb de, EFFECT_MYCELIUM_TRAP, 0
+	jmp .SetEffect
+
 .Flash:
 ; Smokescreen's slot used as Flash: may dazzle the target instead of confusing it.
 	push de
@@ -1183,7 +1201,7 @@ AdjustBattleMoveType:
 ; Shell Smash's slot used as Grudge: haunts the target's side, taking PP.
 	push de
 	lb de, EFFECT_GRUDGE, 0
-	jr .SetEffect
+	jmp .SetEffect
 
 .Seance:
 ; Dazzle's slot used as Séance: haunts the target's side, draining HP.
@@ -1226,8 +1244,11 @@ AdjustBattleMoveType:
 	jr .SetEffectAndPower
 
 .FlipTurn:
-; Bug Bite's slot used as Flip Turn: a bit stronger, and switches out after
-; hitting instead of eating the target's Berry.
+; Bug Bite's slot used as Flip Turn (the Water-type variant): a bit stronger, and
+; switches out after hitting instead of eating the target's Berry.
+	ld a, d
+	cp WATER
+	ret nz ; Pluck
 	push de
 	lb de, EFFECT_SWITCH_HIT, FLIP_TURN_POWER
 	jr .SetEffectAndPower
@@ -1579,6 +1600,27 @@ AdjustBattleMoveType:
 	lb de, EFFECT_BARB_BARRAGE, 50
 	jp .SetEffect
 
+.HeadlongRush:
+; Head Smash's slot used as Headlong Rush (the Ground-type variant): weaker, but it
+; lowers the user's defenses instead of having recoil. Chloroblast, the other
+; variant, is special. Preserves de.
+	ld a, d
+	cp GROUND
+	jp nz, .NightShade
+	push de
+	lb de, EFFECT_CLOSE_COMBAT, HEADLONG_RUSH_POWER
+	jp .SetEffectAndPower
+
+.MortalSpin:
+; Wrap's slot used as Mortal Spin: a bit stronger, and always poisons the target and
+; clears the user's side like Rapid Spin instead of trapping. Preserves de.
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], MORTAL_SPIN_POWER
+	lb de, EFFECT_MORTAL_SPIN, 100
+	jp .SetEffect
+
 .HyperDrill:
 ; Giga Impact's slot used as Hyper Drill: weaker, but with no recharge turn. It also
 ; hits through Protect, which BattleCommand_checkhit tells by this effect.
@@ -1862,6 +1904,9 @@ MoveStatVariants:
 	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	dw PlasmaFistsUsers
 	db ELECTRIC, 0
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw DragonHammerUsers
+	db DRAGON, 0
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers
 	db GHOST, 100
@@ -2123,6 +2168,9 @@ MoveStatVariants:
 	db BUG_BITE
 	dw FlipTurnUsers
 	db WATER, 0
+	db BUG_BITE
+	dw PluckUsers
+	db FLYING, 0
 	db FAKE_OUT
 	dw FirstImpressionUsers
 	db BUG, 0
@@ -2195,6 +2243,9 @@ MoveStatVariants:
 	db DAZZLE
 	dw SeanceUsers
 	db GHOST, 0
+	db STICKY_WEB
+	dw MyceliumTrapUsers
+	db POISON, 100
 	db SUNNY_DAY
 	dw TwilightNightUsers
 	db DARK, 0
@@ -2240,6 +2291,9 @@ MoveStatVariants:
 	db HEAD_SMASH
 	dw ChloroblastUsers
 	db GRASS, 95
+	db HEAD_SMASH
+	dw HeadlongRushUsers
+	db GROUND, 100
 	db THRASH
 	dw SolarBladeUsers
 	db GRASS, 0
@@ -2264,6 +2318,9 @@ MoveStatVariants:
 	db RAZOR_LEAF
 	dw ScaleShotUsers
 	db DRAGON, 90
+	db WRAP
+	dw MortalSpinUsers
+	db POISON, 100
 	db 0
 
 GetMoveVariantStats::
@@ -2536,6 +2593,23 @@ CheckUserIsFlipTurnUser::
 	ld hl, FlipTurnUsers
 	jmp _CheckMoveUserInList
 
+CheckUserBitesWithBugBite::
+; Carry if the Pokemon using the current move uses Bug Bite's slot as Bug Bite
+; itself, not as Flip Turn or Pluck. Preserves bc, de and hl.
+	call CheckUserIsFlipTurnUser
+	ccf
+	ret nc
+	call CheckUserIsPluckUser
+	ccf
+	ret
+
+CheckUserIsPluckUser:
+; Carry if the Pokemon using the current move uses Bug Bite's slot as Pluck.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, PluckUsers
+	jmp _CheckMoveUserInList
+
 AddHighCritStages::
 ; Add the move's own critical hit stages to c: 1 for a high critical hit ratio,
 ; or enough to guarantee one for Zippy Zap and Flower Trick. Preserves b, de and
@@ -2573,10 +2647,10 @@ INCLUDE "data/moves/critical_hit_moves.asm"
 CheckHighCritMove::
 ; Carry if the current move has a high critical hit ratio. Crabhammer's slot
 ; does, except as Shadow Bone or High Horsepower; Petal Dance's
-; slot does only as Aeroblast; Drill Peck's slot does, except as Meteor Mash or
-; Raging Bull; Flame Charge's slot does only as Esper Wing; Mud-Slap's slot
-; does only as Twin Beam; Icicle Crash's slot does only as Blaze Kick;
-; Acid's slot does only as Air Cutter; Flamethrower's slot does only as Freeze-Dry;
+; slot does only as Aeroblast; Drill Peck's slot does, except as Meteor Mash, Raging
+; Bull or Dragon Hammer; Flame Charge's slot does only as Esper Wing; Mud-Slap's
+; slot does only as Twin Beam; Icicle Crash's slot does only as Blaze Kick; Acid's
+; slot does only as Air Cutter; Flamethrower's slot does only as Freeze-Dry;
 ; Ceaseless Edge's slot does, except as Focus Punch; Psycho Cut's slot does, except
 ; as Psychic Fangs; Karate Chop's slot does, except as Poison Tail; Razor Leaf's
 ; slot does, except as Scale Shot.
@@ -2611,6 +2685,9 @@ CheckHighCritMove::
 	ccf
 	ret nc
 	call CheckUserIsRagingBullUser
+	ccf
+	ret nc
+	call CheckUserIsDragonHammerUser
 	ccf
 	ret
 .not_drill_peck
@@ -2783,6 +2860,12 @@ CheckUserIsLeafBladeUser::
 ; Carry if the user's Drill Peck is Leaf Blade. Preserves bc, de and hl.
 	push hl
 	ld hl, LeafBladeUsers
+	jmp _CheckMoveUserInList
+
+CheckUserIsDragonHammerUser:
+; Carry if the user's Drill Peck is Dragon Hammer. Preserves bc, de and hl.
+	push hl
+	ld hl, DragonHammerUsers
 	jmp _CheckMoveUserInList
 
 CheckUserIsAquaCutterUser::
@@ -3328,6 +3411,8 @@ GetTempMonMoveCategory::
 	jr nc, .keep
 	cp ELECTRIC ; Electroweb and Buzzy Buzz are special like the moves they replace
 	jr z, .keep
+	cp GROUND ; Headlong Rush is physical like Head Smash
+	jr z, .keep
 	cp STEEL ; Mirror Shot is special like Octazooka
 	jr nz, .variant_category
 	ld a, [wCurMove]
@@ -3608,6 +3693,8 @@ MoveNameVariants:
 	dw RagingBullUsers, .RagingBull
 	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	dw PlasmaFistsUsers, .PlasmaFists
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw DragonHammerUsers, .DragonHammer
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers, .ShadowBone
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
@@ -3782,6 +3869,8 @@ MoveNameVariants:
 	dw TripleKickUsers, .TripleKick
 	db BUG_BITE
 	dw FlipTurnUsers, .FlipTurn
+	db BUG_BITE
+	dw PluckUsers, .Pluck
 	db FAKE_OUT
 	dw FirstImpressionUsers, .FirstImpression
 	db FOUL_PLAY
@@ -3794,6 +3883,8 @@ MoveNameVariants:
 	dw GrudgeUsers, .Grudge
 	db DAZZLE
 	dw SeanceUsers, .Seance
+	db STICKY_WEB
+	dw MyceliumTrapUsers, .MyceliumTrap
 	db SUNNY_DAY
 	dw TwilightNightUsers, .TwilightNight
 	db MOONBLAST
@@ -3858,6 +3949,8 @@ MoveNameVariants:
 	dw BranchPokeUsers, .BranchPoke
 	db HEAD_SMASH
 	dw ChloroblastUsers, .Chloroblast
+	db HEAD_SMASH
+	dw HeadlongRushUsers, .HeadlongRush
 	db THRASH
 	dw SolarBladeUsers, .SolarBlade
 	db INFERNAL_PARADE_BITTER_MALICE
@@ -3876,6 +3969,8 @@ MoveNameVariants:
 	dw ScaleShotUsers, .ScaleShot
 	db VENOSHOCK
 	dw GravelStormUsers, .GravelStorm
+	db WRAP
+	dw MortalSpinUsers, .MortalSpin
 	db 0
 
 ; The names are in a section of their own because "Move Variants" has no room for
@@ -3927,6 +4022,7 @@ MoveNameVariants.LeafBlade:   db "Leaf Blade@"
 MoveNameVariants.MeteorMash:  db "Meteor Mash@"
 MoveNameVariants.RagingBull:  db "Raging Bull@"
 MoveNameVariants.PlasmaFists: db "PlasmaFists@"
+MoveNameVariants.DragonHammer: db "DragonHammer@"
 MoveNameVariants.FlowerTrick: db "FlowerTrick@"
 MoveNameVariants.KowtowCleave: db "KowtowCleave@"
 MoveNameVariants.DarkestLariat: db "DarkstLariat@"
@@ -3998,12 +4094,14 @@ MoveNameVariants.PinMissile:  db "Pin Missile@"
 MoveNameVariants.TailSlap:    db "Tail Slap@"
 MoveNameVariants.TripleKick:  db "Triple Kick@"
 MoveNameVariants.FlipTurn:    db "Flip Turn@"
+MoveNameVariants.Pluck:       db "Pluck@"
 MoveNameVariants.FirstImpression: db "FirstImpress@"
 MoveNameVariants.BodyPress:   db "Body Press@"
 MoveNameVariants.StrengthSap: db "Strength Sap@"
 MoveNameVariants.PowerTrick:  db "Power Trick@"
 MoveNameVariants.Grudge:      db "Grudge@"
 MoveNameVariants.Seance:      db "Séance@"
+MoveNameVariants.MyceliumTrap: db "MyceliumTrap@"
 MoveNameVariants.TwilightNight: db "TwilightNite@"
 MoveNameVariants.EerieImpulse: db "EerieImpulse@"
 MoveNameVariants.CottonGuard: db "Cotton Guard@"
@@ -4053,6 +4151,7 @@ MoveNameVariants.GlaiveRush:  db "Glaive Rush@"
 MoveNameVariants.Astonish:    db "Astonish@"
 MoveNameVariants.BranchPoke:  db "Branch Poke@"
 MoveNameVariants.Chloroblast: db "Chloroblast@"
+MoveNameVariants.HeadlongRush: db "HeadlongRush@"
 MoveNameVariants.SolarBlade:  db "Solar Blade@"
 MoveNameVariants.BarbBarrage: db "Barb Barrage@"
 MoveNameVariants.HyperDrill:  db "Hyper Drill@"
@@ -4062,6 +4161,7 @@ MoveNameVariants.PoisonTail:  db "Poison Tail@"
 MoveNameVariants.GravelStorm: db "Gravel Storm@"
 MoveNameVariants.BulletSeed:  db "Bullet Seed@"
 MoveNameVariants.ScaleShot:   db "Scale Shot@"
+MoveNameVariants.MortalSpin:  db "Mortal Spin@"
 POPS
 
 GetMetronomeFormIndex::
@@ -4107,7 +4207,12 @@ GetBarrierFormIndex::
 
 GetDrillPeckFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Drill Peck, 1 Leaf Blade,
-; 2 Meteor Mash, 3 Raging Bull, 4 Plasma Fists.
+; 2 Meteor Mash, 3 Raging Bull, 4 Plasma Fists, 5 Dragon Hammer.
+	ld hl, DragonHammerUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 5
+	ret nz
 	ld hl, PlasmaFistsUsers
 	call GetListMovesFormIndex
 	and a
@@ -4583,15 +4688,22 @@ GetPeckFormIndex::
 	ld hl, BranchPokeUsers
 	jmp GetListMovesFormIndex
 
+GetWrapFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Wrap, 1 Mortal Spin.
+	ld hl, MortalSpinUsers
+	jmp GetListMovesFormIndex
+
 GetKarateChopFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Karate Chop, 1 Poison Tail.
 	ld hl, PoisonTailUsers
 	jmp GetListMovesFormIndex
 
 GetHeadSmashFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Head Smash, 1 Chloroblast.
+; Uses wListMovesSpecies/Form. Returns a = 0 Head Smash, 1 Chloroblast,
+; 2 Headlong Rush.
 	ld hl, ChloroblastUsers
-	jmp GetListMovesFormIndex
+	ld de, HeadlongRushUsers
+	jmp GetTwoListMovesFormIndex
 
 GetFlareBlitzFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Flare Blitz or Wave Crash, 1 Volt Tackle.
@@ -4624,9 +4736,11 @@ GetBugBuzzFormIndex::
 	jmp GetListMovesFormIndex
 
 GetBugBiteFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Bug Bite, 1 Flip Turn.
+; Uses wListMovesSpecies/Form. Returns a = 0 Bug Bite, 1 Flip Turn,
+; 2 Pluck.
 	ld hl, FlipTurnUsers
-	jmp GetListMovesFormIndex
+	ld de, PluckUsers
+	jmp GetTwoListMovesFormIndex
 
 GetFoulPlayFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Foul Play, 1 Body Press.
@@ -4673,6 +4787,11 @@ GetShellSmashFormIndex::
 GetDazzleFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Dazzle, 1 Séance.
 	ld hl, SeanceUsers
+	jmp GetListMovesFormIndex
+
+GetStickyWebFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Sticky Web, 1 Mycelium Trap.
+	ld hl, MyceliumTrapUsers
 	jmp GetListMovesFormIndex
 
 GetSunnyDayFormIndex::
@@ -4772,6 +4891,12 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_POWDER_DUST
 	jr .check_effect
 .not_taunt
+	cp STICKY_WEB
+	jr nz, .not_sticky_web
+	ld b, EFFECT_MYCELIUM_TRAP
+	ld de, ANIM_MYCELIUM_TRAP
+	jr .check_effect
+.not_sticky_web
 	cp GROWL
 	jr nz, .not_growl
 	ld b, EFFECT_NOBLE_ROAR
@@ -4898,6 +5023,7 @@ MoveAnimVariants:
 	anim_variant FAKE_TEARS_METAL_SOUND, ANIM_METAL_SOUND, MetalSoundUsers
 	anim_variant CHARM, ANIM_FEATHER_DANCE, FeatherDanceUsers
 	anim_variant BUG_BITE, ANIM_FLIP_TURN, FlipTurnUsers
+	anim_variant BUG_BITE, ANIM_PLUCK, PluckUsers
 	anim_variant FAKE_OUT, ANIM_FIRST_IMPRESSION, FirstImpressionUsers
 	anim_variant FOUL_PLAY, ANIM_BODY_PRESS, BodyPressUsers
 	anim_variant CAPTIVATE, ANIM_EERIE_IMPULSE, EerieImpulseUsers
@@ -4925,6 +5051,7 @@ MoveAnimVariants:
 	anim_variant KARATE_CHOP, ANIM_POISON_TAIL, PoisonTailUsers
 	anim_variant HEAD_SMASH, ANIM_CHLOROBLAST, ChloroblastUsers
 	anim_variant THRASH, ANIM_SOLAR_BLADE, SolarBladeUsers
+	anim_variant HEAD_SMASH, ANIM_HEADLONG_RUSH, HeadlongRushUsers
 	anim_variant GIGA_IMPACT, ANIM_HYPER_DRILL, HyperDrillUsers
 	anim_variant HEAD_SMASH, ANIM_CHLOROBLAST, ChloroblastUsers
 	anim_variant THRASH, ANIM_SOLAR_BLADE, SolarBladeUsers
@@ -4939,6 +5066,7 @@ MoveAnimVariants:
 	anim_variant ICICLE_SPEAR, ANIM_WATER_SHURIKEN, WaterShurikenUsers
 	anim_variant MAGNITUDE, ANIM_BULLET_SEED, BulletSeedUsers
 	anim_variant RAZOR_LEAF, ANIM_SCALE_SHOT, ScaleShotUsers
+	anim_variant WRAP, ANIM_MORTAL_SPIN, MortalSpinUsers
 	anim_variant ACID, ANIM_AIR_CUTTER, AirCutterUsers
 	anim_variant BUG_BUZZ, ANIM_SPARKLING_ARIA, SparklingAriaUsers
 	anim_variant SCALD, ANIM_SCORCHING_SANDS, ScorchingSandsUsers
@@ -4997,6 +5125,7 @@ MoveAnimVariants:
 	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_METEOR_MASH, MeteorMashUsers
 	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_RAGING_BULL, RagingBullUsers
 	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_PLASMA_FISTS, PlasmaFistsUsers
+	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_DRAGON_HAMMER, DragonHammerUsers
 	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_RAGING_BULL_FIGHTING, RagingBullFightingUsers
 	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_RAGING_BULL_FIRE, RagingBullFireUsers
 	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_RAGING_BULL_WATER, RagingBullWaterUsers

@@ -15,7 +15,7 @@
 	const FIRE_PUNCH_FIRE_FANG    ; $07
 	const ICE_PUNCH_ICE_FANG     ; $08
 	const THUNDERPUNCH_THUNDER_FANG  ; $09
-	const HEAD_SMASH    ; $0a (Chloroblast for ChloroblastUsers; ported from 10bit-moves; uses the old Iron Defense slot)
+	const HEAD_SMASH    ; $0a (Chloroblast for ChloroblastUsers, Headlong Rush for HeadlongRushUsers; ported from 10bit-moves; uses the old Iron Defense slot)
 	const X_SCISSOR     ; $0b
 	const NIGHT_SLASH   ; $0c
 	const AIR_SLASH     ; $0d
@@ -40,7 +40,7 @@
 	const HEX           ; $20
 	const TACKLE_SCRATCH ; $21 (Tackle, Scratch for ScratchUsers or Pound for PoundUsers)
 	const BODY_SLAM     ; $22
-	const WRAP          ; $23
+	const WRAP          ; $23 (Mortal Spin for MortalSpinUsers)
 	const QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; $24 (Victory Dance, No Retreat, Wyvern Cry, Dragon Cheer, Shift Gear or Clangorous Soul for some Pokemon)
 	const THRASH        ; $25 (Solar Blade for SolarBladeUsers)
 	const DOUBLE_EDGE   ; $26
@@ -70,7 +70,7 @@
 	const AURORA_BEAM   ; $3e
 	const HYPER_BEAM    ; $3f
 	const PECK          ; $40 (Branch Poke for BranchPokeUsers)
-	const DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; $41 (Leaf Blade, Meteor Mash, Raging Bull or Plasma Fists for some Pokemon)
+	const DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; $41 (Leaf Blade, Meteor Mash, Raging Bull, Plasma Fists or Dragon Hammer for some Pokemon)
 	const CLOSE_COMBAT  ; $42 (Glaive Rush for GlaiveRushUsers)
 	const LOW_KICK      ; $43
 	const COUNTER       ; $44
@@ -106,7 +106,7 @@
 	const QUICK_ATTACK  ; $62
 	const RAGE          ; $63 (Kowtow Cleave for KowtowCleaveUsers, Darkest Lariat for DarkestLariatUsers, VikingCleave for VikingCleaveUsers)
 	const TELEPORT      ; $64 (Parting Shot, Coaching, Chilly Reception or Fairy Dust for some Pokemon)
-	const STICKY_WEB    ; $65 (was a free slot; Night Shade is now SEISMIC_TOSS_NIGHT_SHADE for Night Shade users)
+	const STICKY_WEB    ; $65 (Mycelium Trap for MyceliumTrapUsers; was a free slot; Night Shade is now SEISMIC_TOSS_NIGHT_SHADE for Night Shade users)
 	const DRAGON_PULSE_POLLEN_PUFF  ; $66
 	const SCREECH       ; $67
 	const DOUBLE_TEAM   ; $68
@@ -215,7 +215,7 @@
 	const SWAGGER       ; $cf
 	const SHELL_SMASH   ; $d0 (Grudge for GrudgeUsers)
 	const SPARK         ; $d1
-	const BUG_BITE      ; $d2 (Flip Turn for FlipTurnUsers)
+	const BUG_BITE      ; $d2 (Flip Turn for FlipTurnUsers, Pluck for PluckUsers)
 	const STEEL_WING_PSYSHIELD_BASH    ; $d3
 	const MEAN_LOOK_SPIDER_WEB ; $d4 (Spider Web for the Spinarak line)
 	const ATTRACT       ; $d5
@@ -431,6 +431,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_UNDER_GRUDGE       ; Grudge taking PP at the end of a turn
 	const ANIM_SEANCE             ; (Dazzle move ID, Séance users)
 	const ANIM_SEANCE_DRAIN       ; Séance draining HP at the end of a turn
+	const ANIM_MYCELIUM_TRAP      ; (Sticky Web move ID, Mycelium Trap users)
+	const ANIM_MYCELIUM_TRAP_ABSORB ; Mycelium Trap absorbing HP at the end of a turn
 	const ANIM_MAGUS_ROBE         ; (Heal Bell move ID, Magus Robe users)
 	const ANIM_KOWTOW_CLEAVE      ; (Rage move ID, Kowtow Cleave users)
 	const ANIM_REVELATION_DANCE_FIRE     ; (Power Gem move ID, Revelation Dance users)
@@ -462,7 +464,11 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_VIKING_CLEAVE      ; (Rage move ID, VikingCleave users)
 	const ANIM_BULLET_SEED        ; (Magnitude move ID, Bullet Seed users)
 	const ANIM_SCALE_SHOT         ; (Razor Leaf move ID, Scale Shot users)
+	const ANIM_HEADLONG_RUSH      ; (Head Smash move ID, Headlong Rush users)
+	const ANIM_DRAGON_HAMMER      ; (Drill Peck move ID, Dragon Hammer users)
 	const ANIM_GRAVEL_STORM       ; (Venoshock move ID, Gravel Storm users)
+	const ANIM_PLUCK              ; (Bug Bite move ID, Pluck users)
+	const ANIM_MORTAL_SPIN        ; (Wrap move ID, Mortal Spin users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $10f
