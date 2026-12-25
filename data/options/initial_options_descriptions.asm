@@ -114,7 +114,7 @@ InitialOptionDescriptions:
 	assert 24 % NO_RTC_SPEEDUP == 0
 	para "disable this to"
 	line "make each in-game"
-	cont STRFMT("day last %d hours.", 24 / NO_RTC_SPEEDUP) ; 24 / 6 == 4
+	cont STRFMT("day last %d hours.", 24 / NO_RTC_SPEEDUP) ; 24 / 8 == 3
 	prompt
 
 .PerfectIVs:
