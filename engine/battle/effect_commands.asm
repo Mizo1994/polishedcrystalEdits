@@ -6235,6 +6235,8 @@ BattleCommand_charge:
 	ld hl, .SolarBeam
 	cp SOLAR_BEAM
 	ret z
+	cp THRASH ; Solar Blade
+	ret z
 
 	ld hl, .Fly
 	cp FLY

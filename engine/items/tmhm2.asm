@@ -1041,6 +1041,28 @@ GetMoveDesc:
 	ret
 
 .not_peck
+	cp HEAD_SMASH
+	jr nz, .not_head_smash
+	; Head Smash's slot doubles as Chloroblast
+	farcall GetHeadSmashFormIndex
+	and a
+	ld hl, HeadSmashDescription
+	ret z
+	ld hl, ChloroblastDescription
+	ret
+
+.not_head_smash
+	cp THRASH
+	jr nz, .not_thrash
+	; Thrash's slot doubles as Solar Blade
+	farcall GetThrashFormIndex
+	and a
+	ld hl, ThrashDescription
+	ret z
+	ld hl, SolarBladeDescription
+	ret
+
+.not_thrash
 	cp GIGA_IMPACT
 	jr nz, .not_giga_impact
 	; Giga Impact's slot doubles as Hyper Drill
