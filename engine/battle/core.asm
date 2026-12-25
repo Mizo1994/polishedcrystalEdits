@@ -5486,8 +5486,7 @@ MoveSelectionScreen:
 	call GetItemName
 
 	ld hl, BattleText_ItemPreventsStatusMoves
-	jr .place_textbox_start_over
-
+	; fallthrough
 .place_textbox_start_over
 	push hl
 	call ClearSprites

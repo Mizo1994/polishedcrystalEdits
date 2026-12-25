@@ -39,8 +39,8 @@ InitializeHiddenGrotto::
 	cp 3
 	jr c, .RandomPokemon
 	cp 6
-	jr c, .RandomHiddenItem
-	jr .RandomItem
+	jr nc, .RandomItem
+	; fallthrough
 .RandomHiddenItem:
 	ld hl, HiddenGrottoHiddenItems
 	call GetHiddenGrottoTableEntry

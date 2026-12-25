@@ -1563,11 +1563,10 @@ SplitOutfitColor:
 	and %11111
 	ld [hli], a
 	ld a, d
+	xor e
 	and %11
-	ld b, a
-	ld a, e
-	and %11100000
-	or b
+	xor e
+	and %11100011
 	swap a
 	rrca
 	ld [hli], a
@@ -1590,9 +1589,10 @@ JoinOutfitColor:
 	or e
 	ld e, a
 	ld a, [hli]
-	srl a
-	srl a
-	srl a
+	rrca
+	rrca
+	rrca
+	and %00011111
 	ld d, a
 	ld a, [hl]
 	add a

@@ -545,11 +545,10 @@ LookupPlayerOBPalette:
 	ld c, a
 	; e = green
 	ld a, e
+	xor d
 	and %11100000
-	ld e, a
-	ld a, d
-	and %11
-	or e
+	xor d
+	and %11100011
 	rlca
 	rlca
 	rlca

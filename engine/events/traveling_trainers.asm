@@ -241,9 +241,7 @@ SpawnTraveler:
 	call RandomRange
 	ld hl, wTraveler
 	cp [hl]
-	jr c, .got_traveler
-	inc a
-.got_traveler
+	sbc -1 ; a++ if not carry
 	ld [hl], a
 
 	ld a, TRAVELER_OBJECT
@@ -256,10 +254,9 @@ SpawnTraveler:
 	inc hl
 	ld b, [hl]
 	call GetTravelerPlayerDirection
-	ld hl, .MovementFunctions
-	add l
+	add LOW(.MovementFunctions)
 	ld l, a
-	adc h
+	adc HIGH(.MovementFunctions)
 	sub l
 	ld h, a
 	ld c, [hl]
@@ -371,10 +368,9 @@ TravelerLeaveMovementAsm:
 	call InitMovementBuffer
 	call GetTravelerSpawnDistance
 	dec c ; they are already one step away
-	ld hl, .Steps
-	add l
+	add LOW(.Steps)
 	ld l, a
-	adc h
+	adc HIGH(.Steps)
 	sub l
 	ld h, a
 	ld a, [hl]

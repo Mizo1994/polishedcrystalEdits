@@ -2288,8 +2288,8 @@ GetMoveVariantStats::
 	inc hl
 	inc hl
 	inc hl
-	ld d, [hl]
-	inc hl
+	ld a, [hli]
+	ld d, a
 	ld e, [hl]
 	pop bc
 	pop hl
@@ -2331,7 +2331,7 @@ GetHealingLightVariant::
 	call GetSpeciesAndFormIndexFromHL ; clobbers bc
 	pop bc
 	push bc
-	ld a, 0 ; Morning Sun
+	ld a, 0 ; no-optimize a = 0 (Morning Sun; preserve the flags)
 	jr c, .done
 	ld hl, MoonlightUsers
 	call GetSpeciesAndFormIndexFromHL
@@ -2355,7 +2355,7 @@ GetHealingLightVariant::
 	jr z, .synthesis
 	ld a, h
 	cp GRASS
-	ld a, 0 ; Morning Sun
+	ld a, 0 ; no-optimize a = 0 (Morning Sun; preserve the flags)
 	jr nz, .done
 .synthesis
 	ld a, 2
