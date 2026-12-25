@@ -444,9 +444,9 @@ TitleDefenseScript:
 	ifequalfwd 3, TitleDefenseWhitney
 	ifequalfwd 4, TitleDefenseMorty
 	ifequalfwd 5, TitleDefenseChuck
-	ifequalfwd 6, TitleDefenseJasmine
-	ifequalfwd 7, TitleDefensePryce
-	ifequalfwd 8, TitleDefenseClair
+	ifequal 6, TitleDefenseJasmine
+	ifequal 7, TitleDefensePryce
+	ifequal 8, TitleDefenseClair
 	ifequal 9, TitleDefenseBrock
 	ifequal 10, TitleDefenseMisty
 	ifequal 11, TitleDefenseSurge
@@ -709,7 +709,7 @@ TitleDefenseMarlon:
 	showtext TitleDefenseMarlonSeenText
 	winlosstext TitleDefenseMarlonBeatenText, 0
 	loadtrainer MARLON, 3
-	sjumpfwd TitleDefenseBattle
+	sjump TitleDefenseBattle
 
 TitleDefenseValerie:
 	checkevent EVENT_BEAT_VALERIE
@@ -720,7 +720,7 @@ TitleDefenseValerie:
 	showtext TitleDefenseValerieSeenText
 	winlosstext TitleDefenseValerieBeatenText, 0
 	loadtrainer VALERIE, 3
-	sjumpfwd TitleDefenseBattle
+	sjump TitleDefenseBattle
 
 TitleDefensePiers:
 	checkevent EVENT_BEAT_PIERS
@@ -731,7 +731,7 @@ TitleDefensePiers:
 	showtext TitleDefensePiersSeenText
 	winlosstext TitleDefensePiersBeatenText, 0
 	loadtrainer PIERS, 2
-	sjumpfwd TitleDefenseBattle
+	sjump TitleDefenseBattle
 
 TitleDefenseLarry:
 	checkevent EVENT_BEAT_LARRY
@@ -742,7 +742,7 @@ TitleDefenseLarry:
 	showtext TitleDefenseLarrySeenText
 	winlosstext TitleDefenseLarryBeatenText, 0
 	loadtrainer LARRY, 2
-	sjumpfwd TitleDefenseBattle
+	sjump TitleDefenseBattle
 
 TitleDefenseWalker:
 	checkevent EVENT_BEAT_WALKER
@@ -753,7 +753,7 @@ TitleDefenseWalker:
 	showtext TitleDefenseWalkerSeenText
 	winlosstext TitleDefenseWalkerBeatenText, 0
 	loadtrainer WALKER, 2
-	sjumpfwd TitleDefenseBattle
+	sjump TitleDefenseBattle
 
 TitleDefenseJosiah:
 	variablesprite SPRITE_COPYCAT, SPRITE_JOSIAH
@@ -913,18 +913,19 @@ TitleDefenseRival:
 	scall TitleDefenseChallengerEnters
 	showtext TitleDefenseRivalSeenText
 	winlosstext TitleDefenseRivalBeatenText, 0
-	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftruefwd .Totodile
-	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
+	; pick the team by the rival's own starter, as every earlier battle does
+	checkevent EVENT_RIVAL_GOT_CHIKORITA
 	iftruefwd .Chikorita
+	checkevent EVENT_RIVAL_GOT_CYNDAQUIL
+	iftruefwd .Cyndaquil
 	loadtrainer RIVAL2, 6
 	sjumpfwd TitleDefenseBattle
 
-.Totodile:
+.Chikorita:
 	loadtrainer RIVAL2, 4
 	sjumpfwd TitleDefenseBattle
 
-.Chikorita:
+.Cyndaquil:
 	loadtrainer RIVAL2, 5
 	sjumpfwd TitleDefenseBattle
 
@@ -936,18 +937,19 @@ TitleDefenseLyra:
 	scall TitleDefenseChallengerEnters
 	showtext TitleDefenseLyraSeenText
 	winlosstext TitleDefenseLyraBeatenText, 0
-	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	; pick the team by Lyra's own starter, as every earlier battle does
+	checkevent EVENT_LYRA_GOT_CYNDAQUIL
+	iftruefwd .Cyndaquil
+	checkevent EVENT_LYRA_GOT_TOTODILE
 	iftruefwd .Totodile
-	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftruefwd .Chikorita
 	loadtrainer LYRA2, 1
 	sjumpfwd TitleDefenseBattle
 
-.Totodile:
+.Cyndaquil:
 	loadtrainer LYRA2, 2
 	sjumpfwd TitleDefenseBattle
 
-.Chikorita:
+.Totodile:
 	loadtrainer LYRA2, 3
 	sjumpfwd TitleDefenseBattle
 
