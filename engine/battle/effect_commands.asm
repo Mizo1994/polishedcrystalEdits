@@ -2208,21 +2208,26 @@ BattleCommand_checkhit:
 	ret
 
 .Protect:
-; Return nz if the opponent is protected. Phantom Force breaks through.
+; Return nz if the opponent is protected. Phantom Force and Hyper Drill (Giga
+; Impact's slot without the recharge) break through.
 	ld a, BATTLE_VARS_SUBSTATUS1_OPP
 	call GetBattleVar
 	bit SUBSTATUS_PROTECT, a
 	ret z
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
+	cp GIGA_IMPACT
+	jr z, .giga_impact
 	cp DIG_PHANTOM_FORCE_DIVE
-	jr nz, .protected
+	ret nz
 	farcall CheckUserIsPhantomForceUser
-	jr nc, .protected
-	xor a
+	ccf
+	sbc a ; z if carry was set
 	ret
-.protected
-	ld a, 1
+.giga_impact
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	assert EFFECT_NORMAL_HIT == 0
 	and a
 	ret
 
@@ -2244,8 +2249,7 @@ BattleCommand_checkhit:
 	xor a
 	ret
 .blocked
-	ld a, 1
-	and a
+	and a ; nz, because a is the move or effect that matched
 	ret
 
 .LockOn:
@@ -2292,12 +2296,9 @@ BattleCommand_checkhit:
 	ret nz
 
 	ld a, [wDeferredSwitch]
-	and a
-	jr nz, .pursuit_hits
-	or 1
-	ret
-.pursuit_hits
-	xor a
+	add -1 ; carry if a wasn't 0
+	ccf
+	sbc a ; z if a wasn't 0
 	ret
 
 .FlyDigMoves:
@@ -2326,8 +2327,7 @@ BattleCommand_checkhit:
 	; nothing reaches a vanished Phantom Force user
 	farcall CheckOpponentIsPhantomForceUser
 	jr nc, .not_phantom
-	ld a, 1
-	and a
+	or 1
 	ret
 .not_phantom
 	; only Surf and Whirlpool reach an underwater Dive user
@@ -6727,8 +6727,7 @@ CheckUserMove:
 	dec c
 	jr nz, .loop
 
-	ld a, 1
-	and a
+	or 1
 	ret
 
 BoostJumptable:

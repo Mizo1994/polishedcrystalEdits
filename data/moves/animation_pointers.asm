@@ -435,6 +435,7 @@ endc
 	fardw3 BattleAnim3_DarkestLariat
 	fardw BattleAnim_Astonish
 	fardw BattleAnim_BranchPoke
+	fardw3 BattleAnim3_HyperDrill
 	fardw BattleAnim_Pound
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp
