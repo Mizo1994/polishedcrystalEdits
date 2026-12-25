@@ -1287,7 +1287,7 @@ BattleAnim3_HeadlongRush:
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BROWN_BLUR
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BROWN
 	anim_bgeffect ANIM_BG_HIDE_MON, $0, BG_EFFECT_USER, $0
-	anim_sound 0, 0, SFX_OUTRAGE
+	anim_sound 6, 2, SFX_THROW_BALL
 	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 40, 96, $0
 	anim_obj ANIM_OBJ_BLUR_DIAGONAL, 56, 96, $15
 	anim_wait 4
@@ -1320,7 +1320,7 @@ BattleAnim3_HeadlongRush:
 	anim_wait 16
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $20, $3, $0
 .quake
-	anim_sound 0, 1, SFX_EMBER
+	anim_sound 0, 1, SFX_STRENGTH
 	anim_wait 8
 	anim_loop 4, .quake
 	anim_wait 8
