@@ -7633,6 +7633,7 @@ evos_attacks Smeargle
 	learnset 50, PETAL_DANCE_AEROBLAST ; Heat Wave
 	learnset 53, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 55, FIRE_BLAST
+	learnset 58, HYDRO_PUMP_ARMOR_CANNON ; Armor Cannon
 	learnset 62, HYPER_BEAM
 
 	evos_attacks Togekiss
