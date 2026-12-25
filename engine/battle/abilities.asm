@@ -651,18 +651,24 @@ RunFaintAbilities:
 	jmp SwitchTurn
 
 FellStingerBoost:
-; Fell Stinger raises the user's Attack by 3 stages if it fainted the target.
+; Fell Stinger, and Poison Tail (Karate Chop's slot for PoisonTailUsers), raise
+; the user's Attack by 3 stages if they fainted the target.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp FELL_STINGER
+	jr z, .boost
+	cp KARATE_CHOP
 	ret nz
+	farcall CheckUserIsPoisonTailUser
+	ret nc
+.boost
 	call HasUserFainted
 	ret z
 	; Don't run if battle is over
 	farcall CheckAnyOtherAliveOpponentMons
 	ret z
-	ld b, $30 | ATTACK
-	xor a
+	ld b, $20 | ATTACK ; $20 is 3 stages
+	ld a, STAT_SILENT ; don't play the move's animation again
 	farjp _ForceRaiseStat
 
 UserFaintAbilities:
