@@ -118,6 +118,7 @@ DEF NIGHT_DAZE_POWER       EQU 85 ; Psyshock's slot
 DEF LAUGHING_GAS_POWER     EQU 60 ; Bubble Beam's slot
 DEF BLOOD_MOON_POWER       EQU 140 ; Gigaton Hammer's slot
 DEF SONIC_BOOM_POWER       EQU 20 ; Dragon Rage's slot (the damage it does)
+DEF ASTONISH_POWER         EQU 30 ; Mega Drain's slot
 DEF PSYWAVE_POWER          EQU 1 ; Dragon Rage's slot (see GetPsywaveDamage)
 
 ; Night Daze's chances, in percent. It rolls for each effect separately.

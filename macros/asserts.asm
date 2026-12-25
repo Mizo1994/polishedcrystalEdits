@@ -37,7 +37,7 @@ ENDM
 
 MACRO? fardw3
 ; Like fardw2, but for animations in "Battle Animations 3": bit 15 of the pointer
-; is set and bit 14 is clear (ROMX addresses always have it set).
+; is set and bit 14 is clear (ROMX addresses always have bit 14 set).
 	rept _NARG
 		dw \1 + $4000
 		assert BANK(\1) == BANK("Battle Animations 3"), \

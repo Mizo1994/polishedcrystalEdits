@@ -904,24 +904,28 @@ GetBattleAnimPointer::
 	ld a, [hli]
 	ld [wBattleAnimAddress], a
 	ld a, [hl]
-	; Bit 15 set marks an animation in "Battle Animations 2" or "Battle Animations 3"
+	; Bit 15 set marks an animation in "Battle Animations 2", or in "Battle
+	; Animations 3" if bit 14 is clear
 	bit 7, a
-	jr nz, .other_bank
+	jr nz, .bank2
 	ld [wBattleAnimAddress + 1], a
 	ld a, BANK("Battle Animations")
 	ld [wBattleAnimBank], a
 	ret
 
-.other_bank
+.bank2
 	res 7, a
-	; Bit 14 clear means "Battle Animations 3"
 	bit 6, a
-	set 6, a
+	jr z, .bank3
 	ld [wBattleAnimAddress + 1], a
 	ld a, BANK("Battle Animations 2")
-	jr nz, .got_bank
+	ld [wBattleAnimBank], a
+	ret
+
+.bank3
+	set 6, a
+	ld [wBattleAnimAddress + 1], a
 	ld a, BANK("Battle Animations 3")
-.got_bank
 	ld [wBattleAnimBank], a
 	ret
 

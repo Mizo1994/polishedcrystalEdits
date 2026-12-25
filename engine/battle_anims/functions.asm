@@ -6210,8 +6210,8 @@ BattleAnimFunction_FeatherBurst:
 	ld [hl], a
 	ret
 
-; Frame in .Frameset_53 (no frameset IDs are left)
-DEF GLAIVE_FRAME EQU 3
+; Frame in .Frameset_ShadowSneak (no frameset IDs are left)
+DEF GLAIVE_FRAME EQU 5
 
 BattleAnimFunction_Glaive:
 ; Glaive Rush's blade, which leads the user's ANIM_BG_RUSH and stops at the target

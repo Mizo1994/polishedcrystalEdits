@@ -78,7 +78,7 @@ BattleAnimFrameData:
 	dw .Frameset_50 ; 50
 	dw .Frameset_51 ; 51
 	dw .Frameset_52 ; 52
-	dw .Frameset_53 ; 53
+	dw .Frameset_ShadowSneak ; 53
 	dw .Frameset_SpellbindWand ; 54 (Spellbind)
 	dw .Frameset_SpellbindCircle ; 55 (Spellbind)
 	dw .Frameset_56 ; 56
@@ -852,10 +852,12 @@ endr
 	battleoamframe BATTLEANIMOAMSET_63,  1
 	battleoamend
 
-.Frameset_53:
-	battleoamframe BATTLEANIMOAMSET_63,  7
-	battleoamframe BATTLEANIMOAMSET_64,  7
-	battleoamrestart
+.Frameset_ShadowSneak:
+	battleoamwait 8
+	battleoamframe BATTLEANIMOAMSET_SHADOW_SNEAK_1, 10
+	battleoamframe BATTLEANIMOAMSET_SHADOW_SNEAK_2, 10
+	battleoamframe BATTLEANIMOAMSET_BC, 32
+	battleoamend
 	db 0 ; padding, since each frame takes 3 bytes
 	; GLAIVE_FRAME, picked by BattleAnimFunction_Glaive
 	battleoamframe BATTLEANIMOAMSET_GLAIVE, 32
