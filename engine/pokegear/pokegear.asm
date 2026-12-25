@@ -2022,21 +2022,12 @@ TownMapPlayerIcon:
 
 InitializePokegearPlayerIcon:
 	depixel 0, 0
-	ld a, [wPlayerGender]
-	add LOW(.PlayerSpriteAnims)
-	ld l, a
-	adc HIGH(.PlayerSpriteAnims)
-	sub l
-	ld h, a
-	ld a, [hl]
+	ld a, SPRITE_ANIM_INDEX_BLUE_WALK ; DEFAULT_PLAYER_OW_PAL
 	call InitSpriteAnimStruct
 	ld hl, SPRITEANIMSTRUCT_TILE_ID
 	add hl, bc
 	ld [hl], $10
 	ret
-
-.PlayerSpriteAnims:
-INCLUDE "data/player/sprite_anims.asm"
 
 LoadTownMapGFX:
 	ld de, vTiles2

@@ -88,7 +88,6 @@ MACRO player_gender_to_trainer_class
 	assert PLAYER_DAWN + 1 == FIRST_PLAYER_MODEL
 	assert MODEL_BOY1 == HIKARI + 1 && MODEL_BOY12 == HIKARI + NUM_PLAYER_MODELS
 	assert PLAYER_MODEL_BOY12 == NUM_PLAYER_GENDERS - 1
-	assert PLAYER_MODEL_BOY9 & 1 == 1 && PLAYER_MODEL_GIRL9 & 1 == 0
 	cp PLAYER_DAWN
 	jr nc, .new_character\@
 	inc a
@@ -98,54 +97,17 @@ MACRO player_gender_to_trainer_class
 .done\@
 ENDM
 
-MACRO player_gender_to_ow_pal
-; a = a player gender (PLAYER_* constant) -> a = that character's PAL_OW_* palette
-; (also the index of that color in gfx/icons/icons.pal)
-	assert PLAYER_MALE == PAL_OW_RED
-	assert PLAYER_FEMALE == PAL_OW_BLUE
-	assert PLAYER_ENBY == PAL_OW_GREEN
-	assert PLAYER_BETA == PAL_OW_PURPLE
-	assert PLAYER_DAWN + 1 == FIRST_PLAYER_MODEL
-	cp PLAYER_DAWN
-	jr c, .done\@
-	jr z, .dawn\@
-	cp PLAYER_MODEL_BOY7
-	jr c, .blue\@
-	jr z, .red\@
-	cp PLAYER_MODEL_GIRL7
-	jr z, .red\@
-	cp PLAYER_MODEL_GIRL9
-	jr z, .red\@
-	cp PLAYER_MODEL_BOY12
-	jr z, .red\@
-	cp PLAYER_MODEL_BOY8
-	jr z, .purple\@
-.blue\@
-	ld a, PAL_OW_BLUE ; Prism character models, the ponytail girl and the blue jacket boy
-	jr .done\@
-.red\@
-	ld a, PAL_OW_RED ; the spiky-haired boy, Serena, the red-haired girl and the brown-haired trainer
-	jr .done\@
-.purple\@
-	ld a, PAL_OW_PURPLE ; the purple hat trainer
-	jr .done\@
-.dawn\@
-	ld a, PAL_OW_PINK
-.done\@
-ENDM
-
 MACRO get_player_ow_pal
 ; a = the player's PAL_OW_* palette: PAL_OW_PLAYER if they picked a skin tone
-; or outfit color, otherwise their character's usual palette
-; (wPlayerGender's WRAM bank must be loaded)
+; or outfit color, otherwise the default one
+; (wPlayerSkinTone's WRAM bank must be loaded)
 	ld a, [wPlayerSkinTone]
 	and a
 	jr nz, .custom\@
 	ld a, [wPlayerOutfitColor + 1]
 	bit OUTFIT_COLOR_SET_F, a
 	jr nz, .custom\@
-	ld a, [wPlayerGender]
-	player_gender_to_ow_pal
+	ld a, DEFAULT_PLAYER_OW_PAL
 	jr .done\@
 .custom\@
 	ld a, PAL_OW_PLAYER
@@ -160,6 +122,8 @@ MACRO player_gender_to_base
 	assert PLAYER_MODEL_BOY1 & 1 == 1 && PLAYER_MODEL_GIRL1 & 1 == 0
 	cp PLAYER_DAWN
 	jr c, .done\@
+	jr z, .female\@
+	cp PLAYER_MODEL_GIRL10 ; the one odd girl
 	jr z, .female\@
 	cp PLAYER_MODEL_BOY11 ; the one even boy
 	jr nz, .parity\@

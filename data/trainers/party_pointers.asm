@@ -202,7 +202,7 @@ TrainerGroups:
 	dba ModelGirl7Group
 	dba ModelBoy8Group
 	dba ModelGirl8Group
-	dba ModelBoy9Group
+	dba ModelGirl10Group
 	dba ModelGirl9Group
 	dba ModelBoy10Group
 	dba ModelBoy11Group

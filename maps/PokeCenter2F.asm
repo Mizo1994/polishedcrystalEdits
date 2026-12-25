@@ -222,10 +222,12 @@ PokeCenter2F_EnterRoom:
 	dw .Enby
 	dw .Beta
 	dw .Dawn
-	rept NUM_PLAYER_MODELS / 2 - 1 ; never sent by link (see Link_ExchangeNybble)
+	rept 8 ; never sent by link (see Link_ExchangeNybble)
 		dw .Male
 		dw .Female
 	endr
+	dw .Female ; PLAYER_MODEL_GIRL10
+	dw .Female ; PLAYER_MODEL_GIRL9
 	dw .Male ; PLAYER_MODEL_BOY10
 	dw .Male ; PLAYER_MODEL_BOY11
 	dw .Male ; PLAYER_MODEL_BOY12

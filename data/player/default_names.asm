@@ -13,7 +13,7 @@ DefaultPlayerNames:
 	rawchar "Serena@@", 0, 0, 0 ; PLAYER_MODEL_GIRL7
 	rawchar "Chris@@@", 0, 0, 0 ; PLAYER_MODEL_BOY8
 	rawchar "Kris@@@@", 0, 0, 0 ; PLAYER_MODEL_GIRL8
-	rawchar "Chris@@@", 0, 0, 0 ; PLAYER_MODEL_BOY9
+	rawchar "Kris@@@@", 0, 0, 0 ; PLAYER_MODEL_GIRL10
 	rawchar "Kris@@@@", 0, 0, 0 ; PLAYER_MODEL_GIRL9
 	rawchar "Hilbert@", 0, 0, 0 ; PLAYER_MODEL_BOY10
 	rawchar "Nate@@@@", 0, 0, 0 ; PLAYER_MODEL_BOY11

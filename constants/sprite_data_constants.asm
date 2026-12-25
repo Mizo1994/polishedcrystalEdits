@@ -114,6 +114,10 @@ DEF NO_PAL_LOADED EQU -1
 ; fixed palette indexes
 DEF PAL_OW_WEATHER EQU 6
 
+; the player's palette until they pick a skin tone or outfit color; also its
+; index in gfx/icons/icons.pal (see DEFAULT_OUTFIT_COLOR for their pics)
+DEF DEFAULT_PLAYER_OW_PAL EQU PAL_OW_BLUE
+
 MACRO ow_mon_pal_const
 	DEF _const_value_low = const_value & $0f
 	DEF _NYB_PAL_MON_{_const_value_low} EQUS "\1"

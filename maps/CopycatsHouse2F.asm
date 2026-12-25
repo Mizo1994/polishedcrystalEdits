@@ -45,7 +45,7 @@ CopycatMaleScript:
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
 	faceplayer
 	loadmem wObject1Palette, 0
-	variablesprite SPRITE_COPYCAT, SPRITE_CHRIS
+	variablesprite SPRITE_COPYCAT, SPRITE_PLAYER_WALK
 	special RefreshSprites
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftruefwd .ReturnedMachinePart
@@ -62,7 +62,7 @@ CopycatMaleScript:
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
 	faceplayer
 	loadmem wObject1Palette, 0
-	variablesprite SPRITE_COPYCAT, SPRITE_CHRIS
+	variablesprite SPRITE_COPYCAT, SPRITE_PLAYER_WALK
 	special RefreshSprites
 	showtext CopycatThanks1Text
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
@@ -79,7 +79,7 @@ CopycatFemaleScript:
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
 	faceplayer
 	loadmem wObject1Palette, 0
-	variablesprite SPRITE_COPYCAT, SPRITE_KRIS
+	variablesprite SPRITE_COPYCAT, SPRITE_PLAYER_WALK
 	special RefreshSprites
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftruefwd .ReturnedMachinePart
@@ -96,7 +96,7 @@ CopycatFemaleScript:
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
 	faceplayer
 	loadmem wObject1Palette, 0
-	variablesprite SPRITE_COPYCAT, SPRITE_KRIS
+	variablesprite SPRITE_COPYCAT, SPRITE_PLAYER_WALK
 	special RefreshSprites
 	showtext CopycatThanks2Text
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
@@ -113,7 +113,7 @@ CopycatEnbyScript:
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
 	faceplayer
 	loadmem wObject1Palette, 0
-	variablesprite SPRITE_COPYCAT, SPRITE_CRYS
+	variablesprite SPRITE_COPYCAT, SPRITE_PLAYER_WALK
 	special RefreshSprites
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftruefwd .ReturnedMachinePart
@@ -130,7 +130,7 @@ CopycatEnbyScript:
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
 	faceplayer
 	loadmem wObject1Palette, 0
-	variablesprite SPRITE_COPYCAT, SPRITE_CRYS
+	variablesprite SPRITE_COPYCAT, SPRITE_PLAYER_WALK
 	special RefreshSprites
 	showtext CopycatThanks2Text
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
@@ -147,7 +147,7 @@ CopycatBetaScript:
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
 	faceplayer
 	loadmem wObject1Palette, 0
-	variablesprite SPRITE_COPYCAT, SPRITE_BETA
+	variablesprite SPRITE_COPYCAT, SPRITE_PLAYER_WALK
 	special RefreshSprites
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iftruefwd .ReturnedMachinePart
@@ -164,7 +164,7 @@ CopycatBetaScript:
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
 	faceplayer
 	loadmem wObject1Palette, 0
-	variablesprite SPRITE_COPYCAT, SPRITE_BETA
+	variablesprite SPRITE_COPYCAT, SPRITE_PLAYER_WALK
 	special RefreshSprites
 	showtext CopycatThanks2Text
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement

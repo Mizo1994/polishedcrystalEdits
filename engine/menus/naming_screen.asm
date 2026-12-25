@@ -100,15 +100,7 @@ NamingScreen:
 
 .Player:
 	farcall _GetPlayerIcon
-	push hl
-	ld a, [wPlayerGender]
-	add LOW(.PlayerSpriteAnims)
-	ld l, a
-	adc HIGH(.PlayerSpriteAnims)
-	sub l
-	ld h, a
-	ld c, [hl]
-	pop hl
+	ld c, SPRITE_ANIM_INDEX_BLUE_WALK ; DEFAULT_PLAYER_OW_PAL
 	call .LoadSprite
 	ld de, .PlayerNameString
 	jr .PlaceNameAndStoreSpriteIconParams
@@ -181,9 +173,6 @@ NamingScreen:
 	ld a, h
 	ld [wNamingScreenStringEntryCoord + 1], a
 	ret
-
-.PlayerSpriteAnims:
-INCLUDE "data/player/sprite_anims.asm"
 
 .PlayerNameString:
 	db "Your name?@"

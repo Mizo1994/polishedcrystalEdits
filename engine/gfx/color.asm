@@ -660,14 +660,17 @@ GetPlayerPicPalettePointer:
 	; fallthrough
 
 ApplyPlayerColorsToPicPal:
-; If the player picked a skin tone or outfit color, copy the 2-color pic
-; palette at hl to wPlayerPicPalBuffer with those colors, and point hl there.
+; Copy the 2-color pic palette at hl to wPlayerPicPalBuffer with the player's
+; skin tone and outfit color (or DEFAULT_OUTFIT_COLOR), and point hl there.
 	push bc
 	push de
 	push hl
 	call GetPlayerCustomColors
 	pop hl
-	jr z, .done
+	bit OUTFIT_COLOR_SET_F, d
+	jr nz, .got_outfit
+	ld de, DEFAULT_OUTFIT_COLOR | (1 << OUTFIT_COLOR_SET_F) << 8
+.got_outfit
 	ldh a, [rWBK]
 	push af
 	ld a, BANK(wPlayerPicPalBuffer)
@@ -687,7 +690,6 @@ ApplyPlayerColorsToPicPal:
 	pop af
 	ldh [rWBK], a
 	ld hl, wPlayerPicPalBuffer
-.done
 	pop de
 	pop bc
 	ret
