@@ -477,7 +477,7 @@ GetMoveDesc:
 .not_leech_life
 	cp HYDRO_PUMP_ARMOR_CANNON
 	jr nz, .not_hydro_pump
-	; Hydro Pump's slot doubles as Armor Cannon and Eerie Spell
+	; Hydro Pump's slot doubles as Armor Cannon, Eerie Spell and Clanging Scales
 	farcall GetHydroPumpFormIndex
 	and a
 	ld hl, HydroPumpDescription
@@ -485,7 +485,10 @@ GetMoveDesc:
 	dec a
 	ld hl, ArmorCannonDescription
 	ret z
+	dec a
 	ld hl, EerieSpellDescription
+	ret z
+	ld hl, ClangingScalesDescription
 	ret
 
 .not_hydro_pump
@@ -624,7 +627,7 @@ GetMoveDesc:
 	cp QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	jr nz, .not_quiver_dance
 	; Quiver Dance's slot doubles as Victory Dance, No Retreat, Wyvern Cry,
-	; Dragon Cheer, Shift Gear and Tail Glow
+	; Dragon Cheer, Shift Gear, Tail Glow and Clangorous Soul
 	farcall GetQuiverDanceFormIndex
 	and a
 	ld hl, QuiverDanceDescription
@@ -644,7 +647,10 @@ GetMoveDesc:
 	dec a
 	ld hl, ShiftGearDescription
 	ret z
+	dec a
 	ld hl, TailGlowDescription
+	ret z
+	ld hl, ClangorousSoulDescription
 	ret
 
 .not_quiver_dance

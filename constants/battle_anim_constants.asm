@@ -523,6 +523,8 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_LONGSWORD_GLINT
 	const ANIM_OBJ_VIKING_CLEAVE
 	const ANIM_OBJ_CLEAVE_GASH
+	const ANIM_OBJ_SCALE_ORBIT
+	const ANIM_OBJ_SCALE_RISE
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -1566,6 +1568,7 @@ DEF NUM_ANIM_BGS EQU const_value - 1
 	const ANIM_GFX_VOLT_TRAIL
 	const ANIM_GFX_LONGSWORD
 	const ANIM_GFX_VIKING_CLEAVE
+	const ANIM_GFX_DRAGON_SCALE
 DEF NUM_ANIM_GFX EQU const_value - 1
 
 DEF USER_MINI_TILES EQU 8 ; two frames
@@ -1712,6 +1715,7 @@ DEF NUM_BG_EFFECTS EQU 5 ; see wActiveBGEffects
 	const PAL_BTLCUSTOM_RED_APPLE        ; 66
 	const PAL_BTLCUSTOM_TART_APPLE       ; 67
 	const PAL_BTLCUSTOM_LONGSWORD        ; 68
+	const PAL_BTLCUSTOM_DRAGON_SCALE     ; 69
 DEF NUM_CUSTOM_BATTLE_PALETTES EQU const_value
 
 DEF PAL_BTLCUSTOM_DEFAULT EQU -1

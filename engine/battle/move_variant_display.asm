@@ -177,6 +177,9 @@ GetTempMonMovePower::
 	cp PSYCHIC ; Armor Cannon is as strong as Hydro Pump
 	ld b, EERIE_SPELL_POWER
 	jr z, .variant
+	cp DRAGON
+	ld b, CLANGING_SCALES_POWER
+	jr z, .variant
 	jr .base
 .octazooka
 	ld a, d

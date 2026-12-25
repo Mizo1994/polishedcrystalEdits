@@ -765,6 +765,7 @@ endc
 	learnset 44, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 46, EARTHQUAKE
 	learnset 50, NIGHT_SLASH
+	learnset 54, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Clangorous Soul (new move)
 
 	evos_attacks SandshrewAlolan
 	evo_data EVOLVE_ITEM, ICE_STONE, SANDSLASH, ALOLAN_FORM
@@ -791,6 +792,7 @@ endc
 	learnset 45, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 46, BLIZZARD
 	learnset 50, NIGHT_SLASH
+	learnset 54, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Clangorous Soul (new move)
 
 	evos_attacks SandslashPlain
 	learnset 1, TACKLE_SCRATCH
@@ -819,6 +821,7 @@ endc
 	learnset 50, NIGHT_SLASH
 	learnset 52, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 53, EARTHQUAKE
+	learnset 58, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Clangorous Soul (new move)
 
 	evos_attacks SandslashAlolan
 	learnset 1, EMBER ; Powder Snow
@@ -839,6 +842,7 @@ endc
 	learnset 51, FORESIGHT ; Aurora Veil; new move
 	learnset 52, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 53, BLIZZARD
+	learnset 58, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Clangorous Soul (new move)
 
 	evos_attacks NidoranF
 	evo_data EVOLVE_LEVEL, 16, NIDORINA
@@ -13035,7 +13039,9 @@ endc
 	learnset 40, DRAGON_DANCE
 	learnset 44, OUTRAGE
 	learnset 45, CEASELESS_EDGE_STONE_AXE ; Focus Punch
+	learnset 48, HYDRO_PUMP_ARMOR_CANNON ; Clanging Scales
 	learnset 52, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
+	learnset 56, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Clangorous Soul
 
 	evos_attacks HakamoO
 	evo_data EVOLVE_LEVEL, 45, KOMMO_O
@@ -13056,11 +13062,13 @@ endc
 	learnset 44, DRAGON_DANCE
 	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 50, OUTRAGE
+	learnset 54, HYDRO_PUMP_ARMOR_CANNON ; Clanging Scales
 	learnset 56, CLOSE_COMBAT
+	learnset 60, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Clangorous Soul
 	learnset 64, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
 	evos_attacks KommoO
-	learnset 1, DRAGON_PULSE_POLLEN_PUFF ; Clanging Scales → Dragon Pulse
+	learnset 1, HYDRO_PUMP_ARMOR_CANNON ; Clanging Scales ; evolution move
 	learnset 1, BELLY_DRUM
 	learnset 1, DRAIN_PUNCH
 	learnset 1, TACKLE_SCRATCH
@@ -13081,7 +13089,7 @@ endc
 	learnset 52, OUTRAGE
 	learnset 53, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 60, CLOSE_COMBAT
-	learnset 68, BULK_UP ; Clangorous Soul → stat boost
+	learnset 68, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; Clangorous Soul
 	learnset 76, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
 	evos_attacks Petilil
