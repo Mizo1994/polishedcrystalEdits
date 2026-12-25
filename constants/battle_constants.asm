@@ -122,6 +122,7 @@ DEF BLOOD_MOON_POWER       EQU 140 ; Gigaton Hammer's slot
 DEF SONIC_BOOM_POWER       EQU 20 ; Dragon Rage's slot (the damage it does)
 DEF ASTONISH_POWER         EQU 30 ; Mega Drain's slot
 DEF POISON_TAIL_POWER      EQU 50 ; Karate Chop's slot
+DEF SOLAR_BLADE_POWER      EQU 125 ; Thrash's slot
 DEF PSYWAVE_POWER          EQU 1 ; Dragon Rage's slot (see GetPsywaveDamage)
 
 ; Night Daze's chances, in percent. It rolls for each effect separately.

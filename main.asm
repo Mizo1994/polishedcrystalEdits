@@ -182,6 +182,11 @@ SECTION "Move Variants", ROMX
 INCLUDE "engine/battle/move_variants.asm"
 
 
+SECTION "Move Variant Display", ROMX
+
+INCLUDE "engine/battle/move_variant_display.asm"
+
+
 SECTION "Stealth Rock", ROMX
 
 INCLUDE "engine/battle/move_effects/stealth_rock.asm"

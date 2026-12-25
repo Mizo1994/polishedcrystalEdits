@@ -15,7 +15,7 @@
 	const FIRE_PUNCH_FIRE_FANG    ; $07
 	const ICE_PUNCH_ICE_FANG     ; $08
 	const THUNDERPUNCH_THUNDER_FANG  ; $09
-	const HEAD_SMASH    ; $0a (ported from 10bit-moves; uses the old Iron Defense slot)
+	const HEAD_SMASH    ; $0a (Chloroblast for ChloroblastUsers; ported from 10bit-moves; uses the old Iron Defense slot)
 	const X_SCISSOR     ; $0b
 	const NIGHT_SLASH   ; $0c
 	const AIR_SLASH     ; $0d
@@ -42,7 +42,7 @@
 	const BODY_SLAM     ; $22
 	const WRAP          ; $23
 	const QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; $24 (Victory Dance, No Retreat, Wyvern Cry, Dragon Cheer or Shift Gear for some Pokemon)
-	const THRASH        ; $25
+	const THRASH        ; $25 (Solar Blade for SolarBladeUsers)
 	const DOUBLE_EDGE   ; $26
 	const HAIL          ; $27
 	const POISON_STING  ; $28
@@ -444,6 +444,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_HYPER_DRILL        ; (Giga Impact move ID, Hyper Drill users)
 	const ANIM_POISON_TAIL        ; (Karate Chop move ID, Poison Tail users)
 	const ANIM_POUND              ; (Tackle move ID, Pound users)
+	const ANIM_CHLOROBLAST        ; (Head Smash move ID, Chloroblast users)
+	const ANIM_SOLAR_BLADE        ; (Thrash move ID, Solar Blade users)
 	const ANIM_BARB_BARRAGE       ; (Infernal Parade move ID, Barb Barrage users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 

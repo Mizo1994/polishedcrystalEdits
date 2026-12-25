@@ -90,6 +90,14 @@ _CheckContactMove::
 	ld a, FEINT_ATTACK
 	jmp .not_shadow_bone
 .not_feint_attack
+	cp HEAD_SMASH
+	jr nz, .not_head_smash
+	; Chloroblast (Head Smash's slot for ChloroblastUsers) doesn't make contact
+	farcall CheckUserIsChloroblastUser
+	ret c
+	ld a, HEAD_SMASH
+	jmp .not_shadow_bone
+.not_head_smash
 	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	jr nz, .not_leech_life
 	; Drum Beating (Leech Life's slot for DrumBeatingUsers) doesn't make contact
