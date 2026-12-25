@@ -963,7 +963,7 @@ endc
 	evos_attacks Clefairy
 	evo_data EVOLVE_ITEM, MOON_STONE, CLEFABLE
 	learnset 1, DISARM_VOICE
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, GROWL
 	learnset 1, ENCORE
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
@@ -995,6 +995,7 @@ endc
 	learnset 60, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
 
 	evos_attacks Clefable
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, HEALINGLIGHT ; Moonlight → similar move
 	learnset 1, DISARM_VOICE
 	learnset 1, PLAY_ROUGH ; LGPE TM move
@@ -1117,7 +1118,7 @@ endc
 
 	evos_attacks Jigglypuff
 	evo_data EVOLVE_ITEM, MOON_STONE, WIGGLYTUFF
-	learnset 1, TACKLE_SCRATCH	
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, SING_HYPNOSIS_SPORE
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Igglybuff move
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
@@ -1145,6 +1146,7 @@ endc
 	learnset 50, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
 
 	evos_attacks Wigglytuff
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, MINIMIZE ; LGPE move
 	learnset 1, NASTY_PLOT ; SV TM move
 	learnset 1, DOUBLE_EDGE
@@ -1803,6 +1805,7 @@ endc
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; event move
 	learnset 1, WATER_GUN ; Water Sport → Water Gun
 	learnset 5, SING_HYPNOSIS_SPORE ; Water Gun → Hypnosis
+	learnset 6, TACKLE_SCRATCH ; Pound
 	learnset 8, DOUBLE_SLAP_PIN_MISSILE ; Hypnosis → Double Slap
 	learnset 11, AQUA_JET ; Bubble → new move
 	learnset 15, MUD_SLAP_TWIN_BEAM ; Double Slap → TM move
@@ -1819,6 +1822,7 @@ endc
 	evos_attacks Poliwhirl
 	evo_data EVOLVE_TRADE, KINGS_ROCK, POLITOED
 	evo_data EVOLVE_ITEM, WATER_STONE, POLIWRATH
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; event move
 	learnset 1, WATER_GUN ; Water Sport → Water Gun
 	learnset 5, SING_HYPNOSIS_SPORE ; Water Gun → Hypnosis
@@ -1837,6 +1841,7 @@ endc
 	learnset 53, EARTH_POWER ; Mud Bomb → similar move
 
 	evos_attacks Poliwrath
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, BUBBLE_BEAM
 	learnset 1, SING_HYPNOSIS_SPORE
 	learnset 1, DOUBLE_SLAP_PIN_MISSILE
@@ -2730,7 +2735,7 @@ endc
 
 	evos_attacks GrimerPlain
 	evo_data EVOLVE_LEVEL, 38, MUK, PLAIN_FORM
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas
 	learnset 1, ACID ; new move
 	learnset 4, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
@@ -2755,7 +2760,7 @@ endc
 
 	evos_attacks GrimerAlolan
 	evo_data EVOLVE_LEVEL, 38, MUK, ALOLAN_FORM
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas
 	learnset 1, ACID ; new move
 	learnset 4, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
@@ -2780,7 +2785,7 @@ endc
 
 	evos_attacks MukPlain
 	learnset 1, MOONBLAST ; LGPE move
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas
 	learnset 1, ACID ; new move
 	learnset 4, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
@@ -2807,7 +2812,7 @@ endc
 
 	evos_attacks MukAlolan
 	learnset 1, MOONBLAST ; LGPE move
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, POISONPOWDER_POISON_GAS ; Poison Gas
 	learnset 1, ACID ; new move
 	learnset 4, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
@@ -2985,7 +2990,7 @@ endc
 
 	evos_attacks Drowzee
 	evo_data EVOLVE_LEVEL, 26, HYPNO
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, SING_HYPNOSIS_SPORE
 	learnset 5, DISABLE
 	learnset 9, CONFUSION
@@ -3016,7 +3021,7 @@ endc
 	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Hypno
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, SING_HYPNOSIS_SPORE
 	learnset 5, DISABLE
 	learnset 9, CONFUSION
@@ -3542,7 +3547,7 @@ endc
 	evos_attacks Chansey
 	evo_data EVOLVE_HAPPINESS, TR_ANYTIME, BLISSEY
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, GROWL
 	learnset 1, WING_ATTACK ; Covet
 	learnset 5, LEER ; Tail Whip → similar move
@@ -3584,6 +3589,7 @@ endc
 	learnset 50, POWER_WHIP_WOOD_HAMMER
 
 	evos_attacks Kangaskhan
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Comet Punch → Dizzy Punch
 	learnset 1, THUNDERPUNCH_THUNDER_FANG
 	learnset 1, ICE_PUNCH_ICE_FANG
@@ -3748,6 +3754,7 @@ endc
 	learnset 60, TRI_ATTACK ; RBY TM move
 
 	evos_attacks MrMimePlain
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 1, CONFUSION
 	learnset 4, SING_HYPNOSIS_SPORE ; Copycat → egg move
@@ -3802,7 +3809,7 @@ endc
 	evos_attacks Jynx
 	learnset 1, EMBER ; Powder Snow
 	learnset 1, PETAL_DANCE_AEROBLAST ; event move
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, LICK
 	learnset 1, CONFUSION ; Smoochum move
 	learnset 1, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Smoochum move
@@ -4606,7 +4613,7 @@ endc
 	evos_attacks Mew
 	learnset 1, SKETCH ; Reflect Type → new move
 	learnset 1, TELEPORT ; event move
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, CONFUSION ; LGPE move
 	learnset 10, HEADBUTT ; Mega Punch → TM move
 	learnset 20, METRO_TRANSFORM
@@ -5203,7 +5210,7 @@ endc
 
 	evos_attacks Cleffa
 	evo_data EVOLVE_HAPPINESS, TR_ANYTIME, CLEFAIRY
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, METRO_TRANSFORM ; Copycat → egg move
 	learnset 4, SING_HYPNOSIS_SPORE
 	learnset 8, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
@@ -5218,7 +5225,7 @@ endc
 	evos_attacks Igglybuff
 	evo_data EVOLVE_HAPPINESS, TR_ANYTIME, JIGGLYPUFF
 	learnset 1, SING_HYPNOSIS_SPORE
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN ; Copycat → Defense Curl
 	learnset 4, ROLLOUT ; Defense Curl → tutor move
 	learnset 8, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
@@ -5231,6 +5238,7 @@ endc
 
 	evos_attacks Togepi
 	evo_data EVOLVE_HAPPINESS, TR_ANYTIME, TOGETIC
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, GROWL
 	learnset 1, CHARM
 	learnset 5, METRO_TRANSFORM
@@ -5257,6 +5265,7 @@ endc
 
 	evos_attacks Togetic
 	evo_data EVOLVE_ITEM, SHINY_STONE, TOGEKISS
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, GROWL
 	learnset 1, CHARM
 	learnset 1, DISARM_VOICE ; evolution move
@@ -5525,6 +5534,7 @@ endc
 	learnset 55, EXPLOSION
 
 	evos_attacks Politoed
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, GIGA_DRAIN_PARABOLIC_CHARGE ; Bounce → TM move ; evolution move
 	learnset 1, BUBBLE_BEAM
 	learnset 1, SING_HYPNOSIS_SPORE
@@ -5658,7 +5668,7 @@ endc
 	learnset 43, SEED_BOMB
 
 	evos_attacks Sunflora
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, ABSORB
 if !DEF(FAITHFUL)
 	learnset 1, EMBER ; evolution move
@@ -6935,7 +6945,7 @@ evos_attacks Smeargle
 	evos_attacks Smoochum
 	evo_data EVOLVE_LEVEL, 30, JYNX
 	learnset 1, LICK
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 4, EMBER ; Powder Snow
 	learnset 8, METRO_TRANSFORM ; Copycat → Jynx RBY TM move
 	learnset 11, ICY_WIND
@@ -7032,7 +7042,7 @@ evos_attacks Smeargle
 
 	evos_attacks Blissey
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, GROWL
 	learnset 1, WING_ATTACK ; Covet
 	learnset 5, LEER ; Tail Whip → similar move
@@ -7405,7 +7415,7 @@ evos_attacks Smeargle
 	evo_data EVOLVE_ITEM, ICE_STONE, MR__MIME, GALARIAN_FORM
 	learnset 1, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 1, CONFUSION
-	learnset 1, TACKLE_SCRATCH  ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 4, SING_HYPNOSIS_SPORE ; Copycat → egg move
 	learnset 8, CALM_MIND ; Meditate → TM move
 	learnset 11, DOUBLE_SLAP_PIN_MISSILE
@@ -7434,7 +7444,7 @@ evos_attacks Smeargle
 	evos_attacks Happiny
 	evo_data EVOLVE_HOLDING, OVAL_STONE, TR_MORNDAY, CHANSEY
 	learnset 1, MINIMIZE
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, METRO_TRANSFORM ; Copycat → egg move
 	learnset 4, DEFENSE_CURL_WITHDRAW_HARDEN
 	learnset 8, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
@@ -7672,6 +7682,7 @@ evos_attacks Smeargle
 	learnset 68, HYDRO_PUMP_ARMOR_CANNON ; Armor Cannon
 
 	evos_attacks Togekiss
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, DISARM_VOICE ; evolution move
 	learnset 1, HURRICANE ; Sky Attack → new move
 	learnset 1, EXTREMESPEED
@@ -7948,7 +7959,7 @@ endc
 	learnset 1, REFLECT
 	learnset 1, SAFEGUARD
 	learnset 1, DAZZLINGLEAM
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, RAPID_SPIN
 	learnset 1, BATON_PASS
 	learnset 1, ICE_SHARD_BULLET_PUNCH
@@ -8933,7 +8944,7 @@ endc
 
 	evos_attacks Popplio
 	evo_data EVOLVE_LEVEL, 17, BRIONNE
-	learnset 1, TACKLE_SCRATCH
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, GROWL
 	learnset 1, WATER_GUN
 	learnset 4, DISARM_VOICE
@@ -8954,7 +8965,7 @@ endc
 
 	evos_attacks Brionne
 	evo_data EVOLVE_LEVEL, 34, PRIMARINA
-	learnset 1, TACKLE_SCRATCH
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, GROWL
 	learnset 1, WATER_GUN
 	learnset 1, DISARM_VOICE
@@ -8975,7 +8986,7 @@ endc
 
 	evos_attacks Primarina
 	learnset 1, BUG_BUZZ ; Sparkling Aria, evolution move
-	learnset 1, TACKLE_SCRATCH
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, GROWL
 	learnset 1, WATER_GUN
 	learnset 1, DISARM_VOICE
@@ -10106,7 +10117,7 @@ endc
 
 	evos_attacks Buneary
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
-	learnset 1, TACKLE_SCRATCH
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, FORESIGHT
 	learnset 1, ENDURE
 	learnset 14, WING_ATTACK ; Covet (tutor or egg move)
@@ -10127,7 +10138,7 @@ endc
 
 	evos_attacks Lopunny
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN
-	learnset 1, TACKLE_SCRATCH
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, FORESIGHT
 	learnset 1, ENDURE
 	learnset 14, WING_ATTACK ; Covet (tutor or egg move)
@@ -10290,7 +10301,7 @@ endc
 
 	evos_attacks Minccino
 	evo_data EVOLVE_ITEM, SHINY_STONE, CINCCINO
-	learnset 1, TACKLE_SCRATCH
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 3, GROWL
 	learnset 10, WING_ATTACK ; Covet (tutor or egg move)
 	learnset 13, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
@@ -10308,7 +10319,7 @@ endc
 
 	evos_attacks Cinccino
 	learnset 1, ROCK_BLAST
-	learnset 1, TACKLE_SCRATCH
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, GROWTH_WORK_UP
 	learnset 3, GROWL
 	learnset 10, WING_ATTACK ; Covet (tutor or egg move)
@@ -10589,7 +10600,7 @@ endc
 
 	evos_attacks Gothita
 	evo_data EVOLVE_LEVEL, 32, GOTHORITA
-	learnset 1, TACKLE_SCRATCH
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 3, CONFUSION
 	learnset 7, GROWL
 	learnset 10, PURSUIT
@@ -10613,7 +10624,7 @@ endc
 
 	evos_attacks Gothorita
 	evo_data EVOLVE_LEVEL, 41, GOTHITELLE
-	learnset 1, TACKLE_SCRATCH
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, CAPTIVATE ; egg move of its line
 	learnset 3, CONFUSION
 	learnset 7, GROWL
@@ -10637,7 +10648,7 @@ endc
 	learnset 70, ROOST ; Arcane Bloom; new move
 
 	evos_attacks Gothitelle
-	learnset 1, TACKLE_SCRATCH
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, CAPTIVATE ; egg move of its line
 	learnset 3, CONFUSION
 	learnset 7, GROWL
@@ -12317,7 +12328,7 @@ endc
 
 	evos_attacks Treecko
 	evo_data EVOLVE_LEVEL, 16, GROVYLE
-	learnset 1, TACKLE_SCRATCH
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, LEER
 	learnset 5, ABSORB
 	learnset 9, QUICK_ATTACK
@@ -12334,7 +12345,7 @@ endc
 
 	evos_attacks Grovyle
 	evo_data EVOLVE_LEVEL, 36, SCEPTILE
-	learnset 1, TACKLE_SCRATCH
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, LEER
 	learnset 5, ABSORB
 	learnset 9, QUICK_ATTACK
@@ -12351,7 +12362,7 @@ endc
 
 	evos_attacks Sceptile
 	learnset 1, DRAGON_CLAW
-	learnset 1, TACKLE_SCRATCH
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, LEER
 	learnset 5, ABSORB
 	learnset 9, QUICK_ATTACK
@@ -12668,7 +12679,7 @@ endc
 
 	evos_attacks Froakie
 	evo_data EVOLVE_LEVEL, 16, FROGADIER
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, GROWL
 	learnset 5, WATER_GUN
 	learnset 8, QUICK_ATTACK
@@ -12686,7 +12697,7 @@ endc
 
 	evos_attacks Frogadier
 	evo_data EVOLVE_LEVEL, 36, GRENINJA
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, GROWL
 	learnset 1, WATER_GUN
 	learnset 8, QUICK_ATTACK
@@ -12706,7 +12717,7 @@ endc
 	learnset 1, ICICLE_SPEAR ; Water Shuriken, evolution move
 	learnset 1, NIGHT_SLASH
 	learnset 1, HAZE
-	learnset 1, TACKLE_SCRATCH ; Pound → similar move
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, GROWL
 	learnset 1, WATER_GUN
 	learnset 1, QUICK_ATTACK
@@ -13384,7 +13395,7 @@ endc
 	learnset 71, X_SCISSOR ; Guillotine → TM move
 
 	evos_attacks Oricorio ; all four styles share this learnset
-	learnset 1, TACKLE_SCRATCH ; Pound → Tackle
+	learnset 1, TACKLE_SCRATCH ; Pound
 	learnset 1, GROWL
 	learnset 4, PECK
 	learnset 9, CHARM ; Feather Dance
