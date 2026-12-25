@@ -9,6 +9,8 @@ TullyPhoneScript1:
 	ifequalfwd REMATCHCALL_WANTS_BATTLE, TullyWantsBattle
 
 .NotSunday:
+	checkflag ENGINE_DEWPIDER_SWARM
+	iftruefwd .AlreadySwarming
 	farsjump TullyNoItemScript
 
 .WantsBattle:
@@ -18,6 +20,10 @@ TullyPhoneScript1:
 .WaterStone:
 	getlandmarkname ROUTE_42, STRING_BUFFER_5
 	farsjump TullyHurryScript
+
+.AlreadySwarming:
+	getlandmarkname ROUTE_42, STRING_BUFFER_5
+	farsjump TullySwarmHurryScript
 
 TullyPhoneScript2:
 	gettrainername FISHER, TULLY1, STRING_BUFFER_3
@@ -40,6 +46,19 @@ TullyPhoneScript2:
 	ifequalfwd $0, TullyFoundWaterStone
 
 .Generic:
+	farscall PhoneScript_Random5
+	ifequalfwd $0, TullyDewpiderSwarm
+	farsjump Phone_GenericCall_Male
+
+TullyDewpiderSwarm:
+	checkflag ENGINE_DEWPIDER_SWARM
+	iftruefwd .AlreadySwarming
+	setflag ENGINE_DEWPIDER_SWARM
+	getmonname DEWPIDER, STRING_BUFFER_4
+	getlandmarkname ROUTE_42, STRING_BUFFER_5
+	farsjump TullySwarmScript
+
+.AlreadySwarming:
 	farsjump Phone_GenericCall_Male
 
 TullyWantsBattle:

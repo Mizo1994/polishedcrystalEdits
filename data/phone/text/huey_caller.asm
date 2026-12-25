@@ -41,3 +41,35 @@ HueyReminderText:
 	para "Hustle over quick!"
 	line "I'm waiting!"
 	done
+
+HueySwarmText:
+	text "Ahoy! You've got"
+	line "to see this!"
+
+	para "A whole swarm of"
+	line ""
+	text_ram wStringBuffer4
+	text " is"
+
+	para "in the water on"
+	line ""
+	text_ram wStringBuffer5
+	text "!"
+
+	para "Surf or fish, you"
+	line "can't miss them!"
+	done
+
+HueyHurryText:
+	text "Hey, where are"
+	line "you?"
+
+	para "The Wimpod are"
+	line "still swarming on"
+	cont ""
+	text_ram wStringBuffer5
+	text "!"
+
+	para "They'll be gone"
+	line "by tomorrow!"
+	done

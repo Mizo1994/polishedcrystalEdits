@@ -581,10 +581,14 @@ _GrassWildmonLookup:
 	jr _NormalWildmonOK
 
 _WaterWildmonLookup:
+	call CheckWaterSwarm
+	jr nc, .no_swarm
+	call CopyCurrMapDE
 	ld hl, SwarmWaterWildMons
 	ld bc, WATER_WILDDATA_LENGTH
-	call _SwarmWildmonCheck
+	call LookUpWildmonsForMapDE
 	ret c
+.no_swarm
 	call _GetWaterWildmonPointer
 	ld bc, WATER_WILDDATA_LENGTH
 	jr _NormalWildmonOK
@@ -1225,6 +1229,40 @@ GetTimeOfDayNotEve:
 	ld a, DAY
 	ret c
 	inc a ; NITE
+	ret
+
+CheckWaterSwarm::
+; Check for a swarm that affects surfing and fishing on the current map.
+; Returns carry and e = the swarm's fish group if there is one.
+	call CopyCurrMapDE
+	ld hl, wSwarmFlags
+	bit SWARMFLAGS_WIMPOD_SWARM_F, [hl]
+	jr z, .check_dewpider
+	ld a, d
+	cp GROUP_ROUTE_40
+	jr nz, .check_dewpider
+	ld a, e
+	cp MAP_ROUTE_40
+	jr nz, .check_dewpider
+	ld e, FISHGROUP_WIMPOD_SWARM
+	scf
+	ret
+
+.check_dewpider
+	bit SWARMFLAGS_DEWPIDER_SWARM_F, [hl]
+	jr z, .none
+	ld a, d
+	cp GROUP_ROUTE_42
+	jr nz, .none
+	ld a, e
+	cp MAP_ROUTE_42
+	jr nz, .none
+	ld e, FISHGROUP_DEWPIDER_SWARM
+	scf
+	ret
+
+.none
+	and a
 	ret
 
 SetBadgeBaseLevel:

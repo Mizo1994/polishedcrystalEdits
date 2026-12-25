@@ -71,6 +71,10 @@ DEF DARKNESS_PALSET EQU %00011011 ; brightlevel 0, 1, 2, 3
 	const FISHGROUP_HISUIAN_QWILFISH
 	const FISHGROUP_STARYU
 DEF NUM_FISHGROUPS EQU const_value
+; Swarm-only groups are never assigned to a map, so the Pokédex area search skips them
+	const FISHGROUP_WIMPOD_SWARM
+	const FISHGROUP_DEWPIDER_SWARM
+DEF NUM_FISHGROUPS_WITH_SWARMS EQU const_value
 
 ; wMapConnections
 ; connection directions (see data/maps/data.asm)
