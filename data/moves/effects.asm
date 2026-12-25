@@ -2889,6 +2889,18 @@ PowderDust:
 	powderdust
 	endmove
 
+Defog:
+; Minimize's slot for Defog users
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	bounceback
+	defog
+	endmove
+
 Grudge:
 ; Shell Smash's slot for Grudge users
 	checkobedience

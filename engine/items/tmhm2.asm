@@ -1464,6 +1464,17 @@ GetMoveDesc:
 	ret
 
 .not_taunt
+	cp MINIMIZE
+	jr nz, .not_minimize
+	; Minimize's slot doubles as Defog
+	farcall GetMinimizeFormIndex
+	and a
+	ld hl, MinimizeDescription
+	ret z
+	ld hl, DefogDescription
+	ret
+
+.not_minimize
 	cp FORESIGHT
 	jr nz, .not_foresight
 	; Foresight's slot doubles as Aurora Veil

@@ -183,6 +183,7 @@ BattleCommandPointers:
 	command chillfreeze
 	command powderdust
 	command scaleshot
+	command defog
 
 	; The following commands have an argument
 	; Argument: check if possible (false) vs perform the action (true)

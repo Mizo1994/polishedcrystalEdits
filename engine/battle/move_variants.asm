@@ -103,6 +103,7 @@ INCLUDE "data/pokemon/coaching_users.asm"
 INCLUDE "data/pokemon/chilly_reception_users.asm"
 INCLUDE "data/pokemon/fairy_dust_users.asm"
 INCLUDE "data/pokemon/powder_dust_users.asm"
+INCLUDE "data/pokemon/defog_users.asm"
 INCLUDE "data/pokemon/stun_spore_users.asm"
 INCLUDE "data/pokemon/pin_missile_users.asm"
 INCLUDE "data/pokemon/grudge_users.asm"
@@ -669,6 +670,9 @@ AdjustBattleMoveType:
 	cp TAUNT
 	call z, .GetCaster ; Powder Dust; may change bc
 	ld a, [wNamedObjectIndex]
+	cp MINIMIZE
+	call z, .GetCaster ; Defog; may change bc
+	ld a, [wNamedObjectIndex]
 	call GetMoveVariantStats
 	ret nc
 	ld a, [wNamedObjectIndex]
@@ -755,6 +759,8 @@ AdjustBattleMoveType:
 	dw .Coaching
 	db TAUNT
 	dw .PowderDust
+	db MINIMIZE
+	dw .Defog
 	db SMOKESCREEN_FLASH
 	dw .Flash
 	db DOUBLE_SLAP_PIN_MISSILE
@@ -1151,6 +1157,12 @@ AdjustBattleMoveType:
 ; Taunt's slot used as Powder Dust: covers the target in explosive powder.
 	push de
 	lb de, EFFECT_POWDER_DUST, 0
+	jmp .SetEffect
+
+.Defog:
+; Minimize's slot used as Defog: lowers evasion and clears hazards and screens.
+	push de
+	lb de, EFFECT_DEFOG, 0
 	jmp .SetEffect
 
 .Flash:
@@ -2085,6 +2097,9 @@ MoveStatVariants:
 	db TAUNT
 	dw PowderDustUsers
 	db BUG, 100
+	db MINIMIZE
+	dw DefogUsers
+	db FLYING, 0
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers
 	db GRASS, 90
@@ -3747,6 +3762,8 @@ MoveNameVariants:
 	dw FairyDustUsers, .FairyDust
 	db TAUNT
 	dw PowderDustUsers, .PowderDust
+	db MINIMIZE
+	dw DefogUsers, .Defog
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers, .StunSpore
 	db DOUBLE_SLAP_PIN_MISSILE
@@ -3967,6 +3984,7 @@ MoveNameVariants.Coaching:    db "Coaching@"
 MoveNameVariants.ChillyReception: db "ChillyRecept@"
 MoveNameVariants.FairyDust:   db "Fairy Dust@"
 MoveNameVariants.PowderDust:  db "Powder Dust@"
+MoveNameVariants.Defog:       db "Defog@"
 MoveNameVariants.StunSpore:   db "Stun Spore@"
 MoveNameVariants.PinMissile:  db "Pin Missile@"
 MoveNameVariants.TailSlap:    db "Tail Slap@"
@@ -4492,6 +4510,11 @@ GetTauntFormIndex::
 	ld hl, PowderDustUsers
 	jmp GetListMovesFormIndex
 
+GetMinimizeFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Minimize, 1 Defog.
+	ld hl, DefogUsers
+	jmp GetListMovesFormIndex
+
 GetSmokescreenFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Smokescreen, 1 Flash.
 	ld hl, FlashUsers
@@ -4741,6 +4764,12 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_POWDER_DUST
 	jr .check_effect
 .not_taunt
+	cp MINIMIZE
+	jr nz, .not_minimize
+	ld b, EFFECT_DEFOG
+	ld de, ANIM_DEFOG
+	jr .check_effect
+.not_minimize
 	cp GROWL
 	jr nz, .not_growl
 	ld b, EFFECT_NOBLE_ROAR

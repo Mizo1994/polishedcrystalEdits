@@ -1262,3 +1262,30 @@ BattleAnim3_GravelStorm:
 	anim_obj ANIM_OBJ_ROCK_SMASH,  16, 0,   8, 0, $50
 	anim_wait 32
 	anim_ret
+
+BattleAnim3_Defog:
+	; Minimize's slot for Defog users: fog gathers around the target, then a wind from
+	; the user sweeps it away
+	anim_3gfx ANIM_GFX_HAZE, ANIM_GFX_SPEED, ANIM_GFX_WIND
+	anim_sound 0, 1, SFX_SURF
+.fog
+	anim_obj ANIM_OBJ_ICE_SHARD_MIST, 132, 40, $0
+	anim_wait 8
+	anim_loop 4, .fog
+	anim_wait 24
+	anim_clearobjs
+	anim_wait 1
+.wind
+	anim_sound 6, 2, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 76, $4
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 96, $4
+	anim_wait 4
+	anim_loop 4, .wind
+.gust
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_GUST, -15, 0,   9, 0, $0
+	anim_wait 6
+	anim_loop 5, .gust
+	anim_wait 32
+	anim_ret
