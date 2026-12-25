@@ -34,6 +34,7 @@ AI_Redundant:
 	dbw EFFECT_CURSE,         .Curse
 	dbw EFFECT_GRUDGE,        .Grudge
 	dbw EFFECT_SEANCE,        .Seance
+	dbw EFFECT_MYCELIUM_TRAP, .MyceliumTrap
 	dbw EFFECT_SPIKES,        .Spikes
 	dbw EFFECT_TOXIC_SPIKES,  .ToxicSpikes
 	dbw EFFECT_STICKY_WEB,    .StickyWeb
@@ -321,7 +322,13 @@ AI_Redundant:
 
 .Seance:
 	ld a, [wPlayerSeanceCount]
-	and a
+	and SIDE_SEANCE
+	ret
+
+.MyceliumTrap:
+	; it still absorbs HP then, but that alone isn't worth a turn
+	ld a, [wPlayerSeanceCount]
+	and SIDE_MYCELIUM_TRAP
 	ret
 
 .RainDance:

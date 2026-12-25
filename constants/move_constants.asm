@@ -106,7 +106,7 @@
 	const QUICK_ATTACK  ; $62
 	const RAGE          ; $63 (Kowtow Cleave for KowtowCleaveUsers, Darkest Lariat for DarkestLariatUsers, VikingCleave for VikingCleaveUsers)
 	const TELEPORT      ; $64 (Parting Shot, Coaching, Chilly Reception or Fairy Dust for some Pokemon)
-	const STICKY_WEB    ; $65 (was a free slot; Night Shade is now SEISMIC_TOSS_NIGHT_SHADE for Night Shade users)
+	const STICKY_WEB    ; $65 (Mycelium Trap for MyceliumTrapUsers; was a free slot; Night Shade is now SEISMIC_TOSS_NIGHT_SHADE for Night Shade users)
 	const DRAGON_PULSE_POLLEN_PUFF  ; $66
 	const SCREECH       ; $67
 	const DOUBLE_TEAM   ; $68
@@ -429,6 +429,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_UNDER_GRUDGE       ; Grudge taking PP at the end of a turn
 	const ANIM_SEANCE             ; (Dazzle move ID, Séance users)
 	const ANIM_SEANCE_DRAIN       ; Séance draining HP at the end of a turn
+	const ANIM_MYCELIUM_TRAP      ; (Sticky Web move ID, Mycelium Trap users)
+	const ANIM_MYCELIUM_TRAP_ABSORB ; Mycelium Trap absorbing HP at the end of a turn
 	const ANIM_MAGUS_ROBE         ; (Heal Bell move ID, Magus Robe users)
 	const ANIM_KOWTOW_CLEAVE      ; (Rage move ID, Kowtow Cleave users)
 	const ANIM_REVELATION_DANCE_FIRE     ; (Power Gem move ID, Revelation Dance users)

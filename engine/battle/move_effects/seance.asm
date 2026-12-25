@@ -16,9 +16,11 @@ SeanceEffect:
 	ld hl, wPlayerSeanceCount
 .got_side
 	ld a, [hl]
-	and a
+	and SIDE_SEANCE
 	jr nz, .failed
-	ld [hl], SEANCE_TURNS
+	ld a, [hl]
+	or SEANCE_TURNS
+	ld [hl], a
 	farcall AnimateCurrentMove
 
 	; the text names the opponent's side

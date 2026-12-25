@@ -441,7 +441,11 @@ wPlayerSAtkLevel:: db
 wPlayerSDefLevel:: db
 wPlayerAccLevel:: db
 wPlayerEvaLevel:: db
-wPlayerSeanceCount:: db ; turns of Séance left on this side (0 = none)
+wPlayerSeanceCount::
+; bit
+; 4-7 turns of Mycelium Trap left on this side
+; 0-3 turns of Séance left on this side
+	db
 
 wEnemyStatLevels::
 ; 07 neutral

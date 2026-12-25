@@ -1345,6 +1345,7 @@ endc
 	learnset 24, MAGNITUDE ; Bullet Seed (TM move)
 	learnset 25, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 27, SLASH
+	learnset 30, STICKY_WEB ; Mycelium Trap (new move)
 	learnset 33, GROWTH_WORK_UP
 	learnset 38, GIGA_DRAIN_PARABOLIC_CHARGE
 	learnset 43, NIGHT_SLASH ; Aromatherapy → TM move
@@ -1367,6 +1368,7 @@ endc
 	learnset 25, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 29, SLASH
 	learnset 30, MAGNITUDE ; Bullet Seed (TM move)
+	learnset 32, STICKY_WEB ; Mycelium Trap (new move)
 	learnset 34, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 37, GROWTH_WORK_UP
 	learnset 44, GIGA_DRAIN_PARABOLIC_CHARGE
@@ -2177,6 +2179,7 @@ endc
 	learnset 20, SCREECH
 	learnset 24, BULLDOZE ; Mud Shot → similar move
 	learnset 28, HEX
+	learnset 30, STICKY_WEB ; Mycelium Trap (new move)
 	learnset 32, SEED_BOMB
 	learnset 36, SING_HYPNOSIS_SPORE
 	learnset 40, GROWTH_WORK_UP
@@ -2196,6 +2199,7 @@ endc
 	learnset 20, SCREECH
 	learnset 24, BULLDOZE ; Mud Shot → similar move
 	learnset 28, HEX
+	learnset 31, STICKY_WEB ; Mycelium Trap (new move)
 	learnset 34, SEED_BOMB
 	learnset 40, SING_HYPNOSIS_SPORE
 	learnset 44, GROWTH_WORK_UP
