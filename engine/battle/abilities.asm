@@ -2282,8 +2282,7 @@ SharpnessAbility:
 ; 150% damage for slicing moves (and Leech Life's slot for BitterBladeUsers,
 ; Stomp's for DireClawUsers, Crabhammer's for AquaCutterUsers, Acid's for
 ; AirCutterUsers, Drill Peck's for LeafBladeUsers, Rage's for
-; KowtowCleaveUsers, Thrash's for SolarBladeUsers, Gigaton Hammer's for
-; VikingCleaveUsers)
+; KowtowCleaveUsers and VikingCleaveUsers, Thrash's for SolarBladeUsers)
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	ld hl, BitterBladeUsers
@@ -2298,14 +2297,10 @@ SharpnessAbility:
 	ld hl, AirCutterUsers
 	cp ACID
 	jr z, .check_users
-	ld hl, KowtowCleaveUsers
 	cp RAGE
-	jr z, .check_users
+	jr z, .rage
 	ld hl, SolarBladeUsers
 	cp THRASH
-	jr z, .check_users
-	ld hl, VikingCleaveUsers
-	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr z, .check_users
 	ld hl, LeafBladeUsers
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
@@ -2321,8 +2316,19 @@ SharpnessAbility:
 	pop de
 	pop bc
 	ret nc
+.boost
 	ln a, 3, 2 ; x1.5
 	jmp MultiplyAndDivide
+
+.rage
+; Kowtow Cleave and VikingCleave are slicing moves, Rage and Darkest Lariat aren't
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_ALWAYS_HIT
+	jr z, .boost
+	cp EFFECT_VIKING_CLEAVE
+	jr z, .boost
+	ret
 
 .slicing_list
 	farcall CheckUserMoveIsPartnerMove ; Baddy Bad

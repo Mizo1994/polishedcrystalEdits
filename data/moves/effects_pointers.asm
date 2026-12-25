@@ -214,4 +214,5 @@ MoveEffectsPointers:
 	dw GlaiveRush
 	dw NormalHit ; EFFECT_DARKEST_LARIAT
 	dw ChillingWater
+	dw NormalHit ; EFFECT_VIKING_CLEAVE
 	assert_table_length NUM_MOVE_EFECTS

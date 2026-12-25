@@ -123,27 +123,29 @@ GetTempMonMovePower::
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	jp z, .crabhammer
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
-	jr z, .drill_peck
+	jp z, .drill_peck
 	cp OCTAZOOKA_MIRROR_SHOT
 	jr z, .octazooka
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr z, .gigaton_power
+	cp RAGE
+	jr z, .rage
 	cp MYSTIC_FIRE
 	jr z, .mystic_fire
 	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	jr z, .fiery_dance
 	cp CEASELESS_EDGE_STONE_AXE
-	jr nz, .base
+	jp nz, .base
 	ld a, d
 	cp FIGHTING ; Stone Axe is as strong as Ceaseless Edge
 	ld b, FOCUS_PUNCH_POWER
-	jr z, .variant
-	jr .base
+	jp z, .variant
+	jp .base
 .bonemerang
 	ld a, d
 	cp GRASS ; Dragon Darts is as strong as Bonemerang
 	ld b, GRAV_APPLE_POWER
-	jr z, .variant
+	jp z, .variant
 	jr .base
 .mega_drain
 	ld a, d
@@ -188,6 +190,14 @@ GetTempMonMovePower::
 	ld b, BLOOD_MOON_POWER
 	jr z, .variant
 	jr .base
+.rage
+	ld a, d
+	cp STEEL
+	ld b, VIKING_CLEAVE_POWER
+	jr z, .variant
+	assert KOWTOW_CLEAVE_POWER == DARKEST_LARIAT_POWER
+	ld b, KOWTOW_CLEAVE_POWER
+	jr .variant
 .mystic_fire
 	ld a, d
 	cp ELECTRIC ; Spirit Break is as strong as Mystic Fire
@@ -235,7 +245,6 @@ GetTempMonMovePower::
 	db FOUL_PLAY, BODY_PRESS_POWER
 	db BUG_BITE, FLIP_TURN_POWER
 	db FEINT_ATTACK, FLOWER_TRICK_POWER
-	db RAGE, KOWTOW_CLEAVE_POWER ; and DARKEST_LARIAT_POWER
 	db GIGA_IMPACT, HYPER_DRILL_POWER
 	db DOUBLE_KICK, TRIPLE_KICK_POWER
 	db ICICLE_SPEAR, WATER_SHURIKEN_POWER
