@@ -146,6 +146,7 @@ INCLUDE "data/pokemon/barb_barrage_users.asm"
 INCLUDE "data/pokemon/hyper_drill_users.asm"
 INCLUDE "data/pokemon/grav_apple_users.asm"
 INCLUDE "data/pokemon/apple_acid_users.asm"
+INCLUDE "data/pokemon/poison_tail_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -220,21 +221,8 @@ CheckOpponentIsDiveUser::
 ; Carry if the opponent of the current turn is a Dive user.
 ; Preserves bc, de and hl.
 	push hl
-	push de
-	push bc
-	ld hl, wBattleMonSpecies
-	call GetOpponentMonAttr
-	ld a, [hl]
-	ld bc, wBattleMonForm - wBattleMonSpecies
-	add hl, bc
-	ld c, a
-	ld b, [hl]
 	ld hl, DiveUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	pop de
-	pop hl
-	ret
+	jr _CheckOpponentInList
 
 CheckUserIsDiveUser::
 ; Carry if the Pokemon using the current move is a Dive user.
@@ -247,8 +235,15 @@ CheckOpponentIsPhantomForceUser::
 ; Carry if the opponent of the current turn is a Phantom Force user (it is
 ; the one that vanished). Preserves bc, de and hl.
 	push hl
+	ld hl, PhantomForceUsers
+	; fallthrough
+
+_CheckOpponentInList:
+; Carry if the opponent of the current turn is in the list at hl. Preserves bc and
+; de, and pops hl.
 	push de
 	push bc
+	push hl
 	ld hl, wBattleMonSpecies
 	call GetOpponentMonAttr
 	ld a, [hl]
@@ -256,7 +251,7 @@ CheckOpponentIsPhantomForceUser::
 	add hl, bc
 	ld c, a
 	ld b, [hl]
-	ld hl, PhantomForceUsers
+	pop hl
 	call GetSpeciesAndFormIndexFromHL
 	pop bc
 	pop de
@@ -387,6 +382,13 @@ CheckUserIsAirCutterUser::
 ; Preserves bc, de and hl.
 	push hl
 	ld hl, AirCutterUsers
+	jr _CheckMoveUserInList
+
+CheckUserIsPoisonTailUser::
+; Carry if the Pokemon using the current move is a Poison Tail user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, PoisonTailUsers
 	jr _CheckMoveUserInList
 
 CheckUserIsSpiritBreakUser::
@@ -799,6 +801,8 @@ AdjustBattleMoveType:
 	dw .GravApple
 	db EARTH_POWER
 	dw .AppleAcid
+	db KARATE_CHOP
+	dw .PoisonTail
 	db 0
 
 .PartnerMove:
@@ -1485,6 +1489,16 @@ AdjustBattleMoveType:
 	pop de
 	jp .SetEffect
 
+.PoisonTail:
+; Karate Chop's slot used as Poison Tail: a bit weaker, with a 30% chance to poison.
+; It isn't more likely to be a critical hit (see CheckHighCritMove).
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], POISON_TAIL_POWER
+	lb de, EFFECT_POISON_HIT, 30
+	jp .SetEffect
+
 .FlowerTrick:
 ; Feint Attack's slot used as Flower Trick: a bit stronger. It is also always a
 ; critical hit (see AddHighCritStages). Preserves de.
@@ -2056,6 +2070,9 @@ MoveStatVariants:
 	db EARTH_POWER
 	dw AppleAcidUsers
 	db GRASS, 0
+	db KARATE_CHOP
+	dw PoisonTailUsers
+	db POISON, 0
 	db 0
 
 GetMoveVariantStats::
@@ -2364,7 +2381,7 @@ CheckHighCritMove::
 ; does only as Twin Beam; Icicle Crash's slot does only as Blaze Kick;
 ; Acid's slot does only as Air Cutter; Flamethrower's slot does only as Freeze-Dry;
 ; Ceaseless Edge's slot does, except as Focus Punch; Psycho Cut's slot does, except
-; as Psychic Fangs.
+; as Psychic Fangs; Karate Chop's slot does, except as Poison Tail.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	cp FLAME_CHARGE_ESPER_WING
@@ -2405,6 +2422,12 @@ CheckHighCritMove::
 	ccf
 	ret
 .not_psycho_cut
+	cp KARATE_CHOP
+	jr nz, .not_karate_chop
+	call CheckUserIsPoisonTailUser
+	ccf
+	ret
+.not_karate_chop
 	cp CEASELESS_EDGE_STONE_AXE
 	jr nz, .not_ceaseless_edge
 	call CheckUserIsFocusPunchUser
@@ -3582,6 +3605,8 @@ MoveNameVariants:
 	dw GravAppleUsers, .GravApple
 	db EARTH_POWER
 	dw AppleAcidUsers, .AppleAcid
+	db KARATE_CHOP
+	dw PoisonTailUsers, .PoisonTail
 	db 0
 
 .Transform:   db "Transform@"
@@ -3750,6 +3775,7 @@ MoveNameVariants:
 .HyperDrill:  db "Hyper Drill@"
 .GravApple:   db "Grav Apple@"
 .AppleAcid:   db "Apple Acid@"
+.PoisonTail:  db "Poison Tail@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -3759,20 +3785,9 @@ GetMetronomeFormIndex::
 GetFutureSightFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Future Sight, 1 Meteor Shower,
 ; 2 Boomburst.
-	ld hl, BoomburstUsers
-	call GetListMovesFormIndex
-	add a
-	ret nz
-	ld a, [wListMovesSpecies]
-	ld c, a
-	ld a, [wListMovesForm]
-	ld b, a
 	ld hl, MeteorShowerUsers
-	call GetSpeciesAndFormIndexFromHL
-	ld a, 1
-	ret c
-	xor a
-	ret
+	ld de, BoomburstUsers
+	jmp GetTwoListMovesFormIndex
 
 CheckUserIsMeteorShowerUser::
 ; Carry if the Pokemon that cast (or is applying) Future Sight is a Meteor
@@ -3783,22 +3798,9 @@ CheckUserIsMeteorShowerUser::
 
 GetDigFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Dig, 1 Phantom Force, 2 Dive.
-	ld a, [wListMovesSpecies]
-	ld c, a
-	ld a, [wListMovesForm]
-	ld b, a
-	push bc
 	ld hl, PhantomForceUsers
-	call GetSpeciesAndFormIndexFromHL
-	pop bc
-	ld a, 1
-	ret c
-	ld hl, DiveUsers
-	call GetSpeciesAndFormIndexFromHL
-	ld a, 2
-	ret c
-	xor a
-	ret
+	ld de, DiveUsers
+	jmp GetTwoListMovesFormIndex
 
 GetBarrierFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Barrier, 1 Iron Defense, 2 Acid Armor,
@@ -4244,6 +4246,11 @@ GetPeckFormIndex::
 	ld hl, BranchPokeUsers
 	jmp GetListMovesFormIndex
 
+GetKarateChopFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Karate Chop, 1 Poison Tail.
+	ld hl, PoisonTailUsers
+	jmp GetListMovesFormIndex
+
 GetHeadSmashFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Head Smash, 1 Chloroblast.
 	ld hl, ChloroblastUsers
@@ -4560,6 +4567,7 @@ MoveAnimVariants:
 	anim_variant THRASH, ANIM_SOLAR_BLADE, SolarBladeUsers
 	anim_variant BONEMERANG_DRAGON_DARTS, ANIM_GRAV_APPLE, GravAppleUsers
 	anim_variant EARTH_POWER, ANIM_APPLE_ACID, AppleAcidUsers
+	anim_variant KARATE_CHOP, ANIM_POISON_TAIL, PoisonTailUsers
 	anim_variant FEINT_ATTACK, ANIM_FLOWER_TRICK, FlowerTrickUsers
 	anim_variant RAGE, ANIM_KOWTOW_CLEAVE, KowtowCleaveUsers
 	anim_variant RAGE, ANIM_DARKEST_LARIAT, DarkestLariatUsers
