@@ -132,10 +132,12 @@ GetTempMonMovePower::
 	jr z, .gigaton_power
 	cp RAGE
 	jr z, .rage
+	cp BUG_BITE
+	jr z, .bug_bite
 	cp MYSTIC_FIRE
 	jr z, .mystic_fire
 	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
-	jr z, .fiery_dance
+	jp z, .fiery_dance
 	cp CEASELESS_EDGE_STONE_AXE
 	jp nz, .base
 	ld a, d
@@ -154,14 +156,14 @@ GetTempMonMovePower::
 	cp GHOST ; Bouncy Bubble is as strong as Mega Drain
 	ld b, ASTONISH_POWER
 	jp z, .variant
-	jr .base
+	jp .base
 .dragon_rage
 	ld a, d
 	cp PSYCHIC
 	ld b, PSYWAVE_POWER
-	jr z, .variant
+	jp z, .variant
 	ld b, SONIC_BOOM_POWER
-	jr .variant
+	jp .variant
 .double_slap
 	ld a, d
 	and a ; cp NORMAL ; Pin Missile is as strong as Double Slap
@@ -193,6 +195,12 @@ GetTempMonMovePower::
 	ld a, d
 	and a ; cp NORMAL ; the other variants are as strong as Gigaton Hammer
 	ld b, BLOOD_MOON_POWER
+	jr z, .variant
+	jr .base
+.bug_bite
+	ld a, d
+	cp WATER ; Pluck is as strong as Bug Bite
+	ld b, FLIP_TURN_POWER
 	jr z, .variant
 	jr .base
 .rage
@@ -254,7 +262,6 @@ GetTempMonMovePower::
 ; move, power of its variant
 	db FAKE_OUT, FIRST_IMPRESSION_POWER
 	db FOUL_PLAY, BODY_PRESS_POWER
-	db BUG_BITE, FLIP_TURN_POWER
 	db FEINT_ATTACK, FLOWER_TRICK_POWER
 	db GIGA_IMPACT, HYPER_DRILL_POWER
 	db DOUBLE_KICK, TRIPLE_KICK_POWER

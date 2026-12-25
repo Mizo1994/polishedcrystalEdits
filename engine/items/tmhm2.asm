@@ -1177,12 +1177,15 @@ GetMoveDesc:
 .not_bug_buzz
 	cp BUG_BITE
 	jr nz, .not_bug_bite
-	; Bug Bite's slot doubles as Flip Turn
+	; Bug Bite's slot doubles as Flip Turn and Pluck
 	farcall GetBugBiteFormIndex
 	and a
 	ld hl, BugBiteDescription
 	ret z
+	dec a
 	ld hl, FlipTurnDescription
+	ret z
+	ld hl, PluckDescription
 	ret
 
 .not_bug_bite

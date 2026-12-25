@@ -108,6 +108,7 @@ INCLUDE "data/pokemon/pin_missile_users.asm"
 INCLUDE "data/pokemon/grudge_users.asm"
 INCLUDE "data/pokemon/seance_users.asm"
 INCLUDE "data/pokemon/flip_turn_users.asm"
+INCLUDE "data/pokemon/pluck_users.asm"
 INCLUDE "data/pokemon/first_impression_users.asm"
 INCLUDE "data/pokemon/body_press_users.asm"
 INCLUDE "data/pokemon/strength_sap_users.asm"
@@ -1164,7 +1165,7 @@ AdjustBattleMoveType:
 ; Shell Smash's slot used as Grudge: haunts the target's side, taking PP.
 	push de
 	lb de, EFFECT_GRUDGE, 0
-	jr .SetEffect
+	jmp .SetEffect
 
 .Seance:
 ; Dazzle's slot used as Séance: haunts the target's side, draining HP.
@@ -1207,8 +1208,11 @@ AdjustBattleMoveType:
 	jr .SetEffectAndPower
 
 .FlipTurn:
-; Bug Bite's slot used as Flip Turn: a bit stronger, and switches out after
-; hitting instead of eating the target's Berry.
+; Bug Bite's slot used as Flip Turn (the Water-type variant): a bit stronger, and
+; switches out after hitting instead of eating the target's Berry.
+	ld a, d
+	cp WATER
+	ret nz ; Pluck
 	push de
 	lb de, EFFECT_SWITCH_HIT, FLIP_TURN_POWER
 	jr .SetEffectAndPower
@@ -2112,6 +2116,9 @@ MoveStatVariants:
 	db BUG_BITE
 	dw FlipTurnUsers
 	db WATER, 0
+	db BUG_BITE
+	dw PluckUsers
+	db FLYING, 0
 	db FAKE_OUT
 	dw FirstImpressionUsers
 	db BUG, 0
@@ -2526,6 +2533,23 @@ CheckUserIsFlipTurnUser::
 ; Preserves bc, de and hl.
 	push hl
 	ld hl, FlipTurnUsers
+	jmp _CheckMoveUserInList
+
+CheckUserBitesWithBugBite::
+; Carry if the Pokemon using the current move uses Bug Bite's slot as Bug Bite
+; itself, not as Flip Turn or Pluck. Preserves bc, de and hl.
+	call CheckUserIsFlipTurnUser
+	ccf
+	ret nc
+	call CheckUserIsPluckUser
+	ccf
+	ret
+
+CheckUserIsPluckUser:
+; Carry if the Pokemon using the current move uses Bug Bite's slot as Pluck.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, PluckUsers
 	jmp _CheckMoveUserInList
 
 AddHighCritStages::
@@ -3774,6 +3798,8 @@ MoveNameVariants:
 	dw TripleKickUsers, .TripleKick
 	db BUG_BITE
 	dw FlipTurnUsers, .FlipTurn
+	db BUG_BITE
+	dw PluckUsers, .Pluck
 	db FAKE_OUT
 	dw FirstImpressionUsers, .FirstImpression
 	db FOUL_PLAY
@@ -3991,6 +4017,7 @@ MoveNameVariants.PinMissile:  db "Pin Missile@"
 MoveNameVariants.TailSlap:    db "Tail Slap@"
 MoveNameVariants.TripleKick:  db "Triple Kick@"
 MoveNameVariants.FlipTurn:    db "Flip Turn@"
+MoveNameVariants.Pluck:       db "Pluck@"
 MoveNameVariants.FirstImpression: db "FirstImpress@"
 MoveNameVariants.BodyPress:   db "Body Press@"
 MoveNameVariants.StrengthSap: db "Strength Sap@"
@@ -4615,9 +4642,11 @@ GetBugBuzzFormIndex::
 	jmp GetListMovesFormIndex
 
 GetBugBiteFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Bug Bite, 1 Flip Turn.
+; Uses wListMovesSpecies/Form. Returns a = 0 Bug Bite, 1 Flip Turn,
+; 2 Pluck.
 	ld hl, FlipTurnUsers
-	jmp GetListMovesFormIndex
+	ld de, PluckUsers
+	jmp GetTwoListMovesFormIndex
 
 GetFoulPlayFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Foul Play, 1 Body Press.
@@ -4889,6 +4918,7 @@ MoveAnimVariants:
 	anim_variant FAKE_TEARS_METAL_SOUND, ANIM_METAL_SOUND, MetalSoundUsers
 	anim_variant CHARM, ANIM_FEATHER_DANCE, FeatherDanceUsers
 	anim_variant BUG_BITE, ANIM_FLIP_TURN, FlipTurnUsers
+	anim_variant BUG_BITE, ANIM_PLUCK, PluckUsers
 	anim_variant FAKE_OUT, ANIM_FIRST_IMPRESSION, FirstImpressionUsers
 	anim_variant FOUL_PLAY, ANIM_BODY_PRESS, BodyPressUsers
 	anim_variant CAPTIVATE, ANIM_EERIE_IMPULSE, EerieImpulseUsers
