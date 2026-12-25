@@ -1417,3 +1417,51 @@ BattleAnim3_DragonHammer:
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
 	anim_wait 4
 	anim_ret
+
+BattleAnim3_MortalSpin:
+	; Wrap's slot for Mortal Spin users: a purple whirl spins around the user, flinging
+	; poison, then strikes the target, and poison bubbles up from it. The user's sprite
+	; stays still.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PSYCHO_BOOST_2
+	anim_3gfx ANIM_GFX_WIND, ANIM_GFX_HIT, ANIM_GFX_POISON
+.whirl
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_RAPID_SPIN, 44, 112, $0
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 44, 96, $e8
+	anim_wait 4
+	anim_obj ANIM_OBJ_RAPID_SPIN, 44, 112, $0
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 44, 96, $50
+	anim_wait 4
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 44, 96, $5c
+	anim_wait 4
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 44, 96, $d0
+	anim_wait 4
+	anim_loop 4, .whirl
+	anim_wait 16
+	anim_clearobjs ; make room for the sprites of the impact
+	; the whirl moves on to the target
+.strike
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_RAPID_SPIN, 136, 72, $0
+	anim_wait 3
+	anim_loop 4, .strike
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $2, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_POISON_STING
+	anim_obj ANIM_OBJ_HIT_YFIX, 126, 44, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_POISON_STING
+	anim_obj ANIM_OBJ_HIT_YFIX, 144, 60, $0
+	anim_wait 12
+	; the poison sets in
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE, 132, 72, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_SLUDGE, 116, 72, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE, 148, 72, $0
+	anim_wait 40
+	anim_ret
