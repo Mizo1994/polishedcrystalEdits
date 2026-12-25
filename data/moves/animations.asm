@@ -2274,17 +2274,6 @@ BattleAnim_Haze:
 	anim_wait 96
 	anim_ret
 
-BattleAnim_Mist:
-	anim_obp0 $54
-	anim_1gfx ANIM_GFX_HAZE
-	anim_sound 0, 0, SFX_SURF
-.loop
-	anim_obj ANIM_OBJ_MIST,   6, 0,   7, 0, $0
-	anim_wait 8
-	anim_loop 10, .loop
-	anim_wait 96
-	anim_ret
-
 BattleAnim_Snarl:
 	anim_3gfx ANIM_GFX_HIT_2, ANIM_GFX_NOISE, ANIM_GFX_BIG_GLOW_CLEAR
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DARK_PULSE
@@ -2307,16 +2296,6 @@ BattleAnim_Snarl:
 	anim_sound 0, 1, SFX_HORN_ATTACK
 	anim_obj ANIM_OBJ_HIT, 136, 56, $0
 	anim_wait 32
-	anim_ret
-
-BattleAnim_HornAttack:
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GRAY
-	anim_2gfx ANIM_GFX_HORN, ANIM_GFX_HIT
-	anim_obj ANIM_OBJ_HORN,   9, 0,  10, 0, $1
-	anim_wait 16
-	anim_sound 0, 1, SFX_HORN_ATTACK
-	anim_obj ANIM_OBJ_HIT_YFIX, -15, 0,   7, 0, $0
-	anim_wait 16
 	anim_ret
 
 BattleAnim_IcicleCrash:
@@ -2848,6 +2827,41 @@ BattleAnim_Flash:
 	anim_ret
 
 BattleAnim_ShadowSneak:
+	anim_2gfx ANIM_GFX_ANGELS, ANIM_GFX_HIT
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_GRAY
+	anim_battlergfx_2row
+	anim_bgp $f8
+	anim_obp0 $ef
+	anim_sound 6, 2, SFX_WHIRLWIND
+.loop
+	anim_obj ANIM_OBJ_SHADOW_SNEAK, 44, 120, $2
+	anim_wait 2
+	anim_loop 4, .loop
+	anim_wait 32
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $1, $0
+	anim_wait 1
+	anim_bgeffect ANIM_BG_VIBRATE_MON, $0, $0, $0
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_HIT_YFIX, 140, 44, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_HIT_YFIX, 124, 60, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_HIT_YFIX, 140, 60, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_HIT_YFIX, 124, 44, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_HIT_YFIX, 132, 52, $0
+	anim_wait 32
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
+	anim_wait 1
+	anim_clearobjs
+	anim_ret
+
+BattleAnim_Astonish:
 	anim_2gfx ANIM_GFX_SHINE, ANIM_GFX_MISC_2
 	anim_battlergfx_2row
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_WATER
@@ -3756,21 +3770,6 @@ BattleAnim_Curse:
 	anim_sound 0, 0, SFX_POISON_STING
 	anim_obj ANIM_OBJ_HIT,   5, 4,  12, 0, $0
 	anim_wait 16
-	anim_ret
-
-BattleAnim_Conversion:
-	anim_1gfx ANIM_GFX_EXPLOSION
-	anim_bgeffect ANIM_BG_ALTERNATE_HUES, $0, $2, $0
-	anim_sound 63, 3, SFX_SHARPEN
-	anim_obj ANIM_OBJ_CONVERSION,   6, 0,  11, 0, $0
-	anim_obj ANIM_OBJ_CONVERSION,   6, 0,  11, 0, $8
-	anim_obj ANIM_OBJ_CONVERSION,   6, 0,  11, 0, $10
-	anim_obj ANIM_OBJ_CONVERSION,   6, 0,  11, 0, $18
-	anim_obj ANIM_OBJ_CONVERSION,   6, 0,  11, 0, $20
-	anim_obj ANIM_OBJ_CONVERSION,   6, 0,  11, 0, $28
-	anim_obj ANIM_OBJ_CONVERSION,   6, 0,  11, 0, $30
-	anim_obj ANIM_OBJ_CONVERSION,   6, 0,  11, 0, $38
-	anim_wait 128
 	anim_ret
 
 BattleAnim_Aeroblast:

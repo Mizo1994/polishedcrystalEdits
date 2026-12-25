@@ -355,6 +355,8 @@ BattleAnimOAMData:
 	battleanimoam $00, 12, .OAMData_EvilEyes ; BATTLEANIMOAMSET_EVIL_EYES_SLIT
 	battleanimoam $06, 12, .OAMData_EvilEyes ; BATTLEANIMOAMSET_EVIL_EYES_NARROW
 	battleanimoam $0c, 12, .OAMData_EvilEyes ; BATTLEANIMOAMSET_EVIL_EYES_WIDE
+	battleanimoam $20,  2, .OAMData_0c            ; BATTLEANIMOAMSET_SHADOW_SNEAK_1
+	battleanimoam $20,  4, .OAMData_59            ; BATTLEANIMOAMSET_SHADOW_SNEAK_2
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:

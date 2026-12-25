@@ -88,7 +88,7 @@ _CheckContactMove::
 	farcall CheckUserIsFlowerTrickUser
 	ret c
 	ld a, FEINT_ATTACK
-	jr .not_shadow_bone
+	jmp .not_shadow_bone
 .not_feint_attack
 	cp LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	jr nz, .not_leech_life
@@ -115,6 +115,15 @@ _CheckContactMove::
 	ld a, MYSTIC_FIRE
 	jr .not_shadow_bone
 .not_mystic_fire
+	cp MEGA_DRAIN
+	jr nz, .not_mega_drain
+	; Astonish (Mega Drain's slot for AstonishUsers) makes contact
+	farcall CheckUserIsAstonishUser
+	ccf
+	ret nc
+	ld a, MEGA_DRAIN
+	jr .not_shadow_bone
+.not_mega_drain
 	cp PSYCHO_CUT
 	jr nz, .not_psycho_cut
 	; Psychic Fangs (Psycho Cut's slot for PsychicFangsUsers) makes contact

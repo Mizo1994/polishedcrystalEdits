@@ -134,6 +134,7 @@ INCLUDE "data/pokemon/blood_moon_users.asm"
 INCLUDE "data/pokemon/sonic_boom_users.asm"
 INCLUDE "data/pokemon/psywave_users.asm"
 INCLUDE "data/pokemon/psychic_fangs_users.asm"
+INCLUDE "data/pokemon/astonish_users.asm"
 
 MilkDrinkUsers:
 	dp MILTANK
@@ -549,6 +550,13 @@ CheckUserIsDrumBeatingUser::
 	ld hl, DrumBeatingUsers
 	jmp _CheckMoveUserInList
 
+CheckUserIsAstonishUser::
+; Carry if the Pokemon using the current move is an Astonish user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, AstonishUsers
+	jmp _CheckMoveUserInList
+
 CheckUserIsPsychicFangsUser::
 ; Carry if the Pokemon using the current move is a Psychic Fangs user.
 ; Preserves bc, de and hl.
@@ -774,6 +782,8 @@ AdjustBattleMoveType:
 	dw .FixedDamage
 	db PSYCHO_CUT
 	dw .PsychicFangs
+	db MEGA_DRAIN
+	dw .Astonish
 	db 0
 
 .PartnerMove:
@@ -1373,6 +1383,20 @@ AdjustBattleMoveType:
 	ld [hl], PSYWAVE_POWER
 	ret
 
+.Astonish:
+; Mega Drain's slot used as Astonish: a weak physical move that makes the target
+; flinch 30% of the time. Bouncy Bubble, the other variant, is a partner move and
+; doesn't get here.
+	push de
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVarAddr
+	ld [hl], PHYSICAL
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], ASTONISH_POWER
+	lb de, EFFECT_FLINCH_HIT, 30
+	jp .SetEffect
+
 .PsychicFangs:
 ; Psycho Cut's slot used as Psychic Fangs: breaks the target's screens, like Brick
 ; Break.
@@ -1909,6 +1933,9 @@ MoveStatVariants:
 	db DRAGON_RAGE
 	dw PsywaveUsers
 	db PSYCHIC, 0
+	db MEGA_DRAIN
+	dw AstonishUsers
+	db GHOST, 0
 	db PSYCHO_CUT ; same type and accuracy, but its handler above applies
 	dw PsychicFangsUsers
 	db PSYCHIC, 0
@@ -2158,121 +2185,6 @@ AdjustTypeMultiplier::
 	ld a, c
 	pop bc
 	pop hl
-	ret
-
-GetSpecialAttackStat::
-; output: hl = the stat that a special move uses, on the player's side. That's
-; Special Attack, or maybe Attack for Crystal Bolt. Preserves bc and de.
-	call CheckCrystalBoltUsesAttack
-	ld hl, wBattleMonSpAtk
-	ret nc
-	ld hl, wBattleMonAttack
-	ret
-
-GetSpecialAttackLevels::
-; output: hl = the player's and de = the enemy's stat stages for a special move's
-; attacking stat (see GetSpecialAttackStat). Preserves bc.
-	call CheckCrystalBoltUsesAttack
-	ld hl, wPlayerSAtkLevel
-	ld de, wEnemySAtkLevel
-	ret nc
-	ld hl, wPlayerAtkLevel
-	ld de, wEnemyAtkLevel
-	ret
-
-CheckCrystalBoltUsesAttack:
-; Carry if the current move is Crystal Bolt and the user's Attack is higher than
-; its Special Attack, stat stages included. Preserves bc, de and hl. Doesn't use
-; Multiply because the damage being calculated is kept in its buffers.
-	push hl
-	push de
-	push bc
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-	sub EFFECT_CRYSTAL_BOLT
-	and a ; clears carry
-	jr nz, .done
-
-	ldh a, [hBattleTurn]
-	and a
-	ld hl, wPlayerAtkLevel
-	ld de, wPlayerSAtkLevel
-	jr z, .got_levels
-	ld hl, wEnemyAtkLevel
-	ld de, wEnemySAtkLevel
-.got_levels
-	; To compare Attack * b/c with Special Attack * d/e, compare
-	; Attack * (b * e) with Special Attack * (d * c)
-	ld a, [hl]
-	call .GetStageMultiplier
-	push bc
-	ld a, [de]
-	call .GetStageMultiplier
-	ld d, b
-	ld e, c
-	pop bc
-	xor a
-.multiply_b_e
-	add e
-	dec b
-	jr nz, .multiply_b_e
-	ld b, a
-	xor a
-.multiply_d_c
-	add c
-	dec d
-	jr nz, .multiply_d_c
-	push af
-	ld a, b
-	ld hl, wBattleMonAttack
-	call .MultiplyStat
-	ld d, h
-	ld e, l
-	pop af
-	ld hl, wBattleMonSpAtk
-	call .MultiplyStat
-	; carry if hl (Special Attack) < de (Attack)
-	ld a, l
-	sub e
-	ld a, h
-	sbc d
-.done
-	pop bc
-	pop de
-	pop hl
-	ret
-
-.GetStageMultiplier:
-; input: a = stat stage (7 = neutral)
-; output: b/c = its multiplier, 2/8 to 8/2. Preserves de and hl.
-	lb bc, 2, 2
-	sub 7
-	ret z
-	jr c, .lowered
-	add b
-	ld b, a
-	ret
-.lowered
-	cpl
-	inc a
-	add c
-	ld c, a
-	ret
-
-.MultiplyStat:
-; input: hl = stat on the player's side, a = factor (1-64)
-; output: hl = the user's stat * a. Preserves de.
-	push af
-	call GetUserMonAttr
-	pop af
-	ld b, [hl]
-	inc hl
-	ld c, [hl]
-	ld hl, 0
-.add
-	add hl, bc
-	dec a
-	jr nz, .add
 	ret
 
 PartnerMoves:
@@ -3057,7 +2969,7 @@ GetPlayerMoveDisplayCategory::
 ; Category icon shown for the move in wPlayerMoveStruct. Seismic Toss is
 ; shown as a special move for Night Shade users (damage is unaffected, since
 ; both are level-based) and Mystic Fire as a physical one for Spirit Break
-; users. Water Shuriken (Icicle Spear's slot) is special. Expects the player's
+; users, like Mega Drain for Astonish users. Water Shuriken (Icicle Spear's slot) is special. Expects the player's
 ; turn. Preserves bc and hl.
 	push bc
 	push hl
@@ -3068,6 +2980,10 @@ GetPlayerMoveDisplayCategory::
 	jr z, .check
 	ld hl, WaterShurikenUsers
 	cp ICICLE_SPEAR
+	jr z, .check
+	ld hl, AstonishUsers
+	ld e, PHYSICAL
+	cp MEGA_DRAIN
 	jr z, .check
 	call GetSpiritBreakCategory
 	jr nz, .keep
@@ -3095,7 +3011,8 @@ GetPlayerMoveDisplayCategory::
 GetTempMonMoveCategory::
 ; a = category of [wCurMove] as shown for the Pokemon in wTempMon: special for
 ; Night Shade users' Seismic Toss and Water Shuriken users' Icicle Spear, physical
-; for Spirit Break users' Mystic Fire and Throat Chop users' Octazooka. Blood Moon
+; for Spirit Break users' Mystic Fire, Throat Chop users' Octazooka and Astonish
+; users' Mega Drain. Blood Moon
 ; (Gigaton Hammer's slot) is special unless the physical/special split is off.
 ; Preserves everything except a.
 	push bc
@@ -3104,6 +3021,8 @@ GetTempMonMoveCategory::
 	ld a, [wCurMove]
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr z, .gigaton_hammer
+	cp MEGA_DRAIN
+	jr z, .mega_drain
 	ld e, SPECIAL
 	cp SEISMIC_TOSS_NIGHT_SHADE
 	jr z, .check
@@ -3138,6 +3057,15 @@ GetTempMonMoveCategory::
 	pop de
 	pop bc
 	ret
+
+.mega_drain
+	call GetTempMonMoveVariant
+	jr nc, .keep
+	ld a, d
+	cp GHOST ; Bouncy Bubble is special like Mega Drain
+	jr nz, .keep
+	ld e, PHYSICAL
+	jr .variant_category
 
 .gigaton_hammer
 	call GetTempMonMoveVariant
@@ -3316,6 +3244,8 @@ GetTempMonMovePower::
 	jp z, .variant
 	cp DRAGON_RAGE
 	jr z, .dragon_rage
+	cp MEGA_DRAIN
+	jr z, .mega_drain
 	cp EXTRASENSORY
 	jr z, .extrasensory
 	cp HYDRO_PUMP_ARMOR_CANNON
@@ -3337,6 +3267,12 @@ GetTempMonMovePower::
 	ld a, d
 	cp FIGHTING ; Stone Axe is as strong as Ceaseless Edge
 	ld b, FOCUS_PUNCH_POWER
+	jr z, .variant
+	jr .base
+.mega_drain
+	ld a, d
+	cp GHOST ; Bouncy Bubble is as strong as Mega Drain
+	ld b, ASTONISH_POWER
 	jr z, .variant
 	jr .base
 .dragon_rage
@@ -3834,6 +3770,8 @@ MoveNameVariants:
 	dw PsywaveUsers, .Psywave
 	db PSYCHO_CUT
 	dw PsychicFangsUsers, .PsychicFangs
+	db MEGA_DRAIN
+	dw AstonishUsers, .Astonish
 	db 0
 
 .Transform:   db "Transform@"
@@ -3990,6 +3928,7 @@ MoveNameVariants:
 .SonicBoom:   db "Sonic Boom@"
 .Psywave:     db "Psywave@"
 .PsychicFangs: db "PsychicFangs@"
+.Astonish:    db "Astonish@"
 
 GetMetronomeFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Metronome, 1 Transform.
@@ -4523,6 +4462,11 @@ GetDragonRageFormIndex::
 	add a
 	ret
 
+GetMegaDrainFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Mega Drain, 1 Astonish.
+	ld hl, AstonishUsers
+	jmp GetListMovesFormIndex
+
 GetPsychoCutFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Psycho Cut, 1 Psychic Fangs.
 	ld hl, PsychicFangsUsers
@@ -4955,6 +4899,10 @@ CheckBattleAnimSubstitution::
 	ld hl, PsywaveUsers
 	jp .check_species_list
 .not_dragon_rage
+	cp MEGA_DRAIN
+	ld de, ANIM_ASTONISH
+	ld hl, AstonishUsers
+	jp z, .check_species_list
 	cp PSYCHO_CUT
 	ld de, ANIM_PSYCHIC_FANGS
 	ld hl, PsychicFangsUsers

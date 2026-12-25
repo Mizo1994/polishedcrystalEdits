@@ -389,6 +389,7 @@ HyperFangDescription:
 AirSlashDescription:
 IronHeadDescription:
 ZenHeadbuttDescription:
+AstonishDescription:
 ExtrasensoryDescription:
 DarkPulseDescription:
 WhirlpoolDescription:
@@ -1028,7 +1029,6 @@ WishDescription:
 	done
 
 QuickAttackDescription:
-ShadowSneakDescription:
 	text "Lets the user get"
 	next "in the first hit."
 	done
@@ -1040,6 +1040,11 @@ AquaJetDescription:
 
 IceShardDescription:
 	text "Hurls icy shards."
+	next "Always goes first."
+	done
+
+ShadowSneakDescription:
+	text "A shadow attack."
 	next "Always goes first."
 	done
 
