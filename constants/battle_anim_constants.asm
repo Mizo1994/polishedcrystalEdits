@@ -510,6 +510,7 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_FEATHER_BURST
 	const ANIM_OBJ_SHADOW_SNEAK
 	const ANIM_OBJ_BRANCH_POKE
+	const ANIM_OBJ_HYPER_DRILL
 DEF NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -1518,6 +1519,7 @@ DEF NUM_ANIM_BGS EQU const_value - 1
 	const ANIM_GFX_SEANCE_GHOST
 	const ANIM_GFX_EVIL_EYES
 	const ANIM_GFX_BRANCH
+	const ANIM_GFX_HYPER_DRILL
 	const ANIM_GFX_AIR_SLASH
 DEF NUM_ANIM_GFX EQU const_value - 1
 
