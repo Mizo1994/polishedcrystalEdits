@@ -1282,25 +1282,25 @@ BattleAnim3_HeadlongRush:
 	anim_wait 8
 	anim_clearobjs
 
-	; the charge
-	anim_4gfx ANIM_GFX_USER_MINI, ANIM_GFX_SMOKE_PUFF, ANIM_GFX_HIT, ANIM_GFX_ROCKS
+	; the charge, with U-turn's blur
+	anim_2gfx ANIM_GFX_U_TURN, ANIM_GFX_SMOKE_PUFF
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BROWN_BLUR
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BROWN
 	anim_bgeffect ANIM_BG_HIDE_MON, $0, BG_EFFECT_USER, $0
 	anim_sound 0, 0, SFX_OUTRAGE
-	anim_obj ANIM_OBJ_HEADLONG_RUSH, 48, 90, $0
 	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 40, 96, $0
-	anim_wait 8
-	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 50, 92, $0
-	anim_wait 5
-	anim_sound 0, 0, SFX_STOMP
-	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 62, 86, $0
+	anim_obj ANIM_OBJ_BLUR_DIAGONAL, 56, 96, $15
 	anim_wait 4
-	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 78, 80, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 56, 92, $0
 	anim_wait 4
 	anim_sound 0, 1, SFX_STOMP
-	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 98, 72, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 74, 84, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 92, 76, $0
 	anim_wait 4
 	anim_clearobjs
+	anim_wait 1
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_ROCKS
 
 	; the crash
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GRAY
