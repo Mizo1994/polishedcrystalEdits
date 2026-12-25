@@ -1512,6 +1512,11 @@ ShellSmashDescription:
 	next "raises offenses."
 	done
 
+PluckDescription:
+	text "Pecks the foe and"
+	next "eats a held Berry."
+	done
+
 BugBiteDescription:
 	text "Bites the foe and"
 	next "eats a held Berry."

@@ -2400,13 +2400,13 @@ StrongJawAbility:
 	jr .boost
 
 .biting_move
-	; Flip Turn (Bug Bite's slot for FlipTurnUsers) doesn't bite
+	; Flip Turn and Pluck, which share Bug Bite's slot, don't bite
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	cp BUG_BITE
 	jr nz, .boost
-	farcall CheckUserIsFlipTurnUser
-	ret c
+	farcall CheckUserBitesWithBugBite
+	ret nc
 .boost
 	ln a, 3, 2 ; x1.5
 	jmp MultiplyAndDivide
