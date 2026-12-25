@@ -1579,9 +1579,12 @@ AdjustBattleMoveType:
 	jp .SetEffect
 
 .MortalSpin:
-; Wrap's slot used as Mortal Spin: as strong as Wrap, but always poisons the target
-; and clears the user's side like Rapid Spin instead of trapping. Preserves de.
+; Wrap's slot used as Mortal Spin: a bit stronger, and always poisons the target and
+; clears the user's side like Rapid Spin instead of trapping. Preserves de.
 	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], MORTAL_SPIN_POWER
 	lb de, EFFECT_MORTAL_SPIN, 100
 	jp .SetEffect
 
