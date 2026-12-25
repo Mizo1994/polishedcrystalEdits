@@ -2673,6 +2673,8 @@ AIDamageCalc:
 	jr z, .multihit
 	cp EFFECT_DOUBLE_HIT
 	jr z, .doublehit
+	cp EFFECT_TRIPLE_KICK
+	jr z, .triplekick
 	cp EFFECT_GYRO_BALL
 	jr z, .gyro_ball
 	cp EFFECT_HIDDEN_POWER
@@ -2704,6 +2706,12 @@ AIDamageCalc:
 	inc b
 	jr z, .multihit_boost
 	ld b, 4
+	jr .multihit_boost
+.triplekick
+	; Use the total power of the 3 kicks
+	ld a, TRIPLE_KICK_POWER * 3 + TRIPLE_KICK_POWER_STEP * 3
+	ld [wEnemyMoveStruct + MOVE_POWER], a
+	ld b, 1
 	jr .multihit_boost
 .doublehit
 	; Multiply base power by 2

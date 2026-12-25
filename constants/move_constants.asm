@@ -29,7 +29,7 @@
 	const VOLT_SWITCH   ; $15
 	const GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; $16 (Meteor Assault, Rock Wrecker or Blood Moon for some Pokemon)
 	const STOMP_DIRE_CLAW ; $17 (Stomp; Dire Claw for some Pokemon)
-	const DOUBLE_KICK   ; $18
+	const DOUBLE_KICK   ; $18 (Triple Kick for TripleKickUsers)
 	const FLARE_BLITZ_WAVE_CRASH ; $19
 	const STONE_EDGE    ; $1a
 	const FOCUS_BLAST   ; $1b
@@ -445,6 +445,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_POISON_TAIL        ; (Karate Chop move ID, Poison Tail users)
 	const ANIM_POUND              ; (Tackle move ID, Pound users)
 	const ANIM_SHELL_SIDE_ARM     ; (Strange Steam move ID, Shell Side Arm users)
+	const ANIM_TRIPLE_KICK        ; (Double Kick move ID, Triple Kick users)
 	const ANIM_CHLOROBLAST        ; (Head Smash move ID, Chloroblast users)
 	const ANIM_SOLAR_BLADE        ; (Thrash move ID, Solar Blade users)
 	const ANIM_BARB_BARRAGE       ; (Infernal Parade move ID, Barb Barrage users)

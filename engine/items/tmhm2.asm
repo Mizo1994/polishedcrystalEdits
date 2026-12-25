@@ -939,6 +939,17 @@ GetMoveDesc:
 	ret
 
 .not_double_slap
+	cp DOUBLE_KICK
+	jr nz, .not_double_kick
+	; Double Kick's slot doubles as Triple Kick
+	farcall GetDoubleKickFormIndex
+	and a
+	ld hl, DoubleKickDescription
+	ret z
+	ld hl, TripleKickDescription
+	ret
+
+.not_double_kick
 	cp FAKE_OUT
 	jr nz, .not_fake_out
 	; Fake Out's slot doubles as First Impression
