@@ -1,8 +1,9 @@
 ; Pikachu Belle uses black, yellow and blue, which leaves no room for its red
-; cheeks and gray hood. In battle, the hood tiles use the text palette instead,
-; whose middle two colors are otherwise unused. The cheek tiles use the palette
-; of the gender icons and exp bar, which already has red, with yellow in place
-; of blue. So the exp bar and the male icon are yellow while Belle is in battle.
+; cheeks and gray hood. In battle, the hood tiles of the frontpic use the text
+; palette instead, whose middle two colors are otherwise unused. The
+; cheek tiles use the palette of the gender icons and exp bar, which already has
+; red, with yellow in place of blue. So the exp bar and the male icon are yellow
+; while Belle is in battle.
 ; On other screens, the hood is white, and the cheeks are red if a palette can
 ; be borrowed, or black.
 
@@ -31,12 +32,9 @@ DEF BELLE_BACK_CHEEK_Y EQU 4
 	const_def
 	const BELLEGFX_FRONT ; see PatchMenuFrontpic.BelleBattleTiles
 	const_skip 8 - 1
-	const BELLEGFX_BACK_HOOD ; see LoadBelleBackCheek
-	const_skip 3 - 1
 	const BELLEGFX_BACK_CHEEK
 	const BELLEGFX_SUBSTITUTE_FRONT
 	const_skip BELLE_FRONT_CHEEKS_WIDTH - 1
-	const BELLEGFX_SUBSTITUTE_BACK_HOOD
 	const BELLEGFX_SUBSTITUTE_BACK_CHEEK
 DEF NUM_BELLE_BATTLE_TILES EQU const_value
 
@@ -167,16 +165,13 @@ endr
 	ret
 
 LoadBelleBackCheek::
-; Overwrite the hood and cheek tiles of the player backpic if it's Pikachu Belle.
+; Overwrite the cheek tile of the player backpic if it's Pikachu Belle.
 	call CheckCurPartyMonBelle
 	jmp nz, LoadPrimarinaBackStar
 if !DEF(MONOCHROME)
 	call CheckPlayerBelle
 	ret nz
 	load_belle_back_tile BELLEGFX_BACK_CHEEK, BELLE_BACK_CHEEK_X, BELLE_BACK_CHEEK_Y
-	load_belle_back_tile BELLEGFX_BACK_HOOD, 3, 1
-	load_belle_back_tile BELLEGFX_BACK_HOOD + 1, 4, 1
-	load_belle_back_tile BELLEGFX_BACK_HOOD + 2, 4, 2
 endc
 	ret
 
@@ -197,7 +192,6 @@ endr
 .player
 	call CheckPlayerBelle
 	ret nz
-	load_belle_back_tile BELLEGFX_SUBSTITUTE_BACK_HOOD, 4, 2
 	load_belle_back_tile BELLEGFX_SUBSTITUTE_BACK_CHEEK, BELLE_BACK_CHEEK_X, BELLE_BACK_CHEEK_Y
 	ret
 endc
@@ -260,10 +254,6 @@ endc
 	call CheckPlayerBelle
 	jr nz, .no_player
 if !DEF(MONOCHROME)
-	ld a, PAL_BATTLE_BG_TEXT
-	ldcoord_a 2 + 3, 6 + 1, wAttrmap
-	ldcoord_a 2 + 4, 6 + 1, wAttrmap
-	ldcoord_a 2 + 4, 6 + 2, wAttrmap
 	ld a, PAL_BATTLE_BG_EXP_GENDER
 	ldcoord_a 2 + BELLE_BACK_CHEEK_X, 6 + BELLE_BACK_CHEEK_Y, wAttrmap
 endc
@@ -316,8 +306,8 @@ SetEeveeFlowerAttributes:
 	jmp FillBoxWithByte
 
 SetBelleCheekColors::
-; If there's a Pikachu Belle in battle, set the middle two colors of the
-; palette at de to its robe color and gray. Preserves de.
+; If the enemy is Pikachu Belle, set the middle two colors of the palette at de
+; to its robe color and gray. Preserves de.
 if !DEF(MONOCHROME)
 	call GetBattleExtraColorPic
 	jr nz, .no_extra_color_pic
@@ -347,9 +337,11 @@ if !DEF(MONOCHROME)
 	call CheckEnemyBelle
 	ld hl, wBGPals1 palette PAL_BATTLE_BG_ENEMY color 2
 	jr z, .belle
+	; The backpic doesn't have gray, but only its cheek uses another palette.
 	call CheckPlayerBelle
-	ld hl, wBGPals1 palette PAL_BATTLE_BG_PLAYER color 2
-	jr nz, SetEeveeFlowerColors
+	ret z
+	jr SetEeveeFlowerColors
+
 .belle
 	push de
 	inc de
@@ -906,7 +898,7 @@ else
 for x, BELLE_FRONT_CHEEKS_WIDTH
 	db (BELLE_FRONT_CHEEKS_X + x) * 7 + BELLE_FRONT_CHEEKS_Y
 endr
-	assert @ - .BelleBattleTiles == BELLEGFX_BACK_HOOD - BELLEGFX_FRONT
+	assert @ - .BelleBattleTiles == BELLEGFX_BACK_CHEEK - BELLEGFX_FRONT
 	db -1
 endc
 
