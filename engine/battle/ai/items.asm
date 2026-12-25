@@ -426,9 +426,10 @@ AI_Items:
 	jmp EnemyUsedXItem
 
 .XItem:
+	; TurnsTaken has already gone up for this turn, so it's 1 on the first turn
 	ld a, [wEnemyTurnsTaken]
-	and a
-	jr nz, .notfirstturnout
+	cp 2
+	jr nc, .notfirstturnout
 	ld a, [bc]
 	bit ALWAYS_USE_F, a
 	jr nz, .Use

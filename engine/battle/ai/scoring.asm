@@ -128,9 +128,10 @@ AI_Setup:
 	jr .encourage
 
 .statup
+	; The enemy's count has already gone up for this turn, unlike the player's
 	ld a, [wEnemyTurnsTaken]
-	and a
-	jr nz, .discourage
+	cp 2
+	jr nc, .discourage
 
 .encourage
 	call AI_50_50
@@ -2861,9 +2862,10 @@ INCLUDE "data/battle/ai/constant_damage_effects.asm"
 AI_Cautious:
 ; 90% chance to discourage moves with residual effects after the first turn.
 
+	; TurnsTaken has already gone up for this turn, so it's 1 on the first turn
 	ld a, [wEnemyTurnsTaken]
-	and a
-	ret z
+	cp 2
+	ret c
 
 	ld hl, wAIMoveScore - 1
 	ld de, wAIMoves
