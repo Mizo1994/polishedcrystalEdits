@@ -153,7 +153,7 @@
 	const WATER_PULSE   ; $91
 	const DIZZY_PUNCH   ; $92 (Trop Kick for TropKickUsers)
 	const POISON_FANG   ; $93
-	const STRANGE_STEAM ; $94 (Freeze Glare for FreezingGlareUsers)
+	const STRANGE_STEAM ; $94 (Freeze Glare for FreezingGlareUsers, Shell Side Arm for ShellSideArmUsers)
 	const EXTRASENSORY  ; $95 (Steel Eater for SteelEaterUsers)
 	const SIGNAL_BEAM  ; $96
 	const DRAGON_DANCE  ; $97
@@ -444,6 +444,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_HYPER_DRILL        ; (Giga Impact move ID, Hyper Drill users)
 	const ANIM_POISON_TAIL        ; (Karate Chop move ID, Poison Tail users)
 	const ANIM_POUND              ; (Tackle move ID, Pound users)
+	const ANIM_SHELL_SIDE_ARM     ; (Strange Steam move ID, Shell Side Arm users)
 	const ANIM_TRIPLE_KICK        ; (Double Kick move ID, Triple Kick users)
 	const ANIM_CHLOROBLAST        ; (Head Smash move ID, Chloroblast users)
 	const ANIM_SOLAR_BLADE        ; (Thrash move ID, Solar Blade users)

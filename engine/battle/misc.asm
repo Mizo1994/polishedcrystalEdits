@@ -104,7 +104,7 @@ _CheckContactMove::
 	farcall CheckUserIsDrumBeatingUser
 	ret c
 	ld a, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
-	jr .not_shadow_bone
+	jmp .not_shadow_bone
 .not_leech_life
 	cp DRAINING_KISS
 	jr nz, .not_draining_kiss
@@ -112,7 +112,7 @@ _CheckContactMove::
 	farcall CheckUserIsStormFrontUser
 	ret c
 	ld a, DRAINING_KISS
-	jr .not_shadow_bone
+	jmp .not_shadow_bone
 .not_draining_kiss
 	cp MYSTIC_FIRE
 	jr nz, .not_mystic_fire
@@ -141,6 +141,17 @@ _CheckContactMove::
 	ld a, PSYCHO_CUT
 	jr .not_shadow_bone
 .not_psycho_cut
+	cp STRANGE_STEAM
+	jr nz, .not_strange_steam
+	; Shell Side Arm (Strange Steam's slot for ShellSideArmUsers) makes contact
+	; when it's physical. Strange Steam and Freezing Glare are always special
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVar
+	assert PHYSICAL == 0 && SPECIAL == 1
+	cp SPECIAL
+	ccf
+	ret
+.not_strange_steam
 	cp OCTAZOOKA_MIRROR_SHOT
 	jr nz, .not_octazooka
 	; Throat Chop (Octazooka's slot for ThroatChopUsers) makes contact

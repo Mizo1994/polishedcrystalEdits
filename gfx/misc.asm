@@ -344,6 +344,7 @@ AnimObjPokeBallBGGFX::   INCBIN "gfx/battle_balls/background.2bpp.lzp"
 SECTION "Battle Anim Graphics 2", ROMX
 
 AnimObjEvilEyesGFX::     INCBIN "gfx/battle_anims/evil_eyes.2bpp.lzp"
+AnimObjShellShotGFX::    INCBIN "gfx/battle_anims/shell_shot.2bpp.lzp"
 AnimObjGlaiveGFX::       INCBIN "gfx/battle_anims/glaive.2bpp.lzp"
 
 AnimObjBranchGFX::       INCBIN "gfx/battle_anims/branch.2bpp.lzp"

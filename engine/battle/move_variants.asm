@@ -87,6 +87,7 @@ INCLUDE "data/pokemon/fiery_wrath_users.asm"
 INCLUDE "data/pokemon/covet_users.asm"
 INCLUDE "data/pokemon/night_daze_users.asm"
 INCLUDE "data/pokemon/freezing_glare_users.asm"
+INCLUDE "data/pokemon/shell_side_arm_users.asm"
 INCLUDE "data/pokemon/thunder_kick_users.asm"
 INCLUDE "data/pokemon/trop_kick_users.asm"
 INCLUDE "data/pokemon/blaze_kick_users.asm"
@@ -1023,9 +1024,20 @@ AdjustBattleMoveType:
 
 .FreezingGlare:
 ; Strange Steam's slot used as Freezing Glare: freezes 30% of the time.
+	ld a, d
+	cp POISON
+	jr z, .ShellSideArm
 	push de
 	lb de, EFFECT_FREEZE_HIT, 30
 	jp .SetEffect
+
+.ShellSideArm:
+; Strange Steam's slot used as Shell Side Arm (the Poison-type variant): poisons 20%
+; of the time, and is physical or special, whichever would do more damage.
+	push de
+	farcall SetShellSideArmCategory
+	lb de, EFFECT_POISON_HIT, 20
+	jmp .SetEffect
 
 .ThunderKick:
 ; Play Rough's slot used as Thunder Kick: always lowers Defense.
@@ -1881,6 +1893,9 @@ MoveStatVariants:
 	db STRANGE_STEAM
 	dw FreezingGlareUsers
 	db PSYCHIC, 100
+	db STRANGE_STEAM
+	dw ShellSideArmUsers
+	db POISON, 100
 	db PLAY_ROUGH
 	dw ThunderKickUsers
 	db ELECTRIC, 100
@@ -3487,6 +3502,8 @@ MoveNameVariants:
 	dw NightDazeUsers, .NightDaze
 	db STRANGE_STEAM
 	dw FreezingGlareUsers, .FreezingGlare
+	db STRANGE_STEAM
+	dw ShellSideArmUsers, .ShellSideArm
 	db PLAY_ROUGH
 	dw ThunderKickUsers, .ThunderKick
 	db DIZZY_PUNCH
@@ -3709,6 +3726,7 @@ MoveNameVariants:
 .Covet:       db "Covet@"
 .NightDaze:   db "Night Daze@"
 .FreezingGlare: db "Freeze Glare@"
+.ShellSideArm: db "ShellSideArm@"
 .ThunderKick: db "Thunder Kick@"
 .TropKick:    db "Trop Kick@"
 .BlazeKick:   db "Blaze Kick@"
@@ -4060,9 +4078,11 @@ GetPsyshockFormIndex::
 	jmp GetListMovesFormIndex
 
 GetStrangeSteamFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Strange Steam, 1 Freeze Glare.
+; Uses wListMovesSpecies/Form. Returns a = 0 Strange Steam, 1 Freeze Glare,
+; 2 Shell Side Arm.
 	ld hl, FreezingGlareUsers
-	jmp GetListMovesFormIndex
+	ld de, ShellSideArmUsers
+	jmp GetTwoListMovesFormIndex
 
 GetPlayRoughFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Play Rough, 1 Thunder Kick.
@@ -4610,6 +4630,7 @@ MoveAnimVariants:
 	anim_variant WING_ATTACK, ANIM_COVET, CovetUsers
 	anim_variant PSYSHOCK, ANIM_NIGHT_DAZE, NightDazeUsers
 	anim_variant STRANGE_STEAM, ANIM_FREEZING_GLARE, FreezingGlareUsers
+	anim_variant STRANGE_STEAM, ANIM_SHELL_SIDE_ARM, ShellSideArmUsers
 	anim_variant PLAY_ROUGH, ANIM_THUNDER_KICK, ThunderKickUsers
 	anim_variant DIZZY_PUNCH, ANIM_TROP_KICK, TropKickUsers
 	anim_variant ICICLE_CRASH, ANIM_BLAZE_KICK, BlazeKickUsers
