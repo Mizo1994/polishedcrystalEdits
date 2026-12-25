@@ -355,6 +355,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_CURSE,             AI_Smart_Curse
 	dbw EFFECT_GRUDGE,            AI_Smart_Grudge
 	dbw EFFECT_SEANCE,            AI_Smart_Seance
+	dbw EFFECT_MYCELIUM_TRAP,     AI_Smart_MyceliumTrap
 	dbw EFFECT_PROTECT,           AI_Smart_Protect
 	dbw EFFECT_FORESIGHT,         AI_Smart_Foresight
 	dbw EFFECT_PERISH_SONG,       AI_Smart_PerishSong
@@ -1728,9 +1729,15 @@ AI_Smart_Grudge:
 	inc [hl]
 	ret
 
+AI_Smart_MyceliumTrap:
+	ld a, [wPlayerSeanceCount]
+	and SIDE_MYCELIUM_TRAP
+	jr AI_Smart_DrainingSide
+
 AI_Smart_Seance:
 	ld a, [wPlayerSeanceCount]
-	and a
+	and SIDE_SEANCE
+AI_Smart_DrainingSide:
 	jmp nz, AIDiscourageMove
 
 	; It heals too and lasts through switches, so it's good at any HP: 50% chance to
@@ -2111,7 +2118,8 @@ AI_Smart_Pursuit:
 
 AI_Smart_RapidSpin:
 ; 80% chance to greatly encourage this move if the enemy is
-; trapped (Bind effect), seeded, or scattered with spikes or Stealth Rock.
+; trapped (Bind effect), seeded, or scattered with spikes, Stealth Rock or the
+; mushrooms of Mycelium Trap.
 
 	ld a, [wEnemyWrapCount]
 	and a
@@ -2123,6 +2131,10 @@ AI_Smart_RapidSpin:
 
 	ld a, [wEnemySideStatus]
 	and SIDE_STEALTH_ROCK
+	jr nz, .encourage
+
+	ld a, [wEnemySeanceCount]
+	and SIDE_MYCELIUM_TRAP
 	jr nz, .encourage
 
 	ld a, [wEnemyHazards]

@@ -426,6 +426,8 @@ endc
 	fardw2 BattleAnim2_UnderGrudge
 	fardw2 BattleAnim2_Seance
 	fardw2 BattleAnim2_SeanceDrain
+	fardw3 BattleAnim3_MyceliumTrap
+	fardw3 BattleAnim3_MyceliumTrapAbsorb
 	fardw2 BattleAnim2_MagusRobe
 	fardw3 BattleAnim3_KowtowCleave
 	fardw2 BattleAnim2_RevelationDanceFire
@@ -457,6 +459,7 @@ endc
 	fardw3 BattleAnim3_BulletSeed
 	fardw3 BattleAnim3_ScaleShot
 	fardw3 BattleAnim3_GravelStorm
+	fardw3 BattleAnim3_Pluck
 	fardw3 BattleAnim3_MortalSpin
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp

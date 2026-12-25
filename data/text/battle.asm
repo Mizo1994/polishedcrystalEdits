@@ -1714,6 +1714,12 @@ BlewStealthRockText:
 	cont "Rock!"
 	prompt
 
+BlewMyceliumTrapText:
+	text "<USER>"
+	line "blew away the"
+	cont "mushrooms!"
+	prompt
+
 BlewToxicSpikesText:
 	text "<USER>"
 	line "blew away Toxic"
@@ -1787,6 +1793,27 @@ BattleText_SeanceEnded:
 	line ""
 	text_ram wStringBuffer1
 	text " team left!"
+	prompt
+
+StartedMyceliumTrapText:
+	text "Mushrooms sprouted"
+	line "around "
+	text_ram wStringBuffer1
+	text " team!"
+	prompt
+
+MushroomsDrainText:
+	text "<USER>'s HP"
+	line "was drained by the"
+	cont "mushrooms!"
+	prompt
+
+BattleText_MyceliumTrapEnded:
+	text "The mushrooms"
+	line "around "
+	text_ram wStringBuffer1
+	text " team"
+	cont "withered!"
 	prompt
 
 PowerTrickText:

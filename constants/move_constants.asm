@@ -106,7 +106,7 @@
 	const QUICK_ATTACK  ; $62
 	const RAGE          ; $63 (Kowtow Cleave for KowtowCleaveUsers, Darkest Lariat for DarkestLariatUsers, VikingCleave for VikingCleaveUsers)
 	const TELEPORT      ; $64 (Parting Shot, Coaching, Chilly Reception or Fairy Dust for some Pokemon)
-	const STICKY_WEB    ; $65 (was a free slot; Night Shade is now SEISMIC_TOSS_NIGHT_SHADE for Night Shade users)
+	const STICKY_WEB    ; $65 (Mycelium Trap for MyceliumTrapUsers; was a free slot; Night Shade is now SEISMIC_TOSS_NIGHT_SHADE for Night Shade users)
 	const DRAGON_PULSE_POLLEN_PUFF  ; $66
 	const SCREECH       ; $67
 	const DOUBLE_TEAM   ; $68
@@ -215,7 +215,7 @@
 	const SWAGGER       ; $cf
 	const SHELL_SMASH   ; $d0 (Grudge for GrudgeUsers)
 	const SPARK         ; $d1
-	const BUG_BITE      ; $d2 (Flip Turn for FlipTurnUsers)
+	const BUG_BITE      ; $d2 (Flip Turn for FlipTurnUsers, Pluck for PluckUsers)
 	const STEEL_WING_PSYSHIELD_BASH    ; $d3
 	const MEAN_LOOK_SPIDER_WEB ; $d4 (Spider Web for the Spinarak line)
 	const ATTRACT       ; $d5
@@ -431,6 +431,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_UNDER_GRUDGE       ; Grudge taking PP at the end of a turn
 	const ANIM_SEANCE             ; (Dazzle move ID, Séance users)
 	const ANIM_SEANCE_DRAIN       ; Séance draining HP at the end of a turn
+	const ANIM_MYCELIUM_TRAP      ; (Sticky Web move ID, Mycelium Trap users)
+	const ANIM_MYCELIUM_TRAP_ABSORB ; Mycelium Trap absorbing HP at the end of a turn
 	const ANIM_MAGUS_ROBE         ; (Heal Bell move ID, Magus Robe users)
 	const ANIM_KOWTOW_CLEAVE      ; (Rage move ID, Kowtow Cleave users)
 	const ANIM_REVELATION_DANCE_FIRE     ; (Power Gem move ID, Revelation Dance users)
@@ -462,6 +464,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_BULLET_SEED        ; (Magnitude move ID, Bullet Seed users)
 	const ANIM_SCALE_SHOT         ; (Razor Leaf move ID, Scale Shot users)
 	const ANIM_GRAVEL_STORM       ; (Venoshock move ID, Gravel Storm users)
+	const ANIM_PLUCK              ; (Bug Bite move ID, Pluck users)
 	const ANIM_MORTAL_SPIN        ; (Wrap move ID, Mortal Spin users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 

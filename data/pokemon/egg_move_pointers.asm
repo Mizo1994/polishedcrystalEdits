@@ -364,14 +364,14 @@ EggSpeciesMovesPointers::
 	dw NoEggSpeciesMoves                   ; Samurott
 	dw ZoruaEggSpeciesMoves                ; Zorua
 	dw NoEggSpeciesMoves                   ; Zoroark
-	dw NoEggSpeciesMoves                   ; Rufflet
-	dw NoEggSpeciesMoves                   ; Braviary
+	dw RuffletEggSpeciesMoves              ; Rufflet
+	dw RuffletEggSpeciesMoves              ; Braviary
 	dw BergmiteEggSpeciesMoves             ; Bergmite
 	dw NoEggSpeciesMoves                   ; Avalugg
 	dw BasculinEggSpeciesMoves             ; Basculin
 	dw NoEggSpeciesMoves                   ; Basculegion
-	dw NoEggSpeciesMoves                   ; Swablu
-	dw NoEggSpeciesMoves                   ; Altaria
+	dw SwabluEggSpeciesMoves               ; Swablu
+	dw SwabluEggSpeciesMoves               ; Altaria
 	dw NoEggSpeciesMoves                   ; Shroomish
 	dw NoEggSpeciesMoves                   ; Breloom
 	dw BunearyEggSpeciesMoves              ; Buneary
@@ -387,8 +387,8 @@ EggSpeciesMovesPointers::
 	dw MinccinoEggSpeciesMoves             ; Cinccino
 	dw NoibatEggSpeciesMoves                   ; Noibat
 	dw NoEggSpeciesMoves                   ; Noivern
-	dw NoEggSpeciesMoves                   ; Flittle
-	dw NoEggSpeciesMoves                   ; Espathra
+	dw FlittleEggSpeciesMoves              ; Flittle
+	dw FlittleEggSpeciesMoves              ; Espathra
 	dw NoEggSpeciesMoves                   ; Dreepy
 	dw NoEggSpeciesMoves                   ; Drakloak
 	dw NoEggSpeciesMoves                   ; Dragapult
@@ -562,7 +562,7 @@ EggSpeciesMovesPointers::
 	dw GoomyEggSpeciesMoves             ; Goodra (Hisuian Form)
 	dw OshawottEggSpeciesMoves             ; Samurott (Hisuian Form)
 	dw RowletEggSpeciesMoves               ; Decidueye (Hisuian Form)
-	dw NoEggSpeciesMoves                   ; Braviary (Hisuian Form)
+	dw RuffletEggSpeciesMoves              ; Braviary (Hisuian Form)
 	dw BergmiteEggSpeciesMoves           ; Avalugg (Hisuian Form)
 	dw PetililEggSpeciesMoves            ; Lilligant (Hisuian Form)
 

@@ -2933,6 +2933,18 @@ Seance:
 	seance
 	endmove
 
+MyceliumTrap:
+; Sticky Web's slot for Mycelium Trap users
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	bounceback
+	myceliumtrap
+	endmove
+
 StrengthSap:
 ; Trick's slot for Strength Sap users
 	checkobedience
