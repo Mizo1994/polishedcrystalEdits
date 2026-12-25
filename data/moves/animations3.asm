@@ -1148,56 +1148,23 @@ BattleAnim3_ScalesBurst:
 	anim_ret
 
 BattleAnim3_HydraBlast:
-	; Gigaton Hammer's slot for Hydra Blast users: dragon energy gathers at the user,
-	; its three heads fire a stream of it each, and the streams merge into one beam
-	; that sets off explosions over the target
-	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_DRAGON_PULSE
+	; Gigaton Hammer's slot for Hydra Blast users: energy gathers at each of the user's
+	; three heads, which then fire a beam each in quick succession, and explosions go
+	; off over the target. The heads are in different places on Hydreigon's front and
+	; back sprites, so each side has its own coordinates.
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGON_PULSE
 	anim_3gfx ANIM_GFX_CHARGE, ANIM_GFX_BEAM, ANIM_GFX_EXPLOSION
-	; gather the energy
-	anim_sound 0, 0, SFX_CHARGE
-	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $0
-	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $8
-	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $10
-	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $18
-	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $20
-	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $28
-	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $30
-	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 48, 84, $38
-	anim_wait 64
-	anim_clearobjs
-	anim_wait 1
-	; one stream from each head
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $1, $0
-.streams
-	anim_sound 0, 0, SFX_AEROBLAST
-	anim_obj ANIM_OBJ_DRAGON_PULSE, 64, 88, $4
-	anim_wait 2
-	anim_obj ANIM_OBJ_DRAGON_PULSE, 64, 74, $4
-	anim_wait 2
-	anim_obj ANIM_OBJ_DRAGON_PULSE, 64, 102, $4
-	anim_wait 2
-	anim_loop 8, .streams
-	anim_wait 12
-	; they merge into one beam
-	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $4, $10
-	anim_sound 0, 0, SFX_HYPER_BEAM
-	anim_obj ANIM_OBJ_BEAM, 64, 92, $0
-	anim_wait 4
-	anim_sound 0, 0, SFX_HYPER_BEAM
-	anim_obj ANIM_OBJ_BEAM, 80, 84, $0
-	anim_wait 4
-	anim_sound 0, 1, SFX_HYPER_BEAM
-	anim_obj ANIM_OBJ_BEAM, 96, 76, $0
-	anim_wait 4
-	anim_sound 0, 1, SFX_HYPER_BEAM
-	anim_obj ANIM_OBJ_BEAM, 112, 68, $0
-	anim_obj ANIM_OBJ_BEAM_TIP, 126, 62, $0
-	anim_wait 48
-	anim_clearobjs
-	; one explosion for each head
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $4, $10
+	anim_jumpifenemy .enemy
+	anim_call BattleAnim3_HydraBlastGatherPlayer
+	anim_call BattleAnim3_HydraBlastFlash
+	anim_call BattleAnim3_HydraBlastBeamsPlayer
+	anim_jump .explosions
+.enemy
+	anim_call BattleAnim3_HydraBlastGatherEnemy
+	anim_call BattleAnim3_HydraBlastFlash
+	anim_call BattleAnim3_HydraBlastBeamsEnemy
+.explosions
+	; one for each beam
 	anim_sound 0, 1, SFX_EGG_BOMB
 	anim_obj ANIM_OBJ_EXPLOSION_RED, 120, 60, $0
 	anim_wait 10
@@ -1207,6 +1174,140 @@ BattleAnim3_HydraBlast:
 	anim_sound 0, 1, SFX_EGG_BOMB
 	anim_obj ANIM_OBJ_EXPLOSION_RED, 136, 40, $0
 	anim_wait 24
+	anim_ret
+
+BattleAnim3_HydraBlastFlash:
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $50, $4, $10
+	anim_ret
+
+BattleAnim3_HydraBlastGatherPlayer:
+	anim_sound 0, 0, SFX_CHARGE
+	anim_obj ANIM_OBJ_ABSORB_CENTER, 70, 90, $0
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 70, 90, $48
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 70, 90, $68
+	anim_obj ANIM_OBJ_ABSORB_CENTER, 67, 106, $0
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 67, 106, $48
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 67, 106, $68
+	anim_obj ANIM_OBJ_ABSORB_CENTER, 37, 86, $0
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 37, 86, $48
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 37, 86, $68
+	anim_wait 37
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 70, 90, $58
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 70, 90, $78
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 67, 106, $58
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 67, 106, $78
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 37, 86, $58
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 37, 86, $78
+	anim_wait 37
+	anim_ret
+
+BattleAnim3_HydraBlastGatherEnemy:
+	anim_sound 0, 0, SFX_CHARGE
+	anim_obj ANIM_OBJ_ABSORB_CENTER, 70, 93, $0
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 70, 93, $48
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 70, 93, $68
+	anim_obj ANIM_OBJ_ABSORB_CENTER, 32, 89, $0
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 32, 89, $48
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 32, 89, $68
+	anim_obj ANIM_OBJ_ABSORB_CENTER, 71, 78, $0
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 71, 78, $48
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 71, 78, $68
+	anim_wait 37
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 70, 93, $58
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 70, 93, $78
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 32, 89, $58
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 32, 89, $78
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 71, 78, $58
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 71, 78, $78
+	anim_wait 37
+	anim_ret
+
+BattleAnim3_HydraBlastBeamsPlayer:
+	; the middle head
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 78, 86, $0
+	anim_wait 1
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 94, 78, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 110, 70, $0
+	anim_obj ANIM_OBJ_BEAM_TIP, 124, 64, $0
+	anim_wait 10
+	anim_clearobjs
+	; the head in front
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 75, 102, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 91, 94, $0
+	anim_wait 1
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 107, 86, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 123, 78, $0
+	anim_obj ANIM_OBJ_BEAM_TIP, 137, 72, $0
+	anim_wait 10
+	anim_clearobjs
+	; the head behind it
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 45, 82, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 61, 74, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 77, 66, $0
+	anim_wait 1
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 93, 58, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 109, 50, $0
+	anim_obj ANIM_OBJ_BEAM_TIP, 123, 44, $0
+	anim_wait 10
+	anim_clearobjs
+	anim_ret
+
+BattleAnim3_HydraBlastBeamsEnemy:
+	; the middle head
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 76, 99, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 92, 91, $0
+	anim_wait 1
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 108, 83, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 124, 75, $0
+	anim_obj ANIM_OBJ_BEAM_TIP, 138, 69, $0
+	anim_wait 10
+	anim_clearobjs
+	; the head on the right
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 40, 99, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 56, 91, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 72, 83, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 88, 75, $0
+	anim_wait 1
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 104, 67, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 120, 59, $0
+	anim_obj ANIM_OBJ_BEAM_TIP, 134, 53, $0
+	anim_wait 10
+	anim_clearobjs
+	; the head on the left
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 79, 88, $0
+	anim_wait 1
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 95, 80, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 111, 72, $0
+	anim_obj ANIM_OBJ_BEAM_TIP, 125, 66, $0
+	anim_wait 10
+	anim_clearobjs
 	anim_ret
 
 BattleAnim3_BulletSeed:

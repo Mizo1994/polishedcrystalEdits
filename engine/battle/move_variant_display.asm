@@ -131,7 +131,7 @@ GetTempMonMovePower::
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr z, .gigaton_power
 	cp RAGE
-	jr z, .rage
+	jp z, .rage
 	cp BUG_BITE
 	jr z, .bug_bite
 	cp MYSTIC_FIRE
@@ -168,7 +168,7 @@ GetTempMonMovePower::
 	ld a, d
 	and a ; cp NORMAL ; Pin Missile is as strong as Double Slap
 	ld b, TAIL_SLAP_POWER
-	jr z, .variant
+	jp z, .variant
 	jr .base
 .extrasensory
 	ld a, d
