@@ -10,4 +10,7 @@ ToxicThreadUsers:
 	dp ARIADOS
 	dp JOLTIK
 	dp GALVANTULA
+	dp VENIPEDE
+	dp WHIRLIPEDE
+	dp SCOLIPEDE
 	dw 0

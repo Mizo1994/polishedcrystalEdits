@@ -10629,6 +10629,7 @@ endc
 	learnset 8, SCREECH
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, PURSUIT
+	learnset 13, POISONPOWDER_POISON_GAS ; Toxic Thread
 	learnset 15, PROTECT
 	learnset 19, POISON_FANG
 	learnset 22, BUG_BITE
@@ -10648,6 +10649,7 @@ endc
 	learnset 8, SCREECH
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, PURSUIT
+	learnset 13, POISONPOWDER_POISON_GAS ; Toxic Thread
 	learnset 15, PROTECT
 	learnset 19, POISON_FANG
 	learnset 21, BARRIER_IRON_DEFENSE_ACID_ARMOR
@@ -10669,6 +10671,7 @@ endc
 	learnset 8, SCREECH
 	learnset 10, FIRE_SPIN_INFESTATION ; new move
 	learnset 12, PURSUIT
+	learnset 13, POISONPOWDER_POISON_GAS ; Toxic Thread
 	learnset 15, PROTECT
 	learnset 19, POISON_FANG
 	learnset 22, BUG_BITE
