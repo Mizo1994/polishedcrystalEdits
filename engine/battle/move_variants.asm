@@ -153,6 +153,7 @@ INCLUDE "data/pokemon/astonish_users.asm"
 INCLUDE "data/pokemon/branch_poke_users.asm"
 INCLUDE "data/pokemon/triple_kick_users.asm"
 INCLUDE "data/pokemon/chloroblast_users.asm"
+INCLUDE "data/pokemon/headlong_rush_users.asm"
 INCLUDE "data/pokemon/solar_blade_users.asm"
 INCLUDE "data/pokemon/barb_barrage_users.asm"
 INCLUDE "data/pokemon/mortal_spin_users.asm"
@@ -847,7 +848,7 @@ AdjustBattleMoveType:
 	db DOUBLE_KICK
 	dw .TripleKick
 	db HEAD_SMASH
-	dw .NightShade ; Chloroblast is special
+	dw .HeadlongRush
 	db THRASH
 	dw .SolarBlade
 	db INFERNAL_PARADE_BITTER_MALICE
@@ -1579,6 +1580,17 @@ AdjustBattleMoveType:
 	lb de, EFFECT_BARB_BARRAGE, 50
 	jp .SetEffect
 
+.HeadlongRush:
+; Head Smash's slot used as Headlong Rush (the Ground-type variant): weaker, but it
+; lowers the user's defenses instead of having recoil. Chloroblast, the other
+; variant, is special. Preserves de.
+	ld a, d
+	cp GROUND
+	jp nz, .NightShade
+	push de
+	lb de, EFFECT_CLOSE_COMBAT, HEADLONG_RUSH_POWER
+	jp .SetEffectAndPower
+
 .MortalSpin:
 ; Wrap's slot used as Mortal Spin: a bit stronger, and always poisons the target and
 ; clears the user's side like Rapid Spin instead of trapping. Preserves de.
@@ -2256,6 +2268,9 @@ MoveStatVariants:
 	db HEAD_SMASH
 	dw ChloroblastUsers
 	db GRASS, 95
+	db HEAD_SMASH
+	dw HeadlongRushUsers
+	db GROUND, 100
 	db THRASH
 	dw SolarBladeUsers
 	db GRASS, 0
@@ -3373,6 +3388,8 @@ GetTempMonMoveCategory::
 	jr nc, .keep
 	cp ELECTRIC ; Electroweb and Buzzy Buzz are special like the moves they replace
 	jr z, .keep
+	cp GROUND ; Headlong Rush is physical like Head Smash
+	jr z, .keep
 	cp STEEL ; Mirror Shot is special like Octazooka
 	jr nz, .variant_category
 	ld a, [wCurMove]
@@ -3907,6 +3924,8 @@ MoveNameVariants:
 	dw BranchPokeUsers, .BranchPoke
 	db HEAD_SMASH
 	dw ChloroblastUsers, .Chloroblast
+	db HEAD_SMASH
+	dw HeadlongRushUsers, .HeadlongRush
 	db THRASH
 	dw SolarBladeUsers, .SolarBlade
 	db INFERNAL_PARADE_BITTER_MALICE
@@ -4106,6 +4125,7 @@ MoveNameVariants.GlaiveRush:  db "Glaive Rush@"
 MoveNameVariants.Astonish:    db "Astonish@"
 MoveNameVariants.BranchPoke:  db "Branch Poke@"
 MoveNameVariants.Chloroblast: db "Chloroblast@"
+MoveNameVariants.HeadlongRush: db "HeadlongRush@"
 MoveNameVariants.SolarBlade:  db "Solar Blade@"
 MoveNameVariants.BarbBarrage: db "Barb Barrage@"
 MoveNameVariants.HyperDrill:  db "Hyper Drill@"
@@ -4648,9 +4668,11 @@ GetKarateChopFormIndex::
 	jmp GetListMovesFormIndex
 
 GetHeadSmashFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Head Smash, 1 Chloroblast.
+; Uses wListMovesSpecies/Form. Returns a = 0 Head Smash, 1 Chloroblast,
+; 2 Headlong Rush.
 	ld hl, ChloroblastUsers
-	jmp GetListMovesFormIndex
+	ld de, HeadlongRushUsers
+	jmp GetTwoListMovesFormIndex
 
 GetFlareBlitzFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Flare Blitz or Wave Crash, 1 Volt Tackle.
@@ -4998,6 +5020,7 @@ MoveAnimVariants:
 	anim_variant KARATE_CHOP, ANIM_POISON_TAIL, PoisonTailUsers
 	anim_variant HEAD_SMASH, ANIM_CHLOROBLAST, ChloroblastUsers
 	anim_variant THRASH, ANIM_SOLAR_BLADE, SolarBladeUsers
+	anim_variant HEAD_SMASH, ANIM_HEADLONG_RUSH, HeadlongRushUsers
 	anim_variant GIGA_IMPACT, ANIM_HYPER_DRILL, HyperDrillUsers
 	anim_variant HEAD_SMASH, ANIM_CHLOROBLAST, ChloroblastUsers
 	anim_variant THRASH, ANIM_SOLAR_BLADE, SolarBladeUsers

@@ -6604,6 +6604,7 @@ endc
 	learnset 45, SUNNY_DAY ; Twilight Night
 	learnset 50, THRASH
 	learnset 57, CLOSE_COMBAT ; Fling → new move
+	learnset 60, HEAD_SMASH ; Headlong Rush
 	learnset 64, DOUBLE_EDGE ; new move
 
 	evos_attacks Ursaring
@@ -6634,6 +6635,7 @@ endc
 	learnset 49, CRUNCH ; Snore → egg move
 	learnset 58, THRASH
 	learnset 67, CLOSE_COMBAT ; Hammer Arm → new move
+	learnset 71, HEAD_SMASH ; Headlong Rush
 	learnset 76, DOUBLE_EDGE ; new move
 
 	evos_attacks Slugma
@@ -8252,7 +8254,8 @@ endc
 	learnset 65, NIGHT_SLASH
 
 	evos_attacks UrsalunaPlain
-	learnset 1, BULLDOZE ; evolution move
+	learnset 1, HEAD_SMASH ; Headlong Rush (evolution move)
+	learnset 1, BULLDOZE
 	learnset 1, GUNK_SHOT ; HGSS tutor move
 	learnset 1, THIEF ; Covet → TM move
 	learnset 1, TACKLE_SCRATCH
@@ -8283,7 +8286,8 @@ endc
 	learnset 85, GUNK_SHOT ; SV TM move
 
 	evos_attacks UrsalunaBloodmoon
-	learnset 1, BULLDOZE ; evolution move
+	learnset 1, HEAD_SMASH ; Headlong Rush (evolution move)
+	learnset 1, BULLDOZE
 	learnset 1, GUNK_SHOT ; HGSS tutor move
 	learnset 1, THIEF ; Covet → TM move
 	learnset 1, TACKLE_SCRATCH
@@ -11918,6 +11922,7 @@ endc
 	learnset 40, CLOSE_COMBAT
 	learnset 40, TELEPORT ; Parting Shot
 	learnset 44, CEASELESS_EDGE_STONE_AXE ; Focus Punch
+	learnset 48, HEAD_SMASH ; Headlong Rush
 
 	evos_attacks Pangoro
 	learnset 1, NIGHT_SLASH
@@ -11938,6 +11943,7 @@ endc
 	learnset 46, TELEPORT ; Parting Shot
 	learnset 52, CLOSE_COMBAT
 	learnset 53, CEASELESS_EDGE_STONE_AXE ; Focus Punch
+	learnset 59, HEAD_SMASH ; Headlong Rush
 
 	evos_attacks Espurr
 	evo_data EVOLVE_LEVEL, 25, MEOWSTIC
