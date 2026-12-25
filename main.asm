@@ -142,7 +142,6 @@ INCLUDE "engine/items/buy_sell_toss.asm"
 INCLUDE "engine/menus/trainer_card.asm"
 INCLUDE "engine/events/prof_oaks_pc.asm"
 INCLUDE "engine/overworld/decorations.asm"
-INCLUDE "engine/pokemon/level_up_happiness.asm"
 INCLUDE "engine/battle/read_trainer_dvs.asm"
 INCLUDE "engine/battle/returntobattle_useball.asm"
 INCLUDE "data/moves/effects.asm"
@@ -186,6 +185,7 @@ SECTION "Move Variant Display", ROMX
 
 INCLUDE "engine/battle/move_variant_display.asm"
 INCLUDE "engine/pokemon/convert_viking_cleave.asm"
+INCLUDE "engine/pokemon/level_up_happiness.asm"
 
 
 SECTION "Stealth Rock", ROMX
@@ -218,6 +218,7 @@ SECTION "Variant Effects", ROMX
 INCLUDE "engine/battle/move_effects/variant_effects.asm"
 INCLUDE "engine/battle/move_effects/powder_dust.asm"
 INCLUDE "engine/battle/move_effects/mycelium_might.asm"
+INCLUDE "engine/battle/move_effects/defog.asm"
 
 
 SECTION "Emergency Exit", ROMX

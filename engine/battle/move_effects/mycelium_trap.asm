@@ -156,14 +156,3 @@ MushroomsAbsorbHP:
 	call StdBattleTextbox
 	farcall EndAbility
 	jmp SwitchTurn
-
-ClearMyceliumTrap:
-; Removes the mushrooms from the user's side.
-	call GetUserMyceliumTrap
-	ld a, [hl]
-	and SIDE_MYCELIUM_TRAP
-	ret z
-	xor [hl] ; leaves the ghosts of Séance
-	ld [hl], a
-	ld hl, BlewMyceliumTrapText
-	jmp StdBattleTextbox

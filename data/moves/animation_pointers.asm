@@ -463,6 +463,7 @@ endc
 	fardw3 BattleAnim3_DragonHammer
 	fardw3 BattleAnim3_GravelStorm
 	fardw3 BattleAnim3_Pluck
+	fardw3 BattleAnim3_Defog
 	fardw3 BattleAnim3_MortalSpin
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp

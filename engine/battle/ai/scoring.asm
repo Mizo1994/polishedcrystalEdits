@@ -400,6 +400,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_STRENGTH_SAP,      AI_Smart_Heal
 	dbw EFFECT_FOCUS_PUNCH,       AI_Smart_FocusPunch
 	dbw EFFECT_POWDER_DUST,       AI_Smart_PowderDust
+	dbw EFFECT_DEFOG,             AI_Smart_Defog
 	db -1 ; end
 
 AI_Smart_Sleep:
@@ -1560,6 +1561,50 @@ AI_Smart_PowderDust:
 .used_fire
 	pop hl
 .fire
+	call AI_50_50
+	ret c
+	dec [hl]
+	dec [hl]
+	ret
+
+AI_Smart_Defog:
+; 80% chance to greatly encourage this move if there are entry hazards on the
+; enemy's side, or 50% if the player has screens up. Otherwise, greatly discourage it
+; if it would only clear the hazards on the player's side.
+	ld a, [wEnemySideStatus]
+	and SIDE_STEALTH_ROCK
+	jr nz, .hazards
+	ld a, [wEnemySeanceCount]
+	and SIDE_MYCELIUM_TRAP
+	jr nz, .hazards
+	ld a, [wEnemyHazards]
+	and HAZARDS_SPIKES | HAZARDS_TOXIC_SPIKES | HAZARDS_STICKY_WEB
+	jr nz, .hazards
+	ld a, [wPlayerScreens]
+	and a
+	jr nz, .screens
+	ld a, [wPlayerWards]
+	and WARDS_AURORA_VEIL
+	jr nz, .screens
+	ld a, [wPlayerSideStatus]
+	and SIDE_STEALTH_ROCK
+	jmp nz, AIDiscourageMove
+	ld a, [wPlayerSeanceCount]
+	and SIDE_MYCELIUM_TRAP
+	jmp nz, AIDiscourageMove
+	ld a, [wPlayerHazards]
+	and HAZARDS_SPIKES | HAZARDS_TOXIC_SPIKES | HAZARDS_STICKY_WEB
+	ret z
+	jmp AIDiscourageMove
+
+.hazards
+	call AI_80_20
+	ret c
+	dec [hl]
+	dec [hl]
+	ret
+
+.screens
 	call AI_50_50
 	ret c
 	dec [hl]

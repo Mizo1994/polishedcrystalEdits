@@ -2915,6 +2915,31 @@ PowderDust:
 	powderdust
 	endmove
 
+Defog:
+; Minimize's slot for Defog users
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	loweroppstathit EVASION
+	posthiteffects
+	defog
+	endmove
+
 Grudge:
 ; Shell Smash's slot for Grudge users
 	checkobedience

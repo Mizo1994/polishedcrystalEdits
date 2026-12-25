@@ -184,6 +184,7 @@ BattleCommandPointers:
 	command powderdust
 	command scaleshot
 	command myceliumtrap
+	command defog
 
 	; The following commands have an argument
 	; Argument: check if possible (false) vs perform the action (true)

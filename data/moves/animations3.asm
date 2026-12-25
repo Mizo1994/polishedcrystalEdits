@@ -1544,6 +1544,42 @@ BattleAnim3_Pluck:
 	anim_wait 48
 	anim_ret
 
+BattleAnim3_Defog:
+	; Minimize's slot for Defog users: fog gathers around the target, then a wind from
+	; the user sweeps it away and a gust slams into the target
+	anim_4gfx ANIM_GFX_HAZE, ANIM_GFX_SPEED, ANIM_GFX_WIND, ANIM_GFX_HIT
+	anim_sound 0, 1, SFX_SURF
+.fog
+	anim_obj ANIM_OBJ_ICE_SHARD_MIST, 132, 40, $0
+	anim_wait 8
+	anim_loop 4, .fog
+	anim_wait 24
+	anim_clearobjs
+	anim_wait 1
+.wind
+	anim_sound 6, 2, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 76, $4
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 96, $4
+	anim_wait 4
+	anim_loop 4, .wind
+.gust
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_GUST, -15, 0,   9, 0, $0
+	anim_wait 6
+	anim_loop 5, .gust
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $2, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_TACKLE
+	anim_obj ANIM_OBJ_HIT_YFIX, 124, 44, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_TACKLE
+	anim_obj ANIM_OBJ_HIT_YFIX, 146, 64, $0
+	anim_wait 32
+	anim_ret
+
 BattleAnim3_DragonHammer:
 	; Drill Peck's slot for Dragon Hammer users: dragon energy swirls up around the
 	; user, then its body swings down like a hammer: a streak of hits falls from
