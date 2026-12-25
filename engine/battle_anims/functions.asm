@@ -160,6 +160,8 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_AirSlash
 	dw BattleAnimFunction_GravApple
 	dw BattleAnimFunction_SquishedApple
+	dw BattleAnimFunction_VoltTackle
+	dw BattleAnimFunction_VoltTrail
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -6433,3 +6435,98 @@ BattleAnimFunction_SquishedApple:
 .got_stage
 	add SQUISHED_APPLE_FRAME
 	jmp BattleAnim_ForceFrame
+
+; Frames in .Frameset_BigRockStarHeart (no frameset IDs are left)
+DEF VOLT_TACKLE_FRAME EQU 40 ; the two frames of the user's mini
+DEF VOLT_TRAIL_FRAME  EQU 42 ; the trail, which then fades and disappears
+
+DEF VOLT_TACKLE_SPEED      EQU 8
+DEF VOLT_TACKLE_FAST_SPEED EQU 16
+
+BattleAnimFunction_VoltTackle:
+; The user's mini runs across the screen, climbing 1 pixel every 8. anim_incobj makes
+; it turn around. It goes faster from the third run on, and the fifth heads back down.
+	ldh a, [hBattleTurn]
+	and a
+	ld a, PAL_BATTLE_OB_PLAYER
+	jr z, .got_palette
+	assert PAL_BATTLE_OB_ENEMY == 0
+	xor a
+.got_palette
+	ld hl, BATTLEANIMSTRUCT_PALETTE
+	add hl, bc
+	ld [hl], a
+
+	ld hl, BATTLEANIMSTRUCT_JUMPTABLE_INDEX
+	add hl, bc
+	ld e, [hl]
+
+	; minis face left, so flip it when it runs right (for the enemy, that's odd runs)
+	ld d, PLAYER_XFLIP
+	bit 0, e
+	jr z, .got_flip
+	ld d, OAM_XFLIP
+.got_flip
+	ld hl, BATTLEANIMSTRUCT_OAMFLAGS
+	add hl, bc
+	ld a, [hl]
+	and ~(PLAYER_XFLIP | OAM_XFLIP)
+	or d
+	ld [hl], a
+
+	; run
+	ld d, VOLT_TACKLE_SPEED
+	ld a, e
+	cp 2
+	jr c, .got_speed
+	ld d, VOLT_TACKLE_FAST_SPEED
+.got_speed
+	bit 0, e
+	ld a, d
+	jr z, .forward
+	cpl
+	inc a
+.forward
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	add [hl]
+	ld [hli], a
+
+	; climb
+	assert BATTLEANIMSTRUCT_YCOORD == BATTLEANIMSTRUCT_XCOORD + 1
+	srl d
+	srl d
+	srl d
+	ld a, e
+	cp 4
+	ld a, [hl]
+	jr nc, .down
+	sub d
+	jr .got_y
+.down
+	add d
+.got_y
+	ld [hl], a
+
+	; move its legs
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	rrca
+	rrca
+	and 1
+	add VOLT_TACKLE_FRAME
+	jmp BattleAnim_ForceFrame
+
+BattleAnimFunction_VoltTrail:
+; Stays in place until it fades out
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .init
+	dw DoNothing
+
+.init
+	ld a, VOLT_TRAIL_FRAME
+	call BattleAnim_ForceFrame
+	jmp BattleAnim_IncAnonJumptableIndex

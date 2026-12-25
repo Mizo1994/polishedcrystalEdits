@@ -130,8 +130,8 @@ LoadBattleAnimGFX:
 	ld a, BANK(AnimObjGFX)
 	call GetFarWord
 	ld a, l
-	or h ; NULL means it's a poke ball
-	call z, .GetBall
+	or h ; NULL means it's a poke ball or the user's mini
+	call z, .GetSpecialGFX
 	bit 7, h ; marks the second bank
 	jr z, .got_bank
 	res 7, h
@@ -141,6 +141,36 @@ LoadBattleAnimGFX:
 	push bc
 	call DecompressRequest2bpp
 	pop bc
+	ret
+
+.GetSpecialGFX:
+	ld a, c
+	cp USER_MINI_TILES
+	jr nz, .GetBall
+	; fallthrough
+
+.GetUserMini:
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wEnemyMonSpecies)
+	ldh [rWBK], a
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wBattleMonSpecies]
+	ld c, a
+	ld a, [wBattleMonForm]
+	jr z, .got_user
+	ld a, [wEnemyMonSpecies]
+	ld c, a
+	ld a, [wEnemyMonForm]
+.got_user
+	and SPECIESFORM_MASK | GENDER_MASK
+	ld b, a
+	pop af
+	ldh [rWBK], a
+	farcall LoadMiniForSpeciesAndForm
+	ld h, d
+	ld l, e
 	ret
 
 .GetBall:
