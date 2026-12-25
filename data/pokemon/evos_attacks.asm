@@ -8560,6 +8560,7 @@ endc
 	learnset 55, ICICLE_CRASH
 
 	evos_attacks Baxcalibur
+	learnset 1, CLOSE_COMBAT ; Glaive Rush (evolution move)
 	learnset 1, ROCK_SMASH
 	learnset 1, IRON_TAIL
 	learnset 1, HAIL

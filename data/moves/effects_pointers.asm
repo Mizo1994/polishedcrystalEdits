@@ -207,5 +207,6 @@ MoveEffectsPointers:
 	dw AccuracyDown ; Flash
 	dw Grudge
 	dw Seance
+	dw GlaiveRush
 	dw NormalHit ; EFFECT_DARKEST_LARIAT
 	assert_table_length NUM_MOVE_EFECTS

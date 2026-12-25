@@ -136,6 +136,7 @@ INCLUDE "data/pokemon/blood_moon_users.asm"
 INCLUDE "data/pokemon/sonic_boom_users.asm"
 INCLUDE "data/pokemon/psywave_users.asm"
 INCLUDE "data/pokemon/psychic_fangs_users.asm"
+INCLUDE "data/pokemon/glaive_rush_users.asm"
 INCLUDE "data/pokemon/astonish_users.asm"
 INCLUDE "data/pokemon/branch_poke_users.asm"
 INCLUDE "data/pokemon/hyper_drill_users.asm"
@@ -746,6 +747,8 @@ AdjustBattleMoveType:
 	dw .FixedDamage
 	db PSYCHO_CUT
 	dw .PsychicFangs
+	db CLOSE_COMBAT
+	dw .GlaiveRush
 	db MEGA_DRAIN
 	dw .Astonish
 	db PECK
@@ -1372,6 +1375,13 @@ AdjustBattleMoveType:
 	lb de, EFFECT_BRICK_BREAK, 0
 	jp .SetEffect
 
+.GlaiveRush:
+; Close Combat's slot used as Glaive Rush: its own drawback instead of lower
+; defenses.
+	push de
+	lb de, EFFECT_GLAIVE_RUSH, 0
+	jp .SetEffect
+
 .BranchPoke:
 ; Peck's slot used as Branch Poke: 30% chance to make the target flinch.
 	push de
@@ -1929,6 +1939,9 @@ MoveStatVariants:
 	db PSYCHO_CUT ; same type and accuracy, but its handler above applies
 	dw PsychicFangsUsers
 	db PSYCHIC, 0
+	db CLOSE_COMBAT
+	dw GlaiveRushUsers
+	db DRAGON, 0
 	db PECK
 	dw BranchPokeUsers
 	db GRASS, 0
@@ -2091,62 +2104,6 @@ CheckUserIsWorkUpUser::
 ; Carry if the user's Growth is Work Up (no Sun boost).
 	ld hl, WorkUpUsers
 	jmp CheckUserInList
-
-SuperEffectiveMoves:
-; Moves that are super effective against a type whatever the type chart says.
-; The type chart needs an entry for the matchup, even if it's EFFECTIVE.
-; move, its type for the variant, defending type
-	db MOONBLAST,    FIRE,     WATER  ; Boil
-	db FLAMETHROWER, ICE,      WATER  ; Freeze-Dry
-	db EXTRASENSORY, POISON,   STEEL  ; Steel Eater
-	db DREAM_EATER,  ELECTRIC, GROUND ; Crystal Bolt
-	db AURA_SPHERE,  DRAGON,   FAIRY  ; Regal Burst
-	db DRAINING_KISS, FLYING,  WATER  ; Storm Front
-	db 0 ; end
-
-AdjustTypeMultiplier::
-; Change a type chart entry that applies to the current move.
-; input: a = multiplier, d = the move's type, e = defending type
-; output: a = new multiplier. Preserves bc, de and hl.
-	push hl
-	push bc
-	ld c, a
-	ld a, BATTLE_VARS_MOVE_ANIM
-	call GetBattleVar
-	ld b, a
-	ld hl, SuperEffectiveMoves
-.loop
-	ld a, [hli]
-	and a
-	jr z, .check_flying
-	cp b
-	ld a, [hli]
-	jr nz, .next
-	cp d
-	jr nz, .next
-	ld a, [hl]
-	cp e
-	jr z, .super_effective
-.next
-	inc hl
-	jr .loop
-
-.super_effective
-	ld c, SUPER_EFFECTIVE
-	jr .done
-
-.check_flying
-	ld a, c
-	cp SUPER_EFFECTIVE
-	jr nz, .done
-	farcall CheckFlyingWeaknessRemoved
-	jr z, .done
-	ld c, EFFECTIVE
-.done
-	ld a, c
-	pop bc
-	pop hl
-	ret
 
 PartnerMoves:
 ; Let's Go partner moves, and Regal Burst. Their names, types and accuracies are in
@@ -3724,6 +3681,8 @@ MoveNameVariants:
 	dw PsywaveUsers, .Psywave
 	db PSYCHO_CUT
 	dw PsychicFangsUsers, .PsychicFangs
+	db CLOSE_COMBAT
+	dw GlaiveRushUsers, .GlaiveRush
 	db MEGA_DRAIN
 	dw AstonishUsers, .Astonish
 	db PECK
@@ -3888,6 +3847,7 @@ MoveNameVariants:
 .SonicBoom:   db "Sonic Boom@"
 .Psywave:     db "Psywave@"
 .PsychicFangs: db "PsychicFangs@"
+.GlaiveRush:  db "Glaive Rush@"
 .Astonish:    db "Astonish@"
 .BranchPoke:  db "Branch Poke@"
 .HyperDrill:  db "Hyper Drill@"
@@ -4364,6 +4324,11 @@ GetPsychoCutFormIndex::
 	ld hl, PsychicFangsUsers
 	jmp GetListMovesFormIndex
 
+GetCloseCombatFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Close Combat, 1 Glaive Rush.
+	ld hl, GlaiveRushUsers
+	jmp GetListMovesFormIndex
+
 GetPeckFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Peck, 1 Branch Poke.
 	ld hl, BranchPokeUsers
@@ -4803,6 +4768,10 @@ CheckBattleAnimSubstitution::
 	cp PSYCHO_CUT
 	ld de, ANIM_PSYCHIC_FANGS
 	ld hl, PsychicFangsUsers
+	jp z, .check_species_list
+	cp CLOSE_COMBAT
+	ld de, ANIM_GLAIVE_RUSH
+	ld hl, GlaiveRushUsers
 	jp z, .check_species_list
 	cp PECK
 	ld de, ANIM_BRANCH_POKE
