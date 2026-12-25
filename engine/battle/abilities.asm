@@ -2339,6 +2339,8 @@ SharpnessAbility:
 	ret z
 	cp EFFECT_BRICK_BREAK ; Psychic Fangs shares Psycho Cut's slot
 	ret z
+	cp EFFECT_MULTI_HIT ; Scale Shot shares Razor Leaf's slot
+	ret z
 	ld hl, SlicingMoves
 	ln b, 3, 2 ; x1.5
 	jr MoveBoostAbility

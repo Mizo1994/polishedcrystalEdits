@@ -269,14 +269,14 @@ LowKickDescription:
 	next "to heavier foes."
 	done
 
-KarateChopDescription:
-RazorLeafDescription:
-SlashDescription:
 FoulPlayDescription:
 	text "Turns the target's"
 	next "power against it."
 	done
 
+KarateChopDescription:
+RazorLeafDescription:
+SlashDescription:
 AeroblastDescription:
 CrossChopDescription:
 CutDescription:
@@ -361,6 +361,16 @@ AirCutterDescription:
 WaterShurikenDescription:
 	text "Strikes first, and"
 	next "hits 2-6 times."
+	done
+
+BulletSeedDescription:
+	text "Shoots seeds that"
+	next "strike 2-6 times."
+	done
+
+ScaleShotDescription:
+	text "Hits 2-6 times. Ups"
+	next "Speed, cuts Def."
 	done
 
 RockBlastDescription:

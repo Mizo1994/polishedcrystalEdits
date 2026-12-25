@@ -182,6 +182,7 @@ BattleCommandPointers:
 	command forceout
 	command chillfreeze
 	command powderdust
+	command scaleshot
 
 	; The following commands have an argument
 	; Argument: check if possible (false) vs perform the action (true)

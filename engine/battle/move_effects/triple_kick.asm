@@ -3,3 +3,6 @@ BattleCommand_triplekick:
 
 BattleCommand_kickcounter:
 	farjp _BattleCommand_kickcounter
+
+BattleCommand_scaleshot:
+	farjp _BattleCommand_scaleshot

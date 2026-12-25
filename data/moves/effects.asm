@@ -114,6 +114,7 @@ MultiHit:
 	supereffectivetext
 	endloop
 	raisesub
+	scaleshot
 	endmove
 
 TripleKick:
