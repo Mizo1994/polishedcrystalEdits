@@ -1991,6 +1991,31 @@ NightDaze:
 	posthiteffects
 	endmove
 
+ChillingWater:
+; Fiery Dance's slot for Chilling Water users (see AdjustBattleMoveType)
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	loweroppstathit ATTACK
+	chillfreeze
+	posthiteffects
+	endmove
+
 LaughingGas:
 ; Bubble Beam's slot for Laughing Gas users (see AdjustBattleMoveType)
 	checkobedience

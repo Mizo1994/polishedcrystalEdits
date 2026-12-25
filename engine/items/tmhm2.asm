@@ -675,8 +675,8 @@ GetMoveDesc:
 .not_elem_punch
 	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	jr nz, .not_fiery_dance
-	; Fiery Dance's slot doubles as Lumina Crash, Overdrive and Torch
-	; Song
+	; Fiery Dance's slot doubles as Lumina Crash, Overdrive, Torch Song
+	; and Chilling Water
 	farcall GetFieryDanceFormIndex
 	and a
 	ld hl, FieryDanceDescription
@@ -687,7 +687,10 @@ GetMoveDesc:
 	dec a
 	ld hl, OverdriveDescription
 	ret z
+	dec a
 	ld hl, TorchSongDescription
+	ret z
+	ld hl, ChillingWaterDescription
 	ret
 
 .not_fiery_dance

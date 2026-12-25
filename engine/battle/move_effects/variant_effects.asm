@@ -285,12 +285,32 @@ _BattleCommand_spellbind:
 	farcall AnimateFailedMove
 	farjp PrintButItFailed
 
+ChillingWaterFreeze::
+; Chilling Water's second added effect: maybe freezes the target. It's rolled
+; separately from the Attack drop.
+	ld hl, wPlayerMoveStruct + MOVE_CHANCE
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_chance
+	ld hl, wEnemyMoveStruct + MOVE_CHANCE
+.got_chance
+	ld a, [hl]
+	push af
+	push hl
+	ld [hl], CHILLING_WATER_FREEZE_CHANCE
+	farcall BattleCommand_effectchance
+	pop hl
+	pop af
+	ld [hl], a
+	farjp BattleCommand_freezetarget ; does nothing if the roll failed
+
 SuperEffectiveMoves:
 ; Moves that are super effective against a type whatever the type chart says.
 ; The type chart needs an entry for the matchup, even if it's EFFECTIVE.
 ; move, its type for the variant, defending type
 	db MOONBLAST,    FIRE,     WATER  ; Boil
 	db FLAMETHROWER, ICE,      WATER  ; Freeze-Dry
+	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, WATER, FLYING ; Chilling Water
 	db EXTRASENSORY, POISON,   STEEL  ; Steel Eater
 	db DREAM_EATER,  ELECTRIC, GROUND ; Crystal Bolt
 	db AURA_SPHERE,  DRAGON,   FAIRY  ; Regal Burst

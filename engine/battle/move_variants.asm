@@ -72,6 +72,7 @@ INCLUDE "data/pokemon/throat_chop_users.asm"
 INCLUDE "data/pokemon/lumina_crash_users.asm"
 INCLUDE "data/pokemon/overdrive_users.asm"
 INCLUDE "data/pokemon/torch_song_users.asm"
+INCLUDE "data/pokemon/chilling_water_users.asm"
 INCLUDE "data/pokemon/twin_beam_users.asm"
 INCLUDE "data/pokemon/poison_gas_users.asm"
 INCLUDE "data/pokemon/silver_wind_users.asm"
@@ -877,11 +878,15 @@ AdjustBattleMoveType:
 .Overdrive:
 ; Fiery Dance's slot used as Overdrive: a plain hit with no added effect. Lumina
 ; Crash users also get here and keep the effect set above. Torch Song (the
-; Fire-type variant) keeps Fiery Dance's effect, but it always happens.
+; Fire-type variant) keeps Fiery Dance's effect, but it always happens. Chilling
+; Water (the Water-type variant) is weaker, but always lowers Attack, and may freeze.
+; It's also super effective against Flying (see AdjustTypeMultiplier).
 ; Preserves de.
 	ld a, d
 	cp FIRE
 	jr z, .TorchSong
+	cp WATER
+	jr z, .ChillingWater
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVarAddr
 	ld a, [hl]
@@ -894,6 +899,14 @@ AdjustBattleMoveType:
 	ld [hl], 0
 	pop de
 	ret
+
+.ChillingWater:
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], CHILLING_WATER_POWER
+	lb de, EFFECT_CHILLING_WATER, 100
+	jp .SetEffect
 
 .TorchSong:
 	push de
@@ -1812,6 +1825,9 @@ MoveStatVariants:
 	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	dw TorchSongUsers
 	db FIRE, 0
+	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
+	dw ChillingWaterUsers
+	db WATER, 0
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw MeteorAssaultUsers
 	db FIGHTING, 95
@@ -3459,6 +3475,8 @@ MoveNameVariants:
 	dw OverdriveUsers, .Overdrive
 	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	dw TorchSongUsers, .TorchSong
+	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
+	dw ChillingWaterUsers, .ChillingWater
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw MeteorAssaultUsers, .MeteorAssault
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
@@ -3743,6 +3761,7 @@ MoveNameVariants:
 .LuminaCrash: db "Lumina Crash@"
 .Overdrive:   db "Overdrive@"
 .TorchSong:   db "Torch Song@"
+.ChillingWater: db "Chill Water@"
 .ScorchingSands: db "Scorch Sands@"
 .SpiritBreak: db "Spirit Break@"
 .FieryWrath:  db "Fiery Wrath@"
@@ -4013,7 +4032,12 @@ GetElemFangFormIndex::
 
 GetFieryDanceFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Fiery Dance, 1 Lumina Crash,
-; 2 Overdrive, 3 Torch Song.
+; 2 Overdrive, 3 Torch Song, 4 Chilling Water.
+	ld hl, ChillingWaterUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 4
+	ret nz
 	ld hl, TorchSongUsers
 	call GetListMovesFormIndex
 	and a
@@ -4626,6 +4650,7 @@ MoveAnimVariants:
 	anim_variant FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, ANIM_LUMINA_CRASH, LuminaCrashUsers
 	anim_variant FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, ANIM_OVERDRIVE, OverdriveUsers
 	anim_variant FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, ANIM_TORCH_SONG, TorchSongUsers
+	anim_variant FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, ANIM_CHILLING_WATER, ChillingWaterUsers
 	anim_variant DRAGON_RAGE, ANIM_SONIC_BOOM, SonicBoomUsers
 	anim_variant DRAGON_RAGE, ANIM_PSYWAVE, PsywaveUsers
 	anim_variant MEGA_DRAIN, ANIM_ASTONISH, AstonishUsers

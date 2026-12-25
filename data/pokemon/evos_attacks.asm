@@ -241,6 +241,7 @@ EvosAttacks::
 	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 30, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 31, CLOSE_COMBAT ; Skull Bash → new move
+	learnset 32, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 33, ZEN_HEADBUTT
 	learnset 34, MIRROR_COAT ; Iron Defense → egg move
 	learnset 37, RAIN_DANCE
@@ -263,6 +264,7 @@ EvosAttacks::
 	learnset 32, AQUA_TAIL
 	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 36, CLOSE_COMBAT ; Skull Bash → new move
+	learnset 37, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 38, ZEN_HEADBUTT
 	learnset 40, MIRROR_COAT ; Iron Defense → egg move
 	learnset 42, BARRIER_IRON_DEFENSE_ACID_ARMOR
@@ -291,6 +293,7 @@ EvosAttacks::
 	learnset 37, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 39, CLOSE_COMBAT ; Skull Bash → new move
 	learnset 41, OCTAZOOKA_MIRROR_SHOT
+	learnset 42, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 43, ZEN_HEADBUTT
 	learnset 44, FOUL_PLAY ; Body Press (TM move)
 	learnset 46, MIRROR_COAT ; Iron Defense → egg move
@@ -989,6 +992,7 @@ endc
 	learnset 28, DRAINING_KISS ; Stored Power → Sw/Sh move
 	learnset 30, DAZZLE
 	learnset 31, METRO_TRANSFORM
+	learnset 32, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 33, MYSTIC_FIRE
 	learnset 34, REFLECT ; Cosmic Power → TM move
 	learnset 37, LIGHT_SCREEN ; Lucky Chant → TM move
@@ -1019,6 +1023,7 @@ endc
 	learnset 1, FAKE_TEARS_METAL_SOUND ; Fake Tears (egg move of its line)
 	learnset 1, PSYSHOCK
 	learnset 1, WING_ATTACK ; Covet (tutor or egg move)
+	learnset 36, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 49, BELLY_DRUM ; Gravity → egg move
 	learnset 50, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Meteor Mash
 	learnset 52, EXTRASENSORY ; new move
@@ -1074,6 +1079,7 @@ endc
 	learnset 28, AURORA_BEAM
 	learnset 30, FLAMETHROWER ; Freeze-Dry
 	learnset 31, EXTRASENSORY
+	learnset 32, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 34, SAFEGUARD
 	learnset 36, ICE_BEAM
 	learnset 39, SING_HYPNOSIS_SPORE ; Imprison → egg move
@@ -1121,6 +1127,7 @@ endc
 	learnset 1, FORESIGHT ; Aurora Veil
 	learnset 17, ICE_SHARD_BULLET_PUNCH
 	learnset 32, AURORA_BEAM
+	learnset 36, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 40, STRANGE_STEAM ; Freezing Glare (non-canon)
 	learnset 44, SHELL_SMASH ; Grudge
 	learnset 45, FLAMETHROWER ; Freeze-Dry
@@ -1146,6 +1153,7 @@ endc
 	learnset 25, PERISH_SONG
 	learnset 27, MEAN_LOOK_SPIDER_WEB ; Wake-Up Slap → new move
 	learnset 30, REST
+	learnset 31, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 32, BODY_SLAM
 	learnset 35, GYRO_BALL
 	learnset 36, PSYSHOCK
@@ -1172,6 +1180,7 @@ endc
 	learnset 1, PSYSHOCK
 	learnset 1, WING_ATTACK ; Covet
 	learnset 23, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 35, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 44, FOUL_PLAY ; Body Press (TM move)
 	learnset 50, PERISH_SONG
 	learnset 55, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST ; Boomburst
@@ -1501,6 +1510,7 @@ endc
 	learnset 25, TAUNT
 	learnset 26, FLATTER
 	learnset 30, PAY_DAY
+	learnset 31, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 33, SLASH
 	learnset 35, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 36, SING_HYPNOSIS_SPORE
@@ -1526,6 +1536,7 @@ endc
 	learnset 26, FLATTER
 	learnset 27, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 30, PAY_DAY
+	learnset 31, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 32, TELEPORT ; Parting Shot (egg move)
 	learnset 33, SLASH
 	learnset 34, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
@@ -1579,6 +1590,7 @@ endc
 	learnset 26, FLATTER
 	learnset 32, POWER_GEM
 	learnset 35, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
+	learnset 36, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 37, SLASH
 	learnset 40, SING_HYPNOSIS_SPORE
 	learnset 44, NASTY_PLOT
@@ -1606,6 +1618,7 @@ endc
 	learnset 27, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 32, POWER_GEM
 	learnset 34, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
+	learnset 35, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 36, TELEPORT ; Parting Shot (egg or TM move of its line)
 	learnset 37, SLASH
 	learnset 40, SING_HYPNOSIS_SPORE
@@ -1631,6 +1644,7 @@ endc
 	learnset 25, ZEN_HEADBUTT
 	learnset 28, AQUA_TAIL
 	learnset 28, BUG_BITE ; Flip Turn (TM move)
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 31, RAIN_DANCE ; Soak → TM move
 	learnset 34, PSYBEAM ; Psych Up → egg move
 	learnset 37, AMNESIA
@@ -1661,6 +1675,7 @@ endc
 	learnset 31, RAIN_DANCE ; Soak → TM move
 	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, CROSS_CHOP
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 36, PSYBEAM ; Psych Up → egg move
 	learnset 41, AMNESIA
 	learnset 46, HYDRO_PUMP_ARMOR_CANNON
@@ -1825,6 +1840,7 @@ endc
 	learnset 21, BODY_SLAM
 	learnset 25, BUBBLE_BEAM
 	learnset 28, LOW_KICK ; Mud Shot → LGPE move
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 31, BELLY_DRUM
 	learnset 35, GROWTH_WORK_UP ; Wake-Up Slap → event move
 	learnset 38, HYDRO_PUMP_ARMOR_CANNON
@@ -1846,6 +1862,7 @@ endc
 	learnset 25, METRO_TRANSFORM
 	learnset 27, BUBBLE_BEAM
 	learnset 32, LOW_KICK ; Mud Shot → LGPE move
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 37, BELLY_DRUM
 	learnset 43, GROWTH_WORK_UP ; Wake-Up Slap → event move
 	learnset 48, HYDRO_PUMP_ARMOR_CANNON
@@ -1865,6 +1882,7 @@ endc
 	learnset 32, DYNAMICPUNCH
 	learnset 35, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 38, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
+	learnset 39, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 43, EARTH_POWER ; Mind Reader → Poliwhirl move
 	learnset 52, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 53, CROSS_CHOP ; Circle Throw → similar
@@ -2091,6 +2109,7 @@ endc
 	learnset 25, BUBBLE_BEAM
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 28, BUG_BITE ; Flip Turn (TM move)
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 31, POISON_JAB
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 34, VENOSHOCK ; Brine → tutor move
@@ -2116,6 +2135,7 @@ endc
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 32, POISON_JAB
 	learnset 32, BUG_BITE ; Flip Turn (TM move)
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 36, VENOSHOCK ; Brine → tutor move
 	learnset 36, DIG_PHANTOM_FORCE_DIVE
 	learnset 37, EXTRASENSORY ; Steel Eater
@@ -2442,6 +2462,7 @@ endc
 	learnset 23, HEADBUTT
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 28, WATER_PULSE
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 32, ZEN_HEADBUTT
 	learnset 36, SAFEGUARD ; Slack Off → egg move
 	learnset 40, PSYSHOCK
@@ -2463,6 +2484,7 @@ endc
 	learnset 23, HEADBUTT
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 28, WATER_PULSE
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 32, ZEN_HEADBUTT
 	learnset 36, SAFEGUARD ; Slack Off → egg move
 	learnset 40, PSYSHOCK
@@ -2484,6 +2506,7 @@ endc
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 28, WATER_PULSE
 	learnset 32, ZEN_HEADBUTT
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 36, SAFEGUARD ; Slack Off → egg move
 	learnset 40, PSYSHOCK
 	learnset 40, FOUL_PLAY ; Body Press (TM move)
@@ -2506,6 +2529,7 @@ endc
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 28, WATER_PULSE
 	learnset 32, ZEN_HEADBUTT
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 36, SAFEGUARD ; Slack Off → egg move
 	learnset 40, PSYSHOCK
 	learnset 40, FOUL_PLAY ; Body Press (TM move)
@@ -2712,6 +2736,7 @@ endc
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 27, AURORA_BEAM
 	learnset 28, BUG_BITE ; Flip Turn (TM move)
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 31, AQUA_JET
 	learnset 33, BUBBLE_BEAM ; Brine → RBY TM move
 	learnset 37, BODY_SLAM
@@ -2738,6 +2763,7 @@ endc
 	learnset 31, AQUA_JET
 	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, BUBBLE_BEAM ; Brine → RBY TM move
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 39, BODY_SLAM
 	learnset 41, DIG_PHANTOM_FORCE_DIVE
 	learnset 45, PERISH_SONG ; Dive → new move
@@ -2862,6 +2888,7 @@ endc
 	learnset 20, LEER
 	learnset 25, BITE ; Ice Shard → new move
 	learnset 28, ICE_SHARD_BULLET_PUNCH ; Clamp → Ice Shard
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 32, BUBBLE_BEAM ; Razor Shell → egg move
 	learnset 32, DIG_PHANTOM_FORCE_DIVE
 	learnset 37, AURORA_BEAM
@@ -2886,6 +2913,7 @@ endc
 	learnset 1, DIG_PHANTOM_FORCE_DIVE
 	learnset 28, ICICLE_SPEAR ; Spikes → Icicle Spear
 	learnset 32, DOUBLE_SLAP_PIN_MISSILE ; Sw/Sh TM move
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 40, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 49, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense → egg move
 	learnset 50, ICICLE_CRASH
@@ -3572,6 +3600,7 @@ endc
 	learnset 20, METRO_TRANSFORM ; Bestow → egg move
 	learnset 23, MINIMIZE
 	learnset 27, COUNTER
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 31, SING_HYPNOSIS_SPORE
 	learnset 33, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 35, CHARM ; Fling → Happiny move
@@ -3641,6 +3670,7 @@ endc
 	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 30, DIG_PHANTOM_FORCE_DIVE
 	learnset 31, OUTRAGE ; Brine → HGSS tutor move
+	learnset 32, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 36, AGILITY_ROCK_POLISH
 	learnset 40, OCTAZOOKA_MIRROR_SHOT ; Bubble Beam → TM move
@@ -3663,6 +3693,7 @@ endc
 	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 35, AQUA_TAIL ; Brine → HGSS tutor move
+	learnset 36, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 38, AGILITY_ROCK_POLISH
 	learnset 42, OCTAZOOKA_MIRROR_SHOT ; Bubble Beam → TM move
 	learnset 45, DRAGON_PULSE_POLLEN_PUFF
@@ -3760,6 +3791,7 @@ endc
 	learnset 19, PSYBEAM
 	learnset 22, DAZZLE
 	learnset 26, EXTRASENSORY
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 36, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
@@ -4018,6 +4050,7 @@ endc
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, DOUBLE_KICK
 	learnset 29, FOCUS_ENERGY ; Work Up → LGPE move
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 32, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 35, BODY_SLAM
 	learnset 35, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; Raging Bull
@@ -4051,6 +4084,7 @@ endc
 	learnset 30, AQUA_TAIL
 	learnset 30, DIG_PHANTOM_FORCE_DIVE
 	learnset 31, WHIRLPOOL
+	learnset 32, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 33, SCARY_FACE_STRING_SHOT
 	learnset 34, TAUNT
 	learnset 36, DRAGONBREATH ; Dragon Rage → GSC TM move
@@ -4079,6 +4113,7 @@ endc
 	learnset 25, SHOCKWAVE
 	learnset 27, PERISH_SONG
 	learnset 29, FLAMETHROWER ; Freeze-Dry
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 32, ICE_BEAM
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 35, DIG_PHANTOM_FORCE_DIVE
@@ -4157,6 +4192,7 @@ endc
 	learnset 25, FRESH_SNACK_RECOVER ; Aqua Ring → similar move
 	learnset 29, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Acid Armor → similar move
 	learnset 30, MEGA_DRAIN ; Bouncy Bubble (LGPE move)
+	learnset 31, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, HAZE
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
@@ -4367,6 +4403,7 @@ endc
 	learnset 25, BODY_SLAM
 	learnset 28, REST
 	learnset 33, SLEEP_TALK
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 36, ROLLOUT
 	learnset 38, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 40, FOUL_PLAY ; Body Press (TM move)
@@ -4544,6 +4581,7 @@ endc
 	learnset 15, DRAGON_RAGE
 	learnset 21, HEADBUTT ; Slam → tutor move
 	learnset 25, AGILITY_ROCK_POLISH
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 31, DRAGONBREATH ; Dragon Tail → GSC TM move
 	learnset 35, AQUA_TAIL
 	learnset 41, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Dragon Rush → event move
@@ -4563,6 +4601,7 @@ endc
 	learnset 21, HEADBUTT ; Slam → tutor move
 	learnset 25, AGILITY_ROCK_POLISH
 	learnset 33, DRAGONBREATH ; Dragon Tail → GSC TM move
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 39, AQUA_TAIL
 	learnset 47, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Dragon Rush → event move
 	learnset 53, SAFEGUARD
@@ -4587,6 +4626,7 @@ endc
 	learnset 21, HEADBUTT ; Slam → tutor move
 	learnset 25, AGILITY_ROCK_POLISH
 	learnset 33, DRAGONBREATH ; Dragon Tail → GSC TM move
+	learnset 38, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 39, AQUA_TAIL
 	learnset 44, FOUL_PLAY ; Body Press (TM move)
 	learnset 47, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Dragon Rush → event move
@@ -4613,6 +4653,7 @@ endc
 	learnset 19, SWIFT
 	learnset 23, PSYCHO_CUT
 	learnset 28, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 32, SHELL_SMASH ; Grudge
 	learnset 37, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Psych Up → Barrier
 	learnset 41, PSYSHOCK
@@ -4634,6 +4675,7 @@ endc
 	learnset 20, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 25, CAPTIVATE
 	learnset 30, PSYCHIC_M
+	learnset 31, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 32, SHELL_SMASH ; Grudge
 	learnset 35, PSYSHOCK
 	learnset 36, FOUL_PLAY ; Body Press (TM move)
@@ -4843,6 +4885,7 @@ endc
 	learnset 27, AGILITY_ROCK_POLISH ; Feraligatr move
 	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 29, CRUNCH
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 34, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Chip Away → HGSS tutor move
 	learnset 36, SLASH
 	learnset 41, SCREECH
@@ -4869,6 +4912,7 @@ endc
 	learnset 30, AGILITY_ROCK_POLISH ; Feraligatr move
 	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, CRUNCH
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 39, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Chip Away → HGSS tutor move
 	learnset 42, SLASH
 	learnset 45, PSYCHO_CUT ; Psychic Fangs
@@ -4896,6 +4940,7 @@ endc
 	learnset 32, AGILITY_ROCK_POLISH
 	learnset 36, BUG_BITE ; Flip Turn (TM move)
 	learnset 37, CRUNCH
+	learnset 38, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 45, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Chip Away → HGSS tutor move
 	learnset 47, PSYCHO_CUT ; Psychic Fangs
 	learnset 50, SLASH
@@ -4921,6 +4966,7 @@ endc
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 25, HEADBUTT ; Slam → tutor move
 	learnset 28, REST
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 31, SUCKER_PUNCH
 	learnset 34, BULK_UP ; Coil
 	learnset 36, AMNESIA
@@ -4945,6 +4991,7 @@ endc
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 28, HEADBUTT ; Slam → tutor move
 	learnset 32, REST
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 36, SUCKER_PUNCH
 	learnset 39, BULK_UP ; Coil
 	learnset 42, AMNESIA
@@ -5173,6 +5220,7 @@ endc
 	learnset 30, SHOCKWAVE ; Signal Beam → egg move
 	learnset 30, DIG_PHANTOM_FORCE_DIVE
 	learnset 31, REVERSAL ; Flail → similar move
+	learnset 32, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 33, DAZZLE
 	learnset 34, THUNDERBOLT ; Discharge → TM move
 	learnset 36, DRAINING_KISS ; Storm Front
@@ -5201,6 +5249,7 @@ endc
 	learnset 33, REVERSAL ; Flail → similar move
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 35, DAZZLE
+	learnset 36, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 37, THUNDERBOLT ; Discharge → TM move
 	learnset 40, DRAINING_KISS ; Storm Front
 	learnset 43, BODY_SLAM
@@ -5238,6 +5287,7 @@ endc
 	learnset 20, CHARM
 	learnset 22, PSYSHOCK
 	learnset 24, MYSTIC_FIRE
+	learnset 27, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 28, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 
 	evos_attacks Igglybuff
@@ -5497,6 +5547,7 @@ endc
 	learnset 23, PLAY_ROUGH
 	learnset 25, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 28, SCARY_FACE_STRING_SHOT ; Aqua Ring → event move
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 31, RAIN_DANCE
 	learnset 37, DOUBLE_EDGE
 	learnset 40, CLOSE_COMBAT ; Superpower → similar move
@@ -5519,6 +5570,7 @@ endc
 	learnset 25, PLAY_ROUGH
 	learnset 26, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 31, SCARY_FACE_STRING_SHOT ; Aqua Ring → event move
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 35, RAIN_DANCE
 	learnset 42, DOUBLE_EDGE
 	learnset 46, CLOSE_COMBAT ; Superpower → similar move
@@ -5561,6 +5613,7 @@ endc
 	learnset 1, PERISH_SONG
 	learnset 1, GROWTH_WORK_UP
 	learnset 27, SWAGGER
+	learnset 38, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 48, HYPER_VOICE
 
 	evos_attacks Hoppip
@@ -5660,6 +5713,7 @@ endc
 	learnset 25, SCREECH
 	learnset 27, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 29, AGILITY_ROCK_POLISH
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 32, DOUBLE_SLAP_PIN_MISSILE ; Double Hit → egg move
 	learnset 34, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 36, ACROBATICS ; Fling → TM move
@@ -5758,6 +5812,7 @@ endc
 	learnset 26, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 28, CAPTIVATE ; Eerie Impulse (egg move)
 	learnset 29, BELLY_DRUM ; Yawn → event move
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 33, EARTHQUAKE
 	learnset 37, RAIN_DANCE
 	learnset 43, HAZE
@@ -5776,6 +5831,7 @@ endc
 	learnset 23, AMNESIA
 	learnset 26, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 29, BELLY_DRUM ; Yawn → event move
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 33, EARTHQUAKE
 	learnset 36, FOUL_PLAY ; Body Press (TM move)
 	learnset 37, POISON_JAB
@@ -5795,6 +5851,7 @@ endc
 	learnset 28, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 31, BELLY_DRUM ; Yawn → event move
 	learnset 32, CAPTIVATE ; Eerie Impulse (TM move)
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 36, EARTHQUAKE
 	learnset 40, FOUL_PLAY ; Body Press (TM move)
 	learnset 41, RAIN_DANCE
@@ -5912,6 +5969,7 @@ EvosAttacks2::
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 28, WATER_PULSE
 	learnset 32, ZEN_HEADBUTT
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 36, NASTY_PLOT
 	learnset 40, PSYSHOCK
 	learnset 41, SWAGGER
@@ -5937,6 +5995,7 @@ EvosAttacks2::
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 28, WATER_PULSE
 	learnset 32, ZEN_HEADBUTT
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 36, NASTY_PLOT
 	learnset 39, TAUNT
 	learnset 40, PSYSHOCK
@@ -6089,6 +6148,7 @@ endc
 	learnset 24, DRILL_RUN
 	learnset 26, ROOST
 	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 31, DRAGON_DANCE ; new move
 	learnset 31, BULK_UP ; Coil
 	learnset 32, GIGA_IMPACT ; Hyper Drill
@@ -6256,6 +6316,7 @@ endc
 	learnset 25, PAIN_SPLIT ; Stockpile + Spit Up → HGSS move tutor
 	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 29, REVERSAL ; Revenge → Sw/Sh move
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 31, DIG_PHANTOM_FORCE_DIVE
 	learnset 33, WATER_PULSE ; Brine → TM move
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
@@ -6285,6 +6346,7 @@ endc
 	learnset 25, PAIN_SPLIT ; Stockpile + Spit Up → HGSS move tutor
 	learnset 28, INFERNAL_PARADE_BITTER_MALICE ; Barb Barrage
 	learnset 29, REVERSAL ; Revenge → Sw/Sh move
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 31, DIG_PHANTOM_FORCE_DIVE
 	learnset 33, WATER_PULSE ; Brine → TM move
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
@@ -6678,6 +6740,7 @@ endc
 	learnset 27, CHARM ; Feather Dance
 	learnset 29, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	learnset 29, BATON_PASS
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 31, TAILWIND ; new move
 	learnset 33, AURORA_BEAM
 	learnset 36, AIR_SLASH
@@ -6813,6 +6876,7 @@ endc
 	learnset 35, AQUA_TAIL ; SIGNAL BEAM
 	learnset 36, BUG_BITE ; Flip Turn (TM move)
 	learnset 38, AGILITY_ROCK_POLISH
+	learnset 40, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 45, DRAGON_PULSE_POLLEN_PUFF
 	learnset 52, DRAGON_DANCE
 	learnset 56, OVERHEAT_LEAF_DRACO
@@ -7081,6 +7145,7 @@ evos_attacks Smeargle
 	learnset 23, MINIMIZE
 	learnset 28, COUNTER
 	learnset 31, SING_HYPNOSIS_SPORE
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 35, CHARM ; Fling → Happiny move
 	learnset 39, HEAL_BELL ; Heal Pulse → HGSS tutor move
 	learnset 44, BODY_SLAM ; Egg Bomb → TM move
@@ -7146,6 +7211,7 @@ evos_attacks Smeargle
 	learnset 19, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 22, GUST
 	learnset 29, AURORA_BEAM
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 36, LIGHT_SCREEN ; Mist → new move
 	learnset 39, CAPTIVATE
 	learnset 43, MIRROR_COAT
@@ -7245,6 +7311,7 @@ evos_attacks Smeargle
 	learnset 25, ACID ; Air Cutter
 	learnset 27, CHARM ; Feather Dance
 	learnset 29, RAIN_DANCE
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 33, SHOCKWAVE
 	learnset 37, HYDRO_PUMP_ARMOR_CANNON
 	learnset 43, DRAGON_PULSE_POLLEN_PUFF ; Aeroblast → TM move
@@ -7350,6 +7417,7 @@ evos_attacks Smeargle
 	learnset 29, AGILITY_ROCK_POLISH
 	learnset 32, DOUBLE_SLAP_PIN_MISSILE ; Double Hit → egg move
 	learnset 34, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
+	learnset 35, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 36, ACROBATICS ; Fling → TM move
 	learnset 39, NASTY_PLOT
 	learnset 43, DOUBLE_EDGE ; Last Resort → tutor move
@@ -7406,6 +7474,7 @@ evos_attacks Smeargle
 	learnset 23, CHARM ; Feather Dance
 	learnset 25, FLATTER
 	learnset 30, SNARL ; SNARL
+	learnset 31, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 33, SHELL_SMASH ; Grudge
 	learnset 35, NASTY_PLOT
 	learnset 36, TELEPORT ; Parting Shot (new move)
@@ -7493,6 +7562,7 @@ evos_attacks Smeargle
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 25, BODY_SLAM
 	learnset 28, SCREECH ; Stockpile → Screech
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 33, PROTECT ; Swallow → TM move
 	learnset 36, ROLLOUT
 	learnset 38, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
@@ -7539,6 +7609,7 @@ evos_attacks Smeargle
 	learnset 25, HONE_CLAWS
 	learnset 28, ICICLE_CRASH ; Fling → egg move
 	learnset 30, FLATTER
+	learnset 31, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 32, SCREECH
 	learnset 35, NIGHT_SLASH
 	learnset 36, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
@@ -7807,6 +7878,7 @@ endc
 	learnset 25, HAIL ; Ice Shard → Hail
 	learnset 29, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 30, FLASH_CANNON ; Freezy Frost (LGPE move)
+	learnset 31, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 33, MIRROR_COAT
 	learnset 34, FLAMETHROWER ; Freeze-Dry
 	learnset 35, SING_HYPNOSIS_SPORE
@@ -7911,6 +7983,7 @@ endc
 	learnset 20, TAUNT
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, SWAGGER
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 31, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	learnset 36, SCREECH
 	learnset 38, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
@@ -8001,6 +8074,7 @@ endc
 	learnset 24, DOUBLE_KICK
 	learnset 26, FIRE_SPIN_INFESTATION ; new move
 	learnset 28, PSYBEAM
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 32, SING_HYPNOSIS_SPORE
 	learnset 34, ROAR_SPELLBIND ; new move (Spellbind)
 	learnset 36, MIRROR_COAT
@@ -8167,6 +8241,7 @@ endc
 	learnset 29, REVERSAL ; Revenge → Sw/Sh move
 	learnset 31, DIG_PHANTOM_FORCE_DIVE
 	learnset 33, WATER_PULSE ; Brine → TM move
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 35, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 37, CRUNCH ; Dark Pulse → SV TM move
 	learnset 39, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
@@ -8198,6 +8273,7 @@ endc
 	learnset 32, GIGA_IMPACT ; Hyper Drill
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 34, TAILWIND ; new move
+	learnset 35, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 36, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 38, DOUBLE_EDGE
 	learnset 40, FOUL_PLAY ; Body Press (TM move)
@@ -8224,6 +8300,7 @@ endc
 	learnset 26, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 31, BELLY_DRUM ; Yawn → event move
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 36, EARTHQUAKE
 	learnset 40, FOUL_PLAY ; Body Press (TM move)
 	learnset 41, POISON_JAB
@@ -8292,6 +8369,7 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 15, REVERSAL ; Flail → event move
 	learnset 20, DAZZLE
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 
 	evos_attacks Milotic
 	learnset 1, TACKLE_SCRATCH
@@ -8312,6 +8390,7 @@ endc
 	learnset 30, DAZZLE
 	learnset 32, AQUA_TAIL
 	learnset 32, BUG_BITE ; Flip Turn (TM move)
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 35, DIG_PHANTOM_FORCE_DIVE
 	learnset 36, SAFEGUARD
 	learnset 40, HURRICANE ; Surf → new move
@@ -8640,6 +8719,7 @@ endc
 	learnset 28, SLASH
 	learnset 30, DRILL_RUN
 	learnset 32, SHADOW_CLAW
+	learnset 33, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 34, DIG_PHANTOM_FORCE_DIVE
 	learnset 36, DOUBLE_SLAP_PIN_MISSILE
 	learnset 38, STOMP_DIRE_CLAW ; Dire Claw
@@ -8996,6 +9076,7 @@ endc
 	learnset 26, ENCORE
 	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 30, HEALINGLIGHT
+	learnset 31, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 34, HYPER_VOICE
 	learnset 39, MOONBLAST
 	learnset 39, CAPTIVATE
@@ -9017,6 +9098,7 @@ endc
 	learnset 30, ENCORE
 	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, HEALINGLIGHT
+	learnset 35, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 38, HYPER_VOICE
 	learnset 45, MOONBLAST
 	learnset 46, CAPTIVATE
@@ -9038,6 +9120,7 @@ endc
 	learnset 30, ENCORE
 	learnset 36, BUG_BITE ; Flip Turn (TM move)
 	learnset 37, HEALINGLIGHT
+	learnset 39, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 44, HYPER_VOICE
 	learnset 49, CAPTIVATE
 	learnset 51, MOONBLAST
@@ -9124,6 +9207,7 @@ endc
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 30, TOXIC_SPIKES
 	learnset 30, DIG_PHANTOM_FORCE_DIVE
+	learnset 31, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 35, WATERFALL
 	learnset 42, VENOSHOCK
 	learnset 49, POISON_JAB
@@ -9142,6 +9226,7 @@ endc
 	learnset 30, TOXIC_SPIKES
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 35, WATERFALL
+	learnset 36, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 42, VENOSHOCK
 	learnset 49, POISON_JAB
 	learnset 56, TOXIC
@@ -9212,6 +9297,7 @@ endc
 	learnset 22, MUD_SLAP_TWIN_BEAM
 	learnset 25, WATER_PULSE
 	learnset 30, RAIN_DANCE
+	learnset 31, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 33, EXTRASENSORY ; Steel Eater
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF
 	learnset 40, SLUDGE_BOMB
@@ -9235,6 +9321,7 @@ endc
 	learnset 31, FRESH_SNACK_RECOVER
 	learnset 33, EXTRASENSORY ; Steel Eater
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF
+	learnset 36, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 37, FEINT_ATTACK
 	learnset 40, SLUDGE_BOMB
 	learnset 41, CURSE
@@ -9261,6 +9348,7 @@ endc
 	learnset 37, FEINT_ATTACK
 	learnset 40, SLUDGE_BOMB
 	learnset 41, CURSE
+	learnset 42, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 44, FOUL_PLAY ; Body Press (TM move)
 	learnset 45, BODY_SLAM
 	learnset 55, OUTRAGE
@@ -9287,6 +9375,7 @@ endc
 	learnset 31, FRESH_SNACK_RECOVER
 	learnset 33, OCTAZOOKA_MIRROR_SHOT
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF
+	learnset 36, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 37, FEINT_ATTACK
 	learnset 40, FLASH_CANNON
 	learnset 41, CURSE
@@ -9314,6 +9403,7 @@ endc
 	learnset 37, FEINT_ATTACK
 	learnset 40, FLASH_CANNON
 	learnset 41, CURSE
+	learnset 42, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 44, FOUL_PLAY ; Body Press (TM move)
 	learnset 45, BODY_SLAM
 	learnset 48, SHELL_SMASH ; new move
@@ -9502,6 +9592,7 @@ endc
 	learnset 24, SUCKER_PUNCH
 	learnset 26, FLATTER
 	learnset 28, SWAGGER
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 32, POISON_JAB
 	learnset 34, NASTY_PLOT
 	learnset 40, SLUDGE_BOMB
@@ -9522,6 +9613,7 @@ endc
 	learnset 28, SWAGGER
 	learnset 32, POISON_JAB
 	learnset 34, NASTY_PLOT
+	learnset 35, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 37, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 40, SLUDGE_BOMB
 	learnset 45, CLOSE_COMBAT
@@ -9535,6 +9627,7 @@ endc
 	learnset 1, ENERGY_BALL
 	learnset 13, ICY_WIND
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 35, RAZOR_LEAF
 	learnset 39, ICICLE_CRASH
 	learnset 44, SEED_BOMB
@@ -9549,6 +9642,7 @@ endc
 	learnset 1, ENERGY_BALL
 	learnset 13, ICY_WIND
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 35, RAZOR_LEAF
 	learnset 39, ICICLE_CRASH
 	learnset 40, FOUL_PLAY ; Body Press (TM move)
@@ -9569,6 +9663,7 @@ endc
 	learnset 21, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 25, ICY_WIND
 	learnset 30, BITE
+	learnset 31, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 35, HEADBUTT
 	learnset 40, HAIL
 	learnset 46, ICICLE_CRASH
@@ -9585,6 +9680,7 @@ endc
 	learnset 25, ICY_WIND
 	learnset 30, BITE
 	learnset 35, CRUNCH
+	learnset 36, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 40, HAIL
 	learnset 46, ICICLE_CRASH
 	learnset 52, BLIZZARD
@@ -9604,6 +9700,7 @@ endc
 	learnset 31, CAPTIVATE
 	learnset 32, SHELL_SMASH ; Grudge
 	learnset 33, SPIKES
+	learnset 35, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 36, INFERNAL_PARADE_BITTER_MALICE ; new move
 	learnset 38, DAZZLE ; Séance
 	learnset 40, ICE_BEAM
@@ -9765,6 +9862,7 @@ endc
 	learnset 22, SLASH
 	learnset 28, AQUA_TAIL
 	learnset 28, BUG_BITE ; Flip Turn (TM move)
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 31, HEADBUTT
 	learnset 33, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 35, TAUNT
@@ -9788,6 +9886,7 @@ endc
 	learnset 30, AQUA_TAIL
 	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, HEADBUTT
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 35, TAUNT
 	learnset 37, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 40, REST
@@ -9812,6 +9911,7 @@ endc
 	learnset 35, TAUNT
 	learnset 36, BUG_BITE ; Flip Turn (TM move)
 	learnset 37, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
+	learnset 38, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 40, REST
 	learnset 42, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 45, HYDRO_PUMP_ARMOR_CANNON
@@ -9948,6 +10048,7 @@ endc
 	learnset 24, FRESH_SNACK_RECOVER
 	learnset 27, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 30, ICE_SHARD_BULLET_PUNCH
+	learnset 31, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 35, FORESIGHT ; Aurora Veil; new move
 	learnset 40, ICICLE_CRASH
 	learnset 43, ROCK_SLIDE
@@ -9970,6 +10071,7 @@ endc
 	learnset 30, ICE_SHARD_BULLET_PUNCH
 	learnset 35, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 35, FORESIGHT ; Aurora Veil; new move
+	learnset 36, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 40, ICICLE_CRASH
 	learnset 40, FOUL_PLAY ; Body Press (TM move)
 	learnset 43, ROCK_SLIDE
@@ -9991,6 +10093,7 @@ endc
 	learnset 27, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 30, ICE_SHARD_BULLET_PUNCH
 	learnset 35, FORESIGHT ; Aurora Veil; new move
+	learnset 36, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 37, BODY_SLAM
 	learnset 40, FOUL_PLAY ; Body Press (TM move)
 	learnset 42, ICICLE_CRASH
@@ -10010,6 +10113,7 @@ endc
 	learnset 24, HEADBUTT
 	learnset 28, BUG_BITE ; Flip Turn (TM move)
 	learnset 30, CRUNCH
+	learnset 31, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 34, PSYCHO_CUT ; Psychic Fangs
 	learnset 38, DOUBLE_EDGE
 	learnset 40, DIG_PHANTOM_FORCE_DIVE
@@ -10028,6 +10132,7 @@ endc
 	learnset 30, CRUNCH
 	learnset 32, BUG_BITE ; Flip Turn (TM move)
 	learnset 33, SHELL_SMASH ; Grudge
+	learnset 35, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 36, DAZZLE ; Séance
 	learnset 40, PSYCHO_CUT ; Psychic Fangs
 	learnset 46, ZEN_HEADBUTT
@@ -10051,6 +10156,7 @@ endc
 	learnset 36, BUG_BITE ; Flip Turn (TM move)
 	learnset 38, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 39, CEASELESS_EDGE_STONE_AXE
+	learnset 40, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 42, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 45, HYDRO_PUMP_ARMOR_CANNON
 	learnset 50, CRUNCH
@@ -10356,6 +10462,7 @@ endc
 	learnset 24, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 26, DOUBLE_SLAP_PIN_MISSILE ; Tail Slap
 	learnset 30, CHARM
+	learnset 31, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 37, BODY_SLAM
 	learnset 39, CAPTIVATE
 	learnset 43, HYPER_VOICE
@@ -10374,6 +10481,7 @@ endc
 	learnset 24, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 26, DOUBLE_SLAP_PIN_MISSILE ; Tail Slap
 	learnset 30, CHARM
+	learnset 35, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 37, BODY_SLAM
 	learnset 39, CAPTIVATE
 	learnset 43, HYPER_VOICE
@@ -11532,6 +11640,7 @@ endc
 	learnset 26, SUPERSONIC_CONFUSE_RAY_SWEET_KISS ; Sweet Kiss
 	learnset 28, HEAL_BELL
 	learnset 30, DAZZLE
+	learnset 31, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 33, DRAGON_PULSE_POLLEN_PUFF
 	learnset 37, PETAL_DANCE_AEROBLAST
 	learnset 41, MOONBLAST
@@ -11557,6 +11666,7 @@ endc
 	learnset 29, HEAL_BELL
 	learnset 32, DAZZLE
 	learnset 34, DRAGON_PULSE_POLLEN_PUFF
+	learnset 35, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 38, PETAL_DANCE_AEROBLAST
 	learnset 43, MOONBLAST
 	learnset 48, SOLAR_BEAM
@@ -11573,6 +11683,7 @@ endc
 	learnset 1, CAPTIVATE ; new move
 	learnset 1, WING_ATTACK ; Covet (tutor or egg move)
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
+	learnset 39, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 50, SOLAR_BEAM
 
 	evos_attacks Skiddo
@@ -11743,6 +11854,7 @@ endc
 	learnset 25, TOXIC_SPIKES
 	learnset 28, DOUBLE_TEAM
 	learnset 28, BUG_BITE ; Flip Turn (TM move)
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 32, POISON_JAB
 	learnset 35, AQUA_TAIL
 	learnset 36, EXTRASENSORY ; Steel Eater
@@ -11765,6 +11877,7 @@ endc
 	learnset 28, DOUBLE_TEAM
 	learnset 32, POISON_JAB
 	learnset 32, BUG_BITE ; Flip Turn (TM move)
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 35, AQUA_TAIL
 	learnset 36, EXTRASENSORY ; Steel Eater
 	learnset 38, SLUDGE_BOMB
@@ -11856,6 +11969,7 @@ endc
 	learnset 35, DAZZLE
 	learnset 38, HAIL
 	learnset 40, FORESIGHT ; Aurora Veil; new move
+	learnset 41, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 43, ICE_BEAM
 	learnset 46, POWER_GEM
 	learnset 50, BLIZZARD
@@ -11980,6 +12094,7 @@ endc
 	learnset 24, WATER_PULSE ; Aqua Ring
 	learnset 27, POISON_FANG
 	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Leech Life
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 32, CRUNCH
 	learnset 34, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 37, X_SCISSOR ; Lunge
@@ -12001,6 +12116,7 @@ endc
 	learnset 26, WATER_PULSE ; Aqua Ring
 	learnset 29, POISON_FANG
 	learnset 33, LEECH_LIFE_HORN_LEECH_BITTER_BLADE ; Leech Life
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 38, CRUNCH
 	learnset 41, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; Aqua Cutter
 	learnset 45, X_SCISSOR ; Lunge
@@ -12445,6 +12561,7 @@ endc
 	learnset 21, WATER_PULSE
 	learnset 25, PROTECT
 	learnset 28, WHIRLPOOL
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 33, DOUBLE_EDGE
 	learnset 37, HYDRO_PUMP_ARMOR_CANNON
 	learnset 41, REVERSAL
@@ -12463,6 +12580,7 @@ endc
 	learnset 26, PROTECT
 	learnset 30, WHIRLPOOL
 	learnset 34, DOUBLE_EDGE
+	learnset 35, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 38, EARTHQUAKE
 	learnset 43, HYDRO_PUMP_ARMOR_CANNON
 	learnset 48, REVERSAL
@@ -12483,6 +12601,7 @@ endc
 	learnset 34, DOUBLE_EDGE
 	learnset 36, BUG_BITE ; Flip Turn (TM move)
 	learnset 39, EARTHQUAKE
+	learnset 40, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 44, FOUL_PLAY ; Body Press (TM move)
 	learnset 45, HYDRO_PUMP_ARMOR_CANNON
 	learnset 51, REVERSAL
@@ -12617,6 +12736,7 @@ endc
 	learnset 32, FLATTER
 	learnset 33, SLASH
 	learnset 38, NIGHT_SLASH
+	learnset 39, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 42, ENERGY_BALL
 	learnset 47, PLAY_ROUGH
 	learnset 52, KNOCK_OFF
@@ -12749,6 +12869,7 @@ endc
 	learnset 25, FEINT_ATTACK ; Fling → new move
 	learnset 28, BUG_BITE ; Flip Turn (non-canon)
 	learnset 29, ROCK_THROW_VINE_WHIP ; Smack Down → similar move
+	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 35, SUBSTITUTE
 	learnset 39, ACROBATICS ; Bounce → similar move
 	learnset 43, DOUBLE_TEAM
@@ -12767,6 +12888,7 @@ endc
 	learnset 28, FEINT_ATTACK ; Fling → new move
 	learnset 32, BUG_BITE ; Flip Turn (non-canon)
 	learnset 33, ROCK_THROW_VINE_WHIP ; Smack Down → similar move
+	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 40, SUBSTITUTE
 	learnset 45, ACROBATICS ; Bounce → similar move
 	learnset 50, DOUBLE_TEAM
@@ -12787,6 +12909,7 @@ endc
 	learnset 28, SPIKES
 	learnset 33, FEINT_ATTACK
 	learnset 36, BUG_BITE ; Flip Turn (non-canon)
+	learnset 38, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 42, SUBSTITUTE
 	learnset 49, EXTRASENSORY
 	learnset 56, DOUBLE_TEAM
@@ -13039,6 +13162,7 @@ endc
 	learnset 32, DAZZLE
 	learnset 34, DRAGON_PULSE_POLLEN_PUFF
 	learnset 38, PETAL_DANCE_AEROBLAST
+	learnset 39, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 43, MOONBLAST
 	learnset 48, SOLAR_BEAM
 
@@ -13395,6 +13519,7 @@ endc
 	learnset 22, SWAGGER
 	learnset 25, ICE_PUNCH_ICE_FANG ; Ice Fang
 	learnset 29, SCARY_FACE_STRING_SHOT
+	learnset 32, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 34, POISON_FANG
 	learnset 37, BUG_BITE ; Flip Turn (TM move)
 	learnset 40, CRUNCH
