@@ -6068,6 +6068,7 @@ endc
 	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 31, DRAGON_DANCE ; new move
 	learnset 31, BULK_UP ; Coil
+	learnset 32, GIGA_IMPACT ; Hyper Drill
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 34, TAILWIND ; new move
 	learnset 36, THUNDER_WAVE_GLARE_STUN_SPORE
@@ -8162,6 +8163,7 @@ endc
 	learnset 29, LEECH_LIFE_HORN_LEECH_BITTER_BLADE
 	learnset 31, DRAGON_DANCE ; new move
 	learnset 31, BULK_UP ; Coil
+	learnset 32, GIGA_IMPACT ; Hyper Drill
 	learnset 33, DIG_PHANTOM_FORCE_DIVE
 	learnset 34, TAILWIND ; new move
 	learnset 36, THUNDER_WAVE_GLARE_STUN_SPORE
@@ -8894,6 +8896,7 @@ endc
 	learnset 50, FLARE_BLITZ_WAVE_CRASH
 
 	evos_attacks Incineroar
+	learnset 1, RAGE ; Darkest Lariat (shares its slot); evolution move
 	learnset 1, BULK_UP
 	learnset 1, CROSS_CHOP
 	learnset 1, EMBER

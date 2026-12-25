@@ -136,6 +136,7 @@ AnimObjGFX:
 	battleanimgfx  8, AnimObjSeanceGhostGFX
 	battleanimgfx2 18, AnimObjEvilEyesGFX
 	battleanimgfx2 16, AnimObjBranchGFX
+	battleanimgfx2 16, AnimObjHyperDrillGFX
 	battleanimgfx2 16, AnimObjAirSlashGFX
 	battleanimgfx2 16, AnimObjAppleGFX
 	battleanimgfx2  4, AnimObjTartAppleGFX

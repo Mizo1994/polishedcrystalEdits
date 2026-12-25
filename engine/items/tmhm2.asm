@@ -954,12 +954,15 @@ GetMoveDesc:
 .not_feint_attack
 	cp RAGE
 	jr nz, .not_rage
-	; Rage's slot doubles as Kowtow Cleave
+	; Rage's slot doubles as Kowtow Cleave and Darkest Lariat
 	farcall GetRageFormIndex
 	and a
 	ld hl, RageDescription
 	ret z
+	dec a
 	ld hl, KowtowCleaveDescription
+	ret z
+	ld hl, DarkestLariatDescription
 	ret
 
 .not_rage
@@ -1010,6 +1013,17 @@ GetMoveDesc:
 	ret
 
 .not_peck
+	cp GIGA_IMPACT
+	jr nz, .not_giga_impact
+	; Giga Impact's slot doubles as Hyper Drill
+	farcall GetGigaImpactFormIndex
+	and a
+	ld hl, GigaImpactDescription
+	ret z
+	ld hl, HyperDrillDescription
+	ret
+
+.not_giga_impact
 	cp BONEMERANG_DRAGON_DARTS
 	jr nz, .not_bonemerang
 	; Bonemerang's slot doubles as Grav Apple (and Dragon Darts, described alike)

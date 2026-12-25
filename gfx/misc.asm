@@ -345,6 +345,7 @@ SECTION "Battle Anim Graphics 2", ROMX
 
 AnimObjEvilEyesGFX::     INCBIN "gfx/battle_anims/evil_eyes.2bpp.lzp"
 AnimObjBranchGFX::       INCBIN "gfx/battle_anims/branch.2bpp.lzp"
+AnimObjHyperDrillGFX::   INCBIN "gfx/battle_anims/hyper_drill.2bpp.lzp"
 AnimObjAirSlashGFX::     INCBIN "gfx/battle_anims/air_slash.2bpp.lzp"
 AnimObjAppleGFX::        INCBIN "gfx/battle_anims/apple.2bpp.lzp"
 AnimObjTartAppleGFX::    INCBIN "gfx/battle_anims/tart_apple.2bpp.lzp"

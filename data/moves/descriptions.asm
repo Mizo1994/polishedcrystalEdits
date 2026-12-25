@@ -945,6 +945,11 @@ GigaImpactDescription:
 	next "2nd turn: Rest"
 	done
 
+HyperDrillDescription:
+	text "A spinning drill"
+	next "that beats Protect."
+	done
+
 DigDescription:
 	text "1st turn: Vanish"
 	next "2nd turn: Attack"
@@ -1268,6 +1273,11 @@ RevelationDanceDescription:
 KowtowCleaveDescription:
 	text "A deadly slash that"
 	next "never misses."
+	done
+
+DarkestLariatDescription:
+	text "Ignores the foe's"
+	next "stat changes."
 	done
 
 FlowerTrickDescription:
