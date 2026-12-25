@@ -1,5 +1,5 @@
 ; Fiery Dance is a shared move slot: Chilling Water (Water, special), shown as "Chill
-; Water", for these Pokemon. It has 75 power, always lowers Attack, freezes 50% of the
+; Water", for these Pokemon. It has 75 power, always lowers Attack, freezes 30% of the
 ; time, and is super effective against Flying (see SuperEffectiveMoves). They learn it
 ; only by level. None of them can learn Fiery Dance, Lumina Crash, Overdrive or Torch
 ; Song.

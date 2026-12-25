@@ -131,7 +131,7 @@ DEF APPLE_ACID_POWER       EQU 80 ; Earth Power's slot
 DEF PSYWAVE_POWER          EQU 1 ; Dragon Rage's slot (see GetPsywaveDamage)
 
 ; Chilling Water's chance to freeze, in percent. It always lowers Attack.
-DEF CHILLING_WATER_FREEZE_CHANCE EQU 50
+DEF CHILLING_WATER_FREEZE_CHANCE EQU 30
 
 ; Night Daze's chances, in percent. It rolls for each effect separately.
 DEF NIGHT_DAZE_ACCURACY_CHANCE EQU 50
