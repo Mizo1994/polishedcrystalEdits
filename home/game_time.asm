@@ -59,8 +59,8 @@ UpdateGameTimer::
 	ld [hl], a
 
 ; kroc - no-RTC patch
-; the game timer has increased by 1 second; increase the "fake" RTC by 6 seconds
-; (24 in-game hours will pass in 4 real-world hours)
+; the game timer has increased by 1 second; increase the "fake" RTC by 8 seconds
+; (24 in-game hours will pass in 3 real-world hours)
 ; this does not affect the rate of the "hours played", which remains real-time
 	ld a, [wInitialOptions2]
 	and 1 << RTC_OPT
