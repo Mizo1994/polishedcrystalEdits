@@ -109,6 +109,7 @@ DEF HYPER_DRILL_POWER      EQU 100 ; Giga Impact's slot
 DEF DARKEST_LARIAT_POWER   EQU 85 ; Rage's slot (has to be the same as Kowtow Cleave's)
 DEF VIKING_CLEAVE_POWER    EQU 100 ; Rage's slot
 DEF SHACKLE_SHOT_POWER     EQU 80 ; Crabhammer's slot
+DEF MORTAL_SPIN_POWER      EQU 60 ; Wrap's slot
 DEF THROAT_CHOP_POWER      EQU 80 ; Octazooka's slot
 DEF WATER_SHURIKEN_POWER   EQU 15 ; Icicle Spear's slot
 DEF TAIL_SLAP_POWER        EQU 30 ; Double Slap's slot
@@ -131,6 +132,7 @@ DEF LAUGHING_GAS_POWER     EQU 60 ; Bubble Beam's slot
 DEF BLOOD_MOON_POWER       EQU 140 ; Gigaton Hammer's slot
 DEF SONIC_BOOM_POWER       EQU 20 ; Dragon Rage's slot (the damage it does)
 DEF ASTONISH_POWER         EQU 30 ; Mega Drain's slot
+DEF HEADLONG_RUSH_POWER    EQU 120 ; Head Smash's slot
 DEF POISON_TAIL_POWER      EQU 50 ; Karate Chop's slot
 DEF GRAVEL_STORM_POWER     EQU 70 ; Venoshock's slot
 DEF SOLAR_BLADE_POWER      EQU 125 ; Thrash's slot

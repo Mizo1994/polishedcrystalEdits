@@ -458,8 +458,11 @@ endc
 	fardw3 BattleAnim3_VikingCleave
 	fardw3 BattleAnim3_BulletSeed
 	fardw3 BattleAnim3_ScaleShot
+	fardw3 BattleAnim3_HeadlongRush
+	fardw3 BattleAnim3_DragonHammer
 	fardw3 BattleAnim3_GravelStorm
 	fardw3 BattleAnim3_Pluck
+	fardw3 BattleAnim3_MortalSpin
 	fardw3 BattleAnim3_BanefulBunker
 	fardw3 BattleAnim3_ShellTrap
 	fardw3 BattleAnim3_ShellTrapSet

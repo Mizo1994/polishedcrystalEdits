@@ -924,6 +924,11 @@ WrapDescription:
 	next "2-5 turns."
 	done
 
+MortalSpinDescription:
+	text "Poisons the foe and"
+	next "clears hazards."
+	done
+
 TrickRoomDescription:
 	text "Slow #mon move"
 	next "first for 5 turns."
@@ -1325,6 +1330,11 @@ FlowerTrickDescription:
 	next "always crits."
 	done
 
+DragonHammerDescription:
+	text "Swings its body like"
+	next "a hammer."
+	done
+
 LeafBladeDescription:
 	text "Slashes with a leaf"
 	next "blade. High crits."
@@ -1685,6 +1695,11 @@ TrickDescription:
 ChloroblastDescription:
 	text "Strong, but costs"
 	next "half of max HP."
+	done
+
+HeadlongRushDescription:
+	text "A full-body tackle."
+	next "Cuts own defenses."
 	done
 
 HeadSmashDescription:

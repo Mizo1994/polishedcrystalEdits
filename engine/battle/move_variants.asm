@@ -39,6 +39,7 @@ INCLUDE "data/pokemon/pollen_puff_users.asm"
 INCLUDE "data/pokemon/psyshield_bash_users.asm"
 INCLUDE "data/pokemon/esper_wing_users.asm"
 INCLUDE "data/pokemon/leaf_blade_users.asm"
+INCLUDE "data/pokemon/dragon_hammer_users.asm"
 INCLUDE "data/pokemon/shadow_bone_users.asm"
 INCLUDE "data/pokemon/shackle_shot_users.asm"
 INCLUDE "data/pokemon/aqua_cutter_users.asm"
@@ -152,8 +153,10 @@ INCLUDE "data/pokemon/astonish_users.asm"
 INCLUDE "data/pokemon/branch_poke_users.asm"
 INCLUDE "data/pokemon/triple_kick_users.asm"
 INCLUDE "data/pokemon/chloroblast_users.asm"
+INCLUDE "data/pokemon/headlong_rush_users.asm"
 INCLUDE "data/pokemon/solar_blade_users.asm"
 INCLUDE "data/pokemon/barb_barrage_users.asm"
+INCLUDE "data/pokemon/mortal_spin_users.asm"
 INCLUDE "data/pokemon/hyper_drill_users.asm"
 INCLUDE "data/pokemon/grav_apple_users.asm"
 INCLUDE "data/pokemon/apple_acid_users.asm"
@@ -862,7 +865,7 @@ AdjustBattleMoveType:
 	db DOUBLE_KICK
 	dw .TripleKick
 	db HEAD_SMASH
-	dw .NightShade ; Chloroblast is special
+	dw .HeadlongRush
 	db THRASH
 	dw .SolarBlade
 	db INFERNAL_PARADE_BITTER_MALICE
@@ -881,6 +884,8 @@ AdjustBattleMoveType:
 	dw .ScaleShot
 	db VENOSHOCK
 	dw .GravelStorm
+	db WRAP
+	dw .MortalSpin
 	db MINIMIZE
 	dw .BanefulBunker
 	db COUNTER
@@ -1596,6 +1601,27 @@ AdjustBattleMoveType:
 	lb de, EFFECT_BARB_BARRAGE, 50
 	jp .SetEffect
 
+.HeadlongRush:
+; Head Smash's slot used as Headlong Rush (the Ground-type variant): weaker, but it
+; lowers the user's defenses instead of having recoil. Chloroblast, the other
+; variant, is special. Preserves de.
+	ld a, d
+	cp GROUND
+	jp nz, .NightShade
+	push de
+	lb de, EFFECT_CLOSE_COMBAT, HEADLONG_RUSH_POWER
+	jp .SetEffectAndPower
+
+.MortalSpin:
+; Wrap's slot used as Mortal Spin: a bit stronger, and always poisons the target and
+; clears the user's side like Rapid Spin instead of trapping. Preserves de.
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], MORTAL_SPIN_POWER
+	lb de, EFFECT_MORTAL_SPIN, 100
+	jp .SetEffect
+
 .HyperDrill:
 ; Giga Impact's slot used as Hyper Drill: weaker, but with no recharge turn. It also
 ; hits through Protect, which BattleCommand_checkhit tells by this effect.
@@ -1900,6 +1926,9 @@ MoveStatVariants:
 	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	dw PlasmaFistsUsers
 	db ELECTRIC, 0
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw DragonHammerUsers
+	db DRAGON, 0
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers
 	db GHOST, 100
@@ -2281,6 +2310,9 @@ MoveStatVariants:
 	db HEAD_SMASH
 	dw ChloroblastUsers
 	db GRASS, 95
+	db HEAD_SMASH
+	dw HeadlongRushUsers
+	db GROUND, 100
 	db THRASH
 	dw SolarBladeUsers
 	db GRASS, 0
@@ -2305,6 +2337,9 @@ MoveStatVariants:
 	db RAZOR_LEAF
 	dw ScaleShotUsers
 	db DRAGON, 90
+	db WRAP
+	dw MortalSpinUsers
+	db POISON, 100
 	db 0
 
 GetMoveVariantStats::
@@ -2631,10 +2666,10 @@ INCLUDE "data/moves/critical_hit_moves.asm"
 CheckHighCritMove::
 ; Carry if the current move has a high critical hit ratio. Crabhammer's slot
 ; does, except as Shadow Bone or High Horsepower; Petal Dance's
-; slot does only as Aeroblast; Drill Peck's slot does, except as Meteor Mash or
-; Raging Bull; Flame Charge's slot does only as Esper Wing; Mud-Slap's slot
-; does only as Twin Beam; Icicle Crash's slot does only as Blaze Kick;
-; Acid's slot does only as Air Cutter; Flamethrower's slot does only as Freeze-Dry;
+; slot does only as Aeroblast; Drill Peck's slot does, except as Meteor Mash, Raging
+; Bull or Dragon Hammer; Flame Charge's slot does only as Esper Wing; Mud-Slap's
+; slot does only as Twin Beam; Icicle Crash's slot does only as Blaze Kick; Acid's
+; slot does only as Air Cutter; Flamethrower's slot does only as Freeze-Dry;
 ; Ceaseless Edge's slot does, except as Focus Punch; Psycho Cut's slot does, except
 ; as Psychic Fangs; Karate Chop's slot does, except as Poison Tail; Razor Leaf's
 ; slot does, except as Scale Shot.
@@ -2669,6 +2704,9 @@ CheckHighCritMove::
 	ccf
 	ret nc
 	call CheckUserIsRagingBullUser
+	ccf
+	ret nc
+	call CheckUserIsDragonHammerUser
 	ccf
 	ret
 .not_drill_peck
@@ -2841,6 +2879,12 @@ CheckUserIsLeafBladeUser::
 ; Carry if the user's Drill Peck is Leaf Blade. Preserves bc, de and hl.
 	push hl
 	ld hl, LeafBladeUsers
+	jmp _CheckMoveUserInList
+
+CheckUserIsDragonHammerUser:
+; Carry if the user's Drill Peck is Dragon Hammer. Preserves bc, de and hl.
+	push hl
+	ld hl, DragonHammerUsers
 	jmp _CheckMoveUserInList
 
 CheckUserIsAquaCutterUser::
@@ -3392,6 +3436,8 @@ GetTempMonMoveCategory::
 	jr nc, .keep
 	cp ELECTRIC ; Electroweb and Buzzy Buzz are special like the moves they replace
 	jr z, .keep
+	cp GROUND ; Headlong Rush is physical like Head Smash
+	jr z, .keep
 	cp STEEL ; Mirror Shot is special like Octazooka
 	jr nz, .variant_category
 	ld a, [wCurMove]
@@ -3672,6 +3718,8 @@ MoveNameVariants:
 	dw RagingBullUsers, .RagingBull
 	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	dw PlasmaFistsUsers, .PlasmaFists
+	db DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
+	dw DragonHammerUsers, .DragonHammer
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
 	dw ShadowBoneUsers, .ShadowBone
 	db CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
@@ -3924,6 +3972,8 @@ MoveNameVariants:
 	dw BranchPokeUsers, .BranchPoke
 	db HEAD_SMASH
 	dw ChloroblastUsers, .Chloroblast
+	db HEAD_SMASH
+	dw HeadlongRushUsers, .HeadlongRush
 	db THRASH
 	dw SolarBladeUsers, .SolarBlade
 	db INFERNAL_PARADE_BITTER_MALICE
@@ -3946,6 +3996,8 @@ MoveNameVariants:
 	dw ShellTrapUsers, .ShellTrap
 	db VENOSHOCK
 	dw GravelStormUsers, .GravelStorm
+	db WRAP
+	dw MortalSpinUsers, .MortalSpin
 	db 0
 
 ; The names are in a section of their own because "Move Variants" has no room for
@@ -3997,6 +4049,7 @@ MoveNameVariants.LeafBlade:   db "Leaf Blade@"
 MoveNameVariants.MeteorMash:  db "Meteor Mash@"
 MoveNameVariants.RagingBull:  db "Raging Bull@"
 MoveNameVariants.PlasmaFists: db "PlasmaFists@"
+MoveNameVariants.DragonHammer: db "DragonHammer@"
 MoveNameVariants.FlowerTrick: db "FlowerTrick@"
 MoveNameVariants.KowtowCleave: db "KowtowCleave@"
 MoveNameVariants.DarkestLariat: db "DarkstLariat@"
@@ -4124,6 +4177,7 @@ MoveNameVariants.GlaiveRush:  db "Glaive Rush@"
 MoveNameVariants.Astonish:    db "Astonish@"
 MoveNameVariants.BranchPoke:  db "Branch Poke@"
 MoveNameVariants.Chloroblast: db "Chloroblast@"
+MoveNameVariants.HeadlongRush: db "HeadlongRush@"
 MoveNameVariants.SolarBlade:  db "Solar Blade@"
 MoveNameVariants.BarbBarrage: db "Barb Barrage@"
 MoveNameVariants.HyperDrill:  db "Hyper Drill@"
@@ -4133,6 +4187,7 @@ MoveNameVariants.PoisonTail:  db "Poison Tail@"
 MoveNameVariants.GravelStorm: db "Gravel Storm@"
 MoveNameVariants.BulletSeed:  db "Bullet Seed@"
 MoveNameVariants.ScaleShot:   db "Scale Shot@"
+MoveNameVariants.MortalSpin:  db "Mortal Spin@"
 MoveNameVariants.BanefulBunker: db "Bane Bunker@"
 MoveNameVariants.ShellTrap:   db "Shell Trap@"
 POPS
@@ -4180,7 +4235,12 @@ GetBarrierFormIndex::
 
 GetDrillPeckFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Drill Peck, 1 Leaf Blade,
-; 2 Meteor Mash, 3 Raging Bull, 4 Plasma Fists.
+; 2 Meteor Mash, 3 Raging Bull, 4 Plasma Fists, 5 Dragon Hammer.
+	ld hl, DragonHammerUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 5
+	ret nz
 	ld hl, PlasmaFistsUsers
 	call GetListMovesFormIndex
 	and a
@@ -4651,15 +4711,22 @@ GetPeckFormIndex::
 	ld hl, BranchPokeUsers
 	jmp GetListMovesFormIndex
 
+GetWrapFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Wrap, 1 Mortal Spin.
+	ld hl, MortalSpinUsers
+	jmp GetListMovesFormIndex
+
 GetKarateChopFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Karate Chop, 1 Poison Tail.
 	ld hl, PoisonTailUsers
 	jmp GetListMovesFormIndex
 
 GetHeadSmashFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Head Smash, 1 Chloroblast.
+; Uses wListMovesSpecies/Form. Returns a = 0 Head Smash, 1 Chloroblast,
+; 2 Headlong Rush.
 	ld hl, ChloroblastUsers
-	jmp GetListMovesFormIndex
+	ld de, HeadlongRushUsers
+	jmp GetTwoListMovesFormIndex
 
 GetFlareBlitzFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Flare Blitz or Wave Crash, 1 Volt Tackle.
@@ -5017,6 +5084,7 @@ MoveAnimVariants:
 	anim_variant KARATE_CHOP, ANIM_POISON_TAIL, PoisonTailUsers
 	anim_variant HEAD_SMASH, ANIM_CHLOROBLAST, ChloroblastUsers
 	anim_variant THRASH, ANIM_SOLAR_BLADE, SolarBladeUsers
+	anim_variant HEAD_SMASH, ANIM_HEADLONG_RUSH, HeadlongRushUsers
 	anim_variant GIGA_IMPACT, ANIM_HYPER_DRILL, HyperDrillUsers
 	anim_variant HEAD_SMASH, ANIM_CHLOROBLAST, ChloroblastUsers
 	anim_variant THRASH, ANIM_SOLAR_BLADE, SolarBladeUsers
@@ -5031,6 +5099,7 @@ MoveAnimVariants:
 	anim_variant ICICLE_SPEAR, ANIM_WATER_SHURIKEN, WaterShurikenUsers
 	anim_variant MAGNITUDE, ANIM_BULLET_SEED, BulletSeedUsers
 	anim_variant RAZOR_LEAF, ANIM_SCALE_SHOT, ScaleShotUsers
+	anim_variant WRAP, ANIM_MORTAL_SPIN, MortalSpinUsers
 	anim_variant MINIMIZE, ANIM_BANEFUL_BUNKER, BanefulBunkerUsers
 	anim_variant COUNTER, ANIM_SHELL_TRAP, ShellTrapUsers
 	anim_variant ACID, ANIM_AIR_CUTTER, AirCutterUsers
@@ -5090,6 +5159,7 @@ MoveAnimVariants:
 	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_METEOR_MASH, MeteorMashUsers
 	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_RAGING_BULL, RagingBullUsers
 	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_PLASMA_FISTS, PlasmaFistsUsers
+	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_DRAGON_HAMMER, DragonHammerUsers
 	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_RAGING_BULL_FIGHTING, RagingBullFightingUsers
 	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_RAGING_BULL_FIRE, RagingBullFireUsers
 	anim_variant DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ANIM_RAGING_BULL_WATER, RagingBullWaterUsers

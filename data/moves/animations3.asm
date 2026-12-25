@@ -1263,6 +1263,71 @@ BattleAnim3_GravelStorm:
 	anim_wait 32
 	anim_ret
 
+BattleAnim3_HeadlongRush:
+	; Head Smash's slot for Headlong Rush users: the user paws at the ground, kicking up
+	; dirt, then charges faster and faster in a trail of dust and rams the target with
+	; its whole body, breaking up the ground
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_BROWN
+	anim_1gfx ANIM_GFX_SAND
+	anim_bgeffect ANIM_BG_SHAKE_MON_X, $0, BG_EFFECT_USER, $2
+.paw
+	anim_sound 0, 0, SFX_STOMP
+	anim_obj ANIM_OBJ_DIG_SAND, 56, 104, $0
+	anim_wait 8
+	anim_sound 0, 0, SFX_MENU
+	anim_obj ANIM_OBJ_DIG_SAND, 40, 104, $0
+	anim_wait 8
+	anim_loop 3, .paw
+	anim_incbgeffect ANIM_BG_SHAKE_MON_X
+	anim_wait 8
+	anim_clearobjs
+
+	; the charge, with U-turn's blur
+	anim_2gfx ANIM_GFX_U_TURN, ANIM_GFX_SMOKE_PUFF
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BROWN_BLUR
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BROWN
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, BG_EFFECT_USER, $0
+	anim_sound 6, 2, SFX_THROW_BALL
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 40, 96, $0
+	anim_obj ANIM_OBJ_BLUR_DIAGONAL, 56, 96, $15
+	anim_wait 4
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 56, 92, $0
+	anim_wait 4
+	anim_sound 0, 1, SFX_STOMP
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 74, 84, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 92, 76, $0
+	anim_wait 4
+	anim_clearobjs
+	anim_wait 1
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_ROCKS
+
+	; the crash
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GRAY
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $14, $3, $0
+	; a deep boom; don't play another sound too soon, since that would cut it off
+	anim_sound 63, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $9c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 60, $d0
+	anim_wait 8
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 128, 44, $0
+	anim_wait 24
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $20, $3, $0
+.quake
+	anim_sound 63, 1, SFX_SPARK
+	anim_wait 12
+	anim_loop 3, .quake
+	anim_wait 8
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 16
+	anim_ret
+
 BattleAnim3_MyceliumTrap:
 	; Sticky Web's slot for Mycelium Trap users: mushrooms are thrown at the target's
 	; feet, where they pulse and give off spores, and then they absorb its HP
@@ -1456,4 +1521,107 @@ BattleAnim3_ShellTrap:
 	anim_sound 0, 1, SFX_EGG_BOMB
 	anim_obj ANIM_OBJ_EXPLOSION1, 136, 52, $0
 	anim_wait 24
+	anim_ret
+
+BattleAnim3_DragonHammer:
+	; Drill Peck's slot for Dragon Hammer users: dragon energy swirls up around the
+	; user, then its body swings down like a hammer: a streak of hits falls from
+	; above, the target is flattened, and shards of dragon energy fly off
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGONBREATH
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_DRAGONBREATH
+	anim_1gfx ANIM_GFX_CHARGE
+.gather
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_DRAGON_DANCE, 48, 104, $0
+	anim_wait 8
+	anim_loop 4, .gather
+	anim_wait 32
+	anim_clearobjs
+	anim_wait 1
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_ROCKS
+	anim_battlergfx_2row
+
+	; the swing
+	anim_sound 3, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 00, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 12, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 24, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 36, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_HIT_YFIX, 136, 48, $0
+	anim_wait 2
+	anim_clearobjs
+
+	; the impact
+	; the user shares a row with the squashed lines, so it is kept in place as objects
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, BG_EFFECT_USER, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $8, $3
+	anim_clearopponenthud ; the HUD shares the squashed lines; it comes back after the animation
+	anim_bgeffect ANIM_BG_SQUASH_MON, $0, BG_EFFECT_TARGET, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $9c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $d0
+	anim_wait 40
+	anim_incbgeffect ANIM_BG_SQUASH_MON
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 4
+	anim_ret
+
+BattleAnim3_MortalSpin:
+	; Wrap's slot for Mortal Spin users: a purple whirl spins around the user, flinging
+	; poison, then strikes the target, and poison bubbles up from it. The user's sprite
+	; stays still.
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PSYCHO_BOOST_2
+	anim_3gfx ANIM_GFX_WIND, ANIM_GFX_HIT, ANIM_GFX_POISON
+.whirl
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_RAPID_SPIN, 44, 112, $0
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 44, 96, $e8
+	anim_wait 4
+	anim_obj ANIM_OBJ_RAPID_SPIN, 44, 112, $0
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 44, 96, $50
+	anim_wait 4
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 44, 96, $5c
+	anim_wait 4
+	anim_obj ANIM_OBJ_GUNK_SHOT_BUBBLES, 44, 96, $d0
+	anim_wait 4
+	anim_loop 4, .whirl
+	anim_wait 16
+	anim_clearobjs ; make room for the sprites of the impact
+	; the whirl moves on to the target
+.strike
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_RAPID_SPIN, 136, 72, $0
+	anim_wait 3
+	anim_loop 4, .strike
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $2, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_POISON_STING
+	anim_obj ANIM_OBJ_HIT_YFIX, 126, 44, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_POISON_STING
+	anim_obj ANIM_OBJ_HIT_YFIX, 144, 60, $0
+	anim_wait 12
+	; the poison sets in
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE, 132, 72, $0
+	anim_wait 8
+	anim_obj ANIM_OBJ_SLUDGE, 116, 72, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_TOXIC
+	anim_obj ANIM_OBJ_SLUDGE, 148, 72, $0
+	anim_wait 40
 	anim_ret
