@@ -103,14 +103,13 @@ MACRO get_player_ow_pal
 ; (wPlayerSkinTone's WRAM bank must be loaded)
 	ld a, [wPlayerSkinTone]
 	and a
-	jr nz, .custom\@
+	ld a, PAL_OW_PLAYER
+	jr nz, .done\@
 	ld a, [wPlayerOutfitColor + 1]
 	bit OUTFIT_COLOR_SET_F, a
-	jr nz, .custom\@
-	ld a, DEFAULT_PLAYER_OW_PAL
-	jr .done\@
-.custom\@
 	ld a, PAL_OW_PLAYER
+	jr nz, .done\@
+	ld a, DEFAULT_PLAYER_OW_PAL
 .done\@
 ENDM
 
