@@ -13403,11 +13403,11 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LEER
 	learnset 4, PROTECT
-	learnset 8, DRAGONBREATH ; Dragon Tail → similar move
+	learnset 8, DRAGONBREATH
+	learnset 8, HI_JUMP_KICK ; Dragon Tail
 	learnset 12, SCARY_FACE_STRING_SHOT ; Scary Face
 	learnset 16, HEADBUTT
 	learnset 20, GROWTH_WORK_UP ; Work Up
-	learnset 22, HI_JUMP_KICK ; Dragon Tail
 	learnset 24, SCREECH
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense
 	learnset 32, DRAGON_CLAW
@@ -13428,10 +13428,10 @@ endc
 	learnset 1, LEER
 	learnset 1, PROTECT
 	learnset 1, DRAGONBREATH
+	learnset 1, HI_JUMP_KICK ; Dragon Tail
 	learnset 12, SCARY_FACE_STRING_SHOT
 	learnset 16, HEADBUTT
 	learnset 20, GROWTH_WORK_UP
-	learnset 22, HI_JUMP_KICK ; Dragon Tail
 	learnset 24, SCREECH
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 32, DRAGON_CLAW
@@ -13455,10 +13455,10 @@ endc
 	learnset 1, LEER
 	learnset 1, PROTECT
 	learnset 1, DRAGONBREATH
+	learnset 1, HI_JUMP_KICK ; Dragon Tail
 	learnset 12, SCARY_FACE_STRING_SHOT
 	learnset 16, HEADBUTT
 	learnset 20, GROWTH_WORK_UP
-	learnset 22, HI_JUMP_KICK ; Dragon Tail
 	learnset 24, SCREECH
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 32, DRAGON_CLAW
