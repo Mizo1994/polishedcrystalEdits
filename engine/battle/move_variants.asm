@@ -1642,7 +1642,7 @@ AdjustBattleMoveType:
 	ret
 
 .Astonish:
-; Mega Drain's slot used as Astonish: a weak physical move that makes the target
+; Mega Drain's slot used as Astonish: a physical move that makes the target
 ; flinch 30% of the time. Bouncy Bubble, the other variant, is a partner move and
 ; doesn't get here.
 	push de

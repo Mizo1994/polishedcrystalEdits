@@ -2119,17 +2119,20 @@ BattleAnim3_DragonRush:
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
 	anim_wait 6
 	anim_sound 0, 1, SFX_OUTRAGE
+	; it only fans out upward, to stay clear of the text box
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $30
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $20
+	anim_wait 1
 	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $0
 	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $28
 	anim_wait 1
-	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $30
 	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $38
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $24
 	anim_wait 1
-	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $20
-	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $8
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $3c
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $2c
 	anim_wait 1
-	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $18
-	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $10
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $34
 	anim_wait 40
 	anim_ret
 
