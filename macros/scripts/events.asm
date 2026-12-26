@@ -361,7 +361,7 @@ MACRO givepoke
 		db POKE_BALL
 	endc
 	if _NARG >= 6
-		db \6 ; special move
+		db \6 ; special move (or EGG_MOVE_CHANCE)
 	else
 		db NO_MOVE
 	endc

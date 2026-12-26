@@ -196,7 +196,7 @@ GiveWildEggMoves:
 	ret
 
 PickStarterEggMove:
-; The starters from Elm's Lab have the same chance as wild Pokémon to know one
+; The Johto and Kanto starters have the same chance as wild Pokémon to know one
 ; of their egg moves. Set wCurPlayerMove to it for GivePoke, or to NO_MOVE.
 ; Uses wOTPartyMon1Moves as scratch space, since GivePoke overwrites it anyway.
 	xor a
