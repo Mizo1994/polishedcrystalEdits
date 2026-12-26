@@ -2068,7 +2068,7 @@ MoveStatVariants:
 	db NORMAL, 95
 	db FAKE_TEARS_METAL_SOUND
 	dw MetalSoundUsers
-	db STEEL, 85
+	db STEEL, 95
 	db FLARE_BLITZ_WAVE_CRASH
 	dw WaveCrashUsers
 	db WATER, 0

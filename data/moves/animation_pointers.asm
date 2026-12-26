@@ -233,7 +233,7 @@ BattleAnimations::
 	fardw BattleAnim_Pursuit
 	fardw BattleAnim_RapidSpin
 	fardw BattleAnim_ShadowClaw
-	fardw BattleAnim_IronTail
+	fardw3 BattleAnim3_IronTail
 	fardw BattleAnim_MetalClaw
 	fardw BattleAnim_AuraSphere
 	fardw BattleAnim_HealingLight

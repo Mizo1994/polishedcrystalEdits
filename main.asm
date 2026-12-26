@@ -595,6 +595,11 @@ SECTION "Battle Anim Graphics Loading", ROMX
 INCLUDE "engine/battle_anims/load_gfx.asm"
 
 
+SECTION "Battle Anim Cry", ROMX
+
+INCLUDE "engine/battle_anims/cry.asm"
+
+
 SECTION "Custom Battle Palettes", ROMX
 
 CustomBattlePalettes:

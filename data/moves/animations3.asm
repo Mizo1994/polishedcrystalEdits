@@ -266,49 +266,48 @@ BattleAnim3_SolarBlade:
 	anim_ret
 
 BattleAnim3_BarbBarrage:
-	; Infernal Parade's slot for Barb Barrage users: Poison Sting's needle, but countless
-	; of them, pelting the target without a break, then poison bubbles up from the wounds
+	; Infernal Parade's slot for Barb Barrage users: spikes stand out all around the
+	; user, then 20 of them are shot at the target and poison bubbles up from the wounds
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
-	anim_3gfx ANIM_GFX_NEEDLES, ANIM_GFX_HIT, ANIM_GFX_POISON
-	anim_sound 0, 0, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 56, 80, $26
-	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 44, 96, $46
-	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 66, 88, $26
-	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 48, 72, $46
-	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 60, 100, $26
-	anim_wait 2
+	anim_4gfx ANIM_GFX_BARBS, ANIM_GFX_HORN, ANIM_GFX_HIT, ANIM_GFX_POISON
+	anim_sound 0, 0, SFX_SWORDS_DANCE
+	anim_obj ANIM_OBJ_BARB, 48, 82, $40
+	anim_obj ANIM_OBJ_BARB, 48, 82, $48
+	anim_obj ANIM_OBJ_BARB, 48, 82, $50
+	anim_obj ANIM_OBJ_BARB, 48, 82, $58
+	anim_obj ANIM_OBJ_BARB, 48, 82, $60
+	anim_obj ANIM_OBJ_BARB, 48, 82, $68
+	anim_obj ANIM_OBJ_BARB, 48, 82, $70
+	anim_obj ANIM_OBJ_BARB, 48, 82, $78
+	anim_wait 32
+	anim_clearobjs
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $58, $2, $0
 .barrage
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 56, 80, $26
 	anim_sound 0, 1, SFX_POISON_STING
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 136, 56, $0
+	anim_obj ANIM_OBJ_MEDIUM_HORN, 60, 84, $16
 	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 44, 96, $46
 	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 66, 88, $26
 	anim_sound 0, 1, SFX_POISON_STING
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 122, 42, $0
+	anim_obj ANIM_OBJ_MEDIUM_HORN, 52, 76, $16
 	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 48, 72, $46
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 122, 44, $0
 	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 60, 100, $26
 	anim_sound 0, 1, SFX_POISON_STING
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 144, 46, $0
+	anim_obj ANIM_OBJ_MEDIUM_HORN, 66, 92, $16
 	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 40, 86, $46
 	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 70, 78, $26
 	anim_sound 0, 1, SFX_POISON_STING
+	anim_obj ANIM_OBJ_MEDIUM_HORN, 56, 96, $16
+	anim_wait 2
 	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 128, 64, $0
 	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 52, 92, $46
+	anim_sound 0, 1, SFX_POISON_STING
+	anim_obj ANIM_OBJ_MEDIUM_HORN, 48, 86, $16
 	anim_wait 2
-	anim_loop 5, .barrage
+	anim_wait 2
+	anim_loop 4, .barrage
+	anim_wait 8
 	anim_sound 0, 1, SFX_DEEP_POISON_STING
 	anim_obj ANIM_OBJ_HIT_YFIX, 132, 52, $0
 	anim_wait 18
@@ -2233,4 +2232,40 @@ BattleAnim3_SupercellSlam:
 	anim_wait 32
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
 	anim_wait 16
+	anim_ret
+
+BattleAnim3_IronTail:
+	; The user turns to steel, then its tail swings down onto the target
+	anim_1gfx ANIM_GFX_REFLECT
+	anim_obp0 $0
+	anim_sound 0, 0, SFX_RAGE
+	anim_battlergfx_2row
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $0, $0
+	anim_wait 6
+	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_METALLIC
+	anim_sound 0, 0, SFX_SHINE
+	anim_wait 8
+	anim_obj ANIM_OBJ_HARDEN, 48, 84, $0
+	anim_wait 32
+	anim_obj ANIM_OBJ_HARDEN, 48, 84, $0
+	anim_wait 64
+	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_DEFAULT
+	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
+	anim_wait 24
+	anim_incbgeffect ANIM_BG_WOBBLE_MON
+	anim_wait 1
+	; the target's feet are done being sprites, which frees their tiles for the tail
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
+	anim_wait 5
+	anim_clearobjs
+	anim_wait 1
+	anim_resetobp0
+	anim_2gfx ANIM_GFX_IRON_TAIL, ANIM_GFX_HIT
+	anim_sound 0, 0, SFX_SQUEAK
+	anim_obj ANIM_OBJ_IRON_TAIL, 98, 80, IRON_TAIL_FRAME
+	anim_wait 18
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $10, $2, $0
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 48, $0
+	anim_wait 32
 	anim_ret

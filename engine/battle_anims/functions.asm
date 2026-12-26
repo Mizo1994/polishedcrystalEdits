@@ -167,6 +167,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_IcePeakPiece
 	dw BattleAnimFunction_NeedleSwarm
 	dw BattleAnimFunction_PoisonSpray
+	dw BattleAnimFunction_Barb
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -6772,3 +6773,26 @@ BattleAnimFunction_IcePeakPiece:
 	db  0, -3
 	db -1, -1
 	db  1, -1
+
+BattleAnimFunction_Barb:
+; Slides out of the user, pointing away from it, then stays there
+; Obj Param: Direction, in multiples of $8 ($40 is added to be drawn behind the user)
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .init
+	dw .out
+	dw DoNothing
+
+.init
+	call BattleAnimFunc_RadialInit
+	ld a, BARB_FRAME
+	jmp BattleAnim_ForceFrame
+
+.out
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	cp 28
+	jmp nc, BattleAnim_IncAnonJumptableIndex
+	lb de, 6, 80
+	jmp BattleAnimFunc_RadialStep
