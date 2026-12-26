@@ -1,0 +1,6 @@
+; the default wings are pink (Meadow Pattern)
+	RGB 07, 17, 29 ; blue (Marine Pattern)
+	RGB 11, 23, 08 ; green (Garden Pattern)
+	RGB 30, 25, 05 ; yellow (Sun Pattern)
+	RGB 30, 15, 04 ; orange (High Plains Pattern)
+	RGB 20, 10, 28 ; purple (Elegant Pattern)
