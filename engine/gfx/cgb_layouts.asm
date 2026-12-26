@@ -1437,38 +1437,155 @@ _CGB_IntroPals:
 	jmp ApplyPals
 
 _CGB_IntroGenderPals:
-; the character picker (see CharacterPicker in engine/menus/intro_menu.asm):
-; BG palette 0 is the chosen character's pic, OBJ palette 0 their overworld sprite
+; the character picker (see engine/menus/character_picker.asm)
+; This doesn't apply the palettes, so that the picker can fade them in.
+
+	; BG palette 0 is the chosen character's pic
 	ld de, wBGPals1
 	call GetPlayerPicPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
 
-	ld hl, PokegearOBPals palette DEFAULT_PLAYER_OW_PAL
-	ld de, wOBPals1
-	call LoadOnePalette
+	; BG palettes 1 to 3 are the panel, tabs, and prompt bar
+	ld hl, CharacterPickerBoyPals
+	ld a, [wCharacterPickerList]
+	and a
+	jr z, .got_theme
+	ld hl, CharacterPickerGirlPals
+.got_theme
+	ld c, 3 palettes
+	call LoadPalettes
+	push hl ; the cells' background color
 
-	; with the chosen skin tone and outfit color
+	; OBJ palette 0 is the chosen character's overworld sprite,
+	; with their skin tone and outfit color
+	ld hl, wOBPals1
 	call GetPlayerCustomColors
-	jr z, .no_custom_colors
-	ldh a, [rWBK]
-	push af
-	ld a, BANK(wOBPals1)
-	ldh [rWBK], a
+	call .LoadSpritePalette
+
+	; BG palette 4 is the overworld sprites in the grid
+	pop hl
+	ld de, wBGPals1 palette PAL_PICKER_CELLS
+	ld c, 1 colors
+	call LoadPalettes
 	ld hl, wOBPals1 + 1 colors
-	call WritePlayerCustomColors
-	pop af
-	ldh [rWBK], a
-.no_custom_colors
+	ld bc, 3 colors
+	call FarCopyColorWRAM
+
+	ld a, [wCharacterPickerScreen]
+	assert PICKER_CHARACTERS == 0
+	and a
+	ret z
+	assert PICKER_SKIN_TONES == 1
+	dec a
+	jr z, .skin_tones
+	assert PICKER_OUTFITS == 2
+	dec a
+	jr z, .outfits
 
 	; the knobs of the custom color editor's red, green and blue sliders
 	ld hl, ColorSliderOBPals
 	ld de, wOBPals1 + 1 palettes
 	ld c, 3 palettes
-	call LoadPalettes
+	jmp LoadPalettes
 
-	call WipeAttrMap
-	call ApplyAttrMap
-	jmp ApplyPals
+.outfits
+	; BG palettes 4 to 7 are the outfit colors
+	ld hl, OutfitColorPresets
+	ld de, wBGPals1 palette PAL_PICKER_CELLS
+	ld c, 4 palettes
+	jmp LoadPalettes
+
+.skin_tones
+	; the OBJ palettes are the overworld sprite in each skin tone
+	call GetPlayerCustomColors
+	ld hl, wOBPals1
+	ld c, 0
+.skin_tone_loop
+	call .LoadSpritePalette
+	inc c
+	ld a, c
+	cp NUM_SKIN_TONES + 1
+	jr c, .skin_tone_loop
+	ret
+
+.LoadSpritePalette:
+; Load the overworld sprite palette with skin tone c and outfit color de
+; to hl, which is advanced to the next palette. Preserves bc and de.
+	push bc
+	push de
+	ld d, h
+	ld e, l
+	push hl
+	ld hl, PokegearOBPals palette DEFAULT_PLAYER_OW_PAL
+	call LoadOnePalette
+	pop hl
+	pop de
+	pop bc
+	push hl
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wOBPals1)
+	ldh [rWBK], a
+	inc hl
+	inc hl
+	call WritePlayerCustomColors
+	pop af
+	ldh [rWBK], a
+	pop hl
+	ld a, l
+	add 1 palettes
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+	ret
+
+MACRO character_picker_pals
+; panel, dark panel, stripes, cells (each three RGB values)
+	; panel, cursor, prompt bar, text
+	RGB \1, \2, \3
+	RGB 31, 29, 04
+	RGB 00, 00, 00
+	RGB 31, 31, 31
+	; inactive tab, stripes, text
+	RGB 00, 00, 00
+	RGB \4, \5, \6
+	RGB \7, \8, \9
+	RGB \1, \2, \3
+	; prompt bar
+	RGB 00, 00, 00
+	RGB 10, 10, 10
+	RGB 20, 20, 20
+	RGB 31, 31, 31
+	; the cells' background
+	RGB \<10>, \<11>, \<12>
+ENDM
+
+CharacterPickerBoyPals:
+	character_picker_pals 06, 13, 29, 03, 06, 17, 02, 05, 14, 20, 25, 31
+CharacterPickerGirlPals:
+	character_picker_pals 29, 08, 14, 17, 03, 08, 14, 02, 07, 31, 22, 25
+
+OutfitColorPresets:
+; the default outfit color, then Pokémon Prism's
+	table_width 2
+	dw DEFAULT_OUTFIT_COLOR
+	RGB 00, 00, 31
+	RGB 31, 15, 10
+	RGB 03, 18, 31
+	RGB 00, 31, 15
+	RGB 19, 25, 06
+	RGB 00, 16, 00
+	RGB 31, 08, 00
+	RGB 31, 00, 00
+	RGB 27, 20, 04
+	RGB 31, 13, 22
+	RGB 11, 19, 20
+	RGB 05, 17, 10
+	RGB 26, 13, 03
+	RGB 17, 05, 28
+	RGB 22, 04, 04
+	assert_table_length CUSTOM_OUTFIT_COLOR
 
 ColorSliderOBPals:
 	RGB 31, 31, 31

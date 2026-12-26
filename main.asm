@@ -14,6 +14,11 @@ INCLUDE "engine/events/hidden_power_guru.asm"
 INCLUDE "engine/events/haircut_etc.asm"
 
 
+SECTION "Character Picker", ROMX
+
+INCLUDE "engine/menus/character_picker.asm"
+
+
 SECTION "Special Events", ROMX
 
 INCLUDE "engine/events/shiny_ditto.asm"

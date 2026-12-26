@@ -2368,12 +2368,6 @@ _AskItemMoveText::
 	line "be moved to?"
 	done
 
-SECTION "Text_AreYouABoyOrAreYouAGirl", ROMX
-Text_AreYouABoyOrAreYouAGirl::
-	text "Which photo is on"
-	line "your Trainer Card?"
-	done
-
 SECTION "Text_SoThisIsYou", ROMX
 Text_SoThisIsYou::
 	text "So this is you?"
