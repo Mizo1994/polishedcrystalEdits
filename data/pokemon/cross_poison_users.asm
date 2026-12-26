@@ -20,6 +20,7 @@ CrossPoisonUsers:
 	dp SCEPTILE
 	dp LURANTIS
 	dp OBSTAGOON
+	dp KABUTO
 	dp KABUTOPS
 	dp SCYTHER
 	dp SCIZOR

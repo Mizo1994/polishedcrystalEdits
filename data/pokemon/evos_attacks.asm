@@ -4442,6 +4442,7 @@ endc
 	learnset 21, LEER ; Sand Attack → Leer
 	learnset 26, ENDURE
 	learnset 31, AQUA_JET
+	learnset 34, SPARK ; Cross Poison
 	learnset 36, MEGA_DRAIN
 	learnset 36, CEASELESS_EDGE_STONE_AXE
 	learnset 40, SCREECH ; Metal Sound → similar move
