@@ -1,4 +1,4 @@
-; The starter Poke Balls in Elm's Lab.
+; The starter Poke Balls in Elm's Lab. Oak's Lab also has the first three.
 ; The first three each offer the starters of one type, from
 ; TypeStarterMons, and the fire one also offers BonusFireStarterMon.
 ; The fourth offers NUM_EXTRA_STARTER_CHOICES Pokemon picked from
@@ -10,19 +10,29 @@
 INCLUDE "data/pokemon/extra_starters.asm"
 INCLUDE "data/pokemon/type_starters.asm"
 
+GiveOakStarter:
+; Give the chosen Pokemon like GiveExtraStarter, but as strong as Prof.Ivy's.
+	lb de, 10, SITRUS_BERRY
+	jr GiveStarter
+
 GiveExtraStarter:
-; Give the chosen Pokemon at level 5 holding an Oran Berry, like the
-; other starters. It may know an egg move. Returns givepoke's result in hScriptVar.
+; Give the chosen Pokemon at level 5 holding an Oran Berry.
+	lb de, 5, ORAN_BERRY
+	; fallthrough
+
+GiveStarter:
+; Give the chosen Pokemon at level d holding item e. It may know an egg move.
+; Returns givepoke's result in hScriptVar.
+	ld a, d
+	ld [wCurPartyLevel], a
+	ld a, e
+	ld [wCurItem], a
 	ldh a, [hScriptVar+1]
 	call ExtraStarter_GetMon
 	ld a, c
 	ld [wCurPartySpecies], a
 	ld a, b
 	ld [wCurForm], a
-	ld a, 5
-	ld [wCurPartyLevel], a
-	ld a, ORAN_BERRY
-	ld [wCurItem], a
 	ld a, POKE_BALL
 	ld [wGiftMonBall], a
 	farcall PickStarterEggMove ; sets wCurPlayerMove

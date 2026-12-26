@@ -28,15 +28,25 @@ OaksLab_MapScriptHeader:
 
 	def_object_events
 	object_event  4,  2, SPRITE_OAK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Oak, -1
-	object_event  7,  3, SPRITE_MON_ICON, SPRITEMOVEDATA_STILL, 0, EEVEE, -1, PAL_MON_WHITE_BROWN, OBJECTTYPE_SCRIPT, NO_FORM, EeveeDollScript, EVENT_DECO_EEVEE_DOLL
+	object_event  9,  3, SPRITE_MON_ICON, SPRITEMOVEDATA_STILL, 0, EEVEE, -1, PAL_MON_WHITE_BROWN, OBJECTTYPE_SCRIPT, NO_FORM, EeveeDollScript, EVENT_DECO_EEVEE_DOLL
 	object_event  1,  8, SPRITE_AROMA_LADY, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, OaksAssistant1Text, -1
 	object_event  8,  9, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, OaksAssistant2Text, -1
 	object_event  1,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_WANDER, 1, 1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, OaksAssistant3Text, -1
 	object_event  2,  1, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptext, OaksLabPokedexText, -1
+	object_event  6,  3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_RED, OBJECTTYPE_SCRIPT, 0, OaksLabFirePokeBallScript, EVENT_GOT_A_POKEMON_FROM_OAK
+	object_event  7,  3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_BLUE, OBJECTTYPE_SCRIPT, 0, OaksLabWaterPokeBallScript, EVENT_GOT_A_POKEMON_FROM_OAK
+	object_event  8,  3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_GREEN, OBJECTTYPE_SCRIPT, 0, OaksLabGrassPokeBallScript, EVENT_GOT_A_POKEMON_FROM_OAK
 
 	object_const_def
 	const OAKSLAB_OAK
 	const OAKSLAB_EEVEE_DOLL
+	const OAKSLAB_ASSISTANT1
+	const OAKSLAB_ASSISTANT2
+	const OAKSLAB_ASSISTANT3
+	const OAKSLAB_POKEDEX
+	const OAKSLAB_POKE_BALL1
+	const OAKSLAB_POKE_BALL2
+	const OAKSLAB_POKE_BALL3
 
 Oak:
 	faceplayer
@@ -53,33 +63,12 @@ Oak:
 	iftruefwd .CheckBadges
 	checkevent EVENT_GOT_A_POKEMON_FROM_IVY
 	iffalsefwd .CheckBadges
-	writetext OakLabGiveStarterText
-	promptbutton
-	waitsfx
-	checkevent EVENT_GOT_BULBASAUR_FROM_IVY
-	iftruefwd .Charmander
-	checkevent EVENT_GOT_CHARMANDER_FROM_IVY
-	iftruefwd .Squirtle
-	givepoke BULBASAUR, PLAIN_FORM, 10, SITRUS_BERRY, POKE_BALL, EGG_MOVE_CHANCE
-	iffalsefwd .PartyAndBoxFull
-	setevent EVENT_GOT_A_POKEMON_FROM_OAK
-	sjumpfwd .CheckBadges
+	; only once per visit, so that Oak can still talk about the badges
+	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	iftruefwd .CheckBadges
+	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	jumpopenedtext OakLabGiveStarterText
 
-.Charmander:
-	givepoke CHARMANDER, PLAIN_FORM, 10, SITRUS_BERRY, POKE_BALL, EGG_MOVE_CHANCE
-	iffalsefwd .PartyAndBoxFull
-	setevent EVENT_GOT_A_POKEMON_FROM_OAK
-	sjumpfwd .CheckBadges
-
-.Squirtle:
-	givepoke SQUIRTLE, PLAIN_FORM, 10, SITRUS_BERRY, POKE_BALL, EGG_MOVE_CHANCE
-	iffalsefwd .PartyAndBoxFull
-	setevent EVENT_GOT_A_POKEMON_FROM_OAK
-	sjumpfwd .CheckBadges
-
-.PartyAndBoxFull:
-	writetext OakLabPartyAndBoxFullText
-	waitbutton
 .CheckBadges:
 	checkevent EVENT_OPENED_MT_SILVER
 	iftruefwd .CheckPokedex
@@ -171,6 +160,103 @@ Oak:
 	promptbutton
 	sjump .CheckPokedex
 
+OaksLabFirePokeBallScript:
+	checkevent EVENT_GOT_A_POKEMON_FROM_OAK
+	iftrue_jumptext OakLabOneStarterText
+	checkevent EVENT_GOT_A_POKEMON_FROM_IVY
+	iffalse_jumptext OakLabPokeBallText
+	turnobject OAKSLAB_OAK, RIGHT
+	opentext
+	scall OaksLabOfferStarterScript
+	writetext OakLabFireStartersText
+	waitbutton
+.Menu:
+	setval STARTERS_FIRE
+	reanchormap
+	special ExtraStarterMenu
+	closetext
+	iffalse_jumptext OakLabDidntChooseText
+	opentext
+	writetext OakLabTakeStarterText
+	yesorno
+	iffalse .Menu
+	writetext OakLabChoseStarterText
+	promptbutton
+	waitsfx
+	special GiveOakStarter
+	iffalse_jumpopenedtext OakLabPartyAndBoxFullText
+	closetext
+	disappear OAKSLAB_POKE_BALL1 ; sets EVENT_GOT_A_POKEMON_FROM_OAK
+	end
+
+OaksLabWaterPokeBallScript:
+	checkevent EVENT_GOT_A_POKEMON_FROM_OAK
+	iftrue_jumptext OakLabOneStarterText
+	checkevent EVENT_GOT_A_POKEMON_FROM_IVY
+	iffalse_jumptext OakLabPokeBallText
+	turnobject OAKSLAB_OAK, RIGHT
+	opentext
+	scall OaksLabOfferStarterScript
+	writetext OakLabWaterStartersText
+	waitbutton
+.Menu:
+	setval STARTERS_WATER
+	reanchormap
+	special ExtraStarterMenu
+	closetext
+	iffalse_jumptext OakLabDidntChooseText
+	opentext
+	writetext OakLabTakeStarterText
+	yesorno
+	iffalse .Menu
+	writetext OakLabChoseStarterText
+	promptbutton
+	waitsfx
+	special GiveOakStarter
+	iffalse_jumpopenedtext OakLabPartyAndBoxFullText
+	closetext
+	disappear OAKSLAB_POKE_BALL2 ; sets EVENT_GOT_A_POKEMON_FROM_OAK
+	end
+
+OaksLabGrassPokeBallScript:
+	checkevent EVENT_GOT_A_POKEMON_FROM_OAK
+	iftrue_jumptext OakLabOneStarterText
+	checkevent EVENT_GOT_A_POKEMON_FROM_IVY
+	iffalse_jumptext OakLabPokeBallText
+	turnobject OAKSLAB_OAK, RIGHT
+	opentext
+	scall OaksLabOfferStarterScript
+	writetext OakLabGrassStartersText
+	waitbutton
+.Menu:
+	setval STARTERS_GRASS
+	reanchormap
+	special ExtraStarterMenu
+	closetext
+	iffalse_jumptext OakLabDidntChooseText
+	opentext
+	writetext OakLabTakeStarterText
+	yesorno
+	iffalse .Menu
+	writetext OakLabChoseStarterText
+	promptbutton
+	waitsfx
+	special GiveOakStarter
+	iffalse_jumpopenedtext OakLabPartyAndBoxFullText
+	closetext
+	disappear OAKSLAB_POKE_BALL3 ; sets EVENT_GOT_A_POKEMON_FROM_OAK
+	end
+
+OaksLabOfferStarterScript:
+; If the player goes for a Poke Ball without talking to Oak first
+	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	iftruefwd .done
+	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	writetext OakLabGiveStarterText
+	promptbutton
+.done
+	end
+
 EeveeDollScript:
 	turnobject OAKSLAB_OAK, RIGHT
 	opentext
@@ -226,15 +312,68 @@ OakLabGiveStarterText:
 	line "#mon, let me do"
 	cont "the same!"
 
-	para "You don't see this"
-	line "#mon very often"
-	cont "in Kanto or Johto."
+	para "Choose one from"
+	line "the # Balls on"
+	cont "my table!"
+	done
+
+OakLabPokeBallText:
+	text "It contains a"
+	line "#mon raised by"
+	cont "Prof.Oak."
+	done
+
+OakLabOneStarterText:
+	text "You already chose"
+	line "a #mon."
+	done
+
+OakLabFireStartersText:
+	text "Oak: That Ball is"
+	line "for fire #mon."
+
+	para "You can pick any"
+	line "one of the seven!"
+	done
+
+OakLabWaterStartersText:
+	text "Oak: That Ball is"
+	line "for water #mon."
+
+	para "You can pick any"
+	line "one of the six!"
+	done
+
+OakLabGrassStartersText:
+	text "Oak: That Ball is"
+	line "for grass #mon."
+
+	para "You can pick any"
+	line "one of the six!"
+	done
+
+OakLabTakeStarterText:
+	text "Oak: So, you want"
+	line ""
+	text_ram wStringBuffer3
+	text "?"
+	done
+
+OakLabDidntChooseText:
+	text "Oak: Take your"
+	line "time, <PLAYER>."
+	done
+
+OakLabChoseStarterText:
+	text "Oak: Good choice!"
+	line "Take good care"
+	cont "of it."
 	done
 
 OakLabPartyAndBoxFullText:
 	text "Hm, you don't have"
 	line "room for it, and"
-	line "your Box is full."
+	cont "your Box is full."
 	done
 
 OakLabDexCheckText:
