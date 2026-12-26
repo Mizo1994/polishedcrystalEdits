@@ -2333,10 +2333,10 @@ WaterBubbleAbility:
 	jmp MultiplyAndDivide
 
 PunkRockAbility:
-; 130% damage for sound moves
+; 150% damage for sound moves
 	farcall CheckUserMoveIsSound
 	ret nc
-	ln a, 13, 10 ; x1.3
+	ln a, 3, 2 ; x1.5
 	jmp MultiplyAndDivide
 
 SteelySpiritAbility:
@@ -2476,7 +2476,7 @@ SheerForceAbility:
 	jmp MultiplyAndDivide
 
 AnalyticAbility:
-; 130% damage if opponent went first
+; 150% damage if opponent went first
 	farcall GetFutureSightUser
 	ret nc
 	ld a, [wEnemyGoesFirst] ; 0 = player goes first
@@ -2485,7 +2485,7 @@ AnalyticAbility:
 	xor b ; nz if opponent went first
 	ret z
 .future_sight
-	ln a, 13, 10 ; x1.3
+	ln a, 3, 2 ; x1.5
 	jmp MultiplyAndDivide
 
 TintedLensAbility:
@@ -2525,10 +2525,10 @@ INCLUDE "data/moves/bullet_moves.asm"
 INCLUDE "data/moves/launcher_moves.asm"
 
 IronFistAbility:
-; 120% damage for punching moves
+; 150% damage for punching moves
 	call IsPunchingMove
 	ret nz
-	ln a, 6, 5 ; x1.2
+	ln a, 3, 2 ; x1.5
 	jmp MultiplyAndDivide
 
 IsPunchingMove:
@@ -2813,7 +2813,7 @@ SandForceAbility:
 	jmp MultiplyAndDivide
 
 RecklessAbility:
-; 120% damage for (Hi) Jump Kick and recoil moves except for Struggle
+; 130% damage for (Hi) Jump Kick and recoil moves except for Struggle
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	inc a ; cp STRUGGLE
@@ -2827,7 +2827,7 @@ RecklessAbility:
 	cp EFFECT_JUMP_KICK
 	ret nz
 .ok
-	ln a, 6, 5 ; x1.2
+	ln a, 13, 10 ; x1.3
 	jmp MultiplyAndDivide
 
 GutsAbility:
