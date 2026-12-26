@@ -851,23 +851,10 @@ HandleCurse:
 	ld [wNumHits], a
 	ld de, ANIM_UNDER_CURSE
 	farcall PlayBattleAnimDE_OnlyIfVisible
-	call GetFifthMaxHP
+	call GetQuarterMaxHP
 	farcall SubtractHPFromUser
 	ld hl, HurtByCurseText
 	jmp StdBattleTextbox
-
-GetFifthMaxHP:
-; output: bc = max(1, max HP / 5), assuming HP < 1280
-	call GetMaxHP
-	ld h, b
-	ld l, c
-	ld de, -5
-	lb bc, 0, -1
-.divide
-	inc c
-	add hl, de
-	jr c, .divide
-	jmp FloorBC
 
 HandleWrap:
 	call SetFastestTurn
