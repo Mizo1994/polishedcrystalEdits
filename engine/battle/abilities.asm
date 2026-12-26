@@ -31,6 +31,12 @@ UserIgnorableAbilityJumptable:
 	call GetTrueUserIgnorableAbility
 	jr AbilityJumptable
 
+RunEnemyConfusedAbilities:
+; Runs when the opponent has just been confused.
+	call SwitchTurn
+	call RunConfusedAbilities
+	call SwitchTurn
+	; fallthrough
 RunEnemyStatusHealAbilities:
 	call StackCallOpponentTurn
 RunStatusHealAbilities:
@@ -47,6 +53,7 @@ BattleEntryAbilitiesNonfainted:
 	dbw IMPOSTER, ImposterAbility
 	dbw INTIMIDATE, IntimidateAbility
 	dbw MYSTIC_PRESENCE, IntimidateAbility
+	dbw HONEY_GATHER, HoneyGatherAbility
 	dbw RESOLUTE_GUARD, ResoluteGuardAbility
 	dbw DOWNLOAD, DownloadAbility
 	dbw ANTICIPATION, AnticipationAbility
@@ -142,6 +149,31 @@ HealStatusAbility:
 	and a
 	jmp z, UpdateBattleMonInParty
 	jmp UpdateEnemyMonInParty
+
+CheckOpponentOwnTempo::
+; Own Tempo blocks Encore and Disable. Returns carry if it did. Preserves bc and de.
+	push bc
+	push de
+	call GetOpponentIgnorableAbility
+	pop de
+	pop bc
+	cp OWN_TEMPO
+	jr z, .protected
+	and a
+	ret
+
+.protected
+	; don't display anything in case we're in Cursed Body
+	ld a, [wInAbility]
+	and a
+	jr nz, .done
+	call BeginAndShowOpponentAbility
+	ld hl, DoesntAffectText
+	call StdBattleTextbox
+	call EndAbility
+.done
+	scf
+	ret
 
 OwnTempoAbility:
 	ld a, BATTLE_VARS_SUBSTATUS3
@@ -286,6 +318,17 @@ IntimidateAbility:
 
 .continue
 	call SwitchTurn
+	call EndAbility
+	farcall CheckMirrorHerb
+	farjp CheckStatHerbsAfterAbility
+
+HoneyGatherAbility:
+; Spreads sticky honey, lowering the foe's Speed by 1 stage
+	call BeginAndShowUserAbility
+	ld hl, SpreadStickyHoneyText
+	call StdBattleTextbox
+	ld b, SPEED
+	farcall ForceLowerOppStat
 	call EndAbility
 	farcall CheckMirrorHerb
 	farjp CheckStatHerbsAfterAbility
@@ -516,6 +559,40 @@ FriskAbility:
 	jmp EndAbility
 
 ScreenCleanerAbility:
+; Removes the screens of both sides and the entry hazards on the user's side
+	call .CheckHazards
+	push af
+	call .CleanScreens
+	pop af
+	jr z, .done
+	call BeginAndShowUserAbility ; does nothing if .CleanScreens showed it
+	farcall ClearUserHazards
+.done
+	jmp EndAbility
+
+.CheckHazards:
+; Returns nz if there are entry hazards on the user's side
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerSideStatus
+	ld de, wPlayerHazards
+	ld bc, wPlayerSeanceCount
+	jr z, .got_side
+	ld hl, wEnemySideStatus
+	ld de, wEnemyHazards
+	ld bc, wEnemySeanceCount
+.got_side
+	ld a, [hl]
+	and SIDE_STEALTH_ROCK
+	ret nz
+	ld a, [bc]
+	and SIDE_MYCELIUM_TRAP
+	ret nz
+	ld a, [de]
+	and HAZARDS_SPIKES | HAZARDS_TOXIC_SPIKES | HAZARDS_STICKY_WEB
+	ret
+
+.CleanScreens:
 	ld hl, wPlayerScreens
 	ld a, [wEnemyScreens]
 	or [hl]
@@ -534,7 +611,7 @@ ScreenCleanerAbility:
 	call .do_it
 	pop af
 	ldh [hBattleTurn], a
-	jmp EndAbility
+	ret
 
 .do_it
 	farcall GetTurnAndPlacePrefix
@@ -626,14 +703,22 @@ ResolveOpponentBerserk:
 	res SUBSTATUS_IN_ABILITY, [hl]
 
 	call GetOpponentIgnorableAbility
+	ld b, SP_ATTACK
 	cp BERSERK
+	jr z, .got_stat
+	ld b, SPEED
+	cp RUN_AWAY
+	jr z, .got_stat
+	ld b, ATTACK
+	cp ANGER_POINT
 	ret nz
-
+.got_stat
+	push bc
 	farcall CheckSheerForceNegation
+	pop bc
 	ret z
 
 	call SwitchTurn
-	ld b, SP_ATTACK
 	call StatUpAbility
 	jmp SwitchTurn
 
@@ -723,9 +808,45 @@ EnemyHitAbilitiesNonfainted:
 	dbw JUSTIFIED, JustifiedAbility
 	dbw RATTLED, RattledAbility
 	dbw WEAK_ARMOR, WeakArmorAbility
+	dbw ANTICIPATION, AnticipationHitAbility
+	dbw STEADFAST, SteadfastHitAbility
 EnemyHitAbilities:
 	dbw CURSED_BODY, CursedBodyAbility
 	dbw -1, -1
+
+AnticipationHitAbility:
+; The first super effective move taken since entering did half damage (see
+; EnemyAnticipationAbility). Now that it's over, don't halve another one.
+	ld a, [wTypeModifier]
+	cp EFFECTIVE + 1
+	ret c
+	ld a, BATTLE_VARS_SUBSTATUS1
+	call GetBattleVar
+	bit SUBSTATUS_ANTICIPATED, a
+	ret nz
+
+	; Halve every hit of a multi-hit move: only the last one uses this up.
+	ld a, BATTLE_VARS_SUBSTATUS3_OPP
+	call GetBattleVar
+	bit SUBSTATUS_IN_LOOP, a
+	jr z, .use_up
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wEnemyRolloutCount]
+	jr z, .got_hits_left
+	ld a, [wPlayerRolloutCount]
+.got_hits_left
+	dec a
+	ret nz
+
+.use_up
+	ld a, BATTLE_VARS_SUBSTATUS1
+	call GetBattleVarAddr
+	set SUBSTATUS_ANTICIPATED, [hl]
+	call BeginAndShowUserAbility
+	ld hl, AnticipatedHitText
+	call StdBattleTextbox
+	jmp EndAbility
 
 CursedBodyAbility:
 	call SwitchTurn
@@ -755,6 +876,7 @@ RunContactAbilities:
 
 UserContactAbilities:
 	dbw POISON_TOUCH, PoisonTouchAbility
+	dbw SUCTION_CUPS, SuctionCupsAbility
 	dbw -1, -1
 
 TargetContactAbilities:
@@ -765,13 +887,90 @@ TargetContactAbilities:
 	dbw STATIC, StaticAbility
 	dbw CUTE_CHARM, CuteCharmAbility
 	dbw TANGLING_HAIR, TanglingHairAbility
+	dbw STICKY_HOLD, TanglingHairAbility
 	dbw PERISH_BODY, PerishBodyAbility
 	dbw -1, -1
 
+SuctionCupsAbility:
+; The first contact move that hits since entering binds the foe like Wrap
+	call HasOpponentFainted
+	ret z
+	farcall CheckSubHit
+	ret nz
+	ld a, BATTLE_VARS_SUBSTATUS1
+	call GetBattleVarAddr
+	bit SUBSTATUS_SUCTION_USED, [hl]
+	ret nz
+
+	; Is the foe bound already?
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wEnemyWrapCount]
+	jr z, .got_wrap_count
+	ld a, [wPlayerWrapCount]
+.got_wrap_count
+	and a
+	ret nz
+
+	set SUBSTATUS_SUCTION_USED, [hl]
+	call BeginAndShowUserAbility
+	farcall BattleCommand_traptarget
+	jmp EndAbility
+
 CuteCharmAbility:
+; 30% chance to infatuate the attacker, and a separate 30% chance to dazzle it. Both
+; need opposite genders.
 	call HasUserFainted
 	ret z
+	call HasOpponentFainted
+	ret z
+	farcall CheckOppositeGender
+	ret c
+	ret z
+	call .infatuate
 
+	; Only works 30% of the time.
+	ld a, 10
+	call BattleRandomRange
+	cp 3
+	ret nc
+
+	; Whatever prevents confusion prevents being dazzled too.
+	call GetOpponentIgnorableAbility
+	cp OWN_TEMPO
+	ret z
+	farcall GetOpponentItem
+	ld a, b
+	cp HELD_PREVENT_CONFUSE
+	ret z
+	farcall SafeCheckSafeguard
+	ret nz
+	ld a, BATTLE_VARS_SUBSTATUS3_OPP
+	call GetBattleVarAddr
+	bit SUBSTATUS_CONFUSED, [hl]
+	ret nz
+	set SUBSTATUS_CONFUSED, [hl]
+
+	; Last 2-5 turns, like other sources.
+	call BattleRandom
+	and %11
+	add 2
+	set DAZZLED_F, a
+	ld b, a
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wEnemyConfuseCount
+	jr z, .got_count
+	ld hl, wPlayerConfuseCount
+.got_count
+	ld [hl], b
+
+	call BeginAndShowUserAbility
+	ld hl, BecameDazzledText
+	farcall FinishConfusingTargetAnim
+	jmp EndAbility
+
+.infatuate
 	; Only works 30% of the time.
 	ld a, 10
 	call BattleRandomRange
@@ -1148,6 +1347,14 @@ SpeedBoostAbility:
 	ret z
 	jr SpeedUpAbility
 
+RunConfusedAbilities:
+; Tangled Feet raises evasion by 2 stages when the user gets confused
+	call GetTrueUserIgnorableAbility
+	cp TANGLED_FEET
+	ret nz
+	ld b, $10 | EVASION
+	jr StatUpAbility
+
 CompetitiveAbility:
 	ld b, $10 | SP_ATTACK
 	jr StatUpAbility
@@ -1203,12 +1410,17 @@ RattledAbility:
 	; only for bug-, dark or ghost type moves
 	ld a, c
 	cp BUG
-	jr z, .ok
+	jr z, SpeedUpAbility
 	cp DARK
-	jr z, .ok
+	jr z, SpeedUpAbility
 	cp GHOST
 	ret nz
-.ok
+	jr SpeedUpAbility
+SteadfastHitAbility:
+	; only for super effective moves
+	ld a, [wTypeModifier]
+	cp EFFECTIVE + 1
+	ret c
 	; fallthrough
 MotorDriveAbility:
 SteadfastAbility:
@@ -1355,6 +1567,7 @@ ApplyAccuracyAbilities:
 
 UserAccuracyAbilities:
 	dbw COMPOUND_EYES, CompoundEyesAbility
+	dbw KEEN_EYE, KeenEyeAbility
 	dbw HUSTLE, HustleAccuracyAbility
 	dbw -1, -1
 
@@ -1362,7 +1575,6 @@ TargetAccuracyAbilities:
 	; note that Wonder Skin needs to be checked separately, because
 	; by the time this callback runs, base accuracy has already been
 	; accounted for.
-	dbw TANGLED_FEET, TangledFeetAbility
 	dbw SAND_VEIL, SandVeilAbility
 	dbw SNOW_CLOAK, SnowCloakAbility
 	dbw -1, -1
@@ -1372,19 +1584,15 @@ CompoundEyesAbility:
 	ln a, 13, 10 ; x1.3
 	jmp MultiplyAndDivide
 
+KeenEyeAbility:
+; Increase accuracy by 20%
+	ln a, 6, 5 ; x1.2
+	jmp MultiplyAndDivide
+
 HustleAccuracyAbility:
 ; Decrease accuracy for physical attacks by 20%
 	ln a, 4, 5 ; 4/5 = 80%
 	jmp ApplyPhysicalAttackDamageMod
-
-TangledFeetAbility:
-; Double evasion if confused
-	ld a, BATTLE_VARS_SUBSTATUS3_OPP
-	call GetBattleVar
-	bit SUBSTATUS_CONFUSED, a
-	ret z
-	ln a, 1, 2 ; x0.5
-	jmp MultiplyAndDivide
 
 WonderSkinAbility:
 ; Set move accuracy to 50% if it's a status move
@@ -1472,7 +1680,9 @@ WeatherRecoveryAbility:
 	call GetTrueUserIgnorableAbility
 	cp DRY_SKIN
 	jr z, .eighth_max_hp
-	call GetSixteenthMaxHP
+	; Rain Dish and Ice Body restore 1/12
+	call GetSixthMaxHP
+	call HalveBC
 	jr .restore
 .eighth_max_hp
 	call GetEighthMaxHP
@@ -1481,6 +1691,38 @@ WeatherRecoveryAbility:
 	ld hl, RegainedHealthText
 	call StdBattleTextbox
 	jmp EndAbility
+
+HydrationHealAbility:
+; Water-type attacks restore 1/8 of the damage they did, like Shell Bell
+	call HasUserFainted
+	ret z
+	call GetTrueUserIgnorableAbility
+	cp HYDRATION
+	ret nz
+	farcall GetFutureSightUser
+	ret nc
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp WATER
+	ret nz
+	farcall CheckFullHP
+	ret z
+
+	; Was any damage done?
+	ld a, [wDamageTaken]
+	and $f
+	ld b, a
+	ld a, [wDamageTaken + 1]
+	ld c, a
+	or b
+	ret z
+	push bc
+	call BeginAndShowUserAbility
+	pop bc
+	call HalveBC
+	call HalveBC
+	call HalveBC
+	jr WeatherRecoveryAbility.restore
 
 ProteanAbility:
 ; Changes the user into the type of the move it's using. Called right after
@@ -1533,6 +1775,13 @@ ProteanAbility:
 	call StdBattleTextbox
 	jmp EndAbility
 
+GluttonyAbility:
+; Works like Sustainability once the user has eaten a Berry, until it leaves the field
+	ld a, BATTLE_VARS_CUD_CHEW_BERRY
+	call GetBattleVar
+	and a
+	ret z
+	; fallthrough
 SustainabilityAbility:
 ; Restores 1/16 of max HP at the end of every turn. This is separate from
 ; HandleLeftovers, so it stacks with Leftovers and Black Sludge.
@@ -1540,7 +1789,7 @@ SustainabilityAbility:
 	ret z
 	call BeginAndShowUserAbility
 	call GetSixteenthMaxHP
-	jr WeatherRecoveryAbility.restore
+	jmp WeatherRecoveryAbility.restore
 
 EndturnAbilitiesA:
 	ld hl, EndturnAbilityTableA
@@ -1563,6 +1812,8 @@ EndturnAbilityTableA:
 	dbw SHED_SKIN, ShedSkinAbility
 	dbw HYDRATION, HydrationAbility
 	dbw SUSTAINABILITY, SustainabilityAbility
+	dbw WATER_VEIL, SustainabilityAbility
+	dbw GLUTTONY, GluttonyAbility
 	dbw -1, -1
 
 EndturnAbilityTableB:
@@ -1572,6 +1823,7 @@ EndturnAbilityTableB:
 	dbw PICKUP, PickupAbility
 	dbw SPEED_BOOST, SpeedBoostAbility
 	dbw BAD_DREAMS, BadDreamsAbility
+	dbw STENCH, StenchAbility
 	dbw -1, -1
 
 CudChewAbility:
@@ -1838,6 +2090,24 @@ MoodyAbility:
 	farcall CheckMirrorHerb
 	farjp CheckStatHerbsAfterAbility
 
+StenchAbility:
+; Inflict 1/16th of Max HP damage to the foe. Its flinch chance is handled elsewhere.
+	call HasOpponentFainted
+	ret z
+
+	call GetOpponentIgnorableAbility
+	cp MAGIC_GUARD
+	ret z
+
+	call BeginAndShowUserAbility
+	call SwitchTurn
+	call GetSixteenthMaxHP
+	farcall SubtractHPFromUser
+	ld hl, IsHurtText
+	call StdBattleTextbox
+	call SwitchTurn
+	jmp EndAbility
+
 BadDreamsAbility:
 ; Inflict 1/8th of Max HP damage to sleeping foes.
 	ld a, BATTLE_VARS_STATUS_OPP
@@ -1872,6 +2142,7 @@ OffensiveDamageAbilities_AfterTypeMatchup:
 DefensiveDamageAbilities_AfterTypeMatchup:
 	dbw SOLID_ROCK, EnemySolidRockAbility
 	dbw FILTER, EnemyFilterAbility
+	dbw ANTICIPATION, EnemyAnticipationAbility
 	dbw -1, -1
 
 ApplyDamageAbilities:
@@ -1939,9 +2210,15 @@ OffensiveDamageAbilities:
 	dbw GORILLA_TACTICS, GorillaTacticsAbility
 	dbw STEELY_SPIRIT, SteelySpiritAbility
 	dbw SHARPNESS, SharpnessAbility
+	dbw HYPER_CUTTER, HyperCutterAbility
 	dbw STRONG_JAW, StrongJawAbility
 	dbw PUNK_ROCK, PunkRockAbility
 	dbw SUPREME_OVERLORD, SupremeOverlordAbility
+	dbw FRISK, FriskDamageAbility
+	dbw IMMUNITY, ImmunityDamageAbility
+	dbw PASTEL_VEIL, PastelVeilDamageAbility
+	dbw LIQUID_OOZE, LiquidOozeDamageAbility
+	dbw MAGNET_PULL, MagnetPullDamageAbility
 	dbw -1, -1
 
 DefensiveDamageAbilities:
@@ -1953,6 +2230,13 @@ DefensiveDamageAbilities:
 	dbw FLUFFY, EnemyFluffyAbility
 	dbw ICE_SCALES, EnemyIceScalesAbility
 	dbw WATER_BUBBLE, EnemyWaterBubbleAbility
+	dbw DAMP, EnemyDampAbility
+	dbw MAGMA_ARMOR, EnemyMagmaArmorAbility
+	dbw BIG_PECKS, EnemyBigPecksAbility
+	dbw JUSTIFIED, EnemyJustifiedAbility
+	dbw PRESSURE, EnemyPressureAbility
+	dbw LEAF_GUARD, EnemyLeafGuardAbility
+	dbw OVERCOAT, EnemyOvercoatAbility
 	dbw PUNK_ROCK, EnemyPunkRockAbility
 	dbw -1, -1
 
@@ -1987,12 +2271,17 @@ TorrentAbility:
 SwarmAbility:
 	ld b, BUG
 PinchAbility:
-; 150% damage if the user is in a pinch (1/3HP or less) for given type
+; 110% damage for given type, or 150% if the user is in a pinch (1/3HP or less)
 	push bc
 	call CheckPinch
 	pop bc
 	jr z, TypeDependentAbility
-	ret
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp b
+	ret nz
+	ln a, 11, 10 ; x1.1
+	jmp MultiplyAndDivide
 
 FightingSpiritAbility:
 	ld b, FIGHTING
@@ -2044,10 +2333,10 @@ WaterBubbleAbility:
 	jmp MultiplyAndDivide
 
 PunkRockAbility:
-; 130% damage for sound moves
+; 150% damage for sound moves
 	farcall CheckUserMoveIsSound
 	ret nc
-	ln a, 13, 10 ; x1.3
+	ln a, 3, 2 ; x1.5
 	jmp MultiplyAndDivide
 
 SteelySpiritAbility:
@@ -2059,6 +2348,61 @@ TypeDependentAbility:
 	cp b
 	ret nz
 	ln a, 3, 2 ; x1.5
+	jmp MultiplyAndDivide
+
+ImmunityDamageAbility:
+; 120% damage against Poison-type targets
+	push bc
+	push de
+	ld a, POISON
+	call CheckIfTargetIsSomeType
+	pop de
+	pop bc
+	ret nz
+	ln a, 6, 5 ; x1.2
+	jmp MultiplyAndDivide
+
+PastelVeilDamageAbility:
+; 120% damage for Fairy-type moves
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp FAIRY
+	ret nz
+	ln a, 6, 5 ; x1.2
+	jmp MultiplyAndDivide
+
+LiquidOozeDamageAbility:
+; 120% damage for Poison-type moves
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp POISON
+	ret nz
+	ln a, 6, 5 ; x1.2
+	jmp MultiplyAndDivide
+
+MagnetPullDamageAbility:
+; 120% damage for Steel and Electric-type moves
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp STEEL
+	jr z, .ok
+	cp ELECTRIC
+	ret nz
+.ok
+	ln a, 6, 5 ; x1.2
+	jmp MultiplyAndDivide
+
+FriskDamageAbility:
+; 120% damage if the target is holding an item
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wEnemyMonItem]
+	jr z, .got_item
+	ld a, [wBattleMonItem]
+.got_item
+	and a
+	ret z
+	ln a, 6, 5 ; x1.2
 	jmp MultiplyAndDivide
 
 SupremeOverlordAbility:
@@ -2117,13 +2461,11 @@ CountUserFaintedAllies:
 	ret
 
 RivalryAbility:
-; 100% damage if either mon is genderless, 125% if same gender, 75% if opposite
+; 150% damage if both mons are the same gender
 	farcall CheckOppositeGender
 	ret c
-	ln a, 5, 4 ; x1.25
-	jr z, .apply_damage_mod
-	ln a, 3, 4 ; x0.75
-.apply_damage_mod
+	ret nz
+	ln a, 3, 2 ; x1.5
 	jmp MultiplyAndDivide
 
 SheerForceAbility:
@@ -2134,7 +2476,7 @@ SheerForceAbility:
 	jmp MultiplyAndDivide
 
 AnalyticAbility:
-; 130% damage if opponent went first
+; 150% damage if opponent went first
 	farcall GetFutureSightUser
 	ret nc
 	ld a, [wEnemyGoesFirst] ; 0 = player goes first
@@ -2143,7 +2485,7 @@ AnalyticAbility:
 	xor b ; nz if opponent went first
 	ret z
 .future_sight
-	ln a, 13, 10 ; x1.3
+	ln a, 3, 2 ; x1.5
 	jmp MultiplyAndDivide
 
 TintedLensAbility:
@@ -2183,10 +2525,10 @@ INCLUDE "data/moves/bullet_moves.asm"
 INCLUDE "data/moves/launcher_moves.asm"
 
 IronFistAbility:
-; 120% damage for punching moves
+; 150% damage for punching moves
 	call IsPunchingMove
 	ret nz
-	ln a, 6, 5 ; x1.2
+	ln a, 3, 2 ; x1.5
 	jmp MultiplyAndDivide
 
 IsPunchingMove:
@@ -2290,7 +2632,21 @@ IsPunchingMove:
 INCLUDE "data/moves/punching_moves.asm"
 
 SharpnessAbility:
-; 150% damage for slicing moves (and Leech Life's slot for BitterBladeUsers,
+; 150% damage for slicing moves
+	call IsSlicingMove
+	ret nc
+	ln a, 3, 2 ; x1.5
+	jmp MultiplyAndDivide
+
+HyperCutterAbility:
+; 130% damage for slicing moves
+	call IsSlicingMove
+	ret nc
+	ln a, 13, 10 ; x1.3
+	jmp MultiplyAndDivide
+
+IsSlicingMove:
+; Carry if the used move is a slicing move (or Leech Life's slot for BitterBladeUsers,
 ; Stomp's for DireClawUsers, Crabhammer's for AquaCutterUsers, Acid's for
 ; AirCutterUsers, Drill Peck's for LeafBladeUsers, Rage's for
 ; KowtowCleaveUsers, VikingCleaveUsers and SacredSwordUsers, Super Fang's for SolarBladeUsers)
@@ -2326,49 +2682,53 @@ SharpnessAbility:
 	farcall CheckSpeciesInList
 	pop de
 	pop bc
-	ret nc
-.boost
-	ln a, 3, 2 ; x1.5
-	jmp MultiplyAndDivide
+	ret
+
+.yes
+	scf
+	ret
+
+.no
+	and a
+	ret
 
 .rage
 ; Kowtow Cleave, VikingCleave and Sacred Sword are slicing moves, Rage and Darkest Lariat aren't
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_ALWAYS_HIT
-	jr z, .boost
+	jr z, .yes
 	cp EFFECT_VIKING_CLEAVE
-	jr z, .boost
+	jr z, .yes
 	ld hl, SacredSwordUsers
 	jr .check_users
 
 .slicing_list
 	farcall CheckUserMoveIsPartnerMove ; Baddy Bad
-	ret c
+	jr c, .no
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_FOCUS_PUNCH ; shares Ceaseless Edge's slot
-	ret z
+	jr z, .no
 	cp EFFECT_BRICK_BREAK ; Psychic Fangs shares Psycho Cut's slot
-	ret z
+	jr z, .no
 	cp EFFECT_MULTI_HIT ; Scale Shot shares Razor Leaf's slot
-	ret z
+	jr z, .no
 	ld hl, SlicingMoves
 	; Cross Poison (Spark's slot for CrossPoisonUsers) is a slicing move: check it as
 	; Slash
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	cp SPARK
-	jr nz, .slicing_boost
-	farcall CheckUserIsCrossPoisonUser
-	ret nc
-	jr ApplyMoveBoost
-.slicing_boost
-	ln b, 3, 2 ; x1.5
-	jr MoveBoostAbility
+	jr nz, .check_list
+	farjp CheckUserIsCrossPoisonUser
+.check_list
+	push bc
+	call IsInByteArray
+	pop bc
+	ret
 
 INCLUDE "data/moves/slicing_moves.asm"
-
 
 MoveBoostAbility:
 	ld a, BATTLE_VARS_MOVE
@@ -2377,7 +2737,6 @@ MoveBoostAbility:
 	call IsInByteArray
 	pop bc
 	ret nc
-ApplyMoveBoost:
 	ld a, b
 	jmp MultiplyAndDivide
 
@@ -2454,7 +2813,7 @@ SandForceAbility:
 	jmp MultiplyAndDivide
 
 RecklessAbility:
-; 120% damage for (Hi) Jump Kick and recoil moves except for Struggle
+; 130% damage for (Hi) Jump Kick and recoil moves except for Struggle
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	inc a ; cp STRUGGLE
@@ -2463,10 +2822,12 @@ RecklessAbility:
 	call GetBattleVar
 	cp EFFECT_RECOIL_HIT
 	jr z, .ok
+	cp EFFECT_FLARE_BLITZ ; also Volt Tackle and Wave Crash
+	jr z, .ok
 	cp EFFECT_JUMP_KICK
 	ret nz
 .ok
-	ln a, 6, 5 ; x1.2
+	ln a, 13, 10 ; x1.3
 	jmp MultiplyAndDivide
 
 GutsAbility:
@@ -2541,6 +2902,18 @@ EnemyFilterAbility:
 	ln a, 3, 4 ; x0.75
 	jmp MultiplyAndDivide
 
+EnemyAnticipationAbility:
+; 50% damage for the first super effective move taken since entering
+	ld a, [wTypeModifier]
+	cp EFFECTIVE + 1
+	ret c
+	ld a, BATTLE_VARS_SUBSTATUS1_OPP
+	call GetBattleVar
+	bit SUBSTATUS_ANTICIPATED, a
+	ret nz
+	ln a, 1, 2 ; x0.5
+	jmp MultiplyAndDivide
+
 EnemyThickFatAbility:
 ; 50% damage for Fire and Ice-type moves
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -2551,6 +2924,67 @@ EnemyThickFatAbility:
 	ret nz
 .ok
 	ln a, 1, 2 ; x0.5
+	jmp MultiplyAndDivide
+
+EnemyDampAbility:
+; 67% damage from Fire-type moves
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp FIRE
+	ret nz
+	ln a, 2, 3 ; x0.67
+	jmp MultiplyAndDivide
+
+EnemyMagmaArmorAbility:
+; 50% damage from Water and Ice-type moves
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp WATER
+	jr z, .ok
+	cp ICE
+	ret nz
+.ok
+	ln a, 1, 2 ; x0.5
+	jmp MultiplyAndDivide
+
+EnemyLeafGuardAbility:
+; 75% damage in sun
+	call GetWeatherAfterOpponentUmbrella
+	cp WEATHER_SUN
+	ret nz
+	ln a, 3, 4 ; x0.75
+	jmp MultiplyAndDivide
+
+EnemyOvercoatAbility:
+; 80% damage from special moves
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVar
+	cp SPECIAL
+	ret nz
+	ln a, 4, 5 ; x0.8
+	jmp MultiplyAndDivide
+
+EnemyPressureAbility:
+; 90% damage from all moves
+	ln a, 9, 10 ; x0.9
+	jmp MultiplyAndDivide
+
+EnemyJustifiedAbility:
+; 50% damage from Dark-type moves
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp DARK
+	ret nz
+	ln a, 1, 2 ; x0.5
+	jmp MultiplyAndDivide
+
+EnemyBigPecksAbility:
+; 80% damage from physical moves
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVar
+	cp PHYSICAL
+	ret nz
+	ln a, 4, 5 ; x0.8
 	jmp MultiplyAndDivide
 
 EnemyWaterBubbleAbility:
@@ -2942,32 +3376,25 @@ RunPostBattleAbilities::
 	cp HONEY_GATHER
 	ret nz
 
-	; Honey Gather gives a (Level + 9 / 2) chance floored to nearest 5%.
-	; 5% at 1-10, 10% at 11-20, etc up to 50% at 91-100.
-
-	; Get a random value between 1-20.
-	ld a, 20
-	call BattleRandomRange
-	inc a ; BattleRandomRange returns 0-19.
-	ld c, a
-
-	; Get battler level.
+	; Honey Gather gives a (20 + level / 2)% chance: 20% at level 1, up to 70%
+	; at level 100.
 	ld a, MON_LEVEL
 	call GetPartyParamLocationAndValue
-	add 9
-
-	; If level + 9 / random(1-20) is 10+, we passed the check.
-	call SimpleDivide
-	ld a, b
-	cp 11
-	ret c
+	srl a
+	add 20
+	ld b, a
+	ld a, 100
+	call BattleRandomRange
+	cp b
+	ret nc
 
 	; We got honey.
 	lb bc, HONEY_GATHER, SWEET_HONEY
 	jr .GotItemAfterBattle
 
 .Pickup:
-	ld a, 10
+	; 25% chance
+	ld a, 4
 	call BattleRandomRange
 	and a
 	ret nz

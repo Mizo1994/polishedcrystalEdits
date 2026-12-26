@@ -51,7 +51,9 @@ _BattleCommand_taunt:
 	call GetOpponentIgnorableAbility
 	pop hl
 	cp OBLIVIOUS
-	jr z, .oblivious
+	jr z, .ability_immune
+	cp OWN_TEMPO
+	jr z, .ability_immune
 	; a = 1 if the target already moved this turn
 	ld a, [wEnemyGoesFirst]
 	ld b, a
@@ -65,7 +67,7 @@ _BattleCommand_taunt:
 	call StdBattleTextbox
 	farjp CheckOpponentMentalHerb
 
-.oblivious
+.ability_immune
 	farcall BeginAndShowOpponentAbility
 	ld hl, DoesntAffectText
 	call StdBattleTextbox

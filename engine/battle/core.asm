@@ -309,7 +309,8 @@ HandleBerserkGene:
 	call SwitchTurn
 	ld hl, BecameConfusedText
 	call StdBattleTextbox
-	jmp SwitchTurn
+	call SwitchTurn
+	farjp RunConfusedAbilities
 
 CheckOpponentForfeit:
 	ld a, [wLinkMode]
@@ -1300,10 +1301,12 @@ endr
 
 .reset_used_moves_done
 	; for non-baton pass, just reset everything
-	; (Foresight wears off even with Baton Pass)
+	; (Foresight wears off even with Baton Pass, and so do the previous
+	; Pokemon's Unburden, Anticipation and Suction Cups)
 	ld a, BATTLE_VARS_SUBSTATUS1
 	call GetBattleVarAddr
 	res SUBSTATUS_IDENTIFIED, [hl]
+	res SUBSTATUS_UNBURDEN, [hl]
 	ld a, [wDeferredSwitch]
 	bit SWITCH_BATON_PASS, a
 	jr nz, .volatile_done
@@ -1877,6 +1880,10 @@ DealDamageToOpponent:
 	set TURNFLAG_TOOK_DAMAGE_F, [hl]
 	call GetOpponentIgnorableAbility
 	cp BERSERK
+	jr z, .berserk
+	cp RUN_AWAY ; works like Berserk, but raises Speed
+	jr z, .berserk
+	cp ANGER_POINT ; same, but raises Attack
 	jr z, .berserk
 	call SwitchTurn
 	call SubtractHPFromUser
@@ -3615,6 +3622,11 @@ SpikesDamage_GotAbility:
 .StickyWeb:
 	ld a, [hl]
 	and HAZARDS_STICKY_WEB
+	ret z
+
+	; Limber can't be slowed
+	call GetTrueUserIgnorableAbility
+	cp LIMBER
 	ret z
 
 	ld b, SPEED

@@ -197,8 +197,8 @@ NoAbilityDescription:
 	done
 
 StenchDescription:
-	text "May cause the foe"
-	next "to flinch."
+	text "Foes lose HP each"
+	next "turn or may flinch"
 	done
 
 DrizzleDescription:
@@ -223,13 +223,13 @@ SturdyDescription:
 	done
 
 DampDescription:
-	text "Prevents self-"
-	next "destructing moves."
+	text "Weakens Fire. No"
+	next "exploding moves."
 	done
 
 LimberDescription:
-	text "Protects from"
-	next "paralysis."
+	text "Can't be paralyzed"
+	next "or slowed by foes."
 	done
 
 SandVeilDescription:
@@ -253,8 +253,8 @@ WaterAbsorbDescription:
 	done
 
 ObliviousDescription:
-	text "Prevents it from"
-	next "being infatuated."
+	text "Stops Attract and"
+	next "Atk, Sp.Atk drops."
 	done
 
 CloudNineDescription:
@@ -274,9 +274,13 @@ VitalSpiritDescription:
 	done
 
 ImmunityDescription:
+	text "No poison. Hits"
+	next "Poison types hard."
+	done
+
 PastelVeilDescription:
-	text "Prevents it from"
-	next "getting poisoned."
+	text "Prevents poison."
+	next "Ups Fairy moves."
 	done
 
 FlashFireDescription:
@@ -290,13 +294,13 @@ ShieldDustDescription:
 	done
 
 OwnTempoDescription:
-	text "Prevents it from"
-	next "becoming confused."
+	text "Stops confusion,"
+	next "Taunt and Encore."
 	done
 
 SuctionCupsDescription:
-	text "Negates forced"
-	next "switch-outs."
+	text "First contact move"
+	next "binds. Holds firm."
 	done
 
 IntimidateDescription:
@@ -381,18 +385,18 @@ InnerFocusDescription:
 	done
 
 MagmaArmorDescription:
-	text "Prevents it from"
-	next "becoming frozen."
+	text "Resists Water, Ice"
+	next "and freezing."
 	done
 
 WaterVeilDescription:
-	text "Prevents it from"
-	next "getting a burn."
+	text "Stops burns, and"
+	next "heals each turn."
 	done
 
 MagnetPullDescription:
-	text "Prevents escape by"
-	next "Steel-type foes."
+	text "Ups Electric/Steel"
+	next "Traps Steel foes."
 	done
 
 SoundproofDescription:
@@ -411,8 +415,8 @@ SandStreamDescription:
 	done
 
 PressureDescription:
-	text "Raises the foe's"
-	next "PP usage."
+	text "Softens foe's hits"
+	next "and drains more PP"
 	done
 
 ThickFatDescription:
@@ -431,18 +435,18 @@ FlameBodyDescription:
 	done
 
 RunAwayDescription:
-	text "Sure getaway from"
-	next "wild #mon."
+	text "Sure getaway. Ups"
+	next "Speed at half HP."
 	done
 
 KeenEyeDescription:
-	text "Prevents foes from"
-	next "lowering accuracy."
+	text "Ups accuracy and"
+	next "ignores evasion."
 	done
 
 HyperCutterDescription:
-	text "Prevents foes from"
-	next "lowering Attack."
+	text "Ups cutting moves."
+	next "Keeps its Attack."
 	done
 
 PickupDescription:
@@ -456,13 +460,13 @@ HustleDescription:
 	done
 
 CuteCharmDescription:
-	text "Contact may cause"
-	next "infatuation."
+	text "Touch may charm or"
+	next "dazzle opp. gender"
 	done
 
 StickyHoldDescription:
-	text "Protects it from"
-	next "item theft."
+	text "Keeps its item."
+	next "Touch slows foes."
 	done
 
 ShedSkinDescription:
@@ -481,28 +485,28 @@ MarvelScaleDescription:
 	done
 
 LiquidOozeDescription:
-	text "Damages foes using"
-	next "draining moves."
+	text "Ups Poison moves."
+	next "Draining it hurts."
 	done
 
 OvergrowDescription:
 	text "Boosts Grass moves"
-	next "in a pinch."
+	next "more in a pinch."
 	done
 
 BlazeDescription:
 	text "Boosts Fire moves"
-	next "in a pinch."
+	next "more in a pinch."
 	done
 
 TorrentDescription:
 	text "Boosts Water moves"
-	next "in a pinch."
+	next "more in a pinch."
 	done
 
 SwarmDescription:
 	text "Boosts Bug moves"
-	next "in a pinch."
+	next "more in a pinch."
 	done
 
 RockHeadDescription:
@@ -521,8 +525,8 @@ ArenaTrapDescription:
 	done
 
 TangledFeetDescription:
-	text "Boosts evasion if"
-	next "it is confused."
+	text "Confusion sharply"
+	next "boosts evasion."
 	done
 
 MotorDriveDescription:
@@ -531,13 +535,13 @@ MotorDriveDescription:
 	done
 
 RivalryDescription:
-	text "Boosts damage to"
-	next "same-gender foes."
+	text "Hits foes of the"
+	next "same gender hard."
 	done
 
 SteadfastDescription:
-	text "Boosts Speed when"
-	next "it flinches."
+	text "Flinches and weak"
+	next "hits boost Speed."
 	done
 
 SnowCloakDescription:
@@ -546,13 +550,13 @@ SnowCloakDescription:
 	done
 
 GluttonyDescription:
-	text "Encourages early"
-	next "Berry use."
+	text "Eats Berries soon,"
+	next "then slowly heals."
 	done
 
 AngerPointDescription:
-	text "Maxes Attack after"
-	next "a critical hit."
+	text "Boosts Attack at"
+	next "half HP or on crit"
 	done
 
 UnburdenDescription:
@@ -591,8 +595,8 @@ SkillLinkDescription:
 	done
 
 HydrationDescription:
-	text "Heals status"
-	next "problems in rain."
+	text "Water moves heal."
+	next "Rain cures status."
 	done
 
 SolarPowerDescription:
@@ -626,8 +630,8 @@ TechnicianDescription:
 	done
 
 LeafGuardDescription:
-	text "Prevents status"
-	next "problems in sun."
+	text "In sun, takes less"
+	next "dmg and no status."
 	done
 
 MoldBreakerDescription:
@@ -646,8 +650,8 @@ AftermathDescription:
 	done
 
 AnticipationDescription:
-	text "Senses the foe's"
-	next "dangerous moves."
+	text "Halves the first"
+	next "super eff. hit."
 	done
 
 ForewarnDescription:
@@ -687,17 +691,13 @@ SnowWarningDescription:
 	done
 
 HoneyGatherDescription:
-	text "The #mon may"
-if DEF(FAITHFUL)
-	next "gather Honey."
-else
-	next "find Sweet Honey."
-endc
+	text "Sticky honey slows"
+	next "foes. Finds honey."
 	done
 
 FriskDescription:
-	text "Checks the foe's"
-	next "held item."
+	text "Hits foes holding"
+	next "items harder."
 	done
 
 RecklessDescription:
@@ -726,8 +726,8 @@ ContraryDescription:
 	done
 
 UnnerveDescription:
-	text "Prevents foes from"
-	next "eating Berries."
+	text "Foes can't eat"
+	next "Berry or Leftovers"
 	done
 
 DefiantDescription:
@@ -766,8 +766,8 @@ MoodyDescription:
 	done
 
 OvercoatDescription:
-	text "Protects it from"
-	next "weather damage."
+	text "Blocks weather and"
+	next "softens Sp. hits."
 	done
 
 PoisonTouchDescription:
@@ -781,8 +781,8 @@ RegeneratorDescription:
 	done
 
 BigPecksDescription:
-	text "Prevents foes from"
-	next "lowering Defense."
+	text "Resists physical"
+	next "hits. Keeps Def."
 	done
 
 SandRushDescription:
@@ -816,8 +816,8 @@ MoxieDescription:
 	done
 
 JustifiedDescription:
-	text "Boosts Attack when"
-	next "hit by Dark moves."
+	text "Resists Dark moves"
+	next "which boost Attack"
 	done
 
 RattledDescription:
@@ -946,8 +946,8 @@ PerishBodyDescription:
 	done
 
 ScreenCleanerDescription:
-	text "Removes screens"
-	next "when switched in."
+	text "Clears screens and"
+	next "its side's hazards"
 	done
 
 CudChewDescription:

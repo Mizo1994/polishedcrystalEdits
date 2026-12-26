@@ -109,7 +109,7 @@ AbilityFlags:
 	abilflag MOLD_BREAKER
 	abilflag SUPER_LUCK
 	abilflag AFTERMATH
-	abilflag ANTICIPATION
+	abilflag ANTICIPATION, IGNORABLE
 	abilflag FOREWARN
 	abilflag UNAWARE, IGNORABLE
 	abilflag TINTED_LENS
@@ -143,7 +143,7 @@ AbilityFlags:
 	abilflag IMPOSTER, NO_COPY, NO_TRACE ; can swap, but won't trigger
 	abilflag INFILTRATOR
 	abilflag MOXIE
-	abilflag JUSTIFIED
+	abilflag JUSTIFIED, IGNORABLE
 	abilflag RATTLED
 	abilflag MAGIC_BOUNCE, IGNORABLE
 	abilflag SAP_SIPPER, IGNORABLE

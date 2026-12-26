@@ -1971,6 +1971,13 @@ NotifyNeutralizingGas:
 	line "filled the area!"
 	prompt
 
+SpreadStickyHoneyText:
+	text "<USER>"
+	line "spread sticky"
+	cont "honey on the"
+	cont "field!"
+	prompt
+
 FriskedItemText:
 	text "<USER>"
 	line "frisked its foe"
@@ -2021,6 +2028,12 @@ ShudderedText:
 ; it is on the opponent turn mostly
 	text "<TARGET>"
 	line "shuddered!"
+	prompt
+
+AnticipatedHitText:
+	text "<USER>"
+	line "saw the attack"
+	cont "coming!"
 	prompt
 
 ForewarnText:

@@ -3379,10 +3379,14 @@ GetConsumedItemVars::
 	jmp GetPartyLocation
 
 SetCudChewBerry::
-; Uses item in wCurItem to set user's cud chew Berry, if applicable
+; Uses item in wCurItem to set user's cud chew Berry, if applicable. Gluttony only
+; checks if it's set, to know if the user has eaten a Berry.
 	call GetTrueUserIgnorableAbility
 	cp CUD_CHEW
+	jr z, .ability_ok
+	cp GLUTTONY
 	ret nz
+.ability_ok
 	farcall CheckItemPocket
 	cp BERRIES
 	ret nz
@@ -3898,6 +3902,7 @@ CheckMirrorHerb:
 	ret
 
 EndMoveDamageChecks:
+	farcall HydrationHealAbility
 	call .EndMoveUserItems
 	call .EndMoveOpponentItems
 
@@ -5192,7 +5197,7 @@ BattleCommand_sleep:
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVarAddr
 
-	; 1-3 turns of sleep, rnd(0-2) + 2 since Pokémon wake up once it ticks to 0.
+	; 1-6 turns of sleep, rnd(0-5) + 2 since Pokémon wake up once it ticks to 0.
 	push hl
 	ld a, 6
 	call BattleRandomRange
@@ -6332,8 +6337,14 @@ BattleCommand_traptarget:
 	jr nz, .binding_band_done
 	set 3, [hl]
 .binding_band_done
+	; Suction Cups binds like Wrap, whatever the move was
+	ld a, [wInAbility]
+	and a
+	ld a, WRAP
+	jr nz, .got_trapping_move
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
+.got_trapping_move
 	ld [de], a
 	ld b, a
 	ld hl, .Traps
@@ -6434,7 +6445,7 @@ FinishConfusingTargetAnim:
 
 	farcall UseOpponentConfusionHealingItem
 	farcall UseOpponentHeldStatusHealingItem
-	farjp RunEnemyStatusHealAbilities
+	farjp RunEnemyConfusedAbilities
 
 Confuse_CheckSwagger_ConfuseHit:
 	ld a, BATTLE_VARS_MOVE_EFFECT
@@ -6919,12 +6930,14 @@ GetOpponentItemAfterUnnerve:
 	call StackCallOpponentTurn
 GetUserItemAfterUnnerve::
 ; Returns the effect of the user's item in bc, and its id at hl,
-; unless it's a Berry and Unnerve is in effect.
+; unless it's a Berry or Leftovers and Unnerve is in effect.
 	call GetUserItem
 	call GetOpponentIgnorableAbility
 	cp UNNERVE
 	ret nz
 	ld a, [hl]
+	cp LEFTOVERS
+	jr z, .blocked
 	push bc
 	push de
 	push hl
@@ -6934,6 +6947,7 @@ GetUserItemAfterUnnerve::
 	pop de
 	pop bc
 	ret nc
+.blocked
 	ld hl, NoItem
 	ld b, HELD_NONE
 	ret
