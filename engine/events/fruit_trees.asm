@@ -1,3 +1,6 @@
+DEF MIN_TREE_BERRIES EQU 2
+DEF MAX_TREE_BERRIES EQU 6
+
 FruitTreeScript::
 	opentext
 	farwritetext _FruitBearingTreeText
@@ -23,31 +26,18 @@ PickBerryScript:
 	ifless NUM_APRICORNS+1, PickApricornScript
 	getitemname USE_SCRIPT_VAR, STRING_BUFFER_3
 	farwritetext _HeyItsFruitText
-	callasm GetFruitTreeCount
-	setquantity
+	callasm GiveTreeBerries
+	iffalsefwd .packisfull
 	pluralize wStringBuffer3
-	ifequalfwd $1, .try_one
-	ifequalfwd $2, .try_two
-	readmem wCurFruit
-	giveitems ITEM_FROM_MEM, 3, iffalsefwd .try_two
 	promptbutton
-	farwritetext _ObtainedThreeFruitText
-	callasm .ShowBerryIcon
+	readmem wItemQuantityChangeBuffer
+	ifequalfwd 1, .one_berry
+	farwritetext _ObtainedSeveralFruitText
 	sjumpfwd .continue
-.try_two
-	readmem wCurFruit
-	giveitems ITEM_FROM_MEM, 2, iffalsefwd .try_one
-	promptbutton
-	farwritetext _ObtainedTwoFruitText
-	callasm .ShowBerryIcon
-	sjumpfwd .continue
-.try_one
-	readmem wCurFruit
-	giveitem ITEM_FROM_MEM, iffalsefwd .packisfull
-	promptbutton
+.one_berry
 	farwritetext _ObtainedOneFruitText
-	callasm .ShowBerryIcon
 .continue
+	callasm .ShowBerryIcon
 	callasm PickedFruitTree
 	specialsound
 	itemnotify
@@ -150,6 +140,28 @@ GetFruitTreeFlag:
 	call FlagAction
 	pop de
 	pop hl
+	ret
+
+GiveTreeBerries:
+; Give 2 to 6 of wCurFruit, or as many as fit in the Bag.
+; Returns the amount in wItemQuantityChangeBuffer, and success in hScriptVar.
+	ld a, [wCurFruit]
+	ld [wCurItem], a
+	ld a, MAX_TREE_BERRIES - MIN_TREE_BERRIES + 1
+	call RandomRange
+	add MIN_TREE_BERRIES
+	ld [wItemQuantityChangeBuffer], a
+.loop
+	ld hl, wNumItems
+	call ReceiveItem
+	ld a, TRUE
+	jr c, .done
+	ld hl, wItemQuantityChangeBuffer
+	dec [hl]
+	jr nz, .loop
+	xor a ; FALSE
+.done
+	ldh [hScriptVar], a
 	ret
 
 GetFruitTreeCount:

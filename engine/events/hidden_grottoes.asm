@@ -153,6 +153,41 @@ GetHiddenGrottoContents::
 	ld b, [hl]
 	ret
 
+GiveHiddenGrottoItem::
+; Give the current grotto's item, in a random amount if it has one.
+; Returns the amount in wItemQuantityChangeBuffer, and success in hScriptVar.
+	call GetHiddenGrottoContents
+	ld a, c
+	ld [wCurItem], a
+	ld hl, HiddenGrottoItemAmounts
+.loop
+	ld a, [hli]
+	cp -1
+	jr z, .one
+	cp c
+	jr z, .random
+	inc hl
+	inc hl
+	jr .loop
+.random
+	ld a, [hli]
+	ld b, a ; minimum
+	ld a, [hl]
+	call RandomRange
+	add b
+	jr .got_amount
+.one
+	ld a, 1
+.got_amount
+	ld [wItemQuantityChangeBuffer], a
+	ld hl, wNumItems
+	call ReceiveItem
+	; a = carry ? TRUE : FALSE
+	sbc a
+	and TRUE
+	ldh [hScriptVar], a
+	ret
+
 GetCurHiddenGrottoLevel::
 	ld hl, HiddenGrottoData + GROTTODATA_MONLEVEL
 	call GetHiddenGrottoDataMember

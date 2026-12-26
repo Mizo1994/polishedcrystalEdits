@@ -36,6 +36,15 @@ _ObtainedThreeFruitText::
 	text "!"
 	done
 
+SECTION "_ObtainedSeveralFruitText", ROMX
+_ObtainedSeveralFruitText::
+	text "Obtained "
+	text_decimal wItemQuantityChangeBuffer, 1, 1
+	line ""
+	text_ram wStringBuffer3
+	text "!"
+	done
+
 SECTION "_FruitPackIsFullText", ROMX
 _FruitPackIsFullText::
 	text "But the Bag is"
