@@ -57,18 +57,17 @@ ReceiveBattleItem:
 	; Are we holding an item currently?
 	ld a, [hl]
 	and a
-	ld a, c
-	jr nz, .holding_item
+	jr nz, ReceiveBattleItemInBag
 	ld [hl], c
 	scf
 	ret
 
-.holding_item
-	; If we are already holding an item, check if we have room in the bag.
-	; If we don't, abort the ability.
+ReceiveBattleItemInBag:
+; Put item c in our bag. Returns carry on success, or noncarry if it's full.
 	push hl
 	push de
 	push bc
+	ld a, c
 	ld [wCurItem], a
 	ld a, 1
 	ld [wItemQuantityChangeBuffer], a

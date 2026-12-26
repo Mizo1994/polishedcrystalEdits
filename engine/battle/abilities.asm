@@ -2975,11 +2975,8 @@ RunPostBattleAbilities::
 	ld b, PICKUP ; ability to display slideout for
 	; fallthrough
 .GotItemAfterBattle:
-	ld a, MON_ITEM
-	call GetPartyParamLocationAndValue
-
-	; Are we holding an item currently?
-	farcall ReceiveBattleItem
+	; Always put the item in the bag, even if we aren't holding one.
+	farcall ReceiveBattleItemInBag
 	ret nc
 	ld a, c
 	push de
