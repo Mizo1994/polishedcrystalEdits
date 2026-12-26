@@ -172,7 +172,7 @@ BugsyGroup:
 	tr_mon LEVEL_FROM_BADGES + 6, YANMA, FEMALE
 		tr_extra SPEED_BOOST
 		tr_evs 64 Atk
-		tr_moves FORESIGHT, QUICK_ATTACK, DOUBLE_TEAM, GUST
+		tr_moves FORESIGHT, QUICK_ATTACK, DOUBLE_TEAM, ACID ; Air Cutter
 	end_trainer
 
 	def_trainer 2, "Bugsy"
