@@ -2261,13 +2261,16 @@ GorillaTacticsAbility:
 
 OvergrowAbility:
 	ld b, GRASS
-	jr StarterPinchAbility
+	jr PinchAbility
 BlazeAbility:
 	ld b, FIRE
-	jr StarterPinchAbility
+	jr PinchAbility
 TorrentAbility:
 	ld b, WATER
-StarterPinchAbility:
+	jr PinchAbility
+SwarmAbility:
+	ld b, BUG
+PinchAbility:
 ; 110% damage for given type, or 150% if the user is in a pinch (1/3HP or less)
 	push bc
 	call CheckPinch
@@ -2279,15 +2282,6 @@ StarterPinchAbility:
 	ret nz
 	ln a, 11, 10 ; x1.1
 	jmp MultiplyAndDivide
-
-SwarmAbility:
-; 150% damage for Bug-type moves if the user is in a pinch (1/3HP or less)
-	ld b, BUG
-	push bc
-	call CheckPinch
-	pop bc
-	jr z, TypeDependentAbility
-	ret
 
 FightingSpiritAbility:
 	ld b, FIGHTING

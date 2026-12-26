@@ -506,7 +506,7 @@ TorrentDescription:
 
 SwarmDescription:
 	text "Boosts Bug moves"
-	next "in a pinch."
+	next "more in a pinch."
 	done
 
 RockHeadDescription:
