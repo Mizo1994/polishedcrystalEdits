@@ -1410,12 +1410,11 @@ RattledAbility:
 	; only for bug-, dark or ghost type moves
 	ld a, c
 	cp BUG
-	jr z, .ok
+	jr z, SpeedUpAbility
 	cp DARK
-	jr z, .ok
+	jr z, SpeedUpAbility
 	cp GHOST
 	ret nz
-.ok
 	jr SpeedUpAbility
 SteadfastHitAbility:
 	; only for super effective moves
