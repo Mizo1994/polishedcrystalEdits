@@ -536,6 +536,9 @@ WritePartyMenuTilemap:
 	ld a, ' '
 	rst ByteFill
 
+	; When the menu is redrawn after a textbox, the last row still has its colors
+	farcall WipeAttrMap
+
 	call PlacePartyNicknames
 	call PlacePartyMonStatus
 

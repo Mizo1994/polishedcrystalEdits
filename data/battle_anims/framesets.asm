@@ -1982,6 +1982,10 @@ endr
 .Frameset_MeteorSmall:
 	battleoamframe BATTLEANIMOAMSET_03,  30
 	battleoamdelete
+	db 0 ; padding, since each frame takes 3 bytes
+	; BARB_FRAME, picked by BattleAnimFunction_Barb
+	battleoamframe BATTLEANIMOAMSET_BARB, 32
+	battleoamend
 
 .Frameset_DrillRun:
 	battleoamframe BATTLEANIMOAMSET_DRILL_RUN_1,  1, B_OAM_XFLIP

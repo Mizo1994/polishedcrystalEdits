@@ -140,7 +140,11 @@ endc
 	move TELEPORT,        EFFECT_TELEPORT,            0, PSYCHIC,    -1, 20,   0, STATUS
 	move STICKY_WEB,      EFFECT_STICKY_WEB,          0, BUG,        -1, 20,   0, STATUS
 	move DRAGON_PULSE_POLLEN_PUFF,    EFFECT_NORMAL_HIT,         90, DRAGON,    100, 10,   0, SPECIAL
+if DEF(FAITHFUL)
 	move SCREECH,         EFFECT_DEFENSE_DOWN_2,      0, NORMAL,     85, 30,   0, STATUS
+else
+	move SCREECH,         EFFECT_DEFENSE_DOWN_2,      0, NORMAL,     95, 30,   0, STATUS
+endc
 	move DOUBLE_TEAM,     EFFECT_EVASION_UP,          0, NORMAL,     -1, 15,   0, STATUS
 	move FRESH_SNACK_RECOVER,         EFFECT_HEAL,                0, PSYCHIC,    -1, 10,   0, STATUS
 	move ROCK_BLAST,      EFFECT_MULTI_HIT,          25, ROCK,       95, 20,   0, PHYSICAL

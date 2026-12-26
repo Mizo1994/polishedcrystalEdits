@@ -266,49 +266,46 @@ BattleAnim3_SolarBlade:
 	anim_ret
 
 BattleAnim3_BarbBarrage:
-	; Infernal Parade's slot for Barb Barrage users: Poison Sting's needle, but countless
-	; of them, pelting the target without a break, then poison bubbles up from the wounds
+	; Infernal Parade's slot for Barb Barrage users: Poison Sting's pins burst out
+	; of the user, then 20 of them are shot at the target and poison bubbles up from it
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
-	anim_3gfx ANIM_GFX_NEEDLES, ANIM_GFX_HIT, ANIM_GFX_POISON
-	anim_sound 0, 0, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 56, 80, $26
-	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 44, 96, $46
-	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 66, 88, $26
-	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 48, 72, $46
-	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 60, 100, $26
-	anim_wait 2
+	anim_4gfx ANIM_GFX_BARBS, ANIM_GFX_HORN, ANIM_GFX_HIT, ANIM_GFX_POISON
+.burst
+	anim_sound 0, 0, SFX_POISON_STING
+	anim_obj ANIM_OBJ_BARB, 48, 78, $40
+	anim_obj ANIM_OBJ_BARB, 48, 78, $48
+	anim_obj ANIM_OBJ_BARB, 48, 78, $50
+	anim_obj ANIM_OBJ_BARB, 48, 78, $58
+	anim_obj ANIM_OBJ_BARB, 48, 78, $60
+	anim_obj ANIM_OBJ_BARB, 48, 78, $68
+	anim_obj ANIM_OBJ_BARB, 48, 78, $70
+	anim_obj ANIM_OBJ_BARB, 48, 78, $78
+	anim_wait 16
+	anim_loop 2, .burst
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $58, $2, $0
 .barrage
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 56, 80, $26
 	anim_sound 0, 1, SFX_POISON_STING
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 136, 56, $0
-	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 44, 96, $46
-	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 66, 88, $26
+	anim_obj ANIM_OBJ_NEEDLE, 60, 84, $16
+	anim_wait 4
 	anim_sound 0, 1, SFX_POISON_STING
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 122, 42, $0
+	anim_obj ANIM_OBJ_NEEDLE, 52, 76, $16
 	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 48, 72, $46
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 122, 44, $0
 	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 60, 100, $26
 	anim_sound 0, 1, SFX_POISON_STING
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 144, 46, $0
-	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 40, 86, $46
-	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 70, 78, $26
+	anim_obj ANIM_OBJ_NEEDLE, 66, 92, $16
+	anim_wait 4
 	anim_sound 0, 1, SFX_POISON_STING
+	anim_obj ANIM_OBJ_NEEDLE, 56, 96, $16
+	anim_wait 2
 	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 128, 64, $0
 	anim_wait 2
-	anim_obj ANIM_OBJ_NEEDLE_SWARM, 52, 92, $46
-	anim_wait 2
-	anim_loop 5, .barrage
+	anim_sound 0, 1, SFX_POISON_STING
+	anim_obj ANIM_OBJ_NEEDLE, 48, 86, $16
+	anim_wait 4
+	anim_loop 4, .barrage
+	anim_wait 8
 	anim_sound 0, 1, SFX_DEEP_POISON_STING
 	anim_obj ANIM_OBJ_HIT_YFIX, 132, 52, $0
 	anim_wait 18
@@ -2233,4 +2230,67 @@ BattleAnim3_SupercellSlam:
 	anim_wait 32
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
 	anim_wait 16
+	anim_ret
+
+BattleAnim3_IronTail:
+	; The user turns to steel, then cracks its tail across the target like Poison Tail
+	anim_1gfx ANIM_GFX_REFLECT
+	anim_obp0 $0
+	anim_sound 0, 0, SFX_RAGE
+	anim_battlergfx_2row
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $0, $0
+	anim_wait 6
+	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_METALLIC
+	anim_sound 0, 0, SFX_SHINE
+	anim_wait 8
+	anim_obj ANIM_OBJ_HARDEN, 48, 84, $0
+	anim_wait 32
+	anim_obj ANIM_OBJ_HARDEN, 48, 84, $0
+	anim_wait 64
+	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_DEFAULT
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_METALLIC
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_METALLIC
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_METALLIC
+	anim_2gfx ANIM_GFX_BIG_WHIP, ANIM_GFX_WHIP
+	anim_obp0 $e4 ; silver instead of white
+	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
+	anim_wait 16
+	; the tail strikes
+	anim_sound 0, 0, SFX_CUT
+	anim_obj ANIM_OBJ_PUNISHMENT, 96, 245, $0c
+	anim_wait 2
+	anim_obj ANIM_OBJ_PUNISHMENT, 96, 245, $0c
+	anim_wait 12
+	anim_sound 0, 1, SFX_VINE_WHIP
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
+	anim_obj ANIM_OBJ_VINE_WHIP2, 116, 48, $80
+	anim_wait 6
+	anim_sound 0, 1, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_VINE_WHIP1, 128, 54, $0
+	anim_wait 6
+	anim_incbgeffect ANIM_BG_WOBBLE_MON
+	anim_wait 1
+	; the sway needs the target's feet as sprites, whose tiles the impact takes over
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
+	anim_wait 5
+	anim_clearobjs
+	anim_wait 1
+	anim_resetobp0
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_ROCKS
+	; and hits as hard as Head Smash, with shards of steel for rocks
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $5, $10
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 48, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $9c
+	anim_wait 8
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 48, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $d0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $50
+	anim_wait 36
 	anim_ret
