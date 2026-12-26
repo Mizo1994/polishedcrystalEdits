@@ -31400,8 +31400,8 @@ ModelBoy8Group:
 ModelGirl8Group:
 	def_trainer_class MODEL_GIRL8
 
-ModelBoy9Group:
-	def_trainer_class MODEL_BOY9
+ModelGirl10Group:
+	def_trainer_class MODEL_GIRL10
 
 ModelGirl9Group:
 	def_trainer_class MODEL_GIRL9

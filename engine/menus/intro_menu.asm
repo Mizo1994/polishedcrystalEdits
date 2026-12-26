@@ -1138,7 +1138,6 @@ CharacterPickerBoys:
 	db PLAYER_MODEL_BOY6
 	db PLAYER_MODEL_BOY7
 	db PLAYER_MODEL_BOY8
-	db PLAYER_MODEL_BOY9
 	db PLAYER_MODEL_BOY10
 	db PLAYER_MODEL_BOY11
 	db PLAYER_MODEL_BOY12
@@ -1157,6 +1156,7 @@ CharacterPickerGirls:
 	db PLAYER_MODEL_GIRL7
 	db PLAYER_MODEL_GIRL8
 	db PLAYER_MODEL_GIRL9
+	db PLAYER_MODEL_GIRL10
 	db -1 ; end
 
 CharacterPickerNames:
@@ -1183,11 +1183,11 @@ CharacterPickerNames:
 	db "Model10@" ; PLAYER_MODEL_GIRL7
 	db "Model10@" ; PLAYER_MODEL_BOY8
 	db "Model11@" ; PLAYER_MODEL_GIRL8
-	db "Model11@" ; PLAYER_MODEL_BOY9
+	db "Model13@" ; PLAYER_MODEL_GIRL10
 	db "Model12@" ; PLAYER_MODEL_GIRL9
-	db "Model12@" ; PLAYER_MODEL_BOY10
-	db "Model13@" ; PLAYER_MODEL_BOY11
-	db "Model14@" ; PLAYER_MODEL_BOY12
+	db "Model11@" ; PLAYER_MODEL_BOY10
+	db "Model12@" ; PLAYER_MODEL_BOY11
+	db "Model13@" ; PLAYER_MODEL_BOY12
 	assert_table_length NUM_PLAYER_GENDERS
 
 DEF COLOR_LIST_ROWS EQU 9 ; visible list entries
@@ -2003,8 +2003,7 @@ Intro_PlacePlayerSprite:
 	ld a, [de]
 	inc de
 	ld [hli], a
-	ld a, [wPlayerGender]
-	player_gender_to_ow_pal ; same order as the icon palettes
+	ld a, DEFAULT_PLAYER_OW_PAL
 	ld [hli], a
 	dec c
 	jr nz, .loop

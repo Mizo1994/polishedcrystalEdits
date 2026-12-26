@@ -43,7 +43,7 @@ PlayerPackGFX:
 	fardw PackF5GFX ; KEY_ITEM
 
 ; PLAYER_MODEL_* (boys reuse Chris's bag, girls reuse Kris's)
-rept NUM_PLAYER_MODELS / 2 - 1
+rept 8
 	fardw PackM0GFX ; ITEM
 	fardw PackM1GFX ; MEDICINE
 	fardw PackM2GFX ; BALL
@@ -57,6 +57,22 @@ rept NUM_PLAYER_MODELS / 2 - 1
 	fardw PackF4GFX ; BERRIES
 	fardw PackF5GFX ; KEY_ITEM
 endr
+
+; PLAYER_MODEL_GIRL10
+	fardw PackF0GFX ; ITEM
+	fardw PackF1GFX ; MEDICINE
+	fardw PackF2GFX ; BALL
+	fardw PackF3GFX ; TM_HM
+	fardw PackF4GFX ; BERRIES
+	fardw PackF5GFX ; KEY_ITEM
+
+; PLAYER_MODEL_GIRL9
+	fardw PackF0GFX ; ITEM
+	fardw PackF1GFX ; MEDICINE
+	fardw PackF2GFX ; BALL
+	fardw PackF3GFX ; TM_HM
+	fardw PackF4GFX ; BERRIES
+	fardw PackF5GFX ; KEY_ITEM
 
 ; PLAYER_MODEL_BOY10
 	fardw PackM0GFX ; ITEM

@@ -398,21 +398,10 @@ _CGB_PokegearPals:
 	ret
 
 ApplyPlayerColorsToIconPal:
-; Put the player's skin tone and outfit color in their icon's OBJ palette,
-; wOBPals1 palette [their usual PAL_OW_* palette].
+; Put the player's skin tone and outfit color in their icon's OBJ palette.
 	call GetPlayerCustomColors
 	ret z
-	push bc
-	ld a, [wPlayerGender]
-	player_gender_to_ow_pal
-	ld l, a
-	ld h, 0
-	add hl, hl ; * 2
-	add hl, hl ; * 4
-	add hl, hl ; * 8 (1 palette)
-	ld bc, wOBPals1 + 1 colors
-	add hl, bc
-	pop bc
+	ld hl, wOBPals1 palette DEFAULT_PLAYER_OW_PAL + 1 colors
 	ldh a, [rWBK]
 	push af
 	ld a, BANK(wOBPals1)
@@ -1392,15 +1381,7 @@ _CGB_IntroGenderPals:
 	call GetPlayerPicPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
 
-	ld a, [wPlayerGender]
-	player_gender_to_ow_pal
-	ld l, a
-	ld h, 0
-	add hl, hl ; * 2
-	add hl, hl ; * 4
-	add hl, hl ; * 8 (1 palette)
-	ld de, PokegearOBPals
-	add hl, de
+	ld hl, PokegearOBPals palette DEFAULT_PLAYER_OW_PAL
 	ld de, wOBPals1
 	call LoadOnePalette
 

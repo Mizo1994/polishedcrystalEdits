@@ -21,7 +21,7 @@ PlayerSpritePointers:
 	dba ModelGirl7SpriteGFX ; PLAYER_MODEL_GIRL7
 	dba ModelBoy8SpriteGFX ; PLAYER_MODEL_BOY8
 	dba ModelGirl8SpriteGFX ; PLAYER_MODEL_GIRL8
-	dba ModelBoy9SpriteGFX ; PLAYER_MODEL_BOY9
+	dba ModelGirl10SpriteGFX ; PLAYER_MODEL_GIRL10
 	dba ModelGirl9SpriteGFX ; PLAYER_MODEL_GIRL9
 	dba ModelBoy10SpriteGFX ; PLAYER_MODEL_BOY10
 	dba ModelBoy11SpriteGFX ; PLAYER_MODEL_BOY11
@@ -51,7 +51,7 @@ PlayerCardPicPointers:
 	dba ModelGirl7Pic ; PLAYER_MODEL_GIRL7
 	dba ModelBoy8Pic ; PLAYER_MODEL_BOY8
 	dba ModelGirl8Pic ; PLAYER_MODEL_GIRL8
-	dba ModelBoy9Pic ; PLAYER_MODEL_BOY9
+	dba ModelGirl10Pic ; PLAYER_MODEL_GIRL10
 	dba ModelGirl9Pic ; PLAYER_MODEL_GIRL9
 	dba ModelBoy10Pic ; PLAYER_MODEL_BOY10
 	dba ModelBoy11Pic ; PLAYER_MODEL_BOY11
@@ -82,7 +82,7 @@ PlayerBackpicPointers:
 	fardw ModelGirl7Backpic ; PLAYER_MODEL_GIRL7
 	fardw ModelBoy8Backpic ; PLAYER_MODEL_BOY8
 	fardw ModelGirl8Backpic ; PLAYER_MODEL_GIRL8
-	fardw ModelBoy9Backpic ; PLAYER_MODEL_BOY9
+	fardw ModelGirl10Backpic ; PLAYER_MODEL_GIRL10
 	fardw ModelGirl9Backpic ; PLAYER_MODEL_GIRL9
 	fardw ModelBoy10Backpic ; PLAYER_MODEL_BOY10
 	fardw ModelBoy11Backpic ; PLAYER_MODEL_BOY11

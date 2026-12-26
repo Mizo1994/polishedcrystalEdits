@@ -200,7 +200,7 @@ TrainerPicPointers::
 	dba ModelGirl7Pic
 	dba ModelBoy8Pic
 	dba ModelGirl8Pic
-	dba ModelBoy9Pic
+	dba ModelGirl10Pic
 	dba ModelGirl9Pic
 	dba ModelBoy10Pic
 	dba ModelBoy11Pic
