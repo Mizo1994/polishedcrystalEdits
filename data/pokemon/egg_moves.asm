@@ -2195,4 +2195,8 @@ FlittleEggSpeciesMoves:
 	db $ff
 
 NoEggSpeciesMoves:
+	; Every egg move list starts with a two-byte species/form header, which code
+	; reading the moves skips. A low byte of $ff means there is no base species.
+	dw -1
 	db $ff
+	assert @ - NoEggSpeciesMoves == 3
