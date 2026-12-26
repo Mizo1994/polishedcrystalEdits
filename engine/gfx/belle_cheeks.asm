@@ -7,8 +7,8 @@
 ; On other screens, the hood is white, and the cheeks are red if a palette can
 ; be borrowed, or black.
 
-; Female Eevee does the same for its flower, and the heart in its animation:
-; its pics use brown and dark brown, and these tiles have no dark brown in them.
+; Female Eevee does the same for its flower: its pics use brown and dark brown,
+; and the tiles with the flower have no dark brown in them.
 ; Elsewhere, the flower is dark brown. Only one side can use the text palette
 ; at a time, so Belle goes first, then the enemy.
 
@@ -56,12 +56,10 @@ MACRO load_belle_back_tile
 	load_belle_tile \1, $31 + (\2) * 6 + (\3)
 ENDM
 
-; Position of the flower and heart within the 7x7 frontpic and the 6x6 backpic
+; Position of the flower within the 7x7 frontpic and the 6x6 backpic
 DEF EEVEE_FRONT_FLOWER_X EQU 4
 DEF EEVEE_FRONT_FLOWER_Y EQU 3
-DEF EEVEE_FRONT_HEART_X EQU 3
-DEF EEVEE_FRONT_HEART_Y EQU 2
-DEF EEVEE_BACK_FLOWER_X EQU 3
+DEF EEVEE_BACK_FLOWER_X EQU 4
 DEF EEVEE_BACK_FLOWER_Y EQU 2
 
 ; Shiny Metagross does the same for its red eyes, but it has a separate pic for
@@ -271,7 +269,6 @@ SetEeveeFlowerAttributes:
 	ld a, PAL_BATTLE_BG_TEXT
 	ldcoord_a 12 + EEVEE_FRONT_FLOWER_X, EEVEE_FRONT_FLOWER_Y, wAttrmap
 	ldcoord_a 12 + EEVEE_FRONT_FLOWER_X + 1, EEVEE_FRONT_FLOWER_Y, wAttrmap
-	ldcoord_a 12 + EEVEE_FRONT_HEART_X, EEVEE_FRONT_HEART_Y, wAttrmap
 	ret
 
 .no_enemy
@@ -294,14 +291,15 @@ SetEeveeFlowerAttributes:
 .no_enemy_metagross
 	call CheckPlayerPinkPrimarina
 	hlcoord 2 + PRIMARINA_BACK_STAR_X, 6 + PRIMARINA_BACK_STAR_Y, wAttrmap
-	jr z, .fill_backpic
-	call CheckPlayerFemaleEevee
-	ret nz
-	hlcoord 2 + EEVEE_BACK_FLOWER_X, 6 + EEVEE_BACK_FLOWER_Y, wAttrmap
-.fill_backpic
 	lb bc, 2, 2
 	ld a, PAL_BATTLE_BG_TEXT
-	jmp FillBoxWithByte
+	jmp z, FillBoxWithByte
+	call CheckPlayerFemaleEevee
+	ret nz
+	ld a, PAL_BATTLE_BG_TEXT
+	ldcoord_a 2 + EEVEE_BACK_FLOWER_X, 6 + EEVEE_BACK_FLOWER_Y, wAttrmap
+	ldcoord_a 2 + EEVEE_BACK_FLOWER_X + 1, 6 + EEVEE_BACK_FLOWER_Y, wAttrmap
+	ret
 
 SetBelleCheekColors::
 ; If the enemy is Pikachu Belle, set the middle two colors of the palette at de
@@ -466,7 +464,7 @@ endr
 .EyeColor:
 	RGB 28, 04, 05
 .FlowerColor:
-	RGB 30, 13, 10
+	RGB 29, 12, 15
 .ShinyFlowerColor:
 	RGB 08, 16, 30
 endc
@@ -757,7 +755,6 @@ endc
 	db -1
 .{menu_pic_prefix}Eevee:
 	menu_pic_tiles EEVEE_FRONT_FLOWER_X, EEVEE_FRONT_FLOWER_Y, 2, 1
-	menu_pic_tiles EEVEE_FRONT_HEART_X, EEVEE_FRONT_HEART_Y, 1, 1
 	db -1
 .{menu_pic_prefix}Primarina:
 	menu_pic_tiles PRIMARINA_FRONT_STAR_X, PRIMARINA_FRONT_STAR_Y, 2, 2
