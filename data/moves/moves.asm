@@ -42,7 +42,7 @@ else
 endc
 	move DAZZLINGLEAM,    EFFECT_DAZZLE_HIT,         80, FAIRY,     100, 15,  30, SPECIAL
 	move VOLT_SWITCH,     EFFECT_SWITCH_HIT,         70, ELECTRIC,  100, 20,   0, SPECIAL
-	move GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER,  EFFECT_NORMAL_HIT,        160, STEEL,      95,  5,   0, PHYSICAL ; can't be used twice in a row
+	move GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER,  EFFECT_NORMAL_HIT,        160, STEEL,      95,  5,   0, PHYSICAL ; can't be used twice in a row; most variants recharge instead
 	move STOMP_DIRE_CLAW,           EFFECT_STOMP,              65, NORMAL,    100, 20,  40, PHYSICAL ; Dire Claw: 30%, set in AdjustBattleMoveType
 	move DOUBLE_KICK,     EFFECT_DOUBLE_HIT,         30, FIGHTING,  100, 30,   0, PHYSICAL
 	move FLARE_BLITZ_WAVE_CRASH, EFFECT_FLARE_BLITZ,        120, FIRE,      100, 15,  30, PHYSICAL

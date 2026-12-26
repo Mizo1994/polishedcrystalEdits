@@ -1170,7 +1170,7 @@ GigatonHammerDescription:
 
 MeteorAssaultDescription:
 	text "A meteoric leek"
-	next "charge. No repeats."
+	next "charge. Must rest."
 	done
 
 AccelerockDescription:
@@ -1180,7 +1180,7 @@ AccelerockDescription:
 
 RockWreckerDescription:
 	text "Hurls a huge rock."
-	next "No repeats."
+	next "Must rest after."
 	done
 
 VikingCleaveDescription:
@@ -1190,7 +1190,7 @@ VikingCleaveDescription:
 
 HydraBlastDescription:
 	text "Three heads blast"
-	next "as one. No repeats."
+	next "as one. Must rest."
 	done
 
 BloodMoonDescription:

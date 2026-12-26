@@ -132,6 +132,7 @@ DEF DRAGON_TAIL_POWER      EQU 60 ; High Jump Kick's slot
 DEF STORM_FRONT_POWER      EQU 65 ; Draining Kiss's slot
 DEF NIGHT_DAZE_POWER       EQU 85 ; Psyshock's slot
 DEF LAUGHING_GAS_POWER     EQU 60 ; Bubble Beam's slot
+DEF ROCK_WRECKER_POWER     EQU 150 ; Gigaton Hammer's slot (Meteor Assault too)
 DEF BLOOD_MOON_POWER       EQU 140 ; Gigaton Hammer's slot
 DEF HYDRA_BLAST_POWER      EQU 140 ; Gigaton Hammer's slot (has to be the same as Blood Moon's)
 DEF SONIC_BOOM_POWER       EQU 20 ; Dragon Rage's slot (the damage it does)

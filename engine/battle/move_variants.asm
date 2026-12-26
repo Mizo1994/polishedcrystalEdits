@@ -861,7 +861,7 @@ AdjustBattleMoveType:
 	db BUBBLE_BEAM
 	dw .LaughingGas
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
-	dw .BloodMoon
+	dw .GigatonHammer
 	db DRAGON_RAGE
 	dw .FixedDamage
 	db PSYCHO_CUT
@@ -1063,17 +1063,26 @@ AdjustBattleMoveType:
 	ld [hl], EFFECT_SPELLBIND
 	ret
 
-.BloodMoon:
-; Gigaton Hammer's slot used as Blood Moon (the Normal-type variant) or Hydra Blast
-; (the Dragon-type variant): a bit weaker, and special unless the physical/special
-; split is off. Preserves de.
-	assert BLOOD_MOON_POWER == HYDRA_BLAST_POWER
+.GigatonHammer:
+; Gigaton Hammer's slot used as Meteor Assault or Rock Wrecker: a bit weaker, with a
+; recharge turn. Blood Moon (the Normal-type variant) and Hydra Blast (the
+; Dragon-type variant) are weaker still, and special unless the physical/special
+; split is off. Hydra Blast has a recharge turn too. Preserves de.
 	ld a, d
 	and a ; cp NORMAL
 	jr z, .weaker_special
 	cp DRAGON
-	ret nz
+	push de
+	lb de, EFFECT_HYPER_BEAM, ROCK_WRECKER_POWER
+	jp nz, .SetEffectAndPower
+	pop de
+	call .weaker_special
+	push de
+	lb de, EFFECT_HYPER_BEAM, 0
+	jp .SetEffect
+
 .weaker_special
+	assert BLOOD_MOON_POWER == HYDRA_BLAST_POWER
 	push de
 	ld a, BATTLE_VARS_MOVE_POWER
 	call GetBattleVarAddr
@@ -2943,6 +2952,27 @@ CheckUserMoveIsBulletVariant::
 	jr .done
 .no
 	and a
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserGigatonHammerRecharges::
+; Carry if Gigaton Hammer's slot is a move with a recharge turn for the Pokemon whose
+; turn it is: Meteor Assault, Rock Wrecker or Hydra Blast, but not Blood Moon. Works
+; before the move is chosen. Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call CheckUserMoveIsSound.GetUserSpecies
+	ld a, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	call GetMoveVariantStats
+	jr nc, .done
+	ld a, d
+	and a ; cp NORMAL ; clears carry
+	jr z, .done
+	scf
 .done
 	pop bc
 	pop de

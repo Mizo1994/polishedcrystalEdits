@@ -195,11 +195,12 @@ GetTempMonMovePower::
 	ld a, d
 	assert BLOOD_MOON_POWER == HYDRA_BLAST_POWER
 	ld b, BLOOD_MOON_POWER
-	and a ; cp NORMAL ; the physical variants are as strong as Gigaton Hammer
+	and a ; cp NORMAL
 	jr z, .variant
 	cp DRAGON
 	jr z, .variant
-	jr .base
+	ld b, ROCK_WRECKER_POWER ; Meteor Assault is as strong
+	jr .variant
 .bug_bite
 	ld a, d
 	cp WATER ; Pluck is as strong as Bug Bite
