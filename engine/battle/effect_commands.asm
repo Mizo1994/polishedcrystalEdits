@@ -2388,7 +2388,8 @@ BattleCommand_checkhit:
 	ret
 
 .AntiMinimize:
-; Returns z if Stomp or Body Slam is used against a minimized target
+; Returns z if Stomp, Body Slam, Dragon Rush or Supercell Slam is used against a
+; minimized target
 	ld a, BATTLE_VARS_SUBSTATUS2_OPP
 	call GetBattleVar
 	bit SUBSTATUS_MINIMIZED, a
@@ -2397,12 +2398,15 @@ BattleCommand_checkhit:
 	call GetBattleVar
 	cp BODY_SLAM
 	ret z
-	cp STOMP_DIRE_CLAW
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_STOMP ; Dire Claw, in Stomp's slot, has another effect
+	ret z
+	cp EFFECT_JUMP_KICK
 	jr nz, .no_minimize
-	; Dire Claw (Stomp's slot for DireClawUsers) has no anti-Minimize effect
-	farcall CheckUserIsDireClawUser
-	jr c, .no_minimize
-	xor a ; z
+	farcall CheckUserIsSupercellSlamUser
+	ccf
+	sbc a ; z if carry was set
 	ret
 .no_minimize
 	or 1
@@ -6853,6 +6857,14 @@ DoCheckAnyOtherAliveMons:
 	ret
 
 BattleCommand_doubleminimizedamage:
+	; High Jump Kick shares its effect with Supercell Slam, but isn't stronger
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_JUMP_KICK
+	jr nz, .check_minimized
+	farcall CheckUserIsSupercellSlamUser
+	ret nc
+.check_minimized
 	ld a, BATTLE_VARS_SUBSTATUS2_OPP
 	call GetBattleVarAddr
 	bit SUBSTATUS_MINIMIZED, a

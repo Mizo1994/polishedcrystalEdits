@@ -128,14 +128,17 @@ DEF STEEL_EATER_POWER      EQU 70 ; Extrasensory's slot
 DEF CRYSTAL_BOLT_POWER     EQU 75 ; Dream Eater's slot
 DEF CROSS_POISON_POWER     EQU 70 ; Spark's slot
 DEF SUPERPOWER_POWER       EQU 120 ; Extreme Speed's slot
+DEF SUPERCELL_SLAM_POWER   EQU 100 ; High Jump Kick's slot
+DEF DRAGON_RUSH_POWER      EQU 100 ; Dizzy Punch's slot
 DEF DRAGON_TAIL_POWER      EQU 60 ; High Jump Kick's slot
 DEF STORM_FRONT_POWER      EQU 65 ; Draining Kiss's slot
 DEF NIGHT_DAZE_POWER       EQU 85 ; Psyshock's slot
 DEF LAUGHING_GAS_POWER     EQU 60 ; Bubble Beam's slot
+DEF ROCK_WRECKER_POWER     EQU 150 ; Gigaton Hammer's slot (Meteor Assault too)
 DEF BLOOD_MOON_POWER       EQU 140 ; Gigaton Hammer's slot
 DEF HYDRA_BLAST_POWER      EQU 140 ; Gigaton Hammer's slot (has to be the same as Blood Moon's)
 DEF SONIC_BOOM_POWER       EQU 20 ; Dragon Rage's slot (the damage it does)
-DEF ASTONISH_POWER         EQU 30 ; Mega Drain's slot
+DEF ASTONISH_POWER         EQU 60 ; Mega Drain's slot
 DEF HEADLONG_RUSH_POWER    EQU 120 ; Head Smash's slot
 DEF POISON_TAIL_POWER      EQU 50 ; Karate Chop's slot
 DEF DEFOG_POWER            EQU 50 ; Minimize's slot

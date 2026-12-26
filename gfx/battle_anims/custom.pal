@@ -485,6 +485,16 @@ if !DEF(MONOCHROME)
 	RGB 31, 31, 31
 	RGB 12, 23, 31
 	RGB 03, 08, 20
+; electric blur (U-turn's sprite in yellow)
+	RGB 31, 31, 31
+	RGB 31, 31, 24
+	RGB 31, 31, 10
+	RGB 31, 27, 00
+; dragon blur (U-turn's sprite in Dragon Rage's blue and yellow)
+	RGB 31, 31, 31
+	RGB 31, 29, 09
+	RGB 08, 17, 31
+	RGB 03, 09, 26
 else
 rept NUM_CUSTOM_BATTLE_PALETTES - 6
 	MONOCHROME_RGB_FOUR

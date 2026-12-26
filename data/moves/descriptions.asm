@@ -1170,7 +1170,7 @@ GigatonHammerDescription:
 
 MeteorAssaultDescription:
 	text "A meteoric leek"
-	next "charge. No repeats."
+	next "charge. Must rest."
 	done
 
 AccelerockDescription:
@@ -1180,7 +1180,7 @@ AccelerockDescription:
 
 RockWreckerDescription:
 	text "Hurls a huge rock."
-	next "No repeats."
+	next "Must rest after."
 	done
 
 VikingCleaveDescription:
@@ -1190,7 +1190,7 @@ VikingCleaveDescription:
 
 HydraBlastDescription:
 	text "Three heads blast"
-	next "as one. No repeats."
+	next "as one. Must rest."
 	done
 
 BloodMoonDescription:
@@ -1420,6 +1420,11 @@ SkillSwapDescription:
 HiJumpKickDescription:
 	text "May miss and hurt"
 	next "the user."
+	done
+
+SupercellSlamDescription:
+	text "An electric slam."
+	next "Hurts if it misses."
 	done
 
 DragonTailDescription:
@@ -1850,6 +1855,11 @@ ShellSideArmDescription:
 ThunderKickDescription:
 	text "An electric kick."
 	next "Lowers Defense."
+	done
+
+DragonRushDescription:
+	text "A menacing tackle."
+	next "May cause flinch."
 	done
 
 TropKickDescription:

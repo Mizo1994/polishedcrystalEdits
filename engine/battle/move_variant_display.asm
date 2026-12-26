@@ -133,7 +133,11 @@ GetTempMonMovePower::
 	cp RAGE
 	jp z, .rage
 	cp BUG_BITE
-	jr z, .bug_bite
+	jp z, .bug_bite
+	cp DIZZY_PUNCH
+	jr z, .dizzy_punch
+	cp HI_JUMP_KICK
+	jp z, .hi_jump_kick
 	cp MYSTIC_FIRE
 	jp z, .mystic_fire
 	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
@@ -169,21 +173,21 @@ GetTempMonMovePower::
 	and a ; cp NORMAL ; Pin Missile is as strong as Double Slap
 	ld b, TAIL_SLAP_POWER
 	jp z, .variant
-	jr .base
+	jp .base
 .extrasensory
 	ld a, d
 	cp POISON ; Glitzy Glow is as strong as Extrasensory
 	ld b, STEEL_EATER_POWER
-	jr z, .variant
-	jr .base
+	jp z, .variant
+	jp .base
 .hydro_pump
 	ld a, d
 	cp PSYCHIC ; Armor Cannon is as strong as Hydro Pump
 	ld b, EERIE_SPELL_POWER
-	jr z, .variant
+	jp z, .variant
 	cp DRAGON
 	ld b, CLANGING_SCALES_POWER
-	jr z, .variant
+	jp z, .variant
 	jr .base
 .octazooka
 	ld a, d
@@ -195,11 +199,25 @@ GetTempMonMovePower::
 	ld a, d
 	assert BLOOD_MOON_POWER == HYDRA_BLAST_POWER
 	ld b, BLOOD_MOON_POWER
-	and a ; cp NORMAL ; the physical variants are as strong as Gigaton Hammer
+	and a ; cp NORMAL
 	jr z, .variant
 	cp DRAGON
 	jr z, .variant
+	ld b, ROCK_WRECKER_POWER ; Meteor Assault is as strong
+	jr .variant
+.dizzy_punch
+	ld a, d
+	cp DRAGON ; Trop Kick is as strong as Dizzy Punch
+	ld b, DRAGON_RUSH_POWER
+	jr z, .variant
 	jr .base
+.hi_jump_kick
+	ld a, d
+	cp ELECTRIC
+	ld b, SUPERCELL_SLAM_POWER
+	jr z, .variant
+	ld b, DRAGON_TAIL_POWER
+	jr .variant
 .bug_bite
 	ld a, d
 	cp WATER ; Pluck is as strong as Bug Bite
@@ -275,7 +293,6 @@ GetTempMonMovePower::
 	db ACID, AIR_CUTTER_POWER
 	db PSYSHOCK, NIGHT_DAZE_POWER
 	db DRAINING_KISS, STORM_FRONT_POWER
-	db HI_JUMP_KICK, DRAGON_TAIL_POWER
 	db SPARK, CROSS_POISON_POWER
 	db EXTREMESPEED, SUPERPOWER_POWER
 	db BUBBLE_BEAM, LAUGHING_GAS_POWER

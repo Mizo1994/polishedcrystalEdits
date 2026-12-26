@@ -6033,7 +6033,7 @@ CheckUsableMove:
 	jmp z, .RetNZ
 	dec a
 	cp c
-	jr z, .RetNZ
+	jmp z, .RetNZ
 	xor a
 	ld a, b
 	ret
@@ -6061,7 +6061,8 @@ CheckUsableMove:
 	ret
 
 .CheckGigatonHammer:
-; Gigaton Hammer can't be used twice in a row
+; Gigaton Hammer and Blood Moon can't be used twice in a row. The slot's other
+; variants have a recharge turn instead.
 	ld hl, wBattleMonMoves
 	call GetUserMonAttr
 	ld b, 0
@@ -6069,6 +6070,8 @@ CheckUsableMove:
 	ld a, [hl]
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	ret nz
+	farcall CheckUserGigatonHammerRecharges
+	jr c, .RetNZ
 	ld a, BATTLE_VARS_LAST_MOVE
 	call GetBattleVar
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER

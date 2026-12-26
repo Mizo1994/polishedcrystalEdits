@@ -2227,7 +2227,11 @@ IsPunchingMove:
 
 .dizzy_punch
 	farcall CheckUserIsTropKickUser
-	; z (punch) if not a Trop Kick user, nz if one
+	; z (punch) if not a Trop Kick or Dragon Rush user, nz if one
+	sbc a
+	and a
+	ret nz
+	farcall CheckUserIsDragonRushUser
 	sbc a
 	and a
 	ret
