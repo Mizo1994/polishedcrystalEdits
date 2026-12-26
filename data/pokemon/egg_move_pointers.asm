@@ -294,9 +294,9 @@ EggSpeciesMovesPointers::
 	dw TorkoalEggSpeciesMoves           ; Torkoal
 	dw FeebasEggSpeciesMoves            ; Feebas
 	dw FeebasEggSpeciesMoves            ; Milotic
-	dw NoEggSpeciesMoves                ; Beldum
-	dw NoEggSpeciesMoves                ; Metang
-	dw NoEggSpeciesMoves                ; Metagross
+	dw BeldumEggSpeciesMoves            ; Beldum
+	dw BeldumEggSpeciesMoves            ; Metang
+	dw BeldumEggSpeciesMoves            ; Metagross
 	dw GibleEggSpeciesMoves             ; Gible
 	dw GibleEggSpeciesMoves             ; Gabite
 	dw GibleEggSpeciesMoves             ; Garchomp
@@ -324,9 +324,9 @@ EggSpeciesMovesPointers::
 	dw LittenEggSpeciesMoves            ; Torracat
 	dw LittenEggSpeciesMoves            ; Incineroar
 	dw SpiritombEggSpeciesMoves         ; Spiritomb
-	dw NoEggSpeciesMoves                ; Popplio
-	dw NoEggSpeciesMoves                ; Brionne
-	dw NoEggSpeciesMoves                ; Primarina
+	dw PopplioEggSpeciesMoves           ; Popplio
+	dw PopplioEggSpeciesMoves           ; Brionne
+	dw PopplioEggSpeciesMoves           ; Primarina
 	dw CutieflyEggSpeciesMoves          ; Cutiefly
 	dw CutieflyEggSpeciesMoves          ; Ribombee
 	dw NoEggSpeciesMoves                ; Falinks
@@ -352,9 +352,9 @@ EggSpeciesMovesPointers::
 	dw SnoruntEggSpeciesMoves              ; Snorunt
 	dw SnoruntEggSpeciesMoves              ; Glalie
 	dw SnoruntEggSpeciesMoves              ; Froslass
-	dw NoEggSpeciesMoves                   ; Duskull
-	dw NoEggSpeciesMoves                   ; Dusclops
-	dw NoEggSpeciesMoves                   ; Dusknoir
+	dw DuskullEggSpeciesMoves              ; Duskull
+	dw DuskullEggSpeciesMoves              ; Dusclops
+	dw DuskullEggSpeciesMoves              ; Dusknoir
 	dw RaltsEggSpeciesMoves                ; Ralts
 	dw RaltsEggSpeciesMoves                ; Kirlia
 	dw RaltsEggSpeciesMoves                ; Gardevoir
@@ -372,13 +372,13 @@ EggSpeciesMovesPointers::
 	dw BasculinEggSpeciesMoves             ; Basculegion
 	dw SwabluEggSpeciesMoves               ; Swablu
 	dw SwabluEggSpeciesMoves               ; Altaria
-	dw NoEggSpeciesMoves                   ; Shroomish
-	dw NoEggSpeciesMoves                   ; Breloom
+	dw ShroomishEggSpeciesMoves            ; Shroomish
+	dw ShroomishEggSpeciesMoves            ; Breloom
 	dw BunearyEggSpeciesMoves              ; Buneary
 	dw BunearyEggSpeciesMoves              ; Lopunny
-	dw NoEggSpeciesMoves                   ; Mimikyu
-	dw NoEggSpeciesMoves                   ; Phantump
-	dw NoEggSpeciesMoves                   ; Trevenant
+	dw MimikyuEggSpeciesMoves              ; Mimikyu
+	dw PhantumpEggSpeciesMoves             ; Phantump
+	dw PhantumpEggSpeciesMoves             ; Trevenant
 	dw ScraggyEggSpeciesMoves              ; Scraggy
 	dw ScraggyEggSpeciesMoves              ; Scrafty
 	dw JoltikEggSpeciesMoves                   ; Joltik
@@ -389,9 +389,9 @@ EggSpeciesMovesPointers::
 	dw NoibatEggSpeciesMoves               ; Noivern
 	dw FlittleEggSpeciesMoves              ; Flittle
 	dw FlittleEggSpeciesMoves              ; Espathra
-	dw NoEggSpeciesMoves                   ; Dreepy
-	dw NoEggSpeciesMoves                   ; Drakloak
-	dw NoEggSpeciesMoves                   ; Dragapult
+	dw DreepyEggSpeciesMoves               ; Dreepy
+	dw DreepyEggSpeciesMoves               ; Drakloak
+	dw DreepyEggSpeciesMoves               ; Dragapult
 	dw DeinoEggSpeciesMoves               ; Deino
 	dw DeinoEggSpeciesMoves               ; Zweilous
 	dw DeinoEggSpeciesMoves               ; Hydreigon
@@ -431,9 +431,9 @@ EggSpeciesMovesPointers::
 	dw FletchlingEggSpeciesMoves           ; Fletchling
 	dw FletchlingEggSpeciesMoves           ; Fletchinder
 	dw FletchlingEggSpeciesMoves           ; Talonflame
-	dw NoEggSpeciesMoves                   ; Scatterbug
-	dw NoEggSpeciesMoves                   ; Spewpa
-	dw NoEggSpeciesMoves                   ; Vivillon
+	dw ScatterbugEggSpeciesMoves           ; Scatterbug
+	dw ScatterbugEggSpeciesMoves           ; Spewpa
+	dw ScatterbugEggSpeciesMoves           ; Vivillon
 	dw FlabebeEggSpeciesMoves              ; Flabebe
 	dw FlabebeEggSpeciesMoves              ; Floette
 	dw FlabebeEggSpeciesMoves              ; Florges

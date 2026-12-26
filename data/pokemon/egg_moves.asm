@@ -2194,6 +2194,59 @@ FlittleEggSpeciesMoves:
 	db BUG_BITE ; Pluck
 	db $ff
 
+BeldumEggSpeciesMoves:
+	dp BELDUM, PLAIN_FORM
+	; no egg moves
+	db $ff
+
+PopplioEggSpeciesMoves:
+	dp POPPLIO, PLAIN_FORM
+	db AMNESIA
+	db PERISH_SONG
+	db $ff
+
+DuskullEggSpeciesMoves:
+	dp DUSKULL, PLAIN_FORM
+	db DESTINY_BOND
+	db FEINT_ATTACK
+	db HAZE
+	db PAIN_SPLIT
+	db SKILL_SWAP
+	db $ff
+
+ShroomishEggSpeciesMoves:
+	dp SHROOMISH, PLAIN_FORM
+	db CHARM
+	db DRAIN_PUNCH
+	db SEED_BOMB
+	db SWAGGER
+	db $ff
+
+PhantumpEggSpeciesMoves:
+	dp PHANTUMP, PLAIN_FORM
+	db DISABLE
+	db SUCKER_PUNCH
+	db $ff
+
+DreepyEggSpeciesMoves:
+	dp DREEPY, PLAIN_FORM
+	db CURSE
+	db DISABLE
+	db DOUBLE_TEAM
+	db SUCKER_PUNCH
+	db $ff
+
+ScatterbugEggSpeciesMoves:
+	dp SCATTERBUG, PLAIN_FORM
+	db POISONPOWDER_POISON_GAS
+	db $ff
+
+MimikyuEggSpeciesMoves:
+	dp MIMIKYU, PLAIN_FORM
+	db CURSE
+	db DESTINY_BOND
+	db $ff
+
 NoEggSpeciesMoves:
 	; Every egg move list starts with a two-byte species/form header, which code
 	; reading the moves skips. A low byte of $ff means there is no base species.
