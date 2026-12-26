@@ -197,8 +197,8 @@ NoAbilityDescription:
 	done
 
 StenchDescription:
-	text "Foes lose HP each"
-	next "turn or may flinch"
+	text "May flinch. Hurts"
+	next "foe when fainting."
 	done
 
 DrizzleDescription:
@@ -279,8 +279,8 @@ ImmunityDescription:
 	done
 
 PastelVeilDescription:
-	text "Prevents poison."
-	next "Ups Fairy moves."
+	text "Prevents poison,"
+	next "burn and freeze."
 	done
 
 FlashFireDescription:
@@ -445,7 +445,7 @@ KeenEyeDescription:
 	done
 
 HyperCutterDescription:
-	text "Ups cutting moves."
+	text "Cuts may flinch."
 	next "Keeps its Attack."
 	done
 

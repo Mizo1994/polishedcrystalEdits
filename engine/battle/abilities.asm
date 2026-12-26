@@ -114,8 +114,10 @@ NotificationAbilities:
 	call StdBattleTextbox
 	jmp EndAbility
 
-ImmunityAbility:
 PastelVeilAbility:
+	ld a, 1 << PSN | 1 << BRN | 1 << FRZ
+	jr HealStatusAbility
+ImmunityAbility:
 	ld a, 1 << PSN
 	jr HealStatusAbility
 WaterVeilAbility:
@@ -763,17 +765,28 @@ UserFaintAbilities:
 
 TargetFaintAbilities:
 	dbw AFTERMATH, AftermathAbility
+	dbw STENCH, StenchAbility
 	dbw -1, -1
 
+StenchAbility:
+; Only contact moves proc this. Its flinch chance is handled elsewhere.
+	call CheckOpponentContactMove
+	ret c
+	call HasOpponentFainted
+	ret z
+	call GetOpponentIgnorableAbility
+	cp MAGIC_GUARD
+	ret z
+	jr DamageFoeOnFaint
+
 AftermathAbility:
+; Any move procs this, not only contact moves.
 	; Damp protects against this
 	call GetOpponentIgnorableAbility
 	cp DAMP
 	ret z
-	; Only contact moves proc Aftermath
-	call CheckOpponentContactMove
-	ret c
-.is_contact
+	; fallthrough
+DamageFoeOnFaint:
 	call BeginAndShowUserAbility
 	call SwitchTurn
 	call GetQuarterMaxHP
@@ -1823,7 +1836,6 @@ EndturnAbilityTableB:
 	dbw PICKUP, PickupAbility
 	dbw SPEED_BOOST, SpeedBoostAbility
 	dbw BAD_DREAMS, BadDreamsAbility
-	dbw STENCH, StenchAbility
 	dbw -1, -1
 
 CudChewAbility:
@@ -2090,24 +2102,6 @@ MoodyAbility:
 	farcall CheckMirrorHerb
 	farjp CheckStatHerbsAfterAbility
 
-StenchAbility:
-; Inflict 1/16th of Max HP damage to the foe. Its flinch chance is handled elsewhere.
-	call HasOpponentFainted
-	ret z
-
-	call GetOpponentIgnorableAbility
-	cp MAGIC_GUARD
-	ret z
-
-	call BeginAndShowUserAbility
-	call SwitchTurn
-	call GetSixteenthMaxHP
-	farcall SubtractHPFromUser
-	ld hl, IsHurtText
-	call StdBattleTextbox
-	call SwitchTurn
-	jmp EndAbility
-
 BadDreamsAbility:
 ; Inflict 1/8th of Max HP damage to sleeping foes.
 	ld a, BATTLE_VARS_STATUS_OPP
@@ -2210,13 +2204,11 @@ OffensiveDamageAbilities:
 	dbw GORILLA_TACTICS, GorillaTacticsAbility
 	dbw STEELY_SPIRIT, SteelySpiritAbility
 	dbw SHARPNESS, SharpnessAbility
-	dbw HYPER_CUTTER, HyperCutterAbility
 	dbw STRONG_JAW, StrongJawAbility
 	dbw PUNK_ROCK, PunkRockAbility
 	dbw SUPREME_OVERLORD, SupremeOverlordAbility
 	dbw FRISK, FriskDamageAbility
 	dbw IMMUNITY, ImmunityDamageAbility
-	dbw PASTEL_VEIL, PastelVeilDamageAbility
 	dbw LIQUID_OOZE, LiquidOozeDamageAbility
 	dbw MAGNET_PULL, MagnetPullDamageAbility
 	dbw -1, -1
@@ -2362,15 +2354,6 @@ ImmunityDamageAbility:
 	ln a, 6, 5 ; x1.2
 	jmp MultiplyAndDivide
 
-PastelVeilDamageAbility:
-; 120% damage for Fairy-type moves
-	ld a, BATTLE_VARS_MOVE_TYPE
-	call GetBattleVar
-	cp FAIRY
-	ret nz
-	ln a, 6, 5 ; x1.2
-	jmp MultiplyAndDivide
-
 LiquidOozeDamageAbility:
 ; 120% damage for Poison-type moves
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -2393,7 +2376,7 @@ MagnetPullDamageAbility:
 	jmp MultiplyAndDivide
 
 FriskDamageAbility:
-; 120% damage if the target is holding an item
+; 130% damage if the target is holding an item
 	ldh a, [hBattleTurn]
 	and a
 	ld a, [wEnemyMonItem]
@@ -2402,7 +2385,7 @@ FriskDamageAbility:
 .got_item
 	and a
 	ret z
-	ln a, 6, 5 ; x1.2
+	ln a, 13, 10 ; x1.3
 	jmp MultiplyAndDivide
 
 SupremeOverlordAbility:
@@ -2638,12 +2621,18 @@ SharpnessAbility:
 	ln a, 3, 2 ; x1.5
 	jmp MultiplyAndDivide
 
-HyperCutterAbility:
-; 130% damage for slicing moves
+CheckFlinchAbility:
+; Returns z if the user's ability gives the used move a 10% flinch chance:
+; Stench for any move, Hyper Cutter for slicing moves.
+	call GetTrueUserIgnorableAbility
+	cp STENCH
+	ret z
+	cp HYPER_CUTTER
+	ret nz
 	call IsSlicingMove
-	ret nc
-	ln a, 13, 10 ; x1.3
-	jmp MultiplyAndDivide
+	sbc a
+	inc a
+	ret
 
 IsSlicingMove:
 ; Carry if the used move is a slicing move (or Leech Life's slot for BitterBladeUsers,
