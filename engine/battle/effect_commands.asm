@@ -5323,7 +5323,7 @@ CanStatusTarget:
 	ld a, b
 	call CheckIfTargetIsSomeType
 	pop bc
-	jr z, .cant_type
+	jmp z, .cant_type
 	ld a, c
 	call CheckIfTargetIsSomeType
 	jr z, .cant_type
@@ -5359,9 +5359,16 @@ CanStatusTarget:
 	cp VITAL_SPIRIT
 	ld e, INSOMNIA
 	jr z, .ability_replace
+	; Pastel Veil prevents everything except paralysis and sleep.
 	cp PASTEL_VEIL
-	ld e, IMMUNITY
-	jr z, .ability_replace
+	jr nz, .not_pastel_veil
+	ld a, d
+	cp LIMBER
+	jr z, .immunities_done
+	cp INSOMNIA
+	jr z, .immunities_done
+	jr .cant_ability
+.not_pastel_veil
 	cp THERMAL_EXCHANGE
 	ld e, WATER_VEIL
 	jr z, .ability_replace

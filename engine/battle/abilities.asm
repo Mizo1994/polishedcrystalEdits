@@ -114,8 +114,10 @@ NotificationAbilities:
 	call StdBattleTextbox
 	jmp EndAbility
 
-ImmunityAbility:
 PastelVeilAbility:
+	ld a, 1 << PSN | 1 << BRN | 1 << FRZ
+	jr HealStatusAbility
+ImmunityAbility:
 	ld a, 1 << PSN
 	jr HealStatusAbility
 WaterVeilAbility:
@@ -767,7 +769,9 @@ TargetFaintAbilities:
 	dbw -1, -1
 
 StenchAbility:
-; Unlike Aftermath, any move procs this. Its flinch chance is handled elsewhere.
+; Only contact moves proc this. Its flinch chance is handled elsewhere.
+	call CheckOpponentContactMove
+	ret c
 	call HasOpponentFainted
 	ret z
 	call GetOpponentIgnorableAbility
@@ -776,13 +780,11 @@ StenchAbility:
 	jr DamageFoeOnFaint
 
 AftermathAbility:
+; Any move procs this, not only contact moves.
 	; Damp protects against this
 	call GetOpponentIgnorableAbility
 	cp DAMP
 	ret z
-	; Only contact moves proc Aftermath
-	call CheckOpponentContactMove
-	ret c
 	; fallthrough
 DamageFoeOnFaint:
 	call BeginAndShowUserAbility
@@ -2207,7 +2209,6 @@ OffensiveDamageAbilities:
 	dbw SUPREME_OVERLORD, SupremeOverlordAbility
 	dbw FRISK, FriskDamageAbility
 	dbw IMMUNITY, ImmunityDamageAbility
-	dbw PASTEL_VEIL, PastelVeilDamageAbility
 	dbw LIQUID_OOZE, LiquidOozeDamageAbility
 	dbw MAGNET_PULL, MagnetPullDamageAbility
 	dbw -1, -1
@@ -2349,15 +2350,6 @@ ImmunityDamageAbility:
 	call CheckIfTargetIsSomeType
 	pop de
 	pop bc
-	ret nz
-	ln a, 6, 5 ; x1.2
-	jmp MultiplyAndDivide
-
-PastelVeilDamageAbility:
-; 120% damage for Fairy-type moves
-	ld a, BATTLE_VARS_MOVE_TYPE
-	call GetBattleVar
-	cp FAIRY
 	ret nz
 	ln a, 6, 5 ; x1.2
 	jmp MultiplyAndDivide

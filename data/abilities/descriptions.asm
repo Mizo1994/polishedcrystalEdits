@@ -279,8 +279,8 @@ ImmunityDescription:
 	done
 
 PastelVeilDescription:
-	text "Prevents poison."
-	next "Ups Fairy moves."
+	text "Prevents poison,"
+	next "burn and freeze."
 	done
 
 FlashFireDescription:
