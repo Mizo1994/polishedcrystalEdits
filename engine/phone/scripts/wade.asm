@@ -75,11 +75,15 @@ WadeHasItem2:
 	clearevent EVENT_WADE_HAS_PECHA_BERRY
 	clearevent EVENT_WADE_HAS_CHERI_BERRY
 	clearevent EVENT_WADE_HAS_PERSIM_BERRY
-	random $4
+	clearevent EVENT_WADE_HAS_SITRUS_BERRY
+	clearevent EVENT_WADE_HAS_BERRY_JUICE
+	random $6
 	ifequalfwd $0, .Berry
 	ifequalfwd $1, .PsnCureBerry
 	ifequalfwd $2, .PrzCureBerry
 	ifequalfwd $3, .Bitterberry
+	ifequalfwd $4, .SitrusBerry
+	ifequalfwd $5, .BerryJuice
 
 .Berry:
 	setevent EVENT_WADE_HAS_ORAN_BERRY
@@ -95,6 +99,14 @@ WadeHasItem2:
 
 .Bitterberry:
 	setevent EVENT_WADE_HAS_PERSIM_BERRY
+	sjumpfwd .FoundBerry
+
+.SitrusBerry:
+	setevent EVENT_WADE_HAS_SITRUS_BERRY
+	sjumpfwd .FoundBerry
+
+.BerryJuice:
+	setevent EVENT_WADE_HAS_BERRY_JUICE
 
 .FoundBerry:
 	farsjump PhoneScript_FoundItem_Male

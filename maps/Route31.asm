@@ -204,17 +204,27 @@ TrainerBug_catcherWade1:
 	iftruefwd .CheriBerry
 	checkevent EVENT_WADE_HAS_PERSIM_BERRY
 	iftruefwd .PersimBerry
+	checkevent EVENT_WADE_HAS_SITRUS_BERRY
+	iftruefwd .SitrusBerry
+	checkevent EVENT_WADE_HAS_BERRY_JUICE
+	iftruefwd .BerryJuice
 .OranBerry:
-	verbosegiveitem ORAN_BERRY, iffalsefwd .PackFull
+	verbosegiverandomitems ORAN_BERRY, 1, 6, iffalsefwd .PackFull
 	sjumpfwd .Done
 .PechaBerry:
-	verbosegiveitem PECHA_BERRY, iffalsefwd .PackFull
+	verbosegiverandomitems PECHA_BERRY, 1, 6, iffalsefwd .PackFull
 	sjumpfwd .Done
 .CheriBerry:
-	verbosegiveitem CHERI_BERRY, iffalsefwd .PackFull
+	verbosegiverandomitems CHERI_BERRY, 1, 6, iffalsefwd .PackFull
 	sjumpfwd .Done
 .PersimBerry:
-	verbosegiveitem PERSIM_BERRY, iffalsefwd .PackFull
+	verbosegiverandomitems PERSIM_BERRY, 1, 6, iffalsefwd .PackFull
+	sjumpfwd .Done
+.SitrusBerry:
+	verbosegiverandomitems SITRUS_BERRY, 1, 6, iffalsefwd .PackFull
+	sjumpfwd .Done
+.BerryJuice:
+	verbosegiverandomitems BERRY_JUICE, 1, 6, iffalsefwd .PackFull
 .Done:
 	clearflag ENGINE_WADE_HAS_ITEM
 	jumpstd numberacceptedm
