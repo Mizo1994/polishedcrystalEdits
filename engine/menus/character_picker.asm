@@ -732,9 +732,9 @@ OutfitColorPicker:
 	ld a, e
 	and PICKER_COLUMNS - 1
 	ld d, a
-	cp 1 ; first column?
-	ld a, PICKER_TILE_OUTLINE_CURSOR_LEFT + 1
-	sbc 0
+	add -1 ; not the first column?
+	ld a, PICKER_TILE_OUTLINE_CURSOR_LEFT
+	adc 0
 	ld [hli], a
 	; right
 	inc hl
