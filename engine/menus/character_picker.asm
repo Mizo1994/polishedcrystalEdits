@@ -650,7 +650,8 @@ OutfitColorPicker:
 .Prompt: db "Outfit:@"
 
 DrawPickerSwatches:
-; Draw the default and preset colors, with the cursor around entry a.
+; Draw the default and preset colors, and black for the Bag, with the cursor
+; around entry a.
 	push af
 	call ClearPickerPanel
 	ld e, 0
@@ -695,12 +696,21 @@ DrawPickerSwatches:
 	call .OutlineColumns
 	ld a, PICKER_TILE_OUTLINE_ROWS + 2
 	call .OutlineRow
+	ld a, [wCharacterPickerScreen]
+	cp PICKER_BAG
+	call z, .DrawBlack
 	pop af
 	push af
 	call DrawPickerCursor
 	pop af
+	ld e, a
 	cp CUSTOM_OUTFIT_COLOR
-	ret nc
+	jr c, .combine_cursor
+	ld a, [wCharacterPickerScreen]
+	cp PICKER_BAG
+	ret nz ; "Custom" has no outline
+	ld a, e
+.combine_cursor
 
 	; combine the cursor with the outlines
 	push af
@@ -729,7 +739,12 @@ DrawPickerSwatches:
 	; right
 	inc hl
 	inc hl
+	ld a, e
+	cp BAG_COLOR_BLACK
+	ld a, PICKER_COLUMNS - 1 ; alone in its row
+	jr z, .got_column
 	ld a, d
+.got_column
 	cp PICKER_COLUMNS - 1 ; not the last column?
 	ld a, PICKER_TILE_OUTLINE_CURSOR_RIGHT + 1
 	sbc 0
@@ -737,12 +752,51 @@ DrawPickerSwatches:
 	; below
 	ld bc, SCREEN_WIDTH - 2
 	add hl, bc
+	ld a, [wCharacterPickerScreen]
+	cp PICKER_BAG
 	ld a, e
+	jr nz, .got_row
+	cp BAG_COLOR_BLACK - PICKER_COLUMNS ; above black?
+	jr nz, .got_row
+	dec a
+.got_row
 	cp CUSTOM_OUTFIT_COLOR - PICKER_COLUMNS ; not the last row?
 	ld a, PICKER_TILE_OUTLINE_CURSOR_BOTTOM + 1
 	sbc 0
 	ld [hli], a
 	add 2
+	ld [hl], a
+	ret
+
+.DrawBlack:
+; Below the first column. The prompt bar's palette has the dark gray.
+	ld a, BAG_COLOR_BLACK
+	call GetPickerCell
+	push hl
+	ld bc, wAttrmap - wTilemap
+	add hl, bc
+	ld a, PAL_PICKER_BAR
+	ld [hli], a
+	ld [hl], a
+	pop hl
+	push hl
+	ld bc, -SCREEN_WIDTH
+	add hl, bc
+	ld a, PICKER_TILE_OUTLINE_ROWS + 1
+	ld [hli], a
+	ld [hl], a
+	pop hl
+	dec hl
+	ld a, PICKER_TILE_OUTLINE_COLUMNS
+	ld [hli], a
+	ld a, PICKER_TILE_COLOR_1
+	ld [hli], a
+	ld [hli], a
+	ld [hl], PICKER_TILE_OUTLINE_COLUMNS + 2
+	ld bc, SCREEN_WIDTH - 2
+	add hl, bc
+	ld a, PICKER_TILE_OUTLINE_ROWS + 2
+	ld [hli], a
 	ld [hl], a
 	ret
 
@@ -808,11 +862,12 @@ OutfitColorNames:
 	db "Crimson@"
 	db "Custom@@"
 	assert_table_length NUM_OUTFIT_COLOR_ENTRIES
+	db "Black@@@" ; for the Bag
 
 
 BagColorPicker:
-; Pick wPlayerBagColor: "Default" or one of the 15 preset colors, with a
-; preview of the Bag. Returns carry if B was pressed.
+; Pick wPlayerBagColor: "Default", one of the 15 preset colors, or
+; "Black", with a preview of the Bag. Returns carry if B was pressed.
 	ld a, PICKER_BAG
 	ld [wCharacterPickerScreen], a
 	call StartPickerScreen
@@ -858,6 +913,10 @@ BagColorPicker:
 	ld de, .Prompt
 	call PlacePickerPrompt
 	ld a, [wPlayerBagColor]
+	cp BAG_COLOR_BLACK
+	jr nz, .got_name
+	inc a ; skip "Custom"
+.got_name
 	ld hl, OutfitColorNames
 	jmp PlacePickerName
 
@@ -1547,7 +1606,7 @@ GetPickerCell:
 	dw 4 * SCREEN_WIDTH
 	dwcoord 8, 4 ; PICKER_OUTFITS
 	dw 2 * SCREEN_WIDTH
-	dwcoord 8, 6 ; PICKER_BAG
+	dwcoord 8, 4 ; PICKER_BAG
 	dw 2 * SCREEN_WIDTH
 	assert_table_length PICKER_CUSTOM
 
@@ -1563,6 +1622,8 @@ DrawPickerCursor:
 	cp PICKER_SKIN_TONES
 	jr z, .got_size
 	dec b
+	cp PICKER_OUTFITS
+	jr nz, .got_size
 	ld a, e
 	cp CUSTOM_OUTFIT_COLOR
 	jr nz, .got_size
