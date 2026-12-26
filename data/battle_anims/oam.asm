@@ -387,6 +387,9 @@ BattleAnimOAMData:
 	battleanimoam $00,  4, .OAMData_IcePeakRight ; BATTLEANIMOAMSET_ICE_PEAK_RIGHT
 	battleanimoam $00,  4, .OAMData_NeedleSwarm1 ; BATTLEANIMOAMSET_NEEDLE_SWARM_1
 	battleanimoam $00,  4, .OAMData_NeedleSwarm2 ; BATTLEANIMOAMSET_NEEDLE_SWARM_2
+	battleanimoam $00,  1, .OAMData_0f ; BATTLEANIMOAMSET_POISON_DROP_DOWN
+	battleanimoam $01,  1, .OAMData_0f ; BATTLEANIMOAMSET_POISON_DROP_RIGHT
+	battleanimoam $02,  1, .OAMData_0f ; BATTLEANIMOAMSET_POISON_DROP_DOWN_RIGHT
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:

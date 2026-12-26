@@ -1,7 +1,6 @@
-; Close Combat is a shared move slot: Superpower for these Pokemon. It has the same
-; type, power, accuracy and PP and makes contact too, but it lowers the user's Attack
-; and Defense instead of its Defense and Special Defense. In the official games they
-; learn Superpower, and by level-up none of them learns Close Combat.
+; Extreme Speed is a shared move slot: Superpower (Fighting) for these Pokemon, so don't
+; give them Extreme Speed. It also has 100% accuracy and 5 PP and makes contact, but it
+; has 120 power and no priority, and it lowers the user's Attack and Defense.
 ; Forms are covered (a species without a form matches all of its forms).
 
 SuperpowerUsers:

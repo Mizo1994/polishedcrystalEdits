@@ -2350,6 +2350,16 @@ SharpnessAbility:
 	cp EFFECT_MULTI_HIT ; Scale Shot shares Razor Leaf's slot
 	ret z
 	ld hl, SlicingMoves
+	; Cross Poison (Spark's slot for CrossPoisonUsers) is a slicing move: check it as
+	; Slash
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	cp SPARK
+	jr nz, .slicing_boost
+	farcall CheckUserIsCrossPoisonUser
+	ret nc
+	jr ApplyMoveBoost
+.slicing_boost
 	ln b, 3, 2 ; x1.5
 	jr MoveBoostAbility
 
@@ -2363,6 +2373,7 @@ MoveBoostAbility:
 	call IsInByteArray
 	pop bc
 	ret nc
+ApplyMoveBoost:
 	ld a, b
 	jmp MultiplyAndDivide
 

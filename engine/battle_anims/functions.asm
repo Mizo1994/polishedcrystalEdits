@@ -166,6 +166,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_IcePeak
 	dw BattleAnimFunction_IcePeakPiece
 	dw BattleAnimFunction_NeedleSwarm
+	dw BattleAnimFunction_PoisonSpray
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -3400,6 +3401,33 @@ BattleAnimFunction_NeedleSwarm:
 	swap a
 	and $f
 	jmp BattleAnim_ForceFrame
+
+BattleAnimFunction_PoisonSpray:
+; Moves out like BattleAnimFunction_RadialMoveOut_Spore, as a drop with its tail pointing
+; back to where it came from
+; Obj Param: Direction, a multiple of 8 (0 = right, $10 = down)
+	ld hl, BATTLEANIMSTRUCT_JUMPTABLE_INDEX
+	add hl, bc
+	ld a, [hl]
+	and a
+	jmp nz, BattleAnimFunction_RadialMoveOut_Spore
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [hl]
+	jr z, .got_direction
+	; everything moves the other way horizontally on the enemy's turn
+	cpl
+	add $20 + 1
+	and $3f
+.got_direction
+	rrca
+	rrca
+	rrca
+	add 2 ; frames 2 to 9 of .Frameset_PoisonDroplet
+	call BattleAnim_ForceFrame
+	jmp BattleAnimFunction_RadialMoveOut_Spore
 
 BattleAnimFunction_ThiefPayday:
 	call BattleAnim_AnonJumptable

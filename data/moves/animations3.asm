@@ -324,36 +324,37 @@ BattleAnim3_BarbBarrage:
 	anim_ret
 
 BattleAnim3_CrossPoison:
-	; Psycho Cut's slot for Cross Poison users: two poisoned slashes cross over the
+	; Spark's slot for Cross Poison users: two poisoned slashes cross over the
 	; target, then the cross flashes and poison sprays out of it
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PSYCHO_BOOST_2
-	anim_2gfx ANIM_GFX_CUT, ANIM_GFX_POISON
+	anim_2gfx ANIM_GFX_CUT, ANIM_GFX_POISON_DROPS
 	anim_sound 0, 1, SFX_CUT
 	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 150, 40, $0
 	anim_wait 12
 	anim_sound 0, 1, SFX_CUT
 	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 118, 40, $0
 	anim_wait 24
+	anim_clearobjs ; there is only room for the second cross and the eight drops
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $2, $0
 	anim_sound 0, 1, SFX_DEEP_POISON_STING
 	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 150, 40, $0
 	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 118, 40, $0
 	anim_wait 6
-	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $04
-	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $0c
-	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $14
-	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $1c
-	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $24
-	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $2c
-	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $34
-	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $3c
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $00
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $08
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $10
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $18
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $20
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $28
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $30
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $38
 	anim_wait 40
 	anim_ret
 
 BattleAnim3_Superpower:
-	; Close Combat's slot for Superpower users: the ground trembles as power surges up
+	; Extreme Speed's slot for Superpower users: the ground trembles as power surges up
 	; around the user, which then throws its whole weight into one crushing blow
 	anim_1gfx ANIM_GFX_SPEED
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_ATTACK

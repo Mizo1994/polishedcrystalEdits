@@ -151,6 +151,7 @@ AnimObjGFX:
 	battleanimgfx2  8, AnimObjTrapMushroomGFX
 	battleanimgfx2 23, AnimObjIcePeakGFX
 	battleanimgfx2 4, AnimObjNeedlesGFX
+	battleanimgfx2 3, AnimObjPoisonDropsGFX
 	assert_table_length NUM_ANIM_GFX + 1
 
 AnimBallObjGFX:

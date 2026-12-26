@@ -1062,32 +1062,48 @@ GetMoveDesc:
 .not_mega_drain
 	cp PSYCHO_CUT
 	jr nz, .not_psycho_cut
-	; Psycho Cut's slot doubles as Psychic Fangs and Cross Poison
+	; Psycho Cut's slot doubles as Psychic Fangs
 	farcall GetPsychoCutFormIndex
 	and a
 	ld hl, XScissorDescription
 	ret z
-	dec a
-	ld hl, CrossPoisonDescription
-	ret nz
 	ld hl, PsychicFangsDescription
 	ret
 
 .not_psycho_cut
 	cp CLOSE_COMBAT
 	jr nz, .not_close_combat
-	; Close Combat's slot doubles as Glaive Rush and Superpower
+	; Close Combat's slot doubles as Glaive Rush
 	farcall GetCloseCombatFormIndex
 	and a
 	ld hl, CloseCombatDescription
 	ret z
-	dec a
-	ld hl, SuperpowerDescription
-	ret nz
 	ld hl, GlaiveRushDescription
 	ret
 
 .not_close_combat
+	cp SPARK
+	jr nz, .not_spark
+	; Spark's slot doubles as Cross Poison
+	farcall GetSparkFormIndex
+	and a
+	ld hl, SparkDescription
+	ret z
+	ld hl, CrossPoisonDescription
+	ret
+
+.not_spark
+	cp EXTREMESPEED
+	jr nz, .not_extremespeed
+	; Extreme Speed's slot doubles as Superpower
+	farcall GetExtremeSpeedFormIndex
+	and a
+	ld hl, ExtremespeedDescription
+	ret z
+	ld hl, SuperpowerDescription
+	ret
+
+.not_extremespeed
 	cp PECK
 	jr nz, .not_peck
 	; Peck's slot doubles as Branch Poke

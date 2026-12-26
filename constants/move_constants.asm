@@ -71,7 +71,7 @@
 	const HYPER_BEAM    ; $3f
 	const PECK          ; $40 (Branch Poke for BranchPokeUsers)
 	const DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL ; $41 (Leaf Blade, Meteor Mash, Raging Bull, Plasma Fists or Dragon Hammer for some Pokemon)
-	const CLOSE_COMBAT  ; $42 (Glaive Rush for GlaiveRushUsers, Superpower for SuperpowerUsers)
+	const CLOSE_COMBAT  ; $42 (Glaive Rush for GlaiveRushUsers)
 	const LOW_KICK      ; $43
 	const COUNTER       ; $44
 	const SEISMIC_TOSS_NIGHT_SHADE  ; $45
@@ -114,7 +114,7 @@
 	const ROCK_BLAST    ; $6a
 	const MINIMIZE      ; $6b (Defog for DefogUsers)
 	const SMOKESCREEN_FLASH ; $6c (Flash for Flash users)
-	const PSYCHO_CUT ; $6d (Psychic Fangs for PsychicFangsUsers, Cross Poison for CrossPoisonUsers)
+	const PSYCHO_CUT ; $6d (Psychic Fangs for PsychicFangsUsers)
 	const AQUA_TAIL     ; $6e (Mountain Gale for MountainGaleUsers)
 	const DEFENSE_CURL_WITHDRAW_HARDEN  ; $6f
 	const BARRIER_IRON_DEFENSE_ACID_ARMOR       ; $70
@@ -214,7 +214,7 @@
 	const CEASELESS_EDGE_STONE_AXE ; $ce (Ceaseless Edge; Stone Axe or Focus Punch for some Pokemon)
 	const SWAGGER       ; $cf
 	const SHELL_SMASH   ; $d0 (Grudge for GrudgeUsers)
-	const SPARK         ; $d1
+	const SPARK         ; $d1 (Cross Poison for CrossPoisonUsers)
 	const BUG_BITE      ; $d2 (Flip Turn for FlipTurnUsers, Pluck for PluckUsers)
 	const STEEL_WING_PSYSHIELD_BASH    ; $d3
 	const MEAN_LOOK_SPIDER_WEB ; $d4 (Spider Web for the Spinarak line)
@@ -250,7 +250,7 @@
 	const CRUNCH        ; $f2
 	const MIRROR_COAT   ; $f3
 	const NASTY_PLOT    ; $f4
-	const EXTREMESPEED  ; $f5
+	const EXTREMESPEED  ; $f5 (Superpower for SuperpowerUsers)
 	const ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; $f6 (Silver Wind or Ominous Wind for some Pokemon)
 	const SHADOW_BALL   ; $f7
 	const FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST  ; $f8
@@ -473,8 +473,8 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_DEFOG              ; (Minimize move ID, Defog users)
 	const ANIM_MORTAL_SPIN        ; (Wrap move ID, Mortal Spin users)
 	const ANIM_DRAGON_TAIL        ; (High Jump Kick move ID, Dragon Tail users)
-	const ANIM_CROSS_POISON       ; (Psycho Cut move ID, Cross Poison users)
-	const ANIM_SUPERPOWER         ; (Close Combat move ID, Superpower users)
+	const ANIM_CROSS_POISON       ; (Spark move ID, Cross Poison users)
+	const ANIM_SUPERPOWER         ; (Extreme Speed move ID, Superpower users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $112

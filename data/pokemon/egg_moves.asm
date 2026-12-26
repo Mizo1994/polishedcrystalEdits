@@ -716,7 +716,7 @@ PinsirEggSpeciesMoves:
 	db FEINT_ATTACK
 	db FURY_STRIKES_COMET_PUNCH_FURY_ATTACK
 	db QUICK_ATTACK
-	db CLOSE_COMBAT ; Superpower
+	db CLOSE_COMBAT
 	db $ff
 
 MagikarpEggSpeciesMoves:
@@ -1818,7 +1818,7 @@ TorchicEggSpeciesMoves:
 
 MudbrayEggSpeciesMoves:
 	dp MUDBRAY, PLAIN_FORM
-	db CLOSE_COMBAT ; Superpower
+	db CLOSE_COMBAT
 	db LOW_KICK
 	db REVERSAL
 	db ROCK_THROW_VINE_WHIP
@@ -2012,7 +2012,7 @@ FomantisEggSpeciesMoves:
 	db HEAL_BELL ; Aromatherapy
 	db GIGA_DRAIN_PARABOLIC_CHARGE
 	db OVERHEAT_LEAF_DRACO ; Leaf Storm
-	db CLOSE_COMBAT ; Superpower
+	db EXTREMESPEED ; Superpower
 	db $ff
 
 PoochyenaEggSpeciesMoves:

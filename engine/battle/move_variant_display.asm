@@ -114,8 +114,6 @@ GetTempMonMovePower::
 	jr z, .dragon_rage
 	cp MEGA_DRAIN
 	jr z, .mega_drain
-	cp PSYCHO_CUT
-	jr z, .psycho_cut
 	cp BONEMERANG_DRAGON_DARTS
 	jr z, .bonemerang
 	cp EXTRASENSORY
@@ -157,12 +155,6 @@ GetTempMonMovePower::
 	ld a, d
 	cp GHOST ; Bouncy Bubble is as strong as Mega Drain
 	ld b, ASTONISH_POWER
-	jp z, .variant
-	jp .base
-.psycho_cut
-	ld a, d
-	cp POISON ; Psychic Fangs is as strong as Psycho Cut
-	ld b, CROSS_POISON_POWER
 	jp z, .variant
 	jp .base
 .dragon_rage
@@ -284,6 +276,8 @@ GetTempMonMovePower::
 	db PSYSHOCK, NIGHT_DAZE_POWER
 	db DRAINING_KISS, STORM_FRONT_POWER
 	db HI_JUMP_KICK, DRAGON_TAIL_POWER
+	db SPARK, CROSS_POISON_POWER
+	db EXTREMESPEED, SUPERPOWER_POWER
 	db BUBBLE_BEAM, LAUGHING_GAS_POWER
 	db MOONBLAST, BOIL_POWER
 	db FLAMETHROWER, FREEZE_DRY_POWER

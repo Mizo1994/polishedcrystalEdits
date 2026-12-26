@@ -868,6 +868,10 @@ AdjustBattleMoveType:
 	dw .PsychicFangs
 	db CLOSE_COMBAT
 	dw .GlaiveRush
+	db SPARK
+	dw .CrossPoison
+	db EXTREMESPEED
+	dw .Superpower
 	db MEGA_DRAIN
 	dw .Astonish
 	db PECK
@@ -1615,28 +1619,33 @@ AdjustBattleMoveType:
 
 .PsychicFangs:
 ; Psycho Cut's slot used as Psychic Fangs: breaks the target's screens, like Brick
-; Break. As Cross Poison (the Poison-type variant), it's weaker, with a 10% chance to
-; poison, and still more likely to be a critical hit.
-	ld a, d
-	cp POISON
+; Break.
 	push de
 	lb de, EFFECT_BRICK_BREAK, 0
-	jp nz, .SetEffect
+	jp .SetEffect
+
+.CrossPoison:
+; Spark's slot used as Cross Poison: stronger, with a 10% chance to poison instead of
+; paralyzing, and more likely to be a critical hit (see CheckHighCritMove).
+	push de
 	ld a, BATTLE_VARS_MOVE_POWER
 	call GetBattleVarAddr
 	ld [hl], CROSS_POISON_POWER
 	lb de, EFFECT_POISON_HIT, 10
 	jp .SetEffect
 
+.Superpower:
+; Extreme Speed's slot used as Superpower: stronger, without the priority (see
+; VariantEffectPriorities), and it lowers the user's Attack and Defense.
+	push de
+	lb de, EFFECT_SUPERPOWER, SUPERPOWER_POWER
+	jp .SetEffectAndPower
+
 .GlaiveRush:
 ; Close Combat's slot used as Glaive Rush: its own drawback instead of lower
-; defenses. As Superpower (the Fighting-type variant), it lowers Attack and Defense.
-	ld a, d
-	cp FIGHTING
+; defenses.
 	push de
 	lb de, EFFECT_GLAIVE_RUSH, 0
-	jp nz, .SetEffect
-	ld d, EFFECT_SUPERPOWER
 	jp .SetEffect
 
 .BranchPoke:
@@ -2355,13 +2364,13 @@ MoveStatVariants:
 	db PSYCHO_CUT ; same type and accuracy, but its handler above applies
 	dw PsychicFangsUsers
 	db PSYCHIC, 0
-	db PSYCHO_CUT
+	db SPARK
 	dw CrossPoisonUsers
 	db POISON, 0
 	db CLOSE_COMBAT
 	dw GlaiveRushUsers
 	db DRAGON, 0
-	db CLOSE_COMBAT ; same type and accuracy, but its handler above applies
+	db EXTREMESPEED
 	dw SuperpowerUsers
 	db FIGHTING, 0
 	db PECK
@@ -2735,9 +2744,11 @@ CheckHighCritMove::
 ; slot does only as Air Cutter; Flamethrower's slot does only as Freeze-Dry;
 ; Ceaseless Edge's slot does, except as Focus Punch; Psycho Cut's slot does, except
 ; as Psychic Fangs; Karate Chop's slot does, except as Poison Tail; Razor Leaf's
-; slot does, except as Scale Shot.
+; slot does, except as Scale Shot; Spark's slot does only as Cross Poison.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
+	cp SPARK
+	jmp z, CheckUserIsCrossPoisonUser
 	cp FLAME_CHARGE_ESPER_WING
 	jmp z, CheckUserIsEsperWingUser
 	cp MUD_SLAP_TWIN_BEAM
@@ -4068,11 +4079,11 @@ MoveNameVariants:
 	dw PsywaveUsers, .Psywave
 	db PSYCHO_CUT
 	dw PsychicFangsUsers, .PsychicFangs
-	db PSYCHO_CUT
+	db SPARK
 	dw CrossPoisonUsers, .CrossPoison
 	db CLOSE_COMBAT
 	dw GlaiveRushUsers, .GlaiveRush
-	db CLOSE_COMBAT
+	db EXTREMESPEED
 	dw SuperpowerUsers, .Superpower
 	db MEGA_DRAIN
 	dw AstonishUsers, .Astonish
@@ -4826,18 +4837,24 @@ GetMegaDrainFormIndex::
 	jmp GetListMovesFormIndex
 
 GetPsychoCutFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Psycho Cut, 1 Psychic Fangs,
-; 2 Cross Poison.
+; Uses wListMovesSpecies/Form. Returns a = 0 Psycho Cut, 1 Psychic Fangs.
 	ld hl, PsychicFangsUsers
-	ld de, CrossPoisonUsers
-	jmp GetTwoListMovesFormIndex
+	jmp GetListMovesFormIndex
+
+GetSparkFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Spark, 1 Cross Poison.
+	ld hl, CrossPoisonUsers
+	jmp GetListMovesFormIndex
+
+GetExtremeSpeedFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Extreme Speed, 1 Superpower.
+	ld hl, SuperpowerUsers
+	jmp GetListMovesFormIndex
 
 GetCloseCombatFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Close Combat, 1 Glaive Rush,
-; 2 Superpower.
+; Uses wListMovesSpecies/Form. Returns a = 0 Close Combat, 1 Glaive Rush.
 	ld hl, GlaiveRushUsers
-	ld de, SuperpowerUsers
-	jmp GetTwoListMovesFormIndex
+	jmp GetListMovesFormIndex
 
 GetPeckFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Peck, 1 Branch Poke.
@@ -5213,9 +5230,9 @@ MoveAnimVariants:
 	anim_variant DRAGON_RAGE, ANIM_PSYWAVE, PsywaveUsers
 	anim_variant MEGA_DRAIN, ANIM_ASTONISH, AstonishUsers
 	anim_variant PSYCHO_CUT, ANIM_PSYCHIC_FANGS, PsychicFangsUsers
-	anim_variant PSYCHO_CUT, ANIM_CROSS_POISON, CrossPoisonUsers
+	anim_variant SPARK, ANIM_CROSS_POISON, CrossPoisonUsers
 	anim_variant CLOSE_COMBAT, ANIM_GLAIVE_RUSH, GlaiveRushUsers
-	anim_variant CLOSE_COMBAT, ANIM_SUPERPOWER, SuperpowerUsers
+	anim_variant EXTREMESPEED, ANIM_SUPERPOWER, SuperpowerUsers
 	anim_variant PECK, ANIM_BRANCH_POKE, BranchPokeUsers
 	anim_variant DOUBLE_KICK, ANIM_TRIPLE_KICK, TripleKickUsers
 	anim_variant KARATE_CHOP, ANIM_POISON_TAIL, PoisonTailUsers

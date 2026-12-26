@@ -1,8 +1,6 @@
-; Psycho Cut is a shared move slot: Cross Poison (Poison) for these Pokemon, so don't
-; give them Psycho Cut. It also has 100% accuracy, 20 PP and a high critical hit ratio
-; and is a slicing move, but it has 70 power and a 10% chance to poison, and makes
-; contact. The Gligar line would learn it too, but has Psychic Fangs in this slot, and
-; Kabutops, Scyther and Scizor have Psycho Cut itself.
+; Spark is a shared move slot: Cross Poison (Poison) for these Pokemon, so don't give
+; them Spark. It also has 100% accuracy and 20 PP and makes contact, but it has 70 power,
+; a high critical hit ratio and a 10% chance to poison, and is a slicing move.
 
 CrossPoisonUsers:
 	dp CROBAT
@@ -22,4 +20,10 @@ CrossPoisonUsers:
 	dp SCEPTILE
 	dp LURANTIS
 	dp OBSTAGOON
+	dp KABUTOPS
+	dp SCYTHER
+	dp SCIZOR
+	dp KLEAVOR ; keeps it from Scyther
+	dp GLIGAR
+	dp GLISCOR
 	dw 0
