@@ -82,7 +82,8 @@ DEF STRING_BUFFER_LENGTH EQU 19
 	const VAR_LANDMARK         ; 1a
 	const VAR_PLAYERGENDER     ; 1b
 	const VAR_PLAYERBASEGENDER ; 1c
-DEF NUM_VARS EQU const_value       ; 1d
+	const VAR_ITEM_QUANTITY    ; 1d
+DEF NUM_VARS EQU const_value       ; 1e
 
 ; PlayerEventScriptPointers indexes (see engine/overworld/events.asm)
 	const_def -1

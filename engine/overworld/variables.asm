@@ -35,6 +35,7 @@ VarActionTable:
 	dw Var_Landmark ; execute
 	dw wPlayerGender ; in de
 	dw Var_PlayerBaseGender ; execute
+	dw wItemQuantityChangeBuffer ; in de
 	assert_table_length NUM_VARS
 
 _GetVarAction::

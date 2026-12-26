@@ -222,6 +222,7 @@ ENDM
 ;   giveitem POTION, iffalsefwd .BagFull
 ;   verbosegiveitems POKE_BALL, 5, iffalse_endtext
 ;   verbosegiveitemvar LEVEL_BALL, VAR_KURT_APRICORNS, iffalse_endtext
+;   verbosegiverandomitems ORAN_BERRY, 1, 6, iffalse_endtext
 ; Singular macros give one item; plural macros require a quantity.
 ; Use an _unsafe macro only when failure is handled later or deliberately
 ; allowed, and explain why at the call site.
@@ -1062,6 +1063,16 @@ MACRO verbosegiveitemvar
 	shift 2
 	assert STRLEN("\#"), "`verbosegiveitemvar` fail-safe handler is empty"
 	\#
+ENDM
+
+; Gives a random quantity from \2 to \3 of item \1.
+MACRO verbosegiverandomitems
+	assert _NARG >= 4, "`verbosegiverandomitems` requires a fail-safe handler for when the Bag is full"
+	assert \2 >= 1 && \2 < \3 && \3 <= 99, "`verbosegiverandomitems` requires 1 <= min < max <= 99"
+	random (\3) - (\2) + 1
+	addval \2
+	writemem wItemQuantityChangeBuffer
+	verbosegiveitemvar \1, VAR_ITEM_QUANTITY, \4
 ENDM
 
 	const swarm_command
