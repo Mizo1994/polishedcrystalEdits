@@ -871,6 +871,15 @@ LoadPokemonPalette:
 	ld bc, 4
 	jmp FarCopyColorWRAM
 
+LoadPokemonMiniPalette:
+; LoadPokemonPalette, but for the mini of a non-shiny Pokemon.
+	ld a, [wCurPartySpecies]
+	ld bc, wCurForm - 1
+	call GetMonPalettePointer
+	call UseMiniPalettePointer
+	ld bc, 4
+	jmp FarCopyColorWRAM
+
 LoadPartyMiniPalette:
 	scf
 	jr _LoadPartyMonPalette

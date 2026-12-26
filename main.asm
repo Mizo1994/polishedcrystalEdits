@@ -17,6 +17,9 @@ INCLUDE "engine/events/haircut_etc.asm"
 SECTION "Character Picker", ROMX
 
 INCLUDE "engine/menus/character_picker.asm"
+INCLUDE "engine/menus/starter_picker.asm"
+INCLUDE "engine/events/extra_starter.asm"
+INCLUDE "engine/events/rival_starters.asm"
 
 
 SECTION "Special Events", ROMX
@@ -25,12 +28,6 @@ INCLUDE "engine/events/shiny_ditto.asm"
 INCLUDE "engine/events/shuckle.asm"
 INCLUDE "engine/events/mint_tea.asm"
 INCLUDE "engine/events/eusine.asm"
-
-
-SECTION "Extra Starter", ROMX
-
-INCLUDE "engine/events/extra_starter.asm"
-INCLUDE "engine/events/rival_starters.asm"
 
 
 SECTION "bank2", ROMX

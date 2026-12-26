@@ -39,7 +39,7 @@ ElmsLab_MapScriptHeader:
 	bg_event  7,  7, BGEVENT_JUMPSTD, difficultbookshelf
 	bg_event  8,  7, BGEVENT_JUMPSTD, difficultbookshelf
 	bg_event  9,  7, BGEVENT_JUMPSTD, difficultbookshelf
-	bg_event  9,  3, BGEVENT_JUMPTEXT, ElmsLabTrashcanText
+	bg_event  1,  4, BGEVENT_JUMPTEXT, ElmsLabTrashcanText
 	bg_event  5,  0, BGEVENT_READ, ElmsLabWindow
 	bg_event  3,  5, BGEVENT_DOWN, ElmsLabPC
 
@@ -51,7 +51,7 @@ ElmsLab_MapScriptHeader:
 	object_event  8,  3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_GREEN, OBJECTTYPE_SCRIPT, 0, ChikoritaPokeBallScript, EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB
 	object_event  5,  3, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CopScript, EVENT_COP_IN_ELMS_LAB
 	object_event  5, 11, SPRITE_LYRA, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ElmsLabLyraScript, EVENT_LYRA_IN_ELMS_LAB
-	object_event  1,  4, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_YELLOW, OBJECTTYPE_SCRIPT, 0, ExtraStarterPokeBallScript, EVENT_EXTRA_STARTER_POKEBALL_IN_ELMS_LAB
+	object_event  9,  3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_YELLOW, OBJECTTYPE_SCRIPT, 0, ExtraStarterPokeBallScript, EVENT_EXTRA_STARTER_POKEBALL_IN_ELMS_LAB
 
 	object_const_def
 	const ELMSLAB_ELM
@@ -209,15 +209,11 @@ CyndaquilPokeBallScript:
 	writetext FireStartersIntroText
 	waitbutton
 .Menu:
-	writetext ExtraStarterWhichOneText
 	setval STARTERS_FIRE
-	special ExtraStarterMenu
-	iffalse_jumpopenedtext DidntChooseStarterText
-	closetext
 	reanchormap
-	special ExtraStarterPokepic
-	waitbutton
-	closepokepic
+	special ExtraStarterMenu
+	closetext
+	iffalse_jumptext DidntChooseStarterText
 	opentext
 	writetext TakeFireStarterText
 	yesorno
@@ -242,15 +238,11 @@ TotodilePokeBallScript:
 	writetext WaterStartersIntroText
 	waitbutton
 .Menu:
-	writetext ExtraStarterWhichOneText
 	setval STARTERS_WATER
-	special ExtraStarterMenu
-	iffalse_jumpopenedtext DidntChooseStarterText
-	closetext
 	reanchormap
-	special ExtraStarterPokepic
-	waitbutton
-	closepokepic
+	special ExtraStarterMenu
+	closetext
+	iffalse_jumptext DidntChooseStarterText
 	opentext
 	writetext TakeWaterStarterText
 	yesorno
@@ -273,15 +265,11 @@ ChikoritaPokeBallScript:
 	writetext GrassStartersIntroText
 	waitbutton
 .Menu:
-	writetext ExtraStarterWhichOneText
 	setval STARTERS_GRASS
-	special ExtraStarterMenu
-	iffalse_jumpopenedtext DidntChooseStarterText
-	closetext
 	reanchormap
-	special ExtraStarterPokepic
-	waitbutton
-	closepokepic
+	special ExtraStarterMenu
+	closetext
+	iffalse_jumptext DidntChooseStarterText
 	opentext
 	writetext TakeGrassStarterText
 	yesorno
@@ -304,15 +292,11 @@ ExtraStarterPokeBallScript:
 	writetext ExtraStarterIntroText
 	waitbutton
 .Menu:
-	writetext ExtraStarterWhichOneText
 	setval STARTERS_EXTRA
-	special ExtraStarterMenu
-	iffalse_jumpopenedtext DidntChooseStarterText
-	closetext
 	reanchormap
-	special ExtraStarterPokepic
-	waitbutton
-	closepokepic
+	special ExtraStarterMenu
+	closetext
+	iffalse_jumptext DidntChooseStarterText
 	opentext
 	writetext TakeExtraStarterText
 	yesorno
@@ -323,23 +307,7 @@ ExtraStarterPokeBallScript:
 	waitsfx
 	special GiveExtraStarter
 	scall ElmsLab_LyraAndRivalPickStarters
-	readvar VAR_FACING
-	ifequalfwd UP, .FromBelow
-	ifequalfwd LEFT, .FromRight
-	ifequalfwd RIGHT, .FromLeft
-	applymovement PLAYER, AfterExtraStarterFromAboveMovement
-	sjump ElmDirectionsScript
-
-.FromBelow:
-	applymovement PLAYER, AfterExtraStarterFromBelowMovement
-	sjump ElmDirectionsScript
-
-.FromRight:
-	applymovement PLAYER, AfterExtraStarterFromRightMovement
-	sjump ElmDirectionsScript
-
-.FromLeft:
-	applymovement PLAYER, AfterExtraStarterFromLeftMovement
+	applymovement PLAYER, AfterExtraStarterMovement
 	sjump ElmDirectionsScript
 
 ElmsLab_LyraAndRivalPickStarters:
@@ -1019,33 +987,13 @@ AfterTotodileMovement:
 	turn_head_up
 	step_end
 
+AfterExtraStarterMovement:
+	step_left
 AfterChikoritaMovement:
 	step_left
 	step_left
 	step_left
 	step_up
-	turn_head_up
-	step_end
-
-AfterExtraStarterFromBelowMovement:
-	step_left
-	step_up
-AfterExtraStarterFromLeftMovement:
-	step_up
-	step_right
-AfterExtraStarterFromAboveMovement:
-	step_right
-	step_right
-	step_right
-	step_right
-	turn_head_up
-	step_end
-
-AfterExtraStarterFromRightMovement:
-	step_up
-	step_right
-	step_right
-	step_right
 	turn_head_up
 	step_end
 
@@ -1304,11 +1252,6 @@ ExtraStarterIntroText:
 	para "You can pick one"
 	line "of them as your"
 	cont "partner instead!"
-	done
-
-ExtraStarterWhichOneText:
-	text "Which #mon"
-	line "will you choose?"
 	done
 
 TakeExtraStarterText:
