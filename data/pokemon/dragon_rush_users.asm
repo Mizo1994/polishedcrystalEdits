@@ -1,5 +1,5 @@
 ; Dizzy Punch is a shared move slot: Dragon Rush (Dragon, physical) for these
-; Pokemon. It has Dizzy Punch's 15 PP, but 100 power, 75% accuracy and a 20% chance to
+; Pokemon. It has Dizzy Punch's 15 PP, but 100 power, 90% accuracy and a 20% chance to
 ; make the target flinch, always hits minimized targets for double damage, and isn't
 ; a punching move. None of them, nor their relatives, can learn Dizzy Punch or Trop
 ; Kick. No form means all forms.

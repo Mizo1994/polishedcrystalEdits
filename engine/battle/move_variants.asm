@@ -2206,7 +2206,7 @@ MoveStatVariants:
 	db GRASS, 100
 	db DIZZY_PUNCH
 	dw DragonRushUsers
-	db DRAGON, 75
+	db DRAGON, 90
 	db ICICLE_CRASH
 	dw BlazeKickUsers
 	db FIRE, 0
