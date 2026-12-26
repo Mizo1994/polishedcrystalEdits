@@ -1197,15 +1197,6 @@ INCLUDE "gfx/pokemon/tentacruel_paldean/shiny.pal"
 
 endc
 
-EeveeFemalePalettes: ; see _GetMonPalettePointer
-if DEF(MONOCHROME)
-	MONOCHROME_RGB_TWO
-	MONOCHROME_RGB_TWO
-else
-INCLUDE "gfx/pokemon/eevee_female/normal.pal"
-INCLUDE "gfx/pokemon/eevee_female/shiny.pal"
-endc
-
 BackpicPalettes: ; see GetMonBackpicPalettePointer
 if DEF(MONOCHROME)
 rept 3

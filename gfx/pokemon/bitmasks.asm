@@ -529,7 +529,6 @@ MagikarpSaucyBitmasks:     INCLUDE "gfx/pokemon/magikarp_saucy/bitmask.asm"
 MagikarpRaindropBitmasks:  INCLUDE "gfx/pokemon/magikarp_raindrop/bitmask.asm"
 MimikyuBustedBitmasks:     INCLUDE "gfx/pokemon/mimikyu_busted/bitmask.asm"
 LopunnyFemaleBitmasks:     INCLUDE "gfx/pokemon/lopunny_female/bitmask.asm"
-EeveeFemaleBitmasks:     INCLUDE "gfx/pokemon/eevee_female/bitmask.asm"
 
 DudunsparceTwoSegmentBitmasks:   INCLUDE "gfx/pokemon/dudunsparce_two_segment/bitmask.asm"
 DudunsparceThreeSegmentBitmasks: INCLUDE "gfx/pokemon/dudunsparce_three_segment/bitmask.asm"

@@ -490,7 +490,7 @@ GetCosmeticSpeciesAndFormIndex::
 	jr GetSpeciesAndFormIndexFromHL
 
 ApplyGenderCosmeticForm::
-; A female Lopunny or Eevee in its plain form looks like its female form.
+; A female Lopunny in its plain form looks like LOPUNNY_FEMALE_FORM.
 ; input: c = species, b = form byte (with the gender bit)
 	bit MON_GENDER_F, b
 	ret z
@@ -498,23 +498,13 @@ ApplyGenderCosmeticForm::
 	and FORM_MASK
 	cp PLAIN_FORM + 1
 	ret nc
-	assert !HIGH(EEVEE)
-	ld a, b
-	and EXTSPECIES_MASK
 	ld a, c
-	jr nz, .not_eevee
-	cp EEVEE
-	ret nz
-	jr .female
-.not_eevee
 	cp LOW(LOPUNNY)
 	ret nz
 	ld a, b
 	and EXTSPECIES_MASK
 	cp HIGH(LOPUNNY) << MON_EXTSPECIES_F
 	ret nz
-.female
-	assert EEVEE_FEMALE_FORM == LOPUNNY_FEMALE_FORM
 	ld a, b
 	and ~FORM_MASK
 	or LOPUNNY_FEMALE_FORM
