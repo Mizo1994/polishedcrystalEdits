@@ -2203,6 +2203,7 @@ PopplioEggSpeciesMoves:
 	dp POPPLIO, PLAIN_FORM
 	db AMNESIA
 	db PERISH_SONG
+	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	db $ff
 
 DuskullEggSpeciesMoves:
