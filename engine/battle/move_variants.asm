@@ -3279,7 +3279,8 @@ CheckUserMoveIsMirrorShot::
 CheckUserMoveIsWindVariant::
 ; Carry if the user's current move is AncientPower's slot used as Silver Wind
 ; or Ominous Wind, Petal Dance's slot used as Heat Wave, Acid's slot used as
-; Air Cutter, or Draining Kiss's slot used as Storm Front (wind moves; see WindMoves). Preserves bc, de and hl.
+; Air Cutter, Draining Kiss's slot used as Storm Front, or Venoshock's slot used
+; as Gravel Storm (wind moves; see WindMoves). Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
@@ -3291,6 +3292,8 @@ CheckUserMoveIsWindVariant::
 	jr z, .acid
 	cp DRAINING_KISS
 	jr z, .draining_kiss
+	cp VENOSHOCK
+	jr z, .venoshock
 	cp ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	jr nz, .no
 	call CheckUserMoveIsSound.GetUserSpecies
@@ -3312,6 +3315,11 @@ CheckUserMoveIsWindVariant::
 	jr .done
 .draining_kiss
 	call CheckUserIsStormFrontUser
+	jr .done
+.venoshock
+	call CheckUserMoveIsSound.GetUserSpecies
+	ld hl, GravelStormUsers
+	call GetSpeciesAndFormIndexFromHL
 	jr .done
 .no
 	and a
