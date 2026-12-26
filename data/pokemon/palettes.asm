@@ -880,6 +880,7 @@ INCLUDE "gfx/pokemon/scatterbug/normal.pal"
 INCLUDE "gfx/pokemon/scatterbug/shiny.pal"
 INCLUDE "gfx/pokemon/spewpa/normal.pal"
 INCLUDE "gfx/pokemon/spewpa/shiny.pal"
+VivillonPalettes:
 INCLUDE "gfx/pokemon/vivillon/normal.pal"
 INCLUDE "gfx/pokemon/vivillon/shiny.pal"
 INCLUDE "gfx/pokemon/flabebe/normal.pal"
@@ -1253,4 +1254,32 @@ MawileMiniPalettes: ; see UseMiniPalettePointer
 	RGB 12, 12, 12
 	RGB 31, 25, 08
 	RGB 16, 11, 25
+
+; Vivillon's, Floette's, and Florges' minis use the dark color for the wings or
+; flower. Their light colors must keep the same red and green, and no pic of
+; theirs may have a light color with the same low byte: it is how
+; SetWingOrFlowerColorByDVs tells minis from pics.
+DEF WING_FLOWER_MINI_LIGHT_COLOR_LOW EQU LOW(28 | (26 << B_COLOR_GREEN))
+VivillonMiniPalettes: ; see UseMiniPalettePointer
+	table_width 4 colors
+	; VIVILLON
+	RGB 28, 26, 28
+	RGB 28, 09, 15
+	RGB 28, 26, 31
+	RGB 30, 15, 24
+	; FLABEBE (same as its pic)
+INCLUDE "gfx/pokemon/flabebe/normal.pal"
+INCLUDE "gfx/pokemon/flabebe/shiny.pal"
+	; FLOETTE
+	RGB 28, 26, 21
+	RGB 28, 09, 14
+	RGB 28, 26, 31
+	RGB 26, 07, 09
+	; FLORGES
+	RGB 28, 26, 21
+	RGB 28, 09, 14
+	RGB 28, 26, 31
+	RGB 26, 07, 09
+.End:
+	assert_table_length 4
 endc

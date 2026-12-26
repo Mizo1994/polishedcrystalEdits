@@ -820,11 +820,25 @@ if !DEF(MONOCHROME)
 	ld e, a
 	ld a, h
 	sbc HIGH(MawilePalettes)
-	jr nz, .done
+	jr nz, .not_mawile
 	ld a, e
 	cp 2 * 2 colors ; normal and shiny
-	jr nc, .done
+	jr nc, .not_mawile
 	ld hl, MawileMiniPalettes
+	jr .got_table
+
+.not_mawile
+; So do Vivillon's and the Flabébé line's.
+	ld a, l
+	sub LOW(VivillonPalettes)
+	ld e, a
+	ld a, h
+	sbc HIGH(VivillonPalettes)
+	jr nz, .done
+	ld a, e
+	cp VivillonMiniPalettes.End - VivillonMiniPalettes
+	jr nc, .done
+	ld hl, VivillonMiniPalettes
 	jr .got_table
 else
 	ret ; no-optimize stub function

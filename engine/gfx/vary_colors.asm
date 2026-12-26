@@ -222,7 +222,7 @@ endc
 	jr .VaryColors
 
 .extspecies
-if !DEF(MONOCHROME)
+if !DEF(MONOCHROME) && !DEF(NOIR)
 	; Vivillon, Flabébé, Floette, and Florges have several base colors,
 	; which then get varied like any other mon's
 	assert HIGH(VIVILLON) << MON_EXTSPECIES_F == EXTSPECIES_MASK
@@ -357,7 +357,7 @@ INCLUDE "gfx/pokemon/smeargle.pal"
 .SmeargleShinyPals: ; TODO
 INCLUDE "gfx/pokemon/smeargle_shiny.pal"
 
-if !DEF(MONOCHROME)
+if !DEF(MONOCHROME) && !DEF(NOIR)
 SetWingOrFlowerColorByDVs:
 ; Replace the wing or flower color of the palette at hl with one of
 ; NUM_WING_FLOWER_COLORS, picked by the HP and Atk DVs at bc.
@@ -365,33 +365,38 @@ SetWingOrFlowerColorByDVs:
 ; a = species - VIVILLON
 ; Preserves hl and bc.
 	push hl
-	ld de, VivillonWingColors
-	and a
-	jr nz, .flower
-	ld a, [wColorVaryShiny]
-	and SHINY_MASK
-	jr z, .got_colors
-	ld de, VivillonShinyWingColors
-	jr .got_colors
-
-.flower
 	ld de, FlowerColors
+	and a
+	jr z, .vivillon
 	dec a
-	jr nz, .not_flabebe
-	; Flabébé's flower is its dark color; the others' is their light color
-	inc hl
-	inc hl
-	jr .got_colors
-.not_flabebe
+	jr z, .dark_color ; Flabébé
 	dec a
-	jr nz, .got_colors
+	jr nz, .check_mini ; Florges
 	; the Eternal Flower only has one color
 	ld a, [wColorVaryForm]
 	and FORM_MASK
 	cp FLOETTE_ETERNAL_FORM
 	jr z, .done
+	jr .check_mini
 
-.got_colors
+.vivillon
+	ld de, VivillonWingColors
+	ld a, [wColorVaryShiny]
+	and SHINY_MASK
+	jr z, .check_mini
+	ld de, VivillonShinyWingColors
+
+.check_mini
+	; The wings or flower are the light color in pics (except Flabébé's),
+	; but the dark color in minis, which all have the same low byte in their
+	; light color (see VivillonMiniPalettes).
+	ld a, [hl]
+	cp WING_FLOWER_MINI_LIGHT_COLOR_LOW
+	jr nz, .got_color
+.dark_color
+	inc hl
+	inc hl
+.got_color
 	; a = ~(HP and Atk DVs) % NUM_WING_FLOWER_COLORS
 	ld a, [bc]
 	cpl ; perfect DVs keep the default color
@@ -415,8 +420,6 @@ SetWingOrFlowerColorByDVs:
 .done
 	pop hl
 	ret
-
-DEF NUM_WING_FLOWER_COLORS EQU 6 ; including the default one
 
 FlowerColors:
 	table_width COLOR_SIZE
