@@ -69,7 +69,7 @@ BattleAnimFrameData:
 	dw .Frameset_45 ; 45
 	dw .Frameset_46 ; 46
 	dw .Frameset_47 ; 47
-	dw .Frameset_RazorWind2 ; 49
+	dw .Frameset_ShadowSneak ; 49 (was Razor Wind)
 	dw .Frameset_4b ; 4b
 	dw .Frameset_4c ; 4c
 	dw .Frameset_4d ; 4d
@@ -78,7 +78,7 @@ BattleAnimFrameData:
 	dw .Frameset_50 ; 50
 	dw .Frameset_51 ; 51
 	dw .Frameset_52 ; 52
-	dw .Frameset_ShadowSneak ; 53
+	dw .Frameset_53 ; 53
 	dw .Frameset_SpellbindWand ; 54 (Spellbind)
 	dw .Frameset_SpellbindCircle ; 55 (Spellbind)
 	dw .Frameset_56 ; 56
@@ -818,15 +818,6 @@ endr
 	battleoamframe BATTLEANIMOAMSET_57,  4, B_OAM_XFLIP, B_OAM_YFLIP
 	battleoamdelete
 
-.Frameset_RazorWind2:
-	battleoamframe BATTLEANIMOAMSET_56,  1, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLEANIMOAMSET_57,  1, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLEANIMOAMSET_58,  1, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLEANIMOAMSET_57,  1
-	battleoamframe BATTLEANIMOAMSET_58,  1
-	battleoamframe BATTLEANIMOAMSET_57,  2, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamdelete
-
 .Frameset_4b:
 	battleoamframe BATTLEANIMOAMSET_59,  1
 	battleoamframe BATTLEANIMOAMSET_5A,  1
@@ -872,6 +863,11 @@ endr
 	battleoamframe BATTLEANIMOAMSET_62,  1
 	battleoamframe BATTLEANIMOAMSET_63,  1
 	battleoamend
+
+.Frameset_53:
+	battleoamframe BATTLEANIMOAMSET_63,  7
+	battleoamframe BATTLEANIMOAMSET_64,  7
+	battleoamrestart
 
 .Frameset_ShadowSneak:
 	battleoamwait 8
