@@ -681,6 +681,8 @@ _BattleCommand_recoil:
 	jr z, .OneThirdRecoil
 	cp FLARE_BLITZ_WAVE_CRASH
 	jr z, .OneThirdRecoil
+	cp WILD_CHARGE
+	jr z, .OneThirdRecoil
 	cp HEAD_SMASH
 	jr z, .HeadSmash
 	cp ZAP_CANNON_LIGHT_OF_RUIN

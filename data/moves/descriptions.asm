@@ -488,8 +488,8 @@ StrengthDescription:
 	done
 
 RageDescription:
-	text "May raise one of"
-	next "the user's stats."
+	text "Raises one of the"
+	next "user's stats."
 	done
 
 CloseCombatDescription:
