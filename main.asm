@@ -30,6 +30,11 @@ INCLUDE "engine/events/mint_tea.asm"
 INCLUDE "engine/events/eusine.asm"
 
 
+SECTION "Roamer Rewards", ROMX
+
+INCLUDE "engine/events/roamer_reward.asm"
+
+
 SECTION "bank2", ROMX
 
 INCLUDE "engine/overworld/player_object.asm"

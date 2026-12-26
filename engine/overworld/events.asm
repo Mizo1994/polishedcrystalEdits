@@ -1280,8 +1280,10 @@ RoamingSuicuneBattleScript:
 	special CheckBattleCaughtResult
 	iffalsefwd .nocatch
 	setflag ENGINE_PLAYER_CAUGHT_SUICUNE
-.nocatch
 	end
+
+.nocatch
+	farsjump RoamerRewardScript
 
 RoamingRaikouBattleScript:
 	randomwildmon
@@ -1290,8 +1292,10 @@ RoamingRaikouBattleScript:
 	special CheckBattleCaughtResult
 	iffalsefwd .nocatch
 	setflag ENGINE_PLAYER_CAUGHT_RAIKOU
-.nocatch
 	end
+
+.nocatch
+	farsjump RoamerRewardScript
 
 RoamingEnteiBattleScript:
 	randomwildmon
@@ -1300,8 +1304,10 @@ RoamingEnteiBattleScript:
 	special CheckBattleCaughtResult
 	iffalsefwd .nocatch
 	setflag ENGINE_PLAYER_CAUGHT_ENTEI
-.nocatch
 	end
+
+.nocatch
+	farsjump RoamerRewardScript
 
 CanUseSweetHoney::
 	ld hl, wStatusFlags
