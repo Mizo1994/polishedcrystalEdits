@@ -771,7 +771,7 @@ DEF CLEAVE_GASH_FRAME  EQU 14
 	const BATTLEANIMFRAMESET_45
 	const BATTLEANIMFRAMESET_46
 	const BATTLEANIMFRAMESET_47
-	const BATTLEANIMFRAMESET_RAZOR_WIND_2
+	const BATTLEANIMFRAMESET_SHADOW_SNEAK ; was RAZOR_WIND_2, which only unused objects had
 	const BATTLEANIMFRAMESET_4B
 	const BATTLEANIMFRAMESET_4C
 	const BATTLEANIMFRAMESET_4D
@@ -780,7 +780,7 @@ DEF CLEAVE_GASH_FRAME  EQU 14
 	const BATTLEANIMFRAMESET_50
 	const BATTLEANIMFRAMESET_51
 	const BATTLEANIMFRAMESET_52
-	const BATTLEANIMFRAMESET_SHADOW_SNEAK
+	const BATTLEANIMFRAMESET_53 ; Wrap switches to this from 52
 	const BATTLEANIMFRAMESET_54
 	const BATTLEANIMFRAMESET_55
 	const BATTLEANIMFRAMESET_56
@@ -966,6 +966,24 @@ DEF NUM_BATTLEANIMFRAMESETS EQU const_value
 	assert NUM_BATTLEANIMFRAMESETS <= $100, \
 		"frameset IDs must fit in one byte; reuse an existing frameset below"
 
+; Animation functions reach these framesets by adding to the ID of the one before,
+; so they look unused, but nothing else can take their place. If one of these
+; asserts fails, a new frameset has replaced one that a function still needs.
+MACRO assert_consecutive_framesets
+	for i, 2, _NARG + 1
+		assert BATTLEANIMFRAMESET_\1 + i - 1 == BATTLEANIMFRAMESET_\<i>, \
+			"BATTLEANIMFRAMESET_\<i> must follow the framesets listed before it"
+	endr
+ENDM
+	assert_consecutive_framesets 3C, 3D ; BattleAnimFunction_Bite
+	assert_consecutive_framesets 52, 53 ; BattleAnimFunction_Wrap
+	assert_consecutive_framesets 61, 62 ; BattleAnimFunction_Dizzy
+	assert_consecutive_framesets IMP, IMP_FLIPPED ; BattleAnimFunction_Dizzy
+	assert_consecutive_framesets AMNESIA_1, AMNESIA_2, AMNESIA_3_RECOVER ; BattleAnimFunction_Amnesia
+	assert_consecutive_framesets 6A, 6B, 6C ; BattleAnimFunction_String
+	assert_consecutive_framesets 81, 82, 83 ; BattleAnimFunction_SpeedLine
+	assert_consecutive_framesets A0, A1 ; BattleAnimFunction_Clamp_Encore
+
 DEF BATTLEANIMFRAMESET_COSMIC_POWER_BG EQU BATTLEANIMFRAMESET_94 ; reuses an unused frameset ID
 ; 95 and 96 were only reachable from the unused Mind Reader object; 9B was unused
 DEF BATTLEANIMFRAMESET_TAUNT EQU BATTLEANIMFRAMESET_95
@@ -1005,7 +1023,8 @@ DEF BATTLEANIMFRAMESET_CHERUB EQU BATTLEANIMFRAMESET_SEISMIC_TOSS
 ; one frame slower per sparkle
 DEF BATTLEANIMFRAMESET_SPARKLE_LONG EQU BATTLEANIMFRAMESET_30
 ; only used by unused objects
-DEF BATTLEANIMFRAMESET_RAZOR_WIND_1 EQU BATTLEANIMFRAMESET_RAZOR_WIND_2
+DEF BATTLEANIMFRAMESET_RAZOR_WIND_1 EQU BATTLEANIMFRAMESET_SHADOW_SNEAK
+DEF BATTLEANIMFRAMESET_RAZOR_WIND_2 EQU BATTLEANIMFRAMESET_SHADOW_SNEAK
 DEF BATTLEANIMFRAMESET_4A EQU BATTLEANIMFRAMESET_4B
 
 ; BattleAnimOAMData indexes (see data/battle_anims/oam.asm)

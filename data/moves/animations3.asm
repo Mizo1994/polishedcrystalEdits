@@ -46,9 +46,9 @@ BattleAnim3_PoisonTail:
 	anim_obj ANIM_OBJ_BIND1, 132, 48, $0
 	anim_wait 8
 	; it squeezes poison into the target
-	anim_incobj 1
-	anim_incobj 2
-	anim_incobj 3
+	anim_incobj 7 ; objects 1-6 are gone, so the coils are 7-9
+	anim_incobj 8
+	anim_incobj 9
 	anim_obp0 $a4 ; the poison is purple instead of black
 .loop
 	anim_sound 0, 1, SFX_TOXIC
