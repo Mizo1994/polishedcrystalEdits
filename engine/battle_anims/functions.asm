@@ -6775,24 +6775,18 @@ BattleAnimFunction_IcePeakPiece:
 	db  1, -1
 
 BattleAnimFunction_Barb:
-; Slides out of the user, pointing away from it, then stays there
+; Flies out of the user, pointing away from it
 ; Obj Param: Direction, in multiples of $8 ($40 is added to be drawn behind the user)
 	call BattleAnim_AnonJumptable
 .anon_dw
 	dw .init
-	dw .out
-	dw DoNothing
+	dw .step
 
 .init
 	call BattleAnimFunc_RadialInit
 	ld a, BARB_FRAME
 	jmp BattleAnim_ForceFrame
 
-.out
-	ld hl, BATTLEANIMSTRUCT_VAR1
-	add hl, bc
-	ld a, [hl]
-	cp 28
-	jmp nc, BattleAnim_IncAnonJumptableIndex
-	lb de, 6, 80
+.step
+	lb de, 5, 36
 	jmp BattleAnimFunc_RadialStep

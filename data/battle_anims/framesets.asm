@@ -907,12 +907,6 @@ endr
 	battleoamframe BATTLEANIMOAMSET_CLEAVE_GASH, 28
 	battleoamframe BATTLEANIMOAMSET_CLEAVE_CUT,  5
 	battleoamdelete
-	db 0 ; padding
-	; IRON_TAIL_FRAME: the tail is raised, then slams down
-	battleoamframe BATTLEANIMOAMSET_IRON_TAIL_1, 14
-	battleoamframe BATTLEANIMOAMSET_IRON_TAIL_2,  2
-	battleoamframe BATTLEANIMOAMSET_IRON_TAIL_3, 28
-	battleoamdelete
 
 .Frameset_SpellbindWand:
 	battleoamframe BATTLEANIMOAMSET_SPELLBIND_WAND, 32

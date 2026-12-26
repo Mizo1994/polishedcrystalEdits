@@ -152,7 +152,6 @@ AnimObjGFX:
 	battleanimgfx2 23, AnimObjIcePeakGFX
 	battleanimgfx2 4, AnimObjNeedlesGFX
 	battleanimgfx2 3, AnimObjPoisonDropsGFX
-	battleanimgfx2 42, AnimObjIronTailGFX
 	battleanimgfx2 12, AnimObjBarbsGFX
 	assert_table_length NUM_ANIM_GFX + 1
 

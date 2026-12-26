@@ -390,9 +390,6 @@ BattleAnimOAMData:
 	battleanimoam $00,  1, .OAMData_0f ; BATTLEANIMOAMSET_POISON_DROP_DOWN
 	battleanimoam $01,  1, .OAMData_0f ; BATTLEANIMOAMSET_POISON_DROP_RIGHT
 	battleanimoam $02,  1, .OAMData_0f ; BATTLEANIMOAMSET_POISON_DROP_DOWN_RIGHT
-	battleanimoam $00, 13, .OAMData_IronTail1 ; BATTLEANIMOAMSET_IRON_TAIL_1
-	battleanimoam $0d, 15, .OAMData_IronTail2 ; BATTLEANIMOAMSET_IRON_TAIL_2
-	battleanimoam $1c, 14, .OAMData_IronTail3 ; BATTLEANIMOAMSET_IRON_TAIL_3
 	battleanimoam $00,  4, .OAMData_03            ; BATTLEANIMOAMSET_BARB
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
@@ -2746,51 +2743,3 @@ BattleAnimOAMData:
 	dbsprite  -2,   0, -3, 3, $06, $0
 	dbsprite  -2,   1, -1, 1, $07, $0
 	dbsprite  -1,   1, -1, 1, $08, $0
-
-.OAMData_IronTail1:
-	dbsprite  -2,  -7, 2, 5, $00, $0
-	dbsprite  -2,  -6, 2, 5, $01, $0
-	dbsprite  -1,  -6, 2, 5, $02, $0
-	dbsprite  -2,  -5, 2, 5, $03, $0
-	dbsprite  -1,  -5, 2, 5, $04, $0
-	dbsprite  -1,  -4, 2, 5, $05, $0
-	dbsprite   0,  -4, 2, 5, $06, $0
-	dbsprite  -1,  -3, 2, 5, $07, $0
-	dbsprite   0,  -3, 2, 5, $08, $0
-	dbsprite  -1,  -2, 2, 5, $09, $0
-	dbsprite   0,  -2, 2, 5, $0a, $0
-	dbsprite  -1,  -1, 2, 5, $0b, $0
-	dbsprite   0,  -1, 2, 5, $0c, $0
-
-.OAMData_IronTail2:
-	dbsprite   1,  -7, 4, 6, $00, $0
-	dbsprite   0,  -6, 4, 6, $01, $0
-	dbsprite   1,  -6, 4, 6, $02, $0
-	dbsprite   2,  -6, 4, 6, $03, $0
-	dbsprite   0,  -5, 4, 6, $04, $0
-	dbsprite   1,  -5, 4, 6, $05, $0
-	dbsprite   0,  -4, 4, 6, $06, $0
-	dbsprite   1,  -4, 4, 6, $07, $0
-	dbsprite  -1,  -3, 4, 6, $08, $0
-	dbsprite   0,  -3, 4, 6, $09, $0
-	dbsprite   1,  -3, 4, 6, $0a, $0
-	dbsprite  -1,  -2, 4, 6, $0b, $0
-	dbsprite   0,  -2, 4, 6, $0c, $0
-	dbsprite  -1,  -1, 4, 6, $0d, $0
-	dbsprite   0,  -1, 4, 6, $0e, $0
-
-.OAMData_IronTail3:
-	dbsprite   3,  -5, 4, 5, $00, $0
-	dbsprite   2,  -4, 4, 5, $01, $0
-	dbsprite   3,  -4, 4, 5, $02, $0
-	dbsprite   4,  -4, 4, 5, $03, $0
-	dbsprite   0,  -3, 4, 5, $04, $0
-	dbsprite   1,  -3, 4, 5, $05, $0
-	dbsprite   2,  -3, 4, 5, $06, $0
-	dbsprite   3,  -3, 4, 5, $07, $0
-	dbsprite   4,  -3, 4, 5, $08, $0
-	dbsprite  -1,  -2, 4, 5, $09, $0
-	dbsprite   0,  -2, 4, 5, $0a, $0
-	dbsprite   1,  -2, 4, 5, $0b, $0
-	dbsprite  -1,  -1, 4, 5, $0c, $0
-	dbsprite   0,  -1, 4, 5, $0d, $0
