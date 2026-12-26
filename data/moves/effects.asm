@@ -2600,6 +2600,28 @@ Stomp:
 	posthiteffects
 	endmove
 
+JumpKick:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	doubleminimizedamage ; Supercell Slam only
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	posthiteffects
+	endmove
+
 SolarBeam:
 	checkobedience
 	usedmovetext

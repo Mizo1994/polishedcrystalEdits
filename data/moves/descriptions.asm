@@ -1422,6 +1422,11 @@ HiJumpKickDescription:
 	next "the user."
 	done
 
+SupercellSlamDescription:
+	text "An electric slam."
+	next "Hurts if it misses."
+	done
+
 DragonTailDescription:
 	text "Goes last. Knocks"
 	next "the foe away."
@@ -1850,6 +1855,11 @@ ShellSideArmDescription:
 ThunderKickDescription:
 	text "An electric kick."
 	next "Lowers Defense."
+	done
+
+DragonRushDescription:
+	text "A menacing tackle."
+	next "May cause flinch."
 	done
 
 TropKickDescription:

@@ -139,7 +139,7 @@ MoveEffectsPointers:
 	dw Fly
 	dw FlareBlitz
 	dw NormalHit
-	dw NormalHit
+	dw JumpKick
 	dw SwitchHit
 	dw SuckerPunch
 	dw ToxicSpikes

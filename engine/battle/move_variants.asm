@@ -146,6 +146,8 @@ INCLUDE "data/pokemon/steel_eater_users.asm"
 INCLUDE "data/pokemon/crystal_bolt_users.asm"
 INCLUDE "data/pokemon/storm_front_users.asm"
 INCLUDE "data/pokemon/dragon_tail_users.asm"
+INCLUDE "data/pokemon/supercell_slam_users.asm"
+INCLUDE "data/pokemon/dragon_rush_users.asm"
 INCLUDE "data/pokemon/laughing_gas_users.asm"
 INCLUDE "data/pokemon/twilight_night_users.asm"
 INCLUDE "data/pokemon/blood_moon_users.asm"
@@ -355,6 +357,20 @@ CheckUserIsInfestationUser::
 ; Preserves bc, de and hl.
 	push hl
 	ld hl, InfestationUsers
+	jr _CheckMoveUserInList
+
+CheckUserIsSupercellSlamUser::
+; Carry if the Pokemon using the current move is a Supercell Slam user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, SupercellSlamUsers
+	jr _CheckMoveUserInList
+
+CheckUserIsDragonRushUser::
+; Carry if the Pokemon using the current move is a Dragon Rush user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, DragonRushUsers
 	jr _CheckMoveUserInList
 
 CheckUserIsTropKickUser::
@@ -1175,9 +1191,17 @@ AdjustBattleMoveType:
 	jmp .SetEffect
 
 .TropKick:
-; Dizzy Punch's slot used as Trop Kick: always lowers Attack.
+; Dizzy Punch's slot used as Trop Kick: always lowers Attack. Dragon Rush (the
+; Dragon-type variant) is stronger, and has Stomp's effect with a 20% chance.
+	ld a, d
+	cp DRAGON
 	push de
 	lb de, EFFECT_ATTACK_DOWN_HIT, 100
+	jmp nz, .SetEffect
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], DRAGON_RUSH_POWER
+	lb de, EFFECT_STOMP, 20
 	jmp .SetEffect
 
 .PartingShot:
@@ -1582,9 +1606,14 @@ AdjustBattleMoveType:
 
 .DragonTail:
 ; High Jump Kick's slot used as Dragon Tail: much weaker, but it forces the target out
-; and doesn't hurt the user if it misses. Preserves de.
+; and doesn't hurt the user if it misses. Supercell Slam (the Electric-type variant)
+; keeps High Jump Kick's effect, with less power. Preserves de.
+	ld a, d
+	cp ELECTRIC
 	push de
 	lb de, EFFECT_DRAGON_TAIL, DRAGON_TAIL_POWER
+	jp nz, .SetEffectAndPower
+	lb de, EFFECT_JUMP_KICK, SUPERCELL_SLAM_POWER
 	jp .SetEffectAndPower
 
 .LaughingGas:
@@ -2175,6 +2204,9 @@ MoveStatVariants:
 	db DIZZY_PUNCH
 	dw TropKickUsers
 	db GRASS, 100
+	db DIZZY_PUNCH
+	dw DragonRushUsers
+	db DRAGON, 75
 	db ICICLE_CRASH
 	dw BlazeKickUsers
 	db FIRE, 0
@@ -2358,6 +2390,9 @@ MoveStatVariants:
 	db HI_JUMP_KICK
 	dw DragonTailUsers
 	db DRAGON, 0
+	db HI_JUMP_KICK
+	dw SupercellSlamUsers
+	db ELECTRIC, 95
 	db BUBBLE_BEAM
 	dw LaughingGasUsers
 	db POISON, 0
@@ -3979,6 +4014,8 @@ MoveNameVariants:
 	dw ThunderKickUsers, .ThunderKick
 	db DIZZY_PUNCH
 	dw TropKickUsers, .TropKick
+	db DIZZY_PUNCH
+	dw DragonRushUsers, .DragonRush
 	db ICICLE_CRASH
 	dw BlazeKickUsers, .BlazeKick
 	db AQUA_TAIL
@@ -4063,6 +4100,8 @@ MoveNameVariants:
 	dw StormFrontUsers, .StormFront
 	db HI_JUMP_KICK
 	dw DragonTailUsers, .DragonTail
+	db HI_JUMP_KICK
+	dw SupercellSlamUsers, .SupercellSlam
 	db BUBBLE_BEAM
 	dw LaughingGasUsers, .LaughingGas
 	db CAPTIVATE
@@ -4214,6 +4253,7 @@ MoveNameVariants.SteelEater:  db "Steel Eater@"
 MoveNameVariants.CrystalBolt: db "Crystal Bolt@"
 MoveNameVariants.StormFront:  db "Storm Front@"
 MoveNameVariants.DragonTail:  db "Dragon Tail@"
+MoveNameVariants.SupercellSlam: db "SupercelSlam@"
 MoveNameVariants.LaughingGas: db "Laughing Gas@"
 MoveNameVariants.EerieSpell:  db "Eerie Spell@"
 MoveNameVariants.BitterBlade: db "Bitter Blade@"
@@ -4242,6 +4282,7 @@ MoveNameVariants.FreezingGlare: db "Freeze Glare@"
 MoveNameVariants.ShellSideArm: db "ShellSideArm@"
 MoveNameVariants.ThunderKick: db "Thunder Kick@"
 MoveNameVariants.TropKick:    db "Trop Kick@"
+MoveNameVariants.DragonRush:  db "Dragon Rush@"
 MoveNameVariants.BlazeKick:   db "Blaze Kick@"
 MoveNameVariants.MountainGale: db "MountainGale@"
 MoveNameVariants.PowderSnow:  db "Powder Snow@"
@@ -4637,7 +4678,12 @@ GetPlayRoughFormIndex::
 	jmp GetListMovesFormIndex
 
 GetDizzyPunchFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Dizzy Punch, 1 Trop Kick.
+; Uses wListMovesSpecies/Form. Returns a = 0 Dizzy Punch, 1 Trop Kick,
+; 2 Dragon Rush.
+	ld hl, DragonRushUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
 	ld hl, TropKickUsers
 	jmp GetListMovesFormIndex
 
@@ -5028,7 +5074,12 @@ GetDrainingKissFormIndex::
 	jmp GetListMovesFormIndex
 
 GetHiJumpKickFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 High Jump Kick, 1 Dragon Tail.
+; Uses wListMovesSpecies/Form. Returns a = 0 High Jump Kick, 1 Dragon Tail,
+; 2 Supercell Slam.
+	ld hl, SupercellSlamUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
 	ld hl, DragonTailUsers
 	jmp GetListMovesFormIndex
 
@@ -5207,6 +5258,7 @@ MoveAnimVariants:
 	anim_variant DREAM_EATER, ANIM_CRYSTAL_BOLT, CrystalBoltUsers
 	anim_variant DRAINING_KISS, ANIM_STORM_FRONT, StormFrontUsers
 	anim_variant HI_JUMP_KICK, ANIM_DRAGON_TAIL, DragonTailUsers
+	anim_variant HI_JUMP_KICK, ANIM_SUPERCELL_SLAM, SupercellSlamUsers
 	anim_variant BUBBLE_BEAM, ANIM_LAUGHING_GAS, LaughingGasUsers
 	anim_variant HEAL_BELL, ANIM_AROMATHERAPY, AromatherapyUsers
 	anim_variant HEAL_BELL, ANIM_MAGUS_ROBE, MagusRobeUsers
@@ -5300,6 +5352,7 @@ MoveAnimVariants:
 	anim_variant STRANGE_STEAM, ANIM_SHELL_SIDE_ARM, ShellSideArmUsers
 	anim_variant PLAY_ROUGH, ANIM_THUNDER_KICK, ThunderKickUsers
 	anim_variant DIZZY_PUNCH, ANIM_TROP_KICK, TropKickUsers
+	anim_variant DIZZY_PUNCH, ANIM_DRAGON_RUSH, DragonRushUsers
 	anim_variant ICICLE_CRASH, ANIM_BLAZE_KICK, BlazeKickUsers
 	anim_variant AQUA_TAIL, ANIM_MOUNTAIN_GALE, MountainGaleUsers
 	anim_variant EMBER, ANIM_POWDER_SNOW, PowderSnowUsers

@@ -25,6 +25,7 @@ CharmanderEggSpeciesMoves:
 	db FLARE_BLITZ_WAVE_CRASH
 	db OUTRAGE
 	db MOONBLAST ; Boil
+	db DIZZY_PUNCH ; Dragon Rush
 	db $ff
 
 SquirtleEggSpeciesMoves:
@@ -652,6 +653,7 @@ RhyhornEggSpeciesMoves:
 	db ROCK_SLIDE
 	db COUNTER
 	db SHOCKWAVE
+	db DIZZY_PUNCH ; Dragon Rush
 	db $ff
 
 TangelaEggSpeciesMoves:
@@ -1521,6 +1523,7 @@ ArctibaxEggSpeciesMoves:
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db FLAMETHROWER ; Freeze-Dry
 	db SHOCKWAVE
+	db DIZZY_PUNCH ; Dragon Rush
 	db $ff
 
 WimpodEggSpeciesMoves:
@@ -1832,6 +1835,7 @@ AronEggSpeciesMoves:
 	db REVERSAL
 	db FOCUS_ENERGY
 	db SHOCKWAVE
+	db DIZZY_PUNCH ; Dragon Rush
 	db $ff
 
 NumelEggSpeciesMoves:
@@ -1859,6 +1863,7 @@ CottoneeEggSpeciesMoves:
 NoibatEggSpeciesMoves:
 	dp NOIBAT, PLAIN_FORM
 	db HEALINGLIGHT
+	db DIZZY_PUNCH ; Dragon Rush
 	db $ff
 
 FennekinEggSpeciesMoves:
@@ -2172,6 +2177,7 @@ DrampaEggSpeciesMoves:
 	dp DRAMPA, PLAIN_FORM
 	db HURRICANE
 	db PLAY_ROUGH
+	db DIZZY_PUNCH ; Dragon Rush
 	db $ff
 
 ZigzagoonEggSpeciesMoves:
@@ -2188,6 +2194,7 @@ RuffletEggSpeciesMoves:
 SwabluEggSpeciesMoves:
 	dp SWABLU, PLAIN_FORM
 	db BUG_BITE ; Pluck
+	db DIZZY_PUNCH ; Dragon Rush
 	db $ff
 
 FlittleEggSpeciesMoves:

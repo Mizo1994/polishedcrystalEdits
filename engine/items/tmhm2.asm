@@ -860,12 +860,15 @@ GetMoveDesc:
 .not_play_rough
 	cp DIZZY_PUNCH
 	jr nz, .not_dizzy_punch
-	; Dizzy Punch's slot doubles as Trop Kick
+	; Dizzy Punch's slot doubles as Trop Kick and Dragon Rush
 	farcall GetDizzyPunchFormIndex
 	and a
 	ld hl, DizzyPunchDescription
 	ret z
+	dec a
 	ld hl, TropKickDescription
+	ret z
+	ld hl, DragonRushDescription
 	ret
 
 .not_dizzy_punch
@@ -1376,12 +1379,15 @@ GetMoveDesc:
 .not_draining_kiss
 	cp HI_JUMP_KICK
 	jr nz, .not_hi_jump_kick
-	; High Jump Kick's slot doubles as Dragon Tail
+	; High Jump Kick's slot doubles as Dragon Tail and Supercell Slam
 	farcall GetHiJumpKickFormIndex
 	and a
 	ld hl, HiJumpKickDescription
 	ret z
+	dec a
 	ld hl, DragonTailDescription
+	ret z
+	ld hl, SupercellSlamDescription
 	ret
 
 .not_hi_jump_kick

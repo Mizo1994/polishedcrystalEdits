@@ -141,7 +141,7 @@
 	const AMNESIA       ; $85 (Spell Ward for SpellbindUsers)
 	const ROOST         ; $86 (Arcane Bloom for SpellbindUsers)
 	const TAUNT         ; $87 (new move; uses the old Fresh Snack slot, Fresh Snack is now FRESH_SNACK_RECOVER; Powder Dust for PowderDustUsers)
-	const HI_JUMP_KICK  ; $88 (Dragon Tail for DragonTailUsers)
+	const HI_JUMP_KICK  ; $88 (Dragon Tail for DragonTailUsers, Supercell Slam for SupercellSlamUsers)
 	const WISH          ; $89 (was a free slot; Mirror Shot is now OCTAZOOKA_MIRROR_SHOT for Mirror Shot users)
 	const DREAM_EATER   ; $8a (Crystal Bolt for CrystalBoltUsers)
 	const POISON_JAB    ; $8b
@@ -151,7 +151,7 @@
 	const BRAVE_BIRD    ; $8f
 	const FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; $90 (Lumina Crash, Overdrive, Torch Song or Chilling Water for some Pokemon)
 	const WATER_PULSE   ; $91
-	const DIZZY_PUNCH   ; $92 (Trop Kick for TropKickUsers)
+	const DIZZY_PUNCH   ; $92 (Trop Kick for TropKickUsers, Dragon Rush for DragonRushUsers)
 	const POISON_FANG   ; $93
 	const STRANGE_STEAM ; $94 (Freeze Glare for FreezingGlareUsers, Shell Side Arm for ShellSideArmUsers)
 	const EXTRASENSORY  ; $95 (Steel Eater for SteelEaterUsers)
@@ -475,35 +475,37 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_DRAGON_TAIL        ; (High Jump Kick move ID, Dragon Tail users)
 	const ANIM_CROSS_POISON       ; (Spark move ID, Cross Poison users)
 	const ANIM_SUPERPOWER         ; (Extreme Speed move ID, Superpower users)
+	const ANIM_DRAGON_RUSH        ; (Dizzy Punch move ID, Dragon Rush users)
+	const ANIM_SUPERCELL_SLAM     ; (High Jump Kick move ID, Supercell Slam users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
-	const ANIM_SLP                ; $112
-	const ANIM_BRN                ; $113
-	const ANIM_PSN                ; $114
-	const ANIM_SAP                ; $115
-	const ANIM_FRZ                ; $116
-	const ANIM_PAR                ; $117
-	const ANIM_IN_LOVE            ; $118
-	const ANIM_IN_SANDSTORM       ; $119
-	const ANIM_IN_HAIL            ; $11a
-	const ANIM_UNDER_CURSE        ; $11b
-	const ANIM_CONFUSED           ; $11c
-	const ANIM_STAT_UP            ; $11d
-	const ANIM_STAT_DOWN          ; $11e
-	const ANIM_SHARPEN            ; $11f
+	const ANIM_SLP                ; $114
+	const ANIM_BRN                ; $115
+	const ANIM_PSN                ; $116
+	const ANIM_SAP                ; $117
+	const ANIM_FRZ                ; $118
+	const ANIM_PAR                ; $119
+	const ANIM_IN_LOVE            ; $11a
+	const ANIM_IN_SANDSTORM       ; $11b
+	const ANIM_IN_HAIL            ; $11c
+	const ANIM_UNDER_CURSE        ; $11d
+	const ANIM_CONFUSED           ; $11e
+	const ANIM_STAT_UP            ; $11f
+	const ANIM_STAT_DOWN          ; $120
+	const ANIM_SHARPEN            ; $121
 
 	; These animations play no matter the battle animation settings
-	const ANIM_THROW_POKE_BALL    ; $120
-	const ANIM_SEND_OUT_MON       ; $121
-	const ANIM_RETURN_MON         ; $122
-	const ANIM_GHOST_TRANSFORM    ; $123
+	const ANIM_THROW_POKE_BALL    ; $122
+	const ANIM_SEND_OUT_MON       ; $123
+	const ANIM_RETURN_MON         ; $124
+	const ANIM_GHOST_TRANSFORM    ; $125
 
 	; Generic "hit" animations
-	const ANIM_MISS               ; $124
-	const ANIM_ENEMY_DAMAGE       ; $125
-	const ANIM_PLAYER_DAMAGE      ; $126
-	const ANIM_HIT_CONFUSION      ; $127
-	const ANIM_HELD_ITEM_TRIGGER  ; $128
+	const ANIM_MISS               ; $126
+	const ANIM_ENEMY_DAMAGE       ; $127
+	const ANIM_PLAYER_DAMAGE      ; $128
+	const ANIM_HIT_CONFUSION      ; $129
+	const ANIM_HELD_ITEM_TRIGGER  ; $12a
 
 DEF ANIM_AFFECTION EQU ANIM_IN_LOVE ; just an alias for now
 DEF NUM_BATTLE_ANIMS EQU const_value - 1
