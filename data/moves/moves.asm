@@ -136,7 +136,7 @@ endc
 	move HONE_CLAWS,      EFFECT_HONE_CLAWS,          0, DARK,       -1, 30,   0, STATUS
 	move AGILITY_ROCK_POLISH,         EFFECT_SPEED_UP_2,          0, PSYCHIC,    -1, 25,   0, STATUS
 	move QUICK_ATTACK,    EFFECT_PRIORITY_HIT,       40, NORMAL,    100, 30,   0, PHYSICAL
-	move RAGE,            EFFECT_RANDOM_UP_HIT,      60, DRAGON,    100, 10,  50, PHYSICAL
+	move RAGE,            EFFECT_RANDOM_UP_HIT,      60, DRAGON,    100, 10, 100, PHYSICAL
 	move TELEPORT,        EFFECT_TELEPORT,            0, PSYCHIC,    -1, 20,   0, STATUS
 	move STICKY_WEB,      EFFECT_STICKY_WEB,          0, BUG,        -1, 20,   0, STATUS
 	move DRAGON_PULSE_POLLEN_PUFF,    EFFECT_NORMAL_HIT,         90, DRAGON,    100, 10,   0, SPECIAL
