@@ -2075,11 +2075,12 @@ BattleAnim3_SacredSword:
 
 BattleAnim3_DragonRush:
 	; Dizzy Punch's slot for Dragon Rush users: Dragon Rage's blue fire flares up around
-	; the user, then it dashes at the target like Quick Attack, leaving a trail of
-	; flames, and the target is engulfed in a burst of the same fire
+	; the user, then it flies at the target like in U-turn, leaving a trail of flames,
+	; and the target is engulfed in a burst of the same fire
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGON_RAGE
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGON_RAGE
-	anim_3gfx ANIM_GFX_FIRE, ANIM_GFX_HIT, ANIM_GFX_SPEED
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_DRAGON_BLUR
+	anim_2gfx ANIM_GFX_FIRE, ANIM_GFX_SPEED
 	anim_bgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING, $0, BG_EFFECT_USER, $20
 	anim_sound 0, 0, SFX_OUTRAGE
 .flare
@@ -2110,30 +2111,26 @@ BattleAnim3_DragonRush:
 	anim_obj ANIM_OBJ_SPEED_LINE, 48, 88, $80
 	anim_obj ANIM_OBJ_SPEED_LINE, 56, 88, $81
 	anim_obj ANIM_OBJ_SPEED_LINE, 64, 88, $82
-	anim_wait 6
+	anim_wait 12
+	anim_2gfx ANIM_GFX_U_TURN, ANIM_GFX_FIRE
 	anim_sound 0, 1, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_FLARE_BLITZ, 60, 96, $4
-	anim_wait 1
-	anim_obj ANIM_OBJ_FLARE_BLITZ, 68, 92, $4
+	anim_obj ANIM_OBJ_BLUR_DIAGONAL, 64, 92, $14
+	anim_wait 3
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 64, 92, $4
 	anim_wait 2
-	anim_obj ANIM_OBJ_FLARE_BLITZ, 76, 88, $4
-	anim_wait 1
-	anim_obj ANIM_OBJ_FLARE_BLITZ, 84, 84, $4
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 76, 86, $4
 	anim_wait 2
-	anim_obj ANIM_OBJ_FLARE_BLITZ, 92, 80, $4
-	anim_wait 1
-	anim_obj ANIM_OBJ_FLARE_BLITZ, 100, 76, $4
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 88, 80, $4
 	anim_wait 2
-	anim_obj ANIM_OBJ_FLARE_BLITZ, 108, 72, $4
-	anim_wait 1
-	anim_obj ANIM_OBJ_FLARE_BLITZ, 116, 68, $4
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 100, 74, $4
 	anim_wait 2
-	anim_obj ANIM_OBJ_FLARE_BLITZ, 124, 64, $4
-	anim_wait 1
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 112, 68, $4
 	anim_wait 2
 	anim_clearobjs
 	anim_wait 1
 	; the impact
+	anim_2gfx ANIM_GFX_FIRE, ANIM_GFX_HIT
+	anim_wait 1
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $3, $0
 	anim_sound 0, 1, SFX_MEGA_KICK
