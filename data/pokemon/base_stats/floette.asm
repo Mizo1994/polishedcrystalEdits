@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F100, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for FLOETTE, PASTEL_VEIL, PASTEL_VEIL, NATURAL_CURE
+	abilities_for FLOETTE, PASTEL_VEIL, SUSTAINABILITY, NATURAL_CURE
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_FAIRY, EGG_FAIRY ; egg groups
 
