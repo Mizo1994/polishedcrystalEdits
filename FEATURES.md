@@ -76,7 +76,7 @@ For the authoritative, per-species rules and the complete list of included Poké
 * Continuous Repel system. (You will be prompted when one wears off.)
 * Cure poison when it reaches 1 HP outside a battle.
 * Eggs hatch at level 1. Abilities or items like Flame Body and the Oval Charm make eggs hatch faster.
-* Trees randomly give 1, 2, or 3 Berries.
+* Trees randomly give 2 to 6 Berries, or 1 to 3 Apricorns.
 * Surf at Bicycle/Running Shoes speed.
 * Maximum $9,999,999 money and 50,000 coins.
 * Bag pocket sizes: Items 75, Medicine 37, Balls 25, Berries 31 (per-pocket capacities; item stacks up to 99).
