@@ -142,8 +142,12 @@ _CheckContactMove::
 .not_mega_drain
 	cp PSYCHO_CUT
 	jr nz, .not_psycho_cut
-	; Psychic Fangs (Psycho Cut's slot for PsychicFangsUsers) makes contact
+	; Psychic Fangs and Cross Poison (Psycho Cut's slot for PsychicFangsUsers and
+	; CrossPoisonUsers) make contact
 	farcall CheckUserIsPsychicFangsUser
+	ccf
+	ret nc
+	farcall CheckUserIsCrossPoisonUser
 	ccf
 	ret nc
 	ld a, PSYCHO_CUT

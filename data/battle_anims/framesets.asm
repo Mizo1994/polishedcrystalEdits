@@ -1158,6 +1158,13 @@ ENDR
 .Frameset_72:
 	battleoamframe BATTLEANIMOAMSET_1E,  8
 	battleoamend
+	db 0 ; an end command is one byte shorter than a frame
+	; frames 2 and 4: only reached by BattleAnimFunction_NeedleSwarm
+	battleoamframe BATTLEANIMOAMSET_NEEDLE_SWARM_1,  8
+	battleoamend
+	db 0
+	battleoamframe BATTLEANIMOAMSET_NEEDLE_SWARM_2,  8
+	battleoamend
 
 .Frameset_73:
 	battleoamframe BATTLEANIMOAMSET_1B,  7

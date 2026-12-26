@@ -468,6 +468,8 @@ endc
 	fardw3 BattleAnim3_Defog
 	fardw3 BattleAnim3_MortalSpin
 	fardw3 BattleAnim3_DragonTail
+	fardw3 BattleAnim3_CrossPoison
+	fardw3 BattleAnim3_Superpower
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn

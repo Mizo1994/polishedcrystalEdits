@@ -126,6 +126,7 @@ DEF CHILLING_WATER_POWER   EQU 75 ; Fiery Dance's slot
 DEF FREEZE_DRY_POWER       EQU 70 ; Flamethrower's slot
 DEF STEEL_EATER_POWER      EQU 70 ; Extrasensory's slot
 DEF CRYSTAL_BOLT_POWER     EQU 75 ; Dream Eater's slot
+DEF CROSS_POISON_POWER     EQU 70 ; Psycho Cut's slot
 DEF DRAGON_TAIL_POWER      EQU 60 ; High Jump Kick's slot
 DEF STORM_FRONT_POWER      EQU 65 ; Draining Kiss's slot
 DEF NIGHT_DAZE_POWER       EQU 85 ; Psyshock's slot

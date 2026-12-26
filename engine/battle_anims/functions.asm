@@ -165,6 +165,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_StartAtFrame
 	dw BattleAnimFunction_IcePeak
 	dw BattleAnimFunction_IcePeakPiece
+	dw BattleAnimFunction_NeedleSwarm
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -3381,6 +3382,24 @@ BattleAnimFunction_Needle:
 	add hl, bc
 	ld a, [hl]
 	jmp BattleAnim_StepToTarget
+
+BattleAnimFunction_NeedleSwarm:
+; Several needles that fly from the user to the target together
+; Obj Param: Upper nybble: the first frame of .Frameset_72 to play (2 or 4, two
+; patterns of needles). Lower nybble: how fast they fly
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .init
+	dw BattleAnimFunction_Needle.one
+
+.init
+	call BattleAnim_IncAnonJumptableIndex
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	swap a
+	and $f
+	jmp BattleAnim_ForceFrame
 
 BattleAnimFunction_ThiefPayday:
 	call BattleAnim_AnonJumptable

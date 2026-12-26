@@ -134,6 +134,11 @@ SECTION "Effect Command Pointers", ROMX
 INCLUDE "data/battle/effect_command_pointers.asm"
 
 
+SECTION "Prof Oaks PC", ROMX
+
+INCLUDE "engine/events/prof_oaks_pc.asm"
+
+
 SECTION "bank9", ROMX
 
 INCLUDE "engine/menus/menu.asm"
@@ -146,7 +151,6 @@ INCLUDE "engine/pokemon/mon_submenu.asm"
 INCLUDE "engine/battle/menu.asm"
 INCLUDE "engine/items/buy_sell_toss.asm"
 INCLUDE "engine/menus/trainer_card.asm"
-INCLUDE "engine/events/prof_oaks_pc.asm"
 INCLUDE "engine/overworld/decorations.asm"
 INCLUDE "engine/battle/read_trainer_dvs.asm"
 INCLUDE "engine/battle/returntobattle_useball.asm"

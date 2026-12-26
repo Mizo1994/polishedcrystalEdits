@@ -497,6 +497,11 @@ CloseCombatDescription:
 	next "Def and Sp.Def."
 	done
 
+SuperpowerDescription:
+	text "Lowers the user's"
+	next "Attack and Def."
+	done
+
 GlaiveRushDescription:
 	text "Until it moves, the"
 	next "user is hit harder."
@@ -620,6 +625,11 @@ SonicboomDescription:
 PsywaveDescription:
 	text "Damage varies with"
 	next "the user's level."
+	done
+
+CrossPoisonDescription:
+	text "Often a critical"
+	next "hit. May poison."
 	done
 
 PsychicFangsDescription:

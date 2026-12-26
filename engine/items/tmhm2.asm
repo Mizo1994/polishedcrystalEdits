@@ -1062,22 +1062,28 @@ GetMoveDesc:
 .not_mega_drain
 	cp PSYCHO_CUT
 	jr nz, .not_psycho_cut
-	; Psycho Cut's slot doubles as Psychic Fangs
+	; Psycho Cut's slot doubles as Psychic Fangs and Cross Poison
 	farcall GetPsychoCutFormIndex
 	and a
 	ld hl, XScissorDescription
 	ret z
+	dec a
+	ld hl, CrossPoisonDescription
+	ret nz
 	ld hl, PsychicFangsDescription
 	ret
 
 .not_psycho_cut
 	cp CLOSE_COMBAT
 	jr nz, .not_close_combat
-	; Close Combat's slot doubles as Glaive Rush
+	; Close Combat's slot doubles as Glaive Rush and Superpower
 	farcall GetCloseCombatFormIndex
 	and a
 	ld hl, CloseCombatDescription
 	ret z
+	dec a
+	ld hl, SuperpowerDescription
+	ret nz
 	ld hl, GlaiveRushDescription
 	ret
 

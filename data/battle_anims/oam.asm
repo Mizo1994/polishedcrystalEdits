@@ -385,6 +385,8 @@ BattleAnimOAMData:
 	battleanimoam $00,  8, .OAMData_IcePeakBroken ; BATTLEANIMOAMSET_ICE_PEAK_TOP
 	battleanimoam $00,  6, .OAMData_IcePeakLeft ; BATTLEANIMOAMSET_ICE_PEAK_LEFT
 	battleanimoam $00,  4, .OAMData_IcePeakRight ; BATTLEANIMOAMSET_ICE_PEAK_RIGHT
+	battleanimoam $00,  4, .OAMData_NeedleSwarm1 ; BATTLEANIMOAMSET_NEEDLE_SWARM_1
+	battleanimoam $00,  4, .OAMData_NeedleSwarm2 ; BATTLEANIMOAMSET_NEEDLE_SWARM_2
 	assert_table_length NUM_BATTLEANIMOAMSETS
 
 .OAMData_11:
@@ -2766,3 +2768,14 @@ BattleAnimOAMData:
 	dbsprite   1,   0, 4, 4, $0c, $0
 	dbsprite   0,   1, 4, 4, $15, $0
 	dbsprite   1,   1, 4, 4, $16, $0
+
+.OAMData_NeedleSwarm1:
+	dbsprite  -2,  -1, 0, 2, $00, $0
+	dbsprite   0,  -2, 3, 0, $01, $0
+	dbsprite  -1,   0, 5, 3, $02, $0
+	dbsprite   1,   0, 2, 6, $03, $0
+.OAMData_NeedleSwarm2:
+	dbsprite  -1,  -2, 1, 4, $02, $0
+	dbsprite   1,  -1, 4, 1, $00, $0
+	dbsprite  -2,   1, 5, 0, $03, $0
+	dbsprite   0,   1, 2, 5, $01, $0

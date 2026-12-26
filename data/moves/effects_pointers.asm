@@ -220,4 +220,5 @@ MoveEffectsPointers:
 	dw MyceliumTrap
 	dw MortalSpin
 	dw DragonTail
+	dw Superpower
 	assert_table_length NUM_MOVE_EFECTS
