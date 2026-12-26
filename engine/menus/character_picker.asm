@@ -1,5 +1,5 @@
-; The character picker: a grid of the player characters, then their skin tones
-; and outfit colors. Used by the new game intro and by the stylist.
+; The character picker: a grid of the player characters, then their skin tones,
+; outfit colors, and Bag colors. Used by the new game intro and by the stylist.
 
 DEF wCustomOutfitRGB EQUS "wStringBuffer4" ; red, green, blue (0-31)
 DEF wCustomOutfitCursor EQUS "wStringBuffer4 + 3" ; 0-2
@@ -8,18 +8,19 @@ DEF wCharacterPickerLocked EQUS "wStringBuffer4 + 5" ; nonzero for the stylist
 DEF wCharacterPickerList EQUS "wStringBuffer4 + 6" ; 0 for the boys, 1 for the girls
 DEF wCharacterPickerPos EQUS "wStringBuffer4 + 7" ; position in that list
 DEF wCharacterPickerScreen EQUS "wStringBuffer4 + 8" ; PICKER_* constant
-DEF wOldPlayerLook EQUS "wStringBuffer3" ; the stylist: gender, skin tone, outfit color (2)
+DEF wOldPlayerLook EQUS "wStringBuffer3" ; the stylist: gender, skin tone, outfit color (2), Bag color
 
 ; wCharacterPickerScreen
 	const_def
 	const PICKER_CHARACTERS ; 0
 	const PICKER_SKIN_TONES ; 1
 	const PICKER_OUTFITS    ; 2
-	const PICKER_CUSTOM     ; 3
+	const PICKER_BAG        ; 3
+	const PICKER_CUSTOM     ; 4 (a custom outfit color)
 
 ; BG palettes (see _CGB_IntroGenderPals)
 	const_def
-	const PAL_PICKER_PORTRAIT ; 0
+	const PAL_PICKER_PORTRAIT ; 0 (or the Bag's background)
 	const PAL_PICKER_PANEL    ; 1
 	const PAL_PICKER_TABS     ; 2
 	const PAL_PICKER_BAR      ; 3
@@ -60,10 +61,13 @@ DEF wOldPlayerLook EQUS "wStringBuffer3" ; the stylist: gender, skin tone, outfi
 	const_skip
 	const PICKER_TILE_OUTLINE_CURSOR_RIGHT ; $5b (other or last column)
 	const_skip
+	const PICKER_TILE_BAG_EDGE           ; $5d
 DEF NUM_PICKER_TILES EQU const_value - PICKER_TILE_CURSOR_TOP
-	const COLOR_SLIDER_BAR_TILE          ; $5d
+	const COLOR_SLIDER_BAR_TILE          ; $5e
 DEF COLOR_SLIDER_KNOB_TILE EQU 4 ; in vTiles0, after the 4 overworld sprite tiles
 DEF COLOR_SLIDER_FIRST_OAM EQU 4 ; after the 4 overworld sprite entries
+
+DEF PICKER_BAG_OBJ_TILE EQU 5 ; in vTiles0, after the slider knob tile
 
 DEF PICKER_COLUMNS EQU 4
 DEF PICKER_CELLS EQU 4 * PICKER_COLUMNS
@@ -72,7 +76,8 @@ DEF CUSTOM_OUTFIT_COLOR EQU 16 ; "Default", 15 presets, then "Custom"
 DEF NUM_OUTFIT_COLOR_ENTRIES EQU CUSTOM_OUTFIT_COLOR + 1
 
 PickPlayerLook::
-; The new game intro: pick wPlayerGender, wPlayerSkinTone and wPlayerOutfitColor.
+; The new game intro: pick wPlayerGender, wPlayerSkinTone, wPlayerOutfitColor
+; and wPlayerBagColor.
 	xor a
 	ld [wCharacterPickerLocked], a
 	; fallthrough
@@ -87,14 +92,17 @@ _PickPlayerLook:
 .pick_skin_tone
 	call SkinTonePicker
 	jr c, .pick_character
+.pick_outfit
 	call OutfitColorPicker
 	jr c, .pick_skin_tone
+	call BagColorPicker
+	jr c, .pick_outfit
 	and a
 	ret
 
 ChangePlayerLook::
 ; The stylist: pick a new character from your own Boy or Girl list, then a
-; skin tone and outfit color. B on the character grid keeps your old look.
+; skin tone, outfit color and Bag color. B on the character grid keeps your old look.
 	ld hl, wOldPlayerLook
 	ld a, [wPlayerGender]
 	ld [hli], a
@@ -103,6 +111,8 @@ ChangePlayerLook::
 	ld a, [wPlayerOutfitColor]
 	ld [hli], a
 	ld a, [wPlayerOutfitColor + 1]
+	ld [hli], a
+	ld a, [wPlayerBagColor]
 	ld [hl], a
 	ld a, TRUE
 	ld [wCharacterPickerLocked], a
@@ -119,8 +129,10 @@ ChangePlayerLook::
 	ld [wPlayerSkinTone], a
 	ld a, [hli]
 	ld [wPlayerOutfitColor], a
-	ld a, [hl]
+	ld a, [hli]
 	ld [wPlayerOutfitColor + 1], a
+	ld a, [hl]
+	ld [wPlayerBagColor], a
 .done
 	xor a
 	ld [wCharacterPickerLocked], a
@@ -623,6 +635,23 @@ OutfitColorPicker:
 	ret
 
 .DrawCells:
+	ld a, [wMenuSelection]
+	call DrawPickerSwatches
+	hlcoord 10, 13
+	ld de, .CustomString
+	rst PlaceString
+	ld de, .Prompt
+	call PlacePickerPrompt
+	ld a, [wMenuSelection]
+	ld hl, OutfitColorNames
+	jmp PlacePickerName
+
+.CustomString: db "Custom…@"
+.Prompt: db "Outfit:@"
+
+DrawPickerSwatches:
+; Draw the default and preset colors, with the cursor around entry a.
+	push af
 	call ClearPickerPanel
 	ld e, 0
 .cell_loop
@@ -649,24 +678,11 @@ OutfitColorPicker:
 	ld a, e
 	cp CUSTOM_OUTFIT_COLOR
 	jr c, .cell_loop
-	call .DrawOutlines
-	hlcoord 10, 13
-	ld de, .CustomString
-	rst PlaceString
-	ld a, [wMenuSelection]
-	call DrawPickerCursor
-	ld a, [wMenuSelection]
-	cp CUSTOM_OUTFIT_COLOR
-	call c, .OutlineCursor
-	ld de, .Prompt
-	call PlacePickerPrompt
-	ld a, [wMenuSelection]
-	ld hl, OutfitColorNames
-	jmp PlacePickerName
-
-.DrawOutlines:
-; Outline the colors in the blank tiles around them.
-	hlcoord 7, 3
+	; outline the colors in the blank tiles around them
+	xor a
+	call GetPickerCell
+	ld bc, -SCREEN_WIDTH - 1
+	add hl, bc
 	ld a, PICKER_TILE_OUTLINE_ROWS
 	call .OutlineRow
 	ld b, CUSTOM_OUTFIT_COLOR / PICKER_COLUMNS - 1
@@ -678,41 +694,15 @@ OutfitColorPicker:
 	jr nz, .outline_loop
 	call .OutlineColumns
 	ld a, PICKER_TILE_OUTLINE_ROWS + 2
-	; fallthrough
+	call .OutlineRow
+	pop af
+	push af
+	call DrawPickerCursor
+	pop af
+	cp CUSTOM_OUTFIT_COLOR
+	ret nc
 
-.OutlineRow:
-; Place tile a above or below each color.
-	ld c, PICKER_COLUMNS
-.row_loop
-	inc hl
-	ld [hli], a
-	ld [hli], a
-	dec c
-	jr nz, .row_loop
-	jr .next_outline
-
-.OutlineColumns:
-; Place the tiles beside each color.
-	ld a, PICKER_TILE_OUTLINE_COLUMNS
-	ld de, 3
-	ld [hl], a
-	inc a
-	ld c, PICKER_COLUMNS - 1
-.column_loop
-	add hl, de
-	ld [hl], a
-	dec c
-	jr nz, .column_loop
-	add hl, de
-	inc a
-	ld [hl], a
-.next_outline
-	ld de, SCREEN_WIDTH - 3 * PICKER_COLUMNS
-	add hl, de
-	ret
-
-.OutlineCursor:
-; Combine the cursor around color a with the outlines.
+	; combine the cursor with the outlines
 	push af
 	call GetPickerCell
 	pop af
@@ -756,8 +746,36 @@ OutfitColorPicker:
 	ld [hl], a
 	ret
 
-.CustomString: db "Custom…@"
-.Prompt: db "Outfit:@"
+.OutlineRow:
+; Place tile a above or below each color.
+	ld c, PICKER_COLUMNS
+.row_loop
+	inc hl
+	ld [hli], a
+	ld [hli], a
+	dec c
+	jr nz, .row_loop
+	jr .next_outline
+
+.OutlineColumns:
+; Place the tiles beside each color.
+	ld a, PICKER_TILE_OUTLINE_COLUMNS
+	ld de, 3
+	ld [hl], a
+	inc a
+	ld c, PICKER_COLUMNS - 1
+.column_loop
+	add hl, de
+	ld [hl], a
+	dec c
+	jr nz, .column_loop
+	add hl, de
+	inc a
+	ld [hl], a
+.next_outline
+	ld de, SCREEN_WIDTH - 3 * PICKER_COLUMNS
+	add hl, de
+	ret
 
 GetOutfitPreset:
 ; hl = the color of outfit entry a (1 to 15). Preserves bc and de.
@@ -791,6 +809,128 @@ OutfitColorNames:
 	db "Custom@@"
 	assert_table_length NUM_OUTFIT_COLOR_ENTRIES
 
+
+BagColorPicker:
+; Pick wPlayerBagColor: "Default" or one of the 15 preset colors, with a
+; preview of the Bag. Returns carry if B was pressed.
+	ld a, PICKER_BAG
+	ld [wCharacterPickerScreen], a
+	call StartPickerScreen
+	farcall LoadBagPreviewGFX
+	call LoadPickerSprite
+	call .DrawPreview
+	call .DrawCells
+	call ShowPickerScreen
+.loop
+	call DelayFrame
+	call GetJoypad
+	ldh a, [hJoyPressed]
+	ld b, a
+	bit B_PAD_A, b
+	jr nz, .done
+	bit B_PAD_B, b
+	jr nz, .cancel
+	ld a, [wPlayerBagColor]
+	ld e, a
+	ld d, NUM_BAG_COLORS + 1
+	call MovePickerCursor
+	jr nc, .loop
+	ld a, e
+	ld [wPlayerBagColor], a
+	call PlayPickerSFX
+	call .DrawCells
+	call UpdatePickerScreen
+	jr .loop
+
+.done
+	call PlayPickerSFX
+	and a
+	ret
+
+.cancel
+	call PlayPickerSFX
+	scf
+	ret
+
+.DrawCells:
+	ld a, [wPlayerBagColor]
+	call DrawPickerSwatches
+	ld de, .Prompt
+	call PlacePickerPrompt
+	ld a, [wPlayerBagColor]
+	ld hl, OutfitColorNames
+	jmp PlacePickerName
+
+.DrawPreview:
+; the left side of the Bag, one tile wider on both sides
+	hlcoord 0, 3
+	ld de, .Tilemap
+	ld b, 13
+.row
+	ld c, 7
+.column
+	ld a, [de]
+	inc de
+	ld [hli], a
+	dec c
+	jr nz, .column
+	push bc
+	ld bc, SCREEN_WIDTH - 7
+	add hl, bc
+	pop bc
+	dec b
+	jr nz, .row
+
+	; the player's overworld sprite in the item box
+	ld hl, wShadowOAM
+	lb bc, 11 * TILE_WIDTH + 4 + OAM_Y_OFS, 2 * TILE_WIDTH + 4 + OAM_X_OFS
+	ld d, 0
+	call PlacePickerSprite
+	; the picture of the pack
+	lb de, 5 * TILE_WIDTH + OAM_Y_OFS, PICKER_BAG_OBJ_TILE ; y, tile
+.pack_row
+	ld c, 1 * TILE_WIDTH + OAM_X_OFS
+.pack_column
+	ld a, d
+	ld [hli], a ; y
+	ld a, c
+	ld [hli], a ; x
+	ld a, e
+	inc e
+	ld [hli], a ; tile
+	ld a, 1 ; OBJ palette
+	ld [hli], a
+	ld a, c
+	add TILE_WIDTH
+	ld c, a
+	cp 6 * TILE_WIDTH + OAM_X_OFS
+	jr c, .pack_column
+	ld a, d
+	add TILE_WIDTH
+	ld d, a
+	cp 10 * TILE_WIDTH + OAM_Y_OFS
+	jr c, .pack_row
+	ret
+
+.Prompt: db "Bag:@"
+
+.Tilemap:
+; PackInterfaceGFX tiles (see Pack_InitGFX.PackLeftColumnTilemapString)
+	table_width 7
+	db $15, $15, $15, $15, $15, $15, $15
+	db $15, $18, $19, $19, $19, $1a, $15
+rept 5
+	db $15, ' ', ' ', ' ', ' ', ' ', $15 ; the pack is drawn with sprites
+endr
+	db $15, $1b, $27, $27, $27, $1d, $15
+rept 3
+	db $15, $16, ' ', ' ', ' ', $17, $15 ; item box
+endr
+	db $15, $15, $1c, $1c, $1c, $15, $15
+rept 7
+	db PICKER_TILE_BAG_EDGE
+endr
+	assert_table_length 13
 
 CustomOutfitColorEditor:
 ; Up/Down picks red, green or blue; Left/Right changes it.
@@ -1087,65 +1227,80 @@ DrawPickerTabs:
 	ld a, [wCharacterPickerScreen]
 	and a ; PICKER_CHARACTERS?
 	jr z, .characters
-	ld de, .SkinString
+
+	; b = the active tab
+	ld b, 0
 	assert PICKER_SKIN_TONES == 1
 	dec a
-	hlcoord 1, 0
-	push af
+	jr z, .got_step
+	inc b
+	cp PICKER_BAG - 1
+	jr nz, .got_step
+	inc b
+.got_step
+	push bc
+	ld a, b
+	hlcoord 0, 0
+	ld c, 6
+	ld de, .SkinString
 	call .DrawTab
-	pop af
+	pop bc
+	push bc
+	ld a, b
+	dec a
+	hlcoord 6, 0
+	ld c, 8
 	ld de, .OutfitString
-	jr .second_tab
+	call .DrawTab
+	pop bc
+	ld a, b
+	sub 2
+	hlcoord 14, 0
+	ld c, 6
+	ld de, .BagString
+	jr .DrawTab
 
 .characters
 	ld a, [wCharacterPickerList]
-	ld de, .BoysString
-	hlcoord 1, 0
 	push af
+	hlcoord 1, 0
+	ld de, .BoysString
 	call .DrawListTab
 	pop af
-	ld de, .GirlsString
-.second_tab
+	xor 1
 	hlcoord 11, 0
-	; the second tab is active unless a = 0
-	and a
-	ld a, 1
-	jr z, .got_active
-	xor a
-.got_active
+	ld de, .GirlsString
 	; fallthrough
 
 .DrawListTab:
 ; The stylist only shows the active list.
-	ld b, a
+	ld c, 8
 	and a
-	jr z, .show
-	ld a, [wCharacterPickerScreen]
-	and a ; PICKER_CHARACTERS?
-	jr nz, .show
+	jr z, .DrawTab
+	ld b, a
 	ld a, [wCharacterPickerLocked]
 	and a
 	ret nz
-.show
 	ld a, b
 	; fallthrough
 
 .DrawTab:
-; Draw tab de at hl, active if a = 0.
+; Draw tab de at hl, c tiles wide, active if a = 0.
 	and a
 	ld a, PAL_PICKER_PANEL
 	jr z, .got_pal
 	ld a, PAL_PICKER_TABS
 .got_pal
+	ld b, 3
 	push de
 	push hl
 	push hl
-	ld bc, wAttrmap - wTilemap
-	add hl, bc
-	lb bc, 3, 8
+	push bc
+	ld de, wAttrmap - wTilemap
+	add hl, de
 	call FillBoxWithByte
+	pop bc
 	pop hl
-	lb bc, 3, 8
 	call ClearBox
 	pop hl
 	ld bc, SCREEN_WIDTH
@@ -1156,8 +1311,9 @@ DrawPickerTabs:
 
 .BoysString:   db "  Boys@"
 .GirlsString:  db "  Girls@"
-.SkinString:   db "  Skin@"
+.SkinString:   db " Skin@"
 .OutfitString: db " Outfit@"
+.BagString:    db "  Bag@"
 
 DrawPickerPortrait:
 	xor a
@@ -1391,6 +1547,8 @@ GetPickerCell:
 	dw 4 * SCREEN_WIDTH
 	dwcoord 8, 4 ; PICKER_OUTFITS
 	dw 2 * SCREEN_WIDTH
+	dwcoord 8, 6 ; PICKER_BAG
+	dw 2 * SCREEN_WIDTH
 	assert_table_length PICKER_CUSTOM
 
 DrawPickerCursor:
@@ -1402,8 +1560,8 @@ DrawPickerCursor:
 	assert PICKER_CHARACTERS == 0
 	and a
 	jr z, .characters
-	cp PICKER_OUTFITS
-	jr nz, .got_size
+	cp PICKER_SKIN_TONES
+	jr z, .got_size
 	dec b
 	ld a, e
 	cp CUSTOM_OUTFIT_COLOR

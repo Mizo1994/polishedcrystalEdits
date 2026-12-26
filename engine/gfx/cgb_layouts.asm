@@ -846,36 +846,7 @@ BTMartMenuPals:
 INCLUDE "gfx/mart/battle_tower.pal"
 
 _CGB_PackPals:
-; pack pals
-	ld a, [wBattleType]
-	ld hl, PackPals + PLAYER_FEMALE * 8 palettes
-	cp BATTLETYPE_TUTORIAL
-	jr z, .got_gender
-
-	ld a, [wPlayerGender]
-	cp FIRST_PLAYER_MODEL
-	jr c, .got_pack_pals
-	; the character models share Chris's and Kris's palettes
-	player_gender_to_base
-.got_pack_pals
-	ld l, a ; no-optimize hl|bc|de = a * 16 [size > speed]
-	ld h, 0
-	add hl, hl ; * 2
-	add hl, hl ; * 4
-	add hl, hl ; * 8
-	add hl, hl ; * 16
-	add hl, hl ; * 32
-	add hl, hl ; * 64 (8 palettes)
-	ld de, PackPals
-	add hl, de
-
-.got_gender
-	ld de, wBGPals1
-	ld c, 8 palettes
-	call LoadPalettes
-if !DEF(MONOCHROME)
-	call ApplyOutfitColorToPackPals
-endc
+	call LoadPackPals
 
 	call WipeAttrMap
 
@@ -917,25 +888,65 @@ endr
 
 	jmp _CGB_FinishLayout
 
-if !DEF(MONOCHROME)
-ApplyOutfitColorToPackPals:
-; Color the pack's background and picture like the player's outfit,
-; unless they wear the default one.
+GetPackPalsPointer:
+; hl = the player's own pack palettes
+	ld a, [wBattleType]
+	ld hl, PackPals + PLAYER_FEMALE * 8 palettes
+	cp BATTLETYPE_TUTORIAL
+	ret z
+
+	ld a, [wPlayerGender]
+	cp FIRST_PLAYER_MODEL
+	jr c, .got_pack_pals
+	; the character models share Chris's and Kris's palettes
+	player_gender_to_base
+.got_pack_pals
+	ld l, a ; no-optimize hl|bc|de = a * 16 [size > speed]
+	ld h, 0
+	add hl, hl ; * 2
+	add hl, hl ; * 4
+	add hl, hl ; * 8
+	add hl, hl ; * 16
+	add hl, hl ; * 32
+	add hl, hl ; * 64 (8 palettes)
+	ld de, PackPals
+	add hl, de
+	ret
+
+LoadPackPals:
+; Load the pack palettes to wBGPals1, with the background and the picture of
+; the pack in wPlayerBagColor.
+	call GetPackPalsPointer
+	ld de, wBGPals1
+	ld c, 8 palettes
+	call LoadPalettes
+if DEF(MONOCHROME)
+	ret
+else
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
 	ret z
-	call GetPlayerCustomColors
-	bit OUTFIT_COLOR_SET_F, d
+	ld a, [wPlayerBagColor]
+	and a
 	ret z
+	cp NUM_BAG_COLORS + 1
+	ret nc
+	add a
+	add LOW(OutfitColorPresets)
+	ld l, a
+	adc HIGH(OutfitColorPresets)
+	sub l
+	ld h, a
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
 
 	; bc = the light shade, halfway to white
 	ld b, d
 	ld c, e
 	call ApplyWhiteTransparency
 
-	; hl = the dark shade, 3/4 of the outfit color,
-	; so that even a white outfit can be seen on white
-	res OUTFIT_COLOR_SET_F, d
+	; de = the dark shade, 3/4 of the color, to stand out against white
 	call .HalveColor
 	ld h, d
 	ld l, e
@@ -1445,15 +1456,7 @@ _CGB_IntroGenderPals:
 	call GetPlayerPicPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
 
-	; BG palettes 1 to 3 are the panel, tabs, and prompt bar
-	ld hl, CharacterPickerBoyPals
-	ld a, [wCharacterPickerList]
-	and a
-	jr z, .got_theme
-	ld hl, CharacterPickerGirlPals
-.got_theme
-	ld c, 3 palettes
-	call LoadPalettes
+	call .LoadTheme
 	push hl ; the cells' background color
 
 	; OBJ palette 0 is the chosen character's overworld sprite,
@@ -1481,11 +1484,31 @@ _CGB_IntroGenderPals:
 	assert PICKER_OUTFITS == 2
 	dec a
 	jr z, .outfits
+	assert PICKER_BAG == 3
+	dec a
+	jr z, .bag
 
 	; the knobs of the custom color editor's red, green and blue sliders
 	ld hl, ColorSliderOBPals
 	ld de, wOBPals1 + 1 palettes
 	ld c, 3 palettes
+	jmp LoadPalettes
+
+.bag
+	; BG palette 0 is the pack's background, OBJ palette 1 its picture
+	call LoadPackPals
+	ld hl, wBGPals1 palette 1
+	ld de, wOBPals1 palette 1
+	ld bc, 1 palettes
+	call FarCopyColorWRAM
+	call .LoadTheme
+	call .outfits
+	; the first color is the background of the character's own pack
+	call GetPackPalsPointer
+	ld bc, 2 colors
+	add hl, bc
+	ld de, wBGPals1 palette PAL_PICKER_CELLS
+	ld c, 1 colors
 	jmp LoadPalettes
 
 .outfits
@@ -1507,6 +1530,18 @@ _CGB_IntroGenderPals:
 	cp NUM_SKIN_TONES + 1
 	jr c, .skin_tone_loop
 	ret
+
+.LoadTheme:
+; BG palettes 1 to 3 are the panel, tabs, and prompt bar
+	ld hl, CharacterPickerBoyPals
+	ld a, [wCharacterPickerList]
+	and a
+	jr z, .got_theme
+	ld hl, CharacterPickerGirlPals
+.got_theme
+	ld de, wBGPals1 palette PAL_PICKER_PANEL
+	ld c, 3 palettes
+	jmp LoadPalettes
 
 .LoadSpritePalette:
 ; Load the overworld sprite palette with skin tone c and outfit color de
@@ -1586,6 +1621,7 @@ OutfitColorPresets:
 	RGB 17, 05, 28
 	RGB 22, 04, 04
 	assert_table_length CUSTOM_OUTFIT_COLOR
+	assert NUM_BAG_COLORS == CUSTOM_OUTFIT_COLOR - 1
 
 ColorSliderOBPals:
 	RGB 31, 31, 31
