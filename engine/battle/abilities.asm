@@ -735,9 +735,44 @@ EnemyHitAbilitiesNonfainted:
 	dbw JUSTIFIED, JustifiedAbility
 	dbw RATTLED, RattledAbility
 	dbw WEAK_ARMOR, WeakArmorAbility
+	dbw ANTICIPATION, AnticipationHitAbility
 EnemyHitAbilities:
 	dbw CURSED_BODY, CursedBodyAbility
 	dbw -1, -1
+
+AnticipationHitAbility:
+; The first super effective move taken since entering did half damage (see
+; EnemyAnticipationAbility). Now that it's over, don't halve another one.
+	ld a, [wTypeModifier]
+	cp EFFECTIVE + 1
+	ret c
+	ld a, BATTLE_VARS_SUBSTATUS1
+	call GetBattleVar
+	bit SUBSTATUS_ANTICIPATED, a
+	ret nz
+
+	; Halve every hit of a multi-hit move: only the last one uses this up.
+	ld a, BATTLE_VARS_SUBSTATUS3_OPP
+	call GetBattleVar
+	bit SUBSTATUS_IN_LOOP, a
+	jr z, .use_up
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wEnemyRolloutCount]
+	jr z, .got_hits_left
+	ld a, [wPlayerRolloutCount]
+.got_hits_left
+	dec a
+	ret nz
+
+.use_up
+	ld a, BATTLE_VARS_SUBSTATUS1
+	call GetBattleVarAddr
+	set SUBSTATUS_ANTICIPATED, [hl]
+	call BeginAndShowUserAbility
+	ld hl, AnticipatedHitText
+	call StdBattleTextbox
+	jmp EndAbility
 
 CursedBodyAbility:
 	call SwitchTurn
@@ -1884,6 +1919,7 @@ OffensiveDamageAbilities_AfterTypeMatchup:
 DefensiveDamageAbilities_AfterTypeMatchup:
 	dbw SOLID_ROCK, EnemySolidRockAbility
 	dbw FILTER, EnemyFilterAbility
+	dbw ANTICIPATION, EnemyAnticipationAbility
 	dbw -1, -1
 
 ApplyDamageAbilities:
@@ -1954,6 +1990,7 @@ OffensiveDamageAbilities:
 	dbw STRONG_JAW, StrongJawAbility
 	dbw PUNK_ROCK, PunkRockAbility
 	dbw SUPREME_OVERLORD, SupremeOverlordAbility
+	dbw FRISK, FriskDamageAbility
 	dbw -1, -1
 
 DefensiveDamageAbilities:
@@ -2071,6 +2108,19 @@ TypeDependentAbility:
 	cp b
 	ret nz
 	ln a, 3, 2 ; x1.5
+	jmp MultiplyAndDivide
+
+FriskDamageAbility:
+; 120% damage if the target is holding an item
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wEnemyMonItem]
+	jr z, .got_item
+	ld a, [wBattleMonItem]
+.got_item
+	and a
+	ret z
+	ln a, 6, 5 ; x1.2
 	jmp MultiplyAndDivide
 
 SupremeOverlordAbility:
@@ -2551,6 +2601,18 @@ EnemyFilterAbility:
 	cp EFFECTIVE + 1
 	ret c
 	ln a, 3, 4 ; x0.75
+	jmp MultiplyAndDivide
+
+EnemyAnticipationAbility:
+; 50% damage for the first super effective move taken since entering
+	ld a, [wTypeModifier]
+	cp EFFECTIVE + 1
+	ret c
+	ld a, BATTLE_VARS_SUBSTATUS1_OPP
+	call GetBattleVar
+	bit SUBSTATUS_ANTICIPATED, a
+	ret nz
+	ln a, 1, 2 ; x0.5
 	jmp MultiplyAndDivide
 
 EnemyThickFatAbility:

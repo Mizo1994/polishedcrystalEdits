@@ -109,7 +109,7 @@ AbilityFlags:
 	abilflag MOLD_BREAKER
 	abilflag SUPER_LUCK
 	abilflag AFTERMATH
-	abilflag ANTICIPATION
+	abilflag ANTICIPATION, IGNORABLE
 	abilflag FOREWARN
 	abilflag UNAWARE, IGNORABLE
 	abilflag TINTED_LENS

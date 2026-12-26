@@ -2030,6 +2030,12 @@ ShudderedText:
 	line "shuddered!"
 	prompt
 
+AnticipatedHitText:
+	text "<USER>"
+	line "saw the attack"
+	cont "coming!"
+	prompt
+
 ForewarnText:
 	text "<TARGET>"
 	line "has "

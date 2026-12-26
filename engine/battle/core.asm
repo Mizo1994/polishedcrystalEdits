@@ -1300,10 +1300,12 @@ endr
 
 .reset_used_moves_done
 	; for non-baton pass, just reset everything
-	; (Foresight wears off even with Baton Pass)
+	; (Foresight wears off even with Baton Pass, and so do the previous
+	; Pokemon's Unburden and Anticipation)
 	ld a, BATTLE_VARS_SUBSTATUS1
 	call GetBattleVarAddr
 	res SUBSTATUS_IDENTIFIED, [hl]
+	res SUBSTATUS_UNBURDEN, [hl]
 	ld a, [wDeferredSwitch]
 	bit SWITCH_BATON_PASS, a
 	jr nz, .volatile_done

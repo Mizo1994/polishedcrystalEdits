@@ -646,8 +646,8 @@ AftermathDescription:
 	done
 
 AnticipationDescription:
-	text "Senses the foe's"
-	next "dangerous moves."
+	text "Halves the first"
+	next "super eff. hit."
 	done
 
 ForewarnDescription:
@@ -692,8 +692,8 @@ HoneyGatherDescription:
 	done
 
 FriskDescription:
-	text "Checks the foe's"
-	next "held item."
+	text "Hits foes holding"
+	next "items harder."
 	done
 
 RecklessDescription:
