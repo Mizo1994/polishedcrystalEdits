@@ -1017,6 +1017,8 @@ HandleEncore:
 	ld de, BattleText_UserEncoreEnded
 	jr z, EndturnEncoreDisable_End
 EndturnEncoreDisable:
+	call TickFreshEncoreDisable
+	ret c
 	ld a, [hl]
 	and $f
 	ret z
@@ -1031,8 +1033,8 @@ EndturnEncoreDisable_End:
 	jmp StdBattleTextbox
 
 TickDisableAndEncoreAfterMove:
-; If we have 5 turns left of Disable or 4 turns left of Encore, tick it down.
-; This makes it so that Disable covers 4 move uses and Encore 3.
+; If Disable or Encore was inflicted before we moved this turn, this turn counts
+; towards its duration.
 	call HasUserFainted
 	ret z
 	ldh a, [hBattleTurn]
@@ -1043,17 +1045,23 @@ TickDisableAndEncoreAfterMove:
 	ld hl, wEnemyDisableCount
 	ld de, wEnemyEncoreCount
 .got_count
-	ld a, 5
-	call .MaybeDecrement
-	ld a, 4
+	call TickFreshEncoreDisable
 	ld h, d
 	ld l, e
+	; fallthrough
 
-.MaybeDecrement:
-	sub [hl]
+TickFreshEncoreDisable:
+; If the Disable/Encore count in [hl] is fresh, make it a regular turn count and
+; return carry. Otherwise, leave it alone and return nc.
+	ld a, [hl]
 	and $f
-	ret nz
-	dec [hl]
+	cp DISABLE_MAX_TURNS + 1
+	ccf
+	ret nc
+	ld a, [hl]
+	sub ENCORE_DISABLE_FRESH
+	ld [hl], a
+	scf
 	ret
 
 HandleDisable:
