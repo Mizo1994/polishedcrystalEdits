@@ -2067,6 +2067,29 @@ StormFront:
 	forceout
 	endmove
 
+DragonTail:
+; High Jump Kick's slot for Dragon Tail users (see AdjustBattleMoveType)
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	posthiteffects
+	forceout
+	endmove
+
 StickyWeb:
 	checkobedience
 	usedmovetext

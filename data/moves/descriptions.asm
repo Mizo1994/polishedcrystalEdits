@@ -1412,6 +1412,11 @@ HiJumpKickDescription:
 	next "the user."
 	done
 
+DragonTailDescription:
+	text "Goes last. Knocks"
+	next "the foe away."
+	done
+
 DreamEaterDescription:
 	text "Steals HP from a"
 	next "sleeping victim."

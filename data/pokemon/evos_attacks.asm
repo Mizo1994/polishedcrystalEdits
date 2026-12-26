@@ -3088,6 +3088,7 @@ endc
 	learnset 28, HEADBUTT ; Slam → tutor move
 	learnset 30, SCALD ; Scorching Sands (TM move)
 	learnset 31, SCREECH
+	learnset 33, HI_JUMP_KICK ; Dragon Tail
 	learnset 34, ROCK_SLIDE
 	learnset 36, FOUL_PLAY ; Body Press (TM move)
 	learnset 37, CRUNCH ; Sand Tomb → Steelix move
@@ -4178,6 +4179,7 @@ endc
 	learnset 33, SCARY_FACE_STRING_SHOT
 	learnset 34, TAUNT
 	learnset 36, DRAGONBREATH ; Dragon Rage → GSC TM move
+	learnset 37, HI_JUMP_KICK ; Dragon Tail
 	learnset 39, CRUNCH
 	learnset 40, RAZOR_LEAF ; Scale Shot (TM move)
 	learnset 42, HYDRO_PUMP_ARMOR_CANNON
@@ -4689,7 +4691,7 @@ endc
 	learnset 21, HEADBUTT ; Slam → tutor move
 	learnset 25, AGILITY_ROCK_POLISH
 	learnset 30, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
-	learnset 31, DRAGONBREATH ; Dragon Tail → GSC TM move
+	learnset 31, HI_JUMP_KICK ; Dragon Tail
 	learnset 35, AQUA_TAIL
 	learnset 36, RAZOR_LEAF ; Scale Shot (TM move)
 	learnset 41, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Dragon Rush → event move
@@ -4708,7 +4710,7 @@ endc
 	learnset 15, DRAGON_RAGE
 	learnset 21, HEADBUTT ; Slam → tutor move
 	learnset 25, AGILITY_ROCK_POLISH
-	learnset 33, DRAGONBREATH ; Dragon Tail → GSC TM move
+	learnset 33, HI_JUMP_KICK ; Dragon Tail
 	learnset 34, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 38, RAZOR_LEAF ; Scale Shot (TM move)
 	learnset 39, AQUA_TAIL
@@ -4734,7 +4736,7 @@ endc
 	learnset 15, DRAGON_RAGE
 	learnset 21, HEADBUTT ; Slam → tutor move
 	learnset 25, AGILITY_ROCK_POLISH
-	learnset 33, DRAGONBREATH ; Dragon Tail → GSC TM move
+	learnset 33, HI_JUMP_KICK ; Dragon Tail
 	learnset 38, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 39, AQUA_TAIL
 	learnset 40, RAZOR_LEAF ; Scale Shot (TM move)
@@ -6381,6 +6383,7 @@ endc
 	learnset 28, HEADBUTT ; Slam → tutor move
 	learnset 30, SCALD ; Scorching Sands (TM move)
 	learnset 31, SCREECH
+	learnset 33, HI_JUMP_KICK ; Dragon Tail
 	learnset 34, ROCK_SLIDE
 	learnset 37, CRUNCH
 	learnset 38, DRILL_RUN
@@ -7415,6 +7418,7 @@ evos_attacks Smeargle
 	learnset 30, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 30, TAUNT
 	learnset 32, DARK_PULSE
+	learnset 35, HI_JUMP_KICK ; Dragon Tail
 	learnset 37, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Payback → HGSS tutor move
 	learnset 41, CRUNCH
 	learnset 46, EARTHQUAKE
@@ -7439,6 +7443,7 @@ evos_attacks Smeargle
 	learnset 28, THRASH
 	learnset 30, TAUNT
 	learnset 34, DARK_PULSE
+	learnset 38, HI_JUMP_KICK ; Dragon Tail
 	learnset 41, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Payback → HGSS tutor move
 	learnset 47, CRUNCH
 	learnset 54, EARTHQUAKE
@@ -7464,6 +7469,7 @@ evos_attacks Smeargle
 	learnset 28, THRASH
 	learnset 30, TAUNT
 	learnset 34, DARK_PULSE
+	learnset 38, HI_JUMP_KICK ; Dragon Tail
 	learnset 41, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Payback → HGSS tutor move
 	learnset 44, FOUL_PLAY ; Body Press (TM move)
 	learnset 47, CRUNCH
@@ -8681,6 +8687,7 @@ endc
 	learnset 23, SCALD ; Scorching Sands (TM move)
 	learnset 25, DRAGON_RAGE
 	learnset 28, BITE
+	learnset 30, HI_JUMP_KICK ; Dragon Tail
 	learnset 33, SLASH
 	learnset 36, DRAGON_CLAW
 	learnset 37, RAZOR_LEAF ; Scale Shot (TM move)
@@ -8699,6 +8706,7 @@ endc
 	learnset 26, BULLDOZE ; Sand Tomb → TM move
 	learnset 28, SCALD ; Scorching Sands (TM move)
 	learnset 30, DRAGON_RAGE
+	learnset 32, HI_JUMP_KICK ; Dragon Tail
 	learnset 34, BITE
 	learnset 37, SLASH
 	learnset 38, RAZOR_LEAF ; Scale Shot (TM move)
@@ -8718,6 +8726,7 @@ endc
 	learnset 22, DRAGON_DANCE
 	learnset 26, BULLDOZE ; Sand Tomb → TM move
 	learnset 28, SCALD ; Scorching Sands (TM move)
+	learnset 33, HI_JUMP_KICK ; Dragon Tail
 	learnset 35, FIRE_PUNCH_FIRE_FANG ; Fire Fang
 	learnset 38, SLASH
 	learnset 40, RAZOR_LEAF ; Scale Shot (TM move)
@@ -8872,6 +8881,7 @@ endc
 	learnset 24, BITE
 	learnset 29, ICE_PUNCH_ICE_FANG
 	learnset 34, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
+	learnset 37, HI_JUMP_KICK ; Dragon Tail
 	learnset 40, BODY_SLAM
 	learnset 45, ICE_BEAM
 	learnset 50, CRUNCH
@@ -8891,6 +8901,7 @@ endc
 	learnset 24, BITE
 	learnset 29, ICE_PUNCH_ICE_FANG
 	learnset 35, DRAGON_CLAW
+	learnset 37, HI_JUMP_KICK ; Dragon Tail
 	learnset 38, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 40, RAZOR_LEAF ; Scale Shot (TM move)
 	learnset 42, BODY_SLAM
@@ -9526,6 +9537,7 @@ endc
 	learnset 31, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 33, EXTRASENSORY ; Steel Eater
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF
+	learnset 36, HI_JUMP_KICK ; Dragon Tail
 	learnset 40, SLUDGE_BOMB
 
 	evos_attacks SliggooPlain
@@ -9549,6 +9561,7 @@ endc
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF
 	learnset 36, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 37, FEINT_ATTACK
+	learnset 38, HI_JUMP_KICK ; Dragon Tail
 	learnset 40, SLUDGE_BOMB
 	learnset 41, CURSE
 	learnset 45, BODY_SLAM
@@ -9572,6 +9585,7 @@ endc
 	learnset 33, EXTRASENSORY ; Steel Eater
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF
 	learnset 37, FEINT_ATTACK
+	learnset 38, HI_JUMP_KICK ; Dragon Tail
 	learnset 40, SLUDGE_BOMB
 	learnset 41, CURSE
 	learnset 42, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
@@ -9603,6 +9617,7 @@ endc
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF
 	learnset 36, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
 	learnset 37, FEINT_ATTACK
+	learnset 38, HI_JUMP_KICK ; Dragon Tail
 	learnset 40, FLASH_CANNON
 	learnset 41, CURSE
 	learnset 45, BODY_SLAM
@@ -9627,6 +9642,7 @@ endc
 	learnset 33, OCTAZOOKA_MIRROR_SHOT
 	learnset 35, DRAGON_PULSE_POLLEN_PUFF
 	learnset 37, FEINT_ATTACK
+	learnset 38, HI_JUMP_KICK ; Dragon Tail
 	learnset 40, FLASH_CANNON
 	learnset 41, CURSE
 	learnset 42, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
@@ -11014,6 +11030,7 @@ endc
 	learnset 20, SLASH
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, METAL_CLAW
+	learnset 26, HI_JUMP_KICK ; Dragon Tail
 	learnset 28, DRAGON_CLAW
 	learnset 30, FAKE_OUT ; First Impression (egg move)
 	learnset 32, DRAGON_DANCE
@@ -11036,6 +11053,7 @@ endc
 	learnset 20, SLASH
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, METAL_CLAW
+	learnset 26, HI_JUMP_KICK ; Dragon Tail
 	learnset 28, DRAGON_CLAW
 	learnset 32, DRAGON_DANCE
 	learnset 34, FAKE_OUT ; First Impression (egg or TM move of its line)
@@ -11058,6 +11076,7 @@ endc
 	learnset 20, SLASH
 	learnset 22, FLAME_CHARGE_ESPER_WING ; Trailblaze (TM move)
 	learnset 24, METAL_CLAW
+	learnset 26, HI_JUMP_KICK ; Dragon Tail
 	learnset 28, DRAGON_CLAW
 	learnset 32, DRAGON_DANCE
 	learnset 36, NIGHT_SLASH
@@ -13388,6 +13407,7 @@ endc
 	learnset 12, SCARY_FACE_STRING_SHOT ; Scary Face
 	learnset 16, HEADBUTT
 	learnset 20, GROWTH_WORK_UP ; Work Up
+	learnset 22, HI_JUMP_KICK ; Dragon Tail
 	learnset 24, SCREECH
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense
 	learnset 32, DRAGON_CLAW
@@ -13411,6 +13431,7 @@ endc
 	learnset 12, SCARY_FACE_STRING_SHOT
 	learnset 16, HEADBUTT
 	learnset 20, GROWTH_WORK_UP
+	learnset 22, HI_JUMP_KICK ; Dragon Tail
 	learnset 24, SCREECH
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 32, DRAGON_CLAW
@@ -13437,6 +13458,7 @@ endc
 	learnset 12, SCARY_FACE_STRING_SHOT
 	learnset 16, HEADBUTT
 	learnset 20, GROWTH_WORK_UP
+	learnset 22, HI_JUMP_KICK ; Dragon Tail
 	learnset 24, SCREECH
 	learnset 28, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	learnset 32, DRAGON_CLAW
@@ -14003,6 +14025,7 @@ endc
 	learnset 20, FIRE_SPIN_INFESTATION ; Incinerate → egg move
 	learnset 24, BARRIER_IRON_DEFENSE_ACID_ARMOR ; Iron Defense
 	learnset 28, DRAGON_PULSE_POLLEN_PUFF
+	learnset 30, HI_JUMP_KICK ; Dragon Tail
 	learnset 32, BODY_SLAM
 	learnset 36, FLAMETHROWER
 	learnset 40, COUNTER ; Shell Trap → similar move
