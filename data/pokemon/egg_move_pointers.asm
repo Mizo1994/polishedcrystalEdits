@@ -340,36 +340,36 @@ EggSpeciesMovesPointers::
 	dw SalanditEggSpeciesMoves          ; Salandit
 	dw SalanditEggSpeciesMoves          ; Salazzle
 	dw StarlyEggSpeciesMoves               ; Starly
-	dw NoEggSpeciesMoves                   ; Staravia
-	dw NoEggSpeciesMoves                   ; Staraptor
+	dw StarlyEggSpeciesMoves               ; Staravia
+	dw StarlyEggSpeciesMoves               ; Staraptor
 	dw ShinxEggSpeciesMoves                ; Shinx
-	dw NoEggSpeciesMoves                   ; Luxio
-	dw NoEggSpeciesMoves                   ; Luxray
+	dw ShinxEggSpeciesMoves                ; Luxio
+	dw ShinxEggSpeciesMoves                ; Luxray
 	dw CroagunkEggSpeciesMoves             ; Croagunk
-	dw NoEggSpeciesMoves                   ; Toxicroak
+	dw CroagunkEggSpeciesMoves             ; Toxicroak
 	dw SnoverEggSpeciesMoves               ; Snover
-	dw NoEggSpeciesMoves                   ; Abomasnow
+	dw SnoverEggSpeciesMoves               ; Abomasnow
 	dw SnoruntEggSpeciesMoves              ; Snorunt
-	dw NoEggSpeciesMoves                   ; Glalie
-	dw NoEggSpeciesMoves                   ; Froslass
+	dw SnoruntEggSpeciesMoves              ; Glalie
+	dw SnoruntEggSpeciesMoves              ; Froslass
 	dw NoEggSpeciesMoves                   ; Duskull
 	dw NoEggSpeciesMoves                   ; Dusclops
 	dw NoEggSpeciesMoves                   ; Dusknoir
 	dw RaltsEggSpeciesMoves                ; Ralts
-	dw NoEggSpeciesMoves                   ; Kirlia
-	dw NoEggSpeciesMoves                   ; Gardevoir
-	dw NoEggSpeciesMoves                   ; Gallade
+	dw RaltsEggSpeciesMoves                ; Kirlia
+	dw RaltsEggSpeciesMoves                ; Gardevoir
+	dw RaltsEggSpeciesMoves                ; Gallade
 	dw OshawottEggSpeciesMoves             ; Oshawott
-	dw NoEggSpeciesMoves                   ; Dewott
-	dw NoEggSpeciesMoves                   ; Samurott
+	dw OshawottEggSpeciesMoves             ; Dewott
+	dw OshawottEggSpeciesMoves             ; Samurott
 	dw ZoruaEggSpeciesMoves                ; Zorua
-	dw NoEggSpeciesMoves                   ; Zoroark
+	dw ZoruaEggSpeciesMoves                ; Zoroark
 	dw RuffletEggSpeciesMoves              ; Rufflet
 	dw RuffletEggSpeciesMoves              ; Braviary
 	dw BergmiteEggSpeciesMoves             ; Bergmite
-	dw NoEggSpeciesMoves                   ; Avalugg
+	dw BergmiteEggSpeciesMoves             ; Avalugg
 	dw BasculinEggSpeciesMoves             ; Basculin
-	dw NoEggSpeciesMoves                   ; Basculegion
+	dw BasculinEggSpeciesMoves             ; Basculegion
 	dw SwabluEggSpeciesMoves               ; Swablu
 	dw SwabluEggSpeciesMoves               ; Altaria
 	dw NoEggSpeciesMoves                   ; Shroomish
@@ -386,27 +386,27 @@ EggSpeciesMovesPointers::
 	dw MinccinoEggSpeciesMoves             ; Minccino
 	dw MinccinoEggSpeciesMoves             ; Cinccino
 	dw NoibatEggSpeciesMoves                   ; Noibat
-	dw NoEggSpeciesMoves                   ; Noivern
+	dw NoibatEggSpeciesMoves               ; Noivern
 	dw FlittleEggSpeciesMoves              ; Flittle
 	dw FlittleEggSpeciesMoves              ; Espathra
 	dw NoEggSpeciesMoves                   ; Dreepy
 	dw NoEggSpeciesMoves                   ; Drakloak
 	dw NoEggSpeciesMoves                   ; Dragapult
 	dw DeinoEggSpeciesMoves               ; Deino
-	dw NoEggSpeciesMoves                  ; Zweilous
-	dw NoEggSpeciesMoves                  ; Hydreigon
+	dw DeinoEggSpeciesMoves               ; Zweilous
+	dw DeinoEggSpeciesMoves               ; Hydreigon
 	dw AxewEggSpeciesMoves                ; Axew
-	dw NoEggSpeciesMoves                  ; Fraxure
-	dw NoEggSpeciesMoves                  ; Haxorus
+	dw AxewEggSpeciesMoves                ; Fraxure
+	dw AxewEggSpeciesMoves                ; Haxorus
 	dw GothitaEggSpeciesMoves             ; Gothita
-	dw NoEggSpeciesMoves                  ; Gothorita
-	dw NoEggSpeciesMoves                  ; Gothitelle
+	dw GothitaEggSpeciesMoves             ; Gothorita
+	dw GothitaEggSpeciesMoves             ; Gothitelle
 	dw VenipedeEggSpeciesMoves            ; Venipede
-	dw NoEggSpeciesMoves                  ; Whirlipede
-	dw NoEggSpeciesMoves                  ; Scolipede
+	dw VenipedeEggSpeciesMoves            ; Whirlipede
+	dw VenipedeEggSpeciesMoves            ; Scolipede
 	dw TrapinchEggSpeciesMoves            ; Trapinch
-	dw NoEggSpeciesMoves                  ; Vibrava
-	dw NoEggSpeciesMoves                  ; Flygon
+	dw TrapinchEggSpeciesMoves            ; Vibrava
+	dw TrapinchEggSpeciesMoves            ; Flygon
 	dw MawileEggSpeciesMoves              ; Mawile
 	dw EmolgaEggSpeciesMoves              ; Emolga
 	dw CharcadetEggSpeciesMoves          ; Charcadet
