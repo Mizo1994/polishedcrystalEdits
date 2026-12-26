@@ -13931,7 +13931,7 @@ endc
 	learnset 37, BODY_SLAM ; Slam → TM move
 	learnset 38, REVERSAL
 	learnset 39, FLASH_CANNON ; Splishy Splash (LGPE move)
-	learnset 40, PLAY_ROUGH ; Thunder Kick (non-canon)
+	learnset 40, PLAY_ROUGH ; TM move
 	learnset 41, CROSS_CHOP
 	learnset 42, THUNDERBOLT
 	learnset 44, DYNAMICPUNCH ; TM move
