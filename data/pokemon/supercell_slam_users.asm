@@ -5,6 +5,12 @@
 ; means all forms.
 
 SupercellSlamUsers:
+	dp PICHU
+	dp PIKACHU
+	dp RAICHU
+	dp RHYHORN
+	dp RHYDON
+	dp RHYPERIOR
 	dp ELEKID
 	dp ELECTABUZZ
 	dp ELECTIVIRE

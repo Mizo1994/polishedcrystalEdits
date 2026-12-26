@@ -3648,6 +3648,7 @@ endc
 	learnset 37, STONE_EDGE ; Take Down → Stone Edge
 	learnset 39, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER ; High Horsepower
 	learnset 41, DOUBLE_EDGE ; Double Edge → event move
+	learnset 43, HI_JUMP_KICK ; Supercell Slam (TM move)
 	learnset 45, EARTHQUAKE
 	learnset 49, CLOSE_COMBAT ; Megahorn → new move
 	learnset 51, CRUNCH
@@ -3677,6 +3678,7 @@ endc
 	learnset 40, FOUL_PLAY ; Body Press (TM move)
 	learnset 41, DOUBLE_EDGE ; Double Edge → event move
 	learnset 48, EARTHQUAKE
+	learnset 52, HI_JUMP_KICK ; Supercell Slam (TM move)
 	learnset 55, CLOSE_COMBAT ; Megahorn → new move
 	learnset 58, CRUNCH
 	learnset 62, POWER_WHIP_WOOD_HAMMER ; Horn Drill → Megahorn
@@ -7929,6 +7931,7 @@ evos_attacks Smeargle
 	learnset 41, DOUBLE_EDGE ; Double Edge → event move
 	learnset 44, FOUL_PLAY ; Body Press (TM move)
 	learnset 48, EARTHQUAKE
+	learnset 52, HI_JUMP_KICK ; Supercell Slam (TM move)
 	learnset 55, CLOSE_COMBAT ; Megahorn → new move
 	learnset 58, CRUNCH
 	learnset 62, POWER_WHIP_WOOD_HAMMER ; Horn Drill → Megahorn
@@ -13935,7 +13938,7 @@ endc
 	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 50, WILD_CHARGE
 	learnset 53, LIGHT_SCREEN
-	learnset 55, HI_JUMP_KICK
+	learnset 55, HI_JUMP_KICK ; Supercell Slam (non-canon)
 	learnset 58, THUNDER
 	learnset 62, FLARE_BLITZ_WAVE_CRASH ; Volt Tackle
 

@@ -906,6 +906,7 @@ PichuEggSpeciesMoves:
 	db FAKE_OUT
 	db DREAM_EATER ; Crystal Bolt
 	db FLARE_BLITZ_WAVE_CRASH ; Volt Tackle
+	db HI_JUMP_KICK ; Supercell Slam
 	db $ff
 
 CleffaEggSpeciesMoves:
