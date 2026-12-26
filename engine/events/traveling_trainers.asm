@@ -8,7 +8,7 @@ DEF TRAVELER_OBJECT EQU NUM_OBJECTS - 1 ; no map with a spot uses its last objec
 DEF TRAVELER_CHANCE EQU 25 percent
 ; Cooldowns count down once every 8 steps.
 DEF TRAVELER_MISSED_COOLDOWN    EQU 5   ; about 40 steps
-DEF TRAVELER_ENCOUNTER_COOLDOWN EQU 125 ; about 1000 steps
+DEF TRAVELER_ENCOUNTER_COOLDOWN EQU 163 ; about 1300 steps
 
 DEF TRAVELER_SPAWN_DISTANCE       EQU 5
 DEF TRAVELER_SPAWN_DISTANCE_RIGHT EQU 6 ; the screen shows one more tile there
