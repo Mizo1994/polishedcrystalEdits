@@ -1027,7 +1027,7 @@ wRTC:: ds 4 ; in-game wall clock time at save
 ; chosen in the character picker; 0 means the character's own colors
 wPlayerSkinTone:: db ; 0 or 1 to NUM_SKIN_TONES
 wPlayerOutfitColor:: dw ; 0 or an RGB color with bit 15 (OUTFIT_COLOR_SET_F) set
-wPlayerBagColor:: db ; 0 or 1 to NUM_BAG_COLORS (see OutfitColorPresets)
+wPlayerBagColor:: db ; 0 or 1 to NUM_BAG_COLORS (see OutfitColorPresets and BAG_COLOR_BLACK)
 
 wDST::
 ; bit 7: dst

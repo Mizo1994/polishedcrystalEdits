@@ -929,7 +929,8 @@ else
 	ld a, [wPlayerBagColor]
 	and a
 	ret z
-	cp NUM_BAG_COLORS + 1
+	cp BAG_COLOR_BLACK
+	jr z, .black
 	ret nc
 	add a
 	add LOW(OutfitColorPresets)
@@ -955,6 +956,7 @@ else
 	ld d, h
 	ld e, l
 
+.got_shades
 	ldh a, [rWBK]
 	push af
 	ld a, BANK(wBGPals1)
@@ -974,6 +976,12 @@ else
 	pop af
 	ldh [rWBK], a
 	ret
+
+.black
+	; two dark grays, since halfway to white would be too light
+	ld bc, palred 10 + palgreen 10 + palblue 10
+	ld de, palred 5 + palgreen 5 + palblue 5
+	jr .got_shades
 
 .HalveColor:
 	srl d
@@ -1621,7 +1629,7 @@ OutfitColorPresets:
 	RGB 17, 05, 28
 	RGB 22, 04, 04
 	assert_table_length CUSTOM_OUTFIT_COLOR
-	assert NUM_BAG_COLORS == CUSTOM_OUTFIT_COLOR - 1
+	assert BAG_COLOR_BLACK == CUSTOM_OUTFIT_COLOR
 
 ColorSliderOBPals:
 	RGB 31, 31, 31
