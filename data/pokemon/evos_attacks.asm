@@ -13811,6 +13811,7 @@ endc
 	learnset 40, PLAY_ROUGH ; TM move
 	learnset 41, SWAGGER
 	learnset 42, THUNDERBOLT
+	learnset 44, OCTAZOOKA_MIRROR_SHOT ; Throat Chop (non-canon)
 	learnset 45, AGILITY_ROCK_POLISH
 	learnset 47, DARK_PULSE
 	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
@@ -13936,6 +13937,7 @@ endc
 	learnset 42, THUNDERBOLT
 	learnset 44, DYNAMICPUNCH ; TM move
 	learnset 45, AGILITY_ROCK_POLISH
+	learnset 47, RAGE ; Darkest Lariat (non-canon)
 	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 50, WILD_CHARGE
 	learnset 53, LIGHT_SCREEN
