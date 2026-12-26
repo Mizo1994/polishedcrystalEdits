@@ -1,4 +1,4 @@
-; Mega Drain is a shared move slot: Astonish (Ghost, physical, 60 power, contact) for
+; Mega Drain is a shared move slot: Astonish (Ghost, physical, 40 power, contact) for
 ; these Pokemon, so don't give them Mega Drain. It makes the target flinch 30% of
 ; the time instead of draining HP. Both have 100% accuracy and 15 PP. Shadow Sneak
 ; is a separate move, so a Pokemon can know both.
