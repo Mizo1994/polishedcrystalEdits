@@ -110,7 +110,7 @@ Changes since v3.2.3 include a fourth player character, a cable car to Mt. Moon 
 - Allow Pokémon with Run Away to switch out of traps in Faithful too.
 - Replace Pink Bow with Fairy Feather, retaining its Fairy-type damage boost. After you restore power, the Power Plant tutor teaches Zap Cannon for free.
 - Allow releasing Eggs once the Mystery Egg has hatched.
-- Items found with Pickup after a battle always go into the Bag. The Pokémon no longer holds them. If the Bag has no room, nothing is found.
+- Items found with Pickup or Honey Gather after a battle always go into the Bag. The Pokémon no longer holds them. If the Bag has no room, nothing is found.
 
 #### Non-Faithful balance
 

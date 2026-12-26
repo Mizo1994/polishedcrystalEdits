@@ -2958,11 +2958,8 @@ RunPostBattleAbilities::
 	cp 11
 	ret c
 
-	; We got honey. Hold it if possible, otherwise put it in the bag.
-	ld a, MON_ITEM
-	call GetPartyParamLocationAndValue
+	; We got honey.
 	lb bc, HONEY_GATHER, SWEET_HONEY
-	farcall ReceiveBattleItem
 	jr .GotItemAfterBattle
 
 .Pickup:
@@ -2976,12 +2973,10 @@ RunPostBattleAbilities::
 	call GetRandomPickupItem
 	ld c, a
 	ld b, PICKUP ; ability to display slideout for
-
-	; Pickup always puts the item in the bag, even if we aren't holding one.
-	farcall ReceiveBattleItemInBag
 	; fallthrough
 .GotItemAfterBattle:
-; Announces item c, found with ability b. Carry is set if we received it.
+	; Always put the item in the bag, even if we aren't holding one.
+	farcall ReceiveBattleItemInBag
 	ret nc
 	ld a, c
 	push de
