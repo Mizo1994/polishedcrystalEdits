@@ -309,7 +309,8 @@ HandleBerserkGene:
 	call SwitchTurn
 	ld hl, BecameConfusedText
 	call StdBattleTextbox
-	jmp SwitchTurn
+	call SwitchTurn
+	farjp RunConfusedAbilities
 
 CheckOpponentForfeit:
 	ld a, [wLinkMode]

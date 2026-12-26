@@ -521,8 +521,8 @@ ArenaTrapDescription:
 	done
 
 TangledFeetDescription:
-	text "Boosts evasion if"
-	next "it is confused."
+	text "Confusion sharply"
+	next "boosts evasion."
 	done
 
 MotorDriveDescription:
@@ -942,8 +942,8 @@ PerishBodyDescription:
 	done
 
 ScreenCleanerDescription:
-	text "Removes screens"
-	next "when switched in."
+	text "Clears screens and"
+	next "its side's hazards"
 	done
 
 CudChewDescription:

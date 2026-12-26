@@ -31,6 +31,12 @@ UserIgnorableAbilityJumptable:
 	call GetTrueUserIgnorableAbility
 	jr AbilityJumptable
 
+RunEnemyConfusedAbilities:
+; Runs when the opponent has just been confused.
+	call SwitchTurn
+	call RunConfusedAbilities
+	call SwitchTurn
+	; fallthrough
 RunEnemyStatusHealAbilities:
 	call StackCallOpponentTurn
 RunStatusHealAbilities:
@@ -528,6 +534,40 @@ FriskAbility:
 	jmp EndAbility
 
 ScreenCleanerAbility:
+; Removes the screens of both sides and the entry hazards on the user's side
+	call .CheckHazards
+	push af
+	call .CleanScreens
+	pop af
+	jr z, .done
+	call BeginAndShowUserAbility ; does nothing if .CleanScreens showed it
+	farcall ClearUserHazards
+.done
+	jmp EndAbility
+
+.CheckHazards:
+; Returns nz if there are entry hazards on the user's side
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerSideStatus
+	ld de, wPlayerHazards
+	ld bc, wPlayerSeanceCount
+	jr z, .got_side
+	ld hl, wEnemySideStatus
+	ld de, wEnemyHazards
+	ld bc, wEnemySeanceCount
+.got_side
+	ld a, [hl]
+	and SIDE_STEALTH_ROCK
+	ret nz
+	ld a, [bc]
+	and SIDE_MYCELIUM_TRAP
+	ret nz
+	ld a, [de]
+	and HAZARDS_SPIKES | HAZARDS_TOXIC_SPIKES | HAZARDS_STICKY_WEB
+	ret
+
+.CleanScreens:
 	ld hl, wPlayerScreens
 	ld a, [wEnemyScreens]
 	or [hl]
@@ -546,7 +586,7 @@ ScreenCleanerAbility:
 	call .do_it
 	pop af
 	ldh [hBattleTurn], a
-	jmp EndAbility
+	ret
 
 .do_it
 	farcall GetTurnAndPlacePrefix
@@ -1227,6 +1267,14 @@ SpeedBoostAbility:
 	ret z
 	jr SpeedUpAbility
 
+RunConfusedAbilities:
+; Tangled Feet raises evasion by 2 stages when the user gets confused
+	call GetTrueUserIgnorableAbility
+	cp TANGLED_FEET
+	ret nz
+	ld b, $10 | EVASION
+	jr StatUpAbility
+
 CompetitiveAbility:
 	ld b, $10 | SP_ATTACK
 	jr StatUpAbility
@@ -1441,7 +1489,6 @@ TargetAccuracyAbilities:
 	; note that Wonder Skin needs to be checked separately, because
 	; by the time this callback runs, base accuracy has already been
 	; accounted for.
-	dbw TANGLED_FEET, TangledFeetAbility
 	dbw SAND_VEIL, SandVeilAbility
 	dbw SNOW_CLOAK, SnowCloakAbility
 	dbw -1, -1
@@ -1455,15 +1502,6 @@ HustleAccuracyAbility:
 ; Decrease accuracy for physical attacks by 20%
 	ln a, 4, 5 ; 4/5 = 80%
 	jmp ApplyPhysicalAttackDamageMod
-
-TangledFeetAbility:
-; Double evasion if confused
-	ld a, BATTLE_VARS_SUBSTATUS3_OPP
-	call GetBattleVar
-	bit SUBSTATUS_CONFUSED, a
-	ret z
-	ln a, 1, 2 ; x0.5
-	jmp MultiplyAndDivide
 
 WonderSkinAbility:
 ; Set move accuracy to 50% if it's a status move

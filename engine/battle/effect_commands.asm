@@ -6440,7 +6440,7 @@ FinishConfusingTargetAnim:
 
 	farcall UseOpponentConfusionHealingItem
 	farcall UseOpponentHeldStatusHealingItem
-	farjp RunEnemyStatusHealAbilities
+	farjp RunEnemyConfusedAbilities
 
 Confuse_CheckSwagger_ConfuseHit:
 	ld a, BATTLE_VARS_MOVE_EFFECT
