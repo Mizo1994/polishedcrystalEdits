@@ -237,8 +237,10 @@ GetMonSprite:
 	ld a, [wBreedMon1Form]
 	and SPECIESFORM_MASK
 	ld e, a
+	ld a, [wBreedMon1HPAtkDV]
+	ld l, a
 	ld a, [wBreedMon1Species]
-	jr .Mon
+	jr .MonWithDVs
 
 .BreedMon2:
 	ld a, [wBreedMon2Shiny]
@@ -246,8 +248,10 @@ GetMonSprite:
 	ld a, [wBreedMon2Form]
 	and SPECIESFORM_MASK
 	ld e, a
+	ld a, [wBreedMon2HPAtkDV]
+	ld l, a
 	ld a, [wBreedMon2Species]
-	jr .Mon
+	jr .MonWithDVs
 
 .GrottoMon:
 	farcall GetHiddenGrottoContents
@@ -269,9 +273,13 @@ GetMonSprite:
 .NoFormMon:
 	lb de, 0, 0
 .Mon:
+	ld l, $ff ; perfect DVs have the default wing or flower color
+.MonWithDVs:
 	and a
 	jr z, .NoSprite
 	ld [wCurIcon], a
+	ld a, l
+	ld [wCurIconHPAtkDV], a
 	ld hl, wCurIconPersonality
 	ld a, d
 	ld [hli], a

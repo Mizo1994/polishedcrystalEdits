@@ -118,7 +118,7 @@ Note that the in-game reference is typically the most accurate, and online resou
 * **Perfect stats:** All Pokémon stats, for you and the opponent, are calculated as if they had maximum IVs. The actual IVs are still random, so color variation and Hidden Power type are not affected. Note that this has no impact on EVs in any way.
 * **Traded PKMN obey:** All differences in traded Pokémon go away: they always obey you, don't gain boosted experience, and can be nicknamed.
 * **Evolve in battle:** Allows your Pokémon to evolve in the middle of a battle if their evolution conditions are met.
-* **Color variation:** Enables color variation [inspired by Stadium](https://bulbapedia.bulbagarden.net/wiki/List_of_alternately_colored_Pok%C3%A9mon_in_the_games#Pok.C3.A9mon_Stadium). IVs will subtly vary Pokémon colors. This applies to normal and shiny Pokémon.
+* **Color variation:** Enables color variation [inspired by Stadium](https://bulbapedia.bulbagarden.net/wiki/List_of_alternately_colored_Pok%C3%A9mon_in_the_games#Pok.C3.A9mon_Stadium). IVs will subtly vary Pokémon colors. This applies to normal and shiny Pokémon. For Vivillon and the Flabébé line, IVs also pick one of six wing or flower colors.
 
 If you need to change these options after starting a game, press Left+B at the title screen (the screen of the running Suicune) to reset them.
 

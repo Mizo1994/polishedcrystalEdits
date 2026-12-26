@@ -62,27 +62,14 @@ SetTradeMiniIconColor:
 	push bc
 	push af
 
+	; assumes wTempMonDVs and wTempMonPersonality are the traded mon's
 	ld a, [wTempIconSpecies]
 	ld [wCurPartySpecies], a
-	ld c, a
 	ld a, [wCurIconForm]
-	ld b, a
-	farcall GetMonPalInBCDE
-	ldh a, [rWBK]
-	push af
-	ld a, BANK(wOBPals1)
-	ldh [rWBK], a
-	ld hl, wOBPals1 palette 1 + 5
-	ld a, d
-	ld [hld], a
-	ld a, e
-	ld [hld], a
-	ld a, b
-	ld [hld], a
-	ld [hl], c
+	ld [wCurForm], a
+	ld de, wOBPals1 palette 1 + 2
+	farcall LoadTempMiniPalette
 	farcall ApplyOBPals
-	pop af
-	ldh [rWBK], a
 	ld a, TRUE
 	ldh [hCGBPalUpdate], a
 	ld a, 1 ; OBJ 1
@@ -103,6 +90,10 @@ _GetFlyMonColor:
 	ld a, MON_SPECIES
 	call GetPartyParamLocationAndValue
 	ld [wCurPartySpecies], a
+	assert MON_DVS + 3 == MON_SHINY
+	ld a, MON_DVS
+	call GetPartyParamLocationAndValue
+	ld [wCurIconHPAtkDV], a
 	ld a, MON_SHINY
 	call GetPartyParamLocationAndValue
 	jmp GetMonIconPalette
@@ -258,6 +249,7 @@ _GetMonIconPalette:
 	ld a, [hld]
 	and SPECIESFORM_MASK
 	ld b, a
+	push bc
 
 	; check shininess at hl
 	ld a, [hl]
@@ -277,7 +269,78 @@ _GetMonIconPalette:
 	inc hl
 .not_shiny
 	ld a, [hl]
+	pop bc
+	; fallthrough
+
+VaryIconPalByDVs:
+; Give Vivillon's and the Flabébé line's overworld icons the same wing or flower
+; color as SetWingOrFlowerColorByDVs gives their pics and minis.
+; a = PAL_MON_*_* value, c = species, b = extspecies+form
+	push de
+	ld d, a
+	ld a, [wInitialOptions]
+	bit COLOR_VARY_OPT, a
+	jr z, .default
+	ld a, b
+	and EXTSPECIES_MASK
+	jr z, .default
+	ld hl, .WingPals
+	ld a, c
+	sub LOW(VIVILLON)
+	jr z, .got_pals
+	cp FLORGES - VIVILLON + 1
+	jr nc, .default
+	ld hl, .FlowerPals
+	cp FLOETTE - VIVILLON
+	jr nz, .got_pals
+	ld a, b
+	and FORM_MASK
+	cp FLOETTE_ETERNAL_FORM
+	jr z, .default
+.got_pals
+	ld a, [wCurIconHPAtkDV]
+	cpl
+.modulo
+	sub NUM_WING_FLOWER_COLORS
+	jr nc, .modulo
+	add NUM_WING_FLOWER_COLORS
+	jr z, .default
+	dec a
+	ld c, a
+	ld b, 0
+	add hl, bc
+	; replace the dark color
+	ld a, d
+	dec a ; remove +1 encoding offset
+	and $f0
+	or [hl]
+	inc a
+	pop de
 	ret
+
+.default
+	ld a, d
+	pop de
+	ret
+
+; same order as FlowerColors and VivillonWingColors
+.FlowerPals:
+	table_width 1
+	db PAL_OW_YELLOW
+	db PAL_OW_ORANGE
+	db PAL_OW_BLUE
+	db PAL_OW_LITEGRAY
+	db PAL_OW_PURPLE
+	assert_table_length NUM_WING_FLOWER_COLORS - 1
+
+.WingPals:
+	table_width 1
+	db PAL_OW_AZURE
+	db PAL_OW_GREEN
+	db PAL_OW_YELLOW
+	db PAL_OW_ORANGE
+	db PAL_OW_PURPLE
+	assert_table_length NUM_WING_FLOWER_COLORS - 1
 
 ; Decode a PAL_MON_*_* value into wNeededPalIndex and wNeededMonPalLight.
 ; Input: a = PAL_MON_*_* value

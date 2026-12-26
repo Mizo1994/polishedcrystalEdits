@@ -212,14 +212,25 @@ endc
 
 	ld bc, wColorVaryDVs
 
-	ld a, [wColorVarySpecies]
-	cp LOW(SMEARGLE)
-	jr nz, .VaryColors
 	ld a, [wColorVaryForm]
 	and EXTSPECIES_MASK
+	ld a, [wColorVarySpecies]
+	jr nz, .extspecies
 	assert HIGH(SMEARGLE) << MON_EXTSPECIES_F == 0
-	and a
+	cp LOW(SMEARGLE)
 	jr z, .Smeargle
+	jr .VaryColors
+
+.extspecies
+if !DEF(MONOCHROME) && !DEF(NOIR)
+	; Vivillon, Flabébé, Floette, and Florges have several base colors,
+	; which then get varied like any other mon's
+	assert HIGH(VIVILLON) << MON_EXTSPECIES_F == EXTSPECIES_MASK
+	assert VIVILLON + 1 == FLABEBE && FLABEBE + 1 == FLOETTE && FLOETTE + 1 == FLORGES
+	sub LOW(VIVILLON)
+	cp FLORGES - VIVILLON + 1
+	call c, SetWingOrFlowerColorByDVs
+endc
 
 .VaryColors:
 ;;; LiteRed ~ HPDV, aka, rrrrr ~ hhhh
@@ -345,3 +356,83 @@ INCLUDE "gfx/pokemon/smeargle.pal"
 
 .SmeargleShinyPals: ; TODO
 INCLUDE "gfx/pokemon/smeargle_shiny.pal"
+
+if !DEF(MONOCHROME) && !DEF(NOIR)
+SetWingOrFlowerColorByDVs:
+; Replace the wing or flower color of the palette at hl with one of
+; NUM_WING_FLOWER_COLORS, picked by the HP and Atk DVs at bc.
+; Evolving keeps the DVs, so it also keeps the flower's color.
+; a = species - VIVILLON
+; Preserves hl and bc.
+	push hl
+	ld de, FlowerColors
+	and a
+	jr z, .vivillon
+	dec a
+	jr z, .dark_color ; Flabébé
+	dec a
+	jr nz, .check_mini ; Florges
+	; the Eternal Flower only has one color
+	ld a, [wColorVaryForm]
+	and FORM_MASK
+	cp FLOETTE_ETERNAL_FORM
+	jr z, .done
+	jr .check_mini
+
+.vivillon
+	ld de, VivillonWingColors
+	ld a, [wColorVaryShiny]
+	and SHINY_MASK
+	jr z, .check_mini
+	ld de, VivillonShinyWingColors
+
+.check_mini
+	; The wings or flower are the light color in pics (except Flabébé's),
+	; but the dark color in minis, which all have the same low byte in their
+	; light color (see VivillonMiniPalettes).
+	ld a, [hl]
+	cp WING_FLOWER_MINI_LIGHT_COLOR_LOW
+	jr nz, .got_color
+.dark_color
+	inc hl
+	inc hl
+.got_color
+	; a = ~(HP and Atk DVs) % NUM_WING_FLOWER_COLORS
+	ld a, [bc]
+	cpl ; perfect DVs keep the default color
+.modulo
+	sub NUM_WING_FLOWER_COLORS
+	jr nc, .modulo
+	add NUM_WING_FLOWER_COLORS
+	jr z, .done ; 0 is the default color, from the mon's own palette
+	dec a
+	add a
+	add e
+	ld e, a
+	adc d
+	sub e
+	ld d, a
+	ld a, [de]
+	ld [hli], a
+	inc de
+	ld a, [de]
+	ld [hl], a
+.done
+	pop hl
+	ret
+
+FlowerColors:
+	table_width COLOR_SIZE
+INCLUDE "gfx/pokemon/flabebe/flowers.pal"
+	assert_table_length NUM_WING_FLOWER_COLORS - 1
+
+VivillonWingColors:
+	table_width COLOR_SIZE
+INCLUDE "gfx/pokemon/vivillon/wings.pal"
+	assert_table_length NUM_WING_FLOWER_COLORS - 1
+
+VivillonShinyWingColors:
+	table_width COLOR_SIZE
+INCLUDE "gfx/pokemon/vivillon/wings_shiny.pal"
+	assert_table_length NUM_WING_FLOWER_COLORS - 1
+endc
