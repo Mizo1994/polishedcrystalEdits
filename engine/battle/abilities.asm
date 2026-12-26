@@ -150,6 +150,31 @@ HealStatusAbility:
 	jmp z, UpdateBattleMonInParty
 	jmp UpdateEnemyMonInParty
 
+CheckOpponentOwnTempo::
+; Own Tempo blocks Encore and Disable. Returns carry if it did. Preserves bc and de.
+	push bc
+	push de
+	call GetOpponentIgnorableAbility
+	pop de
+	pop bc
+	cp OWN_TEMPO
+	jr z, .protected
+	and a
+	ret
+
+.protected
+	; don't display anything in case we're in Cursed Body
+	ld a, [wInAbility]
+	and a
+	jr nz, .done
+	call BeginAndShowOpponentAbility
+	ld hl, DoesntAffectText
+	call StdBattleTextbox
+	call EndAbility
+.done
+	scf
+	ret
+
 OwnTempoAbility:
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVar
@@ -858,6 +883,7 @@ TargetContactAbilities:
 	dbw STATIC, StaticAbility
 	dbw CUTE_CHARM, CuteCharmAbility
 	dbw TANGLING_HAIR, TanglingHairAbility
+	dbw STICKY_HOLD, TanglingHairAbility
 	dbw PERISH_BODY, PerishBodyAbility
 	dbw -1, -1
 
@@ -888,9 +914,59 @@ SuctionCupsAbility:
 	jmp EndAbility
 
 CuteCharmAbility:
+; 30% chance to infatuate the attacker, and a separate 30% chance to dazzle it. Both
+; need opposite genders.
 	call HasUserFainted
 	ret z
+	call HasOpponentFainted
+	ret z
+	farcall CheckOppositeGender
+	ret c
+	ret z
+	call .infatuate
 
+	; Only works 30% of the time.
+	ld a, 10
+	call BattleRandomRange
+	cp 3
+	ret nc
+
+	; Whatever prevents confusion prevents being dazzled too.
+	call GetOpponentIgnorableAbility
+	cp OWN_TEMPO
+	ret z
+	farcall GetOpponentItem
+	ld a, b
+	cp HELD_PREVENT_CONFUSE
+	ret z
+	farcall SafeCheckSafeguard
+	ret nz
+	ld a, BATTLE_VARS_SUBSTATUS3_OPP
+	call GetBattleVarAddr
+	bit SUBSTATUS_CONFUSED, [hl]
+	ret nz
+	set SUBSTATUS_CONFUSED, [hl]
+
+	; Last 2-5 turns, like other sources.
+	call BattleRandom
+	and %11
+	add 2
+	set DAZZLED_F, a
+	ld b, a
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wEnemyConfuseCount
+	jr z, .got_count
+	ld hl, wPlayerConfuseCount
+.got_count
+	ld [hl], b
+
+	call BeginAndShowUserAbility
+	ld hl, BecameDazzledText
+	farcall FinishConfusingTargetAnim
+	jmp EndAbility
+
+.infatuate
 	; Only works 30% of the time.
 	ld a, 10
 	call BattleRandomRange
@@ -1686,6 +1762,7 @@ EndturnAbilityTableA:
 	dbw SHED_SKIN, ShedSkinAbility
 	dbw HYDRATION, HydrationAbility
 	dbw SUSTAINABILITY, SustainabilityAbility
+	dbw WATER_VEIL, SustainabilityAbility
 	dbw -1, -1
 
 EndturnAbilityTableB:
@@ -2080,6 +2157,8 @@ DefensiveDamageAbilities:
 	dbw ICE_SCALES, EnemyIceScalesAbility
 	dbw WATER_BUBBLE, EnemyWaterBubbleAbility
 	dbw DAMP, EnemyDampAbility
+	dbw MAGMA_ARMOR, EnemyMagmaArmorAbility
+	dbw BIG_PECKS, EnemyBigPecksAbility
 	dbw PUNK_ROCK, EnemyPunkRockAbility
 	dbw -1, -1
 
@@ -2729,6 +2808,27 @@ EnemyDampAbility:
 	cp FIRE
 	ret nz
 	ln a, 2, 3 ; x0.67
+	jmp MultiplyAndDivide
+
+EnemyMagmaArmorAbility:
+; 50% damage from Water and Ice-type moves
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp WATER
+	jr z, .ok
+	cp ICE
+	ret nz
+.ok
+	ln a, 1, 2 ; x0.5
+	jmp MultiplyAndDivide
+
+EnemyBigPecksAbility:
+; 80% damage from physical moves
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVar
+	cp PHYSICAL
+	ret nz
+	ln a, 4, 5 ; x0.8
 	jmp MultiplyAndDivide
 
 EnemyWaterBubbleAbility:

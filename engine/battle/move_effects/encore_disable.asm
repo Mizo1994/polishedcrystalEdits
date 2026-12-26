@@ -67,6 +67,9 @@ DoEncoreDisable:
 	and $3f
 	jr z, .failed
 
+	farcall CheckOpponentOwnTempo
+	ret c
+
 	; Potential Cursed Body message
 	farcall ShowPendingUserAbility
 

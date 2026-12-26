@@ -109,7 +109,15 @@ FarChangeStat:
 	cp ILLUMINATE
 	jr z, .ability_check
 	cp MINDS_EYE
+	jr z, .ability_check
+	cp OBLIVIOUS
 	jr nz, .check_item
+	; Oblivious protects both Attack and Sp. Atk
+	ld c, ATTACK
+	ld a, [wChangedStat]
+	and $f
+	cp SP_ATTACK
+	jr z, .ability_immune
 .ability_check
 	ld a, [wChangedStat]
 	and $f

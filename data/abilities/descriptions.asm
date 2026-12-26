@@ -253,8 +253,8 @@ WaterAbsorbDescription:
 	done
 
 ObliviousDescription:
-	text "Prevents it from"
-	next "being infatuated."
+	text "Stops Attract and"
+	next "Atk, Sp.Atk drops."
 	done
 
 CloudNineDescription:
@@ -290,8 +290,8 @@ ShieldDustDescription:
 	done
 
 OwnTempoDescription:
-	text "Prevents it from"
-	next "becoming confused."
+	text "Stops confusion,"
+	next "Taunt and Encore."
 	done
 
 SuctionCupsDescription:
@@ -381,13 +381,13 @@ InnerFocusDescription:
 	done
 
 MagmaArmorDescription:
-	text "Prevents it from"
-	next "becoming frozen."
+	text "Resists Water, Ice"
+	next "and freezing."
 	done
 
 WaterVeilDescription:
-	text "Prevents it from"
-	next "getting a burn."
+	text "Stops burns, and"
+	next "heals each turn."
 	done
 
 MagnetPullDescription:
@@ -456,13 +456,13 @@ HustleDescription:
 	done
 
 CuteCharmDescription:
-	text "Contact may cause"
-	next "infatuation."
+	text "Touch may charm or"
+	next "dazzle opp. gender"
 	done
 
 StickyHoldDescription:
-	text "Protects it from"
-	next "item theft."
+	text "Keeps its item."
+	next "Touch slows foes."
 	done
 
 ShedSkinDescription:
@@ -777,8 +777,8 @@ RegeneratorDescription:
 	done
 
 BigPecksDescription:
-	text "Prevents foes from"
-	next "lowering Defense."
+	text "Resists physical"
+	next "hits. Keeps Def."
 	done
 
 SandRushDescription:
