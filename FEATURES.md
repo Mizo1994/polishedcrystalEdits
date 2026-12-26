@@ -59,7 +59,8 @@ For the authoritative, per-species rules and the complete list of included Poké
 * Struggle does 25% of max HP recoil damage.
 * Sleep lasts 1-3 turns, not 1-7.
 * 20% chance to defrost each turn, not 10%.
-* Disable lasts for 4 turns.
+* Disable lasts 4-8 turns.
+* Encore lasts 3-6 turns.
 * Waterfall has a 20% flinch chance.
 * X Accuracy boosts accuracy, it does not ignore accuracy checks entirely.
 * Leppa Berry (formerly MysteryBerry) restores 10 PP, not 5.

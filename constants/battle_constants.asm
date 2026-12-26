@@ -165,6 +165,20 @@ DEF GLAIVE_RUSH_F          EQU 3 ; not a count: exposed after using Glaive Rush
 DEF THROAT_CHOP_COUNT_MASK EQU %11110000
 DEF THROAT_CHOP_TURNS EQU 2 ; counts the turn it's used on
 
+; low nybble of w*DisableCount and w*EncoreCount
+DEF DISABLE_MIN_TURNS EQU 4
+DEF DISABLE_MAX_TURNS EQU 8
+DEF ENCORE_MIN_TURNS  EQU 3
+DEF ENCORE_MAX_TURNS  EQU 6
+; Added to a duration when it's set, and removed by its first tick (after the
+; target's move or at end of turn, whichever is first). Thus, the turn that the
+; status is inflicted only counts if the target still had to move.
+DEF ENCORE_DISABLE_FRESH EQU 7
+	assert DISABLE_MAX_TURNS + ENCORE_DISABLE_FRESH <= $f
+	assert ENCORE_MAX_TURNS + ENCORE_DISABLE_FRESH <= $f
+	assert DISABLE_MIN_TURNS + ENCORE_DISABLE_FRESH > DISABLE_MAX_TURNS
+	assert ENCORE_MIN_TURNS + ENCORE_DISABLE_FRESH > DISABLE_MAX_TURNS
+
 ; stat constants
 ; indexes for:
 ; - wPlayerStats and wEnemyStats (see wram.asm)

@@ -74,10 +74,12 @@ DoEncoreDisable:
 	ld a, b
 	cp DISABLE
 	ld hl, WasDisabledText
-	ld a, 5
+	ld a, DISABLE_MAX_TURNS - DISABLE_MIN_TURNS + 1
+	ld b, DISABLE_MIN_TURNS + ENCORE_DISABLE_FRESH
 	jr z, .got_text_and_duration
 	ld hl, GotAnEncoreText
-	dec a
+	ld a, ENCORE_MAX_TURNS - ENCORE_MIN_TURNS + 1
+	ld b, ENCORE_MIN_TURNS + ENCORE_DISABLE_FRESH
 	call .got_text_and_duration
 	ret z
 
@@ -90,6 +92,9 @@ DoEncoreDisable:
 	ret
 
 .got_text_and_duration
+	; Randomize the duration: b + (0 to a - 1)
+	call BattleRandomRange
+	add b
 	inc c
 	swap c
 	or c

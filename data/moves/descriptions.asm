@@ -1659,7 +1659,7 @@ BatonPassDescription:
 
 EncoreDescription:
 	text "Makes the foe re-"
-	next "peat 2-6 times."
+	next "peat 3-6 times."
 	done
 
 PursuitDescription:
