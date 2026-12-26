@@ -749,22 +749,13 @@ GetMonPalettePointer:
 	ld c, a
 	; b = form
 	inc hl ; Form is in the byte after Shiny
-	ld b, [hl] ; keep the gender bit for female Eevee
+	ld a, [hl]
+	and SPECIESFORM_MASK
+	ld b, a
 	pop af
 _GetMonPalettePointer:
 	; bc = index
 	push af
-	; Female Eevee is a cosmetic form, but has its own palettes.
-	ld a, c
-	cp EEVEE
-	jr nz, .no_female_pal
-	call ApplyGenderCosmeticForm
-	ld a, b
-	and SPECIESFORM_MASK
-	cp EEVEE_FEMALE_FORM ; also checks for extspecies 0
-	ld hl, EeveeFemalePalettes
-	jr z, .done
-.no_female_pal
 	call GetSpeciesAndFormIndex
 	ld h, b
 	ld l, c
@@ -774,7 +765,6 @@ _GetMonPalettePointer:
 	add hl, hl
 	ld bc, PokemonPalettes
 	add hl, bc
-.done
 	pop af
 	ret
 

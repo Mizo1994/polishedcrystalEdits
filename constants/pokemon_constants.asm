@@ -649,7 +649,8 @@ DEF NUM_MAGIKARP EQU ext_const_value - 1 ; 14
 	ext_const_def 2
 	ext_const LOPUNNY_FEMALE_FORM ; (2)
 
-; eevee (female; males use the plain form)
+; eevee (unused, looks like the plain form; kept because removing it would shift
+; the Pokédex flags of every form below in existing saves)
 	ext_const_def 2
 	ext_const EEVEE_FEMALE_FORM ; (2)
 
