@@ -2250,7 +2250,8 @@ BattleAnim3_IronTail:
 	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_DEFAULT
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_METALLIC
 	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_METALLIC
-	anim_3gfx ANIM_GFX_BIG_WHIP, ANIM_GFX_WHIP, ANIM_GFX_HIT
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_METALLIC
+	anim_2gfx ANIM_GFX_BIG_WHIP, ANIM_GFX_WHIP
 	anim_obp0 $e4 ; silver instead of white
 	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
 	anim_wait 16
@@ -2267,14 +2268,29 @@ BattleAnim3_IronTail:
 	anim_sound 0, 1, SFX_VINE_WHIP
 	anim_obj ANIM_OBJ_VINE_WHIP1, 128, 54, $0
 	anim_wait 6
-	anim_resetobp0
-	anim_sound 0, 1, SFX_MEGA_KICK
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 48, $0
-	anim_wait 16
 	anim_incbgeffect ANIM_BG_WOBBLE_MON
 	anim_wait 1
+	; the sway needs the target's feet as sprites, whose tiles the impact takes over
 	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
 	anim_wait 5
 	anim_clearobjs
 	anim_wait 1
+	anim_resetobp0
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_ROCKS
+	; and hits as hard as Head Smash, with shards of steel for rocks
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $5, $10
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 48, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $9c
+	anim_wait 8
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 48, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $d0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $50
+	anim_wait 36
 	anim_ret
