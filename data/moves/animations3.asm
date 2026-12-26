@@ -266,36 +266,52 @@ BattleAnim3_SolarBlade:
 	anim_ret
 
 BattleAnim3_BarbBarrage:
-	; two volleys of poisonous barbs, then poison bubbles up from the wounds
+	; Infernal Parade's slot for Barb Barrage users: Poison Sting's needle, but countless
+	; of them, pelting the target without a break, then poison bubbles up from the wounds
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
-	anim_3gfx ANIM_GFX_HORN, ANIM_GFX_HIT, ANIM_GFX_POISON
+	anim_3gfx ANIM_GFX_NEEDLES, ANIM_GFX_HIT, ANIM_GFX_POISON
 	anim_sound 0, 0, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_MEDIUM_HORN, 64, 92, $28
-	anim_wait 4
-	anim_obj ANIM_OBJ_MEDIUM_HORN, 52, 84, $28
-	anim_wait 4
-	anim_obj ANIM_OBJ_MEDIUM_HORN, 60, 100, $28
-	anim_wait 4
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
-.loop
-	anim_obj ANIM_OBJ_MEDIUM_HORN, 56, 80, $28
+	anim_obj ANIM_OBJ_NEEDLE_SWARM, 56, 80, $26
+	anim_wait 2
+	anim_obj ANIM_OBJ_NEEDLE_SWARM, 44, 96, $46
+	anim_wait 2
+	anim_obj ANIM_OBJ_NEEDLE_SWARM, 66, 88, $26
+	anim_wait 2
+	anim_obj ANIM_OBJ_NEEDLE_SWARM, 48, 72, $46
+	anim_wait 2
+	anim_obj ANIM_OBJ_NEEDLE_SWARM, 60, 100, $26
+	anim_wait 2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $58, $2, $0
+.barrage
+	anim_obj ANIM_OBJ_NEEDLE_SWARM, 56, 80, $26
 	anim_sound 0, 1, SFX_POISON_STING
 	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 136, 56, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_MEDIUM_HORN, 64, 96, $28
+	anim_wait 2
+	anim_obj ANIM_OBJ_NEEDLE_SWARM, 44, 96, $46
+	anim_wait 2
+	anim_obj ANIM_OBJ_NEEDLE_SWARM, 66, 88, $26
 	anim_sound 0, 1, SFX_POISON_STING
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 124, 44, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_MEDIUM_HORN, 52, 88, $28
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 122, 42, $0
+	anim_wait 2
+	anim_obj ANIM_OBJ_NEEDLE_SWARM, 48, 72, $46
+	anim_wait 2
+	anim_obj ANIM_OBJ_NEEDLE_SWARM, 60, 100, $26
 	anim_sound 0, 1, SFX_POISON_STING
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 140, 48, $0
-	anim_wait 5
-	anim_loop 2, .loop
-	anim_wait 12
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 144, 46, $0
+	anim_wait 2
+	anim_obj ANIM_OBJ_NEEDLE_SWARM, 40, 86, $46
+	anim_wait 2
+	anim_obj ANIM_OBJ_NEEDLE_SWARM, 70, 78, $26
+	anim_sound 0, 1, SFX_POISON_STING
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 128, 64, $0
+	anim_wait 2
+	anim_obj ANIM_OBJ_NEEDLE_SWARM, 52, 92, $46
+	anim_wait 2
+	anim_loop 5, .barrage
 	anim_sound 0, 1, SFX_DEEP_POISON_STING
 	anim_obj ANIM_OBJ_HIT_YFIX, 132, 52, $0
-	anim_wait 12
+	anim_wait 18
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PSYCHO_BOOST_2
 	anim_sound 0, 1, SFX_TOXIC
 	anim_obj ANIM_OBJ_SLUDGE, 132, 72, $0
@@ -304,6 +320,94 @@ BattleAnim3_BarbBarrage:
 	anim_wait 8
 	anim_sound 0, 1, SFX_TOXIC
 	anim_obj ANIM_OBJ_SLUDGE, 148, 72, $0
+	anim_wait 40
+	anim_ret
+
+BattleAnim3_CrossPoison:
+	; Spark's slot for Cross Poison users: two poisoned slashes cross over the
+	; target, then the cross flashes and poison sprays out of it
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PSYCHO_BOOST_2
+	anim_2gfx ANIM_GFX_CUT, ANIM_GFX_POISON_DROPS
+	anim_sound 0, 1, SFX_CUT
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 150, 40, $0
+	anim_wait 12
+	anim_sound 0, 1, SFX_CUT
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 118, 40, $0
+	anim_wait 24
+	anim_clearobjs ; there is only room for the second cross and the eight drops
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $2, $0
+	anim_sound 0, 1, SFX_DEEP_POISON_STING
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 150, 40, $0
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 118, 40, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $00
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $08
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $10
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $18
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $20
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $28
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $30
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $38
+	anim_wait 40
+	anim_ret
+
+BattleAnim3_Superpower:
+	; Extreme Speed's slot for Superpower users: the ground trembles as power surges up
+	; around the user, which then throws its whole weight into one crushing blow
+	anim_1gfx ANIM_GFX_SPEED
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_ATTACK
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $38, $1, $0
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, BG_EFFECT_USER, $40
+.surge
+	anim_sound 0, 0, SFX_SWORDS_DANCE
+	anim_obj ANIM_OBJ_FOCUS, 44, 108, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS, 36, 108, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS, 52, 108, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS, 28, 108, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS, 60, 108, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS, 20, 108, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS, 68, 108, $8
+	anim_wait 2
+	anim_loop 4, .surge
+	anim_wait 8
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_clearobjs
+	anim_wait 1
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_ROCKS
+	anim_battlergfx_2row
+	; the lunge; the target shares a row with the user, so it is kept in place as objects
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, BG_EFFECT_TARGET, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_bgeffect ANIM_BG_TACKLE, $0, BG_EFFECT_USER, $0
+	anim_wait 12
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_TARGET, $0
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_clearobjs
+	anim_wait 1
+	; the blow
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $3, $0
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_PUNCH, 136, 56, $0
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $9c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $d0
+	anim_wait 10
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 128, 48, $0
 	anim_wait 40
 	anim_ret
 

@@ -598,6 +598,17 @@ endr
 .Frameset_PoisonDroplet:
 	battleoamframe BATTLEANIMOAMSET_17, 24
 	battleoamdelete
+	db 0 ; a delete command is one byte shorter than a frame
+	; frames 2 to 9: only reached by BattleAnimFunction_PoisonSpray, which ends before the
+	; next frame; the drops point right, down-right, down and so on, clockwise
+	battleoamframe BATTLEANIMOAMSET_POISON_DROP_RIGHT, 32
+	battleoamframe BATTLEANIMOAMSET_POISON_DROP_DOWN_RIGHT, 32
+	battleoamframe BATTLEANIMOAMSET_POISON_DROP_DOWN, 32
+	battleoamframe BATTLEANIMOAMSET_POISON_DROP_DOWN_RIGHT, 32, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_POISON_DROP_RIGHT, 32, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_POISON_DROP_DOWN_RIGHT, 32, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_POISON_DROP_DOWN, 32, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_POISON_DROP_DOWN_RIGHT, 32, B_OAM_YFLIP
 
 .Frameset_1f:
 	battleoamframe BATTLEANIMOAMSET_0F,  3
@@ -1157,6 +1168,13 @@ ENDR
 
 .Frameset_72:
 	battleoamframe BATTLEANIMOAMSET_1E,  8
+	battleoamend
+	db 0 ; an end command is one byte shorter than a frame
+	; frames 2 and 4: only reached by BattleAnimFunction_NeedleSwarm
+	battleoamframe BATTLEANIMOAMSET_NEEDLE_SWARM_1,  8
+	battleoamend
+	db 0
+	battleoamframe BATTLEANIMOAMSET_NEEDLE_SWARM_2,  8
 	battleoamend
 
 .Frameset_73:

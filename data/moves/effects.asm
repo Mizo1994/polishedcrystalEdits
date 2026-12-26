@@ -733,6 +733,31 @@ GlaiveRush:
 	posthiteffects
 	endmove
 
+Superpower:
+; Close Combat's slot for SuperpowerUsers (see AdjustBattleMoveType): lowers the
+; user's Attack and Defense.
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	lowerstat ATTACK
+	lowerstat DEFENSE
+	posthiteffects
+	endmove
+
 StaticDamage:
 	checkobedience
 	usedmovetext

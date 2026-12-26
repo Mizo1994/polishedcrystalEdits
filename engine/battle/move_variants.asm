@@ -153,7 +153,9 @@ INCLUDE "data/pokemon/hydra_blast_users.asm"
 INCLUDE "data/pokemon/sonic_boom_users.asm"
 INCLUDE "data/pokemon/psywave_users.asm"
 INCLUDE "data/pokemon/psychic_fangs_users.asm"
+INCLUDE "data/pokemon/cross_poison_users.asm"
 INCLUDE "data/pokemon/glaive_rush_users.asm"
+INCLUDE "data/pokemon/superpower_users.asm"
 INCLUDE "data/pokemon/astonish_users.asm"
 INCLUDE "data/pokemon/branch_poke_users.asm"
 INCLUDE "data/pokemon/triple_kick_users.asm"
@@ -616,6 +618,13 @@ CheckUserIsSolarBladeUser::
 	ld hl, SolarBladeUsers
 	jmp _CheckMoveUserInList
 
+CheckUserIsCrossPoisonUser::
+; Carry if the Pokemon using the current move is a Cross Poison user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, CrossPoisonUsers
+	jmp _CheckMoveUserInList
+
 CheckUserIsPsychicFangsUser::
 ; Carry if the Pokemon using the current move is a Psychic Fangs user.
 ; Preserves bc, de and hl.
@@ -859,6 +868,10 @@ AdjustBattleMoveType:
 	dw .PsychicFangs
 	db CLOSE_COMBAT
 	dw .GlaiveRush
+	db SPARK
+	dw .CrossPoison
+	db EXTREMESPEED
+	dw .Superpower
 	db MEGA_DRAIN
 	dw .Astonish
 	db PECK
@@ -1611,6 +1624,23 @@ AdjustBattleMoveType:
 	lb de, EFFECT_BRICK_BREAK, 0
 	jp .SetEffect
 
+.CrossPoison:
+; Spark's slot used as Cross Poison: stronger, with a 10% chance to poison instead of
+; paralyzing, and more likely to be a critical hit (see CheckHighCritMove).
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], CROSS_POISON_POWER
+	lb de, EFFECT_POISON_HIT, 10
+	jp .SetEffect
+
+.Superpower:
+; Extreme Speed's slot used as Superpower: stronger, without the priority (see
+; VariantEffectPriorities), and it lowers the user's Attack and Defense.
+	push de
+	lb de, EFFECT_SUPERPOWER, SUPERPOWER_POWER
+	jp .SetEffectAndPower
+
 .GlaiveRush:
 ; Close Combat's slot used as Glaive Rush: its own drawback instead of lower
 ; defenses.
@@ -2334,9 +2364,15 @@ MoveStatVariants:
 	db PSYCHO_CUT ; same type and accuracy, but its handler above applies
 	dw PsychicFangsUsers
 	db PSYCHIC, 0
+	db SPARK
+	dw CrossPoisonUsers
+	db POISON, 0
 	db CLOSE_COMBAT
 	dw GlaiveRushUsers
 	db DRAGON, 0
+	db EXTREMESPEED
+	dw SuperpowerUsers
+	db FIGHTING, 0
 	db PECK
 	dw BranchPokeUsers
 	db GRASS, 0
@@ -2708,9 +2744,11 @@ CheckHighCritMove::
 ; slot does only as Air Cutter; Flamethrower's slot does only as Freeze-Dry;
 ; Ceaseless Edge's slot does, except as Focus Punch; Psycho Cut's slot does, except
 ; as Psychic Fangs; Karate Chop's slot does, except as Poison Tail; Razor Leaf's
-; slot does, except as Scale Shot.
+; slot does, except as Scale Shot; Spark's slot does only as Cross Poison.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
+	cp SPARK
+	jmp z, CheckUserIsCrossPoisonUser
 	cp FLAME_CHARGE_ESPER_WING
 	jmp z, CheckUserIsEsperWingUser
 	cp MUD_SLAP_TWIN_BEAM
@@ -4041,8 +4079,12 @@ MoveNameVariants:
 	dw PsywaveUsers, .Psywave
 	db PSYCHO_CUT
 	dw PsychicFangsUsers, .PsychicFangs
+	db SPARK
+	dw CrossPoisonUsers, .CrossPoison
 	db CLOSE_COMBAT
 	dw GlaiveRushUsers, .GlaiveRush
+	db EXTREMESPEED
+	dw SuperpowerUsers, .Superpower
 	db MEGA_DRAIN
 	dw AstonishUsers, .Astonish
 	db PECK
@@ -4252,6 +4294,8 @@ MoveNameVariants.SonicBoom:   db "Sonic Boom@"
 MoveNameVariants.Psywave:     db "Psywave@"
 MoveNameVariants.PsychicFangs: db "PsychicFangs@"
 MoveNameVariants.GlaiveRush:  db "Glaive Rush@"
+MoveNameVariants.Superpower:  db "Superpower@"
+MoveNameVariants.CrossPoison: db "Cross Poison@"
 MoveNameVariants.Astonish:    db "Astonish@"
 MoveNameVariants.BranchPoke:  db "Branch Poke@"
 MoveNameVariants.Chloroblast: db "Chloroblast@"
@@ -4797,6 +4841,16 @@ GetPsychoCutFormIndex::
 	ld hl, PsychicFangsUsers
 	jmp GetListMovesFormIndex
 
+GetSparkFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Spark, 1 Cross Poison.
+	ld hl, CrossPoisonUsers
+	jmp GetListMovesFormIndex
+
+GetExtremeSpeedFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Extreme Speed, 1 Superpower.
+	ld hl, SuperpowerUsers
+	jmp GetListMovesFormIndex
+
 GetCloseCombatFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Close Combat, 1 Glaive Rush.
 	ld hl, GlaiveRushUsers
@@ -5176,7 +5230,9 @@ MoveAnimVariants:
 	anim_variant DRAGON_RAGE, ANIM_PSYWAVE, PsywaveUsers
 	anim_variant MEGA_DRAIN, ANIM_ASTONISH, AstonishUsers
 	anim_variant PSYCHO_CUT, ANIM_PSYCHIC_FANGS, PsychicFangsUsers
+	anim_variant SPARK, ANIM_CROSS_POISON, CrossPoisonUsers
 	anim_variant CLOSE_COMBAT, ANIM_GLAIVE_RUSH, GlaiveRushUsers
+	anim_variant EXTREMESPEED, ANIM_SUPERPOWER, SuperpowerUsers
 	anim_variant PECK, ANIM_BRANCH_POKE, BranchPokeUsers
 	anim_variant DOUBLE_KICK, ANIM_TRIPLE_KICK, TripleKickUsers
 	anim_variant KARATE_CHOP, ANIM_POISON_TAIL, PoisonTailUsers

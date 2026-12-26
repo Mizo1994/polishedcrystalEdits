@@ -214,7 +214,7 @@
 	const CEASELESS_EDGE_STONE_AXE ; $ce (Ceaseless Edge; Stone Axe or Focus Punch for some Pokemon)
 	const SWAGGER       ; $cf
 	const SHELL_SMASH   ; $d0 (Grudge for GrudgeUsers)
-	const SPARK         ; $d1
+	const SPARK         ; $d1 (Cross Poison for CrossPoisonUsers)
 	const BUG_BITE      ; $d2 (Flip Turn for FlipTurnUsers, Pluck for PluckUsers)
 	const STEEL_WING_PSYSHIELD_BASH    ; $d3
 	const MEAN_LOOK_SPIDER_WEB ; $d4 (Spider Web for the Spinarak line)
@@ -250,7 +250,7 @@
 	const CRUNCH        ; $f2
 	const MIRROR_COAT   ; $f3
 	const NASTY_PLOT    ; $f4
-	const EXTREMESPEED  ; $f5
+	const EXTREMESPEED  ; $f5 (Superpower for SuperpowerUsers)
 	const ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; $f6 (Silver Wind or Ominous Wind for some Pokemon)
 	const SHADOW_BALL   ; $f7
 	const FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST  ; $f8
@@ -473,35 +473,37 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_DEFOG              ; (Minimize move ID, Defog users)
 	const ANIM_MORTAL_SPIN        ; (Wrap move ID, Mortal Spin users)
 	const ANIM_DRAGON_TAIL        ; (High Jump Kick move ID, Dragon Tail users)
+	const ANIM_CROSS_POISON       ; (Spark move ID, Cross Poison users)
+	const ANIM_SUPERPOWER         ; (Extreme Speed move ID, Superpower users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
-	const ANIM_SLP                ; $110
-	const ANIM_BRN                ; $111
-	const ANIM_PSN                ; $112
-	const ANIM_SAP                ; $113
-	const ANIM_FRZ                ; $114
-	const ANIM_PAR                ; $115
-	const ANIM_IN_LOVE            ; $116
-	const ANIM_IN_SANDSTORM       ; $117
-	const ANIM_IN_HAIL            ; $118
-	const ANIM_UNDER_CURSE        ; $119
-	const ANIM_CONFUSED           ; $11a
-	const ANIM_STAT_UP            ; $11b
-	const ANIM_STAT_DOWN          ; $11c
-	const ANIM_SHARPEN            ; $11d
+	const ANIM_SLP                ; $112
+	const ANIM_BRN                ; $113
+	const ANIM_PSN                ; $114
+	const ANIM_SAP                ; $115
+	const ANIM_FRZ                ; $116
+	const ANIM_PAR                ; $117
+	const ANIM_IN_LOVE            ; $118
+	const ANIM_IN_SANDSTORM       ; $119
+	const ANIM_IN_HAIL            ; $11a
+	const ANIM_UNDER_CURSE        ; $11b
+	const ANIM_CONFUSED           ; $11c
+	const ANIM_STAT_UP            ; $11d
+	const ANIM_STAT_DOWN          ; $11e
+	const ANIM_SHARPEN            ; $11f
 
 	; These animations play no matter the battle animation settings
-	const ANIM_THROW_POKE_BALL    ; $11e
-	const ANIM_SEND_OUT_MON       ; $11f
-	const ANIM_RETURN_MON         ; $120
-	const ANIM_GHOST_TRANSFORM    ; $121
+	const ANIM_THROW_POKE_BALL    ; $120
+	const ANIM_SEND_OUT_MON       ; $121
+	const ANIM_RETURN_MON         ; $122
+	const ANIM_GHOST_TRANSFORM    ; $123
 
 	; Generic "hit" animations
-	const ANIM_MISS               ; $122
-	const ANIM_ENEMY_DAMAGE       ; $123
-	const ANIM_PLAYER_DAMAGE      ; $124
-	const ANIM_HIT_CONFUSION      ; $125
-	const ANIM_HELD_ITEM_TRIGGER  ; $126
+	const ANIM_MISS               ; $124
+	const ANIM_ENEMY_DAMAGE       ; $125
+	const ANIM_PLAYER_DAMAGE      ; $126
+	const ANIM_HIT_CONFUSION      ; $127
+	const ANIM_HELD_ITEM_TRIGGER  ; $128
 
 DEF ANIM_AFFECTION EQU ANIM_IN_LOVE ; just an alias for now
 DEF NUM_BATTLE_ANIMS EQU const_value - 1

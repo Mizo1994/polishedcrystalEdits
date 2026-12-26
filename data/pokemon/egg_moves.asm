@@ -2012,6 +2012,7 @@ FomantisEggSpeciesMoves:
 	db HEAL_BELL ; Aromatherapy
 	db GIGA_DRAIN_PARABOLIC_CHARGE
 	db OVERHEAT_LEAF_DRACO ; Leaf Storm
+	db EXTREMESPEED ; Superpower
 	db $ff
 
 PoochyenaEggSpeciesMoves:

@@ -7,4 +7,6 @@
 BarbBarrageUsers:
 	dp QWILFISH ; egg move for the plain form
 	dp OVERQWIL
+	dp SANDSHREW, PLAIN_FORM
+	dp SANDSLASH, PLAIN_FORM
 	dw 0

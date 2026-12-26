@@ -1082,6 +1082,28 @@ GetMoveDesc:
 	ret
 
 .not_close_combat
+	cp SPARK
+	jr nz, .not_spark
+	; Spark's slot doubles as Cross Poison
+	farcall GetSparkFormIndex
+	and a
+	ld hl, SparkDescription
+	ret z
+	ld hl, CrossPoisonDescription
+	ret
+
+.not_spark
+	cp EXTREMESPEED
+	jr nz, .not_extremespeed
+	; Extreme Speed's slot doubles as Superpower
+	farcall GetExtremeSpeedFormIndex
+	and a
+	ld hl, ExtremespeedDescription
+	ret z
+	ld hl, SuperpowerDescription
+	ret
+
+.not_extremespeed
 	cp PECK
 	jr nz, .not_peck
 	; Peck's slot doubles as Branch Poke
