@@ -436,13 +436,13 @@ RunAwayDescription:
 	done
 
 KeenEyeDescription:
-	text "Prevents foes from"
-	next "lowering accuracy."
+	text "Ups accuracy and"
+	next "ignores evasion."
 	done
 
 HyperCutterDescription:
-	text "Prevents foes from"
-	next "lowering Attack."
+	text "Ups cutting moves."
+	next "Keeps its Attack."
 	done
 
 PickupDescription:

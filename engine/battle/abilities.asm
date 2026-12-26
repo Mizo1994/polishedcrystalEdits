@@ -1482,6 +1482,7 @@ ApplyAccuracyAbilities:
 
 UserAccuracyAbilities:
 	dbw COMPOUND_EYES, CompoundEyesAbility
+	dbw KEEN_EYE, KeenEyeAbility
 	dbw HUSTLE, HustleAccuracyAbility
 	dbw -1, -1
 
@@ -1496,6 +1497,11 @@ TargetAccuracyAbilities:
 CompoundEyesAbility:
 ; Increase accuracy by 30%
 	ln a, 13, 10 ; x1.3
+	jmp MultiplyAndDivide
+
+KeenEyeAbility:
+; Increase accuracy by 20%
+	ln a, 6, 5 ; x1.2
 	jmp MultiplyAndDivide
 
 HustleAccuracyAbility:
@@ -2057,6 +2063,7 @@ OffensiveDamageAbilities:
 	dbw GORILLA_TACTICS, GorillaTacticsAbility
 	dbw STEELY_SPIRIT, SteelySpiritAbility
 	dbw SHARPNESS, SharpnessAbility
+	dbw HYPER_CUTTER, HyperCutterAbility
 	dbw STRONG_JAW, StrongJawAbility
 	dbw PUNK_ROCK, PunkRockAbility
 	dbw SUPREME_OVERLORD, SupremeOverlordAbility
@@ -2423,7 +2430,21 @@ IsPunchingMove:
 INCLUDE "data/moves/punching_moves.asm"
 
 SharpnessAbility:
-; 150% damage for slicing moves (and Leech Life's slot for BitterBladeUsers,
+; 150% damage for slicing moves
+	call IsSlicingMove
+	ret nc
+	ln a, 3, 2 ; x1.5
+	jmp MultiplyAndDivide
+
+HyperCutterAbility:
+; 130% damage for slicing moves
+	call IsSlicingMove
+	ret nc
+	ln a, 13, 10 ; x1.3
+	jmp MultiplyAndDivide
+
+IsSlicingMove:
+; Carry if the used move is a slicing move (or Leech Life's slot for BitterBladeUsers,
 ; Stomp's for DireClawUsers, Crabhammer's for AquaCutterUsers, Acid's for
 ; AirCutterUsers, Drill Peck's for LeafBladeUsers, Rage's for
 ; KowtowCleaveUsers, VikingCleaveUsers and SacredSwordUsers, Super Fang's for SolarBladeUsers)
@@ -2459,49 +2480,53 @@ SharpnessAbility:
 	farcall CheckSpeciesInList
 	pop de
 	pop bc
-	ret nc
-.boost
-	ln a, 3, 2 ; x1.5
-	jmp MultiplyAndDivide
+	ret
+
+.yes
+	scf
+	ret
+
+.no
+	and a
+	ret
 
 .rage
 ; Kowtow Cleave, VikingCleave and Sacred Sword are slicing moves, Rage and Darkest Lariat aren't
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_ALWAYS_HIT
-	jr z, .boost
+	jr z, .yes
 	cp EFFECT_VIKING_CLEAVE
-	jr z, .boost
+	jr z, .yes
 	ld hl, SacredSwordUsers
 	jr .check_users
 
 .slicing_list
 	farcall CheckUserMoveIsPartnerMove ; Baddy Bad
-	ret c
+	jr c, .no
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_FOCUS_PUNCH ; shares Ceaseless Edge's slot
-	ret z
+	jr z, .no
 	cp EFFECT_BRICK_BREAK ; Psychic Fangs shares Psycho Cut's slot
-	ret z
+	jr z, .no
 	cp EFFECT_MULTI_HIT ; Scale Shot shares Razor Leaf's slot
-	ret z
+	jr z, .no
 	ld hl, SlicingMoves
 	; Cross Poison (Spark's slot for CrossPoisonUsers) is a slicing move: check it as
 	; Slash
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	cp SPARK
-	jr nz, .slicing_boost
-	farcall CheckUserIsCrossPoisonUser
-	ret nc
-	jr ApplyMoveBoost
-.slicing_boost
-	ln b, 3, 2 ; x1.5
-	jr MoveBoostAbility
+	jr nz, .check_list
+	farjp CheckUserIsCrossPoisonUser
+.check_list
+	push bc
+	call IsInByteArray
+	pop bc
+	ret
 
 INCLUDE "data/moves/slicing_moves.asm"
-
 
 MoveBoostAbility:
 	ld a, BATTLE_VARS_MOVE
@@ -2510,7 +2535,6 @@ MoveBoostAbility:
 	call IsInByteArray
 	pop bc
 	ret nc
-ApplyMoveBoost:
 	ld a, b
 	jmp MultiplyAndDivide
 
