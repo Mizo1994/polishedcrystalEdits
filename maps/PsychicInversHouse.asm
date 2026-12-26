@@ -46,39 +46,57 @@ PsychicInverScript:
 	ifless 7, .Score4_6
 	ifless 10, .Score7_9
 	writetext InverseBattle10PointRewardText
-	setval RARE_CANDY
-.Reward
-	waitbutton
-	writetext PsychicInverRewardText
-.GiveReward
-	promptbutton
-	; The daily reward is forfeited if the Bag is full.
-	verbosegiveitem_unsafe ITEM_FROM_MEM
+	scall .OfferReward
+	verbosegiveitems_unsafe RARE_CANDY, 3
 	endtext
 
+; Any daily reward that doesn't fit in the Bag is forfeited,
+; so all of these use the _unsafe macros.
 .Score0
 	writetext InverseBattle0PointRewardText
 	waitbutton
 	writetext PsychicInverZeroRewardText
-	setval ORAN_BERRY
-	sjump .GiveReward
+	promptbutton
+	verbosegiveitem_unsafe SITRUS_BERRY
+	endtext
 
 .Score1_3
 	writetext InverseBattle1_3PointRewardText
-	setval SITRUS_BERRY
-	sjump .Reward
+	scall .OfferReward
+	verbosegiveitems_unsafe SITRUS_BERRY, 5
+	verbosegiveitems_unsafe LUM_BERRY, 2
+	endtext
 
 .Score4_6
 	writetext InverseBattle4_6PointRewardText
-	random MARANGABERRY - LUM_BERRY + 1 ; excludes early common berries
-	addval LUM_BERRY
-	sjump .Reward
+	scall .OfferReward
+	verbosegiveitems_unsafe SITRUS_BERRY, 5
+	random MARANGABERRY - LIECHI_BERRY + 1 ; only the rare berries
+	addval LIECHI_BERRY
+	verbosegiveitems_unsafe ITEM_FROM_MEM, 5
+	endtext
 
 .Score7_9
 	writetext InverseBattle7_9PointRewardText
+	scall .OfferReward
 	random NUM_STONES
 	addval FIRST_STONE
-	sjump .Reward
+	verbosegiveitem_unsafe ITEM_FROM_MEM
+	scall .GiveVitamin
+	scall .GiveVitamin
+	endtext
+
+.OfferReward
+	waitbutton
+	writetext PsychicInverRewardText
+	promptbutton
+	end
+
+.GiveVitamin
+	random ZINC - HP_UP + 1
+	addval HP_UP
+	verbosegiveitem_unsafe ITEM_FROM_MEM
+	end
 
 PsychicInverGreetingText:
 	text "Oh. I wasn't ex-"
