@@ -6332,8 +6332,14 @@ BattleCommand_traptarget:
 	jr nz, .binding_band_done
 	set 3, [hl]
 .binding_band_done
+	; Suction Cups binds like Wrap, whatever the move was
+	ld a, [wInAbility]
+	and a
+	ld a, WRAP
+	jr nz, .got_trapping_move
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
+.got_trapping_move
 	ld [de], a
 	ld b, a
 	ld hl, .Traps

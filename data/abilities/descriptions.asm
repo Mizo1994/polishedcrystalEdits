@@ -223,8 +223,8 @@ SturdyDescription:
 	done
 
 DampDescription:
-	text "Prevents self-"
-	next "destructing moves."
+	text "Weakens Fire. No"
+	next "exploding moves."
 	done
 
 LimberDescription:
@@ -295,8 +295,8 @@ OwnTempoDescription:
 	done
 
 SuctionCupsDescription:
-	text "Negates forced"
-	next "switch-outs."
+	text "First contact move"
+	next "binds. Holds firm."
 	done
 
 IntimidateDescription:

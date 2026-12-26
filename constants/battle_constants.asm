@@ -351,7 +351,9 @@ DEF ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | (1 << TOX
 ; wPlayerSubStatus1 or wEnemySubStatus1 bit flags
 	const_def
 	const SUBSTATUS_UNBURDEN
-DEF SUBSTATUS_ANTICIPATED EQU SUBSTATUS_UNBURDEN ; Anticipation was used up (no Pokemon has both abilities)
+; These share Unburden's bit, because a Pokemon only has one of the abilities at a time
+DEF SUBSTATUS_ANTICIPATED EQU SUBSTATUS_UNBURDEN ; Anticipation was used up
+DEF SUBSTATUS_SUCTION_USED EQU SUBSTATUS_UNBURDEN ; Suction Cups bound a foe already
 	const SUBSTATUS_SHACKLED ; held by Shackle Shot, even as a Ghost type
 	const SUBSTATUS_PROTECT
 	const SUBSTATUS_IDENTIFIED

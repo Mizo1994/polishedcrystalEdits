@@ -807,6 +807,7 @@ RunContactAbilities:
 
 UserContactAbilities:
 	dbw POISON_TOUCH, PoisonTouchAbility
+	dbw SUCTION_CUPS, SuctionCupsAbility
 	dbw -1, -1
 
 TargetContactAbilities:
@@ -819,6 +820,32 @@ TargetContactAbilities:
 	dbw TANGLING_HAIR, TanglingHairAbility
 	dbw PERISH_BODY, PerishBodyAbility
 	dbw -1, -1
+
+SuctionCupsAbility:
+; The first contact move that hits since entering binds the foe like Wrap
+	call HasOpponentFainted
+	ret z
+	farcall CheckSubHit
+	ret nz
+	ld a, BATTLE_VARS_SUBSTATUS1
+	call GetBattleVarAddr
+	bit SUBSTATUS_SUCTION_USED, [hl]
+	ret nz
+
+	; Is the foe bound already?
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wEnemyWrapCount]
+	jr z, .got_wrap_count
+	ld a, [wPlayerWrapCount]
+.got_wrap_count
+	and a
+	ret nz
+
+	set SUBSTATUS_SUCTION_USED, [hl]
+	call BeginAndShowUserAbility
+	farcall BattleCommand_traptarget
+	jmp EndAbility
 
 CuteCharmAbility:
 	call HasUserFainted
@@ -2007,6 +2034,7 @@ DefensiveDamageAbilities:
 	dbw FLUFFY, EnemyFluffyAbility
 	dbw ICE_SCALES, EnemyIceScalesAbility
 	dbw WATER_BUBBLE, EnemyWaterBubbleAbility
+	dbw DAMP, EnemyDampAbility
 	dbw PUNK_ROCK, EnemyPunkRockAbility
 	dbw -1, -1
 
@@ -2630,6 +2658,15 @@ EnemyThickFatAbility:
 	ret nz
 .ok
 	ln a, 1, 2 ; x0.5
+	jmp MultiplyAndDivide
+
+EnemyDampAbility:
+; 67% damage from Fire-type moves
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp FIRE
+	ret nz
+	ln a, 2, 3 ; x0.67
 	jmp MultiplyAndDivide
 
 EnemyWaterBubbleAbility:
