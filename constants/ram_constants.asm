@@ -245,6 +245,9 @@ DEF NUM_SKIN_TONES EQU 7
 DEF OUTFIT_COLOR_SET_F EQU 7 ; bit 15 of the RGB color; clear = DEFAULT_OUTFIT_COLOR
 DEF DEFAULT_OUTFIT_COLOR EQU 0 | 8 << 5 | 31 << 10 ; the blue of Prism's characters, for pics
 
+; wPlayerBagColor:: (0 = the character's own Bag colors)
+DEF NUM_BAG_COLORS EQU 15
+
 ; OBJ palette used for the Fly destination cursor in the Pokégear
 ; (after the first four icon palettes; the player's icon uses DEFAULT_PLAYER_OW_PAL)
 DEF POKEGEAR_FLY_OBJ_PAL EQU PLAYER_BETA + 1
