@@ -1,3 +1,5 @@
+INCLUDE "data/events/traveling_trainer_rewards.asm"
+
 ; Special foreign trainers travel through the region just like the player.
 ; When the player walks through one of the spots in TravelerSpots, there is a
 ; chance that one of them walks in from just off screen, or out of the cave that
@@ -325,13 +327,23 @@ TravelerScript:
 	callasm TravelerEncounterMusicAsm
 	opentext
 	callasm TravelerAfterAsm
-	sjumpfwd .Leave
+	callasm RollTravelerRewardAsm
+	iffalsefwd .Leave
+	promptbutton
+	writetext TravelerRewardText
+	promptbutton
+	; RollTravelerRewardAsm left the quantity in wStringBuffer2
+	verbosegiveitemvar ITEM_FROM_MEM, VAR_STRINGBUFFER2, iffalsefwd .GaveReward
+.GaveReward:
+	closetext
+	sjumpfwd .WalkAway
 
 .Refused:
 	writetext TravelerRefusedText
 .Leave:
 	waitbutton
 	closetext
+.WalkAway:
 	setlasttalked TRAVELER_OBJECT
 	callasm TravelerLeaveMovementAsm
 	applymovementlasttalked wMovementBuffer
@@ -341,6 +353,48 @@ TravelerScript:
 	callasm RemoveTravelerAsm
 	playmapmusic
 	end
+
+RollTravelerRewardAsm:
+; 50% chance to pick an entry from TravelerRewards after beating a trainer.
+; Returns the item in hScriptVar (0 if none) and its quantity in wStringBuffer2.
+	xor a
+	ldh [hScriptVar], a
+
+	assert WIN == 0
+	ld a, [wBattleResult]
+	and a
+	ret nz
+
+	call Random
+	add a
+	ret c
+
+	ld a, TRAVELER_REWARDS_TOTAL
+	call RandomRange
+	ld hl, TravelerRewards
+	ld bc, TRAVELER_REWARD_LENGTH
+.loop
+	sub [hl]
+	jr c, .got_entry
+	add hl, bc
+	jr .loop
+
+.got_entry
+	inc hl
+	ld a, [hli]
+	ldh [hScriptVar], a
+	ld a, [hli] ; minimum quantity
+	ld b, a
+	ld a, [hl] ; range size
+	call RandomRange
+	add b
+	ld [wStringBuffer2], a
+	ret
+
+TravelerRewardText:
+	text "That was a great"
+	line "battle! Take this!"
+	done
 
 TravelerCaveSoundAsm:
 ; Caves sound the same both ways, see Script_warpsound.

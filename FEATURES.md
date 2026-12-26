@@ -126,7 +126,6 @@ For the authoritative, per-species rules and the complete list of included Poké
 * Three of Prof. Oak's aides give you items as you complete the Pokédex.
 * Bill's grandpa gives you one of each evolutionary stone in Goldenrod City. Later they can be bought in Celadon Dept. Store.
 * Eusine shows you the legendary beasts in Celadon City in case you haven't found them roaming.
-* Defeating a roaming legendary beast has a 50% chance to give you a random item.
 * Respawn any fainted legendaries (except for Celebi) after beating the Elite Four. (Suicune roams instead of appearing in Bell Tower.) (Also respawns Sudowoodo.)
 
 
