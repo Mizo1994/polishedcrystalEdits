@@ -671,17 +671,17 @@ LinebackerSpriteGFX:: INCBIN "gfx/sprites/linebacker.2bpp.lzp"
 SECTION "MusicianSpriteGFX", ROMX
 MusicianSpriteGFX:: INCBIN "gfx/sprites/musician.2bpp.lzp"
 
-SECTION "DawnSpriteGFX", ROMX
-DawnSpriteGFX:: INCBIN "gfx/sprites/dawn.2bpp.lzp"
+SECTION "TwintailsSpriteGFX", ROMX
+TwintailsSpriteGFX:: INCBIN "gfx/sprites/twintails.2bpp.lzp"
 
-SECTION "DawnBikeSpriteGFX", ROMX
-DawnBikeSpriteGFX:: INCBIN "gfx/sprites/dawn_bike.2bpp.lzp"
+SECTION "TwintailsBikeSpriteGFX", ROMX
+TwintailsBikeSpriteGFX:: INCBIN "gfx/sprites/twintails_bike.2bpp.lzp"
 
-SECTION "DawnSurfSpriteGFX", ROMX
-DawnSurfSpriteGFX:: INCBIN "gfx/sprites/dawn_surf.2bpp.lzp"
+SECTION "TwintailsSurfSpriteGFX", ROMX
+TwintailsSurfSpriteGFX:: INCBIN "gfx/sprites/twintails_surf.2bpp.lzp"
 
-SECTION "DawnRunSpriteGFX", ROMX
-DawnRunSpriteGFX:: INCBIN "gfx/sprites/dawn_run.2bpp.lzp"
+SECTION "TwintailsRunSpriteGFX", ROMX
+TwintailsRunSpriteGFX:: INCBIN "gfx/sprites/twintails_run.2bpp.lzp"
 
 SECTION "ModelBoy1SpriteGFX", ROMX
 ModelBoy1SpriteGFX:: INCBIN "gfx/sprites/model_boy1.2bpp.lzp"

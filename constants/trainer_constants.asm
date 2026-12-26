@@ -1308,8 +1308,8 @@ DEF BETA EQU __trainer_class__
 	const MAGNUS1 ; Champion title defense
 	const MAGNUS2 ; travelling, first of NUM_TRAVELER_PARTIES
 
-; fifth player character's link-battle class (see PLAYER_DAWN)
-	trainerclass HIKARI
+; fifth player character's link-battle class (see PLAYER_TWINTAILS)
+	trainerclass TWINTAILS
 
 ; Prism character models' link-battle classes (see PLAYER_MODEL_BOY1)
 	trainerclass MODEL_BOY1

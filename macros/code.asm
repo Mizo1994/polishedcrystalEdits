@@ -85,15 +85,15 @@ MACRO player_gender_to_trainer_class
 	assert PLAYER_FEMALE + 1 == CARRIE
 	assert PLAYER_ENBY + 1 == JACKY
 	assert PLAYER_BETA + 1 == EUNA
-	assert PLAYER_DAWN + 1 == FIRST_PLAYER_MODEL
-	assert MODEL_BOY1 == HIKARI + 1 && MODEL_BOY12 == HIKARI + NUM_PLAYER_MODELS
+	assert PLAYER_TWINTAILS + 1 == FIRST_PLAYER_MODEL
+	assert MODEL_BOY1 == TWINTAILS + 1 && MODEL_BOY12 == TWINTAILS + NUM_PLAYER_MODELS
 	assert PLAYER_MODEL_BOY12 == NUM_PLAYER_GENDERS - 1
-	cp PLAYER_DAWN
+	cp PLAYER_TWINTAILS
 	jr nc, .new_character\@
 	inc a
 	jr .done\@
 .new_character\@
-	add HIKARI - PLAYER_DAWN
+	add TWINTAILS - PLAYER_TWINTAILS
 .done\@
 ENDM
 
@@ -116,10 +116,10 @@ ENDM
 MACRO player_gender_to_base
 ; a = a player gender (PLAYER_* constant) -> a = PLAYER_MALE, PLAYER_FEMALE,
 ; PLAYER_ENBY or PLAYER_BETA, for things that only the first four characters have
-; (Dawn and the girl models use Kris's, the boy models use Chris's)
-	assert PLAYER_DAWN + 1 == FIRST_PLAYER_MODEL
+; (the twintails girl and the girl models use Kris's, the boy models use Chris's)
+	assert PLAYER_TWINTAILS + 1 == FIRST_PLAYER_MODEL
 	assert PLAYER_MODEL_BOY1 & 1 == 1 && PLAYER_MODEL_GIRL1 & 1 == 0
-	cp PLAYER_DAWN
+	cp PLAYER_TWINTAILS
 	jr c, .done\@
 	jr z, .female\@
 	cp PLAYER_MODEL_GIRL10 ; the one odd girl

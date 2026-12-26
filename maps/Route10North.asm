@@ -29,7 +29,7 @@ Route10North_MapScriptHeader:
 	object_event 12, 52, SPRITE_PLAYER_WALK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_KRIS_IN_NAVEL_ROCK
 	object_event 12, 52, SPRITE_PLAYER_WALK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CRYS_IN_NAVEL_ROCK
 	object_event 12, 52, SPRITE_PLAYER_WALK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BETA_IN_NAVEL_ROCK
-	object_event 12, 52, SPRITE_PLAYER_WALK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DAWN_IN_NAVEL_ROCK
+	object_event 12, 52, SPRITE_PLAYER_WALK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TWINTAILS_IN_NAVEL_ROCK
 	itemball_event 11,  3, FULL_RESTORE, 1, EVENT_ROUTE_10_FULL_RESTORE
 	cuttree_event 11, 21, EVENT_ROUTE_10_CUT_TREE_1
 	cuttree_event 14, 21, EVENT_ROUTE_10_CUT_TREE_2
@@ -43,16 +43,16 @@ Route10North_MapScriptHeader:
 	const ROUTE10_KRIS
 	const ROUTE10_CRYS
 	const ROUTE10_BETA
-	const ROUTE10_DAWN
+	const ROUTE10_TWINTAILS
 
 Route10NorthFlyPoint:
 	setflag ENGINE_FLYPOINT_ROCK_TUNNEL
 	endcallback
 
 Route10NorthZapdosCallback:
-	; The stand-in for Dawn and the Prism character models only shows up
+	; The stand-in for the twintails girl and the Prism character models only shows up
 	; during Lawrence's scene, and older saves may not have its event flag set yet.
-	disappear ROUTE10_DAWN
+	disappear ROUTE10_TWINTAILS
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iffalsefwd .NoAppear
 	checkevent EVENT_ZAPDOS_GONE
@@ -122,9 +122,9 @@ Route10NorthPanTable:
 	dw .Female
 	dw .Enby
 	dw .Beta
-	dw .Dawn
+	dw .Twintails
 	rept NUM_PLAYER_MODELS
-		dw .Dawn ; the stand-in looks like the player
+		dw .Twintails ; the stand-in looks like the player
 	endr
 	assert_table_length NUM_PLAYER_GENDERS
 
@@ -152,10 +152,10 @@ Route10NorthPanTable:
 	disappear ROUTE10_BETA
 	end
 
-.Dawn:
-	appear ROUTE10_DAWN
+.Twintails:
+	appear ROUTE10_TWINTAILS
 	scall .PanUpAndDown
-	disappear ROUTE10_DAWN
+	disappear ROUTE10_TWINTAILS
 	end
 
 .PanUpAndDown:

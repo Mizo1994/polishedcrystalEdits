@@ -4,7 +4,7 @@ PlayerSpritePointers:
 	dba KrisSpriteGFX  ; PLAYER_FEMALE
 	dba CrysSpriteGFX  ; PLAYER_ENBY
 	dba BetaSpriteGFX  ; PLAYER_BETA
-	dba DawnSpriteGFX  ; PLAYER_DAWN
+	dba TwintailsSpriteGFX  ; PLAYER_TWINTAILS
 	dba ModelBoy1SpriteGFX ; PLAYER_MODEL_BOY1
 	dba ModelGirl1SpriteGFX ; PLAYER_MODEL_GIRL1
 	dba ModelBoy2SpriteGFX ; PLAYER_MODEL_BOY2
@@ -34,7 +34,7 @@ PlayerCardPicPointers:
 	dba CarriePic ; PLAYER_FEMALE
 	dba JackyPic  ; PLAYER_ENBY
 	dba EunaPic   ; PLAYER_BETA
-	dba HikariPic ; PLAYER_DAWN
+	dba TwintailsPic ; PLAYER_TWINTAILS
 	dba ModelBoy1Pic ; PLAYER_MODEL_BOY1
 	dba ModelGirl1Pic ; PLAYER_MODEL_GIRL1
 	dba ModelBoy2Pic ; PLAYER_MODEL_BOY2
@@ -65,7 +65,7 @@ PlayerBackpicPointers:
 	fardw KrisBackpic  ; PLAYER_FEMALE
 	fardw CrysBackpic  ; PLAYER_ENBY
 	fardw BetaBackpic  ; PLAYER_BETA
-	fardw DawnBackpic  ; PLAYER_DAWN
+	fardw TwintailsBackpic  ; PLAYER_TWINTAILS
 	fardw ModelBoy1Backpic ; PLAYER_MODEL_BOY1
 	fardw ModelGirl1Backpic ; PLAYER_MODEL_GIRL1
 	fardw ModelBoy2Backpic ; PLAYER_MODEL_BOY2

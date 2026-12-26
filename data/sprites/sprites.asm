@@ -234,7 +234,7 @@ SpriteHeaders:
 	overworld_sprite SocialiteSpriteGFX, WALKING_SPRITE, PAL_OW_BLUE
 	overworld_sprite LinebackerSpriteGFX, WALKING_SPRITE, PAL_OW_BROWN
 	overworld_sprite MusicianSpriteGFX, WALKING_SPRITE, PAL_OW_BROWN
-	overworld_sprite DawnSpriteGFX, WALKING_SPRITE, PAL_OW_PINK
+	overworld_sprite TwintailsSpriteGFX, WALKING_SPRITE, PAL_OW_BLUE
 	overworld_sprite CadenceSpriteGFX, WALKING_SPRITE, PAL_OW_RED
 	overworld_sprite BruceSpriteGFX, WALKING_SPRITE, PAL_OW_GRAY
 	overworld_sprite AdamSpriteGFX, WALKING_SPRITE, PAL_OW_RED

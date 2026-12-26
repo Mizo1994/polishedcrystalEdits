@@ -183,7 +183,7 @@ TrainerPicPointers::
 	dba SkyePic
 	dba LinusPic
 	dba MagnusPic
-	dba HikariPic
+	dba TwintailsPic
 	dba ModelBoy1Pic
 	dba ModelGirl1Pic
 	dba ModelBoy2Pic

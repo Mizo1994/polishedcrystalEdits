@@ -228,7 +228,7 @@
 	const SPRITE_SOCIALITE ; e0
 	const SPRITE_LINEBACKER ; e1
 	const SPRITE_MUSICIAN ; e2
-	const SPRITE_DAWN ; e3
+	const SPRITE_TWINTAILS ; e3
 	const SPRITE_CADENCE ; e4
 	const SPRITE_BRUCE ; e5
 	const SPRITE_ADAM ; e6

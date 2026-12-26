@@ -365,7 +365,7 @@ _CGB_FlyMap:
 	ld de, wOBPals1
 	ld c, 3 palettes
 	call LoadPalettes
-	; Dawn's icon uses the pink icon palette
+	; some icons use the pink icon palette
 	ld hl, PokegearOBPals + PAL_OW_PINK palettes
 	ld de, wOBPals1 palette PAL_OW_PINK
 	call LoadOnePalette

@@ -254,7 +254,7 @@ gfx/player/chris_back.2bpp: RGBGFXFLAGS += -Z
 gfx/player/kris_back.2bpp: RGBGFXFLAGS += -Z
 gfx/player/crys_back.2bpp: RGBGFXFLAGS += -Z
 gfx/player/beta_back.2bpp: RGBGFXFLAGS += -Z
-gfx/player/dawn_back.2bpp: RGBGFXFLAGS += -Z
+gfx/player/twintails_back.2bpp: RGBGFXFLAGS += -Z
 gfx/player/model_%_back.2bpp: RGBGFXFLAGS += -Z
 
 gfx/pokedex/%.bin: gfx/pokedex/%.tilemap gfx/pokedex/%.attrmap ; $Qcat $^ > $@
