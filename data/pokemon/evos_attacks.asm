@@ -12315,6 +12315,7 @@ endc
 	learnset 30, AVALANCHE
 	learnset 33, LIGHT_SCREEN
 	learnset 33, REFLECT
+	learnset 36, VENOSHOCK ; Gravel Storm (new move)
 	learnset 38, HAIL
 	learnset 40, FORESIGHT ; Aurora Veil; new move
 	learnset 41, ICE_BEAM
@@ -12338,6 +12339,7 @@ endc
 	learnset 33, LIGHT_SCREEN
 	learnset 33, REFLECT
 	learnset 35, DAZZLE
+	learnset 36, VENOSHOCK ; Gravel Storm (new move)
 	learnset 38, HAIL
 	learnset 40, FORESIGHT ; Aurora Veil; new move
 	learnset 41, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
