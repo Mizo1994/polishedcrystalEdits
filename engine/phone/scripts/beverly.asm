@@ -1,10 +1,10 @@
 BeverlyPhoneScript1:
 	gettrainername POKEFANF, BEVERLY1, STRING_BUFFER_3
 	farscall PhoneScript_AnswerPhone_Female
-	checkflag ENGINE_BEVERLY_HAS_PEARL
-	iftruefwd .HasPearl
+	checkflag ENGINE_BEVERLY_HAS_NUGGET
+	iftruefwd .HasNugget
 ; On Tuesdays and Saturdays, calling her may turn up a gift,
-; most likely a Big Pearl (once per day).
+; most likely a Big Nugget (once per day).
 	checkflag ENGINE_BEVERLY_GIFT_DAY_CALL
 	iftruefwd .HangUp
 	readvar VAR_WEEKDAY
@@ -14,48 +14,48 @@ BeverlyPhoneScript1:
 	random 2
 	ifequalfwd 0, .HangUp
 	setflag ENGINE_BEVERLY_GIFT_DAY_CALL
-	setflag ENGINE_BEVERLY_HAS_PEARL
+	setflag ENGINE_BEVERLY_HAS_NUGGET
 	getlandmarkname NATIONAL_PARK, STRING_BUFFER_5
 	random 4
-	ifequalfwd 0, .FoundPearl
-	sjumpfwd BeverlyFoundBigPearl
+	ifequalfwd 0, .FoundNugget
+	sjumpfwd BeverlyFoundBigNugget
 
-.FoundPearl:
+.FoundNugget:
 	farsjump PhoneScript_FoundItem_Female
 
 .HangUp:
 	farsjump BeverlyHangUpScript
 
-.HasPearl:
+.HasNugget:
 	getlandmarkname NATIONAL_PARK, STRING_BUFFER_5
-	checkflag ENGINE_BEVERLY_HAS_BIG_PEARL
-	iftruefwd .HasBigPearl
+	checkflag ENGINE_BEVERLY_HAS_BIG_NUGGET
+	iftruefwd .HasBigNugget
 	farsjump BeverlyComePickUpScript
 
-.HasBigPearl:
-	farwritetext BeverlyComePickUpBigPearlText
+.HasBigNugget:
+	farwritetext BeverlyComePickUpBigNuggetText
 	promptbutton
 	farsjump PhoneScript_HangupText_Female
 
 BeverlyPhoneScript2:
 	gettrainername POKEFANF, BEVERLY1, STRING_BUFFER_3
 	farscall PhoneScript_GreetPhone_Female
-	checkflag ENGINE_BEVERLY_HAS_PEARL
-	iftruefwd .HasPearl
+	checkflag ENGINE_BEVERLY_HAS_NUGGET
+	iftruefwd .HasNugget
 	farscall PhoneScript_Random4
-	ifequalfwd $0, .FoundPearl
+	ifequalfwd $0, .FoundNugget
 
-.HasPearl:
+.HasNugget:
 	farsjump Phone_GenericCall_Female
 
-.FoundPearl:
-	setflag ENGINE_BEVERLY_HAS_PEARL
+.FoundNugget:
+	setflag ENGINE_BEVERLY_HAS_NUGGET
 	getlandmarkname NATIONAL_PARK, STRING_BUFFER_5
 	random 10
-	ifequalfwd 0, BeverlyFoundBigPearl
+	ifequalfwd 0, BeverlyFoundBigNugget
 	farsjump PhoneScript_FoundItem_Female
 
-BeverlyFoundBigPearl:
-	setflag ENGINE_BEVERLY_HAS_BIG_PEARL
-	farwritetext BeverlyFoundBigPearlText
+BeverlyFoundBigNugget:
+	setflag ENGINE_BEVERLY_HAS_BIG_NUGGET
+	farwritetext BeverlyFoundBigNuggetText
 	end
