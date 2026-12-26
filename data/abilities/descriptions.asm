@@ -531,13 +531,13 @@ MotorDriveDescription:
 	done
 
 RivalryDescription:
-	text "Boosts damage to"
-	next "same-gender foes."
+	text "Hits foes of the"
+	next "same gender hard."
 	done
 
 SteadfastDescription:
-	text "Boosts Speed when"
-	next "it flinches."
+	text "Flinches and weak"
+	next "hits boost Speed."
 	done
 
 SnowCloakDescription:
@@ -546,13 +546,13 @@ SnowCloakDescription:
 	done
 
 GluttonyDescription:
-	text "Encourages early"
-	next "Berry use."
+	text "Eats Berries soon,"
+	next "then slowly heals."
 	done
 
 AngerPointDescription:
-	text "Maxes Attack after"
-	next "a critical hit."
+	text "Boosts Attack at"
+	next "half HP or on crit"
 	done
 
 UnburdenDescription:
@@ -812,8 +812,8 @@ MoxieDescription:
 	done
 
 JustifiedDescription:
-	text "Boosts Attack when"
-	next "hit by Dark moves."
+	text "Resists Dark moves"
+	next "which boost Attack"
 	done
 
 RattledDescription:

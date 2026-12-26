@@ -1883,6 +1883,8 @@ DealDamageToOpponent:
 	jr z, .berserk
 	cp RUN_AWAY ; works like Berserk, but raises Speed
 	jr z, .berserk
+	cp ANGER_POINT ; same, but raises Attack
+	jr z, .berserk
 	call SwitchTurn
 	call SubtractHPFromUser
 	call CheckEnigmaBerry

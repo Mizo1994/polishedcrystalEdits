@@ -708,6 +708,9 @@ ResolveOpponentBerserk:
 	jr z, .got_stat
 	ld b, SPEED
 	cp RUN_AWAY
+	jr z, .got_stat
+	ld b, ATTACK
+	cp ANGER_POINT
 	ret nz
 .got_stat
 	push bc
@@ -806,6 +809,7 @@ EnemyHitAbilitiesNonfainted:
 	dbw RATTLED, RattledAbility
 	dbw WEAK_ARMOR, WeakArmorAbility
 	dbw ANTICIPATION, AnticipationHitAbility
+	dbw STEADFAST, SteadfastHitAbility
 EnemyHitAbilities:
 	dbw CURSED_BODY, CursedBodyAbility
 	dbw -1, -1
@@ -1412,6 +1416,12 @@ RattledAbility:
 	cp GHOST
 	ret nz
 .ok
+	jr SpeedUpAbility
+SteadfastHitAbility:
+	; only for super effective moves
+	ld a, [wTypeModifier]
+	cp EFFECTIVE + 1
+	ret c
 	; fallthrough
 MotorDriveAbility:
 SteadfastAbility:
@@ -1732,6 +1742,13 @@ ProteanAbility:
 	call StdBattleTextbox
 	jmp EndAbility
 
+GluttonyAbility:
+; Works like Sustainability once the user has eaten a Berry, until it leaves the field
+	ld a, BATTLE_VARS_CUD_CHEW_BERRY
+	call GetBattleVar
+	and a
+	ret z
+	; fallthrough
 SustainabilityAbility:
 ; Restores 1/16 of max HP at the end of every turn. This is separate from
 ; HandleLeftovers, so it stacks with Leftovers and Black Sludge.
@@ -1763,6 +1780,7 @@ EndturnAbilityTableA:
 	dbw HYDRATION, HydrationAbility
 	dbw SUSTAINABILITY, SustainabilityAbility
 	dbw WATER_VEIL, SustainabilityAbility
+	dbw GLUTTONY, GluttonyAbility
 	dbw -1, -1
 
 EndturnAbilityTableB:
@@ -2159,6 +2177,7 @@ DefensiveDamageAbilities:
 	dbw DAMP, EnemyDampAbility
 	dbw MAGMA_ARMOR, EnemyMagmaArmorAbility
 	dbw BIG_PECKS, EnemyBigPecksAbility
+	dbw JUSTIFIED, EnemyJustifiedAbility
 	dbw PUNK_ROCK, EnemyPunkRockAbility
 	dbw -1, -1
 
@@ -2336,13 +2355,11 @@ CountUserFaintedAllies:
 	ret
 
 RivalryAbility:
-; 100% damage if either mon is genderless, 125% if same gender, 75% if opposite
+; 150% damage if both mons are the same gender
 	farcall CheckOppositeGender
 	ret c
-	ln a, 5, 4 ; x1.25
-	jr z, .apply_damage_mod
-	ln a, 3, 4 ; x0.75
-.apply_damage_mod
+	ret nz
+	ln a, 3, 2 ; x1.5
 	jmp MultiplyAndDivide
 
 SheerForceAbility:
@@ -2819,6 +2836,15 @@ EnemyMagmaArmorAbility:
 	cp ICE
 	ret nz
 .ok
+	ln a, 1, 2 ; x0.5
+	jmp MultiplyAndDivide
+
+EnemyJustifiedAbility:
+; 50% damage from Dark-type moves
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp DARK
+	ret nz
 	ln a, 1, 2 ; x0.5
 	jmp MultiplyAndDivide
 

@@ -3379,10 +3379,14 @@ GetConsumedItemVars::
 	jmp GetPartyLocation
 
 SetCudChewBerry::
-; Uses item in wCurItem to set user's cud chew Berry, if applicable
+; Uses item in wCurItem to set user's cud chew Berry, if applicable. Gluttony only
+; checks if it's set, to know if the user has eaten a Berry.
 	call GetTrueUserIgnorableAbility
 	cp CUD_CHEW
+	jr z, .ability_ok
+	cp GLUTTONY
 	ret nz
+.ability_ok
 	farcall CheckItemPocket
 	cp BERRIES
 	ret nz
