@@ -431,8 +431,8 @@ FlameBodyDescription:
 	done
 
 RunAwayDescription:
-	text "Sure getaway from"
-	next "wild #mon."
+	text "Sure getaway. Ups"
+	next "Speed at half HP."
 	done
 
 KeenEyeDescription:

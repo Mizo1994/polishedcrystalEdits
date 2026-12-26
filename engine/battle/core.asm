@@ -1880,6 +1880,8 @@ DealDamageToOpponent:
 	call GetOpponentIgnorableAbility
 	cp BERSERK
 	jr z, .berserk
+	cp RUN_AWAY ; works like Berserk, but raises Speed
+	jr z, .berserk
 	call SwitchTurn
 	call SubtractHPFromUser
 	call CheckEnigmaBerry

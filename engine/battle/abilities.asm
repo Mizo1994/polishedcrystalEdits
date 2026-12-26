@@ -638,14 +638,19 @@ ResolveOpponentBerserk:
 	res SUBSTATUS_IN_ABILITY, [hl]
 
 	call GetOpponentIgnorableAbility
+	ld b, SP_ATTACK
 	cp BERSERK
+	jr z, .got_stat
+	ld b, SPEED
+	cp RUN_AWAY
 	ret nz
-
+.got_stat
+	push bc
 	farcall CheckSheerForceNegation
+	pop bc
 	ret z
 
 	call SwitchTurn
-	ld b, SP_ATTACK
 	call StatUpAbility
 	jmp SwitchTurn
 
