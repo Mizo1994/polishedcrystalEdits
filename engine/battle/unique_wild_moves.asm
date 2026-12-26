@@ -166,22 +166,68 @@ PikachuSignatureMoves:
 	db 0
 
 GiveWildEggMoves:
-; Wild Pokémon have a 15% chance to know one of their egg moves.
-; Evolved species use their base form's egg moves (see EggSpeciesMovesPointers).
+; Wild Pokémon have a chance to know one of their egg moves.
 ; Egg moves fill empty move slots first; if all four are taken, the oldest
 ; move is shifted out, like moves inherited through breeding.
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
 	ret z
+	call PickRandomEggMove
+	ret z
 
+; Put move a in the first empty slot, or shift out the oldest move
+	push af
+	ld hl, wOTPartyMon1Moves
+	ld b, NUM_MOVES
+.slot_loop
+	ld a, [hli]
+	and a
+	jr z, .got_slot
+	dec b
+	jr nz, .slot_loop
+	ld bc, NUM_MOVES - 1
+	ld hl, wOTPartyMon1Moves + 1
+	ld de, wOTPartyMon1Moves
+	rst CopyBytes ; hl = wOTPartyMon1Moves + NUM_MOVES
+.got_slot
+	dec hl
+	pop af
+	ld [hl], a
+	ret
+
+PickStarterEggMove:
+; The Johto and Kanto starters have the same chance as wild Pokémon to know one
+; of their egg moves. Set wCurPlayerMove to it for GivePoke, or to NO_MOVE.
+; Uses wOTPartyMon1Moves as scratch space, since GivePoke overwrites it anyway.
+	xor a
+	ld [wEvolutionOldSpecies], a
+	ld hl, wOTPartyMon1Moves
+	ld d, h
+	ld e, l
+rept NUM_MOVES - 1
+	ld [hli], a
+endr
+	ld [hl], a
+	ld a, [wCurPartySpecies]
+	ld c, a
+	ld a, [wCurForm]
+	ld b, a
+	farcall FillMoves
+	call EnsureSignatureMove
+	call PickRandomEggMove
+	ld [wCurPlayerMove], a
+	ret
+
+PickRandomEggMove:
+; Return a = a random egg move with a 15% chance, or NO_MOVE (and z) otherwise.
+; It is never a move that is already in wOTPartyMon1Moves.
+; Evolved species use their base form's egg moves (see EggSpeciesMovesPointers).
 	ld a, 20
 	call BattleRandomRange
 	cp 3
-	ret nc ; 17/20 = 85%: no egg move
-	ld d, 1 ; 3/20 = 15%: one egg move
+	jr nc, .none ; 17/20 = 85%: no egg move
 
 	; hl = egg move list (after its species/form header)
-	push de
 	ld a, [wCurPartySpecies]
 	ld c, a
 	ld a, [wCurForm]
@@ -194,7 +240,6 @@ GiveWildEggMoves:
 	call GetFarWord
 	inc hl
 	inc hl
-	pop de
 
 	; e = number of egg moves
 	push hl
@@ -213,18 +258,16 @@ GiveWildEggMoves:
 	and a
 	ret z ; no egg moves
 
-.give_loop
 	; pick a random starting index, then take the first egg move from there
 	; (wrapping around) that the Pokémon doesn't already know
 	push hl
 	push de
-	ld a, e
 	call BattleRandomRange
 	pop de
+	pop hl
 	ld c, a ; c = current index
 	ld b, e ; b = egg moves left to check
 .find_loop
-	pop hl
 	push hl
 	push bc
 	ld b, 0
@@ -232,10 +275,9 @@ GiveWildEggMoves:
 	ld a, BANK(EggSpeciesMoves)
 	call GetFarByte
 	pop bc
-	push af
+	pop hl
 	call .KnowsMove
 	jr nz, .new_move
-	pop af
 	inc c
 	ld a, c
 	cp e
@@ -245,19 +287,16 @@ GiveWildEggMoves:
 	dec b
 	jr nz, .find_loop
 	; it already knows every egg move
-	pop hl
+.none
+	xor a
 	ret
 
 .new_move
-	pop af
-	call .AddMove
-	pop hl
-	dec d
-	jr nz, .give_loop
+	and a ; nz
 	ret
 
 .KnowsMove:
-; Return z if the wild Pokémon already knows move a
+; Return z if wOTPartyMon1Moves already has move a. Preserves a.
 	push hl
 	push bc
 	ld c, a
@@ -271,31 +310,9 @@ GiveWildEggMoves:
 	jr nz, .knows_loop
 	inc b ; nz
 .knows_done
+	ld a, c
 	pop bc
 	pop hl
-	ret
-
-.AddMove:
-; Put move a in the first empty slot, or shift out the oldest move
-	push de
-	push af
-	ld hl, wOTPartyMon1Moves
-	ld b, NUM_MOVES
-.slot_loop
-	ld a, [hli]
-	and a
-	jr z, .got_slot
-	dec b
-	jr nz, .slot_loop
-	ld bc, NUM_MOVES - 1
-	ld hl, wOTPartyMon1Moves + 1
-	ld de, wOTPartyMon1Moves
-	rst CopyBytes ; hl = wOTPartyMon1Moves + NUM_MOVES
-.got_slot
-	dec hl
-	pop af
-	ld [hl], a
-	pop de
 	ret
 
 INCLUDE "data/pokemon/unique_wild_moves.asm"

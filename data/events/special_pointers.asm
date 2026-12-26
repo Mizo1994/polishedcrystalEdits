@@ -188,6 +188,7 @@ SpecialsPointers::
 ; Elm's Lab extra starter
 	add_special ExtraStarterMenu
 	add_special GiveExtraStarter
+	add_special GiveOakStarter
 
 ; the starters taken by the rival and Lyra
 	add_special GetRivalStarter

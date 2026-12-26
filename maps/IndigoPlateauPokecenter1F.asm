@@ -371,19 +371,19 @@ IndigoPlateauYellowScript:
 	iftruefwd .Squirtle
 	checkevent EVENT_GOT_CHARMANDER_FROM_IVY
 	iftruefwd .Bulbasaur
-	givepoke CHARMANDER, PLAIN_FORM, 10, SITRUS_BERRY
+	givepoke CHARMANDER, PLAIN_FORM, 10, SITRUS_BERRY, POKE_BALL, EGG_MOVE_CHANCE
 	iffalse_jumpopenedtext .PartyAndBoxFullText
 	getmonname CHARMANDER, STRING_BUFFER_3
 	sjumpfwd .Finish
 
 .Bulbasaur:
-	givepoke BULBASAUR, PLAIN_FORM, 10, SITRUS_BERRY
+	givepoke BULBASAUR, PLAIN_FORM, 10, SITRUS_BERRY, POKE_BALL, EGG_MOVE_CHANCE
 	iffalse_jumpopenedtext .PartyAndBoxFullText
 	getmonname BULBASAUR, STRING_BUFFER_3
 	sjumpfwd .Finish
 
 .Squirtle:
-	givepoke SQUIRTLE, PLAIN_FORM, 10, SITRUS_BERRY
+	givepoke SQUIRTLE, PLAIN_FORM, 10, SITRUS_BERRY, POKE_BALL, EGG_MOVE_CHANCE
 	iffalse_jumpopenedtext .PartyAndBoxFullText
 	getmonname SQUIRTLE, STRING_BUFFER_3
 .Finish:

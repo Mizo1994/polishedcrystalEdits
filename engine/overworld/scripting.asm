@@ -2090,6 +2090,15 @@ rept 6
 	call GetScriptByte
 endr
 .ok
+	ld a, [wCurPlayerMove]
+	cp EGG_MOVE_CHANCE
+	jr nz, .got_move
+	push de
+	push bc
+	farcall PickStarterEggMove
+	pop bc
+	pop de
+.got_move
 	farcall GivePoke
 	ld a, b
 	ldh [hScriptVar], a

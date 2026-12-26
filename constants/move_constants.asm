@@ -265,6 +265,10 @@ endc
 	const DISARM_VOICE  ; $fe
 	const STRUGGLE      ; $ff
 DEF NUM_ATTACKS EQU const_value - 1
+
+; givepoke special move: a chance of a random egg move, like for wild Pokémon
+; (never a real gift move, so it can share its value with Struggle)
+DEF EGG_MOVE_CHANCE EQU STRUGGLE
 ; Battle animations use the same constants as the moves up to this point
 	; These animations don't play if battle anims are disabled.
 	const_next $100

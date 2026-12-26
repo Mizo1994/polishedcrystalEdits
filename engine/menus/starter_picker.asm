@@ -1,4 +1,4 @@
-; The starter picker in Elm's Lab: a grid of a Poke Ball's starters, in the
+; The starter picker in Elm's Lab and Oak's Lab: a grid of a Poke Ball's starters, in the
 ; style of the character picker (see engine/menus/character_picker.asm).
 
 DEF wStarterPickerType EQUS "wStringBuffer4" ; STARTERS_* constant
