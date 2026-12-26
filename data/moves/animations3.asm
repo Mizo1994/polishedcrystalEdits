@@ -2075,11 +2075,11 @@ BattleAnim3_SacredSword:
 
 BattleAnim3_DragonRush:
 	; Dizzy Punch's slot for Dragon Rush users: dragon fire flares up around the user,
-	; then it charges into the target, which is engulfed in a burst of the same fire
+	; then it dashes at the target like Quick Attack, leaving a trail of flames, and the
+	; target is engulfed in a burst of the same fire
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGONBREATH
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGONBREATH
-	anim_2gfx ANIM_GFX_FIRE, ANIM_GFX_HIT
-	anim_battlergfx_2row
+	anim_3gfx ANIM_GFX_FIRE, ANIM_GFX_HIT, ANIM_GFX_SPEED
 	anim_bgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING, $0, BG_EFFECT_USER, $20
 	anim_sound 0, 0, SFX_OUTRAGE
 .flare
@@ -2101,15 +2101,36 @@ BattleAnim3_DragonRush:
 	anim_wait 16
 	anim_incbgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING
 	anim_wait 1
-	; the charge
-	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, BG_EFFECT_TARGET, $0
-	anim_wait 6
+	; the rush
 	anim_sound 0, 0, SFX_RAZOR_WIND
-	anim_bgeffect ANIM_BG_TACKLE, $0, BG_EFFECT_USER, $0
-	anim_wait 12
-	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_TARGET, $0
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, BG_EFFECT_USER, $0
+	anim_obj ANIM_OBJ_SPEED_LINE, 24, 88, $2
+	anim_obj ANIM_OBJ_SPEED_LINE, 32, 88, $1
+	anim_obj ANIM_OBJ_SPEED_LINE, 40, 88, $0
+	anim_obj ANIM_OBJ_SPEED_LINE, 48, 88, $80
+	anim_obj ANIM_OBJ_SPEED_LINE, 56, 88, $81
+	anim_obj ANIM_OBJ_SPEED_LINE, 64, 88, $82
+	anim_wait 6
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 60, 96, $4
 	anim_wait 1
-	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 68, 92, $4
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 76, 88, $4
+	anim_wait 1
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 84, 84, $4
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 92, 80, $4
+	anim_wait 1
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 100, 76, $4
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 108, 72, $4
+	anim_wait 1
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 116, 68, $4
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 124, 64, $4
+	anim_wait 1
+	anim_wait 2
 	anim_clearobjs
 	anim_wait 1
 	; the impact
@@ -2133,7 +2154,9 @@ BattleAnim3_DragonRush:
 	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $2c
 	anim_wait 1
 	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $34
-	anim_wait 40
+	anim_wait 28
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 16
 	anim_ret
 
 BattleAnim3_SupercellSlam:
