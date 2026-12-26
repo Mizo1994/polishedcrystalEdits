@@ -1681,7 +1681,9 @@ WeatherRecoveryAbility:
 	call GetTrueUserIgnorableAbility
 	cp DRY_SKIN
 	jr z, .eighth_max_hp
-	call GetSixteenthMaxHP
+	; Rain Dish and Ice Body restore 1/12
+	call GetSixthMaxHP
+	call HalveBC
 	jr .restore
 .eighth_max_hp
 	call GetEighthMaxHP
@@ -1690,6 +1692,38 @@ WeatherRecoveryAbility:
 	ld hl, RegainedHealthText
 	call StdBattleTextbox
 	jmp EndAbility
+
+HydrationHealAbility:
+; Water-type attacks restore 1/8 of the damage they did, like Shell Bell
+	call HasUserFainted
+	ret z
+	call GetTrueUserIgnorableAbility
+	cp HYDRATION
+	ret nz
+	farcall GetFutureSightUser
+	ret nc
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp WATER
+	ret nz
+	farcall CheckFullHP
+	ret z
+
+	; Was any damage done?
+	ld a, [wDamageTaken]
+	and $f
+	ld b, a
+	ld a, [wDamageTaken + 1]
+	ld c, a
+	or b
+	ret z
+	push bc
+	call BeginAndShowUserAbility
+	pop bc
+	call HalveBC
+	call HalveBC
+	call HalveBC
+	jr WeatherRecoveryAbility.restore
 
 ProteanAbility:
 ; Changes the user into the type of the move it's using. Called right after
@@ -1756,7 +1790,7 @@ SustainabilityAbility:
 	ret z
 	call BeginAndShowUserAbility
 	call GetSixteenthMaxHP
-	jr WeatherRecoveryAbility.restore
+	jmp WeatherRecoveryAbility.restore
 
 EndturnAbilitiesA:
 	ld hl, EndturnAbilityTableA
@@ -2200,6 +2234,8 @@ DefensiveDamageAbilities:
 	dbw BIG_PECKS, EnemyBigPecksAbility
 	dbw JUSTIFIED, EnemyJustifiedAbility
 	dbw PRESSURE, EnemyPressureAbility
+	dbw LEAF_GUARD, EnemyLeafGuardAbility
+	dbw OVERCOAT, EnemyOvercoatAbility
 	dbw PUNK_ROCK, EnemyPunkRockAbility
 	dbw -1, -1
 
@@ -2880,6 +2916,23 @@ EnemyMagmaArmorAbility:
 	ret nz
 .ok
 	ln a, 1, 2 ; x0.5
+	jmp MultiplyAndDivide
+
+EnemyLeafGuardAbility:
+; 75% damage in sun
+	call GetWeatherAfterOpponentUmbrella
+	cp WEATHER_SUN
+	ret nz
+	ln a, 3, 4 ; x0.75
+	jmp MultiplyAndDivide
+
+EnemyOvercoatAbility:
+; 80% damage from special moves
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVar
+	cp SPECIAL
+	ret nz
+	ln a, 4, 5 ; x0.8
 	jmp MultiplyAndDivide
 
 EnemyPressureAbility:

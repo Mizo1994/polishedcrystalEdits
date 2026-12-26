@@ -2416,7 +2416,7 @@ BattleCommand_checkpriority:
 ; Checks for abilities and conditions that would block priority moves from occuring
 	call HasOpponentFainted
 	ret z
-	farcall GetMovePriorityAndUseEarlyBird
+	farcall GetMovePriority
 	cp $81
 	jr c, .check_prankster
 	; Armor Tail blocks moves with priority > 0 (so does not block moves like Prankster Roar)
@@ -3902,6 +3902,7 @@ CheckMirrorHerb:
 	ret
 
 EndMoveDamageChecks:
+	farcall HydrationHealAbility
 	call .EndMoveUserItems
 	call .EndMoveOpponentItems
 

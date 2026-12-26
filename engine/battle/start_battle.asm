@@ -261,10 +261,6 @@ ClearBattleRAM:
 	ld [wPlayerRegalShieldBroken], a
 	ld [wEnemyRegalShieldBroken], a
 
-	; Early Bird can be used again
-	ld [wPlayerEarlyBirdUsed], a
-	ld [wEnemyEarlyBirdUsed], a
-
 	call ClearWindowData
 
 	ld hl, hBGMapAddress

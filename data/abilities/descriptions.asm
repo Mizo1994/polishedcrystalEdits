@@ -421,8 +421,8 @@ ThickFatDescription:
 	done
 
 EarlyBirdDescription:
-	text "Strikes first once"
-	next "and wakes up fast."
+	text "Awakens quickly"
+	next "from sleep."
 	done
 
 FlameBodyDescription:
@@ -591,8 +591,8 @@ SkillLinkDescription:
 	done
 
 HydrationDescription:
-	text "Heals status"
-	next "problems in rain."
+	text "Water moves heal."
+	next "Rain cures status."
 	done
 
 SolarPowerDescription:
@@ -626,8 +626,8 @@ TechnicianDescription:
 	done
 
 LeafGuardDescription:
-	text "Prevents status"
-	next "problems in sun."
+	text "In sun, takes less"
+	next "dmg and no status."
 	done
 
 MoldBreakerDescription:
@@ -762,8 +762,8 @@ MoodyDescription:
 	done
 
 OvercoatDescription:
-	text "Protects it from"
-	next "weather damage."
+	text "Blocks weather and"
+	next "softens Sp. hits."
 	done
 
 PoisonTouchDescription:
