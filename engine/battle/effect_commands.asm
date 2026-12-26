@@ -2416,7 +2416,7 @@ BattleCommand_checkpriority:
 ; Checks for abilities and conditions that would block priority moves from occuring
 	call HasOpponentFainted
 	ret z
-	farcall GetMovePriority
+	farcall GetMovePriorityAndUseEarlyBird
 	cp $81
 	jr c, .check_prankster
 	; Armor Tail blocks moves with priority > 0 (so does not block moves like Prankster Roar)
@@ -6929,12 +6929,14 @@ GetOpponentItemAfterUnnerve:
 	call StackCallOpponentTurn
 GetUserItemAfterUnnerve::
 ; Returns the effect of the user's item in bc, and its id at hl,
-; unless it's a Berry and Unnerve is in effect.
+; unless it's a Berry or Leftovers and Unnerve is in effect.
 	call GetUserItem
 	call GetOpponentIgnorableAbility
 	cp UNNERVE
 	ret nz
 	ld a, [hl]
+	cp LEFTOVERS
+	jr z, .blocked
 	push bc
 	push de
 	push hl
@@ -6944,6 +6946,7 @@ GetUserItemAfterUnnerve::
 	pop de
 	pop bc
 	ret nc
+.blocked
 	ld hl, NoItem
 	ld b, HELD_NONE
 	ret

@@ -1790,6 +1790,7 @@ EndturnAbilityTableB:
 	dbw PICKUP, PickupAbility
 	dbw SPEED_BOOST, SpeedBoostAbility
 	dbw BAD_DREAMS, BadDreamsAbility
+	dbw STENCH, StenchAbility
 	dbw -1, -1
 
 CudChewAbility:
@@ -2056,6 +2057,24 @@ MoodyAbility:
 	farcall CheckMirrorHerb
 	farjp CheckStatHerbsAfterAbility
 
+StenchAbility:
+; Inflict 1/16th of Max HP damage to the foe. Its flinch chance is handled elsewhere.
+	call HasOpponentFainted
+	ret z
+
+	call GetOpponentIgnorableAbility
+	cp MAGIC_GUARD
+	ret z
+
+	call BeginAndShowUserAbility
+	call SwitchTurn
+	call GetSixteenthMaxHP
+	farcall SubtractHPFromUser
+	ld hl, IsHurtText
+	call StdBattleTextbox
+	call SwitchTurn
+	jmp EndAbility
+
 BadDreamsAbility:
 ; Inflict 1/8th of Max HP damage to sleeping foes.
 	ld a, BATTLE_VARS_STATUS_OPP
@@ -2163,6 +2182,8 @@ OffensiveDamageAbilities:
 	dbw PUNK_ROCK, PunkRockAbility
 	dbw SUPREME_OVERLORD, SupremeOverlordAbility
 	dbw FRISK, FriskDamageAbility
+	dbw LIQUID_OOZE, LiquidOozeDamageAbility
+	dbw MAGNET_PULL, MagnetPullDamageAbility
 	dbw -1, -1
 
 DefensiveDamageAbilities:
@@ -2178,6 +2199,7 @@ DefensiveDamageAbilities:
 	dbw MAGMA_ARMOR, EnemyMagmaArmorAbility
 	dbw BIG_PECKS, EnemyBigPecksAbility
 	dbw JUSTIFIED, EnemyJustifiedAbility
+	dbw PRESSURE, EnemyPressureAbility
 	dbw PUNK_ROCK, EnemyPunkRockAbility
 	dbw -1, -1
 
@@ -2284,6 +2306,27 @@ TypeDependentAbility:
 	cp b
 	ret nz
 	ln a, 3, 2 ; x1.5
+	jmp MultiplyAndDivide
+
+LiquidOozeDamageAbility:
+; 120% damage for Poison-type moves
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp POISON
+	ret nz
+	ln a, 6, 5 ; x1.2
+	jmp MultiplyAndDivide
+
+MagnetPullDamageAbility:
+; 120% damage for Steel and Electric-type moves
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp STEEL
+	jr z, .ok
+	cp ELECTRIC
+	ret nz
+.ok
+	ln a, 6, 5 ; x1.2
 	jmp MultiplyAndDivide
 
 FriskDamageAbility:
@@ -2839,6 +2882,11 @@ EnemyMagmaArmorAbility:
 	ln a, 1, 2 ; x0.5
 	jmp MultiplyAndDivide
 
+EnemyPressureAbility:
+; 90% damage from all moves
+	ln a, 9, 10 ; x0.9
+	jmp MultiplyAndDivide
+
 EnemyJustifiedAbility:
 ; 50% damage from Dark-type moves
 	ld a, BATTLE_VARS_MOVE_TYPE
@@ -3263,7 +3311,8 @@ RunPostBattleAbilities::
 	jr .GotItemAfterBattle
 
 .Pickup:
-	ld a, 10
+	; 25% chance
+	ld a, 4
 	call BattleRandomRange
 	and a
 	ret nz

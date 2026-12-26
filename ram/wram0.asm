@@ -1556,3 +1556,7 @@ SECTION "Regal Shield", WRAM0
 ; Bit n is set once party mon n has lost its Regal Shield barrier this battle.
 wPlayerRegalShieldBroken:: db
 wEnemyRegalShieldBroken:: db
+
+; Bit n is set once party mon n has attacked with Early Bird this battle.
+wPlayerEarlyBirdUsed:: db
+wEnemyEarlyBirdUsed:: db

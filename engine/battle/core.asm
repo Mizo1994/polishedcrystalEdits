@@ -659,6 +659,57 @@ CompareMovePriority:
 	cp b
 	ret
 
+GetMovePriorityAndUseEarlyBird:
+; Return the priority of the move the user is about to hit with, like GetMovePriority.
+; If this was its first attack in the battle, Early Bird won't speed up another one.
+	call GetMovePriority
+	push af
+	push bc
+	call IsEarlyBirdAttack
+	jr nz, .done
+	ld a, c
+	or [hl]
+	ld [hl], a
+.done
+	pop bc
+	pop af
+	ret
+
+IsEarlyBirdAttack:
+; Return z if the user has Early Bird, is using a damaging move, and hasn't attacked
+; in this battle yet. hl and c are then the address and bit to mark it as used.
+	call GetTrueUserIgnorableAbility
+	cp EARLY_BIRD
+	ret nz
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVar
+	cp STATUS
+	jr nz, .attack
+	or 1
+	ret
+
+.attack
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerEarlyBirdUsed
+	ld a, [wCurBattleMon]
+	jr z, .got_mon
+	ld hl, wEnemyEarlyBirdUsed
+	ld a, [wCurOTMon]
+.got_mon
+	; c = 1 << a
+	ld c, a
+	inc c
+	xor a
+	scf
+.loop
+	rla
+	dec c
+	jr nz, .loop
+	ld c, a
+	and [hl]
+	ret
+
 GetMovePriority:
 ; Return the priority of move being used.
 	push bc
@@ -710,6 +761,8 @@ GetMovePriority:
 	jr z, .triage
 	cp GALE_WINGS
 	jr z, .gale_wings
+	cp EARLY_BIRD
+	jr z, .early_bird
 	cp PRANKSTER
 	jr nz, .no_priority
 	ld a, BATTLE_VARS_MOVE_CATEGORY
@@ -734,6 +787,15 @@ GetMovePriority:
 	jr nc, .no_priority
 	inc b
 	inc b
+	inc b
+	jr .no_priority
+
+.early_bird
+; +1 priority for the user's first attack in the battle
+	push bc
+	call IsEarlyBirdAttack
+	pop bc
+	jr nz, .no_priority
 	inc b
 	jr .no_priority
 

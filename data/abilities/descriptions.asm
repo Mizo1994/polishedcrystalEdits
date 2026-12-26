@@ -197,8 +197,8 @@ NoAbilityDescription:
 	done
 
 StenchDescription:
-	text "May cause the foe"
-	next "to flinch."
+	text "Foes lose HP each"
+	next "turn or may flinch"
 	done
 
 DrizzleDescription:
@@ -391,8 +391,8 @@ WaterVeilDescription:
 	done
 
 MagnetPullDescription:
-	text "Prevents escape by"
-	next "Steel-type foes."
+	text "Ups Electric/Steel"
+	next "Traps Steel foes."
 	done
 
 SoundproofDescription:
@@ -411,8 +411,8 @@ SandStreamDescription:
 	done
 
 PressureDescription:
-	text "Raises the foe's"
-	next "PP usage."
+	text "Softens foe's hits"
+	next "and drains more PP"
 	done
 
 ThickFatDescription:
@@ -421,8 +421,8 @@ ThickFatDescription:
 	done
 
 EarlyBirdDescription:
-	text "Awakens quickly"
-	next "from sleep."
+	text "Strikes first once"
+	next "and wakes up fast."
 	done
 
 FlameBodyDescription:
@@ -481,8 +481,8 @@ MarvelScaleDescription:
 	done
 
 LiquidOozeDescription:
-	text "Damages foes using"
-	next "draining moves."
+	text "Ups Poison moves."
+	next "Draining it hurts."
 	done
 
 OvergrowDescription:
@@ -722,8 +722,8 @@ ContraryDescription:
 	done
 
 UnnerveDescription:
-	text "Prevents foes from"
-	next "eating Berries."
+	text "Foes can't eat"
+	next "Berry or Leftovers"
 	done
 
 DefiantDescription:
