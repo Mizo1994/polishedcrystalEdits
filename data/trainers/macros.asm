@@ -106,10 +106,24 @@ MACRO def_trainer
 	def _tr_mons = 0
 	def _tr_nick_lengths = 0
 	assert \1 == _tr_party, "Trainer party ID mismatch"
+	def _tr_min_badges = 0
 	redef _tr_name EQUS \2
 	def _tr_name_length = CHARLEN(\2) + 1
 	def _tr_size = 0
 	def _tr_party += 1
+ENDM
+
+MACRO tr_min_badges
+; Usage: tr_min_badges <COUNT>
+; Goes right after def_trainer. LEVEL_FROM_BADGES and LEVEL_FROM_BADGES_SLOW
+; levels act as if the player had at least this many badges, so a trainer who is
+; fought early isn't weaker than intended.
+	assert _tr_mons == 0, "tr_min_badges must come before tr_mon"
+	assert \1 >= 0 && \1 <= NUM_BADGES, "Invalid badge count"
+	def _tr_min_badges = \1
+	if _tr_min_badges
+		def _tr_flags |= TRAINERTYPE_MIN_BADGES
+	endc
 ENDM
 
 MACRO tr_mon
@@ -305,6 +319,9 @@ MACRO end_trainer
 
 	; Trainer flags
 	def _tr_size += 1
+	if _tr_flags & TRAINERTYPE_MIN_BADGES
+		def _tr_size += 1
+	endc
 
 	; Party size should never exceed 255, but just in case...
 	if _tr_size > 255
@@ -315,6 +332,9 @@ MACRO end_trainer
 	; First, the trainer name and flags.
 	db "{_tr_name}@"
 	db _tr_flags
+	if _tr_flags & TRAINERTYPE_MIN_BADGES
+		db _tr_min_badges
+	endc
 
 	; Now for all the mon data.
 	for p, _tr_mons

@@ -1135,6 +1135,10 @@ RandomPhoneMon:
 	ld a, [wTrainerGroupBank]
 	call GetFarByte
 	inc hl
+	bit TRNTYPE_MIN_BADGES, a
+	jr z, .no_min_badges
+	inc hl
+.no_min_badges
 
 	; nicknames have uneven length, so always use the first mon
 	bit TRNTYPE_NICKNAME, a
@@ -1272,6 +1276,19 @@ SetBadgeBaseLevel:
 	ld hl, BadgeBaseLevels
 	ld b, 0
 	add hl, bc
+	ld a, [hl]
+	ld [wBadgeBaseLevel], a
+	ret
+
+ApplyMinBadges:
+; Raise wBadgeBaseLevel to at least the base level for a badges.
+	ld c, a
+	ld b, 0
+	ld hl, BadgeBaseLevels
+	add hl, bc
+	ld a, [wBadgeBaseLevel]
+	cp [hl]
+	ret nc
 	ld a, [hl]
 	ld [wBadgeBaseLevel], a
 	ret
