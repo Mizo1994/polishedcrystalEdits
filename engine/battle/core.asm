@@ -3624,6 +3624,11 @@ SpikesDamage_GotAbility:
 	and HAZARDS_STICKY_WEB
 	ret z
 
+	; Limber can't be slowed
+	call GetTrueUserIgnorableAbility
+	cp LIMBER
+	ret z
+
 	ld b, SPEED
 	farjp ForceLowerStat
 

@@ -103,6 +103,9 @@ FarChangeStat:
 	cp BIG_PECKS
 	ld c, DEFENSE
 	jr z, .ability_check
+	cp LIMBER
+	ld c, SPEED
+	jr z, .ability_check
 	cp KEEN_EYE
 	ld c, ACCURACY
 	jr z, .ability_check

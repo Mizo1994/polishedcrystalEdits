@@ -2215,6 +2215,8 @@ OffensiveDamageAbilities:
 	dbw PUNK_ROCK, PunkRockAbility
 	dbw SUPREME_OVERLORD, SupremeOverlordAbility
 	dbw FRISK, FriskDamageAbility
+	dbw IMMUNITY, ImmunityDamageAbility
+	dbw PASTEL_VEIL, PastelVeilDamageAbility
 	dbw LIQUID_OOZE, LiquidOozeDamageAbility
 	dbw MAGNET_PULL, MagnetPullDamageAbility
 	dbw -1, -1
@@ -2259,17 +2261,28 @@ GorillaTacticsAbility:
 
 OvergrowAbility:
 	ld b, GRASS
-	jr PinchAbility
+	jr StarterPinchAbility
 BlazeAbility:
 	ld b, FIRE
-	jr PinchAbility
+	jr StarterPinchAbility
 TorrentAbility:
 	ld b, WATER
-	jr PinchAbility
+StarterPinchAbility:
+; 110% damage for given type, or 150% if the user is in a pinch (1/3HP or less)
+	push bc
+	call CheckPinch
+	pop bc
+	jr z, TypeDependentAbility
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp b
+	ret nz
+	ln a, 11, 10 ; x1.1
+	jmp MultiplyAndDivide
+
 SwarmAbility:
+; 150% damage for Bug-type moves if the user is in a pinch (1/3HP or less)
 	ld b, BUG
-PinchAbility:
-; 150% damage if the user is in a pinch (1/3HP or less) for given type
 	push bc
 	call CheckPinch
 	pop bc
@@ -2341,6 +2354,27 @@ TypeDependentAbility:
 	cp b
 	ret nz
 	ln a, 3, 2 ; x1.5
+	jmp MultiplyAndDivide
+
+ImmunityDamageAbility:
+; 120% damage against Poison-type targets
+	push bc
+	push de
+	ld a, POISON
+	call CheckIfTargetIsSomeType
+	pop de
+	pop bc
+	ret nz
+	ln a, 6, 5 ; x1.2
+	jmp MultiplyAndDivide
+
+PastelVeilDamageAbility:
+; 120% damage for Fairy-type moves
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp FAIRY
+	ret nz
+	ln a, 6, 5 ; x1.2
 	jmp MultiplyAndDivide
 
 LiquidOozeDamageAbility:
@@ -2793,6 +2827,8 @@ RecklessAbility:
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_RECOIL_HIT
+	jr z, .ok
+	cp EFFECT_FLARE_BLITZ ; also Volt Tackle and Wave Crash
 	jr z, .ok
 	cp EFFECT_JUMP_KICK
 	ret nz

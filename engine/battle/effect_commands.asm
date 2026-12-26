@@ -5197,7 +5197,7 @@ BattleCommand_sleep:
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVarAddr
 
-	; 1-3 turns of sleep, rnd(0-2) + 2 since Pokémon wake up once it ticks to 0.
+	; 1-6 turns of sleep, rnd(0-5) + 2 since Pokémon wake up once it ticks to 0.
 	push hl
 	ld a, 6
 	call BattleRandomRange

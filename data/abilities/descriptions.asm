@@ -228,8 +228,8 @@ DampDescription:
 	done
 
 LimberDescription:
-	text "Protects from"
-	next "paralysis."
+	text "Can't be paralyzed"
+	next "or slowed by foes."
 	done
 
 SandVeilDescription:
@@ -274,9 +274,13 @@ VitalSpiritDescription:
 	done
 
 ImmunityDescription:
+	text "No poison. Hits"
+	next "Poison types hard."
+	done
+
 PastelVeilDescription:
-	text "Prevents it from"
-	next "getting poisoned."
+	text "Prevents poison."
+	next "Ups Fairy moves."
 	done
 
 FlashFireDescription:
@@ -487,17 +491,17 @@ LiquidOozeDescription:
 
 OvergrowDescription:
 	text "Boosts Grass moves"
-	next "in a pinch."
+	next "more in a pinch."
 	done
 
 BlazeDescription:
 	text "Boosts Fire moves"
-	next "in a pinch."
+	next "more in a pinch."
 	done
 
 TorrentDescription:
 	text "Boosts Water moves"
-	next "in a pinch."
+	next "more in a pinch."
 	done
 
 SwarmDescription:
