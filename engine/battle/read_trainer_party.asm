@@ -22,6 +22,7 @@ ReadTrainerParty:
 
 	call GetNextTrainerDataByte
 	ld [wOtherTrainerType], a
+	call ReadTrainerMinBadges
 
 .loop2
 ; level
@@ -387,7 +388,8 @@ SetTrainerBattleLevel:
 
 	call FindTrainerData
 
-	inc hl
+	call GetNextTrainerDataByte
+	call ReadTrainerMinBadges
 	call GetNextTrainerDataByte
 
 	farcall AdjustLevelForBadges
@@ -503,6 +505,17 @@ GetRivalPartyID:
 	inc a
 	ld b, a
 	pop de
+	pop hl
+	ret
+
+ReadTrainerMinBadges:
+; Input: a = trainer flags, hl = the byte after them. If the trainer has a
+; minimum badge count, reads it and applies it to wBadgeBaseLevel.
+	bit TRNTYPE_MIN_BADGES, a
+	ret z
+	call GetNextTrainerDataByte
+	push hl
+	farcall ApplyMinBadges
 	pop hl
 	ret
 

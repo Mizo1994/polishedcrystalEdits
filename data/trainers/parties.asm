@@ -103,19 +103,19 @@ FalknerGroup:
 
 	def_trainer_class FALKNER
 	def_trainer 1, "Falkner"
-	tr_mon 10, NATU, MALE
+	tr_mon LEVEL_FROM_BADGES + 6, NATU, MALE
 		tr_extra SYNCHRONIZE
 		tr_evs 32 HP
 		tr_moves PECK, LEER, SEISMIC_TOSS_NIGHT_SHADE, MUD_SLAP_TWIN_BEAM
-	tr_mon 11, HOOTHOOT, MALE
+	tr_mon LEVEL_FROM_BADGES + 7, HOOTHOOT, MALE
 		tr_extra INSOMNIA
 		tr_evs 32 HP
 		tr_moves TACKLE_SCRATCH, SING_HYPNOSIS_SPORE, PECK, CONFUSION
-	tr_mon 13, PIDGEOTTO @ PECHA_BERRY, MALE
+	tr_mon LEVEL_FROM_BADGES + 9, PIDGEOTTO @ PECHA_BERRY, MALE
 		tr_extra KEEN_EYE
 		tr_evs 32 HP
 		tr_moves GUST, MUD_SLAP_TWIN_BEAM, QUICK_ATTACK, ROOST
-	tr_mon 12, PIDGEY, MALE
+	tr_mon LEVEL_FROM_BADGES + 8, PIDGEY, MALE
 		tr_extra KEEN_EYE
 		tr_evs 32 HP
 		tr_moves WHIRLPOOL, GUST, MUD_SLAP_TWIN_BEAM, ROOST
@@ -157,18 +157,19 @@ BugsyGroup:
 
 	def_trainer_class BUGSY
 	def_trainer 1, "Bugsy"
-	tr_mon 17, SCYTHER, FEMALE
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES + 9, SCYTHER, FEMALE
 		tr_extra SWARM
 		tr_evs 64 Atk
 		tr_moves QUICK_ATTACK, LEER, PURSUIT, U_TURN
-	tr_mon 14, BUTTERFREE, MALE
+	tr_mon LEVEL_FROM_BADGES + 6, BUTTERFREE, MALE
 		tr_evs 32 SAt, 32 Spe
 		tr_moves GUST, POISONPOWDER_POISON_GAS, SLEEP_POWDER, CONFUSION
-	tr_mon 14, BEEDRILL, MALE
+	tr_mon LEVEL_FROM_BADGES + 6, BEEDRILL, MALE
 		tr_extra SNIPER
 		tr_evs 32 Atk, 32 Spe
 		tr_moves POISON_STING, RAGE, PURSUIT, U_TURN
-	tr_mon 14, YANMA, FEMALE
+	tr_mon LEVEL_FROM_BADGES + 6, YANMA, FEMALE
 		tr_extra SPEED_BOOST
 		tr_evs 64 Atk
 		tr_moves FORESIGHT, QUICK_ATTACK, DOUBLE_TEAM, GUST
@@ -211,23 +212,24 @@ WhitneyGroup:
 
 	def_trainer_class WHITNEY
 	def_trainer 1, "Whitney"
-	tr_mon 19, CLEFAIRY, FEMALE
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 7, CLEFAIRY, FEMALE
 		tr_extra CUTE_CHARM
 		tr_evs 96 HP
 		tr_moves METRO_TRANSFORM, DISARM_VOICE, DOUBLE_SLAP_PIN_MISSILE, ATTRACT
-	tr_mon 20, TEDDIURSA, FEMALE
+	tr_mon LEVEL_FROM_BADGES + 8, TEDDIURSA, FEMALE
 		tr_extra PICKUP
 		tr_evs 32 HP, 32 Atk, 32 Spe
 		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, ATTRACT, LICK, FEINT_ATTACK
-	tr_mon 19, MUNCHLAX, FEMALE
+	tr_mon LEVEL_FROM_BADGES + 7, MUNCHLAX, FEMALE
 		tr_extra THICK_FAT
 		tr_evs 64 Def, 32 SDf
 		tr_moves ATTRACT, METRO_TRANSFORM, DEFENSE_CURL_WITHDRAW_HARDEN, ROLLOUT
-	tr_mon 19, FURRET, FEMALE
+	tr_mon LEVEL_FROM_BADGES + 7, FURRET, FEMALE
 		tr_extra KEEN_EYE
 		tr_evs 64 Def, 32 SDf, 32 Spe
 		tr_moves ATTRACT, SUPER_FANG, QUICK_ATTACK, FORESIGHT
-	tr_mon 21, "Milky", MILTANK @ LUM_BERRY, FEMALE
+	tr_mon LEVEL_FROM_BADGES + 9, "Milky", MILTANK @ LUM_BERRY, FEMALE
 		tr_extra SCRAPPY
 		tr_evs 48 Atk, 48 Spe
 		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, STOMP_DIRE_CLAW, FRESH_SNACK_RECOVER, ROLLOUT
@@ -266,26 +268,27 @@ MortyGroup:
 
 	def_trainer_class MORTY
 	def_trainer 1, "Morty"
-	tr_mon 24, HAUNTER, MALE
+	tr_min_badges 3
+	tr_mon LEVEL_FROM_BADGES + 8, HAUNTER, MALE
 		tr_extra LEVITATE
 		tr_evs 64 Atk, 64 Spe
 		tr_moves SING_HYPNOSIS_SPORE, ICE_PUNCH_ICE_FANG, SEISMIC_TOSS_NIGHT_SHADE, SHADOW_CLAW
 if DEF(FAITHFUL)
-	tr_mon 24, HAUNTER, MALE
+	tr_mon LEVEL_FROM_BADGES + 8, HAUNTER, MALE
 		tr_extra LEVITATE
 		tr_evs 64 SAt, 64 Spe
 		tr_moves SING_HYPNOSIS_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, DISABLE, SHADOW_BALL
 else
-	tr_mon 24, NOCTOWL, MALE
+	tr_mon LEVEL_FROM_BADGES + 8, NOCTOWL, MALE
 		tr_extra INSOMNIA
 		tr_evs 64 HP, 64 Spe
 		tr_moves SING_HYPNOSIS_SPORE, FORESIGHT, CONFUSION, HEX
 endc
-	tr_mon 25, MISDREAVUS, MALE
+	tr_mon LEVEL_FROM_BADGES + 9, MISDREAVUS, MALE
 		tr_extra LEVITATE
 		tr_evs 64 SAt, 64 Spe
 		tr_moves DISARM_VOICE, DARK_PULSE, NASTY_PLOT, SHADOW_BALL
-	tr_mon 26, GENGAR @ WIDE_LENS, MALE
+	tr_mon LEVEL_FROM_BADGES + 10, GENGAR @ WIDE_LENS, MALE
 if DEF(FAITHFUL)
 		tr_extra CURSED_BODY
 else
@@ -335,6 +338,7 @@ ChuckGroup:
 
 	def_trainer_class CHUCK
 	def_trainer 1, "Chuck"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 10, PRIMEAPE, MALE
 		tr_extra DEFIANT
 		tr_evs 160 Atk
@@ -393,6 +397,7 @@ JasmineGroup:
 
 	def_trainer_class JASMINE
 	def_trainer 1, "Jasmine"
+	tr_min_badges 5
 	tr_mon LEVEL_FROM_BADGES + 10, SKARMORY, FEMALE
 		tr_extra STURDY
 		tr_evs 192 HP
@@ -455,6 +460,7 @@ PryceGroup:
 
 	def_trainer_class PRYCE
 	def_trainer 1, "Pryce"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 11, DEWGONG @ CHESTO_BERRY, MALE
 		tr_extra HYDRATION
 		tr_evs 224 HP
@@ -520,6 +526,7 @@ ClairGroup:
 
 	def_trainer_class CLAIR
 	def_trainer 1, "Clair"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 11, GYARADOS, FEMALE
 		tr_extra INTIMIDATE
 		tr_evs 4 Atk, 252 Spe
@@ -907,6 +914,7 @@ BrockGroup:
 
 	def_trainer_class BROCK
 	def_trainer 1, "Brock"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, GOLEM, MALE
 		tr_extra STURDY
 		tr_evs 252 HP, 196 Atk
@@ -966,6 +974,7 @@ MistyGroup:
 
 	def_trainer_class MISTY
 	def_trainer 1, "Misty"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 8, GOLDUCK, FEMALE
 		tr_extra CLOUD_NINE
 		tr_evs 100 HP, 252 SAt
@@ -1025,6 +1034,7 @@ LtSurgeGroup:
 
 	def_trainer_class LT_SURGE
 	def_trainer 1, "Lt.Surge"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 8, RAICHU, MALE
 		tr_extra STATIC
 		tr_evs 36 Spe, 252 Atk
@@ -1092,6 +1102,7 @@ ErikaGroup:
 
 	def_trainer_class ERIKA
 	def_trainer 1, "Erika"
+	tr_min_badges 11
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, SUNFLORA, FEMALE
 		tr_extra CHLOROPHYLL
 		tr_evs 192 SAt, 192 Spe
@@ -1169,6 +1180,7 @@ JanineGroup:
 
 	def_trainer_class JANINE
 	def_trainer 1, "Janine"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 8, CROBAT, FEMALE
 		tr_extra INNER_FOCUS
 		tr_evs 252 Atk, 164 Spe
@@ -1228,6 +1240,7 @@ SabrinaGroup:
 
 	def_trainer_class SABRINA
 	def_trainer 1, "Sabrina"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 9, ESPEON, FEMALE
 		tr_extra SYNCHRONIZE
 		tr_evs 252 SAt, 68 Spe
@@ -1287,6 +1300,7 @@ BlaineGroup:
 
 	def_trainer_class BLAINE
 	def_trainer 1, "Blaine"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, NINETALES @ HEAT_ROCK, MALE
 		tr_extra DROUGHT
 		tr_evs 252 Spe, 228 SAt
@@ -3881,6 +3895,7 @@ Rival1Group:
 ; Goldenrod Underground
 
 	def_trainer 109, "<RIVAL>" ; Venusaur, team 1
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, HOUNDOOM, MALE
 		tr_extra FLASH_FIRE
 		tr_evs 116 SAt, 116 Spe
@@ -3904,6 +3919,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 110, "<RIVAL>" ; Venusaur, team 2
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, POLIWRATH, MALE
 		tr_extra WATER_ABSORB
 		tr_evs 116 HP, 116 Atk
@@ -3927,6 +3943,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 111, "<RIVAL>" ; Venusaur, team 3
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, SANDSLASH, MALE
 		tr_extra SAND_VEIL
 		tr_evs 116 HP, 116 Atk
@@ -3950,6 +3967,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 112, "<RIVAL>" ; Meganium, team 1
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, HAUNTER, MALE
 		tr_extra LEVITATE
 		tr_evs 116 SAt, 116 Spe
@@ -3973,6 +3991,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 113, "<RIVAL>" ; Meganium, team 2
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, FLAREON, MALE
 		tr_extra GUTS
 		tr_evs 116 HP, 116 Atk
@@ -3996,6 +4015,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 114, "<RIVAL>" ; Meganium, team 3
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, LUCARIO, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 116 SAt, 116 Spe
@@ -4019,6 +4039,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 115, "<RIVAL>" ; Sceptile, team 1
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, SKARMORY, MALE
 		tr_extra STURDY
 		tr_evs 116 HP, 116 Atk
@@ -4042,6 +4063,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 116, "<RIVAL>" ; Sceptile, team 2
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, KINGLER, MALE
 		tr_extra HYPER_CUTTER
 		tr_evs 116 HP, 116 Atk
@@ -4065,6 +4087,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 117, "<RIVAL>" ; Sceptile, team 3
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, HITMONCHAN, MALE
 		tr_extra KEEN_EYE
 		tr_evs 116 HP, 116 Atk
@@ -4088,6 +4111,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 118, "<RIVAL>" ; Decidueye, team 1
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, LUXRAY, MALE
 		tr_extra INTIMIDATE
 		tr_evs 116 HP, 116 Atk
@@ -4111,6 +4135,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 119, "<RIVAL>" ; Decidueye, team 2
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, MEOWSTIC, MALE
 		tr_extra KEEN_EYE
 		tr_evs 116 SAt, 116 Spe
@@ -4134,6 +4159,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 120, "<RIVAL>" ; Decidueye, team 3
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, OBSTAGOON, MALE
 		tr_extra RECKLESS
 		tr_evs 116 Atk, 116 Spe
@@ -4157,6 +4183,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 121, "<RIVAL>" ; Rillaboom, team 1
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, HAUNTER, MALE
 		tr_extra LEVITATE
 		tr_evs 116 SAt, 116 Spe
@@ -4180,6 +4207,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 122, "<RIVAL>" ; Rillaboom, team 2
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, PUPITAR, MALE
 		tr_extra SHED_SKIN
 		tr_evs 116 HP, 116 Atk
@@ -4203,6 +4231,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 123, "<RIVAL>" ; Rillaboom, team 3
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, LUXRAY, MALE
 		tr_extra INTIMIDATE
 		tr_evs 116 HP, 116 Atk
@@ -4226,6 +4255,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 124, "<RIVAL>" ; Meowscarada, team 1
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, MISMAGIUS, MALE
 		tr_extra LEVITATE
 		tr_evs 116 SAt, 116 Spe
@@ -4249,6 +4279,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 125, "<RIVAL>" ; Meowscarada, team 2
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, KINGLER, MALE
 		tr_extra HYPER_CUTTER
 		tr_evs 116 HP, 116 Atk
@@ -4272,6 +4303,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 126, "<RIVAL>" ; Meowscarada, team 3
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, POLIWRATH, MALE
 		tr_extra WATER_ABSORB
 		tr_evs 116 HP, 116 Atk
@@ -4295,6 +4327,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 127, "<RIVAL>" ; Charizard, team 1
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, HAUNTER, MALE
 		tr_extra LEVITATE
 		tr_evs 116 SAt, 116 Spe
@@ -4318,6 +4351,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 128, "<RIVAL>" ; Charizard, team 2
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, PUPITAR, MALE
 		tr_extra SHED_SKIN
 		tr_evs 116 HP, 116 Atk
@@ -4341,6 +4375,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 129, "<RIVAL>" ; Charizard, team 3
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, ONIX, MALE
 		tr_extra STURDY
 		tr_evs 116 HP, 116 Atk
@@ -4364,6 +4399,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 130, "<RIVAL>" ; Typhlosion, team 1
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, HAUNTER, MALE
 		tr_extra LEVITATE
 		tr_evs 116 SAt, 116 Spe
@@ -4387,6 +4423,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 131, "<RIVAL>" ; Typhlosion, team 2
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, VAPOREON, MALE
 		tr_extra WATER_ABSORB
 		tr_evs 116 HP, 116 SAt
@@ -4410,6 +4447,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 132, "<RIVAL>" ; Typhlosion, team 3
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, MISMAGIUS, MALE
 		tr_extra LEVITATE
 		tr_evs 116 SAt, 116 Spe
@@ -4433,6 +4471,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 133, "<RIVAL>" ; Blaziken, team 1
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, HAUNTER, MALE
 		tr_extra LEVITATE
 		tr_evs 116 SAt, 116 Spe
@@ -4456,6 +4495,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 134, "<RIVAL>" ; Blaziken, team 2
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, CLODSIRE, MALE
 		tr_extra WATER_ABSORB
 		tr_evs 116 HP, 116 Atk
@@ -4479,6 +4519,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 135, "<RIVAL>" ; Blaziken, team 3
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, SKARMORY, MALE
 		tr_extra STURDY
 		tr_evs 116 HP, 116 Atk
@@ -4502,6 +4543,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 136, "<RIVAL>" ; Delphox, team 1
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, UMBREON, MALE
 		tr_extra SYNCHRONIZE
 		tr_evs 116 HP, 116 SAt
@@ -4525,6 +4567,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 137, "<RIVAL>" ; Delphox, team 2
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, POLIWRATH, MALE
 		tr_extra WATER_ABSORB
 		tr_evs 116 HP, 116 Atk
@@ -4548,6 +4591,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 138, "<RIVAL>" ; Delphox, team 3
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, SKARMORY, MALE
 		tr_extra STURDY
 		tr_evs 116 HP, 116 Atk
@@ -4571,6 +4615,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 139, "<RIVAL>" ; Incineroar, team 1
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, SCYTHER, MALE
 		tr_extra TECHNICIAN
 		tr_evs 116 Atk, 116 Spe
@@ -4594,6 +4639,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 140, "<RIVAL>" ; Incineroar, team 2
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, DONPHAN, MALE
 		tr_extra STURDY
 		tr_evs 116 HP, 116 Atk
@@ -4617,6 +4663,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 141, "<RIVAL>" ; Incineroar, team 3
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, LUCARIO, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 116 SAt, 116 Spe
@@ -4640,6 +4687,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 142, "<RIVAL>" ; Skeledirge, team 1
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, XATU, MALE
 		tr_extra SYNCHRONIZE
 		tr_evs 116 SAt, 116 Spe
@@ -4663,6 +4711,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 143, "<RIVAL>" ; Skeledirge, team 2
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, GRAVELER, MALE
 		tr_extra STURDY
 		tr_evs 116 HP, 116 Atk
@@ -4686,6 +4735,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 144, "<RIVAL>" ; Skeledirge, team 3
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, SCYTHER, MALE
 		tr_extra TECHNICIAN
 		tr_evs 116 Atk, 116 Spe
@@ -4709,6 +4759,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 145, "<RIVAL>" ; Blastoise, team 1
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, HAUNTER, MALE
 		tr_extra LEVITATE
 		tr_evs 116 SAt, 116 Spe
@@ -4732,6 +4783,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 146, "<RIVAL>" ; Blastoise, team 2
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, HOUNDOOM, MALE
 		tr_extra FLASH_FIRE
 		tr_evs 116 SAt, 116 Spe
@@ -4755,6 +4807,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 147, "<RIVAL>" ; Blastoise, team 3
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, LUXRAY, MALE
 		tr_extra INTIMIDATE
 		tr_evs 116 HP, 116 Atk
@@ -4778,6 +4831,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 148, "<RIVAL>" ; Feraligatr, team 1
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, BRAVIARY, MALE
 		tr_extra SHEER_FORCE
 		tr_evs 116 Atk, 116 Spe
@@ -4801,6 +4855,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 149, "<RIVAL>" ; Feraligatr, team 2
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, JOLTEON, MALE
 		tr_extra VOLT_ABSORB
 		tr_evs 116 SAt, 116 Spe
@@ -4824,6 +4879,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 150, "<RIVAL>" ; Feraligatr, team 3
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, XATU, MALE
 		tr_extra SYNCHRONIZE
 		tr_evs 116 SAt, 116 Spe
@@ -4847,6 +4903,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 151, "<RIVAL>" ; Swampert, team 1
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, UMBREON, MALE
 		tr_extra SYNCHRONIZE
 		tr_evs 116 HP, 116 SAt
@@ -4870,6 +4927,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 152, "<RIVAL>" ; Swampert, team 2
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, SKARMORY, MALE
 		tr_extra STURDY
 		tr_evs 116 HP, 116 Atk
@@ -4893,6 +4951,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 153, "<RIVAL>" ; Swampert, team 3
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, BUTTERFREE, MALE
 		tr_extra COMPOUND_EYES
 		tr_evs 116 HP, 116 SAt
@@ -4916,6 +4975,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 154, "<RIVAL>" ; Samurott, team 1
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, SCYTHER, MALE
 		tr_extra TECHNICIAN
 		tr_evs 116 Atk, 116 Spe
@@ -4939,6 +4999,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 155, "<RIVAL>" ; Samurott, team 2
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, NINETALES, MALE
 		tr_extra FLASH_FIRE
 		tr_evs 116 SAt, 116 Spe
@@ -4962,6 +5023,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 156, "<RIVAL>" ; Samurott, team 3
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, LYCANROC, MALE
 		tr_extra KEEN_EYE
 		tr_evs 116 Atk, 116 Spe
@@ -4985,6 +5047,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 157, "<RIVAL>" ; Greninja, team 1
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, SCYTHER, MALE
 		tr_extra TECHNICIAN
 		tr_evs 116 Atk, 116 Spe
@@ -5008,6 +5071,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 158, "<RIVAL>" ; Greninja, team 2
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, GLIGAR, MALE
 		tr_extra HYPER_CUTTER
 		tr_evs 116 Atk, 116 Spe
@@ -5031,6 +5095,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 159, "<RIVAL>" ; Greninja, team 3
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, XATU, MALE
 		tr_extra SYNCHRONIZE
 		tr_evs 116 SAt, 116 Spe
@@ -5054,6 +5119,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 160, "<RIVAL>" ; Primarina, team 1
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, HAUNTER, MALE
 		tr_extra LEVITATE
 		tr_evs 116 SAt, 116 Spe
@@ -5077,6 +5143,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 161, "<RIVAL>" ; Primarina, team 2
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, HITMONTOP, MALE
 		tr_extra TECHNICIAN
 		tr_evs 116 HP, 116 Atk
@@ -5100,6 +5167,7 @@ Rival1Group:
 	end_trainer
 
 	def_trainer 162, "<RIVAL>" ; Primarina, team 3
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, BEEDRILL, MALE
 		tr_extra SWARM
 		tr_evs 116 HP, 116 Atk
@@ -10405,6 +10473,7 @@ Lyra1Group:
 ; Route 42
 
 	def_trainer 73, "Lyra" ; Venusaur, team 1
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, QUAGSIRE, FEMALE
 		tr_extra WATER_ABSORB
 		tr_evs 100 HP, 100 Atk
@@ -10428,6 +10497,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 74, "Lyra" ; Venusaur, team 2
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, NINETALES, FEMALE
 		tr_extra FLASH_FIRE
 		tr_evs 100 SAt, 100 Spe
@@ -10451,6 +10521,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 75, "Lyra" ; Venusaur, team 3
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 7, TALONFLAME, FEMALE
 		tr_extra FLAME_BODY
 		tr_evs 100 Atk, 100 Spe
@@ -10474,6 +10545,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 76, "Lyra" ; Meganium, team 1
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, AZUMARILL, FEMALE
 		tr_extra HUGE_POWER
 		tr_evs 100 HP, 100 SAt
@@ -10497,6 +10569,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 77, "Lyra" ; Meganium, team 2
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, QUAGSIRE, FEMALE
 		tr_extra WATER_ABSORB
 		tr_evs 100 HP, 100 Atk
@@ -10520,6 +10593,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 78, "Lyra" ; Meganium, team 3
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, LEDIAN, FEMALE
 		tr_extra SWARM
 		tr_evs 100 SAt, 100 Spe
@@ -10543,6 +10617,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 79, "Lyra" ; Sceptile, team 1
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, POLIWHIRL, FEMALE
 		tr_extra WATER_ABSORB
 		tr_evs 100 SAt, 100 Spe
@@ -10566,6 +10641,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 80, "Lyra" ; Sceptile, team 2
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, ARCANINE, FEMALE
 		tr_extra INTIMIDATE
 		tr_evs 100 Atk, 100 Spe
@@ -10589,6 +10665,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 81, "Lyra" ; Sceptile, team 3
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, SLOWPOKE, FEMALE
 		tr_extra OBLIVIOUS
 		tr_evs 100 HP, 100 Atk
@@ -10612,6 +10689,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 82, "Lyra" ; Decidueye, team 1
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, ARCANINE, FEMALE
 		tr_extra INTIMIDATE
 		tr_evs 100 Atk, 100 Spe
@@ -10635,6 +10713,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 83, "Lyra" ; Decidueye, team 2
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, NINETALES, FEMALE
 		tr_extra FLASH_FIRE
 		tr_evs 100 SAt, 100 Spe
@@ -10658,6 +10737,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 84, "Lyra" ; Decidueye, team 3
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, HOUNDOOM, FEMALE
 		tr_extra FLASH_FIRE
 		tr_evs 100 SAt, 100 Spe
@@ -10681,6 +10761,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 85, "Lyra" ; Rillaboom, team 1
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, POLIWHIRL, FEMALE
 		tr_extra WATER_ABSORB
 		tr_evs 100 SAt, 100 Spe
@@ -10704,6 +10785,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 86, "Lyra" ; Rillaboom, team 2
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, MAROWAK, FEMALE | ALOLAN_FORM
 		tr_extra LIGHTNING_ROD
 		tr_evs 100 HP, 100 Atk
@@ -10727,6 +10809,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 87, "Lyra" ; Rillaboom, team 3
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, SLOWPOKE, FEMALE
 		tr_extra OBLIVIOUS
 		tr_evs 100 HP, 100 Atk
@@ -10750,6 +10833,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 88, "Lyra" ; Meowscarada, team 1
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, NINETALES, FEMALE
 		tr_extra FLASH_FIRE
 		tr_evs 100 SAt, 100 Spe
@@ -10773,6 +10857,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 89, "Lyra" ; Meowscarada, team 2
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, SLOWPOKE, FEMALE
 		tr_extra OBLIVIOUS
 		tr_evs 100 HP, 100 Atk
@@ -10796,6 +10881,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 90, "Lyra" ; Meowscarada, team 3
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, ARCANINE, FEMALE
 		tr_extra INTIMIDATE
 		tr_evs 100 Atk, 100 Spe
@@ -10819,6 +10905,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 91, "Lyra" ; Charizard, team 1
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, BELLOSSOM, FEMALE
 		tr_extra CHLOROPHYLL
 		tr_evs 100 HP, 100 SAt
@@ -10842,6 +10929,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 92, "Lyra" ; Charizard, team 2
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, POLIWHIRL, FEMALE
 		tr_extra WATER_ABSORB
 		tr_evs 100 SAt, 100 Spe
@@ -10865,6 +10953,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 93, "Lyra" ; Charizard, team 3
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, SLOWPOKE, FEMALE
 		tr_extra OBLIVIOUS
 		tr_evs 100 HP, 100 Atk
@@ -10888,6 +10977,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 94, "Lyra" ; Hisuian Typhlosion, team 1
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, SUNFLORA, FEMALE
 		tr_extra CHLOROPHYLL
 		tr_evs 100 HP, 100 SAt
@@ -10911,6 +11001,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 95, "Lyra" ; Hisuian Typhlosion, team 2
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, JUMPLUFF, FEMALE
 		tr_extra CHLOROPHYLL
 		tr_evs 100 SAt, 100 Spe
@@ -10934,6 +11025,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 96, "Lyra" ; Hisuian Typhlosion, team 3
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, POLIWHIRL, FEMALE
 		tr_extra WATER_ABSORB
 		tr_evs 100 SAt, 100 Spe
@@ -10957,6 +11049,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 97, "Lyra" ; Blaziken, team 1
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, LEAFEON, FEMALE
 		tr_extra LEAF_GUARD
 		tr_evs 100 Atk, 100 Spe
@@ -10980,6 +11073,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 98, "Lyra" ; Blaziken, team 2
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, VILEPLUME, FEMALE
 		tr_extra CHLOROPHYLL
 		tr_evs 100 HP, 100 SAt
@@ -11003,6 +11097,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 99, "Lyra" ; Blaziken, team 3
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, WHIMSICOTT, FEMALE
 		tr_extra PRANKSTER
 		tr_evs 100 SAt, 100 Spe
@@ -11026,6 +11121,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 100, "Lyra" ; Delphox, team 1
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 6, LURANTIS, FEMALE
 		tr_extra LEAF_GUARD
 		tr_evs 100 HP, 100 Atk
@@ -11049,6 +11145,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 101, "Lyra" ; Delphox, team 2
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, JUMPLUFF, FEMALE
 		tr_extra CHLOROPHYLL
 		tr_evs 100 SAt, 100 Spe
@@ -11072,6 +11169,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 102, "Lyra" ; Delphox, team 3
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, SUNFLORA, FEMALE
 		tr_extra CHLOROPHYLL
 		tr_evs 100 HP, 100 SAt
@@ -11095,6 +11193,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 103, "Lyra" ; Incineroar, team 1
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, SEAKING, FEMALE
 		tr_extra SWIFT_SWIM
 		tr_evs 100 HP, 100 Atk
@@ -11118,6 +11217,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 104, "Lyra" ; Incineroar, team 2
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 7, ARBOLIVA, FEMALE
 		tr_extra EARLY_BIRD
 		tr_evs 100 HP, 100 SAt
@@ -11141,6 +11241,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 105, "Lyra" ; Incineroar, team 3
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, VILEPLUME, FEMALE
 		tr_extra CHLOROPHYLL
 		tr_evs 100 HP, 100 SAt
@@ -11164,6 +11265,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 106, "Lyra" ; Skeledirge, team 1
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, VAPOREON, FEMALE
 		tr_extra WATER_ABSORB
 		tr_evs 100 HP, 100 SAt
@@ -11187,6 +11289,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 107, "Lyra" ; Skeledirge, team 2
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, BELLOSSOM, FEMALE
 		tr_extra CHLOROPHYLL
 		tr_evs 100 HP, 100 SAt
@@ -11210,6 +11313,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 108, "Lyra" ; Skeledirge, team 3
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, NOCTOWL, FEMALE
 		tr_extra INSOMNIA
 		tr_evs 100 HP, 100 SAt
@@ -11233,6 +11337,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 109, "Lyra" ; Blastoise, team 1
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, SUNFLORA, FEMALE
 		tr_extra CHLOROPHYLL
 		tr_evs 100 HP, 100 SAt
@@ -11256,6 +11361,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 110, "Lyra" ; Blastoise, team 2
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, LEAFEON, FEMALE
 		tr_extra LEAF_GUARD
 		tr_evs 100 Atk, 100 Spe
@@ -11279,6 +11385,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 111, "Lyra" ; Blastoise, team 3
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, WHIMSICOTT, FEMALE
 		tr_extra PRANKSTER
 		tr_evs 100 SAt, 100 Spe
@@ -11302,6 +11409,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 112, "Lyra" ; Feraligatr, team 1
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, BELLOSSOM, FEMALE
 		tr_extra CHLOROPHYLL
 		tr_evs 100 HP, 100 SAt
@@ -11325,6 +11433,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 113, "Lyra" ; Feraligatr, team 2
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, JUMPLUFF, FEMALE
 		tr_extra CHLOROPHYLL
 		tr_evs 100 SAt, 100 Spe
@@ -11348,6 +11457,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 114, "Lyra" ; Feraligatr, team 3
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, HOUNDOOM, FEMALE
 		tr_extra FLASH_FIRE
 		tr_evs 100 SAt, 100 Spe
@@ -11371,6 +11481,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 115, "Lyra" ; Swampert, team 1
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, NINETALES, FEMALE
 		tr_extra FLASH_FIRE
 		tr_evs 100 SAt, 100 Spe
@@ -11394,6 +11505,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 116, "Lyra" ; Swampert, team 2
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, FURRET, FEMALE
 		tr_extra ADAPTABILITY
 		tr_evs 100 Atk, 100 Spe
@@ -11417,6 +11529,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 117, "Lyra" ; Swampert, team 3
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, EXEGGUTOR, FEMALE
 		tr_extra CHLOROPHYLL
 		tr_evs 100 HP, 100 SAt
@@ -11440,6 +11553,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 118, "Lyra" ; Samurott, team 1
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 7, TALONFLAME, FEMALE
 		tr_extra FLAME_BODY
 		tr_evs 100 Atk, 100 Spe
@@ -11463,6 +11577,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 119, "Lyra" ; Samurott, team 2
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, ARCANINE, FEMALE
 		tr_extra INTIMIDATE
 		tr_evs 100 Atk, 100 Spe
@@ -11486,6 +11601,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 120, "Lyra" ; Samurott, team 3
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 7, ARBOLIVA, FEMALE
 		tr_extra EARLY_BIRD
 		tr_evs 100 HP, 100 SAt
@@ -11509,6 +11625,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 121, "Lyra" ; Greninja, team 1
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, BUTTERFREE, FEMALE
 		tr_extra COMPOUND_EYES
 		tr_evs 100 HP, 100 SAt
@@ -11532,6 +11649,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 122, "Lyra" ; Greninja, team 2
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, VILEPLUME, FEMALE
 		tr_extra CHLOROPHYLL
 		tr_evs 100 HP, 100 SAt
@@ -11555,6 +11673,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 123, "Lyra" ; Greninja, team 3
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 6, STARAPTOR, FEMALE
 		tr_extra INTIMIDATE
 		tr_evs 100 Atk, 100 Spe
@@ -11578,6 +11697,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 124, "Lyra" ; Primarina, team 1
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 6, LURANTIS, FEMALE
 		tr_extra LEAF_GUARD
 		tr_evs 100 HP, 100 Atk
@@ -11601,6 +11721,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 125, "Lyra" ; Primarina, team 2
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 7, TALONFLAME, FEMALE
 		tr_extra FLAME_BODY
 		tr_evs 100 Atk, 100 Spe
@@ -11624,6 +11745,7 @@ Lyra1Group:
 	end_trainer
 
 	def_trainer 126, "Lyra" ; Primarina, team 3
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 7, ARBOLIVA, FEMALE
 		tr_extra EARLY_BIRD
 		tr_evs 100 HP, 100 SAt
@@ -14429,20 +14551,23 @@ YoungsterGroup:
 	end_trainer
 
 	def_trainer MIKEY, "Mikey"
-	tr_mon 2, RATTATA
-	tr_mon 4, PIDGEY
+	tr_mon LEVEL_FROM_BADGES - 2, RATTATA
+	tr_mon LEVEL_FROM_BADGES + 0, PIDGEY
 	end_trainer
 
 	def_trainer ALBERT, "Albert"
-	tr_mon 8, RATTATA
-	tr_mon 10, ZUBAT
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES + 0, RATTATA
+	tr_mon LEVEL_FROM_BADGES + 2, ZUBAT
 	end_trainer
 
 	def_trainer GORDON, "Gordon"
-	tr_mon 11, WOOPER
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES + 3, WOOPER
 	end_trainer
 
 	def_trainer WARREN, "Warren"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW - 2, FEAROW
 		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, RETURN, DRILL_RUN, ROOST
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, RATICATE
@@ -14450,6 +14575,7 @@ YoungsterGroup:
 	end_trainer
 
 	def_trainer JIMMY, "Jimmy"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, RATICATE
 		tr_moves DOUBLE_EDGE, WILD_CHARGE, EXTREMESPEED, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, ARBOK
@@ -14459,6 +14585,7 @@ YoungsterGroup:
 	end_trainer
 
 	def_trainer OWEN, "Owen"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, GROWLITHE
 		tr_moves FLARE_BLITZ_WAVE_CRASH, DOUBLE_EDGE, WILD_CHARGE, CURSE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, GROWLITHE
@@ -14466,6 +14593,7 @@ YoungsterGroup:
 	end_trainer
 
 	def_trainer JASON, "Jason"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, SANDSLASH
 		tr_moves EARTHQUAKE, STONE_EDGE, IRON_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, CROBAT
@@ -14473,6 +14601,7 @@ YoungsterGroup:
 	end_trainer
 
 	def_trainer YOUNGSTER_JOSH, "Josh"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, RATICATE
 		tr_moves DOUBLE_EDGE, WILD_CHARGE, EXTREMESPEED, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, GOLBAT
@@ -14482,6 +14611,7 @@ YoungsterGroup:
 	end_trainer
 
 	def_trainer REGIS, "Regis"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, GOLBAT
 		tr_moves BRAVE_BIRD, POISON_JAB, SING_HYPNOSIS_SPORE, ROOST
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, ELECTRODE
@@ -14489,6 +14619,7 @@ YoungsterGroup:
 	end_trainer
 
 	def_trainer ALFIE, "Alfie"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, SANDSLASH
 		tr_moves EARTHQUAKE, STONE_EDGE, IRON_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, QUAGSIRE
@@ -14496,6 +14627,7 @@ YoungsterGroup:
 	end_trainer
 
 	def_trainer OLIVER, "Oliver"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, GOLBAT
 		tr_moves ACROBATICS, POISON_JAB, SING_HYPNOSIS_SPORE, ROOST
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, RATICATE
@@ -14503,6 +14635,7 @@ YoungsterGroup:
 	end_trainer
 
 	def_trainer CHAZ, "Chaz"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, SANDSHREW
 		tr_moves EARTHQUAKE, ROCK_SLIDE, IRON_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, RATICATE
@@ -14519,6 +14652,7 @@ YoungsterGroup:
 	end_trainer
 
 	def_trainer ARDEN, "Arden"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, FLAREON
 		tr_moves FLARE_BLITZ_WAVE_CRASH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SING_HYPNOSIS_SPORE, GROWTH_WORK_UP
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, TAUROS
@@ -14646,32 +14780,36 @@ BugCatcherGroup:
 	end_trainer
 
 	def_trainer DON, "Don"
-	tr_mon 3, CATERPIE
-	tr_mon 3, SCATTERBUG
+	tr_mon LEVEL_FROM_BADGES - 1, CATERPIE
+	tr_mon LEVEL_FROM_BADGES - 1, SCATTERBUG
 	end_trainer
 
 	def_trainer BENNY, "Benny"
-	tr_mon 7, WEEDLE
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES - 1, WEEDLE
 		tr_moves BUG_BITE, POISON_STING, SCARY_FACE_STRING_SHOT
-	tr_mon 10, KAKUNA
+	tr_mon LEVEL_FROM_BADGES + 2, KAKUNA
 		tr_moves BUG_BITE, POISON_STING, MYSTIC_FIRE, BARRIER_IRON_DEFENSE_ACID_ARMOR
-	tr_mon 12, BEEDRILL
+	tr_mon LEVEL_FROM_BADGES + 4, BEEDRILL
 		tr_moves U_TURN, POISON_STING, RAGE, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	end_trainer
 
 	def_trainer AL, "Al"
-	tr_mon 13, CATERPIE
-	tr_mon 13, WEEDLE
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES + 5, CATERPIE
+	tr_mon LEVEL_FROM_BADGES + 5, WEEDLE
 	end_trainer
 
 	def_trainer JOSH, "Josh"
-	tr_mon 12, PARAS
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES + 4, PARAS
 		tr_moves BUG_BITE, MEGA_DRAIN, TACKLE_SCRATCH, SLEEP_POWDER
-	tr_mon 12, VENONAT
+	tr_mon LEVEL_FROM_BADGES + 4, VENONAT
 		tr_moves CONFUSION, TACKLE_SCRATCH, ABSORB, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	end_trainer
 
 	def_trainer KEN, "Ken"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 4, VIVILLON
 		tr_moves HURRICANE, BUG_BUZZ, SLEEP_POWDER, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	tr_mon LEVEL_FROM_BADGES_SLOW - 3, PINSIR
@@ -14679,9 +14817,10 @@ BugCatcherGroup:
 	end_trainer
 
 	def_trainer WAYNE, "Wayne"
-	tr_mon 9, PARAS
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES - 3, PARAS
 		tr_moves BUG_BITE, TACKLE_SCRATCH, SLEEP_POWDER, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 10, PINECO
+	tr_mon LEVEL_FROM_BADGES - 2, PINECO
 		tr_moves BUG_BITE, TACKLE_SCRATCH, PROTECT, FOCUS_ENERGY
 	end_trainer
 
@@ -14751,19 +14890,22 @@ CamperGroup:
 	end_trainer
 
 	def_trainer ROLAND, "Roland"
-	tr_mon 10, NIDORAN_M
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES + 2, NIDORAN_M
 	end_trainer
 
 	def_trainer IVAN, "Ivan"
-	tr_mon 11, DIGLETT
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES - 1, DIGLETT
 		tr_moves MUD_SLAP_TWIN_BEAM, TACKLE_SCRATCH, MEGA_DRAIN, AGILITY_ROCK_POLISH
-	tr_mon 11, ZUBAT
+	tr_mon LEVEL_FROM_BADGES - 1, ZUBAT
 		tr_moves BITE, GUST, ABSORB, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 15, DIGLETT
+	tr_mon LEVEL_FROM_BADGES + 3, DIGLETT
 		tr_moves MAGNITUDE, TACKLE_SCRATCH, MEGA_DRAIN, CHARM
 	end_trainer
 
 	def_trainer BARRY, "Barry"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, VENOMOTH
 		tr_moves TOXIC_SPIKES, SLUDGE_BOMB, BUG_BUZZ, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, NIDOKING
@@ -14771,11 +14913,13 @@ CamperGroup:
 	end_trainer
 
 	def_trainer LLOYD, "Lloyd"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, NIDOKING
 		tr_moves EARTHQUAKE, POISON_JAB, HEALINGLIGHT, HONE_CLAWS
 	end_trainer
 
 	def_trainer DEAN, "Dean"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, GOLDUCK
 		tr_moves HYDRO_PUMP_ARMOR_CANNON, PSYCHIC_M, FOCUS_BLAST, NASTY_PLOT
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, SANDSLASH
@@ -14783,6 +14927,7 @@ CamperGroup:
 	end_trainer
 
 	def_trainer SID, "Sid"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, DUGTRIO
 		tr_moves EARTHQUAKE, STONE_EDGE, TOXIC, HONE_CLAWS
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, PRIMEAPE
@@ -14807,11 +14952,13 @@ CamperGroup:
 	end_trainer
 
 	def_trainer JERRY, "Jerry"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, RHYDON
 		tr_moves EARTHQUAKE, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, CLOSE_COMBAT, SWORDS_DANCE
 	end_trainer
 
 	def_trainer SPENCER, "Spencer"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 0, SANDSHREW
 		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, DOUBLE_SLAP_PIN_MISSILE, POISON_STING, DEFENSE_CURL_WITHDRAW_HARDEN
 	tr_mon LEVEL_FROM_BADGES + 1, SANDSLASH
@@ -14821,6 +14968,7 @@ CamperGroup:
 	end_trainer
 
 	def_trainer QUENTIN, "Quentin"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 1, FEAROW
 		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, QUICK_ATTACK, ROOST
 	tr_mon LEVEL_FROM_BADGES + 1, PRIMEAPE
@@ -14850,16 +14998,19 @@ CamperGroup:
 	end_trainer
 
 	def_trainer TANNER, "Tanner"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, SUDOWOODO
 		tr_moves HEAD_SMASH, EARTHQUAKE, CLOSE_COMBAT, CURSE
 	end_trainer
 
 	def_trainer CLARK, "Clark"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, "Campfire", QUILAVA
 		tr_moves FLAMETHROWER, EARTH_POWER, WILD_CHARGE, WILL_O_WISP
 	end_trainer
 
 	def_trainer PEDRO, "Pedro"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, FURRET
 		tr_moves RETURN, AQUA_TAIL, EXTREMESPEED, BULK_UP
 	end_trainer
@@ -15096,11 +15247,13 @@ PicnickerGroup:
 	end_trainer
 
 	def_trainer KIM, "Kim"
-	tr_mon 17, BRAIXEN
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 5, BRAIXEN
 		tr_moves FIRE_SPIN_INFESTATION, CONFUSION, WING_ATTACK, GROWTH_WORK_UP
 	end_trainer
 
 	def_trainer CINDY, "Cindy"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, CLEFABLE
 		tr_moves MOONBLAST, ICE_BEAM, FOCUS_BLAST, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, NIDOQUEEN
@@ -15108,11 +15261,13 @@ PicnickerGroup:
 	end_trainer
 
 	def_trainer HOPE, "Hope"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 9, FLAAFFY
 		tr_moves THUNDERBOLT, POWER_GEM, DAZZLINGLEAM, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	end_trainer
 
 	def_trainer SHARON, "Sharon"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, FURRET
 		tr_moves DOUBLE_EDGE, AQUA_TAIL, EXTREMESPEED, BULK_UP
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, RAPIDASH
@@ -15120,11 +15275,13 @@ PicnickerGroup:
 	end_trainer
 
 	def_trainer DEBRA, "Debra"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, SEAKING
 		tr_moves FLARE_BLITZ_WAVE_CRASH, DOUBLE_EDGE, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, SWORDS_DANCE
 	end_trainer
 
 	def_trainer HEIDI, "Heidi"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, JUMPLUFF
 		tr_moves ENERGY_BALL, ACROBATICS, SLEEP_POWDER, TRICK
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, GOGOAT
@@ -15132,6 +15289,7 @@ PicnickerGroup:
 	end_trainer
 
 	def_trainer EDNA, "Edna"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW - 2, NIDORINA
 		tr_moves POISON_JAB, DRILL_RUN, CURSE, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, RAICHU
@@ -15139,6 +15297,7 @@ PicnickerGroup:
 	end_trainer
 
 	def_trainer TANYA, "Tanya"
+	tr_min_badges 11
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, EXEGGUTOR
 		tr_moves LEECH_SEED, PSYCHIC_M, ENERGY_BALL, EARTH_POWER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, JUMPLUFF
@@ -15155,11 +15314,13 @@ PicnickerGroup:
 	end_trainer
 
 	def_trainer PIPER, "Piper"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, HYPNO
 		tr_moves MUD_SLAP_TWIN_BEAM, FOCUS_BLAST, SING_HYPNOSIS_SPORE, NASTY_PLOT
 	end_trainer
 
 	def_trainer GINGER, "Ginger"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, MUNCHLAX
 		tr_moves EARTHQUAKE, DOUBLE_EDGE, CURSE, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, TINKATON
@@ -15167,16 +15328,19 @@ PicnickerGroup:
 	end_trainer
 
 	def_trainer CHEYENNE, "Cheyenne"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, RAICHU
 		tr_moves FLARE_BLITZ_WAVE_CRASH, ACROBATICS, FOCUS_BLAST, THUNDER_WAVE_GLARE_STUN_SPORE
 	end_trainer
 
 	def_trainer ADRIAN, "Adrian"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, PARASECT
 		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SEED_BOMB, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SING_HYPNOSIS_SPORE
 	end_trainer
 
 	def_trainer ZANE, "Zane"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, JOLTEON
 		tr_moves THUNDERBOLT, STRANGE_STEAM, FLASH_CANNON, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, RAICHU
@@ -15190,34 +15354,39 @@ TwinsGroup:
 
 	def_trainer_class TWINS
 	def_trainer AMYANDMIMI1, "Amy & Mimi"
-	tr_mon 13, SPINARAK
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES + 5, SPINARAK
 		tr_moves BUG_BITE, POISON_STING, WRAP, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 13, LEDYBA
+	tr_mon LEVEL_FROM_BADGES + 5, LEDYBA
 		tr_moves BUG_BITE, SWIFT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, REFLECT
 	end_trainer
 
 	def_trainer AMYANDMIMI2, "Amy & Mimi"
-	tr_mon 13, LEDYBA
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES + 5, LEDYBA
 		tr_moves BUG_BITE, SWIFT, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, REFLECT
-	tr_mon 13, SPINARAK
+	tr_mon LEVEL_FROM_BADGES + 5, SPINARAK
 		tr_moves BUG_BITE, POISON_STING, WRAP, THUNDER_WAVE_GLARE_STUN_SPORE
 	end_trainer
 
 	def_trainer ANNANDANNE1, "Tori & Til"
-	tr_mon 16, MARILL
+	tr_min_badges 3
+	tr_mon LEVEL_FROM_BADGES + 0, MARILL
 		tr_moves BUBBLE_BEAM, WING_ATTACK, AQUA_JET, SING_HYPNOSIS_SPORE
-	tr_mon 16, MAREEP
+	tr_mon LEVEL_FROM_BADGES + 0, MAREEP
 		tr_moves GROWL, THUNDER_WAVE_GLARE_STUN_SPORE, THUNDERSHOCK, MUD_SLAP_TWIN_BEAM
 	end_trainer
 
 	def_trainer ANNANDANNE2, "Tori & Til"
-	tr_mon 16, MAREEP
+	tr_min_badges 3
+	tr_mon LEVEL_FROM_BADGES + 0, MAREEP
 		tr_moves GROWL, THUNDER_WAVE_GLARE_STUN_SPORE, THUNDERSHOCK, MUD_SLAP_TWIN_BEAM
-	tr_mon 16, MARILL
+	tr_mon LEVEL_FROM_BADGES + 0, MARILL
 		tr_moves BUBBLE_BEAM, WING_ATTACK, AQUA_JET, SING_HYPNOSIS_SPORE
 	end_trainer
 
 	def_trainer JOANDZOE1, "Lo & Zoe"
+	tr_min_badges 11
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, VICTREEBEL
 		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, SLUDGE_BOMB, EARTH_POWER, SLEEP_POWDER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, VILEPLUME
@@ -15225,6 +15394,7 @@ TwinsGroup:
 	end_trainer
 
 	def_trainer JOANDZOE2, "Lo & Zoe"
+	tr_min_badges 11
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, VILEPLUME
 		tr_moves SLUDGE_BOMB, ENERGY_BALL, EARTH_POWER, TRICK
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, VICTREEBEL
@@ -15232,6 +15402,7 @@ TwinsGroup:
 	end_trainer
 
 	def_trainer MEGANDPEG1, "Meg & Peg"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 5, TEDDIURSA
 		tr_moves EARTHQUAKE, RETURN, ICE_PUNCH_ICE_FANG, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 5, PHANPY
@@ -15239,6 +15410,7 @@ TwinsGroup:
 	end_trainer
 
 	def_trainer MEGANDPEG2, "Meg & Peg"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 5, PHANPY
 		tr_moves EARTHQUAKE, PLAY_ROUGH, CURSE, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW - 5, TEDDIURSA
@@ -15246,6 +15418,7 @@ TwinsGroup:
 	end_trainer
 
 	def_trainer LEAANDPIA1, "Lea & Pia"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 12, DRATINI
 		tr_moves THUNDER_WAVE_GLARE_STUN_SPORE, DRAGON_PULSE_POLLEN_PUFF, FLAMETHROWER, HEADBUTT
 	tr_mon LEVEL_FROM_BADGES_SLOW - 12, DRATINI
@@ -15260,6 +15433,7 @@ TwinsGroup:
 	end_trainer
 
 	def_trainer DAYANDDANI1, "Day & Dani"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, PIKACHU
 		tr_moves THUNDERBOLT, FLASH_CANNON, NASTY_PLOT, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, PIKACHU
@@ -15267,6 +15441,7 @@ TwinsGroup:
 	end_trainer
 
 	def_trainer DAYANDDANI2, "Day & Dani"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, PIKACHU
 		tr_moves THUNDERBOLT, FLASH_CANNON, NASTY_PLOT, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, PIKACHU
@@ -15274,6 +15449,7 @@ TwinsGroup:
 	end_trainer
 
 	def_trainer KAYANDTIA1, "Kay & Tia"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, QUAGSIRE
 		tr_moves EARTHQUAKE, AQUA_TAIL, FRESH_SNACK_RECOVER, CURSE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, CLODSIRE
@@ -15281,6 +15457,7 @@ TwinsGroup:
 	end_trainer
 
 	def_trainer KAYANDTIA2, "Kay & Tia"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, CLODSIRE
 		tr_moves EARTHQUAKE, GUNK_SHOT, FRESH_SNACK_RECOVER, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, QUAGSIRE
@@ -15455,22 +15632,25 @@ FisherGroup:
 	end_trainer
 
 	def_trainer JUSTIN, "Justin"
-	tr_mon 5, MAGIKARP, MALE | PLAIN_FORM
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES - 3, MAGIKARP, MALE | PLAIN_FORM
 		tr_dvs 8 HP, 7 Atk, 7 Def, 8 Spe, 7 SAt, 7 SDf
-	tr_mon 5, MAGIKARP, MALE | MAGIKARP_FOREHEAD1_FORM
+	tr_mon LEVEL_FROM_BADGES - 3, MAGIKARP, MALE | MAGIKARP_FOREHEAD1_FORM
 		tr_dvs 8 HP, 8 Atk, 11 Def, 8 Spe, 8 SAt, 11 SDf
-	tr_mon 15, MAGIKARP, MALE | MAGIKARP_CALICO3_FORM
+	tr_mon LEVEL_FROM_BADGES + 7, MAGIKARP, MALE | MAGIKARP_CALICO3_FORM
 		tr_dvs 10 HP, 2 Atk, 10 Def, 10 Spe, 2 SAt, 10 SDf
-	tr_mon 5, MAGIKARP, MALE | MAGIKARP_ORCA_FORM
+	tr_mon LEVEL_FROM_BADGES - 3, MAGIKARP, MALE | MAGIKARP_ORCA_FORM
 		tr_dvs 3 HP, 9 Atk, 9 Def, 3 Spe, 9 SAt, 9 SDf
 	end_trainer
 
 	def_trainer ARNOLD, "Arnold"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, CLOYSTER
 		tr_moves ICE_BEAM, WATERFALL, ICE_SHARD_BULLET_PUNCH, SHELL_SMASH
 	end_trainer
 
 	def_trainer KYLE, "Kyle"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, SEAKING
 		tr_moves FLARE_BLITZ_WAVE_CRASH, DOUBLE_EDGE, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, QWILFISH
@@ -15480,11 +15660,13 @@ FisherGroup:
 	end_trainer
 
 	def_trainer HENRY, "Henry"
-	tr_mon 9, POLIWAG
-	tr_mon 9, POLIWAG
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES + 1, POLIWAG
+	tr_mon LEVEL_FROM_BADGES + 1, POLIWAG
 	end_trainer
 
 	def_trainer MARVIN, "Marvin"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES - 8, MAGIKARP, MALE | MAGIKARP_CALICO1_FORM
 		tr_moves TACKLE_SCRATCH, REVERSAL
 	tr_mon LEVEL_FROM_BADGES - 3, MAGIKARP, MALE | MAGIKARP_CALICO2_FORM
@@ -15494,11 +15676,13 @@ FisherGroup:
 	end_trainer
 
 	def_trainer ANDRE, "Andre"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 4, GYARADOS
 		tr_moves AQUA_TAIL, ICE_PUNCH_ICE_FANG, THRASH, TAUNT
 	end_trainer
 
 	def_trainer RAYMOND, "Raymond"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 2, MAGIKARP, MALE | MAGIKARP_CALICO2_FORM
 		tr_moves DRAGON_DANCE, TACKLE_SCRATCH, REVERSAL, DRAGON_RAGE
 	tr_mon LEVEL_FROM_BADGES + 2, MAGIKARP, MALE | MAGIKARP_CALICO3_FORM
@@ -15510,6 +15694,7 @@ FisherGroup:
 	end_trainer
 
 	def_trainer EDGAR, "Edgar"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 4, REMORAID
 		tr_moves FLAMETHROWER, PSYBEAM, AURORA_BEAM, BUBBLE_BEAM
 	tr_mon LEVEL_FROM_BADGES + 4, REMORAID
@@ -15517,6 +15702,7 @@ FisherGroup:
 	end_trainer
 
 	def_trainer JONAH, "Jonah"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 6, SHELLDER
 		tr_moves WATERFALL, RETURN, ICICLE_SPEAR, CURSE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 4, OCTILLERY
@@ -15528,6 +15714,7 @@ FisherGroup:
 	end_trainer
 
 	def_trainer MARTIN, "Martin"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, REMORAID
 		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, FLAMETHROWER, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, OCTILLERY
@@ -15535,6 +15722,7 @@ FisherGroup:
 	end_trainer
 
 	def_trainer STEPHEN, "Stephen"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 8, MAGIKARP
 		tr_moves TACKLE_SCRATCH, REVERSAL
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, QUAGSIRE
@@ -15546,6 +15734,7 @@ FisherGroup:
 	end_trainer
 
 	def_trainer BARNEY, "Barney"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, GYARADOS
 		tr_moves AQUA_TAIL, EARTHQUAKE, ICE_PUNCH_ICE_FANG, DRAGON_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, GYARADOS
@@ -15555,6 +15744,7 @@ FisherGroup:
 	end_trainer
 
 	def_trainer SCOTT, "Scott"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 10, QWILFISH
 		tr_moves AQUA_TAIL, POISON_JAB, SWORDS_DANCE, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 10, QWILFISH
@@ -15606,6 +15796,7 @@ FisherGroup:
 	end_trainer
 
 	def_trainer MURPHY, "Murphy"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW - 4, CORSOLA
 		tr_moves POWER_GEM, SURF, CALM_MIND, FRESH_SNACK_RECOVER
 	tr_mon LEVEL_FROM_BADGES_SLOW - 2, CORSOLA
@@ -15617,11 +15808,13 @@ FisherGroup:
 	end_trainer
 
 	def_trainer LIAM, "Liam"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, SEADRA
 		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, FLASH_CANNON, TOXIC
 	end_trainer
 
 	def_trainer GIDEON, "Gideon"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW - 2, MANTINE @ DAMP_ROCK
 		tr_moves RAIN_DANCE, HURRICANE, HYDRO_PUMP_ARMOR_CANNON, ROOST
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, LANTURN
@@ -15633,6 +15826,7 @@ FisherGroup:
 	end_trainer
 
 	def_trainer HALL, "Hall"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, "Dopefish", QWILFISH
 		tr_dvs 8 HP, 7 Atk, 13 Def, 8 Spe, 2 SAt, 8 SDf ; green
 		tr_moves AQUA_TAIL, POISON_JAB, SWORDS_DANCE, THUNDER_WAVE_GLARE_STUN_SPORE
@@ -15767,20 +15961,21 @@ BirdKeeperGroup:
 	end_trainer
 
 	def_trainer ROD, "Rod"
-	tr_mon 7, PIDGEY
+	tr_mon LEVEL_FROM_BADGES + 3, PIDGEY
 		tr_moves GUST, MUD_SLAP_TWIN_BEAM, TACKLE_SCRATCH, QUICK_ATTACK
-	tr_mon 8, HOOTHOOT
+	tr_mon LEVEL_FROM_BADGES + 4, HOOTHOOT
 		tr_moves GUST, PECK, SING_HYPNOSIS_SPORE, GROWL
 	end_trainer
 
 	def_trainer ABE, "Abe"
-	tr_mon 9, SPEAROW
+	tr_mon LEVEL_FROM_BADGES + 5, SPEAROW
 		tr_moves PECK, PURSUIT, DRAGON_RAGE, GROWL
-	tr_mon 7, NATU
+	tr_mon LEVEL_FROM_BADGES + 3, NATU
 		tr_moves SEISMIC_TOSS_NIGHT_SHADE, PECK, LEER
 	end_trainer
 
 	def_trainer THEO, "Theo"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 1, PIDGEY
 		tr_moves DRAINING_KISS, MUD_SLAP_TWIN_BEAM, QUICK_ATTACK, CHARM
 	tr_mon LEVEL_FROM_BADGES + 0, HOOTHOOT
@@ -15794,6 +15989,7 @@ BirdKeeperGroup:
 	end_trainer
 
 	def_trainer TOBY, "Toby"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 0, DODUO
 		tr_moves BUG_BITE, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, QUICK_ATTACK, BATON_PASS
 	tr_mon LEVEL_FROM_BADGES + 1, DODUO
@@ -15803,6 +15999,7 @@ BirdKeeperGroup:
 	end_trainer
 
 	def_trainer DENIS, "Denis"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 2, SPEAROW
 		tr_moves AERIAL_ACE, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, STEEL_WING_PSYSHIELD_BASH, CHARM
 	tr_mon LEVEL_FROM_BADGES + 4, FEAROW
@@ -15819,6 +16016,7 @@ BirdKeeperGroup:
 	end_trainer
 
 	def_trainer ROY, "Roy"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, TALONFLAME
 		tr_moves BRAVE_BIRD, FLARE_BLITZ_WAVE_CRASH, ROOST, WILL_O_WISP
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, PIDGEOT
@@ -15826,6 +16024,7 @@ BirdKeeperGroup:
 	end_trainer
 
 	def_trainer BORIS, "Boris"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, DODUO
 		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, HI_JUMP_KICK, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, DODUO
@@ -15835,25 +16034,29 @@ BirdKeeperGroup:
 	end_trainer
 
 	def_trainer BOB, "Bob"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, NOCTOWL
 		tr_moves AIR_SLASH, HEX, SING_HYPNOSIS_SPORE, NASTY_PLOT
 	end_trainer
 
 	def_trainer PETER, "Peter"
-	tr_mon 7, PIDGEY
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES - 1, PIDGEY
 		tr_moves GUST, MUD_SLAP_TWIN_BEAM, TACKLE_SCRATCH, QUICK_ATTACK
-	tr_mon 8, FLETCHLING
+	tr_mon LEVEL_FROM_BADGES + 0, FLETCHLING
 		tr_moves PECK, TACKLE_SCRATCH, QUICK_ATTACK, GROWL
-	tr_mon 10, SPEAROW
+	tr_mon LEVEL_FROM_BADGES + 2, SPEAROW
 		tr_moves PECK, PURSUIT, DRAGON_RAGE, LEER
 	end_trainer
 
 	def_trainer PERRY, "Perry"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, FARFETCH_D
 		tr_moves ACROBATICS, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, HI_JUMP_KICK, SWORDS_DANCE
 	end_trainer
 
 	def_trainer BRET, "Bret"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, PIDGEOT
 		tr_moves TAILWIND, HURRICANE, FOCUS_BLAST, ROOST
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, DODRIO
@@ -15865,6 +16068,7 @@ BirdKeeperGroup:
 	end_trainer
 
 	def_trainer MICK, "Mick"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, PIDGEOT
 		tr_moves HURRICANE, FOCUS_BLAST, PETAL_DANCE_AEROBLAST, ROOST
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, MURKROW
@@ -15897,6 +16101,7 @@ BirdKeeperGroup:
 	end_trainer
 
 	def_trainer BIRD_KEEPER_JUSTIN, "Justin"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, XATU
 		tr_moves HURRICANE, PSYCHIC_M, SING_HYPNOSIS_SPORE, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW - 2, NOCTOWL
@@ -15904,6 +16109,7 @@ BirdKeeperGroup:
 	end_trainer
 
 	def_trainer GAIL, "Gail"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, PIDGEOT
 		tr_moves HURRICANE, FOCUS_BLAST, ROOST, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, PIDGEOTTO
@@ -15911,11 +16117,13 @@ BirdKeeperGroup:
 	end_trainer
 
 	def_trainer BIRD_KEEPER_JOSH, "Josh"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, DODRIO
 		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, RETURN, HI_JUMP_KICK, SWORDS_DANCE
 	end_trainer
 
 	def_trainer BERT, "Bert"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, SKARMORY
 		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FOUL_PLAY, SWORDS_DANCE, ROOST
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, DODRIO
@@ -15923,6 +16131,7 @@ BirdKeeperGroup:
 	end_trainer
 
 	def_trainer ERNIE, "Ernie"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, PIDGEOT
 		tr_moves TAILWIND, HURRICANE, FOCUS_BLAST, ROOST
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, FEAROW
@@ -15932,6 +16141,7 @@ BirdKeeperGroup:
 	end_trainer
 
 	def_trainer KINSLEY, "Kinsey" ; MISMATCH
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, FARFETCH_D
 		tr_moves BRAVE_BIRD, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, HI_JUMP_KICK, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, DODRIO
@@ -15941,6 +16151,7 @@ BirdKeeperGroup:
 	end_trainer
 
 	def_trainer EASTON, "Easton"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, DODUO
 		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, DOUBLE_EDGE, HI_JUMP_KICK, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, DODUO
@@ -16085,15 +16296,17 @@ HikerGroup:
 	end_trainer
 
 	def_trainer RUSSELL, "Russell"
-	tr_mon 6, GEODUDE
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES - 2, GEODUDE
 		tr_moves RAPID_SPIN, TACKLE_SCRATCH, MUD_SLAP_TWIN_BEAM, DEFENSE_CURL_WITHDRAW_HARDEN
-	tr_mon 8, GEODUDE
+	tr_mon LEVEL_FROM_BADGES + 0, GEODUDE
 		tr_moves RAPID_SPIN, TACKLE_SCRATCH, MUD_SLAP_TWIN_BEAM, AGILITY_ROCK_POLISH
-	tr_mon 10, GEODUDE
+	tr_mon LEVEL_FROM_BADGES + 2, GEODUDE
 		tr_moves ROLLOUT, RAPID_SPIN, MUD_SLAP_TWIN_BEAM, AGILITY_ROCK_POLISH
 	end_trainer
 
 	def_trainer PHILLIP, "Phillip"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 3, GEODUDE
 		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, ROCK_BLAST, RAPID_SPIN, AGILITY_ROCK_POLISH
 	tr_mon LEVEL_FROM_BADGES + 3, GEODUDE
@@ -16103,6 +16316,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer LEONARD, "Leonard"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 3, GEODUDE
 		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, ROCK_BLAST, RAPID_SPIN, AGILITY_ROCK_POLISH
 	tr_mon LEVEL_FROM_BADGES + 5, MACHOP
@@ -16110,6 +16324,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer BENJAMIN, "Benjamin"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 4, DIGLETT
 		tr_moves MAGNITUDE, SUCKER_PUNCH, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, AGILITY_ROCK_POLISH
 	tr_mon LEVEL_FROM_BADGES + 4, DUNSPARCE
@@ -16119,6 +16334,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer ERIK, "Erik"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 3, GRAVELER
 		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, ROCK_SLIDE, FOUL_PLAY, AGILITY_ROCK_POLISH
 	tr_mon LEVEL_FROM_BADGES + 5, DONPHAN
@@ -16128,6 +16344,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer MICHAEL, "Michael"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 3, GEODUDE
 		tr_moves EARTHQUAKE, ROCK_SLIDE, DOUBLE_EDGE, AGILITY_ROCK_POLISH
 	tr_mon LEVEL_FROM_BADGES + 3, TYRUNT
@@ -16137,6 +16354,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer TIMOTHY, "Timothy"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 4, SANDSLASH
 		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, OCTAZOOKA_MIRROR_SHOT, STOMP_DIRE_CLAW, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES + 5, DUGTRIO
@@ -16144,17 +16362,19 @@ HikerGroup:
 	end_trainer
 
 	def_trainer BAILEY, "Bailey"
-	tr_mon 15, GEODUDE
+	tr_min_badges 3
+	tr_mon LEVEL_FROM_BADGES - 1, GEODUDE
 		tr_moves MAGNITUDE, ROLLOUT, RAPID_SPIN, AGILITY_ROCK_POLISH
-	tr_mon 15, GEODUDE
+	tr_mon LEVEL_FROM_BADGES - 1, GEODUDE
 		tr_moves MAGNITUDE, ROLLOUT, RAPID_SPIN, BARRIER_IRON_DEFENSE_ACID_ARMOR
-	tr_mon 15, GEODUDE
+	tr_mon LEVEL_FROM_BADGES - 1, GEODUDE
 		tr_moves MAGNITUDE, ROLLOUT, TACKLE_SCRATCH, AGILITY_ROCK_POLISH
-	tr_mon 17, LARVITAR
+	tr_mon LEVEL_FROM_BADGES + 1, LARVITAR
 		tr_moves BITE, RAGE, TACKLE_SCRATCH, SCREECH
 	end_trainer
 
 	def_trainer TIM, "Eoin" ; MISMATCH
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW - 2, DIGLETT
 		tr_moves EARTHQUAKE, ROCK_SLIDE, TOXIC, HONE_CLAWS
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, GRAVELER
@@ -16164,6 +16384,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer NOLAND, "Noland"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 5, FLYGON
 		tr_moves EARTHQUAKE, CLOSE_COMBAT, DRAGON_DANCE, ROOST
 	tr_mon LEVEL_FROM_BADGES_SLOW - 3, GOLEM
@@ -16171,6 +16392,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer SIDNEY, "Clarke" ; MISMATCH
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, DUGTRIO
 		tr_moves EARTHQUAKE, STONE_EDGE, TOXIC, HONE_CLAWS
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, ONIX
@@ -16178,6 +16400,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer KENNY, "Kenny"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW - 2, SANDSLASH
 		tr_moves EARTHQUAKE, STONE_EDGE, IRON_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, GRAVELER
@@ -16189,6 +16412,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer JIM, "Jim"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, GOLEM
 		tr_moves EARTHQUAKE, STONE_EDGE, CURSE, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, MACHAMP
@@ -16196,10 +16420,12 @@ HikerGroup:
 	end_trainer
 
 	def_trainer DANIEL, "Daniel"
-	tr_mon 12, ONIX
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES + 4, ONIX
 	end_trainer
 
 	def_trainer EDWIN, "Edwin"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, GOLEM
 		tr_moves EARTHQUAKE, STONE_EDGE, CURSE, TOXIC
 	end_trainer
@@ -16214,6 +16440,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer SEAMUS, "Seamus"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, DUDUNSPARCE
 		tr_moves EARTHQUAKE, RETURN, ACROBATICS, DRAGON_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, ONIX
@@ -16234,6 +16461,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer MARCOS, "Marcos"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, SANDSLASH
 		tr_moves EARTHQUAKE, ROCK_SLIDE, IRON_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, SANDSHREW
@@ -16245,6 +16473,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer GERARD, "Gerard"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, RHYHORN
 		tr_moves EARTHQUAKE, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, CLOSE_COMBAT, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, RHYDON
@@ -16252,6 +16481,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer DENT, "Dent"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, FORRETRESS
 		tr_moves SPIKES, EARTHQUAKE, FOUL_PLAY, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, ONIX
@@ -16263,6 +16493,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer BRUCE, "Bruce"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, GRAVELER
 		tr_moves EARTHQUAKE, STONE_EDGE, FOUL_PLAY, CURSE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, RHYDON
@@ -16272,6 +16503,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer DWIGHT, "Dwight"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, MAGNETON
 		tr_moves THUNDERBOLT, FLASH_CANNON, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, STEELIX
@@ -16304,6 +16536,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer DERRICK, "Derrick"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, CLODSIRE @ SMOOTH_ROCK
 		tr_moves SANDSTORM, EARTHQUAKE, GUNK_SHOT, FRESH_SNACK_RECOVER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, DUGTRIO
@@ -16315,6 +16548,7 @@ HikerGroup:
 	end_trainer
 
 	def_trainer FLOYD, "Floyd"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, STEELIX
 		tr_moves EARTHQUAKE, FOUL_PLAY, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, TOXIC
 	end_trainer
@@ -16340,13 +16574,15 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 2, "Grunt"
-	tr_mon 8, RATTATA
-	tr_mon 10, ZUBAT
-	tr_mon 10, VENIPEDE
-	tr_mon 9, POOCHYENA
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES + 0, RATTATA
+	tr_mon LEVEL_FROM_BADGES + 2, ZUBAT
+	tr_mon LEVEL_FROM_BADGES + 2, VENIPEDE
+	tr_mon LEVEL_FROM_BADGES + 1, POOCHYENA
 	end_trainer
 
 	def_trainer 3, "Grunt"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 1, RATICATE, MALE | ALOLAN_FORM
 		tr_extra GLUTTONY
 		tr_moves DOUBLE_EDGE, CRUNCH, QUICK_ATTACK, SWORDS_DANCE
@@ -16357,6 +16593,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 4, "Grunt"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 0, GRIMER, MALE
 		tr_moves POISON_FANG, FEINT_ATTACK, MUD_SLAP_TWIN_BEAM, POISONPOWDER_POISON_GAS
 	tr_mon LEVEL_FROM_BADGES + 1, HOUNDOUR, MALE
@@ -16366,6 +16603,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 5, "Grunt"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES - 1, RATTATA, MALE
 		tr_moves DOUBLE_EDGE, BITE, QUICK_ATTACK, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES + 1, HOUNDOUR, MALE
@@ -16379,6 +16617,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 6, "Grunt"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 2, SCRAFTY
 		tr_moves DRAIN_PUNCH, OCTAZOOKA_MIRROR_SHOT, HEADBUTT, TAUNT
 	tr_mon LEVEL_FROM_BADGES + 2, VENOMOTH
@@ -16388,6 +16627,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 7, "Grunt"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 1, KOFFING
 		tr_moves SLUDGE_BOMB, RAGE, FIRE_SPIN_INFESTATION, WILL_O_WISP
 	tr_mon LEVEL_FROM_BADGES + 1, GRIMER
@@ -16399,11 +16639,13 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 8, "Grunt"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 4, WEEZING
 		tr_moves SLUDGE_BOMB, RAGE, FIRE_SPIN_INFESTATION, WILL_O_WISP
 	end_trainer
 
 	def_trainer 9, "Grunt"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 3, DUSCLOPS
 		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, HEX, SHADOW_SNEAK_MACH_PUNCH, WILL_O_WISP
 	tr_mon LEVEL_FROM_BADGES + 4, WEEZING
@@ -16411,6 +16653,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 10, "Grunt"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 0, SCOLIPEDE
 		tr_moves POWER_WHIP_WOOD_HAMMER, POISON_FANG, OCTAZOOKA_MIRROR_SHOT, TOXIC
 	tr_mon LEVEL_FROM_BADGES + 3, GOLBAT
@@ -16420,6 +16663,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 11, "Grunt"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 2, MUK
 		tr_moves POISON_FANG, SHADOW_CLAW, MOONBLAST, POISONPOWDER_POISON_GAS
 	tr_mon LEVEL_FROM_BADGES + 3, HAUNTER
@@ -16429,6 +16673,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 12, "Grunt"
+	tr_min_badges 5
 	tr_mon LEVEL_FROM_BADGES + 0, RATICATE, MALE
 		tr_moves BODY_SLAM, ICE_PUNCH_ICE_FANG, FIRE_PUNCH_FIRE_FANG, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES + 1, PERSIAN, MALE | ALOLAN_FORM
@@ -16438,11 +16683,13 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 13, "Grunt"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 5, ZOROARK
 		tr_moves SHADOW_BALL, HEX, SWIFT, NASTY_PLOT
 	end_trainer
 
 	def_trainer 14, "Grunt"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 3, SNEASEL
 		tr_moves ICICLE_CRASH, OCTAZOOKA_MIRROR_SHOT, PSYCHO_CUT, HONE_CLAWS
 	tr_mon LEVEL_FROM_BADGES + 3, GOLBAT
@@ -16452,6 +16699,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 15, "Grunt"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 3, TOXAPEX
 		tr_moves WATERFALL, VENOSHOCK, FRESH_SNACK_RECOVER, TOXIC
 	tr_mon LEVEL_FROM_BADGES + 3, WEEZING
@@ -16459,6 +16707,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 16, "Grunt"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 0, MEOWTH, MALE | ALOLAN_FORM
 		tr_moves SNARL, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, FLAME_CHARGE_ESPER_WING, TAUNT
 	tr_mon LEVEL_FROM_BADGES + 0, GASTLY, MALE
@@ -16470,11 +16719,13 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 17, "Grunt"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 4, GOLBAT
 		tr_moves POISON_JAB, BUG_BITE, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SING_HYPNOSIS_SPORE
 	end_trainer
 
 	def_trainer 18, "Grunt"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 0, HOUNDOUR
 		tr_moves FIRE_PUNCH_FIRE_FANG, SNARL, FIRE_SPIN_INFESTATION, TAUNT
 	tr_mon LEVEL_FROM_BADGES + 1, GOTHITA
@@ -16486,6 +16737,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 19, "Grunt"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 1, VENONAT
 		tr_moves SIGNAL_BEAM, PSYBEAM, SLEEP_POWDER, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES + 1, VENOMOTH
@@ -16493,6 +16745,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 20, "Grunt"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES - 1, SCRAGGY
 		tr_moves LOW_KICK, FEINT_ATTACK, HEADBUTT, TAUNT
 	tr_mon LEVEL_FROM_BADGES + 0, GRIMER
@@ -16502,6 +16755,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 21, "Grunt"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES - 1, DROWZEE
 		tr_moves PSYCHO_CUT, TRI_ATTACK, LOW_KICK, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES + 0, DUSKULL
@@ -16511,6 +16765,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 22, "Grunt"
+	tr_min_badges 5
 	tr_mon LEVEL_FROM_BADGES + 1, GOLBAT
 		tr_moves BUG_BITE, POISON_FANG, CRUNCH, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES + 1, HAUNTER
@@ -16522,6 +16777,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 23, "Grunt"
+	tr_min_badges 5
 	tr_mon LEVEL_FROM_BADGES - 1, KOFFING
 		tr_moves VENOSHOCK, RAGE, WILL_O_WISP, POISONPOWDER_POISON_GAS
 	tr_mon LEVEL_FROM_BADGES + 1, HOUNDOUR
@@ -16531,6 +16787,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 24, "Grunt"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 5, HAUNTER
 		tr_moves SHADOW_BALL, BUBBLE_BEAM, DARK_PULSE, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES + 4, WEEZING
@@ -16538,6 +16795,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 25, "Grunt"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 4, TENTACRUEL
 		tr_moves FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, POISON_JAB, POWER_WHIP_WOOD_HAMMER, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	tr_mon LEVEL_FROM_BADGES + 3, MUK
@@ -16545,6 +16803,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 26, "Grunt"
+	tr_min_badges 5
 	tr_mon LEVEL_FROM_BADGES - 1, WHIRLIPEDE
 		tr_moves POISON_FANG, BUG_BITE, PURSUIT, POISONPOWDER_POISON_GAS
 	tr_mon LEVEL_FROM_BADGES + 0, RATICATE
@@ -16558,16 +16817,18 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 28, "Grunt"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, ABSOL
 		tr_moves OCTAZOOKA_MIRROR_SHOT, PSYCHO_CUT, STOMP_DIRE_CLAW, SWORDS_DANCE
 	end_trainer
 
 	def_trainer 29, "Grunt"
-	tr_mon 10, RATTATA
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES + 2, RATTATA
 		tr_moves BITE, QUICK_ATTACK, TACKLE_SCRATCH, LEER
-	tr_mon 10, MEOWTH
+	tr_mon LEVEL_FROM_BADGES + 2, MEOWTH
 		tr_moves BITE, TACKLE_SCRATCH, MEGA_DRAIN, GROWL
-	tr_mon 10, POOCHYENA
+	tr_mon LEVEL_FROM_BADGES + 2, POOCHYENA
 		tr_moves BITE, MUD_SLAP_TWIN_BEAM, TACKLE_SCRATCH, GROWTH_WORK_UP
 	end_trainer
 
@@ -16583,6 +16844,7 @@ GruntMGroup:
 	end_trainer
 
 	def_trainer 31, "Grunt"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, ZWEILOUS
 		tr_moves CRUNCH, DRAGON_CLAW, AQUA_TAIL, CURSE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, WEEZING
@@ -16597,18 +16859,21 @@ GruntFGroup:
 
 	def_trainer_class GRUNTF
 	def_trainer 1, "Grunt"
-	tr_mon 10, ZUBAT
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES + 2, ZUBAT
 		tr_moves GUST, MEGA_DRAIN, ABSORB, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 12, EKANS
+	tr_mon LEVEL_FROM_BADGES + 4, EKANS
 		tr_moves POISON_STING, BITE, WRAP, THUNDER_WAVE_GLARE_STUN_SPORE
 	end_trainer
 
 	def_trainer 2, "Grunt"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 3, ARBOK
 		tr_moves POISON_JAB, OCTAZOOKA_MIRROR_SHOT, RAZOR_LEAF, THUNDER_WAVE_GLARE_STUN_SPORE
 	end_trainer
 
 	def_trainer 3, "Grunt"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 4, UMBREON
 		tr_moves FOUL_PLAY, AIR_SLASH, SING_HYPNOSIS_SPORE, HEALINGLIGHT
 	tr_mon LEVEL_FROM_BADGES + 3, MAWILE
@@ -16618,6 +16883,7 @@ GruntFGroup:
 	end_trainer
 
 	def_trainer 4, "Grunt"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 1, EKANS
 		tr_moves POISON_JAB, IRON_TAIL, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES + 2, GOTHORITA
@@ -16629,6 +16895,7 @@ GruntFGroup:
 	end_trainer
 
 	def_trainer 5, "Grunt"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 1, ARBOK
 		tr_moves POISON_JAB, CRUNCH, FLAME_CHARGE_ESPER_WING, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES + 0, QWILFISH
@@ -16640,6 +16907,7 @@ GruntFGroup:
 	end_trainer
 
 	def_trainer 6, "Grunt"
+	tr_min_badges 5
 	tr_mon LEVEL_FROM_BADGES + 0, SALANDIT
 		tr_moves BUBBLE_BEAM, FIRE_SPIN_INFESTATION, DRAGON_RAGE, TOXIC
 	tr_mon LEVEL_FROM_BADGES + 1, ARBOK
@@ -16671,16 +16939,19 @@ PokefanMGroup:
 	end_trainer
 
 	def_trainer WILLIAM, "William"
-	tr_mon 16, RAICHU @ ORAN_BERRY
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 4, RAICHU @ ORAN_BERRY
 		tr_moves THUNDERBOLT, GUST, WATER_GUN, NASTY_PLOT
 	end_trainer
 
 	def_trainer ROBERT, "Robert"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, QUAGSIRE @ SITRUS_BERRY
 		tr_moves EARTHQUAKE, AQUA_TAIL, FRESH_SNACK_RECOVER, CURSE
 	end_trainer
 
 	def_trainer JOSHUA, "Joshua"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, PIKACHU @ SITRUS_BERRY
 		tr_moves FLARE_BLITZ_WAVE_CRASH, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FLASH_CANNON, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, PIKACHU @ SITRUS_BERRY
@@ -16696,6 +16967,7 @@ PokefanMGroup:
 	end_trainer
 
 	def_trainer CARTER, "Carter"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, BULBASAUR @ SITRUS_BERRY
 		tr_moves SLUDGE_BOMB, ENERGY_BALL, EARTH_POWER, SLEEP_POWDER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, CHARMANDER @ SITRUS_BERRY
@@ -16705,18 +16977,21 @@ PokefanMGroup:
 	end_trainer
 
 	def_trainer TREVOR, "Trevor"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, PSYDUCK @ SITRUS_BERRY
 		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, PETAL_DANCE_AEROBLAST, NASTY_PLOT
 	end_trainer
 
 	def_trainer BRANDON, "Brandon"
-	tr_mon 13, SNUBBULL @ ORAN_BERRY
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 1, SNUBBULL @ ORAN_BERRY
 		tr_moves BITE, LICK, TACKLE_SCRATCH, CHARM
-	tr_mon 13, MAREEP
+	tr_mon LEVEL_FROM_BADGES + 1, MAREEP
 		tr_moves MYSTIC_FIRE, MUD_SLAP_TWIN_BEAM, TACKLE_SCRATCH, THUNDER_WAVE_GLARE_STUN_SPORE
 	end_trainer
 
 	def_trainer JEREMY, "Jeremy"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 6, MEOWTH @ SITRUS_BERRY
 		tr_moves RETURN, IRON_TAIL, OCTAZOOKA_MIRROR_SHOT, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 5, PERSIAN @ SITRUS_BERRY
@@ -16726,11 +17001,13 @@ PokefanMGroup:
 	end_trainer
 
 	def_trainer COLIN, "Colin"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, DELIBIRD @ SITRUS_BERRY
 		tr_moves ICE_BEAM, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, SING_HYPNOSIS_SPORE, ROOST
 	end_trainer
 
 	def_trainer ALEX, "Alex"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, NIDOKING @ KINGS_ROCK
 		tr_moves EARTHQUAKE, POISON_JAB, HEALINGLIGHT, HONE_CLAWS
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, SLOWKING @ KINGS_ROCK
@@ -16740,11 +17017,13 @@ PokefanMGroup:
 	end_trainer
 
 	def_trainer REX, "Rex"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, PHANPY @ SITRUS_BERRY
 		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, PLAY_ROUGH, CURSE, TOXIC
 	end_trainer
 
 	def_trainer ALLAN, "Allan"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, TEDDIURSA @ SITRUS_BERRY
 		tr_moves EARTHQUAKE, DOUBLE_EDGE, CLOSE_COMBAT, SWORDS_DANCE
 	end_trainer
@@ -16770,11 +17049,13 @@ PokefanFGroup:
 	end_trainer
 
 	def_trainer RUTH, "Ruth"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 4, PIKACHU @ ORAN_BERRY
 		tr_moves MYSTIC_FIRE, MUD_SLAP_TWIN_BEAM, NASTY_PLOT, THUNDER_WAVE_GLARE_STUN_SPORE
 	end_trainer
 
 	def_trainer GEORGIA, "Georgia"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 6, SENTRET @ ORAN_BERRY
 		tr_moves DOUBLE_EDGE, AQUA_TAIL, ICE_PUNCH_ICE_FANG, BULK_UP
 	tr_mon LEVEL_FROM_BADGES_SLOW - 6, SENTRET @ ORAN_BERRY
@@ -16793,6 +17074,7 @@ PokefanFGroup:
 	end_trainer
 
 	def_trainer BOONE, "Boone"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, PERSIAN @ SITRUS_BERRY
 		tr_moves HYPER_VOICE, POWER_GEM, THUNDERBOLT, NASTY_PLOT
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, WIGGLYTUFF @ SITRUS_BERRY
@@ -16800,6 +17082,7 @@ PokefanFGroup:
 	end_trainer
 
 	def_trainer ELEANOR, "Eleanor"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, GRANBULL @ SITRUS_BERRY
 		tr_moves PLAY_ROUGH, EARTHQUAKE, CLOSE_COMBAT, BULK_UP
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, CLEFABLE @ SITRUS_BERRY
@@ -16814,18 +17097,20 @@ OfficerMGroup:
 
 	def_trainer_class OFFICERM
 	def_trainer KEITH, "Keith"
-	tr_mon 15, GROWLITHE
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 3, GROWLITHE
 		tr_moves EMBER, DOUBLE_KICK, BITE, GROWL
-	tr_mon 15, GROWLITHE
+	tr_mon LEVEL_FROM_BADGES + 3, GROWLITHE
 		tr_moves EMBER, DOUBLE_KICK, BITE, BATON_PASS
 	end_trainer
 
 	def_trainer DIRK, "Dirk"
-	tr_mon 15, GROWLITHE
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 3, GROWLITHE
 		tr_moves EMBER, DOUBLE_KICK, BITE, GROWL
-	tr_mon 15, PIDGEOTTO
+	tr_mon LEVEL_FROM_BADGES + 3, PIDGEOTTO
 		tr_moves WING_ATTACK, MUD_SLAP_TWIN_BEAM, QUICK_ATTACK, CHARM
-	tr_mon 15, MACHOP
+	tr_mon LEVEL_FROM_BADGES + 3, MACHOP
 		tr_moves LOW_KICK, SEISMIC_TOSS_NIGHT_SHADE, RAGE, FOCUS_ENERGY
 	end_trainer
 
@@ -16835,6 +17120,7 @@ OfficerFGroup:
 
 	def_trainer_class OFFICERF
 	def_trainer JAMIE, "Jamie"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW - 2, GROWLITHE
 		tr_moves FLARE_BLITZ_WAVE_CRASH, RETURN, WILD_CHARGE, CURSE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, ARCANINE
@@ -16844,11 +17130,13 @@ OfficerFGroup:
 	end_trainer
 
 	def_trainer MARA, "Mara"
-	tr_mon 17, GROWLITHE
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 5, GROWLITHE
 		tr_moves FIRE_SPIN_INFESTATION, DOUBLE_KICK, BITE, GROWL
 	end_trainer
 
 	def_trainer JENNY, "Jenny"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, SQUIRTLE
 		tr_moves FLARE_BLITZ_WAVE_CRASH, ICE_BEAM, SHELL_SMASH, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, SQUIRTLE
@@ -16945,10 +17233,12 @@ PokemaniacGroup:
 	end_trainer
 
 	def_trainer POKEMANIAC_LARRY, "Larry"
-	tr_mon 12, SLOWPOKE
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES + 4, SLOWPOKE
 	end_trainer
 
 	def_trainer ANDREW, "Andrew"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 4, MAROWAK
 		tr_moves EARTHQUAKE, ICE_PUNCH_ICE_FANG, SING_HYPNOSIS_SPORE, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES + 4, MAROWAK
@@ -16956,11 +17246,13 @@ PokemaniacGroup:
 	end_trainer
 
 	def_trainer CALVIN, "Calvin"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 6, KANGASKHAN
 		tr_moves EARTHQUAKE, DOUBLE_EDGE, DRAIN_PUNCH, GROWTH_WORK_UP
 	end_trainer
 
 	def_trainer SHANE, "Shane"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 1, NIDORINA
 		tr_moves POISON_JAB, ICE_BEAM, ROCK_SMASH, TOXIC
 	tr_mon LEVEL_FROM_BADGES + 1, NIDORINO
@@ -16968,16 +17260,19 @@ PokemaniacGroup:
 	end_trainer
 
 	def_trainer BEN, "Beckett" ; MISMATCH
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 2, SLOWBRO
 		tr_moves SURF, PSYCHIC_M, FOCUS_BLAST, CALM_MIND
 	end_trainer
 
 	def_trainer RON, "Ron"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 2, NIDOKING
 		tr_moves EARTHQUAKE, POISON_JAB, HEALINGLIGHT, HONE_CLAWS
 	end_trainer
 
 	def_trainer ETHAN, "Ethan"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 5, RHYHORN
 		tr_moves EARTHQUAKE, STONE_EDGE, CLOSE_COMBAT, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 5, KANGASKHAN
@@ -16987,18 +17282,21 @@ PokemaniacGroup:
 	end_trainer
 
 	def_trainer ISSAC, "Issac"
-	tr_mon 15, LICKITUNG
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 3, LICKITUNG
 		tr_moves LICK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, CUT
 	end_trainer
 
 	def_trainer DONALD, "Donald"
-	tr_mon 13, SLOWPOKE
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 1, SLOWPOKE
 		tr_moves WATER_GUN, TACKLE_SCRATCH, CURSE, GROWL
-	tr_mon 13, NIDORAN_M
+	tr_mon LEVEL_FROM_BADGES + 1, NIDORAN_M
 		tr_moves POISON_STING, DOUBLE_KICK, PECK, LEER
 	end_trainer
 
 	def_trainer ZACH, "Zach"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 5, RHYHORN
 		tr_moves EARTHQUAKE, ROCK_SLIDE, FOUL_PLAY, SWORDS_DANCE
 	end_trainer
@@ -17028,9 +17326,10 @@ CosplayerGroup:
 
 	def_trainer_class COSPLAYER
 	def_trainer CLARA, "Clara"
-	tr_mon 14, VULPIX
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 2, VULPIX
 		tr_moves EMBER, QUICK_ATTACK, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 14, VULPIX
+	tr_mon LEVEL_FROM_BADGES + 2, VULPIX
 		tr_moves EMBER, QUICK_ATTACK, MEGA_DRAIN, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	end_trainer
 
@@ -17044,6 +17343,7 @@ CosplayerGroup:
 	end_trainer
 
 	def_trainer BROOKE, "Brooke"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, NINETALES
 		tr_moves FLAMETHROWER, HEX, SING_HYPNOSIS_SPORE, NASTY_PLOT
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, VULPIX
@@ -17051,6 +17351,7 @@ CosplayerGroup:
 	end_trainer
 
 	def_trainer KUROKO, "Kuroko"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, VULPIX @ EVIOLITE
 		tr_moves FLAMETHROWER, ENERGY_BALL, DARK_PULSE, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, NINETALES @ CHARCOAL
@@ -17058,6 +17359,7 @@ CosplayerGroup:
 	end_trainer
 
 	def_trainer LYRIC, "Lyric"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, LANTURN
 		tr_moves THUNDERBOLT, SURF, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, FRESH_SNACK_RECOVER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, MAGNEZONE
@@ -17072,18 +17374,21 @@ SuperNerdGroup:
 
 	def_trainer_class SUPER_NERD
 	def_trainer STAN, "Stan"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 1, GRIMER
 		tr_moves POISON_JAB, ROCK_SLIDE, STRENGTH, CURSE
 	end_trainer
 
 	def_trainer ERIC, "Eric"
-	tr_mon 13, GRIMER
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 1, GRIMER
 		tr_moves ACID, TACKLE_SCRATCH, MUD_SLAP_TWIN_BEAM, POISONPOWDER_POISON_GAS
-	tr_mon 14, PORYGON
+	tr_mon LEVEL_FROM_BADGES + 2, PORYGON
 		tr_moves PSYBEAM, TACKLE_SCRATCH, AGILITY_ROCK_POLISH, TELEPORT
 	end_trainer
 
 	def_trainer SAM, "Sam"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, GRIMER
 		tr_moves GUNK_SHOT, ROCK_SLIDE, STRENGTH, CURSE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, MUK
@@ -17091,6 +17396,7 @@ SuperNerdGroup:
 	end_trainer
 
 	def_trainer TOM, "Tyrone" ; MISMATCH
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, MAGNEMITE
 		tr_moves THUNDERBOLT, FLASH_CANNON, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, MAGNETON
@@ -17100,11 +17406,13 @@ SuperNerdGroup:
 	end_trainer
 
 	def_trainer PAT, "Pat"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, PORYGON2
 		tr_moves TRI_ATTACK, ICE_BEAM, THUNDERBOLT, FRESH_SNACK_RECOVER
 	end_trainer
 
 	def_trainer SHAWN, "Shawn"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 6, MAGNEMITE
 		tr_moves THUNDERBOLT, FLASH_CANNON, SIGNAL_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 4, MUK
@@ -17114,13 +17422,14 @@ SuperNerdGroup:
 	end_trainer
 
 	def_trainer TERU, "Teru"
-	tr_mon 9, MAGNEMITE
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES - 3, MAGNEMITE
 		tr_moves THUNDERSHOCK, TACKLE_SCRATCH, THUNDER_WAVE_GLARE_STUN_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 13, VOLTORB
+	tr_mon LEVEL_FROM_BADGES + 1, VOLTORB
 		tr_moves THUNDERSHOCK, ROLLOUT, TACKLE_SCRATCH, AGILITY_ROCK_POLISH
-	tr_mon 9, MAGNEMITE
+	tr_mon LEVEL_FROM_BADGES - 3, MAGNEMITE
 		tr_moves THUNDERSHOCK, TACKLE_SCRATCH, THUNDER_WAVE_GLARE_STUN_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 11, MAGNEMITE
+	tr_mon LEVEL_FROM_BADGES - 1, MAGNEMITE
 		tr_moves THUNDERSHOCK, TACKLE_SCRATCH, QUICK_ATTACK, THUNDER_WAVE_GLARE_STUN_SPORE
 	end_trainer
 
@@ -17135,11 +17444,13 @@ SuperNerdGroup:
 	end_trainer
 
 	def_trainer CARY, "Cary"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, FLAREON
 		tr_moves FLARE_BLITZ_WAVE_CRASH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SING_HYPNOSIS_SPORE, GROWTH_WORK_UP
 	end_trainer
 
 	def_trainer WALDO, "Waldo"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, NINETALES
 		tr_moves FLAMETHROWER, HEX, SING_HYPNOSIS_SPORE, NASTY_PLOT
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, CHARIZARD
@@ -17147,6 +17458,7 @@ SuperNerdGroup:
 	end_trainer
 
 	def_trainer MERLE, "Merle"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, WEEZING
 		tr_moves WILL_O_WISP, SLUDGE_BOMB, FLAMETHROWER, THUNDERBOLT
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, MAGCARGO
@@ -17154,6 +17466,7 @@ SuperNerdGroup:
 	end_trainer
 
 	def_trainer LUIS, "Luis"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, MAGMAR
 		tr_moves FLAMETHROWER, FOCUS_BLAST, SCALD, WILL_O_WISP
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, WEEZING
@@ -17163,6 +17476,7 @@ SuperNerdGroup:
 	end_trainer
 
 	def_trainer JOVAN, "Jovan"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, MAGNETON
 		tr_moves THUNDERBOLT, FLASH_CANNON, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, VOLTORB
@@ -17172,6 +17486,7 @@ SuperNerdGroup:
 	end_trainer
 
 	def_trainer MIGUEL, "Miguel"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, OMASTAR, MALE
 		tr_moves POWER_GEM, SURF, EARTH_POWER, SHELL_SMASH
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, KABUTOPS, MALE
@@ -17182,11 +17497,13 @@ SuperNerdGroup:
 	end_trainer
 
 	def_trainer RORY, "Rory"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 6, PORYGON
 		tr_moves ICE_BEAM, THUNDERBOLT, PSYCHIC_M, THUNDER_WAVE_GLARE_STUN_SPORE
 	end_trainer
 
 	def_trainer GREGG, "Gregg"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, PORYGON
 		tr_moves TRI_ATTACK, ICE_BEAM, THUNDERBOLT, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, PORYGON2
@@ -17194,6 +17511,7 @@ SuperNerdGroup:
 	end_trainer
 
 	def_trainer FOOTE, "Foote"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, PORYGON2
 		tr_moves THUNDER_WAVE_GLARE_STUN_SPORE, TRI_ATTACK, ICE_BEAM, FRESH_SNACK_RECOVER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, SNORLAX
@@ -17201,6 +17519,7 @@ SuperNerdGroup:
 	end_trainer
 
 	def_trainer DAVE, "Dave"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, LARVITAR
 		tr_moves EARTHQUAKE, STONE_EDGE, CURSE, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, PUPITAR
@@ -17210,6 +17529,7 @@ SuperNerdGroup:
 	end_trainer
 
 	def_trainer KOUTA, "Kouta"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, CROBAT
 		tr_moves ACROBATICS, POISON_JAB, SING_HYPNOSIS_SPORE, ROOST
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, POLITOED
@@ -17279,11 +17599,13 @@ LassGroup:
 	end_trainer
 
 	def_trainer CATHY, "Cathy"
-	tr_mon 18, SNUBBULL
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 6, SNUBBULL
 		tr_moves WING_ATTACK, BITE, LICK, CHARM
 	end_trainer
 
 	def_trainer AMANDA, "Amanda"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, GLOOM
 		tr_moves SLUDGE_BOMB, ENERGY_BALL, EARTH_POWER, SLEEP_POWDER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, ARBOK
@@ -17293,13 +17615,15 @@ LassGroup:
 	end_trainer
 
 	def_trainer KRISE, "Krise"
-	tr_mon 14, SMOLIV
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 2, SMOLIV
 		tr_moves ABSORB, RAZOR_LEAF, TACKLE_SCRATCH, GROWTH_WORK_UP
-	tr_mon 17, CUBONE
+	tr_mon LEVEL_FROM_BADGES + 5, CUBONE
 		tr_moves MUD_SLAP_TWIN_BEAM, HEADBUTT, LEER, FOCUS_ENERGY
 	end_trainer
 
 	def_trainer CONNIE, "Connie"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 4, AZUMARILL
 		tr_moves BUBBLE_BEAM, PLAY_ROUGH, AQUA_JET, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES + 5, MAWILE
@@ -17307,6 +17631,7 @@ LassGroup:
 	end_trainer
 
 	def_trainer LINDA, "Linda"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, BULBASAUR
 		tr_moves SLUDGE_BOMB, ENERGY_BALL, EARTH_POWER, SLEEP_POWDER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, IVYSAUR
@@ -17316,6 +17641,7 @@ LassGroup:
 	end_trainer
 
 	def_trainer LAURA, "Laura"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, GLOOM @ SITRUS_BERRY
 		tr_moves SLUDGE_BOMB, ENERGY_BALL, EARTH_POWER, SLEEP_POWDER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, FLORGES
@@ -17327,6 +17653,7 @@ LassGroup:
 	end_trainer
 
 	def_trainer SHANNON, "Shannon"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, PARAS
 		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SEED_BOMB, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, PARAS
@@ -17336,6 +17663,7 @@ LassGroup:
 	end_trainer
 
 	def_trainer MICHELLE, "Michelle"
+	tr_min_badges 11
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, LEAFEON
 		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, IRON_TAIL, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, ARBOLIVA
@@ -17345,6 +17673,7 @@ LassGroup:
 	end_trainer
 
 	def_trainer ELLEN, "Ellen"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, WIGGLYTUFF
 		tr_moves FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST, DAZZLINGLEAM, SING_HYPNOSIS_SPORE, NASTY_PLOT
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, GRANBULL
@@ -17352,6 +17681,7 @@ LassGroup:
 	end_trainer
 
 	def_trainer IRIS, "Iris"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, WEEPINBELL
 		tr_moves POWER_WHIP_WOOD_HAMMER, POISON_JAB, SLEEP_POWDER, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, TANGELA
@@ -17363,6 +17693,7 @@ LassGroup:
 	end_trainer
 
 	def_trainer MIRIAM, "Miriam"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, CLEFAIRY
 		tr_moves MOONBLAST, ICE_BEAM, SING_HYPNOSIS_SPORE, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, CLEFABLE
@@ -17398,6 +17729,7 @@ LassGroup:
 	end_trainer
 
 	def_trainer MEADOW, "Meadow"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, MEOWTH
 		tr_moves DOUBLE_EDGE, IRON_TAIL, OCTAZOOKA_MIRROR_SHOT, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, MEOWTH
@@ -17407,6 +17739,7 @@ LassGroup:
 	end_trainer
 
 	def_trainer JENNIFER, "Jennifer"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, CLEFAIRY
 		tr_moves MOONBLAST, ICE_BEAM, SING_HYPNOSIS_SPORE, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, MARILL
@@ -17418,11 +17751,13 @@ LassGroup:
 	end_trainer
 
 	def_trainer GINA, "Gina"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 7, RAICHU @ LEFTOVERS
 		tr_moves THUNDERBOLT, FOCUS_BLAST, HURRICANE, NASTY_PLOT
 	end_trainer
 
 	def_trainer ALICE, "Alice"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, "VuiVui", EEVEE @ EVIOLITE, FEMALE
 		tr_extra SPE_UP_DEF_DOWN
 		tr_moves DOUBLE_EDGE, EARTH_POWER, SING_HYPNOSIS_SPORE, GROWTH_WORK_UP
@@ -17441,6 +17776,7 @@ LassGroup:
 	end_trainer
 
 	def_trainer MAVIS, "Mavis"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, TOGEKISS
 		tr_moves MOONBLAST, HURRICANE, FOCUS_BLAST, FRESH_SNACK_RECOVER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, JOLTEON
@@ -17455,22 +17791,25 @@ BeautyGroup:
 
 	def_trainer_class BEAUTY
 	def_trainer VICTORIA, "Victoria"
-	tr_mon 9, SENTRET
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES - 3, SENTRET
 		tr_moves TACKLE_SCRATCH, QUICK_ATTACK, DEFENSE_CURL_WITHDRAW_HARDEN, FORESIGHT
-	tr_mon 13, SENTRET
+	tr_mon LEVEL_FROM_BADGES + 1, SENTRET
 		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, DIZZY_PUNCH, QUICK_ATTACK, DEFENSE_CURL_WITHDRAW_HARDEN
-	tr_mon 17, SENTRET
+	tr_mon LEVEL_FROM_BADGES + 5, SENTRET
 		tr_moves HEADBUTT, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, QUICK_ATTACK, DEFENSE_CURL_WITHDRAW_HARDEN
 	end_trainer
 
 	def_trainer SAMANTHA, "Samantha"
-	tr_mon 16, MEOWTH
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 4, MEOWTH
 		tr_moves TACKLE_SCRATCH, GROWL, BITE, PAY_DAY
-	tr_mon 16, MEOWTH
+	tr_mon LEVEL_FROM_BADGES + 4, MEOWTH
 		tr_moves TACKLE_SCRATCH, GROWL, BITE, SLASH
 	end_trainer
 
 	def_trainer CASSIE, "Cassie"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 3, VILEPLUME
 		tr_moves SLUDGE_BOMB, ENERGY_BALL, EARTH_POWER, SLEEP_POWDER
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, BUTTERFREE
@@ -17478,6 +17817,7 @@ BeautyGroup:
 	end_trainer
 
 	def_trainer JULIA, "Julia"
+	tr_min_badges 11
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, PARAS
 		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SEED_BOMB, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, EXEGGCUTE
@@ -17487,6 +17827,7 @@ BeautyGroup:
 	end_trainer
 
 	def_trainer VALENCIA, "Valencia"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 2, SUNKERN
 		tr_moves GIGA_DRAIN_PARABOLIC_CHARGE, MEGA_DRAIN, SING_HYPNOSIS_SPORE, GROWTH_WORK_UP
 	tr_mon LEVEL_FROM_BADGES + 2, FLOETTE
@@ -17496,33 +17837,38 @@ BeautyGroup:
 	end_trainer
 
 	def_trainer OLIVIA, "Olivia"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 3, CORSOLA
 		tr_moves ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, BUBBLE_BEAM, ICICLE_SPEAR, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	end_trainer
 
 	def_trainer CALLIE, "Callie"
-	tr_mon 16, CLEFABLE
+	tr_min_badges 3
+	tr_mon LEVEL_FROM_BADGES + 0, CLEFABLE
 		tr_moves DISARM_VOICE, MYSTIC_FIRE, PSYSHOCK, SING_HYPNOSIS_SPORE
-	tr_mon 16, MAWILE
+	tr_mon LEVEL_FROM_BADGES + 0, MAWILE
 		tr_moves DRAINING_KISS, BITE, LICK, FAKE_TEARS_METAL_SOUND
-	tr_mon 17, TINKATINK
+	tr_mon LEVEL_FROM_BADGES + 1, TINKATINK
 		tr_moves WING_ATTACK, METAL_CLAW, THIEF, FAKE_TEARS_METAL_SOUND
 	end_trainer
 
 	def_trainer CASSANDRA, "Cassandra"
-	tr_mon 16, CLEFABLE
+	tr_min_badges 3
+	tr_mon LEVEL_FROM_BADGES + 0, CLEFABLE
 		tr_moves DISARM_VOICE, MYSTIC_FIRE, PSYSHOCK, SING_HYPNOSIS_SPORE
-	tr_mon 16, WIGGLYTUFF
+	tr_mon LEVEL_FROM_BADGES + 0, WIGGLYTUFF
 		tr_moves DISARM_VOICE, PSYSHOCK, SING_HYPNOSIS_SPORE, NASTY_PLOT
 	end_trainer
 
 	def_trainer CHARLOTTE, "Charlotte"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 4, "Blossom", BELLOSSOM, FEMALE
 		tr_extra SHINY
 		tr_moves MEGA_DRAIN, DRAGON_PULSE_POLLEN_PUFF, ACID, SLEEP_POWDER
 	end_trainer
 
 	def_trainer BRIDGET, "Bridget"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, CORSOLA
 		tr_moves POWER_GEM, HYDRO_PUMP_ARMOR_CANNON, CALM_MIND, FRESH_SNACK_RECOVER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, ARBOLIVA
@@ -17530,6 +17876,7 @@ BeautyGroup:
 	end_trainer
 
 	def_trainer VERONICA, "Veronica"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, DELPHOX
 		tr_moves FLAMETHROWER, PSYCHIC_M, FOCUS_BLAST, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, MILTANK
@@ -17539,6 +17886,7 @@ BeautyGroup:
 	end_trainer
 
 	def_trainer BEAUTY_NICOLE, "Nicole"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, MARILL @ EVIOLITE, FEMALE
 		tr_extra HUGE_POWER
 		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, SING_HYPNOSIS_SPORE, LIGHT_SCREEN
@@ -17576,13 +17924,15 @@ BugManiacGroup:
 
 	def_trainer_class BUG_MANIAC
 	def_trainer LOU, "Lou"
-	tr_mon 19, BUTTERFREE
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 7, BUTTERFREE
 		tr_moves ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, PSYBEAM, MYSTIC_FIRE, SLEEP_POWDER
-	tr_mon 19, YANMA
+	tr_mon LEVEL_FROM_BADGES + 7, YANMA
 		tr_moves BUG_BITE, QUICK_ATTACK, DOUBLE_TEAM, GUST
 	end_trainer
 
 	def_trainer ROB, "Rob"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, BEEDRILL
 		tr_moves POWER_WHIP_WOOD_HAMMER, ACROBATICS, POISON_JAB, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, BUTTERFREE
@@ -17590,6 +17940,7 @@ BugManiacGroup:
 	end_trainer
 
 	def_trainer ED, "Ed"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, YANMA
 		tr_moves AIR_SLASH, BUG_BUZZ, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, BEEDRILL
@@ -17599,6 +17950,7 @@ BugManiacGroup:
 	end_trainer
 
 	def_trainer DOUG, "Doug"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, BUTTERFREE
 		tr_moves PSYCHIC_M, BUG_BUZZ, SLEEP_POWDER, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, ARIADOS
@@ -17606,6 +17958,7 @@ BugManiacGroup:
 	end_trainer
 
 	def_trainer DANE, "Dane"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, BEEDRILL
 		tr_moves POWER_WHIP_WOOD_HAMMER, ACROBATICS, POISON_JAB, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, BUTTERFREE
@@ -17613,6 +17966,7 @@ BugManiacGroup:
 	end_trainer
 
 	def_trainer DION, "Dion"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, ARIADOS
 		tr_moves STICKY_WEB, FOUL_PLAY, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, SCIZOR
@@ -17622,6 +17976,7 @@ BugManiacGroup:
 	end_trainer
 
 	def_trainer STACEY, "Stacey"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, METAPOD
 		tr_moves BUG_BITE, MYSTIC_FIRE, TACKLE_SCRATCH, BARRIER_IRON_DEFENSE_ACID_ARMOR
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, METAPOD
@@ -17631,6 +17986,7 @@ BugManiacGroup:
 	end_trainer
 
 	def_trainer ELLIS, "Ellis"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, WEEDLE
 		tr_moves BUG_BITE, POISON_STING, MYSTIC_FIRE, SCARY_FACE_STRING_SHOT
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, KAKUNA
@@ -17640,6 +17996,7 @@ BugManiacGroup:
 	end_trainer
 
 	def_trainer ABNER, "Abner"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, BUTTERFREE
 		tr_moves PSYCHIC_M, BUG_BUZZ, SLEEP_POWDER, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, BEEDRILL
@@ -17649,6 +18006,7 @@ BugManiacGroup:
 	end_trainer
 
 	def_trainer KENTA, "Kenta"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, BEEDRILL
 		tr_moves TOXIC_SPIKES, POWER_WHIP_WOOD_HAMMER, ACROBATICS, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, BEEDRILL
@@ -17660,6 +18018,7 @@ BugManiacGroup:
 	end_trainer
 
 	def_trainer ROBBY, "Robby"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, BUTTERFREE
 		tr_moves PSYCHIC_M, BUG_BUZZ, SLEEP_POWDER, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, BUTTERFREE
@@ -17699,11 +18058,13 @@ RuinManiacGroup:
 
 	def_trainer_class RUIN_MANIAC
 	def_trainer JONES, "Jones"
-	tr_mon 8, OMANYTE
-	tr_mon 8, KABUTO
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES + 0, OMANYTE
+	tr_mon LEVEL_FROM_BADGES + 0, KABUTO
 	end_trainer
 
 	def_trainer LELAND, "Leland"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 3, AMAURA
 		tr_moves ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, FLAMETHROWER, CALM_MIND, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES + 5, AERODACTYL
@@ -17711,6 +18072,7 @@ RuinManiacGroup:
 	end_trainer
 
 	def_trainer PETRY, "Petry"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 3, OMANYTE
 		tr_moves BUBBLE_BEAM, ROCK_THROW_VINE_WHIP, BITE, DEFENSE_CURL_WITHDRAW_HARDEN
 	tr_mon LEVEL_FROM_BADGES + 3, KABUTO
@@ -17720,6 +18082,7 @@ RuinManiacGroup:
 	end_trainer
 
 	def_trainer GLYN, "Glyn"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 5, OMASTAR
 		tr_moves BUBBLE_BEAM, ROCK_THROW_VINE_WHIP, ICICLE_SPEAR, LEER
 	tr_mon LEVEL_FROM_BADGES + 5, KABUTOPS
@@ -17727,6 +18090,7 @@ RuinManiacGroup:
 	end_trainer
 
 	def_trainer SMILTE, "Smilte"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, SANDSLASH @ SMOOTH_ROCK
 		tr_moves SANDSTORM, EARTHQUAKE, STONE_EDGE, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, TYRANTRUM
@@ -17743,6 +18107,7 @@ FirebreatherGroup:
 
 	def_trainer_class FIREBREATHER
 	def_trainer OTIS, "Otis"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, NINETALES @ HEAT_ROCK
 		tr_moves SUNNY_DAY, FLAMETHROWER, SOLAR_BEAM, NASTY_PLOT
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, MAGMAR
@@ -17754,6 +18119,7 @@ FirebreatherGroup:
 	end_trainer
 
 	def_trainer DICK, "Dick"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 2, CHARMANDER
 		tr_moves DRAGON_RAGE, EMBER, METAL_CLAW, SMOKESCREEN_FLASH
 	tr_mon LEVEL_FROM_BADGES + 4, CHARMELEON
@@ -17763,6 +18129,7 @@ FirebreatherGroup:
 	end_trainer
 
 	def_trainer NED, "Ned"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 0, KOFFING
 		tr_moves VENOSHOCK, FIRE_SPIN_INFESTATION, WILL_O_WISP, POISONPOWDER_POISON_GAS
 	tr_mon LEVEL_FROM_BADGES + 1, GROWLITHE
@@ -17772,6 +18139,7 @@ FirebreatherGroup:
 	end_trainer
 
 	def_trainer BURT, "Burt"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, WEEZING
 		tr_moves FLAMETHROWER, THUNDERBOLT, VENOSHOCK, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, MAGCARGO
@@ -17779,23 +18147,27 @@ FirebreatherGroup:
 	end_trainer
 
 	def_trainer BILL, "Bill"
-	tr_mon 8, KOFFING
-	tr_mon 8, KOFFING
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES + 0, KOFFING
+	tr_mon LEVEL_FROM_BADGES + 0, KOFFING
 	end_trainer
 
 	def_trainer WALT, "Walt"
-	tr_mon 11, MAGMAR
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES - 1, MAGMAR
 		tr_moves EMBER, POISONPOWDER_POISON_GAS, SMOKESCREEN_FLASH, LEER
-	tr_mon 16, MAGMAR
+	tr_mon LEVEL_FROM_BADGES + 4, MAGMAR
 		tr_moves FIRE_SPIN_INFESTATION, EMBER, FEINT_ATTACK, POISONPOWDER_POISON_GAS
 	end_trainer
 
 	def_trainer RAY, "Ray"
-	tr_mon 11, VULPIX
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES + 3, VULPIX
 		tr_moves EMBER, QUICK_ATTACK, MEGA_DRAIN, CHARM
 	end_trainer
 
 	def_trainer LYLE, "Lyle"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 6, KOFFING
 		tr_moves SLUDGE_BOMB, FLAMETHROWER, THUNDERBOLT, WILL_O_WISP
 	tr_mon LEVEL_FROM_BADGES_SLOW - 4, FLAREON
@@ -17805,6 +18177,7 @@ FirebreatherGroup:
 	end_trainer
 
 	def_trainer JAY, "Jay"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 6, MAGMAR
 		tr_moves FIRE_PUNCH_FIRE_FANG, SCALD, LOW_KICK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	end_trainer
@@ -17824,6 +18197,7 @@ FirebreatherGroup:
 	end_trainer
 
 	def_trainer CYD, "Cyd"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, CHARMANDER
 		tr_moves FLARE_BLITZ_WAVE_CRASH, ROCK_SLIDE, IRON_TAIL, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, CHARMELEON
@@ -17903,6 +18277,7 @@ JugglerGroup:
 	end_trainer
 
 	def_trainer FRITZ, "Fritz"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 5, MR__MIME
 		tr_moves CALM_MIND, BATON_PASS, DAZZLINGLEAM, PSYCHIC_M
 	tr_mon LEVEL_FROM_BADGES_SLOW - 5, MAGMAR
@@ -17914,6 +18289,7 @@ JugglerGroup:
 	end_trainer
 
 	def_trainer HORTON, "Horton"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, ELECTRODE
 		tr_moves THUNDERBOLT, BUG_BUZZ, ENERGY_BALL, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, ELECTRODE
@@ -18089,6 +18465,7 @@ SchoolboyGroup:
 	end_trainer
 
 	def_trainer KIPP, "Kipp"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, VOLTORB
 		tr_moves THUNDERBOLT, BUG_BUZZ, WHIRLPOOL, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, VOLTORB
@@ -18100,15 +18477,17 @@ SchoolboyGroup:
 	end_trainer
 
 	def_trainer JOHNNY, "Johnny"
-	tr_mon 18, "Gold", BELLSPROUT @ GOLD_LEAF
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 6, "Gold", BELLSPROUT @ GOLD_LEAF
 		tr_moves KNOCK_OFF, ROCK_THROW_VINE_WHIP, FIRE_SPIN_INFESTATION, SLEEP_POWDER
-	tr_mon 16, "Spin", SPINARAK
+	tr_mon LEVEL_FROM_BADGES + 4, "Spin", SPINARAK
 		tr_moves BUG_BITE, POISON_STING, SEISMIC_TOSS_NIGHT_SHADE, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 17, "Rat", RATTATA @ ORAN_BERRY
+	tr_mon LEVEL_FROM_BADGES + 5, "Rat", RATTATA @ ORAN_BERRY
 		tr_moves IRON_HEAD_HYPER_FANG, BUG_BITE, BITE, GROWTH_WORK_UP
 	end_trainer
 
 	def_trainer DANNY, "Danny"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, JYNX
 		tr_moves SING_HYPNOSIS_SPORE, ICE_BEAM, PSYCHIC_M, NASTY_PLOT
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, ELECTABUZZ
@@ -18118,6 +18497,7 @@ SchoolboyGroup:
 	end_trainer
 
 	def_trainer TOMMY, "Tommy"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, XATU
 		tr_moves HURRICANE, PSYCHIC_M, CALM_MIND, FRESH_SNACK_RECOVER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, ALAKAZAM
@@ -18125,11 +18505,13 @@ SchoolboyGroup:
 	end_trainer
 
 	def_trainer DUDLEY, "Dudley"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, ODDISH @ SITRUS_BERRY
 		tr_moves SLUDGE_BOMB, ENERGY_BALL, EARTH_POWER, SLEEP_POWDER
 	end_trainer
 
 	def_trainer JOE, "Joe"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, TANGROWTH @ SITRUS_BERRY
 		tr_moves ENERGY_BALL, EARTH_POWER, FOCUS_BLAST, SLEEP_POWDER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, VAPOREON
@@ -18137,6 +18519,7 @@ SchoolboyGroup:
 	end_trainer
 
 	def_trainer BILLY, "Billy"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, PARAS
 		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SEED_BOMB, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, PARASECT
@@ -18148,6 +18531,7 @@ SchoolboyGroup:
 	end_trainer
 
 	def_trainer NATE, "Nate"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 4, LEDIAN
 		tr_moves BATON_PASS, AGILITY_ROCK_POLISH, DRAIN_PUNCH, ACROBATICS
 	tr_mon LEVEL_FROM_BADGES_SLOW - 2, EXEGGUTOR
@@ -18155,6 +18539,7 @@ SchoolboyGroup:
 	end_trainer
 
 	def_trainer RICKY, "Ricky"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 6, AIPOM
 		tr_moves DOUBLE_EDGE, ACROBATICS, IRON_TAIL, GROWTH_WORK_UP
 	tr_mon LEVEL_FROM_BADGES_SLOW - 4, DITTO
@@ -18162,6 +18547,7 @@ SchoolboyGroup:
 	end_trainer
 
 	def_trainer SHERMAN, "Sherman"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, FURRET
 		tr_moves RETURN, AQUA_TAIL, EXTREMESPEED, BULK_UP
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, PIDGEOT
@@ -18169,11 +18555,13 @@ SchoolboyGroup:
 	end_trainer
 
 	def_trainer SCHOOLBOY_CONNOR, "Connor"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, SENTRET
 		tr_moves DOUBLE_EDGE, AQUA_TAIL, EXTREMESPEED, BULK_UP
 	end_trainer
 
 	def_trainer TORIN, "Torin"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, SANDSLASH
 		tr_moves EARTHQUAKE, STONE_EDGE, IRON_TAIL, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, GOLBAT
@@ -18181,6 +18569,7 @@ SchoolboyGroup:
 	end_trainer
 
 	def_trainer TRAVIS, "Travis"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, ODDISH
 		tr_moves SLUDGE_BOMB, ENERGY_BALL, EARTH_POWER, SLEEP_POWDER
 	end_trainer
@@ -18191,22 +18580,25 @@ SchoolgirlGroup:
 
 	def_trainer_class SCHOOLGIRL
 	def_trainer MOLLY, "Molly"
-	tr_mon 7, "Teddy", TEDDIURSA
+	tr_min_badges 3
+	tr_mon LEVEL_FROM_BADGES - 9, "Teddy", TEDDIURSA
 		tr_moves WING_ATTACK, THIEF, LICK, FAKE_TEARS_METAL_SOUND
-	tr_mon 6, PHANPY
+	tr_mon LEVEL_FROM_BADGES - 10, PHANPY
 		tr_moves TACKLE_SCRATCH, REVERSAL, GROWL, DEFENSE_CURL_WITHDRAW_HARDEN
 	end_trainer
 
 	def_trainer ELIZA, "Eliza"
-	tr_mon 18, "Silver", ODDISH @ SILVER_LEAF
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 6, "Silver", ODDISH @ SILVER_LEAF
 		tr_moves ACID, RAZOR_LEAF, SLEEP_POWDER, GROWTH_WORK_UP
-	tr_mon 16, "Lady", LEDYBA
+	tr_mon LEVEL_FROM_BADGES + 4, "Lady", LEDYBA
 		tr_moves BUG_BITE, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, SHADOW_SNEAK_MACH_PUNCH, LIGHT_SCREEN
-	tr_mon 17, "Tret", SENTRET @ ORAN_BERRY
+	tr_mon LEVEL_FROM_BADGES + 5, "Tret", SENTRET @ ORAN_BERRY
 		tr_moves HEADBUTT, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, QUICK_ATTACK, DEFENSE_CURL_WITHDRAW_HARDEN
 	end_trainer
 
 	def_trainer FAITH, "Faith"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, BELLSPROUT
 		tr_moves POWER_WHIP_WOOD_HAMMER, POISON_JAB, SLEEP_POWDER, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, WEEPINBELL
@@ -18228,9 +18620,10 @@ SchoolgirlGroup:
 	end_trainer
 
 	def_trainer IMOGEN, "Imogen"
-	tr_mon 13, "Garlic", BULBASAUR
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES + 5, "Garlic", BULBASAUR
 		tr_moves ROCK_THROW_VINE_WHIP, TACKLE_SCRATCH, SLEEP_POWDER, LEECH_SEED
-	tr_mon 11, POLIWAG
+	tr_mon LEVEL_FROM_BADGES + 3, POLIWAG
 		tr_moves DOUBLE_SLAP_PIN_MISSILE, AQUA_JET, WATER_GUN, SING_HYPNOSIS_SPORE
 	end_trainer
 
@@ -18240,11 +18633,13 @@ PsychicGroup:
 
 	def_trainer_class PSYCHIC_T
 	def_trainer NATHAN, "Nathan"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 6, GIRAFARIG
 		tr_moves MUD_SLAP_TWIN_BEAM, DARK_PULSE, THUNDERBOLT, CALM_MIND
 	end_trainer
 
 	def_trainer FRANKLIN, "Franklin"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, KADABRA
 		tr_moves PSYCHIC_M, DAZZLINGLEAM, ENERGY_BALL, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, GOTHITELLE
@@ -18252,6 +18647,7 @@ PsychicGroup:
 	end_trainer
 
 	def_trainer HERMAN, "Herman"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, EXEGGCUTE
 		tr_moves PSYCHIC_M, ENERGY_BALL, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, SLEEP_POWDER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, MEOWSTIC
@@ -18261,6 +18657,7 @@ PsychicGroup:
 	end_trainer
 
 	def_trainer FIDEL, "Fidel"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 7, XATU
 		tr_moves HURRICANE, PSYCHIC_M, SING_HYPNOSIS_SPORE, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW + 7, ALAKAZAM
@@ -18268,11 +18665,13 @@ PsychicGroup:
 	end_trainer
 
 	def_trainer GREG, "Greg"
-	tr_mon 17, DROWZEE
+	tr_min_badges 3
+	tr_mon LEVEL_FROM_BADGES + 1, DROWZEE
 		tr_moves LOW_KICK, HEADBUTT, DREAM_EATER, SING_HYPNOSIS_SPORE
 	end_trainer
 
 	def_trainer NORMAN, "Norman"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 1, SLOWPOKE
 		tr_moves CONFUSION, WATER_GUN, TACKLE_SCRATCH, DISABLE
 	tr_mon LEVEL_FROM_BADGES + 4, SLOWPOKE
@@ -18280,15 +18679,17 @@ PsychicGroup:
 	end_trainer
 
 	def_trainer MARK, "Mark"
-	tr_mon 14, ABRA
+	tr_min_badges 3
+	tr_mon LEVEL_FROM_BADGES - 2, ABRA
 		tr_moves TELEPORT, SMOKESCREEN_FLASH
-	tr_mon 14, ESPURR
+	tr_mon LEVEL_FROM_BADGES - 2, ESPURR
 		tr_moves CONFUSION, DISARM_VOICE, LIGHT_SCREEN, REFLECT
-	tr_mon 16, KADABRA
+	tr_mon LEVEL_FROM_BADGES + 0, KADABRA
 		tr_moves CONFUSION, HIDDEN_POWER, FORESIGHT, TELEPORT
 	end_trainer
 
 	def_trainer PHIL, "Phil"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 4, KADABRA
 		tr_moves PSYCHIC_M, DAZZLINGLEAM, ENERGY_BALL, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES + 3, HATTREM
@@ -18296,11 +18697,13 @@ PsychicGroup:
 	end_trainer
 
 	def_trainer RICHARD, "Vernon" ; MISMATCH
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 6, ESPEON
 		tr_moves PSYCHIC_M, POWER_GEM, STRANGE_STEAM, CALM_MIND
 	end_trainer
 
 	def_trainer GILBERT, "Gilbert"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 12, STARMIE
 		tr_moves SURF, PSYCHIC_M, FOCUS_BLAST, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW - 14, EXEGGCUTE
@@ -18310,6 +18713,7 @@ PsychicGroup:
 	end_trainer
 
 	def_trainer JARED, "Jared"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, MR__MIME
 		tr_moves DAZZLINGLEAM, PSYCHIC_M, FOCUS_BLAST, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, EXEGGCUTE
@@ -18319,6 +18723,7 @@ PsychicGroup:
 	end_trainer
 
 	def_trainer RODNEY, "Rodney"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 5, DROWZEE
 		tr_moves MUD_SLAP_TWIN_BEAM, ICE_PUNCH_ICE_FANG, DRAIN_PUNCH, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 3, HYPNO
@@ -18326,6 +18731,7 @@ PsychicGroup:
 	end_trainer
 
 	def_trainer LEON, "Leon"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, GOTHITELLE
 		tr_moves TRICK_ROOM, PSYCHIC_M, FOCUS_BLAST, NASTY_PLOT
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, HYPNO
@@ -18339,6 +18745,7 @@ PsychicGroup:
 	end_trainer
 
 	def_trainer URI, "Uri"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 7, "Hocus", KADABRA
 		tr_moves PSYCHIC_M, DAZZLINGLEAM, ENERGY_BALL, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW + 7, "Pocus", KADABRA
@@ -18358,6 +18765,7 @@ HexManiacGroup:
 
 	def_trainer_class HEX_MANIAC
 	def_trainer TAMARA, "Tamara"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 0, HATENNA
 		tr_moves PSYBEAM, CONFUSION, DRAINING_KISS, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	tr_mon LEVEL_FROM_BADGES + 2, MISDREAVUS
@@ -18372,6 +18780,7 @@ HexManiacGroup:
 	end_trainer
 
 	def_trainer AMY, "Amy"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, MISDREAVUS
 		tr_moves POWER_GEM, HEX, CALM_MIND, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, GENGAR
@@ -18383,6 +18792,7 @@ HexManiacGroup:
 	end_trainer
 
 	def_trainer LUNA, "Luna"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, KADABRA
 		tr_moves PSYCHIC_M, DAZZLINGLEAM, ENERGY_BALL, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, NINETALES
@@ -18390,6 +18800,7 @@ HexManiacGroup:
 	end_trainer
 
 	def_trainer NATALIE, "Natalie"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, DROWZEE
 		tr_moves TRICK_ROOM, MUD_SLAP_TWIN_BEAM, DRAIN_PUNCH, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, HATTERENE
@@ -18399,6 +18810,7 @@ HexManiacGroup:
 	end_trainer
 
 	def_trainer VIVIAN, "Vivian"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, HAUNTER
 		tr_moves SLUDGE_BOMB, HEX, THUNDERBOLT, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, HAUNTER
@@ -18410,6 +18822,7 @@ HexManiacGroup:
 	end_trainer
 
 	def_trainer ESTHER, "Esther"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, MISMAGIUS
 		tr_moves DAZZLINGLEAM, SHADOW_BALL, POWER_GEM, NASTY_PLOT
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, MISMAGIUS
@@ -18426,6 +18839,7 @@ HexManiacGroup:
 	end_trainer
 
 	def_trainer BETHANY, "Bethany"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, HAUNTER
 		tr_moves SING_HYPNOSIS_SPORE, SLUDGE_BOMB, HEX, THUNDERBOLT
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, GENGAR
@@ -18435,6 +18849,7 @@ HexManiacGroup:
 	end_trainer
 
 	def_trainer CORYN, "Coryn"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, MISMAGIUS
 		tr_moves DAZZLINGLEAM, SHADOW_BALL, POWER_GEM, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, HATTERENE
@@ -18449,27 +18864,28 @@ SageGroup:
 
 	def_trainer_class SAGE
 	def_trainer CHOW, "Chow"
-	tr_mon 3, BELLSPROUT
-	tr_mon 3, BELLSPROUT
-	tr_mon 3, BELLSPROUT
+	tr_mon LEVEL_FROM_BADGES - 1, BELLSPROUT
+	tr_mon LEVEL_FROM_BADGES - 1, BELLSPROUT
+	tr_mon LEVEL_FROM_BADGES - 1, BELLSPROUT
 	end_trainer
 
 	def_trainer NICO, "Nico"
-	tr_mon 3, BELLSPROUT
-	tr_mon 3, BELLSPROUT
-	tr_mon 3, HOOTHOOT
+	tr_mon LEVEL_FROM_BADGES - 1, BELLSPROUT
+	tr_mon LEVEL_FROM_BADGES - 1, BELLSPROUT
+	tr_mon LEVEL_FROM_BADGES - 1, HOOTHOOT
 	end_trainer
 
 	def_trainer JIN, "Jin"
-	tr_mon 7, BELLSPROUT
+	tr_mon LEVEL_FROM_BADGES + 3, BELLSPROUT
 	end_trainer
 
 	def_trainer TROY, "Troy"
-	tr_mon 7, BELLSPROUT
-	tr_mon 7, GASTLY
+	tr_mon LEVEL_FROM_BADGES + 3, BELLSPROUT
+	tr_mon LEVEL_FROM_BADGES + 3, GASTLY
 	end_trainer
 
 	def_trainer JEFFREY, "Jeffrey"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 6, HAUNTER
 		tr_moves ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, BUBBLE_BEAM, FIRE_SPIN_INFESTATION, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES + 5, VULPIX
@@ -18477,6 +18893,7 @@ SageGroup:
 	end_trainer
 
 	def_trainer PING, "Ping"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 1, GASTLY
 		tr_moves BUBBLE_BEAM, SEISMIC_TOSS_NIGHT_SHADE, FIRE_SPIN_INFESTATION, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES + 1, HOOTHOOT
@@ -18488,14 +18905,14 @@ SageGroup:
 	end_trainer
 
 	def_trainer EDMOND, "Edmond"
-	tr_mon 3, BELLSPROUT
-	tr_mon 3, HOOTHOOT
-	tr_mon 3, BELLSPROUT
+	tr_mon LEVEL_FROM_BADGES - 1, BELLSPROUT
+	tr_mon LEVEL_FROM_BADGES - 1, HOOTHOOT
+	tr_mon LEVEL_FROM_BADGES - 1, BELLSPROUT
 	end_trainer
 
 	def_trainer NEAL, "Neal"
-	tr_mon 6, BELLSPROUT
-	tr_mon 6, HOOTHOOT
+	tr_mon LEVEL_FROM_BADGES + 2, BELLSPROUT
+	tr_mon LEVEL_FROM_BADGES + 2, HOOTHOOT
 	end_trainer
 
 
@@ -18504,6 +18921,7 @@ MediumGroup:
 
 	def_trainer_class MEDIUM
 	def_trainer MARTHA, "Martha"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 2, GASTLY
 		tr_moves BUBBLE_BEAM, SEISMIC_TOSS_NIGHT_SHADE, FIRE_SPIN_INFESTATION, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES + 4, HAUNTER
@@ -18513,6 +18931,7 @@ MediumGroup:
 	end_trainer
 
 	def_trainer GRACE, "Grace"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 4, HAUNTER
 		tr_moves SLUDGE_BOMB, SHADOW_BALL, THUNDERBOLT, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES + 4, MISDREAVUS
@@ -18520,6 +18939,7 @@ MediumGroup:
 	end_trainer
 
 	def_trainer REBECCA, "Rebecca"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, DROWZEE
 		tr_moves SING_HYPNOSIS_SPORE, DREAM_EATER, MUD_SLAP_TWIN_BEAM, DRAIN_PUNCH
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, HAUNTER
@@ -18529,6 +18949,7 @@ MediumGroup:
 	end_trainer
 
 	def_trainer DORIS, "Doris"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, SLOWPOKE
 		tr_moves AQUA_TAIL, ZEN_HEADBUTT, FRESH_SNACK_RECOVER, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, SLOWBRO
@@ -18586,15 +19007,16 @@ ElderGroup:
 
 	def_trainer_class ELDER
 	def_trainer LI, "Li"
-	tr_mon 7, HOOTHOOT
+	tr_mon LEVEL_FROM_BADGES + 3, HOOTHOOT
 		tr_moves GUST, PECK, SING_HYPNOSIS_SPORE, GROWL
-	tr_mon 7, GASTLY
+	tr_mon LEVEL_FROM_BADGES + 3, GASTLY
 		tr_moves LICK, SING_HYPNOSIS_SPORE, POISONPOWDER_POISON_GAS, DISABLE
-	tr_mon 10, BELLSPROUT
+	tr_mon LEVEL_FROM_BADGES + 6, BELLSPROUT
 		tr_moves ROCK_THROW_VINE_WHIP, FIRE_SPIN_INFESTATION, WRAP, GROWTH_WORK_UP
 	end_trainer
 
 	def_trainer GAKU, "Gaku"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 5, NOCTOWL
 		tr_moves AIR_SLASH, HEX, SING_HYPNOSIS_SPORE, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES + 6, FLAREON
@@ -18604,6 +19026,7 @@ ElderGroup:
 	end_trainer
 
 	def_trainer MASA, "Masa"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 5, NOCTOWL
 		tr_moves AIR_SLASH, HEX, SING_HYPNOSIS_SPORE, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES + 6, JOLTEON
@@ -18613,6 +19036,7 @@ ElderGroup:
 	end_trainer
 
 	def_trainer KOJI, "Koji"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 5, NOCTOWL
 		tr_moves AIR_SLASH, HEX, SING_HYPNOSIS_SPORE, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES + 6, VAPOREON
@@ -18627,20 +19051,23 @@ SrAndJrGroup:
 
 	def_trainer_class SR_AND_JR
 	def_trainer JOANDCATH1, "Jo & Cath"
-	tr_mon 18, TEDDIURSA
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 6, TEDDIURSA
 		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, WING_ATTACK, THIEF, FAKE_TEARS_METAL_SOUND
-	tr_mon 16, JIGGLYPUFF
+	tr_mon LEVEL_FROM_BADGES + 4, JIGGLYPUFF
 		tr_moves DISARM_VOICE, DIZZY_PUNCH, SING_HYPNOSIS_SPORE, FAKE_TEARS_METAL_SOUND
 	end_trainer
 
 	def_trainer JOANDCATH2, "Jo & Cath"
-	tr_mon 16, JIGGLYPUFF
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 4, JIGGLYPUFF
 		tr_moves DISARM_VOICE, DIZZY_PUNCH, SING_HYPNOSIS_SPORE, FAKE_TEARS_METAL_SOUND
-	tr_mon 18, TEDDIURSA
+	tr_mon LEVEL_FROM_BADGES + 6, TEDDIURSA
 		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, WING_ATTACK, THIEF, FAKE_TEARS_METAL_SOUND
 	end_trainer
 
 	def_trainer IVYANDAMY1, "Ivy & Amy"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 2, FLAAFFY
 		tr_moves THUNDERBOLT, POWER_GEM, MUD_SLAP_TWIN_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES + 0, GLOOM
@@ -18648,6 +19075,7 @@ SrAndJrGroup:
 	end_trainer
 
 	def_trainer IVYANDAMY2, "Ivy & Amy"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 0, GLOOM
 		tr_moves GIGA_DRAIN_PARABOLIC_CHARGE, ACID, DRAGON_PULSE_POLLEN_PUFF, SLEEP_POWDER
 	tr_mon LEVEL_FROM_BADGES + 2, FLAAFFY
@@ -18674,24 +19102,26 @@ CoupleGroup:
 
 	def_trainer_class COUPLE
 	def_trainer GAILANDELI1, "Gail & Eli"
-	tr_mon 13, SANDSHREW, MALE
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 1, SANDSHREW, MALE
 		tr_moves DOUBLE_SLAP_PIN_MISSILE, RAPID_SPIN, POISON_STING, ROLLOUT
-	tr_mon 15, MARILL, MALE
+	tr_mon LEVEL_FROM_BADGES + 3, MARILL, MALE
 		tr_moves BUBBLE_BEAM, WING_ATTACK, AQUA_JET, CHARM
-	tr_mon 15, PIKACHU, FEMALE
+	tr_mon LEVEL_FROM_BADGES + 3, PIKACHU, FEMALE
 		tr_moves DOUBLE_KICK, THUNDERSHOCK, QUICK_ATTACK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 13, POLIWAG, FEMALE
+	tr_mon LEVEL_FROM_BADGES + 1, POLIWAG, FEMALE
 		tr_moves DOUBLE_SLAP_PIN_MISSILE, AQUA_JET, WATER_GUN, SING_HYPNOSIS_SPORE
 	end_trainer
 
 	def_trainer GAILANDELI2, "Gail & Eli"
-	tr_mon 15, PIKACHU, FEMALE
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 3, PIKACHU, FEMALE
 		tr_moves DOUBLE_KICK, THUNDERSHOCK, QUICK_ATTACK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
-	tr_mon 13, POLIWAG, FEMALE
+	tr_mon LEVEL_FROM_BADGES + 1, POLIWAG, FEMALE
 		tr_moves DOUBLE_SLAP_PIN_MISSILE, AQUA_JET, WATER_GUN, SING_HYPNOSIS_SPORE
-	tr_mon 13, SANDSHREW, MALE
+	tr_mon LEVEL_FROM_BADGES + 1, SANDSHREW, MALE
 		tr_moves DOUBLE_SLAP_PIN_MISSILE, RAPID_SPIN, POISON_STING, ROLLOUT
-	tr_mon 15, MARILL, MALE
+	tr_mon LEVEL_FROM_BADGES + 3, MARILL, MALE
 		tr_moves BUBBLE_BEAM, WING_ATTACK, AQUA_JET, CHARM
 	end_trainer
 
@@ -18724,6 +19154,7 @@ CoupleGroup:
 	end_trainer
 
 	def_trainer MOEANDLULU1, "Moe & Lulu"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, GLOOM, MALE
 		tr_moves SLUDGE_BOMB, ENERGY_BALL, EARTH_POWER, SLEEP_POWDER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, WEEPINBELL, FEMALE
@@ -18731,6 +19162,7 @@ CoupleGroup:
 	end_trainer
 
 	def_trainer MOEANDLULU2, "Moe & Lulu"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, WEEPINBELL, FEMALE
 		tr_moves POWER_WHIP_WOOD_HAMMER, POISON_JAB, SLEEP_POWDER, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, GLOOM, MALE
@@ -18738,6 +19170,7 @@ CoupleGroup:
 	end_trainer
 
 	def_trainer VICANDTARA1, "Vic & Tara"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, MAGMAR, MALE
 		tr_moves FLAMETHROWER, FOCUS_BLAST, PSYCHIC_M, WILL_O_WISP
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, SUNKERN, FEMALE
@@ -18745,6 +19178,7 @@ CoupleGroup:
 	end_trainer
 
 	def_trainer VICANDTARA2, "Vic & Tara"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, SUNKERN, FEMALE
 		tr_moves ENERGY_BALL, EARTH_POWER, SLUDGE_BOMB, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, MAGMAR, MALE
@@ -18752,6 +19186,7 @@ CoupleGroup:
 	end_trainer
 
 	def_trainer TIMANDSUE1, "Tim & Sue"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW - 2, KADABRA, MALE
 		tr_moves PSYCHIC_M, DAZZLINGLEAM, ENERGY_BALL, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, GOLDUCK, FEMALE
@@ -18759,6 +19194,7 @@ CoupleGroup:
 	end_trainer
 
 	def_trainer TIMANDSUE2, "Tim & Sue"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, GOLDUCK, FEMALE
 		tr_moves HYDRO_PUMP_ARMOR_CANNON, PSYCHIC_M, FOCUS_BLAST, NASTY_PLOT
 	tr_mon LEVEL_FROM_BADGES_SLOW - 2, KADABRA, MALE
@@ -18766,6 +19202,7 @@ CoupleGroup:
 	end_trainer
 
 	def_trainer JOEANDJO1, "Joe & Jo"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, ALAKAZAM, MALE
 		tr_moves PSYCHIC_M, FOCUS_BLAST, SHADOW_BALL, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, BUTTERFREE, FEMALE
@@ -18773,6 +19210,7 @@ CoupleGroup:
 	end_trainer
 
 	def_trainer JOEANDJO2, "Joe & Jo"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, BUTTERFREE, FEMALE
 		tr_moves PSYCHIC_M, BUG_BUZZ, SLEEP_POWDER, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, ALAKAZAM, MALE
@@ -18799,6 +19237,7 @@ GentlemanGroup:
 
 	def_trainer_class GENTLEMAN
 	def_trainer PRESTON, "Preston"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 2, GROWLITHE
 		tr_moves BODY_SLAM, FIRE_SPIN_INFESTATION, DOUBLE_KICK, GROWL
 	tr_mon LEVEL_FROM_BADGES + 2, SKARMORY
@@ -18806,11 +19245,13 @@ GentlemanGroup:
 	end_trainer
 
 	def_trainer EDWARD, "Edward"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, PERSIAN
 		tr_moves HYPER_VOICE, POWER_GEM, THUNDERBOLT, NASTY_PLOT
 	end_trainer
 
 	def_trainer GREGORY, "Gregory"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, PIKACHU
 		tr_moves WILD_CHARGE, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FLASH_CANNON, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, FLAAFFY
@@ -18820,11 +19261,13 @@ GentlemanGroup:
 	end_trainer
 
 	def_trainer ALFRED, "Alfred"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 6, NOCTOWL
 		tr_moves ACID, HEX, SING_HYPNOSIS_SPORE, CALM_MIND
 	end_trainer
 
 	def_trainer MILTON, "Milton"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, GROWLITHE
 		tr_moves FLARE_BLITZ_WAVE_CRASH, DOUBLE_EDGE, WILD_CHARGE, CURSE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, ARCANINE
@@ -18832,6 +19275,7 @@ GentlemanGroup:
 	end_trainer
 
 	def_trainer CAMUS, "Camus"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, SKARMORY
 		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FOUL_PLAY, SWORDS_DANCE, ROOST
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, ARCANINE
@@ -18841,6 +19285,7 @@ GentlemanGroup:
 	end_trainer
 
 	def_trainer GEOFFREY, "Geoffrey"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, MEOWTH
 		tr_moves DOUBLE_EDGE, IRON_TAIL, OCTAZOOKA_MIRROR_SHOT, SING_HYPNOSIS_SPORE
 	end_trainer
@@ -18851,6 +19296,7 @@ RichBoyGroup:
 
 	def_trainer_class RICH_BOY
 	def_trainer WINSTON, "Winston"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 4, PIDGEOT
 		tr_moves AIR_SLASH, FOCUS_BLAST, ROOST, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW - 6, FURRET
@@ -18860,6 +19306,7 @@ RichBoyGroup:
 	end_trainer
 
 	def_trainer GERALD, "Gerald"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, AZUMARILL @ NUGGET
 		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, FOCUS_BLAST, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, BLISSEY @ NUGGET
@@ -18886,6 +19333,7 @@ endc
 	end_trainer
 
 	def_trainer TOBIN, "Tobin"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, MAGMAR
 		tr_moves FLAMETHROWER, FOCUS_BLAST, PSYCHIC_M, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, GOLEM
@@ -18900,6 +19348,7 @@ LadyGroup:
 
 	def_trainer_class LADY
 	def_trainer JESSICA, "Jessica"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, BLISSEY @ NUGGET
 		tr_moves ICE_BEAM, FOCUS_BLAST, SING_HYPNOSIS_SPORE, FRESH_SNACK_RECOVER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, FURRET @ NUGGET
@@ -18912,20 +19361,23 @@ BreederGroup:
 
 	def_trainer_class BREEDER
 	def_trainer JULIE, "Julie"
-	tr_mon 7, PICHU @ EVIOLITE
-	tr_mon 10, DITTO @ METAL_POWDER
-	tr_mon 8, TOGEPI @ EVIOLITE
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES - 5, PICHU @ EVIOLITE
+	tr_mon LEVEL_FROM_BADGES - 2, DITTO @ METAL_POWDER
+	tr_mon LEVEL_FROM_BADGES - 4, TOGEPI @ EVIOLITE
 	end_trainer
 
 	def_trainer THERESA, "Theresa"
-	tr_mon 15, MAGBY @ EVIOLITE, FEMALE
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 3, MAGBY @ EVIOLITE, FEMALE
 		tr_moves FIRE_SPIN_INFESTATION, FEINT_ATTACK, EMBER, POISONPOWDER_POISON_GAS
-	tr_mon 16, ELEKID @ EVIOLITE, FEMALE
+	tr_mon LEVEL_FROM_BADGES + 4, ELEKID @ EVIOLITE, FEMALE
 		tr_extra SHINY
 		tr_moves SHOCKWAVE, LOW_KICK, QUICK_ATTACK, BULK_UP
 	end_trainer
 
 	def_trainer JODY, "Jody"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES - 1, TYROGUE @ EVIOLITE
 		tr_moves EARTHQUAKE, ROCK_SMASH, BULK_UP, TOXIC
 	tr_mon LEVEL_FROM_BADGES + 0, MUNCHLAX @ EVIOLITE
@@ -18935,11 +19387,12 @@ BreederGroup:
 	end_trainer
 
 	def_trainer CARLENE, "Carlene"
-	tr_mon LEVEL_FROM_BADGES_SLOW + 5, SMEARGLE @ WISE_GLASSES, FEMALE
+	tr_min_badges 9
+	tr_mon LEVEL_FROM_BADGES_SLOW + 6, SMEARGLE @ WISE_GLASSES, FEMALE
 		tr_moves HYPER_VOICE, PSYCHIC_M, SING_HYPNOSIS_SPORE, NASTY_PLOT
-	tr_mon LEVEL_FROM_BADGES_SLOW + 5, SMEARGLE @ MUSCLE_BAND, FEMALE
+	tr_mon LEVEL_FROM_BADGES_SLOW + 6, SMEARGLE @ MUSCLE_BAND, FEMALE
 		tr_moves EARTHQUAKE, BODY_SLAM, SING_HYPNOSIS_SPORE, SWORDS_DANCE
-	tr_mon LEVEL_FROM_BADGES_SLOW + 9, DITTO @ METAL_POWDER, FEMALE
+	tr_mon LEVEL_FROM_BADGES_SLOW + 10, DITTO @ METAL_POWDER, FEMALE
 		tr_extra SHINY
 		tr_moves METRO_TRANSFORM
 	end_trainer
@@ -18969,6 +19422,7 @@ BakerGroup:
 
 	def_trainer_class BAKER
 	def_trainer CHELSIE, "Chelsie"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 2, MILTANK
 		tr_moves DIZZY_PUNCH, ROLLOUT, FRESH_SNACK_RECOVER, GROWTH_WORK_UP
 if DEF(FAITHFUL)
@@ -18981,6 +19435,7 @@ endc
 	end_trainer
 
 	def_trainer SHARYN, "Sharyn"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 4, MILTANK
 		tr_moves EARTHQUAKE, RETURN, FRESH_SNACK_RECOVER, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 4, TAUROS
@@ -18988,6 +19443,7 @@ endc
 	end_trainer
 
 	def_trainer MARGARET, "Margaret"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, CHANSEY
 		tr_moves HYPER_VOICE, ICE_BEAM, SING_HYPNOSIS_SPORE, FRESH_SNACK_RECOVER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, MILTANK
@@ -18995,6 +19451,7 @@ endc
 	end_trainer
 
 	def_trainer OLGA, "Olga"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, TEDDIURSA
 		tr_moves EARTHQUAKE, RETURN, PLAY_ROUGH, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, URSARING
@@ -19098,6 +19555,7 @@ SailorGroup:
 	end_trainer
 
 	def_trainer EUGENE, "Eugene"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 1, POLIWHIRL
 		tr_moves DOUBLE_SLAP_PIN_MISSILE, BODY_SLAM, AQUA_JET, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES + 1, RATICATE
@@ -19107,11 +19565,13 @@ SailorGroup:
 	end_trainer
 
 	def_trainer TERRELL, "Terrell"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 4, POLIWHIRL
 		tr_moves DOUBLE_SLAP_PIN_MISSILE, BUBBLE_BEAM, BODY_SLAM, SING_HYPNOSIS_SPORE
 	end_trainer
 
 	def_trainer KENT, "Kent"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 2, KRABBY
 		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, DIG_PHANTOM_FORCE_DIVE, AQUA_JET, DEFENSE_CURL_WITHDRAW_HARDEN
 	tr_mon LEVEL_FROM_BADGES + 4, KRABBY
@@ -19119,6 +19579,7 @@ SailorGroup:
 	end_trainer
 
 	def_trainer ERNEST, "Roberto" ; MISMATCH
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 2, MACHOP
 		tr_moves LOW_KICK, KNOCK_OFF, ROCK_THROW_VINE_WHIP, RAGE
 	tr_mon LEVEL_FROM_BADGES + 2, MACHOP
@@ -19128,6 +19589,7 @@ SailorGroup:
 	end_trainer
 
 	def_trainer JEFF, "Jeff"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 4, RATICATE
 		tr_moves DOUBLE_EDGE, WILD_CHARGE, EXTREMESPEED, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 4, RATICATE
@@ -19135,6 +19597,7 @@ SailorGroup:
 	end_trainer
 
 	def_trainer GARRETT, "Garrett"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 2, POLIWRATH
 		tr_moves CLOSE_COMBAT, WATERFALL, SING_HYPNOSIS_SPORE, BULK_UP
 	tr_mon LEVEL_FROM_BADGES_SLOW - 2, KINGLER
@@ -19142,6 +19605,7 @@ SailorGroup:
 	end_trainer
 
 	def_trainer KENNETH, "Kenneth"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 6, MACHOP
 		tr_moves CLOSE_COMBAT, EARTHQUAKE, ICE_PUNCH_ICE_FANG, BULK_UP
 	tr_mon LEVEL_FROM_BADGES_SLOW - 5, MACHOKE
@@ -19153,6 +19617,7 @@ SailorGroup:
 	end_trainer
 
 	def_trainer STANLY, "Stanley" ; MISMATCH
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 5, MACHOP
 		tr_moves CLOSE_COMBAT, EARTHQUAKE, ICE_PUNCH_ICE_FANG, BULK_UP
 	tr_mon LEVEL_FROM_BADGES_SLOW - 2, MACHOKE
@@ -19162,11 +19627,13 @@ SailorGroup:
 	end_trainer
 
 	def_trainer HARRY, "Harry"
+	tr_min_badges 3
 	tr_mon LEVEL_FROM_BADGES + 4, WOOPER
 		tr_moves HEADBUTT, FLAME_CHARGE_ESPER_WING, MUD_SLAP_TWIN_BEAM, FRESH_SNACK_RECOVER
 	end_trainer
 
 	def_trainer PARKER, "Parker"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, HORSEA
 		tr_moves SURF, ICE_BEAM, FLASH_CANNON, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, SEADRA
@@ -19174,6 +19641,7 @@ SailorGroup:
 	end_trainer
 
 	def_trainer EDDIE, "Eddie"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, AZUMARILL
 		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, FOCUS_BLAST, SING_HYPNOSIS_SPORE
 	end_trainer
@@ -19191,6 +19659,7 @@ SwimmerMGroup:
 
 	def_trainer_class SWIMMERM
 	def_trainer HAROLD, "Harold"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, REMORAID
 		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, FLAMETHROWER, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, SEADRA
@@ -19200,6 +19669,7 @@ SwimmerMGroup:
 	end_trainer
 
 	def_trainer SIMON, "Simon"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 1, TENTACOOL
 		tr_moves BUBBLE_BEAM, ACID, FIRE_SPIN_INFESTATION, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	tr_mon LEVEL_FROM_BADGES + 1, TENTACOOL
@@ -19207,6 +19677,7 @@ SwimmerMGroup:
 	end_trainer
 
 	def_trainer RANDALL, "Randall"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES - 1, SHELLDER
 		tr_moves ICICLE_SPEAR, BUBBLE_BEAM, TACKLE_SCRATCH, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	tr_mon LEVEL_FROM_BADGES + 1, WARTORTLE
@@ -19216,6 +19687,7 @@ SwimmerMGroup:
 	end_trainer
 
 	def_trainer CHARLIE, "Charlie"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 1, SHELLDER
 		tr_moves ICICLE_SPEAR, BUBBLE_BEAM, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	tr_mon LEVEL_FROM_BADGES - 1, TENTACOOL
@@ -19225,6 +19697,7 @@ SwimmerMGroup:
 	end_trainer
 
 	def_trainer GEORGE, "George"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES - 2, TENTACOOL
 		tr_moves WATER_PULSE, ACID, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, TOXIC_SPIKES
 	tr_mon LEVEL_FROM_BADGES - 1, TENTACOOL
@@ -19238,11 +19711,13 @@ SwimmerMGroup:
 	end_trainer
 
 	def_trainer BERKE, "Berke"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 3, QWILFISH
 		tr_moves BUG_BITE, POISON_FANG, FELL_STINGER, PAIN_SPLIT
 	end_trainer
 
 	def_trainer KIRK, "Kirk"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 1, GYARADOS
 		tr_moves WATERFALL, BITE, WRAP, LEER
 	tr_mon LEVEL_FROM_BADGES + 1, GYARADOS
@@ -19250,6 +19725,7 @@ SwimmerMGroup:
 	end_trainer
 
 	def_trainer MATHEW, "Mathew"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 3, KRABBY
 		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, ROCK_SMASH, AQUA_JET, LEER
 	end_trainer
@@ -19264,6 +19740,7 @@ SwimmerMGroup:
 	end_trainer
 
 	def_trainer JEROME, "Jerome"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, SEADRA
 		tr_moves SURF, ICE_BEAM, FLASH_CANNON, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, DRAGALGE
@@ -19275,6 +19752,7 @@ SwimmerMGroup:
 	end_trainer
 
 	def_trainer TUCKER, "Tucker"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, SHELLDER
 		tr_moves WATERFALL, DOUBLE_EDGE, ICICLE_SPEAR, SHELL_SMASH
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, CLOYSTER
@@ -19291,11 +19769,13 @@ SwimmerMGroup:
 	end_trainer
 
 	def_trainer CAMERON, "Frankie" ; MISMATCH
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, AZUMARILL
 		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, FOCUS_BLAST, SING_HYPNOSIS_SPORE
 	end_trainer
 
 	def_trainer SETH, "Tyson" ; MISMATCH
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, QUAGSIRE
 		tr_moves EARTHQUAKE, AQUA_TAIL, FRESH_SNACK_RECOVER, CURSE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, OCTILLERY
@@ -19323,6 +19803,7 @@ SwimmerMGroup:
 	end_trainer
 
 	def_trainer LEWIS, "Lewis"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES - 2, STARYU
 		tr_moves BUBBLE_BEAM, PSYBEAM, SWIFT, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES + 1, STARMIE
@@ -19361,12 +19842,14 @@ SwimmerMGroup:
 	end_trainer
 
 	def_trainer ROMEO, "Romeo"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, AZUMARILL, MALE
 		tr_extra HUGE_POWER, ATK_UP_SATK_DOWN
 		tr_moves HYDRO_PUMP_ARMOR_CANNON, ICE_BEAM, FOCUS_BLAST, SING_HYPNOSIS_SPORE
 	end_trainer
 
 	def_trainer MALCOLM, "Malcolm"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, CLOYSTER
 		tr_moves ICE_BEAM, WATERFALL, ICE_SHARD_BULLET_PUNCH, SHELL_SMASH
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, DEWGONG
@@ -19378,6 +19861,7 @@ SwimmerMGroup:
 	end_trainer
 
 	def_trainer ARMAND, "Armand"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, KINGLER
 		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CLOSE_COMBAT, ROCK_SLIDE, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, CLOYSTER
@@ -19390,6 +19874,7 @@ SwimmerMGroup:
 	end_trainer
 
 	def_trainer SWIMMERM_LUIS, "Luis"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, SEADRA
 		tr_moves SURF, ICE_BEAM, FLASH_CANNON, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW - 2, QUAGSIRE
@@ -19397,6 +19882,7 @@ SwimmerMGroup:
 	end_trainer
 
 	def_trainer ELMO, "Elmo"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, POLIWHIRL
 		tr_moves WATERFALL, EARTHQUAKE, ICE_PUNCH_ICE_FANG, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 2, TENTACRUEL
@@ -19404,6 +19890,7 @@ SwimmerMGroup:
 	end_trainer
 
 	def_trainer DUANE, "Duane"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, KINGLER
 		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, CLOSE_COMBAT, ROCK_SLIDE, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, KABUTOPS
@@ -19411,6 +19898,7 @@ SwimmerMGroup:
 	end_trainer
 
 	def_trainer ESTEBAN, "Esteban"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, GOLDUCK
 		tr_moves HYDRO_PUMP_ARMOR_CANNON, PSYCHIC_M, FOCUS_BLAST, NASTY_PLOT
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, POLIWRATH
@@ -19439,11 +19927,13 @@ SwimmerFGroup:
 
 	def_trainer_class SWIMMERF
 	def_trainer ELAINE, "Elaine"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 1, STARYU
 		tr_moves BUBBLE_BEAM, PSYBEAM, SWIFT, SING_HYPNOSIS_SPORE
 	end_trainer
 
 	def_trainer PAULA, "Paula"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 1, STARYU
 		tr_moves BUBBLE_BEAM, PSYBEAM, SWIFT, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES + 1, SHELLDER
@@ -19451,6 +19941,7 @@ SwimmerFGroup:
 	end_trainer
 
 	def_trainer KAYLEE, "Kaylee"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES - 1, GOLDEEN
 		tr_moves FURY_STRIKES_COMET_PUNCH_FURY_ATTACK, DIG_PHANTOM_FORCE_DIVE, PECK, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	tr_mon LEVEL_FROM_BADGES + 1, GOLDEEN
@@ -19460,6 +19951,7 @@ SwimmerFGroup:
 	end_trainer
 
 	def_trainer SUSIE, "Susie"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 0, PSYDUCK
 		tr_moves WATER_PULSE, ZEN_HEADBUTT, FLAME_CHARGE_ESPER_WING, TAUNT
 	tr_mon LEVEL_FROM_BADGES + 2, GOLDEEN
@@ -19467,11 +19959,13 @@ SwimmerFGroup:
 	end_trainer
 
 	def_trainer DENISE, "Denise"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 2, SEEL
 		tr_moves AURORA_BEAM, SIGNAL_BEAM, WATER_GUN, ENCORE
 	end_trainer
 
 	def_trainer KARA, "Kara"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 1, STARYU
 		tr_moves BUBBLE_BEAM, PSYBEAM, SWIFT, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES + 1, STARMIE
@@ -19479,6 +19973,7 @@ SwimmerFGroup:
 	end_trainer
 
 	def_trainer WENDY, "Wendy"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 1, HORSEA
 		tr_moves WATER_GUN, SMOKESCREEN_FLASH, LEER, BUBBLE_BEAM
 	tr_mon LEVEL_FROM_BADGES + 1, HORSEA
@@ -19491,11 +19986,13 @@ SwimmerFGroup:
 	end_trainer
 
 	def_trainer DAWN, "Debbie" ; MISMATCH
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, AZUMARILL
 		tr_moves SURF, ICE_BEAM, FOCUS_BLAST, SING_HYPNOSIS_SPORE
 	end_trainer
 
 	def_trainer NICOLE, "Nicole"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, MARILL
 		tr_moves SURF, ICE_BEAM, SING_HYPNOSIS_SPORE, LIGHT_SCREEN
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, MARILL
@@ -19505,6 +20002,7 @@ SwimmerFGroup:
 	end_trainer
 
 	def_trainer LORI, "Lori"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, STARMIE
 		tr_moves SURF, PSYCHIC_M, FOCUS_BLAST, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, STARMIE
@@ -19514,6 +20012,7 @@ SwimmerFGroup:
 	end_trainer
 
 	def_trainer NIKKI, "Nikki"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, SEEL
 		tr_moves AQUA_TAIL, ICE_BEAM, AQUA_JET, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, SEEL
@@ -19525,11 +20024,13 @@ SwimmerFGroup:
 	end_trainer
 
 	def_trainer DIANA, "Diana"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, GOLDUCK
 		tr_moves HYDRO_PUMP_ARMOR_CANNON, PSYCHIC_M, FOCUS_BLAST, NASTY_PLOT
 	end_trainer
 
 	def_trainer BRIANA, "Briana"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, SEAKING
 		tr_moves FLARE_BLITZ_WAVE_CRASH, DOUBLE_EDGE, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, LAPRAS
@@ -19537,6 +20038,7 @@ SwimmerFGroup:
 	end_trainer
 
 	def_trainer VIOLA, "Viola"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, CLOYSTER
 		tr_moves ICE_BEAM, WATERFALL, ICE_SHARD_BULLET_PUNCH, SHELL_SMASH
 	end_trainer
@@ -19608,6 +20110,7 @@ SwimmerFGroup:
 	end_trainer
 
 	def_trainer MAYU, "Mayu"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, CORSOLA
 		tr_moves POWER_GEM, HYDRO_PUMP_ARMOR_CANNON, CALM_MIND, FRESH_SNACK_RECOVER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, CORSOLA
@@ -19617,6 +20120,7 @@ SwimmerFGroup:
 	end_trainer
 
 	def_trainer LEONA, "Leona"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, POLITOED @ DAMP_ROCK
 		tr_moves RAIN_DANCE, SURF, ENERGY_BALL, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, GOLDUCK
@@ -19626,6 +20130,7 @@ SwimmerFGroup:
 	end_trainer
 
 	def_trainer CHELAN, "Chelan"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, ARAQUANID
 		tr_moves MEAN_LOOK_SPIDER_WEB, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, LEECH_LIFE_HORN_LEECH_BITTER_BLADE, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, AZUMARILL
@@ -19633,11 +20138,13 @@ SwimmerFGroup:
 	end_trainer
 
 	def_trainer KENDRA, "Kendra"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, SLOWKING
 		tr_moves SURF, PSYCHIC_M, NASTY_PLOT, FRESH_SNACK_RECOVER
 	end_trainer
 
 	def_trainer WODA, "Woda"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 7, CORSOLA
 		tr_moves SPIKES, POWER_GEM, HYDRO_PUMP_ARMOR_CANNON, FRESH_SNACK_RECOVER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 7, MANTINE
@@ -19674,6 +20181,7 @@ BurglarGroup:
 
 	def_trainer_class BURGLAR
 	def_trainer DUNCAN, "Duncan"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 2, KOFFING
 		tr_moves SLUDGE_BOMB, RAGE, FIRE_SPIN_INFESTATION, WILL_O_WISP
 	tr_mon LEVEL_FROM_BADGES + 3, MAGMAR
@@ -19683,6 +20191,7 @@ BurglarGroup:
 	end_trainer
 
 	def_trainer ORSON, "Orson"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 4, GROWLITHE
 		tr_moves FLAMETHROWER, THRASH, PSYCHO_CUT, AGILITY_ROCK_POLISH
 	tr_mon LEVEL_FROM_BADGES + 2, WEEZING
@@ -19690,6 +20199,7 @@ BurglarGroup:
 	end_trainer
 
 	def_trainer COREY, "Corey"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 6, KOFFING, MALE
 		tr_moves SLUDGE_BOMB, FLAMETHROWER, THUNDERBOLT, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW - 4, WEEZING, MALE
@@ -19701,6 +20211,7 @@ BurglarGroup:
 	end_trainer
 
 	def_trainer PETE, "Pete"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, CHARMELEON
 		tr_moves FLARE_BLITZ_WAVE_CRASH, ROCK_SLIDE, IRON_TAIL, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, MAGMAR
@@ -19708,6 +20219,7 @@ BurglarGroup:
 	end_trainer
 
 	def_trainer LOUIS, "Louis"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, ARCANINE
 		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, RAPIDASH
@@ -19729,6 +20241,7 @@ PIGroup:
 
 	def_trainer_class PI
 	def_trainer LOOKER, "Looker"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 2, ARCANINE
 		tr_moves FLARE_BLITZ_WAVE_CRASH, CLOSE_COMBAT, WILD_CHARGE, DRAGON_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 2, ELECTABUZZ
@@ -19743,21 +20256,25 @@ ScientistGroup:
 
 	def_trainer_class SCIENTIST
 	def_trainer LOWELL, "Lowell"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, ARCANINE
 		tr_moves FLARE_BLITZ_WAVE_CRASH, DOUBLE_EDGE, CLOSE_COMBAT, DRAGON_DANCE
 	end_trainer
 
 	def_trainer DENNETT, "Dennett"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, NINETALES
 		tr_moves FLAMETHROWER, HEX, SING_HYPNOSIS_SPORE, NASTY_PLOT
 	end_trainer
 
 	def_trainer LINDEN, "Linden"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, MAGMAR
 		tr_moves FLAMETHROWER, FOCUS_BLAST, PSYCHIC_M, TOXIC
 	end_trainer
 
 	def_trainer OSKAR, "Oskar"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, PORYGON2
 		tr_moves TRI_ATTACK, ICE_BEAM, THUNDERBOLT, FRESH_SNACK_RECOVER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, NINETALES
@@ -19767,6 +20284,7 @@ ScientistGroup:
 	end_trainer
 
 	def_trainer BRAYDON, "Braydon"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, MAGNETON
 		tr_moves THUNDERBOLT, FLASH_CANNON, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, MAGNEZONE
@@ -19785,6 +20303,7 @@ ScientistGroup:
 	end_trainer
 
 	def_trainer DEXTER, "Dexter"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, MAGNETON @ LIGHT_CLAY
 		tr_moves LIGHT_SCREEN, REFLECT, THUNDERBOLT, FLASH_CANNON
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, PORYGON_Z
@@ -19794,6 +20313,7 @@ ScientistGroup:
 	end_trainer
 
 	def_trainer JOSEPH, "Joseph"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, DITTO
 		tr_moves METRO_TRANSFORM
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, GOLDUCK
@@ -19803,6 +20323,7 @@ ScientistGroup:
 	end_trainer
 
 	def_trainer NIGEL, "Nigel"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, ELECTABUZZ
 		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ICE_PUNCH_ICE_FANG, BULK_UP, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, LANTURN
@@ -19810,6 +20331,7 @@ ScientistGroup:
 	end_trainer
 
 	def_trainer PIOTR, "Piotr"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, GOLDUCK
 		tr_moves HYDRO_PUMP_ARMOR_CANNON, PSYCHIC_M, FOCUS_BLAST, NASTY_PLOT
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, ALAKAZAM
@@ -19817,6 +20339,7 @@ ScientistGroup:
 	end_trainer
 
 	def_trainer SANDERS, "Sanders"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, ALAKAZAM
 		tr_moves PSYCHIC_M, FOCUS_BLAST, SHADOW_BALL, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, LAPRAS
@@ -19830,6 +20353,7 @@ RocketScientistGroup:
 
 	def_trainer_class ROCKET_SCIENTIST
 	def_trainer ROSS, "Ross"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 2, KOFFING, MALE
 		tr_moves FLAMETHROWER, THUNDERBOLT, VENOSHOCK, TOXIC
 	tr_mon LEVEL_FROM_BADGES + 2, GRIMER, MALE | ALOLAN_FORM
@@ -19837,6 +20361,7 @@ RocketScientistGroup:
 	end_trainer
 
 	def_trainer MITCH, "Mitch"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 1, DITTO
 		tr_moves METRO_TRANSFORM
 	tr_mon LEVEL_FROM_BADGES + 1, PORYGON
@@ -19844,6 +20369,7 @@ RocketScientistGroup:
 	end_trainer
 
 	def_trainer JED, "Jed"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 1, MAGNEMITE
 		tr_moves THUNDERBOLT, FLASH_CANNON, SIGNAL_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES + 2, MAGNETON
@@ -19853,6 +20379,7 @@ RocketScientistGroup:
 	end_trainer
 
 	def_trainer MARC, "Garrett" ; MISMATCH
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 3, MAGNETON
 		tr_moves THUNDERBOLT, FLASH_CANNON, SIGNAL_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES + 4, MAGNEMITE
@@ -19862,6 +20389,7 @@ RocketScientistGroup:
 	end_trainer
 
 	def_trainer RICH, "Trenton" ; MISMATCH
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 3, PORYGON_Z
 		tr_moves THUNDERBOLT, FRESH_SNACK_RECOVER, TRI_ATTACK, PSYBEAM
 	end_trainer
@@ -19872,6 +20400,7 @@ BoarderGroup:
 
 	def_trainer_class BOARDER
 	def_trainer RONALD, "Ronald"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, SEEL
 		tr_moves FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, AURORA_BEAM, SIGNAL_BEAM, ENCORE
 	tr_mon LEVEL_FROM_BADGES + 7, DEWGONG
@@ -19881,6 +20410,7 @@ BoarderGroup:
 	end_trainer
 
 	def_trainer BRAD, "Brad"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 7, SWINUB
 		tr_moves EARTHQUAKE, ICICLE_CRASH, OCTAZOOKA_MIRROR_SHOT, ICE_SHARD_BULLET_PUNCH
 	tr_mon LEVEL_FROM_BADGES + 7, SWINUB
@@ -19888,6 +20418,7 @@ BoarderGroup:
 	end_trainer
 
 	def_trainer DOUGLAS, "Douglas"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 5, SHELLDER
 		tr_moves ICICLE_SPEAR, FIERY_DANCE_LUMINA_CRASH_OVERDRIVE, BITE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	tr_mon LEVEL_FROM_BADGES + 7, CLOYSTER
@@ -19897,6 +20428,7 @@ BoarderGroup:
 	end_trainer
 
 	def_trainer SHAUN, "Shaun"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, AURORUS @ ICY_ROCK
 		tr_moves HAIL, POWER_GEM, BLIZZARD, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, CLOYSTER
@@ -19906,6 +20438,7 @@ BoarderGroup:
 	end_trainer
 
 	def_trainer BRYCE, "Bryce"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, DEWGONG
 		tr_moves ICE_BEAM, SURF, POWER_WHIP_WOOD_HAMMER, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, LAPRAS
@@ -19913,6 +20446,7 @@ BoarderGroup:
 	end_trainer
 
 	def_trainer STEFAN, "Stefan"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 4, AMAURA
 		tr_moves ICE_BEAM, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, CALM_MIND, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES + 4, PILOSWINE
@@ -19922,6 +20456,7 @@ BoarderGroup:
 	end_trainer
 
 	def_trainer MAX, "Max"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 4, PILOSWINE, MALE
 		tr_moves CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, ICE_PUNCH_ICE_FANG, OCTAZOOKA_MIRROR_SHOT, ICE_SHARD_BULLET_PUNCH
 	tr_mon LEVEL_FROM_BADGES + 5, SANDSLASH, MALE | ALOLAN_FORM
@@ -19934,16 +20469,19 @@ SkierGroup:
 
 	def_trainer_class SKIER
 	def_trainer ROXANNE, "Roxanne"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 8, JYNX
 		tr_moves PSYCHIC_M, FLAMETHROWER, SING_HYPNOSIS_SPORE, NASTY_PLOT
 	end_trainer
 
 	def_trainer CLARISSA, "Clarissa"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 8, PILOSWINE
 		tr_moves EARTHQUAKE, ICE_PUNCH_ICE_FANG, OCTAZOOKA_MIRROR_SHOT, ICE_SHARD_BULLET_PUNCH
 	end_trainer
 
 	def_trainer CADY, "Cady"
+	tr_min_badges 14
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, DEWGONG @ ICY_ROCK
 		tr_moves HAIL, SURF, BLIZZARD, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, MAMOSWINE
@@ -19953,6 +20491,7 @@ SkierGroup:
 	end_trainer
 
 	def_trainer MARIA, "Maria"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, GLACEON
 		tr_moves HAIL, BLIZZARD, FLASH_CANNON, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES + 7, JYNX
@@ -19960,6 +20499,7 @@ SkierGroup:
 	end_trainer
 
 	def_trainer BECKY, "Becky"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 5, LAPRAS, FEMALE
 		tr_moves ICE_BEAM, BUG_BUZZ, ICE_SHARD_BULLET_PUNCH, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES + 6, DEWGONG, FEMALE
@@ -20004,16 +20544,19 @@ BlackbeltGroup:
 ;	end_trainer
 
 	def_trainer YOSHI, "Yoshi"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 7, "Bruce", HITMONLEE
 		tr_moves HI_JUMP_KICK, EARTHQUAKE, STONE_EDGE, BULK_UP
 	end_trainer
 
 	def_trainer LAO, "Lao"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 7, "Jackie", HITMONCHAN
 		tr_moves DRAIN_PUNCH, EARTHQUAKE, ICE_PUNCH_ICE_FANG, BULK_UP
 	end_trainer
 
 	def_trainer NOB, "Nob"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 5, MACHOP
 		tr_moves EARTHQUAKE, ROCK_SMASH, ICE_PUNCH_ICE_FANG, BULK_UP
 	tr_mon LEVEL_FROM_BADGES + 5, MACHOKE
@@ -20021,6 +20564,7 @@ BlackbeltGroup:
 	end_trainer
 
 	def_trainer LUNG, "Lung"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 3, MANKEY
 		tr_moves EARTHQUAKE, CROSS_CHOP, ACROBATICS, BULK_UP
 	tr_mon LEVEL_FROM_BADGES + 3, MANKEY
@@ -20030,6 +20574,7 @@ BlackbeltGroup:
 	end_trainer
 
 	def_trainer WAI, "Wai"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 4, MACHOKE
 		tr_moves CLOSE_COMBAT, EARTHQUAKE, STONE_EDGE, BULK_UP
 	tr_mon LEVEL_FROM_BADGES_SLOW - 2, PANGORO
@@ -20039,6 +20584,7 @@ BlackbeltGroup:
 	end_trainer
 
 	def_trainer INIGO, "Inigo"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, PANGORO
 		tr_moves CLOSE_COMBAT, HEAD_SMASH, CRUNCH, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, FALINKS
@@ -20050,6 +20596,7 @@ BlackbeltGroup:
 	end_trainer
 
 	def_trainer MANFORD, "Manford"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, POLIWRATH
 		tr_moves CLOSE_COMBAT, FLARE_BLITZ_WAVE_CRASH, SING_HYPNOSIS_SPORE, BULK_UP
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, FALINKS
@@ -20059,6 +20606,7 @@ BlackbeltGroup:
 	end_trainer
 
 	def_trainer ANDER, "Ander"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, PRIMEAPE
 		tr_moves CLOSE_COMBAT, EARTHQUAKE, ACROBATICS, BULK_UP
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, FALINKS
@@ -20070,6 +20618,7 @@ BlackbeltGroup:
 	end_trainer
 
 	def_trainer TAKEO, "Takeo"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, HITMONTOP
 		tr_moves CLOSE_COMBAT, EARTHQUAKE, STONE_EDGE, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, HERACROSS
@@ -20079,6 +20628,7 @@ BlackbeltGroup:
 	end_trainer
 
 	def_trainer RYLAN, "Rylan"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, MAGMORTAR
 		tr_moves FOCUS_BLAST, FLAMETHROWER, THUNDERBOLT, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, ARCANINE
@@ -20118,6 +20668,7 @@ BattleGirlGroup:
 	end_trainer
 
 	def_trainer NOZOMI, "Nozomi"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 4, MACHOKE
 		tr_moves CLOSE_COMBAT, EARTHQUAKE, ICE_PUNCH_ICE_FANG, BULK_UP
 	tr_mon LEVEL_FROM_BADGES + 4, MACHOKE
@@ -20127,6 +20678,7 @@ BattleGirlGroup:
 	end_trainer
 
 	def_trainer RONDA, "Ronda"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 13, HITMONCHAN
 		tr_moves DRAIN_PUNCH, EARTHQUAKE, ICE_PUNCH_ICE_FANG, BULK_UP
 	tr_mon LEVEL_FROM_BADGES_SLOW - 11, MACHAMP
@@ -20158,6 +20710,7 @@ BattleGirlGroup:
 	end_trainer
 
 	def_trainer SASHA, "Sasha"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, PRIMEAPE
 		tr_moves CLOSE_COMBAT, EARTHQUAKE, ACROBATICS, BULK_UP
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, TYPHLOSION
@@ -20178,6 +20731,7 @@ DragonTamerGroup:
 
 	def_trainer_class DRAGON_TAMER
 	def_trainer PAUL, "Paul"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 5, DRATINI
 		tr_moves AQUA_TAIL, DRAGON_PULSE_POLLEN_PUFF, IRON_TAIL, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES + 5, AXEW
@@ -20187,6 +20741,7 @@ DragonTamerGroup:
 	end_trainer
 
 	def_trainer DARIN, "Darin"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 12, DRAGONAIR
 		tr_moves THUNDER_WAVE_GLARE_STUN_SPORE, DRAGON_PULSE_POLLEN_PUFF, AQUA_TAIL, IRON_TAIL
 	tr_mon LEVEL_FROM_BADGES_SLOW - 12, KINGDRA
@@ -20196,6 +20751,7 @@ DragonTamerGroup:
 	end_trainer
 
 	def_trainer ADAM, "Adam"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 13, YANMA
 		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, PSYCHIC_M, SING_HYPNOSIS_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 12, SEADRA
@@ -20205,6 +20761,7 @@ DragonTamerGroup:
 	end_trainer
 
 	def_trainer ERICK, "Erick"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 11, DRAGONAIR
 		tr_moves DRAGON_PULSE_POLLEN_PUFF, AQUA_TAIL, ICE_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 12, SEADRA
@@ -20219,6 +20776,7 @@ endc
 	end_trainer
 
 	def_trainer KAZU, "Kazu"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 10, DRAGONAIR
 		tr_moves THUNDER_WAVE_GLARE_STUN_SPORE, OVERHEAT_LEAF_DRACO, AQUA_TAIL, FLAMETHROWER
 	tr_mon LEVEL_FROM_BADGES_SLOW - 10, DRAGONAIR
@@ -20249,6 +20807,7 @@ EngineerGroup:
 
 	def_trainer_class ENGINEER
 	def_trainer SMITH, "Smith"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, MAGNETON
 		tr_moves THUNDERBOLT, FLASH_CANNON, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, MAGNEZONE
@@ -20256,6 +20815,7 @@ EngineerGroup:
 	end_trainer
 
 	def_trainer BERNIE, "Bernie"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, MAGNEMITE
 		tr_moves THUNDERBOLT, FLASH_CANNON, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, MAGNETON
@@ -20265,6 +20825,7 @@ EngineerGroup:
 	end_trainer
 
 	def_trainer CAMDEN, "Camden"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, ELECTRODE @ LIGHT_CLAY
 		tr_moves LIGHT_SCREEN, REFLECT, THUNDERBOLT, BUG_BUZZ
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, MAGNETON
@@ -20274,6 +20835,7 @@ EngineerGroup:
 	end_trainer
 
 	def_trainer LANG, "Lang"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, ELECTRODE
 		tr_moves THUNDERBOLT, BUG_BUZZ, ENERGY_BALL, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, ELECTRODE
@@ -20281,6 +20843,7 @@ EngineerGroup:
 	end_trainer
 
 	def_trainer HUGO, "Hugo"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, MAGNETON
 		tr_moves THUNDERBOLT, FLASH_CANNON, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, STEELIX
@@ -20288,6 +20851,7 @@ EngineerGroup:
 	end_trainer
 
 	def_trainer HOWARD, "Howard"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, MAGNEZONE
 		tr_moves THUNDERBOLT, FLASH_CANNON, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, THUNDER_WAVE_GLARE_STUN_SPORE
 	end_trainer
@@ -20341,11 +20905,13 @@ TeacherFGroup:
 
 	def_trainer_class TEACHER_F
 	def_trainer COLETTE, "Colette"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, CLEFAIRY
 		tr_moves MOONBLAST, ICE_BEAM, SING_HYPNOSIS_SPORE, CALM_MIND
 	end_trainer
 
 	def_trainer HILLARY, "Hillary"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, AIPOM
 		tr_moves RETURN, ACROBATICS, IRON_TAIL, GROWTH_WORK_UP
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, ARBOLIVA
@@ -20355,6 +20921,7 @@ TeacherFGroup:
 	end_trainer
 
 	def_trainer SHIRLEY, "Shirley"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 3, WIGGLYTUFF
 		tr_moves FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST, DAZZLINGLEAM, SING_HYPNOSIS_SPORE, NASTY_PLOT
 	end_trainer
@@ -20366,6 +20933,7 @@ TeacherFGroup:
 	end_trainer
 
 	def_trainer CLARICE, "Clarice"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, FURRET
 		tr_moves DOUBLE_EDGE, AQUA_TAIL, EXTREMESPEED, BULK_UP
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, SUNFLORA
@@ -20373,6 +20941,7 @@ TeacherFGroup:
 	end_trainer
 
 	def_trainer SERENA, "Serena"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, UMBREON
 		tr_moves FOUL_PLAY, STRANGE_STEAM, SING_HYPNOSIS_SPORE, HEALINGLIGHT
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, VAPOREON
@@ -20386,6 +20955,7 @@ TeacherMGroup:
 
 	def_trainer_class TEACHER_M
 	def_trainer NOLAN, "Nolan"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, ELECTRODE
 		tr_moves THUNDERBOLT, BUG_BUZZ, ENERGY_BALL, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, MAGNEZONE
@@ -20400,11 +20970,13 @@ GuitaristMGroup:
 
 	def_trainer_class GUITARISTM
 	def_trainer CLYDE, "Clyde"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, ELECTABUZZ
 		tr_moves DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, ICE_PUNCH_ICE_FANG, BULK_UP, THUNDER_WAVE_GLARE_STUN_SPORE
 	end_trainer
 
 	def_trainer VINCENT, "Vincent"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, TOXTRICITY
 		tr_moves THUNDERBOLT, SLUDGE_BOMB, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, MAGNEMITE
@@ -20414,6 +20986,7 @@ GuitaristMGroup:
 	end_trainer
 
 	def_trainer ROGER, "Roger"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, RAICHU
 		tr_moves WILD_CHARGE, ACROBATICS, FOCUS_BLAST, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 8, ELECTABUZZ
@@ -20428,6 +21001,7 @@ GuitaristMGroup:
 	end_trainer
 
 	def_trainer BIFF, "Biff"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, SKARMORY
 		tr_moves SPIKES, ROAR_SPELLBIND, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FOUL_PLAY
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, ONIX
@@ -20449,6 +21023,7 @@ GuitaristFGroup:
 
 	def_trainer_class GUITARISTF
 	def_trainer JANET, "Janet"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, PIKACHU, FEMALE | PIKACHU_SURF_FORM
 		tr_moves WILD_CHARGE, FLASH_CANNON, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, ELECTABUZZ, FEMALE
@@ -20458,6 +21033,7 @@ GuitaristFGroup:
 	end_trainer
 
 	def_trainer MORGAN, "Morgan"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, ELECTRODE
 		tr_moves THUNDERBOLT, BUG_BUZZ, ENERGY_BALL, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, JOLTEON
@@ -20465,6 +21041,7 @@ GuitaristFGroup:
 	end_trainer
 
 	def_trainer RITSUKO, "Ritsuko"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 6, TOXTRICITY, FEMALE | TOXTRICITY_LOW_KEY_FORM
 		tr_moves THUNDERBOLT, SLUDGE_BOMB, FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR
 	tr_mon LEVEL_FROM_BADGES_SLOW + 8, JOLTEON
@@ -20472,6 +21049,7 @@ GuitaristFGroup:
 	end_trainer
 
 	def_trainer WANDA, "Wanda"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, MAGNEMITE
 		tr_moves THUNDERBOLT, FLASH_CANNON, QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, ELECTRODE
@@ -20493,6 +21071,7 @@ BikerGroup:
 
 	def_trainer_class BIKER
 	def_trainer DWAYNE, "Dwayne"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, KOFFING
 		tr_moves SLUDGE_BOMB, FLAMETHROWER, THUNDERBOLT, WILL_O_WISP
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, WEEZING
@@ -20504,11 +21083,13 @@ BikerGroup:
 	end_trainer
 
 	def_trainer HARRIS, "Harris"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, FLAREON
 		tr_moves FLARE_BLITZ_WAVE_CRASH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SING_HYPNOSIS_SPORE, GROWTH_WORK_UP
 	end_trainer
 
 	def_trainer ZEKE, "Zeke"
+	tr_min_badges 9
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, KOFFING
 		tr_moves FLAMETHROWER, THUNDERBOLT, VENOSHOCK, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, WEEZING
@@ -20516,6 +21097,7 @@ BikerGroup:
 	end_trainer
 
 	def_trainer CHARLES, "Charles"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, KOFFING
 		tr_moves FLAMETHROWER, THUNDERBOLT, VENOSHOCK, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, CHARMELEON
@@ -20525,11 +21107,13 @@ BikerGroup:
 	end_trainer
 
 	def_trainer REILLY, "Reilly"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, WEEZING
 		tr_moves FLAMETHROWER, THUNDERBOLT, VENOSHOCK, TOXIC
 	end_trainer
 
 	def_trainer JOEL, "Joel"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, MAGMAR
 		tr_moves FLAMETHROWER, FOCUS_BLAST, PSYCHIC_M, WILL_O_WISP
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, MAGMAR
@@ -20537,6 +21121,7 @@ BikerGroup:
 	end_trainer
 
 	def_trainer GLENN, "Glenn"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW - 1, KOFFING
 		tr_moves FLAMETHROWER, THUNDERBOLT, VENOSHOCK, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, MAGMAR
@@ -20546,6 +21131,7 @@ BikerGroup:
 	end_trainer
 
 	def_trainer DALE, "Dale"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, MUK @ BLACK_SLUDGE
 		tr_moves TOXIC, PROTECT, GUNK_SHOT, ROCK_SMASH
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, ARBOK
@@ -20555,6 +21141,7 @@ BikerGroup:
 	end_trainer
 
 	def_trainer JACOB, "Jacob"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, MAGMAR
 		tr_moves FLAMETHROWER, FOCUS_BLAST, SCALD, WILL_O_WISP
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, TENTACRUEL
@@ -20562,6 +21149,7 @@ BikerGroup:
 	end_trainer
 
 	def_trainer AIDEN, "Aiden"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, URSARING
 		tr_moves HEAD_SMASH, DOUBLE_EDGE, CLOSE_COMBAT, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, AZUMARILL
@@ -20569,6 +21157,7 @@ BikerGroup:
 	end_trainer
 
 	def_trainer DAN, "Dan"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, MUK
 		tr_moves GUNK_SHOT, ROCK_SLIDE, ROCK_SMASH, CURSE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 0, WEEZING
@@ -20578,6 +21167,7 @@ BikerGroup:
 	end_trainer
 
 	def_trainer TEDDY, "Teddy"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, ARBOK
 		tr_moves TOXIC, GUNK_SHOT, EARTHQUAKE, VENOSHOCK
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, MUK
@@ -20603,6 +21193,7 @@ RoughneckGroup:
 
 	def_trainer_class ROUGHNECK
 	def_trainer BRIAN, "Brian"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, TENTACRUEL
 		tr_moves HYDRO_PUMP_ARMOR_CANNON, SLUDGE_BOMB, ICE_BEAM, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, WEEZING
@@ -20612,6 +21203,7 @@ RoughneckGroup:
 	end_trainer
 
 	def_trainer THERON, "Theron"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, MUK
 		tr_moves GUNK_SHOT, ROCK_SLIDE, ROCK_SMASH, CURSE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, POLIWRATH
@@ -20619,6 +21211,7 @@ RoughneckGroup:
 	end_trainer
 
 	def_trainer MARKEY, "Markey"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, ARBOK
 		tr_moves GUNK_SHOT, EARTHQUAKE, BULK_UP, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, HOUNDOOM
@@ -20684,6 +21277,7 @@ ArtistGroup:
 
 	def_trainer_class ARTIST
 	def_trainer REINA, "Reina"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, MR__MIME
 		tr_moves DAZZLINGLEAM, PSYCHIC_M, FOCUS_BLAST, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, SUDOWOODO
@@ -20691,6 +21285,7 @@ ArtistGroup:
 	end_trainer
 
 	def_trainer ALINA, "Alina"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 7, SMEARGLE @ MIRACLE_SEED
 		tr_dvs DVS_HP_GRASS ; green
 		tr_moves FLAMETHROWER, GIGA_DRAIN_PARABOLIC_CHARGE, SOLAR_BEAM, SING_HYPNOSIS_SPORE
@@ -20716,6 +21311,7 @@ AromaLadyGroup:
 
 	def_trainer_class AROMA_LADY
 	def_trainer DAHLIA, "Dahlia"
+	tr_min_badges 11
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, VILEPLUME
 		tr_moves SLUDGE_BOMB, ENERGY_BALL, EARTH_POWER, SLEEP_POWDER
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, BELLOSSOM
@@ -21072,6 +21668,7 @@ SightseersGroup:
 
 	def_trainer_class SIGHTSEERS
 	def_trainer LIANDSU1, "Li & Su"
+	tr_min_badges 8
 	; the #mon or the Egg?
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, BLISSEY @ LEFTOVERS, FEMALE
 		tr_extra SERENE_GRACE, DEF_UP_ATK_DOWN
@@ -21088,6 +21685,7 @@ SightseersGroup:
 	end_trainer
 
 	def_trainer LIANDSU2, "Li & Su"
+	tr_min_badges 8
 	; the #mon or the Egg?
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, EXEGGUTOR @ SITRUS_BERRY, MALE
 		tr_extra HARVEST, SATK_UP_SPE_DOWN
@@ -21235,6 +21833,7 @@ CooltrainerMGroup:
 	end_trainer
 
 	def_trainer NICK, "Nick"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 6, CHARMANDER
 		tr_moves FLARE_BLITZ_WAVE_CRASH, ROCK_SLIDE, DRAGON_DANCE, WILL_O_WISP
 	tr_mon LEVEL_FROM_BADGES + 6, SQUIRTLE
@@ -21244,6 +21843,7 @@ CooltrainerMGroup:
 	end_trainer
 
 	def_trainer AARON, "Aaron"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 1, IVYSAUR
 		tr_moves SLUDGE_BOMB, ENERGY_BALL, EARTH_POWER, SLEEP_POWDER
 	tr_mon LEVEL_FROM_BADGES + 1, CHARMELEON
@@ -21253,6 +21853,7 @@ CooltrainerMGroup:
 	end_trainer
 
 	def_trainer CODY, "Cody"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 4, HORSEA
 		tr_moves SURF, ICE_BEAM, FLASH_CANNON, TOXIC
 	tr_mon LEVEL_FROM_BADGES + 5, SEADRA
@@ -21262,6 +21863,7 @@ CooltrainerMGroup:
 	end_trainer
 
 	def_trainer MIKE, "Mike"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 6, DRAGONAIR
 		tr_moves THUNDER_WAVE_GLARE_STUN_SPORE, DRAGON_PULSE_POLLEN_PUFF, AQUA_TAIL, FLAMETHROWER
 	tr_mon LEVEL_FROM_BADGES + 6, FRAXURE
@@ -21271,6 +21873,7 @@ CooltrainerMGroup:
 	end_trainer
 
 	def_trainer RYAN, "Ryan"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 3, PIDGEOT
 		tr_moves AIR_SLASH, FOCUS_BLAST, ROOST, TOXIC
 	tr_mon LEVEL_FROM_BADGES + 4, BEWEAR
@@ -21280,6 +21883,7 @@ CooltrainerMGroup:
 	end_trainer
 
 	def_trainer BLAKE, "Blake"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 12, MAGNETON
 		tr_moves THUNDERBOLT, FLASH_CANNON, SIGNAL_BEAM, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 14, QUAGSIRE
@@ -21298,6 +21902,7 @@ CooltrainerMGroup:
 	end_trainer
 
 	def_trainer SEAN, "Sean"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 3, FLAREON
 		tr_moves FLARE_BLITZ_WAVE_CRASH, CRABHAMMER_SHADOW_BONE_AQUA_CUTTER, SING_HYPNOSIS_SPORE, GROWTH_WORK_UP
 	tr_mon LEVEL_FROM_BADGES_SLOW - 3, TANGELA
@@ -21307,6 +21912,7 @@ CooltrainerMGroup:
 	end_trainer
 
 	def_trainer KEVIN, "Kevin"
+	tr_min_badges 10
 	tr_mon LEVEL_FROM_BADGES_SLOW + 1, RHYDON
 		tr_moves EARTHQUAKE, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, CLOSE_COMBAT, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, HAXORUS
@@ -21316,6 +21922,7 @@ CooltrainerMGroup:
 	end_trainer
 
 	def_trainer ALLEN, "Allen"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 4, CHARMELEON
 		tr_moves FLAMETHROWER, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, DRAGON_PULSE_POLLEN_PUFF, WILL_O_WISP
 	tr_mon LEVEL_FROM_BADGES + 3, QUAGSIRE
@@ -21325,6 +21932,7 @@ CooltrainerMGroup:
 	end_trainer
 
 	def_trainer FRENCH, "French"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, HOUNDOOM
 		tr_moves NASTY_PLOT, FLAMETHROWER, DARK_PULSE, SLUDGE_BOMB
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, SCIZOR
@@ -21343,6 +21951,7 @@ CooltrainerMGroup:
 	end_trainer
 
 	def_trainer CONNOR, "Connor"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, SCYTHER
 		tr_moves CLOSE_COMBAT, X_SCISSOR, AERIAL_ACE, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, CROCONAW
@@ -21352,6 +21961,7 @@ CooltrainerMGroup:
 	end_trainer
 
 	def_trainer KIERAN, "Kieran"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 2, HYPNO
 		tr_moves MUD_SLAP_TWIN_BEAM, FOCUS_BLAST, NASTY_PLOT, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, BEWEAR
@@ -21392,6 +22002,7 @@ CooltrainerMGroup:
 	end_trainer
 
 	def_trainer COOLTRAINERM_COREY, "Corey"
+	tr_min_badges 11
 	tr_mon LEVEL_FROM_BADGES_SLOW + 8, PIDGEOT @ QUICK_CLAW
 		tr_evs 252 Atk, 132 Spe
 		tr_moves HURRICANE, FOCUS_BLAST, PETAL_DANCE_AEROBLAST, ROOST
@@ -21413,6 +22024,7 @@ CooltrainerMGroup:
 	end_trainer
 
 	def_trainer COOLTRAINERM_RAYMOND, "Ray" ; MISMATCH
+	tr_min_badges 11
 	tr_mon LEVEL_FROM_BADGES_SLOW + 8, DONPHAN @ SOFT_SAND
 		tr_evs 192 Atk, 192 Spe
 		tr_moves EARTHQUAKE, HEAD_SMASH, ICE_PUNCH_ICE_FANG, CURSE
@@ -21434,6 +22046,7 @@ CooltrainerMGroup:
 	end_trainer
 
 	def_trainer FERGUS, "Fergus"
+	tr_min_badges 11
 	tr_mon LEVEL_FROM_BADGES_SLOW + 8, GYARADOS @ KINGS_ROCK
 		tr_evs 132 SAt, 252 Spe
 		tr_moves AQUA_TAIL, EARTHQUAKE, ICE_PUNCH_ICE_FANG, DRAGON_DANCE
@@ -21455,6 +22068,7 @@ CooltrainerMGroup:
 	end_trainer
 
 	def_trainer DARIC, "Daric"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW + 3, SLOWKING
 		tr_moves TRICK_ROOM, SURF, PSYCHIC_M, NASTY_PLOT
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, PORYGON_Z
@@ -21599,6 +22213,7 @@ endc
 	end_trainer
 
 	def_trainer GWEN, "Gwen"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 6, EEVEE
 		tr_moves RETURN, EARTH_POWER, HEALINGLIGHT, TOXIC
 	tr_mon LEVEL_FROM_BADGES + 2, FLAREON
@@ -21610,6 +22225,7 @@ endc
 	end_trainer
 
 	def_trainer LOIS, "Lois"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 1, NINETALES @ HEAT_ROCK
 		tr_moves SUNNY_DAY, FLAMETHROWER, SOLAR_BEAM, NASTY_PLOT
 	tr_mon LEVEL_FROM_BADGES + 1, DOLLIV
@@ -21619,6 +22235,7 @@ endc
 	end_trainer
 
 	def_trainer FRAN, "Fran"
+	tr_min_badges 7
 if DEF(FAITHFUL)
 	tr_mon LEVEL_FROM_BADGES + 7, SEADRA
 		tr_moves SURF, ICE_BEAM, FLASH_CANNON, TOXIC
@@ -21629,6 +22246,7 @@ endc
 	end_trainer
 
 	def_trainer LOLA, "Lola"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 4, DRATINI
 		tr_moves THUNDER_WAVE_GLARE_STUN_SPORE, AQUA_TAIL, DRAGON_PULSE_POLLEN_PUFF, IRON_TAIL
 	tr_mon LEVEL_FROM_BADGES + 4, ALTARIA
@@ -21638,24 +22256,27 @@ endc
 	end_trainer
 
 	def_trainer KATE, "Kate"
-	tr_mon 26, SHELLDER
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 14, SHELLDER
 		tr_moves WATERFALL, ROCK_BLAST, ICICLE_SPEAR, CURSE
-	tr_mon 26, SEEL
+	tr_mon LEVEL_FROM_BADGES + 14, SEEL
 		tr_moves TOXIC, SURF, ICE_BEAM, IRON_TAIL
-	tr_mon 28, CLOYSTER
+	tr_mon LEVEL_FROM_BADGES + 16, CLOYSTER
 		tr_moves SHELL_SMASH, ICE_BEAM, WATERFALL, ROCK_BLAST
 	end_trainer
 
 	def_trainer IRENE, "Irene"
-	tr_mon 22, GOLDEEN
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 10, GOLDEEN
 		tr_moves WATERFALL, RETURN, POISON_JAB, SWORDS_DANCE
-	tr_mon 22, CHINCHOU
+	tr_mon LEVEL_FROM_BADGES + 10, CHINCHOU
 		tr_moves THUNDER_WAVE_GLARE_STUN_SPORE, THUNDERBOLT, SURF, ICE_BEAM
-	tr_mon 24, SEAKING
+	tr_mon LEVEL_FROM_BADGES + 12, SEAKING
 		tr_moves SWORDS_DANCE, WATERFALL, RETURN, POISON_JAB
 	end_trainer
 
 	def_trainer KELLY, "Kelly"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 5, MARILL
 		tr_moves SURF, ICE_BEAM, SING_HYPNOSIS_SPORE, CALM_MIND
 	tr_mon LEVEL_FROM_BADGES + 3, WARTORTLE
@@ -21667,6 +22288,7 @@ endc
 	end_trainer
 
 	def_trainer JOYCE, "Joyce"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 13, PIKACHU
 		tr_moves FLARE_BLITZ_WAVE_CRASH, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FLASH_CANNON, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 13, IVYSAUR
@@ -21676,6 +22298,7 @@ endc
 	end_trainer
 
 	def_trainer MEGAN, "Megan"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 15, BULBASAUR
 		tr_moves SLUDGE_BOMB, ENERGY_BALL, EARTH_POWER, SLEEP_POWDER
 	tr_mon LEVEL_FROM_BADGES_SLOW - 14, IVYSAUR
@@ -21685,6 +22308,7 @@ endc
 	end_trainer
 
 	def_trainer CAROL, "Carol"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 3, ELECTRODE
 		tr_moves THUNDERBOLT, BUG_BUZZ, ENERGY_BALL, THUNDER_WAVE_GLARE_STUN_SPORE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 3, STARMIE
@@ -21694,6 +22318,7 @@ endc
 	end_trainer
 
 	def_trainer QUINN, "Quinn"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, NINETALES @ HEAT_ROCK
 		tr_moves SUNNY_DAY, FLAMETHROWER, SOLAR_BEAM, NASTY_PLOT
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, VENUSAUR
@@ -21705,6 +22330,7 @@ endc
 	end_trainer
 
 	def_trainer EMMA, "Emma"
+	tr_min_badges 4
 	tr_mon LEVEL_FROM_BADGES + 6, STUFFUL
 		tr_moves EARTHQUAKE, DOUBLE_EDGE, ROCK_SMASH, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES + 6, BRELOOM
@@ -21714,6 +22340,7 @@ endc
 	end_trainer
 
 	def_trainer CYBIL, "Cybil"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 3, BUTTERFREE
 		tr_moves PSYCHIC_M, BUG_BUZZ, SLEEP_POWDER, ROOST
 	tr_mon LEVEL_FROM_BADGES + 4, BELLOSSOM
@@ -21723,11 +22350,12 @@ endc
 	end_trainer
 
 	def_trainer JENN, "Jenn"
-	tr_mon 24, POLIWHIRL
+	tr_min_badges 2
+	tr_mon LEVEL_FROM_BADGES + 12, POLIWHIRL
 		tr_moves RAIN_DANCE, WATERFALL, EARTHQUAKE, SING_HYPNOSIS_SPORE
-	tr_mon 24, STARYU
+	tr_mon LEVEL_FROM_BADGES + 12, STARYU
 		tr_moves SURF, ICE_BEAM, THUNDER, CALM_MIND
-	tr_mon 26, STARMIE
+	tr_mon LEVEL_FROM_BADGES + 14, STARMIE
 		tr_moves SURF, PSYCHIC_M, CALM_MIND, FRESH_SNACK_RECOVER
 	end_trainer
 
@@ -21750,6 +22378,7 @@ endc
 	end_trainer
 
 	def_trainer SERA, "Sera"
+	tr_min_badges 12
 	tr_mon LEVEL_FROM_BADGES_SLOW + 7, CHARMELEON @ EVIOLITE
 		tr_moves FLAMETHROWER, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND, DRAGON_PULSE_POLLEN_PUFF, WILL_O_WISP
 	tr_mon LEVEL_FROM_BADGES_SLOW + 5, AMPHAROS @ MAGNET
@@ -21759,6 +22388,7 @@ endc
 	end_trainer
 
 	def_trainer NEESHA, "Neesha"
+	tr_min_badges 11
 	tr_mon LEVEL_FROM_BADGES_SLOW + 7, DEWGONG @ FOCUS_BAND
 		tr_evs 192 HP, 192 SDf
 		tr_moves ICE_BEAM, SURF, AQUA_JET, TOXIC
@@ -21842,6 +22472,7 @@ AceDuoGroup:
 	end_trainer
 
 	def_trainer ZACANDJEN1, "Zac & Jen"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, DUGTRIO, MALE
 		tr_moves EARTHQUAKE, STONE_EDGE, TOXIC, HONE_CLAWS
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, ELECTIVIRE, FEMALE
@@ -21849,6 +22480,7 @@ AceDuoGroup:
 	end_trainer
 
 	def_trainer ZACANDJEN2, "Zac & Jen"
+	tr_min_badges 13
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, ELECTIVIRE, FEMALE
 		tr_moves CLOSE_COMBAT, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, EARTHQUAKE, BULK_UP
 	tr_mon LEVEL_FROM_BADGES_SLOW + 4, DUGTRIO, MALE
@@ -21856,6 +22488,7 @@ AceDuoGroup:
 	end_trainer
 
 	def_trainer JAKEANDBRI1, "Jake & Bri"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 13, SANDSLASH, MALE
 		tr_moves EARTHQUAKE, STONE_EDGE, IRON_TAIL, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 11, GOLDUCK, MALE
@@ -21867,6 +22500,7 @@ AceDuoGroup:
 	end_trainer
 
 	def_trainer JAKEANDBRI2, "Jake & Bri"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 13, PARASECT, FEMALE
 		tr_moves LEECH_LIFE_HORN_LEECH_BITTER_BLADE, SEED_BOMB, SING_HYPNOSIS_SPORE, SWORDS_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 11, VAPOREON, FEMALE
@@ -21878,6 +22512,7 @@ AceDuoGroup:
 	end_trainer
 
 	def_trainer DANANDCARA1, "Dan & Cara"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 12, SEADRA, MALE
 		tr_moves SURF, ICE_BEAM, FLASH_CANNON, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW - 12, SEADRA, FEMALE
@@ -21885,6 +22520,7 @@ AceDuoGroup:
 	end_trainer
 
 	def_trainer DANANDCARA2, "Dan & Cara"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 12, SEADRA, FEMALE
 		tr_moves SURF, ICE_BEAM, FLASH_CANNON, TOXIC
 	tr_mon LEVEL_FROM_BADGES_SLOW - 12, SEADRA, MALE
@@ -21897,6 +22533,7 @@ VeteranMGroup:
 
 	def_trainer_class VETERANM
 	def_trainer MATT, "Matthew" ; MISMATCH
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 9, FERALIGATR @ KINGS_ROCK
 		tr_moves AQUA_TAIL, EARTHQUAKE, CRUNCH, DRAGON_DANCE
 	tr_mon LEVEL_FROM_BADGES_SLOW - 10, AMPHAROS @ MAGNET
@@ -21910,6 +22547,7 @@ VeteranMGroup:
 	end_trainer
 
 	def_trainer REMY, "Remy"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 8, BLASTOISE @ MYSTIC_WATER
 if DEF(FAITHFUL)
 		tr_moves SURF, AQUA_TAIL, ICE_BEAM, BODY_SLAM
@@ -21971,6 +22609,7 @@ VeteranFGroup:
 
 	def_trainer_class VETERANF
 	def_trainer JOANNE, "Joanne"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 9, VENUSAUR @ MIRACLE_SEED
 		tr_moves GROWTH_WORK_UP, SLUDGE_BOMB, PETAL_DANCE_AEROBLAST, SLEEP_POWDER
 	tr_mon LEVEL_FROM_BADGES_SLOW - 12, PIDGEOT @ QUICK_CLAW
@@ -21984,6 +22623,7 @@ VeteranFGroup:
 	end_trainer
 
 	def_trainer JONET, "Jonet"
+	tr_min_badges 8
 	tr_mon LEVEL_FROM_BADGES_SLOW - 9, TYPHLOSION @ CHARCOAL
 		tr_moves EARTH_POWER, FLAMETHROWER, FOCUS_BLAST, WILL_O_WISP
 	tr_mon LEVEL_FROM_BADGES_SLOW - 10, ESPEON @ NEVERMELTICE
@@ -22037,6 +22677,7 @@ ProtonGroup:
 
 	def_trainer_class PROTON
 	def_trainer PROTON1, "Proton"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, GOLBAT @ KINGS_ROCK, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 252 Spe
@@ -22056,15 +22697,16 @@ ProtonGroup:
 	end_trainer
 
 def_trainer PROTON2, "Proton"
-	tr_mon 11, ZUBAT, MALE
+	tr_min_badges 1
+	tr_mon LEVEL_FROM_BADGES + 3, ZUBAT, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 32 Spe
 		tr_moves AERIAL_ACE, STEEL_WING_PSYSHIELD_BASH, U_TURN, SING_HYPNOSIS_SPORE
-	tr_mon 12, QWILFISH, MALE
+	tr_mon LEVEL_FROM_BADGES + 4, QWILFISH, MALE
 		tr_extra POISON_POINT
 		tr_evs 32 Spe
 		tr_moves INFERNAL_PARADE_BITTER_MALICE, HEADBUTT, SWORDS_DANCE, THUNDER_WAVE_GLARE_STUN_SPORE
-	tr_mon 14, KOFFING, MALE
+	tr_mon LEVEL_FROM_BADGES + 6, KOFFING, MALE
 		tr_extra LEVITATE
 		tr_evs 32 Spe
 		tr_moves VENOSHOCK, THIEF, PSYBEAM, TOXIC
@@ -22076,6 +22718,7 @@ PetrelGroup:
 
 	def_trainer_class PETREL
 	def_trainer PETREL1, "Petrel"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 7, DITTO @ CHOICE_SCARF, MALE
 		tr_extra IMPOSTER
 		tr_evs 252 HP
@@ -22099,6 +22742,7 @@ PetrelGroup:
 	end_trainer
 
 	def_trainer PETREL2, "Petrel"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 6, GOLBAT @ EVIOLITE, MALE
 		tr_extra INNER_FOCUS
 		tr_evs 216 Atk
@@ -22127,6 +22771,7 @@ ArcherGroup:
 
 	def_trainer_class ARCHER
 	def_trainer ARCHER1, "Archer"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 9, HOUNDOUR @ EVIOLITE, MALE
 		tr_extra FLASH_FIRE
 		tr_evs 252 HP
@@ -22150,6 +22795,7 @@ ArcherGroup:
 	end_trainer
 
 	def_trainer ARCHER2, "Archer"
+	tr_min_badges 5
 	tr_mon LEVEL_FROM_BADGES + 4, HAUNTER @ SPELL_TAG, MALE
 		tr_extra LEVITATE
 		tr_evs 88 SAt, 88 Spe
@@ -22178,6 +22824,7 @@ ArianaGroup:
 
 	def_trainer_class ARIANA
 	def_trainer ARIANA1, "Ariana"
+	tr_min_badges 7
 	tr_mon LEVEL_FROM_BADGES + 8, ARBOK @ POISON_BARB, FEMALE | ARBOK_ARIANA_FORM
 		tr_extra INTIMIDATE
 		tr_evs 252 Atk
@@ -22197,6 +22844,7 @@ ArianaGroup:
 	end_trainer
 
 	def_trainer ARIANA2, "Ariana"
+	tr_min_badges 6
 	tr_mon LEVEL_FROM_BADGES + 7, ARBOK @ BLACKGLASSES, FEMALE | ARBOK_ARIANA_FORM
 		tr_extra INTIMIDATE
 		tr_evs 216 Atk
@@ -22475,6 +23123,7 @@ JessieJamesGroup:
 
 	def_trainer_class JESSIE_JAMES
 	def_trainer 1, "& James"
+	tr_min_badges 5
 	tr_mon LEVEL_FROM_BADGES + 2, WEEZING, MALE
 		tr_extra LEVITATE
 		tr_evs 176 HP
@@ -24933,6 +25582,7 @@ PiersGroup:
 
 	def_trainer_class PIERS
 	def_trainer 1, "Piers"
+	tr_min_badges 2
 	tr_mon LEVEL_FROM_BADGES + 4, MURKROW, MALE
 		tr_extra SUPER_LUCK
 		tr_evs 96 Spe
