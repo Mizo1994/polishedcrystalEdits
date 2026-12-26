@@ -2074,11 +2074,11 @@ BattleAnim3_SacredSword:
 	anim_ret
 
 BattleAnim3_DragonRush:
-	; Dizzy Punch's slot for Dragon Rush users: dragon fire flares up around the user,
-	; then it dashes at the target like Quick Attack, leaving a trail of flames, and the
-	; target is engulfed in a burst of the same fire
-	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGONBREATH
-	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGONBREATH
+	; Dizzy Punch's slot for Dragon Rush users: Dragon Rage's blue fire flares up around
+	; the user, then it dashes at the target like Quick Attack, leaving a trail of
+	; flames, and the target is engulfed in a burst of the same fire
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGON_RAGE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGON_RAGE
 	anim_3gfx ANIM_GFX_FIRE, ANIM_GFX_HIT, ANIM_GFX_SPEED
 	anim_bgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING, $0, BG_EFFECT_USER, $20
 	anim_sound 0, 0, SFX_OUTRAGE
@@ -2161,7 +2161,8 @@ BattleAnim3_DragonRush:
 
 BattleAnim3_SupercellSlam:
 	; High Jump Kick's slot for Supercell Slam users: the user charges itself with
-	; electricity, then leaps up and slams down on the target with a thunderclap
+	; electricity, then flies at the target like in U-turn, as a bolt trailing sparks,
+	; and slams into it with a thunderclap
 	anim_jumpif $0, .slam
 	; it missed, and the user hurts itself
 	anim_1gfx ANIM_GFX_HIT
@@ -2173,7 +2174,9 @@ BattleAnim3_SupercellSlam:
 	anim_ret
 
 .slam
-	anim_2gfx ANIM_GFX_LIGHTNING, ANIM_GFX_HIT
+	anim_2gfx ANIM_GFX_LIGHTNING, ANIM_GFX_SPEED
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_YELLOW
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ELECTRIC_BLUR
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
 	anim_sound 0, 0, SFX_ZAP_CANNON
 	anim_obj ANIM_OBJ_SPARKS_CIRCLE, 48, 88, $0
@@ -2192,21 +2195,32 @@ BattleAnim3_SupercellSlam:
 	anim_wait 16
 	anim_clearobjs
 	anim_wait 1
-	; the leap and the slam
-	anim_battlergfx_1row
-	anim_bgeffect ANIM_BG_BATTLEROBJ_2ROW, $0, BG_EFFECT_TARGET, $0
-	anim_wait 6
-	anim_bgeffect ANIM_BG_BOUNCE_DOWN, $0, BG_EFFECT_USER, $0
-	anim_wait 32
-	anim_incbgeffect ANIM_BG_BOUNCE_DOWN
-	anim_wait 4
-	anim_sound 0, 0, SFX_RAZOR_WIND
-	anim_bgeffect ANIM_BG_BODY_SLAM, $0, BG_EFFECT_USER, $0
-	anim_wait 16
-	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_TARGET, $0
-	anim_wait 4
+	; the flight
+	anim_sound 6, 2, SFX_THROW_BALL
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, BG_EFFECT_USER, $0
+	anim_obj ANIM_OBJ_SPEED_LINE, 24, 88, $2
+	anim_obj ANIM_OBJ_SPEED_LINE, 32, 88, $1
+	anim_obj ANIM_OBJ_SPEED_LINE, 40, 88, $0
+	anim_obj ANIM_OBJ_SPEED_LINE, 48, 88, $80
+	anim_obj ANIM_OBJ_SPEED_LINE, 56, 88, $81
+	anim_obj ANIM_OBJ_SPEED_LINE, 64, 88, $82
+	anim_wait 12
+	anim_2gfx ANIM_GFX_U_TURN, ANIM_GFX_LIGHTNING
+	anim_sound 0, 0, SFX_ZAP_CANNON
+	anim_obj ANIM_OBJ_BLUR_DIAGONAL, 64, 92, $14
+	anim_wait 2
+	anim_obj ANIM_OBJ_VOLT_SWITCH_SPARKS, 68, 88, $5c
+	anim_wait 2
+	anim_obj ANIM_OBJ_VOLT_SWITCH_SPARKS, 84, 80, $d0
+	anim_wait 2
+	anim_obj ANIM_OBJ_VOLT_SWITCH_SPARKS, 100, 72, $e8
+	anim_wait 2
+	anim_obj ANIM_OBJ_VOLT_SWITCH_SPARKS, 116, 64, $50
+	anim_wait 2
 	anim_clearobjs
-	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 1
+	; the slam
+	anim_2gfx ANIM_GFX_LIGHTNING, ANIM_GFX_HIT
 	anim_wait 1
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $4
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $3, $0
@@ -2219,5 +2233,7 @@ BattleAnim3_SupercellSlam:
 	anim_obj ANIM_OBJ_THUNDER2, 152, 68, $0
 	anim_wait 6
 	anim_obj ANIM_OBJ_SPARKS_CIRCLE_BIG, 136, 56, $0
-	anim_wait 40
+	anim_wait 32
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 16
 	anim_ret
