@@ -2210,7 +2210,6 @@ OffensiveDamageAbilities:
 	dbw GORILLA_TACTICS, GorillaTacticsAbility
 	dbw STEELY_SPIRIT, SteelySpiritAbility
 	dbw SHARPNESS, SharpnessAbility
-	dbw HYPER_CUTTER, HyperCutterAbility
 	dbw STRONG_JAW, StrongJawAbility
 	dbw PUNK_ROCK, PunkRockAbility
 	dbw SUPREME_OVERLORD, SupremeOverlordAbility
@@ -2638,12 +2637,18 @@ SharpnessAbility:
 	ln a, 3, 2 ; x1.5
 	jmp MultiplyAndDivide
 
-HyperCutterAbility:
-; 130% damage for slicing moves
+CheckFlinchAbility:
+; Returns z if the user's ability gives the used move a 10% flinch chance:
+; Stench for any move, Hyper Cutter for slicing moves.
+	call GetTrueUserIgnorableAbility
+	cp STENCH
+	ret z
+	cp HYPER_CUTTER
+	ret nz
 	call IsSlicingMove
-	ret nc
-	ln a, 13, 10 ; x1.3
-	jmp MultiplyAndDivide
+	sbc a
+	inc a
+	ret
 
 IsSlicingMove:
 ; Carry if the used move is a slicing move (or Leech Life's slot for BitterBladeUsers,

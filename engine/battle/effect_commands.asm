@@ -3559,8 +3559,7 @@ BattleCommand_posthiteffects:
 
 .rocky_helmet_done
 	call .triple_arrows_flinch
-	call GetTrueUserIgnorableAbility
-	cp STENCH
+	farcall CheckFlinchAbility
 	ld c, 10
 	jr z, .do_flinch_up
 	call GetUserItem

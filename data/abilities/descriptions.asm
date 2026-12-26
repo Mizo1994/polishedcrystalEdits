@@ -445,7 +445,7 @@ KeenEyeDescription:
 	done
 
 HyperCutterDescription:
-	text "Ups cutting moves."
+	text "Cuts may flinch."
 	next "Keeps its Attack."
 	done
 
