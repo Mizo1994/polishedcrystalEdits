@@ -34,7 +34,7 @@ PlayerPackGFX:
 	fardw PackB4GFX ; BERRIES
 	fardw PackB5GFX ; KEY_ITEM
 
-; PLAYER_DAWN (reuses Kris's bag art with her own colors; see pack_d.pal)
+; PLAYER_TWINTAILS (reuses Kris's bag art with Chris's blue)
 	fardw PackF0GFX ; ITEM
 	fardw PackF1GFX ; MEDICINE
 	fardw PackF2GFX ; BALL

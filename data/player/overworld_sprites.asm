@@ -6,7 +6,7 @@ PlayerOverworldSprites:
 	dba KrisSpriteGFX, KrisRunSpriteGFX, KrisBikeSpriteGFX, KrisSurfSpriteGFX ; PLAYER_FEMALE
 	dba CrysSpriteGFX, CrysRunSpriteGFX, CrysBikeSpriteGFX, CrysSurfSpriteGFX ; PLAYER_ENBY
 	dba BetaSpriteGFX, BetaRunSpriteGFX, BetaBikeSpriteGFX, BetaSurfSpriteGFX ; PLAYER_BETA
-	dba DawnSpriteGFX, DawnRunSpriteGFX, DawnBikeSpriteGFX, DawnSurfSpriteGFX ; PLAYER_DAWN
+	dba TwintailsSpriteGFX, TwintailsRunSpriteGFX, TwintailsBikeSpriteGFX, TwintailsSurfSpriteGFX ; PLAYER_TWINTAILS
 	dba ModelBoy1SpriteGFX, ModelBoy1RunSpriteGFX, ModelBoy1BikeSpriteGFX, ModelBoy1SurfSpriteGFX ; PLAYER_MODEL_BOY1
 	dba ModelGirl1SpriteGFX, ModelGirl1RunSpriteGFX, ModelGirl1BikeSpriteGFX, ModelGirl1SurfSpriteGFX ; PLAYER_MODEL_GIRL1
 	dba ModelBoy2SpriteGFX, ModelBoy2RunSpriteGFX, ModelBoy2BikeSpriteGFX, ModelBoy2SurfSpriteGFX ; PLAYER_MODEL_BOY2

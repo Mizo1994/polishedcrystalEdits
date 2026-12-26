@@ -4,7 +4,7 @@ CinnabarLab_MapScriptHeader:
 	scene_const SCENE_CINNABARLAB_CELEBI_EVENT
 
 	def_callbacks
-	callback MAPCALLBACK_OBJECTS, CinnabarLabHideDawnCallback
+	callback MAPCALLBACK_OBJECTS, CinnabarLabHideTwintailsCallback
 
 	def_warp_events
 
@@ -33,7 +33,7 @@ CinnabarLab_MapScriptHeader:
 	object_event 15,  8, SPRITE_PLAYER_WALK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CINNABAR_LAB_KRIS
 	object_event 15,  8, SPRITE_PLAYER_WALK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CINNABAR_LAB_CRYS
 	object_event 15,  8, SPRITE_PLAYER_WALK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CINNABAR_LAB_BETA
-	object_event 15,  8, SPRITE_PLAYER_WALK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CINNABAR_LAB_DAWN
+	object_event 15,  8, SPRITE_PLAYER_WALK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CINNABAR_LAB_TWINTAILS
 
 	object_const_def
 	const CINNABARLAB_GIOVANNI
@@ -47,12 +47,12 @@ CinnabarLab_MapScriptHeader:
 	const CINNABARLAB_KRIS
 	const CINNABARLAB_CRYS
 	const CINNABARLAB_BETA
-	const CINNABARLAB_DAWN
+	const CINNABARLAB_TWINTAILS
 
-CinnabarLabHideDawnCallback:
-	; The stand-in for Dawn and the Prism character models only shows up
+CinnabarLabHideTwintailsCallback:
+	; The stand-in for the twintails girl and the Prism character models only shows up
 	; during the Celebi scene, and older saves may not have its event flag set yet.
-	disappear CINNABARLAB_DAWN
+	disappear CINNABARLAB_TWINTAILS
 	endcallback
 
 CinnabarLabMeetScientistScene:
@@ -79,7 +79,7 @@ CinnabarLabCelebiEventScript:
 	setevent EVENT_CINNABAR_LAB_KRIS
 	setevent EVENT_CINNABAR_LAB_CRYS
 	setevent EVENT_CINNABAR_LAB_BETA
-	setevent EVENT_CINNABAR_LAB_DAWN
+	setevent EVENT_CINNABAR_LAB_TWINTAILS
 	clearevent EVENT_CINNABAR_LAB_SCIENTIST1
 	setevent EVENT_CINNABAR_LAB_SCIENTIST2
 	setscene SCENE_CINNABARLAB_MEET_SCIENTIST
@@ -233,9 +233,9 @@ CinnabarLabHidePlayer:
 	dw .Female
 	dw .Enby
 	dw .Beta
-	dw .Dawn
+	dw .Twintails
 	rept NUM_PLAYER_MODELS
-		dw .Dawn ; the stand-in looks like the player
+		dw .Twintails ; the stand-in looks like the player
 	endr
 	assert_table_length NUM_PLAYER_GENDERS
 .Male:
@@ -250,8 +250,8 @@ CinnabarLabHidePlayer:
 .Beta:
 	appear CINNABARLAB_BETA
 	end
-.Dawn:
-	appear CINNABARLAB_DAWN
+.Twintails:
+	appear CINNABARLAB_TWINTAILS
 	end
 
 CinnabarLabShowPlayer:
@@ -260,7 +260,7 @@ CinnabarLabShowPlayer:
 	disappear CINNABARLAB_KRIS
 	disappear CINNABARLAB_CRYS
 	disappear CINNABARLAB_BETA
-	disappear CINNABARLAB_DAWN
+	disappear CINNABARLAB_TWINTAILS
 	end
 
 CinnabarLabGiovanniStepAsideMovementData:

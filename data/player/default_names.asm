@@ -4,7 +4,7 @@ DefaultPlayerNames:
 	rawchar "Kris@@@@", 0, 0, 0 ; PLAYER_FEMALE
 	rawchar "Crys@@@@", 0, 0, 0 ; PLAYER_ENBY
 	rawchar "Krys@@@@", 0, 0, 0 ; PLAYER_BETA
-	rawchar "Dawn@@@@", 0, 0, 0 ; PLAYER_DAWN
+	rawchar "Kris@@@@", 0, 0, 0 ; PLAYER_TWINTAILS
 	rept NUM_PLAYER_MODELS / 2 - 4
 		rawchar "Chris@@@", 0, 0, 0 ; PLAYER_MODEL_BOY*
 		rawchar "Kris@@@@", 0, 0, 0 ; PLAYER_MODEL_GIRL*

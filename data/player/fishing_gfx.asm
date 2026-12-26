@@ -5,7 +5,7 @@ FishingGFXTable:
 	fardw KrisFishingGFX  ; PLAYER_FEMALE
 	fardw CrysFishingGFX  ; PLAYER_ENBY
 	fardw BetaFishingGFX  ; PLAYER_BETA
-	fardw DawnFishingGFX  ; PLAYER_DAWN
+	fardw TwintailsFishingGFX  ; PLAYER_TWINTAILS
 	fardw ModelBoy1FishingGFX ; PLAYER_MODEL_BOY1
 	fardw ModelGirl1FishingGFX ; PLAYER_MODEL_GIRL1
 	fardw ModelBoy2FishingGFX ; PLAYER_MODEL_BOY2
@@ -36,7 +36,7 @@ SurfFishingGFXTable:
 	fardw KrisSurfFishingGFX  ; PLAYER_FEMALE
 	fardw CrysSurfFishingGFX  ; PLAYER_ENBY
 	fardw BetaSurfFishingGFX  ; PLAYER_BETA
-	fardw DawnSurfFishingGFX  ; PLAYER_DAWN
+	fardw TwintailsSurfFishingGFX  ; PLAYER_TWINTAILS
 	fardw ModelBoy1SurfFishingGFX ; PLAYER_MODEL_BOY1
 	fardw ModelGirl1SurfFishingGFX ; PLAYER_MODEL_GIRL1
 	fardw ModelBoy2SurfFishingGFX ; PLAYER_MODEL_BOY2

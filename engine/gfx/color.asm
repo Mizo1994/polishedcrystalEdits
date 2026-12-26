@@ -548,7 +548,7 @@ InitPokegearPalettes:
 	ld bc, POKEGEAR_FLY_OBJ_PAL palettes
 	call FarCopyColorWRAM
 
-	; Dawn's icon uses the pink icon palette
+	; some icons use the pink icon palette
 	ld hl, PokegearOBPals + PAL_OW_PINK palettes
 	ld de, wOBPals1 palette PAL_OW_PINK
 	ld bc, 1 palettes

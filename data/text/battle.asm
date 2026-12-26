@@ -2083,7 +2083,7 @@ CalFinalPkmnText:
 CarrieFinalPkmnText:
 JackyFinalPkmnText:
 EunaFinalPkmnText:
-HikariFinalPkmnText:
+TwintailsFinalPkmnText:
 	text "I still have one"
 	line "#mon!"
 	prompt

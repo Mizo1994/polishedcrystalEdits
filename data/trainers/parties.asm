@@ -32006,11 +32006,11 @@ MagnusGroup:
 	end_trainer
 
 
-SECTION "HikariGroup", ROMX
-HikariGroup:
-; Dawn's link-battle class; it has no in-game trainers of its own.
+SECTION "TwintailsGroup", ROMX
+TwintailsGroup:
+; The twintails girl's link-battle class; it has no in-game trainers of its own.
 
-	def_trainer_class HIKARI
+	def_trainer_class TWINTAILS
 
 ModelBoy1Group:
 	def_trainer_class MODEL_BOY1

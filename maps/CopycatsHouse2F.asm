@@ -31,7 +31,7 @@ CopycatScript:
 	ifequalfwd PLAYER_FEMALE, CopycatFemaleScript
 	ifequalfwd PLAYER_ENBY, CopycatEnbyScript
 	ifequalfwd PLAYER_BETA, CopycatBetaScript
-	ifgreater PLAYER_DAWN - 1, CopycatDawnScript ; also the Prism character models
+	ifgreater PLAYER_TWINTAILS - 1, CopycatTwintailsScript ; also the Prism character models
 	; fallthrough
 
 CopycatMaleScript:
@@ -170,7 +170,7 @@ CopycatBetaScript:
 	applymovement COPYCATSHOUSE2F_COPYCAT, CopycatSpinMovement
 	sjump CopycatFinalScript
 
-CopycatDawnScript:
+CopycatTwintailsScript:
 	faceplayer
 	checkevent EVENT_GOT_PASS_FROM_COPYCAT
 	iftruefwd .GotPass

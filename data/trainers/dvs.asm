@@ -185,7 +185,7 @@ TrainerClassDVsAndPersonality:
 	db 252, PERFECT_DVS,   FEMALE ; skye
 	db 252, PERFECT_DVS,   MALE   ; linus
 	db 252, PERFECT_DVS,   MALE   ; magnus
-	db 252, PERFECT_DVS,   FEMALE ; hikari
+	db 252, PERFECT_DVS,   FEMALE ; twintails
 	db 252, PERFECT_DVS,   MALE   ; model_boy1
 	db 252, PERFECT_DVS,   FEMALE ; model_girl1
 	db 252, PERFECT_DVS,   MALE   ; model_boy2

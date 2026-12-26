@@ -182,7 +182,7 @@ TrainerClassNames::
 	li "Cheerleader"      ; NALJO_SKYE
 	li "Researcher"       ; NALJO_LINUS
 	li "<PK><MN> Trainer" ; NALJO_MAGNUS
-	li "<PK><MN> Trainer" ; HIKARI
+	li "<PK><MN> Trainer" ; TWINTAILS
 	li "<PK><MN> Trainer" ; MODEL_BOY1
 	li "<PK><MN> Trainer" ; MODEL_GIRL1
 	li "<PK><MN> Trainer" ; MODEL_BOY2

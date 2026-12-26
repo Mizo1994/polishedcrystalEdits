@@ -210,7 +210,7 @@ DEF PLAYERSPRITESETUP_RESET_ACTION_F    EQU 7
 	const PLAYER_FEMALE ; 1
 	const PLAYER_ENBY   ; 2
 	const PLAYER_BETA   ; 3
-	const PLAYER_DAWN   ; 4
+	const PLAYER_TWINTAILS   ; 4
 ; Pokémon Prism's character models, picked on the "Boy"/"Girl" lists
 ; (boys are odd and girls are even, as in Prism's p0-p11 order)
 DEF FIRST_PLAYER_MODEL EQU const_value
