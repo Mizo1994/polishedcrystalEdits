@@ -13938,7 +13938,6 @@ endc
 	learnset 48, CEASELESS_EDGE_STONE_AXE ; Focus Punch
 	learnset 50, WILD_CHARGE
 	learnset 53, LIGHT_SCREEN
-	learnset 55, HI_JUMP_KICK ; Supercell Slam (non-canon)
 	learnset 58, THUNDER
 	learnset 62, FLARE_BLITZ_WAVE_CRASH ; Volt Tackle
 
