@@ -873,6 +873,9 @@ _CGB_PackPals:
 	ld de, wBGPals1
 	ld c, 8 palettes
 	call LoadPalettes
+if !DEF(MONOCHROME)
+	call ApplyOutfitColorToPackPals
+endc
 
 	call WipeAttrMap
 
@@ -913,6 +916,65 @@ endr
 	call FillBoxWithByte
 
 	jmp _CGB_FinishLayout
+
+if !DEF(MONOCHROME)
+ApplyOutfitColorToPackPals:
+; Color the pack's background and picture like the player's outfit,
+; unless they wear the default one.
+	ld a, [wBattleType]
+	cp BATTLETYPE_TUTORIAL
+	ret z
+	call GetPlayerCustomColors
+	bit OUTFIT_COLOR_SET_F, d
+	ret z
+
+	; bc = the light shade, halfway to white
+	ld b, d
+	ld c, e
+	call ApplyWhiteTransparency
+
+	; hl = the dark shade, 3/4 of the outfit color,
+	; so that even a white outfit can be seen on white
+	res OUTFIT_COLOR_SET_F, d
+	call .HalveColor
+	ld h, d
+	ld l, e
+	call .HalveColor
+	add hl, de
+	ld d, h
+	ld e, l
+
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wBGPals1)
+	ldh [rWBK], a
+	ld hl, wBGPals1 + 1 colors
+	ld a, c
+	ld [hli], a
+	ld a, b
+	ld [hli], a
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ld hl, wBGPals1 palette 1 + 1 colors
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	pop af
+	ldh [rWBK], a
+	ret
+
+.HalveColor:
+	srl d
+	rr e
+	ld a, d
+	and HIGH(palred 15 + palgreen 15 + palblue 15)
+	ld d, a
+	ld a, e
+	and LOW(palred 15 + palgreen 15 + palblue 15)
+	ld e, a
+	ret
+endc
 
 INCLUDE "data/player/pack_pals.asm"
 
