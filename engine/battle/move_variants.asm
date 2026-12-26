@@ -145,6 +145,7 @@ INCLUDE "data/pokemon/freeze_dry_users.asm"
 INCLUDE "data/pokemon/steel_eater_users.asm"
 INCLUDE "data/pokemon/crystal_bolt_users.asm"
 INCLUDE "data/pokemon/storm_front_users.asm"
+INCLUDE "data/pokemon/dragon_tail_users.asm"
 INCLUDE "data/pokemon/laughing_gas_users.asm"
 INCLUDE "data/pokemon/twilight_night_users.asm"
 INCLUDE "data/pokemon/blood_moon_users.asm"
@@ -846,6 +847,8 @@ AdjustBattleMoveType:
 	dw .CrystalBolt
 	db DRAINING_KISS
 	dw .StormFront
+	db HI_JUMP_KICK
+	dw .DragonTail
 	db BUBBLE_BEAM
 	dw .LaughingGas
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
@@ -1554,6 +1557,13 @@ AdjustBattleMoveType:
 	ld [hl], STORM_FRONT_POWER
 	lb de, EFFECT_STORM_FRONT, 20
 	jp .SetEffect
+
+.DragonTail:
+; High Jump Kick's slot used as Dragon Tail: much weaker, but it forces the target out
+; and doesn't hurt the user if it misses. Preserves de.
+	push de
+	lb de, EFFECT_DRAGON_TAIL, DRAGON_TAIL_POWER
+	jp .SetEffectAndPower
 
 .LaughingGas:
 ; Bubble Beam's slot used as Laughing Gas: weaker, but always lowers Attack and
@@ -2306,6 +2316,9 @@ MoveStatVariants:
 	db DRAINING_KISS
 	dw StormFrontUsers
 	db FLYING, 90
+	db HI_JUMP_KICK
+	dw DragonTailUsers
+	db DRAGON, 0
 	db BUBBLE_BEAM
 	dw LaughingGasUsers
 	db POISON, 0
@@ -3972,6 +3985,8 @@ MoveNameVariants:
 	dw CrystalBoltUsers, .CrystalBolt
 	db DRAINING_KISS
 	dw StormFrontUsers, .StormFront
+	db HI_JUMP_KICK
+	dw DragonTailUsers, .DragonTail
 	db BUBBLE_BEAM
 	dw LaughingGasUsers, .LaughingGas
 	db CAPTIVATE
@@ -4118,6 +4133,7 @@ MoveNameVariants.FreezeDry:   db "Freeze-Dry@"
 MoveNameVariants.SteelEater:  db "Steel Eater@"
 MoveNameVariants.CrystalBolt: db "Crystal Bolt@"
 MoveNameVariants.StormFront:  db "Storm Front@"
+MoveNameVariants.DragonTail:  db "Dragon Tail@"
 MoveNameVariants.LaughingGas: db "Laughing Gas@"
 MoveNameVariants.EerieSpell:  db "Eerie Spell@"
 MoveNameVariants.BitterBlade: db "Bitter Blade@"
@@ -4919,6 +4935,11 @@ GetDrainingKissFormIndex::
 	ld hl, StormFrontUsers
 	jmp GetListMovesFormIndex
 
+GetHiJumpKickFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 High Jump Kick, 1 Dragon Tail.
+	ld hl, DragonTailUsers
+	jmp GetListMovesFormIndex
+
 GetBubbleBeamFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Bubble Beam, 1 Laughing Gas.
 	ld hl, LaughingGasUsers
@@ -5093,6 +5114,7 @@ MoveAnimVariants:
 	anim_variant EXTRASENSORY, ANIM_STEEL_EATER, SteelEaterUsers
 	anim_variant DREAM_EATER, ANIM_CRYSTAL_BOLT, CrystalBoltUsers
 	anim_variant DRAINING_KISS, ANIM_STORM_FRONT, StormFrontUsers
+	anim_variant HI_JUMP_KICK, ANIM_DRAGON_TAIL, DragonTailUsers
 	anim_variant BUBBLE_BEAM, ANIM_LAUGHING_GAS, LaughingGasUsers
 	anim_variant HEAL_BELL, ANIM_AROMATHERAPY, AromatherapyUsers
 	anim_variant HEAL_BELL, ANIM_MAGUS_ROBE, MagusRobeUsers

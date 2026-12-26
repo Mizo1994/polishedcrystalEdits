@@ -1352,6 +1352,17 @@ GetMoveDesc:
 	ret
 
 .not_draining_kiss
+	cp HI_JUMP_KICK
+	jr nz, .not_hi_jump_kick
+	; High Jump Kick's slot doubles as Dragon Tail
+	farcall GetHiJumpKickFormIndex
+	and a
+	ld hl, HiJumpKickDescription
+	ret z
+	ld hl, DragonTailDescription
+	ret
+
+.not_hi_jump_kick
 	cp CAPTIVATE
 	jr nz, .not_captivate
 	; Captivate's slot doubles as Eerie Impulse

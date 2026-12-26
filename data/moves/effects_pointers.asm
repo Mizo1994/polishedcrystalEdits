@@ -219,4 +219,5 @@ MoveEffectsPointers:
 	dw NormalHit ; EFFECT_VIKING_CLEAVE
 	dw MyceliumTrap
 	dw MortalSpin
+	dw DragonTail
 	assert_table_length NUM_MOVE_EFECTS
