@@ -47,6 +47,7 @@ BattleEntryAbilitiesNonfainted:
 	dbw IMPOSTER, ImposterAbility
 	dbw INTIMIDATE, IntimidateAbility
 	dbw MYSTIC_PRESENCE, IntimidateAbility
+	dbw HONEY_GATHER, HoneyGatherAbility
 	dbw RESOLUTE_GUARD, ResoluteGuardAbility
 	dbw DOWNLOAD, DownloadAbility
 	dbw ANTICIPATION, AnticipationAbility
@@ -286,6 +287,17 @@ IntimidateAbility:
 
 .continue
 	call SwitchTurn
+	call EndAbility
+	farcall CheckMirrorHerb
+	farjp CheckStatHerbsAfterAbility
+
+HoneyGatherAbility:
+; Spreads sticky honey, lowering the foe's Speed by 1 stage
+	call BeginAndShowUserAbility
+	ld hl, SpreadStickyHoneyText
+	call StdBattleTextbox
+	ld b, SPEED
+	farcall ForceLowerOppStat
 	call EndAbility
 	farcall CheckMirrorHerb
 	farjp CheckStatHerbsAfterAbility
@@ -2942,25 +2954,17 @@ RunPostBattleAbilities::
 	cp HONEY_GATHER
 	ret nz
 
-	; Honey Gather gives a (Level + 9 / 2) chance floored to nearest 5%.
-	; 5% at 1-10, 10% at 11-20, etc up to 50% at 91-100.
-
-	; Get a random value between 1-20.
-	ld a, 20
-	call BattleRandomRange
-	inc a ; BattleRandomRange returns 0-19.
-	ld c, a
-
-	; Get battler level.
+	; Honey Gather gives a (20 + level / 2)% chance: 20% at level 1, up to 70%
+	; at level 100.
 	ld a, MON_LEVEL
 	call GetPartyParamLocationAndValue
-	add 9
-
-	; If level + 9 / random(1-20) is 10+, we passed the check.
-	call SimpleDivide
-	ld a, b
-	cp 11
-	ret c
+	srl a
+	add 20
+	ld b, a
+	ld a, 100
+	call BattleRandomRange
+	cp b
+	ret nc
 
 	; We got honey.
 	lb bc, HONEY_GATHER, SWEET_HONEY

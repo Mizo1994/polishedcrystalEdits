@@ -1971,6 +1971,13 @@ NotifyNeutralizingGas:
 	line "filled the area!"
 	prompt
 
+SpreadStickyHoneyText:
+	text "<USER>"
+	line "spread sticky"
+	cont "honey on the"
+	cont "field!"
+	prompt
+
 FriskedItemText:
 	text "<USER>"
 	line "frisked its foe"
