@@ -12,7 +12,7 @@ INCLUDE "data/pokemon/type_starters.asm"
 
 GiveExtraStarter:
 ; Give the chosen Pokemon at level 5 holding an Oran Berry, like the
-; other starters. Returns givepoke's result in hScriptVar.
+; other starters. It may know an egg move. Returns givepoke's result in hScriptVar.
 	ldh a, [hScriptVar+1]
 	call ExtraStarter_GetMon
 	ld a, c
@@ -25,9 +25,8 @@ GiveExtraStarter:
 	ld [wCurItem], a
 	ld a, POKE_BALL
 	ld [wGiftMonBall], a
-	xor a
-	ld [wCurPlayerMove], a
-	ld b, a
+	farcall PickStarterEggMove ; sets wCurPlayerMove
+	ld b, FALSE ; no trainer data
 	farcall GivePoke
 	ld a, b
 	ldh [hScriptVar], a
