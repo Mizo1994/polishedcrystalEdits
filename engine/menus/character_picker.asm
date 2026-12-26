@@ -46,8 +46,22 @@ DEF wOldPlayerLook EQUS "wStringBuffer3" ; the stylist: gender, skin tone, outfi
 	const_skip 2
 	const PICKER_TILE_STRIPES            ; $49
 	const_skip
+; outlines around the outfit colors (first, middle, or last row or column)
+	const PICKER_TILE_OUTLINE_ROWS       ; $4b
+	const_skip 2
+	const PICKER_TILE_OUTLINE_COLUMNS    ; $4e
+	const_skip 2
+; the same with the cursor
+	const PICKER_TILE_OUTLINE_CURSOR_TOP ; $51 (first or other row; left, then right)
+	const_skip 3
+	const PICKER_TILE_OUTLINE_CURSOR_BOTTOM ; $55 (other or last row; left, then right)
+	const_skip 3
+	const PICKER_TILE_OUTLINE_CURSOR_LEFT ; $59 (first or other column)
+	const_skip
+	const PICKER_TILE_OUTLINE_CURSOR_RIGHT ; $5b (other or last column)
+	const_skip
 DEF NUM_PICKER_TILES EQU const_value - PICKER_TILE_CURSOR_TOP
-	const COLOR_SLIDER_BAR_TILE          ; $4b
+	const COLOR_SLIDER_BAR_TILE          ; $5d
 DEF COLOR_SLIDER_KNOB_TILE EQU 4 ; in vTiles0, after the 4 overworld sprite tiles
 DEF COLOR_SLIDER_FIRST_OAM EQU 4 ; after the 4 overworld sprite entries
 
@@ -635,16 +649,112 @@ OutfitColorPicker:
 	ld a, e
 	cp CUSTOM_OUTFIT_COLOR
 	jr c, .cell_loop
+	call .DrawOutlines
 	hlcoord 10, 13
 	ld de, .CustomString
 	rst PlaceString
 	ld a, [wMenuSelection]
 	call DrawPickerCursor
+	ld a, [wMenuSelection]
+	cp CUSTOM_OUTFIT_COLOR
+	call c, .OutlineCursor
 	ld de, .Prompt
 	call PlacePickerPrompt
 	ld a, [wMenuSelection]
 	ld hl, OutfitColorNames
 	jmp PlacePickerName
+
+.DrawOutlines:
+; Outline the colors in the blank tiles around them.
+	hlcoord 7, 3
+	ld a, PICKER_TILE_OUTLINE_ROWS
+	call .OutlineRow
+	ld b, CUSTOM_OUTFIT_COLOR / PICKER_COLUMNS - 1
+.outline_loop
+	call .OutlineColumns
+	ld a, PICKER_TILE_OUTLINE_ROWS + 1
+	call .OutlineRow
+	dec b
+	jr nz, .outline_loop
+	call .OutlineColumns
+	ld a, PICKER_TILE_OUTLINE_ROWS + 2
+	; fallthrough
+
+.OutlineRow:
+; Place tile a above or below each color.
+	ld c, PICKER_COLUMNS
+.row_loop
+	inc hl
+	ld [hli], a
+	ld [hli], a
+	dec c
+	jr nz, .row_loop
+	jr .next_outline
+
+.OutlineColumns:
+; Place the tiles beside each color.
+	ld a, PICKER_TILE_OUTLINE_COLUMNS
+	ld de, 3
+	ld [hl], a
+	inc a
+	ld c, PICKER_COLUMNS - 1
+.column_loop
+	add hl, de
+	ld [hl], a
+	dec c
+	jr nz, .column_loop
+	add hl, de
+	inc a
+	ld [hl], a
+.next_outline
+	ld de, SCREEN_WIDTH - 3 * PICKER_COLUMNS
+	add hl, de
+	ret
+
+.OutlineCursor:
+; Combine the cursor around color a with the outlines.
+	push af
+	call GetPickerCell
+	pop af
+	ld e, a
+	ld bc, -SCREEN_WIDTH
+	add hl, bc
+	; above
+	cp PICKER_COLUMNS ; first row?
+	ld a, PICKER_TILE_OUTLINE_CURSOR_TOP + 1
+	sbc 0
+	ld [hli], a
+	add 2
+	ld [hld], a
+	; left
+	ld bc, SCREEN_WIDTH - 1
+	add hl, bc
+	ld a, e
+	and PICKER_COLUMNS - 1
+	ld d, a
+	cp 1 ; first column?
+	ld a, PICKER_TILE_OUTLINE_CURSOR_LEFT + 1
+	sbc 0
+	ld [hli], a
+	; right
+	inc hl
+	inc hl
+	ld a, d
+	cp PICKER_COLUMNS - 1 ; not the last column?
+	ld a, PICKER_TILE_OUTLINE_CURSOR_RIGHT + 1
+	sbc 0
+	ld [hl], a
+	; below
+	ld bc, SCREEN_WIDTH - 2
+	add hl, bc
+	ld a, e
+	cp CUSTOM_OUTFIT_COLOR - PICKER_COLUMNS ; not the last row?
+	ld a, PICKER_TILE_OUTLINE_CURSOR_BOTTOM + 1
+	sbc 0
+	ld [hli], a
+	add 2
+	ld [hl], a
+	ret
 
 .CustomString: db "Custom…@"
 .Prompt: db "Outfit:@"
