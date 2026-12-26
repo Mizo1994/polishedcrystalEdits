@@ -1854,12 +1854,14 @@ BattleAnim3_DragonTail:
 	anim_wait 6
 	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
 	anim_wait 16
-	; the tail swings
+	; the tail comes straight down
 	anim_sound 0, 0, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_PUNISHMENT, 96, 245, $0c
+	anim_obj ANIM_OBJ_PUNISHMENT, 136, 240, $10
 	anim_wait 2
-	anim_obj ANIM_OBJ_PUNISHMENT, 96, 245, $0c
-	anim_wait 12
+	anim_obj ANIM_OBJ_PUNISHMENT, 136, 240, $10
+	anim_wait 2
+	anim_obj ANIM_OBJ_PUNISHMENT, 136, 240, $10
+	anim_wait 8
 	; it knocks the target back
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
