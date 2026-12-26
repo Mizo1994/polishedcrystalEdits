@@ -2393,7 +2393,7 @@ MagnetPullDamageAbility:
 	jmp MultiplyAndDivide
 
 FriskDamageAbility:
-; 120% damage if the target is holding an item
+; 130% damage if the target is holding an item
 	ldh a, [hBattleTurn]
 	and a
 	ld a, [wEnemyMonItem]
@@ -2402,7 +2402,7 @@ FriskDamageAbility:
 .got_item
 	and a
 	ret z
-	ln a, 6, 5 ; x1.2
+	ln a, 13, 10 ; x1.3
 	jmp MultiplyAndDivide
 
 SupremeOverlordAbility:
