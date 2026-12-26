@@ -187,7 +187,6 @@ SpecialsPointers::
 
 ; Elm's Lab extra starter
 	add_special ExtraStarterMenu
-	add_special ExtraStarterPokepic
 	add_special GiveExtraStarter
 
 ; the starters taken by the rival and Lyra

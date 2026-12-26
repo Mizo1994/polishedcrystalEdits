@@ -1575,27 +1575,6 @@ _CGB_IntroGenderPals:
 	ld h, a
 	ret
 
-MACRO character_picker_pals
-; panel, dark panel, stripes, cells (each three RGB values)
-	; panel, cursor, prompt bar, text
-	RGB \1, \2, \3
-	RGB 31, 29, 04
-	RGB 00, 00, 00
-	RGB 31, 31, 31
-	; inactive tab, stripes, text
-	RGB 00, 00, 00
-	RGB \4, \5, \6
-	RGB \7, \8, \9
-	RGB \1, \2, \3
-	; prompt bar
-	RGB 00, 00, 00
-	RGB 10, 10, 10
-	RGB 20, 20, 20
-	RGB 31, 31, 31
-	; the cells' background
-	RGB \<10>, \<11>, \<12>
-ENDM
-
 CharacterPickerBoyPals:
 	character_picker_pals 06, 13, 29, 03, 06, 17, 02, 05, 14, 20, 25, 31
 CharacterPickerGirlPals:

@@ -28,7 +28,7 @@ for line in open(base+'/data/pokemon/evos_attacks.asm'):
 # Unown has no usable plain form;
 # Lopunny is an evolved form (Buneary doesn't evolve in this game).
 excluded = {'EGG','UNOWN','LOPUNNY'}
-# The starters are already offered by the balls on the big table.
+# The starters are already offered by the balls of each type.
 type_starters = set(re.findall(r'dp (\w+), (\w+)', open(base+'/data/pokemon/type_starters.asm').read()))
 legend = set(re.findall(r'dp (\w+)', open(base+'/data/pokemon/legendary_mons.asm').read()))
 def evolved(s, f):
