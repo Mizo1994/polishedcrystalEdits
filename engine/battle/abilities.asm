@@ -763,7 +763,17 @@ UserFaintAbilities:
 
 TargetFaintAbilities:
 	dbw AFTERMATH, AftermathAbility
+	dbw STENCH, StenchAbility
 	dbw -1, -1
+
+StenchAbility:
+; Unlike Aftermath, any move procs this. Its flinch chance is handled elsewhere.
+	call HasOpponentFainted
+	ret z
+	call GetOpponentIgnorableAbility
+	cp MAGIC_GUARD
+	ret z
+	jr DamageFoeOnFaint
 
 AftermathAbility:
 	; Damp protects against this
@@ -773,7 +783,8 @@ AftermathAbility:
 	; Only contact moves proc Aftermath
 	call CheckOpponentContactMove
 	ret c
-.is_contact
+	; fallthrough
+DamageFoeOnFaint:
 	call BeginAndShowUserAbility
 	call SwitchTurn
 	call GetQuarterMaxHP
@@ -1823,7 +1834,6 @@ EndturnAbilityTableB:
 	dbw PICKUP, PickupAbility
 	dbw SPEED_BOOST, SpeedBoostAbility
 	dbw BAD_DREAMS, BadDreamsAbility
-	dbw STENCH, StenchAbility
 	dbw -1, -1
 
 CudChewAbility:
@@ -2089,24 +2099,6 @@ MoodyAbility:
 	call EndAbility
 	farcall CheckMirrorHerb
 	farjp CheckStatHerbsAfterAbility
-
-StenchAbility:
-; Inflict 1/16th of Max HP damage to the foe. Its flinch chance is handled elsewhere.
-	call HasOpponentFainted
-	ret z
-
-	call GetOpponentIgnorableAbility
-	cp MAGIC_GUARD
-	ret z
-
-	call BeginAndShowUserAbility
-	call SwitchTurn
-	call GetSixteenthMaxHP
-	farcall SubtractHPFromUser
-	ld hl, IsHurtText
-	call StdBattleTextbox
-	call SwitchTurn
-	jmp EndAbility
 
 BadDreamsAbility:
 ; Inflict 1/8th of Max HP damage to sleeping foes.

@@ -197,8 +197,8 @@ NoAbilityDescription:
 	done
 
 StenchDescription:
-	text "Foes lose HP each"
-	next "turn or may flinch"
+	text "May flinch. Hurts"
+	next "foe when fainting."
 	done
 
 DrizzleDescription:
