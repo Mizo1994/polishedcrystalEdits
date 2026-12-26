@@ -194,7 +194,7 @@ EngineFlags:
 	engine_flag wDailyRematchFlags, 23 ; erin
 	engine_flag wDailyRematchFlags, 24 ; irwin
 
-	engine_flag wDailyPhoneItemFlags, 0 ; beverly has nugget
+	engine_flag wDailyPhoneItemFlags, 0 ; beverly has pearl
 	engine_flag wDailyPhoneItemFlags, 1 ; jose has star piece
 	engine_flag wDailyPhoneItemFlags, 2 ; wade has item (see EVENT_WADE_HAS_*** in constants/event_flags.asm)
 	engine_flag wDailyPhoneItemFlags, 3 ; gina has leaf stone
@@ -204,7 +204,7 @@ EngineFlags:
 	engine_flag wDailyPhoneItemFlags, 7 ; tully has water stone
 	engine_flag wDailyPhoneItemFlags, 8 ; tiffany has fairy feather
 	engine_flag wDailyPhoneItemFlags, 9 ; wilton has item (see EVENT_WILTON_HAS_*** in constants/event_flags.asm)
-	engine_flag wDailyPhoneItemFlags, 10 ; beverly's item is a big nugget
+	engine_flag wDailyPhoneItemFlags, 10 ; beverly's item is a big pearl
 	engine_flag wDailyPhoneItemFlags, 11 ; derek's item is a big nugget
 	engine_flag wDailyPhoneItemFlags, 12 ; beverly found an item on a gift-day call today
 	engine_flag wDailyPhoneItemFlags, 13 ; derek found an item on a gift-day call today
