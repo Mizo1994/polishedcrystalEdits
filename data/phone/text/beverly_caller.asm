@@ -43,7 +43,7 @@ BeverlyHangUpText:
 
 BeverlyFoundItemText:
 	text "My husband got"
-	line "some Nuggets."
+	line "some Pearls."
 
 	para "If you'd like, you"
 	line "could have some as"
@@ -70,7 +70,7 @@ BeverlyLetsChatAboutMonAgainText:
 
 BeverlyComePickUpText:
 	text "Pardon?"
-	line "Oh, the Nuggets?"
+	line "Oh, the Pearls?"
 
 	para "There's no need to"
 	line "hurry. Come see me"
@@ -80,10 +80,10 @@ BeverlyComePickUpText:
 	line "when you can."
 	done
 
-BeverlyFoundBigNuggetText:
+BeverlyFoundBigPearlText:
 	text "Guess what? My"
 	line "husband found a"
-	cont "Big Nugget!"
+	cont "Big Pearl!"
 
 	para "I'd love for you"
 	line "to have it."
@@ -97,9 +97,9 @@ BeverlyFoundBigNuggetText:
 	line "when you can."
 	done
 
-BeverlyComePickUpBigNuggetText:
+BeverlyComePickUpBigPearlText:
 	text "Pardon?"
-	line "The Big Nugget?"
+	line "The Big Pearl?"
 
 	para "There's no need to"
 	line "hurry. Come see me"

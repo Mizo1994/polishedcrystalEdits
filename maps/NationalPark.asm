@@ -171,8 +171,8 @@ TrainerPokefanfBeverly1:
 PokefanfBeverly1Script:
 	loadvar VAR_CALLERID, PHONE_POKEFAN_BEVERLY
 	opentext
-	checkflag ENGINE_BEVERLY_HAS_NUGGET
-	iftruefwd .GiveNugget
+	checkflag ENGINE_BEVERLY_HAS_PEARL
+	iftruefwd .GivePearl
 	checkcellnum PHONE_POKEFAN_BEVERLY
 	iftruefwd .NumberAccepted
 	checkpoke MARILL
@@ -195,18 +195,18 @@ PokefanfBeverly1Script:
 	scall .RegisteredNumber
 	sjumpfwd .NumberAccepted
 
-.GiveNugget:
+.GivePearl:
 	scall .Gift
-	checkflag ENGINE_BEVERLY_HAS_BIG_NUGGET
-	iftruefwd .GiveBigNugget
-	verbosegiverandomitems NUGGET, 2, 4, iffalsefwd .NoRoom
-	clearflag ENGINE_BEVERLY_HAS_NUGGET
+	checkflag ENGINE_BEVERLY_HAS_BIG_PEARL
+	iftruefwd .GiveBigPearl
+	verbosegiverandomitems PEARL, 2, 4, iffalsefwd .NoRoom
+	clearflag ENGINE_BEVERLY_HAS_PEARL
 	sjumpfwd .NumberAccepted
 
-.GiveBigNugget:
-	verbosegiverandomitems BIG_NUGGET, 1, 2, iffalsefwd .NoRoom
-	clearflag ENGINE_BEVERLY_HAS_BIG_NUGGET
-	clearflag ENGINE_BEVERLY_HAS_NUGGET
+.GiveBigPearl:
+	verbosegiverandomitems BIG_PEARL, 1, 2, iffalsefwd .NoRoom
+	clearflag ENGINE_BEVERLY_HAS_BIG_PEARL
+	clearflag ENGINE_BEVERLY_HAS_PEARL
 	sjumpfwd .NumberAccepted
 
 .NoRoom:
