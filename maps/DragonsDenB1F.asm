@@ -24,6 +24,7 @@ DragonsDenB1F_MapScriptHeader:
 	def_object_events
 	object_event 14, 30, SPRITE_CLAIR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DRAGONS_DEN_CLAIR
 	object_event 20, 23, SPRITE_RIVAL, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_SCRIPT, 0, DragonsDenB1FRivalScript, EVENT_RIVAL_DRAGONS_DEN
+	object_event 22, 30, SPRITE_KIMONO_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, PAL_NPC_TEAL, OBJECTTYPE_SCRIPT, 0, KimonoGirlTatsumiScript, -1
 	object_event 20,  8, SPRITE_DRAGON_TAMER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerDragonTamerDarin, -1
 	object_event  8,  8, SPRITE_DRAGON_TAMER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerDragonTamerAdam, -1
 	object_event  4, 17, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerAceDuoDanandcara1, -1
@@ -39,6 +40,7 @@ DragonsDenB1F_MapScriptHeader:
 	object_const_def
 	const DRAGONSDENB1F_CLAIR
 	const DRAGONSDENB1F_RIVAL
+	const DRAGONSDENB1F_KIMONO_GIRL
 
 DragonsDenB1FRivalCallback:
 	checkevent EVENT_BEAT_RIVAL_IN_MT_MOON
@@ -234,6 +236,83 @@ DragonsDenB1FRivalScript:
 
 	para "Learn to stay out"
 	line "of my way…"
+	done
+
+KimonoGirlTatsumiScript:
+	checkevent EVENT_GOT_DRAGON_SCALE_FROM_KIMONO_GIRL_TATSUMI
+	iftrue_jumptextfaceplayer .OutroText
+	faceplayer
+	checkevent EVENT_BEAT_KIMONO_GIRL_TATSUMI
+	iftruefwd .Beaten
+	checkevent EVENT_BEAT_KIMONO_GIRL_NAOKO
+	iffalse_jumptext .IntroText
+	checkevent EVENT_BEAT_KIMONO_GIRL_SAYO
+	iffalse_jumptext .IntroText
+	checkevent EVENT_BEAT_KIMONO_GIRL_ZUKI
+	iffalse_jumptext .IntroText
+	checkevent EVENT_BEAT_KIMONO_GIRL_KUNI
+	iffalse_jumptext .IntroText
+	checkevent EVENT_BEAT_KIMONO_GIRL_MIKI
+	iffalse_jumptext .IntroText
+	showtext .SeenText
+	winlosstext .BeatenText, 0
+	setlasttalked DRAGONSDENB1F_KIMONO_GIRL
+	loadtrainerwithpal KIMONO_GIRL, TATSUMI, TRAINERPAL_TATSUMI
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_KIMONO_GIRL_TATSUMI
+.Beaten:
+	opentext
+	writetext .AfterText
+	promptbutton
+	verbosegiveitem DRAGON_SCALE, iffalse_endtext
+	setevent EVENT_GOT_DRAGON_SCALE_FROM_KIMONO_GIRL_TATSUMI
+	jumpthisopenedtext
+
+.OutroText:
+	text "They say an Eevee"
+	line "raised in this Den"
+
+	para "awakens to the"
+	line "might of dragons."
+	done
+
+.IntroText:
+	text "I am a Kimono"
+	line "Girl."
+
+	para "I dance for the"
+	line "dragons that sleep"
+	cont "in this water."
+
+	para "Have you met my"
+	line "five dancing cou-"
+	cont "sins in Ecruteak?"
+
+	para "Seek them out"
+	line "first."
+	done
+
+.SeenText:
+	text "So you defeated my"
+	line "five cousins?"
+
+	para "Then come, face"
+	line "the dance of the"
+	cont "dragon!"
+	done
+
+.BeatenText:
+	text "Such power! Even"
+	line "dragons would bow."
+	done
+
+.AfterText:
+	text "You battle with a"
+	line "dragon's heart."
+
+	para "Please accept this"
+	line "gift from the Den."
 	done
 
 GenericTrainerDragonTamerDarin:

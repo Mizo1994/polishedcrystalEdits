@@ -19003,6 +19003,11 @@ KimonoGirlGroup:
 		tr_moves MOONBLAST, FLASH_CANNON, SING_HYPNOSIS_SPORE, CALM_MIND
 	end_trainer
 
+	def_trainer TATSUMI, "Tatsumi"
+	tr_mon LEVEL_FROM_BADGES + 10, DRACONEON @ LUM_BERRY
+		tr_moves DRAGON_PULSE_POLLEN_PUFF, AURA_SPHERE, FLAMETHROWER, CALM_MIND
+	end_trainer
+
 
 SECTION "ElderGroup", ROMX
 ElderGroup:

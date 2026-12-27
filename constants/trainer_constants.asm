@@ -635,6 +635,7 @@ DEF BETA EQU __trainer_class__
 	const MAKO ; custom pal
 	const AMI ; custom pal
 	const MINA ; custom pal
+	const TATSUMI ; custom pal
 
 	trainerclass ELDER
 	const LI
@@ -1367,6 +1368,7 @@ ENDM
 	trainerpal MAKO
 	trainerpal AMI
 	trainerpal MINA
+	trainerpal TATSUMI
 
 ; elders (wise trio)
 	trainerpal GAKU
