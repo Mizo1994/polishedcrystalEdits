@@ -150,7 +150,7 @@
 	const DRAINING_KISS ; $8e (Storm Front for StormFrontUsers)
 	const BRAVE_BIRD    ; $8f
 	const FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; $90 (Lumina Crash, Overdrive, Torch Song or Chilling Water for some Pokemon)
-	const WATER_PULSE   ; $91
+	const WATER_PULSE   ; $91 (Terrain Pulse for TerrainPulseUsers)
 	const DIZZY_PUNCH   ; $92 (Trop Kick for TropKickUsers, Dragon Rush for DragonRushUsers)
 	const POISON_FANG   ; $93
 	const STRANGE_STEAM ; $94 (Freeze Glare for FreezingGlareUsers, Shell Side Arm for ShellSideArmUsers)
@@ -481,6 +481,7 @@ DEF EGG_MOVE_CHANCE EQU STRUGGLE
 	const ANIM_SUPERPOWER         ; (Extreme Speed move ID, Superpower users)
 	const ANIM_DRAGON_RUSH        ; (Dizzy Punch move ID, Dragon Rush users)
 	const ANIM_SUPERCELL_SLAM     ; (High Jump Kick move ID, Supercell Slam users)
+	const ANIM_TERRAIN_PULSE      ; (Water Pulse move ID, Terrain Pulse users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $114

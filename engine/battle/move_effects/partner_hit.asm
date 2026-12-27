@@ -3,7 +3,8 @@
 
 PartnerHitEffect:
 ; The extra effects of Eevee's partner moves and Sparkling Aria, after the hit. They aren't added
-; effects by chance, so Shield Dust and Sheer Force don't matter.
+; effects by chance, so Shield Dust and Sheer Force don't matter. Terrain Pulse's is, and
+; effectchance has already rolled for it.
 	ld a, [wAttackMissed]
 	and a
 	ret nz
@@ -15,6 +16,8 @@ PartnerHitEffect:
 	jr z, .BaddyBad
 	cp EFFECT_SAPPY_SEED
 	jr z, .SappySeed
+	cp EFFECT_TERRAIN_PULSE
+	jr z, .TerrainPulse
 	cp EFFECT_FREEZY_FROST
 	jr z, .FreezyFrost
 
@@ -61,6 +64,12 @@ PartnerHitEffect:
 	ret z
 	ld hl, wEnemyScreens
 	ret
+
+.TerrainPulse:
+	ld a, [wEffectFailed]
+	and a
+	ret nz
+	; fallthrough
 
 .SappySeed:
 ; Seed the target, unless it can't be or already is.

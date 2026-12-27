@@ -221,4 +221,5 @@ MoveEffectsPointers:
 	dw MortalSpin
 	dw DragonTail
 	dw Superpower
+	dw TerrainPulse
 	assert_table_length NUM_MOVE_EFECTS

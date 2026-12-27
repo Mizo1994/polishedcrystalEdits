@@ -2035,6 +2035,11 @@ LaughingGasDescription:
 	next "Attack & Sp.Atk."
 	done
 
+TerrainPulseDescription:
+	text "May plant Leech"
+	next "Seed on the foe."
+	done
+
 GrudgeDescription:
 	text "Cuts HP to drain"
 	next "foes' PP 5 turns."

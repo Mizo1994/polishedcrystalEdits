@@ -12771,7 +12771,7 @@ endc
 	learnset 30, ENERGY_BALL
 	learnset 30, TRICK ; Strength Sap (egg move)
 	learnset 34, LEECH_SEED
-	learnset 38, TRI_ATTACK ; Terrain Pulse → Tri Attack
+	learnset 38, WATER_PULSE ; Terrain Pulse
 	learnset 50, SUPER_FANG ; Solar Blade (TM move)
 
 	evos_attacks Dolliv
@@ -12793,7 +12793,7 @@ endc
 	learnset 34, TRICK ; Strength Sap (egg or TM move of its line)
 	learnset 37, LEECH_SEED
 	learnset 41, EARTH_POWER
-	learnset 42, TRI_ATTACK ; Terrain Pulse → Tri Attack
+	learnset 42, WATER_PULSE ; Terrain Pulse
 	learnset 55, SUPER_FANG ; Solar Blade (TM move)
 
 	evos_attacks Arboliva
@@ -12817,7 +12817,7 @@ endc
 	learnset 38, TRICK ; Strength Sap (egg or TM move of its line)
 	learnset 39, LEECH_SEED
 	learnset 41, EARTH_POWER
-	learnset 46, TRI_ATTACK ; Terrain Pulse → Tri Attack
+	learnset 46, WATER_PULSE ; Terrain Pulse
 	learnset 48, DAZZLINGLEAM
 	learnset 52, PETAL_DANCE_AEROBLAST ; Petal Blizzard → Petal Dance
 	learnset 58, OVERHEAT_LEAF_DRACO ; Leaf Storm

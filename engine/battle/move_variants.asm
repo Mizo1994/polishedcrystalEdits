@@ -149,6 +149,7 @@ INCLUDE "data/pokemon/dragon_tail_users.asm"
 INCLUDE "data/pokemon/supercell_slam_users.asm"
 INCLUDE "data/pokemon/dragon_rush_users.asm"
 INCLUDE "data/pokemon/laughing_gas_users.asm"
+INCLUDE "data/pokemon/terrain_pulse_users.asm"
 INCLUDE "data/pokemon/twilight_night_users.asm"
 INCLUDE "data/pokemon/blood_moon_users.asm"
 INCLUDE "data/pokemon/hydra_blast_users.asm"
@@ -876,6 +877,8 @@ AdjustBattleMoveType:
 	dw .DragonTail
 	db BUBBLE_BEAM
 	dw .LaughingGas
+	db WATER_PULSE
+	dw .TerrainPulse
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw .GigatonHammer
 	db DRAGON_RAGE
@@ -1624,6 +1627,16 @@ AdjustBattleMoveType:
 	call GetBattleVarAddr
 	ld [hl], LAUGHING_GAS_POWER
 	lb de, EFFECT_LAUGHING_GAS, 100
+	jp .SetEffect
+
+.TerrainPulse:
+; Water Pulse's slot used as Terrain Pulse: stronger, with a 50% chance to plant
+; Leech Seed on the target.
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], TERRAIN_PULSE_POWER
+	lb de, EFFECT_TERRAIN_PULSE, 50
 	jp .SetEffect
 
 .FixedDamage:
@@ -2396,6 +2409,9 @@ MoveStatVariants:
 	db BUBBLE_BEAM
 	dw LaughingGasUsers
 	db POISON, 0
+	db WATER_PULSE
+	dw TerrainPulseUsers
+	db GRASS, 100
 	db DRAGON_RAGE
 	dw SonicBoomUsers
 	db FLYING, 0
@@ -4104,6 +4120,8 @@ MoveNameVariants:
 	dw SupercellSlamUsers, .SupercellSlam
 	db BUBBLE_BEAM
 	dw LaughingGasUsers, .LaughingGas
+	db WATER_PULSE
+	dw TerrainPulseUsers, .TerrainPulse
 	db CAPTIVATE
 	dw EerieImpulseUsers, .EerieImpulse
 	db BULK_UP
@@ -4255,6 +4273,7 @@ MoveNameVariants.StormFront:  db "Storm Front@"
 MoveNameVariants.DragonTail:  db "Dragon Tail@"
 MoveNameVariants.SupercellSlam: db "SupercelSlam@"
 MoveNameVariants.LaughingGas: db "Laughing Gas@"
+MoveNameVariants.TerrainPulse: db "Terrain Pulse@"
 MoveNameVariants.EerieSpell:  db "Eerie Spell@"
 MoveNameVariants.BitterBlade: db "Bitter Blade@"
 MoveNameVariants.FireFang:    db "Fire Fang@"
@@ -5088,6 +5107,11 @@ GetBubbleBeamFormIndex::
 	ld hl, LaughingGasUsers
 	jmp GetListMovesFormIndex
 
+GetWaterPulseFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Water Pulse, 1 Terrain Pulse.
+	ld hl, TerrainPulseUsers
+	jmp GetListMovesFormIndex
+
 GetDoubleKickFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Double Kick, 1 Triple Kick.
 	ld hl, TripleKickUsers
@@ -5260,6 +5284,7 @@ MoveAnimVariants:
 	anim_variant HI_JUMP_KICK, ANIM_DRAGON_TAIL, DragonTailUsers
 	anim_variant HI_JUMP_KICK, ANIM_SUPERCELL_SLAM, SupercellSlamUsers
 	anim_variant BUBBLE_BEAM, ANIM_LAUGHING_GAS, LaughingGasUsers
+	anim_variant WATER_PULSE, ANIM_TERRAIN_PULSE, TerrainPulseUsers
 	anim_variant HEAL_BELL, ANIM_AROMATHERAPY, AromatherapyUsers
 	anim_variant HEAL_BELL, ANIM_MAGUS_ROBE, MagusRobeUsers
 	anim_variant MEAN_LOOK_SPIDER_WEB, ANIM_SPIDER_WEB, SpiderWebUsers
