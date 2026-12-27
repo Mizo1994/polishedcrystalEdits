@@ -1630,14 +1630,12 @@ AdjustBattleMoveType:
 	jp .SetEffect
 
 .TerrainPulse:
-; Water Pulse's slot used as Terrain Pulse: stronger, with a 50% chance to plant
-; Leech Seed on the target.
+; Water Pulse's slot used as Terrain Pulse: stronger, with no added effect. It ignores
+; the target's stat changes like Darkest Lariat, and is super effective against Fire
+; (see AdjustTypeMultiplier).
 	push de
-	ld a, BATTLE_VARS_MOVE_POWER
-	call GetBattleVarAddr
-	ld [hl], TERRAIN_PULSE_POWER
-	lb de, EFFECT_TERRAIN_PULSE, 50
-	jp .SetEffect
+	lb de, EFFECT_DARKEST_LARIAT, TERRAIN_PULSE_POWER
+	jp .SetEffectAndPower
 
 .FixedDamage:
 ; Dragon Rage's slot used as Sonic Boom or Psywave (the Psychic-type variant):

@@ -2067,31 +2067,6 @@ LaughingGas:
 	posthiteffects
 	endmove
 
-TerrainPulse:
-; Water Pulse's slot for Terrain Pulse users (see AdjustBattleMoveType and
-; PartnerHitEffect)
-	checkobedience
-	usedmovetext
-	doturn
-	hastarget
-	checkhit
-	checkpriority
-	critical
-	damagestats
-	damagecalc
-	stab
-	damagevariation
-	moveanim
-	failuretext
-	applydamage
-	criticaltext
-	supereffectivetext
-	postfainteffects
-	effectchance
-	partnerhit
-	posthiteffects
-	endmove
-
 StormFront:
 ; Draining Kiss's slot for Storm Front users (see AdjustBattleMoveType)
 	checkobedience

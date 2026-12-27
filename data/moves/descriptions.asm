@@ -2036,8 +2036,8 @@ LaughingGasDescription:
 	done
 
 TerrainPulseDescription:
-	text "May plant Leech"
-	next "Seed on the foe."
+	text "Beats Fire. Skips"
+	next "foe's stat changes."
 	done
 
 GrudgeDescription:

@@ -317,6 +317,7 @@ SuperEffectiveMoves:
 	db DREAM_EATER,  ELECTRIC, GROUND ; Crystal Bolt
 	db AURA_SPHERE,  DRAGON,   FAIRY  ; Regal Burst
 	db DRAINING_KISS, FLYING,  WATER  ; Storm Front
+	db WATER_PULSE,  GRASS,    FIRE   ; Terrain Pulse
 	db 0 ; end
 
 AdjustTypeMultiplier::

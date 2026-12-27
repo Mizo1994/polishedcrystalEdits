@@ -2297,11 +2297,11 @@ BattleAnim3_IronTail:
 
 BattleAnim3_TerrainPulse:
 	; Water Pulse's slot for Terrain Pulse users: the user draws in the force of nature
-	; and sends a pulse through the earth. Roots and rocks burst out of the ground
-	; along its way until the terrain itself erupts under the target, and seeds sprout
-	; where it stood.
+	; and sends a pulse through the earth. Wood, leaves and flowers burst out of the
+	; ground along its way until the terrain itself erupts under the target.
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_ABSORB
-	anim_4gfx ANIM_GFX_CHARGE, ANIM_GFX_DRUM_ROOT, ANIM_GFX_ROCKS, ANIM_GFX_PLANT
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_PINK
+	anim_3gfx ANIM_GFX_CHARGE, ANIM_GFX_PLANT, ANIM_GFX_PETALS
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $30, $1, $0
 .gather
 	anim_sound 0, 0, SFX_STRENGTH
@@ -2309,6 +2309,8 @@ BattleAnim3_TerrainPulse:
 	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 96, $10
 	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 96, $20
 	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 96, $30
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 44, 92, $5c
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 44, 92, $e8
 	anim_wait 8
 	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 96, $8
 	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 96, $18
@@ -2318,46 +2320,47 @@ BattleAnim3_TerrainPulse:
 	anim_loop 2, .gather
 	anim_wait 16
 	anim_clearobjs
+	anim_wait 1
+	anim_5gfx ANIM_GFX_DRUM_ROOT, ANIM_GFX_ROCKS, ANIM_GFX_PLANT, ANIM_GFX_FLOWER, ANIM_GFX_WOOD_HAMMER
 	; the pulse runs through the ground
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $0
 	anim_sound 0, 0, SFX_EGG_BOMB
 	anim_obj ANIM_OBJ_EARTH_ROOT, 72, 106, $2
-	anim_obj ANIM_OBJ_EARTH_ROCK, 72, 100, $5c
-	anim_wait 8
+	anim_obj ANIM_OBJ_EARTH_FLOWER, 72, 98, $5c
+	anim_obj ANIM_OBJ_EARTH_LEAF, 72, 98, $e8
+	anim_wait 10
 	anim_sound 6, 2, SFX_EGG_BOMB
 	anim_obj ANIM_OBJ_EARTH_ROOT, 90, 96, $82
-	anim_obj ANIM_OBJ_EARTH_ROCK, 90, 90, $e8
-	anim_wait 8
+	anim_obj ANIM_OBJ_EARTH_LOG, 90, 88, $5c
+	anim_obj ANIM_OBJ_EARTH_FLOWER, 90, 88, $e8
+	anim_wait 10
 	anim_sound 6, 2, SFX_EGG_BOMB
 	anim_obj ANIM_OBJ_EARTH_ROOT, 108, 84, $3
-	anim_obj ANIM_OBJ_EARTH_ROCK, 108, 78, $5c
-	anim_wait 10
+	anim_obj ANIM_OBJ_EARTH_FLOWER, 108, 76, $5c
+	anim_obj ANIM_OBJ_EARTH_LEAF, 108, 76, $e8
+	anim_wait 12
 	; and the terrain erupts
 	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $28, $4, $0
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $4, $0
 	anim_sound 0, 1, SFX_MEGA_KICK
 	anim_obj ANIM_OBJ_EARTH_ROOT, 122, 72, $4
 	anim_obj ANIM_OBJ_EARTH_ROOT, 152, 72, $84
 	anim_obj ANIM_OBJ_EARTH_ROOT, 137, 74, $5
-	anim_obj ANIM_OBJ_EARTH_ROCK, 136, 64, $28
-	anim_obj ANIM_OBJ_EARTH_ROCK, 136, 64, $5c
-	anim_obj ANIM_OBJ_EARTH_ROCK, 136, 64, $e8
-	anim_obj ANIM_OBJ_EARTH_ROCK, 136, 64, $9c
-	anim_wait 12
-	anim_sound 0, 1, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 72, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 72, $e8
+	anim_wait 24
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EARTH_LOG, 136, 72, $5c
+	anim_obj ANIM_OBJ_EARTH_LOG, 136, 72, $d0
+	anim_obj ANIM_OBJ_EARTH_FLOWER, 136, 72, $28
+	anim_obj ANIM_OBJ_EARTH_FLOWER, 136, 72, $e8
+	anim_wait 8
+	anim_sound 0, 1, SFX_SWEET_SCENT
+	anim_obj ANIM_OBJ_EARTH_FLOWER, 136, 72, $50
+	anim_obj ANIM_OBJ_EARTH_FLOWER, 136, 72, $9c
 	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $28
 	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $5c
 	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $10
 	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $e8
-	anim_wait 40
-	anim_clearobjs
-	; seeds take root
-	anim_sound 16, 2, SFX_VINE_WHIP
-	anim_obj ANIM_OBJ_LEECH_SEED, 48, 80, $20
-	anim_wait 8
-	anim_sound 16, 2, SFX_VINE_WHIP
-	anim_obj ANIM_OBJ_LEECH_SEED, 48, 80, $30
-	anim_wait 32
-	anim_sound 0, 1, SFX_CHARGE
 	anim_wait 56
 	anim_ret
