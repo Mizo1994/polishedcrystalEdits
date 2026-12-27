@@ -227,7 +227,26 @@ if !DEF(MONOCHROME) && !DEF(NOIR)
 	; which then get varied like any other mon's
 	assert HIGH(VIVILLON) << MON_EXTSPECIES_F == EXTSPECIES_MASK
 	assert VIVILLON + 1 == FLABEBE && FLABEBE + 1 == FLOETTE && FLOETTE + 1 == FLORGES
-	sub LOW(VIVILLON)
+	assert HIGH(ZIGZAGOON) << MON_EXTSPECIES_F == EXTSPECIES_MASK
+	assert ZIGZAGOON + 1 == LINOONE && LINOONE + 1 == OBSTAGOON
+	; Zigzagoon, Linoone and Obstagoon stay gray, since varying their colors
+	; would tint them (their shiny colors do vary)
+	sub LOW(ZIGZAGOON)
+	cp OBSTAGOON - ZIGZAGOON + 1
+	jr nc, .not_gray
+	ld a, [wColorVaryShiny]
+	and SHINY_MASK
+	jr nz, .VaryColors
+	inc hl
+	inc hl
+	inc hl
+	inc hl
+	pop af
+	ldh [rWBK], a
+	ret
+
+.not_gray
+	add LOW(ZIGZAGOON) - LOW(VIVILLON)
 	cp FLORGES - VIVILLON + 1
 	call c, SetWingOrFlowerColorByDVs
 endc
