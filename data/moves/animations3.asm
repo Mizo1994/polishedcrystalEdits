@@ -1842,6 +1842,7 @@ BattleAnim3_Pluck:
 	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $20
 	anim_obj ANIM_OBJ_FEATHER_BURST, 132, 56, $0
 	anim_wait 48
+	anim_ret
 
 BattleAnim3_BanefulBunker:
 	; Minimize's slot for Baneful Bunker users: a poison purple shield closes around the
