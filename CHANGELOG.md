@@ -126,6 +126,7 @@ Changes since v3.2.3 include a fourth player character, a cable car to Mt. Moon 
 - Give Perrserker Sharpness in place of Battle Armor. After the Elite Four, the traveling trainers Adam, Bruce, and Soren each have one that uses VikingCleave, and your rival's Kingambit uses Kowtow Cleave.
 - The traveling trainers Andre and Magnus can have a Raticate, and Bruce and Candela a Luxray, with Strong Jaw and four biting moves.
 - Each traveling trainer now has five teams instead of three, and New Game or New Game+ picks one of them. The 32 new teams include a flying team led by Aerodactyl or Noivern with Wyvern Cry, dragon teams with Dragon Cheer and a Harbinger Draconeon, teams that wear you down with Grudge, Séance, Curse, Spellbind, and Fairy Dust, and many rarely used Pokémon.
+- Johto's regular trainers are a little tougher: their strongest Pokémon hold items, most trainers who had only one Pokémon have a partner for it, twelve trainers who relied on level-up moves have proper movesets, and a few Pokémon that were overdue have evolved.
 - Give X-Scissor a high critical-hit ratio and increase Iron Tail's accuracy to 80%.
 
 ### Fixes
