@@ -2381,7 +2381,7 @@ BattleAnim3_TerrainPulse:
 	anim_ret
 
 BattleAnim3_RageFist:
-	; Rage's slot for Rage Fist users: ghostly fire gathers around the user as its rage
+	; Wild Charge's slot for Rage Fist users: ghostly fire gathers around the user as its rage
 	; builds up in the dark, then blazing fists rain down on the target, and a last huge
 	; punch blows up in ghost fire
 	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_FIRE

@@ -2520,7 +2520,7 @@ IsPunchingMove:
 ; (Bullet Punch) for BulletPunchUsers, Shadow Sneak (Mach Punch) for
 ; MachPunchUsers, Drill Peck (Meteor Mash, Plasma Fists) for MeteorMashUsers and
 ; PlasmaFistsUsers, Ceaseless Edge (Focus Punch) for FocusPunchUsers, Head
-; Smash (Headlong Rush) for HeadlongRushUsers, and Rage (Rage Fist) for
+; Smash (Headlong Rush) for HeadlongRushUsers, and Wild Charge (Rage Fist) for
 ; RageFistUsers. The
 ; elemental punches are not punches for ElemFangUsers (they're fangs).
 	ld a, BATTLE_VARS_MOVE
@@ -2543,8 +2543,8 @@ IsPunchingMove:
 	jr z, .ceaseless_edge
 	cp HEAD_SMASH
 	jr z, .head_smash
-	cp RAGE
-	jr z, .rage
+	cp WILD_CHARGE
+	jr z, .wild_charge
 	cp DIZZY_PUNCH
 	jr z, .dizzy_punch
 	ld hl, PunchingMoves
@@ -2600,7 +2600,7 @@ IsPunchingMove:
 	ld hl, HeadlongRushUsers
 	jr .check_users
 
-.rage
+.wild_charge
 	ld hl, RageFistUsers
 	jr .check_users
 
@@ -2689,8 +2689,7 @@ IsSlicingMove:
 	ret
 
 .rage
-; Kowtow Cleave, VikingCleave and Sacred Sword are slicing moves, Rage, Darkest
-; Lariat and Rage Fist aren't
+; Kowtow Cleave, VikingCleave and Sacred Sword are slicing moves, Rage and Darkest Lariat aren't
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_ALWAYS_HIT

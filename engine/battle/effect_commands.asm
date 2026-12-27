@@ -6706,7 +6706,7 @@ BoostJumptable:
 	dbw VENOSHOCK,  DoVenoshock
 	dbw KNOCK_OFF,  DoKnockOff
 	dbw PURSUIT,    DoPursuit
-	dbw RAGE,       DoRageFist
+	dbw WILD_CHARGE, DoRageFist
 	dbw -1, -1
 
 BattleCommand_conditionalboost:

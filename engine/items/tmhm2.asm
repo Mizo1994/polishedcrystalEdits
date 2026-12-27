@@ -1019,8 +1019,8 @@ GetMoveDesc:
 .not_feint_attack
 	cp RAGE
 	jr nz, .not_rage
-	; Rage's slot doubles as Kowtow Cleave, Darkest Lariat, VikingCleave,
-	; Sacred Sword and Rage Fist
+	; Rage's slot doubles as Kowtow Cleave, Darkest Lariat, VikingCleave and
+	; Sacred Sword
 	farcall GetRageFormIndex
 	and a
 	ld hl, RageDescription
@@ -1034,10 +1034,7 @@ GetMoveDesc:
 	dec a
 	ld hl, VikingCleaveDescription
 	ret z
-	dec a
 	ld hl, SacredSwordDescription
-	ret z
-	ld hl, RageFistDescription
 	ret
 
 .not_rage
@@ -1380,6 +1377,17 @@ GetMoveDesc:
 	ret
 
 .not_water_pulse
+	cp WILD_CHARGE
+	jr nz, .not_wild_charge
+	; Wild Charge's slot doubles as Rage Fist
+	farcall GetWildChargeFormIndex
+	and a
+	ld hl, WildChargeDescription
+	ret z
+	ld hl, RageFistDescription
+	ret
+
+.not_wild_charge
 	cp DRAINING_KISS
 	jr nz, .not_draining_kiss
 	; Draining Kiss's slot doubles as Storm Front

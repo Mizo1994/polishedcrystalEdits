@@ -1,4 +1,4 @@
-; Rage Fist (Rage's slot for RageFistUsers) has RAGE_FIST_POWER for each time that the
+; Rage Fist (Wild Charge's slot for RageFistUsers) has RAGE_FIST_POWER for each time that the
 ; user was hit since it was sent out, plus one. Unlike in the main games, switching out
 ; resets the count (see NewBattleMonStatus and NewEnemyMonStatus). Each hit of a
 ; multi-hit move counts, and hits on a Substitute don't.

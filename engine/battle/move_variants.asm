@@ -880,6 +880,8 @@ AdjustBattleMoveType:
 	dw .LaughingGas
 	db WATER_PULSE
 	dw .TerrainPulse
+	db WILD_CHARGE
+	dw .RageFist
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw .GigatonHammer
 	db DRAGON_RAGE
@@ -1638,6 +1640,13 @@ AdjustBattleMoveType:
 	lb de, EFFECT_DARKEST_LARIAT, TERRAIN_PULSE_POWER
 	jp .SetEffectAndPower
 
+.RageFist:
+; Wild Charge's slot used as Rage Fist: weaker and with no recoil, but it gets stronger
+; the more the user was hit (see RageFistBoost).
+	push de
+	lb de, EFFECT_RAGE_FIST, RAGE_FIST_POWER
+	jp .SetEffectAndPower
+
 .FixedDamage:
 ; Dragon Rage's slot used as Sonic Boom or Psywave (the Psychic-type variant):
 ; their power is the damage they do, except that PSYWAVE_POWER makes it random (see
@@ -1803,11 +1812,9 @@ AdjustBattleMoveType:
 
 .KowtowCleave:
 ; Rage's slot used as Kowtow Cleave (accuracy -1), Darkest Lariat, VikingCleave
-; (the Steel-type variant), Sacred Sword (the Fighting-type one) or Rage Fist (the
-; Ghost-type one): instead of raising a stat, the first never misses, the second and
-; the fourth ignore the target's stat changes, the third does both, and the fifth is
-; weaker but gets stronger the more the user was hit (see RageFistBoost). The others
-; are stronger than Rage.
+; (the Steel-type variant) or Sacred Sword (the Fighting-type one): stronger, and
+; instead of raising a stat, the first never misses, the second and the fourth ignore
+; the target's stat changes and the third does both.
 	push de
 	ld a, d
 	cp STEEL
@@ -1820,11 +1827,6 @@ AdjustBattleMoveType:
 	lb de, EFFECT_DARKEST_LARIAT, SACRED_SWORD_POWER
 	jr .got_rage_variant
 .not_sacred_sword
-	cp GHOST
-	jr nz, .not_rage_fist
-	lb de, EFFECT_RAGE_FIST, RAGE_FIST_POWER
-	jr .got_rage_variant
-.not_rage_fist
 	inc e
 	assert KOWTOW_CLEAVE_POWER == DARKEST_LARIAT_POWER
 	lb de, EFFECT_ALWAYS_HIT, KOWTOW_CLEAVE_POWER
@@ -2358,9 +2360,6 @@ MoveStatVariants:
 	db RAGE
 	dw SacredSwordUsers
 	db FIGHTING, 100
-	db RAGE
-	dw RageFistUsers
-	db GHOST, 100
 	db BUG_BUZZ
 	dw SparklingAriaUsers
 	db WATER, 0
@@ -2421,6 +2420,9 @@ MoveStatVariants:
 	db WATER_PULSE
 	dw TerrainPulseUsers
 	db GRASS, 100
+	db WILD_CHARGE
+	dw RageFistUsers
+	db GHOST, 100
 	db DRAGON_RAGE
 	dw SonicBoomUsers
 	db FLYING, 0
@@ -4131,6 +4133,8 @@ MoveNameVariants:
 	dw LaughingGasUsers, .LaughingGas
 	db WATER_PULSE
 	dw TerrainPulseUsers, .TerrainPulse
+	db WILD_CHARGE
+	dw RageFistUsers, .RageFist
 	db CAPTIVATE
 	dw EerieImpulseUsers, .EerieImpulse
 	db BULK_UP
@@ -4157,8 +4161,6 @@ MoveNameVariants:
 	dw VikingCleaveUsers, .VikingCleave
 	db RAGE
 	dw SacredSwordUsers, .SacredSword
-	db RAGE
-	dw RageFistUsers, .RageFist
 	db BUG_BUZZ
 	dw SparklingAriaUsers, .SparklingAria
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
@@ -4917,12 +4919,7 @@ GetFeintAttackFormIndex::
 
 GetRageFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Rage, 1 Kowtow Cleave, 2 Darkest Lariat,
-; 3 VikingCleave, 4 Sacred Sword, 5 Rage Fist.
-	ld hl, RageFistUsers
-	call GetListMovesFormIndex
-	and a
-	ld a, 5
-	ret nz
+; 3 VikingCleave, 4 Sacred Sword.
 	ld hl, SacredSwordUsers
 	call GetListMovesFormIndex
 	and a
@@ -5129,6 +5126,11 @@ GetWaterPulseFormIndex::
 	ld hl, TerrainPulseUsers
 	jmp GetListMovesFormIndex
 
+GetWildChargeFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Wild Charge, 1 Rage Fist.
+	ld hl, RageFistUsers
+	jmp GetListMovesFormIndex
+
 GetDoubleKickFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Double Kick, 1 Triple Kick.
 	ld hl, TripleKickUsers
@@ -5302,6 +5304,7 @@ MoveAnimVariants:
 	anim_variant HI_JUMP_KICK, ANIM_SUPERCELL_SLAM, SupercellSlamUsers
 	anim_variant BUBBLE_BEAM, ANIM_LAUGHING_GAS, LaughingGasUsers
 	anim_variant WATER_PULSE, ANIM_TERRAIN_PULSE, TerrainPulseUsers
+	anim_variant WILD_CHARGE, ANIM_RAGE_FIST, RageFistUsers
 	anim_variant HEAL_BELL, ANIM_AROMATHERAPY, AromatherapyUsers
 	anim_variant HEAL_BELL, ANIM_MAGUS_ROBE, MagusRobeUsers
 	anim_variant MEAN_LOOK_SPIDER_WEB, ANIM_SPIDER_WEB, SpiderWebUsers
@@ -5372,7 +5375,6 @@ MoveAnimVariants:
 	anim_variant RAGE, ANIM_DARKEST_LARIAT, DarkestLariatUsers
 	anim_variant RAGE, ANIM_VIKING_CLEAVE, VikingCleaveUsers
 	anim_variant RAGE, ANIM_SACRED_SWORD, SacredSwordUsers
-	anim_variant RAGE, ANIM_RAGE_FIST, RageFistUsers
 	anim_variant VENOSHOCK, ANIM_GRAVEL_STORM, GravelStormUsers
 	anim_variant ICICLE_SPEAR, ANIM_WATER_SHURIKEN, WaterShurikenUsers
 	anim_variant MAGNITUDE, ANIM_BULLET_SEED, BulletSeedUsers

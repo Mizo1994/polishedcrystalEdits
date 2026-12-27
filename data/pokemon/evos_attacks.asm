@@ -1750,7 +1750,7 @@ endc
 	learnset 26, REVERSAL ; Assurance → egg move
 	learnset 29, FEINT_ATTACK ; Punishment → new move
 	learnset 33, THRASH
-	learnset 35, RAGE ; Rage Fist (shares its slot)
+	learnset 35, WILD_CHARGE ; Rage Fist (shares its slot)
 	learnset 36, CLOSE_COMBAT
 	learnset 37, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 40, SCREECH
@@ -1761,7 +1761,7 @@ endc
 	evos_attacks Primeape
 	evo_data EVOLVE_MOVE, OUTRAGE, ANNIHILAPE
 	learnset 1, OUTRAGE
-	learnset 1, RAGE ; Rage Fist (shares its slot); evolution move
+	learnset 1, RAGE ; evolution move
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LOW_KICK
 	learnset 1, LEER
@@ -1779,7 +1779,7 @@ endc
 	learnset 28, THUNDERPUNCH_THUNDER_FANG
 	learnset 30, FEINT_ATTACK ; Punishment → new move
 	learnset 35, THRASH
-	learnset 35, RAGE ; Rage Fist (shares its slot)
+	learnset 35, WILD_CHARGE ; Rage Fist (shares its slot)
 	learnset 37, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 39, CLOSE_COMBAT
 	learnset 44, SCREECH
@@ -8557,7 +8557,7 @@ endc
 	evos_attacks Annihilape
 	learnset 1, SHADOW_CLAW ; Shadow Punch → similar move ; evolution move
 	learnset 1, OUTRAGE
-	learnset 1, RAGE ; Rage Fist (shares its slot)
+	learnset 1, RAGE
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, LOW_KICK
 	learnset 1, LEER
@@ -8576,7 +8576,7 @@ endc
 	learnset 30, FEINT_ATTACK ; Punishment → new move
 	learnset 32, SHELL_SMASH ; Grudge
 	learnset 35, THRASH
-	learnset 35, RAGE ; Rage Fist (shares its slot)
+	learnset 35, WILD_CHARGE ; Rage Fist (shares its slot)
 	learnset 37, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 39, CLOSE_COMBAT
 	learnset 42, DAZZLE ; Séance

@@ -129,13 +129,13 @@ GetTempMonMovePower::
 	cp OCTAZOOKA_MIRROR_SHOT
 	jr z, .octazooka
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
-	jp z, .gigaton_power
+	jr z, .gigaton_power
 	cp RAGE
 	jp z, .rage
 	cp BUG_BITE
 	jp z, .bug_bite
 	cp DIZZY_PUNCH
-	jp z, .dizzy_punch
+	jr z, .dizzy_punch
 	cp HI_JUMP_KICK
 	jp z, .hi_jump_kick
 	cp MYSTIC_FIRE
@@ -188,12 +188,12 @@ GetTempMonMovePower::
 	cp DRAGON
 	ld b, CLANGING_SCALES_POWER
 	jp z, .variant
-	jp .base
+	jr .base
 .octazooka
 	ld a, d
 	cp DARK ; Mirror Shot is as strong as Octazooka
 	ld b, THROAT_CHOP_POWER
-	jp z, .variant
+	jr z, .variant
 	jr .base
 .gigaton_power
 	ld a, d
@@ -231,9 +231,6 @@ GetTempMonMovePower::
 	jr z, .variant
 	cp FIGHTING
 	ld b, SACRED_SWORD_POWER
-	jr z, .variant
-	cp GHOST
-	ld b, RAGE_FIST_POWER
 	jr z, .variant
 	assert KOWTOW_CLEAVE_POWER == DARKEST_LARIAT_POWER
 	ld b, KOWTOW_CLEAVE_POWER
@@ -300,6 +297,7 @@ GetTempMonMovePower::
 	db EXTREMESPEED, SUPERPOWER_POWER
 	db BUBBLE_BEAM, LAUGHING_GAS_POWER
 	db WATER_PULSE, TERRAIN_PULSE_POWER
+	db WILD_CHARGE, RAGE_FIST_POWER
 	db MOONBLAST, BOIL_POWER
 	db FLAMETHROWER, FREEZE_DRY_POWER
 	db DREAM_EATER, CRYSTAL_BOLT_POWER
