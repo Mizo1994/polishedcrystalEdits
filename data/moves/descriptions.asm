@@ -698,7 +698,7 @@ SupersonicDescription:
 
 ShockwaveDescription:
 	text "A crackling wave."
-	next "May raise Sp.Atk."
+	next "Raises Sp.Atk."
 	done
 
 DefenseCurlDescription:
