@@ -472,6 +472,7 @@ endc
 	fardw3 BattleAnim3_Superpower
 	fardw3 BattleAnim3_DragonRush
 	fardw3 BattleAnim3_SupercellSlam
+	fardw3 BattleAnim3_TerrainPulse
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn

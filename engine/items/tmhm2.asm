@@ -1366,6 +1366,17 @@ GetMoveDesc:
 	ret
 
 .not_bubble_beam
+	cp WATER_PULSE
+	jr nz, .not_water_pulse
+	; Water Pulse's slot doubles as Terrain Pulse
+	farcall GetWaterPulseFormIndex
+	and a
+	ld hl, WaterPulseDescription
+	ret z
+	ld hl, TerrainPulseDescription
+	ret
+
+.not_water_pulse
 	cp DRAINING_KISS
 	jr nz, .not_draining_kiss
 	; Draining Kiss's slot doubles as Storm Front

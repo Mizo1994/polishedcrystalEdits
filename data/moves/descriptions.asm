@@ -2035,6 +2035,11 @@ LaughingGasDescription:
 	next "Attack & Sp.Atk."
 	done
 
+TerrainPulseDescription:
+	text "Beats Fire. Skips"
+	next "foe's stat changes."
+	done
+
 GrudgeDescription:
 	text "Cuts HP to drain"
 	next "foes' PP 5 turns."

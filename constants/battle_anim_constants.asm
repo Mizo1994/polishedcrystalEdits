@@ -539,7 +539,11 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_NEEDLE_SWARM
 	const ANIM_OBJ_CROSS_POISON_DROPLET
 	const ANIM_OBJ_BARB
+	const ANIM_OBJ_EARTH_VINE
+	const ANIM_OBJ_EARTH_FLOWER
+	const ANIM_OBJ_EARTH_LEAF
 DEF NUM_ANIM_OBJS EQU const_value
+	assert NUM_ANIM_OBJS <= $200, "anim_obj can only use objects below $200"
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
 	const_def
