@@ -107,6 +107,10 @@ FalknerGroup:
 		tr_extra SYNCHRONIZE
 		tr_evs 32 HP
 		tr_moves PECK, LEER, SEISMIC_TOSS_NIGHT_SHADE, MUD_SLAP_TWIN_BEAM
+	tr_mon LEVEL_FROM_BADGES + 8, MURKROW, MALE
+		tr_extra PRANKSTER
+		tr_evs 32 HP
+		tr_moves PECK, THUNDER_WAVE_GLARE_STUN_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, CHARM ; Confuse Ray, Feather Dance
 	tr_mon LEVEL_FROM_BADGES + 7, HOOTHOOT, MALE
 		tr_extra INSOMNIA
 		tr_evs 32 HP
@@ -115,10 +119,6 @@ FalknerGroup:
 		tr_extra KEEN_EYE
 		tr_evs 32 HP
 		tr_moves GUST, MUD_SLAP_TWIN_BEAM, QUICK_ATTACK, ROOST
-	tr_mon LEVEL_FROM_BADGES + 8, MURKROW, MALE
-		tr_extra PRANKSTER
-		tr_evs 32 HP
-		tr_moves PECK, THUNDER_WAVE_GLARE_STUN_SPORE, SUPERSONIC_CONFUSE_RAY_SWEET_KISS, CHARM ; Confuse Ray, Feather Dance
 	end_trainer
 
 	def_trainer 2, "Falkner"
