@@ -309,6 +309,10 @@ SaveOptions:
 	jmp CloseSRAM
 
 SavePlayerData:
+	ld a, [RomHeaderChecksum]
+	ld [wSavedRomChecksum], a
+	ld a, [RomHeaderChecksum + 1]
+	ld [wSavedRomChecksum + 1], a
 	ld a, BANK(sPlayerData)
 	call GetSRAMBank
 	ld hl, wPlayerData
