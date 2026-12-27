@@ -222,4 +222,6 @@ MoveEffectsPointers:
 	dw DragonTail
 	dw Superpower
 	dw ConditionalBoostHit ; EFFECT_RAGE_FIST
+	dw Protect ; EFFECT_BANEFUL_BUNKER
+	dw ShellTrap
 	assert_table_length NUM_MOVE_EFECTS

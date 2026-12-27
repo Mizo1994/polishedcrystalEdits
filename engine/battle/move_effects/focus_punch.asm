@@ -3,7 +3,8 @@
 
 StartFocusPunches:
 ; At the start of the turn, before anyone acts, whoever selected Focus Punch
-; tightens its focus, in the order that they will act.
+; tightens its focus and whoever selected Shell Trap sets it, in the order that they
+; will act.
 	ldh a, [hBattleTurn]
 	push af
 	ld a, [wEnemyGoesFirst]
@@ -22,18 +23,27 @@ StartFocusPunches:
 	ret z
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
+	ld de, FOCUS_ENERGY
+	ld hl, TighteningFocusText
 	cp EFFECT_FOCUS_PUNCH
+	jr z, .got_move
+	ld de, ANIM_SHELL_TRAP_SET
+	ld hl, SetShellTrapText
+	cp EFFECT_SHELL_TRAP
 	ret nz
+.got_move
+	push hl
 	ld a, BATTLE_VARS_STATUS
 	call GetBattleVar
+	pop hl
 	and SLP_MASK
 	ret nz
 
+	push hl
 	xor a
 	ld [wNumHits], a
-	ld de, FOCUS_ENERGY
 	farcall PlayBattleAnimDE_OnlyIfVisible
-	ld hl, TighteningFocusText
+	pop hl
 	jmp StdBattleTextbox
 
 FocusPunchEffect:
@@ -43,5 +53,20 @@ FocusPunchEffect:
 	bit TURNFLAG_TOOK_DAMAGE_F, a
 	ret z
 	ld hl, LostFocusText
+	call StdBattleTextbox
+	farjp EndMoveEffect
+
+ShellTrapEffect:
+; Shell Trap (Counter's slot for ShellTrapUsers) only goes off if a physical move took
+; some of the user's HP earlier in the turn. Damage dealt to its Substitute doesn't
+; count.
+	ld a, [wBattleTurnFlags]
+	bit TURNFLAG_TOOK_DAMAGE_F, a
+	jr z, .failed
+	ld a, 1 << PHYSICAL
+	farcall HasOpponentDamagedUs
+	ret nz
+.failed
+	ld hl, ShellTrapFailedText
 	call StdBattleTextbox
 	farjp EndMoveEffect

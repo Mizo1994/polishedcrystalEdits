@@ -101,6 +101,7 @@ DEF BODY_PRESS_POWER       EQU 80 ; Foul Play's slot
 DEF FLIP_TURN_POWER        EQU 70 ; Bug Bite's slot
 DEF HEAT_WAVE_POWER        EQU 95 ; Petal Dance's slot
 DEF FOCUS_PUNCH_POWER      EQU 150 ; Ceaseless Edge's slot
+DEF SHELL_TRAP_POWER       EQU 150 ; Counter's slot
 DEF PLASMA_FISTS_POWER     EQU 100 ; Drill Peck's slot
 DEF FLOWER_TRICK_POWER     EQU 70 ; Feint Attack's slot
 DEF KOWTOW_CLEAVE_POWER    EQU 85 ; Rage's slot

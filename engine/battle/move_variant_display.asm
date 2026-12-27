@@ -119,7 +119,7 @@ GetTempMonMovePower::
 	cp EXTRASENSORY
 	jr z, .extrasensory
 	cp HYDRO_PUMP_ARMOR_CANNON
-	jr z, .hydro_pump
+	jp z, .hydro_pump
 	cp PETAL_DANCE_AEROBLAST
 	jp z, .petal_dance
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
@@ -127,17 +127,19 @@ GetTempMonMovePower::
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jp z, .drill_peck
 	cp OCTAZOOKA_MIRROR_SHOT
-	jr z, .octazooka
+	jp z, .octazooka
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
-	jr z, .gigaton_power
+	jp z, .gigaton_power
 	cp RAGE
 	jp z, .rage
 	cp BUG_BITE
 	jp z, .bug_bite
 	cp DIZZY_PUNCH
-	jr z, .dizzy_punch
+	jp z, .dizzy_punch
 	cp HI_JUMP_KICK
 	jp z, .hi_jump_kick
+	cp MINIMIZE
+	jp z, .minimize
 	cp MYSTIC_FIRE
 	jp z, .mystic_fire
 	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
@@ -282,6 +284,13 @@ GetTempMonMovePower::
 	pop hl
 	ret
 
+.minimize
+	ld a, d
+	cp FLYING ; Baneful Bunker does no damage, like Minimize
+	ld b, DEFOG_POWER
+	jr z, .variant
+	jr .base
+
 .VariantPowers:
 ; move, power of its variant
 	db FAKE_OUT, FIRST_IMPRESSION_POWER
@@ -309,5 +318,5 @@ GetTempMonMovePower::
 	db RAZOR_LEAF, SCALE_SHOT_POWER
 	db VENOSHOCK, GRAVEL_STORM_POWER
 	db WRAP, MORTAL_SPIN_POWER
-	db MINIMIZE, DEFOG_POWER
+	db COUNTER, SHELL_TRAP_POWER
 .VariantPowersEnd:

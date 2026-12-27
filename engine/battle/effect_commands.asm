@@ -2718,12 +2718,14 @@ BattleCommand_failuretext:
 
 	sub EFFECT_DOUBLE_HIT
 	cp NUM_LOOPING_EFFECTS
-	jmp nc, EndMoveEffect
+	jr nc, .done
 
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVarAddr
 	res SUBSTATUS_IN_LOOP, [hl]
 	call BattleCommand_raisesub
+.done
+	farcall BanefulBunkerPoison
 	jmp EndMoveEffect
 
 .fly_dig
@@ -2732,7 +2734,7 @@ BattleCommand_failuretext:
 	res SUBSTATUS_UNDERGROUND, [hl]
 	res SUBSTATUS_FLYING, [hl]
 	call AppearUserRaiseSub
-	jmp EndMoveEffect
+	jr .done
 
 CheckDisguiseBreak:
 ; If the opponent is an intact Mimikyu with Disguise, the hit only busts the

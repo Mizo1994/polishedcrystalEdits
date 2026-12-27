@@ -503,7 +503,7 @@ ParsePlayerAction:
 .using_move
 	ld a, [wBattleType]
 	cp BATTLETYPE_GHOST
-	jr z, .lavender_ghost
+	jmp z, .lavender_ghost
 
 	call SetPlayerTurn
 	call CheckLockedIn
@@ -551,6 +551,8 @@ ParsePlayerAction:
 	cp EFFECT_PROTECT
 	jr z, .continue_protect
 	cp EFFECT_ENDURE
+	jr z, .continue_protect
+	cp EFFECT_BANEFUL_BUNKER
 	jr z, .continue_protect
 	xor a
 	ld [wPlayerProtectCount], a
@@ -6254,6 +6256,8 @@ ParseEnemyAction:
 	cp EFFECT_PROTECT
 	ret z
 	cp EFFECT_ENDURE
+	ret z
+	cp EFFECT_BANEFUL_BUNKER
 	ret z
 	xor a
 	ld [wEnemyProtectCount], a

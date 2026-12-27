@@ -474,6 +474,9 @@ endc
 	fardw3 BattleAnim3_SupercellSlam
 	fardw3 BattleAnim3_TerrainPulse
 	fardw3 BattleAnim3_RageFist
+	fardw3 BattleAnim3_BanefulBunker
+	fardw3 BattleAnim3_ShellTrap
+	fardw3 BattleAnim3_ShellTrapSet
 	fardw2 BattleAnim2_Dazzled
 	fardw BattleAnim_Slp
 	fardw BattleAnim_Brn

@@ -335,7 +335,7 @@ endc
 	db SIGNAL_BEAM      ; RIBOMBEE
 	db NO_MOVE      ; FALINKS
 	db NO_MOVE      ; MAREANIE
-	db TOXIC        ; TOXAPEX
+	db MINIMIZE     ; TOXAPEX (Baneful Bunker)
 	db NO_MOVE      ; SNOM
 	db ICY_WIND     ; FROSMOTH
 	db NO_MOVE      ; GOOMY

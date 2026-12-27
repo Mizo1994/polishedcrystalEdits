@@ -1300,6 +1300,17 @@ GetMoveDesc:
 	ret
 
 .not_belly_drum
+	cp COUNTER
+	jr nz, .not_counter
+	; Counter's slot doubles as Shell Trap
+	farcall GetCounterFormIndex
+	and a
+	ld hl, CounterDescription
+	ret z
+	ld hl, ShellTrapDescription
+	ret
+
+.not_counter
 	cp SUNNY_DAY
 	jr nz, .not_sunny_day
 	; Sunny Day's slot doubles as Twilight Night
@@ -1575,12 +1586,15 @@ GetMoveDesc:
 .not_taunt
 	cp MINIMIZE
 	jr nz, .not_minimize
-	; Minimize's slot doubles as Defog
+	; Minimize's slot doubles as Defog and Baneful Bunker
 	farcall GetMinimizeFormIndex
 	and a
 	ld hl, MinimizeDescription
 	ret z
+	dec a
 	ld hl, DefogDescription
+	ret z
+	ld hl, BanefulBunkerDescription
 	ret
 
 .not_minimize
