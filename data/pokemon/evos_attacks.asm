@@ -317,7 +317,6 @@ endc
 	learnset 1, TACKLE_SCRATCH
 	learnset 1, SCARY_FACE_STRING_SHOT
 	learnset 5, BUG_BITE
-	learnset 9, MYSTIC_FIRE ; Electroweb
 
 	evos_attacks Metapod
 	evo_data EVOLVE_LEVEL, 10, BUTTERFREE
@@ -326,7 +325,6 @@ endc
 	learnset 1, SCARY_FACE_STRING_SHOT ; Caterpie move
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 9, BARRIER_IRON_DEFENSE_ACID_ARMOR
-	learnset 9, MYSTIC_FIRE ; Electroweb
 
 	evos_attacks Butterfree
 	learnset 1, TACKLE_SCRATCH ; Caterpie move
@@ -340,7 +338,6 @@ endc
 	learnset 17, SLEEP_POWDER ; Psybeam → Sleep Powder
 	learnset 19, PSYBEAM ; Silver Wind → Psybeam
 	learnset 19, ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; Silver Wind
-	learnset 20, MYSTIC_FIRE ; Electroweb
 	learnset 21, ACID ; Air Cutter
 	learnset 22, SUPERSONIC_CONFUSE_RAY_SWEET_KISS
 	learnset 24, SAFEGUARD
@@ -368,7 +365,6 @@ endc
 	learnset 1, POISON_STING
 	learnset 1, SCARY_FACE_STRING_SHOT
 	learnset 5, BUG_BITE
-	learnset 9, MYSTIC_FIRE ; Electroweb
 
 	evos_attacks Kakuna
 	evo_data EVOLVE_LEVEL, 10, BEEDRILL
@@ -377,7 +373,6 @@ endc
 	learnset 1, SCARY_FACE_STRING_SHOT ; Weedle move
 	learnset 1, DEFENSE_CURL_WITHDRAW_HARDEN ; Harden → similar move
 	learnset 9, BARRIER_IRON_DEFENSE_ACID_ARMOR
-	learnset 9, MYSTIC_FIRE ; Electroweb
 
 	evos_attacks Beedrill
 	learnset 1, POISON_STING ; Weedle move
@@ -388,7 +383,6 @@ endc
 	learnset 13, PURSUIT
 	learnset 15, FIRE_SPIN_INFESTATION ; new move
 	learnset 17, AERIAL_ACE
-	learnset 19, MYSTIC_FIRE ; Electroweb
 	learnset 20, FOCUS_ENERGY
 	learnset 22, FELL_STINGER
 	learnset 23, POISONPOWDER_POISON_GAS ; Toxic Thread
@@ -5284,7 +5278,6 @@ endc
 	learnset 15, SEISMIC_TOSS_NIGHT_SHADE
 	learnset 17, FELL_STINGER
 	learnset 19, SHADOW_SNEAK_MACH_PUNCH ; Shadow Sneak
-	learnset 21, MYSTIC_FIRE ; Electroweb
 	learnset 22, FURY_STRIKES_COMET_PUNCH_FURY_ATTACK ; Fury Swipes → similar move
 	learnset 25, SIGNAL_BEAM ; SIGNAL BEAM
 	learnset 26, SUCKER_PUNCH
@@ -10790,7 +10783,6 @@ endc
 	learnset 9, POISONPOWDER_POISON_GAS ; Toxic Thread
 	learnset 11, FIRE_SPIN_INFESTATION ; new move
 	learnset 14, THUNDERPUNCH_THUNDER_FANG
-	learnset 16, MYSTIC_FIRE ; Electroweb
 	learnset 18, DOUBLE_SLAP_PIN_MISSILE
 	learnset 23, DISABLE
 	learnset 26, SLASH
@@ -11293,6 +11285,7 @@ endc
 	learnset 24, POISONPOWDER_POISON_GAS ; Toxic Thread
 	learnset 27, WRAP ; Mortal Spin
 	learnset 28, VENOSHOCK
+	learnset 30, MYSTIC_FIRE ; Electroweb
 	learnset 31, SPARK ; Cross Poison
 	learnset 33, AGILITY_ROCK_POLISH
 	learnset 36, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
@@ -12033,7 +12026,6 @@ endc
 	learnset 1, SCARY_FACE_STRING_SHOT
 	learnset 1, THUNDER_WAVE_GLARE_STUN_SPORE
 	learnset 9, DEFENSE_CURL_WITHDRAW_HARDEN
-	learnset 11, MYSTIC_FIRE ; Electroweb
 
 	evos_attacks Vivillon
 	learnset 1, GUST
@@ -12045,7 +12037,6 @@ endc
 	learnset 12, GUST
 	learnset 13, TAILWIND ; new move
 	learnset 15, BUG_BITE
-	learnset 16, MYSTIC_FIRE ; Electroweb
 	learnset 17, SLEEP_POWDER
 	learnset 19, FIRE_SPIN_INFESTATION ; new move
 	learnset 20, ACID ; Air Cutter

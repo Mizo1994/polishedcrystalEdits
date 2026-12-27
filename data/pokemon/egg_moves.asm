@@ -42,11 +42,13 @@ SquirtleEggSpeciesMoves:
 CaterpieEggSpeciesMoves:
 	dp CATERPIE, PLAIN_FORM
 	db CAPTIVATE
+	db MYSTIC_FIRE ; Electroweb
 	db $ff
 
 WeedleEggSpeciesMoves:
 	dp WEEDLE, PLAIN_FORM
 	db CAPTIVATE
+	db MYSTIC_FIRE ; Electroweb
 	db $ff
 
 PidgeyEggSpeciesMoves:
@@ -884,6 +886,7 @@ SpinarakEggSpeciesMoves:
 	db POISON_JAB
 	db NIGHT_SLASH
 	db TOXIC_SPIKES
+	db MYSTIC_FIRE ; Electroweb
 	db $ff
 
 ChinchouEggSpeciesMoves:
@@ -2137,6 +2140,7 @@ FroakieEggSpeciesMoves:
 JoltikEggSpeciesMoves:
 	dp JOLTIK, PLAIN_FORM
 	db DREAM_EATER ; Crystal Bolt
+	db MYSTIC_FIRE ; Electroweb
 	db $ff
 
 CarvanhaEggSpeciesMoves:
@@ -2249,6 +2253,7 @@ DreepyEggSpeciesMoves:
 ScatterbugEggSpeciesMoves:
 	dp SCATTERBUG, PLAIN_FORM
 	db POISONPOWDER_POISON_GAS
+	db MYSTIC_FIRE ; Electroweb
 	db $ff
 
 MimikyuEggSpeciesMoves:
