@@ -1257,9 +1257,18 @@ MawileMiniPalettes: ; see UseMiniPalettePointer
 	RGB 16, 11, 25
 
 RockruffMiniPalettes: ; see UseMiniPalettePointer
+	table_width 4 colors
+	; ROCKRUFF
 	RGB 27, 20, 13
 	RGB 14, 09, 05
 INCLUDE "gfx/pokemon/rockruff/shiny.pal"
+	; LYCANROC
+	RGB 26, 18, 13
+	RGB 14, 09, 07
+	RGB 10, 16, 23
+	RGB 05, 08, 13
+	assert_table_length 2
+.End:
 
 ; Vivillon's, Floette's, and Florges' minis use the dark color for the wings or
 ; flower. Their light colors must keep the same red and green, and no pic of

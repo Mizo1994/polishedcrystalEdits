@@ -828,7 +828,7 @@ if !DEF(MONOCHROME)
 	jr .got_table
 
 .not_mawile
-; So does Rockruff's.
+; So do Rockruff's and Midday Lycanroc's.
 	ld a, l
 	sub LOW(RockruffPalettes)
 	ld e, a
@@ -836,7 +836,7 @@ if !DEF(MONOCHROME)
 	sbc HIGH(RockruffPalettes)
 	jr nz, .not_rockruff
 	ld a, e
-	cp 2 * 2 colors ; normal and shiny
+	cp RockruffMiniPalettes.End - RockruffMiniPalettes
 	jr nc, .not_rockruff
 	ld hl, RockruffMiniPalettes
 	jr .got_table
