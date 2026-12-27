@@ -3250,6 +3250,7 @@ NewEnemyMonStatus:
 	ld [wPlayerWrapCount], a
 	ld [wEnemyWrapCount], a
 	ld [wEnemyTurnsTaken], a
+	ld [wEnemyHitsTaken], a
 	ld hl, wPlayerSubStatus2
 	res SUBSTATUS_CANT_RUN, [hl]
 	; fallthrough
@@ -3431,6 +3432,7 @@ endr
 	ld [wEnemyWrapCount], a
 	ld [wPlayerWrapCount], a
 	ld [wPlayerTurnsTaken], a
+	ld [wPlayerHitsTaken], a
 	ld hl, wEnemySubStatus2
 	res SUBSTATUS_CANT_RUN, [hl]
 	jmp ResetPlayerAbility

@@ -1560,9 +1560,7 @@ wEnemyRegalShieldBroken:: db
 
 SECTION "Hits Taken", WRAM0
 
-; How many times each party mon was hit this battle, up to MAX_RAGE_FIST_HITS (see
-; CountHitTaken).
-wHitsTaken::
-wPlayerHitsTaken:: ds PARTY_LENGTH
-wEnemyHitsTaken:: ds PARTY_LENGTH
-wHitsTakenEnd::
+; How many times each active Pokemon was hit since it was sent out, up to
+; MAX_RAGE_FIST_HITS (see CountHitTaken).
+wPlayerHitsTaken:: db
+wEnemyHitsTaken:: db

@@ -262,9 +262,8 @@ ClearBattleRAM:
 	ld [wEnemyRegalShieldBroken], a
 
 	; Nobody was hit yet
-	ld hl, wHitsTaken
-	ld bc, wHitsTakenEnd - wHitsTaken
-	rst ByteFill
+	ld [wPlayerHitsTaken], a
+	ld [wEnemyHitsTaken], a
 
 	call ClearWindowData
 
