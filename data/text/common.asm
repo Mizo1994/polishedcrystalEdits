@@ -3193,7 +3193,7 @@ if !DEF(FAITHFUL)
 SECTION "_HardGymsText", ROMX
 _HardGymsText::
 	text "How tough should"
-	line "Johto's Gyms be?"
+	line "the Gyms be?"
 
 	para "Hard Gyms give the"
 	line "Leaders and their"
