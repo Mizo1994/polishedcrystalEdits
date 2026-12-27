@@ -17,6 +17,7 @@ INCLUDE "engine/events/haircut_etc.asm"
 SECTION "Character Picker", ROMX
 
 INCLUDE "engine/menus/character_picker.asm"
+INCLUDE "engine/menus/hard_gyms.asm"
 INCLUDE "engine/menus/starter_picker.asm"
 INCLUDE "engine/menus/prize_picker.asm"
 INCLUDE "engine/events/extra_starter.asm"

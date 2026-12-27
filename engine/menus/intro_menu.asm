@@ -831,7 +831,11 @@ InitGender:
 
 	call YesNoBox
 	jr c, InitGender
+if DEF(FAITHFUL)
 	ret
+else
+	farjp ChooseHardGyms
+endc
 
 SoThisIsYouText:
 	; So this is you?

@@ -40,6 +40,7 @@ Changes since v3.2.3 include a fourth player character, a cable car to Mt. Moon 
 
 #### Menus and options
 
+- A choice of Normal or Hard Gyms when you start a new game, right after customizing your character. Hard Gyms give Johto's Gyms, the Elite Four, and the Champion stronger teams, including their rematches.
 - A choice of Ask, Always, or Never for nicknaming new Pokémon.
 - Choose how many items to sell to the Gourmet, Ore, and Fossil Maniacs and see the total price for your selection.
 - A "Keep fishing?" prompt to try the same rod again when nothing bites.
