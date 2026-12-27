@@ -190,6 +190,9 @@ SpecialsPointers::
 	add_special GiveExtraStarter
 	add_special GiveOakStarter
 
+; the Game Corners' prize Pokemon
+	add_special PrizeMonMenu
+
 ; the starters taken by the rival and Lyra
 	add_special GetRivalStarter
 	add_special GetLyraStarter

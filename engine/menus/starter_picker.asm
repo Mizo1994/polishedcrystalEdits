@@ -24,6 +24,11 @@ ExtraStarterMenu:
 	call z, ExtraStarter_BuildList
 	pop af
 	call nz, TypeStarter_BuildList
+	; fallthrough
+
+RunStarterPicker:
+; Show the choices in wExtraStarterItems in the style of [wStarterPickerType].
+; Returns like ExtraStarterMenu, with [wStarterPickerPos] = the choice.
 	xor a
 	ld [wStarterPickerPos], a
 	ld [wStarterPickerTimer], a
@@ -36,6 +41,9 @@ ExtraStarterMenu:
 	call DrawStarterPickerCells
 	call DrawStarterPortrait
 	call LoadStarterPickerPals
+	ld a, [wStarterPickerType]
+	cp PRIZES_GOLDENROD
+	call nc, InitPrizePicker
 	call PlaceStarterMinis
 	call ApplyAttrAndTilemapInVBlank
 	ld c, 6
@@ -165,7 +173,9 @@ DrawStarterPickerTab:
 	db "  Fire@@@" ; STARTERS_FIRE
 	db "  Water@@" ; STARTERS_WATER
 	db "  Grass@@" ; STARTERS_GRASS
-	assert_table_length NUM_STARTER_TYPES + 1
+	db " Prizes@@" ; PRIZES_GOLDENROD
+	db " Prizes@@" ; PRIZES_CELADON
+	assert_table_length NUM_STARTER_TYPES + 1 + NUM_PRIZE_SHOPS
 
 DrawStarterPickerCells:
 ; Draw the minis' cells, the cursor, and the chosen Pokemon's name.
@@ -185,6 +195,10 @@ DrawStarterPickerCells:
 	ld hl, wExtraStarterCount
 	cp [hl]
 	jr c, .loop
+
+	ld a, [wStarterPickerType]
+	cp PRIZES_GOLDENROD
+	jmp nc, DrawPrizePickerText
 
 	ld a, [wStarterPickerPos]
 	call GetStarterPickerCell
@@ -327,6 +341,8 @@ StarterPickerPals:
 	character_picker_pals 06, 13, 29, 03, 06, 17, 02, 05, 14, 24, 28, 31 ; STARTERS_WATER
 .End:
 	character_picker_pals 05, 17, 08, 02, 09, 04, 01, 07, 03, 26, 31, 25 ; STARTERS_GRASS
+	character_picker_pals 27, 07, 14, 15, 02, 07, 11, 01, 05, 31, 25, 27 ; PRIZES_GOLDENROD
+	character_picker_pals 04, 18, 16, 01, 09, 08, 01, 07, 06, 24, 31, 29 ; PRIZES_CELADON
 
 AnimateStarterMini:
 ; Switch the chosen mini's frame every 2^MINI_FRAME_LENGTH_F frames.
@@ -430,6 +446,10 @@ GetStarterPickerCellYX:
 	add a
 	ld e, a
 	ld d, 0
+	ld hl, .Prizes
+	ld a, [wStarterPickerType]
+	cp PRIZES_GOLDENROD
+	jr nc, .got_layout
 	ld hl, .TwoRows
 	ld a, [wExtraStarterCount]
 	cp 2 * STARTER_PICKER_COLUMNS + 1
@@ -459,9 +479,17 @@ GetStarterPickerCellYX:
 	db  8, 16
 	db 12, 12
 
+.Prizes:
+	db  4,  8
+	db  8,  8
+	db 12,  8
+
 MoveStarterPickerCursor:
 ; Return e = the new position for the pressed buttons b, and carry if it moved.
 ; The seventh choice is alone in the third row, below the middle column.
+	ld a, [wStarterPickerType]
+	cp PRIZES_GOLDENROD
+	jmp nc, MovePrizePickerCursor
 	ld a, [wExtraStarterCount]
 	ld d, a
 	ld a, [wStarterPickerPos]
