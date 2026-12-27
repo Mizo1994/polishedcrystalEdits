@@ -1,6 +1,7 @@
 ; Mystic Fire is a shared move slot: Electroweb (Electric, 55 power, 95% accuracy,
 ; always lowers Speed instead of Special Attack) for these Pokemon, so don't give
-; them Mystic Fire. They learn it only by level.
+; them Mystic Fire. They learn it by level or, for
+; most of the Bug types, as an egg move.
 
 ElectrowebUsers:
 	dp CATERPIE
@@ -40,8 +41,10 @@ ElectrowebUsers:
 	dp EMOLGA
 	dp JOLTIK
 	dp GALVANTULA
+	dp SCATTERBUG
 	dp SPEWPA
 	dp VIVILLON
+	dp SCOLIPEDE
 	dp DEDENNE
 	dp PAWMI
 	dp PAWMO

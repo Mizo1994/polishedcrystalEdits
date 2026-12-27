@@ -27,4 +27,6 @@ FuryAttackUsers:
 	dp RHYPERIOR
 	dp MAMOSWINE
 	dp DUDUNSPARCE
+	dp SWABLU
+	dp ALTARIA
 	dw 0
