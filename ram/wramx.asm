@@ -1091,7 +1091,11 @@ wTravelerTeamRolls:: ds 4 ; 2 bits per trainer: 0 if never rolled, or 1 to NUM_T
 
 wKeptBoxMonsValid:: db ; nonzero if the game was started with New Game+; see sKeptBoxMons
 
-	ds 12 ; unused
+; The checksum of the ROM that last saved the game. If it isn't this ROM's, Continue
+; reloads the map (see IsSaveFromOtherRom).
+wSavedRomChecksum:: dw
+
+	ds 10 ; unused
 
 wObjectMasks:: ds NUM_OBJECTS
 

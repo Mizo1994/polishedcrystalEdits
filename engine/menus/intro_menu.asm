@@ -395,8 +395,11 @@ Continue:
 	call nz, .NotifyPatchedSave
 	pop bc
 	bit STATUSFLAGS3_RELOAD_MAP_F, b
+	jr nz, .reload
+	call IsSaveFromOtherRom
 	ld a, MAPSETUP_CONTINUE
 	jr z, .enter
+.reload
 
 	; The warp setup reloads blocks and objects. SPAWN_N_A keeps the
 	; saved map and coordinates, including the Pokécenter 2F return warp.
@@ -452,6 +455,18 @@ Continue:
 	text_ram wStringBuffer1
 	text "."
 	prompt
+
+IsSaveFromOtherRom:
+; Return nz if the game was last saved by another build of the ROM. The save has a copy
+; of the map's objects with pointers to their scripts, which may have moved since then.
+	ld hl, wSavedRomChecksum
+	ld a, [RomHeaderChecksum]
+	cp [hl]
+	ret nz
+	inc hl
+	ld a, [RomHeaderChecksum + 1]
+	cp [hl]
+	ret
 
 SpawnAfterLeaf:
 	ld a, SPAWN_HOME
