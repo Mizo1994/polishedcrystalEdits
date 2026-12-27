@@ -261,6 +261,10 @@ ClearBattleRAM:
 	ld [wPlayerRegalShieldBroken], a
 	ld [wEnemyRegalShieldBroken], a
 
+	; Nobody was hit yet
+	ld [wPlayerHitsTaken], a
+	ld [wEnemyHitsTaken], a
+
 	call ClearWindowData
 
 	ld hl, hBGMapAddress

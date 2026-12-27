@@ -203,7 +203,7 @@
 	const PERISH_SONG   ; $c3
 	const ICY_WIND      ; $c4
 	const POWER_GEM     ; $c5 (Fiery Wrath for FieryWrathUsers, Revelation Dance for RevelationDanceUsers)
-	const WILD_CHARGE   ; $c6
+	const WILD_CHARGE   ; $c6 (Rage Fist for RageFistUsers)
 	const POWER_WHIP_WOOD_HAMMER    ; $c7
 	const OUTRAGE       ; $c8
 	const SANDSTORM     ; $c9
@@ -482,6 +482,7 @@ DEF EGG_MOVE_CHANCE EQU STRUGGLE
 	const ANIM_DRAGON_RUSH        ; (Dizzy Punch move ID, Dragon Rush users)
 	const ANIM_SUPERCELL_SLAM     ; (High Jump Kick move ID, Supercell Slam users)
 	const ANIM_TERRAIN_PULSE      ; (Water Pulse move ID, Terrain Pulse users)
+	const ANIM_RAGE_FIST          ; (Wild Charge move ID, Rage Fist users)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
 	const ANIM_SLP                ; $114

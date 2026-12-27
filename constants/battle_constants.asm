@@ -108,6 +108,7 @@ DEF HYPER_DRILL_POWER      EQU 100 ; Giga Impact's slot
 DEF DARKEST_LARIAT_POWER   EQU 85 ; Rage's slot (has to be the same as Kowtow Cleave's)
 DEF VIKING_CLEAVE_POWER    EQU 100 ; Rage's slot
 DEF SACRED_SWORD_POWER     EQU 90 ; Rage's slot
+DEF RAGE_FIST_POWER        EQU 50 ; Wild Charge's slot (before any hits; see RageFistBoost)
 DEF SHACKLE_SHOT_POWER     EQU 80 ; Crabhammer's slot
 DEF MORTAL_SPIN_POWER      EQU 60 ; Wrap's slot
 DEF THROAT_CHOP_POWER      EQU 80 ; Octazooka's slot
@@ -149,6 +150,9 @@ DEF GRAV_APPLE_POWER       EQU 80 ; Bonemerang's slot
 DEF MOUNTAIN_GALE_POWER    EQU 100 ; Aqua Tail's slot
 DEF APPLE_ACID_POWER       EQU 80 ; Earth Power's slot
 DEF PSYWAVE_POWER          EQU 1 ; Dragon Rage's slot (see GetPsywaveDamage)
+
+; How many hits taken make Rage Fist stronger
+DEF MAX_RAGE_FIST_HITS     EQU 6
 
 ; Chilling Water's chance to freeze, in percent. It always lowers Attack.
 DEF CHILLING_WATER_FREEZE_CHANCE EQU 30

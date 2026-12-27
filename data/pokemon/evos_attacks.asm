@@ -1750,6 +1750,7 @@ endc
 	learnset 26, REVERSAL ; Assurance → egg move
 	learnset 29, FEINT_ATTACK ; Punishment → new move
 	learnset 33, THRASH
+	learnset 35, WILD_CHARGE ; Rage Fist (shares its slot)
 	learnset 36, CLOSE_COMBAT
 	learnset 37, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 40, SCREECH
@@ -1778,6 +1779,7 @@ endc
 	learnset 28, THUNDERPUNCH_THUNDER_FANG
 	learnset 30, FEINT_ATTACK ; Punishment → new move
 	learnset 35, THRASH
+	learnset 35, WILD_CHARGE ; Rage Fist (shares its slot)
 	learnset 37, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 39, CLOSE_COMBAT
 	learnset 44, SCREECH
@@ -8574,6 +8576,7 @@ endc
 	learnset 30, FEINT_ATTACK ; Punishment → new move
 	learnset 32, SHELL_SMASH ; Grudge
 	learnset 35, THRASH
+	learnset 35, WILD_CHARGE ; Rage Fist (shares its slot)
 	learnset 37, OCTAZOOKA_MIRROR_SHOT ; Throat Chop
 	learnset 39, CLOSE_COMBAT
 	learnset 42, DAZZLE ; Séance

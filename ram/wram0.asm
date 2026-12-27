@@ -1556,3 +1556,11 @@ SECTION "Regal Shield", WRAM0
 ; Bit n is set once party mon n has lost its Regal Shield barrier this battle.
 wPlayerRegalShieldBroken:: db
 wEnemyRegalShieldBroken:: db
+
+
+SECTION "Hits Taken", WRAM0
+
+; How many times each active Pokemon was hit since it was sent out, up to
+; MAX_RAGE_FIST_HITS (see CountHitTaken).
+wPlayerHitsTaken:: db
+wEnemyHitsTaken:: db

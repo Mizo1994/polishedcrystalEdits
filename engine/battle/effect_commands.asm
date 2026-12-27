@@ -6706,6 +6706,7 @@ BoostJumptable:
 	dbw VENOSHOCK,  DoVenoshock
 	dbw KNOCK_OFF,  DoKnockOff
 	dbw PURSUIT,    DoPursuit
+	dbw WILD_CHARGE, DoRageFist
 	dbw -1, -1
 
 BattleCommand_conditionalboost:
@@ -6756,6 +6757,13 @@ DoubleDamageIfOpponentStatus:
 	call GetBattleVar
 	and b
 	jr DoubleDamageIfNZ
+
+DoRageFist:
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_RAGE_FIST
+	ret nz
+	farjp RageFistBoost
 
 DoPursuit:
 	ld a, [wDeferredSwitch]

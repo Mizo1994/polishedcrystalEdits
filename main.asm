@@ -227,6 +227,7 @@ INCLUDE "engine/battle/move_effects/variant_effects.asm"
 INCLUDE "engine/battle/move_effects/powder_dust.asm"
 INCLUDE "engine/battle/move_effects/mycelium_might.asm"
 INCLUDE "engine/battle/move_effects/defog.asm"
+INCLUDE "engine/battle/move_effects/rage_fist.asm"
 
 
 SECTION "Emergency Exit", ROMX

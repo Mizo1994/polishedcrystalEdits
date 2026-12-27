@@ -133,6 +133,7 @@ INCLUDE "data/pokemon/kowtow_cleave_users.asm"
 INCLUDE "data/pokemon/darkest_lariat_users.asm"
 INCLUDE "data/pokemon/viking_cleave_users.asm"
 INCLUDE "data/pokemon/sacred_sword_users.asm"
+INCLUDE "data/pokemon/rage_fist_users.asm"
 INCLUDE "data/pokemon/revelation_dance_users.asm"
 INCLUDE "data/pokemon/sparkling_aria_users.asm"
 INCLUDE "data/pokemon/drum_beating_users.asm"
@@ -879,6 +880,8 @@ AdjustBattleMoveType:
 	dw .LaughingGas
 	db WATER_PULSE
 	dw .TerrainPulse
+	db WILD_CHARGE
+	dw .RageFist
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw .GigatonHammer
 	db DRAGON_RAGE
@@ -1635,6 +1638,13 @@ AdjustBattleMoveType:
 ; (see AdjustTypeMultiplier).
 	push de
 	lb de, EFFECT_DARKEST_LARIAT, TERRAIN_PULSE_POWER
+	jp .SetEffectAndPower
+
+.RageFist:
+; Wild Charge's slot used as Rage Fist: weaker and with no recoil, but it gets stronger
+; the more the user was hit (see RageFistBoost).
+	push de
+	lb de, EFFECT_RAGE_FIST, RAGE_FIST_POWER
 	jp .SetEffectAndPower
 
 .FixedDamage:
@@ -2410,6 +2420,9 @@ MoveStatVariants:
 	db WATER_PULSE
 	dw TerrainPulseUsers
 	db GRASS, 100
+	db WILD_CHARGE
+	dw RageFistUsers
+	db GHOST, 100
 	db DRAGON_RAGE
 	dw SonicBoomUsers
 	db FLYING, 0
@@ -4120,6 +4133,8 @@ MoveNameVariants:
 	dw LaughingGasUsers, .LaughingGas
 	db WATER_PULSE
 	dw TerrainPulseUsers, .TerrainPulse
+	db WILD_CHARGE
+	dw RageFistUsers, .RageFist
 	db CAPTIVATE
 	dw EerieImpulseUsers, .EerieImpulse
 	db BULK_UP
@@ -4356,6 +4371,7 @@ MoveNameVariants.BloodMoon:   db "Blood Moon@"
 MoveNameVariants.HydraBlast:  db "Hydra Blast@"
 MoveNameVariants.VikingCleave: db "VikingCleave@"
 MoveNameVariants.SacredSword: db "Sacred Sword@"
+MoveNameVariants.RageFist:    db "Rage Fist@"
 MoveNameVariants.BulletPunch: db "Bullet Punch@"
 MoveNameVariants.Accelerock:  db "Accelerock@"
 MoveNameVariants.MachPunch:   db "Mach Punch@"
@@ -5110,6 +5126,11 @@ GetWaterPulseFormIndex::
 	ld hl, TerrainPulseUsers
 	jmp GetListMovesFormIndex
 
+GetWildChargeFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Wild Charge, 1 Rage Fist.
+	ld hl, RageFistUsers
+	jmp GetListMovesFormIndex
+
 GetDoubleKickFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Double Kick, 1 Triple Kick.
 	ld hl, TripleKickUsers
@@ -5283,6 +5304,7 @@ MoveAnimVariants:
 	anim_variant HI_JUMP_KICK, ANIM_SUPERCELL_SLAM, SupercellSlamUsers
 	anim_variant BUBBLE_BEAM, ANIM_LAUGHING_GAS, LaughingGasUsers
 	anim_variant WATER_PULSE, ANIM_TERRAIN_PULSE, TerrainPulseUsers
+	anim_variant WILD_CHARGE, ANIM_RAGE_FIST, RageFistUsers
 	anim_variant HEAL_BELL, ANIM_AROMATHERAPY, AromatherapyUsers
 	anim_variant HEAL_BELL, ANIM_MAGUS_ROBE, MagusRobeUsers
 	anim_variant MEAN_LOOK_SPIDER_WEB, ANIM_SPIDER_WEB, SpiderWebUsers
