@@ -464,8 +464,8 @@ PokemonCries::
 	mon_cry CRY_RAIKOU,      $0a0,   $0b0 ; Jangmo-o
 	mon_cry CRY_RAIKOU,      $040,   $0e0 ; Hakamo-o
 	mon_cry CRY_RAIKOU,     -$020,   $120 ; Kommo-o
-	mon_cry CRY_BELLOSSOM,     $0c0,   $0a0 ; Petilil
-	mon_cry CRY_BELLOSSOM,     $020,   $120 ; Lilligant
+	mon_cry CRY_PETILIL,       $000,   $100 ; Petilil
+	mon_cry CRY_LILLIGANT,     $000,   $100 ; Lilligant
 	mon_cry CRY_SPINARAK,      $0c0,   $0a0 ; Dewpider
 	mon_cry CRY_SPINARAK,     -$080,   $140 ; Araquanid
 	mon_cry CRY_PARAS,         $0e0,   $0a0 ; Fomantis
@@ -518,3 +518,6 @@ PokemonCries::
 	mon_cry CRY_SENTRET,       -$060,  $0f0 ; Linoone
 	mon_cry CRY_MIGHTYENA,     -$040,  $120 ; Obstagoon
 	assert_table_length NUM_SPECIES
+; form-specific cries, see GetCryIndex (home/cry.asm)
+	mon_cry CRY_LILLIGANT_HISUIAN, $000, $100 ; Hisuian Lilligant
+	assert_table_length NUM_SPECIES + 1
