@@ -1,5 +1,5 @@
-DEF MIN_TREE_BERRIES EQU 2
-DEF MAX_TREE_BERRIES EQU 6
+DEF MIN_TREE_FRUIT EQU 2
+DEF MAX_TREE_FRUIT EQU 6
 
 FruitTreeScript::
 	opentext
@@ -63,32 +63,18 @@ PickApricornScript:
 	readmem wCurFruit
 	callasm .GetApricornName
 	farwritetext _HeyItsFruitText
-	callasm GetFruitTreeCount
-	ifequalfwd $1, .try_one
-	ifequalfwd $2, .try_two
-	readmem wCurFruit
-	giveapricorn ITEM_FROM_MEM, 3
-	iffalsefwd .try_two
-	promptbutton
-	farwritetext _ObtainedThreeFruitText
-	callasm .ShowApricornIcon
-	sjumpfwd .continue
-.try_two
-	readmem wCurFruit
-	giveapricorn ITEM_FROM_MEM, 2
-	iffalsefwd .try_one
-	promptbutton
-	farwritetext _ObtainedTwoFruitText
-	callasm .ShowApricornIcon
-	sjumpfwd .continue
-.try_one
-	readmem wCurFruit
-	giveapricorn ITEM_FROM_MEM
+	callasm GiveTreeApricorns
 	iffalsefwd .packisfull
+	pluralize wStringBuffer3
 	promptbutton
+	readmem wItemQuantityChangeBuffer
+	ifequalfwd 1, .one_apricorn
+	farwritetext _ObtainedSeveralFruitText
+	sjumpfwd .continue
+.one_apricorn
 	farwritetext _ObtainedOneFruitText
-	callasm .ShowApricornIcon
 .continue
+	callasm .ShowApricornIcon
 	callasm PickedFruitTree
 	specialsound
 	jumpthisopenedtext
@@ -147,10 +133,7 @@ GiveTreeBerries:
 ; Returns the amount in wItemQuantityChangeBuffer, and success in hScriptVar.
 	ld a, [wCurFruit]
 	ld [wCurItem], a
-	ld a, MAX_TREE_BERRIES - MIN_TREE_BERRIES + 1
-	call RandomRange
-	add MIN_TREE_BERRIES
-	ld [wItemQuantityChangeBuffer], a
+	call RollTreeFruitCount
 .loop
 	ld hl, wNumItems
 	call ReceiveItem
@@ -164,11 +147,38 @@ GiveTreeBerries:
 	ldh [hScriptVar], a
 	ret
 
-GetFruitTreeCount:
-	ld a, 3
-	call RandomRange
-	inc a
+GiveTreeApricorns:
+; Give 2 to 6 of wCurFruit, or as many as fit in the Apricorn Box.
+; Returns the amount in wItemQuantityChangeBuffer, and success in hScriptVar.
+	call RollTreeFruitCount
+	ld a, [wCurFruit]
+	dec a
+	ld c, a
+	ld b, 0
+	ld hl, wApricorns
+	add hl, bc
+	ld a, 99
+	sub [hl]
+	jr z, .done ; FALSE
+	ld b, a ; free space
+	ld a, [wItemQuantityChangeBuffer]
+	cp b
+	jr c, .got_count
+	ld a, b
+	ld [wItemQuantityChangeBuffer], a
+.got_count
+	add [hl]
+	ld [hl], a
+	ld a, TRUE
+.done
 	ldh [hScriptVar], a
+	ret
+
+RollTreeFruitCount:
+	ld a, MAX_TREE_FRUIT - MIN_TREE_FRUIT + 1
+	call RandomRange
+	add MIN_TREE_FRUIT
+	ld [wItemQuantityChangeBuffer], a
 	ret
 
 NoApricornBoxText:

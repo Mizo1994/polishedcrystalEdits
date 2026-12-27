@@ -355,7 +355,7 @@ TravelerScript:
 	end
 
 RollTravelerRewardAsm:
-; 50% chance to pick an entry from TravelerRewards after beating a trainer.
+; Picks an entry from TravelerRewards after beating a trainer.
 ; Returns the item in hScriptVar (0 if none) and its quantity in wStringBuffer2.
 	xor a
 	ldh [hScriptVar], a
@@ -364,10 +364,6 @@ RollTravelerRewardAsm:
 	ld a, [wBattleResult]
 	and a
 	ret nz
-
-	call Random
-	add a
-	ret c
 
 	ld a, TRAVELER_REWARDS_TOTAL
 	call RandomRange

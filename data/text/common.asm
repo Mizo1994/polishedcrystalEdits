@@ -20,22 +20,6 @@ _ObtainedOneFruitText::
 	text "!"
 	done
 
-SECTION "_ObtainedTwoFruitText", ROMX
-_ObtainedTwoFruitText::
-	text "Obtained two"
-	line ""
-	text_ram wStringBuffer3
-	text "!"
-	done
-
-SECTION "_ObtainedThreeFruitText", ROMX
-_ObtainedThreeFruitText::
-	text "Obtained three"
-	line ""
-	text_ram wStringBuffer3
-	text "!"
-	done
-
 SECTION "_ObtainedSeveralFruitText", ROMX
 _ObtainedSeveralFruitText::
 	text "Obtained "
