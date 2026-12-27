@@ -330,27 +330,27 @@ DrainKissDescription:
 
 DoubleSlapDescription:
 	text "Repeatedly slaps"
-	next "2-6 times."
+	next "2-5 times."
 	done
 
 FuryStrikesDescription:
 	text "Strikes the foe"
-	next "2-6 times."
+	next "2-5 times."
 	done
 
 TailSlapDescription:
 	text "Slaps with a tail"
-	next "2-6 times."
+	next "2-5 times."
 	done
 
 PinMissileDescription:
 	text "Fires pins that"
-	next "strike 2-6 times."
+	next "strike 2-5 times."
 	done
 
 IcicleSpearDescription:
 	text "Fires icicles to"
-	next "hit 2-6 times."
+	next "hit 2-5 times."
 	done
 
 AirCutterDescription:
@@ -360,22 +360,22 @@ AirCutterDescription:
 
 WaterShurikenDescription:
 	text "Strikes first, and"
-	next "hits 2-6 times."
+	next "hits 2-5 times."
 	done
 
 BulletSeedDescription:
 	text "Shoots seeds that"
-	next "strike 2-6 times."
+	next "strike 2-5 times."
 	done
 
 ScaleShotDescription:
-	text "Hits 2-6 times. Ups"
+	text "Hits 2-5 times. Ups"
 	next "Speed, cuts Def."
 	done
 
 RockBlastDescription:
 	text "Hurls boulders to"
-	next "hit 2-6 times."
+	next "hit 2-5 times."
 	done
 
 DoubleEdgeDescription:

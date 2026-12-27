@@ -9,6 +9,7 @@
 
 INCLUDE "data/pokemon/extra_starters.asm"
 INCLUDE "data/pokemon/type_starters.asm"
+INCLUDE "data/pokemon/prize_mons.asm"
 
 GiveOakStarter:
 ; Give the chosen Pokemon like GiveExtraStarter, but as strong as Prof.Ivy's.
@@ -44,7 +45,7 @@ GiveStarter:
 
 ExtraStarter_GetMon:
 ; Return species c and form b for index a of ExtraStarterMons, which
-; continues into TypeStarterMons and BonusFireStarterMon.
+; continues into TypeStarterMons, BonusFireStarterMon and PrizeMons.
 	ld hl, ExtraStarterMons
 	ld c, a
 	ld b, 0

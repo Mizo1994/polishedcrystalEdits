@@ -3172,10 +3172,8 @@ BattleCommand_startloop:
 	call GetTrueUserIgnorableAbility
 	cp SKILL_LINK
 	jr nz, .not_skill_link
-	; Skill Link: hit 5-6 times.
-	call BattleRandom
-	and 1
-	add 5
+	; Skill Link: always hit 5 times.
+	ld a, 5
 	jr .got_count
 
 .not_skill_link
@@ -3185,21 +3183,18 @@ BattleCommand_startloop:
 	ld a, b
 	cp HELD_LOADED_DICE
 	jr nz, .not_loaded_dice
-	; Loaded Dice: hit 4-6 times.
-	ld a, 3
-	call BattleRandomRange
+	; Loaded Dice: hit 4-5 times.
+	call BattleRandom
+	and 1
 	add 4
 	jr .got_count
 
 .not_loaded_dice
-	; Hit 2-6 times with 2 and 3 being twice as common.
-	; So randomize a number 0-6, take (result mod 5) + 2.
-	ld a, 7
+	; Hit 2-5 times with 2 and 3 being twice as common.
+	; So randomize a number 0-5, take (result mod 4) + 2.
+	ld a, 6
 	call BattleRandomRange
-	cp 5
-	jr c, .random_ok
-	sub 5
-.random_ok
+	and 3
 	add 2
 .got_count
 	ld [hl], a

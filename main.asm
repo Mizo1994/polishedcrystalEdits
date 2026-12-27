@@ -18,6 +18,7 @@ SECTION "Character Picker", ROMX
 
 INCLUDE "engine/menus/character_picker.asm"
 INCLUDE "engine/menus/starter_picker.asm"
+INCLUDE "engine/menus/prize_picker.asm"
 INCLUDE "engine/events/extra_starter.asm"
 INCLUDE "engine/events/rival_starters.asm"
 

@@ -1,9 +1,6 @@
 DEF CELADONGAMECORNERPRIZEROOM_TM32_COINS EQU 3500
 DEF CELADONGAMECORNERPRIZEROOM_TM06_COINS EQU 5500
 DEF CELADONGAMECORNERPRIZEROOM_TM68_COINS EQU 7500
-DEF CELADONGAMECORNERPRIZEROOM_ABSOL_COINS EQU 4500
-DEF CELADONGAMECORNERPRIZEROOM_LARVESTA_COINS EQU 4500
-DEF CELADONGAMECORNERPRIZEROOM_BELDUM_COINS EQU 4500
 
 CeladonGameCornerPrizeRoom_MapScriptHeader:
 	def_scene_scripts
@@ -130,13 +127,18 @@ CeladonGameCornerPokemonVendor:
 	iffalse_jumpopenedtext CeladonPrizeRoom_NoCoinCaseText
 .loop
 	writetext CeladonPrizeRoom_AskWhichPrizeText
-	special Special_DisplayCoinCaseBalance
-	loadmenu .MenuDataHeader
-	verticalmenu
-	closewindow
+	waitbutton
+	setval PRIZES_CELADON
+	reanchormap
+	special PrizeMonMenu
+	closetext
+	opentext
 	ifequalfwd $1, .absol
 	ifequalfwd $2, .larvesta
 	ifequalfwd $3, .beldum
+	ifequalfwd $4, .deino
+	ifequalfwd $5, .jangmo_o
+	ifequalfwd $6, .drampa
 	jumpopenedtext CeladonPrizeRoom_ComeAgainText
 
 .absol
@@ -149,7 +151,7 @@ CeladonGameCornerPokemonVendor:
 	playsound SFX_TRANSACTION
 	writetext CeladonPrizeRoom_HereYouGoText
 	waitbutton
-	givepoke ABSOL, 20
+	givepoke ABSOL, CELADONGAMECORNERPRIZEROOM_PRIZE_LEVEL
 	iffalse_jumpopenedtext CeladonPrizeRoom_NotEnoughRoomText
 	setmonval ABSOL
 	special Special_GameCornerPrizeMonCheckDex
@@ -166,7 +168,7 @@ CeladonGameCornerPokemonVendor:
 	playsound SFX_TRANSACTION
 	writetext CeladonPrizeRoom_HereYouGoText
 	waitbutton
-	givepoke LARVESTA, 20
+	givepoke LARVESTA, CELADONGAMECORNERPRIZEROOM_PRIZE_LEVEL
 	iffalse_jumpopenedtext CeladonPrizeRoom_NotEnoughRoomText
 	setmonval LARVESTA
 	special Special_GameCornerPrizeMonCheckDex
@@ -183,26 +185,63 @@ CeladonGameCornerPokemonVendor:
 	playsound SFX_TRANSACTION
 	writetext CeladonPrizeRoom_HereYouGoText
 	waitbutton
-	givepoke BELDUM, 20
+	givepoke BELDUM, CELADONGAMECORNERPRIZEROOM_PRIZE_LEVEL
 	iffalse_jumpopenedtext CeladonPrizeRoom_NotEnoughRoomText
 	setmonval BELDUM
 	special Special_GameCornerPrizeMonCheckDex
 	takecoins CELADONGAMECORNERPRIZEROOM_BELDUM_COINS
 	sjump .loop
 
-.MenuDataHeader:
-	db MENU_BACKUP_TILES
-	menu_coords 0, 2, 17, 11
-	dw .MenuData2
-	db 1 ; default option
+.deino
+	checkcoins CELADONGAMECORNERPRIZEROOM_DEINO_COINS
+	ifequal HAVE_LESS, CeladonPrizeRoom_notenoughcoins
+	getmonname DEINO, STRING_BUFFER_3
+	scall CeladonPrizeRoom_askbuy
+	iffalse_jumpopenedtext CeladonPrizeRoom_ComeAgainText
+	waitsfx
+	playsound SFX_TRANSACTION
+	writetext CeladonPrizeRoom_HereYouGoText
+	waitbutton
+	givepoke DEINO, CELADONGAMECORNERPRIZEROOM_PRIZE_LEVEL
+	iffalse_jumpopenedtext CeladonPrizeRoom_NotEnoughRoomText
+	setmonval DEINO
+	special Special_GameCornerPrizeMonCheckDex
+	takecoins CELADONGAMECORNERPRIZEROOM_DEINO_COINS
+	sjump .loop
 
-.MenuData2:
-	db $80 ; flags
-	db 4 ; items
-	db "Absol      {d:CELADONGAMECORNERPRIZEROOM_ABSOL_COINS}@"
-	db "Larvesta   {d:CELADONGAMECORNERPRIZEROOM_LARVESTA_COINS}@"
-	db "Beldum     {d:CELADONGAMECORNERPRIZEROOM_BELDUM_COINS}@"
-	db "Cancel@"
+.jangmo_o
+	checkcoins CELADONGAMECORNERPRIZEROOM_JANGMO_O_COINS
+	ifequal HAVE_LESS, CeladonPrizeRoom_notenoughcoins
+	getmonname JANGMO_O, STRING_BUFFER_3
+	scall CeladonPrizeRoom_askbuy
+	iffalse_jumpopenedtext CeladonPrizeRoom_ComeAgainText
+	waitsfx
+	playsound SFX_TRANSACTION
+	writetext CeladonPrizeRoom_HereYouGoText
+	waitbutton
+	givepoke JANGMO_O, CELADONGAMECORNERPRIZEROOM_PRIZE_LEVEL
+	iffalse_jumpopenedtext CeladonPrizeRoom_NotEnoughRoomText
+	setmonval JANGMO_O
+	special Special_GameCornerPrizeMonCheckDex
+	takecoins CELADONGAMECORNERPRIZEROOM_JANGMO_O_COINS
+	sjump .loop
+
+.drampa
+	checkcoins CELADONGAMECORNERPRIZEROOM_DRAMPA_COINS
+	ifequal HAVE_LESS, CeladonPrizeRoom_notenoughcoins
+	getmonname DRAMPA, STRING_BUFFER_3
+	scall CeladonPrizeRoom_askbuy
+	iffalse_jumpopenedtext CeladonPrizeRoom_ComeAgainText
+	waitsfx
+	playsound SFX_TRANSACTION
+	writetext CeladonPrizeRoom_HereYouGoText
+	waitbutton
+	givepoke DRAMPA, CELADONGAMECORNERPRIZEROOM_PRIZE_LEVEL
+	iffalse_jumpopenedtext CeladonPrizeRoom_NotEnoughRoomText
+	setmonval DRAMPA
+	special Special_GameCornerPrizeMonCheckDex
+	takecoins CELADONGAMECORNERPRIZEROOM_DRAMPA_COINS
+	sjump .loop
 
 CeladonGameCornerPrizeRoomGentlemanText:
 	text "I wanted Beldum,"
