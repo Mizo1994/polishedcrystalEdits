@@ -1,7 +1,7 @@
 ; Gigaton Hammer is a shared move slot: Rock Wrecker (Rock, physical) for these
-; Pokemon. Same power, accuracy and PP as Gigaton Hammer, and it also can't be
-; used twice in a row. Forms are covered (a species without a form matches all
-; of its forms).
+; Pokemon. It has 150 power and 90% accuracy, and the user has to recharge on the
+; next turn like with Giga Impact. Forms are covered (a species without a form
+; matches all of its forms).
 
 RockWreckerUsers:
 	dp RHYHORN

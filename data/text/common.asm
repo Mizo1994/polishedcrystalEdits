@@ -36,6 +36,15 @@ _ObtainedThreeFruitText::
 	text "!"
 	done
 
+SECTION "_ObtainedSeveralFruitText", ROMX
+_ObtainedSeveralFruitText::
+	text "Obtained "
+	text_decimal wItemQuantityChangeBuffer, 1, 1
+	line ""
+	text_ram wStringBuffer3
+	text "!"
+	done
+
 SECTION "_FruitPackIsFullText", ROMX
 _FruitPackIsFullText::
 	text "But the Bag is"
@@ -2366,12 +2375,6 @@ SECTION "_AskItemMoveText", ROMX
 _AskItemMoveText::
 	text "Where should this"
 	line "be moved to?"
-	done
-
-SECTION "Text_AreYouABoyOrAreYouAGirl", ROMX
-Text_AreYouABoyOrAreYouAGirl::
-	text "Which photo is on"
-	line "your Trainer Card?"
 	done
 
 SECTION "Text_SoThisIsYou", ROMX

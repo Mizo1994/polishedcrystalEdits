@@ -7,7 +7,11 @@
 	db NO_ITEM, METAL_COAT ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
+if DEF(FAITHFUL)
 	abilities_for SCIZOR, SWARM, TECHNICIAN, LIGHT_METAL
+else
+	abilities_for SCIZOR, SWARM, TECHNICIAN, HYPER_CUTTER
+endc
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_BUG, EGG_BUG ; egg groups
 

@@ -144,20 +144,8 @@ DayCareLadyScript:
 	iftruefwd .NoLyrasEgg
 	writetext DayCareLadyText_GiveLyrasEgg
 	promptbutton
-	checkevent EVENT_LYRA_GOT_CYNDAQUIL
-	iftruefwd .GiveCyndaquilEgg
-	checkevent EVENT_LYRA_GOT_TOTODILE
-	iftruefwd .GiveTotodileEgg
-	giveegg CHIKORITA
-	sjumpfwd .GotLyrasEgg
-
-.GiveCyndaquilEgg:
-	giveegg CYNDAQUIL
-	sjumpfwd .GotLyrasEgg
-
-.GiveTotodileEgg:
-	giveegg TOTODILE
-.GotLyrasEgg
+	special GetLyraStarter
+	giveegg USE_SCRIPT_VAR
 	iffalse_jumpopenedtext DayCareText_PartyAndBoxFull
 	writetext DayCareLadyText_DescribeLyrasEgg
 	setevent EVENT_GOT_LYRAS_EGG

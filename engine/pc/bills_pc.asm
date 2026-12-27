@@ -685,6 +685,10 @@ AddStorageMon:
 	push de
 	push bc
 
+	; The entry might have belonged to a #mon kept by New Game+.
+	ld b, RESET_FLAG
+	call KeptBoxMonFlagAction
+
 	; Encode the tempmon for adding, but decode it afterwards to leave it in
 	; the same state.
 	push de
@@ -1361,9 +1365,67 @@ GetStorageMon:
 	; Decode the result. This also returns a Bad Egg failsafe on a checksum
 	; error.
 	call DecodeTempMon
+	jr c, .done
+	pop bc
+	pop de
+	push de
+	push bc
+	call ResetKeptBoxMonLevel
+	or 1 ; nz|nc
 .done
 	call CloseSRAM
 	jmp PopBCDEHL
+
+KeepBoxMonsForNewGamePlus:
+; Makes every #mon currently in storage read as level 1 from now on.
+	ld a, 1
+	ld [wKeptBoxMonsValid], a
+	ld a, BANK(sKeptBoxMons)
+	call GetSRAMBank
+	ld hl, sKeptBoxMons
+	ld bc, sKeptBoxMonsEnd - sKeptBoxMons
+	ld a, $ff
+	rst ByteFill
+	jmp CloseSRAM
+
+ResetKeptBoxMonLevel:
+; If pokedb entry de was kept by New Game+, sets wTempMon to level 1.
+; Eggs are left alone, since they hatch at level 1 anyway.
+	ld a, [wKeptBoxMonsValid]
+	and a
+	ret z
+	ld b, CHECK_FLAG
+	call KeptBoxMonFlagAction
+	ret z
+	ld hl, wTempMonIsEgg
+	bit MON_IS_EGG_F, [hl]
+	ret nz
+
+	xor a
+	ld hl, wTempMonExp
+	ld [hli], a
+	ld [hli], a
+	ld [hl], a
+	inc a
+	ld [wTempMonLevel], a
+	jmp SetTempPartyMonData
+
+KeptBoxMonFlagAction:
+; Performs flag action b on the New Game+ flag of pokedb entry de. Preserves de.
+	push de
+	ld a, BANK(sKeptBoxMons)
+	call GetSRAMBank
+	ld hl, sKeptBoxMons1
+	dec d
+	jr z, .got_flags
+	ld hl, sKeptBoxMons2
+.got_flags
+	ld c, e
+	dec c
+	ld d, 0
+	farcall SmallFlagAction
+	pop de
+	jmp CloseSRAM
 
 AllocateStorageFlag:
 ; Allocates the given storage flag. Returns nz if storage is already in use.

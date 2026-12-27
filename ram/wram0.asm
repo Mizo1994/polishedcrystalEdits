@@ -722,11 +722,13 @@ wLinkPlayer1Name:: ds NAME_LENGTH
 wLinkPlayer2Name:: ds NAME_LENGTH
 wLinkTradeSendmonData::
 wLinkTradeSendmonSpecies:: db
+wLinkTradeSendmonDVs:: ds 3
 wLinkTradeSendmonPersonality::
 wLinkTradeSendmonShiny:: db
 wLinkTradeSendmonForm:: db
 wLinkTradeGetmonData::
 wLinkTradeGetmonSpecies:: db
+wLinkTradeGetmonDVs:: ds 3
 wLinkTradeGetmonPersonality::
 wLinkTradeGetmonShiny:: db
 wLinkTradeGetmonForm:: db
@@ -1441,6 +1443,8 @@ wSpecialPalCount:: db
 
 wSPBuffer:: dw
 
+wCurIconHPAtkDV:: db ; for the wing and flower colors of overworld icons
+
 
 SECTION "Options", WRAM0
 
@@ -1552,3 +1556,11 @@ SECTION "Regal Shield", WRAM0
 ; Bit n is set once party mon n has lost its Regal Shield barrier this battle.
 wPlayerRegalShieldBroken:: db
 wEnemyRegalShieldBroken:: db
+
+
+SECTION "Hits Taken", WRAM0
+
+; How many times each active Pokemon was hit since it was sent out, up to
+; MAX_RAGE_FIST_HITS (see CountHitTaken).
+wPlayerHitsTaken:: db
+wEnemyHitsTaken:: db

@@ -38,7 +38,7 @@ For the authoritative, per-species rules and the complete list of included Poké
 * Gain experience from catching Pokémon.
 * Play low-pitched cries when a player or foe Pokémon faints.
 * Money loss uses a Gen VI-style formula.
-* Shiny Pokémon are determined by the project's shiny flag; the base shiny chance is 1/4096 (SHINY_NUMERATOR = 16). The Shiny Charm and the Masuda method modify this chance in egg/capture logic. The Odd Egg is always shiny.
+* Shiny Pokémon are determined by the project's shiny flag; the base shiny chance is 1/255 (`SHINY_NUMERATOR` / `SHINY_ODDS`). The Shiny Charm and the Masuda method modify this chance in egg/capture logic. The Odd Egg is always shiny.
 * Type-enhancing items raise by 20%, not 10%.
 * Light Ball doubles Pikachu's Attack as well as Special Attack.
 * Critical hits do 150% damage, not 200%, but are more likely.
@@ -47,7 +47,7 @@ For the authoritative, per-species rules and the complete list of included Poké
 * Fire-type Pokémon are immune to burns, even from Tri Attack.
 * Steel-type Pokémon are immune to poisoning.
 * Poison-type Pokémon always hit with Toxic.
-* Curse is Ghost-type. When a Ghost-type uses it, the curse is put on the foe's side for 5 turns: it stays through switches and hurts whichever Pokémon is out for 1/5 of its max HP each turn.
+* Curse is Ghost-type. When a Ghost-type uses it, the curse is put on the foe's side for 5 turns: it stays through switches and hurts whichever Pokémon is out for 1/4 of its max HP each turn.
 * Roar, Whirlwind, and Struggle are unaffected by accuracy or evasion, like Swift.
 * Growth raises Attack and Special Attack, by two stages in sunlight.
 * Hidden Power is always 70 power.
@@ -57,9 +57,10 @@ For the authoritative, per-species rules and the complete list of included Poké
 * Substitute blocks Transform, Swagger, and trapping moves; does not block draining moves; and prevents gaining money from Pay Day.
 * Protect works from behind a Substitute.
 * Struggle does 25% of max HP recoil damage.
-* Sleep lasts 1-3 turns, not 1-7.
+* Sleep lasts 1-6 turns, not 1-7.
 * 20% chance to defrost each turn, not 10%.
-* Disable lasts for 4 turns.
+* Disable lasts 4-8 turns.
+* Encore lasts 3-6 turns.
 * Waterfall has a 20% flinch chance.
 * X Accuracy boosts accuracy, it does not ignore accuracy checks entirely.
 * Leppa Berry (formerly MysteryBerry) restores 10 PP, not 5.
@@ -76,7 +77,7 @@ For the authoritative, per-species rules and the complete list of included Poké
 * Continuous Repel system. (You will be prompted when one wears off.)
 * Cure poison when it reaches 1 HP outside a battle.
 * Eggs hatch at level 1. Abilities or items like Flame Body and the Oval Charm make eggs hatch faster.
-* Trees randomly give 1, 2, or 3 Berries.
+* Trees randomly give 2 to 6 Berries, or 1 to 3 Apricorns.
 * Surf at Bicycle/Running Shoes speed.
 * Maximum $9,999,999 money and 50,000 coins.
 * Bag pocket sizes: Items 75, Medicine 37, Balls 25, Berries 31 (per-pocket capacities; item stacks up to 99).

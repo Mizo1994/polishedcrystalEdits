@@ -365,7 +365,7 @@ _CGB_FlyMap:
 	ld de, wOBPals1
 	ld c, 3 palettes
 	call LoadPalettes
-	; Dawn's icon uses the pink icon palette
+	; some icons use the pink icon palette
 	ld hl, PokegearOBPals + PAL_OW_PINK palettes
 	ld de, wOBPals1 palette PAL_OW_PINK
 	call LoadOnePalette
@@ -398,21 +398,10 @@ _CGB_PokegearPals:
 	ret
 
 ApplyPlayerColorsToIconPal:
-; Put the player's skin tone and outfit color in their icon's OBJ palette,
-; wOBPals1 palette [their usual PAL_OW_* palette].
+; Put the player's skin tone and outfit color in their icon's OBJ palette.
 	call GetPlayerCustomColors
 	ret z
-	push bc
-	ld a, [wPlayerGender]
-	player_gender_to_ow_pal
-	ld l, a
-	ld h, 0
-	add hl, hl ; * 2
-	add hl, hl ; * 4
-	add hl, hl ; * 8 (1 palette)
-	ld bc, wOBPals1 + 1 colors
-	add hl, bc
-	pop bc
+	ld hl, wOBPals1 palette DEFAULT_PLAYER_OW_PAL + 1 colors
 	ldh a, [rWBK]
 	push af
 	ld a, BANK(wOBPals1)
@@ -857,33 +846,7 @@ BTMartMenuPals:
 INCLUDE "gfx/mart/battle_tower.pal"
 
 _CGB_PackPals:
-; pack pals
-	ld a, [wBattleType]
-	ld hl, PackPals + PLAYER_FEMALE * 8 palettes
-	cp BATTLETYPE_TUTORIAL
-	jr z, .got_gender
-
-	ld a, [wPlayerGender]
-	cp FIRST_PLAYER_MODEL
-	jr c, .got_pack_pals
-	; the character models share Chris's and Kris's palettes
-	player_gender_to_base
-.got_pack_pals
-	ld l, a ; no-optimize hl|bc|de = a * 16 [size > speed]
-	ld h, 0
-	add hl, hl ; * 2
-	add hl, hl ; * 4
-	add hl, hl ; * 8
-	add hl, hl ; * 16
-	add hl, hl ; * 32
-	add hl, hl ; * 64 (8 palettes)
-	ld de, PackPals
-	add hl, de
-
-.got_gender
-	ld de, wBGPals1
-	ld c, 8 palettes
-	call LoadPalettes
+	call LoadPackPals
 
 	call WipeAttrMap
 
@@ -924,6 +887,113 @@ endr
 	call FillBoxWithByte
 
 	jmp _CGB_FinishLayout
+
+GetPackPalsPointer:
+; hl = the player's own pack palettes
+	ld a, [wBattleType]
+	ld hl, PackPals + PLAYER_FEMALE * 8 palettes
+	cp BATTLETYPE_TUTORIAL
+	ret z
+
+	ld a, [wPlayerGender]
+	cp FIRST_PLAYER_MODEL
+	jr c, .got_pack_pals
+	; the character models share Chris's and Kris's palettes
+	player_gender_to_base
+.got_pack_pals
+	ld l, a ; no-optimize hl|bc|de = a * 16 [size > speed]
+	ld h, 0
+	add hl, hl ; * 2
+	add hl, hl ; * 4
+	add hl, hl ; * 8
+	add hl, hl ; * 16
+	add hl, hl ; * 32
+	add hl, hl ; * 64 (8 palettes)
+	ld de, PackPals
+	add hl, de
+	ret
+
+LoadPackPals:
+; Load the pack palettes to wBGPals1, with the background and the picture of
+; the pack in wPlayerBagColor.
+	call GetPackPalsPointer
+	ld de, wBGPals1
+	ld c, 8 palettes
+	call LoadPalettes
+if DEF(MONOCHROME)
+	ret
+else
+	ld a, [wBattleType]
+	cp BATTLETYPE_TUTORIAL
+	ret z
+	ld a, [wPlayerBagColor]
+	and a
+	ret z
+	cp BAG_COLOR_BLACK
+	jr z, .black
+	ret nc
+	add a
+	add LOW(OutfitColorPresets)
+	ld l, a
+	adc HIGH(OutfitColorPresets)
+	sub l
+	ld h, a
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+
+	; bc = the light shade, halfway to white
+	ld b, d
+	ld c, e
+	call ApplyWhiteTransparency
+
+	; de = the dark shade, 3/4 of the color, to stand out against white
+	call .HalveColor
+	ld h, d
+	ld l, e
+	call .HalveColor
+	add hl, de
+	ld d, h
+	ld e, l
+
+.got_shades
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wBGPals1)
+	ldh [rWBK], a
+	ld hl, wBGPals1 + 1 colors
+	ld a, c
+	ld [hli], a
+	ld a, b
+	ld [hli], a
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ld hl, wBGPals1 palette 1 + 1 colors
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	pop af
+	ldh [rWBK], a
+	ret
+
+.black
+	; two dark grays, since halfway to white would be too light
+	ld bc, palred 10 + palgreen 10 + palblue 10
+	ld de, palred 5 + palgreen 5 + palblue 5
+	jr .got_shades
+
+.HalveColor:
+	srl d
+	rr e
+	ld a, d
+	and HIGH(palred 15 + palgreen 15 + palblue 15)
+	ld d, a
+	ld a, e
+	and LOW(palred 15 + palgreen 15 + palblue 15)
+	ld e, a
+	ret
+endc
 
 INCLUDE "data/player/pack_pals.asm"
 
@@ -1386,46 +1456,159 @@ _CGB_IntroPals:
 	jmp ApplyPals
 
 _CGB_IntroGenderPals:
-; the character picker (see CharacterPicker in engine/menus/intro_menu.asm):
-; BG palette 0 is the chosen character's pic, OBJ palette 0 their overworld sprite
+; the character picker (see engine/menus/character_picker.asm)
+; This doesn't apply the palettes, so that the picker can fade them in.
+
+	; BG palette 0 is the chosen character's pic
 	ld de, wBGPals1
 	call GetPlayerPicPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
 
-	ld a, [wPlayerGender]
-	player_gender_to_ow_pal
-	ld l, a
-	ld h, 0
-	add hl, hl ; * 2
-	add hl, hl ; * 4
-	add hl, hl ; * 8 (1 palette)
-	ld de, PokegearOBPals
-	add hl, de
-	ld de, wOBPals1
-	call LoadOnePalette
+	call .LoadTheme
+	push hl ; the cells' background color
 
-	; with the chosen skin tone and outfit color
+	; OBJ palette 0 is the chosen character's overworld sprite,
+	; with their skin tone and outfit color
+	ld hl, wOBPals1
 	call GetPlayerCustomColors
-	jr z, .no_custom_colors
-	ldh a, [rWBK]
-	push af
-	ld a, BANK(wOBPals1)
-	ldh [rWBK], a
+	call .LoadSpritePalette
+
+	; BG palette 4 is the overworld sprites in the grid
+	pop hl
+	ld de, wBGPals1 palette PAL_PICKER_CELLS
+	ld c, 1 colors
+	call LoadPalettes
 	ld hl, wOBPals1 + 1 colors
-	call WritePlayerCustomColors
-	pop af
-	ldh [rWBK], a
-.no_custom_colors
+	ld bc, 3 colors
+	call FarCopyColorWRAM
+
+	ld a, [wCharacterPickerScreen]
+	assert PICKER_CHARACTERS == 0
+	and a
+	ret z
+	assert PICKER_SKIN_TONES == 1
+	dec a
+	jr z, .skin_tones
+	assert PICKER_OUTFITS == 2
+	dec a
+	jr z, .outfits
+	assert PICKER_BAG == 3
+	dec a
+	jr z, .bag
 
 	; the knobs of the custom color editor's red, green and blue sliders
 	ld hl, ColorSliderOBPals
 	ld de, wOBPals1 + 1 palettes
 	ld c, 3 palettes
-	call LoadPalettes
+	jmp LoadPalettes
 
-	call WipeAttrMap
-	call ApplyAttrMap
-	jmp ApplyPals
+.bag
+	; BG palette 0 is the pack's background, OBJ palette 1 its picture
+	call LoadPackPals
+	ld hl, wBGPals1 palette 1
+	ld de, wOBPals1 palette 1
+	ld bc, 1 palettes
+	call FarCopyColorWRAM
+	call .LoadTheme
+	call .outfits
+	; the first color is the background of the character's own pack
+	call GetPackPalsPointer
+	ld bc, 2 colors
+	add hl, bc
+	ld de, wBGPals1 palette PAL_PICKER_CELLS
+	ld c, 1 colors
+	jmp LoadPalettes
+
+.outfits
+	; BG palettes 4 to 7 are the outfit colors
+	ld hl, OutfitColorPresets
+	ld de, wBGPals1 palette PAL_PICKER_CELLS
+	ld c, 4 palettes
+	jmp LoadPalettes
+
+.skin_tones
+	; the OBJ palettes are the overworld sprite in each skin tone
+	call GetPlayerCustomColors
+	ld hl, wOBPals1
+	ld c, 0
+.skin_tone_loop
+	call .LoadSpritePalette
+	inc c
+	ld a, c
+	cp NUM_SKIN_TONES + 1
+	jr c, .skin_tone_loop
+	ret
+
+.LoadTheme:
+; BG palettes 1 to 3 are the panel, tabs, and prompt bar
+	ld hl, CharacterPickerBoyPals
+	ld a, [wCharacterPickerList]
+	and a
+	jr z, .got_theme
+	ld hl, CharacterPickerGirlPals
+.got_theme
+	ld de, wBGPals1 palette PAL_PICKER_PANEL
+	ld c, 3 palettes
+	jmp LoadPalettes
+
+.LoadSpritePalette:
+; Load the overworld sprite palette with skin tone c and outfit color de
+; to hl, which is advanced to the next palette. Preserves bc and de.
+	push bc
+	push de
+	ld d, h
+	ld e, l
+	push hl
+	ld hl, PokegearOBPals palette DEFAULT_PLAYER_OW_PAL
+	call LoadOnePalette
+	pop hl
+	pop de
+	pop bc
+	push hl
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wOBPals1)
+	ldh [rWBK], a
+	inc hl
+	inc hl
+	call WritePlayerCustomColors
+	pop af
+	ldh [rWBK], a
+	pop hl
+	ld a, l
+	add 1 palettes
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+	ret
+
+CharacterPickerBoyPals:
+	character_picker_pals 06, 13, 29, 03, 06, 17, 02, 05, 14, 20, 25, 31
+CharacterPickerGirlPals:
+	character_picker_pals 29, 08, 14, 17, 03, 08, 14, 02, 07, 31, 22, 25
+
+OutfitColorPresets:
+; the default outfit color, then Pokémon Prism's
+	table_width 2
+	dw DEFAULT_OUTFIT_COLOR
+	RGB 00, 00, 31
+	RGB 31, 15, 10
+	RGB 03, 18, 31
+	RGB 00, 31, 15
+	RGB 19, 25, 06
+	RGB 00, 16, 00
+	RGB 31, 08, 00
+	RGB 31, 00, 00
+	RGB 27, 20, 04
+	RGB 31, 13, 22
+	RGB 11, 19, 20
+	RGB 05, 17, 10
+	RGB 26, 13, 03
+	RGB 17, 05, 28
+	RGB 22, 04, 04
+	assert_table_length CUSTOM_OUTFIT_COLOR
+	assert BAG_COLOR_BLACK == CUSTOM_OUTFIT_COLOR
 
 ColorSliderOBPals:
 	RGB 31, 31, 31

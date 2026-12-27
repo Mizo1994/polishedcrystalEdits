@@ -548,7 +548,7 @@ InitPokegearPalettes:
 	ld bc, POKEGEAR_FLY_OBJ_PAL palettes
 	call FarCopyColorWRAM
 
-	; Dawn's icon uses the pink icon palette
+	; some icons use the pink icon palette
 	ld hl, PokegearOBPals + PAL_OW_PINK palettes
 	ld de, wOBPals1 palette PAL_OW_PINK
 	ld bc, 1 palettes
@@ -660,14 +660,17 @@ GetPlayerPicPalettePointer:
 	; fallthrough
 
 ApplyPlayerColorsToPicPal:
-; If the player picked a skin tone or outfit color, copy the 2-color pic
-; palette at hl to wPlayerPicPalBuffer with those colors, and point hl there.
+; Copy the 2-color pic palette at hl to wPlayerPicPalBuffer with the player's
+; skin tone and outfit color (or DEFAULT_OUTFIT_COLOR), and point hl there.
 	push bc
 	push de
 	push hl
 	call GetPlayerCustomColors
 	pop hl
-	jr z, .done
+	bit OUTFIT_COLOR_SET_F, d
+	jr nz, .got_outfit
+	ld de, DEFAULT_OUTFIT_COLOR | (1 << OUTFIT_COLOR_SET_F) << 8
+.got_outfit
 	ldh a, [rWBK]
 	push af
 	ld a, BANK(wPlayerPicPalBuffer)
@@ -687,7 +690,6 @@ ApplyPlayerColorsToPicPal:
 	pop af
 	ldh [rWBK], a
 	ld hl, wPlayerPicPalBuffer
-.done
 	pop de
 	pop bc
 	ret
@@ -749,22 +751,13 @@ GetMonPalettePointer:
 	ld c, a
 	; b = form
 	inc hl ; Form is in the byte after Shiny
-	ld b, [hl] ; keep the gender bit for female Eevee
+	ld a, [hl]
+	and SPECIESFORM_MASK
+	ld b, a
 	pop af
 _GetMonPalettePointer:
 	; bc = index
 	push af
-	; Female Eevee is a cosmetic form, but has its own palettes.
-	ld a, c
-	cp EEVEE
-	jr nz, .no_female_pal
-	call ApplyGenderCosmeticForm
-	ld a, b
-	and SPECIESFORM_MASK
-	cp EEVEE_FEMALE_FORM ; also checks for extspecies 0
-	ld hl, EeveeFemalePalettes
-	jr z, .done
-.no_female_pal
 	call GetSpeciesAndFormIndex
 	ld h, b
 	ld l, c
@@ -774,7 +767,6 @@ _GetMonPalettePointer:
 	add hl, hl
 	ld bc, PokemonPalettes
 	add hl, bc
-.done
 	pop af
 	ret
 
@@ -828,11 +820,25 @@ if !DEF(MONOCHROME)
 	ld e, a
 	ld a, h
 	sbc HIGH(MawilePalettes)
-	jr nz, .done
+	jr nz, .not_mawile
 	ld a, e
 	cp 2 * 2 colors ; normal and shiny
-	jr nc, .done
+	jr nc, .not_mawile
 	ld hl, MawileMiniPalettes
+	jr .got_table
+
+.not_mawile
+; So do Vivillon's and the Flabébé line's.
+	ld a, l
+	sub LOW(VivillonPalettes)
+	ld e, a
+	ld a, h
+	sbc HIGH(VivillonPalettes)
+	jr nz, .done
+	ld a, e
+	cp VivillonMiniPalettes.End - VivillonMiniPalettes
+	jr nc, .done
+	ld hl, VivillonMiniPalettes
 	jr .got_table
 else
 	ret ; no-optimize stub function
@@ -862,6 +868,15 @@ LoadPokemonPalette:
 	; hl = palette
 	call GetMonPalettePointer
 	; load palette into de (set by caller)
+	ld bc, 4
+	jmp FarCopyColorWRAM
+
+LoadPokemonMiniPalette:
+; LoadPokemonPalette, but for the mini of a non-shiny Pokemon.
+	ld a, [wCurPartySpecies]
+	ld bc, wCurForm - 1
+	call GetMonPalettePointer
+	call UseMiniPalettePointer
 	ld bc, 4
 	jmp FarCopyColorWRAM
 

@@ -51,7 +51,9 @@ _BattleCommand_taunt:
 	call GetOpponentIgnorableAbility
 	pop hl
 	cp OBLIVIOUS
-	jr z, .oblivious
+	jr z, .ability_immune
+	cp OWN_TEMPO
+	jr z, .ability_immune
 	; a = 1 if the target already moved this turn
 	ld a, [wEnemyGoesFirst]
 	ld b, a
@@ -65,7 +67,7 @@ _BattleCommand_taunt:
 	call StdBattleTextbox
 	farjp CheckOpponentMentalHerb
 
-.oblivious
+.ability_immune
 	farcall BeginAndShowOpponentAbility
 	ld hl, DoesntAffectText
 	call StdBattleTextbox
@@ -315,6 +317,7 @@ SuperEffectiveMoves:
 	db DREAM_EATER,  ELECTRIC, GROUND ; Crystal Bolt
 	db AURA_SPHERE,  DRAGON,   FAIRY  ; Regal Burst
 	db DRAINING_KISS, FLYING,  WATER  ; Storm Front
+	db WATER_PULSE,  GRASS,    FIRE   ; Terrain Pulse
 	db 0 ; end
 
 AdjustTypeMultiplier::
@@ -680,6 +683,8 @@ _BattleCommand_recoil:
 	cp DOUBLE_EDGE
 	jr z, .OneThirdRecoil
 	cp FLARE_BLITZ_WAVE_CRASH
+	jr z, .OneThirdRecoil
+	cp WILD_CHARGE
 	jr z, .OneThirdRecoil
 	cp HEAD_SMASH
 	jr z, .HeadSmash

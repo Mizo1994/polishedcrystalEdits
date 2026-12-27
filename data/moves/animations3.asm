@@ -46,9 +46,9 @@ BattleAnim3_PoisonTail:
 	anim_obj ANIM_OBJ_BIND1, 132, 48, $0
 	anim_wait 8
 	; it squeezes poison into the target
-	anim_incobj 1
-	anim_incobj 2
-	anim_incobj 3
+	anim_incobj 7 ; objects 1-6 are gone, so the coils are 7-9
+	anim_incobj 8
+	anim_incobj 9
 	anim_obp0 $a4 ; the poison is purple instead of black
 .loop
 	anim_sound 0, 1, SFX_TOXIC
@@ -201,7 +201,7 @@ BattleAnim3_Chloroblast:
 	anim_ret
 
 BattleAnim3_SolarBlade:
-	; Thrash's slot for Solar Blade users: it charges like Solar Beam, then cuts the
+	; Super Fang's slot for Solar Blade users: it charges like Solar Beam, then cuts the
 	; target with a slash of sunlight that bursts open
 	anim_jumpif $0, .swing
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
@@ -266,36 +266,49 @@ BattleAnim3_SolarBlade:
 	anim_ret
 
 BattleAnim3_BarbBarrage:
-	; two volleys of poisonous barbs, then poison bubbles up from the wounds
+	; Infernal Parade's slot for Barb Barrage users: Poison Sting's pins burst out
+	; of the user, then 20 of them are shot at the target and poison bubbles up from it
 	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PURPLE
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
-	anim_3gfx ANIM_GFX_HORN, ANIM_GFX_HIT, ANIM_GFX_POISON
-	anim_sound 0, 0, SFX_RAZOR_WIND
-	anim_obj ANIM_OBJ_MEDIUM_HORN, 64, 92, $28
-	anim_wait 4
-	anim_obj ANIM_OBJ_MEDIUM_HORN, 52, 84, $28
-	anim_wait 4
-	anim_obj ANIM_OBJ_MEDIUM_HORN, 60, 100, $28
-	anim_wait 4
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
-.loop
-	anim_obj ANIM_OBJ_MEDIUM_HORN, 56, 80, $28
+	anim_4gfx ANIM_GFX_BARBS, ANIM_GFX_HORN, ANIM_GFX_HIT, ANIM_GFX_POISON
+.burst
+	anim_sound 0, 0, SFX_POISON_STING
+	anim_obj ANIM_OBJ_BARB, 48, 78, $40
+	anim_obj ANIM_OBJ_BARB, 48, 78, $48
+	anim_obj ANIM_OBJ_BARB, 48, 78, $50
+	anim_obj ANIM_OBJ_BARB, 48, 78, $58
+	anim_obj ANIM_OBJ_BARB, 48, 78, $60
+	anim_obj ANIM_OBJ_BARB, 48, 78, $68
+	anim_obj ANIM_OBJ_BARB, 48, 78, $70
+	anim_obj ANIM_OBJ_BARB, 48, 78, $78
+	anim_wait 16
+	anim_loop 2, .burst
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $58, $2, $0
+.barrage
 	anim_sound 0, 1, SFX_POISON_STING
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 136, 56, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_MEDIUM_HORN, 64, 96, $28
+	anim_obj ANIM_OBJ_NEEDLE, 60, 84, $16
+	anim_wait 4
 	anim_sound 0, 1, SFX_POISON_STING
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 124, 44, $0
-	anim_wait 5
-	anim_obj ANIM_OBJ_MEDIUM_HORN, 52, 88, $28
+	anim_obj ANIM_OBJ_NEEDLE, 52, 76, $16
+	anim_wait 2
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 122, 44, $0
+	anim_wait 2
 	anim_sound 0, 1, SFX_POISON_STING
-	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 140, 48, $0
-	anim_wait 5
-	anim_loop 2, .loop
-	anim_wait 12
+	anim_obj ANIM_OBJ_NEEDLE, 66, 92, $16
+	anim_wait 4
+	anim_sound 0, 1, SFX_POISON_STING
+	anim_obj ANIM_OBJ_NEEDLE, 56, 96, $16
+	anim_wait 2
+	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 128, 64, $0
+	anim_wait 2
+	anim_sound 0, 1, SFX_POISON_STING
+	anim_obj ANIM_OBJ_NEEDLE, 48, 86, $16
+	anim_wait 4
+	anim_loop 4, .barrage
+	anim_wait 8
 	anim_sound 0, 1, SFX_DEEP_POISON_STING
 	anim_obj ANIM_OBJ_HIT_YFIX, 132, 52, $0
-	anim_wait 12
+	anim_wait 18
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PSYCHO_BOOST_2
 	anim_sound 0, 1, SFX_TOXIC
 	anim_obj ANIM_OBJ_SLUDGE, 132, 72, $0
@@ -304,6 +317,94 @@ BattleAnim3_BarbBarrage:
 	anim_wait 8
 	anim_sound 0, 1, SFX_TOXIC
 	anim_obj ANIM_OBJ_SLUDGE, 148, 72, $0
+	anim_wait 40
+	anim_ret
+
+BattleAnim3_CrossPoison:
+	; Spark's slot for Cross Poison users: two poisoned slashes cross over the
+	; target, then the cross flashes and poison sprays out of it
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_PSYCHO_BOOST_2
+	anim_2gfx ANIM_GFX_CUT, ANIM_GFX_POISON_DROPS
+	anim_sound 0, 1, SFX_CUT
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 150, 40, $0
+	anim_wait 12
+	anim_sound 0, 1, SFX_CUT
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 118, 40, $0
+	anim_wait 24
+	anim_clearobjs ; there is only room for the second cross and the eight drops
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $2, $0
+	anim_sound 0, 1, SFX_DEEP_POISON_STING
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_LEFT, 150, 40, $0
+	anim_obj ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 118, 40, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $00
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $08
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $10
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $18
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $20
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $28
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $30
+	anim_obj ANIM_OBJ_CROSS_POISON_DROPLET, 134, 56, $38
+	anim_wait 40
+	anim_ret
+
+BattleAnim3_Superpower:
+	; Extreme Speed's slot for Superpower users: the ground trembles as power surges up
+	; around the user, which then throws its whole weight into one crushing blow
+	anim_1gfx ANIM_GFX_SPEED
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_ATTACK
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $38, $1, $0
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, BG_EFFECT_USER, $40
+.surge
+	anim_sound 0, 0, SFX_SWORDS_DANCE
+	anim_obj ANIM_OBJ_FOCUS, 44, 108, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS, 36, 108, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS, 52, 108, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS, 28, 108, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS, 60, 108, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS, 20, 108, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_FOCUS, 68, 108, $8
+	anim_wait 2
+	anim_loop 4, .surge
+	anim_wait 8
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_clearobjs
+	anim_wait 1
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_ROCKS
+	anim_battlergfx_2row
+	; the lunge; the target shares a row with the user, so it is kept in place as objects
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, BG_EFFECT_TARGET, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_bgeffect ANIM_BG_TACKLE, $0, BG_EFFECT_USER, $0
+	anim_wait 12
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_TARGET, $0
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_clearobjs
+	anim_wait 1
+	; the blow
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $3, $0
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj ANIM_OBJ_PUNCH, 136, 56, $0
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $9c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 64, $d0
+	anim_wait 10
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 128, 48, $0
 	anim_wait 40
 	anim_ret
 
@@ -1147,6 +1248,205 @@ BattleAnim3_ScalesBurst:
 	anim_incobj 6
 	anim_ret
 
+BattleAnim3_HydraBlast:
+	; Gigaton Hammer's slot for Hydra Blast users: energy gathers at each of the user's
+	; three heads, which then fire a beam each in quick succession, and the target burns
+	; with Dragon Rage's blue embers. The heads are in different places on Hydreigon's
+	; front and back sprites, so each side has its own coordinates.
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_HYDRA_BLAST
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_DRAGON_RAGE
+	anim_3gfx ANIM_GFX_CHARGE, ANIM_GFX_BEAM, ANIM_GFX_FIRE
+	anim_jumpifenemy .enemy
+	anim_call BattleAnim3_HydraBlastGatherPlayer
+	anim_call BattleAnim3_HydraBlastFlash
+	anim_call BattleAnim3_HydraBlastBeamsPlayer
+	; embers flare up all over the target
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 136, 56, $30
+	anim_obj ANIM_OBJ_EMBER, 120, 64, $30
+	anim_wait 6
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 152, 64, $30
+	anim_obj ANIM_OBJ_EMBER, 128, 42, $30
+	anim_wait 6
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 146, 44, $30
+	anim_obj ANIM_OBJ_EMBER, 136, 68, $30
+	anim_wait 6
+	anim_jump .done
+.enemy
+	anim_call BattleAnim3_HydraBlastGatherEnemy
+	anim_call BattleAnim3_HydraBlastFlash
+	anim_call BattleAnim3_HydraBlastBeamsEnemy
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 136, 78, $30
+	anim_obj ANIM_OBJ_EMBER, 120, 88, $30
+	anim_wait 6
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 152, 88, $30
+	anim_obj ANIM_OBJ_EMBER, 130, 68, $30
+	anim_wait 6
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 144, 72, $30
+	anim_obj ANIM_OBJ_EMBER, 136, 92, $30
+	anim_wait 6
+.done
+	anim_sound 0, 1, SFX_EMBER
+	anim_wait 32
+	anim_ret
+
+BattleAnim3_HydraBlastFlash:
+	anim_clearobjs
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $50, $4, $10
+	anim_ret
+
+BattleAnim3_HydraBlastGatherPlayer:
+	anim_sound 0, 0, SFX_CHARGE
+	anim_obj ANIM_OBJ_ABSORB_CENTER, 70, 90, $0
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 70, 90, $48
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 70, 90, $68
+	anim_obj ANIM_OBJ_ABSORB_CENTER, 67, 106, $0
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 67, 106, $48
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 67, 106, $68
+	anim_obj ANIM_OBJ_ABSORB_CENTER, 37, 86, $0
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 37, 86, $48
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 37, 86, $68
+	anim_wait 37
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 70, 90, $58
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 70, 90, $78
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 67, 106, $58
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 67, 106, $78
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 37, 86, $58
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 37, 86, $78
+	anim_wait 37
+	anim_ret
+
+BattleAnim3_HydraBlastGatherEnemy:
+	anim_sound 0, 0, SFX_CHARGE
+	anim_obj ANIM_OBJ_ABSORB_CENTER, 70, 93, $0
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 70, 93, $48
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 70, 93, $68
+	anim_obj ANIM_OBJ_ABSORB_CENTER, 32, 89, $0
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 32, 89, $48
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 32, 89, $68
+	anim_obj ANIM_OBJ_ABSORB_CENTER, 71, 78, $0
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 71, 78, $48
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 71, 78, $68
+	anim_wait 37
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 70, 93, $58
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 70, 93, $78
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 32, 89, $58
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 32, 89, $78
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 71, 78, $58
+	anim_obj ANIM_OBJ_SOLAR_BEAM_CHARGE, 71, 78, $78
+	anim_wait 37
+	anim_ret
+
+BattleAnim3_HydraBlastBeamsPlayer:
+	; the middle head
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 78, 86, $0
+	anim_wait 1
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 94, 78, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 110, 70, $0
+	anim_obj ANIM_OBJ_BEAM_TIP, 124, 64, $0
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 122, 70, $30
+	anim_obj ANIM_OBJ_EMBER, 134, 62, $30
+	anim_wait 10
+	anim_clearobjs
+	; the head in front
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 75, 102, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 91, 94, $0
+	anim_wait 1
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 107, 86, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 123, 78, $0
+	anim_obj ANIM_OBJ_BEAM_TIP, 137, 72, $0
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 135, 78, $30
+	anim_obj ANIM_OBJ_EMBER, 147, 70, $30
+	anim_wait 10
+	anim_clearobjs
+	; the head behind it
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 45, 82, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 61, 74, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 77, 66, $0
+	anim_wait 1
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 93, 58, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 109, 50, $0
+	anim_obj ANIM_OBJ_BEAM_TIP, 123, 44, $0
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 121, 50, $30
+	anim_obj ANIM_OBJ_EMBER, 133, 42, $30
+	anim_wait 10
+	anim_clearobjs
+	anim_ret
+
+BattleAnim3_HydraBlastBeamsEnemy:
+	; the middle head
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 76, 99, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 92, 91, $0
+	anim_wait 1
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 108, 83, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 124, 75, $0
+	anim_obj ANIM_OBJ_BEAM_TIP, 138, 69, $0
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 136, 93, $30
+	anim_obj ANIM_OBJ_EMBER, 148, 85, $30
+	anim_wait 10
+	anim_clearobjs
+	; the head on the right
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 40, 99, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 56, 91, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 72, 83, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 88, 75, $0
+	anim_wait 1
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 104, 67, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 120, 59, $0
+	anim_obj ANIM_OBJ_BEAM_TIP, 134, 53, $0
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 132, 77, $30
+	anim_obj ANIM_OBJ_EMBER, 144, 69, $30
+	anim_wait 10
+	anim_clearobjs
+	; the head on the left
+	anim_sound 0, 0, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 79, 88, $0
+	anim_wait 1
+	anim_sound 0, 1, SFX_HYPER_BEAM
+	anim_obj ANIM_OBJ_BEAM, 95, 80, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_BEAM, 111, 72, $0
+	anim_obj ANIM_OBJ_BEAM_TIP, 125, 66, $0
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj ANIM_OBJ_EMBER, 123, 90, $30
+	anim_obj ANIM_OBJ_EMBER, 135, 82, $30
+	anim_wait 10
+	anim_clearobjs
+	anim_ret
+
 BattleAnim3_BulletSeed:
 	; Magnitude's slot for Bullet Seed users: each hit fires a quick burst of three
 	; seeds in a line, alternating between two heights
@@ -1212,6 +1512,122 @@ BattleAnim3_ScaleShot:
 	anim_wait 5
 	anim_obj ANIM_OBJ_HIT_SMALL_YFIX, 136, 52, $0
 	anim_wait 14
+	anim_ret
+
+BattleAnim3_MountainGale:
+	; Aqua Tail's slot for Mountain Gale users: a mountain of ice rises from the ground,
+	; tears loose and flies at the target in a trail of snow, slams into it and breaks
+	; into pieces that rain down
+	anim_4gfx ANIM_GFX_ICE_PEAK, ANIM_GFX_ROCKS, ANIM_GFX_SMOKE_PUFF, ANIM_GFX_ICE
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_ICE_PEAK
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_ICE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_SNOW
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_SNOW
+
+	; the mountain rises
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $38, $2, $0
+	anim_obj ANIM_OBJ_ICE_PEAK, 44, 88, $0
+.rise
+	anim_sound 0, 0, SFX_STRENGTH
+	anim_obj ANIM_OBJ_ICE_PEAK_SNOW, 26, 110, $0
+	anim_obj ANIM_OBJ_ICE_PEAK_SNOW, 62, 110, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_ICE_PEAK_SNOW, 36, 110, $0
+	anim_obj ANIM_OBJ_ICE_PEAK_SNOW, 52, 110, $0
+	anim_wait 5
+	anim_loop 5, .rise
+
+	; it tears loose
+	anim_sound 0, 0, SFX_EGG_BOMB
+	anim_incobj 1
+	anim_obj ANIM_OBJ_SHELL_SMASH_DEBRIS, 44, 104, $28
+	anim_obj ANIM_OBJ_SHELL_SMASH_DEBRIS, 44, 104, $5c
+	anim_obj ANIM_OBJ_SHELL_SMASH_DEBRIS, 44, 104, $10
+	anim_obj ANIM_OBJ_SHELL_SMASH_DEBRIS, 44, 104, $9c
+	anim_obj ANIM_OBJ_ICE_PEAK_SNOW, 28, 110, $0
+	anim_obj ANIM_OBJ_ICE_PEAK_SNOW, 60, 110, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_ICE_PEAK_SNOW, 44, 110, $0
+	anim_obj ANIM_OBJ_ICE_PEAK_SNOW, 36, 110, $0
+	anim_wait 6
+
+	; it flies, followed by snow and ice
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_BLIZZARD, 56, 96, $63
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 36, 68, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 38, 86, $0
+	anim_wait 3
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 44, 67, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 46, 85, $0
+	anim_wait 3
+	anim_obj ANIM_OBJ_BLIZZARD, 40, 76, $65
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 54, 65, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 56, 83, $0
+	anim_wait 3
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_BLIZZARD, 56, 100, $65
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 66, 62, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 68, 80, $0
+	anim_wait 2
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 80, 55, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 82, 73, $0
+	anim_wait 2
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 96, 47, $0
+	anim_wait 1
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 112, 39, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 114, 57, $0
+	anim_wait 1
+
+	; it slams into the target
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $4, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 110, 62, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 146, 62, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 118, 68, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 138, 68, $0
+	anim_wait 4
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 106, 56, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 150, 56, $0
+	anim_wait 6
+	anim_clearobjs
+
+	; it breaks apart
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_ICE_PEAK_PIECE, 128, 46, $0
+	anim_obj ANIM_OBJ_ICE_PEAK_PIECE, 128, 46, $1
+	anim_obj ANIM_OBJ_ICE_PEAK_PIECE, 128, 46, $2
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 56, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 56, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 56, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 128, 56, $9c
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 128, 56, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 114, 48, $0
+	anim_obj ANIM_OBJ_OCTAZOOKA_SMOKE, 142, 48, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_ICE_SPLASH, 128, 64, $28
+	anim_obj ANIM_OBJ_ICE_SPLASH, 128, 64, $9c
+	anim_wait 8
+
+	; ice and snow rain down
+.shards
+	anim_sound 0, 1, SFX_STRENGTH
+	anim_obj ANIM_OBJ_BIG_ICE_CHUNK,  15, 0,   8, 4, $30
+	anim_wait 4
+	anim_obj ANIM_OBJ_SNOW_FALL, 114, 20, $10
+	anim_obj ANIM_OBJ_SMALL_ICE_CHUNK, -13, 0,   8, 4, $30
+	anim_wait 4
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj ANIM_OBJ_SMALL_ICE_CHUNK,  16, 0,   8, 0, $40
+	anim_wait 4
+	anim_obj ANIM_OBJ_SNOW_FALL, 146, 20, $10
+	anim_wait 4
+	anim_loop 2, .shards
+	anim_wait 48
 	anim_ret
 
 BattleAnim3_GravelStorm:
@@ -1523,6 +1939,42 @@ BattleAnim3_ShellTrap:
 	anim_wait 24
 	anim_ret
 
+BattleAnim3_Defog:
+	; Minimize's slot for Defog users: fog gathers around the target, then a wind from
+	; the user sweeps it away and a gust slams into the target
+	anim_4gfx ANIM_GFX_HAZE, ANIM_GFX_SPEED, ANIM_GFX_WIND, ANIM_GFX_HIT
+	anim_sound 0, 1, SFX_SURF
+.fog
+	anim_obj ANIM_OBJ_ICE_SHARD_MIST, 132, 40, $0
+	anim_wait 8
+	anim_loop 4, .fog
+	anim_wait 24
+	anim_clearobjs
+	anim_wait 1
+.wind
+	anim_sound 6, 2, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 76, $4
+	anim_wait 4
+	anim_obj ANIM_OBJ_SHOOTING_MIST, 64, 96, $4
+	anim_wait 4
+	anim_loop 4, .wind
+.gust
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_GUST, -15, 0,   9, 0, $0
+	anim_wait 6
+	anim_loop 5, .gust
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $18, $2, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_TACKLE
+	anim_obj ANIM_OBJ_HIT_YFIX, 124, 44, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_TACKLE
+	anim_obj ANIM_OBJ_HIT_YFIX, 146, 64, $0
+	anim_wait 32
+	anim_ret
+
 BattleAnim3_DragonHammer:
 	; Drill Peck's slot for Dragon Hammer users: dragon energy swirls up around the
 	; user, then its body swings down like a hammer: a streak of hits falls from
@@ -1578,6 +2030,44 @@ BattleAnim3_DragonHammer:
 	anim_wait 4
 	anim_ret
 
+BattleAnim3_DragonTail:
+	; High Jump Kick's slot for Dragon Tail users: dragon energy gathers around the
+	; user, then it sways and slams its glowing tail into the target
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGONBREATH
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGONBREATH
+	anim_1gfx ANIM_GFX_CHARGE
+.gather
+	anim_sound 0, 0, SFX_OUTRAGE
+	anim_obj ANIM_OBJ_DRAGON_DANCE, 48, 104, $0
+	anim_wait 8
+	anim_loop 3, .gather
+	anim_wait 24
+	anim_clearobjs
+	anim_wait 1
+	anim_2gfx ANIM_GFX_BIG_WHIP, ANIM_GFX_HIT
+	anim_battlergfx_2row
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $0, $0
+	anim_wait 6
+	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
+	anim_wait 16
+	; the tail swings
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_PUNISHMENT, 96, 245, $0c
+	anim_wait 2
+	anim_obj ANIM_OBJ_PUNISHMENT, 96, 245, $0c
+	anim_wait 12
+	; it knocks the target back
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $2, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_wait 24
+	anim_incbgeffect ANIM_BG_WOBBLE_MON
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
+	anim_wait 5
+	anim_ret
+
 BattleAnim3_MortalSpin:
 	; Wrap's slot for Mortal Spin users: a purple whirl spins around the user, flinging
 	; poison, then strikes the target, and poison bubbles up from it. The user's sprite
@@ -1624,4 +2114,418 @@ BattleAnim3_MortalSpin:
 	anim_sound 0, 1, SFX_TOXIC
 	anim_obj ANIM_OBJ_SLUDGE, 148, 72, $0
 	anim_wait 40
+	anim_ret
+
+BattleAnim3_SacredSword:
+	; Rage's slot for Sacred Sword users: light gathers into a golden sword over the
+	; glowing user, which lunges and crosses the target with one huge golden slash
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_DRAGON_SCALE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_GLOW_YELLOW
+	anim_2gfx ANIM_GFX_LONGSWORD, ANIM_GFX_SHINE
+	anim_bgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING, $0, BG_EFFECT_USER, $40
+	anim_sound 0, 0, SFX_MOONLIGHT
+	anim_obj ANIM_OBJ_GLIMMER, 56, 64, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 88, 72, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 60, 96, $0
+	anim_wait 5
+	anim_obj ANIM_OBJ_GLIMMER, 86, 98, $0
+	anim_wait 12
+	anim_sound 0, 0, SFX_SHINE
+	anim_obj ANIM_OBJ_LONGSWORD, 72, 82, LONGSWORD_FRAME
+	anim_wait 10
+	anim_obj ANIM_OBJ_LONGSWORD_GLINT, 72, 63, $0
+	anim_wait 22
+	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT_REPEATING
+	anim_clearobjs
+	anim_wait 1 ; let the sword disappear before its graphics are replaced
+	anim_1gfx ANIM_GFX_VIKING_CLEAVE
+	anim_battlergfx_2row
+	; the lunge; the target shares a row with the user, so it is kept in place as objects
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, BG_EFFECT_TARGET, $0
+	anim_wait 6
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_bgeffect ANIM_BG_TACKLE, $0, BG_EFFECT_USER, $0
+	anim_wait 12
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_TARGET, $0
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_clearobjs
+	anim_wait 1
+	; the slash leaves a thin line of light, and lands a beat later
+	anim_bgp $1b
+	anim_sound 0, 1, SFX_CUT
+	anim_obj ANIM_OBJ_VIKING_CLEAVE, 132, 46, VIKING_CLEAVE_FRAME
+	anim_wait 28
+	anim_bgp $e4
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $4, $0
+	anim_wait 40
+	anim_ret
+
+BattleAnim3_DragonRush:
+	; Dizzy Punch's slot for Dragon Rush users: Dragon Rage's blue fire flares up around
+	; the user, then it flies at the target like in U-turn, leaving a trail of flames,
+	; and the target is engulfed in a burst of the same fire
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGON_RAGE
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_DRAGON_RAGE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_DRAGON_BLUR
+	anim_2gfx ANIM_GFX_FIRE, ANIM_GFX_SPEED
+	anim_bgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING, $0, BG_EFFECT_USER, $20
+	anim_sound 0, 0, SFX_OUTRAGE
+.flare
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 44, 108, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 36, 108, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 52, 108, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 28, 108, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 60, 108, $6
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 20, 108, $8
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 68, 108, $8
+	anim_wait 2
+	anim_loop 3, .flare
+	anim_wait 16
+	anim_incbgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING
+	anim_wait 1
+	; the rush
+	anim_sound 0, 0, SFX_RAZOR_WIND
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, BG_EFFECT_USER, $0
+	anim_obj ANIM_OBJ_SPEED_LINE, 24, 88, $2
+	anim_obj ANIM_OBJ_SPEED_LINE, 32, 88, $1
+	anim_obj ANIM_OBJ_SPEED_LINE, 40, 88, $0
+	anim_obj ANIM_OBJ_SPEED_LINE, 48, 88, $80
+	anim_obj ANIM_OBJ_SPEED_LINE, 56, 88, $81
+	anim_obj ANIM_OBJ_SPEED_LINE, 64, 88, $82
+	anim_wait 12
+	anim_2gfx ANIM_GFX_U_TURN, ANIM_GFX_FIRE
+	anim_sound 0, 1, SFX_RAZOR_WIND
+	anim_obj ANIM_OBJ_BLUR_DIAGONAL, 64, 92, $14
+	anim_wait 3
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 64, 92, $4
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 76, 86, $4
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 88, 80, $4
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 100, 74, $4
+	anim_wait 2
+	anim_obj ANIM_OBJ_FLARE_BLITZ, 112, 68, $4
+	anim_wait 2
+	anim_clearobjs
+	anim_wait 1
+	; the impact
+	anim_2gfx ANIM_GFX_FIRE, ANIM_GFX_HIT
+	anim_wait 1
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $3, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 56, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_OUTRAGE
+	; it only fans out upward, to stay clear of the text box
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $30
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $20
+	anim_wait 1
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $0
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $28
+	anim_wait 1
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $38
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $24
+	anim_wait 1
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $3c
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $2c
+	anim_wait 1
+	anim_obj ANIM_OBJ_RADIAL_FLAME, 136, 56, $34
+	anim_wait 28
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 16
+	anim_ret
+
+BattleAnim3_SupercellSlam:
+	; High Jump Kick's slot for Supercell Slam users: the user charges itself with
+	; electricity, then flies at the target like in U-turn, as a bolt trailing sparks,
+	; and slams into it with a thunderclap
+	anim_jumpif $0, .slam
+	; it missed, and the user hurts itself
+	anim_1gfx ANIM_GFX_HIT
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $2, $0
+	anim_wait 16
+	anim_sound 0, 0, SFX_DOUBLE_KICK
+	anim_obj ANIM_OBJ_HIT, 44, 88, $0
+	anim_wait 16
+	anim_ret
+
+.slam
+	anim_2gfx ANIM_GFX_LIGHTNING, ANIM_GFX_SPEED
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_YELLOW
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ELECTRIC_BLUR
+	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_sound 0, 0, SFX_ZAP_CANNON
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE, 48, 88, $0
+	anim_wait 8
+.charge
+	anim_sound 0, 0, SFX_THUNDERSHOCK
+	anim_obj ANIM_OBJ_VOLT_SWITCH_SPARKS, 48, 88, $5c
+	anim_wait 4
+	anim_obj ANIM_OBJ_VOLT_SWITCH_SPARKS, 40, 80, $e8
+	anim_wait 4
+	anim_obj ANIM_OBJ_VOLT_SWITCH_SPARKS, 56, 80, $d0
+	anim_wait 4
+	anim_obj ANIM_OBJ_VOLT_SWITCH_SPARKS, 48, 92, $50
+	anim_wait 4
+	anim_loop 2, .charge
+	anim_wait 16
+	anim_clearobjs
+	anim_wait 1
+	; the flight
+	anim_sound 6, 2, SFX_THROW_BALL
+	anim_bgeffect ANIM_BG_HIDE_MON, $0, BG_EFFECT_USER, $0
+	anim_obj ANIM_OBJ_SPEED_LINE, 24, 88, $2
+	anim_obj ANIM_OBJ_SPEED_LINE, 32, 88, $1
+	anim_obj ANIM_OBJ_SPEED_LINE, 40, 88, $0
+	anim_obj ANIM_OBJ_SPEED_LINE, 48, 88, $80
+	anim_obj ANIM_OBJ_SPEED_LINE, 56, 88, $81
+	anim_obj ANIM_OBJ_SPEED_LINE, 64, 88, $82
+	anim_wait 12
+	anim_2gfx ANIM_GFX_U_TURN, ANIM_GFX_LIGHTNING
+	anim_sound 0, 0, SFX_ZAP_CANNON
+	anim_obj ANIM_OBJ_BLUR_DIAGONAL, 64, 92, $14
+	anim_wait 2
+	anim_obj ANIM_OBJ_VOLT_SWITCH_SPARKS, 68, 88, $5c
+	anim_wait 2
+	anim_obj ANIM_OBJ_VOLT_SWITCH_SPARKS, 84, 80, $d0
+	anim_wait 2
+	anim_obj ANIM_OBJ_VOLT_SWITCH_SPARKS, 100, 72, $e8
+	anim_wait 2
+	anim_obj ANIM_OBJ_VOLT_SWITCH_SPARKS, 116, 64, $50
+	anim_wait 2
+	anim_clearobjs
+	anim_wait 1
+	; the slam
+	anim_2gfx ANIM_GFX_LIGHTNING, ANIM_GFX_HIT
+	anim_wait 1
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $4
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $3, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+	anim_wait 8
+	anim_sound 0, 1, SFX_THUNDER
+	anim_obj ANIM_OBJ_THUNDER3, 120, 68, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_THUNDER2, 152, 68, $0
+	anim_wait 6
+	anim_obj ANIM_OBJ_SPARKS_CIRCLE_BIG, 136, 56, $0
+	anim_wait 32
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 16
+	anim_ret
+
+BattleAnim3_IronTail:
+	; The user turns to steel, then cracks its tail across the target like Poison Tail
+	anim_1gfx ANIM_GFX_REFLECT
+	anim_obp0 $0
+	anim_sound 0, 0, SFX_RAGE
+	anim_battlergfx_2row
+	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $0, $0
+	anim_wait 6
+	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_METALLIC
+	anim_sound 0, 0, SFX_SHINE
+	anim_wait 8
+	anim_obj ANIM_OBJ_HARDEN, 48, 84, $0
+	anim_wait 32
+	anim_obj ANIM_OBJ_HARDEN, 48, 84, $0
+	anim_wait 64
+	anim_setbgpal PAL_BATTLE_BG_USER, PAL_BTLCUSTOM_DEFAULT
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_METALLIC
+	anim_setobjpal PAL_BATTLE_OB_GREEN, PAL_BTLCUSTOM_METALLIC
+	anim_setobjpal PAL_BATTLE_OB_BROWN, PAL_BTLCUSTOM_METALLIC
+	anim_2gfx ANIM_GFX_BIG_WHIP, ANIM_GFX_WHIP
+	anim_obp0 $e4 ; silver instead of white
+	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
+	anim_wait 16
+	; the tail strikes
+	anim_sound 0, 0, SFX_CUT
+	anim_obj ANIM_OBJ_PUNISHMENT, 96, 245, $0c
+	anim_wait 2
+	anim_obj ANIM_OBJ_PUNISHMENT, 96, 245, $0c
+	anim_wait 12
+	anim_sound 0, 1, SFX_VINE_WHIP
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $10, $2, $0
+	anim_obj ANIM_OBJ_VINE_WHIP2, 116, 48, $80
+	anim_wait 6
+	anim_sound 0, 1, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_VINE_WHIP1, 128, 54, $0
+	anim_wait 6
+	anim_incbgeffect ANIM_BG_WOBBLE_MON
+	anim_wait 1
+	; the sway needs the target's feet as sprites, whose tiles the impact takes over
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
+	anim_wait 5
+	anim_clearobjs
+	anim_wait 1
+	anim_resetobp0
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_ROCKS
+	; and hits as hard as Head Smash, with shards of steel for rocks
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $3
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $5, $10
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 48, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $28
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $10
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $e8
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $9c
+	anim_wait 8
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 48, $0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $d0
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 56, $50
+	anim_wait 36
+	anim_ret
+
+BattleAnim3_TerrainPulse:
+	; Water Pulse's slot for Terrain Pulse users: the user draws in the force of nature
+	; and sends a pulse through the earth. Vines, leaves and flowers burst out of the
+	; ground along its way until the terrain itself erupts under the target.
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_ABSORB
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_PINK
+	anim_3gfx ANIM_GFX_CHARGE, ANIM_GFX_PLANT, ANIM_GFX_PETALS
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_Y, $30, $1, $0
+.gather
+	anim_sound 0, 0, SFX_STRENGTH
+	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 96, $0
+	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 96, $10
+	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 96, $20
+	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 96, $30
+	anim_obj ANIM_OBJ_PETAL_DANCE_IMPACT, 44, 92, $5c
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 44, 92, $e8
+	anim_wait 8
+	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 96, $8
+	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 96, $18
+	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 96, $28
+	anim_obj ANIM_OBJ_ENERGY_ORB, 44, 96, $38
+	anim_wait 8
+	anim_loop 2, .gather
+	anim_wait 16
+	anim_clearobjs
+	anim_wait 1
+	anim_4gfx ANIM_GFX_DRUM_ROOT, ANIM_GFX_ROCKS, ANIM_GFX_PLANT, ANIM_GFX_FLOWER
+	; the pulse runs through the ground
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $2, $0
+	anim_sound 0, 0, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EARTH_VINE, 72, 106, $2
+	anim_obj ANIM_OBJ_EARTH_FLOWER, 72, 98, $5c
+	anim_obj ANIM_OBJ_EARTH_LEAF, 72, 98, $e8
+	anim_obj ANIM_OBJ_EARTH_LEAF, 72, 98, $10
+	anim_wait 10
+	anim_sound 6, 2, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EARTH_VINE, 90, 96, $82
+	anim_obj ANIM_OBJ_EARTH_LEAF, 90, 88, $5c
+	anim_obj ANIM_OBJ_EARTH_LEAF, 90, 88, $d0
+	anim_obj ANIM_OBJ_EARTH_FLOWER, 90, 88, $e8
+	anim_wait 10
+	anim_sound 6, 2, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EARTH_VINE, 108, 84, $3
+	anim_obj ANIM_OBJ_EARTH_FLOWER, 108, 76, $5c
+	anim_obj ANIM_OBJ_EARTH_LEAF, 108, 76, $e8
+	anim_obj ANIM_OBJ_EARTH_LEAF, 108, 76, $10
+	anim_wait 12
+	; and the terrain erupts
+	anim_bgeffect ANIM_BG_FLASH_INVERTED, $0, $4, $2
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $4, $0
+	anim_sound 0, 1, SFX_MEGA_KICK
+	anim_obj ANIM_OBJ_EARTH_VINE, 122, 72, $4
+	anim_obj ANIM_OBJ_EARTH_VINE, 152, 72, $84
+	anim_obj ANIM_OBJ_EARTH_VINE, 137, 74, $5
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 72, $5c
+	anim_obj ANIM_OBJ_ROCK_SMASH, 136, 72, $e8
+	anim_wait 10
+	anim_sound 0, 1, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_EARTH_LEAF, 136, 72, $28
+	anim_obj ANIM_OBJ_EARTH_LEAF, 136, 72, $5c
+	anim_obj ANIM_OBJ_EARTH_LEAF, 136, 72, $9c
+	anim_obj ANIM_OBJ_EARTH_LEAF, 136, 72, $e8
+	anim_wait 16
+	anim_sound 0, 1, SFX_EGG_BOMB
+	anim_obj ANIM_OBJ_EARTH_FLOWER, 136, 72, $28
+	anim_obj ANIM_OBJ_EARTH_FLOWER, 136, 72, $e8
+	anim_obj ANIM_OBJ_EARTH_LEAF, 136, 72, $10
+	anim_obj ANIM_OBJ_EARTH_LEAF, 136, 72, $5c
+	anim_obj ANIM_OBJ_EARTH_LEAF, 136, 72, $90
+	anim_obj ANIM_OBJ_EARTH_LEAF, 136, 72, $d0
+	anim_wait 10
+	anim_sound 0, 1, SFX_SWEET_SCENT
+	anim_obj ANIM_OBJ_EARTH_FLOWER, 136, 72, $50
+	anim_obj ANIM_OBJ_EARTH_FLOWER, 136, 72, $9c
+	anim_wait 8
+	anim_sound 0, 1, SFX_VINE_WHIP
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $28
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $5c
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $10
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $e8
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $9c
+	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $d0
+	anim_wait 56
+	anim_ret
+
+BattleAnim3_RageFist:
+	; Wild Charge's slot for Rage Fist users: ghostly fire gathers around the user as its rage
+	; builds up in the dark, then blazing fists rain down on the target, and a last huge
+	; punch blows up in ghost fire
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_FIRE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_WILL_O_WISP
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_bgeffect ANIM_BG_SHAKE_MON_X, $0, BG_EFFECT_USER, $2
+	anim_sound 0, 0, SFX_RAGE
+.rage
+	anim_obj ANIM_OBJ_BURNED, 28, 96, $10
+	anim_obj ANIM_OBJ_BURNED, 60, 96, $90
+	anim_wait 8
+	anim_loop 6, .rage
+	anim_incbgeffect ANIM_BG_SHAKE_MON_X
+	anim_wait 12
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_wait 28
+
+	; the flurry
+	anim_bgp $1b
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $24, $1, $0
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_PUNCH, 120, 44, $0
+	anim_obj ANIM_OBJ_BURNED, 120, 48, $10
+	anim_wait 7
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_PUNCH, 148, 60, $0
+	anim_obj ANIM_OBJ_BURNED, 148, 64, $90
+	anim_wait 7
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_PUNCH, 144, 38, $0
+	anim_obj ANIM_OBJ_BURNED, 144, 42, $10
+	anim_wait 7
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_PUNCH, 122, 62, $0
+	anim_obj ANIM_OBJ_BURNED, 122, 66, $90
+	anim_wait 16
+
+	; the last punch
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $3, $0
+	anim_obj ANIM_OBJ_LONG_PUNCH, 136, 52, $0
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+.blaze
+	anim_obj ANIM_OBJ_BURNED, 116, 56, $10
+	anim_obj ANIM_OBJ_BURNED, 152, 56, $90
+	anim_wait 7
+	anim_loop 5, .blaze
+	anim_wait 24
+	anim_bgp $e4
+	anim_wait 8
 	anim_ret

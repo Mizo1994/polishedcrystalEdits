@@ -761,7 +761,7 @@ TitleDefenseJosiah:
 	scall TitleDefenseChallengerEnters
 	showtext TitleDefenseJosiahSeenText
 	winlosstext TitleDefenseJosiahBeatenText, 0
-	loadtrainer NALJO_JOSIAH, JOSIAH3
+	loadtrainer NALJO_JOSIAH, JOSIAH1
 	sjump TitleDefenseBattle
 
 TitleDefenseBrooklyn:
@@ -770,7 +770,7 @@ TitleDefenseBrooklyn:
 	scall TitleDefenseChallengerEnters
 	showtext TitleDefenseBrooklynSeenText
 	winlosstext TitleDefenseBrooklynBeatenText, 0
-	loadtrainer NALJO_BROOKLYN, BROOKLYN3
+	loadtrainer NALJO_BROOKLYN, BROOKLYN1
 	sjump TitleDefenseBattle
 
 TitleDefenseRinji:
@@ -779,7 +779,7 @@ TitleDefenseRinji:
 	scall TitleDefenseChallengerEnters
 	showtext TitleDefenseRinjiSeenText
 	winlosstext TitleDefenseRinjiBeatenText, 0
-	loadtrainer NALJO_RINJI, RINJI3
+	loadtrainer NALJO_RINJI, RINJI1
 	sjump TitleDefenseBattle
 
 TitleDefenseEdison:
@@ -788,7 +788,7 @@ TitleDefenseEdison:
 	scall TitleDefenseChallengerEnters
 	showtext TitleDefenseEdisonSeenText
 	winlosstext TitleDefenseEdisonBeatenText, 0
-	loadtrainer NALJO_EDISON, EDISON3
+	loadtrainer NALJO_EDISON, EDISON1
 	sjump TitleDefenseBattle
 
 TitleDefenseAndre:
@@ -797,7 +797,7 @@ TitleDefenseAndre:
 	scall TitleDefenseChallengerEnters
 	showtext TitleDefenseAndreSeenText
 	winlosstext TitleDefenseAndreBeatenText, 0
-	loadtrainer NALJO_ANDRE, ANDRE3
+	loadtrainer NALJO_ANDRE, ANDRE1
 	sjump TitleDefenseBattle
 
 TitleDefenseAyaka:
@@ -806,7 +806,7 @@ TitleDefenseAyaka:
 	scall TitleDefenseChallengerEnters
 	showtext TitleDefenseAyakaSeenText
 	winlosstext TitleDefenseAyakaBeatenText, 0
-	loadtrainer NALJO_AYAKA, AYAKA3
+	loadtrainer NALJO_AYAKA, AYAKA1
 	sjump TitleDefenseBattle
 
 TitleDefenseCadence:
@@ -815,7 +815,7 @@ TitleDefenseCadence:
 	scall TitleDefenseChallengerEnters
 	showtext TitleDefenseCadenceSeenText
 	winlosstext TitleDefenseCadenceBeatenText, 0
-	loadtrainer NALJO_CADENCE, CADENCE3
+	loadtrainer NALJO_CADENCE, CADENCE1
 	sjump TitleDefenseBattle
 
 TitleDefenseBruce:
@@ -824,7 +824,7 @@ TitleDefenseBruce:
 	scall TitleDefenseChallengerEnters
 	showtext TitleDefenseBruceSeenText
 	winlosstext TitleDefenseBruceBeatenText, 0
-	loadtrainer NALJO_BRUCE, BRUCE3
+	loadtrainer NALJO_BRUCE, BRUCE1
 	sjump TitleDefenseBattle
 
 TitleDefenseAdam:
@@ -833,7 +833,7 @@ TitleDefenseAdam:
 	scall TitleDefenseChallengerEnters
 	showtext TitleDefenseAdamSeenText
 	winlosstext TitleDefenseAdamBeatenText, 0
-	loadtrainer NALJO_ADAM, ADAM3
+	loadtrainer NALJO_ADAM, ADAM1
 	sjump TitleDefenseBattle
 
 TitleDefenseSoren:
@@ -842,7 +842,7 @@ TitleDefenseSoren:
 	scall TitleDefenseChallengerEnters
 	showtext TitleDefenseSorenSeenText
 	winlosstext TitleDefenseSorenBeatenText, 0
-	loadtrainer NALJO_SOREN, SOREN3
+	loadtrainer NALJO_SOREN, SOREN1
 	sjump TitleDefenseBattle
 
 TitleDefenseSkye:
@@ -851,7 +851,7 @@ TitleDefenseSkye:
 	scall TitleDefenseChallengerEnters
 	showtext TitleDefenseSkyeSeenText
 	winlosstext TitleDefenseSkyeBeatenText, 0
-	loadtrainer NALJO_SKYE, SKYE3
+	loadtrainer NALJO_SKYE, SKYE1
 	sjump TitleDefenseBattle
 
 TitleDefenseLinus:
@@ -860,7 +860,7 @@ TitleDefenseLinus:
 	scall TitleDefenseChallengerEnters
 	showtext TitleDefenseLinusSeenText
 	winlosstext TitleDefenseLinusBeatenText, 0
-	loadtrainer NALJO_LINUS, LINUS3
+	loadtrainer NALJO_LINUS, LINUS1
 	sjump TitleDefenseBattle
 
 TitleDefenseMagnus:
@@ -869,7 +869,7 @@ TitleDefenseMagnus:
 	scall TitleDefenseChallengerEnters
 	showtext TitleDefenseMagnusSeenText
 	winlosstext TitleDefenseMagnusBeatenText, 0
-	loadtrainer NALJO_MAGNUS, MAGNUS3
+	loadtrainer NALJO_MAGNUS, MAGNUS1
 	sjump TitleDefenseBattle
 
 TitleDefenseCandela:
@@ -880,7 +880,7 @@ TitleDefenseCandela:
 	scall TitleDefenseChallengerEnters
 	showtext TitleDefenseCandelaSeenText
 	winlosstext TitleDefenseCandelaBeatenText, 0
-	loadtrainer CANDELA, CANDELA4
+	loadtrainer CANDELA, CANDELA2
 	sjump TitleDefenseBattle
 
 TitleDefenseBlanche:
@@ -891,7 +891,7 @@ TitleDefenseBlanche:
 	scall TitleDefenseChallengerEnters
 	showtext TitleDefenseBlancheSeenText
 	winlosstext TitleDefenseBlancheBeatenText, 0
-	loadtrainer BLANCHE, BLANCHE4
+	loadtrainer BLANCHE, BLANCHE2
 	sjump TitleDefenseBattle
 
 TitleDefenseSpark:
@@ -902,7 +902,7 @@ TitleDefenseSpark:
 	scall TitleDefenseChallengerEnters
 	showtext TitleDefenseSparkSeenText
 	winlosstext TitleDefenseSparkBeatenText, 0
-	loadtrainer SPARK_T, SPARK4
+	loadtrainer SPARK_T, SPARK2
 	sjump TitleDefenseBattle
 
 TitleDefenseRival:

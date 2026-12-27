@@ -733,6 +733,31 @@ GlaiveRush:
 	posthiteffects
 	endmove
 
+Superpower:
+; Close Combat's slot for SuperpowerUsers (see AdjustBattleMoveType): lowers the
+; user's Attack and Defense.
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	lowerstat ATTACK
+	lowerstat DEFENSE
+	posthiteffects
+	endmove
+
 StaticDamage:
 	checkobedience
 	usedmovetext
@@ -2067,6 +2092,29 @@ StormFront:
 	forceout
 	endmove
 
+DragonTail:
+; High Jump Kick's slot for Dragon Tail users (see AdjustBattleMoveType)
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	posthiteffects
+	forceout
+	endmove
+
 StickyWeb:
 	checkobedience
 	usedmovetext
@@ -2552,6 +2600,28 @@ Stomp:
 	posthiteffects
 	endmove
 
+JumpKick:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	doubleminimizedamage ; Supercell Slam only
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	posthiteffects
+	endmove
+
 SolarBeam:
 	checkobedience
 	usedmovetext
@@ -2913,6 +2983,31 @@ PowderDust:
 	checkpriority
 	bounceback
 	powderdust
+	endmove
+
+Defog:
+; Minimize's slot for Defog users
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	loweroppstathit EVASION
+	posthiteffects
+	defog
 	endmove
 
 Grudge:

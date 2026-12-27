@@ -69,7 +69,7 @@ BattleAnimFrameData:
 	dw .Frameset_45 ; 45
 	dw .Frameset_46 ; 46
 	dw .Frameset_47 ; 47
-	dw .Frameset_RazorWind2 ; 49
+	dw .Frameset_ShadowSneak ; 49 (was Razor Wind)
 	dw .Frameset_4b ; 4b
 	dw .Frameset_4c ; 4c
 	dw .Frameset_4d ; 4d
@@ -78,7 +78,7 @@ BattleAnimFrameData:
 	dw .Frameset_50 ; 50
 	dw .Frameset_51 ; 51
 	dw .Frameset_52 ; 52
-	dw .Frameset_ShadowSneak ; 53
+	dw .Frameset_53 ; 53
 	dw .Frameset_SpellbindWand ; 54 (Spellbind)
 	dw .Frameset_SpellbindCircle ; 55 (Spellbind)
 	dw .Frameset_56 ; 56
@@ -560,6 +560,16 @@ BattleAnimFrameData:
 	battleoamframe BATTLEANIMOAMSET_VOLT_TRAIL_2,  5
 	battleoamdelete
 	db 0 ; padding
+	; Mountain Gale's ice mountain (see ICE_PEAK_FRAME)
+	battleoamframe BATTLEANIMOAMSET_ICE_PEAK_1,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_PEAK_2,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_PEAK_3,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_PEAK_4,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_PEAK_5,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_PEAK_BROKEN,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_PEAK_TOP,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_PEAK_LEFT,  8
+	battleoamframe BATTLEANIMOAMSET_ICE_PEAK_RIGHT,  8
 
 .Frameset_SmallRockStarHeart:
 	battleoamframe BATTLEANIMOAMSET_0F,  8
@@ -588,6 +598,17 @@ endr
 .Frameset_PoisonDroplet:
 	battleoamframe BATTLEANIMOAMSET_17, 24
 	battleoamdelete
+	db 0 ; a delete command is one byte shorter than a frame
+	; frames 2 to 9: only reached by BattleAnimFunction_PoisonSpray, which ends before the
+	; next frame; the drops point right, down-right, down and so on, clockwise
+	battleoamframe BATTLEANIMOAMSET_POISON_DROP_RIGHT, 32
+	battleoamframe BATTLEANIMOAMSET_POISON_DROP_DOWN_RIGHT, 32
+	battleoamframe BATTLEANIMOAMSET_POISON_DROP_DOWN, 32
+	battleoamframe BATTLEANIMOAMSET_POISON_DROP_DOWN_RIGHT, 32, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_POISON_DROP_RIGHT, 32, B_OAM_XFLIP
+	battleoamframe BATTLEANIMOAMSET_POISON_DROP_DOWN_RIGHT, 32, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_POISON_DROP_DOWN, 32, B_OAM_YFLIP
+	battleoamframe BATTLEANIMOAMSET_POISON_DROP_DOWN_RIGHT, 32, B_OAM_YFLIP
 
 .Frameset_1f:
 	battleoamframe BATTLEANIMOAMSET_0F,  3
@@ -808,15 +829,6 @@ endr
 	battleoamframe BATTLEANIMOAMSET_57,  4, B_OAM_XFLIP, B_OAM_YFLIP
 	battleoamdelete
 
-.Frameset_RazorWind2:
-	battleoamframe BATTLEANIMOAMSET_56,  1, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLEANIMOAMSET_57,  1, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLEANIMOAMSET_58,  1, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLEANIMOAMSET_57,  1
-	battleoamframe BATTLEANIMOAMSET_58,  1
-	battleoamframe BATTLEANIMOAMSET_57,  2, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamdelete
-
 .Frameset_4b:
 	battleoamframe BATTLEANIMOAMSET_59,  1
 	battleoamframe BATTLEANIMOAMSET_5A,  1
@@ -862,6 +874,11 @@ endr
 	battleoamframe BATTLEANIMOAMSET_62,  1
 	battleoamframe BATTLEANIMOAMSET_63,  1
 	battleoamend
+
+.Frameset_53:
+	battleoamframe BATTLEANIMOAMSET_63,  7
+	battleoamframe BATTLEANIMOAMSET_64,  7
+	battleoamrestart
 
 .Frameset_ShadowSneak:
 	battleoamwait 8
@@ -1151,6 +1168,13 @@ ENDR
 
 .Frameset_72:
 	battleoamframe BATTLEANIMOAMSET_1E,  8
+	battleoamend
+	db 0 ; an end command is one byte shorter than a frame
+	; frames 2 and 4: only reached by BattleAnimFunction_NeedleSwarm
+	battleoamframe BATTLEANIMOAMSET_NEEDLE_SWARM_1,  8
+	battleoamend
+	db 0
+	battleoamframe BATTLEANIMOAMSET_NEEDLE_SWARM_2,  8
 	battleoamend
 
 .Frameset_73:
@@ -1958,6 +1982,10 @@ endr
 .Frameset_MeteorSmall:
 	battleoamframe BATTLEANIMOAMSET_03,  30
 	battleoamdelete
+	db 0 ; padding, since each frame takes 3 bytes
+	; BARB_FRAME, picked by BattleAnimFunction_Barb
+	battleoamframe BATTLEANIMOAMSET_BARB, 32
+	battleoamend
 
 .Frameset_DrillRun:
 	battleoamframe BATTLEANIMOAMSET_DRILL_RUN_1,  1, B_OAM_XFLIP

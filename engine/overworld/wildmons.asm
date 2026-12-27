@@ -1135,6 +1135,10 @@ RandomPhoneMon:
 	ld a, [wTrainerGroupBank]
 	call GetFarByte
 	inc hl
+	bit TRNTYPE_MIN_BADGES, a
+	jr z, .no_min_badges
+	inc hl
+.no_min_badges
 
 	; nicknames have uneven length, so always use the first mon
 	bit TRNTYPE_NICKNAME, a
@@ -1276,11 +1280,26 @@ SetBadgeBaseLevel:
 	ld [wBadgeBaseLevel], a
 	ret
 
+ApplyMinBadges:
+; Raise wBadgeBaseLevel to at least the base level for a badges.
+	ld c, a
+	ld b, 0
+	ld hl, BadgeBaseLevels
+	add hl, bc
+	ld a, [wBadgeBaseLevel]
+	cp [hl]
+	ret nc
+	ld a, [hl]
+	ld [wBadgeBaseLevel], a
+	ret
+
 INCLUDE "data/wild/badge_base_levels.asm"
 
 AdjustLevelForBadges:
 	cp MAX_LEVEL + 1
 	ret c
+	cp FIRST_LEVEL_FROM_BADGES_SLOW
+	jr nc, .slow
 	sub LEVEL_FROM_BADGES
 	ld b, a
 	ld a, [wBadgeBaseLevel]
@@ -1297,6 +1316,15 @@ AdjustLevelForBadges:
 ; cap overflow at level 2
 .underflow
 	ld a, 2
+	ret
+
+.slow
+; base level is (badge base level / 2) + 32, so 50 with 8 badges and 67 with 16
+	sub LEVEL_FROM_BADGES_SLOW - 32
+	ld b, a
+	ld a, [wBadgeBaseLevel]
+	srl a
+	add b
 	ret
 
 JohtoGrassWildMons:

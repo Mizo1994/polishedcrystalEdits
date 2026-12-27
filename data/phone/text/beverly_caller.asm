@@ -46,7 +46,7 @@ BeverlyFoundItemText:
 	line "some Nuggets."
 
 	para "If you'd like, you"
-	line "could have one as"
+	line "could have some as"
 
 	para "thanks for helping"
 	line "me out."
@@ -70,7 +70,7 @@ BeverlyLetsChatAboutMonAgainText:
 
 BeverlyComePickUpText:
 	text "Pardon?"
-	line "Oh, the Nugget?"
+	line "Oh, the Nuggets?"
 
 	para "There's no need to"
 	line "hurry. Come see me"

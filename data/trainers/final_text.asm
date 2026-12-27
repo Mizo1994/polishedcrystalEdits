@@ -119,9 +119,9 @@ FinalText_SinglePhrases:
 	rept 13 ; special foreign trainers (NALJO_JOSIAH to NALJO_MAGNUS)
 		dw NULL
 	endr
-	dw HikariFinalPkmnText
+	dw TwintailsFinalPkmnText
 	rept NUM_PLAYER_MODELS
-		dw HikariFinalPkmnText
+		dw TwintailsFinalPkmnText
 	endr
 	; all trainers between LEAF and PROF_OAK are omitted
 	assert_table_length NUM_TRAINER_CLASSES - (PROF_OAK - LEAF - 1)

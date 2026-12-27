@@ -185,7 +185,7 @@ TrainerGroups:
 	dba SkyeGroup
 	dba LinusGroup
 	dba MagnusGroup
-	dba HikariGroup
+	dba TwintailsGroup
 	dba ModelBoy1Group
 	dba ModelGirl1Group
 	dba ModelBoy2Group
@@ -202,7 +202,7 @@ TrainerGroups:
 	dba ModelGirl7Group
 	dba ModelBoy8Group
 	dba ModelGirl8Group
-	dba ModelBoy9Group
+	dba ModelGirl10Group
 	dba ModelGirl9Group
 	dba ModelBoy10Group
 	dba ModelBoy11Group

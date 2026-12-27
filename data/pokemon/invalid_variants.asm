@@ -22,6 +22,6 @@ InvalidVariants: ; for Wonder Trade and invalid inherited forms
 	dp TYPHLOSION, HISUIAN_FORM
 	dp URSALUNA,   URSALUNA_BLOODMOON_FORM
 	dp LOPUNNY,    LOPUNNY_FEMALE_FORM ; chosen by gender instead
-	dp EEVEE,      EEVEE_FEMALE_FORM ; chosen by gender instead
+	dp EEVEE,      EEVEE_FEMALE_FORM ; unused
 	dp MEOWSTIC,   MEOWSTIC_FEMALE_FORM ; chosen by gender instead
 	db 0

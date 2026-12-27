@@ -233,7 +233,7 @@ BattleAnimations::
 	fardw BattleAnim_Pursuit
 	fardw BattleAnim_RapidSpin
 	fardw BattleAnim_ShadowClaw
-	fardw BattleAnim_IronTail
+	fardw3 BattleAnim3_IronTail
 	fardw BattleAnim_MetalClaw
 	fardw BattleAnim_AuraSphere
 	fardw BattleAnim_HealingLight
@@ -318,6 +318,7 @@ endc
 	fardw2 BattleAnim2_MeteorAssault
 	fardw2 BattleAnim2_RockWrecker
 	fardw2 BattleAnim2_BloodMoon
+	fardw3 BattleAnim3_HydraBlast
 	fardw BattleAnim_BulletPunch
 	fardw BattleAnim_MachPunch
 	fardw BattleAnim_HyperFang
@@ -454,15 +455,25 @@ endc
 	fardw3 BattleAnim3_GravApple
 	fardw3 BattleAnim3_AppleAcid
 	fardw3 BattleAnim3_VoltTackle
+	fardw3 BattleAnim3_MountainGale
 	fardw3 BattleAnim3_ChillingWater
 	fardw3 BattleAnim3_VikingCleave
+	fardw3 BattleAnim3_SacredSword
 	fardw3 BattleAnim3_BulletSeed
 	fardw3 BattleAnim3_ScaleShot
 	fardw3 BattleAnim3_HeadlongRush
 	fardw3 BattleAnim3_DragonHammer
 	fardw3 BattleAnim3_GravelStorm
 	fardw3 BattleAnim3_Pluck
+	fardw3 BattleAnim3_Defog
 	fardw3 BattleAnim3_MortalSpin
+	fardw3 BattleAnim3_DragonTail
+	fardw3 BattleAnim3_CrossPoison
+	fardw3 BattleAnim3_Superpower
+	fardw3 BattleAnim3_DragonRush
+	fardw3 BattleAnim3_SupercellSlam
+	fardw3 BattleAnim3_TerrainPulse
+	fardw3 BattleAnim3_RageFist
 	fardw3 BattleAnim3_BanefulBunker
 	fardw3 BattleAnim3_ShellTrap
 	fardw3 BattleAnim3_ShellTrapSet

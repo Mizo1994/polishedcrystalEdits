@@ -45,24 +45,23 @@ WiltonHasItem:
 	setflag ENGINE_WILTON_HAS_ITEM
 	getlandmarkname ROUTE_44, STRING_BUFFER_5
 	clearevent EVENT_WILTON_HAS_ULTRA_BALL
-	clearevent EVENT_WILTON_HAS_GREAT_BALL
-	clearevent EVENT_WILTON_HAS_POKE_BALL
-	random $5
-	ifequalfwd $0, .UltraBall
+	clearevent EVENT_WILTON_HAS_QUICK_BALL
+	clearevent EVENT_WILTON_HAS_DREAM_BALL
 	random $3
-	ifequalfwd $0, .GreatBall
-	sjumpfwd .PokeBall
+	ifequalfwd $0, .UltraBall
+	ifequalfwd $1, .QuickBall
+	sjumpfwd .DreamBall
 
 .UltraBall:
 	setevent EVENT_WILTON_HAS_ULTRA_BALL
 	sjumpfwd .FoundItem
 
-.GreatBall:
-	setevent EVENT_WILTON_HAS_GREAT_BALL
+.QuickBall:
+	setevent EVENT_WILTON_HAS_QUICK_BALL
 	sjumpfwd .FoundItem
 
-.PokeBall:
-	setevent EVENT_WILTON_HAS_POKE_BALL
+.DreamBall:
+	setevent EVENT_WILTON_HAS_DREAM_BALL
 
 .FoundItem:
 	farsjump PhoneScript_FoundItem_Male

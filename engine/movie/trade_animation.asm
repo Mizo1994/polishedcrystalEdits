@@ -4,11 +4,11 @@ TradeAnimation:
 	call LinkTradeAnim_LoadTradePlayerNames
 	ld hl, wLinkTradeSendmonData
 	ld bc, wPlayerTrademonSpecies
-	ld de, wPlayerTrademonPersonality
+	ld de, wPlayerTrademonDVs
 	call LinkTradeAnim_LoadTradeMonData
 	ld hl, wLinkTradeGetmonData
 	ld bc, wOTTrademonSpecies
-	ld de, wOTTrademonPersonality
+	ld de, wOTTrademonDVs
 	call LinkTradeAnim_LoadTradeMonData
 	ld de, .script
 	jr RunTradeAnimSequence
@@ -60,11 +60,11 @@ TradeAnimationPlayer2:
 	call LinkTradeAnim_LoadTradePlayerNames
 	ld hl, wLinkTradeGetmonData
 	ld bc, wPlayerTrademonSpecies
-	ld de, wPlayerTrademonPersonality
+	ld de, wPlayerTrademonDVs
 	call LinkTradeAnim_LoadTradeMonData
 	ld hl, wLinkTradeSendmonData
 	ld bc, wOTTrademonSpecies
-	ld de, wOTTrademonPersonality
+	ld de, wOTTrademonDVs
 	call LinkTradeAnim_LoadTradeMonData
 	ld de, .script
 	jr RunTradeAnimSequence
@@ -342,8 +342,14 @@ TradeAnim_InitTubeAnim:
 
 	pop hl ; wLinkTradeSendmonPersonality or wLinkTradeGetmonPersonality
 	inc hl
-	ld a, [hld]
+	ld a, [hl]
 	ld [wCurIconForm], a
+	; the mini's colors depend on the DVs, which come before the personality
+	ld bc, -4
+	add hl, bc
+	ld de, wTempMonDVs
+	ld bc, 3 + 2 ; DVs and personality
+	rst CopyBytes
 	farcall LoadTradeAnimationMonMiniAndMask
 
 	ld a, CGB_TRADE_BG
@@ -663,10 +669,11 @@ TradeAnim_ShowGivemonData:
 	call ShowPlayerTrademonStats
 	ld a, [wPlayerTrademonSpecies]
 	ld [wCurPartySpecies], a
-	ld a, [wPlayerTrademonPersonality]
-	ld [wTempMonPersonality], a
-	ld a, [wPlayerTrademonPersonality + 1]
-	ld [wTempMonPersonality + 1], a
+	ld [wTempMonSpecies], a
+	ld hl, wPlayerTrademonDVs
+	ld de, wTempMonDVs
+	ld bc, 3 + 2 ; DVs and personality
+	rst CopyBytes
 	ld a, [wPlayerTrademonCaughtBall]
 	ld [wTempMonCaughtBall], a
 	ld a, CGB_TRADE_PIC
@@ -688,10 +695,11 @@ TradeAnim_ShowGetmonData:
 	call ShowOTTrademonStats
 	ld a, [wOTTrademonSpecies]
 	ld [wCurPartySpecies], a
-	ld a, [wOTTrademonPersonality]
-	ld [wTempMonPersonality], a
-	ld a, [wOTTrademonPersonality + 1]
-	ld [wTempMonPersonality + 1], a
+	ld [wTempMonSpecies], a
+	ld hl, wOTTrademonDVs
+	ld de, wTempMonDVs
+	ld bc, 3 + 2 ; DVs and personality
+	rst CopyBytes
 	ld a, [wOTTrademonCaughtBall]
 	ld [wTempMonCaughtBall], a
 	ld a, CGB_TRADE_PIC
@@ -1150,12 +1158,16 @@ LinkTradeAnim_LoadTradePlayerNames:
 	ret
 
 LinkTradeAnim_LoadTradeMonData:
-	; bc = species, de = shiny, de+1 = form
+	; bc = species, de = DVs, de+3 = shiny, de+4 = form
 	ld a, [bc]
 	ld [hli], a
+	ld b, 3 + 1
+.loop
 	ld a, [de]
 	ld [hli], a
 	inc de
+	dec b
+	jr nz, .loop
 	ld a, [de]
 	and SPECIESFORM_MASK
 	ld [hl], a

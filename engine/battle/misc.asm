@@ -74,6 +74,14 @@ _CheckContactMove::
 	ld a, POWER_WHIP_WOOD_HAMMER
 	jmp .not_shadow_bone
 .not_power_whip
+	cp AQUA_TAIL
+	jr nz, .not_aqua_tail
+	; Mountain Gale (Aqua Tail's slot for MountainGaleUsers) doesn't make contact
+	farcall CheckUserIsMountainGaleUser
+	ret c
+	ld a, AQUA_TAIL
+	jmp .not_shadow_bone
+.not_aqua_tail
 	cp SEISMIC_TOSS_NIGHT_SHADE
 	jr nz, .not_seismic_toss
 	; Night Shade (Seismic Toss's slot for NightShadeUsers) doesn't make contact

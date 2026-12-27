@@ -74,13 +74,26 @@ endr
 
 GetCryIndex::
 ; input: c = species, b = form
-; output: bc = base species index
+; output: bc = base species index, or NUM_SPECIES for Hisuian Lilligant
 	ld a, c
 	and a
 	jr z, .no
 	inc c ; cp EGG
 	jr z, .no
 
+	; Hisuian Lilligant has its own cry, stored after the species cries
+	ld a, c
+	cp LOW(LILLIGANT) + 1
+	jr nz, .species_cry
+	ld a, b
+	and SPECIESFORM_MASK
+	cp HIGH(LILLIGANT) << MON_EXTSPECIES_F | HISUIAN_FORM
+	jr nz, .species_cry
+	ld bc, NUM_SPECIES
+	and a
+	ret
+
+.species_cry
 	dec c
 	dec c ; slightly faster than dec bc, since we know c != 0
 	ld a, b

@@ -6,7 +6,7 @@ PlayerOverworldSprites:
 	dba KrisSpriteGFX, KrisRunSpriteGFX, KrisBikeSpriteGFX, KrisSurfSpriteGFX ; PLAYER_FEMALE
 	dba CrysSpriteGFX, CrysRunSpriteGFX, CrysBikeSpriteGFX, CrysSurfSpriteGFX ; PLAYER_ENBY
 	dba BetaSpriteGFX, BetaRunSpriteGFX, BetaBikeSpriteGFX, BetaSurfSpriteGFX ; PLAYER_BETA
-	dba DawnSpriteGFX, DawnRunSpriteGFX, DawnBikeSpriteGFX, DawnSurfSpriteGFX ; PLAYER_DAWN
+	dba TwintailsSpriteGFX, TwintailsRunSpriteGFX, TwintailsBikeSpriteGFX, TwintailsSurfSpriteGFX ; PLAYER_TWINTAILS
 	dba ModelBoy1SpriteGFX, ModelBoy1RunSpriteGFX, ModelBoy1BikeSpriteGFX, ModelBoy1SurfSpriteGFX ; PLAYER_MODEL_BOY1
 	dba ModelGirl1SpriteGFX, ModelGirl1RunSpriteGFX, ModelGirl1BikeSpriteGFX, ModelGirl1SurfSpriteGFX ; PLAYER_MODEL_GIRL1
 	dba ModelBoy2SpriteGFX, ModelBoy2RunSpriteGFX, ModelBoy2BikeSpriteGFX, ModelBoy2SurfSpriteGFX ; PLAYER_MODEL_BOY2
@@ -23,7 +23,7 @@ PlayerOverworldSprites:
 	dba ModelGirl7SpriteGFX, ModelGirl7RunSpriteGFX, ModelGirl7BikeSpriteGFX, ModelGirl7SurfSpriteGFX ; PLAYER_MODEL_GIRL7
 	dba ModelBoy8SpriteGFX, ModelBoy8RunSpriteGFX, ModelBoy8BikeSpriteGFX, ModelBoy8SurfSpriteGFX ; PLAYER_MODEL_BOY8
 	dba ModelGirl8SpriteGFX, ModelGirl8RunSpriteGFX, ModelGirl8BikeSpriteGFX, ModelGirl8SurfSpriteGFX ; PLAYER_MODEL_GIRL8
-	dba ModelBoy9SpriteGFX, ModelBoy9RunSpriteGFX, ModelBoy9BikeSpriteGFX, ModelBoy9SurfSpriteGFX ; PLAYER_MODEL_BOY9
+	dba ModelGirl10SpriteGFX, ModelGirl10RunSpriteGFX, ModelGirl10BikeSpriteGFX, ModelGirl10SurfSpriteGFX ; PLAYER_MODEL_GIRL10
 	dba ModelGirl9SpriteGFX, ModelGirl9RunSpriteGFX, ModelGirl9BikeSpriteGFX, ModelGirl9SurfSpriteGFX ; PLAYER_MODEL_GIRL9
 	dba ModelBoy10SpriteGFX, ModelBoy10RunSpriteGFX, ModelBoy10BikeSpriteGFX, ModelBoy10SurfSpriteGFX ; PLAYER_MODEL_BOY10
 	dba ModelBoy11SpriteGFX, ModelBoy11RunSpriteGFX, ModelBoy11BikeSpriteGFX, ModelBoy11SurfSpriteGFX ; PLAYER_MODEL_BOY11

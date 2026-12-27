@@ -3012,11 +3012,6 @@ MeowsticFemaleMini::     INCBIN "gfx/minis/meowstic_female.2bpp.lzp"
 MeowsticFemaleMiniMask:: INCBIN "gfx/minis/meowstic_female_mask.1bpp.lzp"
 MeowsticFemaleIcon::     INCBIN "gfx/icons/meowstic_female.2bpp.lzp"
 
-SECTION "EeveeFemale Mini Icon", ROMX
-EeveeFemaleMini::     INCBIN "gfx/minis/eevee_female.2bpp.lzp"
-EeveeFemaleMiniMask:: INCBIN "gfx/minis/eevee_female_mask.1bpp.lzp"
-EeveeFemaleIcon::     INCBIN "gfx/icons/eevee_female.2bpp.lzp"
-
 SECTION "PikachuRockStar Mini Icon", ROMX
 PikachuRockStarMini::     INCBIN "gfx/minis/pikachu_rock_star.2bpp.lzp"
 PikachuRockStarMiniMask:: INCBIN "gfx/minis/pikachu_rock_star_mask.1bpp.lzp"

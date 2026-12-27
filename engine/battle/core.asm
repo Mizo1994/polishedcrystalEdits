@@ -309,7 +309,8 @@ HandleBerserkGene:
 	call SwitchTurn
 	ld hl, BecameConfusedText
 	call StdBattleTextbox
-	jmp SwitchTurn
+	call SwitchTurn
+	farjp RunConfusedAbilities
 
 CheckOpponentForfeit:
 	ld a, [wLinkMode]
@@ -1302,10 +1303,12 @@ endr
 
 .reset_used_moves_done
 	; for non-baton pass, just reset everything
-	; (Foresight wears off even with Baton Pass)
+	; (Foresight wears off even with Baton Pass, and so do the previous
+	; Pokemon's Unburden, Anticipation and Suction Cups)
 	ld a, BATTLE_VARS_SUBSTATUS1
 	call GetBattleVarAddr
 	res SUBSTATUS_IDENTIFIED, [hl]
+	res SUBSTATUS_UNBURDEN, [hl]
 	ld a, [wDeferredSwitch]
 	bit SWITCH_BATON_PASS, a
 	jr nz, .volatile_done
@@ -1877,8 +1880,13 @@ DealDamageToOpponent:
 ; ONLY runs from attacking damage.
 	ld hl, wBattleTurnFlags
 	set TURNFLAG_TOOK_DAMAGE_F, [hl]
+	farcall CountHitTaken ; for Rage Fist
 	call GetOpponentIgnorableAbility
 	cp BERSERK
+	jr z, .berserk
+	cp RUN_AWAY ; works like Berserk, but raises Speed
+	jr z, .berserk
+	cp ANGER_POINT ; same, but raises Attack
 	jr z, .berserk
 	call SwitchTurn
 	call SubtractHPFromUser
@@ -3244,6 +3252,7 @@ NewEnemyMonStatus:
 	ld [wPlayerWrapCount], a
 	ld [wEnemyWrapCount], a
 	ld [wEnemyTurnsTaken], a
+	ld [wEnemyHitsTaken], a
 	ld hl, wPlayerSubStatus2
 	res SUBSTATUS_CANT_RUN, [hl]
 	; fallthrough
@@ -3425,6 +3434,7 @@ endr
 	ld [wEnemyWrapCount], a
 	ld [wPlayerWrapCount], a
 	ld [wPlayerTurnsTaken], a
+	ld [wPlayerHitsTaken], a
 	ld hl, wEnemySubStatus2
 	res SUBSTATUS_CANT_RUN, [hl]
 	jmp ResetPlayerAbility
@@ -3617,6 +3627,11 @@ SpikesDamage_GotAbility:
 .StickyWeb:
 	ld a, [hl]
 	and HAZARDS_STICKY_WEB
+	ret z
+
+	; Limber can't be slowed
+	call GetTrueUserIgnorableAbility
+	cp LIMBER
 	ret z
 
 	ld b, SPEED
@@ -6016,7 +6031,7 @@ CheckUsableMove:
 	add hl, bc
 	ld a, [hl]
 	push bc
-	call GetMoveFixedCategory
+	farcall GetUserMoveFixedCategory
 	pop bc
 	cp STATUS
 	ld a, 4
@@ -6035,7 +6050,7 @@ CheckUsableMove:
 	jmp z, .RetNZ
 	dec a
 	cp c
-	jr z, .RetNZ
+	jmp z, .RetNZ
 	xor a
 	ld a, b
 	ret
@@ -6056,14 +6071,15 @@ CheckUsableMove:
 	add hl, bc
 	ld a, [hl]
 	push bc
-	call GetMoveFixedCategory
+	farcall GetUserMoveFixedCategory
 	pop bc
 	cp STATUS
 	ld a, 7
 	ret
 
 .CheckGigatonHammer:
-; Gigaton Hammer can't be used twice in a row
+; Gigaton Hammer and Blood Moon can't be used twice in a row. The slot's other
+; variants have a recharge turn instead.
 	ld hl, wBattleMonMoves
 	call GetUserMonAttr
 	ld b, 0
@@ -6071,6 +6087,8 @@ CheckUsableMove:
 	ld a, [hl]
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	ret nz
+	farcall CheckUserGigatonHammerRecharges
+	jr c, .RetNZ
 	ld a, BATTLE_VARS_LAST_MOVE
 	call GetBattleVar
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER

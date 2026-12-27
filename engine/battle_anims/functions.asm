@@ -163,6 +163,11 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_VoltTackle
 	dw BattleAnimFunction_VoltTrail
 	dw BattleAnimFunction_StartAtFrame
+	dw BattleAnimFunction_IcePeak
+	dw BattleAnimFunction_IcePeakPiece
+	dw BattleAnimFunction_NeedleSwarm
+	dw BattleAnimFunction_PoisonSpray
+	dw BattleAnimFunction_Barb
 	assert_table_length NUM_BATTLEANIMFUNCS
 
 BattleAnim_AnonJumptable:
@@ -1764,6 +1769,8 @@ BattleAnimFunction_Bite:
 	ret
 
 BattleAnimFunction_SolarBeam:
+; Object moves in a straight line to its center. Obj Param: its angle; add $40 to
+; start from less than half as far away
 	call BattleAnim_AnonJumptable
 .anon_dw
 	dw .zero
@@ -1771,9 +1778,15 @@ BattleAnimFunction_SolarBeam:
 
 .zero:
 	call BattleAnim_IncAnonJumptableIndex
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	bit 6, [hl]
+	ld a, $28
+	jr z, .got_radius
+	ld a, $12
+.got_radius
 	ld hl, BATTLEANIMSTRUCT_VAR1
 	add hl, bc
-	ld a, $28
 	ld [hli], a
 	ld [hl], $0
 .one:
@@ -3371,6 +3384,51 @@ BattleAnimFunction_Needle:
 	add hl, bc
 	ld a, [hl]
 	jmp BattleAnim_StepToTarget
+
+BattleAnimFunction_NeedleSwarm:
+; Several needles that fly from the user to the target together
+; Obj Param: Upper nybble: the first frame of .Frameset_72 to play (2 or 4, two
+; patterns of needles). Lower nybble: how fast they fly
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .init
+	dw BattleAnimFunction_Needle.one
+
+.init
+	call BattleAnim_IncAnonJumptableIndex
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	swap a
+	and $f
+	jmp BattleAnim_ForceFrame
+
+BattleAnimFunction_PoisonSpray:
+; Moves out like BattleAnimFunction_RadialMoveOut_Spore, as a drop with its tail pointing
+; back to where it came from
+; Obj Param: Direction, a multiple of 8 (0 = right, $10 = down)
+	ld hl, BATTLEANIMSTRUCT_JUMPTABLE_INDEX
+	add hl, bc
+	ld a, [hl]
+	and a
+	jmp nz, BattleAnimFunction_RadialMoveOut_Spore
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [hl]
+	jr z, .got_direction
+	; everything moves the other way horizontally on the enemy's turn
+	cpl
+	add $20 + 1
+	and $3f
+.got_direction
+	rrca
+	rrca
+	rrca
+	add 2 ; frames 2 to 9 of .Frameset_PoisonDroplet
+	call BattleAnim_ForceFrame
+	jmp BattleAnimFunction_RadialMoveOut_Spore
 
 BattleAnimFunction_ThiefPayday:
 	call BattleAnim_AnonJumptable
@@ -6550,3 +6608,185 @@ BattleAnimFunction_StartAtFrame:
 	add hl, bc
 	ld a, [hl]
 	jmp BattleAnim_ForceFrame
+
+; First frame in .Frameset_BigRockStarHeart (no frameset IDs are left)
+DEF ICE_PEAK_FRAME    EQU 45
+DEF ICE_PEAK_TARGET_X EQU 128
+DEF ICE_PEAK_LIFT     EQU 12 ; pixels
+
+BattleAnimFunction_IcePeak:
+; A mountain of ice that rises from the ground. anim_incobj makes it tear loose and fly at
+; the target, faster and faster, where it stays.
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .rise
+	dw .tremble
+	dw .lift
+	dw .fly
+	dw .tremble_broken
+
+.rise
+	; one more row of tiles every 8 frames
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	cp 4 * 8
+	call nc, BattleAnim_IncAnonJumptableIndex
+	; keep the bottom of the rows that show on the ground
+	and $38
+	ld e, a
+	; a = 4 * 8 - a
+	cpl
+	add 4 * 8 + 1
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	ld a, e
+	rrca
+	rrca
+	rrca
+	add ICE_PEAK_FRAME
+	jr .set_frame
+
+.tremble
+	ld e, ICE_PEAK_FRAME + 4
+	jr .do_tremble
+
+.tremble_broken
+	ld e, ICE_PEAK_FRAME + 5
+.do_tremble
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	rrca
+	and 1
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	ld a, e
+	jr .set_frame
+
+.lift
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], 0
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	dec [hl]
+	ld a, [hl]
+	cp -ICE_PEAK_LIFT
+	call z, BattleAnim_IncAnonJumptableIndex
+	jr .broken
+
+.fly
+	; come back down to the target's height
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld a, [hl]
+	and a
+	jr z, .level
+	inc [hl]
+.level
+	; d = frame, e = speed: 1 pixel per frame, and 1 more every 4 frames
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld d, [hl]
+	inc [hl]
+	ld e, d
+	srl e
+	srl e
+	inc e
+	assert BATTLEANIMSTRUCT_YCOORD == BATTLEANIMSTRUCT_XCOORD + 1
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	ld a, [hl]
+	add e
+	ld [hli], a
+	cp ICE_PEAK_TARGET_X
+	push af
+	; climb half as fast, rounding up every other frame
+	ld a, d
+	and 1
+	add e
+	srl a
+	ld e, a
+	ld a, [hl]
+	sub e
+	ld [hl], a
+	pop af
+	call nc, BattleAnim_IncAnonJumptableIndex
+.broken
+	ld a, ICE_PEAK_FRAME + 5
+.set_frame
+	jmp BattleAnim_ForceFrame
+
+BattleAnimFunction_IcePeakPiece:
+; A piece of the broken mountain, thrown away from it before it falls
+; Obj Param: $0 = summit, $1 = left of the base, $2 = right of the base
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	cp 20
+	jmp nc, FarDeinitBattleAnimation
+	; d = how far it has sped up downwards: 1 pixel per frame, every 4 frames
+	rrca
+	rrca
+	and $3f
+	ld d, a
+
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	add a
+	add LOW(.Speeds)
+	ld l, a
+	adc HIGH(.Speeds)
+	sub l
+	ld h, a
+	ld a, [hli]
+	ld e, a
+	ld a, [hl]
+	add d
+	ld d, a
+
+	assert BATTLEANIMSTRUCT_YOFFSET == BATTLEANIMSTRUCT_XOFFSET + 1
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld a, [hl]
+	add e
+	ld [hli], a
+	ld a, [hl]
+	add d
+	ld [hl], a
+
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	add ICE_PEAK_FRAME + 6
+	jmp BattleAnim_ForceFrame
+
+.Speeds:
+	; x, y
+	db  0, -3
+	db -1, -1
+	db  1, -1
+
+BattleAnimFunction_Barb:
+; Flies out of the user, pointing away from it
+; Obj Param: Direction, in multiples of $8 ($40 is added to be drawn behind the user)
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .init
+	dw .step
+
+.init
+	call BattleAnimFunc_RadialInit
+	ld a, BARB_FRAME
+	jmp BattleAnim_ForceFrame
+
+.step
+	lb de, 5, 36
+	jmp BattleAnimFunc_RadialStep

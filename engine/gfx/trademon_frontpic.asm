@@ -17,10 +17,11 @@ AnimateTrademonFrontpic:
 	farcall ShowOTTrademonStats
 	ld a, [wOTTrademonSpecies]
 	ld [wCurPartySpecies], a
-	ld a, [wOTTrademonPersonality]
-	ld [wTempMonPersonality], a
-	ld a, [wOTTrademonPersonality + 1]
-	ld [wTempMonPersonality + 1], a
+	ld [wTempMonSpecies], a
+	ld hl, wOTTrademonDVs
+	ld de, wTempMonDVs
+	ld bc, 3 + 2 ; DVs and personality
+	rst CopyBytes
 	ld a, CGB_PLAYER_OR_MON_FRONTPIC_PALS
 	call GetCGBLayout
 	ld a, %11100100 ; 3,2,1,0

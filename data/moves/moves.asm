@@ -7,7 +7,7 @@ MACRO move
 	db \6 ; pp
 	db \7 ; effect chance
 	db \8 ; category
-	assert (\2 != EFFECT_MULTI_HIT || \3 < 43), "AI routines assume multihit BP x 6 <= 255"
+	assert (\2 != EFFECT_MULTI_HIT || \3 < 52), "AI routines assume multihit BP x 5 <= 255"
 ENDM
 
 Moves::
@@ -42,7 +42,7 @@ else
 endc
 	move DAZZLINGLEAM,    EFFECT_DAZZLE_HIT,         80, FAIRY,     100, 15,  30, SPECIAL
 	move VOLT_SWITCH,     EFFECT_SWITCH_HIT,         70, ELECTRIC,  100, 20,   0, SPECIAL
-	move GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER,  EFFECT_NORMAL_HIT,        160, STEEL,      95,  5,   0, PHYSICAL ; can't be used twice in a row
+	move GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER,  EFFECT_NORMAL_HIT,        160, STEEL,      95,  5,   0, PHYSICAL ; can't be used twice in a row; most variants recharge instead
 	move STOMP_DIRE_CLAW,           EFFECT_STOMP,              65, NORMAL,    100, 20,  40, PHYSICAL ; Dire Claw: 30%, set in AdjustBattleMoveType
 	move DOUBLE_KICK,     EFFECT_DOUBLE_HIT,         30, FIGHTING,  100, 30,   0, PHYSICAL
 	move FLARE_BLITZ_WAVE_CRASH, EFFECT_FLARE_BLITZ,        120, FIRE,      100, 15,  30, PHYSICAL
@@ -60,7 +60,7 @@ endc
 	move THRASH,          EFFECT_RAMPAGE,           120, NORMAL,    100, 10,   0, PHYSICAL
 	move DOUBLE_EDGE,     EFFECT_RECOIL_HIT,        120, NORMAL,    100, 15,   0, PHYSICAL
 	move HAIL,            EFFECT_HAIL,                0, ICE,        -1, 10,   0, STATUS
-	move POISON_STING,    EFFECT_POISON_HIT,         50, POISON,    100, 25,  30, PHYSICAL
+	move POISON_STING,    EFFECT_POISON_HIT,         40, POISON,    100, 25,  30, PHYSICAL
 	move U_TURN,          EFFECT_SWITCH_HIT,         70, BUG,       100, 20,   0, PHYSICAL
 	move FLATTER,         EFFECT_FLATTER,             0, DARK,       90, 10, 100, STATUS
 	move LEER,            EFFECT_DEFENSE_DOWN,        0, NORMAL,    100, 30,   0, STATUS
@@ -136,11 +136,15 @@ endc
 	move HONE_CLAWS,      EFFECT_HONE_CLAWS,          0, DARK,       -1, 30,   0, STATUS
 	move AGILITY_ROCK_POLISH,         EFFECT_SPEED_UP_2,          0, PSYCHIC,    -1, 25,   0, STATUS
 	move QUICK_ATTACK,    EFFECT_PRIORITY_HIT,       40, NORMAL,    100, 30,   0, PHYSICAL
-	move RAGE,            EFFECT_RANDOM_UP_HIT,      60, DRAGON,    100, 10,  50, PHYSICAL
+	move RAGE,            EFFECT_RANDOM_UP_HIT,      70, DRAGON,    100, 10, 100, PHYSICAL
 	move TELEPORT,        EFFECT_TELEPORT,            0, PSYCHIC,    -1, 20,   0, STATUS
 	move STICKY_WEB,      EFFECT_STICKY_WEB,          0, BUG,        -1, 20,   0, STATUS
 	move DRAGON_PULSE_POLLEN_PUFF,    EFFECT_NORMAL_HIT,         90, DRAGON,    100, 10,   0, SPECIAL
+if DEF(FAITHFUL)
 	move SCREECH,         EFFECT_DEFENSE_DOWN_2,      0, NORMAL,     85, 30,   0, STATUS
+else
+	move SCREECH,         EFFECT_DEFENSE_DOWN_2,      0, NORMAL,     95, 30,   0, STATUS
+endc
 	move DOUBLE_TEAM,     EFFECT_EVASION_UP,          0, NORMAL,     -1, 15,   0, STATUS
 	move FRESH_SNACK_RECOVER,         EFFECT_HEAL,                0, PSYCHIC,    -1, 10,   0, STATUS
 	move ROCK_BLAST,      EFFECT_MULTI_HIT,          25, ROCK,       95, 20,   0, PHYSICAL

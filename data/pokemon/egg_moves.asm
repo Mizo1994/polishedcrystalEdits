@@ -25,6 +25,7 @@ CharmanderEggSpeciesMoves:
 	db FLARE_BLITZ_WAVE_CRASH
 	db OUTRAGE
 	db MOONBLAST ; Boil
+	db DIZZY_PUNCH ; Dragon Rush
 	db $ff
 
 SquirtleEggSpeciesMoves:
@@ -41,11 +42,13 @@ SquirtleEggSpeciesMoves:
 CaterpieEggSpeciesMoves:
 	dp CATERPIE, PLAIN_FORM
 	db CAPTIVATE
+	db MYSTIC_FIRE ; Electroweb
 	db $ff
 
 WeedleEggSpeciesMoves:
 	dp WEEDLE, PLAIN_FORM
 	db CAPTIVATE
+	db MYSTIC_FIRE ; Electroweb
 	db $ff
 
 PidgeyEggSpeciesMoves:
@@ -652,6 +655,7 @@ RhyhornEggSpeciesMoves:
 	db ROCK_SLIDE
 	db COUNTER
 	db SHOCKWAVE
+	db DIZZY_PUNCH ; Dragon Rush
 	db $ff
 
 TangelaEggSpeciesMoves:
@@ -882,6 +886,7 @@ SpinarakEggSpeciesMoves:
 	db POISON_JAB
 	db NIGHT_SLASH
 	db TOXIC_SPIKES
+	db MYSTIC_FIRE ; Electroweb
 	db $ff
 
 ChinchouEggSpeciesMoves:
@@ -904,6 +909,7 @@ PichuEggSpeciesMoves:
 	db FAKE_OUT
 	db DREAM_EATER ; Crystal Bolt
 	db FLARE_BLITZ_WAVE_CRASH ; Volt Tackle
+	db HI_JUMP_KICK ; Supercell Slam
 	db $ff
 
 CleffaEggSpeciesMoves:
@@ -1521,6 +1527,7 @@ ArctibaxEggSpeciesMoves:
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	db FLAMETHROWER ; Freeze-Dry
 	db SHOCKWAVE
+	db DIZZY_PUNCH ; Dragon Rush
 	db $ff
 
 WimpodEggSpeciesMoves:
@@ -1682,6 +1689,7 @@ OshawottEggSpeciesMoves:
 	dp OSHAWOTT, PLAIN_FORM
 	db AIR_SLASH
 	db NIGHT_SLASH
+	db RAGE ; Sacred Sword
 	db SCREECH
 	db $ff
 
@@ -1831,6 +1839,7 @@ AronEggSpeciesMoves:
 	db REVERSAL
 	db FOCUS_ENERGY
 	db SHOCKWAVE
+	db DIZZY_PUNCH ; Dragon Rush
 	db $ff
 
 NumelEggSpeciesMoves:
@@ -1858,6 +1867,7 @@ CottoneeEggSpeciesMoves:
 NoibatEggSpeciesMoves:
 	dp NOIBAT, PLAIN_FORM
 	db HEALINGLIGHT
+	db DIZZY_PUNCH ; Dragon Rush
 	db $ff
 
 FennekinEggSpeciesMoves:
@@ -2011,6 +2021,7 @@ FomantisEggSpeciesMoves:
 	db HEAL_BELL ; Aromatherapy
 	db GIGA_DRAIN_PARABOLIC_CHARGE
 	db OVERHEAT_LEAF_DRACO ; Leaf Storm
+	db EXTREMESPEED ; Superpower
 	db $ff
 
 PoochyenaEggSpeciesMoves:
@@ -2052,6 +2063,7 @@ SmolivEggSpeciesMoves:
 	db HEALINGLIGHT ; Synthesis
 	db GIGA_DRAIN_PARABOLIC_CHARGE ; Strength Sap → similar move
 	db OVERHEAT_LEAF_DRACO ; Leaf Storm
+	db TRI_ATTACK ; new move
 	db $ff
 
 HatennaEggSpeciesMoves:
@@ -2129,6 +2141,7 @@ FroakieEggSpeciesMoves:
 JoltikEggSpeciesMoves:
 	dp JOLTIK, PLAIN_FORM
 	db DREAM_EATER ; Crystal Bolt
+	db MYSTIC_FIRE ; Electroweb
 	db $ff
 
 CarvanhaEggSpeciesMoves:
@@ -2170,6 +2183,7 @@ DrampaEggSpeciesMoves:
 	dp DRAMPA, PLAIN_FORM
 	db HURRICANE
 	db PLAY_ROUGH
+	db DIZZY_PUNCH ; Dragon Rush
 	db $ff
 
 ZigzagoonEggSpeciesMoves:
@@ -2186,6 +2200,7 @@ RuffletEggSpeciesMoves:
 SwabluEggSpeciesMoves:
 	dp SWABLU, PLAIN_FORM
 	db BUG_BITE ; Pluck
+	db DIZZY_PUNCH ; Dragon Rush
 	db $ff
 
 FlittleEggSpeciesMoves:
@@ -2193,5 +2208,64 @@ FlittleEggSpeciesMoves:
 	db BUG_BITE ; Pluck
 	db $ff
 
-NoEggSpeciesMoves:
+BeldumEggSpeciesMoves:
+	dp BELDUM, PLAIN_FORM
+	; no egg moves
 	db $ff
+
+PopplioEggSpeciesMoves:
+	dp POPPLIO, PLAIN_FORM
+	db AMNESIA
+	db PERISH_SONG
+	db FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; Chilling Water
+	db $ff
+
+DuskullEggSpeciesMoves:
+	dp DUSKULL, PLAIN_FORM
+	db DESTINY_BOND
+	db FEINT_ATTACK
+	db HAZE
+	db PAIN_SPLIT
+	db SKILL_SWAP
+	db $ff
+
+ShroomishEggSpeciesMoves:
+	dp SHROOMISH, PLAIN_FORM
+	db CHARM
+	db DRAIN_PUNCH
+	db SEED_BOMB
+	db SWAGGER
+	db $ff
+
+PhantumpEggSpeciesMoves:
+	dp PHANTUMP, PLAIN_FORM
+	db DISABLE
+	db SUCKER_PUNCH
+	db $ff
+
+DreepyEggSpeciesMoves:
+	dp DREEPY, PLAIN_FORM
+	db CURSE
+	db DISABLE
+	db DOUBLE_TEAM
+	db SUCKER_PUNCH
+	db $ff
+
+ScatterbugEggSpeciesMoves:
+	dp SCATTERBUG, PLAIN_FORM
+	db POISONPOWDER_POISON_GAS
+	db MYSTIC_FIRE ; Electroweb
+	db $ff
+
+MimikyuEggSpeciesMoves:
+	dp MIMIKYU, PLAIN_FORM
+	db CURSE
+	db DESTINY_BOND
+	db $ff
+
+NoEggSpeciesMoves:
+	; Every egg move list starts with a two-byte species/form header, which code
+	; reading the moves skips. A low byte of $ff means there is no base species.
+	dw -1
+	db $ff
+	assert @ - NoEggSpeciesMoves == 3

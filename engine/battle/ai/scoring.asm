@@ -128,9 +128,10 @@ AI_Setup:
 	jr .encourage
 
 .statup
+	; The enemy's count has already gone up for this turn, unlike the player's
 	ld a, [wEnemyTurnsTaken]
-	and a
-	jr nz, .discourage
+	cp 2
+	jr nc, .discourage
 
 .encourage
 	call AI_50_50
@@ -402,6 +403,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_BANEFUL_BUNKER,    AI_Smart_Protect
 	dbw EFFECT_SHELL_TRAP,        AI_Smart_ShellTrap
 	dbw EFFECT_POWDER_DUST,       AI_Smart_PowderDust
+	dbw EFFECT_DEFOG,             AI_Smart_Defog
 	db -1 ; end
 
 AI_Smart_Sleep:
@@ -1053,8 +1055,20 @@ AI_Smart_Tailwind:
 	ret
 
 AI_Smart_MagnetRise:
-; Discourage this move unless we're facing a Ground type and not about to faint.
-; Otherwise, 80% chance to greatly encourage it.
+; Always set this move up on the user's first turn out, since it lifts the whole
+; team. After that, discourage it unless we're facing a Ground type and not about
+; to faint. Otherwise, 80% chance to greatly encourage it.
+	ld a, [wEnemyTurnsTaken]
+	cp 2 ; already counts this turn
+	jr nc, .not_first_turn
+	call AICheckEnemyQuarterHP
+	jr nc, .not_first_turn
+	dec [hl]
+	dec [hl]
+	dec [hl]
+	ret
+
+.not_first_turn
 	ld a, [wBattleMonType1]
 	cp GROUND
 	jr z, .ground
@@ -1570,6 +1584,50 @@ AI_Smart_PowderDust:
 .used_fire
 	pop hl
 .fire
+	call AI_50_50
+	ret c
+	dec [hl]
+	dec [hl]
+	ret
+
+AI_Smart_Defog:
+; 80% chance to greatly encourage this move if there are entry hazards on the
+; enemy's side, or 50% if the player has screens up. Otherwise, greatly discourage it
+; if it would only clear the hazards on the player's side.
+	ld a, [wEnemySideStatus]
+	and SIDE_STEALTH_ROCK
+	jr nz, .hazards
+	ld a, [wEnemySeanceCount]
+	and SIDE_MYCELIUM_TRAP
+	jr nz, .hazards
+	ld a, [wEnemyHazards]
+	and HAZARDS_SPIKES | HAZARDS_TOXIC_SPIKES | HAZARDS_STICKY_WEB
+	jr nz, .hazards
+	ld a, [wPlayerScreens]
+	and a
+	jr nz, .screens
+	ld a, [wPlayerWards]
+	and WARDS_AURORA_VEIL
+	jr nz, .screens
+	ld a, [wPlayerSideStatus]
+	and SIDE_STEALTH_ROCK
+	jmp nz, AIDiscourageMove
+	ld a, [wPlayerSeanceCount]
+	and SIDE_MYCELIUM_TRAP
+	jmp nz, AIDiscourageMove
+	ld a, [wPlayerHazards]
+	and HAZARDS_SPIKES | HAZARDS_TOXIC_SPIKES | HAZARDS_STICKY_WEB
+	ret z
+	jmp AIDiscourageMove
+
+.hazards
+	call AI_80_20
+	ret c
+	dec [hl]
+	dec [hl]
+	ret
+
+.screens
 	call AI_50_50
 	ret c
 	dec [hl]
@@ -2758,8 +2816,8 @@ AIDamageCalc:
 	farjp BattleCommand_resettypematchup
 
 .multihit
-	; Multiply base power by 6 for Skill Link (5-6 hits), 5 for Loaded Dice (4-6 hits),
-	; 4 otherwise (2-6 hits average about 3.6)
+	; Multiply base power by 5 for Skill Link (5 hits) and Loaded Dice (4-5 hits),
+	; 3 otherwise (2-5 hits average about 3.2)
 	farcall GetUserItemAfterUnnerve
 	ld a, b
 	cp HELD_LOADED_DICE
@@ -2767,9 +2825,9 @@ AIDamageCalc:
 	jr z, .multihit_boost
 	call GetTrueUserAbility
 	cp SKILL_LINK
-	inc b
+	ld b, 5
 	jr z, .multihit_boost
-	ld b, 4
+	ld b, 3
 	jr .multihit_boost
 .triplekick
 	; Use the total power of the 3 kicks
@@ -2830,9 +2888,10 @@ INCLUDE "data/battle/ai/constant_damage_effects.asm"
 AI_Cautious:
 ; 90% chance to discourage moves with residual effects after the first turn.
 
+	; TurnsTaken has already gone up for this turn, so it's 1 on the first turn
 	ld a, [wEnemyTurnsTaken]
-	and a
-	ret z
+	cp 2
+	ret c
 
 	ld hl, wAIMoveScore - 1
 	ld de, wAIMoves
@@ -2918,6 +2977,9 @@ AI_Status:
 	jr .checkmove
 
 .poison
+	call AIGetOpponentIgnorableAbility
+	cp PASTEL_VEIL
+	jmp z, .pop_and_discourage
 	lb bc, IMMUNITY, HELD_PREVENT_POISON
 	lb de, POISON, 1
 	jr .checkstatus
@@ -2926,16 +2988,21 @@ AI_Status:
 	lb de, ELECTRIC, 1
 	jr .checkstatus
 .burn
-	; Thermal Exchange and Water Bubble also prevent burns
+	; Pastel Veil, Thermal Exchange and Water Bubble also prevent burns
 	call AIGetOpponentIgnorableAbility
+	cp PASTEL_VEIL
+	jmp z, .pop_and_discourage
 	cp THERMAL_EXCHANGE
-	jr z, .pop_and_discourage
+	jmp z, .pop_and_discourage
 	cp WATER_BUBBLE
 	jr z, .pop_and_discourage
 	lb bc, WATER_VEIL, HELD_PREVENT_BURN
 	lb de, FIRE, 0
 	jr .checkstatus
 .freeze
+	call AIGetOpponentIgnorableAbility
+	cp PASTEL_VEIL
+	jr z, .pop_and_discourage
 	lb bc, MAGMA_ARMOR, HELD_PREVENT_FREEZE
 	lb de, ICE, 0
 	jr .checkstatus

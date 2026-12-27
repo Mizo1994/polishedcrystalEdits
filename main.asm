@@ -14,17 +14,21 @@ INCLUDE "engine/events/hidden_power_guru.asm"
 INCLUDE "engine/events/haircut_etc.asm"
 
 
+SECTION "Character Picker", ROMX
+
+INCLUDE "engine/menus/character_picker.asm"
+INCLUDE "engine/menus/starter_picker.asm"
+INCLUDE "engine/menus/prize_picker.asm"
+INCLUDE "engine/events/extra_starter.asm"
+INCLUDE "engine/events/rival_starters.asm"
+
+
 SECTION "Special Events", ROMX
 
 INCLUDE "engine/events/shiny_ditto.asm"
 INCLUDE "engine/events/shuckle.asm"
 INCLUDE "engine/events/mint_tea.asm"
 INCLUDE "engine/events/eusine.asm"
-
-
-SECTION "Extra Starter", ROMX
-
-INCLUDE "engine/events/extra_starter.asm"
 
 
 SECTION "bank2", ROMX
@@ -128,6 +132,11 @@ SECTION "Effect Command Pointers", ROMX
 INCLUDE "data/battle/effect_command_pointers.asm"
 
 
+SECTION "Prof Oaks PC", ROMX
+
+INCLUDE "engine/events/prof_oaks_pc.asm"
+
+
 SECTION "bank9", ROMX
 
 INCLUDE "engine/menus/menu.asm"
@@ -140,9 +149,8 @@ INCLUDE "engine/pokemon/mon_submenu.asm"
 INCLUDE "engine/battle/menu.asm"
 INCLUDE "engine/items/buy_sell_toss.asm"
 INCLUDE "engine/menus/trainer_card.asm"
-INCLUDE "engine/events/prof_oaks_pc.asm"
 INCLUDE "engine/overworld/decorations.asm"
-INCLUDE "engine/pokemon/level_up_happiness.asm"
+INCLUDE "engine/battle/read_trainer_dvs.asm"
 INCLUDE "engine/battle/returntobattle_useball.asm"
 INCLUDE "data/moves/effects.asm"
 
@@ -185,6 +193,7 @@ SECTION "Move Variant Display", ROMX
 
 INCLUDE "engine/battle/move_variant_display.asm"
 INCLUDE "engine/pokemon/convert_viking_cleave.asm"
+INCLUDE "engine/pokemon/level_up_happiness.asm"
 
 
 SECTION "Stealth Rock", ROMX
@@ -216,6 +225,8 @@ SECTION "Variant Effects", ROMX
 INCLUDE "engine/battle/move_effects/variant_effects.asm"
 INCLUDE "engine/battle/move_effects/powder_dust.asm"
 INCLUDE "engine/battle/move_effects/mycelium_might.asm"
+INCLUDE "engine/battle/move_effects/defog.asm"
+INCLUDE "engine/battle/move_effects/rage_fist.asm"
 INCLUDE "engine/battle/move_effects/focus_punch.asm"
 INCLUDE "engine/battle/move_effects/baneful_bunker.asm"
 
@@ -227,7 +238,6 @@ INCLUDE "engine/battle/emergency_exit.asm"
 
 SECTION "Enemy Trainers", ROMX
 
-INCLUDE "engine/battle/read_trainer_dvs.asm"
 INCLUDE "engine/battle/ai/items.asm"
 INCLUDE "engine/battle/ai/scoring.asm"
 INCLUDE "engine/battle/read_trainer_attributes.asm"
@@ -581,6 +591,11 @@ INCLUDE "data/battle_anims/objects.asm"
 SECTION "Battle Anim Object Graphics Pointers", ROMX
 
 INCLUDE "data/battle_anims/object_gfx.asm"
+
+
+SECTION "Battle Anim Graphics Loading", ROMX
+
+INCLUDE "engine/battle_anims/load_gfx.asm"
 
 
 SECTION "Custom Battle Palettes", ROMX

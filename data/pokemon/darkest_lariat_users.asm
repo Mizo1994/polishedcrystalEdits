@@ -5,4 +5,5 @@
 
 DarkestLariatUsers:
 	dp INCINEROAR
+	dp PIKACHU, PIKACHU_LIBRE_FORM
 	dw 0

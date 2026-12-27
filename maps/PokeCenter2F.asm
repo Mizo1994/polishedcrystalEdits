@@ -221,11 +221,13 @@ PokeCenter2F_EnterRoom:
 	dw .Female
 	dw .Enby
 	dw .Beta
-	dw .Dawn
-	rept NUM_PLAYER_MODELS / 2 - 1 ; never sent by link (see Link_ExchangeNybble)
+	dw .Twintails
+	rept 8 ; never sent by link (see Link_ExchangeNybble)
 		dw .Male
 		dw .Female
 	endr
+	dw .Female ; PLAYER_MODEL_GIRL10
+	dw .Female ; PLAYER_MODEL_GIRL9
 	dw .Male ; PLAYER_MODEL_BOY10
 	dw .Male ; PLAYER_MODEL_BOY11
 	dw .Male ; PLAYER_MODEL_BOY12
@@ -242,8 +244,8 @@ PokeCenter2F_EnterRoom:
 .Beta:
 	variablesprite SPRITE_LINK_TRAINER, SPRITE_BETA
 	end
-.Dawn:
-	variablesprite SPRITE_LINK_TRAINER, SPRITE_DAWN
+.Twintails:
+	variablesprite SPRITE_LINK_TRAINER, SPRITE_TWINTAILS
 	end
 
 PokeCenter2FMovementData_ReceptionistWalksUpAndLeft_LookRight:

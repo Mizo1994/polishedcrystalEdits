@@ -31,3 +31,19 @@ HiddenGrottoHiddenItems:
 	db   5, ABILITYPATCH
 	db   5, SACRED_ASH
 	db -1 ; end
+
+MACRO grotto_amount
+; item, minimum, maximum
+	db \1, \2, \3 - \2 + 1
+ENDM
+
+HiddenGrottoItemAmounts:
+; items not listed here are found one at a time
+	grotto_amount MULCH,        4, 6
+	grotto_amount DREAM_BALL,   2, 4
+	grotto_amount BIG_MUSHROOM, 2, 4
+	grotto_amount BALMMUSHROOM, 1, 3
+	grotto_amount RARE_CANDY,   1, 2
+	grotto_amount PEARL_STRING, 1, 2
+	grotto_amount PP_UP,        1, 3
+	db -1 ; end

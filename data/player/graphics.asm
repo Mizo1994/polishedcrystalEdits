@@ -4,7 +4,7 @@ PlayerSpritePointers:
 	dba KrisSpriteGFX  ; PLAYER_FEMALE
 	dba CrysSpriteGFX  ; PLAYER_ENBY
 	dba BetaSpriteGFX  ; PLAYER_BETA
-	dba DawnSpriteGFX  ; PLAYER_DAWN
+	dba TwintailsSpriteGFX  ; PLAYER_TWINTAILS
 	dba ModelBoy1SpriteGFX ; PLAYER_MODEL_BOY1
 	dba ModelGirl1SpriteGFX ; PLAYER_MODEL_GIRL1
 	dba ModelBoy2SpriteGFX ; PLAYER_MODEL_BOY2
@@ -21,7 +21,7 @@ PlayerSpritePointers:
 	dba ModelGirl7SpriteGFX ; PLAYER_MODEL_GIRL7
 	dba ModelBoy8SpriteGFX ; PLAYER_MODEL_BOY8
 	dba ModelGirl8SpriteGFX ; PLAYER_MODEL_GIRL8
-	dba ModelBoy9SpriteGFX ; PLAYER_MODEL_BOY9
+	dba ModelGirl10SpriteGFX ; PLAYER_MODEL_GIRL10
 	dba ModelGirl9SpriteGFX ; PLAYER_MODEL_GIRL9
 	dba ModelBoy10SpriteGFX ; PLAYER_MODEL_BOY10
 	dba ModelBoy11SpriteGFX ; PLAYER_MODEL_BOY11
@@ -34,7 +34,7 @@ PlayerCardPicPointers:
 	dba CarriePic ; PLAYER_FEMALE
 	dba JackyPic  ; PLAYER_ENBY
 	dba EunaPic   ; PLAYER_BETA
-	dba HikariPic ; PLAYER_DAWN
+	dba TwintailsPic ; PLAYER_TWINTAILS
 	dba ModelBoy1Pic ; PLAYER_MODEL_BOY1
 	dba ModelGirl1Pic ; PLAYER_MODEL_GIRL1
 	dba ModelBoy2Pic ; PLAYER_MODEL_BOY2
@@ -51,7 +51,7 @@ PlayerCardPicPointers:
 	dba ModelGirl7Pic ; PLAYER_MODEL_GIRL7
 	dba ModelBoy8Pic ; PLAYER_MODEL_BOY8
 	dba ModelGirl8Pic ; PLAYER_MODEL_GIRL8
-	dba ModelBoy9Pic ; PLAYER_MODEL_BOY9
+	dba ModelGirl10Pic ; PLAYER_MODEL_GIRL10
 	dba ModelGirl9Pic ; PLAYER_MODEL_GIRL9
 	dba ModelBoy10Pic ; PLAYER_MODEL_BOY10
 	dba ModelBoy11Pic ; PLAYER_MODEL_BOY11
@@ -65,7 +65,7 @@ PlayerBackpicPointers:
 	fardw KrisBackpic  ; PLAYER_FEMALE
 	fardw CrysBackpic  ; PLAYER_ENBY
 	fardw BetaBackpic  ; PLAYER_BETA
-	fardw DawnBackpic  ; PLAYER_DAWN
+	fardw TwintailsBackpic  ; PLAYER_TWINTAILS
 	fardw ModelBoy1Backpic ; PLAYER_MODEL_BOY1
 	fardw ModelGirl1Backpic ; PLAYER_MODEL_GIRL1
 	fardw ModelBoy2Backpic ; PLAYER_MODEL_BOY2
@@ -82,7 +82,7 @@ PlayerBackpicPointers:
 	fardw ModelGirl7Backpic ; PLAYER_MODEL_GIRL7
 	fardw ModelBoy8Backpic ; PLAYER_MODEL_BOY8
 	fardw ModelGirl8Backpic ; PLAYER_MODEL_GIRL8
-	fardw ModelBoy9Backpic ; PLAYER_MODEL_BOY9
+	fardw ModelGirl10Backpic ; PLAYER_MODEL_GIRL10
 	fardw ModelGirl9Backpic ; PLAYER_MODEL_GIRL9
 	fardw ModelBoy10Backpic ; PLAYER_MODEL_BOY10
 	fardw ModelBoy11Backpic ; PLAYER_MODEL_BOY11

@@ -2030,6 +2030,8 @@ BattleCommand_checkhit:
 	ret z
 	cp EFFECT_ROAR
 	ret z
+	cp EFFECT_DEFOG
+	ret z
 	cp EFFECT_COUNTER
 	ret z
 	ld a, BATTLE_VARS_MOVE_ANIM
@@ -2386,7 +2388,8 @@ BattleCommand_checkhit:
 	ret
 
 .AntiMinimize:
-; Returns z if Stomp or Body Slam is used against a minimized target
+; Returns z if Stomp, Body Slam, Dragon Rush or Supercell Slam is used against a
+; minimized target
 	ld a, BATTLE_VARS_SUBSTATUS2_OPP
 	call GetBattleVar
 	bit SUBSTATUS_MINIMIZED, a
@@ -2395,12 +2398,15 @@ BattleCommand_checkhit:
 	call GetBattleVar
 	cp BODY_SLAM
 	ret z
-	cp STOMP_DIRE_CLAW
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_STOMP ; Dire Claw, in Stomp's slot, has another effect
+	ret z
+	cp EFFECT_JUMP_KICK
 	jr nz, .no_minimize
-	; Dire Claw (Stomp's slot for DireClawUsers) has no anti-Minimize effect
-	farcall CheckUserIsDireClawUser
-	jr c, .no_minimize
-	xor a ; z
+	farcall CheckUserIsSupercellSlamUser
+	ccf
+	sbc a ; z if carry was set
 	ret
 .no_minimize
 	or 1
@@ -3168,10 +3174,8 @@ BattleCommand_startloop:
 	call GetTrueUserIgnorableAbility
 	cp SKILL_LINK
 	jr nz, .not_skill_link
-	; Skill Link: hit 5-6 times.
-	call BattleRandom
-	and 1
-	add 5
+	; Skill Link: always hit 5 times.
+	ld a, 5
 	jr .got_count
 
 .not_skill_link
@@ -3181,21 +3185,18 @@ BattleCommand_startloop:
 	ld a, b
 	cp HELD_LOADED_DICE
 	jr nz, .not_loaded_dice
-	; Loaded Dice: hit 4-6 times.
-	ld a, 3
-	call BattleRandomRange
+	; Loaded Dice: hit 4-5 times.
+	call BattleRandom
+	and 1
 	add 4
 	jr .got_count
 
 .not_loaded_dice
-	; Hit 2-6 times with 2 and 3 being twice as common.
-	; So randomize a number 0-6, take (result mod 5) + 2.
-	ld a, 7
+	; Hit 2-5 times with 2 and 3 being twice as common.
+	; So randomize a number 0-5, take (result mod 4) + 2.
+	ld a, 6
 	call BattleRandomRange
-	cp 5
-	jr c, .random_ok
-	sub 5
-.random_ok
+	and 3
 	add 2
 .got_count
 	ld [hl], a
@@ -3375,10 +3376,14 @@ GetConsumedItemVars::
 	jmp GetPartyLocation
 
 SetCudChewBerry::
-; Uses item in wCurItem to set user's cud chew Berry, if applicable
+; Uses item in wCurItem to set user's cud chew Berry, if applicable. Gluttony only
+; checks if it's set, to know if the user has eaten a Berry.
 	call GetTrueUserIgnorableAbility
 	cp CUD_CHEW
+	jr z, .ability_ok
+	cp GLUTTONY
 	ret nz
+.ability_ok
 	farcall CheckItemPocket
 	cp BERRIES
 	ret nz
@@ -3551,8 +3556,7 @@ BattleCommand_posthiteffects:
 
 .rocky_helmet_done
 	call .triple_arrows_flinch
-	call GetTrueUserIgnorableAbility
-	cp STENCH
+	farcall CheckFlinchAbility
 	ld c, 10
 	jr z, .do_flinch_up
 	call GetUserItem
@@ -3894,6 +3898,7 @@ CheckMirrorHerb:
 	ret
 
 EndMoveDamageChecks:
+	farcall HydrationHealAbility
 	call .EndMoveUserItems
 	call .EndMoveOpponentItems
 
@@ -4400,7 +4405,8 @@ GetStatBoost:
 
 CheckUserIgnoresStatChanges:
 ; Return z if the user ignores the target's stat changes, because of Unaware or
-; because it's using Darkest Lariat or VikingCleave. Preserves bc, de and hl.
+; because it's using Darkest Lariat, Sacred Sword, Terrain Pulse or VikingCleave.
+; Preserves bc, de and hl.
 	call GetTrueUserIgnorableAbility
 	cp UNAWARE
 	ret z
@@ -5188,7 +5194,7 @@ BattleCommand_sleep:
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVarAddr
 
-	; 1-3 turns of sleep, rnd(0-2) + 2 since Pokémon wake up once it ticks to 0.
+	; 1-6 turns of sleep, rnd(0-5) + 2 since Pokémon wake up once it ticks to 0.
 	push hl
 	ld a, 6
 	call BattleRandomRange
@@ -5315,7 +5321,7 @@ CanStatusTarget:
 	ld a, b
 	call CheckIfTargetIsSomeType
 	pop bc
-	jr z, .cant_type
+	jmp z, .cant_type
 	ld a, c
 	call CheckIfTargetIsSomeType
 	jr z, .cant_type
@@ -5351,9 +5357,16 @@ CanStatusTarget:
 	cp VITAL_SPIRIT
 	ld e, INSOMNIA
 	jr z, .ability_replace
+	; Pastel Veil prevents everything except paralysis and sleep.
 	cp PASTEL_VEIL
-	ld e, IMMUNITY
-	jr z, .ability_replace
+	jr nz, .not_pastel_veil
+	ld a, d
+	cp LIMBER
+	jr z, .immunities_done
+	cp INSOMNIA
+	jr z, .immunities_done
+	jr .cant_ability
+.not_pastel_veil
 	cp THERMAL_EXCHANGE
 	ld e, WATER_VEIL
 	jr z, .ability_replace
@@ -6252,7 +6265,7 @@ BattleCommand_charge:
 	ld hl, .SolarBeam
 	cp SOLAR_BEAM
 	ret z
-	cp THRASH ; Solar Blade
+	cp SUPER_FANG ; Solar Blade
 	ret z
 
 	ld hl, .Fly
@@ -6328,8 +6341,14 @@ BattleCommand_traptarget:
 	jr nz, .binding_band_done
 	set 3, [hl]
 .binding_band_done
+	; Suction Cups binds like Wrap, whatever the move was
+	ld a, [wInAbility]
+	and a
+	ld a, WRAP
+	jr nz, .got_trapping_move
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
+.got_trapping_move
 	ld [de], a
 	ld b, a
 	ld hl, .Traps
@@ -6430,7 +6449,7 @@ FinishConfusingTargetAnim:
 
 	farcall UseOpponentConfusionHealingItem
 	farcall UseOpponentHeldStatusHealingItem
-	farjp RunEnemyStatusHealAbilities
+	farjp RunEnemyConfusedAbilities
 
 Confuse_CheckSwagger_ConfuseHit:
 	ld a, BATTLE_VARS_MOVE_EFFECT
@@ -6689,6 +6708,7 @@ BoostJumptable:
 	dbw VENOSHOCK,  DoVenoshock
 	dbw KNOCK_OFF,  DoKnockOff
 	dbw PURSUIT,    DoPursuit
+	dbw WILD_CHARGE, DoRageFist
 	dbw -1, -1
 
 BattleCommand_conditionalboost:
@@ -6739,6 +6759,13 @@ DoubleDamageIfOpponentStatus:
 	call GetBattleVar
 	and b
 	jr DoubleDamageIfNZ
+
+DoRageFist:
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_RAGE_FIST
+	ret nz
+	farjp RageFistBoost
 
 DoPursuit:
 	ld a, [wDeferredSwitch]
@@ -6853,6 +6880,14 @@ DoCheckAnyOtherAliveMons:
 	ret
 
 BattleCommand_doubleminimizedamage:
+	; High Jump Kick shares its effect with Supercell Slam, but isn't stronger
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_JUMP_KICK
+	jr nz, .check_minimized
+	farcall CheckUserIsSupercellSlamUser
+	ret nc
+.check_minimized
 	ld a, BATTLE_VARS_SUBSTATUS2_OPP
 	call GetBattleVarAddr
 	bit SUBSTATUS_MINIMIZED, a
@@ -6907,12 +6942,14 @@ GetOpponentItemAfterUnnerve:
 	call StackCallOpponentTurn
 GetUserItemAfterUnnerve::
 ; Returns the effect of the user's item in bc, and its id at hl,
-; unless it's a Berry and Unnerve is in effect.
+; unless it's a Berry or Leftovers and Unnerve is in effect.
 	call GetUserItem
 	call GetOpponentIgnorableAbility
 	cp UNNERVE
 	ret nz
 	ld a, [hl]
+	cp LEFTOVERS
+	jr z, .blocked
 	push bc
 	push de
 	push hl
@@ -6922,6 +6959,7 @@ GetUserItemAfterUnnerve::
 	pop de
 	pop bc
 	ret nc
+.blocked
 	ld hl, NoItem
 	ld b, HELD_NONE
 	ret

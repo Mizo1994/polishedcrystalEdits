@@ -972,6 +972,13 @@ DrawPackGFX:
 	jr nz, .loop
 
 	; place pack gfx
+	pop af
+	ld de, vTiles2 tile $28
+	; fallthrough
+
+LoadPackGFX:
+; Load the picture of the player's pack for pocket a to de.
+	push af
 	ld a, [wBattleType]
 	cp BATTLETYPE_TUTORIAL
 	ld bc, PlayerPackGFX + PLAYER_FEMALE * NUM_POCKETS * 2
@@ -999,9 +1006,18 @@ DrawPackGFX:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	ld de, vTiles2 tile $28
 	lb bc, BANK("Pack Graphics"), 25
 	jmp DecompressRequest2bpp
+
+LoadBagPreviewGFX::
+; for the character picker (see BagColorPicker)
+	ld hl, PackInterfaceGFX
+	ld de, vTiles2 tile $01
+	lb bc, BANK(PackInterfaceGFX), 39
+	call DecompressRequest2bpp
+	xor a ; the first pocket
+	ld de, vTiles0 tile PICKER_BAG_OBJ_TILE
+	jr LoadPackGFX
 
 INCLUDE "data/player/pack_gfx.asm"
 

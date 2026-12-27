@@ -51,20 +51,6 @@ SetStealthRock:
 	ld hl, StealthRockText
 	jmp StdBattleTextbox
 
-ClearStealthRock:
-; Removes Stealth Rock from the user's side.
-	ldh a, [hBattleTurn]
-	and a
-	ld hl, wPlayerSideStatus
-	jr z, .got_side
-	ld hl, wEnemySideStatus
-.got_side
-	bit SIDE_STEALTH_ROCK_F, [hl]
-	ret z
-	res SIDE_STEALTH_ROCK_F, [hl]
-	ld hl, BlewStealthRockText
-	jmp StdBattleTextbox
-
 StealthRockDamage:
 ; Hurts the user if Stealth Rock is set on its side. Deals 1/8 of its max HP,
 ; scaled by how effective Rock is against its types (1/32 to 1/2).

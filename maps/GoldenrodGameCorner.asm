@@ -1,9 +1,6 @@
 DEF GOLDENRODGAMECORNER_TM35_COINS EQU 4000
 DEF GOLDENRODGAMECORNER_TM24_COINS EQU 4000
 DEF GOLDENRODGAMECORNER_TM13_COINS EQU 4000
-DEF GOLDENRODGAMECORNER_DREEPY_COINS EQU 4500
-DEF GOLDENRODGAMECORNER_GIBLE_COINS EQU 4500
-DEF GOLDENRODGAMECORNER_PORYGON_COINS EQU 4500
 
 GoldenrodGameCorner_MapScriptHeader:
 	def_scene_scripts
@@ -214,13 +211,18 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorNoCoinCaseText
 .loop
 	writetext GoldenrodGameCornerPrizeVendorWhichPrizeText
-	special Special_DisplayCoinCaseBalance
-	loadmenu .MenuDataHeader
-	verticalmenu
-	closewindow
+	waitbutton
+	setval PRIZES_GOLDENROD
+	reanchormap
+	special PrizeMonMenu
+	closetext
+	opentext
 	ifequalfwd $1, .dreepy
 	ifequalfwd $2, .gible
 	ifequalfwd $3, .porygon
+	ifequalfwd $4, .axew
+	ifequalfwd $5, .zorua
+	ifequalfwd $6, .goomy
 	jumpopenedtext GoldenrodGameCornerPrizeVendorQuitText
 
 .dreepy
@@ -233,7 +235,7 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	playsound SFX_TRANSACTION
 	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
 	waitbutton
-	givepoke DREEPY, 10
+	givepoke DREEPY, GOLDENRODGAMECORNER_PRIZE_LEVEL
 	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorNoMoreRoomText
 	setmonval DREEPY
 	special Special_GameCornerPrizeMonCheckDex
@@ -250,7 +252,7 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	playsound SFX_TRANSACTION
 	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
 	waitbutton
-	givepoke GIBLE, 10
+	givepoke GIBLE, GOLDENRODGAMECORNER_PRIZE_LEVEL
 	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorNoMoreRoomText
 	setmonval GIBLE
 	special Special_GameCornerPrizeMonCheckDex
@@ -267,26 +269,63 @@ GoldenrodGameCornerPrizeMonVendorScript:
 	playsound SFX_TRANSACTION
 	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
 	waitbutton
-	givepoke PORYGON, 10
+	givepoke PORYGON, GOLDENRODGAMECORNER_PRIZE_LEVEL
 	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorNoMoreRoomText
 	setmonval PORYGON
 	special Special_GameCornerPrizeMonCheckDex
 	takecoins GOLDENRODGAMECORNER_PORYGON_COINS
 	sjump .loop
 
-.MenuDataHeader:
-	db MENU_BACKUP_TILES
-	menu_coords 0, 2, 17, 11
-	dw .MenuData2
-	db 1 ; default option
+.axew
+	checkcoins GOLDENRODGAMECORNER_AXEW_COINS
+	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
+	getmonname AXEW, STRING_BUFFER_3
+	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
+	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorQuitText
+	waitsfx
+	playsound SFX_TRANSACTION
+	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
+	waitbutton
+	givepoke AXEW, GOLDENRODGAMECORNER_PRIZE_LEVEL
+	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorNoMoreRoomText
+	setmonval AXEW
+	special Special_GameCornerPrizeMonCheckDex
+	takecoins GOLDENRODGAMECORNER_AXEW_COINS
+	sjump .loop
 
-.MenuData2:
-	db $80 ; flags
-	db 4 ; items
-	db "Dreepy      {d:GOLDENRODGAMECORNER_DREEPY_COINS}@"
-	db "Gible       {d:GOLDENRODGAMECORNER_GIBLE_COINS}@"
-	db "Porygon     {d:GOLDENRODGAMECORNER_PORYGON_COINS}@"
-	db "Cancel@"
+.zorua
+	checkcoins GOLDENRODGAMECORNER_ZORUA_COINS
+	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
+	getmonname ZORUA, STRING_BUFFER_3
+	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
+	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorQuitText
+	waitsfx
+	playsound SFX_TRANSACTION
+	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
+	waitbutton
+	givepoke ZORUA, GOLDENRODGAMECORNER_PRIZE_LEVEL
+	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorNoMoreRoomText
+	setmonval ZORUA
+	special Special_GameCornerPrizeMonCheckDex
+	takecoins GOLDENRODGAMECORNER_ZORUA_COINS
+	sjump .loop
+
+.goomy
+	checkcoins GOLDENRODGAMECORNER_GOOMY_COINS
+	ifequal HAVE_LESS, GoldenrodGameCornerPrizeVendor_NotEnoughCoinsScript
+	getmonname GOOMY, STRING_BUFFER_3
+	scall GoldenrodGameCornerPrizeVendor_ConfirmPurchaseScript
+	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorQuitText
+	waitsfx
+	playsound SFX_TRANSACTION
+	writetext GoldenrodGameCornerPrizeVendorHereYouGoText
+	waitbutton
+	givepoke GOOMY, GOLDENRODGAMECORNER_PRIZE_LEVEL
+	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorNoMoreRoomText
+	setmonval GOOMY
+	special Special_GameCornerPrizeMonCheckDex
+	takecoins GOLDENRODGAMECORNER_GOOMY_COINS
+	sjump .loop
 
 GoldenrodGameCornerPharmacistScript:
 	showtextfaceplayer GoldenrodGameCornerPharmacistText

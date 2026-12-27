@@ -261,8 +261,9 @@ DEF MODERN_EV_LIMIT EQU 510
 DEF HYPER_LEVEL_REQ EQU 50
 
 ; shiny probability values
-DEF SHINY_NUMERATOR         EQU 16 ; 16/65536 = 1/4096
-DEF CHARMED_SHINY_NUMERATOR EQU 48 ; 48/65536 = 3/4096
+DEF SHINY_ODDS              EQU 255
+DEF SHINY_NUMERATOR         EQU 1 ; 1/255
+DEF CHARMED_SHINY_NUMERATOR EQU 3 ; 3/255 = 1/85
 
 ; ability values
 DEF ABILITY_1      EQU %00100000
@@ -366,7 +367,10 @@ DEF LONG_GRASS_BIAS EQU 20 ; COLL_LONG_GRASS minimum roll for more rare encounte
 
 DEF NUM_ROAMMON_MAPS EQU 16 ; RoamMaps table size (see data/wild/roammon_maps.asm)
 
-DEF LEVEL_FROM_BADGES EQU 178 ; allows ±77 in either direction
+DEF LEVEL_FROM_BADGES EQU 178 ; allows -77 to +41
+; Same idea, but rises half as fast with each badge. Used from Route 26 onward.
+DEF LEVEL_FROM_BADGES_SLOW EQU 236 ; allows -16 to +19
+DEF FIRST_LEVEL_FROM_BADGES_SLOW EQU LEVEL_FROM_BADGES_SLOW - 16
 
 ; treemon sets
 ; TreeMons indexes (see data/wild/treemons.asm)

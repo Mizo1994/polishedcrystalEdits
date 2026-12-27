@@ -5236,24 +5236,6 @@ BattleAnim_RapidSpin:
 	anim_wait 1
 	anim_ret
 
-BattleAnim_IronTail:
-	anim_1gfx ANIM_GFX_REFLECT
-	anim_obp0 $0
-	anim_sound 0, 0, SFX_RAGE
-	anim_call BattleAnim_TargetObj_1Row
-	anim_call BattleAnimSub_Metallic
-	anim_wait 4
-	anim_1gfx ANIM_GFX_HIT
-	anim_resetobp0
-	anim_bgeffect ANIM_BG_WOBBLE_MON, $0, $1, $0
-	anim_wait 16
-	anim_sound 0, 1, SFX_MEGA_KICK
-	anim_obj ANIM_OBJ_HIT_BIG_YFIX, -15, 0,   6, 0, $0
-	anim_wait 16
-	anim_incbgeffect ANIM_BG_WOBBLE_MON
-	anim_call BattleAnim_ShowMon_0
-	anim_ret
-
 BattleAnim_MetalClaw:
 	anim_1gfx ANIM_GFX_REFLECT
 	anim_obp0 $0
@@ -6057,18 +6039,14 @@ BattleAnimSub_Hail:
 	anim_ret
 
 BattleAnimSub_Sandstorm:
+	; Three sand objects are 39 sprites, all that OAM has room for
 	anim_1gfx ANIM_GFX_POWDER
 	anim_obj ANIM_OBJ_SANDSTORM,  11, 0,   0, 0, $0
 	anim_wait 8
 	anim_obj ANIM_OBJ_SANDSTORM,   9, 0,   0, 0, $1
 	anim_wait 8
 	anim_obj ANIM_OBJ_SANDSTORM,   7, 0,   0, 0, $2
-	anim_1gfx ANIM_GFX_POWDER
-	anim_obj ANIM_OBJ_SANDSTORM,  11, 0,   0, 0, $0
-	anim_wait 8
-	anim_obj ANIM_OBJ_SANDSTORM,   9, 0,   0, 0, $1
-	anim_wait 8
-	anim_obj ANIM_OBJ_SANDSTORM,   7, 0,   0, 0, $2
+	anim_wait 16
 	anim_ret
 
 BattleAnimSub_SandOrMud:

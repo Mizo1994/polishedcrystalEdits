@@ -844,7 +844,7 @@ DayCare_GenerateEgg:
 
 .no_ha_boost
 	; 60% to get mother's ability
-	; (after coincidences: 79% to inherit ability 1 or 2, 62% to inherit HA)
+	; (after coincidences: 78% to inherit ability 1 or 2, 64% to inherit HA)
 	ld a, [wBreedMotherOrNonDitto]
 	and a
 	ld a, [wBreedMon1Ability]
@@ -864,12 +864,12 @@ DayCare_GenerateEgg:
 	jr .got_ability
 
 .random_ability
-	; 2/40 = 5% HA; 19/40 = 47.5% either other ability
+	; 4/40 = 10% HA; 18/40 = 45% either other ability
 	ld a, 40
 	call RandomRange
-	cp 2
+	cp 4
 	jr c, .hidden_ability
-	cp 21
+	cp 22
 	; a = carry ? ABILITY_2 : ABILITY_1
 	sbc a
 	and ABILITY_2 - ABILITY_1
@@ -900,19 +900,15 @@ DayCare_GenerateEgg:
 	or [hl]
 	ld [hl], a
 
-	call Random
-	and a
-	jr nz, .not_shiny ; 255/256 not shiny
-
-	; Shiny. Shiny rate after the above pass is:
-	; 1/16 - Usual
-	; 3/16 - Shiny Charm (+2 shiny modifier)
-	; 6/16 - Masuda (+5 shiny modifier)
-	; 8/16 - Both (+7 shiny modifier)
-	ld a, 16
+	; Shiny. Shiny rate is:
+	; 1/255 - Usual
+	; 3/255 - Shiny Charm (+2 shiny modifier)
+	; 6/255 - Masuda (+5 shiny modifier)
+	; 8/255 - Both (+7 shiny modifier)
+	ld a, SHINY_ODDS
 	call RandomRange
 	ld b, a
-	ld c, 1
+	ld c, SHINY_NUMERATOR
 
 	; Check Shiny Charm
 	ld a, SHINY_CHARM

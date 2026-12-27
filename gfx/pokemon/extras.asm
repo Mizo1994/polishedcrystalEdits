@@ -529,7 +529,6 @@ MagikarpSaucyAnimationExtra:
 MagikarpRaindropAnimationExtra: INCLUDE "gfx/pokemon/magikarp/anim_idle.asm"
 MimikyuBustedAnimationExtra:    INCLUDE "gfx/pokemon/mimikyu/anim_idle.asm"
 LopunnyFemaleAnimationExtra:    INCLUDE "gfx/pokemon/lopunny_female/anim_idle.asm"
-EeveeFemaleAnimationExtra:    INCLUDE "gfx/pokemon/eevee_female/anim_idle.asm"
 
 DudunsparceTwoSegmentAnimationExtra:   INCLUDE "gfx/pokemon/dudunsparce_two_segment/anim_idle.asm"
 DudunsparceThreeSegmentAnimationExtra: INCLUDE "gfx/pokemon/dudunsparce_three_segment/anim_idle.asm"

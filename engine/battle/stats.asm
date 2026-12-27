@@ -103,13 +103,24 @@ FarChangeStat:
 	cp BIG_PECKS
 	ld c, DEFENSE
 	jr z, .ability_check
+	cp LIMBER
+	ld c, SPEED
+	jr z, .ability_check
 	cp KEEN_EYE
 	ld c, ACCURACY
 	jr z, .ability_check
 	cp ILLUMINATE
 	jr z, .ability_check
 	cp MINDS_EYE
+	jr z, .ability_check
+	cp OBLIVIOUS
 	jr nz, .check_item
+	; Oblivious protects both Attack and Sp. Atk
+	ld c, ATTACK
+	ld a, [wChangedStat]
+	and $f
+	cp SP_ATTACK
+	jr z, .ability_immune
 .ability_check
 	ld a, [wChangedStat]
 	and $f

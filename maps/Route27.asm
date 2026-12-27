@@ -225,7 +225,7 @@ Bird_keeperJose1Script:
 
 .HasStarPiece:
 	scall .Gift
-	verbosegiveitem STAR_PIECE, iffalsefwd .NoRoom
+	verbosegiverandomitems STAR_PIECE, 1, 3, iffalsefwd .NoRoom
 	clearflag ENGINE_JOSE_HAS_STAR_PIECE
 	sjumpfwd .NumberAccepted
 

@@ -1491,11 +1491,6 @@ LopunnyFemaleFrontpic: INCBIN "gfx/pokemon/lopunny_female/front.animated.2bpp.lz
 LopunnyFemaleBackpic:  INCBIN "gfx/pokemon/lopunny_female/back.2bpp.lzp"
 LopunnyFemaleFrames:   INCLUDE "gfx/pokemon/lopunny_female/frames.asm"
 
-SECTION "EeveeFemale Pics", ROMX
-EeveeFemaleFrontpic: INCBIN "gfx/pokemon/eevee_female/front.animated.2bpp.lzp"
-EeveeFemaleBackpic:  INCBIN "gfx/pokemon/eevee_female/back.2bpp.lzp"
-EeveeFemaleFrames:   INCLUDE "gfx/pokemon/eevee_female/frames.asm"
-
 SECTION "MewtwoPlain Pics", ROMX
 MewtwoPlainFrontpic: INCBIN "gfx/pokemon/mewtwo_plain/front.animated.2bpp.lzp"
 MewtwoPlainBackpic:  INCBIN "gfx/pokemon/mewtwo_plain/back.2bpp.lzp"

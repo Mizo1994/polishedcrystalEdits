@@ -1,0 +1,6 @@
+; the default flower is red
+	RGB 30, 25, 04 ; yellow
+	RGB 30, 15, 03 ; orange
+	RGB 08, 15, 29 ; blue
+	RGB 25, 25, 27 ; white
+	RGB 20, 09, 27 ; violet

@@ -610,8 +610,8 @@ GetMoveDesc:
 .not_fake_tears
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	jr nz, .not_gigaton_hammer
-	; Gigaton Hammer's slot doubles as Meteor Assault, Rock Wrecker and
-	; Blood Moon
+	; Gigaton Hammer's slot doubles as Meteor Assault, Rock Wrecker,
+	; Blood Moon and Hydra Blast
 	farcall GetGigatonHammerFormIndex
 	and a
 	ld hl, GigatonHammerDescription
@@ -624,6 +624,8 @@ GetMoveDesc:
 	ret z
 	dec a
 	ld hl, BloodMoonDescription
+	ret z
+	ld hl, HydraBlastDescription
 	ret
 
 .not_gigaton_hammer
@@ -858,12 +860,15 @@ GetMoveDesc:
 .not_play_rough
 	cp DIZZY_PUNCH
 	jr nz, .not_dizzy_punch
-	; Dizzy Punch's slot doubles as Trop Kick
+	; Dizzy Punch's slot doubles as Trop Kick and Dragon Rush
 	farcall GetDizzyPunchFormIndex
 	and a
 	ld hl, DizzyPunchDescription
 	ret z
+	dec a
 	ld hl, TropKickDescription
+	ret z
+	ld hl, DragonRushDescription
 	ret
 
 .not_dizzy_punch
@@ -1014,7 +1019,8 @@ GetMoveDesc:
 .not_feint_attack
 	cp RAGE
 	jr nz, .not_rage
-	; Rage's slot doubles as Kowtow Cleave, Darkest Lariat and VikingCleave
+	; Rage's slot doubles as Kowtow Cleave, Darkest Lariat, VikingCleave and
+	; Sacred Sword
 	farcall GetRageFormIndex
 	and a
 	ld hl, RageDescription
@@ -1025,7 +1031,10 @@ GetMoveDesc:
 	dec a
 	ld hl, DarkestLariatDescription
 	ret z
+	dec a
 	ld hl, VikingCleaveDescription
+	ret z
+	ld hl, SacredSwordDescription
 	ret
 
 .not_rage
@@ -1076,6 +1085,28 @@ GetMoveDesc:
 	ret
 
 .not_close_combat
+	cp SPARK
+	jr nz, .not_spark
+	; Spark's slot doubles as Cross Poison
+	farcall GetSparkFormIndex
+	and a
+	ld hl, SparkDescription
+	ret z
+	ld hl, CrossPoisonDescription
+	ret
+
+.not_spark
+	cp EXTREMESPEED
+	jr nz, .not_extremespeed
+	; Extreme Speed's slot doubles as Superpower
+	farcall GetExtremeSpeedFormIndex
+	and a
+	ld hl, ExtremespeedDescription
+	ret z
+	ld hl, SuperpowerDescription
+	ret
+
+.not_extremespeed
 	cp PECK
 	jr nz, .not_peck
 	; Peck's slot doubles as Branch Poke
@@ -1134,17 +1165,17 @@ GetMoveDesc:
 	ret
 
 .not_flare_blitz
-	cp THRASH
-	jr nz, .not_thrash
-	; Thrash's slot doubles as Solar Blade
-	farcall GetThrashFormIndex
+	cp SUPER_FANG
+	jr nz, .not_super_fang
+	; Super Fang's slot doubles as Solar Blade
+	farcall GetSuperFangFormIndex
 	and a
-	ld hl, ThrashDescription
+	ld hl, SuperFangDescription
 	ret z
 	ld hl, SolarBladeDescription
 	ret
 
-.not_thrash
+.not_super_fang
 	cp GIGA_IMPACT
 	jr nz, .not_giga_impact
 	; Giga Impact's slot doubles as Hyper Drill
@@ -1269,17 +1300,6 @@ GetMoveDesc:
 	ret
 
 .not_belly_drum
-	cp MINIMIZE
-	jr nz, .not_minimize
-	; Minimize's slot doubles as Baneful Bunker
-	farcall GetMinimizeFormIndex
-	and a
-	ld hl, MinimizeDescription
-	ret z
-	ld hl, BanefulBunkerDescription
-	ret
-
-.not_minimize
 	cp COUNTER
 	jr nz, .not_counter
 	; Counter's slot doubles as Shell Trap
@@ -1357,6 +1377,28 @@ GetMoveDesc:
 	ret
 
 .not_bubble_beam
+	cp WATER_PULSE
+	jr nz, .not_water_pulse
+	; Water Pulse's slot doubles as Terrain Pulse
+	farcall GetWaterPulseFormIndex
+	and a
+	ld hl, WaterPulseDescription
+	ret z
+	ld hl, TerrainPulseDescription
+	ret
+
+.not_water_pulse
+	cp WILD_CHARGE
+	jr nz, .not_wild_charge
+	; Wild Charge's slot doubles as Rage Fist
+	farcall GetWildChargeFormIndex
+	and a
+	ld hl, WildChargeDescription
+	ret z
+	ld hl, RageFistDescription
+	ret
+
+.not_wild_charge
 	cp DRAINING_KISS
 	jr nz, .not_draining_kiss
 	; Draining Kiss's slot doubles as Storm Front
@@ -1368,6 +1410,20 @@ GetMoveDesc:
 	ret
 
 .not_draining_kiss
+	cp HI_JUMP_KICK
+	jr nz, .not_hi_jump_kick
+	; High Jump Kick's slot doubles as Dragon Tail and Supercell Slam
+	farcall GetHiJumpKickFormIndex
+	and a
+	ld hl, HiJumpKickDescription
+	ret z
+	dec a
+	ld hl, DragonTailDescription
+	ret z
+	ld hl, SupercellSlamDescription
+	ret
+
+.not_hi_jump_kick
 	cp CAPTIVATE
 	jr nz, .not_captivate
 	; Captivate's slot doubles as Eerie Impulse
@@ -1495,6 +1551,17 @@ GetMoveDesc:
 	ret
 
 .not_heal_bell
+	cp AQUA_TAIL
+	jr nz, .not_aqua_tail
+	; Aqua Tail's slot doubles as Mountain Gale
+	farcall GetAquaTailFormIndex
+	and a
+	ld hl, AquaTailDescription
+	ret z
+	ld hl, MountainGaleDescription
+	ret
+
+.not_aqua_tail
 	cp VENOSHOCK
 	jr nz, .not_venoshock
 	; Venoshock's slot doubles as Gravel Storm
@@ -1517,6 +1584,20 @@ GetMoveDesc:
 	ret
 
 .not_taunt
+	cp MINIMIZE
+	jr nz, .not_minimize
+	; Minimize's slot doubles as Defog and Baneful Bunker
+	farcall GetMinimizeFormIndex
+	and a
+	ld hl, MinimizeDescription
+	ret z
+	dec a
+	ld hl, DefogDescription
+	ret z
+	ld hl, BanefulBunkerDescription
+	ret
+
+.not_minimize
 	cp FORESIGHT
 	jr nz, .not_foresight
 	; Foresight's slot doubles as Aurora Veil

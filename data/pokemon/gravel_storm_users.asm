@@ -1,7 +1,7 @@
 ; Venoshock is a shared move slot: Gravel Storm (Rock, special, 70 power, 90%
 ; accurate, sets Stealth Rock) for these Pokemon, so don't give them Venoshock. It's
-; for birds and flying dragons with strong wings, plus the Omanyte line. Only the
-; fully evolved ones learn it, except for Omanyte.
+; for birds and flying dragons with strong wings, plus the Omanyte and Amaura lines.
+; Only the fully evolved ones learn it, except for Omanyte and Amaura.
 
 GravelStormUsers:
 	dp PIDGEY
@@ -38,4 +38,6 @@ GravelStormUsers:
 	dp FLETCHLING
 	dp FLETCHINDER
 	dp TALONFLAME
+	dp AMAURA
+	dp AURORUS
 	dw 0

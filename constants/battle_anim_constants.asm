@@ -533,7 +533,17 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_TRAP_MUSHROOM_THROWN
 	const ANIM_OBJ_TRAP_MUSHROOM
 	const ANIM_OBJ_TRAP_SPORES
+	const ANIM_OBJ_ICE_PEAK
+	const ANIM_OBJ_ICE_PEAK_PIECE
+	const ANIM_OBJ_ICE_PEAK_SNOW
+	const ANIM_OBJ_NEEDLE_SWARM
+	const ANIM_OBJ_CROSS_POISON_DROPLET
+	const ANIM_OBJ_BARB
+	const ANIM_OBJ_EARTH_VINE
+	const ANIM_OBJ_EARTH_FLOWER
+	const ANIM_OBJ_EARTH_LEAF
 DEF NUM_ANIM_OBJS EQU const_value
+	assert NUM_ANIM_OBJS <= $200, "anim_obj can only use objects below $200"
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
 	const_def
@@ -687,6 +697,11 @@ DEF NUM_ANIM_OBJS EQU const_value
 	const BATTLEANIMFUNC_VOLT_TACKLE
 	const BATTLEANIMFUNC_VOLT_TRAIL
 	const BATTLEANIMFUNC_START_AT_FRAME
+	const BATTLEANIMFUNC_ICE_PEAK
+	const BATTLEANIMFUNC_ICE_PEAK_PIECE
+	const BATTLEANIMFUNC_NEEDLE_SWARM
+	const BATTLEANIMFUNC_POISON_SPRAY
+	const BATTLEANIMFUNC_BARB
 DEF NUM_BATTLEANIMFUNCS EQU const_value
 
 ; Frames of BATTLEANIMFRAMESET_SHADOW_SNEAK for BATTLEANIMFUNC_START_AT_FRAME (no
@@ -694,6 +709,9 @@ DEF NUM_BATTLEANIMFUNCS EQU const_value
 DEF LONGSWORD_FRAME    EQU 7
 DEF VIKING_CLEAVE_FRAME EQU 9
 DEF CLEAVE_GASH_FRAME  EQU 14
+
+; Frame of BATTLEANIMFRAMESET_METEOR_SMALL for BATTLEANIMFUNC_BARB
+DEF BARB_FRAME EQU 2
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)
 	const_def
@@ -766,7 +784,7 @@ DEF CLEAVE_GASH_FRAME  EQU 14
 	const BATTLEANIMFRAMESET_45
 	const BATTLEANIMFRAMESET_46
 	const BATTLEANIMFRAMESET_47
-	const BATTLEANIMFRAMESET_RAZOR_WIND_2
+	const BATTLEANIMFRAMESET_SHADOW_SNEAK ; was RAZOR_WIND_2, which only unused objects had
 	const BATTLEANIMFRAMESET_4B
 	const BATTLEANIMFRAMESET_4C
 	const BATTLEANIMFRAMESET_4D
@@ -775,7 +793,7 @@ DEF CLEAVE_GASH_FRAME  EQU 14
 	const BATTLEANIMFRAMESET_50
 	const BATTLEANIMFRAMESET_51
 	const BATTLEANIMFRAMESET_52
-	const BATTLEANIMFRAMESET_SHADOW_SNEAK
+	const BATTLEANIMFRAMESET_53 ; Wrap switches to this from 52
 	const BATTLEANIMFRAMESET_54
 	const BATTLEANIMFRAMESET_55
 	const BATTLEANIMFRAMESET_56
@@ -961,6 +979,24 @@ DEF NUM_BATTLEANIMFRAMESETS EQU const_value
 	assert NUM_BATTLEANIMFRAMESETS <= $100, \
 		"frameset IDs must fit in one byte; reuse an existing frameset below"
 
+; Animation functions reach these framesets by adding to the ID of the one before,
+; so they look unused, but nothing else can take their place. If one of these
+; asserts fails, a new frameset has replaced one that a function still needs.
+MACRO assert_consecutive_framesets
+	for i, 2, _NARG + 1
+		assert BATTLEANIMFRAMESET_\1 + i - 1 == BATTLEANIMFRAMESET_\<i>, \
+			"BATTLEANIMFRAMESET_\<i> must follow the framesets listed before it"
+	endr
+ENDM
+	assert_consecutive_framesets 3C, 3D ; BattleAnimFunction_Bite
+	assert_consecutive_framesets 52, 53 ; BattleAnimFunction_Wrap
+	assert_consecutive_framesets 61, 62 ; BattleAnimFunction_Dizzy
+	assert_consecutive_framesets IMP, IMP_FLIPPED ; BattleAnimFunction_Dizzy
+	assert_consecutive_framesets AMNESIA_1, AMNESIA_2, AMNESIA_3_RECOVER ; BattleAnimFunction_Amnesia
+	assert_consecutive_framesets 6A, 6B, 6C ; BattleAnimFunction_String
+	assert_consecutive_framesets 81, 82, 83 ; BattleAnimFunction_SpeedLine
+	assert_consecutive_framesets A0, A1 ; BattleAnimFunction_Clamp_Encore
+
 DEF BATTLEANIMFRAMESET_COSMIC_POWER_BG EQU BATTLEANIMFRAMESET_94 ; reuses an unused frameset ID
 ; 95 and 96 were only reachable from the unused Mind Reader object; 9B was unused
 DEF BATTLEANIMFRAMESET_TAUNT EQU BATTLEANIMFRAMESET_95
@@ -1000,7 +1036,8 @@ DEF BATTLEANIMFRAMESET_CHERUB EQU BATTLEANIMFRAMESET_SEISMIC_TOSS
 ; one frame slower per sparkle
 DEF BATTLEANIMFRAMESET_SPARKLE_LONG EQU BATTLEANIMFRAMESET_30
 ; only used by unused objects
-DEF BATTLEANIMFRAMESET_RAZOR_WIND_1 EQU BATTLEANIMFRAMESET_RAZOR_WIND_2
+DEF BATTLEANIMFRAMESET_RAZOR_WIND_1 EQU BATTLEANIMFRAMESET_SHADOW_SNEAK
+DEF BATTLEANIMFRAMESET_RAZOR_WIND_2 EQU BATTLEANIMFRAMESET_SHADOW_SNEAK
 DEF BATTLEANIMFRAMESET_4A EQU BATTLEANIMFRAMESET_4B
 
 ; BattleAnimOAMData indexes (see data/battle_anims/oam.asm)
@@ -1374,6 +1411,21 @@ DEF BATTLEANIMFRAMESET_4A EQU BATTLEANIMFRAMESET_4B
 	const BATTLEANIMOAMSET_CLEAVE_END
 	const BATTLEANIMOAMSET_CLEAVE_CUT
 	const BATTLEANIMOAMSET_CLEAVE_GASH
+	const BATTLEANIMOAMSET_ICE_PEAK_1
+	const BATTLEANIMOAMSET_ICE_PEAK_2
+	const BATTLEANIMOAMSET_ICE_PEAK_3
+	const BATTLEANIMOAMSET_ICE_PEAK_4
+	const BATTLEANIMOAMSET_ICE_PEAK_5
+	const BATTLEANIMOAMSET_ICE_PEAK_BROKEN
+	const BATTLEANIMOAMSET_ICE_PEAK_TOP
+	const BATTLEANIMOAMSET_ICE_PEAK_LEFT
+	const BATTLEANIMOAMSET_ICE_PEAK_RIGHT
+	const BATTLEANIMOAMSET_NEEDLE_SWARM_1
+	const BATTLEANIMOAMSET_NEEDLE_SWARM_2
+	const BATTLEANIMOAMSET_POISON_DROP_DOWN
+	const BATTLEANIMOAMSET_POISON_DROP_RIGHT
+	const BATTLEANIMOAMSET_POISON_DROP_DOWN_RIGHT
+	const BATTLEANIMOAMSET_BARB
 DEF NUM_BATTLEANIMOAMSETS EQU const_value
 
 ; DoBattleBGEffectFunction.BattleBGEffects indexes (see engine/battle_anims/bg_effects.asm)
@@ -1579,6 +1631,10 @@ DEF NUM_ANIM_BGS EQU const_value - 1
 	const ANIM_GFX_SCALE
 	const ANIM_GFX_DRAGON_SCALE
 	const ANIM_GFX_TRAP_MUSHROOM
+	const ANIM_GFX_ICE_PEAK
+	const ANIM_GFX_NEEDLES
+	const ANIM_GFX_POISON_DROPS
+	const ANIM_GFX_BARBS
 DEF NUM_ANIM_GFX EQU const_value - 1
 
 DEF USER_MINI_TILES EQU 8 ; two frames
@@ -1727,6 +1783,10 @@ DEF NUM_BG_EFFECTS EQU 5 ; see wActiveBGEffects
 	const PAL_BTLCUSTOM_LONGSWORD        ; 68
 	const PAL_BTLCUSTOM_DRAGON_SCALE     ; 69
 	const PAL_BTLCUSTOM_BROWN_BLUR       ; 6a
+	const PAL_BTLCUSTOM_HYDRA_BLAST      ; 6b
+	const PAL_BTLCUSTOM_ICE_PEAK         ; 6c
+	const PAL_BTLCUSTOM_ELECTRIC_BLUR    ; 6d
+	const PAL_BTLCUSTOM_DRAGON_BLUR      ; 6e
 DEF NUM_CUSTOM_BATTLE_PALETTES EQU const_value
 
 DEF PAL_BTLCUSTOM_DEFAULT EQU -1

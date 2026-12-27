@@ -440,17 +440,8 @@ LookupPlayerOBPalette:
 ; at night and in overcast weather.
 ; Output: hl = wPlayerOBPalBuffer (in the "GBC Video" WRAM bank)
 	push de
-	; hl = the character's usual palette, for the current time and weather
-	ldh a, [rWBK]
-	push af
-	ld a, BANK(wPlayerGender)
-	ldh [rWBK], a
-	ld a, [wPlayerGender]
-	ld c, a
-	pop af
-	ldh [rWBK], a
-	ld a, c
-	player_gender_to_ow_pal
+	; hl = the default palette, for the current time and weather
+	ld a, DEFAULT_PLAYER_OW_PAL
 	call LookupOBPalette
 
 	; b = how to dim the custom colors
@@ -484,7 +475,7 @@ LookupPlayerOBPalette:
 	pop hl
 .not_nite
 
-	; copy the usual palette to wPlayerOBPalBuffer
+	; copy the default palette to wPlayerOBPalBuffer
 	ldh a, [rWBK]
 	push af
 	ld a, BANK(wPlayerOBPalBuffer)

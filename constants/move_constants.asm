@@ -27,7 +27,7 @@
 	const FLY           ; $13
 	const DAZZLINGLEAM  ; $14
 	const VOLT_SWITCH   ; $15
-	const GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; $16 (Meteor Assault, Rock Wrecker or Blood Moon for some Pokemon)
+	const GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER ; $16 (Meteor Assault, Rock Wrecker, Blood Moon or Hydra Blast for some Pokemon)
 	const STOMP_DIRE_CLAW ; $17 (Stomp; Dire Claw for some Pokemon)
 	const DOUBLE_KICK   ; $18 (Triple Kick for TripleKickUsers)
 	const FLARE_BLITZ_WAVE_CRASH ; $19 (Flare Blitz; Wave Crash or Volt Tackle for some Pokemon)
@@ -42,7 +42,7 @@
 	const BODY_SLAM     ; $22
 	const WRAP          ; $23 (Mortal Spin for MortalSpinUsers)
 	const QUIVER_DANCE_VICTORY_DANCE_NO_RETREAT_WYVERN_CRY_DRAGON_CHEER_SHIFT_GEAR ; $24 (Victory Dance, No Retreat, Wyvern Cry, Dragon Cheer, Shift Gear or Clangorous Soul for some Pokemon)
-	const THRASH        ; $25 (Solar Blade for SolarBladeUsers)
+	const THRASH        ; $25
 	const DOUBLE_EDGE   ; $26
 	const HAIL          ; $27
 	const POISON_STING  ; $28
@@ -104,7 +104,7 @@
 	const HONE_CLAWS    ; $60
 	const AGILITY_ROCK_POLISH       ; $61
 	const QUICK_ATTACK  ; $62
-	const RAGE          ; $63 (Kowtow Cleave for KowtowCleaveUsers, Darkest Lariat for DarkestLariatUsers, VikingCleave for VikingCleaveUsers)
+	const RAGE          ; $63 (Kowtow Cleave for KowtowCleaveUsers, Darkest Lariat for DarkestLariatUsers, VikingCleave for VikingCleaveUsers, Sacred Sword for SacredSwordUsers)
 	const TELEPORT      ; $64 (Parting Shot, Coaching, Chilly Reception or Fairy Dust for some Pokemon)
 	const STICKY_WEB    ; $65 (Mycelium Trap for MyceliumTrapUsers; was a free slot; Night Shade is now SEISMIC_TOSS_NIGHT_SHADE for Night Shade users)
 	const DRAGON_PULSE_POLLEN_PUFF  ; $66
@@ -112,10 +112,10 @@
 	const DOUBLE_TEAM   ; $68
 	const FRESH_SNACK_RECOVER       ; $69
 	const ROCK_BLAST    ; $6a
-	const MINIMIZE      ; $6b (Baneful Bunker for BanefulBunkerUsers)
+	const MINIMIZE      ; $6b (Defog for DefogUsers, Baneful Bunker for BanefulBunkerUsers)
 	const SMOKESCREEN_FLASH ; $6c (Flash for Flash users)
 	const PSYCHO_CUT ; $6d (Psychic Fangs for PsychicFangsUsers)
-	const AQUA_TAIL     ; $6e
+	const AQUA_TAIL     ; $6e (Mountain Gale for MountainGaleUsers)
 	const DEFENSE_CURL_WITHDRAW_HARDEN  ; $6f
 	const BARRIER_IRON_DEFENSE_ACID_ARMOR       ; $70
 	const LIGHT_SCREEN  ; $71
@@ -141,7 +141,7 @@
 	const AMNESIA       ; $85 (Spell Ward for SpellbindUsers)
 	const ROOST         ; $86 (Arcane Bloom for SpellbindUsers)
 	const TAUNT         ; $87 (new move; uses the old Fresh Snack slot, Fresh Snack is now FRESH_SNACK_RECOVER; Powder Dust for PowderDustUsers)
-	const HI_JUMP_KICK  ; $88
+	const HI_JUMP_KICK  ; $88 (Dragon Tail for DragonTailUsers, Supercell Slam for SupercellSlamUsers)
 	const WISH          ; $89 (was a free slot; Mirror Shot is now OCTAZOOKA_MIRROR_SHOT for Mirror Shot users)
 	const DREAM_EATER   ; $8a (Crystal Bolt for CrystalBoltUsers)
 	const POISON_JAB    ; $8b
@@ -150,8 +150,8 @@
 	const DRAINING_KISS ; $8e (Storm Front for StormFrontUsers)
 	const BRAVE_BIRD    ; $8f
 	const FIERY_DANCE_LUMINA_CRASH_OVERDRIVE ; $90 (Lumina Crash, Overdrive, Torch Song or Chilling Water for some Pokemon)
-	const WATER_PULSE   ; $91
-	const DIZZY_PUNCH   ; $92 (Trop Kick for TropKickUsers)
+	const WATER_PULSE   ; $91 (Terrain Pulse for TerrainPulseUsers)
+	const DIZZY_PUNCH   ; $92 (Trop Kick for TropKickUsers, Dragon Rush for DragonRushUsers)
 	const POISON_FANG   ; $93
 	const STRANGE_STEAM ; $94 (Freeze Glare for FreezingGlareUsers, Shell Side Arm for ShellSideArmUsers)
 	const EXTRASENSORY  ; $95 (Steel Eater for SteelEaterUsers)
@@ -167,7 +167,7 @@
 	const BULK_UP       ; $9f (Coil for CoilUsers)
 	const OVERHEAT_LEAF_DRACO ; $a0 (Overheat; Leaf Storm for Grass, Draco Meteor for Dragon)
 	const TRI_ATTACK    ; $a1
-	const SUPER_FANG    ; $a2
+	const SUPER_FANG    ; $a2 (Solar Blade for SolarBladeUsers)
 	const SLASH         ; $a3
 	const SUBSTITUTE    ; $a4
 	const GIGA_IMPACT   ; $a5 (Hyper Drill for HyperDrillUsers)
@@ -203,7 +203,7 @@
 	const PERISH_SONG   ; $c3
 	const ICY_WIND      ; $c4
 	const POWER_GEM     ; $c5 (Fiery Wrath for FieryWrathUsers, Revelation Dance for RevelationDanceUsers)
-	const WILD_CHARGE   ; $c6
+	const WILD_CHARGE   ; $c6 (Rage Fist for RageFistUsers)
 	const POWER_WHIP_WOOD_HAMMER    ; $c7
 	const OUTRAGE       ; $c8
 	const SANDSTORM     ; $c9
@@ -214,7 +214,7 @@
 	const CEASELESS_EDGE_STONE_AXE ; $ce (Ceaseless Edge; Stone Axe or Focus Punch for some Pokemon)
 	const SWAGGER       ; $cf
 	const SHELL_SMASH   ; $d0 (Grudge for GrudgeUsers)
-	const SPARK         ; $d1
+	const SPARK         ; $d1 (Cross Poison for CrossPoisonUsers)
 	const BUG_BITE      ; $d2 (Flip Turn for FlipTurnUsers, Pluck for PluckUsers)
 	const STEEL_WING_PSYSHIELD_BASH    ; $d3
 	const MEAN_LOOK_SPIDER_WEB ; $d4 (Spider Web for the Spinarak line)
@@ -250,7 +250,7 @@
 	const CRUNCH        ; $f2
 	const MIRROR_COAT   ; $f3
 	const NASTY_PLOT    ; $f4
-	const EXTREMESPEED  ; $f5
+	const EXTREMESPEED  ; $f5 (Superpower for SuperpowerUsers)
 	const ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND ; $f6 (Silver Wind or Ominous Wind for some Pokemon)
 	const SHADOW_BALL   ; $f7
 	const FUTURE_SIGHT_METEOR_SHOWER_BOOMBURST  ; $f8
@@ -265,6 +265,10 @@ endc
 	const DISARM_VOICE  ; $fe
 	const STRUGGLE      ; $ff
 DEF NUM_ATTACKS EQU const_value - 1
+
+; givepoke special move: a chance of a random egg move, like for wild Pokémon
+; (never a real gift move, so it can share its value with Struggle)
+DEF EGG_MOVE_CHANCE EQU STRUGGLE
 ; Battle animations use the same constants as the moves up to this point
 	; These animations don't play if battle anims are disabled.
 	const_next $100
@@ -322,6 +326,7 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_METEOR_ASSAULT     ; (Gigaton Hammer move ID, Meteor Assault users)
 	const ANIM_ROCK_WRECKER       ; (Gigaton Hammer move ID, Rock Wrecker users)
 	const ANIM_BLOOD_MOON         ; (Gigaton Hammer move ID, Blood Moon users)
+	const ANIM_HYDRA_BLAST        ; (Gigaton Hammer move ID, Hydra Blast users)
 	const ANIM_BULLET_PUNCH       ; (Ice Shard move ID, Bullet Punch users)
 	const ANIM_MACH_PUNCH         ; (Shadow Sneak move ID, Mach Punch users)
 	const ANIM_HYPER_FANG         ; (Iron Head move ID, Hyper Fang users)
@@ -454,52 +459,62 @@ DEF NUM_ATTACKS EQU const_value - 1
 	const ANIM_SHELL_SIDE_ARM     ; (Strange Steam move ID, Shell Side Arm users)
 	const ANIM_TRIPLE_KICK        ; (Double Kick move ID, Triple Kick users)
 	const ANIM_CHLOROBLAST        ; (Head Smash move ID, Chloroblast users)
-	const ANIM_SOLAR_BLADE        ; (Thrash move ID, Solar Blade users)
+	const ANIM_SOLAR_BLADE        ; (Super Fang move ID, Solar Blade users)
 	const ANIM_BARB_BARRAGE       ; (Infernal Parade move ID, Barb Barrage users)
 	const ANIM_GRAV_APPLE         ; (Bonemerang move ID, Grav Apple users)
 	const ANIM_APPLE_ACID         ; (Earth Power move ID, Apple Acid users)
 	const ANIM_VOLT_TACKLE        ; (Flare Blitz move ID, Volt Tackle users)
+	const ANIM_MOUNTAIN_GALE      ; (Aqua Tail move ID, Mountain Gale users)
 	const ANIM_CHILLING_WATER     ; (Fiery Dance move ID, Chilling Water users)
 	const ANIM_VIKING_CLEAVE      ; (Rage move ID, VikingCleave users)
+	const ANIM_SACRED_SWORD       ; (Rage move ID, Sacred Sword users)
 	const ANIM_BULLET_SEED        ; (Magnitude move ID, Bullet Seed users)
 	const ANIM_SCALE_SHOT         ; (Razor Leaf move ID, Scale Shot users)
 	const ANIM_HEADLONG_RUSH      ; (Head Smash move ID, Headlong Rush users)
 	const ANIM_DRAGON_HAMMER      ; (Drill Peck move ID, Dragon Hammer users)
 	const ANIM_GRAVEL_STORM       ; (Venoshock move ID, Gravel Storm users)
 	const ANIM_PLUCK              ; (Bug Bite move ID, Pluck users)
+	const ANIM_DEFOG              ; (Minimize move ID, Defog users)
 	const ANIM_MORTAL_SPIN        ; (Wrap move ID, Mortal Spin users)
+	const ANIM_DRAGON_TAIL        ; (High Jump Kick move ID, Dragon Tail users)
+	const ANIM_CROSS_POISON       ; (Spark move ID, Cross Poison users)
+	const ANIM_SUPERPOWER         ; (Extreme Speed move ID, Superpower users)
+	const ANIM_DRAGON_RUSH        ; (Dizzy Punch move ID, Dragon Rush users)
+	const ANIM_SUPERCELL_SLAM     ; (High Jump Kick move ID, Supercell Slam users)
+	const ANIM_TERRAIN_PULSE      ; (Water Pulse move ID, Terrain Pulse users)
+	const ANIM_RAGE_FIST          ; (Wild Charge move ID, Rage Fist users)
 	const ANIM_BANEFUL_BUNKER     ; (Minimize move ID, Baneful Bunker users)
 	const ANIM_SHELL_TRAP         ; (Counter move ID, Shell Trap users)
 	const ANIM_SHELL_TRAP_SET     ; (played when the trap is set)
 	const ANIM_DAZZLED            ; ANIM_CONFUSED for a dazzled Pokemon
 
-	const ANIM_SLP                ; $10f
-	const ANIM_BRN                ; $110
-	const ANIM_PSN                ; $111
-	const ANIM_SAP                ; $112
-	const ANIM_FRZ                ; $113
-	const ANIM_PAR                ; $114
-	const ANIM_IN_LOVE            ; $115
-	const ANIM_IN_SANDSTORM       ; $116
-	const ANIM_IN_HAIL            ; $117
-	const ANIM_UNDER_CURSE        ; $118
-	const ANIM_CONFUSED           ; $119
-	const ANIM_STAT_UP            ; $11a
-	const ANIM_STAT_DOWN          ; $11b
-	const ANIM_SHARPEN            ; $11c
+	const ANIM_SLP                ; $114
+	const ANIM_BRN                ; $115
+	const ANIM_PSN                ; $116
+	const ANIM_SAP                ; $117
+	const ANIM_FRZ                ; $118
+	const ANIM_PAR                ; $119
+	const ANIM_IN_LOVE            ; $11a
+	const ANIM_IN_SANDSTORM       ; $11b
+	const ANIM_IN_HAIL            ; $11c
+	const ANIM_UNDER_CURSE        ; $11d
+	const ANIM_CONFUSED           ; $11e
+	const ANIM_STAT_UP            ; $11f
+	const ANIM_STAT_DOWN          ; $120
+	const ANIM_SHARPEN            ; $121
 
 	; These animations play no matter the battle animation settings
-	const ANIM_THROW_POKE_BALL    ; $11d
-	const ANIM_SEND_OUT_MON       ; $11e
-	const ANIM_RETURN_MON         ; $11f
-	const ANIM_GHOST_TRANSFORM    ; $120
+	const ANIM_THROW_POKE_BALL    ; $122
+	const ANIM_SEND_OUT_MON       ; $123
+	const ANIM_RETURN_MON         ; $124
+	const ANIM_GHOST_TRANSFORM    ; $125
 
 	; Generic "hit" animations
-	const ANIM_MISS               ; $121
-	const ANIM_ENEMY_DAMAGE       ; $122
-	const ANIM_PLAYER_DAMAGE      ; $123
-	const ANIM_HIT_CONFUSION      ; $124
-	const ANIM_HELD_ITEM_TRIGGER  ; $125
+	const ANIM_MISS               ; $126
+	const ANIM_ENEMY_DAMAGE       ; $127
+	const ANIM_PLAYER_DAMAGE      ; $128
+	const ANIM_HIT_CONFUSION      ; $129
+	const ANIM_HELD_ITEM_TRIGGER  ; $12a
 
 DEF ANIM_AFFECTION EQU ANIM_IN_LOVE ; just an alias for now
 DEF NUM_BATTLE_ANIMS EQU const_value - 1

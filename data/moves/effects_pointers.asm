@@ -139,7 +139,7 @@ MoveEffectsPointers:
 	dw Fly
 	dw FlareBlitz
 	dw NormalHit
-	dw NormalHit
+	dw JumpKick
 	dw SwitchHit
 	dw SuckerPunch
 	dw ToxicSpikes
@@ -205,6 +205,7 @@ MoveEffectsPointers:
 	dw ChillyReception
 	dw FairyDust
 	dw PowderDust
+	dw Defog
 	dw DoConfuse ; Dazzle
 	dw ConfuseHit ; Dazzling Gleam
 	dw Flatter
@@ -218,6 +219,9 @@ MoveEffectsPointers:
 	dw NormalHit ; EFFECT_VIKING_CLEAVE
 	dw MyceliumTrap
 	dw MortalSpin
+	dw DragonTail
+	dw Superpower
+	dw ConditionalBoostHit ; EFFECT_RAGE_FIST
 	dw Protect ; EFFECT_BANEFUL_BUNKER
 	dw ShellTrap
 	assert_table_length NUM_MOVE_EFECTS

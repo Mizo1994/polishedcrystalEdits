@@ -1,4 +1,4 @@
-; The starters offered by the three Poke Balls on the big table in Elm's Lab,
+; The starters offered by the first three Poke Balls in Elm's Lab,
 ; NUM_TYPE_STARTER_CHOICES per ball, in the order of the STARTERS_* constants.
 ; utils/gen_extra_starters.py leaves these out of the extra ball's pool.
 ; This must directly follow ExtraStarterMons, since both share one index.
@@ -28,5 +28,10 @@ TypeStarterMons:
 .End:
 	assert TypeStarterMons == ExtraStarterMons.End
 	assert TypeStarterMons.End - TypeStarterMons == 2 * NUM_TYPE_STARTER_CHOICES * NUM_STARTER_TYPES
+
+; Also offered by the fire ball, but never used by the rival or Lyra.
+BonusFireStarterMon:
+	dp FENNEKIN, PALDEAN_FORM
+.End:
 	; menu items are index + 1, and -1 ends the list
-	assert (TypeStarterMons.End - ExtraStarterMons) / 2 < 255
+	assert (BonusFireStarterMon.End - ExtraStarterMons) / 2 < 255

@@ -108,6 +108,8 @@ DEF KOWTOW_CLEAVE_POWER    EQU 85 ; Rage's slot
 DEF HYPER_DRILL_POWER      EQU 100 ; Giga Impact's slot
 DEF DARKEST_LARIAT_POWER   EQU 85 ; Rage's slot (has to be the same as Kowtow Cleave's)
 DEF VIKING_CLEAVE_POWER    EQU 100 ; Rage's slot
+DEF SACRED_SWORD_POWER     EQU 90 ; Rage's slot
+DEF RAGE_FIST_POWER        EQU 50 ; Wild Charge's slot (before any hits; see RageFistBoost)
 DEF SHACKLE_SHOT_POWER     EQU 80 ; Crabhammer's slot
 DEF MORTAL_SPIN_POWER      EQU 60 ; Wrap's slot
 DEF THROAT_CHOP_POWER      EQU 80 ; Octazooka's slot
@@ -126,19 +128,32 @@ DEF CHILLING_WATER_POWER   EQU 75 ; Fiery Dance's slot
 DEF FREEZE_DRY_POWER       EQU 70 ; Flamethrower's slot
 DEF STEEL_EATER_POWER      EQU 70 ; Extrasensory's slot
 DEF CRYSTAL_BOLT_POWER     EQU 75 ; Dream Eater's slot
+DEF CROSS_POISON_POWER     EQU 70 ; Spark's slot
+DEF SUPERPOWER_POWER       EQU 120 ; Extreme Speed's slot
+DEF SUPERCELL_SLAM_POWER   EQU 100 ; High Jump Kick's slot
+DEF DRAGON_RUSH_POWER      EQU 100 ; Dizzy Punch's slot
+DEF DRAGON_TAIL_POWER      EQU 60 ; High Jump Kick's slot
 DEF STORM_FRONT_POWER      EQU 65 ; Draining Kiss's slot
 DEF NIGHT_DAZE_POWER       EQU 85 ; Psyshock's slot
 DEF LAUGHING_GAS_POWER     EQU 60 ; Bubble Beam's slot
+DEF TERRAIN_PULSE_POWER    EQU 75 ; Water Pulse's slot
+DEF ROCK_WRECKER_POWER     EQU 150 ; Gigaton Hammer's slot (Meteor Assault too)
 DEF BLOOD_MOON_POWER       EQU 140 ; Gigaton Hammer's slot
+DEF HYDRA_BLAST_POWER      EQU 140 ; Gigaton Hammer's slot (has to be the same as Blood Moon's)
 DEF SONIC_BOOM_POWER       EQU 20 ; Dragon Rage's slot (the damage it does)
-DEF ASTONISH_POWER         EQU 30 ; Mega Drain's slot
+DEF ASTONISH_POWER         EQU 40 ; Mega Drain's slot
 DEF HEADLONG_RUSH_POWER    EQU 120 ; Head Smash's slot
 DEF POISON_TAIL_POWER      EQU 50 ; Karate Chop's slot
+DEF DEFOG_POWER            EQU 50 ; Minimize's slot
 DEF GRAVEL_STORM_POWER     EQU 70 ; Venoshock's slot
-DEF SOLAR_BLADE_POWER      EQU 125 ; Thrash's slot
+DEF SOLAR_BLADE_POWER      EQU 125 ; Super Fang's slot
 DEF GRAV_APPLE_POWER       EQU 80 ; Bonemerang's slot
+DEF MOUNTAIN_GALE_POWER    EQU 100 ; Aqua Tail's slot
 DEF APPLE_ACID_POWER       EQU 80 ; Earth Power's slot
 DEF PSYWAVE_POWER          EQU 1 ; Dragon Rage's slot (see GetPsywaveDamage)
+
+; How many hits taken make Rage Fist stronger
+DEF MAX_RAGE_FIST_HITS     EQU 6
 
 ; Chilling Water's chance to freeze, in percent. It always lowers Attack.
 DEF CHILLING_WATER_FREEZE_CHANCE EQU 30
@@ -158,6 +173,20 @@ DEF TAUNT_COUNT_MASK       EQU %00000111
 DEF GLAIVE_RUSH_F          EQU 3 ; not a count: exposed after using Glaive Rush
 DEF THROAT_CHOP_COUNT_MASK EQU %11110000
 DEF THROAT_CHOP_TURNS EQU 2 ; counts the turn it's used on
+
+; low nybble of w*DisableCount and w*EncoreCount
+DEF DISABLE_MIN_TURNS EQU 4
+DEF DISABLE_MAX_TURNS EQU 8
+DEF ENCORE_MIN_TURNS  EQU 3
+DEF ENCORE_MAX_TURNS  EQU 6
+; Added to a duration when it's set, and removed by its first tick (after the
+; target's move or at end of turn, whichever is first). Thus, the turn that the
+; status is inflicted only counts if the target still had to move.
+DEF ENCORE_DISABLE_FRESH EQU 7
+	assert DISABLE_MAX_TURNS + ENCORE_DISABLE_FRESH <= $f
+	assert ENCORE_MAX_TURNS + ENCORE_DISABLE_FRESH <= $f
+	assert DISABLE_MIN_TURNS + ENCORE_DISABLE_FRESH > DISABLE_MAX_TURNS
+	assert ENCORE_MIN_TURNS + ENCORE_DISABLE_FRESH > DISABLE_MAX_TURNS
 
 ; stat constants
 ; indexes for:
@@ -328,6 +357,9 @@ DEF ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | (1 << TOX
 ; wPlayerSubStatus1 or wEnemySubStatus1 bit flags
 	const_def
 	const SUBSTATUS_UNBURDEN
+; These share Unburden's bit, because a Pokemon only has one of the abilities at a time
+DEF SUBSTATUS_ANTICIPATED EQU SUBSTATUS_UNBURDEN ; Anticipation was used up
+DEF SUBSTATUS_SUCTION_USED EQU SUBSTATUS_UNBURDEN ; Suction Cups bound a foe already
 	const SUBSTATUS_SHACKLED ; held by Shackle Shot, even as a Ghost type
 	const SUBSTATUS_PROTECT
 	const SUBSTATUS_IDENTIFIED

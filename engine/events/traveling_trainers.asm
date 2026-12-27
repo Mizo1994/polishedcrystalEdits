@@ -1,3 +1,5 @@
+INCLUDE "data/events/traveling_trainer_rewards.asm"
+
 ; Special foreign trainers travel through the region just like the player.
 ; When the player walks through one of the spots in TravelerSpots, there is a
 ; chance that one of them walks in from just off screen, or out of the cave that
@@ -8,7 +10,7 @@ DEF TRAVELER_OBJECT EQU NUM_OBJECTS - 1 ; no map with a spot uses its last objec
 DEF TRAVELER_CHANCE EQU 25 percent
 ; Cooldowns count down once every 8 steps.
 DEF TRAVELER_MISSED_COOLDOWN    EQU 5   ; about 40 steps
-DEF TRAVELER_ENCOUNTER_COOLDOWN EQU 125 ; about 1000 steps
+DEF TRAVELER_ENCOUNTER_COOLDOWN EQU 163 ; about 1300 steps
 
 DEF TRAVELER_SPAWN_DISTANCE       EQU 5
 DEF TRAVELER_SPAWN_DISTANCE_RIGHT EQU 6 ; the screen shows one more tile there
@@ -325,13 +327,23 @@ TravelerScript:
 	callasm TravelerEncounterMusicAsm
 	opentext
 	callasm TravelerAfterAsm
-	sjumpfwd .Leave
+	callasm RollTravelerRewardAsm
+	iffalsefwd .Leave
+	promptbutton
+	writetext TravelerRewardText
+	promptbutton
+	; RollTravelerRewardAsm left the quantity in wStringBuffer2
+	verbosegiveitemvar ITEM_FROM_MEM, VAR_STRINGBUFFER2, iffalsefwd .GaveReward
+.GaveReward:
+	closetext
+	sjumpfwd .WalkAway
 
 .Refused:
 	writetext TravelerRefusedText
 .Leave:
 	waitbutton
 	closetext
+.WalkAway:
 	setlasttalked TRAVELER_OBJECT
 	callasm TravelerLeaveMovementAsm
 	applymovementlasttalked wMovementBuffer
@@ -341,6 +353,48 @@ TravelerScript:
 	callasm RemoveTravelerAsm
 	playmapmusic
 	end
+
+RollTravelerRewardAsm:
+; 50% chance to pick an entry from TravelerRewards after beating a trainer.
+; Returns the item in hScriptVar (0 if none) and its quantity in wStringBuffer2.
+	xor a
+	ldh [hScriptVar], a
+
+	assert WIN == 0
+	ld a, [wBattleResult]
+	and a
+	ret nz
+
+	call Random
+	add a
+	ret c
+
+	ld a, TRAVELER_REWARDS_TOTAL
+	call RandomRange
+	ld hl, TravelerRewards
+	ld bc, TRAVELER_REWARD_LENGTH
+.loop
+	sub [hl]
+	jr c, .got_entry
+	add hl, bc
+	jr .loop
+
+.got_entry
+	inc hl
+	ld a, [hli]
+	ldh [hScriptVar], a
+	ld a, [hli] ; minimum quantity
+	ld b, a
+	ld a, [hl] ; range size
+	call RandomRange
+	add b
+	ld [wStringBuffer2], a
+	ret
+
+TravelerRewardText:
+	text "That was a great"
+	line "battle! Take this!"
+	done
 
 TravelerCaveSoundAsm:
 ; Caves sound the same both ways, see Script_warpsound.
@@ -356,10 +410,7 @@ TravelerEncounterMusicAsm:
 	xor a
 	ld [wMusicFade], a
 	call MaxVolume
-	ld de, TRAVELER_MUSIC
-	call GetTravelerEntryMember
-	ld e, [hl]
-	ld d, 0
+	ld e, MUSIC_JESSIE_JAMES_ENCOUNTER
 	jmp PlayMusic
 
 TravelerLeaveMovementAsm:
@@ -402,6 +453,34 @@ RestoreMapScriptsBankAsm:
 	ld [wMapScriptsBank], a
 	ret
 
+IsTravelerBattle::
+; Returns carry if the opponent is a travelling trainer with one of their
+; travelling parties, not the same trainer met elsewhere.
+	ld a, [wInBattleTowerBattle]
+	and a
+	ret nz
+	ld a, [wOtherTrainerClass]
+	ld hl, Travelers
+	ld de, TRAVELER_ENTRY_SIZE
+	ld b, NUM_TRAVELERS
+.loop
+	cp [hl]
+	jr z, .found
+	add hl, de
+	dec b
+	jr nz, .loop
+	and a
+	ret
+
+.found
+	; the travelling parties are the last ones of their class
+	ld de, TRAVELER_PARTY
+	add hl, de
+	ld a, [wOtherTrainerID]
+	cp [hl]
+	ccf
+	ret
+
 GetTravelerEntry:
 ; returns hl = the current trainer's entry in Travelers
 	ld a, [wTraveler]
@@ -418,8 +497,84 @@ GetTravelerEntryMember:
 	add hl, de
 	ret
 
+RollTravelerTeams:
+; Called for New Game and New Game+.
+	ld hl, wTravelerTeamRolls
+	assert NUM_TRAVELERS == 4 * 4 ; 4 bytes with 4 rolls each
+	assert NUM_TRAVELER_TEAMS == %11
+	ld b, 4
+.byte
+	ld c, 4
+	ld d, 0
+.roll
+	push hl
+	push de
+	push bc
+	ld a, NUM_TRAVELER_TEAMS
+	call RandomRange
+	pop bc
+	pop de
+	pop hl
+	inc a
+	sla d
+	sla d
+	or d
+	ld d, a
+	dec c
+	jr nz, .roll
+	ld [hli], a
+	dec b
+	jr nz, .byte
+	ret
+
+GetTravelerTeam:
+; returns a = which of their NUM_TRAVELER_TEAMS teams the current trainer uses
+	ld a, [wTraveler]
+	ld b, a
+	and %11
+	ld c, a
+	ld a, b
+	srl a
+	srl a
+	add LOW(wTravelerTeamRolls)
+	ld l, a
+	adc HIGH(wTravelerTeamRolls)
+	sub l
+	ld h, a
+	ld a, [hl]
+	inc c
+	jr .handle_loop
+.loop
+	rrca
+	rrca
+.handle_loop
+	dec c
+	jr nz, .loop
+	and %11
+	jr z, .not_rolled
+	dec a
+	ret
+.not_rolled
+	; a save from before the rolls existed
+	call RollTravelerTeams
+	jr GetTravelerTeam
+
+GetTravelerPartyStage:
+; returns a = which of the NUM_TRAVELER_STAGES stages the trainers' teams are at
+	eventflagcheck EVENT_BEAT_ELITE_FOUR
+	ld a, NUM_TRAVELER_STAGES - 1
+	ret nz
+	call CountTravelerBadges
+	; 1-2, 3-4, 5-6 or 7-8 badges
+	dec a
+	srl a
+	cp NUM_TRAVELER_STAGES - 1
+	ret c
+	ld a, NUM_TRAVELER_STAGES - 2
+	ret
+
 GetTravelerStage:
-; returns a = how far the trainers' own journeys are
+; returns a = how far the trainers' own journeys are, for their greetings
 	eventflagcheck EVENT_BEAT_ELITE_FOUR
 	ld a, 3
 	ret nz
@@ -465,12 +620,22 @@ LoadTravelerAsm:
 
 	ld a, (1 << 7) | 1
 	ld [wBattleScriptFlags], a
-	call GetTravelerStage
-	add TRAVELER_PARTIES
-	ld e, a
-	ld d, 0
+	; party id = first id + team * NUM_TRAVELER_STAGES + stage
+	call GetTravelerTeam
+	assert NUM_TRAVELER_STAGES == 5
+	ld b, a
+	add a
+	add a
+	add b
+	push af
+	call GetTravelerPartyStage
+	pop bc
+	add b
+	push af
+	ld de, TRAVELER_PARTY
 	call GetTravelerEntryMember
-	ld a, [hl]
+	pop af
+	add [hl]
 	ld [wOtherTrainerID], a
 	call GetTravelerEntry
 	assert TRAVELER_CLASS == 0

@@ -64,11 +64,13 @@ HiddenGrottoHiddenItemScript:
 HiddenGrottoItemScript:
 	special GetHiddenGrottoContents
 	getitemname USE_SCRIPT_VAR, STRING_BUFFER_4
-	giveitem ITEM_FROM_MEM, iffalsefwd .PackFull
+	callasm GiveHiddenGrottoItem
+	pluralize wStringBuffer4
+	iffalsefwd .PackFull
 	disappear HIDDENTREEGROTTO_ITEM
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_3
 	opentext
-	writetext .ItemText
+	scall .WriteItemText
 	special ShowItemIcon
 	playsound SFX_ITEM
 	pause 60
@@ -79,10 +81,29 @@ HiddenGrottoItemScript:
 
 .PackFull:
 	opentext
-	writetext .ItemText
+	scall .WriteItemText
 	waitbutton
 	pocketisfull
 	endtext
+
+.WriteItemText:
+	readmem wItemQuantityChangeBuffer
+	ifequalfwd 1, .one_item
+	writetext .MultipleItemsText
+	end
+
+.one_item
+	writetext .ItemText
+	end
+
+.MultipleItemsText:
+	text "<PLAYER> found"
+	line ""
+	text_decimal wItemQuantityChangeBuffer, 1, 1
+	text " "
+	text_ram wStringBuffer4
+	text "!"
+	done
 
 .ItemText:
 	text "<PLAYER> found"

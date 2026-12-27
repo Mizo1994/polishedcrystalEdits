@@ -563,8 +563,8 @@ LinusPic: INCBIN "gfx/trainers/linus.2bpp.lzp"
 SECTION "MagnusPic", ROMX
 MagnusPic: INCBIN "gfx/trainers/magnus.2bpp.lzp"
 
-SECTION "HikariPic", ROMX
-HikariPic: INCBIN "gfx/trainers/hikari.2bpp.lzp"
+SECTION "TwintailsPic", ROMX
+TwintailsPic: INCBIN "gfx/trainers/twintails.2bpp.lzp"
 
 SECTION "ModelBoy1Pic", ROMX
 ModelBoy1Pic: INCBIN "gfx/trainers/model_boy1.2bpp.lzp"
@@ -614,8 +614,8 @@ ModelGirl8Pic: INCBIN "gfx/trainers/model_girl8.2bpp.lzp"
 SECTION "ModelBoy8Pic", ROMX
 ModelBoy8Pic: INCBIN "gfx/trainers/model_boy8.2bpp.lzp"
 
-SECTION "ModelBoy9Pic", ROMX
-ModelBoy9Pic: INCBIN "gfx/trainers/model_boy9.2bpp.lzp"
+SECTION "ModelGirl10Pic", ROMX
+ModelGirl10Pic: INCBIN "gfx/trainers/model_girl10.2bpp.lzp"
 
 SECTION "ModelGirl9Pic", ROMX
 ModelGirl9Pic: INCBIN "gfx/trainers/model_girl9.2bpp.lzp"

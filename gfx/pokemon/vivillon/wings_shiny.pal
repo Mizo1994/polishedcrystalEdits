@@ -1,0 +1,6 @@
+; the default shiny wings are light pink
+	RGB 15, 25, 30 ; light blue
+	RGB 19, 28, 15 ; light green
+	RGB 30, 28, 14 ; light yellow
+	RGB 30, 21, 13 ; peach
+	RGB 25, 18, 30 ; lilac

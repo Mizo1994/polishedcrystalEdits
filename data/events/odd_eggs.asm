@@ -1,18 +1,21 @@
-DEF NUM_ODD_EGGS EQU 10
+DEF NUM_ODD_EGGS EQU 12
 DEF ODD_EGG_LENGTH EQU 10
 
 OddEggProbabilities:
 	table_width 1
-	db 10
-	db 24
-	db 38
-	db 48
-	db 60
-	db 72
-	db 84
-	db 91
-	db 93
-	db 100
+	; cumulative, out of 100
+	db 8   ;  8% PICHU
+	db 19  ; 11% CLEFFA
+	db 30  ; 11% IGGLYBUFF
+	db 38  ;  8% TYROGUE
+	db 48  ; 10% SMOOCHUM
+	db 58  ; 10% ELEKID
+	db 68  ; 10% MAGBY
+	db 74  ;  6% MIME_JR_
+	db 76  ;  2% HAPPINY
+	db 82  ;  6% MUNCHLAX
+	db 91  ;  9% RIOLU
+	db 100 ;  9% TOXEL
 	assert_table_length NUM_ODD_EGGS
 
 OddEggs:
@@ -64,6 +67,16 @@ OddEggs:
 
 	dp MUNCHLAX, IS_EGG_MASK | PLAIN_FORM
 	db SUPERSONIC_CONFUSE_RAY_SWEET_KISS, METRO_TRANSFORM, TACKLE_SCRATCH, DIZZY_PUNCH
+	db $BB, $BB, $BB ; DVs
+	db SHINY_MASK | HIDDEN_ABILITY | QUIRKY ; Personality
+
+	dp RIOLU, IS_EGG_MASK | PLAIN_FORM
+	db ENDURE, QUICK_ATTACK, DIZZY_PUNCH, NO_MOVE
+	db $BB, $BB, $BB ; DVs
+	db SHINY_MASK | HIDDEN_ABILITY | QUIRKY ; Personality
+
+	dp TOXEL, IS_EGG_MASK | PLAIN_FORM
+	db ACID, LEER, DIZZY_PUNCH, NO_MOVE
 	db $BB, $BB, $BB ; DVs
 	db SHINY_MASK | HIDDEN_ABILITY | QUIRKY ; Personality
 

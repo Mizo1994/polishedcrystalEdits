@@ -243,7 +243,12 @@ MACRO anim_clearsprites
 	db anim_clearsprites_command
 ENDM
 
-	const_skip ; f5
+	const anim_jumpifenemy_command ; f5
+MACRO anim_jumpifenemy
+	db anim_jumpifenemy_command
+	assert -128 <= (\1) - @ && (\1) - @ < 128, "\1 is too far"
+	dr \1 ; address
+ENDM
 
 	const_skip ; f6
 

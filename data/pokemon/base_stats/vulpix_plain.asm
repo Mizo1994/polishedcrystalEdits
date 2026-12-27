@@ -10,7 +10,7 @@
 if DEF(FAITHFUL)
 	abilities_for VULPIX, FLASH_FIRE, FLASH_FIRE, DROUGHT
 else
-	abilities_for VULPIX, FLASH_FIRE, FOREWARN, DROUGHT
+	abilities_for VULPIX, FLASH_FIRE, CUTE_CHARM, DROUGHT
 endc
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups

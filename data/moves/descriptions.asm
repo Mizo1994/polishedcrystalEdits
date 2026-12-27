@@ -330,27 +330,27 @@ DrainKissDescription:
 
 DoubleSlapDescription:
 	text "Repeatedly slaps"
-	next "2-6 times."
+	next "2-5 times."
 	done
 
 FuryStrikesDescription:
 	text "Strikes the foe"
-	next "2-6 times."
+	next "2-5 times."
 	done
 
 TailSlapDescription:
 	text "Slaps with a tail"
-	next "2-6 times."
+	next "2-5 times."
 	done
 
 PinMissileDescription:
 	text "Fires pins that"
-	next "strike 2-6 times."
+	next "strike 2-5 times."
 	done
 
 IcicleSpearDescription:
 	text "Fires icicles to"
-	next "hit 2-6 times."
+	next "hit 2-5 times."
 	done
 
 AirCutterDescription:
@@ -360,22 +360,22 @@ AirCutterDescription:
 
 WaterShurikenDescription:
 	text "Strikes first, and"
-	next "hits 2-6 times."
+	next "hits 2-5 times."
 	done
 
 BulletSeedDescription:
 	text "Shoots seeds that"
-	next "strike 2-6 times."
+	next "strike 2-5 times."
 	done
 
 ScaleShotDescription:
-	text "Hits 2-6 times. Ups"
+	text "Hits 2-5 times. Ups"
 	next "Speed, cuts Def."
 	done
 
 RockBlastDescription:
 	text "Hurls boulders to"
-	next "hit 2-6 times."
+	next "hit 2-5 times."
 	done
 
 DoubleEdgeDescription:
@@ -488,13 +488,18 @@ StrengthDescription:
 	done
 
 RageDescription:
-	text "May raise one of"
-	next "the user's stats."
+	text "Raises one of the"
+	next "user's stats."
 	done
 
 CloseCombatDescription:
 	text "Lowers the user's"
 	next "Def and Sp.Def."
+	done
+
+SuperpowerDescription:
+	text "Lowers the user's"
+	next "Attack and Def."
 	done
 
 GlaiveRushDescription:
@@ -620,6 +625,11 @@ SonicboomDescription:
 PsywaveDescription:
 	text "Damage varies with"
 	next "the user's level."
+	done
+
+CrossPoisonDescription:
+	text "Often a critical"
+	next "hit. May poison."
 	done
 
 PsychicFangsDescription:
@@ -1160,7 +1170,7 @@ GigatonHammerDescription:
 
 MeteorAssaultDescription:
 	text "A meteoric leek"
-	next "charge. No repeats."
+	next "charge. Must rest."
 	done
 
 AccelerockDescription:
@@ -1170,12 +1180,17 @@ AccelerockDescription:
 
 RockWreckerDescription:
 	text "Hurls a huge rock."
-	next "No repeats."
+	next "Must rest after."
 	done
 
 VikingCleaveDescription:
 	text "Can't miss. Ignores"
 	next "foe's stat changes."
+	done
+
+HydraBlastDescription:
+	text "Three heads blast"
+	next "as one. Must rest."
 	done
 
 BloodMoonDescription:
@@ -1325,6 +1340,16 @@ DarkestLariatDescription:
 	next "stat changes."
 	done
 
+SacredSwordDescription:
+	text "A holy slash. Skips"
+	next "foe's stat changes."
+	done
+
+RageFistDescription:
+	text "Gets stronger each"
+	next "time user was hit."
+	done
+
 FlowerTrickDescription:
 	text "Never misses and"
 	next "always crits."
@@ -1382,6 +1407,11 @@ AquaTailDescription:
 	next "wave in a storm."
 	done
 
+MountainGaleDescription:
+	text "Hurls an iceberg."
+	next "May cause flinching"
+	done
+
 MetronomeDescription:
 	text "Draws on the moves"
 	next "of other #mon."
@@ -1395,6 +1425,16 @@ SkillSwapDescription:
 HiJumpKickDescription:
 	text "May miss and hurt"
 	next "the user."
+	done
+
+SupercellSlamDescription:
+	text "An electric slam."
+	next "Hurts if it misses."
+	done
+
+DragonTailDescription:
+	text "Goes last. Knocks"
+	next "the foe away."
 	done
 
 DreamEaterDescription:
@@ -1629,7 +1669,7 @@ BatonPassDescription:
 
 EncoreDescription:
 	text "Makes the foe re-"
-	next "peat 2-6 times."
+	next "peat 3-6 times."
 	done
 
 PursuitDescription:
@@ -1822,6 +1862,11 @@ ThunderKickDescription:
 	next "Lowers Defense."
 	done
 
+DragonRushDescription:
+	text "A menacing tackle."
+	next "May cause flinch."
+	done
+
 TropKickDescription:
 	text "A tropical kick."
 	next "Lowers Attack."
@@ -1930,6 +1975,11 @@ PowderDustDescription:
 	next "explode this turn."
 	done
 
+DefogDescription:
+	text "Lowers evasion and"
+	next "clears hazards."
+	done
+
 FairyDustDescription:
 	text "Random status on"
 	next "foe. Switches out."
@@ -1988,6 +2038,11 @@ StormFrontDescription:
 LaughingGasDescription:
 	text "Lowers the foe's"
 	next "Attack & Sp.Atk."
+	done
+
+TerrainPulseDescription:
+	text "Beats Fire. Skips"
+	next "foe's stat changes."
 	done
 
 GrudgeDescription:

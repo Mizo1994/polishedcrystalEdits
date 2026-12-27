@@ -1,3 +1,6 @@
+BattleCommand_defog:
+	farjp _BattleCommand_defog
+
 BattleCommand_clearhazards:
 	ld a, BATTLE_VARS_SUBSTATUS4
 	call GetBattleVarAddr
@@ -7,50 +10,13 @@ BattleCommand_clearhazards:
 	ld hl, ShedLeechSeedText
 	call StdBattleTextbox
 .not_leeched
+	farcall ClearUserHazards
 	ldh a, [hBattleTurn]
 	and a
-	ld hl, wPlayerHazards
 	ld de, wPlayerWrapCount
-	jr z, .got_screens_wrap
-	ld hl, wEnemyHazards
+	jr z, .got_wrap
 	ld de, wEnemyWrapCount
-.got_screens_wrap
-	push de
-	push hl
-	farcall ClearStealthRock
-	farcall ClearMyceliumTrap
-	pop hl
-	ld a, [hl]
-	and HAZARDS_SPIKES
-	jr z, .no_spikes
-	cpl
-	and [hl]
-	ld [hl], a
-	push hl
-	ld hl, BlewSpikesText
-	call StdBattleTextbox
-	pop hl
-.no_spikes
-	ld a, [hl]
-	and HAZARDS_TOXIC_SPIKES
-	jr z, .no_toxic_spikes
-	cpl
-	and [hl]
-	ld [hl], a
-	push hl
-	ld hl, BlewToxicSpikesText
-	call StdBattleTextbox
-	pop hl
-.no_toxic_spikes
-	ld a, [hl]
-	and HAZARDS_STICKY_WEB
-	jr z, .no_sticky_web
-	xor [hl] ; leaves Dragon Cheer up
-	ld [hl], a
-	ld hl, BlewStickyWebText
-	call StdBattleTextbox
-.no_sticky_web
-	pop de
+.got_wrap
 	ld a, [de]
 	and a
 	ret z

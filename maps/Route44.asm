@@ -295,20 +295,20 @@ FisherWilton1Script:
 	scall Route44GiftM
 	checkevent EVENT_WILTON_HAS_ULTRA_BALL
 	iftruefwd .UltraBall
-	checkevent EVENT_WILTON_HAS_GREAT_BALL
-	iftruefwd .GreatBall
-	checkevent EVENT_WILTON_HAS_POKE_BALL
-	iftruefwd .PokeBall
+	checkevent EVENT_WILTON_HAS_QUICK_BALL
+	iftruefwd .QuickBall
+	checkevent EVENT_WILTON_HAS_DREAM_BALL
+	iftruefwd .DreamBall
 .UltraBall:
-	verbosegiveitem ULTRA_BALL, iffalsefwd .Route44PackFullM
+	verbosegiveitems ULTRA_BALL, 5, iffalsefwd .Route44PackFullM
 	sjumpfwd .ItemReceived
 
-.GreatBall:
-	verbosegiveitem GREAT_BALL, iffalsefwd .Route44PackFullM
+.QuickBall:
+	verbosegiveitems QUICK_BALL, 5, iffalsefwd .Route44PackFullM
 	sjumpfwd .ItemReceived
 
-.PokeBall:
-	verbosegiveitem POKE_BALL, iffalsefwd .Route44PackFullM
+.DreamBall:
+	verbosegiveitems DREAM_BALL, 5, iffalsefwd .Route44PackFullM
 .ItemReceived:
 	clearflag ENGINE_WILTON_HAS_ITEM
 	sjump Route44NumberAcceptedM

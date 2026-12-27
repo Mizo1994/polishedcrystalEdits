@@ -142,6 +142,7 @@ BattleAnim2_MeteorAssault:
 	anim_obj ANIM_OBJ_METEOR_STAR, 8, 80, $4
 	anim_wait 12
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $2, $0
+	; the stars never leave, so more of them here would take the blows' object slots
 .loop
 	anim_sound 0, 1, SFX_KARATE_CHOP
 	anim_obj ANIM_OBJ_PUNCH, 148, 56, $0
@@ -153,7 +154,6 @@ BattleAnim2_MeteorAssault:
 	anim_wait 1
 	anim_obj ANIM_OBJ_HIT_YFIX, 122, 34, $0
 	anim_wait 2
-	anim_obj ANIM_OBJ_METEOR_STAR, 8, 40, $a
 	anim_sound 0, 1, SFX_KARATE_CHOP
 	anim_obj ANIM_OBJ_PUNCH, 132, 64, $0
 	anim_wait 1
@@ -164,7 +164,6 @@ BattleAnim2_MeteorAssault:
 	anim_wait 1
 	anim_obj ANIM_OBJ_HIT_YFIX, 140, 42, $0
 	anim_wait 2
-	anim_obj ANIM_OBJ_METEOR_STAR, 8, 72, $e
 	anim_sound 0, 1, SFX_KARATE_CHOP
 	anim_obj ANIM_OBJ_PUNCH, 114, 52, $0
 	anim_wait 1
@@ -950,7 +949,8 @@ BattleAnim2_SpiderWeb:
 	anim_ret
 
 BattleAnim2_StickyWeb:
-	; String Shot first, then six web hits land on the target (Close Combat style)
+	; String Shot first, then six webs land on the target, two at a time
+	; (a web is 16 sprites, so OAM only has room for two of them)
 	anim_1gfx ANIM_GFX_WEB
 	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
 	anim_sound 6, 2, SFX_MENU
@@ -971,18 +971,22 @@ BattleAnim2_StickyWeb:
 	anim_sound 0, 1, SFX_MENU
 	anim_obj ANIM_OBJ_STRING_SHOT, -16, 4,   7, 0, $2
 	anim_wait 40
+	; the strings make way for the webs
+	anim_clearobjs
 	anim_sound 0, 1, SFX_SPIDER_WEB
 	anim_obj ANIM_OBJ_SPIDER_WEB_YFIX, 148, 56, $0
 	anim_wait 5
 	anim_sound 0, 1, SFX_SPIDER_WEB
 	anim_obj ANIM_OBJ_SPIDER_WEB_YFIX, 122, 34, $0
 	anim_wait 5
+	anim_clearobjs
 	anim_sound 0, 1, SFX_SPIDER_WEB
 	anim_obj ANIM_OBJ_SPIDER_WEB_YFIX, 132, 64, $0
 	anim_wait 5
 	anim_sound 0, 1, SFX_SPIDER_WEB
 	anim_obj ANIM_OBJ_SPIDER_WEB_YFIX, 140, 42, $0
 	anim_wait 5
+	anim_clearobjs
 	anim_sound 0, 1, SFX_SPIDER_WEB
 	anim_obj ANIM_OBJ_SPIDER_WEB_YFIX, 114, 52, $0
 	anim_wait 5
@@ -2081,7 +2085,7 @@ BattleAnim2_HighHorsepower:
 	; the stomp kick comes down from above onto the target
 	anim_sound 0, 1, SFX_STOMP
 	anim_obj ANIM_OBJ_KICK, 136, 8, $0
-	anim_setobj $1, $1
+	anim_setobj 10, $1 ; the streaks were objects 1-9
 	anim_wait 10
 	; one huge impact
 	anim_sound 0, 1, SFX_MEGA_KICK
@@ -2323,7 +2327,9 @@ BattleAnim2_WaveCrash:
 	anim_wait 16
 	anim_incbgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING
 	anim_wait 1
-	; the charge
+	; the charge (the bubbles go first: they fill every object slot, and the
+	; user's sprite needs two to move)
+	anim_clearobjs
 	anim_bgeffect ANIM_BG_BATTLEROBJ_1ROW, $0, $0, $0
 	anim_bgeffect ANIM_BG_TACKLE, $0, $1, $0
 	anim_wait 8
@@ -2338,7 +2344,7 @@ BattleAnim2_WaveCrash:
 	anim_obj ANIM_OBJ_SURF,  11, 0,  13, 0, $88
 	anim_sound 0, 1, SFX_SURF
 	anim_wait 56
-	anim_incobj 1
+	anim_incobj 12 ; the wave, after ten bubbles and the user's sprite
 	anim_wait 28
 	anim_incbgeffect ANIM_BG_SURF
 	anim_wait 1
@@ -2712,11 +2718,12 @@ BattleAnim2_MysticFire:
 	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $20
 	anim_obj ANIM_OBJ_SACRED_FIRE, 132, 68, $30
 	anim_wait 8
-	anim_loop 3, .loop
+	anim_loop 2, .loop
+	; eight flames and the two burn marks fill all ten object slots
 	anim_sound 0, 1, SFX_EMBER
 	anim_obj ANIM_OBJ_BURNED, 116, 52, $10
 	anim_obj ANIM_OBJ_BURNED, 148, 52, $90
-	anim_wait 32
+	anim_wait 40
 	anim_incbgeffect ANIM_BG_PSYCHIC
 	anim_wait 16
 	anim_clearobjs
@@ -3033,7 +3040,12 @@ BattleAnim2_SpiritBreak:
 	anim_sound 0, 1, SFX_MEGA_PUNCH
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
 	anim_wait 8
-	anim_call BattleAnim2_ShowMon_0
+	; ShowMon with object 4, since the ones before took the lower numbers
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
+	anim_wait 5
+	anim_incobj 4
+	anim_wait 1
 	anim_sound 0, 1, SFX_SHINE
 .loop
 	anim_obj ANIM_OBJ_STAR_BURST, 136, 52, $28
@@ -3126,7 +3138,12 @@ BattleAnim2_Covet:
 	anim_sound 0, 1, SFX_THIEF
 	anim_obj ANIM_OBJ_HIT_YFIX, 128, 48, $0
 	anim_wait 16
-	anim_call BattleAnim2_ShowMon_0
+	; ShowMon with object 3, since the ones before took the lower numbers
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
+	anim_wait 5
+	anim_incobj 3
+	anim_wait 1
 	anim_wait 1
 	anim_1gfx ANIM_GFX_STATUS
 	anim_sound 0, 1, SFX_THIEF_2
@@ -3631,7 +3648,7 @@ BattleAnim2_BuzzyBuzz:
 	anim_obj ANIM_OBJ_THUNDER_WAVE, 136, 52, $0
 	anim_wait 20
 	anim_bgp $1b
-	anim_incobj 3
+	anim_incobj 10 ; the thunder wave, after the circle and eight waves
 	anim_wait 64
 	anim_bgp $e4
 	anim_ret
@@ -4001,7 +4018,12 @@ BattleAnim2_Coaching:
 	anim_call BattleAnim2_NoRetreatFocus
 	anim_wait 8
 	anim_incbgeffect ANIM_BG_FADE_MON_TO_LIGHT
-	anim_call BattleAnim2_ShowMon_0
+	; ShowMon with object 3, since the ones before took the lower numbers
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $0, $0
+	anim_wait 5
+	anim_incobj 3
+	anim_wait 1
 	anim_cry $0
 .shout
 	anim_obj ANIM_OBJ_SOUND, 64, 76, $0
@@ -5307,7 +5329,12 @@ BattleAnim2_MagnetRise:
 	anim_call .Streaks
 	anim_wait 23
 	anim_incbgeffect ANIM_BG_FLOAT_MON
-	anim_call BattleAnim2_ShowMon_1
+	; ShowMon with object 9, since the ones before took the lower numbers
+	anim_wait 1
+	anim_bgeffect ANIM_BG_SHOW_MON, $0, $1, $0
+	anim_wait 4
+	anim_incobj 9
+	anim_wait 1
 	anim_ret
 
 .Streaks:

@@ -24,7 +24,17 @@ sGameDataEnd::
 
 sOptions3:: db
 
-	ds 347 ; unused
+; Pokedb entries kept by New Game+, which GetStorageMon reads as level 1.
+; Only valid if wKeptBoxMonsValid is set, since older saves have garbage here.
+sKeptBoxMons::
+sKeptBoxMons1:: flag_array MONDB_ENTRIES
+sKeptBoxMons2:: flag_array MONDB_ENTRIES
+sKeptBoxMonsEnd::
+
+; Goes with the backup boxes.
+sBackupKeptBoxMons:: ds sKeptBoxMonsEnd - sKeptBoxMons
+
+	ds 347 - (sKeptBoxMonsEnd - sKeptBoxMons) * 2 ; unused
 
 sSRAMAccessCount:: db
 

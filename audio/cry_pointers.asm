@@ -117,4 +117,7 @@ Cries:
 	dba Cry_Whimsicott
 	dba Cry_Poochyena
 	dba Cry_Mightyena
+	dba Cry_Petilil
+	dba Cry_Lilligant
+	dba Cry_Lilligant_Hisuian
 	assert_table_length NUM_CRIES

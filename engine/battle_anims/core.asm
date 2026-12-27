@@ -103,6 +103,10 @@ BattleAnimOAMUpdate:
 	ld e, a
 	ld d, HIGH(wShadowOAM)
 .loop
+	; OAM is full: the rest of this object's sprites don't fit this frame
+	ld a, e
+	cp LOW(wShadowOAMEnd)
+	jr nc, .exit_set_carry
 	ld a, [wBattleAnimTempYCoord]
 	ld b, a
 	ld a, [wBattleAnimTempYOffset]
@@ -166,8 +170,6 @@ BattleAnimOAMUpdate:
 	inc de
 	ld a, e
 	ld [wBattleAnimOAMPointerLo], a
-	cp $a0
-	jr nc, .exit_set_carry
 	dec c
 	jr nz, .loop
 	pop bc

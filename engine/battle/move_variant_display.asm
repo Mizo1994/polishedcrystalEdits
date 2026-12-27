@@ -107,7 +107,7 @@ GetTempMonMovePower::
 	dec c
 	jr nz, .next
 	cp DOUBLE_SLAP_PIN_MISSILE
-	jr z, .double_slap
+	jp z, .double_slap
 	cp HEAD_SMASH
 	jp z, .head_smash
 	cp DRAGON_RAGE
@@ -119,7 +119,7 @@ GetTempMonMovePower::
 	cp EXTRASENSORY
 	jr z, .extrasensory
 	cp HYDRO_PUMP_ARMOR_CANNON
-	jr z, .hydro_pump
+	jp z, .hydro_pump
 	cp PETAL_DANCE_AEROBLAST
 	jp z, .petal_dance
 	cp CRABHAMMER_SHADOW_BONE_AQUA_CUTTER
@@ -127,15 +127,21 @@ GetTempMonMovePower::
 	cp DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL
 	jp z, .drill_peck
 	cp OCTAZOOKA_MIRROR_SHOT
-	jr z, .octazooka
+	jp z, .octazooka
 	cp GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
-	jr z, .gigaton_power
+	jp z, .gigaton_power
 	cp RAGE
-	jr z, .rage
+	jp z, .rage
 	cp BUG_BITE
-	jr z, .bug_bite
+	jp z, .bug_bite
+	cp DIZZY_PUNCH
+	jp z, .dizzy_punch
+	cp HI_JUMP_KICK
+	jp z, .hi_jump_kick
+	cp MINIMIZE
+	jp z, .minimize
 	cp MYSTIC_FIRE
-	jr z, .mystic_fire
+	jp z, .mystic_fire
 	cp FIERY_DANCE_LUMINA_CRASH_OVERDRIVE
 	jp z, .fiery_dance
 	cp CEASELESS_EDGE_STONE_AXE
@@ -168,22 +174,22 @@ GetTempMonMovePower::
 	ld a, d
 	and a ; cp NORMAL ; Pin Missile is as strong as Double Slap
 	ld b, TAIL_SLAP_POWER
-	jr z, .variant
-	jr .base
+	jp z, .variant
+	jp .base
 .extrasensory
 	ld a, d
 	cp POISON ; Glitzy Glow is as strong as Extrasensory
 	ld b, STEEL_EATER_POWER
-	jr z, .variant
-	jr .base
+	jp z, .variant
+	jp .base
 .hydro_pump
 	ld a, d
 	cp PSYCHIC ; Armor Cannon is as strong as Hydro Pump
 	ld b, EERIE_SPELL_POWER
-	jr z, .variant
+	jp z, .variant
 	cp DRAGON
 	ld b, CLANGING_SCALES_POWER
-	jr z, .variant
+	jp z, .variant
 	jr .base
 .octazooka
 	ld a, d
@@ -193,10 +199,27 @@ GetTempMonMovePower::
 	jr .base
 .gigaton_power
 	ld a, d
-	and a ; cp NORMAL ; the other variants are as strong as Gigaton Hammer
+	assert BLOOD_MOON_POWER == HYDRA_BLAST_POWER
 	ld b, BLOOD_MOON_POWER
+	and a ; cp NORMAL
+	jr z, .variant
+	cp DRAGON
+	jr z, .variant
+	ld b, ROCK_WRECKER_POWER ; Meteor Assault is as strong
+	jr .variant
+.dizzy_punch
+	ld a, d
+	cp DRAGON ; Trop Kick is as strong as Dizzy Punch
+	ld b, DRAGON_RUSH_POWER
 	jr z, .variant
 	jr .base
+.hi_jump_kick
+	ld a, d
+	cp ELECTRIC
+	ld b, SUPERCELL_SLAM_POWER
+	jr z, .variant
+	ld b, DRAGON_TAIL_POWER
+	jr .variant
 .bug_bite
 	ld a, d
 	cp WATER ; Pluck is as strong as Bug Bite
@@ -207,6 +230,9 @@ GetTempMonMovePower::
 	ld a, d
 	cp STEEL
 	ld b, VIKING_CLEAVE_POWER
+	jr z, .variant
+	cp FIGHTING
+	ld b, SACRED_SWORD_POWER
 	jr z, .variant
 	assert KOWTOW_CLEAVE_POWER == DARKEST_LARIAT_POWER
 	ld b, KOWTOW_CLEAVE_POWER
@@ -258,6 +284,13 @@ GetTempMonMovePower::
 	pop hl
 	ret
 
+.minimize
+	ld a, d
+	cp FLYING ; Baneful Bunker does no damage, like Minimize
+	ld b, DEFOG_POWER
+	jr z, .variant
+	jr .base
+
 .VariantPowers:
 ; move, power of its variant
 	db FAKE_OUT, FIRST_IMPRESSION_POWER
@@ -269,12 +302,17 @@ GetTempMonMovePower::
 	db ACID, AIR_CUTTER_POWER
 	db PSYSHOCK, NIGHT_DAZE_POWER
 	db DRAINING_KISS, STORM_FRONT_POWER
+	db SPARK, CROSS_POISON_POWER
+	db EXTREMESPEED, SUPERPOWER_POWER
 	db BUBBLE_BEAM, LAUGHING_GAS_POWER
+	db WATER_PULSE, TERRAIN_PULSE_POWER
+	db WILD_CHARGE, RAGE_FIST_POWER
 	db MOONBLAST, BOIL_POWER
 	db FLAMETHROWER, FREEZE_DRY_POWER
 	db DREAM_EATER, CRYSTAL_BOLT_POWER
 	db EARTH_POWER, APPLE_ACID_POWER
-	db THRASH, SOLAR_BLADE_POWER
+	db AQUA_TAIL, MOUNTAIN_GALE_POWER
+	db SUPER_FANG, SOLAR_BLADE_POWER
 	db KARATE_CHOP, POISON_TAIL_POWER
 	db MAGNITUDE, BULLET_SEED_POWER
 	db RAZOR_LEAF, SCALE_SHOT_POWER

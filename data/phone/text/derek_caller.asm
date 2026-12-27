@@ -73,14 +73,14 @@ DerekBugCatchingContestText:
 
 DerekFoundItemText:
 	text "I'd like you to"
-	line "have a Nugget."
+	line "have some Nuggets."
 
 	para "My Pikachu just"
-	line "loves it."
+	line "loves them."
 
 	para "I'm certain your"
 	line "Pikachu will love"
-	cont "it too!"
+	cont "them too!"
 	done
 
 DerekLetsGetTogetherText:

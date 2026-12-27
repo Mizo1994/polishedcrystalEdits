@@ -16,6 +16,7 @@ INCLUDE "data/pokemon/withdraw_harden_users.asm"
 INCLUDE "data/pokemon/work_up_users.asm"
 INCLUDE "data/pokemon/stone_axe_users.asm"
 INCLUDE "data/pokemon/gravel_storm_users.asm"
+INCLUDE "data/pokemon/mountain_gale_users.asm"
 INCLUDE "data/pokemon/string_shot_users.asm"
 INCLUDE "data/pokemon/toxic_thread_users.asm"
 INCLUDE "data/pokemon/spider_web_users.asm"
@@ -104,6 +105,7 @@ INCLUDE "data/pokemon/coaching_users.asm"
 INCLUDE "data/pokemon/chilly_reception_users.asm"
 INCLUDE "data/pokemon/fairy_dust_users.asm"
 INCLUDE "data/pokemon/powder_dust_users.asm"
+INCLUDE "data/pokemon/defog_users.asm"
 INCLUDE "data/pokemon/stun_spore_users.asm"
 INCLUDE "data/pokemon/pin_missile_users.asm"
 INCLUDE "data/pokemon/grudge_users.asm"
@@ -130,6 +132,8 @@ INCLUDE "data/pokemon/flower_trick_users.asm"
 INCLUDE "data/pokemon/kowtow_cleave_users.asm"
 INCLUDE "data/pokemon/darkest_lariat_users.asm"
 INCLUDE "data/pokemon/viking_cleave_users.asm"
+INCLUDE "data/pokemon/sacred_sword_users.asm"
+INCLUDE "data/pokemon/rage_fist_users.asm"
 INCLUDE "data/pokemon/revelation_dance_users.asm"
 INCLUDE "data/pokemon/sparkling_aria_users.asm"
 INCLUDE "data/pokemon/drum_beating_users.asm"
@@ -142,13 +146,20 @@ INCLUDE "data/pokemon/freeze_dry_users.asm"
 INCLUDE "data/pokemon/steel_eater_users.asm"
 INCLUDE "data/pokemon/crystal_bolt_users.asm"
 INCLUDE "data/pokemon/storm_front_users.asm"
+INCLUDE "data/pokemon/dragon_tail_users.asm"
+INCLUDE "data/pokemon/supercell_slam_users.asm"
+INCLUDE "data/pokemon/dragon_rush_users.asm"
 INCLUDE "data/pokemon/laughing_gas_users.asm"
+INCLUDE "data/pokemon/terrain_pulse_users.asm"
 INCLUDE "data/pokemon/twilight_night_users.asm"
 INCLUDE "data/pokemon/blood_moon_users.asm"
+INCLUDE "data/pokemon/hydra_blast_users.asm"
 INCLUDE "data/pokemon/sonic_boom_users.asm"
 INCLUDE "data/pokemon/psywave_users.asm"
 INCLUDE "data/pokemon/psychic_fangs_users.asm"
+INCLUDE "data/pokemon/cross_poison_users.asm"
 INCLUDE "data/pokemon/glaive_rush_users.asm"
+INCLUDE "data/pokemon/superpower_users.asm"
 INCLUDE "data/pokemon/astonish_users.asm"
 INCLUDE "data/pokemon/branch_poke_users.asm"
 INCLUDE "data/pokemon/triple_kick_users.asm"
@@ -352,6 +363,20 @@ CheckUserIsInfestationUser::
 	ld hl, InfestationUsers
 	jr _CheckMoveUserInList
 
+CheckUserIsSupercellSlamUser::
+; Carry if the Pokemon using the current move is a Supercell Slam user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, SupercellSlamUsers
+	jr _CheckMoveUserInList
+
+CheckUserIsDragonRushUser::
+; Carry if the Pokemon using the current move is a Dragon Rush user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, DragonRushUsers
+	jr _CheckMoveUserInList
+
 CheckUserIsTropKickUser::
 ; Carry if the Pokemon using the current move is a Trop Kick user.
 ; Preserves bc, de and hl.
@@ -446,8 +471,8 @@ _CheckMoveUserInList:
 GetUserMoveEffect::
 ; Effect of move a as used by the Pokemon whose turn it is, for Sleep Talk.
 ; Only variants with an effect in SleepTalkExcepts matter.
-	cp THRASH
-	jr z, .thrash
+	cp SUPER_FANG
+	jr z, .super_fang
 	cp COUNTER
 	jr z, .counter
 	cp CEASELESS_EDGE_STONE_AXE
@@ -459,11 +484,11 @@ GetUserMoveEffect::
 .base
 	ld hl, Moves + MOVE_EFFECT
 	jmp GetMoveProperty
-.thrash
+.super_fang
 	call CheckUserIsSolarBladeUser
 	ld a, EFFECT_SOLAR_BEAM
 	ret c
-	ld a, THRASH
+	ld a, SUPER_FANG
 	jr .base
 .counter
 	call CheckUserIsShellTrapUser
@@ -607,11 +632,25 @@ CheckUserIsChloroblastUser::
 	ld hl, ChloroblastUsers
 	jmp _CheckMoveUserInList
 
+CheckUserIsMountainGaleUser::
+; Carry if the Pokemon using the current move is a Mountain Gale user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, MountainGaleUsers
+	jmp _CheckMoveUserInList
+
 CheckUserIsSolarBladeUser::
 ; Carry if the Pokemon using the current move is a Solar Blade user.
 ; Preserves bc, de and hl.
 	push hl
 	ld hl, SolarBladeUsers
+	jmp _CheckMoveUserInList
+
+CheckUserIsCrossPoisonUser::
+; Carry if the Pokemon using the current move is a Cross Poison user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, CrossPoisonUsers
 	jmp _CheckMoveUserInList
 
 CheckUserIsShellTrapUser::
@@ -772,6 +811,8 @@ AdjustBattleMoveType:
 	dw .TropKick
 	db ICICLE_CRASH
 	dw .BlazeKick
+	db AQUA_TAIL
+	dw .MountainGale
 	db EMBER
 	dw .PowderSnow
 	db TELEPORT
@@ -780,6 +821,8 @@ AdjustBattleMoveType:
 	dw .Coaching
 	db TAUNT
 	dw .PowderDust
+	db MINIMIZE
+	dw .Defog
 	db SMOKESCREEN_FLASH
 	dw .Flash
 	db DOUBLE_SLAP_PIN_MISSILE
@@ -848,16 +891,26 @@ AdjustBattleMoveType:
 	dw .CrystalBolt
 	db DRAINING_KISS
 	dw .StormFront
+	db HI_JUMP_KICK
+	dw .DragonTail
 	db BUBBLE_BEAM
 	dw .LaughingGas
+	db WATER_PULSE
+	dw .TerrainPulse
+	db WILD_CHARGE
+	dw .RageFist
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
-	dw .BloodMoon
+	dw .GigatonHammer
 	db DRAGON_RAGE
 	dw .FixedDamage
 	db PSYCHO_CUT
 	dw .PsychicFangs
 	db CLOSE_COMBAT
 	dw .GlaiveRush
+	db SPARK
+	dw .CrossPoison
+	db EXTREMESPEED
+	dw .Superpower
 	db MEGA_DRAIN
 	dw .Astonish
 	db PECK
@@ -866,7 +919,7 @@ AdjustBattleMoveType:
 	dw .TripleKick
 	db HEAD_SMASH
 	dw .HeadlongRush
-	db THRASH
+	db SUPER_FANG
 	dw .SolarBlade
 	db INFERNAL_PARADE_BITTER_MALICE
 	dw .BarbBarrage
@@ -886,8 +939,6 @@ AdjustBattleMoveType:
 	dw .GravelStorm
 	db WRAP
 	dw .MortalSpin
-	db MINIMIZE
-	dw .BanefulBunker
 	db COUNTER
 	dw .ShellTrap
 	db 0
@@ -972,6 +1023,16 @@ AdjustBattleMoveType:
 	lb de, EFFECT_CHILLING_WATER, 100
 	jp .SetEffect
 
+.MountainGale:
+; Aqua Tail's slot used as Mountain Gale: weaker, but makes the target flinch 30% of
+; the time.
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], MOUNTAIN_GALE_POWER
+	lb de, EFFECT_FLINCH_HIT, 30
+	jp .SetEffect
+
 .TorchSong:
 	push de
 	lb de, EFFECT_SP_ATK_UP_HIT, 100
@@ -1043,12 +1104,26 @@ AdjustBattleMoveType:
 	ld [hl], EFFECT_SPELLBIND
 	ret
 
-.BloodMoon:
-; Gigaton Hammer's slot used as Blood Moon (the Normal-type variant): a bit weaker,
-; and special unless the physical/special split is off. Preserves de.
+.GigatonHammer:
+; Gigaton Hammer's slot used as Meteor Assault or Rock Wrecker: a bit weaker, with a
+; recharge turn. Blood Moon (the Normal-type variant) and Hydra Blast (the
+; Dragon-type variant) are weaker still, and special unless the physical/special
+; split is off. Hydra Blast has a recharge turn too. Preserves de.
 	ld a, d
 	and a ; cp NORMAL
-	ret nz
+	jr z, .weaker_special
+	cp DRAGON
+	push de
+	lb de, EFFECT_HYPER_BEAM, ROCK_WRECKER_POWER
+	jp nz, .SetEffectAndPower
+	pop de
+	call .weaker_special
+	push de
+	lb de, EFFECT_HYPER_BEAM, 0
+	jp .SetEffect
+
+.weaker_special
+	assert BLOOD_MOON_POWER == HYDRA_BLAST_POWER
 	push de
 	ld a, BATTLE_VARS_MOVE_POWER
 	call GetBattleVarAddr
@@ -1141,9 +1216,17 @@ AdjustBattleMoveType:
 	jmp .SetEffect
 
 .TropKick:
-; Dizzy Punch's slot used as Trop Kick: always lowers Attack.
+; Dizzy Punch's slot used as Trop Kick: always lowers Attack. Dragon Rush (the
+; Dragon-type variant) is stronger, and has Stomp's effect with a 20% chance.
+	ld a, d
+	cp DRAGON
 	push de
 	lb de, EFFECT_ATTACK_DOWN_HIT, 100
+	jmp nz, .SetEffect
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], DRAGON_RUSH_POWER
+	lb de, EFFECT_STOMP, 20
 	jmp .SetEffect
 
 .PartingShot:
@@ -1190,6 +1273,28 @@ AdjustBattleMoveType:
 ; Sticky Web's slot used as Mycelium Trap: absorbs HP now and for a few turns.
 	push de
 	lb de, EFFECT_MYCELIUM_TRAP, 0
+	jmp .SetEffect
+
+.Defog:
+; Minimize's slot used as Defog: a damaging move that lowers evasion and clears
+; hazards and screens. It's special unless the physical/special split is off. Baneful
+; Bunker (the Poison-type variant) is a status move.
+	ld a, d
+	cp POISON
+	jmp z, .BanefulBunker
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], DEFOG_POWER
+	ld a, BATTLE_VARS_MOVE_CATEGORY
+	call GetBattleVarAddr
+	ld [hl], SPECIAL
+	ld a, [wInitialOptions]
+	bit PSS_OPT, a
+	jr nz, .got_defog_category
+	ld [hl], PHYSICAL
+.got_defog_category
+	lb de, EFFECT_DEFOG, 100
 	jmp .SetEffect
 
 .Flash:
@@ -1528,6 +1633,18 @@ AdjustBattleMoveType:
 	lb de, EFFECT_STORM_FRONT, 20
 	jp .SetEffect
 
+.DragonTail:
+; High Jump Kick's slot used as Dragon Tail: much weaker, but it forces the target out
+; and doesn't hurt the user if it misses. Supercell Slam (the Electric-type variant)
+; keeps High Jump Kick's effect, with less power. Preserves de.
+	ld a, d
+	cp ELECTRIC
+	push de
+	lb de, EFFECT_DRAGON_TAIL, DRAGON_TAIL_POWER
+	jp nz, .SetEffectAndPower
+	lb de, EFFECT_JUMP_KICK, SUPERCELL_SLAM_POWER
+	jp .SetEffectAndPower
+
 .LaughingGas:
 ; Bubble Beam's slot used as Laughing Gas: weaker, but always lowers Attack and
 ; Special Attack.
@@ -1537,6 +1654,21 @@ AdjustBattleMoveType:
 	ld [hl], LAUGHING_GAS_POWER
 	lb de, EFFECT_LAUGHING_GAS, 100
 	jp .SetEffect
+
+.TerrainPulse:
+; Water Pulse's slot used as Terrain Pulse: stronger, with no added effect. It ignores
+; the target's stat changes like Darkest Lariat, and is super effective against Fire
+; (see AdjustTypeMultiplier).
+	push de
+	lb de, EFFECT_DARKEST_LARIAT, TERRAIN_PULSE_POWER
+	jp .SetEffectAndPower
+
+.RageFist:
+; Wild Charge's slot used as Rage Fist: weaker and with no recoil, but it gets stronger
+; the more the user was hit (see RageFistBoost).
+	push de
+	lb de, EFFECT_RAGE_FIST, RAGE_FIST_POWER
+	jp .SetEffectAndPower
 
 .FixedDamage:
 ; Dragon Rage's slot used as Sonic Boom or Psywave (the Psychic-type variant):
@@ -1554,7 +1686,7 @@ AdjustBattleMoveType:
 	ret
 
 .Astonish:
-; Mega Drain's slot used as Astonish: a weak physical move that makes the target
+; Mega Drain's slot used as Astonish: a physical move that makes the target
 ; flinch 30% of the time. Bouncy Bubble, the other variant, is a partner move and
 ; doesn't get here.
 	push de
@@ -1574,6 +1706,23 @@ AdjustBattleMoveType:
 	lb de, EFFECT_BRICK_BREAK, 0
 	jp .SetEffect
 
+.CrossPoison:
+; Spark's slot used as Cross Poison: stronger, with a 10% chance to poison instead of
+; paralyzing, and more likely to be a critical hit (see CheckHighCritMove).
+	push de
+	ld a, BATTLE_VARS_MOVE_POWER
+	call GetBattleVarAddr
+	ld [hl], CROSS_POISON_POWER
+	lb de, EFFECT_POISON_HIT, 10
+	jp .SetEffect
+
+.Superpower:
+; Extreme Speed's slot used as Superpower: stronger, without the priority (see
+; VariantEffectPriorities), and it lowers the user's Attack and Defense.
+	push de
+	lb de, EFFECT_SUPERPOWER, SUPERPOWER_POWER
+	jp .SetEffectAndPower
+
 .GlaiveRush:
 ; Close Combat's slot used as Glaive Rush: its own drawback instead of lower
 ; defenses.
@@ -1588,8 +1737,7 @@ AdjustBattleMoveType:
 	jp .SetEffect
 
 .SolarBlade:
-; Thrash's slot used as Solar Blade: a stronger move that charges like Solar Beam
-; instead of locking the user in.
+; Super Fang's slot used as Solar Blade: a move that charges like Solar Beam.
 	push de
 	lb de, EFFECT_SOLAR_BEAM, SOLAR_BLADE_POWER
 	jp .SetEffectAndPower
@@ -1686,9 +1834,10 @@ AdjustBattleMoveType:
 	ret
 
 .KowtowCleave:
-; Rage's slot used as Kowtow Cleave (accuracy -1), Darkest Lariat or VikingCleave
-; (the Steel-type variant): stronger, and instead of raising a stat, the first never
-; misses, the second ignores the target's stat changes and the third does both.
+; Rage's slot used as Kowtow Cleave (accuracy -1), Darkest Lariat, VikingCleave
+; (the Steel-type variant) or Sacred Sword (the Fighting-type one): stronger, and
+; instead of raising a stat, the first never misses, the second and the fourth ignore
+; the target's stat changes and the third does both.
 	push de
 	ld a, d
 	cp STEEL
@@ -1696,6 +1845,11 @@ AdjustBattleMoveType:
 	lb de, EFFECT_VIKING_CLEAVE, VIKING_CLEAVE_POWER
 	jr .got_rage_variant
 .not_viking_cleave
+	cp FIGHTING
+	jr nz, .not_sacred_sword
+	lb de, EFFECT_DARKEST_LARIAT, SACRED_SWORD_POWER
+	jr .got_rage_variant
+.not_sacred_sword
 	inc e
 	assert KOWTOW_CLEAVE_POWER == DARKEST_LARIAT_POWER
 	lb de, EFFECT_ALWAYS_HIT, KOWTOW_CLEAVE_POWER
@@ -1979,7 +2133,7 @@ MoveStatVariants:
 	db NORMAL, 95
 	db FAKE_TEARS_METAL_SOUND
 	dw MetalSoundUsers
-	db STEEL, 85
+	db STEEL, 95
 	db FLARE_BLITZ_WAVE_CRASH
 	dw WaveCrashUsers
 	db WATER, 0
@@ -2007,6 +2161,9 @@ MoveStatVariants:
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw BloodMoonUsers
 	db NORMAL, 100
+	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	dw HydraBlastUsers
+	db DRAGON, 100
 	db ICE_SHARD_BULLET_PUNCH
 	dw AccelerockUsers
 	db ROCK, 0
@@ -2112,9 +2269,15 @@ MoveStatVariants:
 	db DIZZY_PUNCH
 	dw TropKickUsers
 	db GRASS, 100
+	db DIZZY_PUNCH
+	dw DragonRushUsers
+	db DRAGON, 90
 	db ICICLE_CRASH
 	dw BlazeKickUsers
 	db FIRE, 0
+	db AQUA_TAIL
+	dw MountainGaleUsers
+	db ICE, 0
 	db EMBER
 	dw PowderSnowUsers
 	db ICE, 0
@@ -2172,6 +2335,9 @@ MoveStatVariants:
 	db TAUNT
 	dw PowderDustUsers
 	db BUG, 100
+	db MINIMIZE
+	dw DefogUsers
+	db FLYING, 0
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers
 	db GRASS, 90
@@ -2235,6 +2401,9 @@ MoveStatVariants:
 	db RAGE
 	dw VikingCleaveUsers
 	db STEEL, -1
+	db RAGE
+	dw SacredSwordUsers
+	db FIGHTING, 100
 	db BUG_BUZZ
 	dw SparklingAriaUsers
 	db WATER, 0
@@ -2283,9 +2452,21 @@ MoveStatVariants:
 	db DRAINING_KISS
 	dw StormFrontUsers
 	db FLYING, 90
+	db HI_JUMP_KICK
+	dw DragonTailUsers
+	db DRAGON, 0
+	db HI_JUMP_KICK
+	dw SupercellSlamUsers
+	db ELECTRIC, 95
 	db BUBBLE_BEAM
 	dw LaughingGasUsers
 	db POISON, 0
+	db WATER_PULSE
+	dw TerrainPulseUsers
+	db GRASS, 100
+	db WILD_CHARGE
+	dw RageFistUsers
+	db GHOST, 100
 	db DRAGON_RAGE
 	dw SonicBoomUsers
 	db FLYING, 0
@@ -2298,9 +2479,15 @@ MoveStatVariants:
 	db PSYCHO_CUT ; same type and accuracy, but its handler above applies
 	dw PsychicFangsUsers
 	db PSYCHIC, 0
+	db SPARK
+	dw CrossPoisonUsers
+	db POISON, 0
 	db CLOSE_COMBAT
 	dw GlaiveRushUsers
 	db DRAGON, 0
+	db EXTREMESPEED
+	dw SuperpowerUsers
+	db FIGHTING, 0
 	db PECK
 	dw BranchPokeUsers
 	db GRASS, 0
@@ -2313,9 +2500,9 @@ MoveStatVariants:
 	db HEAD_SMASH
 	dw HeadlongRushUsers
 	db GROUND, 100
-	db THRASH
+	db SUPER_FANG
 	dw SolarBladeUsers
-	db GRASS, 0
+	db GRASS, 100
 	db INFERNAL_PARADE_BITTER_MALICE
 	dw BarbBarrageUsers
 	db POISON, 0
@@ -2672,9 +2859,11 @@ CheckHighCritMove::
 ; slot does only as Air Cutter; Flamethrower's slot does only as Freeze-Dry;
 ; Ceaseless Edge's slot does, except as Focus Punch; Psycho Cut's slot does, except
 ; as Psychic Fangs; Karate Chop's slot does, except as Poison Tail; Razor Leaf's
-; slot does, except as Scale Shot.
+; slot does, except as Scale Shot; Spark's slot does only as Cross Poison.
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
+	cp SPARK
+	jmp z, CheckUserIsCrossPoisonUser
 	cp FLAME_CHARGE_ESPER_WING
 	jmp z, CheckUserIsEsperWingUser
 	cp MUD_SLAP_TWIN_BEAM
@@ -2869,6 +3058,27 @@ CheckUserMoveIsBulletVariant::
 	jr .done
 .no
 	and a
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+CheckUserGigatonHammerRecharges::
+; Carry if Gigaton Hammer's slot is a move with a recharge turn for the Pokemon whose
+; turn it is: Meteor Assault, Rock Wrecker or Hydra Blast, but not Blood Moon. Works
+; before the move is chosen. Preserves bc, de and hl.
+	push hl
+	push de
+	push bc
+	call CheckUserMoveIsSound.GetUserSpecies
+	ld a, GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	call GetMoveVariantStats
+	jr nc, .done
+	ld a, d
+	and a ; cp NORMAL ; clears carry
+	jr z, .done
+	scf
 .done
 	pop bc
 	pop de
@@ -3243,7 +3453,8 @@ CheckUserMoveIsMirrorShot::
 CheckUserMoveIsWindVariant::
 ; Carry if the user's current move is AncientPower's slot used as Silver Wind
 ; or Ominous Wind, Petal Dance's slot used as Heat Wave, Acid's slot used as
-; Air Cutter, or Draining Kiss's slot used as Storm Front (wind moves; see WindMoves). Preserves bc, de and hl.
+; Air Cutter, Draining Kiss's slot used as Storm Front, or Venoshock's slot used
+; as Gravel Storm (wind moves; see WindMoves). Preserves bc, de and hl.
 	push hl
 	push de
 	push bc
@@ -3255,6 +3466,8 @@ CheckUserMoveIsWindVariant::
 	jr z, .acid
 	cp DRAINING_KISS
 	jr z, .draining_kiss
+	cp VENOSHOCK
+	jr z, .venoshock
 	cp ANCIENTPOWER_SILVER_WIND_OMINOUS_WIND
 	jr nz, .no
 	call CheckUserMoveIsSound.GetUserSpecies
@@ -3276,6 +3489,11 @@ CheckUserMoveIsWindVariant::
 	jr .done
 .draining_kiss
 	call CheckUserIsStormFrontUser
+	jr .done
+.venoshock
+	call CheckUserMoveIsSound.GetUserSpecies
+	ld hl, GravelStormUsers
+	call GetSpeciesAndFormIndexFromHL
 	jr .done
 .no
 	and a
@@ -3399,8 +3617,9 @@ GetTempMonMoveCategory::
 ; Night Shade users' Seismic Toss, Water Shuriken users' Icicle Spear, Chloroblast
 ; users' Head Smash and Shell Trap users' Counter, physical for Spirit Break users' Mystic Fire, Throat Chop users'
 ; Octazooka, Astonish users' Mega Drain and Barb Barrage users' Infernal Parade.
-; Blood Moon
-; (Gigaton Hammer's slot) is special unless the physical/special split is off.
+; Blood Moon and Hydra Blast (Gigaton Hammer's slot) are special unless the
+; physical/special split is off, and so is Defog (Minimize's slot), which is
+; physical then.
 ; Preserves everything except a.
 	push bc
 	push de
@@ -3410,6 +3629,8 @@ GetTempMonMoveCategory::
 	jr z, .gigaton_hammer
 	cp MEGA_DRAIN
 	jr z, .mega_drain
+	cp MINIMIZE
+	jr z, .minimize
 	ld e, SPECIAL
 	cp SEISMIC_TOSS_NIGHT_SHADE
 	jr z, .check
@@ -3463,17 +3684,50 @@ GetTempMonMoveCategory::
 	ld e, PHYSICAL
 	jr .variant_category
 
+.minimize
+	call GetTempMonMoveVariant
+	jr nc, .keep
+	ld a, d
+	cp POISON ; Baneful Bunker is a status move like Minimize
+	jr z, .keep
+	ld e, SPECIAL
+	ld a, [wInitialOptions]
+	bit PSS_OPT, a
+	jr nz, .variant_category
+	ld e, PHYSICAL
+	jr .variant_category
+
 .gigaton_hammer
 	call GetTempMonMoveVariant
 	jr nc, .keep
 	ld a, d
 	and a ; cp NORMAL
+	jr z, .weaker_special
+	cp DRAGON
 	jr nz, .keep
+.weaker_special
 	ld a, [wInitialOptions]
 	bit PSS_OPT, a
 	jr z, .keep
 	ld e, SPECIAL
 	jr .variant_category
+
+GetUserMoveFixedCategory::
+; Like GetMoveFixedCategory, but for the Pokemon whose turn it is: Minimize isn't a
+; status move for Defog users. Works before the move is chosen.
+	cp MINIMIZE
+	jmp nz, GetMoveFixedCategory
+	call CheckUserMoveIsSound.GetUserSpecies
+	ld a, MINIMIZE
+	call GetMoveVariantStats
+	ld a, STATUS
+	ret nc
+	ld a, d
+	cp POISON ; Baneful Bunker
+	ld a, STATUS
+	ret z
+	ld a, SPECIAL
+	ret
 
 GetSpiritBreakCategory:
 ; input: a = move
@@ -3774,6 +4028,8 @@ MoveNameVariants:
 	dw RockWreckerUsers, .RockWrecker
 	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
 	dw BloodMoonUsers, .BloodMoon
+	db GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER
+	dw HydraBlastUsers, .HydraBlast
 	db ICE_SHARD_BULLET_PUNCH
 	dw BulletPunchUsers, .BulletPunch
 	db ICE_SHARD_BULLET_PUNCH
@@ -3842,8 +4098,12 @@ MoveNameVariants:
 	dw ThunderKickUsers, .ThunderKick
 	db DIZZY_PUNCH
 	dw TropKickUsers, .TropKick
+	db DIZZY_PUNCH
+	dw DragonRushUsers, .DragonRush
 	db ICICLE_CRASH
 	dw BlazeKickUsers, .BlazeKick
+	db AQUA_TAIL
+	dw MountainGaleUsers, .MountainGale
 	db EMBER
 	dw PowderSnowUsers, .PowderSnow
 	db LICK
@@ -3882,6 +4142,8 @@ MoveNameVariants:
 	dw FairyDustUsers, .FairyDust
 	db TAUNT
 	dw PowderDustUsers, .PowderDust
+	db MINIMIZE
+	dw DefogUsers, .Defog
 	db THUNDER_WAVE_GLARE_STUN_SPORE
 	dw StunSporeUsers, .StunSpore
 	db DOUBLE_SLAP_PIN_MISSILE
@@ -3920,8 +4182,16 @@ MoveNameVariants:
 	dw CrystalBoltUsers, .CrystalBolt
 	db DRAINING_KISS
 	dw StormFrontUsers, .StormFront
+	db HI_JUMP_KICK
+	dw DragonTailUsers, .DragonTail
+	db HI_JUMP_KICK
+	dw SupercellSlamUsers, .SupercellSlam
 	db BUBBLE_BEAM
 	dw LaughingGasUsers, .LaughingGas
+	db WATER_PULSE
+	dw TerrainPulseUsers, .TerrainPulse
+	db WILD_CHARGE
+	dw RageFistUsers, .RageFist
 	db CAPTIVATE
 	dw EerieImpulseUsers, .EerieImpulse
 	db BULK_UP
@@ -3946,6 +4216,8 @@ MoveNameVariants:
 	dw DarkestLariatUsers, .DarkestLariat
 	db RAGE
 	dw VikingCleaveUsers, .VikingCleave
+	db RAGE
+	dw SacredSwordUsers, .SacredSword
 	db BUG_BUZZ
 	dw SparklingAriaUsers, .SparklingAria
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
@@ -3964,8 +4236,12 @@ MoveNameVariants:
 	dw PsywaveUsers, .Psywave
 	db PSYCHO_CUT
 	dw PsychicFangsUsers, .PsychicFangs
+	db SPARK
+	dw CrossPoisonUsers, .CrossPoison
 	db CLOSE_COMBAT
 	dw GlaiveRushUsers, .GlaiveRush
+	db EXTREMESPEED
+	dw SuperpowerUsers, .Superpower
 	db MEGA_DRAIN
 	dw AstonishUsers, .Astonish
 	db PECK
@@ -3974,7 +4250,7 @@ MoveNameVariants:
 	dw ChloroblastUsers, .Chloroblast
 	db HEAD_SMASH
 	dw HeadlongRushUsers, .HeadlongRush
-	db THRASH
+	db SUPER_FANG
 	dw SolarBladeUsers, .SolarBlade
 	db INFERNAL_PARADE_BITTER_MALICE
 	dw BarbBarrageUsers, .BarbBarrage
@@ -4068,7 +4344,10 @@ MoveNameVariants.FreezeDry:   db "Freeze-Dry@"
 MoveNameVariants.SteelEater:  db "Steel Eater@"
 MoveNameVariants.CrystalBolt: db "Crystal Bolt@"
 MoveNameVariants.StormFront:  db "Storm Front@"
+MoveNameVariants.DragonTail:  db "Dragon Tail@"
+MoveNameVariants.SupercellSlam: db "SupercelSlam@"
 MoveNameVariants.LaughingGas: db "Laughing Gas@"
+MoveNameVariants.TerrainPulse: db "TerrainPulse@"
 MoveNameVariants.EerieSpell:  db "Eerie Spell@"
 MoveNameVariants.BitterBlade: db "Bitter Blade@"
 MoveNameVariants.FireFang:    db "Fire Fang@"
@@ -4096,7 +4375,9 @@ MoveNameVariants.FreezingGlare: db "Freeze Glare@"
 MoveNameVariants.ShellSideArm: db "ShellSideArm@"
 MoveNameVariants.ThunderKick: db "Thunder Kick@"
 MoveNameVariants.TropKick:    db "Trop Kick@"
+MoveNameVariants.DragonRush:  db "Dragon Rush@"
 MoveNameVariants.BlazeKick:   db "Blaze Kick@"
+MoveNameVariants.MountainGale: db "MountainGale@"
 MoveNameVariants.PowderSnow:  db "Powder Snow@"
 MoveNameVariants.ZippyZap: db "Zippy Zap@"
 MoveNameVariants.FloatyFall: db "Floaty Fall@"
@@ -4115,6 +4396,7 @@ MoveNameVariants.Coaching:    db "Coaching@"
 MoveNameVariants.ChillyReception: db "ChillyRecept@"
 MoveNameVariants.FairyDust:   db "Fairy Dust@"
 MoveNameVariants.PowderDust:  db "Powder Dust@"
+MoveNameVariants.Defog:       db "Defog@"
 MoveNameVariants.StunSpore:   db "Stun Spore@"
 MoveNameVariants.PinMissile:  db "Pin Missile@"
 MoveNameVariants.TailSlap:    db "Tail Slap@"
@@ -4147,7 +4429,10 @@ MoveNameVariants.MagusRobe:   db "Magus Robe@"
 MoveNameVariants.MeteorAssault: db "MeteorAssult@"
 MoveNameVariants.RockWrecker: db "Rock Wrecker@"
 MoveNameVariants.BloodMoon:   db "Blood Moon@"
+MoveNameVariants.HydraBlast:  db "Hydra Blast@"
 MoveNameVariants.VikingCleave: db "VikingCleave@"
+MoveNameVariants.SacredSword: db "Sacred Sword@"
+MoveNameVariants.RageFist:    db "Rage Fist@"
 MoveNameVariants.BulletPunch: db "Bullet Punch@"
 MoveNameVariants.Accelerock:  db "Accelerock@"
 MoveNameVariants.MachPunch:   db "Mach Punch@"
@@ -4174,6 +4459,8 @@ MoveNameVariants.SonicBoom:   db "Sonic Boom@"
 MoveNameVariants.Psywave:     db "Psywave@"
 MoveNameVariants.PsychicFangs: db "PsychicFangs@"
 MoveNameVariants.GlaiveRush:  db "Glaive Rush@"
+MoveNameVariants.Superpower:  db "Superpower@"
+MoveNameVariants.CrossPoison: db "Cross Poison@"
 MoveNameVariants.Astonish:    db "Astonish@"
 MoveNameVariants.BranchPoke:  db "Branch Poke@"
 MoveNameVariants.Chloroblast: db "Chloroblast@"
@@ -4487,7 +4774,12 @@ GetPlayRoughFormIndex::
 	jmp GetListMovesFormIndex
 
 GetDizzyPunchFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Dizzy Punch, 1 Trop Kick.
+; Uses wListMovesSpecies/Form. Returns a = 0 Dizzy Punch, 1 Trop Kick,
+; 2 Dragon Rush.
+	ld hl, DragonRushUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
 	ld hl, TropKickUsers
 	jmp GetListMovesFormIndex
 
@@ -4582,7 +4874,12 @@ GetQuiverDanceFormIndex::
 
 GetGigatonHammerFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Gigaton Hammer, 1 Meteor Assault,
-; 2 Rock Wrecker, 3 Blood Moon.
+; 2 Rock Wrecker, 3 Blood Moon, 4 Hydra Blast.
+	ld hl, HydraBlastUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 4
+	ret nz
 	ld hl, BloodMoonUsers
 	call GetListMovesFormIndex
 	and a
@@ -4641,6 +4938,11 @@ GetTeleportFormIndex::
 	add 2
 	ret
 
+GetAquaTailFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Aqua Tail, 1 Mountain Gale.
+	ld hl, MountainGaleUsers
+	jmp GetListMovesFormIndex
+
 GetVenoshockFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Venoshock, 1 Gravel Storm.
 	ld hl, GravelStormUsers
@@ -4650,6 +4952,13 @@ GetTauntFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Taunt, 1 Powder Dust.
 	ld hl, PowderDustUsers
 	jmp GetListMovesFormIndex
+
+GetMinimizeFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Minimize, 1 Defog, 2 Baneful
+; Bunker.
+	ld hl, DefogUsers
+	ld de, BanefulBunkerUsers
+	jmp GetTwoListMovesFormIndex
 
 GetSmokescreenFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Smokescreen, 1 Flash.
@@ -4675,7 +4984,12 @@ GetFeintAttackFormIndex::
 
 GetRageFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Rage, 1 Kowtow Cleave, 2 Darkest Lariat,
-; 3 VikingCleave.
+; 3 VikingCleave, 4 Sacred Sword.
+	ld hl, SacredSwordUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 4
+	ret nz
 	ld hl, VikingCleaveUsers
 	call GetListMovesFormIndex
 	and a
@@ -4699,6 +5013,16 @@ GetMegaDrainFormIndex::
 GetPsychoCutFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Psycho Cut, 1 Psychic Fangs.
 	ld hl, PsychicFangsUsers
+	jmp GetListMovesFormIndex
+
+GetSparkFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Spark, 1 Cross Poison.
+	ld hl, CrossPoisonUsers
+	jmp GetListMovesFormIndex
+
+GetExtremeSpeedFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Extreme Speed, 1 Superpower.
+	ld hl, SuperpowerUsers
 	jmp GetListMovesFormIndex
 
 GetCloseCombatFormIndex::
@@ -4733,8 +5057,8 @@ GetFlareBlitzFormIndex::
 	ld hl, VoltTackleUsers
 	jmp GetListMovesFormIndex
 
-GetThrashFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Thrash, 1 Solar Blade.
+GetSuperFangFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Super Fang, 1 Solar Blade.
 	ld hl, SolarBladeUsers
 	jmp GetListMovesFormIndex
 
@@ -4847,19 +5171,34 @@ GetDrainingKissFormIndex::
 	ld hl, StormFrontUsers
 	jmp GetListMovesFormIndex
 
+GetHiJumpKickFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 High Jump Kick, 1 Dragon Tail,
+; 2 Supercell Slam.
+	ld hl, SupercellSlamUsers
+	call GetListMovesFormIndex
+	add a
+	ret nz
+	ld hl, DragonTailUsers
+	jmp GetListMovesFormIndex
+
 GetBubbleBeamFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Bubble Beam, 1 Laughing Gas.
 	ld hl, LaughingGasUsers
 	jmp GetListMovesFormIndex
 
+GetWaterPulseFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Water Pulse, 1 Terrain Pulse.
+	ld hl, TerrainPulseUsers
+	jmp GetListMovesFormIndex
+
+GetWildChargeFormIndex::
+; Uses wListMovesSpecies/Form. Returns a = 0 Wild Charge, 1 Rage Fist.
+	ld hl, RageFistUsers
+	jmp GetListMovesFormIndex
+
 GetDoubleKickFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Double Kick, 1 Triple Kick.
 	ld hl, TripleKickUsers
-	jmp GetListMovesFormIndex
-
-GetMinimizeFormIndex::
-; Uses wListMovesSpecies/Form. Returns a = 0 Minimize, 1 Baneful Bunker.
-	ld hl, BanefulBunkerUsers
 	jmp GetListMovesFormIndex
 
 GetCounterFormIndex::
@@ -4930,6 +5269,15 @@ CheckBattleAnimSubstitution::
 	ld de, ANIM_MYCELIUM_TRAP
 	jr .check_effect
 .not_sticky_web
+	cp MINIMIZE
+	jr nz, .not_minimize
+	ld b, EFFECT_BANEFUL_BUNKER
+	ld de, ANIM_BANEFUL_BUNKER
+	call .check_effect
+	ld b, EFFECT_DEFOG
+	ld de, ANIM_DEFOG
+	jr .check_effect
+.not_minimize
 	cp GROWL
 	jr nz, .not_growl
 	ld b, EFFECT_NOBLE_ROAR
@@ -5025,7 +5373,11 @@ MoveAnimVariants:
 	anim_variant EXTRASENSORY, ANIM_STEEL_EATER, SteelEaterUsers
 	anim_variant DREAM_EATER, ANIM_CRYSTAL_BOLT, CrystalBoltUsers
 	anim_variant DRAINING_KISS, ANIM_STORM_FRONT, StormFrontUsers
+	anim_variant HI_JUMP_KICK, ANIM_DRAGON_TAIL, DragonTailUsers
+	anim_variant HI_JUMP_KICK, ANIM_SUPERCELL_SLAM, SupercellSlamUsers
 	anim_variant BUBBLE_BEAM, ANIM_LAUGHING_GAS, LaughingGasUsers
+	anim_variant WATER_PULSE, ANIM_TERRAIN_PULSE, TerrainPulseUsers
+	anim_variant WILD_CHARGE, ANIM_RAGE_FIST, RageFistUsers
 	anim_variant HEAL_BELL, ANIM_AROMATHERAPY, AromatherapyUsers
 	anim_variant HEAL_BELL, ANIM_MAGUS_ROBE, MagusRobeUsers
 	anim_variant MEAN_LOOK_SPIDER_WEB, ANIM_SPIDER_WEB, SpiderWebUsers
@@ -5078,16 +5430,16 @@ MoveAnimVariants:
 	anim_variant DRAGON_RAGE, ANIM_PSYWAVE, PsywaveUsers
 	anim_variant MEGA_DRAIN, ANIM_ASTONISH, AstonishUsers
 	anim_variant PSYCHO_CUT, ANIM_PSYCHIC_FANGS, PsychicFangsUsers
+	anim_variant SPARK, ANIM_CROSS_POISON, CrossPoisonUsers
 	anim_variant CLOSE_COMBAT, ANIM_GLAIVE_RUSH, GlaiveRushUsers
+	anim_variant EXTREMESPEED, ANIM_SUPERPOWER, SuperpowerUsers
 	anim_variant PECK, ANIM_BRANCH_POKE, BranchPokeUsers
 	anim_variant DOUBLE_KICK, ANIM_TRIPLE_KICK, TripleKickUsers
 	anim_variant KARATE_CHOP, ANIM_POISON_TAIL, PoisonTailUsers
-	anim_variant HEAD_SMASH, ANIM_CHLOROBLAST, ChloroblastUsers
-	anim_variant THRASH, ANIM_SOLAR_BLADE, SolarBladeUsers
 	anim_variant HEAD_SMASH, ANIM_HEADLONG_RUSH, HeadlongRushUsers
 	anim_variant GIGA_IMPACT, ANIM_HYPER_DRILL, HyperDrillUsers
 	anim_variant HEAD_SMASH, ANIM_CHLOROBLAST, ChloroblastUsers
-	anim_variant THRASH, ANIM_SOLAR_BLADE, SolarBladeUsers
+	anim_variant SUPER_FANG, ANIM_SOLAR_BLADE, SolarBladeUsers
 	anim_variant BONEMERANG_DRAGON_DARTS, ANIM_GRAV_APPLE, GravAppleUsers
 	anim_variant EARTH_POWER, ANIM_APPLE_ACID, AppleAcidUsers
 	anim_variant KARATE_CHOP, ANIM_POISON_TAIL, PoisonTailUsers
@@ -5095,12 +5447,12 @@ MoveAnimVariants:
 	anim_variant RAGE, ANIM_KOWTOW_CLEAVE, KowtowCleaveUsers
 	anim_variant RAGE, ANIM_DARKEST_LARIAT, DarkestLariatUsers
 	anim_variant RAGE, ANIM_VIKING_CLEAVE, VikingCleaveUsers
+	anim_variant RAGE, ANIM_SACRED_SWORD, SacredSwordUsers
 	anim_variant VENOSHOCK, ANIM_GRAVEL_STORM, GravelStormUsers
 	anim_variant ICICLE_SPEAR, ANIM_WATER_SHURIKEN, WaterShurikenUsers
 	anim_variant MAGNITUDE, ANIM_BULLET_SEED, BulletSeedUsers
 	anim_variant RAZOR_LEAF, ANIM_SCALE_SHOT, ScaleShotUsers
 	anim_variant WRAP, ANIM_MORTAL_SPIN, MortalSpinUsers
-	anim_variant MINIMIZE, ANIM_BANEFUL_BUNKER, BanefulBunkerUsers
 	anim_variant COUNTER, ANIM_SHELL_TRAP, ShellTrapUsers
 	anim_variant ACID, ANIM_AIR_CUTTER, AirCutterUsers
 	anim_variant BUG_BUZZ, ANIM_SPARKLING_ARIA, SparklingAriaUsers
@@ -5119,7 +5471,9 @@ MoveAnimVariants:
 	anim_variant STRANGE_STEAM, ANIM_SHELL_SIDE_ARM, ShellSideArmUsers
 	anim_variant PLAY_ROUGH, ANIM_THUNDER_KICK, ThunderKickUsers
 	anim_variant DIZZY_PUNCH, ANIM_TROP_KICK, TropKickUsers
+	anim_variant DIZZY_PUNCH, ANIM_DRAGON_RUSH, DragonRushUsers
 	anim_variant ICICLE_CRASH, ANIM_BLAZE_KICK, BlazeKickUsers
+	anim_variant AQUA_TAIL, ANIM_MOUNTAIN_GALE, MountainGaleUsers
 	anim_variant EMBER, ANIM_POWDER_SNOW, PowderSnowUsers
 	anim_variant MUD_SLAP_TWIN_BEAM, ANIM_TWIN_BEAM, TwinBeamUsers
 	anim_variant POISONPOWDER_POISON_GAS, ANIM_POISON_GAS, PoisonGasUsers
@@ -5132,6 +5486,7 @@ MoveAnimVariants:
 	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_METEOR_ASSAULT, MeteorAssaultUsers
 	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_ROCK_WRECKER, RockWreckerUsers
 	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_BLOOD_MOON, BloodMoonUsers
+	anim_variant GIGATON_HAMMER_METEOR_ASSAULT_ROCK_WRECKER, ANIM_HYDRA_BLAST, HydraBlastUsers
 	anim_variant THUNDERPUNCH_THUNDER_FANG, ANIM_THUNDERFANG, ElemFangUsers
 	anim_variant FIRE_PUNCH_FIRE_FANG, ANIM_FIRE_FANG, ElemFangUsers
 	anim_variant ICE_PUNCH_ICE_FANG, ANIM_ICE_FANG, ElemFangUsers

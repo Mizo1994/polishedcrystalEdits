@@ -7,12 +7,8 @@
 ; On other screens, the hood is white, and the cheeks are red if a palette can
 ; be borrowed, or black.
 
-; Female Eevee does the same for its flower, and the heart in its animation:
-; its pics use brown and dark brown, and these tiles have no dark brown in them.
-; Elsewhere, the flower is dark brown. Only one side can use the text palette
-; at a time, so Belle goes first, then the enemy.
-
-; The species in ExtraColorPics do the same, but on their own tiles.
+; The species in ExtraColorPics do the same, but on their own tiles. Only one side
+; can use the text palette at a time, so Belle goes first, then the enemy.
 
 ; Primarina does the same for its pink star and nose, unless it's shiny. Its
 ; pics use light blue and dark blue, and its star tiles are replaced in battle
@@ -55,14 +51,6 @@ MACRO load_belle_back_tile
 ; tile in BelleBattleGFX, x, y
 	load_belle_tile \1, $31 + (\2) * 6 + (\3)
 ENDM
-
-; Position of the flower and heart within the 7x7 frontpic and the 6x6 backpic
-DEF EEVEE_FRONT_FLOWER_X EQU 4
-DEF EEVEE_FRONT_FLOWER_Y EQU 1
-DEF EEVEE_FRONT_HEART_X EQU 2
-DEF EEVEE_FRONT_HEART_Y EQU 0
-DEF EEVEE_BACK_FLOWER_X EQU 3
-DEF EEVEE_BACK_FLOWER_Y EQU 2
 
 ; Shiny Metagross does the same for its red eyes, but it has a separate pic for
 ; battle which avoids its body color in the eye tiles. Elsewhere, its eyes are
@@ -264,19 +252,9 @@ endc
 	ret z
 	; fallthrough
 
-SetEeveeFlowerAttributes:
-; Make the flower of a female Eevee in battle use the text palette.
-	call CheckEnemyFemaleEevee
-	jr nz, .no_enemy
-	ld a, PAL_BATTLE_BG_TEXT
-	hlcoord 12 + EEVEE_FRONT_FLOWER_X, EEVEE_FRONT_FLOWER_Y, wAttrmap
-	lb bc, 2, 3
-	call FillBoxWithByte
-	hlcoord 12 + EEVEE_FRONT_HEART_X, EEVEE_FRONT_HEART_Y, wAttrmap
-	lb bc, 2, 2
-	jmp FillBoxWithByte
-
-.no_enemy
+SetPrimarinaMetagrossAttributes:
+; Make the star and nose of a Primarina, or the eyes of a shiny Metagross, in
+; battle use the text palette.
 	call CheckEnemyPinkPrimarina
 	jr nz, .no_enemy_primarina
 	ld a, PAL_BATTLE_BG_TEXT
@@ -295,12 +273,8 @@ SetEeveeFlowerAttributes:
 
 .no_enemy_metagross
 	call CheckPlayerPinkPrimarina
-	hlcoord 2 + PRIMARINA_BACK_STAR_X, 6 + PRIMARINA_BACK_STAR_Y, wAttrmap
-	jr z, .fill_backpic
-	call CheckPlayerFemaleEevee
 	ret nz
-	hlcoord 2 + EEVEE_BACK_FLOWER_X, 6 + EEVEE_BACK_FLOWER_Y, wAttrmap
-.fill_backpic
+	hlcoord 2 + PRIMARINA_BACK_STAR_X, 6 + PRIMARINA_BACK_STAR_Y, wAttrmap
 	lb bc, 2, 2
 	ld a, PAL_BATTLE_BG_TEXT
 	jmp FillBoxWithByte
@@ -340,7 +314,7 @@ if !DEF(MONOCHROME)
 	; The backpic doesn't have gray, but only its cheek uses another palette.
 	call CheckPlayerBelle
 	ret z
-	jr SetEeveeFlowerColors
+	jr SetPrimarinaMetagrossColors
 
 .belle
 	push de
@@ -390,16 +364,10 @@ SetBelleExpColors::
 	pop de
 	ret
 
-SetEeveeFlowerColors:
-; If there's a female Eevee in battle, set the middle two colors of the
-; palette at de to its body color and its flower color. Preserves de.
-	call CheckEnemyFemaleEevee
-	jr nz, .no_enemy
-	dec hl
-	ld a, [hl]
-	ld hl, wBGPals1 palette PAL_BATTLE_BG_ENEMY color 1
-	jr .got_eevee
-.no_enemy
+SetPrimarinaMetagrossColors:
+; If there's a Primarina that isn't shiny or an enemy shiny Metagross in battle,
+; set the middle two colors of the palette at de to its extra color and color 2
+; of its pic. Preserves de.
 	call CheckEnemyPinkPrimarina
 	ld hl, wBGPals1 palette PAL_BATTLE_BG_ENEMY color 2
 	jr z, .primarina
@@ -407,36 +375,9 @@ SetEeveeFlowerColors:
 	ld hl, wBGPals1 palette PAL_BATTLE_BG_ENEMY color 2
 	jr z, .metagross
 	call CheckPlayerPinkPrimarina
-	ld hl, wBGPals1 palette PAL_BATTLE_BG_PLAYER color 2
-	jr z, .primarina
-	call CheckPlayerFemaleEevee
 	ret nz
-	dec hl
-	ld a, [hl]
-	ld hl, wBGPals1 palette PAL_BATTLE_BG_PLAYER color 1
-.got_eevee
-	push de
-	push af
-	inc de
-	inc de
-	ld bc, 1 colors
-	call FarCopyColorWRAM
-	pop af
-	pop de
-	push de
-	assert MON_SHINY == MON_PERSONALITY
-	and SHINY_MASK
-	ld hl, .FlowerColor
-	jr z, .got_color
-	ld hl, .ShinyFlowerColor
-.got_color
-rept 2 colors
-	inc de
-endr
-	ld bc, 1 colors
-	call FarCopyColorWRAM
-	pop de
-	ret
+	ld hl, wBGPals1 palette PAL_BATTLE_BG_PLAYER color 2
+	jr .primarina
 
 .metagross
 	ld bc, .EyeColor
@@ -445,7 +386,6 @@ endr
 .primarina
 	ld bc, .StarColor
 .got_first_color
-; Unlike Eevee, the extra color comes first, then color 2 of the pic.
 	push bc
 	push de
 rept 2 colors
@@ -467,10 +407,6 @@ endr
 	RGB 29, 11, 15
 .EyeColor:
 	RGB 28, 04, 05
-.FlowerColor:
-	RGB 30, 13, 10
-.ShinyFlowerColor:
-	RGB 08, 16, 30
 endc
 
 CheckEnemyBelle:
@@ -499,36 +435,6 @@ _CheckBelleForm:
 	ld a, [hl]
 	and SPECIESFORM_MASK
 	cp PIKACHU_BELLE_FORM
-	ret
-
-CheckEnemyFemaleEevee:
-; Return z and hl = its form if the enemy is a female Eevee. Preserves de.
-	ld a, [wTempEnemyMonSpecies]
-	cp EEVEE
-	ret nz
-	push de
-	farcall GetEnemyMonPersonality
-	pop de
-	jr _CheckFemaleEevee
-
-CheckPlayerFemaleEevee:
-; Return z and hl = its form if the player's mon is a female Eevee. Preserves de.
-	ld a, [wTempBattleMonSpecies]
-	cp EEVEE
-	ret nz
-	push de
-	farcall GetPartyMonPersonality
-	pop de
-	; fallthrough
-_CheckFemaleEevee:
-	assert MON_FORM == MON_PERSONALITY + 1
-	inc hl
-	ld b, [hl]
-	ld c, EEVEE
-	call ApplyGenderCosmeticForm
-	ld a, b
-	and SPECIESFORM_MASK
-	cp EEVEE_FEMALE_FORM ; also checks for extspecies 0
 	ret
 
 CheckEnemyPinkPrimarina:
@@ -586,8 +492,6 @@ CheckEnemyShinyMetagross:
 
 	const_def 1
 	const MENUPIC_BELLE
-	const MENUPIC_EEVEE
-	const MENUPIC_SHINY_EEVEE
 	const MENUPIC_PRIMARINA
 	const MENUPIC_METAGROSS
 DEF NUM_MENUPICS EQU const_value - 1
@@ -616,9 +520,6 @@ GetMenuPicType:
 	ld a, [wCurForm]
 	ld b, a
 	ld a, [wCurPartySpecies]
-	ld c, a
-	cp EEVEE
-	jr z, .eevee
 	cp LOW(PRIMARINA)
 	jr z, .primarina
 	cp LOW(METAGROSS)
@@ -645,20 +546,6 @@ GetMenuPicType:
 	and SHINY_MASK
 	jr nz, .none
 	ld a, MENUPIC_PRIMARINA
-	jr .found
-
-.eevee
-	call ApplyGenderCosmeticForm
-	ld a, b
-	and SPECIESFORM_MASK
-	cp EEVEE_FEMALE_FORM ; also checks for extspecies 0
-	jr nz, .none
-	ld a, [wTempMonPersonality]
-	and SHINY_MASK
-	ld a, MENUPIC_EEVEE
-	jr z, .found
-	assert MENUPIC_EEVEE + 1 == MENUPIC_SHINY_EEVEE
-	inc a
 .found
 	and a
 	ret
@@ -723,14 +610,10 @@ _SetMenuPicAttributes:
 .Tiles:
 	table_width 2
 	dw .Belle
-	dw .Eevee
-	dw .Eevee ; shiny
 	dw .Primarina
 	dw .Metagross
 	assert_table_length NUM_MENUPICS
 	dw .MirroredBelle
-	dw .MirroredEevee
-	dw .MirroredEevee ; shiny
 	dw .MirroredPrimarina
 	dw .MirroredMetagross
 	assert_table_length NUM_MENUPICS * 2
@@ -756,10 +639,6 @@ else
 endc
 .{menu_pic_prefix}Belle:
 	menu_pic_tiles BELLE_FRONT_CHEEKS_X, BELLE_FRONT_CHEEKS_Y, BELLE_FRONT_CHEEKS_WIDTH, 1
-	db -1
-.{menu_pic_prefix}Eevee:
-	menu_pic_tiles EEVEE_FRONT_FLOWER_X, EEVEE_FRONT_FLOWER_Y, 3, 2
-	menu_pic_tiles EEVEE_FRONT_HEART_X, EEVEE_FRONT_HEART_Y, 2, 2
 	db -1
 .{menu_pic_prefix}Primarina:
 	menu_pic_tiles PRIMARINA_FRONT_STAR_X, PRIMARINA_FRONT_STAR_Y, 2, 2
@@ -803,21 +682,15 @@ endc
 if !DEF(MONOCHROME)
 	; Then, replace one with the extra color.
 	ld a, b
-	ld hl, SetEeveeFlowerColors.StarColor
+	ld hl, SetPrimarinaMetagrossColors.StarColor
 	cp MENUPIC_PRIMARINA
 	jr z, .got_color
-	ld hl, SetEeveeFlowerColors.EyeColor
+	ld hl, SetPrimarinaMetagrossColors.EyeColor
 	cp MENUPIC_METAGROSS
 	jr z, .got_color
 	inc de
 	inc de
 	ld hl, SetBelleCheekColors.CheekColor
-	cp MENUPIC_BELLE
-	jr z, .got_color
-	ld hl, SetEeveeFlowerColors.FlowerColor
-	cp MENUPIC_EEVEE
-	jr z, .got_color
-	ld hl, SetEeveeFlowerColors.ShinyFlowerColor
 .got_color
 	ld a, [hli]
 	ld [de], a
@@ -1001,8 +874,6 @@ GetBattleExtraColorPic:
 	call .GetPic
 	pop de
 	ret z ; carry isn't set
-	call CheckEnemyFemaleEevee
-	jr z, .none
 	call CheckEnemyPinkPrimarina
 	jr z, .none
 	call CheckEnemyShinyMetagross

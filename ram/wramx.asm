@@ -683,7 +683,7 @@ NEXTU
 ; starter choice in Elm's Lab
 wExtraStarterCount:: db
 wExtraStarterItems:: ds NUM_EXTRA_STARTER_CHOICES + 1
-	assert NUM_TYPE_STARTER_CHOICES <= NUM_EXTRA_STARTER_CHOICES
+	assert NUM_TYPE_STARTER_CHOICES + 1 <= NUM_EXTRA_STARTER_CHOICES
 
 NEXTU
 ; tree mons
@@ -1027,8 +1027,7 @@ wRTC:: ds 4 ; in-game wall clock time at save
 ; chosen in the character picker; 0 means the character's own colors
 wPlayerSkinTone:: db ; 0 or 1 to NUM_SKIN_TONES
 wPlayerOutfitColor:: dw ; 0 or an RGB color with bit 15 (OUTFIT_COLOR_SET_F) set
-
-	ds 1 ; unused
+wPlayerBagColor:: db ; 0 or 1 to NUM_BAG_COLORS (see OutfitColorPresets and BAG_COLOR_BLACK)
 
 wDST::
 ; bit 7: dst
@@ -1080,7 +1079,23 @@ wMap{d:n}Object:: map_object wMap{d:n}
 endr
 wMapObjectsEnd::
 
-	ds 21 ; unused
+; Rolled separately by RollRivalTeams on New Game and New Game+.
+; 0 means never rolled (a save from before the rolls existed).
+wRivalStarterRoll:: db ; 1 to NUM_TYPE_STARTER_CHOICES
+wRivalTeamRoll:: db    ; 1 to NUM_RIVAL_TEAMS
+wLyraStarterRoll:: db  ; 1 to NUM_TYPE_STARTER_CHOICES
+wLyraTeamRoll:: db     ; 1 to NUM_RIVAL_TEAMS
+
+; Rolled by RollTravelerTeams on New Game and New Game+.
+wTravelerTeamRolls:: ds 4 ; 2 bits per trainer: 0 if never rolled, or 1 to NUM_TRAVELER_TEAMS
+
+wKeptBoxMonsValid:: db ; nonzero if the game was started with New Game+; see sKeptBoxMons
+
+; The checksum of the ROM that last saved the game. If it isn't this ROM's, Continue
+; reloads the map (see IsSaveFromOtherRom).
+wSavedRomChecksum:: dw
+
+	ds 10 ; unused
 
 wObjectMasks:: ds NUM_OBJECTS
 
@@ -1869,6 +1884,12 @@ wBattleAnimTemp6:: db
 wBattleAnimTemp7:: db
 wBattleAnimTempPalette::
 wBattleAnimTemp8:: db
+
+; Object slot that BattleAnim_UpdateOAM_All draws first. 0 unless the last
+; frame ran out of OAM, then the first object whose sprites didn't all fit.
+wBattleAnimOAMStartObject:: db
+; First object cut this frame, or -1.
+wBattleAnimOAMCutObject:: db
 
 wSurfWaveBGEffect:: ds $32
 wBattleAnimsEnd::

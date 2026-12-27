@@ -210,7 +210,7 @@ DEF PLAYERSPRITESETUP_RESET_ACTION_F    EQU 7
 	const PLAYER_FEMALE ; 1
 	const PLAYER_ENBY   ; 2
 	const PLAYER_BETA   ; 3
-	const PLAYER_DAWN   ; 4
+	const PLAYER_TWINTAILS   ; 4
 ; Pokémon Prism's character models, picked on the "Boy"/"Girl" lists
 ; (boys are odd and girls are even, as in Prism's p0-p11 order)
 DEF FIRST_PLAYER_MODEL EQU const_value
@@ -230,7 +230,7 @@ DEF FIRST_PLAYER_MODEL EQU const_value
 	const PLAYER_MODEL_GIRL7 ; 18 (Serena; not from Prism)
 	const PLAYER_MODEL_BOY8  ; 19 (the purple hat trainer)
 	const PLAYER_MODEL_GIRL8 ; 20 (the ponytail girl)
-	const PLAYER_MODEL_BOY9  ; 21 (the blue jacket boy)
+	const PLAYER_MODEL_GIRL10 ; 21 (the blue jacket girl; odd unlike the other girls)
 	const PLAYER_MODEL_GIRL9 ; 22 (the red-haired girl)
 	const PLAYER_MODEL_BOY10 ; 23 (Hilbert)
 	const PLAYER_MODEL_BOY11 ; 24 (the BW2 boy; even unlike the other boys)
@@ -242,10 +242,15 @@ DEF NUM_PLAYER_MODELS EQU NUM_PLAYER_GENDERS - FIRST_PLAYER_MODEL
 DEF NUM_SKIN_TONES EQU 7
 
 ; wPlayerOutfitColor:: (high byte)
-DEF OUTFIT_COLOR_SET_F EQU 7 ; bit 15 of the RGB color; clear = the character's own color
+DEF OUTFIT_COLOR_SET_F EQU 7 ; bit 15 of the RGB color; clear = DEFAULT_OUTFIT_COLOR
+DEF DEFAULT_OUTFIT_COLOR EQU 0 | 8 << 5 | 31 << 10 ; the blue of Prism's characters, for pics
+
+; wPlayerBagColor:: (0 = the character's own Bag colors)
+DEF BAG_COLOR_BLACK EQU 16 ; after the 15 preset outfit colors
+DEF NUM_BAG_COLORS EQU BAG_COLOR_BLACK
 
 ; OBJ palette used for the Fly destination cursor in the Pokégear
-; (after the first four player icon palettes; Dawn's icon uses PAL_OW_PINK)
+; (after the first four icon palettes; the player's icon uses DEFAULT_PLAYER_OW_PAL)
 DEF POKEGEAR_FLY_OBJ_PAL EQU PLAYER_BETA + 1
 
 ; wMapStatus::

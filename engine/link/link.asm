@@ -2224,8 +2224,8 @@ PerformLinkChecks:
 	; Check version
 	call CheckCorrectLinkVersion
 	cp TRUE
-	jr c, .WrongVersion
-	jr nz, .WrongMinVersion
+	jmp c, .WrongVersion
+	jmp nz, .WrongMinVersion
 
 	; Perform options byte transfers
 	ld hl, wLinkPolishedMiscBuffer + 3
