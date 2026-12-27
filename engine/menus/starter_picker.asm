@@ -5,6 +5,8 @@ DEF wStarterPickerType EQUS "wStringBuffer4" ; STARTERS_* constant
 DEF wStarterPickerPos EQUS "wStringBuffer4 + 1" ; 0 to [wExtraStarterCount] - 1
 DEF wStarterPickerTimer EQUS "wStringBuffer4 + 2" ; for the chosen mini's animation
 
+DEF PAL_PICKER_PORTRAIT_EXTRA EQU PAL_PICKER_CELLS + 1 ; see SetMenuPicAttributes
+
 DEF STARTER_PICKER_COLUMNS EQU 3
 DEF MINI_TILES EQU 8 ; two frames of 2x2 tiles
 DEF MINI_FRAME_LENGTH_F EQU 4 ; 16 frames
@@ -76,7 +78,7 @@ RunStarterPicker:
 	call DrawStarterPortrait
 	call LoadStarterPortraitPal
 	call SetDefaultBGPAndOBP
-	call ApplyTilemapInVBlank
+	call ApplyAttrAndTilemapInVBlank
 	jr .loop
 
 .choose
@@ -260,7 +262,17 @@ DrawStarterPortrait:
 	ldh [hGraphicStartTile], a
 	hlcoord 0, 5
 	lb bc, 7, 7
-	farjp PlaceGraphic
+	farcall PlaceGraphic
+
+	; Undo the last pic's extra colors, and set this one's.
+	hlcoord 0, 5, wAttrmap
+	lb bc, 7, 7
+	xor a
+	assert PAL_PICKER_PORTRAIT == 0
+	call FillBoxWithByte
+	hlcoord 0, 5, wAttrmap
+	ld e, PAL_PICKER_PORTRAIT_EXTRA
+	farjp SetMenuPicAttributes
 
 SetPickedStarterSpecies:
 	call GetPickedStarter
@@ -322,9 +334,16 @@ LoadStarterPortraitPal:
 	ld de, wBGPals1 palette PAL_PICKER_PORTRAIT
 	ld bc, 1 palettes
 	call FarCopyColorWRAM
+	ld hl, StarterPicBasePal
+	ld de, wBGPals1 palette PAL_PICKER_PORTRAIT_EXTRA
+	ld bc, 1 palettes
+	call FarCopyColorWRAM
 	call SetPickedStarterSpecies
 	ld de, wBGPals1 palette PAL_PICKER_PORTRAIT + 1 colors
-	farjp LoadPokemonPalette
+	farcall LoadPokemonPalette
+	ld hl, wBGPals1 palette PAL_PICKER_PORTRAIT + 1 colors
+	ld de, wBGPals1 palette PAL_PICKER_PORTRAIT_EXTRA + 1 colors
+	farjp SetMenuPicColors
 
 StarterPicBasePal:
 ; the second and third colors are the Pokemon's
