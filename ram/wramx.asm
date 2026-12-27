@@ -1087,7 +1087,8 @@ wLyraStarterRoll:: db  ; 1 to NUM_TYPE_STARTER_CHOICES
 wLyraTeamRoll:: db     ; 1 to NUM_RIVAL_TEAMS
 
 ; Rolled by RollTravelerTeams on New Game and New Game+.
-wTravelerTeamRolls:: ds 4 ; 2 bits per trainer: 0 if never rolled, or 1 to NUM_TRAVELER_TEAMS
+; Each trainer has a 3-bit roll: 0 if never rolled, or 1 to NUM_TRAVELER_TEAMS.
+wTravelerTeamRolls:: ds 4 ; low 2 bits of the rolls
 
 wKeptBoxMonsValid:: db ; nonzero if the game was started with New Game+; see sKeptBoxMons
 
@@ -1095,7 +1096,9 @@ wKeptBoxMonsValid:: db ; nonzero if the game was started with New Game+; see sKe
 ; reloads the map (see IsSaveFromOtherRom).
 wSavedRomChecksum:: dw
 
-	ds 10 ; unused
+wTravelerTeamHighRolls:: ds 4 ; high bit of each roll in wTravelerTeamRolls, 4 per byte
+
+	ds 6 ; unused
 
 wObjectMasks:: ds NUM_OBJECTS
 
