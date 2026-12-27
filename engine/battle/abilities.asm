@@ -2519,8 +2519,9 @@ IsPunchingMove:
 ; Fury Strikes counts as one (Comet Punch) for CometPunchUsers, Ice Shard
 ; (Bullet Punch) for BulletPunchUsers, Shadow Sneak (Mach Punch) for
 ; MachPunchUsers, Drill Peck (Meteor Mash, Plasma Fists) for MeteorMashUsers and
-; PlasmaFistsUsers, Ceaseless Edge (Focus Punch) for FocusPunchUsers, and Head
-; Smash (Headlong Rush) for HeadlongRushUsers. The
+; PlasmaFistsUsers, Ceaseless Edge (Focus Punch) for FocusPunchUsers, Head
+; Smash (Headlong Rush) for HeadlongRushUsers, and Rage (Rage Fist) for
+; RageFistUsers. The
 ; elemental punches are not punches for ElemFangUsers (they're fangs).
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
@@ -2542,6 +2543,8 @@ IsPunchingMove:
 	jr z, .ceaseless_edge
 	cp HEAD_SMASH
 	jr z, .head_smash
+	cp RAGE
+	jr z, .rage
 	cp DIZZY_PUNCH
 	jr z, .dizzy_punch
 	ld hl, PunchingMoves
@@ -2595,6 +2598,10 @@ IsPunchingMove:
 
 .head_smash
 	ld hl, HeadlongRushUsers
+	jr .check_users
+
+.rage
+	ld hl, RageFistUsers
 	jr .check_users
 
 .fury_strikes
@@ -2682,7 +2689,8 @@ IsSlicingMove:
 	ret
 
 .rage
-; Kowtow Cleave, VikingCleave and Sacred Sword are slicing moves, Rage and Darkest Lariat aren't
+; Kowtow Cleave, VikingCleave and Sacred Sword are slicing moves, Rage, Darkest
+; Lariat and Rage Fist aren't
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_ALWAYS_HIT

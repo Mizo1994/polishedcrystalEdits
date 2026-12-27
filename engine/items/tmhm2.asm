@@ -1019,8 +1019,8 @@ GetMoveDesc:
 .not_feint_attack
 	cp RAGE
 	jr nz, .not_rage
-	; Rage's slot doubles as Kowtow Cleave, Darkest Lariat, VikingCleave and
-	; Sacred Sword
+	; Rage's slot doubles as Kowtow Cleave, Darkest Lariat, VikingCleave,
+	; Sacred Sword and Rage Fist
 	farcall GetRageFormIndex
 	and a
 	ld hl, RageDescription
@@ -1034,7 +1034,10 @@ GetMoveDesc:
 	dec a
 	ld hl, VikingCleaveDescription
 	ret z
+	dec a
 	ld hl, SacredSwordDescription
+	ret z
+	ld hl, RageFistDescription
 	ret
 
 .not_rage

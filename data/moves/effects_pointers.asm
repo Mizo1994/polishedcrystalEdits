@@ -221,4 +221,5 @@ MoveEffectsPointers:
 	dw MortalSpin
 	dw DragonTail
 	dw Superpower
+	dw ConditionalBoostHit ; EFFECT_RAGE_FIST
 	assert_table_length NUM_MOVE_EFECTS

@@ -133,6 +133,7 @@ INCLUDE "data/pokemon/kowtow_cleave_users.asm"
 INCLUDE "data/pokemon/darkest_lariat_users.asm"
 INCLUDE "data/pokemon/viking_cleave_users.asm"
 INCLUDE "data/pokemon/sacred_sword_users.asm"
+INCLUDE "data/pokemon/rage_fist_users.asm"
 INCLUDE "data/pokemon/revelation_dance_users.asm"
 INCLUDE "data/pokemon/sparkling_aria_users.asm"
 INCLUDE "data/pokemon/drum_beating_users.asm"
@@ -1802,9 +1803,11 @@ AdjustBattleMoveType:
 
 .KowtowCleave:
 ; Rage's slot used as Kowtow Cleave (accuracy -1), Darkest Lariat, VikingCleave
-; (the Steel-type variant) or Sacred Sword (the Fighting-type one): stronger, and
-; instead of raising a stat, the first never misses, the second and the fourth ignore
-; the target's stat changes and the third does both.
+; (the Steel-type variant), Sacred Sword (the Fighting-type one) or Rage Fist (the
+; Ghost-type one): instead of raising a stat, the first never misses, the second and
+; the fourth ignore the target's stat changes, the third does both, and the fifth is
+; weaker but gets stronger the more the user was hit (see RageFistBoost). The others
+; are stronger than Rage.
 	push de
 	ld a, d
 	cp STEEL
@@ -1817,6 +1820,11 @@ AdjustBattleMoveType:
 	lb de, EFFECT_DARKEST_LARIAT, SACRED_SWORD_POWER
 	jr .got_rage_variant
 .not_sacred_sword
+	cp GHOST
+	jr nz, .not_rage_fist
+	lb de, EFFECT_RAGE_FIST, RAGE_FIST_POWER
+	jr .got_rage_variant
+.not_rage_fist
 	inc e
 	assert KOWTOW_CLEAVE_POWER == DARKEST_LARIAT_POWER
 	lb de, EFFECT_ALWAYS_HIT, KOWTOW_CLEAVE_POWER
@@ -2350,6 +2358,9 @@ MoveStatVariants:
 	db RAGE
 	dw SacredSwordUsers
 	db FIGHTING, 100
+	db RAGE
+	dw RageFistUsers
+	db GHOST, 100
 	db BUG_BUZZ
 	dw SparklingAriaUsers
 	db WATER, 0
@@ -4146,6 +4157,8 @@ MoveNameVariants:
 	dw VikingCleaveUsers, .VikingCleave
 	db RAGE
 	dw SacredSwordUsers, .SacredSword
+	db RAGE
+	dw RageFistUsers, .RageFist
 	db BUG_BUZZ
 	dw SparklingAriaUsers, .SparklingAria
 	db LEECH_LIFE_HORN_LEECH_BITTER_BLADE
@@ -4356,6 +4369,7 @@ MoveNameVariants.BloodMoon:   db "Blood Moon@"
 MoveNameVariants.HydraBlast:  db "Hydra Blast@"
 MoveNameVariants.VikingCleave: db "VikingCleave@"
 MoveNameVariants.SacredSword: db "Sacred Sword@"
+MoveNameVariants.RageFist:    db "Rage Fist@"
 MoveNameVariants.BulletPunch: db "Bullet Punch@"
 MoveNameVariants.Accelerock:  db "Accelerock@"
 MoveNameVariants.MachPunch:   db "Mach Punch@"
@@ -4903,7 +4917,12 @@ GetFeintAttackFormIndex::
 
 GetRageFormIndex::
 ; Uses wListMovesSpecies/Form. Returns a = 0 Rage, 1 Kowtow Cleave, 2 Darkest Lariat,
-; 3 VikingCleave, 4 Sacred Sword.
+; 3 VikingCleave, 4 Sacred Sword, 5 Rage Fist.
+	ld hl, RageFistUsers
+	call GetListMovesFormIndex
+	and a
+	ld a, 5
+	ret nz
 	ld hl, SacredSwordUsers
 	call GetListMovesFormIndex
 	and a
@@ -5353,6 +5372,7 @@ MoveAnimVariants:
 	anim_variant RAGE, ANIM_DARKEST_LARIAT, DarkestLariatUsers
 	anim_variant RAGE, ANIM_VIKING_CLEAVE, VikingCleaveUsers
 	anim_variant RAGE, ANIM_SACRED_SWORD, SacredSwordUsers
+	anim_variant RAGE, ANIM_RAGE_FIST, RageFistUsers
 	anim_variant VENOSHOCK, ANIM_GRAVEL_STORM, GravelStormUsers
 	anim_variant ICICLE_SPEAR, ANIM_WATER_SHURIKEN, WaterShurikenUsers
 	anim_variant MAGNITUDE, ANIM_BULLET_SEED, BulletSeedUsers

@@ -1878,6 +1878,7 @@ DealDamageToOpponent:
 ; ONLY runs from attacking damage.
 	ld hl, wBattleTurnFlags
 	set TURNFLAG_TOOK_DAMAGE_F, [hl]
+	farcall CountHitTaken ; for Rage Fist
 	call GetOpponentIgnorableAbility
 	cp BERSERK
 	jr z, .berserk

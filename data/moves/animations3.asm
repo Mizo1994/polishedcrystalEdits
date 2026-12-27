@@ -2379,3 +2379,58 @@ BattleAnim3_TerrainPulse:
 	anim_obj ANIM_OBJ_RAZOR_LEAF, 136, 52, $d0
 	anim_wait 56
 	anim_ret
+
+BattleAnim3_RageFist:
+	; Rage's slot for Rage Fist users: ghostly fire gathers around the user as its rage
+	; builds up in the dark, then blazing fists rain down on the target, and a last huge
+	; punch blows up in ghost fire
+	anim_2gfx ANIM_GFX_HIT, ANIM_GFX_FIRE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_WILL_O_WISP
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_PURPLE
+	anim_bgeffect ANIM_BG_NIGHT_OVERLAY, $0, $0, $0
+	anim_bgeffect ANIM_BG_SHAKE_MON_X, $0, BG_EFFECT_USER, $2
+	anim_sound 0, 0, SFX_RAGE
+.rage
+	anim_obj ANIM_OBJ_BURNED, 28, 96, $10
+	anim_obj ANIM_OBJ_BURNED, 60, 96, $90
+	anim_wait 8
+	anim_loop 6, .rage
+	anim_incbgeffect ANIM_BG_SHAKE_MON_X
+	anim_wait 12
+	anim_incbgeffect ANIM_BG_NIGHT_OVERLAY
+	anim_wait 28
+
+	; the flurry
+	anim_bgp $1b
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $24, $1, $0
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_PUNCH, 120, 44, $0
+	anim_obj ANIM_OBJ_BURNED, 120, 48, $10
+	anim_wait 7
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_PUNCH, 148, 60, $0
+	anim_obj ANIM_OBJ_BURNED, 148, 64, $90
+	anim_wait 7
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_PUNCH, 144, 38, $0
+	anim_obj ANIM_OBJ_BURNED, 144, 42, $10
+	anim_wait 7
+	anim_sound 0, 1, SFX_COMET_PUNCH
+	anim_obj ANIM_OBJ_PUNCH, 122, 62, $0
+	anim_obj ANIM_OBJ_BURNED, 122, 66, $90
+	anim_wait 16
+
+	; the last punch
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $30, $3, $0
+	anim_obj ANIM_OBJ_LONG_PUNCH, 136, 52, $0
+	anim_obj ANIM_OBJ_HIT_BIG_YFIX, 136, 52, $0
+.blaze
+	anim_obj ANIM_OBJ_BURNED, 116, 56, $10
+	anim_obj ANIM_OBJ_BURNED, 152, 56, $90
+	anim_wait 7
+	anim_loop 5, .blaze
+	anim_wait 24
+	anim_bgp $e4
+	anim_wait 8
+	anim_ret

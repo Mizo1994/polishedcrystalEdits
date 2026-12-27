@@ -1345,6 +1345,11 @@ SacredSwordDescription:
 	next "foe's stat changes."
 	done
 
+RageFistDescription:
+	text "Gets stronger each"
+	next "time user was hit."
+	done
+
 FlowerTrickDescription:
 	text "Never misses and"
 	next "always crits."

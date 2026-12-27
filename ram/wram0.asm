@@ -1556,3 +1556,13 @@ SECTION "Regal Shield", WRAM0
 ; Bit n is set once party mon n has lost its Regal Shield barrier this battle.
 wPlayerRegalShieldBroken:: db
 wEnemyRegalShieldBroken:: db
+
+
+SECTION "Hits Taken", WRAM0
+
+; How many times each party mon was hit this battle, up to MAX_RAGE_FIST_HITS (see
+; CountHitTaken).
+wHitsTaken::
+wPlayerHitsTaken:: ds PARTY_LENGTH
+wEnemyHitsTaken:: ds PARTY_LENGTH
+wHitsTakenEnd::
