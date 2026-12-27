@@ -229,11 +229,15 @@ if !DEF(MONOCHROME) && !DEF(NOIR)
 	assert VIVILLON + 1 == FLABEBE && FLABEBE + 1 == FLOETTE && FLOETTE + 1 == FLORGES
 	assert HIGH(ZIGZAGOON) << MON_EXTSPECIES_F == EXTSPECIES_MASK
 	assert ZIGZAGOON + 1 == LINOONE && LINOONE + 1 == OBSTAGOON
-	; Zigzagoon, Linoone and Obstagoon stay gray, since varying their colors
-	; would tint them (their shiny colors do vary)
+	assert HIGH(EMOLGA) << MON_EXTSPECIES_F == EXTSPECIES_MASK
+	; Emolga, Zigzagoon, Linoone and Obstagoon stay gray, since varying their
+	; colors would tint them (their shiny colors do vary)
+	cp LOW(EMOLGA)
+	jr z, .gray
 	sub LOW(ZIGZAGOON)
 	cp OBSTAGOON - ZIGZAGOON + 1
 	jr nc, .not_gray
+.gray
 	ld a, [wColorVaryShiny]
 	and SHINY_MASK
 	jr nz, .VaryColors
