@@ -497,11 +497,11 @@ RollTravelerTeams:
 ; Called for New Game and New Game+.
 	ld hl, wTravelerTeamRolls
 	assert NUM_TRAVELERS == 4 * 4 ; 4 bytes with 4 rolls each
-	assert NUM_TRAVELER_TEAMS == %11
+	assert NUM_TRAVELER_TEAMS <= %111
 	ld b, 4
 .byte
 	ld c, 4
-	ld d, 0
+	ld de, 0 ; d = low bits, e = high bits
 .roll
 	push hl
 	push de
@@ -512,13 +512,27 @@ RollTravelerTeams:
 	pop de
 	pop hl
 	inc a
+	sla e
+	bit 2, a
+	jr z, .got_high_bit
+	inc e
+.got_high_bit
+	and %11
 	sla d
 	sla d
 	or d
 	ld d, a
 	dec c
 	jr nz, .roll
-	ld [hli], a
+	push hl
+	ld [hl], d
+	push bc
+	ld bc, wTravelerTeamHighRolls - wTravelerTeamRolls
+	add hl, bc
+	pop bc
+	ld [hl], e
+	pop hl
+	inc hl
 	dec b
 	jr nz, .byte
 	ret
@@ -537,16 +551,29 @@ GetTravelerTeam:
 	adc HIGH(wTravelerTeamRolls)
 	sub l
 	ld h, a
-	ld a, [hl]
+	ld e, [hl]
+	push bc
+	ld bc, wTravelerTeamHighRolls - wTravelerTeamRolls
+	add hl, bc
+	pop bc
+	ld d, [hl]
 	inc c
 	jr .handle_loop
 .loop
-	rrca
-	rrca
+	srl e
+	srl e
+	srl d
 .handle_loop
 	dec c
 	jr nz, .loop
+	ld a, d
+	and %1
+	add a
+	add a
+	ld d, a
+	ld a, e
 	and %11
+	or d
 	jr z, .not_rolled
 	dec a
 	ret

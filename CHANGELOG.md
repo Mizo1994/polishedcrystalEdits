@@ -40,7 +40,7 @@ Changes since v3.2.3 include a fourth player character, a cable car to Mt. Moon 
 
 #### Menus and options
 
-- A choice of Normal or Hard Gyms when you start a new game, right after customizing your character. Hard Gyms give Johto's Gyms, the Elite Four, and the Champion stronger teams, including their rematches.
+- A choice of Normal or Hard Gyms when you start a new game, right after customizing your character. Hard Gyms give the Gyms in Johto and Kanto, the Elite Four, and the Champion stronger teams, including their rematches.
 - A choice of Ask, Always, or Never for nicknaming new Pokémon.
 - Choose how many items to sell to the Gourmet, Ore, and Fossil Maniacs and see the total price for your selection.
 - A "Keep fishing?" prompt to try the same rod again when nothing bites.
@@ -123,6 +123,10 @@ Changes since v3.2.3 include a fourth player character, a cable car to Mt. Moon 
 - Give Drowzee and Hypno Bad Dreams, which damages sleeping foes each turn unless they have Magic Guard.
 - Give Hoppip, Skiploom, and Jumpluff Wind Rider, which blocks wind moves and raises Attack when hit by one.
 - Give both Sandshrew forms and Kantonian Sandslash Sharpness. Alolan Sandslash gains Iron Barbs, Kantonian Persian gets Super Luck in place of Limber, and Dudunsparce's hidden ability changes to Sand Stream.
+- Give Perrserker Sharpness in place of Battle Armor. After the Elite Four, the traveling trainers Adam, Bruce, and Soren each have one that uses VikingCleave, and your rival's Kingambit uses Kowtow Cleave.
+- The traveling trainers Andre and Magnus can have a Raticate, and Bruce and Candela a Luxray, with Strong Jaw and four biting moves.
+- Each traveling trainer now has five teams instead of three, and New Game or New Game+ picks one of them. The 32 new teams include a flying team led by Aerodactyl or Noivern with Wyvern Cry, dragon teams with Dragon Cheer and a Harbinger Draconeon, teams that wear you down with Grudge, Séance, Curse, Spellbind, and Fairy Dust, and many rarely used Pokémon.
+- Johto's regular trainers are a little tougher: their strongest Pokémon hold items, most trainers who had only one Pokémon have a partner for it, twelve trainers who relied on level-up moves have proper movesets, and a few Pokémon that were overdue have evolved.
 - Give X-Scissor a high critical-hit ratio and increase Iron Tail's accuracy to 80%.
 
 ### Fixes
