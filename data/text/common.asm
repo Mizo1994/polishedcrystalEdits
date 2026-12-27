@@ -3189,6 +3189,27 @@ _ElmText5::
 	line "#mon every day."
 	prompt
 
+if !DEF(FAITHFUL)
+SECTION "_HardGymsText", ROMX
+_HardGymsText::
+	text "How tough should"
+	line "Johto's Gyms be?"
+
+	para "Hard Gyms give the"
+	line "Leaders and their"
+	cont "trainers stronger"
+	cont "teams."
+
+	para "The Elite Four and"
+	line "the Champion get"
+	cont "them too."
+
+	para "You can't change"
+	line "this later. Which"
+	cont "will it be?"
+	done
+endc
+
 SECTION "_ElmText6", ROMX
 _ElmText6::
 	text "Please tell me"

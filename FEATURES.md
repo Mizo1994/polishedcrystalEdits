@@ -138,6 +138,7 @@ For the authoritative, per-species rules and the complete list of included Poké
 * Battle Lorelei, Agatha, Bill, Valerie, and some other special characters.
 * Battle Cal in Viridian City's Trainer House if you're a girl, Kay if you're a boy.
 * Rematch the Elite Four at higher levels after earning all 16 badges.
+* Choose Hard Gyms when starting a new game to give Johto's Gyms, the Elite Four, and the Champion stronger teams.
 * Rematch Gym Leaders and other special trainers in the Fighting Dojo after earning all 16 badges.
 * Battle Tower has new trainers.
 * A few NPC trainers have shiny Pokémon.

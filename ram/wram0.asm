@@ -1510,7 +1510,8 @@ wInitialOptions2::
 ; bit 2: no exp on/off (cannot be set together with scaled exp)
 ; bit 3: use RTC
 ; bit 4: evolve in battle
-; bits 5-6: unused
+; bit 5: hard gyms (picked after the player character, not in the options)
+; bit 6: unused
 ; bit 7: ask to reset at start
 	db
 wOptionsEnd::

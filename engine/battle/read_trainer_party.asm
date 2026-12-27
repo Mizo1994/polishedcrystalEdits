@@ -400,6 +400,11 @@ FindTrainerData:
 ; Returns party size in bytes excluding trainer name in b.
 	farcall SetBadgeBaseLevel
 
+if !DEF(FAITHFUL)
+	call FindHardGymParty
+	jr c, SkipTrainerPartiesAndName
+endc
+
 	ld a, [wOtherTrainerClass]
 	dec a
 	ld c, a
@@ -428,6 +433,46 @@ SkipTrainerPartiesAndName:
 	cp '@'
 	jr nz, .skip_name
 	ret
+
+if !DEF(FAITHFUL)
+FindHardGymParty:
+; If hard gyms are on and the current trainer has a party for them, returns carry,
+; with hl pointing to that party in [wTrainerGroupBank], and b = 1.
+	ld a, [wInitialOptions2]
+	and 1 << HARD_GYMS_OPT
+	ret z
+
+	ld a, BANK(HardGymParties)
+	ld [wTrainerGroupBank], a
+	ld hl, HardGymParties
+.loop
+	call GetNextTrainerDataByte
+	and a
+	ret z ; not in the list
+	ld b, a ; class
+	call GetNextTrainerDataByte
+	ld c, a ; ID
+	ld a, [wOtherTrainerClass]
+	cp b
+	jr nz, .next
+	ld a, [wOtherTrainerID]
+	cp c
+	jr z, .found
+.next
+	; skip this party by its size
+	call GetNextTrainerDataByte
+	add l
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+	jr .loop
+
+.found
+	ld b, 1
+	scf
+	ret
+endc
 
 GetRivalPartyID:
 ; The rival's and Lyra's scripts load 3 party IDs per battle, one for each
@@ -528,6 +573,9 @@ GetNextTrainerDataByte:
 ; must come before the EVSpreads table below, to define
 ; the EV_SPREAD_* values and NUM_EV_SPREADS total
 INCLUDE "data/trainers/parties.asm"
+if !DEF(FAITHFUL)
+INCLUDE "data/trainers/hard_gym_parties.asm"
+endc
 
 
 SECTION "DV and EV Spreads", ROMX
