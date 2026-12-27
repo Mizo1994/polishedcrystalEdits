@@ -868,3 +868,8 @@ INCLUDE "engine/gfx/belle_cheeks.asm"
 SECTION "Traveling Trainers", ROMX
 
 INCLUDE "engine/events/traveling_trainers.asm"
+
+
+SECTION "Battle Frame", ROMX
+
+INCLUDE "engine/gfx/battle_frame.asm"

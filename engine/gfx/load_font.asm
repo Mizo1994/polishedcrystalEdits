@@ -82,6 +82,7 @@ _LoadFrame::
 
 LoadBattleFontsHPBar:
 	call _LoadFontsBattleExtra
+	farcall LoadBattleFrame
 	; fallthrough
 
 LoadSummaryStatusIcon:

@@ -919,6 +919,7 @@ INCLUDE "gfx/pokemon/tinkatuff/normal.pal"
 INCLUDE "gfx/pokemon/tinkatuff/shiny.pal"
 INCLUDE "gfx/pokemon/tinkaton/normal.pal"
 INCLUDE "gfx/pokemon/tinkaton/shiny.pal"
+RockruffPalettes: ; see UseMiniPalettePointer
 INCLUDE "gfx/pokemon/rockruff/normal.pal"
 INCLUDE "gfx/pokemon/rockruff/shiny.pal"
 INCLUDE "gfx/pokemon/lycanroc/normal.pal"
@@ -1254,6 +1255,20 @@ MawileMiniPalettes: ; see UseMiniPalettePointer
 	RGB 12, 12, 12
 	RGB 31, 25, 08
 	RGB 16, 11, 25
+
+RockruffMiniPalettes: ; see UseMiniPalettePointer
+	table_width 4 colors
+	; ROCKRUFF
+	RGB 27, 20, 13
+	RGB 14, 09, 05
+INCLUDE "gfx/pokemon/rockruff/shiny.pal"
+	; LYCANROC
+	RGB 26, 18, 13
+	RGB 14, 09, 07
+	RGB 10, 16, 23
+	RGB 05, 08, 13
+	assert_table_length 2
+.End:
 
 ; Vivillon's, Floette's, and Florges' minis use the dark color for the wings or
 ; flower. Their light colors must keep the same red and green, and no pic of

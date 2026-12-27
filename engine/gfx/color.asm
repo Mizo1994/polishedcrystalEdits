@@ -828,6 +828,20 @@ if !DEF(MONOCHROME)
 	jr .got_table
 
 .not_mawile
+; So do Rockruff's and Midday Lycanroc's.
+	ld a, l
+	sub LOW(RockruffPalettes)
+	ld e, a
+	ld a, h
+	sbc HIGH(RockruffPalettes)
+	jr nz, .not_rockruff
+	ld a, e
+	cp RockruffMiniPalettes.End - RockruffMiniPalettes
+	jr nc, .not_rockruff
+	ld hl, RockruffMiniPalettes
+	jr .got_table
+
+.not_rockruff
 ; So do Vivillon's and the Flabébé line's.
 	ld a, l
 	sub LOW(VivillonPalettes)
