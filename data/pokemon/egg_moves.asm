@@ -2063,6 +2063,7 @@ SmolivEggSpeciesMoves:
 	db HEALINGLIGHT ; Synthesis
 	db GIGA_DRAIN_PARABOLIC_CHARGE ; Strength Sap → similar move
 	db OVERHEAT_LEAF_DRACO ; Leaf Storm
+	db TRI_ATTACK ; new move
 	db $ff
 
 HatennaEggSpeciesMoves:
