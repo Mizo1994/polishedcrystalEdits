@@ -124,6 +124,7 @@ Changes since v3.2.3 include a fourth player character, a cable car to Mt. Moon 
 - Give Hoppip, Skiploom, and Jumpluff Wind Rider, which blocks wind moves and raises Attack when hit by one.
 - Give both Sandshrew forms and Kantonian Sandslash Sharpness. Alolan Sandslash gains Iron Barbs, Kantonian Persian gets Super Luck in place of Limber, and Dudunsparce's hidden ability changes to Sand Stream.
 - Give Perrserker Sharpness in place of Battle Armor. After the Elite Four, the traveling trainers Adam, Bruce, and Soren each have one that uses VikingCleave, and your rival's Kingambit uses Kowtow Cleave.
+- The traveling trainers Andre and Magnus can have a Raticate, and Bruce and Candela a Luxray, with Strong Jaw and four biting moves.
 - Give X-Scissor a high critical-hit ratio and increase Iron Tail's accuracy to 80%.
 
 ### Fixes
