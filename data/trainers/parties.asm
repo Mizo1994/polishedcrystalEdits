@@ -16950,7 +16950,7 @@ PokefanMGroup:
 	def_trainer WILLIAM, "William"
 	tr_min_badges 2
 	tr_mon LEVEL_FROM_BADGES + 4, RAICHU @ ORAN_BERRY
-		tr_moves THUNDERBOLT, GUST, WATER_GUN, NASTY_PLOT
+		tr_moves THUNDERBOLT, DRILL_PECK_LEAF_BLADE_METEOR_MASH_RAGING_BULL, FLASH_CANNON, NASTY_PLOT
 	end_trainer
 
 	def_trainer ROBERT, "Robert"
