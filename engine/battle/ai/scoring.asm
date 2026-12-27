@@ -1053,8 +1053,20 @@ AI_Smart_Tailwind:
 	ret
 
 AI_Smart_MagnetRise:
-; Discourage this move unless we're facing a Ground type and not about to faint.
-; Otherwise, 80% chance to greatly encourage it.
+; Always set this move up on the user's first turn out, since it lifts the whole
+; team. After that, discourage it unless we're facing a Ground type and not about
+; to faint. Otherwise, 80% chance to greatly encourage it.
+	ld a, [wEnemyTurnsTaken]
+	cp 2 ; already counts this turn
+	jr nc, .not_first_turn
+	call AICheckEnemyQuarterHP
+	jr nc, .not_first_turn
+	dec [hl]
+	dec [hl]
+	dec [hl]
+	ret
+
+.not_first_turn
 	ld a, [wBattleMonType1]
 	cp GROUND
 	jr z, .ground
