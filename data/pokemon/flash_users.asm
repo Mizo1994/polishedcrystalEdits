@@ -3,6 +3,9 @@
 ; else.
 
 FlashUsers:
+	dp ABRA
+	dp KADABRA
+	dp ALAKAZAM
 	dp AMPHAROS
 	dp BAYLEEF
 	dp BELLOSSOM
