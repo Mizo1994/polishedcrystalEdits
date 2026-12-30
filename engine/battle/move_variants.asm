@@ -636,11 +636,16 @@ IsKickingMove::
 	call CheckUserIsSupercellSlamUser
 	ccf
 	ret nc
-	push hl
-	ld hl, DragonTailUsers
-	call _CheckMoveUserInList
+	call CheckUserIsDragonTailUser
 	ccf
 	ret
+
+CheckUserIsDragonTailUser:
+; Carry if the Pokemon using the current move is a Dragon Tail user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, DragonTailUsers
+	jmp _CheckMoveUserInList
 
 CheckUserIsDireClawUser::
 ; Carry if the Pokemon using the current move is a Dire Claw user.
