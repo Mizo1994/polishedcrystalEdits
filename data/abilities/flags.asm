@@ -205,4 +205,5 @@ AbilityFlags:
 	abilflag REGAL_SHIELD
 	abilflag SUPREME_OVERLORD
 	abilflag MYCELIUM_MIGHT
+	abilflag STRONG_LEGS
 	assert_table_length NUM_ABILITIES

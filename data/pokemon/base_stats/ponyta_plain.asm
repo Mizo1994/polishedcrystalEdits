@@ -7,7 +7,7 @@
 	db NO_ITEM, MARANGABERRY ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for PONYTA, RUN_AWAY, FLASH_FIRE, FLAME_BODY
+	abilities_for PONYTA, STRONG_LEGS, FLASH_FIRE, FLAME_BODY
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 

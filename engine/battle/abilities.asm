@@ -2205,6 +2205,7 @@ OffensiveDamageAbilities:
 	dbw STEELY_SPIRIT, SteelySpiritAbility
 	dbw SHARPNESS, SharpnessAbility
 	dbw STRONG_JAW, StrongJawAbility
+	dbw STRONG_LEGS, StrongLegsAbility
 	dbw PUNK_ROCK, PunkRockAbility
 	dbw SUPREME_OVERLORD, SupremeOverlordAbility
 	dbw FRISK, FriskDamageAbility
@@ -2790,6 +2791,13 @@ StrongJawAbility:
 	jmp MultiplyAndDivide
 
 INCLUDE "data/moves/biting_moves.asm"
+
+StrongLegsAbility:
+; 150% damage for kicking moves
+	farcall IsKickingMove
+	ret nc
+	ln a, 3, 2 ; x1.5
+	jmp MultiplyAndDivide
 
 SandForceAbility:
 ; 130% damage for Ground/Rock/Steel-type moves in a sandstorm, not hurt by Sandstorm

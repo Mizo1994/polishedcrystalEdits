@@ -587,6 +587,66 @@ CheckBitterMaliceFreeze::
 	and a
 	ret
 
+IsKickingMove::
+; Carry if the current move is a kicking move: Double Kick (and Triple Kick), Low
+; Kick, High Jump Kick, Stomp, and Trop Kick, Blaze Kick and Thunder Kick (Dizzy
+; Punch's, Icicle Crash's and Play Rough's slots for their users). The other moves
+; that share a kick's slot aren't kicks: Sizzly Slide (Low Kick), Dragon Tail and
+; Supercell Slam (High Jump Kick), and Dire Claw (Stomp).
+; Preserves bc, de and hl.
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	cp DOUBLE_KICK
+	jr z, .yes
+	cp DIZZY_PUNCH
+	jmp z, CheckUserIsTropKickUser
+	cp ICICLE_CRASH
+	jmp z, CheckUserIsBlazeKickUser
+	cp PLAY_ROUGH
+	jr z, .thunder_kick
+	cp STOMP_DIRE_CLAW
+	jr z, .stomp
+	cp LOW_KICK
+	jr z, .low_kick
+	cp HI_JUMP_KICK
+	jr z, .hi_jump_kick
+	and a
+	ret
+
+.yes
+	scf
+	ret
+
+.thunder_kick
+	push hl
+	ld hl, ThunderKickUsers
+	jmp _CheckMoveUserInList
+
+.stomp
+	call CheckUserIsDireClawUser
+	ccf
+	ret
+
+.low_kick
+	call CheckUserMoveIsPartnerMove ; Sizzly Slide
+	ccf
+	ret
+
+.hi_jump_kick
+	call CheckUserIsSupercellSlamUser
+	ccf
+	ret nc
+	call CheckUserIsDragonTailUser
+	ccf
+	ret
+
+CheckUserIsDragonTailUser:
+; Carry if the Pokemon using the current move is a Dragon Tail user.
+; Preserves bc, de and hl.
+	push hl
+	ld hl, DragonTailUsers
+	jmp _CheckMoveUserInList
+
 CheckUserIsDireClawUser::
 ; Carry if the Pokemon using the current move is a Dire Claw user.
 ; Preserves bc, de and hl.
