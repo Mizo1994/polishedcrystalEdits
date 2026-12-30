@@ -7,7 +7,7 @@
 	db NO_ITEM, NO_ITEM ; held items
 	dn GENDER_F50, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
 
-	abilities_for MUDBRAY, OWN_TEMPO, RESOLUTE_GUARD, INNER_FOCUS
+	abilities_for MUDBRAY, OWN_TEMPO, RESOLUTE_GUARD, STRONG_LEGS
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 

@@ -189,6 +189,7 @@ AbilityDescriptions:
 	dw RegalShieldDescription
 	dw SupremeOverlordDescription
 	dw MyceliumMightDescription
+	dw StrongLegsDescription
 	assert_table_length NUM_ABILITIES
 
 NoAbilityDescription:
@@ -1112,4 +1113,9 @@ SupremeOverlordDescription:
 MyceliumMightDescription:
 	text "Slow status moves."
 	next "Powders hit all."
+	done
+
+StrongLegsDescription:
+	text "Kicking moves do"
+	next "50% more damage."
 	done

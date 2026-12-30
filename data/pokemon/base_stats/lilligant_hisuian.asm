@@ -7,7 +7,7 @@
 	db NO_ITEM, MIRACLE_SEED ; held items
 	dn GENDER_F100, HATCH_MEDIUM_FAST ; gender ratio, step cycles to hatch
 
-	abilities_for LILLIGANT_HISUIAN, CHLOROPHYLL, HUSTLE, LEAF_GUARD
+	abilities_for LILLIGANT_HISUIAN, CHLOROPHYLL, HUSTLE, STRONG_LEGS
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_PLANT, EGG_PLANT ; egg groups
 

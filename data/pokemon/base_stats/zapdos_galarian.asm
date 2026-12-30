@@ -7,7 +7,7 @@
 	db ALWAYS_ITEM_2, LUM_BERRY ; held items
 	dn GENDER_UNKNOWN, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for ZAPDOS_GALARIAN, DEFIANT, DEFIANT, DEFIANT
+	abilities_for ZAPDOS_GALARIAN, DEFIANT, STRONG_LEGS, DEFIANT
 	db GROWTH_SLOW ; growth rate
 	dn EGG_NONE, EGG_NONE ; egg groups
 

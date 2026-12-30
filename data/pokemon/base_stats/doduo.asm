@@ -7,7 +7,7 @@
 	db NO_ITEM, SHARP_BEAK ; held items
 	dn GENDER_F50, HATCH_FASTEST ; gender ratio, step cycles to hatch
 
-	abilities_for DODUO, RUN_AWAY, EARLY_BIRD, TANGLED_FEET
+	abilities_for DODUO, STRONG_LEGS, EARLY_BIRD, TANGLED_FEET
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_FLYING, EGG_FLYING ; egg groups
 
