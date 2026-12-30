@@ -2794,74 +2794,10 @@ INCLUDE "data/moves/biting_moves.asm"
 
 StrongLegsAbility:
 ; 150% damage for kicking moves
-	call IsKickingMove
+	farcall IsKickingMove
 	ret nc
 	ln a, 3, 2 ; x1.5
 	jmp MultiplyAndDivide
-
-IsKickingMove:
-; Carry if the used move is a kicking move: Double Kick (and Triple Kick), Low
-; Kick, High Jump Kick, Stomp, and Trop Kick, Blaze Kick and Thunder Kick (Dizzy
-; Punch's, Icicle Crash's and Play Rough's slots for their users). The other moves
-; that share a kick's slot aren't kicks: Sizzly Slide (Low Kick), Dragon Tail and
-; Supercell Slam (High Jump Kick), and Dire Claw (Stomp).
-	ld a, BATTLE_VARS_MOVE
-	call GetBattleVar
-	cp DOUBLE_KICK
-	jr z, .yes
-	cp DIZZY_PUNCH
-	jr z, .trop_kick
-	cp ICICLE_CRASH
-	jr z, .blaze_kick
-	ld hl, ThunderKickUsers
-	cp PLAY_ROUGH
-	jr z, .check_users
-	ld hl, DireClawUsers
-	cp STOMP_DIRE_CLAW
-	jr z, .check_not_users
-	cp LOW_KICK
-	jr z, .low_kick
-	cp HI_JUMP_KICK
-	jr z, .hi_jump_kick
-	and a
-	ret
-
-.yes
-	scf
-	ret
-
-.trop_kick
-	farjp CheckUserIsTropKickUser
-
-.blaze_kick
-	farjp CheckUserIsBlazeKickUser
-
-.low_kick
-	farcall CheckUserMoveIsPartnerMove ; Sizzly Slide
-	ccf
-	ret
-
-.hi_jump_kick
-	ld hl, SupercellSlamUsers
-	call .check_users
-	ccf
-	ret nc
-	ld hl, DragonTailUsers
-.check_not_users
-	call .check_users
-	ccf
-	ret
-
-.check_users
-	push bc
-	push de
-	push hl
-	call GetMoveUserSpeciesForm
-	pop hl
-	farcall CheckSpeciesInList
-	pop de
-	pop bc
-	ret
 
 SandForceAbility:
 ; 130% damage for Ground/Rock/Steel-type moves in a sandstorm, not hurt by Sandstorm
