@@ -1,6 +1,6 @@
 ; AncientPower is a shared move slot: Silver Wind (Bug) for these Pokemon,
 ; Ominous Wind (Ghost) for OminousWindUsers, AncientPower (Rock) for everyone
-; else. Same power, accuracy, PP and 15% chance to raise all stats.
+; else. Same power, accuracy, PP and 20% chance to raise all stats.
 
 SilverWindUsers:
 	dp CATERPIE
