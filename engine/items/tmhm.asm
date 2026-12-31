@@ -46,6 +46,30 @@ CanLearnTMHMMove:
 	ld d, 0
 	farcall SmallFlagAction
 	pop de
+	ld a, c
+	and a
+	ret z
+
+	; The elemental fang/punch tutor only teaches the version that was picked
+	ld a, [wElemTutorFilter]
+	and a
+	ret z
+	push af
+	ld a, [wCurPartySpecies]
+	ld c, a
+	ld a, [wCurForm]
+	ld b, a
+	ld hl, ElemFangUsers
+	farcall CheckSpeciesInList
+	ld b, ELEM_TUTOR_FANGS
+	jr c, .got_version
+	ld b, ELEM_TUTOR_PUNCHES
+.got_version
+	pop af
+	ld c, 0
+	cp b
+	ret nz
+	inc c
 	ret
 
 .end

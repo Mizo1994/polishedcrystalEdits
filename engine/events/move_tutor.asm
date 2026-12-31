@@ -1,3 +1,19 @@
+Special_ElemFangTutor:
+; Special_MoveTutor for an elemental punch/fang slot, only for ElemFangUsers
+	ld a, ELEM_TUTOR_FANGS
+	jr _ElemTutor
+
+Special_ElemPunchTutor:
+; Special_MoveTutor for an elemental punch/fang slot, except for ElemFangUsers
+	ld a, ELEM_TUTOR_PUNCHES
+	; fallthrough
+_ElemTutor:
+	ld [wElemTutorFilter], a
+	call Special_MoveTutor
+	xor a
+	ld [wElemTutorFilter], a
+	ret
+
 Special_MoveTutor:
 	call FadeToMenu
 	call ClearBGPalettes
@@ -14,6 +30,14 @@ Special_MoveTutor:
 	ld [wNamedObjectIndex], a
 	call GetMoveName
 	call CopyName1
+	ld a, [wElemTutorFilter]
+	cp ELEM_TUTOR_FANGS
+	jr nz, .relearner
+	; show the fang's name, as any ElemFangUsers member would see it
+	assert !HIGH(EKANS)
+	lb bc, PLAIN_FORM, EKANS
+	ld de, wStringBuffer2
+	farcall AdjustMoveNameForSpecies
 .relearner
 	farcall ChooseMonToLearnTMHM
 	jr c, .cancel

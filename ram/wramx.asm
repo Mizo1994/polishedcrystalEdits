@@ -323,7 +323,7 @@ wBattleMenuCursorBuffer:: dw
 wCurBattleMon:: db
 wCurMoveNum:: db
 
-	ds 1 ; unused
+wElemTutorFilter:: db ; ELEM_TUTOR_* constant; 0 outside the elemental fang/punch tutor
 
 wPCItemsCursor:: db
 wPartyMenuCursor:: db

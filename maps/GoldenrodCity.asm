@@ -148,45 +148,61 @@ MoveTutor:
 	loadmenu .MoveMenuDataHeader
 	verticalmenu
 	closewindow
-	ifequalfwd $1, .FirePunch
+	ifequalfwd $1, .ThunderFang
 	ifequalfwd $2, .ThunderPunch
-	ifequalfwd $3, .IcePunch
+	ifequalfwd $3, .FireFang
+	ifequalfwd $4, .FirePunch
+	ifequalfwd $5, .IceFang
+	ifequalfwd $6, .IcePunch
 	jumpopenedtext GoldenrodCityMoveTutorBButText
 
-.FirePunch:
+.ThunderFang:
+	setval THUNDERPUNCH_THUNDER_FANG
+	sjumpfwd .TeachFang
+
+.FireFang:
 	setval FIRE_PUNCH_FIRE_FANG
+	sjumpfwd .TeachFang
+
+.IceFang:
+	setval ICE_PUNCH_ICE_FANG
+.TeachFang:
 	writetext ClearText
-	special Special_MoveTutor
+	special Special_ElemFangTutor
 	ifequalfwd $0, .TeachMove
 	jumpopenedtext GoldenrodCityMoveTutorBButText
 
 .ThunderPunch:
 	setval THUNDERPUNCH_THUNDER_FANG
-	writetext ClearText
-	special Special_MoveTutor
-	ifequalfwd $0, .TeachMove
-	jumpopenedtext GoldenrodCityMoveTutorBButText
+	sjumpfwd .TeachPunch
+
+.FirePunch:
+	setval FIRE_PUNCH_FIRE_FANG
+	sjumpfwd .TeachPunch
 
 .IcePunch:
 	setval ICE_PUNCH_ICE_FANG
+.TeachPunch:
 	writetext ClearText
-	special Special_MoveTutor
+	special Special_ElemPunchTutor
 	ifequalfwd $0, .TeachMove
 	jumpopenedtext GoldenrodCityMoveTutorBButText
 
 .MoveMenuDataHeader:
 	db MENU_BACKUP_TILES
-	menu_coords 0, 2, 17, 11
+	menu_coords 0, 0, 19, 12
 	dw .MenuData2
 	db 1 ; default option
 
 .MenuData2:
-	db $80 ; flags
-	db 4 ; items
-	db "Fire Attack@"
-	db "Thunder Attack@"
-	db "Ice Attack@"
-	db "Cancel@"
+	db STATICMENU_CURSOR | STATICMENU_NO_TOP_SPACING ; flags
+	db 6 ; items (B cancels)
+	db "Thunder Fang@"
+	db "ThunderPunch@"
+	db "Fire Fang@"
+	db "Fire Punch@"
+	db "Ice Fang@"
+	db "Ice Punch@"
 
 .TeachMove:
 	writetext GoldenrodCityMoveTutorIfYouUnderstandYouveMadeItText
