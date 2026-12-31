@@ -464,9 +464,6 @@ MeteoritePic: INCBIN "gfx/trainers/meteorite.2bpp.lzp"
 SECTION "SilhouettePic", ROMX
 SilhouettePic: INCBIN "gfx/trainers/silhouette.2bpp.lzp"
 
-SECTION "MomPic", ROMX
-MomPic: INCBIN "gfx/trainers/mom.2bpp.lzp"
-
 SECTION "BuenaPic", ROMX
 BuenaPic: INCBIN "gfx/trainers/buena.2bpp.lzp"
 
