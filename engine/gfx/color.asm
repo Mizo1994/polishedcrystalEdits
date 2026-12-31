@@ -559,6 +559,69 @@ InitPokegearPalettes:
 	ld bc, 1 palettes
 	jmp FarCopyColorWRAM
 
+LoadPokegearPhonePalettes:
+; Load the BG palettes used by the phone card, for a portrait of trainer class e.
+	ld a, e
+	and a
+	jr z, .no_portrait
+	call GetTrainerPalettePointer
+	ld de, wBGPals1 palette PAL_PHONE_PORTRAIT
+	call LoadPalette_White_Col1_Col2_Black
+.no_portrait
+	ld hl, .PanelColor
+	ld de, wBGPals1 palette PAL_PHONE_PORTRAIT
+	ld c, 1 colors
+	call LoadPalettes
+	ld hl, .MarkPalettes
+	ld de, wBGPals1 palette PAL_PHONE_READY_MARK
+	ld c, 2 palettes
+	call LoadPalettes
+
+	; the highlight is white text on the Pokégear's dark color
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wBGPals1)
+	ldh [rWBK], a
+	ld hl, wBGPals1 palette 0 + 2 colors
+	ld a, [hli]
+	ld d, [hl]
+	ld hl, wBGPals1 palette PAL_PHONE_HIGHLIGHT
+	ld [hli], a
+	ld [hl], d
+	ld a, [wBGPals1 palette 0]
+	ld [wBGPals1 palette PAL_PHONE_HIGHLIGHT + 3 colors], a
+	ld a, [wBGPals1 palette 0 + 1]
+	ld [wBGPals1 palette PAL_PHONE_HIGHLIGHT + 3 colors + 1], a
+	pop af
+	ldh [rWBK], a
+
+	call ApplyPals
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	ret
+
+if !DEF(MONOCHROME)
+.PanelColor:
+	RGB 27, 30, 31
+.MarkPalettes:
+; ready
+	RGB 31, 31, 31
+	RGB 31, 31, 31
+	RGB 28, 03, 03
+	RGB 28, 03, 03
+; preferred day
+	RGB 31, 31, 31
+	RGB 31, 31, 31
+	RGB 27, 16, 00
+	RGB 27, 16, 00
+else
+.PanelColor:
+	RGB_MONOCHROME_WHITE
+.MarkPalettes:
+	MONOCHROME_RGB_FOUR
+	MONOCHROME_RGB_FOUR
+endc
+
 PokegearOBPals:
 INCLUDE "gfx/icons/icons.pal"
 

@@ -282,7 +282,7 @@ GetYesNoBoxPosition:
 	and a
 	lb bc, SCREEN_WIDTH - 6, 7
 	ret z
-	dec b
+	ld b, 4 ; over the phone contact list, not the portrait
 	ret
 
 NoYesBox:

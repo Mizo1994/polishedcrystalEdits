@@ -6,8 +6,6 @@
 	const POKEGEARCARD_RADIO ; 3
 DEF NUM_POKEGEAR_CARDS EQU const_value
 
-DEF PHONE_DISPLAY_HEIGHT EQU 4
-
 ; PokegearJumptable.Jumptable indexes
 	const_def
 	const POKEGEARSTATE_CLOCKINIT       ; 0
@@ -196,6 +194,12 @@ TownMap_InitCursorAndPlayerIconPositions:
 	ld [wPokegearMapCursorLandmark], a
 	ret
 
+InitPokegearTilemapAndPalettes:
+; The phone card changes some palettes, so reload them for the other cards.
+	call InitPokegearTilemap
+	ld a, CGB_POKEGEAR_PALS
+	jmp GetCGBLayout
+
 InitPokegearTilemap:
 	xor a
 	assert NO_BG_MAP_TRANSFER == 0
@@ -218,6 +222,10 @@ InitPokegearTilemap:
 	call Pokegear_FinishTilemap
 	call TownMapPals
 	ld a, [wPokegearCard]
+	cp POKEGEARCARD_PHONE
+	push af
+	call z, PokegearPhone_SetAttrs
+	pop af
 	cp POKEGEARCARD_MAP
 	jr nz, .not_town_map
 	ld a, [wJumptableIndex]
@@ -310,7 +318,7 @@ InitPokegearTilemap:
 	lb bc, 4, 18
 	call Textbox
 	call .PlacePhoneBars
-	jmp PokegearPhone_UpdateDisplayList
+	jmp PokegearPhone_DrawPage
 
 .PlacePhoneBars:
 	hlcoord 17, 1
@@ -397,7 +405,7 @@ PokegearJumptable:
 	dw PokegearRadio_Joypad
 
 PokegearClock_Init:
-	call InitPokegearTilemap
+	call InitPokegearTilemapAndPalettes
 	ld hl, PokegearText_PressAnyButtonToExit
 	call PrintText
 	ld hl, wJumptableIndex
@@ -499,7 +507,7 @@ PokegearMap_CheckRegion:
 	jmp ExitPokegearRadio_HandleMusic
 
 PokegearMap_Init:
-	call InitPokegearTilemap
+	call InitPokegearTilemapAndPalettes
 	call TownMap_InitFlyPossible
 	ld a, [wPokegearMapPlayerIconLandmark]
 	call PokegearMap_InitPlayerIcon
@@ -775,7 +783,7 @@ TownMap_GetOrangeLandmarkLimits:
 	ret
 
 PokegearRadio_Init:
-	call InitPokegearTilemap
+	call InitPokegearTilemapAndPalettes
 	depixel 4, 10, 4, 4
 	ld a, SPRITE_ANIM_INDEX_RADIO_TUNING_KNOB
 	call InitSpriteAnimStruct
@@ -864,9 +872,6 @@ Pokegear_LoadTilemapRLE:
 	decoord 0, 0
 	jmp CopyRLE
 
-PokegearText_WhomToCall:
-	; Whom do you want to call?
-	text_farend _PokegearAskWhoCallText
 PokegearText_PressAnyButtonToExit:
 	; Press any button to exit.
 	text_farend _PokegearPressButtonText

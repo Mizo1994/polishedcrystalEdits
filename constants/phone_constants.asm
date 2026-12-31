@@ -74,3 +74,26 @@ DEF PHONE_CONTACT_SIZE EQU _RS
 
 ; maximum number of pokegear contacts
 DEF CONTACT_LIST_SIZE EQU 30
+
+; NonTrainerContactInfo struct members
+rsreset
+DEF NONTRAINER_CONTACT_INFO_NAME        rw
+DEF NONTRAINER_CONTACT_INFO_DESCRIPTION rw
+DEF NONTRAINER_CONTACT_INFO_PIC         rb
+DEF NONTRAINER_CONTACT_INFO_SIZE EQU _RS
+
+; Pokégear phone card layout
+DEF PHONE_PANEL_Y              EQU 3
+DEF PHONE_PANEL_HEIGHT         EQU 9
+DEF PHONE_LIST_X               EQU 1 ; cursor, then mark, then name
+DEF PHONE_LIST_Y               EQU 4
+DEF PHONE_DISPLAY_HEIGHT       EQU 7
+DEF PHONE_PORTRAIT_PANEL_X     EQU 11
+DEF PHONE_PORTRAIT_PANEL_WIDTH EQU 8
+
+; Pokégear phone card BG palettes (0 and 1 are the Pokégear interface)
+	const_def 2
+	const PAL_PHONE_PORTRAIT   ; 2
+	const PAL_PHONE_READY_MARK ; 3
+	const PAL_PHONE_DAY_MARK   ; 4
+	const PAL_PHONE_HIGHLIGHT  ; 5
