@@ -526,3 +526,10 @@ DEF FIRST_UNCONDITIONAL_ANIM EQU ANIM_THROW_POKE_BALL
 	const BATTLEANIM_ENEMY_DAMAGE
 	const BATTLEANIM_PLAYER_DAMAGE
 	const BATTLEANIM_HIT_CONFUSION
+
+; wElemTutorFilter values
+; The elemental punches and fangs share move slots (see ElemFangUsers), so the
+; Goldenrod tutor limits which Pokemon can be taught when one is picked.
+	const_def 1
+	const ELEM_TUTOR_FANGS   ; 1
+	const ELEM_TUTOR_PUNCHES ; 2

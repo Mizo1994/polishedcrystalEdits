@@ -108,6 +108,8 @@ SpecialsPointers::
 	add_special GiveOddEgg
 	add_special SoftReset
 	add_special Special_MoveTutor
+	add_special Special_ElemFangTutor
+	add_special Special_ElemPunchTutor
 	add_special SpecialOmanyteChamber
 	add_special Special_DisplayUnownWords
 	add_special SpecialHoOhChamber
