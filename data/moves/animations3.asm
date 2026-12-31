@@ -1943,7 +1943,7 @@ BattleAnim3_ShellTrap:
 BattleAnim3_Defog:
 	; Minimize's slot for Defog users: fog gathers around the target, then a wind from
 	; the user sweeps it away and a gust slams into the target
-	anim_4gfx ANIM_GFX_HAZE, ANIM_GFX_SPEED, ANIM_GFX_WIND, ANIM_GFX_HIT
+	anim_3gfx ANIM_GFX_HAZE, ANIM_GFX_WIND, ANIM_GFX_HIT
 	anim_sound 0, 1, SFX_SURF
 .fog
 	anim_obj ANIM_OBJ_ICE_SHARD_MIST, 132, 40, $0
