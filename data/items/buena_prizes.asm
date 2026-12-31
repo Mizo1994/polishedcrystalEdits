@@ -1,8 +1,8 @@
 BlueCardMartData:
 	db 15
 	db PP_UP,        1
-	db BIG_NUGGET,   3
-	db PP_MAX,       3
+	db BIG_NUGGET,   2
+	db PP_MAX,       2
 	db LEAF_STONE,   2
 	db FIRE_STONE,   2
 	db WATER_STONE,  2
