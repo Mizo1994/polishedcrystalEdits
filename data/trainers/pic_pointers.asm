@@ -212,4 +212,6 @@ TrainerPicPointers::
 	dba CuboneArmorPic
 	dba MeteoritePic
 	dba SilhouettePic
+	dba TeacherFPic ; MOM_PIC, recolored with mom.pal
+	dba BuenaPic
 	assert_table_length NUM_TRAINER_CLASS_PICS

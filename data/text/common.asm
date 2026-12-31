@@ -3937,12 +3937,6 @@ _GearOutOfServiceText::
 	line "service area."
 	prompt
 
-SECTION "_PokegearAskWhoCallText", ROMX
-_PokegearAskWhoCallText::
-	text "Whom do you want"
-	line "to call?"
-	done
-
 SECTION "_PokegearPressButtonText", ROMX
 _PokegearPressButtonText::
 	text "Press any button"

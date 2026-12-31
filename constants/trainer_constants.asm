@@ -1349,6 +1349,10 @@ DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1
 
 	trainerclass SILHOUETTE
 
+	trainerclass MOM_PIC
+
+	trainerclass BUENA_PIC
+
 DEF NUM_TRAINER_CLASS_PICS EQU __trainer_class__ - 1
 
 DEF __trainer_pal__ = 0

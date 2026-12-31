@@ -212,6 +212,8 @@ INCLUDE "gfx/trainers/aerodactyl_fossil.pal"
 INCLUDE "gfx/trainers/cubone_armor.pal"
 INCLUDE "gfx/trainers/meteorite.pal"
 INCLUDE "gfx/trainers/silhouette.pal"
+INCLUDE "gfx/trainers/mom.pal"
+INCLUDE "gfx/trainers/buena.pal"
 else
 rept NUM_TRAINER_CLASS_PICS
 	MONOCHROME_RGB_TWO

@@ -768,6 +768,7 @@ wPokegearRadioMusicPlaying:: db
 wPokegearNumberBuffer:: db
 wPokegearMapCursorSpawnpoint:: db
 wPokegearPhoneMaxContact:: db
+wPokegearPhonePortraitPending:: db
 
 
 SECTION UNION "Misc 404", WRAM0
