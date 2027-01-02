@@ -168,8 +168,7 @@ DEF TWILIGHT_TURNS         EQU 5
 DEF EERIE_SPELL_PP_DROP    EQU 3
 
 ; PP that Grudge takes from the target's last move at the end of each turn
-DEF GRUDGE_FIRST_PP_DROP   EQU 4 ; on the turn it is used
-DEF GRUDGE_PP_DROP         EQU 1 ; on each turn after that
+DEF GRUDGE_PP_DROP         EQU 2
 
 ; wPlayerTauntCount and wEnemyTauntCount
 DEF TAUNT_COUNT_MASK       EQU %00000111

@@ -1,9 +1,8 @@
 GrudgeEffect:
 ; Shell Smash's slot used as Grudge: cuts a third of the user's max HP, then takes
 ; PP from the last move of whichever Pokemon is out on the opponent's side at the
-; end of each of GRUDGE_TURNS turns (see HandleGrudge): GRUDGE_FIRST_PP_DROP on the
-; turn it's used, then GRUDGE_PP_DROP. Like a Ghost-type's Curse, it fails against a
-; hidden target or a substitute, or if it's already in effect.
+; end of each of GRUDGE_TURNS turns (see HandleGrudge). Like a Ghost-type's Curse,
+; it fails against a hidden target or a substitute, or if it's already in effect.
 	farcall CheckHiddenOpponent
 	jr nz, .failed
 	farcall CheckSubstituteOpp
@@ -57,15 +56,7 @@ HandleGrudge:
 	ld [hl], a
 	and WISH_GRUDGE
 	push af
-	; it takes more on the turn it was used
-	cp (GRUDGE_TURNS - 1) * WISH_GRUDGE_TURN
-	ld e, GRUDGE_FIRST_PP_DROP
-	jr z, .got_pp_drop
-	ld e, GRUDGE_PP_DROP
-.got_pp_drop
-	push de
 	call HasUserFainted
-	pop de
 	call nz, .take_pp
 	pop af
 	ret nz
@@ -74,16 +65,13 @@ HandleGrudge:
 	jmp StdBattleTextbox
 
 .take_pp
-; Takes up to e PP from the last move of the Pokemon whose turn it is.
-	push de
+; Takes up to GRUDGE_PP_DROP PP from the last move of the Pokemon whose turn it is.
 	call SwitchTurn
 	call .get_last_move
 	call FindTargetMovePP
 	call SwitchTurn
-	pop de
 	ret nc
 
-	push de
 	xor a
 	ld [wNumHits], a
 	ld de, ANIM_UNDER_GRUDGE
@@ -91,7 +79,7 @@ HandleGrudge:
 
 	call SwitchTurn
 	call .get_last_move
-	pop de
+	ld e, GRUDGE_PP_DROP
 	call TakeTargetMovePP
 	jmp SwitchTurn
 
