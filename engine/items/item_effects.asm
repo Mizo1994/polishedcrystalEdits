@@ -2426,6 +2426,7 @@ RestorePPEffect:
 	ld a, [hl]
 	ld [wNamedObjectIndex], a
 	call GetMoveName
+	farcall AdjustCurPartyMonMoveName
 	call CopyName1
 	pop hl
 

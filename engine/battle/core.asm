@@ -1832,16 +1832,7 @@ LeppaRestorePP:
 	ld a, [hl]
 	ld [wNamedObjectIndex], a
 	call GetMoveName
-	; show the move under the berry holder's variant name. This is always the
-	; active Pokemon, so don't use GetMoveUserSpeciesForm (see Future Sight).
-	ld hl, wBattleMonSpecies
-	call GetUserMonAttr
-	ld c, [hl]
-	ld de, wBattleMonForm - wBattleMonSpecies
-	add hl, de
-	ld b, [hl]
-	ld de, wStringBuffer1
-	farcall AdjustMoveNameForSpecies
+	farcall AdjustUserMoveName
 	ld hl, wStringBuffer1
 	ld de, wStringBuffer2
 	ld bc, MOVE_NAME_LENGTH
@@ -5322,10 +5313,24 @@ MoveSelectionScreen:
 .got_start_coord
 	ld a, SCREEN_WIDTH
 	ld [wListMovesLineSpacing], a
-	ld a, [wBattleMonSpecies]
-	ld [wListMovesSpecies], a
+	ld a, [wMoveSelectionMenuType]
+	and a
+	jr z, .battle_mon
+	; choosing a move of a party Pokemon, which might not be the one in battle
+	push hl
+	ld a, MON_FORM
+	call GetPartyParamLocationAndValue
+	ld [wListMovesForm], a
+	ld a, MON_SPECIES
+	call GetPartyParamLocationAndValue
+	pop hl
+	jr .got_species
+.battle_mon
 	ld a, [wBattleMonForm]
 	ld [wListMovesForm], a
+	ld a, [wBattleMonSpecies]
+.got_species
+	ld [wListMovesSpecies], a
 	farcall ListMoves
 
 	ld a, [wMoveSelectionMenuType]
@@ -5483,6 +5488,7 @@ MoveSelectionScreen:
 	ld a, [wPlayerSelectedMove]
 	ld [wNamedObjectIndex], a
 	call GetMoveName
+	farcall AdjustUserMoveName
 
 	ld hl, BattleText_MonCanOnlyUseMove
 	jr .place_textbox_start_over
@@ -5492,6 +5498,7 @@ MoveSelectionScreen:
 	ld a, [wPlayerSelectedMove]
 	ld [wNamedObjectIndex], a
 	call GetMoveName
+	farcall AdjustUserMoveName
 
 	; The above places move name into buffer 1, now copy into 2
 	ld hl, wStringBuffer1

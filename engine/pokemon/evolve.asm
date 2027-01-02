@@ -601,7 +601,9 @@ GetEvolutionData:
 	ld a, [hl]
 	ret
 .not_multiple
+	push bc
 	call GetEvosAttacksPointer
+	pop bc
 	call GetNextEvosAttacksByte
 	inc a ; no evolutions?
 	ret z ; EVOLVE_NONE == 0
@@ -653,6 +655,7 @@ GetEvolutionData:
 	call GetEvosAttacksByte ; parameter 1 (move)
 	ld [wNamedObjectIndex], a
 	call GetMoveName
+	farcall AdjustMoveNameForSpecies
 	jr .copy_string
 
 .get_mon_name:
