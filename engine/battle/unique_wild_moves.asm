@@ -219,13 +219,13 @@ endr
 	ret
 
 PickRandomEggMove:
-; Return a = a random egg move with a 15% chance, or NO_MOVE (and z) otherwise.
+; Return a = a random egg move with a 20% chance, or NO_MOVE (and z) otherwise.
 ; It is never a move that is already in wOTPartyMon1Moves.
 ; Evolved species use their base form's egg moves (see EggSpeciesMovesPointers).
 	ld a, 20
 	call BattleRandomRange
-	cp 3
-	jr nc, .none ; 17/20 = 85%: no egg move
+	cp 4
+	jr nc, .none ; 16/20 = 80%: no egg move
 
 	; hl = egg move list (after its species/form header)
 	ld a, [wCurPartySpecies]
