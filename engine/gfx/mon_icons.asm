@@ -329,7 +329,7 @@ VaryIconPalByDVs:
 	db PAL_OW_YELLOW
 	db PAL_OW_ORANGE
 	db PAL_OW_BLUE
-	db PAL_OW_LITEGRAY
+	db PAL_OW_TEAL
 	db PAL_OW_PURPLE
 	assert_table_length NUM_WING_FLOWER_COLORS - 1
 
