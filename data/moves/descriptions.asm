@@ -1753,8 +1753,8 @@ FellStingerDescription:
 	done
 
 PoisonTailDescription:
-	text "May poison. Raises"
-	next "Attack if it KOs."
+	text "Lowers the foe's"
+	next "Speed. May poison."
 	done
 
 InfernalParadeDescription:

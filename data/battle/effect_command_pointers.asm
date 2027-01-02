@@ -181,7 +181,7 @@ BattleCommandPointers:
 	command starttwilight
 	command stormrain
 	command forceout
-	command chillfreeze
+	command secondeffectchance
 	command powderdust
 	command scaleshot
 	command myceliumtrap

@@ -2038,7 +2038,34 @@ ChillingWater:
 	postfainteffects
 	effectchance
 	loweroppstathit ATTACK
-	chillfreeze
+	secondeffectchance
+	freezetarget
+	posthiteffects
+	endmove
+
+PoisonTail:
+; Karate Chop's slot for Poison Tail users (see AdjustBattleMoveType)
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	checkpriority
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	effectchance
+	loweroppstathit SPEED
+	secondeffectchance
+	poisontarget
 	posthiteffects
 	endmove
 
