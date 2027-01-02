@@ -65,7 +65,7 @@ HandleGrudge:
 	jmp StdBattleTextbox
 
 .take_pp
-; Takes 2 or 3 PP from the last move of the Pokemon whose turn it is.
+; Takes up to GRUDGE_PP_DROP PP from the last move of the Pokemon whose turn it is.
 	call SwitchTurn
 	call .get_last_move
 	call FindTargetMovePP
@@ -77,12 +77,9 @@ HandleGrudge:
 	ld de, ANIM_UNDER_GRUDGE
 	farcall PlayBattleAnimDE_OnlyIfVisible
 
-	call BattleRandom
-	and 1
-	add GRUDGE_MIN_PP_DROP
-	ld e, a
 	call SwitchTurn
 	call .get_last_move
+	ld e, GRUDGE_PP_DROP
 	call TakeTargetMovePP
 	jmp SwitchTurn
 

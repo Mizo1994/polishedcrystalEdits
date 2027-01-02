@@ -166,7 +166,9 @@ DEF TWILIGHT_TURNS         EQU 5
 
 ; PP that Eerie Spell takes from the target's last move
 DEF EERIE_SPELL_PP_DROP    EQU 3
-DEF GRUDGE_MIN_PP_DROP     EQU 2 ; or one more, at random
+
+; PP that Grudge takes from the target's last move at the end of each turn
+DEF GRUDGE_PP_DROP         EQU 2
 
 ; wPlayerTauntCount and wEnemyTauntCount
 DEF TAUNT_COUNT_MASK       EQU %00000111
