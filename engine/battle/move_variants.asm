@@ -3839,6 +3839,14 @@ GetOpponentSpeciesForm:
 	ld b, [hl]
 	ret
 
+AdjustUserMoveName::
+; AdjustMoveNameForSpecies for the active Pokemon whose turn it is (unlike with
+; GetMoveUserSpeciesForm, never the one that cast Future Sight).
+; input: [wNamedObjectIndex] = move, [wStringBuffer1] = move name
+	call CheckUserMoveIsSound.GetUserSpecies
+	ld de, wStringBuffer1
+	jr AdjustMoveNameForSpecies
+
 AdjustBouncedMoveName::
 ; AdjustMoveNameForSpecies for a move being bounced back (the Pokemon that used
 ; it is now the opponent).

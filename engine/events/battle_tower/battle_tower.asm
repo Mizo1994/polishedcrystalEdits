@@ -326,6 +326,11 @@ Special_BattleTower_NextRentalBattle:
 	ld a, [wOTPartyMon1Moves]
 	ld [wNamedObjectIndex], a
 	call GetMoveName
+	ld a, [wOTPartyMon1Species]
+	ld c, a
+	ld a, [wOTPartyMon1Form]
+	ld b, a
+	farcall AdjustMoveNameForSpecies
 
 	; Figure out how many details we want to reveal.
 	ld a, [wBattleFactoryCurStreak]

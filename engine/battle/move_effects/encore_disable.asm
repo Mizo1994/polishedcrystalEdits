@@ -44,6 +44,7 @@ DoEncoreDisable:
 
 	ld [wNamedObjectIndex], a
 	call GetMoveName
+	farcall AdjustBouncedMoveName ; the target's name for the move
 	; since abilities use strbuf1, copy to strbuf2 to not overwrite it
 	ld hl, wStringBuffer1
 	ld de, wStringBuffer2

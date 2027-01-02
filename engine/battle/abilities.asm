@@ -545,6 +545,7 @@ ForewarnAbility:
 	pop af
 	ld [wNamedObjectIndex], a
 	call GetMoveName
+	farcall AdjustBouncedMoveName ; the target's name for the move
 	ld hl, ForewarnText
 	call StdBattleTextbox
 	jmp EndAbility
@@ -1325,6 +1326,7 @@ CannotUseTextAbility:
 	call GetBattleVar
 	ld [wNamedObjectIndex], a
 	call GetMoveName
+	farcall AdjustBouncedMoveName ; the target's name for the move
 	call BeginAndShowUserAbility
 	ld hl, CannotUseText
 	call StdBattleTextbox

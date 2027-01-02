@@ -28,6 +28,7 @@ MoveDeletion:
 	ld a, [wMoveScreenSelectedMove]
 	ld [wNamedObjectIndex], a
 	call GetMoveName
+	farcall AdjustCurPartyMonMoveName
 	ld hl, .ConfirmDeleteText
 	call PrintText
 	call YesNoBox
