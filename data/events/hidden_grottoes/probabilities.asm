@@ -39,6 +39,11 @@ ENDM
 
 HiddenGrottoItemAmounts:
 ; items not listed here are found one at a time
+	grotto_amount ULTRA_BALL,   3, 6
+	grotto_amount MAX_REPEL,    3, 6
+	grotto_amount MAX_POTION,   3, 6
+	grotto_amount FULL_RESTORE, 3, 6
+	grotto_amount MAX_REVIVE,   1, 2
 	grotto_amount MULCH,        4, 6
 	grotto_amount DREAM_BALL,   2, 4
 	grotto_amount BIG_MUSHROOM, 2, 4
