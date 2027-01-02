@@ -292,18 +292,24 @@ VaryIconPalByDVs:
 	jr nc, .default
 	ld hl, .FlowerPals
 	cp FLOETTE - VIVILLON
-	jr nz, .got_pals
+	jr nz, .got_flower_pals
 	ld a, b
 	and FORM_MASK
 	cp FLOETTE_ETERNAL_FORM
 	jr z, .default
+.got_flower_pals
+	ld a, [wCurIconHPAtkDV]
+	call GetFlowerColorByDVs
+	jr .got_index
 .got_pals
 	ld a, [wCurIconHPAtkDV]
 	cpl
 .modulo
-	sub NUM_WING_FLOWER_COLORS
+	sub NUM_WING_COLORS
 	jr nc, .modulo
-	add NUM_WING_FLOWER_COLORS
+	add NUM_WING_COLORS
+.got_index
+	and a
 	jr z, .default
 	dec a
 	ld c, a
@@ -329,9 +335,8 @@ VaryIconPalByDVs:
 	db PAL_OW_YELLOW
 	db PAL_OW_ORANGE
 	db PAL_OW_BLUE
-	db PAL_OW_LITEGRAY
 	db PAL_OW_PURPLE
-	assert_table_length NUM_WING_FLOWER_COLORS - 1
+	assert_table_length NUM_FLOWER_COLORS - 1
 
 .WingPals:
 	table_width 1
@@ -340,7 +345,7 @@ VaryIconPalByDVs:
 	db PAL_OW_YELLOW
 	db PAL_OW_ORANGE
 	db PAL_OW_PURPLE
-	assert_table_length NUM_WING_FLOWER_COLORS - 1
+	assert_table_length NUM_WING_COLORS - 1
 
 ; Decode a PAL_MON_*_* value into wNeededPalIndex and wNeededMonPalLight.
 ; Input: a = PAL_MON_*_* value
