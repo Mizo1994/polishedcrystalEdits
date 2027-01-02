@@ -1832,6 +1832,16 @@ LeppaRestorePP:
 	ld a, [hl]
 	ld [wNamedObjectIndex], a
 	call GetMoveName
+	; show the move under the berry holder's variant name. This is always the
+	; active Pokemon, so don't use GetMoveUserSpeciesForm (see Future Sight).
+	ld hl, wBattleMonSpecies
+	call GetUserMonAttr
+	ld c, [hl]
+	ld de, wBattleMonForm - wBattleMonSpecies
+	add hl, de
+	ld b, [hl]
+	ld de, wStringBuffer1
+	farcall AdjustMoveNameForSpecies
 	ld hl, wStringBuffer1
 	ld de, wStringBuffer2
 	ld bc, MOVE_NAME_LENGTH
