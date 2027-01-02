@@ -125,5 +125,4 @@ DEF LOADING_MENU_FRONTPIC EQU 2
 
 ; base wing colors of Vivillon and flower colors of the Flabébé line, picked by
 ; DVs, including the default one (see engine/gfx/vary_colors.asm)
-DEF NUM_WING_COLORS   EQU 6
-DEF NUM_FLOWER_COLORS EQU 5
+DEF NUM_WING_FLOWER_COLORS EQU 6

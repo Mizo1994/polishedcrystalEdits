@@ -383,7 +383,7 @@ INCLUDE "gfx/pokemon/smeargle_shiny.pal"
 if !DEF(MONOCHROME) && !DEF(NOIR)
 SetWingOrFlowerColorByDVs:
 ; Replace the wing or flower color of the palette at hl with one of
-; NUM_WING_COLORS or NUM_FLOWER_COLORS, picked by the HP and Atk DVs at bc.
+; NUM_WING_FLOWER_COLORS, picked by the HP and Atk DVs at bc.
 ; Evolving keeps the DVs, so it also keeps the flower's color.
 ; a = species - VIVILLON
 ; Preserves hl and bc.
@@ -420,21 +420,13 @@ SetWingOrFlowerColorByDVs:
 	inc hl
 	inc hl
 .got_color
-	ld a, e
-	cp LOW(FlowerColors)
+	; a = ~(HP and Atk DVs) % NUM_WING_FLOWER_COLORS
 	ld a, [bc]
-	jr nz, .wings
-	call GetFlowerColorByDVs
-	jr .got_index
-.wings
-	; a = ~(HP and Atk DVs) % NUM_WING_COLORS
 	cpl ; perfect DVs keep the default color
 .modulo
-	sub NUM_WING_COLORS
+	sub NUM_WING_FLOWER_COLORS
 	jr nc, .modulo
-	add NUM_WING_COLORS
-.got_index
-	and a
+	add NUM_WING_FLOWER_COLORS
 	jr z, .done ; 0 is the default color, from the mon's own palette
 	dec a
 	add a
@@ -455,17 +447,15 @@ SetWingOrFlowerColorByDVs:
 FlowerColors:
 	table_width COLOR_SIZE
 INCLUDE "gfx/pokemon/flabebe/flowers.pal"
-	assert_table_length NUM_FLOWER_COLORS - 1
-	assert LOW(FlowerColors) != LOW(VivillonWingColors)
-	assert LOW(FlowerColors) != LOW(VivillonShinyWingColors)
+	assert_table_length NUM_WING_FLOWER_COLORS - 1
 
 VivillonWingColors:
 	table_width COLOR_SIZE
 INCLUDE "gfx/pokemon/vivillon/wings.pal"
-	assert_table_length NUM_WING_COLORS - 1
+	assert_table_length NUM_WING_FLOWER_COLORS - 1
 
 VivillonShinyWingColors:
 	table_width COLOR_SIZE
 INCLUDE "gfx/pokemon/vivillon/wings_shiny.pal"
-	assert_table_length NUM_WING_COLORS - 1
+	assert_table_length NUM_WING_FLOWER_COLORS - 1
 endc

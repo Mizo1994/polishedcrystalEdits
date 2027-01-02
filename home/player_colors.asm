@@ -67,29 +67,3 @@ WritePlayerCustomColors::
 	and ~(1 << OUTFIT_COLOR_SET_F)
 	ld [hl], a
 	ret
-
-GetFlowerColorByDVs::
-; Return in a the flower color (0 to NUM_FLOWER_COLORS - 1, 0 is the default)
-; of a Flabébé, Floette, or Florges with HP and Atk DVs a.
-; There used to be a sixth color at index 4. Only the DVs that gave it pick
-; again, from the other five, so that the rest keep their color.
-	cpl ; perfect DVs keep the default color
-	push bc
-	ld b, a
-.modulo6
-	sub NUM_FLOWER_COLORS + 1
-	jr nc, .modulo6
-	add NUM_FLOWER_COLORS + 1
-	cp NUM_FLOWER_COLORS - 1
-	jr c, .done
-	dec a ; 5 is now 4
-	cp NUM_FLOWER_COLORS - 1
-	jr z, .done
-	ld a, b
-.modulo5
-	sub NUM_FLOWER_COLORS
-	jr nc, .modulo5
-	add NUM_FLOWER_COLORS
-.done
-	pop bc
-	ret
