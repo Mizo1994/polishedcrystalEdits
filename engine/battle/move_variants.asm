@@ -1862,13 +1862,14 @@ AdjustBattleMoveType:
 	jp .SetEffect
 
 .PoisonTail:
-; Karate Chop's slot used as Poison Tail: a bit weaker, with a 30% chance to poison.
-; It isn't more likely to be a critical hit (see CheckHighCritMove).
+; Karate Chop's slot used as Poison Tail: always lowers the target's Speed, with a
+; 30% chance to poison too (see SecondEffectChance). It isn't more likely to be a
+; critical hit (see CheckHighCritMove).
 	push de
 	ld a, BATTLE_VARS_MOVE_POWER
 	call GetBattleVarAddr
 	ld [hl], POISON_TAIL_POWER
-	lb de, EFFECT_POISON_HIT, 30
+	lb de, EFFECT_POISON_TAIL, 100
 	jp .SetEffect
 
 .BulletSeed:

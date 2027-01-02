@@ -143,7 +143,7 @@ DEF HYDRA_BLAST_POWER      EQU 140 ; Gigaton Hammer's slot (has to be the same a
 DEF SONIC_BOOM_POWER       EQU 20 ; Dragon Rage's slot (the damage it does)
 DEF ASTONISH_POWER         EQU 40 ; Mega Drain's slot
 DEF HEADLONG_RUSH_POWER    EQU 120 ; Head Smash's slot
-DEF POISON_TAIL_POWER      EQU 50 ; Karate Chop's slot
+DEF POISON_TAIL_POWER      EQU 60 ; Karate Chop's slot
 DEF DEFOG_POWER            EQU 50 ; Minimize's slot
 DEF GRAVEL_STORM_POWER     EQU 70 ; Venoshock's slot
 DEF SOLAR_BLADE_POWER      EQU 125 ; Super Fang's slot
@@ -157,6 +157,9 @@ DEF MAX_RAGE_FIST_HITS     EQU 6
 
 ; Chilling Water's chance to freeze, in percent. It always lowers Attack.
 DEF CHILLING_WATER_FREEZE_CHANCE EQU 30
+
+; Poison Tail's chance to poison, in percent. It always lowers Speed.
+DEF POISON_TAIL_POISON_CHANCE EQU 30
 
 ; Night Daze's chances, in percent. It rolls for each effect separately.
 DEF NIGHT_DAZE_ACCURACY_CHANCE EQU 50

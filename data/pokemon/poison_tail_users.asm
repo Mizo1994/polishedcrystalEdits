@@ -1,8 +1,7 @@
 ; Karate Chop is a shared move slot: Poison Tail (Poison) for these Pokemon.
-; Both are 100% accurate, have 25 PP, and make contact. Poison Tail has 50 power and a
-; 30% chance to poison, without the high critical hit ratio. It raises the user's
-; Attack by 3 stages if it makes the target faint, like Fell Stinger (see
-; FellStingerBoost).
+; Both are 100% accurate, have 25 PP, and make contact. Poison Tail has 60 power,
+; always lowers the target's Speed, and has a 30% chance to poison, without the high
+; critical hit ratio.
 ; Forms are covered (a species without a form matches all of its forms).
 
 PoisonTailUsers:

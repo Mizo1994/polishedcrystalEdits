@@ -287,9 +287,10 @@ _BattleCommand_spellbind:
 	farcall AnimateFailedMove
 	farjp PrintButItFailed
 
-ChillingWaterFreeze::
-; Chilling Water's second added effect: maybe freezes the target. It's rolled
-; separately from the Attack drop.
+SecondEffectChance::
+; Rolls for the second added effect of Chilling Water (freeze) or Poison Tail
+; (poison), separately from the stat drop that always happens. The command after
+; this one does nothing if the roll failed.
 	ld hl, wPlayerMoveStruct + MOVE_CHANCE
 	ldh a, [hBattleTurn]
 	and a
@@ -299,12 +300,13 @@ ChillingWaterFreeze::
 	ld a, [hl]
 	push af
 	push hl
+	assert CHILLING_WATER_FREEZE_CHANCE == POISON_TAIL_POISON_CHANCE
 	ld [hl], CHILLING_WATER_FREEZE_CHANCE
 	farcall BattleCommand_effectchance
 	pop hl
 	pop af
 	ld [hl], a
-	farjp BattleCommand_freezetarget ; does nothing if the roll failed
+	ret
 
 SuperEffectiveMoves:
 ; Moves that are super effective against a type whatever the type chart says.

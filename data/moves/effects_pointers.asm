@@ -224,4 +224,5 @@ MoveEffectsPointers:
 	dw ConditionalBoostHit ; EFFECT_RAGE_FIST
 	dw Protect ; EFFECT_BANEFUL_BUNKER
 	dw ShellTrap
+	dw PoisonTail
 	assert_table_length NUM_MOVE_EFECTS
